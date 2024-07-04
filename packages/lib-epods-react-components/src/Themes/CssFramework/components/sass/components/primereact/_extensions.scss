@@ -281,6 +281,10 @@
 			background-color: var(--epods--color-bg-secondary-hover) !important;
 		}
 
+		button:disabled:active {
+			background-color: inherit !important;
+		}
+
 		button.p-page-btn {
 			max-width: var(--epods--paginator--page-btn-max-width) !important;
 			height: var(--epods--paginator--page-btn-height) !important;

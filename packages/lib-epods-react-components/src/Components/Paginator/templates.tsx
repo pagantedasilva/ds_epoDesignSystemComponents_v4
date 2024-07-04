@@ -11,13 +11,13 @@ import {
 } from 'primereact/paginator';
 import { Ripple } from 'primereact/ripple';
 import React from 'react';
-import { borderRadius, marginSize } from '../../Utilities/utils/Theming';
+import { Icon } from '..';
+import { marginSize } from '../../Utilities/utils/Theming';
 import { Button } from '../Button';
 import { Dropdown as DSDropdown } from '../Dropdown';
 import { Option } from '../Dropdown/types';
 import { Input } from '../Input';
 import { ExtendedPaginatorTemplate } from './types';
-import { Icon } from '..';
 
 const layoutSimple = 'FirstPageLink PrevPageLink CurrentPageReport NextPageLink LastPageLink';
 const layoutSimpleWithInput = 'FirstPageLink PrevPageLink JumpToPageInput NextPageLink LastPageLink';
@@ -333,7 +333,7 @@ const CurrentPageReportWithSearch = (options: PaginatorJumpToPageInputOptions, s
 				value={[{ label: currentPage, id: currentPage }]}
 				onChange={(e) => onPageInputKeyDown(e, options)}
 				options={items}
-				className={"paginator-combo-select" + (square ? ' dropdown-square' : '')}
+				className={'paginator-combo-select' + (square ? ' dropdown-square' : '')}
 				maxDropdownHeight="200px"
 				IconsContainerStyle={{ paddingRight: '0' }}
 				noResultsMsg=" "
@@ -346,7 +346,7 @@ const CurrentPageReportWithSearch = (options: PaginatorJumpToPageInputOptions, s
 							return {
 								...isFocused,
 								position: 'relative',
-								borderRadius: '0px !important'
+								borderRadius: '0px !important',
 							};
 						},
 					},
