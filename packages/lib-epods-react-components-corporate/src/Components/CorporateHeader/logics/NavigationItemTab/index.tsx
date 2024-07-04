@@ -24,7 +24,11 @@ const CorporateHeaderNavigationItemTab = React.forwardRef(
 			!originalProps.children && menuContext?.setSelectedLevel1Props([]);
 			menuContext?.setSelectedLevel2Props([]);
 			menuContext?.setSelectedItemProps(originalProps);
-			functionalContext?.setIsOpened(true);
+			if (!originalProps.children) {
+				functionalContext?.isOpened && functionalContext?.setIsOpened(false);
+			} else {
+				functionalContext?.setIsOpened(true);
+			}
 		};
 
 		return (
