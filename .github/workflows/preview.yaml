@@ -23,6 +23,8 @@ jobs:
           repository: platform/gh-actions
           ref: v1.6.8
           path: ./.github/epo
+      - name: DEBUG::Check dir content
+        run: ls
       - name: Setup Pages
         uses: ./.github/epo/composite/build
         with:
