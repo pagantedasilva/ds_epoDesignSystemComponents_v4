@@ -1,5 +1,5 @@
 import { useStyletron } from '@epo/epods-react-components-neutral/src/Themes';
-import React, { useContext, useEffect } from 'react';
+import React, { useContext, useEffect, useRef } from 'react';
 import { Button } from '../../../Button';
 import { CorporateHeaderMenuContext } from '../../contexts/Menu';
 import { CorporateHeaderFunctionalContext } from '../../contexts/Functional';
@@ -30,6 +30,7 @@ export const CorporateHeaderMenu: React.FC<CorporateHeaderStandardProps> = () =>
 	const [css] = useStyletron();
 	const menuContext = useContext(CorporateHeaderMenuContext);
 	const functionalContext = useContext(CorporateHeaderFunctionalContext);
+	const menuRef = useRef<HTMLDivElement>(null);
 
 	if (!menuContext || !functionalContext) {
 		throw new Error('CorporateHeaderMenu must be used within a CorporateHeader');
@@ -48,12 +49,25 @@ export const CorporateHeaderMenu: React.FC<CorporateHeaderStandardProps> = () =>
 		setSelectedMenu(openedMenu);
 	}, [level1Items, selectedLevel1Props, selectedLevel2Props]);
 
+	useEffect(() => {
+		if (isOpened && menuRef.current) {
+			const focusableElements = menuRef.current.querySelectorAll(
+				'a, button, input, [tabindex]:not([tabindex="-1"])',
+			) as NodeListOf<HTMLElement>;
+			if (focusableElements.length > 0) {
+				focusableElements[0].focus();
+			}
+		}
+	}, [isOpened]);
+
 	return (
 		<div
 			className={css({
 				...rootStyles,
 				...(isOpened ? openedRootStyles : closedRootStyles),
 			})}
+			ref={menuRef}
+			{...{ inert: !isOpened ? '' : undefined }}
 		>
 			<div className={css({ ...contentWrapperStyles })}>
 				<CorporateHeaderMenuLevel1 />
