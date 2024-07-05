@@ -83,15 +83,23 @@ export const CorporateHeaderWithProvider = React.forwardRef(
 			}
 		};
 
+		const handleFocusOut = event => {
+			if (!event.currentTarget.contains(event.relatedTarget)) {
+				setIsOpened(false);
+			}
+		};
+
 		useEffect(() => {
 			document.addEventListener('mousedown', handleClickOutside);
+			internalRef.current?.addEventListener('focusout', handleFocusOut);
 			return () => {
 				document.removeEventListener('mousedown', handleClickOutside);
+				internalRef.current?.removeEventListener('focusout', handleFocusOut);
 			};
 		}, []);
 
 		return (
-			<div
+			<nav
 				className={`${className} ${css({
 					...rootStyles,
 					...overrides?.style,
@@ -119,7 +127,7 @@ export const CorporateHeaderWithProvider = React.forwardRef(
 				<CorporateHeaderMenu />
 				<CorporateHeaderMenuButtons />
 				<CorporateHeaderRootBorderBottom isScrolled={isScrolled} />
-			</div>
+			</nav>
 		);
 	},
 );
