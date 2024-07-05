@@ -1,3 +1,3 @@
-export * from './base';
 export * from './Themes';
+export * from './Components';
 export * from './Utilities/hoc';
