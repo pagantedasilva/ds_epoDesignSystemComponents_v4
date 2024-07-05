@@ -10,6 +10,7 @@ describe('Header component', () => {
 		<div style={{ margin: 0 }}>
 			<Header
 				id="header-basic"
+				data-testid="dp-component-default"
 				logo={'./EPO-logo.gif'}
 				appName="This is a title"
 				globalMenu
@@ -42,10 +43,13 @@ describe('Header component', () => {
 		expect(container.querySelector('.foo')).toBeInTheDocument();		
  	});
 
-	xtest('should test styletron', () => {
+	test('should test styletron', () => {
 		const TestComponent = withStyletronProvider(
 			withThemeProvider(() => <DPComponentDefault />),
-			);
-		const { container } = render(<TestComponent />);
+		);
+		render(<TestComponent />);
+
+		const component = screen.getByTestId('dp-component-default');
+		expect(component).toBeInTheDocument();
 	});
 });
