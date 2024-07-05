@@ -1,6 +1,6 @@
 export const barrel = {
 	input: [
-		'src/index.tsx',
+		'src/index.ts',
 		'src/Themes/index.tsx',
 		'src/Utilities/hoc/index.tsx',
 		'src/Components/Accordion/index.tsx',

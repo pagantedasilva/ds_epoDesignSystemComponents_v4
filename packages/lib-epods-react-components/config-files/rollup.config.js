@@ -1,24 +1,26 @@
 import peerDepsExternal from 'rollup-plugin-peer-deps-external';
 import commonjs from '@rollup/plugin-commonjs';
 import postcss from 'rollup-plugin-postcss';
-import typescript from 'rollup-plugin-typescript2';
+// import typescript from 'rollup-plugin-typescript2';
+import typescript from '@rollup/plugin-typescript';
 import sass from 'rollup-plugin-sass';
 import del from 'rollup-plugin-delete';
 import { barrel } from './rollup.barrel.ts';
+import { _externals } from './rollup.externals.ts';
+
 import json from '@rollup/plugin-json';
 import pkg from '../package.json';
 import image from '@rollup/plugin-image';
-import { iconsBarrel } from './rollup.barrel.icons.ts';
 
-var external = require('@yelo/rollup-node-external');
+const externalPlugin = require('@yelo/rollup-node-external');
 const clear = require('rollup-plugin-clear');
 const distFolder = 'lib';
 
 function createCSS(path, item, cls = false) {
-	const _clear = cls
+	const clearPlugin = cls
 		? clear({
-				targets: [distFolder], // required, point out which directories should be cleared.
-				watch: true, // optional, whether clear the directores when rollup recompile on --watch mode. Default: false
+				targets: [distFolder],
+				watch: true,
 		  })
 		: null;
 	return {
@@ -40,27 +42,32 @@ function createCSS(path, item, cls = false) {
 				format: 'umd',
 			},
 		],
-		_clear,
+		...(clearPlugin ? [clearPlugin] : []),
 	};
 }
 
 export default [
 	//*
 	{
-		input: [
-			// comented for UMD
-			...barrel.input,
-		],
+		input: [...barrel.input],
 		//input: 'src/index.tsx', // un-comented for UMD
 		output: [
 			{
 				dir: distFolder,
 				format: 'cjs',
-				name: 'Example',
-				sourcemap: false,
+				sourcemap: true,
+				preserveModules: true,
+				preserveModulesRoot: 'src',
+			},
+			{
+				dir: distFolder,
+				format: 'esm',
+				sourcemap: true,
+				preserveModules: true,
+				preserveModulesRoot: 'src',
 			},
 		],
-		external: external(), // comented for UMD
+		external: [externalPlugin(), ..._externals], // comented for UMD
 		preserveModules: true, // Important if we want to code split  // comented for UMD
 		plugins: [
 			peerDepsExternal(),
@@ -72,8 +79,11 @@ export default [
 			image(),
 			commonjs(),
 			typescript({
-				clean: true,
-				useTsconfigDeclarationDir: true,
+				tsconfig: './tsconfig.json',
+				outDir: 'lib',
+				declaration: true,
+				declarationDir: 'lib',
+				rootDir: 'src',
 			}),
 			sass({
 				insert: true,
