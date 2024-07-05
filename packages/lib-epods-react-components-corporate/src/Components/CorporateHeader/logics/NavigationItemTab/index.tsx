@@ -5,7 +5,7 @@ import { CorporateHeaderMenuContext } from '../../contexts/Menu';
 import { CorporateHeaderFunctionalContext } from '../../contexts/Functional';
 
 const CorporateHeaderNavigationItemTab = React.forwardRef(
-	(props: CorporateHeaderNavigationItemProps, ref: ForwardedRef<HTMLElement>) => {
+	(props: CorporateHeaderNavigationItemProps, ref: ForwardedRef<HTMLDivElement>) => {
 		const { originalProps } = props;
 		const menuContext = useContext(CorporateHeaderMenuContext);
 		const functionalContext = useContext(CorporateHeaderFunctionalContext);
@@ -33,6 +33,7 @@ const CorporateHeaderNavigationItemTab = React.forwardRef(
 
 		return (
 			<CorporateHeaderNavigationItemTabView
+				ref={ref}
 				value={originalProps.value}
 				isSelected={isSelected}
 				hasChildren={!!originalProps.children}

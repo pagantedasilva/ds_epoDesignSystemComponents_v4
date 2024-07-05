@@ -1,10 +1,10 @@
-import React, { ForwardedRef, useContext, useEffect, useState } from 'react';
+import React, { useContext, useEffect, useState } from 'react';
+import { CorporateHeaderMenuContext } from '../../contexts/Menu';
 import { CorporateHeaderNavigationItemProps } from '../../types';
 import CorporateHeaderNavigationItemView from '../../views/NavigationItemView';
-import { CorporateHeaderMenuContext } from '../../contexts/Menu';
 
-const CorporateHeaderNavigationItemLvl2 = React.forwardRef(
-	(props: CorporateHeaderNavigationItemProps, ref: ForwardedRef<HTMLElement>) => {
+const CorporateHeaderNavigationItemLvl2 = React.forwardRef<HTMLButtonElement, CorporateHeaderNavigationItemProps>(
+	(props, ref) => {
 		const { children, value, notification, onClick } = props;
 		const context = useContext(CorporateHeaderMenuContext);
 		const [isSelected, setIsSelected] = useState(false);
@@ -31,6 +31,7 @@ const CorporateHeaderNavigationItemLvl2 = React.forwardRef(
 
 		return (
 			<CorporateHeaderNavigationItemView
+				ref={ref}
 				value={value}
 				isSelected={isSelected}
 				hasChildren={!!children}

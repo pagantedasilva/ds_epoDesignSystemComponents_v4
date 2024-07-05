@@ -6,7 +6,7 @@ import { CorporateHeaderNavigationItemProps, CorporateHeaderStandardProps } from
 import { tabSectionRootStyles } from './styles';
 
 export const CorporateHeaderTabSection = React.forwardRef(
-	(props: CorporateHeaderStandardProps, ref: ForwardedRef<HTMLElement>) => {
+	(props: CorporateHeaderStandardProps, ref: ForwardedRef<HTMLDivElement>) => {
 		const { children, className = '', overrides, ...rest } = props;
 		const [css] = useStyletron();
 		const context = useContext(CorporateHeaderMenuContext);
@@ -27,7 +27,7 @@ export const CorporateHeaderTabSection = React.forwardRef(
 			>
 				{React.Children.map(children, child => {
 					if (React.isValidElement<CorporateHeaderNavigationItemProps>(child)) {
-						return <CorporateHeaderNavigationItemTab originalProps={child.props} />;
+						return <CorporateHeaderNavigationItemTab ref={ref} originalProps={child.props} />;
 					}
 					return child;
 				})}

@@ -1,24 +1,24 @@
 import { MIcon } from '@epo/epods-react-components-neutral/src/Components/Icon';
 import { useStyletron } from '@epo/epods-react-components-neutral/src/Themes';
-import React, { forwardRef, ForwardedRef } from 'react';
+import React, { forwardRef } from 'react';
+import { StyleObject } from 'src/Themes';
 import { CorporateHeaderNavigationItemViewProps } from '../../types';
 import {
 	leftStyles,
 	navigationIconStyles,
 	nextIconStyles,
+	nextSelectedIconStyles,
 	notificationStyles,
 	prevIconStyles,
 	rootDefaultStyles,
+	rootPreviousStyles,
 	rootSelectedStyles,
 	rootStyles,
-	rootPreviousStyles,
-	textPreviousStyles,
-	textDefaultStyles,
 	selectedBarStyles,
+	textDefaultStyles,
+	textPreviousStyles,
 	textSelectedStyles,
-	nextSelectedIconStyles,
 } from './styles';
-import { StyleObject } from 'src/Themes';
 
 const CorporateHeaderNavigationItemView = forwardRef<HTMLButtonElement, CorporateHeaderNavigationItemViewProps>(
 	(props, ref) => {

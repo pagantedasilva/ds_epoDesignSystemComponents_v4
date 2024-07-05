@@ -1,8 +1,7 @@
-import React, { useState, useEffect, ReactElement } from 'react';
-import { useStyletron } from '../../../../Themes';
+import React, { ReactElement } from 'react';
 import { Button } from '../../../../Components/Button';
 import { StorybookImageMock } from '../../../../Components/CardSubcomponents/StorybookImageMock';
-import { css } from '@storybook/theming';
+import { useStyletron } from '../../../../Themes';
 
 export const XLTabLeftSection: React.FC = (): ReactElement => {
 	const [css] = useStyletron();

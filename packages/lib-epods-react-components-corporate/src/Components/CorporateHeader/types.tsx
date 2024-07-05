@@ -22,7 +22,9 @@ export type LogoSectionProps = CorporateHeaderStandardProps & {
 	onClick?: (event) => void;
 } & React.ComponentProps<'div'>;
 
-export type CorporateHeaderNavigationItemProps = CorporateHeaderStandardProps & NavigationItemProps;
+export type CorporateHeaderNavigationItemProps = CorporateHeaderStandardProps &
+	NavigationItemProps &
+	React.ComponentPropsWithRef<any>;
 
 export type CorporateHeaderNavigationItemViewProps = {
 	value?: string;
