@@ -170,6 +170,8 @@ const RowsPerPageDropdownDropdownTemplate = (options: PaginatorRowsPerPageDropdo
 				options={dropdownOptions}
 				onChange={options.onChange}
 				appendTo={document.body}
+				style={{ display: 'flex', justifyContent: 'center', alignItems: 'center' }}
+				dropdownIcon={<Icon icon="keyboard_arrow_down" />}
 			/>
 		</span>
 	);
@@ -185,6 +187,8 @@ const RowsPerPageDropdownDropdownTemplateWithLabel = (options: PaginatorRowsPerP
 					options={dropdownOptions}
 					onChange={options.onChange}
 					appendTo={document.body}
+					style={{ display: 'flex', justifyContent: 'center', alignItems: 'center' }}
+					dropdownIcon={<Icon icon="keyboard_arrow_down" />}
 				/>
 			</span>
 		</>
@@ -212,6 +216,8 @@ const RowsPerPageDropdownDropdownTemplateWithLabelCorporate = (options: Paginato
 					onChange={options.onChange}
 					appendTo={document.body}
 					valueTemplate={pagesTemplate}
+					style={{ display: 'flex', justifyContent: 'center', alignItems: 'center' }}
+					dropdownIcon={<Icon icon="keyboard_arrow_down" />}
 				/>
 			</span>
 		</>
@@ -335,6 +341,7 @@ const CurrentPageReportWithSearch = (options: PaginatorJumpToPageInputOptions, s
 				options={items}
 				className={'paginator-combo-select' + (square ? ' dropdown-square' : '')}
 				maxDropdownHeight="200px"
+				DropdownStyle={{ display: 'flex', justifyContent: 'center', alignItems: 'center' }}
 				IconsContainerStyle={{ paddingRight: '0' }}
 				noResultsMsg=" "
 				aria-label="paginator-dropdown"
