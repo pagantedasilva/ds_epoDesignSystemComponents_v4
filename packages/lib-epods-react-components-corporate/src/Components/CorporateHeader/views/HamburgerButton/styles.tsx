@@ -1,6 +1,6 @@
 import { StyleObject } from 'src/Themes';
 
-import { CorporateHeaderXLBreakpoint, CorporateHeaderMDBreakpoint, CorporateHeaderLGBreakpoint } from '../../styles';
+import { CorporateHeaderXLBreakpoint, CorporateHeaderMDBreakpoint } from '../../styles';
 
 export const rootStyles: StyleObject = {
 	width: '84px',

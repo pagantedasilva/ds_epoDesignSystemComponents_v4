@@ -92,18 +92,10 @@ export const CorporateHeaderWithProvider = React.forwardRef(
 			}
 		};
 
-		const handleFocusOut = event => {
-			if (!event.currentTarget.contains(event.relatedTarget)) {
-				setIsOpened(false);
-			}
-		};
-
 		useEffect(() => {
 			document.addEventListener('mousedown', handleClickOutside);
-			internalRef.current?.addEventListener('focusout', handleFocusOut);
 			return () => {
 				document.removeEventListener('mousedown', handleClickOutside);
-				internalRef.current?.removeEventListener('focusout', handleFocusOut);
 			};
 		}, []);
 
