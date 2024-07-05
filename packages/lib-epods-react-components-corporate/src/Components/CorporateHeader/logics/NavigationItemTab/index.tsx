@@ -36,7 +36,10 @@ const CorporateHeaderNavigationItemTab = React.forwardRef(
 				value={originalProps.value}
 				isSelected={isSelected}
 				hasChildren={!!originalProps.children}
-				onClick={itemClick}
+				onClick={() => {
+					itemClick();
+					originalProps.onClick?.();
+				}}
 				notification={originalProps.notification}
 			/>
 		);

@@ -42,7 +42,16 @@ export const CorporateHeaderWithProvider = React.forwardRef(
 		const { children, className = '', overrides, ...rest } = props;
 		const [css] = useStyletron();
 		const internalRef = useRef<HTMLElement>(null);
-		useImperativeHandle(ref, () => internalRef.current!, []);
+		useImperativeHandle(
+			ref,
+			() => {
+				if (internalRef.current === null) {
+					throw new Error('Internal ref is null');
+				}
+				return internalRef.current;
+			},
+			[],
+		);
 
 		const functionalContext = useContext(CorporateHeaderFunctionalContext);
 		const menuContext = useContext(CorporateHeaderMenuContext);

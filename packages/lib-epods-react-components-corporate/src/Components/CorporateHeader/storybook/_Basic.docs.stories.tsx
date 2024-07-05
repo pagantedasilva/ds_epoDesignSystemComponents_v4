@@ -71,7 +71,10 @@ const tabSection = (
 			</CorporateHeaderNavigationItemLvl2>
 			<CorporateHeaderNavigationItemLvl2 value="2-2 item"></CorporateHeaderNavigationItemLvl2>
 		</CorporateHeaderNavigationItemLvl1>
-		<CorporateHeaderNavigationItemLvl1 value="Law & practice"></CorporateHeaderNavigationItemLvl1>
+		<CorporateHeaderNavigationItemLvl1
+			value="Law & practice"
+			onClick={() => console.log('redirect to Law & Practice')}
+		></CorporateHeaderNavigationItemLvl1>
 	</CorporateHeaderTabSection>
 );
 
