@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useContext, ReactNode, useMemo, createContext } from 'react';
 import { action } from '@storybook/addon-actions';
 import { CorporateHeader } from '..';
 import { useStyletron } from '../../../Themes';
@@ -75,15 +75,21 @@ const tabSection = (
 	</CorporateHeaderTabSection>
 );
 
-const LanguageSelector = ({ languageValue, onLanguageSelect }) => {
+const LanguageSelector = () => {
 	const [css] = useStyletron();
 	const [selectedValue, setSelectedValue] = useState<DropdownSelectorOptionObject[]>([]);
 
-	//TODO not working properly because of the hidden button functionality. Maybe with context.
+	const languageContext = useContext(LanguageContext);
+	if (!languageContext) {
+		throw new Error('LanguageContext is not provided');
+	}
+
+	const { language, setLanguage } = languageContext;
+
 	useEffect(() => {
-		if (selectedValue?.[0]?.id !== languageValue) {
+		if (language !== selectedValue?.[0]?.id) {
 			const selectedLanguage: DropdownSelectorOptionObject[] = [];
-			const languageObject = languages.find(language => language.id === languageValue);
+			const languageObject = languages.find(languageItem => languageItem.id === language);
 			if (languageObject) {
 				selectedLanguage.push({
 					id: languageObject?.id,
@@ -91,8 +97,9 @@ const LanguageSelector = ({ languageValue, onLanguageSelect }) => {
 					closedDisplayValue: languageObject?.shortLabel,
 				});
 			}
+			setSelectedValue(selectedLanguage);
 		}
-	}, [languageValue]);
+	}, [language]);
 
 	const languages = [
 		{
@@ -114,7 +121,7 @@ const LanguageSelector = ({ languageValue, onLanguageSelect }) => {
 
 	const onSelectHandler = value => {
 		setSelectedValue(value);
-		onLanguageSelect(value[0].id);
+		setLanguage(value?.[0]?.id);
 	};
 
 	return (
@@ -122,7 +129,6 @@ const LanguageSelector = ({ languageValue, onLanguageSelect }) => {
 			<DropdownSelector value={selectedValue} onSelect={onSelectHandler}>
 				{languages.map(language => (
 					<DropdownSelectorOption
-						selected={languageValue === language.id}
 						key={language.id}
 						value={language.id}
 						closedDisplayValue={language.shortLabel}
@@ -135,41 +141,51 @@ const LanguageSelector = ({ languageValue, onLanguageSelect }) => {
 	);
 };
 
+const LanguageContext = createContext<{
+	language: string;
+	setLanguage: React.Dispatch<React.SetStateAction<string>>;
+} | null>(null);
+
+const LanguageProvider = ({ children }: { children: ReactNode }) => {
+	const [language, setLanguage] = useState('fr_FR');
+
+	const value = useMemo(() => ({ language, setLanguage }), [language]);
+
+	return <LanguageContext.Provider value={value}>{children}</LanguageContext.Provider>;
+};
+
 export const _CorporateHeader = ({ ...args }: CorporateHeaderStandardProps) => {
 	const [css] = useStyletron();
-	const [language, setLanguage] = useState('fr_FR');
 
 	return (
 		<>
-			<CorporateHeader menuButtonLabel="Open menu" {...args}>
-				<CorporateHeaderLogoSection
-					title="EPO Service Name"
-					logoLabel="Logo icon"
-					onClick={event => action('logoClick')(event)}
-				/>
-				{tabSection}
-				<CorporateHeaderButtonSection>
-					<CorporateHeaderHideInMenuButtons>
-						<LanguageSelector
-							languageValue={language}
-							onLanguageSelect={languageValue => setLanguage(languageValue)}
-							key="header-language-selector"
-						/>
-					</CorporateHeaderHideInMenuButtons>
-					<CorporateHeaderSearch
-						placeholder="Search here"
+			<LanguageProvider>
+				<CorporateHeader menuButtonLabel="Open menu" {...args}>
+					<CorporateHeaderLogoSection
+						title="EPO Service Name"
+						logoLabel="Logo icon"
+						onClick={event => action('logoClick')(event)}
+					/>
+					{tabSection}
+					<CorporateHeaderButtonSection>
+						<CorporateHeaderHideInMenuButtons>
+							<LanguageSelector />
+						</CorporateHeaderHideInMenuButtons>
+						<CorporateHeaderSearch
+							placeholder="Search here"
 							searchButtonLabel="Search button"
-						onSearchEnter={query => action('searchInput')(query)}
-					>
-						<DropdownSelectorOption selected>Website</DropdownSelectorOption>
-						<DropdownSelectorOption value="Menu Item 1 value" closedDisplayValue="MI 1">
-							Menu Item 1
-						</DropdownSelectorOption>
-						<DropdownSelectorOption value="Menu Item 2 value">Menu Item 2</DropdownSelectorOption>
-						<DropdownSelectorOption value="Menu Item 3 value">Menu Item 3</DropdownSelectorOption>
-					</CorporateHeaderSearch>
-				</CorporateHeaderButtonSection>
-			</CorporateHeader>
+							onSearchEnter={query => action('searchInput')(query)}
+						>
+							<DropdownSelectorOption selected>Website</DropdownSelectorOption>
+							<DropdownSelectorOption value="Menu Item 1 value" closedDisplayValue="MI 1">
+								Menu Item 1
+							</DropdownSelectorOption>
+							<DropdownSelectorOption value="Menu Item 2 value">Menu Item 2</DropdownSelectorOption>
+							<DropdownSelectorOption value="Menu Item 3 value">Menu Item 3</DropdownSelectorOption>
+						</CorporateHeaderSearch>
+					</CorporateHeaderButtonSection>
+				</CorporateHeader>
+			</LanguageProvider>
 
 			<div
 				className={`p-l d-flex justify-content-between flex-wrap ${css({
