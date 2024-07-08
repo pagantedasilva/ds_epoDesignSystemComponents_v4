@@ -59,13 +59,6 @@ export default [
 				preserveModules: true,
 				preserveModulesRoot: 'src',
 			},
-			{
-				dir: distFolder,
-				format: 'esm',
-				sourcemap: true,
-				preserveModules: true,
-				preserveModulesRoot: 'src',
-			},
 		],
 		external: [externalPlugin(), ..._externals], // comented for UMD
 		preserveModules: true, // Important if we want to code split  // comented for UMD
