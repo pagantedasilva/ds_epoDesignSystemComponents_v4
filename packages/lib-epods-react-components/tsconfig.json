@@ -37,6 +37,9 @@
 		"**/*.spec.ts",
 		"src/**/storybook/**",
 		"**/*._stories.*",
-		"**/__test__/**"
+		"**/__test__/**",
+		"**/Drag-and-drop/**",
+		"**/Drag-and-drop-*/**",
+		"**/Dossier-number/**"
 	]
 }

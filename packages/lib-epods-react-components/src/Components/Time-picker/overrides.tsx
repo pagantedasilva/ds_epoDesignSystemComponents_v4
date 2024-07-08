@@ -195,8 +195,8 @@ export const overrides = (props: any, isExpanded: boolean, positive: boolean, ic
 			},
 		},
 		OptionContent: {
-			style: ({ $selected, $isHighlighted, $theme }: any) => {
-				return { ...(optionContentStyle($theme, $selected, $isHighlighted, props) as any) };
+			style: ({ $selected, $isHighlighted }) => {
+				return { ...optionContentStyle($selected, $isHighlighted, props) };
 			},
 		},
 		DropdownListItem: {

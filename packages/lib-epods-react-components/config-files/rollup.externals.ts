@@ -201,7 +201,6 @@ export const externals = [
 	'write-file-atomic',
 	'ws',
 	'yallist',
-
 	'yargs',
 	'yargs-parser',
 ];

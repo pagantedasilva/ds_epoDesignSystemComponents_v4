@@ -97,14 +97,14 @@ export interface ISharedOwnProps {
 
 	/**
 	 * A component rendered at the bottom of the dropdown pop-up
-	 */
+	 */ s;
 	dropdownBottomElement?: any;
 
 	/**
 	 * A custom method to get a display value for a dropdown option.
 	 * Type: ({option}) => option.label
 	 */
-	getOptionLabel?: ({ option: any }: any) => any;
+	getOptionLabel?: ({ option }: any) => any;
 }
 
 type ISharedExternalProps = TimePickerProps; // External libraries props shared between smart and dummy

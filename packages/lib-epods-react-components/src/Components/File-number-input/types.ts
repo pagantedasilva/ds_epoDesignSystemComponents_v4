@@ -18,7 +18,7 @@ export interface ISharedOwnProps {
 	 */
 	dossiers: string[];
 	/**
-	 * String for input placeholder 
+	 * String for input placeholder
 	 */
 	inputPlaceholder?: string;
 	/**
@@ -32,7 +32,7 @@ export interface ISharedOwnProps {
 	/**
 	 *  List placement (placement of baseui/popover )
 	 */
-	listPlacement?: PLACEMENT[keyof PLACEMENT]; 
+	listPlacement?: keyof typeof PLACEMENT;
 	/**
 	 * Callback called when user clicks outside
 	 */
@@ -62,11 +62,11 @@ export interface ISharedOwnProps {
 	 */
 	onButtonClick?: (inputValue) => void;
 	/**
-	 * Props send to baseui popover 
+	 * Props send to baseui popover
 	 */
 	popoverProps?: any;
 	/**
-	 * Props send to baseui button 
+	 * Props send to baseui button
 	 */
 	buttonProps?: any;
 	/**
@@ -86,7 +86,7 @@ export interface ISharedOwnProps {
 	 */
 	headerList?: ReactNode;
 	/**
-	 * Enables the context menu 
+	 * Enables the context menu
 	 */
 	enableContextMenu?: boolean;
 	/**
@@ -100,7 +100,7 @@ export interface ISharedOwnProps {
 	/**
 	 * Component sizes
 	 */
-	size?: "mini" | "compact" | "default";
+	size?: 'mini' | 'compact' | 'default';
 	/**
 	 * The max height of the list
 	 */
@@ -120,7 +120,7 @@ export interface ISharedOwnProps {
 	isErrorRightAligned?: boolean;
 	/**
 	 * Display error message as an overlay (default is true)
-	 * 
+	 *
 	 */
 	isErrorDisplayedAsOverlay?: boolean;
 }
