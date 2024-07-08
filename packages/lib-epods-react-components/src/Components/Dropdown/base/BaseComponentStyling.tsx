@@ -21,13 +21,13 @@ export const BaseComponentStyling = (props: any) => ({
 			return { ...rootStyle() };
 		},
 	},
-	/* BORDES AND COLORS */
+	/* BORDER AND COLORS */
 	ControlContainer: {
 		style: ({ $isFocused, $error, $theme, $disabled, $positive }: any) => {
 			const { readOnly = false } = props;
 
 			return {
-				...(dropdownStatusStyle($error, $positive, $isFocused, $disabled, $theme, readOnly) as any),
+				...(dropdownStatusStyle($error, $positive, $isFocused, $disabled, readOnly)),
 			};
 		},
 		props: { 'data-epo': `epo-dropdown-${meta.version}`, part: `epo-dropdown-${meta.version}` },
@@ -59,8 +59,8 @@ export const BaseComponentStyling = (props: any) => ({
 		style: ({ $theme }: any) => {
 			return {
 				cursor: props.preset === 'multi' ? 'pointer' : undefined,
-				...(valueContainerInputBadge(props) as any),
-				...(valueContainerPaddingStyles($theme, props) as any), // left paddings
+				...(valueContainerInputBadge(props) ),
+				...(valueContainerPaddingStyles( props) ), // left paddings
 				color: 'var(--epods--color-text-primary)',
 			};
 		},

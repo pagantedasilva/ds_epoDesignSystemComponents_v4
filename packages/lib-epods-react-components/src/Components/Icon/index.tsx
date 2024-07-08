@@ -1,8 +1,7 @@
 import React, { ReactNode } from 'react';
-import { lazy, Suspense } from 'react';
-import { sizes, colors } from './styles';
+import { useStyletron } from 'baseui'; // Not importing from theme to prevent circular dependency
+import { colors, sizes } from './styles';
 import { IIcon } from './types';
-import { useStyletron } from '../../Themes';
 
 export const _MIcon = React.forwardRef((props: Omit<IIcon, 'css'>, ref: any) => {
 	const { size = 'small', color = 'inherit', icon, className, ...rest } = props;

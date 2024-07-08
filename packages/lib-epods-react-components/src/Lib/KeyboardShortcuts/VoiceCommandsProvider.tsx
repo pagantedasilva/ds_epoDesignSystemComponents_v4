@@ -24,27 +24,27 @@ export type State = {
 
 export const VoiceCommandsContext = React.createContext<
 	| {
-		state: State;
-		setState: React.Dispatch<React.SetStateAction<State>>;
-		addRecognizedCommand: (command: RecognizedCommand) => void;
-		clearHistory: () => void;
-	}
+			state: State;
+			setState: React.Dispatch<React.SetStateAction<State>>;
+			addRecognizedCommand: (command: RecognizedCommand) => void;
+			clearHistory: () => void;
+	  }
 	| undefined
 >(undefined);
 
-export const VoiceCommandsProvider: React.FC = ({ children }) => {
+export const VoiceCommandsProvider = ({ children }) => {
 	const [state, setState] = React.useState<State>({
 		commands: {},
 		history: [],
 	});
 	const addRecognizedCommand = (command: RecognizedCommand) => {
-		setState(old => ({
+		setState((old) => ({
 			...old,
 			history: old.history.concat([command]),
 		}));
 	};
 	const clearHistory = () => {
-		setState(old => ({
+		setState((old) => ({
 			...old,
 			history: [],
 		}));
@@ -54,7 +54,7 @@ export const VoiceCommandsProvider: React.FC = ({ children }) => {
 	useKeyboardShortcut({
 		id: SHORTCUT_VOICE_SHORTCUT.id,
 		handler: () => {
-			setIsUiVisible(val => !val);
+			setIsUiVisible((val) => !val);
 		},
 	});
 	return (

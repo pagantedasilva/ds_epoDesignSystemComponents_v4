@@ -5,6 +5,7 @@
 		"declaration": true,
 		"declarationDir": "lib",
 		"target": "es6",
+		"outDir": "lib",
 		// "target": "es5",
 		// "lib": ["dom", "dom.iterable", "esnext"],
 		"lib": ["esnext", "dom"],
@@ -28,6 +29,17 @@
 		"types": ["node", "jest", "@testing-library/jest-dom", "resize-observer-browser"]
 	},
 	"include": ["src/**/*", "src/custom.d.ts"],
-	// "include": ["."],
-	"exclude": ["node_modules", "build", "storybook-static", "src/**/*.stories.tsx", "**/*.spec.ts"]
+	"exclude": [
+		"node_modules",
+		"build",
+		"storybook-static",
+		"src/**/*.stories.*",
+		"**/*.spec.ts",
+		"src/**/storybook/**",
+		"**/*._stories.*",
+		"**/__test__/**",
+		"**/Drag-and-drop/**",
+		"**/Drag-and-drop-*/**",
+		"**/Dossier-number/**"
+	]
 }
