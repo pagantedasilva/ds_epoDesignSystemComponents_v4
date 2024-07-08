@@ -158,6 +158,7 @@ export const _CorporateHeader = ({ ...args }: CorporateHeaderStandardProps) => {
 					</CorporateHeaderHideInMenuButtons>
 					<CorporateHeaderSearch
 						placeholder="Search here"
+							searchButtonLabel="Search button"
 						onSearchEnter={query => action('searchInput')(query)}
 					>
 						<DropdownSelectorOption selected>Website</DropdownSelectorOption>

@@ -51,6 +51,7 @@ export type CorporateHeaderNavigationItemTabProps = {
 export type CorporateHeaderSearchProps = {
 	children?: ReactElement<DropdownSelectorOptionProps> | ReactElement<DropdownSelectorOptionProps>[];
 	placeholder?: string;
+	searchButtonLabel: string;
 	onInputChange?: (query) => void;
 	onSearchEnter?: (query) => void;
 } & React.ComponentPropsWithRef<any>;

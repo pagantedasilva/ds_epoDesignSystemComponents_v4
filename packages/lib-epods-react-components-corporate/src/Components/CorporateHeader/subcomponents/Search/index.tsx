@@ -9,7 +9,15 @@ type DropdownSelectorOptionObject = { label: string; id: string };
 
 export const CorporateHeaderSearch = React.forwardRef(
 	(props: CorporateHeaderSearchProps, ref: ForwardedRef<HTMLElement>) => {
-		const { placeholder, onSearchEnter, onInputChange, children, className = '', ...rest } = props;
+		const {
+			placeholder,
+			onSearchEnter,
+			searchButtonLabel,
+			onInputChange,
+			children,
+			className = '',
+			...rest
+		} = props;
 		const [css] = useStyletron();
 		const containerRef = useRef<HTMLDivElement>(null);
 		const inputRef = useRef<HTMLInputElement>(null);
@@ -80,7 +88,12 @@ export const CorporateHeaderSearch = React.forwardRef(
 		return (
 			<div className={`${className} ${css({ ...rootStyles })}`} {...rest} ref={containerRef}>
 				<div className={css({ ...buttonStyles })}>
-					<Button theme="minimal" iconBefore="search" onClick={searchButtonFunction} />
+					<Button
+						theme="minimal"
+						iconBefore="search"
+						onClick={searchButtonFunction}
+						aria-label={searchButtonLabel}
+					/>
 				</div>
 
 				<div className={css({ ...inputWrapperStyles, ...(isActive ? activeStyles : inactiveStyles) })}>
