@@ -12,6 +12,11 @@ export type CorporateHeaderProps = {
 	menuButtonLabel: string;
 } & CorporateHeaderStandardProps;
 
+export type CorporateHeaderLogoProps = {
+	title?: string;
+	logoLabel: string;
+} & CorporateHeaderStandardProps;
+
 export type MenuItemProps = {
 	hideInMenu?: boolean;
 } & React.ComponentProps<'div'>;

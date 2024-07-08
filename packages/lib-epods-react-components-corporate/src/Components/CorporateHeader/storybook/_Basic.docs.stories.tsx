@@ -142,7 +142,11 @@ export const _CorporateHeader = ({ ...args }: CorporateHeaderStandardProps) => {
 	return (
 		<>
 			<CorporateHeader menuButtonLabel="Open menu" {...args}>
-				<CorporateHeaderLogoSection title="EPO Service Name" onClick={event => action('logoClick')(event)} />
+				<CorporateHeaderLogoSection
+					title="EPO Service Name"
+					logoLabel="Logo icon"
+					onClick={event => action('logoClick')(event)}
+				/>
 				{tabSection}
 				<CorporateHeaderButtonSection>
 					<CorporateHeaderHideInMenuButtons>

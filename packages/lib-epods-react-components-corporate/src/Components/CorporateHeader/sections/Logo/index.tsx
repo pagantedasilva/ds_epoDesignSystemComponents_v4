@@ -2,16 +2,24 @@ import { useStyletron } from '@epo/epods-react-components-neutral/src/Themes';
 import React, { ForwardedRef, useContext, MouseEventHandler, ReactNode } from 'react';
 import { CorporateHeaderFunctionalContext } from '../../contexts/Functional';
 import { CorporateHeaderMDBreakpoint, focusElementStyles } from '../../styles';
-import { CorporateHeaderStandardProps } from '../../types';
+import { CorporateHeaderLogoProps } from '../../types';
 import { EpoLogo } from './assets/EpoLogo';
 import { EpoLogoText } from './assets/EpoLogoText';
 import { rootStyles, titleStyles } from './styles';
 
-const WrapWithButton: React.FC<{ onClick?: MouseEventHandler; children: ReactNode }> = ({ onClick, children }) => {
+const WrapWithButton: React.FC<{ onClick?: MouseEventHandler; label: string; children: ReactNode }> = ({
+	onClick,
+	label,
+	children,
+}) => {
 	const [css] = useStyletron();
 	if (onClick) {
 		return (
-			<button className={css({ all: 'unset', cursor: 'pointer', ...focusElementStyles })} onClick={onClick}>
+			<button
+				className={css({ all: 'unset', cursor: 'pointer', ...focusElementStyles })}
+				aria-label={label}
+				onClick={onClick}
+			>
 				{children}
 			</button>
 		);
@@ -20,8 +28,8 @@ const WrapWithButton: React.FC<{ onClick?: MouseEventHandler; children: ReactNod
 };
 
 export const CorporateHeaderLogoSection = React.forwardRef(
-	(props: CorporateHeaderStandardProps, ref: ForwardedRef<HTMLElement>) => {
-		const { children, title, onClick, className = '', overrides, ...rest } = props;
+	(props: CorporateHeaderLogoProps, ref: ForwardedRef<HTMLElement>) => {
+		const { children, title, logoLabel, onClick, className = '', overrides, ...rest } = props;
 		const [css] = useStyletron();
 		const context = useContext(CorporateHeaderFunctionalContext);
 
@@ -81,7 +89,7 @@ export const CorporateHeaderLogoSection = React.forwardRef(
 				{...rest}
 				ref={ref}
 			>
-				<WrapWithButton onClick={onClick}>
+				<WrapWithButton onClick={onClick} label={logoLabel}>
 					<div className={css({ display: 'flex' })}>
 						<EpoLogo className={css({ ...leftLogoSize() })} />
 						<EpoLogoText className={css({ ...rightLogoSize() })} />
