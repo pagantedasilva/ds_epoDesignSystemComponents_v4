@@ -97,7 +97,7 @@ export interface ISharedOwnProps {
 
 	/**
 	 * A component rendered at the bottom of the dropdown pop-up
-	 */ s;
+	 */
 	dropdownBottomElement?: any;
 
 	/**
