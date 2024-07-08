@@ -71,10 +71,7 @@ const tabSection = (
 			</CorporateHeaderNavigationItemLvl2>
 			<CorporateHeaderNavigationItemLvl2 value="2-2 item"></CorporateHeaderNavigationItemLvl2>
 		</CorporateHeaderNavigationItemLvl1>
-		<CorporateHeaderNavigationItemLvl1
-			value="Law & practice"
-			onClick={() => console.log('redirect to Law & Practice')}
-		></CorporateHeaderNavigationItemLvl1>
+		<CorporateHeaderNavigationItemLvl1 value="Law & practice"></CorporateHeaderNavigationItemLvl1>
 	</CorporateHeaderTabSection>
 );
 
@@ -144,7 +141,7 @@ export const _CorporateHeader = ({ ...args }: CorporateHeaderStandardProps) => {
 
 	return (
 		<>
-			<CorporateHeader {...args}>
+			<CorporateHeader menuButtonLabel="Open menu" {...args}>
 				<CorporateHeaderLogoSection title="EPO Service Name" onClick={event => action('logoClick')(event)} />
 				{tabSection}
 				<CorporateHeaderButtonSection>

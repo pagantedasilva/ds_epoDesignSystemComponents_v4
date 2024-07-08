@@ -8,6 +8,10 @@ export type CorporateHeaderStandardProps = {
 	};
 } & React.ComponentPropsWithRef<any>;
 
+export type CorporateHeaderProps = {
+	menuButtonLabel: string;
+} & CorporateHeaderStandardProps;
+
 export type MenuItemProps = {
 	hideInMenu?: boolean;
 } & React.ComponentProps<'div'>;

@@ -5,7 +5,7 @@ import { CorporateHeaderMenuContext } from './contexts/Menu';
 import { CorporateHeaderFunctionalContext } from './contexts/Functional';
 import { CorporateHeaderMenu } from './sections/Menu';
 import { rootInnerStyles, rootStyles, rootWrapperStyles } from './styles';
-import { CorporateHeaderNavigationItemProps, CorporateHeaderStandardProps } from './types';
+import { CorporateHeaderNavigationItemProps, CorporateHeaderStandardProps, CorporateHeaderProps } from './types';
 import CorporateHeaderRootBorderBottom from './views/RootBorderBottom';
 import { CorporateHeaderMenuButtons } from './sections/Menu/Buttons';
 import CorporateHeaderHamburgerButton from './views/HamburgerButton';
@@ -27,19 +27,17 @@ export const CorporateHeaderContext = createContext<{
 	setSelectedLevel2Props: React.Dispatch<React.SetStateAction<CorporateHeaderNavigationItemProps>>;
 } | null>(null);
 
-export const CorporateHeader = React.forwardRef(
-	(props: CorporateHeaderStandardProps, ref: ForwardedRef<HTMLElement>) => {
-		return (
-			<CorporateHeaderContextProvider>
-				<CorporateHeaderWithProvider {...props} ref={ref} />
-			</CorporateHeaderContextProvider>
-		);
-	},
-);
+export const CorporateHeader = React.forwardRef((props: CorporateHeaderProps, ref: ForwardedRef<HTMLElement>) => {
+	return (
+		<CorporateHeaderContextProvider>
+			<CorporateHeaderWithProvider {...props} ref={ref} />
+		</CorporateHeaderContextProvider>
+	);
+});
 
 export const CorporateHeaderWithProvider = React.forwardRef(
 	(props: CorporateHeaderStandardProps, ref: ForwardedRef<HTMLElement>) => {
-		const { children, className = '', overrides, ...rest } = props;
+		const { children, menuButtonLabel, className = '', overrides, ...rest } = props;
 		const [css] = useStyletron();
 		const internalRef = useRef<HTMLElement>(null);
 		useImperativeHandle(
@@ -119,7 +117,7 @@ export const CorporateHeaderWithProvider = React.forwardRef(
 						{children}
 					</div>
 					<CorporateHeaderHamburgerButton
-						ariaLabel={'Open menu button'}
+						ariaLabel={menuButtonLabel}
 						opened={isOpened}
 						scrolled={isScrolled}
 						onToggle={() => setIsOpened(lastState => !lastState)}
