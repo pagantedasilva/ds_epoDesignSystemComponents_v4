@@ -56,7 +56,7 @@ export interface ISharedOwnProps {
 	 */
 	learnMoreLinkLabel?: string;
 	/**
-	 * Don't display checkbox value
+	 * Check checkbox value when firstUsage is true
 	 */
 	displayCheckboxValue?: boolean;
 	/**

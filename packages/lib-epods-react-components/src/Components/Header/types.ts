@@ -3,14 +3,6 @@ import { ReactNode } from 'react';
 // Dummy and Smart shared props
 export interface ISharedOwnProps {
 	/**
-	 * Defines id of the header component
-	 */
-	//id?: string;
-	/**
-	 * Defines the icon as ReactNode
-	 */
-	//icon?: ReactNode;
-	/**
 	 * Defines the src of the image
 	 */
 	logo?: string;
@@ -23,10 +15,6 @@ export interface ISharedOwnProps {
 	 */
 	appName?: ReactNode;
 	/**
-	 * Defines the header actions
-	 */
-	headerActions?: any[];
-	/**
 	 * Defines the menu as ReactNode
 	 */
 	globalMenu?: ReactNode | boolean;
@@ -34,10 +22,6 @@ export interface ISharedOwnProps {
 	 * Defines the onClick event for menu
 	 */
 	onClickGlobalMenu?: (event: MouseEvent) => void;
-	/**
-	 * Defines the menu as ReactNode
-	 */
-	//menuClass?: string;
 	/**
 	 * Defines the left side of the (e.g. navigation)
 	 */
@@ -63,7 +47,7 @@ export interface ISharedOwnProps {
 	 */
 	className?: string;
 	/**
-	 * 
+	 * Size of the header
 	 */
 	size?: 'default' | 'compact'
 }
