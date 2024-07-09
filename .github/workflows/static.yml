@@ -12,7 +12,7 @@ on:
 
 # Sets permissions of the GITHUB_TOKEN to allow deployment to GitHub Pages
 permissions:
-  contents: read
+  contents: write
   pages: write
   id-token: write
 
@@ -52,10 +52,9 @@ jobs:
             buildCmds: NODE_OPTIONS="--max-old-space-size=8192" npm run install-all && npm run lib-react-ui:build-prod && npm run lib-ckeditor-build:build-prod && npm run lib-ckeditor-component:build-prod && npm run lib-react-ui:build-storybook
           build-tool: ${{env.buildTool}}
       - name: Upload artifact
-        uses: actions/upload-pages-artifact@v2
+        uses: peaceiris/actions-gh-pages@v4
+        if: github.ref == 'refs/heads/develop'
         with:
-          # Upload docs
-          path: "./packages/lib-epods-react-components/.out"
-      - name: Deploy to GitHub Pages
-        id: deployment
-        uses: actions/deploy-pages@v2
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: "./packages/lib-epods-react-components/.out"
+          keep_files: true

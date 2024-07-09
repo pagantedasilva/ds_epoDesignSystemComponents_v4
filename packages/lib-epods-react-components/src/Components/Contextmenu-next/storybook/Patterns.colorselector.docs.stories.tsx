@@ -1,15 +1,14 @@
-import { PlaceholderComponent, playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
-import { Primary, Stories } from '@storybook/addon-docs/blocks';
-import React, { MouseEvent, useState } from 'react';
-import { ContextFooter, ContextMenu, ContextMenuItem, TagSubMenu, useContextMenu } from '..';
-import { List, BasicItem, SplitItem, SubListItem } from '../../List';
-import { RadioGroup } from '../../Radio-group';
-import { Radio } from '../../Radio';
-import { Slider } from '../../Slider';
-import { Theme, useStyletron } from '../../../Themes';
+import { Primary } from '@storybook/addon-docs/blocks';
+import React, { useState } from 'react';
+import { ContextMenu, ContextMenuItem, TagSubMenu, useContextMenu } from '..';
 import { ArrowDirection, FocusManager } from '../../../Lib/FocusManager';
-import { Button } from '../../Button';
-import { FilterList } from '../../../Icons/FilterList'
+import { useStyletron } from '../../../Themes';
+import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
+import { SplitItem } from '../../List';
+import { Item } from '../../ItemList/components/Item';
+import { DropdownButton } from '../../Dropdown-button';
+import { MIcon } from '../../Icon';
+import ReactFocusLock from 'react-focus-lock';
 export default {
 	title: 'Overlays/ContextMenu/Patterns/Colour Selector',
 	component: ContextMenu,
@@ -154,23 +153,23 @@ const ColorSelectorOption = React.memo(({ onSave, ..._aprops }: any) => {
 			<div style={{ width: '200px' }}></div>
 			<FocusManager direction={ArrowDirection.UpDown}>
 				<ContextMenuItem>
-					<SplitItem
-						label={val}
-						icon={
-							<div
-								className={css({
-									height: '18px',
-									width: '18px',
-									minWidth: '18px',
-									borderRadius: '9px',
-									marginRight: 'var(--epods--space-inset-s)',
-									backgroundColor: valCode || 'transparent',
-								})}></div>}
-						subItemContent={
-							<TagSubMenu tags={tags} onClick={handleClick} onCreateTag={handleCreateTag} />
-						}
-						subItemPosition="rightTop"
+				<ReactFocusLock persistentFocus autoFocus>
+					<Item
+						id="colorpicker"
+						label={<div className="d-flex align-items-center">
+							<MIcon icon="palette" color={valCode || 'inherit'} className="mr-s" />
+							{val}
+						</div>}
+						customActions={<DropdownButton
+							size="mini"
+							theme="tertiary-phantom"
+							buttonClassName="mr-xs force-square-height-based"
+							focusInset
+							nestedComponent={<TagSubMenu tags={tags} onClick={handleClick} onCreateTag={handleCreateTag} />}
+						/>}
+
 					/>
+					</ReactFocusLock>
 				</ContextMenuItem>
 			</FocusManager>
 		</ContextMenu>
@@ -179,14 +178,15 @@ const ColorSelectorOption = React.memo(({ onSave, ..._aprops }: any) => {
 
 export const ColourSelector = () => {
 	const { menuProps, onContextMenu, visibleOnPosition } = useContextMenu({ onShow, onHide });
-	function onShow() { console.log('Show'); }
-	function onHide() { console.log('Hide'); }
+	const contextualRef = React.useRef<any>()
+	function onShow() { }
+	function onHide() { contextualRef.current.focus() }
 
 	const [toast, setToast] = useState<any>("");
 
 	return (
 		<div style={{ height: '550px' }}>
-			<h4 style={{ color: toast }} onContextMenu={onContextMenu}>Right-click to see the menu</h4>
+			<h4 style={{ color: toast }} tabIndex={0} onContextMenu={onContextMenu} ref={contextualRef}>Right-click to see the menu</h4>
 
 			<ColorSelectorOption onHide={onHide} menuProps={menuProps} onSave={(data: any) => setToast(data)} />
 		</div>

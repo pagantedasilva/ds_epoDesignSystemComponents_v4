@@ -23,7 +23,8 @@ export interface ISharedOwnProps {
 		| 'tertiary-phantom'
 		| 'toggle-phantom'
 		| 'inverted'
-		| 'minimal-inverted';
+		| 'minimal-inverted'
+		| 'input';
 	/**
 	 * Text within the button
 	 */
@@ -64,6 +65,7 @@ export interface ISharedOwnProps {
 	ellipsis?: boolean;
 	hideLabel?: boolean;
 	focusInset?: boolean;
+	navigationStyle?: boolean;
 }
 
 type ISharedExternalProps = Omit<ButtonProps, 'shape'>; // External libraries props shared between smart and dummy

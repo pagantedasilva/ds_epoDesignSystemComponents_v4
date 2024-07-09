@@ -1,7 +1,12 @@
 import { Theme } from '../../Themes/themeProvider/ThemeProvider';
 import { TPhaseColors, TProcedureLanguageColors } from './types';
-import { focusRing, focusRingOutline } from '../../Themes/base/focusRing';
+import { focusRing } from '../../Themes/base/focusRing';
 import { borderColor, borderStyle, borderWidth } from '../../Utilities/utils/Theming';
+
+/**
+ * UX team recommends to use a fixed padding 
+ */
+const topBottomPadding = '4px';
 
 export const applicationPhaseStyle = (phase: string, theme: typeof Theme) => {
 	const { label, ...rest } = getPhaseDetails(phase, theme);
@@ -12,8 +17,8 @@ export const applicationPhaseStyle = (phase: string, theme: typeof Theme) => {
 		fontWeight: 'normal',
 		borderTopLeftRadius: theme.applicationNumber.phaseBorderTopLeftRadius,
 		borderBottomLeftRadius: theme.applicationNumber.phaseBorderBottomLeftRadius,
-		paddingTop: theme.applicationNumber.phaseTopPadding,
-		paddingBottom: theme.applicationNumber.phaseBottomPadding,
+		paddingTop: topBottomPadding,
+		paddingBottom: topBottomPadding,
 		paddingLeft: theme.applicationNumber.phaseLeftPadding,
 		paddingRight: theme.applicationNumber.phaseRightPadding,
 		fontSize: theme.applicationNumber.fontSize,
@@ -34,8 +39,8 @@ export const applicationLanguageStyle = (procedureCode: string, theme: typeof Th
 		fontWeight: 'normal',
 		borderTopRightRadius: theme.applicationNumber.languageBorderTopRightRadius,
 		borderBottomRightRadius: theme.applicationNumber.languageBorderBottomRightRadius,
-		paddingTop: theme.applicationNumber.languageTopPadding,
-		paddingBottom: theme.applicationNumber.languageBottomPadding,
+		paddingTop: topBottomPadding,
+		paddingBottom: topBottomPadding,
 		paddingLeft: theme.applicationNumber.languageLeftPadding,
 		paddingRight: theme.applicationNumber.languageRightPadding,
 		fontSize: theme.applicationNumber.fontSize,

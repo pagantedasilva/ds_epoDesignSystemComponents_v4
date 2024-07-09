@@ -109,9 +109,9 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 									)}
 									{textToShow}
 								</div>
-								:  
+								:
 								<div>{props.text}</div>
-							 }
+							}
 						</div>
 						<div className={`${css(staticBodyContentStyle)} ${props.linkOnFooter && css(staticBodyContentStyleBlock)}`}>
 							<div className={css(snackbarLinkStyle)}>
