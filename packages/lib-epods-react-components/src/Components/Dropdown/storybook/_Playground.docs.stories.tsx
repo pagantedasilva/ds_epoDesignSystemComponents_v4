@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { FormControl } from '../../Form-control';
 import { Dropdown, DropdownProps } from '..';
+import { View as DDropdown } from '../view';
 import { useStyletron } from '../../../Themes';
 import { Value } from '../types';
 import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
@@ -33,6 +34,16 @@ export const PlaygroundLite = ({ positive, error, disabled, size, ...args }: Dro
 		{ label: 'Aquamarine', id: '#7FFFD4' },
 		{ label: 'Azure', id: '#F0FFFF' },
 		{ label: 'Beige', id: '#F5F5DC' },
+		{ label: 'Red', id: '#FAEBD8' },
+		{ label: 'Blue', id: '#00FFF8' },
+		{ label: 'Green', id: '#7FFFD8' },
+		{ label: 'Purple', id: '#F0FFF8' },
+		{ label: 'Black', id: '#F5F5D8' },
+		{ label: 'Light-blue', id: '#FAEBD1' },
+		{ label: 'Yellow', id: '#00FFF1' },
+		{ label: 'Orange', id: '#7FFFD1' },
+		{ label: 'Violet', id: '#F0FFF1' },
+		{ label: 'Cyan', id: '#F5F5D1' },
 	];
 	return (
 		<div
@@ -58,16 +69,28 @@ export const PlaygroundLite = ({ positive, error, disabled, size, ...args }: Dro
 					{...args}
 					error={error}
 					size={size}
-					className={css({ maxWidth: '400px' })}
+					className={css({ maxWidth: '300px' })}
 					id="epo-dropdown-97586"
 					value={value}
-					onChange={params => setValue(params.value)}
+					onChange={params => {
+						setValue(params.value)
+						console.log(params.value)
+					}}
+					onInputChange={(value) => {console.log(value.target?.value)}}
 					options={options}
-					itemAfter={
-						<div className={css({ textAlign: 'center' })}>
-							<Link href="#">See all results</Link>
-						</div>
-					}
+					escapeClearsValue	
+					onBlurResetsInput
+					backspaceRemoves
+					onSelectResetsInput	
+					maxDropdownHeight='min(50vh, 500px)'
+					overrides={{
+						DropdownContainer: {
+							style: {
+								minWidth: '400px',
+							}
+						},
+
+					}}
 				></Dropdown>
 			</FormControl>
 		</div>
