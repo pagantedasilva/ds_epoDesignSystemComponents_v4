@@ -1,37 +1,46 @@
-import React, { useState, forwardRef } from 'react';
+import React, { useState } from 'react';
 import { Button } from '../../../Components/Button/index';
-import * as styles from './stylesConstants';
+import { headerShortcuts } from '../../../Components/Header-next/index';
+import { EPOLogoBase64 } from '../../../Components/Header/EPOLogo';
+import { Header } from '../../../Components/Header/index';
+import { KeyboardShortcutsProvider } from '../../../Lib/KeyboardShortcuts/KeyboardShortcutsProvider';
+import * as styles from './styleConstants';
 import './styles.scss';
 import { IDummyProps } from './types';
 
-export const View = forwardRef<HTMLDivElement, IDummyProps>((props, ref) => {
-	const { showSidebarProp, sideBarContent, primaryContent, secondaryContent } = props;
-	const [showSidebar, setShowSidebar] = useState<boolean>(showSidebarProp);
-
-	const toggleSidebar = () => setShowSidebar(prev => !prev);
+export const View = React.forwardRef((props: IDummyProps, ref: any) => {
+	const [showSidebar, setShowSidebar] = useState<boolean>(props.showSidebarProp);
 
 	return (
 		<div ref={ref} className="responsiveLayout">
-			<div className="p-m border-bottom">
-				<Button theme="minimal" iconBefore="menu" onClick={toggleSidebar} size="large" />
-			</div>
+			<Header
+				logo={EPOLogoBase64}
+				appName={props.appName}
+				leftSide={<Button iconBefore="menu" />}
+				globalMenu={<Button iconBefore="menu" />}
+				onClickGlobalMenu={() => setShowSidebar(value => !value)}
+				zIndex={9999}
+				className="header"
+			/>
 			<div className="my-layout" style={styles.myLayoutStyle}>
-				{showSidebar && (
+				{showSidebar ? (
 					<>
 						<div className="sidebar" style={styles.sidebarStyle}>
-							{sideBarContent}
+							Sidebar contenido
 						</div>
 						<div className="hidden-sidebar" style={styles.sidebarStyle}>
-							{sideBarContent}
+							Sidebar contenido
 						</div>
 					</>
+				) : (
+					<></>
 				)}
 				<div className="content" style={styles.contentStyle}>
-					{primaryContent}
+					Contenido principal
 				</div>
 				<div className="separation" style={styles.separationStyle}></div>
 				<div className="side-content" style={styles.sideContentStyle}>
-					{secondaryContent}
+					Contenido tercera columna
 				</div>
 			</div>
 		</div>

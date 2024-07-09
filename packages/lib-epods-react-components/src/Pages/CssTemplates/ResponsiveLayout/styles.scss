@@ -3,6 +3,10 @@
     flex-direction: column;
     height: 100vh;
 
+    .header {
+        padding: 5px 0;
+    }
+
     .my-layout {
         flex-grow: 1;
         display: flex;
@@ -13,7 +17,7 @@
         .sidebar {
             flex: 0 0 280px;
             background-color: var(--epods--color-corporate-cool-grey-97);
-            border-right: 1px solid var(--epods--color-corporate-cool-grey-87);
+            border-right: 2px solid var(--epods--color-corporate-cool-grey-87);
         }
 
         .hidden-sidebar {
@@ -22,26 +26,26 @@
             position: absolute;
             background-color: var(--epods--color-corporate-cool-grey-97);
             display: none;
-            border-right: 1px solid var(--epods--color-corporate-cool-grey-87);
+            border-right: 2px solid var(--epods--color-corporate-cool-grey-87);
         }
 
         .content {
             flex: 20 1 auto;
             max-width: 820px;
-            background-color: var(--epods--color-corporate-cool-grey-0);
+            background-color: lightgreen;
         }
 
         .separation {
             flex: 1 20 auto;
             min-width: 0;
             max-width: 160px;
-            background-color: var(--epods--color-corporate-cool-grey-97);
+            background-color: lightcoral;
         }
 
         .side-content {
             flex: 20 1 auto;
             max-width: 772px;
-            background-color: var(--epods--color-corporate-cool-grey-97);
+            background-color: lightyellow;
             padding: 0 24px;
         }
 
