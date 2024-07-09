@@ -15,6 +15,7 @@ export const ContextMenu = forwardRef(({
     size = "default",
     style,
     textDisplayMode = 'truncated',
+    zIndex = 'var(--epods--zindex-context-menu)',
     ...rest
 }: ContextMenuProps, ref: ForwardedRef<HTMLDivElement>) => {
     const [css] = useStyletron();
@@ -30,7 +31,7 @@ export const ContextMenu = forwardRef(({
         minWidth: '200px',
         backgroundColor: 'var(--epods--color-bg-third-elevation)',
         padding: '0px 0px',
-        zIndex: 'var(--epods--zindex-context-menu)',
+        zIndex,
     });
 
     const menuStyle: StyleObject = {
