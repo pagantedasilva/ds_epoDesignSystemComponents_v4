@@ -89,7 +89,6 @@ export const parameters = {
 				'Overlays',
 				'Filters',
 				'Experimental',
-				'CssTemplate',
 				'CssFramework',
 				'Drupal',
 			],

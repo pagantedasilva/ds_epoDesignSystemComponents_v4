@@ -2,7 +2,7 @@ import React from 'react';
 import { Grid, CardBasicExample, DisplayIndicator } from './utils'
 
 export default {
-	title: 'CssFramework/Grid/Responsive 10',
+	title: 'CssFramework/Grid/Responsive 1',
 	parameters: {
 		docs: {
 			page: () => (
@@ -27,14 +27,14 @@ export default {
 						}
                         `}
 					</style>
-					<Responsive10 />
+					<Responsive1 />
 				</div>
 			),
 		},
 	},
 };
 
-export const Responsive10 = () => {
+export const Responsive1 = () => {
 
 	return (
 		<DisplayIndicator>
