@@ -25,6 +25,7 @@
 		"lib-react-ui-corporate:build-prod": "lerna run build-prod --scope=@epo/epods-react-components-corporate --stream",
 		"lib-react-ui-itc:build-prod": "lerna run build-prod --scope=@epo/epods-react-components-itc --stream",
 		"lib-react-ui:build-css": "lerna run build-css --scope=@epo/epods-react-components-neutral --stream",
+		"lib-react-ui-corporate:build-css": "lerna run build-css --scope=@epo/epods-react-components-corporate --stream",
 		"lib-react-ui:storybook": "lerna run storybook --scope=@epo/epods-react-components-neutral --stream",
 		"lib-react-ui-corporate:storybook": "lerna run storybook --scope=@epo/epods-react-components-corporate --stream",
 		"lib-react-ui-itc:storybook": "lerna run storybook --scope=@epo/epods-react-components-itc --stream",
