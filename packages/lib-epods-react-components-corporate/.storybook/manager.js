@@ -4,9 +4,9 @@ import EpoTheme from './epoTheme';
 //* SERVE
 import '../lib/CSS/sizing.min.css'; // root
 import '../lib/CSS/color-palette.min.css'; // root
-import '@epo/epods-react-components-neutral/lib/CSS/fontface-neutral.min.css';
-import '@epo/epods-react-components-neutral/lib/CSS/typography.min.css';
-import '@epo/epods-react-components-neutral/lib/CSS/utilities.min.css';
+import '@epo/epods-react-components/lib/CSS/fontface-neutral.min.css';
+import '@epo/epods-react-components/lib/CSS/typography.min.css';
+import '@epo/epods-react-components/lib/CSS/utilities.min.css';
 import './dark.css'
 import { themes } from '@storybook/theming';
 /*/ // BUILD

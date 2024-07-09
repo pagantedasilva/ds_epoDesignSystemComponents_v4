@@ -1,8 +1,8 @@
 import React from 'react';
 
 import { FormCard, FormCardHeader, FormCardItemLabel, FormCardItemValue, FormCardList } from '../FormCard';
-import { Toggle } from '@epo/epods-react-components-neutral/src/Components/Toggle';
-import { useStyletron } from '@epo/epods-react-components-neutral/src/Themes';
+import { Toggle } from '@epo/epods-react-components/src/Components/Toggle';
+import { useStyletron } from '@epo/epods-react-components/src/Themes';
 
 export default {
 	title: 'Information/FormCard',
