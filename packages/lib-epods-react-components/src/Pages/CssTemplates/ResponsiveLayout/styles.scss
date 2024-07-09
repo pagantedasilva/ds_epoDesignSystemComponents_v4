@@ -1,75 +1,58 @@
-.responsiveLayout {
+.my-layout {
     display: flex;
-    flex-direction: column;
-    height: 100vh;
+    flex-wrap: nowrap;
+    overflow: hidden;
 
-    .header {
-        padding: 5px 0;
+    .closing-sidebar {
+        display: none;
     }
 
-    .my-layout {
-        flex-grow: 1;
-        display: flex;
-        flex-direction: row;
-        flex-wrap: nowrap;
-        overflow: hidden;
+    .sidebar {
+        flex: 0 0 280px;
+        background-color: lightblue;
+    }
 
-        .sidebar {
-            flex: 0 0 280px;
-            background-color: var(--epods--color-corporate-cool-grey-97);
-            border-right: 2px solid var(--epods--color-corporate-cool-grey-87);
-        }
+    .content {
+        flex: 20 1 auto;
+        max-width: 820px;
+        background-color: lightgreen;
+    }
 
-        .hidden-sidebar {
-            z-index: 10;
-            width: 280px;
-            position: absolute;
-            background-color: var(--epods--color-corporate-cool-grey-97);
-            display: none;
-            border-right: 2px solid var(--epods--color-corporate-cool-grey-87);
-        }
+    .separation {
+        flex: 1 20 auto;
+        min-width: 0;
+        max-width: 160px;
+        background-color: lightcoral;
+    }
 
-        .content {
-            flex: 20 1 auto;
-            max-width: 820px;
-            background-color: lightgreen;
-        }
+    .side-content {
+        flex: 20 1 auto;
+        max-width: 772px;
+        background-color: lightyellow;
+        padding-left: 24px;
+        padding-right: 24px;
+    }
 
+    @media (max-width: 1600px) {
         .separation {
-            flex: 1 20 auto;
-            min-width: 0;
-            max-width: 160px;
-            background-color: lightcoral;
-        }
-
-        .side-content {
-            flex: 20 1 auto;
-            max-width: 772px;
-            background-color: lightyellow;
-            padding: 0 24px;
-        }
-
-        @media (max-width: 1600px) {
-            .separation {
-                display: none;
-            }
-        }
-
-        @media (max-width: 960px) {
-            .side-content {
-                display: none;
-            }
-        }
-
-        @media (max-width: 768px) {
-            .sidebar {
-                display: none;
-            }
-
-            .hidden-sidebar,
-            .closing-sidebar {
-                display: block;
-            }
+            display: none;
         }
     }
+
+    @media (max-width: 960px) {
+        .side-content {
+            display: none;
+        }
+    }
+
+    @media (max-width: 768px) {
+        .sidebar {
+            display: none;
+        }
+
+        .closing-sidebar {
+            display: block;
+        }
+    }
+
 }
