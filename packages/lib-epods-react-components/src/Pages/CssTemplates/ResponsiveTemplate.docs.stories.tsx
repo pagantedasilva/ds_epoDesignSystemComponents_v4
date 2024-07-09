@@ -11,12 +11,6 @@ export default {
 			description: 'Title displayed in the header of the layout.',
 			control: { type: 'text' },
 		},
-		showSidebarProp: {
-			type: { name: 'boolean' },
-			defaultValue: true,
-			description: 'Toggle to show or hide the sidebar.',
-			control: { type: 'boolean' },
-		},
 		sideBarContent: {
 			type: { name: 'object' },
 			defaultValue: <p className="p-m">This is the sidebar</p>,
@@ -47,7 +41,6 @@ const Template = (args: ResponsiveLayoutProps) => (
 export const ResponsiveTemplate = Template.bind({});
 ResponsiveTemplate.args = {
 	headerTitle: 'This is a title',
-	showSidebarProp: true,
 	sideBarContent: <p className="p-m">This is the sidebar</p>,
 	primaryContent: <p className="p-m">This is the primary content</p>,
 	secondaryContent: <p className="p-m">This is the secondary content</p>,
