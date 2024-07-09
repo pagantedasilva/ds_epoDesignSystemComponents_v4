@@ -123,15 +123,12 @@ export const CheckboxCustomIcon = styled<ICheckboxCustomIcon, 'i', any>(
 
 export const CheckboxRoot = ($theme: any, props: any, checked: boolean, isfocused: boolean) => {
 	const aligment = props.labelPlacement === 'left' ? { justifyContent: 'end' } : {};
-	console.log("isItemList", isfocused)
 	const itemList = props.isListItem ? {
 		borderWidth: '1px',
 		borderStyle: 'solid',
 		borderRadius: '4px',
-		borderColor: isfocused ? 'var(--epods--color-border-active)' : 'transparent',
-		backgroundColor: isfocused
-				? 'var(--epods--color-bg-tertiary-active)'
-				: 'transparent',
+		borderColor: isfocused ? 'var(--epods--color-border-active) !important' : 'transparent',
+		backgroundColor: 'transparent',
 		outline: 'none',
 		paddingLeft: 'var(--epods--space-inset-s)',
 		paddingRight: 'var(--epods--space-inset-s)',
@@ -144,8 +141,8 @@ export const CheckboxRoot = ($theme: any, props: any, checked: boolean, isfocuse
 			borderWidth: '1px',
 			borderStyle: 'solid',
 			borderRadius: '4px',
-			borderColor: 'var(--epods--color-border-active)',
-			backgroundColor: 'var(--epods--color-bg-tertiary-active)',
+			borderColor: 'transparent',
+			backgroundColor: 'var(--epods--color-bg-visited)',
 			outline: 'none',
 			paddingLeft: 'var(--epods--space-inset-s)',
 			paddingRight: 'var(--epods--space-inset-s)',

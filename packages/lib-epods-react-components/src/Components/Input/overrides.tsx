@@ -1,5 +1,5 @@
 import React from 'react';
-import { focusRing } from '../../Themes/base/focusRing';
+import { focusRing, focusRingInset } from '../../Themes/base/focusRing';
 import { getBaseCustomProps, getFormCustomProps } from '../../Utilities/types/SharedProps';
 import { Button } from '../Button';
 import { MIcon } from '../Icon';
@@ -135,7 +135,7 @@ export const overrides = (props: IDummyProps, dataProps: any, dataAria: any, noD
 				return (
 					<Tooltip content="Show password">
 						<span>
-							<Button {...args} theme="tertiary-phantom" aria-label="Show password" />
+							<Button {...args} theme="tertiary-phantom" aria-label="Show password" focusInset />
 						</span>
 					</Tooltip>
 				);
@@ -145,7 +145,7 @@ export const overrides = (props: IDummyProps, dataProps: any, dataAria: any, noD
 					// Todo: not working :(
 					paddingLeft: '9px',
 					paddingRight: '9px',
-					':focus': focusRing,
+					':focus': focusRingInset,
 				};
 			},
 		},

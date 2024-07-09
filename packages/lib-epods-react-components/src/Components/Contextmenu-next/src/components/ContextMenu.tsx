@@ -14,8 +14,8 @@ export const ContextMenu = forwardRef(({
     closeOnClick = false,
     size = "default",
     style,
-    textDisplayMode = 'truncated',
     zIndex = 'var(--epods--zindex-context-menu)',
+    textDisplayMode = 'wrapped',
     ...rest
 }: ContextMenuProps, ref: ForwardedRef<HTMLDivElement>) => {
     const [css] = useStyletron();
