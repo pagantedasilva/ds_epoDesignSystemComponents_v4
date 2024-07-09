@@ -1,14 +1,11 @@
 import React, { useState } from 'react';
-import { FormControl } from '../../Form-control';
 import { Dropdown, DropdownProps } from '..';
-import { View as DDropdown } from '../view';
 import { useStyletron } from '../../../Themes';
+import { FormControl } from '../../Form-control';
 import { Value } from '../types';
-import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
-import { Link } from '../../Link';
 
+import { ArgsTable, PRIMARY_STORY, Primary } from '@storybook/addon-docs/blocks';
 import { Decorator } from '../../../Utilities/Storybook/DocsDecorator';
-import { Primary, ArgsTable, PRIMARY_STORY } from '@storybook/addon-docs/blocks';
 import { examplesJson, infoDescription } from './config/DocsConfig';
 import { argTypes } from './config/argTypes';
 
