@@ -2,8 +2,26 @@ import { ReactNode } from 'react';
 
 // Dummy and Smart shared props
 export interface ISharedOwnProps {
+	/**
+	 * Indicates whether the sidebar should be displayed.
+	 */
 	showSidebarProp: boolean;
-	appName: string;
+	/**
+	 * The title of the header.
+	 */
+	headerTitle: string;
+	/**
+	 * The content to be displayed in the sidebar.
+	 */
+	sideBarContent: ReactNode;
+	/**
+	 * The main content to be displayed in the primary area of the layout.
+	 */
+	primaryContent: ReactNode;
+	/**
+	 * The secondary content to be displayed in the layout.
+	 */
+	secondaryContent: ReactNode;
 }
 
 /**
@@ -37,5 +55,4 @@ export type IDummyProps = ISharedOwnProps & ISharedExternalProps; // & ISmartOwn
  * Types for event handlings
  * ---------------------------------
  */
-export interface IHandlers {
-}
+export interface IHandlers {}
