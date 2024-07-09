@@ -1,6 +1,5 @@
 {
   "compilerOptions": {
-    "allowSyntheticDefaultImports": true,
     "declaration": true,
     "noImplicitAny": false,
     "removeComments": true,
@@ -9,9 +8,8 @@
     "experimentalDecorators": true,
     "target": "es6",
     "sourceMap": true,
-    "jsx": "react" // Add this line to enable JSX support
   },
   "exclude": [
-    "node_modules"
+    "node_modules",
   ]
 }
