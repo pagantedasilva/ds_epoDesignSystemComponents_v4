@@ -12,8 +12,8 @@
 :root ::part(epo-table-#{$version}),
 :root ::part(p-datatable-#{$version}),
 :root ::part(p-treetable-#{$version}) {
-	--epods--checkbox-tickFill: var(--epods--color-bg-inactive-boxes);
-	--epods--checkbox-tickFillHover: var(--epods--color-bg-inactive-boxes-hover);
+	--epods--checkbox-tickFill: #D9DCE1;
+	--epods--checkbox-tickFillHover: #BFC6D0;
 	--epods--checkbox-tickFillActive: var(--epods--color-bg-inactive-boxes);
 	--epods--checkbox-tickFillSelected: var(--epods--color-bg-primary);
 	--epods--checkbox-tickFillSelectedHover: var(--epods--color-bg-primary-hover);
