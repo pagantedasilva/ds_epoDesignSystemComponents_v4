@@ -24,7 +24,8 @@ const onlyIcon = (childrenText: any, initProps: any) => {
 export const buttonBaseStyle = (_props: any) => {
 	return {
 		...marginSize('0', '0', '0', '0'),
-		fontFamily: 'var(--epods--font-base-semibold)', // todo check if needed
+		fontFamily: 'var(--epods--font-base)', // todo check if needed
+		fontWeight: '600',
 		width: 'auto',
 		verticalAlign: 'middle',
 		...borderWidth('0'),
@@ -97,7 +98,6 @@ export const buttonKinds = (
 ) => {
 	const _theme = parentTheme || props.theme;
 
-
 	if (navigationStyle) {
 		return buttonThemeNavigation(props, isSelected)
 	}
@@ -105,37 +105,30 @@ export const buttonKinds = (
 	switch (_theme) {
 		case 'primary':
 			return buttonThemePrimary(props, isSelected)
-			break;
 		case 'secondary':
 			return buttonThemeGeneric(props, isSelected, 'secondary')
-			break;
 		case 'tertiary':
 			return buttonThemeGeneric(props, isSelected, 'tertiary')
-			break;
 		case 'tertiary-phantom':
 			return buttonThemePhantomTertiary(props, isSelected)
-			break;
 		case 'toggle':
 			return buttonThemeGeneric(props, isSelected, 'toggle');
-			break;
 		case 'toggle-phantom':
 			return buttonThemePhantomToggle(props, isSelected)
-			break;
 		case 'minimal':
 			return buttonThemeGeneric(props, isSelected, 'minimal')
-			break;
 		case 'outline':
 			return buttonThemeOutline(props, isSelected)
-			break;
 		case 'tab':
 			return buttonThemeTab(props, isSelected)
-			break;
 		case 'input':
 			return buttonThemeInput(props, isSelected)
-			break;
+		case 'inverted':
+			return buttonThemeGeneric(props, isSelected, 'inverted')
+		case 'minimal-inverted':
+			return buttonThemeGeneric(props, isSelected, 'minimal-inverted')
 		default:
 			return buttonThemePrimary(props, isSelected)
-			break;
 	}
 };
 
@@ -145,6 +138,9 @@ const buttonThemePrimary = (props: any, isSelected: boolean) => {
 			props.isSelected || isSelected ? 'var(--epods--color-bg-primary-active)' : 'var(--epods--color-bg-primary)',
 		color: 'var(--epods--color-text-button)',
 		fill: 'var(--epods--color-text-button)',
+		...borderColor('var(--epods--color-border)'),
+		...borderWidth('var(--epods--button-primary-border-width)'),
+		...borderStyle('solid'),
 		':hover': {
 			color: 'var(--epods--color-text-button)',
 			fill: 'var(--epods--color-text-button)',
@@ -318,7 +314,7 @@ const buttonThemeGeneric = (props: any, isSelected: boolean, variant) => {
 				: 'var(--epods--color-text-button-' + variant + ')',
 
 		...borderColor('var(--epods--color-border)'),
-		...borderWidth('1px'),
+		...borderWidth('var(--epods--button-' + variant + '-border-width)'),
 		...borderStyle('solid'),
 
 		':hover': {

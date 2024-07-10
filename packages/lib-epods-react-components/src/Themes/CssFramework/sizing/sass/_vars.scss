@@ -21,30 +21,6 @@
 	/***/
 	/* Font size Typography */
 	/* ------------------------- */
-	--epods--font-size-base-p: 16px;
-	--epods--font-size-base-h1: 28px;
-	--epods--font-size-base-h2: 24px;
-	--epods--font-size-base-h3: 22px;
-	--epods--font-size-base-h4: 18px;
-	--epods--font-size-base-h5: 16px;
-	--epods--font-size-base-h6: 14px;
-	--epods--font-size-base-link: 16px;
-	--epods--font-size-base-c5: 16px;
-	--epods--font-size-base-c6: 14px;
-	/***/
-	/* Line height Typography */
-	/* ------------------------- */
-	--epods--line-height-base-p: 24px;
-	--epods--line-height-base-h1: 42px;
-	--epods--line-height-base-h2: 30px;
-	--epods--line-height-base-h3: 28px;
-	--epods--line-height-base-h4: 24px;
-	--epods--line-height-base-h5: 22px;
-	--epods--line-height-base-h6: 18px;
-	--epods--line-height-base-link: 22px;
-	--epods--line-height-base-c5: 22px;
-	--epods--line-height-base-c6: 18px;
-
 	--epods--font-size-p: 16px;
 	--epods--font-size-h1: 28px;
 	--epods--font-size-h2: 24px;
@@ -114,10 +90,13 @@
 	--epods--space-inset-xs2: 4px;
 	--epods--space-inset-s: 7px;
 	--epods--space-inset-s2: 11px;
+	--epods--space-inset-s3: 12px;
 	--epods--space-inset-m: 14px;
+	--epods--space-inset-m1: 18px;
 	--epods--space-inset-m2: 21px;
 	--epods--space-inset-l: 28px;
 	--epods--space-inset-xl: 56px;
+	--epods--space-inset-xxl: 84px;
 
 	/***/
 	/* Spacing - NEGATIVE Inset :: CSS checker have issues with minimized css and calc() operations */
@@ -128,52 +107,55 @@
 	--epods--space-inset-negative-xs2: -4px;
 	--epods--space-inset-negative-s: -7px;
 	--epods--space-inset-negative-s2: -11px;
+	--epods--space-inset-negative-s3: -12px;
 	--epods--space-inset-negative-m: -14px;
+	--epods--space-inset-negative-m1: -18px;
 	--epods--space-inset-negative-m2: -21px;
 	--epods--space-inset-negative-l: -28px;
 	--epods--space-inset-negative-xl: -56px;
+	--epods--space-inset-negative-xxl: -84px;
 
 	/***/
 	/* Spacing - Stack */
 	/* ------------------------- */
-	--epods--space-stack-xxs: 0 0 2px 0;
-	--epods--space-stack-xs: 0 0 3px 0;
-	--epods--space-stack-s: 0 0 7px 0;
-	--epods--space-stack-m: 0 0 14px 0;
-	--epods--space-stack-l: 0 0 28px 0;
-	--epods--space-stack-xl: 0 0 56px 0;
+	--epods--space-stack-xxs: 0 0 var(--epods--space-inset-xxs) 0;
+	--epods--space-stack-xs: 0 0 var(--epods--space-inset-xs) 0;
+	--epods--space-stack-s: 0 0 var(--epods--space-inset-s) 0;
+	--epods--space-stack-m: 0 0 var(--epods--space-inset-m) 0;
+	--epods--space-stack-l: 0 0 var(--epods--space-inset-l) 0;
+	--epods--space-stack-xl: 0 0 var(--epods--space-inset-xl) 0;
 
 	/***/
 	/* Spacing - Inline */
 	/* ------------------------- */
-	--epods--space-inline-xxs: 0 2px 0 0;
-	--epods--space-inline-xs: 0 3px 0 0;
-	--epods--space-inline-s: 0 7px 0 0;
-	--epods--space-inline-m: 0 14px 0 0;
-	--epods--space-inline-l: 0 28px 0 0;
-	--epods--space-inline-xl: 0 56px 0 0;
+	--epods--space-inline-xxs: 0 var(--epods--space-inset-xxs) 0 0;
+	--epods--space-inline-xs: 0 var(--epods--space-inset-xs) 0 0;
+	--epods--space-inline-s: 0 var(--epods--space-inset-s) 0 0;
+	--epods--space-inline-m: 0 var(--epods--space-inset-m) 0 0;
+	--epods--space-inline-l: 0 var(--epods--space-inset-l) 0 0;
+	--epods--space-inline-xl: 0 var(--epods--space-inset-xl) 0 0;
 
 	/***/
 	/* Spacing - Inset Squish */
 	/* ------------------------- */
-	--epods--space-inset-squish-s: 3px 7px;
-	--epods--space-inset-squish-m: 7px 14px;
-	--epods--space-inset-squish-l: 14px 28px;
+	--epods--space-inset-squish-s: var(--epods--space-inset-xs) var(--epods--space-inset-s);
+	--epods--space-inset-squish-m: var(--epods--space-inset-s) var(--epods--space-inset-m);
+	--epods--space-inset-squish-l: var(--epods--space-inset-m) var(--epods--space-inset-l);
 
 	/***/
 	/* Spacing - Inset Strech */
 	/* ------------------------- */
-	--epods--space-inset-strech-s: 11px 7px;
-	--epods--space-inset-strech-m: 22px 14px;
+	--epods--space-inset-strech-s: var(--epods--space-inset-s2) var(--epods--space-inset-s);
+	--epods--space-inset-strech-m: var(--epods--space-inset-m2) var(--epods--space-inset-m2);
 
 	/***/
 	/* Icon sizes */
 	/* ------------------------- */
 	--epods--icon-x-small: 16px;
-	--epods--icon-small: 18px;
+	--epods--icon-small: 20px;
 	--epods--icon-size-small: 18px;
 	--epods--icon-medium: 24px;
-	--epods--icon-medium-2: 28px;
+	--epods--icon-medium-2: 26px;
 	--epods--icon-large: 36px;
 	--epods--icon-x-large: 48px;
 
@@ -204,10 +186,13 @@
 		--epods--space-inset-xs2: 4px;
 		--epods--space-inset-s: 8px;
 		--epods--space-inset-s2: 12px;
+		--epods--space-inset-s3: 14px;
 		--epods--space-inset-m: 16px;
+		--epods--space-inset-m1: 20px;
 		--epods--space-inset-m2: 24px;
 		--epods--space-inset-l: 32px;
 		--epods--space-inset-xl: 64px;
+		--epods--space-inset-xxl: 64px;
 
 		/***/
 		/* Spacing - Inset NEATIVE */
@@ -218,43 +203,13 @@
 		--epods--space-inset-negative-xs2: -4px;
 		--epods--space-inset-negative-s: -8px;
 		--epods--space-inset-negative-s2: -12px;
+		--epods--space-inset-negative-s3: -14px;
 		--epods--space-inset-negative-m: -16px;
+		--epods--space-inset-negative-m1: -20px;
 		--epods--space-inset-negative-m2: -24px;
 		--epods--space-inset-negative-l: -32px;
 		--epods--space-inset-negative-xl: -64px;
-
-		/***/
-		/* Spacing - Stack */
-		/* ------------------------- */
-		--epods--space-stack-xxs: 0 0 2px 0;
-		--epods--space-stack-xs: 0 0 4px 0;
-		--epods--space-stack-s: 0 0 8px 0;
-		--epods--space-stack-m: 0 0 16px 0;
-		--epods--space-stack-l: 0 0 32px 0;
-		--epods--space-stack-xl: 0 0 64px 0;
-
-		/***/
-		/* Spacing - Inline */
-		/* ------------------------- */
-		--epods--space-inline-xxs: 0 2px 0 0;
-		--epods--space-inline-xs: 0 4px 0 0;
-		--epods--space-inline-s: 0 8px 0 0;
-		--epods--space-inline-m: 0 16px 0 0;
-		--epods--space-inline-l: 0 32px 0 0;
-		--epods--space-inline-xl: 0 64px 0 0;
-
-		/***/
-		/* Spacing - Inset Squish */
-		/* ------------------------- */
-		--epods--space-inset-squish-s: 4px 8px;
-		--epods--space-inset-squish-m: 8px 16px;
-		--epods--space-inset-squish-l: 16px 32px;
-
-		/***/
-		/* Spacing - Inset Strech */
-		/* ------------------------- */
-		--epods--space-inset-strech-s: 12px 8px;
-		--epods--space-inset-strech-m: 24px 16px;
+		--epods--space-inset-negative-xxl: -64px;
 	}
 
 	/* z-Index */

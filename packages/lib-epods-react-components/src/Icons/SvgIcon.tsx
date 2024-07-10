@@ -6,18 +6,19 @@ const SvgIconRoot = ({ size = "small", color, className, ...props }: any) => {
 
     const SizesMap: { [key: string]: string } = {
         'x-small': 'var(--epods--icon-x-small)',
-        small: '19px',
-        medium: '27px',
-        large: '39px',
+        small: 'var(--epods--icon-small)',
+        medium: 'var(--epods--icon-medium-2)',
+        large: 'var(--epods--icon-large)',
         'x-large': 'var(--epods--icon-x-large)',
     };
     let sizeDefinition: string = size;
     if (['x-small', 'small', 'medium', 'large', 'x-large'].includes(size)) {
         sizeDefinition = SizesMap[size];
     }
+    
     return (<svg {...props} className={`${className} ${css({
         userSelect: 'none',
-        width: 'calc(1px + ' + sizeDefinition + ')',
+        width: sizeDefinition,
         height: sizeDefinition,
         display: 'inline-block',
         fill: 'currentColor',
@@ -39,9 +40,10 @@ export const SvgIcon = React.forwardRef((props: Omit<SvgIconProps, 'css'>, ref) 
         fontSize = 'medium',
         htmlColor,
         titleAccess,
-        viewBox = "0 0 1100 1100",
+        viewBox = "0 -20 1100 1100",
         ...other
     } = props;
+
 
     return (
         <SvgIconRoot

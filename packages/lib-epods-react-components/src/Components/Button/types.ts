@@ -22,6 +22,8 @@ export interface ISharedOwnProps {
 		| 'outline'
 		| 'tertiary-phantom'
 		| 'toggle-phantom'
+		| 'inverted'
+		| 'minimal-inverted'
 		| 'input';
 	/**
 	 * Text within the button

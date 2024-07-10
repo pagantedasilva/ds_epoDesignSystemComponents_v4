@@ -7,7 +7,17 @@ import { BaseCustomProps } from '../../Utilities/types/SharedProps';
  * Dummy and Smart shared props
  * ----------------------------------
  */
-export interface ISharedOwnProps {}
+export interface TSIZE {
+    mini: 'mini',
+    compact: 'compact',
+    default: 'default',
+    large: 'large',
+    'x-large': 'x-large'
+}
+
+export interface ISharedOwnProps {
+    size?: TSIZE[keyof TSIZE] | string;
+}
 
 // External libraries props shared between smart and dummy
 type ISharedExternalProps = AvatarProps & Omit<React.ComponentProps<'div'>, 'ref'>;

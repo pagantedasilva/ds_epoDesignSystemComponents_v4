@@ -60,7 +60,7 @@ export interface IBadgeProps extends React.ComponentPropsWithRef<'span'> {
 	borderStyle?: 'solid' | 'dashed' | 'dotted';
 	borderColor?: colourPalette | string;
 	borderWidth?: string;
-	borderRadius?: 'square' | 'rounded-sm' | 'rounded' | 'rounded-lg';
+	borderRadius?: 'square' | 'pill' | 'rounded-sm' | 'rounded' | 'rounded-lg';
 	backgroundColor?: colourPalette | string;
 	textColor?: colourPalette | string;
 	fontSize?: 'compact' | 'default';

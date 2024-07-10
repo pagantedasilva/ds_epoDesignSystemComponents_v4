@@ -16,6 +16,7 @@ import {
 	snackbarLinkStyle,
 	snackbarTitleStyle,
 	staticBodyContentStyle,
+	staticBodyContentStyleBlock,
 } from './styles';
 import { IDummyProps } from './types';
 
@@ -88,13 +89,13 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 										ignoreBoundary
 										content={props.title || automaticTitles[kind]}
 									>
-										<MIcon tabindex="0" icon={kindIcon} color={colorIcon} size={'24px'}></MIcon>
+										<MIcon tabindex="0" icon={kindIcon} color={colorIcon} size={'var(--epods--feddback-icon-size)'}></MIcon>
 									</StatefulTooltip>
 								) : (
 									<MIcon
 										icon={kindIcon}
 										color={colorIcon}
-										size={'24px'}
+										size={'var(--epods--feddback-icon-size)'}
 										aria-hidden="true"
 									></MIcon>
 								)}
@@ -112,7 +113,7 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 								<div>{props.text}</div>
 							}
 						</div>
-						<div className={css(staticBodyContentStyle)}>
+						<div className={`${css(staticBodyContentStyle)} ${props.linkOnFooter && css(staticBodyContentStyleBlock)}`}>
 							<div className={css(snackbarLinkStyle)}>
 								{props.link && props.link.url && <Link href={props.link.url}>{props.link.text}</Link>}
 								{props.link && props.link.action && (

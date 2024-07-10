@@ -51,17 +51,17 @@ export const cssStyleBySize = (size) => {
 	const typographyStyles = {
 		'mini': {
 			fontSize: 'var(--epods--font-size-c6)',
-			lineHeight: 'var(--epods--line-height-base-h6)',
+			lineHeight: 'var(--epods--line-height-h6)',
 			marginTop: 'var(--epods--space-inset-xxs)',
 		},
 		'compact': {
 			fontSize: 'var(--epods--font-size-c5)',
-			lineHeight: 'var(--epods--line-height-base-h5)',
+			lineHeight: 'var(--epods--line-height-h5)',
 			marginTop: 'var(--epods--space-inset-xxs)',
 		},
 		'default': {
 			fontSize: 'var(--epods--font-size-p)',
-			lineHeight: 'var(--epods--line-height-base-h4)',
+			lineHeight: 'var(--epods--line-height-h4)',
 			marginTop: 'var(--epods--space-inset-xxs)',
 		},
 	}
