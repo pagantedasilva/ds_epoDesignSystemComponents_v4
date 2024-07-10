@@ -7,12 +7,9 @@ export default {
 	title: 'Basics/Checkbox',
 	component: Checkbox,
 	argTypes: argTypes,
-	args: {
-		story: 'prod',
-	},
 };
 
-export const PlaygroundLite = ({ children, ...args }: CheckboxProps) => {
+export const PlaygroundLite = ({ ...args }: CheckboxProps) => {
 	const [value, setValue] = React.useState(false);
 	return (
 		<div
@@ -28,7 +25,7 @@ export const PlaygroundLite = ({ children, ...args }: CheckboxProps) => {
 					setValue(e.target.checked);
 				}}
 			>
-				This is a checkbox!
+				{args.text}
 			</Checkbox>
 		</div>
 	);
