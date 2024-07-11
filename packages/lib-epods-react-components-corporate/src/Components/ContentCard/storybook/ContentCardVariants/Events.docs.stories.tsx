@@ -8,12 +8,12 @@ import {
 	ContentCardTagSection,
 } from '../..';
 import { CalendarBadge, CalendarBadgeDay, CalendarBadgeMonth } from '../../../CalendarBadge';
-import { DotView } from '@epo/epods-react-components-neutral/lib/Icons/DotView';
+import { DotView } from '@epo/epods-react-components/lib/Icons/DotView';
 import { StorybookImageMock } from '../../../CardSubcomponents/StorybookImageMock';
-import { LocationOn } from '@epo/epods-react-components-neutral/lib/Icons/LocationOn';
-import { ThumbUp } from '@epo/epods-react-components-neutral/lib/Icons/ThumbUp';
-import { MIcon } from '@epo/epods-react-components-neutral/src/Components/Icon';
-import { Implode } from '@epo/epods-react-components-neutral/src/Components/Implode';
+import { LocationOn } from '@epo/epods-react-components/lib/Icons/LocationOn';
+import { ThumbUp } from '@epo/epods-react-components/lib/Icons/ThumbUp';
+import { MIcon } from '@epo/epods-react-components/src/Components/Icon';
+import { Implode } from '@epo/epods-react-components/src/Components/Implode';
 import { useStyletron } from '../../../../Themes';
 import { Tag } from '../../../Tag';
 import { CardSubcomponentProps } from '../../../CardSubcomponents/types';

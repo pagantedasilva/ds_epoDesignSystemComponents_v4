@@ -47,11 +47,20 @@ export const OnlyExtraUtilitiesButtonUseCase = ({ ...args }: HeaderNeutralProps)
 	}
 
 	const extraButtons = [{
-		label: 'Search', icon: 'search', onClickCallback: onClickSearch, type: 'external'
+		label: 'Edit', 
+		icon: 'mode_edit', 
+		onClickCallback: onClickSearch, 
+		type: 'external', 
+		dataMatomoId: 'search', 
+		matomoId: "ds-header-extra-utilities-button-1"
 	}, {
-		label: 'Edit outline file', icon: 'file_document_edit_outline', onClickCallback: onClickEditFile, type: 'external'
-	}
-	];
+		label: 'Edit outline file', 
+		icon: 'file_document_edit_outline', 
+		onClickCallback: onClickEditFile, 
+		type: 'external', 
+		dataMatomoId: 'file document edit outline',
+		matomoId: "ds-header-extra-utilities-button-2"
+	}];
 
 	const leftLayout = <div className='d-flex align-items-center'>
 		<ApplicationNumber
@@ -69,7 +78,8 @@ export const OnlyExtraUtilitiesButtonUseCase = ({ ...args }: HeaderNeutralProps)
 				setIsTOCOpen(!isTOCOpen);
 			}}
 			style={{
-				marginRight: 'var(--epods--space-inset-m)',
+				marginRight: 'var(--epods--space-inset-s2)',
+				textWrap: 'nowrap'
 			}}
 			size={args.size}
 		>
@@ -77,6 +87,9 @@ export const OnlyExtraUtilitiesButtonUseCase = ({ ...args }: HeaderNeutralProps)
 		</Button>
 		<Button
 			theme="toggle"
+			style={{
+				marginRight: 'var(--epods--space-inset-s2)',
+			}}
 			endEnhancer={<EqualizeViewers size="small" />}
 			aria-label="equalise_viewers"
 			onClick={() => {
@@ -84,7 +97,6 @@ export const OnlyExtraUtilitiesButtonUseCase = ({ ...args }: HeaderNeutralProps)
 			}}
 			size={args.size}
 		/>
-		<HeaderDivider />
 	</div>;
 
 	const dossiers = ['EP15168899', 'EP06804383', 'EP20177698', '133166451', 'EP16188638', '15168899'];
@@ -124,7 +136,8 @@ export const OnlyExtraUtilitiesButtonUseCase = ({ ...args }: HeaderNeutralProps)
 				}}
 				iconBefore="reports_statistics"
 				style={{
-					marginRight: 'var(--epods--space-inset-m)',
+					marginRight: 'var(--epods--space-inset-s2)',
+					textWrap: 'nowrap'
 				}}
 				size={args.size}
 			>
@@ -132,6 +145,9 @@ export const OnlyExtraUtilitiesButtonUseCase = ({ ...args }: HeaderNeutralProps)
 			</Button>
 			<Button
 				theme="toggle"
+				style={{
+					textWrap: 'nowrap'
+				}}	
 				isSelected={isFamilyCCDOpen}
 				onClick={() => {
 					console.log('Family CCD panel open');
@@ -167,12 +183,10 @@ export const OnlyExtraUtilitiesButtonUseCase = ({ ...args }: HeaderNeutralProps)
 			appSwitcherTitle='Apps and services'
 			settingsTitle='Settings'
 			productName='Digital file repository'
-			leftLayout={<div className='d-flex align-items-center'>
-				{leftLayout}
-			</div>}
-			rightLayout={<div className='d-flex align-items-center'>
-				{rightLayout}
-			</div>}
+			leftLayoutClassname={css({ width: '50%', display: 'flex' })}
+			leftLayout={leftLayout}
+			rightLayoutClassname={css({ width: '50%', display: 'flex', justifyContent: 'flex-end', alignItems: 'center' })}
+			rightLayout={rightLayout}	
 			extraUtilityActions={extraButtons}
 		/>
 	</>

@@ -1,6 +1,6 @@
 {
 	"name": "@epo/epods-ckeditor-component",
-	"version": "0.0.36",
+	"version": "0.0.37",
 	"description": "",
 	"private": false,
 	"main": "lib/index.js",
@@ -25,7 +25,7 @@
 	},
 	"dependencies": {
 		"@epo/epods-ckeditor-build": "*",
-		"@epo/epods-react-components-neutral": "*"
+		"@epo/epods-react-components": "*"
 	},
 	"peerDependencies": {
 		"react": ">= 16.8.0 < 18",

@@ -15,7 +15,7 @@ export const View = (props: ISmartProps) => {
 	const [projectCards, setProjectCards] = useState<ReactNode[]>([]);
 	const [projects, setProjects] = useState<ProjectData[]>(EPO_APPS);
 	const [items, setItems] = useState<{ projects: Array<string | number> }>({ projects: [] });
-	const { isDraggable, onStateChange, dragOverlayZIndex = 0 } = props;
+	const { isDraggable, onStateChange, dragOverlayZIndex = 1 } = props;
 	const didMount = useRef(false);
 
 	useEffect(() => {

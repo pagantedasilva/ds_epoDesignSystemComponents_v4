@@ -1,10 +1,10 @@
 import React from "react"
-import { styled, useStyletron } from '@epo/epods-react-components-neutral/src/Themes';
+import { styled, useStyletron } from '@epo/epods-react-components/src/Themes';
 
-import { Dialog as BaseDialog, DialogProps as BaseDialogProps, DialogBody as BaseDialogBody, DialogFooter as BaseDialogFooter } from '@epo/epods-react-components-neutral/src/Components/Dialog';
+import { Dialog as BaseDialog, DialogProps as BaseDialogProps, DialogBody as BaseDialogBody, DialogFooter as BaseDialogFooter } from '@epo/epods-react-components/src/Components/Dialog';
 import { css } from "@storybook/theming";
-import { dialogHeaderIconStyles, dialogHeaderTextStyles } from "@epo/epods-react-components-neutral/src/Components/Dialog/styles";
-import { MIcon } from "@epo/epods-react-components-neutral/src/Components/Icon";
+import { dialogHeaderIconStyles, dialogHeaderTextStyles } from "@epo/epods-react-components/src/Components/Dialog/styles";
+import { MIcon } from "@epo/epods-react-components/src/Components/Icon";
 
 export type DialogProps = Omit<Omit<BaseDialogProps, 'kind'>, 'hideHeader'>
     & { size: 'default' | 'compact' }

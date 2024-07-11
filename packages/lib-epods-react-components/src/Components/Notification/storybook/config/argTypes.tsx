@@ -5,7 +5,7 @@ export const argTypes = {
     theme: {
         description: 'Define the colour code for a feedback variant',
         table: { category: 'Theming and layout' },
-        control: { type: 'select', options: ['positive', 'info', 'warning', 'negative', 'nuetral'] },
+        control: { type: 'select', options: ['positive', 'info', 'warning', 'negative', 'neutral'] },
 
     },
     closeable: {
