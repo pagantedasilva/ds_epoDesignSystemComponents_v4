@@ -7,7 +7,7 @@ export const Checkbox = React.forwardRef((props: CheckboxProps, ref) => {
 	const { children, ...rest } = props;
 
 	return (
-		<BaseCheckbox {...rest} ref={ref} overrides={checkboxOverrides}>
+		<BaseCheckbox {...rest} ref={ref} overrides={checkboxOverrides(props)}>
 			{children}
 		</BaseCheckbox>
 	);

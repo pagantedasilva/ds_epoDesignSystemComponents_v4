@@ -1,16 +1,17 @@
+import { MIcon } from '@epo/epods-react-components-neutral/src/Components/Icon';
 import { CheckboxOverrides } from 'baseui/checkbox';
+import React from 'react';
+import { CheckboxProps } from './types';
 
-export const checkboxOverrides: CheckboxOverrides = {
+export const checkboxOverrides = (props: CheckboxProps): CheckboxOverrides => ({
 	Checkmark: {
-		style: ({ $checked, $isHovered }) => ({
+		style: ({ $isError }) => ({
 			margin: 0,
 			padding: 0,
-			border: 0,
+			borderWidth: 0,
 			boxShadow: '0',
-			...(!$checked && {
-				backgroundColor: $isHovered
-					? 'var(--epods--checkbox-tickFillHover)'
-					: 'var(--epods--checkbox-tickFill)',
+			...($isError && {
+				borderWidth: '2px',
 			}),
 			alignSelf: 'center',
 		}),
@@ -21,4 +22,4 @@ export const checkboxOverrides: CheckboxOverrides = {
 			flexDirection: 'row',
 		}),
 	},
-};
+});
