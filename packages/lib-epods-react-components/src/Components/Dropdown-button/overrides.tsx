@@ -26,7 +26,6 @@ export const popoverOverrides = {
 		style: ({ $theme }: any) => {
 			return {
 				...popoverInnerStyle(),
-				backgroundColor: 'var(--epods--color-bg-transparent)',
 			};
 		},
 	}

@@ -410,12 +410,7 @@ export function MultipleContainers({
 				</SortableContext>
 			</div>
 			{createPortal(
-				<DragOverlay
-					adjustScale={adjustScale}
-					dropAnimation={dropAnimation}
-					wrapperElement="ul"
-					zIndex={dragOverlayZIndex}
-				>
+				<DragOverlay adjustScale={adjustScale} dropAnimation={dropAnimation} zIndex={dragOverlayZIndex}>
 					{activeId ? renderSortableItemDragOverlay(activeId) : null}
 				</DragOverlay>,
 				document.body,

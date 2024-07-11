@@ -2,39 +2,39 @@
 name: Deploy PR previews
 
 on:
-    pull_request:
-        types:
-            - opened
-            - reopened
-            - synchronize
+  pull_request:
+    types:
+      - opened
+      - reopened
+      - synchronize
 
 jobs:
-    deploy-preview:
-        runs-on: web-default
-        steps:
-            - name: Setup Node
-              uses: actions/setup-node@v4
-              with:
-                  node-version: 20
-            - uses: actions/checkout@v4
-              with:
-                  # fetch the entire repo. Otherwise, "git info" fails
-                  fetch-depth: 0
-            - name: Private EPO actions checkout
-              uses: actions/checkout@v4
-              with:
-                  repository: platform/gh-actions
-                  ref: master
-                  path: ./.github/epo
-            - name: Setup Pages
-              uses: ./.github/epo/composite/build
-              with:
-                  build-config: |
-                      dir: "."
-                      buildCmds: NODE_OPTIONS="--max-old-space-size=8192" npm run install-all && npm run lib-react-ui:build-prod && npm run lib-react-ui-corporate:build-prod && npm run lib-ckeditor-build:build-prod && npm run lib-ckeditor-component:build-prod && npm run lib-react-ui-corporate:build-storybook
-                  build-tool: npm
-            - name: Deploy preview
-              uses: rossjrw/pr-preview-action@v1
-              with:
-                  source-dir: ./packages/lib-epods-react-components-corporate/.out
-                  custom-url: pages.git.epo.org/web/ds_epoDesignSystemComponents
+  deploy-preview:
+    runs-on: web-default
+    steps:
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - uses: actions/checkout@v4
+        with:
+          # fetch the entire repo. Otherwise, "git info" fails
+          fetch-depth: 0
+      - name: Private EPO actions checkout
+        uses: actions/checkout@v4
+        with:
+          repository: platform/gh-actions
+          ref: master
+          path: ./.github/epo
+      - name: Setup Pages
+        uses: ./.github/epo/composite/build
+        with:
+          build-config: |
+            dir: "."
+            buildCmds: NODE_OPTIONS="--max-old-space-size=8192" npm run install-all && npm run lib-react-ui:build-prod && npm run lib-ckeditor-build:build-prod && npm run lib-ckeditor-component:build-prod && npm run lib-react-ui:build-storybook
+          build-tool: npm
+      - name: Deploy preview
+        uses: rossjrw/pr-preview-action@v1
+        with:
+          source-dir: ./packages/lib-epods-react-components/.out
+          custom-url: pages.git.epo.org/web/ds_epoDesignSystemComponents

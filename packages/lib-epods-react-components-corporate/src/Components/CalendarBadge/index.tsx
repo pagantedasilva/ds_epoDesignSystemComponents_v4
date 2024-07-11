@@ -1,5 +1,5 @@
 import React, { ForwardedRef } from 'react';
-import { useStyletron } from '@epo/epods-react-components-neutral/src/Themes';
+import { useStyletron } from '@epo/epods-react-components/src/Themes';
 import { rootStyles, calendarDayStyles, calendarMonthStyles } from './styles';
 import { CalendarBadgeStandardProps } from './types';
 

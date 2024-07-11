@@ -132,9 +132,11 @@
 	--epods--color-text-button-tertiary: var(--epods--color-bluegrey-700);
 	--epods--color-text-button-tertiary-hover: var(--epods--color-bluegrey-700);
 	--epods--color-text-button-tertiary-active: var(--epods--color-bluegrey-800);
+	--epods--color-text-button-toggle: var(--epods--color-bluegrey-700);
 	--epods--color-text-button-toggle-hover: var(--epods--color-bluegrey-800);
 	--epods--color-text-button-toggle-active: var(--epods--color-blue-900);
 	--epods--color-text-button-tertiary-disabled: var(--epods--color-bluegrey-200); // also for toggle
+	--epods--color-text-button-toggle-disabled: var(--epods--color-bluegrey-200); // also for toggle
 
 	/* Badge colors */
 	--epods--color-bg-badge-red: var(--epods--color-red-900);

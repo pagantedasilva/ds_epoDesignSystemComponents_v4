@@ -116,7 +116,7 @@ export const RenderBasicItemsList = (item: TItem & { size: any; isCustom: boolea
 									content={item.subItemContent}
 									placement={item.subItemPosition}
 								>
-									<Button />
+									<Button aria-label='Subitem Button' />
 								</StatefulPopover>
 							</div>
 						)}

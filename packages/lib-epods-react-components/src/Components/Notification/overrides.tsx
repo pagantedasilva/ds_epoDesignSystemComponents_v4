@@ -32,6 +32,8 @@ export const overrides = (props: ISmartProps) => {
 			style: () => {
 				return {
 					width: 'calc(100% - 22px)',
+					display: 'flex',
+					gap: 'var(--epods--space-inset-s2)'
 				};
 			},
 		},
