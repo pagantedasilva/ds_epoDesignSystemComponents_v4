@@ -10,6 +10,7 @@ import { FileNumberInput } from '../../File-number-input';
 import { Button } from '../../Button';
 import { EqualizeViewers } from '../../../Icons/EqualizeViewers';
 import { ApplicationNumber } from '../../Application-number';
+import { useStyletron } from '../../../Themes';
 
 export default {
 	title: 'EPO/HeaderNeutral',
@@ -28,6 +29,8 @@ export default {
 };
 
 export const PlaygroundLite = ({ ...args }: HeaderNeutralProps) => {
+	const [css] = useStyletron();
+
 	const [isSidebarOpen, setIsSidebarOpen] = React.useState(false);
 	const [isFamilyCCDOpen, setIsFamilyCCDOpen] = React.useState(false);
 	const [isOCROpen, setIsOCROpen] = React.useState(false);
@@ -42,7 +45,7 @@ export const PlaygroundLite = ({ ...args }: HeaderNeutralProps) => {
 	const [is2ndWindowEnabled, setIs2ndWindowEnabled] = React.useState(true);
 	const [hasMoreUtilityButtons, setHasMoreUtilityButtons] = React.useState(true);
 
-	const onClickSearch = (event) => {
+	const onClickEdit = (event) => {
 		console.log('Click on search active');
 	}
 
@@ -51,11 +54,20 @@ export const PlaygroundLite = ({ ...args }: HeaderNeutralProps) => {
 	}
 
 	const extraButtons = [{
-		label: 'Search', icon: 'search', onClickCallback: onClickSearch, type: 'external'
+		label: 'Edit', 
+		icon: 'mode_edit', 
+		onClickCallback: onClickEdit, 
+		type: 'external', 
+		dataMatomoId: 'search', 
+		matomoId: "ds-header-extra-utilities-button-1"
 	}, {
-		label: 'Edit outline file', icon: 'file_document_edit_outline', onClickCallback: onClickEditFile, type: 'external'
-	}
-	];
+		label: 'Edit outline file', 
+		icon: 'file_document_edit_outline', 
+		onClickCallback: onClickEditFile, 
+		type: 'external', 
+		dataMatomoId: 'file document edit outline',
+		matomoId: "ds-header-extra-utilities-button-2"
+	}];
 
 	const leftLayout = <>
 		<ApplicationNumber 
@@ -73,7 +85,8 @@ export const PlaygroundLite = ({ ...args }: HeaderNeutralProps) => {
 					setIsTOCOpen(!isTOCOpen);
 				}}
 				style={{
-					marginRight: 'var(--epods--space-inset-m)',
+					marginRight: 'var(--epods--space-inset-s2)',
+					textWrap: 'nowrap'
 				}}
 				size={args.size}
 			>
@@ -83,12 +96,14 @@ export const PlaygroundLite = ({ ...args }: HeaderNeutralProps) => {
 				theme="toggle"
 				endEnhancer={<EqualizeViewers size="small" />}
 				aria-label="equalise_viewers"
+				style={{
+					marginRight: 'var(--epods--space-inset-s2)',
+				}}
 				onClick={() => {
 					console.log('Equalise viewers')
 				}}
 				size={args.size}
 			/>
-			<HeaderDivider />
 		</>;
 
 		const dossiers = ['EP15168899', 'EP06804383', 'EP20177698', '133166451', 'EP16188638', '15168899'];
@@ -101,7 +116,8 @@ export const PlaygroundLite = ({ ...args }: HeaderNeutralProps) => {
 				}}
 				iconBefore="reports_statistics"
 				style={{
-					marginRight: 'var(--epods--space-inset-m)',
+					marginRight: 'var(--epods--space-inset-s2)',
+					textWrap: 'nowrap'
 				}}
 				size={args.size}
 			>
@@ -110,6 +126,9 @@ export const PlaygroundLite = ({ ...args }: HeaderNeutralProps) => {
 			<Button
 				theme="toggle"
 				isSelected={isFamilyCCDOpen}
+				style={{
+					textWrap: 'nowrap'
+				}}
 				onClick={() => {
 					console.log('Family CCD panel open');
 					setIsFamilyCCDOpen(!isFamilyCCDOpen)
@@ -120,7 +139,6 @@ export const PlaygroundLite = ({ ...args }: HeaderNeutralProps) => {
 			</Button>
 			<HeaderDivider />
 			<FileNumberInput
-				autofocus
 				dossiers={dossiers}
 				inputPlaceholder='Enter file number'
 				actionButtonTooltip="Open"
@@ -156,14 +174,21 @@ export const PlaygroundLite = ({ ...args }: HeaderNeutralProps) => {
 				enable2ndWindow={is2ndWindowEnabled}
 				extraUtilityActions={hasMoreUtilityButtons ? extraButtons : []}
 				helpTitle='Help'
-				helpContainer={<div className='pl-m'>Container of the help</div>}
+				helpContainer={({ close }) => {
+					return <div>
+						<hr className="p-0 mx-0 my-m bg-transparent border-0 border-top border-light flex-shrink-0" />
+						<div className="px-m d-flex justify-content-end">
+							<div>
+								<Button onClick={() => close()}>Close</Button>						
+							</div>
+						</div>
+					</div>
+				}}
 				settingsContainer={<div className='pl-m'>Container of the settings</div>}
-				leftLayout={<div className='d-flex align-items-center'>
-					{isLeftLayoutDisplayed ? leftLayout : null}
-				</div>}
-				rightLayout={<div className='d-flex align-items-center'>
-					{isRightLayoutDisplayed ? rightLayout : null}
-				</div>}
+				leftLayoutClassname={css({ width: '50%', display: 'flex' })}
+				leftLayout={isLeftLayoutDisplayed ? leftLayout : null}
+				rightLayoutClassname={css({ width: '50%', display: 'flex', justifyContent: 'flex-end', alignItems: 'center' })}
+				rightLayout={isRightLayoutDisplayed ? rightLayout : null}	
 			/>
 			<div>
 				<p className='text-bold'>Status</p>

@@ -1,7 +1,7 @@
 const fs = require('fs').promises;
 const path = require('path');
 
-const cssFolder = path.join(__dirname, '../node_modules/@epo/epods-react-components-neutral/lib/CSS');
+const cssFolder = path.join(__dirname, '../node_modules/@epo/epods-react-components/lib/CSS');
 const outputFolder = path.join(__dirname, '../scripts/lib');
 const outputFile = path.join(outputFolder, 'ds-css.js');
 

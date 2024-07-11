@@ -47,8 +47,6 @@ export const MainButtonOption = React.forwardRef(({ item, isSelected, onToggle, 
 
 		let _buttongroupTarget = findButtonGroup(e.target, 0);
 
-		console.log(disabledcount)
-
 		if (_buttongroupTarget) {
 			let newPosition = 0;
 			let focussableElements;
@@ -64,7 +62,6 @@ export const MainButtonOption = React.forwardRef(({ item, isSelected, onToggle, 
 				case 'ArrowUp':
 					e.preventDefault();
 					newPosition = _dataKey == 0 ? minItems : +_dataKey - 1;
-					console.log("newPosition", newPosition, _dataKey, minItems)
 					focussableElements = '[data-keybutton="' + newPosition + '"]';
 					_buttongroupTarget.querySelector(focussableElements).focus();
 					break;

@@ -7,7 +7,6 @@ import { iconWrapperStyle } from "../styles";
 import { MIcon } from "../../Icon";
 import { Button } from "../../Button";
 import { DropdownButton } from "../../Dropdown-button";
-import { sizes } from "src/Components/SidebarLegacy/icon/styles";
 
 const Utilities: React.FunctionComponent<IUtilities & IActiveCanvas> = ({
     size,
@@ -47,25 +46,55 @@ const Utilities: React.FunctionComponent<IUtilities & IActiveCanvas> = ({
                 type: extraIcon.type,
                 isActive: extraIcon.isActive,
                 label: extraIcon.label,
+                dataMatomoId: extraIcon.dataMatomoId,
+                matomoId: extraIcon.matomoId
             }));
 
-            utilities =  [...extraUtilitiesIcons];
+            utilities = [...extraUtilitiesIcons];
         }
 
         if (enable2ndWindow) {
-            utilities = [...utilities, { label: '2nd window', type: ActiveSideCanvas.SECOND_WINDOW, icon: 'window_expand', onClickCallback: onClickEnable2ndWindow }]
+            utilities = [...utilities, { 
+                label: '2nd window', 
+                type: ActiveSideCanvas.SECOND_WINDOW, 
+                icon: 'window_expand', 
+                onClickCallback: onClickEnable2ndWindow,
+                matomoId: 'ds-header-second-window-button',
+                dataMatomoId: ""
+            }]
         }
 
         if (enableHelp) {
-            utilities = [...utilities, { label: 'Help', type: ActiveSideCanvas.HELP, icon: 'help', onClickCallback: onClickEnableHelp }]
+            utilities = [...utilities, { 
+                label: 'Help', 
+                type: ActiveSideCanvas.HELP, 
+                icon: 'help', 
+                onClickCallback: onClickEnableHelp,
+                matomoId: 'ds-header-help-button',
+                dataMatomoId: ""
+            }]
         }
 
         if (enableSettings) {
-            utilities = [...utilities, { label: 'Settings', type: ActiveSideCanvas.SETTINGS, icon: 'settings', onClickCallback: onClickEnableSettings }]
+            utilities = [...utilities, { 
+                label: 'Settings', 
+                type: ActiveSideCanvas.SETTINGS, 
+                icon: 'settings', 
+                onClickCallback: onClickEnableSettings,
+                matomoId: 'ds-header-settings-button',
+                dataMatomoId: ""
+            }]
         }
 
         if (enableAppSwitcher) {
-            utilities = [...utilities, { label: 'App switcher', type: ActiveSideCanvas.APP_SWITCHER, icon: 'apps', onClickCallback: onClickEnableAppSwitcher }]
+            utilities = [...utilities, { 
+                label: 'App switcher', 
+                type: ActiveSideCanvas.APP_SWITCHER, 
+                icon: 'apps', 
+                onClickCallback: onClickEnableAppSwitcher,
+                matomoId: 'ds-header-app-switcher-button',
+                dataMatomoId: ""
+            }]
         }
 
         return utilities;
@@ -79,11 +108,18 @@ const Utilities: React.FunctionComponent<IUtilities & IActiveCanvas> = ({
 
     return <>
         <DropdownButton
-            className={css({ 
+            className={css({
                 display: 'var(--epods--header-utility-dropdown-button-display) !important',
                 ...iconWrapperStyle(size),
                 alignItems: 'center',
             })}
+            buttonOverrides={{
+                BaseButton: {
+                    style: () => ({
+                        ...iconWrapperStyle(size),
+                    })
+                }
+            }}
             size={size}
             iconChevron=''
             theme="tertiary-phantom"
@@ -92,7 +128,7 @@ const Utilities: React.FunctionComponent<IUtilities & IActiveCanvas> = ({
                 width: '220px',
             }}
             onItemSelect={selectedItem => {
-                const { item: { onClickCallback }} = selectedItem;
+                const { item: { onClickCallback } } = selectedItem;
                 if (onClickCallback) {
                     onClickCallback();
                 }
@@ -107,15 +143,28 @@ const Utilities: React.FunctionComponent<IUtilities & IActiveCanvas> = ({
             />
         </DropdownButton>
         <div className={classname}>
-            {utilitiesButtons().map(({ type, icon, onClickCallback, isActive }, index) => {
+            {utilitiesButtons().map(({ type, icon, onClickCallback, isActive, matomoId, dataMatomoId = '' }, index) => {
                 return <Button className={iconContainerClassname}
                     isSelected={isActive ? isActive() : isSelectedInternalButton(type)}
                     onClick={(event) => {
                         onClickCallback && onClickCallback(event);
                     }}
+                    id={matomoId}
+                    data-matomoUtilityButtonName={dataMatomoId}
+                    key={""+type+index}
                     tabIndex={0}
                     theme="tertiary-phantom"
                     arial-label={`${icon} label`}
+                    /**
+                     * Used only for header buttons. All the header buttons different width & height
+                     */
+                    overrides={{
+                        BaseButton: {
+                            style: () => ({
+                                ...iconWrapperStyle(size),
+                            })
+                        }
+                    }}
                     endEnhancer={() => <MIcon
                         icon={icon}
                         size="var(--epods--icon-medium)"
