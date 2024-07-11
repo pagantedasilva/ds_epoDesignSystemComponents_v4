@@ -1,20 +1,39 @@
-import { MIcon } from '@epo/epods-react-components-neutral/src/Components/Icon';
 import { CheckboxOverrides } from 'baseui/checkbox';
-import React from 'react';
 import { CheckboxProps } from './types';
 
 export const checkboxOverrides = (props: CheckboxProps): CheckboxOverrides => ({
 	Checkmark: {
-		style: ({ $isError }) => ({
-			margin: 0,
-			padding: 0,
-			borderWidth: 0,
-			boxShadow: '0',
-			...($isError && {
-				borderWidth: '2px',
-			}),
-			alignSelf: 'center',
-		}),
+		style: ({ $isFocused, $isHovered }) => {
+			return {
+				margin: 0,
+				padding: 0,
+				boxShadow: 'var(--epods--checkbox-tickShadow)',
+				...(props.checked && {
+					boxShadow: '0',
+				}),
+				...($isHovered &&
+					!props.checked && {
+						boxShadow: 'var(--epods--checkbox-tickShadowHover)',
+					}),
+				...($isFocused && {
+					boxShadow: 'var(--epods--checkbox-tickShadowFocus)',
+				}),
+				...((props.error || props.isError) && {
+					backgroundColor: props.checked
+						? 'var(--epods--checkbox-tickFillErrorSelected)'
+						: 'var(--epods--checkbox-tickFillError)',
+					borderWidth: props.checked
+						? 'var(--epods--checkbox-tickBorderErrorWidth)'
+						: 'var(--epods--checkbox-tickBorderErrorWidthUnchecked)',
+					borderColor: 'var(--epods--checkbox-tickBorderError)',
+					boxShadow: '0',
+					...($isFocused && {
+						boxShadow: 'var(--epods--checkbox-tickShadowFocusError)',
+					}),
+				}),
+				alignSelf: 'center',
+			};
+		},
 	},
 	Label: {
 		style: ({}) => ({

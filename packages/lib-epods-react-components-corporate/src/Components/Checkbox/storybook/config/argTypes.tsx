@@ -1,6 +1,16 @@
 import { STYLE_TYPE } from 'baseui/checkbox';
 
 export const argTypes = {
+	errorMsg: {
+		description: 'Indicates the error message',
+		table: {
+			type: { summary: 'string' },
+		},
+		defaultValue: 'This is a warning!',
+		control: {
+			type: 'text',
+		},
+	},
 	text: {
 		description: 'Indicates  the text children',
 		table: {
@@ -59,32 +69,6 @@ export const argTypes = {
 		},
 		control: {
 			type: 'boolean',
-		},
-	},
-	size: {
-		description: 'Sizes of the checkbox label',
-		defaultValue: 'default',
-		table: {
-			category: 'Theme',
-			type: { summary: 'string' },
-			defaultValue: { summary: 'default' },
-		},
-		control: {
-			type: 'select',
-			options: ['large', 'default', 'compact', 'mini'],
-		},
-	},
-	checkboxSize: {
-		description: 'Sizes of the checkbox',
-		defaultValue: 'default',
-		table: {
-			category: 'Theme',
-			type: { summary: 'string' },
-			defaultValue: { summary: 'default' },
-		},
-		control: {
-			type: 'select',
-			options: ['large', 'default', 'compact', 'mini'],
 		},
 	},
 	checkmarkIcon: {

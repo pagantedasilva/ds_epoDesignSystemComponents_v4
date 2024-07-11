@@ -1,8 +1,8 @@
 import { styled } from 'baseui';
+import { focusRing, focusRingNoGap } from '../../Themes/base/focusRing';
 import { Theme } from '../../Themes/themeProvider/ThemeProvider';
 import { borderColor, borderStyle, borderWidth, marginSize, paddingSize } from '../../Utilities/utils/Theming';
 import { IDummyProps } from './types';
-import { focusRing, focusRingNoGap } from '../../Themes/base/focusRing';
 
 export const CheckBoxFontSize: any = {
 	mini: 'var(--epods--checkbox-label-mini-font-size)',
@@ -70,15 +70,10 @@ export const CheckboxDescription = styled<any, 'div', any>(
 	},
 );
 
-interface ICheckboxIcon {
-	children: any;
-	className: string;
-}
-
-export const CheckboxIcon = () => {
+export const CheckboxIcon = (props: any) => {
 	return {
-		fill: 'var(--epods--color-text-inverted)',
-		color: 'var(--epods--color-text-inverted)',
+		fill: props.error ? 'var(--epods--color-text-error)' : 'var(--epods--color-text-inverted)',
+		color: props.error ? 'var(--epods--color-text-error)' : 'var(--epods--color-text-inverted)',
 		fontSize: '16px',
 		width: '16px',
 		height: '16px',
@@ -92,7 +87,7 @@ interface ICheckboxCustomIcon {
 	className: string;
 	checkmarkiconactive?: any;
 	checked?: boolean;
-	}
+}
 
 export const CheckboxCustomIcon = styled<ICheckboxCustomIcon, 'i', any>(
 	'i',
@@ -123,33 +118,36 @@ export const CheckboxCustomIcon = styled<ICheckboxCustomIcon, 'i', any>(
 
 export const CheckboxRoot = ($theme: any, props: any, checked: boolean, isfocused: boolean) => {
 	const aligment = props.labelPlacement === 'left' ? { justifyContent: 'end' } : {};
-	const itemList = props.isListItem ? {
-		borderWidth: '1px',
-		borderStyle: 'solid',
-		borderRadius: '4px',
-		borderColor: isfocused ? 'var(--epods--color-border-active) !important' : 'transparent',
-		backgroundColor: 'transparent',
-		outline: 'none',
-		paddingLeft: 'var(--epods--space-inset-s)',
-		paddingRight: 'var(--epods--space-inset-s)',
-		paddingTop: 'var(--epods--space-inset-xs)',
-		paddingBottom: 'var(--epods--space-inset-xs)',
-
-	} : {}
-	const itemListHover = props.isListItem ? {
-		':hover': {
-			borderWidth: '1px',
-			borderStyle: 'solid',
-			borderRadius: '4px',
-			borderColor: 'transparent',
-			backgroundColor: 'var(--epods--color-bg-visited)',
-			outline: 'none',
-			paddingLeft: 'var(--epods--space-inset-s)',
-			paddingRight: 'var(--epods--space-inset-s)',
-			paddingTop: 'var(--epods--space-inset-xs)',
-			paddingBottom: 'var(--epods--space-inset-xs)',
-		}
-	} : {}
+	const itemList = props.isListItem
+		? {
+				borderWidth: '1px',
+				borderStyle: 'solid',
+				borderRadius: '4px',
+				borderColor: isfocused ? 'var(--epods--color-border-active) !important' : 'transparent',
+				backgroundColor: 'transparent',
+				outline: 'none',
+				paddingLeft: 'var(--epods--space-inset-s)',
+				paddingRight: 'var(--epods--space-inset-s)',
+				paddingTop: 'var(--epods--space-inset-xs)',
+				paddingBottom: 'var(--epods--space-inset-xs)',
+		  }
+		: {};
+	const itemListHover = props.isListItem
+		? {
+				':hover': {
+					borderWidth: '1px',
+					borderStyle: 'solid',
+					borderRadius: '4px',
+					borderColor: 'transparent',
+					backgroundColor: 'var(--epods--color-bg-visited)',
+					outline: 'none',
+					paddingLeft: 'var(--epods--space-inset-s)',
+					paddingRight: 'var(--epods--space-inset-s)',
+					paddingTop: 'var(--epods--space-inset-xs)',
+					paddingBottom: 'var(--epods--space-inset-xs)',
+				},
+		  }
+		: {};
 	return {
 		alignItems: 'center',
 		...marginSize('var(--epods--space-inset-xs)', '0', '0', '0'),
@@ -157,7 +155,7 @@ export const CheckboxRoot = ($theme: any, props: any, checked: boolean, isfocuse
 		...aligment,
 		position: 'relative' as any,
 		...itemList,
-		...itemListHover
+		...itemListHover,
 	};
 };
 
@@ -166,7 +164,7 @@ export const CheckboxLabel = ($theme: typeof Theme, $disabled: boolean, props: I
 	const isTruncated = textDisplayMode === 'truncated';
 
 	return {
-		paddingLeft: props.children ? 'var(--epods--space-inset-s)' : '0',
+		paddingLeft: props.children ? 'var(--epods--checkbox-label-horizontal-padding)' : '0',
 		alignItems: 'center',
 		overflow: isTruncated ? 'hidden' : 'visible',
 		whiteSpace: isTruncated ? 'nowrap' : 'normal',
@@ -184,7 +182,7 @@ export const CheckboxInput = ($theme: any, $disabled: boolean, checkboxSize: str
 		height: CheckBoxSize[checkboxSize],
 		width: CheckBoxSize[checkboxSize],
 		zIndex: 2,
-		opacity: 0.01
+		opacity: 0.01,
 	};
 };
 
@@ -320,18 +318,18 @@ export const CheckboxCheckmark = (
 		// if it has an error, override focus ring color
 		...(props.error
 			? {
-				'--epods--color-bg-primary': 'var(--epods--color-bg-toggle-error)',
-			}
+					'--epods--color-bg-primary': 'var(--epods--color-bg-toggle-error)',
+			  }
 			: {}),
 		...(!$disabled && $isFocused
 			? $checked || $isIndeterminate
 				? // if checked, add the focusring with gap, otherwise, merge inner box
-				// shadow on the focusRingNGap
-				focusRing
+				  // shadow on the focusRingNGap
+				  focusRing
 				: {
-					...focusRingNoGap,
-					boxShadow: `${styles.boxShadow}, ${focusRingNoGap.boxShadow}`,
-				}
+						...focusRingNoGap,
+						boxShadow: `${styles.boxShadow}, ${focusRingNoGap.boxShadow}`,
+				  }
 			: {}),
 	};
 };

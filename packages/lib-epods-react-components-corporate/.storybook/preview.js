@@ -124,7 +124,7 @@ export const parameters = {
 		customeCoporate: "corporate",
 		customeITC: "itc",
 	  },
-	  defaultTheme: "",
+	  defaultTheme: "corporate",
 	},
 };
 

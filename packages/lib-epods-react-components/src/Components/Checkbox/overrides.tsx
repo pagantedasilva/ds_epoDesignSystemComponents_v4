@@ -1,4 +1,5 @@
 import React from 'react';
+import * as meta from '../../meta-data.json';
 import { Theme } from '../../Themes/themeProvider/ThemeProvider';
 import { getBaseCustomProps, getFormCustomProps } from '../../Utilities/types/SharedProps';
 import { getHTMLAttributes } from '../../Utilities/utils/Funtions/data-aria-attrs';
@@ -11,7 +12,6 @@ import {
 	CheckboxLabel,
 	CheckboxRoot,
 } from './styles';
-import * as meta from '../../meta-data.json';
 
 export const overrides = (props: any, dataAria: any, dataProps: any, theme: typeof Theme) => {
 	const HTMLAttrs = getHTMLAttributes(props);
@@ -77,12 +77,13 @@ export const overrides = (props: any, dataAria: any, dataProps: any, theme: type
 				);
 			},
 			props: {
+				className: 'epo-checkbox-input',
 				children: (
 					<MIcon
 						icon={props.checked ? 'check' : props.isIndeterminate ? 'remove' : undefined}
-						color="var(--epods--color-text-inverted)"
+						color={props.error ? 'var(--epods--color-text-error)' : 'var(--epods--color-text-inverted)'}
 						size="small"
-						style={CheckboxIcon()}
+						style={CheckboxIcon(props)}
 					/>
 				),
 			},

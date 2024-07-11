@@ -1,5 +1,5 @@
 [epo-theme='corporate'],
-.corporate { 
+.corporate {
 	/***/
 	/* Font Family Primary - Corporate theme */
 	/* ------------------------- */
@@ -17,7 +17,7 @@
 	--epods--font-base: var(--epods--font-primary);
 	--epods--font-base-semibold: var(--epods--font-primary-semibold);
 	--epods--font-base-bold: var(--epods--font-primary-bold);
-	
+
 	/***/
 	/* Font Family Droid_Sans_Mono */
 	--epods--font-code: 'droidsansmono', monospace;
@@ -38,7 +38,8 @@
 
 	/* Borders */
 	--epods--color-border: var(--epods--color-corporate-cool-grey-78);
-	--epods--color-border-light: var(--epods--color-corporate-cool-grey-87); /* CUSTOM */
+	--epods--color-border-light: var(--epods--color-corporate-cool-grey-87);
+	/* CUSTOM */
 	--epods--color-border-active: var(--epods--color-grey-950);
 	--epods--color-border-bg: var(--epods--color-grey-0);
 	--epods--color-border-focus: var(--epods--color-cyan-a-400);
@@ -59,7 +60,7 @@
 	--epods--color-bg-toggle: var(--epods--color-grey-0);
 	--epods--color-bg-heading: var(--epods--color-grey-100);
 	--epods--color-bg-inactive: var(--epods--color-bluegrey-100);
-	--epods--color-bg-inactive-boxes: var(--epods--color-grey-0);
+	--epods--color-bg-inactive-boxes: #D9DCE1;
 	--epods--color-bg-overlays: var(--epods--color-bluegrey-800);
 	--epods--color-bg-visited: var(--epods--color-bluegrey-50);
 	--epods--color-bg-input: var(--epods--color-grey-0);
@@ -76,7 +77,7 @@
 	--epods--color-bg-tertiary-hover: var(--epods--color-corporate-cool-grey-94);
 	--epods--color-bg-toggle-hover: var(--epods--color-bluegrey-100);
 	--epods--color-bg-heading-hover: var(--epods--color-bluegrey-50);
-	--epods--color-bg-inactive-boxes-hover: var(--epods--color-bluegrey-100);
+	--epods--color-bg-inactive-boxes-hover: #BFC6D0;
 
 	/* Active */
 	--epods--color-bg-active: var(--epods--color-blue-50);
@@ -107,7 +108,7 @@
 
 	/* Signals error */
 	--epods--color-signal-error-bg: var(--epods--color-corporate-error-bg);
-	--epods--color-signal-error-border: var(--epods--color-corporate-cool-grey-78);
+	--epods--color-signal-error-border: #C1361A;
 	--epods--color-signal-error-text: var(--epods--color-corporate-error-text);
 	--epods--color-signal-error-icon: var(--epods--color-corporate-error-text);
 
@@ -202,9 +203,9 @@
 	/* Skeleton colors
 	bad name conventions 
 	 */
-	 --epods--skeleton-background: linear-gradient(99deg,
-	 var(--epods--color-grey-100) 0%,
-	 var(--epods--color-grey-200) 100%);
+	--epods--skeleton-background: linear-gradient(99deg,
+			var(--epods--color-grey-100) 0%,
+			var(--epods--color-grey-200) 100%);
 
 	/*
 	OLD VARIABLES
@@ -331,7 +332,7 @@
 	--epods--color-draggable-overlay: var(--epods--color-bluegrey-100);
 	--epods--color-draggable-hover-background: var(--epods--color-bluegrey-50);
 	--epods--color-draggable-active-border: var(--epods--color-grey-950);
-	--epods--color-draggable-border-radius:  var(--epods--border-radius);
+	--epods--color-draggable-border-radius: var(--epods--border-radius);
 
 	/**
 	Text Editor // CKEditor

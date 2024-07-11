@@ -1,4 +1,5 @@
 import React from 'react';
+import * as meta from '../../../meta-data.json';
 import { Theme } from '../../../Themes/themeProvider/ThemeProvider';
 import { getBaseCustomProps, getFormCustomProps } from '../../../Utilities/types/SharedProps';
 import { getHTMLAttributes } from '../../../Utilities/utils/Funtions/data-aria-attrs';
@@ -11,7 +12,6 @@ import {
 	CheckboxLabel,
 	CheckboxRoot,
 } from '../styles';
-import * as meta from '../../../meta-data.json';
 
 export const BaseComponentStyling = (props: any, theme: typeof Theme) => {
 	const HTMLAttrs = getHTMLAttributes(props);
@@ -51,18 +51,18 @@ export const BaseComponentStyling = (props: any, theme: typeof Theme) => {
 		Checkmark: {
 			component: props.checkmarkIcon
 				? ({ $isFocused, $disabled, $checked }: any) => {
-					return (
-						<CheckboxCustomIcon
-							isfocused={$isFocused.toString()}
-							disabled={$disabled}
-							className={'material-icons'}
-							checkmarkiconactive={props.checkmarkIconActive}
-							checked={$checked}
-						>
-							{props.checkmarkIcon}
-						</CheckboxCustomIcon>
-					);
-				}
+						return (
+							<CheckboxCustomIcon
+								isfocused={$isFocused.toString()}
+								disabled={$disabled}
+								className={'material-icons'}
+								checkmarkiconactive={props.checkmarkIconActive}
+								checked={$checked}
+							>
+								{props.checkmarkIcon}
+							</CheckboxCustomIcon>
+						);
+				  }
 				: undefined,
 			style: ({ $theme, $isFocused, $isHovered, $isActive, $disabled, $checked, $isIndeterminate }: any) => {
 				return CheckboxCheckmark(
@@ -83,7 +83,7 @@ export const BaseComponentStyling = (props: any, theme: typeof Theme) => {
 						icon={props.checked ? 'check' : props.isIndeterminate ? 'remove' : undefined}
 						color="var(--epods--color-text-button)"
 						size="18px"
-						style={CheckboxIcon()}
+						style={CheckboxIcon(props)}
 					/>
 				),
 			},
