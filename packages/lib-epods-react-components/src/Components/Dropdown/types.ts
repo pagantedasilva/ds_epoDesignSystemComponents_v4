@@ -112,7 +112,7 @@ export interface ISharedOwnProps {
 	 * A custom method to get a display value for a dropdown option.
 	 * Type: ({option}) => option.label
 	 */
-	getOptionLabel?: ({ option: any }: any) => any;
+	getOptionLabel?: ({ option }: any) => any;
 	/**
 	 * Disable tooltip of clear icon input
 	 */
