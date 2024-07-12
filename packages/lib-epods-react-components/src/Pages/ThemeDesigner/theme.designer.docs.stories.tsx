@@ -1,13 +1,11 @@
-//import { DocAvatar as Avatar } from './AvatarDoc';
 import React, { useEffect, useState } from 'react';
 import { Avatar } from '../../Components/Avatar';
-import { useStyletron } from '../../Themes';
 import {
-	_colorOptions,
-	_colorOptionsCtrl,
 	_variables,
 	_variablesDropdown,
 	_variablesState,
+	ColorSelector,
+	ControlsIteration,
 } from './theme.designer.utils';
 import { Button } from '../../Components/Button';
 import { Badge } from '../../Components/Badge';
@@ -15,7 +13,6 @@ import { Input } from '../../Components/Input';
 import { Notification } from '../../Components/Notification';
 import { Toggle } from '../../Components/Toggle';
 import { Checkbox } from '../../Components/Checkbox';
-import { Undo } from '../../Icons/Undo';
 import { StatefulButtonGroup } from '../../Components/Button-group';
 import { Example as CardExample } from '../../Components/Card/storybook/Card.cardfooter.drupal.stories';
 import { Example as PanelExample } from '../../Components/Panel/storybook/Panel.panelfooter.drupal.stories';
@@ -30,16 +27,9 @@ import { Themes as TagExample } from '../../Components/Tag/storybook/Tag.stories
 import { Playground as IconExample } from '../../Components/Icon/storybook/_Playground.docs.stories';
 import { PlaygroundLite as ProgressBarExample } from '../../Components/Progress-bar/storybook/ProgressBar.pg.stories';/*  */
 
-import { FormControl } from '../../Components/Form-control';
 import Fuse from 'fuse.js';
-import { Dropdown } from '../../Components/Dropdown';
-
-import { StyledList, StyledEmptyState, OptionListProps } from 'baseui/menu';
-
-import { withStyle } from 'baseui';
-import { StyledDropdownListItem } from 'baseui/select';
-import { FixedSizeList } from 'react-window';
-import { optionContentStyle } from '../../Components/Dropdown/styles';
+import { Panel } from '../../Components/Panel';
+import { Accordion } from '../../Components/Accordion';
 
 export default {
 	title: 'ThemeDesigner',
@@ -54,80 +44,64 @@ export default {
 	],
 };
 
-const LIST_ITEM_HEIGHT = 36;
-const EMPTY_LIST_HEIGHT = 72;
-const MAX_LIST_HEIGHT = 500;
-const ListItem = withStyle(StyledDropdownListItem, {
-	paddingTop: 0,
-	paddingBottom: 0,
-	display: 'flex',
-	alignItems: 'center',
-});
-
-const FixedSizeListItem = ({
-	data,
-	index,
-	style,
-}: {
-	data: { props: OptionListProps }[];
-	index: number;
-	style: React.CSSProperties;
-}) => {
-	const { item, overrides, ...restChildProps } = data[index].props;
-console.log("designer item: ", item)
-	return (
-		<ListItem
-			overrides={{}}
-			key={item.id}
-			style={{
-				boxSizing: 'border-box',
-				...style,
-				width: '98%',
-				...optionContentStyle({}, false, data[index].props.$isHighlighted, data[index].props),
-			}}
-			{...restChildProps}
-		>
-		{item.before} - {item.label}
-		</ListItem>
-	);
-};
-
-const VirtualDropdown = React.forwardRef((props: any, ref) => {
-	const children: any = React.Children.toArray(props.children);
-	if (!children[0] || !children[0].props.item) {
-		return (
-			<StyledList $style={{ height: EMPTY_LIST_HEIGHT + 'px' }} ref={ref}>
-				<StyledEmptyState {...children[0].props} />
-			</StyledList>
-		);
-	}
-
-	const height = Math.min(MAX_LIST_HEIGHT, children.length * LIST_ITEM_HEIGHT);
-
-	return (
-		<StyledList ref={ref}>
-			<FixedSizeList
-				width='100%'
-				height={height}
-				itemCount={children.length}
-				itemData={children}
-				itemKey={(index: number, data: { props: OptionListProps }[]) => data[index].props.item.id}
-				itemSize={LIST_ITEM_HEIGHT}
-			>
-				{FixedSizeListItem}
-			</FixedSizeList>
-		</StyledList>
-	);
-});
-
 export const Example = () => {
-	const [css] = useStyletron();
 	const [variables, setVariables] = useState<any>({});
+	const [variablesText, setVariablesText] = useState<any>({});
+	const [variablesBorder, setVariablesBorder] = useState<any>({});
+	const [variablesBackground, setVariablesBackground] = useState<any>({});
+	const [variablesBackgroundHover, setVariablesBackgroundHover] = useState<any>({});
+	const [variablesBackgroundActive, setVariablesBackgroundActive] = useState<any>({});
+	const [variablesBackgroundDisabled, setVariablesBackgroundDisabled] = useState<any>({});
+	const [variablesElevation, setVariablesElevation] = useState<any>({});
+	const [variablesSignal, setVariablesSignal] = useState<any>({});
+	const [variablesButton, setVariablesButton] = useState<any>({});
+	const [variablesBadge, setVariablesBadge] = useState<any>({});
+	const [variablesSkeleton, setVariablesSkeleton] = useState<any>({});
+	const [variablesLink, setVariablesLink] = useState<any>({});
+	const [variablesTab, setVariablesTab] = useState<any>({});
+	const [variablesTag, setVariablesTag] = useState<any>({});
+	const [variablesSpinner, setVariablesSpinner] = useState<any>({});
+	const [variablesToggle, setVariablesToggle] = useState<any>({});
+	const [variablesOther, setVariablesOther] = useState<any>({});
 	const [colorOptions, setColorOptions] = useState<any>({});
-	// const [valueColor, setValueColor] = useState<any>([]);
 
 	useEffect(() => {
-		setVariables(_variables);
+		setVariables({
+			..._variables.text,
+			..._variables.border,
+			..._variables.background,
+			..._variables.backgroundhover,
+			..._variables.backgroundactive,
+			..._variables.backgrounddisabled,
+			..._variables.elevation,
+			..._variables.signal,
+			..._variables.button,
+			..._variables.badge,
+			..._variables.skeleton,
+			..._variables.link,
+			..._variables.tab,
+			..._variables.tag,
+			..._variables.spinner,
+			..._variables.toggle,
+			..._variables.other,
+		});
+		setVariablesText(_variables.text);
+		setVariablesBorder(_variables.border);
+		setVariablesBackground(_variables.background);
+		setVariablesBackgroundHover(_variables.backgroundhover);
+		setVariablesBackgroundActive(_variables.backgroundactive);
+		setVariablesBackgroundDisabled(_variables.backgrounddisabled);
+		setVariablesElevation(_variables.elevation);
+		setVariablesSignal(_variables.signal);
+		setVariablesButton(_variables.button);
+		setVariablesBadge(_variables.badge);
+		setVariablesSkeleton(_variables.skeleton);
+		setVariablesLink(_variables.link);
+		setVariablesTab(_variables.tab);
+		setVariablesTag(_variables.tag);
+		setVariablesSpinner(_variables.spinner);
+		setVariablesToggle(_variables.toggle);
+		setVariablesOther(_variables.other);
 		setColorOptions(_variablesDropdown);
 	}, []);
 
@@ -136,13 +110,12 @@ export const Example = () => {
 		Object.keys(colorOptions).forEach((_val, _key) => {
 			_returnString += `
     ${_val}: ${colorOptions[_val][0].id};`;
-			//console.log("_returnString", colorOptions[_val][0].id)
 		});
 		return _returnString;
 	};
 
 	const handleVariables = (newValue, key) => {
-		// console.log(key, newValue)
+		console.log(key, newValue)
 		let _new = {};
 		_new[key] = newValue;
 		setColorOptions({ ...colorOptions, ..._new });
@@ -160,7 +133,7 @@ export const Example = () => {
 	const results = fuse.search(query);
 	const variablesResults = query ? results.map(result => result.item) : Object.keys(variables).map(item => item);
 
-	function handleOnSearch ({ currentTarget = {} }: any) {
+	function handleOnSearch({ currentTarget = {} }: any) {
 		const { value } = currentTarget;
 		setQuery(value);
 	}
@@ -173,30 +146,6 @@ export const Example = () => {
 		},
 	};
 
-	const customValueLabel = ({ option }: any) => {
-		const styles = (color: string) => {
-			return {
-				marginRight: '8px',
-				height: '16px',
-				width: '16px',
-				borderRadius: '4px',
-				display: 'inline-block',
-				backgroundColor: color,
-				border: '1px solid var(--epods--color-border)',
-			};
-		};
-		return (
-			<React.Fragment>
-				<div style={{ display: 'flex', alignItems: 'center' }}>
-					<span style={styles(option.id)}></span> <span style={{ flex: '1 1 auto' }}>{option.label}</span>
-				</div>
-			</React.Fragment>
-		);
-	};
-
-	const capitalizeFirstLetter = string => {
-		return string.charAt(0).toUpperCase() + string.slice(1);
-	};
 	return (
 		<div className='container custom-theme border' style={_variablesState(colorOptions)}>
 			<div className='row h-100'>
@@ -222,21 +171,21 @@ export const Example = () => {
 						</Button>
 					</div>
 					<div className='bg my-m p-m border border-light'>
-						<StatefulButtonGroup mode="radio" initialState={{ selected: 0 }}  className='mb-m'>
+						<StatefulButtonGroup mode="radio" initialState={{ selected: 0 }} className='mb-m'>
 							<Button>Button</Button>
 							<Button>Button</Button>
 							<Button>Button</Button>
 							<Button>Button</Button>
 							<Button>Button</Button>
 						</StatefulButtonGroup>
-						<StatefulButtonGroup mode="radio" initialState={{ selected: 0 }}  theme='secondary' className='mb-m'>
+						<StatefulButtonGroup mode="radio" initialState={{ selected: 0 }} theme='secondary' className='mb-m'>
 							<Button>Button</Button>
 							<Button>Button</Button>
 							<Button>Button</Button>
 							<Button>Button</Button>
 							<Button>Button</Button>
 						</StatefulButtonGroup>
-						<StatefulButtonGroup mode="radio" initialState={{ selected: 0 }}  theme='tertiary'>
+						<StatefulButtonGroup mode="radio" initialState={{ selected: 0 }} theme='tertiary'>
 							<Button>Button</Button>
 							<Button>Button</Button>
 							<Button>Button</Button>
@@ -265,7 +214,7 @@ export const Example = () => {
 						</div>
 					</div>
 					<div className='bg my-m p-m border border-light'>
-						 <TableExample rowsPerPage={3} paginator /> 
+						<TableExample rowsPerPage={3} paginator />
 					</div>
 					<div className='row mb-m'>
 						<div className='col'>
@@ -373,12 +322,12 @@ export const Example = () => {
 										{ label: 'Payment' },
 										{ label: 'Confirmation' },
 									]}
-								/> 
+								/>
 							</div>
 						</div>
 						<div className='col'>
 							<div className='bg p-m mb-m border border-light'>
-								<SliderExample range={false} value={[5]} /> 
+								<SliderExample range={false} value={[5]} />
 							</div>
 							<div className='bg p-m border border-light'><ProgressBarExample showLabel /> </div>
 						</div>
@@ -417,7 +366,7 @@ export const Example = () => {
 						</div>
 						<div className='col'>
 							<div className='bg p-m mb-m border border-light'>
-							 <SkeletonExample height={'80px'} width={'150px'} animation />
+								<SkeletonExample height={'80px'} width={'150px'} animation />
 							</div>
 						</div>
 					</div>
@@ -443,57 +392,307 @@ export const Example = () => {
 								className='mb-m'
 							/>
 						</div>
-						<div className='flex-grow-1 scrollable-y pr-m' style={{}}>
-							{variablesResults.map((_val, _key) => {
-								return (
-									<div className='d-flex justify-content-start'>
-										<FormControl
-											label={capitalizeFirstLetter(
-												_val.replace('--epods--', '').split('-').join(' '),
-											)}
-											key={+(_key + '0000')}
-											className='col'
-										>
-											{/* <Input value={variables[_val]} key={+(_key + '0001')}
-                                        onChange={(e: any) => {
-                                            handleVariables(e.target.value, _val);
-                                        }} /> */}
-
-											<div style={{ maxWidth: '280px' }}>
-												<Dropdown
-													options={_colorOptions}
-													key={+(_key + '0002')}
-													searchable
-													clearable={false}
-													getValueLabel={customValueLabel}
-													maxDropdownHeight='400px'
-													creatable
-													//value={_colorOptionsCtrl[variables[_val].replace('var(', '').replace(')', '')]}
-													value={colorOptions[_val]}
-													onChange={params => {
-														handleVariables(params.value, _val);
-													}}
-													labelKey='id'
-													valueKey='label'
-													overrides={{ Dropdown: { component: VirtualDropdown } }}
-													//onChange={({ value }) => setValue(value)}
-													//value={value}
-												/>
-											</div>
-										</FormControl>
-										<FormControl label='' className={css({ width: '50px' })}>
-											<Button
-												theme='secondary'
-												className=''
-												startEnhancer={<Undo size='small' />}
-												onClick={() => {
-													handleVariables(_variablesDropdown[_val], _val);
+						<div className='flex-grow-1 scrollable-y p-xs mt-m' style={{}}>
+							{query.length > 4
+								?
+								variablesResults.map((_val, _key) => {
+									return (
+										<div className='d-flex justify-content-start'>
+											<ColorSelector
+												key={_key}
+												label={_val}
+												defaultValue={colorOptions[_val]}
+												selectCallback={(value) => {
+													handleVariables(value, _val);
 												}}
 											/>
-										</FormControl>
-									</div>
-								);
-							})}
+										</div>
+									);
+								})
+								:
+								<>
+								<Accordion
+									size="compact"
+									rounded="rounded-lg"
+									accordion
+									chevronPlacement="right"
+								>
+									<Panel title="Text">
+										{variablesText && Object.keys(variablesText).map((_val, _key) => {
+											return (
+												<div className='d-flex justify-content-start'>
+													<ColorSelector
+														key={_key}
+														label={_val}
+														defaultValue={colorOptions[_val]}
+														selectCallback={(value) => {
+															handleVariables(value, _val);
+														}}
+													/>
+												</div>
+											);
+										})}
+									</Panel>
+									<Panel title="Border">
+										{variablesBorder && Object.keys(variablesBorder).map((_val, _key) => {
+											return (
+												<div className='d-flex justify-content-start'>
+													<ColorSelector
+														key={_key}
+														label={_val}
+														defaultValue={colorOptions[_val]}
+														selectCallback={(value) => {
+															handleVariables(value, _val);
+														}}
+													/>
+												</div>
+											);
+										})}
+									</Panel>
+									<Panel title="Background">
+										{variablesBackground && Object.keys(variablesBackground).map((_val, _key) => {
+											return (
+												<div className='d-flex justify-content-start'>
+													<ColorSelector
+														key={_key}
+														label={_val}
+														defaultValue={colorOptions[_val]}
+														selectCallback={(value) => {
+															handleVariables(value, _val);
+														}}
+													/>
+												</div>
+											);
+										})}
+									</Panel>
+									<Panel title="Background Hover">
+										{variablesBackgroundHover && Object.keys(variablesBackgroundHover).map((_val, _key) => {
+											return (
+												<div className='d-flex justify-content-start'>
+													<ColorSelector
+														key={_key}
+														label={_val}
+														defaultValue={colorOptions[_val]}
+														selectCallback={(value) => {
+															handleVariables(value, _val);
+														}}
+													/>
+												</div>
+											);
+										})}
+									</Panel>
+									<Panel title="Background Active">
+										{variablesBackgroundActive && Object.keys(variablesBackgroundActive).map((_val, _key) => {
+											return (
+												<div className='d-flex justify-content-start'>
+													<ColorSelector
+														key={_key}
+														label={_val}
+														defaultValue={colorOptions[_val]}
+														selectCallback={(value) => {
+															handleVariables(value, _val);
+														}}
+													/>
+												</div>
+											);
+										})}
+									</Panel>
+									<Panel title="Background Disabled">
+										{variablesBackgroundDisabled && Object.keys(variablesBackgroundDisabled).map((_val, _key) => {
+											return (
+												<div className='d-flex justify-content-start'>
+													<ColorSelector
+														key={_key}
+														label={_val}
+														defaultValue={colorOptions[_val]}
+														selectCallback={(value) => {
+															handleVariables(value, _val);
+														}}
+													/>
+												</div>
+											);
+										})}
+									</Panel>
+									<Panel title="Elevation">
+										{variablesElevation && Object.keys(variablesElevation).map((_val, _key) => {
+											return (
+												<div className='d-flex justify-content-start'>
+													<ColorSelector
+														key={_key}
+														label={_val}
+														defaultValue={colorOptions[_val]}
+														selectCallback={(value) => {
+															handleVariables(value, _val);
+														}}
+													/>
+												</div>
+											);
+										})}
+									</Panel>
+									<Panel title="Signal">
+										{variablesSignal && Object.keys(variablesSignal).map((_val, _key) => {
+											return (
+												<div className='d-flex justify-content-start'>
+													<ColorSelector
+														key={_key}
+														label={_val}
+														defaultValue={colorOptions[_val]}
+														selectCallback={(value) => {
+															handleVariables(value, _val);
+														}}
+													/>
+												</div>
+											);
+										})}
+									</Panel>
+									<Panel title="Button">
+										{variablesButton && Object.keys(variablesButton).map((_val, _key) => {
+											return (
+												<div className='d-flex justify-content-start'>
+													<ColorSelector
+														key={_key}
+														label={_val}
+														defaultValue={colorOptions[_val]}
+														selectCallback={(value) => {
+															handleVariables(value, _val);
+														}}
+													/>
+												</div>
+											);
+										})}
+									</Panel>
+									<Panel title="Badge">
+										{variablesBadge && Object.keys(variablesBadge).map((_val, _key) => {
+											return (
+												<div className='d-flex justify-content-start'>
+													<ColorSelector
+														key={_key}
+														label={_val}
+														defaultValue={colorOptions[_val]}
+														selectCallback={(value) => {
+															handleVariables(value, _val);
+														}}
+													/>
+												</div>
+											);
+										})}
+									</Panel>
+									<Panel title="Skeleton">
+										{variablesSkeleton && Object.keys(variablesSkeleton).map((_val, _key) => {
+											return (
+												<div className='d-flex justify-content-start'>
+													<ColorSelector
+														key={_key}
+														label={_val}
+														defaultValue={colorOptions[_val]}
+														selectCallback={(value) => {
+															handleVariables(value, _val);
+														}}
+													/>
+												</div>
+											);
+										})}
+									</Panel>
+									<Panel title="Link">
+										{variablesLink && Object.keys(variablesLink).map((_val, _key) => {
+											return (
+												<div className='d-flex justify-content-start'>
+													<ColorSelector
+														key={_key}
+														label={_val}
+														defaultValue={colorOptions[_val]}
+														selectCallback={(value) => {
+															handleVariables(value, _val);
+														}}
+													/>
+												</div>
+											);
+										})}
+									</Panel>
+									<Panel title="Tab">
+										{variablesTab && Object.keys(variablesTab).map((_val, _key) => {
+											return (
+												<div className='d-flex justify-content-start'>
+													<ColorSelector
+														key={_key}
+														label={_val}
+														defaultValue={colorOptions[_val]}
+														selectCallback={(value) => {
+															handleVariables(value, _val);
+														}}
+													/>
+												</div>
+											);
+										})}
+									</Panel>
+									<Panel title="Tag">
+										{variablesTag && Object.keys(variablesTag).map((_val, _key) => {
+											return (
+												<div className='d-flex justify-content-start'>
+													<ColorSelector
+														key={_key}
+														label={_val}
+														defaultValue={colorOptions[_val]}
+														selectCallback={(value) => {
+															handleVariables(value, _val);
+														}}
+													/>
+												</div>
+											);
+										})}
+									</Panel>
+									<Panel title="Spinner">
+										{variablesSpinner && Object.keys(variablesSpinner).map((_val, _key) => {
+											return (
+												<div className='d-flex justify-content-start'>
+													<ColorSelector
+														key={_key}
+														label={_val}
+														defaultValue={colorOptions[_val]}
+														selectCallback={(value) => {
+															handleVariables(value, _val);
+														}}
+													/>
+												</div>
+											);
+										})}
+									</Panel>
+									<Panel title="Toggle">
+										{variablesToggle && Object.keys(variablesToggle).map((_val, _key) => {
+											return (
+												<div className='d-flex justify-content-start'>
+													<ColorSelector
+														key={_key}
+														label={_val}
+														defaultValue={colorOptions[_val]}
+														selectCallback={(value) => {
+															handleVariables(value, _val);
+														}}
+													/>
+												</div>
+											);
+										})}
+									</Panel>
+									<Panel title="Other">
+										{/* {variablesOther && Object.keys(variablesOther).map((_val, _key) => {
+											return (
+												<div className='d-flex justify-content-start'>
+													<ColorSelector
+														key={_key}
+														label={_val}
+														defaultValue={colorOptions[_val]}
+														selectCallback={(value) => {
+															handleVariables(value, _val);
+														}}
+													/>
+												</div>
+											);
+										})} */}
+										<ControlsIteration variables={variablesOther} colorOptions={colorOptions} handleVariablesCallback={handleVariables}/>
+									</Panel>
+									</Accordion>
+								</>
+							}
 						</div>
 					</div>
 				</div>
