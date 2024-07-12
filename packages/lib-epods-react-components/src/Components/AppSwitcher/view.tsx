@@ -3,31 +3,38 @@ import { rectSortingStrategy } from '@dnd-kit/sortable';
 import React, { ReactNode, useEffect, useRef, useState } from 'react';
 import { ArrowDirection, FocusManager } from '../../Lib/FocusManager';
 import * as meta from '../../meta-data.json';
-import { ProjectData } from '../Header-next/types';
 import { AppCard } from './AppCard';
 import { MultipleContainers } from './components/MultipleContainers';
 import { EPO_APPS } from './EPOApps';
-import { ISmartProps } from './types';
-
-const SWITCHER_STORAGE_KEY = 'ds-app-switcher-0';
+import { ISmartProps, ProjectData } from './types';
 
 export const View = (props: ISmartProps) => {
+	const {
+		isDraggable,
+		onStateChange,
+		localStorageKey = 'ds-app-switcher',
+		applications = EPO_APPS,
+		hasLocalHostPersistency = false,
+		dragOverlayZIndex = 1,
+	} = props;
+	const SWITCHER_STORAGE_KEY = localStorageKey;
 	const [projectCards, setProjectCards] = useState<ReactNode[]>([]);
-	const [projects, setProjects] = useState<ProjectData[]>(EPO_APPS);
+	const [projects, setProjects] = useState<ProjectData[]>(applications);
 	const [items, setItems] = useState<{ projects: Array<string | number> }>({ projects: [] });
-	const { isDraggable, onStateChange, dragOverlayZIndex = 1 } = props;
 	const didMount = useRef(false);
 
 	useEffect(() => {
 		// Checking for saved data on initial render call
-		const appSwitcherData = localStorage.getItem(SWITCHER_STORAGE_KEY);
-		if (!didMount.current && appSwitcherData && appSwitcherData?.length > 0) {
-			setProjects(JSON.parse(appSwitcherData));
-			didMount.current = true;
+		if (hasLocalHostPersistency) {
+			const appSwitcherData = localStorage.getItem(SWITCHER_STORAGE_KEY);
+			if (!didMount.current && appSwitcherData && appSwitcherData?.length > 0) {
+				setProjects(JSON.parse(appSwitcherData));
+				didMount.current = true;
+			}
 		}
 		setProjectCards(projects.map((project: ProjectData) => <AppCard key={project.id} project={project} />));
 		setItems({ projects: transformToSimpleArray(projects) });
-	}, [projects]);
+	}, [projects, hasLocalHostPersistency]);
 
 	return (
 		<div data-epo={`epo-appSwitcher-${meta.version}`}>
@@ -48,7 +55,7 @@ export const View = (props: ISmartProps) => {
 					onStateChange={newState => {
 						const newProjects = updateUserData(newState.projects, projects);
 						onStateChange && onStateChange(newProjects?.length > 0 ? newProjects : projects);
-						if (newProjects?.length > 0) {
+						if (newProjects?.length > 0 && hasLocalHostPersistency) {
 							localStorage.setItem(SWITCHER_STORAGE_KEY, JSON.stringify(newProjects));
 						}
 					}}

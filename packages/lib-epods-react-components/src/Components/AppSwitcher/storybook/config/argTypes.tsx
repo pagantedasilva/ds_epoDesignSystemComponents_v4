@@ -13,6 +13,20 @@ export const argTypes = {
 		},
 		defaultValue: true,
 	},
+	hasLocalHostPersistency: {
+		description: 'Enables LocalStorage persistency for the app switcher',
+		control: {
+			type: 'boolean',
+		},
+		defaultValue: false,
+	},
+	localStorageKey: {
+		description: 'Key for LocalStorage',
+		control: {
+			type: 'text',
+		},
+		defaultValue: 'ds-app-switcher',
+	},
 	dragOverlayZIndex: {
 		table: { disable: true },
 		description:
