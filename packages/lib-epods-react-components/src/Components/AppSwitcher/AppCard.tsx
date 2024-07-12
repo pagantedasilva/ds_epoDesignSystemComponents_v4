@@ -4,7 +4,7 @@ import DragIndicator from '../../Icons/DragIndicator';
 import ZoomOutMap from '../../Icons/ZoomOutMap';
 import { useStyletron } from '../../Themes';
 import { focusRingInset } from '../../Themes/base/focusRing';
-import { ProjectData } from '../Header-next/types';
+import { ProjectData } from './types';
 
 // Multicolored Icons
 import CKTLogo from './logos/CKT.svg';
@@ -77,9 +77,6 @@ const SetupIcon = (project: ProjectData): ReactNode => {
 			break;
 		case 'SVG':
 			IconNode = <img src={iconMap[icon]} alt={`${label} icon`} className="epods-switcher-logo-image" />;
-			break;
-		case 'BASE64':
-			IconNode = <img src={icon} alt={`${label} logo`} className="epods-switcher-logo-image" />;
 			break;
 		// If no source is specified, placeholder icon will be shown
 		default:
