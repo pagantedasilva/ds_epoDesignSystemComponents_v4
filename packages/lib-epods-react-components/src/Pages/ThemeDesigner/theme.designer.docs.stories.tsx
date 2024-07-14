@@ -411,285 +411,114 @@ export const Example = () => {
 								})
 								:
 								<>
-								<Accordion
-									size="compact"
-									rounded="rounded-lg"
-									accordion
-									chevronPlacement="right"
-								>
-									<Panel title="Text">
-										{variablesText && Object.keys(variablesText).map((_val, _key) => {
-											return (
-												<div className='d-flex justify-content-start'>
-													<ColorSelector
-														key={_key}
-														label={_val}
-														defaultValue={colorOptions[_val]}
-														selectCallback={(value) => {
-															handleVariables(value, _val);
-														}}
-													/>
-												</div>
-											);
-										})}
-									</Panel>
-									<Panel title="Border">
-										{variablesBorder && Object.keys(variablesBorder).map((_val, _key) => {
-											return (
-												<div className='d-flex justify-content-start'>
-													<ColorSelector
-														key={_key}
-														label={_val}
-														defaultValue={colorOptions[_val]}
-														selectCallback={(value) => {
-															handleVariables(value, _val);
-														}}
-													/>
-												</div>
-											);
-										})}
-									</Panel>
-									<Panel title="Background">
-										{variablesBackground && Object.keys(variablesBackground).map((_val, _key) => {
-											return (
-												<div className='d-flex justify-content-start'>
-													<ColorSelector
-														key={_key}
-														label={_val}
-														defaultValue={colorOptions[_val]}
-														selectCallback={(value) => {
-															handleVariables(value, _val);
-														}}
-													/>
-												</div>
-											);
-										})}
-									</Panel>
-									<Panel title="Background Hover">
-										{variablesBackgroundHover && Object.keys(variablesBackgroundHover).map((_val, _key) => {
-											return (
-												<div className='d-flex justify-content-start'>
-													<ColorSelector
-														key={_key}
-														label={_val}
-														defaultValue={colorOptions[_val]}
-														selectCallback={(value) => {
-															handleVariables(value, _val);
-														}}
-													/>
-												</div>
-											);
-										})}
-									</Panel>
-									<Panel title="Background Active">
-										{variablesBackgroundActive && Object.keys(variablesBackgroundActive).map((_val, _key) => {
-											return (
-												<div className='d-flex justify-content-start'>
-													<ColorSelector
-														key={_key}
-														label={_val}
-														defaultValue={colorOptions[_val]}
-														selectCallback={(value) => {
-															handleVariables(value, _val);
-														}}
-													/>
-												</div>
-											);
-										})}
-									</Panel>
-									<Panel title="Background Disabled">
-										{variablesBackgroundDisabled && Object.keys(variablesBackgroundDisabled).map((_val, _key) => {
-											return (
-												<div className='d-flex justify-content-start'>
-													<ColorSelector
-														key={_key}
-														label={_val}
-														defaultValue={colorOptions[_val]}
-														selectCallback={(value) => {
-															handleVariables(value, _val);
-														}}
-													/>
-												</div>
-											);
-										})}
-									</Panel>
-									<Panel title="Elevation">
-										{variablesElevation && Object.keys(variablesElevation).map((_val, _key) => {
-											return (
-												<div className='d-flex justify-content-start'>
-													<ColorSelector
-														key={_key}
-														label={_val}
-														defaultValue={colorOptions[_val]}
-														selectCallback={(value) => {
-															handleVariables(value, _val);
-														}}
-													/>
-												</div>
-											);
-										})}
-									</Panel>
-									<Panel title="Signal">
-										{variablesSignal && Object.keys(variablesSignal).map((_val, _key) => {
-											return (
-												<div className='d-flex justify-content-start'>
-													<ColorSelector
-														key={_key}
-														label={_val}
-														defaultValue={colorOptions[_val]}
-														selectCallback={(value) => {
-															handleVariables(value, _val);
-														}}
-													/>
-												</div>
-											);
-										})}
-									</Panel>
-									<Panel title="Button">
-										{variablesButton && Object.keys(variablesButton).map((_val, _key) => {
-											return (
-												<div className='d-flex justify-content-start'>
-													<ColorSelector
-														key={_key}
-														label={_val}
-														defaultValue={colorOptions[_val]}
-														selectCallback={(value) => {
-															handleVariables(value, _val);
-														}}
-													/>
-												</div>
-											);
-										})}
-									</Panel>
-									<Panel title="Badge">
-										{variablesBadge && Object.keys(variablesBadge).map((_val, _key) => {
-											return (
-												<div className='d-flex justify-content-start'>
-													<ColorSelector
-														key={_key}
-														label={_val}
-														defaultValue={colorOptions[_val]}
-														selectCallback={(value) => {
-															handleVariables(value, _val);
-														}}
-													/>
-												</div>
-											);
-										})}
-									</Panel>
-									<Panel title="Skeleton">
-										{variablesSkeleton && Object.keys(variablesSkeleton).map((_val, _key) => {
-											return (
-												<div className='d-flex justify-content-start'>
-													<ColorSelector
-														key={_key}
-														label={_val}
-														defaultValue={colorOptions[_val]}
-														selectCallback={(value) => {
-															handleVariables(value, _val);
-														}}
-													/>
-												</div>
-											);
-										})}
-									</Panel>
-									<Panel title="Link">
-										{variablesLink && Object.keys(variablesLink).map((_val, _key) => {
-											return (
-												<div className='d-flex justify-content-start'>
-													<ColorSelector
-														key={_key}
-														label={_val}
-														defaultValue={colorOptions[_val]}
-														selectCallback={(value) => {
-															handleVariables(value, _val);
-														}}
-													/>
-												</div>
-											);
-										})}
-									</Panel>
-									<Panel title="Tab">
-										{variablesTab && Object.keys(variablesTab).map((_val, _key) => {
-											return (
-												<div className='d-flex justify-content-start'>
-													<ColorSelector
-														key={_key}
-														label={_val}
-														defaultValue={colorOptions[_val]}
-														selectCallback={(value) => {
-															handleVariables(value, _val);
-														}}
-													/>
-												</div>
-											);
-										})}
-									</Panel>
-									<Panel title="Tag">
-										{variablesTag && Object.keys(variablesTag).map((_val, _key) => {
-											return (
-												<div className='d-flex justify-content-start'>
-													<ColorSelector
-														key={_key}
-														label={_val}
-														defaultValue={colorOptions[_val]}
-														selectCallback={(value) => {
-															handleVariables(value, _val);
-														}}
-													/>
-												</div>
-											);
-										})}
-									</Panel>
-									<Panel title="Spinner">
-										{variablesSpinner && Object.keys(variablesSpinner).map((_val, _key) => {
-											return (
-												<div className='d-flex justify-content-start'>
-													<ColorSelector
-														key={_key}
-														label={_val}
-														defaultValue={colorOptions[_val]}
-														selectCallback={(value) => {
-															handleVariables(value, _val);
-														}}
-													/>
-												</div>
-											);
-										})}
-									</Panel>
-									<Panel title="Toggle">
-										{variablesToggle && Object.keys(variablesToggle).map((_val, _key) => {
-											return (
-												<div className='d-flex justify-content-start'>
-													<ColorSelector
-														key={_key}
-														label={_val}
-														defaultValue={colorOptions[_val]}
-														selectCallback={(value) => {
-															handleVariables(value, _val);
-														}}
-													/>
-												</div>
-											);
-										})}
-									</Panel>
-									<Panel title="Other">
-										{/* {variablesOther && Object.keys(variablesOther).map((_val, _key) => {
-											return (
-												<div className='d-flex justify-content-start'>
-													<ColorSelector
-														key={_key}
-														label={_val}
-														defaultValue={colorOptions[_val]}
-														selectCallback={(value) => {
-															handleVariables(value, _val);
-														}}
-													/>
-												</div>
-											);
-										})} */}
-										<ControlsIteration variables={variablesOther} colorOptions={colorOptions} handleVariablesCallback={handleVariables}/>
-									</Panel>
+									<Accordion
+										size="compact"
+										rounded="rounded-lg"
+										accordion
+										chevronPlacement="right"
+									>
+										<Panel title="Text">
+											<ControlsIteration
+												variables={variablesText}
+												colorOptions={colorOptions}
+												handleVariablesCallback={handleVariables} />
+										</Panel>
+										<Panel title="Border">
+											<ControlsIteration
+												variables={variablesBorder}
+												colorOptions={colorOptions}
+												handleVariablesCallback={handleVariables} />
+										</Panel>
+										<Panel title="Background">
+											<ControlsIteration
+												variables={variablesBackground}
+												colorOptions={colorOptions}
+												handleVariablesCallback={handleVariables} />
+										</Panel>
+										<Panel title="Background Hover">
+											<ControlsIteration
+												variables={variablesBackgroundHover}
+												colorOptions={colorOptions}
+												handleVariablesCallback={handleVariables} />
+										</Panel>
+										<Panel title="Background Active">
+											<ControlsIteration
+												variables={variablesBackgroundActive}
+												colorOptions={colorOptions}
+												handleVariablesCallback={handleVariables} />
+										</Panel>
+										<Panel title="Background Disabled">
+											<ControlsIteration
+												variables={variablesBackgroundDisabled}
+												colorOptions={colorOptions}
+												handleVariablesCallback={handleVariables} />
+										</Panel>
+										<Panel title="Elevation">
+											<ControlsIteration
+												variables={variablesElevation}
+												colorOptions={colorOptions}
+												handleVariablesCallback={handleVariables} />
+										</Panel>
+										<Panel title="Signal">
+											<ControlsIteration
+												variables={variablesSignal}
+												colorOptions={colorOptions}
+												handleVariablesCallback={handleVariables} />
+										</Panel>
+										<Panel title="Button">
+											<ControlsIteration
+												variables={variablesButton}
+												colorOptions={colorOptions}
+												handleVariablesCallback={handleVariables} />
+										</Panel>
+										<Panel title="Badge">
+											<ControlsIteration
+												variables={variablesBadge}
+												colorOptions={colorOptions}
+												handleVariablesCallback={handleVariables} />
+										</Panel>
+										<Panel title="Skeleton">
+											<ControlsIteration
+												variables={variablesSkeleton}
+												colorOptions={colorOptions}
+												handleVariablesCallback={handleVariables} />
+										</Panel>
+										<Panel title="Link">
+											<ControlsIteration
+												variables={variablesLink}
+												colorOptions={colorOptions}
+												handleVariablesCallback={handleVariables} />
+										</Panel>
+										<Panel title="Tab">
+											<ControlsIteration
+												variables={variablesTab}
+												colorOptions={colorOptions}
+												handleVariablesCallback={handleVariables} />
+										</Panel>
+										<Panel title="Tag">
+											<ControlsIteration
+												variables={variablesTag}
+												colorOptions={colorOptions}
+												handleVariablesCallback={handleVariables} />
+										</Panel>
+										<Panel title="Spinner">
+											<ControlsIteration
+												variables={variablesSpinner}
+												colorOptions={colorOptions}
+												handleVariablesCallback={handleVariables} />
+										</Panel>
+										<Panel title="Toggle">
+											<ControlsIteration
+												variables={variablesToggle}
+												colorOptions={colorOptions}
+												handleVariablesCallback={handleVariables} />
+										</Panel>
+										<Panel title="Other">
+											<ControlsIteration
+												variables={variablesOther}
+												colorOptions={colorOptions}
+												handleVariablesCallback={handleVariables} />
+										</Panel>
 									</Accordion>
 								</>
 							}
