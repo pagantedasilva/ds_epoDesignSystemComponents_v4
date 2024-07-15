@@ -13,7 +13,7 @@ export const argTypes = {
 		},
 		defaultValue: true,
 	},
-	hasLocalHostPersistency: {
+	hasLocalStoragePersistency: {
 		description: 'Enables LocalStorage persistency for the app switcher',
 		control: {
 			type: 'boolean',

@@ -39,6 +39,9 @@ export const View = (props: IDummyProps) => {
 		utilitiesContainerClassName,
 		extraUtilityActions,
 		isAppSwitcherDraggable,
+		appSwitcherApplications,
+		appSwitcherHasLocalStoragePersistency,
+		appSwitcherLocalStorageKey,
 		onUserStateChange,
 		settingsTitle = 'Settings',
 		settingsContainer,
@@ -146,7 +149,7 @@ export const View = (props: IDummyProps) => {
 							className={css({
 								display: 'var(--epods--header-product-name-display)',
 								paddingRight: 'var(--epods--space-inset-s2)',
-								width: 'max-content'
+								width: 'max-content',
 							})}
 						>
 							{productName}
@@ -228,7 +231,14 @@ export const View = (props: IDummyProps) => {
 								/>
 							</div>
 							<div>
-								<AppSwitcher isDraggable={isAppSwitcherDraggable} onStateChange={onUserStateChange} />
+								<AppSwitcher
+									isDraggable={isAppSwitcherDraggable}
+									onStateChange={onUserStateChange}
+									applications={appSwitcherApplications}
+									localStorageKey={appSwitcherLocalStorageKey}
+									hasLocalStoragePersistency={appSwitcherHasLocalStoragePersistency}
+									dragOverlayZIndex={1142}
+								/>
 							</div>
 						</div>
 					)}

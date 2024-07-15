@@ -188,6 +188,18 @@ export type RightContainerHeaderType = {
 	 */
 	isAppSwitcherDraggable?: boolean;
 	/**
+	 * Allows custom applications to header's AppSwitcher
+	 */
+	appSwitcherApplications?: ProjectData[];
+	/**
+	 * Name of the key for LocalStorage
+	 */
+	appSwitcherLocalStorageKey?: string;
+	/**
+	 * Enables LocalStorage persistance
+	 */
+	appSwitcherHasLocalStoragePersistency?: boolean;
+	/**
 	 * Triggers when app switcher / global navigation changes the state
 	 */
 	onUserStateChange?: (projectData: ProjectData[]) => any;

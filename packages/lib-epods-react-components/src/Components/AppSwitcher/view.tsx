@@ -14,7 +14,7 @@ export const View = (props: ISmartProps) => {
 		onStateChange,
 		localStorageKey = 'ds-app-switcher',
 		applications = EPO_APPS,
-		hasLocalHostPersistency = false,
+		hasLocalStoragePersistency = false,
 		dragOverlayZIndex = 1,
 	} = props;
 	const SWITCHER_STORAGE_KEY = localStorageKey;
@@ -25,7 +25,7 @@ export const View = (props: ISmartProps) => {
 
 	useEffect(() => {
 		// Checking for saved data on initial render call
-		if (hasLocalHostPersistency) {
+		if (hasLocalStoragePersistency) {
 			const appSwitcherData = localStorage.getItem(SWITCHER_STORAGE_KEY);
 			if (!didMount.current && appSwitcherData && appSwitcherData?.length > 0) {
 				setProjects(JSON.parse(appSwitcherData));
@@ -34,7 +34,7 @@ export const View = (props: ISmartProps) => {
 		}
 		setProjectCards(projects.map((project: ProjectData) => <AppCard key={project.id} project={project} />));
 		setItems({ projects: transformToSimpleArray(projects) });
-	}, [projects, hasLocalHostPersistency]);
+	}, [projects, hasLocalStoragePersistency]);
 
 	return (
 		<div data-epo={`epo-appSwitcher-${meta.version}`}>
@@ -55,7 +55,7 @@ export const View = (props: ISmartProps) => {
 					onStateChange={newState => {
 						const newProjects = updateUserData(newState.projects, projects);
 						onStateChange && onStateChange(newProjects?.length > 0 ? newProjects : projects);
-						if (newProjects?.length > 0 && hasLocalHostPersistency) {
+						if (newProjects?.length > 0 && hasLocalStoragePersistency) {
 							localStorage.setItem(SWITCHER_STORAGE_KEY, JSON.stringify(newProjects));
 						}
 					}}

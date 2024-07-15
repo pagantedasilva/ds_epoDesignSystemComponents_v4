@@ -46,7 +46,7 @@ export interface ISharedExternalProps {
 	 * Enables AppSwitcher position persistency
 	 * Will store the positioning of the drag & drop into LocalStorage
 	 */
-	hasLocalHostPersistency?: boolean;
+	hasLocalStoragePersistency?: boolean;
 	/**
 	 * Key name for LocalStorage persistency
 	 */
