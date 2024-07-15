@@ -41,20 +41,6 @@ export const argTypes = {
 		defaultValue: false,
 		control: { type: 'boolean' },
 	},
-	/* autofill: {
-		description: 'Renders component in autofill state',
-		table: {
-			category: 'Theme and layout',
-			type: {
-				summary: 'Boolean',
-			},
-			defaultValue: {
-				summary: false,
-			},
-		},
-		defaultValue: false,
-		control: { type: 'boolean' },
-	}, */
 	error: {
 		description: 'Renders component in error state',
 		table: {
@@ -97,12 +83,6 @@ export const argTypes = {
 		defaultValue: 'Optional helper',
 		control: { type: 'text' },
 	},
-	// why do they keep showing if not disabled?
-	isCaptionOverlay: { table: { disable: true } },
-	overlayCaptionMaxWidth: { table: { disable: true } },
-	overlayCaptionMinWidth: { table: { disable: true } },
-	size: { table: { disable: true } },
-	// ----------------------------------------
 	inputRef: {
 		description: '',
 		table: { disable: true },

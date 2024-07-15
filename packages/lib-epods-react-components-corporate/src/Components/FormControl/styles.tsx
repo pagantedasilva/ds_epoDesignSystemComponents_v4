@@ -13,8 +13,7 @@ export const baseOverridenStyles: (props: FormControlProps) => StyleObject = pro
 };
 
 export const labelWrapperStyles: StyleObject = {
-	display: 'flex',
-	alignItems: 'center',
+	display: 'inline-flex',
 	gap: 'var(--epods--space-inset-xxs)',
 };
 

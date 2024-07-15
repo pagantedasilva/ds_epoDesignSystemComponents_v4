@@ -1,9 +1,11 @@
 import React from 'react';
-import { FormControl, Label, Tooltip } from '..';
+import { FormControl } from '..';
 import { argTypes } from './config/argTypes';
 //TODO change for new input component
 import { Input } from '@epo/epods-react-components/src/Components/Input';
 import { FormControlProps } from '../types';
+import { Label } from '../partials/label';
+import { Tooltip } from '../partials/tooltip';
 
 export default {
 	title: 'Forms/FormControl',
