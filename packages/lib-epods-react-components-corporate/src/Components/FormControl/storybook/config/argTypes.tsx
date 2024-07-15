@@ -41,8 +41,8 @@ export const argTypes = {
 		defaultValue: false,
 		control: { type: 'boolean' },
 	},
-	warning: {
-		description: 'Renders component in warning state',
+	/* autofill: {
+		description: 'Renders component in autofill state',
 		table: {
 			category: 'Theme and layout',
 			type: {
@@ -54,7 +54,7 @@ export const argTypes = {
 		},
 		defaultValue: false,
 		control: { type: 'boolean' },
-	},
+	}, */
 	error: {
 		description: 'Renders component in error state',
 		table: {
@@ -83,7 +83,7 @@ export const argTypes = {
 		defaultValue: 'Form control label',
 		control: { type: 'text' },
 	},
-	helper: {
+	caption: {
 		description: 'Text displayed below the input',
 		table: {
 			category: 'Theme and layout',

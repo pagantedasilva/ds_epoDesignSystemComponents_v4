@@ -1,9 +1,16 @@
 import { IDummyProps as BaseFormControlProps } from '@epo/epods-react-components/src/Components/Form-control/types';
+import { ReactNode } from 'react';
 
 export type FormControlProps = Omit<
 	Omit<
 		Omit<Omit<Omit<BaseFormControlProps, 'isCaptionOverlay'>, 'overlayCaptionMaxWidth'>, 'overlayCaptionMinWidth'>,
-		'caption'
+		'warning'
 	>,
 	'size'
-> & { helper?: React.ReactNode };
+>;
+
+export type CaptionProps = {
+	caption?: ReactNode;
+	error?: boolean;
+	disabled?: boolean;
+};

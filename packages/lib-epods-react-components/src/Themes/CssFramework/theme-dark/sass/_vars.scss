@@ -23,7 +23,7 @@
 	--epods--font-base: var(--epods--font-secondary);
 	--epods--font-base-semibold: var(--epods--font-secondary-semibold);
 	--epods--font-base-bold: var(--epods--font-secondary-bold);
-	
+
 	/***/
 	/* Font Family Droid_Sans_Mono */
 	--epods--font-code: 'droidsansmono', monospace;
@@ -36,6 +36,8 @@
 	--epods--color-text-inverted: var(--epods--color-grey-950);
 	--epods--color-text-ds-blue: var(--epods--color-grey-0);
 	--epods--color-text-ds-dark: var(--epods--color-grey-0);
+	--epods--color-text-label: var(--epods--color-grey-0);
+	--epods--color-text-caption: var(--epods--color-grey-0);
 
 	/* Borders */
 	--epods--color-border: var(--epods--color-bluegrey-200);

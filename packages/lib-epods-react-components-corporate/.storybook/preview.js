@@ -26,12 +26,12 @@ import '@epo/epods-react-components/lib/CSS/fontface-epoicons-full.min.css';
 import '@epo/epods-react-components/lib/CSS/iconography-full.min.css';
 
 // THEME
-import '@epo/epods-react-components/lib/CSS/theme-light.min.css'
+import '@epo/epods-react-components/lib/CSS/theme-light.min.css';
 import '../src/Themes/CssFramework/theme-light/sass/main.scss'; // base
 import '@epo/epods-react-components/lib/CSS/components.min.css';
 import '../src/Themes/CssFramework/components/sass/components/common';
 import '../src/Themes/CssFramework/components/sass/components/primereact';
-import './dark.css'
+import './dark.css';
 
 // CSS UTILITIES
 import '@epo/epods-react-components/lib/CSS/utilities.min.css';
@@ -89,7 +89,17 @@ export const parameters = {
 				'EPO',
 				['Header', 'ApplicationNumber', 'DossierInput', 'Examiner'],
 				'Forms',
-				['Input', 'Textarea', 'Checkbox', 'RadioGroup', 'Toggle', 'Dropdown', 'Datepicker', 'Slider', 'FileUpload'],
+				[
+					'Input',
+					'Textarea',
+					'Checkbox',
+					'RadioGroup',
+					'Toggle',
+					'Dropdown',
+					'Datepicker',
+					'Slider',
+					'FileUpload',
+				],
 				'Navigation',
 				'Information',
 				'Overlays',
@@ -113,18 +123,18 @@ export const parameters = {
 		stylePreview: true,
 	},
 	theme: {
-	  selector: "body",
-	  dataAttr: "epo-theme",
-	  /* Put all theme options in
+		selector: 'body',
+		dataAttr: 'epo-theme',
+		/* Put all theme options in
 	  themeOptions. You can name
 	  customeTheme as you want.*/
-	  themeOptions: {
-		default: "", // empty string for option to get back to default theme 
-		customeLight: "light",
-		customeCoporate: "corporate",
-		customeITC: "itc",
-	  },
-	  defaultTheme: "",
+		themeOptions: {
+			default: 'corporate', // empty string for option to get back to default theme
+			customeLight: 'light',
+			customeCoporate: 'corporate',
+			customeITC: 'itc',
+		},
+		defaultTheme: 'corporate',
 	},
 };
 
@@ -133,38 +143,35 @@ export const decorators = [
 		return (
 			<StyletronProvider value={engine} style={{ height: '100%' }}>
 				<BaseProvider theme={Theme} style={{ height: '100%' }}>
-					{options?.parameters?.epo === 'drupal-playground'
-						? (
+					{options?.parameters?.epo === 'drupal-playground' ? (
+						<div style={{ height: '100%', backgroundColor: 'var(--epods--color-bg-canvas)' }}>
+							<style>{`.docs-story > div { padding: 0;}`}</style>
 							<div
-								style={{ height: '100%', backgroundColor: 'var(--epods--color-bg-canvas)' }}
+								id="epods-version-indicator"
+								style={{
+									position: 'absolute',
+									top: '80px',
+									right: '18px',
+									top: '11px',
+									right: '22px',
+									fontSize: '14px',
+									minHeight: '32px !important',
+									maxHeight: '32px !important',
+									minWidth: '42px !important',
+									maxWidth: '52px !important',
+								}}
 							>
-								<style>
-									{`.docs-story > div { padding: 0;}`}
-								</style>
-								<div
-									id="epods-version-indicator"
-									style={{
-										position: 'absolute',
-										top: '80px',
-										right: '18px',
-										top: '11px',
-										right: '22px',
-										fontSize: '14px',
-										minHeight: '32px !important',
-										maxHeight: '32px !important',
-										minWidth: '42px !important',
-										maxWidth: '52px !important',
-									}}
-								>
-									{pjson.version}
-								</div>
-								<ThemeSwitcherPG type="global" style={{ height: '100%' }} story={Story}>
-									<Story style={{ height: '100%' }} />
-								</ThemeSwitcherPG>
+								{pjson.version}
 							</div>
-						)
-						: (<div class="corpora te-theme"><Story style={{ height: '100%' }} /></div>)
-					}
+							<ThemeSwitcherPG type="global" style={{ height: '100%' }} story={Story}>
+								<Story style={{ height: '100%' }} />
+							</ThemeSwitcherPG>
+						</div>
+					) : (
+						<div class="corpora te-theme">
+							<Story style={{ height: '100%' }} />
+						</div>
+					)}
 				</BaseProvider>
 			</StyletronProvider>
 		);
