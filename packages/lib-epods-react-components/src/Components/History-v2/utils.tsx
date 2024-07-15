@@ -38,6 +38,8 @@ export function getUserRole(variable: string) {
 			return 'FO';
 		case 'DIRECTOR':
 			return 'DI';
+		case 'CDR':
+			return 'CDR';
 		default:
 			return 'NA';
 	}
