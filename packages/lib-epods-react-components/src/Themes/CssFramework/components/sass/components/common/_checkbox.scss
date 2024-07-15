@@ -37,7 +37,9 @@
 	--epods--checkbox-tickShadow: var(--epods--color-bg) 0px 0px 0px 2.01px inset !important;
 	--epods--checkbox-tickShadowHover: var(--epods--color-bg) 0px 0px 0px 2.01px inset !important;
 	--epods--checkbox-tickShadowFocus: 0 0 0 2.01px var(--epods--color-bg), 0 0 0 4.01px var(--epods--color-border-focus) !important;
+	--epods--checkbox-tickShadowFocusNoGap: 0 0 0px 2.01px var(--epods--color-border-focus) !important;
 	--epods--checkbox-tickShadowFocusError: 0 0 0 2.01px var(--epods--color-bg), 0 0 0 4.01px var(--epods--color-signal-error-border) !important;
+	--epods--checkbox-tickShadowFocusErrorNoGap: 0 0 0 2.01px var(--epods--color-signal-error-border) !important;
 	--epods--color-text-error: var(--epods--color-text-inverted);
 
 	/* Shapes */
