@@ -294,7 +294,6 @@ export const Example = () => {
 				{`}`}
 			</style>
 			<div className='row h-100'>
-				<button onClick={() => {console.log(buttonOptions)}}>buttonOptions</button>
 				<Showcase colorOptions={colorOptions} buttonOptions={buttonOptions} sizeOptions={sizeOptions} />
 				<div className='col-xs-6 col-md-4 col-xl2-6  col-xxxl-8 col-xxxl2-4 h-100 scrollable-y'>
 					<div className='bg my-m  h-100 d-flex flex-column '>
