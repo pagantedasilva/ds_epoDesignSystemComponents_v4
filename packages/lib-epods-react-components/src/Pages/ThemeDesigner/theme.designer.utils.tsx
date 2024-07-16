@@ -733,8 +733,8 @@ const _colorSchemaOptions = [
 ]
 
 const _colorOptionsByCorporateSchema = {
-	/*Corporate - Gray*/
-    grey: [        
+    /*Corporate - Gray*/
+    grey: [
         { label: 'grey-100', id: '#D2D4D6', before: <span style={beforeOptions('#D2D4D6')}></span> },
         { label: 'grey-200', id: '#A6ABB1', before: <span style={beforeOptions('#A6ABB1')}></span> },
         { label: 'grey-300', id: '#80858D', before: <span style={beforeOptions('#80858D')}></span> },
@@ -746,7 +746,7 @@ const _colorOptionsByCorporateSchema = {
         { label: 'grey-900', id: '#22272D', before: <span style={beforeOptions('#22272D')}></span> },
     ],
 
-	/*Corporate - Turquoise*/
+    /*Corporate - Turquoise*/
     turquoise: [
         { label: 'turquoise-100', id: '#D1F5F1', before: <span style={beforeOptions('#D1F5F1')}></span> },
         { label: 'turquoise-200', id: '#A8EBE5', before: <span style={beforeOptions('#A8EBE5')}></span> },
@@ -759,7 +759,7 @@ const _colorOptionsByCorporateSchema = {
         { label: 'turquoise-900', id: '#17635D', before: <span style={beforeOptions('#17635D')}></span> },
     ],
 
-	/*Corporate - Lime*/
+    /*Corporate - Lime*/
     lime: [
         { label: 'lime-100', id: '#FAFCD5', before: <span style={beforeOptions('#FAFCD5')}></span> },
         { label: 'lime-200', id: '#F2F68E', before: <span style={beforeOptions('#F2F68E')}></span> },
@@ -772,7 +772,7 @@ const _colorOptionsByCorporateSchema = {
         { label: 'lime-900', id: '#72760A', before: <span style={beforeOptions('#72760A')}></span> },
     ],
 
-	/*Corporate - Teal*/
+    /*Corporate - Teal*/
     teal: [
         { label: 'teal-100', id: '#B7E1E1', before: <span style={beforeOptions('#B7E1E1')}></span> },
         { label: 'teal-200', id: '#94D1D1', before: <span style={beforeOptions('#94D1D1')}></span> },
@@ -785,7 +785,7 @@ const _colorOptionsByCorporateSchema = {
         { label: 'teal-900', id: '#153232', before: <span style={beforeOptions('#153232')}></span> },
     ],
 
-	/*Corporate - Blue*/
+    /*Corporate - Blue*/
     blue: [
         { label: 'blue-100', id: '#B3D7FE', before: <span style={beforeOptions('#B3D7FE')}></span> },
         { label: 'blue-200', id: '#81BDFE', before: <span style={beforeOptions('#81BDFE')}></span> },
@@ -798,7 +798,7 @@ const _colorOptionsByCorporateSchema = {
         { label: 'blue-900', id: '#013165', before: <span style={beforeOptions('#013165')}></span> },
     ],
 
-	/*Corporate - Orange*/
+    /*Corporate - Orange*/
     orange: [
         { label: 'orange-100', id: '#FFE6CC', before: <span style={beforeOptions('#FFE6CC')}></span> },
         { label: 'orange-200', id: '#FFCD99', before: <span style={beforeOptions('#FFCD99')}></span> },
@@ -811,14 +811,14 @@ const _colorOptionsByCorporateSchema = {
         { label: 'orange-900', id: '#994E00', before: <span style={beforeOptions('#994E00')}></span> },
     ],
 
-	/*Corporate - Brand Colours*/
+    /*Corporate - Brand Colours*/
     brand: [
         { label: 'brand-red', id: 'var(--epods--color-corporate-red)', before: <span style={beforeOptions('var(--epods--color-corporate-red)')}></span> },
         { label: 'brand-grey', id: 'var(--epods--color-corporate-brand-cool-grey-29)', before: <span style={beforeOptions('var(--epods--color-corporate-brand-cool-grey-29)')}></span> },
         { label: 'brand-blue', id: 'var(--epods--color-corporate-brand-blue-40)', before: <span style={beforeOptions('var(--epods--color-corporate-brand-blue-40)')}></span> },
     ],
 
-	/*Corporate - Cool grey*/
+    /*Corporate - Cool grey*/
     'cool-grey': [
         { label: 'cool-grey-15', id: '#21252C', before: <span style={beforeOptions('#21252C')}></span> },
         { label: 'cool-grey-29', id: '#404955', before: <span style={beforeOptions('#404955')}></span> },
@@ -832,14 +832,14 @@ const _colorOptionsByCorporateSchema = {
         { label: 'cool-grey-97', id: '#F6F7F8', before: <span style={beforeOptions('#F6F7F8')}></span> },
     ],
 
-	/*Corporate - warm grey */
+    /*Corporate - warm grey */
     'warm-grey': [
         { label: 'warm-grey-23', id: '#3A3837', before: <span style={beforeOptions('#3A3837')}></span> },
         { label: 'warm-grey-46', id: '#787472', before: <span style={beforeOptions('#787472')}></span> },
         { label: 'warm-grey-87', id: '#E0DDDC', before: <span style={beforeOptions('#E0DDDC')}></span> },
     ],
 
-	/*Corporate - Primary blue */
+    /*Corporate - Primary blue */
     'primary-blue': [
         { label: 'primary-blue-36', id: '#0258B5', before: <span style={beforeOptions('#0258B5')}></span> },
         { label: 'primary-blue-40', id: '#0262CA', before: <span style={beforeOptions('#0262CA')}></span> },
@@ -849,13 +849,13 @@ const _colorOptionsByCorporateSchema = {
         { label: 'primary-blue-94', id: '#E5EFFA', before: <span style={beforeOptions('#E5EFFA')}></span> },
     ],
 
-	/*Corporate - neutral*/
+    /*Corporate - neutral*/
     neutral: [
         { label: 'neutral-black', id: '#000000', before: <span style={beforeOptions('#000000')}></span> },
         { label: 'neutral-white', id: '#FFFFFF', before: <span style={beforeOptions('#FFFFFF')}></span> },
     ],
 
-	/*Corporate - transparents*/
+    /*Corporate - transparents*/
     'neutral-transparents': [
         { label: 'neutral-black-transparent-40', id: 'rgba(0, 0, 0, 0.4)', before: <span style={beforeOptions('rgba(0, 0, 0, 0.4)')}></span> },
         { label: 'neutral-black-transparent-15', id: 'rgba(0, 0, 0, 0.15)', before: <span style={beforeOptions('rgba(0, 0, 0, 0.15)')}></span> },
@@ -872,7 +872,7 @@ const _colorOptionsByCorporateSchema = {
         { label: 'neutral-grey-transparent-5', id: 'rgba(64, 73, 85, 0.05)', before: <span style={beforeOptions('rgba(64, 73, 85, 0.05)')}></span> },
     ],
 
-	/*Corporate - utilitiy - error*/
+    /*Corporate - utilitiy - error*/
     error: [
         { label: 'error', id: '#DD654B', before: <span style={beforeOptions('#DD654B')}></span> },
         { label: 'error-text', id: '#C1371B', before: <span style={beforeOptions('#C1371B')}></span> },
@@ -880,7 +880,7 @@ const _colorOptionsByCorporateSchema = {
         { label: 'error-bg', id: '#F9EBE9', before: <span style={beforeOptions('#F9EBE9')}></span> },
     ],
 
-	/*Corporate - utilitiy - success*/
+    /*Corporate - utilitiy - success*/
     success: [
         { label: 'success', id: '#3E9006', before: <span style={beforeOptions('#3E9006')}></span> },
         { label: 'success-text', id: '#317404', before: <span style={beforeOptions('#317404')}></span> },
@@ -888,7 +888,7 @@ const _colorOptionsByCorporateSchema = {
         { label: 'success-bg', id: '#ECF4E7', before: <span style={beforeOptions('#ECF4E7')}></span> },
     ],
 
-	/*Corporate - utilitiy - warning*/
+    /*Corporate - utilitiy - warning*/
     warning: [
         { label: 'warning', id: '#FFBA00', before: <span style={beforeOptions('#FFBA00')}></span> },
         { label: 'warning-text', id: '#BD8C05', before: <span style={beforeOptions('#BD8C05')}></span> },
@@ -896,7 +896,7 @@ const _colorOptionsByCorporateSchema = {
         { label: 'warning-bg', id: '#FFF8E5', before: <span style={beforeOptions('#FFF8E5')}></span> },
     ],
 
-	/*Corporate - utilitiy - info*/
+    /*Corporate - utilitiy - info*/
     info: [
         { label: 'info', id: '#71A9EF', before: <span style={beforeOptions('#71A9EF')}></span> },
         { label: 'info-text', id: '#4473AC', before: <span style={beforeOptions('#4473AC')}></span> },
@@ -904,7 +904,7 @@ const _colorOptionsByCorporateSchema = {
         { label: 'info-bg', id: '#ECF2F9', before: <span style={beforeOptions('#ECF2F9')}></span> },
     ],
 
-	/*Corporate - utilitiy - focus*/
+    /*Corporate - utilitiy - focus*/
     focus: [
         { label: 'focus', id: 'rgba(0, 211, 255, 0.4)', before: <span style={beforeOptions('rgba(0, 211, 255, 0.4)')}></span> },
         { label: 'focus-inverted', id: 'rgba(0, 211, 255, 1)', before: <span style={beforeOptions('rgba(0, 211, 255, 1)')}></span> },
@@ -1122,6 +1122,10 @@ const customValueLabel = ({ option }: any) => {
     );
 };
 
+const capitalizeFirstLetter = string => {
+    return string.charAt(0).toUpperCase() + string.slice(1);
+};
+
 export const ColorSelector = ({ label, defaultValue, selectCallback }: any) => {
     const [colorSchema, setColorSchema] = useState<any>([{ label: 'Red', id: 'red', before: <span style={beforeOptions('#d50000')}></span> }]);
     const [colorSchemaCorporate, setColorSchemaCorporate] = useState<any>([{ label: 'grey', id: 'grey', before: <span style={beforeOptions('#d50000')}></span> }]);
@@ -1145,10 +1149,6 @@ export const ColorSelector = ({ label, defaultValue, selectCallback }: any) => {
         setColorOptions(params.value)
         selectCallback && selectCallback(params.value)
     }
-
-    const capitalizeFirstLetter = string => {
-        return string.charAt(0).toUpperCase() + string.slice(1);
-    };
 
     return (<div className="d-flex flex-column gap-s w-100">
         <Label>{capitalizeFirstLetter(
@@ -1272,7 +1272,7 @@ export const ColorSelector = ({ label, defaultValue, selectCallback }: any) => {
     </div>)
 }
 
-export const ControlsIteration = ({variables, colorOptions, handleVariablesCallback}) => {
+export const ControlsIteration = ({ variables, colorOptions, handleVariablesCallback }) => {
     return variables && Object.keys(variables).map((_val, _key) => {
         return (
             <div className='d-flex justify-content-start'>
