@@ -200,6 +200,11 @@ export type RightContainerHeaderType = {
 	 */
 	appSwitcherHasLocalStoragePersistency?: boolean;
 	/**
+	 * Map of icons to display in applications
+	 * Add this map if the icon for your applications is not within the DS
+	 */
+	appSwitcherIconography?: Record<string, string>;
+	/**
 	 * Triggers when app switcher / global navigation changes the state
 	 */
 	onUserStateChange?: (projectData: ProjectData[]) => any;
