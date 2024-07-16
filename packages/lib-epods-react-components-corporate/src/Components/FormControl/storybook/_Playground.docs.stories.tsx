@@ -20,7 +20,7 @@ export const Playground = ({ label, ...args }: FormControlProps) => {
 	return (
 		<div style={{ width: '200px' }}>
 			<FormControl {...args} label={label}>
-				<Input></Input>
+				<Input aria-label="Input label" id="hello-input"></Input>
 			</FormControl>
 			<FormControl
 				{...args}
@@ -31,7 +31,7 @@ export const Playground = ({ label, ...args }: FormControlProps) => {
 					</>
 				}
 			>
-				<Input id="id-input"></Input>
+				<Input aria-label="Input label 2" id="hello-input-2"></Input>
 			</FormControl>
 		</div>
 	);
