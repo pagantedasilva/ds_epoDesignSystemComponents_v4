@@ -71,6 +71,32 @@ export const argTypes = {
 			type: 'boolean',
 		},
 	},
+	size: {
+		description: 'Sizes of the checkbox label',
+		defaultValue: 'default',
+		table: {
+			category: 'Theme',
+			type: { summary: 'string' },
+			defaultValue: { summary: 'default' },
+		},
+		control: {
+			type: 'select',
+			options: ['large', 'default', 'compact', 'mini'],
+		},
+	},
+	checkboxSize: {
+		description: 'Sizes of the checkbox',
+		defaultValue: 'default',
+		table: {
+			category: 'Theme',
+			type: { summary: 'string' },
+			defaultValue: { summary: 'large' },
+		},
+		control: {
+			type: 'select',
+			options: ['large', 'default', 'compact', 'mini'],
+		},
+	},
 	checkmarkIcon: {
 		description: 'Defines custom icon to replace the check box',
 		table: {

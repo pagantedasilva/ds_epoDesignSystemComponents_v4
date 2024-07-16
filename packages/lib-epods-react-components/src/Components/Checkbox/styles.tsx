@@ -303,27 +303,25 @@ export const CheckboxCheckmark = (
 
 	if ($checked || $isIndeterminate) {
 		boxShadow = '0';
-	}
-
-	if ($isHovered && !($checked || $isIndeterminate)) {
+	} else if ($isHovered) {
 		boxShadow = 'var(--epods--checkbox-tickShadowHover)';
 	}
 
 	if ($isFocused) {
-		boxShadow =
-			$checked || $isIndeterminate
-				? 'var(--epods--checkbox-tickShadowFocus)'
-				: 'var(--epods--checkbox-tickShadowFocusNoGap)';
-	}
-
-	if (props.error) {
-		boxShadow = '0';
-
-		if ($isFocused) {
+		if (props.error || props.isError) {
 			boxShadow =
 				$checked || $isIndeterminate
 					? 'var(--epods--checkbox-tickShadowFocusError)'
+					: $isHovered
+					? 'var(--epods--checkbox-tickShadowFocusErrorNoGapHover)'
 					: 'var(--epods--checkbox-tickShadowFocusErrorNoGap)';
+		} else {
+			boxShadow =
+				$checked || $isIndeterminate
+					? 'var(--epods--checkbox-tickShadowFocus)'
+					: $isHovered
+					? 'var(--epods--checkbox-tickShadowFocusNoGapHover)'
+					: 'var(--epods--checkbox-tickShadowFocusNoGap)';
 		}
 	}
 
@@ -338,14 +336,15 @@ export const CheckboxCheckmark = (
 		...borderWidth('1px'),
 		...borderColor('transparent'),
 		...styles,
+		outline: 'none',
 		// if it has an error, override focus ring color
-		...(props.error
+		...(props.error || props.isError
 			? {
 					'--epods--color-bg-primary': 'var(--epods--color-bg-toggle-error)',
 			  }
 			: {}),
 		boxShadow: boxShadow,
-		...(props.error && {
+		...((props.error || props.isError) && {
 			backgroundColor:
 				$checked || $isIndeterminate
 					? 'var(--epods--checkbox-tickFillErrorSelected)'
