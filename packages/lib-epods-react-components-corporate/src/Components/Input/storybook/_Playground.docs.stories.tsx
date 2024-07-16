@@ -1,15 +1,15 @@
 import React from 'react';
-import { InputField } from '..';
+import { Input } from '..';
 import { InputProps } from '../types';
 
 export default {
-	title: 'Forms/InputField',
-	component: InputField,
+	title: 'Forms/Input',
+	component: Input,
 	argTypes: {
 		overrides: { table: { disable: false } },
 	},
 };
 
 export const Playground = ({ ...args }: InputProps) => {
-	return <InputField {...args}></InputField>;
+	return <Input {...args}></Input>;
 };

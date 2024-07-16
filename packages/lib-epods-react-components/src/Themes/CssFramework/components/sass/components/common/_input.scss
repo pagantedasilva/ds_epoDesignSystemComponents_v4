@@ -48,11 +48,13 @@
 		--epods--padding-left-input: 9px;
 		--epods--padding-color-height-input: 14px;
 
-
 		--epods--input-large-height: 38px;
-
-
 	}
+
+	// Corporate variables
+	--epods--padding-left-input: var(--epods--space-inset-s);
+	--epods--input-padding-x: var(--epods--space-inset-s);
+	--epods--input-padding-y: calc(var(--epods--space-inset-xxs) + var(--epods--space-inset-xxxs));
 }
 
 [data-baseweb='phone-input'] {
