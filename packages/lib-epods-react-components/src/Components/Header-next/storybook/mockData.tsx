@@ -1,4 +1,5 @@
-import { UserData, ProjectData } from '../types';
+import { UserData } from '../types';
+import { ProjectData } from '../../AppSwitcher/types';
 
 export const projects: ProjectData[] = [
 	{
@@ -62,49 +63,56 @@ export const projects: ProjectData[] = [
 		label: 'CKT',
 		icon: `CKTLogo`,
 		iconSource: 'SVG',
+		url: '',
 	},
 	{
 		id: 10,
 		label: 'EPO Service Portal',
 		icon: `EPOServicePortalLogo`,
 		iconSource: 'SVG',
+		url: '',
 	},
 	{
 		id: 11,
 		label: 'Smart way 2',
 		icon: `Smartway2Logo`,
 		iconSource: 'SVG',
+		url: '',
 	},
 	{
 		id: 12,
 		label: 'Succes Factors',
 		icon: `SuccesFactorsLogo`,
 		iconSource: 'SVG',
+		url: '',
 	},
 	{
 		id: 13,
 		label: 'EPyQUE',
 		icon: `EPyQUELogo`,
 		iconSource: 'SVG',
+		url: '',
 	},
 	{
 		id: 14,
 		label: 'TEST Long text label test overflow and hover readability TEST',
 		icon: ``,
 		url: 'https://intranet.epo.org/',
-		iconSource: 'BASE64',
+		iconSource: 'ICON',
 	},
 	{
 		id: 15,
 		label: 'Workload Admin',
 		icon: `TemporaryLogo`,
 		iconSource: 'SVG',
+		url: '',
 	},
 	{
 		id: 16,
 		label: 'Intranet',
 		icon: `IntranetLogo`,
 		iconSource: 'SVG',
+		url: '',
 	},
 ];
 

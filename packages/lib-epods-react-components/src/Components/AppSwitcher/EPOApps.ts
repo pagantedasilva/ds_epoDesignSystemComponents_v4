@@ -1,4 +1,4 @@
-import { ProjectData } from '../Header-next/types';
+import { ProjectData } from './types';
 
 export const EPO_APPS: ProjectData[] = [
 	{

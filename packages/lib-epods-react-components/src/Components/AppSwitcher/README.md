@@ -1,8 +1,5 @@
 # AppSwitcher
-The app switcher is a component that allows the user to see and switch between all the EPO apps and services they have access to.
-
-> [!NOTE]
-> The apps displayed on the `AppSwitcher` component, are predefined and can't be changed outside of the component.
+The app switcher is a component that allows the user to see and navigate between EPO applications displayed in an ordered manner. There is a set of [default applications](#applications-displayed), but it can be overwritten if necessary.
 
 ## Props
 The `AppSwitcher` has the following props:
@@ -18,6 +15,20 @@ interface AppSwitcherProps {
 	 */
 	dragOverlayZIndex?: number;
 	/**
+	 * Enables AppSwitcher position persistency
+	 * Will store the positioning of the drag & drop into LocalStorage
+	 */
+	hasLocalStoragePersistency?: boolean;
+	/**
+	 * Key name for LocalStorage persistency
+	 */
+	localStorageKey?: string;
+	/**
+	 * List of applications to be displayed on the AppSwitcher
+	 * Populating this prop will remove the default applications
+	 */
+	applications?: ProjectData[];
+	/**
 	 * Event triggered once a drag and drop is finished.
 	 * Updated state of the ProjectData (Order of the applications)
 	 */
@@ -25,33 +36,33 @@ interface AppSwitcherProps {
 }
 ```
 ```ts
-type TIconSource = 'SVG' | 'ICON' | 'BASE64';
+type TIconSource = 'SVG' | 'ICON';
 
 interface ProjectData {
-    /**
-     * Unique identifier for the project
-     */
-    id: string | number;
-    /**
-     * Name of the project (Label to be displayed)
-     */
-    label: string;
-    /**
-     * Icon name or BASE64 string associated with the project
-     */
-    icon: string;    
-    /**
-     * Type of the icon source ('SVG' | 'ICON' | 'BASE64')
-     */
-    iconSource: TIconSource;    
-    /**
-     * URL associated with the project 
-     */
-    url: string;
+	/**
+	 * Unique identifier for the project
+	 */
+	id: string | number;
+	/**
+	 * Name of the project (Label to be displayed)
+	 */
+	label: string;
+	/**
+	 * Icon name associated with the project
+	 */
+	icon: string;
+	/**
+	 * Type of the icon source ('SVG' | 'ICON')
+	 */
+	iconSource: TIconSource;
+	/**
+	 * URL associated with the project
+	 */
+	url: string;
 }
 ```
 
-## Projects displayed
+## Applications displayed
 
 ```ts
  const EPO_APPS: ProjectData[] = [
@@ -123,9 +134,11 @@ interface ProjectData {
 ```
 
 ## Persistency
-The `AppSwitcher`'s order is persisted within the browser's `LocalStorage`, this way the data can be shared across all applications that use the component. The data is updated upon _drag end_, and the same action will trigger `onStateChange` event.
+The `AppSwitcher`'s order can be persisted within the browser's `LocalStorage`, this way the data can be shared across all applications that use the component. The data is updated upon _drag end_, and the same action will trigger `onStateChange` event.
 
 Note that changing browser, PC, or otherwise any action that cleans or changes the `LocalStorage` will make the `AppSwitcher`'s APPs reset to their original order.
+
+It is needed to opt in into this persistency and it's recommended to implement it in the Back-end For Front-end (BFF).
 
 ## What's next? 
 Possible future improvements for the component will be listed here, this is not a roadmap, nor the improvements are limited to this list. This is simply to document possible _next steps_ for the `AppSwitcher`.
