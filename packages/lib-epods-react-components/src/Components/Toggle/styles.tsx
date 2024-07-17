@@ -79,12 +79,15 @@ export const ToggleTrack: any = (
 			...borderColor($theme.toggle.toggleTrackErrorBorder),
 			// override focusRing color
 			'--epods--color-bg-primary': $theme.toggle.toggleTrackErrorBorder,
+			...($isFocused && {
+				boxShadow: 'var(--epods--checkbox-tickShadowFocusError)',
+			}),
 		};
 
 		if ($isHovered) {
 			result = {
 				...result,
-				backgroundColor: $theme.toggle.toggleTrackErrorHover,
+				backgroundColor: 'var(--epods--toggle-tickFillErrorHover)',
 				...borderColor($theme.toggle.toggleTrackErrorHoverBorder),
 			};
 		}
