@@ -14,8 +14,8 @@ export const Input = React.forwardRef((props: InputProps & { onlyIcon?: boolean 
 			disableFocusRing={disableFocusRing}
 			overrides={{
 				Root: {
-					style: ({ $isFocused }) => {
-						return { ...rootStyles($isFocused, disableFocusRing) };
+					style: ({ $isFocused, $disabled }) => {
+						return { ...rootStyles({ $isFocused, $disabled, disableFocusRing }) };
 					},
 				},
 				Input: { style: { ...inputStyles } },

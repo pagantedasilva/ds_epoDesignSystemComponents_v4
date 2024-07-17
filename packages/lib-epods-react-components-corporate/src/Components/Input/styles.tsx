@@ -1,8 +1,8 @@
-export const rootStyles = (focused, disableFocusRing) => {
+export const rootStyles = ({ $isFocused, $disabled, disableFocusRing }) => {
 	return {
 		// backgroundColor: focused ? 'black' : 'red',
 		height: 'var(--epods--input-height)',
-		...(focused &&
+		...($isFocused &&
 			!disableFocusRing && {
 				transition: 'none',
 				// borderBottomWidth: '2px',
@@ -16,10 +16,18 @@ export const rootStyles = (focused, disableFocusRing) => {
 				boxShadow:
 					'0 0 0px 4px var(--epods--color-corporate-focus), 0 0 0px 1px var(--epods--color-corporate-focus-inverted) !important',
 			}),
+		...($disabled && {
+			backgroundColor: 'var(--epods--color-bg-light) !important',
+			borderBottomColor: 'var(--epods--color-border-disabled)',
+			borderTopColor: 'var(--epods--color-border-disabled)',
+			borderLeftColor: 'var(--epods--color-border-disabled)',
+			borderRightColor: 'var(--epods--color-border-disabled)',
+		}),
 	};
 };
 
 export const inputStyles = {
+	color: 'var(--epods--color-corporate-cool-grey-15)',
 	height: 'var(--epods--input-height)',
 	fontSize: 'var(--epods--font-size-h5)',
 	lineHeight: 'var(--epods--line-height-h5)',
