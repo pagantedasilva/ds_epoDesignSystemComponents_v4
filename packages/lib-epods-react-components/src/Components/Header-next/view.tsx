@@ -60,6 +60,7 @@ export const View = (props: IDummyProps) => {
 		appSwitcherApplications,
 		appSwitcherHasLocalStoragePersistency,
 		appSwitcherLocalStorageKey,
+		appSwitcherIconography,
 		onClickSearchButton,
 		onClickConnectivityStatus,
 		onClickSecondWindow,
@@ -212,6 +213,7 @@ export const View = (props: IDummyProps) => {
 									applications={appSwitcherApplications}
 									localStorageKey={appSwitcherLocalStorageKey}
 									hasLocalStoragePersistency={appSwitcherHasLocalStoragePersistency}
+									iconography={appSwitcherIconography}
 									dragOverlayZIndex={1142}
 								/>
 							</div>
