@@ -171,7 +171,7 @@ export const RadioCheckmark = (
 	};
 };
 
-export const RadioCheckmarkInner = (error: boolean, $disabled: boolean, $checked: boolean) => {
+export const RadioCheckmarkInner = ($isActive: boolean, $disabled: boolean, $checked: boolean) => {
 	const commonStyles = {
 		width: 'var(--epods--radio-size-inner)',
 		height: 'var(--epods--radio-size-inner)',
@@ -196,5 +196,6 @@ export const RadioCheckmarkInner = (error: boolean, $disabled: boolean, $checked
 		  }
 		: {
 				...commonStyles,
+				...($isActive && { backgroundColor: 'var(--epods--checkbox-tickFillErrorHover)' }),
 		  };
 };

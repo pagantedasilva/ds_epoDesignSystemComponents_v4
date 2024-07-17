@@ -61,9 +61,9 @@ export const overrides = (props: any, dataProps: any, dataAria: any): RadioOverr
 			},
 		},
 		RadioMarkInner: {
-			style: ({ $disabled, $checked }: any) => {
+			style: ({ $disabled, $checked, $isActive }: any) => {
 				return {
-					...RadioCheckmarkInner(props.error || props.isError, $disabled, $checked),
+					...RadioCheckmarkInner($isActive, $disabled, $checked),
 				};
 			},
 		},
