@@ -11,6 +11,7 @@
       "jsx": "react",
       "esModuleInterop": true,
       "allowSyntheticDefaultImports": true,
+      "moduleResolution": "nodenext"
     },
     "exclude": [
       "node_modules",

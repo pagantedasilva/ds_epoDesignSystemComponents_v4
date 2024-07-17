@@ -70,39 +70,6 @@ export const argTypes = {
 		},
 		control: { disable: true },
 	},
-	items: {
-		description: 'Array of radio button components',
-		table: {
-			category: 'Theme and layout',
-			type: {
-				summary: `{
-    label: string;
-    value: string;
-    description?: string;
-    disabled?: boolean;
-}[]`,
-			},
-			defaultValue: {
-				summary: 'undefined',
-			},
-		},
-		defaultValue: [
-			{
-				description: 'A description.',
-				label: 'label 001',
-				value: '1',
-			},
-			{
-				description: 'A medium description.',
-				label: 'label 002',
-				value: '2',
-			},
-			{
-				label: 'label 003',
-				value: '3',
-			},
-		],
-	},
 	value: {
 		description: 'Passed to the input element value attribute',
 		table: {
