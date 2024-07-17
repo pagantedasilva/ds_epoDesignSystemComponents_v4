@@ -1,14 +1,15 @@
-import { getBaseCustomProps, getFormCustomProps } from '../../Utilities/types/SharedProps';
-import { RadioCheckmark, RadioCheckmarkInner, RadioDescription, RadioInput, RadioLabel, RadioRoot } from './styles';
+import { RadioOverrides } from 'baseui/radio';
 import * as meta from '../../meta-data.json';
 import { StyleObject } from '../../Themes';
+import { getBaseCustomProps, getFormCustomProps } from '../../Utilities/types/SharedProps';
+import { RadioCheckmark, RadioCheckmarkInner, RadioDescription, RadioInput, RadioLabel, RadioRoot } from './styles';
 
-export const overrides = (props: any, dataProps: any, dataAria: any) => {
+export const overrides = (props: any, dataProps: any, dataAria: any): RadioOverrides => {
 	const { ...rest } = props;
 	return {
 		Root: {
 			style: ({ $theme }: any) => {
-				return RadioRoot($theme)  as StyleObject;
+				return RadioRoot($theme) as StyleObject;
 			},
 			props: {
 				'data-epo': `epo-radio-${meta.version}`,
@@ -20,7 +21,7 @@ export const overrides = (props: any, dataProps: any, dataAria: any) => {
 		},
 		Label: {
 			style: ({ $theme, $disabled }: any) => {
-				return RadioLabel($theme, $disabled, props)  as StyleObject;
+				return RadioLabel($theme, $disabled, props) as StyleObject;
 			},
 		},
 		Input: {
@@ -37,7 +38,7 @@ export const overrides = (props: any, dataProps: any, dataAria: any) => {
 		Description: {
 			style: ({ $theme }: any) => {
 				return {
-					...RadioDescription(props)  as StyleObject,
+					...(RadioDescription(props) as StyleObject),
 				};
 			},
 			props: {
@@ -60,9 +61,9 @@ export const overrides = (props: any, dataProps: any, dataAria: any) => {
 			},
 		},
 		RadioMarkInner: {
-			style: ({ $theme, $disabled, $checked }: any) => {
+			style: ({ $disabled, $checked }: any) => {
 				return {
-					...RadioCheckmarkInner($theme, $disabled, $checked) ,
+					...RadioCheckmarkInner(props.error || props.isError, $disabled, $checked),
 				};
 			},
 		},

@@ -71,8 +71,16 @@ export const CheckboxDescription = styled<any, 'div', any>(
 
 export const CheckboxIcon = (props: any) => {
 	return {
-		fill: props.error ? 'var(--epods--color-text-error)' : 'var(--epods--color-text-inverted)',
-		color: props.error ? 'var(--epods--color-text-error)' : 'var(--epods--color-text-inverted)',
+		fill: props.error
+			? 'var(--epods--checkbox-tickMarkFillError)'
+			: props.disabled
+			? 'var(--epods--checkbox-tickMarkFillDisabled)'
+			: 'var(--epods--checkbox-tickMarkFill)',
+		color: props.error
+			? 'var(--epods--checkbox-tickMarkFillError)'
+			: props.disabled
+			? 'var(--epods--checkbox-tickMarkFillDisabled)'
+			: 'var(--epods--checkbox-tickMarkFill)',
 		fontSize: '16px',
 		width: '16px',
 		height: '16px',
@@ -222,7 +230,7 @@ export const ALL_STYLES: any = {
 			},
 			[PseudoState.DISABLED]: {
 				backgroundColor: 'var(--epods--checkbox-tickFillSelectedDisabled)',
-				...borderColor('var(--epods--color-border-light)'),
+				...borderColor('var(--epods--checkbox-tickFillSelectedDisabled)'),
 				display: 'flex',
 				alignItems: 'center',
 				justifyContent: 'center',

@@ -1,3 +1,4 @@
+import { CheckboxOverrides } from 'baseui/checkbox';
 import React from 'react';
 import * as meta from '../../meta-data.json';
 import { Theme } from '../../Themes/themeProvider/ThemeProvider';
@@ -13,7 +14,7 @@ import {
 	CheckboxRoot,
 } from './styles';
 
-export const overrides = (props: any, dataAria: any, dataProps: any, theme: typeof Theme) => {
+export const overrides = (props: any, dataAria: any, dataProps: any, theme: typeof Theme): CheckboxOverrides => {
 	const HTMLAttrs = getHTMLAttributes(props);
 	const {
 		checkmarkIcon,
@@ -81,7 +82,13 @@ export const overrides = (props: any, dataAria: any, dataProps: any, theme: type
 				children: (
 					<MIcon
 						icon={props.checked ? 'check' : props.isIndeterminate ? 'remove' : undefined}
-						color={props.error ? 'var(--epods--color-text-error)' : 'var(--epods--color-text-inverted)'}
+						color={
+							props.error
+								? 'var(--epods--checkbox-tickMarkFillError)'
+								: props.disabled
+								? 'var(--epods--checkbox-tickMarkFillDisabled)'
+								: 'var(--epods--checkbox-tickMarkFill)'
+						}
 						size="small"
 						style={CheckboxIcon(props)}
 					/>

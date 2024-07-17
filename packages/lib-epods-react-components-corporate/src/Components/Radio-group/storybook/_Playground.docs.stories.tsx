@@ -14,6 +14,7 @@ export const Playground = ({ size, ...args }: RadioGroupProps) => {
 	const radioHandler = (e: any) => {
 		setValue(e.target.value);
 	};
+
 	return (
 		<div className="p-m">
 			<RadioGroup

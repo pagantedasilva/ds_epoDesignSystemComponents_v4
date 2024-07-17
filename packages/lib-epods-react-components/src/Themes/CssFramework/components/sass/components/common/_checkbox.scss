@@ -23,6 +23,7 @@
 	--epods--checkbox-tickFillErrorHover: var(--epods--color-bg-inactive-boxes-hover);
 	--epods--checkbox-tickFillErrorHoverActive: var(--epods--color-deeporange-200);
 	--epods--checkbox-tickFillErrorSelected: var(--epods--color-deeporange-a-700);
+	--epods--radioGroup-tickFillErrorSelected: var(--epods--color-deeporange-a-700);
 	--epods--checkbox-tickFillErrorSelectedHover: var(--epods--color-deeporange-600);
 	--epods--checkbox-tickFillErrorSelectedHoverActive: var(--epods--color-deeporange-900);
 	--epods--checkbox-tickFillDisabled: var(--epods--color-blue-100);
@@ -58,6 +59,8 @@
 	--epods--checkbox-outer-size-large: 18px;
 	--epods--checkbox-outer-size-default: 16px;
 	--epods--checkbox-outer-size-mini: 14px;
+
+	--epods--radio-size-inner: 6px;
 
 	--epods--checkbox-size-base: var(--epods--checkbox-outer-size);
 	--epods--checkbox-size-large: var(--epods--checkbox-outer-size-large);

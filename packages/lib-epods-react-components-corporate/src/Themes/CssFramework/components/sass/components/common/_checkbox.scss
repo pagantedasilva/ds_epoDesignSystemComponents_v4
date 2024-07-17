@@ -18,27 +18,28 @@
 	--epods--checkbox-tickFillSelected: var(--epods--color-bg-primary);
 	--epods--checkbox-tickFillSelectedHover: var(--epods--color-bg-primary-hover);
 	--epods--checkbox-tickFillSelectedHoverActive: var(--epods--color-bg-primary-active);
-	--epods--checkbox-tickFillSelectedDisabled: var(--epods--color-bg-primary-disabled);
-	--epods--checkbox-tickFillError: var(--epods--color-signal-error-bg); // maybe it is needed to create a secondary variable for the toggle background error:  --epods--toggle-tickFillError
-	--epods--checkbox-tickFillErrorHover: var(--epods--color-bg-inactive-boxes-hover);
+	--epods--checkbox-tickFillSelectedDisabled: var(--epods--color-corporate-cool-grey-94);
+	--epods--checkbox-tickFillError: var(--epods--color-signal-error-bg);
+	--epods--checkbox-tickFillErrorHover: var(--epods--color-signal-error-bg);
 	--epods--checkbox-tickFillErrorHoverActive: var(--epods--color-deeporange-200);
 	--epods--checkbox-tickFillErrorSelected: var(--epods--color-signal-error-bg);
+	--epods--radioGroup-tickFillErrorSelected: var(--epods--color-corporate-error);
 	--epods--checkbox-tickFillErrorSelectedHover: var(--epods--color-deeporange-600);
 	--epods--checkbox-tickFillErrorSelectedHoverActive: var(--epods--color-deeporange-900);
-	--epods--checkbox-tickFillDisabled: var(--epods--color-blue-100);
+	--epods--checkbox-tickFillDisabled: var(--epods--color-corporate-cool-grey-94);
 	--epods--checkbox-tickBorder: var(--epods--color-bg-inactive-boxes);
-	--epods--checkbox-tickBorderDisabled: var(--epods--color-border-light);
+	--epods--checkbox-tickBorderDisabled: var(--epods--color-corporate-cool-grey-94);
 	--epods--checkbox-tickBorderErrorWidth: 1px;
 	--epods--checkbox-tickBorderErrorWidthUnchecked: 2px;
 	--epods--checkbox-tickBorderError: var(--epods--color-corporate-error);
 	--epods--checkbox-tickMarkFill: var(--epods--color-text-inverted);
-	--epods--checkbox-tickMarkFillError: var(--epods--color-text-inverted);
-	--epods--checkbox-tickMarkFillDisabled: var(--epods--color-text-inverted);
+	--epods--checkbox-tickMarkFillError: var(--epods--color-corporate-error);
+	--epods--checkbox-tickMarkFillDisabled: var(--epods--color-corporate-cool-grey-73);
 	--epods--checkbox-tickShadow: 0 !important;
 	--epods--checkbox-tickShadowHover: 0 !important;
 	--epods--checkbox-tickShadowFocus: 0 0 0 2px var(--epods--color-border-focus) !important;
 	--epods--checkbox-tickShadowFocusNoGap: 0 0 0px 2.01px var(--epods--color-border-focus) !important;
-	--epods--checkbox-tickShadowFocusNoGapHover: 0 !important;
+	--epods--checkbox-tickShadowFocusNoGapHover: 0 0 0px 2.01px var(--epods--color-border-focus) !important;
 	--epods--checkbox-tickShadowFocusError: 0 !important;
 	--epods--checkbox-tickShadowFocusErrorNoGap: 0 !important;
 	--epods--checkbox-tickShadowFocusErrorNoGapHover: 0 !important;
@@ -59,6 +60,8 @@
 	--epods--checkbox-outer-size-large: 20px;
 	--epods--checkbox-outer-size-default: 20px;
 	--epods--checkbox-outer-size-mini: 20px;
+
+	--epods--radio-size-inner: 8px;
 
 	--epods--checkbox-size-base: var(--epods--checkbox-outer-size);
 	--epods--checkbox-size-large: var(--epods--checkbox-outer-size-large);
