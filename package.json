@@ -25,6 +25,7 @@
 		"lib-react-ui-corporate:build-prod": "lerna run build-prod --scope=@epo/epods-react-components-corporate --stream",
 		"lib-react-ui-itc:build-prod": "lerna run build-prod --scope=@epo/epods-react-components-itc --stream",
 		"lib-react-ui:build-css": "lerna run build-css --scope=@epo/epods-react-components --stream",
+		"lib-react-ui-corporate:build-css": "lerna run build-css --scope=@epo/epods-react-components-corporate --stream",
 		"lib-react-ui:storybook": "lerna run storybook --scope=@epo/epods-react-components --stream",
 		"lib-react-ui-corporate:storybook": "lerna run storybook --scope=@epo/epods-react-components-corporate --stream",
 		"lib-react-ui-itc:storybook": "lerna run storybook --scope=@epo/epods-react-components-itc --stream",
@@ -36,6 +37,7 @@
 		"lib-react-ui:test:watch": "lerna run test:watch --scope=@epo/epods-react-components --stream",
 		"lib-react-ui:lint": "lerna run lint --scope=@epo/epods-react-components --stream",
 		"lib-react-ui:build-storybook": "lerna run build-storybook --scope=@epo/epods-react-components --stream",
+		"lib-react-ui-corporate:build-storybook": "lerna run build-storybook --scope=@epo/epods-react-components-corporate --stream",
 		"lib-react-ui:build-storybook-docs": "lerna run build-storybook-docs --scope=@epo/epods-react-components --stream",
 		"lib-react-ui:ts": "lerna run tsc --scope=@epo/epods-react-components --stream",
 		"build-storybook": "build-storybook --scope=@epo/epods-react-components --stream"

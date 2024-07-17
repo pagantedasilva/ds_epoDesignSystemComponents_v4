@@ -1,5 +1,5 @@
 [epo-theme='corporate'],
-.corporate { 
+.corporate {
 	/***/
 	/* Font Family Primary - Corporate theme */
 	/* ------------------------- */
@@ -17,7 +17,7 @@
 	--epods--font-base: var(--epods--font-primary);
 	--epods--font-base-semibold: var(--epods--font-primary-semibold);
 	--epods--font-base-bold: var(--epods--font-primary-bold);
-	
+
 	/***/
 	/* Font Family Droid_Sans_Mono */
 	--epods--font-code: 'droidsansmono', monospace;
@@ -35,6 +35,8 @@
 	--epods--color-text-inverted: var(--epods--color-grey-0);
 	--epods--color-text-ds-blue: var(--epods--color-bluegrey-500);
 	--epods--color-text-ds-dark: var(--epods--color-bluegrey-800);
+	--epods--color-text-label: var(--epods--color-corporate-cool-grey-29);
+	--epods--color-text-caption: var(--epods--color-corporate-cool-grey-29);
 
 	/* Borders */
 	--epods--color-border: var(--epods--color-corporate-cool-grey-78);
@@ -117,7 +119,9 @@
 	--epods--color-signal-info-text: var(--epods--color-corporate-info-text);
 	--epods--color-signal-info-icon: var(--epods--color-corporate-info-text);
 
-	--epods--color-signal-neutral-border: var(--epods--color-border); // replace in code: --epods--color-signal-neutral-border by --epods--color-border and remove this var
+	--epods--color-signal-neutral-border: var(
+		--epods--color-border
+	); // replace in code: --epods--color-signal-neutral-border by --epods--color-border and remove this var
 
 	/* Button text */
 	--epods--color-text-button: var(--epods--color-corporate-neutral-white);
@@ -202,9 +206,11 @@
 	/* Skeleton colors
 	bad name conventions 
 	 */
-	 --epods--skeleton-background: linear-gradient(99deg,
-	 var(--epods--color-grey-100) 0%,
-	 var(--epods--color-grey-200) 100%);
+	--epods--skeleton-background: linear-gradient(
+		99deg,
+		var(--epods--color-grey-100) 0%,
+		var(--epods--color-grey-200) 100%
+	);
 
 	/*
 	OLD VARIABLES
@@ -331,7 +337,7 @@
 	--epods--color-draggable-overlay: var(--epods--color-bluegrey-100);
 	--epods--color-draggable-hover-background: var(--epods--color-bluegrey-50);
 	--epods--color-draggable-active-border: var(--epods--color-grey-950);
-	--epods--color-draggable-border-radius:  var(--epods--border-radius);
+	--epods--color-draggable-border-radius: var(--epods--border-radius);
 
 	/**
 	Text Editor // CKEditor
