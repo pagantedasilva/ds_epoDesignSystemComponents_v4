@@ -12,8 +12,14 @@ export const Input = React.forwardRef((props: InputProps & { onlyIcon?: boolean 
 			{...rest}
 			ref={ref}
 			size={size}
-			value={'testing'}
-			overrides={{ Root: { style: { ...rootStyles } }, Input: { style: { ...inputStyles } } }}
+			overrides={{
+				Root: {
+					style: ({ $isFocused }) => {
+						return { ...rootStyles($isFocused) };
+					},
+				},
+				Input: { style: { ...inputStyles } },
+			}}
 		>
 			{!props.onlyIcon && children}
 		</BaseInput>

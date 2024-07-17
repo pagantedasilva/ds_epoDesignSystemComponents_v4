@@ -10,6 +10,7 @@
 [epo-theme='corporate'] [data-epo='epo-data-tree-#{$version}'],
 [epo-theme='corporate'] [data-epo='epo-data-table-#{$version}'] {
 	// --epods--input-border-color: red;
+	--epods--input-height: unset;
 	--epods--padding-left-input: var(--epods--space-inset-s);
 	--epods--input-padding-x: var(--epods--space-inset-s);
 	--epods--input-padding-y: calc(var(--epods--space-inset-xxs) + var(--epods--space-inset-xxxs));

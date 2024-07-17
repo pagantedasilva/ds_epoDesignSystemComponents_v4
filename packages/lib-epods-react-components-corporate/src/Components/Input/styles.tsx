@@ -1,12 +1,25 @@
-export const rootStyles = {
-	// borderBottomColor: 'var(--epods--input-border-color)',
-	height: 'var(--epods--input-height)',
-	// borderTopColor: 'var(--epods--input-border-color)',
-	// borderLeftColor: 'var(--epods--input-border-color)',
-	// borderRightColor: 'var(--epods--input-border-color)',
+export const rootStyles = focused => {
+	return {
+		// backgroundColor: focused ? 'black' : 'red',
+		height: 'var(--epods--input-height)',
+		...(focused && {
+			transition: 'none',
+			// borderBottomWidth: '2px',
+			// borderTopWidth: '2px',
+			// borderLeftWidth: '2px',
+			// borderRightWidth: '2px',
+			borderBottomColor: 'var(--epods--color-corporate-focus-inverted) !important',
+			borderTopColor: 'var(--epods--color-corporate-focus-inverted) !important',
+			borderLeftColor: 'var(--epods--color-corporate-focus-inverted) !important',
+			borderRightColor: 'var(--epods--color-corporate-focus-inverted) !important',
+			boxShadow:
+				'0 0 0px 3px var(--epods--color-corporate-focus), 0 0 0px 1px var(--epods--color-corporate-focus-inverted) !important',
+		}),
+	};
 };
 
 export const inputStyles = {
+	height: 'var(--epods--input-height)',
 	fontSize: 'var(--epods--font-size-h5)',
 	lineHeight: 'var(--epods--line-height-h5)',
 	paddingLeft: 'var(--epods--input-padding-x)',
