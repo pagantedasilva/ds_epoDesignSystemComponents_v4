@@ -57,7 +57,7 @@ export const RadioLabel = (
 	};
 };
 
-export const RadioDescription = ({ size = 'default', textDisplayMode = 'truncated' }: ISmartProps) => {
+export const RadioDescription = styled<any, 'div', any>('div', ({ size, overrides, textDisplayMode = 'truncated' }) => {
 	const isTruncated = textDisplayMode === 'truncated';
 
 	return {
@@ -72,8 +72,9 @@ export const RadioDescription = ({ size = 'default', textDisplayMode = 'truncate
 		overflow: isTruncated ? 'hidden' : 'initial',
 		whiteSpace: isTruncated ? 'nowrap' : 'normal',
 		textOverflow: isTruncated ? 'ellipsis' : 'clip',
+		...(overrides && { ...overrides.style }),
 	};
-};
+});
 
 export const RadioInput = ($theme: any, props: ISmartProps) => {
 	const marginBottom = props.description

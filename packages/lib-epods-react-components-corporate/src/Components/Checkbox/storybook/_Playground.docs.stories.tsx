@@ -38,7 +38,7 @@ export const PlaygroundLite = ({ ...args }: CheckboxProps) => {
 				size="x-small"
 			/>
 			<div className={useCss({ paddingLeft: '6px', alignSelf: 'center', fontSize: '12px' })}>
-				{args.errorMsg || 'Warning'}
+				Warning
 			</div>
 		</div>
 	);
