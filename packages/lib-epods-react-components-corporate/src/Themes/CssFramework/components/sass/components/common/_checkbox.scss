@@ -13,10 +13,14 @@
 [epo-theme='corporate'] :root ::part(p-datatable-#{$version}),
 [epo-theme='corporate'] :root ::part(p-treetable-#{$version}) {
 	--epods--checkbox-tickFill: var(--epods--color-bg-inactive-boxes);
+	--epods--toggle-tickFill: var(--epods--color-corporate-cool-grey-47);
 	--epods--checkbox-tickFillHover: var(--epods--color-bg-inactive-boxes-hover);
+	--epods--toggle-tickFillHover: var(--epods--color-corporate-cool-grey-47);
 	--epods--checkbox-tickFillActive: var(--epods--color-bg-inactive-boxes);
 	--epods--checkbox-tickFillSelected: var(--epods--color-bg-primary);
-	--epods--checkbox-tickFillSelectedHover: var(--epods--color-bg-primary-hover);
+	--epods--toggle-tickFillSelected: var(--epods--color-corporate-blue-500);
+	--epods--checkbox-tickFillSelectedHover: var(--epods--color-bg-primary);
+	--epods--toggle-tickFillSelectedHover: var(--epods--color-corporate-blue-500);
 	--epods--checkbox-tickFillSelectedHoverActive: var(--epods--color-bg-primary-active);
 	--epods--checkbox-tickFillSelectedDisabled: var(--epods--color-corporate-cool-grey-94);
 	--epods--checkbox-tickFillError: var(--epods--color-signal-error-bg);

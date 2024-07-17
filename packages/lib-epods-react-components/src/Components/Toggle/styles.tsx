@@ -54,19 +54,19 @@ export const ToggleTrack: any = (
 ) => {
 	// Default
 	let result: any = {
-		backgroundColor: $theme.colors.toggleTrackFill,
+		backgroundColor: 'var(--epods--toggle-tickFill)',
 		...borderWidth('1px'),
 		...($isFocused ? focusRing : {}),
 	};
 	if ($isHovered) {
-		result = { ...result, backgroundColor: $theme.toggle.toggleTrackHover };
+		result = { ...result, backgroundColor: 'var(--epods--toggle-tickFillHover)' };
 	}
 
 	// Checked
 	if ($checked) {
-		result = { ...result, backgroundColor: 'var(--epods--color-bg-primary)' };
+		result = { ...result, backgroundColor: 'var(--epods--toggle-tickFillSelected)' };
 		if ($isHovered) {
-			result = { ...result, backgroundColor: 'var(--epods--color-bg-primary-hover)' };
+			result = { ...result, backgroundColor: 'var(--epods--toggle-tickFillSelectedHover)' };
 		}
 	}
 

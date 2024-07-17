@@ -13,10 +13,14 @@
 :root ::part(p-datatable-#{$version}),
 :root ::part(p-treetable-#{$version}) {
 	--epods--checkbox-tickFill: var(--epods--color-bg-inactive-boxes);
+	--epods--toggle-tickFill: var(--epods--color-bg-toggle-off);
 	--epods--checkbox-tickFillHover: var(--epods--color-bg-inactive-boxes-hover);
+	--epods--toggle-tickFillHover: var(--epods--color-bg-toggle-off-hover);
 	--epods--checkbox-tickFillActive: var(--epods--color-bg-inactive-boxes);
 	--epods--checkbox-tickFillSelected: var(--epods--color-bg-primary);
+	--epods--toggle-tickFillSelected: var(--epods--color-bg-primary);
 	--epods--checkbox-tickFillSelectedHover: var(--epods--color-bg-primary-hover);
+	--epods--toggle-tickFillSelectedHover: var(--epods--color-bg-primary-hover);
 	--epods--checkbox-tickFillSelectedHoverActive: var(--epods--color-bg-primary-active);
 	--epods--checkbox-tickFillSelectedDisabled: var(--epods--color-bg-primary-disabled);
 	--epods--checkbox-tickFillError: var(--epods--color-bg-inactive-boxes);
