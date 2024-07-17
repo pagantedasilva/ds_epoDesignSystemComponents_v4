@@ -93,10 +93,10 @@
 	/** */
 	--epods--checkbox-label-color: var(--epods--color-text-primary);
 
-	--epods--checkbox-caption-margin: 27px;
+	--epods--checkbox-caption-margin: 0px;
 
 	@media screen and (min-width: $epo-laptop-xl2) {
-		--epods--checkbox-caption-margin: 28px;
+		--epods--checkbox-caption-margin: 0px;
 		--epods--checkbox-label-horizontal-padding: 12px;
 
 		/**

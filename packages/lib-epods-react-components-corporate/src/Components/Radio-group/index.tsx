@@ -1,5 +1,5 @@
-import { Radio } from '@epo/epods-react-components/src/Components/Radio';
 import React from 'react';
+import { Radio } from '../Radio';
 import { RadioGroupProps } from './types';
 import { View } from './view';
 

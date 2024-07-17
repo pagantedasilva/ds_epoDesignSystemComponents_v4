@@ -1,8 +1,8 @@
 import React from 'react';
+import { Radio } from '../../Radio';
 import { RadioGroup } from '../index';
 import { RadioGroupProps } from '../types';
 import { argTypes } from './config/argTypes';
-import { Radio } from '@epo/epods-react-components/src/Components/Radio';
 
 export default {
 	title: 'Basics/RadioGroup',
