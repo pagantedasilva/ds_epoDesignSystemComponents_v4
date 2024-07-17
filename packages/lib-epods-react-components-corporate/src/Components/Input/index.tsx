@@ -5,18 +5,19 @@ import { InputProps } from './types';
 import { rootStyles, inputStyles } from './styles';
 
 export const Input = React.forwardRef((props: InputProps & { onlyIcon?: boolean }, ref) => {
-	const { children, disableFocusRing, error, ...rest } = props;
+	const { children, disableFocusRing, error, positive, ...rest } = props;
 
 	return (
 		<BaseInput
 			{...rest}
 			ref={ref}
 			error={error}
+			positive={positive}
 			disableFocusRing={disableFocusRing}
 			overrides={{
 				Root: {
 					style: ({ $isFocused, $disabled }) => {
-						return { ...rootStyles({ $isFocused, $disabled, error, disableFocusRing }) };
+						return { ...rootStyles({ $isFocused, $disabled, error, positive, disableFocusRing }) };
 					},
 				},
 				Input: { style: { ...inputStyles } },
