@@ -22,7 +22,7 @@ export const FormControl = React.forwardRef((props: FormControlProps, ref) => {
 					style: { ...baseOverridenStyles(props) },
 				},
 				Caption: {
-					component: () => <Helper caption={caption} error={!!error} disabled={disabled} />,
+					component: () => <Helper caption={caption} error={error} disabled={disabled} />,
 				},
 			}}
 		>

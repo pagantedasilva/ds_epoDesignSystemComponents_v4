@@ -11,6 +11,6 @@ export type FormControlProps = Omit<
 
 export type CaptionProps = {
 	caption?: ReactNode;
-	error?: boolean;
+	error?: ReactNode;
 	disabled?: boolean;
 };
