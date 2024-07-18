@@ -38,7 +38,10 @@ export const notificationBaseStyle = (kind: KIND[keyof KIND] | undefined, shadow
 		fontSize: 'var(--epods--font-size-p)',
 		lineHeight: 'var(--epods--feedback-static-text-line-height)',
 		zIndex: 'var(--epods--zindex-notification)' as any,
-		...borderWidth('var(--epods--border-width)'),
+		borderTopWidth: 'var(--epods--notification-border-width-top)',
+		borderBottomWidth: 'var(--epods--notification-border-width-bottom)',
+		borderLeftWidth: 'var(--epods--notification-border-width-left)',
+		borderRightWidth: 'var(--epods--notification-border-width-right)',
 		borderStyle: 'solid',
 		...borderRadius('var(--epods--border-radius)'),
 

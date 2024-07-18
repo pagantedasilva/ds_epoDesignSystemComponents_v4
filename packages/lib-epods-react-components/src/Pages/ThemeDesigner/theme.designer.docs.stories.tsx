@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { Avatar } from '../../Components/Avatar';
+import { Input } from '../../Components/Input';
 import {
 	_variables,
 	_variablesDropdown,
@@ -7,37 +8,25 @@ import {
 	ColorSelector,
 	ControlsIteration,
 } from './theme.designer.utils';
-import { Button } from '../../Components/Button';
-import { Badge } from '../../Components/Badge';
-import { Input } from '../../Components/Input';
-import { Notification } from '../../Components/Notification';
-import { Toggle } from '../../Components/Toggle';
-import { Checkbox } from '../../Components/Checkbox';
-import { StatefulButtonGroup } from '../../Components/Button-group';
-import { Example as CardExample } from '../../Components/Card/storybook/Card.cardfooter.drupal.stories';
-import { Example as PanelExample } from '../../Components/Panel/storybook/Panel.panelfooter.drupal.stories';
-import { PlagroundLite as TableExample } from '../../Components/Data-table/storybook/Datatable.pg.stories';
-import { PlaygroundLite as InputExample } from '../../Components/Input/storybook/_Playground.docs.stories';
-import { PlaygroundLite as RadioExample } from '../../Components/Radio-group/storybook/Radio.pg.stories';
-import { PlaygroundLite as StepperExample } from '../../Components/Stepper/storybook/Stepper.pg.stories';
-import { PlaygroundLite as SliderExample } from '../../Components/Slider/storybook/Slider.pg.stories';
-import { PlaygroundLite as SkeletonExample } from '../../Components/Skeleton/storybook/Skeleton.pg.stories';
-import { PlaygroundLite as TabsExample } from '../../Components/Tabs/storybook/_Playground.docs.stories';
-import { Themes as TagExample } from '../../Components/Tag/storybook/Tag.stories';
-import { Playground as IconExample } from '../../Components/Icon/storybook/_Playground.docs.stories';
-import { PlaygroundLite as ProgressBarExample } from '../../Components/Progress-bar/storybook/ProgressBar.pg.stories';/*  */
 
 import Fuse from 'fuse.js';
-import { Panel } from '../../Components/Panel';
 import { Accordion } from '../../Components/Accordion';
-import { Showcase } from './theme.designer.showcase';
-import { Card } from '../../Components/Card';
-import { Tabs } from '../../Components/Tabs';
-import { Tab } from '../../Components/Tab';
-import { _buttonVariablesState, AssetsSelectors } from './theme.designer.utils.button';
-import { Label } from '../../Components/Typography';
 import { Dropdown } from '../../Components/Dropdown';
+import { Panel } from '../../Components/Panel';
+import { Tab } from '../../Components/Tab';
+import { Tabs } from '../../Components/Tabs';
+import { Label } from '../../Components/Typography';
+import { Showcase } from './theme.designer.showcase';
+import { _buttonVariablesState, ButtonSelectors } from './theme.designer.utils.button';
 import { _sizeVariablesState, SizesSelectors } from './theme.designer.utils.sizing';
+import { _notificationVariablesState, NotificationSelectors } from './theme.designer.utils.notification';
+import { EPOLogoBase64, Header } from '../../Components/Header';
+import { Button } from '../../Components/Button';
+import { DropdownButton } from '../../Components/Dropdown-button';
+import { Item } from '../../Components/ItemList/components/Item';
+import { useSimpleFocusManager } from '../../Lib/SimpleFocusManager';
+import { useSelectHandler } from '../../Components/ItemList/components/Utils';
+import { _neutralDarkVariablesDropdown } from './theme.designer.utils.neutral-dark';
 
 export default {
 	title: 'ThemeDesigner',
@@ -53,6 +42,9 @@ export default {
 };
 
 export const Example = () => {
+	const [activeCodeView, setActiveCodeView] = React.useState(false);
+	const { handleKeyDown, setupParent } = useSimpleFocusManager({ xaxisarrows: false })
+
 	const [fontFamily, setFontFamily] = useState<any>([{ label: 'Default', id: 'var(--epods--font-base)' }]);
 	const [variables, setVariables] = useState<any>({});
 	const [variablesText, setVariablesText] = useState<any>({});
@@ -75,8 +67,19 @@ export const Example = () => {
 	const [colorOptions, setColorOptions] = useState<any>({});
 	const [sizeOptions, setSizeOptions] = useState<any>({});
 	const [buttonOptions, setButtonOptions] = useState<any>({});
+	const [notificationOptions, setNotificationOptions] = useState<any>({});
+
+
+	const {
+		selectedOption: selectedOptionB,
+		setSelectedOption: setSelectedOptionB,
+		onClickHandler: onClickHandlerB
+	} = useSelectHandler();
+
+	const ITEMS_LENGTH = 2
 
 	useEffect(() => {
+		onClickHandlerB("00");
 		setVariables({
 			..._variables.text,
 			..._variables.border,
@@ -119,6 +122,7 @@ export const Example = () => {
 		setSizeOptions(_sizeVariablesState)
 		// ASSETS
 		setButtonOptions(_buttonVariablesState)
+		setNotificationOptions(_notificationVariablesState)
 	}, []);
 
 	const handleVariables = (newValue, key) => {
@@ -133,6 +137,13 @@ export const Example = () => {
 		let _new = {};
 		_new[key] = newValue;
 		setButtonOptions({ ...buttonOptions, ..._new });
+	};
+
+	const handleNotificationVariables = (newValue, key) => {
+		console.log(key, newValue)
+		let _new = {};
+		_new[key] = newValue;
+		setNotificationOptions({ ...notificationOptions, ..._new });
 	};
 
 	const handleSizeVariables = (newValue, key) => {
@@ -181,52 +192,52 @@ export const Example = () => {
 
 	const assetsPanels = {
 		"Basics": {
-			"Button": null,
-			"Icon": null,
+			"Button": { selectors: ButtonSelectors, data: buttonOptions, handler: handleButtonVariables },
+			//"Icon": null,
 		},
-		"Forms": {
-			"Input": null,
-			"Checkbox": null,
-			"Editor": null,
-			"Toggle": null,
-			"Dropdown": null,
-			"Calendar": null,
-			"Datepicker": null,
-			"Textarea": null,
-			"Slider": null,
-			"Form control": null,
-		},
-		"Information": {
-			"Avatar": null,
-			"Tag": null,
-			"Badge": null,
-			"Card": null,
-			"Panel": null,
-			"Progress bar": null,
-			"Skeleton": null,
-		},
-		"Navigation": {
-			"Link": null,
-			"Breadcrumbs": null,
-			"List": null,
-			"Tabs": null,
-			"Sidebar": null,
-		},
+		/* "Forms": {
+			//"Input": null,
+			//"Checkbox": null,
+			//"Editor": null,
+			//"Toggle": null,
+			//"Dropdown": null,
+			//"Calendar": null,
+			//"Datepicker": null,
+			//"Textarea": null,
+			//"Slider": null,
+			//"Form control": null,
+		}, */
+		/* "Information": {
+			//"Avatar": null,
+			//"Tag": null,
+			//"Badge": null,
+			//"Card": null,
+			//"Panel": null,
+			//"Progress bar": null,
+			//"Skeleton": null,
+		}, */
+		/* "Navigation": {
+			//"Link": null,
+			//"Breadcrumbs": null,
+			//"List": null,
+			//"Tabs": null,
+			//"Sidebar": null,
+		}, */
 		"Overlays": {
-			"Feedback": null,
-			"Notification": null,
-			"Drawer": null,
-			"Dialog": null,
-			"Tooltip": null,
-			"Popover": null,
+			//"Feedback": null,
+			"Notification": { selectors: NotificationSelectors, data: notificationOptions, handler: handleNotificationVariables },
+			//"Drawer": null,
+			//"Dialog": null,
+			//"Tooltip": null,
+			//"Popover": null,
 		},
-		"EPO": {
-			"App switcher": null,
-			"File number input": null,
-			"Dossier input": null,
-			"Role indicator": null,
-			"Header": null,
-		}
+		/* "EPO": {
+			//"App switcher": null,
+			//"File number input": null,
+			//"Dossier input": null,
+			//"Role indicator": null,
+			//"Header": null,
+		} */
 	}
 
 
@@ -235,6 +246,16 @@ export const Example = () => {
 		Object.keys(buttonOptions).forEach((_val) => {
 			_returnString += `
     ${_val}: ${buttonOptions[_val]};`;
+		});
+		return _returnString;
+	}
+
+
+	const buildNotificationStyles = () => {
+		let _returnString = '';
+		Object.keys(notificationOptions).forEach((_val) => {
+			_returnString += `
+    ${_val}: ${notificationOptions[_val]};`;
 		});
 		return _returnString;
 	}
@@ -271,12 +292,10 @@ export const Example = () => {
 	}
 
 	return (
-		<div className='container custom-theme mx-0' style={{
-			..._variablesState(colorOptions),
-			...buildFontFamilyStyles().data,
-			...sizeOptions
-		}}>
+		<div className='mx-0 overflow-hidden'>
 			<style>
+				{`body {
+				padding: 0 !important;}`}
 				{/* BUTTON */}
 				{`.custom-theme [data-epo='epo-button-30x'],
 .custom-theme .epo-upload-30x,
@@ -292,120 +311,238 @@ export const Example = () => {
 				{buildButtonStyles()}
 				{`}`}
 				{`}`}
+				{/* NOTIFICATION */}
+				{`.custom-theme [data-epo='epo-notification-30x'],
+.custom-theme ::part(epo-notification-30x) {`}
+				{buildNotificationStyles()}
+				{`}`}
+				{`@media screen and (min-width: 1600px) {`}
+				{`.custom-theme [data-epo='epo-notification-30x'],
+.custom-theme ::part(epo-notification-30x) {`}
+				{buildNotificationStyles()}
+				{`}`}
+				{`}`}
 			</style>
-			<div className='row h-100'>
-				<Showcase colorOptions={colorOptions} buttonOptions={buttonOptions} sizeOptions={sizeOptions} />
-				<div className='col-xs-6 col-md-4 col-xl2-6  col-xxxl-8 col-xxxl2-4 h-100 scrollable-y'>
-					<div className='bg my-m  h-100 d-flex flex-column '>
-						<Tabs>
-							<Tab title="Foundations">
-								<Label>Font family</Label>
-								<Dropdown
-									value={fontFamily}
-									onChange={params => {
-										handleSelectFontFamily(params);
-									}}
-									options={[
-										{ label: 'Default', id: 'var(--epods--font-base)' },
-										{ label: 'sourcesanspro-regular', id: 'sourcesanspro-regular' },
-										{ label: 'opensans-regular', id: 'opensans-regular' },
-										{ label: 'system-ui', id: 'system-ui' },
-										{ label: 'Lato', id: 'Lato' },
-										{ label: 'Lucida Grande', id: 'Lucida Grande' },
-										{ label: 'Tahoma', id: 'Tahoma' },
-										{ label: 'sans-serif', id: 'sans-serif' },
-									]}
-									escapeClearsValue
-									onBlurResetsInput
-									backspaceRemoves
-									onSelectResetsInput
-									creatable
-									searchable
-									clearable={false}
-								></Dropdown>
+			<div className='d-flex flex-column vh-100'>
+				<Header
+					logo={EPOLogoBase64}
+					appName={'Theme designer'}
+					rightSide={
+						<div style={{ display: 'flex', alignItems: 'center', height: '100%', gap: '8px' }}>
 
-								<Label className="mt-m">Sizes</Label>
-								<SizesSelectors selectCallback={handleSizeVariables} sizeOptions={sizeOptions} />
-							</Tab>
-							<Tab title="Theme variables"><div style={{}} className='border-bottom border-light'>
-								<Input
-									placeholder='Search'
-									aria-label='Search input'
-									onChange={handleOnSearch}
-									iconBefore='search'
-									clearable
-									value={query}
-									className='mb-m'
-								/>
-							</div>
-								<div className='flex-grow-1 scrollable-y p-xs mt-m' style={{}}>
-									{query.length > 4
-										?
-										variablesResults.map((_val, _key) => {
-											return (
-												<div className='d-flex justify-content-start'>
-													<ColorSelector
-														key={_key}
-														label={_val}
-														defaultValue={colorOptions[_val]}
-														selectCallback={(value) => {
-															handleVariables(value, _val);
-														}}
-													/>
-												</div>
-											);
-										})
-										:
-										<>
-											<Accordion
-												size="compact"
-												rounded="rounded-lg"
-												accordion
-												chevronPlacement="right"
-											>
-												{Object.keys(themePanels).map((_val, _key) => {
-													return (<Panel title={_val} key={_key}>
-														<ControlsIteration
-															variables={themePanels[_val]}
-															colorOptions={colorOptions}
-															handleVariablesCallback={handleVariables} />
-													</Panel>)
-												})}
-											</Accordion>
-										</>
-									}
-								</div>
-							</Tab>
-							<Tab title="Components variables">
-								<Accordion
-									size="compact"
-									rounded="rounded-lg"
-									accordion
-									chevronPlacement="right"
-								>
-									{Object.keys(assetsPanels).map((_val, _key) => {
-										return (<Panel title={_val} key={_key}>
-											<Accordion
-												size="mini"
-												rounded="rounded-lg"
-												accordion
-												chevronPlacement="right"
-											>
-												{Object.keys(assetsPanels[_val]).map((_val2, _key2) => {
-													return (<Panel title={_val2} key={_key + "" + _key2}>
-														<AssetsSelectors selectCallback={handleButtonVariables} buttonOptions={buttonOptions} sizeOptions={sizeOptions}  />
-													</Panel>)
-												})}
-											</Accordion>
-										</Panel>)
-									})}
-								</Accordion>
-							</Tab>
-						</Tabs>
-
+							<DropdownButton
+								icon="style"
+								theme="toggle"
+								callToClose={selectedOptionB}
+								nestedComponent={
+									<div className="pt-xs w-100" {...setupParent()} style={{ minWidth: '200px' }} >
+										<Item
+											key={"00"}
+											id={"00"}
+											label={"Neutral theme"}
+											iconSize="16px"
+											icon={selectedOptionB.find((s) => s == "00") ? "check" : false}
+											mainButtonProps={{
+												onClick: () => {
+													onClickHandlerB("00");
+													setColorOptions(_variablesDropdown);
+												},
+												onKeyDown: (e) => { handleKeyDown(e, 0, ITEMS_LENGTH) },
+												'data-kb-key': 0
+											}}
+										/>
+										<Item
+											key={"01"}
+											id={"01"}
+											label={"Neutral Dark theme"}
+											iconSize="16px"
+											icon={selectedOptionB.find((s) => s == "01") ? "check" : false}
+											mainButtonProps={{
+												onClick: () => {
+													onClickHandlerB("01");
+													setColorOptions(_neutralDarkVariablesDropdown);
+												},
+												onKeyDown: (e) => { handleKeyDown(e, 1, ITEMS_LENGTH) },
+												'data-kb-key': 1
+											}}
+										/>
+									</div>}
+							>
+								{selectedOptionB[0] == '00' ? "Neutral theme" : "Neutral Dark theme"}
+							</DropdownButton>
+							<Button
+								theme="toggle"
+								iconBefore="code"
+								className="h-100 px-l border-0 rounded-0 force-square-height-based"
+								isSelected={activeCodeView}
+								onClick={() => setActiveCodeView(!activeCodeView)}
+								focusInset
+							/>
+						</div>}
+				></Header>
+				<div className='flex-grow-1 d-flex h-100 overflow-hidden position-relative'>
+					<div className="custom-theme  h-100 flex-grow-1 overflow-hidden" style={{
+						..._variablesState(colorOptions),
+						...buildFontFamilyStyles().data,
+						...sizeOptions
+					}}>
+						<Showcase
+							colorOptions={colorOptions}
+							sizeOptions={sizeOptions}
+							buttonOptions={buttonOptions}
+							notificationOptions={notificationOptions}
+							activeCodeView={activeCodeView}
+						/>
+					</div>
+					<div className='h-100 scrollable-y' style={{ minWidth: '500px' }}>
+						<Controls
+							fontFamily={fontFamily}
+							handleSelectFontFamily={handleSelectFontFamily}
+							sizeOptions={sizeOptions}
+							handleSizeVariables={handleSizeVariables}
+							query={query}
+							handleOnSearch={handleOnSearch}
+							colorOptions={colorOptions}
+							variablesResults={variablesResults}
+							handleVariables={handleVariables}
+							themePanels={themePanels}
+							assetsPanels={assetsPanels}
+						/>
 					</div>
 				</div>
 			</div>
 		</div>
 	);
 };
+
+
+const Controls = ({
+	fontFamily,
+	handleSelectFontFamily,
+	sizeOptions,
+	handleSizeVariables,
+	query,
+	handleOnSearch,
+	colorOptions,
+	variablesResults,
+	handleVariables,
+	themePanels,
+	assetsPanels,
+}) => {
+
+	return (<div className='bg my-m d-flex flex-column '>
+		<Tabs>
+			<Tab title="Foundations">
+				<Label>Font family</Label>
+				<Dropdown
+					value={fontFamily}
+					onChange={params => {
+						handleSelectFontFamily(params);
+					}}
+					options={[
+						{ label: 'Default', id: 'var(--epods--font-base)' },
+						{ label: 'sourcesanspro-regular', id: 'sourcesanspro-regular' },
+						{ label: 'opensans-regular', id: 'opensans-regular' },
+						{ label: 'system-ui', id: 'system-ui' },
+						{ label: 'Lato', id: 'Lato' },
+						{ label: 'Lucida Grande', id: 'Lucida Grande' },
+						{ label: 'Tahoma', id: 'Tahoma' },
+						{ label: 'sans-serif', id: 'sans-serif' },
+					]}
+					escapeClearsValue
+					onBlurResetsInput
+					backspaceRemoves
+					onSelectResetsInput
+					creatable
+					searchable
+					clearable={false}
+				></Dropdown>
+
+				<Label className="mt-m">Sizes</Label>
+				<SizesSelectors selectCallback={handleSizeVariables} sizeOptions={sizeOptions} />
+			</Tab>
+			<Tab title="Theme variables"><div style={{}} className='border-bottom border-light'>
+				<Input
+					placeholder='Search'
+					aria-label='Search input'
+					onChange={handleOnSearch}
+					iconBefore='search'
+					clearable
+					value={query}
+					className='mb-m'
+				/>
+			</div>
+				<div className='flex-grow-1 scrollable-y p-xs mt-m' style={{}}>
+					{query.length > 4
+						?
+						variablesResults.map((_val, _key) => {
+							console.log("defaultValue", _val, colorOptions[_val])
+							return (
+								<div className='d-flex justify-content-start'>
+									{colorOptions[_val] 
+									?  <ColorSelector
+										key={_key}
+										label={_val}
+										defaultValue={colorOptions[_val]}
+										selectCallback={(value) => {
+											handleVariables(value, _val);
+										}}
+									/>
+								: <p>Missing configuration for: {_val} in "_variablesDropdown"</p>}
+								</div>
+							);
+						})
+						:
+						<>
+							<Accordion
+								size="compact"
+								rounded="rounded-lg"
+								accordion
+								chevronPlacement="right"
+							>
+								{Object.keys(themePanels).map((_val, _key) => {
+									return (<Panel title={_val} key={_key}>
+										<ControlsIteration
+											variables={themePanels[_val]}
+											colorOptions={colorOptions}
+											handleVariablesCallback={handleVariables} />
+									</Panel>)
+								})}
+							</Accordion>
+						</>
+					}
+				</div>
+			</Tab>
+			<Tab title="Components variables">
+				<Accordion
+					size="compact"
+					rounded="rounded-lg"
+					accordion
+					chevronPlacement="right"
+				>
+					{Object.keys(assetsPanels).map((_val, _key) => {
+						return (<Panel title={_val} key={_key}>
+							<Accordion
+								size="mini"
+								rounded="rounded-lg"
+								accordion
+								chevronPlacement="right"
+							>
+								{Object.keys(assetsPanels[_val]).map((_val2, _key2) => {
+									const Selectors = assetsPanels[_val][_val2].selectors
+									return (<Panel title={_val2} key={_key + "" + _key2}>
+										<Selectors
+											selectCallback={assetsPanels[_val][_val2].handler}
+											buttonOptions={assetsPanels[_val][_val2].data}
+											sizeOptions={sizeOptions} />
+									</Panel>)
+								})}
+							</Accordion>
+						</Panel>)
+					})}
+				</Accordion>
+			</Tab>
+		</Tabs>
+
+	</div>)
+}

@@ -1,91 +1,14 @@
 import React, { useEffect, useState } from "react";
-import { Dropdown } from "../../Components/Dropdown";
-import { FormControl } from "../../Components/Form-control";
-import { Label } from "../../Components/Typography";
-import { RadioGroup } from "../../Components/Radio-group";
-import { Input } from "../../Components/Input";
-import { MIcon } from "../../Components/Icon";
-import { Button } from "../../Components/Button";
-import { Tab } from "baseui/tabs-motion";
-import { useStyletron } from "../../Themes";
 import { Accordion } from "../../Components/Accordion";
+import { Button } from "../../Components/Button";
+import { Dropdown } from "../../Components/Dropdown";
+import { MIcon } from "../../Components/Icon";
+import { Input } from "../../Components/Input";
 import { Panel } from "../../Components/Panel";
-import { forEach } from "lodash";
+import { RadioGroup } from "../../Components/Radio-group";
+import { Label } from "../../Components/Typography";
+import { assetsNeutralVariablesTypes, capitalizeFirstLetter } from "./theme.designer.utils";
 
-//GLOBAL
-export const assetsNeutralVariablesTypes = {
-    spacing: {
-        id: "spacing", label: "Spacing",
-        vars: [
-            { label: "inset-xxxs", id: "var(--epods--space-inset-xxxs)" },
-            { label: "inset-xxs", id: "var(--epods--space-inset-xxs)" },
-            { label: "inset-xs", id: "var(--epods--space-inset-xs)" },
-            { label: "inset-xs2", id: "var(--epods--space-inset-xs2)" },
-            { label: "inset-s", id: "var(--epods--space-inset-s)" },
-            { label: "inset-s2", id: "var(--epods--space-inset-s2)" },
-            { label: "inset-s3", id: "var(--epods--space-inset-s3)" },
-            { label: "inset-m", id: "var(--epods--space-inset-m)" },
-            { label: "inset-m1", id: "var(--epods--space-inset-m1)" },
-            { label: "inset-m2", id: "var(--epods--space-inset-m2)" },
-            { label: "inset-l", id: "var(--epods--space-inset-l)" },
-            { label: "inset-xl", id: "var(--epods--space-inset-xl)" },
-            { label: "inset-xxl", id: "var(--epods--space-inset-xxl)" },
-        ]
-    },
-    sizing: { id: "sizing", label: "Sizing", vars: [] },
-    typography: {
-        id: "typography", label: "Typography",
-        vars: [
-
-            { label: "font-size-p", id: "var(--epods--font-size-p)" },
-            { label: "font-size-h1", id: "var(--epods--font-size-h1)" },
-            { label: "font-size-h2", id: "var(--epods--font-size-h2)" },
-            { label: "font-size-h3", id: "var(--epods--font-size-h3)" },
-            { label: "font-size-h4", id: "var(--epods--font-size-h4)" },
-            { label: "font-size-h5", id: "var(--epods--font-size-h5)" },
-            { label: "font-size-h6", id: "var(--epods--font-size-h6)" },
-            { label: "font-size-link", id: "var(--epods--font-size-link)" },
-            { label: "font-size-c5", id: "var(--epods--font-size-c5)" },
-            { label: "font-size-c5s", id: "var(--epods--font-size-c5s)" },
-            { label: "font-size-c6", id: "var(--epods--font-size-c6)" },
-
-            { label: "line-height-p", id: "var(--epods--line-height-p)" },
-            { label: "line-height-h1", id: "var(--epods--line-height-h1)" },
-            { label: "line-height-h2", id: "var(--epods--line-height-h2)" },
-            { label: "line-height-h3", id: "var(--epods--line-height-h3)" },
-            { label: "line-height-h4", id: "var(--epods--line-height-h4)" },
-            { label: "line-height-h5", id: "var(--epods--line-height-h5)" },
-            { label: "line-height-h6", id: "var(--epods--line-height-h6)" },
-            { label: "line-height-link", id: "var(--epods--line-height-link)" },
-            { label: "line-height-c5", id: "var(--epods--line-height-c5)" },
-            { label: "line-height-c5s", id: "var(--epods--line-height-c5s)" },
-            { label: "line-height-c6", id: "var(--epods--line-height-c6)" },
-        ]
-    },
-    iconography: {
-        id: "iconography", label: "Iconography",
-        vars: [
-            { label: "icon-x-small", id: "var(--epods--icon-x-small)" },
-            { label: "icon-small", id: "var(--epods--icon-small)" },
-            { label: "icon-size-small", id: "var(--epods--icon-size-small)" },
-            { label: "icon-medium", id: "var(--epods--icon-medium)" },
-            { label: "icon-medium-2", id: "var(--epods--icon-medium-2)" },
-            { label: "icon-large", id: "var(--epods--icon-large)" },
-            { label: "icon-x-large", id: "var(--epods--icon-x-large)" },
-        ]
-    },
-    borders: {
-        id: "borders", label: "Borders",
-        vars: [
-            { label: "border-radius", id: "var(--epods--border-radius)" },
-            { label: "border-radius-sm", id: "var(--epods--border-radius-sm)" },
-            { label: "border-radius-lg", id: "var(--epods--border-radius-lg)" },
-            { label: "border-radius-badge", id: "var(--epods--border-radius-badge)" },
-            { label: "border-radius-tag", id: "var(--epods--border-radius-tag)" },
-            { label: "border-width", id: "var(--epods--border-width)" },
-        ]
-    },
-}
 
 //BUTTON
 export const buttonDefaultVariables = {
@@ -184,10 +107,6 @@ export const _buttonVariablesState = {
     "--epods--button-default-icon-size": "var(--epods--icon-small)",
     "--epods--button-mini-icon-size": "var(--epods--icon-small)",
 }
-
-const capitalizeFirstLetter = string => {
-    return string.charAt(0).toUpperCase() + string.slice(1);
-};
 
 
 const AssetOption = ({ assetGroupVars, assetVar, selectCallback, buttonOptions, sizeOptions }) => {
@@ -296,7 +215,7 @@ const AssetOption = ({ assetGroupVars, assetVar, selectCallback, buttonOptions, 
     </div>)
 }
 
-export const AssetsSelectors = ({ selectCallback, buttonOptions, sizeOptions }) => {
+export const ButtonSelectors = ({ selectCallback, buttonOptions, sizeOptions }) => {
     return (<>
         <Accordion
             size="mini"

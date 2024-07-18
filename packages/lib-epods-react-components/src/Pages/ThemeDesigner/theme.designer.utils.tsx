@@ -1,13 +1,86 @@
 import React, { useState } from "react";
-import { Dropdown } from "../../Components/Dropdown";
-import { FormControl } from "../../Components/Form-control";
-import { Label } from "../../Components/Typography";
-import { RadioGroup } from "../../Components/Radio-group";
-import { Input } from "../../Components/Input";
-import { MIcon } from "../../Components/Icon";
 import { Button } from "../../Components/Button";
-import { Tab } from "baseui/tabs-motion";
-import { useStyletron } from "../../Themes";
+import { Dropdown } from "../../Components/Dropdown";
+import { MIcon } from "../../Components/Icon";
+import { Input } from "../../Components/Input";
+import { RadioGroup } from "../../Components/Radio-group";
+import { Label } from "../../Components/Typography";
+
+
+//GLOBAL
+export const assetsNeutralVariablesTypes = {
+    spacing: {
+        id: "spacing", label: "Spacing",
+        vars: [
+            { label: "inset-xxxs", id: "var(--epods--space-inset-xxxs)" },
+            { label: "inset-xxs", id: "var(--epods--space-inset-xxs)" },
+            { label: "inset-xs", id: "var(--epods--space-inset-xs)" },
+            { label: "inset-xs2", id: "var(--epods--space-inset-xs2)" },
+            { label: "inset-s", id: "var(--epods--space-inset-s)" },
+            { label: "inset-s2", id: "var(--epods--space-inset-s2)" },
+            { label: "inset-s3", id: "var(--epods--space-inset-s3)" },
+            { label: "inset-m", id: "var(--epods--space-inset-m)" },
+            { label: "inset-m1", id: "var(--epods--space-inset-m1)" },
+            { label: "inset-m2", id: "var(--epods--space-inset-m2)" },
+            { label: "inset-l", id: "var(--epods--space-inset-l)" },
+            { label: "inset-xl", id: "var(--epods--space-inset-xl)" },
+            { label: "inset-xxl", id: "var(--epods--space-inset-xxl)" },
+        ]
+    },
+    sizing: { id: "sizing", label: "Sizing", vars: [] },
+    typography: {
+        id: "typography", label: "Typography",
+        vars: [
+
+            { label: "font-size-p", id: "var(--epods--font-size-p)" },
+            { label: "font-size-h1", id: "var(--epods--font-size-h1)" },
+            { label: "font-size-h2", id: "var(--epods--font-size-h2)" },
+            { label: "font-size-h3", id: "var(--epods--font-size-h3)" },
+            { label: "font-size-h4", id: "var(--epods--font-size-h4)" },
+            { label: "font-size-h5", id: "var(--epods--font-size-h5)" },
+            { label: "font-size-h6", id: "var(--epods--font-size-h6)" },
+            { label: "font-size-link", id: "var(--epods--font-size-link)" },
+            { label: "font-size-c5", id: "var(--epods--font-size-c5)" },
+            { label: "font-size-c5s", id: "var(--epods--font-size-c5s)" },
+            { label: "font-size-c6", id: "var(--epods--font-size-c6)" },
+
+            { label: "line-height-p", id: "var(--epods--line-height-p)" },
+            { label: "line-height-h1", id: "var(--epods--line-height-h1)" },
+            { label: "line-height-h2", id: "var(--epods--line-height-h2)" },
+            { label: "line-height-h3", id: "var(--epods--line-height-h3)" },
+            { label: "line-height-h4", id: "var(--epods--line-height-h4)" },
+            { label: "line-height-h5", id: "var(--epods--line-height-h5)" },
+            { label: "line-height-h6", id: "var(--epods--line-height-h6)" },
+            { label: "line-height-link", id: "var(--epods--line-height-link)" },
+            { label: "line-height-c5", id: "var(--epods--line-height-c5)" },
+            { label: "line-height-c5s", id: "var(--epods--line-height-c5s)" },
+            { label: "line-height-c6", id: "var(--epods--line-height-c6)" },
+        ]
+    },
+    iconography: {
+        id: "iconography", label: "Iconography",
+        vars: [
+            { label: "icon-x-small", id: "var(--epods--icon-x-small)" },
+            { label: "icon-small", id: "var(--epods--icon-small)" },
+            { label: "icon-size-small", id: "var(--epods--icon-size-small)" },
+            { label: "icon-medium", id: "var(--epods--icon-medium)" },
+            { label: "icon-medium-2", id: "var(--epods--icon-medium-2)" },
+            { label: "icon-large", id: "var(--epods--icon-large)" },
+            { label: "icon-x-large", id: "var(--epods--icon-x-large)" },
+        ]
+    },
+    borders: {
+        id: "borders", label: "Borders",
+        vars: [
+            { label: "border-radius", id: "var(--epods--border-radius)" },
+            { label: "border-radius-sm", id: "var(--epods--border-radius-sm)" },
+            { label: "border-radius-lg", id: "var(--epods--border-radius-lg)" },
+            { label: "border-radius-badge", id: "var(--epods--border-radius-badge)" },
+            { label: "border-radius-tag", id: "var(--epods--border-radius-tag)" },
+            { label: "border-width", id: "var(--epods--border-width)" },
+        ]
+    },
+}
 
 export const _variables = {
     text: {
@@ -126,20 +199,40 @@ export const _variables = {
         "--epods--color-text-button-tertiary": "var(--epods--color-bluegrey-600)",
         "--epods--color-text-button-tertiary-hover": "var(--epods--color-bluegrey-600)",
         "--epods--color-text-button-tertiary-active": "var(--epods--color-bluegrey-700)",
+        "--epods--color-text-button-tertiary-disabled": "var(--epods--color-bluegrey-200)",
+        "--epods--color-text-button-toggle": "var(--epods--color-bluegrey-700)",
         "--epods--color-text-button-toggle-hover": "var(--epods--color-bluegrey-700)",
         "--epods--color-text-button-toggle-active": "var(--epods--color-blue-a-700)",
-        "--epods--color-text-button-tertiary-disabled": "var(--epods--color-bluegrey-200); // also for toggl",
+        "--epods--color-text-button-toggle-disabled": "var(--epods--color-bluegrey-200)",
     },
     badge: {
         "--epods--color-bg-badge-red": "var(--epods--color-red-900)",
         "--epods--color-bg-badge-grey": "var(--epods--color-bluegrey-50)",
-        "--epods--color-bg-badge-green": "var(--epods--color-lightgreen-800)",
-        "--epods--color-bg-badge-red-disable": "var(--epods--color-red-100)",
-        "--epods--color-bg-badge-grey-disable": "var(--epods--color-grey-100)",
-        "--epods--color-bg-badge-green-disable": "var(--epods--color-lightgreen-50)",
+        "--epods--color-bg-badge-green": "var(--epods--color-lightgreen-900)",
+        "--epods--color-bg-badge-blue": "var(--epods--color-blue-a-700)",
+        "--epods--color-bg-badge-red-disabled": "var(--epods--color-red-100)",
+        "--epods--color-bg-badge-grey-disabled": "var(--epods--color-grey-100)",
+        "--epods--color-bg-badge-green-disabled": "var(--epods--color-lightgreen-100)",
+        "--epods--color-bg-badge-blue-disabled": "var(--epods--color-blue-100)",
+        "--epods--color-text-badge-red": "var(--epods--color-grey-0)",
+        "--epods--color-text-badge-grey": "var(--epods--color-bluegrey-600)",
+        "--epods--color-text-badge-green": "var(--epods--color-grey-0)",
+        "--epods--color-text-badge-blue": "var(--epods--color-grey-0)",
+        "--epods--color-text-badge-red-disabled": "var(--epods--color-grey-0)",
+        "--epods--color-text-badge-grey-disabled": "var(--epods--color-bluegrey-200)",
+        "--epods--color-text-badge-green-disabled": "var(--epods--color-grey-0)",
+        "--epods--color-text-badge-blue-disabled": "var(--epods--color-grey-0)",
+        "--epods--color-border-badge-red": "var(--epods--color-grey-0)",
+        "--epods--color-border-badge-grey": "var(--epods--color-bluegrey-500)",
+        "--epods--color-border-badge-green": "var(--epods--color-grey-0)",
+        "--epods--color-border-badge-blue": "var(--epods--color-grey-0)",
+        "--epods--color-border-badge-red-disabled": "var(--epods--color-grey-0)",
+        "--epods--color-border-badge-grey-disabled": "var(--epods--color-bluegrey-100)",
+        "--epods--color-border-badge-green-disabled": "var(--epods--color-grey-0)",
+        "--epods--color-border-badge-blue-disabled": "var(--epods--color-grey-0)",
     },
     skeleton: {
-        "--epods--skeleton-background": "linear-gradient",
+        "--epods--skeleton-background": "linear-gradient(99deg, var(--epods--color-grey-100) 0%, var(--epods--color-grey-200) 100%)",
         "--epods--skeleton-background-animation": "var(--epods--color-grey-200)",
         "--epods--skeleton-background-animation-stripe": "var(--epods--color-grey-100)",
     },
@@ -177,6 +270,10 @@ export const _variables = {
         "--epods--color-text-tag-outline": "var(--epods--color-grey-950)",
         "--epods--color-text-tag-disabled": "var(--epods--color-bluegrey-200)",
         "--epods--color-text-tag-outline-disabled": "var(--epods--color-grey-600)",
+        "--epods--color-border-tag": "var(--epods--color-grey-0)",
+        "--epods--color-border-tag-outline": "var(--epods--color-grey-950)",
+        "--epods--color-border-tag-disabled": "var(--epods--color-grey-0)",
+        "--epods--color-border-tag-outline-disabled": "var(--epods--color-grey-600)",
     },
     spinner: {
         "--epods--color-bg-spinner": "var(--epods--color-bg-primary)",
@@ -197,12 +294,7 @@ export const _variables = {
     },
     other: {
         "--epods--color-bg-scroll": "var(--epods--color-grey-400)",
-        "--epods--color-brand-dark": "var(--epods--color-bluegrey-500)",
-        "--epods--color-white": "var(--epods--color-grey-0)",
-        "--epods--color-background-btn-primary-active": "var(--epods--color-bg-primary-active)",
-        "--epods--color-btn-primary-disabled": "var(--epods--color-bg-primary-disabled)",
-        "--epods--color-background-btn-outline-hover": "#38576e",
-        "--epods--item-hover": "var(--epods--color-bluegrey-50)",
+        "--epods--closebutton-size": "24px",
     }
 }
 
@@ -290,21 +382,35 @@ export const _variablesState = (dVariables: any) => {
         "--epods--color-text-button-tertiary": dVariables["--epods--color-text-button-tertiary"] && dVariables["--epods--color-text-button-tertiary"][0].id,
         "--epods--color-text-button-tertiary-hover": dVariables["--epods--color-text-button-tertiary-hover"] && dVariables["--epods--color-text-button-tertiary-hover"][0].id,
         "--epods--color-text-button-tertiary-active": dVariables["--epods--color-text-button-tertiary-active"] && dVariables["--epods--color-text-button-tertiary-active"][0].id,
+        "--epods--color-text-button-tertiary-disabled": dVariables["--epods--color-text-button-tertiary-disabled"] && dVariables["--epods--color-text-button-tertiary-disabled"][0].id,
+        "--epods--color-text-button-toggle": dVariables["--epods--color-text-button-toggle"] && dVariables["--epods--color-text-button-toggle"][0].id,
         "--epods--color-text-button-toggle-hover": dVariables["--epods--color-text-button-toggle-hover"] && dVariables["--epods--color-text-button-toggle-hover"][0].id,
         "--epods--color-text-button-toggle-active": dVariables["--epods--color-text-button-toggle-active"] && dVariables["--epods--color-text-button-toggle-active"][0].id,
-        "--epods--color-text-button-tertiary-disabled": dVariables["--epods--color-text-button-tertiary-disabled"] && dVariables["--epods--color-text-button-tertiary-disabled"][0].id,
+        "--epods--color-text-button-toggle-disabled": dVariables["--epods--color-text-button-toggle-disabled"] && dVariables["--epods--color-text-button-toggle-disabled"][0].id,
         "--epods--color-bg-badge-red": dVariables["--epods--color-bg-badge-red"] && dVariables["--epods--color-bg-badge-red"][0].id,
         "--epods--color-bg-badge-grey": dVariables["--epods--color-bg-badge-grey"] && dVariables["--epods--color-bg-badge-grey"][0].id,
         "--epods--color-bg-badge-green": dVariables["--epods--color-bg-badge-green"] && dVariables["--epods--color-bg-badge-green"][0].id,
-        "--epods--color-bg-badge-red-disable": dVariables["--epods--color-bg-badge-red-disable"] && dVariables["--epods--color-bg-badge-red-disable"][0].id,
-        "--epods--color-bg-badge-grey-disable": dVariables["--epods--color-bg-badge-grey-disable"] && dVariables["--epods--color-bg-badge-grey-disable"][0].id,
-        "--epods--color-bg-badge-green-disable": dVariables["--epods--color-bg-badge-green-disable"] && dVariables["--epods--color-bg-badge-green-disable"][0].id,
+        "--epods--color-bg-badge-blue": dVariables["--epods--color-bg-badge-blue"] && dVariables["--epods--color-bg-badge-blue"][0].id,
+        "--epods--color-bg-badge-red-disabled": dVariables["--epods--color-bg-badge-red-disabled"] && dVariables["--epods--color-bg-badge-red-disabled"][0].id,
+        "--epods--color-bg-badge-grey-disabled": dVariables["--epods--color-bg-badge-grey-disabled"] && dVariables["--epods--color-bg-badge-grey-disabled"][0].id,
+        "--epods--color-bg-badge-green-disabled": dVariables["--epods--color-bg-badge-green-disabled"] && dVariables["--epods--color-bg-badge-green-disabled"][0].id,
+        "--epods--color-bg-badge-blue-disabled": dVariables["--epods--color-bg-badge-blue-disabled"] && dVariables["--epods--color-bg-badge-blue-disabled"][0].id,
         "--epods--color-text-badge-red": dVariables["--epods--color-text-badge-red"] && dVariables["--epods--color-text-badge-red"][0].id,
         "--epods--color-text-badge-grey": dVariables["--epods--color-text-badge-grey"] && dVariables["--epods--color-text-badge-grey"][0].id,
         "--epods--color-text-badge-green": dVariables["--epods--color-text-badge-green"] && dVariables["--epods--color-text-badge-green"][0].id,
+        "--epods--color-text-badge-blue": dVariables["--epods--color-text-badge-blue"] && dVariables["--epods--color-text-badge-blue"][0].id,
         "--epods--color-text-badge-red-disabled": dVariables["--epods--color-text-badge-red-disabled"] && dVariables["--epods--color-text-badge-red-disabled"][0].id,
         "--epods--color-text-badge-grey-disabled": dVariables["--epods--color-text-badge-grey-disabled"] && dVariables["--epods--color-text-badge-grey-disabled"][0].id,
         "--epods--color-text-badge-green-disabled": dVariables["--epods--color-text-badge-green-disabled"] && dVariables["--epods--color-text-badge-green-disabled"][0].id,
+        "--epods--color-text-badge-blue-disabled": dVariables["--epods--color-text-badge-blue-disabled"] && dVariables["--epods--color-text-badge-blue-disabled"][0].id,
+        "--epods--color-border-badge-red": dVariables["--epods--color-border-badge-red"] && dVariables["--epods--color-border-badge-red"][0].id,
+        "--epods--color-border-badge-grey": dVariables["--epods--color-border-badge-grey"] && dVariables["--epods--color-border-badge-grey"][0].id,
+        "--epods--color-border-badge-green": dVariables["--epods--color-border-badge-green"] && dVariables["--epods--color-border-badge-green"][0].id,
+        "--epods--color-border-badge-blue": dVariables["--epods--color-border-badge-blue"] && dVariables["--epods--color-border-badge-blue"][0].id,
+        "--epods--color-border-badge-red-disabled": dVariables["--epods--color-border-badge-red-disabled"] && dVariables["--epods--color-border-badge-red-disabled"][0].id,
+        "--epods--color-border-badge-grey-disabled": dVariables["--epods--color-border-badge-grey-disabled"] && dVariables["--epods--color-border-badge-grey-disabled"][0].id,
+        "--epods--color-border-badge-green-disabled": dVariables["--epods--color-border-badge-green-disabled"] && dVariables["--epods--color-border-badge-green-disabled"][0].id,
+        "--epods--color-border-badge-blue-disabled": dVariables["--epods--color-border-badge-blue-disabled"] && dVariables["--epods--color-border-badge-blue-disabled"][0].id,
         "--epods--skeleton-background": dVariables["--epods--skeleton-background"] && dVariables["--epods--skeleton-background"][0].id,
         "--epods--skeleton-background-animation": dVariables["--epods--skeleton-background-animation"] && dVariables["--epods--skeleton-background-animation"][0].id,
         "--epods--skeleton-background-animation-stripe": dVariables["--epods--skeleton-background-animation-stripe"] && dVariables["--epods--skeleton-background-animation-stripe"][0].id,
@@ -337,6 +443,10 @@ export const _variablesState = (dVariables: any) => {
         "--epods--color-text-tag-outline": dVariables["--epods--color-text-tag-outline"] && dVariables["--epods--color-text-tag-outline"][0].id,
         "--epods--color-text-tag-disabled": dVariables["--epods--color-text-tag-disabled"] && dVariables["--epods--color-text-tag-disabled"][0].id,
         "--epods--color-text-tag-outline-disabled": dVariables["--epods--color-text-tag-outline-disabled"] && dVariables["--epods--color-text-tag-outline-disabled"][0].id,
+        "--epods--color-border-tag": dVariables["--epods--color-border-tag"] && dVariables["--epods--color-border-tag"][0].id,
+        "--epods--color-border-tag-outline": dVariables["--epods--color-border-tag-outline"] && dVariables["--epods--color-border-tag-outline"][0].id,
+        "--epods--color-border-tag-disabled": dVariables["--epods--color-border-tag-disabled"] && dVariables["--epods--color-border-tag-disabled"][0].id,
+        "--epods--color-border-tag-outline-disabled": dVariables["--epods--color-border-tag-outline-disabled"] && dVariables["--epods--color-border-tag-outline-disabled"][0].id,
         "--epods--color-bg-spinner": dVariables["--epods--color-bg-spinner"] && dVariables["--epods--color-bg-spinner"][0].id,
         "--epods--color-bg-spinner-warning": dVariables["--epods--color-bg-spinner-warning"] && dVariables["--epods--color-bg-spinner-warning"][0].id,
         "--epods--color-bg-spinner-validated": dVariables["--epods--color-bg-spinner-validated"] && dVariables["--epods--color-bg-spinner-validated"][0].id,
@@ -371,16 +481,11 @@ export const _variablesState = (dVariables: any) => {
         "--epods--box-shadow-fifth-right": dVariables["--epods--box-shadow-fifth-right"] && dVariables["--epods--box-shadow-fifth-right"][0].id,
         "--epods--box-shadow-fifth-left": dVariables["--epods--box-shadow-fifth-left"] && dVariables["--epods--box-shadow-fifth-left"][0].id,
         "--epods--color-bg-scroll": dVariables["--epods--color-bg-scroll"] && dVariables["--epods--color-bg-scroll"][0].id,
-        "--epods--color-brand-dark": dVariables["--epods--color-brand-dark"] && dVariables["--epods--color-brand-dark"][0].id,
-        "--epods--color-white": dVariables["--epods--color-white"] && dVariables["--epods--color-white"][0].id,
-        "--epods--color-background-btn-primary-active": dVariables["--epods--color-background-btn-primary-active"] && dVariables["--epods--color-background-btn-primary-active"][0].id,
-        "--epods--color-btn-primary-disabled": dVariables["--epods--color-btn-primary-disabled"] && dVariables["--epods--color-btn-primary-disabled"][0].id,
-        "--epods--color-background-btn-outline-hover": dVariables["--epods--color-background-btn-outline-hover"] && dVariables["--epods--color-background-btn-outline-hover"][0].id,
-        "--epods--item-hover": dVariables["--epods--item-hover"] && dVariables["--epods--item-hover"][0].id,
-    }
+        "--epods--closebutton-size": dVariables["--epods--closebutton-size"] && dVariables["--epods--closebutton-size"][0].id,
+   }
 }
 
-const beforeOptions = (color: string) => {
+export const beforeOptions = (color: string) => {
     return {
         marginRight: '8px',
         height: '16px',
@@ -1092,12 +1197,7 @@ export const _variablesDropdown = {
     "--epods--box-shadow-fifth-right": [{ label: '16px 0px 32px rgba(69, 90, 100, 0.3)', id: '16px 0px 32px rgba(69, 90, 100, 0.3)', before: <span style={beforeOptions('16px 0px 32px rgba(69, 90, 100, 0.3)')}></span> }],
     "--epods--box-shadow-fifth-left": [{ label: '-16px 0px 32px rgba(69, 90, 100, 0.3)', id: '-16px 0px 32px rgba(69, 90, 100, 0.3)', before: <span style={beforeOptions('-16px 0px 32px rgba(69, 90, 100, 0.3)')}></span> }],
     "--epods--color-bg-scroll": [{ label: 'grey-400', id: 'var(--epods--color-grey-400)', before: <span style={beforeOptions('var(--epods--color-grey-400)')}></span> }],
-    "--epods--color-brand-dark": [{ label: 'bluegrey-500', id: 'var(--epods--color-bluegrey-500)', before: <span style={beforeOptions('var(--epods--color-bluegrey-500)')}></span> }],
-    "--epods--color-white": [{ label: 'grey-0', id: 'var(--epods--color-grey-0)', before: <span style={beforeOptions('var(--epods--color-grey-0)')}></span> }],
-    "--epods--color-background-btn-primary-active": [{ label: 'bg-primary-active', id: 'var(--epods--color-bg-primary-active)', before: <span style={beforeOptions('var(--epods--color-bg-primary-active)')}></span> }],
-    "--epods--color-btn-primary-disabled": [{ label: 'bg-primary-disabled', id: 'var(--epods--color-bg-primary-disabled)', before: <span style={beforeOptions('var(--epods--color-bg-primary-disabled)')}></span> }],
-    "--epods--color-background-btn-outline-hover": [{ label: '#38576e', id: '#38576e', before: <span style={beforeOptions('#38576e')}></span> }],
-    "--epods--item-hover": [{ label: 'bluegrey-50', id: 'var(--epods--color-bluegrey-50)', before: <span style={beforeOptions('var(--epods--color-bluegrey-50)')}></span> }],
+    "--epods--closebutton-size": [{ label: "24px", id: "24px", before: <span style={beforeOptions('var(--epods--color-grey-0)')}></span> }]
 }
 
 const customValueLabel = ({ option }: any) => {
@@ -1122,7 +1222,7 @@ const customValueLabel = ({ option }: any) => {
     );
 };
 
-const capitalizeFirstLetter = string => {
+export const capitalizeFirstLetter = string => {
     return string.charAt(0).toUpperCase() + string.slice(1);
 };
 
