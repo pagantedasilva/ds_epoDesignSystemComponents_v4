@@ -23,26 +23,22 @@ export const Input = React.forwardRef((props: InputProps & { onlyIcon?: boolean 
 				},
 				Input: { style: { ...inputStyles } },
 				MaskToggleShowIcon: {
-					component: () => {
-						return (
-							<MIcon
-								icon="visibility"
-								size="var(--epods--icon-small)"
-								color="var(--epods--color-text-button-tertiary-disabled)"
-							></MIcon>
-						);
-					},
+					component: () => (
+						<MIcon
+							icon="visibility"
+							size="var(--epods--icon-small)"
+							color="var(--epods--color-text-button-tertiary-disabled)"
+						></MIcon>
+					),
 				},
 				MaskToggleHideIcon: {
-					component: () => {
-						return (
-							<MIcon
-								icon="visibility_off"
-								size="var(--epods--icon-small)"
-								color="var(--epods--color-text-button-tertiary-disabled)"
-							></MIcon>
-						);
-					},
+					component: () => (
+						<MIcon
+							icon="visibility_off"
+							size="var(--epods--icon-small)"
+							color="var(--epods--color-text-button-tertiary-disabled)"
+						></MIcon>
+					),
 				},
 			}}
 		>

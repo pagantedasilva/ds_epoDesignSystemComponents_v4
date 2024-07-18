@@ -1,4 +1,3 @@
-//TODO type params
 export const rootStyles = ({
 	$isFocused,
 	$disabled,
@@ -13,7 +12,6 @@ export const rootStyles = ({
 	disableFocusRing?: boolean;
 }) => {
 	return {
-		// backgroundColor: focused ? 'black' : 'red',
 		height: 'var(--epods--input-height)',
 		...($isFocused &&
 			!error &&

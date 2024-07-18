@@ -1,7 +1,6 @@
 import React from 'react';
 import { argTypes } from './config/argTypes';
 import { Input } from '..';
-import { Input as BaseWebInput } from 'baseui/input';
 import { InputProps } from '../types';
 
 export default {
