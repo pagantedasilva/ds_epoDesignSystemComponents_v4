@@ -6,7 +6,7 @@ import { CheckboxProps } from '../types';
 import { argTypes } from './config/argTypes';
 
 export default {
-	title: 'Basics/Checkbox',
+	title: 'Forms/Checkbox',
 	component: Checkbox,
 	argTypes: argTypes,
 };

@@ -4,7 +4,7 @@ import { ToggleProps } from '../types';
 import { argTypes } from './config/argTypes';
 
 export default {
-	title: 'Basics/Switch',
+	title: 'Forms/Switch',
 	component: Toggle,
 	argTypes: argTypes,
 };

@@ -7,7 +7,7 @@ import { useStyletron } from '@epo/epods-react-components';
 import { MIcon } from '@epo/epods-react-components/src/Components/Icon';
 
 export default {
-	title: 'Basics/RadioGroup',
+	title: 'Forms/RadioGroup',
 	component: RadioGroup,
 	argTypes: argTypes,
 };
