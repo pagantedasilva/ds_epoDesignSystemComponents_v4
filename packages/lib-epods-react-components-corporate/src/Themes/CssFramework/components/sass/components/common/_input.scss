@@ -9,32 +9,8 @@
 [epo-theme='corporate'] ::part(epo-data-table-#{$version}),
 [epo-theme='corporate'] [data-epo='epo-data-tree-#{$version}'],
 [epo-theme='corporate'] [data-epo='epo-data-table-#{$version}'] {
-	// --epods--input-border-color: red;
 	--epods--input-height: unset;
 	--epods--padding-left-input: var(--epods--space-inset-s);
 	--epods--input-padding-x: var(--epods--space-inset-s);
 	--epods--input-padding-y: calc(var(--epods--space-inset-xxs) + var(--epods--space-inset-xxxs));
-
-	// --epods--border-width-input: 1px;
-	// --epods--focus-width-input: 2px;
-	// --epods--color-input-text: var(--epods--color-text-primary);
-	// --epods--color-input-placeholder: var(--epods--color-text-disabled);
-	// --epods--input-border: 1px solid var(--epods--color-border);
-
-	/***/
-	/* Input */
-	/* ------------------------- */
-	// --epods--height-input: 30px;
-	// --epods--height-color-input: 14px;
-	// --epods--padding-topBottom-input: 3px;
-	// --epods--padding-left-input: 8px;
-	// --epods--padding-color-height-input: 14px;
-
-	// --epods--input-large-height: 52px;
-	// --epods--input-default-height: 36px;
-	// --epods--input-compact-height: 30px;
-	// --epods--input-mini-height: 26px;
-
-	@media screen and (min-width: $epo-laptop-xl2) {
-	}
 }
