@@ -12,8 +12,8 @@ export default {
 
 export const Playground = ({ ...args }: InputProps) => {
 	return (
-		<>
+		<div style={{ width: '200px' }}>
 			<Input {...args}></Input>
-		</>
+		</div>
 	);
 };

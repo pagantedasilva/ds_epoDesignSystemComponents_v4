@@ -26,6 +26,19 @@ export const argTypes = {
 		},
 		defaultValue: false,
 	},
+	disableFocusRing: {
+		description: 'Disable focusRing - Necessary when input focus is use in complex components',
+		table: {
+			category: 'Theme and layout',
+			type: {
+				summary: 'Boolean',
+			},
+			defaultValue: {
+				summary: false,
+			},
+		},
+		defaultValue: false,
+	},
 	// iconBefore: {
 	// 	description: 'An icon rendered at the start of the input',
 	// 	defaultValue: undefined,
@@ -490,6 +503,7 @@ export const argTypes = {
 		table: { disable: true },
 	},
 	// -----------------------------------
+	onlyIcon: { table: { disable: true } },
 	id: { table: { disable: true } },
 	key: { table: { disable: true } },
 	ref: { table: { disable: true } },

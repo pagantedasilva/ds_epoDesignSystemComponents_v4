@@ -1,16 +1,23 @@
 //TODO type params
-export const rootStyles = ({ $isFocused, $disabled, error, positive, disableFocusRing }) => {
+export const rootStyles = ({
+	$isFocused,
+	$disabled,
+	error,
+	positive,
+	disableFocusRing,
+}: {
+	$isFocused?: boolean;
+	$disabled?: boolean;
+	error?: boolean;
+	positive?: boolean;
+	disableFocusRing?: boolean;
+}) => {
 	return {
 		// backgroundColor: focused ? 'black' : 'red',
 		height: 'var(--epods--input-height)',
 		...($isFocused &&
 			!error &&
 			!disableFocusRing && {
-				transition: 'none',
-				// borderBottomWidth: '2px',
-				// borderTopWidth: '2px',
-				// borderLeftWidth: '2px',
-				// borderRightWidth: '2px',
 				borderBottomColor: 'var(--epods--color-corporate-focus-inverted) !important',
 				borderTopColor: 'var(--epods--color-corporate-focus-inverted) !important',
 				borderLeftColor: 'var(--epods--color-corporate-focus-inverted) !important',
