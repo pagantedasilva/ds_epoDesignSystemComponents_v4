@@ -17,7 +17,7 @@ import { Tab } from '../../Components/Tab';
 import { Tabs } from '../../Components/Tabs';
 import { Label } from '../../Components/Typography';
 import { Showcase } from './theme.designer.showcase';
-import { _buttonVariablesState, ButtonSelectors } from './theme.designer.utils.button';
+import { _buttonCorporateVariablesState, _buttonVariablesState, ButtonSelectors } from './theme.designer.utils.button';
 import { _sizeVariablesState, SizesSelectors } from './theme.designer.utils.sizing';
 import { _notificationVariablesState, NotificationSelectors } from './theme.designer.utils.notification';
 import { EPOLogoBase64, Header } from '../../Components/Header';
@@ -27,6 +27,8 @@ import { Item } from '../../Components/ItemList/components/Item';
 import { useSimpleFocusManager } from '../../Lib/SimpleFocusManager';
 import { useSelectHandler } from '../../Components/ItemList/components/Utils';
 import { _neutralDarkVariablesDropdown } from './theme.designer.utils.neutral-dark';
+import { _corporateVariablesDropdown } from './theme.designer.utils.corporate';
+import { NoIcon } from '../../Components/Icon';
 
 export default {
 	title: 'ThemeDesigner',
@@ -76,7 +78,7 @@ export const Example = () => {
 		onClickHandler: onClickHandlerB
 	} = useSelectHandler();
 
-	const ITEMS_LENGTH = 2
+	const ITEMS_LENGTH = 3
 
 	useEffect(() => {
 		onClickHandlerB("00");
@@ -341,11 +343,12 @@ export const Example = () => {
 											id={"00"}
 											label={"Neutral theme"}
 											iconSize="16px"
-											icon={selectedOptionB.find((s) => s == "00") ? "check" : false}
+											icon={selectedOptionB.find((s) => s == "00") ? "check" : <NoIcon />}
 											mainButtonProps={{
 												onClick: () => {
 													onClickHandlerB("00");
 													setColorOptions(_variablesDropdown);
+													setButtonOptions(_buttonVariablesState)
 												},
 												onKeyDown: (e) => { handleKeyDown(e, 0, ITEMS_LENGTH) },
 												'data-kb-key': 0
@@ -356,19 +359,38 @@ export const Example = () => {
 											id={"01"}
 											label={"Neutral Dark theme"}
 											iconSize="16px"
-											icon={selectedOptionB.find((s) => s == "01") ? "check" : false}
+											icon={selectedOptionB.find((s) => s == "01") ? "check" : <NoIcon />}
 											mainButtonProps={{
 												onClick: () => {
 													onClickHandlerB("01");
 													setColorOptions(_neutralDarkVariablesDropdown);
+													setButtonOptions(_buttonVariablesState)
 												},
 												onKeyDown: (e) => { handleKeyDown(e, 1, ITEMS_LENGTH) },
 												'data-kb-key': 1
 											}}
 										/>
+										<Item
+											key={"02"}
+											id={"02"}
+											label={"Corporate theme"}
+											iconSize="16px"
+											icon={selectedOptionB.find((s) => s == "02") ? "check" : <NoIcon />}
+											mainButtonProps={{
+												onClick: () => {
+													onClickHandlerB("02");
+													setColorOptions(_corporateVariablesDropdown);
+													setButtonOptions(_buttonCorporateVariablesState)
+												},
+												onKeyDown: (e) => { handleKeyDown(e, 2, ITEMS_LENGTH) },
+												'data-kb-key': 2
+											}}
+										/>
 									</div>}
 							>
-								{selectedOptionB[0] == '00' ? "Neutral theme" : "Neutral Dark theme"}
+								{selectedOptionB[0] == '00' && "Neutral theme"}
+								{selectedOptionB[0] == '01' && "Neutral Dark theme"}
+								{selectedOptionB[0] == '02' && "Corporate theme"}
 							</DropdownButton>
 							<Button
 								theme="toggle"
@@ -394,7 +416,7 @@ export const Example = () => {
 							activeCodeView={activeCodeView}
 						/>
 					</div>
-					<div className='h-100 scrollable-y' style={{ minWidth: '500px' }}>
+					<div className='h-100 scrollable-y' style={{ minWidth: '550px' }}>
 						<Controls
 							fontFamily={fontFamily}
 							handleSelectFontFamily={handleSelectFontFamily}
@@ -407,6 +429,7 @@ export const Example = () => {
 							handleVariables={handleVariables}
 							themePanels={themePanels}
 							assetsPanels={assetsPanels}
+							theme={selectedOptionB[0]}
 						/>
 					</div>
 				</div>
@@ -428,6 +451,7 @@ const Controls = ({
 	handleVariables,
 	themePanels,
 	assetsPanels,
+	theme,
 }) => {
 
 	return (<div className='bg my-m d-flex flex-column '>
@@ -479,16 +503,17 @@ const Controls = ({
 							console.log("defaultValue", _val, colorOptions[_val])
 							return (
 								<div className='d-flex justify-content-start'>
-									{colorOptions[_val] 
-									?  <ColorSelector
-										key={_key}
-										label={_val}
-										defaultValue={colorOptions[_val]}
-										selectCallback={(value) => {
-											handleVariables(value, _val);
-										}}
-									/>
-								: <p>Missing configuration for: {_val} in "_variablesDropdown"</p>}
+									{colorOptions[_val]
+										? <ColorSelector
+											key={_key}
+											label={_val}
+											defaultValue={colorOptions[_val]}
+											selectCallback={(value) => {
+												handleVariables(value, _val);
+											}}
+											theme={theme}
+										/>
+										: <p className="m-0 text-danger">Missing configuration for: {_val} in "_variablesDropdown"</p>}
 								</div>
 							);
 						})
@@ -505,7 +530,8 @@ const Controls = ({
 										<ControlsIteration
 											variables={themePanels[_val]}
 											colorOptions={colorOptions}
-											handleVariablesCallback={handleVariables} />
+											handleVariablesCallback={handleVariables} 
+											theme={theme}/>
 									</Panel>)
 								})}
 							</Accordion>
@@ -534,7 +560,8 @@ const Controls = ({
 										<Selectors
 											selectCallback={assetsPanels[_val][_val2].handler}
 											buttonOptions={assetsPanels[_val][_val2].data}
-											sizeOptions={sizeOptions} />
+											sizeOptions={sizeOptions} 
+											theme={theme}/>
 									</Panel>)
 								})}
 							</Accordion>

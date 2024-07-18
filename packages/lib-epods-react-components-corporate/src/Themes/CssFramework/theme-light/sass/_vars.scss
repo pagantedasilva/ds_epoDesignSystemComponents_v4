@@ -128,9 +128,11 @@
 	--epods--color-text-button-tertiary: var(--epods--color-corporate-cool-grey-15);
 	--epods--color-text-button-tertiary-hover: var(--epods--color-corporate-cool-grey-15);
 	--epods--color-text-button-tertiary-active: var(--epods--color-corporate-cool-grey-15);
+	--epods--color-text-button-tertiary-disabled: var(--epods--color-corporate-cool-grey-73); // also for toggle
+	--epods--color-text-button-toggle: var(--epods--color-corporate-cool-grey-15);
 	--epods--color-text-button-toggle-hover: var(--epods--color-bluegrey-800);
 	--epods--color-text-button-toggle-active: var(--epods--color-blue-900);
-	--epods--color-text-button-tertiary-disabled: var(--epods--color-corporate-cool-grey-73); // also for toggle
+	--epods--color-text-button-toggle-disabled: var(--epods--color-corporate-cool-grey-15);
 
 	/* Badge colors */
 	--epods--color-bg-badge-red: var(--epods--color-red-900);
@@ -202,9 +204,7 @@
 	/* Skeleton colors
 	bad name conventions 
 	 */
-	 --epods--skeleton-background: linear-gradient(99deg,
-	 var(--epods--color-grey-100) 0%,
-	 var(--epods--color-grey-200) 100%);
+	 --epods--skeleton-background: linear-gradient(99deg, var(--epods--color-grey-100) 0%, var(--epods--color-grey-200) 100%);
 
 	/*
 	OLD VARIABLES

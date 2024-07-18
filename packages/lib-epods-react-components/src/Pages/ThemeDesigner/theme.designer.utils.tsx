@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { Button } from "../../Components/Button";
 import { Dropdown } from "../../Components/Dropdown";
 import { MIcon } from "../../Components/Icon";
@@ -482,7 +482,7 @@ export const _variablesState = (dVariables: any) => {
         "--epods--box-shadow-fifth-left": dVariables["--epods--box-shadow-fifth-left"] && dVariables["--epods--box-shadow-fifth-left"][0].id,
         "--epods--color-bg-scroll": dVariables["--epods--color-bg-scroll"] && dVariables["--epods--color-bg-scroll"][0].id,
         "--epods--closebutton-size": dVariables["--epods--closebutton-size"] && dVariables["--epods--closebutton-size"][0].id,
-   }
+    }
 }
 
 export const beforeOptions = (color: string) => {
@@ -1226,12 +1226,145 @@ export const capitalizeFirstLetter = string => {
     return string.charAt(0).toUpperCase() + string.slice(1);
 };
 
-export const ColorSelector = ({ label, defaultValue, selectCallback }: any) => {
+export const ColorSelector = ({ label, defaultValue, selectCallback, theme }: any) => {
     const [colorSchema, setColorSchema] = useState<any>([{ label: 'Red', id: 'red', before: <span style={beforeOptions('#d50000')}></span> }]);
     const [colorSchemaCorporate, setColorSchemaCorporate] = useState<any>([{ label: 'grey', id: 'grey', before: <span style={beforeOptions('#d50000')}></span> }]);
     const [radioValue, setRadioValue] = useState('0');
     const [colorOptions, setColorOptions] = useState<any>(defaultValue);
     const [inputValue, setInputValue] = useState<any>();
+
+    const string = "Hello, world!";
+    const substring = "world";
+
+
+    useEffect(() => {
+        if (colorOptions) {
+            console.log("theme :::",theme)
+            if (theme == "02") {
+                setRadioValue('1')
+                console.log("swith coporate", colorOptions, colorOptions[0].id.includes("neutral"))
+                //setColorSchema
+                switch (true) {
+                    case colorOptions[0].id.includes("turquoise") == true:
+                        setColorSchemaCorporate([{ label: 'Turquoise', id: 'turquoise', before: <span style={beforeOptions('#17635D')}></span> }]);
+                        break;
+                    case colorOptions[0].id.includes("lime") == true:
+                        setColorSchemaCorporate([{ label: 'Lime', id: 'lime', before: <span style={beforeOptions('#72760A')}></span> }]);
+                        break;
+                    case colorOptions[0].id.includes("teal") == true:
+                        setColorSchemaCorporate([{ label: 'Teal', id: 'teal', before: <span style={beforeOptions('#153232')}></span> }]);
+                        break;
+                    case colorOptions[0].id.includes("blue") == true:
+                        setColorSchemaCorporate([{ label: 'Blue', id: 'blue', before: <span style={beforeOptions('#013165')}></span> }]);
+                        break;
+                    case colorOptions[0].id.includes("orange") == true:
+                        setColorSchemaCorporate([{ label: 'Orange', id: 'orange', before: <span style={beforeOptions('#994E00')}></span> }]);
+                        break;
+                    case colorOptions[0].id.includes("brand") == true:
+                        setColorSchemaCorporate([{ label: 'Brand', id: 'brand', before: <span style={beforeOptions('var(--epods--color-corporate-red)')}></span> }]);
+                        break;
+                    case colorOptions[0].id.includes("cool-grey") == true:
+                        setColorSchemaCorporate([{ label: 'Cool grey', id: 'cool-grey', before: <span style={beforeOptions('#F6F7F8')}></span> }]);
+                        break;
+                    case colorOptions[0].id.includes("warm-grey") == true:
+                        setColorSchemaCorporate([{ label: 'Warm grey', id: 'warm-grey', before: <span style={beforeOptions('#E0DDDC')}></span> }]);
+                        break;
+                    case colorOptions[0].id.includes("primary-blue") == true:
+                        setColorSchemaCorporate([{ label: 'primary blue', id: 'primary-blue', before: <span style={beforeOptions('#E5EFFA')}></span> }]);
+                        break;
+                    case colorOptions[0].id.includes("neutral") == true:
+                        console.log("Setting neutral")
+                        setColorSchemaCorporate([{ label: 'Neutral', id: 'neutral', before: <span style={beforeOptions('#000000')}></span> }]);
+                        break;
+                    case colorOptions[0].id.includes("neutral-transparents") == true:
+                        setColorSchemaCorporate([{ label: 'Neutral transparents', id: 'neutral-transparents', before: <span style={beforeOptions('rgba(255, 255, 255, 0.45)')}></span> }]);
+                        break;
+                    case colorOptions[0].id.includes("error") == true:
+                        setColorSchemaCorporate([{ label: 'Error', id: 'error', before: <span style={beforeOptions('#C1371B')}></span> }]);
+                        break;
+                    case colorOptions[0].id.includes("success") == true:
+                        setColorSchemaCorporate([{ label: 'Success', id: 'success', before: <span style={beforeOptions('#317404')}></span> }]);
+                        break;
+                    case colorOptions[0].id.includes("warning") == true:
+                        setColorSchemaCorporate([{ label: 'Warning', id: 'warning', before: <span style={beforeOptions('#BD8C05')}></span> }]);
+                        break;
+                    case colorOptions[0].id.includes("info") == true:
+                        setColorSchemaCorporate([{ label: 'Info', id: 'info', before: <span style={beforeOptions('#4473AC')}></span> }]);
+                        break;
+                    case colorOptions[0].id.includes("focus") == true:
+                        setColorSchemaCorporate([{ label: 'Focus', id: 'focus', before: <span style={beforeOptions('rgba(0, 211, 255, 0.4)')}></span> }]);
+                        break;
+                    case colorOptions[0].id.includes("grey") == true:
+                        setColorSchemaCorporate([{ label: 'Grey', id: 'grey', before: <span style={beforeOptions('#22272D')}></span> }]);
+                        break;
+                }
+                console.log("selected value:", colorSchemaCorporate)
+            } else {
+                console.log("swith neutral", colorOptions)
+                setRadioValue('0')
+                switch (true) {
+                    case colorOptions[0].id.includes("bluegrey") == true:
+                        setColorSchema([{ label: 'Blue Grey', id: 'bluegrey', before: <span style={beforeOptions('#263238')}></span> }]);
+                        break;
+                    case colorOptions[0].id.includes("red") == true:
+                        setColorSchema([{ label: 'Red', id: 'red', before: <span style={beforeOptions('#d50000')}></span> }]);
+                        break;
+                    case colorOptions[0].id.includes("pink") == true:
+                        setColorSchema([{ label: 'Pink', id: 'pink', before: <span style={beforeOptions('#c51162')}></span> }]);
+                        break;
+                    case colorOptions[0].id.includes("purple") == true:
+                        setColorSchema([{ label: 'Purple', id: 'purple', before: <span style={beforeOptions('#aa00ff')}></span> }]);
+                        break;
+                    case colorOptions[0].id.includes("deeppurple") == true:
+                        setColorSchema([{ label: 'DeepPurple', id: 'deeppurple', before: <span style={beforeOptions('#6200ea')}></span> }]);
+                        break;
+                    case colorOptions[0].id.includes("indigo") == true:
+                        setColorSchema([{ label: 'Indigo', id: 'indigo', before: <span style={beforeOptions('#304ffe')}></span> }]);
+                        break;
+                    case colorOptions[0].id.includes("blue") == true:
+                        setColorSchema([{ label: 'Blue', id: 'blue', before: <span style={beforeOptions('#066ae3')}></span> }]);
+                        break;
+                    case colorOptions[0].id.includes("lightblue") == true:
+                        setColorSchema([{ label: 'Light Blue', id: 'lightblue', before: <span style={beforeOptions('#0091ea')}></span> }]);
+                        break;
+                    case colorOptions[0].id.includes("cyan") == true:
+                        setColorSchema([{ label: 'Cyan', id: 'cyan', before: <span style={beforeOptions('#00b8d4')}></span> }]);
+                        break;
+                    case colorOptions[0].id.includes("teal") == true:
+                        setColorSchema([{ label: 'Teal', id: 'teal', before: <span style={beforeOptions('#00bfa5')}></span> }]);
+                        break;
+                    case colorOptions[0].id.includes("green") == true:
+                        setColorSchema([{ label: 'Green', id: 'green', before: <span style={beforeOptions('#00c853')}></span> }]);
+                        break;
+                    case colorOptions[0].id.includes("lightgreen") == true:
+                        setColorSchema([{ label: 'Light Green', id: 'lightgreen', before: <span style={beforeOptions('#64dd17')}></span> }]);
+                        break;
+                    case colorOptions[0].id.includes("lime") == true:
+                        setColorSchema([{ label: 'Lime', id: 'lime', before: <span style={beforeOptions('#aeea00')}></span> }]);
+                        break;
+                    case colorOptions[0].id.includes("yellow") == true:
+                        setColorSchema([{ label: 'Yellow', id: 'yellow', before: <span style={beforeOptions('#ffd600')}></span> }]);
+                        break;
+                    case colorOptions[0].id.includes("amber") == true:
+                        setColorSchema([{ label: 'Amber', id: 'amber', before: <span style={beforeOptions('#ffab00')}></span> }]);
+                        break;
+                    case colorOptions[0].id.includes("orange") == true:
+                        setColorSchema([{ label: 'Orange', id: 'orange', before: <span style={beforeOptions('#ff6d00')}></span> }]);
+                        break;
+                    case colorOptions[0].id.includes("deeporange") == true:
+                        setColorSchema([{ label: 'Deep Orange', id: 'deeporange', before: <span style={beforeOptions('#dd2c00')}></span> }]);
+                        break;
+                    case colorOptions[0].id.includes("brown") == true:
+                        setColorSchema([{ label: 'Brown', id: 'brown', before: <span style={beforeOptions('#3e2723')}></span> }]);
+                        break;
+                    case colorOptions[0].id.includes("grey") == true:
+                        setColorSchema([{ label: 'Grey', id: 'grey', before: <span style={beforeOptions('#000000')}></span> }]);
+                        break;
+                }
+                //setColorSchemaCorporate
+            }
+        }
+    }, [])
 
     const handleColorSchema = (newValue) => {
         setColorSchema(newValue)
@@ -1295,21 +1428,23 @@ export const ColorSelector = ({ label, defaultValue, selectCallback }: any) => {
                 </div>
 
                 <div className="flex-grow-1">
-                    <Dropdown
-                        //options={_colorOptions}
-                        options={[colorOptions, ..._colorOptionsBySchema[colorSchema[0].id]]}
-                        searchable
-                        clearable={false}
-                        getValueLabel={customValueLabel}
-                        maxDropdownHeight='400px'
-                        creatable
-                        value={colorOptions}
-                        onChange={params => {
-                            handleSelectColor(params);
-                        }}
-                        labelKey='id'
-                        valueKey='label'
-                    />
+                    {colorOptions
+                        ? <Dropdown
+                            //options={_colorOptions}
+                            options={[colorOptions, ..._colorOptionsBySchema[colorSchema[0].id]]}
+                            searchable
+                            clearable={false}
+                            getValueLabel={customValueLabel}
+                            maxDropdownHeight='400px'
+                            creatable
+                            value={colorOptions}
+                            onChange={params => {
+                                handleSelectColor(params);
+                            }}
+                            labelKey='id'
+                            valueKey='label'
+                        />
+                        : <p className="m-0 text-danger">Error on: {label}</p>}
                 </div>
             </>}
             {radioValue == '1' && <>
@@ -1332,21 +1467,23 @@ export const ColorSelector = ({ label, defaultValue, selectCallback }: any) => {
                 </div>
 
                 <div className="flex-grow-1">
-                    <Dropdown
-                        //options={_colorOptions}
-                        options={[colorOptions, ..._colorOptionsByCorporateSchema[colorSchemaCorporate[0].id]]}
-                        searchable
-                        clearable={false}
-                        getValueLabel={customValueLabel}
-                        maxDropdownHeight='400px'
-                        creatable
-                        value={colorOptions}
-                        onChange={params => {
-                            handleSelectColor(params);
-                        }}
-                        labelKey='id'
-                        valueKey='label'
-                    />
+                    {colorOptions
+                        ? <Dropdown
+                            //options={_colorOptions}
+                            options={[colorOptions, ..._colorOptionsByCorporateSchema[colorSchemaCorporate[0].id]]}
+                            searchable
+                            clearable={false}
+                            getValueLabel={customValueLabel}
+                            maxDropdownHeight='400px'
+                            creatable
+                            value={colorOptions}
+                            onChange={params => {
+                                handleSelectColor(params);
+                            }}
+                            labelKey='id'
+                            valueKey='label'
+                        />
+                        : <p className="m-0 text-danger">Error on: {label}</p>}
                 </div>
             </>}
             {radioValue == '2' &&
@@ -1372,7 +1509,7 @@ export const ColorSelector = ({ label, defaultValue, selectCallback }: any) => {
     </div>)
 }
 
-export const ControlsIteration = ({ variables, colorOptions, handleVariablesCallback }) => {
+export const ControlsIteration = ({ variables, colorOptions, handleVariablesCallback, theme }) => {
     return variables && Object.keys(variables).map((_val, _key) => {
         return (
             <div className='d-flex justify-content-start'>
@@ -1383,6 +1520,7 @@ export const ControlsIteration = ({ variables, colorOptions, handleVariablesCall
                     selectCallback={(value) => {
                         handleVariablesCallback(value, _val);
                     }}
+                    theme={theme}
                 />
             </div>
         );

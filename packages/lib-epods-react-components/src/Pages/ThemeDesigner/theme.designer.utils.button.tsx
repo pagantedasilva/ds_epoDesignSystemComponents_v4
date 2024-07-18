@@ -108,8 +108,47 @@ export const _buttonVariablesState = {
     "--epods--button-mini-icon-size": "var(--epods--icon-small)",
 }
 
+export const _buttonCorporateVariablesState = {
+	"--epods--button-large-vertical-padding": "var(--epods--space-inset-m)",
+	"--epods--button-default-vertical-padding": "var(--epods--space-inset-s)",
+	"--epods--button-compact-vertical-padding": "var(--epods--space-inset-s)",
+	"--epods--button-mini-vertical-padding": "var(--epods--space-inset-s)",
+	"--epods--button-large-horizontal-padding": "var(--epods--space-inset-m1)",
+	"--epods--button-default-horizontal-padding": "var(--epods--space-inset-s3)",
+	"--epods--button-compact-horizontal-padding": "var(--epods--space-inset-s3)",
+	"--epods--button-mini-horizontal-padding": "var(--epods--space-inset-xs)",
+	"--epods--button-large-icon-margin": "var(--epods--space-inset-xs2)",
+	"--epods--button-default-icon-margin": "var(--epods--space-inset-xs2)",
+	"--epods--button-compact-icon-margin": "var(--epods--space-inset-xxxs)",
+	"--epods--button-mini-icon-margin": "var(--epods--space-inset-xs2)",
+	"--epods--button-large-height": "52px",
+	"--epods--button-default-height": "36px",
+	"--epods--button-compact-height": "32px",
+	"--epods--button-mini-height": "20px",
+	"--epods--button-onlyicon-large-width": "52px",
+	"--epods--button-onlyicon-default-width": "36px",
+	"--epods--button-onlyicon-compact-width": "32px",
+	"--epods--button-onlyicon-mini-width": "20px",
+	"--epods--button-font-weight": "600",
+	"--epods--button-large-font-size": "var(--epods--font-size-p)",
+	"--epods--button-default-font-size": "var(--epods--font-size-p)",
+	"--epods--button-compact-font-size": "var(--epods--font-size-p)",
+	"--epods--button-mini-font-size": "var(--epods--font-size-p)",
+	"--epods--button-large-line-height": "var(--epods--line-height-p)",
+	"--epods--button-default-line-height": "var(--epods--line-height-p)",
+	"--epods--button-compact-line-height": "var(--epods--line-height-p)",
+	"--epods--button-mini-line-height": "var(--epods--line-height-p)",
+	"--epods--button-primary-border-width": "0px",
+	"--epods--button-secondary-border-width": "0px",
+	"--epods--button-tertiary-border-width": "0px",
+	"--epods--button-toggle-border-width": "1px",
+	"--epods--button-large-icon-size": "var(--epods--icon-medium)",
+	"--epods--button-default-icon-size": "var(--epods--icon-small)",
+	"--epods--button-mini-icon-size": "var(--epods--icon-x-small)",
+}
 
-const AssetOption = ({ assetGroupVars, assetVar, selectCallback, buttonOptions, sizeOptions }) => {
+
+const AssetOption = ({ assetGroupVars, assetVar, selectCallback, buttonOptions, sizeOptions, theme }) => {
     const [radioValue, setRadioValue] = useState('0');
     const [inputValue, setInputValue] = useState<any>();
     const [valueOption, setValueOptions] = useState<any>();
@@ -126,17 +165,21 @@ const AssetOption = ({ assetGroupVars, assetVar, selectCallback, buttonOptions, 
                 newValue = element
             }
         });
+        console.log(arraySearch, _baseValue)
         return [newValue]
     }
 
     useEffect(() => {
-        if (optionInfo.id == optionInfo.label) {
+        console.log(assetVar)
+        if (optionInfo.id == optionInfo.label) {//buttonOptions[assetVar]) { //optionInfo.label) {
             setRadioValue('1')
             //setInputValue(buttonDefaultVariables[assetGroupVars][assetVar].id)
             setInputValue(buttonOptions[assetVar])
+            console.log("Input Value :: 1 :: ", buttonOptions[assetVar])
         } else {
             //setValueOptions([buttonDefaultVariables[assetGroupVars][assetVar]])
             setValueOptions(getValueOptionFromState())
+            console.log("DD Value :: 0 :: ", getValueOptionFromState())
         }
     }, [])
 
@@ -153,7 +196,7 @@ const AssetOption = ({ assetGroupVars, assetVar, selectCallback, buttonOptions, 
         selectCallback && selectCallback(e.target.value, assetVar)
     }
     const handleReset = (e) => {
-        if (optionInfo.id == optionInfo.label) {
+        if (optionInfo.id == optionInfo.label) {//buttonOptions[assetVar]) { //optionInfo.label) {
             setRadioValue('1')
             setInputValue(buttonDefaultVariables[assetGroupVars][assetVar].id)
             selectCallback && selectCallback(buttonDefaultVariables[assetGroupVars][assetVar], assetVar)
@@ -163,6 +206,8 @@ const AssetOption = ({ assetGroupVars, assetVar, selectCallback, buttonOptions, 
             selectCallback && selectCallback(buttonDefaultVariables[assetGroupVars][assetVar].id, assetVar)
         }
     }
+
+
 
     return (<div className="d-flex flex-column gap-s w-100 pb-s2">
         <Label>{capitalizeFirstLetter(
@@ -181,11 +226,11 @@ const AssetOption = ({ assetGroupVars, assetVar, selectCallback, buttonOptions, 
             }
             value={dropdownControl == 0 ? '1' : radioValue}
             onChange={handleRadio}
-        ></RadioGroup>
-        <div className="d-flex gap-s w-100">
+     ></RadioGroup>
+         <div className="d-flex gap-s w-100">
             <div className="flex-grow-1">
-                {radioValue == '0' &&
-                    <Dropdown
+                    {radioValue == '0' &&
+                   <Dropdown
                         value={valueOption}
                         onChange={params => {
                             handleSelectValue(params);
@@ -198,7 +243,8 @@ const AssetOption = ({ assetGroupVars, assetVar, selectCallback, buttonOptions, 
                         creatable
                         searchable
                         clearable={false}
-                    ></Dropdown>
+                    ></Dropdown> 
+                    
                 }
                 {radioValue == '1' &&
                     <Input value={inputValue} onChange={handleInputValue} />
@@ -211,11 +257,11 @@ const AssetOption = ({ assetGroupVars, assetVar, selectCallback, buttonOptions, 
                 onClick={handleReset}
             />
         </div>
-        { }
+        { } 
     </div>)
 }
 
-export const ButtonSelectors = ({ selectCallback, buttonOptions, sizeOptions }) => {
+export const ButtonSelectors = ({ selectCallback, buttonOptions, sizeOptions, theme }) => {
     return (<>
         <Accordion
             size="mini"
@@ -227,8 +273,7 @@ export const ButtonSelectors = ({ selectCallback, buttonOptions, sizeOptions }) 
 
                 return (<Panel title={capitalizeFirstLetter(_val)} key={_key}>
                     {Object.keys(buttonDefaultVariables[_val]).map((_val2, _key2) => {
-                        console.log(_val, _val2, buttonOptions)
-                        return (<AssetOption assetGroupVars={_val} assetVar={_val2} selectCallback={selectCallback} buttonOptions={buttonOptions} sizeOptions={sizeOptions} />)
+                        return (<AssetOption assetGroupVars={_val} assetVar={_val2} selectCallback={selectCallback} buttonOptions={buttonOptions} sizeOptions={sizeOptions} theme={theme} />)
                     })}
                 </Panel>)
             })}

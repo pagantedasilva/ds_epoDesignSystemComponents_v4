@@ -301,7 +301,7 @@ export const Showcase = ({ activeCodeView, colorOptions, sizeOptions, buttonOpti
             <Tabs>
                 <Tab title="Foundations">
                     <Label>Sizing</Label>
-                    <pre style={{ height: '300px' }} className='border bg-light scrollable-y mb-m'>
+                    <pre style={{ height: '300px' }} className='border bg-light scrollable-y mb-m text-primary'>
                         {`.custom-theme {`}
                         {buildSizeStyles()}
                         {`}`}
@@ -309,7 +309,7 @@ export const Showcase = ({ activeCodeView, colorOptions, sizeOptions, buttonOpti
                 </Tab>
                 <Tab title="Theme variables">
                     <Label>Theme</Label>
-                    <pre style={{ height: '300px' }} className='border bg-light scrollable-y mb-m'>
+                    <pre style={{ height: '300px' }} className='border bg-light scrollable-y mb-m text-primary'>
                         {`.custom-theme {`}
                         {buildStyles()}
                         {`}`}
@@ -317,7 +317,7 @@ export const Showcase = ({ activeCodeView, colorOptions, sizeOptions, buttonOpti
                 </Tab>
                 <Tab title="Components variables">
                     <Label>Button</Label>
-                    <pre style={{ height: '300px' }} className='border bg-light scrollable-y mb-m'>
+                    <pre style={{ height: '300px' }} className='border bg-light scrollable-y mb-m text-primary'>
                         {`.custom-theme [data-epo='epo-button-#{$version}'],
 .custom-theme .epo-upload-#{$version},
 .custom-theme ::part(epo-button-#{$version}),
@@ -326,7 +326,7 @@ export const Showcase = ({ activeCodeView, colorOptions, sizeOptions, buttonOpti
                         {`}`}
                     </pre>
                     <Label>Notification</Label>
-                    <pre style={{ height: '300px' }} className='border bg-light scrollable-y mb-m'>
+                    <pre style={{ height: '300px' }} className='border bg-light scrollable-y mb-m text-primary'>
                         {`.custom-theme [data-epo='epo-notification-30x'],
 .custom-theme ::part(epo-notification-30x) {`}
                         {buildNotificationStyles()}
