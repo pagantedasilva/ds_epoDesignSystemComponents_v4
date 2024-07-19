@@ -37,7 +37,7 @@ export const BaseComponentStyling = (props: BaseUIInputProps = {}) => {
 				return {
 					...InputBaseFontStyle($theme, props),
 					...InputBaseStyle(props, $isFocused),
-					...IconBeforeInputStyles($isFocused, $error, $positive, warning, props),
+					...InputEpoCustoms($isFocused, $error, $positive, warning, props),
 				};
 			},
 			props: {
