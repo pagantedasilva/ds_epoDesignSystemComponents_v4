@@ -70,17 +70,15 @@ export const CheckboxDescription = styled<any, 'div', any>(
 );
 
 export const CheckboxIcon = (props: any) => {
+	const iconColor = props.error
+		? 'var(--epods--checkbox-tickMarkFillError)'
+		: props.disabled
+		? 'var(--epods--checkbox-tickMarkFillDisabled)'
+		: 'var(--epods--checkbox-tickMarkFill)';
+
 	return {
-		fill: props.error
-			? 'var(--epods--checkbox-tickMarkFillError)'
-			: props.disabled
-			? 'var(--epods--checkbox-tickMarkFillDisabled)'
-			: 'var(--epods--checkbox-tickMarkFill)',
-		color: props.error
-			? 'var(--epods--checkbox-tickMarkFillError)'
-			: props.disabled
-			? 'var(--epods--checkbox-tickMarkFillDisabled)'
-			: 'var(--epods--checkbox-tickMarkFill)',
+		fill: iconColor,
+		color: iconColor,
 		fontSize: '16px',
 		width: '16px',
 		height: '16px',
