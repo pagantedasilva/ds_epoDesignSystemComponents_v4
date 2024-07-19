@@ -1,5 +1,6 @@
 import React from 'react';
 import { Popover, PopoverProps, StatefulPopover, StatefulPopoverProps } from '../Popover';
+import { commonTooltipArrowOverrides, commonTooltipBodyOverrides, commonTooltipInnerOverrides } from './styles';
 import { ISmartProps } from './types';
 import { StatefulTooltip as StatefullView } from './viewStateful';
 
@@ -27,16 +28,19 @@ export const Tooltip = React.forwardRef(
 				onMouseEnterDelay={onMouseEnterDelay}
 				dismissOnEsc={true}
 				overrides={{
+					Body: {
+						style: () => {
+							return { ...commonTooltipBodyOverrides };
+						},
+					},
 					Inner: {
 						style: () => {
-							return {
-								width: 'unset',
-								borderRadius: 'var(--epods--popover-radius)',
-								paddingLeft: 'var(--epods--tooltip-padding-left-right)',
-								paddingRight: 'var(--epods--tooltip-padding-left-right)',
-								paddingTop: 'var(--epods--tooltip-padding-top-bottom)',
-								paddingBottom: 'var(--epods--tooltip-padding-top-bottom)'
-							};
+							return { ...commonTooltipInnerOverrides };
+						},
+					},
+					Arrow: {
+						style: () => {
+							return { ...commonTooltipArrowOverrides };
 						},
 					},
 				}}
@@ -65,6 +69,23 @@ export const StatelessTooltip = React.forwardRef(
 			accessibilityType={accessibilityType}
 			ignoreBoundary={ignoreBoundary}
 			onMouseEnterDelay={onMouseEnterDelay}
+			overrides={{
+				Body: {
+					style: () => {
+						return { ...commonTooltipBodyOverrides };
+					},
+				},
+				Inner: {
+					style: () => {
+						return { ...commonTooltipInnerOverrides };
+					},
+				},
+				Arrow: {
+					style: () => {
+						return { ...commonTooltipArrowOverrides };
+					},
+				},
+			}}
 			{...props}
 		/>
 	),

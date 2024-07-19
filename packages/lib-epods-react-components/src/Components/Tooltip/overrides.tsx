@@ -1,22 +1,18 @@
-import { tooltipBaseStyle, tooltipArrow, tooltipBody } from './styles';
-import { getHTMLAttributes } from '../../Utilities/utils/Funtions/data-aria-attrs';
-import { TooltipProps } from './';
 import { getBaseCustomProps } from '../../Utilities/types/SharedProps';
+import { getHTMLAttributes } from '../../Utilities/utils/Funtions/data-aria-attrs';
 import * as meta from '../../meta-data.json';
+import { TooltipProps } from './';
+import { tooltipArrow, tooltipBaseStyle, tooltipBody } from './styles';
 
 export const overrides = (props: TooltipProps) => {
 	const HTMLAttrs = getHTMLAttributes(props);
 	return {
 		Inner: {
 			props: {
-				'data-epo': `epo-tooltip-${meta.version}`,
-				part: `epo-tooltip-${meta.version}`,
-				className: props.className,
-				...HTMLAttrs.dataProps,
-				...HTMLAttrs.ariaProps,
-				...getBaseCustomProps(props),
 				id: props.id,
-				onHover: (e: any) => { e.stopPropagation() }
+				onHover: (e: any) => {
+					e.stopPropagation();
+				},
 			},
 			style: ({ $theme }: any) => {
 				return {
@@ -25,6 +21,14 @@ export const overrides = (props: TooltipProps) => {
 			},
 		},
 		Body: {
+			props: {
+				'data-epo': `epo-tooltip-${meta.version}`,
+				part: `epo-tooltip-${meta.version}`,
+				className: props.className,
+				...HTMLAttrs.dataProps,
+				...HTMLAttrs.ariaProps,
+				...getBaseCustomProps(props),
+			},
 			style: ({ $theme }: any) => {
 				return { ...tooltipBody($theme, props) };
 			},

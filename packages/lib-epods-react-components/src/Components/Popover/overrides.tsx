@@ -36,10 +36,8 @@ export const overrides = (props: any) => {
 	return {
 		Body: {
 			style: {
-				boxShadow: "none",
-				...borderColor(props.inverted ? "var(--epods--color-border-light)" : "none"),
-				...borderWidth(props.inverted ? "var(--epods--border-width)" : "0px"),
-				borderStyle: 'solid', //...borderStyle(props.inverted ? "solid" : "none"),
+				boxShadow: 'none',
+				border: 'var(--epods--popover-border)',
 			},
 			props: {
 				'data-epo': `epo-popover-${meta.version}`,
@@ -62,9 +60,9 @@ export const overrides = (props: any) => {
 			style: ({ $theme }: any) => {
 				return {
 					...popoverArrow(props),
-					...borderColor(props.inverted ? "var(--epods--color-border-light)" : "none"),
-					...borderWidth(props.inverted ? "var(--epods--border-width)" : "0px"),
-					borderStyle: "solid", //...borderStyle(props.inverted ? "solid" : "none"),
+					...borderColor(props.inverted ? 'var(--epods--color-border-light)' : 'none'),
+					...borderWidth(props.inverted ? 'var(--epods--border-width)' : '0px'),
+					borderStyle: 'solid', //...borderStyle(props.inverted ? "solid" : "none"),
 				};
 			},
 		},

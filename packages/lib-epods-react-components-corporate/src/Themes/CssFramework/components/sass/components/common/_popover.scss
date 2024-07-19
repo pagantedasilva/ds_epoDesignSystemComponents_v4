@@ -5,8 +5,11 @@
 [epo-theme='corporate'] :root ::part(epo-popover-#{$version}),
 [epo-theme='corporate'] :root ::part(epo-tooltip-#{$version}),
 [epo-theme='corporate'] :root ::part(epo-file-number-input-#{$version}) {
-	--epods--popover-text: var(--epods--color-text-inverted);
-	--epods--popover-background: var(--epods--color-corporate-cool-grey-15);
+	--epods--popover-text: var(--epods--color-text-primary);
+	--epods--popover-background: var(--epods--color-corporate-neutral-white);
+
+	--epods--popover-border: 1px solid var(--epods--color-corporate-cool-grey-78);
+	--epods--popover-border-arrowWidth: 5px 10px 15px 20px;
 
 	--epods--popover-padding: var(--epods--space-inset-s);
 	--epods--popover-fontSize: var(--epods--font-size-p);
@@ -69,11 +72,11 @@
 }
 
 [epo-theme='corporate'] div[data-epo="epo-popover-30x"] div[data-baseweb="popover"] {
-    margin: 0 !important;
-    box-shadow: none !important;
-    background: transparent;
+	margin: 0 !important;
+	box-shadow: none !important;
+	background: transparent;
 }
- 
+
 [epo-theme='corporate'] div[data-epo="epo-popover-30x"] div[data-baseweb="popover"] ul[data-epo="epo-list-30x"] {
-    box-shadow: var(--epods--box-shadow-third-bottom);
+	box-shadow: var(--epods--box-shadow-third-bottom);
 }

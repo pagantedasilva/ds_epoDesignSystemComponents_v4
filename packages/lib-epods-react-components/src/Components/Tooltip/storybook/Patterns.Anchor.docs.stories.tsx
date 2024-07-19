@@ -1,15 +1,7 @@
-import React, { useState } from 'react';
-import { StatefulTooltip } from './TooltipDoc';
-import { Link } from '../../Link';
+import React from 'react';
 import { TooltipProps } from '..';
-import { getStorybookBaseTableConfig } from '../../../Utilities/types/SharedProps';
-import { Tooltip, StatelessTooltip } from '..';
+import { StatefulTooltip } from './TooltipDoc';
 
-import { Textarea } from '../../Textarea';
-import { Button } from '../../Button';
-import { useStyletron } from '../../../Themes';
-import { FormControl } from '../../Form-control';
-import { StatefulTooltip as BaseTooltip } from '../base';
 
 export default {
 	title: 'Overlays/Tooltip/Patterns/Define Anchor',

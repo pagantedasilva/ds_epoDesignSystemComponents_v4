@@ -1,8 +1,8 @@
-import React from 'react';
-import { Popover, StatefulPopover, StatefulPopoverProps } from '..';
-import { PlaceholderComponent, playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
 import { Primary } from '@storybook/addon-docs/blocks';
-import { PopoverProps } from '..';
+import React from 'react';
+import { useStyletron } from 'styletron-react';
+import { Popover, PopoverProps } from '..';
+import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
 import { Button } from '../../Button';
 import { FormControl } from '../../Form-control';
 import { Input } from '../../Input';
@@ -42,14 +42,15 @@ export default {
 			</StatefulPopover>
 		</div>
 	);
-}`
-			}
+}`,
+			},
 		},
 	},
 };
 
 export const MFEUsage = (args: PopoverProps) => {
 	const [inputValue, setInputValue] = React.useState('Default');
+	const [useCss] = useStyletron();
 	const [isOpen, setIsOpen] = React.useState(false);
 
 	return (
@@ -68,9 +69,17 @@ export const MFEUsage = (args: PopoverProps) => {
 					<div>
 						<p>Popover Content:</p>
 						<FormControl
-							caption={<span className="text-inverted">Optional help text</span>}
-							label={<span className="text-inverted">Input example (optional)</span>}
-							className="text-inverted"
+							caption={
+								<span className={useCss({ color: 'var(--epods--popover-text) !important' })}>
+									Optional help text
+								</span>
+							}
+							label={
+								<span className={useCss({ color: 'var(--epods--popover-text) !important' })}>
+									Input example (optional)
+								</span>
+							}
+							className={useCss({ color: 'var(--epods--popover-text) !important' })}
 						>
 							<Input
 								tabIndex={0}

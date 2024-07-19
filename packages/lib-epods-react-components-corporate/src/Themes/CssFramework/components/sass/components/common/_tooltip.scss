@@ -3,6 +3,9 @@
 [epo-theme='corporate'] [data-epo='epo-popover-#{$version}'],
 [epo-theme='corporate'] :root ::part(epo-tooltip-#{$version}),
 [epo-theme='corporate'] :root ::part(epo-popover-#{$version}) {
+	--epods--tooltip-text: var(--epods--color-text-inverted);
+	--epods--tooltip-background: var(--epods--color-corporate-cool-grey-15);
+
 	--epods--tooltip-fontSize: var(--epods--font-size-p);
 	--epods--tooltip-lineHeight: var(--epods--line-height-p);
 	--epods--tooltip-padding-top-bottom: var(--epods--space-inset-xs);

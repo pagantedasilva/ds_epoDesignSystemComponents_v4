@@ -1,5 +1,5 @@
 import { PopoverProps, StatefulPopoverProps } from '.';
-import { borderRadius, marginSize, paddingSize } from '../../Utilities/utils/Theming';
+import { borderRadius, borderWidth, marginSize, paddingSize } from '../../Utilities/utils/Theming';
 
 const PopoverSizes: { [key: string]: string } = {
 	large: 'var(--epods--popover-large-size)',
@@ -59,10 +59,9 @@ export const popoverBaseStyle = (props: StatefulPopoverProps & PopoverProps) => 
 	const lineHeight = isPresetPopoverLineHeight ? PopoverLineHeight[size] : size;
 
 	return {
-		backgroundColor: props.inverted ? 'var(--epods--color-bg-third-elevation)' : ' var(--epods--color-bg-overlays)',
-		color: props.inverted ? 'var(--epods--color-text-primary)' : 'var(--epods--color-text-inverted)', //$theme.popover.popoverText,
+		backgroundColor: props.inverted ? 'var(--epods--color-bg-third-elevation)' : 'var(--epods--popover-background)',
+		color: props.inverted ? 'var(--epods--color-text-primary)' : 'var(--epods--popover-text)',
 		fontFamily: 'var(--epods--font-base)',
-		border: 'none',
 		...marginSize('0px', '0px', '0px', '0px'),
 		...paddingSize(`${leftVerticalPadding}`, `${rightPadding}`, `${leftVerticalPadding}`, `${leftVerticalPadding}`),
 		fontSize: fontSize,
@@ -77,6 +76,7 @@ export const popoverBaseStyle = (props: StatefulPopoverProps & PopoverProps) => 
 
 export const popoverArrow = (props: StatefulPopoverProps & PopoverProps) => {
 	return {
-		backgroundColor: props.inverted ? 'var(--epods--color-bg-third-elevation)' : ' var(--epods--color-bg-overlays)', //$theme.popover.popoverBackground,
+		backgroundColor: props.inverted ? 'var(--epods--color-bg-third-elevation)' : 'var(--epods--popover-background)',
+		border: 'var(--epods--popover-border) !important',
 	};
 };
