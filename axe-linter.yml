@@ -14,91 +14,101 @@ exclude:
     # removed for testing
     - 'backstop*/**'
     - 'ci-cd/**'
+    - 'dist/**'
+    - 'lib/**'
+    - 'coverage/**'
+    - 'test_results/**'
+      # Review w/sonar-project.properties to prevent polluting reports
+      # storybook files should be tracked in the future.
+    - 'storybook/**'
+    - '*.stories.tsx'
+    - 'Storybook/**'
+    - 'Drag-and-drop*/**'
 
 global-components:
-  # BaseWeb component mapping
-  Accordion: div
-  AppNavBar: nav
-  AspectRatioBox: div
-  Avatar:
-      element: img
-      attributes:
-      - name: alt # BaseUI automatically puts the name as alt attribute for img
-      - username: alt # We map username to name
-  Badge: span
-  Banner: div
-  Block: div
-  BottomNavigation: nav
-  Breadcrumb: nav
-  Button: button
-  ButtonDock: div
-  ButtonDocked: button
-  ButtonGroup: div
-  ButtonTimed: button
-  Card: div
-  Checkbox: input[type="checkbox"]
-  Combobox: input
-  DataTable: table
-  Datepicker: input[type="date"]
-  Dialog: dialog
-  Divider: hr
-  Drawer: aside
-  DndList: ul
-  FlexGrid: div
-  FlexGridItem: div
-  FormControl: form
-  HeaderNavigation: nav
-  Helper: span
-  Helpers: span
-  Heading: h1
-  Icon: span
-  Input: input
-  Label: label
-  LayoutGrid: div
-  Link: a
-  List: ul
-  ListItem: li
-  MapMarker: div
-  MessageCard: div
-  Modal: dialog
-  MobileHeader: nav
-  Notification: div
-  PageControl: div
-  Pagination: nav
-  Panel: div
-  Paragraph: p
-  PaymentCard: div
-  PhoneInput: input[type="tel"]
-  PinCode: input
-  Popover: div
-  ProgressSteps: ol
-  ProgressBar: progress
-  Radio: input[type="radio"]
-  Rating: div
-  SegmentedControl: div
-  Select: select
-  Sheet: div
-  SideNavigation: nav
-  Skeleton: div
-  Slider: input[type="range"]
-  Snackbar: div
-  Spinner: div
-  Stepper: ol
-  Switch: input[type="checkbox"]
-  SystemBanner: div
-  Table: table
-  TableBody: tbody
-  TableCell: td
-  TableGrid: table
-  TableHead: thead
-  TableHeader: th
-  TableSemantic: table
-  Tag: span
-  Textarea: textarea
-  Tile: div
-  Timepicker: input[type="time"]
-  Timezonepicker: input[type="text"]
-  Toast: div
-  Tooltip: div
-  TreeView: ul
-  Utils: div
+    # BaseWeb component mapping
+    Accordion: div
+    AppNavBar: nav
+    AspectRatioBox: div
+    Avatar:
+        element: img
+        attributes:
+            - name: alt # BaseUI automatically puts the name as alt attribute for img
+            - username: alt # We map username to name
+    Badge: span
+    Banner: div
+    Block: div
+    BottomNavigation: nav
+    Breadcrumb: nav
+    Button: button
+    ButtonDock: div
+    ButtonDocked: button
+    ButtonGroup: div
+    ButtonTimed: button
+    Card: div
+    Checkbox: input[type="checkbox"]
+    Combobox: input
+    DataTable: table
+    Datepicker: input[type="date"]
+    Dialog: dialog
+    Divider: hr
+    Drawer: aside
+    DndList: ul
+    FlexGrid: div
+    FlexGridItem: div
+    FormControl: form
+    HeaderNavigation: nav
+    Helper: span
+    Helpers: span
+    Heading: h1
+    Icon: span
+    Input: input
+    Label: label
+    LayoutGrid: div
+    Link: a
+    List: ul
+    ListItem: li
+    MapMarker: div
+    MessageCard: div
+    Modal: dialog
+    MobileHeader: nav
+    Notification: div
+    PageControl: div
+    Pagination: nav
+    Panel: div
+    Paragraph: p
+    PaymentCard: div
+    PhoneInput: input[type="tel"]
+    PinCode: input
+    Popover: div
+    ProgressSteps: ol
+    ProgressBar: progress
+    Radio: input[type="radio"]
+    Rating: div
+    SegmentedControl: div
+    Select: select
+    Sheet: div
+    SideNavigation: nav
+    Skeleton: div
+    Slider: input[type="range"]
+    Snackbar: div
+    Spinner: div
+    Stepper: ol
+    Switch: input[type="checkbox"]
+    SystemBanner: div
+    Table: table
+    TableBody: tbody
+    TableCell: td
+    TableGrid: table
+    TableHead: thead
+    TableHeader: th
+    TableSemantic: table
+    Tag: span
+    Textarea: textarea
+    Tile: div
+    Timepicker: input[type="time"]
+    Timezonepicker: input[type="text"]
+    Toast: div
+    Tooltip: div
+    TreeView: ul
+    Utils: div
