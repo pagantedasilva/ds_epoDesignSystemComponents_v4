@@ -1,11 +1,11 @@
 /* Tooltip */
-[data-epo='epo-tooltip-#{$version}'],
-[data-epo='epo-popover-#{$version}'],
-:root ::part(epo-tooltip-#{$version}),
-:root ::part(epo-popover-#{$version}) {
+[epo-theme='corporate'] [data-epo='epo-tooltip-#{$version}'],
+[epo-theme='corporate'] [data-epo='epo-popover-#{$version}'],
+[epo-theme='corporate'] :root ::part(epo-tooltip-#{$version}),
+[epo-theme='corporate'] :root ::part(epo-popover-#{$version}) {
 	--epods--tooltip-fontSize: var(--epods--font-size-p);
 	--epods--tooltip-lineHeight: var(--epods--line-height-p);
-	--epods--tooltip-padding-top-bottom: var(--epods--space-inset-s);
+	--epods--tooltip-padding-top-bottom: var(--epods--space-inset-xs);
 	--epods--tooltip-padding-left-right: var(--epods--space-inset-s);
 
 	@media screen and (min-width: $epo-laptop-xl2) {

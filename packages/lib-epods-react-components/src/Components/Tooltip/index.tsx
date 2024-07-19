@@ -32,6 +32,10 @@ export const Tooltip = React.forwardRef(
 							return {
 								width: 'unset',
 								borderRadius: 'var(--epods--popover-radius)',
+								paddingLeft: 'var(--epods--tooltip-padding-left-right)',
+								paddingRight: 'var(--epods--tooltip-padding-left-right)',
+								paddingTop: 'var(--epods--tooltip-padding-top-bottom)',
+								paddingBottom: 'var(--epods--tooltip-padding-top-bottom)'
 							};
 						},
 					},
