@@ -52,7 +52,7 @@ export const overrides = (props: IDummyProps, dataProps: any, dataAria: any, noD
 					...InputBaseStyle(props, $isFocused),
 					// Note: for some reason warning is not passed in this function
 					// (maybe it comes from form control)
-					...IconBeforeInputStyles($isFocused, $error, $positive, warning || false, props),
+					...InputEpoCustoms($isFocused, $error, $positive, warning || false, props),
 				};
 			},
 			props: {
@@ -65,7 +65,7 @@ export const overrides = (props: IDummyProps, dataProps: any, dataAria: any, noD
 			},
 		},
 		InputContainer: {
-			style: ({ $theme }: any) => {
+			style: () => {
 				return {
 					...ForceRemoveBorders,
 					backgroundColor: 'transparent',
@@ -160,7 +160,7 @@ export const overrides = (props: IDummyProps, dataProps: any, dataAria: any, noD
 			),
 		},
 		ClearIconContainer: {
-			style: ({ $theme }: any) => {
+			style: () => {
 				return {
 					paddingLeft: '0',
 					paddingRight: props.iconAfter ? '0' : 'var(--epods--space-inset-s)', // Trick to hide the original icon
@@ -169,7 +169,7 @@ export const overrides = (props: IDummyProps, dataProps: any, dataAria: any, noD
 			props: {'data-epo': 'close-button-container'}
 		},
 		EndEnhancer: {
-			style: ({ $theme }: any) => {
+			style: () => {
 				return {
 					...IconBeforeInputStyles(),
 					backgroundColor: 'transparent',
@@ -177,7 +177,7 @@ export const overrides = (props: IDummyProps, dataProps: any, dataAria: any, noD
 			},
 		},
 		StartEnhancer: {
-			style: ({ $theme }: any) => {
+			style: () => {
 				return {
 					...IconBeforeInputStyles(),
 					backgroundColor: 'transparent',
