@@ -36,8 +36,8 @@ export const BaseComponentStyling = (props: BaseUIInputProps = {}) => {
 			style: ({ $theme, $isFocused, $error, $positive }: any) => {
 				return {
 					...InputBaseFontStyle($theme, props),
-					...InputBaseStyle($theme, props, $isFocused),
-					...InputEpoCustoms($theme, $isFocused, $error, $positive, warning, props),
+					...InputBaseStyle(props, $isFocused),
+					...IconBeforeInputStyles($isFocused, $error, $positive, warning, props),
 				};
 			},
 			props: {
@@ -58,9 +58,9 @@ export const BaseComponentStyling = (props: BaseUIInputProps = {}) => {
 			style: ({ $theme }: any) => {
 				return {
 					...InputBaseFontStyle($theme, props),
-					...InputSpacing($theme, props),
-					...InputDisabledStyle($theme, props),
-					...InputColorStyle($theme, props),
+					...InputSpacing(props),
+					...InputDisabledStyle(props),
+					...InputDisabledStyle(props),
 					backgroundColor: 'transparent',
 					color: 'var(--epods--color-text-primary)',
 				};
@@ -103,7 +103,7 @@ export const BaseComponentStyling = (props: BaseUIInputProps = {}) => {
 		EndEnhancer: {
 			style: ({ $theme }: any) => {
 				return {
-					...IconAfterInputStyles($theme),
+					...IconBeforeInputStyles(),
 					backgroundColor: 'transparent',
 				};
 			},
@@ -111,7 +111,7 @@ export const BaseComponentStyling = (props: BaseUIInputProps = {}) => {
 		StartEnhancer: {
 			style: ({ $theme }: any) => {
 				return {
-					...IconBeforeInputStyles($theme),
+					...IconBeforeInputStyles(),
 					backgroundColor: 'transparent',
 				};
 			},

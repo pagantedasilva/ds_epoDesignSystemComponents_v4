@@ -49,10 +49,10 @@ export const overrides = (props: IDummyProps, dataProps: any, dataAria: any, noD
 			style: ({ $theme, $isFocused, $error, $positive }: any) => {
 				return {
 					...InputBaseFontStyle($theme, rest),
-					...InputBaseStyle($theme, props, $isFocused),
+					...InputBaseStyle(props, $isFocused),
 					// Note: for some reason warning is not passed in this function
 					// (maybe it comes from form control)
-					...InputEpoCustoms($theme, $isFocused, $error, $positive, warning || false, props),
+					...IconBeforeInputStyles($isFocused, $error, $positive, warning || false, props),
 				};
 			},
 			props: {
@@ -78,9 +78,9 @@ export const overrides = (props: IDummyProps, dataProps: any, dataAria: any, noD
 				!$isFocused && props.phantom && !!props.asTitle
 					? {
 							...InputBaseFontStyle($theme, rest),
-							...InputSpacing($theme, props),
-							...InputDisabledStyle($theme, props),
-							...InputColorStyle($theme, props),
+							...InputSpacing(props),
+							...InputDisabledStyle(props),
+							...InputDisabledStyle(props),
 							backgroundColor: 'transparent',
 							height: `var(--epods--input-${rest.size}-height)`,
 							border: '0',
@@ -94,9 +94,9 @@ export const overrides = (props: IDummyProps, dataProps: any, dataAria: any, noD
 					  }
 					: {
 							...InputBaseFontStyle($theme, rest),
-							...InputSpacing($theme, props),
-							...InputDisabledStyle($theme, props),
-							...InputColorStyle($theme, props),
+							...InputSpacing(props),
+							...InputDisabledStyle(props),
+							...InputDisabledStyle(props),
 							color: 'inherit',
 							backgroundColor: 'transparent',
 							height: `var(--epods--input-${rest.size}-height)`,
@@ -171,7 +171,7 @@ export const overrides = (props: IDummyProps, dataProps: any, dataAria: any, noD
 		EndEnhancer: {
 			style: ({ $theme }: any) => {
 				return {
-					...IconAfterInputStyles($theme),
+					...IconBeforeInputStyles(),
 					backgroundColor: 'transparent',
 				};
 			},
@@ -179,7 +179,7 @@ export const overrides = (props: IDummyProps, dataProps: any, dataAria: any, noD
 		StartEnhancer: {
 			style: ({ $theme }: any) => {
 				return {
-					...IconBeforeInputStyles($theme),
+					...IconBeforeInputStyles(),
 					backgroundColor: 'transparent',
 				};
 			},
