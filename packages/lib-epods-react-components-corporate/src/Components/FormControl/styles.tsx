@@ -5,7 +5,7 @@ export const baseOverridenStyles: (props: FormControlProps) => StyleObject = pro
 	const { disabled } = props;
 	return {
 		color: disabled ? 'var(--epods--color-text-disabled)' : 'var(--epods--color-text-label) ',
-		fontFamily: 'var(--epods--font-base)',
+		fontFamily: 'var(--epods--fcontrol-label-font-family)',
 		fontSize: 'var(--epods--font-size-c5s)',
 		lineHeight: 'var(--epods--line-height-c5s)',
 		marginBottom: 'var(--epods--space-inset-xxs)',
@@ -35,7 +35,7 @@ export const captionStyles: (props: CaptionProps) => StyleObject = props => {
 		alignItems: 'center',
 		gap: 'var(--epods--space-inset-xxs)',
 		color: color(),
-		fontFamily: 'var(--epods--font-base)',
+		fontFamily: 'var(--epods--fcontrol-caption-font-family)',
 		fontSize: 'var(--epods--font-size-c6)',
 		lineHeight: 'var(--epods--line-height-c6)',
 		marginTop: 'var(--epods--space-inset-xxs)',

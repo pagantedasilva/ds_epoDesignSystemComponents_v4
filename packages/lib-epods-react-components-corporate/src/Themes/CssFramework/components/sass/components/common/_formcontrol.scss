@@ -2,6 +2,9 @@
 [data-epo='epo-form-control'],
 [data-epo='epo-file-number-input-#{$version}'],
 :root ::part(epo-file-number-input-#{$version}) {
+	--epods--fcontrol-label-font-family: var(--epods--font-base);
+	--epods--fcontrol-caption-font-family: var(--epods--font-base);
+
 	--epods--fcontrol-large-label-font-size: var(--epods--font-size-h4);
 	--epods--fcontrol-default-label-font-size: var(--epods--font-size-h5);
 	--epods--fcontrol-compact-label-font-size: var(--epods--font-size-h5);
