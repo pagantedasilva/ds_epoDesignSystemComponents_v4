@@ -52,6 +52,8 @@ const Utilities: React.FunctionComponent<IUtilities & IActiveCanvas> = ({
 				type: extraIcon.type,
 				isActive: extraIcon.isActive,
 				label: extraIcon.label,
+				dataMatomoId: extraIcon.dataMatomoId,
+				matomoId: extraIcon.matomoId,
 			}));
 
 			utilities = [...extraUtilitiesIcons];
@@ -66,6 +68,7 @@ const Utilities: React.FunctionComponent<IUtilities & IActiveCanvas> = ({
 					icon: 'window_expand',
 					onClickCallback: onClickEnable2ndWindow,
 					matomoId: 'ds-header-second-window-button',
+					dataMatomoId: '',
 				},
 			];
 		}
@@ -79,6 +82,7 @@ const Utilities: React.FunctionComponent<IUtilities & IActiveCanvas> = ({
 					icon: 'help',
 					onClickCallback: onClickEnableHelp,
 					matomoId: 'ds-header-help-button',
+					dataMatomoId: '',
 				},
 			];
 		}
@@ -92,6 +96,7 @@ const Utilities: React.FunctionComponent<IUtilities & IActiveCanvas> = ({
 					icon: 'settings',
 					onClickCallback: onClickEnableSettings,
 					matomoId: 'ds-header-settings-button',
+					dataMatomoId: '',
 				},
 			];
 		}
@@ -105,6 +110,7 @@ const Utilities: React.FunctionComponent<IUtilities & IActiveCanvas> = ({
 					icon: 'apps',
 					onClickCallback: onClickEnableAppSwitcher,
 					matomoId: 'ds-header-app-switcher-button',
+					dataMatomoId: '',
 				},
 			];
 		}
@@ -155,36 +161,39 @@ const Utilities: React.FunctionComponent<IUtilities & IActiveCanvas> = ({
 				<MIcon icon="more_horiz" size="var(--epods--icon-medium)" />
 			</DropdownButton>
 			<div className={classname}>
-				{utilitiesButtons().map(({ type, icon, onClickCallback, isActive, matomoId }, index) => {
-					return (
-						<Button
-							className={iconContainerClassname}
-							isSelected={isActive ? isActive() : isSelectedInternalButton(type)}
-							onClick={(event) => {
-								onClickCallback && onClickCallback(event);
-							}}
-							id={matomoId}
-							data-matomo={icon}
-							key={'' + type + index}
-							tabIndex={0}
-							theme="tertiary-phantom"
-							aria-label={`${icon} label`}
-							/**
-							 * Used only for header buttons. All the header buttons different width & height
-							 */
-							overrides={{
-								BaseButton: {
-									style: () => ({
-										...iconWrapperStyle(size),
-									}),
-								},
-							}}
-							endEnhancer={() => (
-								<MIcon icon={icon} size="var(--epods--icon-medium)" title={`menu ${icon} icon`} />
-							)}
-						/>
-					);
-				})}
+				{utilitiesButtons().map(
+					({ type, icon, onClickCallback, isActive, matomoId, dataMatomoId = '' }, index) => {
+						return (
+							<Button
+								className={iconContainerClassname}
+								isSelected={isActive ? isActive() : isSelectedInternalButton(type)}
+								onClick={(event) => {
+									onClickCallback && onClickCallback(event);
+								}}
+								id={matomoId}
+								data-matomo={icon}
+								data-matomoUtilityButtonName={dataMatomoId}
+								key={'' + type + index}
+								tabIndex={0}
+								theme="tertiary-phantom"
+								arial-label={`${icon} label`}
+								/**
+								 * Used only for header buttons. All the header buttons different width & height
+								 */
+								overrides={{
+									BaseButton: {
+										style: () => ({
+											...iconWrapperStyle(size),
+										}),
+									},
+								}}
+								endEnhancer={() => (
+									<MIcon icon={icon} size="var(--epods--icon-medium)" title={`menu ${icon} icon`} />
+								)}
+							/>
+						);
+					},
+				)}
 			</div>
 		</>
 	);

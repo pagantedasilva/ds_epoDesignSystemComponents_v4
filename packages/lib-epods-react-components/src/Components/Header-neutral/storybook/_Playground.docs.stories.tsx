@@ -59,12 +59,16 @@ export const PlaygroundLite = ({ ...args }: HeaderNeutralProps) => {
 			icon: 'mode_edit',
 			onClickCallback: onClickEdit,
 			type: 'external',
+			dataMatomoId: 'search',
+			matomoId: 'ds-header-extra-utilities-button-1',
 		},
 		{
 			label: 'Edit outline file',
 			icon: 'file_document_edit_outline',
 			onClickCallback: onClickEditFile,
 			type: 'external',
+			dataMatomoId: 'file document edit outline',
+			matomoId: 'ds-header-extra-utilities-button-2',
 		},
 	];
 
@@ -174,19 +178,26 @@ export const PlaygroundLite = ({ ...args }: HeaderNeutralProps) => {
 				extraUtilityActions={hasMoreUtilityButtons ? extraButtons : []}
 				helpTitle="Help"
 				helpContainer={({ close }) => {
-					return <div>
-						<hr className="p-0 mx-0 my-m bg-transparent border-0 border-top border-light flex-shrink-0" />
-						<div className="px-m d-flex justify-content-end">
-							<div>
-								<Button onClick={() => close()}>Close</Button>						
+					return (
+						<div>
+							<hr className="p-0 mx-0 my-m bg-transparent border-0 border-top border-light flex-shrink-0" />
+							<div className="px-m d-flex justify-content-end">
+								<div>
+									<Button onClick={() => close()}>Close</Button>
+								</div>
 							</div>
 						</div>
-					</div>
+					);
 				}}
 				settingsContainer={<div className="pl-m">Container of the settings</div>}
 				leftLayoutClassname={css({ width: '50%', display: 'flex' })}
 				leftLayout={isLeftLayoutDisplayed ? leftLayout : null}
-				rightLayoutClassname={css({ width: '50%', display: 'flex', justifyContent: 'flex-end', alignItems: 'center' })}
+				rightLayoutClassname={css({
+					width: '50%',
+					display: 'flex',
+					justifyContent: 'flex-end',
+					alignItems: 'center',
+				})}
 				rightLayout={isRightLayoutDisplayed ? rightLayout : null}
 			/>
 			<div>

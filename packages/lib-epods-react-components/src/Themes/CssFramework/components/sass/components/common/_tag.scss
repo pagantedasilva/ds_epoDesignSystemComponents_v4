@@ -5,9 +5,9 @@
 	--epods--tag-default-height: 20px;
 	--epods--tag-compact-height: 18px;
 
-	--epods--tag-default-line-height: var(--epods--line-height-base-c5);
-	--epods--tag-large-line-height: var(--epods--line-height-base-c5);
-	--epods--tag-compact-line-height: var(--epods--line-height-base-c6);
+	--epods--tag-default-line-height: var(--epods--line-height-c5);
+	--epods--tag-large-line-height: var(--epods--line-height-c5);
+	--epods--tag-compact-line-height: var(--epods--line-height-c6);
 
 	--epods--tag-default-font-size: var(--epods--font-size-c4);
 	--epods--tag-large-font-size: var(--epods--font-size-c4);
@@ -23,4 +23,8 @@
 		--epods--tag-action-close-width: 30px;
 		--epods--tag-action-close-padding-right: 5px;
 	}
+
+	/* NEW*/
+	--epods--tag-action-padding-left: 8px;
+	--epods--tag-close-icon-size: var(--epods--icon-small);
 }

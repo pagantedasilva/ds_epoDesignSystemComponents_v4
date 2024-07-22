@@ -19,8 +19,7 @@ exports[`Paginator with ButtonsItemsGoTo template is rendered 1`] = `
           class="first-page-link"
         >
           <button
-            aria-label="First Page"
-            class="nav-button epo_ae epo_af epo_ag epo_ah epo_ai epo_aj epo_ak epo_al epo_am epo_an epo_ao epo_ap epo_aq epo_ar epo_as epo_at epo_au epo_av epo_aw epo_ax epo_ay epo_az epo_b0 epo_b1 epo_b2 epo_b3 epo_b4 epo_b5 epo_b6 epo_b7 epo_b8 epo_b9 epo_ba epo_bb epo_bc epo_bd epo_be epo_bf epo_bg epo_bh epo_bi epo_bj epo_bk epo_bl epo_bt epo_bu epo_bv epo_cj epo_bp epo_bw epo_bx epo_by epo_bn epo_bm epo_bz epo_c0 epo_c1 epo_c2 epo_c3 epo_bq epo_br epo_bs epo_c4 epo_c5 epo_c6 epo_c7 epo_c8"
+            class="p-highlight p-page-btn epo_ae epo_af epo_ag epo_ah epo_ai epo_aj epo_ak epo_al epo_am epo_an epo_ao epo_ap epo_aq epo_ar epo_as epo_at epo_au epo_av epo_aw epo_ax epo_ay epo_az epo_b0 epo_b1 epo_b2 epo_b3 epo_b4 epo_b5 epo_b6 epo_b7 epo_b8 epo_b9 epo_ba epo_bb epo_bc epo_bd epo_be epo_bf epo_bg epo_bh epo_bi epo_bj epo_eg epo_eh epo_bm epo_bn epo_bo epo_bp epo_bq epo_br epo_bs epo_bt epo_bu epo_bv epo_bw epo_bx epo_ei epo_bz epo_c0 epo_c1 epo_c2 epo_c3 epo_c4 epo_c5 epo_c6 epo_c7 epo_c8"
             data-baseweb="button"
             data-disabled="true"
             data-epo="epo-button-40x"
@@ -76,7 +75,7 @@ exports[`Paginator with ButtonsItemsGoTo template is rendered 1`] = `
              
           </button>
           <button
-            class=" p-page-btn epo_ae epo_af epo_ag epo_ah epo_ai epo_aj epo_ak epo_al epo_am epo_an epo_ao epo_ap epo_aq epo_ar epo_as epo_at epo_au epo_av epo_aw epo_ax epo_ay epo_az epo_b0 epo_b1 epo_b2 epo_b3 epo_b4 epo_b5 epo_b6 epo_b7 epo_b8 epo_b9 epo_ba epo_bb epo_bc epo_bd epo_be epo_bf epo_bg epo_bh epo_bi epo_bj epo_bk epo_bl epo_bm epo_bn epo_bo epo_bp epo_bq epo_br epo_bs epo_bt epo_bu epo_bv epo_bw epo_bx epo_by epo_bz epo_c0 epo_c1 epo_c2 epo_c3 epo_c4 epo_c5 epo_c6 epo_c7 epo_c8"
+            class=" p-page-btn epo_ae epo_af epo_ag epo_ah epo_ai epo_aj epo_ak epo_al epo_am epo_an epo_ao epo_ap epo_aq epo_ar epo_as epo_at epo_au epo_av epo_aw epo_ax epo_ay epo_az epo_b0 epo_b1 epo_b2 epo_b3 epo_b4 epo_b5 epo_b6 epo_b7 epo_b8 epo_b9 epo_ba epo_bb epo_bc epo_bd epo_be epo_bf epo_bg epo_bh epo_bi epo_bj epo_eg epo_eh epo_bm epo_bn epo_bo epo_bp epo_bq epo_br epo_bs epo_bt epo_bu epo_bv epo_bw epo_bx epo_ei epo_bz epo_c0 epo_c1 epo_c2 epo_c3 epo_c4 epo_c5 epo_c6 epo_c7 epo_c8"
             data-baseweb="button"
             data-epo="epo-button-40x"
             data-theme="tertiary-phantom"
@@ -88,7 +87,7 @@ exports[`Paginator with ButtonsItemsGoTo template is rendered 1`] = `
              
           </button>
           <button
-            class=" p-page-btn epo_ae epo_af epo_ag epo_ah epo_ai epo_aj epo_ak epo_al epo_am epo_an epo_ao epo_ap epo_aq epo_ar epo_as epo_at epo_au epo_av epo_aw epo_ax epo_ay epo_az epo_b0 epo_b1 epo_b2 epo_b3 epo_b4 epo_b5 epo_b6 epo_b7 epo_b8 epo_b9 epo_ba epo_bb epo_bc epo_bd epo_be epo_bf epo_bg epo_bh epo_bi epo_bj epo_bk epo_bl epo_bm epo_bn epo_bo epo_bp epo_bq epo_br epo_bs epo_bt epo_bu epo_bv epo_bw epo_bx epo_by epo_bz epo_c0 epo_c1 epo_c2 epo_c3 epo_c4 epo_c5 epo_c6 epo_c7 epo_c8"
+            class=" p-page-btn epo_ae epo_af epo_ag epo_ah epo_ai epo_aj epo_ak epo_al epo_am epo_an epo_ao epo_ap epo_aq epo_ar epo_as epo_at epo_au epo_av epo_aw epo_ax epo_ay epo_az epo_b0 epo_b1 epo_b2 epo_b3 epo_b4 epo_b5 epo_b6 epo_b7 epo_b8 epo_b9 epo_ba epo_bb epo_bc epo_bd epo_be epo_bf epo_bg epo_bh epo_bi epo_bj epo_eg epo_eh epo_bm epo_bn epo_bo epo_bp epo_bq epo_br epo_bs epo_bt epo_bu epo_bv epo_bw epo_bx epo_ei epo_bz epo_c0 epo_c1 epo_c2 epo_c3 epo_c4 epo_c5 epo_c6 epo_c7 epo_c8"
             data-baseweb="button"
             data-epo="epo-button-40x"
             data-theme="tertiary-phantom"
@@ -100,7 +99,7 @@ exports[`Paginator with ButtonsItemsGoTo template is rendered 1`] = `
              
           </button>
           <button
-            class=" p-page-btn epo_ae epo_af epo_ag epo_ah epo_ai epo_aj epo_ak epo_al epo_am epo_an epo_ao epo_ap epo_aq epo_ar epo_as epo_at epo_au epo_av epo_aw epo_ax epo_ay epo_az epo_b0 epo_b1 epo_b2 epo_b3 epo_b4 epo_b5 epo_b6 epo_b7 epo_b8 epo_b9 epo_ba epo_bb epo_bc epo_bd epo_be epo_bf epo_bg epo_bh epo_bi epo_bj epo_bk epo_bl epo_bm epo_bn epo_bo epo_bp epo_bq epo_br epo_bs epo_bt epo_bu epo_bv epo_bw epo_bx epo_by epo_bz epo_c0 epo_c1 epo_c2 epo_c3 epo_c4 epo_c5 epo_c6 epo_c7 epo_c8"
+            class=" p-page-btn epo_ae epo_af epo_ag epo_ah epo_ai epo_aj epo_ak epo_al epo_am epo_an epo_ao epo_ap epo_aq epo_ar epo_as epo_at epo_au epo_av epo_aw epo_ax epo_ay epo_az epo_b0 epo_b1 epo_b2 epo_b3 epo_b4 epo_b5 epo_b6 epo_b7 epo_b8 epo_b9 epo_ba epo_bb epo_bc epo_bd epo_be epo_bf epo_bg epo_bh epo_bi epo_bj epo_eg epo_eh epo_bm epo_bn epo_bo epo_bp epo_bq epo_br epo_bs epo_bt epo_bu epo_bv epo_bw epo_bx epo_ei epo_bz epo_c0 epo_c1 epo_c2 epo_c3 epo_c4 epo_c5 epo_c6 epo_c7 epo_c8"
             data-baseweb="button"
             data-epo="epo-button-40x"
             data-theme="tertiary-phantom"
@@ -112,7 +111,7 @@ exports[`Paginator with ButtonsItemsGoTo template is rendered 1`] = `
              
           </button>
           <button
-            class=" p-page-btn epo_ae epo_af epo_ag epo_ah epo_ai epo_aj epo_ak epo_al epo_am epo_an epo_ao epo_ap epo_aq epo_ar epo_as epo_at epo_au epo_av epo_aw epo_ax epo_ay epo_az epo_b0 epo_b1 epo_b2 epo_b3 epo_b4 epo_b5 epo_b6 epo_b7 epo_b8 epo_b9 epo_ba epo_bb epo_bc epo_bd epo_be epo_bf epo_bg epo_bh epo_bi epo_bj epo_bk epo_bl epo_bm epo_bn epo_bo epo_bp epo_bq epo_br epo_bs epo_bt epo_bu epo_bv epo_bw epo_bx epo_by epo_bz epo_c0 epo_c1 epo_c2 epo_c3 epo_c4 epo_c5 epo_c6 epo_c7 epo_c8"
+            class=" p-page-btn epo_ae epo_af epo_ag epo_ah epo_ai epo_aj epo_ak epo_al epo_am epo_an epo_ao epo_ap epo_aq epo_ar epo_as epo_at epo_au epo_av epo_aw epo_ax epo_ay epo_az epo_b0 epo_b1 epo_b2 epo_b3 epo_b4 epo_b5 epo_b6 epo_b7 epo_b8 epo_b9 epo_ba epo_bb epo_bc epo_bd epo_be epo_bf epo_bg epo_bh epo_bi epo_bj epo_eg epo_eh epo_bm epo_bn epo_bo epo_bp epo_bq epo_br epo_bs epo_bt epo_bu epo_bv epo_bw epo_bx epo_ei epo_bz epo_c0 epo_c1 epo_c2 epo_c3 epo_c4 epo_c5 epo_c6 epo_c7 epo_c8"
             data-baseweb="button"
             data-epo="epo-button-40x"
             data-theme="tertiary-phantom"
@@ -235,20 +234,20 @@ exports[`Paginator with ButtonsItemsGoTo template is rendered 1`] = `
             Go to
           </span>
           <div
-            class="epo_ct epo_cu epo_cv epo_cw epo_cx epo_cy epo_cz epo_d0 epo_am epo_ao epo_an epo_ap epo_d1 epo_d2 epo_d3 epo_bg epo_bh epo_be epo_bf epo_d4 epo_d5 epo_d6 epo_d7 epo_cs epo_cr epo_cp epo_cq epo_d8 epo_d9 epo_da epo_bx epo_db epo_dc epo_dd epo_de epo_df epo_dg epo_dh epo_ag"
+            class="epo_d1 epo_c9 epo_d2 epo_d3 epo_d4 epo_d5 epo_d6 epo_d7 epo_am epo_ao epo_an epo_ap epo_d8 epo_d9 epo_da epo_bg epo_bh epo_be epo_bf epo_db epo_dc epo_dd epo_de epo_c3 epo_c2 epo_c0 epo_c1 epo_df epo_dg epo_dh epo_bx epo_di epo_dj epo_dk epo_dl epo_dm epo_dn epo_do epo_ag epo_dp"
             data-baseweb="input"
             data-epo="epo-input-40x"
             part="epo-input-40x"
           >
             <div
-              class="epo_cu epo_cw epo_di epo_d2 epo_d3 epo_d4 epo_dj epo_d6 epo_dk epo_ch epo_bn epo_bx epo_dl epo_dm epo_dn epo_do epo_dp"
+              class="epo_c9 epo_d3 epo_dq epo_d9 epo_da epo_db epo_dr epo_dd epo_ds epo_ca epo_dt epo_bx epo_du epo_dv epo_dw epo_dx epo_dy"
               data-baseweb="base-input"
             >
               <input
                 aria-invalid="false"
                 aria-required="false"
                 autocomplete="off"
-                class="epo_ct epo_bn epo_dq epo_dr epo_ds epo_dt epo_du epo_dv epo_dw epo_dx epo_aq epo_cw epo_db epo_bx epo_dy epo_dz epo_e0 epo_e1 epo_e2 epo_e3 epo_d4 epo_d5 epo_d6 epo_d7 epo_ch epo_e4 epo_e5 epo_e6"
+                class="epo_d1 epo_dt epo_dz epo_e0 epo_e1 epo_e2 epo_e3 epo_e4 epo_e5 epo_e6 epo_aq epo_d3 epo_di epo_bx epo_e7 epo_e8 epo_e9 epo_ea epo_eb epo_ec epo_db epo_dc epo_dd epo_de epo_ca epo_ed epo_ee epo_ef"
                 inputmode="text"
                 placeholder=""
                 style="width: 60px; height: 30px;"
@@ -283,8 +282,16 @@ exports[`Paginator with ButtonsItemsGoToBorder template is rendered 1`] = `
         data-pc-name="paginator"
         data-pc-section="root"
       >
-        <div
-          class="first-page-link-border"
+        <button
+          aria-label="First Page"
+          class="first-page-link-border epo_ae epo_af epo_ag epo_ah epo_cl epo_cm epo_cn epo_co epo_am epo_an epo_ao epo_ap epo_aq epo_ar epo_as epo_at epo_au epo_av epo_aw epo_ax epo_ay epo_cp epo_cq epo_b1 epo_b2 epo_b3 epo_b4 epo_cr epo_b6 epo_b7 epo_b8 epo_b9 epo_ba epo_bb epo_bc epo_bd epo_be epo_bf epo_bg epo_bh epo_bi epo_bj epo_bk epo_bl epo_bt epo_bu epo_bv epo_cs epo_bp epo_bw epo_bx epo_by epo_ct epo_cu epo_cv epo_c0 epo_c1 epo_c2 epo_c3 epo_cw epo_cx epo_cy epo_c4 epo_c5 epo_c6 epo_c7 epo_cz"
+          data-baseweb="button"
+          data-disabled="true"
+          data-epo="epo-button-30x"
+          data-theme="tertiary"
+          disabled=""
+          part="epo-button-30x"
+          theme="tertiary"
         >
           <button
             aria-label="First Page"
@@ -307,7 +314,7 @@ exports[`Paginator with ButtonsItemsGoToBorder template is rendered 1`] = `
         </div>
         <button
           aria-label="Prev"
-          class="epo_ae epo_af epo_ag epo_ah epo_ai epo_aj epo_ak epo_al epo_am epo_an epo_ao epo_ap epo_aq epo_ar epo_as epo_at epo_au epo_av epo_aw epo_ax epo_ay epo_az epo_b0 epo_ck epo_cl epo_cm epo_cn epo_b5 epo_b6 epo_b7 epo_b8 epo_b9 epo_ba epo_bb epo_bc epo_bd epo_be epo_bf epo_bg epo_bh epo_bi epo_bj epo_ee epo_ef epo_bt epo_bu epo_bv epo_cj epo_bp epo_bw epo_bx epo_eg epo_co epo_bm epo_bz epo_cp epo_cq epo_cr epo_cs epo_bq epo_br epo_bs epo_c4 epo_c5 epo_c6 epo_c7 epo_c8"
+          class="epo_ae epo_af epo_ag epo_ah epo_cl epo_cm epo_cn epo_co epo_am epo_an epo_ao epo_ap epo_aq epo_ar epo_as epo_at epo_au epo_av epo_aw epo_ax epo_ay epo_cp epo_cq epo_b1 epo_b2 epo_b3 epo_b4 epo_cr epo_b6 epo_b7 epo_b8 epo_b9 epo_ba epo_bb epo_bc epo_bd epo_be epo_bf epo_bg epo_bh epo_bi epo_bj epo_bk epo_bl epo_bt epo_bu epo_bv epo_cs epo_bp epo_bw epo_bx epo_by epo_ct epo_cu epo_cv epo_c0 epo_c1 epo_c2 epo_c3 epo_cw epo_cx epo_cy epo_c4 epo_c5 epo_c6 epo_c7 epo_cz"
           data-baseweb="button"
           data-disabled="true"
           data-epo="epo-button-40x"
@@ -333,7 +340,7 @@ exports[`Paginator with ButtonsItemsGoToBorder template is rendered 1`] = `
           data-pc-section="pages"
         >
           <button
-            class="p-highlight p-page-btn epo_ae epo_af epo_ag epo_ah epo_ai epo_aj epo_ak epo_al epo_am epo_an epo_ao epo_ap epo_aq epo_ar epo_as epo_at epo_au epo_av epo_aw epo_ax epo_ay epo_az epo_b0 epo_ck epo_cl epo_cm epo_cn epo_b5 epo_b6 epo_b7 epo_b8 epo_b9 epo_ba epo_bb epo_bc epo_bd epo_be epo_bf epo_bg epo_bh epo_bi epo_bj epo_bk epo_bl epo_bm epo_co epo_bo epo_bp epo_bq epo_br epo_bs epo_bt epo_bu epo_bv epo_bw epo_bx epo_by epo_bz epo_cp epo_cq epo_cr epo_cs epo_c4 epo_c5 epo_c6 epo_c7 epo_c8"
+            class="p-highlight p-page-btn epo_ae epo_af epo_ag epo_ah epo_cl epo_cm epo_cn epo_co epo_am epo_an epo_ao epo_ap epo_aq epo_ar epo_as epo_at epo_au epo_av epo_aw epo_ax epo_ay epo_cp epo_cq epo_b1 epo_b2 epo_b3 epo_b4 epo_cr epo_b6 epo_b7 epo_b8 epo_b9 epo_ba epo_bb epo_bc epo_bd epo_be epo_bf epo_bg epo_bh epo_bi epo_bj epo_eg epo_eh epo_cu epo_ct epo_d0 epo_bp epo_cw epo_cx epo_cy epo_bt epo_bu epo_bv epo_bw epo_bx epo_ei epo_cv epo_c0 epo_c1 epo_c2 epo_c3 epo_c4 epo_c5 epo_c6 epo_c7 epo_cz"
             data-baseweb="button"
             data-epo="epo-button-40x"
             data-theme="tertiary"
@@ -345,7 +352,7 @@ exports[`Paginator with ButtonsItemsGoToBorder template is rendered 1`] = `
              
           </button>
           <button
-            class=" p-page-btn epo_ae epo_af epo_ag epo_ah epo_ai epo_aj epo_ak epo_al epo_am epo_an epo_ao epo_ap epo_aq epo_ar epo_as epo_at epo_au epo_av epo_aw epo_ax epo_ay epo_az epo_b0 epo_ck epo_cl epo_cm epo_cn epo_b5 epo_b6 epo_b7 epo_b8 epo_b9 epo_ba epo_bb epo_bc epo_bd epo_be epo_bf epo_bg epo_bh epo_bi epo_bj epo_bk epo_bl epo_bm epo_co epo_bo epo_bp epo_bq epo_br epo_bs epo_bt epo_bu epo_bv epo_bw epo_bx epo_by epo_bz epo_cp epo_cq epo_cr epo_cs epo_c4 epo_c5 epo_c6 epo_c7 epo_c8"
+            class=" p-page-btn epo_ae epo_af epo_ag epo_ah epo_cl epo_cm epo_cn epo_co epo_am epo_an epo_ao epo_ap epo_aq epo_ar epo_as epo_at epo_au epo_av epo_aw epo_ax epo_ay epo_cp epo_cq epo_b1 epo_b2 epo_b3 epo_b4 epo_cr epo_b6 epo_b7 epo_b8 epo_b9 epo_ba epo_bb epo_bc epo_bd epo_be epo_bf epo_bg epo_bh epo_bi epo_bj epo_eg epo_eh epo_cu epo_ct epo_d0 epo_bp epo_cw epo_cx epo_cy epo_bt epo_bu epo_bv epo_bw epo_bx epo_ei epo_cv epo_c0 epo_c1 epo_c2 epo_c3 epo_c4 epo_c5 epo_c6 epo_c7 epo_cz"
             data-baseweb="button"
             data-epo="epo-button-40x"
             data-theme="tertiary"
@@ -357,7 +364,7 @@ exports[`Paginator with ButtonsItemsGoToBorder template is rendered 1`] = `
              
           </button>
           <button
-            class=" p-page-btn epo_ae epo_af epo_ag epo_ah epo_ai epo_aj epo_ak epo_al epo_am epo_an epo_ao epo_ap epo_aq epo_ar epo_as epo_at epo_au epo_av epo_aw epo_ax epo_ay epo_az epo_b0 epo_ck epo_cl epo_cm epo_cn epo_b5 epo_b6 epo_b7 epo_b8 epo_b9 epo_ba epo_bb epo_bc epo_bd epo_be epo_bf epo_bg epo_bh epo_bi epo_bj epo_bk epo_bl epo_bm epo_co epo_bo epo_bp epo_bq epo_br epo_bs epo_bt epo_bu epo_bv epo_bw epo_bx epo_by epo_bz epo_cp epo_cq epo_cr epo_cs epo_c4 epo_c5 epo_c6 epo_c7 epo_c8"
+            class=" p-page-btn epo_ae epo_af epo_ag epo_ah epo_cl epo_cm epo_cn epo_co epo_am epo_an epo_ao epo_ap epo_aq epo_ar epo_as epo_at epo_au epo_av epo_aw epo_ax epo_ay epo_cp epo_cq epo_b1 epo_b2 epo_b3 epo_b4 epo_cr epo_b6 epo_b7 epo_b8 epo_b9 epo_ba epo_bb epo_bc epo_bd epo_be epo_bf epo_bg epo_bh epo_bi epo_bj epo_eg epo_eh epo_cu epo_ct epo_d0 epo_bp epo_cw epo_cx epo_cy epo_bt epo_bu epo_bv epo_bw epo_bx epo_ei epo_cv epo_c0 epo_c1 epo_c2 epo_c3 epo_c4 epo_c5 epo_c6 epo_c7 epo_cz"
             data-baseweb="button"
             data-epo="epo-button-40x"
             data-theme="tertiary"
@@ -369,7 +376,7 @@ exports[`Paginator with ButtonsItemsGoToBorder template is rendered 1`] = `
              
           </button>
           <button
-            class=" p-page-btn epo_ae epo_af epo_ag epo_ah epo_ai epo_aj epo_ak epo_al epo_am epo_an epo_ao epo_ap epo_aq epo_ar epo_as epo_at epo_au epo_av epo_aw epo_ax epo_ay epo_az epo_b0 epo_ck epo_cl epo_cm epo_cn epo_b5 epo_b6 epo_b7 epo_b8 epo_b9 epo_ba epo_bb epo_bc epo_bd epo_be epo_bf epo_bg epo_bh epo_bi epo_bj epo_bk epo_bl epo_bm epo_co epo_bo epo_bp epo_bq epo_br epo_bs epo_bt epo_bu epo_bv epo_bw epo_bx epo_by epo_bz epo_cp epo_cq epo_cr epo_cs epo_c4 epo_c5 epo_c6 epo_c7 epo_c8"
+            class=" p-page-btn epo_ae epo_af epo_ag epo_ah epo_cl epo_cm epo_cn epo_co epo_am epo_an epo_ao epo_ap epo_aq epo_ar epo_as epo_at epo_au epo_av epo_aw epo_ax epo_ay epo_cp epo_cq epo_b1 epo_b2 epo_b3 epo_b4 epo_cr epo_b6 epo_b7 epo_b8 epo_b9 epo_ba epo_bb epo_bc epo_bd epo_be epo_bf epo_bg epo_bh epo_bi epo_bj epo_eg epo_eh epo_cu epo_ct epo_d0 epo_bp epo_cw epo_cx epo_cy epo_bt epo_bu epo_bv epo_bw epo_bx epo_ei epo_cv epo_c0 epo_c1 epo_c2 epo_c3 epo_c4 epo_c5 epo_c6 epo_c7 epo_cz"
             data-baseweb="button"
             data-epo="epo-button-40x"
             data-theme="tertiary"
@@ -381,7 +388,7 @@ exports[`Paginator with ButtonsItemsGoToBorder template is rendered 1`] = `
              
           </button>
           <button
-            class=" p-page-btn epo_ae epo_af epo_ag epo_ah epo_ai epo_aj epo_ak epo_al epo_am epo_an epo_ao epo_ap epo_aq epo_ar epo_as epo_at epo_au epo_av epo_aw epo_ax epo_ay epo_az epo_b0 epo_ck epo_cl epo_cm epo_cn epo_b5 epo_b6 epo_b7 epo_b8 epo_b9 epo_ba epo_bb epo_bc epo_bd epo_be epo_bf epo_bg epo_bh epo_bi epo_bj epo_bk epo_bl epo_bm epo_co epo_bo epo_bp epo_bq epo_br epo_bs epo_bt epo_bu epo_bv epo_bw epo_bx epo_by epo_bz epo_cp epo_cq epo_cr epo_cs epo_c4 epo_c5 epo_c6 epo_c7 epo_c8"
+            class=" p-page-btn epo_ae epo_af epo_ag epo_ah epo_cl epo_cm epo_cn epo_co epo_am epo_an epo_ao epo_ap epo_aq epo_ar epo_as epo_at epo_au epo_av epo_aw epo_ax epo_ay epo_cp epo_cq epo_b1 epo_b2 epo_b3 epo_b4 epo_cr epo_b6 epo_b7 epo_b8 epo_b9 epo_ba epo_bb epo_bc epo_bd epo_be epo_bf epo_bg epo_bh epo_bi epo_bj epo_eg epo_eh epo_cu epo_ct epo_d0 epo_bp epo_cw epo_cx epo_cy epo_bt epo_bu epo_bv epo_bw epo_bx epo_ei epo_cv epo_c0 epo_c1 epo_c2 epo_c3 epo_c4 epo_c5 epo_c6 epo_c7 epo_cz"
             data-baseweb="button"
             data-epo="epo-button-40x"
             data-theme="tertiary"
@@ -395,7 +402,7 @@ exports[`Paginator with ButtonsItemsGoToBorder template is rendered 1`] = `
         </span>
         <button
           aria-label="Next"
-          class="epo_ae epo_af epo_ag epo_ah epo_ai epo_aj epo_ak epo_al epo_am epo_an epo_ao epo_ap epo_aq epo_ar epo_as epo_at epo_au epo_av epo_aw epo_ax epo_ay epo_az epo_b0 epo_ck epo_cl epo_cm epo_cn epo_b5 epo_b6 epo_b7 epo_b8 epo_b9 epo_ba epo_bb epo_bc epo_bd epo_be epo_bf epo_bg epo_bh epo_bi epo_bj epo_ee epo_ef epo_bm epo_co epo_bo epo_bp epo_bq epo_br epo_bs epo_bt epo_bu epo_bv epo_bw epo_bx epo_eg epo_bz epo_cp epo_cq epo_cr epo_cs epo_c4 epo_c5 epo_c6 epo_c7 epo_c8"
+          class="epo_ae epo_af epo_ag epo_ah epo_cl epo_cm epo_cn epo_co epo_am epo_an epo_ao epo_ap epo_aq epo_ar epo_as epo_at epo_au epo_av epo_aw epo_ax epo_ay epo_cp epo_cq epo_b1 epo_b2 epo_b3 epo_b4 epo_cr epo_b6 epo_b7 epo_b8 epo_b9 epo_ba epo_bb epo_bc epo_bd epo_be epo_bf epo_bg epo_bh epo_bi epo_bj epo_bk epo_bl epo_cu epo_ct epo_d0 epo_bp epo_cw epo_cx epo_cy epo_bt epo_bu epo_bv epo_bw epo_bx epo_by epo_cv epo_c0 epo_c1 epo_c2 epo_c3 epo_c4 epo_c5 epo_c6 epo_c7 epo_cz"
           data-baseweb="button"
           data-disabled="false"
           data-epo="epo-button-40x"
@@ -415,8 +422,15 @@ exports[`Paginator with ButtonsItemsGoToBorder template is rendered 1`] = `
             />
           </div>
         </button>
-        <div
-          class="last-page-link-border"
+        <button
+          aria-label="Last Page"
+          class="last-page-link-border epo_ae epo_af epo_ag epo_ah epo_cl epo_cm epo_cn epo_co epo_am epo_an epo_ao epo_ap epo_aq epo_ar epo_as epo_at epo_au epo_av epo_aw epo_ax epo_ay epo_cp epo_cq epo_b1 epo_b2 epo_b3 epo_b4 epo_cr epo_b6 epo_b7 epo_b8 epo_b9 epo_ba epo_bb epo_bc epo_bd epo_be epo_bf epo_bg epo_bh epo_bi epo_bj epo_bk epo_bl epo_cu epo_ct epo_d0 epo_bp epo_cw epo_cx epo_cy epo_bt epo_bu epo_bv epo_bw epo_bx epo_by epo_cv epo_c0 epo_c1 epo_c2 epo_c3 epo_c4 epo_c5 epo_c6 epo_c7 epo_cz"
+          data-baseweb="button"
+          data-disabled="false"
+          data-epo="epo-button-30x"
+          data-theme="tertiary"
+          part="epo-button-30x"
+          theme="tertiary"
         >
           <button
             aria-label="Last Page"
@@ -505,20 +519,20 @@ exports[`Paginator with ButtonsItemsGoToBorder template is rendered 1`] = `
             Go to
           </span>
           <div
-            class="epo_ct epo_cu epo_cv epo_cw epo_cx epo_cy epo_cz epo_d0 epo_am epo_ao epo_an epo_ap epo_d1 epo_d2 epo_d3 epo_bg epo_bh epo_be epo_bf epo_d4 epo_d5 epo_d6 epo_d7 epo_cs epo_cr epo_cp epo_cq epo_d8 epo_d9 epo_da epo_bx epo_db epo_dc epo_dd epo_de epo_df epo_dg epo_dh epo_ag"
+            class="epo_d1 epo_c9 epo_d2 epo_d3 epo_d4 epo_d5 epo_d6 epo_d7 epo_am epo_ao epo_an epo_ap epo_d8 epo_d9 epo_da epo_bg epo_bh epo_be epo_bf epo_db epo_dc epo_dd epo_de epo_c3 epo_c2 epo_c0 epo_c1 epo_df epo_dg epo_dh epo_bx epo_di epo_dj epo_dk epo_dl epo_dm epo_dn epo_do epo_ag epo_dp"
             data-baseweb="input"
             data-epo="epo-input-40x"
             part="epo-input-40x"
           >
             <div
-              class="epo_cu epo_cw epo_di epo_d2 epo_d3 epo_d4 epo_dj epo_d6 epo_dk epo_ch epo_bn epo_bx epo_dl epo_dm epo_dn epo_do epo_dp"
+              class="epo_c9 epo_d3 epo_dq epo_d9 epo_da epo_db epo_dr epo_dd epo_ds epo_ca epo_dt epo_bx epo_du epo_dv epo_dw epo_dx epo_dy"
               data-baseweb="base-input"
             >
               <input
                 aria-invalid="false"
                 aria-required="false"
                 autocomplete="off"
-                class="epo_ct epo_bn epo_dq epo_dr epo_ds epo_dt epo_du epo_dv epo_dw epo_dx epo_aq epo_cw epo_db epo_bx epo_dy epo_dz epo_e0 epo_e1 epo_e2 epo_e3 epo_d4 epo_d5 epo_d6 epo_d7 epo_ch epo_e4 epo_e5 epo_e6"
+                class="epo_d1 epo_dt epo_dz epo_e0 epo_e1 epo_e2 epo_e3 epo_e4 epo_e5 epo_e6 epo_aq epo_d3 epo_di epo_bx epo_e7 epo_e8 epo_e9 epo_ea epo_eb epo_ec epo_db epo_dc epo_dd epo_de epo_ca epo_ed epo_ee epo_ef"
                 inputmode="text"
                 placeholder=""
                 style="width: 60px; height: 30px;"
@@ -600,20 +614,20 @@ exports[`Paginator with GoTo template is rendered 1`] = `
         </div>
         <span>
           <div
-            class="epo_ct epo_cu epo_cv epo_cw epo_cx epo_cy epo_cz epo_d0 epo_am epo_ao epo_an epo_ap epo_d1 epo_d2 epo_d3 epo_bg epo_bh epo_be epo_bf epo_d4 epo_d5 epo_d6 epo_d7 epo_cs epo_cr epo_cp epo_cq epo_d8 epo_d9 epo_da epo_bx epo_db epo_dc epo_dd epo_de epo_df epo_dg epo_dh epo_ag"
+            class="epo_d1 epo_c9 epo_d2 epo_d3 epo_d4 epo_d5 epo_d6 epo_d7 epo_am epo_ao epo_an epo_ap epo_d8 epo_d9 epo_da epo_bg epo_bh epo_be epo_bf epo_db epo_dc epo_dd epo_de epo_c3 epo_c2 epo_c0 epo_c1 epo_df epo_dg epo_dh epo_bx epo_di epo_dj epo_dk epo_dl epo_dm epo_dn epo_do epo_ag epo_dp"
             data-baseweb="input"
             data-epo="epo-input-40x"
             part="epo-input-40x"
           >
             <div
-              class="epo_cu epo_cw epo_di epo_d2 epo_d3 epo_d4 epo_dj epo_d6 epo_dk epo_ch epo_bn epo_bx epo_dl epo_dm epo_dn epo_do epo_dp"
+              class="epo_c9 epo_d3 epo_dq epo_d9 epo_da epo_db epo_dr epo_dd epo_ds epo_ca epo_dt epo_bx epo_du epo_dv epo_dw epo_dx epo_dy"
               data-baseweb="base-input"
             >
               <input
                 aria-invalid="false"
                 aria-required="false"
                 autocomplete="off"
-                class="epo_ct epo_bn epo_dq epo_dr epo_ds epo_dt epo_du epo_dv epo_dw epo_dx epo_aq epo_cw epo_db epo_bx epo_dy epo_dz epo_e0 epo_e1 epo_e2 epo_e3 epo_d4 epo_d5 epo_d6 epo_d7 epo_ch epo_e4 epo_e5 epo_e6"
+                class="epo_d1 epo_dt epo_dz epo_e0 epo_e1 epo_e2 epo_e3 epo_e4 epo_e5 epo_e6 epo_aq epo_d3 epo_di epo_bx epo_e7 epo_e8 epo_e9 epo_ea epo_eb epo_ec epo_db epo_dc epo_dd epo_de epo_ca epo_ed epo_ee epo_ef"
                 inputmode="text"
                 placeholder=""
                 style="width: 60px; height: 30px;"
@@ -690,8 +704,16 @@ exports[`Paginator with GoToBorder template is rendered 1`] = `
         data-pc-name="paginator"
         data-pc-section="root"
       >
-        <div
-          class="first-page-link-border"
+        <button
+          aria-label="First Page"
+          class="first-page-link-border epo_ae epo_af epo_ag epo_ah epo_cl epo_cm epo_cn epo_co epo_am epo_an epo_ao epo_ap epo_aq epo_ar epo_as epo_at epo_au epo_av epo_aw epo_ax epo_ay epo_cp epo_cq epo_b1 epo_b2 epo_b3 epo_b4 epo_cr epo_b6 epo_b7 epo_b8 epo_b9 epo_ba epo_bb epo_bc epo_bd epo_be epo_bf epo_bg epo_bh epo_bi epo_bj epo_bk epo_bl epo_bt epo_bu epo_bv epo_cs epo_bp epo_bw epo_bx epo_by epo_ct epo_cu epo_cv epo_c0 epo_c1 epo_c2 epo_c3 epo_cw epo_cx epo_cy epo_c4 epo_c5 epo_c6 epo_c7 epo_cz"
+          data-baseweb="button"
+          data-disabled="true"
+          data-epo="epo-button-30x"
+          data-theme="tertiary"
+          disabled=""
+          part="epo-button-30x"
+          theme="tertiary"
         >
           <button
             aria-label="First Page"
@@ -709,11 +731,18 @@ exports[`Paginator with GoToBorder template is rendered 1`] = `
               class="page-link-icon epo_c9 epo_ca epo_cb epo_cc epo_cd epo_ce epo_cf epo_cg epo_ch epo_ci epo-icons icon-first_page"
               data-testid="first_page-icon"
             />
-             
-          </button>
-        </div>
-        <div
-          class="prev-page-link-border page-link-margin"
+          </div>
+        </button>
+        <button
+          aria-label="Prev"
+          class="prev-page-link-border epo_ae epo_af epo_ag epo_ah epo_cl epo_cm epo_cn epo_co epo_am epo_an epo_ao epo_ap epo_aq epo_ar epo_as epo_at epo_au epo_av epo_aw epo_ax epo_ay epo_cp epo_cq epo_b1 epo_b2 epo_b3 epo_b4 epo_cr epo_b6 epo_b7 epo_b8 epo_b9 epo_ba epo_bb epo_bc epo_bd epo_be epo_bf epo_bg epo_bh epo_bi epo_bj epo_bk epo_bl epo_bt epo_bu epo_bv epo_cs epo_bp epo_bw epo_bx epo_by epo_ct epo_cu epo_cv epo_c0 epo_c1 epo_c2 epo_c3 epo_cw epo_cx epo_cy epo_c4 epo_c5 epo_c6 epo_c7 epo_cz"
+          data-baseweb="button"
+          data-disabled="true"
+          data-epo="epo-button-30x"
+          data-theme="tertiary"
+          disabled=""
+          part="epo-button-30x"
+          theme="tertiary"
         >
           <button
             aria-label="Prev"
@@ -736,20 +765,20 @@ exports[`Paginator with GoToBorder template is rendered 1`] = `
         </div>
         <span>
           <div
-            class="epo_ct epo_cu epo_cv epo_cw epo_cx epo_cy epo_cz epo_d0 epo_am epo_ao epo_an epo_ap epo_d1 epo_d2 epo_d3 epo_bg epo_bh epo_be epo_bf epo_d4 epo_d5 epo_d6 epo_d7 epo_cs epo_cr epo_cp epo_cq epo_d8 epo_d9 epo_da epo_bx epo_db epo_dc epo_dd epo_de epo_df epo_dg epo_dh epo_ag"
+            class="epo_d1 epo_c9 epo_d2 epo_d3 epo_d4 epo_d5 epo_d6 epo_d7 epo_am epo_ao epo_an epo_ap epo_d8 epo_d9 epo_da epo_bg epo_bh epo_be epo_bf epo_db epo_dc epo_dd epo_de epo_c3 epo_c2 epo_c0 epo_c1 epo_df epo_dg epo_dh epo_bx epo_di epo_dj epo_dk epo_dl epo_dm epo_dn epo_do epo_ag epo_dp"
             data-baseweb="input"
             data-epo="epo-input-40x"
             part="epo-input-40x"
           >
             <div
-              class="epo_cu epo_cw epo_di epo_d2 epo_d3 epo_d4 epo_dj epo_d6 epo_dk epo_ch epo_bn epo_bx epo_dl epo_dm epo_dn epo_do epo_dp"
+              class="epo_c9 epo_d3 epo_dq epo_d9 epo_da epo_db epo_dr epo_dd epo_ds epo_ca epo_dt epo_bx epo_du epo_dv epo_dw epo_dx epo_dy"
               data-baseweb="base-input"
             >
               <input
                 aria-invalid="false"
                 aria-required="false"
                 autocomplete="off"
-                class="epo_ct epo_bn epo_dq epo_dr epo_ds epo_dt epo_du epo_dv epo_dw epo_dx epo_aq epo_cw epo_db epo_bx epo_dy epo_dz epo_e0 epo_e1 epo_e2 epo_e3 epo_d4 epo_d5 epo_d6 epo_d7 epo_ch epo_e4 epo_e5 epo_e6"
+                class="epo_d1 epo_dt epo_dz epo_e0 epo_e1 epo_e2 epo_e3 epo_e4 epo_e5 epo_e6 epo_aq epo_d3 epo_di epo_bx epo_e7 epo_e8 epo_e9 epo_ea epo_eb epo_ec epo_db epo_dc epo_dd epo_de epo_ca epo_ed epo_ee epo_ef"
                 inputmode="text"
                 placeholder=""
                 style="width: 60px; height: 30px;"
@@ -760,8 +789,15 @@ exports[`Paginator with GoToBorder template is rendered 1`] = `
             </div>
           </div>
         </span>
-        <div
-          class="next-page-link-border page-link-margin"
+        <button
+          aria-label="Next"
+          class="next-page-link-border epo_ae epo_af epo_ag epo_ah epo_cl epo_cm epo_cn epo_co epo_am epo_an epo_ao epo_ap epo_aq epo_ar epo_as epo_at epo_au epo_av epo_aw epo_ax epo_ay epo_cp epo_cq epo_b1 epo_b2 epo_b3 epo_b4 epo_cr epo_b6 epo_b7 epo_b8 epo_b9 epo_ba epo_bb epo_bc epo_bd epo_be epo_bf epo_bg epo_bh epo_bi epo_bj epo_bk epo_bl epo_cu epo_ct epo_d0 epo_bp epo_cw epo_cx epo_cy epo_bt epo_bu epo_bv epo_bw epo_bx epo_by epo_cv epo_c0 epo_c1 epo_c2 epo_c3 epo_c4 epo_c5 epo_c6 epo_c7 epo_cz"
+          data-baseweb="button"
+          data-disabled="false"
+          data-epo="epo-button-30x"
+          data-theme="tertiary"
+          part="epo-button-30x"
+          theme="tertiary"
         >
           <button
             aria-label="Next"
@@ -778,11 +814,17 @@ exports[`Paginator with GoToBorder template is rendered 1`] = `
               class="page-link-icon epo_c9 epo_ca epo_cb epo_cc epo_cd epo_ce epo_cf epo_cg epo_ch epo_ci epo-icons icon-navigate_next"
               data-testid="navigate_next-icon"
             />
-             
-          </button>
-        </div>
-        <div
-          class="last-page-link-border"
+          </div>
+        </button>
+        <button
+          aria-label="Last Page"
+          class="last-page-link-border epo_ae epo_af epo_ag epo_ah epo_cl epo_cm epo_cn epo_co epo_am epo_an epo_ao epo_ap epo_aq epo_ar epo_as epo_at epo_au epo_av epo_aw epo_ax epo_ay epo_cp epo_cq epo_b1 epo_b2 epo_b3 epo_b4 epo_cr epo_b6 epo_b7 epo_b8 epo_b9 epo_ba epo_bb epo_bc epo_bd epo_be epo_bf epo_bg epo_bh epo_bi epo_bj epo_bk epo_bl epo_cu epo_ct epo_d0 epo_bp epo_cw epo_cx epo_cy epo_bt epo_bu epo_bv epo_bw epo_bx epo_by epo_cv epo_c0 epo_c1 epo_c2 epo_c3 epo_c4 epo_c5 epo_c6 epo_c7 epo_cz"
+          data-baseweb="button"
+          data-disabled="false"
+          data-epo="epo-button-30x"
+          data-theme="tertiary"
+          part="epo-button-30x"
+          theme="tertiary"
         >
           <button
             aria-label="Last Page"
@@ -875,20 +917,20 @@ exports[`Paginator with GoToLabel template is rendered 1`] = `
           style="display: flex;"
         >
           <div
-            class="epo_ct epo_cu epo_cv epo_cw epo_cx epo_cy epo_cz epo_d0 epo_am epo_ao epo_an epo_ap epo_d1 epo_d2 epo_d3 epo_bg epo_bh epo_be epo_bf epo_d4 epo_d5 epo_d6 epo_d7 epo_cs epo_cr epo_cp epo_cq epo_d8 epo_d9 epo_da epo_bx epo_db epo_dc epo_dd epo_de epo_df epo_dg epo_dh epo_ag"
+            class="epo_d1 epo_c9 epo_d2 epo_d3 epo_d4 epo_d5 epo_d6 epo_d7 epo_am epo_ao epo_an epo_ap epo_d8 epo_d9 epo_da epo_bg epo_bh epo_be epo_bf epo_db epo_dc epo_dd epo_de epo_c3 epo_c2 epo_c0 epo_c1 epo_df epo_dg epo_dh epo_bx epo_di epo_dj epo_dk epo_dl epo_dm epo_dn epo_do epo_ag epo_dp"
             data-baseweb="input"
             data-epo="epo-input-40x"
             part="epo-input-40x"
           >
             <div
-              class="epo_cu epo_cw epo_di epo_d2 epo_d3 epo_d4 epo_dj epo_d6 epo_dk epo_ch epo_bn epo_bx epo_dl epo_dm epo_dn epo_do epo_dp"
+              class="epo_c9 epo_d3 epo_dq epo_d9 epo_da epo_db epo_dr epo_dd epo_ds epo_ca epo_dt epo_bx epo_du epo_dv epo_dw epo_dx epo_dy"
               data-baseweb="base-input"
             >
               <input
                 aria-invalid="false"
                 aria-required="false"
                 autocomplete="off"
-                class="epo_ct epo_bn epo_dq epo_dr epo_ds epo_dt epo_du epo_dv epo_dw epo_dx epo_aq epo_cw epo_db epo_bx epo_dy epo_dz epo_e0 epo_e1 epo_e2 epo_e3 epo_d4 epo_d5 epo_d6 epo_d7 epo_ch epo_e4 epo_e5 epo_e6"
+                class="epo_d1 epo_dt epo_dz epo_e0 epo_e1 epo_e2 epo_e3 epo_e4 epo_e5 epo_e6 epo_aq epo_d3 epo_di epo_bx epo_e7 epo_e8 epo_e9 epo_ea epo_eb epo_ec epo_db epo_dc epo_dd epo_de epo_ca epo_ed epo_ee epo_ef"
                 inputmode="text"
                 placeholder=""
                 style="width: 60px; height: 30px;"
@@ -972,8 +1014,16 @@ exports[`Paginator with GoToLabelBorder template is rendered 1`] = `
         data-pc-section="root"
         data-testid="paginator-goto"
       >
-        <div
-          class="first-page-link-border"
+        <button
+          aria-label="First Page"
+          class="first-page-link-border epo_ae epo_af epo_ag epo_ah epo_cl epo_cm epo_cn epo_co epo_am epo_an epo_ao epo_ap epo_aq epo_ar epo_as epo_at epo_au epo_av epo_aw epo_ax epo_ay epo_cp epo_cq epo_b1 epo_b2 epo_b3 epo_b4 epo_cr epo_b6 epo_b7 epo_b8 epo_b9 epo_ba epo_bb epo_bc epo_bd epo_be epo_bf epo_bg epo_bh epo_bi epo_bj epo_bk epo_bl epo_bt epo_bu epo_bv epo_cs epo_bp epo_bw epo_bx epo_by epo_ct epo_cu epo_cv epo_c0 epo_c1 epo_c2 epo_c3 epo_cw epo_cx epo_cy epo_c4 epo_c5 epo_c6 epo_c7 epo_cz"
+          data-baseweb="button"
+          data-disabled="true"
+          data-epo="epo-button-30x"
+          data-theme="tertiary"
+          disabled=""
+          part="epo-button-30x"
+          theme="tertiary"
         >
           <button
             aria-label="First Page"
@@ -991,11 +1041,18 @@ exports[`Paginator with GoToLabelBorder template is rendered 1`] = `
               class="page-link-icon epo_c9 epo_ca epo_cb epo_cc epo_cd epo_ce epo_cf epo_cg epo_ch epo_ci epo-icons icon-first_page"
               data-testid="first_page-icon"
             />
-             
-          </button>
-        </div>
-        <div
-          class="prev-page-link-border page-link-margin"
+          </div>
+        </button>
+        <button
+          aria-label="Prev"
+          class="prev-page-link-border epo_ae epo_af epo_ag epo_ah epo_cl epo_cm epo_cn epo_co epo_am epo_an epo_ao epo_ap epo_aq epo_ar epo_as epo_at epo_au epo_av epo_aw epo_ax epo_ay epo_cp epo_cq epo_b1 epo_b2 epo_b3 epo_b4 epo_cr epo_b6 epo_b7 epo_b8 epo_b9 epo_ba epo_bb epo_bc epo_bd epo_be epo_bf epo_bg epo_bh epo_bi epo_bj epo_bk epo_bl epo_bt epo_bu epo_bv epo_cs epo_bp epo_bw epo_bx epo_by epo_ct epo_cu epo_cv epo_c0 epo_c1 epo_c2 epo_c3 epo_cw epo_cx epo_cy epo_c4 epo_c5 epo_c6 epo_c7 epo_cz"
+          data-baseweb="button"
+          data-disabled="true"
+          data-epo="epo-button-30x"
+          data-theme="tertiary"
+          disabled=""
+          part="epo-button-30x"
+          theme="tertiary"
         >
           <button
             aria-label="Prev"
@@ -1020,20 +1077,20 @@ exports[`Paginator with GoToLabelBorder template is rendered 1`] = `
           style="display: flex;"
         >
           <div
-            class="epo_ct epo_cu epo_cv epo_cw epo_cx epo_cy epo_cz epo_d0 epo_am epo_ao epo_an epo_ap epo_d1 epo_d2 epo_d3 epo_bg epo_bh epo_be epo_bf epo_d4 epo_d5 epo_d6 epo_d7 epo_cs epo_cr epo_cp epo_cq epo_d8 epo_d9 epo_da epo_bx epo_db epo_dc epo_dd epo_de epo_df epo_dg epo_dh epo_ag"
+            class="epo_d1 epo_c9 epo_d2 epo_d3 epo_d4 epo_d5 epo_d6 epo_d7 epo_am epo_ao epo_an epo_ap epo_d8 epo_d9 epo_da epo_bg epo_bh epo_be epo_bf epo_db epo_dc epo_dd epo_de epo_c3 epo_c2 epo_c0 epo_c1 epo_df epo_dg epo_dh epo_bx epo_di epo_dj epo_dk epo_dl epo_dm epo_dn epo_do epo_ag epo_dp"
             data-baseweb="input"
             data-epo="epo-input-40x"
             part="epo-input-40x"
           >
             <div
-              class="epo_cu epo_cw epo_di epo_d2 epo_d3 epo_d4 epo_dj epo_d6 epo_dk epo_ch epo_bn epo_bx epo_dl epo_dm epo_dn epo_do epo_dp"
+              class="epo_c9 epo_d3 epo_dq epo_d9 epo_da epo_db epo_dr epo_dd epo_ds epo_ca epo_dt epo_bx epo_du epo_dv epo_dw epo_dx epo_dy"
               data-baseweb="base-input"
             >
               <input
                 aria-invalid="false"
                 aria-required="false"
                 autocomplete="off"
-                class="epo_ct epo_bn epo_dq epo_dr epo_ds epo_dt epo_du epo_dv epo_dw epo_dx epo_aq epo_cw epo_db epo_bx epo_dy epo_dz epo_e0 epo_e1 epo_e2 epo_e3 epo_d4 epo_d5 epo_d6 epo_d7 epo_ch epo_e4 epo_e5 epo_e6"
+                class="epo_d1 epo_dt epo_dz epo_e0 epo_e1 epo_e2 epo_e3 epo_e4 epo_e5 epo_e6 epo_aq epo_d3 epo_di epo_bx epo_e7 epo_e8 epo_e9 epo_ea epo_eb epo_ec epo_db epo_dc epo_dd epo_de epo_ca epo_ed epo_ee epo_ef"
                 inputmode="text"
                 placeholder=""
                 style="width: 60px; height: 30px;"
@@ -1050,8 +1107,15 @@ exports[`Paginator with GoToLabelBorder template is rendered 1`] = `
             5
           </span>
         </div>
-        <div
-          class="next-page-link-border page-link-margin"
+        <button
+          aria-label="Next"
+          class="next-page-link-border epo_ae epo_af epo_ag epo_ah epo_cl epo_cm epo_cn epo_co epo_am epo_an epo_ao epo_ap epo_aq epo_ar epo_as epo_at epo_au epo_av epo_aw epo_ax epo_ay epo_cp epo_cq epo_b1 epo_b2 epo_b3 epo_b4 epo_cr epo_b6 epo_b7 epo_b8 epo_b9 epo_ba epo_bb epo_bc epo_bd epo_be epo_bf epo_bg epo_bh epo_bi epo_bj epo_bk epo_bl epo_cu epo_ct epo_d0 epo_bp epo_cw epo_cx epo_cy epo_bt epo_bu epo_bv epo_bw epo_bx epo_by epo_cv epo_c0 epo_c1 epo_c2 epo_c3 epo_c4 epo_c5 epo_c6 epo_c7 epo_cz"
+          data-baseweb="button"
+          data-disabled="false"
+          data-epo="epo-button-30x"
+          data-theme="tertiary"
+          part="epo-button-30x"
+          theme="tertiary"
         >
           <button
             aria-label="Next"
@@ -1068,11 +1132,17 @@ exports[`Paginator with GoToLabelBorder template is rendered 1`] = `
               class="page-link-icon epo_c9 epo_ca epo_cb epo_cc epo_cd epo_ce epo_cf epo_cg epo_ch epo_ci epo-icons icon-navigate_next"
               data-testid="navigate_next-icon"
             />
-             
-          </button>
-        </div>
-        <div
-          class="last-page-link-border"
+          </div>
+        </button>
+        <button
+          aria-label="Last Page"
+          class="last-page-link-border epo_ae epo_af epo_ag epo_ah epo_cl epo_cm epo_cn epo_co epo_am epo_an epo_ao epo_ap epo_aq epo_ar epo_as epo_at epo_au epo_av epo_aw epo_ax epo_ay epo_cp epo_cq epo_b1 epo_b2 epo_b3 epo_b4 epo_cr epo_b6 epo_b7 epo_b8 epo_b9 epo_ba epo_bb epo_bc epo_bd epo_be epo_bf epo_bg epo_bh epo_bi epo_bj epo_bk epo_bl epo_cu epo_ct epo_d0 epo_bp epo_cw epo_cx epo_cy epo_bt epo_bu epo_bv epo_bw epo_bx epo_by epo_cv epo_c0 epo_c1 epo_c2 epo_c3 epo_c4 epo_c5 epo_c6 epo_c7 epo_cz"
+          data-baseweb="button"
+          data-disabled="false"
+          data-epo="epo-button-30x"
+          data-theme="tertiary"
+          part="epo-button-30x"
+          theme="tertiary"
         >
           <button
             aria-label="Last Page"
@@ -1333,8 +1403,16 @@ exports[`Paginator with ItemsLabelBorder template is rendered 1`] = `
            of 
           10
         </span>
-        <div
-          class="prev-page-link-border page-link-margin"
+        <button
+          aria-label="Prev"
+          class="prev-page-link-border epo_ae epo_af epo_ag epo_ah epo_cl epo_cm epo_cn epo_co epo_am epo_an epo_ao epo_ap epo_aq epo_ar epo_as epo_at epo_au epo_av epo_aw epo_ax epo_ay epo_cp epo_cq epo_b1 epo_b2 epo_b3 epo_b4 epo_cr epo_b6 epo_b7 epo_b8 epo_b9 epo_ba epo_bb epo_bc epo_bd epo_be epo_bf epo_bg epo_bh epo_bi epo_bj epo_bk epo_bl epo_bt epo_bu epo_bv epo_cs epo_bp epo_bw epo_bx epo_by epo_ct epo_cu epo_cv epo_c0 epo_c1 epo_c2 epo_c3 epo_cw epo_cx epo_cy epo_c4 epo_c5 epo_c6 epo_c7 epo_cz"
+          data-baseweb="button"
+          data-disabled="true"
+          data-epo="epo-button-30x"
+          data-theme="tertiary"
+          disabled=""
+          part="epo-button-30x"
+          theme="tertiary"
         >
           <button
             aria-label="Prev"
@@ -1352,11 +1430,17 @@ exports[`Paginator with ItemsLabelBorder template is rendered 1`] = `
               class="page-link-icon epo_c9 epo_ca epo_cb epo_cc epo_cd epo_ce epo_cf epo_cg epo_ch epo_ci epo-icons icon-navigate_before"
               data-testid="navigate_before-icon"
             />
-             
-          </button>
-        </div>
-        <div
-          class="next-page-link-border page-link-margin"
+          </div>
+        </button>
+        <button
+          aria-label="Next"
+          class="next-page-link-border epo_ae epo_af epo_ag epo_ah epo_cl epo_cm epo_cn epo_co epo_am epo_an epo_ao epo_ap epo_aq epo_ar epo_as epo_at epo_au epo_av epo_aw epo_ax epo_ay epo_cp epo_cq epo_b1 epo_b2 epo_b3 epo_b4 epo_cr epo_b6 epo_b7 epo_b8 epo_b9 epo_ba epo_bb epo_bc epo_bd epo_be epo_bf epo_bg epo_bh epo_bi epo_bj epo_bk epo_bl epo_cu epo_ct epo_d0 epo_bp epo_cw epo_cx epo_cy epo_bt epo_bu epo_bv epo_bw epo_bx epo_by epo_cv epo_c0 epo_c1 epo_c2 epo_c3 epo_c4 epo_c5 epo_c6 epo_c7 epo_cz"
+          data-baseweb="button"
+          data-disabled="false"
+          data-epo="epo-button-30x"
+          data-theme="tertiary"
+          part="epo-button-30x"
+          theme="tertiary"
         >
           <button
             aria-label="Next"
@@ -1516,8 +1600,16 @@ exports[`Paginator with LabelBorder template is rendered 1`] = `
         data-pc-section="root"
         data-testid="paginator-label-border"
       >
-        <div
-          class="first-page-link-border"
+        <button
+          aria-label="First Page"
+          class="first-page-link-border epo_ae epo_af epo_ag epo_ah epo_cl epo_cm epo_cn epo_co epo_am epo_an epo_ao epo_ap epo_aq epo_ar epo_as epo_at epo_au epo_av epo_aw epo_ax epo_ay epo_cp epo_cq epo_b1 epo_b2 epo_b3 epo_b4 epo_cr epo_b6 epo_b7 epo_b8 epo_b9 epo_ba epo_bb epo_bc epo_bd epo_be epo_bf epo_bg epo_bh epo_bi epo_bj epo_bk epo_bl epo_bt epo_bu epo_bv epo_cs epo_bp epo_bw epo_bx epo_by epo_ct epo_cu epo_cv epo_c0 epo_c1 epo_c2 epo_c3 epo_cw epo_cx epo_cy epo_c4 epo_c5 epo_c6 epo_c7 epo_cz"
+          data-baseweb="button"
+          data-disabled="true"
+          data-epo="epo-button-30x"
+          data-theme="tertiary"
+          disabled=""
+          part="epo-button-30x"
+          theme="tertiary"
         >
           <button
             aria-label="First Page"
@@ -1535,11 +1627,18 @@ exports[`Paginator with LabelBorder template is rendered 1`] = `
               class="page-link-icon epo_c9 epo_ca epo_cb epo_cc epo_cd epo_ce epo_cf epo_cg epo_ch epo_ci epo-icons icon-first_page"
               data-testid="first_page-icon"
             />
-             
-          </button>
-        </div>
-        <div
-          class="prev-page-link-border page-link-margin"
+          </div>
+        </button>
+        <button
+          aria-label="Prev"
+          class="prev-page-link-border epo_ae epo_af epo_ag epo_ah epo_cl epo_cm epo_cn epo_co epo_am epo_an epo_ao epo_ap epo_aq epo_ar epo_as epo_at epo_au epo_av epo_aw epo_ax epo_ay epo_cp epo_cq epo_b1 epo_b2 epo_b3 epo_b4 epo_cr epo_b6 epo_b7 epo_b8 epo_b9 epo_ba epo_bb epo_bc epo_bd epo_be epo_bf epo_bg epo_bh epo_bi epo_bj epo_bk epo_bl epo_bt epo_bu epo_bv epo_cs epo_bp epo_bw epo_bx epo_by epo_ct epo_cu epo_cv epo_c0 epo_c1 epo_c2 epo_c3 epo_cw epo_cx epo_cy epo_c4 epo_c5 epo_c6 epo_c7 epo_cz"
+          data-baseweb="button"
+          data-disabled="true"
+          data-epo="epo-button-30x"
+          data-theme="tertiary"
+          disabled=""
+          part="epo-button-30x"
+          theme="tertiary"
         >
           <button
             aria-label="Prev"
@@ -1567,8 +1666,15 @@ exports[`Paginator with LabelBorder template is rendered 1`] = `
         >
           1 of 5
         </span>
-        <div
-          class="next-page-link-border page-link-margin"
+        <button
+          aria-label="Next"
+          class="next-page-link-border epo_ae epo_af epo_ag epo_ah epo_cl epo_cm epo_cn epo_co epo_am epo_an epo_ao epo_ap epo_aq epo_ar epo_as epo_at epo_au epo_av epo_aw epo_ax epo_ay epo_cp epo_cq epo_b1 epo_b2 epo_b3 epo_b4 epo_cr epo_b6 epo_b7 epo_b8 epo_b9 epo_ba epo_bb epo_bc epo_bd epo_be epo_bf epo_bg epo_bh epo_bi epo_bj epo_bk epo_bl epo_cu epo_ct epo_d0 epo_bp epo_cw epo_cx epo_cy epo_bt epo_bu epo_bv epo_bw epo_bx epo_by epo_cv epo_c0 epo_c1 epo_c2 epo_c3 epo_c4 epo_c5 epo_c6 epo_c7 epo_cz"
+          data-baseweb="button"
+          data-disabled="false"
+          data-epo="epo-button-30x"
+          data-theme="tertiary"
+          part="epo-button-30x"
+          theme="tertiary"
         >
           <button
             aria-label="Next"
@@ -1585,11 +1691,17 @@ exports[`Paginator with LabelBorder template is rendered 1`] = `
               class="page-link-icon epo_c9 epo_ca epo_cb epo_cc epo_cd epo_ce epo_cf epo_cg epo_ch epo_ci epo-icons icon-navigate_next"
               data-testid="navigate_next-icon"
             />
-             
-          </button>
-        </div>
-        <div
-          class="last-page-link-border"
+          </div>
+        </button>
+        <button
+          aria-label="Last Page"
+          class="last-page-link-border epo_ae epo_af epo_ag epo_ah epo_cl epo_cm epo_cn epo_co epo_am epo_an epo_ao epo_ap epo_aq epo_ar epo_as epo_at epo_au epo_av epo_aw epo_ax epo_ay epo_cp epo_cq epo_b1 epo_b2 epo_b3 epo_b4 epo_cr epo_b6 epo_b7 epo_b8 epo_b9 epo_ba epo_bb epo_bc epo_bd epo_be epo_bf epo_bg epo_bh epo_bi epo_bj epo_bk epo_bl epo_cu epo_ct epo_d0 epo_bp epo_cw epo_cx epo_cy epo_bt epo_bu epo_bv epo_bw epo_bx epo_by epo_cv epo_c0 epo_c1 epo_c2 epo_c3 epo_c4 epo_c5 epo_c6 epo_c7 epo_cz"
+          data-baseweb="button"
+          data-disabled="false"
+          data-epo="epo-button-30x"
+          data-theme="tertiary"
+          part="epo-button-30x"
+          theme="tertiary"
         >
           <button
             aria-label="Last Page"
@@ -1635,7 +1747,7 @@ exports[`Paginator with Toolbar template is rendered 1`] = `
       >
         <button
           aria-label="First page"
-          class="first-page-toolbar epo_ae epo_af epo_ag epo_ah epo_ai epo_aj epo_ak epo_al epo_am epo_an epo_ao epo_ap epo_aq epo_ar epo_as epo_at epo_au epo_av epo_aw epo_ax epo_ay epo_az epo_b0 epo_b1 epo_b2 epo_b3 epo_b4 epo_b5 epo_b6 epo_b7 epo_b8 epo_b9 epo_ba epo_bb epo_bc epo_bd epo_eo epo_ep epo_eq epo_er epo_bi epo_bj epo_ee epo_ef epo_bm epo_bn epo_bo epo_bp epo_bq epo_br epo_bs epo_bt epo_bu epo_bv epo_bw epo_bx epo_eg epo_bz epo_c0 epo_c1 epo_c2 epo_c3 epo_c4 epo_c5 epo_c6 epo_c7 epo_c8"
+          class="first-page-toolbar epo_ae epo_af epo_ag epo_ah epo_cl epo_cm epo_cn epo_co epo_am epo_an epo_ao epo_ap epo_aq epo_ar epo_as epo_at epo_au epo_av epo_aw epo_ax epo_ay epo_cp epo_cq epo_b1 epo_b2 epo_b3 epo_b4 epo_cr epo_b6 epo_b7 epo_b8 epo_b9 epo_ba epo_bb epo_bc epo_bd epo_be epo_bf epo_bg epo_bh epo_bi epo_bj epo_bk epo_bl epo_cu epo_ct epo_d0 epo_bp epo_cw epo_cx epo_cy epo_bt epo_bu epo_bv epo_bw epo_bx epo_by epo_cv epo_c0 epo_c1 epo_c2 epo_c3 epo_c4 epo_c5 epo_c6 epo_c7 epo_cz"
           data-baseweb="button"
           data-disabled="false"
           data-epo="epo-button-40x"
@@ -1657,7 +1769,7 @@ exports[`Paginator with Toolbar template is rendered 1`] = `
         </button>
         <button
           aria-label="Prev"
-          class="prev-page-toolbar epo_ae epo_af epo_ag epo_ah epo_ai epo_aj epo_ak epo_al epo_am epo_an epo_ao epo_ap epo_aq epo_ar epo_as epo_at epo_au epo_av epo_aw epo_ax epo_ay epo_az epo_b0 epo_b1 epo_b2 epo_b3 epo_b4 epo_b5 epo_b6 epo_b7 epo_b8 epo_b9 epo_ba epo_bb epo_bc epo_bd epo_eo epo_ep epo_eq epo_er epo_bi epo_bj epo_ee epo_ef epo_bm epo_bn epo_bo epo_bp epo_bq epo_br epo_bs epo_bt epo_bu epo_bv epo_bw epo_bx epo_eg epo_bz epo_c0 epo_c1 epo_c2 epo_c3 epo_c4 epo_c5 epo_c6 epo_c7 epo_c8"
+          class="prev-page-toolbar epo_ae epo_af epo_ag epo_ah epo_cl epo_cm epo_cn epo_co epo_am epo_an epo_ao epo_ap epo_aq epo_ar epo_as epo_at epo_au epo_av epo_aw epo_ax epo_ay epo_cp epo_cq epo_b1 epo_b2 epo_b3 epo_b4 epo_cr epo_b6 epo_b7 epo_b8 epo_b9 epo_ba epo_bb epo_bc epo_bd epo_be epo_bf epo_bg epo_bh epo_bi epo_bj epo_bk epo_bl epo_cu epo_ct epo_d0 epo_bp epo_cw epo_cx epo_cy epo_bt epo_bu epo_bv epo_bw epo_bx epo_by epo_cv epo_c0 epo_c1 epo_c2 epo_c3 epo_c4 epo_c5 epo_c6 epo_c7 epo_cz"
           data-baseweb="button"
           data-disabled="false"
           data-epo="epo-button-40x"
@@ -1680,22 +1792,25 @@ exports[`Paginator with Toolbar template is rendered 1`] = `
         <span>
           <div>
             <div
-              class="paginator-combo-select dropdown-square epo_es epo_et epo_d6 epo_dk epo_ct epo_bv epo_cw epo_dc epo_eu epo_ev"
+              aria-expanded="false"
+              aria-haspopup="true"
+              class="paginator-combo-select epo_ej epo_ek epo_dd epo_ds epo_d1 epo_bv epo_d3 epo_dj epo_el"
               data-baseweb="select"
               data-epo="epo-dropdown-root"
               data-testid="epo-dropdown"
             >
               <div
-                class="epo_bg epo_bh epo_be epo_bf epo_ct epo_cv epo_cw epo_cu epo_ew epo_ax epo_ex epo_ey epo_ez epo_f0 epo_am epo_ao epo_an epo_ap epo_f1 epo_d2 epo_d3 epo_f2 epo_cs epo_cr epo_cp epo_cq epo_d8 epo_f3 epo_f4 epo_f5 epo_f6"
-                data-epo="epo-dropdown-40x"
-                part="epo-dropdown-40x"
+                class="epo_bg epo_be epo_bf epo_bh epo_d1 epo_d2 epo_d3 epo_c9 epo_em epo_ax epo_en epo_eo epo_ep epo_eq epo_am epo_ao epo_an epo_ap epo_er epo_d9 epo_da epo_es epo_c3 epo_c2 epo_c0 epo_c1 epo_df epo_et epo_eu epo_ev epo_ew epo_ex epo_ey epo_ez"
+                data-epo="epo-dropdown-30x"
+                part="epo-dropdown-30x"
               >
                 <div
-                  class="epo_ct epo_bv epo_f7 epo_f8 epo_f9 epo_cu epo_ag epo_fa epo_cv epo_fb epo_fc epo_fd epo_da epo_fe epo_ff epo_dc epo_fg"
+                  class="epo_d1 epo_bv epo_f0 epo_f1 epo_f2 epo_c9 epo_ag epo_f3 epo_d2 epo_f4 epo_f5 epo_f6 epo_dh epo_f7 epo_f8 epo_dj"
                   data-epo="epo-dropdown-value-container"
                 >
                   <div
-                    class="epo_fh epo_ct epo_fi epo_fj epo_bx epo_cv epo_fk epo_fl epo_fm"
+                    aria-selected="true"
+                    class="epo_f9 epo_d1 epo_fa epo_fb epo_bx epo_d2 epo_fc epo_fd epo_fe epo_ff epo_ej epo_dj"
                     data-epo="epo-dropdown-single-value"
                     data-testid="epo-dropdown-single-value"
                     value="5"
@@ -1703,9 +1818,7 @@ exports[`Paginator with Toolbar template is rendered 1`] = `
                     5
                   </div>
                   <div
-                    aria-label="Selected 5."
-                    class="epo_bv epo_ci epo_bx epo_bn epo_du epo_dw epo_dv epo_dx epo_ar epo_ct epo_aq epo_b7 epo_b9 epo_fi epo_b8 epo_fb epo_fc epo_fn epo_da epo_fj epo_fo"
-                    role="listbox"
+                    class="epo_bv epo_cj epo_bx epo_dt epo_e3 epo_e5 epo_e4 epo_e6 epo_ar epo_d1 epo_aq epo_b7 epo_b9 epo_fa epo_b8 epo_f4 epo_f5 epo_fg epo_dh epo_fb epo_fh"
                   >
                     <input
                       aria-autocomplete="list"
@@ -1713,30 +1826,29 @@ exports[`Paginator with Toolbar template is rendered 1`] = `
                       aria-haspopup="listbox"
                       aria-label="paginator-dropdown"
                       autocomplete="off"
-                      class="epo_es epo_fg epo_d6 epo_dk epo_dc epo_cg epo_g5 epo_bx epo_fq epo_du epo_dw epo_dv epo_dx epo_ar epo_ci epo_aq epo_b7 epo_b9 epo_b6 epo_b8 epo_fb epo_fc epo_fn epo_da epo_fj"
+                      class="epo_ej epo_ff epo_dd epo_ds epo_dj epo_ci epo_g5 epo_bx epo_fj epo_e3 epo_e5 epo_e4 epo_e6 epo_ar epo_cj epo_aq epo_b7 epo_b9 epo_b6 epo_b8 epo_f4 epo_f5 epo_fg epo_dh epo_fb"
                       data-epo="epo-dropdown-input"
                       role="combobox"
                       tabindex="0"
                       value=""
                     />
                     <div
-                      class="epo_es epo_fg epo_d6 epo_dk epo_fr epo_fs epo_ft epo_fu epo_fj epo_fv epo_fw epo_dc"
+                      class="epo_ej epo_ff epo_dd epo_ds epo_fk epo_fl epo_fm epo_fn epo_fb epo_fo epo_fp epo_dj"
                     />
                   </div>
                 </div>
                 <div
-                  class="epo_ct epo_bv epo_cu epo_fx epo_ag epo_fy epo_fz"
+                  class="epo_d1 epo_bv epo_c9 epo_fq epo_ag epo_fr epo_fs"
                   data-epo="epo-dropdown-icons-container"
                   data-testid="epo-dropdown-icons-container"
                 >
                   <span
-                    class="epo_g0 epo_g1 epo_g2 epo_g3 epo_g4"
+                    class="epo_ft epo_fu epo_fv epo_fw epo_fx"
                     data-epo="epo-dropdown-select-arrow"
                   >
                     <i
                       aria-hidden="false"
-                      class="undefined epo_e7 epo_e8 epo_e9 epo_ea epo_eb epo_ec epo_ed epo_cg epo_dc epo_ci epo-icons icon-keyboard_arrow_down"
-                      data-testid="keyboard_arrow_down-icon"
+                      class="undefined epo_fy epo_fz epo_g0 epo_g1 epo_g2 epo_g3 epo_g4 epo_ci epo_dj epo_cj epo-icons icon-keyboard_arrow_down"
                     />
                      
                   </span>
@@ -1748,7 +1860,7 @@ exports[`Paginator with Toolbar template is rendered 1`] = `
         </span>
         <button
           aria-label="Next"
-          class="next-page-toolbar epo_ae epo_af epo_ag epo_ah epo_ai epo_aj epo_ak epo_al epo_am epo_an epo_ao epo_ap epo_aq epo_ar epo_as epo_at epo_au epo_av epo_aw epo_ax epo_ay epo_az epo_b0 epo_b1 epo_b2 epo_b3 epo_b4 epo_b5 epo_b6 epo_b7 epo_b8 epo_b9 epo_ba epo_bb epo_bc epo_bd epo_eo epo_ep epo_eq epo_er epo_bi epo_bj epo_ee epo_ef epo_bt epo_bu epo_bv epo_cj epo_bp epo_bw epo_bx epo_eg epo_bn epo_bm epo_bz epo_c0 epo_c1 epo_c2 epo_c3 epo_bq epo_br epo_bs epo_c4 epo_c5 epo_c6 epo_c7 epo_c8"
+          class="next-page-toolbar epo_ae epo_af epo_ag epo_ah epo_cl epo_cm epo_cn epo_co epo_am epo_an epo_ao epo_ap epo_aq epo_ar epo_as epo_at epo_au epo_av epo_aw epo_ax epo_ay epo_cp epo_cq epo_b1 epo_b2 epo_b3 epo_b4 epo_cr epo_b6 epo_b7 epo_b8 epo_b9 epo_ba epo_bb epo_bc epo_bd epo_be epo_bf epo_bg epo_bh epo_bi epo_bj epo_bk epo_bl epo_bt epo_bu epo_bv epo_cs epo_bp epo_bw epo_bx epo_by epo_ct epo_cu epo_cv epo_c0 epo_c1 epo_c2 epo_c3 epo_cw epo_cx epo_cy epo_c4 epo_c5 epo_c6 epo_c7 epo_cz"
           data-baseweb="button"
           data-disabled="true"
           data-epo="epo-button-40x"
@@ -1771,7 +1883,7 @@ exports[`Paginator with Toolbar template is rendered 1`] = `
         </button>
         <button
           aria-label="Last page"
-          class="last-page-toolbar epo_ae epo_af epo_ag epo_ah epo_ai epo_aj epo_ak epo_al epo_am epo_an epo_ao epo_ap epo_aq epo_ar epo_as epo_at epo_au epo_av epo_aw epo_ax epo_ay epo_az epo_b0 epo_b1 epo_b2 epo_b3 epo_b4 epo_b5 epo_b6 epo_b7 epo_b8 epo_b9 epo_ba epo_bb epo_bc epo_bd epo_eo epo_ep epo_eq epo_er epo_bi epo_bj epo_ee epo_ef epo_bt epo_bu epo_bv epo_cj epo_bp epo_bw epo_bx epo_eg epo_bn epo_bm epo_bz epo_c0 epo_c1 epo_c2 epo_c3 epo_bq epo_br epo_bs epo_c4 epo_c5 epo_c6 epo_c7 epo_c8"
+          class="last-page-toolbar epo_ae epo_af epo_ag epo_ah epo_cl epo_cm epo_cn epo_co epo_am epo_an epo_ao epo_ap epo_aq epo_ar epo_as epo_at epo_au epo_av epo_aw epo_ax epo_ay epo_cp epo_cq epo_b1 epo_b2 epo_b3 epo_b4 epo_cr epo_b6 epo_b7 epo_b8 epo_b9 epo_ba epo_bb epo_bc epo_bd epo_be epo_bf epo_bg epo_bh epo_bi epo_bj epo_bk epo_bl epo_bt epo_bu epo_bv epo_cs epo_bp epo_bw epo_bx epo_by epo_ct epo_cu epo_cv epo_c0 epo_c1 epo_c2 epo_c3 epo_cw epo_cx epo_cy epo_c4 epo_c5 epo_c6 epo_c7 epo_cz"
           data-baseweb="button"
           data-disabled="true"
           data-epo="epo-button-40x"

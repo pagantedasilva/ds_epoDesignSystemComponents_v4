@@ -2,26 +2,25 @@ import { AvatarProps } from 'baseui/avatar';
 import React from 'react';
 import { BaseCustomProps } from '../../Utilities/types/SharedProps';
 
-
-declare const Size: {
-	XL: 'XL';
-	L: 'L';
-	M: 'M';
-};
-
-export type TSize = keyof typeof Size | string;
-
 /**
  * ---------------------------------
  * Dummy and Smart shared props
  * ----------------------------------
-*/
+ */
+export interface TSIZE {
+	mini: 'mini';
+	compact: 'compact';
+	default: 'default';
+	large: 'large';
+	'x-large': 'x-large';
+}
+
 export interface ISharedOwnProps {
-    size?: TSize;
+	size?: TSIZE[keyof TSIZE] | string;
 }
 
 // External libraries props shared between smart and dummy
-type ISharedExternalProps = Omit<AvatarProps, "size"> & Omit<React.ComponentProps<'div'>, 'ref'>;
+type ISharedExternalProps = Omit<AvatarProps, 'size'> & Omit<React.ComponentProps<'div'>, 'ref'>;
 
 type ISharedProps = ISharedOwnProps & BaseCustomProps;
 

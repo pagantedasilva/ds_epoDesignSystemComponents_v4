@@ -21,29 +21,6 @@ export default {
 					<Primary />
 				</div>
 			),
-			source: {
-				type: 'code',
-				code: `export const Example = () => {
-	return (
-		<div style={{ height: '80px' }}>
-			<Button className="mr-s" endEnhancer={<FileDownload />} theme="toggle">
-				Download
-			</Button>
-			<Button className="mr-s" startEnhancer={<Fullscreen />} theme="toggle" isSelected>
-				Full screen
-			</Button>
-			<TButton tooltip={{
-				content: 'Close',
-				placement: 'bottomLeft',
-			}} className="mr-s" iconBefore="close" aria-label="action_name" theme="secondary" />
-			<TButton tooltip={{
-				content: 'Send',
-				placement: 'bottomLeft',
-			}} className="mr-s" endEnhancer={<Send />} aria-label="action_name" />
-		</div>
-	);
-};`
-			},
 		},
 	},
 };
@@ -51,10 +28,10 @@ export default {
 export const Icons = () => {
 	return (
 		<div style={{ height: '80px' }}>
-			<Button className="mr-s" endEnhancer={<FileDownload size="small" />} theme="toggle">
+			<Button className="mr-s" iconAfter="file_download" theme="toggle">
 				Download
 			</Button>
-			<Button className="mr-s" startEnhancer={<Fullscreen size="small" />} theme="toggle" isSelected>
+			<Button className="mr-s" iconBefore="fullscreen" theme="toggle" isSelected>
 				Full screen
 			</Button>
 			<TButton tooltip={{
@@ -64,7 +41,7 @@ export const Icons = () => {
 			<TButton tooltip={{
 				content: 'Send',
 				placement: 'bottomLeft',
-			}} className="mr-s" endEnhancer={<Send size="small" />} aria-label="action_name" />
+			}} className="mr-s" endEnhancer={<Send size="medium" />} aria-label="action_name" />
 		</div>
 	);
 };

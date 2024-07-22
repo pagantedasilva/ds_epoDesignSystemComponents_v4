@@ -14,8 +14,8 @@ const ICON_COLOR = {
 	warning: 'var(--epods--color-signal-warning-icon)',
 	negative: 'var(--epods--color-signal-error-icon)',
 	error: 'var(--epods--color-signal-error-icon)',
-	neutral: 'var(--epods--color-text-ds-blue)',
-	default: 'var(--epods--color-text-ds-blue)',
+	neutral: 'var(--epods--dialog-header-icon-color)',
+	default: 'var(--epods--dialog-header-icon-color)',
 };
 
 const _ICON = {
@@ -79,7 +79,23 @@ const DialogHeader = styled('div', () => {
 	return {
 		display: 'flex',
 		alignItems: 'center',
-		marginBottom: 'var(--epods--space-inset-s)',
+		paddingTop: 'var(--epods--dialog-top-header-padding)',
+		paddingRight: 'var(--epods--dialog-right-header-padding)',
+		paddingBottom: 'var(--epods--dialog-bottom-header-padding)',
+		paddingLeft: 'var(--epods--dialog-left-header-padding)',
+		marginBottom: 'var(--epods--dialog-bottom-header-margin)',
+	};
+});
+
+export const DialogBody = styled('div', () => {
+	return {
+		borderTopWidth: 'var(--epods--dialog-header-separator-width)',
+		borderTopStyle: 'solid',
+		borderTopColor: 'var(--epods--color-bluegrey-500)',
+		paddingTop: 'var(--epods--dialog-top-body-padding)',
+		paddingRight: 'var(--epods--dialog-right-body-padding)',
+		paddingBottom: 'var(--epods--dialog-bottom-body-padding)',
+		paddingLeft: 'var(--epods--dialog-left-body-padding)',
 	};
 });
 
@@ -92,7 +108,10 @@ export const DialogFooter = styled('div', () => {
 		justifyContent: 'flex-end',
 		alignItems: 'center',
 		marginTop: 'var(--epods--dialog-footer-margin)',
-		paddingTop: 'var(--epods--space-inset-s2)',
+		paddingTop: 'var(--epods--dialog-top-footer-padding)',
+		paddingRight: 'var(--epods--dialog-right-footer-padding)',
+		paddingBottom: 'var(--epods--dialog-bottom-footer-padding)',
+		paddingLeft: 'var(--epods--dialog-left-footer-padding)',
 		width: '100%',
 	};
 });
@@ -101,7 +120,7 @@ export const DialogFooter = styled('div', () => {
 /*********************************************************************/
 /*********************************************************************/
 /*																	 */
-/*	   New view with included footer ready for the DS version 4.0	 */
+/*	   New view with included footer ready for the DS version 4.1	 */
 /*							DO NOT DELETE							 */
 /*	  When DS v4.0 ready replace the view from above with this one	 */
 /*********************************************************************/

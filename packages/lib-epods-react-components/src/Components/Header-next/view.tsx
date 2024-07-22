@@ -57,6 +57,10 @@ export const View = (props: IDummyProps) => {
 		help,
 		globalNavigation,
 		isAppSwitcherDraggable,
+		appSwitcherApplications,
+		appSwitcherHasLocalStoragePersistency,
+		appSwitcherLocalStorageKey,
+		appSwitcherIconography,
 		onClickSearchButton,
 		onClickConnectivityStatus,
 		onClickSecondWindow,
@@ -77,6 +81,7 @@ export const View = (props: IDummyProps) => {
 	const [css]: any = useStyletron();
 
 	const onClickOutsideInternalHandler = () => {
+		setIsHeaderSideCanvasOpen(false);
 		setIsHeaderSideCanvasOpen(false);
 		setActiveSideCanvas(ActiveSideCanvas.NONE);
 	};
@@ -203,7 +208,15 @@ export const View = (props: IDummyProps) => {
 						)}
 						{activeSideCanvas === ActiveSideCanvas.APP_SWITCHER && (
 							<div className="pt-m">
-								<AppSwitcher isDraggable={isAppSwitcherDraggable} onStateChange={onUserStateChange} />
+								<AppSwitcher
+									isDraggable={isAppSwitcherDraggable}
+									onStateChange={onUserStateChange}
+									applications={appSwitcherApplications}
+									localStorageKey={appSwitcherLocalStorageKey}
+									hasLocalStoragePersistency={appSwitcherHasLocalStoragePersistency}
+									iconography={appSwitcherIconography}
+									dragOverlayZIndex={1142}
+								/>
 							</div>
 						)}
 					</div>

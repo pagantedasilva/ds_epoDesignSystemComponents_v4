@@ -166,6 +166,7 @@ const themeSelector = (
 		rounded: '4px',
 		'rounded-sm': '2px',
 		'rounded-lg': '6px',
+		pill: '14px',
 	};
 
 	const _fontSize = size === 'default' ? 'default' : 'compact';
@@ -180,7 +181,11 @@ const themeSelector = (
 
 	return {
 		borderStyle: rest.borderStyle || themes[theme].borderStyle,
-		borderRadius: rest.borderRadius ? _borderRadius[rest.borderRadius] : themes[theme].borderRadius,
+		borderRadius: rest.borderRadius 
+			? _borderRadius[rest.borderRadius] 
+				? _borderRadius[rest.borderRadius] 
+				: rest.borderRadius
+			: themes[theme].borderRadius,
 		...bWidth(rest.borderWidth || themes[theme].borderWidth),
 		..._borderColor,
 		..._color,

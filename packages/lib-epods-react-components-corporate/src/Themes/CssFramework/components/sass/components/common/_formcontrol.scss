@@ -1,0 +1,25 @@
+/* Form control */
+[data-epo='epo-form-control'],
+[data-epo='epo-file-number-input-#{$version}'],
+:root ::part(epo-file-number-input-#{$version}) {
+	--epods--fcontrol-large-label-font-size: var(--epods--font-size-h4);
+	--epods--fcontrol-default-label-font-size: var(--epods--font-size-h5);
+	--epods--fcontrol-compact-label-font-size: var(--epods--font-size-h5);
+	--epods--fcontrol-mini-label-font-size: var(--epods--font-size-c6);
+
+	--epods--fcontrol-large-label-line-height-size: var(--epods--line-height-h4);
+	--epods--fcontrol-default-label-line-height-size: var(--epods--line-height-h5);
+	--epods--fcontrol-compact-label-line-height-size: var(--epods--line-height-h5);
+	--epods--fcontrol-mini-label-line-height-size: var(--epods--line-height-c6);
+
+	--epods--fcontrol-overlay-caption-font-size: var(--epods--font-size-h5);
+	--epods--fcontrol-large-caption-font-size: var(--epods--font-size-h5);
+	--epods--fcontrol-default-caption-font-size: var(--epods--font-size-p);
+	--epods--fcontrol-compact-caption-font-size: var(--epods--font-size-c5);
+	--epods--fcontrol-mini-caption-font-size: var(--epods--font-size-c6);
+
+	--epods--fcontrol-large-caption-line-height-size: var(--epods--line-height-h5);
+	--epods--fcontrol-default-caption-line-height-size: var(--epods--line-height-p);
+	--epods--fcontrol-compact-caption-line-height-size: var(--epods--line-height-c5);
+	--epods--fcontrol-mini-caption-line-height-size: var(--epods--line-height-c6);
+}

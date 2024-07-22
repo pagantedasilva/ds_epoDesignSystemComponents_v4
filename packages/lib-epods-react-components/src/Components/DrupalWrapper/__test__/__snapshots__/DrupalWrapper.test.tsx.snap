@@ -103,7 +103,6 @@ exports[`DrupalWrapper component is rendered 1`] = `
               <i
                 aria-hidden="false"
                 class="undefined epo_dr epo_ds epo_dt epo_du epo_dv epo_dw epo_dx epo_dy epo_dz epo_e0 epo-icons icon-home"
-                data-testid="home-icon"
               />
               <div
                 class="epo_d2 epo_d3 epo_d4"
@@ -127,7 +126,6 @@ exports[`DrupalWrapper component is rendered 1`] = `
               <i
                 aria-hidden="false"
                 class="undefined epo_dr epo_ds epo_dt epo_du epo_dv epo_dw epo_dx epo_dy epo_dz epo_e0 epo-icons icon-components_patterns"
-                data-testid="components_patterns-icon"
               />
               <div
                 class="epo_d2 epo_d3 epo_d4"
@@ -151,7 +149,6 @@ exports[`DrupalWrapper component is rendered 1`] = `
               <i
                 aria-hidden="false"
                 class="undefined epo_dr epo_ds epo_dt epo_du epo_dv epo_dw epo_dx epo_dy epo_dz epo_e0 epo-icons icon-foundations"
-                data-testid="foundations-icon"
               />
               <div
                 class="epo_d2 epo_d3 epo_d4"
@@ -175,7 +172,6 @@ exports[`DrupalWrapper component is rendered 1`] = `
               <i
                 aria-hidden="false"
                 class="undefined epo_dr epo_ds epo_dt epo_du epo_dv epo_dw epo_dx epo_dy epo_dz epo_e0 epo-icons icon-accessibility"
-                data-testid="accessibility-icon"
               />
               <div
                 class="epo_d2 epo_d3 epo_d4"
@@ -199,7 +195,6 @@ exports[`DrupalWrapper component is rendered 1`] = `
               <i
                 aria-hidden="false"
                 class="undefined epo_dr epo_ds epo_dt epo_du epo_dv epo_dw epo_dx epo_dy epo_dz epo_e0 epo-icons icon-resources_support"
-                data-testid="resources_support-icon"
               />
               <div
                 class="epo_d2 epo_d3 epo_d4"
@@ -223,7 +218,6 @@ exports[`DrupalWrapper component is rendered 1`] = `
               <i
                 aria-hidden="false"
                 class="undefined epo_dr epo_ds epo_dt epo_du epo_dv epo_dw epo_dx epo_dy epo_dz epo_e0 epo-icons icon-info"
-                data-testid="info-icon"
               />
               <div
                 class="epo_d2 epo_d3 epo_d4"
@@ -247,7 +241,6 @@ exports[`DrupalWrapper component is rendered 1`] = `
               <i
                 aria-hidden="false"
                 class="undefined epo_dr epo_ds epo_dt epo_du epo_dv epo_dw epo_dx epo_dy epo_dz epo_e0 epo-icons icon-show_chart"
-                data-testid="show_chart-icon"
               />
               <div
                 class="epo_d2 epo_d3 epo_d4"

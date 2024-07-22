@@ -31,6 +31,7 @@ export const overrides = (props: ISmartProps) => {
 				...getBaseCustomProps(props),
 				...HTMLAttrs.dataProps,
 				...HTMLAttrs.ariaProps,
+				'data-epo': `epo-dialog-modal-${meta.version}`,
 			},
 		},
 		DialogContainer: {

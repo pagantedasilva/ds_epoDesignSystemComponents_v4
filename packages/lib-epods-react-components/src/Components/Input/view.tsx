@@ -29,6 +29,7 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 		<Input
 			inputRef={ref}
 			{...rest}
+			autoComplete="off"
 			size={size}
 			overrides={
 				overrides

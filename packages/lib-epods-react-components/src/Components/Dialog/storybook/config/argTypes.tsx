@@ -75,10 +75,16 @@ export const argTypes = {
 	autoFocus: {
 		description: 'If true, the focus will shift to the first interactive element within the modal',
 		table: { category: 'Control' },
+		control: {
+			type: 'boolean',
+		},
 	},
 	focusLock: {
 		description: 'If true, the focus will be locked to the modal contents',
 		table: { category: 'Control' },
+		control: {
+			type: 'boolean',
+		},
 	},
 	onClose: {
 		description: 'Calls an onClose event',

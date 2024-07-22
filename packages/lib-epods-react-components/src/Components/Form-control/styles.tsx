@@ -27,7 +27,7 @@ export const LabelBase = ($disabled: boolean, size: string) => {
 	};
 	return {
 		...fontDef,
-		color: $disabled ? 'var(--epods--color-text-disabled)' : 'var(--epods--color-text-primary)',
+		color: $disabled ? 'var(--epods--color-text-disabled)' : 'var(--epods--color-text-label)',
 	};
 };
 
@@ -46,7 +46,7 @@ export const CaptionBase = (
 		[$positive, 'var(--epods--color-signal-success-text)'],
 		[warning, 'var(--epods--color-signal-warning-text)'],
 	]);
-	const statusColor = statusColorsMap.get(true) || 'var(--epods--color-text-primary)';
+	const statusColor = statusColorsMap.get(true) || 'var(--epods--color-text-caption)';
 
 	const _size = size ? size : isOverlay ? 'large' : 'default';
 	const fontDef = {

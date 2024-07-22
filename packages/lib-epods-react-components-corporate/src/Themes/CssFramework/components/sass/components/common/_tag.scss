@@ -1,0 +1,24 @@
+/* Tag */
+[epo-theme='corporate'] [data-epo='epo-tag-#{$version}'],
+[epo-theme='corporate'] ::part(epo-tag-#{$version}) {
+	--epods--tag-default-height: 24px;
+
+	--epods--tag-default-line-height: var(--epods--line-height-base-p);
+
+	--epods--tag-default-font-size: var(--epods--font-size-p);
+
+	--epods--tag-action-close-width: 29px;
+	--epods--tag-action-close-padding-left: 1px;
+	--epods--tag-action-close-padding-right: 4px;
+
+	@media screen and (min-width: $epo-laptop-xl2) {
+		--epods--tag-default-min-width: 24px;
+
+		--epods--tag-action-close-width: 30px;
+		--epods--tag-action-close-padding-right: 5px;
+	}
+
+	/* NEW*/
+	--epods--tag-action-padding-left: 10px;
+	--epods--tag-close-icon-size: var(--epods--icon-x-small);
+}

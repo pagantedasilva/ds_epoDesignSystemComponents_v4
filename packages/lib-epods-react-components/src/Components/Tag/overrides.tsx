@@ -89,7 +89,8 @@ export const overrides = (props: IDummyProps, size: keyof typeof TSize, dataProp
 									? getDisabledTextColor(props.theme)
 									: props.actionIconColor || getTextColor(props.theme),
 							}}
-							size="var(--epods--icon-small)"
+							size="var(--epods--tag-close-icon-size)"
+						// }
 						/>
 					</Button>
 				</Tooltip>

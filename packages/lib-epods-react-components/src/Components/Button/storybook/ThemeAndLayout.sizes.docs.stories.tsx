@@ -86,24 +86,24 @@ export const Sizes = () => {
 				</Button>
 			</div>
 			<div className="mb-s">
-				<Button iconBefore="mode_edit" size="large" className="mr-m mb-m">
+				<Button iconBefore="arrow_forward" size="large" className="mr-m mb-m">
 					Large
 				</Button>
-				<Button iconBefore="mode_edit" className="mr-m mb-m">
+				<Button iconBefore="arrow_forward" className="mr-m mb-m">
 					Default
 				</Button>
-				<Button iconBefore="mode_edit" className="mr-m mb-m" size="compact">
+				<Button iconBefore="arrow_forward" className="mr-m mb-m" size="compact">
 					Compact
 				</Button>
-				<Button iconBefore="mode_edit" className="mr-m mb-m" size="mini">
+				<Button iconBefore="arrow_forward" className="mr-m mb-m" size="mini">
 					Mini
 				</Button>
 			</div>
 			<div className="mb-s">
-				<Button iconBefore="mode_edit" size="large" className="mr-m mb-m" aria-label="Edit" />
-				<Button iconBefore="mode_edit" className="mr-m mb-m" aria-label="Edit" />
-				<Button iconBefore="mode_edit" className="mr-m mb-m" size="compact" aria-label="Edit" />
-				<Button iconBefore="mode_edit" className="mr-m mb-m" size="mini" aria-label="Edit" />
+				<Button iconBefore="arrow_forward" size="large" className="mr-m mb-m" aria-label="Edit" />
+				<Button iconBefore="arrow_forward" className="mr-m mb-m" aria-label="Edit" />
+				<Button iconBefore="arrow_forward" className="mr-m mb-m" size="compact" aria-label="Edit" />
+				<Button iconBefore="arrow_forward" className="mr-m mb-m" size="mini" aria-label="Edit" />
 			</div>
 		</>
 	);

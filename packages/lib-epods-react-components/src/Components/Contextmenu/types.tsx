@@ -43,6 +43,7 @@ export interface ContextMenuProps extends HTMLAttributes<HTMLElement> {
 	closeOnClick?: boolean;
 	size?: SIZE;
 	textDisplayMode?: TTextDisplayMode;
+	zIndex?: number | string;
 }
 
 export interface ContextMenuItemProps extends HTMLAttributes<HTMLElement> {

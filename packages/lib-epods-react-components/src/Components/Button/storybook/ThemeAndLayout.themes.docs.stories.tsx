@@ -75,6 +75,14 @@ export const Themes = () => {
 			<Button className="mr-m mb-m" theme="minimal">
 				Minimal
 			</Button>
+			<div className="p-m" style={{backgroundColor: '#21252C'}}>
+			<Button className="mr-m mb-m" theme="inverted">
+			Inverted
+			</Button>
+			<Button className="mr-m mb-m" theme="minimal-inverted">
+				Minimal inverted
+			</Button>
+			</div>
 		</>
 	);
 };

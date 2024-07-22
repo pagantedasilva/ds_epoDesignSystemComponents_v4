@@ -90,6 +90,7 @@ export const tagDefaultStyles = (props: IDummyProps, size: keyof typeof TSize): 
 	return {
 		...borderRadius('var(--epods--border-radius-tag)'),
 		height: size === 'default' ? 'var(--epods--tag-default-height)' : 'var(--epods--tag-compact-height)',
+		paddingLeft: 'var(--epods--tag-action-padding-left)',
 		paddingRight: props.closeable || props.closeable === undefined ? 0 : 'var(--epods--space-inset-s)',
 		...BG,
 		...marginSize(
@@ -173,5 +174,7 @@ export const tagTextStyles = (props: IDummyProps, $theme: typeof Theme, size: ke
 			size === 'default' ? 'var(--epods--tag-default-line-height)' : 'var(--epods--tag-compact-line-height)',
 		fontSize: size === 'default' ? 'var(--epods--tag-default-font-size)' : 'var(--epods--tag-compact-font-size)',
 		color: props.disabled ? getDisabledTextColor(theme) : props.textColor || getTextColor(theme),
+		fontFamily: 'var(--epods--font-base)',
+		fontWeight: '100'
 	};
 };

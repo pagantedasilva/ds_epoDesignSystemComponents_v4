@@ -179,7 +179,12 @@ export const WithoutLogoUseCase = ({ ...args }: HeaderNeutralProps) => {
 				settingsContainer={<div className="pl-m">Container of the settings</div>}
 				leftLayoutClassname={css({ width: '50%', display: 'flex' })}
 				leftLayout={leftLayout}
-				rightLayoutClassname={css({ width: '50%', display: 'flex', justifyContent: 'flex-end', alignItems: 'center' })}
+				rightLayoutClassname={css({
+					width: '50%',
+					display: 'flex',
+					justifyContent: 'flex-end',
+					alignItems: 'center',
+				})}
 				rightLayout={rightLayout}
 			/>
 		</>

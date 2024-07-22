@@ -53,12 +53,12 @@ export const Phantom = () => {
 	return (
 		<>
 			<div className="mb-m">
-				<Button theme="tertiary-phantom" startEnhancer={<Star size="small" />}>
+				<Button theme="tertiary-phantom" startEnhancer={<Star size="medium" />}>
 					Favourites
 				</Button>
 			</div>
 			<div className="mb-m">
-				<Button theme="tertiary-phantom" iconBefore="search">
+				<Button theme="tertiary-phantom" iconBefore="search" >
 					Search
 				</Button>
 			</div>

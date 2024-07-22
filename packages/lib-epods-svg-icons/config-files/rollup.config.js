@@ -1,7 +1,6 @@
 import commonjs from '@rollup/plugin-commonjs';
 import image from '@rollup/plugin-image';
 import json from '@rollup/plugin-json';
-import del from 'rollup-plugin-delete';
 import peerDepsExternal from 'rollup-plugin-peer-deps-external';
 import postcss from 'rollup-plugin-postcss';
 import sass from 'rollup-plugin-sass';
@@ -12,12 +11,9 @@ var external = require('@yelo/rollup-node-external');
 const clear = require('rollup-plugin-clear');
 const distFolder = 'lib';
 
-
 export default [
 	{
-		input: [
-			...iconsBarrel.input,
-		],
+		input: [...iconsBarrel.input],
 		output: [
 			{
 				dir: distFolder,
@@ -26,8 +22,8 @@ export default [
 				sourcemap: false,
 			},
 		],
-		external: external(), 
-		preserveModules: true, 
+		external: external(),
+		preserveModules: true,
 		plugins: [
 			peerDepsExternal(),
 			postcss({
@@ -43,10 +39,6 @@ export default [
 			}),
 			sass({
 				insert: true,
-			}),
-			del({
-				targets: '../node_modules',
-				hook: 'buildEnd',
 			}),
 			clear({
 				targets: [distFolder],

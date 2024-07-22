@@ -1,0 +1,29 @@
+@charset 'UTF-8';
+
+@import '../../../../abstracts/breakpoints', '../../../../abstracts/mixins';
+
+$sizes: xs, s, m, l, xl;
+
+@each $size in $sizes {
+	.space-stack-#{$size} {
+		margin: var(--epods--space-stack-#{$size});
+	}
+}
+
+@each $size in $sizes {
+	.space-inline-#{$size} {
+		margin: var(--epods--space-inline-#{$size});
+	}
+}
+
+@each $size in $sizes {
+	.space-inset-squish-#{$size} {
+		padding: var(--epods--space-inset-squish-#{$size});
+	}
+}
+
+@each $size in $sizes {
+	.space-inset-strech-#{$size} {
+		padding: var(--epods--space-inset-strech-#{$size});
+	}
+}
