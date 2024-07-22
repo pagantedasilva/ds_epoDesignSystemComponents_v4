@@ -12,11 +12,11 @@ const myDarkThemeDataTree = require('./dark_theme/backstopDataTree');
 const myDarkThemeDatepicker = require('./dark_theme/backstopDatepicker');
 const myDarkThemeDialog = require('./dark_theme/backstopDialog');
 const myDarkThemeDossierinput = require('./dark_theme/backstopDossierinput');
-const myDarkThemeDossiernumber = require('./dark_theme/backstopDossiernumber');
 const myDarkThemeDrawer = require('./dark_theme/backstopDrawer');
 const myDarkThemeDropdown = require('./dark_theme/backstopDropdown');
 const myDarkThemeDropdownButton = require('./dark_theme/backstopDropdownButton');
 const myDarkThemeFeedback = require('./dark_theme/backstopFeedback');
+const myDarkThemeFileNumberInput = require('./dark_theme/backstopFileNumberInput');
 const myDarkThemeFormControl = require('./dark_theme/backstopFormControl');
 const myDarkThemeHeader = require('./dark_theme/backstopHeader');
 const myDarkThemeHeaderNext = require('./dark_theme/backstopHeadernext');
@@ -60,11 +60,11 @@ const myLightThemeDataTree = require('./light_theme/backstopDataTree');
 const myLightThemeDatepicker = require('./light_theme/backstopDatepicker');
 const myLightThemeDialog = require('./light_theme/backstopDialog');
 const myLightThemeDossierinput = require('./light_theme/backstopDossierinput');
-const myLightThemeDossiernumber = require('./light_theme/backstopDossiernumber');
 const myLightThemeDrawer = require('./light_theme/backstopDrawer');
 const myLightThemeDropdown = require('./light_theme/backstopDropdown');
 const myLightThemeDropdownButton = require('./light_theme/backstopDropdownButton');
 const myLightThemeFeedback = require('./light_theme/backstopFeedback');
+const myLightThemeFileNumberInput = require('./light_theme/backstopFileNumberInput');
 const myLightThemeFormControl = require('./light_theme/backstopFormControl');
 const myLightThemeHeader = require('./light_theme/backstopHeader');
 const myLightThemeHeaderNext = require('./light_theme/backstopHeadernext');
@@ -126,7 +126,6 @@ var allScenarios = [].concat(
 	getLabel(myDarkThemeDatepicker.onReadyScript, myDarkThemeDatepicker.scenarios, myDarkThemeDatepicker.id),
 	getLabel(myDarkThemeDialog.onReadyScript, myDarkThemeDialog.scenarios, myDarkThemeDialog.id),
 	getLabel(myDarkThemeDossierinput.onReadyScript, myDarkThemeDossierinput.scenarios, myDarkThemeDossierinput.id),
-	getLabel(myDarkThemeDossiernumber.onReadyScript, myDarkThemeDossiernumber.scenarios, myDarkThemeDossiernumber.id),
 	getLabel(myDarkThemeDrawer.onReadyScript, myDarkThemeDrawer.scenarios, myDarkThemeDrawer.id),
 	getLabel(myDarkThemeDropdown.onReadyScript, myDarkThemeDropdown.scenarios, myDarkThemeDropdown.id),
 	getLabel(
@@ -135,6 +134,7 @@ var allScenarios = [].concat(
 		myDarkThemeDropdownButton.id,
 	),
 	getLabel(myDarkThemeFeedback.onReadyScript, myDarkThemeFeedback.scenarios, myDarkThemeFeedback.id),
+	getLabel(myDarkThemeFileNumberInput.onReadyScript, myDarkThemeFileNumberInput.scenarios, myDarkThemeFileNumberInput.id),
 	getLabel(myDarkThemeFormControl.onReadyScript, myDarkThemeFormControl.scenarios, myDarkThemeFormControl.id),
 	getLabel(myDarkThemeHeader.onReadyScript, myDarkThemeHeader.scenarios, myDarkThemeHeader.id),
 	getLabel(myDarkThemeHeaderNext.onReadyScript, myDarkThemeHeaderNext.scenarios, myDarkThemeHeaderNext.id),
@@ -186,7 +186,6 @@ var allScenarios = [].concat(
 	getLabel(myLightThemeDatepicker.onReadyScript, myLightThemeDatepicker.scenarios, myLightThemeDatepicker.id),
 	getLabel(myLightThemeDialog.onReadyScript, myLightThemeDialog.scenarios, myLightThemeDialog.id),
 	getLabel(myLightThemeDossierinput.onReadyScript, myLightThemeDossierinput.scenarios, myLightThemeDossierinput.id),
-	getLabel(myLightThemeDossiernumber.onReadyScript, myLightThemeDossiernumber.scenarios, myLightThemeDossiernumber.id),
 	getLabel(myLightThemeDrawer.onReadyScript, myLightThemeDrawer.scenarios, myLightThemeDrawer.id),
 	getLabel(myLightThemeDropdown.onReadyScript, myLightThemeDropdown.scenarios, myLightThemeDropdown.id),
 	getLabel(
@@ -195,6 +194,7 @@ var allScenarios = [].concat(
 		myLightThemeDropdownButton.id,
 	),
 	getLabel(myLightThemeFeedback.onReadyScript, myLightThemeFeedback.scenarios, myLightThemeFeedback.id),
+	getLabel(myLightThemeFileNumberInput.onReadyScript, myLightThemeFileNumberInput.scenarios, myLightThemeFileNumberInput.id),
 	getLabel(myLightThemeFormControl.onReadyScript, myLightThemeFormControl.scenarios, myLightThemeFormControl.id),
 	getLabel(myLightThemeHeader.onReadyScript, myLightThemeHeader.scenarios, myLightThemeHeader.id),
 	getLabel(myLightThemeHeaderNext.onReadyScript, myLightThemeHeaderNext.scenarios, myLightThemeHeaderNext.id),
