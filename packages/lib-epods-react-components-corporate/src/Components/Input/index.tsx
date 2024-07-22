@@ -1,9 +1,9 @@
-import React, { Component, ReactComponentElement, ReactElement } from 'react';
+import React from 'react';
 
 import { Input as BaseInput } from '@epo/epods-react-components-neutral/src/Components/Input';
-import { InputProps } from './types';
-import { rootStyles } from './styles';
 import { MIcon } from '@epo/epods-react-components/src/Components/Icon';
+import { rootStyles } from './styles';
+import { InputProps } from './types';
 
 export const Input = React.forwardRef((props: InputProps & { onlyIcon?: boolean }, ref) => {
 	const { children, disableFocusRing, error, positive, ...rest } = props;
