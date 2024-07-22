@@ -415,7 +415,7 @@ ${buildNotificationStyles()}`
 								theme="toggle"
 								callToClose={selectedOptionB}
 								nestedComponent={
-									<div className="p-m w-100" {...setupParent()} style={{ minWidth: '200px' }} >
+									<div className="p-m w-100" {...setupParent()} style={{ minWidth: '300px' }} >
 										<Textarea resizable
 											value={customPaletteTextarea}
 											onChange={(e: any) => setCustomPaletteTextarea(e.target.value)}>
@@ -434,7 +434,7 @@ ${buildNotificationStyles()}`
 								theme="toggle"
 								callToClose={selectedOptionB}
 								nestedComponent={
-									<div className="p-m w-100" {...setupParent()} style={{ minWidth: '200px' }} >
+									<div className="p-m w-100" {...setupParent()} style={{ minWidth: '300px' }} >
 										<Textarea resizable
 											value={customThemeTextarea}
 											onChange={(e: any) => setCustomThemeTextarea(e.target.value)}>
