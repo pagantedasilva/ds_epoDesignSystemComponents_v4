@@ -13,13 +13,9 @@ export interface ISharedOwnProps {
 	 */
 	barcolor?: string;
 	/**
-	 * Defines if the component is used for corporate.
+	 * Defines if the label is outside when the progress bar is on large mode.
 	 */
-	corporate?: boolean;
-	/**
-	 * Background value for progress bar (gradients or images can be applied with this prop)
-	 */
-	progressBackground?: string;
+	outsideLabel?: boolean;
 }
 
 // External libraries props shared between smart and dummy

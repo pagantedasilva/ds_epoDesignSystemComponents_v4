@@ -39,7 +39,7 @@ export const barLabelStyle = () => {
 	};
 };
 
-export const barProgressLargeStyle = (value: any, showLabel: boolean | undefined, corporate: boolean | undefined) => {
+export const barProgressLargeStyle = (value: any, showLabel: boolean | undefined, outsideLabel?: boolean) => {
 	return {
 		color: 'var(--epods--progressbar-large-label-color)',
 		position: 'relative',
@@ -48,7 +48,7 @@ export const barProgressLargeStyle = (value: any, showLabel: boolean | undefined
 			fontFamily: 'var(--epods--font-base)',
 			fontSize: 'var(--epods--progressbar-label-size)',
 			position: 'absolute',
-			content: showLabel && !corporate && value > 5 ? `"${value}%"` : '',
+			content: showLabel && !outsideLabel && value > 5 ? `"${value}%"` : '',
 			right: '9px',
 			lineHeight: 'var(--epods--progressbar-size-large-height)',
 		},

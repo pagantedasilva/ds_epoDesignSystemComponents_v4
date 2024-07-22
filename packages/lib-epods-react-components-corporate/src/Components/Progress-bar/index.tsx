@@ -7,7 +7,7 @@ export const ProgressBar = React.forwardRef((props: ProgressBarProps, ref) => {
 
 	return (
 		<>
-			<BaseProgressBar {...rest} id={id} ref={ref} corporate />
+			<BaseProgressBar {...rest} id={id} ref={ref} outsideLabel={true} />
 		</>
 	);
 });

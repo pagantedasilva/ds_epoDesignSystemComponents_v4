@@ -24,14 +24,12 @@ export const overrides = (props: ISmartProps, HTMLAttrs: any) => {
 		},
 		BarProgress: {
 			style: ({ $theme }: any) => {
-				const barColor = props.progressBackground
-					? { background: props.progressBackground }
-					: props.barcolor
-					? { backgroundColor: props.barcolor }
+				const barColor = props.barcolor
+					? { background: props.barcolor }
 					: { backgroundColor: $theme.colors.primary };
 
 				let barSize =
-					props.size === 'large' ? barProgressLargeStyle(props.value, props.showLabel, props.corporate) : {};
+					props.size === 'large' ? barProgressLargeStyle(props.value, props.showLabel, props.outsideLabel) : {};
 
 				return {
 					...barColor,

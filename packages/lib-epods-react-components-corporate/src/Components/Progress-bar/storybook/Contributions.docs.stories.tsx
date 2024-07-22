@@ -41,7 +41,7 @@ export const Contributions = ({ successValue = 100, size = 'large', showLabel = 
 				showLabel={showLabel}
 				successValue={successValue}
 				value={value}
-				progressBackground="linear-gradient(180deg, #005BBB 50%, #FFD500 50%)"
+				barcolor="linear-gradient(180deg, #005BBB 50%, #FFD500 50%)"
 				getProgressLabel={getProgressLabel}
 			/>
 		</div>
