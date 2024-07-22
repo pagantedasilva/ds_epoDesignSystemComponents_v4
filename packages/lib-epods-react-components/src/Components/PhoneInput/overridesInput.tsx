@@ -61,7 +61,7 @@ export const overridesInput = (props: IDummyProps, dataProps: any, dataAria: any
 					...InputBaseFontStyle($theme, props),
 					...InputSpacing(props),
 					...InputDisabledStyle(props),
-					...InputDisabledStyle(props),
+					...InputColorStyle(props),
 					backgroundColor: 'transparent',
 					color: 'var(--epods--color-text-primary)',
 					height: `var(--epods--input-${size}-height)`,
@@ -100,7 +100,7 @@ export const overridesInput = (props: IDummyProps, dataProps: any, dataAria: any
 		EndEnhancer: {
 			style: ({ $theme }: any) => {
 				return {
-					...IconBeforeInputStyles(),
+					...IconAfterInputStyles(),
 					backgroundColor: 'transparent',
 				};
 			},

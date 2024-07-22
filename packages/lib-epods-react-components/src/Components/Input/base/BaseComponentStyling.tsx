@@ -60,7 +60,7 @@ export const BaseComponentStyling = (props: BaseUIInputProps = {}) => {
 					...InputBaseFontStyle($theme, props),
 					...InputSpacing(props),
 					...InputDisabledStyle(props),
-					...InputDisabledStyle(props),
+					...InputColorStyle(props),
 					backgroundColor: 'transparent',
 					color: 'var(--epods--color-text-primary)',
 				};
@@ -103,7 +103,7 @@ export const BaseComponentStyling = (props: BaseUIInputProps = {}) => {
 		EndEnhancer: {
 			style: ({ $theme }: any) => {
 				return {
-					...IconBeforeInputStyles(),
+					...IconAfterInputStyles(),
 					backgroundColor: 'transparent',
 				};
 			},
