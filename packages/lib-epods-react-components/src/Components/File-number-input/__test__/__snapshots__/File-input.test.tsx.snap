@@ -168,7 +168,7 @@ exports[`File Input styles should match snapshot with error state 1`] = `
   <div
     aria-expanded="false"
     aria-haspopup="true"
-    class="d-inline-flex epo_al epo_am epo_an epo_ao epo_ap epo_fr epo_fs epo_ft epo_fu"
+    class="d-inline-flex epo_al epo_am epo_an epo_ao epo_ap epo_fq epo_fr epo_fs epo_ft"
     tabindex="-1"
   >
     <div
@@ -335,7 +335,7 @@ exports[`File Input styles should match snapshot with mini size 2`] = `
       part="epo-input-30x"
     >
       <div
-        class="epo_au epo_aq epo_bw epo_b5 epo_b6 epo_hw epo_fw epo_bb epo_hx epo_bz epo_c0 epo_bk epo_c1 epo_c2 epo_c3 epo_c4 epo_c5"
+        class="epo_au epo_aq epo_bw epo_b5 epo_b6 epo_hw epo_fv epo_bb epo_hx epo_bz epo_c0 epo_bk epo_c1 epo_c2 epo_c3 epo_c4 epo_c5"
         data-baseweb="base-input"
       >
         <input
