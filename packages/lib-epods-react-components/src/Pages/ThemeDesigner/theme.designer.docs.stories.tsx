@@ -368,8 +368,8 @@ export const Example = () => {
 				_returnString += `
 		${_val}: ${newPalette[_val]};`
 			});
-			_returnString += '}'
 		}
+		_returnString += '}'
 		return _returnString
 	}
 
