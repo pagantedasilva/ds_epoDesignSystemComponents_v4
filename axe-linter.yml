@@ -1,30 +1,28 @@
 # https://docs.deque.com/linter/4.0.0/en/axe-linter-connector#configuration-file
 exclude:
     - '.github/**'
-    - 'build/**'
-    - 'coverage/**'
-    - 'docs/**'
-    - 'helm/**'
-    - 'inbox-test/**'
-    - 'internals/**'
-    - 'metrics/**'
-    - 'mock-server/**'
-    - 'test/**'
-    - 'node_modules/**'
-    # removed for testing
-    - 'backstop*/**'
-    - 'ci-cd/**'
-    - 'dist/**'
-    - 'lib/**'
-    - 'coverage/**'
-    - 'test_results/**'
-      # Review w/sonar-project.properties to prevent polluting reports
-      # storybook files should be tracked in the future.
-    - 'storybook/**'
-    - '*.stories.tsx'
-    - 'Storybook/**'
-    - 'Drag-and-drop*/**'
-
+    - '**/build/**'
+    - '**/coverage/**'
+    - '**/docs/**'
+    - '**/helm/**'
+    - '**/inbox-test/**'
+    - '**/internals/**'
+    - '**/metrics/**'
+    - '**/mock-server/**'
+    - '**/test/**'
+    - '**/node_modules/**'
+    - '**/backstop*/**'
+    - '**/ci-cd/**'
+    - '**/dist/**'
+    - '**/lib/**'
+    - '**/coverage/**'
+    - '**/test_results/**'
+      #**/ Review w/sonar-project.properties to prevent polluting reports
+      #**/ storybook files should be tracked in the future.
+    - '**/storybook/**'
+    - '**/*.stories.tsx'
+    - '**/Storybook/**'
+    - '**/Drag-and-drop*/**'
 global-components:
     # BaseWeb component mapping
     Accordion: div
