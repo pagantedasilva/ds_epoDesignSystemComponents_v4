@@ -12,6 +12,14 @@ export interface ISharedOwnProps {
 	 * Defines the colour of the progress bar
 	 */
 	barcolor?: string;
+	/**
+	 * Defines if the component is used for corporate.
+	 */
+	corporate?: boolean;
+	/**
+	 * Background value for progress bar (gradients or images can be applied with this prop)
+	 */
+	progressBackground?: string;
 }
 
 // External libraries props shared between smart and dummy
