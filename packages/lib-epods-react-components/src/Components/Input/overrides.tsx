@@ -123,11 +123,16 @@ export const overrides = (props: IDummyProps, dataProps: any, dataAria: any, noD
 				$adjoined,
 				...args
 			}: any) => (
-				<CloseIconComponent disableClearTooltip={disableClearTooltip} tooltipContent="Clear" placement={clearTooltipPlacement || 'auto'} {...args} 
-				onClick={(e) => {
-					args.onClick(e)
-					onClearClick && onClearClick(e)
-				}} />
+				<CloseIconComponent
+					disableClearTooltip={disableClearTooltip}
+					tooltipContent="Clear"
+					placement={clearTooltipPlacement || 'auto'}
+					{...args}
+					onClick={e => {
+						args.onClick(e);
+						onClearClick && onClearClick(e);
+					}}
+				/>
 			),
 		},
 		MaskToggleButton: {
@@ -166,7 +171,7 @@ export const overrides = (props: IDummyProps, dataProps: any, dataAria: any, noD
 					paddingRight: props.iconAfter ? '0' : 'var(--epods--space-inset-s)', // Trick to hide the original icon
 				};
 			},
-			props: {'data-epo': 'close-button-container'}
+			props: { 'data-epo': 'close-button-container' },
 		},
 		EndEnhancer: {
 			style: () => {

@@ -25,7 +25,7 @@ export const InputBaseFontStyle = ($theme: any, props: IDummyProps) => {
 		minWidth: '0',
 		...$theme.typography.fontBaseP,
 		fontSize: props.size ? `var(--epods--input-${props.size}-font-size)` : 'var(--epods--input-default-font-size)',
-		color: 'var(--epods--color-text-primary)',
+		color: 'var(--epods--color-input-text)',
 	};
 };
 
