@@ -169,14 +169,14 @@ const SizeOption = ({ assetGroupVars, assetVar, selectCallback, sizeOptions }) =
 export const SizesSelectors = ({ selectCallback, sizeOptions }) => {
     return (<>
         <Accordion
-            size="mini"
-            rounded="rounded-lg"
+            size="compact"
+            rounded="rounded-sm"
             accordion
             chevronPlacement="right"
         >
             {Object.keys(sizesNeutralDefaultVariables).map((_val, _key) => {
 
-                return (<Panel title={capitalizeFirstLetter(_val)} key={_key}>
+                return (<Panel title={capitalizeFirstLetter(_val)} key={_key} hideShadow>
                     {Object.keys(sizesNeutralDefaultVariables[_val]).map((_val2, _key2) => {
                         return (<SizeOption assetGroupVars={_val} assetVar={_val2} selectCallback={selectCallback} sizeOptions={sizeOptions} />)
                     })}

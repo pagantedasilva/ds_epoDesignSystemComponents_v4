@@ -29,6 +29,7 @@ import { useSelectHandler } from '../../Components/ItemList/components/Utils';
 import { _neutralDarkVariablesDropdown } from './theme.designer.utils.neutral-dark';
 import { _corporateVariablesDropdown } from './theme.designer.utils.corporate';
 import { NoIcon } from '../../Components/Icon';
+import { CSVLink } from "react-csv";
 
 export default {
 	title: 'ThemeDesigner',
@@ -249,7 +250,20 @@ export const Example = () => {
 			_returnString += `
     ${_val}: ${buttonOptions[_val]};`;
 		});
-		return _returnString;
+		_returnString;
+		return `
+.custom-theme [data-epo='epo-button-30x'],
+.custom-theme .epo-upload-30x,
+.custom-theme ::part(epo-button-30x),
+.custom-theme ::part(epo-upload-30x) { ${_returnString}
+}
+@media screen and (min-width: 1600px) {
+	.custom-theme [data-epo='epo-button-30x'],
+	.custom-theme .epo-upload-30x,
+	.custom-theme ::part(epo-button-30x),
+	.custom-theme ::part(epo-upload-30x) { ${_returnString}
+	}
+}`
 	}
 
 
@@ -259,7 +273,16 @@ export const Example = () => {
 			_returnString += `
     ${_val}: ${notificationOptions[_val]};`;
 		});
-		return _returnString;
+		_returnString;
+		return `
+.custom-theme [data-epo='epo-notification-30x'],
+.custom-theme ::part(epo-notification-30x) { ${_returnString}
+}
+@media screen and (min-width: 1600px) {
+	.custom-theme [data-epo='epo-notification-30x'],
+	.custom-theme ::part(epo-notification-30x) { ${_returnString}
+	}
+}`
 	}
 
 	const handleSelectFontFamily = (param) => {
@@ -268,15 +291,15 @@ export const Example = () => {
 
 	const buildFontFamilyStyles = () => {
 		let _returnString = '';
-		_returnString += '--epods--font-base: ' + fontFamily[0].id;
-		_returnString += '--epods--font-base-semibold: ' + fontFamily[0].id;
-		_returnString += '--epods--font-base-bold: ' + fontFamily[0].id;
-		_returnString += '--epods--font-primary: ' + fontFamily[0].id;
-		_returnString += '--epods--font-primary-semibold: ' + fontFamily[0].id;
-		_returnString += '--epods--font-primary-bold: ' + fontFamily[0].id;
-		_returnString += '--epods--font-secondary: ' + fontFamily[0].id;
-		_returnString += '--epods--font-secondary-semibold: ' + fontFamily[0].id;
-		_returnString += '--epods--font-secondary-bold: ' + fontFamily[0].id;
+		_returnString += '--epods--font-base: ' + fontFamily[0].id + ";";
+		_returnString += '--epods--font-base-semibold: ' + fontFamily[0].id + ";";
+		_returnString += '--epods--font-base-bold: ' + fontFamily[0].id + ";";
+		_returnString += '--epods--font-primary: ' + fontFamily[0].id + ";";
+		_returnString += '--epods--font-primary-semibold: ' + fontFamily[0].id + ";";
+		_returnString += '--epods--font-primary-bold: ' + fontFamily[0].id + ";";
+		_returnString += '--epods--font-secondary: ' + fontFamily[0].id + ";";
+		_returnString += '--epods--font-secondary-semibold: ' + fontFamily[0].id + ";";
+		_returnString += '--epods--font-secondary-bold: ' + fontFamily[0].id + ";";
 		return {
 			string: _returnString,
 			data: {
@@ -293,37 +316,59 @@ export const Example = () => {
 		}
 	}
 
+	const DownloadButton = ({textOutput}: { textOutput: string }) => {
+		const file = new Blob([textOutput], {type: 'text/plain'});
+	
+		return (
+				<Button theme="secondary">
+					<a download="sample.txt" target="_blank" rel="noreferrer" href={URL.createObjectURL(file)} style={{
+						textDecoration: "inherit",
+						color: "inherit",
+					}}>Export</a>
+				</Button>
+		)
+	}
+
+	const ImportPaletteButton = ({textOutput}: { textOutput: string }) => {
+		const file = new Blob([textOutput], {type: 'text/plain'});
+	
+		return (
+				<Button theme="secondary">
+					<a download="sample.txt" target="_blank" rel="noreferrer" href={URL.createObjectURL(file)} style={{
+						textDecoration: "inherit",
+						color: "inherit",
+					}}>Export</a>
+				</Button>
+		)
+	}
+
+	const generateBaseStyles = (data) => {
+		let _returnString = '.custom-theme {';
+		Object.keys(data).map((_val) => {
+			_returnString += `
+	${_val}: ${data[_val]};`
+		});
+		_returnString += '}'
+		return _returnString
+	}
+
+	const generateAllStyles = () => {
+		return `
+${generateBaseStyles({
+	..._variablesState(colorOptions),
+	...buildFontFamilyStyles().data,
+	...sizeOptions
+})}
+${buildButtonStyles()}
+${buildNotificationStyles()}`
+	}
+
 	return (
 		<div className='mx-0 overflow-hidden'>
 			<style>
 				{`body {
 				padding: 0 !important;}`}
-				{/* BUTTON */}
-				{`.custom-theme [data-epo='epo-button-30x'],
-.custom-theme .epo-upload-30x,
-.custom-theme ::part(epo-button-30x),
-.custom-theme ::part(epo-upload-30x) {`}
-				{buildButtonStyles()}
-				{`}`}
-				{`@media screen and (min-width: 1600px) {`}
-				{`.custom-theme [data-epo='epo-button-30x'],
-.custom-theme .epo-upload-30x,
-.custom-theme ::part(epo-button-30x),
-.custom-theme ::part(epo-upload-30x) {`}
-				{buildButtonStyles()}
-				{`}`}
-				{`}`}
-				{/* NOTIFICATION */}
-				{`.custom-theme [data-epo='epo-notification-30x'],
-.custom-theme ::part(epo-notification-30x) {`}
-				{buildNotificationStyles()}
-				{`}`}
-				{`@media screen and (min-width: 1600px) {`}
-				{`.custom-theme [data-epo='epo-notification-30x'],
-.custom-theme ::part(epo-notification-30x) {`}
-				{buildNotificationStyles()}
-				{`}`}
-				{`}`}
+				{generateAllStyles()}
 			</style>
 			<div className='d-flex flex-column vh-100'>
 				<Header
@@ -331,6 +376,18 @@ export const Example = () => {
 					appName={'Theme designer'}
 					rightSide={
 						<div style={{ display: 'flex', alignItems: 'center', height: '100%', gap: '8px' }}>
+
+							{/* <CSVLink
+								data={[]}
+								asyncOnClick={true}
+								onClick={(event, done) => { done(false) }}
+							>
+								Export
+							</CSVLink> */}
+
+							<DownloadButton textOutput={generateAllStyles()} />
+
+							<div className="border border-left border-light h-75 mx-s" style={{ width: '1px' }}></div>
 
 							<DropdownButton
 								icon="style"
@@ -403,11 +460,11 @@ export const Example = () => {
 						</div>}
 				></Header>
 				<div className='flex-grow-1 d-flex h-100 overflow-hidden position-relative'>
-					<div className="custom-theme  h-100 flex-grow-1 overflow-hidden" style={{
+					<div className="custom-theme  h-100 flex-grow-1 overflow-hidden" /* style={{
 						..._variablesState(colorOptions),
 						...buildFontFamilyStyles().data,
 						...sizeOptions
-					}}>
+					}} */>
 						<Showcase
 							colorOptions={colorOptions}
 							sizeOptions={sizeOptions}
@@ -521,17 +578,17 @@ const Controls = ({
 						<>
 							<Accordion
 								size="compact"
-								rounded="rounded-lg"
+								rounded="rounded-sm"
 								accordion
 								chevronPlacement="right"
 							>
 								{Object.keys(themePanels).map((_val, _key) => {
-									return (<Panel title={_val} key={_key}>
+									return (<Panel title={_val} key={_key} hideShadow>
 										<ControlsIteration
 											variables={themePanels[_val]}
 											colorOptions={colorOptions}
-											handleVariablesCallback={handleVariables} 
-											theme={theme}/>
+											handleVariablesCallback={handleVariables}
+											theme={theme} />
 									</Panel>)
 								})}
 							</Accordion>
@@ -542,26 +599,26 @@ const Controls = ({
 			<Tab title="Components variables">
 				<Accordion
 					size="compact"
-					rounded="rounded-lg"
+					rounded="rounded-sm"
 					accordion
 					chevronPlacement="right"
 				>
 					{Object.keys(assetsPanels).map((_val, _key) => {
-						return (<Panel title={_val} key={_key}>
+						return (<Panel title={_val} key={_key} hideShadow>
 							<Accordion
 								size="mini"
-								rounded="rounded-lg"
+								rounded="rounded-sm"
 								accordion
 								chevronPlacement="right"
 							>
 								{Object.keys(assetsPanels[_val]).map((_val2, _key2) => {
 									const Selectors = assetsPanels[_val][_val2].selectors
-									return (<Panel title={_val2} key={_key + "" + _key2}>
+									return (<Panel title={_val2} key={_key + "" + _key2} hideShadow>
 										<Selectors
 											selectCallback={assetsPanels[_val][_val2].handler}
 											buttonOptions={assetsPanels[_val][_val2].data}
-											sizeOptions={sizeOptions} 
-											theme={theme}/>
+											sizeOptions={sizeOptions}
+											theme={theme} />
 									</Panel>)
 								})}
 							</Accordion>

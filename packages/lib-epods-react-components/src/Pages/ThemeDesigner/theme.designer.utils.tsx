@@ -302,7 +302,6 @@ export const _variablesState = (dVariables: any) => {
     //console.log("variaaaaableeeess ::", dVariables["--epods--color-text-primary"]);
     //return {};
     return {
-        height: '100vh',
         "--epods--color-text-primary": dVariables["--epods--color-text-primary"] && dVariables["--epods--color-text-primary"][0].id,
         "--epods--color-text-secondary": dVariables["--epods--color-text-secondary"] && dVariables["--epods--color-text-secondary"][0].id,
         "--epods--color-text-disabled": dVariables["--epods--color-text-disabled"] && dVariables["--epods--color-text-disabled"][0].id,
