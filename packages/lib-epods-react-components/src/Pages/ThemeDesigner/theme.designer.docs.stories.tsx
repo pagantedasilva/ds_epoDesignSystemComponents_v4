@@ -5,6 +5,7 @@ import {
 	_variables,
 	_variablesDropdown,
 	_variablesState,
+	beforeOptions,
 	ColorSelector,
 	ControlsIteration,
 } from './theme.designer.utils';
@@ -30,6 +31,7 @@ import { _neutralDarkVariablesDropdown } from './theme.designer.utils.neutral-da
 import { _corporateVariablesDropdown } from './theme.designer.utils.corporate';
 import { NoIcon } from '../../Components/Icon';
 import { CSVLink } from "react-csv";
+import { Textarea } from '../../Components/Textarea';
 
 export default {
 	title: 'ThemeDesigner',
@@ -47,6 +49,12 @@ export default {
 export const Example = () => {
 	const [activeCodeView, setActiveCodeView] = React.useState(false);
 	const { handleKeyDown, setupParent } = useSimpleFocusManager({ xaxisarrows: false })
+
+	const [customPalette, setCustomPalette] = useState<any>(null)
+	const [customPaletteTextarea, setCustomPaletteTextarea] = useState<string>("")
+
+	const [customTheme, setCustomTheme] = useState<any>(null)
+	const [customThemeTextarea, setCustomThemeTextarea] = useState<string>("")
 
 	const [fontFamily, setFontFamily] = useState<any>([{ label: 'Default', id: 'var(--epods--font-base)' }]);
 	const [variables, setVariables] = useState<any>({});
@@ -320,7 +328,7 @@ export const Example = () => {
 		const file = new Blob([textOutput], {type: 'text/plain'});
 	
 		return (
-				<Button theme="secondary">
+				<Button theme="secondary" iconBefore='import_export'>
 					<a download="sample.txt" target="_blank" rel="noreferrer" href={URL.createObjectURL(file)} style={{
 						textDecoration: "inherit",
 						color: "inherit",
@@ -352,6 +360,19 @@ export const Example = () => {
 		return _returnString
 	}
 
+	const addCustomPalette = () => {
+		let _returnString = '.custom-theme {';
+		if (customPaletteTextarea != "") {
+			const newPalette = JSON.parse(customPaletteTextarea)
+			Object.keys(newPalette).map((_val) => {
+				_returnString += `
+		${_val}: ${newPalette[_val]};`
+			});
+			_returnString += '}'
+		}
+		return _returnString
+	}
+
 	const generateAllStyles = () => {
 		return `
 ${generateBaseStyles({
@@ -359,6 +380,7 @@ ${generateBaseStyles({
 	...buildFontFamilyStyles().data,
 	...sizeOptions
 })}
+${addCustomPalette()}
 ${buildButtonStyles()}
 ${buildNotificationStyles()}`
 	}
@@ -386,6 +408,58 @@ ${buildNotificationStyles()}`
 							</CSVLink> */}
 
 							<DownloadButton textOutput={generateAllStyles()} />
+
+							
+							<DropdownButton
+								icon="import_export"
+								theme="toggle"
+								callToClose={selectedOptionB}
+								nestedComponent={
+									<div className="p-m w-100" {...setupParent()} style={{ minWidth: '200px' }} >
+										<Textarea resizable
+											value={customPaletteTextarea}
+											onChange={(e: any) => setCustomPaletteTextarea(e.target.value)}>
+										</Textarea>
+										<Button className="mt-m ml-auto"
+										onClick={() => {
+											setCustomPalette(JSON.parse(customPaletteTextarea))
+										}}>Upload palette</Button>
+									</div>}
+							>
+								Import Palette
+							</DropdownButton>
+
+							<DropdownButton
+								icon="import_export"
+								theme="toggle"
+								callToClose={selectedOptionB}
+								nestedComponent={
+									<div className="p-m w-100" {...setupParent()} style={{ minWidth: '200px' }} >
+										<Textarea resizable
+											value={customThemeTextarea}
+											onChange={(e: any) => setCustomThemeTextarea(e.target.value)}>
+										</Textarea>
+										<Button className="mt-m ml-auto"
+										onClick={() => {
+											const newVariables = JSON.parse(customThemeTextarea)
+
+											let newTheme = {..._variablesDropdown}
+											console.log("newTheme", newTheme)
+											Object.keys(newTheme).forEach(key => {
+												console.log(key)
+												if (newVariables[key]) {
+													let newValue = newVariables[key]
+													newTheme[key] = [{id: newValue, label: newValue, before: <span style={beforeOptions(newValue)}></span>}]
+												}
+											})
+											console.log(newTheme)
+
+											setColorOptions(newTheme);
+										}}>Upload theme</Button>
+									</div>}
+							>
+								Import Theme
+							</DropdownButton>
 
 							<div className="border border-left border-light h-75 mx-s" style={{ width: '1px' }}></div>
 
@@ -487,6 +561,7 @@ ${buildNotificationStyles()}`
 							themePanels={themePanels}
 							assetsPanels={assetsPanels}
 							theme={selectedOptionB[0]}
+							customPalette={customPalette}
 						/>
 					</div>
 				</div>
@@ -509,6 +584,7 @@ const Controls = ({
 	themePanels,
 	assetsPanels,
 	theme,
+	customPalette,
 }) => {
 
 	return (<div className='bg my-m d-flex flex-column '>
@@ -569,6 +645,7 @@ const Controls = ({
 												handleVariables(value, _val);
 											}}
 											theme={theme}
+											customPalette={customPalette}
 										/>
 										: <p className="m-0 text-danger">Missing configuration for: {_val} in "_variablesDropdown"</p>}
 								</div>
@@ -588,7 +665,8 @@ const Controls = ({
 											variables={themePanels[_val]}
 											colorOptions={colorOptions}
 											handleVariablesCallback={handleVariables}
-											theme={theme} />
+											theme={theme}
+											customPalette={customPalette} />
 									</Panel>)
 								})}
 							</Accordion>

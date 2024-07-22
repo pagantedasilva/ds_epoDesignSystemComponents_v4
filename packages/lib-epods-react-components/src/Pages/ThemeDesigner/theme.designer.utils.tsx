@@ -1225,7 +1225,7 @@ export const capitalizeFirstLetter = string => {
     return string.charAt(0).toUpperCase() + string.slice(1);
 };
 
-export const ColorSelector = ({ label, defaultValue, selectCallback, theme }: any) => {
+export const ColorSelector = ({ label, defaultValue, selectCallback, theme, customPalette }: any) => {
     const [colorSchema, setColorSchema] = useState<any>([{ label: 'Red', id: 'red', before: <span style={beforeOptions('#d50000')}></span> }]);
     const [colorSchemaCorporate, setColorSchemaCorporate] = useState<any>([{ label: 'grey', id: 'grey', before: <span style={beforeOptions('#d50000')}></span> }]);
     const [radioValue, setRadioValue] = useState('0');
@@ -1238,7 +1238,7 @@ export const ColorSelector = ({ label, defaultValue, selectCallback, theme }: an
 
     useEffect(() => {
         if (colorOptions) {
-            console.log("theme :::",theme)
+            console.log("theme :::", theme)
             if (theme == "02") {
                 setRadioValue('1')
                 console.log("swith coporate", colorOptions, colorOptions[0].id.includes("neutral"))
@@ -1389,20 +1389,39 @@ export const ColorSelector = ({ label, defaultValue, selectCallback, theme }: an
         <RadioGroup
             name="option"
             align={'horizontal'}
-            items={[
-                {
-                    label: 'Neutral palete',
-                    value: '0',
-                },
-                {
-                    label: 'Corporate palete',
-                    value: '1',
-                },
-                {
-                    label: 'Custom color',
-                    value: '2',
-                },
-            ]}
+            items={
+                customPalette
+                    ? [
+                        {
+                            label: 'Neutral palete',
+                            value: '0',
+                        },
+                        {
+                            label: 'Corporate palete',
+                            value: '1',
+                        },
+                        {
+                            label: 'Custom color',
+                            value: '2',
+                        },
+                        {
+                            label: 'Custom palette',
+                            value: '3'
+                        }]
+                    : [
+                        {
+                            label: 'Neutral palete',
+                            value: '0',
+                        },
+                        {
+                            label: 'Corporate palete',
+                            value: '1',
+                        },
+                        {
+                            label: 'Custom color',
+                            value: '2',
+                        }]
+            }
             value={radioValue}
             onChange={handleRadio}
         ></RadioGroup>
@@ -1485,6 +1504,26 @@ export const ColorSelector = ({ label, defaultValue, selectCallback, theme }: an
                         : <p className="m-0 text-danger">Error on: {label}</p>}
                 </div>
             </>}
+            {radioValue == '3' && 
+                <div className="flex-grow-1">
+                <Dropdown
+                    //options={_colorOptions}
+                    options={[colorOptions, ...Object.keys(customPalette).map(key => {
+                        return {label: key, id: customPalette[key]}
+                    })]}
+                    searchable
+                    clearable={false}
+                    getValueLabel={customValueLabel}
+                    maxDropdownHeight='400px'
+                    creatable
+                    value={colorOptions}
+                    onChange={params => {
+                        handleSelectColor(params);
+                    }}
+                    labelKey='id'
+                    valueKey='label'
+                />
+            </div>}
             {radioValue == '2' &&
                 <div className="flex-grow-1">
                     <Input type="color" value={inputValue} onChange={(e) => {
@@ -1508,7 +1547,7 @@ export const ColorSelector = ({ label, defaultValue, selectCallback, theme }: an
     </div>)
 }
 
-export const ControlsIteration = ({ variables, colorOptions, handleVariablesCallback, theme }) => {
+export const ControlsIteration = ({ variables, colorOptions, handleVariablesCallback, theme, customPalette }) => {
     return variables && Object.keys(variables).map((_val, _key) => {
         return (
             <div className='d-flex justify-content-start'>
@@ -1520,6 +1559,7 @@ export const ControlsIteration = ({ variables, colorOptions, handleVariablesCall
                         handleVariablesCallback(value, _val);
                     }}
                     theme={theme}
+                    customPalette={customPalette}
                 />
             </div>
         );
