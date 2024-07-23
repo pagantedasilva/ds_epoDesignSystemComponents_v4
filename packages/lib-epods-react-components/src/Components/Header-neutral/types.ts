@@ -210,6 +210,11 @@ interface IHeaderNeutralProps {
 	 */
 	appSwitcherLocalStorageKey?: string;
 	/**
+	 * Map of icons to display in applications
+	 * Add this map if the icon for your applications is not within the DS
+	 */
+	appSwitcherIconography?: Record<string, string>;
+	/**
 	 * Enables LocalStorage persistance
 	 */
 	appSwitcherHasLocalStoragePersistency?: boolean;

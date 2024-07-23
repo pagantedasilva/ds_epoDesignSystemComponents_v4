@@ -29,6 +29,11 @@ interface AppSwitcherProps {
 	 */
 	applications?: ProjectData[];
 	/**
+	 * Map of icons to display in applications
+	 * Add this map if the icon for your applications is not within the DS
+	 */
+	iconography?: Record<string, string>;
+	/**
 	 * Event triggered once a drag and drop is finished.
 	 * Updated state of the ProjectData (Order of the applications)
 	 */
