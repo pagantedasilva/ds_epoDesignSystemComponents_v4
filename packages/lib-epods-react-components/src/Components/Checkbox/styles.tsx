@@ -155,7 +155,7 @@ export const CheckboxRoot = ($theme: any, props: any, checked: boolean, isfocuse
 		: {};
 	return {
 		alignItems: 'center',
-		...marginSize('var(--epods--space-inset-xs)', '0', '0', '0'),
+		...marginSize('0', '0', '0', '0'),
 		...paddingSize('0', '0', '0', '0'),
 		...aligment,
 		position: 'relative' as any,
