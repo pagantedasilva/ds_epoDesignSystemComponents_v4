@@ -1,6 +1,6 @@
 import React from 'react';
 
-import { Input as BaseInput } from '@epo/epods-react-components-neutral/src/Components/Input';
+import { Input as BaseInput } from '@epo/epods-react-components/src/Components/Input';
 import { MIcon } from '@epo/epods-react-components/src/Components/Icon';
 import { rootStyles } from './styles';
 import { InputProps } from './types';
