@@ -49,10 +49,10 @@ export const overrides = (props: IDummyProps, dataProps: any, dataAria: any, noD
 			style: ({ $theme, $isFocused, $error, $positive }: any) => {
 				return {
 					...InputBaseFontStyle($theme, rest),
-					...InputBaseStyle($theme, props, $isFocused),
+					...InputBaseStyle(props, $isFocused),
 					// Note: for some reason warning is not passed in this function
 					// (maybe it comes from form control)
-					...InputEpoCustoms($theme, $isFocused, $error, $positive, warning || false, props),
+					...InputEpoCustoms($isFocused, $error, $positive, warning || false, props),
 				};
 			},
 			props: {
@@ -65,7 +65,7 @@ export const overrides = (props: IDummyProps, dataProps: any, dataAria: any, noD
 			},
 		},
 		InputContainer: {
-			style: ({ $theme }: any) => {
+			style: () => {
 				return {
 					...ForceRemoveBorders,
 					backgroundColor: 'transparent',
@@ -78,9 +78,9 @@ export const overrides = (props: IDummyProps, dataProps: any, dataAria: any, noD
 				!$isFocused && props.phantom && !!props.asTitle
 					? {
 							...InputBaseFontStyle($theme, rest),
-							...InputSpacing($theme, props),
-							...InputDisabledStyle($theme, props),
-							...InputColorStyle($theme, props),
+							...InputSpacing(props),
+							...InputDisabledStyle(props),
+							...InputColorStyle(props),
 							backgroundColor: 'transparent',
 							height: `var(--epods--input-${rest.size}-height)`,
 							border: '0',
@@ -94,9 +94,9 @@ export const overrides = (props: IDummyProps, dataProps: any, dataAria: any, noD
 					  }
 					: {
 							...InputBaseFontStyle($theme, rest),
-							...InputSpacing($theme, props),
-							...InputDisabledStyle($theme, props),
-							...InputColorStyle($theme, props),
+							...InputSpacing(props),
+							...InputDisabledStyle(props),
+							...InputColorStyle(props),
 							color: 'inherit',
 							backgroundColor: 'transparent',
 							height: `var(--epods--input-${rest.size}-height)`,
@@ -123,11 +123,16 @@ export const overrides = (props: IDummyProps, dataProps: any, dataAria: any, noD
 				$adjoined,
 				...args
 			}: any) => (
-				<CloseIconComponent disableClearTooltip={disableClearTooltip} tooltipContent="Clear" placement={clearTooltipPlacement || 'auto'} {...args} 
-				onClick={(e) => {
-					args.onClick(e)
-					onClearClick && onClearClick(e)
-				}} />
+				<CloseIconComponent
+					disableClearTooltip={disableClearTooltip}
+					tooltipContent="Clear"
+					placement={clearTooltipPlacement || 'auto'}
+					{...args}
+					onClick={e => {
+						args.onClick(e);
+						onClearClick && onClearClick(e);
+					}}
+				/>
 			),
 		},
 		MaskToggleButton: {
@@ -160,26 +165,26 @@ export const overrides = (props: IDummyProps, dataProps: any, dataAria: any, noD
 			),
 		},
 		ClearIconContainer: {
-			style: ({ $theme }: any) => {
+			style: () => {
 				return {
 					paddingLeft: '0',
 					paddingRight: props.iconAfter ? '0' : 'var(--epods--space-inset-s)', // Trick to hide the original icon
 				};
 			},
-			props: {'data-epo': 'close-button-container'}
+			props: { 'data-epo': 'close-button-container' },
 		},
 		EndEnhancer: {
-			style: ({ $theme }: any) => {
+			style: () => {
 				return {
-					...IconAfterInputStyles($theme),
+					...IconAfterInputStyles(),
 					backgroundColor: 'transparent',
 				};
 			},
 		},
 		StartEnhancer: {
-			style: ({ $theme }: any) => {
+			style: () => {
 				return {
-					...IconBeforeInputStyles($theme),
+					...IconBeforeInputStyles(),
 					backgroundColor: 'transparent',
 				};
 			},

@@ -12,7 +12,7 @@ export const rootStyles = ({
 	disableFocusRing?: boolean;
 }) => {
 	return {
-		height: 'var(--epods--input-height)',
+		// height: 'var(--epods--input-height)',
 		...($isFocused &&
 			!error &&
 			!disableFocusRing && {
@@ -53,15 +53,4 @@ export const rootStyles = ({
 					'0 0 0px 1px var(--epods--color-corporate-success), 0 0 0px 3px var(--epods--color-corporate-success-bg-darker) !important',
 			}),
 	};
-};
-
-export const inputStyles = {
-	color: 'var(--epods--color-corporate-cool-grey-15)',
-	height: 'var(--epods--input-height)',
-	fontSize: 'var(--epods--font-size-h5)',
-	lineHeight: 'var(--epods--line-height-h5)',
-	paddingLeft: 'var(--epods--input-padding-x)',
-	paddingRight: 'var(--epods--input-padding-x)',
-	paddingTop: 'var(--epods--input-padding-y)',
-	paddingBottom: 'var(--epods--input-padding-y)',
 };
