@@ -8,6 +8,7 @@ import { Popover } from '../../Popover';
 import { argTypes } from './config/argTypes';
 import { examplesJson, infoDescription } from './config/DocsConfig';
 import { ProjectData } from '../types';
+import TestIcon from './test-icon.svg';
 
 export default {
 	title: 'EPO/AppSwitcher',
@@ -194,10 +195,21 @@ export const CustomApplicationList = args => {
 			url: 'https://epyque.internal.epo.org/epyque/hub/',
 			iconSource: 'SVG',
 		},
+		{
+			id: 14,
+			label: 'Custom icon project',
+			icon: 'TestIcon',
+			url: '',
+			iconSource: 'SVG',
+		},
 	];
+
+	const SVG_ICONS: Record<string, string> = {
+		TestIcon: TestIcon,
+	};
 	return (
 		<div>
-			<AppSwitcher applications={projects} {...args}></AppSwitcher>
+			<AppSwitcher applications={projects} iconography={SVG_ICONS} {...args}></AppSwitcher>
 		</div>
 	);
 };

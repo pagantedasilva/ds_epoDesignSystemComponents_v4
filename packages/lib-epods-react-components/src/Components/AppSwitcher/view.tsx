@@ -7,6 +7,26 @@ import { AppCard } from './AppCard';
 import { MultipleContainers } from './components/MultipleContainers';
 import { EPO_APPS } from './EPOApps';
 import { ISmartProps, ProjectData } from './types';
+import { Icon } from '..';
+
+// Multicolored Icons
+import CKTLogo from './logos/CKT.svg';
+import EPOServicePortalLogo from './logos/EPOServicePortal.svg';
+import Smartway2Logo from './logos/Smartway2.svg';
+import SuccessFactorsLogo from './logos/SuccessFactors.svg';
+import EPyQUE from './logos/EPyQUE.svg';
+import Temporary from './logos/Temporary.svg';
+import Intranet from './logos/Intranet.svg';
+
+const SVG_ICONS: Record<string, string> = {
+	CKTLogo: CKTLogo,
+	EPOServicePortalLogo: EPOServicePortalLogo,
+	Smartway2Logo: Smartway2Logo,
+	SuccesFactorsLogo: SuccessFactorsLogo,
+	EPyQUELogo: EPyQUE,
+	TemporaryLogo: Temporary,
+	IntranetLogo: Intranet,
+};
 
 export const View = (props: ISmartProps) => {
 	const {
@@ -15,6 +35,7 @@ export const View = (props: ISmartProps) => {
 		localStorageKey = 'ds-app-switcher',
 		applications = EPO_APPS,
 		hasLocalStoragePersistency = false,
+		iconography = {},
 		dragOverlayZIndex = 1,
 	} = props;
 	const SWITCHER_STORAGE_KEY = localStorageKey;
@@ -22,6 +43,7 @@ export const View = (props: ISmartProps) => {
 	const [projects, setProjects] = useState<ProjectData[]>(applications);
 	const [items, setItems] = useState<{ projects: Array<string | number> }>({ projects: [] });
 	const didMount = useRef(false);
+	const iconMap: Record<string, string> = { ...SVG_ICONS, ...iconography };
 
 	useEffect(() => {
 		// Checking for saved data on initial render call
@@ -32,7 +54,11 @@ export const View = (props: ISmartProps) => {
 				didMount.current = true;
 			}
 		}
-		setProjectCards(projects.map((project: ProjectData) => <AppCard key={project.id} project={project} />));
+		setProjectCards(
+			projects.map((project: ProjectData) => (
+				<AppCard key={project.id} project={project} icon={SetupIcon(project, iconMap)} />
+			)),
+		);
 		setItems({ projects: transformToSimpleArray(projects) });
 	}, [projects, hasLocalStoragePersistency]);
 
@@ -87,4 +113,20 @@ const simpleArrayToProjectObject = (
 
 const transformToSimpleArray = (projectArray: ProjectData[]): Array<string | number> => {
 	return projectArray.map(project => project.id);
+};
+
+const SetupIcon = (project: ProjectData, iconMap: Record<string, string>): ReactNode => {
+	const { label, icon, iconSource } = project;
+	if (!icon) {
+		return <Icon icon="mode_edit" size="large" className="epods-switcher-logo-icon" />;
+	}
+
+	switch (iconSource) {
+		case 'ICON':
+			return <Icon icon={icon} size="large" className="epods-switcher-logo-icon" />;
+		case 'SVG':
+			return <img src={iconMap[icon]} alt={`${label} icon`} className="epods-switcher-logo-image" />;
+		default:
+			return <Icon icon="mode_edit" size="large" className="epods-switcher-logo-icon" />;
+	}
 };
