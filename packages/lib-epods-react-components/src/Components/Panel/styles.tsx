@@ -145,7 +145,7 @@ export const PanelContainerStyles = ({ rounded = 'rounded-0', theme = 'default',
 	};
 };
 
-export const panelContentStyles = ({ rounded = 'rounded-0', secondLevel, ...props }: IDummyProps) => {
+export const panelContentStyles = ({ rounded = 'rounded-0', secondLevel, size = 'default', ...props }: IDummyProps) => {
 	const isPresetRounders = [
 		'rounded',
 		'rounded-0',
@@ -157,10 +157,27 @@ export const panelContentStyles = ({ rounded = 'rounded-0', secondLevel, ...prop
 	].includes(rounded);
 	const roundersDefinition = isPresetRounders ? roundersContent[rounded] : rounded;
 
+	const isPresetSizes = ['mini', 'compact', 'default', 'large'].includes(size);
+	const sizesDefinition = isPresetSizes ? sizes[size] : size;
+	const horizontalSpacing = props.hideHorizontalSpacing ? '0' : size === 'large' ? sizes['default'] : sizesDefinition;
+	const verticalSpacing = props.hideVerticalSpacing ? '0' : size === 'large' ? sizes['default'] : sizesDefinition;
+
+	const _separator = props.hideSeparator
+		? {
+				borderTopWidth: '0px',
+		  }
+		: {
+				borderTopColor: 'var(--epods--color-border-light)',
+				borderTopStyle: 'solid',
+				borderTopWidth: '1px',
+		  };
+
 	return {
 		style: ({ $theme }: any) => {
 			return {
-				...paddingSize('0', '0', '0', '0'),
+				...marginSize('0', '0', verticalSpacing, '0'),
+				...paddingSize(props.hideSeparator ? '0' : verticalSpacing, horizontalSpacing, '0', horizontalSpacing),
+				..._separator,
 				borderBottomRightRadius: roundersDefinition,
 				borderBottomLeftRadius: roundersDefinition,
 				transitionDuration: '0s',
@@ -186,24 +203,7 @@ export const contentStyles = (
 	].includes(rounded);
 	const roundersDefinition = isPresetRounders ? roundersContent[rounded] : rounded;
 
-	const isPresetSizes = ['mini', 'compact', 'default', 'large'].includes(size);
-	const sizesDefinition = isPresetSizes ? sizes[size] : size;
-	const _separator = props.hideSeparator
-		? {
-				borderTopWidth: '0px',
-		  }
-		: {
-				borderTopColor: 'var(--epods--color-border-light)',
-				borderTopStyle: 'solid',
-				borderTopWidth: '1px',
-		  };
-	const horizontalSpacing = props.hideHorizontalSpacing ? '0' : size === 'large' ? sizes['default'] : sizesDefinition;
-	const verticalSpacing = props.hideVerticalSpacing ? '0' : size === 'large' ? sizes['default'] : sizesDefinition;
-
 	return {
-		...marginSize('0', '0', verticalSpacing, '0'),
-		...paddingSize(props.hideSeparator ? '0' : verticalSpacing, horizontalSpacing, '0', horizontalSpacing),
-		..._separator,
 		borderBottomRightRadius: `calc(${roundersDefinition} + 1px)`,
 		borderBottomLeftRadius: `calc(${roundersDefinition} + 1px)`,
 		color: 'var(--epods--color-primary)',
