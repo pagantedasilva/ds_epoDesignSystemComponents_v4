@@ -2,7 +2,7 @@
 
 [class^="icon-"], [class*=" icon-"] {
   /* use !important to prevent issues with browser extensions that change fonts */
-  font-family: 'EPO-DS-Custom-Icon-Font-V2' !important;
+  font-family: '#{$icomoon-font-family}' !important;
   speak: never;
   font-style: normal;
   font-weight: normal;
@@ -25,6 +25,26 @@
   -moz-osx-font-smoothing: grayscale;
 }
 
+.icon-temporary_icon {
+  &:before {
+    content: $icon-temporary_icon; 
+  }
+}
+.icon-drawers_outline {
+  &:before {
+    content: $icon-drawers_outline; 
+  }
+}
+.icon-licence_management {
+  &:before {
+    content: $icon-licence_management; 
+  }
+}
+.icon-smart_assistant_logo {
+  &:before {
+    content: $icon-smart_assistant_logo; 
+  }
+}
 .icon-EPyQUE_logo {
   &:before {
     content: $icon-EPyQUE_logo; 
@@ -2980,9 +3000,9 @@
     content: $icon-photo; 
   }
 }
-.icon-image {
+.icon-image1 {
   &:before {
-    content: $icon-image; 
+    content: $icon-image1; 
   }
 }
 .icon-figures {
@@ -6534,3 +6554,4 @@
     content: $icon-add_basket_outline; 
   }
 }
+

@@ -284,9 +284,9 @@ describe('History with list layout and sort descending', () => {
     }
     
     const inactiveButton = {
-        backgroundColor: 'var(--epods--color-bg-tertiary)',
-        fill: 'var(--epods--color-text-button-tertiary)',
-        color: 'var(--epods--color-text-button-tertiary)',
+        backgroundColor: 'var(--epods--color-bg-toggle)',
+        fill: 'var(--epods--color-text-button-toggle)',
+        color: 'var(--epods--color-text-button-toggle)',
     }
 
     test('when button Sort Descending is clicked, it should change to active state and function to change sort order should be called', () => {
@@ -535,9 +535,9 @@ describe('History with grid layout and sort ascending', () => {
     }
     
     const inactiveButton = {
-        backgroundColor: 'var(--epods--color-bg-tertiary)',
-        fill: 'var(--epods--color-text-button-tertiary)',
-        color: 'var(--epods--color-text-button-tertiary)',
+        backgroundColor: 'var(--epods--color-bg-toggle)',
+        fill: 'var(--epods--color-text-button-toggle)',
+        color: 'var(--epods--color-text-button-toggle)',
     }
 
     test('when button Sort Ascending is clicked, it should change to active state and function to change sort order should be called', () => {

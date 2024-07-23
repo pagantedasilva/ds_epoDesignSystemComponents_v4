@@ -18,8 +18,8 @@ export const SettingsPanel = ({
     showAutosave,
     onAutosaveClick,
     onResetSettings,
-    onCancel = (e) => { alert("Cancel settings") },
-    onSave = (e) => { alert("Save settings") },
+    onCancel,
+    onSave,
     closeable,
     onClose
 }: settingPanelProps) => {
@@ -53,56 +53,58 @@ export const SettingsPanel = ({
                     {settingsContent}
                 </div>}
             </div>
-            <hr className="p-0 mx-0 my-m bg-transparent border-0 border-top border-light flex-shrink-0" />
-            {showAutosave && <div className="px-m mb-l flex-shrink-0" data-epo="settings-panel-autosave">
-                <Checkbox
-                    checked={autosave}
-                    onChange={(e: any) => {
-                        setAutosave((current) => {
-                            const newStatus = e.target.checked;
-                            onAutosaveClick && onAutosaveClick(newStatus);
-                            return newStatus;
-                        });
-                    }}>
-                    <div className="d-flex align-items-center">
-                        Autosave
-                        <Tooltip content="Autosave settings on every change" >
-                            <Button theme="minimal" size="mini" iconBefore="info"
-                                aria-label="autocomplete info"
-                                className="force-square-height-based ml-xs"
-                                overrides={{
-                                    BaseButton: {
-                                        style: {
-                                            ':focus': focusRingInset
+            {(showAutosave || onResetSettings || onCancel || onSave) && <>
+                <hr className="p-0 mx-0 my-m bg-transparent border-0 border-top border-light flex-shrink-0" />
+                {showAutosave && <div className={`px-m flex-shrink-0 ${(onResetSettings || onCancel || onSave) && 'mb-l'}`} data-epo="settings-panel-autosave">
+                    <Checkbox
+                        checked={autosave}
+                        onChange={(e: any) => {
+                            setAutosave((current) => {
+                                const newStatus = e.target.checked;
+                                onAutosaveClick && onAutosaveClick(newStatus);
+                                return newStatus;
+                            });
+                        }}>
+                        <div className="d-flex align-items-center">
+                            Autosave
+                            <Tooltip content="Autosave settings on every change" >
+                                <Button theme="minimal" size="mini" iconBefore="info"
+                                    aria-label="autocomplete info"
+                                    className="force-square-height-based ml-xs"
+                                    overrides={{
+                                        BaseButton: {
+                                            style: {
+                                                ':focus': focusRingInset
+                                            }
                                         }
-                                    }
-                                }} />
-                        </Tooltip>
+                                    }} />
+                            </Tooltip>
+                        </div>
+                    </Checkbox>
+                </div>}
+                <div className="px-m d-flex justify-content-between flex-shrink-0">
+                    <div>
+                        {onResetSettings &&
+                            <Button iconBefore="reset" size="compact" theme="tertiary"
+                                data-epotest="settings-panel-reset"
+                                onClick={(e) => { onResetSettings && onResetSettings(e) }}>
+                                Reset settings
+                            </Button>}
                     </div>
-                </Checkbox>
-            </div>}
-            <div className="px-m d-flex justify-content-between flex-shrink-0">
-                <div>
-                    {onResetSettings &&
-                        <Button iconBefore="reset" size="compact" theme="tertiary"
-                            data-epotest="settings-panel-reset"
-                            onClick={(e) => { onResetSettings && onResetSettings(e) }}>
-                            Reset settings
+                    <div>
+                        {onCancel && <Button className="mr-s" size="compact" theme="secondary"
+                            data-epotest="settings-panel-cancel"
+                            onClick={(e) => { onCancel && onCancel(e) }}>
+                            Cancel
                         </Button>}
+                        {onSave && <Button size="compact"
+                            data-epotest="settings-panel-save"
+                            onClick={(e) => { onSave && onSave(e) }}>
+                            Save
+                        </Button>}
+                    </div>
                 </div>
-                <div>
-                    {onCancel && <Button className="mr-s" size="compact" theme="secondary"
-                        data-epotest="settings-panel-cancel"
-                        onClick={(e) => { onCancel && onCancel(e) }}>
-                        Cancel
-                    </Button>}
-                    {onSave && <Button size="compact"
-                        data-epotest="settings-panel-save"
-                        onClick={(e) => { onSave && onSave(e) }}>
-                        Save
-                    </Button>}
-                </div>
-            </div>
+            </>}
             {closeable && <div className="position-absolute flex-shrink-0"
                 data-epo="settings-panel-close"
                 style={{

@@ -1,8 +1,8 @@
 import React, { ForwardedRef } from 'react';
 
-import { useStyletron } from '@epo/epods-react-components-neutral/src/Themes';
-import { marginSize } from '@epo/epods-react-components-neutral/src/Utilities/utils/Theming';
-import { MIcon } from '@epo/epods-react-components-neutral/src/Components/Icon';
+import { useStyletron } from '@epo/epods-react-components/src/Themes';
+import { marginSize } from '@epo/epods-react-components/src/Utilities/utils/Theming';
+import { MIcon } from '@epo/epods-react-components/src/Components/Icon';
 
 import { footerRootStyles, getThemebackground, headerRootStyles, rootStyles } from './styles';
 import { PanelCardBodyProps, PanelCardFooterProps, PanelCardHeaderProps, PanelCardProps } from './types';

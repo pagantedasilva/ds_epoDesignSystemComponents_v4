@@ -50,6 +50,10 @@ export interface ISharedOwnProps {
 	 * Disable tooltip of clear input
 	 */
 	disableClearTooltip?: boolean;
+	/**
+	 * Hides notification icon
+	 */
+	showIcon?: boolean;
 }
 
 // External libraries props shared between smart and dummy

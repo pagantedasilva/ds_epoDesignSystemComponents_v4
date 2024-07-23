@@ -45,6 +45,7 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 		isPopoverOpen = false,
 		onOpenCallback,
 		buttonOverrides,
+		focusInset,
 		...rest
 	} = props;
 
@@ -217,6 +218,7 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 					className={buttonClassName}
 					onKeyDown={onKeyDownHandler}
 					type={type}
+					focusInset={focusInset}
 				>
 					{children || (icon && ' ')}
 				</Button>

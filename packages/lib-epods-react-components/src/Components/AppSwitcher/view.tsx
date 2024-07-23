@@ -3,31 +3,64 @@ import { rectSortingStrategy } from '@dnd-kit/sortable';
 import React, { ReactNode, useEffect, useRef, useState } from 'react';
 import { ArrowDirection, FocusManager } from '../../Lib/FocusManager';
 import * as meta from '../../meta-data.json';
-import { ProjectData } from '../Header-next/types';
 import { AppCard } from './AppCard';
 import { MultipleContainers } from './components/MultipleContainers';
 import { EPO_APPS } from './EPOApps';
-import { ISmartProps } from './types';
+import { ISmartProps, ProjectData } from './types';
+import { Icon } from '..';
 
-const SWITCHER_STORAGE_KEY = 'ds-app-switcher-0';
+// Multicolored Icons
+import CKTLogo from './logos/CKT.svg';
+import EPOServicePortalLogo from './logos/EPOServicePortal.svg';
+import Smartway2Logo from './logos/Smartway2.svg';
+import SuccessFactorsLogo from './logos/SuccessFactors.svg';
+import EPyQUE from './logos/EPyQUE.svg';
+import Temporary from './logos/Temporary.svg';
+import Intranet from './logos/Intranet.svg';
+
+const SVG_ICONS: Record<string, string> = {
+	CKTLogo: CKTLogo,
+	EPOServicePortalLogo: EPOServicePortalLogo,
+	Smartway2Logo: Smartway2Logo,
+	SuccesFactorsLogo: SuccessFactorsLogo,
+	EPyQUELogo: EPyQUE,
+	TemporaryLogo: Temporary,
+	IntranetLogo: Intranet,
+};
 
 export const View = (props: ISmartProps) => {
+	const {
+		isDraggable,
+		onStateChange,
+		localStorageKey = 'ds-app-switcher',
+		applications = EPO_APPS,
+		hasLocalStoragePersistency = false,
+		iconography = {},
+		dragOverlayZIndex = 1,
+	} = props;
+	const SWITCHER_STORAGE_KEY = localStorageKey;
 	const [projectCards, setProjectCards] = useState<ReactNode[]>([]);
-	const [projects, setProjects] = useState<ProjectData[]>(EPO_APPS);
+	const [projects, setProjects] = useState<ProjectData[]>(applications);
 	const [items, setItems] = useState<{ projects: Array<string | number> }>({ projects: [] });
-	const { isDraggable, onStateChange, dragOverlayZIndex = 0 } = props;
 	const didMount = useRef(false);
+	const iconMap: Record<string, string> = { ...SVG_ICONS, ...iconography };
 
 	useEffect(() => {
 		// Checking for saved data on initial render call
-		const appSwitcherData = localStorage.getItem(SWITCHER_STORAGE_KEY);
-		if (!didMount.current && appSwitcherData && appSwitcherData?.length > 0) {
-			setProjects(JSON.parse(appSwitcherData));
-			didMount.current = true;
+		if (hasLocalStoragePersistency) {
+			const appSwitcherData = localStorage.getItem(SWITCHER_STORAGE_KEY);
+			if (!didMount.current && appSwitcherData && appSwitcherData?.length > 0) {
+				setProjects(JSON.parse(appSwitcherData));
+				didMount.current = true;
+			}
 		}
-		setProjectCards(projects.map((project: ProjectData) => <AppCard key={project.id} project={project} />));
+		setProjectCards(
+			projects.map((project: ProjectData) => (
+				<AppCard key={project.id} project={project} icon={SetupIcon(project, iconMap)} />
+			)),
+		);
 		setItems({ projects: transformToSimpleArray(projects) });
-	}, [projects]);
+	}, [projects, hasLocalStoragePersistency]);
 
 	return (
 		<div data-epo={`epo-appSwitcher-${meta.version}`}>
@@ -48,7 +81,7 @@ export const View = (props: ISmartProps) => {
 					onStateChange={newState => {
 						const newProjects = updateUserData(newState.projects, projects);
 						onStateChange && onStateChange(newProjects?.length > 0 ? newProjects : projects);
-						if (newProjects?.length > 0) {
+						if (newProjects?.length > 0 && hasLocalStoragePersistency) {
 							localStorage.setItem(SWITCHER_STORAGE_KEY, JSON.stringify(newProjects));
 						}
 					}}
@@ -80,4 +113,20 @@ const simpleArrayToProjectObject = (
 
 const transformToSimpleArray = (projectArray: ProjectData[]): Array<string | number> => {
 	return projectArray.map(project => project.id);
+};
+
+const SetupIcon = (project: ProjectData, iconMap: Record<string, string>): ReactNode => {
+	const { label, icon, iconSource } = project;
+	if (!icon) {
+		return <Icon icon="mode_edit" size="large" className="epods-switcher-logo-icon" />;
+	}
+
+	switch (iconSource) {
+		case 'ICON':
+			return <Icon icon={icon} size="large" className="epods-switcher-logo-icon" />;
+		case 'SVG':
+			return <img src={iconMap[icon]} alt={`${label} icon`} className="epods-switcher-logo-image" />;
+		default:
+			return <Icon icon="mode_edit" size="large" className="epods-switcher-logo-icon" />;
+	}
 };

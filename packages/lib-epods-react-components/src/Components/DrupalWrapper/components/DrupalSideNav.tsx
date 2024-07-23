@@ -1,14 +1,16 @@
-import { SideNavItem } from '../types';
-import { useStyletron } from '../../../Themes';
 import React, { useMemo, useState } from 'react';
-import { SIDEBAR_BASE_STYLES, NO_BORDER, ACTIVE_LINK } from '../const';
+import { ArrowDirection, FocusManager } from '../../../Lib/FocusManager';
+import { useStyletron } from '../../../Themes';
 import { Button } from '../../Button';
-import { FocusManager, ArrowDirection } from '../../../Lib/FocusManager';
+import { ACTIVE_LINK, NO_BORDER, SIDEBAR_BASE_STYLES } from '../const';
+import { SideNavItem, TSideNavigation } from '../types';
 import { SidebarItem } from './SidebarItem';
 
-export const DrupalSideNav = (props: { items?: SideNavItem[]; root: string }) => {
+export const DrupalSideNav = (props: { sideNavigation: TSideNavigation; root: string }) => {
 	const [css] = useStyletron();
-	const initialItems = useMemo(() => props.items, [props.items]);
+	const { navigationItems, activeItemId } = props.sideNavigation;
+
+	const initialItems = useMemo(() => navigationItems, [navigationItems]);
 
 	const [items, setItems] = useState<SideNavItem[] | undefined>(initialItems);
 	const [isNestedItem, setIsNestedItem] = useState<boolean>(false);
@@ -20,15 +22,18 @@ export const DrupalSideNav = (props: { items?: SideNavItem[]; root: string }) =>
 
 	const displayRootMenu = (e: React.MouseEvent) => {
 		e.stopPropagation();
-		setItems(props.items);
+		setItems(navigationItems);
 		setIsNestedItem(false);
 	};
 
-	const sidebarItems = items?.map((item: SideNavItem, index: number) => {
+	const sidebarItems = navigationItems?.map((item: SideNavItem, index: number) => {
 		const displayRoot = isNestedItem && index === 0;
 
 		return (
-			<li key={item.id} className={item.isActive ? css({ ...ACTIVE_LINK, padding: 0, margin: 0 }) : 'm-0 p-0'}>
+			<li
+				key={item.id}
+				className={item.id === activeItemId ? css({ ...ACTIVE_LINK, padding: 0, margin: 0 }) : 'm-0 p-0'}
+			>
 				{displayRoot && (
 					<div className={css(SIDEBAR_BASE_STYLES)}>
 						<Button

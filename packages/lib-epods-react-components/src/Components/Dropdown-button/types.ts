@@ -40,7 +40,8 @@ export interface ISharedOwnProps {
 		| 'toggle'
 		| 'outline'
 		| 'tertiary-phantom'
-		| 'toggle-phantom';
+		| 'toggle-phantom'
+		| 'input';
 	/**
 	 * Defines the shape of the component
 	 */
@@ -171,6 +172,8 @@ export interface ISharedOwnProps {
 	isPopoverOpen?: boolean;
 
 	onOpenCallback?: () => void
+
+	focusInset?: boolean
 }
 
 // External libraries props shared between smart and dummy

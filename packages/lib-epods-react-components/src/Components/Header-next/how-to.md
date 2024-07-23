@@ -1,12 +1,12 @@
 # How to use
 
-### Import the component
+## Import the component
 
 ```js
 import { Header} from '@epo/epods-react-components/lib/Components/Header-next';
 ```
 
-### Basic usage
+## Basic usage
 
 ```js
     <Header
