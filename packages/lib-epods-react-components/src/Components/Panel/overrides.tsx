@@ -42,7 +42,12 @@ export const PanelOverrides = (props: IDummyProps) => {
 		},
 
 		Header: {
-			...(panelHeaderStyles(props, HTMLAttrs) as object),
+			
+		style: ({ $theme, $isFocused, $expanded }: any) => {
+				return {
+					...(panelHeaderStyles($theme, $isFocused, $expanded, props, HTMLAttrs) as object),
+				}
+			},
 			props: {
 				'data-epo': `epo-panel-${meta.version}`,
 				'data-subcomponent': 'panel-header',
