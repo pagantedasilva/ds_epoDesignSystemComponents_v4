@@ -51,8 +51,20 @@ const ContentBlock = ({ useCss }) => {
 	const [checked1, setChecked1] = useState(false);
 	const [checked2, setChecked2] = useState(false);
 
+	const contentBlockStyle = useCss({
+		display: 'flex',
+		justifyContent: 'space-between',
+		alignItems: 'center',
+		width: '100%',
+		margin: '0',
+		marginBottom: '10px',
+		'@media (max-width: 608px)': {
+			flexDirection: 'column',
+		},
+	});
+
 	return (
-		<div className="d-flex justify-content-between align-items-center w-100 m-0 mt-m">
+		<div className={contentBlockStyle}>
 			<InfoBlock
 				useCss={useCss}
 				showCheckbox={true}
@@ -119,7 +131,12 @@ export const Multiple = ({ ...args }: PanelProps) => {
 	const [useCss] = useStyletron();
 
 	return (
-		<div className="p-m" style={{ width: '876px' }}>
+		<div
+			className="p-m"
+			style={{
+				maxWidth: '876px',
+			}}
+		>
 			<PanelHeadlines
 				{...args}
 				hideSeparator

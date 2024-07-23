@@ -18,8 +18,7 @@ export const PlaygroundLite = ({ ...args }: PanelProps) => {
 		<div
 			className="p-m my-0"
 			style={{
-				width: '876px',
-				height: '132px',
+				maxWidth: '876px',
 			}}
 		>
 			<PanelHeadlines

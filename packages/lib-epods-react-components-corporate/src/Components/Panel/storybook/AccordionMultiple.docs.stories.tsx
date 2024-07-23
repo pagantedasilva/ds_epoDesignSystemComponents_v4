@@ -23,7 +23,12 @@ export const Multiple = ({ ...args }: PanelProps) => {
 	);
 
 	return (
-		<div className="p-m my-0" style={{ width: '876px', height: '132px' }}>
+		<div
+			className="p-m my-0"
+			style={{
+				maxWidth: '876px',
+			}}
+		>
 			<PanelAccordion {...args} title="Accordion Title" headerBackground="var(--epods--panel-header-bg)">
 				{Array(5).fill(renderAccordion())}
 			</PanelAccordion>
