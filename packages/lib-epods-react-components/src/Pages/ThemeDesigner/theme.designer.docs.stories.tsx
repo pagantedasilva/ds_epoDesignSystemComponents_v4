@@ -362,7 +362,7 @@ export const Example = () => {
 
 	const addCustomPalette = () => {
 		let _returnString = '.custom-theme {';
-		if (customPaletteTextarea != "") {
+		if (customPalette && customPaletteTextarea != "") {
 			const newPalette = JSON.parse(customPaletteTextarea)
 			Object.keys(newPalette).map((_val) => {
 				_returnString += `
@@ -418,7 +418,8 @@ ${buildNotificationStyles()}`
 									<div className="p-m w-100" {...setupParent()} style={{ minWidth: '300px' }} >
 										<Textarea resizable
 											value={customPaletteTextarea}
-											onChange={(e: any) => setCustomPaletteTextarea(e.target.value)}>
+											onChange={(e: any) => setCustomPaletteTextarea(e.target.value)}
+											>
 										</Textarea>
 										<Button className="mt-m ml-auto"
 										onClick={() => {
