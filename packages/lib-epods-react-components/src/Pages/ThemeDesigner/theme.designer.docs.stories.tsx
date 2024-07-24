@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { Avatar } from '../../Components/Avatar';
 import { Input } from '../../Components/Input';
+import { Drawer } from '../../Components/Drawer';
 import {
 	_variables,
 	_variablesDropdown,
@@ -32,6 +33,7 @@ import { _corporateVariablesDropdown } from './theme.designer.utils.corporate';
 import { NoIcon } from '../../Components/Icon';
 import { CSVLink } from "react-csv";
 import { Textarea } from '../../Components/Textarea';
+import { _feedbackVariablesState, FeedbackSelectors } from './theme.designer.utils.feedback';
 
 export default {
 	title: 'ThemeDesigner',
@@ -49,6 +51,8 @@ export default {
 export const Example = () => {
 	const [activeCodeView, setActiveCodeView] = React.useState(false);
 	const { handleKeyDown, setupParent } = useSimpleFocusManager({ xaxisarrows: false })
+
+	const [activeImports, setActiveImports] = React.useState(false);
 
 	const [customPalette, setCustomPalette] = useState<any>(null)
 	const [customPaletteTextarea, setCustomPaletteTextarea] = useState<string>("")
@@ -79,6 +83,7 @@ export const Example = () => {
 	const [sizeOptions, setSizeOptions] = useState<any>({});
 	const [buttonOptions, setButtonOptions] = useState<any>({});
 	const [notificationOptions, setNotificationOptions] = useState<any>({});
+	const [feedbackOptions, setFeedbackOptions] = useState<any>({});
 
 
 	const {
@@ -134,6 +139,7 @@ export const Example = () => {
 		// ASSETS
 		setButtonOptions(_buttonVariablesState)
 		setNotificationOptions(_notificationVariablesState)
+		setFeedbackOptions(_feedbackVariablesState)
 	}, []);
 
 	const handleVariables = (newValue, key) => {
@@ -155,6 +161,13 @@ export const Example = () => {
 		let _new = {};
 		_new[key] = newValue;
 		setNotificationOptions({ ...notificationOptions, ..._new });
+	};
+
+	const handleFeedbackVariables = (newValue, key) => {
+		console.log(key, newValue)
+		let _new = {};
+		_new[key] = newValue;
+		setFeedbackOptions({ ...feedbackOptions, ..._new });
 	};
 
 	const handleSizeVariables = (newValue, key) => {
@@ -235,7 +248,7 @@ export const Example = () => {
 			//"Sidebar": null,
 		}, */
 		"Overlays": {
-			//"Feedback": null,
+			"Feedback": { selectors: FeedbackSelectors, data: feedbackOptions, handler: handleFeedbackVariables },
 			"Notification": { selectors: NotificationSelectors, data: notificationOptions, handler: handleNotificationVariables },
 			//"Drawer": null,
 			//"Dialog": null,
@@ -293,6 +306,25 @@ export const Example = () => {
 }`
 	}
 
+
+	const buildFeedbackStyles = () => {
+		let _returnString = '';
+		Object.keys(feedbackOptions).forEach((_val) => {
+			_returnString += `
+    ${_val}: ${feedbackOptions[_val]};`;
+		});
+		_returnString;
+		return `
+.custom-theme [data-epo='epo-feedback-30x'],
+.custom-theme ::part(epo-feedback-30x) { ${_returnString}
+}
+@media screen and (min-width: 1600px) {
+	.custom-theme [data-epo='epo-feedback-30x'],
+	.custom-theme ::part(epo-feedback-30x) { ${_returnString}
+	}
+}`
+	}
+
 	const handleSelectFontFamily = (param) => {
 		setFontFamily(param.value)
 	}
@@ -324,29 +356,29 @@ export const Example = () => {
 		}
 	}
 
-	const DownloadButton = ({textOutput}: { textOutput: string }) => {
-		const file = new Blob([textOutput], {type: 'text/plain'});
-	
+	const DownloadButton = ({ textOutput }: { textOutput: string }) => {
+		const file = new Blob([textOutput], { type: 'text/plain' });
+
 		return (
-				<Button theme="secondary" iconBefore='import_export'>
-					<a download="sample.txt" target="_blank" rel="noreferrer" href={URL.createObjectURL(file)} style={{
-						textDecoration: "inherit",
-						color: "inherit",
-					}}>Export</a>
-				</Button>
+			<Button theme="secondary" iconBefore='export'>
+				<a download="sample.txt" target="_blank" rel="noreferrer" href={URL.createObjectURL(file)} style={{
+					textDecoration: "inherit",
+					color: "inherit",
+				}}>Export</a>
+			</Button>
 		)
 	}
 
-	const ImportPaletteButton = ({textOutput}: { textOutput: string }) => {
-		const file = new Blob([textOutput], {type: 'text/plain'});
-	
+	const ImportPaletteButton = ({ textOutput }: { textOutput: string }) => {
+		const file = new Blob([textOutput], { type: 'text/plain' });
+
 		return (
-				<Button theme="secondary">
-					<a download="sample.txt" target="_blank" rel="noreferrer" href={URL.createObjectURL(file)} style={{
-						textDecoration: "inherit",
-						color: "inherit",
-					}}>Export</a>
-				</Button>
+			<Button theme="secondary">
+				<a download="sample.txt" target="_blank" rel="noreferrer" href={URL.createObjectURL(file)} style={{
+					textDecoration: "inherit",
+					color: "inherit",
+				}}>Export</a>
+			</Button>
 		)
 	}
 
@@ -376,13 +408,14 @@ export const Example = () => {
 	const generateAllStyles = () => {
 		return `
 ${generateBaseStyles({
-	..._variablesState(colorOptions),
-	...buildFontFamilyStyles().data,
-	...sizeOptions
-})}
+			..._variablesState(colorOptions),
+			...buildFontFamilyStyles().data,
+			...sizeOptions
+		})}
 ${addCustomPalette()}
 ${buildButtonStyles()}
-${buildNotificationStyles()}`
+${buildNotificationStyles()}
+${buildFeedbackStyles()}`
 	}
 
 	return (
@@ -409,9 +442,15 @@ ${buildNotificationStyles()}`
 
 							<DownloadButton textOutput={generateAllStyles()} />
 
-							
-							<DropdownButton
-								icon="import_export"
+							<Button
+								theme="toggle"
+								iconBefore="import"
+								onClick={() => { setActiveImports(!activeImports) }}
+							>Import</Button>
+
+
+							{/* <DropdownButton
+								icon="import"
 								theme="toggle"
 								callToClose={selectedOptionB}
 								nestedComponent={
@@ -419,19 +458,19 @@ ${buildNotificationStyles()}`
 										<Textarea resizable
 											value={customPaletteTextarea}
 											onChange={(e: any) => setCustomPaletteTextarea(e.target.value)}
-											>
+										>
 										</Textarea>
 										<Button className="mt-m ml-auto"
-										onClick={() => {
-											setCustomPalette(JSON.parse(customPaletteTextarea))
-										}}>Upload palette</Button>
+											onClick={() => {
+												setCustomPalette(JSON.parse(customPaletteTextarea))
+											}}>Upload palette</Button>
 									</div>}
 							>
 								Import Palette
 							</DropdownButton>
 
 							<DropdownButton
-								icon="import_export"
+								icon="import"
 								theme="toggle"
 								callToClose={selectedOptionB}
 								nestedComponent={
@@ -441,26 +480,26 @@ ${buildNotificationStyles()}`
 											onChange={(e: any) => setCustomThemeTextarea(e.target.value)}>
 										</Textarea>
 										<Button className="mt-m ml-auto"
-										onClick={() => {
-											const newVariables = JSON.parse(customThemeTextarea)
+											onClick={() => {
+												const newVariables = JSON.parse(customThemeTextarea)
 
-											let newTheme = {..._variablesDropdown}
-											console.log("newTheme", newTheme)
-											Object.keys(newTheme).forEach(key => {
-												console.log(key)
-												if (newVariables[key]) {
-													let newValue = newVariables[key]
-													newTheme[key] = [{id: newValue, label: newValue, before: <span style={beforeOptions(newValue)}></span>}]
-												}
-											})
-											console.log(newTheme)
+												let newTheme = { ..._variablesDropdown }
+												console.log("newTheme", newTheme)
+												Object.keys(newTheme).forEach(key => {
+													console.log(key)
+													if (newVariables[key]) {
+														let newValue = newVariables[key]
+														newTheme[key] = [{ id: newValue, label: newValue, before: <span style={beforeOptions(newValue)}></span> }]
+													}
+												})
+												console.log(newTheme)
 
-											setColorOptions(newTheme);
-										}}>Upload theme</Button>
+												setColorOptions(newTheme);
+											}}>Upload theme</Button>
 									</div>}
 							>
 								Import Theme
-							</DropdownButton>
+							</DropdownButton> */}
 
 							<div className="border border-left border-light h-75 mx-s" style={{ width: '1px' }}></div>
 
@@ -567,6 +606,54 @@ ${buildNotificationStyles()}`
 					</div>
 				</div>
 			</div>
+			<Drawer title="Imports"
+				isOpen={activeImports}
+				onClose={() => { setActiveImports(false) }}
+				onBackdropClick={() => { setActiveImports(false) }}
+				animate={false}>
+				<h2>Import custom palette</h2>
+
+				<Textarea resizable
+					value={customPaletteTextarea}
+					onChange={(e: any) => setCustomPaletteTextarea(e.target.value)}
+					placeholder={`{
+    "--itads--color-black": "#000000",
+    "--itads--color-white": "#ffffff"
+}`}
+				>
+				</Textarea>
+				<Button className="mt-m ml-auto"
+					onClick={() => {
+						setCustomPalette(JSON.parse(customPaletteTextarea))
+					}}>Upload palette</Button>
+				<h2>Import custom theme</h2>
+
+				<Textarea resizable
+					value={customThemeTextarea}
+					onChange={(e: any) => setCustomThemeTextarea(e.target.value)}
+					placeholder={`{
+    "--itads--color-black": "#000000",
+    "--itads--color-white": "#ffffff"
+}`}>
+				</Textarea>
+				<Button className="mt-m ml-auto"
+					onClick={() => {
+						const newVariables = JSON.parse(customThemeTextarea)
+
+						let newTheme = { ..._variablesDropdown }
+						console.log("newTheme", newTheme)
+						Object.keys(newTheme).forEach(key => {
+							console.log(key)
+							if (newVariables[key]) {
+								let newValue = newVariables[key]
+								newTheme[key] = [{ id: newValue, label: newValue, before: <span style={beforeOptions(newValue)}></span> }]
+							}
+						})
+						console.log(newTheme)
+
+						setColorOptions(newTheme);
+					}}>Upload theme</Button>
+			</Drawer>
 		</div>
 	);
 };

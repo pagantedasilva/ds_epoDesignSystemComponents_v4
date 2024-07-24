@@ -80,6 +80,7 @@ export const assetsNeutralVariablesTypes = {
             { label: "border-width", id: "var(--epods--border-width)" },
         ]
     },
+    others: { id: "others", label: "Others", vars: [] },
 }
 
 export const _variables = {
