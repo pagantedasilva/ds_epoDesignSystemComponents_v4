@@ -193,7 +193,7 @@ export const PanelHeadlines = ({
 				},
 				Content: {
 					style: () => ({
-						//padding: '24px',
+						padding: '24px',
 					}),
 				},
 			}}
