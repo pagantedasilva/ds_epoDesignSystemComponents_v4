@@ -13,6 +13,7 @@ export const ShowcaseOverlays = () => {
     };
 
     return (<>
+    <h2>Notification</h2>
         <div className='row mb-m'>
             <div className='col'>
                 <div className='bg p-m border border-light'>
@@ -70,6 +71,7 @@ export const ShowcaseOverlays = () => {
             <div className='col'>
             </div>
         </div>
+        <h2>Feedback</h2>
         <div className='bg p-m border border-light mb-m'>
             <Feedback
                 text={_internalData.notification.text}

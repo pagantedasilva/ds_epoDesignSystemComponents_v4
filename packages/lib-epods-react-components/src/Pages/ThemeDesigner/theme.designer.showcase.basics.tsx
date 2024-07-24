@@ -43,14 +43,16 @@ export const ShowcaseBasics = () => {
                 </div>
             </div>
         </div>        
-        <h2>DropdownButton and SplitButton</h2>
+        
         <div className='row mb-m'>
             <div className='col'>
+            <h2>DropdownButton</h2>
                 <div className='bg p-m border border-light h-100'>
                 <Basic />
                 </div>
             </div>
             <div className='col'>
+            <h2>SplitButton</h2>
                 <div className='bg p-m border border-light h-100'>
                     <LabelFromOptions />
                 </div>

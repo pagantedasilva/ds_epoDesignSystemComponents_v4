@@ -4,14 +4,16 @@ import { PlaygroundLite as RadioExample } from '../../Components/Radio-group/sto
 import { Toggle } from '../../Components/Toggle';
 import { PlaygroundLite as SliderExample } from '../../Components/Slider/storybook/Slider.pg.stories';
 import { PlaygroundLite as InputExample } from '../../Components/Input/storybook/_Playground.docs.stories';
+import { Icons } from '../../Components/Input/storybook/ThemeAndLayout.icons.docs.stories';
 
 export const ShowcaseForms = () => {
 
     return (<>
-        
+
         <div className='row mb-m'>
-            <div className='col'>
-                <div className='bg p-m border border-light'>
+            <div className='col d-flex flex-column'>
+                <h2>Checkbox</h2>
+                <div className='bg p-m border border-light flex-grow-1'>
                     <Checkbox className='mb-m' description='Optional text'>
                         Checkbox label
                     </Checkbox>
@@ -26,13 +28,15 @@ export const ShowcaseForms = () => {
                     </Checkbox>
                 </div>
             </div>
-            <div className='col'>
-                <div className='bg p-m border border-light'>{<RadioExample />}</div>
+            <div className='col d-flex flex-column'>
+                <h2>RadioGroup</h2>
+                <div className='bg p-m border border-light flex-grow-1'>{<RadioExample />}</div>
             </div>
         </div>
         <div className='row mb-m'>
-            <div className='col'>
-                <div className='bg p-m border border-light'>
+            <div className='col d-flex flex-column'>
+                <h2>Toggle</h2>
+                <div className='bg p-m border border-light flex-grow-1'>
                     <div className='mb-m'>
                         <Toggle />
                         <Toggle checked />
@@ -50,18 +54,15 @@ export const ShowcaseForms = () => {
                     </div>
                 </div>
             </div>
-            <div className='col'>
-                <div className='bg p-m mb-m border border-light'>
+            <div className='col d-flex flex-column'>
+                <h2>Slider</h2>
+                <div className='bg p-m border border-light flex-grow-1'>
                     <SliderExample range={false} value={[5]} />
                 </div>
             </div>
         </div>
-        
-        <div className='row mb-m'>
-            <div className='col'></div>
-        <div className='bg my-m p-m border border-light'> <InputExample /> </div>
-            <div className='col'>
-            </div>
-        </div>
+
+        <h2>Input</h2>
+        <div className='bg p-m border border-light flex-grow-1'> <Icons /> </div>
     </>)
 }
