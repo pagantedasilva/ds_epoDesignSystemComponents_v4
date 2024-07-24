@@ -46,7 +46,7 @@ export const Showcase = ({ activeCodeView, colorOptions, sizeOptions, buttonOpti
         return _returnString;
     }
 
-    return (<div className='col border-right bg-light  h-100 scrollable-y pt-m'>
+    return (<div className='col border-right bg-light  h-100 scrollable-y pt-m text-primary'>
         
 		<Tabs>
 			<Tab title="Basics">
