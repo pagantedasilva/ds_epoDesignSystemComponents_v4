@@ -181,7 +181,6 @@ export const argTypes = {
 		control: { type: 'boolean' },
 		defaultValue: true,
 	},
-	inverted: { table: { category: 'Experimental' } },
 	BgColor: { table: { disable: true } },
 	triggerType: { table: { disable: true } },
 	stateReducer: { table: { disable: true } },
