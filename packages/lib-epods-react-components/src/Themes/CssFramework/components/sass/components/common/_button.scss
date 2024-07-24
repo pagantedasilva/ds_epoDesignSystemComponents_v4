@@ -74,10 +74,10 @@
 /**
 * BUTTONS ---NEW---
 */
-.epo-upload-30x,
-:root ::part(epo-button-30x),
-:root ::part(epo-upload-30x),
-[data-epo='epo-button-30x'] {
+.epo-upload-#{$version},
+:root ::part(epo-button-#{$version}),
+:root ::part(epo-upload-#{$version}),
+[data-epo='epo-button-#{$version}'] {
 	--epods--font-base: var(--epods--font-secondary);
 	--epods--font-base-semibold: var(--epods--font-secondary-semibold);
 	--epods--font-base-bold: var(--epods--font-secondary-bold);
