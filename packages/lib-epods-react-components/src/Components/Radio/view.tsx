@@ -35,6 +35,7 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 					part={`epo-checkbox-${meta.version}`}
 					textDisplayMode={props.textDisplayMode}
 					size={props.size}
+					error={props.error}
 					overrides={props.overrides?.Description}
 				>
 					{props.description}

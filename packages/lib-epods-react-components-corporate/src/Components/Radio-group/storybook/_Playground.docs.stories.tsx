@@ -20,29 +20,12 @@ export const Playground = ({ size, ...args }: RadioGroupProps) => {
 	};
 
 	const radioButtonErrorDescription = () => (
-		<div
-			className={useCss({
-				marginLeft: '2px',
-				marginTop: '8px',
-				display: 'flex',
-				flexDirection: 'row',
-				color: 'var(--epods--color-signal-error-border)',
-			})}
-		>
+		<div className="d-flex align-items-center">
 			<MIcon
-				className={useCss({
-					alignSelf: 'center',
-					fontSize: '12px',
-					display: 'flex',
-					textAlign: 'center',
-					flexDirection: 'row',
-					alignItems: 'center',
-					alignContent: 'center',
-				})}
 				icon="error"
-				size="x-small"
+				size="12px"
 			/>
-			<div className={useCss({ paddingLeft: '6px', alignSelf: 'center', fontSize: '12px' })}>Warning</div>
+			<div className="ml-xs">Warning</div>
 		</div>
 	);
 
@@ -52,36 +35,12 @@ export const Playground = ({ size, ...args }: RadioGroupProps) => {
 				<Radio
 					value="1"
 					description={args.error ? radioButtonErrorDescription() : 'Correct description 1'}
-					overrides={
-						args.error
-							? {}
-							: {
-									Description: {
-										style: {
-											marginLeft: '2px',
-											marginTop: '8px',
-										},
-									},
-							  }
-					}
 				>
 					{'Medium label. Medium label.'}
 				</Radio>
 				<Radio
 					value="2"
 					description={args.error ? radioButtonErrorDescription() : 'Correct description 2'}
-					overrides={
-						args.error
-							? {}
-							: {
-									Description: {
-										style: {
-											marginLeft: '2px',
-											marginTop: '8px',
-										},
-									},
-							  }
-					}
 				>
 					{'Medium label'}
 				</Radio>
