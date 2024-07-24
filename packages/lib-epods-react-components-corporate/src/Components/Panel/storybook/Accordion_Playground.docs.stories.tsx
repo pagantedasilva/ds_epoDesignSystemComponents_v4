@@ -3,6 +3,8 @@ import { PlaceholderComponent } from '../../../../../lib-epods-react-components/
 import { PanelAccordion } from '../index';
 import { PanelProps } from '../types';
 import { argTypes } from './config/argTypes';
+import { Accordion } from '../../../../../lib-epods-react-components/lib/Components/Accordion/index';
+import { StatefulPanelAccordion } from '../PanelAccordion';
 
 export default {
 	title: 'Information/Panel/Accordion',
@@ -21,9 +23,18 @@ export const PlaygroundLite = ({ ...args }: PanelProps) => {
 				maxWidth: '876px',
 			}}
 		>
-			<PanelAccordion {...args} title="Accordion Title" headerBackground="var(--epods--panel-header-bg)">
+			<StatefulPanelAccordion {...args} title="Accordion Title" headerBackground="var(--epods--panel-header-bg)">
 				<PlaceholderComponent className="mt-0 mb-0" />
-			</PanelAccordion>
+			</StatefulPanelAccordion>
+
+			<Accordion>
+				<PanelAccordion {...args} title="Accordion Title" headerBackground="var(--epods--panel-header-bg)">
+					<PlaceholderComponent className="mt-0 mb-0" />
+				</PanelAccordion>
+				<PanelAccordion {...args} title="Accordion Title" headerBackground="var(--epods--panel-header-bg)">
+					<PlaceholderComponent className="mt-0 mb-0" />
+				</PanelAccordion>
+			</Accordion>
 		</div>
 	);
 };

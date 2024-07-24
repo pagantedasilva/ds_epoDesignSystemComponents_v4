@@ -2,11 +2,10 @@ import { MIcon } from '@epo/epods-react-components/src/Components/Icon';
 import React from 'react';
 import { Checkbox } from '../Checkbox';
 
-export const renderToggleIcon = () => (
+export const renderToggleIcon = (isExpanded?: boolean) => (
 	<MIcon
-		icon="devices_other"
+		icon={isExpanded ? 'remove' : 'add'}
 		size="medium"
-		style={{ marginRight: 'var(--epods--panel-header-padding-margin-icon)' }}
 	/>
 );
 
