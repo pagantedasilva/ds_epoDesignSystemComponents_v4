@@ -28,17 +28,13 @@ export const StatefulPanelAccordion = ({
 			}}
 			onChange={handlePanelChange}
 			headerBackground={headerBackground}
-			//title={renderTitle(title, isExpanded)}
-			title={<div className="d-flex align-items-center gap-s"><MIcon icon="devices_other"
-			size="medium" /><span>Titulo del panel</span></div>}
-			chevronPlacement='right'
-
+			title={renderTitle(title)}
+			chevronPlacement="right"
 		>
 			{children}
 		</StatefulPanel>
 	);
 };
-
 
 export const PanelAccordion = ({
 	title,
@@ -49,25 +45,16 @@ export const PanelAccordion = ({
 	children,
 	...args
 }: PanelProps & { subtitle?: string; children?: React.ReactNode }) => {
-	const [isExpanded, setIsExpanded] = useState(expanded);
-
-	const handlePanelChange = (args: { expanded: boolean }) => {
-		setIsExpanded(args.expanded);
-	};
-
 	return (
 		<Panel
 			{...args}
+			expanded={expanded}
 			overrides={{
-				ToggleIcon: { component: () => renderToggleIcon(isExpanded) },
+				ToggleIcon: { component: () => renderToggleIcon(expanded) },
 			}}
-			onChange={handlePanelChange}
 			headerBackground={headerBackground}
-			//title={renderTitle(title, isExpanded)}
-			title={<div className="d-flex align-items-center gap-s"><MIcon icon="devices_other"
-			size="medium" /><span>Titulo del panel</span></div>}
-			chevronPlacement='right'
-
+			title={renderTitle(title)}
+			chevronPlacement="right"
 		>
 			{children}
 		</Panel>

@@ -1,21 +1,24 @@
 import React from 'react';
+import { Accordion } from '../../../../../lib-epods-react-components/lib/Components/Accordion/index';
 import { PlaceholderComponent } from '../../../../../lib-epods-react-components/src/Utilities/utils/Storybook/Customs';
 import { PanelAccordion } from '../index';
+import { StatefulPanelAccordion } from '../PanelAccordion';
 import { PanelProps } from '../types';
 import { argTypes } from './config/argTypes';
-import { Accordion } from '../../../../../lib-epods-react-components/lib/Components/Accordion/index';
-import { StatefulPanelAccordion } from '../PanelAccordion';
 
 export default {
 	title: 'Information/Panel/Accordion',
 	component: PanelAccordion,
-	argTypes: argTypes,
+	argTypes: {
+		accordion: { table: { category: 'Layout' }, control: { type: 'boolean' }, defaultValue: true },
+		...argTypes,
+	},
 	args: {
 		story: 'prod',
 	},
 };
 
-export const PlaygroundLite = ({ ...args }: PanelProps) => {
+export const PlaygroundLite = ({ accordion, ...args }: PanelProps) => {
 	return (
 		<div
 			className="p-m my-0"
@@ -24,17 +27,21 @@ export const PlaygroundLite = ({ ...args }: PanelProps) => {
 			}}
 		>
 			<StatefulPanelAccordion {...args} title="Accordion Title" headerBackground="var(--epods--panel-header-bg)">
-				<PlaceholderComponent className="mt-0 mb-0" />
+				<Accordion
+					onChange={({ expanded }: any) => console.log(`Accordion expanded value=${expanded}`)}
+					accordion={accordion}
+				>
+					<PanelAccordion {...args} className="my-s" title="Accordion Title">
+						<PlaceholderComponent className="mt-0 mb-0" />
+					</PanelAccordion>
+					<PanelAccordion {...args} className="my-s" title="Accordion Title">
+						<PlaceholderComponent className="mt-0 mb-0" />
+					</PanelAccordion>
+					<PanelAccordion {...args} className="my-s" title="Accordion Title">
+						<PlaceholderComponent className="mt-0 mb-0" />
+					</PanelAccordion>
+				</Accordion>
 			</StatefulPanelAccordion>
-
-			<Accordion>
-				<PanelAccordion {...args} title="Accordion Title" headerBackground="var(--epods--panel-header-bg)">
-					<PlaceholderComponent className="mt-0 mb-0" />
-				</PanelAccordion>
-				<PanelAccordion {...args} title="Accordion Title" headerBackground="var(--epods--panel-header-bg)">
-					<PlaceholderComponent className="mt-0 mb-0" />
-				</PanelAccordion>
-			</Accordion>
 		</div>
 	);
 };

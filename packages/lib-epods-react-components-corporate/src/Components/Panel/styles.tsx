@@ -2,29 +2,13 @@ import { MIcon } from '@epo/epods-react-components/src/Components/Icon';
 import React from 'react';
 import { Checkbox } from '../Checkbox';
 
-export const renderToggleIcon = (isExpanded?: boolean) => (
-	<MIcon
-		icon={isExpanded ? 'remove' : 'add'}
-		size="medium"
-	/>
-);
+export const renderToggleIcon = (isExpanded?: boolean) => <MIcon icon={isExpanded ? 'remove' : 'add'} size="medium" />;
 
-export const renderTitle = (title?: React.ReactNode | string, isExpanded?: boolean) => (
-	<h4 className="d-flex justify-content-between align-items-center w-100 m-0">
-		<div
-			className="mr-l"
-			style={{
-				fontFamily: 'var(--epods--font-primary)',
-				fontWeight: '600',
-				fontSize: '20px',
-			}}
-		>
-			{title}
-		</div>
-		<div className="mb-0">
-			<MIcon icon={isExpanded ? 'remove' : 'add'} />
-		</div>
-	</h4>
+export const renderTitle = (title?: React.ReactNode | string) => (
+	<div className="d-flex align-items-center gap-s">
+		<MIcon icon="devices_other" size="medium" />
+		<span>{title}</span>
+	</div>
 );
 
 export const renderHeader = (
