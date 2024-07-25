@@ -42,7 +42,9 @@ describe('History with no Previous activities', () => {
 		const { container } = render(<HistoryNoEvent />);
 		expect(screen.getByText('Previous activities', { selector: 'h4' })).toBeInTheDocument();
 		const events = container.querySelectorAll('div[tabindex="0"]');
-		expect(container.querySelector(`span[data-epo="epo-badge-${meta.version}"]`)).toHaveTextContent(events.length.toString());
+		expect(container.querySelector(`span[data-epo="epo-badge-${meta.version}"]`)).toHaveTextContent(
+			events.length.toString(),
+		);
 		expect(screen.queryByText('Sort Ascending', { selector: 'button' })).not.toBeInTheDocument();
 		expect(screen.queryByText('Sort Descending', { selector: 'button' })).not.toBeInTheDocument();
 		expect(screen.queryByText('Toggle Previous activities', { selector: 'button' })).not.toBeInTheDocument();
@@ -116,7 +118,8 @@ describe('History with sort descending', () => {
 		expect(container.querySelectorAll('span[data-qa="history-date"]').length).toBe(events.length);
 	});
 
-	xtest('should render tooltip when on hover authors role', async () => { // TODO: commented for v4
+	xtest('should render tooltip when on hover authors role', async () => {
+		// TODO: commented for v4
 		const { container } = render(<HistoryWithEvents />);
 
 		expect(container.querySelector('h4[data-qa="history-label"]')).toBeInTheDocument(); //Event author
@@ -128,7 +131,7 @@ describe('History with sort descending', () => {
 			fireEvent.focus(authorRoles[0].firstElementChild);
 		}
 
-		expect(container.querySelector('div[data-epo="epo-popover-30x"]')).toBeInTheDocument();
+		expect(container.querySelector('div[data-epo="epo-popover-${meta.version}"]')).toBeInTheDocument();
 	});
 
 	test('should have overflow control styles on event author element and not on comments', () => {
