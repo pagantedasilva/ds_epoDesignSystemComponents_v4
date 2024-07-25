@@ -113,7 +113,6 @@ export const Themes = () => {
 	};
 	return (
 		<>
-			<FormControl label="Primary:">
 				<ButtonGroup
 					id="primary"
 					mode={'checkbox'}
@@ -126,8 +125,7 @@ export const Themes = () => {
 					<Button iconAfter="mode_edit">Button</Button>
 					<Button iconBefore="mode_edit"></Button>
 				</ButtonGroup>
-			</FormControl>
-			<FormControl label="Secondary:">
+			<br />
 				<ButtonGroup
 					mode={'checkbox'}
 					theme="secondary"
@@ -139,8 +137,7 @@ export const Themes = () => {
 					<Button iconAfter="mode_edit">Button</Button>
 					<Button iconBefore="mode_edit" aria-label="edit"></Button>
 				</ButtonGroup>
-			</FormControl>
-			<FormControl label="Tertiary:">
+				<br />
 				<ButtonGroup
 					mode={'checkbox'}
 					theme={'tertiary'}
@@ -152,8 +149,7 @@ export const Themes = () => {
 					<Button iconAfter="mode_edit">Button</Button>
 					<Button aria-hidden="true" iconBefore="mode_edit"></Button>
 				</ButtonGroup>
-			</FormControl>
-			<FormControl label="Toggle:">
+				<br />
 				<ButtonGroup
 					mode={'checkbox'}
 					theme="toggle"
@@ -165,7 +161,6 @@ export const Themes = () => {
 					<Button iconAfter="mode_edit">Button</Button>
 					<Button aria-hidden="true" iconBefore="mode_edit"></Button>
 				</ButtonGroup>
-			</FormControl>
 		</>
 	);
 };
