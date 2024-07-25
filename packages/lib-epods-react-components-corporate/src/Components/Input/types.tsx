@@ -1,4 +1,4 @@
-import { InputProps as BaseInputProps } from '@epo/epods-react-components-neutral/src/Components/Input';
+import { InputProps as BaseInputProps } from '@epo/epods-react-components/src/Components/Input';
 
 export type InputProps = Omit<
 	BaseInputProps,
@@ -7,7 +7,6 @@ export type InputProps = Omit<
 	| 'iconBefore'
 	| 'iconAfter'
 	| 'warning'
-	| 'clearable'
 	| 'disableClearTooltip'
 	| 'size'
 	| 'clearTooltipPlacement'

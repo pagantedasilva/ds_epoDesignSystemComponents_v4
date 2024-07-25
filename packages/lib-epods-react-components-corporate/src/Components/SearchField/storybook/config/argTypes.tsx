@@ -167,8 +167,8 @@ export const argTypes = {
 	// 	defaultValue: false,
 	// 	control: { type: 'boolean' },
 	// },
-	// size: {
-	// 	description: 'Defines the size of the component based on a list of presets',
+	// variant: {
+	// 	description: 'Defines the variant of the component based on a list of presets',
 	// 	table: {
 	// 		category: 'Theme and layout',
 	// 		type: {

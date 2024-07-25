@@ -1,27 +1,64 @@
-import React from 'react';
+import React, { useState } from 'react';
 
 import { SearchFieldProps } from './types';
-import { rootStyles, inputRootStyles, buttonRootStyles } from './styles';
+import { iconVariant, iconColor, rootStyles, inputRootStyles, buttonRootStyles } from './styles';
 import { Input } from '../Input';
 import { Button } from '../Button';
 import { useStyletron } from '@epo/epods-react-components/src/Themes';
+import { MIcon } from '@epo/epods-react-components/src/Components/Icon';
 
 export const SearchField = React.forwardRef((props: SearchFieldProps & { onlyIcon?: boolean }, ref) => {
-	const { size = 'medium', ...rest } = props;
+	const { variant = 'medium', buttonIcon = 'search', disabled = false, onSearch, ...rest } = props;
 	const [css] = useStyletron();
 
+	const [value, setValue] = useState('');
+
+	const onSearchTrigger = e => {
+		if (onSearch && value) {
+			onSearch(value, e);
+		}
+	};
+
+	const inputChangeHandler = e => {
+		setValue(e.target.value);
+	};
+
+	const keyPressHandler = e => {
+		if (e.key === 'Enter') {
+			onSearchTrigger(e);
+		}
+	};
+
 	return (
-		<div className={css({ ...rootStyles })}>
+		<div className={css({ ...rootStyles(props) })}>
 			<Input
-				{...rest}
+				clearable
+				{...rest} //REMOVE probably
+				disabled={disabled}
+				value={value}
+				onChange={inputChangeHandler}
+				onKeyPress={keyPressHandler}
 				overrides={{
 					Root: {
-						style: { ...inputRootStyles },
+						style: { ...inputRootStyles(props) },
 					},
 					// Input: { style: { ...inputRootStyles } },
 				}}
 			/>
-			<Button onlyIcon iconAfter="search" overrides={{ Root: { style: { ...buttonRootStyles } } }} />
+			<Button
+				onlyIcon
+				iconAfter="search"
+				disabled={disabled}
+				onClick={onSearchTrigger}
+				overrides={{
+					BaseButton: { style: { ...buttonRootStyles(props) } },
+					EndEnhancer: {
+						component: () => (
+							<MIcon icon={buttonIcon} variant={iconVariant(props.variant)} color={iconColor(props)} />
+						),
+					},
+				}}
+			/>
 		</div>
 	);
 });
