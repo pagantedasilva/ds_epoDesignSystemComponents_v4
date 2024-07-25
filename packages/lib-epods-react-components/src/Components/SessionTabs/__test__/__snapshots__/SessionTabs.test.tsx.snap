@@ -150,7 +150,7 @@ exports[`SessionTabs component is rendered with default props 1`] = `
           data-testid="add-new-session-link-container"
         >
           <button
-            class="epo_cl epo_be epo_bd epo_cm epo_cn epo_co epo_cp epo_cq epo_cr epo_cs epo_ct epo_cu epo_ai epo_cv epo_cw epo_cx epo_cy epo_cz epo_d0 epo_d1 epo_d2 epo_d3 epo_d4 epo_d5 epo_d6 epo_d7 epo_d8 epo_d9 epo_ax epo_da epo_db epo_dc epo_b3 epo_dd epo_de epo_df epo_cc epo_cd epo_cb epo_ce epo_dg epo_dh epo_di epo_dj epo_dk epo_dl epo_dm epo_dn epo_do epo_dp epo_dq epo_ba epo_dr epo_bg epo_ds epo_ak epo_dt epo_du epo_dv epo_dw epo_dx epo_dy epo_dz epo_e0 epo_e1 epo_e2 epo_e3"
+            class="epo_cl epo_be epo_bd epo_cm epo_cn epo_co epo_cp epo_cq epo_cr epo_cs epo_ct epo_cu epo_ai epo_cv epo_cw epo_cx epo_cy epo_cz epo_d0 epo_d1 epo_d2 epo_d3 epo_d4 epo_d5 epo_d6 epo_d7 epo_d8 epo_d9 epo_ax epo_da epo_db epo_dc epo_dd epo_de epo_df epo_dg epo_cc epo_cd epo_cb epo_ce epo_dh epo_di epo_dj epo_dk epo_dl epo_dm epo_dn epo_do epo_dp epo_dq epo_dr epo_ba epo_ds epo_bg epo_dt epo_ak epo_du epo_dv epo_dw epo_dx epo_dy epo_dz epo_e0 epo_e1 epo_e2 epo_e3 epo_e4"
             data-baseweb="button"
             data-epo="epo-button-30x"
             data-testid="add-new-session-link"
@@ -159,11 +159,11 @@ exports[`SessionTabs component is rendered with default props 1`] = `
             theme="tertiary-phantom"
           >
             <div
-              class="epo_ae epo_e4 epo_e5"
+              class="epo_ae epo_e5 epo_e6"
             >
               <i
                 aria-hidden="false"
-                class="undefined epo_e6 epo_e7 epo_e8 epo_e9 epo_ea epo_eb epo_ec epo_ed epo_e5 epo_ee epo-icons icon-add"
+                class="undefined epo_e7 epo_e8 epo_e9 epo_ea epo_eb epo_ec epo_ed epo_ee epo_e6 epo_ef epo-icons icon-add"
               />
             </div>
             New tab
@@ -191,7 +191,7 @@ exports[`SessionTabs component should render with compact size 1`] = `
       id="tabs-next-popover-mount-node"
     />
     <div
-      class="epo_ae epo_eh epo_ag epo_ah epo_ai"
+      class="epo_ae epo_ei epo_ag epo_ah epo_ai"
       data-epo="epo-tabs-session-root-30x"
     >
       <div
@@ -229,7 +229,7 @@ exports[`SessionTabs component should render with compact size 1`] = `
                   data-testid="session-tabs-tab"
                 >
                   <div
-                    class="epo_b3 epo_eg epo_b5 epo_b6 epo_b7"
+                    class="epo_b3 epo_eh epo_b5 epo_b6 epo_b7"
                     data-testid="session-tabs-menu-input-container"
                   >
                     <span
@@ -258,7 +258,7 @@ exports[`SessionTabs component should render with compact size 1`] = `
                   data-testid="session-tabs-tab"
                 >
                   <div
-                    class="epo_b3 epo_eg epo_b5 epo_b6 epo_b7"
+                    class="epo_b3 epo_eh epo_b5 epo_b6 epo_b7"
                     data-testid="session-tabs-menu-input-container"
                   >
                     <span
@@ -287,7 +287,7 @@ exports[`SessionTabs component should render with compact size 1`] = `
                   data-testid="session-tabs-tab"
                 >
                   <div
-                    class="epo_b3 epo_eg epo_b5 epo_b6 epo_b7"
+                    class="epo_b3 epo_eh epo_b5 epo_b6 epo_b7"
                     data-testid="session-tabs-menu-input-container"
                   >
                     <span
@@ -329,7 +329,7 @@ exports[`SessionTabs component should render with compact size 1`] = `
           data-testid="add-new-session-link-container"
         >
           <button
-            class="epo_cl epo_be epo_bd epo_cm epo_cn epo_co epo_cp epo_cq epo_cr epo_cs epo_ct epo_cu epo_ai epo_cv epo_cw epo_cx epo_cy epo_cz epo_d0 epo_d1 epo_d2 epo_d3 epo_d4 epo_d5 epo_d6 epo_d7 epo_d8 epo_d9 epo_ax epo_da epo_db epo_dc epo_b3 epo_dd epo_de epo_df epo_cc epo_cd epo_cb epo_ce epo_dg epo_dh epo_di epo_dj epo_dk epo_dl epo_dm epo_dn epo_do epo_dp epo_dq epo_ba epo_dr epo_bg epo_ds epo_ak epo_dt epo_du epo_dv epo_dw epo_dx epo_dy epo_dz epo_e0 epo_e1 epo_e2 epo_e3"
+            class="epo_cl epo_be epo_bd epo_cm epo_cn epo_co epo_cp epo_cq epo_cr epo_cs epo_ct epo_cu epo_ai epo_cv epo_cw epo_cx epo_cy epo_cz epo_d0 epo_d1 epo_d2 epo_d3 epo_d4 epo_d5 epo_d6 epo_d7 epo_d8 epo_d9 epo_ax epo_da epo_db epo_dc epo_dd epo_de epo_df epo_dg epo_cc epo_cd epo_cb epo_ce epo_dh epo_di epo_dj epo_dk epo_dl epo_dm epo_dn epo_do epo_dp epo_dq epo_dr epo_ba epo_ds epo_bg epo_dt epo_ak epo_du epo_dv epo_dw epo_dx epo_dy epo_dz epo_e0 epo_e1 epo_e2 epo_e3 epo_e4"
             data-baseweb="button"
             data-epo="epo-button-30x"
             data-testid="add-new-session-link"
@@ -338,11 +338,11 @@ exports[`SessionTabs component should render with compact size 1`] = `
             theme="tertiary-phantom"
           >
             <div
-              class="epo_ae epo_e4 epo_e5"
+              class="epo_ae epo_e5 epo_e6"
             >
               <i
                 aria-hidden="false"
-                class="undefined epo_e6 epo_e7 epo_e8 epo_e9 epo_ea epo_eb epo_ec epo_ed epo_e5 epo_ee epo-icons icon-add"
+                class="undefined epo_e7 epo_e8 epo_e9 epo_ea epo_eb epo_ec epo_ed epo_ee epo_e6 epo_ef epo-icons icon-add"
               />
             </div>
             New tab
@@ -370,7 +370,7 @@ exports[`SessionTabs component should render with mini size 1`] = `
       id="tabs-next-popover-mount-node"
     />
     <div
-      class="epo_ae epo_ef epo_ag epo_ah epo_ai"
+      class="epo_ae epo_eg epo_ag epo_ah epo_ai"
       data-epo="epo-tabs-session-root-30x"
     >
       <div
@@ -408,7 +408,7 @@ exports[`SessionTabs component should render with mini size 1`] = `
                   data-testid="session-tabs-tab"
                 >
                   <div
-                    class="epo_b3 epo_eg epo_b5 epo_b6 epo_b7"
+                    class="epo_b3 epo_eh epo_b5 epo_b6 epo_b7"
                     data-testid="session-tabs-menu-input-container"
                   >
                     <span
@@ -437,7 +437,7 @@ exports[`SessionTabs component should render with mini size 1`] = `
                   data-testid="session-tabs-tab"
                 >
                   <div
-                    class="epo_b3 epo_eg epo_b5 epo_b6 epo_b7"
+                    class="epo_b3 epo_eh epo_b5 epo_b6 epo_b7"
                     data-testid="session-tabs-menu-input-container"
                   >
                     <span
@@ -466,7 +466,7 @@ exports[`SessionTabs component should render with mini size 1`] = `
                   data-testid="session-tabs-tab"
                 >
                   <div
-                    class="epo_b3 epo_eg epo_b5 epo_b6 epo_b7"
+                    class="epo_b3 epo_eh epo_b5 epo_b6 epo_b7"
                     data-testid="session-tabs-menu-input-container"
                   >
                     <span
@@ -508,7 +508,7 @@ exports[`SessionTabs component should render with mini size 1`] = `
           data-testid="add-new-session-link-container"
         >
           <button
-            class="epo_cl epo_be epo_bd epo_cm epo_cn epo_co epo_cp epo_cq epo_cr epo_cs epo_ct epo_cu epo_ai epo_cv epo_cw epo_cx epo_cy epo_cz epo_d0 epo_d1 epo_d2 epo_d3 epo_d4 epo_d5 epo_d6 epo_d7 epo_d8 epo_d9 epo_ax epo_da epo_db epo_dc epo_b3 epo_dd epo_de epo_df epo_cc epo_cd epo_cb epo_ce epo_dg epo_dh epo_di epo_dj epo_dk epo_dl epo_dm epo_dn epo_do epo_dp epo_dq epo_ba epo_dr epo_bg epo_ds epo_ak epo_dt epo_du epo_dv epo_dw epo_dx epo_dy epo_dz epo_e0 epo_e1 epo_e2 epo_e3"
+            class="epo_cl epo_be epo_bd epo_cm epo_cn epo_co epo_cp epo_cq epo_cr epo_cs epo_ct epo_cu epo_ai epo_cv epo_cw epo_cx epo_cy epo_cz epo_d0 epo_d1 epo_d2 epo_d3 epo_d4 epo_d5 epo_d6 epo_d7 epo_d8 epo_d9 epo_ax epo_da epo_db epo_dc epo_dd epo_de epo_df epo_dg epo_cc epo_cd epo_cb epo_ce epo_dh epo_di epo_dj epo_dk epo_dl epo_dm epo_dn epo_do epo_dp epo_dq epo_dr epo_ba epo_ds epo_bg epo_dt epo_ak epo_du epo_dv epo_dw epo_dx epo_dy epo_dz epo_e0 epo_e1 epo_e2 epo_e3 epo_e4"
             data-baseweb="button"
             data-epo="epo-button-30x"
             data-testid="add-new-session-link"
@@ -517,11 +517,11 @@ exports[`SessionTabs component should render with mini size 1`] = `
             theme="tertiary-phantom"
           >
             <div
-              class="epo_ae epo_e4 epo_e5"
+              class="epo_ae epo_e5 epo_e6"
             >
               <i
                 aria-hidden="false"
-                class="undefined epo_e6 epo_e7 epo_e8 epo_e9 epo_ea epo_eb epo_ec epo_ed epo_e5 epo_ee epo-icons icon-add"
+                class="undefined epo_e7 epo_e8 epo_e9 epo_ea epo_eb epo_ec epo_ed epo_ee epo_e6 epo_ef epo-icons icon-add"
               />
             </div>
             New tab
