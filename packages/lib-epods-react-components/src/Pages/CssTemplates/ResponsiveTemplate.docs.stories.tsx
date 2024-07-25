@@ -1,5 +1,6 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { ResponsiveLayout, ResponsiveLayoutProps } from './ResponsiveLayout/index';
+import { Button } from '../../Components/index';
 
 export default {
 	title: 'CssTemplate/ResponsiveTemplate',
@@ -32,16 +33,35 @@ export default {
 	},
 };
 
-const Template = (args: ResponsiveLayoutProps) => (
-	<div>
-		<ResponsiveLayout {...args} />
-	</div>
-);
+const Template = () => {
+	const [content, setContent] = useState<'content' | 'sideContent'>('content');
+
+	return (
+		<div>
+			<ResponsiveLayout
+				headerTitle="This is a title"
+				sideBarContent={
+					<div style={{ height: '4000px' }}>
+						<p className="mt-0 ">This is the sidebar</p>
+					</div>
+				}
+				primaryContent={
+					<div style={{ height: '4000px' }}>
+						<p className="mt-0 ">This is the primary content</p>
+						<Button onClick={() => setContent('sideContent')}>Move to secondary content</Button>
+					</div>
+				}
+				secondaryContent={
+					<div style={{ height: '4000px' }}>
+						<p className="mt-0 ">This is the secondary content</p>
+						<Button onClick={() => setContent('content')}>Move to primary content</Button>
+					</div>
+				}
+				changeContent={content}
+			/>
+		</div>
+	);
+};
 
 export const ResponsiveTemplate = Template.bind({});
-ResponsiveTemplate.args = {
-	headerTitle: 'This is a title',
-	sideBarContent: <p className="p-m">This is the sidebar</p>,
-	primaryContent: <p className="p-m">This is the primary content</p>,
-	secondaryContent: <p className="p-m">This is the secondary content</p>,
-};
+ResponsiveTemplate.args = {};

@@ -18,6 +18,10 @@ export interface ISharedOwnProps {
 	 * The secondary content to be displayed in the layout.
 	 */
 	secondaryContent?: ReactNode;
+	/**
+	 * changeContent
+	 */
+	changeContent?: 'content' | 'sideContent'
 }
 
 /**
