@@ -1,8 +1,8 @@
-import { BaseCustomProps } from '@epo/epods-react-components/src/Utilities/types/SharedProps';
+import { InputProps } from '@epo/epods-react-components/lib/Components/Input';
 
-export type SearchFieldProps = BaseCustomProps & {
-	variant?: 'medium' | 'large';
+export type SearchFieldProps = Omit<InputProps, 'size'> & {
+	size?: 'medium' | 'large';
 	buttonIcon?: string;
-	disabled?: boolean;
 	onSearch?: (value: string, event?: Event) => void;
+	onClearClick: () => void;
 };

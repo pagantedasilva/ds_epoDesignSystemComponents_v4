@@ -6,9 +6,19 @@ import { Input } from '../Input';
 import { Button } from '../Button';
 import { useStyletron } from '@epo/epods-react-components/src/Themes';
 import { MIcon } from '@epo/epods-react-components/src/Components/Icon';
+import { CancelIconComponent } from '../../Utilities/Components/CancelComponent';
 
 export const SearchField = React.forwardRef((props: SearchFieldProps & { onlyIcon?: boolean }, ref) => {
-	const { variant = 'medium', buttonIcon = 'search', disabled = false, onSearch, ...rest } = props;
+	const {
+		size = 'medium',
+		buttonIcon = 'search',
+		disabled = false,
+		onSearch,
+		onClearClick,
+		clearTooltipPlacement = 'right',
+		disableClearTooltip = false,
+		...rest
+	} = props;
 	const [css] = useStyletron();
 
 	const [value, setValue] = useState('');
@@ -32,15 +42,33 @@ export const SearchField = React.forwardRef((props: SearchFieldProps & { onlyIco
 	return (
 		<div className={css({ ...rootStyles(props) })}>
 			<Input
+				ref={ref}
 				clearable
 				{...rest} //REMOVE probably
 				disabled={disabled}
 				value={value}
 				onChange={inputChangeHandler}
 				onKeyPress={keyPressHandler}
+				disableFocusRing
 				overrides={{
 					Root: {
-						style: { ...inputRootStyles(props) },
+						style: overrideArgs => {
+							return { ...inputRootStyles(props, overrideArgs) };
+						},
+					},
+					ClearIcon: {
+						component: ({ ...args }: any) => (
+							<CancelIconComponent
+								disableClearTooltip={disableClearTooltip}
+								tooltipContent="Clear"
+								placement={clearTooltipPlacement || 'auto'}
+								{...args}
+								onClick={e => {
+									args.onClick(e);
+									onClearClick && onClearClick(e);
+								}}
+							/>
+						),
 					},
 					// Input: { style: { ...inputRootStyles } },
 				}}
@@ -51,10 +79,14 @@ export const SearchField = React.forwardRef((props: SearchFieldProps & { onlyIco
 				disabled={disabled}
 				onClick={onSearchTrigger}
 				overrides={{
-					BaseButton: { style: { ...buttonRootStyles(props) } },
+					BaseButton: {
+						style: overrideArgs => {
+							return { ...buttonRootStyles(props, overrideArgs) };
+						},
+					},
 					EndEnhancer: {
-						component: () => (
-							<MIcon icon={buttonIcon} variant={iconVariant(props.variant)} color={iconColor(props)} />
+						component: overrideArgs => (
+							<MIcon icon={buttonIcon} size={iconVariant(size)} color={iconColor(props)} />
 						),
 					},
 				}}

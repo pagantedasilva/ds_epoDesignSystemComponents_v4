@@ -5,11 +5,11 @@ import { SearchFieldProps } from './types';
 export const iconVariant = variant => (variant === 'large' ? '36px' : '24px');
 
 export const iconColor = props => {
-	if (props.disabled && props.variant === 'large') {
+	if (props.disabled && props.size === 'large') {
 		return 'var(--epods--color-corporate-cool-grey-97)';
-	} else if (props.disabled && !(props.variant === 'large')) {
+	} else if (props.disabled && props.size !== 'large') {
 		return 'var(--epods--color-corporate-cool-grey-73)';
-	} else if (props.variant === 'large') {
+	} else if (props.size === 'large') {
 		return 'var(--epods--color-corporate-cool-grey-97)';
 	} else {
 		return 'var(--epods--color-corporate-cool-grey-15)';
@@ -18,7 +18,7 @@ export const iconColor = props => {
 
 export const rootStyles = (props: SearchFieldProps): StyleObject => {
 	return {
-		...(props.variant === 'large'
+		...(props.size === 'large'
 			? {
 					height: '52px',
 			  }
@@ -26,6 +26,13 @@ export const rootStyles = (props: SearchFieldProps): StyleObject => {
 					height: '36px',
 			  }),
 		display: 'flex',
+		borderRadius: '4px',
+		':focus-within': {
+			outline: 'solid 1px var(--epods--color-corporate-focus-inverted)',
+			outlineOffset: '-1px',
+			boxShadow:
+				'0 0 0px 4px var(--epods--color-corporate-focus), 0 0 0px 1px var(--epods--color-corporate-focus-inverted)',
+		},
 	};
 };
 
@@ -40,7 +47,8 @@ export const rootStyles = (props: SearchFieldProps): StyleObject => {
 // 	paddingBottom: 'var(--epods--SearchField-padding-y)',
 // };
 
-export const inputRootStyles = (props: SearchFieldProps): StyleObject => {
+export const inputRootStyles = (props: SearchFieldProps, overrideArgs: any): StyleObject => {
+	const { $isFocused } = overrideArgs;
 	return {
 		height: '100%',
 		borderTopRightRadius: 0,
@@ -59,22 +67,23 @@ const inputBorderColorStyles = (props: SearchFieldProps): StyleObject => {
 	};
 };
 
-export const buttonRootStyles = (props: SearchFieldProps): StyleObject => {
+export const buttonRootStyles = (props: SearchFieldProps, overrideArgs: any): StyleObject => {
 	return {
+		zIndex: '-1',
 		height: '100%',
 		borderBottomLeftRadius: 0,
 		borderTopLeftRadius: 0,
-		...(props.variant === 'large' ? { minWidth: '52px' } : { minWidth: '36px' }),
+		...(props.size === 'large' ? { minWidth: '52px' } : { minWidth: '36px' }),
 		...buttonBackgroundColorStyles(props),
 	};
 };
 
 const buttonBackgroundColorStyles = props => {
-	if (props.disabled && props.variant === 'large') {
+	if (props.disabled && props.size === 'large') {
 		return { backgroundColor: 'var(--epods--color-corporate-primary-blue-88)' };
-	} else if (props.disabled && !(props.variant === 'large')) {
+	} else if (props.disabled && !(props.size === 'large')) {
 		return { backgroundColor: 'var(--epods--color-corporate-cool-grey-97) !important' };
-	} else if (props.variant === 'large') {
+	} else if (props.size === 'large') {
 		return { backgroundColor: 'var(--epods--color-corporate-primary-blue-40)' };
 	} else {
 		return { backgroundColor: 'var(--epods--color-corporate-cool-grey-78)' };
