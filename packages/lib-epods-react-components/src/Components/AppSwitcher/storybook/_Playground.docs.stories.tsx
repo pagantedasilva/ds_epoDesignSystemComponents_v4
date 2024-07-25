@@ -1,4 +1,4 @@
-import { ArgsTable, Primary, PRIMARY_STORY } from '@storybook/addon-docs/blocks';
+import { ArgsTable, Primary, PRIMARY_STORY } from '@storybook/addon-docs';
 import React, { useState } from 'react';
 import { AppSwitcher } from '..';
 import { Decorator } from '../../../Utilities/Storybook/DocsDecorator';
@@ -26,7 +26,7 @@ export default {
 	},
 };
 
-export const PlaygroundLite = args => {
+export const PlaygroundLite = (args) => {
 	const [openDrawer, setOpenDrawer] = useState(false);
 	const [isOpenPPG, setIsOpenPPG] = React.useState<boolean>(false);
 	const spanRefPPG = React.useRef(null);
@@ -55,7 +55,7 @@ export const PlaygroundLite = args => {
 						<div>
 							<AppSwitcher
 								{...args}
-								onStateChange={newUserData => onUserStateChange(newUserData)}
+								onStateChange={(newUserData) => onUserStateChange(newUserData)}
 								dragOverlayZIndex={1142}
 							></AppSwitcher>
 						</div>
@@ -72,7 +72,7 @@ export const PlaygroundLite = args => {
 					Reset persistency
 				</Button>
 			</div>
-			<AppSwitcher {...args} onStateChange={newUserData => onUserStateChange(newUserData)}></AppSwitcher>
+			<AppSwitcher {...args} onStateChange={(newUserData) => onUserStateChange(newUserData)}></AppSwitcher>
 			<Drawer
 				noLateralMargins
 				mountNode={spanRef?.current || undefined}
@@ -91,7 +91,7 @@ export const PlaygroundLite = args => {
 			>
 				<AppSwitcher
 					{...args}
-					onStateChange={newUserData => onUserStateChange(newUserData)}
+					onStateChange={(newUserData) => onUserStateChange(newUserData)}
 					dragOverlayZIndex={1042}
 				></AppSwitcher>
 			</Drawer>
@@ -100,7 +100,7 @@ export const PlaygroundLite = args => {
 	);
 };
 
-export const CustomApplicationList = args => {
+export const CustomApplicationList = (args) => {
 	const projects: ProjectData[] = [
 		{
 			id: 1,
@@ -183,8 +183,7 @@ export const CustomApplicationList = args => {
 			id: 12,
 			label: 'Success Factors',
 			icon: `SuccesFactorsLogo`,
-			url:
-				'https://performancemanager5.successfactors.eu/saml2/Login?company=EPO&RelayState=/login%3Fcompany%3DEPO',
+			url: 'https://performancemanager5.successfactors.eu/saml2/Login?company=EPO&RelayState=/login%3Fcompany%3DEPO',
 			iconSource: 'SVG',
 		},
 		{

@@ -3,7 +3,7 @@ import React, { useEffect, useImperativeHandle, useRef, useState } from 'react';
 import { PLACEMENT } from 'baseui/popover';
 const Highlighter = require('react-highlight-words');
 
-import * as meta from '../../meta-data.json';
+import meta from '../../meta-data.json';
 
 import { useStyletron } from '../../Themes';
 import { Button } from '../Button';
@@ -32,7 +32,7 @@ import { MIcon } from '../Icon';
  * List is open onFocus, onChange, onClick (case of error state) or using Arrow up/down
  * The cursor has to stay always in the input
  * The highlight item is not always done (see below)
- * 	- no highliht (-1) when there is an empty string
+ * 	- no highlight (-1) when there is an empty string
  *  - highlight is done when there is a match and an input value
  *  - Arrow down will highlight the 1st item of the list then another key down move down
  * Filtering (ON/OFF) is not always activ (filter the items list based on input match)

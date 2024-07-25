@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { Dialog, DialogProps } from '..';
 import { Button } from '../../Button';
 import { DialogFooter } from '..';
-import { Primary, ArgsTable, PRIMARY_STORY } from '@storybook/addon-docs/blocks';
+import { Primary, ArgsTable, PRIMARY_STORY } from '@storybook/addon-docs';
 import { PlaceholderComponent, playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
 import { Link } from '../../Link';
 import { DialogBody } from '../view';
@@ -27,10 +27,16 @@ export const CorporateDialog = () => {
 	return (
 		<div className="p-s">
 			<Button onClick={() => setIsOpenFooter(true)}>Open dialog</Button>
-			<Dialog header="Dialog header title" isOpen={isOpenFooter} onClose={() => setIsOpenFooter(false)}
+			<Dialog
+				header="Dialog header title"
+				isOpen={isOpenFooter}
+				onClose={() => setIsOpenFooter(false)}
 				autofocus={false}
-				focusLock={false}>
-				<DialogBody><PlaceholderComponent /></DialogBody>
+				focusLock={false}
+			>
+				<DialogBody>
+					<PlaceholderComponent />
+				</DialogBody>
 				<DialogFooter>
 					<Link as="button" onClick={() => setIsOpenFooter(false)} className="mr-auto">
 						Read more

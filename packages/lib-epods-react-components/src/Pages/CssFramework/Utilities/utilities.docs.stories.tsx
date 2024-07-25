@@ -1,10 +1,9 @@
 import React from 'react';
 
-import { Title, Subtitle, Description, Primary, ArgsTable, Stories, PRIMARY_STORY } from '@storybook/addon-docs';
-import { Column, DataTable } from '../../../Components/Data-table';
-import { dataClasses } from './utilities_table.min';
+import { DataTable } from '../../../Components/Data-table';
 import { Input } from '../../../Components/Input';
-import { Button } from '../../../Components/Button';
+import { dataClasses } from './utilities_table.min';
+import { Column } from '../../../Components/Column';
 export default {
 	title: 'CssFramework/Utilities',
 	parameters: {
@@ -29,7 +28,7 @@ export default {
 	},
 };
 
-const CodeTemplate = props => {
+const CodeTemplate = (props) => {
 	const [openDetail, setOpenDetail] = React.useState<any>(false);
 	return (
 		<>
@@ -78,7 +77,7 @@ export const Utilities = () => {
 		</>
 	);
 
-	const nameTemplate = value => {
+	const nameTemplate = (value) => {
 		return (
 			<>
 				<span className="p-column-title">Name</span>
@@ -96,14 +95,14 @@ export const Utilities = () => {
 			globalFilter={globalFilter}
 			emptyMessage="No classnames found"
 			paginatorTemplate={'Label'}
-			rowsPerPage={25}
+			rows={25}
 			alwaysShowPaginator={true}
 			paginator={true}
 			tableClassName="table-layout-auto"
 			className="w-auto"
 		>
 			<Column field="label" header="Class name" body={nameTemplate} />
-			<Column field="definition" header="Class definition" body={value => <CodeTemplate value={value} />} />
+			<Column field="definition" header="Class definition" body={(value) => <CodeTemplate value={value} />} />
 		</DataTable>
 	);
 };

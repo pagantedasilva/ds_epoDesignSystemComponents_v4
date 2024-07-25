@@ -1,4 +1,4 @@
-import { Primary } from '@storybook/addon-docs/blocks';
+import { Primary } from '@storybook/addon-docs';
 import React, { useState } from 'react';
 import { ContextMenu, ContextMenuItem, TagSubMenu, useContextMenu } from '..';
 import { ArrowDirection, FocusManager } from '../../../Lib/FocusManager';
@@ -37,37 +37,36 @@ export default {
 	},
 };
 
-
 const ColorSelectorOption = React.memo(({ onSave, ..._aprops }: any) => {
 	const [css] = useStyletron();
 
 	const initialTags = [
-		{ name: 'Tag 1', color: 'tomato', },
-		{ name: 'Tag 2', color: 'brown', },
-		{ name: 'Tag 3', color: 'teal', },
-		{ name: 'Tag 4', color: 'violet', },
-		{ name: 'Tag 5', color: 'red', },
-		{ name: 'Tag 6', color: 'gray', },
-		{ name: 'Tag 7', color: 'cornflowerblue', },
-		{ name: 'Tag 8', color: 'orange', },
-		{ name: 'Tag 9', color: 'purple', },
-		{ name: 'Tag 10', color: 'cadetblue', },
+		{ name: 'Tag 1', color: 'tomato' },
+		{ name: 'Tag 2', color: 'brown' },
+		{ name: 'Tag 3', color: 'teal' },
+		{ name: 'Tag 4', color: 'violet' },
+		{ name: 'Tag 5', color: 'red' },
+		{ name: 'Tag 6', color: 'gray' },
+		{ name: 'Tag 7', color: 'cornflowerblue' },
+		{ name: 'Tag 8', color: 'orange' },
+		{ name: 'Tag 9', color: 'purple' },
+		{ name: 'Tag 10', color: 'cadetblue' },
 	];
 
 	const [tags, setTags] = useState(initialTags);
-	const [val, setVal] = useState<any>("Color Selector");
-	const [valCode, setValCode] = useState<any>("Color Code");
+	const [val, setVal] = useState<any>('Color Selector');
+	const [valCode, setValCode] = useState<any>('Color Code');
 
 	const handleClick = (e: any, data: any) => {
-		onSave && onSave(data.color)
-		setVal(data.name)
-		setValCode(data.color)
+		onSave && onSave(data.color);
+		setVal(data.name);
+		setValCode(data.color);
 	};
 	const handleCreateTag = (tagName: string, tagColor: string) => {
 		setTags([...tags, { name: tagName, color: tagColor }]);
-		onSave && onSave(tagColor)
-		setVal(tagName)
-		setValCode(tagColor)
+		onSave && onSave(tagColor);
+		setVal(tagName);
+		setValCode(tagColor);
 	};
 
 	return (
@@ -75,22 +74,27 @@ const ColorSelectorOption = React.memo(({ onSave, ..._aprops }: any) => {
 			<div style={{ width: '200px' }}></div>
 			<FocusManager direction={ArrowDirection.UpDown}>
 				<ContextMenuItem>
-				<ReactFocusLock persistentFocus autoFocus>
-					<Item
-						id="colorpicker"
-						label={<div className="d-flex align-items-center">
-							<MIcon icon="palette" color={valCode || 'inherit'} className="mr-s" />
-							{val}
-						</div>}
-						customActions={<DropdownButton
-							size="mini"
-							theme="tertiary-phantom"
-							buttonClassName="mr-xs force-square-height-based"
-							focusInset
-							nestedComponent={<TagSubMenu tags={tags} onClick={handleClick} onCreateTag={handleCreateTag} />}
-						/>}
-
-					/>
+					<ReactFocusLock persistentFocus autoFocus>
+						<Item
+							id="colorpicker"
+							label={
+								<div className="d-flex align-items-center">
+									<MIcon icon="palette" color={valCode || 'inherit'} className="mr-s" />
+									{val}
+								</div>
+							}
+							customActions={
+								<DropdownButton
+									size="mini"
+									theme="tertiary-phantom"
+									buttonClassName="mr-xs force-square-height-based"
+									focusInset
+									nestedComponent={
+										<TagSubMenu tags={tags} onClick={handleClick} onCreateTag={handleCreateTag} />
+									}
+								/>
+							}
+						/>
 					</ReactFocusLock>
 				</ContextMenuItem>
 			</FocusManager>
@@ -100,17 +104,21 @@ const ColorSelectorOption = React.memo(({ onSave, ..._aprops }: any) => {
 
 export const ColourSelector = () => {
 	const { menuProps, onContextMenu, visibleOnPosition } = useContextMenu({ onShow, onHide });
-	const contextualRef = React.useRef<any>()
-	function onShow() { }
-	function onHide() { contextualRef.current.focus() }
+	const contextualRef = React.useRef<any>();
+	function onShow() {}
+	function onHide() {
+		contextualRef.current.focus();
+	}
 
-	const [toast, setToast] = useState<any>("");
+	const [toast, setToast] = useState<any>('');
 
 	return (
 		<div style={{ height: '550px' }}>
-			<h4 style={{ color: toast }} tabIndex={0} onContextMenu={onContextMenu} ref={contextualRef}>Right-click to see the menu</h4>
+			<h4 style={{ color: toast }} tabIndex={0} onContextMenu={onContextMenu} ref={contextualRef}>
+				Right-click to see the menu
+			</h4>
 
 			<ColorSelectorOption onHide={onHide} menuProps={menuProps} onSave={(data: any) => setToast(data)} />
 		</div>
 	);
-}
+};

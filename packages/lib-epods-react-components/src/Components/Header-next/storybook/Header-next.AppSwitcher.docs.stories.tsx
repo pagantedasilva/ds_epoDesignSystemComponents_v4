@@ -1,4 +1,4 @@
-import { ArgsTable, Primary, PRIMARY_STORY } from '@storybook/addon-docs/blocks';
+import { ArgsTable, Primary, PRIMARY_STORY } from '@storybook/addon-docs';
 import React from 'react';
 import { Header } from '..';
 import { Decorator } from '../../../Utilities/Storybook/DocsDecorator';
@@ -103,8 +103,7 @@ export const AppSwitcherCustomApps = () => {
 			id: 12,
 			label: 'Success Factors',
 			icon: `SuccesFactorsLogo`,
-			url:
-				'https://performancemanager5.successfactors.eu/saml2/Login?company=EPO&RelayState=/login%3Fcompany%3DEPO',
+			url: 'https://performancemanager5.successfactors.eu/saml2/Login?company=EPO&RelayState=/login%3Fcompany%3DEPO',
 			iconSource: 'SVG',
 		},
 		{

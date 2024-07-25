@@ -1,17 +1,15 @@
 import React from 'react';
 
-import { Button } from '../../../Button';
-import { StatefulTooltip } from '../../../Tooltip';
-import { Popover } from '../../../Popover';
-import { StatefulMenu } from 'baseui/menu';
-import { getStorybookBaseTableConfig } from '../../../../Utilities/types/SharedProps';
-import { ButtonGroup } from '../../';
 import { useFocusManager } from '@react-aria/focus';
-import { Textarea } from '../../../Textarea';
-import { FormControl } from '../../../Form-control';
+import { ButtonGroup } from '../../';
 import { useStyletron } from '../../../../Themes';
-import { IDummyProps } from '../../types';
+import { getStorybookBaseTableConfig } from '../../../../Utilities/types/SharedProps';
+import { Button } from '../../../Button';
 import { DropdownButton } from '../../../Dropdown-button';
+import { FormControl } from '../../../Form-control';
+import { Textarea } from '../../../Textarea';
+import { StatefulTooltip } from '../../../Tooltip';
+import { IDummyProps } from '../../types';
 
 export default {
 	title: 'Basics/ButtonGroup',

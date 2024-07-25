@@ -58,12 +58,12 @@
 	}
 }
 
-div[data-epo="epo-popover-30x"] div[data-baseweb="popover"] {
-    margin: 0 !important;
-    box-shadow: none !important;
-    background: transparent;
+div[data-epo='epo-popover-#{$version}'] div[data-baseweb='popover'] {
+	margin: 0 !important;
+	box-shadow: none !important;
+	background: transparent;
 }
- 
-div[data-epo="epo-popover-30x"] div[data-baseweb="popover"] ul[data-epo="epo-list-30x"] {
-    box-shadow: var(--epods--box-shadow-third-bottom);
+
+div[data-epo='epo-popover-#{$version}'] div[data-baseweb='popover'] ul[data-epo='epo-list-#{$version}'] {
+	box-shadow: var(--epods--box-shadow-third-bottom);
 }
