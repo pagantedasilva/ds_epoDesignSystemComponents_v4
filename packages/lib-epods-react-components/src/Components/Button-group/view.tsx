@@ -7,7 +7,7 @@ import { firstButtonStyles, buttonBaseStyles } from './styles';
 import { mergeOverrides } from 'baseui';
 import meta from '../../meta-data.json';
 
-export const ToolbarButton = (props: IDummyProps) => {
+export const ToolbarButton = (props: any) => {
 	const { item, childrenProps, disableKeyboardSupport = false, dataKey, hideLabel, ...rest } = props;
 
 	const focusNextElement = (e: any, _dataKey: any) => {
