@@ -24,23 +24,23 @@ export const snackbarColor = (
 
 	if (kind === 'positive') {
 		return {
-			backgroundColor: 'var(--epods--feddback-bg-success)',
-			...borderColor('var(--epods--feddback-border-success)'),
+			backgroundColor: 'var(--epods--color-signal-success-bg)',
+			...borderColor('var(--epods--color-signal-success-border)'),
 		};
 	} else if (kind === 'warning') {
 		return {
-			backgroundColor: 'var(--epods--feddback-bg-warning)',
-			...borderColor('var(--epods--feddback-border-warning)'),
+			backgroundColor: 'var(--epods--color-signal-warning-bg)',
+			...borderColor('var(--epods--color-signal-warning-border)'),
 		};
 	} else if (kind === 'negative') {
 		return {
-			backgroundColor: 'var(--epods--feddback-bg-error)',
-			...borderColor('var(--epods--feddback-border-error)'),
+			backgroundColor: 'var(--epods--color-signal-error-bg)',
+			...borderColor('var(--epods--color-signal-error-border)'),
 		};
 	} else {
 		return {
-			backgroundColor: 'var(--epods--feddback-bg-info)',
-			...borderColor('var(--epods--feddback-border-info)'),
+			backgroundColor: 'var(--epods--color-signal-info-bg)',
+			...borderColor('var(--epods--color-signal-info-border)'),
 		};
 	}
 };
@@ -56,7 +56,10 @@ export const snackbarBaseStyle = (
 		height: 'auto',
 		flex: '1',
 		...borderRadius('var(--epods--feddback-border-radius)'),
-		...borderWidth('var(--epods--border-width)'),
+		borderTopWidth: 'var(--epods--feedback-border-width-top)',
+		borderBottomWidth: 'var(--epods--feedback-border-width-bottom)',
+		borderLeftWidth: 'var(--epods--feedback-border-width-left)',
+		borderRightWidth: 'var(--epods--feedback-border-width-right)',
 		borderStyle: 'solid',
 
 		boxShadow: displayBlock ? 'none' : 'var(--epods--box-shadow-forth-bottom)',
