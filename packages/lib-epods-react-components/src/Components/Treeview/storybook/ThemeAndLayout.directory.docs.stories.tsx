@@ -219,7 +219,8 @@ export const Directories = () => {
                                 <LabelArrow isOpen={isExpanded} isBranch={isBranch} />
                                 <LabelIcon icon={isBranch ? 'folder' : 'insert_drive_file'} />
                                 <Label>{element.name}</Label>
-                                <LabelActions>
+                                {(isExpanded || getNodeProps()['aria-selected'] || getNodeProps()['data-selected'] || getNodeProps().className.indexOf('tree-node--selected') >= 0)
+                                && <LabelActions>
                                     <Button
                                         theme="tertiary"
                                         size="compact"
@@ -233,7 +234,7 @@ export const Directories = () => {
                                     >
                                         {isDisabled ? 'Enable' : 'Disable'}
                                     </Button>
-                                </LabelActions>
+                                </LabelActions>}
                             </LabelContainer>
                         </TreeItem>
                     )}

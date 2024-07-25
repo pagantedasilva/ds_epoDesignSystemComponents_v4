@@ -93,17 +93,18 @@ module.exports = {
 	],
 
 	addons: [
-		'@storybook/addon-links',
-		'@storybook/addon-viewport',
-		'@storybook/addon-a11y',
+		//'@storybook/addon-links',
+		//'@storybook/addon-viewport',
+		//'@storybook/addon-a11y',
 		'@storybook/addon-docs',
-		'@storybook/addon-essentials',
-		// '@whitespace/storybook-addon-html',
-		'@storybook/addon-storysource',
-		'storybook-dark-mode',
-		'storybook-addon-themes',
-		'storybook-custom-theme-switcher',
-		'storybook-addon-designs',
+		//'@storybook/addon-essentials',
+		//'@whitespace/storybook-addon-html',
+		//'@storybook/addon-storysource',
+		//'storybook-dark-mode',
+		//'storybook-addon-themes',
+		//'@storybook/addon-queryparams',
+		//"storybook-custom-theme-switcher",
+		//'storybook-addon-designs',
 		{
 			name: '@storybook/addon-postcss',
 			options: {
