@@ -3,6 +3,8 @@
 [epo-theme='corporate'] ::part(epo-button-#{$version}),
 [epo-theme='corporate'] ::part(epo-upload-#{$version}) {
 
+	--epods--button-font-weight: 600;
+
 	--epods--button-large-vertical-padding: var(--epods--space-inset-m);
 	--epods--button-default-vertical-padding: var(--epods--space-inset-s);
 	--epods--button-compact-vertical-padding: var(--epods--space-inset-s);
@@ -54,14 +56,15 @@
 [epo-theme='corporate'] ::part(epo-upload-#{$version}) {
 
 
-	--epods--font-base: var(--epods--font-primary);
+	/* --epods--font-base: var(--epods--font-primary);
 	--epods--font-base-semibold: var(--epods--font-primary-semibold);
-	--epods--font-base-bold: var(--epods--font-primary-bold);
+	--epods--font-base-bold: var(--epods--font-primary-bold); */
 
 
 	--epods--button-primary-border-width: 0px;
 	--epods--button-secondary-border-width: 0px;
 	--epods--button-tertiary-border-width: 0px;
+	--epods--button-toggle-border-width: 1px;
 	--epods--button-minimal-border-width: 0px;
 	--epods--button-inverted-border-width: 0px;
 	--epods--button-minimal-inverted-border-width: 0px;

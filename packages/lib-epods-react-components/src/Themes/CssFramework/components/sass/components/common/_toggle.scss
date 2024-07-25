@@ -14,7 +14,7 @@
 	--epods--mini-toggle-circle-on-offset: translateX(25px);
 	--epods--mini-toggle-border-radius: 13px;
 	--epods--mini-toggle-padding: 4px;
-	--epods--mini-toggle-font-size: 14px;
+	--epods--mini-toggle-font-size: var(--epods--font-size-c6);
 	--epods--mini-toggle-on-label-left-offset: 8px;
 	--epods--mini-toggle-off-label-right-offset: 7px;
 
@@ -31,7 +31,7 @@
 	--epods--compact-toggle-circle-on-offset: translateX(27px);
 	--epods--compact-toggle-border-radius: 13px;
 	--epods--compact-toggle-padding: 2px;
-	--epods--compact-toggle-font-size: 16px;
+	--epods--compact-toggle-font-size: var(--epods--font-size-p);
 	--epods--compact-toggle-on-label-left-offset: 8px;
 	--epods--compact-toggle-off-label-right-offset: 7px; // 8 on Figma
 
@@ -49,7 +49,7 @@
 	--epods--default-toggle-circle-on-offset: translateX(26px);
 	--epods--default-toggle-border-radius: 13px;
 	--epods--default-toggle-padding: 4px;
-	--epods--default-toggle-font-size: 16px;
+	--epods--default-toggle-font-size: var(--epods--font-size-p);
 	--epods--default-toggle-on-label-left-offset: 7px;
 	--epods--default-toggle-off-label-right-offset: 7px;
 
@@ -66,7 +66,7 @@
 	--epods--large-toggle-circle-on-offset: translateX(30px);
 	--epods--large-toggle-border-radius: 15px;
 	--epods--large-toggle-padding: 8px;
-	--epods--large-toggle-font-size: 18px;
+	--epods--large-toggle-font-size: var(--epods--font-size-h4);
 	--epods--large-toggle-on-label-left-offset: 12px;
 	--epods--large-toggle-off-label-right-offset: 11px;
 

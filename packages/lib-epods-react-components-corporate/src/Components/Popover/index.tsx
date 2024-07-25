@@ -7,7 +7,7 @@ export const Popover = React.forwardRef((props: PopoverProps, ref) => {
 
 	return (
 		<>
-			<BasePopover {...rest} id={id} ref={ref} />
+			<BasePopover {...rest} id={id} ref={ref} inverted />
 		</>
 	);
 });

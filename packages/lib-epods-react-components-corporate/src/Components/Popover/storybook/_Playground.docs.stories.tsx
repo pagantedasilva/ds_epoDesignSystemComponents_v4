@@ -1,11 +1,10 @@
 import React from 'react';
 import { Paragraph } from '../../../../../lib-epods-react-components/lib/Components/Typography/index';
-import { useStyletron } from '../../../Themes/index';
+import { MIcon } from '../../../../../lib-epods-react-components/src/Components/Icon/index';
 import { Button } from '../../Button/index';
 import { Popover } from '../index';
 import { PopoverProps } from '../types';
 import { argTypes } from './config/argTypes';
-import { MIcon } from '../../../../../lib-epods-react-components/src/Components/Icon/index';
 
 export default {
 	title: 'Information/Popover',
@@ -18,7 +17,6 @@ export default {
 
 export const PlaygroundLite = ({ returnFocus, autoFocus, focusLock, ignoreBoundary = true, ...args }: PopoverProps) => {
 	const [isOpenPPG, setIsOpenPPG] = React.useState<boolean>(false);
-	const [useCss] = useStyletron();
 	const spanRefPPG = React.useRef(null);
 
 	return (
@@ -59,12 +57,7 @@ export const PlaygroundLite = ({ returnFocus, autoFocus, focusLock, ignoreBounda
 								onClick={() => setIsOpenPPG(false)}
 							/>
 						</div>
-						<Paragraph
-							size={args.size as any}
-							className={useCss({ color: 'var(--epods--popover-text) !important' })}
-						>
-							Check the following link for more information:
-						</Paragraph>
+						<Paragraph size={args.size as any}>Check the following link for more information:</Paragraph>
 						<Button
 							size={args.size as any}
 							theme="tertiary"

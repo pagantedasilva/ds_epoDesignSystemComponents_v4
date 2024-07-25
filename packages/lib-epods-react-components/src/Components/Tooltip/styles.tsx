@@ -14,6 +14,7 @@ export const commonTooltipInnerOverrides = {
 };
 
 export const commonTooltipBodyOverrides = {
+	borderRadius: 'var(--epods--popover-radius)',
 	border: 'none',
 };
 

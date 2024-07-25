@@ -167,12 +167,12 @@ export const PlaygroundLite = (args: any) => {
 				subList: [
 					{ label: 'You have to update the style', actionId: 'option-1' },
 					{
-						label: '..and then the overrides props',
+						label: '..and then the overrides props in a very very very very very very very very very very very long text',
 						actionId: 'option-1',
 						subList: [
 							{ label: 'You have to update the style', actionId: 'option-1' },
 							{ label: '..and then the overrides props', actionId: 'option-1' },
-							{ label: 'with a custom component', actionId: 'option-1' },
+							{ label: 'with a custom component in a very very very very very very very very very very very long text', actionId: 'option-1' },
 						],
 					},
 					{ label: 'with a custom component', actionId: 'option-1' },
@@ -225,7 +225,7 @@ export const PlaygroundLite = (args: any) => {
 					const newTab = {
 						id: (tabs.length + 1).toString(),
 						name: selectedTab.name,
-						editName: (newName: any) => {},
+						editName: (newName: any) => { },
 						disabled: false,
 					};
 
