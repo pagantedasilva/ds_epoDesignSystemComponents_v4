@@ -1,6 +1,6 @@
 import React from 'react';
 import { TooltipProps } from '..';
-import { StatefulTooltip } from './TooltipDoc';
+import { StatefulTooltip } from '..';
 
 
 export default {
