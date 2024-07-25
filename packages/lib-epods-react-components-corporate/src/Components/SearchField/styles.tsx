@@ -53,12 +53,20 @@ export const inputRootStyles = (props: SearchFieldProps, overrideArgs: any): Sty
 		height: '100%',
 		borderTopRightRadius: 0,
 		borderBottomRightRadius: 0,
-		...inputBorderColorStyles(props),
+		...inputBorderColorStyles(props, $isFocused),
 	};
 };
 
-const inputBorderColorStyles = (props: SearchFieldProps): StyleObject => {
+const inputBorderColorStyles = (props: SearchFieldProps, $isFocused: boolean): StyleObject => {
 	let borderColor = 'var(--epods--color-corporate-cool-grey-78) !important';
+	if ($isFocused) {
+		return {
+			borderTopColor: borderColor,
+			borderRightColor: 'transparent !important',
+			borderBottomColor: borderColor,
+			borderLeftColor: borderColor,
+		};
+	}
 	return {
 		borderTopColor: borderColor,
 		borderRightColor: borderColor,
@@ -81,7 +89,7 @@ export const buttonRootStyles = (props: SearchFieldProps, overrideArgs: any): St
 const buttonBackgroundColorStyles = props => {
 	if (props.disabled && props.size === 'large') {
 		return { backgroundColor: 'var(--epods--color-corporate-primary-blue-88)' };
-	} else if (props.disabled && !(props.size === 'large')) {
+	} else if (props.disabled && props.size !== 'large') {
 		return { backgroundColor: 'var(--epods--color-corporate-cool-grey-97) !important' };
 	} else if (props.size === 'large') {
 		return { backgroundColor: 'var(--epods--color-corporate-primary-blue-40)' };
