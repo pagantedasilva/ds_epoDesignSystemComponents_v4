@@ -1,4 +1,4 @@
-import { ArgsTable, Primary, PRIMARY_STORY } from '@storybook/addon-docs/blocks';
+import { ArgsTable, Primary, PRIMARY_STORY } from '@storybook/addon-docs';
 import React from 'react';
 import { HeaderNeutral, HeaderNeutralProps } from '..';
 import { Decorator } from '../../../Utilities/Storybook/DocsDecorator';
@@ -17,8 +17,7 @@ export default {
 		...Decorator(Primary, ArgsTable, PRIMARY_STORY, examplesJson, infoDescription, argTypes),
 		design: {
 			type: 'figma',
-			url:
-				'https://www.figma.com/file/y4uuRPB9gh8v8qxIVKr8Mt/branch/GHxUERk9wdzzukVJtyddH4/UI-kit-3.1---Next-(BETA)?type=design&node-id=5668-11578&mode=design&t=6gf4OP4Q5tpEieDX-0', // <-- paste here!
+			url: 'https://www.figma.com/file/y4uuRPB9gh8v8qxIVKr8Mt/branch/GHxUERk9wdzzukVJtyddH4/UI-kit-3.1---Next-(BETA)?type=design&node-id=5668-11578&mode=design&t=6gf4OP4Q5tpEieDX-0', // <-- paste here!
 		},
 	},
 };
@@ -106,8 +105,7 @@ export const AppSwitcherCustomApps = () => {
 			id: 12,
 			label: 'Success Factors',
 			icon: `SuccesFactorsLogo`,
-			url:
-				'https://performancemanager5.successfactors.eu/saml2/Login?company=EPO&RelayState=/login%3Fcompany%3DEPO',
+			url: 'https://performancemanager5.successfactors.eu/saml2/Login?company=EPO&RelayState=/login%3Fcompany%3DEPO',
 			iconSource: 'SVG',
 		},
 		{

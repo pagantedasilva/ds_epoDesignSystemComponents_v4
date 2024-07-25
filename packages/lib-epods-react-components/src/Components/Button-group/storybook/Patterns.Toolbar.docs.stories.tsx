@@ -1,15 +1,13 @@
+import { MoreHoriz } from '@epo/epods-svg-icons/lib/Icons/MoreHoriz';
 import React from 'react';
 import { ButtonGroup } from '..';
-import { MoreHoriz } from '@epo/epods-svg-icons/lib/Icons/MoreHoriz';
 import { Container } from '../../../Lib/Container';
 import { ArrowDirection, FocusManager } from '../../../Lib/FocusManager';
-import { StyleObject, useStyletron } from '../../../Themes';
+import { useStyletron } from '../../../Themes';
 import { focusRingInset } from '../../../Themes/base/focusRing';
 import { getStorybookBaseTableConfig } from '../../../Utilities/types/SharedProps';
 import { Button, ButtonProps, TButton } from '../../Button';
-import { ContextMenuItem } from '../../Contextmenu';
 import { DropdownButton } from '../../Dropdown-button';
-import { BasicItem } from '../../List';
 
 import { DropdownButtonProps } from '../../Dropdown-button';
 
@@ -103,7 +101,7 @@ export const ToolbarBasicPattern = (props: { children: React.ReactNode }) => {
 							nestedComponent={
 								<>
 									<FocusManager direction={ArrowDirection.UpDown}>
-										<ContextMenuItem
+										{/* <ContextMenuItem
 											className={` bg-light  ${size > breakpoint2 && 'd-none'} ${css(
 												ButtonWrapperStyle as StyleObject,
 											)}`}
@@ -181,7 +179,7 @@ export const ToolbarBasicPattern = (props: { children: React.ReactNode }) => {
 													Tooltip={'asdf'}
 												/>
 											</div>
-										</ContextMenuItem>
+										</ContextMenuItem> */}
 									</FocusManager>
 								</>
 							}

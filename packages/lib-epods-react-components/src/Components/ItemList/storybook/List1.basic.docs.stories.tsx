@@ -1,4 +1,4 @@
-import { Primary } from '@storybook/addon-docs/blocks';
+import { Primary } from '@storybook/addon-docs';
 import React, { useState } from 'react';
 import { ButtonLists } from '../';
 import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
