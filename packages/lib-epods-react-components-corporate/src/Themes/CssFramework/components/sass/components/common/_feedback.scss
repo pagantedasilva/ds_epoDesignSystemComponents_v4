@@ -9,6 +9,10 @@
 	--epods--feedback-text-line-height: var(--epods--line-height-p);
 	--epods--feedback-text-font-size: var(--epods--font-size-p);
 	--epods--feedback-static-text-line-height: 24px;
+	--epods--feedback-border-width-top: 1px;
+	--epods--feedback-border-width-right: 1px;
+	--epods--feedback-border-width-bottom: 1px;
+	--epods--feedback-border-width-left: 1px;
 
 	@media screen and (min-width: $epo-laptop-xl2) {
 		--epods--feedback-height: 40px;
@@ -21,7 +25,7 @@
 
 	--epods--feddback-border-radius: 0;
 
-	--epods--feddback-border-info: var(--epods--color-signal-info-border);
+/* 	--epods--feddback-border-info: var(--epods--color-signal-info-border);
 	--epods--feddback-bg-info: var(--epods--color-signal-info-bg);
 	--epods--feddback-icon-info: var(--epods--color-signal-info-icon);
 	--epods--feddback-text-info: var(--epods--color-text-primary);
@@ -39,5 +43,5 @@
 	--epods--feddback-border-success: var(--epods--color-signal-success-border);
 	--epods--feddback-bg-success: var(--epods--color-signal-success-bg);
 	--epods--feddback-icon-success: var(--epods--color-signal-success-icon);
-	--epods--feddback-text-success: var(--epods--color-text-primary);
+	--epods--feddback-text-success: var(--epods--color-text-primary); */
 }

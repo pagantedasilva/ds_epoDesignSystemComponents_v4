@@ -211,11 +211,7 @@
 	/* Skeleton colors
 	bad name conventions 
 	 */
-	--epods--skeleton-background: linear-gradient(
-		99deg,
-		var(--epods--color-grey-100) 0%,
-		var(--epods--color-grey-200) 100%
-	);
+	--epods--skeleton-background: linear-gradient(99deg, var(--epods--color-grey-100) 0%, var(--epods--color-grey-200) 100%);
 
 	/*
 	OLD VARIABLES

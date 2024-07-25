@@ -51,7 +51,8 @@ export const PlaygroundLite = (args: ButtonGroupProps) => {
 						isOpen={isOpenPopover}
 						content={<PlaceholderComponent />}
 						inverted
-						placement="top"
+						ignoreBoundary
+						placement="bottomRight"
 						onClickOutside={() => setIsOpenPopover(false)}
 						onClick={() => setIsOpenPopover(!isOpenPopover)}
 						onEsc={() => setIsOpenPopover(false)}
@@ -79,8 +80,9 @@ export const PlaygroundLite = (args: ButtonGroupProps) => {
 				<DropdownButton
 					icon="mode_edit"
 					multiselect
+					ignoreBoundary
 					styleListContainer={{
-						width: '300px',
+						width: '220px',
 					}}
 					onItemSelect={(data: any) => {
 						const { item } = data;
