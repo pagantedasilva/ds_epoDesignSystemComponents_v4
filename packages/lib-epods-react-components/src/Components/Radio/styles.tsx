@@ -62,6 +62,7 @@ export const RadioDescription = styled<any, 'div', any>('div', ({ size, error, o
 
 	return {
 		maxWidth: 'none',
+		marginTop: 'var(--epods--checkbox-label-top-padding)',
 		marginLeft: 'var(--epods--checkbox-caption-margin)',
 		marginBottom: 'var(--epods--space-inset-s)',
 		alignItems: 'center',
