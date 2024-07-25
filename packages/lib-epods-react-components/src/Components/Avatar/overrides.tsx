@@ -1,6 +1,5 @@
 import { ISmartProps } from './types';
 import meta from '../../meta-data.json';
-import { AvatarRootStyle, AvatarStyle, InitialsAvatarStyle } from './styles';
 
 export const overrides = (props: ISmartProps) => {
 	const { overrides, size = 'default', ...rest } = props;
