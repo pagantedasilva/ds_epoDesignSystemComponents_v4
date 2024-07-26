@@ -10,12 +10,13 @@ interface SessionTabProps {
 	edit: boolean;
 	phantom?: boolean;
 	className?: any;
+	isDragOverlay: boolean;
 }
 
 const WIDTH_AUTO_CSS = 'width: auto;';
 export const SessionTab = React.forwardRef<HTMLDivElement, SessionTabProps>((props, ref: any) => {
 	const [css, theme] = useStyletron();
-	const { isActive, isDisabled, isDragging, onClick, edit, phantom, children, className } = props;
+	const { isActive, isDisabled, isDragging, onClick, edit, phantom, children, className, isDragOverlay } = props;
 	const [data, setData] = useState({
 		width: 0,
 		widthCss: WIDTH_AUTO_CSS,
@@ -58,6 +59,8 @@ export const SessionTab = React.forwardRef<HTMLDivElement, SessionTabProps>((pro
 		<div
 			onClick={onClick}
 			className={css({
+				opacity: isDragging && !isDragOverlay ? 0 : undefined,
+				boxShadow: isDragOverlay ? 'inset 0px 0px 0px 2px var(--ck-color-focus-border) !important' : undefined,
 				backgroundColor:
 					isActive && !phantom ? 'var(--epods--color-bg-toggle-active)' : 'var(--epods--color-bg)',
 				color: isActive
@@ -77,7 +80,7 @@ export const SessionTab = React.forwardRef<HTMLDivElement, SessionTabProps>((pro
 				width: 'auto',
 				':hover': {
 					backgroundColor: isDisabled
-						? 'transparent'
+						? 'var(--epods--color-bg)'
 						: !phantom
 						? 'var(--epods--color-bg-secondary)'
 						: 'transparent',
