@@ -91,11 +91,12 @@ const HeaderGlobalMenu = ({ onClickDrawer }: { onClickDrawer?: (event: any) => v
 };
 
 export const View = (props: IDummyProps) => {
-    const { logo, appName, globalMenu, onClickGlobalMenu, leftSide, rightSide, backgroundColor = "var(--epods--color-bg)", ...rest } = props;
+    const { logo, appName, globalMenu, customGlobalMenu, onClickGlobalMenu, leftSide, rightSide, backgroundColor = "var(--epods--color-bg)", ...rest } = props;
     return (
         <HeaderContainer backgroundColor={backgroundColor} {...rest}>
             <HeaderSubContainerMain>
                 {globalMenu && <HeaderGlobalMenu onClickDrawer={onClickGlobalMenu} />}
+                {customGlobalMenu && customGlobalMenu}
                 {logo && <HeaderLogo alt="Logo European Patent Office" src={logo} />}
                 {appName && <HeaderTitle>{appName}</HeaderTitle>}
                 {leftSide}
