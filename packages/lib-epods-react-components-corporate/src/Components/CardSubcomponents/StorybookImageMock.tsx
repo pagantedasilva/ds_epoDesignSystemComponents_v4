@@ -20,7 +20,7 @@ export const StorybookImageMock = (props: MockImageProps) => {
 
 	return (
 		<div className={`${css({ ...fakeImageStyles })} ${className}`} {...rest}>
-			<InsertPhotoOutline color="#BABEC1" size="180px" />
+			<InsertPhotoOutline className={css({ maxHeight: '100%', maxWidth: '100%' })} color="#BABEC1" size="180px" />
 			{children}
 		</div>
 	);
