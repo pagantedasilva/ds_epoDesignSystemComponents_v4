@@ -12,7 +12,7 @@ import { MIcon } from '../../../Components/Icon';
 import { useSimpleFocusManager } from '../index';
 
 export default {
-	title: 'Utils/Menus/Multi Select 2',
+	title: 'Navigation/ItemList/Multi Select 2',
 	component: Input,
 	argTypes: {},
 	args: {

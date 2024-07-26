@@ -8,7 +8,7 @@ import { useSelectHandler } from '../../../Components/ItemList/components/Utils'
 import { DropdownButton } from '../../../Components/Dropdown-button';
 
 export default {
-	title: 'Utils/Menus/Combined Menu',
+	title: 'Navigation/ItemList/Combined Menu',
 	component: Input,
 	argTypes: {},
 	args: {

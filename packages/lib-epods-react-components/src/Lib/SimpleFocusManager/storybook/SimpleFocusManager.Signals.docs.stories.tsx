@@ -9,7 +9,7 @@ import { Item } from '../../../Components/ItemList/components/Item';
 import { useSelectHandler } from '../../../Components/ItemList/components/Utils';
 
 export default {
-	title: 'Utils/Menus/Signals',
+	title: 'Navigation/ItemList/Signals',
 	component: Input,
 	argTypes: {},
 	args: {

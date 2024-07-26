@@ -28,7 +28,7 @@ export const examplesJson = [
         examples: [
             {
                 title: "Simple menu",
-                storyId: "utils-menus-menu--menu",
+                storyId: "navigation-itemlist-menu--menu",
                 cols: "col-md-6",
                 tags: [
                     { label: "Pattern", theme: "info" },
@@ -36,7 +36,7 @@ export const examplesJson = [
                 ]
             },{
                 title: "Nested menu",
-                storyId: "utils-menus-submenu--submenu",
+                storyId: "navigation-itemlist-submenu--submenu",
                 cols: "col-md-6",
                 tags: [
                     { label: "Pattern", theme: "info" },
@@ -44,7 +44,7 @@ export const examplesJson = [
                 ]
             },{
                 title: "Secondary actions",
-                storyId: "utils-menus-actions--actions",
+                storyId: "navigation-itemlist-actions--actions",
                 cols: "col-md-6",
                 tags: [
                     { label: "Pattern", theme: "info" },
@@ -59,7 +59,7 @@ export const examplesJson = [
         examples: [
             {
                 title: "Select and de-select",
-                storyId: "utils-menus-deselect--deselect",
+                storyId: "navigation-itemlist-deselect--deselect",
                 cols: "col-md-6",
                 tags: [
                     { label: "Pattern", theme: "info" },
@@ -67,7 +67,7 @@ export const examplesJson = [
                 ]
             },{
                 title: "Multi-select",
-                storyId: "utils-menus-multi-select--multi-select",
+                storyId: "navigation-itemlist-multi-select--multi-select",
                 cols: "col-md-6",
                 tags: [
                     { label: "Pattern", theme: "info" },
@@ -75,7 +75,7 @@ export const examplesJson = [
                 ]
             },{
                 title: "Multi-select with checkboxes",
-                storyId: "utils-menus-multi-select-2--multi-select-2",
+                storyId: "navigation-itemlist-multi-select-2--multi-select-2",
                 cols: "col-md-6",
                 tags: [
                     { label: "Pattern", theme: "info" },
@@ -83,7 +83,7 @@ export const examplesJson = [
                 ]
             },{
                 title: "Nested multi-select with checkboxes",
-                storyId: "utils-menus-nested-multi-select-2--nested-multi-select-2",
+                storyId: "navigation-itemlist-nested-multi-select-2--nested-multi-select-2",
                 cols: "col-md-6",
                 tags: [
                     { label: "Pattern", theme: "info" },
@@ -91,7 +91,7 @@ export const examplesJson = [
                 ]
             },{
                 title: "Combined selection modes",
-                storyId: "utils-menus-combined-menu--combined-menu",
+                storyId: "navigation-itemlist-combined-menu--combined-menu",
                 cols: "col-md-6",
                 tags: [
                     { label: "Pattern", theme: "info" },
@@ -106,7 +106,7 @@ export const examplesJson = [
         examples: [
             {
                 title: "Compact mode",
-                storyId: "utils-menus-size-compact--size-compact",
+                storyId: "navigation-itemlist-size-compact--size-compact",
                 cols: "col-md-6",
                 tags: [
                     { label: "Pattern", theme: "info" },
@@ -114,7 +114,7 @@ export const examplesJson = [
                 ]
             },{
                 title: "Signal colours",
-                storyId: "utils-menus-signals--signals",
+                storyId: "navigation-itemlist-signals--signals",
                 cols: "col-md-6",
                 tags: [
                     { label: "Pattern", theme: "info" },
@@ -122,7 +122,7 @@ export const examplesJson = [
                 ]
             },{
                 title: "Groups and separators",
-                storyId: "utils-menus-groups--groups",
+                storyId: "navigation-itemlist-groups--groups",
                 cols: "col-md-6",
                 tags: [
                     { label: "Pattern", theme: "info" },
@@ -137,7 +137,7 @@ export const examplesJson = [
         examples: [
             {
                 title: "Select",
-                storyId: "utils-menus-select--select",
+                storyId: "navigation-itemlist-select--select",
                 cols: "col-md-6",
                 tags: [
                     { label: "Pattern", theme: "info" },
@@ -145,7 +145,7 @@ export const examplesJson = [
                 ]
             },{
                 title: "Select with nested options",
-                storyId: "utils-menus-nested-select--nested-select",
+                storyId: "navigation-itemlist-nested-select--nested-select",
                 cols: "col-md-6",
                 tags: [
                     { label: "Pattern", theme: "info" },
@@ -153,7 +153,7 @@ export const examplesJson = [
                 ]
             },{
                 title: "Combobox",
-                storyId: "utils-menus-combobox--combo-box",
+                storyId: "navigation-itemlist-combobox--combo-box",
                 cols: "col-md-6",
                 tags: [
                     { label: "Pattern", theme: "info" },
@@ -161,7 +161,7 @@ export const examplesJson = [
                 ]
             },{
                 title: "Context menu",
-                storyId: "utils-menus-contextual-menu--contextual-menu",
+                storyId: "navigation-itemlist-contextual-menu--contextual-menu",
                 cols: "col-md-6",
                 tags: [
                     { label: "Pattern", theme: "info" },

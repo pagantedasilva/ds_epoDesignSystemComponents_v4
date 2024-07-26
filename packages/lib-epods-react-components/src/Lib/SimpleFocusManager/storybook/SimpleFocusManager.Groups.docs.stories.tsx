@@ -13,7 +13,7 @@ import { SubList } from '../../../Components/ItemList/components/SubItems';
 import { useSelectHandler } from '../../../Components/ItemList/components/Utils';
 
 export default {
-	title: 'Utils/Menus/Groups',
+	title: 'Navigation/ItemList/Groups',
 	component: Input,
 	argTypes: {},
 	args: {

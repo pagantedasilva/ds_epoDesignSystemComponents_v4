@@ -13,7 +13,7 @@ import { SubList } from '../../../Components/ItemList/components/SubItems';
 import { useSelectHandler } from '../../../Components/ItemList/components/Utils';
 
 export default {
-	title: 'Utils/Menus/Nested Select',
+	title: 'Navigation/ItemList/Nested Select',
 	component: Input,
 	argTypes: {},
 	args: {

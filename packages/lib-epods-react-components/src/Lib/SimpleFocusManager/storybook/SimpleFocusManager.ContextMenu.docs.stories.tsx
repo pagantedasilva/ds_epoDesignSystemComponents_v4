@@ -13,7 +13,7 @@ import { Item } from '../../../Components/ItemList/components/Item';
 import { useSelectHandler } from '../../../Components/ItemList/components/Utils';
 
 export default {
-	title: 'Utils/Menus/Contextual Menu',
+	title: 'Navigation/ItemList/Contextual Menu',
 	component: Input,
 	argTypes: {},
 	args: {

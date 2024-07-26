@@ -16,7 +16,7 @@ import { Item } from '../../../Components/ItemList/components/Item';
 import { useSelectHandler } from '../../../Components/ItemList/components/Utils';
 
 export default {
-	title: 'Utils/Menus/ComboBox',
+	title: 'Navigation/ItemList/ComboBox',
 	component: Input,
 	argTypes: {},
 	args: {

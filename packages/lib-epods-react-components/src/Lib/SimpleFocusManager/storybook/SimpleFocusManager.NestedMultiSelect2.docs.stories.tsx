@@ -16,7 +16,7 @@ import { useSimpleFocusManager } from '../index';
 import { Item } from '../../../Components/ItemList/components/Item';
 
 export default {
-	title: 'Utils/Menus/Nested Multi Select 2',
+	title: 'Navigation/ItemList/Nested Multi Select 2',
 	component: Input,
 	argTypes: {},
 	args: {

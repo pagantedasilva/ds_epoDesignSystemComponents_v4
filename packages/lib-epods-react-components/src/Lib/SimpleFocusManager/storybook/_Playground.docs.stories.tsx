@@ -11,7 +11,7 @@ import { useSelectHandler } from '../../../Components/ItemList/components/Utils'
 import { examplesJson, infoDescription } from './config/DocsConfig';
 
 export default {
-	title: 'Utils/Menus/Playground',
+	title: 'Navigation/ItemList/Playground',
 	component: Item,
 	argTypes: {},
 	args: {

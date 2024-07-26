@@ -10,7 +10,7 @@ import { Item } from '../../../Components/ItemList/components/Item';
 import { useSelectHandler } from '../../../Components/ItemList/components/Utils';
 
 export default {
-	title: 'Utils/Menus/Submenu',
+	title: 'Navigation/ItemList/Submenu',
 	component: Input,
 	argTypes: {},
 	args: {

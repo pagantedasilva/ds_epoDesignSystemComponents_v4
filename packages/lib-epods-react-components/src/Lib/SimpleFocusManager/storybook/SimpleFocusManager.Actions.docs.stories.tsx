@@ -8,7 +8,7 @@ import { Item } from '../../../Components/ItemList/components/Item';
 import { useSelectHandler } from '../../../Components/ItemList/components/Utils';
 
 export default {
-	title: 'Utils/Menus/Actions',
+	title: 'Navigation/ItemList/Actions',
 	component: Input,
 	argTypes: {},
 	args: {
