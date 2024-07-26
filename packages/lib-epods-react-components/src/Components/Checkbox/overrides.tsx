@@ -1,4 +1,6 @@
+import { CheckboxOverrides } from 'baseui/checkbox';
 import React from 'react';
+import * as meta from '../../meta-data.json';
 import { Theme } from '../../Themes/themeProvider/ThemeProvider';
 import { getBaseCustomProps, getFormCustomProps } from '../../Utilities/types/SharedProps';
 import { getHTMLAttributes } from '../../Utilities/utils/Funtions/data-aria-attrs';
@@ -11,9 +13,8 @@ import {
 	CheckboxLabel,
 	CheckboxRoot,
 } from './styles';
-import * as meta from '../../meta-data.json';
 
-export const overrides = (props: any, dataAria: any, dataProps: any, theme: typeof Theme) => {
+export const overrides = (props: any, dataAria: any, dataProps: any, theme: typeof Theme): CheckboxOverrides => {
 	const HTMLAttrs = getHTMLAttributes(props);
 	const {
 		checkmarkIcon,
@@ -77,12 +78,19 @@ export const overrides = (props: any, dataAria: any, dataProps: any, theme: type
 				);
 			},
 			props: {
+				className: 'epo-checkbox-input',
 				children: (
 					<MIcon
 						icon={props.checked ? 'check' : props.isIndeterminate ? 'remove' : undefined}
-						color="var(--epods--color-text-inverted)"
+						color={
+							props.error
+								? 'var(--epods--checkbox-tickMarkFillError)'
+								: props.disabled
+								? 'var(--epods--checkbox-tickMarkFillDisabled)'
+								: 'var(--epods--checkbox-tickMarkFill)'
+						}
 						size="small"
-						style={CheckboxIcon()}
+						style={CheckboxIcon(props)}
 					/>
 				),
 			},

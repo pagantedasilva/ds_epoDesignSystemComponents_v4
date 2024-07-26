@@ -1,350 +1,263 @@
-import React from "react";
+import { STYLE_TYPE } from 'baseui/checkbox';
 
 export const argTypes = {
-    checked: {
-        description: "Renders component in checked state",
-        table: {
-            category: 'Status properties',
-            disable: false,
-            type: {
-                summary: 'boolean',
-            },
-            defaultValue: {
-                summary: false,
-            }
-        },
-        control: {
-            type: 'boolean',
-        },
-        defaultValue: false
-    },
-    isListItem: {
-        description: "Renders as a list item",
-        table: {
-            category: 'Theme and layout',
-            disable: false,
-            type: {
-                summary: 'boolean',
-            },
-            defaultValue: {
-                summary: false,
-            }
-        },
-        control: {
-            type: 'boolean',
-        },
-        defaultValue: false
-    },
-    disabled: {
-        description: "Renders component in disabled state",
-        table: {
-            category: 'Status properties',
-            disable: false,
-            type: {
-                summary: 'boolean',
-            },
-            defaultValue: {
-                summary: false,
-            }
-        },
-        control: {
-            type: 'boolean',
-        },
-        defaultValue: false
-    },
-    error: {
-        description: "Renders component in error state",
-        table: {
-            category: 'Status properties',
-            disable: false,
-            type: {
-                summary: 'boolean',
-            },
-            defaultValue: {
-                summary: false,
-            }
-        },
-        control: {
-            type: 'boolean',
-        },
-        defaultValue: false
-    },
-    isIndeterminate: {
-        description: "Renders component in indeterminate state",
-        table: {
-            category: 'Status properties',
-            disable: false,
-            type: {
-                summary: 'boolean',
-            },
-            defaultValue: {
-                summary: false,
-            }
-        },
-        control: {
-            type: 'boolean',
-        },
-        defaultValue: false
-    },
-    size: {
-        description: "Defines the size of the component based on a list of presets",
-        table: {
-            category: 'Theme and layout',
-            disable: false,
-            type: {
-                summary: ['mini', 'compact', 'default', 'large'],
-            },
-            defaultValue: {
-                summary: 'default',
-            }
-        },
-        control: {
-            type: 'select',
-            options: ['mini', 'compact', 'default', 'large'],
-        },
-        defaultValue: 'default'
-    },
-    textDisplayMode: {
-        description: 'Controls how the text is displayed: either truncated or wrapped into multiple lines',
-        table: {
-            category: 'Theme and layout',
-            type: {
-                summary: '"truncated" | "wrapped"',
-            },
-            defaultValue: {
-                summary: 'truncated',
-            }
-        },
-        control: {
-            type: 'select',
-            options: ['truncated', 'wrapped']
-        },
-        defaultValue: 'truncated'
-    },
-    checkmarkIcon: {
-        description: "TBD",
-        table: {
-            disable: true
-        }
-    },
-    checkmarkIconActive: {
-        description: "TBD",
-        table: {
-            disable: true
-        }
-    },
-    labelPlacement: {
-        description: "Determines how to position the label relative to the checkbox",
-        table: {
-            category: 'Theme and layout',
-            disable: false,
-            type: {
-                summary: ['left', 'right'],
-            },
-            defaultValue: {
-                summary: 'right',
-            }
-        },
-        control: {
-            type: 'select',
-            options: ['left', 'right'],
-        },
-        defaultValue: 'right'
-    },
-    children: {
-        description: "Label for the checkbox",
-        table: {
-            disable: true
-        },
-        defaultValue: 'Checkbox label'
-    },
-    description: {
-        description: "TBD",
-        table: {
-            category: 'Theme and layout',
-            disable: false,
-            type: {
-                summary: 'string',
-            },
-            defaultValue: {
-                summary: '',
-            }
-        },
-        defaultValue: 'Optional text',
-    },
-    autoFocus: {
-        description: "Sets the focus in the element on the first mount",
-        table: {
-            category: 'Theme and layout',
-            disable: false,
-            type: {
-                summary: 'boolean',
-            },
-            defaultValue: {
-                summary: false,
-            }
-        },
-        control: {
-            type: 'boolean'
-        }
-    },
-    onBlur: {
-        description: "Calls an onBlur event",
-        table: {
-            category: 'Events',
-            disable: false,
-            type: {
-                summary: '(e) => void',
-            },
-            defaultValue: {
-                summary: 'undefined',
-            }
-        },
-    },
-    onChange: {
-        description: "Calls an onChange event",
-        table: {
-            category: 'Events',
-            disable: false,
-            type: {
-                summary: '(e) => void',
-            },
-            defaultValue: {
-                summary: 'undefined',
-            }
-        },
-    },
-    onFocus: {
-        description: "Calls an onFocus event",
-        table: {
-            category: 'Events',
-            disable: false,
-            type: {
-                summary: '(e) => void',
-            },
-            defaultValue: {
-                summary: 'undefined',
-            }
-        },
-    },
-    onMouseDown: {
-        description: "Calls an onMouseDown event",
-        table: {
-            category: 'Events',
-            disable: false,
-            type: {
-                summary: '(e) => void',
-            },
-            defaultValue: {
-                summary: 'undefined',
-            }
-        },
-    },
-    onMouseUp: {
-        description: "Calls an onMouseUp event",
-        table: {
-            category: 'Events',
-            disable: false,
-            type: {
-                summary: '(e) => void',
-            },
-            defaultValue: {
-                summary: 'undefined',
-            }
-        },
-    },
-    onMouseEnter: {
-        description: "Calls an onMouseEnter event",
-        table: {
-            category: 'Events',
-            disable: false,
-            type: {
-                summary: '(e) => void',
-            },
-            defaultValue: {
-                summary: 'undefined',
-            }
-        },
-    },
-    onMouseLeave: {
-        description: "Calls an onMouseLeave event",
-        table: {
-            category: 'Events',
-            disable: false,
-            type: {
-                summary: '(e) => void',
-            },
-            defaultValue: {
-                summary: 'undefined',
-            }
-        },
-    },
-    required: {
-        description: "Renders component in required state",
-        table: {
-            disable: true
-        }
-    },
-    title: {
-        description: "",
-        table: {
-            disable: true
-        }
-    },
-    inputRef: {
-        description: "A reference to access an input element",
-        table: {
-            disable: true
-        }
-    },
-    // -----------------------------------
-    id: {
-        description: "",
-        table: {
-            disable: true
-        }
-    },
-    ref: {
-        description: "",
-        table: {
-            disable: true
-        }
-    },
-    className: {
-        description: "",
-        table: {
-            disable: true
-        }
-    },
-    'root-ref': {
-        description: "",
-        table: {
-            disable: true
-        }
-    },
-    'root-role': {
-        description: "",
-        table: { disable: true }
-    },
-    'root-tabindex': {
-        description: "",
-        table: { disable: true }
-    },
-    'root-props': {
-        description: "",
-        table: { disable: true }
-    },
-    name: {
-        description: "",
-        table: { disable: true }
-    },
-    tabIndex: {
-        description: "",
-        table: { disable: true }
-    },
-    'input-props': {
-        description: "",
-        table: { disable: true }
-    },
-    story: { table: { disable: true }, hide: true },
-}
+	errorMsg: {
+		description: 'Indicates the error message',
+		table: {
+			type: { summary: 'string' },
+		},
+		defaultValue: 'This is a warning!',
+		control: {
+			type: 'text',
+		},
+	},
+	text: {
+		description: 'Indicates  the text children',
+		table: {
+			type: { summary: 'string' },
+		},
+		defaultValue: 'This is a checkbox!',
+		control: {
+			type: 'text',
+		},
+	},
+	checked: {
+		description: 'Indicates if the checkbox is checked',
+		table: {
+			category: 'State',
+			type: { summary: 'boolean' },
+		},
+		control: {
+			type: 'boolean',
+		},
+	},
+	disabled: {
+		description: 'Indicates if the checkbox is disabled',
+		table: {
+			category: 'State',
+			type: { summary: 'boolean' },
+		},
+		control: {
+			type: 'boolean',
+		},
+	},
+	required: {
+		description: 'Indicates if the checkbox is required',
+		table: {
+			category: 'Validation',
+			type: { summary: 'boolean' },
+		},
+		control: {
+			type: 'boolean',
+		},
+	},
+	isError: {
+		description: 'Indicates if the checkbox is in an error state',
+		table: {
+			category: 'State',
+			type: { summary: 'boolean' },
+		},
+		control: {
+			type: 'boolean',
+		},
+	},
+	error: {
+		description: 'Indicates if there is an error associated with the checkbox',
+		table: {
+			category: 'State',
+			type: { summary: 'boolean' },
+		},
+		control: {
+			type: 'boolean',
+		},
+	},
+	size: {
+		description: 'Sizes of the checkbox label',
+		defaultValue: 'default',
+		table: {
+			category: 'Theme',
+			type: { summary: 'string' },
+			defaultValue: { summary: 'default' },
+		},
+		control: {
+			type: 'select',
+			options: ['large', 'default', 'compact', 'mini'],
+		},
+	},
+	checkboxSize: {
+		description: 'Sizes of the checkbox',
+		defaultValue: 'default',
+		table: {
+			category: 'Theme',
+			type: { summary: 'string' },
+			defaultValue: { summary: 'large' },
+		},
+		control: {
+			type: 'select',
+			options: ['large', 'default', 'compact', 'mini'],
+		},
+	},
+	checkmarkIcon: {
+		description: 'Defines custom icon to replace the check box',
+		table: {
+			category: 'Appearance',
+			type: { summary: 'string' },
+		},
+		control: {
+			type: 'text',
+		},
+	},
+	checkmarkIconActive: {
+		description: 'Defines the custom icon colour to replace the check box when checked',
+		table: {
+			category: 'Appearance',
+			type: { summary: 'string' },
+		},
+		control: {
+			type: 'color',
+		},
+	},
+	labelPlacement: {
+		description: 'Placement of the checkbox label',
+		table: {
+			category: 'Appearance',
+			type: { summary: 'string' },
+		},
+		control: {
+			type: 'select',
+			options: ['top', 'right', 'bottom', 'left'],
+		},
+	},
+	textDisplayMode: {
+		description: 'Controls how the text is displayed: either truncated or wrapped into multiple lines',
+		table: {
+			category: 'Behavior',
+			type: { summary: 'string' },
+		},
+		control: {
+			type: 'select',
+			options: ['truncated', 'wrapped'],
+		},
+	},
+	isIndeterminate: {
+		description: 'Indicates if the checkbox is in an indeterminate state',
+		table: {
+			category: 'State',
+			type: { summary: 'boolean' },
+		},
+		control: {
+			type: 'boolean',
+		},
+	},
+	autoFocus: {
+		description: 'Automatically focuses the checkbox when the page loads',
+		table: {
+			category: 'Behavior',
+			type: { summary: 'boolean' },
+		},
+		control: {
+			type: 'boolean',
+		},
+	},
+	name: {
+		description: 'Name attribute of the checkbox input',
+		table: {
+			category: 'Form',
+			type: { summary: 'string' },
+		},
+		control: {
+			type: 'text',
+		},
+	},
+	value: {
+		description: 'Value attribute of the checkbox input',
+		table: {
+			category: 'Form',
+			type: { summary: 'string' },
+		},
+		control: {
+			type: 'text',
+		},
+	},
+	description: {
+		description: 'A description below the label',
+		table: {
+			category: 'Content',
+			type: { summary: 'reactnode' },
+		},
+		control: {
+			type: 'text',
+		},
+	},
+	containsInteractiveElement: {
+		description: 'Indicates if the checkbox contains an interactive element',
+		table: {
+			category: 'Behavior',
+			type: { summary: 'boolean' },
+		},
+		control: {
+			type: 'boolean',
+		},
+	},
+	'aria-describedby': {
+		description: 'Identifies the element that describes the checkbox',
+		table: {
+			category: 'Accessibility',
+			type: { summary: 'string' },
+		},
+		control: {
+			type: 'text',
+		},
+	},
+	'aria-errormessage': {
+		description: 'Identifies the element that provides an error message for the checkbox',
+		table: {
+			category: 'Accessibility',
+			type: { summary: 'string' },
+		},
+		control: {
+			type: 'text',
+		},
+	},
+	title: {
+		description: 'Title attribute of the checkbox input',
+		table: {
+			category: 'Accessibility',
+			type: { summary: 'string' },
+		},
+		control: {
+			type: 'text',
+		},
+	},
+	ariaLabel: {
+		description: 'Aria label attribute of the checkbox input',
+		table: {
+			category: 'Accessibility',
+			type: { summary: 'string' },
+		},
+		control: {
+			type: 'text',
+		},
+	},
+	checkmarkType: {
+		description: 'Type of checkmark',
+		table: {
+			category: 'Appearance',
+			type: { summary: 'string' },
+		},
+		control: {
+			type: 'select',
+			options: Object.keys(STYLE_TYPE),
+		},
+	},
+	type: {
+		description: 'Type of the checkbox input',
+		table: {
+			category: 'Behavior',
+			type: { summary: 'string' },
+		},
+		control: {
+			type: 'text',
+		},
+	},
+};
