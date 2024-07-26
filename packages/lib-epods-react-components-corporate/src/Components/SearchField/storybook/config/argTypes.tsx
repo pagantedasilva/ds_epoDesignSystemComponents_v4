@@ -87,19 +87,6 @@ export const argTypes = {
 		defaultValue: false,
 		control: { type: 'boolean' },
 	},
-	disableFocusRing: {
-		description: 'Disable focusRing - Necessary when SearchField focus is use in complex components',
-		table: {
-			category: 'Theme and layout',
-			type: {
-				summary: 'Boolean',
-			},
-			defaultValue: {
-				summary: false,
-			},
-		},
-		defaultValue: false,
-	},
 	maxLength: {
 		description: 'Maximum number of characters accepted in the SearchField',
 		table: {
@@ -133,6 +120,24 @@ export const argTypes = {
 	},
 	onChange: {
 		description: 'Calls an onChange event',
+		table: {
+			category: 'Events',
+			type: {
+				summary: '(event) => void',
+			},
+			defaultValue: {
+				summary: 'undefined',
+			},
+		},
+		type: {
+			required: false,
+		},
+		control: {
+			disable: true,
+		},
+	},
+	onClearClick: {
+		description: 'Calls an event when the input is cleared',
 		table: {
 			category: 'Events',
 			type: {
@@ -244,19 +249,6 @@ export const argTypes = {
 		defaultValue: 'Placeholder',
 		control: { type: 'text' },
 	},
-	readOnly: {
-		description: 'Renders component in readonly state',
-		table: {
-			category: 'Theme and layout',
-			type: {
-				summary: 'Boolean',
-			},
-			defaultValue: {
-				summary: false,
-			},
-		},
-		defaultValue: false,
-	},
 	size: {
 		description: 'Render the input as an editable title',
 		table: {
@@ -299,13 +291,13 @@ export const argTypes = {
 		description: '',
 		table: { disable: true },
 	},
-	SearchFieldMode: {
-		description:
-			'Hint for the type of data that might be entered by the user while editing the element or its contents',
+	clearTooltipContent: {
 		table: { disable: true },
 	},
-	SearchFieldRef: {
-		description: '',
+	'input-props': {
+		table: { disable: true },
+	},
+	onlyIcon: {
 		table: { disable: true },
 	},
 	'root-props': { table: { disable: true } },
@@ -313,5 +305,13 @@ export const argTypes = {
 	'root-role': { table: { disable: true } },
 	'root-tabindex': { table: { disable: true } },
 	'SearchField-props': { table: { disable: true } },
+	SearchFieldRef: {
+		table: { disable: true },
+	},
+	SearchFieldMode: {
+		description:
+			'Hint for the type of data that might be entered by the user while editing the element or its contents',
+		table: { disable: true },
+	},
 	story: { table: { disable: true }, hide: true },
 };
