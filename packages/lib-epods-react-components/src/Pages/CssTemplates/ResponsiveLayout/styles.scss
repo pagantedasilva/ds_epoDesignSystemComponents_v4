@@ -1,0 +1,46 @@
+.my-layout {
+
+    .sidebar,
+    .hidden-sidebar {
+        width: 280px;
+    }
+
+    .hidden-sidebar {
+        z-index: 10;
+    }
+
+    .content {
+        max-width: 820px;
+    }
+
+    .side-content {
+        max-width: calc(820px + 160px + 160px);
+    }
+
+    .side-content-inner {
+        width: min(820px, 100%);
+    }
+
+    @media (max-width: 1600px) {
+        .separation {
+            display: none;
+        }
+    }
+
+    @media (max-width: 960px) {
+        .side-content {
+            display: none;
+        }
+    }
+
+    @media (max-width: 768px) {
+        .sidebar {
+            display: none;
+        }
+
+        .hidden-sidebar,
+        .closing-sidebar {
+            display: block !important;
+        }
+    }
+}
