@@ -77,7 +77,6 @@ const inputBorderColorStyles = (props: SearchFieldProps, $isFocused: boolean): S
 
 export const buttonRootStyles = (props: SearchFieldProps, overrideArgs: any): StyleObject => {
 	return {
-		zIndex: '-1',
 		height: '100%',
 		borderBottomLeftRadius: 0,
 		borderTopLeftRadius: 0,

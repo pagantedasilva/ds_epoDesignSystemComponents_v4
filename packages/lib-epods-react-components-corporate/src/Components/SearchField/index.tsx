@@ -10,27 +10,30 @@ import { CancelIconComponent } from '../../Utilities/Components/CancelComponent'
 
 export const SearchField = React.forwardRef((props: SearchFieldProps & { onlyIcon?: boolean }, ref) => {
 	const {
+		className = '',
 		size = 'medium',
 		buttonIcon = 'search',
 		disabled = false,
 		onSearch,
 		onClearClick,
-		clearTooltipPlacement = 'right',
+		onChange,
 		disableClearTooltip = false,
+		clearTooltipContent,
+		value,
 		...rest
 	} = props;
 	const [css] = useStyletron();
 
-	const [value, setValue] = useState('');
+	const [inputValue, setInputValue] = useState(value ? `${value}` : '');
 
 	const onSearchTrigger = e => {
-		if (onSearch && value) {
-			onSearch(value, e);
+		if (onSearch && inputValue) {
+			onSearch(inputValue, e);
 		}
 	};
 
 	const inputChangeHandler = e => {
-		setValue(e.target.value);
+		setInputValue(e.target.value);
 	};
 
 	const keyPressHandler = e => {
@@ -40,14 +43,18 @@ export const SearchField = React.forwardRef((props: SearchFieldProps & { onlyIco
 	};
 
 	return (
-		<div className={css({ ...rootStyles(props) })}>
+		<div className={`${className} ${css({ ...rootStyles(props) })}`}>
 			<Input
 				ref={ref}
 				clearable
-				{...rest} //REMOVE probably
+				{...rest}
+				type="text"
 				disabled={disabled}
-				value={value}
-				onChange={inputChangeHandler}
+				value={inputValue}
+				onChange={e => {
+					inputChangeHandler(e);
+					onChange?.(e);
+				}}
 				onKeyPress={keyPressHandler}
 				disableFocusRing
 				overrides={{
@@ -60,24 +67,23 @@ export const SearchField = React.forwardRef((props: SearchFieldProps & { onlyIco
 						component: ({ ...args }: any) => (
 							<CancelIconComponent
 								disableClearTooltip={disableClearTooltip}
-								tooltipContent="Clear"
-								placement={clearTooltipPlacement || 'auto'}
+								tooltipContent={clearTooltipContent || 'Clear'}
+								placement={'auto'}
 								{...args}
 								onClick={e => {
 									args.onClick(e);
-									onClearClick && onClearClick(e);
+									onClearClick?.();
 								}}
 							/>
 						),
 					},
-					// Input: { style: { ...inputRootStyles } },
 				}}
 			/>
 			<Button
 				onlyIcon
 				iconAfter="search"
 				disabled={disabled}
-				onClick={onSearchTrigger}
+				onClick={e => onSearchTrigger(e)}
 				overrides={{
 					BaseButton: {
 						style: overrideArgs => {
@@ -85,9 +91,7 @@ export const SearchField = React.forwardRef((props: SearchFieldProps & { onlyIco
 						},
 					},
 					EndEnhancer: {
-						component: overrideArgs => (
-							<MIcon icon={buttonIcon} size={iconVariant(size)} color={iconColor(props)} />
-						),
+						component: () => <MIcon icon={buttonIcon} size={iconVariant(size)} color={iconColor(props)} />,
 					},
 				}}
 			/>

@@ -7,7 +7,6 @@ export type InputProps = Omit<
 	| 'iconBefore'
 	| 'iconAfter'
 	| 'warning'
-	| 'disableClearTooltip'
 	| 'size'
 	| 'clearTooltipPlacement'
 	| 'onClearClick'

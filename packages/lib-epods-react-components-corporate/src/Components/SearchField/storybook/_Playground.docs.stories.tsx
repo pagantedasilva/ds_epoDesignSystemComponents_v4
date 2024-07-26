@@ -10,13 +10,9 @@ export default {
 };
 
 export const Playground = ({ ...args }: SearchFieldProps) => {
-	const onSearch = value => {
-		console.log(value);
-	};
-
 	return (
-		<div style={{ width: '200px' }}>
-			<SearchField {...args} onSearch={onSearch}></SearchField>
+		<div style={{ width: '250px' }}>
+			<SearchField {...args}></SearchField>
 		</div>
 	);
 };

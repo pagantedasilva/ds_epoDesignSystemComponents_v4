@@ -1,8 +1,12 @@
-import { InputProps } from '@epo/epods-react-components/lib/Components/Input';
+import { InputProps } from '../Input/types';
 
-export type SearchFieldProps = Omit<InputProps, 'size'> & {
-	size?: 'medium' | 'large';
+export type SearchFieldProps = Omit<
+	InputProps,
+	'size' | 'iconBefore' | 'iconAfter' | 'positive' | 'error' | 'warning' | 'type' | 'min' | 'max' | 'required'
+> & {
 	buttonIcon?: string;
+	clearTooltipContent?: string;
+	onClearClick?: () => void;
 	onSearch?: (value: string, event?: Event) => void;
-	onClearClick: () => void;
+	size?: 'medium' | 'large';
 };
