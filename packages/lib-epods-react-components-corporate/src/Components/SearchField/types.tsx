@@ -2,7 +2,18 @@ import { InputProps } from '../Input/types';
 
 export type SearchFieldProps = Omit<
 	InputProps,
-	'size' | 'iconBefore' | 'iconAfter' | 'positive' | 'error' | 'warning' | 'type' | 'min' | 'max' | 'required'
+	| 'disableFocusRing'
+	| 'error'
+	| 'iconAfter'
+	| 'iconBefore'
+	| 'max'
+	| 'min'
+	| 'positive'
+	| 'readOnly'
+	| 'required'
+	| 'size'
+	| 'type'
+	| 'warning'
 > & {
 	buttonIcon?: string;
 	clearTooltipContent?: string;

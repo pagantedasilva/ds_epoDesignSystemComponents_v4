@@ -59,6 +59,9 @@ export const inputRootStyles = (props: SearchFieldProps, overrideArgs: any): Sty
 
 const inputBorderColorStyles = (props: SearchFieldProps, $isFocused: boolean): StyleObject => {
 	let borderColor = 'var(--epods--color-corporate-cool-grey-78) !important';
+	if (props.disabled) {
+		borderColor = 'var(--epods--color-corporate-cool-grey-73) !important';
+	}
 	if ($isFocused) {
 		return {
 			borderTopColor: borderColor,

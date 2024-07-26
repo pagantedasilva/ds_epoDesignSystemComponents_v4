@@ -253,17 +253,13 @@ export const argTypes = {
 		description: 'Render the input as an editable title',
 		table: {
 			category: 'Theme and layout',
-			type: {
-				summary: '"medium" | "large"',
-			},
+			type: { summary: "'medium', 'large'" },
 			defaultValue: {
 				summary: 'medium',
 			},
 		},
-		control: {
-			type: 'select',
-			options: ['medium', 'large'],
-		},
+		defaultValue: 'medium',
+		control: { type: 'select', options: ['medium', 'large'] },
 	},
 	value: {
 		description: 'The value of the SearchField',
@@ -275,6 +271,8 @@ export const argTypes = {
 	name: { table: { disable: true } },
 	ref: { table: { disable: true } },
 	tabIndex: { table: { disable: true } },
+	readOnly: { table: { disable: true } },
+	disableFocusRing: { table: { disable: true } },
 	'aria-describedby': {
 		description: '',
 		table: { disable: true },
