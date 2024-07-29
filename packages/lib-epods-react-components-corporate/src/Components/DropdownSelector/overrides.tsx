@@ -1,4 +1,4 @@
-import { MIcon } from '@epo/epods-react-components-neutral/src/Components/Icon';
+import { MIcon } from '@epo/epods-react-components/src/Components/Icon';
 import React from 'react';
 import {
 	containerStyles,
