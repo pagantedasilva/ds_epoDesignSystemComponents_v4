@@ -90,6 +90,7 @@ module.exports = {
 		'../src/Lib/SimpleFocusManager/**/*.@(pg|docs|drupal).stories.@(tsx|mdx)',
 		'../src/Pages/**/*.@(pg|docs|drupal).stories.@(tsx|mdx)',
 		// '../src/Components/Toaster/**/*.@(pg|docs|drupal).stories.@(tsx|mdx)',
+		'../src/Components/Tanstack-table/**/*.@(pg|docs|drupal).stories.@(tsx|mdx)',
 	],
 
 	addons: [
