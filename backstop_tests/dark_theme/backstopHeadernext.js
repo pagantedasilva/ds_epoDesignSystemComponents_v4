@@ -125,7 +125,7 @@ module.exports = {
 		{
 			label: 'v2 KS with hover on first button',
 			url: baseUrl + 'iframe.html?id=epo-headernext--header-v-2-ks&args=&viewMode=story',
-			hoverSelector: ['#bui3__anchor'],
+			hoverSelector: ['section[aria-label="utilities - global controls"] div div button'],
 			selectors: ['viewport'],
 			postInteractionWait: 2000,
 			selectorExpansion: true,
