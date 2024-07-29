@@ -1,18 +1,20 @@
 import { StyleObject } from 'src/Themes';
 import { SearchFieldProps } from './types';
-// import { borderColor, borderRadius, borderWidth } from '../../Utilities/utils/Theming';
 
-export const iconVariant = variant => (variant === 'large' ? '36px' : '24px');
+export const iconVariant = variant =>
+	variant === 'large'
+		? 'var(--epods--searchfield-button-icon-size-large)'
+		: 'var(--epods--searchfield-button-icon-size-medium)';
 
 export const iconColor = props => {
 	if (props.disabled && props.size === 'large') {
-		return 'var(--epods--color-corporate-cool-grey-97)';
+		return 'var(--epods--searchfield-button-icon-color-large-disabled)';
 	} else if (props.disabled && props.size !== 'large') {
-		return 'var(--epods--color-corporate-cool-grey-73)';
+		return 'var(--epods--searchfield-button-icon-color-medium-disabled)';
 	} else if (props.size === 'large') {
-		return 'var(--epods--color-corporate-cool-grey-97)';
+		return 'var(--epods--searchfield-button-icon-color-large)';
 	} else {
-		return 'var(--epods--color-corporate-cool-grey-15)';
+		return 'var(--epods--searchfield-button-icon-color-medium)';
 	}
 };
 
@@ -20,32 +22,20 @@ export const rootStyles = (props: SearchFieldProps): StyleObject => {
 	return {
 		...(props.size === 'large'
 			? {
-					height: '52px',
+					height: 'var(--epods--searchfield-root-height-large)',
 			  }
 			: {
-					height: '36px',
+					height: 'var(--epods--searchfield-root-height-medium)',
 			  }),
 		display: 'flex',
-		borderRadius: '4px',
+		borderRadius: 'var(--epods--searchfield-root-border-radius)',
 		':focus-within': {
-			outline: 'solid 1px var(--epods--color-corporate-focus-inverted)',
-			outlineOffset: '-1px',
-			boxShadow:
-				'0 0 0px 4px var(--epods--color-corporate-focus), 0 0 0px 1px var(--epods--color-corporate-focus-inverted)',
+			outline: 'var(--epods--searchfield-root-focus-outline)',
+			outlineOffset: 'var(--epods--searchfield-root-focus-outline-offset)',
+			boxShadow: 'var(--epods--searchfield-root-focus-box-shadow)',
 		},
 	};
 };
-
-// export const SearchFieldStyles: StyleObject = {
-// 	color: 'var(--epods--color-corporate-cool-grey-15)',
-// 	height: 'var(--epods--SearchField-height)',
-// 	fontvariant: 'var(--epods--font-variant-h5)',
-// 	lineHeight: 'var(--epods--line-height-h5)',
-// 	paddingLeft: 'var(--epods--SearchField-padding-x)',
-// 	paddingRight: 'var(--epods--SearchField-padding-x)',
-// 	paddingTop: 'var(--epods--SearchField-padding-y)',
-// 	paddingBottom: 'var(--epods--SearchField-padding-y)',
-// };
 
 export const inputRootStyles = (props: SearchFieldProps, overrideArgs: any): StyleObject => {
 	const { $isFocused } = overrideArgs;
@@ -58,9 +48,9 @@ export const inputRootStyles = (props: SearchFieldProps, overrideArgs: any): Sty
 };
 
 const inputBorderColorStyles = (props: SearchFieldProps, $isFocused: boolean): StyleObject => {
-	let borderColor = 'var(--epods--color-corporate-cool-grey-78) !important';
+	let borderColor = 'var(--epods--searchfield-input-border-color) !important';
 	if (props.disabled) {
-		borderColor = 'var(--epods--color-corporate-cool-grey-73) !important';
+		borderColor = 'var(--epods--searchfield-input-border-color-disabled) !important';
 	}
 	if ($isFocused) {
 		return {
@@ -83,19 +73,21 @@ export const buttonRootStyles = (props: SearchFieldProps, overrideArgs: any): St
 		height: '100%',
 		borderBottomLeftRadius: 0,
 		borderTopLeftRadius: 0,
-		...(props.size === 'large' ? { minWidth: '52px' } : { minWidth: '36px' }),
+		...(props.size === 'large'
+			? { minWidth: 'var(--epods--searchfield-root-height-large)' }
+			: { minWidth: 'var(--epods--searchfield-root-height-medium)' }),
 		...buttonBackgroundColorStyles(props),
 	};
 };
 
 const buttonBackgroundColorStyles = props => {
 	if (props.disabled && props.size === 'large') {
-		return { backgroundColor: 'var(--epods--color-corporate-primary-blue-88)' };
+		return { backgroundColor: 'var(--epods--searchfield-button-background-color-large-disabled)' };
 	} else if (props.disabled && props.size !== 'large') {
-		return { backgroundColor: 'var(--epods--color-corporate-cool-grey-97) !important' };
+		return { backgroundColor: 'var(--epods--searchfield-button-background-color-medium-disabled) !important' };
 	} else if (props.size === 'large') {
-		return { backgroundColor: 'var(--epods--color-corporate-primary-blue-40)' };
+		return { backgroundColor: 'var(--epods--searchfield-button-background-color-large)' };
 	} else {
-		return { backgroundColor: 'var(--epods--color-corporate-cool-grey-78)' };
+		return { backgroundColor: 'var(--epods--searchfield-button-background-color-medium)' };
 	}
 };
