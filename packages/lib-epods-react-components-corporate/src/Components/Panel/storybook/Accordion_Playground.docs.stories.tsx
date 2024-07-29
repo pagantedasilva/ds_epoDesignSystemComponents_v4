@@ -18,7 +18,7 @@ export default {
 	},
 };
 
-export const PlaygroundLite = ({ accordion, ...args }: PanelProps) => {
+export const PlaygroundLite = ({ accordion, ...args }: { accordion: boolean; args: PanelProps }) => {
 	return (
 		<div
 			className="p-m my-0"
