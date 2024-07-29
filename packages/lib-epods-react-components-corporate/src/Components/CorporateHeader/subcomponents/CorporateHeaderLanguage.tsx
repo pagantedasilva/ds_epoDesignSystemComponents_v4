@@ -1,7 +1,7 @@
 import React, { ForwardedRef } from 'react';
 import { CorporateHeaderStandardProps, MenuItemProps } from '../types';
 import { Button } from '../../Button';
-import { useStyletron } from '@epo/epods-react-components-neutral/src/Themes';
+import { useStyletron } from '@epo/epods-react-components/src/Themes';
 
 const rootStyles = {};
 
