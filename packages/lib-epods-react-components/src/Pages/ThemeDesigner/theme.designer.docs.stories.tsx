@@ -19,9 +19,9 @@ import { Tab } from '../../Components/Tab';
 import { Tabs } from '../../Components/Tabs';
 import { Label } from '../../Components/Typography';
 import { Showcase } from './theme.designer.showcase';
-import { _buttonCorporateVariablesState, _buttonVariablesState, ButtonSelectors } from './theme.designer.utils.button';
+import { _buttonCorporateVariablesState, _buttonVariablesState, buildButtonStyles, ButtonSelectors } from './theme.designer.utils.button';
 import { _sizeVariablesState, SizesSelectors } from './theme.designer.utils.sizing';
-import { _notificationVariablesState, NotificationSelectors } from './theme.designer.utils.notification';
+import { _notificationVariablesState, buildNotificationStyles, NotificationSelectors } from './theme.designer.utils.notification';
 import { EPOLogoBase64, Header } from '../../Components/Header';
 import { Button } from '../../Components/Button';
 import { DropdownButton } from '../../Components/Dropdown-button';
@@ -33,7 +33,8 @@ import { _corporateVariablesDropdown } from './theme.designer.utils.corporate';
 import { NoIcon } from '../../Components/Icon';
 import { CSVLink } from "react-csv";
 import { Textarea } from '../../Components/Textarea';
-import { _feedbackVariablesState, FeedbackSelectors } from './theme.designer.utils.feedback';
+import { _feedbackVariablesState, buildFeedbackStyles, FeedbackSelectors } from './theme.designer.utils.feedback';
+import { _boxesCorporateVariablesState, _boxesVariablesState, BoxesSelectors, buildBoxesStyles } from './theme.designer.utils.boxes';
 
 export default {
 	title: 'ThemeDesigner',
@@ -60,7 +61,7 @@ export const Example = () => {
 	const [customTheme, setCustomTheme] = useState<any>(null)
 	const [customThemeTextarea, setCustomThemeTextarea] = useState<string>("")
 
-	const [fontFamily, setFontFamily] = useState<any>([{ label: 'Default', id: 'var(--epods--font-base)' }]);
+	const [fontFamily, setFontFamily] = useState<any>([{ label: 'Default', id: 'default' }]);
 	const [variables, setVariables] = useState<any>({});
 	const [variablesText, setVariablesText] = useState<any>({});
 	const [variablesBorder, setVariablesBorder] = useState<any>({});
@@ -84,6 +85,7 @@ export const Example = () => {
 	const [buttonOptions, setButtonOptions] = useState<any>({});
 	const [notificationOptions, setNotificationOptions] = useState<any>({});
 	const [feedbackOptions, setFeedbackOptions] = useState<any>({});
+	const [boxesOptions, setBoxesOptions] = useState<any>({});
 
 
 	const {
@@ -140,6 +142,7 @@ export const Example = () => {
 		setButtonOptions(_buttonVariablesState)
 		setNotificationOptions(_notificationVariablesState)
 		setFeedbackOptions(_feedbackVariablesState)
+		setBoxesOptions(_boxesVariablesState)
 	}, []);
 
 	const handleVariables = (newValue, key) => {
@@ -168,6 +171,13 @@ export const Example = () => {
 		let _new = {};
 		_new[key] = newValue;
 		setFeedbackOptions({ ...feedbackOptions, ..._new });
+	};
+
+	const handleBoxesVariables = (newValue, key) => {
+		console.log(key, newValue)
+		let _new = {};
+		_new[key] = newValue;
+		setBoxesOptions({ ...boxesOptions, ..._new });
 	};
 
 	const handleSizeVariables = (newValue, key) => {
@@ -219,9 +229,10 @@ export const Example = () => {
 			"Button": { selectors: ButtonSelectors, data: buttonOptions, handler: handleButtonVariables },
 			//"Icon": null,
 		},
-		/* "Forms": {
+		"Forms": {
 			//"Input": null,
 			//"Checkbox": null,
+			"Boxes": { selectors: BoxesSelectors, data: boxesOptions, handler: handleBoxesVariables },
 			//"Editor": null,
 			//"Toggle": null,
 			//"Dropdown": null,
@@ -230,7 +241,7 @@ export const Example = () => {
 			//"Textarea": null,
 			//"Slider": null,
 			//"Form control": null,
-		}, */
+		},
 		/* "Information": {
 			//"Avatar": null,
 			//"Tag": null,
@@ -264,94 +275,40 @@ export const Example = () => {
 		} */
 	}
 
-
-	const buildButtonStyles = () => {
-		let _returnString = '';
-		Object.keys(buttonOptions).forEach((_val) => {
-			_returnString += `
-    ${_val}: ${buttonOptions[_val]};`;
-		});
-		_returnString;
-		return `
-.custom-theme [data-epo='epo-button-30x'],
-.custom-theme .epo-upload-30x,
-.custom-theme ::part(epo-button-30x),
-.custom-theme ::part(epo-upload-30x) { ${_returnString}
-}
-@media screen and (min-width: 1600px) {
-	.custom-theme [data-epo='epo-button-30x'],
-	.custom-theme .epo-upload-30x,
-	.custom-theme ::part(epo-button-30x),
-	.custom-theme ::part(epo-upload-30x) { ${_returnString}
-	}
-}`
-	}
-
-
-	const buildNotificationStyles = () => {
-		let _returnString = '';
-		Object.keys(notificationOptions).forEach((_val) => {
-			_returnString += `
-    ${_val}: ${notificationOptions[_val]};`;
-		});
-		_returnString;
-		return `
-.custom-theme [data-epo='epo-notification-30x'],
-.custom-theme ::part(epo-notification-30x) { ${_returnString}
-}
-@media screen and (min-width: 1600px) {
-	.custom-theme [data-epo='epo-notification-30x'],
-	.custom-theme ::part(epo-notification-30x) { ${_returnString}
-	}
-}`
-	}
-
-
-	const buildFeedbackStyles = () => {
-		let _returnString = '';
-		Object.keys(feedbackOptions).forEach((_val) => {
-			_returnString += `
-    ${_val}: ${feedbackOptions[_val]};`;
-		});
-		_returnString;
-		return `
-.custom-theme [data-epo='epo-feedback-30x'],
-.custom-theme ::part(epo-feedback-30x) { ${_returnString}
-}
-@media screen and (min-width: 1600px) {
-	.custom-theme [data-epo='epo-feedback-30x'],
-	.custom-theme ::part(epo-feedback-30x) { ${_returnString}
-	}
-}`
-	}
-
 	const handleSelectFontFamily = (param) => {
 		setFontFamily(param.value)
 	}
 
 	const buildFontFamilyStyles = () => {
+		console.log("buildFontFamilyStyles :: ", fontFamily[0].id)
+		if (fontFamily[0].id == 'default') {
+			return {
+				string: '',
+				data: {}
+			}
+		}
 		let _returnString = '';
 		_returnString += '--epods--font-base: ' + fontFamily[0].id + ";";
 		_returnString += '--epods--font-base-semibold: ' + fontFamily[0].id + ";";
 		_returnString += '--epods--font-base-bold: ' + fontFamily[0].id + ";";
-		_returnString += '--epods--font-primary: ' + fontFamily[0].id + ";";
+/* 		_returnString += '--epods--font-primary: ' + fontFamily[0].id + ";";
 		_returnString += '--epods--font-primary-semibold: ' + fontFamily[0].id + ";";
 		_returnString += '--epods--font-primary-bold: ' + fontFamily[0].id + ";";
 		_returnString += '--epods--font-secondary: ' + fontFamily[0].id + ";";
 		_returnString += '--epods--font-secondary-semibold: ' + fontFamily[0].id + ";";
-		_returnString += '--epods--font-secondary-bold: ' + fontFamily[0].id + ";";
+		_returnString += '--epods--font-secondary-bold: ' + fontFamily[0].id + ";"; */
 		return {
 			string: _returnString,
 			data: {
 				'--epods--font-base': fontFamily[0].id,
 				'--epods--font-base-semibold': fontFamily[0].id,
 				'--epods--font-base-bold': fontFamily[0].id,
-				'--epods--font-primary': fontFamily[0].id,
+/* 				'--epods--font-primary': fontFamily[0].id,
 				'--epods--font-primary-semibold': fontFamily[0].id,
 				'--epods--font-primary-bold': fontFamily[0].id,
 				'--epods--font-secondary': fontFamily[0].id,
 				'--epods--font-secondary-semibold': fontFamily[0].id,
-				'--epods--font-secondary-bold': fontFamily[0].id,
+				'--epods--font-secondary-bold': fontFamily[0].id, */
 			}
 		}
 	}
@@ -413,9 +370,10 @@ ${generateBaseStyles({
 			...sizeOptions
 		})}
 ${addCustomPalette()}
-${buildButtonStyles()}
-${buildNotificationStyles()}
-${buildFeedbackStyles()}`
+${buildButtonStyles(buttonOptions)}
+${buildNotificationStyles(notificationOptions)}
+${buildFeedbackStyles(feedbackOptions)}
+${buildBoxesStyles(boxesOptions)}`
 	}
 
 	return (
@@ -520,6 +478,7 @@ ${buildFeedbackStyles()}`
 													onClickHandlerB("00");
 													setColorOptions(_variablesDropdown);
 													setButtonOptions(_buttonVariablesState)
+													setBoxesOptions(_boxesVariablesState)
 												},
 												onKeyDown: (e) => { handleKeyDown(e, 0, ITEMS_LENGTH) },
 												'data-kb-key': 0
@@ -536,6 +495,7 @@ ${buildFeedbackStyles()}`
 													onClickHandlerB("01");
 													setColorOptions(_neutralDarkVariablesDropdown);
 													setButtonOptions(_buttonVariablesState)
+													setBoxesOptions(_boxesVariablesState)
 												},
 												onKeyDown: (e) => { handleKeyDown(e, 1, ITEMS_LENGTH) },
 												'data-kb-key': 1
@@ -552,6 +512,7 @@ ${buildFeedbackStyles()}`
 													onClickHandlerB("02");
 													setColorOptions(_corporateVariablesDropdown);
 													setButtonOptions(_buttonCorporateVariablesState)
+													setBoxesOptions(_boxesCorporateVariablesState)
 												},
 												onKeyDown: (e) => { handleKeyDown(e, 2, ITEMS_LENGTH) },
 												'data-kb-key': 2
@@ -606,7 +567,7 @@ ${buildFeedbackStyles()}`
 					</div>
 				</div>
 			</div>
-			<Drawer title="Imports"
+			<Drawer title="Imports" 
 				isOpen={activeImports}
 				onClose={() => { setActiveImports(false) }}
 				onBackdropClick={() => { setActiveImports(false) }}
@@ -685,7 +646,7 @@ const Controls = ({
 						handleSelectFontFamily(params);
 					}}
 					options={[
-						{ label: 'Default', id: 'var(--epods--font-base)' },
+						{ label: 'Default', id: 'default' },
 						{ label: 'sourcesanspro-regular', id: 'sourcesanspro-regular' },
 						{ label: 'opensans-regular', id: 'opensans-regular' },
 						{ label: 'system-ui', id: 'system-ui' },
@@ -701,6 +662,7 @@ const Controls = ({
 					creatable
 					searchable
 					clearable={false}
+					maxDropdownHeight='500px'
 				></Dropdown>
 
 				<Label className="mt-m">Sizes</Label>

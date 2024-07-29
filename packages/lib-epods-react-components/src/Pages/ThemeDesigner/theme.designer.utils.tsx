@@ -55,6 +55,10 @@ export const assetsNeutralVariablesTypes = {
             { label: "line-height-c5", id: "var(--epods--line-height-c5)" },
             { label: "line-height-c5s", id: "var(--epods--line-height-c5s)" },
             { label: "line-height-c6", id: "var(--epods--line-height-c6)" },
+
+            { label: "font-base", id: "var(--epods--font-base)" },
+            { label: "font-base-semibold", id: "var(--epods--font-base-semibold)" },
+            { label: "font-base-bold", id: "var(--epods--font-base-bold)" },
         ]
     },
     iconography: {
@@ -80,6 +84,71 @@ export const assetsNeutralVariablesTypes = {
             { label: "border-width", id: "var(--epods--border-width)" },
         ]
     },
+    label: { id: "Label", label: "Others",
+        vars: [
+
+            { label: "font-size-p", id: "var(--epods--font-size-p)" },
+            { label: "font-size-h1", id: "var(--epods--font-size-h1)" },
+            { label: "font-size-h2", id: "var(--epods--font-size-h2)" },
+            { label: "font-size-h3", id: "var(--epods--font-size-h3)" },
+            { label: "font-size-h4", id: "var(--epods--font-size-h4)" },
+            { label: "font-size-h5", id: "var(--epods--font-size-h5)" },
+            { label: "font-size-h6", id: "var(--epods--font-size-h6)" },
+            { label: "font-size-link", id: "var(--epods--font-size-link)" },
+            { label: "font-size-c5", id: "var(--epods--font-size-c5)" },
+            { label: "font-size-c5s", id: "var(--epods--font-size-c5s)" },
+            { label: "font-size-c6", id: "var(--epods--font-size-c6)" },
+
+            { label: "line-height-p", id: "var(--epods--line-height-p)" },
+            { label: "line-height-h1", id: "var(--epods--line-height-h1)" },
+            { label: "line-height-h2", id: "var(--epods--line-height-h2)" },
+            { label: "line-height-h3", id: "var(--epods--line-height-h3)" },
+            { label: "line-height-h4", id: "var(--epods--line-height-h4)" },
+            { label: "line-height-h5", id: "var(--epods--line-height-h5)" },
+            { label: "line-height-h6", id: "var(--epods--line-height-h6)" },
+            { label: "line-height-link", id: "var(--epods--line-height-link)" },
+            { label: "line-height-c5", id: "var(--epods--line-height-c5)" },
+            { label: "line-height-c5s", id: "var(--epods--line-height-c5s)" },
+            { label: "line-height-c6", id: "var(--epods--line-height-c6)" },
+
+            { label: "font-base", id: "var(--epods--font-base)" },
+            { label: "font-base-semibold", id: "var(--epods--font-base-semibold)" },
+            { label: "font-base-bold", id: "var(--epods--font-base-bold)" },
+        ] },
+    caption: { id: "Caption", label: "Others",
+        vars: [
+
+            { label: "font-size-p", id: "var(--epods--font-size-p)" },
+            { label: "font-size-h1", id: "var(--epods--font-size-h1)" },
+            { label: "font-size-h2", id: "var(--epods--font-size-h2)" },
+            { label: "font-size-h3", id: "var(--epods--font-size-h3)" },
+            { label: "font-size-h4", id: "var(--epods--font-size-h4)" },
+            { label: "font-size-h5", id: "var(--epods--font-size-h5)" },
+            { label: "font-size-h6", id: "var(--epods--font-size-h6)" },
+            { label: "font-size-link", id: "var(--epods--font-size-link)" },
+            { label: "font-size-c5", id: "var(--epods--font-size-c5)" },
+            { label: "font-size-c5s", id: "var(--epods--font-size-c5s)" },
+            { label: "font-size-c6", id: "var(--epods--font-size-c6)" },
+
+            { label: "line-height-p", id: "var(--epods--line-height-p)" },
+            { label: "line-height-h1", id: "var(--epods--line-height-h1)" },
+            { label: "line-height-h2", id: "var(--epods--line-height-h2)" },
+            { label: "line-height-h3", id: "var(--epods--line-height-h3)" },
+            { label: "line-height-h4", id: "var(--epods--line-height-h4)" },
+            { label: "line-height-h5", id: "var(--epods--line-height-h5)" },
+            { label: "line-height-h6", id: "var(--epods--line-height-h6)" },
+            { label: "line-height-link", id: "var(--epods--line-height-link)" },
+            { label: "line-height-c5", id: "var(--epods--line-height-c5)" },
+            { label: "line-height-c5s", id: "var(--epods--line-height-c5s)" },
+            { label: "line-height-c6", id: "var(--epods--line-height-c6)" },
+
+            { label: "font-base", id: "var(--epods--font-base)" },
+            { label: "font-base-semibold", id: "var(--epods--font-base-semibold)" },
+            { label: "font-base-bold", id: "var(--epods--font-base-bold)" },
+        ] },
+    checkbox: { id: "Checkbox", label: "Others", vars: [] },
+    radio: { id: "Radio", label: "Others", vars: [] },
+    toggle: { id: "Toggle", label: "Others", vars: [] },
     others: { id: "others", label: "Others", vars: [] },
 }
 
@@ -1515,7 +1584,6 @@ export const ColorSelector = ({ label, defaultValue, selectCallback, theme, cust
                     searchable
                     clearable={false}
                     getValueLabel={customValueLabel}
-                    maxDropdownHeight='400px'
                     creatable
                     value={colorOptions}
                     onChange={params => {
@@ -1523,6 +1591,7 @@ export const ColorSelector = ({ label, defaultValue, selectCallback, theme, cust
                     }}
                     labelKey='id'
                     valueKey='label'
+					maxDropdownHeight='500px'
                 />
             </div>}
             {radioValue == '2' &&

@@ -160,3 +160,21 @@ export const NotificationSelectors = ({ selectCallback, buttonOptions, sizeOptio
         </Accordion>
     </>)
 }
+
+export const buildNotificationStyles = (notificationOptions) => {
+    let _returnString = '';
+    Object.keys(notificationOptions).forEach((_val) => {
+        _returnString += `
+${_val}: ${notificationOptions[_val]};`;
+    });
+    _returnString;
+    return `
+.custom-theme [data-epo='epo-notification-30x'],
+.custom-theme ::part(epo-notification-30x) { ${_returnString}
+}
+@media screen and (min-width: 1600px) {
+.custom-theme [data-epo='epo-notification-30x'],
+.custom-theme ::part(epo-notification-30x) { ${_returnString}
+}
+}`
+}
