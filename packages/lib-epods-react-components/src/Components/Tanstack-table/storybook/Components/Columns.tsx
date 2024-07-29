@@ -1,11 +1,11 @@
 import React from "react";
+import { Cell, Column, ColumnDef, SortingFn } from '@tanstack/react-table';
 import { get } from "lodash";
 
-import { Checkbox } from "../../Checkbox";
-import { Cell, Column, ColumnDef, SortingFn } from "@tanstack/react-table";
-import Truncated from "./TruncatedText";
-import { Tooltip } from "../../Tooltip";
-import { MIcon } from "../../Icon";
+import { Checkbox } from '../../../Checkbox';
+import Truncated from './TruncatedText';
+import { Tooltip } from '../../../Tooltip';
+import { MIcon } from '../../../Icon';
 
 export const ApplicationNumberColor = {
   phaseSearchColor: 'var(--epods--color-grey-0)',

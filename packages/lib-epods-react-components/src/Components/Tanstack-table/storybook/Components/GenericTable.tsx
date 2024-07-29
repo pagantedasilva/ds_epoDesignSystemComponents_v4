@@ -3,11 +3,11 @@ import { ColumnDef, flexRender, getCoreRowModel, useReactTable, Row, SortingStat
 import { useVirtualizer } from '@tanstack/react-virtual';
 import throttle from 'lodash/throttle';
 import SettingsPanel from './SettingsPanel';
-import { MIcon } from '../../Icon';
+import { MIcon } from '../../../Icon';
 import Truncated from './TruncatedText';
 import ColumnColorPickerPanel from './ColumnColorPickerPanel';
 import RowColorPickerPanel from './RowColorPickerPanel';
-import { DropdownButton } from '../../Dropdown-button';
+import { DropdownButton } from '../../../Dropdown-button';
 
 type GenericTableProps<T> = {
   columns: ColumnDef<T, any>[];

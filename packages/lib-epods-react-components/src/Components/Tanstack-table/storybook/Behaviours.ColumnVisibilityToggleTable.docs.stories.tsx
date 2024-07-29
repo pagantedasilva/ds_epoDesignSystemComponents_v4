@@ -1,7 +1,7 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { ColumnDef, flexRender, getCoreRowModel, useReactTable } from '@tanstack/react-table';
 
-import SettingsPanel  from '../Components/SettingsPanel';
+import SettingsPanel  from './Components/SettingsPanel';
 import { DropdownButton } from '../../Dropdown-button';
 
 export default {

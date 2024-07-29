@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
-import { Tooltip } from '../../Tooltip';
-import { StyleObject, useStyletron } from '../../../Themes';
+import { Tooltip } from '../../../Tooltip';
+import { StyleObject, useStyletron } from '../../../../Themes';
 
 //TODO: Replace with the Truncated component from the DS v4 when available
 const Truncated = React.forwardRef((props: any, ref: any) => {

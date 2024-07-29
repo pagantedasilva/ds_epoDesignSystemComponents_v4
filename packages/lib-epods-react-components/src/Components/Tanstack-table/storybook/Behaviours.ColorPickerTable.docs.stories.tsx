@@ -6,8 +6,8 @@ import {
   useReactTable
 } from '@tanstack/react-table';
 
-import ColumnColorPickerPanel from '../Components/ColumnColorPickerPanel';
-import RowColorPickerPanel from '../Components/RowColorPickerPanel';
+import ColumnColorPickerPanel from './Components/ColumnColorPickerPanel';
+import RowColorPickerPanel from './Components/RowColorPickerPanel';
 
 export default {
   title: 'Experimental/Tanstack/ColorPickerTable',

@@ -6,8 +6,8 @@ import {
   horizontalListSortingStrategy,
   arrayMove
 } from '@dnd-kit/sortable';
-import { Button } from "../../Button";
-import { Popover } from "../../Popover";
+import { Button } from '../../../Button';
+import { Popover } from '../../../Popover';
 import SortableItem from './SortableItem';
 
 interface SettingsPanelProps {

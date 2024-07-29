@@ -1,8 +1,8 @@
 import React, {  } from 'react';
 
-import { GenericTable } from '../Components/GenericTable';
-import  { columns, defaultVisibleColumns } from '../Components/Columns';
-import { snippets } from '../MockData';
+import { GenericTable } from './Components/GenericTable';
+import  { columns, defaultVisibleColumns } from './Components/Columns';
+import { snippets } from './MockData';
 
 export default {
 	title: 'Experimental/Tanstack/PwbTable',

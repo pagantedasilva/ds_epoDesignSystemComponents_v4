@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
-import { Popover } from "../../Popover";
-import { Button } from "../../Button";
-import { Input } from '../../Input';
+import { Popover } from '../../../Popover';
+import { Button } from '../../../Button';
+import { Input } from '../../../Input';
 
 interface ColorPickerPanelProps {
   columns: any[];
