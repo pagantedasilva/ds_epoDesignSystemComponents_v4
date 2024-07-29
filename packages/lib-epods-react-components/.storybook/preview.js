@@ -48,6 +48,11 @@ import './CSS/grid.min.css';
 import './CSS/utilities.min.css';
 import './CSS/utilities-responsive.min.css';
 import './CSS/container.min.css';
+
+import './CSS-Corporate/color-palette.min.css';
+import './CSS-Corporate/sizing.min.css';
+import './CSS-Corporate/theme-light.min.css';
+import './CSS-Corporate/components.min.css';
 //*/
 
 const pjson = require('../package.json');
