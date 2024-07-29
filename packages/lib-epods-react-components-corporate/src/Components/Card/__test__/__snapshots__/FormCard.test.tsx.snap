@@ -1,5 +1,13 @@
 // Jest Snapshot v1, https://goo.gl/fbAQLP
 
+exports[`FormCard component is rendered 1`] = `
+<div
+  class="  rounded pt-s2 px-m1 pb-m border"
+  data-testid="epo-formcard"
+  mode="grid"
+/>
+`;
+
 exports[`FormCard component is rendered as grid 1`] = `
 <div
   class=" mb-m rounded pt-s2 px-m1 pb-m border"

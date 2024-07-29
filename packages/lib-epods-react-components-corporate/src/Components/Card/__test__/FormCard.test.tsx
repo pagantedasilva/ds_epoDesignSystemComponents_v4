@@ -7,7 +7,7 @@ import { wrappedWithTheme } from '../../../Utilities/test/test-utils';
 import { FormCard, FormCardHeader, FormCardItemLabel, FormCardItemValue, FormCardList } from '../FormCard';
 
 describe('FormCard component', () => {
-	const FormCardWithThemeDefault = wrappedWithTheme(<FormCard data-testid="epo-card" />);
+	const FormCardWithThemeDefault = wrappedWithTheme(<FormCard data-testid="epo-formcard" />);
 
 	afterEach(cleanup);
 	expect.extend(toHaveNoViolations);
@@ -16,6 +16,11 @@ describe('FormCard component', () => {
 		const { container } = render(<FormCardWithThemeDefault />);
 		const results = await axe(container);
 		expect(results).toHaveNoViolations();
+	});
+
+	test('is rendered', () => {
+		const { getByTestId } = render(<FormCardWithThemeDefault />);
+		expect(getByTestId('epo-formcard')).toMatchSnapshot();
 	});
 
 	test('is rendered as grid', () => {
