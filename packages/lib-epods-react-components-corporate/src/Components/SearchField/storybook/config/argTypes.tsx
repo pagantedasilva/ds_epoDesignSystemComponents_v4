@@ -45,6 +45,24 @@ export const argTypes = {
 		},
 		control: { type: 'text' },
 	},
+	buttonLabel: {
+		description: 'The label for the button accessibility',
+		defaultValue: 'Search',
+		table: {
+			category: 'Theme and layout',
+			disable: false,
+			type: {
+				summary: 'String',
+			},
+			defaultValue: {
+				summary: 'Search',
+			},
+		},
+		type: {
+			required: false,
+		},
+		control: { type: 'text' },
+	},
 	clearOnEscape: {
 		description: 'If true, clears the SearchField when the Escape button is pressed with the SearchField focused',
 		table: {

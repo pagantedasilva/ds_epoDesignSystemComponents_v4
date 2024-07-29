@@ -13,6 +13,7 @@ export const SearchField = React.forwardRef((props: SearchFieldProps & { onlyIco
 		className = '',
 		size = 'medium',
 		buttonIcon = 'search',
+		buttonLabel = 'Search',
 		disabled = false,
 		onSearch,
 		onClearClick,
@@ -81,6 +82,7 @@ export const SearchField = React.forwardRef((props: SearchFieldProps & { onlyIco
 			/>
 			<Button
 				className="corporate-searchfield-button"
+				aria-label={buttonLabel}
 				onlyIcon
 				iconAfter="search"
 				disabled={disabled}

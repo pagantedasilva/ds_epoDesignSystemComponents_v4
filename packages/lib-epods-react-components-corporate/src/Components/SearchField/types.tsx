@@ -16,6 +16,7 @@ export type SearchFieldProps = Omit<
 	| 'warning'
 > & {
 	buttonIcon?: string;
+	buttonLabel?: string;
 	clearTooltipContent?: string;
 	onClearClick?: () => void;
 	onSearch?: (value: string, event?: Event) => void;
