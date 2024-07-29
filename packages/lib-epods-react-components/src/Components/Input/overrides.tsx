@@ -44,6 +44,8 @@ export const overrides = (props: IDummyProps, dataProps: any, dataAria: any, noD
 	delete rest['root-props'];
 	delete rest['input-props'];
 
+	const {disableFocusRing, ...restDataProps} = dataProps
+
 	return {
 		Root: {
 			style: ({ $theme, $isFocused, $error, $positive }: any) => {
@@ -57,7 +59,7 @@ export const overrides = (props: IDummyProps, dataProps: any, dataAria: any, noD
 			},
 			props: {
 				...getBaseCustomProps(props),
-				...dataProps,
+				...restDataProps,
 				className: props.className,
 				'data-epo': `epo-input-${meta.version}`,
 				part: `epo-input-${meta.version}`,

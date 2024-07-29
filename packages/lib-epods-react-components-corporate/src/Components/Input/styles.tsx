@@ -12,10 +12,8 @@ export const rootStyles = ({
 	disableFocusRing?: boolean;
 }) => {
 	return {
-		// height: 'var(--epods--input-height)',
-		...($isFocused &&
-			!error &&
-			!disableFocusRing && {
+		height: 'var(--epods--input-height)',
+		...($isFocused && !error && !positive && {
 				borderBottomColor: 'var(--epods--color-corporate-focus-inverted) !important',
 				borderTopColor: 'var(--epods--color-corporate-focus-inverted) !important',
 				borderLeftColor: 'var(--epods--color-corporate-focus-inverted) !important',
@@ -36,7 +34,6 @@ export const rootStyles = ({
 			borderTopColor: 'var(--epods--color-corporate-error) !important',
 			borderLeftColor: 'var(--epods--color-corporate-error) !important',
 			borderRightColor: 'var(--epods--color-corporate-error) !important',
-			boxShadow: '0 0 0px 1px var(--epods--color-corporate-error) !important',
 		}),
 		...(positive && {
 			backgroundColor: 'var(--epods--color-corporate-success-bg) !important',
@@ -44,13 +41,6 @@ export const rootStyles = ({
 			borderTopColor: 'var(--epods--color-corporate-success) !important',
 			borderLeftColor: 'var(--epods--color-corporate-success) !important',
 			borderRightColor: 'var(--epods--color-corporate-success) !important',
-			boxShadow: '0 0 0px 1px var(--epods--color-corporate-success) !important',
 		}),
-		...(positive &&
-			$isFocused &&
-			!disableFocusRing && {
-				boxShadow:
-					'0 0 0px 1px var(--epods--color-corporate-success), 0 0 0px 3px var(--epods--color-corporate-success-bg-darker) !important',
-			}),
 	};
 };

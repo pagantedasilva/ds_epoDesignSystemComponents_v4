@@ -28,10 +28,10 @@ import '../src/Themes/CssFramework/utilities/sass/vendors/utilities_responsive.s
 
 // Corporate
 import '../src/Themes/CssFramework/fontface-corporate/sass/main.scss';
-import './CSS-Corporate/color-palette.min.css';
-import './CSS-Corporate/components.min.css';
-import './CSS-Corporate/sizing.min.css';
-import './CSS-Corporate/theme-light.min.css';
+import '../../lib-epods-react-components-corporate/lib/CSS/color-palette.min.css'
+import '../../lib-epods-react-components-corporate/lib/CSS/components.min.css';
+import '../../lib-epods-react-components-corporate/lib/CSS/sizing.min.css';
+import '../../lib-epods-react-components-corporate/lib/CSS/theme-light.min.css';
 
 /*/ // BUILD
 import './CSS/reset.min.css'; // root
@@ -116,20 +116,20 @@ export const parameters = {
 		classTarget: 'body',
 		stylePreview: true,
 	},
-	// theme: {
-	//   selector: "body",
-	//   dataAttr: "epo-theme",
-	//   /* Put all theme options in
-	//   themeOptions. You can name
-	//   customeTheme as you want.*/
-	//   themeOptions: {
-	// 	default: "", // empty string for option to get back to default theme 
-	// 	customeNeutralLight: "light",
-	// 	customeNeutralDark: "dark",
-	// 	customeCoporate: "corporate",
-	//   },
-	//   defaultTheme: "",
-	// },
+	theme: {
+	  selector: "body",
+	  dataAttr: "epo-theme",
+	  /* Put all theme options in
+	  themeOptions. You can name
+	  customeTheme as you want.*/
+	  themeOptions: {
+		default: "", // empty string for option to get back to default theme 
+		customeNeutralLight: "light",
+		customeNeutralDark: "dark",
+		customeCoporate: "corporate",
+	  },
+	  defaultTheme: "",
+	},
 };
 
 export const decorators = [
