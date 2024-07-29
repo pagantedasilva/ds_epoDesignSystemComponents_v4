@@ -78,6 +78,7 @@ describe('Badge Component Tests', () => {
 		style.color = 'red';
 		expect(style.color).toBe('red');
 	});
+
 	test('render with custom classname', () => {
 		const badge = render(
 			<Badge className="foo">
