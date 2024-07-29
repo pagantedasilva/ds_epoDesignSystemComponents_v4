@@ -19,7 +19,7 @@ export const rootStyles = ({
 				borderLeftColor: 'var(--epods--color-corporate-focus-inverted) !important',
 				borderRightColor: 'var(--epods--color-corporate-focus-inverted) !important',
 				boxShadow:
-					'0 0 0px 4px var(--epods--color-corporate-focus), 0 0 0px 1px var(--epods--color-corporate-focus-inverted) !important',
+					'0 0 0px 1px var(--epods--color-corporate-focus-inverted), 0 0 0px 3px var(--epods--color-corporate-focus) !important',
 			}),
 		...($disabled && {
 			backgroundColor: 'var(--epods--color-bg-light) !important',
