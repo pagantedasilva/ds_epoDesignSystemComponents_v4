@@ -1,0 +1,20 @@
+/* SearchField */
+:root,
+[epo-theme='corporate'] {
+	.corporate-searchfield-component {
+		&:focus-within {
+			.corporate-searchfield-button {
+				border-top: 1px solid var(--epods--color-corporate-focus-inverted);
+				border-right: 1px solid var(--epods--color-corporate-focus-inverted);
+				border-bottom: 1px solid var(--epods--color-corporate-focus-inverted);
+				border-left: 1px solid transparent;
+			}
+		}
+		.corporate-searchfield-button:focus {
+			border-top: unset;
+			border-right: unset;
+			border-bottom: unset;
+			border-left: unset;
+		}
+	}
+}

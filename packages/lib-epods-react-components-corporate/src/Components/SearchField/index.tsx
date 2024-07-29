@@ -43,7 +43,7 @@ export const SearchField = React.forwardRef((props: SearchFieldProps & { onlyIco
 	};
 
 	return (
-		<div className={`${className} ${css({ ...rootStyles(props) })}`}>
+		<div className={`corporate-searchfield-component ${className} ${css({ ...rootStyles(props) })}`}>
 			<Input
 				ref={ref}
 				clearable
@@ -80,6 +80,7 @@ export const SearchField = React.forwardRef((props: SearchFieldProps & { onlyIco
 				}}
 			/>
 			<Button
+				className="corporate-searchfield-button"
 				onlyIcon
 				iconAfter="search"
 				disabled={disabled}
