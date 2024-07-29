@@ -25,7 +25,7 @@ export const buttonBaseStyle = (_props: any) => {
 	return {
 		...marginSize('0', '0', '0', '0'),
 		fontFamily: 'var(--epods--font-base)', // todo check if needed
-		fontWeight: '600',
+		fontWeight: 'var(--epods--button-font-weight)',
 		width: 'auto',
 		verticalAlign: 'middle',
 		...borderWidth('0'),
@@ -43,8 +43,8 @@ export const buttonBaseStyle = (_props: any) => {
 export const buttonSizes = (props: ButtonProps, initProps: any, childrenText: any) => {
 	const { size = 'default' } = props
 	return {
-		fontFamily: 'var(--epods--font-base-semibold)',
-		fontWeight: '100',
+		fontFamily: 'var(--epods--font-base)',
+		fontWeight: 'var(--epods--button-font-weight)',
 		fontSize: 'var(--epods--button-' + size + '-font-size)',
 		lineHeight: 'var(--epods--button-' + size + '-line-height)',
 		paddingTop: 'var(--epods--button-' + size + '-vertical-padding)', //'var(--epods--topBottom-space-button)',

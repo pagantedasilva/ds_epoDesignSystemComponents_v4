@@ -16,13 +16,17 @@ export interface ISharedOwnProps {
 	 */
 	size?: TSize;
 	/**
+	 * Description of the radio
+	 */
+	description?: string | React.ReactNode;
+	/**
 	 * Controls how the text is displayed: either truncated or wrapped into multiple lines
 	 */
 	textDisplayMode?: TTextDisplayMode;
 }
 
 // External libraries props shared between smart and dummy
-type ISharedExternalProps = RadioProps;
+type ISharedExternalProps = Omit<RadioProps, 'description'>;
 
 type ISharedProps = ISharedOwnProps & BaseCustomFormProps;
 
