@@ -13,6 +13,11 @@
 	--epods--feedback-border-width-right: 1px;
 	--epods--feedback-border-width-bottom: 1px;
 	--epods--feedback-border-width-left: 1px;
+	--epods--feedback-border-color-neutral: var(--epods--color-corporate-cool-grey-78);
+	--epods--feedback-border-color-info: var(--epods--color-corporate-cool-grey-78);
+	--epods--feedback-border-color-warning: var(--epods--color-corporate-cool-grey-78);
+	--epods--feedback-border-color-error: var(--epods--color-corporate-cool-grey-78);
+	--epods--feedback-border-color-success: var(--epods--color-corporate-cool-grey-78);
 
 	@media screen and (min-width: $epo-laptop-xl2) {
 		--epods--feedback-height: 40px;
