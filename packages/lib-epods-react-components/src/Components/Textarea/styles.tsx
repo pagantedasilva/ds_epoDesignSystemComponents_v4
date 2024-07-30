@@ -1,9 +1,8 @@
 import { focusRingNoGap } from '../../Themes/base/focusRing';
-import { Theme } from '../../Themes/themeProvider/ThemeProvider';
 import { borderColor, borderWidth, marginSize, paddingSize } from '../../Utilities/utils/Theming';
 import { IDummyProps } from './types';
 
-export const TextareaBaseStyle = ($theme: typeof Theme, props: IDummyProps, _isFocused: boolean) => {
+export const TextareaBaseStyle = (props: IDummyProps, _isFocused: boolean) => {
 	return {
 		...borderWidth('var(--epods--textarea-border-width)'),
 		...borderColor(props.phantom ? 'transparent' : 'var(--epods--textarea-border-color)'),
@@ -22,7 +21,7 @@ export const TextareaBaseStyle = ($theme: typeof Theme, props: IDummyProps, _isF
 	};
 };
 
-export const TextareaBaseFontStyle = ($theme: typeof Theme, props: IDummyProps) => {
+export const TextareaBaseFontStyle = (props: IDummyProps) => {
 	return {
 		fontSize: props.size
 			? `var(--epods--textarea-${props.size}-font-size)`
@@ -37,22 +36,21 @@ export const TextareaBaseFontStyle = ($theme: typeof Theme, props: IDummyProps) 
 };
 
 export const TextareaEpoCustoms = (
-  {
-    $theme,
-    $isFocused,
-    $error,
-    $positive,
-    warning,
-  }: { $theme: any; $isFocused: boolean; $error: boolean; $positive: boolean; warning: boolean },
-  props: IDummyProps
+	{
+		$isFocused,
+		$error,
+		$positive,
+		warning,
+	}: { $isFocused: boolean; $error: boolean; $positive: boolean; warning: boolean },
+	props: IDummyProps,
 ) => {
-  const focusCtrl = $isFocused ? TextareaContainerFocused($theme, $isFocused) : {};
-  const errorCtrl = $error ? TextareaContainerError($theme, $error) : {};
-  const positiveCtrl = $positive ? TextareaContainerPositive($theme, $positive) : {};
-  const readonlyCtrl = props.readOnly ? TextareaReadonlyStyles($theme, !!props.phantom) : {};
-  const disabledCtrl = props.disabled ? TextareaDisabledStyles($theme) : {};
-  const resizable = props.resizable ? TextareaContainerResizable : {};
-  const warningCtrl = warning ? TextareaContainerWarning($theme, warning) : {};
+	const focusCtrl = $isFocused ? TextareaContainerFocused() : {};
+	const errorCtrl = $error ? TextareaContainerError($error) : {};
+	const positiveCtrl = $positive ? TextareaContainerPositive($positive) : {};
+	const readonlyCtrl = props.readOnly ? TextareaReadonlyStyles(!!props.phantom) : {};
+	const disabledCtrl = props.disabled ? TextareaDisabledStyles() : {};
+	const resizable = props.resizable ? TextareaContainerResizable : {};
+	const warningCtrl = warning ? TextareaContainerWarning(warning) : {};
 
   return {
     ...focusCtrl,
@@ -65,7 +63,7 @@ export const TextareaEpoCustoms = (
   };
 };
 
-export const TextareaDisabledInputStyles = ($theme: typeof Theme, $disabled: boolean) => {
+export const TextareaDisabledInputStyles = ($disabled: boolean) => {
 	return {
 		color: $disabled ? 'var(--epods--textarea-text-color-placeholder)' : 'var(--epods--textarea-text-color)',
 		boxShadow: 'none', // it shouldn't be manipulated by the theme provider
@@ -87,19 +85,19 @@ export const TextareaInputResizable = (props: IDummyProps) => {
   return {};
 };
 
-export const TextareaSpacing = ($theme: typeof Theme, props: any) => {
-  const ph = props.size
-    ? `var(--epods--textarea-${props.size}-padding-horizontal)`
-    : 'var(--epods--textarea-default-padding-horizontal)';
-  const pv = props.size
-    ? `var(--epods--textarea-${props.size}-padding-vertical)`
-    : 'var(--epods--textarea-default-padding-vertical)';
-  return {
-    ...paddingSize(pv, ph, pv, ph),
-  };
+export const TextareaSpacing = (props: any) => {
+	const ph = props.size
+		? `var(--epods--textarea-${props.size}-padding-horizontal)`
+		: 'var(--epods--textarea-default-padding-horizontal)';
+	const pv = props.size
+		? `var(--epods--textarea-${props.size}-padding-vertical)`
+		: 'var(--epods--textarea-default-padding-vertical)';
+	return {
+		...paddingSize(pv, ph, pv, ph),
+	};
 };
 
-const TextareaContainerFocused = ($theme: typeof Theme, $isFocused: boolean) => {
+const TextareaContainerFocused = () => {
 	return {
 		...focusRingNoGap,
 		// we need to override the :hover so we only have the focus ring
@@ -108,7 +106,7 @@ const TextareaContainerFocused = ($theme: typeof Theme, $isFocused: boolean) => 
 	};
 };
 
-const TextareaContainerError = ($theme: typeof Theme, $error: boolean) => {
+const TextareaContainerError = ($error: boolean) => {
 	return {
 		...borderColor($error ? 'var(--epods--textarea-border-color-error)' : 'var(--epods--textarea-border-color)'),
 		backgroundColor: $error
@@ -117,7 +115,7 @@ const TextareaContainerError = ($theme: typeof Theme, $error: boolean) => {
 	};
 };
 
-const TextareaContainerPositive = ($theme: typeof Theme, $positive: boolean) => {
+const TextareaContainerPositive = ($positive: boolean) => {
 	return {
 		...borderColor(
 			$positive ? 'var(--epods--textarea-border-color-positive)' : 'var(--epods--textarea-border-color)',
@@ -128,7 +126,7 @@ const TextareaContainerPositive = ($theme: typeof Theme, $positive: boolean) => 
 	};
 };
 
-const TextareaContainerWarning = ($theme: any, warning: boolean) => {
+const TextareaContainerWarning = (warning: boolean) => {
 	return {
 		...borderColor(warning ? 'var(--epods--textarea-border-color-warning)' : 'var(--epods--textarea-border-color)'),
 		backgroundColor: warning
@@ -137,7 +135,7 @@ const TextareaContainerWarning = ($theme: any, warning: boolean) => {
 	};
 };
 
-const TextareaReadonlyStyles = ($theme: typeof Theme, phantom: boolean) => {
+const TextareaReadonlyStyles = (phantom: boolean) => {
 	return {
 		backgroundColor: 'var(--epods--textarea-background-color-readonly)',
 		...borderColor(phantom ? 'transparent' : 'var(--epods--textarea-border-color-readonly)'),
@@ -148,7 +146,7 @@ const TextareaReadonlyStyles = ($theme: typeof Theme, phantom: boolean) => {
 	};
 };
 
-const TextareaDisabledStyles = ($theme: typeof Theme) => {
+const TextareaDisabledStyles = () => {
 	return {
 		...borderColor('var(--epods--textarea-border-color)'),
 		...borderWidth('var(--epods--textarea-border-width)'),
