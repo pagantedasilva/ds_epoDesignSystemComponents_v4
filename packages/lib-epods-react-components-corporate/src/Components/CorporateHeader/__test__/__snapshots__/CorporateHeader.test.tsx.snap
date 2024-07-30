@@ -581,6 +581,71 @@ exports[`CorporateHeader component is rendered 1`] = `
             <div
               class=""
             >
+              <div>
+                <div
+                  aria-expanded="false"
+                  aria-haspopup="true"
+                  class=""
+                  data-baseweb="select"
+                >
+                  <div
+                    class=""
+                  >
+                    <div
+                      class=""
+                    >
+                      <div
+                        aria-selected="true"
+                        class=""
+                        value="Website"
+                      >
+                        <div
+                          class=""
+                        >
+                          Website
+                        </div>
+                      </div>
+                      <div
+                        aria-disabled="false"
+                        aria-expanded="false"
+                        aria-label="Selected Website. "
+                        class=""
+                        role="listbox"
+                        tabindex="0"
+                      >
+                        <input
+                          aria-hidden="true"
+                          style="opacity: 0; width: 0px; overflow: hidden; padding: 0px;"
+                          tabindex="-1"
+                        />
+                      </div>
+                    </div>
+                    <div
+                      class=""
+                    >
+                      <i
+                        aria-hidden="false"
+                        class="undefined  epo-icons icon-keyboard_arrow_down"
+                      />
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <input
+              class=""
+              placeholder="Search here"
+              value=""
+            />
+          </div>
+        </div>
+        <div
+          class=""
+        >
+          <div
+            class=""
+          >
+            <div>
               <div
                 aria-expanded="false"
                 aria-haspopup="true"
@@ -596,18 +661,18 @@ exports[`CorporateHeader component is rendered 1`] = `
                     <div
                       aria-selected="true"
                       class=""
-                      value="Website"
+                      value="fr_FR"
                     >
                       <div
                         class=""
                       >
-                        Website
+                        FR
                       </div>
                     </div>
                     <div
                       aria-disabled="false"
                       aria-expanded="false"
-                      aria-label="Selected Website. "
+                      aria-label="Selected French. "
                       class=""
                       role="listbox"
                       tabindex="0"
@@ -627,67 +692,6 @@ exports[`CorporateHeader component is rendered 1`] = `
                       class="undefined  epo-icons icon-keyboard_arrow_down"
                     />
                   </div>
-                </div>
-              </div>
-            </div>
-            <input
-              class=""
-              placeholder="Search here"
-              value=""
-            />
-          </div>
-        </div>
-        <div
-          class=""
-        >
-          <div
-            class=""
-          >
-            <div
-              aria-expanded="false"
-              aria-haspopup="true"
-              class=""
-              data-baseweb="select"
-            >
-              <div
-                class=""
-              >
-                <div
-                  class=""
-                >
-                  <div
-                    aria-selected="true"
-                    class=""
-                    value="fr_FR"
-                  >
-                    <div
-                      class=""
-                    >
-                      FR
-                    </div>
-                  </div>
-                  <div
-                    aria-disabled="false"
-                    aria-expanded="false"
-                    aria-label="Selected French. "
-                    class=""
-                    role="listbox"
-                    tabindex="0"
-                  >
-                    <input
-                      aria-hidden="true"
-                      style="opacity: 0; width: 0px; overflow: hidden; padding: 0px;"
-                      tabindex="-1"
-                    />
-                  </div>
-                </div>
-                <div
-                  class=""
-                >
-                  <i
-                    aria-hidden="false"
-                    class="undefined  epo-icons icon-keyboard_arrow_down"
-                  />
                 </div>
               </div>
             </div>
@@ -816,51 +820,53 @@ exports[`CorporateHeader component is rendered 1`] = `
     <div
       class=""
     >
-      <div
-        aria-expanded="false"
-        aria-haspopup="true"
-        class=""
-        data-baseweb="select"
-      >
+      <div>
         <div
+          aria-expanded="false"
+          aria-haspopup="true"
           class=""
+          data-baseweb="select"
         >
           <div
             class=""
           >
             <div
-              aria-selected="true"
               class=""
-              value="fr_FR"
             >
               <div
+                aria-selected="true"
                 class=""
+                value="fr_FR"
               >
-                FR
+                <div
+                  class=""
+                >
+                  FR
+                </div>
+              </div>
+              <div
+                aria-disabled="false"
+                aria-expanded="false"
+                aria-label="Selected French. "
+                class=""
+                role="listbox"
+                tabindex="0"
+              >
+                <input
+                  aria-hidden="true"
+                  style="opacity: 0; width: 0px; overflow: hidden; padding: 0px;"
+                  tabindex="-1"
+                />
               </div>
             </div>
             <div
-              aria-disabled="false"
-              aria-expanded="false"
-              aria-label="Selected French. "
               class=""
-              role="listbox"
-              tabindex="0"
             >
-              <input
-                aria-hidden="true"
-                style="opacity: 0; width: 0px; overflow: hidden; padding: 0px;"
-                tabindex="-1"
+              <i
+                aria-hidden="false"
+                class="undefined  epo-icons icon-keyboard_arrow_down"
               />
             </div>
-          </div>
-          <div
-            class=""
-          >
-            <i
-              aria-hidden="false"
-              class="undefined  epo-icons icon-keyboard_arrow_down"
-            />
           </div>
         </div>
       </div>
