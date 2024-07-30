@@ -13,6 +13,11 @@
 	--epods--feedback-border-width-right: 1px;
 	--epods--feedback-border-width-bottom: 1px;
 	--epods--feedback-border-width-left: 1px;
+	--epods--feedback-border-color-neutral: var(--epods--color-border);
+	--epods--feedback-border-color-info: var(--epods--color-signal-info-text);
+	--epods--feedback-border-color-warning: var(--epods--color-signal-warning-text);
+	--epods--feedback-border-color-error: var(--epods--color-signal-error-text);
+	--epods--feedback-border-color-success: var(--epods--color-signal-success-text);
 
 	@media screen and (min-width: $epo-laptop-xl2) {
 		--epods--feedback-height: 40px;
