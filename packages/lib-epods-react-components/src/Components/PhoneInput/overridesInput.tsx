@@ -35,9 +35,9 @@ export const overridesInput = (props: IDummyProps, dataProps: any, dataAria: any
 			style: ({ $theme, $isFocused, $error, $positive }: any) => {
 				return {
 					...InputBaseFontStyle($theme, props),
-					...InputBaseStyle($theme, props, $isFocused),
-					...InputEpoCustoms($theme, $isFocused, $error, $positive, false, props),
-					...InputEpoCustoms($theme, $isFocused, $error, $positive, warning || false, props),
+					...InputBaseStyle(props, $isFocused),
+					...InputEpoCustoms($isFocused, $error, $positive, false, props),
+					...InputEpoCustoms($isFocused, $error, $positive, warning || false, props),
 					height: `var(--epods--input-${size}-height)`,
 				};
 			},
@@ -59,9 +59,9 @@ export const overridesInput = (props: IDummyProps, dataProps: any, dataAria: any
 			style: ({ $theme }: any) => {
 				return {
 					...InputBaseFontStyle($theme, props),
-					...InputSpacing($theme, props),
-					...InputDisabledStyle($theme, props),
-					...InputColorStyle($theme, props),
+					...InputSpacing(props),
+					...InputDisabledStyle(props),
+					...InputColorStyle(props),
 					backgroundColor: 'transparent',
 					color: 'var(--epods--color-text-primary)',
 					height: `var(--epods--input-${size}-height)`,
@@ -100,7 +100,7 @@ export const overridesInput = (props: IDummyProps, dataProps: any, dataAria: any
 		EndEnhancer: {
 			style: ({ $theme }: any) => {
 				return {
-					...IconAfterInputStyles($theme),
+					...IconAfterInputStyles(),
 					backgroundColor: 'transparent',
 				};
 			},
@@ -108,7 +108,7 @@ export const overridesInput = (props: IDummyProps, dataProps: any, dataAria: any
 		StartEnhancer: {
 			style: ({ $theme }: any) => {
 				return {
-					...IconBeforeInputStyles($theme),
+					...IconBeforeInputStyles(),
 					backgroundColor: 'transparent',
 				};
 			},

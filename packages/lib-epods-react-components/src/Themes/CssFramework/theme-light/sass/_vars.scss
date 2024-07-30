@@ -46,6 +46,7 @@
 	--epods--color-border-active: var(--epods--color-grey-950);
 	--epods--color-border-bg: var(--epods--color-grey-0);
 	--epods--color-border-focus: var(--epods--color-bg-primary);
+	--epods--color-border-disabled: #757575;
 
 	/* Backgrounds */
 	--epods--color-bg-canvas: var(--epods--color-grey-100);
@@ -99,24 +100,28 @@
 
 	/* Signals success */
 	--epods--color-signal-success-bg: var(--epods--color-lightgreen-50);
+	--epods--color-signal-success-bg-darker: var(--epods--color-lightgreen-100);
 	--epods--color-signal-success-border: var(--epods--color-lightgreen-800);
 	--epods--color-signal-success-text: var(--epods--color-lightgreen-900);
 	--epods--color-signal-success-icon: var(--epods--color-lightgreen-900);
 
 	/* Signals warning */
 	--epods--color-signal-warning-bg: var(--epods--color-orange-50);
+	--epods--color-signal-warning-bg-darker: var(--epods--color-orange-100);
 	--epods--color-signal-warning-border: var(--epods--color-orange-800);
 	--epods--color-signal-warning-text: var(--epods--color-orange-900);
 	--epods--color-signal-warning-icon: var(--epods--color-orange-900);
 
 	/* Signals error */
 	--epods--color-signal-error-bg: var(--epods--color-deeporange-50);
+	--epods--color-signal-error-bg-darker: var(--epods--color-deeporange-100);
 	--epods--color-signal-error-border: var(--epods--color-deeporange-800);
 	--epods--color-signal-error-text: var(--epods--color-deeporange-900);
 	--epods--color-signal-error-icon: var(--epods--color-deeporange-900);
 
 	/* Signals info */
 	--epods--color-signal-info-bg: var(--epods--color-blue-50);
+	--epods--color-signal-info-bg-darker: var(--epods--color-blue-100);
 	--epods--color-signal-info-border: var(--epods--color-blue-800);
 	--epods--color-signal-info-text: var(--epods--color-blue-900);
 	--epods--color-signal-info-icon: var(--epods--color-blue-900);
