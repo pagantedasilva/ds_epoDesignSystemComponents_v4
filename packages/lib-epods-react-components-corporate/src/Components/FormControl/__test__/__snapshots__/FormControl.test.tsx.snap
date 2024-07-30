@@ -1,0 +1,57 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`FormControl component is rendered 1`] = `
+<div
+  class="test"
+  data-epo="epo-form-control"
+  data-testid="epo-formcontrol"
+>
+  <label
+    class="epo_ag epo_ah epo_ai epo_aj epo_ak epo_al epo_am epo_an epo_ao epo_ap epo_aq epo_ar epo_as epo_at epo_au"
+    data-baseweb="form-control-label"
+    for="hello-input"
+  >
+    <span
+      class="epo_ae epo_af"
+    >
+      Form control label
+    </span>
+  </label>
+  <div
+    class="epo_ak epo_av epo_aw"
+    data-baseweb="form-control-container"
+  >
+    <div
+      class="epo_ax epo_ay epo_az epo_ak epo_b0 epo_b1 epo_b2 epo_b3 epo_b4 epo_b5 epo_b6 epo_b7 epo_b8 epo_b9 epo_ba epo_bb epo_bc epo_bd epo_be epo_bf epo_bg epo_bh epo_bi epo_bj epo_bk epo_bl epo_bm epo_bn epo_bo epo_ao epo_bp epo_bq epo_br epo_bs epo_bt epo_bu epo_bv epo_bw epo_bx epo_by"
+      data-baseweb="input"
+      data-epo="epo-input-30x"
+      part="epo-input-30x"
+    >
+      <div
+        class="epo_ay epo_ak epo_bz epo_b9 epo_ba epo_bf epo_c0 epo_bh epo_c1 epo_c2 epo_c3 epo_bp epo_c4 epo_c5 epo_c6 epo_c7 epo_c8"
+        data-baseweb="base-input"
+      >
+        <input
+          aria-describedby="bui1"
+          aria-invalid="false"
+          aria-label="Input label"
+          aria-required="false"
+          autocomplete="off"
+          class="epo_ax epo_c3 epo_c9 epo_ca epo_cb epo_cc epo_cd epo_ce epo_cf epo_cg epo_ch epo_ak epo_bq epo_bp epo_ci epo_cj epo_ck epo_cl epo_cm epo_cn epo_bf epo_bg epo_bh epo_bi epo_c2 epo_co epo_cp epo_cq"
+          id="hello-input"
+          inputmode="text"
+          placeholder=""
+          tabindex="0"
+          type="text"
+          value=""
+        />
+      </div>
+    </div>
+    <div
+      class="epo_ay epo_bx epo_af epo_cr epo_ag epo_cs epo_ct epo_cu"
+    >
+      Optional caption
+    </div>
+  </div>
+</div>
+`;
