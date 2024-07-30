@@ -25,22 +25,22 @@ export const snackbarColor = (
 	if (kind === 'positive') {
 		return {
 			backgroundColor: 'var(--epods--color-signal-success-bg)',
-			...borderColor('var(--epods--color-signal-success-border)'),
+			...borderColor('var(--epods--feedback-border-color-success)'),
 		};
 	} else if (kind === 'warning') {
 		return {
 			backgroundColor: 'var(--epods--color-signal-warning-bg)',
-			...borderColor('var(--epods--color-signal-warning-border)'),
+			...borderColor('var(--epods--feedback-border-color-warning)'),
 		};
 	} else if (kind === 'negative') {
 		return {
 			backgroundColor: 'var(--epods--color-signal-error-bg)',
-			...borderColor('var(--epods--color-signal-error-border)'),
+			...borderColor('var(--epods--feedback-border-color-error)'),
 		};
 	} else {
 		return {
 			backgroundColor: 'var(--epods--color-signal-info-bg)',
-			...borderColor('var(--epods--color-signal-info-border)'),
+			...borderColor('var(--epods--feedback-border-color-info)'),
 		};
 	}
 };
