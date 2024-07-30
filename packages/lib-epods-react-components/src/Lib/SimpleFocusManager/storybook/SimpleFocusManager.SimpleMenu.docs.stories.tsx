@@ -1,7 +1,7 @@
 import React from 'react';
 import { Input } from '../../../Components/Input/index';
 
-import { ArgsTable, PRIMARY_STORY, Primary } from '@storybook/addon-docs/blocks';
+import { ArgsTable, PRIMARY_STORY, Primary } from '@storybook/addon-docs';
 import { Decorator } from '../../../Utilities/Storybook/DocsDecorator';
 
 import { DropdownButton } from '../../../Components/Dropdown-button';
@@ -9,103 +9,147 @@ import { useSimpleFocusManager } from '../index';
 import { Item } from '../../../Components/ItemList/components/Item';
 import { useSelectHandler } from '../../../Components/ItemList/components/Utils';
 
-
 export default {
-	title: 'Utils/Menus/Menu',
+	title: 'Navigation/ItemList/Menu',
 	component: Input,
 	argTypes: {},
 	args: {
-		story: "prod"
+		story: 'prod',
 	},
 	parameters: {
-		...Decorator(Primary, ArgsTable, PRIMARY_STORY, [], {}, {})
+		...Decorator(Primary, ArgsTable, PRIMARY_STORY, [], {}, {}),
 	},
 };
 
 export const Menu = () => {
-	const { handleKeyDown, setupParent, itemFlag, parentRef, inputRef } = useSimpleFocusManager({ xaxisarrows: false })
-	const { selectedOption, setSelectedOption, onClickHandler } = useSelectHandler()
+	const { handleKeyDown, setupParent, itemFlag, parentRef, inputRef } = useSimpleFocusManager({ xaxisarrows: false });
+	const { selectedOption, setSelectedOption, onClickHandler } = useSelectHandler();
 
 	const items = [
 		{
 			id: '0.1',
-			label: "Basic item",
+			label: 'Basic item',
 		},
 		{
 			id: '0.2',
-			label: "Item with actions",
+			label: 'Item with actions',
 			actions: [
-				{ icon: "apps", onClick: (e) => { alert("action 0.2a") }, 'aria-label': 'Apps action' },
-				{ icon: "home", onClick: (e) => { alert("action 0.2b") }, 'aria-label': 'Home action' }
-			]
+				{
+					icon: 'apps',
+					onClick: (e) => {
+						alert('action 0.2a');
+					},
+					'aria-label': 'Apps action',
+				},
+				{
+					icon: 'home',
+					onClick: (e) => {
+						alert('action 0.2b');
+					},
+					'aria-label': 'Home action',
+				},
+			],
 		},
 		{
 			id: '0.3',
-			label: "Show actions on select",
+			label: 'Show actions on select',
 			showActionsOnSelect: true,
 			actions: [
-				{ icon: "apps", onClick: (e) => { alert("action 0.7a") }, 'aria-label': 'Apps action' },
-				{ icon: "home", onClick: (e) => { alert("action 0.7b") }, 'aria-label': 'Home action' }
-			]
+				{
+					icon: 'apps',
+					onClick: (e) => {
+						alert('action 0.7a');
+					},
+					'aria-label': 'Apps action',
+				},
+				{
+					icon: 'home',
+					onClick: (e) => {
+						alert('action 0.7b');
+					},
+					'aria-label': 'Home action',
+				},
+			],
 		},
 		{
 			id: '0.4',
-			label: "Custom actions",
-			customActions: <DropdownButton
-				size="mini" theme="tertiary-phantom"
-				buttonClassName="force-square-height-based"
-				{...{
-					focusInset: true
-				}}
-				buttonOverrides={{ StartEnhancer: { style: { marginRight: '0' } } }}
-				icon="more_vert"
-				iconChevron={false}
-				aria-label="edit"
-				styleListContainer={{
-					width: '150px',
-				}}
-				onItemSelect={(item: any) => console.log('selected item', item)}
-				items={[{ label: 'Item one' }, { label: 'Item two' }, { label: 'Item three' }, { label: 'Item four' }]}
-			/>,
+			label: 'Custom actions',
+			customActions: (
+				<DropdownButton
+					size="mini"
+					theme="tertiary-phantom"
+					buttonClassName="force-square-height-based"
+					{...{
+						focusInset: true,
+					}}
+					buttonOverrides={{ StartEnhancer: { style: { marginRight: '0' } } }}
+					icon="more_vert"
+					iconChevron={false}
+					aria-label="edit"
+					styleListContainer={{
+						width: '150px',
+					}}
+					onItemSelect={(item: any) => console.log('selected item', item)}
+					items={[
+						{ label: 'Item one' },
+						{ label: 'Item two' },
+						{ label: 'Item three' },
+						{ label: 'Item four' },
+					]}
+				/>
+			),
 		},
 		{
 			id: '0.5',
-			label: "Show custom actions on select",
+			label: 'Show custom actions on select',
 			showActionsOnSelect: true,
-			customActions: <DropdownButton
-				size="mini" theme="tertiary-phantom"
-				buttonClassName="force-square-height-based"
-				{...{
-					focusInset: true
-				}}
-				buttonOverrides={{ StartEnhancer: { style: { marginRight: '0' } } }}
-				icon="more_vert"
-				iconChevron={false}
-				aria-label="edit"
-				styleListContainer={{
-					width: '150px',
-				}}
-				onItemSelect={(item: any) => console.log('selected item', item)}
-				items={[{ label: 'Item one' }, { label: 'Item two' }, { label: 'Item three' }, { label: 'Item four' }]}
-			/>,
+			customActions: (
+				<DropdownButton
+					size="mini"
+					theme="tertiary-phantom"
+					buttonClassName="force-square-height-based"
+					{...{
+						focusInset: true,
+					}}
+					buttonOverrides={{ StartEnhancer: { style: { marginRight: '0' } } }}
+					icon="more_vert"
+					iconChevron={false}
+					aria-label="edit"
+					styleListContainer={{
+						width: '150px',
+					}}
+					onItemSelect={(item: any) => console.log('selected item', item)}
+					items={[
+						{ label: 'Item one' },
+						{ label: 'Item two' },
+						{ label: 'Item three' },
+						{ label: 'Item four' },
+					]}
+				/>
+			),
 		},
 		{
 			id: '0.6',
-			label: "Item with icon",
-			icon: 'apps'
+			label: 'Item with icon',
+			icon: 'apps',
 		},
 		{
 			id: '0.7',
-			label: <><h5 className="m-0 text-left">Custom label</h5><small className="m-0 text-left">And custom icon size</small></>,
+			label: (
+				<>
+					<h5 className="m-0 text-left">Custom label</h5>
+					<small className="m-0 text-left">And custom icon size</small>
+				</>
+			),
 			icon: 'home',
-			iconSize: '24px'
+			iconSize: '24px',
 		},
 		{
 			id: '0.8',
-			label: "Item disabled",
+			label: 'Item disabled',
 			disabled: true,
 		},
-	]
+	];
 
 	return (
 		<>
@@ -115,33 +159,38 @@ export const Menu = () => {
 					width: '250px',
 				}}
 			>
-				<div className="p-s w-100" {...setupParent()} >
+				<div className="p-s w-100" {...setupParent()}>
 					{items.map((item, index) => {
-						return (<Item
-							key={item.id}
-							id={item.id}
-							label={item.label}
-							actions={item.actions}
-							disabled={item.disabled}
-							icon={item.icon}
-							iconSize={item.iconSize}
-							customActions={item.customActions}
-							showActionsOnSelect={item.showActionsOnSelect}
-							selected={selectedOption.find((s) => s == item.id)}
-							mainButtonProps={{
-								onClick: () => {
-									onClickHandler(item.id);
-								},
-								onKeyDown: (e) => { handleKeyDown(e, index, items.length) },
-								'data-kb-key': index
-							}}
-						/>)
+						return (
+							<Item
+								key={item.id}
+								id={item.id}
+								label={item.label}
+								actions={item.actions}
+								disabled={item.disabled}
+								icon={item.icon}
+								iconSize={item.iconSize}
+								customActions={item.customActions}
+								showActionsOnSelect={item.showActionsOnSelect}
+								selected={selectedOption.find((s) => s == item.id)}
+								mainButtonProps={{
+									onClick: () => {
+										onClickHandler(item.id);
+									},
+									onKeyDown: (e) => {
+										handleKeyDown(e, index, items.length);
+									},
+									'data-kb-key': index,
+								}}
+							/>
+						);
 					})}
 				</div>
 			</div>
 			<hr />
 			<p>
-				<b>Selected value: </b><span>{selectedOption[0]}</span>
+				<b>Selected value: </b>
+				<span>{selectedOption[0]}</span>
 			</p>
 		</>
 	);

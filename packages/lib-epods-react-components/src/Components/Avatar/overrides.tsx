@@ -1,12 +1,39 @@
 import { ISmartProps } from './types';
 import meta from '../../meta-data.json';
-import { AvatarRootStyle, AvatarStyle, InitialsAvatarStyle } from './styles';
 
 export const overrides = (props: ISmartProps) => {
-	const { overrides, ...rest } = props;
+	const { overrides, size = 'default', ...rest } = props;
+
+	const TSIZE = {
+		mini: 'mini',
+		compact: 'compact',
+		default: 'default',
+		large: 'large',
+		'x-large': 'x-large',
+	};
+
+	let _globalSize = size;
+	let _globalFontSize = 'var(--epods--font-size-p)';
+	if (Object.values(TSIZE).includes(size)) {
+		_globalSize = 'var(--epods--avartar-' + size + '-size)';
+		_globalFontSize = 'var(--epods--avartar-' + size + '-font-size)';
+	}
+
 	return {
 		Root: {
-			style: () => AvatarRootStyle(props),
+			style: () => {
+				return {
+					backgroundColor: 'var(--epods--avatar-background)',
+					fontFamily: 'var(--epods--font-base)',
+					width: _globalSize,
+					minWidth: _globalSize,
+					maxWidth: _globalSize,
+					height: _globalSize,
+					minHeight: _globalSize,
+					maxHeight: _globalSize,
+				};
+			},
+
 			props: {
 				'data-epo': `epo-avatar-${meta.version}`,
 				part: `epo-avatar-${meta.version}`,
@@ -15,14 +42,31 @@ export const overrides = (props: ISmartProps) => {
 		},
 
 		Avatar: {
-			style: ({ $didImageFailToLoad }) => AvatarStyle($didImageFailToLoad, props),
+			style: ({ $didImageFailToLoad }: any) => {
+				const bg = $didImageFailToLoad ? { backgroundColor: 'var(--epods--avatar-background)' } : {};
+				return {
+					...bg,
+					width: _globalSize,
+					minWidth: _globalSize,
+					maxWidth: _globalSize,
+					height: _globalSize,
+					minHeight: _globalSize,
+					maxHeight: _globalSize,
+				};
+			},
 		},
 
 		Initials: {
 			props: {
 				'aria-hidden': true,
 			},
-			style: ({ $theme }) => InitialsAvatarStyle($theme),
+			style: () => {
+				return {
+					fontFamily: 'var(--epods--font-base)',
+					fontSize: _globalFontSize,
+					color: 'var(--epods--color-text-inverted)',
+				};
+			},
 		},
 	};
 };

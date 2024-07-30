@@ -1,6 +1,6 @@
 import React from 'react';
 
-import * as meta from '../../../meta-data.json';
+import meta from '../../../meta-data.json';
 
 import { useStyletron } from '../../../Themes';
 import { headerRootStyles } from '../styles';

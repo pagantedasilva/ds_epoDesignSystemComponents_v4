@@ -48,11 +48,14 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 	const {
 		error,
 		backspaceRemoves = true,
+		onBlurResetsInput = true,
 		icon = 'search',
 		labelKey = 'label',
 		valueKey = 'id',
 		positive = false,
 		size = 'default',
+		onSelectResetsInput = true,
+		escapeClearsValue = true,
 		overrides,
 		getOptionLabel,
 		value,
@@ -174,8 +177,10 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 					ref={combinedRef}
 					valueComponent={multi ? MultiValue : SingleValue}
 					error={error}
-					onBlurResetsInput={false}
+					onBlurResetsInput={onBlurResetsInput}
 					backspaceRemoves={backspaceRemoves}
+					onSelectResetsInput={onSelectResetsInput}
+					escapeClearsValue={escapeClearsValue}
 					getOptionLabel={getOptionLabel || getLabel}
 					labelKey={labelKey}
 					valueKey={valueKey}

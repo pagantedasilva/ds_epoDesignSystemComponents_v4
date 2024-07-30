@@ -25,7 +25,8 @@ const onlyIcon = (childrenText: any, initProps: ButtonProps) => {
 export const buttonBaseStyle = () => {
 	return {
 		...marginSize('0', '0', '0', '0'),
-		fontFamily: 'var(--epods--font-secondary-semibold)',
+		fontFamily: 'var(--epods--font-base)', // todo check if needed
+		fontWeight: '600',
 		width: 'auto',
 		verticalAlign: 'middle',
 		...borderWidth('0'),
@@ -82,23 +83,39 @@ export const shapes = (props: ButtonProps) => {
 };
 
 export const buttonKinds = (props: ButtonProps, isSelected: boolean) => {
-	const theme = props.theme || 'primary';
+	const _theme = props.theme || 'primary';
 	if (props.navigationStyle) {
 		return buttonThemeNavigation(props, isSelected);
 	}
-	const themesMap = {
-		primary: buttonThemePrimary(props, isSelected),
-		secondary: buttonThemeGeneric(props, isSelected, 'secondary'),
-		tertiary: buttonThemeGeneric(props, isSelected, 'tertiary'),
-		'tertiary-phantom': buttonThemePhantomTertiary(props, isSelected),
-		toggle: buttonThemeGeneric(props, isSelected, 'toggle'),
-		'toggle-phantom': buttonThemePhantomToggle(props, isSelected),
-		minimal: buttonThemeGeneric(props, isSelected, 'minimal'),
-		outline: buttonThemeOutline(props, isSelected),
-		tab: buttonThemeTab(props, isSelected),
-		input: buttonThemeInput(props, isSelected),
-	};
-	return themesMap[theme];
+
+	switch (_theme) {
+		case 'primary':
+			return buttonThemePrimary(props, isSelected);
+		case 'secondary':
+			return buttonThemeGeneric(props, isSelected, 'secondary');
+		case 'tertiary':
+			return buttonThemeGeneric(props, isSelected, 'tertiary');
+		case 'tertiary-phantom':
+			return buttonThemePhantomTertiary(props, isSelected);
+		case 'toggle':
+			return buttonThemeGeneric(props, isSelected, 'toggle');
+		case 'toggle-phantom':
+			return buttonThemePhantomToggle(props, isSelected);
+		case 'minimal':
+			return buttonThemeGeneric(props, isSelected, 'minimal');
+		case 'outline':
+			return buttonThemeOutline(props, isSelected);
+		case 'tab':
+			return buttonThemeTab(props, isSelected);
+		case 'input':
+			return buttonThemeInput(props, isSelected);
+		case 'inverted':
+			return buttonThemeGeneric(props, isSelected, 'inverted');
+		case 'minimal-inverted':
+			return buttonThemeGeneric(props, isSelected, 'minimal-inverted');
+		default:
+			return buttonThemePrimary(props, isSelected);
+	}
 };
 
 const buttonThemePrimary = (props: ButtonProps, isSelected: boolean) => {
@@ -107,6 +124,9 @@ const buttonThemePrimary = (props: ButtonProps, isSelected: boolean) => {
 			props.isSelected || isSelected ? 'var(--epods--color-bg-primary-active)' : 'var(--epods--color-bg-primary)',
 		color: 'var(--epods--color-text-button)',
 		fill: 'var(--epods--color-text-button)',
+		...borderColor('var(--epods--color-border)'),
+		...borderWidth('var(--epods--button-primary-border-width)'),
+		...borderStyle('solid'),
 		':hover': {
 			color: 'var(--epods--color-text-button)',
 			fill: 'var(--epods--color-text-button)',
@@ -243,7 +263,7 @@ const buttonThemeGeneric = (props: ButtonProps, isSelected: boolean, variant: st
 				: 'var(--epods--color-text-button-' + variant + ')',
 
 		...borderColor('var(--epods--color-border)'),
-		...borderWidth(variant === 'minimal' ? '0' : '1px'),
+		...borderWidth('var(--epods--button-' + variant + '-border-width)'),
 		...borderStyle('solid'),
 
 		':hover': {

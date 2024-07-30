@@ -41,7 +41,7 @@ export const linkStyles = ({
 }): StyleObject => {
 	return {
 		textDecoration: 'none',
-		fontFamily: theme.link.linkTextFamily,
+		fontFamily: 'var(--epods--font-base)',
 		fontWeight: 'normal',
 		fontSize: getFontSize(size),
 		lineHeight: getLineHeight(size),
@@ -80,7 +80,7 @@ export const linkStyles = ({
 
 export const StyledLink = styled<'a', IDummyProps, typeof Theme>('a', ({ disabled, $theme, size = 'default' }) => ({
 	textDecoration: 'none',
-	fontFamily: $theme.link.linkTextFamily,
+	fontFamily: 'var(--epods--font-base)',
 	fontWeight: 'normal',
 	fontSize: getFontSize(size),
 	lineHeight: getLineHeight(size),

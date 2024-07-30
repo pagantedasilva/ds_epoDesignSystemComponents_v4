@@ -5,10 +5,10 @@ const clear = require('rollup-plugin-clear');
 const distFolder = 'lib';
 
 function createCSS(path, item, cls = false) {
-	const _clear = cls
+	const clearPlugin = cls
 		? clear({
-				targets: [distFolder], // required, point out which directories should be cleared.
-				watch: true, // optional, whether clear the directores when rollup recompile on --watch mode. Default: false
+				targets: [distFolder],
+				watch: true,
 		  })
 		: null;
 	return {
@@ -30,7 +30,7 @@ function createCSS(path, item, cls = false) {
 				format: 'umd',
 			},
 		],
-		_clear,
+		...(clearPlugin ? [clearPlugin] : []),
 	};
 }
 
@@ -57,6 +57,22 @@ export default [
 	{ ...createCSS('utilities/index.js', 'utilities') },
 	{ ...createCSS('utilities/sass/container.scss', 'container') },
 	{ ...createCSS('utilities/sass/vendors/utilities_responsive.scss', 'utilities-responsive') },
+	{ ...createCSS('utilities/sass/vendors/modules/text.scss', 'util-text') },
+	{ ...createCSS('utilities/sass/vendors/modules/spacing.scss', 'util-spacing') },
+	{ ...createCSS('utilities/sass/vendors/modules/sizing.scss', 'util-sizing') },
+	{ ...createCSS('utilities/sass/vendors/modules/display.scss', 'util-display') },
+	{ ...createCSS('utilities/sass/vendors/modules/position.scss', 'util-position') },
+	{ ...createCSS('utilities/sass/vendors/modules/align.scss', 'util-align') },
+	{ ...createCSS('utilities/sass/vendors/modules/border.scss', 'util-border') },
+	{ ...createCSS('utilities/sass/vendors/modules/background.scss', 'util-background') },
+	{ ...createCSS('utilities/sass/vendors/modules/shadow.scss', 'util-shadow') },
+	{ ...createCSS('utilities/sass/vendors/modules/margin.scss', 'util-margin') },
+	{ ...createCSS('utilities/sass/vendors/modules/padding.scss', 'util-padding') },
+	{ ...createCSS('utilities/sass/vendors/modules/flex.scss', 'util-flex') },
+	{ ...createCSS('utilities/sass/vendors/modules/overflow.scss', 'util-overflow') },
+	{ ...createCSS('utilities/sass/vendors/modules/others.scss', 'util-other') },
+	{ ...createCSS('utilities/sass/vendors/modules/grid.scss', 'util-grid') },
+	{ ...createCSS('utilities/sass/vendors/modules/print.scss', 'util-print') },
 	{ ...createCSS('base-host.scss', 'base-host') },
 	{ ...createCSS('base-guest.scss', 'base-guest') },
 	{ ...createCSS('drupal-doc/index.js', 'drupal-doc') },

@@ -1,11 +1,11 @@
-import React from 'react';
-import { Avatar } from 'baseui/avatar';
-import { IDummyProps } from './types';
-import { overrides as customOverrides } from './overrides';
 import { mergeOverrides } from 'baseui';
+import { Avatar } from 'baseui/avatar';
+import React from 'react';
+import { overrides as customOverrides } from './overrides';
+import { IDummyProps } from './types';
 
 export const View = (props: IDummyProps, ref: any) => {
-	const { overrides, ...rest } = props;
+	const { overrides, size = 'default', ...rest } = props;
 
 	const getFirstAndLastName = (name = '') => {
 		const nameArr = name.split(' ');

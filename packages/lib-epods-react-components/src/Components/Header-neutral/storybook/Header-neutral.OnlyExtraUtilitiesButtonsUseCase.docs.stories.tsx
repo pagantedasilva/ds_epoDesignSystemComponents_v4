@@ -48,16 +48,20 @@ export const OnlyExtraUtilitiesButtonUseCase = ({ ...args }: HeaderNeutralProps)
 
 	const extraButtons = [
 		{
-			label: 'Search',
-			icon: 'search',
+			label: 'Edit',
+			icon: 'mode_edit',
 			onClickCallback: onClickSearch,
 			type: 'external',
+			dataMatomoId: 'search',
+			matomoId: 'ds-header-extra-utilities-button-1',
 		},
 		{
 			label: 'Edit outline file',
 			icon: 'file_document_edit_outline',
 			onClickCallback: onClickEditFile,
 			type: 'external',
+			dataMatomoId: 'file document edit outline',
+			matomoId: 'ds-header-extra-utilities-button-2',
 		},
 	];
 
@@ -197,7 +201,12 @@ export const OnlyExtraUtilitiesButtonUseCase = ({ ...args }: HeaderNeutralProps)
 				productName="Digital file repository"
 				leftLayoutClassname={css({ width: '50%', display: 'flex' })}
 				leftLayout={leftLayout}
-				rightLayoutClassname={css({ width: '50%', display: 'flex', justifyContent: 'flex-end', alignItems: 'center' })}
+				rightLayoutClassname={css({
+					width: '50%',
+					display: 'flex',
+					justifyContent: 'flex-end',
+					alignItems: 'center',
+				})}
 				rightLayout={rightLayout}
 				extraUtilityActions={extraButtons}
 			/>

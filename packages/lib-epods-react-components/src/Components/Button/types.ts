@@ -12,6 +12,8 @@ export declare const THEME: {
 	readonly 'tertiary-phantom': 'tertiary-phantom';
 	readonly 'toggle-phantom': 'toggle-phantom';
 	readonly input: 'input';
+	readonly inverted: 'inverted';
+	readonly 'minimal-inverted': 'minimal-inverted';
 };
 export declare const SHAPE: {
 	readonly default: 'default';

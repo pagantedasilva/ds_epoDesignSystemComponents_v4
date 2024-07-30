@@ -43,42 +43,16 @@ export const DFRUseCase = ({ ...args }: HeaderNeutralProps) => {
 	const [isAppSwitcherEnabled, setIsAppSwitcherEnabled] = React.useState(true);
 	const [css]: any = useStyletron();
 
-	const leftLayout = (
-		<div className="d-flex align-items-center">
-			<ApplicationNumber
-				number="EP20177698"
-				procedureType="EP"
-				contextMenu={<Button className="ml-s h-auto p-xs" theme="toggle" iconBefore="more_vert" />}
-			/>
-			<HeaderDivider />
-			<Button
+	const leftLayout = <div className='d-flex align-items-center'>
+		<ApplicationNumber
+			number="EP20177698"
+			procedureType="EP"
+			contextMenu={<Button
+				className="ml-s h-auto p-xs"
 				theme="toggle"
-				isSelected={isTOCOpen}
-				onClick={() => {
-					setIsTOCOpen(!isTOCOpen);
-				}}
-				style={{
-					marginRight: 'var(--epods--space-inset-s2)',
-					textWrap: 'nowrap',
-				}}
-				size={args.size}
-			>
-				TOC / UA /CD
-			</Button>
-			<Button
-				theme="toggle"
-				endEnhancer={<EqualizeViewers size="small" />}
-				aria-label="equalise_viewers"
-				style={{
-					marginRight: 'var(--epods--space-inset-s2)',
-				}}
-				onClick={() => {
-					console.log('Equalise viewers');
-				}}
-				size={args.size}
-			/>
-		</div>
-	);
+				iconBefore='more_vert' />} />
+		<HeaderDivider />
+	</div>;
 
 	const dossiers = ['EP15168899', 'EP06804383', 'EP20177698', '133166451', 'EP16188638', '15168899'];
 	const items = [

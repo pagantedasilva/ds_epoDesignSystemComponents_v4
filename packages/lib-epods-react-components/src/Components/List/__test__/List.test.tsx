@@ -1,8 +1,8 @@
-import React from 'react';
-import { render, screen, cleanup } from '@testing-library/react';
+import { cleanup, render, screen } from '@testing-library/react';
 import { axe, toHaveNoViolations } from 'jest-axe';
+import React from 'react';
 
-import { BasicItem, List, SplitItem, SubListItem } from '../';
+import { BasicItem, List } from '../';
 import { wrappedWithTheme } from '../../../Utilities/test/test-utils';
 
 const FIRST_CHILD = [
@@ -69,12 +69,7 @@ describe('List component', () => {
 
 describe('Item base component', () => {
 	const DPComponentDefault = wrappedWithTheme(
-		<BasicItem
-			id="individual-item-01"
-			label="Individual item 01"
-			icon={"mode_edit"}
-			disabled
-		/>,
+		<BasicItem id="individual-item-01" label="Individual item 01" icon={'mode_edit'} disabled />,
 	);
 
 	afterEach(cleanup);
@@ -163,10 +158,10 @@ describe('Item split component', () => {
 describe('Item base component', () => {
 	const Icons = () => {
 		const disabled = true;
-	
+
 		return (
 			<List
-				data-testid='epo-list'
+				data-testid="epo-list"
 				styleListContainer={{
 					width: '300px',
 					boxShadow: '0 0 0 transparent',
@@ -189,7 +184,7 @@ describe('Item base component', () => {
 		);
 	};
 
-	const ListWithIcons = wrappedWithTheme(<Icons/>);
+	const ListWithIcons = wrappedWithTheme(<Icons />);
 
 	afterEach(cleanup);
 	expect.extend(toHaveNoViolations);

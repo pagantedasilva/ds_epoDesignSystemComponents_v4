@@ -16,7 +16,7 @@ export const Spacing = () => {
                 border-width: 2px;
             }
             .highlight {
-				line-height: var(--epods--line-height-base-p);
+				line-height: var(--epods--line-height-p);
                 padding: 10px;
                 margin-bottom: 10px;
                 background-color: var(--epods--color-brand-light);;

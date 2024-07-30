@@ -12,7 +12,6 @@
 	$weights: 600,
 	$family: 'opensans-semibold'
 );
-
 @include faces($display: fallback, $directory: '~@fontsource/open-sans/files', $weights: 800, $family: 'opensans-bold');
 
 :root,

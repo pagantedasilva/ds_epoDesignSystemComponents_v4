@@ -1,0 +1,91 @@
+/* Toggle */
+[data-epo='epo-toggle-#{$version}'],
+:root ::part(epo-toggle-#{$version}) {
+	// MINI
+	--epods--mini-no-inner-label-toggle-width: 35px;
+	--epods--mini-no-inner-toggle-circle-off-offset: translateX(1px);
+	--epods--mini-no-inner-toggle-circle-on-offset: translateX(15px);
+
+	--epods--mini-toggle-height: 18px;
+	--epods--mini-toggle-width: 45px;
+	--epods--mini-toggle-circle-height: 12px;
+	--epods--mini-toggle-circle-width: 12px;
+	--epods--mini-toggle-circle-off-offset: translateX(0px);
+	--epods--mini-toggle-circle-on-offset: translateX(25px);
+	--epods--mini-toggle-border-radius: 13px;
+	--epods--mini-toggle-padding: 4px;
+	--epods--mini-toggle-font-size: 14px;
+	--epods--mini-toggle-on-label-left-offset: 8px;
+	--epods--mini-toggle-off-label-right-offset: 7px;
+
+	// COMPACT
+	--epods--compact-no-inner-label-toggle-width: 36px;
+	--epods--compact-no-inner-toggle-circle-off-offset: translateX(3px);
+	--epods--compact-no-inner-toggle-circle-on-offset: translateX(16px);
+
+	--epods--compact-toggle-height: 22px; //21 on Figma
+	--epods--compact-toggle-width: 46px;
+	--epods--compact-toggle-circle-height: 14px;
+	--epods--compact-toggle-circle-width: 14px;
+	--epods--compact-toggle-circle-off-offset: translateX(2px);
+	--epods--compact-toggle-circle-on-offset: translateX(27px);
+	--epods--compact-toggle-border-radius: 13px;
+	--epods--compact-toggle-padding: 2px;
+	--epods--compact-toggle-font-size: 16px;
+	--epods--compact-toggle-on-label-left-offset: 8px;
+	--epods--compact-toggle-off-label-right-offset: 7px; // 8 on Figma
+
+	// DEFAULT
+
+	--epods--default-no-inner-label-toggle-width: 40px;
+	--epods--default-no-inner-toggle-circle-off-offset: translateX(0px);
+	--epods--default-no-inner-toggle-circle-on-offset: translateX(100%);
+
+	--epods--default-toggle-height: 24px;
+	--epods--default-toggle-width: 50px;
+	--epods--default-toggle-circle-height: 16px;
+	--epods--default-toggle-circle-width: 16px;
+	--epods--default-toggle-circle-off-offset: translateX(0px);
+	--epods--default-toggle-circle-on-offset: translateX(26px);
+	--epods--default-toggle-border-radius: 13px;
+	--epods--default-toggle-padding: 4px;
+	--epods--default-toggle-font-size: 16px;
+	--epods--default-toggle-on-label-left-offset: 7px;
+	--epods--default-toggle-off-label-right-offset: 7px;
+
+	// LARGE
+	--epods--large-no-inner-label-toggle-width: 52px;
+	--epods--large-no-inner-toggle-circle-off-offset: translateX(-2px);
+	--epods--large-no-inner-toggle-circle-on-offset: translateX(20px);
+
+	--epods--large-toggle-height: 30px;
+	--epods--large-toggle-width: 62px;
+	--epods--large-toggle-circle-height: 18px;
+	--epods--large-toggle-circle-width: 18px;
+	--epods--large-toggle-circle-off-offset: translateX(-1px);
+	--epods--large-toggle-circle-on-offset: translateX(30px);
+	--epods--large-toggle-border-radius: 15px;
+	--epods--large-toggle-padding: 8px;
+	--epods--large-toggle-font-size: 18px;
+	--epods--large-toggle-on-label-left-offset: 12px;
+	--epods--large-toggle-off-label-right-offset: 11px;
+
+	@media screen and (min-width: $epo-laptop-xl2) {
+		// MINI
+		--epods--mini-toggle-width: 43px;
+		--epods--mini-no-inner-label-toggle-width: 33px;
+
+		// COMPACT
+		--epods--compact-toggle-width: 48px;
+		--epods--compact-no-inner-label-toggle-width: 38px;
+
+		// DEFAULT
+		--epods--default-toggle-width: 52px;
+		--epods--default-no-inner-label-toggle-width: 42px;
+
+		// LARGE
+		--epods--large-toggle-width: 64px;
+		--epods--large-no-inner-label-toggle-width: 54px;
+		--epods--large-toggle-padding: 7px;
+	}
+}

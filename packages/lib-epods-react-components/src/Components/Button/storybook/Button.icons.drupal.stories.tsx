@@ -30,7 +30,7 @@ export const Icons = () => {
 			<Button className="mr-s" endEnhancer={<FileDownload size="small" />} theme="toggle">
 				Download
 			</Button>
-			<Button className="mr-s" startEnhancer={<Fullscreen size="small" />} theme="toggle" isSelected>
+			<Button className="mr-s" iconBefore="fullscrenn" theme="toggle" isSelected>
 				Full screen
 			</Button>
 			<TButton

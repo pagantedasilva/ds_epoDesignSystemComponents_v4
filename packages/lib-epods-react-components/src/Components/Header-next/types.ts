@@ -1,30 +1,6 @@
 import { ReactNode } from 'react';
 import { KeyboardShortcutDefinition } from '../../Lib/KeyboardShortcuts';
-
-export type TIconSource = 'SVG' | 'ICON' | 'BASE64';
-
-export interface ProjectData {
-	/**
-	 * Unique identifier for the project
-	 */
-	id: string | number;
-	/**
-	 * Name of the project (Label to be displayed)
-	 */
-	label: string;
-	/**
-	 * Icon name or BASE64 string associated with the project
-	 */
-	icon: string;
-	/**
-	 * Type of the icon source ('SVG' | 'ICON' | 'BASE64')
-	 */
-	iconSource: TIconSource;
-	/**
-	 * URL associated with the project
-	 */
-	url?: string;
-}
+import { ProjectData } from '../AppSwitcher/types';
 
 export interface UserData {
 	/**
@@ -212,6 +188,23 @@ export type RightContainerHeaderType = {
 	 */
 	isAppSwitcherDraggable?: boolean;
 	/**
+	 * Allows custom applications to header's AppSwitcher
+	 */
+	appSwitcherApplications?: ProjectData[];
+	/**
+	 * Name of the key for LocalStorage
+	 */
+	appSwitcherLocalStorageKey?: string;
+	/**
+	 * Enables LocalStorage persistance
+	 */
+	appSwitcherHasLocalStoragePersistency?: boolean;
+	/**
+	 * Map of icons to display in applications
+	 * Add this map if the icon for your applications is not within the DS
+	 */
+	appSwitcherIconography?: Record<string, string>;
+	/**
 	 * Triggers when app switcher / global navigation changes the state
 	 */
 	onUserStateChange?: (projectData: ProjectData[]) => any;
@@ -278,12 +271,12 @@ export type ActiveKeyDrawerType = {
 };
 
 export enum ActiveSideCanvas {
-	SETTINGS= 'settings',
+	SETTINGS = 'settings',
 	HELP = 'help',
 	APP_SWITCHER = 'app switcher',
 	KS = 'keyboard shortcuts',
-	NONE = 'none'
-};
+	NONE = 'none',
+}
 
 export type ISharedOwnProps = LeftContainerHeaderType & RightContainerHeaderType & IRestOwnProps;
 

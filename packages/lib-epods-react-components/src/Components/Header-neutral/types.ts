@@ -10,7 +10,7 @@ export type TSize = 'default' | 'compact';
 
 export interface ISidebarToggle {
 	/**
-	 * Enables the sidebar 
+	 * Enables the sidebar
 	 */
 	toggleSidebar?: boolean;
 	/**
@@ -33,11 +33,11 @@ export enum ActiveSideCanvas {
 	APP_SWITCHER = 'app switcher',
 	KS = 'keyboard shortcuts',
 	SECOND_WINDOW = '2nd window',
-	NONE = 'none'
-};
+	NONE = 'none',
+}
 
 export interface IActiveCanvas {
-	activeSideCanvas: ActiveSideCanvas
+	activeSideCanvas: ActiveSideCanvas;
 }
 
 export interface IDividerHeader {
@@ -97,9 +97,9 @@ export interface IUtilityButtonType {
 	icon: string;
 	/**
 	 * Click event called when icon is clicked
-	 * 
-	 * @param event 
-	 * @returns 
+	 *
+	 * @param event
+	 * @returns
 	 */
 	onClickCallback?: (event) => void;
 	/**
@@ -110,6 +110,10 @@ export interface IUtilityButtonType {
 	 * Matomo tracking id
 	 */
 	matomoId?: string;
+	/**
+	 * Data Matomo tracking id
+	 */
+	dataMatomoId?: string;
 }
 
 export interface IUtilities {
@@ -198,6 +202,23 @@ interface IHeaderNeutralProps {
 	 */
 	isAppSwitcherDraggable?: boolean;
 	/**
+	 * Allows custom applications to header's AppSwitcher
+	 */
+	appSwitcherApplications?: ProjectData[];
+	/**
+	 * Name of the key for LocalStorage
+	 */
+	appSwitcherLocalStorageKey?: string;
+	/**
+	 * Map of icons to display in applications
+	 * Add this map if the icon for your applications is not within the DS
+	 */
+	appSwitcherIconography?: Record<string, string>;
+	/**
+	 * Enables LocalStorage persistance
+	 */
+	appSwitcherHasLocalStoragePersistency?: boolean;
+	/**
 	 * Triggers when app switcher / global navigation changes the state
 	 */
 	onUserStateChange?: (projectData: ProjectData[]) => any;
@@ -239,15 +260,15 @@ export type ISmartProps = ISmartCustomProps & ISharedExternalProps;
 export type ISmartCustomProps = ISmartOwnProps & ISharedProps;
 
 // Props to pass and be only used by smart component
-export interface ISmartOwnProps { }
+export interface ISmartOwnProps {}
 
 export type ISmartState = ISmartOwnState & ISmartOwnStateToDummyProps;
 
 // State to be defined and used only inside smart component (i.e., to calculate other internal states and/or dummy props)
-export interface ISmartOwnState { }
+export interface ISmartOwnState {}
 
 // Smart state to be passed to dummy through its props
-export interface ISmartOwnStateToDummyProps { }
+export interface ISmartOwnStateToDummyProps {}
 
 /**
  * ---------------------------------
@@ -256,12 +277,11 @@ export interface ISmartOwnStateToDummyProps { }
  */
 export type IDummyProps = IDummyOwnProps & ISmartOwnStateToDummyProps & ISharedProps & ISharedExternalProps & IHandlers;
 
-export interface IDummyOwnProps { }
+export interface IDummyOwnProps {}
 
 /**
  * ---------------------------------
  * Types for event handlings
  * ---------------------------------
  */
-export interface IHandlers {
-}
+export interface IHandlers {}

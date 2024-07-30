@@ -15,6 +15,7 @@ import {
 	snackbarLinkStyle,
 	snackbarTitleStyle,
 	staticBodyContentStyle,
+	staticBodyContentStyleBlock,
 } from './styles';
 import { IDummyProps } from './types';
 
@@ -34,7 +35,13 @@ const AUTOMATIC_TITLES = {
 
 const getIconProps = (kind: string) => ICON_PROPS[kind] || ICON_PROPS.info;
 
-const truncateText = (text: string, title: string, linkText: string, multiline: boolean | undefined, noEllipsis: boolean | undefined) => {
+const truncateText = (
+	text: string,
+	title: string,
+	linkText: string,
+	multiline: boolean | undefined,
+	noEllipsis: boolean | undefined,
+) => {
 	const limit = 150 - title.length - linkText.length;
 	const isMultiline = multiline || false;
 	const hasNoEllipsis = noEllipsis || false;
@@ -78,13 +85,31 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 				<Toast ref={ref} {...rest} overrides={mergedOverrides}>
 					<div className={css(snackbarBodyStyle)}>
 						{!hideIcon && (
-							<div className={css(noEllipsis ? { ...snackbarIconStyle, alignSelf: 'baseline' } : snackbarIconStyle)}>
+							<div
+								className={css(
+									noEllipsis ? { ...snackbarIconStyle, alignSelf: 'baseline' } : snackbarIconStyle,
+								)}
+							>
 								{displayTitleOnTooltip || typeof text !== 'string' ? (
-									<StatefulTooltip placement="bottom" ignoreBoundary content={propTitle || AUTOMATIC_TITLES[kind]}>
-										<MIcon tabindex="0" icon={kindIcon} color={colorIcon} size="24px" />
+									<StatefulTooltip
+										placement="bottom"
+										ignoreBoundary
+										content={propTitle || AUTOMATIC_TITLES[kind]}
+									>
+										<MIcon
+											tabindex="0"
+											icon={kindIcon}
+											color={colorIcon}
+											size={'var(--epods--feddback-icon-size)'}
+										/>
 									</StatefulTooltip>
 								) : (
-									<MIcon icon={kindIcon} color={colorIcon} size="24px" aria-hidden="true" />
+									<MIcon
+										icon={kindIcon}
+										color={colorIcon}
+										size={'var(--epods--feddback-icon-size)'}
+										aria-hidden="true"
+									/>
 								)}
 							</div>
 						)}
@@ -98,7 +123,11 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 								<div>{text}</div>
 							)}
 						</div>
-						<div className={css(staticBodyContentStyle)}>
+						<div
+							className={`${css(staticBodyContentStyle)} ${
+								props.linkOnFooter && css(staticBodyContentStyleBlock)
+							}`}
+						>
 							<div className={css(snackbarLinkStyle)}>
 								{link?.url && <Link href={link.url}>{link.text}</Link>}
 								{link?.action && <Link onClick={link.action}>{link.text}</Link>}

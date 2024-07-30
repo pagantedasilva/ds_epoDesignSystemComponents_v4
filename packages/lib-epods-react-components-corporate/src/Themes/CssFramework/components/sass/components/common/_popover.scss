@@ -1,0 +1,69 @@
+/* Popover */
+[data-epo='epo-popover-#{$version}'],
+[data-epo='epo-tooltip-#{$version}'],
+[data-epo='epo-file-number-input-#{$version}'],
+:root ::part(epo-popover-#{$version}),
+:root ::part(epo-tooltip-#{$version}),
+:root ::part(epo-file-number-input-#{$version}) {
+	--epods--popover-text: var(--epods--color-text-inverted);
+	--epods--popover-background: var(--epods--color-bg-overlays);
+
+	--epods--popover-padding: var(--epods--space-inset-s);
+	--epods--popover-fontSize: var(--epods--font-size-p);
+	--epods--popover-lineHeight: 24px;
+
+	--epods--popover-large-font-size: var(--epods--font-size-h4);
+	--epods--popover-default-font-size: var(--epods--font-size-h5);
+	--epods--popover-compact-font-size: var(--epods--font-size-h6);
+	--epods--popover-mini-font-size: var(--epods--font-size-h6);
+
+	--epods--popover-large-line-height: var(--epods--line-height-h4);
+	--epods--popover-default-line-height: var(--epods--line-height-h5);
+	--epods--popover-compact-line-height: var(--epods--line-height-h6);
+	--epods--popover-mini-line-height: var(--epods--line-height-h6);
+
+	--epods--popover-dsComponentMarginTop: 4px;
+
+	z-index: 99;
+}
+
+// TODO: how can we do this is a nice way? (problem: popover inside drawer)
+[data-baseweb='popover']:not([data-epo='epo-popover']) {
+	z-index: var(--epods--zindex-popover);
+
+	/**
+	POPOVER SIZING
+	*/
+	--epods--popover-large-size: 426px;
+	--epods--popover-default-size: 380px;
+	--epods--popover-compact-size: 380px;
+	--epods--popover-mini-size: 335px;
+
+	/**
+	TOP/BOTTOM/LEFT/RIGHT PADDING SIZE
+	*/
+	--epods--popover-large-padding: var(--epods--space-inset-m);
+	--epods--popover-default-padding: var(--epods--popover-padding);
+	--epods--popover-compact-padding: var(--epods--popover-padding);
+	--epods--popover-mini-padding: var(--epods--popover-padding);
+
+	@media screen and (min-width: $epo-laptop-xl2) {
+		/**
+		POPOVER SIZING
+		*/
+		--epods--popover-large-size: 428px;
+		--epods--popover-default-size: 382px;
+		--epods--popover-compact-size: 382px;
+		--epods--popover-mini-size: 337px;
+	}
+}
+
+div[data-epo='epo-popover-#{$version}'] div[data-baseweb='popover'] {
+	margin: 0 !important;
+	box-shadow: none !important;
+	background: transparent;
+}
+
+div[data-epo='epo-popover-#{$version}'] div[data-baseweb='popover'] ul[data-epo='epo-list-#{$version}'] {
+	box-shadow: var(--epods--box-shadow-third-bottom);
+}

@@ -36,6 +36,7 @@ declare const TBorderRadius: {
 	'rounded-sm': 'rounded-sm';
 	rounded: 'rounded';
 	'rounded-lg': 'rounded-lg';
+	pill: 'pill';
 };
 
 declare const TFontSize: {
