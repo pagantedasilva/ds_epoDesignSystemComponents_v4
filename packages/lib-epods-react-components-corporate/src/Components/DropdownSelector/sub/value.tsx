@@ -1,4 +1,4 @@
-import { useStyletron } from '@epo/epods-react-components-neutral/src/Themes';
+import { useStyletron } from '@epo/epods-react-components/src/Themes';
 import React, { ReactElement } from 'react';
 import { optionValueStyles } from '../styles';
 import { OptionValueProps } from '../types';

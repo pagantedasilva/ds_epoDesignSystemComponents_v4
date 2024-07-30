@@ -5,27 +5,27 @@ export const notificationColor = (kind: KIND[keyof KIND] | undefined, $theme: an
 	if (kind === 'positive') {
 		return {
 			backgroundColor: $theme.notification.notificationPositiveBackground,
-			...borderColor($theme.notification.borderColorPositive),
+			...borderColor("var(--epods--notification-border-color-success)"),
 		};
 	} else if (kind === 'warning') {
 		return {
 			backgroundColor: $theme.notification.notificationWarningBackground,
-			...borderColor($theme.notification.borderColorWarning),
+			...borderColor("var(--epods--notification-border-color-warning)"),
 		};
 	} else if (kind === 'negative') {
 		return {
 			backgroundColor: $theme.notification.notificationNegativeBackground,
-			...borderColor($theme.notification.borderColorNegative),
+			...borderColor("var(--epods--notification-border-color-error)"),
 		};
 	} else if (kind === 'info') {
 		return {
 			backgroundColor: $theme.notification.notificationInfoBackground,
-			...borderColor($theme.notification.borderColorInfo),
+			...borderColor("var(--epods--notification-border-color-info)"),
 		};
 	} else {
 		return {
 			backgroundColor: $theme.notification.notificationNeutralBackground,
-			...borderColor($theme.notification.borderColorNeutral),
+			...borderColor("var(--epods--notification-border-color-neutral)"),
 		};
 	}
 };
