@@ -21,6 +21,11 @@ describe('Dialog component', () => {
 		expect(results).toHaveNoViolations();
 	});
 
+	test('is rendered', () => {
+		const { getByTestId } = render(<DialogWithThemeDefault />);
+		expect(getByTestId('epo-dialog')).toMatchSnapshot();
+	});
+
 	test('is rendered with size compact', () => {
 		const DialogWithTheme = wrappedWithTheme(
 			<>
