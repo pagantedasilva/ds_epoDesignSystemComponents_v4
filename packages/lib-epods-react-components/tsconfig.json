@@ -33,7 +33,7 @@
 		"node_modules",
 		".storybook",
 		"storybook-static",
-		//"src/Components/**/**/*.stories.tsx",
+		"src/Components/**/**/*.stories.tsx",
 		"**/*.spec.ts",
 		"src/Pages",
 		"src/Lib",
