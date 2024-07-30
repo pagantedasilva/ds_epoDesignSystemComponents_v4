@@ -57,14 +57,14 @@ export const overrides = (props: any, disabled: any) => {
 				tabIndex: props.tabIndex || 0,
 				readOnly: props.readOnly ? 'readonly' : undefined,
 			},
-			style: ({ $theme, $disabled }: any) => {
+			style: ({ $disabled }: any) => {
 				return {
 					// Colors and status
 					...TextareaInputResizable(props),
-					...(TextareaBaseFontStyle($theme, props) as any),
-					...TextareaDisabledInputStyles($theme, $disabled || disabled),
+					...(TextareaBaseFontStyle(props) as any),
+					...TextareaDisabledInputStyles($disabled || disabled),
 					// Spacing and sizes
-					...TextareaSpacing($theme, props),
+					...TextareaSpacing(props),
 				};
 			},
 		},
@@ -81,9 +81,9 @@ export const overrides = (props: any, disabled: any) => {
 			style: ({ $theme, $isFocused, $error, $positive }: any) => {
 				return {
 					// Colors and status
-					...TextareaBaseFontStyle($theme, props),
-					...TextareaBaseStyle($theme, props, $isFocused),
-					...TextareaEpoCustoms({ $theme, $isFocused, $error, $positive, warning }, props),
+					...TextareaBaseFontStyle(props),
+					...TextareaBaseStyle(props, $isFocused),
+					...TextareaEpoCustoms({ $isFocused, $error, $positive, warning }, props),
 				};
 			},
 		},
@@ -98,13 +98,15 @@ export const overrides = (props: any, disabled: any) => {
 				$required,
 				$adjoined,
 				...args
-			}: any) => <CloseIconComponent tooltipContent="Clear" disableClearTooltip={props.disableClearTooltip} {...args} />,
+			}: any) => (
+				<CloseIconComponent tooltipContent="Clear" disableClearTooltip={props.disableClearTooltip} {...args} />
+			),
 		},
 		ClearIconContainer: {
 			style: ({ $theme }: any) => {
 				return {
 					paddingRight: props.iconAfter ? '0' : 'var(--epods--space-inset-s)', // Trick to hide the original icon
-					paddingTop: 'var(--epods--space-inset-s)'
+					paddingTop: 'var(--epods--space-inset-s)',
 				};
 			},
 		},
