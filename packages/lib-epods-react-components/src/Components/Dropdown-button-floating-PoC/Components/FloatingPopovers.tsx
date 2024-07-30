@@ -65,6 +65,8 @@ interface MenuProps {
 	icon?: any;
 }
 
+const testId = 'floating-popover';
+
 export const MenuComponent = React.forwardRef<HTMLButtonElement, MenuProps & React.HTMLProps<HTMLButtonElement>>(
 	({ children, label, icon, ...props }, forwardedRef) => {
 		const [css] = useStyletron();
@@ -217,6 +219,7 @@ export const MenuComponent = React.forwardRef<HTMLButtonElement, MenuProps & Rea
 											zIndex: 'var(--epods--zindex-dropdown)',
 										})}
 										style={floatingStyles}
+										data-testid={`${testId}-list`}
 										{...getFloatingProps()}
 									>
 										{children}

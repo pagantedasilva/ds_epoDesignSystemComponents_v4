@@ -25,10 +25,10 @@
 	--epods--padding-left-input: var(--epods--space-inset-s);
 	--epods--padding-color-height-input: 14px;
 
-	--epods--input-large-height: 36px;
-	--epods--input-default-height: unset;
-	--epods--input-compact-height: 26px;
-	--epods--input-mini-height: 22px;
+	--epods--input-large-height: 52px;
+	--epods--input-default-height: 36px;
+	--epods--input-compact-height: 32px;
+	--epods--input-mini-height: 20px;
 
 	/*
 	 It has the same values independent on the viewport
@@ -60,8 +60,8 @@
 
 	// Theme variables
 	--epods--input-border: var(--epods--color-border);
-	--epods--input-border-error: var(--epods--color-corporate-error);
-	--epods--input-border-readonly: var(--epods--color-grey-950);
+	--epods--input-border-error: var(--epods--color-signal-error-border);
+	--epods--input-border-readonly: var(--epods--color-border-active);
 	--epods--input-border-warning: var(--epods--color-signal-warning-border);
 	--epods--input-border-positive: var(--epods--color-signal-success-border);
 	--epods--input-border-disabled: var(--epods--color-border-disabled);
@@ -70,4 +70,10 @@
 	--epods--input-fill-readonly: var(--epods--color-bg-input-readonly);
 	--epods--input-fill-warning: var(--epods--color-signal-warning-bg);
 	--epods--input-fill-positive: var(--epods--color-signal-success-bg);
+	--epods--input-shadow-error: 0 0 0 1px  var(--epods--color-signal-error-border);
+	--epods--input-shadow-warning: 0 0 0 1px  var(--epods--color-signal-warning-border);
+	--epods--input-shadow-positive: 0 0 0 1px  var(--epods--color-signal-success-border);
+	--epods--input-shadow-focused-error: 0 0 0 1px  var(--epods--color-signal-error-border), 0 0 0 3px var(--epods--color-signal-error-bg-darker);
+	--epods--input-shadow-focused-warning: 0 0 0 1px  var(--epods--color-signal-warning-border), 0 0 0 3px var(--epods--color-signal-warning-bg-darker);
+	--epods--input-shadow-focused-positive: 0 0 0 1px  var(--epods--color-signal-success-border), 0 0 0 3px var(--epods--color-signal-success-bg-darker);
 }

@@ -11,7 +11,7 @@ export const InputBaseStyle = (props: IDummyProps, _isFocused: boolean) => {
 		':hover': {
 			...borderColor('var(--epods--color-border)'),
 		},
-		height: 'var(--epods--input-'+(props.size ?? 'default')+'-height)',
+		height: 'var(--epods--input-' + (props.size ?? 'default') + '-height)',
 		alignItems: 'center',
 		backgroundColor: 'var(--epods--color-bg-input)',
 		paddinLeft: 'var(--epods--padding-left-input)',
@@ -44,24 +44,41 @@ const InputContainerFocused = ($isFocused: boolean) => {
 	};
 };
 
-const InputContainerError = ($error: boolean) => {
+const InputContainerError = ($error: boolean, $isFocused: boolean) => {
 	return {
 		...borderColor($error ? 'var(--epods--input-border-error)' : 'var(--epods--input-border)'),
 		backgroundColor: $error ? 'var(--epods--input-fill-error)' : 'var(--epods--color-bg-input)',
+		boxShadow: $error
+			? $isFocused
+				? 'var(--epods--input-shadow-focused-error)'
+				: 'var(--epods--input-shadow-error)'
+			: 'none'
 	};
 };
 
-const InputContainerWarning = ($warning: boolean) => {
+const InputContainerWarning = ($warning: boolean, $isFocused: boolean) => {
 	return {
 		...borderColor($warning ? 'var(--epods--input-border-warning)' : 'var(--epods--input-border)'),
 		backgroundColor: $warning ? 'var(--epods--input-fill-warning)' : 'var(--epods--input-fill)',
+		boxShadow: $warning
+		? $isFocused
+			? 'var(--epods--input-shadow-focused-warning)'
+			: 'var(--epods--input-shadow-warning)'
+		: 'none'
+		// ? 'var(--epods--input-shadow-warning)' : 'none'
 	};
 };
 
-const InputContainerPositive = ($positive: boolean) => {
+const InputContainerPositive = ($positive: boolean, $isFocused: boolean) => {
 	return {
 		...borderColor($positive ? 'var(--epods--input-border-positive)' : 'var(--epods--input-border)'),
 		backgroundColor: $positive ? 'var(--epods--input-fill-positive)' : 'var(--epods--input-fill)',
+		boxShadow: $positive
+		? $isFocused
+			? 'var(--epods--input-shadow-focused-positive)'
+			: 'var(--epods--input-shadow-positive)'
+		: 'none'
+		// ? 'var(--epods--input-shadow-positive)' : 'none'
 	};
 };
 
@@ -69,6 +86,7 @@ const InputReadonlyStyles = (phantom: boolean) => {
 	return {
 		backgroundColor: 'var(--epods--color-bg-input-readonly)',
 		...borderColor(phantom ? 'transparent' : 'var(--epods--input-border-readonly)'),
+		boxShadow: 'none',
 		':hover': {
 			backgroundColor: 'var(--epods--color-bg-input-readonly)',
 			...borderColor('var(--epods--input-border)'),
@@ -98,9 +116,9 @@ export const InputEpoCustoms = (
 	const { disableFocusRing = false } = props;
 
 	const focusCtrl = !disableFocusRing && $isFocused ? InputContainerFocused($isFocused) : {};
-	const errorCtrl = $error ? InputContainerError($error) : {};
-	const positiveCtrl = $positive ? InputContainerPositive($positive) : {};
-	const warningCtrl = $warning ? InputContainerWarning($warning) : {};
+	const errorCtrl = $error ? InputContainerError($error, $isFocused) : {};
+	const positiveCtrl = $positive ? InputContainerPositive($positive, $isFocused) : {};
+	const warningCtrl = $warning ? InputContainerWarning($warning, $isFocused) : {};
 	const readonlyCtrl = props.readOnly && !props.disabled ? InputReadonlyStyles(!!props.phantom) : {};
 	const disabledCtrl = props.disabled && !props.readOnly ? InputDisabledStyles() : {};
 	const readOnlyColorType =

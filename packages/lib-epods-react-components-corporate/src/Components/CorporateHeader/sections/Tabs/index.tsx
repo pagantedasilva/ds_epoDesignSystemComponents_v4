@@ -1,4 +1,4 @@
-import { useStyletron } from '@epo/epods-react-components-neutral/src/Themes';
+import { useStyletron } from '@epo/epods-react-components/src/Themes';
 import React, { ForwardedRef, useContext, useEffect } from 'react';
 import { CorporateHeaderMenuContext } from '../../contexts/Menu';
 import CorporateHeaderNavigationItemTab from '../../logics/NavigationItemTab';

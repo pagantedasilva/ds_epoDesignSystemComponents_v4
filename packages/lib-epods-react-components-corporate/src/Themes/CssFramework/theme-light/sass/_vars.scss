@@ -99,25 +99,29 @@
 
 	/* Signals success */
 	--epods--color-signal-success-bg: var(--epods--color-corporate-success-bg);
-	--epods--color-signal-success-border: var(--epods--color-corporate-cool-grey-78);
+	--epods--color-signal-success-bg-darker: var(--epods--color-corporate-success-bg-darker);
+	--epods--color-signal-success-border: var(--epods--color-corporate-success-text);
 	--epods--color-signal-success-text: var(--epods--color-corporate-success-text);
 	--epods--color-signal-success-icon: var(--epods--color-corporate-success-text);
 
 	/* Signals warning */
-	--epods--color-signal-warning-bg: var(--epods--color-corporate-warning-bg);
-	--epods--color-signal-warning-border: var(--epods--color-corporate-cool-grey-78);
+	--epods--color-signal-success-bg: var(--epods--color-corporate-success-bg);
+	--epods--color-signal-warning-bg-darker: var(--epods--color-corporate-warning-bg-darker);
+	--epods--color-signal-warning-border: var(--epods--color-corporate-warning-text);
 	--epods--color-signal-warning-text: var(--epods--color-corporate-warning-text);
 	--epods--color-signal-warning-icon: var(--epods--color-corporate-warning-text);
 
 	/* Signals error */
-	--epods--color-signal-error-bg: var(--epods--color-corporate-error-bg);
-	--epods--color-signal-error-border: #C1361A;
+	--epods--color-signal-success-bg: var(--epods--color-corporate-success-bg);
+	--epods--color-signal-error-bg-darker: var(--epods--color-corporate-error-bg-darker);
+	--epods--color-signal-error-border: var(--epods--color-corporate-error-text);
 	--epods--color-signal-error-text: var(--epods--color-corporate-error-text);
 	--epods--color-signal-error-icon: var(--epods--color-corporate-error-text);
 
 	/* Signals info */
-	--epods--color-signal-info-bg: var(--epods--color-corporate-info-bg);
-	--epods--color-signal-info-border: var(--epods--color-corporate-cool-grey-78);
+	--epods--color-signal-success-bg: var(--epods--color-corporate-success-bg);
+	--epods--color-signal-info-bg-darker: var(--epods--color-corporate-info-bg-darker);
+	--epods--color-signal-info-border: var(--epods--color-corporate-info-text);
 	--epods--color-signal-info-text: var(--epods--color-corporate-info-text);
 	--epods--color-signal-info-icon: var(--epods--color-corporate-info-text);
 
