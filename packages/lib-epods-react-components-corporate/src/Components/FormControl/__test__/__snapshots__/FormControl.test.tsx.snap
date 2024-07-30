@@ -48,7 +48,7 @@ exports[`FormControl component is rendered 1`] = `
       </div>
     </div>
     <div
-      class="epo_ay epo_bx epo_af epo_cr epo_ag epo_cs epo_ct epo_cu"
+      class="epo_ay epo_bx epo_af epo_cr epo_cs epo_ct epo_cu epo_cv"
     >
       Optional caption
     </div>
