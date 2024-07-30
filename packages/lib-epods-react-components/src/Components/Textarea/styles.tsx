@@ -4,36 +4,36 @@ import { borderColor, borderWidth, marginSize, paddingSize } from '../../Utiliti
 import { IDummyProps } from './types';
 
 export const TextareaBaseStyle = ($theme: typeof Theme, props: IDummyProps, _isFocused: boolean) => {
-  return {
-    ...borderWidth($theme.textarea.inputBorderWidth),
-    ...borderColor(props.phantom ? 'transparent' : $theme.colors.inputBorder),
-    ...marginSize('0', '0', '0', '0'),
-    width: '100%',
-    /**
-     * Baseui v10.3.0 added the Root on the textarea and
-     * borderStyle and borderRadius where not there - see DES-1228
-     */
-    borderStyle: 'solid',
-    borderRadius: 'var(--epods--border-radius)',
-    ':hover': {
-      ...borderColor($theme.colors.grey700),
-    },
-    overflow: 'hidden',
-  };
+	return {
+		...borderWidth('var(--epods--textarea-border-width)'),
+		...borderColor(props.phantom ? 'transparent' : 'var(--epods--textarea-border-color)'),
+		...marginSize('0', '0', '0', '0'),
+		width: '100%',
+		/**
+		 * Baseui v10.3.0 added the Root on the textarea and
+		 * borderStyle and borderRadius where not there - see DES-1228
+		 */
+		borderStyle: 'solid',
+		borderRadius: 'var(--epods--border-radius)',
+		':hover': {
+			...borderColor('var(--epods--textarea-border-color-hover)'),
+		},
+		overflow: 'hidden',
+	};
 };
 
 export const TextareaBaseFontStyle = ($theme: typeof Theme, props: IDummyProps) => {
-  return {
-    fontSize: props.size
-      ? `var(--epods--textarea-${props.size}-font-size)`
-      : 'var(--epods--textarea-default-font-size)',
-    lineHeight: props.size
-      ? `var(--epods--textarea-${props.size}-line-height-size)`
-      : 'var(--epods--textarea-default-line-height-size)',
-    fontWeight: 100,
-    fontFamily: 'var(--epods--font-secondary)',
-    color: $theme.textarea.textareaTextColor,
-  };
+	return {
+		fontSize: props.size
+			? `var(--epods--textarea-${props.size}-font-size)`
+			: 'var(--epods--textarea-default-font-size)',
+		lineHeight: props.size
+			? `var(--epods--textarea-${props.size}-line-height-size)`
+			: 'var(--epods--textarea-default-line-height-size)',
+		fontWeight: 100,
+		fontFamily: 'var(--epods--font-secondary)',
+		color: 'var(--epods--textarea-text-color)',
+	};
 };
 
 export const TextareaEpoCustoms = (
@@ -66,12 +66,12 @@ export const TextareaEpoCustoms = (
 };
 
 export const TextareaDisabledInputStyles = ($theme: typeof Theme, $disabled: boolean) => {
-  return {
-    color: $disabled ? $theme.textarea.textareaPlaceholderColor : $theme.textarea.textareaTextColor,
-    boxShadow: 'none', // it shouldn't be manipulated by the theme provider
-    ...borderWidth('0'), // it shouldn't be manipulated by the theme provider
-    backgroundColor: 'transparent', // it shouldn't be manipulated by the theme provider
-  };
+	return {
+		color: $disabled ? 'var(--epods--textarea-text-color-placeholder)' : 'var(--epods--textarea-text-color)',
+		boxShadow: 'none', // it shouldn't be manipulated by the theme provider
+		...borderWidth('0'), // it shouldn't be manipulated by the theme provider
+		backgroundColor: 'transparent', // it shouldn't be manipulated by the theme provider
+	};
 };
 
 export const TextareaInputResizable = (props: IDummyProps) => {
@@ -100,56 +100,64 @@ export const TextareaSpacing = ($theme: typeof Theme, props: any) => {
 };
 
 const TextareaContainerFocused = ($theme: typeof Theme, $isFocused: boolean) => {
-  return {
-    ...focusRingNoGap,
-    // we need to override the :hover so we only have the focus ring
-    ...borderColor('transparent !important'),
-    backgroundColor: $theme.colors.inputFill,
-  };
+	return {
+		...focusRingNoGap,
+		// we need to override the :hover so we only have the focus ring
+		...borderColor('transparent !important'),
+		backgroundColor: 'var(--epods--textarea-background-color)',
+	};
 };
 
 const TextareaContainerError = ($theme: typeof Theme, $error: boolean) => {
-  return {
-    ...borderColor($error ? $theme.colors.inputBorderError : $theme.colors.inputBorder),
-    backgroundColor: $error ? $theme.colors.inputFillError : $theme.colors.inputFill,
-  };
+	return {
+		...borderColor($error ? 'var(--epods--textarea-border-color-error)' : 'var(--epods--textarea-border-color)'),
+		backgroundColor: $error
+			? 'var(--epods--textarea-background-color-error)'
+			: 'var(--epods--textarea-background-color)',
+	};
 };
 
 const TextareaContainerPositive = ($theme: typeof Theme, $positive: boolean) => {
-  return {
-    ...borderColor($positive ? $theme.colors.inputBorderPositive : $theme.colors.inputBorder),
-    backgroundColor: $positive ? $theme.colors.inputFillPositive : $theme.colors.inputFill,
-  };
+	return {
+		...borderColor(
+			$positive ? 'var(--epods--textarea-border-color-positive)' : 'var(--epods--textarea-border-color)',
+		),
+		backgroundColor: $positive
+			? 'var(--epods--textarea-background-color-positive)'
+			: 'var(--epods--textarea-background-color)',
+	};
 };
 
 const TextareaContainerWarning = ($theme: any, warning: boolean) => {
-  return {
-    ...borderColor(warning ? $theme.colors.inputBorderWarning : $theme.colors.inputBorder),
-    backgroundColor: warning ? $theme.colors.inputFillWarning : $theme.colors.inputFill,
-  };
+	return {
+		...borderColor(warning ? 'var(--epods--textarea-border-color-warning)' : 'var(--epods--textarea-border-color)'),
+		backgroundColor: warning
+			? 'var(--epods--textarea-background-color-warning)'
+			: 'var(--epods--textarea-background-color)',
+	};
 };
 
 const TextareaReadonlyStyles = ($theme: typeof Theme, phantom: boolean) => {
-  return {
-    backgroundColor: 'var(--epods--color-bg-input-readonly)',
-    ...borderColor(phantom ? 'transparent' : $theme.colors.inputBorderReadonly),
-    ':hover': {
-      backgroundColor: 'var(--epods--color-bg-input-readonly)',
-      ...borderColor($theme.colors.inputBorder),
-    },
-  };
+	return {
+		backgroundColor: 'var(--epods--textarea-background-color-readonly)',
+		...borderColor(phantom ? 'transparent' : 'var(--epods--textarea-border-color-readonly)'),
+		':hover': {
+			backgroundColor: 'var(--epods--textarea-background-color-readonly)',
+			...borderColor('var(--epods--textarea-border-color)'),
+		},
+	};
 };
 
 const TextareaDisabledStyles = ($theme: typeof Theme) => {
-  return {
-    ...borderColor($theme.colors.inputBorder),
-    ...borderWidth($theme.textarea.inputBorderWidth),
-    backgroundColor: $theme.colors.inputFill,
-    color: 'var(--epods--color-text-disabled)',
-    ':hover': {
-      backgroundColor: $theme.colors.inputFill,
-    },
-  };
+	return {
+		...borderColor('var(--epods--textarea-border-color)'),
+		...borderWidth('var(--epods--textarea-border-width)'),
+		backgroundColor: 'var(--epods--textarea-background-color)',
+		color: 'var(--epods--color-text-disabled)',
+		':hover': {
+			backgroundColor: 'var(--epods--textarea-background-color)',
+		},
+	};
 };
 
 const TextareaContainerResizable = {
