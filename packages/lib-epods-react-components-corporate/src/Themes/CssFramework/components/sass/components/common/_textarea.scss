@@ -1,6 +1,6 @@
 /* Textarea */
-[data-epo='epo-textarea-#{$version}'],
-:root ::part(epo-textarea-#{$version}) {
+[epo-theme='corporate'] [data-epo='epo-textarea-#{$version}'],
+:root [epo-theme='corporate'] ::part(epo-textarea-#{$version}) {
 	--epods--border-width-input: 1px;
 	--epods--focus-width-input: 2px;
 
@@ -23,7 +23,7 @@
 	--epods--textarea-mini-padding-vertical: 2px;
 
 	--epods--textarea-large-padding-horizontal: 10px;
-	--epods--textarea-default-padding-horizontal: 10px;
+	--epods--textarea-default-padding-horizontal: 11px;
 	--epods--textarea-compact-padding-horizontal: 10px;
 	--epods--textarea-mini-padding-horizontal: 10px;
 
@@ -31,5 +31,4 @@
 	--epods--textarea-padding-bottom: 4px;
 	--epods--textarea-padding-right: 8px;
 	--epods--textarea-padding-left: 7px;
-
 }
