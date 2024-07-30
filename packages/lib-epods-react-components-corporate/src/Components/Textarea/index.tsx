@@ -8,5 +8,5 @@ export const Textarea = React.forwardRef((props: TextareaProps, ref) => {
 	const { children, error, disabled, ...rest } = props;
 	const [css] = useStyletron();
 
-	return <BaseTextarea {...rest} ref={ref}></BaseTextarea>;
+	return <BaseTextarea {...rest} ref={ref} size="default"></BaseTextarea>;
 });
