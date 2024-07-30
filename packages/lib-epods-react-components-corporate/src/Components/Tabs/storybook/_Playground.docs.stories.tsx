@@ -1,8 +1,8 @@
 import { MIcon } from '@epo/epods-react-components/src/Components/Icon';
 import { Paragraph } from '@epo/epods-react-components/src/Components/Typography';
 import React from 'react';
-import { Tab } from 'src/Components/Tab';
 import { Tabs } from '..';
+import { Tab } from '../../Tab';
 import { TabsProps } from '../types';
 import { argTypes } from './config/argTypes';
 
