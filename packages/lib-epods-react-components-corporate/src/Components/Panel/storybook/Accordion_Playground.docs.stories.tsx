@@ -1,5 +1,5 @@
 import React from 'react';
-import { Accordion } from '../../../../../lib-epods-react-components/lib/Components/Accordion/index';
+import { Accordion } from '../index';
 import { PlaceholderComponent } from '../../../../../lib-epods-react-components/src/Utilities/utils/Storybook/Customs';
 import { PanelAccordion } from '../index';
 import { StatefulPanelAccordion } from '../PanelAccordion';

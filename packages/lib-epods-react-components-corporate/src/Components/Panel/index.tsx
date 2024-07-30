@@ -7,6 +7,7 @@ import { StatefulPanel } from './StatefulPanel';
 import { PanelProps } from './types';
 
 export { PanelAccordion, PanelHeadlines, ShowMorePanel, StatefulPanel };
+export { Accordion } from '@epo/epods-react-components/src/Components/Accordion';
 
 export const Panel = React.forwardRef((props: PanelProps, ref: any) => {
 	return <BasePanel ref={ref} {...props} hideShadow />;
