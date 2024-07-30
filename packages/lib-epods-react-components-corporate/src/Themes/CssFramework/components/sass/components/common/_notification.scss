@@ -10,6 +10,11 @@
 	--epods--notification-border-width-right: 1px;
 	--epods--notification-border-width-bottom: 1px;
 	--epods--notification-border-width-left: 1px;
+	--epods--notification-border-color-neutral: var(--epods--color-corporate-cool-grey-78);
+	--epods--notification-border-color-info: var(--epods--color-corporate-cool-grey-78);
+	--epods--notification-border-color-warning: var(--epods--color-corporate-cool-grey-78);
+	--epods--notification-border-color-error: var(--epods--color-corporate-cool-grey-78);
+	--epods--notification-border-color-success: var(--epods--color-corporate-cool-grey-78);
 
 	@media screen and (min-width: $epo-laptop-xl2) {
 		--epods--notification-body-padding-left: 16px;

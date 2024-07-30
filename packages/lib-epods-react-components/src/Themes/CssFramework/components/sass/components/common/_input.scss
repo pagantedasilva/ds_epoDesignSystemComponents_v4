@@ -37,6 +37,8 @@
 	--epods--input-compact-font-size: var(--epods--font-size-c5);
 	--epods--input-mini-font-size: var(--epods--font-size-c6);
 
+	--epods--input-default-line-height: var(--epods--line-height-p);
+
 	--epods--button-large-icon-size: var(--epods--icon-medium);
 	--epods--button-default-icon-size: var(--epods--icon-small);
 
@@ -48,11 +50,33 @@
 		--epods--padding-left-input: 9px;
 		--epods--padding-color-height-input: 14px;
 
-
 		--epods--input-large-height: 38px;
-
-
 	}
+
+	// Corporate variables
+	--epods--padding-left-input: var(--epods--space-inset-s);
+	--epods--input-padding-x: var(--epods--space-inset-s);
+	--epods--input-padding-y: calc(var(--epods--space-inset-xxs) + var(--epods--space-inset-xxxs));
+
+	// Theme variables
+	--epods--input-border: var(--epods--color-border);
+	--epods--input-border-error: var(--epods--color-signal-error-border);
+	--epods--input-fill-error: var(--epods--color-signal-error-bg);
+	--epods--input-shadow-error: none;
+	--epods--input-border-readonly: var(--epods--color-border-active);
+	--epods--input-border-disabled: var(--epods--color-border-disabled);
+	--epods--input-border-warning: var(--epods--color-signal-warning-border);
+	--epods--input-fill-warning: var(--epods--color-signal-warning-bg);
+	--epods--input-shadow-warning: none;
+	--epods--input-fill: var(--epods--color-bg-input);
+	--epods--input-border-positive: var(--epods--color-signal-success-border);
+	--epods--input-fill-positive: var(--epods--color-signal-success-bg);
+	--epods--input-shadow-positive: none;
+	--epods--input-fill-readonly: var(--epods--color-bg-input-readonly);
+	--epods--input-shadow-focused-error: 0 0 0 2px  var(--epods--color-border-focus);
+	--epods--input-shadow-focused-warning: 0 0 0 2px  var(--epods--color-border-focus);
+	--epods--input-shadow-focused-positive: 0 0 0 2px  var(--epods--color-border-focus);
+
 }
 
 [data-baseweb='phone-input'] {
