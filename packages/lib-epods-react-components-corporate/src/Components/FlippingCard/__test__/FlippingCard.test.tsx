@@ -21,7 +21,7 @@ describe('FlippigCard component', () => {
 					meals (to encourage customers to spend more) or endorsement by celebrities & influencers (to have
 					more impact through marketing).
 				</p>
-				<Button className="mt-m2" iconBefore="arrow_forward" size="compact" aria-label='More information'>
+				<Button className="mt-m2" iconBefore="arrow_forward" size="compact" aria-label="More information">
 					More information
 				</Button>
 			</FlippingCardBack>
@@ -38,7 +38,8 @@ describe('FlippigCard component', () => {
 	});
 
 	test('is rendered', () => {
-		render(<FlippingCardWithThemeDefault />);
+		const { getByTestId } = render(<FlippingCardWithThemeDefault />);
+		expect(getByTestId('epo-flippingcard')).toMatchSnapshot();
 		expect(screen.getByText('A musical, dramatic, literary or artistic work?')).toBeInTheDocument();
 		expect(screen.getByText('More information')).toBeInTheDocument();
 	});
