@@ -1,5 +1,5 @@
 import { PopoverProps, StatefulPopoverProps } from '.';
-import { borderRadius, borderWidth, marginSize, paddingSize } from '../../Utilities/utils/Theming';
+import { borderColor, borderRadius, borderWidth, marginSize, paddingSize } from '../../Utilities/utils/Theming';
 
 const PopoverSizes: { [key: string]: string } = {
 	large: 'var(--epods--popover-large-size)',
@@ -76,8 +76,17 @@ export const popoverBaseStyle = (props: StatefulPopoverProps & PopoverProps) => 
 
 export const popoverArrow = (props: StatefulPopoverProps & PopoverProps) => {
 	return {
+		boxShadow: 'none',
 		backgroundColor: props.inverted ? 'var(--epods--color-bg-third-elevation)' : 'var(--epods--popover-background)',
-		border: 'var(--epods--popover-border) !important',
+		...borderColor(
+			props.inverted ? 'var(--epods--popover-border-inverted-color)' : 'var(--epods--popover-border-color)',
+		),
+		...borderWidth(
+			props.inverted ? 'var(--epods--popover-border-inverted-width)' : 'var(--epods--popover-border-width)',
+		),
+		borderStyle: props.inverted
+			? 'var(--epods--popover-border-inverted-style)'
+			: 'var(--epods--popover-border-style)',
 		height: 'var(--epods--popover-arrowSize)',
 		width: 'var(--epods--popover-arrowSize)',
 	};

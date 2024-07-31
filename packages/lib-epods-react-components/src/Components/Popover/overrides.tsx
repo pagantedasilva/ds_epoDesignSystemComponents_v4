@@ -37,7 +37,19 @@ export const overrides = (props: any) => {
 		Body: {
 			style: {
 				boxShadow: 'none',
-				border: 'var(--epods--popover-border)',
+				...borderColor(
+					props.inverted
+						? 'var(--epods--popover-border-inverted-color)'
+						: 'var(--epods--popover-border-color)',
+				),
+				...borderWidth(
+					props.inverted
+						? 'var(--epods--popover-border-inverted-width)'
+						: 'var(--epods--popover-border-width)',
+				),
+				borderStyle: props.inverted
+					? 'var(--epods--popover-border-inverted-style)'
+					: 'var(--epods--popover-border-style)',
 			},
 			props: {
 				'data-epo': `epo-popover-${meta.version}`,
@@ -60,9 +72,6 @@ export const overrides = (props: any) => {
 			style: ({ $theme }: any) => {
 				return {
 					...popoverArrow(props),
-					...borderColor(props.inverted ? 'var(--epods--color-border-light)' : 'none'),
-					...borderWidth(props.inverted ? 'var(--epods--border-width)' : '0px'),
-					borderStyle: 'solid', //...borderStyle(props.inverted ? "solid" : "none"),
 				};
 			},
 		},

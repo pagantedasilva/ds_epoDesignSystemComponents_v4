@@ -8,7 +8,12 @@
 	--epods--popover-text: var(--epods--color-text-primary);
 	--epods--popover-background: var(--epods--color-corporate-neutral-white);
 
-	--epods--popover-border: 1px solid var(--epods--color-corporate-cool-grey-78);
+	--epods--popover-border-color: var(--epods--color-corporate-cool-grey-78);
+	--epods--popover-border-width: 1px;
+	--epods--popover-border-style: solid;
+	--epods--popover-border-inverted-color: var(--epods--color-corporate-cool-grey-78);
+	--epods--popover-border-inverted-width: 1px;
+	--epods--popover-border-inverted-style: solid;
 	--epods--popover-border-arrowWidth: 5px 10px 15px 20px;
 	--epods--popover-arrowSize: 15px;
 
