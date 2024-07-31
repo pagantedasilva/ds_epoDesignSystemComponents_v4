@@ -30,7 +30,7 @@ export const TextareaBaseFontStyle = (props: IDummyProps) => {
 			? `var(--epods--textarea-${props.size}-line-height-size)`
 			: 'var(--epods--textarea-default-line-height-size)',
 		fontWeight: 100,
-		fontFamily: 'var(--epods--font-secondary)',
+		fontFamily: 'var(--epods--textarea-font-family)',
 		color: 'var(--epods--textarea-text-color)',
 	};
 };
@@ -45,7 +45,7 @@ export const TextareaEpoCustoms = (
 	props: IDummyProps,
 ) => {
 	const focusCtrl = $isFocused ? TextareaContainerFocused() : {};
-	const errorCtrl = $error ? TextareaContainerError($error) : {};
+	const errorCtrl = $error ? TextareaContainerError($error, $isFocused) : {};
 	const positiveCtrl = $positive ? TextareaContainerPositive($positive) : {};
 	const readonlyCtrl = props.readOnly ? TextareaReadonlyStyles(!!props.phantom) : {};
 	const disabledCtrl = props.disabled ? TextareaDisabledStyles() : {};
@@ -106,12 +106,17 @@ const TextareaContainerFocused = () => {
 	};
 };
 
-const TextareaContainerError = ($error: boolean) => {
+const TextareaContainerError = ($error: boolean, $isFocused: boolean) => {
 	return {
 		...borderColor($error ? 'var(--epods--textarea-border-color-error)' : 'var(--epods--textarea-border-color)'),
 		backgroundColor: $error
 			? 'var(--epods--textarea-background-color-error)'
 			: 'var(--epods--textarea-background-color)',
+		boxShadow: $error
+			? $isFocused
+				? 'var(--epods--textarea-shadow-focused-error)'
+				: 'var(--epods--textarea-shadow-error)'
+			: 'none',
 	};
 };
 
@@ -150,10 +155,10 @@ const TextareaDisabledStyles = () => {
 	return {
 		...borderColor('var(--epods--textarea-border-color)'),
 		...borderWidth('var(--epods--textarea-border-width)'),
-		backgroundColor: 'var(--epods--textarea-background-color)',
-		color: 'var(--epods--color-text-disabled)',
+		backgroundColor: 'var(--epods--textarea-background-color-disabled)',
+		color: 'var(--epods--textarea-text-color-disabled)',
 		':hover': {
-			backgroundColor: 'var(--epods--textarea-background-color)',
+			backgroundColor: 'var(--epods--textarea-background-color-disabled)',
 		},
 	};
 };

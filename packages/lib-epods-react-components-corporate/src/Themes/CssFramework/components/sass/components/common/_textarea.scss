@@ -4,7 +4,6 @@
 	--epods--border-width-input: 1px;
 	--epods--focus-width-input: 2px;
 
-	--epods--textarea-text-color: 16px;
 	--epods--textarea-placeholder-color: 24px;
 
 	--epods--textarea-large-font-size: var(--epods--font-size-h4);
@@ -31,4 +30,30 @@
 	--epods--textarea-padding-bottom: 4px;
 	--epods--textarea-padding-right: 8px;
 	--epods--textarea-padding-left: 7px;
+
+	// Theme variables
+	--epods--textarea-border-width: var(--epods--border-width-input);
+	--epods--textarea-border-color: var(--epods--color-corporate-cool-grey-73); // missing lvl 1 var
+	--epods--textarea-border-color-hover: var(--epods--color-corporate-cool-grey-73); // not defined
+	--epods--textarea-text-color: var(--epods--color-corporate-cool-grey-15); //missing lvl 1 var
+	--epods--textarea-text-color-placeholder: var(--epods--color-corporate-cool-grey-60); //missing lvl 1 var
+	--epods--textarea-background-color: var(--epods--color-bg-input);
+	--epods--textarea-border-color-error: var(--epods--color-corporate-error); //missing lvl 1 var
+	--epods--textarea-background-color-error: var(--epods--color-corporate-error-bg); //missing lvl 1 var
+	--epods--textarea-border-color-positive: var(--epods--color-signal-success-border);
+	--epods--textarea-background-color-positive: var(--epods--color-signal-success-bg);
+	--epods--textarea-border-color-warning: var(--epods--color-signal-warning-border);
+	--epods--textarea-background-color-warning: var(--epods--color-signal-success-bg);
+	--epods--textarea-border-color-readonly: inherit;
+	--epods--textarea-background-color-readonly: var(--epods--color-bg-input-readonly);
+
+	// Corporate
+	--epods--textarea-font-family: var(--epods--font-primary);
+	--epods--textarea-border-color-focused: var(--epods--color-corporate-focus);
+	--epods--textarea-text-color-disabled: var(--epods--color-corporate-cool-grey-73); // missing lvl 1 var
+	--epods--textarea-border-color-disabled: var(--epods--color-border-disabled);
+	--epods--textarea-background-color-disabled: var(--epods--color-corporate-cool-grey-97); // missing lvl 1 var
+	--epods--textarea-shadow-error: 0 0 0 1px var(--epods--textarea-border-color-error);
+	--epods--textarea-shadow-focused-error: 0 0 0 1px var(--epods--textarea-border-color-error),
+		0 0 0 3px var(--epods--color-corporate-error-bg);
 }
