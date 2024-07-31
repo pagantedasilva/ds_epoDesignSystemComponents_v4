@@ -10,6 +10,13 @@ export const argTypes = {
 		type: 'boolean',
 		defaultValue: false,
 	},
+	headerIcon: {
+		description: 'Icon on the header',
+		table: {
+			category: 'Content',
+		},
+		defaultValue: undefined,
+	},
 	title: {
 		description: 'Title on the header',
 		table: {
@@ -17,63 +24,10 @@ export const argTypes = {
 		},
 		defaultValue: 'Panel header ',
 	},
-	hideSeparator: {
-		description: 'Hides the horizontal separator of the header',
-		table: {
-			category: 'Theme',
-			disable: false,
-		},
-		type: 'boolean',
-		defaultValue: false,
-	},
-	hideBorder: {
-		description: 'Hides the border of the panel',
-		table: {
-			category: 'Theme',
-			disable: false,
-		},
-		type: 'boolean',
-		defaultValue: false,
-	},
-	hideBorderTop: {
-		description: 'Hides the top border of the panel',
-		table: {
-			category: 'Theme',
-			disable: false,
-		},
-		type: 'boolean',
-		defaultValue: false,
-	},
-	hideBorderBottom: {
-		description: 'Hides the bottom border of the panel',
-		table: {
-			category: 'Theme',
-			disable: false,
-		},
-		type: 'boolean',
-		defaultValue: false,
-	},
-	hideShadow: {
-		description: 'Hides the shadow of the panel',
-		table: {
-			category: 'Theme',
-			disable: false,
-		},
-		type: 'boolean',
-		defaultValue: false,
-	},
 	rounded: {
 		description: 'Defines the variant of the component',
 		defaultValue: 'rounded',
-		name: (
-			<>
-				<h5 className="m-0 mb-xs">rounded</h5>
-				<div>
-					<span className="table-tag tag-danger">v2.0</span>
-					<span className="table-tag tag-success">v3.0</span>
-				</div>
-			</>
-		),
+		name: "rounded",
 		table: {
 			category: 'Theme',
 			disable: false,
@@ -108,15 +62,7 @@ export const argTypes = {
 	theme: {
 		description: 'Defines the variant of the component',
 		defaultValue: 'default',
-		name: (
-			<>
-				<h5 className="m-0 mb-xs">theme</h5>
-				<div>
-					<span className="table-tag tag-danger">v2.0</span>
-					<span className="table-tag tag-success">v3.0</span>
-				</div>
-			</>
-		),
+		name: "theme",
 		table: {
 			category: 'Theme',
 			disable: false,
@@ -134,21 +80,13 @@ export const argTypes = {
 		},
 		control: {
 			type: 'select',
-			options: ['default', 'neutral', 'positive', 'negative', 'info', 'warning', 'phantom'],
+			options: ['default', 'light-grey', 'dark-grey'],
 		},
 	},
 	size: {
 		description: 'Defines the size of the component',
 		defaultValue: 'default',
-		name: (
-			<>
-				<h5 className="m-0 mb-xs">size</h5>
-				<div>
-					<span className="table-tag tag-danger">v2.0</span>
-					<span className="table-tag tag-success">v3.0</span>
-				</div>
-			</>
-		),
+		name: "size",
 		table: {
 			category: 'Theme',
 			disable: false,
@@ -169,80 +107,10 @@ export const argTypes = {
 			options: ['mini', 'compact', 'default', 'large'],
 		},
 	},
-	headerBackground: {
-		description: 'Defines the variant of the component',
-		defaultValue: 'transparent',
-		name: (
-			<>
-				<h5 className="m-0 mb-xs">headerBackground</h5>
-				<div>
-					<span className="table-tag tag-danger">v2.0</span>
-					<span className="table-tag tag-success">v3.0</span>
-				</div>
-			</>
-		),
-		table: {
-			category: 'Theme',
-			disable: false,
-			type: {
-				summary: 'String',
-				//detail: 'something really really long',
-			},
-			defaultValue: {
-				summary: 'transparent',
-				//detail: 'Something'
-			},
-		},
-		type: {
-			required: false,
-		},
-		control: {
-			type: 'text',
-		},
-	},
-	contentBackground: {
-		description: 'Defines the variant of the component',
-		defaultValue: 'transparent',
-		name: (
-			<>
-				<h5 className="m-0 mb-xs">contentBackground</h5>
-				<div>
-					<span className="table-tag tag-danger">v2.0</span>
-					<span className="table-tag tag-success">v3.0</span>
-				</div>
-			</>
-		),
-		table: {
-			category: 'Theme',
-			disable: false,
-			type: {
-				summary: 'String',
-				//detail: 'something really really long',
-			},
-			defaultValue: {
-				summary: 'transparent',
-				//detail: 'Something'
-			},
-		},
-		type: {
-			required: false,
-		},
-		control: {
-			type: 'text',
-		},
-	},
 	chevronPlacement: {
 		description: 'Defines the variant of the component',
-		defaultValue: 'left',
-		name: (
-			<>
-				<h5 className="m-0 mb-xs">chevronPlacement</h5>
-				<div>
-					<span className="table-tag tag-danger">v2.0</span>
-					<span className="table-tag tag-success">v3.0</span>
-				</div>
-			</>
-		),
+		defaultValue: undefined,
+		name: "chevronPlacement",
 		table: {
 			category: 'Theme',
 			disable: false,
@@ -251,7 +119,7 @@ export const argTypes = {
 				//detail: 'something really really long',
 			},
 			defaultValue: {
-				summary: 'left',
+				summary: 'right',
 				//detail: 'Something'
 			},
 		},

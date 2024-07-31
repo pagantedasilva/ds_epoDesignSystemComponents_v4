@@ -3,7 +3,7 @@ import { ShowMorePanel } from '../index';
 import { ShowMorePanelProps } from '../types';
 
 export default {
-	title: 'Information/Panel/ShowMore',
+	title: 'Information/ShowMore/Playground',
 	component: ShowMorePanel,
 	argTypes: {
 		text: {

@@ -4,9 +4,9 @@ import { Checkbox } from '../Checkbox';
 
 export const renderToggleIcon = (isExpanded?: boolean) => <MIcon icon={isExpanded ? 'remove' : 'add'} size="medium" />;
 
-export const renderTitle = (title?: React.ReactNode | string) => (
+export const renderTitle = (headerIcon?: string, title?: React.ReactNode | string) => (
 	<div className="d-flex align-items-center gap-s">
-		<MIcon icon="devices_other" size="medium" />
+		{headerIcon && <MIcon icon={headerIcon} size="medium" />}
 		<span>{title}</span>
 	</div>
 );
@@ -46,3 +46,29 @@ export const renderHeader = (
 		</div>
 	</div>
 );
+
+
+
+export const corporateThemes = {
+	default: {
+		header: {
+			'border-color': 'var(--epods--color-border)',
+			'background-color': 'transparent',
+			color: 'inherit'
+		},
+	},
+	'light-grey': {
+		header: {
+			'border-color': 'var(--epods--color-border-light)',
+			'background-color': 'var(--epods--color-border-light)',
+			color: 'inherit'
+		},
+	},
+	'dark-grey': {
+		header: {
+			'border-color': 'var(--epods--color-border-active)',
+			'background-color': 'var(--epods--color-border-active)',
+			color: 'white'
+		},
+	},
+}

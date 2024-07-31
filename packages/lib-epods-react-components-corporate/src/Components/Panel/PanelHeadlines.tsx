@@ -10,7 +10,6 @@ export const PanelHeadlines = ({
 	header,
 	subtitle,
 	children,
-	hideSeparator,
 	...args
 }: PanelProps & { header?: string; subtitle?: string; children?: React.ReactNode }) => {
 	const [isExpanded, setIsExpanded] = useState(expanded);
@@ -35,7 +34,7 @@ export const PanelHeadlines = ({
 					}),
 				},
 			}}
-			hideSeparator={hideSeparator}
+			//hideSeparator={false} // create custom types
 			onChange={handlePanelChange}
 			title={renderHeader(header, subtitle, isExpanded)}
 		>
