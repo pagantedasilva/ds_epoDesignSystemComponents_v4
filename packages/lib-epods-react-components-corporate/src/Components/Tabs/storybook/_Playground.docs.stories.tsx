@@ -16,6 +16,7 @@ export default {
 };
 
 export const PlaygroundLite = (args: TabsProps) => {
+	console.log('ESTAMOS EN LA STORY DE LOS TABS')
 	return (
 		<div className="p-m">
 			<Tabs
@@ -31,28 +32,83 @@ export const PlaygroundLite = (args: TabsProps) => {
 				activateOnFocus={args.activateOnFocus}
 				noUnderline={args.noUnderline}
 			>
-				<Tab title="First">
+				<Tab title="Tab Item 1">
 					<Paragraph size={args.size}>Content 1</Paragraph>
 				</Tab>
-				<Tab
-					title={
-						<>
-							Second
-							<MIcon icon="open_in_new" size="small" />
-						</>
-					}
-				>
+				<Tab title="Tab Item 2">
 					<Paragraph size={args.size}>Content 2</Paragraph>
+				</Tab>
+				<Tab title="Tab Item 3">
+					<Paragraph size={args.size}>Content 3</Paragraph>
+				</Tab>
+				<Tab title="Tab Item 4">
+					<Paragraph size={args.size}>Content 4</Paragraph>
+				</Tab>
+				<Tab title="Tab Item 5">
+					<Paragraph size={args.size}>Content 5</Paragraph>
+				</Tab>
+				<Tab title="Tab Item 6">
+					<Paragraph size={args.size}>Content 6</Paragraph>
 				</Tab>
 				<Tab
 					title={
 						<>
-							<MIcon icon="open_in_new" size="small" />
-							Third
+							<MIcon icon="image_outline" size="small" className="mr-xs" />
+							Tab Item 7
 						</>
 					}
 				>
-					<Paragraph size={args.size}>Content 3</Paragraph>
+					<Paragraph size={args.size}>Content 7</Paragraph>
+				</Tab>
+				<Tab
+					title={
+						<>
+							<MIcon icon="image_outline" size="small" className="mr-xs" />
+							Tab Item 8
+						</>
+					}
+				>
+					<Paragraph size={args.size}>Content 8</Paragraph>
+				</Tab>
+				<Tab
+					title={
+						<>
+							<MIcon icon="image_outline" size="small" className="mr-xs" />
+							Tab Item 9
+						</>
+					}
+				>
+					<Paragraph size={args.size}>Content 9</Paragraph>
+				</Tab>
+				<Tab
+					title={
+						<>
+							<MIcon icon="image_outline" size="small" className="mr-xs" />
+							Tab Item 10
+						</>
+					}
+				>
+					<Paragraph size={args.size}>Content 10</Paragraph>
+				</Tab>
+				<Tab
+					title={
+						<>
+							<MIcon icon="image_outline" size="small" className="mr-xs" />
+							Tab Item 11
+						</>
+					}
+				>
+					<Paragraph size={args.size}>Content 11</Paragraph>
+				</Tab>
+				<Tab
+					title={
+						<>
+							<MIcon icon="image_outline" size="small" className="mr-xs" />
+							Tab Item 12
+						</>
+					}
+				>
+					<Paragraph size={args.size}>Content 12</Paragraph>
 				</Tab>
 			</Tabs>
 		</div>

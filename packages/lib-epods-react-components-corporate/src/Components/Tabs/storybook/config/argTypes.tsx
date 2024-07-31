@@ -32,6 +32,7 @@ export const argTypes = {
 	arrows: {
 		description: 'Shows arrows to move through the tabs',
 		table: { disable: true, category: 'Theme and layout' },
+		defaultValue: true,
 	},
 	fitTabs: {
 		description: 'TBD',
