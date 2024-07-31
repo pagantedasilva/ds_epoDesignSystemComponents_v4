@@ -83,13 +83,6 @@ export const argTypes = {
 	value: { table: { disable: true } },
 	onBlur: {
 		description: 'Calls an onBlur event',
-		/* name: <>
-            <h5 className="m-0 mb-xs">onBlur</h5>
-            <div>
-                <span className="table-tag">v2.0</span>
-                <span className="table-tag">v3.0</span>
-            </div>
-        </>, */
 		table: {
 			category: 'Events',
 			type: {
@@ -108,13 +101,6 @@ export const argTypes = {
 	},
 	onChange: {
 		description: 'Calls an onChange event',
-		/* name: <>
-            <h5 className="m-0 mb-xs">onChange</h5>
-            <div>
-                <span className="table-tag">v2.0</span>
-                <span className="table-tag">v3.0</span>
-            </div>
-        </>, */
 		table: {
 			category: 'Events',
 			type: {
@@ -133,13 +119,6 @@ export const argTypes = {
 	},
 	onKeyDown: {
 		description: 'Calls an onKeyDown event',
-		/* name: <>
-            <h5 className="m-0 mb-xs">onKeyDown</h5>
-            <div>
-                <span className="table-tag">v2.0</span>
-                <span className="table-tag">v3.0</span>
-            </div>
-        </>, */
 		table: {
 			category: 'Events',
 			type: {
@@ -158,13 +137,6 @@ export const argTypes = {
 	},
 	onKeyPress: {
 		description: 'Calls an onKeyPress event',
-		/* name: <>
-            <h5 className="m-0 mb-xs">onKeyPress</h5>
-            <div>
-                <span className="table-tag">v2.0</span>
-                <span className="table-tag">v3.0</span>
-            </div>
-        </>, */
 		table: {
 			category: 'Events',
 			type: {
@@ -183,13 +155,6 @@ export const argTypes = {
 	},
 	onKeyUp: {
 		description: 'Calls an onKeyUp event',
-		/* name: <>
-            <h5 className="m-0 mb-xs">onKeyUp</h5>
-            <div>
-                <span className="table-tag">v2.0</span>
-                <span className="table-tag">v3.0</span>
-            </div>
-        </>, */
 		table: {
 			category: 'Events',
 			type: {
@@ -208,13 +173,6 @@ export const argTypes = {
 	},
 	onFocus: {
 		description: 'Calls an onFocus event',
-		/* name: <>
-            <h5 className="m-0 mb-xs">onFocus</h5>
-            <div>
-                <span className="table-tag">v2.0</span>
-                <span className="table-tag">v3.0</span>
-            </div>
-        </>, */
 		table: {
 			category: 'Events',
 			type: {
@@ -232,6 +190,7 @@ export const argTypes = {
 		},
 	},
 	// -----------------------------------
+	story: { table: { disable: true } },
 	id: { table: { disable: true } },
 	key: { table: { disable: true } },
 	ref: { table: { disable: true } },
