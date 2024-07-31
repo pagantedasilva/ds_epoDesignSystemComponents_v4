@@ -46,10 +46,10 @@ export const argTypes = {
 				summary: 'Boolean',
 			},
 			defaultValue: {
-				summary: false,
+				summary: true,
 			},
 		},
-		defaultValue: false,
+		defaultValue: true,
 	},
 	autoFocus: {
 		description: 'Sets focus when the component is rendered',

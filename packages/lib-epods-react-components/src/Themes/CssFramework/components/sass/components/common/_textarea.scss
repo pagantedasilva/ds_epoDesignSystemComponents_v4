@@ -4,7 +4,6 @@
 	--epods--border-width-input: 1px;
 	--epods--focus-width-input: 2px;
 
-	--epods--textarea-text-color: 16px;
 	--epods--textarea-placeholder-color: 24px;
 
 	--epods--textarea-large-font-size: var(--epods--font-size-h4);
@@ -47,4 +46,13 @@
 	--epods--textarea-background-color-warning: var(--epods--color-signal-success-bg);
 	--epods--textarea-border-color-readonly: inherit;
 	--epods--textarea-background-color-readonly: var(--epods--color-bg-input-readonly);
+
+	//Corporate
+	--epods--textarea-font-family: var(--epods--font-secondary);
+	--epods--textarea-border-color-focused: var(--epods--color-border-focus);
+	--epods--textarea-text-color-disabled: var(--epods--color-text-disabled);
+	--epods--textarea-border-color-disabled: var(--epods--textarea-border-color);
+	--epods--textarea-background-color-disabled: var(--epods--textarea-background-color);
+	--epods--textarea-shadow-error: none;
+	--epods--textarea-shadow-focused-error: 0 0 0 2px var(--epods--color-border-focus);
 }
