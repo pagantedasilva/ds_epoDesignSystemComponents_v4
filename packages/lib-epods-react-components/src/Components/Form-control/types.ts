@@ -7,29 +7,29 @@ import { BaseCustomProps } from '../../Utilities/types/SharedProps';
  * ----------------------------------
  */
 export interface ISharedOwnProps {
-	required?: boolean;
-	'label-props'?: any;
-	'caption-props'?: any;
-	/**
-	 * Defines the size of the component
-	 */
-	size?: 'default' | 'large' | 'compact' | 'mini';
-	/**
-	 * Enables the warning text color
-	 */
-	warning?: boolean;
-	/**
-	 * Caption will show as an overlay
-	 */
-	isCaptionOverlay?: boolean;
-	/**
-	 * Caption max width
-	 */
-	overlayCaptionMaxWidth?: string;
-	/**
-	 * Caption min width
-	 */
-	overlayCaptionMinWidth?: string;
+  required?: boolean;
+  'label-props'?: any;
+  'caption-props'?: any;
+  /**
+   * Defines the size of the component
+   */
+  size?: 'default' | 'large' | 'compact' | 'mini';
+  /**
+   * Enables the warning text color
+   */
+  warning?: boolean;
+  /**
+   * Caption will show as an overlay
+   */
+  isCaptionOverlay?: boolean;
+  /**
+   * Caption max width
+   */
+  overlayCaptionMaxWidth?: string;
+  /**
+   * Caption min width
+   */
+  overlayCaptionMinWidth?: string;
 }
 
 // External libraries props shared between smart and dummy
@@ -72,5 +72,5 @@ export interface IDummyOwnProps {}
  * ---------------------------------
  */
 export interface IHandlers {
-	// onChangeHandler: SelectProps['onChange'];
+  // onChangeHandler: SelectProps['onChange'];
 }

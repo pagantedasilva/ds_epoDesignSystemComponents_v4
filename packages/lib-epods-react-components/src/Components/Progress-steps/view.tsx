@@ -7,17 +7,13 @@ import { overrides } from './overrides';
 type EpoType = IDummyProps & withPermissionsProps;
 
 export const View: React.FC<EpoType> = (props: EpoType) => {
-	return (
-		<>
-			{props.displayMode === 1 && props.allowed === false ? null : (
-				<ProgressStepsBW
-					{...props}
-					overrides={overrides}
-				>
-					{props.children}
-				</ProgressStepsBW>
-			)}
-		</>
-	);
+  return (
+    <>
+      {props.displayMode === 1 && props.allowed === false ? null : (
+        <ProgressStepsBW {...props} overrides={overrides}>
+          {props.children}
+        </ProgressStepsBW>
+      )}
+    </>
+  );
 };
-

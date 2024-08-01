@@ -6,16 +6,16 @@ import { overrides as customOverrides } from './overrides';
 import { mergeOverrides } from 'baseui';
 
 export const Button = React.forwardRef((props: ButtonProps & { onlyIcon?: boolean }, ref) => {
-	const { children, overrides, size = 'default', ...rest } = props;
+  const { children, overrides, size = 'default', ...rest } = props;
 
-	return (
-		<BaseButton
-			{...rest}
-			ref={ref}
-			size={size}
-			overrides={overrides ? mergeOverrides(customOverrides(props), overrides as any) : customOverrides(props)}
-		>
-			{!props.onlyIcon && children}
-		</BaseButton>
-	);
+  return (
+    <BaseButton
+      {...rest}
+      ref={ref}
+      size={size}
+      overrides={overrides ? mergeOverrides(customOverrides(props), overrides as any) : customOverrides(props)}
+    >
+      {!props.onlyIcon && children}
+    </BaseButton>
+  );
 });

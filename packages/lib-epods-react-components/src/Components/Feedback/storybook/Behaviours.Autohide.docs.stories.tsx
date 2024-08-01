@@ -6,19 +6,19 @@ import { playgroundStyles, PlaceholderComponent } from '../../../Utilities/utils
 import { Feedback, FeedbackProps } from '..';
 
 export default {
-    title: 'Overlays/Feedback/Behaviours/Autohide',
-    component: Feedback,
-    parameters: {
-        docs: {
-            page: () => (
-                <div className="docstable">
-                    <style>{playgroundStyles}</style>
-                    <Primary />
-                </div>
-            ),
-            source: {
-                type: 'code',
-                code: `export const Example = () => {
+  title: 'Overlays/Feedback/Behaviours/Autohide',
+  component: Feedback,
+  parameters: {
+    docs: {
+      page: () => (
+        <div className="docstable">
+          <style>{playgroundStyles}</style>
+          <Primary />
+        </div>
+      ),
+      source: {
+        type: 'code',
+        code: `export const Example = () => {
     const text = 'Max text length: 150 characters (includes title, message and link text). If text length is more than 150 characters, we will show it with ellipsis. Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum is simply dummy text of the printing and typesetting industry.'
     const link = { text: 'Open page', url: 'javascript:void(0)' }
     return (
@@ -26,16 +26,15 @@ export default {
             <Feedback text={text} link={link} className="w-100" />
         </div>
     );
-}`
-            },
-        },
+}`,
+      },
     },
+  },
 };
-
 
 const feedbackLongText = 'Here is a clear explanation of the message props: autohide duration= 10000';
 export const Autohide = ({ ...args }: FeedbackProps) => (
-    <>
-        <Feedback text={feedbackLongText} autoHideDuration={10000} kind="info" className="w-100" />
-    </>
+  <>
+    <Feedback text={feedbackLongText} autoHideDuration={10000} kind="info" className="w-100" />
+  </>
 );

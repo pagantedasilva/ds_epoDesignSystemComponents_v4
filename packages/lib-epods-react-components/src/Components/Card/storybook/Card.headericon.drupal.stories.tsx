@@ -10,21 +10,21 @@ import { MIcon } from '../../Icon';
 import { Contributions } from '../../../Icons/Contributions';
 
 export default {
-	title: 'Drupal/Information/Card/HeaderIcon',
-	component: Card,
+  title: 'Drupal/Information/Card/HeaderIcon',
+  component: Card,
 
-	parameters: {
-		epo: 'drupal-playground',
-		docs: {
-			page: () => (
-				<div className="docstable">
-					<style>{playgroundStyles}</style>
-					<Primary />
-				</div>
-			),
-			source: {
-				type: 'code',
-				code: `export const Example = () => {
+  parameters: {
+    epo: 'drupal-playground',
+    docs: {
+      page: () => (
+        <div className="docstable">
+          <style>{playgroundStyles}</style>
+          <Primary />
+        </div>
+      ),
+      source: {
+        type: 'code',
+        code: `export const Example = () => {
 	return (
 		<div
 			className="p-m my-0"
@@ -35,23 +35,18 @@ export default {
 			</Card>
 		</div>
 	);
-};`
-			},
-		},
-	},
+};`,
+      },
+    },
+  },
 };
 
 export const Example = () => {
-	return (
-		<div
-			className="p-m my-0"
-			style={{ height: '200px', width: '500px' }}
-		>
-			<Card header="Card header" icon={<Contributions />}>
-				<PlaceholderComponent className="mt-0 mb-0" />
-			</Card>
-		</div>
-	);
+  return (
+    <div className="p-m my-0" style={{ height: '200px', width: '500px' }}>
+      <Card header="Card header" icon={<Contributions />}>
+        <PlaceholderComponent className="mt-0 mb-0" />
+      </Card>
+    </div>
+  );
 };
-
-

@@ -12,27 +12,26 @@ import { FormControl } from '../../Form-control';
 import { StatefulTooltip as BaseTooltip } from '../base';
 
 export default {
-	title: 'Overlays/Tooltip/Patterns/Define Anchor',
-	component: StatefulTooltip,
-	argsType: {},
-	parameters: {
-		docs: {
-			description: {
-				component: '',
-			},
-		},
-	},
+  title: 'Overlays/Tooltip/Patterns/Define Anchor',
+  component: StatefulTooltip,
+  argsType: {},
+  parameters: {
+    docs: {
+      description: {
+        component: '',
+      },
+    },
+  },
 };
 
-
 export const DefineAnchor = (args: TooltipProps) => {
-	return (
-		<StatefulTooltip
-			content="Tooltip "
-			placement="right"
-			anchor={{ Anchor: 'span', anchorProps: { style: { display: 'inline-block' } } }}
-		>
-			<div style={{ display: 'inline-block' }}>Some text in DIV</div>
-		</StatefulTooltip>
-	);
+  return (
+    <StatefulTooltip
+      content="Tooltip "
+      placement="right"
+      anchor={{ Anchor: 'span', anchorProps: { style: { display: 'inline-block' } } }}
+    >
+      <div style={{ display: 'inline-block' }}>Some text in DIV</div>
+    </StatefulTooltip>
+  );
 };

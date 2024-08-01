@@ -10,43 +10,43 @@ import * as meta from '../../meta-data.json';
 
 type EpoType = Omit<ISmartProps, 'css'>;
 export const View = React.forwardRef((props: EpoType, ref: any) => {
-	const { overrides, checkmarkType, children, size = 'default', checkboxSize = 'default', ...rest } = props;
-	const HTMLAttrs = getHTMLAttributes(props);
-	const [, theme] = useStyletron();
+  const { overrides, checkmarkType, children, size = 'default', checkboxSize = 'default', ...rest } = props;
+  const HTMLAttrs = getHTMLAttributes(props);
+  const [, theme] = useStyletron();
 
-	return (
-		<div
-			className={props.className}
-			data-epo={`epo-checkbox-${meta.version}`}
-			{...{ part: `epo-checkbox-${meta.version}` }}
-		>
-			<Checkbox
-				{...rest}
-				ref={ref}
-				children={children}
-				checkmarkType="default"
-				overrides={
-					overrides
-						? mergeOverrides(
-								customOverrides(props, HTMLAttrs.ariaProps, HTMLAttrs.dataProps, theme) as any,
-								overrides as any,
-						  )
-						: customOverrides(props, HTMLAttrs.ariaProps, HTMLAttrs.dataProps, theme)
-				}
-			/>
-			{props.description && !props.isListItem && (
-				<CheckboxDescription
-					data-epo={`epo-checkbox-${meta.version}`}
-					part={`epo-checkbox-${meta.version}`}
-					disabled={props.disabled ? 'disabled' : undefined}
-					labelplacement={props.labelPlacement}
-					textDisplayMode={props.textDisplayMode}
-					size={size}
-					checkboxSize={checkboxSize}
-				>
-					{props.description}
-				</CheckboxDescription>
-			)}
-		</div>
-	);
+  return (
+    <div
+      className={props.className}
+      data-epo={`epo-checkbox-${meta.version}`}
+      {...{ part: `epo-checkbox-${meta.version}` }}
+    >
+      <Checkbox
+        {...rest}
+        ref={ref}
+        children={children}
+        checkmarkType="default"
+        overrides={
+          overrides
+            ? mergeOverrides(
+                customOverrides(props, HTMLAttrs.ariaProps, HTMLAttrs.dataProps, theme) as any,
+                overrides as any
+              )
+            : customOverrides(props, HTMLAttrs.ariaProps, HTMLAttrs.dataProps, theme)
+        }
+      />
+      {props.description && !props.isListItem && (
+        <CheckboxDescription
+          data-epo={`epo-checkbox-${meta.version}`}
+          part={`epo-checkbox-${meta.version}`}
+          disabled={props.disabled ? 'disabled' : undefined}
+          labelplacement={props.labelPlacement}
+          textDisplayMode={props.textDisplayMode}
+          size={size}
+          checkboxSize={checkboxSize}
+        >
+          {props.description}
+        </CheckboxDescription>
+      )}
+    </div>
+  );
 });

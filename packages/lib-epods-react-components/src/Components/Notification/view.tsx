@@ -12,102 +12,99 @@ import { MIcon } from '../Icon';
 type EpoType = IDummyProps;
 
 export const View = React.forwardRef((props: EpoType, ref: any) => {
-	const [css] = useStyletron();
-	const { overrides, showIcon, ...rest } = props;
-	const limit = 200;
-	let textToShow = props.text;
-	if (typeof props.text == 'string') {
-		if (props.text.length > limit) {
-			textToShow = props.text.substring(0, limit) + '...';
-		}
-	}
-	
-	let kindIcon = 'chat';
-	let colorIcon = 'var(--epods--color-text-ds-blue)';
+  const [css] = useStyletron();
+  const { overrides, showIcon, ...rest } = props;
+  const limit = 200;
+  let textToShow = props.text;
+  if (typeof props.text == 'string') {
+    if (props.text.length > limit) {
+      textToShow = props.text.substring(0, limit) + '...';
+    }
+  }
 
-	if (props.theme === 'positive') {
-		kindIcon = 'check_circle';
-		colorIcon = 'var(--epods--color-signal-success-icon)';
-	}
+  let kindIcon = 'chat';
+  let colorIcon = 'var(--epods--color-text-ds-blue)';
 
-	if (props.theme === 'warning') {
-		kindIcon = 'warning';
-		colorIcon = 'var(--epods--color-signal-warning-icon)';
-	}
+  if (props.theme === 'positive') {
+    kindIcon = 'check_circle';
+    colorIcon = 'var(--epods--color-signal-success-icon)';
+  }
 
-	if (props.theme === 'negative') {
-		kindIcon = 'feedback_error';
-		colorIcon = 'var(--epods--color-signal-error-icon)';
-	}
-	if (props.theme === 'info') {
-		kindIcon = 'info';
-		colorIcon = 'var(--epods--color-signal-info-icon)';
-	}
+  if (props.theme === 'warning') {
+    kindIcon = 'warning';
+    colorIcon = 'var(--epods--color-signal-warning-icon)';
+  }
 
-	return (
-		<ToastBW
-			ref={ref}
-			{...rest}
-			kind={undefined}
-			overrides={overrides ? mergeOverrides(customOverrides(rest), overrides as any) : customOverrides(rest)}
-		>
-			{!showIcon && (
-				<div>
-					<MIcon
-						icon={kindIcon}
-						color={colorIcon}
-						size={'24px'}
-						aria-hidden="true"
-					></MIcon>
-				</div>
-			)}
-			<div style={{ flexGrow: '1' }}>
-				{props.title && (
-					<div>
-						<h4 className={css({ 
-							marginTop: '0', 
-							marginBottom: 'var(--epods--space-inset-m)', 
-							color: 'var(--epods--color-text-primary)' })
-							}>
-								{props.title}
-						</h4>
-					</div>
-				)}
-				<span style={notificationTextStyle}>{textToShow}</span>
-				{props.children}
-				{(props.externalLink || props.link) && (
-					<div style={notificationActionStyle}>
-						{props.externalLink &&
-							<Button
-								className={css(props.link ? (notificationExternalLinkStyle as any) : undefined)}
-								theme="tertiary"
-								onClick={props.externalLink.action ? props.externalLink.action : undefined}
-							>
-								{props.externalLink.text}
-							</Button>
-						}
-						{props.link &&
-							<Link
-								href={props.link.url ? props.link.url : undefined}
-								onClick={props.link.action ? props.link.action : undefined}
-								tabIndex={0}
-							>
-								{props.link.text}
-							</Link>
-						}
-					</div>
-				)}
-			</div>
-		</ToastBW>
-	);
+  if (props.theme === 'negative') {
+    kindIcon = 'feedback_error';
+    colorIcon = 'var(--epods--color-signal-error-icon)';
+  }
+  if (props.theme === 'info') {
+    kindIcon = 'info';
+    colorIcon = 'var(--epods--color-signal-info-icon)';
+  }
+
+  return (
+    <ToastBW
+      ref={ref}
+      {...rest}
+      kind={undefined}
+      overrides={overrides ? mergeOverrides(customOverrides(rest), overrides as any) : customOverrides(rest)}
+    >
+      {!showIcon && (
+        <div>
+          <MIcon icon={kindIcon} color={colorIcon} size={'24px'} aria-hidden="true"></MIcon>
+        </div>
+      )}
+      <div style={{ flexGrow: '1' }}>
+        {props.title && (
+          <div>
+            <h4
+              className={css({
+                marginTop: '0',
+                marginBottom: 'var(--epods--space-inset-m)',
+                color: 'var(--epods--color-text-primary)',
+              })}
+            >
+              {props.title}
+            </h4>
+          </div>
+        )}
+        <span style={notificationTextStyle}>{textToShow}</span>
+        {props.children}
+        {(props.externalLink || props.link) && (
+          <div style={notificationActionStyle}>
+            {props.externalLink && (
+              <Button
+                className={css(props.link ? (notificationExternalLinkStyle as any) : undefined)}
+                theme="tertiary"
+                onClick={props.externalLink.action ? props.externalLink.action : undefined}
+              >
+                {props.externalLink.text}
+              </Button>
+            )}
+            {props.link && (
+              <Link
+                href={props.link.url ? props.link.url : undefined}
+                onClick={props.link.action ? props.link.action : undefined}
+                tabIndex={0}
+              >
+                {props.link.text}
+              </Link>
+            )}
+          </div>
+        )}
+      </div>
+    </ToastBW>
+  );
 });
 
 export const NotificationFooter = styled('div', ({ $theme }: any) => {
-	return {
-		display: 'flex',
-		justifyContent: 'space-between',
-		alignItems: 'center',
-		marginTop: 'var(--epods--space-inset-m)',
-		width: '100%',
-	};
+  return {
+    display: 'flex',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    marginTop: 'var(--epods--space-inset-m)',
+    width: '100%',
+  };
 });

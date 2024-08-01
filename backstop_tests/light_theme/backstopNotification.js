@@ -2,126 +2,125 @@
 const baseUrl = require('../allTestsFilename.js').baseUrl;
 
 module.exports = {
-	id: 'Notification light visual tests_',
-	viewports: [
-		{
-			label: 'XS',
-			width: 320,
-			height: 480,
-		},
-		{
-			label: 'SM',
-			width: 576,
-			height: 667,
-			deviceScaleFactor: 2.0,
-			pageScaleFactor: 1.0,
-			mobile: true,
-			userAgent:
-				'Mozilla/5.0 (iPhone; CPU iPhone OS 11_0 like Mac OS X) AppleWebKit/604.1.38 (KHTML, like Gecko) Version/11.0 Mobile/15A372 Safari/604.1',
-		},
-		{
-			label: 'MD',
-			width: 768,
-			height: 1024,
-		},
-		{
-			label: 'LG',
-			width: 960,
-			height: 1280,
-			deviceScaleFactor: 1.0,
-			pageScaleFactor: 1.0,
-			mobile: true,
-			userAgent:
-				'Mozilla/5.0 (iPad; CPU iPad OS 11_0 like Mac OS X) AppleWebKit/604.1.34 (KHTML, like Gecko) Version/11.0 Mobile/15A5341f Safari/604.1',
-		},
-		{
-			label: 'XL2',
-			width: 1920,
-			height: 1080,
-		},
-	],
-	onBeforeScript: 'puppet/onBefore.js',
-	onReadyScript: 'puppet/onReadyWithLightFrameSetup.js',
-	scenarios: [
-		{
-			label: 'with success',
-			url: baseUrl + 'iframe.html?id=overlays-notification--playground-lite&args=theme:positive&viewMode=story',
-			postInteractionWait: 1000,
-			misMatchThreshold: 0.1,
-			requireSameDimensions: true,
-		},
-		{
-			label: 'with warning',
-			url: baseUrl + 'iframe.html?id=overlays-notification--playground-lite&args=theme:warning&viewMode=story',
-			postInteractionWait: 1000,
-			misMatchThreshold: 0.1,
-			requireSameDimensions: true,
-		},
-		{
-			label: 'with error',
-			url: baseUrl + 'iframe.html?id=overlays-notification--playground-lite&args=theme:negative&viewMode=story',
-			postInteractionWait: 1000,
-			misMatchThreshold: 0.1,
-			requireSameDimensions: true,
-		},
-		{
-			label: 'in neutral',
-			url: baseUrl + 'iframe.html?id=overlays-notification--playground-lite&args=&viewMode=story',
-			selectors: ['#root'],
-			postInteractionWait: 1000,
-			misMatchThreshold: 0.1,
-			requireSameDimensions: true,
-		},
-		{
-			label: 'with max lenght 200 characters',
-			url:
-				baseUrl +
-				'iframe.html?id=overlays-notification-theme-and-layout-max-length--max-length&args=&viewMode=story',
-			selectors: ['#root'],
-			postInteractionWait: 1000,
-			misMatchThreshold: 0.1,
-			requireSameDimensions: true,
-		},
-		{
-			label: 'with autohide after 12 seconds',
-			url: baseUrl + 'iframe.html?id=overlays-notification-behaviours-autohide--autohide&args=&viewMode=story',
-			selectors: ['#root'],
-			delay: 12000,
-			postInteractionWait: 1000,
-			misMatchThreshold: 0.1,
-			requireSameDimensions: true,
-		},
-		{
-			label: 'with basic theme',
-			url: baseUrl + 'iframe.html?id=overlays-notification-theme-and-layout-basic--basic&args=&viewMode=story',
-			postInteractionWait: 1000,
-			misMatchThreshold: 0.1,
-			requireSameDimensions: true,
-		},
-		{
-			label: 'with custom content and footer',
-			url:
-				baseUrl +
-				'iframe.html?id=overlays-notification-patterns-custom-content-and-footer--custom-content-and-footer&args=&viewMode=story',
-			postInteractionWait: 1000,
-			misMatchThreshold: 0.1,
-			requireSameDimensions: true,
-		},
-	],
-	paths: {
-		bitmaps_reference: 'backstop_data/light_theme/notification_test/bitmaps_reference',
-		bitmaps_test: 'backstop_data/light_theme/notification_test/bitmaps_test',
-		engine_scripts: 'backstop_data/engine_scripts',
-		html_report: 'backstop_data/light_theme/notification_test/html_report',
-		ci_report: 'backstop_data/light_theme/notification_test/ci_report',
-	},
-	report: ['browser'],
-	engine: 'puppeteer',
-	engineOptions: {
-		args: ['--no-sandbox'],
-	},
-	asyncCaptureLimit: 5,
-	asyncCompareLimit: 50,
-	debug: false,
-	debugWindow: false,
+  id: 'Notification light visual tests_',
+  viewports: [
+    {
+      label: 'XS',
+      width: 320,
+      height: 480,
+    },
+    {
+      label: 'SM',
+      width: 576,
+      height: 667,
+      deviceScaleFactor: 2.0,
+      pageScaleFactor: 1.0,
+      mobile: true,
+      userAgent:
+        'Mozilla/5.0 (iPhone; CPU iPhone OS 11_0 like Mac OS X) AppleWebKit/604.1.38 (KHTML, like Gecko) Version/11.0 Mobile/15A372 Safari/604.1',
+    },
+    {
+      label: 'MD',
+      width: 768,
+      height: 1024,
+    },
+    {
+      label: 'LG',
+      width: 960,
+      height: 1280,
+      deviceScaleFactor: 1.0,
+      pageScaleFactor: 1.0,
+      mobile: true,
+      userAgent:
+        'Mozilla/5.0 (iPad; CPU iPad OS 11_0 like Mac OS X) AppleWebKit/604.1.34 (KHTML, like Gecko) Version/11.0 Mobile/15A5341f Safari/604.1',
+    },
+    {
+      label: 'XL2',
+      width: 1920,
+      height: 1080,
+    },
+  ],
+  onBeforeScript: 'puppet/onBefore.js',
+  onReadyScript: 'puppet/onReadyWithLightFrameSetup.js',
+  scenarios: [
+    {
+      label: 'with success',
+      url: baseUrl + 'iframe.html?id=overlays-notification--playground-lite&args=theme:positive&viewMode=story',
+      postInteractionWait: 1000,
+      misMatchThreshold: 0.1,
+      requireSameDimensions: true,
+    },
+    {
+      label: 'with warning',
+      url: baseUrl + 'iframe.html?id=overlays-notification--playground-lite&args=theme:warning&viewMode=story',
+      postInteractionWait: 1000,
+      misMatchThreshold: 0.1,
+      requireSameDimensions: true,
+    },
+    {
+      label: 'with error',
+      url: baseUrl + 'iframe.html?id=overlays-notification--playground-lite&args=theme:negative&viewMode=story',
+      postInteractionWait: 1000,
+      misMatchThreshold: 0.1,
+      requireSameDimensions: true,
+    },
+    {
+      label: 'in neutral',
+      url: baseUrl + 'iframe.html?id=overlays-notification--playground-lite&args=&viewMode=story',
+      selectors: ['#root'],
+      postInteractionWait: 1000,
+      misMatchThreshold: 0.1,
+      requireSameDimensions: true,
+    },
+    {
+      label: 'with max lenght 200 characters',
+      url:
+        baseUrl + 'iframe.html?id=overlays-notification-theme-and-layout-max-length--max-length&args=&viewMode=story',
+      selectors: ['#root'],
+      postInteractionWait: 1000,
+      misMatchThreshold: 0.1,
+      requireSameDimensions: true,
+    },
+    {
+      label: 'with autohide after 12 seconds',
+      url: baseUrl + 'iframe.html?id=overlays-notification-behaviours-autohide--autohide&args=&viewMode=story',
+      selectors: ['#root'],
+      delay: 12000,
+      postInteractionWait: 1000,
+      misMatchThreshold: 0.1,
+      requireSameDimensions: true,
+    },
+    {
+      label: 'with basic theme',
+      url: baseUrl + 'iframe.html?id=overlays-notification-theme-and-layout-basic--basic&args=&viewMode=story',
+      postInteractionWait: 1000,
+      misMatchThreshold: 0.1,
+      requireSameDimensions: true,
+    },
+    {
+      label: 'with custom content and footer',
+      url:
+        baseUrl +
+        'iframe.html?id=overlays-notification-patterns-custom-content-and-footer--custom-content-and-footer&args=&viewMode=story',
+      postInteractionWait: 1000,
+      misMatchThreshold: 0.1,
+      requireSameDimensions: true,
+    },
+  ],
+  paths: {
+    bitmaps_reference: 'backstop_data/light_theme/notification_test/bitmaps_reference',
+    bitmaps_test: 'backstop_data/light_theme/notification_test/bitmaps_test',
+    engine_scripts: 'backstop_data/engine_scripts',
+    html_report: 'backstop_data/light_theme/notification_test/html_report',
+    ci_report: 'backstop_data/light_theme/notification_test/ci_report',
+  },
+  report: ['browser'],
+  engine: 'puppeteer',
+  engineOptions: {
+    args: ['--no-sandbox'],
+  },
+  asyncCaptureLimit: 5,
+  asyncCompareLimit: 50,
+  debug: false,
+  debugWindow: false,
 };

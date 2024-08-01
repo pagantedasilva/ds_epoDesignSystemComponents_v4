@@ -12,68 +12,60 @@ import { CardTitleSubcomponent } from '../../../CardSubcomponents/Title';
 import { CardSubcomponentProps } from '../../../CardSubcomponents/types';
 
 export default {
-	title: 'Cards/Promotion Card/Variants/Video Basic',
-	component: ContentCard,
+  title: 'Cards/Promotion Card/Variants/Video Basic',
+  component: ContentCard,
 };
 
 export const _VideoBasic = ({ ...args }: CardSubcomponentProps) => {
-	return (
-		<ContentCard {...args}>
-			<ContentCardTag>Video</ContentCardTag>
-			<ContentCardButtonMenu>
-				<Button
-					theme="secondary"
-					iconAfter="more_horiz"
-					aria-label="action_name"
-					onlyIcon
-					shape="pill"
-					size="compact"
-				/>
-			</ContentCardButtonMenu>
-			<StorybookImageMock />
-			<ContentCardContent>
-				<CardInformationSubcomponent>
-					<Implode
-						separator={<MIcon icon="dot_view" size="11px" />}
-						className="flex-wrap"
-						listClassName="flex-wrap"
-					>
-						<div>23.01.2023</div>
-						<div>10:30 min</div>
-						<div className="d-flex align-items-center text-nowrap">
-							<ThumbUp className="m-xxxs" size="16px" /> 2
-						</div>
-					</Implode>
-				</CardInformationSubcomponent>
-				<CardTitleSubcomponent>
-					Animated infographic with highlights of the Patent Index - the annual statistics published by the
-					European Patent Office (EPO)
-				</CardTitleSubcomponent>
-				<ContentCardKeyPoints>
-					<Implode
-						separator={<MIcon icon="dot_view" size="11px" />}
-						className="flex-wrap"
-						listClassName="flex-wrap"
-					>
-						<div className="d-flex align-items-center text-nowrap">
-							<LocationOn className="mr-xxxs" size="16px" />
-							The Hague
-						</div>
-						<div className="d-flex align-items-center text-nowrap">
-							<LocationOn className="mr-xxxs" size="16px" />
-							Munich
-						</div>
-						<div className="d-flex align-items-center text-nowrap">
-							<LocationOn className="mr-xxxs" size="16px" />
-							Location 3
-						</div>
-					</Implode>
-				</ContentCardKeyPoints>
-				<CardTextSubcomponent>
-					Animated infographic with highlights of the Patent Index - the annual statistics published by the
-					European Patent Office (EPO)
-				</CardTextSubcomponent>
-			</ContentCardContent>
-		</ContentCard>
-	);
+  return (
+    <ContentCard {...args}>
+      <ContentCardTag>Video</ContentCardTag>
+      <ContentCardButtonMenu>
+        <Button
+          theme="secondary"
+          iconAfter="more_horiz"
+          aria-label="action_name"
+          onlyIcon
+          shape="pill"
+          size="compact"
+        />
+      </ContentCardButtonMenu>
+      <StorybookImageMock />
+      <ContentCardContent>
+        <CardInformationSubcomponent>
+          <Implode separator={<MIcon icon="dot_view" size="11px" />} className="flex-wrap" listClassName="flex-wrap">
+            <div>23.01.2023</div>
+            <div>10:30 min</div>
+            <div className="d-flex align-items-center text-nowrap">
+              <ThumbUp className="m-xxxs" size="16px" /> 2
+            </div>
+          </Implode>
+        </CardInformationSubcomponent>
+        <CardTitleSubcomponent>
+          Animated infographic with highlights of the Patent Index - the annual statistics published by the European
+          Patent Office (EPO)
+        </CardTitleSubcomponent>
+        <ContentCardKeyPoints>
+          <Implode separator={<MIcon icon="dot_view" size="11px" />} className="flex-wrap" listClassName="flex-wrap">
+            <div className="d-flex align-items-center text-nowrap">
+              <LocationOn className="mr-xxxs" size="16px" />
+              The Hague
+            </div>
+            <div className="d-flex align-items-center text-nowrap">
+              <LocationOn className="mr-xxxs" size="16px" />
+              Munich
+            </div>
+            <div className="d-flex align-items-center text-nowrap">
+              <LocationOn className="mr-xxxs" size="16px" />
+              Location 3
+            </div>
+          </Implode>
+        </ContentCardKeyPoints>
+        <CardTextSubcomponent>
+          Animated infographic with highlights of the Patent Index - the annual statistics published by the European
+          Patent Office (EPO)
+        </CardTextSubcomponent>
+      </ContentCardContent>
+    </ContentCard>
+  );
 };

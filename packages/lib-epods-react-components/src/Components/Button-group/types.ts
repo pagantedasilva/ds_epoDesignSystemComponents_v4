@@ -2,12 +2,12 @@ import { ButtonGroupProps, StatefulButtonGroupProps } from 'baseui/button-group'
 import { BaseCustomProps } from '../../Utilities/types/SharedProps';
 
 export interface CustomKind {
-	primary: 'primary';
-	secondary: 'secondary';
-	tertiary: 'tertiary';
-	toggle: 'toggle';
-	'tertiary-phantom': 'tertiary-phantom';
-	'toggle-phantom': 'toggle-phantom';
+  primary: 'primary';
+  secondary: 'secondary';
+  tertiary: 'tertiary';
+  toggle: 'toggle';
+  'tertiary-phantom': 'tertiary-phantom';
+  'toggle-phantom': 'toggle-phantom';
 }
 
 /**
@@ -16,30 +16,30 @@ export interface CustomKind {
  * ---------------------------------
  */
 export interface ISharedOwnProps {
-	/**
-	 * Buttons within the group
-	 */
-	children: any;
-	/**
-	 * Defines the variant of the component
-	 */
-	theme?: Exclude<keyof CustomKind, 'minimal'>;
-	/**
-	 * Defines a gap between buttons
-	 */
-	columnGap?: string;
-	/**
-	 * Defines a gap between buttons
-	 */
-	disableKeyboardSupport?: boolean;
-	initialState?: { selected: number | number[] };
-	orientation?: 'vertical' | 'horizontal';
-	hideLabel?: boolean;
+  /**
+   * Buttons within the group
+   */
+  children: any;
+  /**
+   * Defines the variant of the component
+   */
+  theme?: Exclude<keyof CustomKind, 'minimal'>;
+  /**
+   * Defines a gap between buttons
+   */
+  columnGap?: string;
+  /**
+   * Defines a gap between buttons
+   */
+  disableKeyboardSupport?: boolean;
+  initialState?: { selected: number | number[] };
+  orientation?: 'vertical' | 'horizontal';
+  hideLabel?: boolean;
 }
 
 // External libraries props shared between smart and dummy
 type ISharedExternalProps = Omit<Omit<React.ComponentProps<'div'>, 'onClick'>, 'ref'> &
-	Omit<Omit<ButtonGroupProps, 'kind'>, 'children'>;
+  Omit<Omit<ButtonGroupProps, 'kind'>, 'children'>;
 
 type ISharedProps = ISharedOwnProps & BaseCustomProps;
 //& Omit<Omit<Omit<React.ComponentProps<'div'>, 'onClick'>, 'size'>, 'ref'>; //ISharedExternalProps
@@ -92,7 +92,7 @@ export interface ISmartOwnStateToDummyProps {}
 export type IDummyProps = IDummyOwnProps & ISmartOwnStateToDummyProps & ISharedProps & ISharedExternalProps & IHandlers;
 
 export interface IDummyOwnProps {
-	viewref?: any;
+  viewref?: any;
 }
 
 /**
@@ -101,5 +101,5 @@ export interface IDummyOwnProps {
  * ---------------------------------
  */
 export interface IHandlers {
-	// onChangeHandler: SelectProps['onChange'];
+  // onChangeHandler: SelectProps['onChange'];
 }

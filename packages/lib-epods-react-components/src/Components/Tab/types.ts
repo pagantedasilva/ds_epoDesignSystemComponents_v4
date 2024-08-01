@@ -5,7 +5,7 @@ export interface ISmartState {}
 
 //Dummy and Smart shared props
 export interface ISharedOwnProps {
-	fill?: string;
+  fill?: string;
 }
 
 export type ISharedExternalProps = TabProps; // External libraries props shared between smart and dummy
@@ -19,12 +19,12 @@ export type ISmartProps = ISmartOwnProps & ISharedProps;
 export interface ISmartPropsLite extends Omit<ISmartProps, 'children'> {}
 
 export interface ISmartOwnProps {
-	// Props to pass and be only used by smart component
-	children?: any;
+  // Props to pass and be only used by smart component
+  children?: any;
 }
 
 export interface ISmartOwnStateToDummyProps {
-	// Smart state to be passed to dummy through its props
+  // Smart state to be passed to dummy through its props
 }
 
 // Dummy Component types
@@ -34,9 +34,9 @@ export type IDummyProps = IDummyOwnProps & ISmartOwnStateToDummyProps & ISharedP
 //export interface IDummyPropsLite extends Omit<IDummyProps, 'children'> {}
 
 export interface IDummyOwnProps {
-	// Props needed only by the dummy component
-	engine?: StandardEngine;
-	theme?: string;
+  // Props needed only by the dummy component
+  engine?: StandardEngine;
+  theme?: string;
 }
 
 // Types for event handlings

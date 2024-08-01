@@ -4,17 +4,17 @@ import { storiesOf } from '@storybook/react';
 import { ProgressSteps } from './StepsExample';
 
 export default {
-	title: 'toMigrate/ProgressSteps',
+  title: 'toMigrate/ProgressSteps',
 };
 
 storiesOf('ToMigrate/Navigation/ProgressSteps', module)
-	.addParameters({
-		info: {
-			disable: false,
-			propTables: [],
-			inline: true,
-			source: false,
-			text: `
+  .addParameters({
+    info: {
+      disable: false,
+      propTables: [],
+      inline: true,
+      source: false,
+      text: `
 		export const ProgressSteps = () => {
 			// Progress Steps
 			const [currentB, setCurrentB] = React.useState(0);
@@ -63,10 +63,10 @@ storiesOf('ToMigrate/Navigation/ProgressSteps', module)
 				</EpoProgressSteps>
 			);
 		};`,
-		},
-	})
-	.add('ProgressSteps', () => (
-		<>
-			<ProgressSteps />
-		</>
-	));
+    },
+  })
+  .add('ProgressSteps', () => (
+    <>
+      <ProgressSteps />
+    </>
+  ));
