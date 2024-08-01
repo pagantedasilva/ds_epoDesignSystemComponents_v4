@@ -131,7 +131,7 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 	const [inputValue, setInputValue] = useState<any>();
 	const [value, setValue] = useState<any>(initialValue ? [initialValue] : []);
 	const [recentDossiers, setRecentDossiers] = useState<DossierOption[]>(
-		recentOpenedDossiers || localStorageDossiers || [],
+						recentOpenedDossiers || localStorageDossiers || [],
 	);
 
 	const updateRecentDossiers = (selectedDossier: DossierOption) => {
@@ -151,7 +151,7 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 	};
 
 	const handleSelectDossier = (selectedDossier: DossierOption) => {
-		!recentOpenedDossiers && updateRecentDossiers(selectedDossier);
+		updateRecentDossiers(selectedDossier);
 		onSelectDossier && onSelectDossier(selectedDossier);
 	};
 
@@ -213,11 +213,17 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 				disableClearTooltip={disableClearTooltip}
 				{...rest}
 			/>
-			{customButton && !error && !readOnly &&
+			{customButton && !error && !readOnly && (
 				<Tooltip content="Open dossier">
-					<Button type="submit" iconBefore="epo_dossier_outline" theme="tertiary" className={css(customButtonStyle())} aria-label="open dossier input" />
+					<Button
+						type="submit"
+						iconBefore="epo_dossier_outline"
+						theme="tertiary"
+						className={css(customButtonStyle())}
+						aria-label="open dossier input"
+					/>
 				</Tooltip>
-			}
+			)}
 		</div>
 	);
 });
