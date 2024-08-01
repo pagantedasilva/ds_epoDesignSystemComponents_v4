@@ -12,7 +12,6 @@ export type PanelProps = Omit<
 	| 'cardBackground'
 	| 'secondLevel'
 	| 'transparentContent'
-	| 'hideSeparator'
 	| 'hideShadow'
 	| 'hideBorder'
 	| 'hideBorderTop'
@@ -21,8 +20,8 @@ export type PanelProps = Omit<
 	| 'contentBackground'
 	| 'theme'
 > & {
-	theme?: 'default' | 'light-grey' | 'dark-grey',
-	headerIcon?: string
+	theme?: 'default' | 'light-grey' | 'dark-grey';
+	headerIcon?: string;
 };
 
 export type StatefulPanelProps = Omit<
@@ -43,6 +42,14 @@ export type StatefulPanelProps = Omit<
 	| 'contentBackground'
 	| 'theme'
 > & {
-	theme?: 'default' | 'light-grey' | 'dark-grey',
-	headerIcon?: string
+	theme?: 'default' | 'light-grey' | 'dark-grey';
+	headerIcon?: string;
 };
+
+export type CorporateStatefulPanelProps = PanelProps &
+	StatefulPanelProps & {
+		subtitle?: string;
+		children?: React.ReactNode;
+		showCustomSeparator?: boolean;
+		separatorText?: string;
+	};

@@ -2,30 +2,34 @@ import { borderColor, borderStyle, borderWidth } from '@epo/epods-react-componen
 import { StyleObject } from 'src/Themes';
 import { corporateThemes, renderToggleIcon } from './styles';
 
-
 export const panelOverrides = (isExpanded, theme) => {
-
-    return {
-        ToggleIcon: { component: () => renderToggleIcon(isExpanded) },
-        PanelContainer: { style: {
-            ...borderWidth('0')
-        } },
-        Header: { style: {
-            ...borderWidth('1px'),
-            ...borderStyle('solid'),
-            ...borderColor(corporateThemes[theme]['header']['border-color']),
-            color: corporateThemes[theme]['header']['color'],
-            backgroundColor: corporateThemes[theme]['header']['background-color'],
-            ':hover': {
-                color: corporateThemes[theme]['header']['color'],
-            }
-        } as StyleObject },
-        Content: { style: {
-            ...borderWidth(isExpanded ? '1px' : '0'),
-            ...borderStyle('solid'),
-            ...borderColor('lightgray'),
-            marginBottom: '0',
-            paddingBottom: '16px'
-        } as StyleObject },
-    }
-}
+	return {
+		ToggleIcon: { component: () => renderToggleIcon(isExpanded) },
+		PanelContainer: {
+			style: {
+				...borderWidth('0'),
+			},
+		},
+		Header: {
+			style: {
+				...borderWidth('1px'),
+				...borderStyle('solid'),
+				...borderColor(corporateThemes[theme]['header']['border-color']),
+				color: corporateThemes[theme]['header']['color'],
+				backgroundColor: corporateThemes[theme]['header']['background-color'],
+				':hover': {
+					color: corporateThemes[theme]['header']['color'],
+				},
+			} as StyleObject,
+		},
+		Content: {
+			style: {
+				...borderWidth(isExpanded ? '1px' : '0'),
+				...borderStyle('solid'),
+				...borderColor('lightgray'),
+				marginBottom: '0',
+				paddingBottom: '16px',
+			} as StyleObject,
+		},
+	};
+};

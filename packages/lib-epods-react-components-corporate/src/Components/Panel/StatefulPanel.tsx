@@ -1,8 +1,9 @@
 import { StatefulPanel as BaseStatefulPanel } from '@epo/epods-react-components/src/Components/Panel';
+import { mergeOverrides } from 'baseui';
 import React, { useState } from 'react';
 import { panelOverrides } from './overrides';
 import { renderTitle } from './styles';
-import { PanelProps, StatefulPanelProps } from './types';
+import { CorporateStatefulPanelProps } from './types';
 
 export const StatefulPanel = ({
 	title,
@@ -15,7 +16,7 @@ export const StatefulPanel = ({
 	theme = 'default',
 	headerIcon,
 	...props
-}: PanelProps & StatefulPanelProps & { subtitle?: string; children?: React.ReactNode }) => {
+}: CorporateStatefulPanelProps) => {
 	const [isExpanded, setIsExpanded] = useState(expanded);
 
 	const handlePanelChange = (props: { expanded: boolean }) => {
@@ -26,7 +27,11 @@ export const StatefulPanel = ({
 		<BaseStatefulPanel
 			{...props}
 			hideShadow
-			overrides={panelOverrides(isExpanded, theme)}
+			overrides={
+				props.overrides
+					? mergeOverrides(panelOverrides(isExpanded, theme) as any, props.overrides as any)
+					: (panelOverrides(isExpanded, theme) as any)
+			}
 			onChange={handlePanelChange}
 			title={renderTitle(headerIcon, title)}
 			chevronPlacement={chevronPlacement}
