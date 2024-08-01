@@ -131,7 +131,7 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 	const [inputValue, setInputValue] = useState<any>();
 	const [value, setValue] = useState<any>(initialValue ? [initialValue] : []);
 	const [recentDossiers, setRecentDossiers] = useState<DossierOption[]>(
-						recentOpenedDossiers || localStorageDossiers || [],
+		recentOpenedDossiers || localStorageDossiers || [],
 	);
 
 	const updateRecentDossiers = (selectedDossier: DossierOption) => {
