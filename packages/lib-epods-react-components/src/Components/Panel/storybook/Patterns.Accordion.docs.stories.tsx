@@ -11,20 +11,20 @@ import { ContextMenu, ContextMenuItem, ContextMenuProps, TagSubMenu, useContextM
 import { Paragraph } from '../../Typography';
 
 export default {
-	title: 'Information/Panel/Patterns/Accordion',
-	component: Panel,
+  title: 'Information/Panel/Patterns/Accordion',
+  component: Panel,
 
-	parameters: {
-		docs: {
-			page: () => (
-				<div className="docstable">
-					<style>{playgroundStyles}</style>
-					<Primary />
-				</div>
-			),
-			source: {
-				type: 'code',
-				code: `export const Example = () => {
+  parameters: {
+    docs: {
+      page: () => (
+        <div className="docstable">
+          <style>{playgroundStyles}</style>
+          <Primary />
+        </div>
+      ),
+      source: {
+        type: 'code',
+        code: `export const Example = () => {
 	const [status, setStatus] = React.useState(false);
 
 	const handleClick = (e: Event & KeyboardEvent) => {
@@ -88,35 +88,32 @@ export default {
 			</Panel>
 		</div >
 	);
-};`
-			},
-		},
-	},
+};`,
+      },
+    },
+  },
 };
 
 export const Accordion = () => {
+  const title = 'Panel header';
 
-	const title = 'Panel header'
+  return (
+    <div className="p-m my-0" style={{ width: '500px', height: '250px' }}>
+      <StatefulPanel size="compact" rounded="rounded-lg-first" hideBorderBottom title={title}>
+        <PlaceholderComponent className="mt-0 mb-0" />
+      </StatefulPanel>
 
-	return (
-		<div className="p-m my-0" style={{ width: '500px', height: '250px', }} >
-			<StatefulPanel size="compact" rounded="rounded-lg-first" hideBorderBottom title={title}>
-				<PlaceholderComponent className="mt-0 mb-0" />
-			</StatefulPanel>
+      <StatefulPanel size="compact" rounded="rounded-0" hideBorderBottom title={title}>
+        <PlaceholderComponent className="mt-0 mb-0" />
+      </StatefulPanel>
 
-			<StatefulPanel size="compact" rounded="rounded-0" hideBorderBottom title={title}>
-				<PlaceholderComponent className="mt-0 mb-0" />
-			</StatefulPanel>
+      <StatefulPanel size="compact" rounded="rounded-0" hideBorderBottom title={title}>
+        <PlaceholderComponent className="mt-0 mb-0" />
+      </StatefulPanel>
 
-			<StatefulPanel size="compact" rounded="rounded-0" hideBorderBottom title={title}>
-				<PlaceholderComponent className="mt-0 mb-0" />
-			</StatefulPanel>
-
-			<StatefulPanel size="compact" rounded="rounded-lg-last" title={title}>
-				<PlaceholderComponent className="mt-0 mb-0" />
-			</StatefulPanel>
-		</div>
-	);
+      <StatefulPanel size="compact" rounded="rounded-lg-last" title={title}>
+        <PlaceholderComponent className="mt-0 mb-0" />
+      </StatefulPanel>
+    </div>
+  );
 };
-
-

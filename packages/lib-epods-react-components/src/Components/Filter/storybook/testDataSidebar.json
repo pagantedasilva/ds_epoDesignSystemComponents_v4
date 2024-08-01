@@ -1,23 +1,23 @@
 [
-	{
-		"id": 1,
-		"brand": "Design System",
-		"type": "Checkbox component",
-		"year": "2020",
-		"checked": true
-	},
-	{
-		"id": 2,
-		"brand": "Design System",
-		"type": "Dialog component",
-		"year": "2020",
-		"checked": true
-	},
-	{
-		"id": 3,
-		"brand": "Design System",
-		"type": "Button component",
-		"year": "2021",
-		"checked": false
-	}
+  {
+    "id": 1,
+    "brand": "Design System",
+    "type": "Checkbox component",
+    "year": "2020",
+    "checked": true
+  },
+  {
+    "id": 2,
+    "brand": "Design System",
+    "type": "Dialog component",
+    "year": "2020",
+    "checked": true
+  },
+  {
+    "id": 3,
+    "brand": "Design System",
+    "type": "Button component",
+    "year": "2021",
+    "checked": false
+  }
 ]

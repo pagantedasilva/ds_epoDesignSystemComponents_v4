@@ -40,7 +40,7 @@ interface ISmartOwnStateToDummyProps {}
 export type IDummyProps = IDummyOwnProps & ISmartOwnStateToDummyProps & ISharedProps & ISharedExternalProps & IHandlers;
 
 interface IDummyOwnProps {
-	fit?: 'full-height' | 'full-width';
+  fit?: 'full-height' | 'full-width';
 }
 
 /**
@@ -49,5 +49,5 @@ interface IDummyOwnProps {
  * ---------------------------------
  */
 export interface IHandlers {
-	onIsCollapsedChange?: (isCollansed: boolean) => void;
+  onIsCollapsedChange?: (isCollansed: boolean) => void;
 }

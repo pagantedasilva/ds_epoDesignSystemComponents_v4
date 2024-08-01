@@ -6,5 +6,5 @@ import { IDummyProps } from './types';
 export type AppSwitcherProps = IDummyProps;
 
 export const AppSwitcher = (props: AppSwitcherProps) => {
-	return <View {...props} />;
+  return <View {...props} />;
 };

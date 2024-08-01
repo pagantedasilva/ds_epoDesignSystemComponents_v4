@@ -1,8 +1,7 @@
 import React from 'react';
 import { styled } from '../../Themes';
 
-const SvgIconRoot = styled('svg', ({ $theme, size = "small" }: any) => {
-
+const SvgIconRoot = styled('svg', ({ $theme, size = 'small' }: any) => {
   const SizesMap: { [key: string]: string } = {
     'x-small': 'var(--epods--icon-x-small)',
     small: 'var(--epods--icon-small)',
@@ -24,7 +23,7 @@ const SvgIconRoot = styled('svg', ({ $theme, size = "small" }: any) => {
     padding: '1px 0 0 1px',
     flexShrink: 0,
     fontSize: sizeDefinition,
-    transform: 'rotateX(180deg)'
+    transform: 'rotateX(180deg)',
   };
 });
 
@@ -37,7 +36,7 @@ export const SvgIcon = React.forwardRef((props: SvgIconProps, ref) => {
     fontSize = 'medium',
     htmlColor,
     titleAccess,
-    viewBox = "0 0 1100 1100",
+    viewBox = '0 0 1100 1100',
     ...other
   } = props;
 
@@ -64,35 +63,35 @@ export type SvgIconProps = {
   /**
    * Node passed into the SVG element.
    */
-  children: React.ReactNode,
+  children: React.ReactNode;
   /**
    * Override or extend the styles applied to the component.
    */
-  classes: object,
+  classes: object;
   /**
    * @ignore
    */
-  className: string,
+  className: string;
   /**
    * The color of the component. It supports those theme colors that make sense for this component.
    * You can use the `htmlColor` prop to apply a color attribute to the SVG element.
    * @default 'inherit'
    */
-  color: 'inherit' | 'action' | 'disabled' | 'primary' | 'secondary' | 'error' | 'info' | 'success' | 'warning',
+  color: 'inherit' | 'action' | 'disabled' | 'primary' | 'secondary' | 'error' | 'info' | 'success' | 'warning';
   /**
    * The component used for the root node.
    * Either a string to use a HTML element or a component.
    */
-  component: React.ReactNode,
+  component: React.ReactNode;
   /**
    * The fontSize applied to the icon. Defaults to 24px, but can be configure to inherit font size.
    * @default 'medium'
    */
-  fontSize: 'x-small' | 'small' | 'medium' | 'large' | 'x-large',
+  fontSize: 'x-small' | 'small' | 'medium' | 'large' | 'x-large';
   /**
    * Applies a color attribute to the SVG element.
    */
-  htmlColor: string,
+  htmlColor: string;
   /**
    * The shape-rendering attribute. The behavior of the different options is described on the
    * [MDN Web Docs](https://developer.mozilla.org/en-US/docs/Web/SVG/Attribute/shape-rendering).
@@ -103,7 +102,7 @@ export type SvgIconProps = {
    * Provides a human-readable title for the element that contains it.
    * https://www.w3.org/TR/SVG-access/#Equivalent
    */
-  titleAccess: string,
+  titleAccess: string;
   /**
    * Allows you to redefine what the coordinates without units mean inside an SVG element.
    * For example, if the SVG element is 500 (width) by 200 (height),
@@ -112,5 +111,5 @@ export type SvgIconProps = {
    * to bottom right (50,20) and each unit will be worth 10px.
    * @default '0 0 24 24'
    */
-  viewBox: string,
+  viewBox: string;
 };

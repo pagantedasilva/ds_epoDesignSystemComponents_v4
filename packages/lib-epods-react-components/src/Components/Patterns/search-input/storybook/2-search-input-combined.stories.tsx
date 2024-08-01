@@ -7,11 +7,11 @@ import SearchInputCombined from '../SearchInputCombined';
 export const engine = new Styletron({ prefix: 'epo-pattern-si-comb-' });
 
 export default {
-	title: 'Patterns',
+  title: 'Patterns',
 };
 
 storiesOf('Patterns/Search input/Combined', module).add('Search input combined', () => (
-	<>
-		<SearchInputCombined />
-	</>
+  <>
+    <SearchInputCombined />
+  </>
 ));

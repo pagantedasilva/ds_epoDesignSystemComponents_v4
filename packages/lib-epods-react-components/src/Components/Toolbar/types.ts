@@ -3,18 +3,18 @@ import { StandardEngine } from 'styletron-react';
 
 // Dummy and Smart shared props
 export interface ISharedOwnProps {
-	/**
-	 * Content of the toolbar
-	 */
-	children?: ReactNode;
-	/**
-	 * Defines the size of the component
-	 */
-	size?: 'mini' | 'compact' | 'default' | 'large';
-	/**
-	 * Defines the additional class names of the toolbar
-	 */
-	className?: string;
+  /**
+   * Content of the toolbar
+   */
+  children?: ReactNode;
+  /**
+   * Defines the size of the component
+   */
+  size?: 'mini' | 'compact' | 'default' | 'large';
+  /**
+   * Defines the additional class names of the toolbar
+   */
+  className?: string;
 }
 
 /**
@@ -42,8 +42,8 @@ interface ISmartOwnStateToDummyProps {}
 export type IDummyProps = ISharedOwnProps & ISmartOwnStateToDummyProps & IHandlers & ISharedExternalProps;
 
 export interface IDummyOwnProps {
-	// Props needed only by the dummy component
-	engine?: StandardEngine;
+  // Props needed only by the dummy component
+  engine?: StandardEngine;
 }
 
 /**

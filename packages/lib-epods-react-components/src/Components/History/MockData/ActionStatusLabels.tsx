@@ -108,7 +108,7 @@ const TaskKeys = {
     HOLD: labels.pending,
     BACK: labels.sent_back,
     SEND: labels.completed,
-    CANCELLED: labels.cancelled
+    CANCELLED: labels.cancelled,
   },
 };
 
