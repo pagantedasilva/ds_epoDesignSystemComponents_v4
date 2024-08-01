@@ -14,12 +14,14 @@ export const StatefulPanel = ({
 	rounded = 'rounded',
 	chevronPlacement = 'right',
 	theme = 'default',
+	onChange,
 	headerIcon,
 	...props
 }: CorporateStatefulPanelProps) => {
 	const [isExpanded, setIsExpanded] = useState(expanded);
 
 	const handlePanelChange = (props: { expanded: boolean }) => {
+		onChange?.(props)
 		setIsExpanded(props.expanded);
 	};
 
@@ -29,8 +31,8 @@ export const StatefulPanel = ({
 			hideShadow
 			overrides={
 				props.overrides
-					? mergeOverrides(panelOverrides(isExpanded, theme) as any, props.overrides as any)
-					: (panelOverrides(isExpanded, theme) as any)
+					? mergeOverrides(panelOverrides(isExpanded, theme, props) as any, props.overrides as any)
+					: (panelOverrides(isExpanded, theme, props) as any)
 			}
 			onChange={handlePanelChange}
 			title={renderTitle(headerIcon, title)}

@@ -1,6 +1,8 @@
 import { MIcon } from '@epo/epods-react-components/src/Components/Icon';
 import React from 'react';
 
+export const renderToggleIcon = (isExpanded?: boolean) => <MIcon icon={isExpanded ? 'remove' : 'add'} size="medium" />;
+
 export const renderTitle = (headerIcon?: string, title?: React.ReactNode | string) => (
 	<div className="d-flex align-items-center gap-s">
 		{headerIcon && <MIcon icon={headerIcon} size="medium" />}
@@ -13,21 +15,21 @@ export const corporateThemes = {
 		header: {
 			'border-color': 'var(--epods--color-border)',
 			'background-color': 'transparent',
-			color: 'inherit',
+			color: 'inherit'
 		},
 	},
 	'light-grey': {
 		header: {
 			'border-color': 'var(--epods--color-border-light)',
 			'background-color': 'var(--epods--color-border-light)',
-			color: 'inherit',
+			color: 'inherit'
 		},
 	},
 	'dark-grey': {
 		header: {
 			'border-color': 'var(--epods--color-border-active)',
 			'background-color': 'var(--epods--color-border-active)',
-			color: 'white',
+			color: 'white'
 		},
 	},
-};
+}

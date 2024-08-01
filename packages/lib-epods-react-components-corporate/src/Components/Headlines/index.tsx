@@ -103,12 +103,14 @@ export const HeadlinesPanel = React.forwardRef<
 		);
 	}, [headlinesList]);
 
+    console.log('RENDERED')
+
 	const value = useMemo(() => ({ headlinesList, setHeadlinesList }), [headlinesList]);
 
 	return (
 		<StatefulPanel
 			{...rest}
-			onClick={() => setIsExpanded(!isExpanded)}
+			onChange={() => setIsExpanded(value => !value)}
 			hideSeparator={showCustomSeparator}
 			title={renderHeader(setHeadlinesList, headerCheckboxProps, title, subtitle)}
 			overrides={panelOverrides(isExpanded)}

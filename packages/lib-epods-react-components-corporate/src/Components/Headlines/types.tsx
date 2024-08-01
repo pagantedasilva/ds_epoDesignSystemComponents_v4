@@ -21,7 +21,7 @@ export type HeadlinesPanelProps = {
 export type HeadlineProps = {
 	checked?: boolean;
 	id?: string;
-	headline: string;
-	description: string;
+	headline?: React.ReactNode | string;
+	description?: React.ReactNode | string;
 	onChange?: React.ChangeEventHandler<HTMLInputElement> & React.FormEventHandler<HTMLInputElement>;
 };
