@@ -16,7 +16,8 @@ export type HeadlinesPanelProps = {
 	checked?: boolean;
 	headline: string;
 	description: string;
-} & CorporateStatefulPanelProps;
+	separatorText?: string;
+} & Omit<CorporateStatefulPanelProps, 'hideSeparator'>;
 
 export type HeadlineProps = {
 	checked?: boolean;

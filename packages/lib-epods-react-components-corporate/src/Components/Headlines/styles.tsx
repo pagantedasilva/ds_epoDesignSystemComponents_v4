@@ -82,7 +82,7 @@ export const flexContainerStyle: StyleObject = {
 };
 
 export const flexChildStyle: StyleObject = {
-	flex: '0 0 50%',
+	flex: '1 1 50%',
 	boxSizing: 'border-box',
 	padding: '10px',
 };

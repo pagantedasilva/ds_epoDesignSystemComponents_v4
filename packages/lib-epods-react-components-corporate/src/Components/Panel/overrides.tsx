@@ -28,7 +28,7 @@ export const panelOverrides = (isExpanded, theme, props) => {
 				...borderWidth(isExpanded ? '1px' : '0'),
 				...borderStyle('solid'),
 				...borderColor(corporateThemes[theme]['header']['border-color']),
-				borderTopWidth: '0',
+				...(isExpanded && props.hideSeparator && { borderTopWidth: '0' }),
 				marginBottom: '0',
 				paddingBottom: '16px',
 			} as StyleObject,

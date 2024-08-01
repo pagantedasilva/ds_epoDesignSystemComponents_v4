@@ -27,7 +27,7 @@ export const argTypes = {
 	rounded: {
 		description: 'Defines the variant of the component',
 		defaultValue: 'rounded',
-		name: "rounded",
+		name: 'rounded',
 		table: {
 			category: 'Theme',
 			disable: false,
@@ -62,7 +62,7 @@ export const argTypes = {
 	theme: {
 		description: 'Defines the variant of the component',
 		defaultValue: 'default',
-		name: "theme",
+		name: 'theme',
 		table: {
 			category: 'Theme',
 			disable: false,
@@ -86,7 +86,7 @@ export const argTypes = {
 	size: {
 		description: 'Defines the size of the component',
 		defaultValue: 'default',
-		name: "size",
+		name: 'size',
 		table: {
 			category: 'Theme',
 			disable: false,
@@ -110,7 +110,7 @@ export const argTypes = {
 	chevronPlacement: {
 		description: 'Defines the variant of the component',
 		defaultValue: undefined,
-		name: "chevronPlacement",
+		name: 'chevronPlacement',
 		table: {
 			category: 'Theme',
 			disable: false,
@@ -139,6 +139,19 @@ export const argTypes = {
 				summary: 'ReactNode',
 			},
 		},
+	},
+
+	showCustomSeparator: {
+		description: 'Show custom separator',
+		table: {
+			category: 'Content',
+			type: {
+				type: {
+					summary: 'Boolean',
+				},
+			},
+		},
+		defaultValue: true,
 	},
 	//action: { table: {  category: 'Theme' } },
 	//onAction: { table: {  category: 'Theme' } },

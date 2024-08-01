@@ -1,10 +1,8 @@
-import { MIcon } from '@epo/epods-react-components/src/Components/Icon';
 import { useStyletron } from '@epo/epods-react-components/src/Themes';
 import React, { createContext, useContext, useEffect, useMemo, useState } from 'react';
 import { v4 as uuidv4 } from 'uuid';
 import { Checkbox } from '../Checkbox';
 import { StatefulPanel } from '../Panel';
-import { CorporateStatefulPanelProps } from '../Panel/types';
 import {
 	descriptionStyle,
 	flexChildStyle,
@@ -18,7 +16,8 @@ import {
 	textContainerStyle,
 	textStyle,
 } from './styles';
-import { HeadlineProps, HeadlinesContextType, IHeadline } from './types';
+import { HeadlineProps, HeadlinesContextType, HeadlinesPanelProps, IHeadline } from './types';
+import { Truncated } from './utils';
 
 const HeadlinesContext = createContext<HeadlinesContextType | null>(null);
 
@@ -28,7 +27,7 @@ const LineSeparator = ({ separatorText = 'Or only specific fields' }: { separato
 		<div className={css(lineContainerStyle)}>
 			<hr className={css(lineStyle)} />
 			<div className={css(textContainerStyle)}>
-				<span className={css(textStyle)}>{separatorText}</span>
+				<Truncated>{separatorText}</Truncated>
 			</div>
 		</div>
 	);
@@ -64,14 +63,8 @@ const renderHeader = (
 	);
 };
 
-export const HeadlinesPanel = React.forwardRef<
-	HTMLElement,
-	CorporateStatefulPanelProps & {
-		showCustomSeparator?: boolean;
-		separatorText?: string;
-	}
->((props, ref) => {
-	const { children, title, subtitle, expanded, showCustomSeparator, separatorText, ...rest } = props;
+export const HeadlinesPanel = React.forwardRef<HTMLElement, HeadlinesPanelProps>((props, ref) => {
+	const { children, title, subtitle, expanded, separatorText, ...rest } = props;
 	const [css] = useStyletron();
 	const [headlinesList, setHeadlinesList] = useState<IHeadline[]>([]);
 	const [isExpanded, setIsExpanded] = useState<boolean>(!!expanded);
@@ -103,7 +96,7 @@ export const HeadlinesPanel = React.forwardRef<
 		);
 	}, [headlinesList]);
 
-    console.log('RENDERED')
+	console.log('RENDERED');
 
 	const value = useMemo(() => ({ headlinesList, setHeadlinesList }), [headlinesList]);
 
@@ -111,12 +104,12 @@ export const HeadlinesPanel = React.forwardRef<
 		<StatefulPanel
 			{...rest}
 			onChange={() => setIsExpanded(value => !value)}
-			hideSeparator={showCustomSeparator}
+			hideSeparator={!!separatorText}
 			title={renderHeader(setHeadlinesList, headerCheckboxProps, title, subtitle)}
 			overrides={panelOverrides(isExpanded)}
 			chevronPlacement="right"
 		>
-			{showCustomSeparator && <LineSeparator separatorText={separatorText} />}
+			{separatorText && <LineSeparator separatorText={separatorText} />}
 			<HeadlinesContext.Provider value={value}>
 				<div className={css(flexContainerStyle)}>
 					{React.Children.map(children, (child, index) =>
