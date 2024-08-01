@@ -64,14 +64,20 @@ const renderHeader = (
 	);
 };
 
-export const HeadlinesPanel = React.forwardRef<HTMLElement, CorporateStatefulPanelProps>((props, ref) => {
+export const HeadlinesPanel = React.forwardRef<
+	HTMLElement,
+	CorporateStatefulPanelProps & {
+		showCustomSeparator?: boolean;
+		separatorText?: string;
+	}
+>((props, ref) => {
 	const { children, title, subtitle, expanded, showCustomSeparator, separatorText, ...rest } = props;
 	const [css] = useStyletron();
 	const [headlinesList, setHeadlinesList] = useState<IHeadline[]>([]);
 	const [isExpanded, setIsExpanded] = useState<boolean>(!!expanded);
 	const [headerCheckboxProps, setHeaderCheckboxProps] = useState({ isIndeterminate: false, checked: false });
 
-    // Generates the HeadlinesList for the context.
+	// Generates the HeadlinesList for the context.
 	useEffect(() => {
 		const initialHeadlinesList: IHeadline[] = [];
 		React.Children.forEach(children, child => {
@@ -85,7 +91,7 @@ export const HeadlinesPanel = React.forwardRef<HTMLElement, CorporateStatefulPan
 		setHeadlinesList(initialHeadlinesList);
 	}, [children]);
 
-    // Generates the HeaderCheckbox props.
+	// Generates the HeaderCheckbox props.
 	useEffect(() => {
 		const checkedLength = headlinesList.filter(headline => headline.checked).length;
 		setHeaderCheckboxProps(
