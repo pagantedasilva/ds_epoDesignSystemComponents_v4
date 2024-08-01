@@ -1,6 +1,6 @@
 import React from 'react';
-import { StatefulPanel } from '../StatefulPanel';
 import { PlaceholderComponent } from '../../../../../lib-epods-react-components/src/Utilities/utils/Storybook/Customs';
+import { StatefulPanel } from '../StatefulPanel';
 import { PanelProps } from '../types';
 import { argTypes } from './config/argTypes';
 
@@ -23,7 +23,7 @@ export const PlaygroundLite = ({ accordion, ...args }: { accordion: boolean; arg
 				maxWidth: '876px',
 			}}
 		>
-			<StatefulPanel {...args} >
+			<StatefulPanel {...args}>
 				<PlaceholderComponent className="mt-0 mb-0" />
 			</StatefulPanel>
 		</div>

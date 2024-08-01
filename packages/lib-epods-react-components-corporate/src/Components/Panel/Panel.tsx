@@ -10,7 +10,7 @@ export const Panel = ({
 	onClick,
 	onKeyDown,
 	children,
-	chevronPlacement="right",
+	chevronPlacement = 'right',
 	rounded = 'rounded',
 	theme = 'default',
 	headerIcon,

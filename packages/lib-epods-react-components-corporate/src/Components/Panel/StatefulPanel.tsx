@@ -11,7 +11,7 @@ export const StatefulPanel = ({
 	onKeyDown,
 	children,
 	rounded = 'rounded',
-	chevronPlacement="right",
+	chevronPlacement = 'right',
 	theme = 'default',
 	headerIcon,
 	...props
