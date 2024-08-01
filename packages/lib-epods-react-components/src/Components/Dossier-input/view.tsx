@@ -151,7 +151,7 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
   };
 
   const handleSelectDossier = (selectedDossier: DossierOption) => {
-    !recentOpenedDossiers && updateRecentDossiers(selectedDossier);
+    updateRecentDossiers(selectedDossier);
     onSelectDossier && onSelectDossier(selectedDossier);
   };
 
