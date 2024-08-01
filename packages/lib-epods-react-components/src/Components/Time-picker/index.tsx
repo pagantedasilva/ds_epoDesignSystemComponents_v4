@@ -6,5 +6,5 @@ import { View } from './view';
 export type TimePickerProps = Omit<ISmartProps, 'css'>;
 
 export const TimePicker = React.forwardRef((props: TimePickerProps, ref: any) => {
-	return <View {...props} ref={ref} />;
+  return <View {...props} ref={ref} />;
 });

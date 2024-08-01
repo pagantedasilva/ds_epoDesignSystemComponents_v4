@@ -2,47 +2,47 @@ import { StatefulPopoverProps } from 'baseui/popover';
 import { BaseCustomProps } from '../../Utilities/types/SharedProps';
 
 export interface State {
-	isOpen: boolean;
+  isOpen: boolean;
 }
 
 export interface StateChangeType {
-	open: 'open';
-	close: 'close';
+  open: 'open';
+  close: 'close';
 }
 
 export type StateReducer = (
-	stateChangeType: StateChangeType[keyof StateChangeType],
-	nextState: State,
-	currentState: State,
+  stateChangeType: StateChangeType[keyof StateChangeType],
+  nextState: State,
+  currentState: State
 ) => State;
 
 export interface AccessibilityType {
-	none: 'none';
-	menu: 'menu';
-	tooltip: 'tooltip';
+  none: 'none';
+  menu: 'menu';
+  tooltip: 'tooltip';
 }
 
 export interface TriggerType {
-	click: 'click';
-	hover: 'hover';
+  click: 'click';
+  hover: 'hover';
 }
 
 export type TSize = 'large' | 'default' | 'compact' | 'mini' | string;
 
 export interface TetherPlacement {
-	auto: 'auto';
-	topLeft: 'topLeft';
-	top: 'top';
-	topRight: 'topRight';
-	rightTop: 'rightTop';
-	right: 'right';
-	rightBottom: 'rightBottom';
-	bottomRight: 'bottomRight';
-	bottom: 'bottom';
-	bottomLeft: 'bottomLeft';
-	leftBottom: 'leftBottom';
-	left: 'left';
-	leftTop: 'leftTop';
+  auto: 'auto';
+  topLeft: 'topLeft';
+  top: 'top';
+  topRight: 'topRight';
+  rightTop: 'rightTop';
+  right: 'right';
+  rightBottom: 'rightBottom';
+  bottomRight: 'bottomRight';
+  bottom: 'bottom';
+  bottomLeft: 'bottomLeft';
+  leftBottom: 'leftBottom';
+  left: 'left';
+  leftTop: 'leftTop';
 }
 
 /**
@@ -51,10 +51,10 @@ export interface TetherPlacement {
  * ----------------------------------
  */
 export interface ISharedOwnProps {
-	anchorProps?: any;
-	overrides?: any;
-	size?: TSize;
-	inverted?: boolean;
+  anchorProps?: any;
+  overrides?: any;
+  size?: TSize;
+  inverted?: boolean;
 }
 
 // External libraries props shared between smart and dummy

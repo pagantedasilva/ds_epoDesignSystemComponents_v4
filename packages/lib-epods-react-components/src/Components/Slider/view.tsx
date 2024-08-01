@@ -5,16 +5,16 @@ import { overrides as customOverrides } from './overrides';
 import { mergeOverrides } from 'baseui';
 
 export const View = React.forwardRef((props: IDummyProps, ref: any) => {
-	const { overrides, ...rest } = props;
-	return (
-		<Slider
-			{...rest}
-			persistentThumb
-			overrides={
-				overrides
-					? mergeOverrides(customOverrides(props, ref) as any, overrides as any)
-					: (customOverrides(props, ref) as any)
-			}
-		/>
-	);
+  const { overrides, ...rest } = props;
+  return (
+    <Slider
+      {...rest}
+      persistentThumb
+      overrides={
+        overrides
+          ? mergeOverrides(customOverrides(props, ref) as any, overrides as any)
+          : (customOverrides(props, ref) as any)
+      }
+    />
+  );
 });

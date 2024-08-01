@@ -10,36 +10,36 @@ const external = require('@yelo/rollup-node-external');
 const clear = require('rollup-plugin-clear');
 
 export default {
-	input: ['src/Components/Editor/index.tsx'],
-	output: [
-		{
-			dir: 'lib',
-			format: 'cjs',
-			sourcemap: true,
-			name: 'react-lib',
-		},
-	],
-	external: external(),
-	preserveModules: true,
-	plugins: [
-		peerDepsExternal(),
-		postcss({
-			extract: false,
-			modules: true,
-			use: ['sass'],
-		}),
-		commonjs(),
-		typescript({
-			clean: true,
-			useTsconfigDeclarationDir: true,
-		}),
-		sass({
-			insert: true,
-		}),
-		del({
-			targets: '../node_modules',
-			hook: 'buildEnd',
-		}),
-		json(),
-	],
+  input: ['src/Components/Editor/index.tsx'],
+  output: [
+    {
+      dir: 'lib',
+      format: 'cjs',
+      sourcemap: true,
+      name: 'react-lib',
+    },
+  ],
+  external: external(),
+  preserveModules: true,
+  plugins: [
+    peerDepsExternal(),
+    postcss({
+      extract: false,
+      modules: true,
+      use: ['sass'],
+    }),
+    commonjs(),
+    typescript({
+      clean: true,
+      useTsconfigDeclarationDir: true,
+    }),
+    sass({
+      insert: true,
+    }),
+    del({
+      targets: '../node_modules',
+      hook: 'buildEnd',
+    }),
+    json(),
+  ],
 };

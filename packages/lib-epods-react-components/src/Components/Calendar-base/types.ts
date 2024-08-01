@@ -5,8 +5,7 @@ import { CalendarProps } from 'baseui/datepicker';
  * Dummy and Smart shared props
  * ---------------------------------
  */
-export interface ISharedOwnProps {
-}
+export interface ISharedOwnProps {}
 
 // External libraries props shared between smart and dummy
 type ISharedExternalProps = CalendarProps;
@@ -40,7 +39,7 @@ export interface ISmartOwnStateToDummyProps {}
 export type IDummyProps = IDummyOwnProps & ISmartOwnStateToDummyProps & ISharedProps & ISharedExternalProps & IHandlers;
 
 export interface IDummyOwnProps {
-	badge?: boolean;
+  badge?: boolean;
 }
 
 /**
@@ -49,5 +48,5 @@ export interface IDummyOwnProps {
  * ---------------------------------
  */
 export interface IHandlers {
-	onClickHandler: (dayProps: any) => any;
+  onClickHandler: (dayProps: any) => any;
 }

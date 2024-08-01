@@ -2,26 +2,26 @@ import { ReactNode } from 'react';
 
 // Dummy and Smart shared props
 export interface ISharedOwnProps {
-	/**
-	 * The title of the header.
-	 */
-	headerTitle?: string;
-	/**
-	 * The content to be displayed in the sidebar.
-	 */
-	sideBarContent?: ReactNode;
-	/**
-	 * The main content to be displayed in the primary area of the layout.
-	 */
-	primaryContent?: ReactNode;
-	/**
-	 * The secondary content to be displayed in the layout.
-	 */
-	secondaryContent?: ReactNode;
-	/**
-	 * changeContent
-	 */
-	changeContent?: 'content' | 'sideContent'
+  /**
+   * The title of the header.
+   */
+  headerTitle?: string;
+  /**
+   * The content to be displayed in the sidebar.
+   */
+  sideBarContent?: ReactNode;
+  /**
+   * The main content to be displayed in the primary area of the layout.
+   */
+  primaryContent?: ReactNode;
+  /**
+   * The secondary content to be displayed in the layout.
+   */
+  secondaryContent?: ReactNode;
+  /**
+   * changeContent
+   */
+  changeContent?: 'content' | 'sideContent';
 }
 
 /**

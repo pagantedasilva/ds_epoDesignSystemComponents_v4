@@ -3,103 +3,103 @@ import { BaseCustomFormProps, BaseCustomProps } from '../../Utilities/types/Shar
 import { ReactNode } from 'react';
 
 export interface DossierOption {
-	readonly id?: string | number;
-	readonly label?: string;
-	readonly externalLink?: String;
-	[others: string]: any;
+  readonly id?: string | number;
+  readonly label?: string;
+  readonly externalLink?: String;
+  [others: string]: any;
 }
 
 // Dummy and Smart shared props
 export interface ISharedOwnProps {
-	/**
-	 * Renders component in readonly state
-	 */
-	readOnly?: boolean;
-	/**
-	 * Renders component in error state
-	 */
-	error?: boolean;
-	/**
-	 * Renders component in disabled state
-	 */
-	disabled?: boolean;
-	/**
-	 * Renders component in validated state
-	 */
-	positive?: boolean;
-	/**
-	 * Renders component as a first user
-	 */
-	firstUsage?: boolean;
-	/**
-	 * Node to display when no results are found
-	 */
-	noResultMsg?: ReactNode;
-	/**
-	 * Input default value
-	 */
-	initialValue?: DossierOption;
-	/**
-	 * External link
-	 */
-	externalLink?: string;
-	/**
-	 * External link label
-	 */
-	externalLinkLabel?: string;
-	/**
-	 * Learn More link
-	 */
-	learnMoreLink?: string;
-	/**
-	 * Learn More link label
-	 */
-	learnMoreLinkLabel?: string;
-	/**
-	 * Don't display checkbox value
-	 */
-	displayCheckboxValue?: boolean;
-	/**
-	 * The list of results
-	 */
-	searchResult: DossierOption[];
-	/**
-	 * The list of recently opened dossiers
-	 *
-	 * If this is unspecified, it will be handled internally
-	 */
-	recentOpenedDossiers?: DossierOption[];
-	/**
-	 * Overrides prop for the dropdown component
-	 */
-	overrides?: Overrides<any>;
-	/**
-	 * Renders custom action button inside of the dropdown
-	 */
-	customButton?: boolean;
-	/**
-	 * The search callback.
-	 *
-	 * If this is empty, the 'searchResult' list will be filtered by the input value
-	 */
-	onSearchTrigger?: (...args: any[]) => any;
-	/**
-	 * The select dossier callback
-	 */
-	onSelectDossier: (...args: any[]) => any;
-	/**
-	 * Disable tooltip of clear input
-	 */
-	disableClearTooltip?: boolean;
+  /**
+   * Renders component in readonly state
+   */
+  readOnly?: boolean;
+  /**
+   * Renders component in error state
+   */
+  error?: boolean;
+  /**
+   * Renders component in disabled state
+   */
+  disabled?: boolean;
+  /**
+   * Renders component in validated state
+   */
+  positive?: boolean;
+  /**
+   * Renders component as a first user
+   */
+  firstUsage?: boolean;
+  /**
+   * Node to display when no results are found
+   */
+  noResultMsg?: ReactNode;
+  /**
+   * Input default value
+   */
+  initialValue?: DossierOption;
+  /**
+   * External link
+   */
+  externalLink?: string;
+  /**
+   * External link label
+   */
+  externalLinkLabel?: string;
+  /**
+   * Learn More link
+   */
+  learnMoreLink?: string;
+  /**
+   * Learn More link label
+   */
+  learnMoreLinkLabel?: string;
+  /**
+   * Don't display checkbox value
+   */
+  displayCheckboxValue?: boolean;
+  /**
+   * The list of results
+   */
+  searchResult: DossierOption[];
+  /**
+   * The list of recently opened dossiers
+   *
+   * If this is unspecified, it will be handled internally
+   */
+  recentOpenedDossiers?: DossierOption[];
+  /**
+   * Overrides prop for the dropdown component
+   */
+  overrides?: Overrides<any>;
+  /**
+   * Renders custom action button inside of the dropdown
+   */
+  customButton?: boolean;
+  /**
+   * The search callback.
+   *
+   * If this is empty, the 'searchResult' list will be filtered by the input value
+   */
+  onSearchTrigger?: (...args: any[]) => any;
+  /**
+   * The select dossier callback
+   */
+  onSelectDossier: (...args: any[]) => any;
+  /**
+   * Disable tooltip of clear input
+   */
+  disableClearTooltip?: boolean;
 }
 
 // External libraries props shared between smart and dummy
 type ISharedExternalProps = {};
 
 type ISharedProps = ISharedOwnProps &
-	BaseCustomProps &
-	BaseCustomFormProps &
-	Omit<Omit<Omit<Omit<Omit<React.ComponentProps<'input'>, 'size'>, 'inputMode'>, 'error'>, 'positive'>, 'ref'>; //ISharedExternalProps
+  BaseCustomProps &
+  BaseCustomFormProps &
+  Omit<Omit<Omit<Omit<Omit<React.ComponentProps<'input'>, 'size'>, 'inputMode'>, 'error'>, 'positive'>, 'ref'>; //ISharedExternalProps
 
 /**
  * ---------------------------------
@@ -135,5 +135,5 @@ export interface IDummyOwnProps {}
  * ---------------------------------
  */
 export interface IHandlers {
-	// onChangeHandler: SelectProps['onChange'];
+  // onChangeHandler: SelectProps['onChange'];
 }

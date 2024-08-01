@@ -1,22 +1,22 @@
-import { ReactNode } from 'react'
+import { ReactNode } from 'react';
 
 export type TSize = 'large' | 'default' | 'compact' | 'mini' | undefined;
 
 export type SidebarItemProps = {
-	hasTooltip?: boolean;
-	isCollapsible?: boolean;
-	icon?: ReactNode;
-	icononly?: string;
-	isactive?: string;
-	size?: TSize;
-	hasSubitems?: boolean;
-	className?: string;
+  hasTooltip?: boolean;
+  isCollapsible?: boolean;
+  icon?: ReactNode;
+  icononly?: string;
+  isactive?: string;
+  size?: TSize;
+  hasSubitems?: boolean;
+  className?: string;
 };
 
 export type SidebarGroupProps = React.ComponentProps<'nav'> & {
-	'aria-label': string;
-	children: React.ReactElement<SidebarItemProps>[] | React.ReactElement<SidebarItemProps>;
-	size?: TSize;
+  'aria-label': string;
+  children: React.ReactElement<SidebarItemProps>[] | React.ReactElement<SidebarItemProps>;
+  size?: TSize;
 };
 
 /**
@@ -25,19 +25,19 @@ export type SidebarGroupProps = React.ComponentProps<'nav'> & {
  * ----------------------------------
  */
 interface ISharedOwnProps {
-	// Custom props shared between smart and dummy
-	bottomGroup?: React.ReactElement<SidebarGroupProps>;
-	middleGroup?: React.ReactElement<SidebarGroupProps>;
-	defaultIsCollapsed?: boolean;
-	widthExpanded?: string;
-	collapseButtonPlacement?: 'top' | 'bottom';
-	hideCollapseButton?: boolean;
-	asOverlay?: boolean;
-	expandAsOverlay?: boolean;
-	onlyExpandOnClick?: boolean;
-	fixable?: boolean;
-	resizable?: boolean;
-	size?: TSize;
+  // Custom props shared between smart and dummy
+  bottomGroup?: React.ReactElement<SidebarGroupProps>;
+  middleGroup?: React.ReactElement<SidebarGroupProps>;
+  defaultIsCollapsed?: boolean;
+  widthExpanded?: string;
+  collapseButtonPlacement?: 'top' | 'bottom';
+  hideCollapseButton?: boolean;
+  asOverlay?: boolean;
+  expandAsOverlay?: boolean;
+  onlyExpandOnClick?: boolean;
+  fixable?: boolean;
+  resizable?: boolean;
+  size?: TSize;
 }
 
 type ISharedExternalProps = {}; // External libraries props shared between smart and dummy
@@ -72,8 +72,8 @@ interface ISmartOwnStateToDummyProps {}
 export type IDummyProps = IDummyOwnProps & ISmartOwnStateToDummyProps & ISharedProps & ISharedExternalProps & IHandlers;
 
 interface IDummyOwnProps {
-	fit?: 'full-height' | 'full-width';
-	items?: any[];
+  fit?: 'full-height' | 'full-width';
+  items?: any[];
 }
 
 /**
@@ -82,5 +82,5 @@ interface IDummyOwnProps {
  * ---------------------------------
  */
 export interface IHandlers {
-	onIsCollapsedChange?: (isCollansed: boolean) => void;
+  onIsCollapsedChange?: (isCollansed: boolean) => void;
 }

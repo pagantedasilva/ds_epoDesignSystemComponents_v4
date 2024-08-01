@@ -8,21 +8,21 @@ const rootStyles = {};
 type CorporateHeaderLanguageProps = CorporateHeaderStandardProps & MenuItemProps;
 
 export const CorporateHeaderLanguage = React.forwardRef(
-	(props: CorporateHeaderLanguageProps, ref: ForwardedRef<HTMLElement>) => {
-		const { children, className = '', overrides, hideInMenu, ...rest } = props;
-		const [css] = useStyletron();
+  (props: CorporateHeaderLanguageProps, ref: ForwardedRef<HTMLElement>) => {
+    const { children, className = '', overrides, hideInMenu, ...rest } = props;
+    const [css] = useStyletron();
 
-		return (
-			<div
-				className={`${className} ${css({
-					...rootStyles,
-					...overrides?.style,
-				})}`}
-				{...rest}
-				ref={ref}
-			>
-				<Button theme="minimal" iconBefore="language" />
-			</div>
-		);
-	},
+    return (
+      <div
+        className={`${className} ${css({
+          ...rootStyles,
+          ...overrides?.style,
+        })}`}
+        {...rest}
+        ref={ref}
+      >
+        <Button theme="minimal" iconBefore="language" />
+      </div>
+    );
+  }
 );

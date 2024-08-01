@@ -6,5 +6,5 @@ import { IDummyProps } from './types';
 export type ApplicationNumberProps = IDummyProps;
 
 export const ApplicationNumber = (props: IDummyProps) => {
-	return <View {...props} />;
+  return <View {...props} />;
 };

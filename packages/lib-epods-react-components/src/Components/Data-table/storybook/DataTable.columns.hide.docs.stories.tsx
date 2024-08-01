@@ -6,21 +6,20 @@ import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
 import { Primary } from '@storybook/addon-docs/blocks';
 import { Dropdown } from '../../Dropdown';
 
-
 export default {
-	title: 'Information/DataTable/ColumnsHide',
-	component: DataTable,
-	parameters: {
-		docs: {
-			page: () => (
-				<div className="docstable">
-					<style>{playgroundStyles}</style>
-					<Primary />
-				</div>
-			),
-			source: {
-				type: 'code',
-				code: `export const Example = () => {
+  title: 'Information/DataTable/ColumnsHide',
+  component: DataTable,
+  parameters: {
+    docs: {
+      page: () => (
+        <div className="docstable">
+          <style>{playgroundStyles}</style>
+          <Primary />
+        </div>
+      ),
+      source: {
+        type: 'code',
+        code: `export const Example = () => {
 	const [css] = useStyletron();
 
 	const dataCars = [
@@ -46,92 +45,89 @@ export default {
 			</DataTable>
 		</div>
 	);
-};`
-			},
-		},
-	},
+};`,
+      },
+    },
+  },
 };
 
 export const Example = () => {
-	const [products, setProducts] = useState([]);
-	const [selectedColumns, setSelectedColumns] = React.useState([]);
+  const [products, setProducts] = useState([]);
+  const [selectedColumns, setSelectedColumns] = React.useState([]);
 
-	const columns = [
-		{ field: 'brand', header: 'Brand' },
-		{ field: 'year', header: 'Year' },
-		{ field: 'color', header: 'Color' },
-	];
+  const columns = [
+    { field: 'brand', header: 'Brand' },
+    { field: 'year', header: 'Year' },
+    { field: 'color', header: 'Color' },
+  ];
 
-	const initialColumns = [
-		{ field: 'brand', header: 'Brand' },
-	];
+  const initialColumns = [{ field: 'brand', header: 'Brand' }];
 
-	const dataCars = [
-		{ brand: 'VW', year: 2012, color: 'Orange', vin: 'dsad231ff' },
-		{ brand: 'Audi', year: 2011, color: 'Black', vin: 'gwregre345' },
-		{ brand: 'Renault', year: 2005, color: 'Gray', vin: 'h354htr' },
-		{ brand: 'BMW', year: 2003, color: 'Blue', vin: 'j6w54qgh' },
-		{ brand: 'Mercedes', year: 1995, color: 'Orange', vin: 'hrtwy34' },
-		{ brand: 'Volvo', year: 2005, color: 'Black', vin: 'jejtyj' },
-		{ brand: 'Honda', year: 2012, color: 'Yellow', vin: 'g43gr' },
-		{ brand: 'Jaguar', year: 2013, color: 'Orange', vin: 'greg34' },
-		{ brand: 'Ford', year: 2000, color: 'Black', vin: 'h54hw5' },
-		{ brand: 'Fiat', year: 2013, color: 'Red', vin: '245t2s' },
-	];
-	const [css] = useStyletron();
+  const dataCars = [
+    { brand: 'VW', year: 2012, color: 'Orange', vin: 'dsad231ff' },
+    { brand: 'Audi', year: 2011, color: 'Black', vin: 'gwregre345' },
+    { brand: 'Renault', year: 2005, color: 'Gray', vin: 'h354htr' },
+    { brand: 'BMW', year: 2003, color: 'Blue', vin: 'j6w54qgh' },
+    { brand: 'Mercedes', year: 1995, color: 'Orange', vin: 'hrtwy34' },
+    { brand: 'Volvo', year: 2005, color: 'Black', vin: 'jejtyj' },
+    { brand: 'Honda', year: 2012, color: 'Yellow', vin: 'g43gr' },
+    { brand: 'Jaguar', year: 2013, color: 'Orange', vin: 'greg34' },
+    { brand: 'Ford', year: 2000, color: 'Black', vin: 'h54hw5' },
+    { brand: 'Fiat', year: 2013, color: 'Red', vin: '245t2s' },
+  ];
+  const [css] = useStyletron();
 
-	const onColumnToggle = (event: any) => {
-		const selectedColumns = event.value;
-		const orderedSelectedColumns =
-			columns &&
-			columns.filter((col: any) =>
-				selectedColumns.some((sCol: any) => {
-					return sCol.id === col.field;
-				}),
-			);
+  const onColumnToggle = (event: any) => {
+    const selectedColumns = event.value;
+    const orderedSelectedColumns =
+      columns &&
+      columns.filter((col: any) =>
+        selectedColumns.some((sCol: any) => {
+          return sCol.id === col.field;
+        })
+      );
 
-		setSelectedColumns(orderedSelectedColumns);
-	};
+    setSelectedColumns(orderedSelectedColumns);
+  };
 
-	const headerContent = (
-		<div className={'p-m'}>
-			<div className={'border-bottom border-light'}>
-				<div className={'p-s ml-auto ' + css({ width: '320px' })}>
-					<Dropdown
-						size="compact"
-						icon="search"
-						multi
-						onChange={(e: any) => onColumnToggle(e)}
-						value={selectedColumns?.map(value => {
-							return { id: value.field, label: value.header };
-						})}
-						options={columns?.map(value => {
-							return { id: value.field, label: value.header };
-						})}
-					/>
-				</div>
-			</div>
-		</div>
-	);
+  const headerContent = (
+    <div className={'p-m'}>
+      <div className={'border-bottom border-light'}>
+        <div className={'p-s ml-auto ' + css({ width: '320px' })}>
+          <Dropdown
+            size="compact"
+            icon="search"
+            multi
+            onChange={(e: any) => onColumnToggle(e)}
+            value={selectedColumns?.map((value) => {
+              return { id: value.field, label: value.header };
+            })}
+            options={columns?.map((value) => {
+              return { id: value.field, label: value.header };
+            })}
+          />
+        </div>
+      </div>
+    </div>
+  );
 
+  useEffect(() => {
+    setProducts(dataCars);
+    setSelectedColumns(initialColumns);
+  }, []);
 
-	useEffect(() => {
-		setProducts(dataCars)
-		setSelectedColumns(initialColumns)
-	}, []); 
+  const dynamicColumns = selectedColumns.map((col, i) => {
+    return <Column key={col.field} field={col.field} header={col.header} />;
+  });
 
-	const dynamicColumns = selectedColumns.map((col, i) => {
-		return <Column key={col.field} field={col.field} header={col.header} />;
-	});
-
-	return (
-		<div>
-			<div className="card">
-				<DataTable value={products} header={headerContent}>
-					<Column field="vin" header="Code" />
-					{dynamicColumns}
-				</DataTable>
-			</div>
-		</div>
-	);
-}
+  return (
+    <div>
+      <div className="card">
+        <DataTable value={products} header={headerContent}>
+          <Column field="vin" header="Code" />
+          {dynamicColumns}
+        </DataTable>
+      </div>
+    </div>
+  );
+};

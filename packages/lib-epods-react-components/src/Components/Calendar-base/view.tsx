@@ -6,21 +6,16 @@ import { getHTMLAttributes } from '../../Utilities/utils/Funtions/data-aria-attr
 import { mergeOverrides } from 'baseui';
 
 export const View = React.forwardRef((props: any, ref: any) => {
-	const { overrides, ...rest } = props;
-	const HTMLAttrs = getHTMLAttributes(props);
+  const { overrides, ...rest } = props;
+  const HTMLAttrs = getHTMLAttributes(props);
 
-	const customOverridesResults = customOverrides(
-		props,
-		HTMLAttrs.dataProps,
-		HTMLAttrs.ariaProps,
-		HTMLAttrs.rest
-	);
+  const customOverridesResults = customOverrides(props, HTMLAttrs.dataProps, HTMLAttrs.ariaProps, HTMLAttrs.rest);
 
-	return (
-		<Calendar
-			{...rest}
-			ref={ref}
-			overrides={overrides ? mergeOverrides(customOverridesResults, overrides as any) : customOverridesResults}
-		/>
-	);
+  return (
+    <Calendar
+      {...rest}
+      ref={ref}
+      overrides={overrides ? mergeOverrides(customOverridesResults, overrides as any) : customOverridesResults}
+    />
+  );
 });

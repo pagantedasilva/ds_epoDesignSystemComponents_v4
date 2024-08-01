@@ -1,59 +1,59 @@
 {
-	"name": "@epo/epods-react-router-alpha",
-	"version": "0.2.0",
-	"description": "EPO Design System - React routing components library",
-	"author": "",
-	"homepage": "",
-	"license": "ISC",
-	"main": "lib/index.umd.js",
-	"module": "lib/index.esm.js",
-	"typings": "lib/src/index.d.ts",
-	"private": false,
-	"directories": {
-		"lib": "lib",
-		"test": "__tests__"
-	},
-	"files": [
-		"lib"
-	],
-	"repository": {
-		"type": "git",
-		"url": "https://steps.everis.com/git/EPODS/maxt_epo_temp-lib-react-components.git"
-	},
-	"publishConfig": {
-		"registry": "https://steps.everis.com/nexus/repository/EPODS.npm.hosted"
-	},
-	"scripts": {
-		"start": "concurrently \"npm:build-dev:watch\" \"npm:storybook\"",
-		"build-dev": "rollup --config config-files/dev/rollup.config.js",
-		"build-dev:watch": "npm run build-dev -- -w",
-		"build-prod": "rollup --config config-files/prod/rollup.config.js",
-		"test": "",
-		"test:watch": "npm run test -- --watchAll",
-		"lint": "eslint ./** --color --quiet --fix",
-		"prepublishOnly": "npm run build-prod",
-		"test-demo": "npm run build-prod && cp -r ./lib ../demo-react-ui-components/node_modules/@epo/react-ui-components",
-		"copy-wc": "npm run build-prod && cp -r ./lib ../lib-react-wc-components/node_modules/@epo/react-ui-components",
-		"docgen": "node docgen.js"
-	},
-	"browserslist": {
-		"production": [
-			">0.2%",
-			"not dead",
-			"not op_mini all"
-		],
-		"development": [
-			"last 1 chrome version",
-			"last 1 firefox version",
-			"last 1 safari version"
-		]
-	},
-	"peerDependencies": {
-		"react": "17.0.2",
-		"react-dom": "17.0.2"
-	},
-	"dependencies": {
-		"react-children-utilities": "2.7.0",
-		"react-router-dom": "5.1.2"
-	}
+  "name": "@epo/epods-react-router-alpha",
+  "version": "0.2.0",
+  "description": "EPO Design System - React routing components library",
+  "author": "",
+  "homepage": "",
+  "license": "ISC",
+  "main": "lib/index.umd.js",
+  "module": "lib/index.esm.js",
+  "typings": "lib/src/index.d.ts",
+  "private": false,
+  "directories": {
+    "lib": "lib",
+    "test": "__tests__"
+  },
+  "files": [
+    "lib"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://steps.everis.com/git/EPODS/maxt_epo_temp-lib-react-components.git"
+  },
+  "publishConfig": {
+    "registry": "https://steps.everis.com/nexus/repository/EPODS.npm.hosted"
+  },
+  "scripts": {
+    "start": "concurrently \"npm:build-dev:watch\" \"npm:storybook\"",
+    "build-dev": "rollup --config config-files/dev/rollup.config.js",
+    "build-dev:watch": "npm run build-dev -- -w",
+    "build-prod": "rollup --config config-files/prod/rollup.config.js",
+    "test": "",
+    "test:watch": "npm run test -- --watchAll",
+    "lint": "eslint ./** --color --quiet --fix",
+    "prepublishOnly": "npm run build-prod",
+    "test-demo": "npm run build-prod && cp -r ./lib ../demo-react-ui-components/node_modules/@epo/react-ui-components",
+    "copy-wc": "npm run build-prod && cp -r ./lib ../lib-react-wc-components/node_modules/@epo/react-ui-components",
+    "docgen": "node docgen.js"
+  },
+  "browserslist": {
+    "production": [
+      ">0.2%",
+      "not dead",
+      "not op_mini all"
+    ],
+    "development": [
+      "last 1 chrome version",
+      "last 1 firefox version",
+      "last 1 safari version"
+    ]
+  },
+  "peerDependencies": {
+    "react": "17.0.2",
+    "react-dom": "17.0.2"
+  },
+  "dependencies": {
+    "react-children-utilities": "2.7.0",
+    "react-router-dom": "5.1.2"
+  }
 }
