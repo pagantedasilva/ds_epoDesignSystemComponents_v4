@@ -23,11 +23,11 @@ export const LabelBase = ($disabled: boolean, $error: boolean, $positive: boolea
 	const fontDef = {
 		fontSize: 'var(--epods--fcontrol-' + _size + '-label-font-size)',
 		lineHeight: 'var(--epods--fcontrol-' + _size + '-label-line-height-size)',
-		fontFamily: 'var(--epods--font-secondary-semibold)',
+		fontFamily: 'var(--epods--fcontrol-label-font-family)',
 	};
 	return {
 		...fontDef,
-		color: $disabled ? 'var(--epods--color-text-disabled)' : 'var(--epods--color-text-primary)',
+		color: $disabled ? 'var(--epods--color-text-disabled)' : 'var(--epods--color-text-label)',
 	};
 };
 
@@ -44,38 +44,38 @@ export const CaptionBase = (
 	const statusColor = $error
 		? 'var(--epods--color-signal-error-text)'
 		: $positive
-			? 'var(--epods--color-signal-success-text)'
-			: warning
-				? 'var(--epods--color-signal-warning-text)'
-				: 'var(--epods--color-text-primary) ';
+		? 'var(--epods--color-signal-success-text)'
+		: warning
+		? 'var(--epods--color-signal-warning-text)'
+		: 'var(--epods--color-text-caption)';
 	const _size = size ? size : isOverlay ? 'large' : 'default';
 	const fontDef = {
 		fontSize: isOverlay
 			? 'var(--epods--fcontrol-overlay-caption-font-size)'
 			: 'var(--epods--fcontrol-' + _size + '-caption-font-size)',
 		lineHeight: 'var(--epods--fcontrol-' + _size + '-caption-line-height-size)',
-		fontFamily: 'var(--epods--font-secondary)',
+		fontFamily: 'var(--epods--fcontrol-caption-font-family)',
 	};
 	const minWidth = overlayCaptionMinWidth ? overlayCaptionMinWidth : '100%';
 	const overlayStyling = isOverlay
 		? {
-			boxShadow: '0px 4px 8px rgba(94, 124, 143, 0.3)',
-			borderRadius: 'var(--epods--border-radius)',
-			paddingTop: 'var(--epods--space-inset-s)',
-			paddingRight: 'var(--epods--space-inset-xs)',
-			paddingBottom: 'var(--epods--space-inset-s)',
-			paddingLeft: 'var(--epods--space-inset-xs)',
-			zIndex: 'var(--epods--zindex-dropdown)',
-			border: '1px solid var(--epods--color-bluegrey-100)',
-			backgroundColor: 'var(--epods--color-bg)',
-			display: 'block',
-			position: 'absolute',
-			width: 'max-content',
-			minWidth: `${minWidth}`,
-			maxWidth: `${overlayCaptionMaxWidth}`,
-			overflowWrap: 'anywhere',
-			marginTop: '10px',
-		}
+				boxShadow: '0px 4px 8px rgba(94, 124, 143, 0.3)',
+				borderRadius: 'var(--epods--border-radius)',
+				paddingTop: 'var(--epods--space-inset-s)',
+				paddingRight: 'var(--epods--space-inset-xs)',
+				paddingBottom: 'var(--epods--space-inset-s)',
+				paddingLeft: 'var(--epods--space-inset-xs)',
+				zIndex: 'var(--epods--zindex-dropdown)',
+				border: '1px solid var(--epods--color-bluegrey-100)',
+				backgroundColor: 'var(--epods--color-bg)',
+				display: 'block',
+				position: 'absolute',
+				width: 'max-content',
+				minWidth: `${minWidth}`,
+				maxWidth: `${overlayCaptionMaxWidth}`,
+				overflowWrap: 'anywhere',
+				marginTop: '10px',
+		  }
 		: {};
 	return {
 		...fontDef,
@@ -85,10 +85,10 @@ export const CaptionBase = (
 	};
 };
 
-export const getCaptionStyleBySize = (size) => {
+export const getCaptionStyleBySize = size => {
 	return {
 		fontSize: 'var(--epods--fcontrol-' + size + '-caption-font-size)',
 		lineHeight: 'var(--epods--fcontrol-' + size + '-caption-line-height-size)',
 		fontFamily: 'var(--epods--font-secondary)',
-	}
-}
+	};
+};

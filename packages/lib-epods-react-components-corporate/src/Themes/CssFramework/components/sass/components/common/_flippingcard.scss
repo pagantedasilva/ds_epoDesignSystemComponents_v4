@@ -1,0 +1,48 @@
+:root,
+[epo-theme='corporate'] {
+	--epods--flippingcard-root-width: 344px;
+	--epods--flippingcard-root-height: 459px;
+
+	--epods--flippingcard-overlay-padding-top: var(--epods--space-inset-m);
+	--epods--flippingcard-overlay-padding-bottom: var(--epods--space-inset-m);
+	--epods--flippingcard-overlay-padding-right: var(--epods--space-inset-m);
+	--epods--flippingcard-overlay-padding-left: var(--epods--space-inset-m);
+	--epods--flippingcard-overlay-background-color: var(--epods--color-corporate-neutral-grey-transparent-40);
+	--epods--flippingcard-overlay-color: var(--epods--color-corporate-neutral-white);
+
+	--epods--flippingcard-overlay-title-font-size: 25px;
+	--epods--flippingcard-overlay-title-line-height: 32px;
+
+	--epods--flippingcard-flipbutton-bottom: var(--epods--space-inset-m);
+	--epods--flippingcard-flipbutton-right: var(--epods--space-inset-m);
+
+	--epods--flippingcard-closebutton-bottom: var(--epods--space-inset-xs);
+	--epods--flippingcard-closebutton-right: var(--epods--space-inset-xs);
+
+	--epods--flippingcard-back-padding-top: var(--epods--space-inset-m2);
+	--epods--flippingcard-back-padding-bottom: var(--epods--space-inset-m2);
+	--epods--flippingcard-back-padding-right: var(--epods--space-inset-m2);
+	--epods--flippingcard-back-padding-left: var(--epods--space-inset-m2);
+	--epods--flippingcard-back-background-color: var(--epods--color-corporate-neutral-white);
+	--epods--flippingcard-back-border-color: #bfc6cf;
+
+	@media screen and (min-width: $smartphone-plus-xs) {
+		--epods--flippingcard-root-width: 536px;
+		--epods--flippingcard-root-height: 715px;
+	}
+
+	@media screen and (min-width: $tablet-portrait-md) {
+		--epods--flippingcard-root-width: 344px;
+		--epods--flippingcard-root-height: 459px;
+	}
+
+	@media screen and (min-width: $tablet-landscape-lg) {
+		--epods--flippingcard-root-width: 292px;
+		--epods--flippingcard-root-height: 389px;
+	}
+
+	@media screen and (min-width: $epo-laptop-small-xl) {
+		--epods--flippingcard-root-width: 384px;
+		--epods--flippingcard-root-height: 512px;
+	}
+}

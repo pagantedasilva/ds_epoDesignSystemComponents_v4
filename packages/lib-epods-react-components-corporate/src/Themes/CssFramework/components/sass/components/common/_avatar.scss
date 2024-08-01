@@ -1,0 +1,18 @@
+/* Avatar */
+[epo-theme='corporate'] [data-epo='epo-avatar-#{$version}'],
+[epo-theme='corporate']  ::part(epo-avatar-#{$version}) {
+	--epods--avatar-background: var(--epods--color-bg-avatar);
+	--epods--avatar-text-color: var(--epods--color-text-inverted);
+
+	--epods--avartar-x-large-size: 72px;
+	--epods--avartar-large-size: 56px;
+	--epods--avartar-default-size: 40px;
+	--epods--avartar-compact-size: 30px;
+	--epods--avartar-mini-size: 24px;
+	
+	--epods--avartar-x-large-font-size: 20px;
+	--epods--avartar-large-font-size: 20px;
+	--epods--avartar-default-font-size: 18px;
+	--epods--avartar-compact-font-size: var(--epods--font-size-p);
+	--epods--avartar-mini-font-size: 14px;
+}

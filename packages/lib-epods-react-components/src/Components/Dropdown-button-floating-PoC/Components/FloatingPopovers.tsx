@@ -53,8 +53,8 @@ const MenuContext = React.createContext<{
 }>({
 	getItemProps: () => ({}),
 	activeIndex: null,
-	setActiveIndex: () => {},
-	setHasFocusInside: () => {},
+	setActiveIndex: () => { },
+	setHasFocusInside: () => { },
 	isOpen: false,
 });
 
@@ -64,6 +64,8 @@ interface MenuProps {
 	children?: React.ReactNode;
 	icon?: any;
 }
+
+const testId = 'floating-popover';
 
 export const MenuComponent = React.forwardRef<HTMLButtonElement, MenuProps & React.HTMLProps<HTMLButtonElement>>(
 	({ children, label, icon, ...props }, forwardedRef) => {
@@ -207,7 +209,8 @@ export const MenuComponent = React.forwardRef<HTMLButtonElement, MenuProps & Rea
 											display: 'flex',
 											flexDirection: 'column',
 											gap: 'var(--epods--space-inset-s)',
-											width: '300px',
+											minWidth: "22.8rem",
+											maxWidth: "30rem",
 											maxHeight: '80vh',
 											overflowY: 'auto',
 											boxShadow: 'var(--epods--box-shadow-third-bottom)',
@@ -216,6 +219,7 @@ export const MenuComponent = React.forwardRef<HTMLButtonElement, MenuProps & Rea
 											zIndex: 'var(--epods--zindex-dropdown)',
 										})}
 										style={floatingStyles}
+										data-testid={`${testId}-list`}
 										{...getFloatingProps()}
 									>
 										{children}

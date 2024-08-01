@@ -30,6 +30,7 @@ export interface ISharedOwnProps {
 	 * Defines the menu as ReactNode
 	 */
 	globalMenu?: ReactNode | boolean;
+	customGlobalMenu?: ReactNode;
 	/**
 	 * Defines the onClick event for menu
 	 */

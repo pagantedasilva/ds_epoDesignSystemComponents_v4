@@ -4,12 +4,9 @@ import { IDummyProps } from './types';
 import { overrides as customOverrides } from './overrides';
 import { mergeOverrides, useStyletron } from 'baseui';
 import { Overrides } from 'baseui/overrides';
-import { Theme } from '../../Themes/themeProvider/ThemeProvider';
 
 export const View = (props: IDummyProps, ref: any) => {
-	const [, theme] = useStyletron();
-	const tt: typeof Theme = theme;
-	const { overrides, size = tt.avatar.size, ...rest } = props;
+	const { overrides, size = 'default', ...rest } = props;
 
 	const getFirstAndLastName = (name: string) => {
 		const nameArr = name.split(' ');

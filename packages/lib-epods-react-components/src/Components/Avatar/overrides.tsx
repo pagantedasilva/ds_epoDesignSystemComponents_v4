@@ -2,20 +2,38 @@ import { ISmartProps } from './types';
 import * as meta from '../../meta-data.json';
 
 export const overrides = (props: ISmartProps) => {
-	const { overrides, ...rest } = props;
+	const { overrides, size = 'default', ...rest } = props;
+
+	const TSIZE = {
+		mini: 'mini',
+		compact: 'compact',
+		default: 'default',
+		large: 'large',
+		'x-large': 'x-large'
+	}
+
+	let _globalSize = size
+	let _globalFontSize = 'var(--epods--font-size-p)'
+	if (Object.values(TSIZE).includes(size)) {
+		_globalSize = 'var(--epods--avartar-'+size+'-size)'
+		_globalFontSize = 'var(--epods--avartar-'+size+'-font-size)'
+	}
+
 	return {
 		Root: {
-			style: ({ $theme, $size }: any) => {
+			style: () => {
 				return {
-					backgroundColor: 'var(--epods--color-bg-avatar)',
-					width: $size ? $size : $theme.avatar.size,
-					minWidth: $size ? $size : $theme.avatar.size,
-					maxWidth: $size ? $size : $theme.avatar.size,
-					height: $size ? $size : $theme.avatar.size,
-					minHeight: $size ? $size : $theme.avatar.size,
-					maxHeight: $size ? $size : $theme.avatar.size,
+					backgroundColor: 'var(--epods--avatar-background)',
+					fontFamily: 'var(--epods--font-base)',
+					width: _globalSize,
+					minWidth: _globalSize,
+					maxWidth: _globalSize,
+					height: _globalSize,
+					minHeight: _globalSize,
+					maxHeight: _globalSize,
 				};
 			},
+
 			props: {
 				'data-epo': `epo-avatar-${meta.version}`,
 				part: `epo-avatar-${meta.version}`,
@@ -24,16 +42,16 @@ export const overrides = (props: ISmartProps) => {
 		},
 
 		Avatar: {
-			style: ({ $theme, $size, $didImageFailToLoad }: any) => {
-				const bg = $didImageFailToLoad ? { backgroundColor: 'var(--epods--color-bg-avatar)' } : {};
+			style: ({ $didImageFailToLoad }: any) => {
+				const bg = $didImageFailToLoad ? { backgroundColor: 'var(--epods--avatar-background)' } : {};
 				return {
 					...bg,
-					width: $size ? $size : $theme.avatar.size,
-					minWidth: $size ? $size : $theme.avatar.size,
-					maxWidth: $size ? $size : $theme.avatar.size,
-					height: $size ? $size : $theme.avatar.size,
-					minHeight: $size ? $size : $theme.avatar.size,
-					maxHeight: $size ? $size : $theme.avatar.size,
+					width: _globalSize,
+					minWidth: _globalSize,
+					maxWidth: _globalSize,
+					height: _globalSize,
+					minHeight: _globalSize,
+					maxHeight: _globalSize,
 				};
 			},
 		},
@@ -42,9 +60,10 @@ export const overrides = (props: ISmartProps) => {
 			props: {
 				'aria-hidden': true,
 			},
-			style: ({ $theme }: any) => {
+			style: () => {
 				return {
-					fontFamily: $theme.avatar.fontFamily,
+					fontFamily: 'var(--epods--font-base)',
+					fontSize: _globalFontSize,
 					color: 'var(--epods--color-text-inverted)',
 				};
 			},

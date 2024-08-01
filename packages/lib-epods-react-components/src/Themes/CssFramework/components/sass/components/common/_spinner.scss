@@ -1,6 +1,10 @@
 /* Spinner */
-[data-epo='epo-spinner'] {
-	--epods--spinner-small-size: 24px;
+[data-epo='epo-spinner-#{$version}'] {
+	--epods--spinner-small-size: 14px;
 	--epods--spinner-medium-size: 32px;
 	--epods--spinner-large-size: 40px;
+
+	--epods--spinner-small-border: 2px;
+	--epods--spinner-medium-border: 4px;
+	--epods--spinner-large-border: 6px;
 }

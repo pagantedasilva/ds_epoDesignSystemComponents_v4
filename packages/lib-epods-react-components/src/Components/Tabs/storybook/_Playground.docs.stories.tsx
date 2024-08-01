@@ -7,6 +7,7 @@ import { Paragraph } from '../../Typography';
 import { argTypes } from './config/argTypes';
 import { examplesJson, infoDescription } from './config/DocsConfig';
 import { IPropTypes, Tabs } from './TabsMotionDoc';
+import { MIcon } from '../../Icon';
 
 export default {
 	title: 'Navigation/Tabs',
@@ -43,7 +44,7 @@ export const PlaygroundLite = (args: IPropTypes) => {
 					title={
 						<>
 							Second
-							<OpenInNew className="m-0 ml-xs" />
+							<MIcon icon="open_in_new" size="small" />
 						</>
 					}
 				>
@@ -52,7 +53,7 @@ export const PlaygroundLite = (args: IPropTypes) => {
 				<Tab
 					title={
 						<>
-							<OpenInNew className="m-0 mr-xs" />
+							<MIcon icon="open_in_new" size="small" />
 							Third
 						</>
 					}
