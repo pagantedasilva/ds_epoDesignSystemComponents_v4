@@ -6,15 +6,15 @@ import { View } from './view';
 export type RadioGroupProps = Omit<ISmartProps, 'css'>;
 
 export const RadioGroup = React.forwardRef((props: RadioGroupProps, ref: any) => {
-	const { items, size, textDisplayMode, ...rest } = props;
-	return (
-		<View {...rest} ref={ref}>
-			{items?.map((item: IItemType) => (
-				<Radio key={`radio-${item.value}`} size={size} textDisplayMode={textDisplayMode} {...item}>
-					{item.label}
-				</Radio>
-			))}
-			{props.children}
-		</View>
-	);
+  const { items, size, textDisplayMode, ...rest } = props;
+  return (
+    <View {...rest} ref={ref}>
+      {items?.map((item: IItemType) => (
+        <Radio key={`radio-${item.value}`} size={size} textDisplayMode={textDisplayMode} {...item}>
+          {item.label}
+        </Radio>
+      ))}
+      {props.children}
+    </View>
+  );
 });

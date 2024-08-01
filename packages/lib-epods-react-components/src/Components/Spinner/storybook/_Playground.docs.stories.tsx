@@ -8,19 +8,19 @@ import { examplesJson, infoDescription } from './config/DocsConfig';
 import { argTypes } from './config/argTypes';
 
 export default {
-	title: 'Information/Spinner',
-	component: Spinner,
-	argTypes: argTypes,
-	args: {
-		story: 'prod',
-	},
-	parameters: {
-		...Decorator(Primary, ArgsTable, PRIMARY_STORY, examplesJson, infoDescription, argTypes),
-	},
+  title: 'Information/Spinner',
+  component: Spinner,
+  argTypes: argTypes,
+  args: {
+    story: 'prod',
+  },
+  parameters: {
+    ...Decorator(Primary, ArgsTable, PRIMARY_STORY, examplesJson, infoDescription, argTypes),
+  },
 };
 
 export const PlaygroundLite = ({ ...args }: SpinnerProps) => (
-	<div className="p-m">
-		<Spinner {...args} />
-	</div>
+  <div className="p-m">
+    <Spinner {...args} />
+  </div>
 );

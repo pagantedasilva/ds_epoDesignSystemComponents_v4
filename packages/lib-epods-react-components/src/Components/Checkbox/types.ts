@@ -10,10 +10,10 @@ import { ReactNode } from 'react';
 // Custom props shared between smart and dummy
 
 export declare const Size: {
-	readonly default: 'default';
-	readonly compact: 'compact';
-	readonly mini: 'mini';
-	readonly large: 'large';
+  readonly default: 'default';
+  readonly compact: 'compact';
+  readonly mini: 'mini';
+  readonly large: 'large';
 };
 
 /**
@@ -22,52 +22,52 @@ export declare const Size: {
 export type TSize = keyof typeof Size | string;
 
 export declare const TTextDisplayMode: {
-	readonly truncated: 'truncated';
-	readonly wrapped: 'wrapped';
+  readonly truncated: 'truncated';
+  readonly wrapped: 'wrapped';
 };
 
 export interface ISharedOwnProps {
-	/**
-	 * Defines custom icon to replace the check box
-	 */
-	checkmarkIcon?: string;
-	/**
-	 * Defines the custom icon colour to replace the check box when checked
-	 */
-	checkmarkIconActive?: string;
-	/**
-	 * A description below the label
-	 */
-	description?: ReactNode;
-	/**
-	 * Sizes of the checkbox label
-	 */
-	size?: TSize;
-	/**
-	 * Sizes of the checkbox
-	 */
-	checkboxSize?: 'large' | 'default' | 'compact' | 'mini' | string;
-	/**
-	 * Controls how the text is displayed: either truncated or wrapped into multiple lines
-	 */
-	textDisplayMode?: keyof typeof TTextDisplayMode;
-	/**
-	 * Display the checkbox as a item list
-	 */
-	isListItem?: boolean;
-	/**
-	 * Injects CSS classes to the label HTML item
-	 */
-	labelClassName?: string
+  /**
+   * Defines custom icon to replace the check box
+   */
+  checkmarkIcon?: string;
+  /**
+   * Defines the custom icon colour to replace the check box when checked
+   */
+  checkmarkIconActive?: string;
+  /**
+   * A description below the label
+   */
+  description?: ReactNode;
+  /**
+   * Sizes of the checkbox label
+   */
+  size?: TSize;
+  /**
+   * Sizes of the checkbox
+   */
+  checkboxSize?: 'large' | 'default' | 'compact' | 'mini' | string;
+  /**
+   * Controls how the text is displayed: either truncated or wrapped into multiple lines
+   */
+  textDisplayMode?: keyof typeof TTextDisplayMode;
+  /**
+   * Display the checkbox as a item list
+   */
+  isListItem?: boolean;
+  /**
+   * Injects CSS classes to the label HTML item
+   */
+  labelClassName?: string;
 }
 
 // External libraries props shared between smart and dummy
 export type ISharedExternalProps = Omit<CheckboxProps, 'size'>;
 
 export type ISharedProps = ISharedOwnProps &
-	BaseCustomProps &
-	BaseCustomFormProps &
-	Omit<React.ComponentProps<'input'>, 'value' | 'ref' | 'enterkeyHint' | 'size'>;
+  BaseCustomProps &
+  BaseCustomFormProps &
+  Omit<React.ComponentProps<'input'>, 'value' | 'ref' | 'enterkeyHint' | 'size'>;
 
 /**
  * ---------------------------------

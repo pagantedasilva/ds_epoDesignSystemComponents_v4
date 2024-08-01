@@ -18,9 +18,9 @@ const RowColorPickerPanel: React.FC<RowColorPickerPanelProps> = ({ taskKeys, row
   }, [rowColors]);
 
   const handleColorChange = (taskType: string, color: string) => {
-    setSelectedColors(prevColors => ({
+    setSelectedColors((prevColors) => ({
       ...prevColors,
-      [taskType]: color
+      [taskType]: color,
     }));
     onChangeColor(taskType, color);
   };
@@ -33,12 +33,24 @@ const RowColorPickerPanel: React.FC<RowColorPickerPanelProps> = ({ taskKeys, row
       placement="right"
       content={
         <div>
-          <div className="mb-xs" style={{ textAlign: 'center' }}>Row Background Color Preferences</div>
+          <div className="mb-xs" style={{ textAlign: 'center' }}>
+            Row Background Color Preferences
+          </div>
           <div
             className="border border-light rounded py-m position-relative p-xs"
-            style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '10px', height: '300px', overflow: 'auto' }}>
-            {taskKeys.map(taskKey => (
-              <div key={taskKey} style={{ margin: '10px', display: 'flex', flexDirection: 'column', justifyContent: 'flex-end' }}>
+            style={{
+              display: 'grid',
+              gridTemplateColumns: 'repeat(2, 1fr)',
+              gap: '10px',
+              height: '300px',
+              overflow: 'auto',
+            }}
+          >
+            {taskKeys.map((taskKey) => (
+              <div
+                key={taskKey}
+                style={{ margin: '10px', display: 'flex', flexDirection: 'column', justifyContent: 'flex-end' }}
+              >
                 <label>{taskKey}</label>
                 <Input
                   type="color"

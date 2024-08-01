@@ -5,30 +5,28 @@ import { getStorybookBaseTableConfig, getStorybookFormTableConfig } from '../../
 import { IIcon } from '../types';
 
 export default {
-	title: 'Basics/Iconography/Accessibility/Alternative Text',
-	component: MIcon,
-	argTypes: {
-		icon: { table: { category: 'Options' } },
-		size: { table: { category: 'Options' } },
-		color: { table: { category: 'Options' } },
-		...getStorybookBaseTableConfig,
-		...getStorybookFormTableConfig,
-	},
-	parameters: {
-		layout: 'centered',
-		docs: {
-			source: {
-				// type: 'code' // It shows all code of story not only the badge definition
-			},
-			description: {
-				component: '',
-			},
-		},
-	},
+  title: 'Basics/Iconography/Accessibility/Alternative Text',
+  component: MIcon,
+  argTypes: {
+    icon: { table: { category: 'Options' } },
+    size: { table: { category: 'Options' } },
+    color: { table: { category: 'Options' } },
+    ...getStorybookBaseTableConfig,
+    ...getStorybookFormTableConfig,
+  },
+  parameters: {
+    layout: 'centered',
+    docs: {
+      source: {
+        // type: 'code' // It shows all code of story not only the badge definition
+      },
+      description: {
+        component: '',
+      },
+    },
+  },
 };
 
-
-
 export const AlternativeText = ({ ...args }: IIcon) => {
-	return <MIcon {...args} title="Global menu" icon="apps" />;
+  return <MIcon {...args} title="Global menu" icon="apps" />;
 };

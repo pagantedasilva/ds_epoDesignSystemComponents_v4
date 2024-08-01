@@ -25,12 +25,7 @@ const PhoneInput = (props) => {
   return (
     <StyletronProvider value={engine}>
       <BaseProvider theme={Theme}>
-          <PhoneInputComponent
-            {...props}
-            error={state.error}
-            warning={state.warning}
-            positive={state.positive}
-          />
+        <PhoneInputComponent {...props} error={state.error} warning={state.warning} positive={state.positive} />
       </BaseProvider>
     </StyletronProvider>
   );
@@ -71,18 +66,13 @@ describe('Phone Input', () => {
             },
           },
         }}
-      />,
+      />
     );
     expect(screen.getByTestId('epo-phone-dropdown-root')).toBeInTheDocument();
   });
 
   xtest('has no a11y errors', async () => {
-    const { container } = render(
-	<PhoneInput 
-		tabIndex={0}
-		name="name"
-		id="id-input"
-		aria-label="Real label"/>);
+    const { container } = render(<PhoneInput tabIndex={0} name="name" id="id-input" aria-label="Real label" />);
     const results = await axe(container);
     expect(results).toHaveNoViolations();
   });
@@ -130,16 +120,16 @@ describe('Phone Input', () => {
       expect(inputElement).toBeInTheDocument();
     });
 
-  //TODO: Check onTextChangeFn is called once )
-	xtest('updating the phone input updates the view and triggers onTextChange', () => {
-		const onTextChangeFn = jest.fn();
-		
-		render(<PhoneInput placeholder="Placeholder" country={COUNTRIES.NL} onTextChange={onTextChangeFn} />);
-		const inputElement = screen.getByPlaceholderText('Placeholder');
-		expect(inputElement).toBeInTheDocument();
-		userEvent.type(inputElement, '12345');
-		expect(onTextChangeFn).toHaveBeenCalledTimes(5);
-	});
+    //TODO: Check onTextChangeFn is called once )
+    xtest('updating the phone input updates the view and triggers onTextChange', () => {
+      const onTextChangeFn = jest.fn();
+
+      render(<PhoneInput placeholder="Placeholder" country={COUNTRIES.NL} onTextChange={onTextChangeFn} />);
+      const inputElement = screen.getByPlaceholderText('Placeholder');
+      expect(inputElement).toBeInTheDocument();
+      userEvent.type(inputElement, '12345');
+      expect(onTextChangeFn).toHaveBeenCalledTimes(5);
+    });
 
     test('clearable works properly and shows the desired icon', () => {
       const onTextChangeFn = jest.fn();
@@ -183,36 +173,36 @@ describe('Phone Input', () => {
     test('compact size', () => {
       render(<PhoneInput size="compact" />);
       const phoneInputElement = screen.getByTestId('epo-phone-dropdown-root');
-	    expect(phoneInputElement).toHaveStyle({
-		    height: 'var(--epods--input-compact-height)'
-	    });
+      expect(phoneInputElement).toHaveStyle({
+        height: 'var(--epods--input-compact-height)',
+      });
     });
 
     test('warning state', () => {
       render(<PhoneInput warning />);
       const phoneInputElement = screen.getByTestId('epo-phone-dropdown-root');
-	    expect(phoneInputElement).toHaveStyle({
-		    backgroundColor: 'var(--epods--color-signal-warning-bg)',
-		    borderColor: 'var(--epods--color-signal-warning-border)',
-	    });
+      expect(phoneInputElement).toHaveStyle({
+        backgroundColor: 'var(--epods--color-signal-warning-bg)',
+        borderColor: 'var(--epods--color-signal-warning-border)',
+      });
     });
 
     test('error state', () => {
       render(<PhoneInput error />);
       const phoneInputElement = screen.getByTestId('epo-phone-dropdown-root');
-	    expect(phoneInputElement).toHaveStyle({
-		    backgroundColor: 'var(--epods--color-signal-error-bg)',
-		    borderColor: 'var(--epods--color-signal-error-border)',
-	    });
+      expect(phoneInputElement).toHaveStyle({
+        backgroundColor: 'var(--epods--color-signal-error-bg)',
+        borderColor: 'var(--epods--color-signal-error-border)',
+      });
     });
 
     test('positive state', () => {
       render(<PhoneInput positive />);
       const phoneInputElement = screen.getByTestId('epo-phone-dropdown-root');
-	    expect(phoneInputElement).toHaveStyle({
-		    backgroundColor: 'var(--epods--color-signal-success-bg)',
-		    borderColor: 'var(--epods--color-signal-success-border)',
-	    });
+      expect(phoneInputElement).toHaveStyle({
+        backgroundColor: 'var(--epods--color-signal-success-bg)',
+        borderColor: 'var(--epods--color-signal-success-border)',
+      });
     });
   });
 });

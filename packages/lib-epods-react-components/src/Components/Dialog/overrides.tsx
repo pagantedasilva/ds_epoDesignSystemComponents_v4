@@ -7,51 +7,51 @@ import { CloseIconComponent } from '../../Utilities/utils/Theming';
 import meta from '../../meta-data.json';
 
 export const overrides = (props: ISmartProps) => {
-	const HTMLAttrs = getHTMLAttributes(props);
+  const HTMLAttrs = getHTMLAttributes(props);
 
-	return {
-		Root: {
-			style: () => {
-				return {
-					...dialogRootStyles(props),
-				};
-			},
-			props: {
-				id: props.id,
-				className: props.className,
-				'data-epo': `epo-dialog-${meta.version}`,
-				part: `epo-dialog-${meta.version}`,
-			},
-		},
-		Dialog: {
-			style: () => {
-				return dialogDialogStyles(props);
-			},
-			props: {
-				...getBaseCustomProps(props),
-				...HTMLAttrs.dataProps,
-				...HTMLAttrs.ariaProps,
-				'data-epo': `epo-dialog-modal-${meta.version}`,
-			},
-		},
-		DialogContainer: {
-			style: {
-				...dialogBackdropStyles,
-			},
-		},
-		Close: {
-			props: {},
-			component: ({ onClick }) => {
-				return !props.hideHeader ? (
-					// TODO: REVIEW onHover issue (Warning: Unknown event handler property `onHover`. It will be ignored.)
-					<CloseIconComponent
-						size="large"
-						onClick={onClick}
-						style={dialogCloseIconStyle(props.size)}
-						disableClearTooltip={props.disableClearTooltip}
-					/>
-				) : null;
-			},
-		},
-	};
+  return {
+    Root: {
+      style: () => {
+        return {
+          ...dialogRootStyles(props),
+        };
+      },
+      props: {
+        id: props.id,
+        className: props.className,
+        'data-epo': `epo-dialog-${meta.version}`,
+        part: `epo-dialog-${meta.version}`,
+      },
+    },
+    Dialog: {
+      style: () => {
+        return dialogDialogStyles(props);
+      },
+      props: {
+        ...getBaseCustomProps(props),
+        ...HTMLAttrs.dataProps,
+        ...HTMLAttrs.ariaProps,
+        'data-epo': `epo-dialog-modal-${meta.version}`,
+      },
+    },
+    DialogContainer: {
+      style: {
+        ...dialogBackdropStyles,
+      },
+    },
+    Close: {
+      props: {},
+      component: ({ onClick }) => {
+        return !props.hideHeader ? (
+          // TODO: REVIEW onHover issue (Warning: Unknown event handler property `onHover`. It will be ignored.)
+          <CloseIconComponent
+            size="large"
+            onClick={onClick}
+            style={dialogCloseIconStyle(props.size)}
+            disableClearTooltip={props.disableClearTooltip}
+          />
+        ) : null;
+      },
+    },
+  };
 };

@@ -3,39 +3,38 @@ import React from 'react';
 import { ReactNode } from 'react';
 import { BaseCustomProps } from '../../Utilities/types/SharedProps';
 
+export declare const KIND: {
+  info: 'info';
+  positive: 'positive';
+  success: 'success';
+  warning: 'warning';
+  negative: 'negative';
+  error: 'error';
+  neutral: 'neutral';
+};
 
-export declare const KIND : {
-	info: 'info';
-	positive: 'positive';
-	success: 'success';
-	warning: 'warning';
-	negative: 'negative';
-	error: 'error';
-	neutral: 'neutral';
-}
+export declare const ROLE: {
+  dialog: 'dialog';
+  alertdialog: 'alertdialog';
+};
 
-export declare const ROLE : {
-	dialog: 'dialog';
-	alertdialog: 'alertdialog';
-}
+export declare const CLOSE_SOURCE: {
+  closeButton: 'closeButton';
+  backdrop: 'backdrop';
+  escape: 'escape';
+};
 
-export declare const CLOSE_SOURCE : {
-	closeButton: 'closeButton';
-	backdrop: 'backdrop';
-	escape: 'escape';
-}
+export declare const LAYOUT_SIZE: {
+  auto: 'auto';
+  default: 'default';
+  full: 'full';
+};
 
-export declare const LAYOUT_SIZE : {
-	auto: 'auto';
-	default: 'default';
-	full: 'full';
-}
-
-export declare const SIZE : {
-	default: 'default';
-	compact: 'compact';
-	mini: 'mini';
-}
+export declare const SIZE: {
+  default: 'default';
+  compact: 'compact';
+  mini: 'mini';
+};
 
 export type TSize = keyof typeof SIZE | string;
 
@@ -45,38 +44,38 @@ export type TSize = keyof typeof SIZE | string;
  * ----------------------------------
  */
 export interface ISharedOwnProps {
-	/**
-	 * Header of the dialog
-	 */
-	header?: ReactNode;
-	/**
-	 * Icon of the header of the dialog
-	 */
-	icon?: ReactNode;
-	/**
-	 * Defines the variant of the component
-	 */
-	kind?: keyof typeof KIND;
-	/**
-	 * Cuts the header text and adds "..." at the end
-	 */
-	headerEllipsis?: boolean;
-	/**
-	 * Hides the header
-	 */
-	hideHeader?: boolean;
-	/**
-	 * Size dialog
-	 */
-	size?: TSize;
-	/**
-	 * Layout dialog (original size property from baseUI)
-	 */
-	layout?: keyof typeof LAYOUT_SIZE;
-	/**
-	 * Disable tooltip of clear input
-	 */
-	disableClearTooltip?: boolean;
+  /**
+   * Header of the dialog
+   */
+  header?: ReactNode;
+  /**
+   * Icon of the header of the dialog
+   */
+  icon?: ReactNode;
+  /**
+   * Defines the variant of the component
+   */
+  kind?: keyof typeof KIND;
+  /**
+   * Cuts the header text and adds "..." at the end
+   */
+  headerEllipsis?: boolean;
+  /**
+   * Hides the header
+   */
+  hideHeader?: boolean;
+  /**
+   * Size dialog
+   */
+  size?: TSize;
+  /**
+   * Layout dialog (original size property from baseUI)
+   */
+  layout?: keyof typeof LAYOUT_SIZE;
+  /**
+   * Disable tooltip of clear input
+   */
+  disableClearTooltip?: boolean;
 }
 
 // External libraries props shared between smart and dummy

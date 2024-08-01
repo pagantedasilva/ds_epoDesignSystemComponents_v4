@@ -9,34 +9,34 @@ import { Link } from '../../Link';
 import { Button } from '../../Button';
 
 export default {
-	title: 'Overlays/Feedback/Theme and layout/Cutom Layout',
-	component: Feedback,
-	parameters: {
-		docs: {
-			page: () => (
-				<div className="docstable">
-					<style>{playgroundStyles}</style>
-					<Primary />
-				</div>
-			),
-		},
-	},
+  title: 'Overlays/Feedback/Theme and layout/Cutom Layout',
+  component: Feedback,
+  parameters: {
+    docs: {
+      page: () => (
+        <div className="docstable">
+          <style>{playgroundStyles}</style>
+          <Primary />
+        </div>
+      ),
+    },
+  },
 };
 
 export const CutomLayout = () => (
-	<div>
-		<Feedback
-			link={{ text: `Undo`, url: 'javascript:void(0)' }}
-			className="w-100"
-			text={
-				<div className="w-100">
-					<PlaceholderComponent className="mt-0" />
-					<NotificationFooter>
-						<Link href="#">Read more</Link>
-						<Button>Go</Button>
-					</NotificationFooter>
-				</div>
-			}
-		></Feedback>
-	</div>
+  <div>
+    <Feedback
+      link={{ text: `Undo`, url: 'javascript:void(0)' }}
+      className="w-100"
+      text={
+        <div className="w-100">
+          <PlaceholderComponent className="mt-0" />
+          <NotificationFooter>
+            <Link href="#">Read more</Link>
+            <Button>Go</Button>
+          </NotificationFooter>
+        </div>
+      }
+    ></Feedback>
+  </div>
 );

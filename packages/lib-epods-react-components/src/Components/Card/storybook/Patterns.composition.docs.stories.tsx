@@ -8,54 +8,49 @@ import { Card } from '..';
 import { DropdownButton } from '../../Dropdown-button';
 
 export default {
-	title: 'Information/Card/Patterns/Composition',
-	component: Card,
+  title: 'Information/Card/Patterns/Composition',
+  component: Card,
 
-	parameters: {
-		docs: {
-			page: () => (
-				<div className="docstable">
-					<style>{playgroundStyles}</style>
-					<Primary />
-				</div>
-			),
-		},
-	},
+  parameters: {
+    docs: {
+      page: () => (
+        <div className="docstable">
+          <style>{playgroundStyles}</style>
+          <Primary />
+        </div>
+      ),
+    },
+  },
 };
 
 export const Composition = () => {
-	return (
-		<div className="p-m my-0" style={{ height: '250px', width: '500px' }}>
-			<Card header="Card header">
-				<PlaceholderComponent className="mt-0 mb-0" />
+  return (
+    <div className="p-m my-0" style={{ height: '250px', width: '500px' }}>
+      <Card header="Card header">
+        <PlaceholderComponent className="mt-0 mb-0" />
 
-				<DropdownButton
-					className="my-s"
-					icon="mode_edit"
-					aria-label="edit"
-					styleListContainer={{
-						width: '300px',
-					}}
-					ignoreBoundary
-					onItemSelect={(item) => console.log('selected item', item)}
-					items={[
-						{ label: 'Item one' },
-						{ label: 'Item two' },
-						{ label: 'Item three' },
-						{ label: 'Item four' },
-					]}
-				/>
+        <DropdownButton
+          className="my-s"
+          icon="mode_edit"
+          aria-label="edit"
+          styleListContainer={{
+            width: '300px',
+          }}
+          ignoreBoundary
+          onItemSelect={(item) => console.log('selected item', item)}
+          items={[{ label: 'Item one' }, { label: 'Item two' }, { label: 'Item three' }, { label: 'Item four' }]}
+        />
 
-				<CardFooter>
-					<Button theme="tertiary">Button</Button>
-					<div>
-						<Button theme="secondary" className="mr-s">
-							Button
-						</Button>
-						<Button theme="primary">Button</Button>
-					</div>
-				</CardFooter>
-			</Card>
-		</div>
-	);
+        <CardFooter>
+          <Button theme="tertiary">Button</Button>
+          <div>
+            <Button theme="secondary" className="mr-s">
+              Button
+            </Button>
+            <Button theme="primary">Button</Button>
+          </div>
+        </CardFooter>
+      </Card>
+    </div>
+  );
 };

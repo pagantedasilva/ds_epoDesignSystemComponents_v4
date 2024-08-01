@@ -5,32 +5,32 @@ import { ColorPalette } from '../../../Themes/base/colorPalette';
 import { Tag as _Tag } from '..';
 
 export default {
-	title: 'Information/Tag/Theme and layout/Custom',
-	component: Tag,
-	argTypes: {},
-	parameters: {
-		docs: {
-			description: {
-				component: 'A tag contains concise text representing categories.',
-			},
-		},
-	},
+  title: 'Information/Tag/Theme and layout/Custom',
+  component: Tag,
+  argTypes: {},
+  parameters: {
+    docs: {
+      description: {
+        component: 'A tag contains concise text representing categories.',
+      },
+    },
+  },
 };
 
 const label = 'This is a tag';
 
 export const Custom = (args: IPropTypes) => {
-	return (
-		<>
-			<Tag
-				onClick={() => console.log('onClick event')}
-				onActionClick={() => console.log('onActionClick event')}
-				customColor={ColorPalette.green50}
-				hoverColor={ColorPalette.green100}
-				activeColor={ColorPalette.green200}
-			>
-				{label}
-			</Tag>
-		</>
-	);
+  return (
+    <>
+      <Tag
+        onClick={() => console.log('onClick event')}
+        onActionClick={() => console.log('onActionClick event')}
+        customColor={ColorPalette.green50}
+        hoverColor={ColorPalette.green100}
+        activeColor={ColorPalette.green200}
+      >
+        {label}
+      </Tag>
+    </>
+  );
 };

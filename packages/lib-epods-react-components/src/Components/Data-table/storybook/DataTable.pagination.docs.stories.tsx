@@ -8,75 +8,75 @@ import { Dropdown } from '../../Dropdown';
 import { Value } from '../../Dropdown/types';
 
 export default {
-	title: 'Information/DataTable/Pagination',
-	component: DataTable,
-	parameters: {
-		docs: {
-			page: () => (
-				<div className="docstable">
-					<style>{playgroundStyles}</style>
-					<Primary />
-				</div>
-			),
-		},
-	},
+  title: 'Information/DataTable/Pagination',
+  component: DataTable,
+  parameters: {
+    docs: {
+      page: () => (
+        <div className="docstable">
+          <style>{playgroundStyles}</style>
+          <Primary />
+        </div>
+      ),
+    },
+  },
 };
 
 export const Basic = () => {
-	const dataCars: CarsData[] = bigCarDataSet;
+  const dataCars: CarsData[] = bigCarDataSet;
 
-	return (
-		<DataTable value={dataCars} paginator rows={5} rowsPerPageOptions={[5, 10, 25, 50]}>
-			<Column field="vin" header="Vin" />
-			<Column field="year" header="Year" />
-			<Column field="brand" header="Brand" />
-			<Column field="color" header="Color" />
-		</DataTable>
-	);
+  return (
+    <DataTable value={dataCars} paginator rows={5} rowsPerPageOptions={[5, 10, 25, 50]}>
+      <Column field="vin" header="Vin" />
+      <Column field="year" header="Year" />
+      <Column field="brand" header="Brand" />
+      <Column field="color" header="Color" />
+    </DataTable>
+  );
 };
 
 export const Templates = () => {
-	const dataCars: CarsData[] = bigCarDataSet;
-	const options = [
-		{ label: 'Label', id: 'Label' },
-		{ label: 'LabelBorder', id: 'LabelBorder' },
-		{ label: 'GoTo', id: 'GoTo' },
-		{ label: 'GoToBorder', id: 'GoToBorder' },
-		{ label: 'GoToLabel', id: 'GoToLabel' },
-		{ label: 'GoToLabelBorder', id: 'GoToLabelBorder' },
-		{ label: 'ButtonsItemsGoToCorporate', id: 'ButtonsItemsGoToCorporate' },
-		{ label: 'ButtonsItemsGoTo', id: 'ButtonsItemsGoTo' },
-		{ label: 'ButtonsItemsGoToBorder', id: 'ButtonsItemsGoToBorder' },
-		{ label: 'ItemsLabel', id: 'ItemsLabel' },
-		{ label: 'ItemsLabelBorder', id: 'ItemsLabelBorder' },
-		{ label: 'Toolbar', id: 'Toolbar' },
-	];
-	const [paginatorTemplate, setPaginatorTemplate] = useState<Value>([options[0]]);
+  const dataCars: CarsData[] = bigCarDataSet;
+  const options = [
+    { label: 'Label', id: 'Label' },
+    { label: 'LabelBorder', id: 'LabelBorder' },
+    { label: 'GoTo', id: 'GoTo' },
+    { label: 'GoToBorder', id: 'GoToBorder' },
+    { label: 'GoToLabel', id: 'GoToLabel' },
+    { label: 'GoToLabelBorder', id: 'GoToLabelBorder' },
+    { label: 'ButtonsItemsGoToCorporate', id: 'ButtonsItemsGoToCorporate' },
+    { label: 'ButtonsItemsGoTo', id: 'ButtonsItemsGoTo' },
+    { label: 'ButtonsItemsGoToBorder', id: 'ButtonsItemsGoToBorder' },
+    { label: 'ItemsLabel', id: 'ItemsLabel' },
+    { label: 'ItemsLabelBorder', id: 'ItemsLabelBorder' },
+    { label: 'Toolbar', id: 'Toolbar' },
+  ];
+  const [paginatorTemplate, setPaginatorTemplate] = useState<Value>([options[0]]);
 
-	return (
-		<>
-			<div style={{ width: '300px' }}>
-				<Dropdown
-					className="mb-s"
-					value={paginatorTemplate}
-					options={options}
-					onChange={(params) => setPaginatorTemplate(params.value)}
-				/>
-			</div>
+  return (
+    <>
+      <div style={{ width: '300px' }}>
+        <Dropdown
+          className="mb-s"
+          value={paginatorTemplate}
+          options={options}
+          onChange={(params) => setPaginatorTemplate(params.value)}
+        />
+      </div>
 
-			<DataTable
-				value={dataCars}
-				paginator
-				rows={5}
-				rowsPerPageOptions={[5, 10, 25, 50]}
-				tableStyle={{ minWidth: '50rem' }}
-				paginatorTemplate={paginatorTemplate[0].id as string}
-			>
-				<Column field="vin" header="Vin" />
-				<Column field="year" header="Year" />
-				<Column field="brand" header="Brand" />
-				<Column field="color" header="Color" />
-			</DataTable>
-		</>
-	);
+      <DataTable
+        value={dataCars}
+        paginator
+        rows={5}
+        rowsPerPageOptions={[5, 10, 25, 50]}
+        tableStyle={{ minWidth: '50rem' }}
+        paginatorTemplate={paginatorTemplate[0].id as string}
+      >
+        <Column field="vin" header="Vin" />
+        <Column field="year" header="Year" />
+        <Column field="brand" header="Brand" />
+        <Column field="color" header="Color" />
+      </DataTable>
+    </>
+  );
 };

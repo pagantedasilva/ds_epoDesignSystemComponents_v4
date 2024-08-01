@@ -10,32 +10,32 @@ export type FormGroupProps = Omit<ISmartProps, 'css'>;
 export const FormControl = View;
 
 export const FormControlFieldset = (props: FormGroupProps) => {
-	const { overrides = {}, className, ...rest } = props;
-	const [css] = useStyletron();
-	return (
-		<fieldset
-			className={`${className} ${css({
-				...borderColor('var(--epods--color-border-light)'),
-				...borderWidth('var(--epods--border-width)'),
-				...borderRadius('var(--epods--border-radius)'),
-				minWidth: '0',
-			})}`}
-		>
-			<View
-				{...rest}
-				overrides={mergeOverrides(overrides, {
-					Label: {
-						props: {
-							$as: 'legend',
-						},
-					},
-					ControlContainer: {
-						style: {
-							display: 'inline-block',
-						},
-					},
-				})}
-			/>
-		</fieldset>
-	);
+  const { overrides = {}, className, ...rest } = props;
+  const [css] = useStyletron();
+  return (
+    <fieldset
+      className={`${className} ${css({
+        ...borderColor('var(--epods--color-border-light)'),
+        ...borderWidth('var(--epods--border-width)'),
+        ...borderRadius('var(--epods--border-radius)'),
+        minWidth: '0',
+      })}`}
+    >
+      <View
+        {...rest}
+        overrides={mergeOverrides(overrides, {
+          Label: {
+            props: {
+              $as: 'legend',
+            },
+          },
+          ControlContainer: {
+            style: {
+              display: 'inline-block',
+            },
+          },
+        })}
+      />
+    </fieldset>
+  );
 };

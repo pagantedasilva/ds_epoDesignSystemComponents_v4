@@ -43,7 +43,7 @@
       "url": "https://www.epo.org/",
       "selectors": [".epoHeader"],
       "selectorExpansion": true,
-      "misMatchThreshold" : 0,
+      "misMatchThreshold": 0,
       "requireSameDimensions": true
     },
     {
@@ -51,7 +51,7 @@
       "url": "https://www.epo.org/",
       "selectors": ["#searchWebsiteBtn"],
       "selectorExpansion": true,
-      "misMatchThreshold" : 0,
+      "misMatchThreshold": 0,
       "requireSameDimensions": true
     }
   ],

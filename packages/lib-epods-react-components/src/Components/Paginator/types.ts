@@ -1,20 +1,20 @@
 import { PaginatorProps, PaginatorTemplateOptions } from 'primereact/paginator';
 
 export type ExtendedPaginatorTemplate =
-	| 'Label'
-	| 'LabelBorder'
-	| 'GoTo'
-	| 'GoToBorder'
-	| 'GoToLabel'
-	| 'GoToLabelBorder'
-	| 'ButtonsItemsGoToCorporate'
-	| 'ButtonsItemsGoTo'
-	| 'ButtonsItemsGoToBorder'
-	| 'ItemsLabel'
-	| 'ItemsLabelBorder'
-	| 'Toolbar'
-	| PaginatorTemplateOptions
-	| string;
+  | 'Label'
+  | 'LabelBorder'
+  | 'GoTo'
+  | 'GoToBorder'
+  | 'GoToLabel'
+  | 'GoToLabelBorder'
+  | 'ButtonsItemsGoToCorporate'
+  | 'ButtonsItemsGoTo'
+  | 'ButtonsItemsGoToBorder'
+  | 'ItemsLabel'
+  | 'ItemsLabelBorder'
+  | 'Toolbar'
+  | PaginatorTemplateOptions
+  | string;
 
 export interface ISmartState {}
 
@@ -30,22 +30,22 @@ export type ISmartProps = ISmartOwnProps & ISharedProps;
 // export type ISmartState = ISmartOwnState & ISmartOwnStateToDummyProps;
 
 export interface ISmartOwnProps {
-	// Props to pass and be only used by smart component
+  // Props to pass and be only used by smart component
 }
 
 export interface ISmartOwnStateToDummyProps {
-	// Smart state to be passed to dummy through its props
+  // Smart state to be passed to dummy through its props
 }
 
 // Dummy Component types
 export type IDummyProps = IDummyOwnProps & ISmartOwnStateToDummyProps & ISharedProps & IHandlers;
 
 export interface IDummyOwnProps {
-    /**
-     * Custom template of the paginator.
-     * @defaultValue FirstPageLink PrevPageLink PageLinks NextPageLink LastPageLink RowsPerPageDropdown
-     */
-	template?: ExtendedPaginatorTemplate;
+  /**
+   * Custom template of the paginator.
+   * @defaultValue FirstPageLink PrevPageLink PageLinks NextPageLink LastPageLink RowsPerPageDropdown
+   */
+  template?: ExtendedPaginatorTemplate;
 }
 
 // Types for event handlings

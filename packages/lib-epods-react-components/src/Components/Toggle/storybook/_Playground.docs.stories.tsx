@@ -6,41 +6,41 @@ import { examplesJson, infoDescription } from './config/DocsConfig';
 import { Toggle } from './ToggleDoc';
 
 export default {
-	title: 'Forms/Toggle',
-	component: Toggle,
-	argTypes: argTypes,
-	args: {
-		story: 'prod',
-	},
-	parameters: {
-		...Decorator(Primary, ArgsTable, PRIMARY_STORY, examplesJson, infoDescription, argTypes),
-	},
+  title: 'Forms/Toggle',
+  component: Toggle,
+  argTypes: argTypes,
+  args: {
+    story: 'prod',
+  },
+  parameters: {
+    ...Decorator(Primary, ArgsTable, PRIMARY_STORY, examplesJson, infoDescription, argTypes),
+  },
 };
 
 export const PlaygroundLite = (args) => {
-	const [isCheckedLargeLabel, setCheckedLargeLabel] = React.useState(false);
-	const [isChecked, setChecked] = React.useState(false);
+  const [isCheckedLargeLabel, setCheckedLargeLabel] = React.useState(false);
+  const [isChecked, setChecked] = React.useState(false);
 
-	return (
-		<div className="p-m" style={{ width: '300px' }}>
-			<Toggle
-				{...args}
-				className={args.justifyContentBetween ? 'justify-content-between w100 d-flex' : 'd-flex'}
-				checked={isCheckedLargeLabel}
-				innerLabels={args.innerLabels && ['On', 'Off']}
-				onChange={(e: React.ChangeEvent<HTMLInputElement>) => setCheckedLargeLabel(e.target.checked)}
-			>
-				Toggle with large label
-			</Toggle>
-			<Toggle
-				{...args}
-				className={args.justifyContentBetween ? 'justify-content-between w100 d-flex' : 'd-flex'}
-				checked={!isChecked}
-				innerLabels={args.innerLabels && ['On', 'Off']}
-				onChange={(e: React.ChangeEvent<HTMLInputElement>) => setChecked(!e.target.checked)}
-			>
-				Toggle label
-			</Toggle>
-		</div>
-	);
+  return (
+    <div className="p-m" style={{ width: '300px' }}>
+      <Toggle
+        {...args}
+        className={args.justifyContentBetween ? 'justify-content-between w100 d-flex' : 'd-flex'}
+        checked={isCheckedLargeLabel}
+        innerLabels={args.innerLabels && ['On', 'Off']}
+        onChange={(e: React.ChangeEvent<HTMLInputElement>) => setCheckedLargeLabel(e.target.checked)}
+      >
+        Toggle with large label
+      </Toggle>
+      <Toggle
+        {...args}
+        className={args.justifyContentBetween ? 'justify-content-between w100 d-flex' : 'd-flex'}
+        checked={!isChecked}
+        innerLabels={args.innerLabels && ['On', 'Off']}
+        onChange={(e: React.ChangeEvent<HTMLInputElement>) => setChecked(!e.target.checked)}
+      >
+        Toggle label
+      </Toggle>
+    </div>
+  );
 };

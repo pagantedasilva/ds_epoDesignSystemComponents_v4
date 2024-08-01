@@ -2,12 +2,12 @@ import { ButtonGroupProps } from 'baseui/button-group';
 import { BaseCustomProps } from '../../Utilities/types/SharedProps';
 
 export declare const THEME: {
-	readonly primary: 'primary';
-	readonly secondary: 'secondary';
-	readonly tertiary: 'tertiary';
-	readonly toggle: 'toggle';
-	readonly 'tertiary-phantom': 'tertiary-phantom';
-	readonly 'toggle-phantom': 'toggle-phantom';
+  readonly primary: 'primary';
+  readonly secondary: 'secondary';
+  readonly tertiary: 'tertiary';
+  readonly toggle: 'toggle';
+  readonly 'tertiary-phantom': 'tertiary-phantom';
+  readonly 'toggle-phantom': 'toggle-phantom';
 };
 
 /**
@@ -16,35 +16,35 @@ export declare const THEME: {
  * ---------------------------------
  */
 export interface ISharedOwnProps {
-	/**
-	 * Defines the theme of the component
-	 */
-	theme?: keyof typeof THEME;
-	/**
-	 * Defines a gap between buttons
-	 */
-	columnGap?: string;
-	/**
-	 * Disables keyboard support for the component when set to `true`.
-	 */
-	disableKeyboardSupport?: boolean;
-	/**
-	 * Sets the initial state of the component.
-	 */
-	initialState?: { selected: number | number[] };
-	/**
-	 * Sets the orientation of the component, either 'vertical' or 'horizontal'.
-	 */
-	orientation?: 'vertical' | 'horizontal';
-	/**
-	 * Hides labels when set to `true`.
-	 */
-	hideLabel?: boolean;
+  /**
+   * Defines the theme of the component
+   */
+  theme?: keyof typeof THEME;
+  /**
+   * Defines a gap between buttons
+   */
+  columnGap?: string;
+  /**
+   * Disables keyboard support for the component when set to `true`.
+   */
+  disableKeyboardSupport?: boolean;
+  /**
+   * Sets the initial state of the component.
+   */
+  initialState?: { selected: number | number[] };
+  /**
+   * Sets the orientation of the component, either 'vertical' or 'horizontal'.
+   */
+  orientation?: 'vertical' | 'horizontal';
+  /**
+   * Hides labels when set to `true`.
+   */
+  hideLabel?: boolean;
 }
 
 // External libraries props shared between smart and dummy
 type ISharedExternalProps = Omit<React.ComponentProps<'div'>, 'onClick' | 'ref'> &
-	Omit<ButtonGroupProps, 'children' | 'kind'>;
+  Omit<ButtonGroupProps, 'children' | 'kind'>;
 
 type ISharedProps = ISharedOwnProps & BaseCustomProps;
 

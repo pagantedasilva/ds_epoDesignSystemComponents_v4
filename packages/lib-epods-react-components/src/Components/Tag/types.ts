@@ -1,22 +1,22 @@
 import { TagProps } from 'baseui/tag';
 import { BaseCustomProps } from '../../Utilities/types/SharedProps';
 
-export declare const TTheme : {
-	indigo: 'indigo';
-	cyan: 'cyan';
-	'blue-grey': 'blue-grey';
-	outline: 'outline';
-	'outline-indigo': 'outline-indigo';
-	'outline-cyan': 'outline-cyan';
-	'outline-blue-grey': 'outline-blue-grey';
-}
+export declare const TTheme: {
+  indigo: 'indigo';
+  cyan: 'cyan';
+  'blue-grey': 'blue-grey';
+  outline: 'outline';
+  'outline-indigo': 'outline-indigo';
+  'outline-cyan': 'outline-cyan';
+  'outline-blue-grey': 'outline-blue-grey';
+};
 
-export declare const TSize : {
-	'default': 'default',
-	'mini': 'mini',
-	'compact': 'compact',
-	'large': 'large'
-}
+export declare const TSize: {
+  default: 'default';
+  mini: 'mini';
+  compact: 'compact';
+  large: 'large';
+};
 
 /**
  * ---------------------------------
@@ -24,21 +24,21 @@ export declare const TSize : {
  * ----------------------------------
  */
 export interface ISharedOwnProps {
-	customColor?: string;
-	textColor?: string;
-	actionHoverColor?: string;
-	actionIconColor?: string;
-	hoverColor?: string;
-	activeColor?: string;
-	actionActiveColor?: string;
-	className?: string;
+  customColor?: string;
+  textColor?: string;
+  actionHoverColor?: string;
+  actionIconColor?: string;
+  hoverColor?: string;
+  activeColor?: string;
+  actionActiveColor?: string;
+  className?: string;
 }
 
-type ISharedExternalProps = Omit<TagProps, 'color'|'size'>; // External libraries props shared between smart and dummy
+type ISharedExternalProps = Omit<TagProps, 'color' | 'size'>; // External libraries props shared between smart and dummy
 
 type ISharedProps = ISharedOwnProps &
-	BaseCustomProps &
-	Omit<React.ComponentProps<'button'>, 'ref'|'onClick'|'onKeyDown'>; //ISharedExternalProps - & React.ComponentPropsWithRef<'span'>
+  BaseCustomProps &
+  Omit<React.ComponentProps<'button'>, 'ref' | 'onClick' | 'onKeyDown'>; //ISharedExternalProps - & React.ComponentPropsWithRef<'span'>
 
 /**
  * ---------------------------------
@@ -50,14 +50,14 @@ export type ISmartCustomProps = ISmartOwnProps & ISharedProps;
 
 // Props to pass and be only used by smart component
 export interface ISmartOwnProps {
-	/**
-	 * Defines the variant of the component
-	 */
-	theme?: keyof typeof TTheme;
-	/**
-	 * Sizes of the tag - exposed to the client
-	 */
-	size?: keyof typeof TSize;
+  /**
+   * Defines the variant of the component
+   */
+  theme?: keyof typeof TTheme;
+  /**
+   * Sizes of the tag - exposed to the client
+   */
+  size?: keyof typeof TSize;
 }
 
 export type ISmartState = ISmartOwnState & ISmartOwnStateToDummyProps;
@@ -76,15 +76,15 @@ export interface ISmartOwnStateToDummyProps {}
 export type IDummyProps = IDummyOwnProps & ISmartOwnStateToDummyProps & ISharedProps & ISharedExternalProps & IHandlers;
 
 export interface IDummyOwnProps {
-	rootref?: any;
-	/**
-	 * Defines the variant of the component
-	 */
-	theme: keyof typeof TTheme;
-	/**
-	 * Sizes of the tag
-	 */
-	tagSize?: keyof typeof TSize;
+  rootref?: any;
+  /**
+   * Defines the variant of the component
+   */
+  theme: keyof typeof TTheme;
+  /**
+   * Sizes of the tag
+   */
+  tagSize?: keyof typeof TSize;
 }
 
 /**

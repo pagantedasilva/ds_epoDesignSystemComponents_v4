@@ -5,21 +5,21 @@ import { SidebarItem } from '.';
 export type TSize = 'large' | 'default' | 'compact' | 'mini' | undefined;
 
 export type SidebarItemProps = {
-	hasTooltip?: boolean;
-	isCollapsible?: boolean;
-	icon?: ReactNode;
-	icononly?: string;
-	isactive?: string;
-	size?: TSize;
-	hasSubitems?: boolean;
-	className?: string;
-	color?: 'error' | 'warning' | 'success' | 'info'
+  hasTooltip?: boolean;
+  isCollapsible?: boolean;
+  icon?: ReactNode;
+  icononly?: string;
+  isactive?: string;
+  size?: TSize;
+  hasSubitems?: boolean;
+  className?: string;
+  color?: 'error' | 'warning' | 'success' | 'info';
 };
 
 export type SidebarGroupProps = React.ComponentProps<'nav'> & {
-	'aria-label': string;
-	children: React.ReactElement<SidebarItemProps>[] | React.ReactElement<SidebarItemProps>;
-	size?: TSize;
+  'aria-label': string;
+  children: React.ReactElement<SidebarItemProps>[] | React.ReactElement<SidebarItemProps>;
+  size?: TSize;
 };
 
 /**
@@ -28,19 +28,19 @@ export type SidebarGroupProps = React.ComponentProps<'nav'> & {
  * ----------------------------------
  */
 interface ISharedOwnProps {
-	// Custom props shared between smart and dummy
-	bottomGroup?: React.ReactElement<SidebarGroupProps>;
-	middleGroup?: React.ReactElement<SidebarGroupProps>;
-	defaultIsCollapsed?: boolean;
-	widthExpanded?: string;
-	collapseButtonPlacement?: 'top' | 'bottom';
-	hideCollapseButton?: boolean;
-	asOverlay?: boolean;
-	expandAsOverlay?: boolean;
-	onlyExpandOnClick?: boolean;
-	fixable?: boolean;
-	resizable?: boolean;
-	size?: TSize;
+  // Custom props shared between smart and dummy
+  bottomGroup?: React.ReactElement<SidebarGroupProps>;
+  middleGroup?: React.ReactElement<SidebarGroupProps>;
+  defaultIsCollapsed?: boolean;
+  widthExpanded?: string;
+  collapseButtonPlacement?: 'top' | 'bottom';
+  hideCollapseButton?: boolean;
+  asOverlay?: boolean;
+  expandAsOverlay?: boolean;
+  onlyExpandOnClick?: boolean;
+  fixable?: boolean;
+  resizable?: boolean;
+  size?: TSize;
 }
 
 type ISharedExternalProps = {}; // External libraries props shared between smart and dummy
@@ -56,15 +56,15 @@ export type ISmartProps = ISmartCustomProps & ISharedExternalProps;
 export type ISmartCustomProps = ISmartOwnProps & ISharedProps;
 
 // Props to pass and be only used by smart component
-interface ISmartOwnProps { }
+interface ISmartOwnProps {}
 
 export type ISmartState = ISmartOwnState & ISmartOwnStateToDummyProps;
 
 // State to be defined and used only inside smart component (i.e., to calculate other internal states and/or dummy props)
-interface ISmartOwnState { }
+interface ISmartOwnState {}
 
 // Smart state to be passed to dummy through its props
-interface ISmartOwnStateToDummyProps { }
+interface ISmartOwnStateToDummyProps {}
 
 /**
  * ---------------------------------
@@ -75,8 +75,8 @@ interface ISmartOwnStateToDummyProps { }
 export type IDummyProps = IDummyOwnProps & ISmartOwnStateToDummyProps & ISharedProps & ISharedExternalProps & IHandlers;
 
 interface IDummyOwnProps {
-	fit?: 'full-height' | 'full-width';
-	items?: any[];
+  fit?: 'full-height' | 'full-width';
+  items?: any[];
 }
 
 /**
@@ -85,13 +85,13 @@ interface IDummyOwnProps {
  * ---------------------------------
  */
 export interface IHandlers {
-	onIsCollapsedChange?: (isCollansed: boolean) => void;
+  onIsCollapsedChange?: (isCollansed: boolean) => void;
 }
 
 export type SidebarMenuItemProps = {
-	id: string;
-	isCollapsible: boolean;
-	subItems(props: { groupProps: React.ComponentProps<'nav'> }): React.ReactElement<SidebarGroupProps>;
-	callToClose?: any;
-	popoverPlacement?: typeof PLACEMENT[keyof typeof PLACEMENT];
+  id: string;
+  isCollapsible: boolean;
+  subItems(props: { groupProps: React.ComponentProps<'nav'> }): React.ReactElement<SidebarGroupProps>;
+  callToClose?: any;
+  popoverPlacement?: (typeof PLACEMENT)[keyof typeof PLACEMENT];
 } & React.ComponentProps<typeof SidebarItem>;

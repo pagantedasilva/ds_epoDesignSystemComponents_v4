@@ -12,48 +12,45 @@ var external = require('@yelo/rollup-node-external');
 const clear = require('rollup-plugin-clear');
 const distFolder = 'lib';
 
-
 export default [
-	//*
-	{
-		input: [
-			...barrel.input,
-		],
-		output: [
-			{
-				dir: distFolder,
-				format: 'cjs',
-				name: 'Example',
-				sourcemap: false,
-			},
-		],
-		external: external(), 
-		preserveModules: true, 
-		plugins: [
-			peerDepsExternal(),
-			postcss({
-				extract: false,
-				modules: true,
-				use: ['sass'],
-			}),
-			image(),
-			commonjs(),
-			typescript({
-				clean: true,
-				useTsconfigDeclarationDir: true,
-			}),
-			sass({
-				insert: true,
-			}),
-			del({
-				targets: '../node_modules',
-				hook: 'buildEnd',
-			}),
-			clear({
-				targets: [distFolder], 
-				watch: true, 
-			}),
-			json(),
-		],
-	},
+  //*
+  {
+    input: [...barrel.input],
+    output: [
+      {
+        dir: distFolder,
+        format: 'cjs',
+        name: 'Example',
+        sourcemap: false,
+      },
+    ],
+    external: external(),
+    preserveModules: true,
+    plugins: [
+      peerDepsExternal(),
+      postcss({
+        extract: false,
+        modules: true,
+        use: ['sass'],
+      }),
+      image(),
+      commonjs(),
+      typescript({
+        clean: true,
+        useTsconfigDeclarationDir: true,
+      }),
+      sass({
+        insert: true,
+      }),
+      del({
+        targets: '../node_modules',
+        hook: 'buildEnd',
+      }),
+      clear({
+        targets: [distFolder],
+        watch: true,
+      }),
+      json(),
+    ],
+  },
 ];

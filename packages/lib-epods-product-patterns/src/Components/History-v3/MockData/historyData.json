@@ -13,10 +13,10 @@
             "id": "83ef9b86-954e-4dd6-bb6e-dd010ff65f13",
             "type": "comment",
             "author": {
-                "id": "SB95294",
-                "firstName": "Stavroula",
-                "lastName": "Boutsidi",
-                "role": "MANAGER"
+              "id": "SB95294",
+              "firstName": "Stavroula",
+              "lastName": "Boutsidi",
+              "role": "MANAGER"
             },
             "creationTime": "2024-05-22T12:47:22.913+00:00",
             "comment": "Here is a new!",
@@ -25,36 +25,36 @@
             "action": "TRANSFER",
             "taskKey": "default",
             "actionData": {
-                "teamManager": {
-                    "id": "SB95294",
-                    "firstName": "Stavroula",
-                    "lastName": "Boutsidi",
-                    "directorate": "1208",
-                    "team": null,
-                    "role": "MANAGER"
-                },
-                "director": null,
-                "firstExaminer": null,
-                "secondExaminer": null,
-                "chairperson": null,
-                "proposer": {
-                    "id": "SB95294",
-                    "firstName": "Stavroula",
-                    "lastName": "Boutsidi",
-                    "directorate": "1208",
-                    "team": null,
-                    "role": "MANAGER"
-                },
-                "newProposer": {
-                    "id": "RS96824",
-                    "firstName": "Rodopi",
-                    "lastName": "Stenou",
-                    "directorate": "1203",
-                    "team": null,
-                    "role": "DIRECTOR"
-                }
+              "teamManager": {
+                "id": "SB95294",
+                "firstName": "Stavroula",
+                "lastName": "Boutsidi",
+                "directorate": "1208",
+                "team": null,
+                "role": "MANAGER"
+              },
+              "director": null,
+              "firstExaminer": null,
+              "secondExaminer": null,
+              "chairperson": null,
+              "proposer": {
+                "id": "SB95294",
+                "firstName": "Stavroula",
+                "lastName": "Boutsidi",
+                "directorate": "1208",
+                "team": null,
+                "role": "MANAGER"
+              },
+              "newProposer": {
+                "id": "RS96824",
+                "firstName": "Rodopi",
+                "lastName": "Stenou",
+                "directorate": "1203",
+                "team": null,
+                "role": "DIRECTOR"
+              }
             }
-        },
+          },
           {
             "id": "9c8ea5ac-6d7c-4a73-83c2-923ff53e2aab",
             "type": "comment",
@@ -750,18 +750,18 @@
             "taskKey": "default",
             "actionData": {
               "teamManager": {
-                  "id": "AL96712",
-                  "firstName": "Dipali",
-                  "lastName": "Johanne",
-                  "directorate": null,
-                  "team": null
+                "id": "AL96712",
+                "firstName": "Dipali",
+                "lastName": "Johanne",
+                "directorate": null,
+                "team": null
               },
               "newTeamManager": {
-                  "id": "SR88087",
-                  "firstName": "Sergio",
-                  "lastName": "Richardson",
-                  "directorate": null,
-                  "team": null
+                "id": "SR88087",
+                "firstName": "Sergio",
+                "lastName": "Richardson",
+                "directorate": null,
+                "team": null
               },
               "firstExaminer": null,
               "secondExaminer": null,

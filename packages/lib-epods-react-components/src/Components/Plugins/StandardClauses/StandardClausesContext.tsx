@@ -11,127 +11,127 @@ import { Textarea } from '../../Textarea';
 import { InputOverrides } from 'baseui/input';
 
 export const StandardClausesContent = ({
-	handleClose,
-	handleSave,
-	standardCausesData,
+  handleClose,
+  handleSave,
+  standardCausesData,
 }: StandardClausesContentProps) => {
-	const [value, setValue] = useState('');
+  const [value, setValue] = useState('');
 
-	const [searchText, setSearchText] = useState<string>('');
-	const [selected, setSelected] = useState<StandardClauseItems>();
+  const [searchText, setSearchText] = useState<string>('');
+  const [selected, setSelected] = useState<StandardClauseItems>();
 
-	const [standardClauses, setStandardClauses] = useState(standardCausesData);
-	const [css] = useStyletron();
+  const [standardClauses, setStandardClauses] = useState(standardCausesData);
+  const [css] = useStyletron();
 
-	const handleSaveText = () => {
-		handleSave(selected?.description || '', selected);
-	};
+  const handleSaveText = () => {
+    handleSave(selected?.description || '', selected);
+  };
 
-	const handleChangeSearchInput = (input) => {
-		const subStr = input.target.value;
+  const handleChangeSearchInput = (input) => {
+    const subStr = input.target.value;
 
-		setSearchText(input.target.value || '');
+    setSearchText(input.target.value || '');
 
-		if (!subStr.length) {
-			setStandardClauses(standardCausesData);
-			return;
-		}
+    if (!subStr.length) {
+      setStandardClauses(standardCausesData);
+      return;
+    }
 
-		const sc = standardCausesData.filter((item) => {
-			const values = item.clauses.filter((row) => {
-				return row.title.toLowerCase().includes(subStr);
-			});
-			return !!values.length;
-		});
+    const sc = standardCausesData.filter((item) => {
+      const values = item.clauses.filter((row) => {
+        return row.title.toLowerCase().includes(subStr);
+      });
+      return !!values.length;
+    });
 
-		setStandardClauses([...sc]);
-	};
+    setStandardClauses([...sc]);
+  };
 
-	const radioHandler = (e, index) => {
-		const selectedClause = standardClauses[index].clauses.filter((clause) => clause.id === e.target.value)[0];
-		setSelected(selectedClause);
-		setValue(e.target.value);
-	};
+  const radioHandler = (e, index) => {
+    const selectedClause = standardClauses[index].clauses.filter((clause) => clause.id === e.target.value)[0];
+    setSelected(selectedClause);
+    setValue(e.target.value);
+  };
 
-	return (
-		<div id="standard-clause-parent" data-testid="epods-standard-clauses-context" className="h-100">
-			<div className="d-flex flex-column h-100">
-				<div className="pb-m">
-					<Input
-						id="standard-clause-search-input"
-						aria-label="Search standard clauses"
-						placeholder={'Search standard clauses'}
-						onChange={handleChangeSearchInput}
-						tabIndex={0}
-						value={searchText}
-						iconBefore="search"
-					/>
-				</div>
-				<div
-					className={
-						'pb-l pt-xs px-xs ' +
-						css({
-							overflow: 'auto',
-						})
-					}
-					data-testid="epods-sc-accordion"
-				>
-					{standardClauses.map((item, index) => {
-						return (
-							<div key={item.name}>
-								<StatefulPanel
-									hideSeparator
-									hideBorderRight
-									hideBorderLeft
-									hideBorderTop
-									hideShadow
-									hideHorizontalSpacing
-									title={item.name}
-								>
-									<RadioGroup
-										name="radio-g"
-										value={value}
-										onChange={(e) => radioHandler(e, index)}
-										className={css({ padding: 'var(--epods--space-inset-squish-s)' })}
-										items={item.clauses.map((row) => {
-											return {
-												id: row.id,
-												value: row.id,
-												label: row.title,
-												className: 'pt-xs pb-xs',
-											};
-										})}
-									/>
-								</StatefulPanel>
-							</div>
-						);
-					})}
-				</div>
-				<Textarea
-					readOnly
-					value={selected?.description}
-					aria-label="Selected standard clause"
-					overrides={
-						{
-							Root: {
-								style: {
-									flexGrow: 1,
-								},
-							},
-						} as InputOverrides
-					}
-				/>
-				<DialogFooter id="standard-clause-dialog">
-					<div>
-						<Button className="mr-s" onClick={handleClose} theme="secondary">
-							{'Cancel'}
-						</Button>
-						<Button id="standard-clause-insertBtn" onClick={handleSaveText} disabled={!selected}>
-							{'Insert'}
-						</Button>
-					</div>
-				</DialogFooter>
-			</div>
-		</div>
-	);
+  return (
+    <div id="standard-clause-parent" data-testid="epods-standard-clauses-context" className="h-100">
+      <div className="d-flex flex-column h-100">
+        <div className="pb-m">
+          <Input
+            id="standard-clause-search-input"
+            aria-label="Search standard clauses"
+            placeholder={'Search standard clauses'}
+            onChange={handleChangeSearchInput}
+            tabIndex={0}
+            value={searchText}
+            iconBefore="search"
+          />
+        </div>
+        <div
+          className={
+            'pb-l pt-xs px-xs ' +
+            css({
+              overflow: 'auto',
+            })
+          }
+          data-testid="epods-sc-accordion"
+        >
+          {standardClauses.map((item, index) => {
+            return (
+              <div key={item.name}>
+                <StatefulPanel
+                  hideSeparator
+                  hideBorderRight
+                  hideBorderLeft
+                  hideBorderTop
+                  hideShadow
+                  hideHorizontalSpacing
+                  title={item.name}
+                >
+                  <RadioGroup
+                    name="radio-g"
+                    value={value}
+                    onChange={(e) => radioHandler(e, index)}
+                    className={css({ padding: 'var(--epods--space-inset-squish-s)' })}
+                    items={item.clauses.map((row) => {
+                      return {
+                        id: row.id,
+                        value: row.id,
+                        label: row.title,
+                        className: 'pt-xs pb-xs',
+                      };
+                    })}
+                  />
+                </StatefulPanel>
+              </div>
+            );
+          })}
+        </div>
+        <Textarea
+          readOnly
+          value={selected?.description}
+          aria-label="Selected standard clause"
+          overrides={
+            {
+              Root: {
+                style: {
+                  flexGrow: 1,
+                },
+              },
+            } as InputOverrides
+          }
+        />
+        <DialogFooter id="standard-clause-dialog">
+          <div>
+            <Button className="mr-s" onClick={handleClose} theme="secondary">
+              {'Cancel'}
+            </Button>
+            <Button id="standard-clause-insertBtn" onClick={handleSaveText} disabled={!selected}>
+              {'Insert'}
+            </Button>
+          </div>
+        </DialogFooter>
+      </div>
+    </div>
+  );
 };

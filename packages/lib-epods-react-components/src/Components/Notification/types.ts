@@ -3,11 +3,11 @@ import { BaseCustomProps } from '../../Utilities/types/SharedProps';
 import React from 'react';
 
 export declare const KIND: {
-	readonly info: 'info';
-	readonly positive: 'positive';
-	readonly warning: 'warning';
-	readonly negative: 'negative';
-	readonly neutral: 'neutral';
+  readonly info: 'info';
+  readonly positive: 'positive';
+  readonly warning: 'warning';
+  readonly negative: 'negative';
+  readonly neutral: 'neutral';
 };
 
 /**
@@ -16,49 +16,49 @@ export declare const KIND: {
  * ----------------------------------
  */
 export interface ISharedOwnProps {
-	/**
-	 * Notification text content
-	 */
-	text?: string;
-	/**
-	 * Notification title (bold text)
-	 */
-	title?: string;
-	/**
-	 * Different colors for different notifications.
-	 */
-	theme?: keyof typeof KIND;
-	/**
-	 * Link configuration object
-	 */
-	link?: {
-		text: string;
-		url?: string;
-		action?: (e?) => void;
-	};
-	/**
-	 * Button configuration object
-	 */
-	externalLink?: {
-		text: string;
-		action?: (e?) => void;
-	};
-	/**
-	 * Notification box shadow
-	 */
-	shadow?: boolean;
-	/**
-	 * Disable tooltip of clear input
-	 */
-	disableClearTooltip?: boolean;
-	/**
-	 * Children of the notification
-	 */
-	children?: React.ReactNode;
-	/**
-	 * Hides notification icon
-	 */
-	showIcon?: boolean;
+  /**
+   * Notification text content
+   */
+  text?: string;
+  /**
+   * Notification title (bold text)
+   */
+  title?: string;
+  /**
+   * Different colors for different notifications.
+   */
+  theme?: keyof typeof KIND;
+  /**
+   * Link configuration object
+   */
+  link?: {
+    text: string;
+    url?: string;
+    action?: (e?) => void;
+  };
+  /**
+   * Button configuration object
+   */
+  externalLink?: {
+    text: string;
+    action?: (e?) => void;
+  };
+  /**
+   * Notification box shadow
+   */
+  shadow?: boolean;
+  /**
+   * Disable tooltip of clear input
+   */
+  disableClearTooltip?: boolean;
+  /**
+   * Children of the notification
+   */
+  children?: React.ReactNode;
+  /**
+   * Hides notification icon
+   */
+  showIcon?: boolean;
 }
 
 // External libraries props shared between smart and dummy

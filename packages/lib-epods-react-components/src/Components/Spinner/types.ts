@@ -1,19 +1,19 @@
 import React from 'react';
 import { BaseCustomProps } from '../../Utilities/types/SharedProps';
 
-export declare const TSize : {
-	'small': 'small',
-	'medium':'medium',
-	'large': 'large'
-}
+export declare const TSize: {
+  small: 'small';
+  medium: 'medium';
+  large: 'large';
+};
 
-export declare const TTheme : {
-	'default': 'default',
-	'warning': 'warning',
-	'success': 'success',
-	'error': 'error',
-	'inherit':'inherit'
-}
+export declare const TTheme: {
+  default: 'default';
+  warning: 'warning';
+  success: 'success';
+  error: 'error';
+  inherit: 'inherit';
+};
 
 /**
  * ---------------------------------
@@ -21,22 +21,22 @@ export declare const TTheme : {
  * ----------------------------------
  */
 export interface ISharedOwnProps {
-	/**
-	 * Size attribute.
-	 */
-	size?: keyof typeof TSize;
-	/**
-	 * Theme attribute.
-	 */
-	theme?: keyof typeof TTheme;
-	customSize?: string;
-	customWidth?: string;
-	customTrackColor?: string;
-	customActiveColor?: string;
-	/**
-	 * Show/hide loading label text.
-	 */
-	loadingText?: boolean;
+  /**
+   * Size attribute.
+   */
+  size?: keyof typeof TSize;
+  /**
+   * Theme attribute.
+   */
+  theme?: keyof typeof TTheme;
+  customSize?: string;
+  customWidth?: string;
+  customTrackColor?: string;
+  customActiveColor?: string;
+  /**
+   * Show/hide loading label text.
+   */
+  loadingText?: boolean;
 }
 
 export type ISharedExternalProps = {}; // External libraries props shared between smart and dummy

@@ -9,16 +9,15 @@ import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
 import { Primary, ArgsTable, PRIMARY_STORY } from '@storybook/addon-docs';
 import { useStyletron } from '../../../Themes';
 
-
 export default {
-	title: 'Information/List/Behaviours/Checkboxes',
-	component: List,
-	argTypes: {},
-	parameters: {
-		docs: {
-			source: {
-				type: 'code',
-				code: `export const Example = () => {
+  title: 'Information/List/Behaviours/Checkboxes',
+  component: List,
+  argTypes: {},
+  parameters: {
+    docs: {
+      source: {
+        type: 'code',
+        code: `export const Example = () => {
 	return (
 		<List
 			styleListContainer={{
@@ -34,52 +33,52 @@ export default {
 			]}
 		/>
 	);
-};`
-			},
-			page: () => (
-				<div className="docstable">
-					<style>{playgroundStyles}</style>
-					<Primary />
-				</div>
-			),
-		},
-	},
+};`,
+      },
+      page: () => (
+        <div className="docstable">
+          <style>{playgroundStyles}</style>
+          <Primary />
+        </div>
+      ),
+    },
+  },
 };
 
 export const Checkboxes = () => {
-	const initialState = [
-		{ id: 1, label: 'Item One', checked: true },
-		{ id: 2, label: 'Item Two', checked: true },
-		{ id: 3, label: 'Item Three', checked: false },
-		{ id: 4, label: 'Item Four', checked: true },
-	];
+  const initialState = [
+    { id: 1, label: 'Item One', checked: true },
+    { id: 2, label: 'Item Two', checked: true },
+    { id: 3, label: 'Item Three', checked: false },
+    { id: 4, label: 'Item Four', checked: true },
+  ];
 
-	const [items, setItems] = React.useState<TItem[]>(initialState);
+  const [items, setItems] = React.useState<TItem[]>(initialState);
 
-	return (
-		<List
-			styleListContainer={{
-				width: '300px',
-				backgroundColor: 'var(--epods--color-bg)',
-			}}
-			onItemSelect={(data: any) => {
-				const { item } = data;
+  return (
+    <List
+      styleListContainer={{
+        width: '300px',
+        backgroundColor: 'var(--epods--color-bg)',
+      }}
+      onItemSelect={(data: any) => {
+        const { item } = data;
 
-				const newArrayState = items.map(localItem => {
-					if (localItem.id !== item.id) {
-						return localItem;
-					}
+        const newArrayState = items.map((localItem) => {
+          if (localItem.id !== item.id) {
+            return localItem;
+          }
 
-					return {
-						...localItem,
-						checked: !item.checked,
-					};
-				});
+          return {
+            ...localItem,
+            checked: !item.checked,
+          };
+        });
 
-				setItems(newArrayState);
-			}}
-			items={items}
-			multiselect
-		/>
-	);
+        setItems(newArrayState);
+      }}
+      items={items}
+      multiselect
+    />
+  );
 };

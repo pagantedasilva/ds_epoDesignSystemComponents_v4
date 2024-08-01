@@ -1,28 +1,28 @@
 {
-	"name": "@epo/epods-ckeditor-component",
-	"version": "4.0.0",
-	"description": "",
-	"private": false,
-	"main": "lib/index.js",
-	"files": [
-		"lib"
-	],
-	"browser": {
-		"index.js": "lib/index.js"
-	},
-	"types": "lib/index.d.ts",
-	"scripts": {
-		"build-prod": "npm run import-css && npm run export-editor && rollup --config rollup.config.js",
-		"import-css": "node scripts/import-css.js",
-		"export-editor": "node scripts/export-editor.js",
-		"prepublishOnly": "npm run build-prod"
-	},
-	"dependencies": {
-		"@epo/epods-ckeditor-build": "*",
-		"@epo/epods-react-components": "*"
-	},
-	"peerDependencies": {
-		"react": ">= 16.8.0 < 19",
-		"react-dom": ">= 16.8.0 < 19"
-	}
+  "name": "@epo/epods-ckeditor-component",
+  "version": "4.0.0",
+  "description": "",
+  "private": false,
+  "main": "lib/index.js",
+  "files": [
+    "lib"
+  ],
+  "browser": {
+    "index.js": "lib/index.js"
+  },
+  "types": "lib/index.d.ts",
+  "scripts": {
+    "build-prod": "npm run import-css && npm run export-editor && rollup --config rollup.config.js",
+    "import-css": "node scripts/import-css.js",
+    "export-editor": "node scripts/export-editor.js",
+    "prepublishOnly": "npm run build-prod"
+  },
+  "dependencies": {
+    "@epo/epods-ckeditor-build": "*",
+    "@epo/epods-react-components": "*"
+  },
+  "peerDependencies": {
+    "react": ">= 16.8.0 < 19",
+    "react-dom": ">= 16.8.0 < 19"
+  }
 }

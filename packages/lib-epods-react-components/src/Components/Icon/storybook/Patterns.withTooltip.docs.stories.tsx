@@ -6,34 +6,34 @@ import { Tooltip } from '../../Tooltip';
 import { IIcon } from '../types';
 
 export default {
-	title: 'Basics/Iconography/Patterns/With Tooltip',
-	component: MIcon,
-	argTypes: {
-		icon: { table: { category: 'Options' } },
-		size: { table: { category: 'Options' } },
-		color: { table: { category: 'Options' } },
-		...getStorybookBaseTableConfig,
-		...getStorybookFormTableConfig,
-	},
-	parameters: {
-		layout: 'centered',
-		docs: {
-			source: {
-				// type: 'code' // It shows all code of story not only the badge definition
-			},
-			description: {
-				component: '',
-			},
-		},
-	},
+  title: 'Basics/Iconography/Patterns/With Tooltip',
+  component: MIcon,
+  argTypes: {
+    icon: { table: { category: 'Options' } },
+    size: { table: { category: 'Options' } },
+    color: { table: { category: 'Options' } },
+    ...getStorybookBaseTableConfig,
+    ...getStorybookFormTableConfig,
+  },
+  parameters: {
+    layout: 'centered',
+    docs: {
+      source: {
+        // type: 'code' // It shows all code of story not only the badge definition
+      },
+      description: {
+        component: '',
+      },
+    },
+  },
 };
 
 export const WithTooltip = ({ ...args }: IIcon) => {
-	return (
-		<Tooltip content="Hello :)" placement="bottom">
-			<span>
-				<MIcon tabindex={0} {...args} icon="warning"></MIcon>
-			</span>
-		</Tooltip>
-	);
+  return (
+    <Tooltip content="Hello :)" placement="bottom">
+      <span>
+        <MIcon tabindex={0} {...args} icon="warning"></MIcon>
+      </span>
+    </Tooltip>
+  );
 };

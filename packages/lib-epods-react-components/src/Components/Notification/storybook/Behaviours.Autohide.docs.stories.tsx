@@ -6,30 +6,30 @@ import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
 import { Notification, NotificationProps } from '..';
 
 export default {
-	title: 'Overlays/Notification/Behaviours/Autohide',
-	component: Notification,
-	parameters: {
-		docs: {
-			page: () => (
-				<div className="docstable">
-					<style>{playgroundStyles}</style>
-					<Primary />
-				</div>
-			),
-		},
-	},
+  title: 'Overlays/Notification/Behaviours/Autohide',
+  component: Notification,
+  parameters: {
+    docs: {
+      page: () => (
+        <div className="docstable">
+          <style>{playgroundStyles}</style>
+          <Primary />
+        </div>
+      ),
+    },
+  },
 };
 
 export const Autohide = ({
-	text = 'User communication coming from the system or from another user, i.e., inbox message',
-	externalLink = { text: 'Take action', action: () => alert('click') },
-	link = { text: 'Open page', url: 'javascript:void(0)' },
-	...args
+  text = 'User communication coming from the system or from another user, i.e., inbox message',
+  externalLink = { text: 'Take action', action: () => alert('click') },
+  link = { text: 'Open page', url: 'javascript:void(0)' },
+  ...args
 }: NotificationProps) => (
-	<Notification
-		text={'Here is a clear explanation of the message props: autohide'}
-		theme="info"
-		externalLink={{ text: 'Take action', action: () => alert('click') }}
-		link={{ text: 'Open page', url: 'javascript:void(0)' }}
-	/>
+  <Notification
+    text={'Here is a clear explanation of the message props: autohide'}
+    theme="info"
+    externalLink={{ text: 'Take action', action: () => alert('click') }}
+    link={{ text: 'Open page', url: 'javascript:void(0)' }}
+  />
 );

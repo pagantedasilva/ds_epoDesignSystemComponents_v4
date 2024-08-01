@@ -6,50 +6,50 @@ import { FormControl } from '../../Form-control';
 import { ISmartProps, Value } from '../types';
 
 export default {
-	title: 'Forms/Dropdown/Patterns/Popover Enhancer',
-	component: Dropdown,
-	parameters: {
-		docs: {
-			page: () => (
-				<div className="docstable">
-					<style>{playgroundStyles}</style>
-					<Primary />
-				</div>
-			),
-		},
-	},
+  title: 'Forms/Dropdown/Patterns/Popover Enhancer',
+  component: Dropdown,
+  parameters: {
+    docs: {
+      page: () => (
+        <div className="docstable">
+          <style>{playgroundStyles}</style>
+          <Primary />
+        </div>
+      ),
+    },
+  },
 };
 
 export const PopoverEnhancer = (args: ISmartProps) => {
-	const [value, setValue] = useState<Value>([{ label: 'Azure', id: '#F0FFFF' }]);
-	return (
-		<div style={{ width: '400px', height: '260px' }}>
-			<FormControl
-				caption="Optional help text"
-				label={
-					<>
-						Dropdown example <span className="regular">(optional)</span>
-					</>
-				}
-			>
-				<Dropdown
-					labelKey="label"
-					id="dynamicId-201"
-					valueKey="id"
-					searchable={false}
-					clearable={false}
-					value={value}
-					onChange={(params) => setValue(params.value)}
-					options={[
-						{ label: 'Aqua', id: '#00FFFF' },
-						{ label: 'Aquamarine', id: '#7FFFD4' },
-						{ label: 'Azure', id: '#F0FFFF' },
-						{ label: 'Beige', id: '#F5F5DC' },
-					]}
-					dropdownTopElement={<p className="border rounded bg-canvas p-m m-s">Top placeholder</p>}
-					dropdownBottomElement={<p className="border rounded bg-canvas p-m m-s">Bottom placeholder</p>}
-				/>
-			</FormControl>
-		</div>
-	);
+  const [value, setValue] = useState<Value>([{ label: 'Azure', id: '#F0FFFF' }]);
+  return (
+    <div style={{ width: '400px', height: '260px' }}>
+      <FormControl
+        caption="Optional help text"
+        label={
+          <>
+            Dropdown example <span className="regular">(optional)</span>
+          </>
+        }
+      >
+        <Dropdown
+          labelKey="label"
+          id="dynamicId-201"
+          valueKey="id"
+          searchable={false}
+          clearable={false}
+          value={value}
+          onChange={(params) => setValue(params.value)}
+          options={[
+            { label: 'Aqua', id: '#00FFFF' },
+            { label: 'Aquamarine', id: '#7FFFD4' },
+            { label: 'Azure', id: '#F0FFFF' },
+            { label: 'Beige', id: '#F5F5DC' },
+          ]}
+          dropdownTopElement={<p className="border rounded bg-canvas p-m m-s">Top placeholder</p>}
+          dropdownBottomElement={<p className="border rounded bg-canvas p-m m-s">Bottom placeholder</p>}
+        />
+      </FormControl>
+    </div>
+  );
 };

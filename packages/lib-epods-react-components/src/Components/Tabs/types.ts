@@ -2,28 +2,28 @@ import { TabsProps } from 'baseui/tabs-motion';
 import { ReactNode } from 'react';
 import { BaseCustomProps } from '../../Utilities/types/SharedProps';
 
-export declare const TType : {
-	select: 'select',
-	search: 'search',
-}
+export declare const TType: {
+  select: 'select';
+  search: 'search';
+};
 
-export declare const Size : {
-	default: 'default',
-	compact: 'compact',
-	large: 'large',
-	mini: 'mini'
+export declare const Size: {
+  default: 'default';
+  compact: 'compact';
+  large: 'large';
+  mini: 'mini';
 };
 
 export type TSize = keyof typeof Size | string;
 
 export type TItem = {
-	content?: ReactNode;
-	value: string;
-	title: ReactNode;
-	allowed?: boolean;
-	disabled?: boolean;
-	size?: TSize;
-	icon?: ReactNode;
+  content?: ReactNode;
+  value: string;
+  title: ReactNode;
+  allowed?: boolean;
+  disabled?: boolean;
+  size?: TSize;
+  icon?: ReactNode;
 };
 
 /**
@@ -32,18 +32,18 @@ export type TItem = {
  * ----------------------------------
  */
 export interface ISharedOwnProps {
-	children?: ReactNode;
-	items?: TItem[];
-	fill?: string;
-	arrows?: boolean;
-	initTab?: number;
-	reverse?: boolean;
-	headerColor?: boolean;
-	className?: string;
-	fitTabs?: boolean;
-	noUnderline?: boolean;
-	size?: TSize;
-	onTabChange?: ({ activeKey }: { activeKey: React.Key }) => void;
+  children?: ReactNode;
+  items?: TItem[];
+  fill?: string;
+  arrows?: boolean;
+  initTab?: number;
+  reverse?: boolean;
+  headerColor?: boolean;
+  className?: string;
+  fitTabs?: boolean;
+  noUnderline?: boolean;
+  size?: TSize;
+  onTabChange?: ({ activeKey }: { activeKey: React.Key }) => void;
 }
 
 export interface ITabsPropsLite extends Omit<TabsProps, 'children' | 'size'> {}

@@ -2,17 +2,17 @@ import { RadioGroupProps } from 'baseui/radio';
 import { BaseCustomFormProps } from '../../Utilities/types/SharedProps';
 
 export type IItemType = {
-	label: string;
-	value: string;
-	description?: string;
-	disabled?: boolean;
+  label: string;
+  value: string;
+  description?: string;
+  disabled?: boolean;
 };
 
-export declare const Size : {
-	readonly default: "default",
-	readonly compact: "compact",
-	readonly mini: "mini",
-	readonly large: "large",
+export declare const Size: {
+  readonly default: 'default';
+  readonly compact: 'compact';
+  readonly mini: 'mini';
+  readonly large: 'large';
 };
 
 /**
@@ -30,23 +30,23 @@ export type TAlign = 'horizontal' | 'vertical';
  * ----------------------------------
  */
 export interface ISharedOwnProps {
-	/**
-	 * Array of radio button components
-	 */
-	items?: IItemType[];
-	/**
-	 * How to position radio buttons in the group
-	 */
-	align?: TAlign;
-	legend?: string;
-	/**
-	 * Sizes of the radios in the group
-	 */
-	size?: TSize;
-	/**
-	 * Controls how the text is displayed: either truncated or wrapped into multiple lines
-	 */
-	textDisplayMode?: TTextDisplayMode;
+  /**
+   * Array of radio button components
+   */
+  items?: IItemType[];
+  /**
+   * How to position radio buttons in the group
+   */
+  align?: TAlign;
+  legend?: string;
+  /**
+   * Sizes of the radios in the group
+   */
+  size?: TSize;
+  /**
+   * Controls how the text is displayed: either truncated or wrapped into multiple lines
+   */
+  textDisplayMode?: TTextDisplayMode;
 }
 
 // External libraries props shared between smart and dummy

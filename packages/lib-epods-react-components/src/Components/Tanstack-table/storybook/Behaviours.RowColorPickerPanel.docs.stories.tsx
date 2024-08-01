@@ -1,11 +1,5 @@
 import React, { useEffect, useCallback, useMemo, useState } from 'react';
-import {
-  ColumnDef,
-  flexRender,
-  getCoreRowModel,
-  useReactTable,
-  Row,
-} from '@tanstack/react-table';
+import { ColumnDef, flexRender, getCoreRowModel, useReactTable, Row } from '@tanstack/react-table';
 
 import { Button } from '../../Button';
 import { Popover } from '../../Popover';
@@ -80,11 +74,7 @@ interface RowColorPickerPanelProps {
   onChangeColor: (taskKey: string, color: string) => void;
 }
 
-const RowColorPickerPanel: React.FC<RowColorPickerPanelProps> = ({
-  taskKeys,
-  rowColors,
-  onChangeColor,
-}) => {
+const RowColorPickerPanel: React.FC<RowColorPickerPanelProps> = ({ taskKeys, rowColors, onChangeColor }) => {
   const [isOpenPopover, setIsOpenPopover] = useState<boolean>(false);
   const [selectedColors, setSelectedColors] = useState<{ [key: string]: string }>({});
 
@@ -200,9 +190,7 @@ function GenericTable<T>({ columns, items, onRowClick }: GenericTableProps<T>) {
   const handleKeyDown = useCallback(
     (event: KeyboardEvent) => {
       if (event.key === 'ArrowDown') {
-        setFocusedRowIndex((prevIndex) =>
-          prevIndex === null ? 0 : Math.min(prevIndex + 1, rows.length - 1)
-        );
+        setFocusedRowIndex((prevIndex) => (prevIndex === null ? 0 : Math.min(prevIndex + 1, rows.length - 1)));
       } else if (event.key === 'ArrowUp') {
         setFocusedRowIndex((prevIndex) => (prevIndex === null ? 0 : Math.max(prevIndex - 1, 0)));
       } else if (event.key === 'Enter' && focusedRowIndex !== null) {
@@ -346,8 +334,8 @@ function GenericTable<T>({ columns, items, onRowClick }: GenericTableProps<T>) {
                     backgroundColor: isActive
                       ? 'var(--epods--color-bg-active)'
                       : isFocussed
-                      ? 'var(--epods--color-bg-hover)'
-                      : rowColor,
+                        ? 'var(--epods--color-bg-hover)'
+                        : rowColor,
                     color: getContrastingTextColor(rowColor),
                   }}
                   tabIndex={0}

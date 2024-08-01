@@ -8,34 +8,34 @@ import { overrides as customOverrides } from './overrides';
 import { mergeOverrides } from 'baseui';
 
 export const View = React.forwardRef((props: IDummyProps, ref) => {
-	const {
-		headerEllipsis,
-		overrides,
-		hideHeader,
-		expanded,
-		headerBackground,
-		hideSeparator,
-		contentStyles,
-		contentProps,
-		...rest
-	} = props;
-	return (
-		<Card
-			{...rest}
-			title={true}
-			overrides={overrides ? mergeOverrides(customOverrides(props, ref), overrides) : customOverrides(props, ref)}
-		>
-			{props.children}
-		</Card>
-	);
+  const {
+    headerEllipsis,
+    overrides,
+    hideHeader,
+    expanded,
+    headerBackground,
+    hideSeparator,
+    contentStyles,
+    contentProps,
+    ...rest
+  } = props;
+  return (
+    <Card
+      {...rest}
+      title={true}
+      overrides={overrides ? mergeOverrides(customOverrides(props, ref), overrides) : customOverrides(props, ref)}
+    >
+      {props.children}
+    </Card>
+  );
 });
 
 export const CardFooter = styled('div', () => {
-	return {
-		display: 'flex',
-		justifyContent: 'space-between',
-		alignItems: 'center',
-		marginTop: 'var(--epods--space-inset-m)',
-		width: '100%',
-	};
+  return {
+    display: 'flex',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    marginTop: 'var(--epods--space-inset-m)',
+    width: '100%',
+  };
 });

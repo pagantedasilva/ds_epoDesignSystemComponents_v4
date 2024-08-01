@@ -6,9 +6,7 @@ import { SidebarGroup as _SidebarGroup } from './viewSidebarGroup';
 import { SidebarItem as _SidebarItem } from './viewSidebarItem';
 import { SidebarMenuItem as _SidebarMenuItem } from './viewSidebarMenuItem';
 
-import {
-	SidebarSplitItem as _SidebarSplitItem,
-} from './viewSidebarSplitItem';
+import { SidebarSplitItem as _SidebarSplitItem } from './viewSidebarSplitItem';
 
 export type SidebarItemProps = _SidebarItemProps;
 export type SidebarGroupProps = _SidebarGroupProps;

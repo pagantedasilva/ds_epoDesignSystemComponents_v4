@@ -6,13 +6,13 @@ import meta from '../../meta-data.json';
 export type SpinnerProps = Omit<ISmartProps, 'css'>;
 
 export const Spinner = React.forwardRef(({ ...props }: SpinnerProps, ref: any) => {
-	return (
-		<View
-			ref={ref}
-			aria-label="loading"
-			data-epo={`epo-spinner-${meta.version}`}
-			{...{ part: `epo-spinner-${meta.version}` }}
-			{...props}
-		/>
-	);
+  return (
+    <View
+      ref={ref}
+      aria-label="loading"
+      data-epo={`epo-spinner-${meta.version}`}
+      {...{ part: `epo-spinner-${meta.version}` }}
+      {...props}
+    />
+  );
 });

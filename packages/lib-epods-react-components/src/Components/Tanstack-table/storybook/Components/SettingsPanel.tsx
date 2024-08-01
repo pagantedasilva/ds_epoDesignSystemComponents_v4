@@ -4,7 +4,7 @@ import {
   SortableContext,
   verticalListSortingStrategy,
   horizontalListSortingStrategy,
-  arrayMove
+  arrayMove,
 } from '@dnd-kit/sortable';
 import { Button } from '../../../Button';
 import { Popover } from '../../../Popover';
@@ -18,14 +18,20 @@ interface SettingsPanelProps {
   orientation: 'vertical' | 'horizontal';
 }
 
-const SettingsPanel: React.FC<SettingsPanelProps> = ({ allColumns, hiddenColumns, toggleColumnVisibility, reorderColumns, orientation }) => {
+const SettingsPanel: React.FC<SettingsPanelProps> = ({
+  allColumns,
+  hiddenColumns,
+  toggleColumnVisibility,
+  reorderColumns,
+  orientation,
+}) => {
   const [isOpenPopover, setIsOpenPopover] = useState<boolean>(false);
   const [items, setItems] = useState<string[]>([]);
   const fixedColumn = 'select';
 
- useEffect(() => {
-    const filteredColumns = allColumns.filter(column => column.id !== fixedColumn);
-    setItems(filteredColumns.map(column => column.id));
+  useEffect(() => {
+    const filteredColumns = allColumns.filter((column) => column.id !== fixedColumn);
+    setItems(filteredColumns.map((column) => column.id));
   }, [allColumns]);
 
   const sensors = useSensors(
@@ -61,9 +67,9 @@ const SettingsPanel: React.FC<SettingsPanelProps> = ({ allColumns, hiddenColumns
           <DndContext sensors={sensors} onDragEnd={handleDragEnd}>
             <SortableContext items={items} strategy={sortingStrategy}>
               {items.map((id) => {
-                const column = allColumns.find(col => col.id === id);
+                const column = allColumns.find((col) => col.id === id);
                 if (!column) return null;
-                
+
                 return (
                   <SortableItem
                     key={id}

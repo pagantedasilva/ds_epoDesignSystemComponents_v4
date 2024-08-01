@@ -6,42 +6,42 @@ import { Spinner } from '../';
 import { wrappedWithTheme } from '../../../Utilities/test/test-utils';
 
 describe('Spinner component', () => {
-	const SpinnerWithThemeDefault = wrappedWithTheme(<Spinner theme="default" data-testid="epo-spinner"></Spinner>);
+  const SpinnerWithThemeDefault = wrappedWithTheme(<Spinner theme="default" data-testid="epo-spinner"></Spinner>);
 
-	afterEach(cleanup);
-	expect.extend(toHaveNoViolations);
+  afterEach(cleanup);
+  expect.extend(toHaveNoViolations);
 
-	test('has no a11y errors', async () => {
-		const { container } = render(<SpinnerWithThemeDefault />);
-		const results = await axe(container);
-		expect(results).toHaveNoViolations();
-	});
+  test('has no a11y errors', async () => {
+    const { container } = render(<SpinnerWithThemeDefault />);
+    const results = await axe(container);
+    expect(results).toHaveNoViolations();
+  });
 
-	test('is rendered with default theme', () => {
-		const { getByTestId } = render(<SpinnerWithThemeDefault />);
+  test('is rendered with default theme', () => {
+    const { getByTestId } = render(<SpinnerWithThemeDefault />);
 
-		expect(getByTestId('epo-spinner')).toHaveAttribute('theme', 'default');
-	});
+    expect(getByTestId('epo-spinner')).toHaveAttribute('theme', 'default');
+  });
 
-	test('is rendered with error theme', () => {
-		const SpinnerWithTheme = wrappedWithTheme(<Spinner theme="error" data-testid="epo-spinner"></Spinner>);
-		const { getByTestId } = render(<SpinnerWithTheme />);
+  test('is rendered with error theme', () => {
+    const SpinnerWithTheme = wrappedWithTheme(<Spinner theme="error" data-testid="epo-spinner"></Spinner>);
+    const { getByTestId } = render(<SpinnerWithTheme />);
 
-		expect(getByTestId('epo-spinner')).toHaveAttribute('theme', 'error');
-	});
+    expect(getByTestId('epo-spinner')).toHaveAttribute('theme', 'error');
+  });
 
-	test('is rendered with success theme', () => {
-		const SpinnerWithTheme = wrappedWithTheme(<Spinner theme="success" data-testid="epo-spinner"></Spinner>);
+  test('is rendered with success theme', () => {
+    const SpinnerWithTheme = wrappedWithTheme(<Spinner theme="success" data-testid="epo-spinner"></Spinner>);
 
-		const { getByTestId } = render(<SpinnerWithTheme />);
+    const { getByTestId } = render(<SpinnerWithTheme />);
 
-		expect(getByTestId('epo-spinner')).toHaveAttribute('theme', 'success');
-	});
+    expect(getByTestId('epo-spinner')).toHaveAttribute('theme', 'success');
+  });
 
-	test('is rendered with warning theme', () => {
-		const SpinnerWithTheme = wrappedWithTheme(<Spinner theme="warning" data-testid="epo-spinner"></Spinner>);
-		const { getByTestId } = render(<SpinnerWithTheme />);
+  test('is rendered with warning theme', () => {
+    const SpinnerWithTheme = wrappedWithTheme(<Spinner theme="warning" data-testid="epo-spinner"></Spinner>);
+    const { getByTestId } = render(<SpinnerWithTheme />);
 
-		expect(getByTestId('epo-spinner')).toHaveAttribute('theme', 'warning');
-	});
+    expect(getByTestId('epo-spinner')).toHaveAttribute('theme', 'warning');
+  });
 });

@@ -8,32 +8,32 @@ import { Link } from '../../Link';
 import { Button } from '../../Button';
 
 export default {
-	title: 'Drupal/Overlays/Notification/CustomContentAndFooter',
-	component: Notification,
-	parameters: {
-		epo: 'drupal-playground',
-		docs: {
-			page: () => (
-				<div className="docstable">
-					<style>{playgroundStyles}</style>
-					<Primary />
-				</div>
-			),
-		},
-	},
+  title: 'Drupal/Overlays/Notification/CustomContentAndFooter',
+  component: Notification,
+  parameters: {
+    epo: 'drupal-playground',
+    docs: {
+      page: () => (
+        <div className="docstable">
+          <style>{playgroundStyles}</style>
+          <Primary />
+        </div>
+      ),
+    },
+  },
 };
 
 export const Example = () => {
-	const title = 'Notification title';
-	return (
-		<div className="p-m my-0" style={{ height: '280px' }}>
-			<Notification title={title}>
-				<PlaceholderComponent />
-				<NotificationFooter>
-					<Link href="#">Read more</Link>
-					<Button>Go</Button>
-				</NotificationFooter>
-			</Notification>
-		</div>
-	);
+  const title = 'Notification title';
+  return (
+    <div className="p-m my-0" style={{ height: '280px' }}>
+      <Notification title={title}>
+        <PlaceholderComponent />
+        <NotificationFooter>
+          <Link href="#">Read more</Link>
+          <Button>Go</Button>
+        </NotificationFooter>
+      </Notification>
+    </div>
+  );
 };

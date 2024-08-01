@@ -7,39 +7,39 @@ import { Primary } from '@storybook/addon-docs';
 import { Card } from '..';
 
 export default {
-	title: 'Information/Card/Behaviours/Expanded',
-	component: Card,
+  title: 'Information/Card/Behaviours/Expanded',
+  component: Card,
 
-	parameters: {
-		docs: {
-			page: () => (
-				<div className="docstable">
-					<style>{playgroundStyles}</style>
-					<Primary />
-				</div>
-			),
-		},
-	},
+  parameters: {
+    docs: {
+      page: () => (
+        <div className="docstable">
+          <style>{playgroundStyles}</style>
+          <Primary />
+        </div>
+      ),
+    },
+  },
 };
 
 export const Expanded = () => {
-	return (
-		<div className="p-m pb-l my-0 d-flex flex-wrap">
-			<Card header="Card header" className="m-s">
-				<PlaceholderComponent className="mt-0 mb-0" />
-			</Card>
-			<Card header="Card header" className="m-s">
-				<PlaceholderComponent className="mt-0 mb-0" />
-				<CardFooter>
-					<Button theme="tertiary">Button</Button>
-					<div>
-						<Button theme="secondary" className="mr-s">
-							Button
-						</Button>
-						<Button theme="primary">Button</Button>
-					</div>
-				</CardFooter>
-			</Card>
-		</div>
-	);
+  return (
+    <div className="p-m pb-l my-0 d-flex flex-wrap">
+      <Card header="Card header" className="m-s">
+        <PlaceholderComponent className="mt-0 mb-0" />
+      </Card>
+      <Card header="Card header" className="m-s">
+        <PlaceholderComponent className="mt-0 mb-0" />
+        <CardFooter>
+          <Button theme="tertiary">Button</Button>
+          <div>
+            <Button theme="secondary" className="mr-s">
+              Button
+            </Button>
+            <Button theme="primary">Button</Button>
+          </div>
+        </CardFooter>
+      </Card>
+    </div>
+  );
 };

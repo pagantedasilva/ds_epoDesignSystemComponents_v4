@@ -5,15 +5,15 @@ import { radiogroupOverrides } from './overrides';
 import { mergeOverrides } from 'baseui';
 
 export const View = React.forwardRef((props: IDummyProps, ref: any) => {
-	const { overrides, ...rest } = props;
+  const { overrides, ...rest } = props;
 
-	return (
-		<RadioGroup
-			{...rest}
-			ref={ref}
-			overrides={overrides ? mergeOverrides(radiogroupOverrides(rest), overrides) : radiogroupOverrides(rest)}
-		>
-			{props.children}
-		</RadioGroup>
-	);
+  return (
+    <RadioGroup
+      {...rest}
+      ref={ref}
+      overrides={overrides ? mergeOverrides(radiogroupOverrides(rest), overrides) : radiogroupOverrides(rest)}
+    >
+      {props.children}
+    </RadioGroup>
+  );
 });

@@ -12,7 +12,7 @@ import { STYLES, SidebarSizes, SplitItemSizes, getSize, ACTIVE_BAR_WIDTH, EXPAND
 import { SidebarContext } from './utils';
 
 const ConditionalTooltip = (props) => {
-  const { children, hasTooltip, isCollapsed, tooltipContent } = props
+  const { children, hasTooltip, isCollapsed, tooltipContent } = props;
   if (hasTooltip && isCollapsed) {
     return (
       <Tooltip content={tooltipContent} placement="right">
@@ -85,9 +85,7 @@ const ButtonContent = ({ icon, size, isCollapsed, children, css }) => (
         size={'x-small'}
         className={css({
           ...STYLES.ICON,
-          height:
-            `${SidebarSizes[size || 'default'].lineHeight} !important` ||
-            'var(--epods--line-height-h5)',
+          height: `${SidebarSizes[size || 'default'].lineHeight} !important` || 'var(--epods--line-height-h5)',
           lineHeight: SidebarSizes[size || 'default'].lineHeight || 'var(--epods--line-height-h5)',
           ...(isCollapsed ? {} : STYLES.ICON_WITH_TEXT),
         })}
@@ -98,9 +96,7 @@ const ButtonContent = ({ icon, size, isCollapsed, children, css }) => (
       <div
         className={css({
           ...STYLES.ICON,
-          height:
-            `${SidebarSizes[size || 'default'].lineHeight} !important` ||
-            'var(--epods--line-height-h5)',
+          height: `${SidebarSizes[size || 'default'].lineHeight} !important` || 'var(--epods--line-height-h5)',
           lineHeight: SidebarSizes[size || 'default'].lineHeight || 'var(--epods--line-height-h5)',
           ...(isCollapsed ? {} : STYLES.ICON_WITH_TEXT),
         })}
@@ -148,18 +144,17 @@ const Item = ({
   children,
   css,
   itemRef,
-  ACTIVE_BAR_WIDTH
+  ACTIVE_BAR_WIDTH,
 }) => {
-
   const getBackgroundColor = () => {
     if (disabled) {
-      return 'var(--epods--color-bg-toggle-disabled) !important'
+      return 'var(--epods--color-bg-toggle-disabled) !important';
     } else if (isactive) {
-      return 'var(--epods--color-bg-toggle-active)'
+      return 'var(--epods--color-bg-toggle-active)';
     } else {
-      return 'var(--epods--color-bg-tertiary)'
+      return 'var(--epods--color-bg-tertiary)';
     }
-  }
+  };
 
   return (
     <div
@@ -175,11 +170,7 @@ const Item = ({
       })}
     >
       {/*Left button */}
-      <ConditionalTooltip
-        hasTooltip
-        isCollapsed={isCollapsed}
-        tooltipContent={children}
-      >
+      <ConditionalTooltip hasTooltip isCollapsed={isCollapsed} tooltipContent={children}>
         <Button
           ref={itemRef}
           theme={disabled ? 'primary' : 'toggle-phantom'} // TODO: Simplify when bug with button is fixed
@@ -267,7 +258,7 @@ const Item = ({
         </div>
       )}
     </div>
-  )
+  );
 };
 
 export const SidebarSplitItem: ComponentWithAs<any, SidebarItemProps> = ({
@@ -306,7 +297,7 @@ export const SidebarSplitItem: ComponentWithAs<any, SidebarItemProps> = ({
 
   const leftButtonWidth = useMemo(() => {
     if (isCollapsed || !isSplitted) {
-      return "100%"
+      return '100%';
     } else {
       if (isactive) {
         return `calc(100% - ${EXPANDED_RIGHT_WIDTH - ACTIVE_BAR_WIDTH}px)`;

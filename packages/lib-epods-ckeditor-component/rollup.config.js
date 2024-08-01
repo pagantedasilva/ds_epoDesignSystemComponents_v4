@@ -12,40 +12,40 @@ const clear = require('rollup-plugin-clear');
 const distFolder = 'lib';
 
 export default {
-	input: ['src/Components/Editor/index.tsx'],
-	output: [
-		{
-			dir: distFolder,
-			format: 'cjs',
-			sourcemap: true,
-			name: 'react-lib',
-		},
-	],
-	external: external(),
-	preserveModules: true,
-	plugins: [
-		peerDepsExternal(),
-		postcss({
-			extract: false,
-			modules: true,
-			use: ['sass'],
-		}),
-		commonjs(),
-		typescript({
-			clean: true,
-			useTsconfigDeclarationDir: true,
-		}),
-		sass({
-			insert: true,
-		}),
-		del({
-			targets: '../node_modules',
-			hook: 'buildEnd',
-		}),
-		clear({
-			targets: [distFolder], // required, point out which directories should be cleared.
-			watch: true, // optional, whether clear the directories when rollup recompile on --watch mode. Default: false
-		}),
-		json(),
-	],
+  input: ['src/Components/Editor/index.tsx'],
+  output: [
+    {
+      dir: distFolder,
+      format: 'cjs',
+      sourcemap: true,
+      name: 'react-lib',
+    },
+  ],
+  external: external(),
+  preserveModules: true,
+  plugins: [
+    peerDepsExternal(),
+    postcss({
+      extract: false,
+      modules: true,
+      use: ['sass'],
+    }),
+    commonjs(),
+    typescript({
+      clean: true,
+      useTsconfigDeclarationDir: true,
+    }),
+    sass({
+      insert: true,
+    }),
+    del({
+      targets: '../node_modules',
+      hook: 'buildEnd',
+    }),
+    clear({
+      targets: [distFolder], // required, point out which directories should be cleared.
+      watch: true, // optional, whether clear the directories when rollup recompile on --watch mode. Default: false
+    }),
+    json(),
+  ],
 };

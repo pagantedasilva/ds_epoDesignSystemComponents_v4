@@ -1,48 +1,48 @@
 {
-	"name": "@epo/epods-react-components-corporate",
-	"version": "3.1.68",
-	"private": false,
-	"main": "lib/index.js",
-	"files": [
-		"lib"
-	],
-	"browser": {
-		"index.js": "lib/index.js"
-	},
-	"types": "lib/index.d.ts",
-	"dependencies": {
-		"@epo/epods-react-components": "*"
-	},
-	"peerDependencies": {},
-	"scripts": {
-		"build-css": "rollup --config config-files/rollup-css-only.config.js",
-		"build-prod": "rollup --config config-files/rollup.config.js",
-		"test": "jest --coverage --verbose --env=jsdom --passWithNoTests --no-watchman --maxWorkers=5 --coverage",
-		"test-u": "npm test -- -u",
-		"test:single": "jest Header-next --verbose --env=jsdom --passWithNoTests --updateSnapshot",
-		"test:snapshot": "jest --coverage --env=jsdom --passWithNoTests --no-watchman --maxWorkers=5 --updateSnapshot",
-		"test:watch": "jest --coverage --env=jsdom --passWithNoTests --watch",
-		"storybook": "start-storybook",
-		"storybook-docs": "start-storybook  --docs",
-		"build-storybook": "build-storybook  -c .storybook -o .out",
-		"build-storybook-docs": "build-storybook --docs",
-		"prepublishOnly": "npm run build-prod",
-		"lint": "eslint ./src/Components/Datepicker/** --color --quiet --fix",
-		"tsc": "tsc"
-	},
-	"eslintConfig": {
-		"extends": "react-app"
-	},
-	"browserslist": {
-		"production": [
-			">0.2%",
-			"not dead",
-			"not op_mini all"
-		],
-		"development": [
-			"last 1 chrome version",
-			"last 1 firefox version",
-			"last 1 safari version"
-		]
-	}
+  "name": "@epo/epods-react-components-corporate",
+  "version": "3.1.68",
+  "private": false,
+  "main": "lib/index.js",
+  "files": [
+    "lib"
+  ],
+  "browser": {
+    "index.js": "lib/index.js"
+  },
+  "types": "lib/index.d.ts",
+  "dependencies": {
+    "@epo/epods-react-components": "*"
+  },
+  "peerDependencies": {},
+  "scripts": {
+    "build-css": "rollup --config config-files/rollup-css-only.config.js",
+    "build-prod": "rollup --config config-files/rollup.config.js",
+    "test": "jest --coverage --verbose --env=jsdom --passWithNoTests --no-watchman --maxWorkers=5 --coverage",
+    "test-u": "npm test -- -u",
+    "test:single": "jest Header-next --verbose --env=jsdom --passWithNoTests --updateSnapshot",
+    "test:snapshot": "jest --coverage --env=jsdom --passWithNoTests --no-watchman --maxWorkers=5 --updateSnapshot",
+    "test:watch": "jest --coverage --env=jsdom --passWithNoTests --watch",
+    "storybook": "start-storybook",
+    "storybook-docs": "start-storybook  --docs",
+    "build-storybook": "build-storybook  -c .storybook -o .out",
+    "build-storybook-docs": "build-storybook --docs",
+    "prepublishOnly": "npm run build-prod",
+    "lint": "eslint ./src/Components/Datepicker/** --color --quiet --fix",
+    "tsc": "tsc"
+  },
+  "eslintConfig": {
+    "extends": "react-app"
+  },
+  "browserslist": {
+    "production": [
+      ">0.2%",
+      "not dead",
+      "not op_mini all"
+    ],
+    "development": [
+      "last 1 chrome version",
+      "last 1 firefox version",
+      "last 1 safari version"
+    ]
+  }
 }

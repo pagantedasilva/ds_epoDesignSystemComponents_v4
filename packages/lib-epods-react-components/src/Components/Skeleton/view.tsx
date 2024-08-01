@@ -6,13 +6,13 @@ import { IDummyProps } from './types';
 import { overrides as customOverrides } from './overrides';
 
 export const View = React.forwardRef((props: IDummyProps, ref: any) => {
-	const { overrides, ...rest } = props;
+  const { overrides, ...rest } = props;
 
-	return (
-		<Skeleton
-			{...rest}
-			ref={ref}
-			overrides={overrides ? mergeOverrides(customOverrides(props), overrides) : customOverrides(props)}
-		></Skeleton>
-	);
+  return (
+    <Skeleton
+      {...rest}
+      ref={ref}
+      overrides={overrides ? mergeOverrides(customOverrides(props), overrides) : customOverrides(props)}
+    ></Skeleton>
+  );
 });

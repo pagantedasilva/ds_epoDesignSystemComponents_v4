@@ -6,24 +6,24 @@ import { getStorybookBaseTableConfig } from '../../../Utilities/types/SharedProp
 import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
 
 export default {
-	title: 'Navigation/Breadcrumbs/Variants/Breadcrumbs Responsive',
-	argTypes: {},
+  title: 'Navigation/Breadcrumbs/Variants/Breadcrumbs Responsive',
+  argTypes: {},
 };
 
 export const BreadcrumbsResponsive = ({ displayHomeIcon }: { displayHomeIcon?: boolean }) => {
-	const items = [
-		{ label: 'Home', href: 'javascript:void(0)' },
-		{ label: 'Services', href: 'javascript:void(0)' },
-		{ label: 'Technologies', href: 'javascript:void(0)' },
-		{ label: 'Prices', href: 'javascript:void(0)' },
-		{ label: 'Offers', href: 'javascript:void(0)' },
-		{ label: 'Current' },
-	];
-	const newItems = displayHomeIcon ? [{ home: true, href: 'javascript:void(0)' }, ...items.slice(1)] : items;
+  const items = [
+    { label: 'Home', href: 'javascript:void(0)' },
+    { label: 'Services', href: 'javascript:void(0)' },
+    { label: 'Technologies', href: 'javascript:void(0)' },
+    { label: 'Prices', href: 'javascript:void(0)' },
+    { label: 'Offers', href: 'javascript:void(0)' },
+    { label: 'Current' },
+  ];
+  const newItems = displayHomeIcon ? [{ home: true, href: 'javascript:void(0)' }, ...items.slice(1)] : items;
 
-	return (
-		<div className="p-s">
-			<Breadcrumbs collapsePopover collapse items={newItems}></Breadcrumbs>
-		</div>
-	);
+  return (
+    <div className="p-s">
+      <Breadcrumbs collapsePopover collapse items={newItems}></Breadcrumbs>
+    </div>
+  );
 };

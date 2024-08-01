@@ -4,5 +4,5 @@ import { View } from './view';
 
 export type FileUploadProps = Omit<ISmartProps, 'css'>;
 export const FileUpload = React.forwardRef((props: FileUploadProps, ref: any) => {
-	return <View {...props} ref={ref} />;
+  return <View {...props} ref={ref} />;
 });

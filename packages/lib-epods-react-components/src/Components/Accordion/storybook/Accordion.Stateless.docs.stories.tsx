@@ -3,45 +3,45 @@ import React from 'react';
 import { Panel } from '../../Panel';
 
 export default {
-	title: 'Experimental/Accordion/Stateless',
-	component: StatelessAccordion,
-	argTypes: {
-		accordion: { table: { category: 'Layout' }, control: { type: 'boolean' } },
-	},
+  title: 'Experimental/Accordion/Stateless',
+  component: StatelessAccordion,
+  argTypes: {
+    accordion: { table: { category: 'Layout' }, control: { type: 'boolean' } },
+  },
 };
 export const Stateless = ({ accordion, onChange, ...args }) => {
-	const [_expanded, setExpanded] = React.useState<React.Key[]>(['P1', 'P2']);
+  const [_expanded, setExpanded] = React.useState<React.Key[]>(['P1', 'P2']);
 
-	return (
-		<div style={{ width: '400px', marginLeft: '40px' }}>
-			<StatelessAccordion
-				expanded={_expanded}
-				onChange={({ key, expanded }) => {
-					if (expanded.length === 0) {
-						let _exp = [..._expanded];
-						const index = _exp.indexOf(key);
-						if (index > -1) {
-							// only splice array when item is found
-							_exp.splice(index, 1); // 2nd parameter means remove one item only
-						}
-						setExpanded(_exp);
-					} else {
-						setExpanded([..._expanded, ...expanded]);
-					}
-				}}
-			>
-				<Panel accordionList key="P1" title="Panel 1">
-					Lorem ipsum dolor sit amet, consectetur adipiscing elit.
-				</Panel>
+  return (
+    <div style={{ width: '400px', marginLeft: '40px' }}>
+      <StatelessAccordion
+        expanded={_expanded}
+        onChange={({ key, expanded }) => {
+          if (expanded.length === 0) {
+            let _exp = [..._expanded];
+            const index = _exp.indexOf(key);
+            if (index > -1) {
+              // only splice array when item is found
+              _exp.splice(index, 1); // 2nd parameter means remove one item only
+            }
+            setExpanded(_exp);
+          } else {
+            setExpanded([..._expanded, ...expanded]);
+          }
+        }}
+      >
+        <Panel accordionList key="P1" title="Panel 1">
+          Lorem ipsum dolor sit amet, consectetur adipiscing elit.
+        </Panel>
 
-				<Panel accordionList key="P2" title="Panel 2">
-					Quisque luctus eu sem et pharetra.
-				</Panel>
+        <Panel accordionList key="P2" title="Panel 2">
+          Quisque luctus eu sem et pharetra.
+        </Panel>
 
-				<Panel accordionList key="P3" title="Panel 3">
-					Proin egestas dui sed semper iaculis.
-				</Panel>
-			</StatelessAccordion>
-		</div>
-	);
+        <Panel accordionList key="P3" title="Panel 3">
+          Proin egestas dui sed semper iaculis.
+        </Panel>
+      </StatelessAccordion>
+    </div>
+  );
 };

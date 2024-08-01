@@ -8,83 +8,80 @@ import { SideNavItem } from '../types';
 import { Button } from '../../Button';
 
 export default {
-	title: 'Seed/DrupalWrapper',
-	component: DrupalWrapper,
-	parameters: {
-		docs: {
-			page: () => (
-				<div className="docstable">
-					<style>{playgroundStyles}</style>
-					<Primary />
-				</div>
-			),
-			source: {
-				type: 'code',
-			},
-		},
-	},
+  title: 'Seed/DrupalWrapper',
+  component: DrupalWrapper,
+  parameters: {
+    docs: {
+      page: () => (
+        <div className="docstable">
+          <style>{playgroundStyles}</style>
+          <Primary />
+        </div>
+      ),
+      source: {
+        type: 'code',
+      },
+    },
+  },
 };
 
 export const Example = () => {
-	const ANALYTICS_SIDE_NAV: SideNavItem[] = [
-		{
-			id: '1_ADOPTION_LEVEL',
-			children: 'Adoption level',
-			onClick: () => (location.href = 'https://google.com'),
-			items: [
-				{
-					id: '1.1_TEST',
-					children: 'This is a test',
-					onClick: () => (location.href = 'https://google.com'),
-				},
-			],
-		},
-		{
-			id: '2_LIBRARY_IN_APPS',
-			children: 'Library in Apps',
-			onClick: () => (location.href = 'https://google.com'),
-		},
-		{
-			id: '3_UI_KIT',
-			children: 'UI kit',
-			onClick: () => (location.href = 'https://google.com'),
-			items: [
-				{
-					id: '2.1_TEST',
-					children: 'This is a test',
-					onClick: () => (location.href = 'https://google.com'),
-				},
-				{
-					id: '2.2_TEST',
-					children: 'This is a test',
-					onClick: () => (location.href = 'https://google.com'),
-				},
-			],
-		},
-		{
-			id: '4_WEBSITE',
-			children: 'Webiste',
-			onClick: () => (location.href = 'https://google.com'),
-		},
-	];
+  const ANALYTICS_SIDE_NAV: SideNavItem[] = [
+    {
+      id: '1_ADOPTION_LEVEL',
+      children: 'Adoption level',
+      onClick: () => (location.href = 'https://google.com'),
+      items: [
+        {
+          id: '1.1_TEST',
+          children: 'This is a test',
+          onClick: () => (location.href = 'https://google.com'),
+        },
+      ],
+    },
+    {
+      id: '2_LIBRARY_IN_APPS',
+      children: 'Library in Apps',
+      onClick: () => (location.href = 'https://google.com'),
+    },
+    {
+      id: '3_UI_KIT',
+      children: 'UI kit',
+      onClick: () => (location.href = 'https://google.com'),
+      items: [
+        {
+          id: '2.1_TEST',
+          children: 'This is a test',
+          onClick: () => (location.href = 'https://google.com'),
+        },
+        {
+          id: '2.2_TEST',
+          children: 'This is a test',
+          onClick: () => (location.href = 'https://google.com'),
+        },
+      ],
+    },
+    {
+      id: '4_WEBSITE',
+      children: 'Webiste',
+      onClick: () => (location.href = 'https://google.com'),
+    },
+  ];
 
-	const [activeId, setActiveId] = useState<string>('2_LIBRARY_IN_APPS');
+  const [activeId, setActiveId] = useState<string>('2_LIBRARY_IN_APPS');
 
-	const values: IItems[] = [{ home: true }, { label: 'Services' }, { label: 'Platforms' }, { label: 'Technologies' }];
+  const values: IItems[] = [{ home: true }, { label: 'Services' }, { label: 'Platforms' }, { label: 'Technologies' }];
 
-	return (
-		<DrupalWrapper
-			active="analytics"
-			sideNavigation={{ navigationItems: ANALYTICS_SIDE_NAV, activeItemId: activeId }}
-		>
-			<style>
-				{`body {
+  return (
+    <DrupalWrapper active="analytics" sideNavigation={{ navigationItems: ANALYTICS_SIDE_NAV, activeItemId: activeId }}>
+      <style>
+        {`body {
 					padding: 0 !important
 				}`}
-			</style>
-			<Breadcrumbs className="pt-m p-bm" items={values} />
-			<Button onClick={() => setActiveId('4_WEBSITE')}>Change active</Button>
-			<p>Children</p>
-		</DrupalWrapper>
-	);
+      </style>
+      <Breadcrumbs className="pt-m p-bm" items={values} />
+      <Button onClick={() => setActiveId('4_WEBSITE')}>Change active</Button>
+      <p>Children</p>
+    </DrupalWrapper>
+  );
 };

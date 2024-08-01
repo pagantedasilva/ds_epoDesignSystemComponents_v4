@@ -5,6 +5,5 @@ import { View } from './view';
 export type ListProps = Omit<ISmartProps, 'css'>;
 
 export const List = React.forwardRef((props: ListProps, ref: any) => {
-	return <View {...props} ref={ref}/>;
+  return <View {...props} ref={ref} />;
 });
-

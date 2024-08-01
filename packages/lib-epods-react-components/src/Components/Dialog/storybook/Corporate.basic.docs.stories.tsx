@@ -8,43 +8,43 @@ import { Link } from '../../Link';
 import { DialogBody } from '../view';
 
 export default {
-	title: 'Overlays/Dialog/CorporateCompatibility/Corporate Basic',
-	component: Dialog,
-	parameters: {
-		docs: {
-			page: () => (
-				<div className="docstable">
-					<style>{playgroundStyles}</style>
-					<Primary />
-				</div>
-			),
-		},
-	},
+  title: 'Overlays/Dialog/CorporateCompatibility/Corporate Basic',
+  component: Dialog,
+  parameters: {
+    docs: {
+      page: () => (
+        <div className="docstable">
+          <style>{playgroundStyles}</style>
+          <Primary />
+        </div>
+      ),
+    },
+  },
 };
 
 export const CorporateBasic = () => {
-	const [isOpenFooter, setIsOpenFooter] = useState(false);
-	return (
-		<div className="p-s">
-			<Button onClick={() => setIsOpenFooter(true)}>Open dialog</Button>
-			<Dialog
-				header="Dialog header title"
-				icon={() => null}
-				isOpen={isOpenFooter}
-				onClose={() => setIsOpenFooter(false)}
-				autofocus={false}
-				focusLock={false}
-			>
-				<DialogBody>
-					<PlaceholderComponent />
-				</DialogBody>
-				<DialogFooter>
-					<Link as="button" onClick={() => setIsOpenFooter(false)} className="mr-auto">
-						Read more
-					</Link>
-					<Button onClick={() => setIsOpenFooter(false)}>Next</Button>
-				</DialogFooter>
-			</Dialog>
-		</div>
-	);
+  const [isOpenFooter, setIsOpenFooter] = useState(false);
+  return (
+    <div className="p-s">
+      <Button onClick={() => setIsOpenFooter(true)}>Open dialog</Button>
+      <Dialog
+        header="Dialog header title"
+        icon={() => null}
+        isOpen={isOpenFooter}
+        onClose={() => setIsOpenFooter(false)}
+        autofocus={false}
+        focusLock={false}
+      >
+        <DialogBody>
+          <PlaceholderComponent />
+        </DialogBody>
+        <DialogFooter>
+          <Link as="button" onClick={() => setIsOpenFooter(false)} className="mr-auto">
+            Read more
+          </Link>
+          <Button onClick={() => setIsOpenFooter(false)}>Next</Button>
+        </DialogFooter>
+      </Dialog>
+    </div>
+  );
 };

@@ -4,47 +4,47 @@ import React from 'react';
 
 // Dummy and Smart shared props
 export interface ISharedOwnProps {
-	/**
-	 * An icon rendered at the start of the input
-	 */
-	iconBefore?: string;
-	/**
-	 * An icon rendered at the end of the input
-	 */
-	iconAfter?: string;
-	/**
-	 * Renders component in readonly state
-	 */
-	readOnly?: boolean;
-	/**
-	 * Sets the className property
-	 */
-	className?: string;
-	/**
-	 * Sets the tabindex attribute
-	 */
-	tabIndex?: number;
-	/**
-	 * Warning
-	 */
-	warning?: boolean;
-	/**
-	 * Size
-	 */
-	size?: 'mini' | 'compact' | 'default' | 'large' | undefined;
-	/**
-	 * Displays the flag of the country
-	 */
-	withFlag?: boolean;
+  /**
+   * An icon rendered at the start of the input
+   */
+  iconBefore?: string;
+  /**
+   * An icon rendered at the end of the input
+   */
+  iconAfter?: string;
+  /**
+   * Renders component in readonly state
+   */
+  readOnly?: boolean;
+  /**
+   * Sets the className property
+   */
+  className?: string;
+  /**
+   * Sets the tabindex attribute
+   */
+  tabIndex?: number;
+  /**
+   * Warning
+   */
+  warning?: boolean;
+  /**
+   * Size
+   */
+  size?: 'mini' | 'compact' | 'default' | 'large' | undefined;
+  /**
+   * Displays the flag of the country
+   */
+  withFlag?: boolean;
 }
 
 // External libraries props shared between smart and dummy
 type ISharedExternalProps = PhoneInputProps;
 
 type ISharedProps = ISharedOwnProps &
-	BaseCustomProps &
-	BaseCustomFormProps &
-	Omit<React.ComponentProps<'input'>, 'size' | 'inputMode' | 'error' | 'positive' | 'ref' | 'enterkeyHint'>; //ISharedExternalProps
+  BaseCustomProps &
+  BaseCustomFormProps &
+  Omit<React.ComponentProps<'input'>, 'size' | 'inputMode' | 'error' | 'positive' | 'ref' | 'enterkeyHint'>; //ISharedExternalProps
 
 /**
  * ---------------------------------
@@ -82,13 +82,13 @@ export interface IDummyOwnProps {}
 export interface IHandlers {}
 
 export interface IOvveridesProps {
-	props: IDummyProps,
-	css: any,
-	mountNodeRef: React.RefObject<any>,
-	combinedRef: React.RefObject<any>,
-	dataProps: any,
-	dataAria: any,
-	noDataAriaProps: any,
-	IOverrides: any,
-	flagOverrides: any,
+  props: IDummyProps;
+  css: any;
+  mountNodeRef: React.RefObject<any>;
+  combinedRef: React.RefObject<any>;
+  dataProps: any;
+  dataAria: any;
+  noDataAriaProps: any;
+  IOverrides: any;
+  flagOverrides: any;
 }

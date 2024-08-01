@@ -9,14 +9,14 @@ import { argTypes } from './argTypes';
 import { LayerTooltipProps } from '../types';
 
 const meta: Meta<LayerTooltipProps> = {
-	title: 'Experimental/Layer Tooltip Demo',
-	component: LayerTooltip,
-	argTypes: argTypes,
-	parameters: {
-		docs: {
-			source: {
-				type: 'code', // It shows all code of story not only the button definition
-				code: `<div style={{ margin: '125px auto 125px 500px' }}>
+  title: 'Experimental/Layer Tooltip Demo',
+  component: LayerTooltip,
+  argTypes: argTypes,
+  parameters: {
+    docs: {
+      source: {
+        type: 'code', // It shows all code of story not only the button definition
+        code: `<div style={{ margin: '125px auto 125px 500px' }}>
 				<LayerTooltip {...args} content={
 					<Paragraph size={args.size} className="m-0 text-inverted">
 						Tether component provides a behavior where its content positioned relatively to a provided anchor element.
@@ -26,33 +26,36 @@ const meta: Meta<LayerTooltipProps> = {
 					</Button>
 				</LayerTooltip>
 			</div>`,
-			},
-			page: () => (
-				<div className="docstable">
-					<style>{playgroundStyles}</style>
-					<Primary />
-					<ArgsTable story={PRIMARY_STORY} />
-				</div>
-			),
-		},
-	},
-	render: ({ ...args }: LayerTooltipProps) => (
-		<div style={{ margin: '125px auto 125px 500px' }}>
-			<LayerTooltip {...args} content={
-				<Paragraph size={args.size} className="m-0 text-inverted">
-					Tether component provides a behavior where its content positioned relatively to a provided anchor element.
-				</Paragraph>} >
-				<Button ellipsis onClick={() => alert("Button event")}>
-					Hover me
-				</Button>
-			</LayerTooltip>
-		</div>
-	),
+      },
+      page: () => (
+        <div className="docstable">
+          <style>{playgroundStyles}</style>
+          <Primary />
+          <ArgsTable story={PRIMARY_STORY} />
+        </div>
+      ),
+    },
+  },
+  render: ({ ...args }: LayerTooltipProps) => (
+    <div style={{ margin: '125px auto 125px 500px' }}>
+      <LayerTooltip
+        {...args}
+        content={
+          <Paragraph size={args.size} className="m-0 text-inverted">
+            Tether component provides a behavior where its content positioned relatively to a provided anchor element.
+          </Paragraph>
+        }
+      >
+        <Button ellipsis onClick={() => alert('Button event')}>
+          Hover me
+        </Button>
+      </LayerTooltip>
+    </div>
+  ),
 };
 export default meta;
 type Story = StoryObj<LayerTooltipProps>;
 
 export const LayerTooltipDemo: Story = {
-	args: {
-	},
+  args: {},
 };

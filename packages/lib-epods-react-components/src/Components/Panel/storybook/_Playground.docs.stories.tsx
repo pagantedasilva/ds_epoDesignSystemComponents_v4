@@ -8,35 +8,35 @@ import { examplesJson, infoDescription } from './config/DocsConfig';
 import { argTypes } from './config/argTypes';
 
 export default {
-	title: 'Information/Panel',
-	component: StatefulPanel,
-	argTypes: argTypes,
-	args: {
-		story: 'prod',
-	},
-	parameters: {
-		...Decorator(Primary, ArgsTable, PRIMARY_STORY, examplesJson, infoDescription, argTypes),
-	},
+  title: 'Information/Panel',
+  component: StatefulPanel,
+  argTypes: argTypes,
+  args: {
+    story: 'prod',
+  },
+  parameters: {
+    ...Decorator(Primary, ArgsTable, PRIMARY_STORY, examplesJson, infoDescription, argTypes),
+  },
 };
 
 export const PlaygroundLite = ({
-	title = 'Panel header',
-	expanded = true,
-	onClick,
-	onKeyDown,
-	...args
+  title = 'Panel header',
+  expanded = true,
+  onClick,
+  onKeyDown,
+  ...args
 }: PanelProps) => {
-	return (
-		<div
-			className="p-m my-0"
-			style={{
-				width: '500px',
-				height: '250px',
-			}}
-		>
-			<StatefulPanel {...args} title={title}>
-				<PlaceholderComponent className="mt-0 mb-0" />
-			</StatefulPanel>
-		</div>
-	);
+  return (
+    <div
+      className="p-m my-0"
+      style={{
+        width: '500px',
+        height: '250px',
+      }}
+    >
+      <StatefulPanel {...args} title={title}>
+        <PlaceholderComponent className="mt-0 mb-0" />
+      </StatefulPanel>
+    </div>
+  );
 };

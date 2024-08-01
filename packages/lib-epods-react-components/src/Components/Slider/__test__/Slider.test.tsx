@@ -44,12 +44,12 @@ describe('Slider component', () => {
 
   test('is rendered and disabled', () => {
     const SliderDisabledWithTheme = wrappedWithTheme(
-      <Slider data-testid="epo-slider-disabled" disabled value={[15]} />,
+      <Slider data-testid="epo-slider-disabled" disabled value={[15]} />
     );
     render(<SliderDisabledWithTheme />);
     const slider = screen.getByLabelText('slider-thumb');
 
-	expect(slider).toHaveAttribute('disabled');
+    expect(slider).toHaveAttribute('disabled');
   });
 
   test('is rendered with range', () => {

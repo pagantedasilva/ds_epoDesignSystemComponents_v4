@@ -1,9 +1,9 @@
 import React from 'react';
 //w-lg-16-24 mx-auto
 const Story = () => (
-	<div className="p-m mx-auto">
-		<style>
-			{`
+  <div className="p-m mx-auto">
+    <style>
+      {`
             .bd-example-border-utils [class^="border"] {
                 display: inline-block;
                 width: 50px;
@@ -39,103 +39,101 @@ const Story = () => (
                     line-height: 28px;
             }
             `}
-		</style>
-		<h2>Micro-frontend Architecture</h2>
-		<hr />
-		<p>
-			<strong>Micro Frontend</strong>&nbsp;is a micro service approach to front end web development. The concept
-			of&nbsp;<strong>Micro Frontend</strong>&nbsp;is to think about a web application as a&nbsp;
-			<strong>composition of features</strong>&nbsp;owned by different&nbsp;<strong>independent teams</strong>. So
-			every team in the&nbsp;company can be truly cross-functional and have an end-to-end autonomous deployment,
-			decreasing the time to market for the features to be developed.&nbsp;
-		</p>
-		<p>
-			The micro frontend implementation&nbsp;can vary, but one approach that is widely spread is by using Web
-			Components.
-		</p>
-		<p>&nbsp;</p>
-		<h2>Web components</h2>
-		<hr />
-		<p>
-			Web components are low-level browser API that helps us to extend the browser with new components, they
-			provide us a standard interface for defining new components. Web components have a standard way of creating
-			components that use HTML and DOM API that every other front end framework uses and a common way of receiving
-			and sending data using props and events.
-		</p>
-		<p>
-			A more simple definition to Web&nbsp;Components is that it is a&nbsp;technology that lets you create atomic
-			UI elements with any tooling you want, and then share it with other projects that use different technology
-			stack.&nbsp;
-		</p>
-		<p id="98ad">Web Components comprises of 3 concepts:</p>
-		<ol>
-			<li id="a3d6">
-				<strong>Custom Elements:</strong>&nbsp;Set of JavaScript APIs that allow you to create your own HTML
-				elements and define the way they behave.
-			</li>
-			<li id="cfe9">
-				<strong>Shadow DOM: &nbsp;</strong>A private DOM that is scoped to your component only and capable of
-				isolating CSS and JavaScript.
-			</li>
-			<li id="c8d1">
-				<strong>HTML templates:</strong>&nbsp;New HTML tags that allows us to create templates for your
-				components.
-			</li>
-		</ol>
-		<p>&nbsp;</p>
-		<h2>DS components inside Web component</h2>
-		<hr />
-		<p>
-			As React doesn't have out-of-the-box support for web components, we will have to write a little more code to
-			wrap a standard React component and present it as a native web component.
-		</p>
-		<p>
-			Much like React components, web components also have lifecycle hooks which you can access via callback
-			methods. These callback methods fire at different points in the element's lifecycle.
-		</p>
-		<ul>
-			<li>
-				<code>connectedCallback</code>: Invoked&nbsp;each time the custom element is appended into a
-				document-connected element. This will happen each time the node is moved, and may happen before the
-				element's contents have been fully parsed.
-			</li>
-			<li>
-				<code>disconnectedCallback</code>: Invoked each time the custom element is disconnected from the
-				document's DOM.
-			</li>
-			<li>
-				<code>adoptedCallback</code>: Invoked each time the custom element is moved to a new document.
-			</li>
-			<li>
-				<code>attributeChangedCallback</code>: Invoked each time one of the custom element's attributes is
-				added, removed, or changed. Which attributes to notice change for is specified in a static get&nbsp;
-				<code>observedAttributes</code>&nbsp;method
-			</li>
-		</ul>
-		<p>&nbsp;</p>
-		<h2>Create some content examples</h2>
-		<hr />
-		<p>Later for this tutorial, we will include some components for building the layout.</p>
-		<p>Add this file structure:</p>
-		<ul>
-			<li style={{ listStyle: 'none' }}>
-				<b>src</b>
-				<ul className="ul-tree">
-					<li>
-						assets
-						<ul className="ul-tree">
-							<li>ContentRoot</li>
-							<li>WebComponentContent</li>
-						</ul>
-					</li>
-				</ul>
-			</li>
-		</ul>
-		<h4>ContentRoot</h4>
-		<div className="highlight scrollable" style={{ height: '300px', overflow: 'auto' }}>
-			<pre style={{ overflow: 'unset' }}>
-				<code>
-					{`import React, { useState } from "react";
+    </style>
+    <h2>Micro-frontend Architecture</h2>
+    <hr />
+    <p>
+      <strong>Micro Frontend</strong>&nbsp;is a micro service approach to front end web development. The concept
+      of&nbsp;<strong>Micro Frontend</strong>&nbsp;is to think about a web application as a&nbsp;
+      <strong>composition of features</strong>&nbsp;owned by different&nbsp;<strong>independent teams</strong>. So every
+      team in the&nbsp;company can be truly cross-functional and have an end-to-end autonomous deployment, decreasing
+      the time to market for the features to be developed.&nbsp;
+    </p>
+    <p>
+      The micro frontend implementation&nbsp;can vary, but one approach that is widely spread is by using Web
+      Components.
+    </p>
+    <p>&nbsp;</p>
+    <h2>Web components</h2>
+    <hr />
+    <p>
+      Web components are low-level browser API that helps us to extend the browser with new components, they provide us
+      a standard interface for defining new components. Web components have a standard way of creating components that
+      use HTML and DOM API that every other front end framework uses and a common way of receiving and sending data
+      using props and events.
+    </p>
+    <p>
+      A more simple definition to Web&nbsp;Components is that it is a&nbsp;technology that lets you create atomic UI
+      elements with any tooling you want, and then share it with other projects that use different technology
+      stack.&nbsp;
+    </p>
+    <p id="98ad">Web Components comprises of 3 concepts:</p>
+    <ol>
+      <li id="a3d6">
+        <strong>Custom Elements:</strong>&nbsp;Set of JavaScript APIs that allow you to create your own HTML elements
+        and define the way they behave.
+      </li>
+      <li id="cfe9">
+        <strong>Shadow DOM: &nbsp;</strong>A private DOM that is scoped to your component only and capable of isolating
+        CSS and JavaScript.
+      </li>
+      <li id="c8d1">
+        <strong>HTML templates:</strong>&nbsp;New HTML tags that allows us to create templates for your components.
+      </li>
+    </ol>
+    <p>&nbsp;</p>
+    <h2>DS components inside Web component</h2>
+    <hr />
+    <p>
+      As React doesn't have out-of-the-box support for web components, we will have to write a little more code to wrap
+      a standard React component and present it as a native web component.
+    </p>
+    <p>
+      Much like React components, web components also have lifecycle hooks which you can access via callback methods.
+      These callback methods fire at different points in the element's lifecycle.
+    </p>
+    <ul>
+      <li>
+        <code>connectedCallback</code>: Invoked&nbsp;each time the custom element is appended into a document-connected
+        element. This will happen each time the node is moved, and may happen before the element's contents have been
+        fully parsed.
+      </li>
+      <li>
+        <code>disconnectedCallback</code>: Invoked each time the custom element is disconnected from the document's DOM.
+      </li>
+      <li>
+        <code>adoptedCallback</code>: Invoked each time the custom element is moved to a new document.
+      </li>
+      <li>
+        <code>attributeChangedCallback</code>: Invoked each time one of the custom element's attributes is added,
+        removed, or changed. Which attributes to notice change for is specified in a static get&nbsp;
+        <code>observedAttributes</code>&nbsp;method
+      </li>
+    </ul>
+    <p>&nbsp;</p>
+    <h2>Create some content examples</h2>
+    <hr />
+    <p>Later for this tutorial, we will include some components for building the layout.</p>
+    <p>Add this file structure:</p>
+    <ul>
+      <li style={{ listStyle: 'none' }}>
+        <b>src</b>
+        <ul className="ul-tree">
+          <li>
+            assets
+            <ul className="ul-tree">
+              <li>ContentRoot</li>
+              <li>WebComponentContent</li>
+            </ul>
+          </li>
+        </ul>
+      </li>
+    </ul>
+    <h4>ContentRoot</h4>
+    <div className="highlight scrollable" style={{ height: '300px', overflow: 'auto' }}>
+      <pre style={{ overflow: 'unset' }}>
+        <code>
+          {`import React, { useState } from "react";
 import { Button } from "@epo/epods-react-components-alpha/lib/Components/Button";
 import { Checkbox } from "@epo/epods-react-components-alpha/lib/Components/Checkbox";
 import { Card } from "@epo/epods-react-components-alpha/lib/Components/Card";
@@ -232,14 +230,14 @@ export const ContentRoot = () => {
   );
 };
 `}
-				</code>
-			</pre>
-		</div>
-		<p>&nbsp;</p>
-		<h4>ContentWebComponent</h4>
-		<div className="highlight scrollable-y" style={{ height: '300px', overflow: 'auto' }}>
-			<pre>
-				<code style={{ overflow: 'unset' }}>{`import React, { useState } from "react";
+        </code>
+      </pre>
+    </div>
+    <p>&nbsp;</p>
+    <h4>ContentWebComponent</h4>
+    <div className="highlight scrollable-y" style={{ height: '300px', overflow: 'auto' }}>
+      <pre>
+        <code style={{ overflow: 'unset' }}>{`import React, { useState } from "react";
 import { Button } from "@epo/epods-react-components-alpha/lib/Components/Button";
 import { Radio } from "@epo/epods-react-components-alpha/lib/Components/Radio";
 import { RadioGroup } from "@epo/epods-react-components-alpha/lib/Components/Radio-group";
@@ -279,34 +277,34 @@ export const ContentWebComponent = () => {
   );
 };
 `}</code>
-			</pre>
-		</div>
+      </pre>
+    </div>
 
-		<p>&nbsp;</p>
-		<h2>Create the Web Component class</h2>
-		<hr />
-		<p>
-			We create a JavaScript file and define a class called TestWebComponent, which extends the generic
-			HTMLElement class
-		</p>
-		<p>Create this file:</p>
-		<ul>
-			<li style={{ listStyle: 'none' }}>
-				<b>src</b>
-				<ul className="ul-tree">
-					<li>
-						webComponents
-						<ul className="ul-tree">
-							<li>WebComponent.tsx</li>
-						</ul>
-					</li>
-				</ul>
-			</li>
-		</ul>
-		<div className="highlight border-bottom border-left border-right">
-			<pre>
-				<code style={{ overflowX: 'auto' }}>
-					{`class TestWebComponent extends HTMLElement {
+    <p>&nbsp;</p>
+    <h2>Create the Web Component class</h2>
+    <hr />
+    <p>
+      We create a JavaScript file and define a class called TestWebComponent, which extends the generic HTMLElement
+      class
+    </p>
+    <p>Create this file:</p>
+    <ul>
+      <li style={{ listStyle: 'none' }}>
+        <b>src</b>
+        <ul className="ul-tree">
+          <li>
+            webComponents
+            <ul className="ul-tree">
+              <li>WebComponent.tsx</li>
+            </ul>
+          </li>
+        </ul>
+      </li>
+    </ul>
+    <div className="highlight border-bottom border-left border-right">
+      <pre>
+        <code style={{ overflowX: 'auto' }}>
+          {`class TestWebComponent extends HTMLElement {
   constructor() {
     // Always call super first in constructor
     super();
@@ -316,23 +314,23 @@ export const ContentWebComponent = () => {
     ...
   }
 }`}
-				</code>
-			</pre>
-		</div>
-		<p>The constructor will always call super() first so that the correct prototype chain is established.</p>
-		<p>&nbsp;</p>
-		<h3>Define the functionality of the Web component</h3>
-		<hr />
-		<p>
-			Inside the constructor, we define the functionality that the element will have when an instance of it is
-			instantiated. In our case we attach a shadow root to the custom element, use some DOM manipulation to create
-			the element's internal shadow DOM structure, which is then attached to the shadow root, attach some CSS to
-			the shadow root to style it and render the {`<Example />`} component into the 'root' DOM node.
-		</p>
-		<div className="highlight border-bottom border-left border-right">
-			<pre>
-				<code style={{ overflowX: 'auto' }}>
-					{`import React from "react";
+        </code>
+      </pre>
+    </div>
+    <p>The constructor will always call super() first so that the correct prototype chain is established.</p>
+    <p>&nbsp;</p>
+    <h3>Define the functionality of the Web component</h3>
+    <hr />
+    <p>
+      Inside the constructor, we define the functionality that the element will have when an instance of it is
+      instantiated. In our case we attach a shadow root to the custom element, use some DOM manipulation to create the
+      element's internal shadow DOM structure, which is then attached to the shadow root, attach some CSS to the shadow
+      root to style it and render the {`<Example />`} component into the 'root' DOM node.
+    </p>
+    <div className="highlight border-bottom border-left border-right">
+      <pre>
+        <code style={{ overflowX: 'auto' }}>
+          {`import React from "react";
 import ReactDOM from "react-dom";
 
 import { Provider as StyletronProvider } from "styletron-react";
@@ -371,38 +369,38 @@ export class TestWebComponent extends HTMLElement {
   }
 }
 `}
-				</code>
-			</pre>
-		</div>
-		<p>&nbsp;</p>
-		<h2>Register the custom element</h2>
-		<hr />
-		<p>
-			Inside the same file, we register our custom element on the CustomElementRegistry using the define() method.
-			In the parameters we specify the element name (test-web-component), and then the class name
-			(TestWebComponent) that defines its functionality.
-		</p>
-		<div className="highlight border-bottom border-left border-right">
-			<pre>
-				<code style={{ overflowX: 'auto' }}>
-					{`// Register the element
+        </code>
+      </pre>
+    </div>
+    <p>&nbsp;</p>
+    <h2>Register the custom element</h2>
+    <hr />
+    <p>
+      Inside the same file, we register our custom element on the CustomElementRegistry using the define() method. In
+      the parameters we specify the element name (test-web-component), and then the class name (TestWebComponent) that
+      defines its functionality.
+    </p>
+    <div className="highlight border-bottom border-left border-right">
+      <pre>
+        <code style={{ overflowX: 'auto' }}>
+          {`// Register the element
 customElements.define("test-web-component", TestWebComponent);`}
-				</code>
-			</pre>
-		</div>
-		<p>Edit the file:</p>
-		<ul>
-			<li style={{ listStyle: 'none' }}>
-				<b>src</b>
-				<ul className="ul-tree">
-					<li>index.ts</li>
-				</ul>
-			</li>
-		</ul>
-		<div className="highlight border-bottom border-left border-right">
-			<pre>
-				<code style={{ overflowX: 'auto' }}>
-					{`...
+        </code>
+      </pre>
+    </div>
+    <p>Edit the file:</p>
+    <ul>
+      <li style={{ listStyle: 'none' }}>
+        <b>src</b>
+        <ul className="ul-tree">
+          <li>index.ts</li>
+        </ul>
+      </li>
+    </ul>
+    <div className="highlight border-bottom border-left border-right">
+      <pre>
+        <code style={{ overflowX: 'auto' }}>
+          {`...
 
 ReactDOM.render(
   <React.StrictMode>
@@ -420,26 +418,26 @@ customElements.define("test-web-component", TestWebComponent);
 
 ...
 `}
-				</code>
-			</pre>
-		</div>
-		<p>&nbsp;</p>
-		<h2>Use the web-component</h2>
-		<hr />
-		<p>The web component is ready to be used like in the following example:</p>
-		<p>Edit the file:</p>
-		<ul>
-			<li style={{ listStyle: 'none' }}>
-				<b>src</b>
-				<ul className="ul-tree">
-					<li>App.tsx</li>
-				</ul>
-			</li>
-		</ul>
-		<div className="highlight border-bottom border-left border-right">
-			<pre>
-				<code className="language-javascript hljs " style={{ overflowX: 'auto' }}>
-					{`import React, { useState } from "react";
+        </code>
+      </pre>
+    </div>
+    <p>&nbsp;</p>
+    <h2>Use the web-component</h2>
+    <hr />
+    <p>The web component is ready to be used like in the following example:</p>
+    <p>Edit the file:</p>
+    <ul>
+      <li style={{ listStyle: 'none' }}>
+        <b>src</b>
+        <ul className="ul-tree">
+          <li>App.tsx</li>
+        </ul>
+      </li>
+    </ul>
+    <div className="highlight border-bottom border-left border-right">
+      <pre>
+        <code className="language-javascript hljs " style={{ overflowX: 'auto' }}>
+          {`import React, { useState } from "react";
 import  '@epo/epods-react-components-alpha/lib/CSS/components.min.css';
 import '@epo/epods-react-components-alpha/lib/CSS/typography.min.css';
 import { ContentRoot } from "./assets/ContentRoot";
@@ -455,40 +453,40 @@ function App() {
 
 export default App;
 `}
-				</code>
-			</pre>
-		</div>
-		<p>&nbsp;</p>
-		<h2>Import the CSS within the shadow-root</h2>
-		<hr />
-		<p>
-			Base and Components CSS variables are loaded at the root level. Components based on the PrimeReact library
-			need to import plain CSS.
-		</p>
-		<p>The iconography, the layout system, the CSS utility classes also are imported independently.</p>
-		<p>&nbsp;</p>
-		<h3>Gulp to get styles locally</h3>
-		<hr />
-		<h4>Install gulp</h4>
-		<div className="highlight border-bottom border-left border-right">
-			<pre>
-				<code style={{ overflowX: 'auto' }}>npm install gulp</code>
-			</pre>
-		</div>
-		<p>&nbsp;</p>
-		<h4>Create gulpfile.js</h4>
-		<ul className="mt-m ml-n-l">
-			<li style={{ listStyle: 'none' }}>
-				<ul className="ul-tree">
-					<li>gulpfile.js</li>
-				</ul>
-			</li>
-		</ul>
-		<hr />
-		<div className="highlight border-bottom border-left border-right">
-			<pre>
-				<code style={{ overflowX: 'auto' }}>
-					{`var gulp = require('gulp');
+        </code>
+      </pre>
+    </div>
+    <p>&nbsp;</p>
+    <h2>Import the CSS within the shadow-root</h2>
+    <hr />
+    <p>
+      Base and Components CSS variables are loaded at the root level. Components based on the PrimeReact library need to
+      import plain CSS.
+    </p>
+    <p>The iconography, the layout system, the CSS utility classes also are imported independently.</p>
+    <p>&nbsp;</p>
+    <h3>Gulp to get styles locally</h3>
+    <hr />
+    <h4>Install gulp</h4>
+    <div className="highlight border-bottom border-left border-right">
+      <pre>
+        <code style={{ overflowX: 'auto' }}>npm install gulp</code>
+      </pre>
+    </div>
+    <p>&nbsp;</p>
+    <h4>Create gulpfile.js</h4>
+    <ul className="mt-m ml-n-l">
+      <li style={{ listStyle: 'none' }}>
+        <ul className="ul-tree">
+          <li>gulpfile.js</li>
+        </ul>
+      </li>
+    </ul>
+    <hr />
+    <div className="highlight border-bottom border-left border-right">
+      <pre>
+        <code style={{ overflowX: 'auto' }}>
+          {`var gulp = require('gulp');
 
 gulp.task('default', function (done) {
 	gulp.src('node_modules/@epo/epods-react-components/lib/CSS/base.min.css').pipe(
@@ -509,23 +507,23 @@ gulp.task('default', function (done) {
 	done();
 });
 `}
-				</code>
-			</pre>
-		</div>
-		<p>&nbsp;</p>
-		<h4>Add gulp scripts into package.json file</h4>
-		<ul className="mt-m ml-n-l">
-			<li style={{ listStyle: 'none' }}>
-				<ul className="ul-tree">
-					<li>package.json</li>
-				</ul>
-			</li>
-		</ul>
-		<hr />
-		<div className="highlight border-bottom border-left border-right">
-			<pre>
-				<code style={{ overflowX: 'auto' }}>
-					{`...
+        </code>
+      </pre>
+    </div>
+    <p>&nbsp;</p>
+    <h4>Add gulp scripts into package.json file</h4>
+    <ul className="mt-m ml-n-l">
+      <li style={{ listStyle: 'none' }}>
+        <ul className="ul-tree">
+          <li>package.json</li>
+        </ul>
+      </li>
+    </ul>
+    <hr />
+    <div className="highlight border-bottom border-left border-right">
+      <pre>
+        <code style={{ overflowX: 'auto' }}>
+          {`...
 "scripts": {
     "gulp": "gulp",
     "start": "gulp && react-scripts start",
@@ -535,29 +533,29 @@ gulp.task('default', function (done) {
 },
 ...
 `}
-				</code>
-			</pre>
-		</div>
-		<p>&nbsp;</p>
-		<h3>Import styles</h3>
-		<ul className="mt-m ml-n-l">
-			<li style={{ listStyle: 'none' }}>
-				<b>src</b>
-				<ul className="ul-tree">
-					<li>
-						webComponents
-						<ul className="ul-tree">
-							<li>WebComponent.tsx</li>
-						</ul>
-					</li>
-				</ul>
-			</li>
-		</ul>
-		<hr />
-		<div className="highlight border-bottom border-left border-right">
-			<pre>
-				<code style={{ overflowX: 'auto' }}>
-					{`...   
+        </code>
+      </pre>
+    </div>
+    <p>&nbsp;</p>
+    <h3>Import styles</h3>
+    <ul className="mt-m ml-n-l">
+      <li style={{ listStyle: 'none' }}>
+        <b>src</b>
+        <ul className="ul-tree">
+          <li>
+            webComponents
+            <ul className="ul-tree">
+              <li>WebComponent.tsx</li>
+            </ul>
+          </li>
+        </ul>
+      </li>
+    </ul>
+    <hr />
+    <div className="highlight border-bottom border-left border-right">
+      <pre>
+        <code style={{ overflowX: 'auto' }}>
+          {`...   
 ReactDOM.render(
 	<StyletronProvider value={styletron}>
 	<BaseProvider theme={Theme}>
@@ -571,74 +569,74 @@ ReactDOM.render(
 );
 ...
 `}
-				</code>
-			</pre>
-		</div>
-		<p>&nbsp;</p>
-		<p className="strong">Add some css utilities used in the examples</p>
-		<ul>
-			<li>
-				<b>layout.min.css:</b> Contains a grid system based on css-flex
-			</li>
-			<li>
-				<b>utilities.min.css:</b> Contains css utility classes like borders, margins, colors...
-			</li>
-		</ul>
-		<hr />
-		<div className="highlight border-bottom border-left border-right">
-			<pre>
-				<code style={{ overflowX: 'auto' }}>
-					{`<link rel="stylesheet" href="/dist/assets/layout.min.css" />
+        </code>
+      </pre>
+    </div>
+    <p>&nbsp;</p>
+    <p className="strong">Add some css utilities used in the examples</p>
+    <ul>
+      <li>
+        <b>layout.min.css:</b> Contains a grid system based on css-flex
+      </li>
+      <li>
+        <b>utilities.min.css:</b> Contains css utility classes like borders, margins, colors...
+      </li>
+    </ul>
+    <hr />
+    <div className="highlight border-bottom border-left border-right">
+      <pre>
+        <code style={{ overflowX: 'auto' }}>
+          {`<link rel="stylesheet" href="/dist/assets/layout.min.css" />
 <link rel="stylesheet" href="/dist/assets/utilities.min.css" />`}
-				</code>
-			</pre>
-		</div>
-		<p>&nbsp;</p>
-		<h2>Use webpack</h2>
-		<hr />
-		<div className="alert alert-warning">
-			For the moment there is no alternative via <code className="highlighter-rouge">react-app-rewired</code>.
-		</div>
-		<p>
-			For using a custom webpack configuration, remove the{' '}
-			<code className="highlighter-rouge">react-scripts</code> dependency.
-		</p>
-		<div className="highlight border-bottom border-left border-right">
-			<pre>
-				<code style={{ overflowX: 'auto' }}>{`npm un react-scripts`}</code>
-			</pre>
-		</div>
-		<h4>Install webpack.</h4>
-		<hr />
-		<div className="highlight border-bottom border-left border-right">
-			<pre>
-				<code style={{ overflowX: 'auto' }}>
-					{`npm install --save-dev webpack webpack-cli 
+        </code>
+      </pre>
+    </div>
+    <p>&nbsp;</p>
+    <h2>Use webpack</h2>
+    <hr />
+    <div className="alert alert-warning">
+      For the moment there is no alternative via <code className="highlighter-rouge">react-app-rewired</code>.
+    </div>
+    <p>
+      For using a custom webpack configuration, remove the <code className="highlighter-rouge">react-scripts</code>{' '}
+      dependency.
+    </p>
+    <div className="highlight border-bottom border-left border-right">
+      <pre>
+        <code style={{ overflowX: 'auto' }}>{`npm un react-scripts`}</code>
+      </pre>
+    </div>
+    <h4>Install webpack.</h4>
+    <hr />
+    <div className="highlight border-bottom border-left border-right">
+      <pre>
+        <code style={{ overflowX: 'auto' }}>
+          {`npm install --save-dev webpack webpack-cli 
 npm install --save-dev webpack-dev-server`}
-				</code>
-			</pre>
-		</div>
-		<h4>Install webpack plugins and loaders</h4>
-		<hr />
-		<div className="highlight border-bottom border-left border-right">
-			<pre>
-				<code style={{ overflowX: 'auto' }}>
-					{`npm install --save-dev ts-loader babel-loader
+        </code>
+      </pre>
+    </div>
+    <h4>Install webpack plugins and loaders</h4>
+    <hr />
+    <div className="highlight border-bottom border-left border-right">
+      <pre>
+        <code style={{ overflowX: 'auto' }}>
+          {`npm install --save-dev ts-loader babel-loader
 npm install --save-dev css-loader style-loader
 npm install --save-dev copy-webpack-plugin html-webpack-plugin`}
-				</code>
-			</pre>
-		</div>
-		<h4>Create a webpack config file</h4>
-		<hr />
-		<p>
-			Create in the root fonder a file (<code className="highlighter-rouge">webpack.config.js</code>). Add the
-			following configuration
-		</p>
-		<div className="highlight border-bottom border-left border-right">
-			<pre>
-				<code style={{ overflowX: 'auto' }}>
-					{`var path = require("path");
+        </code>
+      </pre>
+    </div>
+    <h4>Create a webpack config file</h4>
+    <hr />
+    <p>
+      Create in the root fonder a file (<code className="highlighter-rouge">webpack.config.js</code>). Add the following
+      configuration
+    </p>
+    <div className="highlight border-bottom border-left border-right">
+      <pre>
+        <code style={{ overflowX: 'auto' }}>
+          {`var path = require("path");
 const HtmlWebpackPlugin = require("html-webpack-plugin");
 const CopyPlugin = require("copy-webpack-plugin");
 
@@ -678,15 +676,15 @@ module.exports = {
     }),
   ],
 };`}
-				</code>
-			</pre>
-		</div>
-		<h4>Update package.json scripts</h4>
-		<hr />
-		<div className="highlight border-bottom border-left border-right">
-			<pre>
-				<code style={{ overflowX: 'auto' }}>
-					{`- "start": "gulp && react-scripts start",
+        </code>
+      </pre>
+    </div>
+    <h4>Update package.json scripts</h4>
+    <hr />
+    <div className="highlight border-bottom border-left border-right">
+      <pre>
+        <code style={{ overflowX: 'auto' }}>
+          {`- "start": "gulp && react-scripts start",
 - "build": "react-scripts build",
 - "test": "react-scripts test",
 - "eject": "react-scripts eject"
@@ -694,45 +692,45 @@ module.exports = {
 + "start": "gulp && webpack s --config ./webpack.config.js --mode=development",
 + "build": "gulp && webpack --progress --mode=production",
 + "start:prod": "gulp && npm run build && http-server dist -p 9999 -o"`}
-				</code>
-			</pre>
-		</div>
-		<p>&nbsp;</p>
-		<h2>Install Babel</h2>
-		<hr />
-		<div className="highlight border-bottom border-left border-right">
-			<pre>
-				<code style={{ overflowX: 'auto' }}>
-					{`npm install --save-dev @babel/core @babel/cli @babel/plugin-proposal-class-properties @babel/preset-env @babel/preset-typescript @babel/preset-react`}
-				</code>
-			</pre>
-		</div>
-		<h4>Create a babel config</h4>
-		<hr />
-		<p>
-			Create in the root fonder a file (<code className="highlighter-rouge">.babelrc</code>). Add the following
-			configuration
-		</p>
-		<div className="highlight border-bottom border-left border-right">
-			<pre>
-				<code style={{ overflowX: 'auto' }}>
-					{`{
+        </code>
+      </pre>
+    </div>
+    <p>&nbsp;</p>
+    <h2>Install Babel</h2>
+    <hr />
+    <div className="highlight border-bottom border-left border-right">
+      <pre>
+        <code style={{ overflowX: 'auto' }}>
+          {`npm install --save-dev @babel/core @babel/cli @babel/plugin-proposal-class-properties @babel/preset-env @babel/preset-typescript @babel/preset-react`}
+        </code>
+      </pre>
+    </div>
+    <h4>Create a babel config</h4>
+    <hr />
+    <p>
+      Create in the root fonder a file (<code className="highlighter-rouge">.babelrc</code>). Add the following
+      configuration
+    </p>
+    <div className="highlight border-bottom border-left border-right">
+      <pre>
+        <code style={{ overflowX: 'auto' }}>
+          {`{
   "presets": ["@babel/preset-env", "@babel/preset-typescript", "@babel/react"],
   "plugins": ["@babel/plugin-proposal-class-properties"]
 }
 `}
-				</code>
-			</pre>
-		</div>
-		<p>&nbsp;</p>
-		{/* 		<h2>Considerations for having several web-component declarations</h2>
+        </code>
+      </pre>
+    </div>
+    <p>&nbsp;</p>
+    {/* 		<h2>Considerations for having several web-component declarations</h2>
 		<hr />
 		<p>TODO: Ask for help to @Florinel</p> */}
-	</div>
+  </div>
 );
 
 export default {
-	title: 'ComponentsLibrary/GettingStarted',
+  title: 'ComponentsLibrary/GettingStarted',
 };
 
 export const ShadowRoot = Story.bind({});
