@@ -213,7 +213,9 @@ describe('StatefulPopover and UncontrolledPopover variants', () => {
 
   test('UncontrolledPopover with content, showArrow and overrides as undefined', () => {
     const DPComponentDefault = wrappedWithTheme(
-      <UncontrolledPopover content={undefined} showArrow={undefined} overrides={undefined}></UncontrolledPopover>
+      <UncontrolledPopover content={undefined} showArrow={undefined} overrides={undefined}>
+        content
+      </UncontrolledPopover>
     );
 
     const { container } = render(<DPComponentDefault />);
@@ -222,7 +224,9 @@ describe('StatefulPopover and UncontrolledPopover variants', () => {
 
   test('UncontrolledPopover with content as undefined, showArrow as false and overrides as true', () => {
     const DPComponentDefault = wrappedWithTheme(
-      <UncontrolledPopover content={undefined} showArrow={false} overrides={true}></UncontrolledPopover>
+      <UncontrolledPopover content={undefined} showArrow={false} overrides={true}>
+        {undefined}
+      </UncontrolledPopover>
     );
 
     const { container } = render(<DPComponentDefault />);
