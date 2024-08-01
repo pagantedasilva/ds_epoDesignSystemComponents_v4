@@ -9,77 +9,74 @@ import { PanelContainerStyles, panelContentStyles, panelHeaderStyles } from './s
 import { IDummyProps } from './types';
 
 export const PanelOverrides = (props: IDummyProps) => {
-	const HTMLAttrs = getHTMLAttributes(props);
-	const headerId = useId();
-	const StyledIconOverrides: StyletronComponent<any, any> = styled('div', ({ $theme }: any) => {
-		return {
-			marginRight: $theme.panel.panelHeaderIconMarginRight,
-		};
-	});
+  const HTMLAttrs = getHTMLAttributes(props);
+  const headerId = useId();
+  const StyledIconOverrides: StyletronComponent<any, any> = styled('div', ({ $theme }: any) => {
+    return {
+      marginRight: $theme.panel.panelHeaderIconMarginRight,
+    };
+  });
 
-	const StyledMIcon: StyletronComponent<any, any> = styled(MIcon, () => {
-		return {
-			verticalAlign: 'bottom',
-		};
-	});
+  const StyledMIcon: StyletronComponent<any, any> = styled(MIcon, () => {
+    return {
+      verticalAlign: 'bottom',
+    };
+  });
 
-	const uniqueIdHeader = `panel-header-${headerId}`;
-	const uniqueIdContent = `panel-content-${headerId}`;
+  const uniqueIdHeader = `panel-header-${headerId}`;
+  const uniqueIdContent = `panel-content-${headerId}`;
 
-	return {
-		PanelContainer: {
-			...PanelContainerStyles(props),
-			props: {
-				'data-epo': `epo-panel-${meta.version}`,
-				part: `epo-panel-${meta.version}`,
-				$as: props.accordionList ? 'li' : 'div',
-				id: props.id,
-				...HTMLAttrs.dataProps,
-				className: props.className,
-				...getBaseCustomProps(props),
-			},
-		},
+  return {
+    PanelContainer: {
+      ...PanelContainerStyles(props),
+      props: {
+        'data-epo': `epo-panel-${meta.version}`,
+        part: `epo-panel-${meta.version}`,
+        $as: props.accordionList ? 'li' : 'div',
+        id: props.id,
+        ...HTMLAttrs.dataProps,
+        className: props.className,
+        ...getBaseCustomProps(props),
+      },
+    },
 
-		Header: {
-			...panelHeaderStyles(props),
-			props: {
-				'data-epo': `epo-panel-${meta.version}`,
-				'data-subcomponent': 'panel-header',
-				part: `epo-panel-${meta.version}`,
-				...HTMLAttrs.ariaProps,
-				...getFormCustomProps(props),
-				id: uniqueIdHeader,
-				'aria-controls': uniqueIdContent,
-				tabIndex: props.tabIndex || 0,
-				...props['header-props'],
-			},
-		},
-		ToggleIcon: {
-			component: ({ $expanded }) => {
-				return (
-					<StyledIconOverrides>
-						<StyledMIcon
-							icon={$expanded ? 'keyboard_arrow_down' : 'keyboard_arrow_right'}
-							aria-hidden="true"
-						/>
-					</StyledIconOverrides>
-				);
-			},
-		},
-		Content: {
-			...panelContentStyles(props),
-			props: {
-				'data-epo': `epo-panel-${meta.version}`,
-				part: `epo-panel-${meta.version}`,
-				id: uniqueIdContent,
-				'aria-labelledby': uniqueIdHeader,
-				$as: 'section',
-			},
-		},
-		ContentAnimationContainer: {
-			style: {
-				transitionDuration: '0ms',
-			},
-		},
-	};
+    Header: {
+      ...panelHeaderStyles(props),
+      props: {
+        'data-epo': `epo-panel-${meta.version}`,
+        'data-subcomponent': 'panel-header',
+        part: `epo-panel-${meta.version}`,
+        ...HTMLAttrs.ariaProps,
+        ...getFormCustomProps(props),
+        id: uniqueIdHeader,
+        'aria-controls': uniqueIdContent,
+        tabIndex: props.tabIndex || 0,
+        ...props['header-props'],
+      },
+    },
+    ToggleIcon: {
+      component: ({ $expanded }) => {
+        return (
+          <StyledIconOverrides>
+            <StyledMIcon icon={$expanded ? 'keyboard_arrow_down' : 'keyboard_arrow_right'} aria-hidden="true" />
+          </StyledIconOverrides>
+        );
+      },
+    },
+    Content: {
+      ...panelContentStyles(props),
+      props: {
+        'data-epo': `epo-panel-${meta.version}`,
+        part: `epo-panel-${meta.version}`,
+        id: uniqueIdContent,
+        'aria-labelledby': uniqueIdHeader,
+        $as: 'section',
+      },
+    },
+    ContentAnimationContainer: {
+      style: {
+        transitionDuration: '0ms',
+      },
+    },
+  };
 };

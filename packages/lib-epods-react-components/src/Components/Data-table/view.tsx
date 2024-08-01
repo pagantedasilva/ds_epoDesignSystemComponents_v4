@@ -8,64 +8,64 @@ import { ExtendedPaginatorTemplate } from '../Paginator/types';
 import { MIcon } from '../Icon';
 
 export const View = React.forwardRef((props: IDummyProps, ref: any) => {
-	const { size = 'default', className = '', emptyMessage, ...rest } = props;
+  const { size = 'default', className = '', emptyMessage, ...rest } = props;
 
-	const ICON_SIZE = 'small';
-	const SORT_ICON_CLASS_NAME = 'p-sortable-column-icon ml-s';
-	const _sizesMap = {
-		mini: 'p-datatable-xs',
-		compact: 'p-datatable-sm',
-		default: '',
-		large: 'p-datatable-lg',
-	};
-	const _size = _sizesMap[size];
+  const ICON_SIZE = 'small';
+  const SORT_ICON_CLASS_NAME = 'p-sortable-column-icon ml-s';
+  const _sizesMap = {
+    mini: 'p-datatable-xs',
+    compact: 'p-datatable-sm',
+    default: '',
+    large: 'p-datatable-lg',
+  };
+  const _size = _sizesMap[size];
 
-	const feedbackEmptyMessage = (
-		<div style={{ display: 'inline-flex' }}>
-			<Feedback closeable={false} displayBlock={true} theme="warning" text={emptyMessage} children />
-		</div>
-	);
-  
-	const paginatorTemplate: ExtendedPaginatorTemplate | undefined = getPaginatorTemplate(props.paginatorTemplate);
+  const feedbackEmptyMessage = (
+    <div style={{ display: 'inline-flex' }}>
+      <Feedback closeable={false} displayBlock={true} theme="warning" text={emptyMessage} children />
+    </div>
+  );
 
-	const getSortIcon = (sortOrder) => {
-		if (sortOrder < 0) {
-			return <MIcon icon="arrow_drop_down" className={SORT_ICON_CLASS_NAME} size={ICON_SIZE} />
-		} else {
-			return <MIcon icon="arrow_drop_up" className={SORT_ICON_CLASS_NAME} size={ICON_SIZE} />
-		}
-	};
+  const paginatorTemplate: ExtendedPaginatorTemplate | undefined = getPaginatorTemplate(props.paginatorTemplate);
 
-	const customSortIcon = (options) => {
-		let icon;
-		
-		if (options.sorted) {
-			icon = getSortIcon(options.sortOrder);
-		} else {
-			icon = <MIcon icon="sorting_none" className={SORT_ICON_CLASS_NAME} size={ICON_SIZE} />
-		}
-		
-		return icon;
-	};
+  const getSortIcon = (sortOrder) => {
+    if (sortOrder < 0) {
+      return <MIcon icon="arrow_drop_down" className={SORT_ICON_CLASS_NAME} size={ICON_SIZE} />;
+    } else {
+      return <MIcon icon="arrow_drop_up" className={SORT_ICON_CLASS_NAME} size={ICON_SIZE} />;
+    }
+  };
 
-	return (
-		<div
-			data-epo={`epo-data-table-${meta.version}`}
-			{...{ part: `epo-data-table-${meta.version}` }}
-			className={`epo-data-table-${meta.version}`}
-		>
-			{/* Need "@ts-ignore" since issues arise when using "Omit" to override `size` prop */}
-			{/* @ts-ignore */}
-			<DataTable
-				{...rest}
-				ref={ref}
-				sortIcon={customSortIcon}
-				paginatorTemplate={paginatorTemplate}
-				collapsedRowIcon={<MIcon icon="navigate_next" size={ICON_SIZE} />}
-				expandedRowIcon={<MIcon icon="keyboard_arrow_down" size={ICON_SIZE} />}
-				className={`${_size} ${className}`}
-				emptyMessage={typeof emptyMessage === 'string' ? feedbackEmptyMessage : emptyMessage}
-			></DataTable>
-		</div>
-	);
+  const customSortIcon = (options) => {
+    let icon;
+
+    if (options.sorted) {
+      icon = getSortIcon(options.sortOrder);
+    } else {
+      icon = <MIcon icon="sorting_none" className={SORT_ICON_CLASS_NAME} size={ICON_SIZE} />;
+    }
+
+    return icon;
+  };
+
+  return (
+    <div
+      data-epo={`epo-data-table-${meta.version}`}
+      {...{ part: `epo-data-table-${meta.version}` }}
+      className={`epo-data-table-${meta.version}`}
+    >
+      {/* Need "@ts-ignore" since issues arise when using "Omit" to override `size` prop */}
+      {/* @ts-ignore */}
+      <DataTable
+        {...rest}
+        ref={ref}
+        sortIcon={customSortIcon}
+        paginatorTemplate={paginatorTemplate}
+        collapsedRowIcon={<MIcon icon="navigate_next" size={ICON_SIZE} />}
+        expandedRowIcon={<MIcon icon="keyboard_arrow_down" size={ICON_SIZE} />}
+        className={`${_size} ${className}`}
+        emptyMessage={typeof emptyMessage === 'string' ? feedbackEmptyMessage : emptyMessage}
+      ></DataTable>
+    </div>
+  );
 });

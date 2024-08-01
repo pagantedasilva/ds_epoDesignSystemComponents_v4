@@ -4,14 +4,14 @@ export interface ISmartState {}
 
 // Dummy and Smart shared props
 export interface ISharedOwnProps {
-	/**
-	 * Label of the drag and drop area.
-	 */
-	dragDropLabel?: string;
-	/**
-	 * Unique identifier for test purposes.
-	 */
-	testId?: string;
+  /**
+   * Label of the drag and drop area.
+   */
+  dragDropLabel?: string;
+  /**
+   * Unique identifier for test purposes.
+   */
+  testId?: string;
 }
 
 // We want our own size definition
@@ -34,8 +34,7 @@ export interface ISmartOwnStateToDummyProps {}
 export type IDummyProps = IDummyOwnProps & ISmartOwnStateToDummyProps & ISharedProps & IHandlers;
 
 // Props needed only by the dummy component
-export interface IDummyOwnProps {
-}
+export interface IDummyOwnProps {}
 
 // Types for event handlings
 export interface IHandlers {}

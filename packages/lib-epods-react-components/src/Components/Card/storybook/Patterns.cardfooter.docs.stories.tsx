@@ -7,36 +7,36 @@ import { Primary } from '@storybook/addon-docs';
 import { Card } from '..';
 
 export default {
-	title: 'Information/Card/Patterns/Footer',
-	component: Card,
+  title: 'Information/Card/Patterns/Footer',
+  component: Card,
 
-	parameters: {
-		docs: {
-			page: () => (
-				<div className="docstable">
-					<style>{playgroundStyles}</style>
-					<Primary />
-				</div>
-			),
-		},
-	},
+  parameters: {
+    docs: {
+      page: () => (
+        <div className="docstable">
+          <style>{playgroundStyles}</style>
+          <Primary />
+        </div>
+      ),
+    },
+  },
 };
 
 export const Footer = () => {
-	return (
-		<div className="p-m my-0" style={{ height: '250px', width: '500px' }}>
-			<Card header="Card header">
-				<PlaceholderComponent className="mt-0 mb-0" />
-				<CardFooter>
-					<Button theme="tertiary">Button</Button>
-					<div>
-						<Button theme="secondary" className="mr-s">
-							Button
-						</Button>
-						<Button theme="primary">Button</Button>
-					</div>
-				</CardFooter>
-			</Card>
-		</div>
-	);
+  return (
+    <div className="p-m my-0" style={{ height: '250px', width: '500px' }}>
+      <Card header="Card header">
+        <PlaceholderComponent className="mt-0 mb-0" />
+        <CardFooter>
+          <Button theme="tertiary">Button</Button>
+          <div>
+            <Button theme="secondary" className="mr-s">
+              Button
+            </Button>
+            <Button theme="primary">Button</Button>
+          </div>
+        </CardFooter>
+      </Card>
+    </div>
+  );
 };

@@ -8,56 +8,56 @@ import { ReactNode } from 'react';
  * ----------------------------------
  */
 export interface ISharedOwnProps {
-	/**
-	 * Header of the card
-	 */
-	header?: ReactNode;
-	/**
-	 * Icon for the header
-	 */
-	icon?: ReactNode;
-	/**
-	 * Cuts the header text and adds "..." at the end
-	 */
-	headerEllipsis?: boolean;
-	/**
-	 * Hides the header
-	 */
-	hideHeader?: boolean;
-	/**
-	 * Set the header background color
-	 */
-	headerBackground?: string;
-	/**
-	 * Set the body background color
-	*/
-	bodyBackgroundColor?: string;
-	/**
-	 * Expands the card using all the available height
-	 */
-	expanded?: boolean;
-	/**
-	 * Hide the separator between the header and the body
-	 */
-	hideSeparator?: boolean;
-	/**
-	 * Content of the card
-	 */
-	children?: ReactNode;
-	/**
-	 * Defines the density of the card
-	 */
-	size?: 'default' | 'compact';
-	contentProps?: any;
-	contentStyles?: any;
-	overrides?: CardOverrides;
+  /**
+   * Header of the card
+   */
+  header?: ReactNode;
+  /**
+   * Icon for the header
+   */
+  icon?: ReactNode;
+  /**
+   * Cuts the header text and adds "..." at the end
+   */
+  headerEllipsis?: boolean;
+  /**
+   * Hides the header
+   */
+  hideHeader?: boolean;
+  /**
+   * Set the header background color
+   */
+  headerBackground?: string;
+  /**
+   * Set the body background color
+   */
+  bodyBackgroundColor?: string;
+  /**
+   * Expands the card using all the available height
+   */
+  expanded?: boolean;
+  /**
+   * Hide the separator between the header and the body
+   */
+  hideSeparator?: boolean;
+  /**
+   * Content of the card
+   */
+  children?: ReactNode;
+  /**
+   * Defines the density of the card
+   */
+  size?: 'default' | 'compact';
+  contentProps?: any;
+  contentStyles?: any;
+  overrides?: CardOverrides;
 }
 
 type ISharedExternalProps = Omit<CardProps, 'headerImage' | 'overrides'>; // External libraries props shared between smart and dummy
 
 type ISharedProps = ISharedOwnProps &
-	BaseCustomProps &
-	Omit<React.ComponentPropsWithRef<'div'>, 'onClick'|'onFocus'|'onBlur'>;
+  BaseCustomProps &
+  Omit<React.ComponentPropsWithRef<'div'>, 'onClick' | 'onFocus' | 'onBlur'>;
 
 /**
  * ---------------------------------

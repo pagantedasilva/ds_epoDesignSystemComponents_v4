@@ -6,68 +6,68 @@ import { IDummyProps } from '../types';
 import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
 
 export default {
-	title: 'Drupal/Navigation/Paginator',
-	component: Paginator,
-	argTypes: {
-		id: { table: { disable: true } },
-		className: { table: { disable: true } },
-		template: {
-			table: { category: 'Layout properties' },
-			type: 'select',
-			options: [
-				'Label',
-				'LabelBorder',
-				'GoTo',
-				'GoToBorder',
-				'GoToLabel',
-				'GoToLabelBorder',
-				'ButtonsItemsGoTo',
-				'ButtonsItemsGoToBorder',
-				'ItemsLabel',
-				'ItemsLabelBorder',
-			],
-			defaultValue: 'Label',
-		},
-		totalRecords: { table: { category: 'Properties' }, defaultValue: 120 },
-		rows: { table: { category: 'Properties', readonly: true }, defaultValue: 10 },
-		first: { table: { disable: true } },
-		page: { table: { disable: true } },
-		onPageChange: { table: { disable: true } },
-		setCurrentPage: { table: { disable: true } },
-		setCustomFirst: { table: { disable: true } },
-	},
-	parameters: {
-		epo: 'drupal-playground',
-		docs: {
-			page: () => (
-				<div className="docstable">
-					<style>{playgroundStyles}</style>
-					<Primary />
-					<ArgsTable story={PRIMARY_STORY} />
-				</div>
-			),
-		},
-	},
+  title: 'Drupal/Navigation/Paginator',
+  component: Paginator,
+  argTypes: {
+    id: { table: { disable: true } },
+    className: { table: { disable: true } },
+    template: {
+      table: { category: 'Layout properties' },
+      type: 'select',
+      options: [
+        'Label',
+        'LabelBorder',
+        'GoTo',
+        'GoToBorder',
+        'GoToLabel',
+        'GoToLabelBorder',
+        'ButtonsItemsGoTo',
+        'ButtonsItemsGoToBorder',
+        'ItemsLabel',
+        'ItemsLabelBorder',
+      ],
+      defaultValue: 'Label',
+    },
+    totalRecords: { table: { category: 'Properties' }, defaultValue: 120 },
+    rows: { table: { category: 'Properties', readonly: true }, defaultValue: 10 },
+    first: { table: { disable: true } },
+    page: { table: { disable: true } },
+    onPageChange: { table: { disable: true } },
+    setCurrentPage: { table: { disable: true } },
+    setCustomFirst: { table: { disable: true } },
+  },
+  parameters: {
+    epo: 'drupal-playground',
+    docs: {
+      page: () => (
+        <div className="docstable">
+          <style>{playgroundStyles}</style>
+          <Primary />
+          <ArgsTable story={PRIMARY_STORY} />
+        </div>
+      ),
+    },
+  },
 };
 
 export const PlaygroundLite = ({ rows = 10, ...args }: IDummyProps) => {
-	const [customFirst, setCustomFirst] = useState(0);
-	const [customRows, setCustomRows] = useState(rows | 10);
+  const [customFirst, setCustomFirst] = useState(0);
+  const [customRows, setCustomRows] = useState(rows | 10);
 
-	const onCustomPageChange = (event) => {
-		setCustomFirst(event.first);
-		setCustomRows(event.rows);
-	};
+  const onCustomPageChange = (event) => {
+    setCustomFirst(event.first);
+    setCustomRows(event.rows);
+  };
 
-	return (
-		<div className="p-m" style={{ height: '220px' }}>
-			<Paginator
-				template={args.template}
-				totalRecords={args.totalRecords}
-				first={customFirst}
-				rows={customRows}
-				onPageChange={onCustomPageChange}
-			/>
-		</div>
-	);
+  return (
+    <div className="p-m" style={{ height: '220px' }}>
+      <Paginator
+        template={args.template}
+        totalRecords={args.totalRecords}
+        first={customFirst}
+        rows={customRows}
+        onPageChange={onCustomPageChange}
+      />
+    </div>
+  );
 };

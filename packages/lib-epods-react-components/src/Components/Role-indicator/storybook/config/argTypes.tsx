@@ -1,181 +1,181 @@
-import { TETHER_PLACEMENT } from "baseui/layer";
+import { TETHER_PLACEMENT } from 'baseui/layer';
 
 export const argTypes = {
-    nameTooltipPlacement: {
-        description: 'Placement of the name tooltip.',
-        table: {
-            type: {
-                summary: Object.values(TETHER_PLACEMENT),
-            },
-        },
-        defaultValue: TETHER_PLACEMENT.right,
-        control: { type: 'select', options: TETHER_PLACEMENT },
+  nameTooltipPlacement: {
+    description: 'Placement of the name tooltip.',
+    table: {
+      type: {
+        summary: Object.values(TETHER_PLACEMENT),
+      },
     },
-    truncateTooltipPlacement: {
-        description: 'Placement of the tooltip for truncated text.',
-        table: {
-            type: {
-                summary: Object.values(TETHER_PLACEMENT),
-            },
-        },
-        defaultValue: TETHER_PLACEMENT.right,
-        control: { type: 'select', options: TETHER_PLACEMENT },
+    defaultValue: TETHER_PLACEMENT.right,
+    control: { type: 'select', options: TETHER_PLACEMENT },
+  },
+  truncateTooltipPlacement: {
+    description: 'Placement of the tooltip for truncated text.',
+    table: {
+      type: {
+        summary: Object.values(TETHER_PLACEMENT),
+      },
     },
-    tooltipPlacement: {
-        description: 'General tooltip placement.',
-        table: {
-            type: {
-                summary: Object.values(TETHER_PLACEMENT),
-            },
-        },
-        defaultValue: TETHER_PLACEMENT.right,
-        control: { type: 'select', options: TETHER_PLACEMENT },
+    defaultValue: TETHER_PLACEMENT.right,
+    control: { type: 'select', options: TETHER_PLACEMENT },
+  },
+  tooltipPlacement: {
+    description: 'General tooltip placement.',
+    table: {
+      type: {
+        summary: Object.values(TETHER_PLACEMENT),
+      },
     },
-    getText: {
-        description: 'Function returning the display text.',
-        table: {
-            type: {
-                summary: '(text: string) => void',
-            },
-        },
-        control: { type: 'object' },
+    defaultValue: TETHER_PLACEMENT.right,
+    control: { type: 'select', options: TETHER_PLACEMENT },
+  },
+  getText: {
+    description: 'Function returning the display text.',
+    table: {
+      type: {
+        summary: '(text: string) => void',
+      },
     },
+    control: { type: 'object' },
+  },
 
-    name: {
-        description: 'Specifies the username text.',
-        table: {
-            category: 'Content',
-            type: {
-                summary: 'string',
-            },
-        },
-        control: { type: 'text' },
-        defaultValue: 'Really long username'
+  name: {
+    description: 'Specifies the username text.',
+    table: {
+      category: 'Content',
+      type: {
+        summary: 'string',
+      },
     },
-    code: {
-        description: 'Specifies the avatar text.',
-        table: {
-            category: 'Content',
-            type: {
-                summary: 'string',
-            },
-        },
-        control: { type: 'text' },
-        defaultValue: 'Exa',
-    },    
-    asBadge: {
-        description: 'Displays the content as a badge.',
-        table: {
-            category: 'Content',
-            type: {
-                summary: 'Boolean',
-            },
-        },
-        control: { type: 'boolean' },
-        defaultValue: true
-    },    
-    size: {
-        description: 'Defines the size of the component.',
-        table: {
-            category: 'Content',
-            type: {
-                summary: ['mini', 'compact', 'default', 'large'],
-            },
-        },
-        control: {
-            type: 'select',
-            options: ['mini', 'compact', 'default', 'large'],
-        },
-        defaultValue: 'mini'
-    },    
-    outlined: {
-        description: 'Determines if the component has an outline.',
-        table: {
-            category: 'Content',
-            type: {
-                summary: 'Boolean',
-            },
-        },
-        control: { type: 'boolean' },
-        defaultValue: false
-    },    
-    onlyAvatar: {
-        description: 'Displays only the avatar.',
-        table: {
-            category: 'Content',
-            type: {
-                summary: 'Boolean',
-            },
-        },
-        control: { type: 'boolean' },
-        defaultValue: false
+    control: { type: 'text' },
+    defaultValue: 'Really long username',
+  },
+  code: {
+    description: 'Specifies the avatar text.',
+    table: {
+      category: 'Content',
+      type: {
+        summary: 'string',
+      },
     },
-    avatarProps: {
-        description: 'Additional properties for the avatar.',
-        table: {
-            category: 'Content',
-            type: {
-                summary: 'any',
-            },
-        },
-        control: { type: 'object' },
+    control: { type: 'text' },
+    defaultValue: 'Exa',
+  },
+  asBadge: {
+    description: 'Displays the content as a badge.',
+    table: {
+      category: 'Content',
+      type: {
+        summary: 'Boolean',
+      },
     },
-    nameProps: {
-        description: 'Additional properties for the name.',
-        table: {
-            category: 'Content',
-            type: {
-                summary: 'any',
-            },
-        },
-        control: { type: 'object' },
+    control: { type: 'boolean' },
+    defaultValue: true,
+  },
+  size: {
+    description: 'Defines the size of the component.',
+    table: {
+      category: 'Content',
+      type: {
+        summary: ['mini', 'compact', 'default', 'large'],
+      },
     },
-    letterBreak: {
-        description: 'Enables breaking at letters.',
-        table: {
-            category: 'Content',
-            type: {
-                summary: 'Boolean',
-            },
-        },
-        control: { type: 'boolean' },
-        defaultValue: true
+    control: {
+      type: 'select',
+      options: ['mini', 'compact', 'default', 'large'],
     },
-    clampLine: {
-        description: 'Sets the number of lines for clamping.',
-        table: {
-            category: 'Content',
-            type: {
-                summary: 'lines',
-            },
-        },
-        control: { type: 'number' },
-        defaultValue: 1
+    defaultValue: 'mini',
+  },
+  outlined: {
+    description: 'Determines if the component has an outline.',
+    table: {
+      category: 'Content',
+      type: {
+        summary: 'Boolean',
+      },
     },
-    minLength: {
-        description: 'Sets the minimum length of the text.',
-        table: {
-            category: 'Content',
-            type: {
-                summary: 'number',
-            },
-        },
-        control: { type: 'number' },
-        defaultValue: 3
+    control: { type: 'boolean' },
+    defaultValue: false,
+  },
+  onlyAvatar: {
+    description: 'Displays only the avatar.',
+    table: {
+      category: 'Content',
+      type: {
+        summary: 'Boolean',
+      },
     },
-    tooltipText: {
-        description: 'Text to display in the tooltip.',
-        table: {
-            category: 'Content',
-            type: {
-                summary: 'string',
-            },
-        },
-        control: { type: 'text' },
-        defaultValue: ''
+    control: { type: 'boolean' },
+    defaultValue: false,
+  },
+  avatarProps: {
+    description: 'Additional properties for the avatar.',
+    table: {
+      category: 'Content',
+      type: {
+        summary: 'any',
+      },
     },
+    control: { type: 'object' },
+  },
+  nameProps: {
+    description: 'Additional properties for the name.',
+    table: {
+      category: 'Content',
+      type: {
+        summary: 'any',
+      },
+    },
+    control: { type: 'object' },
+  },
+  letterBreak: {
+    description: 'Enables breaking at letters.',
+    table: {
+      category: 'Content',
+      type: {
+        summary: 'Boolean',
+      },
+    },
+    control: { type: 'boolean' },
+    defaultValue: true,
+  },
+  clampLine: {
+    description: 'Sets the number of lines for clamping.',
+    table: {
+      category: 'Content',
+      type: {
+        summary: 'lines',
+      },
+    },
+    control: { type: 'number' },
+    defaultValue: 1,
+  },
+  minLength: {
+    description: 'Sets the minimum length of the text.',
+    table: {
+      category: 'Content',
+      type: {
+        summary: 'number',
+      },
+    },
+    control: { type: 'number' },
+    defaultValue: 3,
+  },
+  tooltipText: {
+    description: 'Text to display in the tooltip.',
+    table: {
+      category: 'Content',
+      type: {
+        summary: 'string',
+      },
+    },
+    control: { type: 'text' },
+    defaultValue: '',
+  },
 
-    src: { table: { disable: true }, hide: true },
-    theme: { table: { disable: true }, hide: true },
-    story: { table: { disable: true }, hide: true },
-}
+  src: { table: { disable: true }, hide: true },
+  theme: { table: { disable: true }, hide: true },
+  story: { table: { disable: true }, hide: true },
+};

@@ -13,9 +13,9 @@ const ColumnColorPickerPanel: React.FC<ColorPickerPanelProps> = ({ columns, onCh
   const [selectedColors, setSelectedColors] = useState<{ [key: string]: string }>({});
 
   const handleColorChange = (columnId: string, color: string) => {
-    setSelectedColors(prevColors => ({
+    setSelectedColors((prevColors) => ({
       ...prevColors,
-      [columnId]: color
+      [columnId]: color,
     }));
     onChangeColor(columnId, color);
   };
@@ -27,13 +27,25 @@ const ColumnColorPickerPanel: React.FC<ColorPickerPanelProps> = ({ columns, onCh
       size="large"
       placement="right"
       content={
-        <div style={{zIndex:'1'}}>
-          <div className="mb-xs" style={{ textAlign: 'center' }}>Column Background Color Preferences</div>
+        <div style={{ zIndex: '1' }}>
+          <div className="mb-xs" style={{ textAlign: 'center' }}>
+            Column Background Color Preferences
+          </div>
           <div
             className="border border-light rounded py-m position-relative p-xs"
-            style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '10px', height: '300px', overflow: 'auto' }}>
-            {columns.map(column => (
-              <div key={column.id} style={{ margin: '10px', display: 'flex', flexDirection: 'column', justifyContent: 'flex-end' }}>
+            style={{
+              display: 'grid',
+              gridTemplateColumns: 'repeat(2, 1fr)',
+              gap: '10px',
+              height: '300px',
+              overflow: 'auto',
+            }}
+          >
+            {columns.map((column) => (
+              <div
+                key={column.id}
+                style={{ margin: '10px', display: 'flex', flexDirection: 'column', justifyContent: 'flex-end' }}
+              >
                 <label>{column.columnDef.header}</label>
                 <Input
                   type="color"
@@ -44,9 +56,8 @@ const ColumnColorPickerPanel: React.FC<ColorPickerPanelProps> = ({ columns, onCh
                 />
               </div>
             ))}
+          </div>
         </div>
-        </div>
-
       }
       onClickOutside={() => setIsOpenPopover(false)}
       onClick={() => setIsOpenPopover(true)}

@@ -2,54 +2,54 @@ import { StatefulPopoverProps } from 'baseui/popover';
 import { BaseCustomProps } from '../../Utilities/types/SharedProps';
 
 export declare const State: {
-	isOpen: boolean;
+  isOpen: boolean;
 };
 
 export declare const StateChangeType: {
-	open: 'open';
-	close: 'close';
+  open: 'open';
+  close: 'close';
 };
 
 export type StateReducer = (
-	stateChangeType: keyof typeof StateChangeType,
-	nextState: keyof typeof State,
-	currentState: keyof typeof State,
+  stateChangeType: keyof typeof StateChangeType,
+  nextState: keyof typeof State,
+  currentState: keyof typeof State
 ) => keyof typeof State;
 
 export declare const AccessibilityType: {
-	none: 'none';
-	menu: 'menu';
-	tooltip: 'tooltip';
+  none: 'none';
+  menu: 'menu';
+  tooltip: 'tooltip';
 };
 
 export declare const TriggerType: {
-	click: 'click';
-	hover: 'hover';
+  click: 'click';
+  hover: 'hover';
 };
 
 declare const Size: {
-	large: 'large';
-	default: 'default';
-	compact: 'compact';
-	mini: 'mini';
+  large: 'large';
+  default: 'default';
+  compact: 'compact';
+  mini: 'mini';
 };
 
 export type TSize = keyof typeof Size | string;
 
 export declare const TetherPlacement: {
-	auto: 'auto';
-	topLeft: 'topLeft';
-	top: 'top';
-	topRight: 'topRight';
-	rightTop: 'rightTop';
-	right: 'right';
-	rightBottom: 'rightBottom';
-	bottomRight: 'bottomRight';
-	bottom: 'bottom';
-	bottomLeft: 'bottomLeft';
-	leftBottom: 'leftBottom';
-	left: 'left';
-	leftTop: 'leftTop';
+  auto: 'auto';
+  topLeft: 'topLeft';
+  top: 'top';
+  topRight: 'topRight';
+  rightTop: 'rightTop';
+  right: 'right';
+  rightBottom: 'rightBottom';
+  bottomRight: 'bottomRight';
+  bottom: 'bottom';
+  bottomLeft: 'bottomLeft';
+  leftBottom: 'leftBottom';
+  left: 'left';
+  leftTop: 'leftTop';
 };
 
 /**
@@ -58,10 +58,10 @@ export declare const TetherPlacement: {
  * ----------------------------------
  */
 export interface ISharedOwnProps {
-	anchorProps?: any;
-	overrides?: any;
-	size?: TSize;
-	inverted?: boolean;
+  anchorProps?: any;
+  overrides?: any;
+  size?: TSize;
+  inverted?: boolean;
 }
 
 // External libraries props shared between smart and dummy
@@ -98,7 +98,6 @@ export type ISmartCustomProps = ISharedProps;
  * ----------------------------------
  */
 export type IDummyProps = ISharedProps & ISharedExternalProps;
-
 
 /**
  * ---------------------------------

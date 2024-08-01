@@ -7,61 +7,61 @@ import { mergeOverrides } from 'baseui';
 import meta from '../../meta-data.json';
 
 export const View = React.forwardRef((props: IDummyProps, ref: any) => {
-	const {
-		hoverColor,
-		activeColor,
-		actionHoverColor,
-		actionActiveColor,
-		actionIconColor,
-		overrides,
-		tagSize = 'default',
-		...rest
-	} = props;
+  const {
+    hoverColor,
+    activeColor,
+    actionHoverColor,
+    actionActiveColor,
+    actionIconColor,
+    overrides,
+    tagSize = 'default',
+    ...rest
+  } = props;
 
-	const HTMLAttrs = getHTMLAttributes(props);
-	const _hoverColor = !hoverColor && actionHoverColor ? actionHoverColor : hoverColor;
-	const _activeColor = !activeColor && actionActiveColor ? actionActiveColor : activeColor;
+  const HTMLAttrs = getHTMLAttributes(props);
+  const _hoverColor = !hoverColor && actionHoverColor ? actionHoverColor : hoverColor;
+  const _activeColor = !activeColor && actionActiveColor ? actionActiveColor : activeColor;
 
-	const defaultColors = {
-		customColor: props.customColor,
-		textColor: props.textColor,
-		actionIconColor: props.actionIconColor || props.textColor,
-		hoverColor: _hoverColor,
-		activeColor: _activeColor,
-	};
+  const defaultColors = {
+    customColor: props.customColor,
+    textColor: props.textColor,
+    actionIconColor: props.actionIconColor || props.textColor,
+    hoverColor: _hoverColor,
+    activeColor: _activeColor,
+  };
 
-	return (
-		<Tag
-			data-epo={`epo-tag-${meta.version}`}
-			ref={ref}
-			title={props.title}
-			overrides={
-				overrides
-					? mergeOverrides(
-							customOverrides(
-								{
-									...props,
-									...defaultColors,
-								},
-								tagSize,
-								HTMLAttrs.dataProps,
-								HTMLAttrs.ariaProps,
-							),
-							overrides,
-					  )
-					: customOverrides(
-							{
-								...props,
-								...defaultColors,
-							},
-							tagSize,
-							HTMLAttrs.dataProps,
-							HTMLAttrs.ariaProps,
-					  )
-			}
-			{...rest}
-		>
-			{props.children}
-		</Tag>
-	);
+  return (
+    <Tag
+      data-epo={`epo-tag-${meta.version}`}
+      ref={ref}
+      title={props.title}
+      overrides={
+        overrides
+          ? mergeOverrides(
+              customOverrides(
+                {
+                  ...props,
+                  ...defaultColors,
+                },
+                tagSize,
+                HTMLAttrs.dataProps,
+                HTMLAttrs.ariaProps
+              ),
+              overrides
+            )
+          : customOverrides(
+              {
+                ...props,
+                ...defaultColors,
+              },
+              tagSize,
+              HTMLAttrs.dataProps,
+              HTMLAttrs.ariaProps
+            )
+      }
+      {...rest}
+    >
+      {props.children}
+    </Tag>
+  );
 });

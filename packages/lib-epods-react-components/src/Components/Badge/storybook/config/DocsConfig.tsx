@@ -6,57 +6,57 @@ import { ButtonGroupOverrides } from './DocsOverrides';
 // GROUPS: responsive (DevicesOther)
 
 export const infoDescription = {
-	name: 'Badge',
-	version: 'v3.0.25',
-	category: 'Basics',
-	type: 'Molecule component',
-	based: 'Custom',
-	drupal: 'https://batavia.internal.epo.org/designsystemmaster/assets/information/badge',
-	figma: '',
-	storybook: '',
-	repository: '',
-	original: '',
-	usedby: ['Input', 'Dropdown'],
-	uses: [],
-	changelog: [
-		{ type: 'RELEASE', version: '3.0.0', description: 'New major version released.' },
-		{ type: 'Feature', version: '3.0.2', description: "New 'large' size available." },
-		{ type: 'Feature', version: '3.0.50', description: 'More customizable properties' },
-	],
-	overridesID: <ButtonGroupOverrides />,
+  name: 'Badge',
+  version: 'v3.0.25',
+  category: 'Basics',
+  type: 'Molecule component',
+  based: 'Custom',
+  drupal: 'https://batavia.internal.epo.org/designsystemmaster/assets/information/badge',
+  figma: '',
+  storybook: '',
+  repository: '',
+  original: '',
+  usedby: ['Input', 'Dropdown'],
+  uses: [],
+  changelog: [
+    { type: 'RELEASE', version: '3.0.0', description: 'New major version released.' },
+    { type: 'Feature', version: '3.0.2', description: "New 'large' size available." },
+    { type: 'Feature', version: '3.0.50', description: 'More customizable properties' },
+  ],
+  overridesID: <ButtonGroupOverrides />,
 };
 
 export const examplesJson = [
-	{
-		group: 'Theme and layout',
-		icon: ({ size, color }) => <Style size={size} color={color} />,
-		examples: [
-			{
-				title: 'Themes',
-				storyId: 'information-badge-themeandlayout-themes--themes',
-				cols: 'col-md-12 col-lg-6',
-				tags: [
-					{ label: 'Basic', theme: 'info' },
-					{ label: 'v2.0', theme: 'positive' },
-					{ label: 'v3.0', theme: 'positive' },
-				],
-			},
-		],
-	},
-	{
-		group: 'Patterns',
-		icon: ({ size, color }) => <ViewCompact size={size} color={color} />,
-		examples: [
-			{
-				title: 'Indicator',
-				storyId: 'information-badge-patterns-indicator--indicator',
-				cols: 'col-md-12 col-lg-6',
-				tags: [
-					{ label: 'Pattern', theme: 'info' },
-					{ label: 'v2.0', theme: 'danger' },
-					{ label: 'v3.0', theme: 'positive' },
-				],
-			},
-		],
-	},
+  {
+    group: 'Theme and layout',
+    icon: ({ size, color }) => <Style size={size} color={color} />,
+    examples: [
+      {
+        title: 'Themes',
+        storyId: 'information-badge-themeandlayout-themes--themes',
+        cols: 'col-md-12 col-lg-6',
+        tags: [
+          { label: 'Basic', theme: 'info' },
+          { label: 'v2.0', theme: 'positive' },
+          { label: 'v3.0', theme: 'positive' },
+        ],
+      },
+    ],
+  },
+  {
+    group: 'Patterns',
+    icon: ({ size, color }) => <ViewCompact size={size} color={color} />,
+    examples: [
+      {
+        title: 'Indicator',
+        storyId: 'information-badge-patterns-indicator--indicator',
+        cols: 'col-md-12 col-lg-6',
+        tags: [
+          { label: 'Pattern', theme: 'info' },
+          { label: 'v2.0', theme: 'danger' },
+          { label: 'v3.0', theme: 'positive' },
+        ],
+      },
+    ],
+  },
 ];

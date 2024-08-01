@@ -4,7 +4,7 @@ export const STYLES: Record<string, StyleObject> = {
   CONTAINER: {
     display: 'flex',
     height: '100%',
-    position: 'relative'
+    position: 'relative',
   },
   PLACEHOLDER: {
     display: 'flex',
@@ -26,7 +26,7 @@ export const STYLES: Record<string, StyleObject> = {
     position: 'relative',
     ':hover': {
       cursor: 'ew-resize',
-      backgroundColor: 'var(--epods--color-bluegrey-200)'
+      backgroundColor: 'var(--epods--color-bluegrey-200)',
     },
   },
   GRABBING_CURSOR: {
@@ -40,7 +40,7 @@ export const STYLES: Record<string, StyleObject> = {
   },
   RIGHT_ACTION_CONTAINER: {
     display: 'flex',
-    alignItems: 'center'
+    alignItems: 'center',
   },
   SIZES_ACTION: {
     paddingLeft: '7px',
@@ -64,5 +64,5 @@ export const STYLES: Record<string, StyleObject> = {
     borderLeftColor: 'var(--epods--color-bluegrey-100)',
     borderStyle: 'solid',
     borderWidth: '1px',
-  }
+  },
 };

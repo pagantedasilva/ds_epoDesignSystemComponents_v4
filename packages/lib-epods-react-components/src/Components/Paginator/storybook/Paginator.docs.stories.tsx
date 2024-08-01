@@ -2,191 +2,191 @@ import React, { useState } from 'react';
 import { Paginator } from '..';
 
 export default {
-	title: 'Navigation/Paginator',
-	component: Paginator,
-	argTypes: {},
-	parameters: {
-		docs: {
-			description: {
-				component: '',
-			},
-		},
-	},
+  title: 'Navigation/Paginator',
+  component: Paginator,
+  argTypes: {},
+  parameters: {
+    docs: {
+      description: {
+        component: '',
+      },
+    },
+  },
 };
 
 export const PaginatorLabel = () => {
-	const [customFirst, setCustomFirst] = useState(0);
-	const [customRows, setCustomRows] = useState(10);
+  const [customFirst, setCustomFirst] = useState(0);
+  const [customRows, setCustomRows] = useState(10);
 
-	const onCustomPageChange = (event) => {
-		setCustomFirst(event.first);
-		setCustomRows(event.rows);
-	};
+  const onCustomPageChange = (event) => {
+    setCustomFirst(event.first);
+    setCustomRows(event.rows);
+  };
 
-	return (
-		<Paginator
-			template="Label"
-			first={customFirst}
-			rows={customRows}
-			totalRecords={120}
-			onPageChange={onCustomPageChange}
-		/>
-	);
+  return (
+    <Paginator
+      template="Label"
+      first={customFirst}
+      rows={customRows}
+      totalRecords={120}
+      onPageChange={onCustomPageChange}
+    />
+  );
 };
 
 export const PaginatorLabelWithBorder = () => {
-	const [customFirst, setCustomFirst] = useState(0);
-	const [customRows, setCustomRows] = useState(10);
+  const [customFirst, setCustomFirst] = useState(0);
+  const [customRows, setCustomRows] = useState(10);
 
-	const onCustomPageChange = (event) => {
-		setCustomFirst(event.first);
-		setCustomRows(event.rows);
-	};
+  const onCustomPageChange = (event) => {
+    setCustomFirst(event.first);
+    setCustomRows(event.rows);
+  };
 
-	return (
-		<Paginator
-			template="LabelBorder"
-			first={customFirst}
-			rows={customRows}
-			totalRecords={120}
-			onPageChange={onCustomPageChange}
-		/>
-	);
+  return (
+    <Paginator
+      template="LabelBorder"
+      first={customFirst}
+      rows={customRows}
+      totalRecords={120}
+      onPageChange={onCustomPageChange}
+    />
+  );
 };
 
 export const PaginatorGoTo = () => {
-	const [customFirst, setCustomFirst] = useState(0);
-	const [customRows, setCustomRows] = useState(10);
+  const [customFirst, setCustomFirst] = useState(0);
+  const [customRows, setCustomRows] = useState(10);
 
-	const onCustomPageChange = (event) => {
-		setCustomFirst(event.first);
-		setCustomRows(event.rows);
-	};
+  const onCustomPageChange = (event) => {
+    setCustomFirst(event.first);
+    setCustomRows(event.rows);
+  };
 
-	return (
-		<Paginator
-			template="GoTo"
-			first={customFirst}
-			rows={customRows}
-			totalRecords={120}
-			onPageChange={onCustomPageChange}
-		/>
-	);
+  return (
+    <Paginator
+      template="GoTo"
+      first={customFirst}
+      rows={customRows}
+      totalRecords={120}
+      onPageChange={onCustomPageChange}
+    />
+  );
 };
 
 export const PaginatorGoToWithBorder = () => {
-	const [customFirst, setCustomFirst] = useState(0);
-	const [customRows, setCustomRows] = useState(10);
+  const [customFirst, setCustomFirst] = useState(0);
+  const [customRows, setCustomRows] = useState(10);
 
-	const onCustomPageChange = (event) => {
-		setCustomFirst(event.first);
-		setCustomRows(event.rows);
-	};
+  const onCustomPageChange = (event) => {
+    setCustomFirst(event.first);
+    setCustomRows(event.rows);
+  };
 
-	return (
-		<Paginator
-			template="GoToBorder"
-			first={customFirst}
-			rows={customRows}
-			totalRecords={120}
-			onPageChange={onCustomPageChange}
-		/>
-	);
+  return (
+    <Paginator
+      template="GoToBorder"
+      first={customFirst}
+      rows={customRows}
+      totalRecords={120}
+      onPageChange={onCustomPageChange}
+    />
+  );
 };
 
 export const PaginatorGoToLabel = () => {
-	const [customFirst, setCustomFirst] = useState(0);
-	const [customRows, setCustomRows] = useState(10);
+  const [customFirst, setCustomFirst] = useState(0);
+  const [customRows, setCustomRows] = useState(10);
 
-	const onCustomPageChange = (event) => {
-		setCustomFirst(event.first);
-		setCustomRows(event.rows);
-	};
+  const onCustomPageChange = (event) => {
+    setCustomFirst(event.first);
+    setCustomRows(event.rows);
+  };
 
-	return (
-		<Paginator
-			template="GoToLabel"
-			first={customFirst}
-			rows={customRows}
-			totalRecords={120}
-			onPageChange={onCustomPageChange}
-		/>
-	);
+  return (
+    <Paginator
+      template="GoToLabel"
+      first={customFirst}
+      rows={customRows}
+      totalRecords={120}
+      onPageChange={onCustomPageChange}
+    />
+  );
 };
 
 export const PaginatorGoToLabelWithBorder = () => {
-	const [customFirst, setCustomFirst] = useState(0);
-	const [customRows, setCustomRows] = useState(10);
+  const [customFirst, setCustomFirst] = useState(0);
+  const [customRows, setCustomRows] = useState(10);
 
-	const onCustomPageChange = (event) => {
-		setCustomFirst(event.first);
-		setCustomRows(event.rows);
-	};
+  const onCustomPageChange = (event) => {
+    setCustomFirst(event.first);
+    setCustomRows(event.rows);
+  };
 
-	return (
-		<Paginator
-			template="GoToLabelBorder"
-			first={customFirst}
-			rows={customRows}
-			totalRecords={120}
-			onPageChange={onCustomPageChange}
-		/>
-	);
+  return (
+    <Paginator
+      template="GoToLabelBorder"
+      first={customFirst}
+      rows={customRows}
+      totalRecords={120}
+      onPageChange={onCustomPageChange}
+    />
+  );
 };
 
 export const PaginatorItemsLabel = () => {
-	const [customFirst, setCustomFirst] = useState(0);
-	const [customRows, setCustomRows] = useState(10);
+  const [customFirst, setCustomFirst] = useState(0);
+  const [customRows, setCustomRows] = useState(10);
 
-	const onCustomPageChange = (event) => {
-		setCustomFirst(event.first);
-		setCustomRows(event.rows);
-	};
+  const onCustomPageChange = (event) => {
+    setCustomFirst(event.first);
+    setCustomRows(event.rows);
+  };
 
-	return (
-		<Paginator
-			template="ItemsLabel"
-			first={customFirst}
-			rows={customRows}
-			totalRecords={120}
-			onPageChange={onCustomPageChange}
-		/>
-	);
+  return (
+    <Paginator
+      template="ItemsLabel"
+      first={customFirst}
+      rows={customRows}
+      totalRecords={120}
+      onPageChange={onCustomPageChange}
+    />
+  );
 };
 
 export const PaginatorItemsLabelWithBorder = () => {
-	const [customFirst, setCustomFirst] = useState(0);
-	const [customRows, setCustomRows] = useState(10);
+  const [customFirst, setCustomFirst] = useState(0);
+  const [customRows, setCustomRows] = useState(10);
 
-	const onCustomPageChange = (event) => {
-		setCustomFirst(event.first);
-		setCustomRows(event.rows);
-	};
+  const onCustomPageChange = (event) => {
+    setCustomFirst(event.first);
+    setCustomRows(event.rows);
+  };
 
-	return (
-		<Paginator
-			template="ItemsLabelBorder"
-			first={customFirst}
-			rows={customRows}
-			totalRecords={120}
-			onPageChange={onCustomPageChange}
-		/>
-	);
+  return (
+    <Paginator
+      template="ItemsLabelBorder"
+      first={customFirst}
+      rows={customRows}
+      totalRecords={120}
+      onPageChange={onCustomPageChange}
+    />
+  );
 };
 
 export const PaginatorButtonsItemsGoToCorporate = () => {
-	const [customFirst, setCustomFirst] = useState(0);
-	const [customRows, setCustomRows] = useState(10);
+  const [customFirst, setCustomFirst] = useState(0);
+  const [customRows, setCustomRows] = useState(10);
 
-	const onCustomPageChange = (event) => {
-		setCustomFirst(event.first);
-		setCustomRows(event.rows);
-	};
+  const onCustomPageChange = (event) => {
+    setCustomFirst(event.first);
+    setCustomRows(event.rows);
+  };
 
-	return (
-		<div className="corporate-paginator">
-			<style>
-				{`
+  return (
+    <div className="corporate-paginator">
+      <style>
+        {`
 .corporate-paginator .p-dropdown {
 	--epods--paginator--rows-dropdown-width: auto;
 	border-color: var(--epods--color-bg-secondary) !important;
@@ -225,74 +225,74 @@ export const PaginatorButtonsItemsGoToCorporate = () => {
 	box-shadow: none !important;
 }
 `}
-			</style>
-			<Paginator
-				template="ButtonsItemsGoToCorporate"
-				first={customFirst}
-				rows={customRows}
-				totalRecords={120}
-				onPageChange={onCustomPageChange}
-			/>
-		</div>
-	);
+      </style>
+      <Paginator
+        template="ButtonsItemsGoToCorporate"
+        first={customFirst}
+        rows={customRows}
+        totalRecords={120}
+        onPageChange={onCustomPageChange}
+      />
+    </div>
+  );
 };
 
 export const PaginatorButtonsItemsGoTo = () => {
-	const [customFirst, setCustomFirst] = useState(0);
-	const [customRows, setCustomRows] = useState(10);
+  const [customFirst, setCustomFirst] = useState(0);
+  const [customRows, setCustomRows] = useState(10);
 
-	const onCustomPageChange = (event) => {
-		setCustomFirst(event.first);
-		setCustomRows(event.rows);
-	};
+  const onCustomPageChange = (event) => {
+    setCustomFirst(event.first);
+    setCustomRows(event.rows);
+  };
 
-	return (
-		<Paginator
-			template="ButtonsItemsGoTo"
-			first={customFirst}
-			rows={customRows}
-			totalRecords={120}
-			onPageChange={onCustomPageChange}
-		/>
-	);
+  return (
+    <Paginator
+      template="ButtonsItemsGoTo"
+      first={customFirst}
+      rows={customRows}
+      totalRecords={120}
+      onPageChange={onCustomPageChange}
+    />
+  );
 };
 
 export const PaginatorButtonsItemsGoToWithBorder = () => {
-	const [customFirst, setCustomFirst] = useState(0);
-	const [customRows, setCustomRows] = useState(10);
+  const [customFirst, setCustomFirst] = useState(0);
+  const [customRows, setCustomRows] = useState(10);
 
-	const onCustomPageChange = (event) => {
-		setCustomFirst(event.first);
-		setCustomRows(event.rows);
-	};
+  const onCustomPageChange = (event) => {
+    setCustomFirst(event.first);
+    setCustomRows(event.rows);
+  };
 
-	return (
-		<Paginator
-			template="ButtonsItemsGoToBorder"
-			first={customFirst}
-			rows={customRows}
-			totalRecords={120}
-			onPageChange={onCustomPageChange}
-		/>
-	);
+  return (
+    <Paginator
+      template="ButtonsItemsGoToBorder"
+      first={customFirst}
+      rows={customRows}
+      totalRecords={120}
+      onPageChange={onCustomPageChange}
+    />
+  );
 };
 
 export const PaginatorToolbar = () => {
-	const [customFirst, setCustomFirst] = useState(0);
-	const [customRows, setCustomRows] = useState(10);
+  const [customFirst, setCustomFirst] = useState(0);
+  const [customRows, setCustomRows] = useState(10);
 
-	const onCustomPageChange = (event) => {
-		setCustomFirst(event.first);
-		setCustomRows(event.rows);
-	};
+  const onCustomPageChange = (event) => {
+    setCustomFirst(event.first);
+    setCustomRows(event.rows);
+  };
 
-	return (
-		<Paginator
-			template="Toolbar"
-			first={customFirst}
-			rows={customRows}
-			totalRecords={120}
-			onPageChange={onCustomPageChange}
-		/>
-	);
+  return (
+    <Paginator
+      template="Toolbar"
+      first={customFirst}
+      rows={customRows}
+      totalRecords={120}
+      onPageChange={onCustomPageChange}
+    />
+  );
 };

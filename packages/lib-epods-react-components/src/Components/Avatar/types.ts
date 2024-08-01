@@ -8,15 +8,15 @@ import { BaseCustomProps } from '../../Utilities/types/SharedProps';
  * ----------------------------------
  */
 export interface TSIZE {
-	mini: 'mini';
-	compact: 'compact';
-	default: 'default';
-	large: 'large';
-	'x-large': 'x-large';
+  mini: 'mini';
+  compact: 'compact';
+  default: 'default';
+  large: 'large';
+  'x-large': 'x-large';
 }
 
 export interface ISharedOwnProps {
-	size?: TSIZE[keyof TSIZE] | string;
+  size?: TSIZE[keyof TSIZE] | string;
 }
 
 // External libraries props shared between smart and dummy

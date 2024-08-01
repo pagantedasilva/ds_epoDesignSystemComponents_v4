@@ -8,56 +8,56 @@ import { examplesJson, infoDescription } from './config/DocsConfig';
 import { argTypes } from './config/argTypes';
 
 export default {
-	title: 'Overlays/ContextMenu',
-	component: ContextMenu,
-	argTypes: argTypes,
-	args: {
-		story: 'prod',
-	},
-	parameters: {
-		...Decorator(Primary, ArgsTable, PRIMARY_STORY, examplesJson, infoDescription, argTypes),
-	},
+  title: 'Overlays/ContextMenu',
+  component: ContextMenu,
+  argTypes: argTypes,
+  args: {
+    story: 'prod',
+  },
+  parameters: {
+    ...Decorator(Primary, ArgsTable, PRIMARY_STORY, examplesJson, infoDescription, argTypes),
+  },
 };
 
 export const Playground = ({ size, ...args }: ContextMenuProps) => {
-	const { menuProps, onContextMenu, visibleOnPosition } = useContextMenu({ onShow, onHide });
-	const props = { ...menuProps, size };
-	const [state, setState] = React.useState<any>();
+  const { menuProps, onContextMenu, visibleOnPosition } = useContextMenu({ onShow, onHide });
+  const props = { ...menuProps, size };
+  const [state, setState] = React.useState<any>();
 
-	function onShow() {
-		console.log('Show');
-	}
-	function onHide() {
-		console.log('Hide');
-	}
+  function onShow() {
+    console.log('Show');
+  }
+  function onHide() {
+    console.log('Hide');
+  }
 
-	return (
-		<div style={{ height: '200px' }}>
-			<h4
-				tabIndex={0}
-				onContextMenu={(ev) => {
-					console.log(ev.currentTarget);
-					setState(ev.currentTarget.innerText);
-					return onContextMenu(ev);
-				}}
-			>
-				Right-click to see the menu 1
-			</h4>
-			<h4
-				tabIndex={0}
-				onContextMenu={(ev) => {
-					console.log(ev.currentTarget);
-					setState(ev.currentTarget.innerText);
-					return onContextMenu(ev);
-				}}
-			>
-				Right-click to see the menu 2
-			</h4>
-			<ContextMenu {...props} {...args}>
-				<ContextMenuItem>
-					<PlaceholderComponent className="m-m w-auto">{state}</PlaceholderComponent>
-				</ContextMenuItem>
-			</ContextMenu>
-		</div>
-	);
+  return (
+    <div style={{ height: '200px' }}>
+      <h4
+        tabIndex={0}
+        onContextMenu={(ev) => {
+          console.log(ev.currentTarget);
+          setState(ev.currentTarget.innerText);
+          return onContextMenu(ev);
+        }}
+      >
+        Right-click to see the menu 1
+      </h4>
+      <h4
+        tabIndex={0}
+        onContextMenu={(ev) => {
+          console.log(ev.currentTarget);
+          setState(ev.currentTarget.innerText);
+          return onContextMenu(ev);
+        }}
+      >
+        Right-click to see the menu 2
+      </h4>
+      <ContextMenu {...props} {...args}>
+        <ContextMenuItem>
+          <PlaceholderComponent className="m-m w-auto">{state}</PlaceholderComponent>
+        </ContextMenuItem>
+      </ContextMenu>
+    </div>
+  );
 };

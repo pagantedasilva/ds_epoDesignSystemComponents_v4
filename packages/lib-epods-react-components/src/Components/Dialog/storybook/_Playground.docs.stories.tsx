@@ -8,53 +8,53 @@ import { Decorator } from '../../../Utilities/Storybook/DocsDecorator';
 import { argTypes } from './config/argTypes';
 
 export default {
-	title: 'Overlays/Dialog',
-	component: Dialog,
-	args: {
-		story: 'prod',
-	},
-	argTypes: argTypes,
-	parameters: {
-		...Decorator(Primary, ArgsTable, PRIMARY_STORY, examplesJson, infoDescription, argTypes),
-	},
+  title: 'Overlays/Dialog',
+  component: Dialog,
+  args: {
+    story: 'prod',
+  },
+  argTypes: argTypes,
+  parameters: {
+    ...Decorator(Primary, ArgsTable, PRIMARY_STORY, examplesJson, infoDescription, argTypes),
+  },
 };
 
 export const PlaygroundLite = ({
-	header = 'Dialog title',
-	size,
-	closeable,
-	layout,
-	kind,
-	hideHeader,
-	headerEllipsis,
-	icon,
-	disableClearTooltip,
+  header = 'Dialog title',
+  size,
+  closeable,
+  layout,
+  kind,
+  hideHeader,
+  headerEllipsis,
+  icon,
+  disableClearTooltip,
 }: DialogProps) => {
-	const [isOpen, setIsOpen] = useState(false);
+  const [isOpen, setIsOpen] = useState(false);
 
-	return (
-		<div className="p-m" style={{ height: '250px' }}>
-			<Button onClick={() => setIsOpen(true)}>Open dialog</Button>
-			<Dialog
-				header={header}
-				kind={kind}
-				icon={icon}
-				isOpen={isOpen}
-				closeable={closeable}
-				size={size}
-				autoFocus={false}
-				focusLock={false}
-				layout={layout}
-				hideHeader={hideHeader}
-				headerEllipsis={headerEllipsis}
-				onClose={() => setIsOpen(false)}
-				disableClearTooltip={disableClearTooltip}
-			>
-				<Paragraph size={size} className="m-0">
-					Dialogs always appear centred on the screen over the backdrop shadow. If you don't need to block the
-					background and require the user's attention, consider using notifications instead.
-				</Paragraph>
-			</Dialog>
-		</div>
-	);
+  return (
+    <div className="p-m" style={{ height: '250px' }}>
+      <Button onClick={() => setIsOpen(true)}>Open dialog</Button>
+      <Dialog
+        header={header}
+        kind={kind}
+        icon={icon}
+        isOpen={isOpen}
+        closeable={closeable}
+        size={size}
+        autoFocus={false}
+        focusLock={false}
+        layout={layout}
+        hideHeader={hideHeader}
+        headerEllipsis={headerEllipsis}
+        onClose={() => setIsOpen(false)}
+        disableClearTooltip={disableClearTooltip}
+      >
+        <Paragraph size={size} className="m-0">
+          Dialogs always appear centred on the screen over the backdrop shadow. If you don't need to block the
+          background and require the user's attention, consider using notifications instead.
+        </Paragraph>
+      </Dialog>
+    </div>
+  );
 };

@@ -2,54 +2,54 @@ import { ReactNode } from 'react';
 
 // Dummy and Smart shared props
 export interface ISharedOwnProps {
-	/**
-	 * Defines the src of the image
-	 */
-	logo?: string;
-	/**
-	 * Defines the menu className
-	 */
-	//iconClass?: string;
-	/**
-	 * Defines the brand name as string
-	 */
-	appName?: ReactNode;
-	/**
-	 * Defines the menu as ReactNode
-	 */
-	globalMenu?: ReactNode | boolean;
-	/**
-	 * Defines the onClick event for menu
-	 */
-	onClickGlobalMenu?: (event: MouseEvent) => void;
-	/**
-	 * Defines the left side of the (e.g. navigation)
-	 */
-	leftSide?: ReactNode;
-	/**
-	 * Defines the right side of the (e.g. search, action bar, alerts, user profile)
-	 */
-	rightSide?: ReactNode;
-	/**
-	 * Defines the zIndex of the header (e.g. drawer use case)
-	 */
-	zIndex?: number;
-	/**
-	 * Defines the background color of the header
-	 */
-	backgroundColor?: string;
-	/**
-	 * Children of the component
-	 */
-	//children?: ReactNode;
-	/**
-	 * Defines the additional class namea of the header
-	 */
-	className?: string;
-	/**
-	 * Size of the header
-	 */
-	size?: 'default' | 'compact'
+  /**
+   * Defines the src of the image
+   */
+  logo?: string;
+  /**
+   * Defines the menu className
+   */
+  //iconClass?: string;
+  /**
+   * Defines the brand name as string
+   */
+  appName?: ReactNode;
+  /**
+   * Defines the menu as ReactNode
+   */
+  globalMenu?: ReactNode | boolean;
+  /**
+   * Defines the onClick event for menu
+   */
+  onClickGlobalMenu?: (event: MouseEvent) => void;
+  /**
+   * Defines the left side of the (e.g. navigation)
+   */
+  leftSide?: ReactNode;
+  /**
+   * Defines the right side of the (e.g. search, action bar, alerts, user profile)
+   */
+  rightSide?: ReactNode;
+  /**
+   * Defines the zIndex of the header (e.g. drawer use case)
+   */
+  zIndex?: number;
+  /**
+   * Defines the background color of the header
+   */
+  backgroundColor?: string;
+  /**
+   * Children of the component
+   */
+  //children?: ReactNode;
+  /**
+   * Defines the additional class namea of the header
+   */
+  className?: string;
+  /**
+   * Size of the header
+   */
+  size?: 'default' | 'compact';
 }
 
 /**
@@ -86,5 +86,5 @@ export type IDummyProps = ISharedOwnProps & ISmartOwnStateToDummyProps & IHandle
  * ---------------------------------
  */
 export interface IHandlers {
-	// onChangeHandler: SelectProps['onChange'];
+  // onChangeHandler: SelectProps['onChange'];
 }

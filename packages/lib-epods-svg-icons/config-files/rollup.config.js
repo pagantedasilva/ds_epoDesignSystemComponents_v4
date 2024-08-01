@@ -12,39 +12,39 @@ const clear = require('rollup-plugin-clear');
 const distFolder = 'lib';
 
 export default [
-	{
-		input: [...iconsBarrel.input],
-		output: [
-			{
-				dir: distFolder,
-				format: 'cjs',
-				name: 'Example',
-				sourcemap: false,
-			},
-		],
-		external: external(),
-		preserveModules: true,
-		plugins: [
-			peerDepsExternal(),
-			postcss({
-				extract: false,
-				modules: true,
-				use: ['sass'],
-			}),
-			image(),
-			commonjs(),
-			typescript({
-				clean: true,
-				useTsconfigDeclarationDir: true,
-			}),
-			sass({
-				insert: true,
-			}),
-			clear({
-				targets: [distFolder],
-				watch: true,
-			}),
-			json(),
-		],
-	},
+  {
+    input: [...iconsBarrel.input],
+    output: [
+      {
+        dir: distFolder,
+        format: 'cjs',
+        name: 'Example',
+        sourcemap: false,
+      },
+    ],
+    external: external(),
+    preserveModules: true,
+    plugins: [
+      peerDepsExternal(),
+      postcss({
+        extract: false,
+        modules: true,
+        use: ['sass'],
+      }),
+      image(),
+      commonjs(),
+      typescript({
+        clean: true,
+        useTsconfigDeclarationDir: true,
+      }),
+      sass({
+        insert: true,
+      }),
+      clear({
+        targets: [distFolder],
+        watch: true,
+      }),
+      json(),
+    ],
+  },
 ];

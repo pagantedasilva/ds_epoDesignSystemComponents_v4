@@ -16,17 +16,17 @@ import './CSS/typography.min.css';
 import './CSS/utilities.min.css';
 //*/
 addons.setConfig({
-	isFullscreen: false,
-	showNav: true,
-	showPanel: true,
-	panelPosition: 'bottom',
-	sidebarAnimations: false,
-	enableShortcuts: false,
-	isToolshown: true,
-	selectedPanel: undefined,
-	initialActive: 'sidebar',
-	sidebar: {
-		showRoots: true,
-	},
-	theme: EpoTheme,
+  isFullscreen: false,
+  showNav: true,
+  showPanel: true,
+  panelPosition: 'bottom',
+  sidebarAnimations: false,
+  enableShortcuts: false,
+  isToolshown: true,
+  selectedPanel: undefined,
+  initialActive: 'sidebar',
+  sidebar: {
+    showRoots: true,
+  },
+  theme: EpoTheme,
 });

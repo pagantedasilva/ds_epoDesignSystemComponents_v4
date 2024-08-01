@@ -2,10 +2,10 @@ import { FormControlProps } from 'baseui/form-control';
 import { BaseCustomProps } from '../../Utilities/types/SharedProps';
 
 export declare const SIZE: {
-	readonly default: 'default';
-	readonly large: 'large';
-	readonly compact: 'compact';
-	readonly mini: 'mini';
+  readonly default: 'default';
+  readonly large: 'large';
+  readonly compact: 'compact';
+  readonly mini: 'mini';
 };
 
 /**
@@ -14,29 +14,29 @@ export declare const SIZE: {
  * ----------------------------------
  */
 export interface ISharedOwnProps {
-	required?: boolean;
-	'label-props'?: any;
-	'caption-props'?: any;
-	/**
-	 * Defines the size of the component
-	 */
-	size?: keyof typeof SIZE;
-	/**
-	 * Enables the warning text color
-	 */
-	warning?: boolean;
-	/**
-	 * Caption will show as an overlay
-	 */
-	isCaptionOverlay?: boolean;
-	/**
-	 * Caption max width
-	 */
-	overlayCaptionMaxWidth?: string;
-	/**
-	 * Caption min width
-	 */
-	overlayCaptionMinWidth?: string;
+  required?: boolean;
+  'label-props'?: any;
+  'caption-props'?: any;
+  /**
+   * Defines the size of the component
+   */
+  size?: keyof typeof SIZE;
+  /**
+   * Enables the warning text color
+   */
+  warning?: boolean;
+  /**
+   * Caption will show as an overlay
+   */
+  isCaptionOverlay?: boolean;
+  /**
+   * Caption max width
+   */
+  overlayCaptionMaxWidth?: string;
+  /**
+   * Caption min width
+   */
+  overlayCaptionMinWidth?: string;
 }
 
 // External libraries props shared between smart and dummy
@@ -79,5 +79,5 @@ export interface IDummyOwnProps {}
  * ---------------------------------
  */
 export interface IHandlers {
-	// onChangeHandler: SelectProps['onChange'];
+  // onChangeHandler: SelectProps['onChange'];
 }

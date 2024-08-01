@@ -5,37 +5,37 @@ import { Primary, ArgsTable, PRIMARY_STORY } from '@storybook/addon-docs';
 import { argTypes } from './config/argTypes';
 
 export default {
-	title: 'Drupal/Information/Badge',
-	component: Badge,
-	argTypes: argTypes,
-	parameters: {
-		epo: 'drupal-playground',
-		docs: {
-			page: () => (
-				<div className="docstable">
-					<style>{playgroundStyles}</style>
-					<Primary />
-					<ArgsTable story={PRIMARY_STORY} />
-				</div>
-			),
-		},
-	},
+  title: 'Drupal/Information/Badge',
+  component: Badge,
+  argTypes: argTypes,
+  parameters: {
+    epo: 'drupal-playground',
+    docs: {
+      page: () => (
+        <div className="docstable">
+          <style>{playgroundStyles}</style>
+          <Primary />
+          <ArgsTable story={PRIMARY_STORY} />
+        </div>
+      ),
+    },
+  },
 };
 export const PlaygroundLite = ({
-	children = (
-		<>
-			<b>Badge - </b>123
-		</>
-	),
-	theme,
-	size = 'default',
-	...args
+  children = (
+    <>
+      <b>Badge - </b>123
+    </>
+  ),
+  theme,
+  size = 'default',
+  ...args
 }: BadgeProps) => {
-	return (
-		<div className="p-m">
-			<Badge theme={theme} disabled={false} size={size} {...args}>
-				{children}
-			</Badge>
-		</div>
-	);
+  return (
+    <div className="p-m">
+      <Badge theme={theme} disabled={false} size={size} {...args}>
+        {children}
+      </Badge>
+    </div>
+  );
 };

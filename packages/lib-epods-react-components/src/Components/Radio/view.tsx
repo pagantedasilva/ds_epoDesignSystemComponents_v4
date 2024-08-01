@@ -7,21 +7,21 @@ import { useStyletron } from '../../Themes';
 import { mergeOverrides } from 'baseui';
 
 export const View = React.forwardRef((props: IDummyProps, ref: any) => {
-	const HTMLAttrs = getHTMLAttributes(props);
-	const { overrides, ...rest } = props;
-	const [css] = useStyletron();
+  const HTMLAttrs = getHTMLAttributes(props);
+  const { overrides, ...rest } = props;
+  const [css] = useStyletron();
 
-	return (
-		<div className={props.className + ' ' + css({ maxWidth: '100%' })}>
-			<Radio
-				{...rest}
-				ref={ref}
-				overrides={
-					overrides
-						? mergeOverrides(customOverrides(props, HTMLAttrs.dataProps, HTMLAttrs.ariaProps), overrides)
-						: customOverrides(props, HTMLAttrs.dataProps, HTMLAttrs.ariaProps)
-				}
-			/>
-		</div>
-	);
+  return (
+    <div className={props.className + ' ' + css({ maxWidth: '100%' })}>
+      <Radio
+        {...rest}
+        ref={ref}
+        overrides={
+          overrides
+            ? mergeOverrides(customOverrides(props, HTMLAttrs.dataProps, HTMLAttrs.ariaProps), overrides)
+            : customOverrides(props, HTMLAttrs.dataProps, HTMLAttrs.ariaProps)
+        }
+      />
+    </div>
+  );
 });

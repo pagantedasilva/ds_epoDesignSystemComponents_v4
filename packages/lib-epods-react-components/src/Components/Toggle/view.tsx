@@ -6,15 +6,15 @@ import { mergeOverrides } from 'baseui';
 import meta from '../../meta-data.json';
 
 export const View = React.forwardRef(({ overrides, ...props }: IDummyProps, ref: any) => {
-	return (
-		<Checkbox
-			data-epo={`epo-toggle-${meta.version}`}
-			{...props}
-			ref={ref}
-			checkmarkType={STYLE_TYPE.toggle_round}
-			overrides={overrides ? mergeOverrides(customOverrides(props), overrides) : customOverrides(props)}
-		>
-			{props.children}
-		</Checkbox>
-	);
+  return (
+    <Checkbox
+      data-epo={`epo-toggle-${meta.version}`}
+      {...props}
+      ref={ref}
+      checkmarkType={STYLE_TYPE.toggle_round}
+      overrides={overrides ? mergeOverrides(customOverrides(props), overrides) : customOverrides(props)}
+    >
+      {props.children}
+    </Checkbox>
+  );
 });

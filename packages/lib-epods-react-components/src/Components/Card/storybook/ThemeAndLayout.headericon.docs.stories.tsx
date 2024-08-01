@@ -10,27 +10,27 @@ import { MIcon } from '../../Icon';
 import { Contributions } from '@epo/epods-svg-icons/lib/Icons/Contributions';
 
 export default {
-	title: 'Information/Card/ThemeAndLayout/Icon',
-	component: Card,
+  title: 'Information/Card/ThemeAndLayout/Icon',
+  component: Card,
 
-	parameters: {
-		docs: {
-			page: () => (
-				<div className="docstable">
-					<style>{playgroundStyles}</style>
-					<Primary />
-				</div>
-			),
-		},
-	},
+  parameters: {
+    docs: {
+      page: () => (
+        <div className="docstable">
+          <style>{playgroundStyles}</style>
+          <Primary />
+        </div>
+      ),
+    },
+  },
 };
 
 export const Icon = () => {
-	return (
-		<div className="p-m my-0" style={{ height: '200px', width: '500px' }}>
-			<Card header="Card header" icon={<Contributions />}>
-				<PlaceholderComponent className="mt-0 mb-0" />
-			</Card>
-		</div>
-	);
+  return (
+    <div className="p-m my-0" style={{ height: '200px', width: '500px' }}>
+      <Card header="Card header" icon={<Contributions />}>
+        <PlaceholderComponent className="mt-0 mb-0" />
+      </Card>
+    </div>
+  );
 };

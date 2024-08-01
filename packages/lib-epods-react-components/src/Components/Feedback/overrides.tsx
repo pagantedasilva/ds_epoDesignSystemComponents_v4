@@ -7,38 +7,36 @@ import meta from '../../meta-data.json';
 import { ToastOverrides } from 'baseui/toast';
 
 export const overrides = (props): ToastOverrides => {
-	const HTMLAttrs = getHTMLAttributes(props);
+  const HTMLAttrs = getHTMLAttributes(props);
 
-	return {
-		Body: {
-			style: ({ $theme }) => {
-				return {
-					...snackbarBaseStyle(props.phantom, props.displayBlock, $theme, props.kind),
-					width: 'auto',
-				};
-			},
-			props: {
-				'data-epo': `epo-feedback-${meta.version}`,
-				part: `epo-feedback-${meta.version}`,
-				...HTMLAttrs.dataProps,
-				...HTMLAttrs.ariaProps,
-				...getBaseCustomProps(props),
-				role: 'alert',
-				id: props.id,
-			},
-		},
-		CloseIcon: {
-			component: (restProps) => (
-				<CloseButtonComponent disableClearTooltip={props.disableClearTooltip} {...restProps} />
-			),
-		},
-		InnerContainer: {
-			style: () => {
-				return {
-					overflow: 'hidden',
-					color: 'var(--epods--color-text-primary)',
-				};
-			},
-		},
-	};
+  return {
+    Body: {
+      style: ({ $theme }) => {
+        return {
+          ...snackbarBaseStyle(props.phantom, props.displayBlock, $theme, props.kind),
+          width: 'auto',
+        };
+      },
+      props: {
+        'data-epo': `epo-feedback-${meta.version}`,
+        part: `epo-feedback-${meta.version}`,
+        ...HTMLAttrs.dataProps,
+        ...HTMLAttrs.ariaProps,
+        ...getBaseCustomProps(props),
+        role: 'alert',
+        id: props.id,
+      },
+    },
+    CloseIcon: {
+      component: (restProps) => <CloseButtonComponent disableClearTooltip={props.disableClearTooltip} {...restProps} />,
+    },
+    InnerContainer: {
+      style: () => {
+        return {
+          overflow: 'hidden',
+          color: 'var(--epods--color-text-primary)',
+        };
+      },
+    },
+  };
 };

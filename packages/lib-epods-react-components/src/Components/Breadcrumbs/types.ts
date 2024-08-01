@@ -2,12 +2,12 @@ import { BreadcrumbsProps } from 'baseui/breadcrumbs';
 import { BaseCustomProps } from '../../Utilities/types/SharedProps';
 
 export interface IItems {
-	home?: boolean;
-	icon?: string;
-	label?: string;
-	ellipsis?: boolean;
-	href?: string;
-	navLink?: any;
+  home?: boolean;
+  icon?: string;
+  label?: string;
+  ellipsis?: boolean;
+  href?: string;
+  navLink?: any;
 }
 
 /**
@@ -31,19 +31,19 @@ export type ISmartCustomProps = ISmartOwnProps & ISharedProps;
 
 // Props to pass and be only used by smart component
 export interface ISmartOwnProps {
-	/**
-	 * Items to show when breadcrumbs are collapsed
-	 */
-	uncollapsedItems?: number;
-	/**
-	 * Links to be displayed
-	 */
-	items?: IItems[];
-	/**
-	 * The breadcrumbs are collapsed on render
-	 */
-	collapse?: boolean;
-	collapsePopover?: boolean;
+  /**
+   * Items to show when breadcrumbs are collapsed
+   */
+  uncollapsedItems?: number;
+  /**
+   * Links to be displayed
+   */
+  items?: IItems[];
+  /**
+   * The breadcrumbs are collapsed on render
+   */
+  collapse?: boolean;
+  collapsePopover?: boolean;
 }
 
 export type ISmartState = ISmartOwnState & ISmartOwnStateToDummyProps;
@@ -69,5 +69,5 @@ export interface IDummyOwnProps {}
  * ---------------------------------
  */
 export interface IHandlers {
-	// onChangeHandler: SelectProps['onChange'];
+  // onChangeHandler: SelectProps['onChange'];
 }

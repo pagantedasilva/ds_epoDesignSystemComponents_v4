@@ -2,11 +2,11 @@ import { CheckboxProps } from 'baseui/checkbox';
 import { BaseCustomFormProps, BaseCustomProps } from '../../Utilities/types/SharedProps';
 
 export declare const Size: {
-	readonly mini: 'mini',
-	readonly compact: 'compact',
-	readonly default: 'default',
-	readonly large: 'large',
-}
+  readonly mini: 'mini';
+  readonly compact: 'compact';
+  readonly default: 'default';
+  readonly large: 'large';
+};
 
 /**
  * ---------------------------------
@@ -15,20 +15,20 @@ export declare const Size: {
  */
 // Custom props shared between smart and dummy
 export interface ISharedOwnProps {
-	innerLabels?: [string, string];
-	/**
-	 * Defines the size of the component based on a list of presets
-	 */
-	toggleSize?: keyof typeof Size;
+  innerLabels?: [string, string];
+  /**
+   * Defines the size of the component based on a list of presets
+   */
+  toggleSize?: keyof typeof Size;
 }
 
 // External libraries props shared between smart and dummy
 type ISharedExternalProps = CheckboxProps;
 
 type ISharedProps = ISharedOwnProps &
-	BaseCustomProps &
-	BaseCustomFormProps &
-	Omit<React.ComponentProps<'input'>, 'value'|'ref'|'enterKeyHint'>;
+  BaseCustomProps &
+  BaseCustomFormProps &
+  Omit<React.ComponentProps<'input'>, 'value' | 'ref' | 'enterKeyHint'>;
 
 /**
  * ---------------------------------

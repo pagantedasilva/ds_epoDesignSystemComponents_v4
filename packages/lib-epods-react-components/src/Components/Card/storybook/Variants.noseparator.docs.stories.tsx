@@ -6,49 +6,49 @@ import { Card } from '..';
 import { Link } from '../../Link';
 
 export default {
-	title: 'Information/Card/Variants/No Separator',
-	component: Card,
+  title: 'Information/Card/Variants/No Separator',
+  component: Card,
 
-	parameters: {
-		docs: {
-			page: () => (
-				<div className="docstable">
-					<style>{playgroundStyles}</style>
-					<Primary />
-				</div>
-			),
-		},
-	},
+  parameters: {
+    docs: {
+      page: () => (
+        <div className="docstable">
+          <style>{playgroundStyles}</style>
+          <Primary />
+        </div>
+      ),
+    },
+  },
 };
 
 export const NoSeparator = () => {
-	const no = 3;
-	const arr = new Array(no - 1).fill(true, 0, no - 1);
+  const no = 3;
+  const arr = new Array(no - 1).fill(true, 0, no - 1);
 
-	return (
-		<div
-			className="p-s"
-			style={{
-				height: '300px',
-				width: '600px',
-			}}
-		>
-			<Card header={'Card title'} hideSeparator>
-				{arr.map((_, index) => (
-					<div className="mb-xs" key={index}>
-						<Link
-							style={{
-								lineHeight: 'var(--epods--line-height-link)',
-								fontSize: 'var(--epods--font-size-link)',
-								fontWeight: 400,
-								marginBottom: 'var(--epods--space-inset-s)',
-							}}
-						>
-							This is a body link
-						</Link>
-					</div>
-				))}
-			</Card>
-		</div>
-	);
+  return (
+    <div
+      className="p-s"
+      style={{
+        height: '300px',
+        width: '600px',
+      }}
+    >
+      <Card header={'Card title'} hideSeparator>
+        {arr.map((_, index) => (
+          <div className="mb-xs" key={index}>
+            <Link
+              style={{
+                lineHeight: 'var(--epods--line-height-link)',
+                fontSize: 'var(--epods--font-size-link)',
+                fontWeight: 400,
+                marginBottom: 'var(--epods--space-inset-s)',
+              }}
+            >
+              This is a body link
+            </Link>
+          </div>
+        ))}
+      </Card>
+    </div>
+  );
 };

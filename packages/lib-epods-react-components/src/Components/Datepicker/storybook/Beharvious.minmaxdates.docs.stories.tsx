@@ -5,48 +5,48 @@ import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
 import { Primary } from '@storybook/addon-docs';
 
 export default {
-	title: 'Forms/Datepicker/Behaviours/Min And Max Dates',
-	component: Datepicker,
-	parameters: {
-		docs: {
-			page: () => (
-				<div className="docstable">
-					<style>{playgroundStyles}</style>
-					<Primary />
-				</div>
-			),
-		},
-	},
+  title: 'Forms/Datepicker/Behaviours/Min And Max Dates',
+  component: Datepicker,
+  parameters: {
+    docs: {
+      page: () => (
+        <div className="docstable">
+          <style>{playgroundStyles}</style>
+          <Primary />
+        </div>
+      ),
+    },
+  },
 };
 
 export const MinAndMaxDates = () => {
-	const [value, setValue] = React.useState<Date[]>([]);
-	const minDate = new Date(new Date().getFullYear(), new Date().getMonth(), 10);
-	const maxDate = new Date(new Date().getFullYear(), new Date().getMonth(), 20);
+  const [value, setValue] = React.useState<Date[]>([]);
+  const minDate = new Date(new Date().getFullYear(), new Date().getMonth(), 10);
+  const maxDate = new Date(new Date().getFullYear(), new Date().getMonth(), 20);
 
-	const ref = React.useRef();
+  const ref = React.useRef();
 
-	React.useEffect(() => {
-		setValue([new Date()]);
-	}, []);
+  React.useEffect(() => {
+    setValue([new Date()]);
+  }, []);
 
-	return (
-		<div
-			className="p-xs my-0"
-			style={{
-				width: '400px',
-				height: '450px',
-			}}
-		>
-			<FormControl label={'label'} caption={() => 'caption'}>
-				<Datepicker
-					minDate={minDate}
-					maxDate={maxDate}
-					value={value}
-					onChange={({ date }) => setValue(Array.isArray(date) ? date : [date])}
-					mountNode={ref.current}
-				/>
-			</FormControl>
-		</div>
-	);
+  return (
+    <div
+      className="p-xs my-0"
+      style={{
+        width: '400px',
+        height: '450px',
+      }}
+    >
+      <FormControl label={'label'} caption={() => 'caption'}>
+        <Datepicker
+          minDate={minDate}
+          maxDate={maxDate}
+          value={value}
+          onChange={({ date }) => setValue(Array.isArray(date) ? date : [date])}
+          mountNode={ref.current}
+        />
+      </FormControl>
+    </div>
+  );
 };

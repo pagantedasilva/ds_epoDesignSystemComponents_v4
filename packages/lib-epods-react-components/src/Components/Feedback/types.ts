@@ -2,11 +2,11 @@ import { ToastProps } from 'baseui/toast';
 import { BaseCustomProps } from '../../Utilities/types/SharedProps';
 import React from 'react';
 
-export declare const KIND : {
-	readonly info: 'info';
-	readonly positive: 'positive';
-	readonly warning: 'warning';
-	readonly negative: 'negative';
+export declare const KIND: {
+  readonly info: 'info';
+  readonly positive: 'positive';
+  readonly warning: 'warning';
+  readonly negative: 'negative';
 };
 
 /**
@@ -15,48 +15,48 @@ export declare const KIND : {
  * ----------------------------------
  */
 export interface ISharedOwnProps {
-	/**
-	 * Feedback notification content.
-	 */
-	text: any;
-	/**
-	 * Feedback notification title (bold text).
-	 */
-	title?: string;
-	/**
-	 * Link configuration object.
-	 */
-	link?: {
-		text: string;
-		url?: string;
-		action?: (e?) => void;
-	};
-	linkOnFooter?: boolean;
-	/**
-	 * Shows the feedback title into a tooltip
-	 */
-	displayTitleOnTooltip?: boolean;
-	noEllipsis?: boolean;
-	multiline?: boolean;
-	displayBlock?: boolean;
-	hideIcon?: boolean;
-	/**
-	 * A ref to access to the close button element.
-	 */
-	ref?: any;
+  /**
+   * Feedback notification content.
+   */
+  text: any;
+  /**
+   * Feedback notification title (bold text).
+   */
+  title?: string;
+  /**
+   * Link configuration object.
+   */
+  link?: {
+    text: string;
+    url?: string;
+    action?: (e?) => void;
+  };
+  linkOnFooter?: boolean;
+  /**
+   * Shows the feedback title into a tooltip
+   */
+  displayTitleOnTooltip?: boolean;
+  noEllipsis?: boolean;
+  multiline?: boolean;
+  displayBlock?: boolean;
+  hideIcon?: boolean;
+  /**
+   * A ref to access to the close button element.
+   */
+  ref?: any;
 
-	theme?: keyof typeof KIND;
+  theme?: keyof typeof KIND;
 
-	phantom?: boolean;
-	/**
-	 * Disable tooltip of clear input
-	 */
-	disableClearTooltip?: boolean;
+  phantom?: boolean;
+  /**
+   * Disable tooltip of clear input
+   */
+  disableClearTooltip?: boolean;
 
-	children?: React.ReactNode;
+  children?: React.ReactNode;
 }
 // External libraries props shared between smart and dummy
-type ISharedExternalProps = Omit<ToastProps, "children">;
+type ISharedExternalProps = Omit<ToastProps, 'children'>;
 
 type ISharedProps = ISharedOwnProps & BaseCustomProps;
 

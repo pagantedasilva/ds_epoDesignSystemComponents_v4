@@ -1,383 +1,383 @@
 export const argTypes = {
-    checked: {
-        description: "Renders component in checked state",
-        table: {
-            category: 'Status properties',
-            disable: false,
-            type: {
-                summary: 'boolean',
-            },
-            defaultValue: {
-                summary: false,
-            }
-        },
-        control: {
-            type: 'boolean',
-        },
-        defaultValue: false
+  checked: {
+    description: 'Renders component in checked state',
+    table: {
+      category: 'Status properties',
+      disable: false,
+      type: {
+        summary: 'boolean',
+      },
+      defaultValue: {
+        summary: false,
+      },
     },
-    isListItem: {
-        description: "Renders as a list item",
-        table: {
-            category: 'Theme and layout',
-            disable: false,
-            type: {
-                summary: 'boolean',
-            },
-            defaultValue: {
-                summary: false,
-            }
-        },
-        control: {
-            type: 'boolean',
-        },
-        defaultValue: false
+    control: {
+      type: 'boolean',
     },
-    disabled: {
-        description: "Renders component in disabled state",
-        table: {
-            category: 'Status properties',
-            disable: false,
-            type: {
-                summary: 'boolean',
-            },
-            defaultValue: {
-                summary: false,
-            }
-        },
-        control: {
-            type: 'boolean',
-        },
-        defaultValue: false
+    defaultValue: false,
+  },
+  isListItem: {
+    description: 'Renders as a list item',
+    table: {
+      category: 'Theme and layout',
+      disable: false,
+      type: {
+        summary: 'boolean',
+      },
+      defaultValue: {
+        summary: false,
+      },
     },
-    error: {
-        description: "Renders component in error state",
-        table: {
-            category: 'Status properties',
-            disable: false,
-            type: {
-                summary: 'boolean',
-            },
-            defaultValue: {
-                summary: false,
-            }
-        },
-        control: {
-            type: 'boolean',
-        },
-        defaultValue: false
+    control: {
+      type: 'boolean',
     },
-    isIndeterminate: {
-        description: "Renders component in indeterminate state",
-        table: {
-            category: 'Status properties',
-            disable: false,
-            type: {
-                summary: 'boolean',
-            },
-            defaultValue: {
-                summary: false,
-            }
-        },
-        control: {
-            type: 'boolean',
-        },
-        defaultValue: false
+    defaultValue: false,
+  },
+  disabled: {
+    description: 'Renders component in disabled state',
+    table: {
+      category: 'Status properties',
+      disable: false,
+      type: {
+        summary: 'boolean',
+      },
+      defaultValue: {
+        summary: false,
+      },
     },
-    size: {
-        description: "Defines the size of the checkbox label based on a list of presets",
-        table: {
-            category: 'Theme and layout',
-            disable: false,
-            type: {
-                summary: ['mini', 'compact', 'default', 'large'],
-            },
-            defaultValue: {
-                summary: 'default',
-            }
-        },
-        control: {
-            type: 'select',
-            options: ['mini', 'compact', 'default', 'large'],
-        },
-        defaultValue: 'default'
+    control: {
+      type: 'boolean',
     },
-    checkboxSize: {
-        description: "Defines the size of the component based on a list of presets",
-        table: {
-            category: 'Theme and layout',
-            disable: false,
-            type: {
-                summary: ['mini', 'compact', 'default', 'large'],
-            },
-            defaultValue: {
-                summary: 'default',
-            }
-        },
-        control: {
-            type: 'select',
-            options: ['mini', 'compact', 'default', 'large'],
-        },
-        defaultValue: 'default'
+    defaultValue: false,
+  },
+  error: {
+    description: 'Renders component in error state',
+    table: {
+      category: 'Status properties',
+      disable: false,
+      type: {
+        summary: 'boolean',
+      },
+      defaultValue: {
+        summary: false,
+      },
     },
-    textDisplayMode: {
-        description: 'Controls how the text is displayed: either truncated or wrapped into multiple lines',
-        table: {
-            category: 'Theme and layout',
-            type: {
-                summary: '"truncated" | "wrapped"',
-            },
-            defaultValue: {
-                summary: 'truncated',
-            }
-        },
-        control: {
-            type: 'select',
-            options: ['truncated', 'wrapped']
-        },
-        defaultValue: 'truncated'
+    control: {
+      type: 'boolean',
     },
-    labelClassName: {
-        description: "Injects CSS classes to the label HTML item",
-        table: {
-            category: 'Theme and layout',
-            disable: false,
-            type: {
-                summary: 'string',
-            },
-            defaultValue: {
-                summary: '',
-            }
-        },
-        control: {
-            type: 'text',
-        },
-        defaultValue: '',
+    defaultValue: false,
+  },
+  isIndeterminate: {
+    description: 'Renders component in indeterminate state',
+    table: {
+      category: 'Status properties',
+      disable: false,
+      type: {
+        summary: 'boolean',
+      },
+      defaultValue: {
+        summary: false,
+      },
     },
-    checkmarkIcon: {
-        description: "Defines custom icon to replace the check box",
-        table: {
-            disable: true
-        }
+    control: {
+      type: 'boolean',
     },
-    checkmarkIconActive: {
-        description: "Defines the custom icon colour to replace the check box when checked",
-        table: {
-            disable: true
-        }
+    defaultValue: false,
+  },
+  size: {
+    description: 'Defines the size of the checkbox label based on a list of presets',
+    table: {
+      category: 'Theme and layout',
+      disable: false,
+      type: {
+        summary: ['mini', 'compact', 'default', 'large'],
+      },
+      defaultValue: {
+        summary: 'default',
+      },
     },
-    labelPlacement: {
-        description: "Determines how to position the label relative to the checkbox",
-        table: {
-            category: 'Theme and layout',
-            disable: false,
-            type: {
-                summary: ['left', 'right', 'bottom', 'top'],
-            },
-            defaultValue: {
-                summary: 'right',
-            }
-        },
-        control: {
-            type: 'select',
-            options: ['left', 'right', 'bottom', 'top'],
-        },
-        defaultValue: 'right'
+    control: {
+      type: 'select',
+      options: ['mini', 'compact', 'default', 'large'],
     },
-    children: {
-        description: "Label for the checkbox",
-        table: {
-            disable: true
-        },
-        defaultValue: 'Checkbox label'
+    defaultValue: 'default',
+  },
+  checkboxSize: {
+    description: 'Defines the size of the component based on a list of presets',
+    table: {
+      category: 'Theme and layout',
+      disable: false,
+      type: {
+        summary: ['mini', 'compact', 'default', 'large'],
+      },
+      defaultValue: {
+        summary: 'default',
+      },
     },
-    description: {
-        description: "Renders a description below the label",
-        table: {
-            category: 'Theme and layout',
-            disable: false,
-            type: {
-                summary: 'ReactNode',
-            },
-            defaultValue: {
-                summary: '',
-            }
-        },
-        defaultValue: 'Optional text',
+    control: {
+      type: 'select',
+      options: ['mini', 'compact', 'default', 'large'],
     },
-    autoFocus: {
-        description: "Sets the focus in the element on the first mount",
-        table: {
-            category: 'Theme and layout',
-            disable: false,
-            type: {
-                summary: 'boolean',
-            },
-            defaultValue: {
-                summary: false,
-            }
-        },
-        control: {
-            type: 'boolean'
-        }
+    defaultValue: 'default',
+  },
+  textDisplayMode: {
+    description: 'Controls how the text is displayed: either truncated or wrapped into multiple lines',
+    table: {
+      category: 'Theme and layout',
+      type: {
+        summary: '"truncated" | "wrapped"',
+      },
+      defaultValue: {
+        summary: 'truncated',
+      },
     },
-    onBlur: {
-        description: "Calls an onBlur event",
-        table: {
-            category: 'Events',
-            disable: false,
-            type: {
-                summary: '(e) => void',
-            },
-            defaultValue: {
-                summary: 'undefined',
-            }
-        },
+    control: {
+      type: 'select',
+      options: ['truncated', 'wrapped'],
     },
-    onChange: {
-        description: "Calls an onChange event",
-        table: {
-            category: 'Events',
-            disable: false,
-            type: {
-                summary: '(e) => void',
-            },
-            defaultValue: {
-                summary: 'undefined',
-            }
-        },
+    defaultValue: 'truncated',
+  },
+  labelClassName: {
+    description: 'Injects CSS classes to the label HTML item',
+    table: {
+      category: 'Theme and layout',
+      disable: false,
+      type: {
+        summary: 'string',
+      },
+      defaultValue: {
+        summary: '',
+      },
     },
-    onFocus: {
-        description: "Calls an onFocus event",
-        table: {
-            category: 'Events',
-            disable: false,
-            type: {
-                summary: '(e) => void',
-            },
-            defaultValue: {
-                summary: 'undefined',
-            }
-        },
+    control: {
+      type: 'text',
     },
-    onMouseDown: {
-        description: "Calls an onMouseDown event",
-        table: {
-            category: 'Events',
-            disable: false,
-            type: {
-                summary: '(e) => void',
-            },
-            defaultValue: {
-                summary: 'undefined',
-            }
-        },
+    defaultValue: '',
+  },
+  checkmarkIcon: {
+    description: 'Defines custom icon to replace the check box',
+    table: {
+      disable: true,
     },
-    onMouseUp: {
-        description: "Calls an onMouseUp event",
-        table: {
-            category: 'Events',
-            disable: false,
-            type: {
-                summary: '(e) => void',
-            },
-            defaultValue: {
-                summary: 'undefined',
-            }
-        },
+  },
+  checkmarkIconActive: {
+    description: 'Defines the custom icon colour to replace the check box when checked',
+    table: {
+      disable: true,
     },
-    onMouseEnter: {
-        description: "Calls an onMouseEnter event",
-        table: {
-            category: 'Events',
-            disable: false,
-            type: {
-                summary: '(e) => void',
-            },
-            defaultValue: {
-                summary: 'undefined',
-            }
-        },
+  },
+  labelPlacement: {
+    description: 'Determines how to position the label relative to the checkbox',
+    table: {
+      category: 'Theme and layout',
+      disable: false,
+      type: {
+        summary: ['left', 'right', 'bottom', 'top'],
+      },
+      defaultValue: {
+        summary: 'right',
+      },
     },
-    onMouseLeave: {
-        description: "Calls an onMouseLeave event",
-        table: {
-            category: 'Events',
-            disable: false,
-            type: {
-                summary: '(e) => void',
-            },
-            defaultValue: {
-                summary: 'undefined',
-            }
-        },
+    control: {
+      type: 'select',
+      options: ['left', 'right', 'bottom', 'top'],
     },
-    required: {
-        description: "Renders component in required state",
-        table: {
-            disable: true
-        }
+    defaultValue: 'right',
+  },
+  children: {
+    description: 'Label for the checkbox',
+    table: {
+      disable: true,
     },
-    title: {
-        description: "",
-        table: {
-            disable: true
-        }
+    defaultValue: 'Checkbox label',
+  },
+  description: {
+    description: 'Renders a description below the label',
+    table: {
+      category: 'Theme and layout',
+      disable: false,
+      type: {
+        summary: 'ReactNode',
+      },
+      defaultValue: {
+        summary: '',
+      },
     },
-    inputRef: {
-        description: "A reference to access an input element",
-        table: {
-            disable: true
-        }
+    defaultValue: 'Optional text',
+  },
+  autoFocus: {
+    description: 'Sets the focus in the element on the first mount',
+    table: {
+      category: 'Theme and layout',
+      disable: false,
+      type: {
+        summary: 'boolean',
+      },
+      defaultValue: {
+        summary: false,
+      },
     },
-    // -----------------------------------
-    id: {
-        description: "",
-        table: {
-            disable: true
-        }
+    control: {
+      type: 'boolean',
     },
-    ref: {
-        description: "",
-        table: {
-            disable: true
-        }
+  },
+  onBlur: {
+    description: 'Calls an onBlur event',
+    table: {
+      category: 'Events',
+      disable: false,
+      type: {
+        summary: '(e) => void',
+      },
+      defaultValue: {
+        summary: 'undefined',
+      },
     },
-    className: {
-        description: "",
-        table: {
-            disable: true
-        }
+  },
+  onChange: {
+    description: 'Calls an onChange event',
+    table: {
+      category: 'Events',
+      disable: false,
+      type: {
+        summary: '(e) => void',
+      },
+      defaultValue: {
+        summary: 'undefined',
+      },
     },
-    'root-ref': {
-        description: "",
-        table: {
-            disable: true
-        }
+  },
+  onFocus: {
+    description: 'Calls an onFocus event',
+    table: {
+      category: 'Events',
+      disable: false,
+      type: {
+        summary: '(e) => void',
+      },
+      defaultValue: {
+        summary: 'undefined',
+      },
     },
-    'root-role': {
-        description: "",
-        table: { disable: true }
+  },
+  onMouseDown: {
+    description: 'Calls an onMouseDown event',
+    table: {
+      category: 'Events',
+      disable: false,
+      type: {
+        summary: '(e) => void',
+      },
+      defaultValue: {
+        summary: 'undefined',
+      },
     },
-    'root-tabindex': {
-        description: "",
-        table: { disable: true }
+  },
+  onMouseUp: {
+    description: 'Calls an onMouseUp event',
+    table: {
+      category: 'Events',
+      disable: false,
+      type: {
+        summary: '(e) => void',
+      },
+      defaultValue: {
+        summary: 'undefined',
+      },
     },
-    'root-props': {
-        description: "",
-        table: { disable: true }
+  },
+  onMouseEnter: {
+    description: 'Calls an onMouseEnter event',
+    table: {
+      category: 'Events',
+      disable: false,
+      type: {
+        summary: '(e) => void',
+      },
+      defaultValue: {
+        summary: 'undefined',
+      },
     },
-    name: {
-        description: "",
-        table: { disable: true }
+  },
+  onMouseLeave: {
+    description: 'Calls an onMouseLeave event',
+    table: {
+      category: 'Events',
+      disable: false,
+      type: {
+        summary: '(e) => void',
+      },
+      defaultValue: {
+        summary: 'undefined',
+      },
     },
-    tabIndex: {
-        description: "",
-        table: { disable: true }
+  },
+  required: {
+    description: 'Renders component in required state',
+    table: {
+      disable: true,
     },
-    'input-props': {
-        description: "",
-        table: { disable: true }
+  },
+  title: {
+    description: '',
+    table: {
+      disable: true,
     },
-    story: { table: { disable: true }, hide: true },
-}
+  },
+  inputRef: {
+    description: 'A reference to access an input element',
+    table: {
+      disable: true,
+    },
+  },
+  // -----------------------------------
+  id: {
+    description: '',
+    table: {
+      disable: true,
+    },
+  },
+  ref: {
+    description: '',
+    table: {
+      disable: true,
+    },
+  },
+  className: {
+    description: '',
+    table: {
+      disable: true,
+    },
+  },
+  'root-ref': {
+    description: '',
+    table: {
+      disable: true,
+    },
+  },
+  'root-role': {
+    description: '',
+    table: { disable: true },
+  },
+  'root-tabindex': {
+    description: '',
+    table: { disable: true },
+  },
+  'root-props': {
+    description: '',
+    table: { disable: true },
+  },
+  name: {
+    description: '',
+    table: { disable: true },
+  },
+  tabIndex: {
+    description: '',
+    table: { disable: true },
+  },
+  'input-props': {
+    description: '',
+    table: { disable: true },
+  },
+  story: { table: { disable: true }, hide: true },
+};

@@ -4,62 +4,62 @@ import { paddingSize } from '../../Utilities/utils/Theming';
 import { ISharedOwnProps } from './types';
 
 const PopoverFontSize: { [key: string]: string } = {
-	large: 'var(--epods--popover-large-font-size)',
-	default: 'var(--epods--popover-default-font-size)',
-	compact: 'var(--epods--popover-compact-font-size)',
-	mini: 'var(--epods--popover-mini-font-size)',
+  large: 'var(--epods--popover-large-font-size)',
+  default: 'var(--epods--popover-default-font-size)',
+  compact: 'var(--epods--popover-compact-font-size)',
+  mini: 'var(--epods--popover-mini-font-size)',
 };
 
 const PopoverLineHeight: { [key: string]: string } = {
-	large: 'var(--epods--popover-large-line-height)',
-	default: 'var(--epods--popover-default-line-height)',
-	compact: 'var(--epods--popover-compact-line-height)',
-	mini: 'var(--epods--popover-mini-line-height)',
+  large: 'var(--epods--popover-large-line-height)',
+  default: 'var(--epods--popover-default-line-height)',
+  compact: 'var(--epods--popover-compact-line-height)',
+  mini: 'var(--epods--popover-mini-line-height)',
 };
 
 export const tooltipBaseStyle = (props: TooltipProps): StyleObject => {
-	const { size = 'default' } = props;
+  const { size = 'default' } = props;
 
-	const isPresetPopoverFontSize = ['large', 'default', 'compact', 'mini'].includes(size);
-	const fontSize = isPresetPopoverFontSize ? PopoverFontSize[size] : size;
+  const isPresetPopoverFontSize = ['large', 'default', 'compact', 'mini'].includes(size);
+  const fontSize = isPresetPopoverFontSize ? PopoverFontSize[size] : size;
 
-	const isPresetPopoverLineHeight = ['large', 'default', 'compact', 'mini'].includes(size);
-	const lineHeight = isPresetPopoverLineHeight ? PopoverLineHeight[size] : size;
+  const isPresetPopoverLineHeight = ['large', 'default', 'compact', 'mini'].includes(size);
+  const lineHeight = isPresetPopoverLineHeight ? PopoverLineHeight[size] : size;
 
-	return {
-		backgroundColor: 'var(--epods--color-bg-overlays)',
-		maxWidth: '600px',
-		fontFamily: 'var(--epods--font-base)',
-		color: 'var(--epods--color-text-inverted)',
-		border: 'none',
-		...paddingSize(
-			'var(--epods--space-inset-xs)',
-			'var(--epods--space-inset-s)',
-			'var(--epods--space-inset-xs)',
-			'var(--epods--space-inset-s)',
-		),
-		fontSize: fontSize,
-		lineHeight: lineHeight,
-		zIndex: 'var(--epods--zindex-tooltip)',
-		':hover': {
-			cursor: 'pointer',
-		},
-	};
+  return {
+    backgroundColor: 'var(--epods--color-bg-overlays)',
+    maxWidth: '600px',
+    fontFamily: 'var(--epods--font-base)',
+    color: 'var(--epods--color-text-inverted)',
+    border: 'none',
+    ...paddingSize(
+      'var(--epods--space-inset-xs)',
+      'var(--epods--space-inset-s)',
+      'var(--epods--space-inset-xs)',
+      'var(--epods--space-inset-s)'
+    ),
+    fontSize: fontSize,
+    lineHeight: lineHeight,
+    zIndex: 'var(--epods--zindex-tooltip)',
+    ':hover': {
+      cursor: 'pointer',
+    },
+  };
 };
 
 export const tooltipArrow = (): StyleObject => {
-	return {
-		backgroundColor: 'var(--epods--color-bg-overlays)',
-	};
+  return {
+    backgroundColor: 'var(--epods--color-bg-overlays)',
+  };
 };
 
 export const tooltipBody = (): StyleObject => {
-	return {
-		boxShadow: '0 1px 2px rgba(94, 124, 143, 0.4)',
-		'@media print': {
-			visibility: 'hidden',
-		},
-		borderRadius: '0px',
-		zIndex: 'var(--epods--zindex-tooltip)',
-	};
+  return {
+    boxShadow: '0 1px 2px rgba(94, 124, 143, 0.4)',
+    '@media print': {
+      visibility: 'hidden',
+    },
+    borderRadius: '0px',
+    zIndex: 'var(--epods--zindex-tooltip)',
+  };
 };

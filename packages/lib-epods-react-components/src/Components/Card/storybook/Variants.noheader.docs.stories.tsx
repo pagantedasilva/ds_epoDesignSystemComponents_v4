@@ -6,49 +6,49 @@ import { Card } from '..';
 import { Link } from '../../Link';
 
 export default {
-	title: 'Information/Card/Variants/No Header',
-	component: Card,
+  title: 'Information/Card/Variants/No Header',
+  component: Card,
 
-	parameters: {
-		docs: {
-			page: () => (
-				<div className="docstable">
-					<style>{playgroundStyles}</style>
-					<Primary />
-				</div>
-			),
-		},
-	},
+  parameters: {
+    docs: {
+      page: () => (
+        <div className="docstable">
+          <style>{playgroundStyles}</style>
+          <Primary />
+        </div>
+      ),
+    },
+  },
 };
 
 export const NoHeader = () => {
-	const no = 6;
-	const arr = new Array(no - 1).fill(true, 0, no - 1);
+  const no = 6;
+  const arr = new Array(no - 1).fill(true, 0, no - 1);
 
-	return (
-		<div
-			className="p-s"
-			style={{
-				height: '300px',
-				width: '600px',
-			}}
-		>
-			<Card header={'Card title'} icon="home" headerEllipsis hideHeader>
-				{arr.map((_, index) => (
-					<div className="mb-xs" key={index}>
-						<Link
-							style={{
-								lineHeight: 'var(--epods--line-height-link)',
-								fontSize: 'var(--epods--font-size-link)',
-								fontWeight: 400,
-								marginBottom: 'var(--epods--space-inset-s)',
-							}}
-						>
-							This is a link
-						</Link>
-					</div>
-				))}
-			</Card>
-		</div>
-	);
+  return (
+    <div
+      className="p-s"
+      style={{
+        height: '300px',
+        width: '600px',
+      }}
+    >
+      <Card header={'Card title'} icon="home" headerEllipsis hideHeader>
+        {arr.map((_, index) => (
+          <div className="mb-xs" key={index}>
+            <Link
+              style={{
+                lineHeight: 'var(--epods--line-height-link)',
+                fontSize: 'var(--epods--font-size-link)',
+                fontWeight: 400,
+                marginBottom: 'var(--epods--space-inset-s)',
+              }}
+            >
+              This is a link
+            </Link>
+          </div>
+        ))}
+      </Card>
+    </div>
+  );
 };

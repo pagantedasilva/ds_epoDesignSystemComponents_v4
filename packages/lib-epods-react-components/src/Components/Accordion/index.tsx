@@ -7,9 +7,9 @@ import { StatelessAccordionProps } from 'baseui/accordion/types';
 export type AccordionProps = Omit<ISmartProps, 'css'>;
 
 export const Accordion = React.forwardRef((props: AccordionProps, ref: any) => {
-	return <View {...props} ref={ref} />;
+  return <View {...props} ref={ref} />;
 });
 
 export const StatelessAccordion = React.forwardRef((props: AccordionProps & StatelessAccordionProps, ref: any) => {
-	return <StatelessView {...props} ref={ref} />;
+  return <StatelessView {...props} ref={ref} />;
 });

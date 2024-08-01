@@ -8,50 +8,50 @@ import { examplesJson, infoDescription } from './config/DocsConfig';
 import { argTypes } from './config/argTypes';
 
 export default {
-	title: 'Forms/Textarea',
-	component: Textarea,
-	argTypes: argTypes,
-	args: {
-		story: 'prod',
-	},
-	parameters: {
-		...Decorator(Primary, ArgsTable, PRIMARY_STORY, examplesJson, infoDescription, argTypes),
-	},
+  title: 'Forms/Textarea',
+  component: Textarea,
+  argTypes: argTypes,
+  args: {
+    story: 'prod',
+  },
+  parameters: {
+    ...Decorator(Primary, ArgsTable, PRIMARY_STORY, examplesJson, infoDescription, argTypes),
+  },
 };
 
 export const PlaygroundLite = ({ error, disabled, positive, size, warning, ...args }) => {
-	const [value, setValue] = React.useState('');
-	const maxChars = 50;
-	return (
-		<div className="p-xs my-0">
-			<FormControl
-				error={error || value?.length > maxChars}
-				disabled={disabled}
-				positive={positive}
-				warning={warning}
-				size={size}
-				label={
-					<>
-						Textarea: <span className="regular">(optional)</span>
-					</>
-				}
-				caption={() => (
-					<>
-						Counter: {value?.length} / {maxChars}
-					</>
-				)}
-			>
-				<Textarea
-					{...args}
-					size={size}
-					disabled={disabled}
-					warning={warning}
-					placeholder="Placeholder"
-					id="textarea"
-					value={value}
-					onChange={(e: any) => setValue(e.target.value)}
-				></Textarea>
-			</FormControl>
-		</div>
-	);
+  const [value, setValue] = React.useState('');
+  const maxChars = 50;
+  return (
+    <div className="p-xs my-0">
+      <FormControl
+        error={error || value?.length > maxChars}
+        disabled={disabled}
+        positive={positive}
+        warning={warning}
+        size={size}
+        label={
+          <>
+            Textarea: <span className="regular">(optional)</span>
+          </>
+        }
+        caption={() => (
+          <>
+            Counter: {value?.length} / {maxChars}
+          </>
+        )}
+      >
+        <Textarea
+          {...args}
+          size={size}
+          disabled={disabled}
+          warning={warning}
+          placeholder="Placeholder"
+          id="textarea"
+          value={value}
+          onChange={(e: any) => setValue(e.target.value)}
+        ></Textarea>
+      </FormControl>
+    </div>
+  );
 };

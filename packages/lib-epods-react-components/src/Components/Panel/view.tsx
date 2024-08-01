@@ -7,40 +7,40 @@ import { PanelOverrides } from './overrides';
 import { mergeOverrides } from 'baseui';
 
 export const StatefulViewPanel = (props: IDummyProps & StatefulPanelProps) => {
-	const [css] = useStyletron();
-	const { overrides, ...rest } = props;
+  const [css] = useStyletron();
+  const { overrides, ...rest } = props;
 
-	return (
-		<StatefulPanel
-			{...rest}
-			overrides={overrides ? mergeOverrides(PanelOverrides(props), overrides) : PanelOverrides(props)}
-		>
-			<div className={css(contentStyles(props))}>{props.children}</div>
-		</StatefulPanel>
-	);
+  return (
+    <StatefulPanel
+      {...rest}
+      overrides={overrides ? mergeOverrides(PanelOverrides(props), overrides) : PanelOverrides(props)}
+    >
+      <div className={css(contentStyles(props))}>{props.children}</div>
+    </StatefulPanel>
+  );
 };
 
 export const ViewPanel = React.forwardRef((props: IDummyProps, ref: any) => {
-	const [css] = useStyletron();
-	const { rootref, overrides, ...rest } = props;
+  const [css] = useStyletron();
+  const { rootref, overrides, ...rest } = props;
 
-	return (
-		<Panel
-			ref={ref}
-			{...rest}
-			overrides={overrides ? mergeOverrides(PanelOverrides(props), overrides as any) : PanelOverrides(props)}
-		>
-			<div className={css(contentStyles(props))}>{props.children}</div>
-		</Panel>
-	);
+  return (
+    <Panel
+      ref={ref}
+      {...rest}
+      overrides={overrides ? mergeOverrides(PanelOverrides(props), overrides as any) : PanelOverrides(props)}
+    >
+      <div className={css(contentStyles(props))}>{props.children}</div>
+    </Panel>
+  );
 });
 
 export const PanelFooter = styled('div', () => {
-	return {
-		display: 'flex',
-		justifyContent: 'space-between',
-		alignItems: 'center',
-		marginTop: 'var(--epods--space-inset-m)',
-		width: '100%',
-	};
+  return {
+    display: 'flex',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    marginTop: 'var(--epods--space-inset-m)',
+    width: '100%',
+  };
 });

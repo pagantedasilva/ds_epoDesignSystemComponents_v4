@@ -7,21 +7,21 @@ import { TButton } from '..';
 import { Link } from '../../Link';
 
 export default {
-	title: 'Drupal/Basics/Button/Hierarchy',
-	component: Button,
+  title: 'Drupal/Basics/Button/Hierarchy',
+  component: Button,
 
-	parameters: {
-		epo: 'drupal-playground',
-		docs: {
-			page: () => (
-				<div className="docstable">
-					<style>{playgroundStyles}</style>
-					<Primary />
-				</div>
-			),
-			source: {
-				type: 'code',
-				code: `export const Example = () => {
+  parameters: {
+    epo: 'drupal-playground',
+    docs: {
+      page: () => (
+        <div className="docstable">
+          <style>{playgroundStyles}</style>
+          <Primary />
+        </div>
+      ),
+      source: {
+        type: 'code',
+        code: `export const Example = () => {
 	return (
 		<div className="d-flex justify-content-between" style={{ maxWidth: '600px' }}>
 			<div>
@@ -43,32 +43,32 @@ export default {
 			</div>
 		</div>
 	);
-};`
-			},
-		},
-	},
+};`,
+      },
+    },
+  },
 };
 
 export const Example = () => {
-	return (
-		<div className="d-flex justify-content-between" style={{ maxWidth: '600px' }}>
-			<div>
-				<Button className="mr-s mb-s" theme="tertiary">
-					Download
-				</Button>
-				<Button className="mr-s mb-s" theme="toggle" isSelected>
-					Full screen
-				</Button>
-				<Link href="#" className="mr-s">
-					Read more
-				</Link>
-			</div>
-			<div>
-				<Button className="mr-s mb-s" theme="secondary">
-					Cancel
-				</Button>
-				<Button className="mr-s mb-s">Send</Button>
-			</div>
-		</div>
-	);
+  return (
+    <div className="d-flex justify-content-between" style={{ maxWidth: '600px' }}>
+      <div>
+        <Button className="mr-s mb-s" theme="tertiary">
+          Download
+        </Button>
+        <Button className="mr-s mb-s" theme="toggle" isSelected>
+          Full screen
+        </Button>
+        <Link href="#" className="mr-s">
+          Read more
+        </Link>
+      </div>
+      <div>
+        <Button className="mr-s mb-s" theme="secondary">
+          Cancel
+        </Button>
+        <Button className="mr-s mb-s">Send</Button>
+      </div>
+    </div>
+  );
 };

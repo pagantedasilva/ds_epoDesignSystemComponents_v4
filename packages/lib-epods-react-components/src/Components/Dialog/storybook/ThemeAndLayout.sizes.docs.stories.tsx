@@ -7,68 +7,68 @@ import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
 import { Paragraph } from '../../Typography';
 
 export default {
-	title: 'Overlays/Dialog/ThemeAndLayout/Sizes',
-	component: Dialog,
-	parameters: {
-		docs: {
-			page: () => (
-				<div className="docstable">
-					<style>{playgroundStyles}</style>
-					<Primary />
-				</div>
-			),
-		},
-	},
+  title: 'Overlays/Dialog/ThemeAndLayout/Sizes',
+  component: Dialog,
+  parameters: {
+    docs: {
+      page: () => (
+        <div className="docstable">
+          <style>{playgroundStyles}</style>
+          <Primary />
+        </div>
+      ),
+    },
+  },
 };
 
 const SizesExample = ({ header = 'Lorem ipsum dolor sit amet', size, ...args }: DialogProps) => {
-	const [isOpen, setIsOpen] = useState(false);
-	return (
-		<>
-			<Button onClick={() => setIsOpen(true)}>Open {size} dialog</Button>
-			<Dialog
-				icon="chat"
-				kind="neutral"
-				isOpen={isOpen}
-				onClose={() => setIsOpen(false)}
-				header="Lorem ipsum dolor sit amet"
-				size={size}
-				{...args}
-			>
-				{/* <ModalHeader>Lorem ipsum dolor sit amet</ModalHeader> */}
-				<Paragraph size={size}>
-					Lorem ipsum dolor sit amet, consectetur adipiscing elit. Consequat nisi nunc turpis dictumst
-					aliquet. Dignissim tortor nam duis cursus. Mauris vitae, enim aliquam arcu tempor diam enim sit.
-					Accumsan, cursus in maecenas sit convallis.
-				</Paragraph>
-				<DialogFooter>
-					<Button onClick={() => setIsOpen(false)} theme="secondary" className="mr-s" size={size as any}>
-						Cancel
-					</Button>
-					<Button onClick={() => setIsOpen(false)} size={size as any}>
-						Accept
-					</Button>
-				</DialogFooter>
-			</Dialog>
-		</>
-	);
+  const [isOpen, setIsOpen] = useState(false);
+  return (
+    <>
+      <Button onClick={() => setIsOpen(true)}>Open {size} dialog</Button>
+      <Dialog
+        icon="chat"
+        kind="neutral"
+        isOpen={isOpen}
+        onClose={() => setIsOpen(false)}
+        header="Lorem ipsum dolor sit amet"
+        size={size}
+        {...args}
+      >
+        {/* <ModalHeader>Lorem ipsum dolor sit amet</ModalHeader> */}
+        <Paragraph size={size}>
+          Lorem ipsum dolor sit amet, consectetur adipiscing elit. Consequat nisi nunc turpis dictumst aliquet.
+          Dignissim tortor nam duis cursus. Mauris vitae, enim aliquam arcu tempor diam enim sit. Accumsan, cursus in
+          maecenas sit convallis.
+        </Paragraph>
+        <DialogFooter>
+          <Button onClick={() => setIsOpen(false)} theme="secondary" className="mr-s" size={size as any}>
+            Cancel
+          </Button>
+          <Button onClick={() => setIsOpen(false)} size={size as any}>
+            Accept
+          </Button>
+        </DialogFooter>
+      </Dialog>
+    </>
+  );
 };
 
 export const Sizes = () => {
-	return (
-		<div className="p-s">
-			<div className="mr-m mb-m d-inline-block">
-				<SizesExample size="mini" />
-			</div>
-			<div className="mr-m mb-m d-inline-block">
-				<SizesExample size="compact" />
-			</div>
-			<div className="mr-m mb-m d-inline-block">
-				<SizesExample size="default" />
-			</div>
-			<div className="mr-m mb-m d-inline-block">
-				<SizesExample size="large" />
-			</div>
-		</div>
-	);
+  return (
+    <div className="p-s">
+      <div className="mr-m mb-m d-inline-block">
+        <SizesExample size="mini" />
+      </div>
+      <div className="mr-m mb-m d-inline-block">
+        <SizesExample size="compact" />
+      </div>
+      <div className="mr-m mb-m d-inline-block">
+        <SizesExample size="default" />
+      </div>
+      <div className="mr-m mb-m d-inline-block">
+        <SizesExample size="large" />
+      </div>
+    </div>
+  );
 };

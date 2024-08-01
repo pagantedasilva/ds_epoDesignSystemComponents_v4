@@ -9,16 +9,15 @@ import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
 import { Primary, ArgsTable, PRIMARY_STORY } from '@storybook/addon-docs';
 import { useStyletron } from '../../../Themes';
 
-
 export default {
-	title: 'Information/List/Theme and layout/Multiline',
-	component: List,
-	argTypes: {},
-	parameters: {
-		docs: {
-			source: {
-				type: 'code',
-				code: `export const Example = () => {
+  title: 'Information/List/Theme and layout/Multiline',
+  component: List,
+  argTypes: {},
+  parameters: {
+    docs: {
+      source: {
+        type: 'code',
+        code: `export const Example = () => {
 	return (
 		<List
 			styleListContainer={{
@@ -34,33 +33,37 @@ export default {
 			]}
 		/>
 	);
-};`
-			},
-			page: () => (
-				<div className="docstable">
-					<style>{playgroundStyles}</style>
-					<Primary />
-				</div>
-			),
-		},
-	},
+};`,
+      },
+      page: () => (
+        <div className="docstable">
+          <style>{playgroundStyles}</style>
+          <Primary />
+        </div>
+      ),
+    },
+  },
 };
 
 export const Multiline = () => {
-	return (
-		<List
-			styleListContainer={{
-				width: '300px',
-				boxShadow: '0 0 0 transparent',
-			}}
-			isCustom
-			onItemSelect={(item: any) => console.log('selected item', item)}
-			items={[
-				{ label: 'Item One Item One Item One Item One Item One Item One Item One Item One', icon: 'mode_edit', noEllipsis: true },
-				{ label: 'Item Two', icon: 'search' },
-				{ label: 'Item Three', icon: false },
-				{ label: 'Item Four', icon: false },
-			]}
-		/>
-	);
+  return (
+    <List
+      styleListContainer={{
+        width: '300px',
+        boxShadow: '0 0 0 transparent',
+      }}
+      isCustom
+      onItemSelect={(item: any) => console.log('selected item', item)}
+      items={[
+        {
+          label: 'Item One Item One Item One Item One Item One Item One Item One Item One',
+          icon: 'mode_edit',
+          noEllipsis: true,
+        },
+        { label: 'Item Two', icon: 'search' },
+        { label: 'Item Three', icon: false },
+        { label: 'Item Four', icon: false },
+      ]}
+    />
+  );
 };

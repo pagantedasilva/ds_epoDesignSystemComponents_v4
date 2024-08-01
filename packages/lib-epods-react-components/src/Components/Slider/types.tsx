@@ -3,8 +3,8 @@ import { BaseCustomFormProps, BaseCustomProps } from '../../Utilities/types/Shar
 import React from 'react';
 
 export declare const KIND: {
-	default: 'default';
-	circle: 'circle';
+  default: 'default';
+  circle: 'circle';
 };
 
 /**
@@ -13,19 +13,19 @@ export declare const KIND: {
  * ---------------------------------
  */
 export interface ISharedOwnProps {
-	/**
-	 * Defines the kind of thumb on the slider.
-	 */
-	kind?: keyof typeof KIND;
+  /**
+   * Defines the kind of thumb on the slider.
+   */
+  kind?: keyof typeof KIND;
 }
 
 // External libraries props shared between smart and dummy
 type ISharedExternalProps = SliderProps;
 
 type ISharedProps = ISharedOwnProps &
-	BaseCustomProps &
-	BaseCustomFormProps &
-	Omit<React.ComponentProps<'input'>, 'value' | 'onChange' | 'ref'>;
+  BaseCustomProps &
+  BaseCustomFormProps &
+  Omit<React.ComponentProps<'input'>, 'value' | 'onChange' | 'ref'>;
 
 /**
  * ---------------------------------

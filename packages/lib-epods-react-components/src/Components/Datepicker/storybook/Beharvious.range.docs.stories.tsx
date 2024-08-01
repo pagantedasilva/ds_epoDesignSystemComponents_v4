@@ -5,56 +5,56 @@ import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
 import { Primary } from '@storybook/addon-docs';
 
 export default {
-	title: 'Forms/Datepicker/Behaviours/Range',
-	component: Datepicker,
-	parameters: {
-		docs: {
-			page: () => (
-				<div className="docstable">
-					<style>{playgroundStyles}</style>
-					<Primary />
-				</div>
-			),
-		},
-	},
+  title: 'Forms/Datepicker/Behaviours/Range',
+  component: Datepicker,
+  parameters: {
+    docs: {
+      page: () => (
+        <div className="docstable">
+          <style>{playgroundStyles}</style>
+          <Primary />
+        </div>
+      ),
+    },
+  },
 };
 
 export const Range = () => {
-	const [value, setValue] = React.useState<Date[]>([]);
-	const ref = React.useRef();
+  const [value, setValue] = React.useState<Date[]>([]);
+  const ref = React.useRef();
 
-	React.useEffect(() => {
-		setValue([new Date()]);
-	}, []);
+  React.useEffect(() => {
+    setValue([new Date()]);
+  }, []);
 
-	const myOnChange = ({ date }) => {
-		setValue(Array.isArray(date) ? date : [date]);
-	};
-	return (
-		<div
-			className="p-xs my-0"
-			style={{
-				width: '400px',
-				height: '450px',
-			}}
-		>
-			<FormControl label={'label'} caption={() => 'caption'}>
-				<Datepicker
-					range
-					monthsShown={2}
-					onChange={myOnChange}
-					value={value}
-					mountNode={ref.current}
-					orientation='horizontal'
-					overrides={{
-						Input: {
-							props: {
-								placeholder: 'dd.mm.yyyy',
-							},
-						},
-					}}
-				/>
-			</FormControl>
-		</div>
-	);
+  const myOnChange = ({ date }) => {
+    setValue(Array.isArray(date) ? date : [date]);
+  };
+  return (
+    <div
+      className="p-xs my-0"
+      style={{
+        width: '400px',
+        height: '450px',
+      }}
+    >
+      <FormControl label={'label'} caption={() => 'caption'}>
+        <Datepicker
+          range
+          monthsShown={2}
+          onChange={myOnChange}
+          value={value}
+          mountNode={ref.current}
+          orientation="horizontal"
+          overrides={{
+            Input: {
+              props: {
+                placeholder: 'dd.mm.yyyy',
+              },
+            },
+          }}
+        />
+      </FormControl>
+    </div>
+  );
 };

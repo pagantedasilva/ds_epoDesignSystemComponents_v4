@@ -7,19 +7,19 @@ import { MIcon } from '../../Icon';
 import { Value } from '../types';
 
 export default {
-	title: 'Forms/Dropdown/Patterns/Start Enhancer Status',
-	component: Dropdown,
-	parameters: {
-		docs: {
-			page: () => (
-				<div className="docstable">
-					<style>{playgroundStyles}</style>
-					<Primary />
-				</div>
-			),
-			source: {
-				type: 'code',
-				code: `export const ItemBeforeDependingOnStatus = (args: ISmartProps) => {
+  title: 'Forms/Dropdown/Patterns/Start Enhancer Status',
+  component: Dropdown,
+  parameters: {
+    docs: {
+      page: () => (
+        <div className="docstable">
+          <style>{playgroundStyles}</style>
+          <Primary />
+        </div>
+      ),
+      source: {
+        type: 'code',
+        code: `export const ItemBeforeDependingOnStatus = (args: ISmartProps) => {
 	const [value, setValue] = useState<Value>([{ label: 'Azure', id: '#F0FFFF' }]);
 	const beforeOptions = {
 		default: (
@@ -63,52 +63,52 @@ export default {
 		</div>
 	);
 };`,
-			},
-		},
-	},
+      },
+    },
+  },
 };
 
 export const StartEnhancerStatus = () => {
-	const [value, setValue] = useState<Value>([{ label: 'Azure', id: '#F0FFFF' }]);
-	const beforeOptions = {
-		default: () => (
-			<span style={{ paddingRight: '8px' }}>
-				<MIcon icon="check" color="transparent" />
-			</span>
-		),
-		selected: () => (
-			<span style={{ paddingRight: '8px' }}>
-				<MIcon icon="check" color="var(--epods--color-text-primary-action)" />
-			</span>
-		),
-	};
-	return (
-		<div style={{ width: '400px', height: '260px' }}>
-			<FormControl
-				caption="Optional help text"
-				label={
-					<>
-						Dropdown example <span className="regular">(optional)</span>
-					</>
-				}
-			>
-				<Dropdown
-					labelKey="label"
-					id="dynamicId-201"
-					valueKey="id"
-					searchable={false}
-					clearable={false}
-					itemBefore={beforeOptions}
-					value={value}
-					onChange={(params) => setValue(params.value)}
-					options={[
-						{ label: 'Aqua', id: '#00FFFF' },
-						{ label: 'Aquamarine', id: '#7FFFD4' },
-						{ label: 'Azure', id: '#F0FFFF' },
-						{ label: 'Beige', id: '#F5F5DC' },
-					]}
-				/>
-			</FormControl>
-		</div>
-	);
+  const [value, setValue] = useState<Value>([{ label: 'Azure', id: '#F0FFFF' }]);
+  const beforeOptions = {
+    default: () => (
+      <span style={{ paddingRight: '8px' }}>
+        <MIcon icon="check" color="transparent" />
+      </span>
+    ),
+    selected: () => (
+      <span style={{ paddingRight: '8px' }}>
+        <MIcon icon="check" color="var(--epods--color-text-primary-action)" />
+      </span>
+    ),
+  };
+  return (
+    <div style={{ width: '400px', height: '260px' }}>
+      <FormControl
+        caption="Optional help text"
+        label={
+          <>
+            Dropdown example <span className="regular">(optional)</span>
+          </>
+        }
+      >
+        <Dropdown
+          labelKey="label"
+          id="dynamicId-201"
+          valueKey="id"
+          searchable={false}
+          clearable={false}
+          itemBefore={beforeOptions}
+          value={value}
+          onChange={(params) => setValue(params.value)}
+          options={[
+            { label: 'Aqua', id: '#00FFFF' },
+            { label: 'Aquamarine', id: '#7FFFD4' },
+            { label: 'Azure', id: '#F0FFFF' },
+            { label: 'Beige', id: '#F5F5DC' },
+          ]}
+        />
+      </FormControl>
+    </div>
+  );
 };

@@ -1,11 +1,5 @@
 import React, { useEffect, useCallback, useMemo, useState } from 'react';
-import {
-  ColumnDef,
-  flexRender,
-  getCoreRowModel,
-  useReactTable,
-  Row
-} from '@tanstack/react-table';
+import { ColumnDef, flexRender, getCoreRowModel, useReactTable, Row } from '@tanstack/react-table';
 
 export default {
   title: 'Experimental/Tanstack/ConditionalColoringTable',
@@ -16,13 +10,13 @@ export default {
     docs: {
       source: {
         type: 'code',
-        code: ``
+        code: ``,
       },
       description: {
-        component: ''
-      }
-    }
-  }
+        component: '',
+      },
+    },
+  },
 };
 
 export function ConditionalColoringTable() {
@@ -36,24 +30,24 @@ export function ConditionalColoringTable() {
     {
       accessorKey: 'id',
       header: 'ID',
-      cell: info => info.getValue()
+      cell: (info) => info.getValue(),
     },
     {
       accessorKey: 'name',
       header: 'Name',
-      cell: info => info.getValue()
+      cell: (info) => info.getValue(),
     },
     {
       accessorKey: 'age',
       header: 'Age',
-      cell: () => <></>
-    }
+      cell: () => <></>,
+    },
   ];
 
   const items: ExampleData[] = Array.from({ length: 1000 }, (_, index) => ({
     id: index + 1,
     name: `Name ${index + 1}`,
-    age: 20 + (index % 50)
+    age: 20 + (index % 50),
   }));
 
   return <GenericTable columns={columns} items={items} />;
@@ -99,8 +93,8 @@ function GenericTable<T>({ columns, items, onRowClick }: GenericTableProps<T>) {
     defaultColumn: {
       size: 150,
       minSize: 50,
-      maxSize: 250
-    }
+      maxSize: 250,
+    },
   });
 
   const { rows } = table.getRowModel();
@@ -108,9 +102,9 @@ function GenericTable<T>({ columns, items, onRowClick }: GenericTableProps<T>) {
   const handleKeyDown = useCallback(
     (event: KeyboardEvent) => {
       if (event.key === 'ArrowDown') {
-        setFocusedRowIndex(prevIndex => (prevIndex === null ? 0 : Math.min(prevIndex + 1, rows.length - 1)));
+        setFocusedRowIndex((prevIndex) => (prevIndex === null ? 0 : Math.min(prevIndex + 1, rows.length - 1)));
       } else if (event.key === 'ArrowUp') {
-        setFocusedRowIndex(prevIndex => (prevIndex === null ? 0 : Math.max(prevIndex - 1, 0)));
+        setFocusedRowIndex((prevIndex) => (prevIndex === null ? 0 : Math.max(prevIndex - 1, 0)));
       } else if (event.key === 'Enter' && focusedRowIndex !== null) {
         setActiveRowIndex(focusedRowIndex);
         onRowClick?.(rows[focusedRowIndex]);
@@ -131,7 +125,7 @@ function GenericTable<T>({ columns, items, onRowClick }: GenericTableProps<T>) {
   const columnSizeVars = useMemo(() => {
     const headers = table.getFlatHeaders();
     const colSizes: { [key: string]: number } = {};
-    headers.forEach(header => {
+    headers.forEach((header) => {
       colSizes[`--header-${header.id}-size`] = header.getSize();
       colSizes[`--col-${header.column.id}-size`] = header.column.getSize();
     });
@@ -141,7 +135,7 @@ function GenericTable<T>({ columns, items, onRowClick }: GenericTableProps<T>) {
   // Define grid template columns for table layout
   const gridTemplateColumns = table
     .getFlatHeaders()
-    .map(header => `minmax(0, var(--header-${header.id}-size) * 1px)`)
+    .map((header) => `minmax(0, var(--header-${header.id}-size) * 1px)`)
     .join(' ');
 
   return (
@@ -151,7 +145,7 @@ function GenericTable<T>({ columns, items, onRowClick }: GenericTableProps<T>) {
         style={{
           ...columnSizeVars,
           width: table.getTotalSize(),
-          gridTemplateColumns
+          gridTemplateColumns,
         }}
       >
         <table
@@ -163,7 +157,7 @@ function GenericTable<T>({ columns, items, onRowClick }: GenericTableProps<T>) {
             fontSize: 'var(--epods--font-size-p)',
             fontWeight: 100,
             lineHeight: 'var(--epods--line-height-p)',
-            display: 'grid'
+            display: 'grid',
           }}
         >
           <thead
@@ -172,12 +166,12 @@ function GenericTable<T>({ columns, items, onRowClick }: GenericTableProps<T>) {
               display: 'grid',
               position: 'sticky',
               top: 0,
-              zIndex: 1
+              zIndex: 1,
             }}
           >
-            {table.getHeaderGroups().map(headerGroup => (
+            {table.getHeaderGroups().map((headerGroup) => (
               <tr key={headerGroup.id} style={{ display: 'flex', width: '100%' }}>
-                {headerGroup.headers.map(header => (
+                {headerGroup.headers.map((header) => (
                   <th
                     key={header.id}
                     style={{
@@ -190,7 +184,7 @@ function GenericTable<T>({ columns, items, onRowClick }: GenericTableProps<T>) {
                       fontWeight: 600,
                       width: `calc(var(--header-${header.id}-size) * 1px)`,
                       position: 'relative',
-                      display: 'flex'
+                      display: 'flex',
                     }}
                   >
                     {header.isPlaceholder ? null : (
@@ -201,7 +195,7 @@ function GenericTable<T>({ columns, items, onRowClick }: GenericTableProps<T>) {
                           cursor: header.column.getCanSort() ? 'pointer' : 'none',
                           height: 'fit-content',
                           whiteSpace: 'nowrap',
-                          overflow: 'hidden'
+                          overflow: 'hidden',
                         }}
                       >
                         {flexRender(header.column.columnDef.header, header.getContext())}
@@ -222,7 +216,7 @@ function GenericTable<T>({ columns, items, onRowClick }: GenericTableProps<T>) {
                         zIndex: 1,
                         background: header.column.getIsResizing()
                           ? 'var(--epods--color-border-active)'
-                          : 'var(--epods--color-border-light)'
+                          : 'var(--epods--color-border-light)',
                       }}
                     />
                   </th>
@@ -231,7 +225,7 @@ function GenericTable<T>({ columns, items, onRowClick }: GenericTableProps<T>) {
             ))}
           </thead>
           <tbody>
-            {table.getRowModel().rows.map(rowItem => {
+            {table.getRowModel().rows.map((rowItem) => {
               const row = rows[rowItem.index] as Row<T>;
               const isFocussed = rowItem.index === focusedRowIndex;
               const isActive = rowItem.index === activeRowIndex;
@@ -247,32 +241,33 @@ function GenericTable<T>({ columns, items, onRowClick }: GenericTableProps<T>) {
                     backgroundColor: isActive
                       ? 'var(--epods--color-bg-active)'
                       : isFocussed
-                      ? 'var(--epods--color-bg-hover)'
-                      : ''
+                        ? 'var(--epods--color-bg-hover)'
+                        : '',
                   }}
                   tabIndex={0}
                   onFocus={() => setFocusedRowIndex(rowItem.index)}
                   onMouseEnter={() => setFocusedRowIndex(rowItem.index)}
                 >
-                  {row.getVisibleCells().map(cell => {
+                  {row.getVisibleCells().map((cell) => {
                     const { age, bgColor } = renderCellWithConditionalStyling(cell.column.id, cell.getContext());
 
                     return (
                       <td
                         key={cell.id}
                         style={{
-                          borderBottom: !isActive && !isFocussed ? '1px solid var(--epods--color-border-light)' : 'none',
+                          borderBottom:
+                            !isActive && !isFocussed ? '1px solid var(--epods--color-border-light)' : 'none',
                           padding: 'var(--epods--space-inset-xs)',
                           position: 'relative',
                           width: `calc(var(--col-${cell.column.id}-size) * 1px)`,
-                          backgroundColor: bgColor || 'inherit'
+                          backgroundColor: bgColor || 'inherit',
                         }}
                       >
                         {flexRender(cell.column.columnDef.cell, cell.getContext())}
                         <span
                           className="mr-xs d-block text-right text-bold"
                           style={{
-                            color: getContrastingTextColor(bgColor)
+                            color: getContrastingTextColor(bgColor),
                           }}
                         >
                           {age}

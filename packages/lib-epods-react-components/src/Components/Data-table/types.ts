@@ -4,24 +4,24 @@ import { ExtendedPaginatorTemplate } from '../Paginator/types';
 export interface ISmartState {}
 
 export declare const Size: {
-	readonly mini: 'mini';
-	readonly compact: 'compact';
-	readonly default: 'default';
-	readonly large: 'large';
+  readonly mini: 'mini';
+  readonly compact: 'compact';
+  readonly default: 'default';
+  readonly large: 'large';
 };
 
 // Dummy and Smart shared props
 export interface ISharedOwnProps {
-	/**
-	 * Define to set alternative sizes. Valid values: "mini", "compact", "default" and "large".
-	 * @defaultValue default
-	 */
-	size?: keyof typeof Size;
-	/**
-	 * Template of the paginator. For details, refer to the template section of the paginator documentation for further options.
-	 * @defaultValue FirstPageLink PrevPageLink PageLinks NextPageLink LastPageLink RowsPerPageDropdown
-	 */
-	paginatorTemplate?: ExtendedPaginatorTemplate;
+  /**
+   * Define to set alternative sizes. Valid values: "mini", "compact", "default" and "large".
+   * @defaultValue default
+   */
+  size?: keyof typeof Size;
+  /**
+   * Template of the paginator. For details, refer to the template section of the paginator documentation for further options.
+   * @defaultValue FirstPageLink PrevPageLink PageLinks NextPageLink LastPageLink RowsPerPageDropdown
+   */
+  paginatorTemplate?: ExtendedPaginatorTemplate;
 }
 
 // We want our own size definition

@@ -3,18 +3,18 @@ import { StandardEngine } from 'styletron-standard';
 
 // Dummy and Smart shared props
 export interface ISharedOwnProps {
-	/**
-	 * Content of the toolbar
-	 */
-	children?: ReactNode;
-	/**
-	 * Defines the size of the component
-	 */
-	size?: 'mini' | 'compact' | 'default' | 'large';
-	/**
-	 * Defines the additional class names of the toolbar
-	 */
-	className?: string;
+  /**
+   * Content of the toolbar
+   */
+  children?: ReactNode;
+  /**
+   * Defines the size of the component
+   */
+  size?: 'mini' | 'compact' | 'default' | 'large';
+  /**
+   * Defines the additional class names of the toolbar
+   */
+  className?: string;
 }
 
 /**
@@ -29,10 +29,10 @@ export type ISmartProps = ISmartCustomProps & ISharedExternalProps;
 export type ISmartState = ISmartOwnState & ISmartOwnStateToDummyProps;
 
 // State to be defined and used only inside smart component (i.e., to calculate other internal states and/or dummy props)
-interface ISmartOwnState { }
+interface ISmartOwnState {}
 
 // Smart state to be passed to dummy through its props
-interface ISmartOwnStateToDummyProps { }
+interface ISmartOwnStateToDummyProps {}
 
 /**
  * ---------------------------------
@@ -42,8 +42,8 @@ interface ISmartOwnStateToDummyProps { }
 export type IDummyProps = ISharedOwnProps & ISmartOwnStateToDummyProps & IHandlers & ISharedExternalProps;
 
 export interface IDummyOwnProps {
-	// Props needed only by the dummy component
-	engine?: StandardEngine;
+  // Props needed only by the dummy component
+  engine?: StandardEngine;
 }
 
 /**
@@ -51,4 +51,4 @@ export interface IDummyOwnProps {
  * Types for event handlings
  * ---------------------------------
  */
-export interface IHandlers { }
+export interface IHandlers {}

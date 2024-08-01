@@ -28,61 +28,61 @@ import '../packages/lib-epods-react-components/src/Themes/CssFramework/utilities
 const engine = new Styletron({ prefix: 'epo-gsb-' });
 
 const decorators: any = [
-	withThemeByClassName({
-		themes: {
-			light: 'light',
-			dark: 'dark',
-		},
-		defaultTheme: 'light',
-		parentSelector: 'body',
-	}),
-	(Story, options) => {
-		return (
-			<StyletronProvider value={engine}>
-				<BaseProvider theme={Theme}>
-					{options?.parameters?.epo === 'drupal-playground' ? (
-						<div style={{ height: '100%', backgroundColor: 'var(--epods--color-bg-canvas)' }}>
-							<style>{`.docs-story > div { padding: 0;}`}</style>
-							<div
-								id="epods-version-indicator"
-								style={{
-									position: 'absolute',
-									top: '80px',
-									right: '18px',
-									fontSize: '14px',
-									minHeight: '32px !important',
-									maxHeight: '32px !important',
-									minWidth: '42px !important',
-									maxWidth: '52px !important',
-								}}
-							>
-								{componentsPackageInfo.version}
-							</div>
-							<ThemeSwitcherPG type="global" style={{ height: '100%' }} story={Story}>
-								<Story style={{ height: '100%' }} />
-							</ThemeSwitcherPG>
-						</div>
-					) : (
-						<Story className="" style={{ height: '100%' }} />
-					)}
-				</BaseProvider>
-			</StyletronProvider>
-		);
-	},
+  withThemeByClassName({
+    themes: {
+      light: 'light',
+      dark: 'dark',
+    },
+    defaultTheme: 'light',
+    parentSelector: 'body',
+  }),
+  (Story, options) => {
+    return (
+      <StyletronProvider value={engine}>
+        <BaseProvider theme={Theme}>
+          {options?.parameters?.epo === 'drupal-playground' ? (
+            <div style={{ height: '100%', backgroundColor: 'var(--epods--color-bg-canvas)' }}>
+              <style>{`.docs-story > div { padding: 0;}`}</style>
+              <div
+                id="epods-version-indicator"
+                style={{
+                  position: 'absolute',
+                  top: '80px',
+                  right: '18px',
+                  fontSize: '14px',
+                  minHeight: '32px !important',
+                  maxHeight: '32px !important',
+                  minWidth: '42px !important',
+                  maxWidth: '52px !important',
+                }}
+              >
+                {componentsPackageInfo.version}
+              </div>
+              <ThemeSwitcherPG type="global" style={{ height: '100%' }} story={Story}>
+                <Story style={{ height: '100%' }} />
+              </ThemeSwitcherPG>
+            </div>
+          ) : (
+            <Story className="" style={{ height: '100%' }} />
+          )}
+        </BaseProvider>
+      </StyletronProvider>
+    );
+  },
 ];
 
 const preview: Preview = {
-	parameters: {
-		actions: { argTypesRegex: '^on[A-Z].*' },
-		controls: {
-			matchers: {
-				color: /(background|color)$/i,
-				date: /Date$/i,
-			},
-			expanded: true,
-		},
-	},
-	decorators: decorators,
+  parameters: {
+    actions: { argTypesRegex: '^on[A-Z].*' },
+    controls: {
+      matchers: {
+        color: /(background|color)$/i,
+        date: /Date$/i,
+      },
+      expanded: true,
+    },
+  },
+  decorators: decorators,
 };
 
 export default preview;

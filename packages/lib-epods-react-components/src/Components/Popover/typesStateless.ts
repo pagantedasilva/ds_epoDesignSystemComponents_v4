@@ -2,52 +2,52 @@ import { PopoverProps } from 'baseui/popover';
 import { BaseCustomProps } from '../../Utilities/types/SharedProps';
 
 export declare const State: {
-	isOpen: boolean;
+  isOpen: boolean;
 };
 
 export declare const STATE_CHANGE_TYPE: {
-	open: 'open';
-	close: 'close';
+  open: 'open';
+  close: 'close';
 };
 
 export type StateReducer = (
-	stateChangeType: keyof typeof STATE_CHANGE_TYPE,
-	nextState: keyof typeof State,
-	currentState: keyof typeof State,
+  stateChangeType: keyof typeof STATE_CHANGE_TYPE,
+  nextState: keyof typeof State,
+  currentState: keyof typeof State
 ) => keyof typeof State;
 
 export declare const AccessibilityType: {
-	none: 'none';
-	menu: 'menu';
-	tooltip: 'tooltip';
+  none: 'none';
+  menu: 'menu';
+  tooltip: 'tooltip';
 };
 
 export declare const TriggerType: {
-	click: 'click';
-	hover: 'hover';
+  click: 'click';
+  hover: 'hover';
 };
 
 export declare const TetherPlacement: {
-	auto: 'auto';
-	topLeft: 'topLeft';
-	top: 'top';
-	topRight: 'topRight';
-	rightTop: 'rightTop';
-	right: 'right';
-	rightBottom: 'rightBottom';
-	bottomRight: 'bottomRight';
-	bottom: 'bottom';
-	bottomLeft: 'bottomLeft';
-	leftBottom: 'leftBottom';
-	left: 'left';
-	leftTop: 'leftTop';
+  auto: 'auto';
+  topLeft: 'topLeft';
+  top: 'top';
+  topRight: 'topRight';
+  rightTop: 'rightTop';
+  right: 'right';
+  rightBottom: 'rightBottom';
+  bottomRight: 'bottomRight';
+  bottom: 'bottom';
+  bottomLeft: 'bottomLeft';
+  leftBottom: 'leftBottom';
+  left: 'left';
+  leftTop: 'leftTop';
 };
 
 declare const Size: {
-	large: 'large';
-	default: 'default';
-	compact: 'compact';
-	mini: 'mini';
+  large: 'large';
+  default: 'default';
+  compact: 'compact';
+  mini: 'mini';
 };
 
 export type TSize = keyof typeof Size | string;
@@ -58,10 +58,10 @@ export type TSize = keyof typeof Size | string;
  * ----------------------------------
  */
 export interface ISharedOwnProps {
-	anchorProps?: any;
-	overrides?: any;
-	size?: TSize;
-	inverted?: boolean;
+  anchorProps?: any;
+  overrides?: any;
+  size?: TSize;
+  inverted?: boolean;
 }
 
 // External libraries props shared between smart and dummy
@@ -80,7 +80,6 @@ export type ISmartCustomProps = ISharedProps;
 // Props to pass and be only used by smart component
 // Sonar cube recommends us to remove interfaces with empty members
 // export interface ISmartOwnProps { }
-
 
 // State to be defined and used only inside smart component (i.e: to calculate other internal states and/or dummy props)
 // Sonar cube recommends us to remove interfaces with empty members
