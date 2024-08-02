@@ -119,12 +119,12 @@
   --epods--color-signal-warning-text: var(--epods--color-corporate-warning-text);
   --epods--color-signal-warning-icon: var(--epods--color-corporate-warning-text);
 
-  /* Signals error */
-  --epods--color-signal-success-bg: var(--epods--color-corporate-success-bg);
-  --epods--color-signal-error-bg-darker: var(--epods--color-corporate-error-bg-darker);
-  --epods--color-signal-error-border: var(--epods--color-corporate-error-text);
-  --epods--color-signal-error-text: var(--epods--color-corporate-error-text);
-  --epods--color-signal-error-icon: var(--epods--color-corporate-error-text);
+	/* Signals error */
+	--epods--color-signal-error-bg: var(--epods--color-corporate-error-bg);
+	--epods--color-signal-error-bg-darker: var(--epods--color-corporate-error-bg-darker);
+	--epods--color-signal-error-border: var(--epods--color-corporate-error-text);
+	--epods--color-signal-error-text: var(--epods--color-corporate-error-text);
+	--epods--color-signal-error-icon: var(--epods--color-corporate-error-text);
 
   /* Signals info */
   --epods--color-signal-success-bg: var(--epods--color-corporate-success-bg);
