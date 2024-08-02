@@ -6,27 +6,27 @@ import { baseOverridenStyles, labelWrapperStyles } from './styles';
 import { FormControlProps } from './types';
 
 export const FormControl = React.forwardRef((props: FormControlProps, ref) => {
-	const { children, label, caption, error, disabled, ...rest } = props;
-	const [css] = useStyletron();
+  const { children, label, caption, error, disabled, ...rest } = props;
+  const [css] = useStyletron();
 
-	return (
-		<BaseFormControl
-			{...rest}
-			ref={ref}
-			label={<span className={css(labelWrapperStyles)}>{label}</span>}
-			caption={caption}
-			error={error}
-			disabled={disabled}
-			overrides={{
-				Label: {
-					style: { ...baseOverridenStyles(props) },
-				},
-				Caption: {
-					component: () => <Helper caption={caption} error={error} disabled={disabled} />,
-				},
-			}}
-		>
-			{children}
-		</BaseFormControl>
-	);
+  return (
+    <BaseFormControl
+      {...rest}
+      ref={ref}
+      label={<span className={css(labelWrapperStyles)}>{label}</span>}
+      caption={caption}
+      error={error}
+      disabled={disabled}
+      overrides={{
+        Label: {
+          style: { ...baseOverridenStyles(props) },
+        },
+        Caption: {
+          component: () => <Helper caption={caption} error={error} disabled={disabled} />,
+        },
+      }}
+    >
+      {children}
+    </BaseFormControl>
+  );
 });

@@ -12,34 +12,34 @@ import { FormControl } from '../../Form-control';
 import { StatefulTooltip as BaseTooltip } from '../base';
 
 export default {
-	title: 'Overlays/Tooltip/Variants/Stateless',
-	component: StatefulTooltip,
-	argsType: {},
-	parameters: {
-		docs: {
-			description: {
-				component: '',
-			},
-		},
-	},
+  title: 'Overlays/Tooltip/Variants/Stateless',
+  component: StatefulTooltip,
+  argsType: {},
+  parameters: {
+    docs: {
+      description: {
+        component: '',
+      },
+    },
+  },
 };
 
 export const Stateless = (args: TooltipProps) => {
-	const [isOpen, setOpen] = React.useState(false);
+  const [isOpen, setOpen] = React.useState(false);
 
-	return (
-		<p className="pl-xl">
-			<StatelessTooltip
-				content="Tooltips display short messages"
-				isOpen={isOpen}
-				placement="right"
-				onMouseEnter={() => setOpen(true)}
-				onMouseLeave={() => setOpen(false)}
-			>
-				<span role="button" tabIndex={0}>
-					Click here
-				</span>
-			</StatelessTooltip>
-		</p>
-	);
+  return (
+    <p className="pl-xl">
+      <StatelessTooltip
+        content="Tooltips display short messages"
+        isOpen={isOpen}
+        placement="right"
+        onMouseEnter={() => setOpen(true)}
+        onMouseLeave={() => setOpen(false)}
+      >
+        <span role="button" tabIndex={0}>
+          Click here
+        </span>
+      </StatelessTooltip>
+    </p>
+  );
 };

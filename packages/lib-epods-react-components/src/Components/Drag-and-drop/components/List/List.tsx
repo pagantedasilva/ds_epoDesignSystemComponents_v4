@@ -10,22 +10,20 @@ export interface Props {
   horizontal?: boolean;
 }
 
-export const List = forwardRef<HTMLUListElement, Props>(
-  ({ children, columns = 1, horizontal, style }: Props, ref) => {
-    const [css] = useStyletron();
-    return (
-      <ul
-        ref={ref}
-        style={
-          {
-            ...style,
-            '--columns': columns,
-          } as React.CSSProperties
-        }
-        className={css(listStyles(horizontal))}
-      >
-        {children}
-      </ul>
-    );
-  }
-);
+export const List = forwardRef<HTMLUListElement, Props>(({ children, columns = 1, horizontal, style }: Props, ref) => {
+  const [css] = useStyletron();
+  return (
+    <ul
+      ref={ref}
+      style={
+        {
+          ...style,
+          '--columns': columns,
+        } as React.CSSProperties
+      }
+      className={css(listStyles(horizontal))}
+    >
+      {children}
+    </ul>
+  );
+});

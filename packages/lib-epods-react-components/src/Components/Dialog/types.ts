@@ -4,24 +4,24 @@ import { ReactNode } from 'react';
 import { BaseCustomProps } from '../../Utilities/types/SharedProps';
 
 export interface KIND {
-	info: 'info';
-	positive: 'positive';
-	success: 'success';
-	warning: 'warning';
-	negative: 'negative';
-	error: 'error';
-	neutral: 'neutral';
+  info: 'info';
+  positive: 'positive';
+  success: 'success';
+  warning: 'warning';
+  negative: 'negative';
+  error: 'error';
+  neutral: 'neutral';
 }
 
 export interface ROLE {
-	dialog: 'dialog';
-	alertdialog: 'alertdialog';
+  dialog: 'dialog';
+  alertdialog: 'alertdialog';
 }
 
 export interface CLOSE_SOURCE {
-	closeButton: 'closeButton';
-	backdrop: 'backdrop';
-	escape: 'escape';
+  closeButton: 'closeButton';
+  backdrop: 'backdrop';
+  escape: 'escape';
 }
 
 export type TSize = 'default' | 'compact' | 'mini' | string;
@@ -32,38 +32,38 @@ export type TSize = 'default' | 'compact' | 'mini' | string;
  * ----------------------------------
  */
 export interface ISharedOwnProps {
-	/**
-	 * Header of the dialog
-	 */
-	header?: ReactNode;
-	/**
-	 * Icon of the header of the dialog
-	 */
-	icon?: ReactNode;
-	/**
-	 * Defines the variant of the component
-	 */
-	kind?: KIND[keyof KIND];
-	/**
-	 * Cuts the header text and adds "..." at the end
-	 */
-	headerEllipsis?: boolean;
-	/**
-	 * Hides the header
-	 */
-	hideHeader?: boolean;
-	/**
-	 * Size dialog
-	 */
-	size?: TSize;
-	/**
-	 * Layout dialog (original size property from baseUI)
-	 */
-	layout?: 'auto' | 'default' | 'full';
-	/**
-	 * Disable tooltip of clear input
-	 */
-	disableClearTooltip?: boolean;
+  /**
+   * Header of the dialog
+   */
+  header?: ReactNode;
+  /**
+   * Icon of the header of the dialog
+   */
+  icon?: ReactNode;
+  /**
+   * Defines the variant of the component
+   */
+  kind?: KIND[keyof KIND];
+  /**
+   * Cuts the header text and adds "..." at the end
+   */
+  headerEllipsis?: boolean;
+  /**
+   * Hides the header
+   */
+  hideHeader?: boolean;
+  /**
+   * Size dialog
+   */
+  size?: TSize;
+  /**
+   * Layout dialog (original size property from baseUI)
+   */
+  layout?: 'auto' | 'default' | 'full';
+  /**
+   * Disable tooltip of clear input
+   */
+  disableClearTooltip?: boolean;
 }
 
 // External libraries props shared between smart and dummy
@@ -105,5 +105,5 @@ export interface IDummyOwnProps {}
  * ---------------------------------
  */
 export interface IHandlers {
-	// onChangeHandler: SelectProps['onChange'];
+  // onChangeHandler: SelectProps['onChange'];
 }

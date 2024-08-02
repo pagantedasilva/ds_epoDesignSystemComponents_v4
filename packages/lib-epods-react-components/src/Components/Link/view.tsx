@@ -6,22 +6,19 @@ import { StyleObject } from 'styletron-react';
 import { TSize } from '../Link/types';
 
 export const StyledElementWithCustomStyle = ({
-	theme,
-	size,
+  theme,
+  size,
 }: {
-	theme: IDummyProps & { $theme: typeof Theme };
-	size: TSize;
+  theme: IDummyProps & { $theme: typeof Theme };
+  size: TSize;
 }) =>
-	styled<IDummyProps, 'a', typeof Theme>(
-		'a',
-		({ $theme, size = 'default' }): StyleObject => {
-			return linkStyles({ disabled: false, theme: $theme, size }) as StyleObject;
-		},
-	);
+  styled<IDummyProps, 'a', typeof Theme>('a', ({ $theme, size = 'default' }): StyleObject => {
+    return linkStyles({ disabled: false, theme: $theme, size }) as StyleObject;
+  });
 
 export const StyledLinkAsButton = styled<IDummyProps, 'button', typeof Theme>(
-	'button',
-	({ $theme, size = 'default' }): StyleObject => {
-		return linkStyles({ disabled: false, theme: $theme, size }) as StyleObject;
-	},
+  'button',
+  ({ $theme, size = 'default' }): StyleObject => {
+    return linkStyles({ disabled: false, theme: $theme, size }) as StyleObject;
+  }
 );

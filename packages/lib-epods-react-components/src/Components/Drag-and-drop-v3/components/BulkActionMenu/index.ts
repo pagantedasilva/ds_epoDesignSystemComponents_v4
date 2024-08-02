@@ -1,1 +1,1 @@
-export {BulkActionMenu} from './BulkActionMenu'
+export { BulkActionMenu } from './BulkActionMenu';

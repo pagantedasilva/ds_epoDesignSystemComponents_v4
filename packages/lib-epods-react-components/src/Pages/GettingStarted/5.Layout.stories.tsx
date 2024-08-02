@@ -1,9 +1,9 @@
 import React from 'react';
 
 const Story = () => (
-	<div className="p-m w-lg-16-24 mx-auto">
-		<style>
-			{`
+  <div className="p-m w-lg-16-24 mx-auto">
+    <style>
+      {`
             .bd-example-border-utils [class^="border"] {
                 display: inline-block;
                 width: 50px;
@@ -39,69 +39,69 @@ const Story = () => (
                     line-height: 28px;
             }
             `}
-		</style>
-		<p>&nbsp;</p>
-		<h2>Cleanup</h2>
-		<hr />
-		<p>Remove or edit some files:</p>
-		<ul>
-			<li style={{ listStyle: 'none' }}>
-				<b>src</b>
-				<ul className="ul-tree">
-					<li>App.css</li>
-					<li>Index %HOME% variable</li>
-					<li>...</li>
-				</ul>
-			</li>
-		</ul>
-		<p>&nbsp;</p>
-		<h2>Add utilities</h2>
-		<hr />
-		<p>Include some components for building the layout in the existing folder.</p>
-		<p>Add to this files:</p>
-		<ul>
-			<li style={{ listStyle: 'none' }}>
-				<b>src</b>
-				<ul className="ul-tree">
-					<li>App.tsx</li>
-				</ul>
-			</li>
-		</ul>
-		<div className="highlight border-bottom border-left border-right">
-			<pre>
-				<code className="language-javascript hljs " style={{ overflowX: 'auto' }}>
-					{`...
+    </style>
+    <p>&nbsp;</p>
+    <h2>Cleanup</h2>
+    <hr />
+    <p>Remove or edit some files:</p>
+    <ul>
+      <li style={{ listStyle: 'none' }}>
+        <b>src</b>
+        <ul className="ul-tree">
+          <li>App.css</li>
+          <li>Index %HOME% variable</li>
+          <li>...</li>
+        </ul>
+      </li>
+    </ul>
+    <p>&nbsp;</p>
+    <h2>Add utilities</h2>
+    <hr />
+    <p>Include some components for building the layout in the existing folder.</p>
+    <p>Add to this files:</p>
+    <ul>
+      <li style={{ listStyle: 'none' }}>
+        <b>src</b>
+        <ul className="ul-tree">
+          <li>App.tsx</li>
+        </ul>
+      </li>
+    </ul>
+    <div className="highlight border-bottom border-left border-right">
+      <pre>
+        <code className="language-javascript hljs " style={{ overflowX: 'auto' }}>
+          {`...
 import '@epo/epods-react-components-alpha/lib/CSS/utilities.min.css';
 ...`}
-				</code>
-			</pre>
-		</div>
-		<p>&nbsp;</p>
-		<h2>Add some css global styles</h2>
-		<hr />
-		<p>Include some components for building the layout in the existing folder.</p>
-		<p>Add these files:</p>
-		<ul>
-			<li style={{ listStyle: 'none' }}>
-				<b>src</b>
-				<ul className="ul-tree">
-					<li>
-						assets
-						<ul className="ul-tree">
-							<li>SearchComponent</li>
-							<li>HeaderComponent</li>
-							<li>SidebarComponent</li>
-						</ul>
-					</li>
-				</ul>
-			</li>
-		</ul>
+        </code>
+      </pre>
+    </div>
+    <p>&nbsp;</p>
+    <h2>Add some css global styles</h2>
+    <hr />
+    <p>Include some components for building the layout in the existing folder.</p>
+    <p>Add these files:</p>
+    <ul>
+      <li style={{ listStyle: 'none' }}>
+        <b>src</b>
+        <ul className="ul-tree">
+          <li>
+            assets
+            <ul className="ul-tree">
+              <li>SearchComponent</li>
+              <li>HeaderComponent</li>
+              <li>SidebarComponent</li>
+            </ul>
+          </li>
+        </ul>
+      </li>
+    </ul>
 
-		<p>&nbsp;</p>
-		<h4>SearchComponent</h4>
-		<div className="highlight scrollable-y" style={{ height: '300px', overflow: 'auto' }}>
-			<pre>
-				<code style={{ overflowX: 'unset' }}>{`import React from "react";
+    <p>&nbsp;</p>
+    <h4>SearchComponent</h4>
+    <div className="highlight scrollable-y" style={{ height: '300px', overflow: 'auto' }}>
+      <pre>
+        <code style={{ overflowX: 'unset' }}>{`import React from "react";
 import { Popover } from "@epo/epods-react-components-alpha/lib/Components/Popover";
 import { Input } from "@epo/epods-react-components-alpha/lib/Components/Input";
 import { Button } from "@epo/epods-react-components-alpha/lib/Components/Button";
@@ -142,13 +142,13 @@ export const SearchComponent = (props: any) => {
   );
 };
 `}</code>
-			</pre>
-		</div>
-		<p>&nbsp;</p>
-		<h4>HeaderComponent</h4>
-		<div className="highlight scrollable-y" style={{ height: '300px', overflow: 'auto' }}>
-			<pre>
-				<code style={{ overflowX: 'unset' }}>{`import React, { useState } from "react";
+      </pre>
+    </div>
+    <p>&nbsp;</p>
+    <h4>HeaderComponent</h4>
+    <div className="highlight scrollable-y" style={{ height: '300px', overflow: 'auto' }}>
+      <pre>
+        <code style={{ overflowX: 'unset' }}>{`import React, { useState } from "react";
 import { Button } from "@epo/epods-react-components-alpha/lib/Components/Button";
 import { DrawerTitle } from "@epo/epods-react-components-alpha/lib/Components/Drawer";
 import { Drawer } from "@epo/epods-react-components-alpha/lib/Components/Drawer";
@@ -293,13 +293,13 @@ export const HeaderComponent = ({ displaySidebarStatus, extraItems }: any) => {
   );
 };
 `}</code>
-			</pre>
-		</div>
-		<p>&nbsp;</p>
-		<h4>SidebarComponent</h4>
-		<div className="highlight scrollable-y" style={{ height: '300px', overflow: 'auto' }}>
-			<pre>
-				<code style={{ overflowX: 'unset' }}>{`import React, { useState } from "react";
+      </pre>
+    </div>
+    <p>&nbsp;</p>
+    <h4>SidebarComponent</h4>
+    <div className="highlight scrollable-y" style={{ height: '300px', overflow: 'auto' }}>
+      <pre>
+        <code style={{ overflowX: 'unset' }}>{`import React, { useState } from "react";
 import {
   Sidebar,
   SidebarGroup,
@@ -340,13 +340,13 @@ export const SidebarComponent = (props: any) => {
   );
 };
 `}</code>
-			</pre>
-		</div>
-	</div>
+      </pre>
+    </div>
+  </div>
 );
 
 export default {
-	title: 'ComponentsLibrary/GettingStarted',
+  title: 'ComponentsLibrary/GettingStarted',
 };
 
 export const CreatingLayout = Story.bind({});

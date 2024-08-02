@@ -10,20 +10,20 @@ import { Badge } from '../../Badge';
 import { relative } from 'path';
 
 export default {
-	title: 'Information/Panel/Variants/Overlay',
-	component: Panel,
+  title: 'Information/Panel/Variants/Overlay',
+  component: Panel,
 
-	parameters: {
-		docs: {
-			page: () => (
-				<div className="docstable">
-					<style>{playgroundStyles}</style>
-					<Primary />
-				</div>
-			),
-			source: {
-				type: 'code',
-				code: `export const Example = () => {
+  parameters: {
+    docs: {
+      page: () => (
+        <div className="docstable">
+          <style>{playgroundStyles}</style>
+          <Primary />
+        </div>
+      ),
+      source: {
+        type: 'code',
+        code: `export const Example = () => {
 	const [status, setStatus] = React.useState(false);
 	const handleClick = (e: Event & KeyboardEvent) => {
 		var code = e.key !== undefined ? e.key : e.keyCode !== undefined ? e.keyCode : undefined;
@@ -57,30 +57,27 @@ export default {
 			</Panel>
 		</div>
 	);
-};`
-			},
-		},
-	},
+};`,
+      },
+    },
+  },
 };
 
 export const Overlay = () => {
-	const [status, setStatus] = React.useState(false);
-	const handleClick = (e: Event & KeyboardEvent) => {
-		var code = e.key !== undefined ? e.key : e.keyCode !== undefined ? e.keyCode : undefined;
-		if (e.type == 'keydown') {
-			if (code == ' ' || code == 'Enter') {
-				setStatus(!status);
-			}
-		} else {
-			setStatus(!status);
-		}
-	};
-	return (
-		<div
-			className="p-m my-0"
-			style={{ height: '250px', width: '500px' }}
-		>
-			{/* <Panel title="Panel header"
+  const [status, setStatus] = React.useState(false);
+  const handleClick = (e: Event & KeyboardEvent) => {
+    var code = e.key !== undefined ? e.key : e.keyCode !== undefined ? e.keyCode : undefined;
+    if (e.type == 'keydown') {
+      if (code == ' ' || code == 'Enter') {
+        setStatus(!status);
+      }
+    } else {
+      setStatus(!status);
+    }
+  };
+  return (
+    <div className="p-m my-0" style={{ height: '250px', width: '500px' }}>
+      {/* <Panel title="Panel header"
 				expanded={status}
 				onClick={(e: any) => handleClick(e)}
 				onKeyDown={(e: any) => handleClick(e)}
@@ -116,31 +113,41 @@ export const Overlay = () => {
 				</PanelFooter>
 			</Panel> */}
 
-			<div style={{ background: 'lightgray', width: '600px', height: '55px', overflow: 'visible', zIndex: 2, position: 'relative' }}>
-				<div style={{ width: '300px', marginLeft: '50px' }}>
-					<Panel title="Panel header"
-						expanded={status}
-						onClick={(e: any) => handleClick(e)}
-						onKeyDown={(e: any) => handleClick(e)}>
-						<PlaceholderComponent className="mt-0 mb-0" />
-						<PanelFooter>
-							<Link as="button" onClick={() => null}>
-								Link as button
-							</Link>
-							<div>
-								<Button theme="secondary" className="mr-s" disabled>Button</Button>
-								<Button onClick={(e: any) => handleClick(e)}>Close</Button>
-							</div>
-						</PanelFooter>
-					</Panel>
-				</div>
-			</div>
-			<div style={{ position: 'relative', zIndex: 1 }}>
-				<p>Some content after the Panel</p>
-			</div>
-
-		</div >
-	);
+      <div
+        style={{
+          background: 'lightgray',
+          width: '600px',
+          height: '55px',
+          overflow: 'visible',
+          zIndex: 2,
+          position: 'relative',
+        }}
+      >
+        <div style={{ width: '300px', marginLeft: '50px' }}>
+          <Panel
+            title="Panel header"
+            expanded={status}
+            onClick={(e: any) => handleClick(e)}
+            onKeyDown={(e: any) => handleClick(e)}
+          >
+            <PlaceholderComponent className="mt-0 mb-0" />
+            <PanelFooter>
+              <Link as="button" onClick={() => null}>
+                Link as button
+              </Link>
+              <div>
+                <Button theme="secondary" className="mr-s" disabled>
+                  Button
+                </Button>
+                <Button onClick={(e: any) => handleClick(e)}>Close</Button>
+              </div>
+            </PanelFooter>
+          </Panel>
+        </div>
+      </div>
+      <div style={{ position: 'relative', zIndex: 1 }}>
+        <p>Some content after the Panel</p>
+      </div>
+    </div>
+  );
 };
-
-

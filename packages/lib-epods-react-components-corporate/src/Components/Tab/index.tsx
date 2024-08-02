@@ -3,5 +3,5 @@ import React from 'react';
 import { TabProps } from './types';
 
 export const Tab = React.forwardRef((props: TabProps, ref: any) => {
-	return <BasTab {...props} ref={ref} />;
+  return <BasTab {...props} ref={ref} />;
 });

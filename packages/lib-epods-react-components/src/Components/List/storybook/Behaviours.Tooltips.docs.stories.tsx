@@ -9,16 +9,15 @@ import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
 import { Primary, ArgsTable, PRIMARY_STORY } from '@storybook/addon-docs/blocks';
 import { useStyletron } from '../../../Themes';
 
-
 export default {
-	title: 'Information/List/Behaviours/Tooltips',
-	component: List,
-	argTypes: {},
-	parameters: {
-		docs: {
-			source: {
-				type: 'code',
-				code: `export const Example = () => {
+  title: 'Information/List/Behaviours/Tooltips',
+  component: List,
+  argTypes: {},
+  parameters: {
+    docs: {
+      source: {
+        type: 'code',
+        code: `export const Example = () => {
 	return (
 		<List
 			styleListContainer={{
@@ -34,31 +33,30 @@ export default {
 			]}
 		/>
 	);
-};`
-			},
-			page: () => (
-				<div className="docstable">
-					<style>{playgroundStyles}</style>
-					<Primary />
-				</div>
-			),
-		},
-	},
+};`,
+      },
+      page: () => (
+        <div className="docstable">
+          <style>{playgroundStyles}</style>
+          <Primary />
+        </div>
+      ),
+    },
+  },
 };
 
-
 export const Tooltips = () => {
-	return (
-		<>
-			<List
-				items={[
-					{ label: 'Item one', tooltip: 'Tooltip text one' },
-					{ separator: true, disabled: true },
-					{ label: 'Item two', tooltip: 'Tooltip text two' },
-					{ label: 'Item three', tooltip: 'Tooltip text three' },
-					{ label: 'Item four', tooltip: 'Tooltip text  four' }
-				]}
-			/>
-		</>
-	);
+  return (
+    <>
+      <List
+        items={[
+          { label: 'Item one', tooltip: 'Tooltip text one' },
+          { separator: true, disabled: true },
+          { label: 'Item two', tooltip: 'Tooltip text two' },
+          { label: 'Item three', tooltip: 'Tooltip text three' },
+          { label: 'Item four', tooltip: 'Tooltip text  four' },
+        ]}
+      />
+    </>
+  );
 };

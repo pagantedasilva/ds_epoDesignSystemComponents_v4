@@ -111,8 +111,7 @@ import React from 'react';
 // 									// return (
 // 										<>
 // 											<Textarea
-												
-												
+
 // 												value={state.value}
 // 												onChange={textareaHandler}
 // 												placeholder="Controlled Input"
@@ -129,10 +128,7 @@ import React from 'react';
 // 							<EpoCard
 // 								title={'Card title'}
 // 								action={'Action button'}
-								
-								
-								
-								
+
 // 								icon={'menu'}
 // 							>
 // 								<p>
@@ -145,10 +141,7 @@ import React from 'react';
 // 							<EpoCard
 // 								title={'Card title'}
 // 								action={'Action button'}
-								
-								
-								
-								
+
 // 								icon={'menu'}
 // 							>
 // 								<p>
@@ -161,10 +154,7 @@ import React from 'react';
 // 							<EpoCard
 // 								title={'Card title'}
 // 								action={'Action button'}
-								
-								
-								
-								
+
 // 								icon={'menu'}
 // 							>
 // 								<p>

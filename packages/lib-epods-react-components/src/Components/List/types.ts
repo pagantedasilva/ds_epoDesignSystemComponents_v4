@@ -4,37 +4,37 @@ import { StandardEngine } from 'styletron-react';
 import { TETHER_PLACEMENT } from '../Popover';
 
 export type TItem = {
-	id?: number | string;
-	label?: React.ReactNode | string;
-	disabled?: boolean;
-	icon?: React.ReactNode | string | boolean;
-	colorIcon?: string;
-	checked?: boolean;
-	custom?: any; // forced to any
-	subList?: any;
-	subItemContent?: any;
-	subItemPosition?: TETHER_PLACEMENT[keyof TETHER_PLACEMENT];
-	subListItemContent?: any;
-	subListItemPosition?: TETHER_PLACEMENT[keyof TETHER_PLACEMENT];
-	onClick?: (e: any) => any;
-	selected?: boolean;
-	visited?: boolean;
-	size?: 'mini' | 'compact' | 'default' | 'large';
-	tooltip?: React.ReactNode | string;
-	isHighlighted?: boolean;
-	/**
-	 * Sets the className property for the List item
-	 */
-	className?: object;
-	noEllipsis?: boolean;
-	separator?: boolean;
+  id?: number | string;
+  label?: React.ReactNode | string;
+  disabled?: boolean;
+  icon?: React.ReactNode | string | boolean;
+  colorIcon?: string;
+  checked?: boolean;
+  custom?: any; // forced to any
+  subList?: any;
+  subItemContent?: any;
+  subItemPosition?: TETHER_PLACEMENT[keyof TETHER_PLACEMENT];
+  subListItemContent?: any;
+  subListItemPosition?: TETHER_PLACEMENT[keyof TETHER_PLACEMENT];
+  onClick?: (e: any) => any;
+  selected?: boolean;
+  visited?: boolean;
+  size?: 'mini' | 'compact' | 'default' | 'large';
+  tooltip?: React.ReactNode | string;
+  isHighlighted?: boolean;
+  /**
+   * Sets the className property for the List item
+   */
+  className?: object;
+  noEllipsis?: boolean;
+  separator?: boolean;
 };
 
 export type ItemT = TItem;
 export type ArrayItemsT = ItemT[];
 export type GroupedItemsT = {
-	__ungrouped: ArrayItemsT;
-	[key: string]: ArrayItemsT;
+  __ungrouped: ArrayItemsT;
+  [key: string]: ArrayItemsT;
 };
 export type ItemsT = ArrayItemsT | GroupedItemsT;
 
@@ -45,24 +45,24 @@ export type ItemsT = ArrayItemsT | GroupedItemsT;
  */
 // Custom props shared between smart and dummy
 export interface ISharedOwnProps {
-	/**
-	 * Defines the variant of the component
-	 */
-	theme?: 'primary' | 'secondary' | 'tertiary' | 'toggle';
-	items?: ItemsT;
-	onItemSelect?: (item: any) => void;
-	styleListContainer?: object;
-	multiselect?: boolean;
-	disabled?: boolean;
-	hideFocusRing?: boolean;
-	isCustom?: boolean;
-	onClickOutside?: (event: MouseEvent) => void;
-	onCloseList?: () => void;
-	customItem?: (item: any) => React.ReactNode;
-	/**
-	 * a11y - manage the navigation with keys
-	 */
-	tabIndex?: string | number
+  /**
+   * Defines the variant of the component
+   */
+  theme?: 'primary' | 'secondary' | 'tertiary' | 'toggle';
+  items?: ItemsT;
+  onItemSelect?: (item: any) => void;
+  styleListContainer?: object;
+  multiselect?: boolean;
+  disabled?: boolean;
+  hideFocusRing?: boolean;
+  isCustom?: boolean;
+  onClickOutside?: (event: MouseEvent) => void;
+  onCloseList?: () => void;
+  customItem?: (item: any) => React.ReactNode;
+  /**
+   * a11y - manage the navigation with keys
+   */
+  tabIndex?: string | number;
 }
 
 // External libraries props shared between smart and dummy
@@ -95,8 +95,8 @@ export type ISmartState = ISmartOwnState & ISmartOwnStateToDummyProps;
  */
 // Props needed only by the dummy component
 export interface IDummyOwnProps {
-	engine?: StandardEngine;
-	theme?: string;
+  engine?: StandardEngine;
+  theme?: string;
 }
 
 /**
@@ -105,7 +105,7 @@ export interface IDummyOwnProps {
  *
  */
 export interface IHandlers {
-	onItemSelect?: (item: TItem) => void;
+  onItemSelect?: (item: TItem) => void;
 }
 
 export type IDummyProps = IDummyOwnProps & ISmartOwnStateToDummyProps & ISharedProps & IHandlers;

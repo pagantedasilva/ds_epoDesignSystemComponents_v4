@@ -2,71 +2,71 @@ import { ReactNode } from 'react';
 
 // Dummy and Smart shared props
 export interface ISharedOwnProps {
-	/**
-	 * Defines id of the header component
-	 */
-	//id?: string;
-	/**
-	 * Defines the icon as ReactNode
-	 */
-	//icon?: ReactNode;
-	/**
-	 * Defines the src of the image
-	 */
-	logo?: string;
-	/**
-	 * Defines the menu className
-	 */
-	//iconClass?: string;
-	/**
-	 * Defines the brand name as string
-	 */
-	appName?: ReactNode;
-	/**
-	 * Defines the header actions
-	 */
-	headerActions?: any[];
-	/**
-	 * Defines the menu as ReactNode
-	 */
-	globalMenu?: ReactNode | boolean;
-	customGlobalMenu?: ReactNode;
-	/**
-	 * Defines the onClick event for menu
-	 */
-	onClickGlobalMenu?: (event: MouseEvent) => void;
-	/**
-	 * Defines the menu as ReactNode
-	 */
-	//menuClass?: string;
-	/**
-	 * Defines the left side of the (e.g. navigation)
-	 */
-	leftSide?: ReactNode;
-	/**
-	 * Defines the right side of the (e.g. search, action bar, alerts, user profile)
-	 */
-	rightSide?: ReactNode;
-	/**
-	 * Defines the zIndex of the header (e.g. drawer use case)
-	 */
-	zIndex?: number;
-	/**
-	 * Defines the background color of the header
-	 */
-	backgroundColor?: string;
-	/**
-	 * Children of the component
-	 */
-	//children?: ReactNode;
-	/**
-	 * Defines the additional class name of the header
-	 */
-	className?: string;
-	/**
-	 * 
-	 */
-	size?: 'default' | 'compact'
+  /**
+   * Defines id of the header component
+   */
+  //id?: string;
+  /**
+   * Defines the icon as ReactNode
+   */
+  //icon?: ReactNode;
+  /**
+   * Defines the src of the image
+   */
+  logo?: string;
+  /**
+   * Defines the menu className
+   */
+  //iconClass?: string;
+  /**
+   * Defines the brand name as string
+   */
+  appName?: ReactNode;
+  /**
+   * Defines the header actions
+   */
+  headerActions?: any[];
+  /**
+   * Defines the menu as ReactNode
+   */
+  globalMenu?: ReactNode | boolean;
+  customGlobalMenu?: ReactNode;
+  /**
+   * Defines the onClick event for menu
+   */
+  onClickGlobalMenu?: (event: MouseEvent) => void;
+  /**
+   * Defines the menu as ReactNode
+   */
+  //menuClass?: string;
+  /**
+   * Defines the left side of the (e.g. navigation)
+   */
+  leftSide?: ReactNode;
+  /**
+   * Defines the right side of the (e.g. search, action bar, alerts, user profile)
+   */
+  rightSide?: ReactNode;
+  /**
+   * Defines the zIndex of the header (e.g. drawer use case)
+   */
+  zIndex?: number;
+  /**
+   * Defines the background color of the header
+   */
+  backgroundColor?: string;
+  /**
+   * Children of the component
+   */
+  //children?: ReactNode;
+  /**
+   * Defines the additional class name of the header
+   */
+  className?: string;
+  /**
+   *
+   */
+  size?: 'default' | 'compact';
 }
 
 /**
@@ -101,5 +101,5 @@ export type IDummyProps = ISharedOwnProps & ISharedExternalProps; // & ISmartOwn
  * ---------------------------------
  */
 export interface IHandlers {
-	// onChangeHandler: SelectProps['onChange'];
+  // onChangeHandler: SelectProps['onChange'];
 }

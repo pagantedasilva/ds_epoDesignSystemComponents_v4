@@ -3,7 +3,7 @@ import OpenStandardClauses from './openstandardclauses';
 import StandardClausesUI from './standardclausesui';
 
 export default class StandardClauses extends Plugin {
-	static get requires() {
-		return [OpenStandardClauses, StandardClausesUI];
-	}
+  static get requires() {
+    return [OpenStandardClauses, StandardClausesUI];
+  }
 }

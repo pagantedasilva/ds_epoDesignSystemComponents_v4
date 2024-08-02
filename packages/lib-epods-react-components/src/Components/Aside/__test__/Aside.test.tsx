@@ -7,280 +7,315 @@ import { Aside } from '..';
 import { Button } from '../../Button';
 
 describe('Aside component with no children', () => {
-	afterEach(cleanup);
-	expect.extend(toHaveNoViolations);
+  afterEach(cleanup);
+  expect.extend(toHaveNoViolations);
 
-	const AsideWithNoItems = wrappedWithTheme(
-		<>
-			<Aside data-testid='aside-test' defaultIsExpanded={false} >
-			</Aside>
-		</>);
-	test('should throw an error when no children are passed', () => {
-		expect(function () { render(<AsideWithNoItems />) }).toThrow(Error);
-	});
+  const AsideWithNoItems = wrappedWithTheme(
+    <>
+      <Aside data-testid="aside-test" defaultIsExpanded={false}></Aside>
+    </>
+  );
+  test('should throw an error when no children are passed', () => {
+    expect(function () {
+      render(<AsideWithNoItems />);
+    }).toThrow(Error);
+  });
 });
 
 describe('Aside component with prop variations', () => {
-	afterEach(cleanup);
-	expect.extend(toHaveNoViolations);
+  afterEach(cleanup);
+  expect.extend(toHaveNoViolations);
 
-	const setIsOpen = jest.fn();
+  const setIsOpen = jest.fn();
 
-	const AsideWithNoCloseButton = wrappedWithTheme(
-		<>
-			<Button theme={"toggle"} onClick={() => { setIsOpen() }}>Show</Button>
-			<div className={"d-flex bg-canvas overflow-hidden"} style={{ height: '600px' }}>
-				<div>
-					<Aside
-						data-testid='aside-test'
-						defaultIsExpanded={false}
-						pinMode={{ default: false }}
-						containerSizes={[500, 800, 1200]}
-						defaultSizeIndex={-1}
-					>
-						<p>Aside content</p>
-					</Aside>
-				</div>
-				<div>
-					<div className={`p-m m-m bg border border-light rounded`}>
-						<p>
-							Lorem ipsum dolor sit amet.
-						</p>
-					</div>
-				</div>
-			</div>
-		</>);
+  const AsideWithNoCloseButton = wrappedWithTheme(
+    <>
+      <Button
+        theme={'toggle'}
+        onClick={() => {
+          setIsOpen();
+        }}
+      >
+        Show
+      </Button>
+      <div className={'d-flex bg-canvas overflow-hidden'} style={{ height: '600px' }}>
+        <div>
+          <Aside
+            data-testid="aside-test"
+            defaultIsExpanded={false}
+            pinMode={{ default: false }}
+            containerSizes={[500, 800, 1200]}
+            defaultSizeIndex={-1}
+          >
+            <p>Aside content</p>
+          </Aside>
+        </div>
+        <div>
+          <div className={`p-m m-m bg border border-light rounded`}>
+            <p>Lorem ipsum dolor sit amet.</p>
+          </div>
+        </div>
+      </div>
+    </>
+  );
 
-	test('should render with no close button', () => {
-		render(<AsideWithNoCloseButton />);
-		expect(screen.getByText('S', { selector: 'button' })).toBeInTheDocument();
-		expect(screen.getByText('M', { selector: 'button' })).toBeInTheDocument();
-		expect(screen.getByText('L', { selector: 'button' })).toBeInTheDocument();
-		expect(screen.getByTestId('aside-test').getElementsByClassName('icon-close').length).toEqual(0);
-	});
+  test('should render with no close button', () => {
+    render(<AsideWithNoCloseButton />);
+    expect(screen.getByText('S', { selector: 'button' })).toBeInTheDocument();
+    expect(screen.getByText('M', { selector: 'button' })).toBeInTheDocument();
+    expect(screen.getByText('L', { selector: 'button' })).toBeInTheDocument();
+    expect(screen.getByTestId('aside-test').getElementsByClassName('icon-close').length).toEqual(0);
+  });
 
-	const AsideWithNoSMLButtons = wrappedWithTheme(
-		<>
-			<Button theme={"toggle"} onClick={() => { setIsOpen() }}>Show</Button>
-			<div className={"d-flex bg-canvas overflow-hidden"} style={{ height: '600px' }}>
-				<div>
-					<Aside
-						data-testid='aside-test'
-						defaultIsExpanded={false}
-						pinMode={{ default: false }}
-						defaultSizeIndex={-1}>
-						<p>Aside content</p>
-					</Aside>
-				</div>
-				<div>
-					<div className={`p-m m-m bg border border-light rounded`}>
-						<p>
-							Lorem ipsum dolor sit amet.
-						</p>
-					</div>
-				</div>
-			</div>
-		</>);
+  const AsideWithNoSMLButtons = wrappedWithTheme(
+    <>
+      <Button
+        theme={'toggle'}
+        onClick={() => {
+          setIsOpen();
+        }}
+      >
+        Show
+      </Button>
+      <div className={'d-flex bg-canvas overflow-hidden'} style={{ height: '600px' }}>
+        <div>
+          <Aside data-testid="aside-test" defaultIsExpanded={false} pinMode={{ default: false }} defaultSizeIndex={-1}>
+            <p>Aside content</p>
+          </Aside>
+        </div>
+        <div>
+          <div className={`p-m m-m bg border border-light rounded`}>
+            <p>Lorem ipsum dolor sit amet.</p>
+          </div>
+        </div>
+      </div>
+    </>
+  );
 
-	test('should render with no SML buttons', () => {
-		render(<AsideWithNoSMLButtons />);
-		expect(screen.queryByText('S', { selector: 'button' })).not.toBeInTheDocument();
-		expect(screen.queryByText('M', { selector: 'button' })).not.toBeInTheDocument();
-		expect(screen.queryByText('L', { selector: 'button' })).not.toBeInTheDocument();
-	});
+  test('should render with no SML buttons', () => {
+    render(<AsideWithNoSMLButtons />);
+    expect(screen.queryByText('S', { selector: 'button' })).not.toBeInTheDocument();
+    expect(screen.queryByText('M', { selector: 'button' })).not.toBeInTheDocument();
+    expect(screen.queryByText('L', { selector: 'button' })).not.toBeInTheDocument();
+  });
 });
 
 describe('Aside component functionality with default settings', () => {
-	const setIsOpen = jest.fn();
-	const closeAside = jest.fn();
-	const changeSize = jest.fn();
-	const pinMode = jest.fn();
+  const setIsOpen = jest.fn();
+  const closeAside = jest.fn();
+  const changeSize = jest.fn();
+  const pinMode = jest.fn();
 
-	const AsideWithThemeDefault = wrappedWithTheme(
-		<>
-			<Button theme={"toggle"} onClick={() => { setIsOpen() }} data-testid="showTOC">Show TOC</Button>
-			<div className={"d-flex bg-canvas overflow-hidden"} style={{ height: '600px' }}>
-				<div>
-					<Aside
-						data-testid='aside-test'
-						defaultIsExpanded
-						onClose={() => closeAside()}
-						pinMode={{ default: false }}
-						containerSizes={[500, 800, 1200]}
-						closeable
-						onSizeChanged={() => changeSize()}
-						onPinModeChanged={() => pinMode()}
-						defaultSizeIndex={-1}
-					>
-						<p>This is a test! On this section there can be a variety of content, such as text, tables, images, videos, or whatever you can think and dream of.</p>
-					</Aside>
-				</div>
-				<div>
-					<div className={`p-m m-m bg border border-light rounded`}>
-						<p>
-							Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore
-							et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut
-							aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse
-							cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in
-							culpa qui officia deserunt mollit anim id est laborum.
-						</p>
-					</div>
-				</div>
-			</div>
-		</>);
+  const AsideWithThemeDefault = wrappedWithTheme(
+    <>
+      <Button
+        theme={'toggle'}
+        onClick={() => {
+          setIsOpen();
+        }}
+        data-testid="showTOC"
+      >
+        Show TOC
+      </Button>
+      <div className={'d-flex bg-canvas overflow-hidden'} style={{ height: '600px' }}>
+        <div>
+          <Aside
+            data-testid="aside-test"
+            defaultIsExpanded
+            onClose={() => closeAside()}
+            pinMode={{ default: false }}
+            containerSizes={[500, 800, 1200]}
+            closeable
+            onSizeChanged={() => changeSize()}
+            onPinModeChanged={() => pinMode()}
+            defaultSizeIndex={-1}
+          >
+            <p>
+              This is a test! On this section there can be a variety of content, such as text, tables, images, videos,
+              or whatever you can think and dream of.
+            </p>
+          </Aside>
+        </div>
+        <div>
+          <div className={`p-m m-m bg border border-light rounded`}>
+            <p>
+              Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et
+              dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex
+              ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu
+              fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt
+              mollit anim id est laborum.
+            </p>
+          </div>
+        </div>
+      </div>
+    </>
+  );
 
-	afterEach(cleanup);
-	expect.extend(toHaveNoViolations);
+  afterEach(cleanup);
+  expect.extend(toHaveNoViolations);
 
-	test('should render with default settings', () => {
-		render(<AsideWithThemeDefault />);
+  test('should render with default settings', () => {
+    render(<AsideWithThemeDefault />);
 
-		const showTocButon = screen.getByTestId('showTOC');
-		expect(showTocButon).toBeInTheDocument();
+    const showTocButon = screen.getByTestId('showTOC');
+    expect(showTocButon).toBeInTheDocument();
 
-		expect(screen.getByText('S', { selector: 'button' })).toBeInTheDocument();
-		expect(screen.getByText('M', { selector: 'button' })).toBeInTheDocument();
-		expect(screen.getByText('L', { selector: 'button' })).toBeInTheDocument();
-		expect(screen.getByText('This is a test', { exact: false })).toBeInTheDocument(); // exact:false is to ignore case and is like a 'contains'
-		expect(screen.getByTestId('aside-test').getElementsByClassName('icon-pin')[0]).toBeInTheDocument();
-		expect(screen.getByTestId('aside-test').getElementsByClassName('icon-close')[0]).toBeInTheDocument();
-		expect(screen.getByTestId('aside-test').querySelector('[data-epo="overlay"]')).toHaveStyle('width: 500px');
-		expect(screen.getByTestId('aside-test').querySelector('[data-epo="overlay"]')).toHaveStyle('box-shadow: var(--epods--box-shadow-forth-right);');
-	});
+    expect(screen.getByText('S', { selector: 'button' })).toBeInTheDocument();
+    expect(screen.getByText('M', { selector: 'button' })).toBeInTheDocument();
+    expect(screen.getByText('L', { selector: 'button' })).toBeInTheDocument();
+    expect(screen.getByText('This is a test', { exact: false })).toBeInTheDocument(); // exact:false is to ignore case and is like a 'contains'
+    expect(screen.getByTestId('aside-test').getElementsByClassName('icon-pin')[0]).toBeInTheDocument();
+    expect(screen.getByTestId('aside-test').getElementsByClassName('icon-close')[0]).toBeInTheDocument();
+    expect(screen.getByTestId('aside-test').querySelector('[data-epo="overlay"]')).toHaveStyle('width: 500px');
+    expect(screen.getByTestId('aside-test').querySelector('[data-epo="overlay"]')).toHaveStyle(
+      'box-shadow: var(--epods--box-shadow-forth-right);'
+    );
+  });
 
-	test('should change to pinned mode when pin button is clicked', async () => {
-		render(<AsideWithThemeDefault />);
-		expect(screen.getByText('S', { selector: 'button' })).toBeInTheDocument();
-		expect(screen.getByText('L', { selector: 'button' })).toBeInTheDocument();
-		expect(screen.getByText('This is a test', { exact: false })).toBeInTheDocument();
+  test('should change to pinned mode when pin button is clicked', async () => {
+    render(<AsideWithThemeDefault />);
+    expect(screen.getByText('S', { selector: 'button' })).toBeInTheDocument();
+    expect(screen.getByText('L', { selector: 'button' })).toBeInTheDocument();
+    expect(screen.getByText('This is a test', { exact: false })).toBeInTheDocument();
 
-		const pinButton = screen.getByTestId('aside-test').getElementsByClassName('icon-pin')[0];
-		expect(pinButton).toBeInTheDocument();
-		userEvent.click(pinButton);
+    const pinButton = screen.getByTestId('aside-test').getElementsByClassName('icon-pin')[0];
+    expect(pinButton).toBeInTheDocument();
+    userEvent.click(pinButton);
 
-		expect(pinMode).toHaveBeenCalled();
-		expect(screen.getByTestId('aside-test')).not.toHaveStyle('width: 0px');
-		expect(screen.getByTestId('aside-test')).not.toHaveStyle('box-shadow: var(--epods--box-shadow-forth-right);');
-	});
+    expect(pinMode).toHaveBeenCalled();
+    expect(screen.getByTestId('aside-test')).not.toHaveStyle('width: 0px');
+    expect(screen.getByTestId('aside-test')).not.toHaveStyle('box-shadow: var(--epods--box-shadow-forth-right);');
+  });
 
-	test('should close the aside when the close button is clicked', () => {
-		render(<AsideWithThemeDefault />);
+  test('should close the aside when the close button is clicked', () => {
+    render(<AsideWithThemeDefault />);
 
-		expect(screen.getByText('S', { selector: 'button' })).toBeInTheDocument();
-		expect(screen.getByText('M', { selector: 'button' })).toBeInTheDocument();
-		expect(screen.getByText('L', { selector: 'button' })).toBeInTheDocument();
+    expect(screen.getByText('S', { selector: 'button' })).toBeInTheDocument();
+    expect(screen.getByText('M', { selector: 'button' })).toBeInTheDocument();
+    expect(screen.getByText('L', { selector: 'button' })).toBeInTheDocument();
 
-		const closeButton = screen.getByTestId('aside-test').getElementsByClassName('icon-close')[0];
-		expect(closeButton).toBeInTheDocument();
-		const asideComponent = screen.getByTestId('aside-test');
+    const closeButton = screen.getByTestId('aside-test').getElementsByClassName('icon-close')[0];
+    expect(closeButton).toBeInTheDocument();
+    const asideComponent = screen.getByTestId('aside-test');
 
-		userEvent.click(closeButton);
+    userEvent.click(closeButton);
 
-		expect(closeAside).toHaveBeenCalled();
-		expect(asideComponent.querySelector('[data-epo="overlay"]')).toHaveStyle('visibility: visible;');
-	});
+    expect(closeAside).toHaveBeenCalled();
+    expect(asideComponent.querySelector('[data-epo="overlay"]')).toHaveStyle('visibility: visible;');
+  });
 
-	test('should open aside when the Show button is clicked and after it was closed', () => {
-		render(<AsideWithThemeDefault />);
-	
-		expect(screen.getByText('Show TOC', { selector: 'button' })).toBeInTheDocument();
-		expect(screen.getByText('S', { selector: 'button' })).toBeInTheDocument();
-		expect(screen.getByText('M', { selector: 'button' })).toBeInTheDocument();
-		expect(screen.getByText('L', { selector: 'button' })).toBeInTheDocument();
+  test('should open aside when the Show button is clicked and after it was closed', () => {
+    render(<AsideWithThemeDefault />);
 
-		const closeButton = screen.getByTestId('aside-test').getElementsByClassName('icon-close')[0];
-		expect(closeButton).toBeInTheDocument();
-		
-		const asideComponent = screen.getByTestId('aside-test');
-		expect(asideComponent.querySelector('[data-epo="overlay"]')).toHaveStyle('width: 500px;');
+    expect(screen.getByText('Show TOC', { selector: 'button' })).toBeInTheDocument();
+    expect(screen.getByText('S', { selector: 'button' })).toBeInTheDocument();
+    expect(screen.getByText('M', { selector: 'button' })).toBeInTheDocument();
+    expect(screen.getByText('L', { selector: 'button' })).toBeInTheDocument();
 
-		userEvent.click(closeButton);
-		expect(closeAside).toHaveBeenCalled();
+    const closeButton = screen.getByTestId('aside-test').getElementsByClassName('icon-close')[0];
+    expect(closeButton).toBeInTheDocument();
 
-		expect(asideComponent.querySelector('[data-epo="overlay"]')).toHaveStyle('width: 500px;');
-		userEvent.click(screen.getByText('Show TOC', { selector: 'button' }));
-		expect(setIsOpen).toHaveBeenCalled();
-	});
+    const asideComponent = screen.getByTestId('aside-test');
+    expect(asideComponent.querySelector('[data-epo="overlay"]')).toHaveStyle('width: 500px;');
+
+    userEvent.click(closeButton);
+    expect(closeAside).toHaveBeenCalled();
+
+    expect(asideComponent.querySelector('[data-epo="overlay"]')).toHaveStyle('width: 500px;');
+    userEvent.click(screen.getByText('Show TOC', { selector: 'button' }));
+    expect(setIsOpen).toHaveBeenCalled();
+  });
 });
 
 describe('Aside component with size variations', () => {
-	const setIsOpen = jest.fn();
-	const closeAside = jest.fn();
-	const changeSize = jest.fn();
-	const pinMode = jest.fn();
+  const setIsOpen = jest.fn();
+  const closeAside = jest.fn();
+  const changeSize = jest.fn();
+  const pinMode = jest.fn();
 
-	const AsideWithThemeDefault = wrappedWithTheme(
-		<>
-			<Button theme={"toggle"} onClick={() => { setIsOpen() }}>Show TOC</Button>
-			<div className={"d-flex bg-canvas overflow-hidden"} style={{ height: '600px' }}>
-				<div>
-					<Aside
-						data-testid='aside-test'
-						defaultIsExpanded={false}
-						onClose={() => closeAside()}
-						pinMode={{ default: false }}
-						containerSizes={[500, 800, 1200]}
-						closeable
-						onSizeChanged={() => changeSize()}
-						onPinModeChanged={() => pinMode()}
-						defaultSizeIndex={-1}
-					>
-						<p>This is a test! On this section there can be a variety of content, such as text, tables, images, videos, or whatever you can think and dream of.</p>
-					</Aside>
-				</div>
-				<div>
-					<div className={`p-m m-m bg border border-light rounded`}>
-						<p>
-							Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore
-							et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut
-							aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse
-							cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in
-							culpa qui officia deserunt mollit anim id est laborum.
-						</p>
-					</div>
-				</div>
-			</div>
-		</>);
+  const AsideWithThemeDefault = wrappedWithTheme(
+    <>
+      <Button
+        theme={'toggle'}
+        onClick={() => {
+          setIsOpen();
+        }}
+      >
+        Show TOC
+      </Button>
+      <div className={'d-flex bg-canvas overflow-hidden'} style={{ height: '600px' }}>
+        <div>
+          <Aside
+            data-testid="aside-test"
+            defaultIsExpanded={false}
+            onClose={() => closeAside()}
+            pinMode={{ default: false }}
+            containerSizes={[500, 800, 1200]}
+            closeable
+            onSizeChanged={() => changeSize()}
+            onPinModeChanged={() => pinMode()}
+            defaultSizeIndex={-1}
+          >
+            <p>
+              This is a test! On this section there can be a variety of content, such as text, tables, images, videos,
+              or whatever you can think and dream of.
+            </p>
+          </Aside>
+        </div>
+        <div>
+          <div className={`p-m m-m bg border border-light rounded`}>
+            <p>
+              Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et
+              dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex
+              ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu
+              fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt
+              mollit anim id est laborum.
+            </p>
+          </div>
+        </div>
+      </div>
+    </>
+  );
 
-	afterEach(cleanup);
-	expect.extend(toHaveNoViolations);
+  afterEach(cleanup);
+  expect.extend(toHaveNoViolations);
 
-	test('should change to medium size when M button is clicked', async () => {
-		render(<AsideWithThemeDefault />);
+  test('should change to medium size when M button is clicked', async () => {
+    render(<AsideWithThemeDefault />);
 
-		expect(screen.getByText('M', { selector: 'button' })).toBeInTheDocument();
-		expect(screen.getByText('This is a test', { exact: false })).toBeInTheDocument();
+    expect(screen.getByText('M', { selector: 'button' })).toBeInTheDocument();
+    expect(screen.getByText('This is a test', { exact: false })).toBeInTheDocument();
 
-		userEvent.click(screen.getByText('M', { selector: 'button' }));
-		
-		expect(changeSize).toHaveBeenCalled();
-		expect(screen.getByTestId('aside-test').querySelector('[data-epo="overlay"]')).toHaveStyle('width: 800px');
-	});
+    userEvent.click(screen.getByText('M', { selector: 'button' }));
 
-	test('should change to large size when L button is clicked', async () => {
-		render(<AsideWithThemeDefault />);
-		
-		expect(screen.getByText('L', { selector: 'button' })).toBeInTheDocument();
-		expect(screen.getByText('This is a test', { exact: false })).toBeInTheDocument();
-		
-		userEvent.click(screen.getByText('L', { selector: 'button' }));
+    expect(changeSize).toHaveBeenCalled();
+    expect(screen.getByTestId('aside-test').querySelector('[data-epo="overlay"]')).toHaveStyle('width: 800px');
+  });
 
-		expect(changeSize).toHaveBeenCalled();
-		expect(screen.getByTestId('aside-test').querySelector('[data-epo="overlay"]')).toHaveStyle('width: 1200px');
-	});
+  test('should change to large size when L button is clicked', async () => {
+    render(<AsideWithThemeDefault />);
 
-	test('should change to small size when S button is clicked', async () => {
-		render(<AsideWithThemeDefault />);
+    expect(screen.getByText('L', { selector: 'button' })).toBeInTheDocument();
+    expect(screen.getByText('This is a test', { exact: false })).toBeInTheDocument();
 
-		expect(screen.getByText('S', { selector: 'button' })).toBeInTheDocument();
+    userEvent.click(screen.getByText('L', { selector: 'button' }));
 
-		expect(screen.getByText('This is a test', { exact: false })).toBeInTheDocument();
+    expect(changeSize).toHaveBeenCalled();
+    expect(screen.getByTestId('aside-test').querySelector('[data-epo="overlay"]')).toHaveStyle('width: 1200px');
+  });
 
-		userEvent.click(screen.getByText('L', { selector: 'button' }));
-		expect(changeSize).toHaveBeenCalled();
-		
-		userEvent.click(screen.getByText('S', { selector: 'button' }));
-		expect(screen.getByTestId('aside-test').querySelector('[data-epo="overlay"]')).toHaveStyle('width: 500px');
-		expect(changeSize).toHaveBeenCalled();
-	});
+  test('should change to small size when S button is clicked', async () => {
+    render(<AsideWithThemeDefault />);
+
+    expect(screen.getByText('S', { selector: 'button' })).toBeInTheDocument();
+
+    expect(screen.getByText('This is a test', { exact: false })).toBeInTheDocument();
+
+    userEvent.click(screen.getByText('L', { selector: 'button' }));
+    expect(changeSize).toHaveBeenCalled();
+
+    userEvent.click(screen.getByText('S', { selector: 'button' }));
+    expect(screen.getByTestId('aside-test').querySelector('[data-epo="overlay"]')).toHaveStyle('width: 500px');
+    expect(changeSize).toHaveBeenCalled();
+  });
 });

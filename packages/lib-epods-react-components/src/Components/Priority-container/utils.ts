@@ -1,4 +1,4 @@
-import { PriorityContainerState } from "./types";
+import { PriorityContainerState } from './types';
 
 export function reducer(state: any, action: any) {
   switch (action.type) {
@@ -10,17 +10,11 @@ export function reducer(state: any, action: any) {
         children,
         dropdownItems: [lastChild, ...state.dropdownItems],
         ...(action.payload.lastItem && {
-          lastItemWidth: [
-            ...state.lastItemWidth,
-            action.payload.lastItem.clientWidth,
-          ],
+          lastItemWidth: [...state.lastItemWidth, action.payload.lastItem.clientWidth],
         }),
       };
     case 'return':
-      const [
-        firstItemFromList,
-        ...dropdownItems
-      ] = state.dropdownItems;
+      const [firstItemFromList, ...dropdownItems] = state.dropdownItems;
       const [_, ...lastItemWidth] = state.lastItemWidth;
       return {
         children: [...state.children, firstItemFromList],
