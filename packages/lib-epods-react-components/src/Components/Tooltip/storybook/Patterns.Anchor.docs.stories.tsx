@@ -2,7 +2,6 @@ import React from 'react';
 import { TooltipProps } from '..';
 import { StatefulTooltip } from '..';
 
-
 export default {
   title: 'Overlays/Tooltip/Patterns/Define Anchor',
   component: StatefulTooltip,
