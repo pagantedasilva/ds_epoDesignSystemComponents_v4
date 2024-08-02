@@ -8,7 +8,6 @@ export default {
 	title: 'Information/Accordion/Playground',
 	component: Accordion,
 	argTypes: {
-		accordion: { table: { category: 'Layout' }, control: { type: 'boolean' }, defaultValue: true },
 		...argTypes,
 	},
 	args: {

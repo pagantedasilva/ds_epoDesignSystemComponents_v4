@@ -20,11 +20,7 @@ export const Playground = ({ ...args }: HeadlinesPanelProps) => {
 				maxWidth: '876px',
 			}}
 		>
-			<HeadlinesPanel
-				{...args}
-				title="Headline 3"
-				subtitle="Short description text dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam."
-			>
+			<HeadlinesPanel {...args}>
 				<HeadlineComponent
 					checked
 					headline="Headline 5"
@@ -51,4 +47,10 @@ export const Playground = ({ ...args }: HeadlinesPanelProps) => {
 			</HeadlinesPanel>
 		</div>
 	);
+};
+
+Playground.args = {
+	title: 'Headline 3',
+	subtitle:
+		'Short description text dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam.',
 };

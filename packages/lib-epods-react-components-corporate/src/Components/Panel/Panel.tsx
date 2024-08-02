@@ -21,7 +21,7 @@ export const Panel = ({
 			{...props}
 			hideShadow
 			expanded={expanded}
-			overrides={panelOverrides(expanded, theme)}
+			overrides={panelOverrides(expanded, theme, props)}
 			title={renderTitle(headerIcon, title)}
 			chevronPlacement={chevronPlacement}
 			rounded={rounded}

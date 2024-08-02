@@ -1,270 +1,228 @@
-import React from 'react';
-
 export const argTypes = {
-	headerEllipsis: {
-		description: 'Cuts the header text and adds "..." at the end',
+	id: {
+		description: 'Unique identifier for the component',
 		table: {
-			category: 'Theme',
-			disable: false,
+			category: 'General',
+			type: {
+				summary: 'String',
+			},
 		},
-		type: 'boolean',
-		defaultValue: false,
+		defaultValue: 'accordion-id',
 	},
-	title: {
-		description: 'Title on the header',
+	headerEllipsis: {
+		description: 'Truncates the header text with ellipsis',
 		table: {
-			category: 'Content',
+			category: 'Appearance',
+			type: {
+				summary: 'Boolean',
+			},
 		},
-		defaultValue: 'Panel header ',
+		defaultValue: true,
 	},
 	hideSeparator: {
-		description: 'Hides the horizontal separator of the header',
+		description: 'Hide the separator between the header and the body',
 		table: {
-			category: 'Theme',
-			disable: false,
+			category: 'Appearance',
+			type: {
+				summary: 'Boolean',
+			},
 		},
-		type: 'boolean',
-		defaultValue: false,
-	},
-	hideBorder: {
-		description: 'Hides the border of the panel',
-		table: {
-			category: 'Theme',
-			disable: false,
-		},
-		type: 'boolean',
-		defaultValue: false,
-	},
-	hideBorderTop: {
-		description: 'Hides the top border of the panel',
-		table: {
-			category: 'Theme',
-			disable: false,
-		},
-		type: 'boolean',
-		defaultValue: false,
-	},
-	hideBorderBottom: {
-		description: 'Hides the bottom border of the panel',
-		table: {
-			category: 'Theme',
-			disable: false,
-		},
-		type: 'boolean',
 		defaultValue: false,
 	},
 	hideShadow: {
-		description: 'Hides the shadow of the panel',
+		description: 'Hide the shadow between the header and the body',
 		table: {
-			category: 'Theme',
-			disable: false,
+			category: 'Appearance',
+			type: {
+				summary: 'Boolean',
+			},
 		},
-		type: 'boolean',
+		defaultValue: true,
+	},
+	hideBorder: {
+		description: 'Hide all the borders',
+		table: {
+			category: 'Appearance',
+			type: {
+				summary: 'Boolean',
+			},
+		},
 		defaultValue: false,
 	},
-	rounded: {
-		description: 'Defines the variant of the component',
-		defaultValue: 'rounded',
-		name: (
-			<>
-				<h5 className="m-0 mb-xs">rounded</h5>
-				<div>
-					<span className="table-tag tag-danger">v2.0</span>
-					<span className="table-tag tag-success">v3.0</span>
-				</div>
-			</>
-		),
+	hideBorderTop: {
+		description: 'Hide the top border',
 		table: {
-			category: 'Theme',
-			disable: false,
+			category: 'Appearance',
 			type: {
-				// summary: "String",
-				//detail: 'something really really long',
-			},
-			defaultValue: {
-				summary: 'rounded',
-				//detail: 'Something'
+				summary: 'Boolean',
 			},
 		},
-		type: {
-			required: false,
+		defaultValue: false,
+	},
+	hideBorderBottom: {
+		description: 'Hide the bottom border',
+		table: {
+			category: 'Appearance',
+			type: {
+				summary: 'Boolean',
+			},
 		},
-		control: {
-			type: 'select',
-			options: [
-				'rounded',
-				'rounded-sm',
-				'rounded-lg',
-				'rounded-0',
-				'rounded-last',
-				'rounded-sm-last',
-				'rounded-lg-last',
-				'rounded-first',
-				'rounded-sm-first',
-				'rounded-lg-first',
-			],
+		defaultValue: false,
+	},
+	hideVerticalSpacing: {
+		description: 'Hide the vertical spacing between the header and the body',
+		table: {
+			category: 'Appearance',
+			type: {
+				summary: 'Boolean',
+			},
 		},
+		defaultValue: false,
+	},
+	hideHorizontalSpacing: {
+		description: 'Hide the horizontal spacing for the selected container',
+		table: {
+			category: 'Appearance',
+			type: {
+				summary: 'Boolean',
+			},
+		},
+		defaultValue: false,
 	},
 	theme: {
-		description: 'Defines the variant of the component',
-		defaultValue: 'default',
-		name: (
-			<>
-				<h5 className="m-0 mb-xs">theme</h5>
-				<div>
-					<span className="table-tag tag-danger">v2.0</span>
-					<span className="table-tag tag-success">v3.0</span>
-				</div>
-			</>
-		),
+		description: 'Themes attribute',
 		table: {
 			category: 'Theme',
-			disable: false,
 			type: {
-				//summary: "String",
-				//detail: 'something really really long',
+				summary: 'String',
 			},
 			defaultValue: {
 				summary: 'default',
-				//detail: 'Something'
 			},
-		},
-		type: {
-			required: false,
 		},
 		control: {
 			type: 'select',
-			options: ['default', 'neutral', 'positive', 'negative', 'info', 'warning', 'phantom'],
+			options: ['default', 'light-grey', 'dark-grey'],
 		},
-	},
-	size: {
-		description: 'Defines the size of the component',
 		defaultValue: 'default',
-		name: (
-			<>
-				<h5 className="m-0 mb-xs">size</h5>
-				<div>
-					<span className="table-tag tag-danger">v2.0</span>
-					<span className="table-tag tag-success">v3.0</span>
-				</div>
-			</>
-		),
-		table: {
-			category: 'Theme',
-			disable: false,
-			type: {
-				// summary: "String",
-				//detail: 'something really really long',
-			},
-			defaultValue: {
-				summary: 'default',
-				//detail: 'Something'
-			},
-		},
-		type: {
-			required: false,
-		},
-		control: {
-			type: 'select',
-			options: ['mini', 'compact', 'default', 'large'],
-		},
-	},
-	headerBackground: {
-		description: 'Defines the variant of the component',
-		defaultValue: 'transparent',
-		name: (
-			<>
-				<h5 className="m-0 mb-xs">headerBackground</h5>
-				<div>
-					<span className="table-tag tag-danger">v2.0</span>
-					<span className="table-tag tag-success">v3.0</span>
-				</div>
-			</>
-		),
-		table: {
-			category: 'Theme',
-			disable: false,
-			type: {
-				summary: 'String',
-				//detail: 'something really really long',
-			},
-			defaultValue: {
-				summary: 'transparent',
-				//detail: 'Something'
-			},
-		},
-		type: {
-			required: false,
-		},
-		control: {
-			type: 'text',
-		},
-	},
-	contentBackground: {
-		description: 'Defines the variant of the component',
-		defaultValue: 'transparent',
-		name: (
-			<>
-				<h5 className="m-0 mb-xs">contentBackground</h5>
-				<div>
-					<span className="table-tag tag-danger">v2.0</span>
-					<span className="table-tag tag-success">v3.0</span>
-				</div>
-			</>
-		),
-		table: {
-			category: 'Theme',
-			disable: false,
-			type: {
-				summary: 'String',
-				//detail: 'something really really long',
-			},
-			defaultValue: {
-				summary: 'transparent',
-				//detail: 'Something'
-			},
-		},
-		type: {
-			required: false,
-		},
-		control: {
-			type: 'text',
-		},
 	},
 	chevronPlacement: {
-		description: 'Defines the variant of the component',
-		defaultValue: 'left',
-		name: (
-			<>
-				<h5 className="m-0 mb-xs">chevronPlacement</h5>
-				<div>
-					<span className="table-tag tag-danger">v2.0</span>
-					<span className="table-tag tag-success">v3.0</span>
-				</div>
-			</>
-		),
+		description: 'Defines the position of the chevron',
 		table: {
-			category: 'Theme',
-			disable: false,
+			category: 'Appearance',
 			type: {
 				summary: 'String',
-				//detail: 'something really really long',
 			},
-			defaultValue: {
-				summary: 'left',
-				//detail: 'Something'
-			},
-		},
-		type: {
-			required: false,
 		},
 		control: {
 			type: 'select',
 			options: ['left', 'right'],
 		},
+		defaultValue: 'right',
+	},
+	size: {
+		description: 'Sets the size density for the panel',
+		table: {
+			category: 'Appearance',
+			type: {
+				summary: 'String',
+			},
+		},
+		control: {
+			type: 'select',
+			options: ['large', 'default', 'compact', 'mini'],
+		},
+		defaultValue: 'default',
+	},
+	rounded: {
+		description: 'Rounding of the corners',
+		table: {
+			category: 'Appearance',
+			type: {
+				summary: 'String',
+			},
+		},
+		control: {
+			type: 'select',
+			options: ['rounded', 'rounded-sm', 'rounded-lg', 'rounded-0'],
+		},
+		defaultValue: 'rounded',
+	},
+	headerBackground: {
+		description: 'Set the header background color',
+		table: {
+			category: 'Appearance',
+			type: {
+				summary: 'String',
+			},
+		},
+	},
+	contentBackground: {
+		description: 'Set the content background color',
+		table: {
+			category: 'Appearance',
+			type: {
+				summary: 'String',
+			},
+		},
+	},
+	cardBackground: {
+		description: 'Set the card background color',
+		table: {
+			category: 'Appearance',
+			type: {
+				summary: 'String',
+			},
+		},
+	},
+	secondLevel: {
+		description: 'Set a panel as the second level panel',
+		table: {
+			category: 'Behavior',
+			type: {
+				summary: 'Boolean',
+			},
+		},
+	},
+	transparentContent: {
+		description: 'Set content background to transparent',
+		table: {
+			category: 'Appearance',
+			type: {
+				summary: 'Boolean',
+			},
+		},
+	},
+	onExpand: {
+		description: 'Returns an array of the nodes that are expanded',
+		table: {
+			category: 'Behavior',
+			type: {
+				summary: 'Function',
+			},
+		},
+	},
+	wrapperClassName: {
+		description: 'Injects a className attribute in the root tag',
+		table: {
+			category: 'General',
+			type: {
+				summary: 'String',
+			},
+		},
+	},
+	accordion: {
+		description: 'Sets the panel as an accordion',
+		table: {
+			category: 'Behavior',
+			type: {
+				summary: 'Boolean',
+			},
+		},
+		defaultValue: true,
 	},
 	children: {
-		description: 'Content on the panel',
+		description: 'Child elements to be rendered within the panel',
 		table: {
 			category: 'Content',
 			type: {
@@ -272,32 +230,85 @@ export const argTypes = {
 			},
 		},
 	},
-	//action: { table: {  category: 'Theme' } },
-	//onAction: { table: {  category: 'Theme' } },
-	onChange: { table: { disable: true } },
-	onClick: { table: { disable: true } },
-	onKeyDown: { table: { disable: true } },
-	disabled: { table: { disable: true } },
-	expanded: { table: { disable: true } },
-	accordionList: { table: { disable: true } },
-	renderPanelContent: { table: { disable: true } },
-	renderAll: { table: { disable: true } },
-	'header-props': { table: { disable: true } },
-	text: { table: { disable: true } },
-	link: { table: { disable: true } },
-	externalLink: { table: { disable: true } },
-	layout: { table: { disable: true } },
-	// -----------------------------------
-	id: { table: { disable: true } },
-	key: { table: { disable: true } },
-	ref: { table: { disable: true } },
-	className: { table: { disable: true } },
-	'root-ref': { table: { disable: true } },
-	'root-role': { table: { disable: true } },
-	'root-tabindex': { table: { disable: true } },
-	'root-props': { table: { disable: true } },
-	name: { table: { disable: true } },
-	tabIndex: { table: { disable: true } },
-	'input-props': { table: { disable: true } },
-	story: { table: { disable: true }, hide: true },
+	disabled: {
+		description: 'Disables the panel',
+		table: {
+			category: 'Behavior',
+			type: {
+				summary: 'Boolean',
+			},
+		},
+	},
+	initialState: {
+		description: 'Initial state of the accordion or panel',
+		table: {
+			category: 'State',
+			type: {
+				summary: 'Object',
+			},
+		},
+	},
+	onChange: {
+		description: 'Callback function triggered when the state changes',
+		table: {
+			category: 'Behavior',
+			type: {
+				summary: 'Function',
+			},
+		},
+	},
+	overrides: {
+		description: 'Allows to override the default styles and components',
+		table: {
+			category: 'Style',
+			type: {
+				summary: 'Object',
+			},
+		},
+	},
+	stateReducer: {
+		description: 'State reducer for managing state changes',
+		table: {
+			category: 'State',
+			type: {
+				summary: 'Function',
+			},
+		},
+	},
+	renderPanelContent: {
+		description: 'Determines whether to render the panel content',
+		table: {
+			category: 'Behavior',
+			type: {
+				summary: 'Boolean',
+			},
+		},
+	},
+	renderAll: {
+		description: 'Determines whether to render all content at once',
+		table: {
+			category: 'Behavior',
+			type: {
+				summary: 'Boolean',
+			},
+		},
+	},
+	onClick: {
+		description: 'Callback function triggered on click',
+		table: {
+			category: 'Behavior',
+			type: {
+				summary: 'Function',
+			},
+		},
+	},
+	onKeyDown: {
+		description: 'Callback function triggered on key down',
+		table: {
+			category: 'Behavior',
+			type: {
+				summary: 'Function',
+			},
+		},
+	},
 };
