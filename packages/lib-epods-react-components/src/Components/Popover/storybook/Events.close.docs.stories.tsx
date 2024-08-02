@@ -5,19 +5,19 @@ import { Primary } from '@storybook/addon-docs/blocks';
 import { PopoverProps } from '..';
 import { Button } from '../../Button';
 export default {
-	title: 'Overlays/Popover/Events/Closing Button',
-	component: Popover,
-	parameters: {
-		docs: {
-			page: () => (
-				<div className="docstable">
-					<style>{playgroundStyles}</style>
-					<Primary />
-				</div>
-			),
-			source: {
-				type: 'code',
-				code: `export const Example = ({
+  title: 'Overlays/Popover/Events/Closing Button',
+  component: Popover,
+  parameters: {
+    docs: {
+      page: () => (
+        <div className="docstable">
+          <style>{playgroundStyles}</style>
+          <Primary />
+        </div>
+      ),
+      source: {
+        type: 'code',
+        code: `export const Example = ({
 	placement = 'right',
 	initialState = { isOpen: false },
 	dismissOnEsc = true,
@@ -40,33 +40,33 @@ export default {
 			</StatefulPopover>
 		</div>
 	);
-}`
-			}
-		},
-	},
+}`,
+      },
+    },
+  },
 };
 
 export const ClosingButton = (args: StatefulPopoverProps) => {
-	return (
-		<p>
-			<StatefulPopover
-				placement="right"
-				dismissOnEsc={true}
-				dismissOnClickOutside={true}
-				content={({ close }) => (
-					<div style={{ maxWidth: '350px' }}>
-						<p>
-							Content render prop is passed a <code>close()</code> callback so it you can manually trigger
-							popover close from within
-						</p>
-						<Button theme="tertiary" onClick={close}>
-							Close
-						</Button>
-					</div>
-				)}
-			>
-				<Button theme="tertiary">Stateful popover example</Button>
-			</StatefulPopover>
-		</p>
-	);
+  return (
+    <p>
+      <StatefulPopover
+        placement="right"
+        dismissOnEsc={true}
+        dismissOnClickOutside={true}
+        content={({ close }) => (
+          <div style={{ maxWidth: '350px' }}>
+            <p>
+              Content render prop is passed a <code>close()</code> callback so it you can manually trigger popover close
+              from within
+            </p>
+            <Button theme="tertiary" onClick={close}>
+              Close
+            </Button>
+          </div>
+        )}
+      >
+        <Button theme="tertiary">Stateful popover example</Button>
+      </StatefulPopover>
+    </p>
+  );
 };

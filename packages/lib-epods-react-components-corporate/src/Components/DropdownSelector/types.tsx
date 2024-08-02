@@ -1,30 +1,30 @@
 import { ReactElement } from 'react';
 
 export type DropdownSelectorProps = {
-	children: ReactElement<DropdownSelectorOptionProps> | ReactElement<DropdownSelectorOptionProps>[];
-	variant?: 'main' | 'secondary';
-	insetFocus?: boolean;
-	testId?: string;
-	onSelect?: (value) => void;
-	value?: DropdownSelectorOptionObject[];
-	placeholder?: string;
+  children: ReactElement<DropdownSelectorOptionProps> | ReactElement<DropdownSelectorOptionProps>[];
+  variant?: 'main' | 'secondary';
+  insetFocus?: boolean;
+  testId?: string;
+  onSelect?: (value) => void;
+  value?: DropdownSelectorOptionObject[];
+  placeholder?: string;
 } & React.ComponentProps<'div'>;
 
 export type DropdownSelectorOptionProps = {
-	children: React.ReactNode;
-	value?: string;
-	closedDisplayValue?: string;
-	key?: string;
-	selected?: boolean;
+  children: React.ReactNode;
+  value?: string;
+  closedDisplayValue?: string;
+  key?: string;
+  selected?: boolean;
 } & React.ComponentProps<'div'>;
 
 export type OptionValueProps = {
-	closedDisplayValue: string;
+  closedDisplayValue: string;
 } & React.ComponentProps<'div'>;
 
 export type DropdownSelectorOptionObject = {
-	label: string;
-	id: string;
-	closedDisplayValue?: string;
-	selected?: boolean;
+  label: string;
+  id: string;
+  closedDisplayValue?: string;
+  selected?: boolean;
 };

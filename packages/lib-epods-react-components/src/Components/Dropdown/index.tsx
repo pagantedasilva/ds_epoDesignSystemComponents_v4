@@ -7,8 +7,8 @@ import { presets } from './presets';
 export type DropdownProps = Omit<ISmartProps, 'css'>;
 
 export const Dropdown = React.forwardRef((props: DropdownProps, ref: any) => {
-	const getPresets = presets(null);
-	const setPreset = props.preset ? getPresets[props.preset] : {};
+  const getPresets = presets(null);
+  const setPreset = props.preset ? getPresets[props.preset] : {};
 
-	return <View {...setPreset} {...props} ref={ref} />;
+  return <View {...setPreset} {...props} ref={ref} />;
 });

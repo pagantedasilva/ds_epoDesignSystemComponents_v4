@@ -6,7 +6,7 @@ import { withPermissionsProps } from '../../Utilities/hoc/withPermissions';
 type EpoType = ISmartProps & withPermissionsProps;
 
 export const EpoProgressSteps = (props: EpoType) => {
-	return <View {...props} />;
+  return <View {...props} />;
 };
 
 export const ProgressSteps = EpoProgressSteps;

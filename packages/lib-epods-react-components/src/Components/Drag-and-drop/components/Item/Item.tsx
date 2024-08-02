@@ -83,27 +83,15 @@ export const Item = React.memo(
         })
       ) : (
         <li
-          className={css(
-            wrapper(),
-          )}
+          className={css(wrapper())}
           style={
             {
               ...wrapperStyle,
-              transition: [transition, wrapperStyle?.transition]
-                .filter(Boolean)
-                .join(', '),
-              '--translate-x': transform
-                ? `${Math.round(transform.x)}px`
-                : undefined,
-              '--translate-y': transform
-                ? `${Math.round(transform.y)}px`
-                : undefined,
-              '--scale-x': transform?.scaleX
-                ? `${transform.scaleX}`
-                : undefined,
-              '--scale-y': transform?.scaleY
-                ? `${transform.scaleY}`
-                : undefined,
+              transition: [transition, wrapperStyle?.transition].filter(Boolean).join(', '),
+              '--translate-x': transform ? `${Math.round(transform.x)}px` : undefined,
+              '--translate-y': transform ? `${Math.round(transform.y)}px` : undefined,
+              '--scale-x': transform?.scaleX ? `${transform.scaleX}` : undefined,
+              '--scale-y': transform?.scaleY ? `${transform.scaleY}` : undefined,
               '--index': index,
               '--color': color,
             } as React.CSSProperties
@@ -114,7 +102,7 @@ export const Item = React.memo(
             className={css(
               {
                 ...itemStyle(dragOverlay || false),
-                ...itemDragging(dragging || false)
+                ...itemDragging(dragging || false),
               }
               // handle && styles.withHandle,
               // dragOverlay && styles.dragOverlay,
@@ -129,9 +117,7 @@ export const Item = React.memo(
           >
             {value}
             <span className={css(actions())}>
-              {onRemove ? (
-                <Remove className={css(remove())} onClick={onRemove} />
-              ) : null}
+              {onRemove ? <Remove className={css(remove())} onClick={onRemove} /> : null}
               {handle ? <Handle {...handleProps} {...listeners} /> : null}
             </span>
           </div>

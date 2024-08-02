@@ -6,19 +6,19 @@ import { playgroundStyles, PlaceholderComponent } from '../../../Utilities/utils
 import { Feedback, FeedbackProps } from '..';
 
 export default {
-    title: 'Overlays/Feedback/Theme and layout/Tooltip',
-    component: Feedback,
-    parameters: {
-        docs: {
-            page: () => (
-                <div className="docstable">
-                    <style>{playgroundStyles}</style>
-                    <Primary />
-                </div>
-            ),
-            source: {
-                type: 'code',
-                code: `export const Tooltip = () => {
+  title: 'Overlays/Feedback/Theme and layout/Tooltip',
+  component: Feedback,
+  parameters: {
+    docs: {
+      page: () => (
+        <div className="docstable">
+          <style>{playgroundStyles}</style>
+          <Primary />
+        </div>
+      ),
+      source: {
+        type: 'code',
+        code: `export const Tooltip = () => {
     const feedbackSimpleText = 'Feedback message';
     return (
         <Feedback
@@ -28,20 +28,20 @@ export default {
             className="w-100"
         />
     )
-}`
-            },
-        },
+}`,
+      },
     },
+  },
 };
 
 export const Tooltip = () => {
-    const feedbackSimpleText = 'Feedback message';
-    return (
-        <Feedback
-            displayTitleOnTooltip
-            text={feedbackSimpleText}
-            link={{ text: `Undo`, url: 'javascript:void(0)' }}
-            className="w-100"
-        />
-    )
+  const feedbackSimpleText = 'Feedback message';
+  return (
+    <Feedback
+      displayTitleOnTooltip
+      text={feedbackSimpleText}
+      link={{ text: `Undo`, url: 'javascript:void(0)' }}
+      className="w-100"
+    />
+  );
 };

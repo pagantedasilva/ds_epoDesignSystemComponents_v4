@@ -6,137 +6,137 @@ import { StyleObject } from '../../Themes';
 import { PLACEMENT } from 'baseui/popover';
 
 export const SIZE = {
-	default: 'default',
-	mini: 'mini',
-	compact: 'compact',
+  default: 'default',
+  mini: 'mini',
+  compact: 'compact',
 };
 
 // Dummy and Smart shared props
 export interface ISharedOwnProps {
-	/**
-	 *  List of file numbers
-	 */
-	dossiers: string[];
-	/**
-	 * String for input placeholder 
-	 */
-	inputPlaceholder?: string;
-	/**
-	 * Alternative mount node
-	 */
-	popoverMountNode?: any;
-	/**
-	 * Callback called when list is open
-	 */
-	onListOpen?: () => void;
-	/**
-	 *  List placement (placement of baseui/popover )
-	 */
-	listPlacement?: PLACEMENT[keyof PLACEMENT]; 
-	/**
-	 * Callback called when user clicks outside
-	 */
-	onClickOutside?: () => void;
-	/**
-	 * Button overrides from baseui
-	 */
-	buttonOverrides?: ButtonOverrides;
-	/**
-	 * Button classname
-	 */
-	buttonClassName?: StyleObject;
-	/**
-	 * Callback called when list is closed
-	 */
-	onListClose?: () => void;
-	/**
-	 * Callback called when item list click event is triggered or enter/space key pressed
-	 */
-	onItemSelect?: (item) => void;
-	/**
-	 * Callback called when input click event is triggered or enter/space key pressed
-	 */
-	onInputSelect?: (inputValue) => void;
-	/**
-	 * Callback called when button click event is triggered
-	 */
-	onButtonClick?: (inputValue) => void;
-	/**
-	 * Props send to baseui popover 
-	 */
-	popoverProps?: any;
-	/**
-	 * Props send to baseui button 
-	 */
-	buttonProps?: any;
-	/**
-	 * Allows to un stack on scroll
-	 */
-	ignoreBoundary?: boolean;
-	/**
-	 * Arial label for file number input
-	 */
-	arialLabel?: string;
-	/**
-	 * Tooltip for action button
-	 */
-	actionButtonTooltip?: string;
-	/**
-	 * Header definition. Not shown if it is not set.
-	 */
-	headerList?: ReactNode;
-	/**
-	 * Enables the context menu 
-	 */
-	enableContextMenu?: boolean;
-	/**
-	 * Menu items type
-	 */
-	contextMenuItems?: TContextMenuItems[];
-	/**
-	 * Error message
-	 */
-	errorMessage?: string;
-	/**
-	 * Component sizes
-	 */
-	size?: "mini" | "compact" | "default";
-	/**
-	 * The max height of the list
-	 */
-	maxListHeight?: string;
-	/**
-	 * Focus on the input when component is loaded
-	 */
-	autofocus?: boolean;
-	/**
-	 * Default Value of the input
-	 */
-	defaultValue?: string;
-	/**
-	 * Align the error message on the right (by default is left)
-	 * Works only error message is displayed
-	 */
-	isErrorRightAligned?: boolean;
-	/**
-	 * Display error message as an overlay (default is true)
-	 * 
-	 */
-	isErrorDisplayedAsOverlay?: boolean;
+  /**
+   *  List of file numbers
+   */
+  dossiers: string[];
+  /**
+   * String for input placeholder
+   */
+  inputPlaceholder?: string;
+  /**
+   * Alternative mount node
+   */
+  popoverMountNode?: any;
+  /**
+   * Callback called when list is open
+   */
+  onListOpen?: () => void;
+  /**
+   *  List placement (placement of baseui/popover )
+   */
+  listPlacement?: PLACEMENT[keyof PLACEMENT];
+  /**
+   * Callback called when user clicks outside
+   */
+  onClickOutside?: () => void;
+  /**
+   * Button overrides from baseui
+   */
+  buttonOverrides?: ButtonOverrides;
+  /**
+   * Button classname
+   */
+  buttonClassName?: StyleObject;
+  /**
+   * Callback called when list is closed
+   */
+  onListClose?: () => void;
+  /**
+   * Callback called when item list click event is triggered or enter/space key pressed
+   */
+  onItemSelect?: (item) => void;
+  /**
+   * Callback called when input click event is triggered or enter/space key pressed
+   */
+  onInputSelect?: (inputValue) => void;
+  /**
+   * Callback called when button click event is triggered
+   */
+  onButtonClick?: (inputValue) => void;
+  /**
+   * Props send to baseui popover
+   */
+  popoverProps?: any;
+  /**
+   * Props send to baseui button
+   */
+  buttonProps?: any;
+  /**
+   * Allows to un stack on scroll
+   */
+  ignoreBoundary?: boolean;
+  /**
+   * Arial label for file number input
+   */
+  arialLabel?: string;
+  /**
+   * Tooltip for action button
+   */
+  actionButtonTooltip?: string;
+  /**
+   * Header definition. Not shown if it is not set.
+   */
+  headerList?: ReactNode;
+  /**
+   * Enables the context menu
+   */
+  enableContextMenu?: boolean;
+  /**
+   * Menu items type
+   */
+  contextMenuItems?: TContextMenuItems[];
+  /**
+   * Error message
+   */
+  errorMessage?: string;
+  /**
+   * Component sizes
+   */
+  size?: 'mini' | 'compact' | 'default';
+  /**
+   * The max height of the list
+   */
+  maxListHeight?: string;
+  /**
+   * Focus on the input when component is loaded
+   */
+  autofocus?: boolean;
+  /**
+   * Default Value of the input
+   */
+  defaultValue?: string;
+  /**
+   * Align the error message on the right (by default is left)
+   * Works only error message is displayed
+   */
+  isErrorRightAligned?: boolean;
+  /**
+   * Display error message as an overlay (default is true)
+   *
+   */
+  isErrorDisplayedAsOverlay?: boolean;
 }
 
 export type TContextMenuItems = {
-	label: string;
-	iconBefore?: string;
-	iconAfter?: string;
-	disabled?: boolean;
-	href?: string;
+  label: string;
+  iconBefore?: string;
+  iconAfter?: string;
+  disabled?: boolean;
+  href?: string;
 };
 
 type ISharedExternalProps = Omit<ButtonProps, 'shape'>; // External libraries props shared between smart and dummy
 
 type ISharedProps = ISharedOwnProps &
-	Omit<Omit<Omit<Omit<React.ComponentPropsWithRef<'button'>, 'onFocus'>, 'onBlur'>, 'key'>, 'translate'>;
+  Omit<Omit<Omit<Omit<React.ComponentPropsWithRef<'button'>, 'onFocus'>, 'onBlur'>, 'key'>, 'translate'>;
 
 /**
  * ---------------------------------
@@ -172,5 +172,5 @@ export interface IDummyOwnProps {}
  * ---------------------------------
  */
 export interface IHandlers {
-	// onChangeHandler: SelectProps['onChange'];
+  // onChangeHandler: SelectProps['onChange'];
 }

@@ -3,29 +3,29 @@ import { Button } from '..';
 import { Spinner } from '../../../../../lib-epods-react-components/src/Components/Spinner';
 
 export default {
-	title: 'Basics/Button/States/Loading',
-	component: Button,
-	args: {
-		story: "dev" // STORYBOOK :: SEARCH AND REPLACE
-	},
+  title: 'Basics/Button/States/Loading',
+  component: Button,
+  args: {
+    story: 'dev', // STORYBOOK :: SEARCH AND REPLACE
+  },
 };
 
 export const Loading = () => {
-	const [started, setStart] = React.useState(false);
-	React.useEffect(() => {
-		if (started) {
-			setTimeout(() => {
-				setStart(false);
-			}, 3000);
-		}
-	}, [started]);
+  const [started, setStart] = React.useState(false);
+  React.useEffect(() => {
+    if (started) {
+      setTimeout(() => {
+        setStart(false);
+      }, 3000);
+    }
+  }, [started]);
 
-	return (
-		<>
-			<Button className="mr-m mb-m" startEnhancer={() => <Spinner theme='inherit' />} text="loading..." />
-			<Button className="mr-m mb-m" isLoading={started} onClick={() => setStart(true)}>
-				Start
-			</Button>
-		</>
-	);
+  return (
+    <>
+      <Button className="mr-m mb-m" startEnhancer={() => <Spinner theme="inherit" />} text="loading..." />
+      <Button className="mr-m mb-m" isLoading={started} onClick={() => setStart(true)}>
+        Start
+      </Button>
+    </>
+  );
 };

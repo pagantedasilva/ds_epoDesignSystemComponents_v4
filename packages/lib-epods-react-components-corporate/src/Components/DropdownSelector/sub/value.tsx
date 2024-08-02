@@ -4,7 +4,7 @@ import { optionValueStyles } from '../styles';
 import { OptionValueProps } from '../types';
 
 export const OptionValue: React.FC<OptionValueProps> = ({ closedDisplayValue }): ReactElement => {
-	const [css] = useStyletron();
+  const [css] = useStyletron();
 
-	return <div className={css(optionValueStyles)}>{closedDisplayValue}</div>;
+  return <div className={css(optionValueStyles)}>{closedDisplayValue}</div>;
 };

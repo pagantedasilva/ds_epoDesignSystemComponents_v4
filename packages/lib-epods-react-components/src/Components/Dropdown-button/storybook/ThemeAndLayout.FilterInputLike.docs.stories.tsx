@@ -7,60 +7,59 @@ import { DialogLogicBody } from '../../Filter/storybook/Filter.overlay.drupal.st
 import { MIcon } from '../../Icon';
 
 export default {
-	title: 'Basics/DropdownButton/Theme and layout/Filter Input Like',
-	component: DropdownButton,
-	argTypes: {},
-	parameters: {
-		docs: {
-			source: {
-				type: 'code', // It shows all code of story not only the button definition
-			},
-			description: {
-				component: '',
-			},
-		},
-	},
+  title: 'Basics/DropdownButton/Theme and layout/Filter Input Like',
+  component: DropdownButton,
+  argTypes: {},
+  parameters: {
+    docs: {
+      source: {
+        type: 'code', // It shows all code of story not only the button definition
+      },
+      description: {
+        component: '',
+      },
+    },
+  },
 };
 
-
-
-
 export const FilterInputLike = () => {
-	const [items, setItems] = React.useState(4);
-	const childRef:any = React.useRef<HTMLDivElement>();
-	const [css] = useStyletron();
+  const [items, setItems] = React.useState(4);
+  const childRef: any = React.useRef<HTMLDivElement>();
+  const [css] = useStyletron();
 
-	const handleUpdateItems = (count: number) => {
-		console.log('items count: ', count);
-		setItems(count)
-	};
+  const handleUpdateItems = (count: number) => {
+    console.log('items count: ', count);
+    setItems(count);
+  };
 
-	return (
-		<div className={css({ width: '300px' })}>
-			<DropdownButton
-				className="w-100"
-				buttonClassName="w-100 justify-content-between"
-				icon={false}
-				theme="input"
-				nestedComponent={
-					<div className="p-s">
-						<DialogLogicBody updateItemsCount={(data: number) => {
-							handleUpdateItems(data);
-						}} handleClose={() => childRef?.current?.setClose()} />
-					</div>
-				}
-			>
-				<div className="d-flex align-items-center justify-content-between w-100">
-					<div className="d-flex align-items-center">
-						<MIcon icon="filter_funnel" size="small" />
-						<span className="mx-s">Selected values</span>
-					</div>
-					<Badge theme="grey" className="ml-xs">
-						{items}
-					</Badge>
-
-				</div>
-			</DropdownButton>
-		</div>
-	);
+  return (
+    <div className={css({ width: '300px' })}>
+      <DropdownButton
+        className="w-100"
+        buttonClassName="w-100 justify-content-between"
+        icon={false}
+        theme="input"
+        nestedComponent={
+          <div className="p-s">
+            <DialogLogicBody
+              updateItemsCount={(data: number) => {
+                handleUpdateItems(data);
+              }}
+              handleClose={() => childRef?.current?.setClose()}
+            />
+          </div>
+        }
+      >
+        <div className="d-flex align-items-center justify-content-between w-100">
+          <div className="d-flex align-items-center">
+            <MIcon icon="filter_funnel" size="small" />
+            <span className="mx-s">Selected values</span>
+          </div>
+          <Badge theme="grey" className="ml-xs">
+            {items}
+          </Badge>
+        </div>
+      </DropdownButton>
+    </div>
+  );
 };

@@ -2,7 +2,7 @@ import React from 'react';
 
 import { HeaderNeutral, HeaderNeutralProps, HeaderDivider } from '..';
 import { Primary, ArgsTable, PRIMARY_STORY } from '@storybook/addon-docs/blocks';
-import { argTypes } from './config/argTypes'
+import { argTypes } from './config/argTypes';
 import { Decorator } from '../../../Utilities/Storybook/DocsDecorator';
 import { examplesJson, infoDescription } from './config/DocsConfig';
 import { MIcon } from '../../Icon';
@@ -17,165 +17,172 @@ import { useStyletron } from '../../../Themes';
 import './DFR.scss';
 
 export default {
-	title: 'EPO/HeaderNeutral/Variants',
-	component: HeaderNeutral,
-	argTypes: argTypes,
-	args: {
-		story: "prod"
-	},
-	parameters: {
-		...Decorator(Primary, ArgsTable, PRIMARY_STORY, examplesJson, infoDescription, argTypes),
-		design: {
-			type: "figma",
-			url: "https://www.figma.com/file/y4uuRPB9gh8v8qxIVKr8Mt/branch/GHxUERk9wdzzukVJtyddH4/UI-kit-3.1---Next-(BETA)?type=design&node-id=5668-11578&mode=design&t=6gf4OP4Q5tpEieDX-0" // <-- paste here!
-		}
-	},
+  title: 'EPO/HeaderNeutral/Variants',
+  component: HeaderNeutral,
+  argTypes: argTypes,
+  args: {
+    story: 'prod',
+  },
+  parameters: {
+    ...Decorator(Primary, ArgsTable, PRIMARY_STORY, examplesJson, infoDescription, argTypes),
+    design: {
+      type: 'figma',
+      url: 'https://www.figma.com/file/y4uuRPB9gh8v8qxIVKr8Mt/branch/GHxUERk9wdzzukVJtyddH4/UI-kit-3.1---Next-(BETA)?type=design&node-id=5668-11578&mode=design&t=6gf4OP4Q5tpEieDX-0', // <-- paste here!
+    },
+  },
 };
 
 export const FormalitiesUseCase = ({ ...args }: HeaderNeutralProps) => {
-	const [isFamilyCCDOpen, setIsFamilyCCDOpen] = React.useState(false);
-	const [isOCROpen, setIsOCROpen] = React.useState(false);
-	const [isTOCOpen, setIsTOCOpen] = React.useState(false);
-	const [isRightLayoutDisplayed, setIsRightLayoutDisplayed] = React.useState(true);
-	const [isLeftLayoutDisplayed, setIsLeftLayoutDisplayed] = React.useState(true);
+  const [isFamilyCCDOpen, setIsFamilyCCDOpen] = React.useState(false);
+  const [isOCROpen, setIsOCROpen] = React.useState(false);
+  const [isTOCOpen, setIsTOCOpen] = React.useState(false);
+  const [isRightLayoutDisplayed, setIsRightLayoutDisplayed] = React.useState(true);
+  const [isLeftLayoutDisplayed, setIsLeftLayoutDisplayed] = React.useState(true);
 
-	const [isSettingsEnabled, setIsSettingsEnabled] = React.useState(true);
-	const [isAppSwitcherEnabled, setIsAppSwitcherEnabled] = React.useState(true);
-	const [css]: any = useStyletron();
+  const [isSettingsEnabled, setIsSettingsEnabled] = React.useState(true);
+  const [isAppSwitcherEnabled, setIsAppSwitcherEnabled] = React.useState(true);
+  const [css]: any = useStyletron();
 
-	const leftLayout = <div className='d-flex align-items-center'>
-		<ApplicationNumber
-			number="EP20177698"
-			procedureType="EP"
-			contextMenu={<Button
-				className="ml-s h-auto p-xs"
-				theme="toggle"
-				iconBefore='more_vert' />} />
-		<HeaderDivider />
-	</div>;
+  const leftLayout = (
+    <div className="d-flex align-items-center">
+      <ApplicationNumber
+        number="EP20177698"
+        procedureType="EP"
+        contextMenu={<Button className="ml-s h-auto p-xs" theme="toggle" iconBefore="more_vert" />}
+      />
+      <HeaderDivider />
+    </div>
+  );
 
-	const dossiers = ['EP15168899', 'EP06804383', 'EP20177698', '133166451', 'EP16188638', '15168899'];
-	const items = [
-		{ id: 1, label: 'OCR', callback: () => { setIsOCROpen(!isOCROpen); console.log('OCR dropdown called'); } },
-		{ id: 2, label: 'Family CCD', callback: () => setIsFamilyCCDOpen(!isFamilyCCDOpen) },
-	];
-	
-	const rightLayout = <>
-		<h2>EAPP - Reference to an Earlier Application Information</h2>
-		<HeaderDivider />
-	</>;
+  const dossiers = ['EP15168899', 'EP06804383', 'EP20177698', '133166451', 'EP16188638', '15168899'];
+  const items = [
+    {
+      id: 1,
+      label: 'OCR',
+      callback: () => {
+        setIsOCROpen(!isOCROpen);
+        console.log('OCR dropdown called');
+      },
+    },
+    { id: 2, label: 'Family CCD', callback: () => setIsFamilyCCDOpen(!isFamilyCCDOpen) },
+  ];
 
-	return <>
-		<HeaderNeutral
-			{...args}
-			tooltipProductLogo={"Formalities"}
-			showProductLogoTooltipWhenViewportWidthHas={900}
-			productLogo
-			productLogoContainer={<MIcon
-				icon="toolbar_position_top"
-				size="var(--epods--icon-medium)"
-			/>}
-			productName='Formalities'
-			enableAppSwitcher={isAppSwitcherEnabled}
-			enableSettings={isSettingsEnabled}
-			settingsTitle='Settings'
-			appSwitcherTitle='Apps and services'
-			onClickEnableSettings={(event) => console.log('Settings was clicked')}
-			settingsContainer={({ close }) => {
-				return <div>
-					<div className="h-100">
-						Content of settings
-					</div>
-					<div>
-						<hr className="p-0 mx-0 my-m bg-transparent border-0 border-top border-light flex-shrink-0" />
-						<div className="px-m d-flex justify-content-end">
-							<div>
-								<Button onClick={() => close()}>Apply</Button>
-							</div>
-						</div>
-					</div>
-				</div>
-			}}
-			helpContainer={({ close }) => {
-				return <div>
-					<hr className="p-0 mx-0 my-m bg-transparent border-0 border-top border-light flex-shrink-0" />
-					<div className="px-m d-flex justify-content-end">
-						<div>
-							<Button onClick={() => close()}>Close</Button>
-						</div>
-					</div>
-				</div>
-			}}
-			leftLayoutClassname={css({ width: '30%', display: 'flex', alignItems: 'center' })}
-			leftLayout={isLeftLayoutDisplayed ? leftLayout : null}
-			rightLayoutClassname={css({ width: '70%', display: 'flex', alignItems: 'center' })}
-			rightLayout={isRightLayoutDisplayed ? rightLayout : null}
-		/>
-		<div>
-			<p className='text-bold'>Status</p>
-			<p>
-				Family CCD is {isFamilyCCDOpen ? 'open' : 'closed'}
-			</p>
-			<p>
-				OCR panel is {isOCROpen ? 'open' : 'closed'}
-			</p>
-			<p className='text-bold'>Change the state show/hide Header elements</p>
-			<div>
-				<Button
-					theme="toggle"
-					isSelected={isLeftLayoutDisplayed}
-					onClick={() => {
-						setIsLeftLayoutDisplayed(!isLeftLayoutDisplayed);
-					}}
-					iconBefore={isLeftLayoutDisplayed ? 'visibility_off' : 'visibility'}
-					style={{
-						marginRight: 'var(--epods--space-inset-m)',
-					}}
-				>
-					{isLeftLayoutDisplayed ? 'Hide Left Layout' : 'Show Left Layout'}
-				</Button>
-				<Button
-					theme="toggle"
-					isSelected={isRightLayoutDisplayed}
-					onClick={() => {
-						setIsRightLayoutDisplayed(!isRightLayoutDisplayed);
-					}}
-					iconBefore={isSettingsEnabled ? 'visibility_off' : 'visibility'}
-					style={{
-						marginRight: 'var(--epods--space-inset-m)',
-					}}
-				>
-					{isRightLayoutDisplayed ? 'Hide Right Layout' : 'Show Right Layout'}
-				</Button>
-			</div>
-			<hr></hr>
-			<div>
-				<Button
-					theme="toggle"
-					isSelected={isSettingsEnabled}
-					onClick={() => {
-						setIsSettingsEnabled(!isSettingsEnabled);
-					}}
-					iconBefore={isSettingsEnabled ? 'visibility_off' : 'visibility'}
-					style={{
-						marginRight: 'var(--epods--space-inset-m)',
-					}}>
-					{isSettingsEnabled ? 'Hide Settings button' : 'Show Settings button'}
-				</Button>
-				<Button
-					theme="toggle"
-					isSelected={isAppSwitcherEnabled}
-					onClick={() => {
-						setIsAppSwitcherEnabled(!isAppSwitcherEnabled);
-					}}
-					iconBefore={isAppSwitcherEnabled ? 'visibility_off' : 'visibility'}
-					style={{
-						marginRight: 'var(--epods--space-inset-m)',
-					}}
-				>
-					{isAppSwitcherEnabled ? 'Hide App switcher button' : 'Show App switcher button'}
-				</Button>
-			</div>
-		</div>
-	</>
+  const rightLayout = (
+    <>
+      <h2>EAPP - Reference to an Earlier Application Information</h2>
+      <HeaderDivider />
+    </>
+  );
+
+  return (
+    <>
+      <HeaderNeutral
+        {...args}
+        tooltipProductLogo={'Formalities'}
+        showProductLogoTooltipWhenViewportWidthHas={900}
+        productLogo
+        productLogoContainer={<MIcon icon="toolbar_position_top" size="var(--epods--icon-medium)" />}
+        productName="Formalities"
+        enableAppSwitcher={isAppSwitcherEnabled}
+        enableSettings={isSettingsEnabled}
+        settingsTitle="Settings"
+        appSwitcherTitle="Apps and services"
+        onClickEnableSettings={(event) => console.log('Settings was clicked')}
+        settingsContainer={({ close }) => {
+          return (
+            <div>
+              <div className="h-100">Content of settings</div>
+              <div>
+                <hr className="p-0 mx-0 my-m bg-transparent border-0 border-top border-light flex-shrink-0" />
+                <div className="px-m d-flex justify-content-end">
+                  <div>
+                    <Button onClick={() => close()}>Apply</Button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          );
+        }}
+        helpContainer={({ close }) => {
+          return (
+            <div>
+              <hr className="p-0 mx-0 my-m bg-transparent border-0 border-top border-light flex-shrink-0" />
+              <div className="px-m d-flex justify-content-end">
+                <div>
+                  <Button onClick={() => close()}>Close</Button>
+                </div>
+              </div>
+            </div>
+          );
+        }}
+        leftLayoutClassname={css({ width: '30%', display: 'flex', alignItems: 'center' })}
+        leftLayout={isLeftLayoutDisplayed ? leftLayout : null}
+        rightLayoutClassname={css({ width: '70%', display: 'flex', alignItems: 'center' })}
+        rightLayout={isRightLayoutDisplayed ? rightLayout : null}
+      />
+      <div>
+        <p className="text-bold">Status</p>
+        <p>Family CCD is {isFamilyCCDOpen ? 'open' : 'closed'}</p>
+        <p>OCR panel is {isOCROpen ? 'open' : 'closed'}</p>
+        <p className="text-bold">Change the state show/hide Header elements</p>
+        <div>
+          <Button
+            theme="toggle"
+            isSelected={isLeftLayoutDisplayed}
+            onClick={() => {
+              setIsLeftLayoutDisplayed(!isLeftLayoutDisplayed);
+            }}
+            iconBefore={isLeftLayoutDisplayed ? 'visibility_off' : 'visibility'}
+            style={{
+              marginRight: 'var(--epods--space-inset-m)',
+            }}
+          >
+            {isLeftLayoutDisplayed ? 'Hide Left Layout' : 'Show Left Layout'}
+          </Button>
+          <Button
+            theme="toggle"
+            isSelected={isRightLayoutDisplayed}
+            onClick={() => {
+              setIsRightLayoutDisplayed(!isRightLayoutDisplayed);
+            }}
+            iconBefore={isSettingsEnabled ? 'visibility_off' : 'visibility'}
+            style={{
+              marginRight: 'var(--epods--space-inset-m)',
+            }}
+          >
+            {isRightLayoutDisplayed ? 'Hide Right Layout' : 'Show Right Layout'}
+          </Button>
+        </div>
+        <hr></hr>
+        <div>
+          <Button
+            theme="toggle"
+            isSelected={isSettingsEnabled}
+            onClick={() => {
+              setIsSettingsEnabled(!isSettingsEnabled);
+            }}
+            iconBefore={isSettingsEnabled ? 'visibility_off' : 'visibility'}
+            style={{
+              marginRight: 'var(--epods--space-inset-m)',
+            }}
+          >
+            {isSettingsEnabled ? 'Hide Settings button' : 'Show Settings button'}
+          </Button>
+          <Button
+            theme="toggle"
+            isSelected={isAppSwitcherEnabled}
+            onClick={() => {
+              setIsAppSwitcherEnabled(!isAppSwitcherEnabled);
+            }}
+            iconBefore={isAppSwitcherEnabled ? 'visibility_off' : 'visibility'}
+            style={{
+              marginRight: 'var(--epods--space-inset-m)',
+            }}
+          >
+            {isAppSwitcherEnabled ? 'Hide App switcher button' : 'Show App switcher button'}
+          </Button>
+        </div>
+      </div>
+    </>
+  );
 };

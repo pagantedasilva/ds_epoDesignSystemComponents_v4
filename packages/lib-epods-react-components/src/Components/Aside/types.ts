@@ -53,16 +53,24 @@ interface ISharedOwnProps {
   /**
    * Callback for close event
    */
-  onClose?: (event:  {
-    isOpen: boolean & (React.MouseEvent<HTMLButtonElement, MouseEvent> | React.MouseEvent<HTMLButtonElement, MouseEvent>)}) => void
-   /**
+  onClose?: (event: {
+    isOpen: boolean &
+      (React.MouseEvent<HTMLButtonElement, MouseEvent> | React.MouseEvent<HTMLButtonElement, MouseEvent>);
+  }) => void;
+  /**
    * Callback for pin mode change event
    */
-  onPinModeChanged?: (event:  React.MouseEvent<HTMLButtonElement, MouseEvent> | React.MouseEvent<HTMLButtonElement, MouseEvent>, isPinned: boolean) => void
-   /**
+  onPinModeChanged?: (
+    event: React.MouseEvent<HTMLButtonElement, MouseEvent> | React.MouseEvent<HTMLButtonElement, MouseEvent>,
+    isPinned: boolean
+  ) => void;
+  /**
    * Callback for sizing change event
    */
-  onSizeChanged?: (event: React.MouseEvent<HTMLButtonElement, MouseEvent> | React.MouseEvent<HTMLButtonElement, MouseEvent>, selectedIndex: Number) => void
+  onSizeChanged?: (
+    event: React.MouseEvent<HTMLButtonElement, MouseEvent> | React.MouseEvent<HTMLButtonElement, MouseEvent>,
+    selectedIndex: Number
+  ) => void;
   /**
    * Callback for overlay width change event
    */
@@ -102,11 +110,7 @@ interface ISmartOwnStateToDummyProps {}
  * ---------------------------------
  */
 
-export type IDummyProps = IDummyOwnProps &
-  ISmartOwnStateToDummyProps &
-  ISharedProps &
-  ISharedExternalProps &
-  IHandlers;
+export type IDummyProps = IDummyOwnProps & ISmartOwnStateToDummyProps & ISharedProps & ISharedExternalProps & IHandlers;
 
 interface IDummyOwnProps {}
 

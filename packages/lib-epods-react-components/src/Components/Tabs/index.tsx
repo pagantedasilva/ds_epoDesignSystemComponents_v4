@@ -7,6 +7,6 @@ import { View } from './view';
 export type TabsProps = ISmartProps & withPermissionsProps;
 
 export const Tabs = React.forwardRef((props: TabsProps, ref: any) => {
-	// When 'onChange' prop is fully deprecated onTabChange & onChange override can be removed
-	return <View {...props} onTabChange={props.onTabChange || props.onChange} onChange={undefined} ref={ref} />;
+  // When 'onChange' prop is fully deprecated onTabChange & onChange override can be removed
+  return <View {...props} onTabChange={props.onTabChange || props.onChange} onChange={undefined} ref={ref} />;
 });

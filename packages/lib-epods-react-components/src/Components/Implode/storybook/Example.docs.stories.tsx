@@ -10,38 +10,53 @@ import { Implode } from '..';
 import { Tag } from '../../Tag';
 
 export default {
-	title: 'Utils/Implode',
-	component: Implode,
-	argTypes: {},
-	parameters: {
-		actions: {
-			//argTypesRegex: '^on.*',
-			//handles: ['mouseover', 'click .btn'],
-		},
-		docs: {
-			source: {
-				type: 'code', // It shows all code of story not only the button definition
-			},
-			description: {
-				component: '',
-			},
-		},
-	},
+  title: 'Utils/Implode',
+  component: Implode,
+  argTypes: {},
+  parameters: {
+    actions: {
+      //argTypesRegex: '^on.*',
+      //handles: ['mouseover', 'click .btn'],
+    },
+    docs: {
+      source: {
+        type: 'code', // It shows all code of story not only the button definition
+      },
+      description: {
+        component: '',
+      },
+    },
+  },
 };
 
 export const Example = (args: any) => {
-	const [css] = useStyletron();
-	return (
-		<Implode separator="AND" start="(" end=")" className="flex-wrap" listClassName="flex-wrap">
-			<Tag className="ml-s" size={args.size} onClick={() => console.log('onClick event')} onActionClick={() => console.log(false)}>
-				{'This is a tag 1'}
-			</Tag>
-			<Tag className="ml-s" size={args.size} onClick={() => console.log('onClick event')} onActionClick={() => console.log(false)}>
-				{'This is a tag 1'}
-			</Tag>
-			<Tag className="ml-s" size={args.size} onClick={() => console.log('onClick event')} onActionClick={() => console.log(false)}>
-				{'This is a tag 1'}
-			</Tag>
-		</Implode>
-	);
+  const [css] = useStyletron();
+  return (
+    <Implode separator="AND" start="(" end=")" className="flex-wrap" listClassName="flex-wrap">
+      <Tag
+        className="ml-s"
+        size={args.size}
+        onClick={() => console.log('onClick event')}
+        onActionClick={() => console.log(false)}
+      >
+        {'This is a tag 1'}
+      </Tag>
+      <Tag
+        className="ml-s"
+        size={args.size}
+        onClick={() => console.log('onClick event')}
+        onActionClick={() => console.log(false)}
+      >
+        {'This is a tag 1'}
+      </Tag>
+      <Tag
+        className="ml-s"
+        size={args.size}
+        onClick={() => console.log('onClick event')}
+        onActionClick={() => console.log(false)}
+      >
+        {'This is a tag 1'}
+      </Tag>
+    </Implode>
+  );
 };

@@ -1,9 +1,9 @@
 import React from 'react';
 
 const Story = () => (
-	<div className="p-m mx-auto">
-		<style>
-			{`
+  <div className="p-m mx-auto">
+    <style>
+      {`
             .bd-example-border-utils [class^="border"] {
                 display: inline-block;
                 width: 50px;
@@ -39,125 +39,117 @@ const Story = () => (
                     line-height: 28px;
             }
             `}
-		</style>
-		<h1>Initial steps</h1>
-		<hr />
+    </style>
+    <h1>Initial steps</h1>
+    <hr />
 
-		<p>
-			This tutorial teaches you how to use and interact with the React component library&nbsp;of the EPO design
-			system.
-		</p>
+    <p>
+      This tutorial teaches you how to use and interact with the React component library&nbsp;of the EPO design system.
+    </p>
 
-		<p>&nbsp;</p>
+    <p>&nbsp;</p>
 
-		<h2>Setup npm for internal EPO components</h2>
+    <h2>Setup npm for internal EPO components</h2>
 
-		<hr />
-		<p>
-			Edit or create a&nbsp;<code>.npmrc</code> file or run <code> npm config edit </code> command, and add these
-			lines:
-		</p>
+    <hr />
+    <p>
+      Edit or create a&nbsp;<code>.npmrc</code> file or run <code> npm config edit </code> command, and add these lines:
+    </p>
 
-		<div className="highlight border-bottom border-left border-right">
-			<pre>
-				<code className="language-bash hljs " style={{ overflowX: 'auto' }}>
-					{`@epo:registry=https://npms.internal.epo.org/repository/npm-private
+    <div className="highlight border-bottom border-left border-right">
+      <pre>
+        <code className="language-bash hljs " style={{ overflowX: 'auto' }}>
+          {`@epo:registry=https://npms.internal.epo.org/repository/npm-private
 proxy=http://thproxylb.internal.epo.org:8080/
 https-proxy=http://thproxylb.internal.epo.org:8080/
 loglevel=notice`}
-				</code>
-			</pre>
-		</div>
+        </code>
+      </pre>
+    </div>
 
-		<p>&nbsp;</p>
+    <p>&nbsp;</p>
 
-		<h2>Install accessibility tools</h2>
+    <h2>Install accessibility tools</h2>
 
-		<hr />
+    <hr />
 
-		<h3>Recommended browser extensions</h3>
+    <h3>Recommended browser extensions</h3>
 
-		<p >
-			Please install the following Chrome&nbsp;extensions for accessibility testing:&nbsp;
-		</p>
+    <p>Please install the following Chrome&nbsp;extensions for accessibility testing:&nbsp;</p>
 
-		<ul>
-			<li >
-				<a href="https://www.deque.com/axe/browser-extensions/">
-					axe <sup>TM</sup> Accessibility Browser Extensions
-				</a>
-				. Some more information in <a href="https://dequeuniversity.com/guide/">Deque official documentation</a>
-			</li>
-			<li >
-				<a href="https://khan.github.io/tota11y/">tota11y</a> (Bookmarklet documentation page)
-			</li>
-		</ul>
-		<p >
-			Optionally you can also install:
-		</p>
+    <ul>
+      <li>
+        <a href="https://www.deque.com/axe/browser-extensions/">
+          axe <sup>TM</sup> Accessibility Browser Extensions
+        </a>
+        . Some more information in <a href="https://dequeuniversity.com/guide/">Deque official documentation</a>
+      </li>
+      <li>
+        <a href="https://khan.github.io/tota11y/">tota11y</a> (Bookmarklet documentation page)
+      </li>
+    </ul>
+    <p>Optionally you can also install:</p>
 
-		<ul>
-			<li >
-				<a href="https://chrome.google.com/webstore/detail/chromelens/idikgljglpfilbhaboonnpnnincjhjkd">
-					ChromeLens
-				</a>{' '}
-				(Chrome web store)
-			</li>
-			<li >
-				<a href="https://chrispederick.com/work/web-developer/">Web Developer</a> (extension webpage)
-			</li>
-		</ul>
+    <ul>
+      <li>
+        <a href="https://chrome.google.com/webstore/detail/chromelens/idikgljglpfilbhaboonnpnnincjhjkd">ChromeLens</a>{' '}
+        (Chrome web store)
+      </li>
+      <li>
+        <a href="https://chrispederick.com/work/web-developer/">Web Developer</a> (extension webpage)
+      </li>
+    </ul>
 
-		<p>&nbsp;</p>
+    <p>&nbsp;</p>
 
-		<h2>Setup the IDE</h2>
+    <h2>Setup the IDE</h2>
 
-		<hr />
-		<p>The Design System team use the MS Visual Studio code editor with the following configurations:</p>
+    <hr />
+    <p>The Design System team use the MS Visual Studio code editor with the following configurations:</p>
 
-		<h3 className="mt-l">Recommended extensions for Visual Studio code</h3>
+    <h3 className="mt-l">Recommended extensions for Visual Studio code</h3>
 
-		<p>Please install the following MS Visual Studio code extensions:</p>
+    <p>Please install the following MS Visual Studio code extensions:</p>
 
-		<ul>
-			<li>
-				<a href="https://marketplace.visualstudio.com/items?itemName=dbaeumer.vscode-eslint">ESLint</a>&nbsp;(
-				<a href="https://eslint.org/">Documentation</a>)
-			</li>
-			<li>
-				<a href="https://marketplace.visualstudio.com/items?itemName=esbenp.prettier-vscode">Prettier</a> (
-				<a href="https://prettier.io/">Documentation</a>)
-			</li>
-		</ul>
-		<p>Optionally you can also install:</p>
+    <ul>
+      <li>
+        <a href="https://marketplace.visualstudio.com/items?itemName=dbaeumer.vscode-eslint">ESLint</a>&nbsp;(
+        <a href="https://eslint.org/">Documentation</a>)
+      </li>
+      <li>
+        <a href="https://marketplace.visualstudio.com/items?itemName=esbenp.prettier-vscode">Prettier</a> (
+        <a href="https://prettier.io/">Documentation</a>)
+      </li>
+    </ul>
+    <p>Optionally you can also install:</p>
 
-		<ul>
-			<li>
-				<a href="https://marketplace.visualstudio.com/items?itemName=MaxvanderSchee.web-accessibility">
-					Web Accessibility
-				</a>
-			</li>
-			<li>
-				<a href="https://marketplace.visualstudio.com/items?itemName=mkaufman.HTMLHint">HTMLHint</a>
-			</li>
-			<li>
-				<a href="https://marketplace.visualstudio.com/items?itemName=akamud.vscode-caniuse">Can I Use</a>
-			</li>
-		</ul>
+    <ul>
+      <li>
+        <a href="https://marketplace.visualstudio.com/items?itemName=MaxvanderSchee.web-accessibility">
+          Web Accessibility
+        </a>
+      </li>
+      <li>
+        <a href="https://marketplace.visualstudio.com/items?itemName=mkaufman.HTMLHint">HTMLHint</a>
+      </li>
+      <li>
+        <a href="https://marketplace.visualstudio.com/items?itemName=akamud.vscode-caniuse">Can I Use</a>
+      </li>
+    </ul>
 
-		<h3 className="mt-l">IDE configuration</h3>
-		<p>
-			In <code>/.vscode/settings.json</code> file:
-		</p>
+    <h3 className="mt-l">IDE configuration</h3>
+    <p>
+      In <code>/.vscode/settings.json</code> file:
+    </p>
 
-		<div
-			className="highlight border-bottom border-left border-right"
-			style={{ height: '300px', overflowY: 'auto' }}
-			tabIndex="0"
-		>
-			<pre>
-				<code className="language-bash hljs " style={{ overflowX: 'auto' }}>
-					{`{
+    <div
+      className="highlight border-bottom border-left border-right"
+      style={{ height: '300px', overflowY: 'auto' }}
+      tabIndex="0"
+    >
+      <pre>
+        <code className="language-bash hljs " style={{ overflowX: 'auto' }}>
+          {`{
 	"[javascript]": {
 		"editor.defaultFormatter": "esbenp.prettier-vscode",
 		"editor.formatOnSave": true,
@@ -209,16 +201,16 @@ loglevel=notice`}
 	"prettier.eslintIntegration": true
 }
 `}
-				</code>
-			</pre>
-		</div>
+        </code>
+      </pre>
+    </div>
 
-		<h3 className="mt-l">Prettier configuration</h3>
+    <h3 className="mt-l">Prettier configuration</h3>
 
-		<div className="highlight border-bottom border-left border-right">
-			<pre>
-				<code className="language-bash hljs " style={{ overflowX: 'auto' }}>
-					{`module.exports = {
+    <div className="highlight border-bottom border-left border-right">
+      <pre>
+        <code className="language-bash hljs " style={{ overflowX: 'auto' }}>
+          {`module.exports = {
 	semi: true,
 	trailingComma: 'all',
 	singleQuote: true,
@@ -227,14 +219,14 @@ loglevel=notice`}
 	useTabs: true,
 };
 `}
-				</code>
-			</pre>
-		</div>
-	</div>
+        </code>
+      </pre>
+    </div>
+  </div>
 );
 
 export default {
-	title: 'ComponentsLibrary/GettingStarted',
+  title: 'ComponentsLibrary/GettingStarted',
 };
 
 export const InitialSteps = Story.bind({});

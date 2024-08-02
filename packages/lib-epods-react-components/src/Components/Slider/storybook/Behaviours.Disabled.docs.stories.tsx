@@ -8,29 +8,28 @@ import { useStyletron } from '../../../Themes';
 import { FormControl } from '../../Form-control';
 
 export default {
-	title: 'Forms/Slider/Behaviours/Circle Mode Disabled',
-	component: Slider,
-	argTypes: {},
-	parameters: {
-		docs: {
-			description: {
-				component: '',
-			},
-		},
-	},
+  title: 'Forms/Slider/Behaviours/Circle Mode Disabled',
+  component: Slider,
+  argTypes: {},
+  parameters: {
+    docs: {
+      description: {
+        component: '',
+      },
+    },
+  },
 };
 
 export const CircleModeDisabled = (args: any) => {
-	const [value, setValue] = React.useState([15]);
-	return (
-		<Slider
-			{...args}
-			value={value}
-			kind="circle"
-			disabled
-			onChange={({ value }) => value && setValue(value)}
-			onFinalChange={({ value }) => console.log(value)}
-		/>
-	);
+  const [value, setValue] = React.useState([15]);
+  return (
+    <Slider
+      {...args}
+      value={value}
+      kind="circle"
+      disabled
+      onChange={({ value }) => value && setValue(value)}
+      onFinalChange={({ value }) => console.log(value)}
+    />
+  );
 };
-

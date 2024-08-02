@@ -6,5 +6,5 @@ import { IDummyProps } from './types';
 export type DragAndDropProps = IDummyProps;
 
 export const DragAndDropNew = (props: IDummyProps) => {
-	return <View {...props} />;
+  return <View {...props} />;
 };

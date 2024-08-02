@@ -6,28 +6,23 @@ import { FormControl } from '..';
 import { wrappedWithTheme } from '../../../Utilities/test/test-utils';
 
 describe('FormControl component', () => {
-	const FromControlWithTheme = wrappedWithTheme(
-		<FormControl
-			label="Form control label"
-			caption="Optional caption"
-			className="test"
-			data-testid="epo-formcontrol"
-		>
-			<Input aria-label="Input label" id="hello-input" />
-		</FormControl>,
-	);
-	
-	afterEach(cleanup);
-	expect.extend(toHaveNoViolations);
+  const FromControlWithTheme = wrappedWithTheme(
+    <FormControl label="Form control label" caption="Optional caption" className="test" data-testid="epo-formcontrol">
+      <Input aria-label="Input label" id="hello-input" />
+    </FormControl>
+  );
 
-	test('has no a11y errors', async () => {
-		const { container } = render(<FromControlWithTheme />);
-		const results = await axe(container);
-		expect(results).toHaveNoViolations();
-	});
+  afterEach(cleanup);
+  expect.extend(toHaveNoViolations);
 
-	test('is rendered', () => {
-		const { getByTestId } = render(<FromControlWithTheme />);
-		expect(getByTestId('epo-formcontrol')).toMatchSnapshot();
-	});
+  test('has no a11y errors', async () => {
+    const { container } = render(<FromControlWithTheme />);
+    const results = await axe(container);
+    expect(results).toHaveNoViolations();
+  });
+
+  test('is rendered', () => {
+    const { getByTestId } = render(<FromControlWithTheme />);
+    expect(getByTestId('epo-formcontrol')).toMatchSnapshot();
+  });
 });

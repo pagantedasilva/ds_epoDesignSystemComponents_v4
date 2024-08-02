@@ -1,17 +1,17 @@
 import { createCardSubcomponent } from '../CardSubcomponents/utils/functions';
 import {
-	buttonMenuRootStyles,
-	contentRootStyles,
-	footerRootStyles,
-	keyPointsRootStyles,
-	noMediaRootStyles,
-	overlayDividerRootStyles,
-	overlayRootStyles,
-	overlayTextRootStyles,
-	overlayTitleRootStyles,
-	rootStyles,
-	tagRootStyles,
-	tagSectionRootStyles,
+  buttonMenuRootStyles,
+  contentRootStyles,
+  footerRootStyles,
+  keyPointsRootStyles,
+  noMediaRootStyles,
+  overlayDividerRootStyles,
+  overlayRootStyles,
+  overlayTextRootStyles,
+  overlayTitleRootStyles,
+  rootStyles,
+  tagRootStyles,
+  tagSectionRootStyles,
 } from './styles';
 
 export const ContentCard = createCardSubcomponent(rootStyles);
