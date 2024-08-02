@@ -110,7 +110,7 @@ For security reasons EPO works with personal access tokens (PAT). Please follow 
 Now that we have all the necessary configurations and our token setup, we are ready to clone the DS repository. 
 
 ```shell
-git clone https://git.epo.org/web/ds_epoDesignSystemComponents.git
+git clone https://git.epo.org/design-system/ds_epoDesignSystemComponents_v4.git
 ```
 
 >[!NOTE]
