@@ -46,32 +46,32 @@ export const CheckboxCaptionLeftMargin: any = {
 };
 
 export const CheckboxDescription = styled<any, 'div', any>(
-	'div',
-	({ $disabled, isError, labelplacement, size, checkboxSize, textDisplayMode = 'truncated' }) => {
-		const isTruncated = textDisplayMode === 'truncated';
-		const isLabelOnLeft = labelplacement === 'left';
+  'div',
+  ({ $disabled, isError, labelplacement, size, checkboxSize, textDisplayMode = 'truncated' }) => {
+    const isTruncated = textDisplayMode === 'truncated';
+    const isLabelOnLeft = labelplacement === 'left';
 
-		return {
-			marginLeft: isLabelOnLeft
-				? 'var(--epods--checkbox-label-horizontal-padding)'
-				: CheckboxCaptionLeftMargin[checkboxSize],
-			marginTop: 'var(--epods--checkbox-label-top-padding)',
-			marginBottom: 'var(--epods--space-inset-s)',
-			marginRight: isLabelOnLeft ? '42px' : 'var(--epods--checkbox-label-horizontal-padding)',
-			textAlign: isLabelOnLeft ? 'right' : 'left',
-			lineHeight: CaptionLineHeight[size],
-			fontFamily: 'var(--epods--font-base)',
-			fontSize: CaptionFontSize[size],
-			color: $disabled
-				? 'var(--epods--color-text-disabled)'
-				: isError
-				? 'var(--epods--checkbox-caption-error-color)'
-				: 'var(--epods--checkbox-caption-color)',
-			overflow: isTruncated ? 'hidden' : 'visible',
-			whiteSpace: isTruncated ? 'nowrap' : 'normal',
-			textOverflow: isTruncated ? 'ellipsis' : 'clip',
-		};
-	},
+    return {
+      marginLeft: isLabelOnLeft
+        ? 'var(--epods--checkbox-label-horizontal-padding)'
+        : CheckboxCaptionLeftMargin[checkboxSize],
+      marginTop: 'var(--epods--checkbox-label-top-padding)',
+      marginBottom: 'var(--epods--space-inset-s)',
+      marginRight: isLabelOnLeft ? '42px' : 'var(--epods--checkbox-label-horizontal-padding)',
+      textAlign: isLabelOnLeft ? 'right' : 'left',
+      lineHeight: CaptionLineHeight[size],
+      fontFamily: 'var(--epods--font-base)',
+      fontSize: CaptionFontSize[size],
+      color: $disabled
+        ? 'var(--epods--color-text-disabled)'
+        : isError
+          ? 'var(--epods--checkbox-caption-error-color)'
+          : 'var(--epods--checkbox-caption-color)',
+      overflow: isTruncated ? 'hidden' : 'visible',
+      whiteSpace: isTruncated ? 'nowrap' : 'normal',
+      textOverflow: isTruncated ? 'ellipsis' : 'clip',
+    };
+  }
 );
 
 export const CheckboxIcon = (props: any) => {
@@ -127,46 +127,46 @@ export const CheckboxCustomIcon = styled<ICheckboxCustomIcon, 'i', any>(
 );
 
 export const CheckboxRoot = ($theme: any, props: any, checked: boolean, isfocused: boolean) => {
-	const aligment = props.labelPlacement === 'left' ? { justifyContent: 'end' } : {};
-	const itemList = props.isListItem
-		? {
-				borderWidth: '1px',
-				borderStyle: 'solid',
-				borderRadius: '4px',
-				borderColor: isfocused ? 'var(--epods--color-border-active) !important' : 'transparent',
-				backgroundColor: 'transparent',
-				outline: 'none',
-				paddingLeft: 'var(--epods--space-inset-s)',
-				paddingRight: 'var(--epods--space-inset-s)',
-				paddingTop: 'var(--epods--space-inset-xs)',
-				paddingBottom: 'var(--epods--space-inset-xs)',
-		  }
-		: {};
-	const itemListHover = props.isListItem
-		? {
-				':hover': {
-					borderWidth: '1px',
-					borderStyle: 'solid',
-					borderRadius: '4px',
-					borderColor: 'transparent',
-					backgroundColor: 'var(--epods--color-bg-visited)',
-					outline: 'none',
-					paddingLeft: 'var(--epods--space-inset-s)',
-					paddingRight: 'var(--epods--space-inset-s)',
-					paddingTop: 'var(--epods--space-inset-xs)',
-					paddingBottom: 'var(--epods--space-inset-xs)',
-				},
-		  }
-		: {};
-	return {
-		alignItems: 'center',
-		...marginSize('0', '0', '0', '0'),
-		...paddingSize('0', '0', '0', '0'),
-		...aligment,
-		position: 'relative' as any,
-		...itemList,
-		...itemListHover,
-	};
+  const aligment = props.labelPlacement === 'left' ? { justifyContent: 'end' } : {};
+  const itemList = props.isListItem
+    ? {
+        borderWidth: '1px',
+        borderStyle: 'solid',
+        borderRadius: '4px',
+        borderColor: isfocused ? 'var(--epods--color-border-active) !important' : 'transparent',
+        backgroundColor: 'transparent',
+        outline: 'none',
+        paddingLeft: 'var(--epods--space-inset-s)',
+        paddingRight: 'var(--epods--space-inset-s)',
+        paddingTop: 'var(--epods--space-inset-xs)',
+        paddingBottom: 'var(--epods--space-inset-xs)',
+      }
+    : {};
+  const itemListHover = props.isListItem
+    ? {
+        ':hover': {
+          borderWidth: '1px',
+          borderStyle: 'solid',
+          borderRadius: '4px',
+          borderColor: 'transparent',
+          backgroundColor: 'var(--epods--color-bg-visited)',
+          outline: 'none',
+          paddingLeft: 'var(--epods--space-inset-s)',
+          paddingRight: 'var(--epods--space-inset-s)',
+          paddingTop: 'var(--epods--space-inset-xs)',
+          paddingBottom: 'var(--epods--space-inset-xs)',
+        },
+      }
+    : {};
+  return {
+    alignItems: 'center',
+    ...marginSize('0', '0', '0', '0'),
+    ...paddingSize('0', '0', '0', '0'),
+    ...aligment,
+    position: 'relative' as any,
+    ...itemList,
+    ...itemListHover,
+  };
 };
 
 export const CheckboxLabel = ($theme: typeof Theme, $disabled: boolean, props: IDummyProps) => {

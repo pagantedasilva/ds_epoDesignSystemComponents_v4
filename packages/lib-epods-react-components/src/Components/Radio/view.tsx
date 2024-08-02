@@ -14,33 +14,33 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
   const { overrides, ...rest } = props;
   const [css] = useStyletron();
 
-	return (
-		<div className={props.className + ' ' + css({ maxWidth: '100%' })}>
-			<Radio
-				{...rest}
-				ref={ref}
-				description={undefined}
-				overrides={
-					overrides
-						? (mergeOverrides(
-								customOverrides(props, HTMLAttrs.dataProps, HTMLAttrs.ariaProps) as any,
-								overrides as any,
-						  ) as any)
-						: (customOverrides(props, HTMLAttrs.dataProps, HTMLAttrs.ariaProps) as StyleObject)
-				}
-			/>
-			{props.description && (
-				<RadioDescription
-					data-epo={`epo-checkbox-${meta.version}`}
-					part={`epo-checkbox-${meta.version}`}
-					textDisplayMode={props.textDisplayMode}
-					size={props.size}
-					error={props.error}
-					overrides={props.overrides?.Description}
-				>
-					{props.description}
-				</RadioDescription>
-			)}
-		</div>
-	);
+  return (
+    <div className={props.className + ' ' + css({ maxWidth: '100%' })}>
+      <Radio
+        {...rest}
+        ref={ref}
+        description={undefined}
+        overrides={
+          overrides
+            ? (mergeOverrides(
+                customOverrides(props, HTMLAttrs.dataProps, HTMLAttrs.ariaProps) as any,
+                overrides as any
+              ) as any)
+            : (customOverrides(props, HTMLAttrs.dataProps, HTMLAttrs.ariaProps) as StyleObject)
+        }
+      />
+      {props.description && (
+        <RadioDescription
+          data-epo={`epo-checkbox-${meta.version}`}
+          part={`epo-checkbox-${meta.version}`}
+          textDisplayMode={props.textDisplayMode}
+          size={props.size}
+          error={props.error}
+          overrides={props.overrides?.Description}
+        >
+          {props.description}
+        </RadioDescription>
+      )}
+    </div>
+  );
 });

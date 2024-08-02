@@ -41,50 +41,47 @@ export const PanelOverrides = (props: IDummyProps) => {
       },
     },
 
-		Header: {
-			style: ({ $theme, $isFocused, $expanded }: any) => {
-				return {
-					...(panelHeaderStyles($theme, $isFocused, $expanded, props, HTMLAttrs) as object),
-				};
-			},
-			props: {
-				'data-epo': `epo-panel-${meta.version}`,
-				'data-subcomponent': 'panel-header',
-				part: `epo-panel-${meta.version}`,
-				...HTMLAttrs.ariaProps,
-				...getFormCustomProps(props),
-				id: uniqueIdHeader,
-				'aria-controls': uniqueIdContent,
-				tabIndex: props.tabIndex || 0,
-				...props['header-props'],
-			},
-		},
-		ToggleIcon: {
-			component: ({ $expanded }: any) => {
-				return (
-					<StyledIconOverrides>
-						<StyledMIcon
-							icon={$expanded ? 'keyboard_arrow_down' : 'keyboard_arrow_right'}
-							aria-hidden="true"
-						/>
-					</StyledIconOverrides>
-				);
-			},
-		},
-		Content: {
-			...panelContentStyles(props),
-			props: {
-				'data-epo': `epo-panel-${meta.version}`,
-				part: `epo-panel-${meta.version}`,
-				id: uniqueIdContent,
-				'aria-labelledby': uniqueIdHeader,
-				$as: 'section',
-			},
-		},
-		ContentAnimationContainer: {
-			style: {
-				transitionDuration: '0ms',
-			},
-		},
-	};
+    Header: {
+      style: ({ $theme, $isFocused, $expanded }: any) => {
+        return {
+          ...(panelHeaderStyles($theme, $isFocused, $expanded, props, HTMLAttrs) as object),
+        };
+      },
+      props: {
+        'data-epo': `epo-panel-${meta.version}`,
+        'data-subcomponent': 'panel-header',
+        part: `epo-panel-${meta.version}`,
+        ...HTMLAttrs.ariaProps,
+        ...getFormCustomProps(props),
+        id: uniqueIdHeader,
+        'aria-controls': uniqueIdContent,
+        tabIndex: props.tabIndex || 0,
+        ...props['header-props'],
+      },
+    },
+    ToggleIcon: {
+      component: ({ $expanded }: any) => {
+        return (
+          <StyledIconOverrides>
+            <StyledMIcon icon={$expanded ? 'keyboard_arrow_down' : 'keyboard_arrow_right'} aria-hidden="true" />
+          </StyledIconOverrides>
+        );
+      },
+    },
+    Content: {
+      ...panelContentStyles(props),
+      props: {
+        'data-epo': `epo-panel-${meta.version}`,
+        part: `epo-panel-${meta.version}`,
+        id: uniqueIdContent,
+        'aria-labelledby': uniqueIdHeader,
+        $as: 'section',
+      },
+    },
+    ContentAnimationContainer: {
+      style: {
+        transitionDuration: '0ms',
+      },
+    },
+  };
 };

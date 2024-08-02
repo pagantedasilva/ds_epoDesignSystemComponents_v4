@@ -6,40 +6,40 @@ import { renderTitle } from './styles';
 import { CorporateStatefulPanelProps } from './types';
 
 export const StatefulPanel = ({
-	title,
-	expanded,
-	onClick,
-	onKeyDown,
-	children,
-	rounded = 'rounded',
-	chevronPlacement = 'right',
-	theme = 'default',
-	onChange,
-	headerIcon,
-	...props
+  title,
+  expanded,
+  onClick,
+  onKeyDown,
+  children,
+  rounded = 'rounded',
+  chevronPlacement = 'right',
+  theme = 'default',
+  onChange,
+  headerIcon,
+  ...props
 }: CorporateStatefulPanelProps) => {
-	const [isExpanded, setIsExpanded] = useState(expanded);
+  const [isExpanded, setIsExpanded] = useState(expanded);
 
-	const handlePanelChange = (props: { expanded: boolean }) => {
-		onChange?.(props)
-		setIsExpanded(props.expanded);
-	};
+  const handlePanelChange = (props: { expanded: boolean }) => {
+    onChange?.(props);
+    setIsExpanded(props.expanded);
+  };
 
-	return (
-		<BaseStatefulPanel
-			{...props}
-			hideShadow
-			overrides={
-				props.overrides
-					? mergeOverrides(panelOverrides(isExpanded, theme, props) as any, props.overrides as any)
-					: (panelOverrides(isExpanded, theme, props) as any)
-			}
-			onChange={handlePanelChange}
-			title={renderTitle(headerIcon, title)}
-			chevronPlacement={chevronPlacement}
-			rounded={rounded}
-		>
-			{children}
-		</BaseStatefulPanel>
-	);
+  return (
+    <BaseStatefulPanel
+      {...props}
+      hideShadow
+      overrides={
+        props.overrides
+          ? mergeOverrides(panelOverrides(isExpanded, theme, props) as any, props.overrides as any)
+          : (panelOverrides(isExpanded, theme, props) as any)
+      }
+      onChange={handlePanelChange}
+      title={renderTitle(headerIcon, title)}
+      chevronPlacement={chevronPlacement}
+      rounded={rounded}
+    >
+      {children}
+    </BaseStatefulPanel>
+  );
 };

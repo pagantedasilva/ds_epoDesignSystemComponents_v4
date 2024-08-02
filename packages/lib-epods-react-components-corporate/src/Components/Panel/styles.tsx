@@ -4,32 +4,32 @@ import React from 'react';
 export const renderToggleIcon = (isExpanded?: boolean) => <MIcon icon={isExpanded ? 'remove' : 'add'} size="medium" />;
 
 export const renderTitle = (headerIcon?: string, title?: React.ReactNode | string) => (
-	<div className="d-flex align-items-center gap-s">
-		{headerIcon && <MIcon icon={headerIcon} size="medium" />}
-		<span>{title}</span>
-	</div>
+  <div className="d-flex align-items-center gap-s">
+    {headerIcon && <MIcon icon={headerIcon} size="medium" />}
+    <span>{title}</span>
+  </div>
 );
 
 export const corporateThemes = {
-	default: {
-		header: {
-			'border-color': 'var(--epods--color-border)',
-			'background-color': 'transparent',
-			color: 'inherit'
-		},
-	},
-	'light-grey': {
-		header: {
-			'border-color': 'var(--epods--color-border-light)',
-			'background-color': 'var(--epods--color-border-light)',
-			color: 'inherit'
-		},
-	},
-	'dark-grey': {
-		header: {
-			'border-color': 'var(--epods--color-border-active)',
-			'background-color': 'var(--epods--color-border-active)',
-			color: 'white'
-		},
-	},
-}
+  default: {
+    header: {
+      'border-color': 'var(--epods--color-border)',
+      'background-color': 'transparent',
+      color: 'inherit',
+    },
+  },
+  'light-grey': {
+    header: {
+      'border-color': 'var(--epods--color-border-light)',
+      'background-color': 'var(--epods--color-border-light)',
+      color: 'inherit',
+    },
+  },
+  'dark-grey': {
+    header: {
+      'border-color': 'var(--epods--color-border-active)',
+      'background-color': 'var(--epods--color-border-active)',
+      color: 'white',
+    },
+  },
+};
