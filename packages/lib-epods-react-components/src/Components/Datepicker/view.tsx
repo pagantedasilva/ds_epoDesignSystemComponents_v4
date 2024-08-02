@@ -10,50 +10,48 @@ import { enGB } from 'date-fns/locale';
 
 type EpoType = IDummyProps & withPermissionsProps;
 export const View = React.forwardRef((props: EpoType, ref: any) => {
-	const {
-		overrides,
-		size = 'default',
-		formatString,
-		locale = enGB,
-		clearable,
-		value,
-		readOnly,
-		disabled,
-		...rest
-	} = props;
-	const HTMLAttrs = getHTMLAttributes(props);
-	let InputOverrides = { ...overrides?.Input };
-	let localOverrides = overrides;
+  const {
+    overrides,
+    size = 'default',
+    formatString,
+    locale = enGB,
+    clearable,
+    value,
+    readOnly,
+    disabled,
+    ...rest
+  } = props;
+  const HTMLAttrs = getHTMLAttributes(props);
+  let InputOverrides = { ...overrides?.Input };
+  let localOverrides = overrides;
 
-	// We enforce an Input here. why? I suppose it comes from the legacy code
-	if (overrides?.Input) {
-		let { Input: any, ...restOverrides } = overrides;
-		localOverrides = restOverrides;
-	}
+  // We enforce an Input here. why? I suppose it comes from the legacy code
+  if (overrides?.Input) {
+    let { Input: any, ...restOverrides } = overrides;
+    localOverrides = restOverrides;
+  }
 
-	const customOverridesResults = customOverrides(
-		props,
-		HTMLAttrs.dataProps,
-		HTMLAttrs.ariaProps,
-		HTMLAttrs.rest,
-		InputOverrides,
-	);
+  const customOverridesResults = customOverrides(
+    props,
+    HTMLAttrs.dataProps,
+    HTMLAttrs.ariaProps,
+    HTMLAttrs.rest,
+    InputOverrides
+  );
 
-	return (
-		<>
-			<Datepicker
-				{...rest}
-				ref={ref}
-				formatString={formatString ? formatString : props.timeSelectStart ? 'dd.MM.yyyy hh:mm' : 'dd.MM.yyyy'}
-				overrides={
-					overrides ? mergeOverrides(customOverridesResults, localOverrides as any) : customOverridesResults
-				}
-				locale={locale}
-				value={value}
-				clearable={!!(clearable && value)}
-				disabled={readOnly ? true : disabled}
-			/>
-			{formatString}
-		</>
-	);
+  return (
+    <>
+      <Datepicker
+        {...rest}
+        ref={ref}
+        formatString={formatString ? formatString : props.timeSelectStart ? 'dd.MM.yyyy hh:mm' : 'dd.MM.yyyy'}
+        overrides={overrides ? mergeOverrides(customOverridesResults, localOverrides as any) : customOverridesResults}
+        locale={locale}
+        value={value}
+        clearable={!!(clearable && value)}
+        disabled={readOnly ? true : disabled}
+      />
+      {formatString}
+    </>
+  );
 });

@@ -6,46 +6,44 @@ import { Header } from '../';
 import { withStyletronProvider, withThemeProvider, wrappedWithTheme } from '../../../Utilities/test/test-utils';
 
 describe('Header component', () => {
-	const DPComponentDefault = wrappedWithTheme(
-		<div style={{ margin: 0 }}>
-			<Header
-				id="header-basic"
-				logo={'./EPO-logo.gif'}
-				appName="This is a title"
-				globalMenu
-				onClickGlobalMenu={() => {}}
-				leftSide={<div></div>}
-				rightSide={<div></div>}
-				backgroundColor="white"
-				zIndex={100}
-				className='foo'
-			/>
-		</div>,
-	);
+  const DPComponentDefault = wrappedWithTheme(
+    <div style={{ margin: 0 }}>
+      <Header
+        id="header-basic"
+        logo={'./EPO-logo.gif'}
+        appName="This is a title"
+        globalMenu
+        onClickGlobalMenu={() => {}}
+        leftSide={<div></div>}
+        rightSide={<div></div>}
+        backgroundColor="white"
+        zIndex={100}
+        className="foo"
+      />
+    </div>
+  );
 
-	afterEach(cleanup);
-	expect.extend(toHaveNoViolations);
+  afterEach(cleanup);
+  expect.extend(toHaveNoViolations);
 
-	test('has no a11y errors', async () => {
-		const { container } = render(<DPComponentDefault />);
-		const results = await axe(container);
-		expect(results).toHaveNoViolations();
-	});
+  test('has no a11y errors', async () => {
+    const { container } = render(<DPComponentDefault />);
+    const results = await axe(container);
+    expect(results).toHaveNoViolations();
+  });
 
-	test('is rendered with apps base icon', () => {
-		const { container } = render(<DPComponentDefault />);
-		expect(container.querySelector('.icon-apps')).toBeInTheDocument();
-	});
-	
-	test('should have custom classname', () => {
-		const { container } = render(<DPComponentDefault />);
-		expect(container.querySelector('.foo')).toBeInTheDocument();		
- 	});
+  test('is rendered with apps base icon', () => {
+    const { container } = render(<DPComponentDefault />);
+    expect(container.querySelector('.icon-apps')).toBeInTheDocument();
+  });
 
-	xtest('should test styletron', () => {
-		const TestComponent = withStyletronProvider(
-			withThemeProvider(() => <DPComponentDefault />),
-			);
-		const { container } = render(<TestComponent />);
-	});
+  test('should have custom classname', () => {
+    const { container } = render(<DPComponentDefault />);
+    expect(container.querySelector('.foo')).toBeInTheDocument();
+  });
+
+  xtest('should test styletron', () => {
+    const TestComponent = withStyletronProvider(withThemeProvider(() => <DPComponentDefault />));
+    const { container } = render(<TestComponent />);
+  });
 });

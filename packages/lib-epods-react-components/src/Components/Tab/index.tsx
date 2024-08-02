@@ -8,7 +8,7 @@ import { withPermissionsProps } from '../../Utilities/hoc/withPermissions';
 type EpoType = ISmartProps & withPermissionsProps;
 
 export const EpoTab = React.forwardRef((props: EpoType, ref: any) => {
-	return <View {...props} ref={ref} />;
+  return <View {...props} ref={ref} />;
 });
 
 export const Tab = EpoTab;

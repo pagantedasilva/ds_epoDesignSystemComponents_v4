@@ -10,57 +10,57 @@ import { IPropTypes, Tabs } from './TabsMotionDoc';
 import { MIcon } from '../../Icon';
 
 export default {
-	title: 'Navigation/Tabs',
-	component: Tabs,
-	argTypes: argTypes,
-	args: {
-		story: 'prod',
-	},
-	parameters: {
-		...Decorator(Primary, ArgsTable, PRIMARY_STORY, examplesJson, infoDescription, argTypes),
-	},
+  title: 'Navigation/Tabs',
+  component: Tabs,
+  argTypes: argTypes,
+  args: {
+    story: 'prod',
+  },
+  parameters: {
+    ...Decorator(Primary, ArgsTable, PRIMARY_STORY, examplesJson, infoDescription, argTypes),
+  },
 };
 
 export const PlaygroundLite = (args: IPropTypes) => {
-	return (
-		<div className="p-m">
-			<Tabs
-				disabled={args.disabled}
-				reverse={args.reverse}
-				headerColor={args.headerColor}
-				fill={args.fill}
-				size={args.size}
-				orientation={args.orientation}
-				arrows={args.arrows}
-				fitTabs={args.fitTabs}
-				initTab={args.initTab}
-				activateOnFocus={args.activateOnFocus}
-				noUnderline={args.noUnderline}
-			>
-				<Tab title="First">
-					<Paragraph size={args.size}>Content 1</Paragraph>
-				</Tab>
-				<Tab
-					title={
-						<>
-							Second
-							<MIcon icon="open_in_new" size="small" />
-						</>
-					}
-				>
-					<Paragraph size={args.size}>Content 2</Paragraph>
-				</Tab>
-				<Tab
-					title={
-						<>
-							<MIcon icon="open_in_new" size="small" />
-							Third
-						</>
-					}
-				>
-					<Paragraph size={args.size}>Content 3</Paragraph>
-				</Tab>
-			</Tabs>
-		</div>
-	);
+  return (
+    <div className="p-m">
+      <Tabs
+        disabled={args.disabled}
+        reverse={args.reverse}
+        headerColor={args.headerColor}
+        fill={args.fill}
+        size={args.size}
+        orientation={args.orientation}
+        arrows={args.arrows}
+        fitTabs={args.fitTabs}
+        initTab={args.initTab}
+        activateOnFocus={args.activateOnFocus}
+        noUnderline={args.noUnderline}
+      >
+        <Tab title="First">
+          <Paragraph size={args.size}>Content 1</Paragraph>
+        </Tab>
+        <Tab
+          title={
+            <>
+              Second
+              <MIcon icon="open_in_new" size="small" />
+            </>
+          }
+        >
+          <Paragraph size={args.size}>Content 2</Paragraph>
+        </Tab>
+        <Tab
+          title={
+            <>
+              <MIcon icon="open_in_new" size="small" />
+              Third
+            </>
+          }
+        >
+          <Paragraph size={args.size}>Content 3</Paragraph>
+        </Tab>
+      </Tabs>
+    </div>
+  );
 };

@@ -9,13 +9,13 @@ import { Primary, ArgsTable, PRIMARY_STORY } from '@storybook/addon-docs/blocks'
 import { Toggle } from '../../Components';
 
 export default {
-	title: 'CssFramework/Grid/Container',
-	parameters: {
-		docs: {
-			page: () => (
-				<div className=''>
-					<style>
-						{`
+  title: 'CssFramework/Grid/Container',
+  parameters: {
+    docs: {
+      page: () => (
+        <div className="">
+          <style>
+            {`
 						#docs-root .sbdocs.sbdocs-wrapper {
 							padding: 0 !important;
 						}
@@ -33,12 +33,12 @@ export default {
 							display: none !important;
 						}
                         `}
-					</style>
-					<Primary />
-				</div>
-			),
-		},
-	},
+          </style>
+          <Primary />
+        </div>
+      ),
+    },
+  },
 };
 
 /* 
@@ -58,39 +58,39 @@ export const clickControl = (mode "checkbox" | "radio", selected: number[], inde
 }; */
 
 export const Container = () => {
-	const [selected, setSelected] = React.useState<any>([0]);
-	const [selected2, setSelected2] = React.useState<any>([0]);
-	const [selected3, setSelected3] = React.useState<any>([0]);
-	const [container, setContainer] = React.useState<string>('container');
+  const [selected, setSelected] = React.useState<any>([0]);
+  const [selected2, setSelected2] = React.useState<any>([0]);
+  const [selected3, setSelected3] = React.useState<any>([0]);
+  const [container, setContainer] = React.useState<string>('container');
 
-	const _containers = ['container', 'container-fluid', 'container-fixed'];
+  const _containers = ['container', 'container-fluid', 'container-fixed'];
 
-	const onClickHandle = (event: any, index: number) => {
-		console.log(index);
-		if (index >= -1) {
-			setSelected(index);
-			setContainer(_containers[index]);
-		}
-	};
-	const onClickHandle2 = (event: any, index: number) => {
-		console.log(index);
-		if (index >= -1) {
-			setSelected2(index);
-		}
-	};
-	const onClickHandle3 = (event: any, index: number) => {
-		console.log(index);
-		if (index >= -1) {
-			if (!selected3.includes(index)) {
-				setSelected3([...selected3, index]);
-			} else {
-				setSelected3(selected3.filter(value => value !== index));
-			}
-		}
-	};
-	return (
-		<div className='vh-100 w-100 m-0 p-0 overflow-hidden bg-body text-primary d-flex flex-column'>
-			{/* <Header
+  const onClickHandle = (event: any, index: number) => {
+    console.log(index);
+    if (index >= -1) {
+      setSelected(index);
+      setContainer(_containers[index]);
+    }
+  };
+  const onClickHandle2 = (event: any, index: number) => {
+    console.log(index);
+    if (index >= -1) {
+      setSelected2(index);
+    }
+  };
+  const onClickHandle3 = (event: any, index: number) => {
+    console.log(index);
+    if (index >= -1) {
+      if (!selected3.includes(index)) {
+        setSelected3([...selected3, index]);
+      } else {
+        setSelected3(selected3.filter((value) => value !== index));
+      }
+    }
+  };
+  return (
+    <div className="vh-100 w-100 m-0 p-0 overflow-hidden bg-body text-primary d-flex flex-column">
+      {/* <Header
 				backgroundColor='var(--epods--color-bg)'
 				zIndex={101}
 				productName='CSS Grids'
@@ -119,103 +119,91 @@ export const Container = () => {
 				}
 			/> */}
 
-			<main role='main' data-themeswitcher='theme-switcher-control' className='m-0 p-0  flex-grow-1'>
-				<div className={`${container} h-100 position-relative`}>
-					{selected3.includes(0) && <Grid />}
-					<div
-						className={`row position-relative h-100 align-content-start ${
-							selected3.includes(0) && 'pt-xl'
-						} ${selected3.includes(1) ? ' bg border rounded' : ''}`}
-					>
-						{selected2 == 0 && (
-							<>
-								<div
-									className={`${
-										!selected3.includes(2) ? 'd-none' : ''
-									} col-xs-12 col-md-6 col-xl-4 mb-l`}
-								>
-									<CardExample />
-								</div>
-								<div
-									className={`${
-										!selected3.includes(2) ? 'd-none' : ''
-									} col-xs-12 col-md-6 col-xl-4 mb-l`}
-								>
-									<CardExample />
-								</div>
-								<div
-									className={`${
-										!selected3.includes(2) ? 'd-none' : ''
-									} col-xs-12 col-md-6 col-xl-4 mb-l`}
-								>
-									<CardExample />
-								</div>
-							</>
-						)}
-						{(selected2 == 2 || selected2 == 1) && (
-							<>
-								<div className={`col-xs-3 d-md-block d-none h-100 `}>
-									<div className={`${!selected3.includes(2) ? 'd-none' : ''} mb-l`}>
-										<CardExample />
-									</div>
-									<div className={`${!selected3.includes(2) ? 'd-none' : ''} mb-l`}>
-										<CardExample />
-									</div>
-									<div className={`${!selected3.includes(2) ? 'd-none' : ''} mb-l`}>
-										<CardExample />
-									</div>
-								</div>
-								<div className={`col h-100  ${selected2 == 2 ? 'no-gutter' : ''}`}>
-									<div className='h-100 container-fluid position-relative'>
-										{selected3.includes(0) && <Grid color='bg-warning' />}
-										<div
-											className={`row position-relative h-100 align-content-start ${
-												selected3.includes(0) && 'pt-xl'
-											} ${selected3.includes(1) ? ' pb-xl bg border rounded' : ''}`}
-										>
-											<div
-												className={`${
-													!selected3.includes(2) ? 'd-none' : ''
-												} order-1 order-xl-1 col-xs-12 col-md-6 col-xl-4 mb-l`}
-											>
-												<CardExample title='001' />
-											</div>
-											<div
-												className={`${
-													!selected3.includes(2) ? 'd-none' : ''
-												} order-2 order-xl-2 col-xs-12 col-md-6 col-xl-4 mb-l`}
-											>
-												<CardExample title='002' />
-											</div>
-											<div
-												className={`${
-													!selected3.includes(2) ? 'd-none' : ''
-												} order-5 order-xl-3 col-xs-12 col-md-6 col-xl-4 mb-l`}
-											>
-												<CardExample title='003' />
-											</div>
-											<div
-												className={`${
-													!selected3.includes(2) ? 'd-none' : ''
-												} order-4 order-xl-4 col-xs-12 col-md-6 col-xl-6 mb-l`}
-											>
-												<CardExample title='004' />
-											</div>
-											<div
-												className={`${
-													!selected3.includes(2) ? 'd-none' : ''
-												} order-3 order-xl-5 col-xs-12 col-md-6 col-xl-6 mb-l`}
-											>
-												<CardExample title='005' />
-											</div>
-										</div>
-									</div>
-								</div>
-							</>
-						)}
-					</div>
-				</div>
-			</main>
-		</div>
-	);
+      <main role="main" data-themeswitcher="theme-switcher-control" className="m-0 p-0  flex-grow-1">
+        <div className={`${container} h-100 position-relative`}>
+          {selected3.includes(0) && <Grid />}
+          <div
+            className={`row position-relative h-100 align-content-start ${
+              selected3.includes(0) && 'pt-xl'
+            } ${selected3.includes(1) ? ' bg border rounded' : ''}`}
+          >
+            {selected2 == 0 && (
+              <>
+                <div className={`${!selected3.includes(2) ? 'd-none' : ''} col-xs-12 col-md-6 col-xl-4 mb-l`}>
+                  <CardExample />
+                </div>
+                <div className={`${!selected3.includes(2) ? 'd-none' : ''} col-xs-12 col-md-6 col-xl-4 mb-l`}>
+                  <CardExample />
+                </div>
+                <div className={`${!selected3.includes(2) ? 'd-none' : ''} col-xs-12 col-md-6 col-xl-4 mb-l`}>
+                  <CardExample />
+                </div>
+              </>
+            )}
+            {(selected2 == 2 || selected2 == 1) && (
+              <>
+                <div className={`col-xs-3 d-md-block d-none h-100 `}>
+                  <div className={`${!selected3.includes(2) ? 'd-none' : ''} mb-l`}>
+                    <CardExample />
+                  </div>
+                  <div className={`${!selected3.includes(2) ? 'd-none' : ''} mb-l`}>
+                    <CardExample />
+                  </div>
+                  <div className={`${!selected3.includes(2) ? 'd-none' : ''} mb-l`}>
+                    <CardExample />
+                  </div>
+                </div>
+                <div className={`col h-100  ${selected2 == 2 ? 'no-gutter' : ''}`}>
+                  <div className="h-100 container-fluid position-relative">
+                    {selected3.includes(0) && <Grid color="bg-warning" />}
+                    <div
+                      className={`row position-relative h-100 align-content-start ${
+                        selected3.includes(0) && 'pt-xl'
+                      } ${selected3.includes(1) ? ' pb-xl bg border rounded' : ''}`}
+                    >
+                      <div
+                        className={`${
+                          !selected3.includes(2) ? 'd-none' : ''
+                        } order-1 order-xl-1 col-xs-12 col-md-6 col-xl-4 mb-l`}
+                      >
+                        <CardExample title="001" />
+                      </div>
+                      <div
+                        className={`${
+                          !selected3.includes(2) ? 'd-none' : ''
+                        } order-2 order-xl-2 col-xs-12 col-md-6 col-xl-4 mb-l`}
+                      >
+                        <CardExample title="002" />
+                      </div>
+                      <div
+                        className={`${
+                          !selected3.includes(2) ? 'd-none' : ''
+                        } order-5 order-xl-3 col-xs-12 col-md-6 col-xl-4 mb-l`}
+                      >
+                        <CardExample title="003" />
+                      </div>
+                      <div
+                        className={`${
+                          !selected3.includes(2) ? 'd-none' : ''
+                        } order-4 order-xl-4 col-xs-12 col-md-6 col-xl-6 mb-l`}
+                      >
+                        <CardExample title="004" />
+                      </div>
+                      <div
+                        className={`${
+                          !selected3.includes(2) ? 'd-none' : ''
+                        } order-3 order-xl-5 col-xs-12 col-md-6 col-xl-6 mb-l`}
+                      >
+                        <CardExample title="005" />
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </>
+            )}
+          </div>
+        </div>
+      </main>
+    </div>
+  );
 };

@@ -6,11 +6,11 @@ import SearchNavigation from '../SearchNavigation';
 export const engine = new Styletron({ prefix: 'epo-pattern-search-navigation-' });
 
 export default {
-	title: 'Patterns',
+  title: 'Patterns',
 };
 
 storiesOf('Patterns/Search navigation/Column filter', module).add('Search navigation column filter', () => (
-	<>
-		<SearchNavigation />
-	</>
+  <>
+    <SearchNavigation />
+  </>
 ));

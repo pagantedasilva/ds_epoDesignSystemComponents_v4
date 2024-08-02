@@ -13,40 +13,40 @@ export type TSize = 'large' | 'default' | 'compact' | 'mini';
 export type TTextDisplayMode = 'truncated' | 'wrapped';
 
 export interface ISharedOwnProps {
-	/**
-	 * Defines custom icon to replace the check box
-	 */
-	checkmarkIcon?: string;
-	/**
-	 * Defines the custom icon colour to replace the check box when checked
-	 */
-	checkmarkIconActive?: string;
-	/**
-	 * A description below the label
-	 */
-	description?: ReactNode;
-	/**
-	 * Sizes of the checkbox label
-	 */
-	size?: 'large' | 'default' | 'compact' | 'mini' | string;
-	/**
-	 * Sizes of the checkbox
-	 */
-	checkboxSize?: 'large' | 'default' | 'compact' | 'mini' | string;
-	/**
-	 * Controls how the text is displayed: either truncated or wrapped into multiple lines
-	 */
-	textDisplayMode?: TTextDisplayMode;
-	isListItem?: boolean;
+  /**
+   * Defines custom icon to replace the check box
+   */
+  checkmarkIcon?: string;
+  /**
+   * Defines the custom icon colour to replace the check box when checked
+   */
+  checkmarkIconActive?: string;
+  /**
+   * A description below the label
+   */
+  description?: ReactNode;
+  /**
+   * Sizes of the checkbox label
+   */
+  size?: 'large' | 'default' | 'compact' | 'mini' | string;
+  /**
+   * Sizes of the checkbox
+   */
+  checkboxSize?: 'large' | 'default' | 'compact' | 'mini' | string;
+  /**
+   * Controls how the text is displayed: either truncated or wrapped into multiple lines
+   */
+  textDisplayMode?: TTextDisplayMode;
+  isListItem?: boolean;
 }
 
 // External libraries props shared between smart and dummy
 export type ISharedExternalProps = Omit<CheckboxProps, 'size'>;
 
 export type ISharedProps = ISharedOwnProps &
-	BaseCustomProps &
-	BaseCustomFormProps &
-	Omit<Omit<Omit<Omit<React.ComponentProps<'input'>, 'value'>, 'ref'>, 'enterkeyHint'>, 'size'>;
+  BaseCustomProps &
+  BaseCustomFormProps &
+  Omit<Omit<Omit<Omit<React.ComponentProps<'input'>, 'value'>, 'ref'>, 'enterkeyHint'>, 'size'>;
 
 /**
  * ---------------------------------
@@ -82,5 +82,5 @@ export interface IDummyOwnProps {}
  * ---------------------------------
  */
 export interface IHandlers {
-	// onChangeHandler: SelectProps['onChange'];
+  // onChangeHandler: SelectProps['onChange'];
 }

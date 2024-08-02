@@ -5,13 +5,13 @@ import { captionStyles } from '../styles';
 import { CaptionProps } from '../types';
 
 export const Helper = (props: CaptionProps) => {
-	const { caption, error } = props;
-	const [css] = useStyletron();
+  const { caption, error } = props;
+  const [css] = useStyletron();
 
-	return (
-		<div className={css({ ...captionStyles(props) })}>
-			{error && <MIcon icon="error" size="var(--epods--font-size-c5)" />}
-			{caption}
-		</div>
-	);
+  return (
+    <div className={css({ ...captionStyles(props) })}>
+      {error && <MIcon icon="error" size="var(--epods--font-size-c5)" />}
+      {caption}
+    </div>
+  );
 };

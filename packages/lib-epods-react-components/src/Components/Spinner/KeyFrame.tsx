@@ -1,32 +1,32 @@
-import * as React from "react";
+import * as React from 'react';
 
 interface IProps {
   name: string;
-  [key: string]: any
+  [key: string]: any;
 }
 
 export const Keyframes = (props: IProps) => {
   const toCss = (cssObject: React.CSSProperties | string) =>
-    typeof cssObject === "string"
+    typeof cssObject === 'string'
       ? cssObject
       : Object.keys(cssObject).reduce((accumulator, key) => {
-          const cssKey = key.replace(/[A-Z]/g, v => `-${v.toLowerCase()}`);
-          const cssValue = (cssObject as any)[key].toString().replace(/'/g, "");
+          const cssKey = key.replace(/[A-Z]/g, (v) => `-${v.toLowerCase()}`);
+          const cssValue = (cssObject as any)[key].toString().replace(/'/g, '');
           return `${accumulator}${cssKey}:${cssValue};`;
-        }, "");
+        }, '');
 
   return (
     <style>
       {`@keyframes ${props.name} {
         ${Object.keys(props)
-          .map(key => {
-            return ["from", "to"].includes(key)
+          .map((key) => {
+            return ['from', 'to'].includes(key)
               ? `${key} { ${toCss(props[key])} }`
               : /^_[0-9]+$/.test(key)
-              ? `${key.replace("_", "")}% { ${toCss(props[key])} }`
-              : "";
+                ? `${key.replace('_', '')}% { ${toCss(props[key])} }`
+                : '';
           })
-          .join(" ")}
+          .join(' ')}
       }`}
     </style>
   );

@@ -8,22 +8,22 @@ import { Link } from '../../Link';
 import { Star } from '../../../Icons/Star';
 
 export default {
-	title: 'Basics/Button/ThemeAndLayout/Sizes',
-	component: Button,
-	args: {
-		story: "dev" // STORYBOOK :: SEARCH AND REPLACE
-	},
-	parameters: {
-		docs: {
-			page: () => (
-				<div className="docstable">
-					<style>{playgroundStyles}</style>
-					<Primary />
-				</div>
-			),
-			source: {
-				type: 'code',
-				code: `export const Example = () => {
+  title: 'Basics/Button/ThemeAndLayout/Sizes',
+  component: Button,
+  args: {
+    story: 'dev', // STORYBOOK :: SEARCH AND REPLACE
+  },
+  parameters: {
+    docs: {
+      page: () => (
+        <div className="docstable">
+          <style>{playgroundStyles}</style>
+          <Primary />
+        </div>
+      ),
+      source: {
+        type: 'code',
+        code: `export const Example = () => {
 	return (
 		<>
 			<div className="mb-s">
@@ -62,49 +62,47 @@ export default {
 			</div>
 		</>
 	);
-};`
-			},
-		},
-	},
+};`,
+      },
+    },
+  },
 };
 
 export const Sizes = () => {
-	return (
-		<>
-			<div className="mb-s">
-				<Button size="large" className="mr-m mb-m">
-					Large
-				</Button>
-				<Button className="mr-m mb-m">
-					Default
-				</Button>
-				<Button className="mr-m mb-m" size="compact">
-					Compact
-				</Button>
-				<Button className="mr-m mb-m" size="mini">
-					Mini
-				</Button>
-			</div>
-			<div className="mb-s">
-				<Button iconBefore="arrow_forward" size="large" className="mr-m mb-m">
-					Large
-				</Button>
-				<Button iconBefore="arrow_forward" className="mr-m mb-m">
-					Default
-				</Button>
-				<Button iconBefore="arrow_forward" className="mr-m mb-m" size="compact">
-					Compact
-				</Button>
-				<Button iconBefore="arrow_forward" className="mr-m mb-m" size="mini">
-					Mini
-				</Button>
-			</div>
-			<div className="mb-s">
-				<Button iconBefore="arrow_forward" size="large" className="mr-m mb-m" aria-label="Edit" />
-				<Button iconBefore="arrow_forward" className="mr-m mb-m" aria-label="Edit" />
-				<Button iconBefore="arrow_forward" className="mr-m mb-m" size="compact" aria-label="Edit" />
-				<Button iconBefore="arrow_forward" className="mr-m mb-m" size="mini" aria-label="Edit" />
-			</div>
-		</>
-	);
+  return (
+    <>
+      <div className="mb-s">
+        <Button size="large" className="mr-m mb-m">
+          Large
+        </Button>
+        <Button className="mr-m mb-m">Default</Button>
+        <Button className="mr-m mb-m" size="compact">
+          Compact
+        </Button>
+        <Button className="mr-m mb-m" size="mini">
+          Mini
+        </Button>
+      </div>
+      <div className="mb-s">
+        <Button iconBefore="arrow_forward" size="large" className="mr-m mb-m">
+          Large
+        </Button>
+        <Button iconBefore="arrow_forward" className="mr-m mb-m">
+          Default
+        </Button>
+        <Button iconBefore="arrow_forward" className="mr-m mb-m" size="compact">
+          Compact
+        </Button>
+        <Button iconBefore="arrow_forward" className="mr-m mb-m" size="mini">
+          Mini
+        </Button>
+      </div>
+      <div className="mb-s">
+        <Button iconBefore="arrow_forward" size="large" className="mr-m mb-m" aria-label="Edit" />
+        <Button iconBefore="arrow_forward" className="mr-m mb-m" aria-label="Edit" />
+        <Button iconBefore="arrow_forward" className="mr-m mb-m" size="compact" aria-label="Edit" />
+        <Button iconBefore="arrow_forward" className="mr-m mb-m" size="mini" aria-label="Edit" />
+      </div>
+    </>
+  );
 };

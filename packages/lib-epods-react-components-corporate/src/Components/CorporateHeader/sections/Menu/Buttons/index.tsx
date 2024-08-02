@@ -6,25 +6,25 @@ import { CorporateHeaderStandardProps } from '../../../types';
 import { closedRootStyles, openedRootStyles, rootStyles } from './styles';
 
 export const CorporateHeaderMenuButtons: React.FC<CorporateHeaderStandardProps> = () => {
-	const [css] = useStyletron();
-	const menuContext = useContext(CorporateHeaderMenuContext);
-	const functionalContext = useContext(CorporateHeaderFunctionalContext);
+  const [css] = useStyletron();
+  const menuContext = useContext(CorporateHeaderMenuContext);
+  const functionalContext = useContext(CorporateHeaderFunctionalContext);
 
-	if (!menuContext || !functionalContext) {
-		throw new Error('CorporateHeaderMenu must be used within a CorporateHeader');
-	}
+  if (!menuContext || !functionalContext) {
+    throw new Error('CorporateHeaderMenu must be used within a CorporateHeader');
+  }
 
-	const { isOpened } = functionalContext;
-	const { menuButtons } = menuContext;
+  const { isOpened } = functionalContext;
+  const { menuButtons } = menuContext;
 
-	return (
-		<div
-			className={css({
-				...rootStyles,
-				...(isOpened ? openedRootStyles : closedRootStyles),
-			})}
-		>
-			{menuButtons}
-		</div>
-	);
+  return (
+    <div
+      className={css({
+        ...rootStyles,
+        ...(isOpened ? openedRootStyles : closedRootStyles),
+      })}
+    >
+      {menuButtons}
+    </div>
+  );
 };

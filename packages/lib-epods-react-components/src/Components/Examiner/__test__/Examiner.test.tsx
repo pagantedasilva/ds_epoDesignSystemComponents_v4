@@ -5,27 +5,26 @@ import { axe, toHaveNoViolations } from 'jest-axe';
 import { Examiner } from '..';
 
 describe('Examiner component', () => {
-	const ExaminerDefault = wrappedWithTheme(
-		<Examiner name="Justin Case" code='DS' data-testid="epo-examiner" letterBreak ></Examiner>
-	);
+  const ExaminerDefault = wrappedWithTheme(
+    <Examiner name="Justin Case" code="DS" data-testid="epo-examiner" letterBreak></Examiner>
+  );
 
-	afterEach(cleanup);
-	expect.extend(toHaveNoViolations);
+  afterEach(cleanup);
+  expect.extend(toHaveNoViolations);
 
-    test('has no a11y errors', async () => {
-		const { container } = render(<ExaminerDefault />);
-		const results = await axe(container);
-		expect(results).toHaveNoViolations();
-	});
+  test('has no a11y errors', async () => {
+    const { container } = render(<ExaminerDefault />);
+    const results = await axe(container);
+    expect(results).toHaveNoViolations();
+  });
 
-    test('is rendered', ()=>{
-        const { container } = render(<ExaminerDefault />);
-		expect(container).toMatchSnapshot();
-    })
-    
-	test('is rendered empty', ()=>{
-        render(<Examiner data-testid="epo-examiner" ></Examiner>);
-		expect(screen.queryByText('EXA')).not.toBeInTheDocument();
-    })
+  test('is rendered', () => {
+    const { container } = render(<ExaminerDefault />);
+    expect(container).toMatchSnapshot();
+  });
 
+  test('is rendered empty', () => {
+    render(<Examiner data-testid="epo-examiner"></Examiner>);
+    expect(screen.queryByText('EXA')).not.toBeInTheDocument();
+  });
 });
