@@ -8,7 +8,7 @@
   "scripts": {
     "install-all-ci": "npm ci && npm run lerna-ci",
     "postBootstrap-ci": "lerna run postBootstrap-ci --stream",
-    "install-all": "npm run gcloud-token && npm install && lerna bootstrap --hoist",
+    "install-all": "npm install && lerna bootstrap --hoist",
     "gcloud-token": "npm_config_registry=https://registry.npmjs.org npx google-artifactregistry-auth",
     "bootstrap": "lerna bootstrap --hoist",
     "postBootstrap": "lerna run postBootstrap --stream",
