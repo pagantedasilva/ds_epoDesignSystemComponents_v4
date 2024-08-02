@@ -3,15 +3,15 @@ import { useStyletron } from '@epo/epods-react-components/src/Themes';
 import { CardSubcomponentProps } from '../types';
 
 export const createCardSubcomponent = (styles: object, elementType = 'div') => {
-	return React.forwardRef((props: CardSubcomponentProps, ref: ForwardedRef<HTMLElement>) => {
-		const { children, className = '', overrides, ...rest } = props;
-		const [css] = useStyletron();
-		const Element = elementType;
+  return React.forwardRef((props: CardSubcomponentProps, ref: ForwardedRef<HTMLElement>) => {
+    const { children, className = '', overrides, ...rest } = props;
+    const [css] = useStyletron();
+    const Element = elementType;
 
-		return (
-			<Element className={`${css({ ...styles, ...overrides?.style })} ${className}`} {...rest} ref={ref}>
-				{children}
-			</Element>
-		);
-	});
+    return (
+      <Element className={`${css({ ...styles, ...overrides?.style })} ${className}`} {...rest} ref={ref}>
+        {children}
+      </Element>
+    );
+  });
 };

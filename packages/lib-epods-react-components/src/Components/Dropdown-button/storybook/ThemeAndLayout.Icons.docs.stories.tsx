@@ -9,47 +9,47 @@ import { DialogLogicBody } from '../../Filter/storybook/Filter.overlay.drupal.st
 import { Button } from '../../Button';
 
 export default {
-	title: 'Basics/DropdownButton/Theme and layout/Icons',
-	component: DropdownButton,
-	argTypes: {
-		theme: { table: { category: 'Theme and layout' } },
-		styleListContainer: { table: { category: 'Theme and layout' } },
-		icon: { table: { category: 'Theme and layout' } },
-		popoverPlacement: { table: { category: 'Theme and layout' } },
-		items: { table: { category: 'Content' } },
-		children: { table: { category: 'Content' } },
-		multiselect: { table: { category: 'Content' } },
-		disabled: { table: { category: 'Theme and layout' } },
-		onItemSelect: { table: { category: 'Events' }, action: 'onItemSelect' },
-	},
-	parameters: {
-		docs: {
-			source: {
-				type: 'code', // It shows all code of story not only the button definition
-			},
-			description: {
-				component: '',
-			},
-		},
-	},
+  title: 'Basics/DropdownButton/Theme and layout/Icons',
+  component: DropdownButton,
+  argTypes: {
+    theme: { table: { category: 'Theme and layout' } },
+    styleListContainer: { table: { category: 'Theme and layout' } },
+    icon: { table: { category: 'Theme and layout' } },
+    popoverPlacement: { table: { category: 'Theme and layout' } },
+    items: { table: { category: 'Content' } },
+    children: { table: { category: 'Content' } },
+    multiselect: { table: { category: 'Content' } },
+    disabled: { table: { category: 'Theme and layout' } },
+    onItemSelect: { table: { category: 'Events' }, action: 'onItemSelect' },
+  },
+  parameters: {
+    docs: {
+      source: {
+        type: 'code', // It shows all code of story not only the button definition
+      },
+      description: {
+        component: '',
+      },
+    },
+  },
 };
 
 export const Icons = () => {
-	return (
-		<DropdownButton
-			icon="mode_edit"
-			aria-label="edit"
-			theme="secondary"
-			styleListContainer={{
-				width: '300px',
-			}}
-			onItemSelect={(item: any) => console.log('selected item', item)}
-			items={[
-				{ label: 'Item One', icon: 'mode_edit', colorIcon: 'var(--epods--color-signal-error-text)' },
-				{ label: 'Item Two', icon: 'search' },
-				{ label: 'Item Three', icon: false },
-				{ label: 'Item Four', icon: false },
-			]}
-		/>
-	);
+  return (
+    <DropdownButton
+      icon="mode_edit"
+      aria-label="edit"
+      theme="secondary"
+      styleListContainer={{
+        width: '300px',
+      }}
+      onItemSelect={(item: any) => console.log('selected item', item)}
+      items={[
+        { label: 'Item One', icon: 'mode_edit', colorIcon: 'var(--epods--color-signal-error-text)' },
+        { label: 'Item Two', icon: 'search' },
+        { label: 'Item Three', icon: false },
+        { label: 'Item Four', icon: false },
+      ]}
+    />
+  );
 };

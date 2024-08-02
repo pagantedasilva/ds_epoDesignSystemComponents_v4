@@ -7,36 +7,35 @@ import { CardSubcomponentProps } from '../../../CardSubcomponents/types';
 import { Tag } from '../../../Tag';
 
 export default {
-	title: 'Cards/Promotion Card/Basic',
-	component: ContentCard,
+  title: 'Cards/Promotion Card/Basic',
+  component: ContentCard,
 };
 
 export const _Basic = ({ ...args }: CardSubcomponentProps) => {
-	return (
-		<ContentCard {...args}>
-			<ContentCardTag>Page</ContentCardTag>
-			<StorybookImageMock />
-			<ContentCardContent>
-				<CardTitleSubcomponent>Report on e-GCC meeting</CardTitleSubcomponent>
-				<CardTextSubcomponent>
-					Presentation of the film ”Exploring Art at the European Patent Office” & night tours on art in the
-					...
-				</CardTextSubcomponent>
-				<ContentCardTagSection>
-					<Tag className="m-0" closeable={false}>
-						2023
-					</Tag>
-					<Tag className="m-0" closeable={false}>
-						Statistics
-					</Tag>
-					<Tag className="m-0" closeable={false}>
-						Tag 3
-					</Tag>
-					<Tag className="m-0" closeable={false}>
-						Tag 4
-					</Tag>
-				</ContentCardTagSection>
-			</ContentCardContent>
-		</ContentCard>
-	);
+  return (
+    <ContentCard {...args}>
+      <ContentCardTag>Page</ContentCardTag>
+      <StorybookImageMock />
+      <ContentCardContent>
+        <CardTitleSubcomponent>Report on e-GCC meeting</CardTitleSubcomponent>
+        <CardTextSubcomponent>
+          Presentation of the film ”Exploring Art at the European Patent Office” & night tours on art in the ...
+        </CardTextSubcomponent>
+        <ContentCardTagSection>
+          <Tag className="m-0" closeable={false}>
+            2023
+          </Tag>
+          <Tag className="m-0" closeable={false}>
+            Statistics
+          </Tag>
+          <Tag className="m-0" closeable={false}>
+            Tag 3
+          </Tag>
+          <Tag className="m-0" closeable={false}>
+            Tag 4
+          </Tag>
+        </ContentCardTagSection>
+      </ContentCardContent>
+    </ContentCard>
+  );
 };

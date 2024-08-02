@@ -6,51 +6,51 @@ import { ReactNode } from 'react';
  * ----------------------------------
  */
 interface ISharedOwnProps {
-	// Custom props shared between smart and dummy
-	/**
-	 * List of current actions and previous actions to display in the history
-	 */
-	history: HistoryEvents;
-	/**
-	 * Time of access in unix time or as a Date
-	 */
-	accessTime: number | Date;
-	/**
-	 * Function to execute when sorting
-	 */
-	onSortOrder: (sortOrder: SortOrder) => void;
-	/**
-	 * Initial sort direction
-	 */
-	sortOrderDirection: SortOrder;
-	/**
-	 * Initial expansion mode
-	 */
-	expanded: boolean;
-	/**
-	 * Function to execute when changing expanded state
-	 */
-	onToggle: () => void;
-	/**
-	 * Title of the history 'Previous actions' by default
-	 */
-	historyTitle?: string;
-	/**
-	 * The action status details of the 'Previous actions'
-	 */
-	actionStatusDetails?: any;
-	/**
-	 * Adding new custom action components 'Previous actions'
-	 */
-	customActionComponents?: CustomActionComponents;
-	/**
-	 * Renders a new component inside the 'Previous actions' body
-	 */
-	enhancedHistoryBody?: EnhancedHistoryBodyType;
-	/**
-	 * Specify how many lines the comment should have before collapsing and showing a 'Show More' link
-	 */
-	numberOfLinesForComment?: number;
+  // Custom props shared between smart and dummy
+  /**
+   * List of current actions and previous actions to display in the history
+   */
+  history: HistoryEvents;
+  /**
+   * Time of access in unix time or as a Date
+   */
+  accessTime: number | Date;
+  /**
+   * Function to execute when sorting
+   */
+  onSortOrder: (sortOrder: SortOrder) => void;
+  /**
+   * Initial sort direction
+   */
+  sortOrderDirection: SortOrder;
+  /**
+   * Initial expansion mode
+   */
+  expanded: boolean;
+  /**
+   * Function to execute when changing expanded state
+   */
+  onToggle: () => void;
+  /**
+   * Title of the history 'Previous actions' by default
+   */
+  historyTitle?: string;
+  /**
+   * The action status details of the 'Previous actions'
+   */
+  actionStatusDetails?: any;
+  /**
+   * Adding new custom action components 'Previous actions'
+   */
+  customActionComponents?: CustomActionComponents;
+  /**
+   * Renders a new component inside the 'Previous actions' body
+   */
+  enhancedHistoryBody?: EnhancedHistoryBodyType;
+  /**
+   * Specify how many lines the comment should have before collapsing and showing a 'Show More' link
+   */
+  numberOfLinesForComment?: number;
 }
 
 type ISharedExternalProps = {}; // External libraries props shared between smart and dummy
@@ -94,68 +94,68 @@ interface IDummyOwnProps {}
 export interface IHandlers {}
 
 export interface HistoryEvent {
-	id: string;
-	type: string;
-	author: any;
-	creationTime: Date | string;
-	comment: string;
-	dissenting?: boolean | null | undefined;
-	isGeneratedBySystem: boolean;
-	action?: string | null | undefined;
-	taskKey?: string | null | undefined;
-	sort?: SortOrder;
-	viewed?: Date;
-	isCurrentUser?: boolean | null | undefined;
-	actionStatusDetails?: any;
-	customActionComponents?: CustomActionComponents;
-	actionData?: any;
-	enhancedHistoryBody?: EnhancedHistoryBodyType;
-	enhancedHistoryBodyProps?: any;
+  id: string;
+  type: string;
+  author: any;
+  creationTime: Date | string;
+  comment: string;
+  dissenting?: boolean | null | undefined;
+  isGeneratedBySystem: boolean;
+  action?: string | null | undefined;
+  taskKey?: string | null | undefined;
+  sort?: SortOrder;
+  viewed?: Date;
+  isCurrentUser?: boolean | null | undefined;
+  actionStatusDetails?: any;
+  customActionComponents?: CustomActionComponents;
+  actionData?: any;
+  enhancedHistoryBody?: EnhancedHistoryBodyType;
+  enhancedHistoryBodyProps?: any;
 }
 
 export interface ExtendedHistoryEvent extends HistoryEvent {
-	numberOfLinesForComment?: number;
+  numberOfLinesForComment?: number;
 }
 
 export interface HistoryProps extends HistorySort {
-	history: HistoryEvents;
-	expanded: boolean;
-	onToggle: () => void;
-	accessTime: number;
-	historyTitle?: string;
-	actionStatusDetails?: any;
-	customActionComponents?: CustomActionComponents;
-	enhancedHistoryBody?: EnhancedHistoryBodyType;
-	numberOfLinesForComment?: number;
+  history: HistoryEvents;
+  expanded: boolean;
+  onToggle: () => void;
+  accessTime: number;
+  historyTitle?: string;
+  actionStatusDetails?: any;
+  customActionComponents?: CustomActionComponents;
+  enhancedHistoryBody?: EnhancedHistoryBodyType;
+  numberOfLinesForComment?: number;
 }
 
 export interface HistoryEvents {
-	currentAction: HistoryAction | null;
-	pastActions: HistoryAction[];
-	totalCount: number;
+  currentAction: HistoryAction | null;
+  pastActions: HistoryAction[];
+  totalCount: number;
 }
 
 export interface HistoryAction {
-	id: string;
-	processName: string;
-	entryList: HistoryEvent[];
+  id: string;
+  processName: string;
+  entryList: HistoryEvent[];
 }
 
 export interface HistoryHeaderActions extends HistorySort {
-	className?: string;
-	onToggle: () => void;
-	isHistoryExpanded: boolean;
+  className?: string;
+  onToggle: () => void;
+  isHistoryExpanded: boolean;
 }
 
 export type SortOrder = 'asc' | 'desc';
 
 export interface HistorySort {
-	onSortOrder: (sortDirection: SortOrder) => void;
-	sortOrderDirection: SortOrder;
+  onSortOrder: (sortDirection: SortOrder) => void;
+  sortOrderDirection: SortOrder;
 }
 
 export interface CustomActionComponents {
-	[key: string]: ReactNode;
+  [key: string]: ReactNode;
 }
 
 export type EnhancedHistoryBodyType = React.ReactNode;

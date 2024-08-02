@@ -6,5 +6,5 @@ import { View } from './view';
 type EpoType = ISmartProps & withPermissionsProps;
 
 export const Link = (props: EpoType & IOpenInterface) => {
-	return <View {...props} />;
+  return <View {...props} />;
 };

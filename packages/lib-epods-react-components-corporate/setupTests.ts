@@ -6,11 +6,11 @@ import '@testing-library/jest-dom/extend-expect';
 Enzyme.configure({ adapter: new Adapter() });
 
 document.createRange = () => ({
-	setStart: () => {},
-	setEnd: () => {},
-	// @ts-ignore
-	commonAncestorContainer: {
-		nodeName: 'BODY',
-		ownerDocument: document,
-	},
+  setStart: () => {},
+  setEnd: () => {},
+  // @ts-ignore
+  commonAncestorContainer: {
+    nodeName: 'BODY',
+    ownerDocument: document,
+  },
 });

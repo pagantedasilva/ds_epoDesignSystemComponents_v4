@@ -8,21 +8,21 @@ import { Link } from '../../Link';
 import { Star } from '../../../Icons/Star';
 
 export default {
-	title: 'Drupal/Basics/Button/Phantom',
-	component: Button,
+  title: 'Drupal/Basics/Button/Phantom',
+  component: Button,
 
-	parameters: {
-		epo: 'drupal-playground',
-		docs: {
-			page: () => (
-				<div className="docstable">
-					<style>{playgroundStyles}</style>
-					<Primary />
-				</div>
-			),
-			source: {
-				type: 'code',
-				code: `export const Example = () => {
+  parameters: {
+    epo: 'drupal-playground',
+    docs: {
+      page: () => (
+        <div className="docstable">
+          <style>{playgroundStyles}</style>
+          <Primary />
+        </div>
+      ),
+      source: {
+        type: 'code',
+        code: `export const Example = () => {
 	return (
 		<>
 			<div className="mb-m">
@@ -42,30 +42,30 @@ export default {
 			</div>
 		</>
 	);
-};`
-			},
-		},
-	},
+};`,
+      },
+    },
+  },
 };
 
 export const Example = () => {
-	return (
-		<>
-			<div className="mb-m">
-				<Button theme="tertiary-phantom" startEnhancer={<Star size="small" />}>
-					Favourites
-				</Button>
-			</div>
-			<div className="mb-m">
-				<Button theme="tertiary-phantom" iconBefore="search">
-					Search
-				</Button>
-			</div>
-			<div className="mb-m">
-				<Button className="mr-s" iconBefore="person" theme="tertiary-phantom">
-					User
-				</Button>
-			</div>
-		</>
-	);
+  return (
+    <>
+      <div className="mb-m">
+        <Button theme="tertiary-phantom" startEnhancer={<Star size="small" />}>
+          Favourites
+        </Button>
+      </div>
+      <div className="mb-m">
+        <Button theme="tertiary-phantom" iconBefore="search">
+          Search
+        </Button>
+      </div>
+      <div className="mb-m">
+        <Button className="mr-s" iconBefore="person" theme="tertiary-phantom">
+          User
+        </Button>
+      </div>
+    </>
+  );
 };

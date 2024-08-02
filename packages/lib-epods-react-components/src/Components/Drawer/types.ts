@@ -8,31 +8,31 @@ import { BaseCustomProps } from '../../Utilities/types/SharedProps';
  * ----------------------------------
  */
 export interface ISharedOwnProps {
-	/**
-	 * Title on the top
-	 */
-	maintitle?: ReactNode;
-	/**
-	 * Subtitle on the top
-	 */
-	subtitle?: ReactNode;
-	/**
-	 * Adds a margin on the top, for the content and the close button
-	 */
-	offset?: string;
-	/**
-	 * Sets the z-index attribute
-	 */
-	zIndex?: number;
-	/**
-	 * Remove paddings for full width content like navigation lists
-	 */
-	noLateralMargins?: boolean;
-	dettachable?: boolean;
-	/**
-	 * Disable tooltip of clear input
-	 */
-	disableClearTooltip?: boolean;
+  /**
+   * Title on the top
+   */
+  maintitle?: ReactNode;
+  /**
+   * Subtitle on the top
+   */
+  subtitle?: ReactNode;
+  /**
+   * Adds a margin on the top, for the content and the close button
+   */
+  offset?: string;
+  /**
+   * Sets the z-index attribute
+   */
+  zIndex?: number;
+  /**
+   * Remove paddings for full width content like navigation lists
+   */
+  noLateralMargins?: boolean;
+  dettachable?: boolean;
+  /**
+   * Disable tooltip of clear input
+   */
+  disableClearTooltip?: boolean;
 }
 
 type ISharedExternalProps = DrawerProps; // External libraries props shared between smart and dummy
@@ -73,5 +73,5 @@ export interface IDummyOwnProps {}
  * ---------------------------------
  */
 export interface IHandlers {
-	// onChangeHandler: SelectProps['onChange'];
+  // onChangeHandler: SelectProps['onChange'];
 }

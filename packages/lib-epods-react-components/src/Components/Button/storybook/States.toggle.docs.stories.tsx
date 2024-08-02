@@ -7,22 +7,22 @@ import { TButton } from '..';
 import { OpenInNew } from '../../../Icons/OpenInNew';
 
 export default {
-	title: 'Basics/Button/States/Toggle',
-	component: Button,
-	args: {
-		story: "dev" // STORYBOOK :: SEARCH AND REPLACE
-	},
-	parameters: {
-		docs: {
-			page: () => (
-				<div className="docstable">
-					<style>{playgroundStyles}</style>
-					<Primary />
-				</div>
-			),
-			source: {
-				type: 'code',
-				code: `export const Example = () => {
+  title: 'Basics/Button/States/Toggle',
+  component: Button,
+  args: {
+    story: 'dev', // STORYBOOK :: SEARCH AND REPLACE
+  },
+  parameters: {
+    docs: {
+      page: () => (
+        <div className="docstable">
+          <style>{playgroundStyles}</style>
+          <Primary />
+        </div>
+      ),
+      source: {
+        type: 'code',
+        code: `export const Example = () => {
 	return (
 		<>
 			<Button theme="toggle" className="mr-m mb-m">
@@ -33,21 +33,21 @@ export default {
 			</Button>
 		</>
 	);
-};`
-			},
-		},
-	},
+};`,
+      },
+    },
+  },
 };
 
 export const Toggle = () => {
-	return (
-		<>
-			<Button theme="toggle" className="mr-m mb-m">
-				Closed
-			</Button>
-			<Button theme="toggle" className="mr-m mb-m" isSelected>
-				Open
-			</Button>
-		</>
-	);
+  return (
+    <>
+      <Button theme="toggle" className="mr-m mb-m">
+        Closed
+      </Button>
+      <Button theme="toggle" className="mr-m mb-m" isSelected>
+        Open
+      </Button>
+    </>
+  );
 };

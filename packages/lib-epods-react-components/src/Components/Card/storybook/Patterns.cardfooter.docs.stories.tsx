@@ -10,20 +10,20 @@ import { MIcon } from '../../Icon';
 import { Badge } from '../../Badge';
 
 export default {
-	title: 'Information/Card/Patterns/Footer',
-	component: Card,
+  title: 'Information/Card/Patterns/Footer',
+  component: Card,
 
-	parameters: {
-		docs: {
-			page: () => (
-				<div className="docstable">
-					<style>{playgroundStyles}</style>
-					<Primary />
-				</div>
-			),
-			source: {
-				type: 'code',
-				code: `export const Example = () => {
+  parameters: {
+    docs: {
+      page: () => (
+        <div className="docstable">
+          <style>{playgroundStyles}</style>
+          <Primary />
+        </div>
+      ),
+      source: {
+        type: 'code',
+        code: `export const Example = () => {
 	const no = 3;
 	const arr = new Array(no - 1).fill(true, 0, no - 1);
 
@@ -44,33 +44,30 @@ export default {
 			</Card>
 		</div>
 	);
-};`
-			},
-		},
-	},
+};`,
+      },
+    },
+  },
 };
 
 export const Footer = () => {
-	const no = 3;
-	const arr = new Array(no - 1).fill(true, 0, no - 1);
+  const no = 3;
+  const arr = new Array(no - 1).fill(true, 0, no - 1);
 
-	return (
-		<div
-			className="p-m my-0"
-			style={{ height: '250px', width: '500px' }}
-		>
-			<Card header="Card header">
-				<PlaceholderComponent className="mt-0 mb-0" />
-				<CardFooter>
-					<Button theme="tertiary">Button</Button>
-					<div>
-						<Button theme="secondary" className="mr-s">Button</Button>
-						<Button theme="primary">Button</Button>
-					</div>
-				</CardFooter>
-			</Card>
-		</div>
-	);
+  return (
+    <div className="p-m my-0" style={{ height: '250px', width: '500px' }}>
+      <Card header="Card header">
+        <PlaceholderComponent className="mt-0 mb-0" />
+        <CardFooter>
+          <Button theme="tertiary">Button</Button>
+          <div>
+            <Button theme="secondary" className="mr-s">
+              Button
+            </Button>
+            <Button theme="primary">Button</Button>
+          </div>
+        </CardFooter>
+      </Card>
+    </div>
+  );
 };
-
-

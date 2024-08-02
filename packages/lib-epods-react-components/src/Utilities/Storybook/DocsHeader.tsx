@@ -1,70 +1,70 @@
-import React from "react";
-import { useDecorator } from './decoratorContext'
+import React from 'react';
+import { useDecorator } from './decoratorContext';
 import { Button } from '../../Components/Button';
 import { Tabs } from '../../Components/Tabs';
 import { TrackChanges } from '../../Icons/TrackChanges';
 import { Help } from '../../Icons/Help';
 import { Info } from '../../Icons/Info';
-import { C6 } from "../../Components/Typography";
-import { Link } from "../../Components/Link";
-import { StatefulPopover } from "../../Components/Popover";
-import { DrupalImg, FigmaImg, GitHubImg } from "./Images/logos";
-import { useStyletron } from "styletron-react";
-
+import { C6 } from '../../Components/Typography';
+import { Link } from '../../Components/Link';
+import { StatefulPopover } from '../../Components/Popover';
+import { DrupalImg, FigmaImg, GitHubImg } from './Images/logos';
+import { useStyletron } from 'styletron-react';
 
 export const SubHeaderContainer = (props: any) => {
-    const [css]: any = useStyletron();
-    const { size = 'default' } = props;
-    const _size: any = {
-        mini: '35px',
-        compact: '45px',
-        default: '55px',
-        large: '65px',
-    };
-    return (
-        <div
-            className={`${css({
-                backgroundColor: 'var(--epods--color-bg-heading)',
-                borderBottom: '1px solid var(--epods--color-border-light)',
-                height: _size[size],
-                display: 'flex',
-                alignItems: 'center',
-            })} ${props.className} `}
-        >
-            {props.children}
-        </div>
-    );
+  const [css]: any = useStyletron();
+  const { size = 'default' } = props;
+  const _size: any = {
+    mini: '35px',
+    compact: '45px',
+    default: '55px',
+    large: '65px',
+  };
+  return (
+    <div
+      className={`${css({
+        backgroundColor: 'var(--epods--color-bg-heading)',
+        borderBottom: '1px solid var(--epods--color-border-light)',
+        height: _size[size],
+        display: 'flex',
+        alignItems: 'center',
+      })} ${props.className} `}
+    >
+      {props.children}
+    </div>
+  );
 };
 
 const WithPopover = ({ content, ...args }: any) => {
-    return (
-        <StatefulPopover
-            content={content}
-            placement='bottom'
-            inverted
-            overrides={{
-                Body: {
-                    style: {
-                        boxShadow: 'var(--epods--box-shadow-third-bottom)'
-                    }
-                }
-            }}>
-            <Button {...args}></Button>
-        </StatefulPopover>
-    );
+  return (
+    <StatefulPopover
+      content={content}
+      placement="bottom"
+      inverted
+      overrides={{
+        Body: {
+          style: {
+            boxShadow: 'var(--epods--box-shadow-third-bottom)',
+          },
+        },
+      }}
+    >
+      <Button {...args}></Button>
+    </StatefulPopover>
+  );
 };
 
 export const UtilityComponent = ({ infoDescription }: any) => {
-    const defaultConfig = {
-        info: false,
-        changelog: false,
-    };
-    const [activeKeyDrawer, setActiveKeyDrawer] = React.useState(defaultConfig);
-    const { dispatch } = useDecorator();
+  const defaultConfig = {
+    info: false,
+    changelog: false,
+  };
+  const [activeKeyDrawer, setActiveKeyDrawer] = React.useState(defaultConfig);
+  const { dispatch } = useDecorator();
 
-    return (
-        <div style={{ display: 'flex', alignItems: 'center', height: '100%' }}>
-            {/* <WithPopover
+  return (
+    <div style={{ display: 'flex', alignItems: 'center', height: '100%' }}>
+      {/* <WithPopover
                 theme="toggle-phantom"
                 className="ml-xs"
                 size="compact"
@@ -104,7 +104,7 @@ export const UtilityComponent = ({ infoDescription }: any) => {
                     </div>
                 </div>}
             /> */}
-            {/* <Button
+      {/* <Button
                 theme="toggle-phantom"
                 className="ml-xs"
                 size="compact"
@@ -126,65 +126,63 @@ export const UtilityComponent = ({ infoDescription }: any) => {
                     setActiveKeyDrawer({ ...activeKeyDrawer, info: !activeKeyDrawer.info })
                 }}
             /> */}
-            {/* <ThemeSwitcher
+      {/* <ThemeSwitcher
                 className="ml-s"
                 size="compact" /> */}
-        </div>
-    );
+    </div>
+  );
 };
 
 export const HeaderMenu = (props: any) => {
-    const { dispatch } = useDecorator();
-    const [_activeKey, setActiveKey] = React.useState<React.Key>(0);
-    const handleChange = (tabIndex: number) => {
-        setActiveKey(tabIndex);
-        if (tabIndex == 0) {
-
-            dispatch({ type: 'playground' });
-        }
-        if (tabIndex == 1) {
-
-            dispatch({ type: 'examples' });
-        }
-        if (tabIndex == 2) {
-            dispatch({ type: 'API' });
-        }
-        if (tabIndex == 3) {
-            dispatch({ type: 'overrides' });
-        }
+  const { dispatch } = useDecorator();
+  const [_activeKey, setActiveKey] = React.useState<React.Key>(0);
+  const handleChange = (tabIndex: number) => {
+    setActiveKey(tabIndex);
+    if (tabIndex == 0) {
+      dispatch({ type: 'playground' });
     }
+    if (tabIndex == 1) {
+      dispatch({ type: 'examples' });
+    }
+    if (tabIndex == 2) {
+      dispatch({ type: 'API' });
+    }
+    if (tabIndex == 3) {
+      dispatch({ type: 'overrides' });
+    }
+  };
 
-    return (
-        <Tabs
-            size="mini"
-            activeKey={_activeKey}
-            onChange={({ activeKey }: any) => {
-                handleChange(activeKey);
-            }}
-            className="h-100"
-            overrides={{
-                TabList: {
-                    style: {
-                        height: 'calc(100% - 0px)'
-                    }
-                },
-                TabBorder: {
-                    style: {
-                        display: 'none'
-                    }
-                }
-            }}
-            items={[
-                {
-                    value: '0',
-                    title: 'Playground',
-                },
-                {
-                    value: '1',
-                    title: 'Examples',
-                    disabled: props.examplesJson?.length == 0 ? true : false
-                },
-                /* {
+  return (
+    <Tabs
+      size="mini"
+      activeKey={_activeKey}
+      onChange={({ activeKey }: any) => {
+        handleChange(activeKey);
+      }}
+      className="h-100"
+      overrides={{
+        TabList: {
+          style: {
+            height: 'calc(100% - 0px)',
+          },
+        },
+        TabBorder: {
+          style: {
+            display: 'none',
+          },
+        },
+      }}
+      items={[
+        {
+          value: '0',
+          title: 'Playground',
+        },
+        {
+          value: '1',
+          title: 'Examples',
+          disabled: props.examplesJson?.length == 0 ? true : false,
+        },
+        /* {
                     value: '2',
                     title: 'API',
                 },
@@ -192,27 +190,29 @@ export const HeaderMenu = (props: any) => {
                     value: '3',
                     title: 'Overrides',
                 }, */
-            ]}
-        ></Tabs>
-    );
+      ]}
+    ></Tabs>
+  );
 };
 
 export const HeaderElement = ({ onGlobalMenu, componentName, mode, infoDescription, examplesJson, ...args }: any) => {
-    const [css]: any = useStyletron();
-    return (
-        <SubHeaderContainer
-            /* appName={componentName}
+  const [css]: any = useStyletron();
+  return (
+    <SubHeaderContainer
+      /* appName={componentName}
             leftSide={mode != 'page' && <HeaderMenu />}
             globalMenu={mode != 'page'}
             onClickGlobalMenu={(e: any) => onGlobalMenu(e)}
             rightSide={<UtilityComponent infoDescription={infoDescription} />} */
-            zIndex={9999}
-            size="compact"
-            className={"justify-content-between px-m " + css({backgroundColor: '#f8f9fa !important'})}
-        >
-            {/* <div><h4>{componentName}</h4></div> */}
-            <div className="h-100">{mode != 'page' && <HeaderMenu examplesJson={examplesJson} />}</div>
-            <div><UtilityComponent infoDescription={infoDescription} /></div>
-        </SubHeaderContainer>
-    )
+      zIndex={9999}
+      size="compact"
+      className={'justify-content-between px-m ' + css({ backgroundColor: '#f8f9fa !important' })}
+    >
+      {/* <div><h4>{componentName}</h4></div> */}
+      <div className="h-100">{mode != 'page' && <HeaderMenu examplesJson={examplesJson} />}</div>
+      <div>
+        <UtilityComponent infoDescription={infoDescription} />
+      </div>
+    </SubHeaderContainer>
+  );
 };

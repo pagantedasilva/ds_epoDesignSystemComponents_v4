@@ -12,10 +12,7 @@ interface Props {
 export function Wrapper({ children, center, style }: Props) {
   const [css] = useStyletron();
   return (
-    <div
-      className={css(wrapperStyles({ center }))}
-      style={style}
-    >
+    <div className={css(wrapperStyles({ center }))} style={style}>
       {children}
     </div>
   );

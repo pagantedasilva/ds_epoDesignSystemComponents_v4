@@ -4,24 +4,24 @@ import { dataCars, data, leads, sales, scrollData } from '../exampleData';
 import { DataTable } from '..';
 
 export default {
-	title: 'Information/DataTable/ThemeAndLayout/Stripped',
-	component: DataTable,
-	parameters: {
-		docs: {
-			description: {
-				component: '',
-			},
-		},
-	},
+  title: 'Information/DataTable/ThemeAndLayout/Stripped',
+  component: DataTable,
+  parameters: {
+    docs: {
+      description: {
+        component: '',
+      },
+    },
+  },
 };
 
 export const Stripped = () => {
-	return (
-		<DataTable value={dataCars} stripped className="m-s">
-			<Column field="vin" header="Vin" style={{ width: '240px' }} />
-			<Column field="year" header="Year" style={{ width: '240px' }} />
-			<Column field="brand" header="Brand" style={{ width: '240px' }} />
-			<Column field="color" header="Color" />
-		</DataTable>
-	);
+  return (
+    <DataTable value={dataCars} stripped className="m-s">
+      <Column field="vin" header="Vin" style={{ width: '240px' }} />
+      <Column field="year" header="Year" style={{ width: '240px' }} />
+      <Column field="brand" header="Brand" style={{ width: '240px' }} />
+      <Column field="color" header="Color" />
+    </DataTable>
+  );
 };
