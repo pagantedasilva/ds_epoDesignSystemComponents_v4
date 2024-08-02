@@ -3,11 +3,11 @@ import React from 'react';
 import { PopoverProps } from './types';
 
 export const Popover = React.forwardRef((props: PopoverProps, ref) => {
-	const { id, ...rest } = props;
+  const { id, ...rest } = props;
 
-	return (
-		<>
-			<BasePopover {...rest} id={id} ref={ref} inverted />
-		</>
-	);
+  return (
+    <>
+      <BasePopover {...rest} id={id} ref={ref} inverted />
+    </>
+  );
 });

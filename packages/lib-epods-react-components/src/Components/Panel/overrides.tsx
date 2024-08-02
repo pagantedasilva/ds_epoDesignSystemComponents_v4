@@ -10,36 +10,36 @@ import { PanelContainerStyles, panelContentStyles, panelHeaderStyles } from './s
 import { IDummyProps } from './types';
 
 export const PanelOverrides = (props: IDummyProps) => {
-	const HTMLAttrs = getHTMLAttributes(props);
+  const HTMLAttrs = getHTMLAttributes(props);
 
-	const StyledIconOverrides: StyletronComponent<any> = styled('div', ({ $theme }: any) => {
-		return {
-			marginRight: $theme.panel.panelHeaderIconMarginRight,
-		};
-	});
+  const StyledIconOverrides: StyletronComponent<any> = styled('div', ({ $theme }: any) => {
+    return {
+      marginRight: $theme.panel.panelHeaderIconMarginRight,
+    };
+  });
 
-	const StyledMIcon: StyletronComponent<any> = styled(MIcon, () => {
-		return {
-			verticalAlign: 'bottom',
-		};
-	});
+  const StyledMIcon: StyletronComponent<any> = styled(MIcon, () => {
+    return {
+      verticalAlign: 'bottom',
+    };
+  });
 
-	const uniqueIdHeader = `panel-header-${useUID()}`;
-	const uniqueIdContent = `panel-content-${useUID()}`;
+  const uniqueIdHeader = `panel-header-${useUID()}`;
+  const uniqueIdContent = `panel-content-${useUID()}`;
 
-	return {
-		PanelContainer: {
-			...PanelContainerStyles(props),
-			props: {
-				'data-epo': `epo-panel-${meta.version}`,
-				part: `epo-panel-${meta.version}`,
-				$as: props.accordionList ? 'li' : 'div',
-				id: props.id,
-				...HTMLAttrs.dataProps,
-				className: props.className,
-				...getBaseCustomProps(props),
-			},
-		},
+  return {
+    PanelContainer: {
+      ...PanelContainerStyles(props),
+      props: {
+        'data-epo': `epo-panel-${meta.version}`,
+        part: `epo-panel-${meta.version}`,
+        $as: props.accordionList ? 'li' : 'div',
+        id: props.id,
+        ...HTMLAttrs.dataProps,
+        className: props.className,
+        ...getBaseCustomProps(props),
+      },
+    },
 
 		Header: {
 			style: ({ $theme, $isFocused, $expanded }: any) => {

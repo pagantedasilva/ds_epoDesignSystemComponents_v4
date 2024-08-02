@@ -9,9 +9,9 @@ export type PanelProps = ISmartProps;
 export type StatefulPanelProps = ISmartProps & _StatefulPanelProps;
 
 export const StatefulPanel = (props: ISmartProps & StatefulPanelProps) => {
-	return <StatefulViewPanel {...props} />;
+  return <StatefulViewPanel {...props} />;
 };
 
 export const Panel = React.forwardRef((props: ISmartProps, ref: any) => {
-	return <ViewPanel ref={ref} {...props} />;
+  return <ViewPanel ref={ref} {...props} />;
 });

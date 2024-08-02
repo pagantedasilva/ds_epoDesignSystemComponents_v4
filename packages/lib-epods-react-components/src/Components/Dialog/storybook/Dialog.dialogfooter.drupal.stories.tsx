@@ -7,20 +7,20 @@ import { PlaceholderComponent, playgroundStyles } from '../../../Utilities/utils
 import { Link } from '../../Link';
 
 export default {
-	title: 'Drupal/Overlays/Dialog/DialogFooter',
-	component: Dialog,
-	parameters: {
-		epo: 'drupal-playground',
-		docs: {
-			page: () => (
-				<div className="docstable">
-					<style>{playgroundStyles}</style>
-					<Primary />
-				</div>
-			),
-			source: {
-				type: 'code',
-				code: `export const Example = () => {
+  title: 'Drupal/Overlays/Dialog/DialogFooter',
+  component: Dialog,
+  parameters: {
+    epo: 'drupal-playground',
+    docs: {
+      page: () => (
+        <div className="docstable">
+          <style>{playgroundStyles}</style>
+          <Primary />
+        </div>
+      ),
+      source: {
+        type: 'code',
+        code: `export const Example = () => {
 	const [isOpen, setIsOpen] = useState(false);
 	return (
 		<div className="p-m" style={{ height: '250px' }}>
@@ -36,28 +36,32 @@ export default {
 			</Dialog>
 		</div>
 	);
-};`
-			}
-		},
-	},
+};`,
+      },
+    },
+  },
 };
 
 export const Example = () => {
-	const [isOpenFooter, setIsOpenFooter] = useState(false);
-	return (
-		<div className="p-m" style={{ height: '250px' }}>
-			<Button onClick={() => setIsOpenFooter(true)}>Open dialog</Button>
-			<Dialog header="Dialog header title" isOpen={isOpenFooter} onClose={() => setIsOpenFooter(false)}
-				autofocus={false}
-				focusLock={false}>
-				<PlaceholderComponent />
-				<DialogFooter>
-					<Link as="button" onClick={() => setIsOpenFooter(false)} className="mr-auto">
-						Read more
-					</Link>
-					<Button onClick={() => setIsOpenFooter(false)}>Next</Button>
-				</DialogFooter>
-			</Dialog>
-		</div>
-	);
+  const [isOpenFooter, setIsOpenFooter] = useState(false);
+  return (
+    <div className="p-m" style={{ height: '250px' }}>
+      <Button onClick={() => setIsOpenFooter(true)}>Open dialog</Button>
+      <Dialog
+        header="Dialog header title"
+        isOpen={isOpenFooter}
+        onClose={() => setIsOpenFooter(false)}
+        autofocus={false}
+        focusLock={false}
+      >
+        <PlaceholderComponent />
+        <DialogFooter>
+          <Link as="button" onClick={() => setIsOpenFooter(false)} className="mr-auto">
+            Read more
+          </Link>
+          <Button onClick={() => setIsOpenFooter(false)}>Next</Button>
+        </DialogFooter>
+      </Dialog>
+    </div>
+  );
 };

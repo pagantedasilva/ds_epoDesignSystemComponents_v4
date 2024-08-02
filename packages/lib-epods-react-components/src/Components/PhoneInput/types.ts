@@ -3,38 +3,38 @@ import { BaseCustomFormProps, BaseCustomProps } from '../../Utilities/types/Shar
 
 // Dummy and Smart shared props
 export interface ISharedOwnProps {
-	/**
-	 * An icon rendered at the start of the input
-	 */
-	iconBefore?: string;
-	/**
-	 * An icon rendered at the end of the input
-	 */
-	iconAfter?: string;
-	/**
-	 * Renders component in readonly state
-	 */
-	readOnly?: boolean;
-	/**
-	 * Sets the className property
-	 */
-	className?: string;
-	/**
-	 * Sets the tabindex attribute
-	 */
-	tabIndex?: number;
-	/**
-	 * Warning
-	 */
-	warning?: boolean;
-	/**
-	 * Size
-	 */
-	size?: 'mini' | 'compact' | 'default' | 'large' | undefined;
-	/**
-	 * Displays the flag of the country
-	 */
-	withFlag?: boolean;
+  /**
+   * An icon rendered at the start of the input
+   */
+  iconBefore?: string;
+  /**
+   * An icon rendered at the end of the input
+   */
+  iconAfter?: string;
+  /**
+   * Renders component in readonly state
+   */
+  readOnly?: boolean;
+  /**
+   * Sets the className property
+   */
+  className?: string;
+  /**
+   * Sets the tabindex attribute
+   */
+  tabIndex?: number;
+  /**
+   * Warning
+   */
+  warning?: boolean;
+  /**
+   * Size
+   */
+  size?: 'mini' | 'compact' | 'default' | 'large' | undefined;
+  /**
+   * Displays the flag of the country
+   */
+  withFlag?: boolean;
 }
 
 // External libraries props shared between smart and dummy
@@ -76,5 +76,5 @@ export interface IDummyOwnProps {}
  * ---------------------------------
  */
 export interface IHandlers {
-	// onChangeHandler: SelectProps['onChange'];
+  // onChangeHandler: SelectProps['onChange'];
 }

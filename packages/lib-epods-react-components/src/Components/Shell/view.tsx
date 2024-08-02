@@ -5,29 +5,29 @@ import { Container } from './styles';
 import { IDummyProps } from './types';
 
 export const EpoShell: React.FC<IDummyProps> = ({ header, other, sidebar, children, componentMap }) => {
-	const [isKeyboardShortcutsDrawerOpened, setIsKeyboardShortcutsDrawerOpened] = React.useState(false);
-	const toggleKeyboardShortcutDrawer = () => setIsKeyboardShortcutsDrawerOpened(cur => !cur);
+  const [isKeyboardShortcutsDrawerOpened, setIsKeyboardShortcutsDrawerOpened] = React.useState(false);
+  const toggleKeyboardShortcutDrawer = () => setIsKeyboardShortcutsDrawerOpened((cur) => !cur);
 
-	if (!children) {
-		throw new Error('Shell component requires children to be passed.');
-	}
+  if (!children) {
+    throw new Error('Shell component requires children to be passed.');
+  }
 
-	return (
-		<Container>
-			<FlexLayoutProvider componentMap={componentMap}>
-				{header ? header({ isKeyboardShortcutsDrawerOpened, toggleKeyboardShortcutDrawer }) : null}
-				<div className="d-flex flex-grow-1 overflow-hidden">
-					{sidebar
-						? React.cloneElement(sidebar, {
-								className: `${sidebar.props.className || ''} flex-shrink-0 border-right`,
-						  })
-						: null}
-					<main className="flex-grow-1 scrollable-y">
-						<FlexLayoutRenderer>{children}</FlexLayoutRenderer>
-					</main>
-					{other ? other : null}
-				</div>
-			</FlexLayoutProvider>
-		</Container>
-	);
+  return (
+    <Container>
+      <FlexLayoutProvider componentMap={componentMap}>
+        {header ? header({ isKeyboardShortcutsDrawerOpened, toggleKeyboardShortcutDrawer }) : null}
+        <div className="d-flex flex-grow-1 overflow-hidden">
+          {sidebar
+            ? React.cloneElement(sidebar, {
+                className: `${sidebar.props.className || ''} flex-shrink-0 border-right`,
+              })
+            : null}
+          <main className="flex-grow-1 scrollable-y">
+            <FlexLayoutRenderer>{children}</FlexLayoutRenderer>
+          </main>
+          {other ? other : null}
+        </div>
+      </FlexLayoutProvider>
+    </Container>
+  );
 };

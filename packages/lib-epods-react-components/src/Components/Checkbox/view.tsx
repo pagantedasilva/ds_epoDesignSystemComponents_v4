@@ -10,9 +10,9 @@ import * as meta from '../../meta-data.json';
 
 type EpoType = Omit<ISmartProps, 'css'>;
 export const View = React.forwardRef((props: EpoType, ref: any) => {
-	const { overrides, checkmarkType, children, size = 'default', checkboxSize = 'default', ...rest } = props;
-	const HTMLAttrs = getHTMLAttributes(props);
-	const [, theme] = useStyletron();
+  const { overrides, checkmarkType, children, size = 'default', checkboxSize = 'default', ...rest } = props;
+  const HTMLAttrs = getHTMLAttributes(props);
+  const [, theme] = useStyletron();
 
 	return (
 		<div

@@ -5,17 +5,17 @@ import { CardTitleSubcomponent } from '../../../CardSubcomponents/Title';
 import { CardSubcomponentProps } from '../../../CardSubcomponents/types';
 
 export default {
-	title: 'Cards/Content Card/Variants/Artist',
-	component: ContentCard,
+  title: 'Cards/Content Card/Variants/Artist',
+  component: ContentCard,
 };
 
 export const _Artist = ({ ...args }: CardSubcomponentProps) => {
-	return (
-		<ContentCard {...args}>
-			<StorybookImageMock />
-			<ContentCardContent>
-				<CardTitleSubcomponent>Report on e-GCC meeting</CardTitleSubcomponent>
-			</ContentCardContent>
-		</ContentCard>
-	);
+  return (
+    <ContentCard {...args}>
+      <StorybookImageMock />
+      <ContentCardContent>
+        <CardTitleSubcomponent>Report on e-GCC meeting</CardTitleSubcomponent>
+      </ContentCardContent>
+    </ContentCard>
+  );
 };

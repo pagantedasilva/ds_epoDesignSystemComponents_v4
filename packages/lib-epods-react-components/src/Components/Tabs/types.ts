@@ -3,26 +3,26 @@ import { ReactNode } from 'react';
 import { BaseCustomProps } from '../../Utilities/types/SharedProps';
 
 export const TYPE = {
-	select: 'select',
-	search: 'search',
+  select: 'select',
+  search: 'search',
 };
 
 export const SIZE = {
-	default: 'default',
-	compact: 'compact',
-	large: 'large',
+  default: 'default',
+  compact: 'compact',
+  large: 'large',
 };
 
 export type TSize = 'large' | 'default' | 'compact' | 'mini' | string | undefined;
 
 export type TItem = {
-	content?: ReactNode;
-	value: string;
-	title: ReactNode;
-	allowed?: boolean;
-	disabled?: boolean;
-	size?: TSize;
-	icon?: ReactNode;
+  content?: ReactNode;
+  value: string;
+  title: ReactNode;
+  allowed?: boolean;
+  disabled?: boolean;
+  size?: TSize;
+  icon?: ReactNode;
 };
 
 /**
@@ -31,18 +31,18 @@ export type TItem = {
  * ----------------------------------
  */
 export interface ISharedOwnProps {
-	children?: ReactNode;
-	items?: TItem[];
-	fill?: string;
-	arrows?: boolean;
-	initTab?: number;
-	reverse?: boolean;
-	headerColor?: boolean;
-	className?: string;
-	fitTabs?: boolean;
-	noUnderline?: boolean;
-	size?: TSize;
-	onTabChange?: ({ activeKey }: { activeKey: React.Key }) => any;
+  children?: ReactNode;
+  items?: TItem[];
+  fill?: string;
+  arrows?: boolean;
+  initTab?: number;
+  reverse?: boolean;
+  headerColor?: boolean;
+  className?: string;
+  fitTabs?: boolean;
+  noUnderline?: boolean;
+  size?: TSize;
+  onTabChange?: ({ activeKey }: { activeKey: React.Key }) => any;
 }
 
 export interface ITabsPropsLite extends Omit<Omit<TabsProps, 'children'>, 'size'> {}
@@ -91,5 +91,5 @@ export interface IDummyOwnProps {}
  * ---------------------------------
  */
 export interface IHandlers {
-	// onChangeHandler: SelectProps['onChange'];
+  // onChangeHandler: SelectProps['onChange'];
 }

@@ -1,77 +1,77 @@
 import { ButtonProps } from 'baseui/button';
 
 export const SIZE = {
-	default: 'default',
-	mini: 'mini',
-	compact: 'compact',
-	large: 'large',
+  default: 'default',
+  mini: 'mini',
+  compact: 'compact',
+  large: 'large',
 };
 
 // Dummy and Smart shared props
 export interface ISharedOwnProps {
-	/**
-	 * Defines the variant of the component
-	 */
-	theme?:
-		| 'primary'
-		| 'secondary'
-		| 'tertiary'
-		| 'minimal'
-		| 'tab'
-		| 'toggle'
-		| 'outline'
-		| 'tertiary-phantom'
-		| 'toggle-phantom'
-		| 'inverted'
-		| 'minimal-inverted'
-		| 'input';
-	/**
-	 * Text within the button
-	 */
-	text?: any;
-	/**
-	 * An icon rendered at the start of the button
-	 */
-	iconBefore?: string;
-	/**
-	 * An icon rendered at the end of the button
-	 */
-	iconAfter?: string;
-	/**
-	 * Defines the shape of the component
-	 */
-	shape?: 'default' | 'pill' | 'round' | 'square' | 'first' | 'last';
-	/**
-	 * Defines the mode of the component (used internally in buttongroups)
-	 */
-	mode?: 'checkbox' | 'radio';
-	/**
-	 * Sets the key property
-	 */
-	key?: any;
+  /**
+   * Defines the variant of the component
+   */
+  theme?:
+    | 'primary'
+    | 'secondary'
+    | 'tertiary'
+    | 'minimal'
+    | 'tab'
+    | 'toggle'
+    | 'outline'
+    | 'tertiary-phantom'
+    | 'toggle-phantom'
+    | 'inverted'
+    | 'minimal-inverted'
+    | 'input';
+  /**
+   * Text within the button
+   */
+  text?: any;
+  /**
+   * An icon rendered at the start of the button
+   */
+  iconBefore?: string;
+  /**
+   * An icon rendered at the end of the button
+   */
+  iconAfter?: string;
+  /**
+   * Defines the shape of the component
+   */
+  shape?: 'default' | 'pill' | 'round' | 'square' | 'first' | 'last';
+  /**
+   * Defines the mode of the component (used internally in buttongroups)
+   */
+  mode?: 'checkbox' | 'radio';
+  /**
+   * Sets the key property
+   */
+  key?: any;
 
-	ref?: React.MutableRefObject<HTMLButtonElement>;
+  ref?: React.MutableRefObject<HTMLButtonElement>;
 
-	/**
-	 * Rendered HTML element
-	 */
-	$as?: 'a' | 'button';
-	parentTheme?: any;
-	groupPosition?: any;
-	/**
-	 * Internal property for managin the shapes of the elements within a buttongroup
-	 */
-	buttongroupShape?: 'default' | 'pill' | 'round' | 'square' | 'first' | 'last';
-	ellipsis?: boolean;
-	hideLabel?: boolean;
-	focusInset?: boolean;
-	navigationStyle?: boolean;
+  /**
+   * Rendered HTML element
+   */
+  $as?: 'a' | 'button';
+  parentTheme?: any;
+  groupPosition?: any;
+  /**
+   * Internal property for managin the shapes of the elements within a buttongroup
+   */
+  buttongroupShape?: 'default' | 'pill' | 'round' | 'square' | 'first' | 'last';
+  ellipsis?: boolean;
+  hideLabel?: boolean;
+  focusInset?: boolean;
+  navigationStyle?: boolean;
 }
 
 type ISharedExternalProps = Omit<ButtonProps, 'shape'>; // External libraries props shared between smart and dummy
 
 type ISharedProps = ISharedOwnProps &
-	Omit<Omit<Omit<Omit<React.ComponentPropsWithRef<'button'>, 'onFocus'>, 'onBlur'>, 'key'>, 'translate'>;
+  Omit<Omit<Omit<Omit<React.ComponentPropsWithRef<'button'>, 'onFocus'>, 'onBlur'>, 'key'>, 'translate'>;
 
 /**
  * ---------------------------------
@@ -107,5 +107,5 @@ export interface IDummyOwnProps {}
  * ---------------------------------
  */
 export interface IHandlers {
-	// onChangeHandler: SelectProps['onChange'];
+  // onChangeHandler: SelectProps['onChange'];
 }

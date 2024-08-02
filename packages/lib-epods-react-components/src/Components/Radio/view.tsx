@@ -10,9 +10,9 @@ import { IDummyProps } from './types';
 import { RadioDescription } from './styles';
 
 export const View = React.forwardRef((props: IDummyProps, ref: any) => {
-	const HTMLAttrs = getHTMLAttributes(props);
-	const { overrides, ...rest } = props;
-	const [css] = useStyletron();
+  const HTMLAttrs = getHTMLAttributes(props);
+  const { overrides, ...rest } = props;
+  const [css] = useStyletron();
 
 	return (
 		<div className={props.className + ' ' + css({ maxWidth: '100%' })}>
