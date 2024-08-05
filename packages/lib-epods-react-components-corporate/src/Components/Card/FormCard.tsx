@@ -1,7 +1,7 @@
 import React from 'react';
 import { MIcon } from '@epo/epods-react-components/src/Components/Icon';
 import { useStyletron } from '@epo/epods-react-components/src/Themes';
-import { Button } from '@epo/epods-react-components/src/Components/Button';
+import { Button } from '../Button';
 import { Card } from '.';
 
 export const FormCardHeader = React.forwardRef((props: any, ref) => {
@@ -39,7 +39,7 @@ export const FormCardHeader = React.forwardRef((props: any, ref) => {
         <MIcon icon={headerIcon} size="medium" className="mr-m" />
         {mode == 'grid' ? <HeaderGrid /> : <HeaderList />}
       </div>
-      {mode == 'grid' && <Button iconBefore="apps" theme="inverted" size="mini" />}
+      {mode == 'grid' && <Button onlyIcon iconBefore="apps" theme="inverted" size="compact" />}
     </div>
   );
 });
