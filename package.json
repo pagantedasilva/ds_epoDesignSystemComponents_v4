@@ -57,6 +57,7 @@
     "@rollup/plugin-commonjs": "17.0.0",
     "@rollup/plugin-image": "^3.0.3",
     "@rollup/plugin-json": "4.1.0",
+    "@rollup/plugin-typescript": "11.1.6",
     "@storybook/addon-postcss": "2.0.0",
     "@storybook/cli": "6.5.9",
     "@testing-library/jest-dom": "5.16.1",
