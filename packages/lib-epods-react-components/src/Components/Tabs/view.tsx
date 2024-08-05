@@ -40,7 +40,7 @@ export const View = React.forwardRef((props: EpoType, ref: any) => {
   }, [initTab]);
 
   const getMax = () => {
-    let max = 0;
+    let max = -1;
     if (props.items) {
       max = props.items.length - 1;
     } else {
@@ -93,12 +93,12 @@ export const View = React.forwardRef((props: EpoType, ref: any) => {
                 tabIndex={0}
                 onMouseEnter={() => setColorIconLeft(colorIconActive)}
                 onMouseLeave={() => setColorIconLeft(colorIconDefault)}
-                className={css(iconContainerButton as StyleObject)}
+                style={iconContainerButton('right') as CSSProperties}
                 onClick={() => {
-                  setActiveKey(-activeKey === 0 ? 0 : +activeKey - 1);
+                  setActiveKey(+activeKey === 0 ? 0 : +activeKey - 1);
                 }}
               >
-                <MIcon size="var(--epods--icon-medium)" color={colorIconLeft} icon="navigate_before" />
+                <MIcon size="var(--epods--tab-icon-medium)" color={colorIconLeft} icon="navigate_before" />
               </button>
             </IconLeft>
           )}
@@ -117,8 +117,8 @@ export const View = React.forwardRef((props: EpoType, ref: any) => {
         {...rest}
         overrides={
           overrides
-            ? mergeOverrides(customOverrides(props, orientation), overrides as any)
-            : customOverrides(props, orientation)
+            ? mergeOverrides(customOverrides(props, orientation, +activeKey === getMax()), overrides as any)
+            : customOverrides(props, orientation, +activeKey === getMax())
         }
       >
         {props.items ? renderAsItems() : props.children}
@@ -133,12 +133,12 @@ export const View = React.forwardRef((props: EpoType, ref: any) => {
                 tabIndex={0}
                 onMouseEnter={() => setColorIconRight(colorIconActive)}
                 onMouseLeave={() => setColorIconRight(colorIconDefault)}
-                style={iconContainerButton as CSSProperties}
+                style={iconContainerButton('left') as CSSProperties}
                 onClick={() => {
                   setActiveKey(+activeKey === getMax() ? getMax() : +activeKey + 1);
                 }}
               >
-                <MIcon size={'var(--epods--icon-medium)'} color={colorIconRight} icon="navigate_next" />
+                <MIcon size={'var(--epods--tab-icon-medium)'} color={colorIconRight} icon="navigate_next" />
               </button>
             </IconRight>
           )}
