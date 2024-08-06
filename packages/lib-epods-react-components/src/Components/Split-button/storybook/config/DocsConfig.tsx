@@ -24,4 +24,52 @@ export const infoDescription = {
 };
 
 // GROUPS: responsive (DevicesOther)
-export const examplesJson = [];
+export const examplesJson = [
+  {
+    group: 'Variants',
+    icon: ({ size, color }: any) => <Transform size={size} color={color} />,
+    examples: [
+      {
+        title: 'Change label from option selected',
+        storyId: 'basics-splitbutton-examples--label-from-options',
+        cols: 'col-md-12 col-lg-6',
+        tags: [
+          { label: 'Basic', theme: 'info' },
+          { label: 'v2.0', theme: 'positive' },
+          { label: 'v3.0', theme: 'positive' },
+        ],
+      },
+      {
+        title: 'Toggle mode',
+        storyId: 'basics-splitbutton-examples--toogle-action-button',
+        cols: 'col-md-12 col-lg-6',
+        tags: [
+          { label: 'Basic', theme: 'info' },
+          { label: 'v2.0', theme: 'danger' },
+          { label: 'v2.1', theme: 'warning' },
+          { label: 'v3.0', theme: 'positive' },
+        ],
+      },
+      {
+        title: 'Disable action',
+        storyId: 'basics-splitbutton-examples--disable-action',
+        cols: 'col-md-12 col-lg-6',
+        tags: [
+          { label: 'Basic', theme: 'info' },
+          { label: 'v2.0', theme: 'danger' },
+          { label: 'v3.0', theme: 'positive' },
+        ],
+      },
+      {
+        title: 'Disable options',
+        storyId: 'basics-splitbutton-examples--disable-options',
+        cols: 'col-md-12 col-lg-6',
+        tags: [
+          { label: 'Basic', theme: 'info' },
+          { label: 'v2.0', theme: 'danger' },
+          { label: 'v3.0', theme: 'positive' },
+        ],
+      },
+    ],
+  },
+];

@@ -11,7 +11,7 @@ import { OpenInNew } from '../../../Icons/OpenInNew';
 import { borderRadius } from '../../../Utilities/utils/Theming';
 
 export default {
-  title: 'Experimental/Calendar Demo',
+  title: 'Experimental/Calendar/Demo',
   component: Calendar,
   parameters: {
     docs: {

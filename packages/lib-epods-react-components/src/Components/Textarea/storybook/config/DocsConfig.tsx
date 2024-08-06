@@ -39,6 +39,32 @@ export const examplesJson = [
           { label: 'v3.0', theme: 'positive' },
         ],
       },
+      {
+        title: 'Autosize',
+        storyId: 'forms-textarea-behaviours-autosize--autosize',
+        cols: 'col-12 col-md-6',
+        tags: [
+          { label: 'Basic', theme: 'info' },
+          { label: 'v2.0', theme: 'warning' },
+          { label: 'v3.0', theme: 'positive' },
+        ],
+      },
+    ],
+  },
+  {
+    group: 'pattenrs',
+    icon: ({ size, color }: any) => <ViewCompact size={size} color={color} />,
+    examples: [
+      {
+        title: 'Phantom save',
+        storyId: 'forms-textarea-patterns-phantom-save--phantom-save',
+        cols: 'col-12 col-md-6',
+        tags: [
+          { label: 'Basic', theme: 'info' },
+          { label: 'v2.0', theme: 'warning' },
+          { label: 'v3.0', theme: 'positive' },
+        ],
+      },
     ],
   },
 ];

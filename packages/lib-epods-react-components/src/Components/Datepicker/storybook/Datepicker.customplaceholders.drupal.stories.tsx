@@ -5,7 +5,7 @@ import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
 import { Primary } from '@storybook/addon-docs/blocks';
 
 export default {
-  title: 'Drupal/Forms/Datepicker/CustomPlaceholders',
+  title: 'Forms/Datepicker/CustomPlaceholders',
   component: Datepicker,
   parameters: {
     epo: 'drupal-playground',

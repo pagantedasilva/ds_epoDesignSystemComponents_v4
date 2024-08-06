@@ -1,6 +1,6 @@
 import React from 'react';
 import { Checkbox } from '../../Components/Checkbox';
-import { PlaygroundLite as RadioExample } from '../../Components/Radio-group/storybook/Radio.pg.stories';
+import { PlaygroundLite as RadioExample } from '../../Components/Radio-group/storybook/_Playground.docs.stories';
 import { Toggle } from '../../Components/Toggle';
 import { PlaygroundLite as SliderExample } from '../../Components/Slider/storybook/Slider.pg.stories';
 import { PlaygroundLite as InputExample } from '../../Components/Input/storybook/_Playground.docs.stories';

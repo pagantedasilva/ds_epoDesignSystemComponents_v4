@@ -5,7 +5,7 @@ import { Primary } from '@storybook/addon-docs/blocks';
 import { StatefulButtonGroup } from '..';
 
 export default {
-  title: 'Drupal/Basics/Button-group/Stateful',
+  title: 'Basics/ButtonGroup/ThemeAndLayout/Custom Buttons',
   component: StatefulButtonGroup,
   parameters: {
     epo: 'drupal-playground',
@@ -20,7 +20,7 @@ export default {
   },
 };
 
-export const Example = () => {
+export const CustomButtons = () => {
   return (
     <div className="p-m pb-xl d-flex">
       <StatefulButtonGroup className="pr-s border-right" theme="tertiary" mode={'radio'} initialState={{ selected: 1 }}>

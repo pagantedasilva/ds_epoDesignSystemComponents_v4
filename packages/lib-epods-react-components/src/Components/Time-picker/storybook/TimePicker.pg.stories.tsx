@@ -10,7 +10,7 @@ let date = new Date();
 console.log(date.toLocaleDateString());
 
 export default {
-  title: 'Drupal/Forms/TimePicker',
+  title: 'Forms/Experimental/TimePicker',
   component: TimePicker,
   argTypes: {
     format: {

@@ -64,7 +64,7 @@ export const ExampleItem = ({
                 size="compact"
                 className="force-square-height-based ml-xs"
                 onClick={() =>
-                  onOpenStory && onOpenStory('/sites/default/files/storybook-v3/index.html?nav=0&path=/story/' + storyId)
+                  onOpenStory && onOpenStory('/sites/storybook-v3/index.html?nav=0&path=/story/' + storyId)
                 }
                 isSelected={showCode}
                 startEnhancer={<OpenInNew size="small" color="inherit" />}
