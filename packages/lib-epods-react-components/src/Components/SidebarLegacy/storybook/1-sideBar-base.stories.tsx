@@ -18,9 +18,6 @@ export default {
   parameters: {
     // layout: 'fullscreen',
     docs: {
-      source: {
-        type: 'code', // It shows all code of story not only the button definition
-      },
     },
   },
 };

@@ -18,19 +18,6 @@ export default {
           <Primary />
         </div>
       ),
-      source: {
-        type: 'code',
-        code: `export const Example = () => {
-    const title = 'Notification title'
-    return (<Notification title={title} >
-        <PlaceholderComponent />
-        <NotificationFooter>
-            <Link href="#">Read more</Link>
-            <Button>Go</Button>
-        </NotificationFooter>
-    </Notification>);
-}`,
-      },
     },
   },
 };

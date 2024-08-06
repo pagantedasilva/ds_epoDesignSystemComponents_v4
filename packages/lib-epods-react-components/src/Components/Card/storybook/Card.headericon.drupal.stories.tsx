@@ -22,21 +22,6 @@ export default {
           <Primary />
         </div>
       ),
-      source: {
-        type: 'code',
-        code: `export const Example = () => {
-	return (
-		<div
-			className="p-m my-0"
-			style={{ height: '300px', width: '500px' }}
-		>
-			<Card header="Card header" icon={<Contributions />}>
-				<PlaceholderComponent className="mt-0 mb-0" />
-			</Card>
-		</div>
-	);
-};`,
-      },
     },
   },
 };

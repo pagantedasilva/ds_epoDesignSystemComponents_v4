@@ -53,42 +53,6 @@ export default {
   parameters: {
     epo: 'drupal-playground',
     docs: {
-      source: {
-        type: 'code',
-        code: `export const Example = ({ error, disabled, positive, ...args }: IExampleTypes) => {
-	const [value, setValue] = React.useState('');
-	const maxChars = 50;
-	return (
-		<div className="p-xs my-0">
-			<FormControl
-				error={error || value?.length > maxChars}
-				disabled={disabled}
-				positive={positive}
-				warning={warning}
-				label={
-					<>
-						Textarea: <span className="regular">(optional)</span>
-					</>
-				}
-				caption={() => (
-					<>
-						Counter: {value?.length} / {maxChars}
-					</>
-				)}
-			>
-				<Textarea
-					{...args}
-					placeholder="Placeholder"
-					id="textarea"
-					value={value}
-					warning={warning}
-					onChange={(e: any) => setValue(e.target.value)}
-				></Textarea>
-			</FormControl>
-		</div>
-	);
-};`,
-      },
       page: () => (
         <div className="docstable">
           <style>{playgroundStyles}</style>

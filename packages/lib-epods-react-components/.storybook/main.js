@@ -129,7 +129,7 @@ module.exports = {
     '@storybook/addon-docs',
     //'@storybook/addon-essentials',
     //'@whitespace/storybook-addon-html',
-    //'@storybook/addon-storysource',
+    '@storybook/addon-storysource',
     //'storybook-dark-mode',
     //'storybook-addon-themes',
     //'@storybook/addon-queryparams',

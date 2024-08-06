@@ -17,29 +17,6 @@ export default {
           <Primary />
         </div>
       ),
-      source: {
-        type: 'code',
-        code: `export const AvoidRerender = ({ header = 'Dialog title', ...args }: DialogProps) => {
-	const [isOpen, setIsOpen] = useState(false);
-	return (
-		<div className="p-m" style={{ height: '250px' }}>
-			<Button onClick={() => setIsOpen(true)}>Open dialog</Button>
-			<Dialog {...args} header={header} isOpen={isOpen} onClose={() => setIsOpen(false)}>
-				<PlaceholderComponent />
-				<DialogFooter>
-					<Button theme="tertiary" className="mr-auto">
-						More info...
-					</Button>
-					<Button onClick={() => setIsOpen(false)} theme="secondary" className="mr-s">
-						Cancel
-					</Button>
-					<Button onClick={() => setIsOpen(false)}>Accept</Button>
-				</DialogFooter>
-			</Dialog>
-		</div>
-	);
-};`,
-      },
     },
   },
 };

@@ -38,46 +38,6 @@ export default {
   parameters: {
     epo: 'drupal-playground',
     docs: {
-      source: {
-        type: 'code',
-        code: `export const Example = () => {
-	const [show, setshow] = useState<any>(false);
-	const { menuProps, onContextMenu, visibleOnPosition } = useContextMenu({ onShow, onHide });
-	function onShow() { console.log('Show'); }
-	function onHide() { console.log('Hide'); }
-
-	return (
-		<div>
-			<h4 onContextMenu={onContextMenu}>Right-click to see the menu</h4>
-			<ContextMenu {...menuProps} closeOnClick>
-				<ContextMenuItem>
-					<div className="px-m" style={{ minWidth: '200px' }}>Some information...</div>
-				</ContextMenuItem>
-				{show && <ContextMenuItem>
-					<PlaceholderComponent className="m-m w-auto" />
-				</ContextMenuItem>}
-				<ContextMenuItem>
-					<ContextFooter>
-						<div></div>
-						<div>
-							<Button
-								theme="tertiary-phantom"
-								className="mr-s"
-								onClick={(e) => { e.stopPropagation(); setshow(!show) }}>
-								{show ? "Show info" : "Hide info"}
-							</Button>
-							<Button
-								onClick={() => setshow(false)}>
-								Close
-							</Button>
-						</div>
-					</ContextFooter>
-				</ContextMenuItem>
-			</ContextMenu>
-		</div>
-	);
-}`,
-      },
       page: () => (
         <div className="docstable">
           <style>{playgroundStyles}</style>

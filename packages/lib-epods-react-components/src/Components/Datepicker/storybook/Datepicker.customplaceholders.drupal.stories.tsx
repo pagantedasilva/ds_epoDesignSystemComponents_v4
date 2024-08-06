@@ -16,28 +16,6 @@ export default {
           <Primary />
         </div>
       ),
-      source: {
-        type: 'code',
-        code: `export const CustomPlaceholders = () => {
-	const [value, setValue] = React.useState([new Date()]);
-
-	const myOnChange = ({ date }: any) => {
-		setValue(Array.isArray(date) ? date : [date]);
-	};
-	return (
-		<FormControl label={'label'} caption={() => 'caption'}>
-			<Datepicker range monthsShown={2} onChange={myOnChange} value={value}
-				overrides: {
-				Input: {
-				props: {
-				placeholder: props.timeSelectStart ? 'dd.mm.yyyy hh:mm' : 'dd.mm.yyyy',
-					}
-				}
-			} />
-		</FormControl>
-	);
-};`,
-      },
     },
   },
 };

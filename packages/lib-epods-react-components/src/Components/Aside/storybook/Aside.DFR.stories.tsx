@@ -19,10 +19,6 @@ export default {
   parameters: {
     epo: 'drupal-playground',
     docs: {
-      /* source: {
-				type: 'code',
-				code: ``,
-			}, */
       page: () => (
         <div className="docstable">
           <style>{playgroundStyles}</style>

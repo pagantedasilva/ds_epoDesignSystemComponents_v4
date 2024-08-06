@@ -61,51 +61,6 @@ export default {
   parameters: {
     epo: 'drupal-playground',
     docs: {
-      source: {
-        type: 'code',
-        code: `export const Example = ({ error, positive, disabled, warning, ...args }: IExampleTypes) => {
-	const [value, setValue] = useState('Default');
-	const myRef = React.createRef();
-	return (
-		<div
-			className="p-xs my-0"
-			style={{
-				width: '400px',
-			}}
-		>
-			<FormControl
-				caption="Optional help text	"
-				error={error}
-				positive={positive}
-				warning={warning}
-				disabled={disabled}
-				label={
-					<>
-						Input example <span className="regular">(optional)</span>
-					</>
-				}
-			>
-				<Input
-					{...args}
-					inputRef={myRef}
-					tabIndex={0}
-					name="name"
-					id="id-input"
-					data-test="test"
-					value={value}
-					aria-label="Real label"
-					warning={warning}
-					disabled={disabled}
-					onChange={(e: any) => {
-						setValue(e.target.value);
-						console.log(myRef);
-					}}
-				/>
-			</FormControl>
-		</div>
-	);
-};`,
-      },
       page: () => (
         <div className="docstable">
           <style>{playgroundStyles}</style>
