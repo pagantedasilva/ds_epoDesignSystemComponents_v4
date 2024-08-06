@@ -10,7 +10,7 @@ import {
 } from './styles';
 import { TItem, TSize } from './types';
 
-export const overrides = (props: any, orientation: any, lastTab: boolean) => {
+export const overrides = (props: any, orientation: any, showArrows: { left: boolean; right: boolean }) => {
   const {
     headerColor,
     initTab,
@@ -54,8 +54,11 @@ export const overrides = (props: any, orientation: any, lastTab: boolean) => {
     TabList: {
       style: () => {
         return {
-          ...tabListStyles(props, lastTab),
+          ...tabListStyles(props, showArrows),
         };
+      },
+      props: {
+        id: 'epo-tabs-tablist'
       },
     },
   };

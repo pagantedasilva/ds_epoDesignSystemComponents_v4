@@ -9,14 +9,42 @@ import { argTypes } from './config/argTypes';
 export default {
   title: 'Navigation/Tabs',
   component: Tabs,
-  argTypes: argTypes,
+  argTypes: {
+    ...argTypes,
+    numberOfTabs: {
+      control: {
+        type: 'number',
+        min: 1,
+      },
+      defaultValue: 5,
+    },
+  },
   args: {
     story: 'prod',
   },
 };
 
-export const PlaygroundLite = (args: TabsProps) => {
-  console.log('ESTAMOS EN LA STORY DE LOS TABS');
+export const PlaygroundLite = (args: TabsProps & { numberOfTabs: number }) => {
+  const { numberOfTabs = 5 } = args;
+
+  const tabItems = Array.from({ length: numberOfTabs }, (_, index) => (
+    <Tab
+      key={index}
+      title={
+        index < 6 ? (
+          `Tab Item ${index + 1}`
+        ) : (
+          <>
+            <MIcon icon="image_outline" size="small" className="mr-xs" />
+            {`Tab Item ${index + 1}`}
+          </>
+        )
+      }
+    >
+      <Paragraph size={args.size}>{`Content ${index + 1}`}</Paragraph>
+    </Tab>
+  ));
+
   return (
     <div className="p-m">
       <Tabs
@@ -32,84 +60,7 @@ export const PlaygroundLite = (args: TabsProps) => {
         activateOnFocus={args.activateOnFocus}
         noUnderline={args.noUnderline}
       >
-        <Tab title="Tab Item 1">
-          <Paragraph size={args.size}>Content 1</Paragraph>
-        </Tab>
-        <Tab title="Tab Item 2">
-          <Paragraph size={args.size}>Content 2</Paragraph>
-        </Tab>
-        <Tab title="Tab Item 3">
-          <Paragraph size={args.size}>Content 3</Paragraph>
-        </Tab>
-        <Tab title="Tab Item 4">
-          <Paragraph size={args.size}>Content 4</Paragraph>
-        </Tab>
-        <Tab title="Tab Item 5">
-          <Paragraph size={args.size}>Content 5</Paragraph>
-        </Tab>
-        <Tab title="Tab Item 6">
-          <Paragraph size={args.size}>Content 6</Paragraph>
-        </Tab>
-        <Tab
-          title={
-            <>
-              <MIcon icon="image_outline" size="small" className="mr-xs" />
-              Tab Item 7
-            </>
-          }
-        >
-          <Paragraph size={args.size}>Content 7</Paragraph>
-        </Tab>
-        <Tab
-          title={
-            <>
-              <MIcon icon="image_outline" size="small" className="mr-xs" />
-              Tab Item 8
-            </>
-          }
-        >
-          <Paragraph size={args.size}>Content 8</Paragraph>
-        </Tab>
-        <Tab
-          title={
-            <>
-              <MIcon icon="image_outline" size="small" className="mr-xs" />
-              Tab Item 9
-            </>
-          }
-        >
-          <Paragraph size={args.size}>Content 9</Paragraph>
-        </Tab>
-        <Tab
-          title={
-            <>
-              <MIcon icon="image_outline" size="small" className="mr-xs" />
-              Tab Item 10
-            </>
-          }
-        >
-          <Paragraph size={args.size}>Content 10</Paragraph>
-        </Tab>
-        <Tab
-          title={
-            <>
-              <MIcon icon="image_outline" size="small" className="mr-xs" />
-              Tab Item 11
-            </>
-          }
-        >
-          <Paragraph size={args.size}>Content 11</Paragraph>
-        </Tab>
-        <Tab
-          title={
-            <>
-              <MIcon icon="image_outline" size="small" className="mr-xs" />
-              Tab Item 12
-            </>
-          }
-        >
-          <Paragraph size={args.size}>Content 12</Paragraph>
-        </Tab>
+        {tabItems}
       </Tabs>
     </div>
   );

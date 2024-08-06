@@ -81,9 +81,12 @@ export const tabBorderStyles = ({ noUnderline, orientation, fitTabs }: IDummyPro
   width: orientation === 'vertical' ? '1px' : 'inherit',
 });
 
-export const tabListStyles = ({ arrows, headerColor, fitTabs }: IDummyProps, lastTab: boolean): StyleObject => {
+export const tabListStyles = (
+  { arrows, headerColor, fitTabs }: IDummyProps,
+  showArrows: { left: boolean; right: boolean }
+): StyleObject => {
   const baseStyles = {
-    ...marginSize('0', arrows ? '40px' : '0px', '0', arrows ? '40px' : '0px'),
+    ...marginSize('0', arrows && showArrows.right ? '40px' : '0px', '0', arrows && showArrows.left ? '40px' : '0px'),
     ...paddingSize('0', '0', '0', '0'),
     overflow: 'hidden',
     justifyContent: 'flex-start',
