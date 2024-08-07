@@ -58,7 +58,7 @@ export const overrides = (props: any, orientation: any, showArrows: { left: bool
         };
       },
       props: {
-        id: 'epo-tabs-tablist'
+        id: 'epo-tabs-tablist',
       },
     },
   };
