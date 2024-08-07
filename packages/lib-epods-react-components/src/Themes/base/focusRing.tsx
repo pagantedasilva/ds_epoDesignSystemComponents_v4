@@ -4,7 +4,7 @@ export const focusRing: StyleObject = {
   // using boxShadow instead of outline makes "focus-ring" follow
   // the button's border radius.
   boxShadow: '0 0 0 2.01px var(--epods--color-bg), 0 0 0 4.01px var(--epods--color-border-focus) !important',
-  // boxShadow: 'inset 0 0 0 2px rgba(255, 255, 255, 1.00), inset 0 0 0 4px var(--epods--color-border-focus)',
+  // boxShadow: 'var(--epods--checkbox-tickShadowFocus)', // TODO: Replace with css variable when is working
 
   // keep transparent outline so it is visible on Windows High-Contrast Mode.
   // https://sarahmhigley.com/writing/whcm-quick-tips/
