@@ -34,7 +34,7 @@ export function getPhaseDetails(phase: string) {
     },
     P: {
       code: 'P',
-      label: 'Post grand',
+      label: 'Post grant',
       backgroundColor: ApplicationNumber.phasePostGrandBackgroundColor,
     },
     I: {
