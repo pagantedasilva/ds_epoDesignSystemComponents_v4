@@ -46,7 +46,7 @@ export type TPhaseTypes =
   | 'examination'
   | 'opposition'
   | 'appeal'
-  | 'post grand'
+  | 'post grant'
   | 'intake'
   | 'receiving section office'
   | 'default'
