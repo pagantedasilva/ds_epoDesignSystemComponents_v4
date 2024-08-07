@@ -7,7 +7,12 @@ on:
       - opened
       - reopened
       - synchronize
-
+      
+permissions:
+    contents: write
+    pages: write
+    id-token: write
+    
 jobs:
   deploy-preview:
     runs-on: design-system-default
