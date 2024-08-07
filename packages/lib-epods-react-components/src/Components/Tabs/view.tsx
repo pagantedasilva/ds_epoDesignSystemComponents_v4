@@ -1,12 +1,13 @@
-import React, { useEffect, useState, useRef } from 'react';
-import { Tabs, Tab } from 'baseui/tabs-motion';
 import { mergeOverrides, useStyletron } from 'baseui';
-import { IDummyProps } from './types';
-import { withPermissionsProps } from '../../Utilities/hoc/withPermissions';
-import { iconContainerButton, IconContainerF, tabWrapperStyles } from './styles';
-import { MIcon } from '../Icon';
-import { customTabOverrides, overrides as customOverrides } from './overrides';
+import { Tab, Tabs } from 'baseui/tabs-motion';
+import { debounce } from 'lodash';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
 import * as meta from '../../meta-data.json';
+import { withPermissionsProps } from '../../Utilities/hoc/withPermissions';
+import { MIcon } from '../Icon';
+import { overrides as customOverrides, customTabOverrides } from './overrides';
+import { iconContainerButton, IconContainerF, tabWrapperStyles } from './styles';
+import { IDummyProps } from './types';
 
 type EpoType = IDummyProps & withPermissionsProps;
 
@@ -41,25 +42,63 @@ export const View = React.forwardRef((props: EpoType, ref: any) => {
     setActiveKey(initTab);
   }, [initTab]);
 
-  useEffect(() => {
-    const handleResize = () => {
-      const tabList = tabsRef.current?.querySelector('#epo-tabs-tablist') as HTMLDivElement;
-      if (tabList) {
-        const { scrollWidth, clientWidth } = tabList;
-        setShowArrows({ left: scrollWidth > clientWidth, right: scrollWidth > clientWidth });
+  const scrollToActiveTab = () => {
+    const tabList = tabsRef.current?.querySelector('#epo-tabs-tablist') as HTMLDivElement;
+    const activeTab = tabList?.children[activeKey] as HTMLElement;
+
+    if (tabList && activeTab) {
+      const { offsetLeft, offsetWidth } = activeTab;
+      const { clientWidth, scrollLeft } = tabList;
+
+      if (offsetLeft < scrollLeft) {
+        // Scroll left to show the active tab
+        tabList.scrollTo({ left: offsetLeft, behavior: 'smooth' });
+      } else if (offsetLeft + offsetWidth > scrollLeft + clientWidth) {
+        // Scroll right to show the active tab
+        tabList.scrollTo({ left: offsetLeft - clientWidth + offsetWidth, behavior: 'smooth' });
       }
-    };
+    }
+  };
+
+  const handleResize = useCallback(
+    debounce(() => {
+      const tabList = tabsRef.current?.querySelector('#epo-tabs-tablist') as HTMLDivElement;
+
+      if (tabList) {
+        const { scrollWidth, clientWidth, scrollLeft } = tabList;
+        const children = tabList.children;
+
+        // Determine if the first tab is visible
+        const firstTab = tabList.firstElementChild as HTMLElement;
+        const isFirstTabVisible = firstTab && firstTab.offsetLeft >= scrollLeft;
+
+        // Determine if the last tab is visible
+        const lastTab = children[children.length - 2] as HTMLElement;
+        const isLastTabVisible = lastTab && lastTab.offsetLeft + lastTab.clientWidth <= scrollLeft + clientWidth;
+
+        // Update state to show or hide navigation arrows
+        setShowArrows({
+          // Show left arrow if first tab is not visible and content overflows
+          left: +activeKey > 0 && !isFirstTabVisible && scrollWidth > clientWidth,
+          // Show right arrow if last tab is not visible and content overflows
+          right: +activeKey < getMax() && !isLastTabVisible && scrollWidth > clientWidth,
+        });
+
+        // Ensure the active tab is visible
+        scrollToActiveTab();
+      }
+    }, 100),
+    [tabsRef, activeKey, props.children]
+  );
+
+  useEffect(() => {
     handleResize();
-    window.removeEventListener('resize', handleResize);
     window.addEventListener('resize', handleResize);
+
     return () => {
       window.removeEventListener('resize', handleResize);
     };
-  }, [props.children]);
-
-  useEffect(() => {
-    setShowArrows({ left: +activeKey > 0, right: +activeKey < getMax() });
-  }, [activeKey]);
+  }, [props.children, activeKey, handleResize]);
 
   const getMax = () => {
     return props.items ? props.items.length - 1 : React.Children.count(props.children) - 1;
