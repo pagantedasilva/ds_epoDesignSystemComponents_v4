@@ -14,10 +14,19 @@ type EpoType = IDummyProps & withPermissionsProps;
 export const View = React.forwardRef((props: EpoType, ref: any) => {
   const colorIconDefault = 'var(--epods--color-text-tab)';
   const colorIconActive = 'var(--epods--color-text-primary-action)';
-  const [activeKey, setActiveKey] = useState<React.Key>(0);
+  const [activeKey, setActiveKey] = useState<React.Key>(props.initTab || 0);
   const [colorIconLeft, setColorIconLeft] = useState<string>(colorIconDefault);
   const [colorIconRight, setColorIconRight] = useState<string>(colorIconDefault);
-  const [showArrows, setShowArrows] = useState<{ left: boolean; right: boolean }>({ left: false, right: false });
+
+  const getMax = () => {
+    return props.items ? props.items.length - 1 : React.Children.count(props.children) - 1;
+  };
+
+  const [showArrows, setShowArrows] = useState<{ left: boolean; right: boolean }>({
+    left: +activeKey > 0,
+    right: +activeKey < getMax(),
+  });
+
   const tabsRef = useRef<HTMLDivElement>(null);
 
   const {
@@ -99,10 +108,6 @@ export const View = React.forwardRef((props: EpoType, ref: any) => {
       window.removeEventListener('resize', handleResize);
     };
   }, [props.children, activeKey, handleResize]);
-
-  const getMax = () => {
-    return props.items ? props.items.length - 1 : React.Children.count(props.children) - 1;
-  };
 
   const renderAsItems = () => {
     return (
