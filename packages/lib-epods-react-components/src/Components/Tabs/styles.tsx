@@ -57,7 +57,7 @@ export const tabHighlightStyles = ({ orientation, reverse, noUnderline }: IDummy
       backgroundColor: noUnderline ? 'transparent' : 'var(--epods--color-bg-primary)',
       ...marginSize('0', 'auto', '0', 'auto'),
       left: orientation === 'vertical' ? (reverse ? '1px' : 'calc(100% - 1px)') : '50%',
-      transform: 'translate(-50%, -50%)',
+      transform: 'translate(-50%, 50%)',
       bottom: orientation === 'vertical' ? '50%' : '0px',
     },
   };
