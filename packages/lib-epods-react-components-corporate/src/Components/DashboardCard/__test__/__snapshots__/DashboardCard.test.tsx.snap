@@ -1,0 +1,526 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`DashboardCardCarousel component is rendered 1`] = `
+<div
+  class="  dashboard-card-carousel"
+  data-testid="epo-dashboardcard"
+>
+  <div
+    class="p-carousel p-component p-carousel-horizontal"
+    pr_id_1=""
+  >
+    <div
+      class="p-carousel-content"
+    >
+      <div
+        class="p-carousel-container"
+      >
+        <button
+          class="p-carousel-prev p-link"
+          type="button"
+        >
+          <span
+            class="p-carousel-prev-icon pi pi-chevron-left"
+          />
+        </button>
+        <div
+          class="p-carousel-items-content"
+          style="height: auto;"
+        >
+          <div
+            class="p-carousel-items-container"
+            style="transform: translate3d(-100%, 0, 0);"
+          >
+            <div
+              class="p-carousel-item-cloned p-carousel-item p-carousel-item-start p-carousel-item-end"
+            >
+              <div
+                class="epo_ae epo_af epo_ag epo_ah epo_ai epo_aj "
+                style="--epods--contentcard-root-width: none;"
+              >
+                <div
+                  class="pt-s"
+                >
+                  <div
+                    class="epo_ak epo_al epo_am epo_an mb-xxs"
+                  >
+                    <div
+                      class="epo_ao epo_ap flex-wrap"
+                      data-epo="epo-implode"
+                    >
+                      <ul
+                        class="epo_aq epo_ao epo_ap epo_ar epo_as epo_at epo_au epo_av epo_aw epo_ax epo_ay flex-wrap"
+                      >
+                        <li
+                          class="epo_ao epo_ap"
+                        >
+                          <div>
+                            <div>
+                              23.01.2023
+                            </div>
+                          </div>
+                          <div
+                            class="epo_az epo_b0"
+                          >
+                            <i
+                              aria-hidden="false"
+                              class="undefined epo_b1 epo_b2 epo_b3 epo_b4 epo_b5 epo_b6 epo_b7 epo_b8 epo_b9 epo_ba epo-icons icon-dot_view"
+                            />
+                          </div>
+                        </li>
+                        <li
+                          class="epo_ao epo_ap"
+                        >
+                          <div>
+                            <div>
+                              10:30 min
+                            </div>
+                          </div>
+                          <div
+                            class="epo_az epo_b0"
+                          >
+                            <i
+                              aria-hidden="false"
+                              class="undefined epo_b1 epo_b2 epo_b3 epo_b4 epo_b5 epo_b6 epo_b7 epo_b8 epo_b9 epo_ba epo-icons icon-dot_view"
+                            />
+                          </div>
+                        </li>
+                        <li
+                          class="epo_ao epo_ap"
+                        >
+                          <div>
+                            <div
+                              class="d-flex align-items-center text-nowrap"
+                            >
+                              <svg
+                                aria-hidden="true"
+                                as="svg"
+                                class="m-xxxs epo_bb epo_bc epo_bd epo_ba epo_be epo_bf epo_bg epo_bh epo_bi epo_bj epo_bk"
+                                data-testid="ThumbUpIcon"
+                                focusable="false"
+                                viewBox="0 -20 1100 1100"
+                              >
+                                <path
+                                  d="M982 598l-2-4h2v-82c0-12-2-22-6-32l-130-300c-12-30-42-52-78-52h-384c-46 0-86 40-86 86v426c0 24 10 44 26 60l280 282 46-46c12-12 18-26 18-44v-14l-42-196h270c46 0 86-38 86-84zM42 128v512h172v-512h-172z"
+                                  transform="scale(1,1)"
+                                />
+                              </svg>
+                               
+                              9
+                            </div>
+                          </div>
+                        </li>
+                      </ul>
+                    </div>
+                  </div>
+                  <h5
+                    class="epo_bl epo_bm epo_bn "
+                  >
+                    Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.
+                  </h5>
+                </div>
+              </div>
+            </div>
+            <div
+              class="p-carousel-item p-carousel-item-active p-carousel-item-start p-carousel-item-end"
+            >
+              <div
+                class="epo_ae epo_af epo_ag epo_ah epo_ai epo_aj "
+                style="--epods--contentcard-root-width: none;"
+              >
+                <div
+                  class="pt-s"
+                >
+                  <div
+                    class="epo_ak epo_al epo_am epo_an mb-xxs"
+                  >
+                    <div
+                      class="epo_ao epo_ap flex-wrap"
+                      data-epo="epo-implode"
+                    >
+                      <ul
+                        class="epo_aq epo_ao epo_ap epo_ar epo_as epo_at epo_au epo_av epo_aw epo_ax epo_ay flex-wrap"
+                      >
+                        <li
+                          class="epo_ao epo_ap"
+                        >
+                          <div>
+                            <div>
+                              23.01.2023
+                            </div>
+                          </div>
+                          <div
+                            class="epo_az epo_b0"
+                          >
+                            <i
+                              aria-hidden="false"
+                              class="undefined epo_b1 epo_b2 epo_b3 epo_b4 epo_b5 epo_b6 epo_b7 epo_b8 epo_b9 epo_ba epo-icons icon-dot_view"
+                            />
+                          </div>
+                        </li>
+                        <li
+                          class="epo_ao epo_ap"
+                        >
+                          <div>
+                            <div>
+                              10:30 min
+                            </div>
+                          </div>
+                          <div
+                            class="epo_az epo_b0"
+                          >
+                            <i
+                              aria-hidden="false"
+                              class="undefined epo_b1 epo_b2 epo_b3 epo_b4 epo_b5 epo_b6 epo_b7 epo_b8 epo_b9 epo_ba epo-icons icon-dot_view"
+                            />
+                          </div>
+                        </li>
+                        <li
+                          class="epo_ao epo_ap"
+                        >
+                          <div>
+                            <div
+                              class="d-flex align-items-center text-nowrap"
+                            >
+                              <svg
+                                aria-hidden="true"
+                                as="svg"
+                                class="m-xxxs epo_bb epo_bc epo_bd epo_ba epo_be epo_bf epo_bg epo_bh epo_bi epo_bj epo_bk"
+                                data-testid="ThumbUpIcon"
+                                focusable="false"
+                                viewBox="0 -20 1100 1100"
+                              >
+                                <path
+                                  d="M982 598l-2-4h2v-82c0-12-2-22-6-32l-130-300c-12-30-42-52-78-52h-384c-46 0-86 40-86 86v426c0 24 10 44 26 60l280 282 46-46c12-12 18-26 18-44v-14l-42-196h270c46 0 86-38 86-84zM42 128v512h172v-512h-172z"
+                                  transform="scale(1,1)"
+                                />
+                              </svg>
+                               
+                              3
+                            </div>
+                          </div>
+                        </li>
+                      </ul>
+                    </div>
+                  </div>
+                  <h5
+                    class="epo_bl epo_bm epo_bn "
+                  >
+                    Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.
+                  </h5>
+                </div>
+              </div>
+            </div>
+            <div
+              class="p-carousel-item"
+            >
+              <div
+                class="epo_ae epo_af epo_ag epo_ah epo_ai epo_aj "
+                style="--epods--contentcard-root-width: none;"
+              >
+                <div
+                  class="pt-s"
+                >
+                  <div
+                    class="epo_ak epo_al epo_am epo_an mb-xxs"
+                  >
+                    <div
+                      class="epo_ao epo_ap flex-wrap"
+                      data-epo="epo-implode"
+                    >
+                      <ul
+                        class="epo_aq epo_ao epo_ap epo_ar epo_as epo_at epo_au epo_av epo_aw epo_ax epo_ay flex-wrap"
+                      >
+                        <li
+                          class="epo_ao epo_ap"
+                        >
+                          <div>
+                            <div>
+                              23.01.2023
+                            </div>
+                          </div>
+                          <div
+                            class="epo_az epo_b0"
+                          >
+                            <i
+                              aria-hidden="false"
+                              class="undefined epo_b1 epo_b2 epo_b3 epo_b4 epo_b5 epo_b6 epo_b7 epo_b8 epo_b9 epo_ba epo-icons icon-dot_view"
+                            />
+                          </div>
+                        </li>
+                        <li
+                          class="epo_ao epo_ap"
+                        >
+                          <div>
+                            <div>
+                              10:30 min
+                            </div>
+                          </div>
+                          <div
+                            class="epo_az epo_b0"
+                          >
+                            <i
+                              aria-hidden="false"
+                              class="undefined epo_b1 epo_b2 epo_b3 epo_b4 epo_b5 epo_b6 epo_b7 epo_b8 epo_b9 epo_ba epo-icons icon-dot_view"
+                            />
+                          </div>
+                        </li>
+                        <li
+                          class="epo_ao epo_ap"
+                        >
+                          <div>
+                            <div
+                              class="d-flex align-items-center text-nowrap"
+                            >
+                              <svg
+                                aria-hidden="true"
+                                as="svg"
+                                class="m-xxxs epo_bb epo_bc epo_bd epo_ba epo_be epo_bf epo_bg epo_bh epo_bi epo_bj epo_bk"
+                                data-testid="ThumbUpIcon"
+                                focusable="false"
+                                viewBox="0 -20 1100 1100"
+                              >
+                                <path
+                                  d="M982 598l-2-4h2v-82c0-12-2-22-6-32l-130-300c-12-30-42-52-78-52h-384c-46 0-86 40-86 86v426c0 24 10 44 26 60l280 282 46-46c12-12 18-26 18-44v-14l-42-196h270c46 0 86-38 86-84zM42 128v512h172v-512h-172z"
+                                  transform="scale(1,1)"
+                                />
+                              </svg>
+                               
+                              5
+                            </div>
+                          </div>
+                        </li>
+                      </ul>
+                    </div>
+                  </div>
+                  <h5
+                    class="epo_bl epo_bm epo_bn "
+                  >
+                    Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.
+                  </h5>
+                </div>
+              </div>
+            </div>
+            <div
+              class="p-carousel-item"
+            >
+              <div
+                class="epo_ae epo_af epo_ag epo_ah epo_ai epo_aj "
+                style="--epods--contentcard-root-width: none;"
+              >
+                <div
+                  class="pt-s"
+                >
+                  <div
+                    class="epo_ak epo_al epo_am epo_an mb-xxs"
+                  >
+                    <div
+                      class="epo_ao epo_ap flex-wrap"
+                      data-epo="epo-implode"
+                    >
+                      <ul
+                        class="epo_aq epo_ao epo_ap epo_ar epo_as epo_at epo_au epo_av epo_aw epo_ax epo_ay flex-wrap"
+                      >
+                        <li
+                          class="epo_ao epo_ap"
+                        >
+                          <div>
+                            <div>
+                              23.01.2023
+                            </div>
+                          </div>
+                          <div
+                            class="epo_az epo_b0"
+                          >
+                            <i
+                              aria-hidden="false"
+                              class="undefined epo_b1 epo_b2 epo_b3 epo_b4 epo_b5 epo_b6 epo_b7 epo_b8 epo_b9 epo_ba epo-icons icon-dot_view"
+                            />
+                          </div>
+                        </li>
+                        <li
+                          class="epo_ao epo_ap"
+                        >
+                          <div>
+                            <div>
+                              10:30 min
+                            </div>
+                          </div>
+                          <div
+                            class="epo_az epo_b0"
+                          >
+                            <i
+                              aria-hidden="false"
+                              class="undefined epo_b1 epo_b2 epo_b3 epo_b4 epo_b5 epo_b6 epo_b7 epo_b8 epo_b9 epo_ba epo-icons icon-dot_view"
+                            />
+                          </div>
+                        </li>
+                        <li
+                          class="epo_ao epo_ap"
+                        >
+                          <div>
+                            <div
+                              class="d-flex align-items-center text-nowrap"
+                            >
+                              <svg
+                                aria-hidden="true"
+                                as="svg"
+                                class="m-xxxs epo_bb epo_bc epo_bd epo_ba epo_be epo_bf epo_bg epo_bh epo_bi epo_bj epo_bk"
+                                data-testid="ThumbUpIcon"
+                                focusable="false"
+                                viewBox="0 -20 1100 1100"
+                              >
+                                <path
+                                  d="M982 598l-2-4h2v-82c0-12-2-22-6-32l-130-300c-12-30-42-52-78-52h-384c-46 0-86 40-86 86v426c0 24 10 44 26 60l280 282 46-46c12-12 18-26 18-44v-14l-42-196h270c46 0 86-38 86-84zM42 128v512h172v-512h-172z"
+                                  transform="scale(1,1)"
+                                />
+                              </svg>
+                               
+                              9
+                            </div>
+                          </div>
+                        </li>
+                      </ul>
+                    </div>
+                  </div>
+                  <h5
+                    class="epo_bl epo_bm epo_bn "
+                  >
+                    Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.
+                  </h5>
+                </div>
+              </div>
+            </div>
+            <div
+              class="p-carousel-item-cloned p-carousel-item p-carousel-item-start p-carousel-item-end"
+            >
+              <div
+                class="epo_ae epo_af epo_ag epo_ah epo_ai epo_aj "
+                style="--epods--contentcard-root-width: none;"
+              >
+                <div
+                  class="pt-s"
+                >
+                  <div
+                    class="epo_ak epo_al epo_am epo_an mb-xxs"
+                  >
+                    <div
+                      class="epo_ao epo_ap flex-wrap"
+                      data-epo="epo-implode"
+                    >
+                      <ul
+                        class="epo_aq epo_ao epo_ap epo_ar epo_as epo_at epo_au epo_av epo_aw epo_ax epo_ay flex-wrap"
+                      >
+                        <li
+                          class="epo_ao epo_ap"
+                        >
+                          <div>
+                            <div>
+                              23.01.2023
+                            </div>
+                          </div>
+                          <div
+                            class="epo_az epo_b0"
+                          >
+                            <i
+                              aria-hidden="false"
+                              class="undefined epo_b1 epo_b2 epo_b3 epo_b4 epo_b5 epo_b6 epo_b7 epo_b8 epo_b9 epo_ba epo-icons icon-dot_view"
+                            />
+                          </div>
+                        </li>
+                        <li
+                          class="epo_ao epo_ap"
+                        >
+                          <div>
+                            <div>
+                              10:30 min
+                            </div>
+                          </div>
+                          <div
+                            class="epo_az epo_b0"
+                          >
+                            <i
+                              aria-hidden="false"
+                              class="undefined epo_b1 epo_b2 epo_b3 epo_b4 epo_b5 epo_b6 epo_b7 epo_b8 epo_b9 epo_ba epo-icons icon-dot_view"
+                            />
+                          </div>
+                        </li>
+                        <li
+                          class="epo_ao epo_ap"
+                        >
+                          <div>
+                            <div
+                              class="d-flex align-items-center text-nowrap"
+                            >
+                              <svg
+                                aria-hidden="true"
+                                as="svg"
+                                class="m-xxxs epo_bb epo_bc epo_bd epo_ba epo_be epo_bf epo_bg epo_bh epo_bi epo_bj epo_bk"
+                                data-testid="ThumbUpIcon"
+                                focusable="false"
+                                viewBox="0 -20 1100 1100"
+                              >
+                                <path
+                                  d="M982 598l-2-4h2v-82c0-12-2-22-6-32l-130-300c-12-30-42-52-78-52h-384c-46 0-86 40-86 86v426c0 24 10 44 26 60l280 282 46-46c12-12 18-26 18-44v-14l-42-196h270c46 0 86-38 86-84zM42 128v512h172v-512h-172z"
+                                  transform="scale(1,1)"
+                                />
+                              </svg>
+                               
+                              3
+                            </div>
+                          </div>
+                        </li>
+                      </ul>
+                    </div>
+                  </div>
+                  <h5
+                    class="epo_bl epo_bm epo_bn "
+                  >
+                    Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.
+                  </h5>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <button
+          class="p-carousel-next p-link"
+          type="button"
+        >
+          <span
+            class="p-carousel-next-icon pi pi-chevron-right"
+          />
+        </button>
+      </div>
+      <ul
+        class="p-carousel-indicators p-reset"
+      >
+        <li
+          class="p-carousel-indicator"
+        >
+          <button
+            class="p-link"
+            type="button"
+          />
+        </li>
+        <li
+          class="p-carousel-indicator p-highlight"
+        >
+          <button
+            class="p-link"
+            type="button"
+          />
+        </li>
+        <li
+          class="p-carousel-indicator"
+        >
+          <button
+            class="p-link"
+            type="button"
+          />
+        </li>
+      </ul>
+    </div>
+  </div>
+</div>
+`;

@@ -1,4 +1,5 @@
 import { StatefulTooltipProps } from 'baseui/tooltip';
+export type { TooltipProps as StatelessTooltipProps } from 'baseui/tooltip';
 import { BaseCustomProps } from '../../Utilities/types/SharedProps';
 
 export interface State {
@@ -71,6 +72,7 @@ export interface ISharedOwnProps {
    * Sets a custom set of attributes or replacement for the tooltip wrapper
    */
   anchor?: any;
+  anchorProps?: any;
   /**
    * Add or override styles in the tooltip body
    */
