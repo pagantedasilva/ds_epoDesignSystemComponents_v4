@@ -128,6 +128,7 @@ describe.skip('History with sort descending', () => {
       fireEvent.focus(authorRoles[0].firstElementChild);
     }
 
+    await new Promise((r) => setTimeout(r, 400));
     expect(container.querySelector('div[data-epo="epo-layertooltip-inner"]')).toBeInTheDocument();
   });
 

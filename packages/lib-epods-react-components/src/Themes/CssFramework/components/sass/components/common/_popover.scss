@@ -8,9 +8,28 @@
 	--epods--popover-text: var(--epods--color-text-inverted);
 	--epods--popover-background: var(--epods--color-bg-overlays);
 
+    --epods--popover-border-color: none;
+	--epods--popover-border-width: 0px;
+    --epods--popover-border-style: solid;
+    --epods--popover-border-inverted-color: var(--epods--color-border-light);
+	--epods--popover-border-inverted-width: var(--epods--border-width);
+    --epods--popover-border-inverted-style: solid;
+	--epods--popover-border-arrowWidth: none;
+	--epods--popover-arrowSize: 9px;
+
 	--epods--popover-padding: var(--epods--space-inset-s);
 	--epods--popover-fontSize: var(--epods--font-size-p);
 	--epods--popover-lineHeight: 24px;
+	
+	--epods--popover-radius: 0px;
+	--epods--popover-large-padding-right: var(--epods--space-inset-m);
+	--epods--popover-large-padding-leftVertical: var(--epods--space-inset-m);
+	--epods--popover-default-padding-right: var(--epods--popover-padding);
+	--epods--popover-default-padding-leftVertical: var(--epods--popover-padding);
+	--epods--popover-compact-padding-right: var(--epods--popover-padding);
+	--epods--popover-compact-padding-leftVertical: var(--epods--popover-padding);
+	--epods--popover-mini-padding-right: var(--epods--popover-padding);
+	--epods--popover-mini-padding-leftVertical: var(--epods--popover-padding);
 
 	--epods--popover-large-font-size: var(--epods--font-size-h4);
 	--epods--popover-default-font-size: var(--epods--font-size-h5);
@@ -28,7 +47,7 @@
 }
 
 // TODO: how can we do this is a nice way? (problem: popover inside drawer)
-[data-baseweb='popover']:not([data-epo='epo-popover']) {
+[data-baseweb='popover']:not([data-epo='epo-popover-#{$version}']) {
 	z-index: var(--epods--zindex-popover);
 
 	/**
