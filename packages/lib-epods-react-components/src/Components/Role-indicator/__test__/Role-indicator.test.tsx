@@ -121,6 +121,8 @@ describe('Role-Indicator component', () => {
     expect(getByText(container, 'Jane Doe')).toBeInTheDocument();
     expect(screen.getByText('JD')).toBeInTheDocument();
     fireEvent.focus(screen.getByText('JD'));
+
+    await new Promise((r) => setTimeout(r, 400));
     expect(screen.queryByText('JD: Jane Doe')).toBeInTheDocument();
   });
 
@@ -132,6 +134,8 @@ describe('Role-Indicator component', () => {
     expect(screen.getByTestId('epo-role-name').textContent).toBe('Jane Doe');
     expect(screen.getByTestId('epo-role-code').textContent).toBe('JD');
     fireEvent.focus(screen.getByText('JD'));
+
+    await new Promise((r) => setTimeout(r, 400));
     expect(screen.queryByText('JD: Jane Doe')).not.toBeInTheDocument();
     expect(screen.queryByText('Custom Role')).toBeInTheDocument();
   });

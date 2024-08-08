@@ -19,6 +19,7 @@ module.exports = {
       '<rootDir>/__mocks__/fileMock.ts',
     '^.+\\.svg$': '<rootDir>/svgTransform.js',
     '^.+\\.(css|less|scss)$': 'identity-obj-proxy',
+    '^src/(.*)$': '<rootDir>/src/$1',
   },
   setupFilesAfterEnv: ['<rootDir>setupTests.ts'],
   snapshotSerializers: ['enzyme-to-json/serializer'],
@@ -87,7 +88,7 @@ module.exports = {
   reporters: [
     'default',
     [
-      '../../node_modules/jest-html-reporter',
+      'jest-html-reporter',
       {
         dateFormat: 'dd-mm-yyyy HH:MM:ss',
         outputPath: 'test_results/jest-tests-report.html',
