@@ -1,5 +1,5 @@
-import { MIcon } from '@epo/epods-react-components/src/Components/Icon';
-import { useStyletron } from '@epo/epods-react-components/src/Themes';
+import { MIcon } from '@epo/epods-react-components/lib/Components/Icon';
+import { useStyletron } from '@epo/epods-react-components/lib/Themes';
 import React, { forwardRef } from 'react';
 import { StyleObject } from 'src/Themes';
 import { CorporateHeaderNavigationItemViewProps } from '../../types';

@@ -1,6 +1,6 @@
 import React from 'react';
 import { PanelCard, PanelCardBody, PanelCardFooter, PanelCardHeader } from '..';
-import { Button } from '@epo/epods-react-components/src/Components';
+import { Button } from '@epo/epods-react-components/lib/Components';
 import { PanelCardProps } from '../types';
 
 export default {

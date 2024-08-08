@@ -1,4 +1,4 @@
-import { Radio as BaseRadio } from '@epo/epods-react-components/src/Components/Radio';
+import { Radio as BaseRadio } from '@epo/epods-react-components/lib/Components/Radio';
 import React from 'react';
 import { RadioProps } from './types';
 

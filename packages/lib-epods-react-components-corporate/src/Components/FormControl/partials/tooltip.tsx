@@ -1,5 +1,5 @@
-import { MIcon } from '@epo/epods-react-components/src/Components/Icon';
-import { Tooltip as NeutralTooltip } from '@epo/epods-react-components/src/Components/Tooltip';
+import { MIcon } from '@epo/epods-react-components/lib/Components/Icon';
+import { Tooltip as NeutralTooltip } from '@epo/epods-react-components/lib/Components/Tooltip';
 
 import React from 'react';
 

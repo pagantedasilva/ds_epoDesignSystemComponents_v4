@@ -3,7 +3,7 @@ import React from 'react';
 import { ColorPalette } from '../base/colorPalette';
 import * as components from './components/index';
 import { ThemeColors } from './theme-colors';
-import { IIconSVG } from '@epo/epods-react-components/src/Components/Icon/types';
+import { IIconSVG } from '@epo/epods-react-components/lib/Components/Icon/types';
 import { MIcon } from '@epo/epods-react-components/lib/Components/Icon';
 
 export const CloseIcon = (props: IIconSVG) => {

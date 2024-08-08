@@ -3,7 +3,7 @@ import { FileDownload } from '../../../../../lib-epods-react-components/src/Icon
 import { Fullscreen } from '../../../../../lib-epods-react-components/src/Icons/Fullscreen';
 import { Send } from '../../../../../lib-epods-react-components/src/Icons/Send';
 import { Button, TButton } from '..';
-import { Tooltip } from '@epo/epods-react-components/src/Components/Tooltip';
+import { Tooltip } from '@epo/epods-react-components/lib/Components/Tooltip';
 
 export default {
   title: 'Basics/Button/ThemeAndLayout/Icons',

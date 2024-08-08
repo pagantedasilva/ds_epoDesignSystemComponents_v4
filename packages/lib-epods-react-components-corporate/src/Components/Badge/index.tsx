@@ -1,6 +1,6 @@
 import React from 'react';
-import { Badge as BaseBadge, BadgeProps as BaseBadgeProps } from '@epo/epods-react-components/src/Components/Badge';
-import { useStyletron } from '@epo/epods-react-components/src/Themes';
+import { Badge as BaseBadge, BadgeProps as BaseBadgeProps } from '@epo/epods-react-components/lib/Components/Badge';
+import { useStyletron } from '@epo/epods-react-components/lib/Themes';
 
 export type BadgeProps = {
   children?: React.ReactNode;

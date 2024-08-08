@@ -2,7 +2,7 @@ import React from 'react';
 import { FormControl } from '..';
 import { argTypes } from './config/argTypes';
 //TODO change for new input component
-import { Input } from '@epo/epods-react-components/src/Components/Input';
+import { Input } from '@epo/epods-react-components/lib/Components/Input';
 import { FormControlProps } from '../types';
 import { Label } from '../partials/label';
 import { Tooltip } from '../partials/tooltip';

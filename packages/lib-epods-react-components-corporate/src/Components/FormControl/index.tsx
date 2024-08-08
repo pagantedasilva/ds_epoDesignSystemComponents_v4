@@ -1,4 +1,4 @@
-import { FormControl as BaseFormControl } from '@epo/epods-react-components/src/Components/Form-control';
+import { FormControl as BaseFormControl } from '@epo/epods-react-components/lib/Components/Form-control';
 import React from 'react';
 import { useStyletron } from '../../Themes';
 import { Helper } from './partials/helper';

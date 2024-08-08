@@ -1,4 +1,4 @@
-import { useStyletron } from '@epo/epods-react-components/src/Themes';
+import { useStyletron } from '@epo/epods-react-components/lib/Themes';
 import React, { ForwardedRef } from 'react';
 import { level2LeftStyles } from '../../sections/Menu/styles';
 import { CorporateHeaderNavigationItemProps } from '../../types';
