@@ -1,8 +1,5 @@
 import React from 'react';
-import { FileDownload } from '../../../../../lib-epods-react-components/src/Icons/FileDownload';
-import { Fullscreen } from '../../../../../lib-epods-react-components/src/Icons/Fullscreen';
-import { Send } from '../../../../../lib-epods-react-components/src/Icons/Send';
-import { Button, TButton } from '..';
+import { Button } from '..';
 import { Tooltip } from '@epo/epods-react-components/lib/Components/Tooltip';
 
 export default {
