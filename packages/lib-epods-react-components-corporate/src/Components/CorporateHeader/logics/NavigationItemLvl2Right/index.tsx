@@ -3,7 +3,7 @@ import React, { ForwardedRef } from 'react';
 import { level2RightStyles } from '../../sections/Menu/styles';
 import { CorporateHeaderNavigationItemProps } from '../../types';
 
-const CorporateHeaderNavigationItemLvl2Right = React.forwardRef(
+export const CorporateHeaderNavigationItemLvl2Right = React.forwardRef(
   (props: CorporateHeaderNavigationItemProps, ref: ForwardedRef<HTMLDivElement>) => {
     const { children } = props;
     const [css] = useStyletron();
@@ -15,5 +15,3 @@ const CorporateHeaderNavigationItemLvl2Right = React.forwardRef(
     );
   }
 );
-
-export default CorporateHeaderNavigationItemLvl2Right;

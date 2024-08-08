@@ -30,3 +30,6 @@ export const FormControl = React.forwardRef((props: FormControlProps, ref) => {
     </BaseFormControl>
   );
 });
+
+export { Label as FormControlLabel } from './partials/label';
+export { Tooltip as FormControlTooltip } from './partials/tooltip';

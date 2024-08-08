@@ -1,11 +1,9 @@
 import React from 'react';
-import { FormControl } from '..';
+import { FormControl, FormControlLabel, FormControlTooltip } from '..';
 import { argTypes } from './config/argTypes';
 //TODO change for new input component
-import { Input } from '@epo/epods-react-components/lib/Components/Input';
+import { Input } from '../../Input';
 import { FormControlProps } from '../types';
-import { Label } from '../partials/label';
-import { Tooltip } from '../partials/tooltip';
 
 export default {
   title: 'Forms/FormControl',
@@ -26,8 +24,8 @@ export const Playground = ({ label, ...args }: FormControlProps) => {
         {...args}
         label={
           <>
-            <Label>Label</Label>
-            <Tooltip>with Tooltip</Tooltip>
+            <FormControlLabel>Label</FormControlLabel>
+            <FormControlTooltip>with Tooltip</FormControlTooltip>
           </>
         }
       >

@@ -3,7 +3,7 @@ import React, { ForwardedRef, ReactNode, useContext, useEffect, useState } from 
 import { CorporateHeaderFunctionalContext } from '../../contexts/Functional';
 import { CorporateHeaderMenuContext } from '../../contexts/Menu';
 import { CorporateHeaderStandardProps } from '../../types';
-import CorporateHeaderHideInMenuButtons from './HideInMenu';
+import { CorporateHeaderHideInMenuButtons } from './HideInMenu';
 import { hideInMenuStyles, rootStyles } from './styles';
 
 export const CorporateHeaderButtonSection = React.forwardRef(

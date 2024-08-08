@@ -3,9 +3,9 @@ import React, { useContext, useEffect, useRef } from 'react';
 import { Button } from '../../../Button';
 import { CorporateHeaderMenuContext } from '../../contexts/Menu';
 import { CorporateHeaderFunctionalContext } from '../../contexts/Functional';
-import CorporateHeaderNavigationItemLvl2 from '../../logics/NavigationItemLvl2';
-import CorporateHeaderNavigationItemLvl2Left from '../../logics/NavigationItemLvl2Left';
-import CorporateHeaderNavigationItemLvl2Right from '../../logics/NavigationItemLvl2Right';
+import { CorporateHeaderNavigationItemLvl2 } from '../../logics/NavigationItemLvl2';
+import { CorporateHeaderNavigationItemLvl2Left } from '../../logics/NavigationItemLvl2Left';
+import { CorporateHeaderNavigationItemLvl2Right } from '../../logics/NavigationItemLvl2Right';
 import { CorporateHeaderStandardProps } from '../../types';
 import CorporateHeaderNavigationItemView from '../../views/NavigationItemView';
 import {
