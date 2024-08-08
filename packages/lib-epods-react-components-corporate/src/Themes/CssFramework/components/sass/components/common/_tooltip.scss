@@ -11,6 +11,19 @@
 	--epods--tooltip-padding-top-bottom: var(--epods--space-inset-xs);
 	--epods--tooltip-padding-left-right: var(--epods--space-inset-s);
 
+	--epods--tooltip-radius: 4px;
+
+	
+	--epods--tooltip-large-font-size: 12px;
+	--epods--tooltip-default-font-size: 12px;
+	--epods--tooltip-compact-font-size: 12px;
+	--epods--tooltip-mini-font-size: 12px;
+
+	--epods--tooltip-large-line-height: 18px;
+	--epods--tooltip-default-line-height: 18px;
+	--epods--tooltip-compact-line-height: 18px;
+	--epods--tooltip-mini-line-height: 18px;
+
 	@media screen and (min-width: $epo-laptop-xl2) {
 		// TODO why cannot use css-vars for min-width?
 	}

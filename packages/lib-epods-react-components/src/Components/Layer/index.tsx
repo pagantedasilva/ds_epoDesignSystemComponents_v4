@@ -1,15 +1,44 @@
 import * as React from 'react';
 import { Layer, TetherBehavior, TETHER_PLACEMENT } from 'baseui/layer';
 import { useStyletron } from 'baseui';
-import { tooltipBaseStyle } from '../Tooltip/styles';
 import { TooltipProps } from '../Tooltip';
+import { paddingSize } from '../../Utilities/utils/Theming';
+import { commonTooltipInnerOverrides } from '../Tooltip/styles';
+import * as meta from '../../meta-data.json';
+
+const tooltipBaseStyle = (props: any) => {
+  const {size = "default"} = props
+
+  return {
+    maxWidth: '600px',
+    fontFamily: 'var(--epods--font-base)',
+    ...paddingSize(
+      'var(--epods--space-inset-xs)', //$theme.tooltip.tooltipPaddingTopBottom,
+      'var(--epods--space-inset-s)', //$theme.tooltip.tooltipPaddingLeftRight,
+      'var(--epods--space-inset-xs)', //$theme.tooltip.tooltipPaddingTopBottom,
+      'var(--epods--space-inset-s)' //$theme.tooltip.tooltipPaddingLeftRight,
+    ),
+    fontSize: 'var(--epods--tooltip-'+size+'-font-size)',
+    lineHeight: 'var(--epods--tooltip-'+size+'-line-height)',
+    ':hover': {
+      cursor: 'pointer',
+    },
+    ...commonTooltipInnerOverrides,
+  };
+};
 
 function Wrapper(props: any) {
   const [css] = useStyletron();
   const { offset, children, forwardedRef } = props;
   return (
     <div
+      data-epo={`epo-tooltip-${meta.version}`}
       className={css({
+        backgroundColor: 'var(--epods--tooltip-background)',
+        borderTopRightRadius: 'var(--epods--tooltip-radius)',
+        borderTopLeftRadius: 'var(--epods--tooltip-radius)',
+        borderBottomRightRadius: 'var(--epods--tooltip-radius)',
+        borderBottomLeftRadius: 'var(--epods--tooltip-radius)',
         position: 'absolute',
         top: `${offset.top}px` || 0,
         left: `${offset.left}px` || 0,
@@ -18,7 +47,7 @@ function Wrapper(props: any) {
           visibility: 'hidden',
         },
         minWidth: '42px',
-        ...tooltipBaseStyle({}, props),
+        ...tooltipBaseStyle(props),
         marginLeft: ['left', 'right', 'auto', 'rightBottom', 'rightTop', 'leftBottom', 'leftTop'].includes(
           props.placement
         )
@@ -108,7 +137,7 @@ export class LayerTooltip extends React.Component<
         borderWidth: '8px',
         borderStyle: 'solid',
         borderColor: 'transparent',
-        borderBottomColor: 'var(--epods--color-bg-overlays)',
+        borderBottomColor: 'var(--epods--tooltip-background)',
         transform: 'none',
         background: 'transparent',
         top: newPos.top - 16,
@@ -123,7 +152,7 @@ export class LayerTooltip extends React.Component<
         borderWidth: '8px',
         borderStyle: 'solid',
         borderColor: 'transparent',
-        borderTopColor: 'var(--epods--color-bg-overlays)',
+        borderTopColor: 'var(--epods--tooltip-background)',
         transform: 'none',
         background: 'transparent',
         top: newPos.top + this.innerRef1.current.offsetHeight + 6,
@@ -138,7 +167,7 @@ export class LayerTooltip extends React.Component<
         borderWidth: '8px',
         borderStyle: 'solid',
         borderColor: 'transparent',
-        borderRightColor: 'var(--epods--color-bg-overlays)',
+        borderRightColor: 'var(--epods--tooltip-background)',
         transform: 'none',
         background: 'transparent',
         top: newPos.top,
@@ -153,7 +182,7 @@ export class LayerTooltip extends React.Component<
         borderWidth: '8px',
         borderStyle: 'solid',
         borderColor: 'transparent',
-        borderLeftColor: 'var(--epods--color-bg-overlays)',
+        borderLeftColor: 'var(--epods--tooltip-background)',
         transform: 'none',
         background: 'transparent',
         top: newPos.top,
@@ -189,7 +218,16 @@ export class LayerTooltip extends React.Component<
               this.setState({ isFirstOpen: false });
               this.timeoutId && clearTimeout(this.timeoutId);
             },
-            onFocus: () => this.setState({ isFirstOpen: this.props.triggerType === 'hover' }),
+            onFocus: () => {
+              this.timeoutId = setTimeout(() => {
+                this.timeoutId2 && clearTimeout(this.timeoutId2);
+                this.setState({ isFirstOpen: this.props.triggerType === 'hover' });
+                this.timeoutId2 = setTimeout(() => {
+                  this.setState({ isFirstOpen: false });
+                  this.timeoutId && clearTimeout(this.timeoutId);
+                }, this.props.mouseTooltipLifetime || 5000);
+              }, this.props.mouseTooltipDelay || 400);
+            },
             onBlur: () => this.setState({ isFirstOpen: false }),
             // TODO: Review the below code
             // onClick: () => {
@@ -224,6 +262,7 @@ export class LayerTooltip extends React.Component<
                 color="rgba(0, 190, 255, 0.86)"
                 placement={this.props.placement || 'auto'}
                 triggerType={this.props.triggerType || 'hover'}
+                size={this.props.size}
               >
                 <div
                   ref={this.arrowRef1}
@@ -231,7 +270,7 @@ export class LayerTooltip extends React.Component<
                     position: 'absolute',
                     width: '20px',
                     height: '20px',
-                    background: 'var(--epods--color-bg-overlays)',
+                    backgroundColor: 'var(--epods--tooltip-background)',
                     transform: 'rotate(45deg)',
                     zIndex: 0,
                     ...this.state.arrow,
@@ -244,6 +283,7 @@ export class LayerTooltip extends React.Component<
                     zIndex: 1,
                     position: 'relative',
                     fontFamily: 'var(--epods--font-base)',
+                    backgroundColor: 'var(--epods--tooltip-background)',
                     color: 'var(--epods--color-text-inverted)',
                   }}
                 >

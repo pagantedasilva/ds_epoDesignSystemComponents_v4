@@ -26,11 +26,7 @@ export const PlaygroundLite = ({ ...args }: TooltipProps) => {
     >
       <Tooltip
         {...args}
-        content={
-          <Paragraph size={args.size as any} className="m-0 text-inverted">
-            Download invoice
-          </Paragraph>
-        }
+        content={"Download invoice"}
       >
         <span>
           <Button theme="primary">Hover here</Button>
