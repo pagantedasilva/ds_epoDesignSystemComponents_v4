@@ -7,7 +7,7 @@ import { commonTooltipInnerOverrides } from '../Tooltip/styles';
 import * as meta from '../../meta-data.json';
 
 const tooltipBaseStyle = (props: any) => {
-  const {size = "default"} = props
+  const { size = 'default' } = props;
 
   return {
     maxWidth: '600px',
@@ -18,8 +18,8 @@ const tooltipBaseStyle = (props: any) => {
       'var(--epods--space-inset-xs)', //$theme.tooltip.tooltipPaddingTopBottom,
       'var(--epods--space-inset-s)' //$theme.tooltip.tooltipPaddingLeftRight,
     ),
-    fontSize: 'var(--epods--tooltip-'+size+'-font-size)',
-    lineHeight: 'var(--epods--tooltip-'+size+'-line-height)',
+    fontSize: 'var(--epods--tooltip-' + size + '-font-size)',
+    lineHeight: 'var(--epods--tooltip-' + size + '-line-height)',
     ':hover': {
       cursor: 'pointer',
     },

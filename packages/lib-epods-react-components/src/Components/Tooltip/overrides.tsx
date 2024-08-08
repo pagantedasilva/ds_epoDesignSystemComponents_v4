@@ -29,4 +29,4 @@ export const overrides = (props: TooltipProps) => ({
       return { ...commonTooltipArrowOverrides };
     },
   },
-})
+});

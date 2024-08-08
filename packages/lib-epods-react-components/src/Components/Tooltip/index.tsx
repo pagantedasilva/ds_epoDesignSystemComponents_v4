@@ -25,8 +25,8 @@ export const Tooltip = React.forwardRef(
       onMouseEnterDelay = 500,
       showArrow = true,
       anchor = {},
-      content = "",
-      size = "default",
+      content = '',
+      size = 'default',
       anchorProps = {},
       id,
       ...props
@@ -45,8 +45,14 @@ export const Tooltip = React.forwardRef(
         showArrow={showArrow}
         dismissOnEsc={true}
         size={size}
-        content={Anchor ? <Anchor {...anchorAnchorProps}>{getContent(props, content, anchorProps)}</Anchor> : getContent(props, content, anchorProps)}
-        overrides={overrides({...props, id, size})}
+        content={
+          Anchor ? (
+            <Anchor {...anchorAnchorProps}>{getContent(props, content, anchorProps)}</Anchor>
+          ) : (
+            getContent(props, content, anchorProps)
+          )
+        }
+        overrides={overrides({ ...props, id, size })}
         {...props}
       >
         {props.children}
@@ -67,8 +73,8 @@ export const StatelessTooltip = React.forwardRef(
       showArrow = true,
       anchor = {},
       anchorProps = {},
-      content = "",
-      size = "default",
+      content = '',
+      size = 'default',
       id,
       ...props
     }: StatelessTooltipProps & TooltipProps,
@@ -85,8 +91,14 @@ export const StatelessTooltip = React.forwardRef(
         onMouseEnterDelay={onMouseEnterDelay}
         showArrow={showArrow}
         size={size}
-        content={Anchor ? <Anchor {...anchorAnchorProps}>{getContent(props, content, anchorProps)}</Anchor> : getContent(props, content, anchorProps)}
-        overrides={overrides({...props, id, size})}
+        content={
+          Anchor ? (
+            <Anchor {...anchorAnchorProps}>{getContent(props, content, anchorProps)}</Anchor>
+          ) : (
+            getContent(props, content, anchorProps)
+          )
+        }
+        overrides={overrides({ ...props, id, size })}
         {...props}
       >
         {props.children}

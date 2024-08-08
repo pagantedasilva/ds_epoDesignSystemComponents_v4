@@ -13,8 +13,8 @@ export const commonTooltipInnerOverrides = (size = 'default') => ({
   borderBottomWidth: '0',
   borderRightWidth: '0',
   borderLeftWidth: '0',
-  fontSize: 'var(--epods--tooltip-'+size+'-font-size)',
-  lineHeight: 'var(--epods--tooltip-'+size+'-line-height)'
+  fontSize: 'var(--epods--tooltip-' + size + '-font-size)',
+  lineHeight: 'var(--epods--tooltip-' + size + '-line-height)',
 });
 
 export const commonTooltipBodyOverrides = {
