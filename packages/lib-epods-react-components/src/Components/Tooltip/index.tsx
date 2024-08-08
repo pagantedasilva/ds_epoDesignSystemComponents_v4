@@ -1,12 +1,20 @@
 import React from 'react';
-import { Popover, PopoverProps, StatefulPopover, StatefulPopoverProps } from '../Popover';
-import { commonTooltipArrowOverrides, commonTooltipBodyOverrides, commonTooltipInnerOverrides } from './styles';
-import { ISmartProps } from './types';
-import { StatefulTooltip as StatefullView } from './viewStateful';
+import { MIcon } from '../Icon';
+import { Popover, StatefulPopover } from '../Popover';
+import { overrides } from './overrides';
+import { ISmartProps, StatelessTooltipProps } from './types';
 
 export type TooltipProps = Omit<ISmartProps, 'css'>;
 
-export const StatefulTooltip = StatefullView;
+const getContent = (props, content, anchorProps) => {
+  return content ? (
+    <div style={{ display: 'flex' }} {...anchorProps}>
+      <span>{props.iconBefore && <MIcon icon={props.iconBefore} color="var(--epods--color-text-inverted)" />}</span>
+      <span style={{ display: 'flex', color: 'var(--epods--color-text-inverted)' }}>{content}</span>
+      <span>{props.iconAfter && <MIcon icon={props.iconAfter} color="var(--epods--color-text-inverted)" />}</span>
+    </div>
+  ) : null;
+};
 
 export const Tooltip = React.forwardRef(
   (
@@ -15,10 +23,18 @@ export const Tooltip = React.forwardRef(
       ignoreBoundary = true,
       accessibilityType = 'tooltip',
       onMouseEnterDelay = 500,
+      showArrow = true,
+      anchor = {},
+      content = '',
+      size = 'default',
+      anchorProps = {},
+      id,
       ...props
-    }: StatefulPopoverProps,
+    }: TooltipProps,
     ref: any
   ) => {
+    const { Anchor, anchorProps: anchorAnchorProps } = anchor;
+
     return (
       <StatefulPopover
         ref={ref}
@@ -26,29 +42,26 @@ export const Tooltip = React.forwardRef(
         accessibilityType={accessibilityType}
         ignoreBoundary={ignoreBoundary}
         onMouseEnterDelay={onMouseEnterDelay}
+        showArrow={showArrow}
         dismissOnEsc={true}
-        overrides={{
-          Body: {
-            style: () => {
-              return { ...commonTooltipBodyOverrides };
-            },
-          },
-          Inner: {
-            style: () => {
-              return { ...commonTooltipInnerOverrides };
-            },
-          },
-          Arrow: {
-            style: () => {
-              return { ...commonTooltipArrowOverrides };
-            },
-          },
-        }}
+        size={size}
+        content={
+          Anchor ? (
+            <Anchor {...anchorAnchorProps}>{getContent(props, content, anchorProps)}</Anchor>
+          ) : (
+            getContent(props, content, anchorProps)
+          )
+        }
+        overrides={overrides({ ...props, id, size })}
         {...props}
-      />
+      >
+        {props.children}
+      </StatefulPopover>
     );
   }
 );
+
+export const StatefulTooltip = Tooltip;
 
 export const StatelessTooltip = React.forwardRef(
   (
@@ -56,37 +69,40 @@ export const StatelessTooltip = React.forwardRef(
       triggerType = 'hover',
       ignoreBoundary = true,
       accessibilityType = 'tooltip',
-      isOpen,
       onMouseEnterDelay = 500,
+      showArrow = true,
+      anchor = {},
+      anchorProps = {},
+      content = '',
+      size = 'default',
+      id,
       ...props
-    }: PopoverProps,
+    }: StatelessTooltipProps & TooltipProps,
     ref: any
-  ) => (
-    <Popover
-      isOpen={isOpen}
-      ref={ref}
-      triggerType={triggerType}
-      accessibilityType={accessibilityType}
-      ignoreBoundary={ignoreBoundary}
-      onMouseEnterDelay={onMouseEnterDelay}
-      overrides={{
-        Body: {
-          style: () => {
-            return { ...commonTooltipBodyOverrides };
-          },
-        },
-        Inner: {
-          style: () => {
-            return { ...commonTooltipInnerOverrides };
-          },
-        },
-        Arrow: {
-          style: () => {
-            return { ...commonTooltipArrowOverrides };
-          },
-        },
-      }}
-      {...props}
-    />
-  )
+  ) => {
+    const { Anchor, anchorProps: anchorAnchorProps } = anchor;
+
+    return (
+      <Popover
+        ref={ref}
+        triggerType={triggerType}
+        accessibilityType={accessibilityType}
+        ignoreBoundary={ignoreBoundary}
+        onMouseEnterDelay={onMouseEnterDelay}
+        showArrow={showArrow}
+        size={size}
+        content={
+          Anchor ? (
+            <Anchor {...anchorAnchorProps}>{getContent(props, content, anchorProps)}</Anchor>
+          ) : (
+            getContent(props, content, anchorProps)
+          )
+        }
+        overrides={overrides({ ...props, id, size })}
+        {...props}
+      >
+        {props.children}
+      </Popover>
+    );
+  }
 );

@@ -20,7 +20,8 @@ export const DefineAnchor = (args: TooltipProps) => {
     <StatefulTooltip
       content="Tooltip "
       placement="right"
-      anchor={{ Anchor: 'span', anchorProps: { style: { display: 'inline-block' } } }}
+      anchor={{ Anchor: 'h4', anchorProps: { className: 'd-inline-block m-0' } }}
+      iconBefore="warning"
     >
       <div style={{ display: 'inline-block' }}>Some text in DIV</div>
     </StatefulTooltip>
