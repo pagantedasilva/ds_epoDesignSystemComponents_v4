@@ -21,7 +21,7 @@
 	--epods--popover-fontSize: var(--epods--font-size-p);
 	--epods--popover-lineHeight: 24px;
 
-	--epods--popover-radius: 4px;
+	--epods--popover-radius: 0px;
 	--epods--popover-large-padding-right: 40px;
 	--epods--popover-large-padding-leftVertical: 16px;
 	--epods--popover-default-padding-right: 40px;
@@ -31,15 +31,15 @@
 	--epods--popover-mini-padding-right: 40px;
 	--epods--popover-mini-padding-leftVertical: 16px;
 
-	--epods--popover-large-font-size: 12px;
-	--epods--popover-default-font-size: 12px;
-	--epods--popover-compact-font-size: 12px;
-	--epods--popover-mini-font-size: 12px;
+	--epods--popover-large-font-size: var(--epods--font-size-h4);
+	--epods--popover-default-font-size: var(--epods--font-size-h5);
+	--epods--popover-compact-font-size: var(--epods--font-size-h6);
+	--epods--popover-mini-font-size: var(--epods--font-size-h6);
 
-	--epods--popover-large-line-height: 18px;
-	--epods--popover-default-line-height: 18px;
-	--epods--popover-compact-line-height: 18px;
-	--epods--popover-mini-line-height: 18px;
+	--epods--popover-large-line-height: var(--epods--line-height-h4);
+	--epods--popover-default-line-height: var(--epods--line-height-h5);
+	--epods--popover-compact-line-height: var(--epods--line-height-h6);
+	--epods--popover-mini-line-height: var(--epods--line-height-h6);
 
 	--epods--popover-dsComponentMarginTop: 4px;
 

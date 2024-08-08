@@ -1,6 +1,6 @@
 import * as meta from '../../meta-data.json';
 import { getBaseCustomProps } from '../../Utilities/types/SharedProps';
-import { borderColor, borderWidth } from '../../Utilities/utils/Theming';
+import { borderColor, borderWidth, borderRadius } from '../../Utilities/utils/Theming';
 import { popoverArrow, popoverBaseStyle } from './styles';
 
 export const overrides = (props: any) => {
@@ -43,6 +43,7 @@ export const overrides = (props: any) => {
         ...borderWidth(
           props.inverted ? 'var(--epods--popover-border-inverted-width)' : 'var(--epods--popover-border-width)'
         ),
+        ...borderRadius('var(-epods--popover-radius)'),
         borderStyle: props.inverted
           ? 'var(--epods--popover-border-inverted-style)'
           : 'var(--epods--popover-border-style)',
