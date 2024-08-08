@@ -114,7 +114,8 @@ export const IconContainerF = (props: any, pos: string) => {
   }));
 };
 
-const getGradientBackground = (direction: string): string => {
+// TODO: To discuss with UX. Not considering different backgrounds behind the tabs.
+/* const getGradientBackground = (direction: string): string => {
   switch (direction) {
     case 'left':
       return 'linear-gradient(to left, inherit 70%, transparent 100%)';
@@ -123,7 +124,7 @@ const getGradientBackground = (direction: string): string => {
     default:
       return 'inherit';
   }
-};
+}; */
 
 export const iconContainerButton = (direction: string): StyleObject => ({
   display: 'block',
@@ -133,7 +134,7 @@ export const iconContainerButton = (direction: string): StyleObject => ({
   width: '100%',
   paddingLeft: '4px',
   fontSize: '30px',
-  background: getGradientBackground(direction),
+  backgroundColor: 'transparent', // getGradientBackground(direction), // TODO
   position: 'relative',
   zIndex: '10',
   top: '2px',
