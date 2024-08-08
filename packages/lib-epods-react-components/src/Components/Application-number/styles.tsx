@@ -206,9 +206,9 @@ export const getPhaseDetails = (phaseKey: string = 'default') => {
       backgroundColor: ApplicationNumberThemes.phaseAppealBackgroundColor,
       ...noneBorders,
     },
-    'post grand': {
+    'post grant': {
       code: 'P',
-      label: 'Post grand',
+      label: 'Post grant',
       color: ApplicationNumberThemes.phasePostGrandColor,
       backgroundColor: ApplicationNumberThemes.phasePostGrandBackgroundColor,
       ...noneBorders,

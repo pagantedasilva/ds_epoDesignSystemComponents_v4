@@ -40,7 +40,7 @@ const phaseOptions = [
   { label: 'Examination', id: 'examination' },
   { label: 'Opposition', id: 'opposition' },
   { label: 'Appeal', id: 'appeal' },
-  { label: 'Post grand', id: 'post grand' },
+  { label: 'Post grant', id: 'post grant' },
   { label: 'Intake', id: 'intake' },
   { label: 'Receiving Section/Office', id: 'receiving section office' },
   { label: 'Default', id: 'default' },
