@@ -3,7 +3,7 @@ export const validPhases = [
   'examination',
   'opposition',
   'appeal',
-  'post grand',
+  'post grant',
   'intake',
   'receiving section office',
 ];
