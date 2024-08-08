@@ -208,7 +208,7 @@ export const contentStyles = (
     borderBottomLeftRadius: `calc(${roundersDefinition} + 1px)`,
     color: 'var(--epods--color-primary)',
     fontFamily: 'var(--epods--font-base)',
-    fontSize: 'var(--epods--font-size-h6)',
+    fontSize: 'var(--epods--font-size-p)',
     fontWeight: 'normal', // reset
     lineHeight: 'var(--epods--line-height-p)',
     backgroundColor: transparentContent && 'transparent',
