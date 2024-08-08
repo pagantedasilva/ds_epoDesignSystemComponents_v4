@@ -4,6 +4,7 @@ export type DropdownSelectorProps = {
   children: ReactElement<DropdownSelectorOptionProps> | ReactElement<DropdownSelectorOptionProps>[];
   variant?: 'main' | 'secondary';
   insetFocus?: boolean;
+  testId?: string;
   onSelect?: (value) => void;
   value?: DropdownSelectorOptionObject[];
   placeholder?: string;
