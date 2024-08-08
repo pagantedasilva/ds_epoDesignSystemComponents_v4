@@ -1,5 +1,5 @@
-import { MIcon } from '@epo/epods-react-components/src/Components/Icon';
-import { Paragraph } from '@epo/epods-react-components/src/Components/Typography';
+import { MIcon } from '@epo/epods-react-components/lib/Components/Icon';
+import { Paragraph } from '@epo/epods-react-components/lib/Components/Typography';
 import React from 'react';
 import { Tabs } from '..';
 import { Tab } from '../../Tab';

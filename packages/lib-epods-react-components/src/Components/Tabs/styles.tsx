@@ -58,7 +58,7 @@ export const tabHighlightStyles = ({ orientation, reverse, noUnderline }: IDummy
       ...marginSize('0', 'auto', '0', 'auto'),
       left: orientation === 'vertical' ? (reverse ? '1px' : 'calc(100% - 1px)') : '50%',
       transform: 'translate(-50%, 50%)',
-      bottom: orientation === 'vertical' ? '50%' : '0px',
+      bottom: orientation === 'vertical' ? '50%' : '1px',
     },
   };
 };
@@ -117,11 +117,11 @@ export const IconContainerF = (props: any, pos: string) => {
 const getGradientBackground = (direction: string): string => {
   switch (direction) {
     case 'left':
-      return 'linear-gradient(to left, white 70%, transparent 100%)';
+      return 'linear-gradient(to left, inherit 70%, transparent 100%)';
     case 'right':
-      return 'linear-gradient(to right, white 70%, transparent 100%)';
+      return 'linear-gradient(to right, inherit 70%, transparent 100%)';
     default:
-      return 'white';
+      return 'inherit';
   }
 };
 
