@@ -7,7 +7,15 @@ on:
       - opened
       - reopened
       - synchronize
-
+      
+# Sets permissions of the GITHUB_TOKEN to allow deployment to GitHub Pages
+permissions: write-all
+      
+# Prevent multiple runs
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+  
 jobs:
   deploy-preview:
     runs-on: design-system-default
@@ -37,3 +45,4 @@ jobs:
         with:
           source-dir: ./packages/lib-epods-react-components/.out
           custom-url: pages.git.epo.org/design-system/ds_epoDesignSystemComponents_v4
+

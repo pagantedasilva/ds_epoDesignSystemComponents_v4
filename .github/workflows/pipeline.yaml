@@ -10,7 +10,7 @@ on:
 jobs:
     pipeline:
         name: Pipeline
-        uses: platform/workflow-collection/.github/workflows/generic-workflow.yaml@5.4
+        uses: platform/workflow-collection/.github/workflows/generic-workflow.yaml@5.5
         with:
             runs-on: design-system-default
             build-tool: npm
