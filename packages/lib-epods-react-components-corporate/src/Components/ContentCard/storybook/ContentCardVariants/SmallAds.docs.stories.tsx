@@ -1,8 +1,8 @@
 import { DotView } from '@epo/epods-react-components/lib/Icons/DotView';
 import { LocalOffer } from '@epo/epods-react-components/lib/Icons/LocalOffer';
 import { LocationOn } from '@epo/epods-react-components/lib/Icons/LocationOn';
-import { MIcon } from '@epo/epods-react-components/src/Components/Icon';
-import { Implode } from '@epo/epods-react-components/src/Components/Implode';
+import { MIcon } from '@epo/epods-react-components/lib/Components/Icon';
+import { Implode } from '@epo/epods-react-components/lib/Components/Implode';
 import React from 'react';
 import {
   ContentCard,

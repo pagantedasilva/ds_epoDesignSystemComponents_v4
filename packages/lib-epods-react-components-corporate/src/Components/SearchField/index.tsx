@@ -4,8 +4,8 @@ import { SearchFieldProps } from './types';
 import { iconVariant, iconColor, rootStyles, inputRootStyles, buttonRootStyles } from './styles';
 import { Input } from '../Input';
 import { Button } from '../Button';
-import { useStyletron } from '@epo/epods-react-components/src/Themes';
-import { MIcon } from '@epo/epods-react-components/src/Components/Icon';
+import { useStyletron } from '@epo/epods-react-components/lib/Themes';
+import { MIcon } from '@epo/epods-react-components/lib/Components/Icon';
 import { CancelIconComponent } from '../../Utilities/Components/CancelComponent';
 
 export const SearchField = React.forwardRef((props: SearchFieldProps & { onlyIcon?: boolean }, ref) => {

@@ -15,6 +15,7 @@ export const DropdownSelector: React.FC<DropdownSelectorProps> = (props) => {
     children,
     variant = 'main',
     insetFocus = false,
+    testId,
     value = [] as DropdownSelectorOptionObject[],
     placeholder,
   } = props;
@@ -69,18 +70,20 @@ export const DropdownSelector: React.FC<DropdownSelectorProps> = (props) => {
   };
 
   return (
-    <Select
-      options={options}
-      value={value}
-      onChange={({ value }) => {
-        onChangeHandler(value as DropdownSelectorOptionObject[]);
-      }}
-      clearable={false}
-      searchable={false}
-      getOptionLabel={getOptionLabel}
-      getValueLabel={getValueLabel}
-      overrides={overrides(variant, insetFocus)}
-      placeholder={placeholder}
-    />
+    <div data-testid={testId}>
+      <Select
+        options={options}
+        value={value}
+        onChange={({ value }) => {
+          onChangeHandler(value as DropdownSelectorOptionObject[]);
+        }}
+        clearable={false}
+        searchable={false}
+        getOptionLabel={getOptionLabel}
+        getValueLabel={getValueLabel}
+        overrides={overrides(variant, insetFocus)}
+        placeholder={placeholder}
+      />
+    </div>
   );
 };

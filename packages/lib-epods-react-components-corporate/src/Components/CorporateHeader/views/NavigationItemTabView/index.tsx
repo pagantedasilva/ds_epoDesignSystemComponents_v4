@@ -1,4 +1,4 @@
-import { useStyletron } from '@epo/epods-react-components/src/Themes';
+import { useStyletron } from '@epo/epods-react-components/lib/Themes';
 import React from 'react';
 import { CorporateHeaderNavigationItemViewProps } from '../../types';
 import { notificationStyles } from '../NavigationItemView/styles';

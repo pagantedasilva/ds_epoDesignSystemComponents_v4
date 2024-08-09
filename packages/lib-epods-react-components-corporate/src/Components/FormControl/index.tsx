@@ -1,4 +1,4 @@
-import { FormControl as BaseFormControl } from '@epo/epods-react-components/src/Components/Form-control';
+import { FormControl as BaseFormControl } from '@epo/epods-react-components/lib/Components/Form-control';
 import React from 'react';
 import { useStyletron } from '../../Themes';
 import { Helper } from './partials/helper';
@@ -30,3 +30,6 @@ export const FormControl = React.forwardRef((props: FormControlProps, ref) => {
     </BaseFormControl>
   );
 });
+
+export { Label as FormControlLabel } from './partials/label';
+export { Tooltip as FormControlTooltip } from './partials/tooltip';
