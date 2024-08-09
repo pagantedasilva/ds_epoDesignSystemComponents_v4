@@ -8,11 +8,14 @@ on:
       - reopened
       - synchronize
       
-permissions:
-    contents: write
-    pages: write
-    id-token: write
-    
+# Sets permissions of the GITHUB_TOKEN to allow deployment to GitHub Pages
+permissions: write-all
+      
+# Prevent multiple runs
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+  
 jobs:
   deploy-preview:
     runs-on: design-system-default
