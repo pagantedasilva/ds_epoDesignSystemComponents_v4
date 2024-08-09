@@ -1,6 +1,6 @@
 import React from 'react';
 
-import { Button as BaseButton } from '@epo/epods-react-components/src/Components/Button';
+import { Button as BaseButton } from '@epo/epods-react-components/lib/Components/Button';
 import { ButtonProps } from './types';
 import { overrides as customOverrides } from './overrides';
 import { mergeOverrides } from 'baseui';

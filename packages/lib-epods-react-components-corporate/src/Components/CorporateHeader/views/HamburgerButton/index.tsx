@@ -1,8 +1,8 @@
 import React from 'react';
-import { useStyletron } from '@epo/epods-react-components/src/Themes';
+import { useStyletron } from '@epo/epods-react-components/lib/Themes';
 import { Button } from '../../../Button';
 import { rootStyles, notScrolledRootStyles, scrolledRootStyles } from './styles';
-import { MIcon } from '@epo/epods-react-components/src/Components/Icon';
+import { MIcon } from '@epo/epods-react-components/lib/Components/Icon';
 
 interface CorporateHeaderHamburgerButtonProps {
   ariaLabel: string;

@@ -2,7 +2,7 @@ import React from 'react';
 import {
   Feedback as BaseFeedback,
   FeedbackProps as BaseFeedbackProps,
-} from '@epo/epods-react-components/src/Components/Feedback';
+} from '@epo/epods-react-components/lib/Components/Feedback';
 
 export type FeedbackProps = BaseFeedbackProps;
 
