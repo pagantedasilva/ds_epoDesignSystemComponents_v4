@@ -84,7 +84,7 @@ export const CustomSidebar: React.FC<IDummyProps> = ({
       if (!isCollapsed) {
         expandButtonElement.focus();        
       } else if(expandButtonElement.childNodes[0]) {
-        expandButtonElement.childNodes[0].focus();
+        (expandButtonElement.childNodes[0] as HTMLElement).focus();
       }
     }
     onIsCollapsedChange && onIsCollapsedChange(isCollapsed);
