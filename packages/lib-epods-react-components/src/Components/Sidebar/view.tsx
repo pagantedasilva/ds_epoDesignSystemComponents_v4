@@ -79,9 +79,13 @@ export const CustomSidebar: React.FC<IDummyProps> = ({
   };
 
   useDidUpdateEffect(() => {
-    if (collapseButton.current) {
-      // @ts-ignore
-      //Array.from(collapseButton.current.childNodes)[0]?.focus();
+    const expandButtonElement = collapseButton.current?.childNodes[0] as HTMLElement | null;
+    if (expandButtonElement) {
+      if (!isCollapsed) {
+        expandButtonElement.focus();        
+      } else if(expandButtonElement.childNodes[0]) {
+        (expandButtonElement.childNodes[0] as HTMLElement).focus();
+      }
     }
     onIsCollapsedChange && onIsCollapsedChange(isCollapsed);
   }, [isCollapsed]);
@@ -202,6 +206,7 @@ export const CustomSidebar: React.FC<IDummyProps> = ({
           </div>
         </div>
         {asOverlay ? (
+          <div ref={collapseButton} className={css(STYLES.COLLAPSE_BUTTON_CONTAINER)}>
           <OverlayButton
             className={
               'border border-light border-top-0 ' +
@@ -221,6 +226,7 @@ export const CustomSidebar: React.FC<IDummyProps> = ({
               size={size === 'mini' ? 'x-small' : 'small'}
             />
           </OverlayButton>
+          </div>
         ) : (
           <span></span>
         )}
