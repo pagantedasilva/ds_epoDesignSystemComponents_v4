@@ -4,7 +4,7 @@ import { RadioGroup } from '../index';
 import { RadioGroupProps } from '../types';
 import { argTypes } from './config/argTypes';
 import { useStyletron } from '@epo/epods-react-components';
-import { MIcon } from '@epo/epods-react-components/src/Components/Icon';
+import { MIcon } from '@epo/epods-react-components/lib/Components/Icon';
 
 export default {
   title: 'Forms/RadioGroup',

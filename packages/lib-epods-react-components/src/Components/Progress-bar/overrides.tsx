@@ -1,10 +1,10 @@
-import { ISmartProps } from './types';
-import { barLabelStyle, barProgressLargeStyle, barContainerStyle, barStyle } from './styles';
 import { getBaseCustomProps } from '../../Utilities/types/SharedProps';
 import * as meta from '../../meta-data.json';
+import { barContainerStyle, barLabelStyle, barProgressLargeStyle, barStyle } from './styles';
+import { ISmartProps } from './types';
 
 export const overrides = (props: ISmartProps, HTMLAttrs: any) => {
-  const { showLabel, successValue, getProgressLabel, ...rest } = props;
+  const { showLabel, getProgressLabel, ...rest } = props;
   return {
     Root: {
       props: {
@@ -24,11 +24,10 @@ export const overrides = (props: ISmartProps, HTMLAttrs: any) => {
     },
     BarProgress: {
       style: ({ $theme }: any) => {
-        const barColor = props.barcolor
-          ? { backgroundColor: props.barcolor }
-          : { backgroundColor: $theme.colors.primary };
+        const barColor = props.barcolor ? { background: props.barcolor } : { backgroundColor: $theme.colors.primary };
 
-        let barSize = props.size === 'large' ? barProgressLargeStyle(props.value, props.showLabel) : {};
+        let barSize =
+          props.size === 'large' ? barProgressLargeStyle(props.value, props.showLabel, props.outsideLabel) : {};
 
         return {
           ...barColor,

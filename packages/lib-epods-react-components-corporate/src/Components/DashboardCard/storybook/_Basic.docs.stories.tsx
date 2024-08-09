@@ -1,8 +1,8 @@
 import React from 'react';
 import { InsertPhotoOutline } from '@epo/epods-react-components/lib/Icons/InsertPhotoOutline';
 import { ThumbUp } from '@epo/epods-react-components/lib/Icons/ThumbUp';
-import { MIcon } from '@epo/epods-react-components/src/Components/Icon';
-import { Implode } from '@epo/epods-react-components/src/Components/Implode';
+import { MIcon } from '@epo/epods-react-components/lib/Components/Icon';
+import { Implode } from '@epo/epods-react-components/lib/Components/Implode';
 import { DashboardCardCarousel } from '..';
 import { useStyletron } from '../../../Themes';
 import { ContentCard } from '../../ContentCard';

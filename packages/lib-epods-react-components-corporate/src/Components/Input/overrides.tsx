@@ -1,6 +1,6 @@
 import React from 'react';
 
-import { MIcon } from '@epo/epods-react-components/src/Components/Icon';
+import { MIcon } from '@epo/epods-react-components/lib/Components/Icon';
 import { rootStyles } from './styles';
 import { InputProps } from './types';
 

@@ -8,12 +8,13 @@ import { mergeOverrides } from 'baseui';
 export const View = React.forwardRef((props: IDummyProps, ref: any) => {
   const { overrides, ...rest } = props;
   const HTMLAttrs = getHTMLAttributes(props);
-  const showLabel = props.showLabel && props.size !== 'large';
+  const showLabelOutside = props.showLabel && !(props.size === 'large' && !props.outsideLabel);
+
   return (
     <ProgressBar
       ref={ref}
       {...rest}
-      showLabel={showLabel}
+      showLabel={showLabelOutside}
       overrides={
         overrides
           ? mergeOverrides(customOverrides(props, HTMLAttrs), overrides as any)

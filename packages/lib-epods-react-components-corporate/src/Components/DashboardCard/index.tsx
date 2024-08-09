@@ -1,4 +1,4 @@
-import { useStyletron } from '@epo/epods-react-components/src/Themes';
+import { useStyletron } from '@epo/epods-react-components/lib/Themes';
 import { Carousel } from 'primereact/carousel';
 import 'primereact/carousel/carousel.min.css';
 import React, { ForwardedRef, useRef } from 'react';

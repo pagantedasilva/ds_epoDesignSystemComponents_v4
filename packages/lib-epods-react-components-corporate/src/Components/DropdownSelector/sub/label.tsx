@@ -1,5 +1,5 @@
-import { MIcon } from '@epo/epods-react-components/src/Components/Icon';
-import { useStyletron } from '@epo/epods-react-components/src/Themes';
+import { MIcon } from '@epo/epods-react-components/lib/Components/Icon';
+import { useStyletron } from '@epo/epods-react-components/lib/Themes';
 import { Option } from 'baseui/select/types';
 import React, { ReactElement } from 'react';
 import { labelStyles, labelWrapperStyles } from '../styles';
