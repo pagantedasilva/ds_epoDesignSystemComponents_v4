@@ -40,6 +40,7 @@ export const View = React.forwardRef((props: EpoType, ref: any) => {
     arrows,
     onChange,
     onTabChange,
+    chips,
     ...rest
   } = props;
 

@@ -27,13 +27,13 @@
     "baseUrl": "./",
     "types": ["node", "jest", "@testing-library/jest-dom", "resize-observer-browser"]
   },
-  "include": ["src/**/*"],
+  "include": ["src/**/*", "../lib-epods-react-components-corporate/src/Components/Tabs-chips"],
   // "include": ["."],
   "exclude": [
     "node_modules",
     ".storybook",
     "storybook-static",
-    "src/Components/**/**/*.stories.tsx",
+    //"src/Components/**/**/*.stories.tsx",
     "**/*.spec.ts",
     "src/Pages",
     "src/Lib",

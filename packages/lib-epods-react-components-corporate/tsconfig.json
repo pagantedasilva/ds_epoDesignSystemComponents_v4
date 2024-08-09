@@ -28,5 +28,7 @@
     "types": ["node", "jest", "@testing-library/jest-dom", "resize-observer-browser"]
   },
   "include": ["src"],
-  "exclude": ["src/**/storybook", "src/**/__test__", "src/**/*.stories.tsx", "src/Pages", "src/**/Storybook"]
+  "exclude": ["src/**/storybook", "src/**/__test__", 
+  //"src/**/*.stories.tsx",
+  "src/Pages", "src/**/Storybook"]
 }

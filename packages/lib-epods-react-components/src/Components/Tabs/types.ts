@@ -43,6 +43,7 @@ export interface ISharedOwnProps {
   noUnderline?: boolean;
   size?: TSize;
   onTabChange?: ({ activeKey }: { activeKey: React.Key }) => any;
+  chips?: boolean;
 }
 
 export interface ITabsPropsLite extends Omit<Omit<TabsProps, 'children'>, 'size'> {}
