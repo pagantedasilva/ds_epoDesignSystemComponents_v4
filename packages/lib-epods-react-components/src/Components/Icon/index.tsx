@@ -22,7 +22,7 @@ export const _MIcon = React.forwardRef((props: Omit<IIcon, 'css'>, ref: any) => 
       className={`${className} ${css({
         fontSize: sizeDefinition,
         width: sizeDefinition,
-        height: sizeDefinition,
+        height: 'sizeDefinition',
         MinWidth: sizeDefinition,
         MinHeight: sizeDefinition,
         MaxWidth: sizeDefinition,
