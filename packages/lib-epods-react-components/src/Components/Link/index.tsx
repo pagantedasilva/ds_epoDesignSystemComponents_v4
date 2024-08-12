@@ -12,7 +12,7 @@ import * as meta from '../../meta-data.json';
 export type LinkProps = Omit<ISmartProps, 'css'>;
 
 const _Link: ComponentWithAs<any, LinkProps> = (props) => {
-  const { iconAfter, iconBefore, tabIndex = 0, as = 'a', size = 'default', ...rest } = props;
+  const { iconAfter, iconBefore, tabIndex = 0, as = 'button', size = 'default', ...rest } = props;
   const [css, theme]: any = useStyletron();
   const Component: StyletronComponent<any> =
     as === 'a' ? StyledLink : as === 'button' ? StyledLinkAsButton : StyledElementWithCustomStyle({ size, theme });
@@ -32,7 +32,7 @@ const _Link: ComponentWithAs<any, LinkProps> = (props) => {
         <MIcon
           icon={props.iconBefore as string}
           size={size}
-          className={css({ ...iconBeforeStyles(props, theme), ...iconStyles(props, theme) })}
+          className={`${css({ ...iconBeforeStyles(props, theme), ...iconStyles(props, theme, props.iconStyles) })}`}
           aria-hidden="true"
           focusable={false}
         />
@@ -44,10 +44,10 @@ const _Link: ComponentWithAs<any, LinkProps> = (props) => {
         <MIcon
           icon={props.iconAfter}
           size={size}
-          className={css({
+          className={`${css({
             ...iconAfterStyles(props, theme),
-            ...iconStyles({ ...props, disabled: props.disabled }, theme),
-          })}
+            ...iconStyles({ ...props, disabled: props.disabled }, theme, props.iconStyles),
+          })}`}
           aria-hidden="true"
           focusable={false}
         />

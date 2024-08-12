@@ -3,9 +3,10 @@ import { marginSize } from '../../Utilities/utils/Theming';
 
 export const BreadcrumbsStylesListItems = (theme: typeof Theme) => {
   return {
-    fontSize: 'var(--epods--font-size-p)',
+    fontSize: 'var(--epods--breadcrumbs-base-font-size)',
     color: 'var(--epods--color-text-primary)',
-    lineHeight: 'var(--epods--line-height-p)',
+      ':hover': {color: 'red !important'},
+    lineHeight: 'var(--epods--breadcrumbs-base-font-link-height)',
     fontFamily: 'var(--epods--font-base)',
     display: 'flex',
     alignItems: 'center',
@@ -26,9 +27,8 @@ export const breadcrumbsBaseStyle = (theme: typeof Theme) => {
   return {
     ...marginSize('0', '0', '0', '0'),
     display: 'flex',
-    fontSize: 'var(--epods--font-size-p)',
-    color: 'var(--epods--color-text-primary)',
-    lineHeight: 'var(--epods--line-height-p)',
+    fontSize: 'var(--epods--breadcrumbs-base-font-size)',
+    lineHeight: 'var(--epods--breadcrumbs-base-font-height)',
     fontFamily: 'var(--epods--font-base)',
     border: 'none',
     listStyleType: 'none',
@@ -50,7 +50,7 @@ export const breadcrumbsSeparatorStyle = (theme: typeof Theme) => {
 export const breadcrumbsHomeIconStyle = (theme: typeof Theme) => {
   return {
     fontSize: '18px',
-    color: theme.colors.blueGrey500 + ' !important',
+    color: 'var(--epods--breadcrumbs-icon-color) !important',
   };
 };
 
@@ -58,5 +58,18 @@ export const breadcrumbsHomeIconStyle = (theme: typeof Theme) => {
 export const breadcrumbsLastItemStyle = () => {
   return {
     lineHeight: '23px',
+    color: 'var(--epods--breadcrumbs-base-font-color-active)',
+    fontFamily: 'var(--epods--breadcrumbs-last-item-font)',
+    whiteSpace: 'nowrap', // To prevent the last item from have more then 1 line
   };
+
 };
+
+export const breadcrumbsLink = () => {
+  return {
+    color: 'var(--epods--breadcrumbs-base-font-color) !important',
+    ':hover': {
+      color: 'var(--epods--breadcrumbs-base-font-color-hover)',
+    },
+  }
+}

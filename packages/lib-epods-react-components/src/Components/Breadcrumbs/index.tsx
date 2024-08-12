@@ -4,7 +4,7 @@ import { Button } from '../Button';
 import { Link } from '../Link';
 import { StatefulPopover } from '../Popover';
 import { Tooltip } from '../Tooltip';
-import { breadcrumbsHomeIconStyle, breadcrumbsLastItemStyle } from './styles';
+import { breadcrumbsHomeIconStyle, breadcrumbsLastItemStyle, breadcrumbsLink } from './styles';
 import { IItems as _items, ISmartProps } from './types';
 import { View } from './view';
 
@@ -12,10 +12,12 @@ export type IItems = _items;
 export type BreadcrumbsProps = Omit<ISmartProps, 'css'>;
 
 export const Breadcrumbs = React.forwardRef((props: BreadcrumbsProps, ref: any) => {
-  const { items: initialJsonItems, children = [], uncollapsedItems = 2, ...rest } = props;
+  const { items: initialJsonItems, children = [], uncollapsedItems = 2, truncate, ...rest } = props;
 
   const [displayedItems, updateDisplayedItems] = useState<any>([]);
   const [css, theme]: any = useStyletron();
+
+  const maxLength: number = 25; // We must TRUNCATE using js because we only want the tooltips to be shown if truncate AND item.label.length>maxWidth
 
   const onClickExpand = () => {
     if (items) {
@@ -72,7 +74,6 @@ export const Breadcrumbs = React.forwardRef((props: BreadcrumbsProps, ref: any) 
           );
         }
         if (item.ellipsisPopover) {
-          // todo-a11y: add tooltip with text equal aria-label
           return (
             <StatefulPopover
               content={<Breadcrumbs items={initialJsonItems}></Breadcrumbs>}
@@ -98,6 +99,11 @@ export const Breadcrumbs = React.forwardRef((props: BreadcrumbsProps, ref: any) 
                 key={key}
                 iconBefore={'home'}
                 className={css(breadcrumbsHomeIconStyle(theme))}
+                iconStyles={{
+                  ':hover': {
+                    color: 'var(--epods--breadcrumbs-icon-color-hover) !important'
+                  },
+                }}
                 aria-label="Homepage"
                 data-testid="epo-bbreadcrumbs-home"
               />
@@ -111,17 +117,53 @@ export const Breadcrumbs = React.forwardRef((props: BreadcrumbsProps, ref: any) 
             </span>
           );
         }
+
         if (item.href) {
-          return (
-            <Link key={key} iconBefore={item.icon} {...item}>
-              {item.label}
+          const linkElement = (
+            <Link
+              key={key}
+              iconBefore={item.icon}
+              {...item}
+              className={css(breadcrumbsLink())}
+            >
+              {truncate
+                ? item.label.substr(0, maxLength)
+                : item.label}
+              {truncate && item.label.length > maxLength
+                ? '...'
+                : ''}
             </Link>
           );
+
+          return truncate ? (
+            <Tooltip content={item.label} placement="top">
+              {linkElement}
+            </Tooltip>
+          ) : (
+            linkElement
+          );
         }
-        return (
-          <Link key={key} href="#">
-            {item.label}
+
+        const linkElementWithoutHref = (
+          <Link
+            key={key}
+            className={css(breadcrumbsLink())}
+          >
+            {truncate
+              ? item.label.substr(0, maxLength)
+              : item.label}
+            {truncate && item.label.length > maxLength
+              ? '...'
+              : ''}
           </Link>
+        );
+
+        return truncate ? (
+          <Tooltip content={item.label} placement="top">
+            {linkElementWithoutHref}
+          </Tooltip>
+        ) : (
+          linkElementWithoutHref
         );
       })}
     </View>
