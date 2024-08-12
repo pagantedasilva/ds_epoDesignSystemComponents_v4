@@ -1,6 +1,6 @@
 import React from 'react';
 
-import { Spinner as BaseSpinner } from '@epo/epods-react-components/src/Components/Spinner';
+import { Spinner as BaseSpinner } from '@epo/epods-react-components/lib/Components/Spinner';
 import { themeMap } from './styles';
 import { SpinnerProps } from './types';
 

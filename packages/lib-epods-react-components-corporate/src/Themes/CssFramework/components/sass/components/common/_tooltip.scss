@@ -1,12 +1,28 @@
 /* Tooltip */
-[data-epo='epo-tooltip-#{$version}'],
-[data-epo='epo-popover-#{$version}'],
-:root ::part(epo-tooltip-#{$version}),
-:root ::part(epo-popover-#{$version}) {
+[epo-theme='corporate'] [data-epo='epo-tooltip-#{$version}'],
+[epo-theme='corporate'] [data-epo='epo-popover-#{$version}'],
+[epo-theme='corporate'] :root ::part(epo-tooltip-#{$version}),
+[epo-theme='corporate'] :root ::part(epo-popover-#{$version}) {
+	--epods--tooltip-text: var(--epods--color-text-inverted);
+	--epods--tooltip-background: var(--epods--color-corporate-cool-grey-15);
+
 	--epods--tooltip-fontSize: var(--epods--font-size-p);
 	--epods--tooltip-lineHeight: var(--epods--line-height-p);
-	--epods--tooltip-padding-top-bottom: var(--epods--space-inset-s);
+	--epods--tooltip-padding-top-bottom: var(--epods--space-inset-xs);
 	--epods--tooltip-padding-left-right: var(--epods--space-inset-s);
+
+	--epods--tooltip-radius: 4px;
+
+	
+	--epods--tooltip-large-font-size: 12px;
+	--epods--tooltip-default-font-size: 12px;
+	--epods--tooltip-compact-font-size: 12px;
+	--epods--tooltip-mini-font-size: 12px;
+
+	--epods--tooltip-large-line-height: 18px;
+	--epods--tooltip-default-line-height: 18px;
+	--epods--tooltip-compact-line-height: 18px;
+	--epods--tooltip-mini-line-height: 18px;
 
 	@media screen and (min-width: $epo-laptop-xl2) {
 		// TODO why cannot use css-vars for min-width?

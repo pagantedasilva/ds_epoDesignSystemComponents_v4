@@ -1,7 +1,7 @@
 import React from 'react';
 
-import { Input as BaseInput } from '@epo/epods-react-components/src/Components/Input';
-import { MIcon } from '@epo/epods-react-components/src/Components/Icon';
+import { Input as BaseInput } from '@epo/epods-react-components/lib/Components/Input';
+import { MIcon } from '@epo/epods-react-components/lib/Components/Icon';
 import { rootStyles } from './styles';
 import { InputProps } from './types';
 import { overrides as currentOverrides } from './overrides';
