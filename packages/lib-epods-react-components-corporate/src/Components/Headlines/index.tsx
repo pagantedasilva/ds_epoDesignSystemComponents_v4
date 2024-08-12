@@ -1,4 +1,4 @@
-import { useStyletron } from '@epo/epods-react-components/src/Themes';
+import { useStyletron } from '@epo/epods-react-components/lib/Themes';
 import React, { createContext, useContext, useEffect, useMemo, useState } from 'react';
 import { v4 as uuidv4 } from 'uuid';
 import { Checkbox } from '../Checkbox';
@@ -14,7 +14,6 @@ import {
   lineStyle,
   panelOverrides,
   textContainerStyle,
-  textStyle,
 } from './styles';
 import { HeadlineProps, HeadlinesContextType, HeadlinesPanelProps, IHeadline } from './types';
 import { Truncated } from './utils';

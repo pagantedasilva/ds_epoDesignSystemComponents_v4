@@ -1,5 +1,5 @@
+import { PlaceholderComponent } from '@epo/epods-react-components/lib/Utilities/utils/Storybook/Customs';
 import React, { useState } from 'react';
-import { PlaceholderComponent } from '../../../../../lib-epods-react-components/src/Utilities/utils/Storybook/Customs';
 import { Panel } from '../index';
 import { PanelProps } from '../types';
 import { argTypes } from './config/argTypes';

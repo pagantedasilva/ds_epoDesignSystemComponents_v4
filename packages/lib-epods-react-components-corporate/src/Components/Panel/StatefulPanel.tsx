@@ -1,4 +1,4 @@
-import { StatefulPanel as BaseStatefulPanel } from '@epo/epods-react-components/src/Components/Panel';
+import { StatefulPanel as BaseStatefulPanel } from '@epo/epods-react-components/lib/Components/Panel';
 import { mergeOverrides } from 'baseui';
 import React, { useState } from 'react';
 import { panelOverrides } from './overrides';

@@ -1,7 +1,7 @@
 import {
   PanelProps as BasePanelProps,
   StatefulPanelProps as BaseStatefulPanelProps,
-} from '@epo/epods-react-components/src/Components/Panel';
+} from '@epo/epods-react-components/lib/Components/Panel';
 
 export type PanelProps = Omit<
   BasePanelProps,

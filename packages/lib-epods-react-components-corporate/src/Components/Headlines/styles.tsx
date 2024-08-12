@@ -1,8 +1,6 @@
-import { MIcon } from '@epo/epods-react-components/src/Components/Icon';
-import React, { useEffect, useState } from 'react';
+import { MIcon } from '@epo/epods-react-components/lib/Components/Icon';
+import React from 'react';
 import { StyleObject } from 'src/Themes';
-import { Checkbox } from '../Checkbox';
-import { IHeadline } from './types';
 
 export const headlineStyle: StyleObject = {
   fontFamily: 'var(--epods--font-primary)',

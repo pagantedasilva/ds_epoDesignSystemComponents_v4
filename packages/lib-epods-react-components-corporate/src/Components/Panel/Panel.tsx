@@ -1,4 +1,4 @@
-import { Panel as BasePanel } from '@epo/epods-react-components/src/Components/Panel';
+import { Panel as BasePanel } from '@epo/epods-react-components/lib/Components/Panel';
 import React from 'react';
 import { panelOverrides } from './overrides';
 import { renderTitle } from './styles';

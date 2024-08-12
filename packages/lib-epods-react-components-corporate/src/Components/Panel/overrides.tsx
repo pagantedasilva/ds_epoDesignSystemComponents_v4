@@ -1,4 +1,4 @@
-import { borderColor, borderStyle, borderWidth } from '@epo/epods-react-components/src/Utilities/utils/Theming';
+import { borderColor, borderStyle, borderWidth } from '@epo/epods-react-components/lib/Utilities/utils/Theming';
 import { StyleObject } from 'src/Themes';
 import { corporateThemes, renderToggleIcon } from './styles';
 
