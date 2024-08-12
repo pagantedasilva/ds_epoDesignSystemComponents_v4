@@ -1,4 +1,4 @@
-import { PlaceholderComponent } from '@epo/epods-react-components/src/Utilities/utils/Storybook/Customs';
+import { PlaceholderComponent } from '@epo/epods-react-components/lib/Utilities/utils/Storybook/Customs';
 import React from 'react';
 import { Accordion, AccordionProps } from '../';
 import { Panel } from '../../Panel';

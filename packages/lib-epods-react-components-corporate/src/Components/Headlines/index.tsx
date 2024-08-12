@@ -63,10 +63,10 @@ const renderHeader = (
 };
 
 export const HeadlinesPanel = React.forwardRef<HTMLElement, HeadlinesPanelProps>((props, ref) => {
-  const { children, title, subtitle, expanded, separatorText, ...rest } = props;
+  const { children, title, subtitle, expanded = false, separatorText, ...rest } = props;
   const [css] = useStyletron();
   const [headlinesList, setHeadlinesList] = useState<IHeadline[]>([]);
-  const [isExpanded, setIsExpanded] = useState<boolean>(!!expanded);
+  const [isExpanded, setIsExpanded] = useState<boolean>(expanded);
   const [headerCheckboxProps, setHeaderCheckboxProps] = useState({ isIndeterminate: false, checked: false });
 
   // Generates the HeadlinesList for the context.
@@ -76,7 +76,7 @@ export const HeadlinesPanel = React.forwardRef<HTMLElement, HeadlinesPanelProps>
       if (React.isValidElement(child)) {
         initialHeadlinesList.push({
           checked: child.props.checked || false,
-          id: child.props.id || uuidv4(),
+          id: child.props.id || uuidv4(), // TODO: Change to useId on v4.
         });
       }
     });
@@ -94,8 +94,6 @@ export const HeadlinesPanel = React.forwardRef<HTMLElement, HeadlinesPanelProps>
           : { isIndeterminate: false, checked: false }
     );
   }, [headlinesList]);
-
-  console.log('RENDERED');
 
   const value = useMemo(() => ({ headlinesList, setHeadlinesList }), [headlinesList]);
 

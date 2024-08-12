@@ -31,8 +31,8 @@ export const StatefulPanel = ({
       hideShadow
       overrides={
         props.overrides
-          ? mergeOverrides(panelOverrides(isExpanded, theme, props) as any, props.overrides as any)
-          : (panelOverrides(isExpanded, theme, props) as any)
+          ? mergeOverrides(panelOverrides(isExpanded, theme, props), props.overrides as Overrides<any>)
+          : (panelOverrides(isExpanded, theme, props))
       }
       onChange={handlePanelChange}
       title={renderTitle(headerIcon, title)}
