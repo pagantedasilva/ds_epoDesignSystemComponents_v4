@@ -35,14 +35,18 @@ export const breadcrumbsBaseStyle = (theme: typeof Theme) => {
     alignItems: 'last baseline',
     flex: '0 1 auto',
     minWidth: '0',
+    marginTop: '24px'
   };
 };
 
 export const breadcrumbsSeparatorStyle = (theme: typeof Theme) => {
   return {
-    color: theme.breadcrumbs.separatorColor,
-    marginLeft: theme.breadcrumbs.separatorMargin,
-    marginRight: theme.breadcrumbs.separatorMargin,
+    // color: theme.breadcrumbs.separatorColor,
+    // marginLeft: theme.breadcrumbs.separatorMargin,
+    // marginRight: theme.breadcrumbs.separatorMargin,
+    color: 'var(--epods--breadcrumbs-separator-color)',
+    marginLeft: 'var(--epods--breadcrumbs-separator-margin)',
+    marginRight: 'var(--epods--breadcrumbs-separator-margin)',
     display: 'inline-flex',
   };
 };

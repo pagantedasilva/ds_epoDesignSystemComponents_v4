@@ -11,6 +11,7 @@ export const focusRing: StyleObject = {
   outline: '2px solid transparent !important',
   outlineOffset: 0,
   zIndex: 1,
+  borderRadius: '4px',
 };
 
 export const focusRingOutline: StyleObject = {
