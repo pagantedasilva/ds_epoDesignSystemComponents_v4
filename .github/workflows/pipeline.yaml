@@ -12,7 +12,7 @@ jobs:
     name: Pipeline
     uses: platform/workflow-collection/.github/workflows/generic-workflow.yaml@5.5
     with:
-      runs-on: design-system-default
+      runs-on: web-default
       build-tool: npm
       node-version: 20
       axe-linter-config-file: axe-linter.yml
