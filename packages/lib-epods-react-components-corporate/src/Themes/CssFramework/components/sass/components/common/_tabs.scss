@@ -35,6 +35,9 @@
 	--epods--tabs-large-font-size: var(--epods--font-size-h4);
 	--epods--tabs-large-line-height: var(--epods--line-height-h4);
 
+	/* Chips */
+	--epods--tabs-chip-bg-color: var(--epods--color-corporate-cool-grey-87);
+
 	/* Responsive */
 	@media screen and (min-width: $epo-laptop-xl2) {
 		--epods--tab-height: 22px;

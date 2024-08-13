@@ -1,7 +1,7 @@
 import { ArgsTable, Primary, PRIMARY_STORY } from '@storybook/addon-docs/blocks';
 import React from 'react';
 import { argTypes } from '../../Tag/storybook/config/argTypes';
-import { borderRadius, borderWidth, marginSize } from '../../../Utilities/utils/Theming';
+import { borderRadius, borderWidth, marginSize, paddingSize } from '../../../Utilities/utils/Theming';
 import { Tabs } from '..';
 import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
 import { Tab } from '../../Tab';
@@ -78,68 +78,11 @@ export const TabsChips = ({ ...props }: IDummyProps) => {
     activeColor: _activeColor,
   };
 
-  const backgroundColors: { [key: string]: string } = {
-    indigo: 'var(--epods--color-bg-tag-indigo)',
-    cyan: 'var(--epods--color-bg-tag-cyan)',
-    'blue-grey': 'var(--epods--color-bg-tag-bluegrey)',
-    outline: 'var(--epods--color-bg-tag-outline)',
-    'outline-indigo': 'var(--epods--color-bg-tag-indigo)',
-    'outline-cyan': 'var(--epods--color-bg-tag-cyan)',
-    'outline-blue-grey': 'var(--epods--color-bg-tag-bluegrey)',
-  };
-  const borderColors: { [key: string]: string } = {
-    indigo: 'var(--epods--color-border-tag)',
-    cyan: 'var(--epods--color-border-tag)',
-    'blue-grey': 'var(--epods--color-border-tag)',
-    outline: 'var(--epods--color-border-tag-outline)',
-    'outline-indigo': 'var(--epods--color-border-tag-outline)',
-    'outline-cyan': 'var(--epods--color-border-tag-outline)',
-    'outline-blue-grey': 'var(--epods--color-border-tag-outline)',
-  };
-  const closableHoverColors: { [key: string]: string } = {
-    indigo: 'var(--epods--color-bg-tag-indigo-hover)',
-    cyan: 'var(--epods--color-bg-tag-cyan-hover)',
-    'blue-grey': 'var(--epods--color-bg-tag-bluegrey-hover)',
-    outline: 'var(--epods--color-bg-tag-outline-hover)',
-    'outline-indigo': 'var(--epods--color-bg-tag-indigo-hover)',
-    'outline-cyan': 'var(--epods--color-bg-tag-cyan-hover)',
-    'outline-blue-grey': 'var(--epods--color-bg-tag-bluegrey-hover)',
-  };
-  const closableClickColors: { [key: string]: string } = {
-    indigo: 'var(--epods--color-bg-tag-indigo-active)',
-    cyan: 'var(--epods--color-bg-tag-cyan-active)',
-    'blue-grey': 'var(--epods--color-bg-tag-bluegrey-active)',
-    outline: 'var(--epods--color-bg-tag-outline-active)',
-    'outline-indigo': 'var(--epods--color-bg-tag-indigo-active)',
-    'outline-cyan': 'var(--epods--color-bg-tag-cyan-active)',
-    'outline-blue-grey': 'var(--epods--color-bg-tag-bluegrey-active)',
-  };
-
-  const getTextColor = (theme: string) => {
-    if (theme === 'outline') return 'var(--epods--color-text-tag-outline)';
-
-    return 'var(--epods--color-text-tag)';
-  };
-
   const getDisabledBackgroundColor = (theme: string) => {
     if (theme === 'outline' || theme === 'outline-indigo' || theme === 'outline-cyan' || theme === 'outline-blue-grey')
       return 'var(--epods--color-bg-tag-outline-disabled)';
 
     return 'var(--epods--color-bg-tag-disabled)';
-  };
-
-  const getDisabledTextColor = (theme: string) => {
-    if (theme === 'outline' || theme === 'outline-indigo' || theme === 'outline-cyan' || theme === 'outline-blue-grey')
-      return 'var(--epods--color-text-tag-outline-disabled)';
-
-    return 'var(--epods--color-text-tag-disabled)';
-  };
-
-  const getDisabledBorderColor = (theme: string) => {
-    if (theme === 'outline' || theme === 'outline-indigo' || theme === 'outline-cyan' || theme === 'outline-blue-grey')
-      return 'var(--epods--color-border-tag-outline-disabled)';
-
-    return 'var(--epods--color-border-tag-disabled)';
   };
 
   const tagDefaultStyles = (props: IDummyProps, size: string) => {
@@ -151,7 +94,7 @@ export const TabsChips = ({ ...props }: IDummyProps) => {
       ...borderWidth('0px'),
       backgroundColor: props.disabled
         ? getDisabledBackgroundColor(theme)
-        : props.customColor || backgroundColors[theme],
+        : props.customColor || 'var(--epods--tabs-chip-bg-color)',
       ':hover': {
         boxShadow: 'none',
         ..._hover,
@@ -164,14 +107,13 @@ export const TabsChips = ({ ...props }: IDummyProps) => {
     return {
       ...borderRadius('var(--epods--border-radius-tag)'),
       height: size === 'default' ? 'var(--epods--tag-default-height)' : 'var(--epods--tag-compact-height)',
-      paddingLeft: 'var(--epods--tag-action-padding-left)',
-      paddingRight: props.closeable || props.closeable === undefined ? '0px' : 'var(--epods--space-inset-s)',
       ...BG,
-      ...marginSize(
-        'var(--epods--space-inset-xs2)',
-        'var(--epods--space-inset-s)',
-        'var(--epods--space-inset-xs2)',
-        '0'
+      ...marginSize('0', 'var(--epods--space-inset-s)', '0', '0'),
+      ...paddingSize(
+        'var(--epods--tag-action-padding-horizontal)',
+        'var(--epods--tag-action-padding-left)',
+        'var(--epods--tag-action-padding-horizontal)',
+        'var(--epods--tag-action-padding-left)'
       ),
     };
   };
@@ -185,7 +127,22 @@ export const TabsChips = ({ ...props }: IDummyProps) => {
   );
 
   return (
-    <Tabs overrides={{ TabList: { props: { 'data-baseweb': 'chip-list' } } }} chips>
+    <Tabs
+      overrides={{
+        TabList: {
+          props: {
+            'data-baseweb': 'chip-list',
+          },
+        },
+        TabBorder: {
+          style: { visibility: 'hidden' },
+        },
+        TabHighlight: {
+          style: { visibility: 'hidden' },
+        },
+      }}
+      chips
+    >
       <Tab
         title="First"
         overrides={{
