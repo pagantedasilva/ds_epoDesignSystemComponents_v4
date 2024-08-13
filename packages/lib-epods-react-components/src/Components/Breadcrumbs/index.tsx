@@ -17,7 +17,7 @@ export const Breadcrumbs = React.forwardRef((props: BreadcrumbsProps, ref: any) 
   const [displayedItems, updateDisplayedItems] = useState<any>([]);
   const [css, theme]: any = useStyletron();
 
-  const maxLength: number = 25; // We must TRUNCATE using js because we only want the tooltips to be shown if truncate AND item.label.length>maxWidth
+  const maxLength: number = 25; // We must TRUNCATE using JS because we only want the tooltips to be shown if truncate AND item.label.length>maxWidth
 
   const onClickExpand = () => {
     if (items) {
@@ -68,7 +68,7 @@ export const Breadcrumbs = React.forwardRef((props: BreadcrumbsProps, ref: any) 
 
         if (item.ellipsis) {
           return (
-            <Link key={key} role="button" onClick={onClickExpand}>
+            <Link key={key} href='' onClick={onClickExpand} className={css(breadcrumbsLink())}>
               ...
             </Link>
           );
@@ -135,7 +135,7 @@ export const Breadcrumbs = React.forwardRef((props: BreadcrumbsProps, ref: any) 
             </Link>
           );
 
-          return truncate ? (
+          return (truncate && item.label.length > maxLength) ? (
             <Tooltip content={item.label} placement="top">
               {linkElement}
             </Tooltip>
@@ -158,7 +158,7 @@ export const Breadcrumbs = React.forwardRef((props: BreadcrumbsProps, ref: any) 
           </Link>
         );
 
-        return truncate ? (
+        return (truncate && item.label.length > maxLength) ? (
           <Tooltip content={item.label} placement="top">
             {linkElementWithoutHref}
           </Tooltip>

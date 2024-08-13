@@ -40,11 +40,12 @@ export const argTypes = {
         label: 'Home',
       },
       {
+        href: 'javascript:void(0)',
         label: 'Services',
       },
       {
         href: 'javascript:void(0)',
-        label: 'TechnologiesTechnologiesTechnologies',
+        label: 'Technologies',
       },
       {
         href: 'javascript:void(0)',
@@ -52,10 +53,10 @@ export const argTypes = {
       },
       {
         href: 'javascript:void(0)',
-        label: 'Offers',
+        label: 'OffersOffersOffersOffersOffersOffersOffersOffersOffersOffers',
       },
       {
-        label: 'Current',
+        label: 'CurrentCurrentCurrentCurrentCurrentCurrentCurrent CurrentCurrentCurrentCurrent Current CurrentCurrentCurrentCurrent',
       },
     ],
     control: { disable: true },
