@@ -40,7 +40,6 @@ export const View = React.forwardRef((props: EpoType, ref: any) => {
     arrows,
     onChange,
     onTabChange,
-    chips,
     ...rest
   } = props;
 
@@ -111,6 +110,7 @@ export const View = React.forwardRef((props: EpoType, ref: any) => {
   }, [props.children, activeKey, handleResize]);
 
   const renderAsItems = () => {
+    console.log('RENDER AS ITEM')
     return (
       props.items &&
       props.items.map((item: any, index: number) => (
@@ -118,7 +118,11 @@ export const View = React.forwardRef((props: EpoType, ref: any) => {
           key={index}
           title={item.title}
           disabled={item.disabled}
-          overrides={customTabOverrides(item, size, props.headerColor)}
+          overrides={
+            item.overrides
+              ? mergeOverrides(customTabOverrides(item, size, props.headerColor), item.overrides as any)
+              : customTabOverrides(item, size, props.headerColor)
+          }
           artwork={item.icon ? item.icon : null}
         >
           {item.content}

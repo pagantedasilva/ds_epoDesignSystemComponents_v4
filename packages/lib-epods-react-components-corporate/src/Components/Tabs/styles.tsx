@@ -4,7 +4,7 @@ import {
   marginSize,
   paddingSize,
 } from '@epo/epods-react-components/lib/Utilities/utils/Theming';
-import { ChipTabsProps } from './types';
+import { ChipTabProps } from '../Tab/types';
 
 const OUTLINE_THEMES = ['outline', 'outline-indigo', 'outline-cyan', 'outline-blue-grey'];
 
@@ -14,7 +14,7 @@ const getDisabledBackgroundColor = (theme: string) =>
     : 'var(--epods--color-bg-tag-disabled)';
 
 const tagDefaultStyles = (
-  { theme = 'blue-grey', disabled, customColor, hoverColor, activeColor }: ChipTabsProps,
+  { theme = 'blue-grey', disabled, customColor, hoverColor, activeColor }: ChipTabProps,
   size: string
 ) => {
   const backgroundColor = disabled
@@ -43,7 +43,7 @@ const tagDefaultStyles = (
   };
 };
 
-export const chipsStyles = (props: ChipTabsProps) => {
+export const chipsStyles = (props: ChipTabProps) => {
   const {
     hoverColor,
     activeColor,

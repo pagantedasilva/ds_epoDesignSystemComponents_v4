@@ -15,7 +15,7 @@ export type ThemeOptions =
 
 export type TagSizeOptions = 'mini' | 'compact' | 'default' | 'large';
 
-export type ChipTabsProps = BaseTabProps & BaseCustomProps & Omit<TagProps, 'color' | 'size'> & {
+export type ChipTabProps = BaseTabProps & BaseCustomProps & Omit<TagProps, 'color' | 'size'> & {
     /**
      * Reference to the root element.
      */
