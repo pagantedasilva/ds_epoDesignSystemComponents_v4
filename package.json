@@ -81,6 +81,8 @@
     "ansi-regex": "5.0.1",
     "awesome-typescript-loader": "5.2.1",
     "axe-core": "4.2.0",
+    "axios": "1.7.3",
+    "axios-mock-adapter": "1.21.2",
     "babel-loader": "9.1.2",
     "babel-preset-react-app": "9.1.2",
     "backstopjs": "6.1.1",
@@ -143,8 +145,6 @@
   "dependencies": {
     "@datapunt/matomo-tracker-react": "0.5.1",
     "@types/lodash": "4.14.172",
-    "axios": "1.6.0",
-    "axios-mock-adapter": "1.21.2",
     "react-use-uuid": "2.0.1",
     "replace-in-file": "7.0.1",
     "rollup-plugin-modulepreload": "1.2.2",
