@@ -1,4 +1,4 @@
-name: Deployment Pipeline
+name: Publish package
 
 env:
   NODE_VERSION: '20'
