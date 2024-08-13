@@ -11,13 +11,14 @@ export default {
   argTypes: argTypes,
 };
 
-export const Playground = ({ displayHomeIcon, items, ...args }) => {
+export const Playground = ({  displayHomeIcon, items, ...args }) => {
 
-  const newItems = displayHomeIcon
-    ? [{ home: true, href: 'javascript:void(0)' }, ...items.slice(1).map(item => ({ ...item, href: 'javascript:void(0)' }))]
-    : items.map(item => ({ ...item, href: 'javascript:void(0)' }));
-
+  const newItems = displayHomeIcon ? [{ home: true, href: 'javascript:void(0)' }, ...items.slice(1)] : items;
+  /* const newItems = displayHomeIcon 
+  ? [{ home: true, href: 'javascript:void(0)' }, ...items.slice(1).map(item => ({ ...item, href: 'javascript:void(0)' }))] 
+  : items.map(item => ({ ...item, href: 'javascript:void(0)' })); */
+  
   return (
-    <Breadcrumbs {...args} items={newItems}></Breadcrumbs>
+      <Breadcrumbs {...args} items={newItems}></Breadcrumbs>
   );
 };
