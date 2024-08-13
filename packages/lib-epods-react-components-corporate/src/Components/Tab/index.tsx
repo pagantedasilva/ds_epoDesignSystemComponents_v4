@@ -1,28 +1,33 @@
 import { Tab as BaseTab } from '@epo/epods-react-components/lib/Components/Tab';
 import * as meta from '@epo/epods-react-components/lib/meta-data.json';
 import { getBaseCustomProps } from '@epo/epods-react-components/lib/Utilities/types/SharedProps';
-import React from 'react';
+import classnames from 'classnames';
+import React, { forwardRef } from 'react';
 import { chipsStyles } from './styles';
 import { ChipTabsProps, TabProps } from './types';
 
-export const Tab = React.forwardRef((props: TabProps, ref: any) => <BaseTab {...props} ref={ref} />);
+export const Tab = forwardRef<HTMLDivElement, TabProps>((props, ref) => <BaseTab {...props} ref={ref} />);
 
-export const ChipTab = React.forwardRef((props: ChipTabsProps, ref: any) => {
+export const ChipTab = forwardRef<HTMLDivElement, ChipTabsProps>((props, ref) => {
+  const { className, onClick, ...restProps } = props;
+
+  const customProps = {
+    ...getBaseCustomProps(restProps),
+    'data-epo': `epo-tag-${meta.version}`,
+    part: `epo-tag-${meta.version}`,
+    className: classnames('tag', className),
+    role: 'button',
+    tabIndex: onClick ? 0 : -1,
+  };
+
   return (
     <BaseTab
-      {...props}
+      {...restProps}
       ref={ref}
       overrides={{
         Tab: {
-          style: () => chipsStyles(props),
-          props: {
-            ...getBaseCustomProps(props),
-            'data-epo': `epo-tag-${meta.version}`,
-            part: `epo-tag-${meta.version}`,
-            className: `tag ${props.className}`,
-            role: 'button',
-            tabIndex: props.onClick ? 0 : -1,
-          },
+          style: chipsStyles(props),
+          props: customProps,
         },
       }}
     />
