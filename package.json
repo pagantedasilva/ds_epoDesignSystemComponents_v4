@@ -81,7 +81,7 @@
     "ansi-regex": "5.0.1",
     "awesome-typescript-loader": "5.2.1",
     "axe-core": "4.2.0",
-    "axios": "1.7.3",
+    "axios": "1.7.4",
     "axios-mock-adapter": "1.21.2",
     "babel-loader": "9.1.2",
     "babel-preset-react-app": "9.1.2",
