@@ -214,8 +214,7 @@ export const PlaygroundLite = ({ ...args }) => {
   const [loggedInUser, setLoggedInUser] = React.useState<UserData>({
     userId: '0',
     userName: '',
-    allProjects: [],
-    highlightedProjects: [],
+    projects: [],
   });
   const [dropdownValue, setDropdownValue] = React.useState([options[0]]);
 
@@ -320,8 +319,7 @@ export const HeaderV2ALL = ({ ...args }) => {
   const [loggedInUser, setLoggedInUser] = React.useState<UserData>({
     userId: '0',
     userName: '',
-    allProjects: [],
-    highlightedProjects: [],
+    projects: [],
   });
   const [dropdownValue, setDropdownValue] = React.useState([options[0]]);
   const [css] = useStyletron();

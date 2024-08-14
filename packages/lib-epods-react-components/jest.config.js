@@ -20,8 +20,7 @@ module.exports = {
     '^.+\\.svg$': '<rootDir>/svgTransform.js',
     '^.+\\.(css|less|scss)$': 'identity-obj-proxy',
   },
-  setupFilesAfterEnv: ['<rootDir>setupTests.ts'],
-  snapshotSerializers: ['enzyme-to-json/serializer'],
+  setupFilesAfterEnv: ['<rootDir>/setupTests.ts'],
   collectCoverageFrom: [
     'src/Components/**',
     /**

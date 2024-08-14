@@ -57,24 +57,28 @@ export const RadioLabel = (
   };
 };
 
-export const RadioDescription = styled<any, 'div', any>('div', ({ size, overrides, textDisplayMode = 'truncated' }) => {
-  const isTruncated = textDisplayMode === 'truncated';
+export const RadioDescription = styled<any, 'div', any>(
+  'div',
+  ({ size, error, overrides, textDisplayMode = 'truncated' }) => {
+    const isTruncated = textDisplayMode === 'truncated';
 
-  return {
-    maxWidth: 'none',
-    marginLeft: 'var(--epods--checkbox-caption-margin)',
-    marginBottom: 'var(--epods--space-inset-s)',
-    alignItems: 'center',
-    lineHeight: CaptionLineHeight[size],
-    fontFamily: 'var(--epods--font-base)',
-    fontSize: CaptionFontSize[size],
-    color: 'var(--epods--checkbox-caption-color)',
-    overflow: isTruncated ? 'hidden' : 'initial',
-    whiteSpace: isTruncated ? 'nowrap' : 'normal',
-    textOverflow: isTruncated ? 'ellipsis' : 'clip',
-    ...(overrides && { ...overrides.style }),
-  };
-});
+    return {
+      maxWidth: 'none',
+      marginTop: 'var(--epods--checkbox-label-top-padding)',
+      marginLeft: 'var(--epods--checkbox-caption-margin)',
+      marginBottom: 'var(--epods--space-inset-s)',
+      alignItems: 'center',
+      lineHeight: CaptionLineHeight[size],
+      fontFamily: 'var(--epods--font-base)',
+      fontSize: CaptionFontSize[size],
+      color: error ? 'var(--epods--checkbox-caption-error-color)' : 'var(--epods--checkbox-caption-color)',
+      overflow: isTruncated ? 'hidden' : 'initial',
+      whiteSpace: isTruncated ? 'nowrap' : 'normal',
+      textOverflow: isTruncated ? 'ellipsis' : 'clip',
+      ...(overrides && { ...overrides.style }),
+    };
+  }
+);
 
 export const RadioInput = ($theme: any, props: ISmartProps) => {
   const marginBottom = props.description
