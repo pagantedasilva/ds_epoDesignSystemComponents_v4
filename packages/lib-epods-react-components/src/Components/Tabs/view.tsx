@@ -89,7 +89,7 @@ export const View = React.forwardRef((props: EpoType, ref: any) => {
         const lastTab = children[children.length - 2] as HTMLElement;
         const isLastTabVisible = lastTab && lastTab.offsetLeft + lastTab.clientWidth <= scrollLeft + clientWidth;
 
-        console.log('aquí', activeKey)
+        console.log('aquí', activeKey, !isLastTabVisible, scrollWidth, clientWidth)
 
         // Update state to show or hide navigation arrows
         setShowArrows({
