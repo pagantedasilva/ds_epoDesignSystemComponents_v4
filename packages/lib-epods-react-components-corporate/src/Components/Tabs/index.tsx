@@ -32,10 +32,8 @@ export const ChipTabs = React.forwardRef((props: TabsProps, ref) => {
         'data-epo': `epo-tag-${meta.version}`,
         part: `epo-tag-${meta.version}`,
         className: classnames('tag', className),
-        role: 'button',
-        tabIndex: onClick ? 0 : -1,
       };
-
+      console.log(chipRest);
       return (
         <Tab
           {...chipRest}

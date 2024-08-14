@@ -8,13 +8,23 @@ import { TabsProps } from '../types';
 export default {
   title: 'Navigation/Tabs/Variants',
   component: ChipTabs,
-  parameters: {
-    argTypes: argTypes,
+  argTypes: {
+    ...argTypes,
+    numberOfTabs: {
+      control: {
+        type: 'number',
+        min: 1,
+      },
+      defaultValue: 5,
+    },
+  },
+  args: {
+    story: 'prod',
   },
 };
 
-export const TabsChips = (args: TabsProps & { numberOfTabs: number }) => {
-  const { numberOfTabs = 5 } = args;
+export const TabsChips = ({ ...args }: TabsProps & { numberOfTabs: number }) => {
+  const { numberOfTabs = 15 } = args;
 
   const tabItems = Array.from({ length: numberOfTabs }, (_, index) => {
     return (
@@ -47,7 +57,6 @@ export const TabsChips = (args: TabsProps & { numberOfTabs: number }) => {
         orientation={args.orientation}
         arrows={args.arrows}
         fitTabs={args.fitTabs}
-        initTab={args.initTab}
         activateOnFocus={args.activateOnFocus}
         noUnderline={args.noUnderline}
       >

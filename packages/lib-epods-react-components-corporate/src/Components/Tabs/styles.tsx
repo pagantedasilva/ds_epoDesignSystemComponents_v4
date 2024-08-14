@@ -17,21 +17,14 @@ const tagDefaultStyles = (
   { theme = 'blue-grey', disabled, customColor, hoverColor, activeColor }: ChipTabProps,
   size: string
 ) => {
-  const backgroundColor = disabled
-    ? getDisabledBackgroundColor(theme)
-    : customColor || 'var(--epods--tabs-chip-bg-color)';
-
   return {
     ...borderRadius('var(--epods--border-radius-tag)'),
     height: size === 'default' ? 'var(--epods--tag-default-height)' : 'var(--epods--tag-compact-height)',
     ...borderWidth('0px'),
-    backgroundColor,
+    backgroundColor: disabled ? getDisabledBackgroundColor(theme) : customColor || 'var(--epods--tabs-chip-bg-color)',
     ':hover': {
       boxShadow: 'none',
-      backgroundColor: hoverColor,
-    },
-    ':active': {
-      backgroundColor: activeColor,
+      backgroundColor: disabled ? getDisabledBackgroundColor(theme) : hoverColor || 'var(--epods--tabs-chip-bg-hover)',
     },
     ...marginSize('0', 'var(--epods--space-inset-s)', '0', '0'),
     ...paddingSize(
