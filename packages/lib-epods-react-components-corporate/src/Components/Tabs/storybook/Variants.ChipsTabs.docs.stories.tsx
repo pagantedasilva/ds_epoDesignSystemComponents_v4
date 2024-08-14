@@ -15,7 +15,7 @@ export default {
         type: 'number',
         min: 1,
       },
-      defaultValue: 5,
+      defaultValue: 10,
     },
   },
   args: {
@@ -24,7 +24,7 @@ export default {
 };
 
 export const TabsChips = ({ ...args }: TabsProps & { numberOfTabs: number }) => {
-  const { numberOfTabs = 15 } = args;
+  const { numberOfTabs = 10, ...rest } = args;
 
   const tabItems = Array.from({ length: numberOfTabs }, (_, index) => {
     return (
@@ -48,22 +48,7 @@ export const TabsChips = ({ ...args }: TabsProps & { numberOfTabs: number }) => 
 
   return (
     <div className="p-m">
-      <ChipTabs
-        initTab={0}
-        disabled={args.disabled}
-        reverse={args.reverse}
-        headerColor={args.headerColor}
-        /* fill={args.fill} */
-        fill="intrinsic"
-        size={args.size}
-        orientation={args.orientation}
-        arrows={args.arrows}
-        fitTabs={args.fitTabs}
-        activateOnFocus={args.activateOnFocus}
-        noUnderline={args.noUnderline}
-      >
-        {tabItems}
-      </ChipTabs>
+      <ChipTabs {...rest}>{tabItems}</ChipTabs>
     </div>
   );
 };

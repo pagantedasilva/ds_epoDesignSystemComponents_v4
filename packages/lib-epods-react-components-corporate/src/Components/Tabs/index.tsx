@@ -65,7 +65,7 @@ export const ChipTabs = React.forwardRef((props: TabsProps, ref) => {
         },
         TabHighlight: {
           style: { visibility: 'hidden' },
-        },
+        }, 
       }}
     >
       {chips}
