@@ -29,9 +29,9 @@ import '../src/Themes/CssFramework/utilities/sass/vendors/utilities_responsive.s
 // Corporate
 import '../src/Themes/CssFramework/fontface-corporate/sass/main.scss';
 import './CSS-Corporate/color-palette.min.css';
+import './CSS-Corporate/components.min.css';
 import './CSS-Corporate/sizing.min.css';
 import './CSS-Corporate/theme-light.min.css';
-import './CSS-Corporate/components.min.css';
 
 /*/ // BUILD
 import './CSS/reset.min.css'; // root

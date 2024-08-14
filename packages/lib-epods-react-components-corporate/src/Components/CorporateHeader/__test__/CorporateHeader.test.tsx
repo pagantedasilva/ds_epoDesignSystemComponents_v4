@@ -5,22 +5,22 @@ import { axe, toHaveNoViolations } from 'jest-axe';
 
 import { useStyletron } from '@epo/epods-react-components/src/Themes';
 import { CardTitleSubcomponent } from 'src/Components/CardSubcomponents/Title';
-import { ContentCard, ContentCardContent } from 'src/Components/ContentCard';
-import { DropdownSelector, DropdownSelectorOption } from 'src/Components/DropdownSelector';
 import { DropdownSelectorOptionObject } from 'src/Components/DropdownSelector/types';
 import { CorporateHeader } from '..';
 import { wrappedWithTheme } from '../../../Utilities/test/test-utils';
-import CorporateHeaderNavigationItemLvl1 from '../logics/NavigationItemLvl1';
-import CorporateHeaderNavigationItemLvl2 from '../logics/NavigationItemLvl2';
-import CorporateHeaderNavigationItemLvl2Left from '../logics/NavigationItemLvl2Left';
-import CorporateHeaderNavigationItemLvl2Right from '../logics/NavigationItemLvl2Right';
-import CorporateHeaderNavigationItemLvl3 from '../logics/NavigationItemLvl3';
-import { CorporateHeaderButtonSection } from '../sections/Button';
-import CorporateHeaderHideInMenuButtons from '../sections/Button/HideInMenu';
-import { CorporateHeaderLogoSection } from '../sections/Logo';
-import { CorporateHeaderTabSection } from '../sections/Tabs';
+import { ContentCard, ContentCardContent } from '../../ContentCard/index';
+import { DropdownSelector, DropdownSelectorOption } from '../../DropdownSelector/index';
+import { CorporateHeaderNavigationItemLvl1 } from '../logics/NavigationItemLvl1/index';
+import { CorporateHeaderNavigationItemLvl2 } from '../logics/NavigationItemLvl2/index';
+import { CorporateHeaderNavigationItemLvl2Left } from '../logics/NavigationItemLvl2Left/index';
+import { CorporateHeaderNavigationItemLvl2Right } from '../logics/NavigationItemLvl2Right/index';
+import { CorporateHeaderNavigationItemLvl3 } from '../logics/NavigationItemLvl3/index';
+import { CorporateHeaderHideInMenuButtons } from '../sections/Button/HideInMenu';
+import { CorporateHeaderButtonSection } from '../sections/Button/index';
+import { CorporateHeaderLogoSection } from '../sections/Logo/index';
+import { CorporateHeaderTabSection } from '../sections/Tabs/index';
 import { XLTabLeftSection, XLTabRightSection } from '../storybook/parts/XLTabSection';
-import { CorporateHeaderSearch } from '../subcomponents/Search';
+import { CorporateHeaderSearch } from '../subcomponents/Search/index';
 
 describe('CorporateHeader component', () => {
   const CorporateHeaderWithThemeDefault = wrappedWithTheme(<CorporateHeader data-testid="epo-corporateheader" />);
