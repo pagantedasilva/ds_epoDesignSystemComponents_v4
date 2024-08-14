@@ -55,7 +55,7 @@
   "devDependencies": {
     "@babel/core": "7.22.20",
     "@babel/preset-env": "7.22.20",
-    "@babel/preset-react": "7.22.20",
+    "@babel/preset-react": "7.22.15",
     "@ckeditor/ckeditor5-react": "5.1.0",
     "@rollup/plugin-commonjs": "17.0.0",
     "@rollup/plugin-image": "3.0.3",
