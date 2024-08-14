@@ -117,7 +117,7 @@
     "@yelo/rollup-node-external": "1.0.1",
     "ansi-regex": "6.0.1",
     "axe-core": "4.8.2",
-    "axios": "1.6.2",
+    "axios": "1.7.4",
     "axios-mock-adapter": "1.22.0",
     "babel-loader": "9.1.3",
     "babel-preset-react-app": "10.0.1",
