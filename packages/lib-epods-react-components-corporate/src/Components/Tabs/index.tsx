@@ -25,33 +25,32 @@ export const ChipTabs = React.forwardRef((props: TabsProps, ref) => {
     if (React.isValidElement(child) && child.type === ChipTab) {
       const chipTabProps = child.props as ChipTabProps;
 
-      const { className, onClick, chipRef, ...chipRest } = chipTabProps;
-
       const customProps = {
-        ...getBaseCustomProps(chipRest),
+        ...getBaseCustomProps(chipTabProps),
         'data-epo': `epo-tag-${meta.version}`,
         part: `epo-tag-${meta.version}`,
-        className: classnames('tag', className),
+        className: classnames('tag', chipTabProps.className),
       };
-      console.log(chipRest);
+
       return (
         <Tab
-          {...chipRest}
-          ref={chipRef}
+          title={chipTabProps.title}
           overrides={{
             Tab: {
               style: chipsStyles(chipTabProps),
               props: customProps,
             },
           }}
-        />
+        >
+          {chipTabProps.children}
+        </Tab>
       );
     }
     return child;
   });
 
   return (
-    <Tabs
+    <BaseTabs
       {...rest}
       id={id}
       ref={ref}
@@ -70,6 +69,6 @@ export const ChipTabs = React.forwardRef((props: TabsProps, ref) => {
       }}
     >
       {chips}
-    </Tabs>
+    </BaseTabs>
   );
 });

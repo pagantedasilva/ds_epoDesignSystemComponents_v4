@@ -35,7 +35,7 @@ export const TabsChips = ({ ...args }: TabsProps & { numberOfTabs: number }) => 
             `Tab Item ${index + 1}`
           ) : (
             <>
-              <MIcon icon="image_outline" size="small" className="mr-xs" />
+              <MIcon icon="image_outline" size="x-small" className="mr-xs" />
               {`Tab Item ${index + 1}`}
             </>
           )
@@ -49,10 +49,12 @@ export const TabsChips = ({ ...args }: TabsProps & { numberOfTabs: number }) => 
   return (
     <div className="p-m">
       <ChipTabs
+        initTab={0}
         disabled={args.disabled}
         reverse={args.reverse}
         headerColor={args.headerColor}
-        fill={args.fill}
+        /* fill={args.fill} */
+        fill="intrinsic"
         size={args.size}
         orientation={args.orientation}
         arrows={args.arrows}
