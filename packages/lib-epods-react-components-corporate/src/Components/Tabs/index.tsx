@@ -22,7 +22,9 @@ export const Tabs = React.forwardRef((props: TabsProps, ref) => {
 export const ChipTabs = React.forwardRef((props: TabsProps, ref) => {
   const { children, id, ...rest } = props;
 
-  const chips = React.Children.map(children, (child, index) => {
+  const chipsArray = React.Children.toArray(children);
+
+  const chips = chipsArray.map((child, index) => {
     if (React.isValidElement(child) && child.type === ChipTab) {
       const chipTabProps = child.props as ChipTabProps;
 
@@ -33,13 +35,12 @@ export const ChipTabs = React.forwardRef((props: TabsProps, ref) => {
         className: classnames('tag', chipTabProps.className),
       };
 
-      // Proveer una key personalizada, combinando el id (si está disponible) y el índice
-      const uniqueKey = id ? `tab-${id}-${index}` : `tab-${index}`;
+      const uniqueKey = index.toString();
 
       return (
         <Tab
+          key={uniqueKey}
           title={chipTabProps.title}
-          key={uniqueKey} // Usamos la key personalizada aquí
           overrides={{
             Tab: {
               style: chipsStyles(chipTabProps),

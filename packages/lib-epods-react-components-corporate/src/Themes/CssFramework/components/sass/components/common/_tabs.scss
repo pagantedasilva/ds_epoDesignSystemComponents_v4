@@ -34,6 +34,7 @@
 
 	--epods--tabs-large-font-size: var(--epods--font-size-h4);
 	--epods--tabs-large-line-height: var(--epods--line-height-h4);
+	--epods--tabs-arrows-height: calc(var(--epods--line-height-p) + var(--epods--space-inset-xs) + var(--epods--space-inset-xs) - 2px);
 
 	/* Chips */
 	--epods--tabs-chip-bg-color: var(--epods--color-corporate-cool-grey-87);
@@ -45,7 +46,7 @@
 		--epods--tab-padding: 6px 16px;
 		--epods--tab-padding-x: 16px;
 
-/* 		--epods--tabs-mini-font-size: 14px;
+		/* 		--epods--tabs-mini-font-size: 14px;
 		--epods--tabs-mini-line-height: 18px;
 
 		--epods--tabs-compact-font-size: 14px;

@@ -130,7 +130,7 @@ export const iconContainerButton = (direction: string): StyleObject => ({
   display: 'block',
   cursor: 'pointer',
   borderWidth: '0',
-  height: 'calc(var(--epods--line-height-p) + var(--epods--space-inset-s) + var(--epods--space-inset-s) - 2px)',
+  height: 'var(--epods--tabs-arrows-height)',
   width: '100%',
   paddingLeft: '4px',
   fontSize: '30px',
