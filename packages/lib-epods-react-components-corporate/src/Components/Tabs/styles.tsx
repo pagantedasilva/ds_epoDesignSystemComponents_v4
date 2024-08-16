@@ -8,23 +8,38 @@ import { ChipTabProps } from '../Tab/types';
 
 const OUTLINE_THEMES = ['outline', 'outline-indigo', 'outline-cyan', 'outline-blue-grey'];
 
-const getDisabledBackgroundColor = (theme: string) =>
+const getDisabledBackgroundColor = (theme: string): string =>
   OUTLINE_THEMES.includes(theme)
     ? 'var(--epods--color-bg-tag-outline-disabled)'
     : 'var(--epods--color-bg-tag-disabled)';
 
 const tagDefaultStyles = (
   { theme = 'blue-grey', disabled, customColor, hoverColor, activeColor }: ChipTabProps,
-  size: string
+  size: string,
+  selected?: boolean
 ) => {
+  const backgroundColor = disabled
+    ? getDisabledBackgroundColor(theme)
+    : customColor || (selected ? 'var(--epods--tabs-chip-bg-selected)' : 'var(--epods--tabs-chip-bg-color)');
+
+  const hoverBgColor = disabled ? getDisabledBackgroundColor(theme) : hoverColor || 'var(--epods--tabs-chip-bg-hover)';
+
+  const activeBgColor = disabled
+    ? getDisabledBackgroundColor(theme)
+    : activeColor || 'var(--epods--tabs-chip-bg-active)';
+
   return {
     ...borderRadius('var(--epods--border-radius-tag)'),
-    height: size === 'default' ? 'var(--epods--tag-default-height)' : 'var(--epods--tag-compact-height)',
     ...borderWidth('0px'),
-    backgroundColor: disabled ? getDisabledBackgroundColor(theme) : customColor || 'var(--epods--tabs-chip-bg-color)',
+    height: size === 'default' ? 'var(--epods--tag-default-height)' : 'var(--epods--tag-compact-height)',
+    backgroundColor,
     ':hover': {
       boxShadow: 'none',
-      backgroundColor: disabled ? getDisabledBackgroundColor(theme) : hoverColor || 'var(--epods--tabs-chip-bg-hover)',
+      backgroundColor: hoverBgColor,
+    },
+    ':active': {
+      boxShadow: 'none',
+      backgroundColor: activeBgColor,
     },
     ...marginSize('0', 'var(--epods--space-inset-s)', '0', '0'),
     ...paddingSize(
@@ -36,7 +51,7 @@ const tagDefaultStyles = (
   };
 };
 
-export const chipsStyles = (props: ChipTabProps) => {
+export const chipsStyles = (props: ChipTabProps, selected?: boolean) => {
   const {
     hoverColor,
     activeColor,
@@ -48,7 +63,7 @@ export const chipsStyles = (props: ChipTabProps) => {
     tagSize = 'default',
   } = props;
 
-  const computedProps = {
+  const computedProps: ChipTabProps = {
     ...props,
     customColor,
     textColor,
@@ -57,5 +72,5 @@ export const chipsStyles = (props: ChipTabProps) => {
     activeColor: activeColor || actionActiveColor,
   };
 
-  return tagDefaultStyles(computedProps, tagSize);
+  return tagDefaultStyles(computedProps, tagSize, selected);
 };

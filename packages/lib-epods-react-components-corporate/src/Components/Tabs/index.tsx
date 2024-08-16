@@ -1,82 +1,62 @@
 import { Tabs as BaseTabs } from '@epo/epods-react-components/lib/Components/Tabs';
 import * as meta from '@epo/epods-react-components/lib/meta-data.json';
 import { getBaseCustomProps } from '@epo/epods-react-components/lib/Utilities/types/SharedProps';
+import { mergeOverrides } from 'baseui';
 import classnames from 'classnames';
-import React from 'react';
+import React, { ForwardedRef } from 'react';
 import { ChipTab, Tab } from '../Tab';
 import { ChipTabProps } from '../Tab/types';
+import { chipsOverrides } from './overrides';
 import { chipsStyles } from './styles';
 import { TabsProps } from './types';
 
-export const Tabs = React.forwardRef((props: TabsProps, ref) => {
-  const { children, id, ...rest } = props;
-  console.log('LOS CHIPS', children);
-
-  return (
+export const Tabs = React.forwardRef<HTMLDivElement, TabsProps>(
+  ({ children, id, ...rest }, ref: ForwardedRef<HTMLDivElement>) => (
     <BaseTabs {...rest} id={id} ref={ref}>
       {children}
     </BaseTabs>
-  );
-});
+  )
+);
 
-export const ChipTabs = React.forwardRef((props: TabsProps, ref) => {
-  const { children, id, ...rest } = props;
+export const ChipTabs = React.forwardRef<HTMLDivElement, TabsProps>(
+  ({ children, id, overrides, ...rest }, ref: ForwardedRef<HTMLDivElement>) => {
+    const chipsArray = React.Children.toArray(children);
 
-  const chipsArray = React.Children.toArray(children);
+    const renderedChips = chipsArray.map((child, index) => {
+      if (React.isValidElement<ChipTabProps>(child) && child.type === ChipTab) {
+        const chipTabProps = child.props;
 
-  const chips = chipsArray.map((child, index) => {
-    if (React.isValidElement(child) && child.type === ChipTab) {
-      const chipTabProps = child.props as ChipTabProps;
+        const customProps = {
+          ...getBaseCustomProps(chipTabProps),
+          'data-epo': `epo-tag-${meta.version}`,
+          part: `epo-tag-${meta.version}`,
+          className: classnames('tag', chipTabProps.className),
+        };
 
-      const customProps = {
-        ...getBaseCustomProps(chipTabProps),
-        'data-epo': `epo-tag-${meta.version}`,
-        part: `epo-tag-${meta.version}`,
-        className: classnames('tag', chipTabProps.className),
-      };
+        return (
+          <Tab
+            key={index.toString()}
+            title={chipTabProps.title}
+            overrides={{
+              Tab: {
+                style: ({ $isActive }) => chipsStyles(chipTabProps, $isActive),
+                props: customProps,
+              },
+            }}
+          >
+            {chipTabProps.children}
+          </Tab>
+        );
+      }
+      return child;
+    });
 
-      const uniqueKey = index.toString();
+    const finalOverrides = overrides ? mergeOverrides(chipsOverrides(), overrides as any) : chipsOverrides();
 
-      return (
-        <Tab
-          key={uniqueKey}
-          title={chipTabProps.title}
-          overrides={{
-            Tab: {
-              style: chipsStyles(chipTabProps),
-              props: customProps,
-            },
-          }}
-        >
-          {chipTabProps.children}
-        </Tab>
-      );
-    }
-    return child;
-  });
-
-  console.log('LOS CHIPS', chips);
-
-  return (
-    <BaseTabs
-      {...rest}
-      id={id}
-      ref={ref}
-      overrides={{
-        TabList: {
-          props: {
-            'data-baseweb': 'chip-list',
-          },
-        },
-        TabBorder: {
-          style: { visibility: 'hidden' },
-        },
-        TabHighlight: {
-          style: { visibility: 'hidden' },
-        },
-      }}
-    >
-      {chips}
-    </BaseTabs>
-  );
-});
+    return (
+      <BaseTabs {...rest} id={id} ref={ref} overrides={finalOverrides}>
+        {renderedChips}
+      </BaseTabs>
+    );
+  }
+);

@@ -1,9 +1,9 @@
 import { MIcon } from '@epo/epods-react-components/lib/Components/Icon';
 import React from 'react';
 import { ChipTab } from '../../Tab/index';
-import { argTypes } from '../../Tag/storybook/config/argTypes';
 import { ChipTabs } from '../index';
 import { TabsProps } from '../types';
+import { argTypes } from './config/argTypes';
 
 export default {
   title: 'Navigation/Tabs/Variants',
@@ -23,28 +23,24 @@ export default {
   },
 };
 
-export const TabsChips = ({ ...args }: TabsProps & { numberOfTabs: number }) => {
-  const { numberOfTabs = 10, ...rest } = args;
-
-  const tabItems = Array.from({ length: numberOfTabs }, (_, index) => {
-    return (
-      <ChipTab
-        key={index}
-        title={
-          index < 6 ? (
-            `Tab Item ${index + 1}`
-          ) : (
-            <>
-              <MIcon icon="image_outline" size="x-small" className="mr-xs" />
-              {`Tab Item ${index + 1}`}
-            </>
-          )
-        }
-      >
-        {`Content ${index + 1}`}
-      </ChipTab>
+export const TabsChips = ({ numberOfTabs = 10, ...rest }: TabsProps & { numberOfTabs: number }) => {
+  const renderTabTitle = (index: number) => {
+    const tabIndex = index + 1;
+    return index < 6 ? (
+      `Tab Item ${tabIndex}`
+    ) : (
+      <>
+        <MIcon icon="image_outline" size="x-small" className="mr-xs" />
+        {`Tab Item ${tabIndex}`}
+      </>
     );
-  });
+  };
+
+  const tabItems = Array.from({ length: numberOfTabs }, (_, index) => (
+    <ChipTab key={index} title={renderTabTitle(index)}>
+      {`Content ${index + 1}`}
+    </ChipTab>
+  ));
 
   return (
     <div className="p-m">

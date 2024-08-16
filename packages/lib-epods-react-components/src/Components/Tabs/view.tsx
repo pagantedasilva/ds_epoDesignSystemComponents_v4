@@ -27,7 +27,7 @@ export const View = React.forwardRef((props: EpoType, ref: any) => {
     right: +activeKey < getMax(),
   });
 
-  console.log('AQUÍ INICIO', activeKey, getMax())
+  console.log('AQUÍ INICIO', activeKey, getMax());
 
   const tabsRef = useRef<HTMLDivElement>(null);
 
@@ -50,7 +50,7 @@ export const View = React.forwardRef((props: EpoType, ref: any) => {
   const [css] = useStyletron();
 
   useEffect(() => {
-    console.log('AQUÍ', initTab)
+    console.log('AQUÍ', initTab);
     setActiveKey(initTab);
   }, [initTab]);
 
@@ -75,7 +75,7 @@ export const View = React.forwardRef((props: EpoType, ref: any) => {
   const handleResize = useCallback(
     debounce(() => {
       const tabList = tabsRef.current?.querySelector('#epo-tabs-tablist') as HTMLDivElement;
-      console.log('aquí ENTRAMOS')
+      console.log('aquí ENTRAMOS');
 
       if (tabList) {
         const { scrollWidth, clientWidth, scrollLeft } = tabList;
@@ -89,7 +89,7 @@ export const View = React.forwardRef((props: EpoType, ref: any) => {
         const lastTab = children[children.length - 2] as HTMLElement;
         const isLastTabVisible = lastTab && lastTab.offsetLeft + lastTab.clientWidth <= scrollLeft + clientWidth;
 
-        console.log('aquí', activeKey, !isLastTabVisible, scrollWidth, clientWidth)
+        console.log('aquí', activeKey, !isLastTabVisible, scrollWidth, clientWidth);
 
         // Update state to show or hide navigation arrows
         setShowArrows({
@@ -115,7 +115,7 @@ export const View = React.forwardRef((props: EpoType, ref: any) => {
   }, [props.children, activeKey, handleResize]);
 
   const renderAsItems = () => {
-    console.log('RENDER AS ITEM')
+    console.log('RENDER AS ITEM');
     return (
       props.items &&
       props.items.map((item: any, index: number) => (
@@ -170,7 +170,7 @@ export const View = React.forwardRef((props: EpoType, ref: any) => {
                 onMouseLeave={() => setColorIconLeft(colorIconDefault)}
                 style={iconContainerButton('right') as React.CSSProperties}
                 onClick={() => {
-                  console.log('AQUÍ, flecha')
+                  console.log('AQUÍ, flecha');
                   setActiveKey((prevKey) => Math.max(+prevKey - 1, 0));
                 }}
               >
@@ -207,7 +207,7 @@ export const View = React.forwardRef((props: EpoType, ref: any) => {
                 onMouseLeave={() => setColorIconRight(colorIconDefault)}
                 style={iconContainerButton('left') as React.CSSProperties}
                 onClick={() => {
-                  console.log('AQUÍ, flecha')
+                  console.log('AQUÍ, flecha');
                   setActiveKey((prevKey) => Math.min(+prevKey + 1, getMax()));
                 }}
               >

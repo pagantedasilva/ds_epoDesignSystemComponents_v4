@@ -71,8 +71,6 @@ export const customTabOverrides = (item: TItem, size: TSize, headerColor: any) =
   const TabPanelComponentOverride = item.content ? {} : { component: () => null };
   const selectedSize = size && isPresetTabsSize(size) ? tabsSizes[size] : {};
 
-  console.log('EL ITEM', item)
-
   return {
     TabPanel: {
       ...TabPanelComponentOverride,

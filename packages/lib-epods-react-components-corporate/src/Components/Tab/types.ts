@@ -5,17 +5,19 @@ import { TagProps } from '../Tag';
 export type TabProps = BaseTabProps;
 
 export type ThemeOptions =
-    | 'indigo'
-    | 'cyan'
-    | 'blue-grey'
-    | 'outline'
-    | 'outline-indigo'
-    | 'outline-cyan'
-    | 'outline-blue-grey';
+  | 'indigo'
+  | 'cyan'
+  | 'blue-grey'
+  | 'outline'
+  | 'outline-indigo'
+  | 'outline-cyan'
+  | 'outline-blue-grey';
 
 export type TagSizeOptions = 'mini' | 'compact' | 'default' | 'large';
 
-export type ChipTabProps = BaseTabProps & BaseCustomProps & Omit<TagProps, 'color' | 'size' | 'theme'> & {
+export type ChipTabProps = BaseTabProps &
+  BaseCustomProps &
+  Omit<TagProps, 'color' | 'size' | 'theme'> & {
     /**
      * Reference to the root element.
      */
@@ -70,4 +72,4 @@ export type ChipTabProps = BaseTabProps & BaseCustomProps & Omit<TagProps, 'colo
      * Additional class name(s) for styling.
      */
     className?: string;
-};
+  };

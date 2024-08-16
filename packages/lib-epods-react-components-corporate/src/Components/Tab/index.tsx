@@ -4,6 +4,4 @@ import { ChipTabProps, TabProps } from './types';
 
 export const Tab = forwardRef<HTMLDivElement, TabProps>((props, ref) => <BaseTab {...props} ref={ref} />);
 
-export const ChipTab = forwardRef<HTMLDivElement, ChipTabProps>((props, ref) => {
-  return <div ref={ref} {...props} />;
-});
+export const ChipTab = (props: ChipTabProps) => <BaseTab {...props} />;

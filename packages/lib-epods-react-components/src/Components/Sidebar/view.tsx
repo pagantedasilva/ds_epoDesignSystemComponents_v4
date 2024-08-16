@@ -82,8 +82,8 @@ export const CustomSidebar: React.FC<IDummyProps> = ({
     const expandButtonElement = collapseButton.current?.childNodes[0] as HTMLElement | null;
     if (expandButtonElement) {
       if (!isCollapsed) {
-        expandButtonElement.focus();        
-      } else if(expandButtonElement.childNodes[0]) {
+        expandButtonElement.focus();
+      } else if (expandButtonElement.childNodes[0]) {
         (expandButtonElement.childNodes[0] as HTMLElement).focus();
       }
     }
@@ -207,25 +207,25 @@ export const CustomSidebar: React.FC<IDummyProps> = ({
         </div>
         {asOverlay ? (
           <div ref={collapseButton} className={css(STYLES.COLLAPSE_BUTTON_CONTAINER)}>
-          <OverlayButton
-            className={
-              'border border-light border-top-0 ' +
-              css({
-                justifyContent: isContentPushed ? 'flex-end' : 'center',
-                height: 'var(--epods--sidebar-overlay-' + size + '-button)',
-              })
-            }
-            onClick={onClickPinButton}
-            onMouseEnter={onMouseEnter}
-            onMouseLeave={onMouseLeave}
-            data-epo="epo-sidebar-30x"
-          >
-            <MIcon
-              icon={iconType}
-              color="var(--epods--color-text-primary)"
-              size={size === 'mini' ? 'x-small' : 'small'}
-            />
-          </OverlayButton>
+            <OverlayButton
+              className={
+                'border border-light border-top-0 ' +
+                css({
+                  justifyContent: isContentPushed ? 'flex-end' : 'center',
+                  height: 'var(--epods--sidebar-overlay-' + size + '-button)',
+                })
+              }
+              onClick={onClickPinButton}
+              onMouseEnter={onMouseEnter}
+              onMouseLeave={onMouseLeave}
+              data-epo="epo-sidebar-30x"
+            >
+              <MIcon
+                icon={iconType}
+                color="var(--epods--color-text-primary)"
+                size={size === 'mini' ? 'x-small' : 'small'}
+              />
+            </OverlayButton>
           </div>
         ) : (
           <span></span>
