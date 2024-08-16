@@ -30,6 +30,7 @@ export const ChipTabs = React.forwardRef<HTMLDivElement, TabsProps>(
           ...getBaseCustomProps(chipTabProps),
           'data-epo': `epo-tag-${meta.version}`,
           part: `epo-tag-${meta.version}`,
+          role: 'tab',
           className: classnames('tag', chipTabProps.className),
         };
 

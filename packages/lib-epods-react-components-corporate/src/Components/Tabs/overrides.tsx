@@ -2,6 +2,7 @@ export const chipsOverrides = () => ({
   TabList: {
     props: {
       'data-baseweb': 'chip-list',
+      'role': 'tablist'
     },
     style: () => ({
       height: 'var(--epods--tabs-list-height)',

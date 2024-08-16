@@ -26,7 +26,7 @@ export type ChipTabProps = BaseTabProps &
     /**
      * Defines the variant of the component.
      */
-    theme: ThemeOptions;
+    theme?: ThemeOptions;
 
     /**
      * Size of the tag.
