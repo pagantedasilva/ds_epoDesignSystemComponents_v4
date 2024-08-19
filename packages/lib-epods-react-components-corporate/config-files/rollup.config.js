@@ -1,13 +1,13 @@
-import peerDepsExternal from 'rollup-plugin-peer-deps-external';
 import commonjs from '@rollup/plugin-commonjs';
-import postcss from 'rollup-plugin-postcss';
-import typescript from 'rollup-plugin-typescript2';
-import sass from 'rollup-plugin-sass';
-import del from 'rollup-plugin-delete';
-import { barrel } from './rollup.barrel.ts';
-import json from '@rollup/plugin-json';
-import pkg from '../package.json';
 import image from '@rollup/plugin-image';
+import json from '@rollup/plugin-json';
+import typescript from '@rollup/plugin-typescript';
+import del from 'rollup-plugin-delete';
+import peerDepsExternal from 'rollup-plugin-peer-deps-external';
+import postcss from 'rollup-plugin-postcss';
+import sass from 'rollup-plugin-sass';
+import pkg from '../package.json';
+import { barrel } from './rollup.barrel.ts';
 
 var external = require('@yelo/rollup-node-external');
 
@@ -64,7 +64,9 @@ export default [
         dir: distFolder,
         format: 'cjs',
         name: 'Example',
-        sourcemap: true,
+        sourcemap: false,
+        preserveModules: true,
+        preserveModulesRoot: 'src',
       },
       // {
       // 	dir: distFolder,
@@ -85,8 +87,7 @@ export default [
       image(),
       commonjs(),
       typescript({
-        clean: true,
-        useTsconfigDeclarationDir: true,
+        tsconfig: './tsconfig.json',
       }),
       sass({
         insert: true,

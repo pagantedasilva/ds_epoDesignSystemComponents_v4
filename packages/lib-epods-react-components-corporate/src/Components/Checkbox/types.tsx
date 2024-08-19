@@ -1,3 +1,3 @@
-import { CheckboxProps as BaseCheckboxProps } from '@epo/epods-react-components/src/Components/Checkbox';
+import { CheckboxProps as BaseCheckboxProps } from '@epo/epods-react-components/lib/Components/Checkbox';
 
 export type CheckboxProps = Omit<BaseCheckboxProps, 'size' | 'checkboxSize'>;

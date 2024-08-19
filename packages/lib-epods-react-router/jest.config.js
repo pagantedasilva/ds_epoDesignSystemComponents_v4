@@ -9,7 +9,6 @@ module.exports = {
     // '^.+\\.(css|less|scss)$': 'identity-obj-proxy',
   },
   setupFilesAfterEnv: ['<rootDir>setupTests.ts'],
-  snapshotSerializers: ['enzyme-to-json/serializer'],
   collectCoverageFrom: [
     'src/**/*.ts?(x)',
     '!src/index.ts?(x)',

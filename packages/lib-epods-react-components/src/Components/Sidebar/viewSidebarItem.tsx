@@ -22,6 +22,7 @@ export const SidebarItem: ComponentWithAs<any, SidebarItemProps> = ({
   icon,
   isactive,
   isFocused,
+  autoFocusOnActive = false,
   children,
   size = 'default',
   isContentPushed,
@@ -47,11 +48,13 @@ export const SidebarItem: ComponentWithAs<any, SidebarItemProps> = ({
   };
 
   useEffect(() => {
-    // @ts-ignore
-    if (isactive == 'true') {
+    if (!autoFocusOnActive) {
+      return
+    }
+    if (isactive === 'true') {
       itemRef.current?.focus();
     }
-  }, [isactive]);
+  }, [isactive, autoFocusOnActive]);
 
   useEffect(() => {
     isFocused && itemRef.current?.focus();

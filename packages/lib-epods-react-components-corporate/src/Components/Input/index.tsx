@@ -1,4 +1,4 @@
-import { Input as BaseInput } from '@epo/epods-react-components/src/Components/Input';
+import { Input as BaseInput } from '@epo/epods-react-components/lib/Components/Input';
 import { mergeOverrides } from 'baseui';
 import React from 'react';
 import { overrides as currentOverrides } from './overrides';

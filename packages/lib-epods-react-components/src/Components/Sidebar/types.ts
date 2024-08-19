@@ -35,6 +35,7 @@ interface ISharedOwnProps {
   asOverlay?: boolean;
   expandAsOverlay?: boolean;
   onlyExpandOnClick?: boolean;
+  autoFocusExpandButton?: boolean;
   fixable?: boolean;
   resizable?: boolean;
   size?: TSize;

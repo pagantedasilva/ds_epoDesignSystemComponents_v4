@@ -17,6 +17,8 @@
 	--epods--tab-padding-x: 14px;
 	--epods--tab-icon-size: 25px;
 	--epods--tab-icon-margin: 4px;
+	--epods--tab-under-width: calc(100% - 40px);
+	--epods--tab-icon-medium: 24px;
 
 	/*
 	Sizing
@@ -32,23 +34,12 @@
 
 	--epods--tabs-large-font-size: var(--epods--font-size-h4);
 	--epods--tabs-large-line-height: var(--epods--line-height-h4);
+	--epods--tabs-arrows-height: calc(var(--epods--line-height-p) + var(--epods--space-inset-s) + var(--epods--space-inset-s) - 2px);
 
 	/* Responsive */
 	@media screen and (min-width: $epo-laptop-xl2) {
 		--epods--tab-height: 22px;
 		--epods--tab-padding: 6px 16px;
 		--epods--tab-padding-x: 16px;
-
-/* 		--epods--tabs-mini-font-size: 14px;
-		--epods--tabs-mini-line-height: 18px;
-
-		--epods--tabs-compact-font-size: 14px;
-		--epods--tabs-compact-line-height: 18px;
-
-		--epods--tabs-default-font-size: var(--epods--font-size-c5);
-		--epods--tabs-default-line-height: 22px;
-
-		--epods--tabs-large-font-size: var(--epods--font-size-p);
-		--epods--tabs-large-line-height: 24px; */
 	}
 }

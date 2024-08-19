@@ -1,4 +1,4 @@
-import { IDummyProps as BaseFormControlProps } from '@epo/epods-react-components/src/Components/Form-control/types';
+import { IDummyProps as BaseFormControlProps } from '@epo/epods-react-components/lib/Components/Form-control/types';
 import { ReactNode } from 'react';
 
 export type FormControlProps = Omit<

@@ -1,13 +1,13 @@
 import React from 'react';
+import { useUID } from 'react-uid';
 import { StyletronComponent } from 'styletron-react';
+import * as meta from '../../meta-data.json';
 import { styled } from '../../Themes';
 import { getBaseCustomProps, getFormCustomProps } from '../../Utilities/types/SharedProps';
 import { getHTMLAttributes } from '../../Utilities/utils/Funtions/data-aria-attrs';
 import { MIcon } from '../Icon';
 import { PanelContainerStyles, panelContentStyles, panelHeaderStyles } from './styles';
 import { IDummyProps } from './types';
-import { useUID } from 'react-uid';
-import * as meta from '../../meta-data.json';
 
 export const PanelOverrides = (props: IDummyProps) => {
   const HTMLAttrs = getHTMLAttributes(props);
@@ -42,7 +42,11 @@ export const PanelOverrides = (props: IDummyProps) => {
     },
 
     Header: {
-      ...(panelHeaderStyles(props, HTMLAttrs) as object),
+      style: ({ $theme, $isFocused, $expanded }: any) => {
+        return {
+          ...(panelHeaderStyles($theme, $isFocused, $expanded, props, HTMLAttrs) as object),
+        };
+      },
       props: {
         'data-epo': `epo-panel-${meta.version}`,
         'data-subcomponent': 'panel-header',

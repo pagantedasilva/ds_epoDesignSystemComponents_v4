@@ -38,8 +38,9 @@ exports[`FormCard component is rendered as grid 1`] = `
       class=""
       data-baseweb="button"
       data-epo="epo-button-30x"
-      data-size="mini"
+      data-size="compact"
       data-theme="inverted"
+      overrides="[object Object]"
       part="epo-button-30x"
       theme="inverted"
     >

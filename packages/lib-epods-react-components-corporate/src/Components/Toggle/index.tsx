@@ -1,4 +1,4 @@
-import { Toggle as BaseToggle } from '@epo/epods-react-components/src/Components/Toggle';
+import { Toggle as BaseToggle } from '@epo/epods-react-components/lib/Components/Toggle';
 import React from 'react';
 import { ToggleProps } from './types';
 

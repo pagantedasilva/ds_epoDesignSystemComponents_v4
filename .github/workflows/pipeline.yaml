@@ -1,134 +1,19 @@
 name: Deployment Pipeline
 
-env:
-  NODE_VERSION: "20"
-
 on:
-  push: {}
-  workflow_dispatch:
-    inputs:
-      node_version:
-        description: "Node version"
-        required: true
-        default: "20"
-      publish_components:
-        required: true
-        default: "false"
-        type: boolean
-        description: "Publish components in Nexus repository"
-      publish_corporate:
-        required: true
-        default: "false"
-        type: boolean
-        description: "Publish Corporate components in Nexus repository"
-      publish_editor:
-        required: true
-        default: "false"
-        type: boolean
-        description: "Publish editor in Nexus repository"
-      sonar_qube:
-        required: true
-        default: "false"
-        type: boolean
-        description: "Run sonarqube analysis"
+  push:
+    paths-ignore: ['**/*.md', '**/*.txt']
+  workflow_dispatch: {}
   pull_request:
     types: [opened, reopened, synchronize]
 
 jobs:
-  build:
-    # The type of runner that the job will run on. Should always be self-hosted
-    runs-on: web-default
-    env:
-      buildTool: npm
-    steps:
-      - name: Setup Node
-        uses: actions/setup-node@v4
-        with:
-          node-version: ${{ inputs.node_version || env.NODE_VERSION }}
-
-      - uses: actions/checkout@v4
-        with:
-          # fetch the entire repo. Otherwise, "git info" fails
-          fetch-depth: 0
-
-      # Checks-out EPO github actions library. PAT secret is a token which provides access to epo-cbdp/gh-actions repo. Contact TDA to add it to your organization
-      - name: Private EPO actions checkout
-        uses: actions/checkout@v4
-        with:
-          repository: platform/gh-actions
-          ref: v1.6.8
-          path: ./.github/epo
-
-      - name: Cleanup gh-actions files
-        shell: bash
-        run: find ./.github/epo -mindepth 1 -maxdepth 1 ! -name dist ! -name actions ! -name composite ! -name configs -exec rm -rf {} + #prevent unnecessary gh-actions sources from interfering with target repo sources
-
-      - name: Prepare environment variables
-        uses: ./.github/epo/actions/prepare-env-vars
-        id: setup
-        with:
-          build-tool: ${{env.buildTool}}
-          strict-sem-ver: false
-          github-token: ${{ secrets.GITHUB_TOKEN }}
-
-      - name: Install & Unit Tests
-        uses: ./.github/epo/composite/build
-        if: ${{ steps.setup.outputs.pr-running != 'true' && inputs.publish_components != true && inputs.publish_editor != true }}
-        with:
-          build-config: |
-            dir: "."
-            buildCmds: npm i npx && git stash && NODE_OPTIONS="--max-old-space-size=6144" npm run bootstrap && npm run lib-react-ui:test && npm run lib-react-ui:build-prod && npm run lib-ckeditor-build:build-prod && npm run lib-ckeditor-component:build-prod
-          build-tool: ${{env.buildTool}}
-
-      - name: Bump up DS version
-        uses: ./.github/epo/composite/build
-        if: ${{ inputs.publish_components }}
-        with:
-          build-config: |
-            dir: "."
-            buildCmds: "cd packages/lib-epods-react-components && npm version patch && git add . && git commit -m 'Bump react components version' && git push origin ${{ github.ref_name }}"
-          build-tool: ${{env.buildTool}}
-
-      - name: Bump up Corporate version
-        uses: ./.github/epo/composite/build
-        if: ${{ inputs.publish_corporate }}
-        with:
-          build-config: |
-            dir: "."
-            buildCmds: "cd packages/lib-epods-react-components-corporate && npm version patch && git add . && git commit -m 'Bump Corporate react components version' && git push origin ${{ github.ref_name }}"
-          build-tool: ${{env.buildTool}}
-
-      - name: Bump up Editor version
-        uses: ./.github/epo/composite/build
-        if: ${{ inputs.publish_editor }}
-        with:
-          build-config: |
-            dir: "."
-            buildCmds: "cd packages/lib-epods-ckeditor-component && npm version patch && git add . && git commit -m 'Bump editor version' && git push origin ${{ github.ref_name }}"
-          build-tool: ${{env.buildTool}}
-
-      - name: Build, Test and Publish Components
-        uses: ./.github/epo/composite/build
-        if: ${{ inputs.publish_components || inputs.publish_editor }}
-        with:
-          build-config: |
-            dir: "."
-            buildCmds: npm i npx && git stash && NODE_OPTIONS="--max-old-space-size=6144" npm run bootstrap && npm run lib-react-ui:test && npm run lib-react-ui:build-prod && npm run lib-ckeditor-build:build-prod && npm run lerna-publish
-          build-tool: ${{env.buildTool}}
-
-      - name: Build, Test and Publish Corporate Components
-        uses: ./.github/epo/composite/build
-        if: ${{ inputs.publish_corporate }}
-        with:
-          build-config: |
-            dir: "."
-            buildCmds: npm i npx && git stash && NODE_OPTIONS="--max-old-space-size=6144" npm run bootstrap && npm run lib-react-ui-corporate:build-prod && npm run lerna-publish
-          build-tool: ${{env.buildTool}}
-
-      - name: Static Analysis
-        id: static-analysis
-        uses: ./.github/epo/composite/static-analysis
-        if: ${{ inputs.sonar_qube || inputs.publish_components }}
-        with:
-          build-tool: ${{env.buildTool}}
-          static-analysis: '{"projectName": "DES - EPO Design System Develop", "projectKey": "des:epo-design-system-develop", "failOnSonarQube": false}'
+  pipeline:
+    name: Pipeline
+    uses: platform/workflow-collection/.github/workflows/generic-workflow.yaml@5.5
+    with:
+      runs-on: web-default
+      build-tool: npm
+      node-version: 20
+      axe-linter-config-file: axe-linter.yml
+      log-level: INFO
