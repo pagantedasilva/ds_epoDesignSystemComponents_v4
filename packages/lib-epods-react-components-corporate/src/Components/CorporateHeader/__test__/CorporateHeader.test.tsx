@@ -3,7 +3,7 @@ import React, { createContext, ReactNode, useContext, useEffect, useMemo, useSta
 
 import { axe, toHaveNoViolations } from 'jest-axe';
 
-import { useStyletron } from '@epo/epods-react-components/src/Themes';
+import { useStyletron } from '@epo/epods-react-components/lib/Themes';
 import { CardTitleSubcomponent } from 'src/Components/CardSubcomponents/Title';
 import { DropdownSelectorOptionObject } from 'src/Components/DropdownSelector/types';
 import { CorporateHeader } from '..';

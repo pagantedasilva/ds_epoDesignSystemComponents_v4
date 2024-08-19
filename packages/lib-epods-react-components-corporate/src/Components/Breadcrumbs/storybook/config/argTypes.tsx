@@ -53,10 +53,10 @@ export const argTypes = {
       },
       {
         href: 'javascript:void(0)',
-        label: 'OffersOffersOffersOffersOffersOffersOffersOffersOffersOffers',
+        label: 'Offers',
       },
       {
-        label: 'CurrentCurrentCurrentCurrentCurrentCurrentCurrent CurrentCurrentCurrentCurrent Current CurrentCurrentCurrentCurrent',
+        label: 'Current',
       },
     ],
     control: { disable: true },

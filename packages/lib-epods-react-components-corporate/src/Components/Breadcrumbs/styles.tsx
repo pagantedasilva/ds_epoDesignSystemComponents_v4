@@ -16,10 +16,10 @@ export const rootStyles = ({
     ...($isFocused &&
       !error &&
       !positive && {
-        borderBottomColor: 'var(--epods--color-corporate-focus-inverted) !important',
-        borderTopColor: 'var(--epods--color-corporate-focus-inverted) !important',
-        borderLeftColor: 'var(--epods--color-corporate-focus-inverted) !important',
-        borderRightColor: 'var(--epods--color-corporate-focus-inverted) !important',
+        borderBottomColor: 'var(--epods--color-corporate-focus-inverted)',
+        borderTopColor: 'var(--epods--color-corporate-focus-inverted)',
+        borderLeftColor: 'var(--epods--color-corporate-focus-inverted)',
+        borderRightColor: 'var(--epods--color-corporate-focus-inverted)',
         boxShadow:
           '0 0 0px 1px var(--epods--color-corporate-focus-inverted), 0 0 0px 3px var(--epods--color-corporate-focus) !important',
       }),

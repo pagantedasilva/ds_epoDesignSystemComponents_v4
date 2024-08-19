@@ -1,6 +1,6 @@
 import React from 'react';
 
-import { MIcon } from '@epo/epods-react-components/src/Components/Icon';
+import { MIcon } from '@epo/epods-react-components/lib/Components/Icon';
 import { rootStyles } from './styles';
 import { BreadcrumbsProps } from './types';
 
@@ -20,7 +20,6 @@ export const overrides = (props: BreadcrumbsProps) => {
     Root: {
       style: ({ $isFocused, $disabled }: any) => {
         return { ...rootStyles({ $isFocused, $disabled }) };
-        // return { ...rootStyles({ $isFocused, $disabled, error, positive, disableFocusRing }) };
       },
     },
     MaskToggleShowIcon: {

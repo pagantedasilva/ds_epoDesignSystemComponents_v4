@@ -1,4 +1,4 @@
-import { Button } from '@epo/epods-react-components/src/Components';
+import { Button } from '@epo/epods-react-components/lib/Components';
 import { render } from '@testing-library/react';
 import { axe, toHaveNoViolations } from 'jest-axe';
 import React from 'react';
