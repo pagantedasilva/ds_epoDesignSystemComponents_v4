@@ -4,10 +4,17 @@ import { Avatar as BaseAvatar } from '@epo/epods-react-components/lib/Components
 import { AvatarProps } from './types';
 
 export const Avatar = React.forwardRef((props: AvatarProps, ref) => {
-  const { children, ...rest } = props;
+  const { children, shape, ...rest } = props;
 
   return (
-    <BaseAvatar {...rest} ref={ref}>
+    <BaseAvatar
+      {...rest}
+      ref={ref}
+      overrides={{
+        Root: { style: { ...(shape === 'square' && { borderRadius: '0px' }) } },
+        Avatar: { style: { ...(shape === 'square' && { borderRadius: '0px' }) } },
+      }}
+    >
       {children}
     </BaseAvatar>
   );
