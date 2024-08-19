@@ -47,7 +47,7 @@ exports[`DropdownSelector component is rendered 1`] = `
       >
         <i
           aria-hidden="false"
-          class="undefined epo_ch epo_ci epo_cj epo_ck epo_cl epo_cm epo_cn epo_co epo_cp epo_bx epo-icons icon-keyboard_arrow_down"
+          class="undefined epo_ch epo_ci epo_cc epo_cj epo_ck epo_cl epo_cm epo_cn epo_co epo_bx epo-icons icon-keyboard_arrow_down"
         />
       </div>
     </div>
