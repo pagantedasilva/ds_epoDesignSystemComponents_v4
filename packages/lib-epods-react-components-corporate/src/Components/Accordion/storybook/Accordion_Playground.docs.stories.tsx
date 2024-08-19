@@ -10,9 +10,6 @@ export default {
   argTypes: {
     ...argTypes,
   },
-  args: {
-    story: 'prod',
-  },
 };
 
 export const PlaygroundLite = ({ accordion, ...args }: { accordion: boolean; args: AccordionProps }) => {

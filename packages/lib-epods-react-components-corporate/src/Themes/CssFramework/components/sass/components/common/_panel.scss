@@ -18,8 +18,7 @@
 	--epods--panel-header-size-large: var(--epods--space-inset-m2);
 
 	--epods--panel-header-focusRing: 0px !important;
-
-	--epods--border-radius: 3px;
+	--epods--panel-noBorderRadius: var(--epods--border-radius);
 
 	--epods--panel-header_text-size: 18px;
 	--epods--subpanel-header_text-size: 16px;

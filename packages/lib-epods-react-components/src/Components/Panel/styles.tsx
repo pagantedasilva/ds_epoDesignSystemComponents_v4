@@ -89,13 +89,13 @@ export const PanelContainerStyles = ({ rounded = 'rounded-0', theme = 'default',
       ? {
           borderTopLeftRadius: `calc(${roundersHeader[rounded]} + 1px)`,
           borderTopRightRadius: `calc(${roundersHeader[rounded]} + 1px)`,
-          borderBottomRightRadius: '1px',
-          borderBottomLeftRadius: '1px',
+          borderBottomRightRadius: 'var(--epods--panel-noBorderRadius)',
+          borderBottomLeftRadius: 'var(--epods--panel-noBorderRadius)',
         }
       : isPresetLastRounders
         ? {
-            borderTopLeftRadius: '1px',
-            borderTopRightRadius: '1px',
+            borderTopLeftRadius: 'var(--epods--panel-noBorderRadius)',
+            borderTopRightRadius: 'var(--epods--panel-noBorderRadius)',
             borderBottomRightRadius: `calc(${roundersContent[rounded]} + 1px)`,
             borderBottomLeftRadius: `calc(${roundersContent[rounded]} + 1px)`,
           }
@@ -242,9 +242,8 @@ export const panelHeaderStyles = (
   });
 
   const roundersDefinition = (() => {
-    const calculatedContentRadius = `calc(${roundersContent[rounded]} + 1px)`;
-    const calculatedHeaderRadius = `calc(${roundersHeader[rounded]} + 1px)`;
-
+    const calculatedContentRadius = `calc(${roundersContent[rounded]} + var(--epods--panel-noBorderRadius))`;
+    const calculatedHeaderRadius = `calc(${roundersHeader[rounded]} + var(--epods--panel-noBorderRadius))`;
     if (isPresetRounders) {
       return {
         ...getBorderRadius(calculatedContentRadius, $expanded),
@@ -254,12 +253,12 @@ export const panelHeaderStyles = (
     } else if (isPresetFirstRounders) {
       return {
         ...getBorderRadius(calculatedHeaderRadius, $expanded),
-        borderBottomRightRadius: $expanded ? '0px' : '1px',
-        borderBottomLeftRadius: $expanded ? '0px' : '1px',
+        borderBottomRightRadius: $expanded ? '0px' : 'var(--epods--panel-noBorderRadius)',
+        borderBottomLeftRadius: $expanded ? '0px' : 'var(--epods--panel-noBorderRadius)',
       };
     } else if (isPresetLastRounders) {
       return {
-        ...getBorderRadius('1px', $expanded),
+        ...getBorderRadius('var(--epods--panel-noBorderRadius)', $expanded),
         borderBottomRightRadius: $expanded ? '0px' : calculatedContentRadius,
         borderBottomLeftRadius: $expanded ? '0px' : calculatedContentRadius,
       };
