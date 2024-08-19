@@ -5,6 +5,8 @@ import { panelOverrides } from './overrides';
 import { renderTitle } from './styles';
 import { CorporateStatefulPanelProps } from './types';
 
+import { Overrides } from 'baseui/overrides';
+
 export const StatefulPanel = ({
   title,
   expanded,
