@@ -1,4 +1,4 @@
-import { ProgressBar as BaseProgressBar } from '@epo/epods-react-components/src/Components/Progress-bar';
+import { ProgressBar as BaseProgressBar } from '@epo/epods-react-components/lib/Components/Progress-bar';
 import React from 'react';
 import { ProgressBarProps } from './types';
 

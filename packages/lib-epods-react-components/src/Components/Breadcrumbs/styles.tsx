@@ -5,7 +5,6 @@ export const BreadcrumbsStylesListItems = (theme: typeof Theme) => {
   return {
     fontSize: 'var(--epods--breadcrumbs-base-font-size)',
     color: 'var(--epods--color-text-primary)',
-      ':hover': {color: 'red !important'},
     lineHeight: 'var(--epods--breadcrumbs-base-font-link-height)',
     fontFamily: 'var(--epods--font-base)',
     display: 'flex',
@@ -41,9 +40,6 @@ export const breadcrumbsBaseStyle = (theme: typeof Theme) => {
 
 export const breadcrumbsSeparatorStyle = (theme: typeof Theme) => {
   return {
-    // color: theme.breadcrumbs.separatorColor,
-    // marginLeft: theme.breadcrumbs.separatorMargin,
-    // marginRight: theme.breadcrumbs.separatorMargin,
     color: 'var(--epods--breadcrumbs-separator-color)',
     marginLeft: 'var(--epods--breadcrumbs-separator-margin)',
     marginRight: 'var(--epods--breadcrumbs-separator-margin)',

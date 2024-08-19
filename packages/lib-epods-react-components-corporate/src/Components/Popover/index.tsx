@@ -1,4 +1,4 @@
-import { Popover as BasePopover } from '@epo/epods-react-components/src/Components/Popover';
+import { Popover as BasePopover } from '@epo/epods-react-components/lib/Components/Popover';
 import React from 'react';
 import { PopoverProps } from './types';
 

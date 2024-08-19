@@ -32,10 +32,10 @@ const _Link: ComponentWithAs<any, LinkProps> = (props) => {
         <MIcon
           icon={props.iconBefore as string}
           size={size}
-          className={`${css({
+          className={css({
             ...iconBeforeStyles(props, theme),
             ...iconStyles(props, theme, props.iconStyles)
-          })}`}
+          })}
           aria-hidden="true"
           focusable={false}
         />
@@ -47,10 +47,10 @@ const _Link: ComponentWithAs<any, LinkProps> = (props) => {
         <MIcon
           icon={props.iconAfter}
           size={size}
-          className={`${css({
+          className={css({
             ...iconAfterStyles(props, theme),
             ...iconStyles({ ...props, disabled: props.disabled }, theme, props.iconStyles),
-          })}`}
+          })}
           aria-hidden="true"
           focusable={false}
         />
