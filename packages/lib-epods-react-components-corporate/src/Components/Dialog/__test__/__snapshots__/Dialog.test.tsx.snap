@@ -42,7 +42,7 @@ exports[`Dialog component is rendered 1`] = `
         aria-expanded="false"
         aria-haspopup="true"
         aria-hidden="false"
-        class=" epo_cy epo_cz epo_d0 epo_d1 epo_d2 epo_d3 epo_d4 epo_ck epo_am epo_cm epo-icons icon-close"
+        class=" epo_cy epo_cz epo_cf epo_d0 epo_d1 epo_d2 epo_d3 epo_ck epo_am epo_cm epo-icons icon-close"
         id="bui1__anchor"
       />
     </span>
