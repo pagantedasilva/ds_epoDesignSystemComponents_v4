@@ -8,15 +8,6 @@ export const argTypes = {
       },
     },
   },
-  checked: {
-    description: 'Indicates whether the panel is checked or not',
-    table: {
-      category: 'State',
-      type: {
-        summary: 'Boolean',
-      },
-    },
-  },
   separatorText: {
     description:
       'Text for the custom separator that appears if `separatorText` is defined. The presence of this prop generates the custom separator.',
@@ -129,29 +120,6 @@ export const argTypes = {
     control: {
       type: 'select',
       options: ['mini', 'compact', 'default', 'large'],
-    },
-  },
-  chevronPlacement: {
-    description: 'Defines the position of the chevron',
-    defaultValue: 'right',
-    name: 'chevronPlacement',
-    table: {
-      category: 'Theme',
-      disable: false,
-      type: {
-        summary: 'String',
-        detail: 'Options for chevron placement',
-      },
-      defaultValue: {
-        summary: 'right',
-      },
-    },
-    type: {
-      required: false,
-    },
-    control: {
-      type: 'select',
-      options: ['left', 'right'],
     },
   },
   showCustomSeparator: {
