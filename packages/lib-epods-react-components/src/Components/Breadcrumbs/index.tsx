@@ -15,7 +15,7 @@ export const Breadcrumbs = React.forwardRef((props: BreadcrumbsProps, ref: any) 
   const { items: initialJsonItems, children = [], uncollapsedItems = 2, truncate, ...rest } = props;
 
   const [displayedItems, updateDisplayedItems] = useState<any>([]);
-  const [css, theme]: any = useStyletron();
+  const [css]: any = useStyletron();
 
   const maxLength: number = 25; // We must TRUNCATE using JS because we only want the tooltips to be shown if truncate AND item.label.length>maxWidth
 
@@ -68,7 +68,7 @@ export const Breadcrumbs = React.forwardRef((props: BreadcrumbsProps, ref: any) 
 
         if (item.ellipsis) {
           return (
-            <Link key={key} href='' onClick={onClickExpand} className={css(breadcrumbsLink())}>
+            <Link key={key} type="button" onClick={onClickExpand} className={css(breadcrumbsLink)}>
               ...
             </Link>
           );
@@ -98,10 +98,10 @@ export const Breadcrumbs = React.forwardRef((props: BreadcrumbsProps, ref: any) 
                 {...itemRest}
                 key={key}
                 iconBefore={'home'}
-                className={css(breadcrumbsHomeIconStyle(theme))}
+                className={css(breadcrumbsHomeIconStyle)}
                 iconStyles={{
                   ':hover': {
-                    color: 'var(--epods--breadcrumbs-icon-color-hover) !important'
+                    color: 'var(--epods--breadcrumbs-icon-color-hover) !important',
                   },
                 }}
                 aria-label="Homepage"
@@ -112,7 +112,7 @@ export const Breadcrumbs = React.forwardRef((props: BreadcrumbsProps, ref: any) 
         }
         if (displayedItems && index === displayedItems.length - 1) {
           return (
-            <span key={key} className={css(breadcrumbsLastItemStyle())}>
+            <span key={key} className={css(breadcrumbsLastItemStyle)}>
               {item.label}
             </span>
           );
@@ -120,22 +120,13 @@ export const Breadcrumbs = React.forwardRef((props: BreadcrumbsProps, ref: any) 
 
         if (item.href) {
           const linkElement = (
-            <Link
-              key={key}
-              iconBefore={item.icon}
-              {...item}
-              className={css(breadcrumbsLink())}
-            >
-              {truncate
-                ? item.label.substr(0, maxLength)
-                : item.label}
-              {truncate && item.label.length > maxLength
-                ? '...'
-                : ''}
+            <Link key={key} iconBefore={item.icon} {...item} className={css(breadcrumbsLink)}>
+              {truncate ? item.label.substr(0, maxLength) : item.label}
+              {truncate && item.label.length > maxLength ? '...' : ''}
             </Link>
           );
 
-          return (truncate && item.label.length > maxLength) ? (
+          return truncate && item.label.length > maxLength ? (
             <Tooltip content={item.label} placement="top">
               {linkElement}
             </Tooltip>
@@ -145,20 +136,13 @@ export const Breadcrumbs = React.forwardRef((props: BreadcrumbsProps, ref: any) 
         }
 
         const linkElementWithoutHref = (
-          <Link
-            key={key}
-            className={css(breadcrumbsLink())}
-          >
-            {truncate
-              ? item.label.substr(0, maxLength)
-              : item.label}
-            {truncate && item.label.length > maxLength
-              ? '...'
-              : ''}
+          <Link key={key} className={css(breadcrumbsLink)}>
+            {truncate ? item.label.substr(0, maxLength) : item.label}
+            {truncate && item.label.length > maxLength ? '...' : ''}
           </Link>
         );
 
-        return (truncate && item.label.length > maxLength) ? (
+        return truncate && item.label.length > maxLength ? (
           <Tooltip content={item.label} placement="top">
             {linkElementWithoutHref}
           </Tooltip>
