@@ -1,4 +1,4 @@
-import { ISmartProps as BaseTextareaProps } from '@epo/epods-react-components/src/Components/Textarea/types';
+import { ISmartProps as BaseTextareaProps } from '@epo/epods-react-components/lib/Components/Textarea/types';
 
 export type TextareaProps = Omit<
   BaseTextareaProps,
