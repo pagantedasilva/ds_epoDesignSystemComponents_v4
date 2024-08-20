@@ -22,6 +22,7 @@ export const CustomSidebar: React.FC<IDummyProps> = ({
   asOverlay = false,
   expandAsOverlay = false,
   onlyExpandOnClick = false,
+  autoFocusExpandButton = true,
   onChange,
   size = 'default',
   ...rest
@@ -80,10 +81,15 @@ export const CustomSidebar: React.FC<IDummyProps> = ({
 
   useDidUpdateEffect(() => {
     const expandButtonElement = collapseButton.current?.childNodes[0] as HTMLElement | null;
-    if (expandButtonElement) {
-      if (!isCollapsed) {
+
+    if (!autoFocusExpandButton) return;
+
+    if (asOverlay) {
+      if (expandButtonElement) {
         expandButtonElement.focus();
-      } else if (expandButtonElement.childNodes[0]) {
+      }
+    } else {
+      if (expandButtonElement?.childNodes[0]) {
         (expandButtonElement.childNodes[0] as HTMLElement).focus();
       }
     }
@@ -155,18 +161,14 @@ export const CustomSidebar: React.FC<IDummyProps> = ({
                 boxShadow: overShadow(),
               }) + ` ${className || ''}	`
             }
-            /* onMouseEnter={onMouseEnter}
-						onMouseLeave={onMouseLeave} */
             {...restWithoutClassName}
           >
             {!asOverlay && !hideCollapseButton && collapseButtonPlacement === 'top' && (
               <div ref={collapseButton} className={css(STYLES.COLLAPSE_BUTTON_CONTAINER)}>
                 <SidebarItem
                   asOverlay={asOverlay}
-                  isContentPushed={isContentPushed}
                   as="button"
                   icon={iconNavigation}
-                  icononly={isCollapsed?.toString()}
                   onClick={() => {
                     setIsCollapsed(!isCollapsed);
                     setIsHoverActive(false);
@@ -188,10 +190,8 @@ export const CustomSidebar: React.FC<IDummyProps> = ({
                 <div ref={collapseButton} className={css(STYLES.COLLAPSE_BUTTON_CONTAINER)}>
                   <SidebarItem
                     asOverlay={asOverlay}
-                    isContentPushed={isContentPushed}
                     as="button"
                     icon={iconNavigation}
-                    icononly={isCollapsed?.toString()}
                     onClick={onClickPinButton}
                     aria-pressed={isCollapsed}
                     aria-label="collapse"
