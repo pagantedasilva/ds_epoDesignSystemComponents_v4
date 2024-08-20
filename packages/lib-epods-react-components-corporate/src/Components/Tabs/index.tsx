@@ -18,46 +18,46 @@ export const Tabs = React.forwardRef<HTMLDivElement, TabsProps>(
   )
 );
 
-export const ChipTabs = React.forwardRef<HTMLDivElement, TabsProps>(
-  ({ children, id, overrides, ...rest }, ref: ForwardedRef<HTMLDivElement>) => {
-    const chipsArray = React.Children.toArray(children);
+export const ChipTabs = React.forwardRef<HTMLDivElement, TabsProps>((props, ref: ForwardedRef<HTMLDivElement>) => {
+  const { children, id, overrides, ...rest } = props;
+  const chipsArray = React.Children.toArray(children);
 
-    const renderedChips = chipsArray.map((child, index) => {
-      if (React.isValidElement<ChipTabProps>(child) && child.type === ChipTab) {
-        const chipTabProps = child.props;
+  const renderedChips = chipsArray.map((child, index) => {
+    if (React.isValidElement<ChipTabProps>(child) && child.type === ChipTab) {
+      const chipTabProps = child.props;
 
-        const customProps = {
-          ...getBaseCustomProps(chipTabProps),
-          'data-epo': `epo-tag-${meta.version}`,
-          part: `epo-tag-${meta.version}`,
-          role: 'tab',
-          className: classnames('tag', chipTabProps.className),
-        };
+      const customProps = {
+        ...getBaseCustomProps(chipTabProps),
+        'data-epo': `epo-tag-${meta.version}`,
+        part: `epo-tag-${meta.version}`,
+        role: 'tab',
+        className: classnames('tag', chipTabProps.className),
+      };
 
-        return (
-          <Tab
-            key={index.toString()}
-            title={chipTabProps.title}
-            overrides={{
-              Tab: {
-                style: ({ $isActive }) => chipsStyles(chipTabProps, $isActive),
-                props: customProps,
-              },
-            }}
-          >
-            {chipTabProps.children}
-          </Tab>
-        );
-      }
-      return child;
-    });
+      return (
+        <Tab
+          key={index.toString()}
+          title={chipTabProps.title}
+          disabled={rest.disabled}
+          overrides={{
+            Tab: {
+              style: ({ $isActive }) => chipsStyles({ ...chipTabProps, disabled: rest.disabled }, $isActive),
+              props: customProps,
+            },
+          }}
+        >
+          {chipTabProps.children}
+        </Tab>
+      );
+    }
+    return child;
+  });
 
-    const finalOverrides = overrides ? mergeOverrides(chipsOverrides(), overrides as any) : chipsOverrides();
+  const finalOverrides = overrides ? mergeOverrides(chipsOverrides(), overrides as any) : chipsOverrides();
 
-    return (
-      <BaseTabs {...rest} id={id} ref={ref} overrides={finalOverrides}>
-        {renderedChips}
-      </BaseTabs>
-    );
-  }
-);
+  return (
+    <BaseTabs {...rest} id={id} ref={ref} overrides={finalOverrides}>
+      {renderedChips}
+    </BaseTabs>
+  );
+});

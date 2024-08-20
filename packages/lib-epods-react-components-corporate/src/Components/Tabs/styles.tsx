@@ -20,13 +20,15 @@ const tagDefaultStyles = (
 ) => {
   const backgroundColor = disabled
     ? getDisabledBackgroundColor(theme)
-    : customColor || (selected ? 'var(--epods--tabs-chip-bg-selected)' : 'var(--epods--tabs-chip-bg-color)');
+    : customColor || (selected ? 'var(--epods--tabs-chip-bg-active)' : 'var(--epods--tabs-chip-bg-color)');
 
   const hoverBgColor = disabled ? getDisabledBackgroundColor(theme) : hoverColor || 'var(--epods--tabs-chip-bg-hover)';
 
   const activeBgColor = disabled
     ? getDisabledBackgroundColor(theme)
     : activeColor || 'var(--epods--tabs-chip-bg-active)';
+
+  console.log('disabled?', disabled);
 
   return {
     ...borderRadius('var(--epods--border-radius-tag)'),
