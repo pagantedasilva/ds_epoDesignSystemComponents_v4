@@ -13,17 +13,17 @@ export const overrides = (props: ISmartProps) => {
   return {
     ListItem: {
       style: ({ $theme }: any) => {
-        return { ...BreadcrumbsStylesListItems($theme) };
+        return { ...BreadcrumbsStylesListItems };
       },
     },
     List: {
       style: ({ $theme }: any) => {
-        return { ...BreadcrumbsStylesList($theme) };
+        return { ...BreadcrumbsStylesList };
       },
     },
     Root: {
       style: ({ $theme }: any) => {
-        return { ...breadcrumbsBaseStyle($theme) };
+        return { ...breadcrumbsBaseStyle };
       },
       props: {
         ...rest,
@@ -34,7 +34,7 @@ export const overrides = (props: ISmartProps) => {
     },
     Separator: {
       style: ({ $theme }: any) => {
-        return { ...breadcrumbsSeparatorStyle($theme) };
+        return { ...breadcrumbsSeparatorStyle };
       },
     },
     Icon: {
