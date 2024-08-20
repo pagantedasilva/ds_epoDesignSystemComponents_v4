@@ -68,7 +68,16 @@ export const Breadcrumbs = React.forwardRef((props: BreadcrumbsProps, ref: any) 
 
         if (item.ellipsis) {
           return (
-            <Link key={key} type="button" onClick={onClickExpand} className={css(breadcrumbsLink)}>
+            <Link
+              key={key}
+              type="button"
+              href="#"
+              onClick={(e) => {
+                e.preventDefault();
+                onClickExpand();
+              }}
+              className={css(breadcrumbsLink)}
+            >
               ...
             </Link>
           );
