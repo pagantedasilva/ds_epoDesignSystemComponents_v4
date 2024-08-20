@@ -93,12 +93,12 @@ export const Breadcrumbs = React.forwardRef((props: BreadcrumbsProps, ref: any) 
         }
         if (item.home || item.iconBefore === 'home') {
           return (
-            <Tooltip content="Homepage" placement="bottomLeft">
+            <Tooltip content="Homepage" placement="bottomLeft" key={key}>
               <Link
                 {...itemRest}
-                key={key}
                 iconBefore={'home'}
                 className={css(breadcrumbsHomeIconStyle)}
+                size="16px"
                 iconStyles={{
                   ':hover': {
                     color: 'var(--epods--breadcrumbs-icon-color-hover) !important',

@@ -28,7 +28,6 @@ export const breadcrumbsBaseStyle = {
   alignItems: 'last baseline',
   flex: '0 1 auto',
   minWidth: '0',
-  marginTop: '24px',
 };
 
 export const breadcrumbsSeparatorStyle = {
@@ -54,6 +53,6 @@ export const breadcrumbsLastItemStyle = {
 export const breadcrumbsLink = {
   color: 'var(--epods--breadcrumbs-base-font-color) !important',
   ':hover': {
-    color: 'var(--epods--breadcrumbs-base-font-color-hover)',
+    color: 'var(--epods--breadcrumbs-base-font-color-hover) !important',
   },
 };
