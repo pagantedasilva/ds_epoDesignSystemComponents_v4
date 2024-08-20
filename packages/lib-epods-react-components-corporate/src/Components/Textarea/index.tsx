@@ -1,4 +1,4 @@
-import { Textarea as BaseTextarea } from '@epo/epods-react-components/src/Components/Textarea';
+import { Textarea as BaseTextarea } from '@epo/epods-react-components/lib/Components/Textarea';
 import React from 'react';
 import { TextareaProps } from './types';
 
