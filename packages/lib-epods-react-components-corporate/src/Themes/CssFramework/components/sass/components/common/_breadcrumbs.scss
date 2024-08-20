@@ -1,21 +1,20 @@
-
 [epo-theme='corporate'] [data-epo='epo-breadcrumbs-#{$version}'],
 :root [epo-theme='corporate'] ::part(epo-breadcrumbs-#{$version}) {
-	--epods--breadcrumbs-base-font: var(--epods--font-base-bold);
-	--epods--breadcrumbs-base-font-color: var(--epods--color-corporate-cool-grey-29);
-	--epods--breadcrumbs-base-font-color-hover: var(--epods--color-corporate-cool-grey-47);
-	--epods--breadcrumbs-base-font-color-active: var(--epods--color-corporate-cool-grey-15);
-	--epods--breadcrumbs-base-font-link-height: var(--epods--line-height-breadcrumbs-link);
-	--epods--breadcrumbs-base-font-size: var(--epods--font-size-c6);
-	--epods--breadcrumbs-base-font-height: var(--epods--line-height-h3);
+  --epods--breadcrumbs-base-font: var(--epods--font-base-bold);
+  --epods--breadcrumbs-base-font-color: var(--epods--color-corporate-cool-grey-29);
+  --epods--breadcrumbs-base-font-color-hover: var(--epods--color-corporate-cool-grey-47);
+  --epods--breadcrumbs-base-font-color-active: var(--epods--color-corporate-cool-grey-15);
+  --epods--breadcrumbs-base-font-link-height: 16px;
+  --epods--breadcrumbs-base-font-size: var(--epods--font-size-c6);
+  --epods--breadcrumbs-base-font-height: var(--epods--line-height-h3);
 
-	--epods--breadcrumbs-separator-margin: '0px';
-	--epods--breadcrumbs-separator-color: var(--epods--color-text-button-toggle-disabled);
+  --epods--breadcrumbs-separator-margin: '0px';
+  --epods--breadcrumbs-separator-color: var(--epods--color-text-button-toggle-disabled);
 
-	--epods--breadcrumbs-hover-color: var(--epods--breadcrumbs-base-font-color-hover);
+  --epods--breadcrumbs-hover-color: var(--epods--breadcrumbs-base-font-color-hover);
 
-	--epods--breadcrumbs-icon-color: var(--epods--breadcrumbs-base-font-color);
-	--epods--breadcrumbs-icon-color-hover: var(--epods--breadcrumbs-base-font-color-hover);
+  --epods--breadcrumbs-icon-color: var(--epods--breadcrumbs-base-font-color);
+  --epods--breadcrumbs-icon-color-hover: var(--epods--breadcrumbs-base-font-color-hover);
 
-	--epods--breadcrumbs-last-item-font: var(--epods--font-base-bold);
+  --epods--breadcrumbs-last-item-font: var(--epods--font-base-bold);
 }
