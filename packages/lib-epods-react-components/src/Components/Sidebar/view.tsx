@@ -82,7 +82,7 @@ export const CustomSidebar: React.FC<IDummyProps> = ({
   useDidUpdateEffect(() => {
     const expandButtonElement = collapseButton.current?.childNodes[0] as HTMLElement | null;
 
-    if (!autoFocusExpandButton) return
+    if (!autoFocusExpandButton) return;
 
     if (asOverlay) {
       if (expandButtonElement) {
@@ -110,10 +110,10 @@ export const CustomSidebar: React.FC<IDummyProps> = ({
   const parentClassName = isContentPushed
     ? css(sidebarContainerHeight)
     : css({
-      position: 'relative',
-      width: 'var(--epods--sidebar-overlay-' + size + '-collapsed-width)',
-      ...sidebarContainerHeight,
-    });
+        position: 'relative',
+        width: 'var(--epods--sidebar-overlay-' + size + '-collapsed-width)',
+        ...sidebarContainerHeight,
+      });
 
   const OverlayButton: StyletronComponent<any> = StyledSidebarItemAsButton;
 
