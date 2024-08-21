@@ -1,9 +1,7 @@
+import { ArgsTable, PRIMARY_STORY, Primary } from '@storybook/addon-docs/blocks';
 import React from 'react';
-import { Slider } from '..';
-import { SliderProps } from '../types'
-// import { getStorybookBaseTableConfig, getStorybookFormTableConfig } from '../../../Utilities/types/SharedProps';
-// import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
-import { Title, Subtitle, Description, Primary, ArgsTable, Stories, PRIMARY_STORY } from '@storybook/addon-docs/blocks';
+import { Slider } from '../index';
+import { SliderProps } from '../types';
 export default {
   title: 'Drupal/Forms/Slider',
   component: Slider,
@@ -71,7 +69,6 @@ export default {
 
 export const PlaygroundLite = ({ range, ...args }: SliderProps & { range: boolean }) => {
   const [value, setValue] = React.useState(range ? [5, 8] : [5]);
-  console.log({});
   return (
     <div className="p-m">
       <Slider

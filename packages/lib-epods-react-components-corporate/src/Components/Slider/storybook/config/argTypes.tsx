@@ -1,17 +1,5 @@
-import React from 'react';
-// import { getStorybookBaseTableConfig, getStorybookFormTableConfig } from '../../../../Utilities/types/SharedProps';
-
 export const argTypes = {
-  kind: {
-    // description: 'Defines the variant of the component',
-    // table: {
-    //   category: 'Theme and layout',
-    // },
-    defaultValue: 'default',
-    control: {
-      disable: true,
-    },
-  },
+  kind: { table: { disable: true } },
   disabled: {
     description: 'Renders component in disabled state',
     table: {

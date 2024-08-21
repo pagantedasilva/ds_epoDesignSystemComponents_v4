@@ -1,10 +1,6 @@
 import React from 'react';
 import { Slider } from '..';
 import { SliderProps } from '../types';
-
-// import { Decorator } from '../../../Utilities/Storybook/DocsDecorator';
-import { Primary, ArgsTable, PRIMARY_STORY } from '@storybook/addon-docs/blocks';
-import { examplesJson, infoDescription } from './config/DocsConfig';
 import { argTypes } from './config/argTypes';
 
 export default {

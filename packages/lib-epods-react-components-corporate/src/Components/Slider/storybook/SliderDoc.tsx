@@ -1,4 +1,4 @@
-import { SliderOverrides, State } from 'baseui/slider';
+import { State } from 'baseui/slider';
 import React, { FC } from 'react';
 import { Slider as BaseSlider } from '../index';
 import { SliderProps } from '../types';
