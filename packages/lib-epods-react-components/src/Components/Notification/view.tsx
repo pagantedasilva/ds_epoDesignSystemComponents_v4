@@ -1,19 +1,13 @@
-import { mergeOverrides } from 'baseui';
 import { Toast as ToastBW } from 'baseui/toast';
-import React from 'react';
-import { styled, useStyletron } from '../../Themes';
-import { Button } from '../Button';
-import { MIcon } from '../Icon';
-import { Link } from '../Link';
-import { overrides as customOverrides } from './overrides';
-import {
-  notificationActionStyle,
-  notificationExternalLinkStyle,
-  notificationLinkStyle,
-  notificationTextStyle,
-  notificationTitleStyle,
-} from './styles';
 import { IDummyProps } from './types';
+import { Link } from '../Link';
+import { notificationActionStyle, notificationExternalLinkStyle, notificationTextStyle } from './styles';
+import { overrides as customOverrides } from './overrides';
+import { Button } from '../Button';
+import { styled, useStyletron } from '../../Themes';
+import { mergeOverrides } from 'baseui';
+import React from 'react';
+import { MIcon } from '../Icon';
 
 type EpoType = IDummyProps;
 
@@ -29,7 +23,7 @@ export const View = React.forwardRef((props: EpoType, ref: any) => {
   }
 
   let kindIcon = 'chat';
-  let colorIcon = 'var(--epods--color-signal-neutral-icon)';
+  let colorIcon = 'var(--epods--color-text-ds-blue)';
 
   if (props.theme === 'positive') {
     kindIcon = 'check_circle';
@@ -45,12 +39,6 @@ export const View = React.forwardRef((props: EpoType, ref: any) => {
     kindIcon = 'feedback_error';
     colorIcon = 'var(--epods--color-signal-error-icon)';
   }
-
-  if (props.theme === 'corp-error') {
-    kindIcon = 'error';
-    colorIcon = 'var(--epods--color-signal-error-icon)';
-  }
-
   if (props.theme === 'info') {
     kindIcon = 'info';
     colorIcon = 'var(--epods--color-signal-info-icon)';
@@ -65,20 +53,27 @@ export const View = React.forwardRef((props: EpoType, ref: any) => {
     >
       {!showIcon && (
         <div>
-          <MIcon
-            icon={kindIcon}
-            color={colorIcon}
-            size="var(--epods--notification-icon-size)"
-            aria-hidden="true"
-          ></MIcon>
+          <MIcon icon={kindIcon} color={colorIcon} size={'24px'} aria-hidden="true"></MIcon>
         </div>
       )}
-      <div style={{ flexGrow: '1', ...!props.title && {alignContent: 'center'} }}>
-        {props.title && <div className={css(notificationTitleStyle)}>{props.title}</div>}
+      <div style={{ flexGrow: '1' }}>
+        {props.title && (
+          <div>
+            <h4
+              className={css({
+                marginTop: '0',
+                marginBottom: 'var(--epods--space-inset-m)',
+                color: 'var(--epods--color-text-primary)',
+              })}
+            >
+              {props.title}
+            </h4>
+          </div>
+        )}
         <span style={notificationTextStyle}>{textToShow}</span>
-        {props.children && (props.children)}
+        {props.children}
         {(props.externalLink || props.link) && (
-          <div className={css(notificationActionStyle)}>
+          <div style={notificationActionStyle}>
             {props.externalLink && (
               <Button
                 className={css(props.link ? (notificationExternalLinkStyle as any) : undefined)}
@@ -93,7 +88,6 @@ export const View = React.forwardRef((props: EpoType, ref: any) => {
                 href={props.link.url ? props.link.url : undefined}
                 onClick={props.link.action ? props.link.action : undefined}
                 tabIndex={0}
-                className={css(notificationLinkStyle)}
               >
                 {props.link.text}
               </Link>
