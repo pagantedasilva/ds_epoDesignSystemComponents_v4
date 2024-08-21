@@ -98,6 +98,12 @@
 	--epods--color-bg-toggle-disabled: var(--epods--color-grey-0);
 	--epods--color-bg-inactive-boxes-disabled: var(--epods--color-bluegrey-50);
 
+	/* Signals neutral */
+	--epods--color-signal-neutral-bg: var(--epods--color-bg-forth-elevation);
+	--epods--color-signal-neutral-border: var(--epods--color-border);
+	--epods--color-signal-neutral-text: var(--epods--color-text-primary);
+	--epods--color-signal-neutral-icon: var(--epods--color-text-ds-blue);
+
 	/* Signals success */
 	--epods--color-signal-success-bg: var(--epods--color-lightgreen-50);
 	--epods--color-signal-success-bg-darker: var(--epods--color-lightgreen-100);

@@ -97,6 +97,12 @@
 	--epods--color-bg-toggle-disabled: var(--epods--color-grey-0);
 	--epods--color-bg-inactive-boxes-disabled: var(--epods--color-bluegrey-50);
 
+	/* Signals neutral */
+	--epods--color-signal-neutral-bg: var(--epods--color-corporate-cool-grey-94);
+	--epods--color-signal-neutral-border: var(--epods--color-corporate-cool-grey-78);
+	--epods--color-signal-neutral-text: var(--epods--color-text-primary);
+	--epods--color-signal-neutral-icon: var(--epods--color-corporate-cool-grey-60);
+
 	/* Signals success */
 	--epods--color-signal-success-bg: var(--epods--color-corporate-success-bg);
 	--epods--color-signal-success-bg-darker: var(--epods--color-corporate-success-bg-darker);
@@ -125,9 +131,7 @@
 	--epods--color-signal-info-text: var(--epods--color-corporate-info-text);
 	--epods--color-signal-info-icon: var(--epods--color-corporate-info-text);
 
-	--epods--color-signal-neutral-border: var(
-		--epods--color-border
-	); // replace in code: --epods--color-signal-neutral-border by --epods--color-border and remove this var
+	--epods--color-signal-neutral-border: var(--epods--color-border); // replace in code: --epods--color-signal-neutral-border by --epods--color-border and remove this var
 
 	/* Button text */
 	--epods--color-text-button: var(--epods--color-corporate-neutral-white);
@@ -214,7 +218,7 @@
 	/* Skeleton colors
 	bad name conventions 
 	 */
-	 --epods--skeleton-background: linear-gradient(99deg, var(--epods--color-grey-100) 0%, var(--epods--color-grey-200) 100%);
+	--epods--skeleton-background: linear-gradient(99deg, var(--epods--color-grey-100) 0%, var(--epods--color-grey-200) 100%);
 
 	/*
 	OLD VARIABLES
