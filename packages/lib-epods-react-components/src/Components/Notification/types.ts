@@ -7,7 +7,6 @@ export interface KIND {
   warning: 'warning';
   negative: 'negative';
   neutral: 'neutral';
-  'corp-error': 'corp-error';
 }
 
 /**

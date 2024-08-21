@@ -49,7 +49,7 @@ export const SidebarItem: ComponentWithAs<any, SidebarItemProps> = ({
 
   useEffect(() => {
     if (!autoFocusOnActive) {
-      return;
+      return
     }
     if (isactive === 'true') {
       itemRef.current?.focus();
