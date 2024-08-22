@@ -28,8 +28,6 @@ const tagDefaultStyles = (
     ? getDisabledBackgroundColor(theme)
     : activeColor || 'var(--epods--tabs-chip-bg-active)';
 
-  console.log('disabled?', disabled);
-
   return {
     ...borderRadius('var(--epods--border-radius-tag)'),
     ...borderWidth('0px'),
