@@ -24,7 +24,7 @@ Our Design System (DS) has different components and functionalities. Our main ob
 
 ## Theming variables
 
-We have three levels of variables in the project that helps us handle the theming. The file directories are duplicated for Neutral and Corporate so the path is going to work for both packages.
+We have three levels of variables in the project to help us with the theming. The file directories are duplicated for Neutral and Corporate so the path will work for both packages.
 
 ### Level 0 variables
 
