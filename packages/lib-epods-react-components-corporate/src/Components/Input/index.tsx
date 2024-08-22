@@ -1,11 +1,8 @@
-import React from 'react';
-
 import { Input as BaseInput } from '@epo/epods-react-components/lib/Components/Input';
-import { MIcon } from '@epo/epods-react-components/lib/Components/Icon';
-import { rootStyles } from './styles';
-import { InputProps } from './types';
-import { overrides as currentOverrides } from './overrides';
 import { mergeOverrides } from 'baseui';
+import React from 'react';
+import { overrides as currentOverrides } from './overrides';
+import { InputProps } from './types';
 
 export const Input = React.forwardRef((props: InputProps & { onlyIcon?: boolean }, ref) => {
   const { overrides, children, disableFocusRing, error, positive, ...rest } = props;
