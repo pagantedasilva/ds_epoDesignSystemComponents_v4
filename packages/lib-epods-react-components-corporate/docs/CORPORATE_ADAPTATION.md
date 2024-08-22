@@ -31,7 +31,7 @@ We have three levels of variables in the project to help us with the theming. Th
 These are variables that define the base for the project. These would be, for example, all the colors that the project will use. This allows us to reference the colors as they are stored also on Figma. An example would be:
 `--epods--color-grey-950: #0b0c0c;`
 
-Some relevant file would be:
+A relevant file would be:
 
 `src/Themes/CssFramework/color-palette/sass/main.scss`
 
@@ -41,9 +41,9 @@ These are the variables for the theme. For example, in here we would have genera
 `--epods--space-inset-m: 16px;`
 or
 `--epods--color-text-primary: var(--epods--color-grey-950);`
-In this second example we see how the Level 1 variable is referencing a Level 0 variable.
+In this second example we see how the level 1 variable references a level 0 variable.
 
-Some relevant file would be:
+Some relevant files would be:
 
 `src/Themes/CssFramework/sizing/sass/_vars.scss`
 
@@ -51,30 +51,31 @@ Some relevant file would be:
 
 `src/Themes/CssFramework/theme-dark/sass/_vars.scss`
 
-*PLEASE NOTE* that **the dark theme is not currently being used in Corporate** (even though the file is created), but since both Neutral and Corporate have to have all the same variables, if we add a variable in the Corporate light theme, we have to replicate it in the Neutral light and dark theme file.
+> [!NOTE]  
+> **The dark theme is not currently being used in Corporate** (even though the file is created), but since both Neutral and Corporate have to have all the same variables, if we add a variable in the Corporate light theme, we must replicate it in both the Neutral light and dark theme files.
 
 ### Level 2 variables
 
-This variables are at the component level. These are used by the component and ideally they reference level 1 variables. For example:
+These variables are at the component level. They are used by the component and ideally refer to level 1 variables. For example:
 `--epods--textarea-text-color: var(--epods--color-text-primary);`
 
-So for example, if we change the theme, this would redefine the level 1 variable for the primary color text, the Textarea component and all the others that use it will automatically get the new assigned variable for the primary text color, thus automatically changing the color. If done right, this would allow us to create and change themes and all the components would adapt easily.
+So for example, if we change the theme, this would redefine the level 1 variable for the primary color of text, the `Textarea` component and all the others that use it will automatically get the new assigned variable for the primary color of text, thus automatically changing the color. If done correctly, this would allow us to create and change themes and all the components would easily adapt.
 
-Some relevant file would be:
+A relevant file would be:
 
 `src/Themes/CssFramework/components/sass/components/common`
 
 ## Remove $theme on Neutral
 
-In the future we want to remove the theming possibilities that we inherited from the BaseWeb Design System. This is why, since we are going to be changing them, we can use this opportunity to remove the $theme funcionalities from the Neutral components. Here's an example of how to proceed.
+In the future we want to remove the theming possibilities that we inherited from BaseWeb. Since we are going to change them, we can take this opportunity to remove the use of $theme from the Neutral components. Here's an example of how to do this.
 
 On:
 `packages/lib-epods-react-components/src/Components/Textarea/styles.tsx`
 
-there are references to $theme that have to be removed. For example:
+there are references to $theme that need be removed. For example:
 `...borderWidth($theme.textarea.inputBorderWidth),`
 
-We can see where are the variables that this is pointing to inside:
+We can see where the variables are that this points to inside:
 `packages/lib-epods-react-components/src/Themes/themeProvider/ThemeProvider.tsx`
 
 ```tsx
@@ -86,7 +87,7 @@ textarea: {
 
 If we follow inside the components folder
 `packages/lib-epods-react-components/src/Themes/themeProvider/components`
-we can find (with the help of the global search) these variables. In this case these are inside the input file:
+we can find these variables (using the global search). In this case they are in the input file:
 `packages/lib-epods-react-components/src/Themes/themeProvider/components/input.tsx
 `
 
@@ -97,7 +98,7 @@ export const CustomTextarea = {
 }
 ```
 
-The objective is to **substitute the $theme reference for a scss variable**. So inside
+The goal is to **replace the $theme reference with an scss variable**. So inside
 `packages/lib-epods-react-components/src/Themes/CssFramework/components/sass/components/common/_textarea.scss`
 we create a new variable (`--epods--textarea-border-width`) and assign the value found in theme (`'var(--epods--border-width-input)'`). And then inside the styles file
 `packages/lib-epods-react-components/src/Components/Textarea/styles.tsx`
@@ -139,13 +140,13 @@ to
 ...TextareaBaseStyle(props as IDummyProps, $isFocused),
 ```
 
-Once we have the theming removed, we can proceed with the adaptation. It's important to note that we need to leave the Neutral components visually and functionally **exactly as they were after the whole process this**.
+Once we have removed the theming, we can proceed with the adaptation. It's important to note that we need to leave the Neutral components visually and functionally **exactly as they were after this whole process**.
 
 ## Replicate the component on Corporate DS
 
-The next step would be to import the component into the Corporate DS. For that, we generate a new folder inside Components (`packages/lib-epods-react-components-corporate/src/Components/`).
+The next step would be to import the component into the Corporate DS. To do this, we create a new folder inside Components (`packages/lib-epods-react-components-corporate/src/Components/`).
 
-The component should be (at least initially) very basic, with an index file, a types file, and only if needed and overrides and styles file. We will also add a storybook folder for the stories and some tests before finishing. Here's a simple example of how they should look like.
+The component should (at least initially) be very simple, with an index file, a types file, and only if needed, an overrides and styles file. We will also add a storybook folder for the stories and some tests before we finish. Here's a simple example of what it should look like.
 
 ### Index
 
@@ -165,7 +166,7 @@ export const Textarea = React.forwardRef((props: TextareaProps, ref) => {
 
 ### Types
 
-The **types.tsx** file should import the original type for the component and then remove the props that we think we won't be needing for the corporate adaptation. For example:
+The **types.tsx** file should import the original type for the component and then remove the props that we don't think we need for the corporate adaptation. For example:
 
 ```tsx
 import { ISmartProps as BaseTextareaProps } from '@epo/epods-react-components/src/Components/Textarea/types';
@@ -176,7 +177,7 @@ export type TextareaProps = Omit<
 >;
 ```
 
-With the Omit, we take properties that we don't want from the original component. We also can add new properties like we do in the Button, for example:
+With the Omit, we take the properties that we don't want from the original component. We can also add new properties, as we did in the `Button`, for example:
 
 ```tsx
 export type ButtonProps = Omit<BaseButtonProps, 'text' | 'startEnhancer' | 'endEnhancer'> & {
@@ -188,7 +189,7 @@ export type ButtonProps = Omit<BaseButtonProps, 'text' | 'startEnhancer' | 'endE
 
 ### Overrides
 
-In case we want to override styles or entire parts of the components, we can do it with overrides. If we are going to use overrides, the first thing we should consider is to add it as a prop in the neutral component. There is also a functionality in BaseWeb so we can merge our overrides with any existing ones. Here's an example:
+If we want to override styles or entire parts of the components, we can do so using overrides. If we are going to use overrides, the first thing we should consider is adding them as a prop in the neutral component. There is also a feature in BaseWeb that allows us to merge our overrides with any existing ones. Here's an example:
 
 ```tsx
 import { Input as BaseInput } from '@epo/epods-react-components/lib/Components/Input';
@@ -215,8 +216,8 @@ export const Input = React.forwardRef((props: InputProps & { onlyIcon?: boolean 
 });
 ```
 
-What we are doing here is see if we are recieving overrides in our component. If so, we are merging the new overrides with our overrides (currentOverrides). If not, we just consider out overrides. We have this overrides refactored in the `overrides.tsx` file.
-Here's how the file looks like as an **example**:
+What we are doing here is checking to see if we are receiving overrides in our component. If so, we merge the new overrides with our overrides (currentOverrides). If not, we just look at our overrides. We have these overrides refactored in the `overrides.tsx` file.
+Here's what the file looks like as an **example**:
 
 ```tsx
 export const overrides = (props: InputProps) => {
@@ -248,11 +249,11 @@ export const overrides = (props: InputProps) => {
 };
 ```
 
-One thing we are doing here is replace the Toggle icon entirely. So we are creating a new component and we are replacing it in `component: () => {}`. And another thing we are doing here is redefine some of the root element styles (we can lean on the BaseWeb original documentation to see how the overrides usually work). We also have these styles refactored into a `styles.tsx` file.
+One thing we are doing here is replacing the `Toggle` icon entirely. So we create a new component and replace it in `component: () => {}`. Another thing we are doing is redefining some of the root element styles (we can refer to the original BaseWeb documentation to see how the overrides usually work). We have also refactored these styles into a `styles.tsx` file.
 
 ### Styles
 
-Here's how the styles look for the Input Corporate adaptation:
+Here's what the styles look like for the Input Corporate adaptation:
 
 ```tsx
 export const rootStyles = ({
@@ -284,8 +285,8 @@ export const rootStyles = ({
 };
 ```
 
-The important thing to have in mind is that according to how we are using the objects in the overrides, in here the function we are defining has to return a compatible Styletron object.
-In here we may use existing variables or create new ones. Just have in mind that if we create new variables we have to replicate them in the Neutral variables file (`lib-epods-react-components/src/Themes/CssFramework/components/sass/components/common/_input.scss`).
+The important thing to remember is that, depending to how we use the objects in the overrides, the function we define here must return a compatible Styletron object.
+Here we can use existing variables or create new ones. Just remember that if we create new variables, we need to replicate them in the Neutral variables file (`lib-epods-react-components/src/Themes/CssFramework/components/sass/components/common/_input.scss`).
 
 ## Style the component via SCSS vars
 
