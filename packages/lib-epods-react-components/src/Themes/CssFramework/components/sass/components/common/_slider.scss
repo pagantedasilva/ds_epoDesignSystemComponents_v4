@@ -7,17 +7,16 @@
   --epods-slider-thumbCircleWidh: 40px;
   --epods-slider-thumbCircleHeight: 40px;
   --epods--slider--thumb-height: 24px;
-  --epods--slider--thumb-defaultModeWidth: 24px;
-  --epods--slider--thumb-rangeModeWidth: 24px;
+  --epods--slider--thumb-defaultModeWidth: 17px;
+  --epods--slider--thumb-rangeModeWidth: 17px;
   --epods--slider--inner-thumb-width: 1px;
   --epods--slider--inner-thumb-height: 10px;
 
   --epods--slider--trackActiveBackgroundColor: var(--epods--color-bg-primary);
   --epods--slider--trackInactiveBackgroundColor: var(--epods--color-bg-inactive);
-
   --epods--slider--innerThumbColor: var(--epods--color-bluegrey-600);
-
   --epods--slider--thumbBorderRadius: 2.5px;
+  --epods--slider--splittingThumbBorderRadius: var(--epods--slider--thumbBorderRadius);
   --epods--slider--thumbValueColor: inherit;
   --epods--slider--thumbValueFontSize: var(--epods--font-size-p);
   --epods--slider--thumbValueLineHeight: 24px;

@@ -88,12 +88,12 @@ export const sliderThumbStyles = (props: IDummyProps) => {
           sliderThumbMode == 'default'
             ? 'var(--epods--slider--thumb-defaultModeWidth)'
             : 'var(--epods--slider--thumb-rangeModeWidth)',
-        borderTopLeftRadius: $thumbIndex === 0 ? 'var(--epods--slider--thumbBorderRadius)' : '0px',
-        borderBottomLeftRadius: $thumbIndex === 0 ? 'var(--epods--slider--thumbBorderRadius)' : '0px',
+        borderTopLeftRadius: $thumbIndex === 0 ? 'var(--epods--slider--thumbBorderRadius)' : 'var(--epods--slider--splittingThumbBorderRadius)',
+        borderBottomLeftRadius: $thumbIndex === 0 ? 'var(--epods--slider--thumbBorderRadius)' : 'var(--epods--slider--splittingThumbBorderRadius)',
         borderBottomRightRadius:
-          $thumbIndex === 0 && sliderThumbMode === 'range' ? '0px' : 'var(--epods--slider--thumbBorderRadius)',
+          $thumbIndex === 0 && sliderThumbMode === 'range' ? 'var(--epods--slider--splittingThumbBorderRadius)' : 'var(--epods--slider--thumbBorderRadius)',
         borderTopRightRadius:
-          $thumbIndex === 0 && sliderThumbMode === 'range' ? '0px' : 'var(--epods--slider--thumbBorderRadius)',
+          $thumbIndex === 0 && sliderThumbMode === 'range' ? 'var(--epods--slider--splittingThumbBorderRadius)' : 'var(--epods--slider--thumbBorderRadius)',
         ...borderWidth('1px'),
         borderColor: 'var(--epods--color-border)',
         borderStyle: 'solid',
