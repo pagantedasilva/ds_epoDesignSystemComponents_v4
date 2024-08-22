@@ -24,12 +24,16 @@ Our Design System has different components and functionlities. Our main objectiv
 
 ## Theming variables
 
-We have three level of variables in the project that helps us handle the theming.
+We have three levels of variables in the project that helps us handle the theming. The file directories are duplicated for Neutral and Corporate so the path is going to work for both packages.
 
 ### Level 0 variables
 
 These are variables define the base for the project. These would be, for example, all the colors that the project is going to use. This allows us to reference the colors as are stored also on Figma. An example would be:
 `--epods--color-grey-950: #0b0c0c;`
+
+Some relevant file would be:
+
+`src/Themes/CssFramework/color-palette/sass/main.scss`
 
 ### Level 1 variables
 
@@ -39,12 +43,26 @@ or
 `--epods--color-text-primary: var(--epods--color-grey-950);`
 In this second example we see how the Level 1 variable is referencing a Level 0 variable.
 
+Some relevant file would be:
+
+`src/Themes/CssFramework/sizing/sass/_vars.scss`
+
+`src/Themes/CssFramework/theme-light/sass/_vars.scss`
+
+`src/Themes/CssFramework/theme-dark/sass/_vars.scss`
+
+*PLEASE NOTE* that **the dark theme is not currently being used in Corporate** (even though the file is created), but since both Neutral and Corporate have to have all the same variables, if we add a variable in the Corporate light theme, we have to replicate it in the Neutral light and dark theme file.
+
 ### Level 2 variables
 
 This variables are at the component level. These are used by the component and ideally they reference level 1 variables. For example:
 `--epods--textarea-text-color: var(--epods--color-text-primary);`
 
 So for example, if we change the theme, this would redefine the level 1 variable for the primary color text, the Textarea component and all the others that use it will automatically get the new assigned variable for the primary text color, thus automatically changing the color. If done right, this would allow us to create and change themes and all the components would adapt easily.
+
+Some relevant file would be:
+
+`src/Themes/CssFramework/components/sass/components/common`
 
 ## Remove $theme on Neutral
 
@@ -61,9 +79,9 @@ We can see where are the variables that this is pointing to inside:
 
 ```tsx
 textarea: {
-		...components.CustomTextarea,
-		...components.CustomTextareaColors,
-	},
+  ...components.CustomTextarea,
+  ...components.CustomTextareaColors,
+},
 ```
 
 If we follow inside the components folder
@@ -74,8 +92,8 @@ we can find (with the help of the global search) these variables. In this case t
 
 ```tsx
 export const CustomTextarea = {
-	inputBorderWidth: 'var(--epods--border-width-input)',
-	...
+  inputBorderWidth: 'var(--epods--border-width-input)',
+  ...
 }
 ```
 
