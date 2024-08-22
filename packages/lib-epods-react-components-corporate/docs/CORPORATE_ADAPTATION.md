@@ -1,6 +1,6 @@
 # Adaptation of Neutral components to Corporate
 
-Our Design System has different components and functionlities. Our main objective with this adaptation is to provide the Corporate side of the EPO with a personalized design system. To do so, we are going to rely on the theming possibilities already at work. So the first thing would be to review and try to understand how the theming works.
+Our Design System (DS) has different components and functionalities. Our main objective with this adaptation is to provide the corporate side of the EPO with a personalized design system. To do this, we will build on the theming possibilities already in place. So the first thing would be to review and try to understand how the theming works.
 
 ## Table of Contents
 
