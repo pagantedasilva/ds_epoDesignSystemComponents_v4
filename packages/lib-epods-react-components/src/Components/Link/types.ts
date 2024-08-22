@@ -1,4 +1,4 @@
-import { StandardEngine, Styletron } from 'styletron-react';
+import { StandardEngine, StyleObject, Styletron } from 'styletron-react';
 import React, { ReactNode } from 'react';
 import { BaseCustomProps } from '../../Utilities/types/SharedProps';
 
@@ -29,6 +29,10 @@ export interface ISharedOwnProps {
    * Add copatibility with reacct-router. as property not working as spected
    */
   to?: string;
+  /**
+   * Add custom styles to the icon if it is defined with iconBefore or iconAfter
+   */
+  iconStyles?: StyleObject;
 }
 
 type ISharedExternalProps = {}; // External libraries props shared between smart and dummy

@@ -3,8 +3,8 @@ import React from 'react';
 
 import { axe, toHaveNoViolations } from 'jest-axe';
 
-import { CardFooter } from '@epo/epods-react-components/src/Components/Card';
-import { borderColor, borderRadius, borderWidth } from '@epo/epods-react-components/src/Utilities/utils/Theming';
+import { CardFooter } from '@epo/epods-react-components/lib/Components/Card';
+import { borderColor, borderRadius, borderWidth } from '@epo/epods-react-components/lib/Utilities/utils/Theming';
 import { Card } from '../';
 import { wrappedWithTheme } from '../../../Utilities/test/test-utils';
 import { Badge } from '../../Badge';

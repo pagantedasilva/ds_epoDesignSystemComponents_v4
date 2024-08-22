@@ -19,6 +19,11 @@ export const argTypes = {
     table: { category: 'Options' },
     defaultValue: 2,
   },
+  truncate: {
+    table: { category: 'Options', disable: true },
+    defaultValue: false,
+    
+  },
   items: {
     table: {
       category: 'Content',
