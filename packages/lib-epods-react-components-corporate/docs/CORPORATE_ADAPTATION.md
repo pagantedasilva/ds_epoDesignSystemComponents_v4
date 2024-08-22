@@ -28,7 +28,7 @@ We have three levels of variables in the project to help us with the theming. Th
 
 ### Level 0 variables
 
-These are variables define the base for the project. These would be, for example, all the colors that the project is going to use. This allows us to reference the colors as are stored also on Figma. An example would be:
+These are variables that define the base for the project. These would be, for example, all the colors that the project will use. This allows us to reference the colors as they are stored also on Figma. An example would be:
 `--epods--color-grey-950: #0b0c0c;`
 
 Some relevant file would be:
