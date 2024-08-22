@@ -43,7 +43,6 @@ module.exports = {
 	onBeforeScript: 'puppet/onBefore.js',
 	onReadyScript: 'puppet/onReadyWithDarkFrameSetup.js',
 	scenarios: [
-		// QA misMatchThreshold has been tampered with because of buttons issue
 		{
 			label: 'with default form',
 			url: baseUrl + 'iframe.html?id=navigation-tabs--playground-lite&args=&viewMode=story',
@@ -51,7 +50,7 @@ module.exports = {
 			clickSelectors: ['#tabs-bui1-tab-0'],
 			postInteractionWait: 1000,
 			selectorExpansion: true,
-			misMatchThreshold: 1.7,
+			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
 		},
 		{
@@ -61,7 +60,7 @@ module.exports = {
 			clickSelectors: ['#tabs-bui1-tab-2'],
 			postInteractionWait: 1000,
 			selectorExpansion: true,
-			misMatchThreshold: 1.7,
+			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
 		},
 		{
@@ -80,17 +79,16 @@ module.exports = {
 			selectors: ['#root'],
 			postInteractionWait: 1000,
 			selectorExpansion: true,
-			misMatchThreshold: 2.9,
+			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
 		},
 		{
 			label: 'to fit tabs',
 			url: baseUrl + 'iframe.html?id=navigation-tabs--playground-lite&args=fill:fixed&viewMode=story',
 			selectors: ['#root'],
-			clickSelectors: ['#tabs-bui1-tab-1'],
 			postInteractionWait: 1000,
 			selectorExpansion: true,
-			misMatchThreshold: 3.4,
+			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
 		},
 		{

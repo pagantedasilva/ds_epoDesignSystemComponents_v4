@@ -72,7 +72,7 @@ module.exports = {
 				'iframe.html?id=overlays-tooltip--playground-lite&args=placement:top;position:top&viewMode=story',
 			//delay: 5000,
 			hoverSelectors: ['#bui1__anchor'],
-			postInteractionWait: 2000,
+			postInteractionWait: 6000,
 			selectorExpansion: true,
 			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
@@ -83,7 +83,7 @@ module.exports = {
 				baseUrl +
 				'iframe.html?id=overlays-tooltip--playground-lite&args=placement:bottom;position:bottom&viewMode=story',
 			hoverSelector: '#bui1__anchor',
-			postInteractionWait: 2000,
+			postInteractionWait: 6000,
 			selectorExpansion: true,
 			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
