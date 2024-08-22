@@ -6,12 +6,11 @@ import { Notification } from '..';
 import { wrappedWithTheme } from '../../../Utilities/test/test-utils';
 
 const text = 'User communication coming from the system or from another user, i.e., inbox message';
-const externalLink = { text: 'Take action', action: () => alert('click') };
 const link = { text: 'Open page', url: 'http://www.test.com' };
 
 describe('Notification component', () => {
   const NotificationWithThemeDefault = wrappedWithTheme(
-    <Notification text={text} externalLink={externalLink} link={link} data-testid="epo-notification" />
+    <Notification text={text} link={link} data-testid="epo-notification" />
   );
 
   afterEach(cleanup);
@@ -26,7 +25,6 @@ describe('Notification component', () => {
   test('is rendered', () => {
     render(<NotificationWithThemeDefault />);
     expect(screen.getByText(text)).toBeInTheDocument();
-    expect(screen.getByText(externalLink.text)).toBeInTheDocument();
     expect(screen.getByText(link.text)).toBeInTheDocument();
   });
 
@@ -35,9 +33,8 @@ describe('Notification component', () => {
       '01234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012hundredOVERFLOW';
     const NotificationWithTheme = wrappedWithTheme(
       <Notification
-        theme="positive"
+        theme="info"
         text={longText}
-        externalLink={externalLink}
         link={link}
         data-testid="epo-notification"
       />
@@ -52,9 +49,8 @@ describe('Notification component', () => {
     const NotificationWithTheme = wrappedWithTheme(
       <Notification
         text={'Here is a clear explanation of the message props: autohide duration = 100'}
-        theme="positive"
+        theme="info"
         autoHideDuration={100}
-        externalLink={externalLink}
         link={link}
         data-testid="epo-notification"
       />
