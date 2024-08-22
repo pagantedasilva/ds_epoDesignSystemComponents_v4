@@ -57,11 +57,17 @@ export const View = React.forwardRef((props: EpoType, ref: any) => {
           <MIcon icon={kindIcon} color={colorIcon} size="var(--epods--notification-icon-size)" aria-hidden="true" />
         </div>
       )}
-      <div style={{ flexGrow: 1, ...(onlyText && { padding: 'var(--epods--notification-body-padding-vertical) 0' }) }}>
+      <div
+        style={{
+          flexGrow: 1,
+          width: 'auto',
+          ...(onlyText && { padding: 'var(--epods--notification-body-padding-vertical) 0' }),
+        }}
+      >
         <div className={css({ ...(!onlyText && { margin: 'var(--epods--notification-title-margin)' }) })}>
           {title && <div className={css(notificationTitleStyle)}>{title}</div>}
-          <span style={notificationTextStyle}>{textToShow}</span>
         </div>
+        <span style={notificationTextStyle}>{textToShow}</span>
         {children}
         {(externalLink || link) && (
           <div className={css(notificationActionStyle)}>

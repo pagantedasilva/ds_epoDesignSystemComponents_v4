@@ -80,7 +80,6 @@ export const notificationTextStyle = {
 };
 
 export const notificationTitleStyle = {
-  //margin: 'var(--epods--notification-title-margin)',
   color: 'var(--epods--color-text-primary)',
   fontSize: 'var(--epods--notification-title-size)',
   lineHeight: 'var(--epods--notification-title-lineHeight)',
