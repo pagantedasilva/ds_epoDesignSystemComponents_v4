@@ -54,15 +54,10 @@ export const sliderInnerTrackStyles = (props: IDummyProps) => {
 };
 
 export const sliderThumbStyles = (props: IDummyProps) => {
-  console.clear();
-  console.log({ props });
-  console.log(props.value.length);
   const sliderThumbMode = props.value.length == 1 ? 'default' : 'range';
-  console.log({ sliderThumbMode });
 
   return {
     style: ({ $thumbIndex }) => {
-      console.log({ $thumbIndex });
       if (props.kind === 'circle') {
         return {
           height: 'var(--epods-slider-thumbCircleWidh)',
@@ -75,7 +70,7 @@ export const sliderThumbStyles = (props: IDummyProps) => {
           borderColor: props.disabled ? 'var(--epods--color-border-light)' : 'var(--epods--color-border)',
           borderStyle: 'solid',
           textAlign: 'center' as 'center',
-          backgroundColor: 'white',
+          backgroundColor: 'var(--epods--color-grey-0)',
           color: props.disabled ? 'var(--epods--color-text-disabled)' : 'var(--epods--color-text-primary)',
           fontSize: 'var(--epods--font-size-p)',
           boxShadow: 'var(--epods--slider--thumbShadow)',
@@ -100,7 +95,7 @@ export const sliderThumbStyles = (props: IDummyProps) => {
         backgroundColor: 'white',
         boxShadow: 'var(--epods--slider--thumbShadow)',
         ':focus': props.disabled ? null : focusRing,
-      } as unknown as StyleObject;
+      } as StyleObject;
     },
   };
 };

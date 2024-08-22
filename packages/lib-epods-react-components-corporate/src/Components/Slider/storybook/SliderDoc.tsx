@@ -32,10 +32,6 @@ export interface IPropTypes extends SliderProps {
    * Calls a onChange event (range values)
    */
   onFinalChange?: (e: State) => any;
-  /**
-   * Defines the variant of the component
-   */
-//   kind?: KIND[keyof KIND];
 }
 
 export const Slider: FC<IPropTypes> = (props) => {
