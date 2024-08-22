@@ -31,7 +31,12 @@ export const notificationColor = (kind: KIND[keyof KIND] | undefined, $theme: an
   }
 };
 
-export const notificationBaseStyle = (kind: KIND[keyof KIND] | undefined, shadow: boolean | undefined, $theme: any) => {
+export const notificationBaseStyle = (
+  kind: KIND[keyof KIND] | undefined,
+  shadow: boolean | undefined,
+  $theme: any,
+  onlyText?: boolean
+) => {
   return {
     width: 'var(--epods--notification-width)',
     maxWidth: 'var(--epods--notification-maxWidth)',
@@ -48,9 +53,13 @@ export const notificationBaseStyle = (kind: KIND[keyof KIND] | undefined, shadow
 
     boxShadow: shadow ? 'var(--epods--box-shadow-forth-bottom)' : 'none',
     ...paddingSize(
-      $theme.notification.notificationBodyPaddingTop,
+      onlyText
+        ? $theme.notification.notificationBodyPaddingTopOnlyText
+        : $theme.notification.notificationBodyPaddingTop,
       $theme.notification.notificationBodyPaddingRight,
-      $theme.notification.notificationBodyPaddingBottom,
+      onlyText
+        ? $theme.notification.notificationBodyPaddingBottomOnlyText
+        : $theme.notification.notificationBodyPaddingBottom,
       $theme.notification.notificationBodyPaddingLeft
     ),
     ...notificationColor(kind, $theme),
@@ -71,7 +80,7 @@ export const notificationTextStyle = {
 };
 
 export const notificationTitleStyle = {
-  margin: 'var(--epods--notification-title-margin)',
+  //margin: 'var(--epods--notification-title-margin)',
   color: 'var(--epods--color-text-primary)',
   fontSize: 'var(--epods--notification-title-size)',
   lineHeight: 'var(--epods--notification-title-lineHeight)',

@@ -3,8 +3,11 @@
 :root ::part(epo-notification-#{$version}) {
 	--epods--notification-body-padding-top: var(--epods--space-inset-s2);
 	--epods--notification-body-padding-bottom: var(--epods--space-inset-s2);
+	--epods--notification-body-padding-top-onlyText: var(--epods--space-inset-s2);
+	--epods--notification-body-padding-bottom-onlyText: var(--epods--space-inset-s2);
 	--epods--notification-body-padding-right: var(--epods--space-inset-s2);
 	--epods--notification-body-padding-left: 11px;
+	--epods--notification-body-padding-vertical: 0px;
 
 	--epods--notification-action-margin-top: var(--epods--space-inset-s2);
 	--epods--notification-action-margin-between: var(--epods--space-inset-s);
@@ -36,7 +39,7 @@
 	--epods--notification-background-color-error: var(--epods--color-signal-error-bg);
 	--epods--notification-background-color-positive: var(--epods--color-signal-success-bg);
 
-	--epods--notification-title-margin: 0px 0px 0px var(--epods--space-inset-m);
+	--epods--notification-title-margin: 0px 0px var(--epods--space-inset-m) 0px;
 	--epods--notification-text-margin: 0px 0px 0px 0px;
 
 	--epods--notification-icon-size: 24px;
@@ -55,6 +58,9 @@
 	--epods--notification-action-justifyContent: left;
 
 	--epods--notification-text-family: var(--epods--font-base-semibold);
+
+	--epods--notification-icon-display: inherit;
+	--epods--notification-icon-alignItems: inherit;
 
 	@media screen and (min-width: $epo-laptop-xl2) {
 		--epods--notification-body-padding-left: 16px;

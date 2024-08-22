@@ -77,22 +77,6 @@ export const argTypes = {
     },
     defaultValue: 'This is an example of a feedback message',
   },
-  externalLink: {
-    description: 'External link that displays the feedback message',
-    table: {
-      category: 'Content',
-      type: {
-        summary: `{
-        text: string;
-        action?: (e?: any) => void;
-      }`,
-      },
-    },
-    control: {
-      type: 'object',
-      disable: true,
-    },
-  },
   link: {
     description: 'Link that displays the feedback message',
     table: {

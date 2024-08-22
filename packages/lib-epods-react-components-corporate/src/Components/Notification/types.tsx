@@ -7,6 +7,6 @@ export interface KIND {
   error: 'error';
 }
 
-export type NotificationProps = Omit<BaseNotificationProps, 'theme'> & {
+export type NotificationProps = Omit<BaseNotificationProps, 'theme' | 'externalLink'> & {
   theme?: KIND[keyof KIND];
 };

@@ -22,6 +22,8 @@ export const CustomNotification = {
 
   notificationBodyPaddingTop: 'var(--epods--notification-body-padding-top)',
   notificationBodyPaddingBottom: 'var(--epods--notification-body-padding-bottom)',
+  notificationBodyPaddingTopOnlyText: 'var(--epods--notification-body-padding-top-onlyText)',
+  notificationBodyPaddingBottomOnlyText: 'var(--epods--notification-body-padding-bottom-onlyText)',
   notificationBodyPaddingRight: 'var(--epods--notification-body-padding-right)',
   notificationBodyPaddingLeft: 'var(--epods--notification-body-padding-left)',
 };

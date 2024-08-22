@@ -9,13 +9,15 @@ import * as meta from '../../meta-data.json';
 export const overrides = (props: ISmartProps) => {
   const HTMLAttrs = getHTMLAttributes(props);
   const kindNotification = props.theme;
-  const { shadow } = props;
+  const { shadow, title, text, link } = props;
+  const onlyText = (!title || !text) && !link;
+  console.log(title, text, link)
 
   return {
     Body: {
       style: ({ $theme }: any) => {
         return {
-          ...notificationBaseStyle(kindNotification, shadow, $theme),
+          ...notificationBaseStyle(kindNotification, shadow, $theme, onlyText),
         };
       },
       props: {
