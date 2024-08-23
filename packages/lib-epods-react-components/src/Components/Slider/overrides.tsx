@@ -1,15 +1,15 @@
-import { ISmartProps } from './types';
-import { getHTMLAttributes } from '../../Utilities/utils/Funtions/data-aria-attrs';
 import { getBaseCustomProps, getFormCustomProps } from '../../Utilities/types/SharedProps';
-import {
-  sliderRootStyles,
-  sliderTrackStyles,
-  sliderInnerTrackStyles,
-  sliderThumbStyles,
-  sliderInnerThumbStyles,
-  sliderThumbValueStyles,
-} from './styles';
+import { getHTMLAttributes } from '../../Utilities/utils/Funtions/data-aria-attrs';
 import * as meta from '../../meta-data.json';
+import {
+  sliderInnerThumbStyles,
+  sliderInnerTrackStyles,
+  sliderRootStyles,
+  sliderThumbStyles,
+  sliderThumbValueStyles,
+  sliderTrackStyles,
+} from './styles';
+import { ISmartProps } from './types';
 
 export const overrides = (props: ISmartProps, ref: any) => {
   const HTMLAttrs = getHTMLAttributes(props);
@@ -31,10 +31,12 @@ export const overrides = (props: ISmartProps, ref: any) => {
       ...sliderTrackStyles(),
     },
     Tick: {
-      style: ({ $theme }: any) => {
+      style: () => {
         return {
           fontFamily: 'var(--epods--font-base)',
           color: 'var(--epods--color-text-primary)',
+          fontSize: 'var(--epods--slider--tickFontSize)',
+          lineHeight: 'var(--epods--slider--tickLineHeight)',
         };
       },
     },

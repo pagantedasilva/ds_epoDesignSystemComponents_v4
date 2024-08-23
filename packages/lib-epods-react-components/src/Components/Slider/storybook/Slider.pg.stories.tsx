@@ -1,8 +1,7 @@
+import { ArgsTable, PRIMARY_STORY, Primary } from '@storybook/addon-docs/blocks';
 import React from 'react';
-import { Slider, SliderProps } from '..';
-import { getStorybookBaseTableConfig, getStorybookFormTableConfig } from '../../../Utilities/types/SharedProps';
+import { Slider, SliderProps } from '../index';
 import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
-import { Title, Subtitle, Description, Primary, ArgsTable, Stories, PRIMARY_STORY } from '@storybook/addon-docs/blocks';
 export default {
   title: 'Drupal/Forms/Slider',
   component: Slider,
