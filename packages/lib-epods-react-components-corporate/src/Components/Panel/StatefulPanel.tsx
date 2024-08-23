@@ -34,7 +34,7 @@ export const StatefulPanel = ({
       overrides={
         props.overrides
           ? mergeOverrides(panelOverrides(isExpanded, theme, props), props.overrides as Overrides<any>)
-          : (panelOverrides(isExpanded, theme, props))
+          : panelOverrides(isExpanded, theme, props)
       }
       onChange={handlePanelChange}
       title={renderTitle(headerIcon, title)}

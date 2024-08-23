@@ -92,6 +92,7 @@ export const tabListStyles = (
     justifyContent: 'flex-start',
     display: fitTabs ? 'inline-flex' : 'flex',
     borderBottom: fitTabs ? '1px solid rgb(226, 226, 226)' : 'inherit',
+    height: 'var(--epods--tabs-list-height)',
   };
 
   return headerColor ? { ...baseStyles, backgroundColor: 'var(--epods--color-bg-heading)' } : baseStyles;
@@ -130,7 +131,7 @@ export const iconContainerButton = (direction: string): StyleObject => ({
   display: 'block',
   cursor: 'pointer',
   borderWidth: '0',
-  height: 'var(--epods--tabs-arrows-height)',
+  height: 'var(--epods--tabs-list-height)',
   width: '100%',
   paddingLeft: '4px',
   fontSize: '30px',

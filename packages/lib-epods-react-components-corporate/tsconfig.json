@@ -27,5 +27,11 @@
     "baseUrl": "./"
   },
   "include": ["src"],
-  "exclude": ["src/**/storybook", "src/**/__test__", "src/**/*.stories.tsx", "src/Pages", "src/**/Storybook"]
+  "exclude": [
+    "src/**/storybook",
+    "src/**/__test__",
+    //"src/**/*.stories.tsx",
+    "src/Pages",
+    "src/**/Storybook"
+  ]
 }
