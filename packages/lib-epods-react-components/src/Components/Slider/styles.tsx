@@ -92,7 +92,7 @@ export const sliderThumbStyles = (props: IDummyProps) => {
         ...borderWidth('1px'),
         borderColor: 'var(--epods--color-border)',
         borderStyle: 'solid',
-        backgroundColor: 'white',
+        backgroundColor: 'var(--epods--color-grey-0)',
         boxShadow: 'var(--epods--slider--thumbShadow)',
         ':focus': props.disabled ? null : focusRing,
       } as StyleObject;
