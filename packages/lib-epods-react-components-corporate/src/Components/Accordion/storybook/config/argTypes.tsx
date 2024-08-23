@@ -7,17 +7,11 @@ export const argTypes = {
         summary: 'String',
       },
     },
-    defaultValue: 'accordion-id',
-  },
-  headerEllipsis: {
-    description: 'Truncates the header text with ellipsis',
-    table: {
-      category: 'Appearance',
-      type: {
-        summary: 'Boolean',
-      },
+    control: {
+      type: 'text',
     },
-    defaultValue: true,
+    defaultValue: 'accordion-id',
+    hide: true,
   },
   hideSeparator: {
     description: 'Hide the separator between the header and the body',
@@ -27,45 +21,8 @@ export const argTypes = {
         summary: 'Boolean',
       },
     },
-    defaultValue: false,
-  },
-  hideShadow: {
-    description: 'Hide the shadow between the header and the body',
-    table: {
-      category: 'Appearance',
-      type: {
-        summary: 'Boolean',
-      },
-    },
-    defaultValue: true,
-  },
-  hideBorder: {
-    description: 'Hide all the borders',
-    table: {
-      category: 'Appearance',
-      type: {
-        summary: 'Boolean',
-      },
-    },
-    defaultValue: false,
-  },
-  hideBorderTop: {
-    description: 'Hide the top border',
-    table: {
-      category: 'Appearance',
-      type: {
-        summary: 'Boolean',
-      },
-    },
-    defaultValue: false,
-  },
-  hideBorderBottom: {
-    description: 'Hide the bottom border',
-    table: {
-      category: 'Appearance',
-      type: {
-        summary: 'Boolean',
-      },
+    control: {
+      type: 'boolean',
     },
     defaultValue: false,
   },
@@ -77,6 +34,9 @@ export const argTypes = {
         summary: 'Boolean',
       },
     },
+    control: {
+      type: 'boolean',
+    },
     defaultValue: false,
   },
   hideHorizontalSpacing: {
@@ -86,6 +46,9 @@ export const argTypes = {
       type: {
         summary: 'Boolean',
       },
+    },
+    control: {
+      type: 'boolean',
     },
     defaultValue: false,
   },
@@ -105,20 +68,6 @@ export const argTypes = {
       options: ['default', 'light-grey', 'dark-grey'],
     },
     defaultValue: 'default',
-  },
-  chevronPlacement: {
-    description: 'Defines the position of the chevron',
-    table: {
-      category: 'Appearance',
-      type: {
-        summary: 'String',
-      },
-    },
-    control: {
-      type: 'select',
-      options: ['left', 'right'],
-    },
-    defaultValue: 'right',
   },
   size: {
     description: 'Sets the size density for the panel',
@@ -148,15 +97,6 @@ export const argTypes = {
     },
     defaultValue: 'rounded',
   },
-  headerBackground: {
-    description: 'Set the header background color',
-    table: {
-      category: 'Appearance',
-      type: {
-        summary: 'String',
-      },
-    },
-  },
   contentBackground: {
     description: 'Set the content background color',
     table: {
@@ -165,14 +105,8 @@ export const argTypes = {
         summary: 'String',
       },
     },
-  },
-  cardBackground: {
-    description: 'Set the card background color',
-    table: {
-      category: 'Appearance',
-      type: {
-        summary: 'String',
-      },
+    control: {
+      type: 'color',
     },
   },
   secondLevel: {
@@ -183,23 +117,21 @@ export const argTypes = {
         summary: 'Boolean',
       },
     },
+    control: {
+      type: 'boolean',
+    },
+    defaultValue: false,
   },
   transparentContent: {
     description: 'Set content background to transparent',
     table: {
       category: 'Appearance',
       type: {
-        summary: 'Boolean',
+        summary: 'Color',
       },
     },
-  },
-  onExpand: {
-    description: 'Returns an array of the nodes that are expanded',
-    table: {
-      category: 'Behavior',
-      type: {
-        summary: 'Function',
-      },
+    control: {
+      type: 'color',
     },
   },
   wrapperClassName: {
@@ -210,6 +142,10 @@ export const argTypes = {
         summary: 'String',
       },
     },
+    control: {
+      type: 'text',
+    },
+    defaultValue: 'wrapper-class',
   },
   accordion: {
     description: 'Sets the panel as an accordion',
@@ -219,16 +155,10 @@ export const argTypes = {
         summary: 'Boolean',
       },
     },
-    defaultValue: true,
-  },
-  children: {
-    description: 'Child elements to be rendered within the panel',
-    table: {
-      category: 'Content',
-      type: {
-        summary: 'ReactNode',
-      },
+    control: {
+      type: 'boolean',
     },
+    defaultValue: true,
   },
   disabled: {
     description: 'Disables the panel',
@@ -238,6 +168,10 @@ export const argTypes = {
         summary: 'Boolean',
       },
     },
+    control: {
+      type: 'boolean',
+    },
+    defaultValue: false,
   },
   initialState: {
     description: 'Initial state of the accordion or panel',
@@ -247,15 +181,10 @@ export const argTypes = {
         summary: 'Object',
       },
     },
-  },
-  onChange: {
-    description: 'Callback function triggered when the state changes',
-    table: {
-      category: 'Behavior',
-      type: {
-        summary: 'Function',
-      },
+    control: {
+      type: 'object',
     },
+    defaultValue: {},
   },
   overrides: {
     description: 'Allows to override the default styles and components',
@@ -265,15 +194,10 @@ export const argTypes = {
         summary: 'Object',
       },
     },
-  },
-  stateReducer: {
-    description: 'State reducer for managing state changes',
-    table: {
-      category: 'State',
-      type: {
-        summary: 'Function',
-      },
+    control: {
+      type: 'object',
     },
+    defaultValue: {},
   },
   renderPanelContent: {
     description: 'Determines whether to render the panel content',
@@ -283,6 +207,10 @@ export const argTypes = {
         summary: 'Boolean',
       },
     },
+    control: {
+      type: 'boolean',
+    },
+    defaultValue: true,
   },
   renderAll: {
     description: 'Determines whether to render all content at once',
@@ -292,23 +220,21 @@ export const argTypes = {
         summary: 'Boolean',
       },
     },
-  },
-  onClick: {
-    description: 'Callback function triggered on click',
-    table: {
-      category: 'Behavior',
-      type: {
-        summary: 'Function',
-      },
+    control: {
+      type: 'boolean',
     },
+    defaultValue: false,
   },
-  onKeyDown: {
-    description: 'Callback function triggered on key down',
-    table: {
-      category: 'Behavior',
-      type: {
-        summary: 'Function',
-      },
-    },
-  },
+  space: { table: { disable: true }, hide: true },
+  fit: { table: { disable: true }, hide: true },
+  engine: { table: { disable: true }, hide: true },
+  headerEllipsis: { table: { disable: true }, hide: true },
+  hideShadow: { table: { disable: true }, hide: true },
+  hideBorder: { table: { disable: true }, hide: true },
+  hideBorderTop: { table: { disable: true }, hide: true },
+  hideBorderBottom: { table: { disable: true }, hide: true },
+  chevronPlacement: { table: { disable: true }, hide: true },
+  headerBackground: { table: { disable: true }, hide: true },
+  cardBackground: { table: { disable: true }, hide: true },
+  onExpand: { table: { disable: true }, hide: true },
 };

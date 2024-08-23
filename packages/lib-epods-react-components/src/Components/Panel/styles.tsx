@@ -13,7 +13,7 @@ const roundersHeader: { [key: string]: string } = {
   rounded: 'var(--epods--border-radius)',
   'rounded-sm': 'var(--epods--border-radius-sm)',
   'rounded-lg': 'var(--epods--border-radius-lg)',
-  'rounded-0': '0px',
+  'rounded-0': 'var(--epods--panel-middleBorderRadius)',
   'rounded-first': 'var(--epods--border-radius)',
   'rounded-sm-first': 'var(--epods--border-radius-sm)',
   'rounded-lg-first': 'var(--epods--border-radius-lg)',
@@ -23,17 +23,24 @@ const roundersContent: { [key: string]: string } = {
   rounded: 'var(--epods--border-radius)',
   'rounded-sm': 'var(--epods--border-radius-sm)',
   'rounded-lg': 'var(--epods--border-radius-lg)',
-  'rounded-0': '0px',
+  'rounded-0': 'var(--epods--panel-middleBorderRadius)',
   'rounded-last': 'var(--epods--border-radius)',
   'rounded-sm-last': 'var(--epods--border-radius-sm)',
   'rounded-lg-last': 'var(--epods--border-radius-lg)',
 };
 
-const sizes: { [key: string]: string } = {
-  mini: 'var(--epods--panel-header-size-mini)',
-  compact: 'var(--epods--panel-header-size-compact)',
-  default: 'var(--epods--panel-header-size-default)',
-  large: 'var(--epods--panel-header-size-large)',
+const hPaddings: { [key: string]: string } = {
+  mini: 'var(--epods--panel-header-hpadding-mini)',
+  compact: 'var(--epods--panel-header-hpadding-compact)',
+  default: 'var(--epods--panel-header-hpadding-default)',
+  large: 'var(--epods--panel-header-hpadding-large)',
+};
+
+const vPaddings: { [key: string]: string } = {
+  mini: 'var(--epods--panel-header-vpadding-mini)',
+  compact: 'var(--epods--panel-header-vpadding-compact)',
+  default: 'var(--epods--panel-header-vpadding-default)',
+  large: 'var(--epods--panel-header-vpadding-large)',
 };
 
 const InputContainerError = {
@@ -89,13 +96,13 @@ export const PanelContainerStyles = ({ rounded = 'rounded-0', theme = 'default',
       ? {
           borderTopLeftRadius: `calc(${roundersHeader[rounded]} + 1px)`,
           borderTopRightRadius: `calc(${roundersHeader[rounded]} + 1px)`,
-          borderBottomRightRadius: '1px',
-          borderBottomLeftRadius: '1px',
+          borderBottomRightRadius: 'var(--epods--panel-noBorderRadius)',
+          borderBottomLeftRadius: 'var(--epods--panel-noBorderRadius)',
         }
       : isPresetLastRounders
         ? {
-            borderTopLeftRadius: '1px',
-            borderTopRightRadius: '1px',
+            borderTopLeftRadius: 'var(--epods--panel-noBorderRadius)',
+            borderTopRightRadius: 'var(--epods--panel-noBorderRadius)',
             borderBottomRightRadius: `calc(${roundersContent[rounded]} + 1px)`,
             borderBottomLeftRadius: `calc(${roundersContent[rounded]} + 1px)`,
           }
@@ -155,12 +162,14 @@ export const panelContentStyles = ({ rounded = 'rounded-0', secondLevel, size = 
     'rounded-sm-last',
     'rounded-lg-last',
   ].includes(rounded);
-  const roundersDefinition = isPresetRounders ? roundersContent[rounded] : rounded;
+  const roundersDefinition = isPresetRounders ? roundersContent[rounded] : roundersContent['rounded-0'];
 
-  const isPresetSizes = ['mini', 'compact', 'default', 'large'].includes(size);
-  const sizesDefinition = isPresetSizes ? sizes[size] : size;
-  const horizontalSpacing = props.hideHorizontalSpacing ? '0' : size === 'large' ? sizes['default'] : sizesDefinition;
-  const verticalSpacing = props.hideVerticalSpacing ? '0' : size === 'large' ? sizes['default'] : sizesDefinition;
+  const horizontalSpacing = props.hideHorizontalSpacing
+    ? '0'
+    : size === 'large'
+      ? hPaddings['default']
+      : hPaddings[size];
+  const verticalSpacing = props.hideVerticalSpacing ? '0' : size === 'large' ? hPaddings['default'] : hPaddings[size];
 
   const _separator = props.hideSeparator
     ? {
@@ -242,9 +251,8 @@ export const panelHeaderStyles = (
   });
 
   const roundersDefinition = (() => {
-    const calculatedContentRadius = `calc(${roundersContent[rounded]} + 1px)`;
-    const calculatedHeaderRadius = `calc(${roundersHeader[rounded]} + 1px)`;
-
+    const calculatedContentRadius = `calc(${roundersContent[rounded]} + var(--epods--panel-addedBorderRadius))`;
+    const calculatedHeaderRadius = `calc(${roundersHeader[rounded]} + var(--epods--panel-addedBorderRadius))`;
     if (isPresetRounders) {
       return {
         ...getBorderRadius(calculatedContentRadius, $expanded),
@@ -254,12 +262,12 @@ export const panelHeaderStyles = (
     } else if (isPresetFirstRounders) {
       return {
         ...getBorderRadius(calculatedHeaderRadius, $expanded),
-        borderBottomRightRadius: $expanded ? '0px' : '1px',
-        borderBottomLeftRadius: $expanded ? '0px' : '1px',
+        borderBottomRightRadius: $expanded ? '0px' : 'var(--epods--panel-noBorderRadius)',
+        borderBottomLeftRadius: $expanded ? '0px' : 'var(--epods--panel-noBorderRadius)',
       };
     } else if (isPresetLastRounders) {
       return {
-        ...getBorderRadius('1px', $expanded),
+        ...getBorderRadius('var(--epods--panel-noBorderRadius)', $expanded),
         borderBottomRightRadius: $expanded ? '0px' : calculatedContentRadius,
         borderBottomLeftRadius: $expanded ? '0px' : calculatedContentRadius,
       };
@@ -273,9 +281,12 @@ export const panelHeaderStyles = (
     }
   })();
 
-  const isPresetSizes = ['mini', 'compact', 'default', 'large'].includes(size);
-  const sizesDefinition = isPresetSizes ? sizes[size] : size;
-  const horizontalSpacing = props.hideHorizontalSpacing ? '0' : size === 'large' ? sizes['default'] : sizesDefinition;
+  const horizontalSpacing = props.hideHorizontalSpacing
+    ? '0'
+    : size === 'large'
+      ? hPaddings['default']
+      : hPaddings[size];
+  const verticalSpacing = props.hideVericalSpacing ? '0' : size === 'large' ? vPaddings['default'] : vPaddings[size];
 
   return {
     color: secondLevel ? $theme.panel.subPanelTextColor : $theme.panel.panelTextColor,
@@ -292,7 +303,7 @@ export const panelHeaderStyles = (
       : props.headerBackground
         ? props.headerBackground
         : 'transparent',
-    ...paddingSize(sizesDefinition, horizontalSpacing, sizesDefinition, horizontalSpacing),
+    ...paddingSize(verticalSpacing, horizontalSpacing, verticalSpacing, horizontalSpacing),
     ':hover': {
       color: $theme.panel.panelTextColor,
     },

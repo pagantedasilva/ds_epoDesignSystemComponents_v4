@@ -25,7 +25,7 @@ export const Playground = ({ ...args }: HeadlinesPanelProps) => {
           checked
           headline="Headline 5"
           description="Short discription text dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam."
-          onChange={() => console.log('CAMBIADO')}
+          onChange={() => console.log('CHANGED!')}
         />
         <HeadlineComponent
           headline="Headline 5"
