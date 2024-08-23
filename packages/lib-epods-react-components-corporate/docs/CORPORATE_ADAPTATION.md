@@ -322,9 +322,9 @@ And second, we have to make sure **we have all the variables from Neutral**, ini
 
 ### Adapt the existing variables
 
-Once we have this, we have to go to the Figma of Corporate and start modifying variables in the Corporate scss file for the component to fit the design. Ideally it would be as simple as this:
+Once we have this, we need go to the Corporate Figma and start modifying variables in the Corporate's scss file for the component to fit the design. Ideally it should be as simple as this:
 
-The Textarea default size line height is different in Corporate than Neutral. So we have this variable:
+In `Textarea`, the default size's line height is different in Corporate than in Neutral. So we have this variable:
 
 `--epods--textarea-border-color-hover: var(--epods--color-border-active);`
 
@@ -332,17 +332,17 @@ and we change it for the correct value:
 
 `--epods--textarea-border-color-hover: var(--epods--line-height-p);`
 
-Now we have to **make sure that we have the `corporate` theme selected** in the theme selector of the storybook, in the upper bar. If done right, we should now see that when we hover, the border has the variable `--epods--textarea-border-color-hover` assigned, and this variable is assigned to a different variable for each theme: `var(--epods--color-border-active)` when in `light`, `var(--epods--color-grey-700)` when in `corporate`.
+Now we need to **make sure that we have the `corporate` theme selected** in the theme selector of the storybook, in the top bar. If we have done this correctly, we should now see that the border has the variable `--epods--textarea-border-color-hover` assigned to it when we hover, and that variable is assigned to a different variable for each theme: `var(--epods--color-border-active)` if in `light`, `var(--epods--color-grey-700)` if in `corporate`.
 
-But there are some times that it is not as easy, as the value defined for something in the original Neutral component is assigned directly when styling, without using a variable.
-In this case we have to proceed as follows:
+But there are some times when it is not so simple, because the value defined for something in the original Neutral component is assigned directly when styling, without using a variable.
+In this case we need to do the following:
 
 ### Create a new variable for the value we want to change
 
-Check were is the styling we need to change defined. Chances are that it's inside the Neutral component folder (`lib-epods-react-components/src/Components/Textarea`). The styles are usually modified from the original BaseWeb components through the overrides. These overrides are objectes passed to the original component and are defined in the `overrides.tsx` files. The styles are also Styletron objects passed inside the overrides. Usually these objects are defined in the `styles.tsx` files.
-Once we find were the style is defined, we have to check how is it defined, and if it's not defined, we have to define it.
+Check where the styling we need to change is defined. It's probably in the Neutral component folder (`lib-epods-react-components/src/Components/Textarea`). The styles are usually modified from the original BaseWeb components by the overrides. These overrides are objects passed to the original component and are defined in the `overrides.tsx` files. The styles are also Styletron objects passed within the overrides. Usually these objects are defined in the `styles.tsx` files.
+Once we've found where the style is defined, we need to check how it's defined, and if it's not defined, we need to define it.
 
-Following the Textarea example, we had the `fontFamily` defined with a Level 0 variable: `fontFamily: 'var(--epods--font-secondary)'` in the `style.tsx` file. The problem is that in Corporate we need the `fontFamily` to be `--epods--font-primary`. So first we go to the component variables file (`lib-epods-react-components/src/Themes/CssFramework/components/sass/components/common/_textarea.scss`) and create a new variable (`--epods--textarea-font-family`). In Neutral, we are going to have to assign to this variable the value **it already has**:
+Following the Textarea example, we have defined `fontFamily` with a level 0 variable: `fontFamily: 'var(--epods--font-secondary)'` in the `style.tsx` file. The problem is that in Corporate we need the `fontFamily` to be `--epods--font-primary`. So first we go to the component variables file (`lib-epods-react-components/src/Themes/CssFramework/components/sass/components/common/_textarea.scss`) and create a new variable (`--epods--textarea-font-family`). In Neutral, we are going to need to set this variable to the value **it already has**:
 
 `--epods--textarea-font-family: var(--epods--font-secondary)`
 
@@ -350,7 +350,7 @@ and then you assign the new variable to the `style.tsx`:
 
 `fontFamily: 'var(--epods--textarea-font-family)'`
 
-Now the only thing missing is to have (copy) the same variable defined in Corporate and reassign it to the value that we want for the Corporate theme:
+Now all we need to do is copy the same variable defined in Corporate and reassign it to the value we want for the Corporate theme:
 
 Inside the file `lib-epods-react-components-corporate/src/Themes/CssFramework/components/sass/components/common/_textarea.scss` we recreate the following var
 
@@ -361,11 +361,11 @@ With the CSS and the Neutral component build on Corporate, we should now see the
 
 ### Possible issues
 
-One problem that we might experience when developing is that we don't see the changes. This can be due to different things:
+One of the problems we can have when developing is that we don't see the changes. This can be for a number of reasons:
 
 #### The changes in Neutral repository are not showing
 
-When we are talking about functionalities, the problem might be that when we import the component from the `lib` like in
+If we are talking about functionalities, the problem might be that when we import the component from the `lib` as in
 
 ```tsx
 import { Input as BaseInput } from '@epo/epods-react-components/lib/Components/Input';
@@ -384,5 +384,5 @@ Another possibility is that we are missing the vars from the light theme (Neutra
 
 ## What if the component has different functionalities?
 
-It is possible that the Corporate adaptation has new functionalities that are not existing in the Neutral component. Or that the component we want to "adapt" doesn't look like any of the already existing components.
-In the first case, we should try to implement the new functionalities in the Corporate side that we are creating. If this cannot be achieved, the we should try to implement such functionalities expanding the original (Neutral) component functionalities. It's **VERY IMPORTANT** to not break the existing component. The component for Neutral should function exactly the way they did after our changes (functionalities and styles), since these are already deployed elements in production pages and a breaking change or modification could have a serious impact.
+It is possible that the Corporate customisation has new functionality that does not exist in the Neutral component. Or that the component we want to 'customise' doesn't look like any of the existing components.
+In the first case, we should try to implement the new functionality in the Corporate side that we are creating. If this is not possible, we should try to implement such functionality by extending the original (Neutral) component functionality. It's **VERY IMPORTANT** not to break the existing component. The component for Neutral should work exactly as it does after our changes (functionalities and styles), as these are already used elements in production pages and a breaking change or modification could have serious consequences.
