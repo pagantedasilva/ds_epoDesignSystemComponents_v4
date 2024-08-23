@@ -25,7 +25,7 @@ export default {
 };
 
 export const PlaygroundLite = (args: TabsProps & { numberOfTabs: number }) => {
-  const { numberOfTabs = 5 } = args;
+  const { numberOfTabs = 5, ...rest } = args;
 
   const tabItems = Array.from({ length: numberOfTabs }, (_, index) => (
     <Tab
@@ -47,21 +47,7 @@ export const PlaygroundLite = (args: TabsProps & { numberOfTabs: number }) => {
 
   return (
     <div className="p-m">
-      <Tabs
-        disabled={args.disabled}
-        reverse={args.reverse}
-        headerColor={args.headerColor}
-        fill={args.fill}
-        size={args.size}
-        orientation={args.orientation}
-        arrows={args.arrows}
-        fitTabs={args.fitTabs}
-        initTab={args.initTab}
-        activateOnFocus={args.activateOnFocus}
-        noUnderline={args.noUnderline}
-      >
-        {tabItems}
-      </Tabs>
+      <Tabs {...rest}>{tabItems}</Tabs>
     </div>
   );
 };

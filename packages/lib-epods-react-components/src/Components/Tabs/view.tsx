@@ -103,7 +103,6 @@ export const View = React.forwardRef((props: EpoType, ref: any) => {
   useEffect(() => {
     handleResize();
     window.addEventListener('resize', handleResize);
-
     return () => {
       window.removeEventListener('resize', handleResize);
     };
@@ -117,7 +116,11 @@ export const View = React.forwardRef((props: EpoType, ref: any) => {
           key={index}
           title={item.title}
           disabled={item.disabled}
-          overrides={customTabOverrides(item, size, props.headerColor)}
+          overrides={
+            item.overrides
+              ? mergeOverrides(customTabOverrides(item, size, props.headerColor), item.overrides as any)
+              : customTabOverrides(item, size, props.headerColor)
+          }
           artwork={item.icon ? item.icon : null}
         >
           {item.content}

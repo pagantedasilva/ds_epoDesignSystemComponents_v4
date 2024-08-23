@@ -34,7 +34,12 @@
 
 	--epods--tabs-large-font-size: var(--epods--font-size-h4);
 	--epods--tabs-large-line-height: var(--epods--line-height-h4);
-	--epods--tabs-arrows-height: calc(var(--epods--line-height-p) + var(--epods--space-inset-s) + var(--epods--space-inset-s) - 2px);
+	--epods--tabs-list-height: calc(var(--epods--line-height-p) + var(--epods--space-inset-s) + var(--epods--space-inset-s) - 2px);
+
+	/* Chips */
+	--epods--tabs-chip-bg-color: var(--epods--color-bg-tag-bluegrey);
+	--epods--tabs-chip-bg-hover: var(--epods--color-bg-secondary-hover);
+	--epods--tabs-chip-bg-active: var(--epods--color-bg-secondary-active);
 
 	/* Responsive */
 	@media screen and (min-width: $epo-laptop-xl2) {

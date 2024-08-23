@@ -27,6 +27,7 @@ export const overrides = (props: any, orientation: any, showArrows: { left: bool
     arrows,
     ...rest
   } = props;
+
   return {
     Root: {
       style: () => {

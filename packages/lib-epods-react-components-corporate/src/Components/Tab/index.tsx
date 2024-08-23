@@ -1,7 +1,7 @@
 import { Tab as BaseTab } from '@epo/epods-react-components/lib/Components/Tab';
-import React from 'react';
-import { TabProps } from './types';
+import React, { forwardRef } from 'react';
+import { ChipTabProps, TabProps } from './types';
 
-export const Tab = React.forwardRef((props: TabProps, ref: any) => {
-  return <BaseTab {...props} ref={ref} />;
-});
+export const Tab = forwardRef<HTMLDivElement, TabProps>((props, ref) => <BaseTab {...props} ref={ref} />);
+
+export const ChipTab = (props: ChipTabProps) => <BaseTab {...props} />;
