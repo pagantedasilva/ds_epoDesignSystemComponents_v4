@@ -121,11 +121,3 @@ jobs:
             dir: "."
             buildCmds: npm i npx && git stash && NODE_OPTIONS="--max-old-space-size=6144" npm run bootstrap && npm run lib-react-ui-corporate:build-prod && npm run lerna-publish
           build-tool: ${{env.buildTool}}
-
-      - name: Static Analysis
-        id: static-analysis
-        uses: ./.github/epo/composite/static-analysis
-        if: ${{ inputs.sonar_qube || inputs.publish_components }}
-        with:
-          build-tool: ${{env.buildTool}}
-          static-analysis: '{"projectName": "DES - EPO Design System Develop", "projectKey": "des:epo-design-system-develop", "failOnSonarQube": false}'

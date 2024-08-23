@@ -1,4 +1,4 @@
-import { Tooltip as BaseTooltip } from '@epo/epods-react-components/src/Components/Tooltip';
+import { Tooltip as BaseTooltip } from '@epo/epods-react-components/lib/Components/Tooltip';
 import React from 'react';
 import { TooltipProps } from './types';
 

@@ -1,10 +1,9 @@
 /* Textarea */
-[data-epo='epo-textarea-#{$version}'],
-:root ::part(epo-textarea-#{$version}) {
+[epo-theme='corporate'] [data-epo='epo-textarea-#{$version}'],
+:root [epo-theme='corporate'] ::part(epo-textarea-#{$version}) {
 	--epods--border-width-input: 1px;
 	--epods--focus-width-input: 2px;
 
-	--epods--textarea-text-color: 16px;
 	--epods--textarea-placeholder-color: 24px;
 
 	--epods--textarea-large-font-size: var(--epods--font-size-h4);
@@ -23,7 +22,7 @@
 	--epods--textarea-mini-padding-vertical: 2px;
 
 	--epods--textarea-large-padding-horizontal: 10px;
-	--epods--textarea-default-padding-horizontal: 10px;
+	--epods--textarea-default-padding-horizontal: 11px;
 	--epods--textarea-compact-padding-horizontal: 10px;
 	--epods--textarea-mini-padding-horizontal: 10px;
 
@@ -32,4 +31,33 @@
 	--epods--textarea-padding-right: 8px;
 	--epods--textarea-padding-left: 7px;
 
+	// Theme variables
+	--epods--textarea-border-width: var(--epods--border-width-input);
+	--epods--textarea-border-color: var(--epods--color-border); // Figma not adjusting to existing vars
+	--epods--textarea-border-color-hover: var(--epods--color-border-active); // not defined on Figma
+	--epods--textarea-text-color: var(--epods--color-text-primary); //Figma not adjusting to existing vars
+	--epods--textarea-text-color-placeholder: var(--epods--color-text-disabled); //Figma not adjusting to existing vars
+	--epods--textarea-background-color: var(--epods--color-bg-input);
+	--epods--textarea-border-color-error: var(
+		--epods--color-signal-error-border
+	); //Figma not adjusting to existing vars
+	--epods--textarea-background-color-error: var(
+		--epods--color-signal-error-bg
+	); //Figma not adjusting to existing vars
+	--epods--textarea-border-color-positive: var(--epods--color-signal-success-border);
+	--epods--textarea-background-color-positive: var(--epods--color-signal-success-bg);
+	--epods--textarea-border-color-warning: var(--epods--color-signal-warning-border);
+	--epods--textarea-background-color-warning: var(--epods--color-signal-success-bg);
+	--epods--textarea-border-color-readonly: inherit;
+	--epods--textarea-background-color-readonly: var(--epods--color-bg-input-readonly);
+
+	// Corporate
+	--epods--textarea-font-family: var(--epods--font-primary);
+	--epods--textarea-border-color-focused: var(--epods--color-corporate-focus);
+	--epods--textarea-text-color-disabled: var(--epods--color-text-disabled); // Figma not adjusting to existing vars
+	--epods--textarea-border-color-disabled: var(--epods--color-border-disabled);
+	--epods--textarea-background-color-disabled: var(--epods--color-bg-light); // Figma not adjusting to existing vars
+	--epods--textarea-shadow-error: 0 0 0 1px var(--epods--textarea-border-color-error);
+	--epods--textarea-shadow-focused-error: 0 0 0 1px var(--epods--textarea-border-color-error),
+		0 0 0 3px var(--epods--color-corporate-error-bg);
 }

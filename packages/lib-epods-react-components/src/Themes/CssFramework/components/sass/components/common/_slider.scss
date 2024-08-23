@@ -1,19 +1,32 @@
 /* Slider */
 [data-epo='epo-slider-#{$version}'],
 :root ::part(epo-slider-#{$version}) {
-	--epods-slider-trackHeight: 4px;
-	--epods-slider-thumbValueTop: -24px;
-	--epods-slider-trackPaddingBottom: 7px;
-	--epods-slider-thumbCircleWidh: 40px;
-	--epods-slider-thumbCircleHeight: 40px;
-	--epods--slider--thumb-height: 24px;
-	--epods--slider--thumb-width: 17px;
-	--epods--slider--inner-thumb-width: 1px;
-	--epods--slider--inner-thumb-height: 10px;
+  --epods-slider-trackHeight: 4px;
+  --epods-slider-thumbValueTop: -24px;
+  --epods-slider-trackPaddingBottom: 7px;
+  --epods-slider-thumbCircleWidh: 40px;
+  --epods-slider-thumbCircleHeight: 40px;
+  --epods--slider--thumb-height: 24px;
+  --epods--slider--thumb-defaultModeWidth: 17px;
+  --epods--slider--thumb-rangeModeWidth: 17px;
+  --epods--slider--inner-thumb-width: 1px;
+  --epods--slider--inner-thumb-height: 10px;
 
-	@media screen and (min-width: $epo-laptop-xl2) {
-		--epods-slider-trackPaddingBottom: 8px;
-		--epods-slider-thumbCircleWidh: 32px;
-		--epods-slider-thumbCircleHeight: 32px;
-	}
+  --epods--slider--trackActiveBackgroundColor: var(--epods--color-bg-primary);
+  --epods--slider--trackInactiveBackgroundColor: var(--epods--color-bg-inactive);
+  --epods--slider--innerThumbColor: var(--epods--color-bluegrey-600);
+  --epods--slider--thumbBorderRadius: 2.5px;
+  --epods--slider--splittingThumbBorderRadius: var(--epods--slider--thumbBorderRadius);
+  --epods--slider--thumbValueColor: inherit;
+  --epods--slider--thumbValueFontSize: var(--epods--font-size-p);
+  --epods--slider--thumbValueLineHeight: 24px;
+  --epods--slider--tickFontSize: inherit;
+  --epods--slider--tickLineHeight: inherit;
+  --epods--slider--thumbShadow: 0px 4px 8px rgba(94, 124, 143, 0.3);
+
+  @media screen and (min-width: $epo-laptop-xl2) {
+    --epods-slider-trackPaddingBottom: 8px;
+    --epods-slider-thumbCircleWidh: 32px;
+    --epods-slider-thumbCircleHeight: 32px;
+  }
 }
