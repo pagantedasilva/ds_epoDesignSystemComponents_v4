@@ -22,7 +22,6 @@ const ICONS = {
   positive: { icon: 'check_circle', color: 'var(--epods--color-signal-success-icon)' },
   warning: { icon: 'warning', color: 'var(--epods--color-signal-warning-icon)' },
   negative: { icon: 'feedback_error', color: 'var(--epods--color-signal-error-icon)' },
-  'corp-error': { icon: 'error', color: 'var(--epods--color-signal-error-icon)' },
   info: { icon: 'info', color: 'var(--epods--color-signal-info-icon)' },
 };
 
@@ -32,7 +31,18 @@ const getIconProps = (theme: string) => ICONS[theme] || ICONS.default;
 
 export const View = React.forwardRef((props: EpoType, ref: any) => {
   const [css] = useStyletron();
-  const { overrides, showIcon, title, text, link, externalLink, theme = 'default', children, ...rest } = props;
+  const {
+    overrides,
+    showIcon,
+    overrideIcon,
+    title,
+    text,
+    link,
+    externalLink,
+    theme = 'default',
+    children,
+    ...rest
+  } = props;
   const textToShow = typeof text === 'string' ? truncateText(text, 200) : text;
 
   const { icon: kindIcon, color: colorIcon } = getIconProps(theme);
@@ -54,7 +64,12 @@ export const View = React.forwardRef((props: EpoType, ref: any) => {
             }),
           }}
         >
-          <MIcon icon={kindIcon} color={colorIcon} size="var(--epods--notification-icon-size)" aria-hidden="true" />
+          <MIcon
+            icon={overrideIcon || kindIcon}
+            color={colorIcon}
+            size="var(--epods--notification-icon-size)"
+            aria-hidden="true"
+          />
         </div>
       )}
       <div

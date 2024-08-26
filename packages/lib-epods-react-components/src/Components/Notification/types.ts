@@ -7,7 +7,6 @@ export interface KIND {
   warning: 'warning';
   negative: 'negative';
   neutral: 'neutral';
-  'corp-error': 'corp-error';
 }
 
 /**
@@ -55,6 +54,10 @@ export interface ISharedOwnProps {
    * Hides notification icon
    */
   showIcon?: boolean;
+  /**
+   * Overrides notification icon
+   */
+  overrideIcon?: string;
 }
 
 // External libraries props shared between smart and dummy

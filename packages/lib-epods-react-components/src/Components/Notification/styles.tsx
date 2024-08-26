@@ -12,7 +12,7 @@ export const notificationColor = (kind: KIND[keyof KIND] | undefined) => {
       backgroundColor: 'var(--epods--notification-background-color-warning)',
       ...borderColor('var(--epods--notification-border-color-warning)'),
     };
-  } else if (kind === 'negative' || kind === 'corp-error') {
+  } else if (kind === 'negative') {
     return {
       backgroundColor: 'var(--epods--notification-background-color-error)',
       ...borderColor('var(--epods--notification-border-color-error)'),
