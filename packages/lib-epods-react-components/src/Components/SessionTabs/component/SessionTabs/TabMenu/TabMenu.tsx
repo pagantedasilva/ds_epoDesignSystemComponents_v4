@@ -25,6 +25,7 @@ import { CSS } from '@dnd-kit/utilities';
 import { ContextMenu, ContextMenuItem, useContextMenu } from '../../../../Contextmenu-next';
 import { List } from '../../../../List';
 import ReactFocusLock from 'react-focus-lock';
+import { RecursiveSubMenu, FloatingDropdownMenu, FloatingListMenu, FloatingContextMenu } from '../../../../Dropdown-button-floating-PoC/Components/FloatingDropdownMenu'
 
 const testId = 'session-tabs';
 
@@ -230,8 +231,28 @@ const _TabMenu = (props) => {
                 />
               );
             })}
+            {currentContextMenuItem && (
+              <FloatingContextMenu items={[
+                ...(currentContextMenuItem.prependPopoverOptions
+                  ? [...currentContextMenuItem.prependPopoverOptions, { separator: true, disabled: true }]
+                  : []),
+                ...contextMenuOptions,
+                ...(currentContextMenuItem.appendPopoverOptions
+                  ? [{ separator: true, disabled: true }, ...currentContextMenuItem.appendPopoverOptions]
+                  : []),
+              ]} onClick={(selectedItem: any) => {
+                if (selectedItem?.item?.actionId === 'rename') {
+                  activateTab(currentContextMenuItem.id);
+                  setCurrentEditingTab(currentContextMenuItem.id);
+                } else {
+                  onDropdownAction(selectedItem, currentContextMenuItem.id);
+                }
+              }}
+                menuProps={menuProps}
+              />
+            )}
 
-            <ContextMenu {...menuProps} closeOnClick textDisplayMode={'wrapped'} className={'p-0'}>
+            {/* <ContextMenu {...menuProps} closeOnClick textDisplayMode={'wrapped'} className={'p-0'}>
               <ReactFocusLock persistentFocus autoFocus returnFocus>
                 <ContextMenuItem>
                   {currentContextMenuItem && (
@@ -260,7 +281,9 @@ const _TabMenu = (props) => {
                   )}
                 </ContextMenuItem>
               </ReactFocusLock>
-            </ContextMenu>
+            </ContextMenu> */}
+
+
           </ul>
         </div>
       </SortableContext>

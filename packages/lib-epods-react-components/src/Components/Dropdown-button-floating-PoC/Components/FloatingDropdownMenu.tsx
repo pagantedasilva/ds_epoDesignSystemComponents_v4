@@ -12,6 +12,35 @@ export const FloatingDropdownMenu = (props: any) => {
   );
 };
 
+export const FloatingContextMenu = (props: any) => {
+  const { items, onClick, menuProps } = props;
+  console.log("menuProps", menuProps)
+
+  if (!menuProps.visible) return null;
+
+  return (
+    <div
+      ref={menuProps.ref}
+      style={{
+        position: 'absolute',
+        top: menuProps.anchorPoint.y,
+        left: menuProps.anchorPoint.x,
+        zIndex: 1000,
+      }}
+    >
+      <Menu label="" isOpen={menuProps.visible}>
+        <RecursiveSubMenu
+          items={items}
+          onClick={(e: any) => {
+            onClick(e);
+            menuProps.closeContextMenu();
+          }}
+        />
+      </Menu>
+    </div>
+  );
+};
+
 const RecursiveSubMenu = (props: any) => {
   const { items, onClick } = props;
 

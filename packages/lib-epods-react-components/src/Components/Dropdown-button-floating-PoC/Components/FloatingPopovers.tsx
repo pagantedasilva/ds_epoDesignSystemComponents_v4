@@ -71,7 +71,7 @@ export const MenuComponent = React.forwardRef<HTMLButtonElement, MenuProps & Rea
   ({ children, label, icon, ...props }, forwardedRef) => {
     const [css] = useStyletron();
 
-    const [isOpen, setIsOpen] = React.useState(false);
+    const [isOpen, setIsOpen] = React.useState(props.isOpen);
     const [hasFocusInside, setHasFocusInside] = React.useState(false);
     const [activeIndex, setActiveIndex] = React.useState<number | null>(null);
 
