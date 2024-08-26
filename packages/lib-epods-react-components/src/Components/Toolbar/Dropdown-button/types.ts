@@ -2,19 +2,19 @@ import { MenuProps } from 'baseui/menu';
 import React, { ReactNode } from 'react';
 
 export type TItem = {
-	id?: number | string;
-	label: string;
-	disabled?: boolean;
-	icon?: React.ReactNode | boolean;
-	checked?: boolean;
-	custom?: any; // forced to any
+  id?: number | string;
+  label: string;
+  disabled?: boolean;
+  icon?: React.ReactNode | boolean;
+  checked?: boolean;
+  custom?: any; // forced to any
 };
 
 export type ItemT = TItem;
 export type ArrayItemsT = ItemT[];
 export type GroupedItemsT = {
-	__ungrouped: ArrayItemsT;
-	[key: string]: ArrayItemsT;
+  __ungrouped: ArrayItemsT;
+  [key: string]: ArrayItemsT;
 };
 export type ItemsT = ArrayItemsT | GroupedItemsT;
 
@@ -25,107 +25,107 @@ export type ItemsT = ArrayItemsT | GroupedItemsT;
  */
 // Custom props shared between smart and dummy
 export interface ISharedOwnProps {
-	/**
-	 * Defines the variant of the component
-	 */
-	 theme?:
-	 | 'primary'
-	 | 'secondary'
-	 | 'tertiary'
-	 | 'minimal'
-	 | 'tab'
-	 | 'toggle'
-	 | 'outline'
-	 | 'tertiary-phantom'
-	 | 'toggle-phantom';
-	/**
-	 * Defines the shape of the component
-	 */
-	shape?: 'default' | 'pill' | 'round' | 'square' | 'first' | 'last';
-	/**
-	 * Defines the size of the component
-	 */
-	size?: 'default' | 'large' | 'compact' | 'mini';
-	/**
-	 * Defines the shape of the component
-	 */
-	buttongroupShape?: 'default' | 'pill' | 'round' | 'square' | 'first' | 'last';
-	/**
-	 * Defines the icon for each item list
-	 */
-	icon?: React.ReactNode;
-	/**
-	 * Content of the Dropdown button
-	 */
-	children?: ReactNode;
-	/**
-	 * Defines the shape of the item list
-	 */
-	items?: ItemsT;
-	/**
-	 * Event triggered when an item is selected
-	 */
-	onItemSelect?: (item: any) => void;
-	/**
-	 * The style object used for list
-	 */
-	styleListContainer?: object;
-	/**
-	 * Popover placement
-	 */
-	popoverPlacement?:
-		| 'bottomLeft'
-		| 'auto'
-		| 'topLeft'
-		| 'top'
-		| 'topRight'
-		| 'rightTop'
-		| 'right'
-		| 'rightBottom'
-		| 'bottomRight'
-		| 'bottom'
-		| 'leftBottom'
-		| 'left'
-		| 'leftTop';
-	/**
-	 * Renders the list items should be checkboxes
-	 */
-	multiselect?: boolean;
-	/**
-	 * Renders the dropdown list in disabled mode
-	 */
-	disabled?: boolean;
-	/**
-	 * Renders any component that is passed on via prop
-	 */
-	nestedComponent?: ReactNode;
-	/*
-	 * rootProps
-	 */
-	rootProps?: any;
-	/*
-	*
-	*/
-	iconChevron?: boolean | string
-	/*
-	* // DEPRECATED, replaced by onClickOutside
-	* // Check if something miising to remove on code
-	*/
-	callToClose?: any
-	/*
-	 * Event for clicking outside
-	 */
-	onClickOutside?: () => void;
-	/*
-	 * Closes panel on scroll if true
-	 * values: window | ref | "all" | true
-	 */
-	closeOnScroll?: any;
-	/*
-	 * allows to un stack on scroll
-	 */
-	ignoreBoundary?: boolean;
-	buttonClassName?: any;
+  /**
+   * Defines the variant of the component
+   */
+  theme?:
+    | 'primary'
+    | 'secondary'
+    | 'tertiary'
+    | 'minimal'
+    | 'tab'
+    | 'toggle'
+    | 'outline'
+    | 'tertiary-phantom'
+    | 'toggle-phantom';
+  /**
+   * Defines the shape of the component
+   */
+  shape?: 'default' | 'pill' | 'round' | 'square' | 'first' | 'last';
+  /**
+   * Defines the size of the component
+   */
+  size?: 'default' | 'large' | 'compact' | 'mini';
+  /**
+   * Defines the shape of the component
+   */
+  buttongroupShape?: 'default' | 'pill' | 'round' | 'square' | 'first' | 'last';
+  /**
+   * Defines the icon for each item list
+   */
+  icon?: React.ReactNode;
+  /**
+   * Content of the Dropdown button
+   */
+  children?: ReactNode;
+  /**
+   * Defines the shape of the item list
+   */
+  items?: ItemsT;
+  /**
+   * Event triggered when an item is selected
+   */
+  onItemSelect?: (item: any) => void;
+  /**
+   * The style object used for list
+   */
+  styleListContainer?: object;
+  /**
+   * Popover placement
+   */
+  popoverPlacement?:
+    | 'bottomLeft'
+    | 'auto'
+    | 'topLeft'
+    | 'top'
+    | 'topRight'
+    | 'rightTop'
+    | 'right'
+    | 'rightBottom'
+    | 'bottomRight'
+    | 'bottom'
+    | 'leftBottom'
+    | 'left'
+    | 'leftTop';
+  /**
+   * Renders the list items should be checkboxes
+   */
+  multiselect?: boolean;
+  /**
+   * Renders the dropdown list in disabled mode
+   */
+  disabled?: boolean;
+  /**
+   * Renders any component that is passed on via prop
+   */
+  nestedComponent?: ReactNode;
+  /*
+   * rootProps
+   */
+  rootProps?: any;
+  /*
+   *
+   */
+  iconChevron?: boolean | string;
+  /*
+   * // DEPRECATED, replaced by onClickOutside
+   * // Check if something miising to remove on code
+   */
+  callToClose?: any;
+  /*
+   * Event for clicking outside
+   */
+  onClickOutside?: () => void;
+  /*
+   * Closes panel on scroll if true
+   * values: window | ref | "all" | true
+   */
+  closeOnScroll?: any;
+  /*
+   * allows to un stack on scroll
+   */
+  ignoreBoundary?: boolean;
+  buttonClassName?: any;
 }
 
 // External libraries props shared between smart and dummy
@@ -164,7 +164,7 @@ export interface IDummyOwnProps {}
  *
  */
 export interface IHandlers {
-	onItemSelect?: ((item: TItem) => void) | undefined;
+  onItemSelect?: ((item: TItem) => void) | undefined;
 }
 
 export type IDummyProps = IDummyOwnProps & ISmartOwnStateToDummyProps & ISharedProps & IHandlers;

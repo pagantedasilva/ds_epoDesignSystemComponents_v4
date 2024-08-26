@@ -98,13 +98,13 @@ const myLightThemeUpload = require('./light_theme/backstopUpload');
 const allID = 'All';
 
 function getLabel(onReady, scenarios, compID) {
-	return scenarios.map(scenario => {
-		return {
-			onReadyScript: scenario.hasOwnProperty('onReadyScript') ? scenario.onReadyScript : onReady,
-			...scenario,
-			label: compID + scenario.label,
-		};
-	});
+  return scenarios.map((scenario) => {
+    return {
+      onReadyScript: scenario.hasOwnProperty('onReadyScript') ? scenario.onReadyScript : onReady,
+      ...scenario,
+      label: compID + scenario.label,
+    };
+  });
 }
 
 var allScenarios = [].concat(
@@ -237,63 +237,63 @@ var allScenarios = [].concat(
 const getComponentFilename = require('./allTestsFilename');
 
 const allBackstopTests = {
-	id: allID,
-	viewports: [
-		{
-			label: 'XS',
-			width: 320,
-			height: 480,
-		},
-		{
-			label: 'SM',
-			width: 576,
-			height: 667,
-			deviceScaleFactor: 2.0,
-			pageScaleFactor: 1.0,
-			mobile: true,
-			userAgent:
-				'Mozilla/5.0 (iPhone; CPU iPhone OS 11_0 like Mac OS X) AppleWebKit/604.1.38 (KHTML, like Gecko) Version/11.0 Mobile/15A372 Safari/604.1',
-		},
-		{
-			label: 'MD',
-			width: 768,
-			height: 1024,
-		},
-		{
-			label: 'LG',
-			width: 960,
-			height: 1280,
-			deviceScaleFactor: 1.0,
-			pageScaleFactor: 1.0,
-			mobile: true,
-			userAgent:
-				'Mozilla/5.0 (iPad; CPU iPad OS 11_0 like Mac OS X) AppleWebKit/604.1.34 (KHTML, like Gecko) Version/11.0 Mobile/15A5341f Safari/604.1',
-		},
-		{
-			label: 'XL2',
-			width: 1920,
-			height: 1080,
-		},
-	],
-	onBeforeScript: 'puppet/onBefore.js',
-	scenarios: allScenarios,
-	paths: {
-		bitmaps_reference: 'backstop_data/allThemeTests/bitmaps_reference',
-		bitmaps_test: 'backstop_data/allThemeTests/bitmaps_test',
-		engine_scripts: 'backstop_data/engine_scripts',
-		html_report: 'backstop_data/allThemeTests/html_report',
-		ci_report: 'backstop_data/allThemeTests/ci_report',
-		compare_data: 'backstop_data/allThemeTests/bitmaps_test/compare.json',
-	},
-	report: ['browser'],
-	engine: 'puppeteer',
-	engineOptions: {
-		args: ['--no-sandbox'],
-	},
-	asyncCaptureLimit: 5,
-	asyncCompareLimit: 100,
-	debug: false,
-	debugWindow: false,
+  id: allID,
+  viewports: [
+    {
+      label: 'XS',
+      width: 320,
+      height: 480,
+    },
+    {
+      label: 'SM',
+      width: 576,
+      height: 667,
+      deviceScaleFactor: 2.0,
+      pageScaleFactor: 1.0,
+      mobile: true,
+      userAgent:
+        'Mozilla/5.0 (iPhone; CPU iPhone OS 11_0 like Mac OS X) AppleWebKit/604.1.38 (KHTML, like Gecko) Version/11.0 Mobile/15A372 Safari/604.1',
+    },
+    {
+      label: 'MD',
+      width: 768,
+      height: 1024,
+    },
+    {
+      label: 'LG',
+      width: 960,
+      height: 1280,
+      deviceScaleFactor: 1.0,
+      pageScaleFactor: 1.0,
+      mobile: true,
+      userAgent:
+        'Mozilla/5.0 (iPad; CPU iPad OS 11_0 like Mac OS X) AppleWebKit/604.1.34 (KHTML, like Gecko) Version/11.0 Mobile/15A5341f Safari/604.1',
+    },
+    {
+      label: 'XL2',
+      width: 1920,
+      height: 1080,
+    },
+  ],
+  onBeforeScript: 'puppet/onBefore.js',
+  scenarios: allScenarios,
+  paths: {
+    bitmaps_reference: 'backstop_data/allThemeTests/bitmaps_reference',
+    bitmaps_test: 'backstop_data/allThemeTests/bitmaps_test',
+    engine_scripts: 'backstop_data/engine_scripts',
+    html_report: 'backstop_data/allThemeTests/html_report',
+    ci_report: 'backstop_data/allThemeTests/ci_report',
+    compare_data: 'backstop_data/allThemeTests/bitmaps_test/compare.json',
+  },
+  report: ['browser'],
+  engine: 'puppeteer',
+  engineOptions: {
+    args: ['--no-sandbox'],
+  },
+  asyncCaptureLimit: 5,
+  asyncCompareLimit: 100,
+  debug: false,
+  debugWindow: false,
 };
 
 module.exports = allBackstopTests;

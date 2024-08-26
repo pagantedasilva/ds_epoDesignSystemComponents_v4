@@ -4,10 +4,10 @@ export interface ISmartState {}
 
 // // Dummy and Smart shared props
 export interface ISharedOwnProps {
-	expanded?: boolean;
-	children?: any;
-	cover?: boolean;
-	layout?: 'relative' | 'fit-content' | 'default' | string;
+  expanded?: boolean;
+  children?: any;
+  cover?: boolean;
+  layout?: 'relative' | 'fit-content' | 'default' | string;
 }
 
 type ISharedExternalProps = AccordionProps & StatefulPanelProps; // External libraries props shared between smart and dummy
@@ -19,13 +19,13 @@ export type ISmartProps = ISmartOwnProps & ISharedProps & React.ComponentPropsWi
 // export type ISmartState = ISmartOwnState & ISmartOwnStateToDummyProps;
 
 export interface ISmartOwnProps {
-	// Props to pass and be only used by smart component
+  // Props to pass and be only used by smart component
 }
 
 // interface ISmartOwnState {} // State to be defined and used only inside smart component (i.e: to calculate other internal states and/or dummy props)
 
 export interface ISmartOwnStateToDummyProps {
-	// Smart state to be passed to dummy through its props
+  // Smart state to be passed to dummy through its props
 }
 
 // // Dummy Component types

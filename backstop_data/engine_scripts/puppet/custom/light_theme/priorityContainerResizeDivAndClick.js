@@ -1,6 +1,6 @@
-module.exports = async page => {
-	// execute frame setup
-	await require('./frameSetup')(page);
+module.exports = async (page) => {
+  // execute frame setup
+  await require('./frameSetup')(page);
 
 	await page.waitForSelector('div.resizable');
 	await page.evaluate(function() {

@@ -6,29 +6,29 @@ import { examplesJson, infoDescription } from './config/DocsConfig';
 import { IPropTypes, RadioGroup } from './RadioDoc';
 
 export default {
-	title: 'Forms/RadioGroup',
-	component: RadioGroup,
-	argTypes: argTypes,
-	args: {
-		story: 'prod',
-	},
-	parameters: {
-		...Decorator(Primary, ArgsTable, PRIMARY_STORY, examplesJson, infoDescription, argTypes),
-	},
+  title: 'Forms/RadioGroup',
+  component: RadioGroup,
+  argTypes: argTypes,
+  args: {
+    story: 'prod',
+  },
+  parameters: {
+    ...Decorator(Primary, ArgsTable, PRIMARY_STORY, examplesJson, infoDescription, argTypes),
+  },
 };
 
 export const PlaygroundLite = ({ size, ...args }: IPropTypes) => {
-	const [value, setValue] = useState('1');
-	const radioHandler = (e: any) => {
-		setValue(e.target.value);
-	};
-	return (
-		<div className="p-m">
-			<div style={{ minWidth: 500 }}>
-				<RadioGroup
-					{...args}
-					name="option"
-					/* items={[
+  const [value, setValue] = useState('1');
+  const radioHandler = (e: any) => {
+    setValue(e.target.value);
+  };
+  return (
+    <div className="p-m">
+      <div style={{ minWidth: 500 }}>
+        <RadioGroup
+          {...args}
+          name="option"
+          /* items={[
 						{
 							label: 'label 001',
 							value: '1',
@@ -44,11 +44,11 @@ export const PlaygroundLite = ({ size, ...args }: IPropTypes) => {
 							value: '3',
 						},
 					]} */
-					value={args.value || value}
-					size={size}
-					onChange={radioHandler}
-				></RadioGroup>
-			</div>
-		</div>
-	);
+          value={args.value || value}
+          size={size}
+          onChange={radioHandler}
+        ></RadioGroup>
+      </div>
+    </div>
+  );
 };

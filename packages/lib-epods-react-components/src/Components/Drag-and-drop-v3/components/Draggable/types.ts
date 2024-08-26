@@ -2,9 +2,9 @@ import { ReactNode } from 'react';
 import { UseDraggableArguments } from '@dnd-kit/core/dist/hooks/useDraggable';
 
 export enum Axis {
-	All,
-	Vertical,
-	Horizontal,
+  All,
+  Vertical,
+  Horizontal,
 }
 
 /**
@@ -13,18 +13,18 @@ export enum Axis {
  * ----------------------------------
  */
 export interface ISharedOwnProps {
-	/**
-	 * Arguments for the 'useDroppable' hook
-	 */
-	useDraggableArguments: UseDraggableArguments;
-	/**
-	 * Direction in which drag is allowed
-	 */
-	axis?: Axis;
-	/**
-	 * Content of the droppable area
-	 */
-	children?: ReactNode;
+  /**
+   * Arguments for the 'useDroppable' hook
+   */
+  useDraggableArguments: UseDraggableArguments;
+  /**
+   * Direction in which drag is allowed
+   */
+  axis?: Axis;
+  /**
+   * Content of the droppable area
+   */
+  children?: ReactNode;
 }
 
 type ISharedProps = ISharedOwnProps;
@@ -63,5 +63,5 @@ export interface IDummyOwnProps {}
  * ---------------------------------
  */
 export interface IHandlers {
-	// onChangeHandler: SelectProps['onChange'];
+  // onChangeHandler: SelectProps['onChange'];
 }

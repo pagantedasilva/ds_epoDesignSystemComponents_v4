@@ -1,0 +1,41 @@
+import { State } from 'baseui/slider';
+import React, { FC } from 'react';
+import { Slider as BaseSlider } from '../index';
+import { SliderProps } from '../types';
+
+export interface IPropTypes extends SliderProps {
+  /**
+   * Value of the slider
+   */
+  value: number[];
+  /**
+   * The minimum allowed value of the slider. Cannot not be bigger than max.
+   */
+  min?: number;
+  /**
+   * The maximum allowed value of the slider. Cannot not be smaller than min.
+   */
+  max?: number;
+  /**
+   * The granularity the slider can step through value
+   */
+  step?: number;
+  /**
+   * Renders component in disabled state
+   */
+  disabled?: boolean;
+  /**
+   * Calls a onChange event
+   */
+  onChange?: (e: State) => any;
+  /**
+   * Calls a onChange event (range values)
+   */
+  onFinalChange?: (e: State) => any;
+}
+
+export const Slider: FC<IPropTypes> = (props) => {
+  return <BaseSlider {...props} />;
+};
+
+export default React.memo(Slider);

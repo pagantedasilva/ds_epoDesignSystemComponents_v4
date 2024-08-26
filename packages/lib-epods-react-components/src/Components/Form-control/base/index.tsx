@@ -4,9 +4,9 @@ import { withOverrides } from '../../../Utilities/hoc/withOverrides';
 import { BaseComponentStyling } from './BaseComponentStyling';
 
 export const BaseComponentFormControl = (props: BaseUIFormControlProps) => {
-	const { children, ...rest } = props;
+  const { children, ...rest } = props;
 
-	return <BaseUIFormControl {...rest}>{children}</BaseUIFormControl>;
+  return <BaseUIFormControl {...rest}>{children}</BaseUIFormControl>;
 };
 
 export const FormControl = withOverrides<BaseUIFormControlProps>(BaseComponentFormControl, BaseComponentStyling as any);

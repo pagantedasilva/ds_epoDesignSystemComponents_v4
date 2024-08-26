@@ -3,9 +3,19 @@
 :root ::part(epo-breadcrumbs-#{$version}) {
 	--epods--breadcrumbs-base-font: var(--epods--font-base);
 	--epods--breadcrumbs-base-font-color: var(--epods--color-text-primary-action);
+	--epods--breadcrumbs-base-font-color-hover: var(--epods--color-text-primary-action);
+	--epods--breadcrumbs-base-font-color-active: var(--epods--color-text-primary);
+	--epods--breadcrumbs-base-font-link-height: var(--epods--line-height-h4);
 	--epods--breadcrumbs-base-font-size: var(--epods--font-size-p);
-	--epods--breadcrumbs-base-font-height: var(--epods--line-height-h3);
-
+	--epods--breadcrumbs-base-font-height: var(--epods--line-height-p);
+	
 	--epods--breadcrumbs-separator-margin: var(--epods--space-inset-xs2);
 	--epods--breadcrumbs-separator-color: var(--epods--color-text-ds-dark);
+	
+	--epods--breadcrumbs-hover-color: var(--epods--color-link-text-hover);
+	
+	--epods--breadcrumbs-icon-color: var(--epods--color-text-ds-blue);
+	--epods--breadcrumbs-icon-color-hover: var(--epods--color-text-primary-action);
+
+	--epods--breadcrumbs-last-item-font: var(--epods--font-base);
 }

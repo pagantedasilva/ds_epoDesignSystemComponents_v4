@@ -1,3 +1,3 @@
 export const ProgressBar = {
-	progressbarTrackFill: '#333333',
+  progressbarTrackFill: '#333333',
 };

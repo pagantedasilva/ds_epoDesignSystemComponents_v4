@@ -1,0 +1,22 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`Badge Component Tests has snapshot render successfully 1`] = `
+<div>
+  <span
+    backgroundcolor="var(--epods--color-corporate-cool-grey-87)"
+    bordercolor="var(--epods--color-corporate-cool-grey-15)"
+    borderradius="pill"
+    borderstyle="solid"
+    borderwidth="0px"
+    class=""
+    data-epo="epo-badge-30x"
+    font-size="regular"
+    font-weight="regular"
+    textcolor="var(--epods--color-corporate-cool-grey-15)"
+  >
+    <div>
+      This is a div to test snapshots of the Badge component.
+    </div>
+  </span>
+</div>
+`;

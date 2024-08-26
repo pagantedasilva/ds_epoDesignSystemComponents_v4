@@ -1,19 +1,32 @@
 /* Slider */
-[data-epo='epo-slider-#{$version}'],
-:root ::part(epo-slider-#{$version}) {
-	--epods-slider-trackHeight: 4px;
-	--epods-slider-thumbValueTop: -24px;
-	--epods-slider-trackPaddingBottom: 7px;
-	--epods-slider-thumbCircleWidh: 40px;
-	--epods-slider-thumbCircleHeight: 40px;
-	--epods--slider--thumb-height: 24px;
-	--epods--slider--thumb-width: 17px;
-	--epods--slider--inner-thumb-width: 1px;
-	--epods--slider--inner-thumb-height: 10px;
+[epo-theme='corporate'] [data-epo='epo-slider-#{$version}'],
+:root [epo-theme='corporate'] ::part(epo-slider-#{$version}) {
+  --epods-slider-trackHeight: 4px;
+  --epods-slider-thumbValueTop: -24px;
+  --epods-slider-trackPaddingBottom: 7px;
+  --epods-slider-thumbCircleWidh: 40px;
+  --epods-slider-thumbCircleHeight: 40px;
+  --epods--slider--thumb-height: 24px;
+  --epods--slider--thumb-defaultModeWidth: 24px;
+  --epods--slider--thumb-rangeModeWidth: 12px;
+  --epods--slider--inner-thumb-width: 2px;
+  --epods--slider--inner-thumb-height: 10px;
 
-	@media screen and (min-width: $epo-laptop-xl2) {
-		--epods-slider-trackPaddingBottom: 8px;
-		--epods-slider-thumbCircleWidh: 32px;
-		--epods-slider-thumbCircleHeight: 32px;
-	}
+  --epods--slider--trackActiveBackgroundColor: var(--epods--color-corporate-primary-blue-40);
+  --epods--slider--trackInactiveBackgroundColor: var(--epods--color-corporate-cool-grey-87);
+  --epods--slider--innerThumbColor: var(--epods--color-corporate-cool-grey-60);
+  --epods--slider--splittingThumbBorderRadius: 0px;
+  --epods--slider--thumbBorderRadius: 4px;
+  --epods--slider--thumbValueColor: var(--epods--color-corporate-cool-grey-15);
+  --epods--slider--thumbValueFontSize: var(--epods--font-size-c6);
+  --epods--slider--thumbValueLineHeight: 18px;
+  --epods--slider--tickFontSize: 12px;
+  --epods--slider--tickLineHeight: 18px;
+  --epods--slider--thumbShadow: 0px 3px 8px rgba(0, 0, 0, 0.2);
+
+  @media screen and (min-width: $epo-laptop-xl2) {
+    --epods-slider-trackPaddingBottom: 8px;
+    --epods-slider-thumbCircleWidh: 32px;
+    --epods-slider-thumbCircleHeight: 32px;
+  }
 }

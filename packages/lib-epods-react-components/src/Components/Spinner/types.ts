@@ -1,7 +1,7 @@
 import { BaseCustomProps } from '../../Utilities/types/SharedProps';
 
 export type themeOptions = {
-	[key: string]: string;
+  [key: string]: string;
 };
 
 /**
@@ -10,22 +10,22 @@ export type themeOptions = {
  * ----------------------------------
  */
 export interface ISharedOwnProps {
-	/**
-	 * Size attribute.
-	 */
-	size?: 'small' | 'medium' | 'large';
-	/**
-	 * Theme attribute.
-	 */
-	theme?: 'default' | 'warning' | 'success' | 'error' | 'inherit';
-	customSize?: string;
-	customWidth?: string;
-	customTrackColor?: string;
-	customActiveColor?: string;
-	/**
-	 * Show/hide loading label text.
-	 */
-	loadingText?: boolean;
+  /**
+   * Size attribute.
+   */
+  size?: 'small' | 'medium' | 'large';
+  /**
+   * Theme attribute.
+   */
+  theme?: 'default' | 'warning' | 'success' | 'error' | 'inherit';
+  customSize?: string;
+  customWidth?: string;
+  customTrackColor?: string;
+  customActiveColor?: string;
+  /**
+   * Show/hide loading label text.
+   */
+  loadingText?: boolean;
 }
 
 export type ISharedExternalProps = {}; // External libraries props shared between smart and dummy
@@ -67,5 +67,5 @@ export interface IDummyOwnProps {}
  * ---------------------------------
  */
 export interface IHandlers {
-	// onChangeHandler: SelectProps['onChange'];
+  // onChangeHandler: SelectProps['onChange'];
 }

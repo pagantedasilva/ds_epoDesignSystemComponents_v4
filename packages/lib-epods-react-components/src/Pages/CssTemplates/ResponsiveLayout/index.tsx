@@ -5,5 +5,5 @@ import { View } from './view';
 export type ResponsiveLayoutProps = Omit<ISmartProps, 'css'>;
 
 export const ResponsiveLayout = forwardRef<HTMLDivElement, ResponsiveLayoutProps>((props, ref) => {
-	return <View {...props} ref={ref} />;
+  return <View {...props} ref={ref} />;
 });

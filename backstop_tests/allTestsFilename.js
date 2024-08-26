@@ -5,39 +5,39 @@ const components = ['appNumber', 'badge'];
 // bsTestsScenarios['appNumber'].scenarios;
 
 const bsTestsScenarios = {
-	appNumber: [
-		{
-			id: 'Applicationumber visual dark tests',
-			scenarios: [
-				{ label: 'open dropdown button', selectors: 'bla', url: 'test' },
-				{ label: 'open dropdown button 2', selectors: 'bla', url: 'test' },
-			],
-		},
-		{
-			id: 'Applicationumber visual light tests',
-			scenarios: [
-				{ label: 'open dropdown button', selectors: 'bla', url: 'test' },
-				{ label: 'open dropdown button 2', selectors: 'bla', url: 'test' },
-			],
-		},
-	],
-	badge: {
-		id: 'Badge visual light tests',
-		scenarios: ['different themes'],
-	},
+  appNumber: [
+    {
+      id: 'Applicationumber visual dark tests',
+      scenarios: [
+        { label: 'open dropdown button', selectors: 'bla', url: 'test' },
+        { label: 'open dropdown button 2', selectors: 'bla', url: 'test' },
+      ],
+    },
+    {
+      id: 'Applicationumber visual light tests',
+      scenarios: [
+        { label: 'open dropdown button', selectors: 'bla', url: 'test' },
+        { label: 'open dropdown button 2', selectors: 'bla', url: 'test' },
+      ],
+    },
+  ],
+  badge: {
+    id: 'Badge visual light tests',
+    scenarios: ['different themes'],
+  },
 };
 
 function getComponentId(componentName) {
-	return bsTestsScenarios[componentName].id;
+  return bsTestsScenarios[componentName].id;
 }
 
 // function getScenarioLabel = (component: String) => {}
 
 module.exports = {
-	getComponentId,
-	// baseUrl: 'https://pages.git.epo.org/web/ds_epoDesignSystemComponents/', //PROD
-	baseUrl: 'https://designsystem.internal.epo.org/sites/storybook-v3/', //EXTERNAL
-	// baseUrl: 'http://localhost:59922/', //local
+  getComponentId,
+  // baseUrl: 'https://pages.git.epo.org/web/ds_epoDesignSystemComponents/', //PROD
+  baseUrl: 'https://designsystem.internal.epo.org/sites/storybook-v3/', //EXTERNAL
+  // baseUrl: 'http://localhost:59922/', //local
 };
 
 /*

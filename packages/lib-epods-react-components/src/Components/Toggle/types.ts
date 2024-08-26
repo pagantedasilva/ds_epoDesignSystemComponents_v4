@@ -9,20 +9,20 @@ export type Size = 'mini' | 'compact' | 'default' | 'large';
  */
 // Custom props shared between smart and dummy
 export interface ISharedOwnProps {
-	innerLabels?: [string, string];
-	/**
-	 * Defines the size of the component based on a list of presets
-	 */
-	toggleSize?: Size;
+  innerLabels?: [string, string];
+  /**
+   * Defines the size of the component based on a list of presets
+   */
+  toggleSize?: Size;
 }
 
 // External libraries props shared between smart and dummy
 type ISharedExternalProps = CheckboxProps;
 
 type ISharedProps = ISharedOwnProps &
-	BaseCustomProps &
-	BaseCustomFormProps &
-	Omit<Omit<Omit<React.ComponentProps<'input'>, 'value'>, 'ref'>, 'enterKeyHint'>;
+  BaseCustomProps &
+  BaseCustomFormProps &
+  Omit<Omit<Omit<React.ComponentProps<'input'>, 'value'>, 'ref'>, 'enterKeyHint'>;
 
 /**
  * ---------------------------------
@@ -58,5 +58,5 @@ export interface IDummyOwnProps {}
  * ---------------------------------
  */
 export interface IHandlers {
-	// onChangeHandler: SelectProps['onChange'];
+  // onChangeHandler: SelectProps['onChange'];
 }

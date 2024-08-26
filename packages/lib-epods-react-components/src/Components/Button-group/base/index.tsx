@@ -4,9 +4,9 @@ import { withOverrides } from '../../../Utilities/hoc/withOverrides';
 import { BaseComponentStyling } from './BaseComponentStyling';
 
 const BaseComponentButtonGroup = (props: BaseUIButtonGroupProps) => {
-	const { children, ...rest } = props;
+  const { children, ...rest } = props;
 
-	return <BaseUiButtonGroup {...rest}>{children}</BaseUiButtonGroup>;
+  return <BaseUiButtonGroup {...rest}>{children}</BaseUiButtonGroup>;
 };
 
 export const ButtonGroup = withOverrides<BaseUIButtonGroupProps>(BaseComponentButtonGroup, BaseComponentStyling as any);
