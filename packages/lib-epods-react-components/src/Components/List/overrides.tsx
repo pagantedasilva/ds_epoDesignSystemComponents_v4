@@ -21,7 +21,7 @@ export const RenderBasicItemsList = (item: TItem & { size: any; isCustom: boolea
 		enhancer = (
 			<MIcon
 				icon={item.icon}
-				size="var(--epods--icon-size-small)"
+				size="var(--epods--icon-small)"
 				color={item.colorIcon ? item.colorIcon : 'var(--epods--color-text-primary)'}
 				title={item.icon}
 				className={css({
@@ -103,7 +103,7 @@ export const RenderBasicItemsList = (item: TItem & { size: any; isCustom: boolea
 							</div>
 						</div>
 						{hasListSubItems(item) && (
-							<MIcon icon="navigate_next" size="var(--epods--icon-size-small)" title="navigate_next" />
+							<MIcon icon="navigate_next" size="var(--epods--icon-small)" title="navigate_next" />
 						)}
 						{item.subItemContent && (
 							<div
@@ -116,7 +116,7 @@ export const RenderBasicItemsList = (item: TItem & { size: any; isCustom: boolea
 									content={item.subItemContent}
 									placement={item.subItemPosition}
 								>
-									<Button />
+									<Button aria-label='Subitem Button' />
 								</StatefulPopover>
 							</div>
 						)}

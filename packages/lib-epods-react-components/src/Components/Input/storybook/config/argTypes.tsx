@@ -162,7 +162,7 @@ export const argTypes = {
         table: {
             category: 'Theme and layout',
             type: {
-                summary: '"mini" | "compact" | "default"',
+                summary: '"mini" | "compact" | "default" | "large"',
             },
             defaultValue: {
                 summary: 'default',
@@ -170,7 +170,7 @@ export const argTypes = {
         },
         control: {
             type: 'select',
-            options: ['mini', 'compact', 'default']
+            options: ['mini', 'compact', 'default', 'large']
         },
         defaultValue: 'default'
     },

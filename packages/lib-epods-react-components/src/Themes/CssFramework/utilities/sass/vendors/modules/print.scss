@@ -1,0 +1,33 @@
+@charset 'UTF-8';
+
+@import '../../../../abstracts/breakpoints', '../../../../abstracts/mixins';
+
+@media print {
+	.print\:hidden {
+		display: none;
+	}
+
+	.print-show {
+		display: block;
+	}
+
+	.print-hide {
+		display: none;
+	}
+
+	.keyboard-shortcuts-list {
+		> ul {
+			display: grid;
+			grid-template-columns: repeat(auto-fit, minmax(440px, 1fr));
+			gap: 1.1em;
+
+			& > li {
+				border-bottom: 1px solid rgb(219, 219, 219);
+			}
+
+			& li i {
+				display: none;
+			}
+		}
+	}
+}

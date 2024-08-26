@@ -7,7 +7,7 @@ export interface ISmartState {}
 // Dummy and Smart shared props
 export interface ISharedOwnProps {}
 
-export type TIconSource = 'SVG' | 'ICON' | 'BASE64';
+export type TIconSource = 'SVG' | 'ICON';
 
 export interface ProjectData {
 	/**
@@ -19,17 +19,17 @@ export interface ProjectData {
 	 */
 	label: string;
 	/**
-	 * Icon name or BASE64 string associated with the project
+	 * Icon name associated with the project
 	 */
-	icon: string;
+	icon?: string;
 	/**
-	 * Type of the icon source ('SVG' | 'ICON' | 'BASE64')
+	 * Type of the icon source ('SVG' | 'ICON')
 	 */
 	iconSource: TIconSource;
 	/**
 	 * URL associated with the project
 	 */
-	url?: string;
+	url: string;
 }
 
 export interface ISharedExternalProps {
@@ -42,6 +42,25 @@ export interface ISharedExternalProps {
 	 * This Z-index should be higher than the container of the component
 	 */
 	dragOverlayZIndex?: number;
+	/**
+	 * Enables AppSwitcher position persistency
+	 * Will store the positioning of the drag & drop into LocalStorage
+	 */
+	hasLocalStoragePersistency?: boolean;
+	/**
+	 * Key name for LocalStorage persistency
+	 */
+	localStorageKey?: string;
+	/**
+	 * List of applications to be displayed on the AppSwitcher
+	 * Populating this prop will remove the default applications
+	 */
+	applications?: ProjectData[];
+	/**
+	 * Map of icons to display in applications
+	 * Add this map if the icon for your applications is not within the DS
+	 */
+	iconography?: Record<string, string>;
 	/**
 	 * Event triggered once a drag and drop is finished.
 	 * Updated state of the ProjectData (Order of the applications)

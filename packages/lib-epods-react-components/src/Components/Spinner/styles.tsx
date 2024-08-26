@@ -9,15 +9,15 @@ export const activePathThemes: themeOptions = {
 };
 
 export const presetSizes = {
-	small: '14px',
-	medium: '32px',
-	large: '40px',
+	small: 'var(--epods--spinner-small-size)',
+	medium: 'var(--epods--spinner-medium-size)',
+	large: 'var(--epods--spinner-large-size)',
 };
 
 export const presetBorderSizes = {
-	small: '2px',
-	medium: '4px',
-	large: '6px',
+	small: 'var(--epods--spinner-small-border)',
+	medium: 'var(--epods--spinner-medium-border)',
+	large: 'var(--epods--spinner-large-border)',
 };
 
 export const spinnerContainerStyle = {

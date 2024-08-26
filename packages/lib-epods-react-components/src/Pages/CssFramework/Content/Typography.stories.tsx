@@ -1,6 +1,5 @@
 import React from 'react';
 
-import { Title, Subtitle, Description, Primary, ArgsTable, Stories, PRIMARY_STORY } from '@storybook/addon-docs/blocks';
 export default {
 	title: 'CssFramework/Content',
 	parameters: {
@@ -47,7 +46,7 @@ export const Typography = () => {
                 border-width: 2px;
             }
             .highlight {
-				line-height: var(--epods--line-height-base-p);
+				line-height: var(--epods--line-height-p);
                 padding: 10px;
                 margin-bottom: 10px;
                 background-color: var(--epods--color-brand-light);

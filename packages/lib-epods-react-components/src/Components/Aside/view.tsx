@@ -262,6 +262,7 @@ export const Aside: React.FC<IDummyProps> = ({
                     onPinModeChanged && onPinModeChanged(event, !isPinned);
                   }}
                   iconBefore="pin"
+                  aria-label="Pin Button"
                 />
               )}
               {closeable && (
@@ -273,6 +274,7 @@ export const Aside: React.FC<IDummyProps> = ({
                   }}
                   theme="toggle-phantom"
                   iconBefore="close"
+                  aria-label="Close Button"
                 />
               )}
             </div>

@@ -1,0 +1,58 @@
+const path = require('path');
+
+// Export a function. Accept the base config as the only param.
+module.exports = {
+	// opt in webpack5 (https://gist.github.com/shilman/8856ea1786dcd247139b47b270912324?ref=storybook-blog#upgrade)
+	core: {
+		builder: 'webpack5',
+	},
+	stories: [
+		'../src/Components/**/*.@(pg|docs|drupal).stories.@(tsx|mdx)',
+	],
+
+	addons: [
+		'@storybook/addon-links',
+		'@storybook/addon-viewport',
+		'@storybook/addon-a11y',
+		'@storybook/addon-docs',
+		'@storybook/addon-essentials',
+		'@whitespace/storybook-addon-html',
+		'@storybook/addon-storysource',
+		'storybook-dark-mode',
+		'storybook-addon-themes',
+		'@storybook/addon-queryparams',
+		"storybook-custom-theme-switcher",
+		'storybook-addon-designs',
+		{
+			name: '@storybook/addon-postcss',
+			options: {
+				postcssLoaderOptions: {
+					implementation: require('postcss'),
+				},
+			},
+		},
+	],
+
+	webpackFinal: async (config, { configType }) => {
+		// `configType` has a value of 'DEVELOPMENT' or 'PRODUCTION'
+		// You can change the configuration based on that.
+		// 'PRODUCTION' is used when building the static version of storybook.
+
+		config.optimization = {
+			minimize: false,
+			minimizer: [],
+		};
+		// Make whatever fine-grained changes you need
+		config.module.rules.push({
+			test: /\.scss$/,
+			use: ['style-loader', 'css-loader', 'sass-loader'],
+			include: path.resolve(__dirname, '../'),
+		});
+
+		// Return the altered config
+		return config;
+	},
+	core: {
+		builder: 'webpack5',
+	},
+};

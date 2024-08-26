@@ -16,6 +16,10 @@
 	--epods--font-secondary-semibold: 'sourcesanspro-semibold', Lato, 'Lucida Grande', Tahoma, sans-serif;
 	--epods--font-secondary-bold: 'sourcesanspro-bold', Lato, 'Lucida Grande', Tahoma, sans-serif;
 
+	--epods--font-base: var(--epods--font-secondary);
+	--epods--font-base-semibold: var(--epods--font-secondary-semibold);
+	--epods--font-base-bold: var(--epods--font-secondary-bold);
+
 	/***/
 	/* Font Family Droid_Sans_Mono */
 	--epods--font-code: 'droidsansmono', monospace;
@@ -33,6 +37,8 @@
 	--epods--color-text-inverted: var(--epods--color-grey-0);
 	--epods--color-text-ds-blue: var(--epods--color-bluegrey-500);
 	--epods--color-text-ds-dark: var(--epods--color-bluegrey-800);
+	--epods--color-text-label: var(--epods--color-grey-950);
+	--epods--color-text-caption: var(--epods--color-grey-950);
 
 	/* Borders */
 	--epods--color-border: var(--epods--color-bluegrey-500);
@@ -128,9 +134,11 @@
 	--epods--color-text-button-tertiary: var(--epods--color-bluegrey-700);
 	--epods--color-text-button-tertiary-hover: var(--epods--color-bluegrey-700);
 	--epods--color-text-button-tertiary-active: var(--epods--color-bluegrey-800);
+	--epods--color-text-button-toggle: var(--epods--color-bluegrey-700);
 	--epods--color-text-button-toggle-hover: var(--epods--color-bluegrey-800);
 	--epods--color-text-button-toggle-active: var(--epods--color-blue-900);
 	--epods--color-text-button-tertiary-disabled: var(--epods--color-bluegrey-200); // also for toggle
+	--epods--color-text-button-toggle-disabled: var(--epods--color-bluegrey-200); // also for toggle
 
 	/* Badge colors */
 	--epods--color-bg-badge-red: var(--epods--color-red-900);
@@ -202,11 +210,7 @@
 	/* Skeleton colors
 	bad name conventions 
 	 */
-	--epods--skeleton-background: linear-gradient(
-		99deg,
-		var(--epods--color-grey-100) 0%,
-		var(--epods--color-grey-200) 100%
-	);
+	--epods--skeleton-background: linear-gradient(99deg, var(--epods--color-grey-100) 0%, var(--epods--color-grey-200) 100%);
 
 	/*
 	OLD VARIABLES
@@ -347,4 +351,9 @@
 	--epods--list-item-hover-border: 1px solid var(--epods--color-border-active);
 	--epods--list-item-transparent-border: 1px solid transparent;
 	--epods--list-item-border-radius: var(--epods--border-radius);
+
+	/**
+	Close Button
+	*/
+	--epods--closebutton-size: 24px;
 }

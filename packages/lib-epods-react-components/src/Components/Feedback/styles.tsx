@@ -24,23 +24,23 @@ export const snackbarColor = (
 
 	if (kind === 'positive') {
 		return {
-			backgroundColor: $theme.colors.toastPositiveBackground,
-			...borderColor($theme.feedback.borderColorPositive),
+			backgroundColor: 'var(--epods--color-signal-success-bg)',
+			...borderColor('var(--epods--color-signal-success-border)'),
 		};
 	} else if (kind === 'warning') {
 		return {
-			backgroundColor: $theme.colors.toastWarningBackground,
-			...borderColor($theme.feedback.borderColorWarning),
+			backgroundColor: 'var(--epods--color-signal-warning-bg)',
+			...borderColor('var(--epods--color-signal-warning-border)'),
 		};
 	} else if (kind === 'negative') {
 		return {
-			backgroundColor: $theme.colors.toastNegativeBackground,
-			...borderColor($theme.feedback.borderColorNegative),
+			backgroundColor: 'var(--epods--color-signal-error-bg)',
+			...borderColor('var(--epods--color-signal-error-border)'),
 		};
 	} else {
 		return {
-			backgroundColor: $theme.colors.toastInfoBackground,
-			...borderColor($theme.feedback.borderColorInfo),
+			backgroundColor: 'var(--epods--color-signal-info-bg)',
+			...borderColor('var(--epods--color-signal-info-border)'),
 		};
 	}
 };
@@ -55,12 +55,15 @@ export const snackbarBaseStyle = (
 		maxWidth: '100%',
 		height: 'auto',
 		flex: '1',
-		...borderRadius('var(--epods--border-radius)'),
-		...borderWidth('var(--epods--border-width)'),
+		...borderRadius('var(--epods--feddback-border-radius)'),
+		borderTopWidth: 'var(--epods--feedback-border-width-top)',
+		borderBottomWidth: 'var(--epods--feedback-border-width-bottom)',
+		borderLeftWidth: 'var(--epods--feedback-border-width-left)',
+		borderRightWidth: 'var(--epods--feedback-border-width-right)',
 		borderStyle: 'solid',
 
 		boxShadow: displayBlock ? 'none' : 'var(--epods--box-shadow-forth-bottom)',
-		alignItems: 'center',
+		alignItems: 'var(--epods--feedback-align-items)',
 		fontFamily: 'var(--epods--font-base)',
 		fontSize: 'var(--epods--feedback-text-font-size)',
 		lineHeight: 'var(--epods--feedback-static-text-line-height)',
@@ -83,6 +86,7 @@ export const snackbarTitleStyle = {
 	color: 'var(--epods--color-text-primary)',
 	marginRight: 'var(--epods--feedback-title-margin)',
 	lineHeight: 'var(--epods--feedback-static-text-line-height)',
+	display: 'var(--epods--feedback-title-diaplay-mode)'
 };
 
 export const snackbarIconStyle = {
@@ -91,12 +95,20 @@ export const snackbarIconStyle = {
 	color: 'var(--epods--color-text-primary)',
 	display: 'flex',
 	alighItems: 'center',
+	alignSelf: 'var(--epods--feedback-align-items)'
 };
 
 export const staticBodyContentStyle = {
 	flexShrink: 0,
 	color: 'var(--epods--color-text-primary)',
-};
+} as any;
+
+export const staticBodyContentStyleBlock = {
+	width: '100%',
+    justifyContent: 'end',
+    display: 'flex',
+    margintop: '16px',
+}
 
 export const fluidBodyContentStyle = {
 	flex: 1,
@@ -118,7 +130,8 @@ export const snackbarBodyStyle = {
 	display: 'flex',
 	alignItems: 'center',
 	color: 'var(--epods--color-text-primary)',
-};
+	flexWrap: 'wrap'
+} as any;
 
 export const snackbarLinkStyle = {
 	color: 'var(--epods--color-signal-info-icon)',

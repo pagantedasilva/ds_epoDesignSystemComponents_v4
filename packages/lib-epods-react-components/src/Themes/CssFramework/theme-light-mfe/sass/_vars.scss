@@ -14,6 +14,11 @@
 	--epods--font-secondary-semibold: 'sourcesanspro-semibold', Lato, 'Lucida Grande', Tahoma, sans-serif;
 	--epods--font-secondary-bold: 'sourcesanspro-bold', Lato, 'Lucida Grande', Tahoma, sans-serif;
 
+
+	--epods--font-base: var(--epods--font-secondary);
+	--epods--font-base-semibold: var(--epods--font-secondary-semibold);
+	--epods--font-base-bold: var(--epods--font-secondary-bold);
+	
 	/***/
 	/* Font Family Droid_Sans_Mono */
 	--epods--font-code: 'droidsansmono', monospace;
@@ -337,4 +342,17 @@
 	Text Editor // CKEditor
 	*/
 	--epods--color-ckeditor-toolbar: var(--epods--color-bluegrey-600);
+
+	/**
+	Lists
+	*/
+	--epods--list-item-default-border: 1px solid transparent;
+	--epods--list-item-hover-border: 1px solid var(--epods--color-border-active);
+	--epods--list-item-transparent-border: 1px solid transparent;
+	--epods--list-item-border-radius: var(--epods--border-radius);
+
+	/**
+	Close Button
+	*/
+	--epods--closebutton-size: 24px;
 }

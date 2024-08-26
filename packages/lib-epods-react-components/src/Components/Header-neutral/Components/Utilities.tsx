@@ -46,6 +46,8 @@ const Utilities: React.FunctionComponent<IUtilities & IActiveCanvas> = ({
                 type: extraIcon.type,
                 isActive: extraIcon.isActive,
                 label: extraIcon.label,
+                dataMatomoId: extraIcon.dataMatomoId,
+                matomoId: extraIcon.matomoId
             }));
 
             utilities = [...extraUtilitiesIcons];
@@ -57,7 +59,8 @@ const Utilities: React.FunctionComponent<IUtilities & IActiveCanvas> = ({
                 type: ActiveSideCanvas.SECOND_WINDOW, 
                 icon: 'window_expand', 
                 onClickCallback: onClickEnable2ndWindow,
-                matomoId: 'ds-header-second-window-button'
+                matomoId: 'ds-header-second-window-button',
+                dataMatomoId: ""
             }]
         }
 
@@ -67,7 +70,8 @@ const Utilities: React.FunctionComponent<IUtilities & IActiveCanvas> = ({
                 type: ActiveSideCanvas.HELP, 
                 icon: 'help', 
                 onClickCallback: onClickEnableHelp,
-                matomoId: 'ds-header-help-button'
+                matomoId: 'ds-header-help-button',
+                dataMatomoId: ""
             }]
         }
 
@@ -77,7 +81,8 @@ const Utilities: React.FunctionComponent<IUtilities & IActiveCanvas> = ({
                 type: ActiveSideCanvas.SETTINGS, 
                 icon: 'settings', 
                 onClickCallback: onClickEnableSettings,
-                matomoId: 'ds-header-settings-button'
+                matomoId: 'ds-header-settings-button',
+                dataMatomoId: ""
             }]
         }
 
@@ -87,7 +92,8 @@ const Utilities: React.FunctionComponent<IUtilities & IActiveCanvas> = ({
                 type: ActiveSideCanvas.APP_SWITCHER, 
                 icon: 'apps', 
                 onClickCallback: onClickEnableAppSwitcher,
-                matomoId: 'ds-header-app-switcher-button'
+                matomoId: 'ds-header-app-switcher-button',
+                dataMatomoId: ""
             }]
         }
 
@@ -137,14 +143,14 @@ const Utilities: React.FunctionComponent<IUtilities & IActiveCanvas> = ({
             />
         </DropdownButton>
         <div className={classname}>
-            {utilitiesButtons().map(({ type, icon, onClickCallback, isActive, matomoId }, index) => {
+            {utilitiesButtons().map(({ type, icon, onClickCallback, isActive, matomoId, dataMatomoId = '' }, index) => {
                 return <Button className={iconContainerClassname}
                     isSelected={isActive ? isActive() : isSelectedInternalButton(type)}
                     onClick={(event) => {
                         onClickCallback && onClickCallback(event);
                     }}
                     id={matomoId}
-                    data-matomo={icon}
+                    data-matomoUtilityButtonName={dataMatomoId}
                     key={""+type+index}
                     tabIndex={0}
                     theme="tertiary-phantom"
