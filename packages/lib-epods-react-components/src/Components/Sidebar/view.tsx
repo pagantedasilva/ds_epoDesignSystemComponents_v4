@@ -22,7 +22,7 @@ export const CustomSidebar: React.FC<IDummyProps> = ({
   asOverlay = false,
   expandAsOverlay = false,
   onlyExpandOnClick = false,
-  autoFocusExpandButton = true,
+  autoFocusExpandButton = false,
   onChange,
   size = 'default',
   ...rest
@@ -61,6 +61,13 @@ export const CustomSidebar: React.FC<IDummyProps> = ({
       }
       onChange && onChange({ isCollapsed: isContentPushed, ...event });
     }
+
+    /**
+     * Triggers the onIsCollapsedChange to listen the state externally
+     */
+    onIsCollapsedChange && onIsCollapsedChange(isCollapsed);
+    setFocusOnPinButton()
+
   };
 
   const onMouseEnter = (event: any) => {
@@ -79,7 +86,7 @@ export const CustomSidebar: React.FC<IDummyProps> = ({
     }
   };
 
-  useDidUpdateEffect(() => {
+  const setFocusOnPinButton = () => {
     const expandButtonElement = collapseButton.current?.childNodes[0] as HTMLElement | null;
 
     if (!autoFocusExpandButton) return;
@@ -93,7 +100,18 @@ export const CustomSidebar: React.FC<IDummyProps> = ({
         (expandButtonElement.childNodes[0] as HTMLElement).focus();
       }
     }
-    onIsCollapsedChange && onIsCollapsedChange(isCollapsed);
+  }
+
+  const isInitialRender = React.useRef(true);
+
+  useEffect(() => {
+    if (isInitialRender.current || !autoFocusExpandButton) {
+      // If it's the initial render, skip the effect
+      isInitialRender.current = false;
+      return;
+    }
+
+    setFocusOnPinButton();
   }, [isCollapsed]);
 
   useEffect(() => {
@@ -169,10 +187,7 @@ export const CustomSidebar: React.FC<IDummyProps> = ({
                   asOverlay={asOverlay}
                   as="button"
                   icon={iconNavigation}
-                  onClick={() => {
-                    setIsCollapsed(!isCollapsed);
-                    setIsHoverActive(false);
-                  }}
+                  onClick={onClickPinButton}
                   aria-pressed={isCollapsed}
                   aria-label="collapse"
                   data-epo="epo-sidebar-collapse"
