@@ -38,3 +38,9 @@
 		}
 	}
 }
+
+[data-baseweb='chip-list'] {
+	button[data-baseweb='tab'] {
+		flex-shrink: 0;
+	}
+}

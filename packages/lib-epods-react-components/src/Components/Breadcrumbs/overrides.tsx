@@ -12,18 +12,18 @@ export const overrides = (props: ISmartProps) => {
   const { collapse, ...rest } = props;
   return {
     ListItem: {
-      style: ({ $theme }: any) => {
-        return { ...BreadcrumbsStylesListItems($theme) };
+      style: () => {
+        return { ...BreadcrumbsStylesListItems };
       },
     },
     List: {
-      style: ({ $theme }: any) => {
-        return { ...BreadcrumbsStylesList($theme) };
+      style: () => {
+        return { ...BreadcrumbsStylesList };
       },
     },
     Root: {
-      style: ({ $theme }: any) => {
-        return { ...breadcrumbsBaseStyle($theme) };
+      style: () => {
+        return { ...breadcrumbsBaseStyle };
       },
       props: {
         ...rest,
@@ -33,8 +33,8 @@ export const overrides = (props: ISmartProps) => {
       },
     },
     Separator: {
-      style: ({ $theme }: any) => {
-        return { ...breadcrumbsSeparatorStyle($theme) };
+      style: () => {
+        return { ...breadcrumbsSeparatorStyle };
       },
     },
     Icon: {
@@ -45,7 +45,7 @@ export const overrides = (props: ISmartProps) => {
               title: undefined,
               'aria-hidden': true,
             },
-            style: ({ $theme }: any) => ({
+            style: () => ({
               verticalAlign: 'text-top',
               pointerEvents: 'none',
             }),

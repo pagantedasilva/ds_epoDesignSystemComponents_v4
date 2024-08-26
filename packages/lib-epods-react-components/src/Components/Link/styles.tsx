@@ -3,6 +3,7 @@ import { styled } from '../../Themes';
 import { Theme } from '../../Themes/themeProvider/ThemeProvider';
 import { borderRadius } from '../../Utilities/utils/Theming';
 import { IDummyProps, TSize } from './types';
+import { StyleObject } from 'styletron-standard';
 
 const LinkFontSizes: { [key: string]: string } = {
   default: 'inherit',
@@ -100,7 +101,7 @@ export const StyledLink = styled<IDummyProps, 'a', typeof Theme>('a', ({ disable
 }));
 
 /** Icons */
-export const iconStyles = ({ disabled, size = 'default' }: IDummyProps, theme: typeof Theme) => ({
+export const iconStyles = ({ disabled, size = 'default' }: IDummyProps, theme: typeof Theme, propsStyles?: StyleObject) => ({
   fontSize: getFontSize(size),
   lineHeight: getLineHeight(size),
   verticalAlign: 'sub',
@@ -114,6 +115,7 @@ export const iconStyles = ({ disabled, size = 'default' }: IDummyProps, theme: t
   ':visited': {
     color: disabled ? theme.link.linkDisabled : theme.colors.linkVisited,
   },
+  ...propsStyles,
 });
 
 export const wrapperStyle = () => {

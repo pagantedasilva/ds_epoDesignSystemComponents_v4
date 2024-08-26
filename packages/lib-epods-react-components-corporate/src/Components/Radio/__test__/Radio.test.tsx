@@ -2,7 +2,7 @@ import { cleanup, render } from '@testing-library/react';
 import { axe, toHaveNoViolations } from 'jest-axe';
 import React from 'react';
 
-import { MIcon } from '@epo/epods-react-components/src/Components/Icon';
+import { MIcon } from '@epo/epods-react-components/lib/Components/Icon';
 import { Radio } from '../';
 import { wrappedWithTheme } from '../../../Utilities/test/test-utils';
 

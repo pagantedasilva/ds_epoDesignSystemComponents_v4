@@ -5,6 +5,25 @@ import React from 'react';
 import { wrappedWithTheme } from '../../../Utilities/test/test-utils';
 import { Avatar } from '../index';
 
+describe('Avatar square shape', () => {
+  const AvatarComponent = wrappedWithTheme(<Avatar name="Zavatar" shape="square"></Avatar>);
+
+  afterEach(cleanup);
+  expect.extend(toHaveNoViolations);
+
+  test('has no a11y errors', async () => {
+    const { container } = render(<AvatarComponent />);
+    const results = await axe(container);
+    expect(results).toHaveNoViolations();
+  });
+
+  test('is rendered', () => {
+    const { container } = render(<AvatarComponent />);
+    expect(container.querySelector("div[aria-label='Zavatar'][name='Zavatar']")).toBeInTheDocument();
+    expect(screen.getByText('Z', { selector: "div[aria-hidden='true']" })).toBeInTheDocument();
+  });
+});
+
 // Avatar name variations
 describe('Avatar name variations - with one name ("Zavatar")', () => {
   const AvatarComponent = wrappedWithTheme(<Avatar name="Zavatar"></Avatar>);
