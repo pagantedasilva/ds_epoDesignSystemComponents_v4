@@ -1,31 +1,30 @@
+import { borderColor, borderRadius, paddingSize } from '../../Utilities/utils/Theming';
 import { KIND } from './';
-import { borderColor, borderRadius, borderWidth, paddingSize } from '../../Utilities/utils/Theming';
-import { Props } from '@storybook/addon-docs/blocks';
 
-export const notificationColor = (kind: KIND[keyof KIND] | undefined, $theme: any) => {
+export const notificationColor = (kind: KIND[keyof KIND] | undefined) => {
   if (kind === 'positive') {
     return {
-      backgroundColor: $theme.notification.notificationPositiveBackground,
+      backgroundColor: 'var(--epods--notification-background-color-positive)',
       ...borderColor('var(--epods--notification-border-color-success)'),
     };
   } else if (kind === 'warning') {
     return {
-      backgroundColor: $theme.notification.notificationWarningBackground,
+      backgroundColor: 'var(--epods--notification-background-color-warning)',
       ...borderColor('var(--epods--notification-border-color-warning)'),
     };
   } else if (kind === 'negative' || kind === 'corp-error') {
     return {
-      backgroundColor: $theme.notification.notificationNegativeBackground,
+      backgroundColor: 'var(--epods--notification-background-color-error)',
       ...borderColor('var(--epods--notification-border-color-error)'),
     };
   } else if (kind === 'info') {
     return {
-      backgroundColor: $theme.notification.notificationInfoBackground,
+      backgroundColor: 'var(--epods--notification-background-color-info)',
       ...borderColor('var(--epods--notification-border-color-info)'),
     };
   } else {
     return {
-      backgroundColor: $theme.notification.notificationNeutralBackground,
+      backgroundColor: 'var(--epods--notification-background-color-neutral)',
       ...borderColor('var(--epods--notification-border-color-neutral)'),
     };
   }
@@ -34,7 +33,6 @@ export const notificationColor = (kind: KIND[keyof KIND] | undefined, $theme: an
 export const notificationBaseStyle = (
   kind: KIND[keyof KIND] | undefined,
   shadow: boolean | undefined,
-  $theme: any,
   onlyText?: boolean
 ) => {
   return {
@@ -53,16 +51,14 @@ export const notificationBaseStyle = (
 
     boxShadow: shadow ? 'var(--epods--box-shadow-forth-bottom)' : 'none',
     ...paddingSize(
+      onlyText ? 'var(--epods--notification-body-padding-top-onlyText)' : 'var(--epods--notification-body-padding-top)',
+      'var(--epods--notification-body-padding-right)',
       onlyText
-        ? $theme.notification.notificationBodyPaddingTopOnlyText
-        : $theme.notification.notificationBodyPaddingTop,
-      $theme.notification.notificationBodyPaddingRight,
-      onlyText
-        ? $theme.notification.notificationBodyPaddingBottomOnlyText
-        : $theme.notification.notificationBodyPaddingBottom,
-      $theme.notification.notificationBodyPaddingLeft
+        ? 'var(--epods--notification-body-padding-bottom-onlyText)'
+        : 'var(--epods--notification-body-padding-bottom)',
+      'var(--epods--notification-body-padding-left)'
     ),
-    ...notificationColor(kind, $theme),
+    ...notificationColor(kind),
 
     '@media screen and (min-width: $epo-laptop-xl2)': {
       maxWidth: 'var(--epods--notification-maxWidth)',

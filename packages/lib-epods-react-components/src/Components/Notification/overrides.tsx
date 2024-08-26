@@ -11,13 +11,12 @@ export const overrides = (props: ISmartProps) => {
   const kindNotification = props.theme;
   const { shadow, title, text, link } = props;
   const onlyText = (!title || !text) && !link;
-  console.log(title, text, link)
 
   return {
     Body: {
-      style: ({ $theme }: any) => {
+      style: () => {
         return {
-          ...notificationBaseStyle(kindNotification, shadow, $theme, onlyText),
+          ...notificationBaseStyle(kindNotification, shadow, onlyText),
         };
       },
       props: {
