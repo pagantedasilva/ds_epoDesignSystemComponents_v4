@@ -173,7 +173,7 @@ export const ChildItem = ({
               >
                 <Button
                   onKeyDown={handleKeyDownItem}
-                  arial-label="Open submenu"
+                  aria-label="Open submenu"
                   aria-expanded={isPopoverOpen ? 'true' : 'false'}
                   aria-haspopup="true"
                   size="mini"

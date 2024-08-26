@@ -275,7 +275,7 @@ export const NestedMultiSelect2 = () => {
 															}
 														>
 															<Button
-																arial-label="Open submenu"
+																aria-label="Open submenu"
 																aria-expanded={isPopoverOpen ? 'true' : 'false'}
 																aria-haspopup="true"
 																size="mini"

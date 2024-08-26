@@ -175,7 +175,7 @@ const Utilities: React.FunctionComponent<IUtilities & IActiveCanvas> = ({
               key={'' + type + index}
               tabIndex={0}
               theme="tertiary-phantom"
-              arial-label={`${icon} label`}
+              aria-label={`${icon} label`}
               /**
                * Used only for header buttons. All the header buttons different width & height
                */

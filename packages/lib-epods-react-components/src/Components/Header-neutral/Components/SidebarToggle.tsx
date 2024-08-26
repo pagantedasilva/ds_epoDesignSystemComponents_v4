@@ -39,7 +39,6 @@ const SidebarToggle: React.FunctionComponent<ISidebarToggle> = ({
         },
       }}
       theme="tertiary-phantom"
-      arial-label=""
       endEnhancer={() => <MIcon icon="menu" size="var(--epods--icon-medium)" title="menu icon" className={classname} />}
     />
   );
