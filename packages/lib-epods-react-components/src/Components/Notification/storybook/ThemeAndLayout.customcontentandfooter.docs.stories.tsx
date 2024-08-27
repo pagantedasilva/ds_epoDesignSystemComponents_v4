@@ -41,7 +41,7 @@ export const CustomContentAndFooter = () => {
   return (
     <div className="p-m my-0" style={{ height: '280px' }}>
       <Notification title={title} text={text}>
-        <PlaceholderComponent />
+        <PlaceholderComponent className="text-wrap" />
         <NotificationFooter>
           <Link href="#">Read more</Link>
           <Button>Go</Button>
