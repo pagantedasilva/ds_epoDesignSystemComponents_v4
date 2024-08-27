@@ -1,4 +1,4 @@
-import { Notification as BaseNotification } from '@epo/epods-react-components/src/Components/Notification';
+import { Notification as BaseNotification } from '@epo/epods-react-components/lib/Components/Notification';
 import React from 'react';
 import { NotificationProps } from './types';
 
