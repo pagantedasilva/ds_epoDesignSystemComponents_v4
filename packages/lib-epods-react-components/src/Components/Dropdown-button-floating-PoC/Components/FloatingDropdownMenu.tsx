@@ -14,7 +14,6 @@ export const FloatingDropdownMenu = (props: any) => {
 
 export const FloatingContextMenu = (props: any) => {
   const { items, onClick, menuProps, closeContextMenu } = props;
-  console.log("menuProps", menuProps)
 
   if (!menuProps.visible) return null;
 
