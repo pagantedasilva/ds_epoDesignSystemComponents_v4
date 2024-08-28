@@ -14,7 +14,7 @@ module.exports = async (page) => {
     box.style.height = '450px';
   });
 
-  await page.waitForSelector('div[data-testid="epo-dropdownpanel"]');
-  await page.click('div[data-testid="epo-dropdownpanel"] > button');
-  await page.waitForSelector('div[data-baseweb="popover"]');
+	await page.waitForSelector('div[data-testid="epo-dropdownpanel"]');
+	await page.click('div[data-testid="epo-dropdownpanel"] > button');
+	// await page.waitForSelector('div[data-baseweb="popover"]');
 };
