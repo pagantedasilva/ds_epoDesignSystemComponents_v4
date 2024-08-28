@@ -53,8 +53,8 @@ const MenuContext = React.createContext<{
 }>({
   getItemProps: () => ({}),
   activeIndex: null,
-  setActiveIndex: () => {},
-  setHasFocusInside: () => {},
+  setActiveIndex: () => { },
+  setHasFocusInside: () => { },
   isOpen: false,
 });
 
@@ -63,15 +63,16 @@ interface MenuProps {
   nested?: boolean;
   children?: React.ReactNode;
   icon?: any;
+  closeContextMenu?: () => void;
 }
 
 const testId = 'floating-popover';
 
 export const MenuComponent = React.forwardRef<HTMLButtonElement, MenuProps & React.HTMLProps<HTMLButtonElement>>(
-  ({ children, label, icon, ...props }, forwardedRef) => {
+  ({ children, label, icon, closeContextMenu, ...props }, forwardedRef) => {
     const [css] = useStyletron();
 
-    const [isOpen, setIsOpen] = React.useState(props.isOpen);
+    const [isOpen, setIsOpen] = React.useState(closeContextMenu ? true : false);
     const [hasFocusInside, setHasFocusInside] = React.useState(false);
     const [activeIndex, setActiveIndex] = React.useState<number | null>(null);
 
@@ -157,6 +158,14 @@ export const MenuComponent = React.forwardRef<HTMLButtonElement, MenuProps & Rea
         tree.events.emit('menuopen', { parentId, nodeId });
       }
     }, [tree, isOpen, nodeId, parentId]);
+
+    // If it is in ContextMenu mode, call to close the root useContextMenu
+    React.useEffect(() => {
+
+      if (!isOpen && closeContextMenu) {
+        closeContextMenu()
+      }
+    }, [isOpen])
 
     return (
       <FloatingNode id={nodeId}>

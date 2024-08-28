@@ -13,7 +13,7 @@ export const FloatingDropdownMenu = (props: any) => {
 };
 
 export const FloatingContextMenu = (props: any) => {
-  const { items, onClick, menuProps } = props;
+  const { items, onClick, menuProps, closeContextMenu } = props;
   console.log("menuProps", menuProps)
 
   if (!menuProps.visible) return null;
@@ -28,7 +28,10 @@ export const FloatingContextMenu = (props: any) => {
         zIndex: 1000,
       }}
     >
-      <Menu label="" isOpen={menuProps.visible}>
+      <Menu
+        label=""
+        closeContextMenu={closeContextMenu}
+      >
         <RecursiveSubMenu
           items={items}
           onClick={(e: any) => {

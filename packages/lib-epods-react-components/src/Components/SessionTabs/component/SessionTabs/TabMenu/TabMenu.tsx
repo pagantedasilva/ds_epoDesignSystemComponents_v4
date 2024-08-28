@@ -22,10 +22,8 @@ import {
 } from '@dnd-kit/sortable';
 import { restrictToHorizontalAxis } from '@dnd-kit/modifiers';
 import { CSS } from '@dnd-kit/utilities';
-import { ContextMenu, ContextMenuItem, useContextMenu } from '../../../../Contextmenu-next';
-import { List } from '../../../../List';
-import ReactFocusLock from 'react-focus-lock';
-import { RecursiveSubMenu, FloatingDropdownMenu, FloatingListMenu, FloatingContextMenu } from '../../../../Dropdown-button-floating-PoC/Components/FloatingDropdownMenu'
+import { useContextMenu } from '../../../../Contextmenu-next';
+import { FloatingContextMenu } from '../../../../Dropdown-button-floating-PoC/Components/FloatingDropdownMenu'
 
 const testId = 'session-tabs';
 
@@ -198,8 +196,8 @@ const _TabMenu = (props) => {
             role="tablist"
             data-name="sessions"
             data-testid={`${testId}-list`}
-            // TODO: Fix "aria-labelledby" accesibility issues
-            // aria-labelledby="tablist-1"
+          // TODO: Fix "aria-labelledby" accesibility issues
+          // aria-labelledby="tablist-1"
           >
             {items?.map((item, index) => {
               return (
@@ -249,41 +247,9 @@ const _TabMenu = (props) => {
                 }
               }}
                 menuProps={menuProps}
+                closeContextMenu={closeContextMenu}
               />
             )}
-
-            {/* <ContextMenu {...menuProps} closeOnClick textDisplayMode={'wrapped'} className={'p-0'}>
-              <ReactFocusLock persistentFocus autoFocus returnFocus>
-                <ContextMenuItem>
-                  {currentContextMenuItem && (
-                    <List
-                      size={'compact' as any}
-                      styleListContainer={{ textAlign: 'left' }}
-                      hideFocusRing
-                      items={[
-                        ...(currentContextMenuItem.prependPopoverOptions
-                          ? [...currentContextMenuItem.prependPopoverOptions, { separator: true, disabled: true }]
-                          : []),
-                        ...contextMenuOptions,
-                        ...(currentContextMenuItem.appendPopoverOptions
-                          ? [{ separator: true, disabled: true }, ...currentContextMenuItem.appendPopoverOptions]
-                          : []),
-                      ]}
-                      onItemSelect={(selectedItem: any) => {
-                        if (selectedItem?.item?.actionId === 'rename') {
-                          activateTab(currentContextMenuItem.id);
-                          setCurrentEditingTab(currentContextMenuItem.id);
-                        } else {
-                          onDropdownAction(selectedItem, currentContextMenuItem.id);
-                        }
-                      }}
-                    />
-                  )}
-                </ContextMenuItem>
-              </ReactFocusLock>
-            </ContextMenu> */}
-
-
           </ul>
         </div>
       </SortableContext>
