@@ -141,27 +141,39 @@ const AssetOption = ({ assetGroupVars, assetVar, selectCallback, buttonOptions, 
 };
 
 export const NotificationSelectors = ({ selectCallback, buttonOptions, sizeOptions }) => {
-  return (
-    <>
-      <Accordion size="mini" rounded="rounded-lg" accordion chevronPlacement="right">
-        {Object.keys(notificationDefaultVariables).map((_val, _key) => {
-          return (
-            <Panel title={capitalizeFirstLetter(_val)} key={_key}>
-              {Object.keys(notificationDefaultVariables[_val]).map((_val2, _key2) => {
-                return (
-                  <AssetOption
-                    assetGroupVars={_val}
-                    assetVar={_val2}
-                    selectCallback={selectCallback}
-                    buttonOptions={buttonOptions}
-                    sizeOptions={sizeOptions}
-                  />
-                );
-              })}
-            </Panel>
-          );
-        })}
-      </Accordion>
-    </>
-  );
-};
+    return (<>
+        <Accordion
+            size="mini"
+            rounded="rounded-lg"
+            accordion
+            chevronPlacement="right"
+        >
+            {Object.keys(notificationDefaultVariables).map((_val, _key) => {
+
+                return (<Panel title={capitalizeFirstLetter(_val)} key={_key}>
+                    {Object.keys(notificationDefaultVariables[_val]).map((_val2, _key2) => {
+                        return (<AssetOption assetGroupVars={_val} assetVar={_val2} selectCallback={selectCallback} buttonOptions={buttonOptions} sizeOptions={sizeOptions} />)
+                    })}
+                </Panel>)
+            })}
+        </Accordion>
+    </>)
+}
+
+export const buildNotificationStyles = (notificationOptions) => {
+    let _returnString = '';
+    Object.keys(notificationOptions).forEach((_val) => {
+        _returnString += `
+${_val}: ${notificationOptions[_val]};`;
+    });
+    _returnString;
+    return `
+.custom-theme [data-epo='epo-notification-30x'],
+.custom-theme ::part(epo-notification-30x) { ${_returnString}
+}
+@media screen and (min-width: 1600px) {
+.custom-theme [data-epo='epo-notification-30x'],
+.custom-theme ::part(epo-notification-30x) { ${_returnString}
+}
+}`
+}

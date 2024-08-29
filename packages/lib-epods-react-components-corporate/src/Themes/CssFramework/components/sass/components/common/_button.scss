@@ -3,7 +3,7 @@
 [epo-theme='corporate'] ::part(epo-button-#{$version}),
 [epo-theme='corporate'] ::part(epo-upload-#{$version}) {
 
-	--epods--button-font-weight: 600;
+	--epods--button-font-family-weight: var(--epoda--font-base-semibold);
 
 	--epods--button-large-vertical-padding: var(--epods--space-inset-m);
 	--epods--button-default-vertical-padding: var(--epods--space-inset-s);
