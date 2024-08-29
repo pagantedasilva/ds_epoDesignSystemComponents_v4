@@ -1,10 +1,10 @@
 import { createTheme } from 'baseui';
 import React from 'react';
-import { MIcon } from '../../../../lib-epods-react-components/src/Components/Icon';
-import { IIconSVG } from '../../../../lib-epods-react-components/src/Components/Icon/types';
 import { ColorPalette } from '../base/colorPalette';
 import * as components from './components/index';
 import { ThemeColors } from './theme-colors';
+import { IIconSVG } from '@epo/epods-react-components/lib/Components/Icon/types';
+import { MIcon } from '@epo/epods-react-components/lib/Components/Icon';
 
 export const CloseIcon = (props: IIconSVG) => {
   return <MIcon icon="close" size="small" color={props.color} />;

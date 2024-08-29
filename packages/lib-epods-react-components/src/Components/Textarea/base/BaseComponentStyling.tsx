@@ -23,11 +23,11 @@ export const BaseComponentStyling = (props: BaseUITextareaProps) => {
         name: props.name,
         tabIndex: 0,
       },
-      style: ({ $theme, $disabled }: any) => {
+      style: ({ $disabled }: any) => {
         return {
-          ...(TextareaBaseFontStyle($theme, props) as any),
-          ...TextareaDisabledInputStyles($theme, $disabled || disabled),
-          ...TextareaSpacing($theme, props),
+          ...(TextareaBaseFontStyle(props) as any),
+          ...TextareaDisabledInputStyles($disabled || disabled),
+          ...TextareaSpacing(props),
         };
       },
     },
@@ -39,11 +39,11 @@ export const BaseComponentStyling = (props: BaseUITextareaProps) => {
         part: `epo-textarea-${meta.version}`,
         tabIndex: 0,
       },
-      style: ({ $theme, $isFocused, $error, $positive }: any) => {
+      style: ({ $isFocused, $error, $positive }: any) => {
         return {
-          ...TextareaBaseFontStyle($theme, props),
-          ...TextareaBaseStyle($theme, props as IDummyProps, $isFocused),
-          ...TextareaEpoCustoms({ $theme, $isFocused, $error, $positive, warning: false }, props as IDummyProps),
+          ...TextareaBaseFontStyle(props),
+          ...TextareaBaseStyle(props as IDummyProps, $isFocused),
+          ...TextareaEpoCustoms({ $isFocused, $error, $positive, warning: false }, props as IDummyProps),
         };
       },
     },

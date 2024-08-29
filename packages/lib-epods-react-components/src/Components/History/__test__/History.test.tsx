@@ -261,6 +261,7 @@ describe('History with list layout and sort descending', () => {
 
     fireEvent.focus(authorRoles[0]);
 
+    await new Promise((r) => setTimeout(r, 400));
     expect(screen.getByText('ROLE: Jean François')).toBeInTheDocument();
     expect(container.querySelector('div[data-epo="epo-layertooltip-inner"]')).toBeInTheDocument();
   });
@@ -485,6 +486,7 @@ describe('History with grid layout and sort ascending', () => {
 
     fireEvent.focus(authorRoles[0]);
 
+    await new Promise((r) => setTimeout(r, 400));
     expect(screen.getByText('ROLE: Jean François')).toBeInTheDocument();
     expect(container.querySelector('div[data-epo="epo-layertooltip-inner"]')).toBeInTheDocument();
   });

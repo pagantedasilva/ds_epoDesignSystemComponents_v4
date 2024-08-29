@@ -1,4 +1,4 @@
-import { radiogroupOverrides } from '@epo/epods-react-components/src/Components/Radio-group/overrides';
+import { radiogroupOverrides } from '@epo/epods-react-components/lib/Components/Radio-group/overrides';
 import { mergeOverrides } from 'baseui';
 import { RadioGroup } from 'baseui/radio';
 import React from 'react';

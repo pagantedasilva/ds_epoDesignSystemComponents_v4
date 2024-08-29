@@ -22,6 +22,7 @@ export const CustomSidebar: React.FC<IDummyProps> = ({
   asOverlay = false,
   expandAsOverlay = false,
   onlyExpandOnClick = false,
+  autoFocusExpandButton = false,
   onChange,
   size = 'default',
   ...rest
@@ -60,6 +61,13 @@ export const CustomSidebar: React.FC<IDummyProps> = ({
       }
       onChange && onChange({ isCollapsed: isContentPushed, ...event });
     }
+
+    /**
+     * Triggers the onIsCollapsedChange to listen the state externally
+     */
+    onIsCollapsedChange && onIsCollapsedChange(isCollapsed);
+    setFocusOnPinButton()
+
   };
 
   const onMouseEnter = (event: any) => {
@@ -78,12 +86,32 @@ export const CustomSidebar: React.FC<IDummyProps> = ({
     }
   };
 
-  useDidUpdateEffect(() => {
-    if (collapseButton.current) {
-      // @ts-ignore
-      //Array.from(collapseButton.current.childNodes)[0]?.focus();
+  const setFocusOnPinButton = () => {
+    const expandButtonElement = collapseButton.current?.childNodes[0] as HTMLElement | null;
+
+    if (!autoFocusExpandButton) return;
+
+    if (asOverlay) {
+      if (expandButtonElement) {
+        expandButtonElement.focus();
+      }
+    } else {
+      if (expandButtonElement?.childNodes[0]) {
+        (expandButtonElement.childNodes[0] as HTMLElement).focus();
+      }
     }
-    onIsCollapsedChange && onIsCollapsedChange(isCollapsed);
+  }
+
+  const isInitialRender = React.useRef(true);
+
+  useEffect(() => {
+    if (isInitialRender.current || !autoFocusExpandButton) {
+      // If it's the initial render, skip the effect
+      isInitialRender.current = false;
+      return;
+    }
+
+    setFocusOnPinButton();
   }, [isCollapsed]);
 
   useEffect(() => {
@@ -151,22 +179,15 @@ export const CustomSidebar: React.FC<IDummyProps> = ({
                 boxShadow: overShadow(),
               }) + ` ${className || ''}	`
             }
-            /* onMouseEnter={onMouseEnter}
-						onMouseLeave={onMouseLeave} */
             {...restWithoutClassName}
           >
             {!asOverlay && !hideCollapseButton && collapseButtonPlacement === 'top' && (
               <div ref={collapseButton} className={css(STYLES.COLLAPSE_BUTTON_CONTAINER)}>
                 <SidebarItem
                   asOverlay={asOverlay}
-                  isContentPushed={isContentPushed}
                   as="button"
                   icon={iconNavigation}
-                  icononly={isCollapsed?.toString()}
-                  onClick={() => {
-                    setIsCollapsed(!isCollapsed);
-                    setIsHoverActive(false);
-                  }}
+                  onClick={onClickPinButton}
                   aria-pressed={isCollapsed}
                   aria-label="collapse"
                   data-epo="epo-sidebar-collapse"
@@ -184,10 +205,8 @@ export const CustomSidebar: React.FC<IDummyProps> = ({
                 <div ref={collapseButton} className={css(STYLES.COLLAPSE_BUTTON_CONTAINER)}>
                   <SidebarItem
                     asOverlay={asOverlay}
-                    isContentPushed={isContentPushed}
                     as="button"
                     icon={iconNavigation}
-                    icononly={isCollapsed?.toString()}
                     onClick={onClickPinButton}
                     aria-pressed={isCollapsed}
                     aria-label="collapse"
@@ -202,25 +221,27 @@ export const CustomSidebar: React.FC<IDummyProps> = ({
           </div>
         </div>
         {asOverlay ? (
-          <OverlayButton
-            className={
-              'border border-light border-top-0 ' +
-              css({
-                justifyContent: isContentPushed ? 'flex-end' : 'center',
-                height: 'var(--epods--sidebar-overlay-' + size + '-button)',
-              })
-            }
-            onClick={onClickPinButton}
-            onMouseEnter={onMouseEnter}
-            onMouseLeave={onMouseLeave}
-            data-epo="epo-sidebar-30x"
-          >
-            <MIcon
-              icon={iconType}
-              color="var(--epods--color-text-primary)"
-              size={size === 'mini' ? 'x-small' : 'small'}
-            />
-          </OverlayButton>
+          <div ref={collapseButton} className={css(STYLES.COLLAPSE_BUTTON_CONTAINER)}>
+            <OverlayButton
+              className={
+                'border border-light border-top-0 ' +
+                css({
+                  justifyContent: isContentPushed ? 'flex-end' : 'center',
+                  height: 'var(--epods--sidebar-overlay-' + size + '-button)',
+                })
+              }
+              onClick={onClickPinButton}
+              onMouseEnter={onMouseEnter}
+              onMouseLeave={onMouseLeave}
+              data-epo="epo-sidebar-30x"
+            >
+              <MIcon
+                icon={iconType}
+                color="var(--epods--color-text-primary)"
+                size={size === 'mini' ? 'x-small' : 'small'}
+              />
+            </OverlayButton>
+          </div>
         ) : (
           <span></span>
         )}

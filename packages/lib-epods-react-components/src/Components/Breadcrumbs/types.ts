@@ -44,6 +44,7 @@ export interface ISmartOwnProps {
    */
   collapse?: boolean;
   collapsePopover?: boolean;
+  truncate?: boolean;
 }
 
 export type ISmartState = ISmartOwnState & ISmartOwnStateToDummyProps;

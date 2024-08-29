@@ -47,7 +47,7 @@ export const CheckboxCaptionLeftMargin: any = {
 
 export const CheckboxDescription = styled<any, 'div', any>(
   'div',
-  ({ $disabled, labelplacement, size, checkboxSize, textDisplayMode = 'truncated' }) => {
+  ({ $disabled, isError, labelplacement, size, checkboxSize, textDisplayMode = 'truncated' }) => {
     const isTruncated = textDisplayMode === 'truncated';
     const isLabelOnLeft = labelplacement === 'left';
 
@@ -55,13 +55,18 @@ export const CheckboxDescription = styled<any, 'div', any>(
       marginLeft: isLabelOnLeft
         ? 'var(--epods--checkbox-label-horizontal-padding)'
         : CheckboxCaptionLeftMargin[checkboxSize],
+      marginTop: 'var(--epods--checkbox-label-top-padding)',
       marginBottom: 'var(--epods--space-inset-s)',
       marginRight: isLabelOnLeft ? '42px' : 'var(--epods--checkbox-label-horizontal-padding)',
       textAlign: isLabelOnLeft ? 'right' : 'left',
       lineHeight: CaptionLineHeight[size],
       fontFamily: 'var(--epods--font-base)',
       fontSize: CaptionFontSize[size],
-      color: $disabled ? 'var(--epods--color-text-disabled)' : 'var(--epods--checkbox-caption-color)',
+      color: $disabled
+        ? 'var(--epods--color-text-disabled)'
+        : isError
+          ? 'var(--epods--checkbox-caption-error-color)'
+          : 'var(--epods--checkbox-caption-color)',
       overflow: isTruncated ? 'hidden' : 'visible',
       whiteSpace: isTruncated ? 'nowrap' : 'normal',
       textOverflow: isTruncated ? 'ellipsis' : 'clip',
@@ -155,7 +160,7 @@ export const CheckboxRoot = ($theme: any, props: any, checked: boolean, isfocuse
     : {};
   return {
     alignItems: 'center',
-    ...marginSize('var(--epods--space-inset-xs)', '0', '0', '0'),
+    ...marginSize('0', '0', '0', '0'),
     ...paddingSize('0', '0', '0', '0'),
     ...aligment,
     position: 'relative' as any,

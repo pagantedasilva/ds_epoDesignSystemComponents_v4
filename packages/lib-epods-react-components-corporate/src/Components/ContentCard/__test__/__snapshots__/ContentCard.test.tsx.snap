@@ -1,0 +1,25 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`ContentCard component artist version 1`] = `
+<div
+  class="epo_ae epo_af epo_ag epo_ah epo_ai epo_aj "
+  data-testid="epo-contentcard-react-node"
+>
+  <div
+    class="epo_ak epo_al epo_am epo_an epo_ao epo_ap epo_aq "
+  >
+    <h5
+      class="epo_ar epo_as epo_at "
+    >
+      Report on e-GCC meeting
+    </h5>
+  </div>
+</div>
+`;
+
+exports[`ContentCard component is rendered 1`] = `
+<div
+  class="epo_ae epo_af epo_ag epo_ah epo_ai epo_aj "
+  data-testid="epo-contentcard"
+/>
+`;

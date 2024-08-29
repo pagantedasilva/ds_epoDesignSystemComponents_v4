@@ -80,18 +80,84 @@ describe('Tabs-motion component', () => {
     expect(getByTestId('epo-tabs-icon')).toMatchSnapshot();
   });
 
-  test('is rendered with base icons', () => {
+  test('is rendered with arrows', () => {
     const TabsWithTheme = wrappedWithTheme(
-      <Tabs data-testid="epo-tabs" arrows>
-        <Tab title="First">Content 1</Tab>
-        <Tab title="Second">Content 2</Tab>
-        <Tab title="Third">Content 3</Tab>
-      </Tabs>
+      <div style={{ width: '600px' }}>
+        <Tabs data-testid="epo-tabs" initTab={9} arrows>
+          <Tab title="First">Content 1</Tab>
+          <Tab title="Second">Content 2</Tab>
+          <Tab title="Third">Content 3</Tab>
+          <Tab title="Forth">Content 4</Tab>
+          <Tab title="Fifth">Content 5</Tab>
+          <Tab title="Sixth">Content 6</Tab>
+          <Tab title="Seventh">Content 7</Tab>
+          <Tab title="Eighth">Content 8</Tab>
+          <Tab title="Ninth">Content 9</Tab>
+          <Tab title="Tenth">Content 10</Tab>
+          <Tab title="Eleventh">Content 11</Tab>
+          <Tab title="Twelfth">Content 12</Tab>
+          <Tab title="Thirteenth">Content 13</Tab>
+          <Tab title="Fourteenth">Content 14</Tab>
+          <Tab title="Fifteenth">Content 15</Tab>
+          <Tab title="Sixteenth">Content 16</Tab>
+          <Tab title="Seventeenth">Content 17</Tab>
+        </Tabs>
+      </div>
     );
     const { container } = render(<TabsWithTheme />);
     expect(container.querySelector('.icon-navigate_before')).toBeInTheDocument();
     expect(container.querySelector('.icon-navigate_next')).toBeInTheDocument();
   });
+});
+
+test('is rendered without first arrow', () => {
+  const TabsWithTheme = wrappedWithTheme(
+    <div style={{ width: '600px' }}>
+      <Tabs data-testid="epo-tabs" arrows>
+        <Tab title="First">Content 1</Tab>
+        <Tab title="Second">Content 2</Tab>
+        <Tab title="Third">Content 3</Tab>
+        <Tab title="Forth">Content 4</Tab>
+        <Tab title="Fifth">Content 5</Tab>
+        <Tab title="Sixth">Content 6</Tab>
+        <Tab title="Seventh">Content 7</Tab>
+        <Tab title="Eighth">Content 8</Tab>
+        <Tab title="Ninth">Content 9</Tab>
+        <Tab title="Tenth">Content 10</Tab>
+        <Tab title="Eleventh">Content 11</Tab>
+        <Tab title="Twelfth">Content 12</Tab>
+        <Tab title="Thirteenth">Content 13</Tab>
+      </Tabs>
+    </div>
+  );
+  const { container } = render(<TabsWithTheme />);
+  expect(container.querySelector('.icon-navigate_before')).toBeNull();
+  expect(container.querySelector('.icon-navigate_next')).toBeInTheDocument();
+});
+
+test('is rendered without last arrow', () => {
+  const TabsWithTheme = wrappedWithTheme(
+    <div style={{ width: '600px' }}>
+      <Tabs data-testid="epo-tabs" initTab={12} arrows>
+        <Tab title="First">Content 1</Tab>
+        <Tab title="Second">Content 2</Tab>
+        <Tab title="Third">Content 3</Tab>
+        <Tab title="Forth">Content 4</Tab>
+        <Tab title="Fifth">Content 5</Tab>
+        <Tab title="Sixth">Content 6</Tab>
+        <Tab title="Seventh">Content 7</Tab>
+        <Tab title="Eighth">Content 8</Tab>
+        <Tab title="Ninth">Content 9</Tab>
+        <Tab title="Tenth">Content 10</Tab>
+        <Tab title="Eleventh">Content 11</Tab>
+        <Tab title="Twelfth">Content 12</Tab>
+        <Tab title="Thirteenth">Content 13</Tab>
+      </Tabs>
+    </div>
+  );
+  const { container } = render(<TabsWithTheme />);
+  expect(container.querySelector('.icon-navigate_before')).toBeInTheDocument();
+  expect(container.querySelector('.icon-navigate_next')).toBeNull();
 });
 
 describe('Tabs-motion component', () => {
@@ -276,7 +342,7 @@ describe('View file', () => {
     const buttonLeft = container.querySelector("button[aria-label='Scroll left']");
     const buttonRight = container.querySelector("button[aria-label='Scroll right']");
 
-    expect(buttonLeft).toBeInTheDocument();
+    expect(buttonLeft).toBeNull();
     expect(buttonRight).toBeInTheDocument();
 
     if (buttonRight) {
@@ -299,9 +365,17 @@ describe('View file', () => {
   test('props with items with reverse defined as true', () => {
     const items = [
       {
-        content: '',
-        value: '',
-        title: '',
+        content: 'test',
+        value: '1',
+        title: 'test 1',
+        allowed: true,
+        size: 'compact',
+        icon: 'create',
+      },
+      {
+        content: 'test2',
+        value: '2',
+        title: 'test 2',
         allowed: true,
         size: 'compact',
         icon: 'create',
@@ -309,7 +383,7 @@ describe('View file', () => {
     ];
 
     const TabsWithTheme = wrappedWithTheme(
-      <View arrows={true} items={items} reverse={true}>
+      <View arrows={true} initTab={1} items={items} reverse={true}>
         Content 1
       </View>
     );
@@ -319,18 +393,27 @@ describe('View file', () => {
     const buttonRight = container.querySelector("button[aria-label='Scroll right']");
 
     expect(buttonLeft).toBeInTheDocument();
-    expect(buttonRight).toBeInTheDocument();
+    expect(buttonRight).toBeNull();
 
     expect(container.querySelector("div[data-epo*='tabs']")).toBeInTheDocument();
-    screen.getByText('0', { selector: "button[data-baseweb='tab']:nth-child(1)" });
+    screen.getByText('test 1', { selector: "button[data-baseweb='tab']:nth-child(1)" });
+    screen.getByText('test 2', { selector: "button[data-baseweb='tab']:nth-child(2)" });
   });
 
   test('props with items with reverse defined as false', () => {
     const items = [
       {
-        content: '',
-        value: '',
-        title: '',
+        content: 'test',
+        value: '1',
+        title: 'test 1',
+        allowed: true,
+        size: 'compact',
+        icon: 'create',
+      },
+      {
+        content: 'test2',
+        value: '2',
+        title: 'test 2',
         allowed: true,
         size: 'compact',
         icon: 'create',
@@ -347,19 +430,28 @@ describe('View file', () => {
     const buttonLeft = container.querySelector("button[aria-label='Scroll left']");
     const buttonRight = container.querySelector("button[aria-label='Scroll right']");
 
-    expect(buttonLeft).toBeInTheDocument();
+    expect(buttonLeft).toBeNull();
     expect(buttonRight).toBeInTheDocument();
 
     expect(container.querySelector("div[data-epo*='tabs']")).toBeInTheDocument();
-    screen.getByText('0', { selector: "button[data-baseweb='tab']:nth-child(1)" });
+    screen.getByText('test 1', { selector: "button[data-baseweb='tab']:nth-child(1)" });
+    screen.getByText('test 2', { selector: "button[data-baseweb='tab']:nth-child(2)" });
   });
 
   test('props with items with reverse undefined', () => {
     const items = [
       {
-        content: '',
-        value: '',
-        title: '',
+        content: 'test',
+        value: '1',
+        title: 'test 1',
+        allowed: true,
+        size: 'compact',
+        icon: 'create',
+      },
+      {
+        content: 'test2',
+        value: '2',
+        title: 'test 2',
         allowed: true,
         size: 'compact',
         icon: 'create',
@@ -376,11 +468,12 @@ describe('View file', () => {
     const buttonLeft = container.querySelector("button[aria-label='Scroll left']");
     const buttonRight = container.querySelector("button[aria-label='Scroll right']");
 
-    expect(buttonLeft).toBeInTheDocument();
+    expect(buttonLeft).toBeNull();
     expect(buttonRight).toBeInTheDocument();
 
     expect(container.querySelector("div[data-epo*='tabs']")).toBeInTheDocument();
-    screen.getByText('0', { selector: "button[data-baseweb='tab']:nth-child(1)" });
+    screen.getByText('test 1', { selector: "button[data-baseweb='tab']:nth-child(1)" });
+    screen.getByText('test 2', { selector: "button[data-baseweb='tab']:nth-child(2)" });
   });
 });
 
@@ -416,7 +509,7 @@ describe('View file - mouse events on arrows', () => {
     const buttonLeft = container.querySelector("button[aria-label='Scroll left']");
     const buttonRight = container.querySelector("button[aria-label='Scroll right']");
 
-    expect(buttonLeft).toBeInTheDocument();
+    expect(buttonLeft).toBeNull();
     expect(buttonRight).toBeInTheDocument();
 
     if (buttonRight) {
@@ -442,7 +535,7 @@ describe('View file - mouse events on arrows', () => {
     const buttonLeft = container.querySelector("button[aria-label='Scroll left']");
     const buttonRight = container.querySelector("button[aria-label='Scroll right']");
 
-    expect(buttonLeft).toBeInTheDocument();
+    expect(buttonLeft).toBeNull();
     expect(buttonRight).toBeInTheDocument();
 
     if (buttonRight) {
@@ -460,7 +553,7 @@ describe('View file - mouse events on arrows', () => {
     const buttonLeft = container.querySelector("button[aria-label='Scroll left']");
     const buttonRight = container.querySelector("button[aria-label='Scroll right']");
 
-    expect(buttonLeft).toBeInTheDocument();
+    expect(buttonLeft).toBeNull();
     expect(buttonRight).toBeInTheDocument();
 
     if (buttonRight) {
@@ -478,7 +571,7 @@ describe('View file - mouse events on arrows', () => {
     const buttonLeft = container.querySelector("button[aria-label='Scroll left']");
     const buttonRight = container.querySelector("button[aria-label='Scroll right']");
 
-    expect(buttonLeft).toBeInTheDocument();
+    expect(buttonLeft).toBeNull();
     expect(buttonRight).toBeInTheDocument();
 
     if (buttonRight) {
@@ -496,7 +589,7 @@ describe('View file - mouse events on arrows', () => {
     const buttonLeft = container.querySelector("button[aria-label='Scroll left']");
     const buttonRight = container.querySelector("button[aria-label='Scroll right']");
 
-    expect(buttonLeft).toBeInTheDocument();
+    expect(buttonLeft).toBeNull();
     expect(buttonRight).toBeInTheDocument();
 
     if (buttonLeft) {
@@ -514,7 +607,7 @@ describe('View file - mouse events on arrows', () => {
     const buttonLeft = container.querySelector("button[aria-label='Scroll left']");
     const buttonRight = container.querySelector("button[aria-label='Scroll right']");
 
-    expect(buttonLeft).toBeInTheDocument();
+    expect(buttonLeft).toBeNull();
     expect(buttonRight).toBeInTheDocument();
 
     if (buttonLeft) {
@@ -532,7 +625,7 @@ describe('View file - mouse events on arrows', () => {
     const buttonLeft = container.querySelector("button[aria-label='Scroll left']");
     const buttonRight = container.querySelector("button[aria-label='Scroll right']");
 
-    expect(buttonLeft).toBeInTheDocument();
+    expect(buttonLeft).toBeNull();
     expect(buttonRight).toBeInTheDocument();
 
     if (buttonLeft) {
@@ -550,7 +643,7 @@ describe('View file - mouse events on arrows', () => {
     const buttonLeft = container.querySelector("button[aria-label='Scroll left']");
     const buttonRight = container.querySelector("button[aria-label='Scroll right']");
 
-    expect(buttonLeft).toBeInTheDocument();
+    expect(buttonLeft).toBeNull();
     expect(buttonRight).toBeInTheDocument();
 
     if (buttonLeft) {
@@ -568,7 +661,7 @@ describe('View file - mouse events on arrows', () => {
     const buttonLeft = container.querySelector("button[aria-label='Scroll left']");
     const buttonRight = container.querySelector("button[aria-label='Scroll right']");
 
-    expect(buttonLeft).toBeInTheDocument();
+    expect(buttonLeft).toBeNull();
     expect(buttonRight).toBeInTheDocument();
 
     if (buttonLeft && buttonRight) {
@@ -587,7 +680,7 @@ describe('View file - mouse events on arrows', () => {
     const buttonLeft = container.querySelector("button[aria-label='Scroll left']");
     const buttonRight = container.querySelector("button[aria-label='Scroll right']");
 
-    expect(buttonLeft).toBeInTheDocument();
+    expect(buttonLeft).toBeNull();
     expect(buttonRight).toBeInTheDocument();
 
     if (buttonRight) {
@@ -619,7 +712,7 @@ describe('View file - mouse events on arrows', () => {
     const buttonLeft = container.querySelector("button[aria-label='Scroll left']");
     const buttonRight = container.querySelector("button[aria-label='Scroll right']");
 
-    expect(buttonLeft).toBeInTheDocument();
+    expect(buttonLeft).toBeNull();
     expect(buttonRight).toBeInTheDocument();
 
     if (buttonLeft) {
@@ -637,7 +730,7 @@ describe('View file - mouse events on arrows', () => {
     const buttonLeft = container.querySelector("button[aria-label='Scroll left']");
     const buttonRight = container.querySelector("button[aria-label='Scroll right']");
 
-    expect(buttonLeft).toBeInTheDocument();
+    expect(buttonLeft).toBeNull();
     expect(buttonRight).toBeInTheDocument();
 
     if (buttonLeft && buttonRight) {
@@ -656,7 +749,7 @@ describe('View file - mouse events on arrows', () => {
     const buttonLeft = container.querySelector("button[aria-label='Scroll left']");
     const buttonRight = container.querySelector("button[aria-label='Scroll right']");
 
-    expect(buttonLeft).toBeInTheDocument();
+    expect(buttonLeft).toBeNull();
     expect(buttonRight).toBeInTheDocument();
 
     if (buttonRight) {
@@ -681,6 +774,14 @@ describe('View file - mouse events on arrows - 1 item only ', () => {
       size: 'compact',
       icon: 'create',
     },
+    {
+      content: 'test2',
+      value: '1',
+      title: 'test 2',
+      allowed: true,
+      size: 'compact',
+      icon: 'create',
+    },
   ];
 
   const TabsWithTheme = wrappedWithTheme(
@@ -695,7 +796,7 @@ describe('View file - mouse events on arrows - 1 item only ', () => {
     const buttonLeft = container.querySelector("button[aria-label='Scroll left']");
     const buttonRight = container.querySelector("button[aria-label='Scroll right']");
 
-    expect(buttonLeft).toBeInTheDocument();
+    expect(buttonLeft).toBeNull();
     expect(buttonRight).toBeInTheDocument();
 
     if (buttonRight) {
@@ -704,6 +805,7 @@ describe('View file - mouse events on arrows - 1 item only ', () => {
 
     expect(container.querySelector("div[data-epo*='tabs']")).toBeInTheDocument();
     screen.getByText('test 1', { selector: "button[data-baseweb='tab']:nth-child(1)" });
+    screen.getByText('test 2', { selector: "button[data-baseweb='tab']:nth-child(2)" });
   });
 });
 

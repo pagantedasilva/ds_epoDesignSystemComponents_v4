@@ -1,4 +1,4 @@
-import { useStyletron } from '@epo/epods-react-components/src/Themes';
+import { useStyletron } from '@epo/epods-react-components/lib/Themes';
 import React, { ForwardedRef, useState, useEffect, useRef, useImperativeHandle } from 'react';
 import { Button } from '../../../Button';
 import { CorporateHeaderSearchProps } from '../../types';

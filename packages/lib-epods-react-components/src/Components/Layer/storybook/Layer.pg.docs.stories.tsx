@@ -36,9 +36,7 @@ export const LayerTooltipDemo = (args: any) => {
       <LayerTooltip
         {...args}
         content={
-          <Paragraph size={args.size} className="m-0 text-inverted">
-            Tether component provides a behavior where its content positioned relatively to a provided anchor element.
-          </Paragraph>
+          'Tether component provides a behavior where its content positioned relatively to a provided anchor element.'
         }
       >
         <Button ellipsis onClick={() => alert('Button event')}>

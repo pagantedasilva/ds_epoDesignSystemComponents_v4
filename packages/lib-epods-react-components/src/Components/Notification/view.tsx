@@ -1,95 +1,103 @@
-import { Toast as ToastBW } from 'baseui/toast';
-import { IDummyProps } from './types';
-import { Link } from '../Link';
-import { notificationActionStyle, notificationExternalLinkStyle, notificationTextStyle } from './styles';
-import { overrides as customOverrides } from './overrides';
-import { Button } from '../Button';
-import { styled, useStyletron } from '../../Themes';
-import { mergeOverrides } from 'baseui';
 import React from 'react';
+import { mergeOverrides } from 'baseui';
+import { Toast as ToastBW } from 'baseui/toast';
+import { styled, useStyletron } from '../../Themes';
+import { Button } from '../Button';
 import { MIcon } from '../Icon';
+import { Link } from '../Link';
+import { overrides as customOverrides } from './overrides';
+import {
+  notificationActionStyle,
+  notificationExternalLinkStyle,
+  notificationLinkStyle,
+  notificationTextStyle,
+  notificationTitleStyle,
+} from './styles';
+import { IDummyProps } from './types';
 
 type EpoType = IDummyProps;
 
+const ICONS = {
+  default: { icon: 'chat', color: 'var(--epods--color-signal-neutral-icon)' },
+  positive: { icon: 'check_circle', color: 'var(--epods--color-signal-success-icon)' },
+  warning: { icon: 'warning', color: 'var(--epods--color-signal-warning-icon)' },
+  negative: { icon: 'feedback_error', color: 'var(--epods--color-signal-error-icon)' },
+  info: { icon: 'info', color: 'var(--epods--color-signal-info-icon)' },
+};
+
+const truncateText = (text: string, limit: number) => (text.length > limit ? `${text.substring(0, limit)}...` : text);
+
+const getIconProps = (theme: string) => ICONS[theme] || ICONS.default;
+
 export const View = React.forwardRef((props: EpoType, ref: any) => {
   const [css] = useStyletron();
-  const { overrides, showIcon, ...rest } = props;
-  const limit = 200;
-  let textToShow = props.text;
-  if (typeof props.text == 'string') {
-    if (props.text.length > limit) {
-      textToShow = props.text.substring(0, limit) + '...';
-    }
-  }
+  const {
+    overrides,
+    showIcon,
+    overrideIcon,
+    title,
+    text,
+    link,
+    externalLink,
+    theme = 'default',
+    children,
+    ...rest
+  } = props;
+  const textToShow = typeof text === 'string' ? truncateText(text, 200) : text;
 
-  let kindIcon = 'chat';
-  let colorIcon = 'var(--epods--color-text-ds-blue)';
-
-  if (props.theme === 'positive') {
-    kindIcon = 'check_circle';
-    colorIcon = 'var(--epods--color-signal-success-icon)';
-  }
-
-  if (props.theme === 'warning') {
-    kindIcon = 'warning';
-    colorIcon = 'var(--epods--color-signal-warning-icon)';
-  }
-
-  if (props.theme === 'negative') {
-    kindIcon = 'feedback_error';
-    colorIcon = 'var(--epods--color-signal-error-icon)';
-  }
-  if (props.theme === 'info') {
-    kindIcon = 'info';
-    colorIcon = 'var(--epods--color-signal-info-icon)';
-  }
+  const { icon: kindIcon, color: colorIcon } = getIconProps(theme);
+  const onlyText = (!title || !text) && !link;
 
   return (
     <ToastBW
       ref={ref}
       {...rest}
       kind={undefined}
-      overrides={overrides ? mergeOverrides(customOverrides(rest), overrides as any) : customOverrides(rest)}
+      overrides={overrides ? mergeOverrides(customOverrides(props), overrides as any) : customOverrides(props)}
     >
       {!showIcon && (
-        <div>
-          <MIcon icon={kindIcon} color={colorIcon} size={'24px'} aria-hidden="true"></MIcon>
+        <div
+          style={{
+            ...(onlyText && {
+              display: 'var(--epods--notification-icon-display)',
+              alignItems: 'var(--epods--notification-icon-alignItems)',
+            }),
+          }}
+        >
+          <MIcon
+            icon={overrideIcon || kindIcon}
+            color={colorIcon}
+            size="var(--epods--notification-icon-size)"
+            aria-hidden="true"
+          />
         </div>
       )}
-      <div style={{ flexGrow: '1' }}>
-        {props.title && (
-          <div>
-            <h4
-              className={css({
-                marginTop: '0',
-                marginBottom: 'var(--epods--space-inset-m)',
-                color: 'var(--epods--color-text-primary)',
-              })}
-            >
-              {props.title}
-            </h4>
-          </div>
-        )}
+      <div
+        style={{
+          flexGrow: 1,
+          width: 'auto',
+          ...(onlyText && { padding: 'var(--epods--notification-body-padding-vertical) 0' }),
+        }}
+      >
+        <div className={css({ ...(!onlyText && { margin: 'var(--epods--notification-title-margin)' }) })}>
+          {title && <div className={css(notificationTitleStyle)}>{title}</div>}
+        </div>
         <span style={notificationTextStyle}>{textToShow}</span>
-        {props.children}
-        {(props.externalLink || props.link) && (
-          <div style={notificationActionStyle}>
-            {props.externalLink && (
+        {children}
+        {(externalLink || link) && (
+          <div className={css(notificationActionStyle)}>
+            {externalLink && (
               <Button
-                className={css(props.link ? (notificationExternalLinkStyle as any) : undefined)}
+                className={css({ ...(link && { ...notificationExternalLinkStyle }) })}
                 theme="tertiary"
-                onClick={props.externalLink.action ? props.externalLink.action : undefined}
+                onClick={externalLink.action}
               >
-                {props.externalLink.text}
+                {externalLink.text}
               </Button>
             )}
-            {props.link && (
-              <Link
-                href={props.link.url ? props.link.url : undefined}
-                onClick={props.link.action ? props.link.action : undefined}
-                tabIndex={0}
-              >
-                {props.link.text}
+            {link && (
+              <Link href={link.url} onClick={link.action} tabIndex={0} className={css(notificationLinkStyle)}>
+                {link.text}
               </Link>
             )}
           </div>
@@ -99,12 +107,10 @@ export const View = React.forwardRef((props: EpoType, ref: any) => {
   );
 });
 
-export const NotificationFooter = styled('div', ({ $theme }: any) => {
-  return {
-    display: 'flex',
-    justifyContent: 'space-between',
-    alignItems: 'center',
-    marginTop: 'var(--epods--space-inset-m)',
-    width: '100%',
-  };
-});
+export const NotificationFooter = styled('div', () => ({
+  display: 'flex',
+  justifyContent: 'space-between',
+  alignItems: 'center',
+  marginTop: 'var(--epods--space-inset-m)',
+  width: '100%',
+}));

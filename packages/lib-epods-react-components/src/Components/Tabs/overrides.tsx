@@ -1,17 +1,16 @@
 import { StyleObject } from 'styletron-react';
 import { getBaseCustomProps } from '../../Utilities/types/SharedProps';
 import {
-  tabHighlightStyles,
-  tabBorderStyles,
-  tabRootStyles,
   isPresetTabsSize,
-  tabsSizes,
+  tabBorderStyles,
+  tabHighlightStyles,
   tabListStyles,
+  tabRootStyles,
+  tabsSizes,
 } from './styles';
-import * as meta from '../../meta-data.json';
 import { TItem, TSize } from './types';
 
-export const overrides = (props: any, orientation: any) => {
+export const overrides = (props: any, orientation: any, showArrows: { left: boolean; right: boolean }) => {
   const {
     headerColor,
     initTab,
@@ -28,6 +27,7 @@ export const overrides = (props: any, orientation: any) => {
     arrows,
     ...rest
   } = props;
+
   return {
     Root: {
       style: () => {
@@ -55,8 +55,11 @@ export const overrides = (props: any, orientation: any) => {
     TabList: {
       style: () => {
         return {
-          ...tabListStyles(props),
+          ...tabListStyles(props, showArrows),
         };
+      },
+      props: {
+        id: 'epo-tabs-tablist',
       },
     },
   };
@@ -74,7 +77,7 @@ export const customTabOverrides = (item: TItem, size: TSize, headerColor: any) =
       style: { marginRight: '2px' },
     },
     Tab: {
-      style: ({ $isActive, ...lalala }: any) => {
+      style: ({ $isActive, ...rest }: any) => {
         return {
           ...selectedSize,
           flexShrink: '0',

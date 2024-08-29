@@ -1,4 +1,4 @@
-import { MIcon } from '@epo/epods-react-components/src/Components/Icon';
+import { MIcon } from '@epo/epods-react-components/lib/Components/Icon';
 import React from 'react';
 import { useStyletron } from '../../../Themes';
 import { captionStyles } from '../styles';
