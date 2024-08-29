@@ -64,7 +64,10 @@ export const dropdownStatusStyle = (
     : {};
 
   const defaultCrtl = {
-    backgroundColor: 'var(--epods--color-bg-input)',
+    // backgroundColor: 'var(--epods--color-bg-input)',
+    backgroundColor: $disabled
+      ? 'var(--epods--dropdown-background-color-disabled)'
+      : 'var(--epods--dropdown-background-color)',
     ...borderColor($disabled ? 'var(--epods--color-border-light)' : 'var(--epods--color-border)'),
     ':hover': {
       ...borderColor($disabled ? 'var(--epods--color-border-light)' : 'var(--epods--color-border-active)'),
@@ -73,6 +76,7 @@ export const dropdownStatusStyle = (
 
   return {
     ...{
+      columnGap: 'var(--epods--dropdown-root-gap)',
       ...borderRadius('var(--epods--border-radius)'),
       ...borderWidth('var(--epods--border-width)'),
     },
