@@ -139,7 +139,7 @@
     "styletron-engine-atomic": "1.4.8",
     "ts-jest": "27.0.1",
     "typescript": "3.9.10",
-    "webpack": "5.80.0",
+    "webpack": "5.94.0",
     "webpack-bundle-analyzer": "4.1.0"
   },
   "dependencies": {
