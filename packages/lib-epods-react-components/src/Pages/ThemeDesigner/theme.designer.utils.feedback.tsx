@@ -5,58 +5,58 @@ import { capitalizeFirstLetter } from "./theme.designer.utils";
 import { AssetOption } from "./theme.designer.utils.assets";
 
 export const feedbackDefaultVariables = {
-    spacing: {
-        "--epods--feedback-body-padding-topBottom": { label: "inset-s", id: "var(--epods--space-inset-s)" },
-        "--epods--feedback-body-padding-rightLeft": { label: "inset-s2", id: "var(--epods--space-inset-s2)" },
-        "--epods--feedback-title-margin": { label: "inset-xs2", id: "var(--epods--space-inset-xs2)" },
-        "--epods--feedback-link-padding": { label: "inset-s2", id: "var(--epods--space-inset-s2)" },
-    },
-    borders: {
-        "--epods--feedback-border-width-top": { label: "1px", id: "1px" },
-        "--epods--feedback-border-width-right": { label: "1px", id: "1px" },
-        "--epods--feedback-border-width-bottom": { label: "1px", id: "1px" },
-        "--epods--feedback-border-width-left": { label: "1px", id: "1px" },
-        "--epods--feddback-border-radius": { label: "border-radius", id: "var(--epods--border-radius)" },
-    },
+  spacing: {
+    '--epods--feedback-body-padding-topBottom': { label: 'inset-s', id: 'var(--epods--space-inset-s)' },
+    '--epods--feedback-body-padding-rightLeft': { label: 'inset-s2', id: 'var(--epods--space-inset-s2)' },
+    '--epods--feedback-title-margin': { label: 'inset-xs2', id: 'var(--epods--space-inset-xs2)' },
+    '--epods--feedback-link-padding': { label: 'inset-s2', id: 'var(--epods--space-inset-s2)' },
+  },
+  borders: {
+    '--epods--feedback-border-width-top': { label: '1px', id: '1px' },
+    '--epods--feedback-border-width-right': { label: '1px', id: '1px' },
+    '--epods--feedback-border-width-bottom': { label: '1px', id: '1px' },
+    '--epods--feedback-border-width-left': { label: '1px', id: '1px' },
+    '--epods--feddback-border-radius': { label: 'border-radius', id: 'var(--epods--border-radius)' },
+  },
 
-    sizing: {
-        "--epods--feedback-height": { label: "40px", id: "40px" },
-    },
+  sizing: {
+    '--epods--feedback-height': { label: '40px', id: '40px' },
+  },
 
-    typography: {
-        "--epods--feedback-text-line-height": { label: "line-height-p", id: "var(--epods--line-height-p)" },
-        "--epods--feedback-text-font-size": { label: "font-size-p", id: "var(--epods--font-size-p)" },
-        "--epods--feedback-static-text-line-height": { label: "24px", id: "24px" },
-    },
+  typography: {
+    '--epods--feedback-text-line-height': { label: 'line-height-p', id: 'var(--epods--line-height-p)' },
+    '--epods--feedback-text-font-size': { label: 'font-size-p', id: 'var(--epods--font-size-p)' },
+    '--epods--feedback-static-text-line-height': { label: '24px', id: '24px' },
+  },
 
-    iconography: {
-        "--epods--feddback-icon-size": { label: "24px", id: "24px" },
-    },
+  iconography: {
+    '--epods--feddback-icon-size': { label: '24px', id: '24px' },
+  },
 
-    others: {
-        "--epods--feedback-title-diaplay-mode": { label: "inline", id: "inline" },
-        "--epods--feedback-align-items": { label: "center", id: "center" },
-    }
-}
+  others: {
+    '--epods--feedback-title-diaplay-mode': { label: 'inline', id: 'inline' },
+    '--epods--feedback-align-items': { label: 'center', id: 'center' },
+  },
+};
 
 export const _feedbackVariablesState = {
-    "--epods--feedback-height": "40px",
-    "--epods--feedback-body-padding-topBottom": "var(--epods--space-inset-s)",
-    "--epods--feedback-body-padding-rightLeft": "var(--epods--space-inset-s2)",
-    "--epods--feedback-title-margin": "var(--epods--space-inset-xs2)",
-    "--epods--feedback-link-padding": "var(--epods--space-inset-s2)",
-    "--epods--feedback-text-line-height": "var(--epods--line-height-p)",
-    "--epods--feedback-text-font-size": "var(--epods--font-size-p)",
-    "--epods--feedback-static-text-line-height": "24px",
-    "--epods--feedback-border-width-top": "1px",
-    "--epods--feedback-border-width-right": "1px",
-    "--epods--feedback-border-width-bottom": "1px",
-    "--epods--feedback-border-width-left": "1px",
-    "--epods--feddback-icon-size": "24px",
-    "--epods--feedback-title-diaplay-mode": "inline",
-    "--epods--feedback-align-items": "center",
-    "--epods--feddback-border-radius": "var(--epods--border-radius)",
-}
+  '--epods--feedback-height': '40px',
+  '--epods--feedback-body-padding-topBottom': 'var(--epods--space-inset-s)',
+  '--epods--feedback-body-padding-rightLeft': 'var(--epods--space-inset-s2)',
+  '--epods--feedback-title-margin': 'var(--epods--space-inset-xs2)',
+  '--epods--feedback-link-padding': 'var(--epods--space-inset-s2)',
+  '--epods--feedback-text-line-height': 'var(--epods--line-height-p)',
+  '--epods--feedback-text-font-size': 'var(--epods--font-size-p)',
+  '--epods--feedback-static-text-line-height': '24px',
+  '--epods--feedback-border-width-top': '1px',
+  '--epods--feedback-border-width-right': '1px',
+  '--epods--feedback-border-width-bottom': '1px',
+  '--epods--feedback-border-width-left': '1px',
+  '--epods--feddback-icon-size': '24px',
+  '--epods--feedback-title-diaplay-mode': 'inline',
+  '--epods--feedback-align-items': 'center',
+  '--epods--feddback-border-radius': 'var(--epods--border-radius)',
+};
 
 export const FeedbackSelectors = ({ selectCallback, buttonOptions, sizeOptions }) => {
     return (<>

@@ -7,13 +7,13 @@ import { View as ViewNeutral } from './view';
 export type HeaderProps = Omit<ISmartProps, 'css'>;
 
 export const Header = (props: HeaderProps) => {
-	return <View {...props} />;
+  return <View {...props} />;
 };
 
 export type HeaderNeutralProps = ISmartPropsNeutral;
 
 export const HeaderNeutral = (props: HeaderNeutralProps) => {
-	return <ViewNeutral {...props} />;
+  return <ViewNeutral {...props} />;
 };
 
-export { EPOLogo, EPOLogoBase64 } from './EPOLogo'
+export { EPOLogo, EPOLogoBase64 } from './EPOLogo';

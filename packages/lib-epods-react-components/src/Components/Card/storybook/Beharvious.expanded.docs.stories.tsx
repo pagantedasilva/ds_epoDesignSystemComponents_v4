@@ -10,20 +10,20 @@ import { MIcon } from '../../Icon';
 import { Badge } from '../../Badge';
 
 export default {
-	title: 'Information/Card/Behaviours/Expanded',
-	component: Card,
+  title: 'Information/Card/Behaviours/Expanded',
+  component: Card,
 
-	parameters: {
-		docs: {
-			page: () => (
-				<div className="docstable">
-					<style>{playgroundStyles}</style>
-					<Primary />
-				</div>
-			),
-			source: {
-				type: 'code',
-				code: `export const Example = () => {
+  parameters: {
+    docs: {
+      page: () => (
+        <div className="docstable">
+          <style>{playgroundStyles}</style>
+          <Primary />
+        </div>
+      ),
+      source: {
+        type: 'code',
+        code: `export const Example = () => {
 	return (
 		<div
 			className="p-m my-0 d-flex flex-wrap"
@@ -44,33 +44,30 @@ export default {
 		</div>
 
 	);
-};`
-			},
-		},
-	},
+};`,
+      },
+    },
+  },
 };
 
 export const Expanded = () => {
-	return (
-		<div
-			className="p-m pb-l my-0 d-flex flex-wrap"
-		>
-			<Card header="Card header" className="m-s">
-				<PlaceholderComponent className="mt-0 mb-0" />
-			</Card>
-			<Card header="Card header" className="m-s">
-				<PlaceholderComponent className="mt-0 mb-0" />
-				<CardFooter>
-					<Button theme="tertiary">Button</Button>
-					<div>
-						<Button theme="secondary" className="mr-s">Button</Button>
-						<Button theme="primary">Button</Button>
-					</div>
-				</CardFooter>
-			</Card>
-		</div>
-
-	);
+  return (
+    <div className="p-m pb-l my-0 d-flex flex-wrap">
+      <Card header="Card header" className="m-s">
+        <PlaceholderComponent className="mt-0 mb-0" />
+      </Card>
+      <Card header="Card header" className="m-s">
+        <PlaceholderComponent className="mt-0 mb-0" />
+        <CardFooter>
+          <Button theme="tertiary">Button</Button>
+          <div>
+            <Button theme="secondary" className="mr-s">
+              Button
+            </Button>
+            <Button theme="primary">Button</Button>
+          </div>
+        </CardFooter>
+      </Card>
+    </div>
+  );
 };
-
-

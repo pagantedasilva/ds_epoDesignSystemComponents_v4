@@ -1,0 +1,52 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`Dialog component is rendered 1`] = `
+<div
+  aria-label="dialog"
+  aria-modal="true"
+  class="epo_b9 epo_ba epo_bb epo_bc epo_bd epo_be epo_bf epo_bg epo_bh epo_bi epo_bj epo_bk epo_b4 epo_bl epo_bm epo_b6 epo_b7 epo_bn epo_bo epo_bp epo_bq epo_ax epo_br epo_bs epo_bt epo_bu epo_bv epo_bw epo_bx epo_by epo_bz epo_c0 epo_c1 epo_c2 epo_c3 epo_c4 epo_c5 epo_c6 epo_c7 epo_am epo_aw"
+  data-epo="epo-dialog-modal-30x"
+  data-testid="epo-dialog"
+>
+  <div
+    class="epo_ae epo_af epo_c8 epo_c9 epo_ca epo_cb epo_cc"
+  >
+    <div
+      class="epo_ae epo_af epo_ag epo_ah"
+    >
+      <i
+        aria-hidden="false"
+        class="undefined epo_cd epo_ce epo_cf epo_cg epo_ch epo_ci epo_cj epo_ck epo_cl epo_cm epo-icons icon-chat_bubble"
+      />
+    </div>
+    <div
+      class="epo_ai epo_aj epo_ak epo_al epo_am"
+    >
+      Test header
+    </div>
+  </div>
+  <p>
+    Dialog body text
+  </p>
+  <div
+    class="epo_cn epo_co epo_cp epo_cq"
+    data-epo="close-button"
+  >
+    <span
+      aria-label="Close"
+      class="epo_ae epo_cn epo_cs epo_ct epo_cu epo_cv epo_cw epo_cx"
+      role="button"
+      tabindex="0"
+    >
+      <i
+        aria-expanded="false"
+        aria-haspopup="true"
+        aria-hidden="false"
+        class=" epo_cy epo_cz epo_d0 epo_d1 epo_d2 epo_d3 epo_d4 epo_ck epo_am epo_cm epo-icons icon-close"
+        id="bui1__anchor"
+      />
+    </span>
+    <span />
+  </div>
+</div>
+`;

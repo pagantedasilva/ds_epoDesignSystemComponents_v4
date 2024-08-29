@@ -2,10 +2,10 @@ import { ToastProps } from 'baseui/toast';
 import { BaseCustomProps } from '../../Utilities/types/SharedProps';
 
 export interface KIND {
-	info: 'info';
-	positive: 'positive';
-	warning: 'warning';
-	negative: 'negative';
+  info: 'info';
+  positive: 'positive';
+  warning: 'warning';
+  negative: 'negative';
 }
 
 /**
@@ -14,43 +14,43 @@ export interface KIND {
  * ----------------------------------
  */
 export interface ISharedOwnProps {
-	/**
-	 * Feedback notification content.
-	 */
-	text: any;
-	/**
-	 * Feedback notification title (bold text).
-	 */
-	title?: string;
-	/**
-	 * Link configuration object.
-	 */
-	link?: {
-		text: string;
-		url?: string;
-		action?: (e?: any) => void;
-	};
-	linkOnFooter?: boolean;
-	/**
-	 * Shows the feedback title into a tooltip
-	 */
-	displayTitleOnTooltip?: boolean;
-	noEllipsis?: boolean;
-	multiline?: boolean;
-	displayBlock?: boolean;
-	hideIcon?: boolean;
-	/**
-	 * A ref to access to the close button element.
-	 */
-	ref?: any;
+  /**
+   * Feedback notification content.
+   */
+  text: any;
+  /**
+   * Feedback notification title (bold text).
+   */
+  title?: string;
+  /**
+   * Link configuration object.
+   */
+  link?: {
+    text: string;
+    url?: string;
+    action?: (e?: any) => void;
+  };
+  linkOnFooter?: boolean;
+  /**
+   * Shows the feedback title into a tooltip
+   */
+  displayTitleOnTooltip?: boolean;
+  noEllipsis?: boolean;
+  multiline?: boolean;
+  displayBlock?: boolean;
+  hideIcon?: boolean;
+  /**
+   * A ref to access to the close button element.
+   */
+  ref?: any;
 
-	theme?: KIND[keyof KIND];
+  theme?: KIND[keyof KIND];
 
-	phantom?: boolean;
-	/**
-	 * Disable tooltip of clear input
-	 */
-	disableClearTooltip?: boolean;
+  phantom?: boolean;
+  /**
+   * Disable tooltip of clear input
+   */
+  disableClearTooltip?: boolean;
 }
 
 // External libraries props shared between smart and dummy
@@ -92,5 +92,5 @@ export interface IDummyOwnProps {}
  * ---------------------------------
  */
 export interface IHandlers {
-	// onChangeHandler: SelectProps['onChange'];
+  // onChangeHandler: SelectProps['onChange'];
 }

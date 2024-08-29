@@ -2,10 +2,10 @@ import { RadioGroupProps } from 'baseui/radio';
 import { BaseCustomFormProps } from '../../Utilities/types/SharedProps';
 
 export type IItemType = {
-	label: string;
-	value: string;
-	description?: string;
-	disabled?: boolean;
+  label: string;
+  value: string;
+  description?: string;
+  disabled?: boolean;
 };
 
 export type TSize = 'large' | 'default' | 'compact' | 'mini' | string;
@@ -18,23 +18,23 @@ export type TTextDisplayMode = 'truncated' | 'wrapped';
  * ----------------------------------
  */
 export interface ISharedOwnProps {
-	/**
-	 * Array of radio button components
-	 */
-	items?: IItemType[];
-	/**
-	 * How to position radio buttons in the group
-	 */
-	align?: 'horizontal' | 'vertical' | undefined;
-	legend?: string;
-	/**
-	 * Sizes of the radios in the group
-	 */
-	size?: TSize;
-	/**
-	 * Controls how the text is displayed: either truncated or wrapped into multiple lines
-	 */
-	textDisplayMode?: TTextDisplayMode;
+  /**
+   * Array of radio button components
+   */
+  items?: IItemType[];
+  /**
+   * How to position radio buttons in the group
+   */
+  align?: 'horizontal' | 'vertical' | undefined;
+  legend?: string;
+  /**
+   * Sizes of the radios in the group
+   */
+  size?: TSize;
+  /**
+   * Controls how the text is displayed: either truncated or wrapped into multiple lines
+   */
+  textDisplayMode?: TTextDisplayMode;
 }
 
 // External libraries props shared between smart and dummy
@@ -77,5 +77,5 @@ export interface IDummyOwnProps {}
  * ---------------------------------
  */
 export interface IHandlers {
-	// onChangeHandler: SelectProps['onChange'];
+  // onChangeHandler: SelectProps['onChange'];
 }

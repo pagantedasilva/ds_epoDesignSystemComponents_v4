@@ -7,21 +7,21 @@ import { TButton } from '..';
 import { OpenInNew } from '../../../Icons/OpenInNew';
 
 export default {
-	title: 'Drupal/Basics/Button/AsLink',
-	component: Button,
+  title: 'Drupal/Basics/Button/AsLink',
+  component: Button,
 
-	parameters: {
-		epo: 'drupal-playground',
-		docs: {
-			page: () => (
-				<div className="docstable">
-					<style>{playgroundStyles}</style>
-					<Primary />
-				</div>
-			),
-			source: {
-				type: 'code',
-				code: `export const Example = () => {
+  parameters: {
+    epo: 'drupal-playground',
+    docs: {
+      page: () => (
+        <div className="docstable">
+          <style>{playgroundStyles}</style>
+          <Primary />
+        </div>
+      ),
+      source: {
+        type: 'code',
+        code: `export const Example = () => {
 	return (
 		<>
 			<div className="mb-m">
@@ -43,32 +43,26 @@ export default {
 			</div>
 		</>
 	);
-};`
-			},
-		},
-	},
+};`,
+      },
+    },
+  },
 };
 
 export const Example = () => {
-	return (
-		<>
-			<div className="mb-m">
-				<Button $as="a" href={'javascript:void(0)'}
-					endEnhancer={<OpenInNew />}
-					className="mr-s">
-					Primary link
-				</Button>
-				<Button $as="a" href={'javascript:void(0)'}
-					theme="secondary" endEnhancer={<OpenInNew />}
-					className="mr-s">
-					Secondary link
-				</Button>
-				<Button $as="a" href={'javascript:void(0)'}
-					theme="tertiary" endEnhancer={<OpenInNew />}
-					className="mr-s">
-					Tertiary link
-				</Button>
-			</div>
-		</>
-	);
+  return (
+    <>
+      <div className="mb-m">
+        <Button $as="a" href={'javascript:void(0)'} endEnhancer={<OpenInNew />} className="mr-s">
+          Primary link
+        </Button>
+        <Button $as="a" href={'javascript:void(0)'} theme="secondary" endEnhancer={<OpenInNew />} className="mr-s">
+          Secondary link
+        </Button>
+        <Button $as="a" href={'javascript:void(0)'} theme="tertiary" endEnhancer={<OpenInNew />} className="mr-s">
+          Tertiary link
+        </Button>
+      </div>
+    </>
+  );
 };

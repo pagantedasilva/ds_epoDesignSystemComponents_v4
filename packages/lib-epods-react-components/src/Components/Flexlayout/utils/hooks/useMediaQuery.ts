@@ -4,31 +4,33 @@ import { useState, useEffect, useLayoutEffect } from 'react';
 
 export type Effect = (effect: EffectCallback, deps?: DependencyList) => void;
 
-const createUseMedia = (effect: Effect) => (query: string, defaultState = false) => {
-	const [state, setState] = useState(defaultState);
+const createUseMedia =
+  (effect: Effect) =>
+  (query: string, defaultState = false) => {
+    const [state, setState] = useState(defaultState);
 
-	effect(() => {
-		let mounted = true;
-		const mediaQueryList: MediaQueryList = window.matchMedia(query);
+    effect(() => {
+      let mounted = true;
+      const mediaQueryList: MediaQueryList = window.matchMedia(query);
 
-		const onChange = () => {
-			if (!mounted) {
-				return;
-			}
-			setState(Boolean(mediaQueryList.matches));
-		};
+      const onChange = () => {
+        if (!mounted) {
+          return;
+        }
+        setState(Boolean(mediaQueryList.matches));
+      };
 
-		mediaQueryList.addListener(onChange);
-		setState(mediaQueryList.matches);
+      mediaQueryList.addListener(onChange);
+      setState(mediaQueryList.matches);
 
-		return () => {
-			mounted = false;
-			mediaQueryList.removeListener(onChange);
-		};
-	}, [query]);
+      return () => {
+        mounted = false;
+        mediaQueryList.removeListener(onChange);
+      };
+    }, [query]);
 
-	return state;
-};
+    return state;
+  };
 
 export const useMedia = createUseMedia(useEffect);
 export const useMediaLayout = createUseMedia(useLayoutEffect);

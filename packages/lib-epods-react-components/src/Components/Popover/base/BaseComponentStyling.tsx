@@ -1,6 +1,6 @@
 import * as meta from '../../../meta-data.json';
 import React from 'react';
-import { borderRadius, paddingSize } from "../../../Utilities/utils/Theming";
+import { borderRadius, paddingSize } from '../../../Utilities/utils/Theming';
 
 export const BaseComponentStyling = (props: any) => ({
   Inner: {
@@ -10,33 +10,25 @@ export const BaseComponentStyling = (props: any) => ({
       $as: 'div',
     },
     style: ({ $theme }: any) => ({
-        backgroundColor: $theme.popover.popoverBackground,
-        color: $theme.popover.popoverText,
-        fontFamily: 'var(--epods--font-base)',
-        border: 'none',
-        ...paddingSize(
-          props.accessibilityType === 'tooltip'
-            ? $theme.tooltip.tooltipPaddingTopBottom
-            : $theme.popover.popoverPadding,
-          props.accessibilityType === 'tooltip'
-            ? $theme.tooltip.tooltipPaddingLeftRight
-            : $theme.popover.popoverPadding,
-          props.accessibilityType === 'tooltip'
-            ? $theme.tooltip.tooltipPaddingTopBottom
-            : $theme.popover.popoverPadding,
-          props.accessibilityType === 'tooltip'
-            ? $theme.tooltip.tooltipPaddingLeftRight
-            : $theme.popover.popoverPadding,
-        ),
-        fontSize: $theme.popover.popoverFontSize,
-        lineHeight: $theme.popover.popoverLineHeight,
-        //TODO: remove !important
-        ...borderRadius(
-          props.accessibilityType === 'tooltip' ? '0px !important' : 'var(--epods--border-radius) !important',
-        ),
-        ':hover': {
-          cursor: 'pointer',
-        },
+      backgroundColor: $theme.popover.popoverBackground,
+      color: $theme.popover.popoverText,
+      fontFamily: 'var(--epods--font-base)',
+      border: 'none',
+      ...paddingSize(
+        props.accessibilityType === 'tooltip' ? $theme.tooltip.tooltipPaddingTopBottom : $theme.popover.popoverPadding,
+        props.accessibilityType === 'tooltip' ? $theme.tooltip.tooltipPaddingLeftRight : $theme.popover.popoverPadding,
+        props.accessibilityType === 'tooltip' ? $theme.tooltip.tooltipPaddingTopBottom : $theme.popover.popoverPadding,
+        props.accessibilityType === 'tooltip' ? $theme.tooltip.tooltipPaddingLeftRight : $theme.popover.popoverPadding
+      ),
+      fontSize: $theme.popover.popoverFontSize,
+      lineHeight: $theme.popover.popoverLineHeight,
+      //TODO: remove !important
+      ...borderRadius(
+        props.accessibilityType === 'tooltip' ? '0px !important' : 'var(--epods--border-radius) !important'
+      ),
+      ':hover': {
+        cursor: 'pointer',
+      },
     }),
   },
   Body: {

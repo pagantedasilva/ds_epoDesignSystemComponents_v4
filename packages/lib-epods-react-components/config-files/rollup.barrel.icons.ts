@@ -1,4 +1,5 @@
-export const iconsBarrel = {input: [
+export const iconsBarrel = {
+  input: [
     'src/Icons/ZoomOutMap/index.tsx',
     'src/Icons/ZoomOut/index.tsx',
     'src/Icons/ZoomIn/index.tsx',
@@ -1428,5 +1429,5 @@ export const iconsBarrel = {input: [
     'src/Icons/BMCDLogo/index.tsx',
     'src/Icons/BMCD/index.tsx',
     'src/Icons/CdRotation/index.tsx',
-    ], };
-    
+  ],
+};

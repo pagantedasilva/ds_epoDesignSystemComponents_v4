@@ -1,25 +1,22 @@
 {
-    "ignore": [
-        "**/storybook/**",
-        "**/base/**",
-        "**/__test__/**",
-        "**/node_modules/**",
-        "**/*.d.ts",
-        "**/stories/**/*",
-        "**/.storybook/**/*",
-        "**/*.stories.{jsx,tsx,js,ts}",
-        "**/view.{jsx,tsx,js,ts}",
-        "**/overrides.{jsx,tsx,js,ts}",
-        "**/types.{jsx,tsx,js,ts}",
-        "**/styles.{jsx,tsx,js,ts}",
-        "**/*.{spec,test}.{jsx,tsx,js,ts}",
-        "**/{__test__,tests}/**/*.{jsx,tsx,js,ts}"
-    ],
-    "include": [
-      "src/Components/*/index.tsx",
-      "src/Icons/*/index.tsx"
-    ],
-    "exports": {
-      ".": "./src/index.tsx"
-    }
+  "ignore": [
+    "**/storybook/**",
+    "**/base/**",
+    "**/__test__/**",
+    "**/node_modules/**",
+    "**/*.d.ts",
+    "**/stories/**/*",
+    "**/.storybook/**/*",
+    "**/*.stories.{jsx,tsx,js,ts}",
+    "**/view.{jsx,tsx,js,ts}",
+    "**/overrides.{jsx,tsx,js,ts}",
+    "**/types.{jsx,tsx,js,ts}",
+    "**/styles.{jsx,tsx,js,ts}",
+    "**/*.{spec,test}.{jsx,tsx,js,ts}",
+    "**/{__test__,tests}/**/*.{jsx,tsx,js,ts}"
+  ],
+  "include": ["src/Components/*/index.tsx", "src/Icons/*/index.tsx"],
+  "exports": {
+    ".": "./src/index.tsx"
   }
+}

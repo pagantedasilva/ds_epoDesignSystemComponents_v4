@@ -5,70 +5,70 @@ import { TETHER_PLACEMENT } from '../Tooltip/types';
 
 // Dummy and Smart shared props
 export interface ISharedOwnProps {
-	/**
-	 * An icon rendered at the start of the input
-	 */
-	iconBefore?: string;
-	/**
-	 * An icon rendered at the end of the input
-	 */
-	iconAfter?: string;
-	/**
-	 * Renders component in readonly state
-	 */
-	readOnly?: boolean;
-	/**
-	 * Sets the className property
-	 */
-	className?: string;
-	/**
-	 * Sets the tabindex attribute
-	 */
-	tabIndex?: number;
-	/**
-	 * Warning
-	 */
-	warning?: boolean;
-	/**
-	 * Size
-	 */
-	size?: 'mini' | 'compact' | 'default' | 'large' | undefined;
-	/**
-	 * Set the phantom input kind
-	 */
-	phantom?: boolean;
-	/**
-	 * Render as title
-	 */
-	asTitle?: 'h1' | 'h2' | 'h3' | 'h4' | 'h5';
-	/**
-	 * Clear tooltip placement
-	 */
-	clearTooltipPlacement?:  TETHER_PLACEMENT[keyof TETHER_PLACEMENT];
-	/**
-	 * 
-	 */
-	onClearClick?: (e: any) => void;
-	/**
-	 * Disable focusRing - Necessary when input focus is use in complex components
-	 */
-	disableFocusRing?: boolean;
-	/**
-	 * Disable tooltip of clear input
-	 */
-	disableClearTooltip?: boolean;
+  /**
+   * An icon rendered at the start of the input
+   */
+  iconBefore?: string;
+  /**
+   * An icon rendered at the end of the input
+   */
+  iconAfter?: string;
+  /**
+   * Renders component in readonly state
+   */
+  readOnly?: boolean;
+  /**
+   * Sets the className property
+   */
+  className?: string;
+  /**
+   * Sets the tabindex attribute
+   */
+  tabIndex?: number;
+  /**
+   * Warning
+   */
+  warning?: boolean;
+  /**
+   * Size
+   */
+  size?: 'mini' | 'compact' | 'default' | 'large' | undefined;
+  /**
+   * Set the phantom input kind
+   */
+  phantom?: boolean;
+  /**
+   * Render as title
+   */
+  asTitle?: 'h1' | 'h2' | 'h3' | 'h4' | 'h5';
+  /**
+   * Clear tooltip placement
+   */
+  clearTooltipPlacement?: TETHER_PLACEMENT[keyof TETHER_PLACEMENT];
+  /**
+   *
+   */
+  onClearClick?: (e: any) => void;
+  /**
+   * Disable focusRing - Necessary when input focus is use in complex components
+   */
+  disableFocusRing?: boolean;
+  /**
+   * Disable tooltip of clear input
+   */
+  disableClearTooltip?: boolean;
 }
 
 // External libraries props shared between smart and dummy
 type ISharedExternalProps = InputProps;
 
 type ISharedProps = ISharedOwnProps &
-	BaseCustomProps &
-	BaseCustomFormProps &
-	Omit<
-		Omit<Omit<Omit<Omit<Omit<React.ComponentProps<'input'>, 'size'>, 'inputMode'>, 'error'>, 'positive'>, 'ref'>,
-		'enterkeyHint'
-	>; //ISharedExternalProps
+  BaseCustomProps &
+  BaseCustomFormProps &
+  Omit<
+    Omit<Omit<Omit<Omit<Omit<React.ComponentProps<'input'>, 'size'>, 'inputMode'>, 'error'>, 'positive'>, 'ref'>,
+    'enterkeyHint'
+  >; //ISharedExternalProps
 
 /**
  * ---------------------------------
@@ -104,5 +104,5 @@ export interface IDummyOwnProps {}
  * ---------------------------------
  */
 export interface IHandlers {
-	// onChangeHandler: SelectProps['onChange'];
+  // onChangeHandler: SelectProps['onChange'];
 }

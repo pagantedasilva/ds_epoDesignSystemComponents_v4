@@ -19,114 +19,114 @@ import Temporary from './logos/Temporary.svg';
 import Intranet from './logos/Intranet.svg';
 
 const SVG_ICONS: Record<string, string> = {
-	CKTLogo: CKTLogo,
-	EPOServicePortalLogo: EPOServicePortalLogo,
-	Smartway2Logo: Smartway2Logo,
-	SuccesFactorsLogo: SuccessFactorsLogo,
-	EPyQUELogo: EPyQUE,
-	TemporaryLogo: Temporary,
-	IntranetLogo: Intranet,
+  CKTLogo: CKTLogo,
+  EPOServicePortalLogo: EPOServicePortalLogo,
+  Smartway2Logo: Smartway2Logo,
+  SuccesFactorsLogo: SuccessFactorsLogo,
+  EPyQUELogo: EPyQUE,
+  TemporaryLogo: Temporary,
+  IntranetLogo: Intranet,
 };
 
 export const View = (props: ISmartProps) => {
-	const {
-		isDraggable,
-		onStateChange,
-		localStorageKey = 'ds-app-switcher',
-		applications = EPO_APPS,
-		hasLocalStoragePersistency = false,
-		iconography = {},
-		dragOverlayZIndex = 1,
-	} = props;
-	const SWITCHER_STORAGE_KEY = localStorageKey;
-	const [projectCards, setProjectCards] = useState<ReactNode[]>([]);
-	const [projects, setProjects] = useState<ProjectData[]>(applications);
-	const [items, setItems] = useState<{ projects: Array<string | number> }>({ projects: [] });
-	const didMount = useRef(false);
-	const iconMap: Record<string, string> = { ...SVG_ICONS, ...iconography };
+  const {
+    isDraggable,
+    onStateChange,
+    localStorageKey = 'ds-app-switcher',
+    applications = EPO_APPS,
+    hasLocalStoragePersistency = false,
+    iconography = {},
+    dragOverlayZIndex = 1,
+  } = props;
+  const SWITCHER_STORAGE_KEY = localStorageKey;
+  const [projectCards, setProjectCards] = useState<ReactNode[]>([]);
+  const [projects, setProjects] = useState<ProjectData[]>(applications);
+  const [items, setItems] = useState<{ projects: Array<string | number> }>({ projects: [] });
+  const didMount = useRef(false);
+  const iconMap: Record<string, string> = { ...SVG_ICONS, ...iconography };
 
-	useEffect(() => {
-		// Checking for saved data on initial render call
-		if (hasLocalStoragePersistency) {
-			const appSwitcherData = localStorage.getItem(SWITCHER_STORAGE_KEY);
-			if (!didMount.current && appSwitcherData && appSwitcherData?.length > 0) {
-				setProjects(JSON.parse(appSwitcherData));
-				didMount.current = true;
-			}
-		}
-		setProjectCards(
-			projects.map((project: ProjectData) => (
-				<AppCard key={project.id} project={project} icon={SetupIcon(project, iconMap)} />
-			)),
-		);
-		setItems({ projects: transformToSimpleArray(projects) });
-	}, [projects, hasLocalStoragePersistency]);
+  useEffect(() => {
+    // Checking for saved data on initial render call
+    if (hasLocalStoragePersistency) {
+      const appSwitcherData = localStorage.getItem(SWITCHER_STORAGE_KEY);
+      if (!didMount.current && appSwitcherData && appSwitcherData?.length > 0) {
+        setProjects(JSON.parse(appSwitcherData));
+        didMount.current = true;
+      }
+    }
+    setProjectCards(
+      projects.map((project: ProjectData) => (
+        <AppCard key={project.id} project={project} icon={SetupIcon(project, iconMap)} />
+      ))
+    );
+    setItems({ projects: transformToSimpleArray(projects) });
+  }, [projects, hasLocalStoragePersistency]);
 
-	return (
-		<div data-epo={`epo-appSwitcher-${meta.version}`}>
-			{isDraggable ? (
-				<MultipleContainers
-					dragOverlayZIndex={dragOverlayZIndex}
-					columns={4}
-					strategy={rectSortingStrategy}
-					children={projectCards}
-					items={items}
-					wrapperStyle={() => ({
-						width: 92,
-						height: 116,
-						borderRadius: 4,
-					})}
-					minimal
-					vertical
-					onStateChange={newState => {
-						const newProjects = updateUserData(newState.projects, projects);
-						onStateChange && onStateChange(newProjects?.length > 0 ? newProjects : projects);
-						if (newProjects?.length > 0 && hasLocalStoragePersistency) {
-							localStorage.setItem(SWITCHER_STORAGE_KEY, JSON.stringify(newProjects));
-						}
-					}}
-				/>
-			) : (
-				<FocusManager enableLooping whitelistSelector="section" direction={ArrowDirection.LeftRight}>
-					<div className="epods-switcher-no-drag">
-						{projectCards.map((project: ReactNode) => {
-							return project;
-						})}
-					</div>
-				</FocusManager>
-			)}
-		</div>
-	);
+  return (
+    <div data-epo={`epo-appSwitcher-${meta.version}`}>
+      {isDraggable ? (
+        <MultipleContainers
+          dragOverlayZIndex={dragOverlayZIndex}
+          columns={4}
+          strategy={rectSortingStrategy}
+          children={projectCards}
+          items={items}
+          wrapperStyle={() => ({
+            width: 92,
+            height: 116,
+            borderRadius: 4,
+          })}
+          minimal
+          vertical
+          onStateChange={(newState) => {
+            const newProjects = updateUserData(newState.projects, projects);
+            onStateChange && onStateChange(newProjects?.length > 0 ? newProjects : projects);
+            if (newProjects?.length > 0 && hasLocalStoragePersistency) {
+              localStorage.setItem(SWITCHER_STORAGE_KEY, JSON.stringify(newProjects));
+            }
+          }}
+        />
+      ) : (
+        <FocusManager enableLooping whitelistSelector="section" direction={ArrowDirection.LeftRight}>
+          <div className="epods-switcher-no-drag">
+            {projectCards.map((project: ReactNode) => {
+              return project;
+            })}
+          </div>
+        </FocusManager>
+      )}
+    </div>
+  );
 };
 
 const updateUserData = (newState: UniqueIdentifier[], projectsState: ProjectData[]): ProjectData[] => {
-	const projectsMap = new Map(projectsState.map(obj => [obj.id, obj]));
-	return simpleArrayToProjectObject(newState, projectsMap);
+  const projectsMap = new Map(projectsState.map((obj) => [obj.id, obj]));
+  return simpleArrayToProjectObject(newState, projectsMap);
 };
 
 const simpleArrayToProjectObject = (
-	simpleArray: UniqueIdentifier[],
-	projectsMap: Map<UniqueIdentifier, ProjectData>,
+  simpleArray: UniqueIdentifier[],
+  projectsMap: Map<UniqueIdentifier, ProjectData>
 ): ProjectData[] => {
-	return simpleArray.map(id => projectsMap.get(id)!);
+  return simpleArray.map((id) => projectsMap.get(id)!);
 };
 
 const transformToSimpleArray = (projectArray: ProjectData[]): Array<string | number> => {
-	return projectArray.map(project => project.id);
+  return projectArray.map((project) => project.id);
 };
 
 const SetupIcon = (project: ProjectData, iconMap: Record<string, string>): ReactNode => {
-	const { label, icon, iconSource } = project;
-	if (!icon) {
-		return <Icon icon="mode_edit" size="large" className="epods-switcher-logo-icon" />;
-	}
+  const { label, icon, iconSource } = project;
+  if (!icon) {
+    return <Icon icon="mode_edit" size="large" className="epods-switcher-logo-icon" />;
+  }
 
-	switch (iconSource) {
-		case 'ICON':
-			return <Icon icon={icon} size="large" className="epods-switcher-logo-icon" />;
-		case 'SVG':
-			return <img src={iconMap[icon]} alt={`${label} icon`} className="epods-switcher-logo-image" />;
-		default:
-			return <Icon icon="mode_edit" size="large" className="epods-switcher-logo-icon" />;
-	}
+  switch (iconSource) {
+    case 'ICON':
+      return <Icon icon={icon} size="large" className="epods-switcher-logo-icon" />;
+    case 'SVG':
+      return <img src={iconMap[icon]} alt={`${label} icon`} className="epods-switcher-logo-image" />;
+    default:
+      return <Icon icon="mode_edit" size="large" className="epods-switcher-logo-icon" />;
+  }
 };

@@ -7,57 +7,53 @@ import { getHTMLAttributes } from '../../Utilities/utils/Funtions/data-aria-attr
 import { mergeOverrides } from 'baseui';
 
 export const View = React.forwardRef((props: IDummyProps, ref: any) => {
-	const HTMLAttrs = getHTMLAttributes(props);
-	const { overrides, size = 'default', ...rest } = props;
+  const HTMLAttrs = getHTMLAttributes(props);
+  const { overrides, size = 'default', ...rest } = props;
 
-	const _iconSize =
-		props.size === 'large' ? 'var(--epods--button-large-icon-size)' : 'var(--epods--button-default-icon-size)';
+  const _iconSize =
+    props.size === 'large' ? 'var(--epods--button-large-icon-size)' : 'var(--epods--button-default-icon-size)';
 
-	return (
-		<Input
-			inputRef={ref}
-			{...rest}
-			autoComplete="off"
-			size={size}
-			overrides={
-				overrides
-					? mergeOverrides(
-						customOverrides(props, HTMLAttrs.dataProps, HTMLAttrs.ariaProps, HTMLAttrs.rest),
-						overrides as any,
-					)
-					: customOverrides(props, HTMLAttrs.dataProps, HTMLAttrs.ariaProps, HTMLAttrs.rest)
-			}
-			endEnhancer={
-				props.iconAfter ? (
-					<MIcon
-						icon={props.iconAfter}
-						size={_iconSize}
-						color={
-							props.disabled ? 'var(--epods--color-text-disabled)' : 'var(--epods--color-text-primary)'
-						}
-						aria-hidden="true"
-						// @ts-ignore - // TODO: Check with Joao
-						focusable={false}
-					/>
-				) : (
-					props.endEnhancer
-				)
-			}
-			startEnhancer={
-				props.iconBefore ? (
-					<MIcon
-						icon={props.iconBefore}
-						size={_iconSize}
-						color={
-							props.disabled ? 'var(--epods--color-text-disabled)' : 'var(--epods--color-text-primary)'
-						}
-						aria-hidden="true"
-						focusable={false}
-					/>
-				) : (
-					props.startEnhancer
-				)
-			}
-		/>
-	);
+  return (
+    <Input
+      inputRef={ref}
+      {...rest}
+      autoComplete="off"
+      size={size}
+      overrides={
+        overrides
+          ? mergeOverrides(
+              customOverrides(props, HTMLAttrs.dataProps, HTMLAttrs.ariaProps, HTMLAttrs.rest),
+              overrides as any
+            )
+          : customOverrides(props, HTMLAttrs.dataProps, HTMLAttrs.ariaProps, HTMLAttrs.rest)
+      }
+      endEnhancer={
+        props.iconAfter ? (
+          <MIcon
+            icon={props.iconAfter}
+            size={_iconSize}
+            color={props.disabled ? 'var(--epods--color-text-disabled)' : 'var(--epods--color-text-primary)'}
+            aria-hidden="true"
+            // @ts-ignore - // TODO: Check with Joao
+            focusable={false}
+          />
+        ) : (
+          props.endEnhancer
+        )
+      }
+      startEnhancer={
+        props.iconBefore ? (
+          <MIcon
+            icon={props.iconBefore}
+            size={_iconSize}
+            color={props.disabled ? 'var(--epods--color-text-disabled)' : 'var(--epods--color-text-primary)'}
+            aria-hidden="true"
+            focusable={false}
+          />
+        ) : (
+          props.startEnhancer
+        )
+      }
+    />
+  );
 });

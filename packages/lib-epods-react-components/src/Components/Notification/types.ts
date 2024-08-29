@@ -2,11 +2,11 @@ import { ToastProps } from 'baseui/toast';
 import { BaseCustomProps } from '../../Utilities/types/SharedProps';
 
 export interface KIND {
-	info: 'info';
-	positive: 'positive';
-	warning: 'warning';
-	negative: 'negative';
-	neutral: 'neutral';
+  info: 'info';
+  positive: 'positive';
+  warning: 'warning';
+  negative: 'negative';
+  neutral: 'neutral';
 }
 
 /**
@@ -15,45 +15,49 @@ export interface KIND {
  * ----------------------------------
  */
 export interface ISharedOwnProps {
-	/**
-	 * Notification text content
-	 */
-	text?: string;
-	/**
-	 * Notification title (bold text)
-	 */
-	title?: string;
-	/**
-	 * Different colors for different notifications.
-	 */
-	theme?: KIND[keyof KIND];
-	/**
-	 * Link configuration object
-	 */
-	link?: {
-		text: string;
-		url?: string;
-		action?: (e?: any) => void;
-	};
-	/**
-	 * Button configuration object
-	 */
-	externalLink?: {
-		text: string;
-		action?: (e?: any) => void;
-	};
-	/**
-	 * Notification box shadow
-	 */
-	shadow?: boolean;
-	/**
-	 * Disable tooltip of clear input
-	 */
-	disableClearTooltip?: boolean;
-	/**
-	 * Hides notification icon
-	 */
-	showIcon?: boolean;
+  /**
+   * Notification text content
+   */
+  text?: string;
+  /**
+   * Notification title (bold text)
+   */
+  title?: string;
+  /**
+   * Different colors for different notifications.
+   */
+  theme?: KIND[keyof KIND];
+  /**
+   * Link configuration object
+   */
+  link?: {
+    text: string;
+    url?: string;
+    action?: (e?: any) => void;
+  };
+  /**
+   * Button configuration object
+   */
+  externalLink?: {
+    text: string;
+    action?: (e?: any) => void;
+  };
+  /**
+   * Notification box shadow
+   */
+  shadow?: boolean;
+  /**
+   * Disable tooltip of clear input
+   */
+  disableClearTooltip?: boolean;
+  /**
+   * Hides notification icon
+   */
+  showIcon?: boolean;
+  /**
+   * Overrides notification icon
+   */
+  overrideIcon?: string;
 }
 
 // External libraries props shared between smart and dummy
@@ -95,5 +99,5 @@ export interface IDummyOwnProps {}
  * ----------------------------------
  */
 export interface IHandlers {
-	// onChangeHandler: SelectProps['onChange'];
+  // onChangeHandler: SelectProps['onChange'];
 }

@@ -31,7 +31,7 @@ import { useSelectHandler } from '../../Components/ItemList/components/Utils';
 import { _neutralDarkVariablesDropdown } from './theme.designer.utils.neutral-dark';
 import { _corporateVariablesDropdown } from './theme.designer.utils.corporate';
 import { NoIcon } from '../../Components/Icon';
-import { CSVLink } from "react-csv";
+//import { CSVLink } from "react-csv";
 import { Textarea } from '../../Components/Textarea';
 import { _feedbackVariablesState, buildFeedbackStyles, FeedbackSelectors } from './theme.designer.utils.feedback';
 import { _boxesCorporateVariablesState, _boxesVariablesState, BoxesSelectors, buildBoxesStyles } from './theme.designer.utils.boxes';

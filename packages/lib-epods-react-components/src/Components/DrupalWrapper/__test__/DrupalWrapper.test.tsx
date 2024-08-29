@@ -5,28 +5,28 @@ import { wrappedWithTheme } from '../../../Utilities/test/test-utils';
 import { DrupalWrapper } from '../';
 
 describe('DrupalWrapper component', () => {
-    const DrupalWrapperWithThemeDefault = wrappedWithTheme(
-		<DrupalWrapper active="about" >
-			<style>
-				{`body {
+  const DrupalWrapperWithThemeDefault = wrappedWithTheme(
+    <DrupalWrapper active="about">
+      <style>
+        {`body {
 					padding: 0 !important
 				}`}
-			</style>
-			<p>Children</p>
-		</DrupalWrapper>,
-	);
+      </style>
+      <p>Children</p>
+    </DrupalWrapper>
+  );
 
-    afterEach(cleanup);
-    expect.extend(toHaveNoViolations);
+  afterEach(cleanup);
+  expect.extend(toHaveNoViolations);
 
-    xtest('has no a11y errors', async () => {
-		const { container } = render(<DrupalWrapperWithThemeDefault />);
-		const results = await axe(container);
-		expect(results).toHaveNoViolations();
-	});
+  xtest('has no a11y errors', async () => {
+    const { container } = render(<DrupalWrapperWithThemeDefault />);
+    const results = await axe(container);
+    expect(results).toHaveNoViolations();
+  });
 
-	test('is rendered', () => {
-		const { getByTestId } = render(<DrupalWrapperWithThemeDefault />);
-		expect(getByTestId("epo-drupal-wrapper")).toMatchSnapshot();
-	});
+  test('is rendered', () => {
+    const { getByTestId } = render(<DrupalWrapperWithThemeDefault />);
+    expect(getByTestId('epo-drupal-wrapper')).toMatchSnapshot();
+  });
 });

@@ -1,5 +1,5 @@
 import React from 'react';
 
-export const Label = props => {
-	return <span {...props}></span>;
+export const Label = (props) => {
+  return <span {...props}></span>;
 };

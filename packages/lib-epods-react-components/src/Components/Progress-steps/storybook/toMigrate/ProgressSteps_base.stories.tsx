@@ -3,19 +3,18 @@ import { storiesOf } from '@storybook/react';
 
 import { ProgressSteps, NumberedSteps } from './StepsExample';
 
-
 export default {
-	title: 'toMigrate/ProgressSteps',
+  title: 'toMigrate/ProgressSteps',
 };
 
 storiesOf('Legacy/Navigation/ProgressSteps', module).add('Progress steps', () => (
-	<>
-		<ProgressSteps />
-	</>
+  <>
+    <ProgressSteps />
+  </>
 ));
 
 storiesOf('Legacy/Navigation/ProgressSteps', module).add('Numbered steps', () => (
-	<>
-		<NumberedSteps />
-	</>
+  <>
+    <NumberedSteps />
+  </>
 ));

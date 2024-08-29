@@ -7,39 +7,39 @@ import { BaseCustomFormProps, BaseCustomProps } from '../../Utilities/types/Shar
  * ---------------------------------
  */
 export interface ISharedOwnProps {
-	/**
-	 * Allows resize the component
-	 */
-	resizable?: boolean;
-	/**
-	 * Renders component in readonly state
-	 */
-	readOnly?: boolean;
-	/**
-	 * Defines the size of the component
-	 */
-	size?: 'default' | 'large' | 'compact' | 'mini';
-	/**
-	 * Renders component in warning state
-	 */
-	warning?: boolean;
-	/**
-	 * Set the phantom input kind
-	 */
-	phantom?: boolean;
-	/**
-	 * Disable tooltip of clear input
-	 */
-	disableClearTooltip?: boolean;
+  /**
+   * Allows resize the component
+   */
+  resizable?: boolean;
+  /**
+   * Renders component in readonly state
+   */
+  readOnly?: boolean;
+  /**
+   * Defines the size of the component
+   */
+  size?: 'default' | 'large' | 'compact' | 'mini';
+  /**
+   * Renders component in warning state
+   */
+  warning?: boolean;
+  /**
+   * Set the phantom input kind
+   */
+  phantom?: boolean;
+  /**
+   * Disable tooltip of clear input
+   */
+  disableClearTooltip?: boolean;
 }
 
 // External libraries props shared between smart and dummy
 type ISharedExternalProps = TextareaProps;
 
 type ISharedProps = ISharedOwnProps &
-	BaseCustomProps &
-	BaseCustomFormProps &
-	Omit<Omit<Omit<React.ComponentProps<'textarea'>, 'ref'>, 'mode'>, 'inputMode'>;
+  BaseCustomProps &
+  BaseCustomFormProps &
+  Omit<Omit<Omit<React.ComponentProps<'textarea'>, 'ref'>, 'mode'>, 'inputMode'>;
 
 /**
  * ---------------------------------
@@ -68,7 +68,7 @@ export interface ISmartOwnStateToDummyProps {}
 export type IDummyProps = IDummyOwnProps & ISmartOwnStateToDummyProps & ISharedProps & ISharedExternalProps & IHandlers;
 
 export interface IDummyOwnProps {
-	rootref?: any;
+  rootref?: any;
 }
 
 /**
@@ -77,5 +77,5 @@ export interface IDummyOwnProps {
  * ---------------------------------
  */
 export interface IHandlers {
-	// onChangeHandler: SelectProps['onChange'];
+  // onChangeHandler: SelectProps['onChange'];
 }

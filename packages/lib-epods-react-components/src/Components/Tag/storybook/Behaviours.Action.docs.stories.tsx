@@ -10,39 +10,36 @@ import { useStyletron } from '../../../Themes';
 import { FormControl } from '../../Form-control';
 
 export default {
-	title: 'Information/Tag/Behaviours/Actions',
-	component: Tag,
-	argTypes: {},
-	parameters: {
-		docs: {
-			source: {
-				type: 'code',
-			},
-			description: {
-				component: 'A tag contains concise text representing categories.',
-			},
-		},
-	},
+  title: 'Information/Tag/Behaviours/Actions',
+  component: Tag,
+  argTypes: {},
+  parameters: {
+    docs: {
+      source: {
+        type: 'code',
+      },
+      description: {
+        component: 'A tag contains concise text representing categories.',
+      },
+    },
+  },
 };
 
 const label = 'This is a tag';
 
-
-
 export const Actions = () => {
-	const [showTag, setShowTag] = React.useState(true);
-	return (
-		<div>
-			{showTag && (
-				<Tag onClick={() => console.log('onClick event')} onActionClick={() => setShowTag(false)}>
-					{label}
-				</Tag>
-			)}
+  const [showTag, setShowTag] = React.useState(true);
+  return (
+    <div>
+      {showTag && (
+        <Tag onClick={() => console.log('onClick event')} onActionClick={() => setShowTag(false)}>
+          {label}
+        </Tag>
+      )}
 
-			<Tag closeable={false} onClick={() => console.log('onClick event')}>
-				{label}
-			</Tag>
-		</div>
-	);
+      <Tag closeable={false} onClick={() => console.log('onClick event')}>
+        {label}
+      </Tag>
+    </div>
+  );
 };
-

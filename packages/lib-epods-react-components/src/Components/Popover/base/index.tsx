@@ -3,14 +3,14 @@ import { withOverrides } from '../../../Utilities/hoc/withOverrides';
 import { BaseComponentStyling } from './BaseComponentStyling';
 
 import {
-	StatefulPopover as BWStatefulPopover,
-	StatefulPopoverProps as BaseUIStatefulPopoverProps,
-	Popover as BWPopover,
-	PopoverProps as BaseUIPopoverProps,
+  StatefulPopover as BWStatefulPopover,
+  StatefulPopoverProps as BaseUIStatefulPopoverProps,
+  Popover as BWPopover,
+  PopoverProps as BaseUIPopoverProps,
 } from 'baseui/popover';
 
 const BaseComponentStatelessPopover = (props: BaseUIPopoverProps) => {
-	return <BWPopover {...props}>{props.children}</BWPopover>;
+  return <BWPopover {...props}>{props.children}</BWPopover>;
 };
 
 export const Popover = withOverrides<BaseUIPopoverProps>(BaseComponentStatelessPopover, BaseComponentStyling as any);
@@ -18,12 +18,12 @@ export const Popover = withOverrides<BaseUIPopoverProps>(BaseComponentStatelessP
 export type PopoverProps = BaseUIPopoverProps;
 
 const BaseComponentStatefulPopover = (props: BaseUIStatefulPopoverProps) => {
-	return <BWStatefulPopover {...props} />;
+  return <BWStatefulPopover {...props} />;
 };
 
 export const StatefulPopover = withOverrides<BaseUIStatefulPopoverProps>(
-	BaseComponentStatefulPopover,
-	BaseComponentStyling as any,
+  BaseComponentStatefulPopover,
+  BaseComponentStyling as any
 );
 
 export type StatefulPopoverProps = BaseUIStatefulPopoverProps;

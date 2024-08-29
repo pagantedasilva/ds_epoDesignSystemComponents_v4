@@ -7,15 +7,15 @@ import { BaseCustomFormProps } from '../../Utilities/types/SharedProps';
  * ---------------------------------
  */
 export interface ISharedOwnProps {
-	required?: boolean;
-	/**
-	 * Renders component in readonly state
-	 */
-	readOnly?: boolean;
-	/**
-	 * Disable tooltip of clear input
-	 */
-	disableClearTooltip?: boolean;
+  required?: boolean;
+  /**
+   * Renders component in readonly state
+   */
+  readOnly?: boolean;
+  /**
+   * Disable tooltip of clear input
+   */
+  disableClearTooltip?: boolean;
 }
 
 // External libraries props shared between smart and dummy
@@ -50,7 +50,7 @@ export interface ISmartOwnStateToDummyProps {}
 export type IDummyProps = IDummyOwnProps & ISmartOwnStateToDummyProps & ISharedProps & ISharedExternalProps & IHandlers;
 
 export interface IDummyOwnProps {
-	badge?: boolean;
+  badge?: boolean;
 }
 
 /**
@@ -59,5 +59,5 @@ export interface IDummyOwnProps {
  * ---------------------------------
  */
 export interface IHandlers {
-	// onChangeHandler: SelectProps['onChange'];
+  // onChangeHandler: SelectProps['onChange'];
 }
