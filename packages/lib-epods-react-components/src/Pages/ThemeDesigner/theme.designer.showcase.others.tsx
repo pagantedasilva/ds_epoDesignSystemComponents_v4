@@ -3,19 +3,19 @@ import { Avatar } from '../../Components/Avatar';
 import { Badge } from '../../Components/Badge';
 import { Button } from '../../Components/Button';
 import { StatefulButtonGroup } from '../../Components/Button-group';
-import { Example as CardExample } from '../../Components/Card/storybook/Card.cardfooter.drupal.stories';
+import { Footer as CardExample } from '../../Components/Card/storybook/Patterns.cardfooter.docs.stories';
 import { Checkbox } from '../../Components/Checkbox';
 import { PlagroundLite as TableExample } from '../../Components/Data-table/storybook/Datatable.pg.stories';
 import { Playground as IconExample } from '../../Components/Icon/storybook/_Playground.docs.stories';
 import { PlaygroundLite as InputExample } from '../../Components/Input/storybook/_Playground.docs.stories';
 import { Notification } from '../../Components/Notification';
 import { Feedback } from '../../Components/Feedback';
-import { Example as PanelExample } from '../../Components/Panel/storybook/Panel.panelfooter.drupal.stories';
-import { PlaygroundLite as ProgressBarExample } from '../../Components/Progress-bar/storybook/ProgressBar.pg.stories'; /*  */
-import { PlaygroundLite as RadioExample } from '../../Components/Radio-group/storybook/Radio.pg.stories';
-import { PlaygroundLite as SkeletonExample } from '../../Components/Skeleton/storybook/Skeleton.pg.stories';
-import { PlaygroundLite as SliderExample } from '../../Components/Slider/storybook/Slider.pg.stories';
-import { PlaygroundLite as StepperExample } from '../../Components/Stepper/storybook/Stepper.pg.stories';
+import { Footer as PanelExample } from '../../Components/Panel/storybook/ThemeAndLayout.panelfooter.docs.stories copy';
+import { PlaygroundLite as ProgressBarExample } from '../../Components/Progress-bar/storybook/_Playground.docs.stories'; /*  */
+import { PlaygroundLite as RadioExample } from '../../Components/Radio-group/storybook/_Playground.docs.stories';
+import { PlaygroundLite as SkeletonExample } from '../../Components/Skeleton/storybook/_Playground.docs.stories';
+import { PlaygroundLite as SliderExample } from '../../Components/Slider/storybook/_Playground.docs.stories';
+import { PlaygroundLite as StepperExample } from '../../Components/Stepper/storybook/_Playground.docs.stories';
 import { PlaygroundLite as TabsExample } from '../../Components/Tabs/storybook/_Playground.docs.stories';
 import { Themes as TagExample } from '../../Components/Tag/storybook/Tag.stories';
 import { Toggle } from '../../Components/Toggle';

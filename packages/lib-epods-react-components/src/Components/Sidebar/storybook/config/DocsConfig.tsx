@@ -59,8 +59,8 @@ export const examplesJson = [
     icon: ({ size, color }: any) => <ViewCompact size={size} color={color} />,
     examples: [
       {
-        title: 'Submenus',
-        storyId: 'navigation-sidebar-patterns-submenus--submenus',
+        title: 'Split option',
+        storyId: 'navigation-sidebar-patterns-split-option--split-option',
         cols: 'col-md-12',
         tags: [
           { label: 'Pattern', theme: 'info' },
@@ -69,8 +69,8 @@ export const examplesJson = [
         ],
       },
       {
-        title: 'NestedSubmenus',
-        storyId: 'navigation-sidebar-patterns-submenus--nested-submenus',
+        title: 'Nested submenus',
+        storyId: 'navigation-sidebar-patterns-nestedsubmenus--nested-submenus',
         cols: 'col-md-12',
         tags: [
           { label: 'Pattern', theme: 'info' },
@@ -80,7 +80,7 @@ export const examplesJson = [
       },
       {
         title: 'Connected item',
-        storyId: 'navigation-sidebar-patterns-connected-items--submenus',
+        storyId: 'navigation-sidebar-patterns-connected-items--connected-items',
         cols: 'col-md-12',
         tags: [
           { label: 'Pattern', theme: 'info' },

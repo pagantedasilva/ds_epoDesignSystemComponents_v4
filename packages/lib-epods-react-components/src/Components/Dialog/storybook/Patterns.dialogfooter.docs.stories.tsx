@@ -17,26 +17,6 @@ export default {
           <Primary />
         </div>
       ),
-      source: {
-        type: 'code',
-        code: `export const Example = () => {
-	const [isOpen, setIsOpen] = useState(false);
-	return (
-		<div className="p-m" style={{ height: '250px' }}>
-			<Button onClick={() => setIsOpen(true)}>Open dialog</Button>
-			<Dialog header="Dialog header title" isOpen={isOpen} onClose={() => setIsOpen(false)}>
-				<PlaceholderComponent />
-				<DialogFooter>
-					<Link as="button" onClick={() => setIsOpen(false)} className="mr-auto">
-						Read more
-					</Link>
-					<Button onClick={() => setIsOpen(false)}>Next</Button>
-				</DialogFooter>
-			</Dialog>
-		</div>
-	);
-};`,
-      },
     },
   },
 };

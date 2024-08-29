@@ -18,9 +18,6 @@ export default {
           <Primary />
         </div>
       ),
-      source: {
-        // type: 'code', // It shows all code of story not only the Drawer definition
-      },
       description: {
         // component: ''
       },

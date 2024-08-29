@@ -10,7 +10,7 @@ let date = new Date();
 console.log(date.toLocaleDateString());
 
 export default {
-  title: 'Drupal/Forms/TimePicker',
+  title: 'Forms/Experimental/TimePicker',
   component: TimePicker,
   argTypes: {
     format: {
@@ -139,29 +139,6 @@ export default {
   parameters: {
     epo: 'drupal-playground',
     docs: {
-      source: {
-        type: 'code', // It shows all code of story not only the button definition
-        code: `export const Example = ({ value, onChange, minTime, ...args }: TimePickerProps) => {
-	const [val, setValue] = React.useState(
-		new Date()
-	);
-
-	const date = new Date();
-
-	return (
-		<div style={{ maxWidth: '450px', height: '250px' }}>
-			<Label for="tp-example" className="mb-s">Experimental TimePicker:</Label>
-			<TimePicker
-				id="tp-example"
-				value={val}
-				onChange={date => setValue(date)}
-				minTime={new Date(date.toDateString())}
-				{...args}
-			/>
-		</div>
-	);
-};`,
-      },
       page: () => (
         <div className="docstable">
           <style>{playgroundStyles}</style>

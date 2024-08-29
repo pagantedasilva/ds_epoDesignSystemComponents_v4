@@ -18,14 +18,6 @@ export default {
           <Primary />
         </div>
       ),
-      source: {
-        type: 'code',
-        code: `export const Example = () => {
-    const title = 'Notification title'
-    const text = 'User communication coming from the system or from another user, i.e., inbox message',
-    return (<Notification title={title} text={text} />);
-}`,
-      },
     },
   },
 };

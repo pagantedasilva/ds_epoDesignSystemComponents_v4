@@ -47,14 +47,14 @@ export const ExampleItem = ({
               })}
             </div>
             <div className="d-flex flex-grow-1 align-items-center justify-content-end">
-              <Button
+              {/* <Button
                 theme="toggle-phantom"
                 size="compact"
                 className="force-square-height-based"
                 onClick={() => setShowCode(!showCode)}
                 isSelected={showCode}
                 startEnhancer={<Code size="small" color="inherit" />}
-              />
+              /> */}
               <Button
                 //$as="a"
                 // href={"/?path=/story/" + storyId}
@@ -64,7 +64,7 @@ export const ExampleItem = ({
                 size="compact"
                 className="force-square-height-based ml-xs"
                 onClick={() =>
-                  onOpenStory && onOpenStory('/sites/default/files/storybook/index.html?nav=0&path=/story/' + storyId)
+                  onOpenStory && onOpenStory('/sites/storybook-v3/index.html?nav=0&path=/story/' + storyId)
                 }
                 isSelected={showCode}
                 startEnhancer={<OpenInNew size="small" color="inherit" />}

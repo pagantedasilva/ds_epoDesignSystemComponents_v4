@@ -6,7 +6,7 @@ import { Button } from '../../Button';
 import { PlaceholderComponent, playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
 
 export default {
-  title: 'Experimental/External Panel Demo',
+  title: 'Overlays/External Panel Demo',
   component: ExternalPanel,
   argTypes: {
     engine: { table: { disable: true } },

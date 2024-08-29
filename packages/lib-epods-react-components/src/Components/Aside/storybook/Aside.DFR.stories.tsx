@@ -6,7 +6,7 @@ import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
 import { Primary, ArgsTable, PRIMARY_STORY } from '@storybook/addon-docs/blocks';
 
 export default {
-  title: 'Drupal/Navigation/Aside/DFR',
+  title: 'EPO/Aside/DFR',
   component: Aside,
   argTypes: {
     defaultIsOpen: { table: { category: 'Theme and layout' }, defaultValue: true },
@@ -19,10 +19,6 @@ export default {
   parameters: {
     epo: 'drupal-playground',
     docs: {
-      /* source: {
-				type: 'code',
-				code: ``,
-			}, */
       page: () => (
         <div className="docstable">
           <style>{playgroundStyles}</style>

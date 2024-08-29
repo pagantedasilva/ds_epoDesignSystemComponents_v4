@@ -26,7 +26,6 @@ export default {
     epo: 'drupal-playground',
     actions: {},
     docs: {
-      source: {},
       description: {
         component: '',
       },

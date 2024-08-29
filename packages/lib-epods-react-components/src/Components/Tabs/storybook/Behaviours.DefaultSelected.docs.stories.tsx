@@ -66,41 +66,6 @@ export default {
           <ArgsTable story={PRIMARY_STORY} />
         </div>
       ),
-      source: {
-        type: 'code',
-        code: `export const ManageSelected = () => {
-	const [activeTab, setActiveTab] = React.useState<React.Key>(0);
-	return (
-		<Tabs activeKey={activeTab} onTabChange={(params) => setActiveTab(params.activeKey)}
-			items={[
-				{
-					content: <div>
-						<Paragraph >Content 1</Paragraph>
-						<Button className="ml-auto" onClick={() => { setActiveTab(1) }}>Next tab</Button>
-					</div>,
-					value: '0',
-					title: 'First',
-				},
-				{
-					content: <div>
-						<Paragraph >Content 2</Paragraph>
-						<Button className="ml-auto" onClick={() => { setActiveTab(2) }}>Last tab</Button>
-					</div>,
-					value: '1',
-					title: (<>Second <OpenInNew className="m-0 ml-xs" /></>),
-				},
-				{
-					content: <div>
-						<Paragraph >Content 3</Paragraph>
-						<Button className="ml-auto" onClick={() => { setActiveTab(0) }}>First tab</Button>
-					</div>,
-					value: '2',
-					title: 'Tab without content',
-				},
-			]} />
-	);
-};`,
-      },
     },
   },
 };
@@ -151,19 +116,6 @@ export const ManageSelected = () => {
           ),
         },
         {
-          content: (
-            <div>
-              <Paragraph>Content 3</Paragraph>
-              <Button
-                className="ml-auto"
-                onClick={() => {
-                  setActiveTab(0);
-                }}
-              >
-                First tab
-              </Button>
-            </div>
-          ),
           value: '2',
           title: 'Tab without content',
         },

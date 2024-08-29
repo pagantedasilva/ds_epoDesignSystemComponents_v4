@@ -27,7 +27,6 @@ export const infoDescription = {
     { type: 'RELEASE', version: '3.0.0', description: 'New major version released.' },
     { type: 'Feature', version: '3.0.2', description: 'New sizes available.' },
   ],
-  overridesID: <ButtonOverrides />,
 };
 
 export const examplesJson = [

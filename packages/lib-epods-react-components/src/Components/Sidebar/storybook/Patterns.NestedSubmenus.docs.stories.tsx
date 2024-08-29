@@ -16,10 +16,6 @@ export default {
           <Primary />
         </div>
       ),
-      source: {
-        type: 'code',
-        code: ` TODO`,
-      },
     },
   },
 };

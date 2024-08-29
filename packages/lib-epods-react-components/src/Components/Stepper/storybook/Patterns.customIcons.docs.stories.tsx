@@ -10,7 +10,6 @@ export default {
   },
   parameters: {
     docs: {
-      source: {},
       description: {
         component: '',
       },
