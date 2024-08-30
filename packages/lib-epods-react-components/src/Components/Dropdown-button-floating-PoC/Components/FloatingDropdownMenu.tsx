@@ -16,7 +16,7 @@ export const FloatingContextMenu = (props: any) => {
   const { items, onClick, menuProps, closeContextMenu } = props;
 
   if (!menuProps.visible) return null;
-  console.log("updated!!!!!!!!!!!!!!!!")
+
   return (
     <div
       ref={menuProps.ref}
@@ -24,7 +24,6 @@ export const FloatingContextMenu = (props: any) => {
         position: 'absolute',
         top: menuProps.anchorPoint.y,
         left: menuProps.anchorPoint.x - 60,  // TODO: Fix hardcoded coordinates
-        // zIndex: 1000,
         height: "0px",
         width: "0px",
       }}
