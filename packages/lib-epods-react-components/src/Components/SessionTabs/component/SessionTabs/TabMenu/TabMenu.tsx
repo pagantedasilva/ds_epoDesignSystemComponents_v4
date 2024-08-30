@@ -151,7 +151,8 @@ const _TabMenu = (props) => {
         if (contextMenuOnlyOnActive && itemId !== activeItemId) {
           return;
         }
-        setCurrentContextMenuItem(items.find((item) => item.id === itemId));
+        const selectedItemId = items.find((item) => String(item.id) === String(itemId))
+        setCurrentContextMenuItem(selectedItemId);
         onContextMenu(e);
       }
     }
@@ -230,22 +231,27 @@ const _TabMenu = (props) => {
               );
             })}
             {currentContextMenuItem && (
-              <FloatingContextMenu items={[
-                ...(currentContextMenuItem.prependPopoverOptions
-                  ? [...currentContextMenuItem.prependPopoverOptions, { separator: true, disabled: true }]
-                  : []),
-                ...contextMenuOptions,
-                ...(currentContextMenuItem.appendPopoverOptions
-                  ? [{ separator: true, disabled: true }, ...currentContextMenuItem.appendPopoverOptions]
-                  : []),
-              ]} onClick={(selectedItem: any) => {
-                if (selectedItem?.item?.actionId === 'rename') {
-                  activateTab(currentContextMenuItem.id);
-                  setCurrentEditingTab(currentContextMenuItem.id);
-                } else {
-                  onDropdownAction(selectedItem, currentContextMenuItem.id);
-                }
-              }}
+              <FloatingContextMenu
+                items={[
+                  ...(currentContextMenuItem.prependPopoverOptions
+                    ? [...currentContextMenuItem.prependPopoverOptions, { separator: true, disabled: true }]
+                    : []),
+                  ...contextMenuOptions,
+                  ...(currentContextMenuItem.appendPopoverOptions
+                    ? [{ separator: true, disabled: true }, ...currentContextMenuItem.appendPopoverOptions]
+                    : []),
+                ]}
+                onClick={(selectedItem: any) => {
+                  if (selectedItem?.item?.actionId === 'rename') {
+                    //const currentContextMenuIndex = items.findIndex((item) => item.id === currentContextMenuItem.id)
+                    // activateTab(currentContextMenuItem.id, currentContextMenuIndex); // TODO: fix bug with tab activation in Ansera
+                    setTimeout(() => {
+                      setCurrentEditingTab(currentContextMenuItem.id);
+                    }, 200)
+                  } else {
+                    onDropdownAction(selectedItem, currentContextMenuItem.id);
+                  }
+                }}
                 menuProps={menuProps}
                 closeContextMenu={closeContextMenu}
               />
