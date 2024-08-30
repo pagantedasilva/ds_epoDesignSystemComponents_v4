@@ -70,25 +70,6 @@ export const argTypes = {
     table: { category: 'Theme and layout' },
     control: { type: 'text' },
   },
-  clearable: {
-    description:
-      'Defines whether the select value can be cleared. If true, a clear icon is rendered when the value is set',
-    table: { category: 'Theme and layout' },
-  },
-  disableClearTooltip: {
-    description: 'Clear tooltip is not displayed',
-    table: {
-      category: 'Theme and layout',
-      type: {
-        summary: 'Boolean',
-      },
-      defaultValue: {
-        summary: false,
-      },
-    },
-    defaultValue: false,
-    control: { type: 'boolean' },
-  },
   isLoading: {
     description: 'Defines if the select is in a loading (async) state',
     table: { category: 'Theme and layout' },

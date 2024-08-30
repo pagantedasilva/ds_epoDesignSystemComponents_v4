@@ -40,10 +40,11 @@
   --epods--dropdown-multi-tag-bg-color-focus: var(--epods-color-tag-default-active);
 
   /* Popover */
-  --epods--dropdown-popover-padding-v: 9px;
+  --epods--dropdown-popover-padding-v: 0;
   --epods--dropdown-popover-padding-h: 5px;
   --epods--dropdown-popover-option-padding-v: 5px;
   --epods--dropdown-popover-option-padding-h: 9px;
+
   //--epods--dropdown-popover-option-border-color-hover: var(--epods--color-bluegrey-800);
 
   --epods--phone-dropdown-large-font-size: 32px;
@@ -58,6 +59,23 @@
   --epods--dropdown-action-icon-display: flex;
   --epods--dropdown-background-color: var(--epods--color-bg-input);
   --epods--dropdown-background-color-disabled: var(--epods--color-corporate-cool-grey-97);
+
+  --epods--dropdown-popover-border-radius: 6px;
+  --epods--dropdown-popover-border-color: var(--epods--color-corporate-cool-grey-73);
+  --epods--dropdown-popover-box-shadow: 0px 2px 15px 0px rgba(0, 0, 0, 0.1);
+  --epods--dropdown-popover-padding-top: 5px;
+  --epods--dropdown-popover-padding-bottom: 5px;
+  --epods--dropdown-popover-padding-y: 5px;
+
+  --epods--dropdown-popover-option-padding-top: 12px;
+  --epods--dropdown-popover-option-padding-right: 16px;
+  --epods--dropdown-popover-option-padding-left: 13px;
+  --epods--dropdown-popover-option-padding-bottom: 10px;
+  --epods--dropdown-popover-option-separation: 3px;
+  --epods--dropdown-popover-option-color-selected: #0262ca;
+  --epods--dropdown-popover-option-tick-display: block;
+  --epods--dropdown-popover-option-multi-checkbox-display: none;
+  --epods--dropdown-popover-option-active-border-color: transparent;
 
   @media screen and (min-width: $epo-laptop-xl2) {
     /* Dropdown */

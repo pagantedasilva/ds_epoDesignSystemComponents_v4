@@ -60,6 +60,23 @@
   --epods--dropdown-background-color-disabled: var(--epods--color-bg-input);
   --epods--dropdown-text-color-disabled: var(--epods--color-bg-input);
 
+  --epods--dropdown-popover-border-radius: var(--epods--border-radius);
+  --epods--dropdown-popover-border-color: var(--epods--color-border-light);
+  --epods--dropdown-popover-box-shadow: var(--epods--box-shadow-third-bottom);
+  --epods--dropdown-popover-padding-top: var(--epods--dropdown-popover-padding-v);
+  --epods--dropdown-popover-padding-bottom: calc(var(--epods--dropdown-popover-padding-v) - 5px);
+  --epods--dropdown-popover-padding-y: 0;
+
+  --epods--dropdown-popover-option-padding-top: 0;
+  --epods--dropdown-popover-option-padding-right: var(--epods--dropdown-popover-option-padding-h);
+  --epods--dropdown-popover-option-padding-left: 0;
+  --epods--dropdown-popover-option-padding-bottom: var(--epods--dropdown-popover-option-padding-h);
+  --epods--dropdown-popover-option-separation: 5px;
+  --epods--dropdown-popover-option-color-selected: var(--epods--color-text-primary);
+  --epods--dropdown-popover-option-tick-display: none;
+  --epods--dropdown-popover-option-multi-checkbox-display: unset;
+  --epods--dropdown-popover-option-active-border-color: var(--epods--color-border-active);
+
   @media screen and (min-width: $epo-laptop-xl2) {
     /* Dropdown */
     --epods--dropdown-input-size-default: 24px;
