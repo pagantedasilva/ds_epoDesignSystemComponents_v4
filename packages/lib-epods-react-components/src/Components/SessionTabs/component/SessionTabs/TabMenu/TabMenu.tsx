@@ -22,9 +22,8 @@ import {
 } from '@dnd-kit/sortable';
 import { restrictToHorizontalAxis } from '@dnd-kit/modifiers';
 import { CSS } from '@dnd-kit/utilities';
-import { ContextMenu, ContextMenuItem, useContextMenu } from '../../../../Contextmenu-next';
-import { List } from '../../../../List';
-import ReactFocusLock from 'react-focus-lock';
+import { useContextMenu } from '../../../../Contextmenu-next';
+import { FloatingContextMenu } from '../../../../Dropdown-button-floating-PoC/Components/FloatingDropdownMenu'
 
 const testId = 'session-tabs';
 
@@ -152,7 +151,8 @@ const _TabMenu = (props) => {
         if (contextMenuOnlyOnActive && itemId !== activeItemId) {
           return;
         }
-        setCurrentContextMenuItem(items.find((item) => item.id === itemId));
+        const selectedItemId = items.find((item) => String(item.id) === String(itemId))
+        setCurrentContextMenuItem(selectedItemId);
         onContextMenu(e);
       }
     }
@@ -197,8 +197,8 @@ const _TabMenu = (props) => {
             role="tablist"
             data-name="sessions"
             data-testid={`${testId}-list`}
-            // TODO: Fix "aria-labelledby" accesibility issues
-            // aria-labelledby="tablist-1"
+          // TODO: Fix "aria-labelledby" accesibility issues
+          // aria-labelledby="tablist-1"
           >
             {items?.map((item, index) => {
               return (
@@ -230,37 +230,32 @@ const _TabMenu = (props) => {
                 />
               );
             })}
-
-            <ContextMenu {...menuProps} closeOnClick textDisplayMode={'wrapped'} className={'p-0'}>
-              <ReactFocusLock persistentFocus autoFocus returnFocus>
-                <ContextMenuItem>
-                  {currentContextMenuItem && (
-                    <List
-                      size={'compact' as any}
-                      styleListContainer={{ textAlign: 'left' }}
-                      hideFocusRing
-                      items={[
-                        ...(currentContextMenuItem.prependPopoverOptions
-                          ? [...currentContextMenuItem.prependPopoverOptions, { separator: true, disabled: true }]
-                          : []),
-                        ...contextMenuOptions,
-                        ...(currentContextMenuItem.appendPopoverOptions
-                          ? [{ separator: true, disabled: true }, ...currentContextMenuItem.appendPopoverOptions]
-                          : []),
-                      ]}
-                      onItemSelect={(selectedItem: any) => {
-                        if (selectedItem?.item?.actionId === 'rename') {
-                          activateTab(currentContextMenuItem.id);
-                          setCurrentEditingTab(currentContextMenuItem.id);
-                        } else {
-                          onDropdownAction(selectedItem, currentContextMenuItem.id);
-                        }
-                      }}
-                    />
-                  )}
-                </ContextMenuItem>
-              </ReactFocusLock>
-            </ContextMenu>
+            {currentContextMenuItem && (
+              <FloatingContextMenu
+                items={[
+                  ...(currentContextMenuItem.prependPopoverOptions
+                    ? [...currentContextMenuItem.prependPopoverOptions, { separator: true, disabled: true }]
+                    : []),
+                  ...contextMenuOptions,
+                  ...(currentContextMenuItem.appendPopoverOptions
+                    ? [{ separator: true, disabled: true }, ...currentContextMenuItem.appendPopoverOptions]
+                    : []),
+                ]}
+                onClick={(selectedItem: any) => {
+                  if (selectedItem?.item?.actionId === 'rename') {
+                    //const currentContextMenuIndex = items.findIndex((item) => item.id === currentContextMenuItem.id)
+                    // activateTab(currentContextMenuItem.id, currentContextMenuIndex); // TODO: fix bug with tab activation in Ansera
+                    setTimeout(() => {
+                      setCurrentEditingTab(currentContextMenuItem.id);
+                    }, 200)
+                  } else {
+                    onDropdownAction(selectedItem, currentContextMenuItem.id);
+                  }
+                }}
+                menuProps={menuProps}
+                closeContextMenu={closeContextMenu}
+              />
+            )}
           </ul>
         </div>
       </SortableContext>
