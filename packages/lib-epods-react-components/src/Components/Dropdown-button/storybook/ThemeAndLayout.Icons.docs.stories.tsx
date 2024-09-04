@@ -1,12 +1,8 @@
 import React from 'react';
 
 import { DropdownButton } from '..';
-import { TItem } from '../types';
-import { List as StatefulMenu } from '../../List';
-import { MIcon } from '../../Icon';
 import { Badge } from '../../Badge';
-import { DialogLogicBody } from '../../Filter/storybook/Filter.overlay.drupal.stories';
-import { Button } from '../../Button';
+
 
 export default {
   title: 'Basics/DropdownButton/Theme and layout/Icons',
@@ -42,9 +38,9 @@ export const Icons = () => {
       }}
       onItemSelect={(item: any) => console.log('selected item', item)}
       items={[
-        { label: 'Item One', icon: 'mode_edit', colorIcon: 'var(--epods--color-signal-error-text)' },
-        { label: 'Item Two', icon: 'search' },
-        { label: 'Item Three', icon: false },
+        { label: 'Item One', icon: 'mode_edit', colorIcon: 'var(--epods--color-signal-error-text)', after: <Badge className="ml-s">4</Badge> },
+        { label: 'Item Two Item Two Item Two Item Two Item Two', icon: 'search', after: <Badge className="ml-s">4</Badge> },
+        { label: <span>Item Three Item Three Item Three Item Three Item Three Item Three Item Three Item Three</span>, icon: false, after: <Badge className="ml-s">4</Badge> },
         { label: 'Item Four', icon: false },
       ]}
     />
