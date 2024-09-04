@@ -46,6 +46,7 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
     onOpenCallback,
     buttonOverrides,
     focusInset,
+    epoID = `epo-dropdownpanel`,
     ...rest
   } = props;
 
@@ -129,13 +130,13 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 
   return (
     <div
-      data-testid="epo-dropdownpanel"
+      data-testid={epoID}
       ref={buttonRef}
       className={`${props.className} ${css({ display: 'inline-flex' })}`}
       {...props.rootProps}
       {...{
-        'data-epo': `epo-dropdownpanel-${meta.version}`,
-        part: `epo-dropdownpanel-${meta.version}`,
+        'data-epo': `${epoID}-${meta.version}`,
+        part: `${epoID}-${meta.version}`,
       }}
     >
       <Popover

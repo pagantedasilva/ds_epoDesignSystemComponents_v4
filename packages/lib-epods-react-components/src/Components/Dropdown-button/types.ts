@@ -174,6 +174,10 @@ export interface ISharedOwnProps {
   onOpenCallback?: () => void;
 
   focusInset?: boolean;
+  /*
+  * Internal EPO identificator
+  */
+  epoID?: string
 }
 
 // External libraries props shared between smart and dummy
