@@ -8,31 +8,38 @@ export const argTypes = {
   },
   closeable: {
     description: 'If true, adds a close feedback icon button',
-    table: { category: 'Theming and layout' },
     type: 'boolean',
+    table: { category: 'Theming and layout' },
+    defaultValue: {
+        summary: true,
+    },
   },
   disableClearTooltip: {
     description: 'Clear tooltip is not displayed',
-    table: {
-      table: { category: 'Theming and layout' },
-      type: {
-        summary: 'Boolean',
-      },
-      defaultValue: {
-        summary: false,
-      },
-    },
+    // table: {
+    //   table: { category: 'Theming and layout' },
+    //   type: {
+    //     summary: 'Boolean',
+    //   },
+    //   defaultValue: {
+    //     summary: false,
+    //   },
+    // },
     defaultValue: false,
     control: { type: 'boolean' },
+    table: { disable: true },
   },
   displayBlock: {
     description: 'Displays the component as a block HTML element',
-    table: { category: 'Theming and layout' },
+    // table: { category: 'Theming and layout' },
     type: 'boolean',
+    default: false,
+    table: { disable: true },
   },
   displayTitleOnTooltip: {
     description: 'Moves the title text to the tooltip',
-    table: { category: 'Theming and layout' },
+    // table: { category: 'Theming and layout' },
+    table: { disable: true },
   },
   noEllipsis: {
     description: 'Removes the truncation',

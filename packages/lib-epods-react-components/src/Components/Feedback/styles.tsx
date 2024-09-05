@@ -12,13 +12,11 @@ export const snackbarBaseStylesInline = {
 
 export const snackbarColor = (
   kind: 'info' | 'positive' | 'warning' | 'negative' | 'phantom' | undefined,
-  phantom: boolean,
-  $theme: any
-) => {
+  phantom: boolean) => {
   if (phantom) {
     return {
-      backgroundColor: $theme.colors.toastPhantomBackground,
-      ...borderColor($theme.feedback.borderColorPhantom),
+      backgroundColor: 'transparent',
+      ...borderColor('transparent'),
     };
   }
 
@@ -48,7 +46,6 @@ export const snackbarColor = (
 export const snackbarBaseStyle = (
   kind: 'info' | 'positive' | 'warning' | 'negative' | undefined,
   phantom: boolean,
-  $theme: any,
   displayBlock: boolean
 ) => {
   return {
@@ -62,7 +59,7 @@ export const snackbarBaseStyle = (
     borderRightWidth: 'var(--epods--feedback-border-width-right)',
     borderStyle: 'solid',
 
-    boxShadow: displayBlock ? 'none' : 'var(--epods--box-shadow-forth-bottom)',
+    boxShadow: displayBlock ? 'none' : 'var(--epods--feedback-shadow)', // feedback-shadow
     alignItems: 'var(--epods--feedback-align-items)',
     fontFamily: 'var(--epods--font-base)',
     fontSize: 'var(--epods--feedback-text-font-size)',
@@ -71,12 +68,12 @@ export const snackbarBaseStyle = (
     zIndex: 'var(--epods--zindex-feedback)' as any,
     ...marginSize('0', '0', '0', '0'),
     ...paddingSize(
-      $theme.feedback.feedbackBodyPaddingTopBottom,
-      $theme.feedback.feedbackBodyPaddingRightLeft,
-      $theme.feedback.feedbackBodyPaddingTopBottom,
-      $theme.feedback.feedbackBodyPaddingRightLeft
+      'var(--epods--feedback-body-padding-topBottom)',
+      'var(--epods--feedback-body-padding-rightLeft)',
+      'var(--epods--feedback-body-padding-topBottom)',
+      'var(--epods--feedback-body-padding-rightLeft)'
     ),
-    ...snackbarColor(kind, phantom, $theme),
+    ...snackbarColor(kind, phantom),
   };
 };
 
@@ -135,8 +132,8 @@ export const snackbarBodyStyle = {
 
 export const snackbarLinkStyle = {
   color: 'var(--epods--color-signal-info-icon)',
-  paddingLeft: 'var(--epods--feedback-link-padding)',
-  paddingRight: 'var(--epods--feedback-link-padding)',
+  paddingLeft: 'var(--epods--feedback-link-padding-left)',
+  paddingRight: 'var(--epods--feedback-link-padding-right)',
   fontSize: 'var(--epods--feedback-text-font-size)',
   flexShrink: 0,
 };

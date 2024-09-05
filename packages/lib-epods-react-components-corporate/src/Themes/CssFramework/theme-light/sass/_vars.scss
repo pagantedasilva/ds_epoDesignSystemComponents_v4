@@ -111,7 +111,7 @@
   --epods--color-signal-success-icon: var(--epods--color-corporate-success-text);
 
   /* Signals warning */
-  --epods--color-signal-success-bg: var(--epods--color-corporate-success-bg);
+  --epods--color-signal-warning-bg: var(--epods--color-corporate-warning-bg);
   --epods--color-signal-warning-bg-darker: var(--epods--color-corporate-warning-bg-darker);
   --epods--color-signal-warning-border: var(--epods--color-corporate-warning-text);
   --epods--color-signal-warning-text: var(--epods--color-corporate-warning-text);
@@ -129,7 +129,7 @@
   --epods--color-signal-info-bg-darker: var(--epods--color-corporate-info-bg-darker);
   --epods--color-signal-info-border: var(--epods--color-corporate-info-text);
   --epods--color-signal-info-text: var(--epods--color-corporate-info-text);
-  --epods--color-signal-info-icon: var(--epods--color-corporate-info-text);
+  --epods--color-signal-info-icon: var(--epods--color-corporate-primary-blue-40);
 
   --epods--color-signal-neutral-border: var(
     --epods--color-border
@@ -369,5 +369,5 @@
   /**
 	Close Button
 	*/
-  --epods--closebutton-size: 18px;
+  --epods--closebutton-size: 24px;
 }
