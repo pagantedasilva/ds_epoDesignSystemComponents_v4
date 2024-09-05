@@ -1,10 +1,10 @@
 import React from 'react';
-import { Feedback } from '..';
+import { Snackbar } from '..';
 import { argTypes } from './config/argTypes';
 
 export default {
-  title: 'Overlays/Feedback/Theme and layout/Max Length',
-  component: Feedback,
+  title: 'Overlays/Snackbar/Theme and layout/Max Length',
+  component: Snackbar,
   argTypes: argTypes,
 };
 
@@ -14,7 +14,7 @@ export const MaxLength = ({ ...args }) => {
   const link = { text: 'Open page', url: 'javascript:void(0)' };
   return (
     <div className="p-m my-0" style={{ height: '120px', paddingRight: '80px' }}>
-      <Feedback {...args} text={text} link={link} className="w-100" />
+      <Snackbar {...args} text={text} link={link} className="w-100" />
     </div>
   );
 };

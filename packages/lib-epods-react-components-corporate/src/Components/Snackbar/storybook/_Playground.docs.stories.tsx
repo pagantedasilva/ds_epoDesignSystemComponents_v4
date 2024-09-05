@@ -1,10 +1,10 @@
 import React from 'react';
-import { Feedback, FeedbackProps } from '..';
+import { Snackbar, FeedbackProps } from '..';
 import { argTypes } from './config/argTypes';
 
 export default {
-  title: 'Overlays/Feedback',
-  component: Feedback,
+  title: 'Overlays/Snackbar',
+  component: Snackbar,
   argTypes: argTypes,
   args: {
     story: 'prod',
@@ -14,7 +14,7 @@ export default {
 export const PlaygroundLite = ({ text = 'This is an example of a feedback message', ...args }: FeedbackProps) => {
   return (
     <div className="p-m my-0" style={{ height: '120px', paddingRight: '80px' }}>
-      <Feedback {...args} text={text} />
+      <Snackbar {...args} text={text} />
     </div>
   );
 };

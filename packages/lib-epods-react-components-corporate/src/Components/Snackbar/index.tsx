@@ -6,7 +6,7 @@ import {
 
 export type FeedbackProps = BaseFeedbackProps;
 
-export const Feedback = React.forwardRef((props: FeedbackProps & { onlyIcon?: boolean }, ref) => {
+export const Snackbar = React.forwardRef((props: FeedbackProps & { onlyIcon?: boolean }, ref) => {
   const { children, ...rest } = props;
 
   return (
