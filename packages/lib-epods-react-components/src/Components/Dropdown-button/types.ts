@@ -178,7 +178,7 @@ export interface ISharedOwnProps {
   * // Distinguish between all the corporate components that 
   * // can be using use this neutral Dropdown-button component
   */
-  componentToTest?: string
+  testId ?: string
 }
 
 // External libraries props shared between smart and dummy
