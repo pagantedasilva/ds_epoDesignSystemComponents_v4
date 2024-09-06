@@ -2,7 +2,7 @@ import React from 'react';
 import {
   Feedback as BaseFeedback,
   FeedbackProps as BaseFeedbackProps,
-} from '@epo/epods-react-components/src/Components/Feedback';
+} from '@epo/epods-react-components/lib/Components/Feedback';
 
 export type FeedbackProps = BaseFeedbackProps;
 
@@ -10,7 +10,7 @@ export const Snackbar = React.forwardRef((props: FeedbackProps & { onlyIcon?: bo
   const { children, ...rest } = props;
 
   return (
-    <BaseFeedback {...rest} ref={ref} linkOnFooter={false} displayBlock={false} >
+    <BaseFeedback {...rest} ref={ref} >
       {children}
     </BaseFeedback>
   );
