@@ -175,9 +175,10 @@ export interface ISharedOwnProps {
 
   focusInset?: boolean;
   /*
-  * Internal EPO identificator
+  * // Distinguish between all the corporate components that 
+  * // can be using use this neutral Dropdown-button component
   */
-  epoID?: string
+  componentToTest?: string
 }
 
 // External libraries props shared between smart and dummy
