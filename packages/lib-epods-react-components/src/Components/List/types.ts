@@ -22,6 +22,7 @@ export type TItem = {
   size?: 'mini' | 'compact' | 'default' | 'large';
   tooltip?: React.ReactNode | string;
   isHighlighted?: boolean;
+  after?: React.ReactElement;
   /**
    * Sets the className property for the List item
    */

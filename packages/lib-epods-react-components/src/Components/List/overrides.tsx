@@ -25,6 +25,7 @@ export const RenderBasicItemsList = (item: TItem & { size: any; isCustom: boolea
         color={item.colorIcon ? item.colorIcon : 'var(--epods--color-text-primary)'}
         title={item.icon}
         className={css({
+          flexShrink: '0',
           marginRight: 'var(--epods--space-inset-s)',
         })}
       />
@@ -33,6 +34,7 @@ export const RenderBasicItemsList = (item: TItem & { size: any; isCustom: boolea
     enhancer = (
       <NoIcon
         className={css({
+          flexShrink: '0',
           marginRight: 'var(--epods--space-inset-s)',
         })}
       />
@@ -95,12 +97,16 @@ export const RenderBasicItemsList = (item: TItem & { size: any; isCustom: boolea
                         overflow: 'hidden',
                         whiteSpace: 'nowrap',
                         width: '100%',
+                        flexGrow: '1'
                       }
-                    : {}
+                    : {
+                      flexGrow: '1'
+                    }
                 }
               >
                 {item.label}
               </div>
+              {item.after}
             </div>
             {hasListSubItems(item) && (
               <MIcon icon="navigate_next" size="var(--epods--icon-small)" title="navigate_next" />
