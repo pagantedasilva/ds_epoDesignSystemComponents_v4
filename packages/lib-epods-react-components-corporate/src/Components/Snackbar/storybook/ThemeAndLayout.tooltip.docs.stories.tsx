@@ -1,17 +1,17 @@
 import React from 'react';
-import { Feedback } from '..';
+import { Snackbar } from '..';
 import { argTypes } from './config/argTypes';
 
 export default {
-  title: 'Overlays/Feedback/Theme and layout/Tooltip',
-  component: Feedback,
+  title: 'Overlays/Snackbar/Theme and layout/Tooltip',
+  component: Snackbar,
   argTypes: argTypes,
 };
 
 export const Tooltip = ({ ...args }) => {
   const feedbackSimpleText = 'Feedback message';
   return (
-    <Feedback
+    <Snackbar
       {...args}
       displayTitleOnTooltip
       text={feedbackSimpleText}
