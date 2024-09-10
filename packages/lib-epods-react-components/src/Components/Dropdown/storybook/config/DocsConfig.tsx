@@ -1,7 +1,6 @@
-import React from 'react';
 import { Style } from '@epo/epods-svg-icons/lib/Icons/Style'; // theme
 import { ViewCompact } from '@epo/epods-svg-icons/lib/Icons/ViewCompact'; // patterns
-import { ButtonOverrides } from '../../../Button/storybook/config/DocsOverrides';
+import React from 'react';
 
 // GROUPS: responsive (DevicesOther)
 
@@ -23,7 +22,6 @@ export const infoDescription = {
     { type: 'RELEASE', version: '3.0.0', description: 'New major version released.' },
     { type: 'Feature', version: '3.0.2', description: 'New sizes available.' },
   ],
-  overridesID: <ButtonOverrides />,
 };
 
 export const examplesJson = [

@@ -32,6 +32,13 @@ export default {
     ...getStorybookBaseTableConfig,
     key: { table: { category: 'React attributes' } },
   },
+  parameters: {
+    docs: {
+      description: {
+        component: '',
+      },
+    },
+  },
 };
 
 const feedbackSimpleText = 'Feedback message';

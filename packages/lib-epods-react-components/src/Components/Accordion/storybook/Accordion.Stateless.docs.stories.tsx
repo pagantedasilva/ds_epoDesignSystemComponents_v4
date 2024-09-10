@@ -8,8 +8,15 @@ export default {
   argTypes: {
     accordion: { table: { category: 'Layout' }, control: { type: 'boolean' } },
   },
+  parameters: {
+    docs: {
+      description: {
+        component: '',
+      },
+    },
+  },
 };
-export const Stateless = ({ accordion, onChange, ...args }) => {
+export const Stateless = ({ accordion, onChange, ...args }: any) => {
   const [_expanded, setExpanded] = React.useState<React.Key[]>(['P1', 'P2']);
 
   return (
@@ -18,7 +25,7 @@ export const Stateless = ({ accordion, onChange, ...args }) => {
         expanded={_expanded}
         onChange={({ key, expanded }) => {
           if (expanded.length === 0) {
-            let _exp = [..._expanded];
+            let _exp = _expanded;
             const index = _exp.indexOf(key);
             if (index > -1) {
               // only splice array when item is found

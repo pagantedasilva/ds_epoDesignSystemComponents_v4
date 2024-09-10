@@ -1,7 +1,7 @@
-import React, { useRef, useEffect, useState } from 'react';
-import { Column } from '../../Column';
-import { dataCars, data, leads, sales, scrollData } from './mockData/exampleData';
+import React from 'react';
 import { DataTable } from '..';
+import { Column } from '../../Column';
+import { dataCars } from './mockData/exampleData';
 
 export default {
   title: 'Information/DataTable/ThemeAndLayout/Borders',

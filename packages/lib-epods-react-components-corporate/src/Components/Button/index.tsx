@@ -1,6 +1,6 @@
 import React from 'react';
 
-import { Button as BaseButton } from '@epo/epods-react-components/src/Components/Button';
+import { Button as BaseButton } from '@epo/epods-react-components/lib/Components/Button';
 import { buttonStyles } from './styles';
 import { ButtonProps } from './types';
 
@@ -22,6 +22,7 @@ export const Button = React.forwardRef((props: ButtonProps & { onlyIcon?: boolea
             justifyContent: 'center',
           },
         },
+        ...props.overrides,
       }}
     >
       {!props.onlyIcon && children}

@@ -23,7 +23,6 @@ export default {
     expanded: { table: { disable: true } },
     hideSeparator: { table: { disable: true } },
     children: { table: { category: 'Content' } },
-
     ...getStorybookBaseTableConfig,
   },
   parameters: {

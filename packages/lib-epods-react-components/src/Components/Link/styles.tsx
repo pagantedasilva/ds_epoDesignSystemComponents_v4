@@ -107,7 +107,11 @@ export const StyledLink = styled<'a', IDummyProps, typeof Theme>('a', ({ disable
 }));
 
 /** Icons */
-export const iconStyles = ({ disabled, size = 'default' }: IDummyProps, theme: typeof Theme): StyleObject => ({
+export const iconStyles = (
+  { disabled, size = 'default' }: IDummyProps,
+  theme: typeof Theme,
+  propsStyles?: StyleObject
+) => ({
   fontSize: getFontSize(size),
   lineHeight: getLineHeight(size),
   verticalAlign: 'sub',
@@ -121,6 +125,7 @@ export const iconStyles = ({ disabled, size = 'default' }: IDummyProps, theme: t
   ':visited': {
     color: disabled ? theme.link.linkDisabled : theme.colors.linkVisited,
   },
+  ...propsStyles,
 });
 
 export const wrapperStyle = (): StyleObject => {

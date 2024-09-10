@@ -83,7 +83,8 @@ exports[`Header-next component is rendered 1`] = `
     </form>
     <div
       id="bui1__anchor"
-      style="height: 100%; display: inline-flex;"
+      part="epo-button-30x"
+      theme="toggle"
     >
       <button
         aria-label="open/close global search"
@@ -108,7 +109,8 @@ exports[`Header-next component is rendered 1`] = `
     </div>
     <div
       id="bui2__anchor"
-      style="height: 100%; display: inline-flex;"
+      part="epo-button-30x"
+      theme="toggle"
     >
       <button
         aria-label="connectivity status: whatstatus"
@@ -170,7 +172,8 @@ exports[`Header-next component is rendered 1`] = `
     </div>
     <div
       id="bui4__anchor"
-      style="height: 100%; display: inline-flex;"
+      part="epo-button-30x"
+      theme="toggle"
     >
       <button
         aria-label="start/stop voice command"
@@ -196,7 +199,8 @@ exports[`Header-next component is rendered 1`] = `
     </div>
     <div
       id="bui5__anchor"
-      style="height: 100%; display: inline-flex;"
+      part="epo-button-30x"
+      theme="toggle"
     >
       <button
         aria-label="switch to dark/light theme"
@@ -222,7 +226,8 @@ exports[`Header-next component is rendered 1`] = `
     </div>
     <div
       id="bui6__anchor"
-      style="height: 100%; display: inline-flex;"
+      part="epo-button-30x"
+      theme="toggle"
     >
       <button
         aria-label="second window"
@@ -251,7 +256,8 @@ exports[`Header-next component is rendered 1`] = `
     >
       <div
         id="bui7__anchor"
-        style="height: 100%; display: inline-flex;"
+        part="epo-button-30x"
+        theme="toggle"
       >
         <button
           aria-label="keyboard shortcut"

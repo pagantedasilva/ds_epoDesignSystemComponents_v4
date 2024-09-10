@@ -12,7 +12,6 @@ export type BreadcrumbsProps = Omit<ISmartProps, 'css'>;
 
 type ItemExtended = IItems & { ellipsisPopover?: boolean; iconBefore?: string };
 
-export const Breadcrumbs = React.forwardRef((props: BreadcrumbsProps, ref: any) => {
   const { items: initialJsonItems, children = [], uncollapsedItems = 2, ...rest } = props;
 
   const [displayedItems, updateDisplayedItems] = useState<ItemExtended[]>([]);

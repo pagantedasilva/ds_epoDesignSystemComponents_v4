@@ -1,12 +1,13 @@
 import React from 'react';
-import { StatefulPopover, Popover, PopoverProps } from '..';
+import { Popover, PopoverProps, StatefulPopover } from '..';
 import { Button } from '../../Button';
 
+import { ArgsTable, Primary, PRIMARY_STORY } from '@storybook/addon-docs/blocks';
 import { Decorator } from '../../../Utilities/Storybook/DocsDecorator';
-import { Primary, ArgsTable, PRIMARY_STORY } from '@storybook/addon-docs';
+import { Paragraph } from '../../Typography';
 import { examplesJson, infoDescription } from './config/DocsConfig';
 import { argTypes } from './config/argTypes';
-import { Paragraph } from '../../Typography';
+
 export default {
   title: 'Overlays/Popover',
   component: StatefulPopover,

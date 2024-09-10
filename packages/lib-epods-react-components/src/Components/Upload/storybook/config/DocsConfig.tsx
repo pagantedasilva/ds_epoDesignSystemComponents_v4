@@ -47,7 +47,7 @@ export const examplesJson = [
       },
     ],
   },
-  {
+  /*  {
     group: 'Behaviors',
     icon: ({ size, color }: any) => <ViewCompact size={size} color={color} />,
     examples: [
@@ -62,7 +62,7 @@ export const examplesJson = [
         ],
       },
     ],
-  },
+  }, */
   {
     group: 'Variants',
     icon: ({ size, color }: any) => <ViewCompact size={size} color={color} />,

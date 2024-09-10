@@ -13,16 +13,12 @@ export default {
     borderRadius: { table: { category: 'Layout' } },
     animation: { table: { category: 'Behaviour' } },
     overrides: { table: { disable: true } },
-    id: { table: { disable: true, category: 'Root item properties' } },
     mode: { table: { disable: true } },
     key: { table: { disable: true } },
     ...getStorybookBaseTableConfig,
   },
   parameters: {
     docs: {
-      source: {
-        type: 'code', // It shows all code of story not only the button definition
-      },
       description: {
         component: '',
       },

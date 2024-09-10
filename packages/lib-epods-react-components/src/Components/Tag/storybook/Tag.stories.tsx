@@ -42,14 +42,10 @@ export default {
     onActionKeyDown: { table: { category: 'Events' } },
     onClick: { table: { category: 'Events' } },
     onKeyDown: { table: { category: 'Events' } },
-
     ...getStorybookBaseTableConfig,
   },
   parameters: {
     docs: {
-      source: {
-        type: 'code',
-      },
       description: {
         component: 'A tag contains concise text representing categories.',
       },

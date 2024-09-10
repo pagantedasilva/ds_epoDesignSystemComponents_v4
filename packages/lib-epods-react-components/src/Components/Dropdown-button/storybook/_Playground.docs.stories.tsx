@@ -1,15 +1,13 @@
 import React from 'react';
 
 import { DropdownButton } from '..';
-import { Tooltip } from '../../Tooltip';
-import { Paragraph } from '../../Typography';
 import { LayerTooltip } from '../../Layer';
-import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
-import { Panel, StatefulPanel } from '../../Panel';
+import { StatefulPanel } from '../../Panel';
+import { Paragraph } from '../../Typography';
 import { IDummyProps } from '../types';
 
+import { ArgsTable, Primary, PRIMARY_STORY } from '@storybook/addon-docs';
 import { Decorator } from '../../../Utilities/Storybook/DocsDecorator';
-import { Primary, ArgsTable, PRIMARY_STORY } from '@storybook/addon-docs';
 import { examplesJson, infoDescription } from './config/DocsConfig';
 import { argTypes } from './config/argTypes';
 

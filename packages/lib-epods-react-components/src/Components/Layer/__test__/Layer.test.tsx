@@ -4,7 +4,7 @@ import React from 'react';
 import { LayerTooltip } from '..';
 import { wrappedWithTheme } from '../../../Utilities/test/test-utils';
 import { Button } from '../../Button';
-import { Paragraph, TParagraph } from '../../Typography';
+import { TParagraph } from '../../Typography';
 
 // LayerTooltip tests:
 //

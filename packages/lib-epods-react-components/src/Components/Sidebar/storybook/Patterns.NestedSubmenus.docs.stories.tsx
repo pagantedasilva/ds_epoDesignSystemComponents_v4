@@ -9,9 +9,6 @@ import { argTypes } from './config/argTypes';
 export default {
   title: 'Navigation/Sidebar/Patterns/NestedSubmenus',
   component: Sidebar,
-  argTypes: {
-    ...argTypes,
-  },
   parameters: {
     docs: {
       page: () => (
@@ -20,10 +17,6 @@ export default {
           <Primary />
         </div>
       ),
-      source: {
-        type: 'code',
-        code: ` TODO`,
-      },
     },
   },
 };
@@ -50,186 +43,184 @@ export const NestedSubmenus = () => {
       >
         <Sidebar asOverlay defaultIsCollapsed expandAsOverlay onlyExpandOnClick>
           <SidebarGroup aria-label="Primary">
-            <ReactFocusLock>
-              <SidebarMenuItem
-                callToClose={isNestedOpened}
-                icon="account_balance"
-                hasTooltip={true}
-                id="submenu-1"
-                isCollapsible={true}
-                subItems={({ groupProps }) => (
-                  <div className={css({ width: '250px' })}>
-                    <SidebarGroup {...groupProps} aria-label={'sub group'}>
-                      <ReactFocusLock returnFocus persistentFocus autoFocus>
-                        <SidebarItem
-                          hasTooltip={false}
-                          isCollapsible={false}
-                          href="javascript:void(0)"
-                          onClick={(e) => {
-                            setIsNestedOpened(e);
-                          }}
-                        >
-                          Sub item 1
-                        </SidebarItem>
-                        <SidebarItem
-                          hasTooltip={false}
-                          isCollapsible={false}
-                          href="javascript:void(0)"
-                          onClick={(e) => {
-                            setIsNestedOpened(e);
-                          }}
-                        >
-                          Sub item 2
-                        </SidebarItem>
-                      </ReactFocusLock>
-                    </SidebarGroup>
-                  </div>
-                )}
-              >
-                Submenu 1
-              </SidebarMenuItem>
-              <SidebarMenuItem
-                callToClose={isNestedOpened}
-                icon="account_balance"
-                id="submenu-2"
-                isCollapsible={true}
-                subItems={({ groupProps }) => (
-                  <div className={css({ width: '250px' })}>
-                    <SidebarGroup {...groupProps} aria-label={'sub group'}>
-                      <ReactFocusLock returnFocus persistentFocus autoFocus>
-                        <SidebarItem
-                          hasTooltip={false}
-                          isCollapsible={false}
-                          href="javascript:void(0)"
-                          onClick={(e) => {
-                            setIsNestedOpened(e);
-                          }}
-                        >
-                          Sub item 1
-                        </SidebarItem>
-                        <SidebarItem
-                          hasTooltip={false}
-                          isCollapsible={false}
-                          href="javascript:void(0)"
-                          onClick={(e) => {
-                            setIsNestedOpened(e);
-                          }}
-                        >
-                          Sub item 2
-                        </SidebarItem>
-                        <SidebarMenuItem
-                          icon="account_balance"
-                          id="submenu-3"
-                          isCollapsible={false}
-                          subItems={({ groupProps }) => (
-                            <div className={css({ width: '250px' })}>
-                              <SidebarGroup {...groupProps} aria-label={'sub group'}>
-                                <ReactFocusLock persistentFocus autoFocus>
-                                  <SidebarItem
-                                    hasTooltip={false}
-                                    isCollapsible={false}
-                                    href="javascript:void(0)"
-                                    onClick={(e) => {
-                                      setIsNestedOpened(e);
-                                    }}
-                                  >
-                                    Sub item 1
-                                  </SidebarItem>
-                                  <SidebarItem
-                                    hasTooltip={false}
-                                    isCollapsible={false}
-                                    href="javascript:void(0)"
-                                    onClick={(e) => {
-                                      setIsNestedOpened(e);
-                                    }}
-                                  >
-                                    Sub item 2
-                                  </SidebarItem>
-                                  <SidebarMenuItem
-                                    icon="account_balance"
-                                    id="submenu-4"
-                                    isCollapsible={false}
-                                    subItems={({ groupProps }) => (
-                                      <div className={css({ width: '250px' })}>
-                                        <SidebarGroup {...groupProps} aria-label={'sub group'}>
-                                          <ReactFocusLock persistentFocus autoFocus>
-                                            <SidebarItem
-                                              hasTooltip={false}
-                                              isCollapsible={false}
-                                              href="javascript:void(0)"
-                                              onClick={(e) => {
-                                                setIsNestedOpened(e);
-                                              }}
-                                            >
-                                              Sub item 1
-                                            </SidebarItem>
-                                            <SidebarItem
-                                              hasTooltip={false}
-                                              isCollapsible={false}
-                                              href="javascript:void(0)"
-                                              onClick={(e) => {
-                                                setIsNestedOpened(e);
-                                              }}
-                                            >
-                                              Sub item 2
-                                            </SidebarItem>
-                                          </ReactFocusLock>
-                                        </SidebarGroup>
-                                      </div>
-                                    )}
-                                  >
-                                    Submenu 4
-                                  </SidebarMenuItem>
-                                </ReactFocusLock>
-                              </SidebarGroup>
-                            </div>
-                          )}
-                        >
-                          Submenu 3
-                        </SidebarMenuItem>
-                        <SidebarMenuItem
-                          icon="account_balance"
-                          id="submenu-5"
-                          isCollapsible={false}
-                          subItems={({ groupProps }) => (
-                            <div className={css({ width: '250px' })}>
-                              <SidebarGroup {...groupProps} aria-label={'sub group'}>
-                                <ReactFocusLock persistentFocus autoFocus>
-                                  <SidebarItem
-                                    hasTooltip={false}
-                                    isCollapsible={false}
-                                    href="javascript:void(0)"
-                                    onClick={(e) => {
-                                      setIsNestedOpened(e);
-                                    }}
-                                  >
-                                    Sub item 1
-                                  </SidebarItem>
-                                  <SidebarItem
-                                    hasTooltip={false}
-                                    isCollapsible={false}
-                                    href="javascript:void(0)"
-                                    onClick={(e) => {
-                                      setIsNestedOpened(e);
-                                    }}
-                                  >
-                                    Sub item 2
-                                  </SidebarItem>
-                                </ReactFocusLock>
-                              </SidebarGroup>
-                            </div>
-                          )}
-                        >
-                          Submenu 5
-                        </SidebarMenuItem>
-                      </ReactFocusLock>
-                    </SidebarGroup>
-                  </div>
-                )}
-              >
-                Submenu 2
-              </SidebarMenuItem>
-            </ReactFocusLock>
+            <SidebarMenuItem
+              callToClose={isNestedOpened}
+              icon="account_balance"
+              hasTooltip={true}
+              id="submenu-1"
+              isCollapsible={true}
+              subItems={({ groupProps }) => (
+                <div className={css({ width: '250px' })}>
+                  <SidebarGroup {...groupProps} aria-label={'sub group'}>
+                    <ReactFocusLock persistentFocus autoFocus>
+                      <SidebarItem
+                        hasTooltip={false}
+                        isCollapsible={false}
+                        href="javascript:void(0)"
+                        onClick={(e) => {
+                          setIsNestedOpened(e);
+                        }}
+                      >
+                        Sub item 1
+                      </SidebarItem>
+                      <SidebarItem
+                        hasTooltip={false}
+                        isCollapsible={false}
+                        href="javascript:void(0)"
+                        onClick={(e) => {
+                          setIsNestedOpened(e);
+                        }}
+                      >
+                        Sub item 2
+                      </SidebarItem>
+                    </ReactFocusLock>
+                  </SidebarGroup>
+                </div>
+              )}
+            >
+              Submenu 1
+            </SidebarMenuItem>
+            <SidebarMenuItem
+              callToClose={isNestedOpened}
+              icon="account_balance"
+              id="submenu-2"
+              isCollapsible={true}
+              subItems={({ groupProps }) => (
+                <div className={css({ width: '250px' })}>
+                  <SidebarGroup {...groupProps} aria-label={'sub group'}>
+                    <ReactFocusLock persistentFocus autoFocus>
+                      <SidebarItem
+                        hasTooltip={false}
+                        isCollapsible={false}
+                        href="javascript:void(0)"
+                        onClick={(e) => {
+                          setIsNestedOpened(e);
+                        }}
+                      >
+                        Sub item 1
+                      </SidebarItem>
+                      <SidebarItem
+                        hasTooltip={false}
+                        isCollapsible={false}
+                        href="javascript:void(0)"
+                        onClick={(e) => {
+                          setIsNestedOpened(e);
+                        }}
+                      >
+                        Sub item 2
+                      </SidebarItem>
+                      <SidebarMenuItem
+                        icon="account_balance"
+                        id="submenu-3"
+                        isCollapsible={false}
+                        subItems={({ groupProps }) => (
+                          <div className={css({ width: '250px' })}>
+                            <SidebarGroup {...groupProps} aria-label={'sub group'}>
+                              <ReactFocusLock persistentFocus autoFocus>
+                                <SidebarItem
+                                  hasTooltip={false}
+                                  isCollapsible={false}
+                                  href="javascript:void(0)"
+                                  onClick={(e) => {
+                                    setIsNestedOpened(e);
+                                  }}
+                                >
+                                  Sub item 1
+                                </SidebarItem>
+                                <SidebarItem
+                                  hasTooltip={false}
+                                  isCollapsible={false}
+                                  href="javascript:void(0)"
+                                  onClick={(e) => {
+                                    setIsNestedOpened(e);
+                                  }}
+                                >
+                                  Sub item 2
+                                </SidebarItem>
+                                <SidebarMenuItem
+                                  icon="account_balance"
+                                  id="submenu-4"
+                                  isCollapsible={false}
+                                  subItems={({ groupProps }) => (
+                                    <div className={css({ width: '250px' })}>
+                                      <SidebarGroup {...groupProps} aria-label={'sub group'}>
+                                        <ReactFocusLock persistentFocus autoFocus>
+                                          <SidebarItem
+                                            hasTooltip={false}
+                                            isCollapsible={false}
+                                            href="javascript:void(0)"
+                                            onClick={(e) => {
+                                              setIsNestedOpened(e);
+                                            }}
+                                          >
+                                            Sub item 1
+                                          </SidebarItem>
+                                          <SidebarItem
+                                            hasTooltip={false}
+                                            isCollapsible={false}
+                                            href="javascript:void(0)"
+                                            onClick={(e) => {
+                                              setIsNestedOpened(e);
+                                            }}
+                                          >
+                                            Sub item 2
+                                          </SidebarItem>
+                                        </ReactFocusLock>
+                                      </SidebarGroup>
+                                    </div>
+                                  )}
+                                >
+                                  Submenu 4
+                                </SidebarMenuItem>
+                              </ReactFocusLock>
+                            </SidebarGroup>
+                          </div>
+                        )}
+                      >
+                        Submenu 3
+                      </SidebarMenuItem>
+                      <SidebarMenuItem
+                        icon="account_balance"
+                        id="submenu-5"
+                        isCollapsible={false}
+                        subItems={({ groupProps }) => (
+                          <div className={css({ width: '250px' })}>
+                            <SidebarGroup {...groupProps} aria-label={'sub group'}>
+                              <ReactFocusLock persistentFocus autoFocus>
+                                <SidebarItem
+                                  hasTooltip={false}
+                                  isCollapsible={false}
+                                  href="javascript:void(0)"
+                                  onClick={(e) => {
+                                    setIsNestedOpened(e);
+                                  }}
+                                >
+                                  Sub item 1
+                                </SidebarItem>
+                                <SidebarItem
+                                  hasTooltip={false}
+                                  isCollapsible={false}
+                                  href="javascript:void(0)"
+                                  onClick={(e) => {
+                                    setIsNestedOpened(e);
+                                  }}
+                                >
+                                  Sub item 2
+                                </SidebarItem>
+                              </ReactFocusLock>
+                            </SidebarGroup>
+                          </div>
+                        )}
+                      >
+                        Submenu 5
+                      </SidebarMenuItem>
+                    </ReactFocusLock>
+                  </SidebarGroup>
+                </div>
+              )}
+            >
+              Submenu 2
+            </SidebarMenuItem>
           </SidebarGroup>
         </Sidebar>
       </div>

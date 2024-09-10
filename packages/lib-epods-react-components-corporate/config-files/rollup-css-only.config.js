@@ -5,10 +5,10 @@ const clear = require('rollup-plugin-clear');
 const distFolder = 'lib';
 
 function createCSS(path, item, cls = false) {
-  const clearPlugin = cls
+  const _clear = cls
     ? clear({
-        targets: [distFolder],
-        watch: true,
+        targets: [distFolder], // required, point out which directories should be cleared.
+        watch: true, // optional, whether clear the directores when rollup recompile on --watch mode. Default: false
       })
     : null;
   return {
@@ -30,7 +30,7 @@ function createCSS(path, item, cls = false) {
         format: 'umd',
       },
     ],
-    ...(clearPlugin ? [clearPlugin] : []),
+    _clear,
   };
 }
 

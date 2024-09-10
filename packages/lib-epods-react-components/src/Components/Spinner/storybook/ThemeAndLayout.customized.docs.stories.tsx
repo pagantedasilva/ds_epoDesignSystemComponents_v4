@@ -10,14 +10,10 @@ export default {
     presetSize: { table: { category: 'Theming and size' } },
     theme: { table: { category: 'Theming and size' } },
     size: { table: { category: 'Theming and size' } },
-
     ...getStorybookBaseTableConfig,
   },
   parameters: {
     docs: {
-      source: {
-        type: 'code', // It shows all code of story not only the button definition
-      },
       description: {
         component: '',
       },

@@ -87,9 +87,12 @@ export function itemStyles({ isactive, size }: SidebarItemProps & { $theme: type
     borderBottom: 0,
     textAlign: 'left',
 
-    width: '100%',
+    width: '100%', //TODO: review if it is really needed :: icononly === 'true' ? undefined : '100%',
 
-    borderRightWidth: '0px',
+    borderRightWidth: '0px', //'5px',
+
+    //paddingRight: 'var(--epods--space-inset-m)', //icononly === 'true' ? 'var(--epods--space-inset-l)' : $theme.sizing.scale700,
+    //paddingLeft: 'var(--epods--space-inset-m)',
 
     cursor: 'pointer',
     display: 'flex',
@@ -143,6 +146,7 @@ export const STYLES: Record<string, StyleObject> = {
     backgroundColor: 'var(--epods--color-bg)',
     // trick to make "fake" borders collapse
     marginTop: '1px',
+    //outline: `1px solid var(--epods--color-border-light)`,
   },
   MIDDLE_GROUP: {
     marginTop: 'auto',
@@ -172,5 +176,6 @@ export const STYLES: Record<string, StyleObject> = {
   COLLAPSE_BUTTON_CONTAINER: {
     // trick to make "fake" borders collapse
     marginTop: '1px',
+    //outline: `1px solid var(--epods--color-border-light)`,
   },
 };

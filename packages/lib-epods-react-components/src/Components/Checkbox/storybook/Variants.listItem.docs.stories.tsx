@@ -14,40 +14,6 @@ export default {
           <Primary />
         </div>
       ),
-      source: {
-        type: 'code',
-        code: `export const ListItem = () => {
-					const [checkA, setCheckA] = useState(false);
-					const [checkB, setCheckB] = useState(true);
-					return (
-						<div>
-							<Checkbox
-								aria-label="Checkbox label"
-								data-attr="custom attr"
-								checked={checkA}
-								onChange={(e: any) => {
-									setCheckA(e.target.checked);
-								}}
-								isListItem
-								size="deafult"
-							>
-								Checkbox label
-							</Checkbox>
-							<Checkbox
-								aria-label="Checkbox label"
-								data-attr="custom attr"
-								checked={checkB}
-								onChange={(e: any) => {
-									setCheckB(e.target.checked);
-								}}
-								isListItem
-							>
-								Checkbox label
-							</Checkbox>
-						</div>
-					);
-				};`,
-      },
     },
   },
 };

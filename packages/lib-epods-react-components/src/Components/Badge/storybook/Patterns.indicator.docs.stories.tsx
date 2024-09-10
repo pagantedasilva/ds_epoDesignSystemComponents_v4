@@ -1,7 +1,6 @@
-import React from 'react';
-
-import { Badge } from '..';
 import { Primary } from '@storybook/addon-docs';
+import React from 'react';
+import { Badge } from '..';
 import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
 import { Button } from '../../Button';
 
@@ -9,7 +8,7 @@ export default {
   title: 'Information/Badge/Patterns/Indicator',
   component: Badge,
   args: {
-    story: 'prod',
+    story: 'dev', // STORYBOOK :: SEARCH AND REPLACE
   },
   parameters: {
     docs: {

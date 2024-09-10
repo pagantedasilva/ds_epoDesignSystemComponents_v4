@@ -1,8 +1,10 @@
+import { RadioOverrides } from 'baseui/radio';
+import * as meta from '../../meta-data.json';
+import { StyleObject } from '../../Themes';
 import { getBaseCustomProps, getFormCustomProps } from '../../Utilities/types/SharedProps';
-import { RadioCheckmark, RadioCheckmarkInner, RadioDescription, RadioInput, RadioLabel, RadioRoot } from './styles';
-import meta from '../../meta-data.json';
+import { RadioCheckmark, RadioCheckmarkInner, RadioInput, RadioLabel, RadioRoot } from './styles';
 
-export const overrides = (props, dataProps, dataAria) => {
+export const overrides = (props: any, dataProps: any, dataAria: any): RadioOverrides => {
   const { ...rest } = props;
   return {
     Root: {
@@ -18,13 +20,13 @@ export const overrides = (props, dataProps, dataAria) => {
       },
     },
     Label: {
-      style: ({ $disabled }) => {
-        return RadioLabel($disabled, props);
+      style: ({ $theme, $disabled }: any) => {
+        return RadioLabel($theme, $disabled, props) as StyleObject;
       },
     },
     Input: {
       style: () => {
-        return RadioInput(props);
+        return RadioInput(props) as StyleObject;
       },
       props: {
         id: props.id,
@@ -33,26 +35,15 @@ export const overrides = (props, dataProps, dataAria) => {
         tabIndex: props.tabIndex || 0,
       },
     },
-    Description: {
-      style: () => {
-        return {
-          ...RadioDescription(props),
-        };
-      },
-      props: {
-        'data-epo': `epo-radio-${meta.version}`,
-        part: `epo-radio-${meta.version}`,
-      },
-    },
     RadioMarkOuter: {
-      style: ({ $isFocused, $isHovered, $disabled, $checked }) => {
-        return RadioCheckmark($isFocused, $isHovered, $disabled, $checked, rest);
+      style: ({ $isFocused, $isHovered, $disabled, $checked, $isIndeterminate }: any) => {
+        return RadioCheckmark($isFocused, $isHovered, $disabled, $checked, $isIndeterminate, rest);
       },
     },
     RadioMarkInner: {
-      style: ({ $disabled, $checked }) => {
+      style: ({ $disabled, $checked, $isActive }: any) => {
         return {
-          ...RadioCheckmarkInner($disabled, $checked),
+          ...RadioCheckmarkInner($isActive, $disabled, $checked),
         };
       },
     },

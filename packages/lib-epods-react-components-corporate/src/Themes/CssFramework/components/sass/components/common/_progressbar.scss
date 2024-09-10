@@ -1,14 +1,15 @@
-[data-epo='epo-progressbar-#{$version}'],
-:root ::part(epo-progressbar-#{$version}) {
+[epo-theme='corporate'] [data-epo='epo-progressbar-#{$version}'],
+[epo-theme='corporate'] :root ::part(epo-progressbar-#{$version}) {
 	--epods--progressbar-size-small-height: 4px;
-	--epods--progressbar-size-large-height: 22px;
+	--epods--progressbar-size-large-height: 48px;
 	--epods--progressbar-margin-bottom: var(--epods--space-inset-s);
 
-	--epods--progressbar-trackbar-bg: var(--epods--color-bg-inactive);
+	--epods--progressbar-trackbar-bg: var(--epods--color-corporate-cool-grey-87);
+	--epods--progressbar-trackbar-radius: 90px;
 
 	--epods--progressbar-large-label-color: var(--epods--color-text-inverted);
 
-	--epods--progressbar-label-size: var(--epods--font-size-p);
+	--epods--progressbar-label-size: var(--epods--font-size-c5s);
 	--epods--progressbar-label-height: var(--epods--line-height-p);
 	--epods--progressbar-label-color: var(--epods--color-text-primary);
 }

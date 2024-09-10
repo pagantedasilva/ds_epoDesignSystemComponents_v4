@@ -1,11 +1,10 @@
 import React from 'react';
 
+import { ArgsTable, Primary, PRIMARY_STORY } from '@storybook/addon-docs';
+import { Decorator } from '../../../Utilities/Storybook/DocsDecorator';
 import { ApplicationNumber } from '../index';
-import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
-import { Primary, ArgsTable, PRIMARY_STORY } from '@storybook/addon-docs';
 import { IDummyProps } from '../types';
 import { argTypes } from './config/argTypes';
-import { Decorator } from '../../../Utilities/Storybook/DocsDecorator';
 import { examplesJson, infoDescription } from './config/DocsConfig';
 
 export default {

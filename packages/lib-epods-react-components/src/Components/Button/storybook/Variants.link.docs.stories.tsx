@@ -1,10 +1,9 @@
 import React from 'react';
 
-import { Button, ButtonProps } from '..';
-import { Primary, ArgsTable, PRIMARY_STORY } from '@storybook/addon-docs';
-import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
-import { TButton } from '..';
 import { OpenInNew } from '@epo/epods-svg-icons/lib/Icons/OpenInNew';
+import { Primary } from '@storybook/addon-docs';
+import { Button } from '..';
+import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
 
 export default {
   title: 'Basics/Button/Variants/Link',
@@ -20,32 +19,6 @@ export default {
           <Primary />
         </div>
       ),
-      source: {
-        type: 'code',
-        code: `export const Example = () => {
-	return (
-		<>
-			<div className="mb-m">
-				<Button $as="a" href={'javascript:void(0)'}
-					endEnhancer={<OpenInNew />}
-					className="mr-s">
-					Primary Anchor
-				</Button>
-				<Button $as="a" href={'javascript:void(0)'}
-					theme="secondary" endEnhancer={<OpenInNew />}
-					className="mr-s">
-					Secondary Anchor
-				</Button>
-				<Button $as="a" href={'javascript:void(0)'}
-					theme="tertiary" endEnhancer={<OpenInNew />}
-					className="mr-s">
-					Tertiary Anchor
-				</Button>
-			</div>
-		</>
-	);
-};`,
-      },
     },
   },
 };

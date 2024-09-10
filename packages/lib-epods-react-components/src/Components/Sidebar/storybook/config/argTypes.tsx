@@ -1,84 +1,57 @@
+import React from 'react';
+import { getStorybookBaseTableConfig, getStorybookFormTableConfig } from '../../../../Utilities/types/SharedProps';
+
 export const argTypes = {
   widthExpanded: {
-    table: {
-      category: 'Theme and layout',
-      type: {
-        summary: 'string',
-      },
-    },
-    control: { type: 'text' },
     description: 'Set the width when the sidebar is expanded',
+    table: { category: 'Theme and layout' },
     defaultValue: '300px',
   },
   defaultIsCollapsed: {
-    table: {
-      category: 'Theme and layout',
-      type: {
-        summary: 'boolean',
-      },
-    },
-    control: { type: 'boolean' },
     description: 'Sets the default state (opened/collapsed) for the sidebar',
+    table: { category: 'Theme and layout' },
     defaultValue: true,
   },
   collapseButtonPlacement: {
-    table: {
-      category: 'Theme and layout',
-      type: {
-        summary: ['top', 'bottom'],
-      },
-    },
-    control: { type: 'select' },
     description: 'Defines the placement of the collapse/expand button on the sidebar',
+    table: { category: 'Theme and layout' },
     options: ['top', 'bottom'],
     defaultValue: 'top',
   },
   fit: {
-    description: 'Specifies if the sidebar should fit the parent container',
-    table: { category: 'Layout', disable: true },
-    control: { type: 'boolean' },
+    description: '',
+    table: { disable: true },
   },
   items: {
-    description: 'List of items to display in the sidebar',
-    table: { category: 'Content', disable: true },
-    control: { type: 'object' },
+    description: '',
+    table: { disable: true },
   },
   bottomGroup: {
     description: 'SidebarGroup that stays fixed at the bottom part of the sidebar (before the collapse button)',
-    table: { category: 'Content', disable: true },
-    control: { type: 'object' },
+    table: { disable: true },
   },
   onIsCollapsedChange: {
-    description: 'Callback function triggered when sidebar collapsed state changes',
-    table: { category: 'Events', disable: true },
+    description: 'Calls an onIsCollapsedChange event',
+    table: { category: 'Events' },
   },
   hideCollapseButton: {
-    table: {
-      category: 'Theme and layout',
-      type: {
-        summary: 'boolean',
-      },
-    },
-    control: { type: 'boolean' },
     description: 'Hides the collapse/expand button from the component',
+    table: { category: 'Theme and layout' },
     defaultValue: false,
   },
   asOverlay: {
     description: 'Shows the sidebar as an overlay',
     table: { category: 'Theme and layout' },
-    control: { type: 'boolean' },
     defaultValue: false,
   },
   expandAsOverlay: {
     description: 'Shows the sidebar as an overlay',
     table: { category: 'Theme and layout' },
-    control: { type: 'boolean' },
     defaultValue: false,
   },
   onlyExpandOnClick: {
     description: 'Expands the sidebar only when clicked the expand button and not on hover',
     table: { category: 'Theme and layout' },
-    control: { type: 'boolean' },
     defaultValue: false,
   },
   size: {
@@ -88,7 +61,19 @@ export const argTypes = {
       type: 'select',
       options: ['mini', 'compact', 'default', 'large'],
     },
-    defaultValue: 'default',
+    default: 'default',
   },
+  // -----------------------------------
   story: { table: { disable: true } },
+  /* id: { table: { disable: true } },
+    key: { table: { disable: true } },
+    ref: { table: { disable: true } },
+    className: { table: { disable: true } },
+    'root-ref': { table: { disable: true } },
+    'root-role': { table: { disable: true } },
+    'root-tabindex': { table: { disable: true } },
+    'root-props': { table: { disable: true } },
+    name: { table: { disable: true } },
+    tabIndex: { table: { disable: true } },
+    'input-props': { table: { disable: true } }, */
 };

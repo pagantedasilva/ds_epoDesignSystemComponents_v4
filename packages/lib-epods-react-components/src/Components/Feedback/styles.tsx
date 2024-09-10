@@ -1,6 +1,5 @@
 import { StyleObject } from 'styletron-standard';
-import { borderColor, borderRadius, borderWidth, marginSize, paddingSize } from '../../Utilities/utils/Theming';
-import { KIND } from './types';
+import { borderColor, borderRadius, marginSize, paddingSize } from '../../Utilities/utils/Theming';
 
 export const snackbarBaseStyles: StyleObject = {
   display: 'inline-flex',
@@ -12,70 +11,75 @@ export const snackbarBaseStylesInline: StyleObject = {
   width: '100%',
 };
 
-export const snackbarColor = (phantom: boolean, $theme, kind?: keyof typeof KIND): StyleObject => {
+export const snackbarColor = (
+  kind: 'info' | 'positive' | 'warning' | 'negative' | 'phantom' | undefined,
+  phantom: boolean
+) => {
   if (phantom) {
     return {
-      backgroundColor: $theme.colors.toastPhantomBackground,
-      ...borderColor($theme.feedback.borderColorPhantom),
+      backgroundColor: 'transparent',
+      ...borderColor('transparent'),
     };
   }
 
   if (kind === 'positive') {
     return {
-      backgroundColor: 'var(--epods--feddback-bg-success)',
-      ...borderColor('var(--epods--feddback-border-success)'),
+      backgroundColor: 'var(--epods--color-signal-success-bg)',
+      ...borderColor('var(--epods--feedback-border-color-success)'),
     };
   } else if (kind === 'warning') {
     return {
-      backgroundColor: 'var(--epods--feddback-bg-warning)',
-      ...borderColor('var(--epods--feddback-border-warning)'),
+      backgroundColor: 'var(--epods--color-signal-warning-bg)',
+      ...borderColor('var(--epods--feedback-border-color-warning)'),
     };
   } else if (kind === 'negative') {
     return {
-      backgroundColor: 'var(--epods--feddback-bg-error)',
-      ...borderColor('var(--epods--feddback-border-error)'),
+      backgroundColor: 'var(--epods--color-signal-error-bg)',
+      ...borderColor('var(--epods--feedback-border-color-error)'),
     };
   } else {
     return {
-      backgroundColor: 'var(--epods--feddback-bg-info)',
-      ...borderColor('var(--epods--feddback-border-info)'),
+      backgroundColor: 'var(--epods--color-signal-info-bg)',
+      ...borderColor('var(--epods--feedback-border-color-info)'),
     };
   }
 };
 
 export const snackbarBaseStyle = (
+  kind: 'info' | 'positive' | 'warning' | 'negative' | undefined,
   phantom: boolean,
-  displayBlock: boolean,
-  $theme,
-  kind?: keyof typeof KIND
-): StyleObject => {
+  displayBlock: boolean
+) => {
   return {
     maxWidth: '100%',
     height: 'auto',
     flex: '1',
     ...borderRadius('var(--epods--feddback-border-radius)'),
-    ...borderWidth('var(--epods--border-width)'),
+    borderTopWidth: 'var(--epods--feedback-border-width-top)',
+    borderBottomWidth: 'var(--epods--feedback-border-width-bottom)',
+    borderLeftWidth: 'var(--epods--feedback-border-width-left)',
+    borderRightWidth: 'var(--epods--feedback-border-width-right)',
     borderStyle: 'solid',
 
-    boxShadow: displayBlock ? 'none' : 'var(--epods--box-shadow-forth-bottom)',
+    boxShadow: displayBlock ? 'none' : 'var(--epods--feedback-shadow)', // feedback-shadow
     alignItems: 'var(--epods--feedback-align-items)',
     fontFamily: 'var(--epods--font-base)',
     fontSize: 'var(--epods--feedback-text-font-size)',
     lineHeight: 'var(--epods--feedback-static-text-line-height)',
     verticalAlign: 'center',
-    zIndex: 'var(--epods--zindex-feedback)',
+    zIndex: 'var(--epods--zindex-feedback)' as any,
     ...marginSize('0', '0', '0', '0'),
     ...paddingSize(
-      $theme.feedback.feedbackBodyPaddingTopBottom,
-      $theme.feedback.feedbackBodyPaddingRightLeft,
-      $theme.feedback.feedbackBodyPaddingTopBottom,
-      $theme.feedback.feedbackBodyPaddingRightLeft
+      'var(--epods--feedback-body-padding-topBottom)',
+      'var(--epods--feedback-body-padding-rightLeft)',
+      'var(--epods--feedback-body-padding-topBottom)',
+      'var(--epods--feedback-body-padding-rightLeft)'
     ),
-    ...snackbarColor(phantom, $theme, kind),
+    ...snackbarColor(kind, phantom),
   };
 };
 
-export const snackbarTitleStyle: StyleObject = {
+export const snackbarTitleStyle = {
   fontFamily: 'var(--epods--font-base-semibold)',
   fontSize: 'var(--epods--feedback-text-font-size)',
   color: 'var(--epods--color-text-primary)',

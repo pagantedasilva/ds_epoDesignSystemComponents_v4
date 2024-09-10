@@ -44,34 +44,30 @@ export const ExampleItem = ({
                   </span>
                 );
               })}
-              <span className={`positive  table-tag m-xs`}>v4.0</span>
             </div>
             <div className="d-flex flex-grow-1 align-items-center justify-content-end">
-              <Button
+              {/* <Button
                 theme="toggle-phantom"
                 size="compact"
                 className="force-square-height-based"
                 onClick={() => setShowCode(!showCode)}
                 isSelected={showCode}
-                startEnhancer={<MIcon icon="code" size="small" color="inherit" />}
+                startEnhancer={<Code size="small" color="inherit" />}
+              /> */}
+              <Button
+                //$as="a"
+                // href={"/?path=/story/" + storyId}
+                data-link={'/?nav=0&path=/story/' + storyId}
+                // target="_black"
+                theme="toggle-phantom"
+                size="compact"
+                className="force-square-height-based ml-xs"
+                onClick={() =>
+                  onOpenStory && onOpenStory('/sites/storybook-v3/index.html?nav=0&path=/story/' + storyId)
+                }
+                isSelected={showCode}
+                startEnhancer={<MIcon icon="open_in_new" size="small" color="inherit" />}
               />
-              {/* <Button
-								//$as="a"
-								// href={"/?path=/story/" + storyId}
-								data-link={'/?nav=0&path=/story/' + storyId}
-								//target='_black'
-								theme='toggle-phantom'
-								size='compact'
-								className='force-square-height-based ml-xs'
-								onClick={() =>
-									onOpenStory &&
-									onOpenStory(
-										'/sites/default/files/storybook/index.html?nav=0&path=/story/' + storyId,
-									)
-								}
-								isSelected={showCode}
-								startEnhancer={<MIcon icon="open_in_new" size='small' color='inherit' />}
-							/> */}
               <ThemeSwitcher theme="toggle-phantom" size="compact" className="force-square-height-based ml-xs" />
             </div>
           </div>

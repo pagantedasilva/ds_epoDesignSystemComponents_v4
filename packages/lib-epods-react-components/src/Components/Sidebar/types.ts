@@ -1,5 +1,4 @@
 import { ReactNode } from 'react';
-import { PLACEMENT } from 'baseui/popover';
 import { SidebarItem } from '.';
 
 export type TSize = 'large' | 'default' | 'compact' | 'mini' | undefined;
@@ -13,7 +12,6 @@ export type SidebarItemProps = {
   size?: TSize;
   hasSubitems?: boolean;
   className?: string;
-  color?: 'error' | 'warning' | 'success' | 'info';
 };
 
 export type SidebarGroupProps = React.ComponentProps<'nav'> & {
@@ -38,6 +36,7 @@ interface ISharedOwnProps {
   asOverlay?: boolean;
   expandAsOverlay?: boolean;
   onlyExpandOnClick?: boolean;
+  autoFocusExpandButton?: boolean;
   fixable?: boolean;
   resizable?: boolean;
   size?: TSize;
@@ -93,5 +92,18 @@ export type SidebarMenuItemProps = {
   isCollapsible: boolean;
   subItems(props: { groupProps: React.ComponentProps<'nav'> }): React.ReactElement<SidebarGroupProps>;
   callToClose?: any;
-  popoverPlacement?: (typeof PLACEMENT)[keyof typeof PLACEMENT];
+  popoverPlacement?:
+    | 'rightTop'
+    | 'auto'
+    | 'topLeft'
+    | 'top'
+    | 'topRight'
+    | 'right'
+    | 'rightBottom'
+    | 'bottomRight'
+    | 'bottom'
+    | 'bottomLeft'
+    | 'leftBottom'
+    | 'left'
+    | 'leftTop';
 } & React.ComponentProps<typeof SidebarItem>;

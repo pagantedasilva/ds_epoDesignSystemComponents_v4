@@ -13,52 +13,7 @@ export default {
   },
   argTypes: {},
   parameters: {
-    docs: {
-      source: {
-        type: 'code',
-        code: `export const Dropdown = () => {
-	const [selected, setSelected] = React.useState<any>([]);
-	const [css]: any = useStyletron();
-
-	const onClickHandle = (_event: MouseEvent, index: number) => {
-		if (index >= -1) {
-			if (!selected.includes(index)) {
-				setSelected([...selected, index]);
-			} else {
-				setSelected(selected.filter(value => value !== index));
-			}
-		}
-	};
-	
-	return (
-		<>
-			<ButtonGroup
-				className="m-s"
-				mode='checkbox'
-				onClick={(_event: any, index: any) => onClickHandle(_event, index)}
-				selected={selected}
-			>
-				<Button>Button</Button>
-				<Button>Button</Button>
-				<DropdownButton
-					className={css({ marginLeft: '1px' })}
-					buttonGroupShape="last"
-					onItemSelect={(item: any) => console.log("$\{item\} is selected")}
-					items={[
-						{ label: 'Item One', icon: 'create' },
-						{ label: 'Item Two', icon: 'search' },
-						{ label: 'Item Three', icon: 'home' },
-						{ label: 'Item Four', icon: 'create' },
-					]}
-				>
-					Select
-				</DropdownButton>
-			</ButtonGroup>
-		</>
-	);
-};`,
-      },
-    },
+    docs: {},
   },
 };
 
@@ -88,7 +43,7 @@ export const Dropdown = () => {
         <Button>Button</Button>
         <DropdownButton
           className={css({ marginLeft: '1px' })}
-          buttonGroupShape="last"
+          buttongroupShape="last"
           onItemSelect={(item: any) => console.log(`${item} is selected`)}
           items={[
             { label: 'Item One', icon: 'create' },

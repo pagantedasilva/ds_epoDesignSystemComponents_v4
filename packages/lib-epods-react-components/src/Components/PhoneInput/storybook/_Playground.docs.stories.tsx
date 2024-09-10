@@ -6,7 +6,6 @@ import { Decorator } from '../../../Utilities/Storybook/DocsDecorator';
 import { Button } from '../../Button';
 import { FormControl } from '../../Form-control';
 import { argTypes } from './config/argTypes';
-import { examplesJson, infoDescription } from './config/DocsConfig';
 
 export default {
   title: 'Forms/PhoneInput',
@@ -16,7 +15,7 @@ export default {
     story: 'prod',
   },
   parameters: {
-    ...Decorator(Primary, ArgsTable, PRIMARY_STORY, examplesJson, infoDescription, argTypes),
+    ...Decorator(Primary, ArgsTable, PRIMARY_STORY, [], {}, argTypes),
   },
 };
 

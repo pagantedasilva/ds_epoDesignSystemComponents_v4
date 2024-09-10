@@ -1,9 +1,6 @@
-import { Style } from '@epo/epods-svg-icons/lib/Icons/Style'; // theme
 import { ViewCompact } from '@epo/epods-svg-icons/lib/Icons/ViewCompact'; // patterns
-import { Transform } from '@epo/epods-svg-icons/lib/Icons/Transform'; // Variants
-import { Sitemap } from '@epo/epods-svg-icons/lib/Icons/Sitemap'; // STATUS
-import { ButtonOverrides } from './DocsOverrides';
 import React from 'react';
+import { ButtonOverrides } from './DocsOverrides';
 
 // TODO: to have one only place for all assets
 

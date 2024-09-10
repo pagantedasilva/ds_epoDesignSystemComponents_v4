@@ -1,10 +1,8 @@
 import React from 'react';
 
-import { Button, ButtonProps } from '..';
-import { Primary, ArgsTable, PRIMARY_STORY } from '@storybook/addon-docs';
+import { Primary } from '@storybook/addon-docs';
+import { Button } from '..';
 import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
-import { TButton } from '..';
-import { OpenInNew } from '@epo/epods-svg-icons/lib/Icons/OpenInNew';
 
 export default {
   title: 'Basics/Button/States/Toggle',
@@ -20,21 +18,6 @@ export default {
           <Primary />
         </div>
       ),
-      source: {
-        type: 'code',
-        code: `export const Example = () => {
-	return (
-		<>
-			<Button theme="toggle" className="mr-m mb-m">
-				Closed
-			</Button>
-			<Button theme="toggle" className="mr-m mb-m" isSelected>
-				Open
-			</Button>
-		</>
-	);
-};`,
-      },
     },
   },
 };

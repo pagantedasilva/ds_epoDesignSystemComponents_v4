@@ -1,7 +1,6 @@
 import { Style } from '@epo/epods-svg-icons/lib/Icons/Style'; // theme
-import { ViewCompact } from '@epo/epods-svg-icons/lib/Icons/ViewCompact'; // patterns
 import { Transform } from '@epo/epods-svg-icons/lib/Icons/Transform'; // Variants
-import { Sitemap } from '@epo/epods-svg-icons/lib/Icons/Sitemap'; // STATUS
+import { ViewCompact } from '@epo/epods-svg-icons/lib/Icons/ViewCompact'; // patterns
 import React from 'react';
 import { ButtonGroupOverrides } from './DocsOverrides';
 
@@ -39,7 +38,7 @@ export const examplesJson = [
     examples: [
       {
         title: 'Themes',
-        storyId: 'basics-button-group-themeandlayout-themes--themes',
+        storyId: 'basics-buttongroup-themeandlayout-themes--themes',
         cols: 'col-md-12 col-lg-6',
         tags: [
           { label: 'Basic', theme: 'info' },
@@ -49,7 +48,7 @@ export const examplesJson = [
       },
       {
         title: 'Sizes',
-        storyId: 'basics-button-group-themeandlayout-sizes--sizes',
+        storyId: 'basics-buttongroup-themeandlayout-sizes--sizes',
         cols: 'col-md-12 col-lg-6',
         tags: [
           { label: 'Basic', theme: 'info' },
@@ -60,7 +59,7 @@ export const examplesJson = [
       },
       {
         title: 'Shapes',
-        storyId: 'basics-button-group-themeandlayout-shapes--shapes',
+        storyId: 'basics-buttongroup-themeandlayout-shapes--shapes',
         cols: 'col-md-12 col-lg-6',
         tags: [
           { label: 'Basic', theme: 'info' },
@@ -76,7 +75,7 @@ export const examplesJson = [
     examples: [
       {
         title: 'With a DropdownButton component',
-        storyId: 'basics-button-group-patterns-dropdown--dropdown',
+        storyId: 'basics-buttongroup-patterns-dropdown--dropdown',
         cols: 'col-md-12 col-lg-6',
         tags: [
           { label: 'Pattern', theme: 'info' },
@@ -86,7 +85,7 @@ export const examplesJson = [
       },
       {
         title: 'Different tooltip implementations',
-        storyId: 'basics-button-group-patterns-tooltips--tooltips',
+        storyId: 'basics-buttongroup-patterns-tooltips--tooltips',
         cols: 'col-md-12 col-lg-6',
         tags: [
           { label: 'Pattern', theme: 'info' },
@@ -96,7 +95,7 @@ export const examplesJson = [
       },
       {
         title: 'Like a checkbox group',
-        storyId: 'basics-button-group-beharviours-checkbox--checkbox',
+        storyId: 'basics-buttongroup-beharviours-checkbox--checkbox',
         cols: 'col-md-12 col-lg-6',
         tags: [
           { label: 'Full code', theme: 'info' },
@@ -106,7 +105,7 @@ export const examplesJson = [
       },
       {
         title: 'Like a radio group',
-        storyId: 'basics-button-group-beharviours-radio--radio',
+        storyId: 'basics-buttongroup-beharviours-radio--radio',
         cols: 'col-md-12 col-lg-6',
         tags: [
           { label: 'Full code', theme: 'info' },
@@ -122,7 +121,7 @@ export const examplesJson = [
     examples: [
       {
         title: 'Disable keyboard support',
-        storyId: 'basics-button-group-variants-keyboard--keyboard',
+        storyId: 'basics-buttongroup-variants-keyboard--keyboard',
         cols: 'col-md-12 col-lg-6',
         tags: [
           { label: 'Basic', theme: 'info' },
@@ -132,7 +131,7 @@ export const examplesJson = [
       },
       {
         title: 'Stateful variants',
-        storyId: 'basics-button-group-variants-stateful--stateful',
+        storyId: 'basics-buttongroup-variants-stateful--stateful',
         cols: 'col-md-12 col-lg-6',
         tags: [
           { label: 'Basic', theme: 'info' },

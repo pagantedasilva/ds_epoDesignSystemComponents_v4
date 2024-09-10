@@ -6,6 +6,9 @@ import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
 export default {
   title: 'Information/Badge/ThemeAndLayout/Themes',
   component: Badge,
+  args: {
+    story: 'dev', // STORYBOOK :: SEARCH AND REPLACE
+  },
   parameters: {
     docs: {
       page: () => (

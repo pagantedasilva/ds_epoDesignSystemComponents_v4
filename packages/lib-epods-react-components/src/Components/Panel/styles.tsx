@@ -1,4 +1,3 @@
-import { focusRingOutline } from '../../Themes/base/focusRing';
 import { StyleObject } from 'styletron-react';
 import {
   borderColor,

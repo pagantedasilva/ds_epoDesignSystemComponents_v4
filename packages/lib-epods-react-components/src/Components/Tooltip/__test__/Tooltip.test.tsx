@@ -25,7 +25,15 @@ const TooltipTest = () => {
 };
 
 describe('Tooltip component', () => {
-  const TooltipWithThemeDefault = wrappedWithTheme(<TooltipTest />);
+  const TooltipWithThemeDefault = wrappedWithTheme(
+    <Tooltip content="Tooltips display short messages">
+      <span>
+        <Link tabIndex={0} href="#" target="_blank">
+          Tooltip stateful example in links
+        </Link>
+      </span>
+    </Tooltip>
+  );
 
   afterEach(() => {
     jest.restoreAllMocks();
@@ -45,10 +53,10 @@ describe('Tooltip component', () => {
     expect(screen.getByText('Tooltip stateful example in links')).toBeInTheDocument();
   });
 
-  xtest('is rendered when the user hovers the link', () => {
+  test('is rendered when the user hovers the link', () => {
     render(<TooltipWithThemeDefault />);
 
-    fireEvent.focusIn(screen.getByText('Tooltip stateful example in links'));
+    screen.getByText('Tooltip stateful example in links').focus();
     expect(screen.getByText('Tooltips display short messages')).toBeInTheDocument();
   });
 

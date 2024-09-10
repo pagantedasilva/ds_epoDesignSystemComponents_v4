@@ -78,7 +78,7 @@ module.exports = {
       label: 'with phantom message',
       url:
         baseUrl +
-        'iframe.html?id=overlays-feedback--playground-lite&args=title:Warning;text:Feedback+message;link:!null;phantom:true;theme:warning&viewMode=story',
+        'iframe.html?id=overlays-feedback--playground-lite&args=link:!null;phantom:true;theme:warning&viewMode=story',
       selectors: ['#root'],
       postInteractionWait: 1000,
       selectorExpansion: true,

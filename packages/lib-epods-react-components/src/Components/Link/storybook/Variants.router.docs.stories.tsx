@@ -14,21 +14,6 @@ export default {
           <Primary />
         </div>
       ),
-      source: {
-        type: 'code',
-        code: `export const Example = () => {
-	const FakeLink = ({ to, ...rest }: { to: string } & React.ComponentProps<'span'>) => {
-		// This component simulates the React Router's <Link />
-		return <span data-to={to} {...rest} />;
-	}
-
-	return (
-		<Link iconBefore="account_balance" as={FakeLink}  {...{to:"/foo"}}>
-			Menu Item
-		</Link>
-	);
-};`,
-      },
     },
   },
 };

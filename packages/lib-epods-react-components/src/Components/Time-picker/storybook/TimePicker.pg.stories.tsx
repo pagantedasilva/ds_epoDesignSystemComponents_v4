@@ -1,15 +1,13 @@
-import React, { useState } from 'react';
-import { FormControl } from '../../Form-control';
-import { useStyletron } from '../../../Themes';
-import { Label } from '../../Typography';
+import { ArgsTable, Primary, PRIMARY_STORY } from '@storybook/addon-docs';
+import React from 'react';
 import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
-import { Primary, ArgsTable, PRIMARY_STORY } from '@storybook/addon-docs';
+import { Label } from '../../Typography';
 //import { TimePicker } from 'baseui/timepicker';
 import { TimePicker, TimePickerProps } from '../';
 let date = new Date();
 
 export default {
-  title: 'Drupal/Forms/TimePicker',
+  title: 'Forms/Experimental/TimePicker',
   component: TimePicker,
   argTypes: {
     format: {
@@ -138,29 +136,6 @@ export default {
   parameters: {
     epo: 'drupal-playground',
     docs: {
-      source: {
-        type: 'code', // It shows all code of story not only the button definition
-        code: `export const Example = ({ value, onChange, minTime, ...args }: TimePickerProps) => {
-	const [val, setValue] = React.useState(
-		new Date()
-	);
-
-	const date = new Date();
-
-	return (
-		<div style={{ maxWidth: '450px', height: '250px' }}>
-			<Label for="tp-example" className="mb-s">Experimental TimePicker:</Label>
-			<TimePicker
-				id="tp-example"
-				value={val}
-				onChange={date => setValue(date)}
-				minTime={new Date(date.toDateString())}
-				{...args}
-			/>
-		</div>
-	);
-};`,
-      },
       page: () => (
         <div className="docstable">
           <style>{playgroundStyles}</style>

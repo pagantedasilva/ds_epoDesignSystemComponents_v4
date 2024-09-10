@@ -107,7 +107,7 @@ export interface MultipleContainerProps {
   }): React.CSSProperties;
   wrapperStyle?(args: { index: number }): React.CSSProperties;
   itemCount?: number;
-  items?: any;
+  items?: ReactNode | ReactNode[];
   handle?: boolean;
   renderItem?: any;
   strategy?: SortingStrategy;

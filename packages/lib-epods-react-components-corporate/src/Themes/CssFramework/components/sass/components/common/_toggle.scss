@@ -1,6 +1,6 @@
 /* Toggle */
-[data-epo='epo-toggle-#{$version}'],
-:root ::part(epo-toggle-#{$version}) {
+[epo-theme='corporate'] [data-epo='epo-toggle-#{$version}'],
+[epo-theme='corporate'] :root ::part(epo-toggle-#{$version}) {
 	// MINI
 	--epods--mini-no-inner-label-toggle-width: 35px;
 	--epods--mini-no-inner-toggle-circle-off-offset: translateX(1px);
@@ -38,16 +38,16 @@
 	// DEFAULT
 
 	--epods--default-no-inner-label-toggle-width: 40px;
-	--epods--default-no-inner-toggle-circle-off-offset: translateX(0px);
-	--epods--default-no-inner-toggle-circle-on-offset: translateX(100%);
+	--epods--default-no-inner-toggle-circle-off-offset: translateX(-2px);
+	--epods--default-no-inner-toggle-circle-on-offset: translateX(15px);
 
-	--epods--default-toggle-height: 24px;
+	--epods--default-toggle-height: 22px;
 	--epods--default-toggle-width: 50px;
-	--epods--default-toggle-circle-height: 16px;
-	--epods--default-toggle-circle-width: 16px;
+	--epods--default-toggle-circle-height: 18px;
+	--epods--default-toggle-circle-width: 18px;
 	--epods--default-toggle-circle-off-offset: translateX(0px);
 	--epods--default-toggle-circle-on-offset: translateX(26px);
-	--epods--default-toggle-border-radius: 13px;
+	--epods--default-toggle-border-radius: 50px;
 	--epods--default-toggle-padding: 4px;
 	--epods--default-toggle-font-size: 16px;
 	--epods--default-toggle-on-label-left-offset: 7px;

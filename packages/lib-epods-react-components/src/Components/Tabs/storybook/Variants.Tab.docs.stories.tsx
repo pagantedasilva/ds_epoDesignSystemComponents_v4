@@ -6,7 +6,7 @@ import { MIcon } from '../../Icon';
 import { Tab } from '../../Tab';
 
 export default {
-  title: 'Navigation/Tabs/Variants/Tabs Tab',
+  title: 'Navigation/Tabs/Variants',
   component: Tabs,
   parameters: {
     argTypes: {

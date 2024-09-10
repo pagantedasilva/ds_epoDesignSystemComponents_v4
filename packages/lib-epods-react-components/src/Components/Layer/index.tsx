@@ -1,6 +1,6 @@
 import { useStyletron } from 'baseui';
 import { Layer, NormalizedOffsets, PopperDataObject, TetherBehavior } from 'baseui/layer';
-import * as React from 'react';
+import React from 'react';
 import { TooltipProps } from '../Tooltip';
 import { tooltipBaseStyle } from '../Tooltip/styles';
 import { LayerTooltipProps, WrapperProps } from './types';

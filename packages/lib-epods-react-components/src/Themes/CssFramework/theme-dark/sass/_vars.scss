@@ -45,6 +45,7 @@
 	--epods--color-border-active: var(--epods--color-grey-0);
 	--epods--color-border-bg: var(--epods--color-bluegrey-900);
 	--epods--color-border-focus: var(--epods--color-bg-primary);
+	--epods--color-border-disabled: var(--epods--color-grey-400);
 
 	/* Backgrounds */
 	--epods--color-bg-canvas: #191f22;
@@ -96,6 +97,12 @@
 	--epods--color-bg-toggle-disabled: var(--epods--color-bluegrey-900);
 	--epods--color-bg-inactive-boxes-disabled: #686e71;
 
+	/* Signals neutral */
+	--epods--color-signal-neutral-bg: var(--epods--color-bg-forth-elevation);
+	--epods--color-signal-neutral-border: var(--epods--color-border);
+	--epods--color-signal-neutral-text: var(--epods--color-text-primary);
+	--epods--color-signal-neutral-icon: var(--epods--color-text-ds-blue);
+
 	/* Signals success */
 	--epods--color-signal-success-bg: #435046;
 	--epods--color-signal-success-border: var(--epods--color-lightgreen-300);
@@ -127,17 +134,17 @@
 	/* Button text */
 	--epods--color-text-button: var(--epods--color-grey-950);
 	--epods--color-text-button-secondary: var(--epods--color-grey-0);
-	--epods--color-text-button-secondary-hover: var(--epods--color-grey-0); // NEW
+	--epods--color-text-button-secondary-hover: var(--epods--color-grey-0);
 	--epods--color-text-button-secondary-active: var(--epods--color-grey-0);
 	--epods--color-text-button-secondary-disabled: var(--epods--color-grey-400);
 	--epods--color-text-button-tertiary: var(--epods--color-grey-0);
 	--epods--color-text-button-tertiary-hover: var(--epods--color-grey-0);
 	--epods--color-text-button-tertiary-active: var(--epods--color-grey-0);
+	--epods--color-text-button-tertiary-disabled: var(--epods--color-grey-400);
 	--epods--color-text-button-toggle: var(--epods--color-grey-0);
 	--epods--color-text-button-toggle-hover: var(--epods--color-grey-0);
 	--epods--color-text-button-toggle-active: var(--epods--color-grey-0);
-	--epods--color-text-button-tertiary-disabled: var(--epods--color-grey-400); // also for toggle
-	--epods--color-text-button-toggle-disabled: var(--epods--color-grey-400); // also for toggle
+	--epods--color-text-button-toggle-disabled: var(--epods--color-grey-400);
 
 	/* Badge colors */
 	--epods--color-bg-badge-red: var(--epods--color-red-200);

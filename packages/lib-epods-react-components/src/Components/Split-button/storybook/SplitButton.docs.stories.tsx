@@ -5,7 +5,7 @@ import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
 import { SplitButton } from '..';
 
 export default {
-  title: 'Basics/SplitButton',
+  title: 'Basics/SplitButton/Examples',
   component: SplitButton,
   argTypes: {},
   parameters: {

@@ -41,6 +41,10 @@ export interface ISharedOwnProps {
    * Renders component in provided size.
    */
   size?: keyof typeof TSize;
+  /**
+   * Defines if the label is outside when the progress bar is on large mode.
+   */
+  outsideLabel?: boolean;
 }
 
 // External libraries props shared between smart and dummy

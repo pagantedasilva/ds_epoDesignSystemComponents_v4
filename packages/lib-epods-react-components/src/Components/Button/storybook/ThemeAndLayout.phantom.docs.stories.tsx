@@ -1,11 +1,9 @@
 import React from 'react';
 
-import { Button, ButtonProps } from '..';
-import { Primary, ArgsTable, PRIMARY_STORY } from '@storybook/addon-docs';
-import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
-import { TButton } from '..';
-import { Link } from '../../Link';
 import { Star } from '@epo/epods-svg-icons/lib/Icons/Star';
+import { Primary } from '@storybook/addon-docs';
+import { Button } from '..';
+import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
 
 export default {
   title: 'Basics/Button/ThemeAndLayout/Phantom',
@@ -21,30 +19,6 @@ export default {
           <Primary />
         </div>
       ),
-      source: {
-        type: 'code',
-        code: `export const Example = () => {
-	return (
-		<>
-			<div className="mb-m">
-				<Button theme="tertiary-phantom" startEnhancer={<Star size="small" />}>
-					Favourites
-				</Button>
-			</div>
-			<div className="mb-m">
-				<Button theme="tertiary-phantom" iconBefore="search">
-					Search
-				</Button>
-			</div>
-			<div className="mb-m">
-				<Button className="mr-s" iconBefore="person" theme="tertiary-phantom">
-					User
-				</Button>
-			</div>
-		</>
-	);
-};`,
-      },
     },
   },
 };

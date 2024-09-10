@@ -14,14 +14,10 @@ export default {
     barcolor: { table: { category: 'Theming and layout' } },
     showLabel: { table: { category: 'Content' } },
     getProgressLabel: { table: { category: 'Content' } },
-
     ...getStorybookBaseTableConfig,
   },
   parameters: {
     docs: {
-      source: {
-        type: 'code', // It shows all code of story not only the button definition
-      },
       description: {
         component: '',
       },

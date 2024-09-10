@@ -1,14 +1,13 @@
+import { InputOverrides } from 'baseui/input';
 import React, { useState } from 'react';
 import { useStyletron } from '../../../Themes';
 import { Button } from '../../Button';
 import { DialogFooter } from '../../Dialog';
 import { Input } from '../../Input';
 import { StatefulPanel } from '../../Panel';
-import { Radio } from '../../Radio';
 import { RadioGroup } from '../../Radio-group';
-import { StandardClauseItems, StandardClausesContentProps } from './types';
 import { Textarea } from '../../Textarea';
-import { InputOverrides } from 'baseui/input';
+import { StandardClauseItems, StandardClausesContentProps } from './types';
 
 export const StandardClausesContent = ({
   handleClose,

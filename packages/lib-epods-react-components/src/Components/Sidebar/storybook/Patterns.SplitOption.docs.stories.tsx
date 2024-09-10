@@ -10,7 +10,6 @@ export default {
   title: 'Navigation/Sidebar/Patterns/Split Option',
   component: Sidebar,
   argTypes: {
-    ...argTypes,
     size: {
       description: 'Defines the size of the component based on a list of presets',
       table: { category: 'Theme and layout' },
@@ -41,10 +40,6 @@ export default {
           <Primary />
         </div>
       ),
-      source: {
-        type: 'code',
-        code: ``,
-      },
     },
   },
 };
@@ -55,7 +50,8 @@ type SidebarMenuItemProps = {
 } & React.ComponentProps<typeof SidebarItem>;
 
 function SidebarMenuItem(props: SidebarMenuItemProps) {
-  const menuId = useId();
+  const menuId = useUID();
+  const [isOpened, setIsOpened] = React.useState(false);
 
   return (
     <SidebarSplitItem
@@ -63,7 +59,7 @@ function SidebarMenuItem(props: SidebarMenuItemProps) {
       {...props}
       hasSubitems={props.hasSubitems}
       subItems={props.subItems}
-      aria-expanded={false}
+      aria-expanded={isOpened}
       aria-controls={menuId}
       icon={props.icon}
       customTooltip={props.customTooltip}
@@ -76,7 +72,7 @@ function SidebarMenuItem(props: SidebarMenuItemProps) {
   );
 }
 
-export const SplitOption = ({ defaultIsCollapsed, ...args }: SideBarProps) => {
+export const SplitOption = ({ widthExpanded = '180px', defaultIsCollapsed, ...args }: SideBarProps) => {
   const [css] = useStyletron();
   const boxShadow = '3px 0px 3px -3px gray';
   const sideBarContainerStyle = {
@@ -85,7 +81,6 @@ export const SplitOption = ({ defaultIsCollapsed, ...args }: SideBarProps) => {
     display: 'flex',
     color: 'var(--epods--color-grey-950)',
   };
-
   return (
     <div className={css(sideBarContainerStyle)}>
       <div
@@ -98,9 +93,8 @@ export const SplitOption = ({ defaultIsCollapsed, ...args }: SideBarProps) => {
         <Sidebar
           {...args}
           className="  "
-          widthExpanded={'180px'}
+          widthExpanded={widthExpanded}
           defaultIsCollapsed={defaultIsCollapsed}
-          collapseButtonPlacement="bottom"
           middleGroup={
             <SidebarGroup aria-label="Actions" className={`border-top border-light`}>
               <SidebarMenuItem
