@@ -46,6 +46,6 @@ module.exports = {
 npx backstop test --config=backstop_tests/backstopAllThemeTests.js
 
 // other examples for a specific test
-npx backstop test --config=backstop_tests\light_theme\backstopHeadernext.js --filter=checkboxes
+npx backstop test --config=backstop_tests/light_theme/backstopHeadernext.js --filter=first
 
  */

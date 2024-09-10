@@ -51,7 +51,7 @@ module.exports = {
       clickSelectors: ['#tabs-bui1-tab-0'],
       postInteractionWait: 1000,
       selectorExpansion: true,
-      misMatchThreshold: 1.7,
+      misMatchThreshold: 0.1,
       requireSameDimensions: true,
     },
     {
@@ -61,7 +61,7 @@ module.exports = {
       clickSelectors: ['#tabs-bui1-tab-2'],
       postInteractionWait: 1000,
       selectorExpansion: true,
-      misMatchThreshold: 1.7,
+      misMatchThreshold: 0.1,
       requireSameDimensions: true,
     },
     {
@@ -80,7 +80,7 @@ module.exports = {
       selectors: ['#root'],
       postInteractionWait: 1000,
       selectorExpansion: true,
-      misMatchThreshold: 2.9,
+      misMatchThreshold: 0.1,
       requireSameDimensions: true,
     },
     {
@@ -89,7 +89,7 @@ module.exports = {
       selectors: ['#root'],
       postInteractionWait: 1000,
       selectorExpansion: true,
-      misMatchThreshold: 3.4,
+      misMatchThreshold: 0.1,
       requireSameDimensions: true,
     },
     {
