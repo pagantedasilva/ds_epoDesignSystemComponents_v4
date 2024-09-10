@@ -1,7 +1,7 @@
 import { mergeOverrides } from 'baseui';
 import { Radio } from 'baseui/radio';
 import React from 'react';
-import * as meta from '../../meta-data.json';
+import meta from '../../meta-data.json';
 import { StyleObject, useStyletron } from '../../Themes';
 import { getHTMLAttributes } from '../../Utilities/utils/Funtions/data-aria-attrs';
 import { overrides as customOverrides } from './overrides';

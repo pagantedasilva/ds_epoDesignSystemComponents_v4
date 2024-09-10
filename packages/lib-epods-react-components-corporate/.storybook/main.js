@@ -14,7 +14,7 @@ module.exports = {
     '@storybook/addon-a11y',
     '@storybook/addon-docs',
     '@storybook/addon-essentials',
-    '@whitespace/storybook-addon-html',
+    // '@whitespace/storybook-addon-html',
     '@storybook/addon-storysource',
     'storybook-dark-mode',
     'storybook-addon-themes',

@@ -2,7 +2,7 @@ import React from 'react';
 import { Avatar } from '../../Components/Avatar';
 import { Badge } from '../../Components/Badge';
 import { Footer as CardExample } from '../../Components/Card/storybook/Patterns.cardfooter.docs.stories';
-import { PlagroundLite as TableExample } from '../../Components/Data-table/storybook/Datatable.pg.stories';
+import { PlaygroundLite as TableExample } from '../../Components/Data-table/storybook/Datatable.pg.stories';
 import { Footer as PanelExample } from '../../Components/Panel/storybook/ThemeAndLayout.panelfooter.docs.stories copy';
 import { PlaygroundLite as ProgressBarExample } from '../../Components/Progress-bar/storybook/_Playground.docs.stories'; /*  */
 import { PlaygroundLite as SkeletonExample } from '../../Components/Skeleton/storybook/_Playground.docs.stories';
@@ -46,7 +46,7 @@ export const ShowcaseInformation = () => {
       <div className="row mb-m">
         <div className="col">
           <div className="bg p-m border border-light">
-            <ProgressBarExample showLabel />{' '}
+            <ProgressBarExample showLabel value={0} />
           </div>
         </div>
         <div className="col"></div>

@@ -11,13 +11,13 @@ import {
 } from 'primereact/paginator';
 import { Ripple } from 'primereact/ripple';
 import React from 'react';
-import { Icon } from '..';
 import { marginSize } from '../../Utilities/utils/Theming';
 import { Button } from '../Button';
 import { Dropdown as DSDropdown } from '../Dropdown';
 import { Option } from '../Dropdown/types';
 import { Input } from '../Input';
 import { ExtendedPaginatorTemplate } from './types';
+import { MIcon } from '../Icon';
 
 const layoutSimple = 'FirstPageLink PrevPageLink CurrentPageReport NextPageLink LastPageLink';
 const layoutSimpleWithInput = 'FirstPageLink PrevPageLink JumpToPageInput NextPageLink LastPageLink';
@@ -44,7 +44,7 @@ const FirstPageLink = (options: PaginatorFirstPageLinkOptions) => {
         onClick={options.onClick}
         disabled={options.disabled}
       >
-        <Icon className="page-link-icon" icon="first_page" size="default" />
+        <MIcon className="page-link-icon" icon="first_page" size="default" />
       </Button>
     </div>
   );
@@ -60,7 +60,7 @@ const PrevPageLink = (options: PaginatorPrevPageLinkOptions) => {
         onClick={options.onClick}
         disabled={options.disabled}
       >
-        <Icon className="page-link-icon" icon="navigate_before" size="default" />
+        <MIcon className="page-link-icon" icon="navigate_before" size="default" />
       </Button>
     </div>
   );
@@ -76,7 +76,7 @@ const NextPageLink = (options: PaginatorNextPageLinkOptions) => {
         onClick={options.onClick}
         disabled={options.disabled}
       >
-        <Icon className="page-link-icon" icon="navigate_next" size="default" />
+        <MIcon className="page-link-icon" icon="navigate_next" size="default" />
       </Button>
     </div>
   );
@@ -92,7 +92,7 @@ const LastPageLink = (options: PaginatorLastPageLinkOptions) => {
         onClick={options.onClick}
         disabled={options.disabled}
       >
-        <Icon className="page-link-icon" icon="last_page" size="default" />
+        <MIcon className="page-link-icon" icon="last_page" size="default" />
       </Button>
     </div>
   );
@@ -108,7 +108,7 @@ const FirstPageLinkWithBorder = (options: PaginatorFirstPageLinkOptions) => {
         onClick={options.onClick}
         disabled={options.disabled}
       >
-        <Icon className="page-link-icon" icon="first_page" size="default" />
+        <MIcon className="page-link-icon" icon="first_page" size="default" />
       </Button>
     </div>
   );
@@ -124,7 +124,7 @@ const PrevPageLinkWithBorder = (options: PaginatorPrevPageLinkOptions) => {
         onClick={options.onClick}
         disabled={options.disabled}
       >
-        <Icon className="page-link-icon" icon="navigate_before" size="default" />
+        <MIcon className="page-link-icon" icon="navigate_before" size="default" />
       </Button>
     </div>
   );
@@ -140,7 +140,7 @@ const NextPageLinkWithBorder = (options: PaginatorNextPageLinkOptions) => {
         onClick={options.onClick}
         disabled={options.disabled}
       >
-        <Icon className="page-link-icon" icon="navigate_next" size="default" />
+        <MIcon className="page-link-icon" icon="navigate_next" size="default" />
       </Button>
     </div>
   );
@@ -156,7 +156,7 @@ const LastPageLinkWithBorder = (options: PaginatorLastPageLinkOptions) => {
         onClick={options.onClick}
         disabled={options.disabled}
       >
-        <Icon className="page-link-icon" icon="last_page" size="default" />
+        <MIcon className="page-link-icon" icon="last_page" size="default" />
       </Button>
     </div>
   );
@@ -171,7 +171,7 @@ const RowsPerPageDropdownDropdownTemplate = (options: PaginatorRowsPerPageDropdo
         onChange={options.onChange}
         appendTo={document.body}
         style={{ display: 'flex', justifyContent: 'center', alignItems: 'center' }}
-        dropdownIcon={<Icon icon="keyboard_arrow_down" />}
+        dropdownIcon={<MIcon icon="keyboard_arrow_down" />}
       />
     </span>
   );
@@ -188,7 +188,7 @@ const RowsPerPageDropdownDropdownTemplateWithLabel = (options: PaginatorRowsPerP
           onChange={options.onChange}
           appendTo={document.body}
           style={{ display: 'flex', justifyContent: 'center', alignItems: 'center' }}
-          dropdownIcon={<Icon icon="keyboard_arrow_down" />}
+          dropdownIcon={<MIcon icon="keyboard_arrow_down" />}
         />
       </span>
     </>
@@ -217,7 +217,7 @@ const RowsPerPageDropdownDropdownTemplateWithLabelCorporate = (options: Paginato
           appendTo={document.body}
           valueTemplate={pagesTemplate}
           style={{ display: 'flex', justifyContent: 'center', alignItems: 'center' }}
-          dropdownIcon={<Icon icon="keyboard_arrow_down" />}
+          dropdownIcon={<MIcon icon="keyboard_arrow_down" />}
         />
       </span>
     </>

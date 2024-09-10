@@ -37,7 +37,6 @@ export const Tooltip = React.forwardRef(
 
     return (
       <StatefulPopover
-        ref={ref}
         triggerType={triggerType}
         accessibilityType={accessibilityType}
         ignoreBoundary={ignoreBoundary}

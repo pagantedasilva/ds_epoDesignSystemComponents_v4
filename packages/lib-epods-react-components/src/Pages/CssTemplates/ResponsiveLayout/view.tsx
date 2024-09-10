@@ -36,16 +36,16 @@ export const View = forwardRef<HTMLDivElement, IDummyProps>((props, ref) => {
       <div ref={ref} className="responsiveLayout d-flex flex-column vh-100 bg text-primary">
         <Header
           appName={props.headerTitle}
-          customGlobalMenu={
-            <Button
-              theme="toggle-phantom"
-              iconBefore="menu"
-              onClick={toggleSidebar}
-              className="mx-s2"
-              focusInset
-              isSelected={showSidebar}
-            />
-          }
+          // customGlobalMenu={
+          //   <Button
+          //     theme="toggle-phantom"
+          //     iconBefore="menu"
+          //     onClick={toggleSidebar}
+          //     className="mx-s2"
+          //     focusInset
+          //     isSelected={showSidebar}
+          //   />
+          // }
           logo={EPOLogoBase64}
         />
         <div className="my-layout flex-grow-1 d-flex flex-row flex-nowrap overflow-hidden bg-light position-relative">

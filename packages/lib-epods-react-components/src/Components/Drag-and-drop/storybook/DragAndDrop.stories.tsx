@@ -1,4 +1,4 @@
-import * as React from 'react';
+import React from 'react';
 import { DragAndDrop, DragAndDropProps } from '..';
 import { getStorybookBaseTableConfig, getStorybookFormTableConfig } from '../../../Utilities/types/SharedProps';
 

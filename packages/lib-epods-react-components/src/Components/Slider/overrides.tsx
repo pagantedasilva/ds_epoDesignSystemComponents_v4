@@ -1,6 +1,6 @@
 import { getBaseCustomProps, getFormCustomProps } from '../../Utilities/types/SharedProps';
 import { getHTMLAttributes } from '../../Utilities/utils/Funtions/data-aria-attrs';
-import * as meta from '../../meta-data.json';
+import meta from '../../meta-data.json';
 import {
   sliderInnerThumbStyles,
   sliderInnerTrackStyles,

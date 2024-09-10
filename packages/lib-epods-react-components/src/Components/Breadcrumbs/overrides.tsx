@@ -1,8 +1,8 @@
 import {
   BreadcrumbsStylesListItems,
   breadcrumbsBaseStyle,
-  ,
   BreadcrumbsStylesList,
+  breadcrumbsSeparatorStyle,
 } from './styles';
 import { ISmartProps } from './types';
 import { getBaseCustomProps } from '../../Utilities/types/SharedProps';

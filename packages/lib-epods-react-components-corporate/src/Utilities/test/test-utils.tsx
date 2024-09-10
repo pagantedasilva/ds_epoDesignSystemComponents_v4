@@ -1,4 +1,4 @@
-import * as React from 'react';
+import React from 'react';
 
 import { BaseProvider } from 'baseui';
 import { Client as Styletron } from 'styletron-engine-atomic';

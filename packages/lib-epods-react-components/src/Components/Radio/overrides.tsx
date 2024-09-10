@@ -1,5 +1,5 @@
 import { RadioOverrides } from 'baseui/radio';
-import * as meta from '../../meta-data.json';
+import meta from '../../meta-data.json';
 import { StyleObject } from '../../Themes';
 import { getBaseCustomProps, getFormCustomProps } from '../../Utilities/types/SharedProps';
 import { RadioCheckmark, RadioCheckmarkInner, RadioInput, RadioLabel, RadioRoot } from './styles';

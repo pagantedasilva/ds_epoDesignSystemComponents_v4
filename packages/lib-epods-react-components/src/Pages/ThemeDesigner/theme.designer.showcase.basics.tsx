@@ -1,11 +1,9 @@
 import React from 'react';
-import { Button } from '../../Components/Button';
-import { StatefulButtonGroup } from '../../Components/Button-group';
-import { Themes } from '../../Components/Button/storybook/ThemeAndLayout.themes.docs.stories';
-import { Shapes } from '../../Components/Button/storybook/ThemeAndLayout.shapes.docs.stories';
-import { Sizes } from '../../Components/Button/storybook/ThemeAndLayout.sizes.docs.stories';
 import { Themes as BGThemes } from '../../Components/Button-group/storybook/ThemeAndLayout.themes.docs.stories';
 import { PlaygroundLite as BGPlayground } from '../../Components/Button-group/storybook/_Playground.docs.stories';
+import { Shapes } from '../../Components/Button/storybook/ThemeAndLayout.shapes.docs.stories';
+import { Sizes } from '../../Components/Button/storybook/ThemeAndLayout.sizes.docs.stories';
+import { Themes } from '../../Components/Button/storybook/ThemeAndLayout.themes.docs.stories';
 import { Basic } from '../../Components/Dropdown-button/storybook/ThemeAndLayout.Basic.docs.stories';
 import { LabelFromOptions } from '../../Components/Split-button/storybook/SplitButton.docs.stories';
 
@@ -52,7 +50,7 @@ export const ShowcaseBasics = () => {
         <div className="col">
           <h2>SplitButton</h2>
           <div className="bg p-m border border-light h-100">
-            <LabelFromOptions />
+            <LabelFromOptions label={undefined} />
           </div>
         </div>
       </div>

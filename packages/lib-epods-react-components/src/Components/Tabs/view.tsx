@@ -2,7 +2,7 @@ import { mergeOverrides, useStyletron } from 'baseui';
 import { Tab, Tabs } from 'baseui/tabs-motion';
 import { debounce } from 'lodash';
 import React, { useCallback, useEffect, useRef, useState } from 'react';
-import * as meta from '../../meta-data.json';
+import meta from '../../meta-data.json';
 import { withPermissionsProps } from '../../Utilities/hoc/withPermissions';
 import { MIcon } from '../Icon';
 import { overrides as customOverrides, customTabOverrides } from './overrides';
@@ -14,7 +14,7 @@ type EpoType = IDummyProps & withPermissionsProps;
 export const View = React.forwardRef((props: EpoType, ref: any) => {
   const colorIconDefault = 'var(--epods--color-text-tab)';
   const colorIconActive = 'var(--epods--color-text-primary-action)';
-  const [activeKey, setActiveKey] = useState<React.Key>(props.initTab || 0);
+  const [activeKey, setActiveKey] = useState<number>(props.initTab || 0);
   const [colorIconLeft, setColorIconLeft] = useState<string>(colorIconDefault);
   const [colorIconRight, setColorIconRight] = useState<string>(colorIconDefault);
 
@@ -129,7 +129,7 @@ export const View = React.forwardRef((props: EpoType, ref: any) => {
     );
   };
 
-  const handleTabChange = ({ activeKey }: { activeKey: React.Key }) => {
+  const handleTabChange = ({ activeKey }) => {
     setActiveKey(activeKey);
     if (onTabChange) {
       onTabChange({ activeKey });
@@ -174,6 +174,7 @@ export const View = React.forwardRef((props: EpoType, ref: any) => {
           activeKey={activeKey}
           onChange={handleTabChange}
           orientation={orientation}
+          //@ts-ignore
           fill={fill}
           activateOnFocus={activateOnFocus}
           {...rest}

@@ -1,10 +1,9 @@
 import React, { useId } from 'react';
 import { StyletronComponent } from 'styletron-react';
-import * as meta from '../../meta-data.json';
+import meta from '../../meta-data.json';
 import { styled } from '../../Themes';
 import { getBaseCustomProps, getFormCustomProps } from '../../Utilities/types/SharedProps';
 import { getHTMLAttributes } from '../../Utilities/utils/Funtions/data-aria-attrs';
-import meta from '../../meta-data.json';
 import { MIcon } from '../Icon';
 import { PanelContainerStyles, panelContentStyles, panelHeaderStyles } from './styles';
 import { IDummyProps } from './types';

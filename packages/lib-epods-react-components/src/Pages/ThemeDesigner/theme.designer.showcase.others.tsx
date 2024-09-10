@@ -5,23 +5,22 @@ import { Button } from '../../Components/Button';
 import { StatefulButtonGroup } from '../../Components/Button-group';
 import { Footer as CardExample } from '../../Components/Card/storybook/Patterns.cardfooter.docs.stories';
 import { Checkbox } from '../../Components/Checkbox';
-import { PlagroundLite as TableExample } from '../../Components/Data-table/storybook/Datatable.pg.stories';
+import { PlaygroundLite as TableExample } from '../../Components/Data-table/storybook/Datatable.pg.stories';
 import { Playground as IconExample } from '../../Components/Icon/storybook/_Playground.docs.stories';
 import { PlaygroundLite as InputExample } from '../../Components/Input/storybook/_Playground.docs.stories';
 import { Notification } from '../../Components/Notification';
-import { Feedback } from '../../Components/Feedback';
 import { Footer as PanelExample } from '../../Components/Panel/storybook/ThemeAndLayout.panelfooter.docs.stories copy';
 import { PlaygroundLite as ProgressBarExample } from '../../Components/Progress-bar/storybook/_Playground.docs.stories'; /*  */
 import { PlaygroundLite as RadioExample } from '../../Components/Radio-group/storybook/_Playground.docs.stories';
 import { PlaygroundLite as SkeletonExample } from '../../Components/Skeleton/storybook/_Playground.docs.stories';
 import { PlaygroundLite as SliderExample } from '../../Components/Slider/storybook/_Playground.docs.stories';
 import { PlaygroundLite as StepperExample } from '../../Components/Stepper/storybook/_Playground.docs.stories';
+import { Tab } from '../../Components/Tab';
+import { Tabs } from '../../Components/Tabs';
 import { PlaygroundLite as TabsExample } from '../../Components/Tabs/storybook/_Playground.docs.stories';
 import { Themes as TagExample } from '../../Components/Tag/storybook/Tag.stories';
 import { Toggle } from '../../Components/Toggle';
 import { Label } from '../../Components/Typography';
-import { Tabs } from '../../Components/Tabs';
-import { Tab } from '../../Components/Tab';
 
 export const Showcase = ({ activeCodeView, colorOptions, sizeOptions, buttonOptions, notificationOptions }: any) => {
   const _internalData = {

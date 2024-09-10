@@ -9,9 +9,9 @@ import { ISmartProps, IItems } from './types';
 import { View } from './view';
 
 export type BreadcrumbsProps = Omit<ISmartProps, 'css'>;
-
 type ItemExtended = IItems & { ellipsisPopover?: boolean; iconBefore?: string };
 
+export const Breadcrumbs = React.forwardRef((props: BreadcrumbsProps, ref: any) => {
   const { items: initialJsonItems, children = [], uncollapsedItems = 2, ...rest } = props;
 
   const [displayedItems, updateDisplayedItems] = useState<ItemExtended[]>([]);
@@ -100,7 +100,7 @@ type ItemExtended = IItems & { ellipsisPopover?: boolean; iconBefore?: string };
                 {...itemRest}
                 key={key}
                 iconBefore={'home'}
-                className={css(breadcrumbsHomeIconStyle(theme))}
+                className={css(breadcrumbsHomeIconStyle)}
                 aria-label="Homepage"
                 data-testid="epo-bbreadcrumbs-home"
               />
@@ -109,7 +109,7 @@ type ItemExtended = IItems & { ellipsisPopover?: boolean; iconBefore?: string };
         }
         if (displayedItems && index === displayedItems.length - 1) {
           return (
-            <span key={key} className={css(breadcrumbsLastItemStyle())}>
+            <span key={key} className={css(breadcrumbsLastItemStyle)}>
               {item.label}
             </span>
           );
