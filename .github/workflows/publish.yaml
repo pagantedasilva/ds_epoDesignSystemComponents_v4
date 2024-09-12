@@ -11,11 +11,11 @@ on:
         description: 'Node version'
         required: true
         default: '20'
-      publish:
-        required: true
-        default: false
-        type: boolean
-        description: 'Publish packages to Nexus repository'
+      # publish:
+      #   required: true
+      #   default: false
+      #   type: boolean
+      #   description: 'Publish packages to Nexus repository'
       # publish_components:
       #   required: true
       #   default: false
@@ -50,7 +50,7 @@ jobs:
           fetch-depth: 0 # pulls all history and tags for Lerna to detect which packages changed
           token: ${{ steps.app-token.outputs.token }}
 
-      - name: Setup Node
+      - name: Use Node.js ${{ inputs.node_version || env.NODE_VERSION }}
         uses: actions/setup-node@v4
         with:
           node-version: ${{ inputs.node_version || env.NODE_VERSION }}
@@ -62,14 +62,6 @@ jobs:
           repository: platform/gh-actions
           ref: v1.6.8
           path: ./.github/epo
-
-      - name: Prepare environment variables
-        uses: ./.github/epo/actions/prepare-env-vars
-        id: setup
-        with:
-          build-tool: ${{env.buildTool}}
-          strict-sem-ver: false
-          github-token: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Bump up DS version
         uses: ./.github/epo/composite/build
