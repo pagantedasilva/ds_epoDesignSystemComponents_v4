@@ -243,8 +243,6 @@ const _TabMenu = (props) => {
                 ]}
                 onClick={(selectedItem: any) => {
                   if (selectedItem?.item?.actionId === 'rename') {
-                    //const currentContextMenuIndex = items.findIndex((item) => item.id === currentContextMenuItem.id)
-                    // activateTab(currentContextMenuItem.id, currentContextMenuIndex); // TODO: fix bug with tab activation in Ansera
                     setTimeout(() => {
                       setCurrentEditingTab(currentContextMenuItem.id);
                     }, 200)
