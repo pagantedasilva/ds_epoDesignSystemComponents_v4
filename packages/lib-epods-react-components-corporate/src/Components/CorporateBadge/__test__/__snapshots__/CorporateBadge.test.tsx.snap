@@ -13,10 +13,300 @@ exports[`CorporateBadge Component Tests has snapshot render successfully 1`] = `
       font-weight="semibold"
       textcolor="var(--epods--color-corporate-neutral-white)"
     >
-      <div>
-        This is a div to test snapshots of the Badge component.
-      </div>
+      1
     </span>
   </span>
+</div>
+`;
+
+exports[`CorporateBadge Component Tests is rendered with themes 1`] = `
+<div>
+  <div
+    class=""
+  >
+    <div
+      class="d-flex flex-wrap"
+    >
+      <div>
+        <p
+          class="mt-s mb-s"
+        >
+          light
+        </p>
+        <span
+          style="position: relative; top: -3px;"
+        >
+          <span
+            borderradius="4px"
+            borderstyle="none"
+            class="epo_ae epo_af epo_ag epo_ah epo_ai epo_aj epo_ak epo_al epo_am epo_an epo_ao epo_ap epo_aq epo_ar"
+            data-epo="epo-badge-30x"
+            font-weight="semibold"
+            textcolor="var(--epods--color-corporate-neutral-white)"
+          >
+            1
+          </span>
+        </span>
+      </div>
+      <div>
+        <p
+          class="mt-s mb-s"
+        >
+          dark
+        </p>
+        <span
+          style="position: relative; top: -3px;"
+        >
+          <span
+            borderradius="4px"
+            borderstyle="none"
+            class="epo_ae epo_af epo_as epo_at epo_ai epo_aj epo_ak epo_al epo_am epo_an epo_ao epo_ap epo_aq epo_ar"
+            data-epo="epo-badge-30x"
+            font-weight="semibold"
+            textcolor="var(--epods--color-corporate-cool-grey-15)"
+          >
+            1
+          </span>
+        </span>
+      </div>
+      <div>
+        <p
+          class="mt-s mb-s"
+        >
+          info
+        </p>
+        <span
+          style="position: relative; top: -3px;"
+        >
+          <span
+            borderradius="4px"
+            borderstyle="none"
+            class="epo_ae epo_af epo_ag epo_au epo_ai epo_aj epo_ak epo_al epo_am epo_an epo_ao epo_ap epo_aq epo_ar"
+            data-epo="epo-badge-30x"
+            font-weight="semibold"
+            textcolor="var(--epods--color-corporate-neutral-white)"
+          >
+            1
+          </span>
+        </span>
+      </div>
+      <div>
+        <p
+          class="mt-s mb-s"
+        >
+          warning
+        </p>
+        <span
+          style="position: relative; top: -3px;"
+        >
+          <span
+            borderradius="4px"
+            borderstyle="none"
+            class="epo_ae epo_af epo_ag epo_av epo_ai epo_aj epo_ak epo_al epo_am epo_an epo_ao epo_ap epo_aq epo_ar"
+            data-epo="epo-badge-30x"
+            font-weight="semibold"
+            textcolor="var(--epods--color-corporate-neutral-white)"
+          >
+            1
+          </span>
+        </span>
+      </div>
+      <div>
+        <p
+          class="mt-s mb-s"
+        >
+          error
+        </p>
+        <span
+          style="position: relative; top: -3px;"
+        >
+          <span
+            borderradius="4px"
+            borderstyle="none"
+            class="epo_ae epo_af epo_ag epo_aw epo_ai epo_aj epo_ak epo_al epo_am epo_an epo_ao epo_ap epo_aq epo_ar"
+            data-epo="epo-badge-30x"
+            font-weight="semibold"
+            textcolor="var(--epods--color-corporate-neutral-white)"
+          >
+            1
+          </span>
+        </span>
+      </div>
+      <div>
+        <p
+          class="mt-s mb-s"
+        >
+          success
+        </p>
+        <span
+          style="position: relative; top: -3px;"
+        >
+          <span
+            borderradius="4px"
+            borderstyle="none"
+            class="epo_ae epo_af epo_ag epo_ax epo_ai epo_aj epo_ak epo_al epo_am epo_an epo_ao epo_ap epo_aq epo_ar"
+            data-epo="epo-badge-30x"
+            font-weight="semibold"
+            textcolor="var(--epods--color-corporate-neutral-white)"
+          >
+            1
+          </span>
+        </span>
+      </div>
+      <div>
+        <p
+          class="mt-s mb-s"
+        />
+        <span
+          style="position: relative; top: -3px;"
+        >
+          <span
+            borderradius="4px"
+            borderstyle="none"
+            class="epo_ae epo_af epo_ag epo_ah epo_ai epo_aj epo_ak epo_al epo_am epo_an epo_ao epo_ap epo_aq epo_ar"
+            data-epo="epo-badge-30x"
+            font-weight="semibold"
+            textcolor="var(--epods--color-corporate-neutral-white)"
+          >
+            1
+          </span>
+        </span>
+      </div>
+      <div>
+        <p
+          class="mt-s mb-s"
+        >
+          light
+        </p>
+        <span
+          style="position: relative; top: -3px;"
+        >
+          <span
+            borderradius="4px"
+            borderstyle="none"
+            class="epo_ae epo_af epo_ag epo_ah epo_ai epo_aj epo_ak epo_al epo_am epo_an epo_ao epo_ap epo_aq epo_ar"
+            data-epo="epo-badge-30x"
+            font-weight="semibold"
+            textcolor="var(--epods--color-corporate-neutral-white)"
+          />
+        </span>
+      </div>
+      <div>
+        <p
+          class="mt-s mb-s"
+        >
+          dark
+        </p>
+        <span
+          style="position: relative; top: -3px;"
+        >
+          <span
+            borderradius="4px"
+            borderstyle="none"
+            class="epo_ae epo_af epo_as epo_at epo_ai epo_aj epo_ak epo_al epo_am epo_an epo_ao epo_ap epo_aq epo_ar"
+            data-epo="epo-badge-30x"
+            font-weight="semibold"
+            textcolor="var(--epods--color-corporate-cool-grey-15)"
+          />
+        </span>
+      </div>
+      <div>
+        <p
+          class="mt-s mb-s"
+        >
+          info
+        </p>
+        <span
+          style="position: relative; top: -3px;"
+        >
+          <span
+            borderradius="4px"
+            borderstyle="none"
+            class="epo_ae epo_af epo_ag epo_au epo_ai epo_aj epo_ak epo_al epo_am epo_an epo_ao epo_ap epo_aq epo_ar"
+            data-epo="epo-badge-30x"
+            font-weight="semibold"
+            textcolor="var(--epods--color-corporate-neutral-white)"
+          />
+        </span>
+      </div>
+      <div>
+        <p
+          class="mt-s mb-s"
+        >
+          warning
+        </p>
+        <span
+          style="position: relative; top: -3px;"
+        >
+          <span
+            borderradius="4px"
+            borderstyle="none"
+            class="epo_ae epo_af epo_ag epo_av epo_ai epo_aj epo_ak epo_al epo_am epo_an epo_ao epo_ap epo_aq epo_ar"
+            data-epo="epo-badge-30x"
+            font-weight="semibold"
+            textcolor="var(--epods--color-corporate-neutral-white)"
+          />
+        </span>
+      </div>
+      <div>
+        <p
+          class="mt-s mb-s"
+        >
+          error
+        </p>
+        <span
+          style="position: relative; top: -3px;"
+        >
+          <span
+            borderradius="4px"
+            borderstyle="none"
+            class="epo_ae epo_af epo_ag epo_aw epo_ai epo_aj epo_ak epo_al epo_am epo_an epo_ao epo_ap epo_aq epo_ar"
+            data-epo="epo-badge-30x"
+            font-weight="semibold"
+            textcolor="var(--epods--color-corporate-neutral-white)"
+          />
+        </span>
+      </div>
+      <div>
+        <p
+          class="mt-s mb-s"
+        >
+          success
+        </p>
+        <span
+          style="position: relative; top: -3px;"
+        >
+          <span
+            borderradius="4px"
+            borderstyle="none"
+            class="epo_ae epo_af epo_ag epo_ax epo_ai epo_aj epo_ak epo_al epo_am epo_an epo_ao epo_ap epo_aq epo_ar"
+            data-epo="epo-badge-30x"
+            font-weight="semibold"
+            textcolor="var(--epods--color-corporate-neutral-white)"
+          />
+        </span>
+      </div>
+      <div>
+        <p
+          class="mt-s mb-s"
+        />
+        <span
+          style="position: relative; top: -3px;"
+        >
+          <span
+            borderradius="4px"
+            borderstyle="none"
+            class="epo_ae epo_af epo_ag epo_ah epo_ai epo_aj epo_ak epo_al epo_am epo_an epo_ao epo_ap epo_aq epo_ar"
+            data-epo="epo-badge-30x"
+            font-weight="semibold"
+            textcolor="var(--epods--color-corporate-neutral-white)"
+          />
+        </span>
+      </div>
+    </div>
+  </div>
+  <div
+    class=""
+  />
 </div>
 `;

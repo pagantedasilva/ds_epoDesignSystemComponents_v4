@@ -7,26 +7,26 @@ import { axe, toHaveNoViolations } from 'jest-axe';
 import { withStyletronProvider, withThemeProvider, wrappedWithTheme } from '../../../Utilities/test/test-utils';
 
 describe('CorporateBadge Component Tests', () => {
-  const Themes = ({
-    children = (
-      <>
-        <b>Badge -</b>&nbsp;<span style={{ fontFamily: 'var(--epods--font-base)' }}>123</span>
-      </>
-    ),
-    ...args
-  }: CorporateBadgeProps) => {
-    const themes: Array<'light' | 'dark' | 'info' | 'warning' | 'error' | 'success' | undefined> = ['light', 'dark', 'info', 'warning', 'error', 'success' , undefined];
+  const Themes = ({ ...args }: CorporateBadgeProps) => {
+    const themes: Array<'light' | 'dark' | 'info' | 'warning' | 'error' | 'success' | undefined> = [
+      'light', 'dark', 'info', 'warning', 'error', 'success', undefined
+    ];
+    
+    const childrenArray = [<>1</>, <></>];
+
     return (
       <>
         <div className="d-flex flex-wrap">
-          {themes.map((theme) => (
-            <div key={theme}>
-              <p className="mt-s mb-s">{theme}</p>
-              <CorporateBadge className="mr-l mb-m" theme={theme} {...args}>
-                {children}
-              </CorporateBadge>
-            </div>
-          ))}
+          {childrenArray.map((children) => 
+            themes.map((theme) => (
+              <div key={`${theme}-${children}`}>
+                <p className="mt-s mb-s">{theme}</p>
+                <CorporateBadge className="mr-l mb-m" theme={theme} {...args}>
+                  {children}
+                </CorporateBadge>
+              </div>
+            ))
+          )}
         </div>
       </>
     );
@@ -43,25 +43,31 @@ describe('CorporateBadge Component Tests', () => {
   });
 
   test('has snapshot render successfully', () => {
-    const corporateBadge = render(
-      <CorporateBadge theme="light">
-        <div>This is a div to test snapshots of the Badge component.</div>
-      </CorporateBadge>
-    );
+    const corporateBadge = render(<CorporateBadge theme="light">1</CorporateBadge>);
     expect(corporateBadge.container).toMatchSnapshot();
   });
 
   test('it has text', () => {
-    const corporateBadge = render(
-      <CorporateBadge>
-        <div>User registered since 2005</div>
-      </CorporateBadge>
-    );
-    expect(corporateBadge.getByText(/User registered since 2005/i).textContent).toBe('User registered since 2005');
+    const corporateBadge = render(<CorporateBadge>1</CorporateBadge>);
+    expect(corporateBadge.getByText('1').textContent).toBe('1');
   });
 
   test('is rendered with themes', () => {
     const corporateBadge = render(<CorporateBadgeWithTheme />);
-    expect(corporateBadge.getAllByText('Badge -').length).toBe(7); // One for each theme
+    expect(corporateBadge.container).toMatchSnapshot();
+    expect(corporateBadge.getAllByText('1').length).toBe(7); // One for each theme
+
+    const spans = corporateBadge.container.querySelectorAll('span[borderradius="4px"][data-epo="epo-badge-30x"]');
+    expect(spans.length).toBe(14);
+
+    const whiteSpans = corporateBadge.container.querySelectorAll(
+      'span[borderradius="4px"][data-epo="epo-badge-30x"][textcolor="var(--epods--color-corporate-neutral-white)"]'
+    );
+    expect(whiteSpans.length).toBe(12);
+
+    const greySpans = corporateBadge.container.querySelectorAll(
+      'span[borderradius="4px"][data-epo="epo-badge-30x"][textcolor="var(--epods--color-corporate-cool-grey-15)"]'
+    );
+    expect(greySpans.length).toBe(2);
   });
 });
