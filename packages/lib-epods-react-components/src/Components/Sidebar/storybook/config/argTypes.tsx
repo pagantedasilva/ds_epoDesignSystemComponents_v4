@@ -1,6 +1,3 @@
-import React from 'react';
-import { getStorybookBaseTableConfig, getStorybookFormTableConfig } from '../../../../Utilities/types/SharedProps';
-
 export const argTypes = {
   widthExpanded: {
     description: 'Set the width when the sidebar is expanded',

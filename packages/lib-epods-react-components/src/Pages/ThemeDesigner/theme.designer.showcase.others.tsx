@@ -2,7 +2,8 @@ import React from 'react';
 import { Avatar } from '../../Components/Avatar';
 import { Badge } from '../../Components/Badge';
 import { Button } from '../../Components/Button';
-import { StatefulButtonGroup } from '../../Components/Button-group';
+// import { StatefulButtonGroup } from '../../Components/Button-group'; // REVIEW_TD: Not existing
+import { ButtonGroup } from '../../Components/Button-group';
 import { Footer as CardExample } from '../../Components/Card/storybook/Patterns.cardfooter.docs.stories';
 import { Checkbox } from '../../Components/Checkbox';
 import { PlaygroundLite as TableExample } from '../../Components/Data-table/storybook/Datatable.pg.stories';
@@ -14,7 +15,7 @@ import { PlaygroundLite as ProgressBarExample } from '../../Components/Progress-
 import { PlaygroundLite as RadioExample } from '../../Components/Radio-group/storybook/_Playground.docs.stories';
 import { PlaygroundLite as SkeletonExample } from '../../Components/Skeleton/storybook/_Playground.docs.stories';
 import { PlaygroundLite as SliderExample } from '../../Components/Slider/storybook/_Playground.docs.stories';
-import { PlaygroundLite as StepperExample } from '../../Components/Stepper/storybook/_Playground.docs.stories';
+import { PlaygroundLite as StepperExample } from '../../Components/Steps/storybook/_Playground.docs.stories';
 import { Tab } from '../../Components/Tab';
 import { Tabs } from '../../Components/Tabs';
 import { PlaygroundLite as TabsExample } from '../../Components/Tabs/storybook/_Playground.docs.stories';
@@ -159,7 +160,7 @@ export const Showcase = ({ activeCodeView, colorOptions, sizeOptions, buttonOpti
         </div>
       </div>
       <div className="bg my-m p-m border border-light">
-        <StatefulButtonGroup mode="radio" initialState={{ selected: 0 }} className="mb-m">
+        {/* <StatefulButtonGroup mode="radio" initialState={{ selected: 0 }} className="mb-m">
           <Button>Button</Button>
           <Button>Button</Button>
           <Button>Button</Button>
@@ -179,7 +180,28 @@ export const Showcase = ({ activeCodeView, colorOptions, sizeOptions, buttonOpti
           <Button>Button</Button>
           <Button>Button</Button>
           <Button>Button</Button>
-        </StatefulButtonGroup>
+        </StatefulButtonGroup> */}
+        <ButtonGroup mode="radio" initialState={{ selected: 0 }} className="mb-m">
+          <Button>Button</Button>
+          <Button>Button</Button>
+          <Button>Button</Button>
+          <Button>Button</Button>
+          <Button>Button</Button>
+        </ButtonGroup>
+        <ButtonGroup mode="radio" initialState={{ selected: 0 }} theme="secondary" className="mb-m">
+          <Button>Button</Button>
+          <Button>Button</Button>
+          <Button>Button</Button>
+          <Button>Button</Button>
+          <Button>Button</Button>
+        </ButtonGroup>
+        <ButtonGroup mode="radio" initialState={{ selected: 0 }} theme="tertiary">
+          <Button>Button</Button>
+          <Button>Button</Button>
+          <Button>Button</Button>
+          <Button>Button</Button>
+          <Button>Button</Button>
+        </ButtonGroup>
       </div>
       <div className="row mb-m">
         <div className="col">
@@ -301,7 +323,7 @@ export const Showcase = ({ activeCodeView, colorOptions, sizeOptions, buttonOpti
             <SliderExample range={false} value={[5]} />
           </div>
           <div className="bg p-m border border-light">
-            <ProgressBarExample showLabel />{' '}
+            <ProgressBarExample showLabel value={0} />{' '}
           </div>
         </div>
       </div>

@@ -1,5 +1,5 @@
 import React from 'react';
-import { PlaygroundLite as StepperExample } from '../../Components/Stepper/storybook/_Playground.docs.stories';
+import { PlaygroundLite as StepperExample } from '../../Components/Steps/storybook/_Playground.docs.stories';
 import { PlaygroundLite as TabsExample } from '../../Components/Tabs/storybook/_Playground.docs.stories';
 
 export const ShowcaseNavigation = () => {
