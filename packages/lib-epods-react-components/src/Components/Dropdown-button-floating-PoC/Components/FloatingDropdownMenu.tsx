@@ -34,10 +34,7 @@ export const FloatingContextMenu = (props: any) => {
       >
         <RecursiveSubMenu
           items={items}
-          onClick={(e: any) => {
-            onClick(e);
-            menuProps.closeContextMenu();
-          }}
+          onClick={onClick}
         />
       </Menu>
     </div>
