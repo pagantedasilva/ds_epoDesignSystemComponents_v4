@@ -5,7 +5,7 @@ import { Button } from '../../Button';
 import { generateNestedList, exampleContentGenerator, SliderControls, cardClass } from './utils/StorybookUtils';
 
 export default {
-  title: 'Experimental/DropdownButton_Floating_PoC/Patterns/Floating DropdownButton',
+  title: 'Experimental/FloatingUI/Patterns',
   component: FloatingDropdownMenu,
   argTypes: {
     items: { table: { category: 'Content' } },
@@ -24,7 +24,7 @@ export default {
   },
 };
 
-export const CustomListOptions = () => {
+export const DropdownButton = () => {
   const [css] = useStyletron();
 
   const [itemsPerLevel, setItemsPerLevel] = React.useState([3]);
