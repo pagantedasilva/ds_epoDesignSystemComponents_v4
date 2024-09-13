@@ -1,0 +1,20 @@
+:root,
+[epo-theme='corporate'] {
+  --epods--landscapecard-radius: 4px;
+  --epods--landscapecardy-padding-top: var(--epods--space-inset-m2);
+  --epods--landscapecard-padding-bottom: var(--epods--space-inset-m2);
+  --epods--landscapecard-padding-right: var(--epods--space-inset-m2);
+  --epods--landscapecard-padding-left: var(--epods--space-inset-m2);
+  --epods--landscapecard-border-color: #d9dde3;
+  
+  --epods--landscapecard-header-font-size: 20px;
+  --epods--landscapecard-header-line-height: 24px;
+  --epods--landscapecard-header-padding-bottom: 16px;
+  --epods--landscapecard-flex-direction: column;
+  
+  @media screen and (min-width: $tablet-portrait-md) {
+      --epods--landscapecard-flex-direction: row;
+      --epods--landscapecard-padding-bottom: var(--epods--space-inset-m);
+  }
+
+}
