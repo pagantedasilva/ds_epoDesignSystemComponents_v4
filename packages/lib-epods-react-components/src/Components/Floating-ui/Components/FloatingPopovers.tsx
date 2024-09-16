@@ -272,6 +272,13 @@ export const MenuItem = React.forwardRef<
           props.onClick?.({ event, item } as any);
           tree?.events.emit('click');
         },
+        onKeyDown(event: React.KeyboardEvent<HTMLDivElement>) {
+          if (event.key === "Enter") {
+            event.preventDefault();
+            props.onClick?.({ event, item } as any);
+            tree?.events.emit('click');
+          }
+        },
         onFocus(event: React.FocusEvent<HTMLButtonElement>) {
           props.onFocus?.(event);
           menu.setHasFocusInside(true);
