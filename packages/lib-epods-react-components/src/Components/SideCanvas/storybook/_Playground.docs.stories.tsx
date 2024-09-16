@@ -15,7 +15,7 @@ export default {
     story: 'prod',
   },
   parameters: {
-    ...Decorator(Primary, ArgsTable, PRIMARY_STORY, examplesJson, infoDescription, argTypes),
+    ...Decorator(Primary, ArgsTable, PRIMARY_STORY, [], {}, argTypes),
   },
 };
 

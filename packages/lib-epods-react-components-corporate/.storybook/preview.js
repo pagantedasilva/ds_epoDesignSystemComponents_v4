@@ -29,8 +29,8 @@ import '@epo/epods-react-components/lib/CSS/iconography-full.min.css';
 import '@epo/epods-react-components/lib/CSS/theme-light.min.css';
 import '../src/Themes/CssFramework/theme-light/sass/main.scss'; // base
 import '@epo/epods-react-components/lib/CSS/components.min.css';
-import '../src/Themes/CssFramework/components/sass/components/common';
-import '../src/Themes/CssFramework/components/sass/components/primereact';
+import '../src/Themes/CssFramework/components/sass/components/common/index.scss';
+import '../src/Themes/CssFramework/components/sass/components/primereact/index.scss';
 import './dark.css';
 
 // CSS UTILITIES

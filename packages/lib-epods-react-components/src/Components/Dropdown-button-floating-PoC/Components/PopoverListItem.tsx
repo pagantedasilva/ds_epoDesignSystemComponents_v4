@@ -10,7 +10,7 @@ export const PopoverListItem = (props: any) => {
     icon,
     disabled,
     isNested,
-    // size = 'default',
+    size = 'default',
     // ...rest
   } = props;
 
@@ -52,14 +52,13 @@ export const PopoverListItem = (props: any) => {
           className={css({
             fontFamily: 'var(--epods--font-secondary)',
             fontWeight: '100',
-            fontSize: '16px',
-            // size === 'compact' // TODO: Check why size conditions not work and apply it to fontSize
-            // 	? 'var(--epods--dropdown-compact-font-size)'
-            // 	: size === 'large'
-            // 	? 'var(--epods--dropdown-large-font-size)'
-            // 	: size === 'mini'
-            // 	? 'var(--epods--dropdown-mini-font-size)'
-            // 	: 'var(--epods--dropdown-default-font-size)',
+            fontSize: size === 'compact'
+              ? 'var(--epods--dropdown-compact-font-size)'
+              : size === 'large'
+                ? 'var(--epods--dropdown-large-font-size)'
+                : size === 'mini'
+                  ? 'var(--epods--dropdown-mini-font-size)'
+                  : 'var(--epods--dropdown-default-font-size)',
           })}
         >
           {label}

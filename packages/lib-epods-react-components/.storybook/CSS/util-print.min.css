@@ -1,0 +1,1 @@
+@media print{.print\:hidden{display:none}.print-show{display:block}.print-hide{display:none}.keyboard-shortcuts-list>ul{display:grid;gap:1.1em;grid-template-columns:repeat(auto-fit,minmax(440px,1fr))}.keyboard-shortcuts-list>ul>li{border-bottom:1px solid #dbdbdb}.keyboard-shortcuts-list>ul li i{display:none}}

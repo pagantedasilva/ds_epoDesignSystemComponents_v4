@@ -104,21 +104,5 @@
 	@media screen and (min-width: $epo-laptop-xl2) {
 		--epods--checkbox-caption-margin: 28px;
 		--epods--checkbox-label-horizontal-padding: 12px;
-
-		/**
-		LABEL FONT SIZE
-		*/
-		--epods--checkbox-label-large-font-size: var(--epods--font-size-p);
-		--epods--checkbox-label-default-font-size: var(--epods--font-size-p);
-		--epods--checkbox-label-compact-font-size: var(--epods--font-size-c5);
-		--epods--checkbox-label-mini-font-size: var(--epods--font-size-c6);
-
-		/**
-		LABEL LINE HEIGHT SIZE
-		*/
-		--epods--checkbox-label-large-line-height: var(--epods--line-height-p);
-		--epods--checkbox-label-default-line-height: var(--epods--line-height-p);
-		--epods--checkbox-label-compact-line-height: var(--epods--line-height-c5);
-		--epods--checkbox-label-mini-line-height: var(--epods--line-height-c6);
 	}
 }

@@ -7,7 +7,7 @@ import { Primary, ArgsTable, PRIMARY_STORY } from '@storybook/addon-docs/blocks'
 //import { Example } from '../../Data-table/storybook/DataTable.columns.resizedetector.drupal.stories';
 
 export default {
-  title: 'Drupal/Navigation/Aside',
+  title: 'EPO/Aside/Playground',
   component: Aside,
   argTypes: {
     defaultIsOpen: { table: { category: 'Theme and layout' }, defaultValue: true },
@@ -20,10 +20,6 @@ export default {
   parameters: {
     epo: 'drupal-playground',
     docs: {
-      /* source: {
-				type: 'code',
-				code: ``,
-			}, */
       page: () => (
         <div className="docstable">
           <style>{playgroundStyles}</style>
@@ -35,7 +31,7 @@ export default {
   },
 };
 
-export const PlaygroundLite = ({ defaultIsExpanded = false, ...args }: AsideProps) => {
+export const Playground = ({ defaultIsExpanded = false, ...args }: AsideProps) => {
   const [css] = useStyletron();
   const [isOpen, setIsOpen] = React.useState(defaultIsExpanded);
 

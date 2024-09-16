@@ -15,29 +15,6 @@ export default {
           <Primary />
         </div>
       ),
-      source: {
-        type: 'code',
-        code: `export const MinMaxDates = () => {
-	const [value, setValue] = React.useState([]);
-	const minDate = new Date(new Date().getFullYear(), new Date().getMonth(), 3);
-	const maxDate = new Date(new Date().getFullYear(), new Date().getMonth(), 28);
-	return (
-		<div data-epo="epo-datepicker">
-			<FormControl label={'label'} caption={() => 'caption'}>
-				<Datepicker
-					{...args}
-					minDate={minDate}
-					maxDate={maxDate}
-					//@ts-ignore
-					value={value}
-					//@ts-ignore
-					onChange={({ date }) => setValue(Array.isArray(date) ? date : [date])}
-				/>
-			</FormControl>
-		</div>
-	);
-};`,
-      },
     },
   },
 };

@@ -1,11 +1,11 @@
 import React from 'react';
 import { Avatar } from '../../Components/Avatar';
 import { Badge } from '../../Components/Badge';
-import { Example as CardExample } from '../../Components/Card/storybook/Card.cardfooter.drupal.stories';
+import { Footer as CardExample } from '../../Components/Card/storybook/Patterns.cardfooter.docs.stories';
 import { PlagroundLite as TableExample } from '../../Components/Data-table/storybook/Datatable.pg.stories';
-import { Example as PanelExample } from '../../Components/Panel/storybook/Panel.panelfooter.drupal.stories';
-import { PlaygroundLite as ProgressBarExample } from '../../Components/Progress-bar/storybook/ProgressBar.pg.stories'; /*  */
-import { PlaygroundLite as SkeletonExample } from '../../Components/Skeleton/storybook/Skeleton.pg.stories';
+import { Footer as PanelExample } from '../../Components/Panel/storybook/ThemeAndLayout.panelfooter.docs.stories copy';
+import { PlaygroundLite as ProgressBarExample } from '../../Components/Progress-bar/storybook/_Playground.docs.stories'; /*  */
+import { PlaygroundLite as SkeletonExample } from '../../Components/Skeleton/storybook/_Playground.docs.stories';
 import { Themes as TagExample } from '../../Components/Tag/storybook/Tag.stories';
 
 export const ShowcaseInformation = () => {

@@ -15,9 +15,6 @@ export default {
   argTypes: {},
   parameters: {
     docs: {
-      source: {
-        type: 'code',
-      },
       description: {
         component: 'A tag contains concise text representing categories.',
       },

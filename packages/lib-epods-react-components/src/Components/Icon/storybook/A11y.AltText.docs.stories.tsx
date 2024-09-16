@@ -19,9 +19,6 @@ export default {
   parameters: {
     layout: 'centered',
     docs: {
-      source: {
-        // type: 'code' // It shows all code of story not only the badge definition
-      },
       description: {
         component: '',
       },

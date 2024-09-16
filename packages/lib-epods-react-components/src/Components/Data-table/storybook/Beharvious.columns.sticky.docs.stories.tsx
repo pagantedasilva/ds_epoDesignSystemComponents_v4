@@ -17,27 +17,6 @@ export default {
           <Primary />
         </div>
       ),
-      source: {
-        type: 'code',
-        code: `export const Example = () => {
-					const header = (
-						<div className="p-datatable-title p-datatable-divider">
-							<h3>Horizontal and Vertical scrolling with fixed scroll</h3>
-						</div>
-					);
-				
-					return (
-						<div className="resizable border border-light p-m"  >
-							<DataTable header={header} value={scrollData} scrollHeight="400px" scrollable={true} >
-								<Column field="year" header="Year" style={{ width: '350px', position: 'sticky', left: '0', background: 'var(--epods--color-bg-heading)', boxShadow: '0 -1px 0 0 var(--epods--color-border-light) inset, -1px 0 0 0 var(--epods--color-border-light) inset' }} />
-								<Column field="brand" header="Brand" style={{ width: '350px' }} />
-								<Column field="color" header="Color" style={{ width: '350px' }} />
-							</DataTable>
-						</div>
-					);
-				};
-				`,
-      },
     },
   },
 };

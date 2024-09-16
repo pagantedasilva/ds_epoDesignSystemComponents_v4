@@ -1,6 +1,6 @@
 {
   "name": "@epo/epods-react-components",
-  "version": "3.1.124",
+  "version": "3.1.129",
   "private": false,
   "main": "lib/index.js",
   "files": [
@@ -140,6 +140,6 @@
     "true-case-path": "*",
     "ts-jest": "27.0.1",
     "typescript": "3.9.10",
-    "webpack": "5.80.0"
+    "webpack": "5.94.0"
   }
 }

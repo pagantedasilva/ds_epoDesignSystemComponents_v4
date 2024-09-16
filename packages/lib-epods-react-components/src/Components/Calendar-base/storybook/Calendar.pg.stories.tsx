@@ -8,7 +8,7 @@ import { Contributions } from '../../../Icons/Contributions';
 import { OpenInNew } from '../../../Icons/OpenInNew';
 
 export default {
-  title: 'Drupal/Forms/Calendar',
+  title: 'Experimental/Calendar',
   component: Calendar,
   parameters: {
     epo: 'drupal-playground',

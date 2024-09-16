@@ -20,32 +20,6 @@ export default {
           <Primary />
         </div>
       ),
-      source: {
-        type: 'code',
-        code: `export const Example = () => {
-	return (
-		<div className="d-flex justify-content-between" style={{ maxWidth: '600px' }}>
-			<div>
-				<Button className="mr-s mb-s" theme="tertiary">
-					Download
-				</Button>
-				<Button className="mr-s mb-s" theme="toggle" isSelected>
-					Full screen
-				</Button>
-				<Link href="#" className="mr-s">
-					Read more
-				</Link>
-			</div>
-			<div>
-				<Button className="mr-s mb-s" theme="secondary">
-					Cancel
-				</Button>
-				<Button className="mr-s mb-s">Send</Button>
-			</div>
-		</div>
-	);
-};`,
-      },
     },
   },
 };

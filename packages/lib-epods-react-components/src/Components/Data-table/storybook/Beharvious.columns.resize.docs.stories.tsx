@@ -26,47 +26,6 @@ export default {
           <Primary />
         </div>
       ),
-      source: {
-        type: 'code',
-        code: `export const Example = () => {
-	const [css] = useStyletron();
-
-	const dataCars = [
-		{ brand: 'VW', year: 2012, color: 'Orange', vin: 'dsad231ff' },
-		...
-		{ brand: 'Ford', year: 2000, color: 'Black', vin: 'h54hw5' },
-		{ brand: 'Fiat', year: 2013, color: 'Red', vin: '245t2s' },
-	];
-
-	const [size, setSize] = React.useState<{ width?: any, height?: any }>({ height: 350 });
-
-	return (
-		<Container 
-			refreshRate={500} 
-			className={
-				css({ height: '380px', width: '650px', overflow: 'hidden' }) 
-				+ " resizable border rounder border-dashed p-m"
-			}
-			onChange={(_vars: any, _width: any, _height: any) => {
-				setSize({ width: _width, height: _height });
-			}}>
-			<DataTable
-				value={dataCars}
-				resizableColumns={true}
-				columnResizeMode="expand"
-				scrollable
-				scrollHeight={size?.height ? size?.height - 50 + "px" : "100%"}
-				className="width-auto"
-				tableStyle={{ width: '580px' }} >
-				<Column field="vin" header="Vin" style={{ width: '80px' }} />
-				<Column field="year" header="Year" style={{ width: '100px' }} />
-				<Column field="brand" header="Brand" style={{ width: '200px' }} />
-				<Column field="color" header="Color" style={{ width: '200px' }} className="no-resizable" />
-			</DataTable>
-		</Container>
-	);
-};`,
-      },
     },
   },
 };

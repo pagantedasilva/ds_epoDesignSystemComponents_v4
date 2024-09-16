@@ -19,34 +19,6 @@ export default {
           <Primary />
         </div>
       ),
-      source: {
-        type: 'code',
-        code: `export const Descriptions = () => {
-	const [value, setValue] = useState('');
-	const radioHandler = (e: any) => {
-		setValue(e.target.value);
-	};
-	return (
-		<div className="w-8-24 pr-m">
-			<FormControlFieldset label="Default:" caption="Radio group caption.">
-				<RadioGroup name="option" value={value} onChange={radioHandler}>
-					<Radio value="1" description={'Medium description. Medium description.'}>
-						Medium label. Medium label.
-					</Radio>
-
-					<Radio value="2" description={'Medium description. Medium description.'}>
-						Long label. Very long label. Very very long label.
-					</Radio>
-
-					<Radio value="3" description={'Medium description. Medium description.'}>
-						<div>Radio label</div>
-					</Radio>
-				</RadioGroup>
-			</FormControlFieldset>
-		</div>
-	);
-};`,
-      },
     },
   },
 };

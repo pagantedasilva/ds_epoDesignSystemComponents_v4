@@ -24,22 +24,6 @@ export default {
           <Primary />
         </div>
       ),
-      source: {
-        type: 'code',
-        code: `export const Example = () => {
-	const [css] = useStyletron();
-	return (
-		<div style={{ width: '500px' }}>
-			<DataTable value={dataCars} resizableColumns={true} columnResizeMode="fit">
-				<Column field="vin" header="Vin" style={{ width: '20%' }} />
-				<Column field="year" header="Year" style={{ width: '40%' }} />
-				<Column field="brand" header="Brand" style={{ width: '20%' }} />
-				<Column field="color" header="Color" className={css({ width: 'auto !important' })} />
-			</DataTable>
-		</div>
-	);
-};`,
-      },
     },
   },
 };

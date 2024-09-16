@@ -17,24 +17,6 @@ export default {
           <Primary />
         </div>
       ),
-      source: {
-        type: 'code',
-        code: `export const Example = () => {
-	return (
-		<>
-			<Badge className="mr-l" theme="red">
-				5
-			</Badge>
-			<Badge className="mr-l" theme="green">
-				20
-			</Badge>
-			<Badge className="mr-l" theme="grey">
-				400
-			</Badge>
-		</>
-	);
-};`,
-      },
     },
   },
 };
