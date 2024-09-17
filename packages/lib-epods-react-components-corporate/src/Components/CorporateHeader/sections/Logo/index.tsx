@@ -16,7 +16,7 @@ const WrapWithButton: React.FC<{ onClick?: MouseEventHandler; label: string; chi
   if (onClick) {
     return (
       <button
-        className={css({ all: 'unset', cursor: 'pointer', ...focusElementStyles })}
+        className={css({ cursor: 'pointer !important', all: 'unset', ...focusElementStyles })}
         aria-label={label}
         onClick={onClick}
       >
@@ -29,7 +29,7 @@ const WrapWithButton: React.FC<{ onClick?: MouseEventHandler; label: string; chi
 
 export const CorporateHeaderLogoSection = React.forwardRef(
   (props: CorporateHeaderLogoProps, ref: ForwardedRef<HTMLElement>) => {
-    const { children, title, logoLabel, onClick, className = '', overrides, ...rest } = props;
+    const { children, title, logoLabel, onClick, onTitleClick, className = '', overrides, ...rest } = props;
     const [css] = useStyletron();
     const context = useContext(CorporateHeaderFunctionalContext);
 
@@ -95,7 +95,11 @@ export const CorporateHeaderLogoSection = React.forwardRef(
             <EpoLogoText className={css({ ...rightLogoSize() })} />
           </div>
         </WrapWithButton>
-        <div className={css({ ...titleStyles })}>{title}</div>
+        {title && (
+          <WrapWithButton onClick={onTitleClick} label={logoLabel}>
+            <div className={css({ ...titleStyles })}>{title}</div>
+          </WrapWithButton>
+        )}
       </div>
     );
   }
