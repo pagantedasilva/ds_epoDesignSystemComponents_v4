@@ -1,10 +1,10 @@
 version: 2
 registries:
   europe-npm-all:
-      type: npm-registry
-      url: "https://europe-npm.pkg.dev/p-epo-gar-prj-9a26/npm-all/"
-      username: "_json_key_base64"
-      password: "${{ secrets.GAR_ALL_R_BASE64 }}"
+    type: npm-registry
+    url: "https://europe-npm.pkg.dev"
+    username: "_json_key"
+    password: "${{ secrets.GAR_ALL_R }}"
 updates:
   - package-ecosystem: "npm"
     directory: "/"
