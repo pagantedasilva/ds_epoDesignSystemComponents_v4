@@ -10,7 +10,7 @@ export type LabelProps = {
 } & React.ComponentPropsWithRef<'span'>;
 
 export const Label = React.forwardRef<HTMLSpanElement, LabelProps>((props, ref) => {
-  const { variant = 'regular', position = 'left', children, ...rest } = props;
+  const { variant = 'regular', position = 'left', children, className, ...rest } = props;
 
   const [useCss] = useStyletron();
 
@@ -70,16 +70,16 @@ export const Label = React.forwardRef<HTMLSpanElement, LabelProps>((props, ref) 
   };
 
   return (
-    <span className={useCss(alignmentStyles)}>
+    // <span className={useCss(alignmentStyles)}>
       <span
         ref={ref}
-        className={useCss(appliedStyles)}
+        className={`${className} ${useCss(appliedStyles)}`}
         style={{ borderRadius: LabelAlignmentBorderRadius[position] }}
         {...rest}
       >
         {children}
       </span>
-    </span>
+    // </span>
     
   );
 });
