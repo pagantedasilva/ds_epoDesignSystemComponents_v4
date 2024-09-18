@@ -42,7 +42,7 @@ export const headerRootStyles = {
 
 export const buttonsRootStyles = {
   display: 'flex',
-  flex: 'wrap',
+  flexWrap: 'wrap',
   alignItems: 'center',
   gap: '15px',
   paddingTop: '48px',
