@@ -16,7 +16,7 @@ export const PlaygroundLite = ({ ...args }: SocialMediaIconsProps) => {
   const { variant } = args;
  
   return (
-    <div>
+    <div style={{width: '100px', height: '100px'}} >
       <SocialMediaIcons variant={variant} />
     </div>
   );
