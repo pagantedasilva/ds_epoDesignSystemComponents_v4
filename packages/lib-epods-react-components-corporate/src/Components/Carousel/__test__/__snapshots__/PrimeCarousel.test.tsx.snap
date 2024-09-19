@@ -1,0 +1,52 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`PrimeCarousel component is rendered 1`] = `
+<div
+  class=" prime-carousel"
+  data-testid="epo-primecarousel"
+>
+  <div
+    class="p-carousel p-component p-carousel-horizontal epo-carousel undefined"
+    pr_id_1=""
+  >
+    <div
+      class="p-carousel-content"
+    >
+      <div
+        class="p-carousel-container"
+      >
+        <button
+          class="p-carousel-prev p-link p-disabled"
+          disabled=""
+          type="button"
+        >
+          <span
+            class="p-carousel-prev-icon pi pi-chevron-left"
+          />
+        </button>
+        <div
+          class="p-carousel-items-content"
+          style="height: auto;"
+        >
+          <div
+            class="p-carousel-items-container"
+            style="transform: translate3d(0%, 0, 0);"
+          />
+        </div>
+        <button
+          class="p-carousel-next p-link p-disabled"
+          disabled=""
+          type="button"
+        >
+          <span
+            class="p-carousel-next-icon pi pi-chevron-right"
+          />
+        </button>
+      </div>
+      <ul
+        class="p-carousel-indicators p-reset"
+      />
+    </div>
+  </div>
+</div>
+`;

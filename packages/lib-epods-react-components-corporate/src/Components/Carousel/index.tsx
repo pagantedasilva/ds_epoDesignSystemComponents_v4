@@ -7,7 +7,7 @@ export const PrimeCarousel = React.forwardRef(
         const { className } = props;
     
         return (
-        <div className=" prime-carousel">
+        <div className=" prime-carousel" data-testid="epo-primecarousel">
             <Carousel {...props} className={`epo-carousel ${className}`} />
             </div>
         )
