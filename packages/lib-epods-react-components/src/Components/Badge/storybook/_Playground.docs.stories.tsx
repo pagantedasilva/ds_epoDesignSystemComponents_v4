@@ -19,6 +19,7 @@ export default {
 };
 
 export const Playground = ({ children = 50, theme, disabled, size, ...args }: BadgeProps) => {
+  
   return (
     <div className="p-m">
       <Badge theme={theme} disabled={disabled} size={size} {...args}>
