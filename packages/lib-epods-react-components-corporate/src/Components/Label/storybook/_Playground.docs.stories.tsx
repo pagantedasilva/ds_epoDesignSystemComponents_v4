@@ -36,7 +36,6 @@ export const PlaygroundLite = ({ ...args }: LabelProps) => {
       style={{ width: labelWidth }}
     >
       <Label variant={variant} labelText={labelText} mediaIcon={mediaIcon} position={position} className={labelClassName}>
-        {/* Si es social-media y mediaIcon existe, renderizamos el icono */}
         {variant === 'social-media' && mediaIcon ? mediaIcon : labelText}
       </Label>
     </div>
