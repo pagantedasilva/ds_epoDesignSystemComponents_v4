@@ -1,16 +1,16 @@
 import React from 'react';
-import { Feedback } from '..';
+import { Snackbar } from '..';
 import { argTypes } from './config/argTypes';
 
 export default {
-  title: 'Overlays/Feedback/Theme and layout/Multiline With No Ellipsis',
-  component: Feedback,
+  title: 'Overlays/Snackbar/Theme and layout/Multiline With No Ellipsis',
+  component: Snackbar,
   argTypes: argTypes,
 };
 
 export const MultilineWithNoEllipsis = ({ ...args }) => (
   <div>
-    <Feedback
+    <Snackbar
       {...args}
       link={{ text: `Undo`, url: 'javascript:void(0)' }}
       noEllipsis

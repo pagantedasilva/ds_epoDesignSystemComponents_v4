@@ -85,14 +85,14 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
                       tabindex="0"
                       icon={kindIcon}
                       color={colorIcon}
-                      size={'var(--epods--feddback-icon-size)'}
+                      size={'var(--epods--feedback-icon-size)'}
                     ></MIcon>
                   </StatefulTooltip>
                 ) : (
                   <MIcon
                     icon={kindIcon}
                     color={colorIcon}
-                    size={'var(--epods--feddback-icon-size)'}
+                    size={'var(--epods--feedback-icon-size)'}
                     aria-hidden="true"
                   ></MIcon>
                 )}

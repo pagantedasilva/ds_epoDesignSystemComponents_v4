@@ -8,39 +8,11 @@ export const argTypes = {
   },
   closeable: {
     description: 'If true, adds a close feedback icon button',
-    table: { category: 'Theming and layout' },
     type: 'boolean',
-  },
-  disableClearTooltip: {
-    description: 'Clear tooltip is not displayed',
-    table: {
-      table: { category: 'Theming and layout' },
-      type: {
-        summary: 'Boolean',
-      },
-      defaultValue: {
-        summary: false,
-      },
+    defaultValue: {
+      summary: true,
     },
-    defaultValue: false,
-    control: { type: 'boolean' },
-  },
-  displayBlock: {
-    description: 'Displays the component as a block HTML element',
-    table: { category: 'Theming and layout' },
-    type: 'boolean',
-  },
-  displayTitleOnTooltip: {
-    description: 'Moves the title text to the tooltip',
-    table: { category: 'Theming and layout' },
-  },
-  noEllipsis: {
-    description: 'Removes the truncation',
-    table: { category: 'Theming and layout' },
-  },
-  multiline: {
-    description: 'Allows to show text in multiiple lines',
-    table: { category: 'Theming and layout' },
+    table: { disable: true },
   },
   autoHideDuration: {
     description:
@@ -62,10 +34,6 @@ export const argTypes = {
     description: 'Main text that displays the feedback message',
     table: { category: 'Content' },
     defaultValue: 'This is an example of a feedback message',
-  },
-  hideIcon: {
-    description: 'Hides the icons',
-    table: { disable: true },
   },
   externalLink: {
     description: 'Link configuration object',
@@ -206,6 +174,16 @@ export const argTypes = {
     },
   },
   // -----------------------------------
+  disableClearTooltip: { table: { disable: true } },
+  displayBlock: { table: { disable: true } },
+  onlyIcon: { table: { disable: true } },
+  phantom: { table: { disable: true } },
+  linkOnFooter: { table: { disable: true } },
+  displayTitleOnTooltip: { table: { disable: true } },
+  noEllipsis: { table: { disable: true } },
+  multiline: { table: { disable: true } },
+  hideIcon: { table: { disable: true } },
+
   story: { table: { disable: true } },
   id: { table: { disable: true } },
   key: { table: { disable: true } },

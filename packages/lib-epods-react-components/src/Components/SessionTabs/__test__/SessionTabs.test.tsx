@@ -10,8 +10,8 @@ import { forEach } from 'lodash';
 
 describe('SessionTabs component', () => {
   /* const activateTab = jest.fn();
-	const swapSession = jest.fn();
-	const onDropdownAction = jest.fn(); */
+  const swapSession = jest.fn();
+  const onDropdownAction = jest.fn(); */
 
   const defaultTabOptions = [
     {
@@ -58,7 +58,7 @@ describe('SessionTabs component', () => {
               {
                 id: tabs.length.toString(),
                 name: selectedTab.name,
-                editName: (newName: any) => {},
+                editName: (newName: any) => { },
                 disabled: false,
               },
             ]);
@@ -281,7 +281,7 @@ describe('SessionTabs component', () => {
     expect(screen.getByTestId('session-tabs-list').textContent).toBe('Tab 1Tab 2Tab 3');
     const tabs = screen.queryAllByTestId('session-tabs-tab');
     fireEvent.contextMenu(tabs[0]);
-    expect(screen.getByLabelText('Menu')).toBeInTheDocument();
+    expect(screen.getByLabelText('Clone')).toBeInTheDocument();
     // console.log(container.querySelector('[aria-label="Menu"]')?.parentElement?.outerHTML);
     // navigate to options
     // open options
@@ -384,7 +384,7 @@ describe('SessionTabs component with tab overflow', () => {
               {
                 id: tabs.length.toString(),
                 name: selectedTab.name,
-                editName: (newName: any) => {},
+                editName: (newName: any) => { },
                 disabled: false,
               },
             ]);
@@ -519,7 +519,7 @@ describe.skip('SessionTabs component with false props', () => {
               {
                 id: tabs.length.toString(),
                 name: selectedTab.name,
-                editName: (newName: any) => {},
+                editName: (newName: any) => { },
                 disabled: false,
               },
             ]);
