@@ -15,6 +15,7 @@ export type CorporateHeaderProps = {
 export type CorporateHeaderLogoProps = {
   title?: string;
   logoLabel: string;
+  onTitleClick: (event) => void;
 } & CorporateHeaderStandardProps;
 
 export type MenuItemProps = {

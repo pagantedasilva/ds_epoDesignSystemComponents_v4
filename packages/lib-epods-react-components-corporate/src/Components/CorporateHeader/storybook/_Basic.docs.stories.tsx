@@ -193,3 +193,30 @@ export const _CorporateHeader = ({ ...args }: CorporateHeaderStandardProps) => {
     </>
   );
 };
+
+export const _CorporateHeaderSimple = ({ ...args }: CorporateHeaderStandardProps) => {
+  const [css] = useStyletron();
+
+  return (
+    <>
+      <LanguageProvider>
+        <CorporateHeader menuButtonLabel="Open menu" {...args}>
+          <CorporateHeaderLogoSection
+            title="EPO Service Name"
+            logoLabel="Logo icon"
+            onClick={(event) => action('logoClick')(event)}
+            onTitleClick={(event) => action('titleClick')(event)}
+          />
+        </CorporateHeader>
+      </LanguageProvider>
+
+      <div
+        className={`p-l d-flex justify-content-between flex-wrap ${css({
+          gap: 'var(--epods--space-inset-m)',
+        })}`}
+      >
+        {renderContentCards()}
+      </div>
+    </>
+  );
+};
