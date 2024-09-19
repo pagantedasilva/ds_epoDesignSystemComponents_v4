@@ -1,5 +1,6 @@
 import React from 'react';
 import { useStyletron } from '@epo/epods-react-components';
+import { SocialMediaIcons } from '../SocialMediaIcons';
 
 export type LabelProps = {
   children?: React.ReactNode;
@@ -10,7 +11,7 @@ export type LabelProps = {
 } & React.ComponentPropsWithRef<'span'>;
 
 export const Label = React.forwardRef<HTMLSpanElement, LabelProps>((props, ref) => {
-  const { variant = 'regular', position = 'left', children, className, ...rest } = props;
+  const { variant = 'regular', position = 'left', mediaIcon='Facebook', children, className, ...rest } = props;
 
   const [useCss] = useStyletron();
 
@@ -47,39 +48,26 @@ export const Label = React.forwardRef<HTMLSpanElement, LabelProps>((props, ref) 
     'social-media': {
       color: 'var(--epods--color-corporate-white)',
       backgroundColor: 'yellow',
-      fontSize: '18px',
+      width: '32px',
+      height: '32px',
+      fontSize: '32px',
     },
   };
 
-  const LabelAlignmentStyles = {
-    left: {
-      display: 'flex',
-      justifyContent: 'flex-start',
-    },
-    right: {
-      display: 'flex',
-      justifyContent: 'flex-end',
-    },
-  };
-
-  const appliedStyles = {
-    ...LabelVariantsStyles[variant],
-  };
-  const alignmentStyles = {
-    ...LabelAlignmentStyles[position],
-  };
+  const appliedStyles = variant !== 'social-media' ? LabelVariantsStyles[variant] : {};
 
   return (
-    // <span className={useCss(alignmentStyles)}>
-      <span
-        ref={ref}
-        className={`${className} ${useCss(appliedStyles)}`}
-        style={{ borderRadius: LabelAlignmentBorderRadius[position] }}
-        {...rest}
-      >
-        {children}
-      </span>
-    // </span>
-    
+    <span
+      ref={ref}
+      className={`${className} ${useCss(appliedStyles)}`}
+      style={{ borderRadius: LabelAlignmentBorderRadius[position] }}
+      {...rest}
+    >
+      {variant === 'social-media' && mediaIcon ? (
+        <SocialMediaIcons variant={mediaIcon} />
+      ) : (
+        children
+      )}
+    </span>
   );
 });

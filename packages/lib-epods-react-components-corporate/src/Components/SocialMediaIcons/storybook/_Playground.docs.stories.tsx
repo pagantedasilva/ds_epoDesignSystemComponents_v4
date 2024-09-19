@@ -14,7 +14,7 @@ export default {
 
 export const PlaygroundLite = ({ ...args }: SocialMediaIconsProps) => {
   const { variant } = args;
-
+ 
   return (
     <div>
       <SocialMediaIcons variant={variant} />

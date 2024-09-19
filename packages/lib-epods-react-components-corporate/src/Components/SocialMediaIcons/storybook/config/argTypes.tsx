@@ -1,9 +1,9 @@
 export const argTypes = {
   variant: {
     table: { category: 'Theming and layout', disable: false },
-    options: ['facebook', 'twitter', 'linkedin', 'youtube', 'tiktok', 'instagram'],
+    options: ['Facebook', 'Twitter', 'Linkedin', 'Youtube', 'TikTok', 'Instagram'],
     description: 'Controls the variant',
-    control: { type: 'select', options: ['facebook', 'twitter', 'linkedin', 'youtube', 'tiktok', 'instagram'] },
-    defaultValue: 'facebook',
+    control: { type: 'select', options: ['Facebook', 'Twitter', 'Linkedin', 'Youtube', 'TikTok', 'Instagram'] },
+    defaultValue: 'Facebook',
   }
 };
