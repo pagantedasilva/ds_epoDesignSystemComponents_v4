@@ -8,6 +8,7 @@ export const barrel = {
     'src/Components/CalendarBadge/index.tsx',
     'src/Components/Card/index.tsx',
     'src/Components/CardSubcomponents/index.tsx',
+    'src/Components/Carousel/index.tsx',
     'src/Components/Checkbox/index.tsx',
     'src/Components/ContentCard/index.tsx',
     'src/Components/CorporateBadge/index.tsx',
