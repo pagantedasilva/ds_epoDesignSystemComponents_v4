@@ -38,7 +38,7 @@ export const rightStyles: StyleObject = {
 export const leftStyles: StyleObject = {
   transition: 'var(--epods-corporateheader-transition-time)',
   height: '100%',
-  width: 'calc(var(--epods--corporateheader-root-x-padding) + 75px)',
+  width: 'calc(var(--epods--corporateheader-root-x-padding) + var(--epods--corporateheader-root-x-padding) + 75px)',
   backgroundColor: 'var(--epods--color-corporate-red)',
 };
 
@@ -46,8 +46,8 @@ export const scrolledLeftStyles: StyleObject = {
   transition: 'var(--epods-corporateheader-transition-time)',
   height: '100%',
   backgroundColor: 'var(--epods--color-corporate-red)',
-  width: 'calc(var(--epods--corporateheader-root-x-padding) + 52px)',
+  width: 'calc(var(--epods--corporateheader-root-x-padding) + var(--epods--corporateheader-root-x-padding) + 52px)',
   [CorporateHeaderMDBreakpoint]: {
-    width: 'calc(var(--epods--corporateheader-root-x-padding) + 75px)',
+    width: 'calc(var(--epods--corporateheader-root-x-padding) + var(--epods--corporateheader-root-x-padding) + 75px)',
   },
 };
