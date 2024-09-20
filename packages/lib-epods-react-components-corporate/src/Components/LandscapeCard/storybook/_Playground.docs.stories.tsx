@@ -1,5 +1,5 @@
 import React from 'react';
-import { LandscapeCard, LandscapeCardImage, LandscapeCardBody, LandscapeCardButtons, LandscapeCardPreHeader, LandscapeCardHeader } from '..';
+import { LandscapeCard, LandscapeCardImage, LandscapeCardBody, LandscapeCardButtons, LandscapeCardPreHeader, LandscapeCardHeader, LandscapeCardContent } from '..';
 import { Button } from '@epo/epods-react-components/lib/Components/Button';
 import { LandscapeCardProps } from '../types';
 
@@ -47,17 +47,16 @@ export const _Playground = ({
   ...args
 }: LandscapeCardProps) => {
   return (
-    <LandscapeCard {...args}>
-      {/* Aplicar la clase responsive en la imagen */}
-      <LandscapeCardImage imageUrl={imageUrl} aspectRatio={aspectRatio}/>
-      <div className="landscape-card-text" style={{ padding: '24px' }}>
-        <LandscapeCardPreHeader  style={{lineHeight:'24px'}}>{preHeader}</LandscapeCardPreHeader>
-        <LandscapeCardHeader>{header}</LandscapeCardHeader>
-        <LandscapeCardBody style={{lineHeight:'20px'}}>
-          Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.
-        </LandscapeCardBody>
-        <LandscapeCardButtons>{buttons}</LandscapeCardButtons>
-      </div>
-    </LandscapeCard>
+        <LandscapeCard {...args}>
+            <LandscapeCardImage imageUrl={imageUrl} aspectRatio={aspectRatio} />
+            <LandscapeCardContent style={{ padding: '24px' }}>
+                <LandscapeCardPreHeader style={{ lineHeight: '24px' }}>{preHeader}</LandscapeCardPreHeader>
+                <LandscapeCardHeader>{header}</LandscapeCardHeader>
+                <LandscapeCardBody style={{ lineHeight: '20px' }}>
+                    Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.
+                </LandscapeCardBody>
+                <LandscapeCardButtons>{buttons}</LandscapeCardButtons>
+            </LandscapeCardContent>
+        </LandscapeCard>
   );
 };

@@ -24,7 +24,6 @@ import { url } from 'inspector';
 export const LandscapeCard = React.forwardRef((props: LandscapeCardProps, ref: ForwardedRef<HTMLDivElement>) => {
   const { children, className, theme = 'default', overrides, ...rest } = props;
   const [css] = useStyletron();
-  const _theme = getThemebackground(theme);
 
   return (
     <div
@@ -32,7 +31,6 @@ export const LandscapeCard = React.forwardRef((props: LandscapeCardProps, ref: F
       ref={ref}
       className={`${className || ''} ${css({
         ...rootStyles,
-        ..._theme,
         ...overrides?.style,
       })}`}
     >
@@ -139,4 +137,16 @@ export const LandscapeCardButtons = React.forwardRef(
       </div>
     );
   }
+);
+
+export const LandscapeCardContent = ({
+  children,
+  style,
+}: {
+  children: React.ReactNode;
+  style?: React.CSSProperties;
+}) => (
+  <div className="landscape-card-text" style={style}>
+    {children}
+  </div>
 );
