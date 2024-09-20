@@ -12,8 +12,8 @@ export const View = (props: IBadgeProps & { rootref: any }) => {
 
   const [css] = useStyletron();
   const classNames = className
-  ? css(BadgeStyles(theme, disabled, determinateSize, rest)) + ' ' + className
-    : css(BadgeStyles(theme, disabled, determinateSize, rest));
+  ? css(BadgeStyles(theme, disabled, determinateSize, {...rest, backgroundColor})) + ' ' + className
+    : css(BadgeStyles(theme, disabled, determinateSize, {...rest, backgroundColor}));
 
     return (
     <span data-epo={`epo-badge-${meta.version}`} ref={rootref} className={classNames} {...rest}>
