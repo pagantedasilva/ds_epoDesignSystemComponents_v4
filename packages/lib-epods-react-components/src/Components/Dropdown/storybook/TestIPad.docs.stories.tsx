@@ -26,13 +26,20 @@ export default {
 
 export const IssueOpenKeyboardOnSelectPreset = (args: ISmartProps) => {
   const [value, setValue] = useState<Value>([{ label: 'Azure', id: '#F0FFFF' }]);
-  
+
   const [item, setItem] = React.useState(null);
   const [chevron, setChevron] = React.useState('keyboard_arrow_down');
-  const [css] = useStyletron()
+  const [css] = useStyletron();
+  const [dditems, setDditems] = React.useState([
+    { label: 'Aqua', id: '#00FFFF' },
+    { label: 'Aquamarine', id: '#7FFFD4' },
+    { label: 'Azure', id: '#F0FFFF' },
+    { label: 'Beige', id: '#F5F5DC' },
+  ]);
+  const itemRef = React.useRef<any>();
 
   return (
-    <div style={{ width: '400px' }}>
+    <div style={{ width: '400px' }} ref={itemRef}>
       <p>The issue is: when a just select Dropdown is open, it opens a floating keyboard on iPad.</p>
       <FormControl label="Dropdown example">
         <Dropdown
@@ -87,26 +94,51 @@ export const IssueOpenKeyboardOnSelectPreset = (args: ISmartProps) => {
       <h2>Alternatives</h2>
       <p>Using and alternative componenent: DropdownButton.</p>
 
-      <DropdownButton
-        buttonClassName={`w-100 justify-content-between text-primary bg ${
-            css(chevron == 'keyboard_arrow_up' ? focusRingOutline : {})
-        }`}
-        className="w-100"
-        theme="tertiary"
-        styleListContainer={{
-          width: '350px',
-        }}
-        onOpenCallback={() => {setChevron('keyboard_arrow_up')}}
-        onClose={() => {setChevron('keyboard_arrow_down')}}
-        iconChevron={chevron}
-        items={[{ label: 'Item one' }, { label: 'Item two' }, { label: 'Item three' }, { label: 'Item four' }]}
-        onItemSelect={(item: any) => {
-            setItem(item['item'].label)
-            setChevron('keyboard_arrow_down')
-        }}
-      >
-        {item || "Select any item"}
-      </DropdownButton>
+      <FormControl label="Dropdown example">
+        <DropdownButton
+          buttonClassName={`w-100 justify-content-between text-primary bg 
+            ${css(chevron == 'keyboard_arrow_up' ? focusRingOutline : {})} 
+            ${css({ ':focus': { ...focusRingOutline, boxShadow: 'none !important' } })}`}
+          className="w-100"
+          theme="tertiary"
+          styleListContainer={{
+            width: itemRef.current ? itemRef.current.offsetWidth + 'px' : '350px',
+          }}
+          onOpenCallback={() => {
+            setChevron('keyboard_arrow_up');
+          }}
+          onClose={() => {
+            setChevron('keyboard_arrow_down');
+          }}
+          iconChevron={chevron}
+          items={[{ label: 'Item one' }, { label: 'Item two' }, { label: 'Item three' }, { label: 'Item four' }]}
+          onItemSelect={(item: any) => {
+            setItem(item['item'].label);
+            setChevron('keyboard_arrow_down');
+            console.log(itemRef.current);
+          }}
+          popoverListOverrides={{
+            Option: {
+              props: {
+                overrides: {
+                  ListItem: {
+                    props: (...optionsProps) => {
+                      const isSelected = optionsProps[0]['item']['label'] == item;
+                      return {
+                        ...optionsProps[0],
+                        'aria-selected': isSelected,
+                        className: `${isSelected && 'bg-active'} ${optionsProps[0]['className']}`,
+                      };
+                    },
+                  },
+                },
+              },
+            },
+          }}
+        >
+          {item || 'Select any item'}
+        </DropdownButton>
+      </FormControl>
     </div>
   );
 };
