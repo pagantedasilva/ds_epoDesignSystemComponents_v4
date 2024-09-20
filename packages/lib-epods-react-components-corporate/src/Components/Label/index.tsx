@@ -11,7 +11,7 @@ export type LabelProps = {
 } & React.ComponentPropsWithRef<'span'>;
 
 export const Label = React.forwardRef<HTMLSpanElement, LabelProps>((props, ref) => {
-  const { variant = 'regular', position = 'left', mediaIcon='Facebook', children, className, ...rest } = props;
+  const { variant = 'regular', position = 'left', mediaIcon, children, className, ...rest } = props;
 
   const [useCss] = useStyletron();
 
@@ -23,7 +23,7 @@ export const Label = React.forwardRef<HTMLSpanElement, LabelProps>((props, ref) 
   const LabelVariantsStyles = {
     regular: {
       color: 'var(--epods--color-corporate-neutral-white)',
-      backgroundColor: 'var(--epods--color-corporate-cool-grey-15)',
+      backgroundColor: 'var(--epods--color-bg-secondary-active)',
       paddingTop: '3px',
       paddingRight: '12px',
       paddingBottom: '5px',
@@ -35,7 +35,7 @@ export const Label = React.forwardRef<HTMLSpanElement, LabelProps>((props, ref) 
     },
     promotional: {
       color: 'var(--epods--color-corporate-neutral-white)',
-      backgroundColor: 'var(--epods--color-corporate-primary-blue-40)',
+      backgroundColor: 'var(--epods--color-bg-primary-active)',
       paddingTop: '4px',
       paddingRight: '16px',
       paddingBottom: '5px',
@@ -59,8 +59,7 @@ export const Label = React.forwardRef<HTMLSpanElement, LabelProps>((props, ref) 
   return (
     <span
       ref={ref}
-      className={`${className} ${useCss(appliedStyles)}`}
-      style={{ borderRadius: LabelAlignmentBorderRadius[position] }}
+      className={`${className} ${useCss({ ...appliedStyles, borderRadius: LabelAlignmentBorderRadius[position] })}`}
       {...rest}
     >
       {variant === 'social-media' && mediaIcon ? (

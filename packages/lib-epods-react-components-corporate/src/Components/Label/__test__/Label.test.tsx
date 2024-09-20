@@ -32,7 +32,7 @@ describe('Label Component', () => {
   });
 
   it('renders the social media icon when variant is social-media', () => {
-    const { container } = render(<Label {...defaultProps} variant="social-media" mediaIcon="facebook" />);
+    const { container } = render(<Label {...defaultProps} variant="social-media" mediaIcon="Facebook" />);
     expect(container.querySelector('svg')).toBeInTheDocument();
   });
 
