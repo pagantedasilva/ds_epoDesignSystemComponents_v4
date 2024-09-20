@@ -14,7 +14,7 @@ export default {
 };
 
 export const PlaygroundLite = ({ ...args }: LabelProps) => {
-  const { variant='regular', labelText, mediaIcon='Facebook', position='left' } = args;
+  const { variant='regular', labelText='Text label', mediaIcon='Facebook', position='left' } = args;
 
   const [css] = useStyletron();
 

@@ -11,7 +11,7 @@ export type LabelProps = {
 } & React.ComponentPropsWithRef<'span'>;
 
 export const Label = React.forwardRef<HTMLSpanElement, LabelProps>((props, ref) => {
-  const { variant = 'regular', position = 'left', mediaIcon, children, className, ...rest } = props;
+  const { variant = 'regular', position = 'left', mediaIcon, labelText, children, className, ...rest } = props;
 
   const [useCss] = useStyletron();
 
@@ -65,7 +65,7 @@ export const Label = React.forwardRef<HTMLSpanElement, LabelProps>((props, ref) 
       {variant === 'social-media' && mediaIcon ? (
         <SocialMediaIcons variant={mediaIcon} />
       ) : (
-        children
+        labelText || children
       )}
     </span>
   );

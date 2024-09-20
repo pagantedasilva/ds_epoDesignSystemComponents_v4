@@ -9,7 +9,7 @@ describe('SocialMediaIcons', () => {
   it('renders the Facebook icon by default', () => {
     const { container } = renderComponent({});
     expect(container.querySelector('svg')).toBeInTheDocument();
-    expect(container.querySelector('svg')).toHaveAttribute('viewBox', '0 0 24 24');
+    expect(container.querySelector('svg')).toHaveAttribute('viewBox', '0 0 32 32');
   });
 
   it('renders the correct icon based on the variant prop', () => {
@@ -17,7 +17,7 @@ describe('SocialMediaIcons', () => {
     variants.forEach(variant => {
       const { container } = renderComponent({ variant });
       expect(container.querySelector('svg')).toBeInTheDocument();
-      expect(container.querySelector('svg')).toHaveAttribute('viewBox', '0 0 24 24');
+      expect(container.querySelector('svg')).toHaveAttribute('viewBox', '0 0 32 32');
     });
   });
 

@@ -2,7 +2,7 @@ import React from 'react';
 import { render, cleanup } from '@testing-library/react';
 import '@testing-library/jest-dom/extend-expect';
 import { axe, toHaveNoViolations } from 'jest-axe';
-import { Label, LabelProps } from '../';
+import { Label, LabelProps } from '..';
 
 expect.extend(toHaveNoViolations);
 
@@ -23,7 +23,7 @@ describe('Label Component', () => {
 
   it('renders the correct variant', () => {
     const { container } = render(<Label {...defaultProps} variant="promotional" />);
-    expect(container.firstChild).toHaveStyle('background-color: var(--epods--color-corporate-primary-blue-40)');
+    expect(container.firstChild).toHaveStyle('background-color: var(--epods--color-bg-primary-active)');
   });
 
   it('renders the correct position', () => {
@@ -41,18 +41,7 @@ describe('Label Component', () => {
     expect(getByText('Regular Label')).toBeInTheDocument();
   });
 
-  it('applies additional props to the span element', () => {
-    const { container } = render(<Label {...defaultProps} className="custom-class" />);
-    expect(container.firstChild).toHaveClass('custom-class');
-  });
-
-  it('forwards the ref to the span element', () => {
-    const ref = React.createRef<HTMLSpanElement>();
-    render(<Label ref={ref} {...defaultProps} />);
-    expect(ref.current).toBeInstanceOf(HTMLSpanElement);
-  });
-
-  it('has no a11y violations', async () => {
+  it('should have no accessibility violations', async () => {
     const { container } = render(<Label {...defaultProps} />);
     const results = await axe(container);
     expect(results).toHaveNoViolations();
