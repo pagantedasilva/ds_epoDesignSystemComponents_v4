@@ -71,6 +71,7 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
       case 'ArrowDown':
         e.preventDefault();
         setOpen(true);
+        onOpenCallback && onOpenCallback()
         break;
     }
     onKeyDown && onKeyDown(e);
