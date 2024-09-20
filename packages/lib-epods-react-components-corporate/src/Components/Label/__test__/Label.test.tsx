@@ -10,7 +10,7 @@ describe('Label Component', () => {
   const defaultProps: LabelProps = {
     variant: 'regular',
     labelText: 'Test Label',
-    mediaIcon: '',
+    mediaIcon: 'Facebook',
     position: 'left',
   };
 
