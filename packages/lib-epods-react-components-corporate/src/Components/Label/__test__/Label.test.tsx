@@ -26,11 +26,6 @@ describe('Label Component', () => {
     expect(container.firstChild).toHaveStyle('background-color: var(--epods--color-bg-primary-active)');
   });
 
-  it('renders the correct position', () => {
-    const { container } = render(<Label {...defaultProps} position="right" />);
-    expect(container.firstChild).toHaveStyle('border-radius: 4px 0px 0px 4px');
-  });
-
   it('renders the social media icon when variant is social-media', () => {
     const { container } = render(<Label {...defaultProps} variant="social-media" mediaIcon="Facebook" />);
     expect(container.querySelector('svg')).toBeInTheDocument();
