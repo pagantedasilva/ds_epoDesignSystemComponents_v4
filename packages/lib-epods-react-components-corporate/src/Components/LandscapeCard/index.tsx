@@ -6,7 +6,6 @@ import { marginSize } from '@epo/epods-react-components/lib/Utilities/utils/Them
 import {
   imageRootStyles,
   buttonsRootStyles,
-  getThemebackground,
   preHeaderRootStyles,
   headerRootStyles,
   rootStyles,
@@ -23,7 +22,6 @@ import {
 export const LandscapeCard = React.forwardRef((props: LandscapeCardProps, ref: ForwardedRef<HTMLDivElement>) => {
   const { children, className, theme = 'default', overrides, ...rest } = props;
   const [css] = useStyletron();
-  const _theme = getThemebackground(theme);
 
   return (
     <div
@@ -31,7 +29,6 @@ export const LandscapeCard = React.forwardRef((props: LandscapeCardProps, ref: F
       ref={ref}
       className={`${className || ''} ${css({
         ...rootStyles,
-        ..._theme,
         ...overrides?.style,
       })}`}
     >
@@ -50,7 +47,7 @@ export const LandscapeCardImage = React.forwardRef(
         <img
           src={imageUrl}
           alt="image"
-          className={css({ aspectRatio: aspectRatio * 2, width: '100%', maxWidth: '703px' })}
+          className={css({ aspectRatio: aspectRatio * 2, width: '100%' })}
         ></img>
       </div>
     );
