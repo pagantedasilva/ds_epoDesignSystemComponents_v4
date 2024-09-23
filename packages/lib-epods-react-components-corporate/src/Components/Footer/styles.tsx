@@ -97,3 +97,16 @@ export const sockerSuperContainer = (variant:string) => ({
       display: 'block',
     },
   };
+
+  export const socialMediaInfo: StyleObject = {
+    border: '1px solid red',
+    display: 'flex',
+    justifyContent: 'left',
+    alignContent: 'center',
+    height: '40px',
+    marginBottom: '32px',
+    fontSize: '14px',
+    lineHeight: '20px',
+    color: 'var(--epods--color-corporate-cool-grey-78)',
+    gap: '16px',
+  }

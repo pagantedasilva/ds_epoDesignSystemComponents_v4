@@ -1,6 +1,17 @@
 import React from 'react';
 import { Accordion, Panel, useStyletron } from '@epo/epods-react-components';
-import { footerContainer, footerContent, footerTextStyles, hrStyle, sockerContainer, sockerHeadingsStyles, sockerSubContent, sockerSuperContainer, sockerTextStyles } from './styles';
+import {
+  footerContainer,
+  footerContent,
+  footerTextStyles,
+  hrStyle,
+  socialMediaInfo,
+  sockerContainer,
+  sockerHeadingsStyles,
+  sockerSubContent,
+  sockerSuperContainer,
+  sockerTextStyles,
+} from './styles';
 import { SocialMediaIcons } from '../SocialMediaIcons';
 
 export type FooterProps = {
@@ -59,8 +70,6 @@ export const Footer = React.forwardRef<HTMLDivElement, FooterProps>((props, ref)
     { icon: 'Youtube', text: 'EPO official', link: '#' },
   ];
 
-
-
   return (
     <>
       <div className={useCss(sockerSuperContainer(variant))}>
@@ -86,9 +95,12 @@ export const Footer = React.forwardRef<HTMLDivElement, FooterProps>((props, ref)
           </div>
           <div className={useCss(sockerSubContent)}>
             {column3Options.map((option, index) => (
-              <span key={index} style={{ height: '40px', marginBottom: '32px' }}>
-                <SocialMediaIcons variant={option.icon} />
-              </span>
+              <div key={index} className={useCss(socialMediaInfo)}>
+                <span>
+                  <SocialMediaIcons variant={option.icon} />
+                </span>
+                <span>{option.text}</span>
+              </div>
             ))}
           </div>
         </div>
