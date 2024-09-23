@@ -16,6 +16,23 @@ export const argTypes = {
     },
     defaultValue: undefined,
   },
+  size: {
+    description: 'Defines the size of the list items',
+    table: {
+      category: 'Theme and layout',
+      type: {
+        summary: '"regular" | "dense"',
+      },
+      defaultValue: {
+        summary: 'regular',
+      },
+    },
+    control: {
+      type: 'select',
+      options: ['regular', 'dense'],
+    },
+    defaultValue: 'regular',
+  },
   error: {
     description: 'Renders component in error state',
     table: {

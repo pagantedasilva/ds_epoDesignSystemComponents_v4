@@ -14,14 +14,15 @@ export default {
   },
 };
 
-export const PlaygroundLite = ({ error, disabled, size, ...args }: DropdownProps) => {
+export const Playground = ({ error, disabled, ...args }: DropdownProps) => {
   const [value, setValue] = useState<any>();
   const [css] = useStyletron();
+
   const options = [
-    { label: 'AntiqueWhite', id: '#FAEBD7' },
-    { label: 'Aqua', id: '#00FFFF' },
-    { label: 'Aquamarine', id: '#7FFFD4' },
-    { label: 'Azure', id: '#F0FFFF' },
+    { label: 'Share', id: '#FAEBD7' },
+    { label: 'Print', id: '#00FFFF' },
+    { label: 'Support', id: '#7FFFD4' },
+    { label: 'RSS Feed', id: '#F0FFFF' },
     { label: 'Beige', id: '#F5F5DC' },
     { label: 'Red', id: '#FAEBD8' },
     { label: 'Blue', id: '#00FFF8' },
@@ -34,6 +35,7 @@ export const PlaygroundLite = ({ error, disabled, size, ...args }: DropdownProps
     { label: 'Violet', id: '#F0FFF1' },
     { label: 'Cyan', id: '#F5F5D1' },
   ];
+
   return (
     <div
       className="p-xs my-0"
@@ -54,10 +56,12 @@ export const PlaygroundLite = ({ error, disabled, size, ...args }: DropdownProps
       >
         <Dropdown
           {...args}
+          size="dense"
           error={error}
           className={css({ maxWidth: '324px' })}
           id="epo-dropdown-97586"
           value={value}
+          maxDropdownHeight="min(50vh, 500px)"
           options={options}
           onChange={(params) => {
             setValue(params.value);

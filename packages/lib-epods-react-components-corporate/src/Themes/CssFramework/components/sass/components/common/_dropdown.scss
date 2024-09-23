@@ -67,10 +67,16 @@
   --epods--dropdown-popover-padding-bottom: 5px;
   --epods--dropdown-popover-padding-y: 5px;
 
-  --epods--dropdown-popover-option-padding-top: 12px;
-  --epods--dropdown-popover-option-padding-right: 16px;
-  --epods--dropdown-popover-option-padding-left: 13px;
-  --epods--dropdown-popover-option-padding-bottom: 10px;
+  // 'regular' size
+  --epods--dropdown-popover-option-regular-size-padding-top: 14px;
+  --epods--dropdown-popover-option-regular-size-padding-right: 16px;
+  --epods--dropdown-popover-option-regular-size-padding-left: 15px;
+  --epods--dropdown-popover-option-regular-size-padding-bottom: 10px;
+  // 'dense' size
+  --epods--dropdown-popover-option-dense-size-padding-top: 6px;
+  --epods--dropdown-popover-option-dense-size-padding-right: 16px;
+  --epods--dropdown-popover-option-dense-size-padding-left: 6px;
+  --epods--dropdown-popover-option-dense-size-padding-bottom: 10px;
   --epods--dropdown-popover-option-separation: 3px;
   --epods--dropdown-popover-option-color-selected: #0262ca;
   --epods--dropdown-popover-option-tick-display: block;

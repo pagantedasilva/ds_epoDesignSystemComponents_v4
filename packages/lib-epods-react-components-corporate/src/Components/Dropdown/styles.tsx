@@ -1,12 +1,3 @@
-import {
-  paddingSize,
-  borderWidth,
-  borderColor,
-  borderStyle,
-  borderRadius,
-} from '@epo/epods-react-components/lib/Utilities/utils/Theming';
-import { background } from '@storybook/theming';
-
 export const rootFocusRing = (error, $isFocused) => {
   return {
     borderRadius: 'var(--epods--border-radius)',
@@ -31,32 +22,50 @@ export const dropdownStyles = {
   gap: 'var(--epods--dropdown-popover-option-separation)',
 };
 
-export const optionWrapper = (props) => {
-  return {
-    display: 'flex',
-    gap: 'var(--epods--space-inset-xxxs)',
-    alignItems: 'center',
-    ...paddingSize(
-      'var(--epods--dropdown-popover-option-padding-top)',
-      'var(--epods--dropdown-popover-option-padding-right)',
-      'var(--epods--dropdown-popover-option-padding-bottom)',
-      'var(--epods--dropdown-popover-option-padding-left)'
-    ),
-    fontFamily: props.$selected ? 'var(--epods--font-base-semibold)' : 'var(--epods--font-base)',
-    ...(props.$selected && {
-      color: 'var(--epods--dropdown-popover-option-color-selected)',
-    }),
-    ...borderWidth('var(--epods--border-width)'),
-    ...borderStyle('solid'),
-    ...borderColor(props.$isHighlighted ? 'var(--epods--dropdown-popover-option-active-border-color)' : 'transparent'),
-    ...borderRadius('var(--epods--border-radius-sm)'),
-    ...(props.$isHighlighted && { backgroundColor: '#E5EFFA' }),
-  };
+export const optionTopPadding = {
+  regular: 'var(--epods--dropdown-popover-option-regular-size-padding-top)',
+  dense: 'var(--epods--dropdown-popover-option-dense-size-padding-top)',
+};
+
+export const iconsListOptionTopPadding = {
+  regular: 'var(--epods--dropdown-popover-option-regular-size-padding-top)',
+  dense: 'var(--epods--dropdown-popover-option-dense-size-padding-top)',
+};
+
+export const optionRightPadding = {
+  regular: 'var(--epods--dropdown-popover-option-regular-size-padding-right)',
+  dense: 'var(--epods--dropdown-popover-option-dense-size-padding-right)',
+};
+
+export const iconsListOptionRightPadding = {
+  regular: 'var(--epods--dropdown-popover-option-regular-size-padding-top)',
+  dense: 'var(--epods--dropdown-popover-option-dense-size-padding-top)',
+};
+
+export const optionBottomPadding = {
+  regular: 'var(--epods--dropdown-popover-option-regular-size-padding-bottom)',
+  dense: 'var(--epods--dropdown-popover-option-dense-size-padding-bottom)',
+};
+
+export const iconsListOptionBottomPadding = {
+  regular: 'var(--epods--dropdown-popover-option-regular-size-padding-top)',
+  dense: 'var(--epods--dropdown-popover-option-dense-size-padding-top)',
+};
+
+export const optionLeftPadding = {
+  regular: 'var(--epods--dropdown-popover-option-regular-size-padding-left)',
+  dense: 'var(--epods--dropdown-popover-option-dense-size-padding-left)',
+};
+
+export const iconsListOptionLeftPadding = {
+  regular: 'var(--epods--dropdown-popover-option-regular-size-padding-top)',
+  dense: 'var(--epods--dropdown-popover-option-dense-size-padding-top)',
 };
 
 export const optionTick = {
   display: 'var(--epods--dropdown-popover-option-tick-display)',
   width: '24px',
   height: '24px',
+  paddingRight: 'var(--epods--space-inset-xxs)',
 };
 export const optionText = { display: 'flex' };
