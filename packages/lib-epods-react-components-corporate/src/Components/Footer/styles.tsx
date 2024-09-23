@@ -146,6 +146,7 @@ export const sockerSuperContainer = (variant:string) => ({
     },
     '@media (max-width: 425px)': {
       flexDirection: 'column',
+      alignItems: 'start',
     },
   };
 
