@@ -8,6 +8,7 @@ import {
   socialMediaInfo,
   sockerContainer,
   sockerHeadingsStyles,
+  sockerSoMeIconsTextStyles,
   sockerSubContent,
   sockerSuperContainer,
   sockerTextStyles,
@@ -96,10 +97,10 @@ export const Footer = React.forwardRef<HTMLDivElement, FooterProps>((props, ref)
           <div className={useCss(sockerSubContent)}>
             {column3Options.map((option, index) => (
               <div key={index} className={useCss(socialMediaInfo)}>
-                <span>
+                <span style={{height:'40px', width: '40px'}}>
                   <SocialMediaIcons variant={option.icon} />
                 </span>
-                <span>{option.text}</span>
+                <span className={useCss(sockerSoMeIconsTextStyles)}>{option.text}</span>
               </div>
             ))}
           </div>
