@@ -1,6 +1,6 @@
 import React from 'react';
-import { SocialMediaIcons } from '../index';
 import { SocialMediaIconsProps } from '..';
+import { SocialMediaIcons } from '../index';
 import { argTypes } from './config/argTypes';
 
 export default {
@@ -13,11 +13,11 @@ export default {
 };
 
 export const PlaygroundLite = ({ ...args }: SocialMediaIconsProps) => {
-  const { variant } = args;
- 
+  const { soMeIconsVariant } = args;
+
   return (
-    <div style={{width: '100px', height: '100px'}} >
-      <SocialMediaIcons variant={variant} />
+    <div style={{ width: '100px', height: '100px' }}>
+      <SocialMediaIcons soMeIconsVariant={soMeIconsVariant} />
     </div>
   );
 };

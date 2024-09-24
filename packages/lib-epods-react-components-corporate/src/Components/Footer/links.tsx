@@ -1,3 +1,9 @@
+export type column3OptionsType = {
+  soMeIconsVariant: 'Facebook' | 'Twitter' | 'Linkedin' | 'Youtube' | 'TikTok' | 'Instagram';
+  text: string;
+  link: string;
+};
+
 export const footerOptions = {
   minimal: [
     { text: 'Sitemap', link: '#' },
@@ -36,10 +42,10 @@ export const column2Options = [
   { text: 'Boards of appeal', link: '#' },
 ];
 
-export const column3Options = [
-  { icon: 'Facebook', text: 'European Patent Office | EPO Jobs', link: '#' },
-  { icon: 'Instagram', text: 'EuropeanPatentOffice', link: '#' },
-  { icon: 'Linkedin', text: 'European Patent Office | EPO Jobs | EPO Procurement', link: '#' },
-  { icon: 'Twitter', text: 'EPOorg | EPOjobs', link: '#' },
-  { icon: 'Youtube', text: 'EPO official', link: '#' },
+export const column3Options: column3OptionsType[] = [
+  { soMeIconsVariant: 'Facebook', text: 'European Patent Office | EPO Jobs', link: '#' },
+  { soMeIconsVariant: 'Instagram', text: 'EuropeanPatentOffice', link: '#' },
+  { soMeIconsVariant: 'Linkedin', text: 'European Patent Office | EPO Jobs | EPO Procurement', link: '#' },
+  { soMeIconsVariant: 'Twitter', text: 'EPOorg | EPOjobs', link: '#' },
+  { soMeIconsVariant: 'Youtube', text: 'EPO official', link: '#' },
 ];

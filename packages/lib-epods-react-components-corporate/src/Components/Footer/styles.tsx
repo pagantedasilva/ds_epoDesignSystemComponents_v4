@@ -1,7 +1,6 @@
-import React from 'react';
 import { StyleObject } from 'src/Themes';
 
-export const sockerSuperContainer = (variant:string) => ({
+export const sockerDynamicContainer = (variant:string) => ({
     width: '100%',
     backgroundColor: 'var(--epods--color-corporate-cool-grey-15)',
     display: variant === 'full' ? 'flex' : 'none',
@@ -39,7 +38,7 @@ export const sockerSuperContainer = (variant:string) => ({
     },
   };
 
-  export const sockerSubContent: StyleObject = {
+  export const sockerColumn: StyleObject = {
     width: '100%',
     display: 'flex',
     flexDirection: 'column' as 'column',

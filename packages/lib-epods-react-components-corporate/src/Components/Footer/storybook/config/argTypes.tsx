@@ -1,5 +1,5 @@
 export const argTypes = {
-  variant: {
+  footerVariant: {
     table: { category: 'Theming and layout', disable: false },
     options: ['minimal', 'full'],
     description: 'Controls the variant',

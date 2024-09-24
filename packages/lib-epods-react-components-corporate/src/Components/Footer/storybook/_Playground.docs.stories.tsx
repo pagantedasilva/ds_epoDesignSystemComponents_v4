@@ -1,7 +1,7 @@
 import React from 'react';
 import { Footer } from '../index';
-import { FooterProps } from '..';
 import { argTypes } from './config/argTypes';
+import { FooterProps } from '../types';
 
 export default {
   title: 'Navigation/Footer',
@@ -13,11 +13,11 @@ export default {
 };
 
 export const PlaygroundLite = ({ ...args }: FooterProps) => {
-  const { variant } = args;
+  const { footerVariant } = args;
 
   return (
     <div>
-      <Footer variant={variant} />
+      <Footer footerVariant={footerVariant} />
     </div>
   );
 };
