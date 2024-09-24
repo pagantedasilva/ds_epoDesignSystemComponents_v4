@@ -2,7 +2,7 @@
 
 exports[`PrimeCarousel component is rendered 1`] = `
 <div
-  class=" prime-carousel"
+  class="prime-carousel "
   data-testid="epo-primecarousel"
 >
   <div
