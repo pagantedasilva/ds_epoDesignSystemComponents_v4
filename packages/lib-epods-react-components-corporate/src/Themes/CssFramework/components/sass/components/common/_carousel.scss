@@ -102,6 +102,12 @@
         }
     }
 
+    /* Class to disable horizontal padding */
+    .prime-carousel.no-padding-x {
+        padding-left: 0;
+        padding-right: 0;
+    }
+
     /* BEGIN CSS FROM PRIMEREACT */
     .p-carousel {
         display: flex;
