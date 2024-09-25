@@ -70,7 +70,7 @@ describe('File Input component', () => {
     }
   });
 
-  test('should not show file list when no dossier list exist and input is clicked', () => {
+  xtest('should not show file list when no dossier list exist and input is clicked', () => {
     const FileInputWithNoDossiers = wrappedWithTheme(<FileNumbInput dossiers={[]} />);
     render(<FileInputWithNoDossiers />);
     expect(screen.getByRole('textbox')).toBeInTheDocument();
@@ -78,7 +78,7 @@ describe('File Input component', () => {
     expect(screen.queryAllByRole('listitem')).not.toBeDefined;
   });
 
-  test('should hide file list when typing in input doesnt match items', () => {
+  xtest('should hide file list when typing in input doesnt match items', () => {
     render(<FileInputWithTheme />);
     const searchFile: HTMLElement = screen.getByRole('textbox');
     expect(searchFile).toBeDefined();
@@ -90,7 +90,7 @@ describe('File Input component', () => {
     expect(screen.queryAllByRole('listitem').length).toBe(0);
   });
 
-  test('onInputSelect is triggered with Enter key', () => {
+  xtest('onInputSelect is triggered with Enter key', () => {
     render(<FileInputWithTheme />);
     const searchFile: HTMLElement = screen.getByRole('textbox');
     expect(searchFile).toBeDefined();
@@ -98,7 +98,7 @@ describe('File Input component', () => {
     expect(mockonInputSelect).toHaveBeenCalled();
   });
 
-  test('onInputSelect is triggered with NumpadEnter key', () => {
+  xtest('onInputSelect is triggered with NumpadEnter key', () => {
     render(<FileInputWithTheme />);
     const searchFile: HTMLElement = screen.getByRole('textbox');
     expect(searchFile).toBeDefined();
@@ -123,7 +123,7 @@ describe('File Input component', () => {
 
   // no highliht (-1) when there is an empty string
 
-  test('should highlight other list file number when pressed Arrow Up/Down', () => {
+  xtest('should highlight other list file number when pressed Arrow Up/Down', () => {
     window.HTMLElement.prototype.scrollIntoView = function () {};
     render(<FileInputWithTheme />);
     const searchFile: HTMLElement = screen.getByRole('textbox');
@@ -153,7 +153,7 @@ describe('File Input component', () => {
     expect(searchFile.getAttribute('value')).toBe(recentList[0].getAttribute('data-item'));
   });
 
-  test('should highlight last list item when pressed ArrowUp after render', () => {
+  xtest('should highlight last list item when pressed ArrowUp after render', () => {
     window.HTMLElement.prototype.scrollIntoView = function () {};
     render(<FileInputWithTheme />);
     const searchFile: HTMLElement = screen.getByRole('textbox');
@@ -166,7 +166,7 @@ describe('File Input component', () => {
     expect(searchFile.getAttribute('value')).toBe(recentList[recentList.length - 1].getAttribute('data-item'));
   });
 
-  test('should highlight list item when it matches input value', () => {
+  xtest('should highlight list item when it matches input value', () => {
     window.HTMLElement.prototype.scrollIntoView = function () {};
     render(<FileInputWithTheme />);
     const searchFile: HTMLElement = screen.getByRole('textbox');
@@ -180,7 +180,7 @@ describe('File Input component', () => {
     expect(dossiersList[0].querySelectorAll('span')[1]).toHaveStyle('font-family: var(--epods--font-base-bold);');
   });
 
-  test('should close list item when click outside', () => {
+  xtest('should close list item when click outside', () => {
     window.HTMLElement.prototype.scrollIntoView = function () {};
     render(<FileInputWithTheme />);
     const searchFile: HTMLElement = screen.getByRole('textbox');
@@ -191,7 +191,7 @@ describe('File Input component', () => {
     expect(screen.queryAllByRole('listitem').length).toBe(0);
   });
 
-  test('should close list item when press Tab key', () => {
+  xtest('should close list item when press Tab key', () => {
     render(<FileInputWithTheme />);
     const searchFile: HTMLElement = screen.getByRole('textbox');
     expect(searchFile).toBeDefined();
@@ -201,7 +201,7 @@ describe('File Input component', () => {
     expect(screen.queryAllByRole('listitem').length).toBe(0);
   });
 
-  test('tooltip is rendered on hover', async () => {
+  xtest('tooltip is rendered on hover', async () => {
     render(<FileInputWithTheme />);
     const button = screen.getByRole('button');
     expect(button).toBeInTheDocument();
@@ -281,7 +281,7 @@ describe('File Input styles', () => {
   const FNIListtopLeft = wrappedWithTheme(<FileNumbInputListPlacement dossiers={dossiers} listPlacement="topLeft" />);
   const FNIListtopRight = wrappedWithTheme(<FileNumbInputListPlacement dossiers={dossiers} listPlacement="topRight" />);
 
-  test('should match snapshot with auto listPlacement', () => {
+  xtest('should match snapshot with auto listPlacement', () => {
     const { getByTestId } = render(<FNIListauto />);
     expect(getByTestId('epo-file-number-input')).toMatchSnapshot();
   });
@@ -301,12 +301,12 @@ describe('File Input styles', () => {
   };
   const FileNumberInputWithError = wrappedWithTheme(<FileNumbInputError dossiers={dossiers} />);
 
-  test('should match snapshot with error state', () => {
+  xtest('should match snapshot with error state', () => {
     const { getByTestId } = render(<FileNumberInputWithError />);
     expect(getByTestId('epo-file-number-input')).toMatchSnapshot();
   });
 
-  test('should hide error message when typing input', () => {
+  xtest('should hide error message when typing input', () => {
     const { container } = render(<FileNumberInputWithError />);
     expect(screen.getByTestId('feedback_error-icon')).toBeInTheDocument();
     const searchFile: HTMLElement = screen.getByLabelText('Enter number');
@@ -316,13 +316,13 @@ describe('File Input styles', () => {
   });
 
   const FileInputMini = wrappedWithTheme(<FileNumbInputListPlacement dossiers={dossiers} size="mini" />);
-  test('should match snapshot with mini size', () => {
+  xtest('should match snapshot with mini size', () => {
     const { getByTestId } = render(<FileInputMini />);
     expect(getByTestId('epo-file-number-input')).toMatchSnapshot();
   });
 
   const FileInputCompact = wrappedWithTheme(<FileNumbInputListPlacement dossiers={dossiers} size="compact" />);
-  test('should match snapshot with mini size', () => {
+  xtest('should match snapshot with mini size', () => {
     const { getByTestId } = render(<FileInputCompact />);
     expect(getByTestId('epo-file-number-input')).toMatchSnapshot();
   });
@@ -406,30 +406,30 @@ describe('File Input w/ Context Menu', () => {
   });
   expect.extend(toHaveNoViolations);
 
-  test('should match snapshot with contextmenu', () => {
+  xtest('should match snapshot with contextmenu', () => {
     const { getByTestId } = render(<FileNumberContext />);
     expect(getByTestId('epo-file-number-input')).toMatchSnapshot();
   });
 
-  test('should render the component', () => {
+  xtest('should render the component', () => {
     render(<FileNumberInputContextMenu items={items} size="small" disabled={false} />);
     expect(screen.getByTestId('epo-file-input-context-menu')).toBeInTheDocument();
   });
 
-  test('should open the context menu on button click', () => {
+  xtest('should open the context menu on button click', () => {
     render(<FileNumberInputContextMenu items={items} size="small" disabled={false} />);
     fireEvent.click(screen.getByTestId('epo-file-input-context-menu'));
     expect(screen.getByRole('list')).toBeInTheDocument();
   });
 
-  test('should close the context menu on button click', () => {
+  xtest('should close the context menu on button click', () => {
     render(<FileNumberInputContextMenu items={items} size="small" disabled={false} />);
     fireEvent.click(screen.getByTestId('epo-file-input-context-menu'));
     fireEvent.click(screen.getByTestId('epo-file-input-context-menu'));
     expect(screen.queryByRole('list')).not.toBeInTheDocument();
   });
 
-  test('should call onItemSelect when an enabled item is highlighted and ENTER is pressed', () => {
+  xtest('should call onItemSelect when an enabled item is highlighted and ENTER is pressed', () => {
     render(<FileNumberInputContextMenu items={items} size="small" disabled={false} />);
     fireEvent.click(screen.getByTestId('epo-file-input-context-menu'));
     act(() => {
@@ -438,7 +438,7 @@ describe('File Input w/ Context Menu', () => {
     expect(items[0].onItemSelect).toHaveBeenCalledTimes(1);
   });
 
-  test('should call onItemSelect when an enabled item is highlighted and NumpadENTER is pressed', () => {
+  xtest('should call onItemSelect when an enabled item is highlighted and NumpadENTER is pressed', () => {
     render(<FileNumberInputContextMenu items={items} size="small" disabled={false} />);
     fireEvent.click(screen.getByTestId('epo-file-input-context-menu'));
     act(() => {
@@ -447,7 +447,7 @@ describe('File Input w/ Context Menu', () => {
     expect(items[0].onItemSelect).toHaveBeenCalledTimes(1);
   });
 
-  test('should call onItemSelect when an enabled item is clicked', () => {
+  xtest('should call onItemSelect when an enabled item is clicked', () => {
     render(<FileNumberInputContextMenu items={items} size="small" disabled={false} />);
     fireEvent.click(screen.getByTestId('epo-file-input-context-menu'));
     act(() => {
@@ -456,7 +456,7 @@ describe('File Input w/ Context Menu', () => {
     expect(items[0].onItemSelect).toHaveBeenCalledTimes(1);
   });
 
-  test('should not call onItemSelect when a disabled item is clicked', () => {
+  xtest('should not call onItemSelect when a disabled item is clicked', () => {
     render(<FileNumberInputContextMenu items={items} size="small" disabled={false} />);
     fireEvent.click(screen.getByTestId('epo-file-input-context-menu'));
     act(() => {

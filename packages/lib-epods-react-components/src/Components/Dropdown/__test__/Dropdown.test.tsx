@@ -3,6 +3,7 @@ import { axe, toHaveNoViolations } from 'jest-axe';
 import React from 'react';
 
 import { Dropdown } from '../';
+import { Dropdown as DropdownBase } from '../base';
 
 import { wrappedWithTheme } from '../../../Utilities/test/test-utils';
 import { MIcon } from '../../Icon';
@@ -254,5 +255,38 @@ describe('DropDown component', () => {
 
     expect(screen.getByText('Azure')).toBeInTheDocument();
     expect(container.querySelector('.icon-search')).toBeInTheDocument();
+  });
+});
+
+describe('DropDown base component', () => {
+  let options = [
+    { label: 'AntiqueWhite', id: '#FAEBD7' },
+    { label: 'Aqua', id: '#00FFFF' },
+    { label: 'Aquamarine', id: '#7FFFD4' },
+    { label: 'Azure', id: '#F0FFFF' },
+    { label: 'Beige', id: '#F5F5DC' },
+  ];
+
+  const onChange = jest.fn();
+
+  afterEach(cleanup);
+  expect.extend(toHaveNoViolations);
+
+  test('is rendered and the list is open', async () => {
+    const DPComponent = wrappedWithTheme(
+      <DropdownBase
+        data-testid="epo-dropdown-base"
+        id="epo-dropdown-97586"
+        value={[{ label: 'Azure', id: '#F0FFFF' }]}
+        onChange={onChange}
+        options={options}
+      />
+    );
+    const { container } = render(<DPComponent />);
+
+    expect(screen.getByText('Azure')).toBeInTheDocument();
+    await fireEvent.click(screen.getByText('Azure'));
+
+    expect(screen.getByText('Beige')).toBeInTheDocument();
   });
 });

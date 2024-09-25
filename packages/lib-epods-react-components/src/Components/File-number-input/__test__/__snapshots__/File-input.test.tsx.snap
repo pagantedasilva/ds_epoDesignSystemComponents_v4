@@ -1,0 +1,446 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`File Input component should match snapshot 1`] = `
+<div
+  class="d-inline-flex align-items-center"
+  data-testid="epo-file-number-input"
+>
+  <div
+    aria-expanded="false"
+    aria-haspopup="true"
+    class="d-inline-flex epo_al epo_am epo_an epo_ao epo_ap"
+    tabindex="-1"
+  >
+    <div
+      class="epo_at epo_au epo_av epo_aq epo_aw epo_ax epo_ay epo_az epo_b0 epo_b1 epo_b2 epo_b3 epo_b4 epo_b5 epo_b6 epo_al epo_ao epo_b7 epo_b8 epo_b9 epo_ba epo_bb epo_bc epo_bd epo_be epo_bf epo_bg epo_bh epo_bi epo_bj epo_bk epo_bl epo_bm epo_bn epo_bo epo_bp epo_bq epo_br epo_bs epo_bt epo_bu"
+      data-baseweb="input"
+      data-epo="epo-input-40x"
+      part="epo-input-40x"
+    >
+      <div
+        class="epo_au epo_aq epo_bv epo_b5 epo_b6 epo_b9 epo_bw epo_bb epo_bx epo_by epo_bz epo_bk epo_c0 epo_c1 epo_c2 epo_c3 epo_c4"
+        data-baseweb="base-input"
+      >
+        <input
+          aria-invalid="false"
+          aria-label="Enter number"
+          aria-required="false"
+          autocomplete="off"
+          class="epo_at epo_bz epo_c5 epo_c6 epo_c7 epo_c8 epo_c9 epo_ca epo_cb epo_cc epo_cd epo_aq epo_bl epo_bk epo_ce epo_cf epo_cg epo_ch epo_ci epo_cj epo_b9 epo_ba epo_bb epo_bc epo_by epo_ck epo_cl epo_br"
+          inputmode="text"
+          overrides="[object Object]"
+          placeholder="Enter number"
+          style="pointer-events: all;"
+          tabindex="0"
+          type="text"
+          value=""
+        />
+      </div>
+    </div>
+    <button
+      aria-describedby="bui3"
+      aria-label="Open"
+      class="undefined epo_cm epo_cn epo_bs epo_co epo_cp epo_cq epo_cr epo_cs epo_b0 epo_b2 epo_b1 epo_b3 epo_cd epo_ct epo_cu epo_cv epo_cw epo_cx epo_cy epo_cz epo_d0 epo_d1 epo_d2 epo_d3 epo_d4 epo_d5 epo_d6 epo_d7 epo_d8 epo_d9 epo_da epo_db epo_dc epo_dd epo_de epo_df epo_am epo_an epo_dg epo_dh epo_di epo_dj epo_dk epo_dl epo_dm epo_dn epo_do epo_dp epo_dq epo_dr epo_ds epo_dt epo_du epo_as epo_dv epo_bk epo_dw epo_dx epo_bf epo_bg epo_be epo_bd epo_dy epo_dz epo_e0 epo_e1 epo_e2 epo_e3"
+      data-baseweb="button"
+      data-epo="epo-button-40x"
+      data-size="default"
+      data-theme="tertiary"
+      id="bui3__anchor"
+      overrides="[object Object]"
+      part="epo-button-40x"
+      shape="last"
+      tabindex="-1"
+      theme="tertiary"
+      type="button"
+    >
+      <div
+        class="epo_au epo_da epo_by"
+      >
+        <i
+          aria-hidden="false"
+          class="undefined epo_e4 epo_e5 epo_e6 epo_e7 epo_e8 epo_e9 epo_ea epo_eb epo_by epo_ec epo-icons icon-arrow_forward"
+          data-testid="arrow_forward-icon"
+        />
+      </div>
+       
+    </button>
+  </div>
+  <span />
+</div>
+`;
+
+exports[`File Input styles should match snapshot with auto listPlacement 1`] = `
+<div
+  class="d-inline-flex align-items-center"
+  data-testid="epo-file-number-input"
+>
+  <div
+    aria-expanded="false"
+    aria-haspopup="true"
+    class="d-inline-flex epo_al epo_am epo_an epo_ao epo_ap"
+    tabindex="-1"
+  >
+    <div
+      class="epo_at epo_au epo_av epo_aq epo_aw epo_ax epo_ay epo_az epo_b0 epo_b1 epo_b2 epo_b3 epo_b4 epo_b5 epo_b6 epo_al epo_ao epo_b7 epo_b8 epo_b9 epo_ba epo_bb epo_bc epo_bd epo_be epo_bf epo_bg epo_bh epo_bi epo_bj epo_bk epo_bl epo_bm epo_bn epo_bo epo_bp epo_bq epo_br epo_bs epo_bt epo_bu"
+      data-baseweb="input"
+      data-epo="epo-input-40x"
+      part="epo-input-40x"
+    >
+      <div
+        class="epo_au epo_aq epo_bv epo_b5 epo_b6 epo_b9 epo_bw epo_bb epo_bx epo_by epo_bz epo_bk epo_c0 epo_c1 epo_c2 epo_c3 epo_c4"
+        data-baseweb="base-input"
+      >
+        <input
+          aria-invalid="false"
+          aria-label="Number input"
+          aria-required="false"
+          autocomplete="off"
+          class="epo_at epo_bz epo_c5 epo_c6 epo_c7 epo_c8 epo_c9 epo_ca epo_cb epo_cc epo_cd epo_aq epo_bl epo_bk epo_ce epo_cf epo_cg epo_ch epo_ci epo_cj epo_b9 epo_ba epo_bb epo_bc epo_by epo_ck epo_cl epo_br"
+          inputmode="text"
+          overrides="[object Object]"
+          placeholder="No placeholder"
+          style="pointer-events: all;"
+          tabindex="0"
+          type="text"
+          value=""
+        />
+      </div>
+    </div>
+    <button
+      aria-describedby="bui3"
+      aria-label="Button"
+      class="undefined epo_cm epo_cn epo_bs epo_co epo_cp epo_cq epo_cr epo_cs epo_b0 epo_b2 epo_b1 epo_b3 epo_cd epo_ct epo_cu epo_cv epo_cw epo_cx epo_cy epo_cz epo_d0 epo_d1 epo_d2 epo_d3 epo_d4 epo_d5 epo_d6 epo_d7 epo_d8 epo_d9 epo_da epo_db epo_dc epo_dd epo_de epo_df epo_am epo_an epo_dg epo_dh epo_di epo_dj epo_dk epo_dl epo_dm epo_dn epo_do epo_dp epo_dq epo_dr epo_ds epo_dt epo_du epo_as epo_dv epo_bk epo_dw epo_dx epo_bf epo_bg epo_be epo_bd epo_dy epo_dz epo_e0 epo_e1 epo_e2 epo_e3"
+      data-baseweb="button"
+      data-epo="epo-button-40x"
+      data-size="default"
+      data-theme="tertiary"
+      id="bui3__anchor"
+      overrides="[object Object]"
+      part="epo-button-40x"
+      shape="last"
+      tabindex="-1"
+      theme="tertiary"
+      type="button"
+    >
+      <div
+        class="epo_au epo_da epo_by"
+      >
+        <i
+          aria-hidden="false"
+          class="undefined epo_e4 epo_e5 epo_e6 epo_e7 epo_e8 epo_e9 epo_ea epo_eb epo_by epo_ec epo-icons icon-arrow_forward"
+          data-testid="arrow_forward-icon"
+        />
+      </div>
+       
+    </button>
+  </div>
+  <span />
+</div>
+`;
+
+exports[`File Input styles should match snapshot with error state 1`] = `
+<div
+  aria-describedby="bui1"
+  aria-errormessage="bui1"
+  class="d-inline-flex align-items-center"
+  data-testid="epo-file-number-input"
+>
+  <div
+    aria-expanded="false"
+    aria-haspopup="true"
+    class="d-inline-flex epo_al epo_am epo_an epo_ao epo_ap epo_gk epo_gl epo_gm epo_gn"
+    tabindex="-1"
+  >
+    <div
+      class="epo_at epo_au epo_av epo_aq epo_aw epo_ax epo_ay epo_az epo_b0 epo_b1 epo_b2 epo_b3 epo_b4 epo_b5 epo_b6 epo_al epo_ao epo_b7 epo_b8 epo_b9 epo_ba epo_bb epo_bc epo_bd epo_ft epo_bf epo_bg epo_fu epo_bi epo_bj epo_bk epo_bl epo_bm epo_bn epo_bo epo_bp epo_bq epo_br epo_bs epo_bt epo_bu"
+      data-baseweb="input"
+      data-epo="epo-input-40x"
+      part="epo-input-40x"
+    >
+      <div
+        class="epo_au epo_aq epo_bv epo_b5 epo_b6 epo_b9 epo_bw epo_bb epo_bx epo_by epo_bz epo_bk epo_c0 epo_c1 epo_c2 epo_c3 epo_c4"
+        data-baseweb="base-input"
+      >
+        <input
+          aria-invalid="true"
+          aria-label="Enter number"
+          aria-required="false"
+          autocomplete="off"
+          class="epo_at epo_bz epo_c5 epo_c6 epo_c7 epo_c8 epo_c9 epo_ca epo_cb epo_cc epo_cd epo_aq epo_bl epo_bk epo_ce epo_cf epo_cg epo_ch epo_ci epo_cj epo_b9 epo_ba epo_bb epo_bc epo_by epo_ck epo_cl epo_br"
+          inputmode="text"
+          overrides="[object Object]"
+          placeholder="Enter number"
+          style="pointer-events: all;"
+          tabindex="0"
+          type="text"
+          value=""
+        />
+      </div>
+    </div>
+    <button
+      aria-label="Open"
+      class="undefined epo_cm epo_cn epo_bs epo_co epo_cp epo_cq epo_cr epo_cs epo_b0 epo_b2 epo_b1 epo_b3 epo_cd epo_ct epo_cu epo_cv epo_cw epo_cx epo_cy epo_cz epo_d0 epo_d1 epo_d2 epo_d3 epo_d4 epo_d5 epo_d6 epo_d7 epo_d8 epo_d9 epo_da epo_db epo_dc epo_dd epo_de epo_df epo_am epo_an epo_dg epo_dh epo_di epo_dj epo_dk epo_dl epo_dm epo_dn epo_do epo_dp epo_dq epo_dr epo_ds epo_dt epo_du epo_as epo_dv epo_bk epo_dw epo_dx epo_bf epo_bg epo_be epo_bd epo_dy epo_dz epo_e0 epo_e1 epo_e2 epo_e3"
+      data-baseweb="button"
+      data-epo="epo-button-40x"
+      data-size="default"
+      data-theme="tertiary"
+      id="bui3__anchor"
+      overrides="[object Object]"
+      part="epo-button-40x"
+      shape="last"
+      tabindex="-1"
+      theme="tertiary"
+      type="button"
+    >
+      <div
+        class="epo_au epo_da epo_by"
+      >
+        <i
+          aria-hidden="false"
+          class="undefined epo_e4 epo_e5 epo_e6 epo_e7 epo_e8 epo_e9 epo_ea epo_eb epo_by epo_ec epo-icons icon-arrow_forward"
+          data-testid="arrow_forward-icon"
+        />
+      </div>
+       
+    </button>
+  </div>
+  <span />
+</div>
+`;
+
+exports[`File Input styles should match snapshot with mini size 1`] = `
+<div
+  class="d-inline-flex align-items-center"
+  data-testid="epo-file-number-input"
+>
+  <div
+    aria-expanded="false"
+    aria-haspopup="true"
+    class="d-inline-flex epo_al epo_am epo_an epo_ao epo_gp"
+    tabindex="-1"
+  >
+    <div
+      class="epo_at epo_au epo_av epo_aq epo_aw epo_ax epo_ay epo_az epo_b0 epo_b1 epo_b2 epo_b3 epo_b4 epo_b5 epo_b6 epo_al epo_ao epo_b7 epo_b8 epo_b9 epo_gq epo_bb epo_bc epo_bd epo_be epo_bf epo_bg epo_bh epo_bi epo_bj epo_bk epo_bl epo_bm epo_bn epo_bo epo_bp epo_bq epo_br epo_bs epo_bt epo_bu"
+      data-baseweb="input"
+      data-epo="epo-input-40x"
+      part="epo-input-40x"
+    >
+      <div
+        class="epo_au epo_aq epo_bv epo_b5 epo_b6 epo_b9 epo_gr epo_bb epo_gs epo_by epo_bz epo_bk epo_c0 epo_c1 epo_c2 epo_c3 epo_c4"
+        data-baseweb="base-input"
+      >
+        <input
+          aria-invalid="false"
+          aria-label="Number input"
+          aria-required="false"
+          autocomplete="off"
+          class="epo_at epo_bz epo_c5 epo_c6 epo_c7 epo_c8 epo_c9 epo_ca epo_cb epo_cc epo_cd epo_aq epo_bl epo_bk epo_ce epo_cf epo_cg epo_ch epo_ci epo_cj epo_b9 epo_gq epo_bb epo_bc epo_by epo_ck epo_cl epo_gt"
+          inputmode="text"
+          overrides="[object Object]"
+          placeholder="No placeholder"
+          style="pointer-events: all;"
+          tabindex="0"
+          type="text"
+          value=""
+        />
+      </div>
+    </div>
+    <button
+      aria-describedby="bui3"
+      aria-label="Button"
+      class="force-square-height-based  epo_cm epo_cn epo_bs epo_co epo_cp epo_cq epo_cr epo_cs epo_b0 epo_b2 epo_b1 epo_b3 epo_cd epo_ct epo_cu epo_cv epo_cw epo_cx epo_cy epo_cz epo_d0 epo_d1 epo_d2 epo_d3 epo_d4 epo_d5 epo_d6 epo_d7 epo_d8 epo_d9 epo_da epo_db epo_dc epo_gu epo_de epo_gv epo_am epo_an epo_dg epo_dh epo_gw epo_gx epo_gy epo_gz epo_dm epo_dn epo_do epo_dp epo_dq epo_dr epo_ds epo_dt epo_du epo_as epo_h0 epo_bk epo_h1 epo_dx epo_bf epo_bg epo_be epo_bd epo_dy epo_dz epo_e0 epo_e1 epo_e2 epo_e3"
+      data-baseweb="button"
+      data-epo="epo-button-40x"
+      data-size="mini"
+      data-theme="tertiary"
+      id="bui3__anchor"
+      overrides="[object Object]"
+      part="epo-button-40x"
+      shape="last"
+      tabindex="-1"
+      theme="tertiary"
+      type="button"
+    >
+      <div
+        class="epo_au epo_da epo_by"
+      >
+        <i
+          aria-hidden="false"
+          class="undefined epo_e4 epo_e5 epo_e6 epo_e7 epo_e8 epo_e9 epo_ea epo_eb epo_by epo_ec epo-icons icon-arrow_forward"
+          data-testid="arrow_forward-icon"
+        />
+      </div>
+       
+    </button>
+  </div>
+  <span />
+</div>
+`;
+
+exports[`File Input styles should match snapshot with mini size 2`] = `
+<div
+  class="d-inline-flex align-items-center"
+  data-testid="epo-file-number-input"
+>
+  <div
+    aria-expanded="false"
+    aria-haspopup="true"
+    class="d-inline-flex epo_al epo_am epo_an epo_ao epo_h3"
+    tabindex="-1"
+  >
+    <div
+      class="epo_at epo_au epo_av epo_aq epo_aw epo_ax epo_ay epo_az epo_b0 epo_b1 epo_b2 epo_b3 epo_b4 epo_b5 epo_b6 epo_al epo_ao epo_b7 epo_b8 epo_b9 epo_h4 epo_bb epo_bc epo_bd epo_be epo_bf epo_bg epo_bh epo_bi epo_bj epo_bk epo_bl epo_bm epo_bn epo_bo epo_bp epo_bq epo_br epo_bs epo_bt epo_bu"
+      data-baseweb="input"
+      data-epo="epo-input-40x"
+      part="epo-input-40x"
+    >
+      <div
+        class="epo_au epo_aq epo_bv epo_b5 epo_b6 epo_h5 epo_h6 epo_bb epo_h7 epo_by epo_bz epo_bk epo_c0 epo_c1 epo_c2 epo_c3 epo_c4"
+        data-baseweb="base-input"
+      >
+        <input
+          aria-invalid="false"
+          aria-label="Number input"
+          aria-required="false"
+          autocomplete="off"
+          class="epo_at epo_bz epo_c5 epo_c6 epo_c7 epo_c8 epo_c9 epo_ca epo_cb epo_cc epo_cd epo_aq epo_bl epo_bk epo_ce epo_cf epo_cg epo_ch epo_ci epo_cj epo_b9 epo_h4 epo_bb epo_bc epo_by epo_ck epo_cl epo_h8"
+          inputmode="text"
+          overrides="[object Object]"
+          placeholder="No placeholder"
+          style="pointer-events: all;"
+          tabindex="0"
+          type="text"
+          value=""
+        />
+      </div>
+    </div>
+    <button
+      aria-describedby="bui3"
+      aria-label="Button"
+      class="force-square-height-based  epo_cm epo_cn epo_bs epo_co epo_cp epo_cq epo_cr epo_cs epo_b0 epo_b2 epo_b1 epo_b3 epo_cd epo_ct epo_cu epo_cv epo_cw epo_cx epo_cy epo_cz epo_d0 epo_d1 epo_d2 epo_d3 epo_d4 epo_d5 epo_d6 epo_d7 epo_d8 epo_d9 epo_da epo_db epo_dc epo_h9 epo_de epo_ha epo_am epo_an epo_dg epo_dh epo_hb epo_hc epo_hd epo_he epo_dm epo_dn epo_do epo_dp epo_dq epo_dr epo_ds epo_dt epo_du epo_as epo_hf epo_bk epo_hg epo_dx epo_bf epo_bg epo_be epo_bd epo_dy epo_dz epo_e0 epo_e1 epo_e2 epo_e3"
+      data-baseweb="button"
+      data-epo="epo-button-40x"
+      data-size="compact"
+      data-theme="tertiary"
+      id="bui3__anchor"
+      overrides="[object Object]"
+      part="epo-button-40x"
+      shape="last"
+      tabindex="-1"
+      theme="tertiary"
+      type="button"
+    >
+      <div
+        class="epo_au epo_da epo_by"
+      >
+        <i
+          aria-hidden="false"
+          class="undefined epo_e4 epo_e5 epo_e6 epo_e7 epo_e8 epo_e9 epo_ea epo_eb epo_by epo_ec epo-icons icon-arrow_forward"
+          data-testid="arrow_forward-icon"
+        />
+      </div>
+       
+    </button>
+  </div>
+  <span />
+</div>
+`;
+
+exports[`File Input w/ Context Menu should match snapshot with contextmenu 1`] = `
+<div
+  class="d-inline-flex align-items-center"
+  data-testid="epo-file-number-input"
+>
+  <div
+    aria-expanded="false"
+    aria-haspopup="true"
+    class="d-inline-flex epo_al epo_am epo_an epo_ao epo_ap"
+    tabindex="-1"
+  >
+    <div
+      class="epo_at epo_au epo_av epo_aq epo_aw epo_ax epo_ay epo_az epo_b0 epo_b1 epo_b2 epo_b3 epo_b4 epo_b5 epo_b6 epo_al epo_ao epo_b7 epo_b8 epo_b9 epo_ba epo_bb epo_bc epo_bd epo_be epo_bf epo_bg epo_bh epo_bi epo_bj epo_bk epo_bl epo_bm epo_bn epo_bo epo_bp epo_bq epo_br epo_bs epo_bt epo_bu"
+      data-baseweb="input"
+      data-epo="epo-input-40x"
+      part="epo-input-40x"
+    >
+      <div
+        class="epo_au epo_aq epo_bv epo_b5 epo_b6 epo_b9 epo_bw epo_bb epo_bx epo_by epo_bz epo_bk epo_c0 epo_c1 epo_c2 epo_c3 epo_c4"
+        data-baseweb="base-input"
+      >
+        <input
+          aria-invalid="false"
+          aria-label="Enter number"
+          aria-required="false"
+          autocomplete="off"
+          class="epo_at epo_bz epo_c5 epo_c6 epo_c7 epo_c8 epo_c9 epo_ca epo_cb epo_cc epo_cd epo_aq epo_bl epo_bk epo_ce epo_cf epo_cg epo_ch epo_ci epo_cj epo_b9 epo_ba epo_bb epo_bc epo_by epo_ck epo_cl epo_br"
+          inputmode="text"
+          overrides="[object Object]"
+          placeholder="Enter number"
+          style="pointer-events: all;"
+          tabindex="0"
+          type="text"
+          value=""
+        />
+      </div>
+    </div>
+    <button
+      aria-label="Open"
+      class="undefined epo_cm epo_cn epo_bs epo_co epo_cp epo_cq epo_cr epo_cs epo_b0 epo_b2 epo_b1 epo_b3 epo_cd epo_ct epo_cu epo_cv epo_cw epo_cx epo_cy epo_cz epo_d0 epo_d1 epo_d2 epo_d3 epo_d4 epo_d5 epo_d6 epo_d7 epo_d8 epo_d9 epo_da epo_db epo_dc epo_dd epo_de epo_df epo_am epo_an epo_dg epo_dh epo_di epo_dj epo_dk epo_dl epo_dm epo_dn epo_do epo_dp epo_dq epo_dr epo_ds epo_dt epo_du epo_as epo_dv epo_bk epo_dw epo_dx epo_bf epo_bg epo_be epo_bd epo_dy epo_dz epo_e0 epo_e1 epo_e2 epo_e3"
+      data-baseweb="button"
+      data-epo="epo-button-40x"
+      data-size="default"
+      data-theme="tertiary"
+      id="bui3__anchor"
+      overrides="[object Object]"
+      part="epo-button-40x"
+      shape="last"
+      tabindex="-1"
+      theme="tertiary"
+      type="button"
+    >
+      <div
+        class="epo_au epo_da epo_by"
+      >
+        <i
+          aria-hidden="false"
+          class="undefined epo_e4 epo_e5 epo_e6 epo_e7 epo_e8 epo_e9 epo_ea epo_eb epo_by epo_ec epo-icons icon-arrow_forward"
+          data-testid="arrow_forward-icon"
+        />
+      </div>
+       
+    </button>
+  </div>
+  <span />
+  <div
+    aria-expanded="false"
+    aria-haspopup="true"
+  >
+    <button
+      aria-label="false"
+      class="force-square-height-based ml-xs epo_cm epo_cn epo_bs epo_co epo_cp epo_cq epo_cr epo_cs epo_b0 epo_b2 epo_b1 epo_b3 epo_cd epo_ct epo_cu epo_cv epo_cw epo_cx epo_cy epo_cz epo_d0 epo_d1 epo_d2 epo_hj epo_hk epo_hl epo_hm epo_d7 epo_d8 epo_d9 epo_da epo_db epo_dc epo_dd epo_de epo_df epo_am epo_an epo_al epo_ao epo_di epo_dj epo_dk epo_dl epo_dm epo_bz epo_do epo_dp epo_dq epo_dr epo_ds epo_dt epo_du epo_as epo_dv epo_bk epo_dw epo_dx epo_hn epo_ho epo_hp epo_hq epo_dy epo_dz epo_e0 epo_e1 epo_e2"
+      data-active="false"
+      data-baseweb="button"
+      data-disabled="false"
+      data-epo="epo-button-40x"
+      data-size="default"
+      data-testid="epo-file-input-context-menu"
+      data-theme="tertiary-phantom"
+      part="epo-button-40x"
+      theme="tertiary-phantom"
+    >
+       
+      <div
+        class="epo_au epo_d8 epo_by"
+      >
+        <i
+          aria-hidden="false"
+          class="undefined epo_e4 epo_e5 epo_e6 epo_e7 epo_e8 epo_e9 epo_ea epo_eb epo_by epo_ec epo-icons icon-more_vert"
+          data-testid="more_vert-icon"
+          title="Open menu"
+        />
+      </div>
+    </button>
+    <span />
+  </div>
+</div>
+`;
