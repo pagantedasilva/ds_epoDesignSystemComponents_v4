@@ -29,7 +29,7 @@ module.exports = {
     '../src/Components/Drawer/**/*.@(pg|docs|drupal).stories.@(tsx|mdx)',
     '../src/Components/Dropdown-button/**/*.@(pg|docs|drupal).stories.@(tsx|mdx)',
     '../src/Components/Dropdown-button/**/*.@(pg|docs|drupal).stories.@(tsx|mdx)',
-    '../src/Components/Dropdown-button-floating-PoC/**/*.@(pg|docs|drupal).stories.@(tsx|mdx)',
+    '../src/Components/Floating-ui/**/*.@(pg|docs|drupal).stories.@(tsx|mdx)',
     '../src/Components/Dropdown/**/*.@(pg|docs|drupal).stories.@(tsx|mdx)',
     '../src/Components/Examiner/**/*.@(pg|docs|drupal).stories.@(tsx|mdx)',
     '../src/Components/External-panel/**/*.@(pg|docs|drupal).stories.@(tsx|mdx)',
