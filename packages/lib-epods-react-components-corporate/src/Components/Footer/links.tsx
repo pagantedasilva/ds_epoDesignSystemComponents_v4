@@ -1,3 +1,5 @@
+// Deben definirse en los args!!! No aqui.
+
 export type column3OptionsType = {
   soMeIconsVariant: 'Facebook' | 'Twitter' | 'Linkedin' | 'Youtube' | 'TikTok' | 'Instagram';
   text: string;

@@ -13,11 +13,11 @@ export default {
 };
 
 export const PlaygroundLite = ({ ...args }: FooterProps) => {
-  const { footerVariant } = args;
+  const { footerVariant, ...rest } = args;
 
   return (
     <div>
-      <Footer footerVariant={footerVariant} />
+      <Footer footerVariant={footerVariant} {...rest}/>
     </div>
   );
 };
