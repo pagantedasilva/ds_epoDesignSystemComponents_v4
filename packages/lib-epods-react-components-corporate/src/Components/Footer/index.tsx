@@ -28,7 +28,7 @@ import {
   defaultExpandableHeadingOptions,
   defaultColumn2Headings,
   defaultSoMeCombos,
-} from './storybook/config/argTypes';
+} from './links';
 
 export const ExpandableColumn = (props) => {
   const [isOpen, setIsOpen] = React.useState(false);

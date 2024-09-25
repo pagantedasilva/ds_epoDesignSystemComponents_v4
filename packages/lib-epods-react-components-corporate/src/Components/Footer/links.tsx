@@ -1,12 +1,10 @@
-// Deben definirse en los args!!! No aqui.
-
 export type column3OptionsType = {
   soMeIconsVariant: 'Facebook' | 'Twitter' | 'Linkedin' | 'Youtube' | 'TikTok' | 'Instagram';
   text: string;
   link: string;
 };
 
-export const footerOptions = {
+export const defaultFooterOptions = {
   minimal: [
     { text: 'Sitemap', link: '#' },
     { text: 'Accesibility', link: '#' },
@@ -24,7 +22,9 @@ export const footerOptions = {
   ],
 };
 
-export const column1Options = [
+export const defaultExpandableHeading = 'Services & support';
+
+export const defaultExpandableHeadingOptions = [
   { text: 'FAQ', link: '#' },
   { text: 'Publications', link: '#' },
   { text: 'Procedural communications', link: '#' },
@@ -36,7 +36,7 @@ export const column1Options = [
   { text: 'Availability of online services', link: '#' },
 ];
 
-export const column2Options = [
+export const defaultColumn2Headings = [
   { text: 'Jobs & careers', link: '#' },
   { text: 'Press centre', link: '#' },
   { text: 'Single Access Portal', link: '#' },
@@ -44,7 +44,7 @@ export const column2Options = [
   { text: 'Boards of appeal', link: '#' },
 ];
 
-export const column3Options: column3OptionsType[] = [
+export const defaultSoMeCombos: column3OptionsType[] = [
   { soMeIconsVariant: 'Facebook', text: 'European Patent Office | EPO Jobs', link: '#' },
   { soMeIconsVariant: 'Instagram', text: 'EuropeanPatentOffice', link: '#' },
   { soMeIconsVariant: 'Linkedin', text: 'European Patent Office | EPO Jobs | EPO Procurement', link: '#' },
