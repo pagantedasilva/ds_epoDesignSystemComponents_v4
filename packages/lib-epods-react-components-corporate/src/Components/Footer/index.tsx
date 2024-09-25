@@ -9,7 +9,7 @@ import {
   SockerContainer,
   SockerDynamicContainer,
 } from './footerSubcomponents';
-import { column1Options, column2Options, column3Options, footerOptions } from './links';
+
 import {
   expandableButtonStyle,
   footerContent,
@@ -22,26 +22,35 @@ import { FooterProps } from './types';
 import { css } from '@storybook/theming';
 import { Button } from '../Button';
 
-export const ExandibleColumn = () => {
+import {
+  defaultFooterOptions,
+  defaultExpandableHeading,
+  defaultExpandableHeadingOptions,
+  defaultColumn2Headings,
+  defaultSoMeCombos,
+} from './storybook/config/argTypes';
+
+export const ExpandableColumn = (props) => {
   const [isOpen, setIsOpen] = React.useState(false);
   const [css] = useStyletron();
+  const { text, options} = props;
   return (
     <SockerColumn>
       {/* Los SockerColumn se DEBEN contribuir desde la historia */}
       <div className="d-flex align-items-center justify-content-between w-100">
-        <Heading>Services & support</Heading>
+        <Heading>{text}</Heading>
         <Button
           onlyIcon
           theme="secondary"
           shape="pill"
-          iconBefore={isOpen ? "keyboard_arrow_up": "keyboard_arrow_down"}
+          iconBefore={isOpen ? 'keyboard_arrow_up' : 'keyboard_arrow_down'}
           className={css(expandableButtonStyle)}
           onClick={() => {
             setIsOpen(!isOpen);
           }}
         />
       </div>
-      {column1Options.map((option, index) => (
+      {options.map((option, index) => (
         <span key={index} className={css(sockerTextStyles(isOpen))}>
           {option.text}
         </span>
@@ -51,33 +60,58 @@ export const ExandibleColumn = () => {
   );
 };
 
+export const HeadingsSecondColumn = (props) => {
+  const { headings } = props;
+
+  return (
+    <SockerColumn>
+      {headings.map((heading, index) => (
+        <>
+          <Heading key={index}>{heading.text}</Heading>
+          <Separator />
+        </>
+      ))}
+    </SockerColumn>
+  );
+};
+
+export const SoMeCombosColumn = (props) => {
+  const { soMeCombos } = props;
+  const [css] = useStyletron();
+
+  return (
+    <SockerColumn>
+      {soMeCombos.map((soMeCombo, index) => (
+        <div key={index} className={css(socialMediaInfo)}>
+          <span style={{ height: '40px', width: '40px' }}>
+            <SocialMediaIcons soMeIconsVariant={soMeCombo.soMeIconsVariant} />
+          </span>
+          <span className={css(sockerSoMeIconsTextStyles)}>{soMeCombo.text}</span>
+        </div>
+      ))}
+    </SockerColumn>
+  );
+};
+
 export const Footer = React.forwardRef<HTMLDivElement, FooterProps>((props, ref) => {
-  const { footerVariant = 'minimal', ...rest } = props;
+  const {
+    footerVariant = 'minimal',
+    footerOptions = defaultFooterOptions,
+    expandableHeading = defaultExpandableHeading,
+    expandableHeadingOptions = defaultExpandableHeadingOptions,
+    column2Headings = defaultColumn2Headings,
+    column3SoMeCombos = defaultSoMeCombos,
+    ...rest
+  } = props;
   const [useCss] = useStyletron();
 
   return (
     <>
       <SockerDynamicContainer footerVariant={footerVariant}>
         <SockerContainer>
-          <ExandibleColumn></ExandibleColumn>
-          <SockerColumn>
-            {column2Options.map((option, index) => (
-              <>
-                <Heading key={index}>{option.text}</Heading>
-                <Separator />
-              </>
-            ))}
-          </SockerColumn>
-          <SockerColumn>
-            {column3Options.map((option, index) => (
-              <div key={index} className={useCss(socialMediaInfo)}>
-                <span style={{ height: '40px', width: '40px' }}>
-                  <SocialMediaIcons soMeIconsVariant={option.soMeIconsVariant} />
-                </span>
-                <span className={useCss(sockerSoMeIconsTextStyles)}>{option.text}</span>
-              </div>
-            ))}
-          </SockerColumn>
+          <ExpandableColumn text={expandableHeading} options={expandableHeadingOptions} />
+          <HeadingsSecondColumn headings={column2Headings} />
+          <SoMeCombosColumn soMeCombos={column3SoMeCombos} />
         </SockerContainer>
       </SockerDynamicContainer>
 
