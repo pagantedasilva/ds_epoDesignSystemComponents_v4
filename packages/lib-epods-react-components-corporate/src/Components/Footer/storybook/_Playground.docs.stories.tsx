@@ -86,7 +86,7 @@ export const Full = ({ ...args }: FooterProps) => {
       <Footer>
         <FooterContainer>
           {footerOptions.map((footerOption, index) => (
-            <FooterContainerItem key={`footer-container-item-${index}`}>{footerOption.text}</FooterContainerItem>
+            <FooterContainerItem key={`footer-container-item-${index}`}>{JSON.stringify(footerOption)}</FooterContainerItem>
           ))}
         </FooterContainer>
       </Footer>
@@ -108,7 +108,7 @@ export const Minimal = ({ ...args }: FooterProps) => {
     <Footer>
       <FooterContainer>
         {footerOptions.map((footerOption, index) => (
-          <FooterContainerItem key={`footer-container-item-${index}`}>{footerOption.text}</FooterContainerItem>
+          <FooterContainerItem key={`footer-container-item-${index}`}>{JSON.stringify(footerOption)}</FooterContainerItem>
         ))}
       </FooterContainer>
     </Footer>

@@ -1,0 +1,5 @@
+// /* Footer */
+[data-epo='epo-link-#{$version}'],
+:root [epo-theme='corporate'] ::part(epo-link-#{$version}) {
+  --epods--color-text-primary-action: 'red';
+}

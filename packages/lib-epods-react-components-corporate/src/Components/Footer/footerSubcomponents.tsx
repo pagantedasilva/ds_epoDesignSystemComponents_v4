@@ -18,6 +18,7 @@ import {
 } from './styles';
 import { FooterProps } from './types';
 import { Button } from '../Button';
+import { Link } from '@epo/epods-react-components/src/Components/Link';
 
 export const ExpandableColumn = (props) => {
   const [isOpen, setIsOpen] = React.useState(false);
@@ -126,11 +127,10 @@ export const FooterContainer = React.forwardRef<HTMLDivElement, FooterProps>((pr
 });
 
 export const FooterContainerItem = React.forwardRef<HTMLDivElement, FooterProps>((props, ref) => {
-  const { children, ...rest } = props;
   const [useCss] = useStyletron();
   return (
-    <div className={useCss(footerTextStyles)} {...rest}>
-      {children}
+    <div className={useCss(footerTextStyles)}>
+      <Link href={JSON.parse(props.children).link}>{JSON.parse(props.children).text}</Link>
     </div>
   );
 });
