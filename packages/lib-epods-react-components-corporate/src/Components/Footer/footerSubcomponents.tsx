@@ -17,7 +17,7 @@ import {
   preFooterTextStyles,
 } from './styles';
 import { FooterProps } from './types';
-import {Button} from '../Button'
+import { Button } from '../Button';
 
 export const ExpandableColumn = (props) => {
   const [isOpen, setIsOpen] = React.useState(false);
@@ -25,7 +25,6 @@ export const ExpandableColumn = (props) => {
   const { text, children } = props;
   return (
     <PreFooterColumn>
-      {/* Los PreFooterColumn se DEBEN contribuir desde la historia */}
       <div className="d-flex align-items-center justify-content-between w-100">
         <Heading>{text}</Heading>
         <Button
@@ -39,59 +38,8 @@ export const ExpandableColumn = (props) => {
           }}
         />
       </div>
-      {/* {options.map((option, index) => (
-        <span key={index} className={css(preFooterTextStyles(isOpen))}>
-          {option.text}
-        </span>
-      ))} */}
       <div className={css(preFooterExpandableSection(isOpen))}>{children}</div>
       <Separator />
-    </PreFooterColumn>
-  );
-};
-
-export const ExpandableColumnItems = (props) => {
-  const { children, ...rest } = props;
-  const [css] = useStyletron();
-
-  return (
-    <span {...rest} className={css(preFooterTextStyles)}>
-      {children}
-    </span>
-  );
-};
-
-export const HeadingsSecondColumn = (props) => {
-  const { children } = props;
-
-  return <PreFooterColumn>{children}</PreFooterColumn>;
-};
-
-export const HeadingsSecondColumnItem = (props) => {
-  const { children } = props;
-
-  return (
-    <>
-      <Heading>{children}</Heading>
-      <Separator />
-    </>
-  );
-};
-
-export const SoMeCombosColumn = (props) => {
-  const { soMeCombos } = props;
-  const [css] = useStyletron();
-
-  return (
-    <PreFooterColumn>
-      {soMeCombos.map((soMeCombo, index) => (
-        <div key={index} className={css(socialMediaInfo)}>
-          <span style={{ height: '40px', width: '40px' }}>
-            <SocialMediaIcons soMeIconsVariant={soMeCombo.soMeIconsVariant} />
-          </span>
-          <span className={css(preFooterSoMeIconsTextStyles)}>{soMeCombo.text}</span>
-        </div>
-      ))}
     </PreFooterColumn>
   );
 };
@@ -118,15 +66,52 @@ export const Heading = React.forwardRef<HTMLDivElement, FooterProps>((props) => 
   return <h3 className={useCss(preFooterHeadingsStyles)}>{children}</h3>;
 });
 
+export const ExpandableColumnItems = (props) => {
+  const { children, ...rest } = props;
+  const [css] = useStyletron();
+  return (
+    <span {...rest} className={css(preFooterTextStyles)}>
+      {children}
+    </span>
+  );
+};
+
 export const Separator = React.forwardRef<HTMLDivElement, FooterProps>(() => {
   const [useCss] = useStyletron();
   return <hr className={useCss(hrStyle)} />;
 });
 
-export const SocialMediaCombo = React.forwardRef<HTMLDivElement, FooterProps>(() => {
-  const [useCss] = useStyletron();
-  return <hr className={useCss(hrStyle)} />;
-});
+export const HeadingsSecondColumn = (props) => {
+  const { children } = props;
+  return <PreFooterColumn>{children}</PreFooterColumn>;
+};
+
+export const HeadingsSecondColumnItem = (props) => {
+  const { children } = props;
+  return (
+    <>
+      <Heading>{children}</Heading>
+      <Separator />
+    </>
+  );
+};
+
+export const SoMeCombosColumn = (props) => {
+  const { children } = props;
+  return <PreFooterColumn>{children}</PreFooterColumn>;
+};
+
+export const SomeCombo = (props) => {
+  const [css] = useStyletron();
+  return (
+    <div className={css(socialMediaInfo)}>
+      <span style={{ height: '40px', width: '40px' }}>
+        <SocialMediaIcons soMeIconsVariant={JSON.parse(props.children).soMeIconsVariant} />
+      </span>
+      <span className={css(preFooterSoMeIconsTextStyles)}>{JSON.parse(props.children).text}</span>
+    </div>
+  );
+};
 
 export const FooterContainer = React.forwardRef<HTMLDivElement, FooterProps>((props, ref) => {
   const { children, ...rest } = props;

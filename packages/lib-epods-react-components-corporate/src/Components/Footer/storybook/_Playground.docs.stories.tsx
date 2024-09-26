@@ -8,6 +8,7 @@ import {
   HeadingsSecondColumnItem,
   SoMeCombosColumn,
   PreFooterContainer,
+  SomeCombo,
 } from '../footerSubcomponents';
 import { Footer } from '../index';
 import { FooterProps, soMeComboType } from '../types';
@@ -75,10 +76,14 @@ export const Full = ({ ...args }: FooterProps) => {
             <HeadingsSecondColumnItem key={`heading-${index}`}>{heading.text}</HeadingsSecondColumnItem>
           ))}
         </HeadingsSecondColumn>
-        <SoMeCombosColumn soMeCombos={soMeCombos} />
+        <SoMeCombosColumn>
+          {soMeCombos.map((soMeCombo, index) => (
+            <SomeCombo key={`soMeCombo-${index}`}>{JSON.stringify(soMeCombo)}</SomeCombo>
+          ))}
+        </SoMeCombosColumn>
       </PreFooterContainer>
 
-      <Footer footerVariant={footerVariant} footerOptions={footerOptions} {...rest}>
+      <Footer>
         <FooterContainer>
           {footerOptions.map((footerOption, index) => (
             <FooterContainerItem key={`footer-container-item-${index}`}>{footerOption.text}</FooterContainerItem>
@@ -100,7 +105,7 @@ export const Minimal = ({ ...args }: FooterProps) => {
   ];
 
   return (
-    <Footer footerVariant="minimal" {...rest}>
+    <Footer>
       <FooterContainer>
         {footerOptions.map((footerOption, index) => (
           <FooterContainerItem key={`footer-container-item-${index}`}>{footerOption.text}</FooterContainerItem>
