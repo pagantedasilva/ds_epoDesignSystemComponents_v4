@@ -1,4 +1,4 @@
-import { defaultColumn2Headings, defaultExpandableHeading, defaultExpandableHeadingOptions, defaultFooterOptions, defaultSoMeCombos } from "../../links";
+import { defaultColumn2Headings, defaultExpandableHeading, defaultExpandableHeadingOptions, defaultFooterOptions, defaultSoMeCombos } from "./links";
 
 export const argTypes = {
   footerVariant: {

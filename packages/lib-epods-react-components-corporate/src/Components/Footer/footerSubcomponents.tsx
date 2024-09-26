@@ -2,6 +2,8 @@ import { useStyletron } from '@epo/epods-react-components';
 import React from 'react';
 import {
     footerContainer,
+    footerContent,
+    footerTextStyles,
     hrStyle,
     sockerColumn,
     sockerContainer,
@@ -45,8 +47,24 @@ export const SocialMediaCombo = React.forwardRef<HTMLDivElement, FooterProps>(()
   return <hr className={useCss(hrStyle)} />;
 });
 
-export const FooterContainer = React.forwardRef<HTMLDivElement, FooterProps>((props) => {
-  const { children } = props;
+export const FooterContainer = React.forwardRef<HTMLDivElement, FooterProps>((props, ref) => {
+  const { children, ...rest } = props;
   const [useCss] = useStyletron();
-  return <div className={useCss(footerContainer)}>{children}</div>;
+  return (
+    <div className={useCss(footerContainer)} {...rest}>
+      <div ref={ref} className={useCss(footerContent)}>
+        {children}
+      </div>
+    </div>
+  );
+});
+
+export const FooterContainerItem = React.forwardRef<HTMLDivElement, FooterProps>((props, ref) => {
+  const { children, ...rest } = props;
+  const [useCss] = useStyletron();
+  return (
+    <div className={useCss(footerTextStyles)} {...rest}>
+      {children}
+    </div>
+  );
 });
