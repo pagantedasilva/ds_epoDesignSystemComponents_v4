@@ -45,12 +45,6 @@ export default {
   parameters: {
     epo: 'drupal-playground',
     docs: {
-      /* source: {
-				// type: 'code' // It shows all code of story not only the button definition
-			},
-			description: {
-				component: '',
-			}, */
       page: () => (
         <div className="docstable">
           <style>{playgroundStyles}</style>

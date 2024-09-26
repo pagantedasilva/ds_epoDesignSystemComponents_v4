@@ -11,20 +11,6 @@ const meta: Meta<TooltipProps> = {
   component: StatelessTooltip,
   parameters: {
     docs: {
-      source: {
-        type: 'code',
-        code: `
-				// When the children item is disabled, we use an StatelessTooltip with an isOpen prop.
-
-			   <span onMouseLeave={() => setOpen(isOpen => !isOpen)} onMouseEnter={() => setOpen(isOpen => !isOpen)}>
-				   <StatelessTooltip
-					   {...args} content="Tooltips display short messages" isOpen={isOpen}>
-					   <Button theme="primary" style={{ pointerEvents: 'none' }} disabled>
-						   Hover here
-					   </Button>
-				   </StatelessTooltip>
-			   </span>`,
-      },
     },
   },
   argTypes: argTypes,

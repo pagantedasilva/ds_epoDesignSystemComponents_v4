@@ -8,10 +8,6 @@ export default {
   parameters: {
     actions: {},
     docs: {
-      source: {
-        type: 'code',
-        code: ``,
-      },
       description: {
         component: '',
       },
