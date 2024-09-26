@@ -6,7 +6,7 @@ import { FormControl } from '../../Form-control';
 import { ISmartProps, Value } from '../types';
 
 export default {
-  title: 'Forms/Dropdown/Patterns/Popover Enhancer',
+  title: 'Forms/Select/Patterns/Popover Enhancer',
   component: Dropdown,
   parameters: {
     docs: {

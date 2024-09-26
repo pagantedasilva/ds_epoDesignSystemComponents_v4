@@ -68,6 +68,7 @@ export const barrel = {
     'src/Components/Aside/index.tsx',
     'src/Components/Priority-container/index.tsx',
     'src/Components/PhoneInput/index.tsx',
+    'src/Components/Select/index.tsx',
     'src/Components/Settings-panel/index.tsx',
     // 'src/Components/Editor/index.tsx',
     'src/Components/Plugins/StandardClauses/index.ts',
