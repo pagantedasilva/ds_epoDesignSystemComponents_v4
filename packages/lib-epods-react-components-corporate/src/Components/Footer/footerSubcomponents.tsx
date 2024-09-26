@@ -1,5 +1,6 @@
-import { Button, useStyletron } from '@epo/epods-react-components';
+import { useStyletron } from '@epo/epods-react-components';
 import React from 'react';
+import { SocialMediaIcons } from '../SocialMediaIcons';
 import {
   expandableButtonStyle,
   footerContainer,
@@ -7,23 +8,24 @@ import {
   footerTextStyles,
   hrStyle,
   socialMediaInfo,
-  sockerColumn,
-  sockerContainer,
-  sockerDynamicContainer,
-  sockerHeadingsStyles,
-  sockerSoMeIconsTextStyles,
-  sockerTextStyles,
+  preFooterColumn,
+  preFooterContainer,
+  preFooterContainerWrapper,
+  preFooterExpandableSection,
+  preFooterHeadingsStyles,
+  preFooterSoMeIconsTextStyles,
+  preFooterTextStyles,
 } from './styles';
 import { FooterProps } from './types';
-import { SocialMediaIcons } from '../SocialMediaIcons';
+import {Button} from '../Button'
 
 export const ExpandableColumn = (props) => {
   const [isOpen, setIsOpen] = React.useState(false);
   const [css] = useStyletron();
-  const { text, options } = props;
+  const { text, children } = props;
   return (
-    <SockerColumn>
-      {/* Los SockerColumn se DEBEN contribuir desde la historia */}
+    <PreFooterColumn>
+      {/* Los PreFooterColumn se DEBEN contribuir desde la historia */}
       <div className="d-flex align-items-center justify-content-between w-100">
         <Heading>{text}</Heading>
         <Button
@@ -37,28 +39,42 @@ export const ExpandableColumn = (props) => {
           }}
         />
       </div>
-      {options.map((option, index) => (
-        <span key={index} className={css(sockerTextStyles(isOpen))}>
+      {/* {options.map((option, index) => (
+        <span key={index} className={css(preFooterTextStyles(isOpen))}>
           {option.text}
         </span>
-      ))}
+      ))} */}
+      <div className={css(preFooterExpandableSection(isOpen))}>{children}</div>
       <Separator />
-    </SockerColumn>
+    </PreFooterColumn>
+  );
+};
+
+export const ExpandableColumnItems = (props) => {
+  const { children, ...rest } = props;
+  const [css] = useStyletron();
+
+  return (
+    <span {...rest} className={css(preFooterTextStyles)}>
+      {children}
+    </span>
   );
 };
 
 export const HeadingsSecondColumn = (props) => {
-  const { headings } = props;
+  const { children } = props;
+
+  return <PreFooterColumn>{children}</PreFooterColumn>;
+};
+
+export const HeadingsSecondColumnItem = (props) => {
+  const { children } = props;
 
   return (
-    <SockerColumn>
-      {headings.map((heading, index) => (
-        <>
-          <Heading key={index}>{heading.text}</Heading>
-          <Separator />
-        </>
-      ))}
-    </SockerColumn>
+    <>
+      <Heading>{children}</Heading>
+      <Separator />
+    </>
   );
 };
 
@@ -67,39 +83,39 @@ export const SoMeCombosColumn = (props) => {
   const [css] = useStyletron();
 
   return (
-    <SockerColumn>
+    <PreFooterColumn>
       {soMeCombos.map((soMeCombo, index) => (
         <div key={index} className={css(socialMediaInfo)}>
           <span style={{ height: '40px', width: '40px' }}>
             <SocialMediaIcons soMeIconsVariant={soMeCombo.soMeIconsVariant} />
           </span>
-          <span className={css(sockerSoMeIconsTextStyles)}>{soMeCombo.text}</span>
+          <span className={css(preFooterSoMeIconsTextStyles)}>{soMeCombo.text}</span>
         </div>
       ))}
-    </SockerColumn>
+    </PreFooterColumn>
   );
 };
 
-export const SockerContainer = React.forwardRef<HTMLDivElement, FooterProps>((props) => {
-  const { footerVariant = 'minimal', children } = props;
+export const PreFooterContainer = React.forwardRef<HTMLDivElement, FooterProps>((props) => {
+  const { children } = props;
   const [useCss] = useStyletron();
   return (
-    <div className={useCss(sockerDynamicContainer(footerVariant))}>
-      <div className={useCss(sockerContainer)}>{children}</div>
+    <div className={useCss(preFooterContainerWrapper)}>
+      <div className={useCss(preFooterContainer)}>{children}</div>
     </div>
   );
 });
 
-export const SockerColumn = React.forwardRef<HTMLDivElement, FooterProps>((props) => {
+export const PreFooterColumn = React.forwardRef<HTMLDivElement, FooterProps>((props) => {
   const { children } = props;
   const [useCss] = useStyletron();
-  return <div className={useCss(sockerColumn)}>{children}</div>;
+  return <div className={useCss(preFooterColumn)}>{children}</div>;
 });
 
 export const Heading = React.forwardRef<HTMLDivElement, FooterProps>((props) => {
   const { children } = props;
   const [useCss] = useStyletron();
-  return <h3 className={useCss(sockerHeadingsStyles)}>{children}</h3>;
+  return <h3 className={useCss(preFooterHeadingsStyles)}>{children}</h3>;
 });
 
 export const Separator = React.forwardRef<HTMLDivElement, FooterProps>(() => {

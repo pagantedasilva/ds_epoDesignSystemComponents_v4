@@ -1,9 +1,9 @@
 import { StyleObject } from 'src/Themes';
 
-export const sockerDynamicContainer = (variant:string) => ({
+export const preFooterContainerWrapper: StyleObject = {
     width: '100%',
     backgroundColor: 'var(--epods--color-corporate-cool-grey-15)',
-    display: variant === 'full' ? 'flex' : 'none',
+    display: 'flex',
     flex: 'row',
     justifyContent: 'center',
     paddingTop: '48px',
@@ -23,9 +23,9 @@ export const sockerDynamicContainer = (variant:string) => ({
       paddingBottom: '32px',
       paddingLeft: '32px',
     },
-  });
+  };
 
-  export const sockerContainer: StyleObject = {
+  export const preFooterContainer: StyleObject = {
     display: 'flex',
     flex: 'row',
     justifyContent: 'center',
@@ -36,14 +36,14 @@ export const sockerDynamicContainer = (variant:string) => ({
     },
   };
 
-  export const sockerColumn: StyleObject = {
+  export const preFooterColumn: StyleObject = {
     width: '100%',
     display: 'flex',
     flexDirection: 'column' as 'column',
     alignItems: 'start',
   };
 
-  export const sockerHeadingsStyles: StyleObject = {
+  export const preFooterHeadingsStyles: StyleObject = {
     whiteSpace: 'nowrap',
     fontSize: '20px',
     fontWeight: '600',
@@ -60,7 +60,7 @@ export const sockerDynamicContainer = (variant:string) => ({
     },
   };
   
-  export const sockerTextStyles = (isOpen:boolean): StyleObject => ({
+  export const preFooterTextStyles: StyleObject = {
     whiteSpace: 'nowrap',
     fontSize: '16px',
     fontWeight: '600',
@@ -68,12 +68,19 @@ export const sockerDynamicContainer = (variant:string) => ({
     color: 'var(--epods--color-corporate-cool-grey-78)',
     marginBottom: '12px',
     gap: '12px',
+  };
+
+  export const preFooterExpandableSection = (isOpen:boolean): StyleObject => ({
+    width: '100%',
+    display: 'flex !important',
+    flexDirection: 'column' as 'column',
+    alignItems: 'start',
     '@media (max-width: 768px)': {
-      display: isOpen ? 'block' : 'none',
+      display: isOpen ? 'flex' : 'none !important',
     },
   });
 
-  export const sockerSoMeIconsTextStyles: StyleObject = {
+  export const preFooterSoMeIconsTextStyles: StyleObject = {
     maxHeight: '40px',
     fontSize: '14px',
     fontWeight: '600',
@@ -99,19 +106,19 @@ export const sockerDynamicContainer = (variant:string) => ({
   }
 
   export const hrStyle: StyleObject = {
-    display: 'none',
+    display: 'none !important',
     '@media (max-width: 768px)': {
       width: '100%',
       height: '1px',
       color: 'var(--epods--color-corporate-cool-grey-47)',
-      display: 'block',
+      display: 'block !important',
     },
   };
 
   export const expandableButtonStyle: StyleObject = {
-    display: 'none',
+    display: 'none !important',
     '@media (max-width: 768px)': {
-      display: 'flex',
+      display: 'flex !important',
     },
   };
 

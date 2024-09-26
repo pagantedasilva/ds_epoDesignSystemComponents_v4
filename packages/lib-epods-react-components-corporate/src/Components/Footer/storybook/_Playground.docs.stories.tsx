@@ -1,11 +1,13 @@
 import React from 'react';
 import {
   ExpandableColumn,
+  ExpandableColumnItems,
   FooterContainer,
   FooterContainerItem,
   HeadingsSecondColumn,
+  HeadingsSecondColumnItem,
   SoMeCombosColumn,
-  SockerContainer,
+  PreFooterContainer,
 } from '../footerSubcomponents';
 import { Footer } from '../index';
 import { FooterProps, soMeComboType } from '../types';
@@ -62,11 +64,19 @@ export const Full = ({ ...args }: FooterProps) => {
 
   return (
     <div>
-      <SockerContainer footerVariant='full'>
-        <ExpandableColumn text={expandableHeading} options={expandableHeadingOptions} />
-        <HeadingsSecondColumn headings={column2Headings} />
+      <PreFooterContainer>
+        <ExpandableColumn text={expandableHeading}>
+          {expandableHeadingOptions.map((option, index) => (
+            <ExpandableColumnItems key={`${expandableHeading}-${index}-option`}>{option.text}</ExpandableColumnItems>
+          ))}
+        </ExpandableColumn>
+        <HeadingsSecondColumn>
+          {column2Headings.map((heading, index) => (
+            <HeadingsSecondColumnItem key={`heading-${index}`}>{heading.text}</HeadingsSecondColumnItem>
+          ))}
+        </HeadingsSecondColumn>
         <SoMeCombosColumn soMeCombos={soMeCombos} />
-      </SockerContainer>
+      </PreFooterContainer>
 
       <Footer footerVariant={footerVariant} footerOptions={footerOptions} {...rest}>
         <FooterContainer>
@@ -90,7 +100,7 @@ export const Minimal = ({ ...args }: FooterProps) => {
   ];
 
   return (
-    <Footer footerVariant="minimal" footerOptions={footerOptions} {...rest}>
+    <Footer footerVariant="minimal" {...rest}>
       <FooterContainer>
         {footerOptions.map((footerOption, index) => (
           <FooterContainerItem key={`footer-container-item-${index}`}>{footerOption.text}</FooterContainerItem>
