@@ -68,6 +68,20 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
     return child && parent && parent.contains(child);
   };
 
+  const findTargetElement = (startingElement: HTMLElement | null): HTMLElement | null => {
+    let currentElement: HTMLElement | null = startingElement;
+  
+    while (currentElement) {
+      if (currentElement.matches('[data-epo="epo-dropdown-single-value"]')) {
+        return currentElement;
+      }
+
+      currentElement = currentElement.previousElementSibling as HTMLElement || currentElement.parentElement;
+    }
+  
+    return null;
+  };
+
   useEffect(() => {
     const localRef: any = combinedRef.current;
     if (localRef) {
@@ -107,48 +121,48 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
   const handleKeyDown = useCallback(
     (event: KeyboardEvent) => {
       if (inputRef.current && autoSelectOnFocus) {
-        const selectedDiv = document.querySelector('[data-epo="epo-dropdown-single-value"]');
-  
-        if (selectedDiv) {
-          if (event.key.length === 1) {
-            if (isFreshFocus) {
-              selectedDiv.textContent = event.key;
-              setTyping(event.key);
-              setIsFreshFocus(false);
-            } else {
-              selectedDiv.textContent = typing + event.key;
-              setTyping((prev) => prev + event.key);
-            }
 
-            // Filter options based on new input
-            const filtered = originalOptions.filter((option: any) => {
-              const optionLabel = props.getOptionLabel
-                ? props.getOptionLabel({ option })
-                : option[labelKey];
-              return (
-                optionLabel &&
-                typeof optionLabel === 'string' &&
-                !option.separator &&
-                !option.disabled &&
-                optionLabel?.toLowerCase()?.includes((typing + event.key)?.toLowerCase())
-              );
-            });
-            setFilteredOptions(filtered);
-            event.preventDefault();
+        const targetElement = findTargetElement(inputRef.current);
+        if (!targetElement) return;
 
-            return;
-          } else if (event.key === 'Backspace' && isFreshFocus) {
-              const inputEvent = new Event('input', { bubbles: true });
-              inputRef.current.dispatchEvent(inputEvent);
-    
-              props.onInputChange && props.onInputChange(inputEvent as any);
-  
-              setTyping(event.key);
-              setIsFreshFocus(false);
-              setFilteredOptions(props.options as any);
-  
-              event.preventDefault();
+        if (event.key.length === 1) {
+          if (isFreshFocus) {
+            targetElement.textContent = event.key;
+            setTyping(event.key);
+            setIsFreshFocus(false);
+          } else {
+            targetElement.textContent = typing + event.key;
+            setTyping((prev) => prev + event.key);
           }
+
+          // Filter options based on new input
+          const filtered = originalOptions.filter((option: any) => {
+            const optionLabel = props.getOptionLabel
+              ? props.getOptionLabel({ option })
+              : option[labelKey];
+            return (
+              optionLabel &&
+              typeof optionLabel === 'string' &&
+              !option.separator &&
+              !option.disabled &&
+              optionLabel?.toLowerCase()?.includes((typing + event.key)?.toLowerCase())
+            );
+          });
+          setFilteredOptions(filtered);
+          event.preventDefault();
+
+          return;
+        } else if (event.key === 'Backspace' && isFreshFocus) {
+            const inputEvent = new Event('input', { bubbles: true });
+            inputRef.current.dispatchEvent(inputEvent);
+  
+            props.onInputChange && props.onInputChange(inputEvent as any);
+
+            setTyping(event.key);
+            setIsFreshFocus(false);
+            setFilteredOptions(props.options as any);
+
+            event.preventDefault();
         }
       }
     },
@@ -164,21 +178,22 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
   }, [handleKeyDown]);
 
   const handleFocus = useCallback(() => {
-    if (inputRef.current && autoSelectOnFocus) {
-      const selectedDiv = document.querySelector('[data-epo="epo-dropdown-single-value"]');
-
-      if (selectedDiv) {
-        const range = document.createRange();
-        const selection = window.getSelection();
-
-        if (selection) {
-          range.selectNodeContents(selectedDiv);
-          selection.removeAllRanges();
-          selection.addRange(range);
-        }
-
-        setIsFreshFocus(true);
+    if (!inputRef.current || !autoSelectOnFocus) return;
+  
+    const targetElement = findTargetElement(inputRef.current);
+    if (!targetElement) return;
+  
+    if (targetElement) {
+      const range = document.createRange();
+      const selection = window.getSelection();
+  
+      if (selection) {
+        range.selectNodeContents(targetElement);
+        selection.removeAllRanges();
+        selection.addRange(range);
       }
+  
+      setIsFreshFocus(true);
     }
   }, [autoSelectOnFocus]);
 
