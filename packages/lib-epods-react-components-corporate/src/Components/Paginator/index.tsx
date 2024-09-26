@@ -6,8 +6,8 @@ export const Paginator = React.forwardRef((props: PaginatorProps, ref) => {
   const { ...rest } = props;
 
   return (
-    <>
-      <NeutralPaginator {...rest} ref={ref}  />
-    </>
+    <div className="corporate-paginator">
+      <NeutralPaginator {...rest} ref={ref} paginatorTemplate="ButtonsItemsGoToCorporate" />
+    </div>
   );
 });

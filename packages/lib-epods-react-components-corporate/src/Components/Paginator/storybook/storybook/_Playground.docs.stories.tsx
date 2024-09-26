@@ -25,10 +25,6 @@ export const PlaygroundLite = ({ rows = 10, ...args }: IDummyProps) => {
   const [customFirst, setCustomFirst] = useState(0);
   const [customRows, setCustomRows] = useState(rows | 10);
   const [currentPage, setCurrentPage] = useState(1);
-
-  const urlParams = new URLSearchParams(document.location.search);
-  const mockedParam = urlParams.get('template');
-
   const onCustomPageChange = (event) => {
     setCustomFirst(event.first);
     setCustomRows(event.rows);
@@ -38,7 +34,6 @@ export const PlaygroundLite = ({ rows = 10, ...args }: IDummyProps) => {
   return (
     <div className="p-m" style={{ height: '220px' }}>
       <Paginator
-        paginatorTemplate={args.paginatorTemplate != 'Label' ? (args.paginatorTemplate as any) : (mockedParam as any)}
         totalRecords={args.totalRecords}
         first={customFirst}
         page={currentPage}

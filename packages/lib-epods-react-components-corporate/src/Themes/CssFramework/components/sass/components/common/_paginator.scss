@@ -11,14 +11,58 @@
 
     .corporate-paginator .p-dropdown.p-focus {
         outline-color: cyan !important
-    }
-
+    } 
+ 
     .corporate-paginator {
         --epods--paginator--rows-dropdown-width: auto;
         --epods--color-bg-input: var(--epods--color-bg-secondary);
-        --epods--color-border: var(--epods--color-corporate-grey-400);
-        --epods--color-bg-paginator-toggle: var(--epods--color-corporate-grey-400);
-        --epods--paginator-background-color-hover: var(--epods--color-bluegrey-800);// ver esta
+        --epods--color-border: var(--epods--color-corporate-grey-500);
+        --epods--color-bg-paginator-toggle: var(--epods--color-corporate-grey-500);
+        --epods--paginator-background-color-hover: var(--epods--color-bluegrey-800);
+        color: red;
+        background-color: red;
+    }
+
+     // Adjust styles for smaller screens
+     @media (max-width: 768px) {
+        .corporate-paginator .epo-paginator-30x .p-paginator.p-component {
+            flex-direction: column !important;
+            align-items: center !important;
+        }
+
+        // Dropdown on the first line
+        .corporate-paginator .epo-paginator-30x .p-paginator.p-component > span:not(.p-paginator-pages) {
+            display: flex;
+            justify-content: center;
+            width: 100%;
+            margin-bottom: 10px; 
+        }
+
+        // Group the previous button, page numbers, and next button together
+        .corporate-paginator .epo-paginator-30x .p-paginator.p-component > .prev-page-link,
+        .corporate-paginator .epo-paginator-30x .p-paginator.p-component > .next-page-link {
+            display: inline-flex !important;
+            justify-content: center;
+            align-items: center;
+            width: 100%; 
+        }
+
+        .corporate-paginator .epo-paginator-30x .p-paginator {
+            display: block;
+            text-align: center;
+        }
+
+        // Centering the buttons together on the second line
+        .corporate-paginator .epo-paginator-30x .p-paginator.p-component > .p-paginator-pages {
+            display: inline-flex;
+            justify-content: center;
+            margin: 0 10px;
+        }
+
+        // Add spacing between the buttons for better visual layout
+        .corporate-paginator .epo-paginator-30x .p-paginator.p-component button {
+            margin: 0 4px;
+        }
     }
 
     .corporate-paginator .p-paginator-pages button:focus {
