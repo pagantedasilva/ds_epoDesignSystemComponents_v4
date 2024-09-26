@@ -39,7 +39,7 @@ describe('Steps Component', () => {
           activeIndex={activeIndex}
           onSelect={(e) => setActiveIndex(e.index)}
           readOnly={false}
-          variant="circle-number"
+          variant="decorated-circle"
         />
       </div>
     );
@@ -85,13 +85,13 @@ describe('Steps Component', () => {
           activeIndex={activeIndex}
           onSelect={(e) => setActiveIndex(e.index)}
           readOnly={false}
-          variant="circle-number"
+          variant="decorated-circle"
         />
       </div>
     );
   };
   const StepsWithCircleNumber = wrappedWithTheme(<StepsCircleNumberVariant data-testid={testId} />);
-  test('is rendered with circle-number variant', () => {
+  test('is rendered with decorated-circle variant', () => {
     render(<StepsWithCircleNumber />);
     expect(screen.getByTestId('epo-step')).toMatchSnapshot();
   });
@@ -124,13 +124,13 @@ describe('Steps Component', () => {
           activeIndex={activeIndex}
           onSelect={(e) => setActiveIndex(e.index)}
           readOnly={false}
-          variant="square-number"
+          variant="decorated-square"
         />
       </div>
     );
   };
   const StepsWithSquareNumber = wrappedWithTheme(<StepsSquareNumberVariant data-testid={testId} />);
-  test('is rendered with square-number variant', () => {
+  test('is rendered with decorated-square variant', () => {
     render(<StepsWithSquareNumber />);
     expect(screen.getByTestId('epo-step')).toMatchSnapshot();
   });
@@ -163,13 +163,13 @@ describe('Steps Component', () => {
           activeIndex={activeIndex}
           onSelect={(e) => setActiveIndex(e.index)}
           readOnly={false}
-          variant="square-number"
+          variant="decorated-square"
         />
       </div>
     );
   };
   const StepsWithSquareIcon = wrappedWithTheme(<StepsSquareIconVariant data-testid={testId} />);
-  test('is rendered with square-number variant', () => {
+  test('is rendered with decorated-square variant', () => {
     render(<StepsWithSquareIcon />);
     expect(screen.getByTestId('epo-step')).toMatchSnapshot();
   });
@@ -202,13 +202,13 @@ describe('Steps Component', () => {
           activeIndex={activeIndex}
           onSelect={(e) => setActiveIndex(e.index)}
           readOnly={false}
-          variant="square-number"
+          variant="decorated-square"
         />
       </div>
     );
   };
   const StepsSquareIconCenter = wrappedWithTheme(<StepsSquareIconCenterVariant data-testid={testId} />);
-  test('is rendered with square-number variant', () => {
+  test('is rendered with decorated-square variant', () => {
     render(<StepsSquareIconCenter />);
     expect(screen.getByTestId('epo-step')).toMatchSnapshot();
   });
