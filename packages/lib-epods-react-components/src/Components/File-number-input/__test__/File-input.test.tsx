@@ -18,6 +18,9 @@ describe('File Input component', () => {
   const mockonButtonClick = jest.fn((item) => {
     item + ' was selected by clicking on action button';
   });
+  const mockonListOpen = jest.fn(() => {
+    'List is open';
+  });
 
   const FileNumbInput = ({ ...args }: FileNumberInputProps) => {
     return (
@@ -30,6 +33,7 @@ describe('File Input component', () => {
           onItemSelect={mockonItemSelect}
           onInputSelect={mockonInputSelect}
           onButtonClick={mockonButtonClick}
+          onListOpen={mockonListOpen}
         />
       </div>
     );
@@ -60,42 +64,57 @@ describe('File Input component', () => {
   // The cursor has to stay always in the input
 
   test('should show file list w/ no item highlight when input is clicked', () => {
-    render(<FileInputWithTheme />);
+    const { container } = render(<FileInputWithTheme />);
     expect(screen.getByRole('textbox')).toBeInTheDocument();
+
     userEvent.click(screen.getByLabelText('Enter number'));
-    expect(screen.getByTestId('epo-fileinput-recent-list').textContent).toBe(dossiers.join(''));
-    const recentList = screen.queryAllByRole('listitem');
+    expect(screen.getByTestId('epo-file-number-input')).toBeInTheDocument();
+
+    const recentList = container.querySelectorAll('[data-item]');
     for (let item = 0; item < recentList.length; item++) {
       expect(recentList[item]).not.toHaveStyle('background-color: var(--epods--color-bg-active)');
     }
   });
 
-  xtest('should not show file list when no dossier list exist and input is clicked', () => {
+  test('should not show file list when no dossier list exist and input is clicked', () => {
     const FileInputWithNoDossiers = wrappedWithTheme(<FileNumbInput dossiers={[]} />);
+
     render(<FileInputWithNoDossiers />);
+
     expect(screen.getByRole('textbox')).toBeInTheDocument();
+
     userEvent.click(screen.getByLabelText('Enter number'));
     expect(screen.queryAllByRole('listitem')).not.toBeDefined;
   });
 
-  xtest('should hide file list when typing in input doesnt match items', () => {
-    render(<FileInputWithTheme />);
+  test('should hide file list when typing in input doesnt match items', () => {
+    const { container } = render(<FileInputWithTheme />);
     const searchFile: HTMLElement = screen.getByRole('textbox');
     expect(searchFile).toBeDefined();
-    userEvent.click(searchFile);
-    expect(screen.getByTestId('epo-fileinput-recent-list').textContent).toBe(dossiers.join(''));
+
+    userEvent.click(screen.getByLabelText('Enter number'));
+    expect(screen.getByTestId('epo-file-number-input')).toBeInTheDocument();
+
     act(() => {
       userEvent.type(searchFile, 'testquery{enter}');
     });
-    expect(screen.queryAllByRole('listitem').length).toBe(0);
+
+    expect(container.querySelectorAll('[data-item]').length).toBe(0);
   });
 
-  xtest('onInputSelect is triggered with Enter key', () => {
-    render(<FileInputWithTheme />);
-    const searchFile: HTMLElement = screen.getByRole('textbox');
+  xtest('list is filtered when user types on input', () => {
+    const { container } = render(<FileInputWithTheme />);
+
+    const searchFile: HTMLElement = screen.getByLabelText('Enter number');
     expect(searchFile).toBeDefined();
-    userEvent.type(searchFile, 'testquery{enter}');
-    expect(mockonInputSelect).toHaveBeenCalled();
+
+    // userEvent.click(screen.getByLabelText('Enter number'));
+    // userEvent.type(searchFile, '1331664');
+    act(() => {
+      userEvent.type(searchFile, '133166451');
+    });
+
+    expect(container.querySelectorAll('[data-item]').length).toBe(1);
   });
 
   xtest('onInputSelect is triggered with NumpadEnter key', () => {

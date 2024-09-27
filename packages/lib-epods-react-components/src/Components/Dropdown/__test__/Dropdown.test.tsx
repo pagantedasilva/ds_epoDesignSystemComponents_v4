@@ -282,7 +282,7 @@ describe('DropDown base component', () => {
         options={options}
       />
     );
-    const { container } = render(<DPComponent />);
+    render(<DPComponent />);
 
     expect(screen.getByText('Azure')).toBeInTheDocument();
     await fireEvent.click(screen.getByText('Azure'));
