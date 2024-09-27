@@ -7,6 +7,7 @@ import { overrides as customOverrides } from './overrides';
 import { LocaleProvider, useStyletron } from '../../Themes';
 import { mergeOverrides } from 'baseui';
 import { Overrides } from 'baseui/overrides';
+import { filterOptions } from './utils';
 
 const SelectComponent = require('baseui/select/select-component').default;
 const MultiValue = require('baseui/select/multi-value').default;
@@ -82,6 +83,16 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
     return null;
   };
 
+  const isElementFocused = (element: any) => {
+    let activeElement = document.activeElement;
+
+    while (activeElement && activeElement.shadowRoot) {
+      activeElement = activeElement.shadowRoot.activeElement;
+    }
+  
+    return activeElement === element;
+  };
+
   useEffect(() => {
     const localRef: any = combinedRef.current;
     if (localRef) {
@@ -120,7 +131,7 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 
   const handleKeyDown = useCallback(
     (event: KeyboardEvent) => {
-      if (inputRef.current && autoSelectOnFocus) {
+      if (inputRef.current && isElementFocused(inputRef.current) && autoSelectOnFocus) {
 
         const targetElement = findTargetElement(inputRef.current);
         if (!targetElement) return;
@@ -136,21 +147,22 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
           }
 
           // Filter options based on new input
-          const filtered = originalOptions.filter((option: any) => {
-            const optionLabel = props.getOptionLabel
-              ? props.getOptionLabel({ option })
-              : option[labelKey];
-            return (
-              optionLabel &&
-              typeof optionLabel === 'string' &&
-              !option.separator &&
-              !option.disabled &&
-              optionLabel?.toLowerCase()?.includes((typing + event.key)?.toLowerCase())
-            );
-          });
+          const filtered = filterOptions(originalOptions, typing + event.key, props.getOptionLabel, labelKey);
           setFilteredOptions(filtered);
           event.preventDefault();
 
+          return;
+        } else if (event.key === 'Backspace' && isFreshFocus) {
+            const inputEvent = new Event('input', { bubbles: true });
+            inputRef.current.dispatchEvent(inputEvent);
+  
+            props.onInputChange && props.onInputChange(inputEvent as any);
+
+            setTyping(event.key);
+            setIsFreshFocus(false);
+            setFilteredOptions(props.options as any);
+
+            event.preventDefault();
           return;
         } else if (event.key === 'Backspace' && isFreshFocus) {
             const inputEvent = new Event('input', { bubbles: true });
@@ -170,10 +182,15 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
   );
 
   useEffect(() => {
-    document.addEventListener('keydown', handleKeyDown);
-
+    const currentInput = inputRef.current;
+    if (currentInput) {
+      currentInput.addEventListener('keydown', handleKeyDown);
+    }
+  
     return () => {
-      document.removeEventListener('keydown', handleKeyDown);
+      if (currentInput) {
+        currentInput.removeEventListener('keydown', handleKeyDown);
+      }
     };
   }, [handleKeyDown]);
 
