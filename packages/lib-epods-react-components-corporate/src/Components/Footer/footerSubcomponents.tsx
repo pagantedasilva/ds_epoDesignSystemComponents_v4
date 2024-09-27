@@ -17,6 +17,7 @@ import {
   preFooterSoMeIconsTextStyles,
   preFooterTextStyles,
   footerRow,
+  optionsColors,
 } from './styles';
 import { FooterProps } from './types';
 import { Button } from '../Button';
@@ -80,7 +81,7 @@ export const ExpandableColumnItem = React.forwardRef<HTMLDivElement, FooterProps
   const [css] = useStyletron();
   return (
     <span ref={ref} {...rest} className={css(preFooterTextStyles)}>
-      <Link href={link}>{children}</Link>
+      <Link href={link} className={css(optionsColors)}>{children}</Link>
     </span>
   );
 });
@@ -89,7 +90,7 @@ export const LinkedHeading = (props, ref) => {
   const { link, children } = props;
   const [css] = useStyletron();
   return (
-    <h3 className={css(preFooterLinkedHeadingsStyles, preFooterLinkedHeadingsStyles)}>
+    <h3 className={css(preFooterLinkedHeadingsStyles)}>
       <Link style={{color: 'white', fontWeight: '600'}} href={link} >{children}</Link>
     </h3>
   );

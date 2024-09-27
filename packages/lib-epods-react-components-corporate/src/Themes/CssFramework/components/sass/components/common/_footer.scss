@@ -3,4 +3,6 @@
 :root [epo-theme='corporate'] ::part(epo-link-#{$version}) {
   --epods--color-text-primary-action: var(--epods--color-corporate-cool-grey-78);
 	--epods--link-hover: var(--epods--color-corporate-cool-grey-78);
+	--epods--link-active: var(--epods--color-corporate-cool-grey-78);
+	--epods--link-visited: var(--epods--color-corporate-cool-grey-78);
 }
