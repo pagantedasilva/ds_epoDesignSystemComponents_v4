@@ -64,7 +64,6 @@ export const dropdownStatusStyle = (
     : {};
 
   const defaultCrtl = {
-    // backgroundColor: 'var(--epods--color-bg-input)',
     backgroundColor: $disabled
       ? 'var(--epods--dropdown-background-color-disabled)'
       : 'var(--epods--dropdown-background-color)',

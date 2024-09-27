@@ -18,8 +18,6 @@ import {
 export const overrides = (props: DropdownProps): any => {
   const { error, size = 'regular', listType = 'simple' } = props;
 
-  console.log('props in overrides', props);
-
   return {
     Root: {
       style: ({ $isFocused }) => {
