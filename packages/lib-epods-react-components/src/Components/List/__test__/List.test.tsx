@@ -1,9 +1,12 @@
 import React from 'react';
 import { render, screen, cleanup } from '@testing-library/react';
+import userEvent from '@testing-library/user-event'; 
 import { axe, toHaveNoViolations } from 'jest-axe';
 
 import { BasicItem, List, SplitItem, SubListItem } from '../';
 import { wrappedWithTheme } from '../../../Utilities/test/test-utils';
+import { RenderBasicItemsList } from '../overrides';
+import { TItem } from '../types';
 
 const FIRST_CHILD = [
   { label: 'You have to update the style' },
@@ -200,3 +203,176 @@ describe('Item base component', () => {
     expect(container.querySelector('.icon-delete')).toHaveStyle('color:var(--epods--color-signal-error-text)');
   });
 });
+
+describe('List component props handling', () => {
+  afterEach(cleanup);
+  expect.extend(toHaveNoViolations);
+
+  test('uses default props when none are provided', () => {
+    const DPComponentDefault = wrappedWithTheme(<List />);
+    const { container } = render(<DPComponentDefault />);
+    expect(screen.getByText('No results')).toBeInTheDocument();
+    expect(container.querySelectorAll('li')).toHaveLength(1);
+    const firstListItem = container.querySelector('li');
+    if (firstListItem) {
+      firstListItem.click();
+    }
+  });
+
+  test('handles provided props correctly', () => {
+    const mockOnItemSelect = jest.fn();
+    const items = [{ label: 'Item 1' }, { label: 'Item 2' }];
+    const styleListContainer = { width: '400px' };
+    const DPComponentWithProps = wrappedWithTheme(
+      <List
+        items={items}
+        onItemSelect={mockOnItemSelect}
+        styleListContainer={styleListContainer}
+      />
+    );
+
+    const { container } = render(<DPComponentWithProps />);
+    expect(container.querySelectorAll('li')).toHaveLength(2);
+    const firstListItem = container.querySelector('li');
+    if (firstListItem) {
+      firstListItem.click();
+      expect(mockOnItemSelect).toHaveBeenCalledTimes(1);
+    }
+    const listContainer = container.querySelector('ul');
+    expect(listContainer).toHaveStyle('width: 400px');
+  });
+});
+
+describe('List overrides', () => {
+  beforeEach(() => {
+    jest.spyOn(console, 'warn').mockImplementation(() => {});
+  });
+  afterEach(() => {
+    jest.restoreAllMocks();
+  });
+
+  test('should warn when items without ids are provided', () => {
+    const itemsWithoutIds = [
+      { label: 'Item 1' },
+      { label: 'Item 2' }
+    ];
+    render(<List items={itemsWithoutIds} />);
+    expect(console.warn).toHaveBeenCalledWith(
+      'DS components - The list has items without ids. It is recommended to add id on each item.'
+    );
+  });
+
+  test('renders items with correct ids or empty ids', () => {
+    const items = [
+      { id: '1', label: 'Item 1' },
+      { id: '', label: 'Item 2' },
+      { label: 'Item 3' },
+    ];
+    const { container } = render(<List items={items} />);
+    const itemDivs = container.querySelectorAll('div[id]');
+    expect(itemDivs).toHaveLength(3);
+    expect(itemDivs[0]).toHaveAttribute('id', '1');
+    expect(itemDivs[1]).toHaveAttribute('id', '');
+    expect(itemDivs[2]).toHaveAttribute('id', '');
+  });
+
+  it('renders item with separator correctly', () => {
+    const items = [
+      { id: '1', label: 'Item with separator', separator: true },
+    ];
+  
+    const { container } = render(<List items={items} />);
+    const separatorDiv = container.querySelector('[data-testid="list-overrides-separator"]');
+    expect(separatorDiv).toBeInTheDocument();
+    expect(separatorDiv).not.toHaveTextContent('Item without separator');
+  });
+
+  test('renders item without separator inside a Popover correctly', () => {
+    const items= [
+      { separator: true, label: 'Item with separator', id: '1' },
+      { separator: false, label: 'Item without separator', id: '2', tooltip: 'Tooltip content' },
+    ];
+    
+    const { container } = render(<List items={items} />);
+    const popoverDiv = container.querySelector('div[data-epo="dropdown-button-item-list"]');
+    expect(popoverDiv).toBeInTheDocument();
+    expect(popoverDiv).toHaveTextContent('Item without separator');
+  });
+
+  test('renders tooltip content when item has a tooltip and is highlighted', () => {
+  const items = [
+    { label: 'Item with tooltip', id: '1', tooltip: 'Tooltip content' },
+  ];
+
+  const { container } = render(<List items={items} />);
+
+  const listItem = container.querySelector('li') as HTMLLIElement; // Aserción de tipo  
+  expect(listItem).toBeInTheDocument();
+  expect(screen.queryByText('Tooltip content')).not.toBeInTheDocument();
+  userEvent.hover(listItem);
+  expect(screen.getByText('Tooltip content')).toBeInTheDocument();
+  });
+
+  test('does not render tooltip when item is not highlighted or has no tooltip', () => {
+    const items = [
+      { label: 'Item 1', id: '1', tooltip: null, isHighlighted: true },
+      { label: 'Item 2', id: '2', tooltip: 'Tooltip for Item 2', isHighlighted: false },
+    ];
+    const { container } = render(<List items={items} />);
+    const listItem1 = container.querySelector('li:nth-child(1)') as HTMLLIElement; // Item 1
+    const listItem2 = container.querySelector('li:nth-child(2)') as HTMLLIElement; // Item 2
+  
+    expect(screen.queryByText('Tooltip for Item 2')).not.toBeInTheDocument();
+    userEvent.hover(listItem1);
+    expect(screen.queryByText('Tooltip content')).not.toBeInTheDocument(); // Item 1 sin tooltip
+    userEvent.hover(listItem2);
+    expect(screen.queryByText('Tooltip for Item 2')).not.toBeInTheDocument();
+  });
+
+  test('Label should have ellipsis styles when item.label is a string and noEllipsis is false', () => {
+    const items = [{ label: 'Long Label That Should Be Ellipsed', id: '1', noEllipsis: false }];
+    const DPComponent = wrappedWithTheme(<List items={items} />);
+    const { container } = render(<DPComponent />);
+    const itemDiv = container.querySelector('div[data-epo="dropdown-button-item-list"]') as HTMLElement;
+
+    expect(itemDiv).toBeInTheDocument();
+    const computedStyle = itemDiv.style;
+    expect(computedStyle.textOverflow).toBe('ellipsis');
+    expect(computedStyle.overflow).toBe('hidden');
+    expect(computedStyle.whiteSpace).toBe('nowrap');
+    expect(computedStyle.width).toBe('100%');
+    expect(computedStyle.flexGrow).toBe('1');
+  });
+
+  test('Label should not have ellipsis styles when item.noEllipsis is true', () => {
+    const items = [{ label: 'Item without ellipsis', id: '2', noEllipsis: true }];
+    const DPComponent = wrappedWithTheme(<List items={items} />);
+    const { container } = render(<DPComponent />);
+    const itemDiv = container.querySelector('div[data-epo="dropdown-button-item-list"]') as HTMLElement;
+
+    expect(itemDiv).toBeInTheDocument();
+    const computedStyle = itemDiv.style;
+    expect(computedStyle.textOverflow).toBe('');
+    expect(computedStyle.overflow).toBe('');
+    expect(computedStyle.whiteSpace).toBe('');
+    expect(computedStyle.width).toBe('');
+    expect(computedStyle.flexGrow).toBe('1');
+  });
+
+  test('Label should have flexGrow style only when item.label is not a string', () => {
+    const items = [{ label: 123, id: '3', noEllipsis: false }];
+    const DPComponent = wrappedWithTheme(<List items={items} />);
+    const { container } = render(<DPComponent />);
+    const itemDiv = container.querySelector('div[data-epo="dropdown-button-item-list"]') as HTMLElement;
+
+    expect(itemDiv).toBeInTheDocument();
+    const computedStyle = itemDiv.style;
+    expect(computedStyle.textOverflow).toBe('');
+    expect(computedStyle.overflow).toBe('');
+    expect(computedStyle.whiteSpace).toBe('');
+    expect(computedStyle.width).toBe('');
+    expect(computedStyle.flexGrow).toBe('1');
+  });
+});
+
+

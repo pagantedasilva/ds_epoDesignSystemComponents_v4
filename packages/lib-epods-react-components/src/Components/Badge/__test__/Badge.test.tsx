@@ -83,12 +83,53 @@ describe('Badge Component Tests', () => {
     );
     expect(badge.container).toMatchSnapshot();
   });
-  ~test('render with custom classname', () => {
+
+  test('render with custom classname', () => {
     const badge = render(
       <Badge size="default" tooltipPlacement="auto" className="foo">
         <div>This is a div to test snapshots of the Badge component.</div>
       </Badge>
     );
     expect(badge.container.querySelector('.foo')).toBeInTheDocument();
+  });
+
+  test('renders NotificationBadge when isNotification is true', () => {
+    const badge = render(
+      <Badge isNotification>
+        <div>Notification content</div>
+      </Badge>
+    );
+    expect(badge.container.querySelector('[data-epo^="epo-dot-badge"]')).toBeInTheDocument();
+  });
+
+  test('renders View when isNotification is false', () => {
+    const badge = render(
+      <Badge isNotification={false}>
+        <div>Regular badge content</div>
+      </Badge>
+    );
+    expect(badge.container.querySelector('[data-epo^="epo-badge"]')).toBeInTheDocument();
+  });
+
+  test('should assign ref to the span element in View', () => {
+    const ref = React.createRef<HTMLSpanElement>();
+
+    const { container } = render(
+      <Badge ref={ref}>
+        <div>Badge content</div>
+      </Badge>
+    );
+    const spanElement = container.querySelector('span[data-epo]');
+    expect(spanElement).toBe(ref.current);
+  });
+
+  test('should apply custom className to the span in NotificationBadge', () => {
+    const { container } = render(
+      <Badge isNotification className="custom-class">
+        <div>Badge content</div>
+      </Badge>
+    );
+    const spanElement = container.querySelector('span[data-epo^="epo-dot-badge-"]');
+    expect(spanElement).toHaveClass('custom-class');
   });
 });
