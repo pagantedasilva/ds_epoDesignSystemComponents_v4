@@ -1,14 +1,14 @@
 import React from 'react';
 import {
   ExpandableColumn,
-  ExpandableColumnItems,
+  ExpandableColumnItem,
   FooterContainer,
   FooterContainerItem,
   HeadingsSecondColumn,
   HeadingsSecondColumnItem,
   SoMeCombosColumn,
   PreFooterContainer,
-  SomeCombo,
+  SoMeCombo,
 } from '../footerSubcomponents';
 import { Footer } from '../index';
 import { FooterProps, soMeComboType } from '../types';
@@ -21,7 +21,7 @@ export default {
 };
 
 export const Full = ({ ...args }: FooterProps) => {
-  const { footerVariant, ...rest } = args;
+  const { ...rest } = args;
 
   const footerOptions = [
     { text: 'Sitemap', link: '#' },
@@ -64,38 +64,40 @@ export const Full = ({ ...args }: FooterProps) => {
   ];
 
   return (
-    <div>
+    <Footer>
       <PreFooterContainer>
-        <ExpandableColumn text={expandableHeading}>
+        <ExpandableColumn heading={expandableHeading}>
           {expandableHeadingOptions.map((option, index) => (
-            <ExpandableColumnItems key={`${expandableHeading}-${index}-option`}>{option.text}</ExpandableColumnItems>
+            <ExpandableColumnItem key={`${expandableHeading}-${index}-option`} link={option.link}>
+              {option.text}
+            </ExpandableColumnItem>
           ))}
         </ExpandableColumn>
         <HeadingsSecondColumn>
           {column2Headings.map((heading, index) => (
-            <HeadingsSecondColumnItem key={`heading-${index}`}>{heading.text}</HeadingsSecondColumnItem>
+            <HeadingsSecondColumnItem key={`heading-${index}`} link={heading.link}>{heading.text}</HeadingsSecondColumnItem>
           ))}
         </HeadingsSecondColumn>
         <SoMeCombosColumn>
           {soMeCombos.map((soMeCombo, index) => (
-            <SomeCombo key={`soMeCombo-${index}`}>{JSON.stringify(soMeCombo)}</SomeCombo>
+            <SoMeCombo key={`soMeCombo-${index}`} soMeIconsVariant={soMeCombo.soMeIconsVariant} link={soMeCombo.link}>{soMeCombo.text}</SoMeCombo>
           ))}
         </SoMeCombosColumn>
       </PreFooterContainer>
 
-      <Footer>
-        <FooterContainer>
-          {footerOptions.map((footerOption, index) => (
-            <FooterContainerItem key={`footer-container-item-${index}`}>{JSON.stringify(footerOption)}</FooterContainerItem>
-          ))}
-        </FooterContainer>
-      </Footer>
-    </div>
+      <FooterContainer>
+        {footerOptions.map((footerOption, index) => (
+          <FooterContainerItem key={`footer-container-item-${index}`} link={footerOption.link}>
+            {footerOption.text}
+          </FooterContainerItem>
+        ))}
+      </FooterContainer>
+    </Footer>
   );
 };
 
 export const Minimal = ({ ...args }: FooterProps) => {
-  const { footerVariant, ...rest } = args;
+  const { ...rest } = args;
 
   const footerOptions = [
     { text: 'Legal notice', link: '#' },
@@ -108,7 +110,9 @@ export const Minimal = ({ ...args }: FooterProps) => {
     <Footer>
       <FooterContainer>
         {footerOptions.map((footerOption, index) => (
-          <FooterContainerItem key={`footer-container-item-${index}`}>{JSON.stringify(footerOption)}</FooterContainerItem>
+          <FooterContainerItem key={`footer-container-item-${index}`} link={footerOption.link}>
+            {footerOption.text}
+          </FooterContainerItem>
         ))}
       </FooterContainer>
     </Footer>

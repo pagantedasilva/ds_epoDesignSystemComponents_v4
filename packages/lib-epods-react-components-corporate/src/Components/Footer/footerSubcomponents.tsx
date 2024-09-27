@@ -12,107 +12,130 @@ import {
   preFooterContainer,
   preFooterContainerWrapper,
   preFooterExpandableSection,
-  preFooterHeadingsStyles,
+  preFooterExpandableHeadingsStyles,
+  preFooterLinkedHeadingsStyles,
   preFooterSoMeIconsTextStyles,
   preFooterTextStyles,
+  footerRow,
 } from './styles';
 import { FooterProps } from './types';
 import { Button } from '../Button';
 import { Link } from '@epo/epods-react-components/src/Components/Link';
 
-export const ExpandableColumn = (props) => {
+export const PreFooterContainer = React.forwardRef<HTMLDivElement, FooterProps>((props, ref) => {
+  const { children } = props;
+  const [useCss] = useStyletron();
+  return (
+    <div ref={ref} className={useCss(preFooterContainerWrapper)}>
+      <div className={useCss(preFooterContainer)}>{children}</div>
+    </div>
+  );
+});
+
+export const PreFooterColumn = React.forwardRef<HTMLDivElement, FooterProps>((props, ref) => {
+  const { children } = props;
+  const [useCss] = useStyletron();
+  return (
+    <div ref={ref} className={useCss(preFooterColumn)}>
+      {children}
+    </div>
+  );
+});
+
+export const ExpandableColumn = React.forwardRef<HTMLDivElement, FooterProps>((props, ref) => {
   const [isOpen, setIsOpen] = React.useState(false);
   const [css] = useStyletron();
-  const { text, children } = props;
+  const { heading, children } = props;
   return (
-    <PreFooterColumn>
-      <div className="d-flex align-items-center justify-content-between w-100">
-        <Heading>{text}</Heading>
+    <PreFooterColumn ref={ref}>
+      <div
+        className="d-flex align-items-center justify-content-between w-100"
+        onClick={() => {
+          setIsOpen(!isOpen);
+        }}
+      >
+        <ExpandableHeading>{heading}</ExpandableHeading>
         <Button
           onlyIcon
           theme="secondary"
           shape="pill"
           iconBefore={isOpen ? 'keyboard_arrow_up' : 'keyboard_arrow_down'}
           className={css(expandableButtonStyle)}
-          onClick={() => {
-            setIsOpen(!isOpen);
-          }}
         />
       </div>
       <div className={css(preFooterExpandableSection(isOpen))}>{children}</div>
       <Separator />
     </PreFooterColumn>
   );
+});
+
+export const ExpandableHeading = (props) => {
+  const { children } = props;
+  const [css] = useStyletron();
+  return <h3 className={css(preFooterExpandableHeadingsStyles)}>{children}</h3>;
 };
 
-export const PreFooterContainer = React.forwardRef<HTMLDivElement, FooterProps>((props) => {
-  const { children } = props;
-  const [useCss] = useStyletron();
-  return (
-    <div className={useCss(preFooterContainerWrapper)}>
-      <div className={useCss(preFooterContainer)}>{children}</div>
-    </div>
-  );
-});
-
-export const PreFooterColumn = React.forwardRef<HTMLDivElement, FooterProps>((props) => {
-  const { children } = props;
-  const [useCss] = useStyletron();
-  return <div className={useCss(preFooterColumn)}>{children}</div>;
-});
-
-export const Heading = React.forwardRef<HTMLDivElement, FooterProps>((props) => {
-  const { children } = props;
-  const [useCss] = useStyletron();
-  return <h3 className={useCss(preFooterHeadingsStyles)}>{children}</h3>;
-});
-
-export const ExpandableColumnItems = (props) => {
-  const { children, ...rest } = props;
+export const ExpandableColumnItem = React.forwardRef<HTMLDivElement, FooterProps>((props, ref) => {
+  const { link, children, ...rest } = props;
   const [css] = useStyletron();
   return (
-    <span {...rest} className={css(preFooterTextStyles)}>
-      {children}
+    <span ref={ref} {...rest} className={css(preFooterTextStyles)}>
+      <Link href={link}>{children}</Link>
     </span>
+  );
+});
+
+export const LinkedHeading = (props, ref) => {
+  const { link, children } = props;
+  const [css] = useStyletron();
+  return (
+    <h3 className={css(preFooterLinkedHeadingsStyles, preFooterLinkedHeadingsStyles)}>
+      <Link style={{color: 'white', fontWeight: '600'}} href={link} >{children}</Link>
+    </h3>
   );
 };
 
-export const Separator = React.forwardRef<HTMLDivElement, FooterProps>(() => {
+export const Separator = () => {
   const [useCss] = useStyletron();
   return <hr className={useCss(hrStyle)} />;
-});
-
-export const HeadingsSecondColumn = (props) => {
-  const { children } = props;
-  return <PreFooterColumn>{children}</PreFooterColumn>;
 };
 
-export const HeadingsSecondColumnItem = (props) => {
+export const HeadingsSecondColumn = React.forwardRef<HTMLDivElement, FooterProps>((props, ref) => {
+  const { children } = props;
+  return <PreFooterColumn ref={ref}>{children}</PreFooterColumn>;
+});
+
+export const HeadingsSecondColumnItem = React.forwardRef<HTMLDivElement, FooterProps>((props, ref) => {
   const { children } = props;
   return (
     <>
-      <Heading>{children}</Heading>
+      <LinkedHeading ref={ref}>{children}</LinkedHeading>
       <Separator />
     </>
   );
-};
+});
 
-export const SoMeCombosColumn = (props) => {
+export const SoMeCombosColumn = React.forwardRef<HTMLDivElement, FooterProps>((props, ref) => {
   const { children } = props;
-  return <PreFooterColumn>{children}</PreFooterColumn>;
-};
+  return <PreFooterColumn ref={ref}>{children}</PreFooterColumn>;
+});
 
-export const SomeCombo = (props) => {
+export const SoMeCombo = React.forwardRef<HTMLDivElement, FooterProps>((props, ref) => {
+  const { soMeIconsVariant, link, children } = props;
   const [css] = useStyletron();
   return (
-    <div className={css(socialMediaInfo)}>
+    <div ref={ref} className={css(socialMediaInfo)}>
       <span style={{ height: '40px', width: '40px' }}>
-        <SocialMediaIcons soMeIconsVariant={JSON.parse(props.children).soMeIconsVariant} />
+        <SocialMediaIcons soMeIconsVariant={soMeIconsVariant} />
       </span>
-      <span className={css(preFooterSoMeIconsTextStyles)}>{JSON.parse(props.children).text}</span>
+      <Link href={link}>
+        <span className={css(preFooterSoMeIconsTextStyles)}>
+          {children}
+        </span>
+      </Link>
     </div>
   );
-};
+});
 
 export const FooterContainer = React.forwardRef<HTMLDivElement, FooterProps>((props, ref) => {
   const { children, ...rest } = props;
@@ -127,10 +150,13 @@ export const FooterContainer = React.forwardRef<HTMLDivElement, FooterProps>((pr
 });
 
 export const FooterContainerItem = React.forwardRef<HTMLDivElement, FooterProps>((props, ref) => {
+  const {link, children} = props;
   const [useCss] = useStyletron();
   return (
-    <div className={useCss(footerTextStyles)}>
-      <Link href={JSON.parse(props.children).link}>{JSON.parse(props.children).text}</Link>
+    <div ref={ref} className={useCss(footerRow)}>
+      <Link href={link}>
+          <span className={useCss(footerTextStyles)}>{children}</span>
+        </Link>
     </div>
   );
 });

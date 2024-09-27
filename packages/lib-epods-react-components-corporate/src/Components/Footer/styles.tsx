@@ -43,7 +43,25 @@ export const preFooterContainerWrapper: StyleObject = {
     alignItems: 'start',
   };
 
-  export const preFooterHeadingsStyles: StyleObject = {
+  export const preFooterExpandableHeadingsStyles: StyleObject = {
+    whiteSpace: 'nowrap',
+    fontSize: '20px',
+    fontWeight: '600',
+    lineHeight: '24px',
+    color: 'white',
+    paddingTop: '0px',
+    paddingBottom: '0px',
+    marginTop: '0px',
+    marginBottom: '32px',
+    '@media (max-width: 768px)': {
+      ':hover': { color: 'white'},
+      paddingTop: '18px',
+      paddingBottom: '18px',
+      marginBottom: '0px',
+    },
+  };
+
+  export const preFooterLinkedHeadingsStyles: StyleObject = {
     whiteSpace: 'nowrap',
     fontSize: '20px',
     fontWeight: '600',
@@ -65,7 +83,6 @@ export const preFooterContainerWrapper: StyleObject = {
     fontSize: '16px',
     fontWeight: '600',
     lineHeight: '24px',
-    color: 'var(--epods--color-corporate-cool-grey-78)',
     marginBottom: '12px',
     gap: '12px',
   };
@@ -81,11 +98,13 @@ export const preFooterContainerWrapper: StyleObject = {
   });
 
   export const preFooterSoMeIconsTextStyles: StyleObject = {
-    maxHeight: '40px',
     fontSize: '14px',
     fontWeight: '600',
     lineHeight: '20px',
     color: 'var(--epods--color-corporate-cool-grey-78)',
+    ':hover':{
+      color: 'var(--epods--color-corporate-cool-grey-78)',
+    }
   };
   
   export const socialMediaInfo: StyleObject = {
@@ -97,7 +116,6 @@ export const preFooterContainerWrapper: StyleObject = {
     marginBottom: '32px',
     fontSize: '14px',
     lineHeight: '20px',
-    color: 'var(--epods--color-corporate-cool-grey-78)',
     gap: '16px',
     '@media (max-width: 768px)': {
       marginTop: '32px',
@@ -161,10 +179,13 @@ export const preFooterContainerWrapper: StyleObject = {
     },
   };
 
+  export const footerRow: StyleObject = {
+    whiteSpace: 'nowrap',
+  };
+
   export const footerTextStyles: StyleObject = {
     whiteSpace: 'nowrap',
     fontSize: '12px',
     fontWeight: '600',
     lineHeight: '18px',
-    color: 'var(--epods--color-corporate-cool-grey-78)',
   };

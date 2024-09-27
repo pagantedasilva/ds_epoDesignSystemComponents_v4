@@ -1,11 +1,9 @@
 export type FooterProps = {
-  children?: React.ReactNode;
-  footerVariant?: 'minimal' | 'full';
-  footerOptions?: any;
-  expandableHeading?: string;
-  expandableHeadingOptions?: any;
-  column2Headings?: any;
-  column3SoMeCombos?: any;
+  children?: React.ReactNode,
+  heading?: string,
+  link?: string,
+  soMeIconsVariant?: string,
+
 } & React.ComponentPropsWithRef<'div'>;
 
 export type soMeComboType = {
