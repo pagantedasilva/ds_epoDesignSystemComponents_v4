@@ -95,7 +95,7 @@ module.exports = {
 
   addons: [
     //'@storybook/addon-links',
-    '@storybook/addon-viewport',
+    //'@storybook/addon-viewport',
     '@storybook/addon-a11y',
     '@storybook/addon-docs',
     '@storybook/addon-essentials',

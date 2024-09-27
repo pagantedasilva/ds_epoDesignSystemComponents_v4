@@ -4,6 +4,7 @@ export const barrel = {
     'src/Themes/index.tsx',
     'src/Utilities/hoc/index.tsx',
     'src/Components/Accordion/index.tsx',
+    'src/Components/AdvancedTabs/index.tsx',
     'src/Components/Application-number/index.tsx',
     'src/Components/Avatar/index.tsx',
     'src/Components/Badge/index.tsx',
