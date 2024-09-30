@@ -48,7 +48,7 @@ export const rootInnerStyles: StyleObject = {
   justifyContent: 'space-between',
   ...paddingSize(
     'var(--epods--corporateheader-root-y-padding)',
-    '0',
+    'var(--epods--corporateheader-root-x-padding)',
     'var(--epods--corporateheader-root-y-padding)',
     'var(--epods--corporateheader-root-x-padding)'
   ),
