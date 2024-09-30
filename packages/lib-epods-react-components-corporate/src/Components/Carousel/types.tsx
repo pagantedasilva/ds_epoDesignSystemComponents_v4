@@ -4,4 +4,5 @@ export type PrimeCarouselStandardProps = {
       style?: object;
     };
     infiniteLoop?: boolean;
+    disablePaddingX?: boolean;
   } & React.ComponentPropsWithRef<any>;
