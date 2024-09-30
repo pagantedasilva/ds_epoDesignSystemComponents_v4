@@ -8,13 +8,11 @@ export const preFooterContainerWrapper: StyleObject = {
   justifyContent: 'center',
   paddingTop: 'var(--epods--space-inset-xl)',
   paddingRight: '0px',
-  paddingBottom: 'var(--epods--space-inset-xl)',
+  paddingBottom: 'var(--epods--space-inset-l)',
   paddingLeft: '0px',
   gap: 'var(--epods--space-inset-l)',
   '@media (max-width: 1200px)': {
-    paddingTop: 'var(--epods--space-inset-xl)',
     paddingRight: 'var(--epods--space-inset-xl)',
-    paddingBottom: 'var(--epods--space-inset-l)',
     paddingLeft: 'var(--epods--space-inset-xl)',
   },
   '@media (max-width: 768px)': {
