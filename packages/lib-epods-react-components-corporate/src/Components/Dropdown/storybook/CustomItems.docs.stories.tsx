@@ -23,7 +23,7 @@ export const CustomItemsList = ({ error, disabled, ...args }: DropdownProps) => 
   const options = [
     {
       label: 'BIT Services',
-      id: '#FAEBD7',
+      id: '#FAEBD71',
       endEnhancer: () => (
         <div className="d-flex align-items-center">
           <MIcon icon="phone" />
@@ -33,7 +33,7 @@ export const CustomItemsList = ({ error, disabled, ...args }: DropdownProps) => 
     },
     {
       label: 'HR',
-      id: '#FAEBD7',
+      id: '#FAEBD72',
       endEnhancer: () => (
         <div className="d-flex align-items-center">
           <MIcon icon="phone" />
@@ -43,7 +43,7 @@ export const CustomItemsList = ({ error, disabled, ...args }: DropdownProps) => 
     },
     {
       label: 'Service online',
-      id: '#FAEBD7',
+      id: '#FAEBD73',
       endEnhancer: () => (
         <div className="d-flex align-items-center">
           <MIcon icon="phone" />
@@ -53,7 +53,7 @@ export const CustomItemsList = ({ error, disabled, ...args }: DropdownProps) => 
     },
     {
       label: 'Health and safety',
-      id: '#FAEBD7',
+      id: '#FAEBD74',
       endEnhancer: () => (
         <div className="d-flex align-items-center">
           <MIcon icon="phone" />
@@ -64,11 +64,11 @@ export const CustomItemsList = ({ error, disabled, ...args }: DropdownProps) => 
     { separator: true, disabled: true },
     {
       label: 'Other contacts',
-      id: '#FAEBD7',
+      id: '#FAEBD75',
     },
     {
       label: 'Phonebook',
-      id: '#FAEBD7',
+      id: '#FAEBD76',
       endEnhancer: () => (
         <div className="d-flex align-items-center">
           <MIcon icon="phone" />
