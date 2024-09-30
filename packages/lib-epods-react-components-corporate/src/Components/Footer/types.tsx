@@ -6,8 +6,10 @@ export type FooterProps = {
 
 } & React.ComponentPropsWithRef<'div'>;
 
+export type SoMeIconsVariant = 'Facebook' | 'Twitter' | 'Linkedin' | 'Youtube' | 'TikTok' | 'Instagram';
+
 export type soMeComboType = {
-  soMeIconsVariant: 'Facebook' | 'Twitter' | 'Linkedin' | 'Youtube' | 'TikTok' | 'Instagram';
+  soMeIconsVariant: SoMeIconsVariant;
   text: string;
   link: string;
 };

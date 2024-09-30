@@ -19,7 +19,7 @@ import {
   footerRow,
   optionsColors,
 } from './styles';
-import { FooterProps } from './types';
+import { FooterProps, SoMeIconsVariant } from './types';
 import { Button } from '../Button';
 import { Link } from '@epo/epods-react-components/src/Components/Link';
 
@@ -127,7 +127,7 @@ export const SoMeCombo = React.forwardRef<HTMLDivElement, FooterProps>((props, r
   return (
     <div ref={ref} className={css(socialMediaInfo)}>
       <span style={{ height: '40px', width: '40px' }}>
-        <SocialMediaIcons soMeIconsVariant={soMeIconsVariant} />
+        <SocialMediaIcons soMeIconsVariant={soMeIconsVariant as SoMeIconsVariant} />
       </span>
       <Link href={link}>
         <span className={css(preFooterSoMeIconsTextStyles)}>

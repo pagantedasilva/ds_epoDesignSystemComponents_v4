@@ -63,7 +63,7 @@ export const Label = React.forwardRef<HTMLSpanElement, LabelProps>((props, ref) 
       {...rest}
     >
       {variant === 'social-media' && mediaIcon ? (
-        <SocialMediaIcons variant={mediaIcon} />
+        <SocialMediaIcons soMeIconsVariant={mediaIcon} />
       ) : (
         labelText || children
       )}
