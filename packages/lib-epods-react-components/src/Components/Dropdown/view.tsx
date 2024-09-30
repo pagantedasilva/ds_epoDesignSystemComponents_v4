@@ -58,8 +58,6 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
   const [typing, setTyping] = useState<string>('');
   const [filteredOptions, setFilteredOptions] = useState<Array<any>>(props.options as any || []);
 
-  const originalOptions = Array.isArray(props.options) ? props.options : [];
-
   const innerRef = ref?.current;
   const combinedRef = useCombinedRefs(ref, innerRef);
   const mountNodeRef = React.useRef<HTMLSpanElement>(null);
@@ -147,38 +145,13 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
           }
 
           // Filter options based on new input
-          const filtered = filterOptions(originalOptions, typing + event.key, props.getOptionLabel, labelKey);
+          const filtered = filterOptions(props.options, typing + event.key, props.getOptionLabel, labelKey);
           setFilteredOptions(filtered);
           event.preventDefault();
-
-          return;
-        } else if (event.key === 'Backspace' && isFreshFocus) {
-            const inputEvent = new Event('input', { bubbles: true });
-            inputRef.current.dispatchEvent(inputEvent);
-  
-            props.onInputChange && props.onInputChange(inputEvent as any);
-
-            setTyping(event.key);
-            setIsFreshFocus(false);
-            setFilteredOptions(props.options as any);
-
-            event.preventDefault();
-          return;
-        } else if (event.key === 'Backspace' && isFreshFocus) {
-            const inputEvent = new Event('input', { bubbles: true });
-            inputRef.current.dispatchEvent(inputEvent);
-  
-            props.onInputChange && props.onInputChange(inputEvent as any);
-
-            setTyping(event.key);
-            setIsFreshFocus(false);
-            setFilteredOptions(props.options as any);
-
-            event.preventDefault();
-        }
+        } 
       }
     },
-    [typing, isFreshFocus, originalOptions, labelKey, props.getOptionLabel, props.onInputChange]
+    [typing, isFreshFocus, props.options, labelKey, props.getOptionLabel, props.onInputChange]
   );
 
   useEffect(() => {
