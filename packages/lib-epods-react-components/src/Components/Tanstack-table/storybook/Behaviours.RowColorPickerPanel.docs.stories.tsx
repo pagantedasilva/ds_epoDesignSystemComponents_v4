@@ -234,7 +234,7 @@ function GenericTable<T>({ columns, items, onRowClick }: GenericTableProps<T>) {
           taskKeys={Object.keys(taskTypeToDefaultColor)}
           rowColors={rowColors}
         />
-        <table
+        <table className="table"
           style={{
             borderCollapse: 'collapse',
             tableLayout: 'fixed',

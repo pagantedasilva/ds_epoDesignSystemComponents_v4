@@ -225,7 +225,7 @@ function GenericTable<T>({ columns, items, onRowClick }: GenericTableProps<T>) {
         }}
       >
         <ColumnColorPickerPanel columns={table.getAllColumns()} onChangeColor={handleColorChange} />
-        <table
+        <table className="table"
           style={{
             borderCollapse: 'collapse',
             tableLayout: 'fixed',

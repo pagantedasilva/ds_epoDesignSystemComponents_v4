@@ -5,7 +5,7 @@ import { Decorator } from '../../../Utilities/Storybook/DocsDecorator';
 
 export const Borders = () => {
   return (
-    <main role="main" className="p-m">
+    <main role="main" className="p-m w-lg-16-24 mx-auto">
       <style>
         {`
             .bd-example-border-utils [class^="border"] {
