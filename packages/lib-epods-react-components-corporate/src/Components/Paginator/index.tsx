@@ -7,8 +7,12 @@ export const Paginator = React.forwardRef((props: PaginatorProps, ref) => {
   const { ...rest } = props;
 
   return (
-    <div className="corporate-paginator" data-epo={`epo-carousel-${meta.version}`} {...{part: `epo-paginator-${meta.version}`}}>
-      <NeutralPaginator {...rest} ref={ref} paginatorTemplate="ButtonsItemsGoToCorporate" />
+    <div
+      className="corporate-paginator"
+      data-epo={`epo-paginator-${meta.version}`}
+      {...{ part: `epo-paginator-${meta.version}` }}
+    >
+      <NeutralPaginator {...rest} ref={ref} />
     </div>
   );
 });

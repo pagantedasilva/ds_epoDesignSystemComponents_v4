@@ -1,12 +1,7 @@
 import React, { useState } from 'react';
 
 import { Paginator } from '../../index';
-import { PaginatorProps  as IDummyProps } from '../../types';
-/* import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
-
-import { Decorator } from '../../../Utilities/Storybook/DocsDecorator'; */
-import { Primary, ArgsTable, PRIMARY_STORY } from '@storybook/addon-docs/blocks';
-import { examplesJson, infoDescription } from './config/DocsConfig';
+import { PaginatorProps as IDummyProps } from '../../types';
 import { argTypes } from './config/argTypes';
 
 export default {
@@ -16,9 +11,6 @@ export default {
   args: {
     story: 'prod',
   },
- /*  parameters: {
-    ...Decorator(Primary, ArgsTable, PRIMARY_STORY, examplesJson, infoDescription, argTypes),
-  }, */
 };
 
 export const PlaygroundLite = ({ rows = 10, ...args }: IDummyProps) => {
