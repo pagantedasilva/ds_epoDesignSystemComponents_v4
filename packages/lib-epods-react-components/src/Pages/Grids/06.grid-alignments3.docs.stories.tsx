@@ -5,7 +5,7 @@ import { Toggle } from '../../Components/Toggle';
 import { Grid, CardBasicExample, DisplayIndicator } from './utils';
 
 export default {
-  title: 'CssFramework/Grid/Grid Alignments 3',
+  title: 'CssFramework/Layout/Examples/Grid Alignments 3',
   parameters: {
     docs: {
       page: () => (

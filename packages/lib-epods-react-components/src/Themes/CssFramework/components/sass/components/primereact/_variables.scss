@@ -661,12 +661,12 @@ $tooltipPadding: $inputPadding !default;
 
 //steps
 $stepsItemBg: $shade000 !default; //OK
-$stepsItemBorder: 1px solid var(--epods--color-border) !default;
+$stepsItemBorder: 1px solid var(--epods--color-bg-primary) !default;
 $stepsItemTextColor: var(--epods--color-text-primary) !default;
 $stepsItemNumberWidth: 26px !default;
 $stepsItemNumberHeight: 26px !default;
 $stepsItemNumberFontSize: var(--epods--font-size-p) !default;
-$stepsItemNumberColor: var(--epods--color-text-primary) !default;
+$stepsItemNumberColor: var(--epods--color-text-ds-blue) !default;
 $stepsItemNumberBorderRadius: 50% !default;
 $stepsItemActiveFontWeight: 700 !default;
 

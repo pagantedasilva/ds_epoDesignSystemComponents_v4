@@ -21,7 +21,7 @@ const defaultTabOptions = [
 ];
 
 export default {
-  title: 'Navigation/TabsNext',
+  title: 'Navigation/AdvancedTabs',
   component: TabsNext,
   argTypes: {
     activeItemId: { description: 'Item identifier of active tab.' },

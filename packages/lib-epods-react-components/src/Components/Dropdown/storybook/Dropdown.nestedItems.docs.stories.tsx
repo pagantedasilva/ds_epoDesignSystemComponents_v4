@@ -7,7 +7,7 @@ import { MIcon } from '../../Icon';
 import { Value } from '../types';
 
 export default {
-  title: 'Forms/Dropdown/Patterns/Nested Items (Experimental)',
+  title: 'Forms/Select/Patterns/Nested Items (Experimental)',
   component: Dropdown,
   parameters: {
     docs: {

@@ -120,17 +120,22 @@ export const PlaygroundLite = (props: IDummyProps & { exampleItems: string }) =>
     setItems(newArrayState);
   };
 
+  React.useEffect(() => {
+    setItems(multiselect ? checkboxItems : _items[exampleItems || 'basicItems'])
+  }, [exampleItems])
+
   const myRef = React.useRef(null);
 
   return (
-    <>
+    <div style={{height: '200px'}}>
       <LayerTooltip
         triggerType="hover"
         mouseTooltipLifetime={5000}
         mouseTooltipDelay={0}
+        placement='right'
         content={
           <Paragraph size={size as any} className="m-0 text-inverted">
-            Download invoice
+            Select an option
           </Paragraph>
         }
       >
@@ -158,7 +163,7 @@ export const PlaygroundLite = (props: IDummyProps & { exampleItems: string }) =>
         </span>
       </LayerTooltip>
       <small ref={myRef}></small>
-    </>
+    </div>
   );
 };
 

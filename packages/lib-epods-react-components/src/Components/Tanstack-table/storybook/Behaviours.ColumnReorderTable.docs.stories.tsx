@@ -11,10 +11,6 @@ export default {
   parameters: {
     actions: {},
     docs: {
-      source: {
-        type: 'code',
-        code: ``,
-      },
       description: {
         component: '',
       },
@@ -106,7 +102,7 @@ export function ColumnReorderTable() {
           </div>
         }
       />
-      <table>
+      <table className="table">
         <thead>
           {table.getHeaderGroups().map((headerGroup) => (
             <tr key={headerGroup.id}>

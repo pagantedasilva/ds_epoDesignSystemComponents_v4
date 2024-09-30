@@ -33,34 +33,6 @@ export default {
           <Primary />
         </div>
       ),
-      source: {
-        type: 'code',
-        code: `<div>
-				<Button
-					className="m-m"
-					onClick={() => {
-						setOpenDrawer(true);
-					}}
-				>
-					Open Drawer
-				</Button>
-				<Drawer
-					{...args}
-					showBackdrop={showBackdrop}
-					anchor="top"
-					isOpen={openDrawer}
-					onClose={() => {
-						setOpenDrawer(false);
-					}}
-					zIndex={1040}
-				>
-					<DrawerTitle>Title</DrawerTitle>
-					<DrawerSubtitle>Subtitle</DrawerSubtitle>
-					<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit lorem ipsum dolor sit amet</p>
-					<Button className="m-m">Got it</Button>
-				</Drawer>
-			</div>`,
-      },
       description: {
         // component: ''
       },

@@ -28,9 +28,6 @@ export default {
   },
   parameters: {
     docs: {
-      source: {
-        type: '',
-      },
       description: {
         component: '',
       },

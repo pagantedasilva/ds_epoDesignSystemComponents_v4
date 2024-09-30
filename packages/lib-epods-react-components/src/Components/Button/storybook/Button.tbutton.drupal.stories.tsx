@@ -17,17 +17,6 @@ export default {
           <Primary />
         </div>
       ),
-      source: {
-        type: 'code',
-        code: `export const Example = () => (
-	<div className="p-m">
-		<TButton tooltip={{
-			content: 'Manager page',
-			placement: 'bottomLeft',
-		}}>Button</TButton>
-	</div>
-);`,
-      },
     },
   },
 };
