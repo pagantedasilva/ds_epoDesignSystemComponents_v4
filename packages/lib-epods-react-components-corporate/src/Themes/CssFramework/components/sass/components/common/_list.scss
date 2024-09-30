@@ -22,7 +22,8 @@
 
 [epo-theme='corporate'] ul[data-epo='epo-list'] li:not([role='option']),
 [epo-theme='corporate'] ul[data-baseweb='menu'] li:not([role='option']) {
-  border-bottom: 0px solid var(--epods--color-bluegrey-100);
+  border-top: 1px solid var(--epods--color-bluegrey-100);
+  border-bottom: none;
   font-family: var(--epods--font-secondary);
   color: var(--epods--color-text-disabled);
   list-style: none;
@@ -32,4 +33,10 @@
   padding-right: 14px;
   padding-top: 16px;
   padding-bottom: 10px;
+}
+
+[epo-theme='light'] ul[data-epo='epo-list'] li:not([role='option']),
+[epo-theme='light'] ul[data-baseweb='menu'] li:not([role='option']) {
+  border-top: none;
+  border-bottom: 1px solid var(--epods--color-bluegrey-100);
 }

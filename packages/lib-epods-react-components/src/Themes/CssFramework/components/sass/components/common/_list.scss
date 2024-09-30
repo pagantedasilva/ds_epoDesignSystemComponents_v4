@@ -22,7 +22,7 @@
 
 ul[data-epo='epo-list'] li:not([role='option']),
 ul[data-baseweb='menu'] li:not([role='option']) {
-  border-bottom: 1px solid var(--epods--color-bluegrey-100);
+  border-bottom: 5px solid var(--epods--color-bluegrey-100);
   font-family: var(--epods--font-secondary);
   color: var(--epods--color-text-secondary);
   padding-left: var(--epods--space-inset-s);

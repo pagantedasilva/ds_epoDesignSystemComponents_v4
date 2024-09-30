@@ -19,15 +19,11 @@ export const GroupListsWithHeader = ({ error, disabled, ...args }: DropdownProps
   const [css] = useStyletron();
 
   const options = {
-    __ungrouped: [
-      { id: 'Black', label: 'Black', color: '#000000' },
-      { separator: true, disabled: true },
-    ],
+    __ungrouped: [{ id: 'Black', label: 'Black', color: '#000000' }],
     Blueish: [
       { id: 'AliceBlue', label: 'AliceBlue', color: '#F0F8FF' },
       { id: 'Aqua', label: 'Aqua', color: '#00FFFF' },
       { id: 'Aquamarine', label: 'Aquamarine', color: '#7FFFD4' },
-      { separator: true, disabled: true },
     ],
     Whiteish: [
       { id: 'AntiqueWhite', label: 'AntiqueWhite', color: '#FAEBD7' },

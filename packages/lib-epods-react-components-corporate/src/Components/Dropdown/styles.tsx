@@ -63,7 +63,6 @@ export const iconsListOptionLeftPadding = {
 };
 
 export const optionTick = {
-  display: 'var(--epods--dropdown-popover-option-tick-display)',
   width: '24px',
   height: '24px',
   paddingRight: 'var(--epods--space-inset-xxs)',
