@@ -3,12 +3,7 @@ import { Carousel } from 'primereact/carousel';
 import { PrimeCarouselStandardProps } from './types';
 import * as meta from '../../meta-data.json';
 
-interface ExtendedCarouselProps extends PrimeCarouselStandardProps {
-  // Add the new prop
-  disablePaddingX?: boolean;
-}
-
-export const PrimeCarousel = React.forwardRef((props: ExtendedCarouselProps) => {
+export const PrimeCarousel = React.forwardRef((props: PrimeCarouselStandardProps) => {
   const { className, disablePaddingX } = props;
 
   return (
