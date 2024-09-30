@@ -6,22 +6,22 @@ export const preFooterContainerWrapper: StyleObject = {
   display: 'flex',
   flex: 'row',
   justifyContent: 'center',
-  paddingTop: '48px',
+  paddingTop: 'var(--epods--space-inset-xl)',
   paddingRight: '0px',
-  paddingBottom: '48px',
+  paddingBottom: 'var(--epods--space-inset-xl)',
   paddingLeft: '0px',
-  gap: '32px',
+  gap: 'var(--epods--space-inset-l)',
   '@media (max-width: 1200px)': {
-    paddingTop: '48px',
-    paddingRight: '48px',
-    paddingBottom: '48px',
-    paddingLeft: '48px',
+    paddingTop: 'var(--epods--space-inset-xl)',
+    paddingRight: 'var(--epods--space-inset-xl)',
+    paddingBottom: 'var(--epods--space-inset-l)',
+    paddingLeft: 'var(--epods--space-inset-xl)',
   },
   '@media (max-width: 768px)': {
     paddingTop: '0px',
-    paddingRight: '32px',
-    paddingBottom: '32px',
-    paddingLeft: '32px',
+    paddingRight: 'var(--epods--space-inset-l)',
+    paddingBottom: 'var(--epods--space-inset-l)',
+    paddingLeft: 'var(--epods--space-inset-l)',
   },
 };
 
@@ -45,14 +45,14 @@ export const preFooterColumn: StyleObject = {
 
 export const preFooterExpandableHeadingsStyles: StyleObject = {
   whiteSpace: 'nowrap',
-  fontSize: '20px',
+  fontSize: 'var(--epods--font-size-h3)',
   fontWeight: '600',
-  lineHeight: '24px',
+  lineHeight: 'var(--epods--line-height-p)',
   color: 'white',
   paddingTop: '0px',
   paddingBottom: '0px',
   marginTop: '0px',
-  marginBottom: '32px',
+  marginBottom: 'var(--epods--space-inset-l)',
   '@media (max-width: 768px)': {
     ':hover': { color: 'white' },
     ':visited': { color: 'white' },
@@ -64,14 +64,14 @@ export const preFooterExpandableHeadingsStyles: StyleObject = {
 
 export const preFooterLinkedHeadingsStyles: StyleObject = {
   whiteSpace: 'nowrap',
-  fontSize: '20px',
+  fontSize: 'var(--epods--font-size-h3)',
   fontWeight: '600',
-  lineHeight: '24px',
+  lineHeight: 'var(--epods--line-height-link)',
   color: 'white',
   paddingTop: '0px',
   paddingBottom: '0px',
   marginTop: '0px',
-  marginBottom: '32px',
+  marginBottom: 'var(--epods--space-inset-l)',
   '@media (max-width: 768px)': {
     paddingTop: '18px',
     paddingBottom: '18px',
@@ -81,11 +81,11 @@ export const preFooterLinkedHeadingsStyles: StyleObject = {
 
 export const preFooterTextStyles: StyleObject = {
   whiteSpace: 'nowrap',
-  fontSize: '16px',
+  fontSize: 'var(--epods--font-size-link)',
   fontWeight: '600',
-  lineHeight: '24px',
-  marginBottom: '12px',
-  gap: '12px',
+  lineHeight: 'var(--epods--line-height-link)',
+  marginBottom: 'var(--epods--line-height-link)',
+  gap: 'var(--epods--space-inset-s)',
   color: 'var(--epods--color-corporate-cool-grey-78)',
   ':hover': {
     color: 'var(--epods--color-corporate-cool-grey-78)',
@@ -116,7 +116,7 @@ export const preFooterExpandableSection = (isOpen: boolean): StyleObject => ({
 });
 
 export const preFooterSoMeIconsTextStyles: StyleObject = {
-  fontSize: '14px',
+  fontSize: 'var(--epods--font-size-c5s)',
   fontWeight: '600',
   lineHeight: '20px',
   color: 'var(--epods--color-corporate-cool-grey-78)',
@@ -134,12 +134,12 @@ export const socialMediaInfo: StyleObject = {
   justifyContent: 'left',
   height: '40px',
   marginTop: '0px',
-  marginBottom: '32px',
-  fontSize: '14px',
-  lineHeight: '20px',
-  gap: '16px',
+  marginBottom: 'var(--epods--space-inset-l)',
+  fontSize: 'var(--epods--font-size-c5s)',
+  lineHeight: 'var(--epods--line-height-c5s)',
+  gap: 'var(--epods--space-inset-m)',
   '@media (max-width: 768px)': {
-    marginTop: '32px',
+    marginTop: 'var(--epods--space-inset-l)',
     marginBottom: '0px',
   },
 };
@@ -168,13 +168,13 @@ export const footerContainer: StyleObject = {
   flex: 'row',
   justifyContent: 'center',
   '@media (max-width: 1200px)': {
-    paddingRight: '48px',
-    paddingLeft: '48px',
+    paddingRight: 'var(--epods--space-inset-xl)',
+    paddingLeft: 'var(--epods--space-inset-xl)',
     flexDirection: 'row',
   },
   '@media (max-width: 768px)': {
-    paddingRight: '32px',
-    paddingLeft: '32px',
+    paddingRight: 'var(--epods--space-inset-l)',
+    paddingLeft: 'var(--epods--space-inset-l)',
     flexDirection: 'row',
   },
 };
@@ -182,14 +182,15 @@ export const footerContainer: StyleObject = {
 export const footerContent: StyleObject = {
   display: 'flex',
   flexDirection: 'row',
+  flexWrap: 'wrap',
   justifyContent: 'left',
   width: '100%',
-  paddingTop: '16px',
+  paddingTop: 'var(--epods--space-inset-m)',
   paddingRight: '0px',
-  paddingBottom: '16px',
+  paddingBottom: 'var(--epods--space-inset-m)',
   paddingLeft: '0px',
   maxWidth: '1200px',
-  gap: '32px',
+  gap: 'var(--epods--space-inset-m2)',
   '@media (max-width: 768px)': {
     flexDirection: 'row',
     alignItems: 'center',
@@ -206,9 +207,10 @@ export const footerRow: StyleObject = {
 
 export const footerTextStyles: StyleObject = {
   whiteSpace: 'nowrap',
-  fontSize: '12px',
+  fontSize: 'var(--epods--font-size-c6)',
   fontWeight: '600',
-  lineHeight: '18px',
+  lineHeight: 'var(--epods--line-height-c6)',
+  paddingRight: 'var(--epods--space-inset-xs2)',
   color: 'var(--epods--color-corporate-cool-grey-78)',
   'visited': {color: 'var(--epods--color-corporate-cool-grey-78)'},
 };
