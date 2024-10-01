@@ -50,7 +50,7 @@ exports[`CorporateBadge Component Tests is rendered with themes 1`] = `
         <span
           borderradius="4px"
           borderstyle="none"
-          class="epo_ae epo_af epo_ag epo_ah epo_ai epo_aj epo_ak epo_al epo_am epo_an epo_b0 epo_b1 epo_aq epo_ar epo_as epo_at epo_au epo_av epo_aw epo_ax epo_ay epo_az mr-l mb-m"
+          class="epo_ae epo_af epo_ag epo_ah epo_ai epo_aj epo_ak epo_al epo_am epo_an epo_b0 epo_ap epo_aq epo_ar epo_as epo_at epo_au epo_av epo_aw epo_ax epo_ay epo_az mr-l mb-m"
           data-epo="epo-badge-30x"
           data-testid="epo-badge-themes"
           font-weight="semibold"
@@ -68,7 +68,7 @@ exports[`CorporateBadge Component Tests is rendered with themes 1`] = `
         <span
           borderradius="4px"
           borderstyle="none"
-          class="epo_ae epo_af epo_ag epo_ah epo_ai epo_aj epo_ak epo_al epo_am epo_an epo_b0 epo_b2 epo_aq epo_ar epo_as epo_at epo_au epo_av epo_aw epo_ax epo_ay epo_az mr-l mb-m"
+          class="epo_ae epo_af epo_ag epo_ah epo_ai epo_aj epo_ak epo_al epo_am epo_an epo_b0 epo_ap epo_aq epo_ar epo_as epo_at epo_au epo_av epo_aw epo_ax epo_ay epo_az mr-l mb-m"
           data-epo="epo-badge-30x"
           data-testid="epo-badge-themes"
           font-weight="semibold"
@@ -86,7 +86,7 @@ exports[`CorporateBadge Component Tests is rendered with themes 1`] = `
         <span
           borderradius="4px"
           borderstyle="none"
-          class="epo_ae epo_af epo_ag epo_ah epo_ai epo_aj epo_ak epo_al epo_am epo_an epo_b0 epo_b3 epo_aq epo_ar epo_as epo_at epo_au epo_av epo_aw epo_ax epo_ay epo_az mr-l mb-m"
+          class="epo_ae epo_af epo_ag epo_ah epo_ai epo_aj epo_ak epo_al epo_am epo_an epo_b0 epo_ap epo_aq epo_ar epo_as epo_at epo_au epo_av epo_aw epo_ax epo_ay epo_az mr-l mb-m"
           data-epo="epo-badge-30x"
           data-testid="epo-badge-themes"
           font-weight="semibold"
@@ -104,7 +104,7 @@ exports[`CorporateBadge Component Tests is rendered with themes 1`] = `
         <span
           borderradius="4px"
           borderstyle="none"
-          class="epo_ae epo_af epo_ag epo_ah epo_ai epo_aj epo_ak epo_al epo_am epo_an epo_b0 epo_b4 epo_aq epo_ar epo_as epo_at epo_au epo_av epo_aw epo_ax epo_ay epo_az mr-l mb-m"
+          class="epo_ae epo_af epo_ag epo_ah epo_ai epo_aj epo_ak epo_al epo_am epo_an epo_b0 epo_ap epo_aq epo_ar epo_as epo_at epo_au epo_av epo_aw epo_ax epo_ay epo_az mr-l mb-m"
           data-epo="epo-badge-30x"
           data-testid="epo-badge-themes"
           font-weight="semibold"
@@ -122,7 +122,7 @@ exports[`CorporateBadge Component Tests is rendered with themes 1`] = `
         <span
           borderradius="4px"
           borderstyle="none"
-          class="epo_ae epo_af epo_ag epo_ah epo_ai epo_aj epo_ak epo_al epo_am epo_an epo_b0 epo_b5 epo_aq epo_ar epo_as epo_at epo_au epo_av epo_aw epo_ax epo_ay epo_az mr-l mb-m"
+          class="epo_ae epo_af epo_ag epo_ah epo_ai epo_aj epo_ak epo_al epo_am epo_an epo_b0 epo_ap epo_aq epo_ar epo_as epo_at epo_au epo_av epo_aw epo_ax epo_ay epo_az mr-l mb-m"
           data-epo="epo-badge-30x"
           data-testid="epo-badge-themes"
           font-weight="semibold"
@@ -172,7 +172,7 @@ exports[`CorporateBadge Component Tests is rendered with themes 1`] = `
         <span
           borderradius="4px"
           borderstyle="none"
-          class="epo_ae epo_af epo_ag epo_ah epo_ai epo_aj epo_ak epo_al epo_am epo_an epo_b0 epo_b1 epo_aq epo_ar epo_as epo_at epo_au epo_av epo_aw epo_ax epo_ay epo_az mr-l mb-m"
+          class="epo_ae epo_af epo_ag epo_ah epo_ai epo_aj epo_ak epo_al epo_am epo_an epo_b0 epo_ap epo_aq epo_ar epo_as epo_at epo_au epo_av epo_aw epo_ax epo_ay epo_az mr-l mb-m"
           data-epo="epo-badge-30x"
           data-testid="epo-badge-themes"
           font-weight="semibold"
@@ -188,7 +188,7 @@ exports[`CorporateBadge Component Tests is rendered with themes 1`] = `
         <span
           borderradius="4px"
           borderstyle="none"
-          class="epo_ae epo_af epo_ag epo_ah epo_ai epo_aj epo_ak epo_al epo_am epo_an epo_b0 epo_b2 epo_aq epo_ar epo_as epo_at epo_au epo_av epo_aw epo_ax epo_ay epo_az mr-l mb-m"
+          class="epo_ae epo_af epo_ag epo_ah epo_ai epo_aj epo_ak epo_al epo_am epo_an epo_b0 epo_ap epo_aq epo_ar epo_as epo_at epo_au epo_av epo_aw epo_ax epo_ay epo_az mr-l mb-m"
           data-epo="epo-badge-30x"
           data-testid="epo-badge-themes"
           font-weight="semibold"
@@ -204,7 +204,7 @@ exports[`CorporateBadge Component Tests is rendered with themes 1`] = `
         <span
           borderradius="4px"
           borderstyle="none"
-          class="epo_ae epo_af epo_ag epo_ah epo_ai epo_aj epo_ak epo_al epo_am epo_an epo_b0 epo_b3 epo_aq epo_ar epo_as epo_at epo_au epo_av epo_aw epo_ax epo_ay epo_az mr-l mb-m"
+          class="epo_ae epo_af epo_ag epo_ah epo_ai epo_aj epo_ak epo_al epo_am epo_an epo_b0 epo_ap epo_aq epo_ar epo_as epo_at epo_au epo_av epo_aw epo_ax epo_ay epo_az mr-l mb-m"
           data-epo="epo-badge-30x"
           data-testid="epo-badge-themes"
           font-weight="semibold"
@@ -220,7 +220,7 @@ exports[`CorporateBadge Component Tests is rendered with themes 1`] = `
         <span
           borderradius="4px"
           borderstyle="none"
-          class="epo_ae epo_af epo_ag epo_ah epo_ai epo_aj epo_ak epo_al epo_am epo_an epo_b0 epo_b4 epo_aq epo_ar epo_as epo_at epo_au epo_av epo_aw epo_ax epo_ay epo_az mr-l mb-m"
+          class="epo_ae epo_af epo_ag epo_ah epo_ai epo_aj epo_ak epo_al epo_am epo_an epo_b0 epo_ap epo_aq epo_ar epo_as epo_at epo_au epo_av epo_aw epo_ax epo_ay epo_az mr-l mb-m"
           data-epo="epo-badge-30x"
           data-testid="epo-badge-themes"
           font-weight="semibold"
@@ -236,7 +236,7 @@ exports[`CorporateBadge Component Tests is rendered with themes 1`] = `
         <span
           borderradius="4px"
           borderstyle="none"
-          class="epo_ae epo_af epo_ag epo_ah epo_ai epo_aj epo_ak epo_al epo_am epo_an epo_b0 epo_b5 epo_aq epo_ar epo_as epo_at epo_au epo_av epo_aw epo_ax epo_ay epo_az mr-l mb-m"
+          class="epo_ae epo_af epo_ag epo_ah epo_ai epo_aj epo_ak epo_al epo_am epo_an epo_b0 epo_ap epo_aq epo_ar epo_as epo_at epo_au epo_av epo_aw epo_ax epo_ay epo_az mr-l mb-m"
           data-epo="epo-badge-30x"
           data-testid="epo-badge-themes"
           font-weight="semibold"
