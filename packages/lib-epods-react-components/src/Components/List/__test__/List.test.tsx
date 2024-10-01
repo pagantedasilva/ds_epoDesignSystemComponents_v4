@@ -1,12 +1,13 @@
 import React from 'react';
-import { render, screen, cleanup } from '@testing-library/react';
+import { render, screen, cleanup, fireEvent, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event'; 
 import { axe, toHaveNoViolations } from 'jest-axe';
 
 import { BasicItem, List, SplitItem, SubListItem } from '../';
 import { wrappedWithTheme } from '../../../Utilities/test/test-utils';
-import { RenderBasicItemsList } from '../overrides';
+import { RenderBasicItemsList, RenderChildComponents } from '../overrides';
 import { TItem } from '../types';
+import { TETHER_PLACEMENT } from '../../Tooltip/types';
 
 const FIRST_CHILD = [
   { label: 'You have to update the style' },
@@ -372,6 +373,167 @@ describe('List overrides', () => {
     expect(computedStyle.whiteSpace).toBe('');
     expect(computedStyle.width).toBe('');
     expect(computedStyle.flexGrow).toBe('1');
+  });
+
+  test('should call onItemSelect when an item is selected', () => {
+    const onItemSelectMock = jest.fn();
+    const { getByText } = render(
+      <RenderChildComponents
+        onItemSelect={({ item }) => onItemSelectMock(item)} // Solo pasa el item
+        close={() => {}}
+        items={[{ id: '1', label: 'Item 1' }]}
+        size="default"
+      />
+    );
+    
+    fireEvent.click(getByText('Item 1'));
+    expect(onItemSelectMock).toHaveBeenCalledWith(
+      expect.objectContaining({ label: 'Item 1' })
+    );
+  });
+
+  test('should render items', () => {
+    const items = [{ label: 'Item 1', id: '1' }, { label: 'Item 2', id: '2' }];
+    const { getByText } = render(
+      <RenderChildComponents
+        onItemSelect={() => {}}
+        items={items}
+        size="default"
+      />
+    );
+    expect(getByText('Item 1')).toBeInTheDocument();
+    expect(getByText('Item 2')).toBeInTheDocument();
+  });
+
+  test('should render with correct size', () => {
+    const onItemSelectMock = jest.fn();
+    const { getByRole } = render(
+      <RenderChildComponents
+        size="compact"
+        items={[{ id: '1', label: 'Item 1' }]}
+        onItemSelect={onItemSelectMock}
+      />
+    );
+    const listItem = getByRole('option');
+    expect(listItem).toHaveAttribute('data-size', 'compact');
+  });
+  
+  test('should call onCloseList when list closes', () => {
+    const onCloseListMock = jest.fn();
+    const { getByText } = render(
+      <RenderChildComponents
+        onItemSelect={() => {}}
+        items={[{ label: 'Item 1', id: '1' }]}
+        size="default"
+        onCloseList={onCloseListMock}
+      />
+    );
+    fireEvent.click(getByText('Item 1'));
+    expect(onCloseListMock).toHaveBeenCalled();
+  });
+
+  test('should use custom item renderer', () => {
+    const customItemMock = jest.fn((item) => <div>{item.label} - Customized</div>);
+    const items = [{ label: 'Item 1', id: '1' }];
+    const { getByText } = render(
+      <RenderChildComponents
+        onItemSelect={() => {}}
+        items={items}
+        size="default"
+        customItem={customItemMock}
+      />
+    );
+    expect(getByText('Item 1 - Customized')).toBeInTheDocument();
+  });
+
+  test('should call onCloseList and onItemSelect when an item is selected', () => {
+    const onCloseListMock = jest.fn();
+    const onItemSelectMock = jest.fn();
+    const item = { id: '1', label: 'Item 1' };
+  
+    const { getByText } = render(
+      <RenderChildComponents
+        onItemSelect={onItemSelectMock}
+        items={[item]}
+        size="default"
+        onCloseList={onCloseListMock}
+      />
+    );
+    fireEvent.click(getByText('Item 1'));
+    expect(onCloseListMock).toHaveBeenCalled();
+    expect(onItemSelectMock).toHaveBeenCalledWith(expect.objectContaining({ 
+      item, 
+      event: expect.any(Object)
+    })); 
+  });
+
+  test('should render RenderChildComponents when hovering over item with subList', () => {
+    const item = {
+      id: '1',
+      label: 'Item 1',
+      subList: [{ id: '2', label: 'Sub Item 1.0' }]
+    };
+  
+    const { getByText } = render(
+      <List
+        onItemSelect={() => {}}
+        items={[item]}
+        size="default"
+      />
+    );
+    fireEvent.mouseEnter(getByText('Item 1'));
+    expect(getByText('Sub Item 1.0')).toBeInTheDocument();
+  });
+
+  test('should use default tabIndex of 0 when not provided', () => {
+    const { getByRole } = render(
+      <List
+        items={[{ id: 1, label: 'Item 1' }]}
+      />
+    );
+    const listbox = getByRole('listbox');
+    expect(listbox).toHaveAttribute('tabindex', '0');
+  });
+
+  test('should use tabIndex customized when is provided', () => {
+    const { getByRole } = render(
+      <List
+        tabIndex={11}
+        items={[{ id: 1, label: 'Item 1' }]}
+      />
+    );
+    const listbox = getByRole('listbox');
+    expect(listbox).toHaveAttribute('tabindex', '11');
+  });
+
+  test('should use tabIndex customized when is provided', () => {
+    const { getByRole } = render(
+      <List
+        tabIndex={11}
+        items={[{ id: 1, label: 'Item 1' }]}
+      />
+    );
+    const listbox = getByRole('listbox');
+    expect(listbox).toHaveAttribute('tabindex', '11');
+  });
+
+  test('should render RenderBasicItemsList when multiselect is not provided', () => {
+    const { queryByLabelText } = render(
+      <List
+        items={[{ id: 1, label: 'Item 1' }]}
+      />
+    );
+    expect(queryByLabelText('List Checkbox label')).not.toBeInTheDocument();
+  });
+
+  test('should render RenderCheckboxItemsList when multiselect is true', () => {
+    const { getByLabelText } = render(
+      <List
+        items={[{ id: 1, label: 'Item 1' }]}
+        multiselect
+      />
+    );
+    expect(getByLabelText('List Checkbox label')).toBeInTheDocument();
   });
 });
 
