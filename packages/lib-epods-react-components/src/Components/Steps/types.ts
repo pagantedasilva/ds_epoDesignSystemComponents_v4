@@ -9,7 +9,7 @@ export interface ISharedOwnProps {
   /**
    * Defines the variant of the component
    */
-  variant?: 'circle' | 'square' | 'circle-number' | 'square-number';
+  variant?: 'circle' | 'square' | 'decorated-circle' | 'decorated-square';
   /**
    * Defines the placement of the component steps
    */

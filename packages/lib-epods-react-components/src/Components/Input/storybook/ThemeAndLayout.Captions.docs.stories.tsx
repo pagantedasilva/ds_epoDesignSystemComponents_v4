@@ -11,11 +11,7 @@ export default {
   argTypes: argTypes,
   parameters: {
     actions: {},
-    docs: {
-      description: {
-        component: '',
-      },
-    },
+    docs: {},
   },
 };
 

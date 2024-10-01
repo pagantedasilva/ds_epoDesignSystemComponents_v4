@@ -341,11 +341,10 @@ const CurrentPageReportWithSearch = (options: PaginatorJumpToPageInputOptions, s
         options={items}
         className={'paginator-combo-select' + (square ? ' dropdown-square' : '')}
         maxDropdownHeight="200px"
-        DropdownStyle={{ display: 'flex', justifyContent: 'center', alignItems: 'center' }}
         IconsContainerStyle={{ paddingRight: '0' }}
         noResultsMsg=" "
         aria-label="paginator-dropdown"
-        DropdownContainerStyle={{ maxWidth: '100px' }}
+        DropdownContainerStyle={{ maxWidth: '100px', minWidth: 'fit-content' }}
         overrides={{
           Root: {
             style: ({ $isFocused }) => {

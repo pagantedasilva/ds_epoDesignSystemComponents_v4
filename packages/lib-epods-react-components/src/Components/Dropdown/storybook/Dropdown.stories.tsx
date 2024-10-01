@@ -14,7 +14,7 @@ import { Value } from '../types';
 import { Dropdown as BaseDropdown, DropdownProps } from '../base';
 
 export default {
-  title: 'Form/Dropdown',
+  title: 'Form/Select',
   component: Dropdown,
   argTypes: {
     preset: { table: { category: 'Theming and layout' } },

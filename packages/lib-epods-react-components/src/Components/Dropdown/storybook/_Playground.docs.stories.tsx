@@ -10,7 +10,7 @@ import { examplesJson, infoDescription } from './config/DocsConfig';
 import { argTypes } from './config/argTypes';
 
 export default {
-  title: 'Forms/Dropdown',
+  title: 'Forms/Select',
   component: Dropdown,
   argTypes: argTypes,
   args: {

@@ -265,130 +265,10 @@
   font-style: normal;
   font-weight: 400;
   src:
-    url(~@fontsource/source-sans-pro/files/source-sans-pro-cyrillic-ext-400-normal.woff2) format('woff2'),
-    url(~@fontsource/source-sans-pro/files/source-sans-pro-all-400-normal.woff) format('woff');
-  unicode-range: u+0460-052f, u+1c80-1c88, u+20b4, u+2de0-2dff, u+a640-a69f, u+fe2e-fe2f;
-}
-@font-face {
-  font-display: fallback;
-  font-family: sourcesanspro-regular;
-  font-style: normal;
-  font-weight: 400;
-  src:
-    url(~@fontsource/source-sans-pro/files/source-sans-pro-cyrillic-400-normal.woff2) format('woff2'),
-    url(~@fontsource/source-sans-pro/files/source-sans-pro-all-400-normal.woff) format('woff');
-  unicode-range: u+0400-045f, u+0490-0491, u+04b0-04b1, u+2116;
-}
-@font-face {
-  font-display: fallback;
-  font-family: sourcesanspro-regular;
-  font-style: normal;
-  font-weight: 400;
-  src:
-    url(~@fontsource/source-sans-pro/files/source-sans-pro-greek-ext-400-normal.woff2) format('woff2'),
-    url(~@fontsource/source-sans-pro/files/source-sans-pro-all-400-normal.woff) format('woff');
-  unicode-range: u+1f??;
-}
-@font-face {
-  font-display: fallback;
-  font-family: sourcesanspro-regular;
-  font-style: normal;
-  font-weight: 400;
-  src:
-    url(~@fontsource/source-sans-pro/files/source-sans-pro-greek-400-normal.woff2) format('woff2'),
-    url(~@fontsource/source-sans-pro/files/source-sans-pro-all-400-normal.woff) format('woff');
-  unicode-range: u+0370-03ff;
-}
-@font-face {
-  font-display: fallback;
-  font-family: sourcesanspro-regular;
-  font-style: normal;
-  font-weight: 400;
-  src:
-    url(~@fontsource/source-sans-pro/files/source-sans-pro-vietnamese-400-normal.woff2) format('woff2'),
-    url(~@fontsource/source-sans-pro/files/source-sans-pro-all-400-normal.woff) format('woff');
-  unicode-range: u+0102-0103, u+0110-0111, u+0128-0129, u+0168-0169, u+01a0-01a1, u+01af-01b0, u+1ea0-1ef9, u+20ab;
-}
-@font-face {
-  font-display: fallback;
-  font-family: sourcesanspro-regular;
-  font-style: normal;
-  font-weight: 400;
-  src:
-    url(~@fontsource/source-sans-pro/files/source-sans-pro-latin-ext-400-normal.woff2) format('woff2'),
-    url(~@fontsource/source-sans-pro/files/source-sans-pro-all-400-normal.woff) format('woff');
-  unicode-range: u+0100-024f, u+0259, u+1e??, u+2020, u+20a0-20ab, u+20ad-20cf, u+2113, u+2c60-2c7f, u+a720-a7ff;
-}
-@font-face {
-  font-display: fallback;
-  font-family: sourcesanspro-regular;
-  font-style: normal;
-  font-weight: 400;
-  src:
     url(~@fontsource/source-sans-pro/files/source-sans-pro-latin-400-normal.woff2) format('woff2'),
-    url(~@fontsource/source-sans-pro/files/source-sans-pro-all-400-normal.woff) format('woff');
-  unicode-range: u+00??, u+0131, u+0152-0153, u+02bb-02bc, u+02c6, u+02da, u+02dc, u+2000-206f, u+2074, u+20ac, u+2122,
-    u+2191, u+2193, u+2212, u+2215, u+feff, u+fffd;
-}
-@font-face {
-  font-display: fallback;
-  font-family: sourcesanspro-regular;
-  font-style: normal;
-  font-weight: 600;
-  src:
-    url(~@fontsource/source-sans-pro/files/source-sans-pro-cyrillic-ext-600-normal.woff2) format('woff2'),
-    url(~@fontsource/source-sans-pro/files/source-sans-pro-all-600-normal.woff) format('woff');
-  unicode-range: u+0460-052f, u+1c80-1c88, u+20b4, u+2de0-2dff, u+a640-a69f, u+fe2e-fe2f;
-}
-@font-face {
-  font-display: fallback;
-  font-family: sourcesanspro-regular;
-  font-style: normal;
-  font-weight: 600;
-  src:
-    url(~@fontsource/source-sans-pro/files/source-sans-pro-cyrillic-600-normal.woff2) format('woff2'),
-    url(~@fontsource/source-sans-pro/files/source-sans-pro-all-600-normal.woff) format('woff');
-  unicode-range: u+0400-045f, u+0490-0491, u+04b0-04b1, u+2116;
-}
-@font-face {
-  font-display: fallback;
-  font-family: sourcesanspro-regular;
-  font-style: normal;
-  font-weight: 600;
-  src:
-    url(~@fontsource/source-sans-pro/files/source-sans-pro-greek-ext-600-normal.woff2) format('woff2'),
-    url(~@fontsource/source-sans-pro/files/source-sans-pro-all-600-normal.woff) format('woff');
-  unicode-range: u+1f??;
-}
-@font-face {
-  font-display: fallback;
-  font-family: sourcesanspro-regular;
-  font-style: normal;
-  font-weight: 600;
-  src:
-    url(~@fontsource/source-sans-pro/files/source-sans-pro-greek-600-normal.woff2) format('woff2'),
-    url(~@fontsource/source-sans-pro/files/source-sans-pro-all-600-normal.woff) format('woff');
-  unicode-range: u+0370-03ff;
-}
-@font-face {
-  font-display: fallback;
-  font-family: sourcesanspro-regular;
-  font-style: normal;
-  font-weight: 600;
-  src:
-    url(~@fontsource/source-sans-pro/files/source-sans-pro-vietnamese-600-normal.woff2) format('woff2'),
-    url(~@fontsource/source-sans-pro/files/source-sans-pro-all-600-normal.woff) format('woff');
-  unicode-range: u+0102-0103, u+0110-0111, u+0128-0129, u+0168-0169, u+01a0-01a1, u+01af-01b0, u+1ea0-1ef9, u+20ab;
-}
-@font-face {
-  font-display: fallback;
-  font-family: sourcesanspro-regular;
-  font-style: normal;
-  font-weight: 600;
-  src:
-    url(~@fontsource/source-sans-pro/files/source-sans-pro-latin-ext-600-normal.woff2) format('woff2'),
-    url(~@fontsource/source-sans-pro/files/source-sans-pro-all-600-normal.woff) format('woff');
-  unicode-range: u+0100-024f, u+0259, u+1e??, u+2020, u+20a0-20ab, u+20ad-20cf, u+2113, u+2c60-2c7f, u+a720-a7ff;
+    url(~@fontsource/source-sans-pro/files/source-sans-pro-latin-400-normal.woff) format('woff');
+  unicode-range: u+00??, u+0131, u+0152-0153, u+02bb-02bc, u+02c6, u+02da, u+02dc, u+0304, u+0308, u+0329, u+2000-206f,
+    u+2074, u+20ac, u+2122, u+2191, u+2193, u+2212, u+2215, u+feff, u+fffd;
 }
 @font-face {
   font-display: fallback;
@@ -397,69 +277,9 @@
   font-weight: 600;
   src:
     url(~@fontsource/source-sans-pro/files/source-sans-pro-latin-600-normal.woff2) format('woff2'),
-    url(~@fontsource/source-sans-pro/files/source-sans-pro-all-600-normal.woff) format('woff');
-  unicode-range: u+00??, u+0131, u+0152-0153, u+02bb-02bc, u+02c6, u+02da, u+02dc, u+2000-206f, u+2074, u+20ac, u+2122,
-    u+2191, u+2193, u+2212, u+2215, u+feff, u+fffd;
-}
-@font-face {
-  font-display: fallback;
-  font-family: sourcesanspro-semibold;
-  font-style: normal;
-  font-weight: 600;
-  src:
-    url(~@fontsource/source-sans-pro/files/source-sans-pro-cyrillic-ext-600-normal.woff2) format('woff2'),
-    url(~@fontsource/source-sans-pro/files/source-sans-pro-all-600-normal.woff) format('woff');
-  unicode-range: u+0460-052f, u+1c80-1c88, u+20b4, u+2de0-2dff, u+a640-a69f, u+fe2e-fe2f;
-}
-@font-face {
-  font-display: fallback;
-  font-family: sourcesanspro-semibold;
-  font-style: normal;
-  font-weight: 600;
-  src:
-    url(~@fontsource/source-sans-pro/files/source-sans-pro-cyrillic-600-normal.woff2) format('woff2'),
-    url(~@fontsource/source-sans-pro/files/source-sans-pro-all-600-normal.woff) format('woff');
-  unicode-range: u+0400-045f, u+0490-0491, u+04b0-04b1, u+2116;
-}
-@font-face {
-  font-display: fallback;
-  font-family: sourcesanspro-semibold;
-  font-style: normal;
-  font-weight: 600;
-  src:
-    url(~@fontsource/source-sans-pro/files/source-sans-pro-greek-ext-600-normal.woff2) format('woff2'),
-    url(~@fontsource/source-sans-pro/files/source-sans-pro-all-600-normal.woff) format('woff');
-  unicode-range: u+1f??;
-}
-@font-face {
-  font-display: fallback;
-  font-family: sourcesanspro-semibold;
-  font-style: normal;
-  font-weight: 600;
-  src:
-    url(~@fontsource/source-sans-pro/files/source-sans-pro-greek-600-normal.woff2) format('woff2'),
-    url(~@fontsource/source-sans-pro/files/source-sans-pro-all-600-normal.woff) format('woff');
-  unicode-range: u+0370-03ff;
-}
-@font-face {
-  font-display: fallback;
-  font-family: sourcesanspro-semibold;
-  font-style: normal;
-  font-weight: 600;
-  src:
-    url(~@fontsource/source-sans-pro/files/source-sans-pro-vietnamese-600-normal.woff2) format('woff2'),
-    url(~@fontsource/source-sans-pro/files/source-sans-pro-all-600-normal.woff) format('woff');
-  unicode-range: u+0102-0103, u+0110-0111, u+0128-0129, u+0168-0169, u+01a0-01a1, u+01af-01b0, u+1ea0-1ef9, u+20ab;
-}
-@font-face {
-  font-display: fallback;
-  font-family: sourcesanspro-semibold;
-  font-style: normal;
-  font-weight: 600;
-  src:
-    url(~@fontsource/source-sans-pro/files/source-sans-pro-latin-ext-600-normal.woff2) format('woff2'),
-    url(~@fontsource/source-sans-pro/files/source-sans-pro-all-600-normal.woff) format('woff');
-  unicode-range: u+0100-024f, u+0259, u+1e??, u+2020, u+20a0-20ab, u+20ad-20cf, u+2113, u+2c60-2c7f, u+a720-a7ff;
+    url(~@fontsource/source-sans-pro/files/source-sans-pro-latin-600-normal.woff) format('woff');
+  unicode-range: u+00??, u+0131, u+0152-0153, u+02bb-02bc, u+02c6, u+02da, u+02dc, u+0304, u+0308, u+0329, u+2000-206f,
+    u+2074, u+20ac, u+2122, u+2191, u+2193, u+2212, u+2215, u+feff, u+fffd;
 }
 @font-face {
   font-display: fallback;
@@ -468,69 +288,9 @@
   font-weight: 600;
   src:
     url(~@fontsource/source-sans-pro/files/source-sans-pro-latin-600-normal.woff2) format('woff2'),
-    url(~@fontsource/source-sans-pro/files/source-sans-pro-all-600-normal.woff) format('woff');
-  unicode-range: u+00??, u+0131, u+0152-0153, u+02bb-02bc, u+02c6, u+02da, u+02dc, u+2000-206f, u+2074, u+20ac, u+2122,
-    u+2191, u+2193, u+2212, u+2215, u+feff, u+fffd;
-}
-@font-face {
-  font-display: fallback;
-  font-family: sourcesanspro-regular;
-  font-style: normal;
-  font-weight: 700;
-  src:
-    url(~@fontsource/source-sans-pro/files/source-sans-pro-cyrillic-ext-700-normal.woff2) format('woff2'),
-    url(~@fontsource/source-sans-pro/files/source-sans-pro-all-700-normal.woff) format('woff');
-  unicode-range: u+0460-052f, u+1c80-1c88, u+20b4, u+2de0-2dff, u+a640-a69f, u+fe2e-fe2f;
-}
-@font-face {
-  font-display: fallback;
-  font-family: sourcesanspro-regular;
-  font-style: normal;
-  font-weight: 700;
-  src:
-    url(~@fontsource/source-sans-pro/files/source-sans-pro-cyrillic-700-normal.woff2) format('woff2'),
-    url(~@fontsource/source-sans-pro/files/source-sans-pro-all-700-normal.woff) format('woff');
-  unicode-range: u+0400-045f, u+0490-0491, u+04b0-04b1, u+2116;
-}
-@font-face {
-  font-display: fallback;
-  font-family: sourcesanspro-regular;
-  font-style: normal;
-  font-weight: 700;
-  src:
-    url(~@fontsource/source-sans-pro/files/source-sans-pro-greek-ext-700-normal.woff2) format('woff2'),
-    url(~@fontsource/source-sans-pro/files/source-sans-pro-all-700-normal.woff) format('woff');
-  unicode-range: u+1f??;
-}
-@font-face {
-  font-display: fallback;
-  font-family: sourcesanspro-regular;
-  font-style: normal;
-  font-weight: 700;
-  src:
-    url(~@fontsource/source-sans-pro/files/source-sans-pro-greek-700-normal.woff2) format('woff2'),
-    url(~@fontsource/source-sans-pro/files/source-sans-pro-all-700-normal.woff) format('woff');
-  unicode-range: u+0370-03ff;
-}
-@font-face {
-  font-display: fallback;
-  font-family: sourcesanspro-regular;
-  font-style: normal;
-  font-weight: 700;
-  src:
-    url(~@fontsource/source-sans-pro/files/source-sans-pro-vietnamese-700-normal.woff2) format('woff2'),
-    url(~@fontsource/source-sans-pro/files/source-sans-pro-all-700-normal.woff) format('woff');
-  unicode-range: u+0102-0103, u+0110-0111, u+0128-0129, u+0168-0169, u+01a0-01a1, u+01af-01b0, u+1ea0-1ef9, u+20ab;
-}
-@font-face {
-  font-display: fallback;
-  font-family: sourcesanspro-regular;
-  font-style: normal;
-  font-weight: 700;
-  src:
-    url(~@fontsource/source-sans-pro/files/source-sans-pro-latin-ext-700-normal.woff2) format('woff2'),
-    url(~@fontsource/source-sans-pro/files/source-sans-pro-all-700-normal.woff) format('woff');
-  unicode-range: u+0100-024f, u+0259, u+1e??, u+2020, u+20a0-20ab, u+20ad-20cf, u+2113, u+2c60-2c7f, u+a720-a7ff;
+    url(~@fontsource/source-sans-pro/files/source-sans-pro-latin-600-normal.woff) format('woff');
+  unicode-range: u+00??, u+0131, u+0152-0153, u+02bb-02bc, u+02c6, u+02da, u+02dc, u+0304, u+0308, u+0329, u+2000-206f,
+    u+2074, u+20ac, u+2122, u+2191, u+2193, u+2212, u+2215, u+feff, u+fffd;
 }
 @font-face {
   font-display: fallback;
@@ -539,69 +299,9 @@
   font-weight: 700;
   src:
     url(~@fontsource/source-sans-pro/files/source-sans-pro-latin-700-normal.woff2) format('woff2'),
-    url(~@fontsource/source-sans-pro/files/source-sans-pro-all-700-normal.woff) format('woff');
-  unicode-range: u+00??, u+0131, u+0152-0153, u+02bb-02bc, u+02c6, u+02da, u+02dc, u+2000-206f, u+2074, u+20ac, u+2122,
-    u+2191, u+2193, u+2212, u+2215, u+feff, u+fffd;
-}
-@font-face {
-  font-display: fallback;
-  font-family: sourcesanspro-bold;
-  font-style: normal;
-  font-weight: 700;
-  src:
-    url(~@fontsource/source-sans-pro/files/source-sans-pro-cyrillic-ext-700-normal.woff2) format('woff2'),
-    url(~@fontsource/source-sans-pro/files/source-sans-pro-all-700-normal.woff) format('woff');
-  unicode-range: u+0460-052f, u+1c80-1c88, u+20b4, u+2de0-2dff, u+a640-a69f, u+fe2e-fe2f;
-}
-@font-face {
-  font-display: fallback;
-  font-family: sourcesanspro-bold;
-  font-style: normal;
-  font-weight: 700;
-  src:
-    url(~@fontsource/source-sans-pro/files/source-sans-pro-cyrillic-700-normal.woff2) format('woff2'),
-    url(~@fontsource/source-sans-pro/files/source-sans-pro-all-700-normal.woff) format('woff');
-  unicode-range: u+0400-045f, u+0490-0491, u+04b0-04b1, u+2116;
-}
-@font-face {
-  font-display: fallback;
-  font-family: sourcesanspro-bold;
-  font-style: normal;
-  font-weight: 700;
-  src:
-    url(~@fontsource/source-sans-pro/files/source-sans-pro-greek-ext-700-normal.woff2) format('woff2'),
-    url(~@fontsource/source-sans-pro/files/source-sans-pro-all-700-normal.woff) format('woff');
-  unicode-range: u+1f??;
-}
-@font-face {
-  font-display: fallback;
-  font-family: sourcesanspro-bold;
-  font-style: normal;
-  font-weight: 700;
-  src:
-    url(~@fontsource/source-sans-pro/files/source-sans-pro-greek-700-normal.woff2) format('woff2'),
-    url(~@fontsource/source-sans-pro/files/source-sans-pro-all-700-normal.woff) format('woff');
-  unicode-range: u+0370-03ff;
-}
-@font-face {
-  font-display: fallback;
-  font-family: sourcesanspro-bold;
-  font-style: normal;
-  font-weight: 700;
-  src:
-    url(~@fontsource/source-sans-pro/files/source-sans-pro-vietnamese-700-normal.woff2) format('woff2'),
-    url(~@fontsource/source-sans-pro/files/source-sans-pro-all-700-normal.woff) format('woff');
-  unicode-range: u+0102-0103, u+0110-0111, u+0128-0129, u+0168-0169, u+01a0-01a1, u+01af-01b0, u+1ea0-1ef9, u+20ab;
-}
-@font-face {
-  font-display: fallback;
-  font-family: sourcesanspro-bold;
-  font-style: normal;
-  font-weight: 700;
-  src:
-    url(~@fontsource/source-sans-pro/files/source-sans-pro-latin-ext-700-normal.woff2) format('woff2'),
-    url(~@fontsource/source-sans-pro/files/source-sans-pro-all-700-normal.woff) format('woff');
-  unicode-range: u+0100-024f, u+0259, u+1e??, u+2020, u+20a0-20ab, u+20ad-20cf, u+2113, u+2c60-2c7f, u+a720-a7ff;
+    url(~@fontsource/source-sans-pro/files/source-sans-pro-latin-700-normal.woff) format('woff');
+  unicode-range: u+00??, u+0131, u+0152-0153, u+02bb-02bc, u+02c6, u+02da, u+02dc, u+0304, u+0308, u+0329, u+2000-206f,
+    u+2074, u+20ac, u+2122, u+2191, u+2193, u+2212, u+2215, u+feff, u+fffd;
 }
 @font-face {
   font-display: fallback;
@@ -610,9 +310,15 @@
   font-weight: 700;
   src:
     url(~@fontsource/source-sans-pro/files/source-sans-pro-latin-700-normal.woff2) format('woff2'),
-    url(~@fontsource/source-sans-pro/files/source-sans-pro-all-700-normal.woff) format('woff');
-  unicode-range: u+00??, u+0131, u+0152-0153, u+02bb-02bc, u+02c6, u+02da, u+02dc, u+2000-206f, u+2074, u+20ac, u+2122,
-    u+2191, u+2193, u+2212, u+2215, u+feff, u+fffd;
+    url(~@fontsource/source-sans-pro/files/source-sans-pro-latin-700-normal.woff) format('woff');
+  unicode-range: u+00??, u+0131, u+0152-0153, u+02bb-02bc, u+02c6, u+02da, u+02dc, u+0304, u+0308, u+0329, u+2000-206f,
+    u+2074, u+20ac, u+2122, u+2191, u+2193, u+2212, u+2215, u+feff, u+fffd;
+}
+:host,
+:root {
+  --epods--font-base: var(--epods--font-secondary);
+  --epods--font-base-semibold: var(--epods--font-secondary-semibold);
+  --epods--font-base-bold: var(--epods--font-secondary-bold);
 }
 @font-face {
   font-display: block;
@@ -646,6 +352,9 @@ html body {
 }
 [hidden] {
   display: none !important;
+}
+:focus-visible {
+  outline: var(--epods--color-bg-primary) auto 1px;
 }
 .sr-only {
   clip: rect(0, 0, 0, 0);
@@ -767,6 +476,7 @@ html body {
   --epods--space-inset-negative-xs: -3px;
   --epods--space-inset-negative-xs2: -4px;
   --epods--space-inset-negative-s: -7px;
+  --epods--space-inset-negative-splus: -9px;
   --epods--space-inset-negative-s2: -11px;
   --epods--space-inset-negative-s3: -12px;
   --epods--space-inset-negative-m: -14px;
@@ -927,7 +637,6 @@ html body {
   --epods--color-border-active: var(--epods--color-grey-950);
   --epods--color-border-bg: var(--epods--color-grey-0);
   --epods--color-border-focus: var(--epods--color-bg-primary);
-  --epods--color-border-disabled: #757575;
   --epods--color-bg-canvas: var(--epods--color-grey-100);
   --epods--color-bg: var(--epods--color-grey-0);
   --epods--color-bg-light: var(--epods--color-grey-50);
@@ -970,27 +679,19 @@ html body {
   --epods--color-bg-tertiary-disabled: var(--epods--color-grey-0);
   --epods--color-bg-toggle-disabled: var(--epods--color-grey-0);
   --epods--color-bg-inactive-boxes-disabled: var(--epods--color-bluegrey-50);
-  --epods--color-signal-neutral-bg: var(--epods--color-bg-forth-elevation);
-  --epods--color-signal-neutral-border: var(--epods--color-border);
-  --epods--color-signal-neutral-text: var(--epods--color-text-primary);
-  --epods--color-signal-neutral-icon: var(--epods--color-text-ds-blue);
   --epods--color-signal-success-bg: var(--epods--color-lightgreen-50);
-  --epods--color-signal-success-bg-darker: var(--epods--color-lightgreen-100);
   --epods--color-signal-success-border: var(--epods--color-lightgreen-800);
   --epods--color-signal-success-text: var(--epods--color-lightgreen-900);
   --epods--color-signal-success-icon: var(--epods--color-lightgreen-900);
   --epods--color-signal-warning-bg: var(--epods--color-orange-50);
-  --epods--color-signal-warning-bg-darker: var(--epods--color-orange-100);
   --epods--color-signal-warning-border: var(--epods--color-orange-800);
   --epods--color-signal-warning-text: var(--epods--color-orange-900);
   --epods--color-signal-warning-icon: var(--epods--color-orange-900);
   --epods--color-signal-error-bg: var(--epods--color-deeporange-50);
-  --epods--color-signal-error-bg-darker: var(--epods--color-deeporange-100);
   --epods--color-signal-error-border: var(--epods--color-deeporange-800);
   --epods--color-signal-error-text: var(--epods--color-deeporange-900);
   --epods--color-signal-error-icon: var(--epods--color-deeporange-900);
   --epods--color-signal-info-bg: var(--epods--color-blue-50);
-  --epods--color-signal-info-bg-darker: var(--epods--color-blue-100);
   --epods--color-signal-info-border: var(--epods--color-blue-800);
   --epods--color-signal-info-text: var(--epods--color-blue-900);
   --epods--color-signal-info-icon: var(--epods--color-blue-900);

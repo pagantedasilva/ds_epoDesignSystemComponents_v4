@@ -7,7 +7,7 @@ import { MIcon } from '../../Icon';
 import { Value } from '../types';
 
 export default {
-  title: 'Forms/Dropdown/Patterns/Start Enhancer Status',
+  title: 'Forms/Select/Patterns/Start Enhancer Status',
   component: Dropdown,
   parameters: {
     docs: {

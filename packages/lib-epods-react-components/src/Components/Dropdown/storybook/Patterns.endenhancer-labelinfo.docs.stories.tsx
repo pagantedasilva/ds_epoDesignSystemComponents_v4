@@ -6,7 +6,7 @@ import { FormControl } from '../../Form-control';
 import { ISmartProps, Value } from '../types';
 
 export default {
-  title: 'Forms/Dropdown/Patterns/End Enhancer Label Info',
+  title: 'Forms/Select/Patterns/End Enhancer Label Info',
   component: Dropdown,
   parameters: {
     docs: {

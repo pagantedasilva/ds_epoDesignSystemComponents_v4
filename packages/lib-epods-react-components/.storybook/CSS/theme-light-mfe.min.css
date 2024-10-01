@@ -1,5 +1,5 @@
-.epods-30x,
-.epods-30x .light {
+.epods-40x,
+.epods-40x .light {
   --epods--font-primary: 'opensans-regular', Lato, 'Lucida Grande', Tahoma, sans-serif;
   --epods--font-primary-semibold: 'opensans-semibold', Lato, 'Lucida Grande', Tahoma, sans-serif;
   --epods--font-primary-bold: 'opensans-bold', Lato, 'Lucida Grande', Tahoma, sans-serif;
@@ -66,10 +66,6 @@
   --epods--color-bg-tertiary-disabled: var(--epods--color-grey-0);
   --epods--color-bg-toggle-disabled: var(--epods--color-grey-0);
   --epods--color-bg-inactive-boxes-disabled: var(--epods--color-bluegrey-50);
-  --epods--color-signal-neutral-bg: var(--epods--color-bg-forth-elevation);
-  --epods--color-signal-neutral-border: var(--epods--color-border);
-  --epods--color-signal-neutral-text: var(--epods--color-text-primary);
-  --epods--color-signal-neutral-icon: var(--epods--color-text-ds-blue);
   --epods--color-signal-success-bg: var(--epods--color-lightgreen-50);
   --epods--color-signal-success-border: var(--epods--color-lightgreen-800);
   --epods--color-signal-success-text: var(--epods--color-lightgreen-900);

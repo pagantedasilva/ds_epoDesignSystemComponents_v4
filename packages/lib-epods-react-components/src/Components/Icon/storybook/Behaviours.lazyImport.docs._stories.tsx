@@ -5,7 +5,7 @@ import { getStorybookBaseTableConfig, getStorybookFormTableConfig } from '../../
 import { IIcon } from '../types';
 
 export default {
-  title: 'Basics/Iconography/Behaviour/Lazy Import',
+  title: 'Basics/Iconography/Behavior/Lazy Import',
   component: MIcon,
   argTypes: {
     icon: { table: { category: 'Options' } },

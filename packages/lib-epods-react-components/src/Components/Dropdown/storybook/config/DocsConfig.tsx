@@ -31,7 +31,7 @@ export const examplesJson = [
     examples: [
       {
         title: 'Custom Value Label',
-        storyId: 'forms-dropdown-patterns-custom-selected-label--custom-selected-label',
+        storyId: 'forms-select-patterns-custom-selected-label--custom-selected-label',
         cols: 'col-md-12 col-lg-6',
         tags: [
           { label: 'Pattern', theme: 'info' },
@@ -41,7 +41,7 @@ export const examplesJson = [
       },
       {
         title: 'Item Before Depending On Status',
-        storyId: 'forms-dropdown-patterns-start-enhancer-status--start-enhancer-status',
+        storyId: 'forms-select-patterns-start-enhancer-status--start-enhancer-status',
         cols: 'col-md-12 col-lg-6',
         tags: [
           { label: 'Pattern', theme: 'info' },
@@ -51,7 +51,7 @@ export const examplesJson = [
       },
       {
         title: 'Item Before Depending On Label Info',
-        storyId: 'forms-dropdown-patterns-start-enhancer-label-info--start-enhancer-label-info',
+        storyId: 'forms-select-patterns-start-enhancer-label-info--start-enhancer-label-info',
         cols: 'col-md-12 col-lg-6',
         tags: [
           { label: 'Pattern', theme: 'info' },
@@ -61,7 +61,7 @@ export const examplesJson = [
       },
       {
         title: 'Item After Depending On Label Info',
-        storyId: 'forms-dropdown-patterns-end-enhancer-label-info--end-enhancer-label-info',
+        storyId: 'forms-select-patterns-end-enhancer-label-info--end-enhancer-label-info',
         cols: 'col-md-12 col-lg-6',
         tags: [
           { label: 'Pattern', theme: 'info' },
@@ -71,7 +71,7 @@ export const examplesJson = [
       },
       {
         title: 'Popover enhancers',
-        storyId: 'forms-dropdown-patterns-popover-enhancer--popover-enhancer',
+        storyId: 'forms-select-patterns-popover-enhancer--popover-enhancer',
         cols: 'col-md-12 col-lg-6',
         tags: [
           { label: 'Pattern', theme: 'info' },
@@ -87,7 +87,7 @@ export const examplesJson = [
     examples: [
       {
         title: 'Multi Search',
-        storyId: 'forms-dropdown-variants--multi-search',
+        storyId: 'forms-select-variants--multi-search',
         cols: 'col-md-12',
         tags: [
           { label: 'Basic', theme: 'info' },
@@ -97,7 +97,7 @@ export const examplesJson = [
       },
       {
         title: 'Filter',
-        storyId: 'forms-dropdown-variants--filter',
+        storyId: 'forms-select-variants--filter',
         cols: 'col-md-12',
         tags: [
           { label: 'Basic', theme: 'info' },
@@ -107,7 +107,7 @@ export const examplesJson = [
       },
       {
         title: 'Custom Width Item List',
-        storyId: 'forms-dropdown-variants--custom-width-item-list',
+        storyId: 'forms-select-variants--custom-width-item-list',
         cols: 'col-md-12',
         tags: [
           { label: 'Basic', theme: 'info' },

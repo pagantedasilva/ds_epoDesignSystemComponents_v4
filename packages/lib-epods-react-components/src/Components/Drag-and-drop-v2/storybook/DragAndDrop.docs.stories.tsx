@@ -22,9 +22,6 @@ export default {
   parameters: {
     actions: {},
     docs: {
-      source: {
-        type: 'code',
-      },
       description: {
         component: '',
       },

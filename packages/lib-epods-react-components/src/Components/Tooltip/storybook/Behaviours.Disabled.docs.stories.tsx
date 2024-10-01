@@ -8,11 +8,7 @@ export default {
   component: StatelessTooltip,
   argsType: {},
   parameters: {
-    docs: {
-      description: {
-        component: '',
-      },
-    },
+    docs: {},
   },
 };
 

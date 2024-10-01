@@ -24,14 +24,13 @@ import '../src/Themes/CssFramework/theme-light/sass/main.scss'; // base
 import '../src/Themes/CssFramework/typography/sass/main.scss';
 import '../src/Themes/CssFramework/utilities/sass/container.scss';
 import '../src/Themes/CssFramework/utilities/sass/main.scss';
-import '../src/Themes/CssFramework/utilities/sass/vendors/utilities_responsive.scss';
 
 // Corporate
-import '../src/Themes/CssFramework/fontface-corporate/sass/main.scss';
-import './CSS-Corporate/color-palette.min.css';
-import './CSS-Corporate/components.min.css';
-import './CSS-Corporate/sizing.min.css';
-import './CSS-Corporate/theme-light.min.css';
+//import '../src/Themes/CssFramework/fontface-corporate/sass/main.scss';
+//import './CSS-Corporate/color-palette.min.css';
+//import './CSS-Corporate/sizing.min.css';
+//import './CSS-Corporate/theme-light.min.css';
+//import './CSS-Corporate/components.min.css';
 
 /*/ // BUILD
 import './CSS/reset.min.css'; // root
@@ -46,7 +45,6 @@ import './CSS/iconography-full.min.css';
 import './CSS/components.min.css';
 import './CSS/grid.min.css';
 import './CSS/utilities.min.css';
-import './CSS/utilities-responsive.min.css';
 import './CSS/container.min.css';
 
 import './CSS-Corporate/color-palette.min.css';
@@ -75,13 +73,8 @@ export const parameters = {
   options: {
     storySort: {
       order: [
-        'Intro',
-        'ComponentsLibrary',
-        ['GettingStarted'],
-        ['Instalation', 'SimpleReactApp', 'ShadowRoot', 'StylingWithStyletron'],
-        'Pages',
-        ['CssFramework', 'Home', 'Login', 'Admin'],
-        'Components',
+        'Design System',
+        'CssFramework',
         'Basics',
         ['Button', 'ButtonGroup', 'DropdownButton', 'SplitButton', 'Iconography'],
         'EPO',
@@ -91,11 +84,14 @@ export const parameters = {
         'Navigation',
         'Information',
         'Overlays',
+        'Typography',
         'Filters',
+        'Product patterns',
+        'Utils',
         'Experimental',
         'CssTemplate',
-        'CssFramework',
         'Drupal',
+        'Seed',
       ],
     },
   },

@@ -10,9 +10,6 @@ export default {
 	parameters: {
 		layout: 'fullscreen',
 		docs: {
-			source: {
-				type: 'code'
-			},
 			description: {
 				component: '',
 			},

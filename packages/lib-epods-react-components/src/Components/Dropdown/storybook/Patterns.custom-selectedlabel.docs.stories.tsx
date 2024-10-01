@@ -6,7 +6,7 @@ import { FormControl } from '../../Form-control';
 import { Value } from '../types';
 
 export default {
-  title: 'Forms/Dropdown/Patterns/Custom Selected Label',
+  title: 'Forms/Select/Patterns/Custom Selected Label',
   component: Dropdown,
   parameters: {
     docs: {

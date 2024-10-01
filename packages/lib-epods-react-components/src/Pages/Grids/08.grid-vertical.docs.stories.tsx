@@ -5,7 +5,7 @@ import { Toggle } from '../../Components/Toggle';
 import { Grid, CardBasicExample, DisplayIndicator } from './utils';
 
 export default {
-  title: 'CssFramework/Grid/Grid Vertical',
+  title: 'CssFramework/Layout/Examples/Grid Vertical',
   parameters: {
     docs: {
       page: () => (

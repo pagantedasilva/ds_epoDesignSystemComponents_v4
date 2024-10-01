@@ -6,7 +6,7 @@ import { FormControl } from '../../Form-control';
 import { ISmartProps, Value } from '../types';
 
 export default {
-  title: 'Forms/Dropdown/Patterns/Custom Selected Item List',
+  title: 'Forms/Select/Patterns/Custom Selected Item List',
   component: Dropdown,
   parameters: {
     docs: {
