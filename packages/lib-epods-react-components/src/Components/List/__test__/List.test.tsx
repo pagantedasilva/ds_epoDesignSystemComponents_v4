@@ -307,7 +307,7 @@ describe('List overrides', () => {
 
   const { container } = render(<List items={items} />);
 
-  const listItem = container.querySelector('li') as HTMLLIElement; // Aserción de tipo  
+  const listItem = container.querySelector('li') as HTMLLIElement;
   expect(listItem).toBeInTheDocument();
   expect(screen.queryByText('Tooltip content')).not.toBeInTheDocument();
   userEvent.hover(listItem);
@@ -320,12 +320,12 @@ describe('List overrides', () => {
       { label: 'Item 2', id: '2', tooltip: 'Tooltip for Item 2', isHighlighted: false },
     ];
     const { container } = render(<List items={items} />);
-    const listItem1 = container.querySelector('li:nth-child(1)') as HTMLLIElement; // Item 1
-    const listItem2 = container.querySelector('li:nth-child(2)') as HTMLLIElement; // Item 2
+    const listItem1 = container.querySelector('li:nth-child(1)') as HTMLLIElement;
+    const listItem2 = container.querySelector('li:nth-child(2)') as HTMLLIElement;
   
     expect(screen.queryByText('Tooltip for Item 2')).not.toBeInTheDocument();
     userEvent.hover(listItem1);
-    expect(screen.queryByText('Tooltip content')).not.toBeInTheDocument(); // Item 1 sin tooltip
+    expect(screen.queryByText('Tooltip content')).not.toBeInTheDocument();
     userEvent.hover(listItem2);
     expect(screen.queryByText('Tooltip for Item 2')).not.toBeInTheDocument();
   });
@@ -379,7 +379,7 @@ describe('List overrides', () => {
     const onItemSelectMock = jest.fn();
     const { getByText } = render(
       <RenderChildComponents
-        onItemSelect={({ item }) => onItemSelectMock(item)} // Solo pasa el item
+        onItemSelect={({ item }) => onItemSelectMock(item)}
         close={() => {}}
         items={[{ id: '1', label: 'Item 1' }]}
         size="default"
