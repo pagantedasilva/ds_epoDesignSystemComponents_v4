@@ -1,4 +1,4 @@
-import { Badge } from '@epo/epods-react-components/src/Components/Badge';
+import { CorporateBadge } from '../../../CorporateBadge';
 import React from 'react';
 
 export const argTypes = {
@@ -22,7 +22,7 @@ export const argTypes = {
         label: (
           <div className="d-flex justify-content-between w-100">
             <span>Notification</span>
-            <Badge>4</Badge>
+            <CorporateBadge theme="info">4</CorporateBadge>
           </div>
         ),
       },

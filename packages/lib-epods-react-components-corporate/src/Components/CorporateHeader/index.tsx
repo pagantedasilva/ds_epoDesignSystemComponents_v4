@@ -122,8 +122,12 @@ export const CorporateHeaderWithProvider = React.forwardRef(
             />
           )}
         </div>
-        <CorporateHeaderMenu />
-        <CorporateHeaderMenuButtons />
+        {level1Items.length > 0 && (
+          <>
+            <CorporateHeaderMenu />
+            <CorporateHeaderMenuButtons />
+          </>
+        )}
         <CorporateHeaderRootBorderBottom isScrolled={isScrolled} />
       </nav>
     );

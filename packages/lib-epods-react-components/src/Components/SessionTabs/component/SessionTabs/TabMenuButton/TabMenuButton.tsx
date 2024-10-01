@@ -3,7 +3,7 @@ import { SessionTab } from '../SessionTab/SessionTab';
 import { Input, DropdownButton } from '../../../../../Components';
 import { useStyletron } from 'baseui';
 import { focusRingInset } from '../../../../../Themes/base/focusRing';
-import { FloatingDropdownMenu } from '../../../../Dropdown-button-floating-PoC/Components/FloatingDropdownMenu';
+import { FloatingDropdownMenu } from '../../../../Floating-ui/Components/FloatingDropdownMenu';
 import { Button } from '../../../../Button';
 
 export interface TabMenuButtonProps {

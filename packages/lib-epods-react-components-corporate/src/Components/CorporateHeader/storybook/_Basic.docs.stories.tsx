@@ -19,6 +19,7 @@ import { CorporateHeaderTabSection } from '../sections/Tabs';
 import { CorporateHeaderSearch } from '../subcomponents/Search';
 import { CorporateHeaderStandardProps } from '../types';
 import { XLTabLeftSection, XLTabRightSection } from './parts/XLTabSection';
+import { Button } from '../../Button';
 
 export default {
   title: 'Navigation/Corporate Header',
@@ -204,9 +205,12 @@ export const _CorporateHeaderSimple = ({ ...args }: CorporateHeaderStandardProps
           <CorporateHeaderLogoSection
             title="EPO Service Name"
             logoLabel="Logo icon"
-            onClick={(event) => action('logoClick')(event)}
-            onTitleClick={(event) => action('titleClick')(event)}
+            onClick={(event) => alert('logoClick')}
+            onTitleClick={(event) => alert('titleClick')}
           />
+          <CorporateHeaderButtonSection>
+            <Button theme="secondary">Custom</Button>
+        </CorporateHeaderButtonSection>
         </CorporateHeader>
       </LanguageProvider>
 

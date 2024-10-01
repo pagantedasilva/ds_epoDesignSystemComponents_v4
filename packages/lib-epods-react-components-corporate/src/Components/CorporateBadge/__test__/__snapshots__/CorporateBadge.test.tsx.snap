@@ -3,18 +3,14 @@
 exports[`CorporateBadge Component Tests has snapshot render successfully 1`] = `
 <div>
   <span
-    style="position: relative; top: -3px;"
+    borderradius="4px"
+    borderstyle="none"
+    class=""
+    data-epo="epo-badge-30x"
+    font-weight="semibold"
+    textcolor="var(--epods--color-corporate-cool-grey-15)"
   >
-    <span
-      borderradius="4px"
-      borderstyle="none"
-      class=""
-      data-epo="epo-badge-30x"
-      font-weight="semibold"
-      textcolor="var(--epods--color-corporate-neutral-white)"
-    >
-      1
-    </span>
+    1
   </span>
 </div>
 `;
@@ -34,18 +30,15 @@ exports[`CorporateBadge Component Tests is rendered with themes 1`] = `
           light
         </p>
         <span
-          style="position: relative; top: -3px;"
+          borderradius="4px"
+          borderstyle="none"
+          class="epo_ae epo_af epo_ag epo_ah epo_ai epo_aj epo_ak epo_al epo_am epo_an epo_ao epo_ap epo_aq epo_ar epo_as epo_at epo_au epo_av epo_aw epo_ax epo_ay epo_az mr-l mb-m"
+          data-epo="epo-badge-30x"
+          data-testid="epo-badge-themes"
+          font-weight="semibold"
+          textcolor="var(--epods--color-corporate-cool-grey-15)"
         >
-          <span
-            borderradius="4px"
-            borderstyle="none"
-            class="epo_ae epo_af epo_ag epo_ah epo_ai epo_aj epo_ak epo_al epo_am epo_an epo_ao epo_ap epo_aq epo_ar"
-            data-epo="epo-badge-30x"
-            font-weight="semibold"
-            textcolor="var(--epods--color-corporate-neutral-white)"
-          >
-            1
-          </span>
+          1
         </span>
       </div>
       <div>
@@ -55,18 +48,15 @@ exports[`CorporateBadge Component Tests is rendered with themes 1`] = `
           dark
         </p>
         <span
-          style="position: relative; top: -3px;"
+          borderradius="4px"
+          borderstyle="none"
+          class="epo_ae epo_af epo_ag epo_ah epo_ai epo_aj epo_ak epo_al epo_am epo_an epo_b0 epo_b1 epo_aq epo_ar epo_as epo_at epo_au epo_av epo_aw epo_ax epo_ay epo_az mr-l mb-m"
+          data-epo="epo-badge-30x"
+          data-testid="epo-badge-themes"
+          font-weight="semibold"
+          textcolor="var(--epods--color-corporate-neutral-white)"
         >
-          <span
-            borderradius="4px"
-            borderstyle="none"
-            class="epo_ae epo_af epo_as epo_at epo_ai epo_aj epo_ak epo_al epo_am epo_an epo_ao epo_ap epo_aq epo_ar"
-            data-epo="epo-badge-30x"
-            font-weight="semibold"
-            textcolor="var(--epods--color-corporate-cool-grey-15)"
-          >
-            1
-          </span>
+          1
         </span>
       </div>
       <div>
@@ -76,18 +66,15 @@ exports[`CorporateBadge Component Tests is rendered with themes 1`] = `
           info
         </p>
         <span
-          style="position: relative; top: -3px;"
+          borderradius="4px"
+          borderstyle="none"
+          class="epo_ae epo_af epo_ag epo_ah epo_ai epo_aj epo_ak epo_al epo_am epo_an epo_b0 epo_b2 epo_aq epo_ar epo_as epo_at epo_au epo_av epo_aw epo_ax epo_ay epo_az mr-l mb-m"
+          data-epo="epo-badge-30x"
+          data-testid="epo-badge-themes"
+          font-weight="semibold"
+          textcolor="var(--epods--color-corporate-neutral-white)"
         >
-          <span
-            borderradius="4px"
-            borderstyle="none"
-            class="epo_ae epo_af epo_ag epo_au epo_ai epo_aj epo_ak epo_al epo_am epo_an epo_ao epo_ap epo_aq epo_ar"
-            data-epo="epo-badge-30x"
-            font-weight="semibold"
-            textcolor="var(--epods--color-corporate-neutral-white)"
-          >
-            1
-          </span>
+          1
         </span>
       </div>
       <div>
@@ -97,18 +84,15 @@ exports[`CorporateBadge Component Tests is rendered with themes 1`] = `
           warning
         </p>
         <span
-          style="position: relative; top: -3px;"
+          borderradius="4px"
+          borderstyle="none"
+          class="epo_ae epo_af epo_ag epo_ah epo_ai epo_aj epo_ak epo_al epo_am epo_an epo_b0 epo_b3 epo_aq epo_ar epo_as epo_at epo_au epo_av epo_aw epo_ax epo_ay epo_az mr-l mb-m"
+          data-epo="epo-badge-30x"
+          data-testid="epo-badge-themes"
+          font-weight="semibold"
+          textcolor="var(--epods--color-corporate-neutral-white)"
         >
-          <span
-            borderradius="4px"
-            borderstyle="none"
-            class="epo_ae epo_af epo_ag epo_av epo_ai epo_aj epo_ak epo_al epo_am epo_an epo_ao epo_ap epo_aq epo_ar"
-            data-epo="epo-badge-30x"
-            font-weight="semibold"
-            textcolor="var(--epods--color-corporate-neutral-white)"
-          >
-            1
-          </span>
+          1
         </span>
       </div>
       <div>
@@ -118,18 +102,15 @@ exports[`CorporateBadge Component Tests is rendered with themes 1`] = `
           error
         </p>
         <span
-          style="position: relative; top: -3px;"
+          borderradius="4px"
+          borderstyle="none"
+          class="epo_ae epo_af epo_ag epo_ah epo_ai epo_aj epo_ak epo_al epo_am epo_an epo_b0 epo_b4 epo_aq epo_ar epo_as epo_at epo_au epo_av epo_aw epo_ax epo_ay epo_az mr-l mb-m"
+          data-epo="epo-badge-30x"
+          data-testid="epo-badge-themes"
+          font-weight="semibold"
+          textcolor="var(--epods--color-corporate-neutral-white)"
         >
-          <span
-            borderradius="4px"
-            borderstyle="none"
-            class="epo_ae epo_af epo_ag epo_aw epo_ai epo_aj epo_ak epo_al epo_am epo_an epo_ao epo_ap epo_aq epo_ar"
-            data-epo="epo-badge-30x"
-            font-weight="semibold"
-            textcolor="var(--epods--color-corporate-neutral-white)"
-          >
-            1
-          </span>
+          1
         </span>
       </div>
       <div>
@@ -139,18 +120,15 @@ exports[`CorporateBadge Component Tests is rendered with themes 1`] = `
           success
         </p>
         <span
-          style="position: relative; top: -3px;"
+          borderradius="4px"
+          borderstyle="none"
+          class="epo_ae epo_af epo_ag epo_ah epo_ai epo_aj epo_ak epo_al epo_am epo_an epo_b0 epo_b5 epo_aq epo_ar epo_as epo_at epo_au epo_av epo_aw epo_ax epo_ay epo_az mr-l mb-m"
+          data-epo="epo-badge-30x"
+          data-testid="epo-badge-themes"
+          font-weight="semibold"
+          textcolor="var(--epods--color-corporate-neutral-white)"
         >
-          <span
-            borderradius="4px"
-            borderstyle="none"
-            class="epo_ae epo_af epo_ag epo_ax epo_ai epo_aj epo_ak epo_al epo_am epo_an epo_ao epo_ap epo_aq epo_ar"
-            data-epo="epo-badge-30x"
-            font-weight="semibold"
-            textcolor="var(--epods--color-corporate-neutral-white)"
-          >
-            1
-          </span>
+          1
         </span>
       </div>
       <div>
@@ -158,18 +136,15 @@ exports[`CorporateBadge Component Tests is rendered with themes 1`] = `
           class="mt-s mb-s"
         />
         <span
-          style="position: relative; top: -3px;"
+          borderradius="4px"
+          borderstyle="none"
+          class="epo_ae epo_af epo_ag epo_ah epo_ai epo_aj epo_ak epo_al epo_am epo_an epo_ao epo_ap epo_aq epo_ar epo_as epo_at epo_au epo_av epo_aw epo_ax epo_ay epo_az mr-l mb-m"
+          data-epo="epo-badge-30x"
+          data-testid="epo-badge-themes"
+          font-weight="semibold"
+          textcolor="var(--epods--color-corporate-cool-grey-15)"
         >
-          <span
-            borderradius="4px"
-            borderstyle="none"
-            class="epo_ae epo_af epo_ag epo_ah epo_ai epo_aj epo_ak epo_al epo_am epo_an epo_ao epo_ap epo_aq epo_ar"
-            data-epo="epo-badge-30x"
-            font-weight="semibold"
-            textcolor="var(--epods--color-corporate-neutral-white)"
-          >
-            1
-          </span>
+          1
         </span>
       </div>
       <div>
@@ -179,17 +154,14 @@ exports[`CorporateBadge Component Tests is rendered with themes 1`] = `
           light
         </p>
         <span
-          style="position: relative; top: -3px;"
-        >
-          <span
-            borderradius="4px"
-            borderstyle="none"
-            class="epo_ae epo_af epo_ag epo_ah epo_ai epo_aj epo_ak epo_al epo_am epo_an epo_ao epo_ap epo_aq epo_ar"
-            data-epo="epo-badge-30x"
-            font-weight="semibold"
-            textcolor="var(--epods--color-corporate-neutral-white)"
-          />
-        </span>
+          borderradius="4px"
+          borderstyle="none"
+          class="epo_ae epo_af epo_ag epo_ah epo_ai epo_aj epo_ak epo_al epo_am epo_an epo_ao epo_ap epo_aq epo_ar epo_as epo_at epo_au epo_av epo_aw epo_ax epo_ay epo_az mr-l mb-m"
+          data-epo="epo-badge-30x"
+          data-testid="epo-badge-themes"
+          font-weight="semibold"
+          textcolor="var(--epods--color-corporate-cool-grey-15)"
+        />
       </div>
       <div>
         <p
@@ -198,17 +170,14 @@ exports[`CorporateBadge Component Tests is rendered with themes 1`] = `
           dark
         </p>
         <span
-          style="position: relative; top: -3px;"
-        >
-          <span
-            borderradius="4px"
-            borderstyle="none"
-            class="epo_ae epo_af epo_as epo_at epo_ai epo_aj epo_ak epo_al epo_am epo_an epo_ao epo_ap epo_aq epo_ar"
-            data-epo="epo-badge-30x"
-            font-weight="semibold"
-            textcolor="var(--epods--color-corporate-cool-grey-15)"
-          />
-        </span>
+          borderradius="4px"
+          borderstyle="none"
+          class="epo_ae epo_af epo_ag epo_ah epo_ai epo_aj epo_ak epo_al epo_am epo_an epo_b0 epo_b1 epo_aq epo_ar epo_as epo_at epo_au epo_av epo_aw epo_ax epo_ay epo_az mr-l mb-m"
+          data-epo="epo-badge-30x"
+          data-testid="epo-badge-themes"
+          font-weight="semibold"
+          textcolor="var(--epods--color-corporate-neutral-white)"
+        />
       </div>
       <div>
         <p
@@ -217,17 +186,14 @@ exports[`CorporateBadge Component Tests is rendered with themes 1`] = `
           info
         </p>
         <span
-          style="position: relative; top: -3px;"
-        >
-          <span
-            borderradius="4px"
-            borderstyle="none"
-            class="epo_ae epo_af epo_ag epo_au epo_ai epo_aj epo_ak epo_al epo_am epo_an epo_ao epo_ap epo_aq epo_ar"
-            data-epo="epo-badge-30x"
-            font-weight="semibold"
-            textcolor="var(--epods--color-corporate-neutral-white)"
-          />
-        </span>
+          borderradius="4px"
+          borderstyle="none"
+          class="epo_ae epo_af epo_ag epo_ah epo_ai epo_aj epo_ak epo_al epo_am epo_an epo_b0 epo_b2 epo_aq epo_ar epo_as epo_at epo_au epo_av epo_aw epo_ax epo_ay epo_az mr-l mb-m"
+          data-epo="epo-badge-30x"
+          data-testid="epo-badge-themes"
+          font-weight="semibold"
+          textcolor="var(--epods--color-corporate-neutral-white)"
+        />
       </div>
       <div>
         <p
@@ -236,17 +202,14 @@ exports[`CorporateBadge Component Tests is rendered with themes 1`] = `
           warning
         </p>
         <span
-          style="position: relative; top: -3px;"
-        >
-          <span
-            borderradius="4px"
-            borderstyle="none"
-            class="epo_ae epo_af epo_ag epo_av epo_ai epo_aj epo_ak epo_al epo_am epo_an epo_ao epo_ap epo_aq epo_ar"
-            data-epo="epo-badge-30x"
-            font-weight="semibold"
-            textcolor="var(--epods--color-corporate-neutral-white)"
-          />
-        </span>
+          borderradius="4px"
+          borderstyle="none"
+          class="epo_ae epo_af epo_ag epo_ah epo_ai epo_aj epo_ak epo_al epo_am epo_an epo_b0 epo_b3 epo_aq epo_ar epo_as epo_at epo_au epo_av epo_aw epo_ax epo_ay epo_az mr-l mb-m"
+          data-epo="epo-badge-30x"
+          data-testid="epo-badge-themes"
+          font-weight="semibold"
+          textcolor="var(--epods--color-corporate-neutral-white)"
+        />
       </div>
       <div>
         <p
@@ -255,17 +218,14 @@ exports[`CorporateBadge Component Tests is rendered with themes 1`] = `
           error
         </p>
         <span
-          style="position: relative; top: -3px;"
-        >
-          <span
-            borderradius="4px"
-            borderstyle="none"
-            class="epo_ae epo_af epo_ag epo_aw epo_ai epo_aj epo_ak epo_al epo_am epo_an epo_ao epo_ap epo_aq epo_ar"
-            data-epo="epo-badge-30x"
-            font-weight="semibold"
-            textcolor="var(--epods--color-corporate-neutral-white)"
-          />
-        </span>
+          borderradius="4px"
+          borderstyle="none"
+          class="epo_ae epo_af epo_ag epo_ah epo_ai epo_aj epo_ak epo_al epo_am epo_an epo_b0 epo_b4 epo_aq epo_ar epo_as epo_at epo_au epo_av epo_aw epo_ax epo_ay epo_az mr-l mb-m"
+          data-epo="epo-badge-30x"
+          data-testid="epo-badge-themes"
+          font-weight="semibold"
+          textcolor="var(--epods--color-corporate-neutral-white)"
+        />
       </div>
       <div>
         <p
@@ -274,34 +234,28 @@ exports[`CorporateBadge Component Tests is rendered with themes 1`] = `
           success
         </p>
         <span
-          style="position: relative; top: -3px;"
-        >
-          <span
-            borderradius="4px"
-            borderstyle="none"
-            class="epo_ae epo_af epo_ag epo_ax epo_ai epo_aj epo_ak epo_al epo_am epo_an epo_ao epo_ap epo_aq epo_ar"
-            data-epo="epo-badge-30x"
-            font-weight="semibold"
-            textcolor="var(--epods--color-corporate-neutral-white)"
-          />
-        </span>
+          borderradius="4px"
+          borderstyle="none"
+          class="epo_ae epo_af epo_ag epo_ah epo_ai epo_aj epo_ak epo_al epo_am epo_an epo_b0 epo_b5 epo_aq epo_ar epo_as epo_at epo_au epo_av epo_aw epo_ax epo_ay epo_az mr-l mb-m"
+          data-epo="epo-badge-30x"
+          data-testid="epo-badge-themes"
+          font-weight="semibold"
+          textcolor="var(--epods--color-corporate-neutral-white)"
+        />
       </div>
       <div>
         <p
           class="mt-s mb-s"
         />
         <span
-          style="position: relative; top: -3px;"
-        >
-          <span
-            borderradius="4px"
-            borderstyle="none"
-            class="epo_ae epo_af epo_ag epo_ah epo_ai epo_aj epo_ak epo_al epo_am epo_an epo_ao epo_ap epo_aq epo_ar"
-            data-epo="epo-badge-30x"
-            font-weight="semibold"
-            textcolor="var(--epods--color-corporate-neutral-white)"
-          />
-        </span>
+          borderradius="4px"
+          borderstyle="none"
+          class="epo_ae epo_af epo_ag epo_ah epo_ai epo_aj epo_ak epo_al epo_am epo_an epo_ao epo_ap epo_aq epo_ar epo_as epo_at epo_au epo_av epo_aw epo_ax epo_ay epo_az mr-l mb-m"
+          data-epo="epo-badge-30x"
+          data-testid="epo-badge-themes"
+          font-weight="semibold"
+          textcolor="var(--epods--color-corporate-cool-grey-15)"
+        />
       </div>
     </div>
   </div>
