@@ -32,81 +32,68 @@ export const preFooterContainer: StyleObject = {
   flexDirection: 'column',
   '@media (min-width: 1024px)': {
     flexDirection: 'row',
-    columnGap: '32px',
+    columnGap: 'var(--epods--space-inset-l)',
   },
 };
 
 export const preFooterColumn: StyleObject = {
   width: '100%',
   display: 'flex',
-  flexDirection: 'column' as 'column',
+  flexDirection: 'column',
   alignItems: 'start',
+  '@media (min-width: 1024px)': {
+    rowGap: 'var(--epods--space-inset-l)',
+  },
 };
 
 const commonHeadingStyles = {
   whiteSpace: 'nowrap',
   fontSize: '20px',
+  lineHeight: '36px',
   fontFamily: 'var(--epods--font-base-semibold)',
-  color: 'white',
-  paddingTop: '0px',
-  paddingBottom: '0px',
-  marginTop: '0px',
-  marginBottom: 'var(--epods--space-inset-l)',
+  color: 'var(--epods--color-corporate-neutral-white)',
+  paddingTop: '18px',
+  paddingBottom: '18px',
+  '@media (min-width: 1024px)': {
+    lineHeight: '24px',
+    paddingTop: '0',
+    paddingBottom: '0',
+  },
 };
 
 export const preFooterExpandableHeadingsStyles: StyleObject = {
   ...commonHeadingStyles,
-  lineHeight: 'var(--epods--line-height-p)',
-  '@media (max-width: 1023px)': {
-    paddingTop: '18px',
-    paddingBottom: '18px',
-    marginBottom: '0px',
-  },
 };
 
 export const preFooterLinkedHeadingsStyles: StyleObject = {
   ...commonHeadingStyles,
-  lineHeight: 'var(--epods--line-height-link)',
-  '@media (max-width: 1023px)': {
-    paddingTop: '18px',
-    paddingBottom: '18px',
-    marginBottom: '0px',
-  },
 };
 
-export const preFooterTextStyles: StyleObject = {
+export const expandableColumnItemStyles: StyleObject = {
   whiteSpace: 'nowrap',
   fontSize: 'var(--epods--font-size-link)',
-  fontFamily: 'var(--epods--font-base-semibold)',
+  fontFamily: 'var(--epods--font-base-semibold) !important',
   lineHeight: 'var(--epods--line-height-link)',
-  marginBottom: 'var(--epods--line-height-link)',
-  gap: 'var(--epods--space-inset-s)',
-  color: 'var(--epods--color-corporate-cool-grey-78)',
+  color: 'var(--epods--color-corporate-cool-grey-78) !important',
   ':hover': {
-    color: 'var(--epods--color-corporate-cool-grey-78)',
+    color: 'var(--epods--color-corporate-cool-grey-78) !important',
   },
   ':visited': {
     color: 'var(--epods--color-corporate-cool-grey-78) !important',
   },
 };
 
-export const optionsColors: StyleObject = {
-  color: 'var(--epods--color-corporate-cool-grey-78)',
-  ':hover': {
-    color: 'var(--epods--color-corporate-cool-grey-78)',
-  },
-  ':visited': {
-    color: 'var(--epods--color-corporate-cool-grey-78)',
-  },
-};
-
 export const preFooterExpandableSection = (isOpen: boolean): StyleObject => ({
   width: '100%',
-  display: 'flex !important',
-  flexDirection: 'column' as 'column',
+  display: isOpen ? 'flex' : 'none !important',
+  flexDirection: 'column',
   alignItems: 'start',
-  '@media (max-width: 1023px)': {
-    display: isOpen ? 'flex' : 'none !important',
+  gap: 'var(--epods--space-inset-s)',
+  marginBottom: '18px',
+  '@media (min-width: 1024px)': {
+    display: 'flex !important',
+    gap: 'var(--epods--space-inset-s)',
+    marginBottom: '0',
   },
 });
 
@@ -129,7 +116,7 @@ export const socialMediaInfo: StyleObject = {
   justifyContent: 'left',
   height: '40px',
   marginTop: '0px',
-  marginBottom: 'var(--epods--space-inset-l)',
+  marginBottom: '0',
   fontSize: 'var(--epods--font-size-c5s)',
   lineHeight: 'var(--epods--line-height-c5s)',
   gap: 'var(--epods--space-inset-m)',
@@ -140,12 +127,16 @@ export const socialMediaInfo: StyleObject = {
 };
 
 export const hrStyle: StyleObject = {
-  display: 'none !important',
-  '@media (max-width: 1023px)': {
-    width: '100%',
-    height: '1px',
-    color: 'var(--epods--color-corporate-cool-grey-47)',
-    display: 'block !important',
+  display: 'block !important',
+  width: '100%',
+  height: '1px',
+  color: 'var(--epods--color-corporate-cool-grey-47)',
+  marginTop: '0',
+  marginRight: '0',
+  marginBottom: '0',
+  marginLeft: '0',
+  '@media (min-width: 1024px)': {
+    display: 'none !important',
   },
 };
 

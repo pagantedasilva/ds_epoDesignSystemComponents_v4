@@ -10,7 +10,6 @@ import {
   footerRow,
   footerTextStyles,
   hrStyle,
-  optionsColors,
   preFooterColumn,
   preFooterContainer,
   preFooterContainerWrapper,
@@ -18,7 +17,7 @@ import {
   preFooterExpandableSection,
   preFooterLinkedHeadingsStyles,
   preFooterSoMeIconsTextStyles,
-  preFooterTextStyles,
+  expandableColumnItemStyles,
   socialMediaInfo,
 } from './styles';
 import { FooterSubcomponentsProps, SoMeComboProps, FooterLinkableSubcomponentsProps } from './types';
@@ -83,8 +82,8 @@ export const ExpandableColumnItem = React.forwardRef<HTMLDivElement, FooterLinka
   const { href, children, ...rest } = props;
   const [useCss] = useStyletron();
   return (
-    <span ref={ref} {...rest} className={useCss(preFooterTextStyles)}>
-      <Link href={href} className={useCss(optionsColors)}>
+    <span ref={ref} {...rest} className={useCss(expandableColumnItemStyles)}>
+      <Link href={href} className={useCss(expandableColumnItemStyles)}>
         {children}
       </Link>
     </span>
