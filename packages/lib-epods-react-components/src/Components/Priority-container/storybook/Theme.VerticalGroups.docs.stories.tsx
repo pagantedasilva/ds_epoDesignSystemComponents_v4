@@ -23,7 +23,8 @@ export default {
 export const CustomiseItemPropertiesWhenCollapsed = () => {
   const [css]: any = useStyletron();
   return (
-    <div className="resizable border p-l rounded border-dashed">
+    <div className="resizable border p-l rounded border-dashed"
+    style={{ minHeight: '300px', width: '600px' }}>
       <div
         style={{
           backgroundColor: 'var(--epods--color-bg-heading)',
@@ -37,19 +38,31 @@ export const CustomiseItemPropertiesWhenCollapsed = () => {
       >
         <PriorityContainer
           minWidth="0"
+          containerClassName="flex-grow-1"
           dropdown={({ dropdownItems }) => (
             <ToggleDropdownButton
               children={dropdownItems}
               size="default"
-              popoverPlacement="bottom"
-              itemProps={{
-                orientation: 'vertical',
-                hideLabel: false,
-                style: { width: '100%', fontFamily: 'var(--epods--font-secondary)', marginBottom: '8px' },
-              }}
+              popoverPlacement="bottomLeft"
+              itemProps={[
+                {
+                  orientation: 'vertical',
+                  hideLabel: false,
+                  className: "w-100 mb-s"
+                },
+                {
+                  orientation: 'vertical',
+                  hideLabel: false,
+                  className: "w-100 mb-s"
+                },
+                {
+                  orientation: 'horizontal',
+                  hideLabel: true,
+                  className: "w-100 pt-s2 border-top border-light d-flex justify-content-center"
+                }
+              ]}
             />
           )}
-          containerClassName="flex-grow-1"
           parentStyle={{ columnGap: 'var(--epods--space-inset-s)' }}
         >
           <ButtonGroup mode="checkbox" theme="toggle" hideLabel>

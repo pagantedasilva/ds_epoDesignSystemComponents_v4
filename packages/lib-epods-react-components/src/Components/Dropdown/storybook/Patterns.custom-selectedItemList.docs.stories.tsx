@@ -1,13 +1,13 @@
 import { Primary } from '@storybook/addon-docs';
 import React, { useState } from 'react';
-import { Dropdown } from '..';
+import { Dropdown as Select } from '..';
 import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
 import { FormControl } from '../../Form-control';
 import { ISmartProps, Value } from '../types';
 
 export default {
   title: 'Forms/Select/Patterns/Custom Selected Item List',
-  component: Dropdown,
+  component: Select,
   parameters: {
     docs: {
       page: () => (
@@ -29,11 +29,11 @@ export const CustomSelectedItemList = (args: ISmartProps) => {
         caption="Optional help text"
         label={
           <>
-            Dropdown example <span className="regular">(optional)</span>
+            Select example <span className="regular">(optional)</span>
           </>
         }
       >
-        <Dropdown
+        <Select
           ControlContainerStyle={{ width: '200px' }}
           id="epo-dropdown-97586"
           value={value}
@@ -45,7 +45,7 @@ export const CustomSelectedItemList = (args: ISmartProps) => {
             { label: 'Azure', id: '#F0FFFF' },
             { label: 'Beige', id: '#F5F5DC' },
           ]}
-        ></Dropdown>
+        ></Select>
       </FormControl>
     </div>
   );
