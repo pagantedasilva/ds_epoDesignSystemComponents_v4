@@ -1,7 +1,6 @@
 import React from 'react';
-import { Link } from '../../index';
 import { LinkProps } from '../..';
-import { argTypes } from '../config/argTypes';
+import { Link } from '../../index';
 
 export default {
   title: 'Navigation/Link/Variants/Small',

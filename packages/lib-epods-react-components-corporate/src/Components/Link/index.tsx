@@ -1,11 +1,8 @@
-// 1. Incluir componente en lib-epods-reacr-components-corporate/config-files/rollup.barrel.ts
-// 2. Crear scss en lib-epods-reacr-components-corporate/src/Themes/CssFramework/components/
-
-import React from 'react';
 import { Link as BaseLink } from '@epo/epods-react-components/src/Components/Link';
+import React from 'react';
 
-import { MIcon } from '@epo/epods-react-components/src/Components/Icon';
 import { useStyletron } from '@epo/epods-react-components';
+import { MIcon } from '@epo/epods-react-components/src/Components/Icon';
 import { linkStyle } from './styles';
 
 export type LinkProps = {
@@ -35,12 +32,7 @@ export const Link = React.forwardRef<HTMLSpanElement, LinkProps>((props, ref) =>
   }
 
   const [css] = useStyletron();
-
-  const ScratchComponentAlignmentBorderRadius = {
-    left: '0px 4px 4px 0px',
-    right: '4px 0px 0px 4px',
-  };
-
+  
   const IconBefore = variant === 'External' && 'open_in_new';
   const MIconSize = size == 'normal' ? 'medium' : size;
 
