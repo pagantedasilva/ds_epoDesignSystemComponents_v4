@@ -1,4 +1,5 @@
 import React from 'react';
+import { Button } from '../Components/Button';
 
 const Story = () => (
   <div className="p-m" style={{height: '90vh',
@@ -14,6 +15,8 @@ const Story = () => (
       apps and patent application processing. Designed with a minimal branding, it is optimised for React-based web
       applications.
     </p>
+    <p>
+    <Button $as='a' target="_blank" href="https://designsystem.internal.epo.org/design-system-40-release-notes">Release notes</Button></p>
   </div>
 );
 
