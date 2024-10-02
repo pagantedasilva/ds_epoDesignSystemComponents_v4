@@ -42,6 +42,7 @@ const _Link: ComponentWithAs<any, LinkProps> = (props) => {
       )}
       {props.iconBefore && typeof props.iconBefore !== 'string' && props.iconBefore}
       {props.children}
+      {/* {TODO: review v3.0 :: check disabled icons (before and after)} */}
       {props.iconAfter && typeof props.iconAfter === 'string' && (
         <MIcon
           icon={props.iconAfter}
