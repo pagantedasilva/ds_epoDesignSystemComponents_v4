@@ -11,7 +11,6 @@ import {
   SoMeCombo,
 } from '../footerSubcomponents';
 import { Footer } from '../index';
-import { FooterProps, soMeComboType } from '../types';
 import { argTypes } from './config/argTypes';
 
 export default {
@@ -20,9 +19,7 @@ export default {
   argTypes: argTypes,
 };
 
-export const Full = ({ ...args }: FooterProps) => {
-  const { ...rest } = args;
-
+export const Full = ({ ...args }) => {
   const footerOptions = [
     { text: 'Sitemap', link: '#' },
     { text: 'Accesibility', link: '#' },
@@ -55,7 +52,7 @@ export const Full = ({ ...args }: FooterProps) => {
     { text: 'Boards of appeal', link: '#' },
   ];
 
-  const soMeCombos: soMeComboType[] = [
+  const soMeCombos = [
     { soMeIconsVariant: 'Facebook', text: 'European Patent Office | EPO Jobs', link: '#' },
     { soMeIconsVariant: 'Instagram', text: 'EuropeanPatentOffice', link: '#' },
     { soMeIconsVariant: 'LinkedIn', text: 'European Patent Office | EPO Jobs | EPO Procurement', link: '#' },
@@ -100,7 +97,7 @@ export const Full = ({ ...args }: FooterProps) => {
   );
 };
 
-export const Minimal = ({ ...args }: FooterProps) => {
+export const Minimal = ({ ...args }) => {
   const { ...rest } = args;
 
   const footerOptions = [

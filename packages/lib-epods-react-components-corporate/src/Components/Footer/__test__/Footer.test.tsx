@@ -1,19 +1,9 @@
-import React from 'react';
-import { render, screen, cleanup } from '@testing-library/react';
 import '@testing-library/jest-dom/extend-expect';
+import { cleanup, render, screen } from '@testing-library/react';
 import { axe, toHaveNoViolations } from 'jest-axe';
+import React from 'react';
+import { ExpandableColumn, FooterContainer, PreFooterContainer } from '../footerSubcomponents';
 import { Footer } from '../index';
-import {
-  PreFooterContainer,
-  ExpandableColumn,
-  ExpandableColumnItem,
-  HeadingsSecondColumn,
-  HeadingsSecondColumnItem,
-  SoMeCombosColumn,
-  SoMeCombo,
-  FooterContainer,
-  FooterContainerItem,
-} from '../footerSubcomponents';
 
 expect.extend(toHaveNoViolations);
 

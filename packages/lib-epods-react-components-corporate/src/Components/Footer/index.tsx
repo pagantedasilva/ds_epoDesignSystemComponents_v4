@@ -1,5 +1,5 @@
 import React from 'react';
-import { FooterProps } from './types';
+import { FooterSubcomponentsProps } from './types';
 
 import {
   PreFooterContainer,
@@ -25,8 +25,12 @@ export {
   FooterContainerItem,
 };
 
-export const Footer = React.forwardRef<HTMLDivElement, FooterProps>((props, ref) => {
+export const Footer = React.forwardRef<HTMLDivElement, FooterSubcomponentsProps>((props, ref) => {
   const { children, ...rest } = props;
 
-  return <footer ref={ref}>{children}</footer>;
+  return (
+    <footer ref={ref} {...rest}>
+      {children}
+    </footer>
+  );
 });
