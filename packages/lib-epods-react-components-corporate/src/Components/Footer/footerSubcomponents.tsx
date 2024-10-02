@@ -76,7 +76,7 @@ export const ExpandableColumn = React.forwardRef<
 export const ExpandableHeading = (props) => {
   const { children } = props;
   const [useCss] = useStyletron();
-  return <h3 className={useCss(preFooterExpandableHeadingsStyles)}>{children}</h3>;
+  return <div className={useCss(preFooterExpandableHeadingsStyles)}>{children}</div>;
 };
 
 export const ExpandableColumnItem = React.forwardRef<HTMLDivElement, FooterLinkableSubcomponentsProps>((props, ref) => {
@@ -95,11 +95,11 @@ export const LinkedHeading = (props, ref): FooterLinkableSubcomponentsProps => {
   const { href, children } = props;
   const [useCss] = useStyletron();
   return (
-    <h3 className={useCss(preFooterLinkedHeadingsStyles)}>
+    <div className={useCss(preFooterLinkedHeadingsStyles)}>
       <Link style={{ color: 'var(--epods--color-text-inverted)', fontWeight: '600' }} href={href}>
         {children}
       </Link>
-    </h3>
+    </div>
   );
 };
 

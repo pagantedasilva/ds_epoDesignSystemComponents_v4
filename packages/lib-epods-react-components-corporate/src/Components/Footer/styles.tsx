@@ -29,8 +29,10 @@ export const preFooterContainer: StyleObject = {
   justifyContent: 'center',
   width: '100%',
   maxWidth: '1200px',
-  '@media (max-width: 768px)': {
-    flexDirection: 'column',
+  flexDirection: 'column',
+  '@media (min-width: 768px)': {
+    flexDirection: 'row',
+    columnGap: '32px',
   },
 };
 
@@ -41,19 +43,21 @@ export const preFooterColumn: StyleObject = {
   alignItems: 'start',
 };
 
-export const preFooterExpandableHeadingsStyles: StyleObject = {
+const commonHeadingStyles = {
   whiteSpace: 'nowrap',
-  fontSize: 'var(--epods--font-size-h3)',
-  fontWeight: '600',
-  lineHeight: 'var(--epods--line-height-p)',
+  fontSize: '20px',
+  fontFamily: 'var(--epods--font-base-semibold)',
   color: 'white',
   paddingTop: '0px',
   paddingBottom: '0px',
   marginTop: '0px',
   marginBottom: 'var(--epods--space-inset-l)',
+};
+
+export const preFooterExpandableHeadingsStyles: StyleObject = {
+  ...commonHeadingStyles,
+  lineHeight: 'var(--epods--line-height-p)',
   '@media (max-width: 768px)': {
-    ':hover': { color: 'white' },
-    ':visited': { color: 'white' },
     paddingTop: '18px',
     paddingBottom: '18px',
     marginBottom: '0px',
@@ -61,15 +65,8 @@ export const preFooterExpandableHeadingsStyles: StyleObject = {
 };
 
 export const preFooterLinkedHeadingsStyles: StyleObject = {
-  whiteSpace: 'nowrap',
-  fontSize: 'var(--epods--font-size-h3)',
-  fontWeight: '600',
+  ...commonHeadingStyles,
   lineHeight: 'var(--epods--line-height-link)',
-  color: 'white',
-  paddingTop: '0px',
-  paddingBottom: '0px',
-  marginTop: '0px',
-  marginBottom: 'var(--epods--space-inset-l)',
   '@media (max-width: 768px)': {
     paddingTop: '18px',
     paddingBottom: '18px',
@@ -80,7 +77,7 @@ export const preFooterLinkedHeadingsStyles: StyleObject = {
 export const preFooterTextStyles: StyleObject = {
   whiteSpace: 'nowrap',
   fontSize: 'var(--epods--font-size-link)',
-  fontWeight: '600',
+  fontFamily: 'var(--epods--font-base-semibold)',
   lineHeight: 'var(--epods--line-height-link)',
   marginBottom: 'var(--epods--line-height-link)',
   gap: 'var(--epods--space-inset-s)',
@@ -115,7 +112,7 @@ export const preFooterExpandableSection = (isOpen: boolean): StyleObject => ({
 
 export const preFooterSoMeIconsTextStyles: StyleObject = {
   fontSize: 'var(--epods--font-size-c5s)',
-  fontWeight: '600',
+  fontFamily: 'var(--epods--font-base-semibold)',
   lineHeight: '20px',
   color: 'var(--epods--color-corporate-cool-grey-78)',
   ':hover': {
@@ -189,13 +186,13 @@ export const footerContent: StyleObject = {
   paddingLeft: '0px',
   maxWidth: '1200px',
   gap: 'var(--epods--space-inset-m2)',
-  '@media (max-width: 768px)': {
-    flexDirection: 'row',
-    alignItems: 'center',
-  },
   '@media (max-width: 425px)': {
     flexDirection: 'column',
     alignItems: 'start',
+  },
+  '@media (max-width: 768px)': {
+    flexDirection: 'row',
+    alignItems: 'center',
   },
 };
 
@@ -206,9 +203,9 @@ export const footerRow: StyleObject = {
 export const footerTextStyles: StyleObject = {
   whiteSpace: 'nowrap',
   fontSize: 'var(--epods--font-size-c6)',
-  fontWeight: '600',
+  fontFamily: 'var(--epods--font-base-semibold)',
   lineHeight: 'var(--epods--line-height-c6)',
   paddingRight: 'var(--epods--space-inset-xs2)',
   color: 'var(--epods--color-corporate-cool-grey-78)',
-  'visited': {color: 'var(--epods--color-corporate-cool-grey-78)'},
+  ':visited': { color: 'var(--epods--color-corporate-cool-grey-78)' },
 };
