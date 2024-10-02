@@ -1,0 +1,73 @@
+# Continuous integration (CI) and deployment (CD)
+
+This document provides a comprehensive guide to the GitHub Actions workflows used for continuous integration (CI) and deployment (CD) within our development ecosystem. It also covers other topics related to CI/CD such as branch protection (`rulesets`), security (`dependabot`, `codeQL`) and PR templating.
+
+## Github Actions
+
+The DS uses a variety of actions. Firstly, we have actions that perform various sanity checks before committing code to the production branch. We also have specific actions for deploying pull requests (PRs) to GitHub pages, so that reviewers and testers can easily see the new code in action. Finally, we have specific actions for deploying a new package to EPO's GAR, and for deploying the production branch to GitHub pages.
+
+>[!NOTE]
+> All actions files are contained within `.github` folder.
+
+### Deployment Pipeline
+
+This action leverages the [reusable workflows](https://git.epo.org/platform/workflow-collection/tree/master) provided by **_platform_** organisation. Using the parameters contained in `project.yaml` we indicate the workflow what is our project's `build` command and what we want to use for `staticAnalysis`.
+
+This workflow is executed for every PR and for any push. This action will execute the build and test the whole monorepository `npm run install-all-ci && npm run build-prod && npm run test-all` on the build step. Also, it will execute the `staticAnalysis` step in `develep` (production branch). The static analysis includes the scan of the DS by Axe linter & sonarqube and post the findings in sonarqube's platform.
+
+To see more specifics and the details of the workflow, such as the [workflow steps](https://git.epo.org/platform/workflow-collection/blob/master/docs/generic-workflow.md#workflow-steps), please refer to the official documentation.
+
+### Deploy PR preview
+
+This action will create folder inside `pr-preview` on the `gh-pages` branch with the name `pr-<PR_NUMBER>`, this folder will include the files for the static side provided by building storybook. This will publish the storybook with the changes of the specific PR. You will get a comment in the PR once the action finishes successfully and the storybook is deployed to GitHub pages. The comment will contain the link to the deployment that follows the pattern `<BASE_GH_PAGES_URL>/pr-preview/pr-<PR_NUMBER>`.
+
+|![pr preview GitHub actions](images/pr-preview.png)|
+|:--:|
+|_Comment from the PR preview action_|
+
+### Publish package
+
+This action is used to publish the NPM packages to EPO's GAR. This action is triggered manually and it requires to check what packages will be bundled and published, the node version can also be specified and by default it uses `v20.X`.
+This action, will bump up the version of any packages checked on the `workflow_dispatch` input. Will make sure that everything builds and test are passing. Finally, it will publish any package version that's not already present in GAR `npm run install-all-ci && npm run build-prod && npm run test-all && npm run lerna-publish`.
+
+>[!NOTE]
+>This action uses a GitHub APP that is allowed to bypass the protection `rulesets` since it needs to modify the `package.json` and push those changes to the production branch.
+
+### Deploy static content to Pages
+
+This action, similar to [Deploy PR preview](#deploy-pr-preview), it will commit to the `gh-pages` branch the static build provided by storybook. The difference is that these files will go to the root since this is the main build and the one you will be directed if we go to the main GitHub pages URL.
+
+## Security
+
+EPO leverages GitHub's native tools to do an automatic security check to the code, using `codeQL`, and to the dependecies, using `dependabot`.
+
+### CodeQL
+
+All EPO repositories _MUST_ have `codeQL` enabled. For most repositories the default configuration should be good enough.
+
+|![alt text](images/codeql-default-config.png)|
+|:--:|
+|_DS codeQL configuration_|
+
+### Dependabot
+
+Dependabot is not only configured to flag potential security vulnerabilities coming from the project's dependencies, it will also do automatic PRs to update GitHub actions and project dependencies. For it to be able to do so, some extra configuration is in place in `dependabot.yml` inside `.github` folder.
+The `package-ecosystem: "github-actions"` is, as the name says, for dependabot to update GitHub action dependencies. The rest of the configuration, is for it to be able to access GAR, for extra information, refer to [platform's documentation](https://git.epo.org/platform/tf-artifact-registry/blob/master/docs/common.md#Dependabot-and-Google-Artifact-Registry).
+
+## Branch protection
+
+For branch protection, we are using `rulesets` instead of the classic branch protection, since it allows our GitHub APP to bypass all rules, that is not possible with branch protection. We have setup the basic protections for `develop` our production branch.
+
+1) The code must go through a PR to be able to merge into `develop`.
+2) The PR needs, at least, one approval to be merge, and all the conversations to be resolved.
+3) The PR will need certain status checks to pass (Pipeline, PR preview and CodeQL).
+
+Administrators and the `release-package` APP are able to bypass this restrictions.
+
+## Help channels
+
+To ask for help regarding CI/CD and DevOps in general we have the following channels.
+
+* [Plaform's repository](https://git.epo.org/platform) (Mainly for issues & create support tickets)
+* [devops-community](https://epodev.slack.com/archives/C017R1LAZT7) slack channel (For general questions & help)
+* [gcp-ops](https://epodev.slack.com/archives/C037VT6982D) slack channel (For GAR / google cloud related questions and issues)

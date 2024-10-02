@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useCallback, useRef } from 'react';
 import { Dialog } from '../../Dialog';
 import { StandardClausesContent } from './StandardClausesContext';
 import { StandardClauseItems, StandardClausesDialogProps } from './types';
@@ -10,30 +10,24 @@ export const StandardClausesDialog: React.FC<StandardClausesDialogProps> = ({
   standardCauses,
   mountNode,
 }) => {
-  const [isOpen, setIsOpen] = React.useState(false);
+  const spanRef = useRef<HTMLSpanElement>(null);
 
-  React.useEffect(() => {
-    setIsOpen(openModal);
-  }, [openModal]);
-
-  const onHandleSave = React.useCallback(
+  const onHandleSave = useCallback(
     (txt: string, clause?: StandardClauseItems) => {
       handleSave(txt, clause);
     },
     [handleSave]
   );
 
-  const spanRef = React.useRef(null);
-
   return (
     <>
       <Dialog
-        aria-label="" // We don't want aria-label on the Dialog
+        aria-label="Standard Clauses"
         data-testid="epods-standard-clauses-dialog"
-        isOpen={isOpen}
+        isOpen={openModal}
         onClose={handleClose}
-        mountNode={mountNode || (spanRef.current as any)}
-        hideHeader={true}
+        mountNode={mountNode || spanRef.current as any}
+        hideHeader
         overrides={{
           Dialog: {
             style: () => {
@@ -48,7 +42,7 @@ export const StandardClausesDialog: React.FC<StandardClausesDialogProps> = ({
           standardCausesData={standardCauses}
         />
       </Dialog>
-      <span ref={spanRef}></span>
+      <span ref={spanRef}/>
     </>
   );
 };
