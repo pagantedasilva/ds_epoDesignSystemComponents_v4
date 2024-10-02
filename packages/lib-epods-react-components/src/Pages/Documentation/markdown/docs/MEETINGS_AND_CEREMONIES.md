@@ -15,7 +15,7 @@ The DS have mainly have two kind of recurrent meetings, internal (within the DS)
 
 ### Project meetings
 
-The DS directly supports a number of key projects within the EPO, and weekly meetings are held with them to align and maintain priorities and development with the project and DS leaders. At the time of writing, we have the following active meetings with projects: `Ansera/Search Platform', `MyEPO', `PWB', `DFR'.
+The DS directly supports a number of key projects within the EPO, and weekly meetings are held with them to align and maintain priorities and development with the project and DS leaders. At the time of writing, we have the following active meetings with projects: `Ansera/Search Platform`, `MyEPO`, `PWB`, `DFR`.
 In addition, the DS has a bi-weekly meeting called `Open Doors for Developers`. The purpose of this meeting is to provide a specific time for people to come in and have a direct conversation with a member of the DS team. This meeting is mainly attended by developers who may have a specific problem or question and would like the expertise of DS to help solve it, but it is important to remember that this meeting is open to everyone. Finally, it is important to note that the duration of the meeting is limited (Tuesdays and Thursdays 13:00-14:00), so if a topic develops into a lengthy discussion, follow-up meetings should be set up to deal with that specific topic so that everyone who attended the meeting gets their chance to speak.
 
 ### Internal DS meetings
