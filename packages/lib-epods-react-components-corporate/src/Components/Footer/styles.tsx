@@ -6,20 +6,20 @@ export const preFooterContainerWrapper: StyleObject = {
   display: 'flex',
   flex: 'row',
   justifyContent: 'center',
-  paddingTop: 'var(--epods--space-inset-xl)',
-  paddingRight: '0px',
-  paddingBottom: 'var(--epods--space-inset-l)',
-  paddingLeft: '0px',
   gap: 'var(--epods--space-inset-l)',
-  '@media (max-width: 1200px)': {
-    paddingRight: 'var(--epods--space-inset-xl)',
-    paddingLeft: 'var(--epods--space-inset-xl)',
-  },
-  '@media (max-width: 768px)': {
-    paddingTop: '0px',
+  paddingTop: '0px',
+  paddingRight: 'var(--epods--space-inset-m)',
+  paddingBottom: 'var(--epods--space-inset-l)',
+  paddingLeft: 'var(--epods--space-inset-m)',
+  '@media (min-width: 768px)': {
     paddingRight: 'var(--epods--space-inset-l)',
-    paddingBottom: 'var(--epods--space-inset-l)',
     paddingLeft: 'var(--epods--space-inset-l)',
+  },
+  '@media (min-width: 1024px)': {
+    paddingTop: 'var(--epods--space-inset-xl)',
+    paddingRight: 'var(--epods--space-inset-xl)',
+    paddingBottom: 'var(--epods--space-inset-xl)',
+    paddingLeft: 'var(--epods--space-inset-xl)',
   },
 };
 
@@ -30,7 +30,7 @@ export const preFooterContainer: StyleObject = {
   width: '100%',
   maxWidth: '1200px',
   flexDirection: 'column',
-  '@media (min-width: 768px)': {
+  '@media (min-width: 1024px)': {
     flexDirection: 'row',
     columnGap: '32px',
   },
@@ -57,7 +57,7 @@ const commonHeadingStyles = {
 export const preFooterExpandableHeadingsStyles: StyleObject = {
   ...commonHeadingStyles,
   lineHeight: 'var(--epods--line-height-p)',
-  '@media (max-width: 768px)': {
+  '@media (max-width: 1023px)': {
     paddingTop: '18px',
     paddingBottom: '18px',
     marginBottom: '0px',
@@ -67,7 +67,7 @@ export const preFooterExpandableHeadingsStyles: StyleObject = {
 export const preFooterLinkedHeadingsStyles: StyleObject = {
   ...commonHeadingStyles,
   lineHeight: 'var(--epods--line-height-link)',
-  '@media (max-width: 768px)': {
+  '@media (max-width: 1023px)': {
     paddingTop: '18px',
     paddingBottom: '18px',
     marginBottom: '0px',
@@ -105,7 +105,7 @@ export const preFooterExpandableSection = (isOpen: boolean): StyleObject => ({
   display: 'flex !important',
   flexDirection: 'column' as 'column',
   alignItems: 'start',
-  '@media (max-width: 768px)': {
+  '@media (max-width: 1023px)': {
     display: isOpen ? 'flex' : 'none !important',
   },
 });
@@ -133,7 +133,7 @@ export const socialMediaInfo: StyleObject = {
   fontSize: 'var(--epods--font-size-c5s)',
   lineHeight: 'var(--epods--line-height-c5s)',
   gap: 'var(--epods--space-inset-m)',
-  '@media (max-width: 768px)': {
+  '@media (max-width: 1023px)': {
     marginTop: 'var(--epods--space-inset-l)',
     marginBottom: '0px',
   },
@@ -141,7 +141,7 @@ export const socialMediaInfo: StyleObject = {
 
 export const hrStyle: StyleObject = {
   display: 'none !important',
-  '@media (max-width: 768px)': {
+  '@media (max-width: 1023px)': {
     width: '100%',
     height: '1px',
     color: 'var(--epods--color-corporate-cool-grey-47)',
@@ -151,48 +151,42 @@ export const hrStyle: StyleObject = {
 
 export const expandableButtonStyle: StyleObject = {
   display: 'none !important',
-  '@media (max-width: 768px)': {
+  '@media (max-width: 1023px)': {
     display: 'flex !important',
   },
 };
 
 export const footerContainer: StyleObject = {
+  display: 'flex',
+  justifyContent: 'center',
   width: '100%',
   backgroundColor: 'var(--epods--color-corporate-cool-grey-29)',
-  display: 'flex',
-  flex: 'row',
-  justifyContent: 'center',
-  '@media (max-width: 1200px)': {
-    paddingRight: 'var(--epods--space-inset-xl)',
-    paddingLeft: 'var(--epods--space-inset-xl)',
-    flexDirection: 'row',
-  },
-  '@media (max-width: 768px)': {
+  paddingTop: 'var(--epods--space-inset-m)',
+  paddingRight: 'var(--epods--space-inset-m)',
+  paddingBottom: 'var(--epods--space-inset-m)',
+  paddingLeft: 'var(--epods--space-inset-m)',
+  '@media (min-width: 768px)': {
     paddingRight: 'var(--epods--space-inset-l)',
     paddingLeft: 'var(--epods--space-inset-l)',
-    flexDirection: 'row',
+  },
+  '@media (min-width: 1024px)': {
+    paddingRight: 'var(--epods--space-inset-xl)',
+    paddingLeft: 'var(--epods--space-inset-xl)',
   },
 };
 
 export const footerContent: StyleObject = {
   display: 'flex',
-  flexDirection: 'row',
+  flexDirection: 'column',
   flexWrap: 'wrap',
   justifyContent: 'left',
   width: '100%',
-  paddingTop: 'var(--epods--space-inset-m)',
-  paddingRight: '0px',
-  paddingBottom: 'var(--epods--space-inset-m)',
-  paddingLeft: '0px',
   maxWidth: '1200px',
   gap: 'var(--epods--space-inset-m2)',
-  '@media (max-width: 425px)': {
-    flexDirection: 'column',
-    alignItems: 'start',
-  },
-  '@media (max-width: 768px)': {
+  '@media (min-width: 768px)': {
+    gap: 'var(--epods--space-inset-l)',
     flexDirection: 'row',
-    alignItems: 'center',
+    alignItems: 'start',
   },
 };
 
