@@ -6,14 +6,14 @@ import { IDummyProps, TSize } from './types';
 import { StyleObject } from 'styletron-standard';
 
 const LinkFontSizes: { [key: string]: string } = {
-  default: 'inherit',
+  default: 'var(--epods--link-compact-font-size)',
   compact: 'var(--epods--link-compact-font-size)',
   mini: 'var(--epods--link-mini-font-size)',
   large: 'var(--epods--link-large-ont-size)',
 };
 
 const LinkLineHeightSizes: { [key: string]: string } = {
-  default: 'inherit',
+  default: '',
   compact: 'var(--epods--link-compact-line-height)',
   mini: 'var(--epods--link-mini-line-height)',
   large: 'var(--epods--link-large-line-height)',
@@ -36,7 +36,7 @@ export const linkStyles = ({ disabled, theme, size }: { disabled: boolean; theme
   return {
     textDecoration: 'none',
     fontFamily: 'var(--epods--font-base)',
-    fontWeight: 'normal',
+    fontWeight: 'var(--epods--font-weight',
     fontSize: getFontSize(size),
     lineHeight: getLineHeight(size),
     cursor: disabled ? 'not-allowed' : 'pointer',
@@ -75,8 +75,8 @@ export const linkStyles = ({ disabled, theme, size }: { disabled: boolean; theme
 export const StyledLink = styled<IDummyProps, 'a', typeof Theme>('a', ({ disabled, $theme, size = 'default' }) => ({
   textDecoration: 'none',
   fontFamily: 'var(--epods--font-base)',
-  fontWeight: 'normal',
   fontSize: getFontSize(size),
+  fontWeight: 'var(--epods--link-font-weight)',
   lineHeight: getLineHeight(size),
   cursor: disabled ? 'not-allowed' : 'pointer',
   borderBottomWidth: '1px',
@@ -103,6 +103,7 @@ export const StyledLink = styled<IDummyProps, 'a', typeof Theme>('a', ({ disable
 /** Icons */
 export const iconStyles = ({ disabled, size = 'default' }: IDummyProps, theme: typeof Theme, propsStyles?: StyleObject) => ({
   fontSize: getFontSize(size),
+  fontWeight: 'var(--epods--link-font-weight)',
   lineHeight: getLineHeight(size),
   verticalAlign: 'sub',
   color: disabled ? theme.link.linkDisabled : theme.colors.linkText,

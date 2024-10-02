@@ -1,6 +1,8 @@
 import { StyleObject } from 'styletron-react';
 
 export const focusRing: StyleObject = {
+  borderRadius: '10px',
+
   // using boxShadow instead of outline makes "focus-ring" follow
   // the button's border radius.
   boxShadow: 'var(--epods--checkbox-tickShadowFocus)',
@@ -14,6 +16,8 @@ export const focusRing: StyleObject = {
 };
 
 export const focusRingOutline: StyleObject = {
+  borderRadius: '10px',
+
   outlineWidth: '2.01px !important',
   outlineStyle: 'solid  !important',
   outlineColor: 'var(--epods--color-border-focus)  !important',
@@ -21,6 +25,8 @@ export const focusRingOutline: StyleObject = {
 };
 
 export const focusRingNoGap: StyleObject = {
+  borderRadius: '10px',
+
   // using boxShadow instead of outline makes "focus-ring" follow
   // the button's border radius.
   boxShadow: '0 0 0px 2.01px var(--epods--color-border-focus) !important',
@@ -34,6 +40,7 @@ export const focusRingNoGap: StyleObject = {
 };
 
 export const focusRingInset: StyleObject = {
+  borderRadius: '10px',
   // using boxShadow instead of outline makes "focus-ring" follow
   // the button's border radius.
   boxShadow: '0 0 0px 2.01px var(--epods--color-border-focus) inset !important',

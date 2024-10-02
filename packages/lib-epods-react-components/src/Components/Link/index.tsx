@@ -25,7 +25,7 @@ const _Link: ComponentWithAs<any, LinkProps> = (props) => {
       {...rest}
       ref={props['root-ref']}
       {...getBaseCustomProps(props)}
-      size={size}
+      size={size === 'default' ? 'medium' : size}
       className={`${css(wrapperStyle())} ${props.className}`}
     >
       {props.iconBefore && typeof props.iconBefore == 'string' && (
@@ -34,7 +34,7 @@ const _Link: ComponentWithAs<any, LinkProps> = (props) => {
           size={size}
           className={css({
             ...iconBeforeStyles(props, theme),
-            ...iconStyles(props, theme, props.iconStyles)
+            ...iconStyles(props, theme, props.iconStyles),
           })}
           aria-hidden="true"
           focusable={false}
@@ -42,7 +42,6 @@ const _Link: ComponentWithAs<any, LinkProps> = (props) => {
       )}
       {props.iconBefore && typeof props.iconBefore !== 'string' && props.iconBefore}
       {props.children}
-      {/* {TODO: review v3.0 :: check disabled icons (before and after)} */}
       {props.iconAfter && typeof props.iconAfter === 'string' && (
         <MIcon
           icon={props.iconAfter}
