@@ -636,54 +636,56 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
                 setTypedString(value.toUpperCase());
               }}
             />
-            <Tooltip content={actionButtonTooltip}>
-              <Button
-                tabIndex={-1}
-                aria-label={actionButtonTooltip}
-                // There is an issue with the square buttons for mini and compact size.
-                // e.g. It has to be applied force-square-height-based class
-                // Only default size has a squared shape.
-                className={size !== 'default' ? 'force-square-height-based ' : '' + buttonClassName}
-                {...rest}
-                overrides={{
-                  ...buttonOverrides,
-                  BaseButton: {
-                    style: () => {
-                      return {
-                        borderColor: isHoverActive ? 'var(--epods--color-border-active)' : 'var(--epods--color-border)',
-                      };
+            <Button
+              tabIndex={-1}
+              aria-label={actionButtonTooltip}
+              // There is an issue with the square buttons for mini and compact size.
+              // e.g. It has to be applied force-square-height-based class
+              // Only default size has a squared shape.
+              className={size !== 'default' ? 'force-square-height-based ' : '' + buttonClassName}
+              {...rest}
+              overrides={{
+                ...buttonOverrides,
+                BaseButton: {
+                  style: () => {
+                    return {
+                      borderColor: isHoverActive ? 'var(--epods--color-border-active)' : 'var(--epods--color-border)',
+                    };
+                  },
+                  props: {
+                    onMouseEnter: () => {
+                      setIsHoverActive(true);
                     },
-                    props: {
-                      onMouseEnter: () => {
-                        setIsHoverActive(true);
-                      },
-                      onMouseLeave: () => {
-                        setIsHoverActive(false);
-                      },
+                    onMouseLeave: () => {
+                      setIsHoverActive(false);
                     },
                   },
-                }}
-                onClick={() => {
-                  if (inputValue && onButtonClick) {
-                    onButtonClick(inputValue);
-                    setPreviousErrorMessage('');
-                    setIsListOpen(false);
-                    setInputFocused(false);
-                    inputRef.current?.blur();
-                    setInputFocused(false);
-                    setIsFilteringOn(false);
-                    setTypedString('');
-                    setNoOfTyping(0);
-                  }
-                }}
-                size={size}
-                type={type}
-                theme="tertiary"
-                shape="last"
-                {...buttonProps}
-                startEnhancer={<MIcon icon="arrow_forward" size={iconSize(size)} />}
-              />
-            </Tooltip>
+                },
+              }}
+              onClick={() => {
+                if (inputValue && onButtonClick) {
+                  onButtonClick(inputValue);
+                  setPreviousErrorMessage('');
+                  setIsListOpen(false);
+                  setInputFocused(false);
+                  inputRef.current?.blur();
+                  setInputFocused(false);
+                  setIsFilteringOn(false);
+                  setTypedString('');
+                  setNoOfTyping(0);
+                }
+              }}
+              size={size}
+              type={type}
+              theme="tertiary"
+              shape="last"
+              {...buttonProps}
+              startEnhancer={
+                <Tooltip content={actionButtonTooltip}>
+                  <MIcon icon="arrow_forward" size={iconSize(size)} />
+                </Tooltip>
+              }
+            />
           </div>
         </Popover>
         <span ref={spanRef}></span>
