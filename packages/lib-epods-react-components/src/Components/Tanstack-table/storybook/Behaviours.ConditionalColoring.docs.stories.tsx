@@ -8,10 +8,6 @@ export default {
   parameters: {
     actions: {},
     docs: {
-      source: {
-        type: 'code',
-        code: ``,
-      },
       description: {
         component: '',
       },
@@ -148,7 +144,7 @@ function GenericTable<T>({ columns, items, onRowClick }: GenericTableProps<T>) {
           gridTemplateColumns,
         }}
       >
-        <table
+        <table className="table"
           style={{
             borderCollapse: 'collapse',
             tableLayout: 'fixed',

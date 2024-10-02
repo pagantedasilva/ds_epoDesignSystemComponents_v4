@@ -8,10 +8,6 @@ export default {
   parameters: {
     actions: {},
     docs: {
-      source: {
-        type: 'code',
-        code: ``,
-      },
       description: {
         component: '',
       },
@@ -68,7 +64,7 @@ export function InfiniteScrollTable() {
 
   return (
     <div style={{ height: '400px', width: '500px', overflowY: 'auto' }} onScroll={handleScroll}>
-      <table>
+      <table className="table">
         <thead>
           {table.getHeaderGroups().map((headerGroup) => (
             <tr key={headerGroup.id}>

@@ -106,10 +106,6 @@ export default {
   },
   parameters: {
     docs: {
-      /* source: {
-				type: 'code',
-				code: ``,
-			}, */
       page: () => (
         <div className="docstable">
           <style>{playgroundStyles}</style>

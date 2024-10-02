@@ -1,13 +1,13 @@
 import { Primary } from '@storybook/addon-docs';
 import React, { useState } from 'react';
-import { Dropdown } from '..';
+import { Dropdown as Select } from '..';
 import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
 import { FormControl } from '../../Form-control';
 import { ISmartProps, Value } from '../types';
 
 export default {
-  title: 'Forms/Dropdown/Patterns/Start Enhancer Label Info',
-  component: Dropdown,
+  title: 'Forms/Select/Patterns/Start Enhancer Label Info',
+  component: Select,
   parameters: {
     docs: {
       page: () => (
@@ -16,51 +16,6 @@ export default {
           <Primary />
         </div>
       ),
-      source: {
-        type: 'code',
-        code: `export const ItemBeforeDependingOnLabelInfo = (args: ISmartProps) => {
-	const [value, setValue] = useState<Value>([{ label: 'Azure', id: '#F0FFFF' }]);
-
-	const beforeOptions = (color: string) => {
-		return {
-			marginRight: '8px',
-			height: '16px',
-			width: '16px',
-			borderRadius: '4px',
-			display: 'inline-block',
-			backgroundColor: color,
-			border: '1px solid #999',
-		};
-	};
-	return (
-		<div style={{ width: '400px', height: '260px' }}>
-			<FormControl
-				caption="Optional help text"
-				label={
-					<>
-						Dropdown example <span className="regular">(optional)</span>
-					</>
-				}
-			>
-				<Dropdown
-					options={[
-						{ label: 'Aqua', id: '#00FFFF', before: <span style={beforeOptions('#00FFFF')}></span> },
-						{ label: 'Aquamarine', id: '#7FFFD4', before: <span style={beforeOptions('#7FFFD4')}></span> },
-						{ label: 'Azure', id: '#F0FFFF', before: <span style={beforeOptions('#F0FFFF')}></span> },
-						{ label: 'Beige', id: '#F5F5DC', before: <span style={beforeOptions('#F5F5DC')}></span> },
-					]}
-					labelKey="label"
-					valueKey="id"
-					searchable={false}
-					clearable={false}
-					value={value}
-					onChange={params => setValue(params.value)}
-				/>
-			</FormControl>
-		</div>
-	);
-};`,
-      },
     },
   },
 };
@@ -85,11 +40,11 @@ export const StartEnhancerLabelInfo = () => {
         caption="Optional help text"
         label={
           <>
-            Dropdown example <span className="regular">(optional)</span>
+            Select example <span className="regular">(optional)</span>
           </>
         }
       >
-        <Dropdown
+        <Select
           options={[
             { label: 'Aqua', id: '#00FFFF', before: <span style={beforeOptions('#00FFFF')}></span> },
             { label: 'Aquamarine', id: '#7FFFD4', before: <span style={beforeOptions('#7FFFD4')}></span> },

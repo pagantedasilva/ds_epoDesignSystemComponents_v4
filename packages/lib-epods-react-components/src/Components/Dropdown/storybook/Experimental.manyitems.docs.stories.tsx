@@ -1,6 +1,6 @@
 import { Primary } from '@storybook/addon-docs';
 import React, { LegacyRef } from 'react';
-import { Dropdown } from '..';
+import { Dropdown as Select } from '..';
 import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
 import { Value } from '../types';
 /**************************** */
@@ -11,8 +11,8 @@ import { FixedSizeList } from 'react-window';
 import { optionContentStyle } from '../styles';
 
 export default {
-  title: 'Forms/Dropdown/Patterns/With Many Items',
-  component: Dropdown,
+  title: 'Forms/Select/Patterns/With Many Items',
+  component: Select,
   parameters: {
     docs: {
       page: () => (
@@ -21,10 +21,6 @@ export default {
           <Primary />
         </div>
       ),
-      source: {
-        type: 'code',
-        code: ``,
-      },
     },
   },
 };
@@ -112,7 +108,7 @@ export const WithManyItems = () => {
   const [value, setValue] = React.useState<Value>([]);
   return (
     <div style={{ width: '400px' }}>
-      <Dropdown
+      <Select
         aria-label="Dropdown with many items"
         options={options}
         labelKey="id"

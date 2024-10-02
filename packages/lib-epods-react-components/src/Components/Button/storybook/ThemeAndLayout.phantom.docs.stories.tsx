@@ -21,30 +21,6 @@ export default {
           <Primary />
         </div>
       ),
-      source: {
-        type: 'code',
-        code: `export const Example = () => {
-	return (
-		<>
-			<div className="mb-m">
-				<Button theme="tertiary-phantom" startEnhancer={<Star size="small" />}>
-					Favourites
-				</Button>
-			</div>
-			<div className="mb-m">
-				<Button theme="tertiary-phantom" iconBefore="search">
-					Search
-				</Button>
-			</div>
-			<div className="mb-m">
-				<Button className="mr-s" iconBefore="person" theme="tertiary-phantom">
-					User
-				</Button>
-			</div>
-		</>
-	);
-};`,
-      },
     },
   },
 };

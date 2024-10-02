@@ -1,6 +1,6 @@
 export const argTypes = {
   preset: {
-    description: 'Configuration for the dropdown',
+    description: 'Configuration for the select',
     table: {
       category: 'Theme and layout',
       type: {
@@ -121,7 +121,7 @@ export const argTypes = {
     table: { category: 'Theme and layout' },
   },
   maxDropdownHeight: {
-    description: 'Sets max height of the dropdown list',
+    description: 'Sets max height of the select list',
     table: { category: 'Theme and layout' },
   },
   itemBefore: {
@@ -189,7 +189,7 @@ export const argTypes = {
     table: { disable: true },
   },
   getOptionLabel: {
-    description: 'A custom method to get a display value for a dropdown option',
+    description: 'A custom method to get a display value for a select option',
     table: {
       category: 'Events',
       type: {
@@ -274,7 +274,7 @@ export const argTypes = {
     },
   },
   onCloseResetsInput: {
-    description: 'Defines if the input value is reset to an empty string, when the dropdown is closed',
+    description: 'Defines if the input value is reset to an empty string, when the select is closed',
     table: {
       category: 'Events',
       type: {

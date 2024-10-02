@@ -4,7 +4,7 @@ import { getBaseCustomProps } from '../../Utilities/types/SharedProps';
 import { IDummyProps } from './types';
 
 export const View = React.forwardRef((props: IDummyProps, ref: any) => {
-  const { testId = 'epo-step', variant = 'square-number', placement = 'left', size = 'default', ...rest } = props;
+  const { testId = 'epo-step', variant = 'decorated-square', placement = 'left', size = 'default', ...rest } = props;
 
   return (
     <Steps

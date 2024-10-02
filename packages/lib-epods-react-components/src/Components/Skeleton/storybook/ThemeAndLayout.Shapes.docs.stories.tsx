@@ -20,9 +20,6 @@ export default {
   },
   parameters: {
     docs: {
-      source: {
-        type: 'code', // It shows all code of story not only the button definition
-      },
       description: {
         component: '',
       },

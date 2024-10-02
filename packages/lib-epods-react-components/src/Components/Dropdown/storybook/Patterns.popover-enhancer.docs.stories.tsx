@@ -1,13 +1,13 @@
 import { Primary } from '@storybook/addon-docs';
 import React, { useState } from 'react';
-import { Dropdown } from '..';
+import { Dropdown as Select} from '..';
 import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
 import { FormControl } from '../../Form-control';
 import { ISmartProps, Value } from '../types';
 
 export default {
-  title: 'Forms/Dropdown/Patterns/Popover Enhancer',
-  component: Dropdown,
+  title: 'Forms/Select/Patterns/Popover Enhancer',
+  component: Select,
   parameters: {
     docs: {
       page: () => (
@@ -28,11 +28,11 @@ export const PopoverEnhancer = (args: ISmartProps) => {
         caption="Optional help text"
         label={
           <>
-            Dropdown example <span className="regular">(optional)</span>
+            Select example <span className="regular">(optional)</span>
           </>
         }
       >
-        <Dropdown
+        <Select
           labelKey="label"
           id="dynamicId-201"
           valueKey="id"

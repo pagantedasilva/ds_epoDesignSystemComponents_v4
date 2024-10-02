@@ -1,13 +1,13 @@
 import { Primary } from '@storybook/addon-docs';
 import React, { useState } from 'react';
-import { Dropdown } from '..';
+import { Dropdown as Select} from '..';
 import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
 import { FormControl } from '../../Form-control';
 import { Value } from '../types';
 
 export default {
-  title: 'Forms/Dropdown/Patterns/Custom Selected Label',
-  component: Dropdown,
+  title: 'Forms/Select/Patterns/Custom Selected Label',
+  component: Select,
   parameters: {
     docs: {
       page: () => (
@@ -16,62 +16,6 @@ export default {
           <Primary />
         </div>
       ),
-      source: {
-        type: 'code',
-        code: `export const CustomSelectedLabel = (args: ISmartProps) => {
-	const [value, setValue] = useState<Value>([{ label: 'Azure', id: '#F0FFFF' }]);
-
-	const customValueLabel = ({ option }: any) => {
-		const styles = (color: string) => {
-			return {
-				marginRight: '8px',
-				height: '16px',
-				width: '16px',
-				borderRadius: '4px',
-				display: 'inline-block',
-				backgroundColor: color,
-				border: '1px solid #999',
-			};
-		};
-		return (
-			<React.Fragment>
-				<div style={{ display: 'flex', alignItems: 'center' }}>
-					<span style={styles(option.id)}></span> <span style={{ flex: '1 1 auto' }}>{option.label}</span>
-				</div>
-			</React.Fragment>
-		);
-	};
-
-	return (
-		<div style={{ width: '400px', height: '260px' }}>
-			<FormControl
-				caption="Optional help text"
-				label={
-					<>
-						Dropdown example <span className="regular">(optional)</span>
-					</>
-				}
-			>
-				<Dropdown
-					options={[
-						{ label: 'Aqua', id: '#00FFFF' },
-						{ label: 'Aquamarine', id: '#7FFFD4' },
-						{ label: 'Azure', id: '#F0FFFF' },
-						{ label: 'Beige', id: '#F5F5DC' },
-					]}
-					labelKey="label"
-					valueKey="id"
-					searchable={false}
-					clearable={false}
-					getValueLabel={customValueLabel}
-					value={value}
-					onChange={params => setValue(params.value)}
-				/>
-			</FormControl>
-		</div>
-	);
-};`,
-      },
     },
   },
 };
@@ -106,11 +50,11 @@ export const CustomSelectedLabel = () => {
         caption="Optional help text"
         label={
           <>
-            Dropdown example <span className="regular">(optional)</span>
+            Select example <span className="regular">(optional)</span>
           </>
         }
       >
-        <Dropdown
+        <Select
           options={[
             { label: 'Aqua', id: '#00FFFF' },
             { label: 'Aquamarine', id: '#7FFFD4' },

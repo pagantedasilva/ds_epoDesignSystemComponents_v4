@@ -9,7 +9,7 @@ import { Primary, ArgsTable, PRIMARY_STORY } from '@storybook/addon-docs';
 import { Toggle } from '../../Components';
 
 export default {
-  title: 'CssFramework/Grid/Container',
+  title: 'CssFramework/Layout/Examples/Container',
   parameters: {
     docs: {
       page: () => (
@@ -90,7 +90,7 @@ export const Container = () => {
   };
   return (
     <div className="vh-100 w-100 m-0 p-0 overflow-hidden bg-body text-primary d-flex flex-column">
-      {/* <Header
+      <Header
 				backgroundColor='var(--epods--color-bg)'
 				zIndex={101}
 				productName='CSS Grids'
@@ -117,7 +117,7 @@ export const Container = () => {
 						</ButtonGroup>
 					</>
 				}
-			/> */}
+			/>
 
       <main role="main" data-themeswitcher="theme-switcher-control" className="m-0 p-0  flex-grow-1">
         <div className={`${container} h-100 position-relative`}>

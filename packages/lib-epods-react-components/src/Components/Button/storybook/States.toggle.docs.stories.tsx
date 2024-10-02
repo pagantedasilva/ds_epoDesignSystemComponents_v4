@@ -20,21 +20,6 @@ export default {
           <Primary />
         </div>
       ),
-      source: {
-        type: 'code',
-        code: `export const Example = () => {
-	return (
-		<>
-			<Button theme="toggle" className="mr-m mb-m">
-				Closed
-			</Button>
-			<Button theme="toggle" className="mr-m mb-m" isSelected>
-				Open
-			</Button>
-		</>
-	);
-};`,
-      },
     },
   },
 };

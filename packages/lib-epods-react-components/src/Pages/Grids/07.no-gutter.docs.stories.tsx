@@ -3,7 +3,7 @@ import { Toggle } from '../../Components/Toggle';
 import { Grid, CardExample, DisplayIndicator, CardBasicExample } from './utils';
 
 export default {
-  title: 'CssFramework/Grid/No Gutter',
+  title: 'CssFramework/Layout/Examples/No Gutter',
   parameters: {
     docs: {
       page: () => (

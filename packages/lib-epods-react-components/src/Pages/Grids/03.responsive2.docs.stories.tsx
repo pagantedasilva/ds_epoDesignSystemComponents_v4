@@ -3,7 +3,7 @@ import { Toggle } from '../../Components/Toggle';
 import { Grid, CardExample, DisplayIndicator } from './utils';
 
 export default {
-  title: 'CssFramework/Grid/Responsive 2',
+  title: 'CssFramework/Layout/Examples/Responsive 2',
   parameters: {
     docs: {
       page: () => (

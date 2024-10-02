@@ -259,7 +259,7 @@ export function GenericTable<T>({
           gridTemplateColumns,
         }}
       >
-        <table
+        <table className="table"
           style={{
             borderCollapse: 'collapse',
             tableLayout: 'fixed',

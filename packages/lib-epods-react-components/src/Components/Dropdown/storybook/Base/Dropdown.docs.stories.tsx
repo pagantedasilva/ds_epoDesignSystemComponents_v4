@@ -7,14 +7,11 @@ import { useStyletron } from '../../../../Themes';
 import { Value } from '../../types';
 
 export default {
-  title: 'Forms/Dropdown/Variants',
+  title: 'Forms/Select/Variants',
   component: Dropdown,
   argTypes: {},
   parameters: {
     docs: {
-      source: {
-        type: 'code', // It shows all code of story not only the button definition
-      },
       description: {
         component: '',
       },

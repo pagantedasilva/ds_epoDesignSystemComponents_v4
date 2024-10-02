@@ -18,6 +18,7 @@ export default {
     variant: argTypes.variant,
     placement: argTypes.placement,
     size: argTypes.size,
+    model: { table: { disable: true } }
   },
   parameters: {
     ...Decorator(Primary, ArgsTable, PRIMARY_STORY, [], {}, {}),
