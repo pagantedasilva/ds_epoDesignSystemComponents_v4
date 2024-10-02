@@ -13,8 +13,15 @@ describe('SocialMediaIcons', () => {
   });
 
   it('renders the correct icon based on the variant prop', () => {
-    const variants: SocialMediaIconsProps['soMeIconsVariant'][] = ['Facebook', 'Twitter', 'Linkedin', 'Youtube', 'TikTok', 'Instagram'];
-    variants.forEach(variant => {
+    const variants: SocialMediaIconsProps['soMeIconsVariant'][] = [
+      'Facebook',
+      'Twitter',
+      'LinkedIn',
+      'Youtube',
+      'TikTok',
+      'Instagram',
+    ];
+    variants.forEach((variant) => {
       const { container } = renderComponent({ soMeIconsVariant: variant });
       expect(container.querySelector('svg')).toBeInTheDocument();
       expect(container.querySelector('svg')).toHaveAttribute('viewBox', '0 0 32 32');
@@ -28,7 +35,7 @@ describe('SocialMediaIcons', () => {
 
   it('forwards the ref to the span element', () => {
     const ref = React.createRef<HTMLSpanElement>();
-    render(<SocialMediaIcons ref={ref} soMeIconsVariant="Linkedin" />);
+    render(<SocialMediaIcons ref={ref} soMeIconsVariant="LinkedIn" />);
     expect(ref.current).toBeInstanceOf(HTMLSpanElement);
   });
 });

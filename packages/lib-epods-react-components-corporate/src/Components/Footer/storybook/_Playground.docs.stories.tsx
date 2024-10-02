@@ -58,7 +58,7 @@ export const Full = ({ ...args }: FooterProps) => {
   const soMeCombos: soMeComboType[] = [
     { soMeIconsVariant: 'Facebook', text: 'European Patent Office | EPO Jobs', link: '#' },
     { soMeIconsVariant: 'Instagram', text: 'EuropeanPatentOffice', link: '#' },
-    { soMeIconsVariant: 'Linkedin', text: 'European Patent Office | EPO Jobs | EPO Procurement', link: '#' },
+    { soMeIconsVariant: 'LinkedIn', text: 'European Patent Office | EPO Jobs | EPO Procurement', link: '#' },
     { soMeIconsVariant: 'Twitter', text: 'EPOorg | EPOjobs', link: '#' },
     { soMeIconsVariant: 'Youtube', text: 'EPO official', link: '#' },
   ];
@@ -75,12 +75,16 @@ export const Full = ({ ...args }: FooterProps) => {
         </ExpandableColumn>
         <HeadingsSecondColumn>
           {column2Headings.map((heading, index) => (
-            <HeadingsSecondColumnItem key={`heading-${index}`} link={heading.link}>{heading.text}</HeadingsSecondColumnItem>
+            <HeadingsSecondColumnItem key={`heading-${index}`} link={heading.link}>
+              {heading.text}
+            </HeadingsSecondColumnItem>
           ))}
         </HeadingsSecondColumn>
         <SoMeCombosColumn>
           {soMeCombos.map((soMeCombo, index) => (
-            <SoMeCombo key={`soMeCombo-${index}`} soMeIconsVariant={soMeCombo.soMeIconsVariant} link={soMeCombo.link}>{soMeCombo.text}</SoMeCombo>
+            <SoMeCombo key={`soMeCombo-${index}`} soMeIconsVariant={soMeCombo.soMeIconsVariant} link={soMeCombo.link}>
+              {soMeCombo.text}
+            </SoMeCombo>
           ))}
         </SoMeCombosColumn>
       </PreFooterContainer>

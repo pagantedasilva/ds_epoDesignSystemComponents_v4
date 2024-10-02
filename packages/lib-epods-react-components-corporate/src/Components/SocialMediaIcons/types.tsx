@@ -1,7 +1,7 @@
 export const SoMeIconsVariants = {
   FACEBOOK: 'Facebook',
   TWITTER: 'Twitter',
-  LINKEDIN: 'Linkedin',
+  LINKEDIN: 'LinkedIn',
   YOUTUBE: 'Youtube',
   TIKTOK: 'TikTok',
   INSTAGRAM: 'Instagram',
@@ -10,5 +10,5 @@ export const SoMeIconsVariants = {
 export type SoMeIconsVariant = (typeof SoMeIconsVariants)[keyof typeof SoMeIconsVariants];
 
 export type SocialMediaIconsProps = {
-  soMeIconsVariant?: 'Facebook' | 'Twitter' | 'Linkedin' | 'Youtube' | 'TikTok' | 'Instagram';
+  soMeIconsVariant?: 'Facebook' | 'Twitter' | 'LinkedIn' | 'Youtube' | 'TikTok' | 'Instagram';
 } & React.ComponentPropsWithRef<'span'>;

@@ -133,7 +133,7 @@ export const SoMeCombo = React.forwardRef<HTMLDivElement, SoMeComboProps>((props
   const [useCss] = useStyletron();
   return (
     <div ref={ref} className={useCss(socialMediaInfo)}>
-      <span style={{ height: '40px', width: '40px' }}>
+      <span style={{ height: '40px', minWidth: '40px' }}>
         <SocialMediaIcons soMeIconsVariant={soMeIconsVariant} />
       </span>
       <Link href={href}>

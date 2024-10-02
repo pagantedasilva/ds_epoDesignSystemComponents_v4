@@ -24,7 +24,7 @@ const TwitterIcon = () => {
   );
 };
 
-const LinkedinIcon = () => {
+const LinkedInIcon = () => {
   return (
     <svg width="100%" height="100%" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
       <path d="M32 0H0V32H32V0Z" fill="#0077B5" />
@@ -74,7 +74,7 @@ const InstagramIcon = () => {
 export const iconsMap = {
   Facebook: FacebookIcon,
   Twitter: TwitterIcon,
-  Linkedin: LinkedinIcon,
+  LinkedIn: LinkedInIcon,
   Youtube: YoutubeIcon,
   TikTok: TikTokIcon,
   Instagram: InstagramIcon,

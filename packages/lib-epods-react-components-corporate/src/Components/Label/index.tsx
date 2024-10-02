@@ -7,7 +7,7 @@ export type LabelProps = {
   variant?: 'regular' | 'promotional' | 'social-media';
   position?: 'left' | 'right';
   labelText?: string;
-  mediaIcon?: 'Facebook' | 'Twitter' | 'Linkedin' | 'Youtube' | 'TikTok' | 'Instagram';
+  mediaIcon?: 'Facebook' | 'Twitter' | 'LinkedIn' | 'Youtube' | 'TikTok' | 'Instagram';
 } & React.ComponentPropsWithRef<'span'>;
 
 export const Label = React.forwardRef<HTMLSpanElement, LabelProps>((props, ref) => {
