@@ -1,15 +1,11 @@
-export type FooterProps = {
-  children?: React.ReactNode,
-  heading?: string,
-  link?: string,
-  soMeIconsVariant?: string,
+import { SoMeIconsVariant } from '../SocialMediaIcons/types';
 
-} & React.ComponentPropsWithRef<'div'>;
+export type FooterSubcomponentsProps = React.ComponentPropsWithRef<any>;
 
-export type SoMeIconsVariant = 'Facebook' | 'Twitter' | 'Linkedin' | 'Youtube' | 'TikTok' | 'Instagram';
+export type FooterLinkableSubcomponentsProps = { href?: string } & React.ComponentPropsWithRef<any>;
 
-export type soMeComboType = {
+export type SoMeComboProps = {
   soMeIconsVariant: SoMeIconsVariant;
   text: string;
   link: string;
-};
+} & FooterLinkableSubcomponentsProps;
