@@ -1,7 +1,7 @@
 import { ArgsTable, Primary, PRIMARY_STORY } from '@storybook/addon-docs';
 import React, { useState, useMemo } from 'react';
 import { Decorator } from '../../../Utilities/Storybook/DocsDecorator';
-import TabsNext from '../component/SessionTabs/TabsNext';
+import TabsAdvanced from '../component/SessionTabs/TabsNext';
 import { examplesJson, infoDescription } from './config/DocsConfig';
 
 const defaultTabOptions = [
@@ -21,8 +21,8 @@ const defaultTabOptions = [
 ];
 
 export default {
-  title: 'Navigation/AdvancedTabs',
-  component: TabsNext,
+  title: 'Navigation/TabsAdvanced',
+  component: TabsAdvanced,
   argTypes: {
     activeItemId: { description: 'Item identifier of active tab.' },
     dropdownOptions: { description: 'JSON to configure the actions of each tab.' },
@@ -80,7 +80,7 @@ export default {
     dropdownOptions: defaultTabOptions,
     contextMenuOptions: defaultTabOptions,
     items: [
-      {
+      /* {
         id: '0',
         name: 'Test tab 1',
         editName: (newName) => {
@@ -101,7 +101,7 @@ export default {
           handleNameChange(newName, '2');
         },
         popoverOptions: [{ label: 'Option 1', icon: false, id: 'option-1', actionId: 'option-1' }],
-      },
+      }, */
     ],
     phantomTabs: false,
     size: 'default',
@@ -112,11 +112,24 @@ export default {
     controlsOnDisabledTabs: true,
   },
   parameters: {
-    ...Decorator(Primary, ArgsTable, PRIMARY_STORY, examplesJson, infoDescription, {}),
+    ...Decorator(Primary, ArgsTable, PRIMARY_STORY, [], {}, {}),
   },
 };
 
 export const PlaygroundLite = (args: any) => {
+
+  const handleNameChange = (newName, id) => {
+    setTabs((prevTabs) => {
+      return prevTabs.map((tab) => {
+        if (tab.id === id) {
+          return { ...tab, name: newName };
+        } else {
+          return tab;
+        }
+      });
+    });
+  };
+
   const fixedTabs = [
     {
       id: '0',
@@ -258,21 +271,9 @@ export const PlaygroundLite = (args: any) => {
     setSelectedTab(id);
   };
 
-  const handleNameChange = (newName, id) => {
-    setTabs((prevTabs) => {
-      return prevTabs.map((tab) => {
-        if (tab.id === id) {
-          return { ...tab, name: newName };
-        } else {
-          return tab;
-        }
-      });
-    });
-  };
-
   return (
     <div className="p-m">
-      <TabsNext
+      <TabsAdvanced
         activateTab={setSelectedTab}
         items={tabsWithCustomMenu}
         createTab={handleCreateTab}

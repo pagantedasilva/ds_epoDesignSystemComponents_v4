@@ -1,6 +1,6 @@
 import { Primary } from '@storybook/addon-docs';
 import React, { useState } from 'react';
-import { Dropdown } from '..';
+import { Dropdown as Select } from '..';
 import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
 import { FormControl } from '../../Form-control';
 import { MIcon } from '../../Icon';
@@ -8,7 +8,7 @@ import { Value } from '../types';
 
 export default {
   title: 'Forms/Select/Patterns/Start Enhancer Status',
-  component: Dropdown,
+  component: Select,
   parameters: {
     docs: {
       page: () => (
@@ -41,11 +41,11 @@ export const StartEnhancerStatus = () => {
         caption="Optional help text"
         label={
           <>
-            Dropdown example <span className="regular">(optional)</span>
+            Select example <span className="regular">(optional)</span>
           </>
         }
       >
-        <Dropdown
+        <Select
           labelKey="label"
           id="dynamicId-201"
           valueKey="id"
