@@ -12,7 +12,7 @@ export const Paginator = React.forwardRef((props: PaginatorProps, ref) => {
       data-epo={`epo-paginator-${meta.version}`}
       {...{ part: `epo-paginator-${meta.version}` }}
     >
-      <NeutralPaginator {...rest} ref={ref} paginatorTemplate="ButtonsItemsGoToCorporate" />
+      <NeutralPaginator {...rest} ref={ref} template="ButtonsItemsGoToCorporate" />
     </div>
   );
 });
