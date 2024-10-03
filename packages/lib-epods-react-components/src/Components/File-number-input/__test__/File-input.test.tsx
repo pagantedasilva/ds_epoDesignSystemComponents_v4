@@ -292,7 +292,7 @@ describe('File Input component', () => {
     expect(screen.queryAllByRole('listitemx').length).toBe(0);
   });
 
-  test.only('should close list item when press Tab key', async () => {
+  test('should close list item when press Tab key', async () => {
     render(<FileInputWithTheme />);
     const searchFile: HTMLElement = screen.getByRole('textbox');
     expect(searchFile).toBeDefined();
