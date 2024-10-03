@@ -27,6 +27,7 @@ h2, h3, h4, h5, h6 {
  }
  th {
       padding: 5px 10px;	
+      background-color: #f2f2f2;
  }
  a {
     color: #59acf3;
@@ -102,11 +103,11 @@ li {
     -webkit-border-radius: 3px;
     -moz-border-radius: 3px;
     border-radius: 3px;
-    background: #334;
-    color: #fff;
+    background: #e8e8e8;
+    color: #353535;
  }
  
- pre {
+ pre, pre code {
     display: block;
     padding: 14px;
     margin: 0 0 18px;
@@ -120,7 +121,8 @@ li {
     color: #fff;
  }
  pre code {
-    font-size: 11px;
+    font-size: 14px;
+    line-height: 20px;
     padding: 0;
     background: transparent;
  }
@@ -132,12 +134,7 @@ li {
  * {
       -webkit-print-color-adjust: exact;
  }
- @media screen and (min-width: 914px) {
-    body {
-       width: 854px;
-       margin:10px auto;
-    }
- }
+
  @media print {
       body,code,pre code,h1,h2,h3,h4,h5,h6 {
            color: black;
