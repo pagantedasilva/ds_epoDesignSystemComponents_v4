@@ -40,8 +40,9 @@ export const overrides = (
   icon: string,
   css: (a: StyleObject) => string,
   ref: any,
-  selectRef: any
-): SelectOverrides => {
+  selectRef: any,
+  autoSelectOnFocus: boolean
+) => {
   const HTMLAttrs = getHTMLAttributes(props);
 
   return {
@@ -184,6 +185,10 @@ export const overrides = (
         $adjoined: boolean;
         args: CloseIconComponentProps;
       }) => {
+        if (autoSelectOnFocus) {
+          return null;
+        }
+
         const onKeyPress = (e: any) => {
           e.target?.click();
           selectRef.current.focus();

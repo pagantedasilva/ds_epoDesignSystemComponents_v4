@@ -117,6 +117,10 @@ export interface ISharedOwnProps {
    * Disable tooltip of clear icon input
    */
   disableClearTooltip?: boolean;
+  /**
+   * Automatically selects on focus the existing content and prepares the field for replacement with the next key press
+   */
+  autoSelectOnFocus?: boolean;
 }
 
 type ISharedExternalProps = SelectProps; // External libraries props shared between smart and dummy

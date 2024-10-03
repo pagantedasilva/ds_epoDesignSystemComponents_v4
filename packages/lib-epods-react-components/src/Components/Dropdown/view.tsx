@@ -1,18 +1,19 @@
 import { mergeOverrides } from 'baseui';
-import { Option } from 'baseui/select';
+import { ControlRef, Option } from 'baseui/select';
 import MultiValue from 'baseui/select/multi-value';
 import SelectComponent from 'baseui/select/select-component';
 import SingleValue from 'baseui/select/value';
-import React, { useState } from 'react';
+import React, { useCallback, useEffect, useState } from 'react';
 import { LocaleProvider, useStyletron } from '../../Themes';
 import { localeDropdown } from './i18n';
 import { overrides as customOverrides } from './overrides';
 import { presets } from './presets';
 import { OptionLabel } from './styles';
 import { IDummyProps } from './types';
+import { filterOptions } from './utils';
 
 /**
- * Used to use the expected ref - to be removed when we update bseui library
+ * Used to use the expected ref - to be removed when we update baseui library
  * @param refs
  */
 function useCombinedRefs(...refs: any) {
@@ -65,18 +66,49 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
     disabled,
     readOnly,
     multi,
+    autoSelectOnFocus = false,
   } = props;
 
   const [css] = useStyletron();
   const [isExpanded, setIsExpanded] = useState<boolean>(!!startOpen);
-  const combinedRef = useCombinedRefs(ref, ref?.current);
+  const [isFreshFocus, setIsFreshFocus] = useState<boolean>(true);
+  const [typing, setTyping] = useState<string>('');
+  const [filteredOptions, setFilteredOptions] = useState<Array<any>>((props.options as any) || []);
+
+  const innerRef = ref?.current;
+  const combinedRef = useCombinedRefs(ref, innerRef);
   const mountNodeRef = React.useRef<HTMLSpanElement>(null);
+  const inputRef = React.useRef<HTMLInputElement>(null);
 
-  const containsNode = React.useCallback((parent: HTMLElement, child: HTMLElement) => {
+  const containsNode = (parent: HTMLElement, child: HTMLElement) => {
     return child && parent && parent.contains(child);
-  }, []);
+  };
 
-  React.useEffect(() => {
+  const findTargetElement = (startingElement: HTMLElement | null): HTMLElement | null => {
+    let currentElement: HTMLElement | null = startingElement;
+
+    while (currentElement) {
+      if (currentElement.matches('[data-epo="epo-dropdown-single-value"]')) {
+        return currentElement;
+      }
+
+      currentElement = (currentElement.previousElementSibling as HTMLElement) || currentElement.parentElement;
+    }
+
+    return null;
+  };
+
+  const isElementFocused = (element: any) => {
+    let activeElement = document.activeElement;
+
+    while (activeElement && activeElement.shadowRoot) {
+      activeElement = activeElement.shadowRoot.activeElement;
+    }
+
+    return activeElement === element;
+  };
+
+  useEffect(() => {
     const localRef: any = combinedRef.current;
     if (localRef) {
       const handleTouchOutside = (event: TouchEvent) => {
@@ -85,10 +117,6 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
         if (containsNode(localRef.dropdown.current, target)) return;
 
         if (!containsNode(localRef.anchor.current, target)) {
-          /**
-           * There is no need to reset the input value
-           * https://github.com/uber/baseweb/blob/8d2f903d34c52200603699b2d3c8132e53a990b4/src/select/select-component.js#L187
-           * */
           localRef.props.onClose();
         }
       };
@@ -108,11 +136,73 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
           localRef.handleBlur(event);
         }
       };
-
       localRef.handleTouchOutside = handleTouchOutside;
       localRef.handleClickOutside = handleClickOutside;
     }
   }, [combinedRef, containsNode]);
+
+  //TODO: The handleKeydown, onFocus and everything related to the feature of autoSelectOnFocus will be removed after the combobox is implemented
+  useEffect(() => {
+    setFilteredOptions(props.options as any);
+  }, [props.options]);
+
+  const handleKeyDown = useCallback(
+    (event: KeyboardEvent) => {
+      if (inputRef.current && isElementFocused(inputRef.current) && autoSelectOnFocus) {
+        const targetElement = findTargetElement(inputRef.current);
+        if (!targetElement) return;
+
+        if (event.key.length === 1) {
+          if (isFreshFocus) {
+            targetElement.textContent = event.key;
+            setTyping(event.key);
+            setIsFreshFocus(false);
+          } else {
+            targetElement.textContent = typing + event.key;
+            setTyping((prev) => prev + event.key);
+          }
+
+          // Filter options based on new input
+          const filtered = filterOptions(props.options, typing + event.key, props.getOptionLabel, labelKey);
+          setFilteredOptions(filtered);
+          event.preventDefault();
+        }
+      }
+    },
+    [typing, isFreshFocus, props.options, labelKey, props.getOptionLabel, props.onInputChange]
+  );
+
+  useEffect(() => {
+    const currentInput = inputRef.current;
+    if (currentInput) {
+      currentInput.addEventListener('keydown', handleKeyDown);
+    }
+
+    return () => {
+      if (currentInput) {
+        currentInput.removeEventListener('keydown', handleKeyDown);
+      }
+    };
+  }, [handleKeyDown]);
+
+  const handleFocus = useCallback(() => {
+    if (inputRef.current && autoSelectOnFocus) {
+      const selectedDiv = document.querySelector('[data-epo="epo-dropdown-single-value"]');
+
+      if (selectedDiv) {
+        const range = document.createRange();
+        const selection = window.getSelection();
+
+        if (selection) {
+          range.selectNodeContents(selectedDiv);
+          selection.removeAllRanges();
+          selection.addRange(range);
+        }
+
+        setIsFreshFocus(true);
+      }
+    }
+  }, [autoSelectOnFocus]);
 
   const getLabel = React.useCallback(
     ({ option }: Option) => {
@@ -167,7 +257,16 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
     onClose && onClose();
   }, [onClose]);
 
-  const localOverrides = customOverrides(props, isExpanded, positive, icon, css, mountNodeRef, combinedRef);
+  const localOverrides = customOverrides(
+    props,
+    isExpanded,
+    positive,
+    icon,
+    css,
+    mountNodeRef,
+    combinedRef,
+    autoSelectOnFocus
+  );
 
   return (
     <LocaleProvider locale={localeDropdown(props)}>
@@ -188,9 +287,17 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
           onOpen={handleOpen}
           onClose={handleClose}
           overrides={overrides ? mergeOverrides(localOverrides, overrides) : localOverrides}
+          options={filteredOptions}
+          onFocus={(event) => {
+            handleFocus();
+            props.onFocus && props.onFocus(event);
+          }}
+          controlRef={inputRef as ControlRef}
         />
         <span ref={mountNodeRef}></span>
       </div>
     </LocaleProvider>
   );
 });
+
+export default View;

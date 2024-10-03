@@ -105,6 +105,7 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
     if (e.key === 'ArrowDown') {
       e.preventDefault();
       setOpen(true);
+      onOpenCallback && onOpenCallback();
     }
     onKeyDown && onKeyDown(e);
   };
