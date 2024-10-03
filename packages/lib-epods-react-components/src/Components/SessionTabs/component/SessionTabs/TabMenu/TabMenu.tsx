@@ -1,4 +1,5 @@
 import React, { useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { useStyletron } from 'styletron-react';
 import TabMenuButton from '../TabMenuButton/TabMenuButton';
 import {
@@ -10,6 +11,8 @@ import {
   useSensors,
   closestCorners,
   ScreenReaderInstructions,
+  UniqueIdentifier,
+  DragOverlay,
 } from '@dnd-kit/core';
 import {
   SortableContext,
@@ -19,9 +22,8 @@ import {
 } from '@dnd-kit/sortable';
 import { restrictToHorizontalAxis } from '@dnd-kit/modifiers';
 import { CSS } from '@dnd-kit/utilities';
-import { ContextMenu, ContextMenuItem, useContextMenu } from '../../../../Contextmenu';
-import { List } from '../../../../List';
-import ReactFocusLock from 'react-focus-lock';
+import { useContextMenu } from '../../../../Contextmenu';
+import { FloatingContextMenu } from '../../../../Dropdown-button-floating-PoC/Components/FloatingDropdownMenu';
 
 const testId = 'session-tabs';
 
@@ -69,6 +71,10 @@ const _TabMenu = (props) => {
   const sensors = useSensors(mouseSensor, touchSensor, keyboardSensor);
 
   function handleDragStart(event) {
+    const activeElement = document.activeElement as HTMLElement;
+    if (activeElement && typeof activeElement.blur === 'function') {
+      activeElement.blur();
+    }
     props.setActiveDndId(event.active.id);
   }
 
@@ -145,7 +151,8 @@ const _TabMenu = (props) => {
         if (contextMenuOnlyOnActive && itemId !== activeItemId) {
           return;
         }
-        setCurrentContextMenuItem(items.find((item) => item.id === itemId));
+        const selectedItemId = items.find((item) => String(item.id) === String(itemId));
+        setCurrentContextMenuItem(selectedItemId);
         onContextMenu(e);
       }
     }
@@ -223,42 +230,75 @@ const _TabMenu = (props) => {
                 />
               );
             })}
-
-            <ContextMenu {...menuProps} closeOnClick textDisplayMode={'wrapped'} className={'p-0'}>
-              <ReactFocusLock persistentFocus autoFocus returnFocus>
-                <ContextMenuItem>
-                  {currentContextMenuItem && (
-                    <List
-                      size={'compact' as any}
-                      styleListContainer={{ textAlign: 'left' }}
-                      hideFocusRing
-                      items={[
-                        ...(currentContextMenuItem.prependPopoverOptions
-                          ? [...currentContextMenuItem.prependPopoverOptions, { separator: true, disabled: true }]
-                          : []),
-                        ...contextMenuOptions,
-                        ...(currentContextMenuItem.appendPopoverOptions
-                          ? [{ separator: true, disabled: true }, ...currentContextMenuItem.appendPopoverOptions]
-                          : []),
-                      ]}
-                      onItemSelect={(selectedItem: any) => {
-                        if (selectedItem?.item?.actionId === 'rename') {
-                          activateTab(currentContextMenuItem.id);
-                          setCurrentEditingTab(currentContextMenuItem.id);
-                        } else {
-                          onDropdownAction(selectedItem, currentContextMenuItem.id);
-                        }
-                      }}
-                    />
-                  )}
-                </ContextMenuItem>
-              </ReactFocusLock>
-            </ContextMenu>
+            {currentContextMenuItem && (
+              <FloatingContextMenu
+                items={[
+                  ...(currentContextMenuItem.prependPopoverOptions
+                    ? [...currentContextMenuItem.prependPopoverOptions, { separator: true, disabled: true }]
+                    : []),
+                  ...contextMenuOptions,
+                  ...(currentContextMenuItem.appendPopoverOptions
+                    ? [{ separator: true, disabled: true }, ...currentContextMenuItem.appendPopoverOptions]
+                    : []),
+                ]}
+                onClick={(selectedItem: any) => {
+                  if (selectedItem?.item?.actionId === 'rename') {
+                    //const currentContextMenuIndex = items.findIndex((item) => item.id === currentContextMenuItem.id)
+                    // activateTab(currentContextMenuItem.id, currentContextMenuIndex); // TODO: fix bug with tab activation in Ansera
+                    setTimeout(() => {
+                      setCurrentEditingTab(currentContextMenuItem.id);
+                    }, 200);
+                  } else {
+                    onDropdownAction(selectedItem, currentContextMenuItem.id);
+                  }
+                }}
+                menuProps={menuProps}
+                closeContextMenu={closeContextMenu}
+              />
+            )}
           </ul>
         </div>
       </SortableContext>
+      {createPortal(
+        <DragOverlay>{props.activeDndId ? renderSortableItemDragOverlay(props.activeDndId) : null}</DragOverlay>,
+        document.body
+      )}
     </DndContext>
   );
+
+  function renderSortableItemDragOverlay(id: UniqueIdentifier) {
+    const item = items.find((dndItem: any) => dndItem?.id === id);
+    const index = items.indexOf(id);
+    return (
+      <TabMenuRenderer
+        tabIndex={index === 0 ? 'first' : index == items.length - 1 ? 'last' : index}
+        key={id}
+        item={item}
+        isActive={id === activeItemId}
+        isDisabled={item.disabled}
+        activateTab={activateTab}
+        currentEditingTab={currentEditingTab}
+        setCurrentEditingTab={setCurrentEditingTab}
+        onTabRenamed={onTabRenamed}
+        dropdownOptions={dropdownOptions}
+        closeContextMenu={closeContextMenu}
+        callToClose={callToClose}
+        onDropdownAction={onDropdownAction}
+        allowEdit={true}
+        allowDnd={allowDnd}
+        popoverRef={popoverRef}
+        phantom={phantom}
+        size={size}
+        truncateText={truncateText}
+        showOptions={showOptions}
+        makeTabVisible={makeTabVisible}
+        onContextMenu={handleContextMenu}
+        className={className}
+        controlsOnDisabledTabs={controlsOnDisabledTabs}
+        isDragOverlay={true}
+      />
+    );
+  }
 };
 
 const TabMenuRenderer = ({
@@ -285,6 +325,7 @@ const TabMenuRenderer = ({
   onContextMenu,
   className,
   controlsOnDisabledTabs,
+  isDragOverlay = false,
 }) => {
   const [css] = useStyletron();
   const [tabName, setTabName] = useState(item.name);
@@ -429,6 +470,7 @@ const TabMenuRenderer = ({
           callToClose={callToClose}
           className={className}
           controlsOnDisabledTabs={controlsOnDisabledTabs}
+          isDragOverlay={isDragOverlay}
         />
       </li>
     </>

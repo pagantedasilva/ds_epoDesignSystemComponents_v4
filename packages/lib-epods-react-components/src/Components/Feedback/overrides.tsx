@@ -11,9 +11,9 @@ export const overrides = (props): ToastOverrides => {
 
   return {
     Body: {
-      style: ({ $theme }) => {
+      style: () => {
         return {
-          ...snackbarBaseStyle(props.phantom, props.displayBlock, $theme, props.kind),
+          ...snackbarBaseStyle(props.kind, props.phantom, props.displayBlock),
           width: 'auto',
         };
       },

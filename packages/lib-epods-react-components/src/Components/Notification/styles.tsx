@@ -1,60 +1,64 @@
-import { KIND } from './';
-import { borderColor, borderRadius, borderWidth, paddingSize } from '../../Utilities/utils/Theming';
+import { borderColor, borderRadius, paddingSize } from '../../Utilities/utils/Theming';
 import { StyleObject } from 'styletron-standard';
-import React from 'react';
+import { KIND } from './';
 
-export const notificationColor = ($theme, kind?: KIND): StyleObject => {
+export const notificationColor = (kind?: KIND): StyleObject => {
   if (kind === 'positive') {
     return {
-      backgroundColor: $theme.notification.notificationPositiveBackground,
-      ...borderColor($theme.notification.borderColorPositive),
+      backgroundColor: 'var(--epods--notification-background-color-positive)',
+      ...borderColor('var(--epods--notification-border-color-success)'),
     };
   } else if (kind === 'warning') {
     return {
-      backgroundColor: $theme.notification.notificationWarningBackground,
-      ...borderColor($theme.notification.borderColorWarning),
+      backgroundColor: 'var(--epods--notification-background-color-warning)',
+      ...borderColor('var(--epods--notification-border-color-warning)'),
     };
   } else if (kind === 'negative') {
     return {
-      backgroundColor: $theme.notification.notificationNegativeBackground,
-      ...borderColor($theme.notification.borderColorNegative),
+      backgroundColor: 'var(--epods--notification-background-color-error)',
+      ...borderColor('var(--epods--notification-border-color-error)'),
     };
   } else if (kind === 'info') {
     return {
-      backgroundColor: $theme.notification.notificationInfoBackground,
-      ...borderColor($theme.notification.borderColorInfo),
+      backgroundColor: 'var(--epods--notification-background-color-info)',
+      ...borderColor('var(--epods--notification-border-color-info)'),
     };
   } else {
     return {
-      backgroundColor: $theme.notification.notificationNeutralBackground,
-      ...borderColor($theme.notification.borderColorNeutral),
+      backgroundColor: 'var(--epods--notification-background-color-neutral)',
+      ...borderColor('var(--epods--notification-border-color-neutral)'),
     };
   }
 };
 
-export const notificationBaseStyle = ($theme, kind?: KIND, shadow?: boolean): StyleObject => {
+export const notificationBaseStyle = (kind: KIND | undefined, shadow: boolean | undefined, onlyText?: boolean) => {
   return {
-    width: 'fit-content',
-    maxWidth: '369px',
+    width: 'var(--epods--notification-width)',
+    maxWidth: 'var(--epods--notification-maxWidth)',
     fontFamily: 'var(--epods--font-base-semibold)',
     fontSize: 'var(--epods--font-size-p)',
     lineHeight: 'var(--epods--feedback-static-text-line-height)',
-    zIndex: 'var(--epods--zindex-notification)',
-    ...borderWidth('var(--epods--border-width)'),
+    zIndex: 'var(--epods--zindex-notification)' as any,
+    borderTopWidth: 'var(--epods--notification-border-width-top)',
+    borderBottomWidth: 'var(--epods--notification-border-width-bottom)',
+    borderLeftWidth: 'var(--epods--notification-border-width-left)',
+    borderRightWidth: 'var(--epods--notification-border-width-right)',
     borderStyle: 'solid',
     ...borderRadius('var(--epods--border-radius)'),
 
     boxShadow: shadow ? 'var(--epods--box-shadow-forth-bottom)' : 'none',
     ...paddingSize(
-      $theme.notification.notificationBodyPaddingTopBottom,
-      $theme.notification.notificationBodyPaddingRight,
-      $theme.notification.notificationBodyPaddingTopBottom,
-      $theme.notification.notificationBodyPaddingLeft
+      onlyText ? 'var(--epods--notification-body-padding-top-onlyText)' : 'var(--epods--notification-body-padding-top)',
+      'var(--epods--notification-body-padding-right)',
+      onlyText
+        ? 'var(--epods--notification-body-padding-bottom-onlyText)'
+        : 'var(--epods--notification-body-padding-bottom)',
+      'var(--epods--notification-body-padding-left)'
     ),
-    ...notificationColor($theme, kind),
+    ...notificationColor(kind),
 
     '@media screen and (min-width: $epo-laptop-xl2)': {
-      maxWidth: '375px',
+      maxWidth: 'var(--epods--notification-maxWidth)',
     },
   };
 };

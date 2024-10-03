@@ -1,4 +1,5 @@
 import React from 'react';
+import { StyleObject } from 'styletron-react';
 import { BaseCustomProps } from '../../Utilities/types/SharedProps';
 
 export declare const Size: {
@@ -37,6 +38,10 @@ export interface ISharedOwnProps {
    * Add copatibility with reacct-router. as property not working as spected
    */
   to?: string;
+  /**
+   * Add custom styles to the icon if it is defined with iconBefore or iconAfter
+   */
+  iconStyles?: StyleObject;
 }
 
 type ISharedExternalProps = {}; // External libraries props shared between smart and dummy

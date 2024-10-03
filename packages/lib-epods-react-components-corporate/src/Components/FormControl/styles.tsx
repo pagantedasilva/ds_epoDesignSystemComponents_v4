@@ -5,9 +5,9 @@ export const baseOverridenStyles: (props: FormControlProps) => StyleObject = (pr
   const { disabled } = props;
   return {
     color: disabled ? 'var(--epods--color-text-disabled)' : 'var(--epods--color-text-label) ',
-    fontFamily: 'var(--epods--font-base)',
-    fontSize: 'var(--epods--font-size-c5s)',
-    lineHeight: 'var(--epods--line-height-c5s)',
+    fontFamily: 'var(--epods--fcontrol-label-font-family)',
+    fontSize: 'var(--epods--fcontrol-default-label-font-size)',
+    lineHeight: 'var(--epods--fcontrol-default-label-line-height-size)',
     marginBottom: 'var(--epods--space-inset-xxs)',
   };
 };
@@ -35,9 +35,9 @@ export const captionStyles: (props: CaptionProps) => StyleObject = (props) => {
     alignItems: 'center',
     gap: 'var(--epods--space-inset-xxs)',
     color: color(),
-    fontFamily: 'var(--epods--font-base)',
-    fontSize: 'var(--epods--font-size-c6)',
-    lineHeight: 'var(--epods--line-height-c6)',
+    fontFamily: 'var(--epods--fcontrol-caption-font-family)',
+    fontSize: 'var(--epods--fcontrol-default-caption-font-size)',
+    lineHeight: 'var(--epods--fcontrol-default-caption-line-height-size)',
     marginTop: 'var(--epods--space-inset-xxs)',
   };
 };

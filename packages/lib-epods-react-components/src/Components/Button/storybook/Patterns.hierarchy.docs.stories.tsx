@@ -1,9 +1,8 @@
 import React from 'react';
 
-import { Button, ButtonProps } from '..';
-import { Primary, ArgsTable, PRIMARY_STORY } from '@storybook/addon-docs';
+import { Primary } from '@storybook/addon-docs';
+import { Button } from '..';
 import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
-import { TButton } from '..';
 import { Link } from '../../Link';
 
 export default {

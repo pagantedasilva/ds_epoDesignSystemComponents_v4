@@ -13,9 +13,6 @@ export default {
   argTypes: argTypes,
   args: {
     story: 'prod',
-    height: '100px',
-    width: '200px',
-    animation: true,
   },
   parameters: {
     ...Decorator(Primary, ArgsTable, PRIMARY_STORY, examplesJson, infoDescription, argTypes),

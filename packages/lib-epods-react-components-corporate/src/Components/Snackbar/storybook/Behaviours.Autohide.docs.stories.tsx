@@ -1,0 +1,16 @@
+import React from 'react';
+import { Snackbar, FeedbackProps } from '..';
+import { argTypes } from './config/argTypes';
+
+export default {
+  title: 'Overlays/Snackbar/Behaviours/Autohide',
+  component: Snackbar,
+  argTypes: argTypes,
+};
+
+const feedbackLongText = 'Here is a clear explanation of the message props: autohide duration= 10000';
+export const Autohide = ({ ...args }: FeedbackProps) => (
+  <>
+    <Snackbar {...args} text={feedbackLongText} autoHideDuration={10000} kind="info" className="w-100" />
+  </>
+);

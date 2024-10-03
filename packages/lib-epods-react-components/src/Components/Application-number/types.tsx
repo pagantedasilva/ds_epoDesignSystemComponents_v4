@@ -1,4 +1,4 @@
-import * as React from 'react';
+import React from 'react';
 import { IHandlers } from '../Header/types';
 
 type TProcedure = {

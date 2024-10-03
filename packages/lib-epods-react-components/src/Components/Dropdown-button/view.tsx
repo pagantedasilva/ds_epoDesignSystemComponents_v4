@@ -79,6 +79,7 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
     onOpenCallback,
     onClick,
     buttonOverrides,
+    testId = `epo-dropdownpanel`,
     focusInset,
     ...rest
   } = props;
@@ -170,13 +171,13 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 
   const hiddenRender = () => (
     <div
-      data-testid="epo-dropdownpanel"
+      data-testid={testId}
       ref={hiddenRef}
       className={`${props.className} ${css({ display: 'inline-flex' })}`}
       {...props.rootProps}
       {...{
-        'data-epo': `epo-dropdownpanel-${meta.version}`,
-        part: `epo-dropdownpanel-${meta.version}`,
+        'data-epo': `${testId}-${meta.version}`,
+        part: `${testId}-${meta.version}`,
       }}
       style={{ visibility: 'hidden', position: 'absolute', top: -9999, left: -9999 }}
     >

@@ -1,16 +1,35 @@
 /* Popover */
-[data-epo='epo-popover-#{$version}'],
-[data-epo='epo-tooltip-#{$version}'],
-[data-epo='epo-file-number-input-#{$version}'],
-:root ::part(epo-popover-#{$version}),
-:root ::part(epo-tooltip-#{$version}),
-:root ::part(epo-file-number-input-#{$version}) {
-	--epods--popover-text: var(--epods--color-text-inverted);
-	--epods--popover-background: var(--epods--color-bg-overlays);
+[epo-theme='corporate'] [data-epo='epo-popover-#{$version}'],
+[epo-theme='corporate'] [data-epo='epo-tooltip-#{$version}'],
+[epo-theme='corporate'] [data-epo='epo-file-number-input-#{$version}'],
+[epo-theme='corporate'] :root ::part(epo-popover-#{$version}),
+[epo-theme='corporate'] :root ::part(epo-tooltip-#{$version}),
+[epo-theme='corporate'] :root ::part(epo-file-number-input-#{$version}) {
+	--epods--popover-text: var(--epods--color-text-primary);
+	--epods--popover-background: var(--epods--color-corporate-neutral-white);
+
+	--epods--popover-border-color: var(--epods--color-corporate-cool-grey-78);
+	--epods--popover-border-width: 1px;
+	--epods--popover-border-style: solid;
+	--epods--popover-border-inverted-color: var(--epods--color-corporate-cool-grey-78);
+	--epods--popover-border-inverted-width: 1px;
+	--epods--popover-border-inverted-style: solid;
+	--epods--popover-border-arrowWidth: 5px 10px 15px 20px;
+	--epods--popover-arrowSize: 15px;
 
 	--epods--popover-padding: var(--epods--space-inset-s);
 	--epods--popover-fontSize: var(--epods--font-size-p);
 	--epods--popover-lineHeight: 24px;
+
+	--epods--popover-radius: 0px;
+	--epods--popover-large-padding-right: 40px;
+	--epods--popover-large-padding-leftVertical: 16px;
+	--epods--popover-default-padding-right: 40px;
+	--epods--popover-default-padding-leftVertical: 16px;
+	--epods--popover-compact-padding-right: 40px;
+	--epods--popover-compact-padding-leftVertical: 16px;
+	--epods--popover-mini-padding-right: 40px;
+	--epods--popover-mini-padding-leftVertical: 16px;
 
 	--epods--popover-large-font-size: var(--epods--font-size-h4);
 	--epods--popover-default-font-size: var(--epods--font-size-h5);
@@ -28,7 +47,7 @@
 }
 
 // TODO: how can we do this is a nice way? (problem: popover inside drawer)
-[data-baseweb='popover']:not([data-epo='epo-popover']) {
+[epo-theme='corporate'] [data-baseweb='popover']:not([data-epo='epo-popover']) {
 	z-index: var(--epods--zindex-popover);
 
 	/**
@@ -42,10 +61,10 @@
 	/**
 	TOP/BOTTOM/LEFT/RIGHT PADDING SIZE
 	*/
-	--epods--popover-large-padding: var(--epods--space-inset-m);
-	--epods--popover-default-padding: var(--epods--popover-padding);
-	--epods--popover-compact-padding: var(--epods--popover-padding);
-	--epods--popover-mini-padding: var(--epods--popover-padding);
+	--epods--popover-large-padding: 10px;
+	--epods--popover-default-padding: 10px;
+	--epods--popover-compact-padding: 10px;
+	--epods--popover-mini-padding: 10px;
 
 	@media screen and (min-width: $epo-laptop-xl2) {
 		/**
@@ -58,12 +77,12 @@
 	}
 }
 
-div[data-epo='epo-popover-#{$version}'] div[data-baseweb='popover'] {
+[epo-theme='corporate'] div[data-epo="epo-popover-30x"] div[data-baseweb="popover"] {
 	margin: 0 !important;
 	box-shadow: none !important;
 	background: transparent;
 }
 
-div[data-epo='epo-popover-#{$version}'] div[data-baseweb='popover'] ul[data-epo='epo-list-#{$version}'] {
+[epo-theme='corporate'] div[data-epo="epo-popover-30x"] div[data-baseweb="popover"] ul[data-epo="epo-list-30x"] {
 	box-shadow: var(--epods--box-shadow-third-bottom);
 }

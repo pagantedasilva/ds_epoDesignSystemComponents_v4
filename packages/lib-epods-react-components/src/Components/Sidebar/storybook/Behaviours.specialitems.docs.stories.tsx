@@ -26,7 +26,7 @@ export const SpecialOptions = () => {
   const [css] = useStyletron();
 
   function FakeLink({ to, ...rest }: { to: string } & React.ComponentProps<'span'>) {
-    return <span data-to={to} tabIndex={0} {...rest} />;
+    return <span data-to={to} {...rest} />;
   }
 
   return (

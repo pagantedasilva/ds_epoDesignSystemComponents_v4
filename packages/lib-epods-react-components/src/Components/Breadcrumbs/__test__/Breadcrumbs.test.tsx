@@ -1,10 +1,10 @@
-import React from 'react';
-import { render, fireEvent, screen, cleanup } from '@testing-library/react';
+import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { axe, toHaveNoViolations } from 'jest-axe';
+import React from 'react';
 
-import { Breadcrumbs } from '../';
-import { Link } from '../../Link';
+import { Breadcrumbs } from '../..';
 import { wrappedWithTheme } from '../../../Utilities/test/test-utils';
+import { Link } from '../../Link';
 import { IItems } from '../types';
 
 describe('Breadcrumbs component', () => {

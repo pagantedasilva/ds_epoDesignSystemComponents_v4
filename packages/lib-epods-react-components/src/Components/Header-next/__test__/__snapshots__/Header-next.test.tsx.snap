@@ -81,56 +81,48 @@ exports[`Header-next component is rendered 1`] = `
         </div>
       </div>
     </form>
-    <div
+    <button
+      aria-label="open/close global search"
+      class="p-0 h-100 px-l border-0 rounded-0 epo_d2 epo_d3 epo_an epo_bx epo_d4 epo_d5 epo_d6 epo_d7 epo_b7 epo_b9 epo_b8 epo_ak epo_ct epo_d8 epo_d9 epo_da epo_db epo_dc epo_dd epo_de epo_df epo_dg epo_dh epo_di epo_dj epo_dk epo_dl epo_dm epo_dn epo_do epo_dp epo_dq epo_ax epo_dr epo_aw epo_ds epo_bf epo_bg epo_bd epo_be epo_dt epo_du epo_dv epo_c1 epo_dw epo_dx epo_dy epo_dz epo_e0 epo_e1 epo_e2 epo_au epo_e3 epo_ae epo_e4 epo_bq epo_e5 epo_e6 epo_bn epo_al epo_bm epo_bl epo_e7 epo_e8 epo_e9 epo_ea epo_eb"
+      data-baseweb="button"
+      data-epo="epo-button-40x"
+      data-theme="toggle"
       id="bui1__anchor"
-      style="height: 100%; display: inline-flex;"
+      part="epo-button-40x"
+      theme="toggle"
     >
-      <button
-        aria-label="open/close global search"
-        class="p-0 h-100 px-l border-0 rounded-0 epo_d2 epo_d3 epo_an epo_bx epo_d4 epo_d5 epo_d6 epo_d7 epo_b7 epo_b9 epo_b8 epo_ak epo_ct epo_d8 epo_d9 epo_da epo_db epo_dc epo_dd epo_de epo_df epo_dg epo_dh epo_di epo_dj epo_dk epo_dl epo_dm epo_dn epo_do epo_dp epo_dq epo_ax epo_dr epo_aw epo_ds epo_bf epo_bg epo_bd epo_be epo_dt epo_du epo_dv epo_c1 epo_dw epo_dx epo_dy epo_dz epo_e0 epo_e1 epo_e2 epo_au epo_e3 epo_ae epo_e4 epo_bq epo_e5 epo_e6 epo_bn epo_al epo_bm epo_bl epo_e7 epo_e8 epo_e9 epo_ea epo_eb"
-        data-baseweb="button"
-        data-epo="epo-button-40x"
-        data-theme="toggle"
-        part="epo-button-40x"
-        theme="toggle"
+      <div
+        class="epo_ah epo_dp epo_cf"
       >
-        <div
-          class="epo_ah epo_dp epo_cf"
-        >
-          <i
-            aria-hidden="false"
-            class="undefined epo_c5 epo_c6 epo_c7 epo_c8 epo_c9 epo_ca epo_cb epo_cc epo_cf epo_cd epo-icons icon-search"
-            data-testid="search-icon"
-          />
-        </div>
-         
-      </button>
-    </div>
-    <div
+        <i
+          aria-hidden="false"
+          class="undefined epo_c5 epo_c6 epo_c7 epo_c8 epo_c9 epo_ca epo_cb epo_cc epo_cf epo_cd epo-icons icon-search"
+          data-testid="search-icon"
+        />
+      </div>
+       
+    </button>
+    <button
+      aria-label="connectivity status: whatstatus"
+      class="p-0 h-100 px-l border-0 rounded-0 epo_d2 epo_d3 epo_an epo_bx epo_d4 epo_d5 epo_d6 epo_d7 epo_b7 epo_b9 epo_b8 epo_ak epo_ct epo_d8 epo_d9 epo_da epo_db epo_dc epo_dd epo_de epo_df epo_dg epo_dh epo_di epo_dj epo_dk epo_dl epo_dm epo_dn epo_do epo_dp epo_dq epo_ax epo_dr epo_aw epo_ds epo_bf epo_bg epo_bd epo_be epo_dt epo_du epo_dv epo_c1 epo_dw epo_dx epo_dy epo_dz epo_e0 epo_e1 epo_e2 epo_au epo_e3 epo_ae epo_e4 epo_bq epo_e5 epo_e6 epo_bn epo_al epo_bm epo_bl epo_e7 epo_e8 epo_e9 epo_ea epo_eb"
+      data-baseweb="button"
+      data-epo="epo-button-40x"
+      data-theme="toggle"
       id="bui2__anchor"
-      style="height: 100%; display: inline-flex;"
+      part="epo-button-40x"
+      theme="toggle"
     >
-      <button
-        aria-label="connectivity status: whatstatus"
-        class="p-0 h-100 px-l border-0 rounded-0 epo_d2 epo_d3 epo_an epo_bx epo_d4 epo_d5 epo_d6 epo_d7 epo_b7 epo_b9 epo_b8 epo_ak epo_ct epo_d8 epo_d9 epo_da epo_db epo_dc epo_dd epo_de epo_df epo_dg epo_dh epo_di epo_dj epo_dk epo_dl epo_dm epo_dn epo_do epo_dp epo_dq epo_ax epo_dr epo_aw epo_ds epo_bf epo_bg epo_bd epo_be epo_dt epo_du epo_dv epo_c1 epo_dw epo_dx epo_dy epo_dz epo_e0 epo_e1 epo_e2 epo_au epo_e3 epo_ae epo_e4 epo_bq epo_e5 epo_e6 epo_bn epo_al epo_bm epo_bl epo_e7 epo_e8 epo_e9 epo_ea epo_eb"
-        data-baseweb="button"
-        data-epo="epo-button-40x"
-        data-theme="toggle"
-        part="epo-button-40x"
-        theme="toggle"
+      <div
+        class="epo_ah epo_dp epo_cf"
       >
-        <div
-          class="epo_ah epo_dp epo_cf"
-        >
-          <i
-            aria-hidden="false"
-            class="undefined epo_c5 epo_c6 epo_c7 epo_c8 epo_c9 epo_ca epo_cb epo_cc epo_cf epo_cd epo-icons icon-cloud_off"
-            data-testid="cloud_off-icon"
-          />
-        </div>
-         
-      </button>
-    </div>
+        <i
+          aria-hidden="false"
+          class="undefined epo_c5 epo_c6 epo_c7 epo_c8 epo_c9 epo_ca epo_cb epo_cc epo_cf epo_cd epo-icons icon-cloud_off"
+          data-testid="cloud_off-icon"
+        />
+      </div>
+       
+    </button>
     <div
       class="h-100 d-flex align-items-center epo_d2"
       data-epo="epo-dropdownpanel-40x"
@@ -168,193 +160,165 @@ exports[`Header-next component is rendered 1`] = `
       </button>
       <span />
     </div>
-    <div
+    <button
+      aria-label="start/stop voice command"
+      class="p-0 h-100 px-l border-0 rounded-0 epo_d2 epo_d3 epo_an epo_bx epo_d4 epo_d5 epo_d6 epo_d7 epo_b7 epo_b9 epo_b8 epo_ak epo_ct epo_d8 epo_d9 epo_da epo_db epo_dc epo_dd epo_de epo_df epo_dg epo_dh epo_di epo_dj epo_dk epo_dl epo_dm epo_dn epo_do epo_dp epo_dq epo_ax epo_dr epo_aw epo_ds epo_bf epo_bg epo_bd epo_be epo_dt epo_du epo_dv epo_c1 epo_dw epo_dx epo_dy epo_dz epo_e0 epo_e1 epo_e2 epo_au epo_e3 epo_ae epo_e4 epo_bq epo_e5 epo_e6 epo_bn epo_al epo_bm epo_bl epo_e7 epo_e8 epo_e9 epo_ea epo_eb"
+      data-baseweb="button"
+      data-epo="epo-button-40x"
+      data-testid="voiceCommand"
+      data-theme="toggle"
       id="bui4__anchor"
-      style="height: 100%; display: inline-flex;"
+      part="epo-button-40x"
+      theme="toggle"
     >
-      <button
-        aria-label="start/stop voice command"
-        class="p-0 h-100 px-l border-0 rounded-0 epo_d2 epo_d3 epo_an epo_bx epo_d4 epo_d5 epo_d6 epo_d7 epo_b7 epo_b9 epo_b8 epo_ak epo_ct epo_d8 epo_d9 epo_da epo_db epo_dc epo_dd epo_de epo_df epo_dg epo_dh epo_di epo_dj epo_dk epo_dl epo_dm epo_dn epo_do epo_dp epo_dq epo_ax epo_dr epo_aw epo_ds epo_bf epo_bg epo_bd epo_be epo_dt epo_du epo_dv epo_c1 epo_dw epo_dx epo_dy epo_dz epo_e0 epo_e1 epo_e2 epo_au epo_e3 epo_ae epo_e4 epo_bq epo_e5 epo_e6 epo_bn epo_al epo_bm epo_bl epo_e7 epo_e8 epo_e9 epo_ea epo_eb"
-        data-baseweb="button"
-        data-epo="epo-button-40x"
-        data-testid="voiceCommand"
-        data-theme="toggle"
-        part="epo-button-40x"
-        theme="toggle"
+      <div
+        class="epo_ah epo_dp epo_cf"
       >
-        <div
-          class="epo_ah epo_dp epo_cf"
-        >
-          <i
-            aria-hidden="false"
-            class="undefined epo_c5 epo_c6 epo_c7 epo_c8 epo_c9 epo_ca epo_cb epo_cc epo_cf epo_cd epo-icons icon-mic"
-            data-testid="mic-icon"
-          />
-        </div>
-         
-      </button>
-    </div>
-    <div
+        <i
+          aria-hidden="false"
+          class="undefined epo_c5 epo_c6 epo_c7 epo_c8 epo_c9 epo_ca epo_cb epo_cc epo_cf epo_cd epo-icons icon-mic"
+          data-testid="mic-icon"
+        />
+      </div>
+       
+    </button>
+    <button
+      aria-label="switch to dark/light theme"
+      class="p-0 h-100 px-l border-0 rounded-0 epo_d2 epo_d3 epo_an epo_bx epo_d4 epo_d5 epo_d6 epo_d7 epo_b7 epo_b9 epo_b8 epo_ak epo_ct epo_d8 epo_d9 epo_da epo_db epo_dc epo_dd epo_de epo_df epo_dg epo_dh epo_di epo_dj epo_dk epo_dl epo_dm epo_dn epo_do epo_dp epo_dq epo_ax epo_dr epo_aw epo_ds epo_bf epo_bg epo_bd epo_be epo_dt epo_du epo_dv epo_c1 epo_dw epo_dx epo_dy epo_dz epo_e0 epo_e1 epo_e2 epo_au epo_e3 epo_ae epo_e4 epo_bq epo_e5 epo_e6 epo_bn epo_al epo_bm epo_bl epo_e7 epo_e8 epo_e9 epo_ea epo_eb"
+      data-baseweb="button"
+      data-epo="epo-button-40x"
+      data-testid="themeSwitch"
+      data-theme="toggle"
       id="bui5__anchor"
-      style="height: 100%; display: inline-flex;"
+      part="epo-button-40x"
+      theme="toggle"
     >
-      <button
-        aria-label="switch to dark/light theme"
-        class="p-0 h-100 px-l border-0 rounded-0 epo_d2 epo_d3 epo_an epo_bx epo_d4 epo_d5 epo_d6 epo_d7 epo_b7 epo_b9 epo_b8 epo_ak epo_ct epo_d8 epo_d9 epo_da epo_db epo_dc epo_dd epo_de epo_df epo_dg epo_dh epo_di epo_dj epo_dk epo_dl epo_dm epo_dn epo_do epo_dp epo_dq epo_ax epo_dr epo_aw epo_ds epo_bf epo_bg epo_bd epo_be epo_dt epo_du epo_dv epo_c1 epo_dw epo_dx epo_dy epo_dz epo_e0 epo_e1 epo_e2 epo_au epo_e3 epo_ae epo_e4 epo_bq epo_e5 epo_e6 epo_bn epo_al epo_bm epo_bl epo_e7 epo_e8 epo_e9 epo_ea epo_eb"
-        data-baseweb="button"
-        data-epo="epo-button-40x"
-        data-testid="themeSwitch"
-        data-theme="toggle"
-        part="epo-button-40x"
-        theme="toggle"
+      <div
+        class="epo_ah epo_dp epo_cf"
       >
-        <div
-          class="epo_ah epo_dp epo_cf"
-        >
-          <i
-            aria-hidden="false"
-            class="undefined epo_c5 epo_c6 epo_c7 epo_c8 epo_c9 epo_ca epo_cb epo_cc epo_cf epo_cd epo-icons icon-wb_sunny"
-            data-testid="wb_sunny-icon"
-          />
-        </div>
-         
-      </button>
-    </div>
-    <div
+        <i
+          aria-hidden="false"
+          class="undefined epo_c5 epo_c6 epo_c7 epo_c8 epo_c9 epo_ca epo_cb epo_cc epo_cf epo_cd epo-icons icon-wb_sunny"
+          data-testid="wb_sunny-icon"
+        />
+      </div>
+       
+    </button>
+    <button
+      aria-label="second window"
+      class="p-0 h-100 px-l border-0 rounded-0 epo_d2 epo_d3 epo_an epo_bx epo_d4 epo_d5 epo_d6 epo_d7 epo_b7 epo_b9 epo_b8 epo_ak epo_ct epo_d8 epo_d9 epo_da epo_db epo_dc epo_dd epo_de epo_df epo_dg epo_dh epo_di epo_dj epo_dk epo_dl epo_dm epo_dn epo_do epo_dp epo_dq epo_ax epo_dr epo_aw epo_ds epo_bf epo_bg epo_bd epo_be epo_dt epo_du epo_dv epo_c1 epo_dw epo_dx epo_dy epo_dz epo_e0 epo_e1 epo_e2 epo_au epo_e3 epo_ae epo_e4 epo_bq epo_e5 epo_e6 epo_bn epo_al epo_bm epo_bl epo_e7 epo_e8 epo_e9 epo_ea epo_eb"
+      data-baseweb="button"
+      data-epo="epo-button-40x"
+      data-testid="secondWindow"
+      data-theme="toggle"
       id="bui6__anchor"
-      style="height: 100%; display: inline-flex;"
+      part="epo-button-40x"
+      theme="toggle"
     >
-      <button
-        aria-label="second window"
-        class="p-0 h-100 px-l border-0 rounded-0 epo_d2 epo_d3 epo_an epo_bx epo_d4 epo_d5 epo_d6 epo_d7 epo_b7 epo_b9 epo_b8 epo_ak epo_ct epo_d8 epo_d9 epo_da epo_db epo_dc epo_dd epo_de epo_df epo_dg epo_dh epo_di epo_dj epo_dk epo_dl epo_dm epo_dn epo_do epo_dp epo_dq epo_ax epo_dr epo_aw epo_ds epo_bf epo_bg epo_bd epo_be epo_dt epo_du epo_dv epo_c1 epo_dw epo_dx epo_dy epo_dz epo_e0 epo_e1 epo_e2 epo_au epo_e3 epo_ae epo_e4 epo_bq epo_e5 epo_e6 epo_bn epo_al epo_bm epo_bl epo_e7 epo_e8 epo_e9 epo_ea epo_eb"
-        data-baseweb="button"
-        data-epo="epo-button-40x"
-        data-testid="secondWindow"
-        data-theme="toggle"
-        part="epo-button-40x"
-        theme="toggle"
+      <div
+        class="epo_ah epo_dp epo_cf"
       >
-        <div
-          class="epo_ah epo_dp epo_cf"
-        >
-          <i
-            aria-hidden="false"
-            class="undefined epo_c5 epo_c6 epo_c7 epo_c8 epo_c9 epo_ca epo_cb epo_cc epo_cf epo_cd epo-icons icon-window_expand"
-            data-testid="window_expand-icon"
-          />
-        </div>
-         
-      </button>
-    </div>
+        <i
+          aria-hidden="false"
+          class="undefined epo_c5 epo_c6 epo_c7 epo_c8 epo_c9 epo_ca epo_cb epo_cc epo_cf epo_cd epo-icons icon-window_expand"
+          data-testid="window_expand-icon"
+        />
+      </div>
+       
+    </button>
     <div
       class="h-100"
     >
-      <div
+      <button
+        aria-label="keyboard shortcut"
+        class="p-0 h-100 px-l border-0 rounded-0 epo_d2 epo_d3 epo_an epo_bx epo_d4 epo_d5 epo_d6 epo_d7 epo_b7 epo_b9 epo_b8 epo_ak epo_ct epo_d8 epo_d9 epo_da epo_db epo_dc epo_dd epo_de epo_df epo_dg epo_dh epo_di epo_dj epo_dk epo_dl epo_dm epo_dn epo_do epo_dp epo_dq epo_ax epo_dr epo_aw epo_ds epo_bf epo_bg epo_bd epo_be epo_dt epo_du epo_dv epo_c1 epo_dw epo_dx epo_dy epo_dz epo_e0 epo_e1 epo_e2 epo_au epo_e3 epo_ae epo_e4 epo_bq epo_e5 epo_e6 epo_bn epo_al epo_bm epo_bl epo_e7 epo_e8 epo_e9 epo_ea epo_eb"
+        data-baseweb="button"
+        data-epo="epo-button-40x"
+        data-testid="keyboardShortcut"
+        data-theme="toggle"
         id="bui7__anchor"
-        style="height: 100%; display: inline-flex;"
+        part="epo-button-40x"
+        theme="toggle"
       >
-        <button
-          aria-label="keyboard shortcut"
-          class="p-0 h-100 px-l border-0 rounded-0 epo_d2 epo_d3 epo_an epo_bx epo_d4 epo_d5 epo_d6 epo_d7 epo_b7 epo_b9 epo_b8 epo_ak epo_ct epo_d8 epo_d9 epo_da epo_db epo_dc epo_dd epo_de epo_df epo_dg epo_dh epo_di epo_dj epo_dk epo_dl epo_dm epo_dn epo_do epo_dp epo_dq epo_ax epo_dr epo_aw epo_ds epo_bf epo_bg epo_bd epo_be epo_dt epo_du epo_dv epo_c1 epo_dw epo_dx epo_dy epo_dz epo_e0 epo_e1 epo_e2 epo_au epo_e3 epo_ae epo_e4 epo_bq epo_e5 epo_e6 epo_bn epo_al epo_bm epo_bl epo_e7 epo_e8 epo_e9 epo_ea epo_eb"
-          data-baseweb="button"
-          data-epo="epo-button-40x"
-          data-testid="keyboardShortcut"
-          data-theme="toggle"
-          part="epo-button-40x"
-          theme="toggle"
+        <div
+          class="epo_ah epo_dp epo_cf"
         >
-          <div
-            class="epo_ah epo_dp epo_cf"
-          >
-            <i
-              aria-hidden="false"
-              class="undefined epo_c5 epo_c6 epo_c7 epo_c8 epo_c9 epo_ca epo_cb epo_cc epo_cf epo_cd epo-icons icon-keyboard"
-              data-testid="keyboard-icon"
-            />
-          </div>
-           
-        </button>
-      </div>
+          <i
+            aria-hidden="false"
+            class="undefined epo_c5 epo_c6 epo_c7 epo_c8 epo_c9 epo_ca epo_cb epo_cc epo_cf epo_cd epo-icons icon-keyboard"
+            data-testid="keyboard-icon"
+          />
+        </div>
+         
+      </button>
        
     </div>
-    <div
+    <button
+      aria-label="settings"
+      class="p-0 h-100 px-l border-0 rounded-0 epo_d2 epo_d3 epo_an epo_bx epo_d4 epo_d5 epo_d6 epo_d7 epo_b7 epo_b9 epo_b8 epo_ak epo_ct epo_d8 epo_d9 epo_da epo_db epo_dc epo_dd epo_de epo_df epo_dg epo_dh epo_di epo_dj epo_dk epo_dl epo_dm epo_dn epo_do epo_dp epo_dq epo_ax epo_dr epo_aw epo_ds epo_bf epo_bg epo_bd epo_be epo_dt epo_du epo_dv epo_c1 epo_dw epo_dx epo_dy epo_dz epo_e0 epo_e1 epo_e2 epo_au epo_e3 epo_ae epo_e4 epo_bq epo_e5 epo_e6 epo_bn epo_al epo_bm epo_bl epo_e7 epo_e8 epo_e9 epo_ea epo_eb"
+      data-baseweb="button"
+      data-epo="epo-button-40x"
+      data-testid="settings"
+      data-theme="toggle"
       id="bui8__anchor"
-      style="height: 100%; display: inline-flex;"
+      part="epo-button-40x"
+      theme="toggle"
     >
-      <button
-        aria-label="settings"
-        class="p-0 h-100 px-l border-0 rounded-0 epo_d2 epo_d3 epo_an epo_bx epo_d4 epo_d5 epo_d6 epo_d7 epo_b7 epo_b9 epo_b8 epo_ak epo_ct epo_d8 epo_d9 epo_da epo_db epo_dc epo_dd epo_de epo_df epo_dg epo_dh epo_di epo_dj epo_dk epo_dl epo_dm epo_dn epo_do epo_dp epo_dq epo_ax epo_dr epo_aw epo_ds epo_bf epo_bg epo_bd epo_be epo_dt epo_du epo_dv epo_c1 epo_dw epo_dx epo_dy epo_dz epo_e0 epo_e1 epo_e2 epo_au epo_e3 epo_ae epo_e4 epo_bq epo_e5 epo_e6 epo_bn epo_al epo_bm epo_bl epo_e7 epo_e8 epo_e9 epo_ea epo_eb"
-        data-baseweb="button"
-        data-epo="epo-button-40x"
-        data-testid="settings"
-        data-theme="toggle"
-        part="epo-button-40x"
-        theme="toggle"
+      <div
+        class="epo_ah epo_dp epo_cf"
       >
-        <div
-          class="epo_ah epo_dp epo_cf"
-        >
-          <i
-            aria-hidden="false"
-            class="undefined epo_c5 epo_c6 epo_c7 epo_c8 epo_c9 epo_ca epo_cb epo_cc epo_cf epo_cd epo-icons icon-settings"
-            data-testid="settings-icon"
-          />
-        </div>
-         
-      </button>
-    </div>
-    <div
+        <i
+          aria-hidden="false"
+          class="undefined epo_c5 epo_c6 epo_c7 epo_c8 epo_c9 epo_ca epo_cb epo_cc epo_cf epo_cd epo-icons icon-settings"
+          data-testid="settings-icon"
+        />
+      </div>
+       
+    </button>
+    <button
+      aria-label="help"
+      class="p-0 h-100 px-l border-0 rounded-0 epo_d2 epo_d3 epo_an epo_bx epo_d4 epo_d5 epo_d6 epo_d7 epo_b7 epo_b9 epo_b8 epo_ak epo_ct epo_d8 epo_d9 epo_da epo_db epo_dc epo_dd epo_de epo_df epo_dg epo_dh epo_di epo_dj epo_dk epo_dl epo_dm epo_dn epo_do epo_dp epo_dq epo_ax epo_dr epo_aw epo_ds epo_bf epo_bg epo_bd epo_be epo_dt epo_du epo_dv epo_c1 epo_dw epo_dx epo_dy epo_dz epo_e0 epo_e1 epo_e2 epo_au epo_e3 epo_ae epo_e4 epo_bq epo_e5 epo_e6 epo_bn epo_al epo_bm epo_bl epo_e7 epo_e8 epo_e9 epo_ea epo_eb"
+      data-baseweb="button"
+      data-epo="epo-button-40x"
+      data-testid="help"
+      data-theme="toggle"
       id="bui9__anchor"
-      style="height: 100%; display: inline-flex;"
+      part="epo-button-40x"
+      theme="toggle"
     >
-      <button
-        aria-label="help"
-        class="p-0 h-100 px-l border-0 rounded-0 epo_d2 epo_d3 epo_an epo_bx epo_d4 epo_d5 epo_d6 epo_d7 epo_b7 epo_b9 epo_b8 epo_ak epo_ct epo_d8 epo_d9 epo_da epo_db epo_dc epo_dd epo_de epo_df epo_dg epo_dh epo_di epo_dj epo_dk epo_dl epo_dm epo_dn epo_do epo_dp epo_dq epo_ax epo_dr epo_aw epo_ds epo_bf epo_bg epo_bd epo_be epo_dt epo_du epo_dv epo_c1 epo_dw epo_dx epo_dy epo_dz epo_e0 epo_e1 epo_e2 epo_au epo_e3 epo_ae epo_e4 epo_bq epo_e5 epo_e6 epo_bn epo_al epo_bm epo_bl epo_e7 epo_e8 epo_e9 epo_ea epo_eb"
-        data-baseweb="button"
-        data-epo="epo-button-40x"
-        data-testid="help"
-        data-theme="toggle"
-        part="epo-button-40x"
-        theme="toggle"
+      <div
+        class="epo_ah epo_dp epo_cf"
       >
-        <div
-          class="epo_ah epo_dp epo_cf"
-        >
-          <i
-            aria-hidden="false"
-            class="undefined epo_c5 epo_c6 epo_c7 epo_c8 epo_c9 epo_ca epo_cb epo_cc epo_cf epo_cd epo-icons icon-help"
-            data-testid="help-icon"
-          />
-        </div>
-         
-      </button>
-    </div>
-    <div
+        <i
+          aria-hidden="false"
+          class="undefined epo_c5 epo_c6 epo_c7 epo_c8 epo_c9 epo_ca epo_cb epo_cc epo_cf epo_cd epo-icons icon-help"
+          data-testid="help-icon"
+        />
+      </div>
+       
+    </button>
+    <button
+      aria-label="global navigation"
+      class="p-0 h-100 px-l border-0 rounded-0 epo_d2 epo_d3 epo_an epo_bx epo_d4 epo_d5 epo_d6 epo_d7 epo_b7 epo_b9 epo_b8 epo_ak epo_ct epo_d8 epo_d9 epo_da epo_db epo_dc epo_dd epo_de epo_df epo_dg epo_dh epo_di epo_dj epo_dk epo_dl epo_dm epo_dn epo_do epo_dp epo_dq epo_ax epo_dr epo_aw epo_ds epo_bf epo_bg epo_bd epo_be epo_dt epo_du epo_dv epo_c1 epo_dw epo_dx epo_dy epo_dz epo_e0 epo_e1 epo_e2 epo_au epo_e3 epo_ae epo_e4 epo_bq epo_e5 epo_e6 epo_bn epo_al epo_bm epo_bl epo_e7 epo_e8 epo_e9 epo_ea epo_eb"
+      data-baseweb="button"
+      data-epo="epo-button-40x"
+      data-testid="global-navigation"
+      data-theme="toggle"
       id="bui10__anchor"
-      style="height: 100%; display: inline-flex;"
+      part="epo-button-40x"
+      theme="toggle"
     >
-      <button
-        aria-label="global navigation"
-        class="p-0 h-100 px-l border-0 rounded-0 epo_d2 epo_d3 epo_an epo_bx epo_d4 epo_d5 epo_d6 epo_d7 epo_b7 epo_b9 epo_b8 epo_ak epo_ct epo_d8 epo_d9 epo_da epo_db epo_dc epo_dd epo_de epo_df epo_dg epo_dh epo_di epo_dj epo_dk epo_dl epo_dm epo_dn epo_do epo_dp epo_dq epo_ax epo_dr epo_aw epo_ds epo_bf epo_bg epo_bd epo_be epo_dt epo_du epo_dv epo_c1 epo_dw epo_dx epo_dy epo_dz epo_e0 epo_e1 epo_e2 epo_au epo_e3 epo_ae epo_e4 epo_bq epo_e5 epo_e6 epo_bn epo_al epo_bm epo_bl epo_e7 epo_e8 epo_e9 epo_ea epo_eb"
-        data-baseweb="button"
-        data-epo="epo-button-40x"
-        data-testid="global-navigation"
-        data-theme="toggle"
-        part="epo-button-40x"
-        theme="toggle"
+      <div
+        class="epo_ah epo_dp epo_cf"
       >
-        <div
-          class="epo_ah epo_dp epo_cf"
-        >
-          <i
-            aria-hidden="false"
-            class="undefined epo_c5 epo_c6 epo_c7 epo_c8 epo_c9 epo_ca epo_cb epo_cc epo_cf epo_cd epo-icons icon-apps"
-            data-testid="apps-icon"
-          />
-        </div>
-         
-      </button>
-    </div>
+        <i
+          aria-hidden="false"
+          class="undefined epo_c5 epo_c6 epo_c7 epo_c8 epo_c9 epo_ca epo_cb epo_cc epo_cf epo_cd epo-icons icon-apps"
+          data-testid="apps-icon"
+        />
+      </div>
+       
+    </button>
     <button
       class="h-100 px-l border-0 rounded-0 epo_d2 epo_d3 epo_an epo_bx epo_d4 epo_d5 epo_d6 epo_d7 epo_b7 epo_b9 epo_b8 epo_ak epo_ct epo_d8 epo_d9 epo_da epo_db epo_dc epo_dd epo_de epo_df epo_dg epo_dh epo_di epo_dj epo_dk epo_dl epo_dm epo_dn epo_do epo_dp epo_dq epo_ax epo_dr epo_aw epo_ds epo_bf epo_bg epo_bd epo_be epo_dt epo_du epo_en epo_eo epo_dw epo_dx epo_dy epo_dz epo_e0 epo_e1 epo_e2 epo_au epo_e3 epo_ae epo_e4 epo_bq epo_eu epo_e6 epo_bn epo_al epo_bm epo_bl epo_e7 epo_e8 epo_e9 epo_ea epo_eb"
       data-baseweb="button"

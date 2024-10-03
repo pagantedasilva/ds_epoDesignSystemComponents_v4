@@ -1,9 +1,6 @@
-import { Style } from '@epo/epods-svg-icons/lib/Icons/Style'; // theme
-import { ViewCompact } from '@epo/epods-svg-icons/lib/Icons/ViewCompact'; // patterns
-import { Transform } from '@epo/epods-svg-icons/lib/Icons/Transform'; // Variants
-import { Sitemap } from '@epo/epods-svg-icons/lib/Icons/Sitemap'; // STATUS
-import { ButtonGroupOverrides } from './DocsOverrides';
 import React from 'react';
+import { ViewCompact } from '@epo/epods-svg-icons/lib/Icons/ViewCompact';
+import { ButtonGroupOverrides } from './DocsOverrides';
 
 export const infoDescription = {
   name: 'RadioGroup',
@@ -59,8 +56,8 @@ export const examplesJson = [
     icon: ({ size, color }: any) => <ViewCompact size={size} color={color} />,
     examples: [
       {
-        title: 'Submenus',
-        storyId: 'navigation-sidebar-patterns-submenus--submenus',
+        title: 'Split option',
+        storyId: 'navigation-sidebar-patterns-split-option--split-option',
         cols: 'col-md-12',
         tags: [
           { label: 'Pattern', theme: 'info' },
@@ -69,8 +66,8 @@ export const examplesJson = [
         ],
       },
       {
-        title: 'NestedSubmenus',
-        storyId: 'navigation-sidebar-patterns-submenus--nested-submenus',
+        title: 'Nested submenus',
+        storyId: 'navigation-sidebar-patterns-nestedsubmenus--nested-submenus',
         cols: 'col-md-12',
         tags: [
           { label: 'Pattern', theme: 'info' },
@@ -80,7 +77,7 @@ export const examplesJson = [
       },
       {
         title: 'Connected item',
-        storyId: 'navigation-sidebar-patterns-connected-items--submenus',
+        storyId: 'navigation-sidebar-patterns-connected-items--connected-items',
         cols: 'col-md-12',
         tags: [
           { label: 'Pattern', theme: 'info' },

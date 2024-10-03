@@ -1,6 +1,6 @@
+import { ArgsTable, PRIMARY_STORY, Primary } from '@storybook/addon-docs';
 import React from 'react';
 import { SplitButton } from '..';
-import { ArgsTable, PRIMARY_STORY, Primary } from '@storybook/addon-docs';
 import { Decorator } from '../../../Utilities/Storybook/DocsDecorator';
 import { examplesJson, infoDescription } from './config/DocsConfig';
 import { argTypes } from './config/argTypes';

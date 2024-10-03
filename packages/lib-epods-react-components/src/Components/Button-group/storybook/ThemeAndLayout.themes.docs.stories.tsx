@@ -2,7 +2,6 @@ import React from 'react';
 
 import { ButtonGroup } from '..';
 import { Button } from '../../Button';
-import { FormControl } from '../../Form-control';
 
 export default {
   title: 'Basics/ButtonGroup/ThemeAndLayout/Themes',
@@ -12,8 +11,7 @@ export default {
   },
   argTypes: {},
   parameters: {
-    docs: {
-    },
+    docs: {},
   },
 };
 
@@ -36,59 +34,54 @@ export const Themes = () => {
   };
   return (
     <>
-      <FormControl label="Primary:">
-        <ButtonGroup
-          id="primary"
-          mode={'checkbox'}
-          theme="primary"
-          onClick={(_event: any, index: any) => onClickHandle(_event, index)}
-          selected={selected}
-        >
-          <Button>Button</Button>
-          <Button iconBefore="mode_edit">Button</Button>
-          <Button iconAfter="mode_edit">Button</Button>
-          <Button iconBefore="mode_edit"></Button>
-        </ButtonGroup>
-      </FormControl>
-      <FormControl label="Secondary:">
-        <ButtonGroup
-          mode={'checkbox'}
-          theme="secondary"
-          onClick={(_event: any, index: any) => onClickHandle(_event, index)}
-          selected={selected}
-        >
-          <Button>Button</Button>
-          <Button iconBefore="mode_edit">Button</Button>
-          <Button iconAfter="mode_edit">Button</Button>
-          <Button iconBefore="mode_edit" aria-label="edit"></Button>
-        </ButtonGroup>
-      </FormControl>
-      <FormControl label="Tertiary:">
-        <ButtonGroup
-          mode={'checkbox'}
-          theme={'tertiary'}
-          onClick={(_event: any, index: any) => onClickHandle(_event, index)}
-          selected={selected}
-        >
-          <Button>Button</Button>
-          <Button iconBefore="mode_edit">Button</Button>
-          <Button iconAfter="mode_edit">Button</Button>
-          <Button aria-hidden="true" iconBefore="mode_edit"></Button>
-        </ButtonGroup>
-      </FormControl>
-      <FormControl label="Toggle:">
-        <ButtonGroup
-          mode={'checkbox'}
-          theme="toggle"
-          onClick={(_event: any, index: any) => onClickHandle(_event, index)}
-          selected={selected}
-        >
-          <Button>Button</Button>
-          <Button iconBefore="mode_edit">Button</Button>
-          <Button iconAfter="mode_edit">Button</Button>
-          <Button aria-hidden="true" iconBefore="mode_edit"></Button>
-        </ButtonGroup>
-      </FormControl>
+      <ButtonGroup
+        id="primary"
+        mode={'checkbox'}
+        theme="primary"
+        onClick={(_event: any, index: any) => onClickHandle(_event, index)}
+        selected={selected}
+      >
+        <Button>Button</Button>
+        <Button iconBefore="mode_edit">Button</Button>
+        <Button iconAfter="mode_edit">Button</Button>
+        <Button iconBefore="mode_edit"></Button>
+      </ButtonGroup>
+      <br />
+      <ButtonGroup
+        mode={'checkbox'}
+        theme="secondary"
+        onClick={(_event: any, index: any) => onClickHandle(_event, index)}
+        selected={selected}
+      >
+        <Button>Button</Button>
+        <Button iconBefore="mode_edit">Button</Button>
+        <Button iconAfter="mode_edit">Button</Button>
+        <Button iconBefore="mode_edit" aria-label="edit"></Button>
+      </ButtonGroup>
+      <br />
+      <ButtonGroup
+        mode={'checkbox'}
+        theme={'tertiary'}
+        onClick={(_event: any, index: any) => onClickHandle(_event, index)}
+        selected={selected}
+      >
+        <Button>Button</Button>
+        <Button iconBefore="mode_edit">Button</Button>
+        <Button iconAfter="mode_edit">Button</Button>
+        <Button aria-hidden="true" iconBefore="mode_edit"></Button>
+      </ButtonGroup>
+      <br />
+      <ButtonGroup
+        mode={'checkbox'}
+        theme="toggle"
+        onClick={(_event: any, index: any) => onClickHandle(_event, index)}
+        selected={selected}
+      >
+        <Button>Button</Button>
+        <Button iconBefore="mode_edit">Button</Button>
+        <Button iconAfter="mode_edit">Button</Button>
+        <Button aria-hidden="true" iconBefore="mode_edit"></Button>
+      </ButtonGroup>
     </>
   );
 };

@@ -1,4 +1,5 @@
 import React from 'react';
+import meta from '../../meta-data.json';
 import { getBaseCustomProps, getFormCustomProps } from '../../Utilities/types/SharedProps';
 import { getHTMLAttributes } from '../../Utilities/utils/Funtions/data-aria-attrs';
 import { MIcon } from '../Icon';
@@ -10,7 +11,6 @@ import {
   CheckboxLabel,
   CheckboxRoot,
 } from './styles';
-import meta from '../../meta-data.json';
 
 export const overrides = (props) => {
   const HTMLAttrs = getHTMLAttributes(props);

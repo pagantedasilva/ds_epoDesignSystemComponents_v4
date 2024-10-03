@@ -31,7 +31,7 @@ const FIRST_CHILD = [
       </span>
     ),
   },
-  { divider: true },
+  { separator: true, disabled: true },
   { id: '11', label: 'You have to update the style' },
   { id: '12', label: '..and then the overrides props' },
   { id: '13', label: 'with a custom component' },

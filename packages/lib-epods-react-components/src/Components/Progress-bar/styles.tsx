@@ -19,6 +19,7 @@ export const barStyle = (props): StyleObject => {
     sizeBar = barLargeStyle();
   }
   return {
+    borderRadius: 'var(--epods--progressbar-trackbar-radius)',
     backgroundColor: 'var(--epods--progressbar-trackbar-bg)',
     ...sizeBar,
   };
@@ -39,15 +40,16 @@ export const barLabelStyle = (): StyleObject => {
   };
 };
 
-export const barProgressLargeStyle = (value: number, showLabel?: boolean): StyleObject => {
+export const barProgressLargeStyle = (value: any, showLabel: boolean | undefined, outsideLabel?: boolean) => {
   return {
     color: 'var(--epods--progressbar-large-label-color)',
     position: 'relative',
+    borderRadius: 'var(--epods--progressbar-trackbar-radius)',
     ':after': {
       fontFamily: 'var(--epods--font-base)',
       fontSize: 'var(--epods--progressbar-label-size)',
       position: 'absolute',
-      content: showLabel && value > 5 ? `"${value}%"` : '',
+      content: showLabel && !outsideLabel && value > 5 ? `"${value}%"` : '',
       right: '9px',
       lineHeight: 'var(--epods--progressbar-size-large-height)',
     },

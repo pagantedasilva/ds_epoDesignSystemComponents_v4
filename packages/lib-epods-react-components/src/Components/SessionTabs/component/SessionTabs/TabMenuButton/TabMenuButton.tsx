@@ -1,10 +1,10 @@
-import React, { useEffect } from 'react';
-import { SessionTab } from '../SessionTab/SessionTab';
-import { Input, DropdownButton } from '../../../../../Components';
 import { useStyletron } from 'baseui';
+import React, { useEffect } from 'react';
+import { Input } from '../../../../../Components';
 import { focusRingInset } from '../../../../../Themes/base/focusRing';
-import { FloatingDropdownMenu } from '../../../../Dropdown-button-floating-PoC/Components/FloatingDropdownMenu';
 import { Button } from '../../../../Button';
+import { FloatingDropdownMenu } from '../../../../Dropdown-button-floating-PoC/Components/FloatingDropdownMenu';
+import { SessionTab } from '../SessionTab/SessionTab';
 
 export interface TabMenuButtonProps {
   name: string;
@@ -33,6 +33,7 @@ export interface TabMenuButtonProps {
   closeContextMenu?: any;
   className?: string;
   controlsOnDisabledTabs: boolean;
+  isDragOverlay: boolean;
 }
 
 const SESS_TITLE_MAX_LEN = 35;
@@ -65,6 +66,7 @@ const TabMenuButton: React.FC<TabMenuButtonProps> = ({
   closeContextMenu,
   className,
   controlsOnDisabledTabs,
+  isDragOverlay,
 }) => {
   const [css, theme] = useStyletron();
 
@@ -84,6 +86,7 @@ const TabMenuButton: React.FC<TabMenuButtonProps> = ({
       edit={isTabEditing}
       phantom={phantom}
       className={className}
+      isDragOverlay={isDragOverlay}
     >
       <div
         className={css({
@@ -111,7 +114,7 @@ const TabMenuButton: React.FC<TabMenuButtonProps> = ({
             onKeyDown={handleInput}
             id={`${testId}-input-${id}`}
             clearTooltipPlacement={tabIndex === 'last' ? 'left' : 'right'}
-            className={css({ maxWidth: '150px' })}
+            className={css({ maxWidth: truncateText ? '150px' : undefined })}
           />
         ) : (
           <span

@@ -1,8 +1,8 @@
 import {
   BreadcrumbsStylesListItems,
   breadcrumbsBaseStyle,
-  breadcrumbsSeparatorStyle,
   BreadcrumbsStylesList,
+  breadcrumbsSeparatorStyle,
 } from './styles';
 import { ISmartProps } from './types';
 import { getBaseCustomProps } from '../../Utilities/types/SharedProps';
@@ -13,17 +13,17 @@ export const overrides = (props: ISmartProps) => {
   return {
     ListItem: {
       style: () => {
-        return { ...BreadcrumbsStylesListItems() };
+        return { ...BreadcrumbsStylesListItems };
       },
     },
     List: {
       style: () => {
-        return { ...BreadcrumbsStylesList() };
+        return { ...BreadcrumbsStylesList };
       },
     },
     Root: {
       style: () => {
-        return { ...breadcrumbsBaseStyle() };
+        return { ...breadcrumbsBaseStyle };
       },
       props: {
         ...rest,
@@ -33,8 +33,8 @@ export const overrides = (props: ISmartProps) => {
       },
     },
     Separator: {
-      style: ({ $theme }: any) => {
-        return { ...breadcrumbsSeparatorStyle($theme) };
+      style: () => {
+        return { ...breadcrumbsSeparatorStyle };
       },
     },
     Icon: {

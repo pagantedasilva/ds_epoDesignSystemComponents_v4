@@ -1,43 +1,32 @@
-import { getBaseCustomProps } from '../../Utilities/types/SharedProps';
-import { getHTMLAttributes } from '../../Utilities/utils/Funtions/data-aria-attrs';
 import meta from '../../meta-data.json';
 import { TooltipProps } from './';
-import { tooltipArrow, tooltipBaseStyle, tooltipBody } from './styles';
+import { commonTooltipArrowOverrides, commonTooltipBodyOverrides, commonTooltipInnerOverrides } from './styles';
 
-export const overrides = (props: TooltipProps) => {
-  const HTMLAttrs = getHTMLAttributes(props);
-  return {
-    Inner: {
-      props: {
-        'data-epo': `epo-tooltip-${meta.version}`,
-        part: `epo-tooltip-${meta.version}`,
-        className: props.className,
-        ...HTMLAttrs.dataProps,
-        ...HTMLAttrs.ariaProps,
-        ...getBaseCustomProps(props),
-        id: props.id,
-        onHover: (e: any) => {
-          e.stopPropagation();
-        },
-      },
-      style: () => {
-        return {
-          ...tooltipBaseStyle(props),
-        };
+export const overrides = (props: TooltipProps) => ({
+  Body: {
+    props: {
+      'data-epo': `epo-tooltip-${meta.version}`,
+      part: `epo-tooltip-${meta.version}`,
+      className: props.className,
+    },
+    style: () => {
+      return { ...commonTooltipBodyOverrides };
+    },
+  },
+  Inner: {
+    props: {
+      id: props.id,
+      onHover: (e: any) => {
+        e.stopPropagation();
       },
     },
-    Body: {
-      style: () => {
-        return { ...tooltipBody() };
-      },
+    style: () => {
+      return { ...commonTooltipInnerOverrides(props.size) };
     },
-
-    Arrow: {
-      style: () => {
-        return {
-          ...tooltipArrow(),
-        };
-      },
+  },
+  Arrow: {
+    style: () => {
+      return { ...commonTooltipArrowOverrides };
     },
-  };
-};
+  },
+});

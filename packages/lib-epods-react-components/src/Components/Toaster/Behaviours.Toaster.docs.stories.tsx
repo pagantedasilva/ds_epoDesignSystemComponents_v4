@@ -1,10 +1,9 @@
-import React, { useState } from 'react';
+import React from 'react';
 
-import { Feedback, IPropTypes } from '../Feedback/storybook/FeedbackDoc';
 import { getStorybookBaseTableConfig } from '../../Utilities/types/SharedProps';
 import { Button } from '../Button';
-import { Feedback as _Feedback, FeedbackProps } from '../Feedback';
-import { toaster, ToasterContainer, feedbackOverrides } from '../Feedback';
+import { feedbackOverrides, FeedbackProps, toaster, ToasterContainer } from '../Feedback';
+import { Feedback } from '../Feedback/storybook/FeedbackDoc';
 
 export default {
   title: 'Experimental/Toaster Demo',

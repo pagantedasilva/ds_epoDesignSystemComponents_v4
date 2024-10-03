@@ -1,7 +1,7 @@
 /* eslint-disable no-script-url */
 import React from 'react';
 
-import { Breadcrumbs as DSBreadcrumbs } from '..';
+import { Breadcrumbs as DSBreadcrumbs } from '../..';
 import { MIcon } from '../../Icon';
 import { Link } from '../../Link';
 

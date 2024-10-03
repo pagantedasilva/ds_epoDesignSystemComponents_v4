@@ -1,5 +1,5 @@
-import { Style } from '@epo/epods-svg-icons/lib/Icons/Style'; // theme
 import React from 'react';
+import { MIcon } from '../../../Icon';
 
 export const infoDescription = {
   name: 'Application number',
@@ -19,69 +19,108 @@ export const infoDescription = {
 export const examplesJson = [
   {
     group: 'Theme and layout',
-    icon: ({ size, color }: any) => <Style size={size} color={color} />,
+    icon: ({ size, color }: any) => <MIcon icon="style" size={size} color={color} />,
     examples: [
       {
-        title: 'Basic usage',
-        storyId: 'epo-applicationnumber-patterns-menu--basic',
-        cols: 'col-md-4 col-lg-4',
+        title: 'Base example',
+        storyId: 'epo-applicationnumber-themeandlayout-basic--basic',
+        cols: 'col-md-12 col-lg-12',
         tags: [
           { label: 'Basic', theme: 'info' },
-          { label: 'v4.0', theme: 'positive' },
+          { label: 'v2.0', theme: 'danger' },
+          { label: 'v3.0', theme: 'positive' },
         ],
       },
       {
-        title: 'Application number without phase',
-        storyId: 'epo-applicationnumber-patterns-menu--application-number-without-phase',
-        cols: 'col-md-4 col-lg-4',
+        title: 'Dossier',
+        storyId: 'epo-applicationnumber-themeandlayout-dossier--dossier',
+        cols: 'col-md-12 col-lg-12',
+        tags: [
+          { label: 'Basic', theme: 'info' },
+          { label: 'v2.0', theme: 'danger' },
+          { label: 'v3.0', theme: 'positive' },
+        ],
+      },
+      {
+        title: 'No phase',
+        storyId: 'epo-applicationnumber-themeandlayout-nophase--nophase',
+        cols: 'col-md-12 col-lg-12',
+        tags: [
+          { label: 'Basic', theme: 'info' },
+          { label: 'v2.0', theme: 'danger' },
+          { label: 'v3.0', theme: 'positive' },
+        ],
+      },
+    ],
+  },
+  {
+    group: 'Events',
+    icon: ({ size, color }: any) => <MIcon icon="transform" size={size} color={color} />,
+    examples: [
+      {
+        title: 'Callbacks',
+        storyId: 'epo-applicationnumber-events-callbacks--callbacks',
+        cols: 'col-md-12 col-lg-12',
         tags: [
           { label: 'Full code', theme: 'info' },
-          { label: 'v4.0', theme: 'positive' },
+          { label: 'v2.0', theme: 'danger' },
+          { label: 'v3.0', theme: 'positive' },
         ],
       },
+    ],
+  },
+  {
+    group: 'Patterns',
+    icon: ({ size, color }: any) => <MIcon icon="view-compact" size={size} color={color} />,
+    examples: [
       {
-        title: 'Application number with dossier number',
-        storyId: 'epo-applicationnumber-patterns-menu--display-dossier-number',
-        cols: 'col-md-4 col-lg-4',
-        tags: [
-          { label: 'Full code', theme: 'info' },
-          { label: 'v4.0', theme: 'positive' },
-        ],
-      },
-      {
-        title: 'Application number with context menu',
+        title: 'Menu',
         storyId: 'epo-applicationnumber-patterns-menu--menu',
-        cols: 'col-md-4 col-lg-4',
+        cols: 'col-md-12 col-lg-12',
         tags: [
-          { label: 'Full code', theme: 'info' },
-          { label: 'v4.0', theme: 'positive' },
+          { label: 'Pattern', theme: 'info' },
+          { label: 'v2.0', theme: 'danger' },
+          { label: 'v3.0', theme: 'positive' },
         ],
       },
       {
-        title: 'Application number with custom format before copy',
+        title: 'Application number callbacks',
+        storyId: 'epo-applicationnumber-patterns-menu--application-number-callbacks',
+        cols: 'col-md-12 col-lg-12',
+        tags: [
+          { label: 'Pattern', theme: 'info' },
+          { label: 'v2.0', theme: 'danger' },
+          { label: 'v3.0', theme: 'positive' },
+        ],
+      },
+      {
+        title: 'Apply custom format value before copy',
         storyId: 'epo-applicationnumber-patterns-menu--apply-custom-format-value-before-copy',
-        cols: 'col-md-4 col-lg-4',
+        cols: 'col-md-12 col-lg-12',
         tags: [
-          { label: 'Full code', theme: 'info' },
-          { label: 'v4.0', theme: 'positive' },
+          { label: 'Pattern', theme: 'info' },
+          { label: 'v2.0', theme: 'danger' },
+          { label: 'v3.0', theme: 'positive' },
         ],
       },
       {
-        title: 'Application number with dossier and publication number',
+        title: 'Display dossier number and publication number',
         storyId: 'epo-applicationnumber-patterns-menu--display-dossier-number-and-publication-number',
-        cols: 'col-md-4 col-lg-4',
+        cols: 'col-md-12 col-lg-12',
         tags: [
-          { label: 'Full code', theme: 'info' },
-          { label: 'v4.0', theme: 'positive' },
+          { label: 'Pattern', theme: 'info' },
+          { label: 'v2.0', theme: 'danger' },
+          { label: 'v3.0', theme: 'positive' },
         ],
       },
       {
-        title: 'Application number with publication number',
+        title: 'Display only publication number',
         storyId: 'epo-applicationnumber-patterns-menu--display-only-publication-number',
-        cols: 'col-md-4 col-lg-4',
+        cols: 'col-md-12 col-lg-12',
         tags: [
-          { label: 'Full code', theme: 'info' },
-          { label: 'v4.0', theme: 'positive' },
+          { label: 'Pattern', theme: 'info' },
+          { label: 'v2.0', theme: 'danger' },
+          { label: 'v3.0', theme: 'positive' },
         ],
       },
     ],

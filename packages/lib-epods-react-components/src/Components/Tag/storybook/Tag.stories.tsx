@@ -42,7 +42,6 @@ export default {
     onActionKeyDown: { table: { category: 'Events' } },
     onClick: { table: { category: 'Events' } },
     onKeyDown: { table: { category: 'Events' } },
-
     ...getStorybookBaseTableConfig,
   },
   parameters: {

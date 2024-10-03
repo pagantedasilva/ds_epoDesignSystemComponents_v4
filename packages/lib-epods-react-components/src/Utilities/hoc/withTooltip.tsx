@@ -1,4 +1,4 @@
-import * as React from 'react';
+import React from 'react';
 import { withPermissionsProps } from '.';
 import { StatefulTooltip, TooltipProps, Tooltip } from '../../Components/Tooltip';
 
