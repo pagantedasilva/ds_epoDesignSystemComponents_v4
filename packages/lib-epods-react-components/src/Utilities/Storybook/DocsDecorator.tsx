@@ -178,21 +178,15 @@ export const Layout = ({ Primary, ArgsTable, PRIMARY_STORY, examplesJson, infoDe
         isOpen={!!openStory}
         onClose={() => setOpenStory(false)}
         closeable
-        className={css({ marginTop: '45px' })}
-        header="Story Example"
-        icon="code"
-        overrides={{
-          Dialog: {
-            style: {
-              display: 'flex !important',
-              flexDirection: 'column !important',
-              flexGrow: '1',
-              width: 'auto',
-            },
-          },
-        }}
+        header="Story"
+        className={css({ marginTop: '44px' })}
       >
-        <iframe src={openStory} title="story frame" className="w-100 flex-grow-1 border border-light rounded"></iframe>
+        <iframe
+          src={openStory}
+          title="story frame"
+          className="w-100 border-0"
+          style={{ height: 'calc(100% - 60px' }}
+        ></iframe>
       </Dialog>
     </div>
   );

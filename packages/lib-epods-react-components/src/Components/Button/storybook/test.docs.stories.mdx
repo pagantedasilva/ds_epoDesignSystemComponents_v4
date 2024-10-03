@@ -1,0 +1,36 @@
+import { Meta, Story, Canvas } from '@storybook/addon-docs';
+
+<Meta title="Documentación/Mi Componente" />
+
+# Mi Componente
+
+Aquí puedes añadir la documentación de tu componente.
+
+
+Guarda este archivo dentro de tu estructura de historias para que Storybook lo detecte.
+
+### 4. Configurar MDX si lo prefieres (opcional)
+
+Storybook soporta MDX por defecto, que es una forma más avanzada de escribir documentación ya que puedes mezclar Markdown con JSX. Si decides utilizar MDX, no necesitas realizar configuraciones adicionales ya que Storybook lo maneja automáticamente.
+
+Un ejemplo de archivo MDX sería:
+
+```mdx
+import { Meta, Story, Preview } from '@storybook/addon-docs/blocks';
+import { Button } from './Button';
+
+<Meta title="Button" component={Button} />
+
+# Button
+
+This is the documentation for the **Button** component.
+
+<Preview>
+  <Button label="Click me" />
+</Preview>
+
+## Props
+
+| Prop  | Type   | Description           |
+|-------|--------|-----------------------|
+| label | string | The label of the button|

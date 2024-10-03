@@ -22,7 +22,7 @@ export const Container = (props: any) => {
         }
       });
       setVars(_style)
-      props.onChange && props.onChange(_vars, width, height)
+      props.onChange && props.onChange(_vars, width, height, _style)
     }
   }, [width, height]);
 

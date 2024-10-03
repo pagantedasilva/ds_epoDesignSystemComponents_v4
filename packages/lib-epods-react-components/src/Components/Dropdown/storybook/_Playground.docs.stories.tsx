@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Dropdown, DropdownProps } from '..';
+import { Dropdown as Select, DropdownProps } from '..';
 import { useStyletron } from '../../../Themes';
 import { FormControl } from '../../Form-control';
 import { Value } from '../types';
@@ -11,7 +11,7 @@ import { argTypes } from './config/argTypes';
 
 export default {
   title: 'Forms/Select',
-  component: Dropdown,
+  component: Select,
   argTypes: argTypes,
   args: {
     story: 'prod',
@@ -58,11 +58,11 @@ export const PlaygroundLite = ({ positive, error, disabled, size, ...args }: Dro
         caption="Optional help text"
         label={
           <>
-            Dropdown example <span className="regular">(optional)</span>
+            Select example <span className="regular">(optional)</span>
           </>
         }
       >
-        <Dropdown
+        <Select
           {...args}
           error={error}
           size={size}
@@ -89,7 +89,7 @@ export const PlaygroundLite = ({ positive, error, disabled, size, ...args }: Dro
               },
             },
           }}
-        ></Dropdown>
+        ></Select>
       </FormControl>
     </div>
   );
