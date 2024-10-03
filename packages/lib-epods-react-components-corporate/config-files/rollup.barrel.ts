@@ -24,6 +24,7 @@ export const barrel = {
     'src/Components/Label/index.tsx',
     'src/Components/LandscapeCard/index.tsx',
     'src/Components/Notification/index.tsx',
+    'src/Components/Paginator/index.tsx',
     'src/Components/Panel/index.tsx',
     'src/Components/PanelCard/index.tsx',
     'src/Components/Popover/index.tsx',
