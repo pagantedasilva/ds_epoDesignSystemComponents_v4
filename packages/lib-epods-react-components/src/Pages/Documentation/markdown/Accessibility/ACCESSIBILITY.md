@@ -19,15 +19,7 @@ As a developer, please check and verify the accessibility of your developments a
 
 Additional information can be found in DS' [drupal](https://designsystem.internal.epo.org/resources-and-support/getting-started/developers/accessibility).
 
-### VS Code Plugins
-
-Install the following plugins in your VS Code:
-
-- [Import Cost](https://marketplace.visualstudio.com/items?itemName=wix.vscode-import-cost)
-- [ESLint](https://marketplace.visualstudio.com/items?itemName=dbaeumer.vscode-eslint)
-- [EditorConfig](https://marketplace.visualstudio.com/items?itemName=EditorConfig.EditorConfig)
-
-#### VS Code Accessibility Plugins
+### VS Code Accessibility Plugins
 
 It´s highly recommended to also install the following plugins in your VS Code:
 

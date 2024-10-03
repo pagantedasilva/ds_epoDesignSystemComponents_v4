@@ -26,7 +26,7 @@ The second part of DS' CKEditor solution is the component itself. This custom co
 
 ### lib-epods-product-patterns
 
-Application specific components and patterns.
+This package contains product specific components and patterns. At the moment of the creation fo this document this package only contains all the versions of PWB's `History` component.
 
 ### lib-epods-react-components
 
@@ -38,6 +38,12 @@ Corporate-specific components.
 
 ### lib-epods-svg-icons
 
-SVG icon library for the design system.
+This package contains the SVG icon library for the design system. The process to generate, modify and add new icons is further described in the [ICONOGRAPHY document](./WIP_ICONOGRAPHY.md)
 
 ## Libraries used
+
+### Bundling
+
+### Documentation
+
+### Development

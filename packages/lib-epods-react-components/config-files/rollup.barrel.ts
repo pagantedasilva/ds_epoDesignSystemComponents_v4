@@ -72,6 +72,7 @@ export const barrel = {
     'src/Components/PhoneInput/index.tsx',
     'src/Components/Select/index.tsx',
     'src/Components/Settings-panel/index.tsx',
+    'src/Components/File-number-input/index.tsx',
     // 'src/Components/Editor/index.tsx',
     'src/Components/Plugins/StandardClauses/index.ts',
     // OTHERS
