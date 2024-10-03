@@ -10,5 +10,5 @@ export const SoMeIconsVariants = {
 export type SoMeIconsVariant = (typeof SoMeIconsVariants)[keyof typeof SoMeIconsVariants];
 
 export type SocialMediaIconsProps = {
-  soMeIconsVariant?: 'Facebook' | 'Twitter' | 'LinkedIn' | 'Youtube' | 'TikTok' | 'Instagram';
+  variant?: SoMeIconsVariant;
 } & React.ComponentPropsWithRef<'span'>;

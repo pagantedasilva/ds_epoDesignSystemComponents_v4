@@ -62,11 +62,7 @@ export const Label = React.forwardRef<HTMLSpanElement, LabelProps>((props, ref) 
       className={`${className} ${useCss({ ...appliedStyles, borderRadius: LabelAlignmentBorderRadius[position] })}`}
       {...rest}
     >
-      {variant === 'social-media' && mediaIcon ? (
-        <SocialMediaIcons soMeIconsVariant={mediaIcon} />
-      ) : (
-        labelText || children
-      )}
+      {variant === 'social-media' && mediaIcon ? <SocialMediaIcons variant={mediaIcon} /> : labelText || children}
     </span>
   );
 });

@@ -133,7 +133,7 @@ export const SoMeCombo = React.forwardRef<HTMLDivElement, SoMeComboProps>((props
   return (
     <div ref={ref} className={useCss(socialMediaInfo)}>
       <span style={{ height: '40px', minWidth: '40px' }}>
-        <SocialMediaIcons soMeIconsVariant={soMeIconsVariant} />
+        <SocialMediaIcons variant={soMeIconsVariant} />
       </span>
       <Link href={href}>
         <span className={useCss(preFooterSoMeIconsTextStyles)}>{children}</span>
