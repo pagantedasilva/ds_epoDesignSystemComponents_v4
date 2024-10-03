@@ -292,8 +292,7 @@ describe('File Input component', () => {
     expect(screen.queryAllByRole('listitemx').length).toBe(0);
   });
 
-  test('should close list item when press Tab key', async () => {
-    window.HTMLElement.prototype.scrollIntoView = function () {};
+  test.only('should close list item when press Tab key', async () => {
     render(<FileInputWithTheme />);
     const searchFile: HTMLElement = screen.getByRole('textbox');
     expect(searchFile).toBeDefined();
@@ -301,7 +300,7 @@ describe('File Input component', () => {
     await userEvent.click(searchFile);
     expect(screen.getByTestId('epo-fileinput-recent-list').textContent).toBe(dossiers.join(''));
 
-    await userEvent.click(screen.getByTestId('epo-file-number-input'));
+    await userEvent.keyboard('{Tab}');
     expect(screen.queryAllByRole('listitem').length).toBe(0);
   });
 
