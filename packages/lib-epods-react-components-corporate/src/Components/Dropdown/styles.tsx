@@ -1,3 +1,11 @@
+import {
+  borderColor,
+  borderRadius,
+  borderStyle,
+  borderWidth,
+  marginSize,
+} from '@epo/epods-react-components/lib/Utilities/utils/Theming';
+
 export const rootFocusRing = (error, $isFocused) => {
   return {
     borderRadius: 'var(--epods--border-radius)',
@@ -68,3 +76,26 @@ export const optionTick = {
   paddingRight: 'var(--epods--space-inset-xxs)',
 };
 export const optionText = { display: 'flex' };
+
+export const getOptionContentStyling = ({ $selected, $isHighlighted, $disabled, listType, size }) => ({
+  fontSize: 'var(--epods--font-size-c5s)',
+  ...marginSize('0', '0', '0', '0'),
+  fontWeight: 400,
+  display: 'flex',
+  gap: 'var(--epods--space-inset-xxxs)',
+  alignItems: 'center',
+  fontFamily: $selected ? 'var(--epods--font-base-semibold)' : 'var(--epods--font-base)',
+  ...($selected && {
+    color: 'var(--epods--dropdown-popover-option-color-selected)',
+  }),
+  ...borderWidth('var(--epods--border-width)'),
+  ...borderStyle('solid'),
+  ...borderColor($isHighlighted ? 'var(--epods--dropdown-popover-option-active-border-color)' : 'transparent'),
+  ...borderRadius('var(--epods--border-radius-sm)'),
+  ...($isHighlighted && { backgroundColor: '#E5EFFA' }),
+  cursor: $disabled ? 'default' : 'pointer',
+  paddingTop: $disabled ? '0px' : listType === 'icons' ? '12px' : optionTopPadding[size],
+  paddingRight: $disabled ? '10px' : listType === 'icons' ? '16px' : optionRightPadding[size],
+  paddingBottom: $disabled ? '0px' : listType === 'icons' ? '13px' : optionBottomPadding[size],
+  paddingLeft: $disabled ? '10px' : listType === 'icons' ? '10px' : optionLeftPadding[size],
+});

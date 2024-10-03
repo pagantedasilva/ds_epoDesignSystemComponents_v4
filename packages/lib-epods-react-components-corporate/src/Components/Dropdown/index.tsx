@@ -16,7 +16,6 @@ export const Dropdown = React.forwardRef((props: DropdownProps, ref) => {
   const [css]: any = useStyletron();
 
   const onChangeHandler = (params: OnChangeParams) => {
-    console.log(params);
     onChange?.(params);
   };
 
@@ -31,7 +30,6 @@ export const Dropdown = React.forwardRef((props: DropdownProps, ref) => {
       overrides={overrides ? mergeOverrides(customOverrides(props), overrides as any) : customOverrides(props)}
       getOptionLabel={(params) => {
         const { option, optionState } = params;
-        // const morePaddingLeft = optionState.$selected ? '0px' : '30px';
         const morePaddingLeft = optionState.$selected
           ? '0px'
           : 'var(--epods--dropdown-popover-active-list-additional-padding)';
