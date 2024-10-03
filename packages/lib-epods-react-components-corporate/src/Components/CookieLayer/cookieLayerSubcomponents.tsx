@@ -3,7 +3,7 @@ import React from 'react';
 import { CookieLayerProps } from './types';
 import { Button } from '../Button';
 import { Link } from '@epo/epods-react-components/src/Components/Link';
-import { cookieLayerContainerWrapper, textSection, header, text, secondaryButton, primaryButton } from './styles';
+import { cookieLayerContainerWrapper, textSection, header, text, buttonSection, secondaryButton, primaryButton } from './styles';
 
 export const CookieLayerContainer = React.forwardRef<HTMLDivElement, CookieLayerProps>((props, ref) => {
   const { children } = props;
@@ -49,7 +49,7 @@ export const ButtonSection = React.forwardRef<HTMLDivElement, CookieLayerProps>(
   const { children } = props;
   const [css] = useStyletron();
   return (
-    <div ref={ref} className={css(textSection)}>
+    <div ref={ref} className={css(buttonSection)}>
       {children}
     </div>
   );
