@@ -15,7 +15,7 @@ export type LinkProps = {
 } & React.ComponentPropsWithRef<'span'>;
 
 export const Link = React.forwardRef<HTMLSpanElement, LinkProps>((props, ref) => {
-  const { variant = 'Standalone', children = '', icon = '', url = '#', size = 'Normal', ...rest } = props;
+  const { variant = 'Standalone', children = '', icon = '', url = '#', size = 'Normal', className, ...rest } = props;
   
   const IconBefore = variant === 'External' && 'open_in_new';
   const MIconSize = size == 'normal' ? 'medium' : size;
@@ -33,6 +33,7 @@ export const Link = React.forwardRef<HTMLSpanElement, LinkProps>((props, ref) =>
           href={url}
           size={size == 'normal' ? 'default' : 'mini'}
           iconBefore={IconBefore}
+          className={`${css({':focus': {borderRadius: '4px'}})} ${className}`}
           // {...args}
         >
           {children}
