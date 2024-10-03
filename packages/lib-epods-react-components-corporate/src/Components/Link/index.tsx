@@ -3,7 +3,7 @@ import React from 'react';
 
 import { useStyletron } from '@epo/epods-react-components';
 import { MIcon } from '@epo/epods-react-components/src/Components/Icon';
-import { linkStyle } from './styles';
+import { linkStyle, parentStyle } from './styles';
 
 export type LinkProps = {
   children?: React.ReactNode;
@@ -16,34 +16,19 @@ export type LinkProps = {
 
 export const Link = React.forwardRef<HTMLSpanElement, LinkProps>((props, ref) => {
   const { variant = 'Standalone', children = '', icon = '', url = '#', size = 'Normal', ...rest } = props;
-
-  let topMove;
-  switch (variant) {
-    case 'External':
-      topMove = size === 'normal' ? '3px' : '2px';
-      break;
-    case 'Inline':
-      topMove = size === 'normal' ? '0.5px' : '0px';
-      break;
-    case 'Standalone':
-      topMove = size === 'normal' ? '4px' : '3px';
-      break;
-    default:
-  }
-
-  const [css] = useStyletron();
   
   const IconBefore = variant === 'External' && 'open_in_new';
   const MIconSize = size == 'normal' ? 'medium' : size;
+  const [css] = useStyletron();
 
-  const content = (
-    <span style={{ position: 'relative', top: topMove, display: 'inline-flex', alignItems: 'end' }}>
+  return (
+    <span className={css(parentStyle(size, variant))}>
       {variant === 'List' && (
         <span className="mr-s">
           <MIcon icon={icon} size={MIconSize} style={{ height: '24px' }}></MIcon>
         </span>
       )}
-      <span className={css(linkStyle(size, variant))}>
+      <span className={css(linkStyle(size))}>
         <BaseLink
           href={url}
           size={size == 'normal' ? 'default' : 'mini'}
@@ -56,5 +41,4 @@ export const Link = React.forwardRef<HTMLSpanElement, LinkProps>((props, ref) =>
     </span>
   );
 
-  return variant === 'Standalone' || variant === 'List' ? <div>{content}</div> : <span>{content}</span>;
 });
