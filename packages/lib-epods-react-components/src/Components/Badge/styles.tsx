@@ -243,7 +243,7 @@ const dotRadius = {
   mini: '6px',
 };
 
-export const NotificationBadgeStyles = (size: TSize, backgroundColor: string) => {
+export const NotificationBadgeStyles = (size: TSize, backgroundColor?: string) => {
   return {
     backgroundColor: backgroundColor,
     border: '1px solid var(--epods--color-bg)',

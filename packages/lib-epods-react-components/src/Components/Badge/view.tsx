@@ -7,7 +7,7 @@ import { IBadgeProps } from './types';
 
 export const View = (props: IBadgeProps & { rootref: any }) => {
 
-  const { rootref, className, disabled = false, theme = 'grey', size = 'default', backgroundColor= 'var(--epods--color-bg-badge-blue)', ...rest } = props;
+  const { rootref, className, disabled = false, theme = 'grey', size = 'default', backgroundColor, ...rest } = props;
   const determinateSize = ['mini', 'compact'].includes(size) ? 'compact' : 'default';
 
   const [css] = useStyletron();
@@ -26,7 +26,7 @@ export const View = (props: IBadgeProps & { rootref: any }) => {
 
 export const NotificationBadge = (props: IBadgeProps & { rootref: any }) => {
 
-  const { rootref, className, size = 'default', tooltipPlacement = 'auto', backgroundColor= 'var(--epods--color-bg-badge-blue)' } = props;
+  const { rootref, className, size = 'default', tooltipPlacement = 'auto', backgroundColor } = props;
   const [css] = useStyletron();
 
   const classNames = className
