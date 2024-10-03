@@ -54,7 +54,9 @@ export const text: StyleObject = {
 export const linkStyle: StyleObject = {
     color: 'white !important',
     fontSize: 'var(--epods--font-size-c5)',
-    lineHeight: 'var(--epods--line-height-h4)',
+    // lineHeight: 'var(--epods--line-height-h4)',
+    lineHeight: '14px',
+    fontWeight: '600',
 }
 
 export const buttonSection: StyleObject = {
@@ -66,7 +68,7 @@ export const buttonSection: StyleObject = {
 }
 
 export const secondaryButton: StyleObject = {
-    minWidth: '110px'
+    minWidth: '110px',
 }
 
 export const primaryButton: StyleObject = {

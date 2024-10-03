@@ -69,7 +69,7 @@ export const PrimaryButton = React.forwardRef<HTMLDivElement, CookieLayerProps>(
   const { children } = props;
   const [css] = useStyletron();
   return (
-    <Button ref={ref} className={css(primaryButton)} theme="primary">
+    <Button ref={ref} className={css(primaryButton)} theme="inverted">
       {children}
     </Button>
   );
