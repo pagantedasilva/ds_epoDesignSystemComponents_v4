@@ -140,6 +140,26 @@ const themes: any = {
     textColor: 'var(--epods--color-text-badge-outline)',
     disabledTextColor: 'var(--epods--color-text-badge-outline-disabled)',
   },
+
+  light: {
+    backgroundColor: 'var(--epods--color-corporate-cool-grey-29)',
+  },
+  dark: {
+    backgroundColor: 'var(--epods--color-corporate-neutral-white)',
+  },
+  info: {
+    backgroundColor: 'var(--epods--color-signal-info-icon)',
+  },
+  warning: {
+    backgroundColor: 'var(--epods--color-corporate-warning)',
+  },
+  error: {
+    backgroundColor: 'var(--epods--color-corporate-error)',
+  },
+  success: {
+    backgroundColor: 'var(--epods--color-corporate-success)',
+  }
+
 };
 
 const themeSelector = (_disabled: boolean, theme: string, size: TSize, rest: BadgeProps) => {
@@ -223,9 +243,9 @@ const dotRadius = {
   mini: '6px',
 };
 
-export const NotificationBadgeStyles = (size: TSize) => {
+export const NotificationBadgeStyles = (size: TSize, backgroundColor?: string) => {
   return {
-    backgroundColor: 'var(--epods--color-bg-badge-blue)',
+    backgroundColor: backgroundColor,
     border: '1px solid var(--epods--color-bg)',
     borderRadius: '50%',
     display: 'block',

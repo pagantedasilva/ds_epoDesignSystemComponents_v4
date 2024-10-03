@@ -23,7 +23,7 @@ import {
 import { restrictToHorizontalAxis } from '@dnd-kit/modifiers';
 import { CSS } from '@dnd-kit/utilities';
 import { useContextMenu } from '../../../../Contextmenu-next';
-import { FloatingContextMenu } from '../../../../Dropdown-button-floating-PoC/Components/FloatingDropdownMenu'
+import { FloatingContextMenu } from '../../../../Floating-ui/Components/FloatingDropdownMenu'
 
 const testId = 'session-tabs';
 
@@ -243,8 +243,6 @@ const _TabMenu = (props) => {
                 ]}
                 onClick={(selectedItem: any) => {
                   if (selectedItem?.item?.actionId === 'rename') {
-                    //const currentContextMenuIndex = items.findIndex((item) => item.id === currentContextMenuItem.id)
-                    // activateTab(currentContextMenuItem.id, currentContextMenuIndex); // TODO: fix bug with tab activation in Ansera
                     setTimeout(() => {
                       setCurrentEditingTab(currentContextMenuItem.id);
                     }, 200)
