@@ -19,6 +19,7 @@ export const barrel = {
     'src/Components/Snackbar/index.tsx',
     'src/Components/FlippingCard/index.tsx',
     'src/Components/FormControl/index.tsx',
+    'src/Components/Footer/index.tsx',
     'src/Components/Headlines/index.tsx',
     'src/Components/Input/index.tsx',
     'src/Components/Label/index.tsx',
