@@ -7,7 +7,7 @@ export type LabelProps = {
   variant?: 'regular' | 'promotional' | 'social-media';
   position?: 'left' | 'right';
   labelText?: string;
-  mediaIcon?: 'Facebook' | 'Twitter' | 'Linkedin' | 'Youtube' | 'TikTok' | 'Instagram';
+  mediaIcon?: 'Facebook' | 'Twitter' | 'LinkedIn' | 'Youtube' | 'TikTok' | 'Instagram';
 } & React.ComponentPropsWithRef<'span'>;
 
 export const Label = React.forwardRef<HTMLSpanElement, LabelProps>((props, ref) => {
@@ -62,11 +62,7 @@ export const Label = React.forwardRef<HTMLSpanElement, LabelProps>((props, ref) 
       className={`${className} ${useCss({ ...appliedStyles, borderRadius: LabelAlignmentBorderRadius[position] })}`}
       {...rest}
     >
-      {variant === 'social-media' && mediaIcon ? (
-        <SocialMediaIcons variant={mediaIcon} />
-      ) : (
-        labelText || children
-      )}
+      {variant === 'social-media' && mediaIcon ? <SocialMediaIcons variant={mediaIcon} /> : labelText || children}
     </span>
   );
 });
