@@ -48,7 +48,7 @@ export const SmallInline = ({ ...args }: LinkProps) => {
   const { variant, label, icon, url, size} = args;
 
   return (
-      <span style={{ height: '24px', fontSize: '14px'}}>
+      <span style={{ lineHeight: '20px', fontSize: '14px'}}>
         Lorem Ipsum has been the industry's standard dummy text ever since the{' '}
       <Link variant={variant} url={url} size={size}>
         1500's

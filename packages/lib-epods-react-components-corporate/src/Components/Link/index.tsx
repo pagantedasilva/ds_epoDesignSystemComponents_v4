@@ -28,7 +28,7 @@ export const Link = React.forwardRef<HTMLSpanElement, LinkProps>((props, ref) =>
           <MIcon icon={icon} size={MIconSize} style={{ height: '24px' }}></MIcon>
         </span>
       )}
-      <span className={css(linkStyle())}>
+      <span className={css(linkStyle(size, variant))}>
         <BaseLink
           href={url}
           size={size == 'normal' ? 'default' : 'mini'}

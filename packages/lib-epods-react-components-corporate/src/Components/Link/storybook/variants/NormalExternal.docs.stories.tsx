@@ -49,7 +49,7 @@ export const NormalExternal = ({ ...args }: LinkProps) => {
 
   return (
     <>
-      <span style={{ height: '24px', fontSize: '16px' }}>
+      <span style={{ lineHeight: '24px', fontSize: '16px' }}>
         Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a
         galley of type and scrambled it to make a type specimen book.{' '}
         <Link variant={variant} url={url} size={size}>

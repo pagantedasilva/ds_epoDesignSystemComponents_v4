@@ -25,7 +25,7 @@ const _Link: ComponentWithAs<any, LinkProps> = (props) => {
       {...rest}
       ref={props['root-ref']}
       {...getBaseCustomProps(props)}
-      size={size === 'default' ? 'medium' : size}
+      size={size}
       className={`${css(wrapperStyle())} ${props.className}`}
     >
       {props.iconBefore && typeof props.iconBefore == 'string' && (

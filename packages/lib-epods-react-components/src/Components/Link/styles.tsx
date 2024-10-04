@@ -6,14 +6,14 @@ import { IDummyProps, TSize } from './types';
 import { StyleObject } from 'styletron-standard';
 
 const LinkFontSizes: { [key: string]: string } = {
-  default: 'var(--epods--link-compact-font-size)',
+  default: 'var(--epods--link-font-size-inherit)',
   compact: 'var(--epods--link-compact-font-size)',
   mini: 'var(--epods--link-mini-font-size)',
   large: 'var(--epods--link-large-ont-size)',
 };
 
 const LinkLineHeightSizes: { [key: string]: string } = {
-  default: '',
+  default: 'var(--epods--link-line-height-inherit)',
   compact: 'var(--epods--link-compact-line-height)',
   mini: 'var(--epods--link-mini-line-height)',
   large: 'var(--epods--link-large-line-height)',

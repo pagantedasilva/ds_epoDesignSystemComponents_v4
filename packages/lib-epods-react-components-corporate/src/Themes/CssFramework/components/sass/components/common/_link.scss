@@ -6,7 +6,7 @@
   --epods--link-hover: var(--epods--color-link-text-hover);
   --epods--link-active: var(--epods--color-link-text-active);
   --epods--link-disabled: var(--epods--color-link-text-disabled);
-  --epods--link-icon-margin: 4px;
+  --epods--link-icon-margin: var(--epods--space-inset-xxs);
   --epods--link-font-weight: 600;
 
   /**
@@ -18,12 +18,11 @@
   /**
 	LINE HEIGHT SIZE
 	*/
-  --epods--link-default-line-height: 24px;
-  --epods--link-mini-line-height: 20px;
+  --epods--link-default-line-height: var(--epods--line-height-p);
+  --epods--link-mini-line-height: var(--epods--line-height-c5s);
+
+  //INHERIT
+  --epods--link-font-size-inherit: var(--epods--link-default-font-size);
+	--epods--link-line-height-inherit: var(--epods--link-default-line-height);
 }
 
-[epo-theme='corporate'],
-.corporate {
-	--epods--icon-medium: 24px;
-  --epods--icon-small: 18px;
-}
