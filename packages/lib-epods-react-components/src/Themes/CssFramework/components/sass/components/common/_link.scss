@@ -8,6 +8,7 @@
 	--epods--link-disabled: var(--epods--color-link-text-disabled);
 	--epods--link-icon-margin: 4px;
 	--epods--link-icon-size: 18px;
+	--epods-link-border-bottom-width: 1px;
 
 	/**
 	FONT SIZE
@@ -27,6 +28,6 @@
 
 	// FONT WEIGHT
 	--epods--link-font-weight: normal;
-	--epods--link-font-size-inherit: 'inherit';
-	--epods--link-line-height-inherit: 'inherit';
+	--epods--link-font-size: 'inherit';
+	--epods--link-line-height: 'inherit';
 }

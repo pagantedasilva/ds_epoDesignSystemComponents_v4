@@ -1,27 +1,14 @@
 import { StyleObject } from 'src/Themes';
 
 export const linkStyle = (size, variant) => {
-  let topMove;
-  switch (variant) {
-    case 'External':
-      topMove = size === 'normal' ? '2px' : '2px';
-      break;
-    case 'Inline':
-      topMove = size === 'normal' ? '0px' : '0px';
-      break;
-    case 'Standalone':
-      topMove = size === 'normal' ? '0px' : '0px';
-      break;
-    default:
-  }
 
   return {
     position: 'relative',
-    top: topMove,
     textDecoration: 'none',
     color: 'black',
     ':hover': {
       borderBottomColor: 'red',
+      borderBottomWidth: '0px',
       textDecoration: 'none',
     },
     ':hover::after': {
@@ -61,7 +48,7 @@ export const parentStyle = (variant: string) => {
   return {
     borderBottomColor: 'red',
     textDecoration: 'none !important',
-    display: variant === 'Standalone' || variant === 'List' ? 'flex' : 'inline-flex',
+    display: variant === 'Inline' ? 'inline-flex' : 'flex',
     // alignItems: 'baseline',
   } as StyleObject;
 };

@@ -8,6 +8,7 @@
   --epods--link-disabled: var(--epods--color-link-text-disabled);
   --epods--link-icon-margin: var(--epods--space-inset-xxs);
   --epods--link-font-weight: 600;
+  --epods-link-border-bottom-width: 0;
 
   /**
 	FONT SIZE
@@ -22,7 +23,7 @@
   --epods--link-mini-line-height: var(--epods--line-height-c5s);
 
   //INHERIT
-  --epods--link-font-size-inherit: var(--epods--link-default-font-size);
-	--epods--link-line-height-inherit: var(--epods--link-default-line-height);
+  --epods--link-font-size: var(--epods--link-default-font-size);
+	--epods--link-line-height: var(--epods--link-default-line-height);
 }
 

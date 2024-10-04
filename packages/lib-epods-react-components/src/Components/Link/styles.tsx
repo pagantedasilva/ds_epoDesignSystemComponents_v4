@@ -6,14 +6,14 @@ import { IDummyProps, TSize } from './types';
 import { StyleObject } from 'styletron-standard';
 
 const LinkFontSizes: { [key: string]: string } = {
-  default: 'var(--epods--link-font-size-inherit)',
+  default: 'var(--epods--link-font-size)',
   compact: 'var(--epods--link-compact-font-size)',
   mini: 'var(--epods--link-mini-font-size)',
   large: 'var(--epods--link-large-ont-size)',
 };
 
 const LinkLineHeightSizes: { [key: string]: string } = {
-  default: 'var(--epods--link-line-height-inherit)',
+  default: 'var(--epods--link-line-height)',
   compact: 'var(--epods--link-compact-line-height)',
   mini: 'var(--epods--link-mini-line-height)',
   large: 'var(--epods--link-large-line-height)',
@@ -43,7 +43,7 @@ export const linkStyles = ({ disabled, theme, size }: { disabled: boolean; theme
     ...borderRadius('0px'),
     borderTopWidth: '0px',
     borderRightWidth: '0px',
-    borderBottomWidth: '1px',
+    borderBottomWidth: 'var(--epods-link-border-bottom-width)',
     borderLeftWidth: '0px',
     paddingRight: '0',
     paddingLeft: '0',
@@ -79,12 +79,12 @@ export const StyledLink = styled<IDummyProps, 'a', typeof Theme>('a', ({ disable
   fontWeight: 'var(--epods--link-font-weight)',
   lineHeight: getLineHeight(size),
   cursor: disabled ? 'not-allowed' : 'pointer',
-  borderBottomWidth: '1px',
+  borderBottomWidth: 'var(--epods-link-border-bottom-width)',
   borderBottomStyle: 'solid',
   borderBottomColor: 'transparent',
   color: disabled ? $theme.link.linkDisabled : $theme.colors.linkText,
   ':hover': {
-    borderBottomWidth: '1px',
+    borderBottomWidth: 'var(--epods-link-border-bottom-width)',
     color: disabled ? $theme.link.linkDisabled : $theme.colors.linkHover,
     borderBottomColor: 'unset',
     textDecoration: 'none',

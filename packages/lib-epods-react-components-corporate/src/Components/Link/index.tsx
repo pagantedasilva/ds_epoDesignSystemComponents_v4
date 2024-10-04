@@ -18,14 +18,14 @@ export const Link = React.forwardRef<HTMLSpanElement, LinkProps>((props, ref) =>
   const { variant = 'Standalone', children = '', icon = '', url = '#', size = 'Normal', className, ...rest } = props;
   
   const IconBefore = variant === 'External' && 'open_in_new';
-  const MIconSize = size == 'normal' ? 'medium' : size;
+  const MIconSize = size == 'normal' ? 'medium' : size; /// SHOULD BE A NUMBER, NOT medium
   const [css] = useStyletron();
 
   return (
     <span className={css(parentStyle(variant))}>
       {variant === 'List' && (
         <span className="mr-s">
-          <MIcon icon={icon} size={MIconSize} style={{ height: '24px' }}></MIcon>
+          <MIcon icon={icon} size={MIconSize} ></MIcon>
         </span>
       )}
       <span className={css(linkStyle(size, variant))}>
