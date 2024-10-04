@@ -1,20 +1,5 @@
 import { DropdownProps } from './types';
-import {
-  rootFocusRing,
-  dropdownStyles,
-  optionRightPadding,
-  optionTopPadding,
-  optionBottomPadding,
-  optionLeftPadding,
-  getOptionContentStyling,
-} from './styles';
-import {
-  borderWidth,
-  borderColor,
-  borderStyle,
-  borderRadius,
-  marginSize,
-} from '@epo/epods-react-components/lib/Utilities/utils/Theming';
+import { rootFocusRing, dropdownStyles, getOptionContentStyling } from './styles';
 
 export const overrides = (props: DropdownProps): any => {
   const { error, size = 'regular', listType = 'simple' } = props;

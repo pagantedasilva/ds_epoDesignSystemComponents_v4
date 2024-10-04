@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 
-import { Dropdown as BaseDropdown } from '@epo/epods-react-components/src/Components/Dropdown';
+import { Dropdown as BaseDropdown } from '@epo/epods-react-components/lib/Components/Dropdown';
 import { overrides as customOverrides } from './overrides';
 import { mergeOverrides } from 'baseui';
 
