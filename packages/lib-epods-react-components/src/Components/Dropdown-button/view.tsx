@@ -249,7 +249,7 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
   return (
     <>
       <div
-        data-testid="epo-dropdownpanel"
+        data-testid={testId}
         ref={buttonRef}
         className={`${props.className} ${css({ display: 'inline-flex' })}`}
         {...props.rootProps}

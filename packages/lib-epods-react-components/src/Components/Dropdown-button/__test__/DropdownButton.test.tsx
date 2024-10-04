@@ -1,7 +1,6 @@
-import React from 'react';
-import { fireEvent, render, screen, cleanup, waitFor } from '@testing-library/react';
-import '@testing-library/jest-dom/extend-expect';
+import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { axe, toHaveNoViolations } from 'jest-axe';
+import React from 'react';
 
 import { DropdownButton } from '../';
 import { wrappedWithTheme } from '../../../Utilities/test/test-utils';
@@ -90,10 +89,7 @@ describe('Dropdown button component', () => {
 
   test('renders with default button type', () => {
     const DropdownComponent = wrappedWithTheme(
-      <DropdownButton
-        data-testid="epo-dropdown-button"
-        items={[{ label: 'Item One' }, { label: 'Item Two' }]}
-      />
+      <DropdownButton data-testid="epo-dropdown-button" items={[{ label: 'Item One' }, { label: 'Item Two' }]} />
     );
     render(<DropdownComponent />);
     const button = screen.getByRole('button');
@@ -115,9 +111,7 @@ describe('Dropdown button component', () => {
 
   test('assigns default testId to the component', () => {
     const DropdownComponent = wrappedWithTheme(
-      <DropdownButton
-        items={[{ label: 'Item One' }, { label: 'Item Two' }]}
-      />
+      <DropdownButton items={[{ label: 'Item One' }, { label: 'Item Two' }]} />
     );
     render(<DropdownComponent />);
     const dropdownElement = screen.getByTestId('epo-dropdownpanel');
@@ -127,10 +121,7 @@ describe('Dropdown button component', () => {
   test('assigns custom testId to the component', () => {
     const customTestId = 'custom-dropdown-id';
     const DropdownComponent = wrappedWithTheme(
-      <DropdownButton
-        items={[{ label: 'Item One' }, { label: 'Item Two' }]}
-        testId={customTestId}
-      />
+      <DropdownButton items={[{ label: 'Item One' }, { label: 'Item Two' }]} testId={customTestId} />
     );
     render(<DropdownComponent />);
     const dropdownElement = screen.getByTestId(customTestId);
@@ -139,22 +130,19 @@ describe('Dropdown button component', () => {
 
   test('closes dropdown when setClose is called', () => {
     const DropdownComponent = wrappedWithTheme(
-      <DropdownButton
-        data-testid="epo-dropdown-button"
-        items={[{ label: 'Item One' }, { label: 'Item Two' }]}
-      />
+      <DropdownButton data-testid="epo-dropdown-button" items={[{ label: 'Item One' }, { label: 'Item Two' }]} />
     );
     render(<DropdownComponent />);
     const button = screen.getByRole('button');
     fireEvent.click(button);
     expect(screen.getByText('Item One')).toBeInTheDocument();
-    fireEvent.mouseDown(document.body);  
+    fireEvent.mouseDown(document.body);
     expect(screen.queryByText('Item One')).not.toBeInTheDocument();
   });
 
   test('calls onClose callback when dropdown closes', async () => {
     const onCloseMock = jest.fn();
-  
+
     const DropdownComponent = wrappedWithTheme(
       <DropdownButton
         data-testid="epo-dropdown-button"
@@ -166,13 +154,13 @@ describe('Dropdown button component', () => {
     const button = screen.getByRole('button');
     fireEvent.click(button);
     expect(screen.getByText('Item One')).toBeInTheDocument();
-    fireEvent.mouseDown(document.body); 
+    fireEvent.mouseDown(document.body);
     expect(onCloseMock).toHaveBeenCalled();
   });
 
   test('opens dropdown when ArrowDown key is pressed', () => {
     const onKeyDownMock = jest.fn();
-  
+
     const DropdownComponent = wrappedWithTheme(
       <DropdownButton
         data-testid="epo-dropdown-button"
@@ -197,7 +185,7 @@ describe('Dropdown button component', () => {
         items={[{ label: 'Item One' }, { label: 'Item Two' }]}
       />
     );
-  
+
     render(<DropdownComponent />);
     const button = screen.getByRole('button');
     fireEvent.click(button);
@@ -215,7 +203,7 @@ describe('Dropdown button component', () => {
         items={[{ label: 'Item One' }, { label: 'Item Two' }]}
       />
     );
-  
+
     render(<DropdownComponent />);
     const button = screen.getByRole('button');
     fireEvent.click(button);
@@ -226,14 +214,10 @@ describe('Dropdown button component', () => {
 
   test('attaches scroll listener to custom ref when closeOnScroll is a ref', () => {
     const mockAddEventListener = jest.spyOn(HTMLElement.prototype, 'addEventListener');
-    
+
     const customRef = { current: document.createElement('div') };
     const DropdownComponent = wrappedWithTheme(
-      <DropdownButton
-        data-testid="epo-dropdown-button"
-        closeOnScroll={customRef}
-        items={[{ label: 'Item One' }]}
-      />
+      <DropdownButton data-testid="epo-dropdown-button" closeOnScroll={customRef} items={[{ label: 'Item One' }]} />
     );
     render(<DropdownComponent />);
     expect(mockAddEventListener).toHaveBeenCalledWith('scroll', expect.any(Function), true);
@@ -243,13 +227,9 @@ describe('Dropdown button component', () => {
   test('removes scroll listener from element referenced by closeOnScroll when closeOnScroll has a current property', () => {
     const removeEventListenerMock = jest.spyOn(HTMLElement.prototype, 'removeEventListener');
     const customRef = { current: document.createElement('div') };
-  
+
     const DropdownComponent = wrappedWithTheme(
-      <DropdownButton
-        data-testid="epo-dropdown-button"
-        closeOnScroll={customRef}
-        items={[{ label: 'Item One' }]}
-      />
+      <DropdownButton data-testid="epo-dropdown-button" closeOnScroll={customRef} items={[{ label: 'Item One' }]} />
     );
     const { unmount } = render(<DropdownComponent />);
     customRef.current.addEventListener('scroll', jest.fn(), true);
@@ -286,7 +266,7 @@ describe('Dropdown button component', () => {
     const button = screen.getByRole('button');
     fireEvent.click(button);
     expect(screen.getByText('Item One')).toBeInTheDocument();
-  
+
     fireEvent.keyDown(document, { key: 'Escape', code: 'Escape' });
     fireEvent.keyUp(document, { key: 'Escape', code: 'Escape' });
     expect(screen.queryByText('Item One')).not.toBeInTheDocument();
@@ -305,7 +285,7 @@ describe('Dropdown button component', () => {
     const button = screen.getByRole('button');
     fireEvent.click(button);
     expect(screen.getByText('Item One')).toBeInTheDocument();
-  
+
     fireEvent.keyDown(document, { key: 'Escape', code: 'Escape' });
     fireEvent.keyUp(document, { key: 'Escape', code: 'Escape' });
     expect(screen.queryByText('Item One')).not.toBeInTheDocument();
@@ -313,7 +293,7 @@ describe('Dropdown button component', () => {
 
   test('renders nestedComponent when provided instead of List component', () => {
     const NestedComponent = () => <div>Custom Component Content</div>;
-  
+
     const DropdownComponent = wrappedWithTheme(
       <DropdownButton
         data-testid="epo-dropdown-button"
@@ -345,12 +325,9 @@ describe('Dropdown button component', () => {
 
   test('displays keyboard_arrow_down icon when iconChevron is not provided', () => {
     const DropdownComponent = wrappedWithTheme(
-      <DropdownButton
-        data-testid="epo-dropdown-button"
-        items={[{ label: 'Item One' }, { label: 'Item Two' }]}
-      />
+      <DropdownButton data-testid="epo-dropdown-button" items={[{ label: 'Item One' }, { label: 'Item Two' }]} />
     );
-  
+
     const { container, getByRole } = render(<DropdownComponent />);
     const button = getByRole('button'); // Asegúrate de que el selector sea correcto
     fireEvent.click(button);
