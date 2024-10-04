@@ -1,10 +1,18 @@
 import React from 'react';
 import { useStyletron } from '../../../Themes';
-import { SideNavItem, TActiveURL, TSideNavigation } from '../types';
+import { TActiveURL, TSideNavigation } from '../types';
 import { DrupalNavButton } from './DrupalNavButton';
 import { DrupalSideNav } from './DrupalSideNav';
 
-export const DrupalAside = ({ active, sideNavigation }: { active: TActiveURL; sideNavigation?: TSideNavigation }) => {
+export const DrupalAside = ({
+  active,
+  sideNavigation,
+  analyticsURL,
+}: {
+  active: TActiveURL;
+  sideNavigation?: TSideNavigation;
+  analyticsURL?: string;
+}) => {
   const [css] = useStyletron();
 
   return (
@@ -73,7 +81,7 @@ export const DrupalAside = ({ active, sideNavigation }: { active: TActiveURL; si
             icon="show_chart"
             label="Analytics"
             isSelected={active == 'analytics'}
-            linkTo="https://pages.git.epo.org/design-system/ds_analytics/"
+            linkTo={analyticsURL}
           />
         </div>
       </div>
