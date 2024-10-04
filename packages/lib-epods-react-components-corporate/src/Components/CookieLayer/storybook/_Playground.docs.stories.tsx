@@ -2,7 +2,7 @@ import React from 'react';
 import { CookieLayer, CookieLayerContainer } from '../index';
 import { CookieLayerProps } from '../types';
 import { argTypes } from './config/argTypes';
-import { TextSection, Header, Text, ButtonSection, SecondaryButton, PrimaryButton } from '../cookieLayerSubcomponents';
+import { TextSection, Header, Text, ButtonSection, SecondaryButton, PrimaryButton, CookiesInfoLink } from '../cookieLayerSubcomponents';
 import { Link } from '@epo/epods-react-components/src/Components/Link';
 import { linkStyle } from '../styles';
 import { useStyletron } from '@epo/epods-react-components/src/Themes';
@@ -35,7 +35,7 @@ export const PlaygroundLite = ({ ...args }: CookieLayerProps) => {
       <TextSection>
         <Header>{headerText}</Header>
         <Text>{text}</Text>
-        <Link className={css(linkStyle)}href={linkAddress}>{linkText}</Link>
+        <CookiesInfoLink className={css(linkStyle)}>{linkText}</CookiesInfoLink> 
       </TextSection>
       <ButtonSection>
         <SecondaryButton onClick={handleSecondaryButtonClick}>{secondaryButtonText}</SecondaryButton>

@@ -11,14 +11,14 @@ export const cookieLayerContainerWrapper: StyleObject = {
     flex: 'row',
     justifyContent: 'center',
     paddingTop: '24px',
-    paddingRight: '32px',
+    paddingRight: '16px',
     paddingBottom: '24px',
-    paddingLeft: '32px',
-    '@media (max-width: 732px)': {
+    paddingLeft: '16px',
+    '@media (min-width: 732px)': {
         paddingTop: '24px',
-        paddingRight: '16px',
+        paddingRight: '32px',
         paddingBottom: '24px',
-        paddingLeft: '16px',
+        paddingLeft: '32px',
     },
 };
 
@@ -29,8 +29,9 @@ export const cookieLayerContainer: StyleObject = {
     alignItems: 'end',
     width: '100%',
     maxWidth: '1200px',
-    '@media (max-width: 768px)': {
-        flexDirection: 'column',
+    flexDirection: 'column',
+    '@media (min-width: 768px)': {
+        flexDirection: 'row',
     },
     gap: '16px',
 };
@@ -51,6 +52,14 @@ export const text: StyleObject = {
     lineHeight: 'var(--epods--line-height-h4)',
 }
 
+export const cookiesInfoLink: StyleObject = {
+    fontSize: 'var(--epods--font-size-c5)',
+    lineHeight: 'var(--epods--line-height-h4)',
+    fontWeight: '600 !important',
+    color: 'white !important',
+}
+
+
 export const linkStyle: StyleObject = {
     color: 'white !important',
     fontSize: 'var(--epods--font-size-c5)',
@@ -60,7 +69,6 @@ export const linkStyle: StyleObject = {
 }
 
 export const buttonSection: StyleObject = {
-    minWidth: '200px',
     display: 'flex',
     wrap: 'nowrap',
     gap: '16px',
@@ -68,8 +76,16 @@ export const buttonSection: StyleObject = {
 }
 
 export const secondaryButton: StyleObject = {
-    minWidth: '110px',
+    minWidth: '115px',
+    ':hover': {
+        color: 'var(--epods--color-text-button-secondary-hover)',
+        backgroundColor: 'var(--epods--color-bg-secondary-hover)',
+    }
 }
 
 export const primaryButton: StyleObject = {
+    ':hover': {
+        color: 'var(--epods--color-text-button-secondary)',
+        backgroundColor: 'var(--epods--color-text-button-secondary-hover)',
+    }
 }
