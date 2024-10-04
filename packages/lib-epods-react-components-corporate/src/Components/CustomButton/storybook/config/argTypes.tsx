@@ -20,13 +20,13 @@ export const argTypes = {
     defaultValue: [
       {
         label: (
-          <div className="d-flex justify-content-between w-100">
+          <div className="d-flex justify-content-between align-items-center w-100">
             <span>Notification</span>
             <CorporateBadge theme="info">4</CorporateBadge>
           </div>
         ),
       },
-      { label: 'Settings' },
+      { label: 'Settings', after: <CorporateBadge theme="info" className="flex-shrink-0">4</CorporateBadge> },
       { label: 'Logout' },
     ],
   },
