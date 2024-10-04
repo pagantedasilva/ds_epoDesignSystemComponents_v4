@@ -1,36 +1,51 @@
 import { StyleObject } from 'src/Themes';
-import { focusRing, focusRingInset } from '../../Themes/base/focusRing';
 
-export const linkStyle = (size: string) => {
-
-  return {
-    height: '24px',
-    lineHeight: size === 'normal' ? '14px' : '16px',
-    ':focus': focusRing, // Not working!
-    borderRadius: '10px',
-  };
-};
-
-export const parentStyle = (size: string, variant: string) => {
-  let topMove;
-  switch (variant) {
-    case 'External':
-      topMove = size === 'normal' ? '3px' : '2px';
-      break;
-    case 'Inline':
-      topMove = size === 'normal' ? '0.5px' : '0px';
-      break;
-    case 'Standalone':
-      topMove = size === 'normal' ? '4px' : '3px';
-      break;
-    default:
-  }
+export const linkStyle = () => {
 
   return {
     position: 'relative',
-    top: topMove,
+    textDecoration: 'none',
+    color: 'black',
+    ':hover': {
+      borderBottomColor: 'none',
+      textDecoration: 'none',
+    },
+    ':hover::after': {
+      borderBottomColor: 'none',
+      content: '""',
+      position: 'absolute',
+      left: '0',
+      right: '0',
+      bottom: '3px',
+      height: '1px',
+      backgroundColor: 'red',
+      opacity: '1',
+    },
+    '::after': {
+      borderBottomColor: 'none',
+      content: '""',
+      position: 'absolute',
+      left: '0',
+      right: '0',
+      bottom: '3px',
+      height: '1px',
+      backgroundColor: 'red',
+      opacity: '0',
+    },
+    ':active': {
+      textDecoration: 'none',
+    },
+    ':visited': {
+      textDecoration: 'none',
+    },
+  };
+};
+
+export const parentStyle = (variant: string) => {
+  
+  return {
+    textDecoration: 'none !important', 
     display: variant === 'Standalone' || variant === 'List' ? 'flex' : 'inline-flex',
-    alignItems: 'end',
   } as StyleObject
 
 };

@@ -22,13 +22,13 @@ export const Link = React.forwardRef<HTMLSpanElement, LinkProps>((props, ref) =>
   const [css] = useStyletron();
 
   return (
-    <span className={css(parentStyle(size, variant))}>
+    <span className={css(parentStyle(variant))}>
       {variant === 'List' && (
         <span className="mr-s">
           <MIcon icon={icon} size={MIconSize} style={{ height: '24px' }}></MIcon>
         </span>
       )}
-      <span className={css(linkStyle(size))}>
+      <span className={css(linkStyle())}>
         <BaseLink
           href={url}
           size={size == 'normal' ? 'default' : 'mini'}
