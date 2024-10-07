@@ -191,6 +191,7 @@ export const Aside: React.FC<IDummyProps> = ({
         })}
         ref={overlayRef}
         data-epo="overlay"
+        data-testid="overlay"
       >
         {/* Check the width of the resizer in style.tsx */}
         <div className={css({ width: 'calc(100% - 7px)', ...overlayContainerStyle })}>

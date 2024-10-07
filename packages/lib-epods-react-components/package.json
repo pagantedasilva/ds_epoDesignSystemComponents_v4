@@ -18,7 +18,7 @@
     "test:single": "jest File-number-input --verbose --env=jsdom --passWithNoTests",
     "test:snapshot": "jest --coverage --env=jsdom --passWithNoTests --no-watchman --maxWorkers=5 --updateSnapshot",
     "test:watch": "jest --coverage --env=jsdom --passWithNoTests --watch",
-    "storybook": "start-storybook",
+    "storybook": "start-storybook -p 33131",
     "storybook-docs": "start-storybook  --docs",
     "build-storybook": "build-storybook  -c .storybook -o .out",
     "build-storybook-docs": "build-storybook --docs",
