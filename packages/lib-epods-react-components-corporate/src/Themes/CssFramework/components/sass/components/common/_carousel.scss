@@ -1,5 +1,4 @@
-:root,
-[epo-theme='corporate'] {
+:root ::part(epo-carousel-#{$version}) {
     --epods--primecarousel-root-padding-top: var(--epods--space-inset-m1);
     --epods--primecarousel-root-padding-right: var(--epods--space-inset-m1);
     --epods--primecarousel-root-padding-bottom: 0;
@@ -10,7 +9,10 @@
 
     --epods--primecarousel-carouselbuttons-size: var(--epods--space-inset-l);
     --epods--primecarousel-carouselbuttons-display: flex;
+}
 
+:root ::part(epo-carousel-#{$version}),
+[epo-theme='corporate'] [data-epo="epo-carousel-#{$version}"] {
 
     .prime-carousel {
         padding: var(--epods--primecarousel-root-padding-top) var(--epods--primecarousel-root-padding-right) var(--epods--primecarousel-root-padding-bottom) var(--epods--primecarousel-root-padding-left);

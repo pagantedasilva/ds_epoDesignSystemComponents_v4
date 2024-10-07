@@ -78,6 +78,7 @@ export const _Carousel = ({ ...args }: PrimeCarouselStandardProps) => {
                 value={mockLikes}
                 itemTemplate={StoryCard}
                 circular={true}
+                className={"mx-n-s"}
             />
         </div>
     );
