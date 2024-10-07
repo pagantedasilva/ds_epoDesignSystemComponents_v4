@@ -40,10 +40,42 @@ Corporate-specific components.
 
 This package contains the SVG icon library for the design system. The process to generate, modify and add new icons is further described in the [ICONOGRAPHY document](./WIP_ICONOGRAPHY.md)
 
-## Libraries used
+## Packages & Libraries
+
+We will divide the packages and libraries used by the DS into categories to make it simpler to track and understand. It is important to note that the DS is a long standing project, and some decisions were taken a couple of years ago.
 
 ### Bundling
 
+Most of the packages of the DS are bundled with Rollup, to be more specific, only the CKEditor build `epods-ckeditor-build` is not bundled with Rollup, but with Webpack, due to constrains with CKEditor. Please note that aside of the main bundlers, some plugins are used to facilitate the bundling of specific assets. To prevent bloating of the documentation, we will point to the config files of each package so it can be easily checked.
+
+#### Webpack
+
+For `epods-ckeditor-build` you will find the `webpack.config.js` file at the root of the package. The file is the same as the default CKEditor config file, with some small adjustments to replace the iconography of the CKEditor's toolbar. We can find the list of icons to replace in the [CKEditor's docs](https://github.com/ckeditor/ckeditor5/blob/781afe32dbd80ca4b42aa60b6ea38c3c82e0702e/docs/framework/architecture/ui-components.md). For further explanation on how the icon customization works, check "[How to customize the CKEditor 5 icons?](https://ckeditor.com/docs/ckeditor5/latest/framework/how-tos.html#how-to-customize-the-ckeditor-5-icons)" on the official documentation.
+
+#### Rollup
+
+For the rest of the packages, you can find the `rollup.config.js` file either on the root of the package (`epods-ckeditor-component`) or inside of `root/config-files`.
+
+### Components
+
+The DS library uses third party components as its base. The main packages used by the DS are [BaseWeb](https://baseweb.design/) and [PrimeReact](https://primereact.org/), both are well established component libraries with a big community behind. Most of the components have as base `BaseWeb`, the components that use `PrimeReact` are the following: `DataTable`, `TreeTable`, `Paginator`, `Upload` and `Carousel`. Also, the DS uses [Styletron](https://styletron.org/) to style its components. Finally, note that there are other libraries used in our components that helps with utilities: [@dnd-kit](https://docs.dndkit.com/), [react-color](https://casesandberg.github.io/react-color/), [react-focus-lock](https://github.com/theKashey/react-focus-lock#readme), [react-highlight-words](https://github.com/bvaughn/react-highlight-words#readme), [react-hotkeys-hook](https://react-hotkeys-hook.vercel.app/), [react-resize-detector](https://github.com/maslianok/react-resize-detector), [react-speech-recognition](https://webspeechrecognition.com/), [react-to-print](https://github.com/MatthewHerbst/react-to-print#readme). Finally, aside from these, the DS has provided some use examples of [TanStack Table](https://tanstack.com/table/latest), to cover use cases that do not fit PrimeReact's table.
+
 ### Documentation
 
-### Development
+To document and showcase how the components work, we use [Storybook v6](https://storybook.js.org/) and its plugins. As it's common, the configuration is inside the `.storybook` folder. For legacy reasons, at the moment of writing this document, the `.stroybook` is within the `lib-epods-react-components` package. In the config you will find the addons used, highlighting the use of:
+
+- `addon-a11y`: That will flag accessibility issues in the components within storybook.
+- `addon-docs`: That will allow for further customization using the _docs_ tab.
+- `addon-controls`: That will allow the users to control and change component props to showcase its usage.
+
+### Other
+
+#### Lerna
+
+The mono-repository solution that the DS uses is [`Lerna v4`](https://lerna.js.org/). This library gives the DS the tools and high level features that allows a smooth workflow for our solution. You can see the use of lerna on the [scripts section](#scripts) of this document.
+
+#### Prettier
+
+#### Axe linter
+
+## Scripts
