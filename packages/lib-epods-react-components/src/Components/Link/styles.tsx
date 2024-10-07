@@ -36,7 +36,7 @@ export const linkStyles = ({ disabled, theme, size }: { disabled: boolean; theme
   return {
     textDecoration: 'none',
     fontFamily: 'var(--epods--font-base)',
-    fontWeight: 'normal',
+    // fontWeight: 'normal',
     fontSize: getFontSize(size),
     lineHeight: getLineHeight(size),
     cursor: disabled ? 'not-allowed' : 'pointer',
@@ -75,7 +75,7 @@ export const linkStyles = ({ disabled, theme, size }: { disabled: boolean; theme
 export const StyledLink = styled<IDummyProps, 'a', typeof Theme>('a', ({ disabled, $theme, size = 'default' }) => ({
   textDecoration: 'none',
   fontFamily: 'var(--epods--font-base)',
-  fontWeight: 'normal',
+  // fontWeight: 'normal',
   fontSize: getFontSize(size),
   lineHeight: getLineHeight(size),
   cursor: disabled ? 'not-allowed' : 'pointer',

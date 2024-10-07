@@ -135,5 +135,6 @@ export const snackbarLinkStyle = {
   paddingLeft: 'var(--epods--feedback-link-padding-left)',
   paddingRight: 'var(--epods--feedback-link-padding-right)',
   fontSize: 'var(--epods--feedback-text-font-size)',
+  fontWeight: 'var(--epods--feedback-link-font-weight)',
   flexShrink: 0,
 };

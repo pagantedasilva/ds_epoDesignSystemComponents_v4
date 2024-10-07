@@ -22,6 +22,8 @@
 
 	--epods--feedback-shadow: var(--epods--box-shadow-forth-bottom);
 
+	--epods--feedback-link-font-weight: 400; // TO BE CHANGED BY SNACKBAR
+
 	@media screen and (min-width: $epo-laptop-xl2) {
 		--epods--feedback-height: 40px;
 	}
