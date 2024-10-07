@@ -11,7 +11,9 @@ export const useSelectHandler = (customConfig = {}) => {
   const [selectedOption, setSelectedOption] = useState<string[]>([]);
 
   const onClickHandler = (id) => {
+    // codition for multi select
     if (config.isMulti) {
+      // Nested options
       if (id.constructor.name == 'Array') {
         const index = selectedOption.indexOf(id[id.length - 1]);
         if (index > -1) {
@@ -20,6 +22,7 @@ export const useSelectHandler = (customConfig = {}) => {
         } else {
           setSelectedOption([...id]);
         }
+        // Single options
       } else {
         const index = selectedOption.indexOf(id);
         if (index > -1) {
@@ -30,6 +33,7 @@ export const useSelectHandler = (customConfig = {}) => {
         }
       }
     } else {
+      // condition for single select
       if (config.deselect) {
         if (id.constructor.name == 'Array') {
           //setSelectedOption(id)
