@@ -1,7 +1,7 @@
 import { ArgsTable, Primary, PRIMARY_STORY } from '@storybook/addon-docs/blocks';
 import React, { useState, useMemo } from 'react';
 import { Decorator } from '../../../Utilities/Storybook/DocsDecorator';
-import TabsNext from '../component/SessionTabs/TabsNext';
+import TabsAdvanced from '../component/TabsAdvanced/TabsAdvanced';
 import { examplesJson, infoDescription } from './config/DocsConfig';
 
 const defaultTabOptions = [
@@ -21,8 +21,8 @@ const defaultTabOptions = [
 ];
 
 export default {
-  title: 'Navigation/TabsNext',
-  component: TabsNext,
+  title: 'Navigation/TabsAdvanced',
+  component: TabsAdvanced,
   argTypes: {
     activeItemId: { description: 'Item identifier of active tab.' },
     dropdownOptions: { description: 'JSON to configure the actions of each tab.' },
@@ -228,7 +228,7 @@ export const PlaygroundLite = (args: any) => {
           const newTab = {
             id: (tabs.length + 1).toString(),
             name: selectedTab.name,
-            editName: (newName: any) => {},
+            editName: (newName: any) => { },
             disabled: false,
           };
 
@@ -279,7 +279,7 @@ export const PlaygroundLite = (args: any) => {
 
   return (
     <div className="p-m">
-      <TabsNext
+      <TabsAdvanced
         activateTab={setSelectedTab}
         items={tabsWithCustomMenu}
         createTab={handleCreateTab}

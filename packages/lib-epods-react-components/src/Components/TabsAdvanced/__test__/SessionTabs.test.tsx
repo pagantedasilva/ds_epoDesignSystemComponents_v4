@@ -4,7 +4,7 @@ import userEvent from '@testing-library/user-event';
 import { keyboard } from '@testing-library/user-event/dist/keyboard';
 import { wrappedWithTheme } from '../../../Utilities/test/test-utils';
 import { render, screen, fireEvent, cleanup } from '@testing-library/react';
-import TabsNext from '../component/SessionTabs/TabsNext';
+import TabsAdvanced from '../component/TabsAdvanced/TabsAdvanced';
 import { NewTabs } from '../component';
 import { forEach } from 'lodash';
 
@@ -562,7 +562,7 @@ describe.skip('SessionTabs component with false props', () => {
 
     return (
       <div className="p-m" data-testid="epo-tabs">
-        <TabsNext
+        <TabsAdvanced
           activateTab={setSelectedTab}
           items={tabs}
           createTab={handleCreateTab}

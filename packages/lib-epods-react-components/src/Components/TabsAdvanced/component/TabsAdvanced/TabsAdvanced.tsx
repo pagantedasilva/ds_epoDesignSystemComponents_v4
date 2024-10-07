@@ -12,7 +12,7 @@ const NAVIGATION_DISABLED = 0;
 const NAVIGATION_HIDDEN = -1;
 const SCROLL_INCREMENT = 100;
 
-const TabsNext = (props) => {
+const TabsAdvanced = (props) => {
   const {
     items,
     activeItemId,
@@ -318,4 +318,4 @@ const TabsNext = (props) => {
   );
 };
 
-export default TabsNext;
+export default TabsAdvanced;
