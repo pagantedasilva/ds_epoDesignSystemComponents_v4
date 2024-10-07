@@ -12,7 +12,6 @@ const ToolbarContainer = ({ className, children, size = 'default', ...rest }: ID
     default: '55px',
     large: '65px',
   };
-
   return (
     <ToolbarWrapper
       data-epo={`epo-toolbar-${meta.version}`}

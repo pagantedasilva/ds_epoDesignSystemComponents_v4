@@ -19,8 +19,7 @@ export default {
   },
   parameters: {
     ...Decorator(Primary, ArgsTable, PRIMARY_STORY, examplesJson, infoDescription, argTypes),
-    docs: {
-    },
+    docs: {},
   },
 };
 

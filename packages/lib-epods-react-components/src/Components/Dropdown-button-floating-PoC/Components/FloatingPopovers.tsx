@@ -1,4 +1,4 @@
-import * as React from 'react';
+import React from 'react';
 
 import {
   autoUpdate,
@@ -63,13 +63,16 @@ interface MenuProps {
   nested?: boolean;
   children?: React.ReactNode;
   icon?: any;
+  closeContextMenu?: () => void;
 }
 
+const testId = 'floating-popover';
+
 export const MenuComponent = React.forwardRef<HTMLButtonElement, MenuProps & React.HTMLProps<HTMLButtonElement>>(
-  ({ children, label, icon, ...props }, forwardedRef) => {
+  ({ children, label, icon, closeContextMenu, ...props }, forwardedRef) => {
     const [css] = useStyletron();
 
-    const [isOpen, setIsOpen] = React.useState(false);
+    const [isOpen, setIsOpen] = React.useState(closeContextMenu ? true : false);
     const [hasFocusInside, setHasFocusInside] = React.useState(false);
     const [activeIndex, setActiveIndex] = React.useState<number | null>(null);
 
@@ -156,6 +159,13 @@ export const MenuComponent = React.forwardRef<HTMLButtonElement, MenuProps & Rea
       }
     }, [tree, isOpen, nodeId, parentId]);
 
+    // If it is in ContextMenu mode, call to close the root useContextMenu
+    React.useEffect(() => {
+      if (!isOpen && closeContextMenu) {
+        closeContextMenu();
+      }
+    }, [isOpen]);
+
     return (
       <FloatingNode id={nodeId}>
         <div
@@ -207,7 +217,8 @@ export const MenuComponent = React.forwardRef<HTMLButtonElement, MenuProps & Rea
                       display: 'flex',
                       flexDirection: 'column',
                       gap: 'var(--epods--space-inset-s)',
-                      width: '300px',
+                      minWidth: '22.8rem',
+                      maxWidth: '30rem',
                       maxHeight: '80vh',
                       overflowY: 'auto',
                       boxShadow: 'var(--epods--box-shadow-third-bottom)',
@@ -216,6 +227,7 @@ export const MenuComponent = React.forwardRef<HTMLButtonElement, MenuProps & Rea
                       zIndex: 'var(--epods--zindex-dropdown)',
                     })}
                     style={floatingStyles}
+                    data-testid={`${testId}-list`}
                     {...getFloatingProps()}
                   >
                     {children}

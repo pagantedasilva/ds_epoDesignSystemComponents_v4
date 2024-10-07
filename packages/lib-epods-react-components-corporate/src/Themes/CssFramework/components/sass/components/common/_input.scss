@@ -9,9 +9,10 @@
 [epo-theme='corporate'] ::part(epo-data-table-#{$version}),
 [epo-theme='corporate'] [data-epo='epo-data-tree-#{$version}'],
 [epo-theme='corporate'] [data-epo='epo-data-table-#{$version}'] {
+	// Neutral variables
 	--epods--border-width-input: 1px;
 	--epods--focus-width-input: 2px;
-	--epods--color-input-text: var(--epods--color-text-primary);
+	--epods--color-input-text: var(--epods--color-corporate-cool-grey-15);
 	--epods--color-input-placeholder: var(--epods--color-text-disabled);
 	--epods--input-border: 1px solid var(--epods--color-border);
 
@@ -20,14 +21,14 @@
 	/* ------------------------- */
 	--epods--height-input: 30px;
 	--epods--height-color-input: 14px;
-	--epods--padding-topBottom-input: 3px;
-	--epods--padding-left-input: 8px;
+	--epods--padding-topBottom-input: 6px;
+	--epods--padding-left-input: var(--epods--space-inset-s);
 	--epods--padding-color-height-input: 14px;
 
 	--epods--input-large-height: 52px;
 	--epods--input-default-height: 36px;
-	--epods--input-compact-height: 30px;
-	--epods--input-mini-height: 26px;
+	--epods--input-compact-height: 32px;
+	--epods--input-mini-height: 20px;
 
 	/*
 	 It has the same values independent on the viewport
@@ -36,6 +37,7 @@
 	--epods--input-default-font-size: var(--epods--font-size-h5);
 	--epods--input-compact-font-size: var(--epods--font-size-c5);
 	--epods--input-mini-font-size: var(--epods--font-size-c6);
+	--epods--input-default-line-height: var(--epods--line-height-h5);
 
 	--epods--button-large-icon-size: var(--epods--icon-medium);
 	--epods--button-default-icon-size: var(--epods--icon-small);
@@ -48,13 +50,30 @@
 		--epods--padding-left-input: 9px;
 		--epods--padding-color-height-input: 14px;
 
-
 		--epods--input-large-height: 38px;
-
-
 	}
-}
 
-[data-baseweb='phone-input'] {
-	height: inherit;
+	// Corporate variables
+	--epods--padding-left-input: var(--epods--space-inset-s);
+	--epods--input-padding-x: var(--epods--space-inset-s);
+	--epods--input-padding-y: calc(var(--epods--space-inset-xxs) + var(--epods--space-inset-xxxs));
+
+	// Theme variables
+	--epods--input-border: var(--epods--color-border);
+	--epods--input-border-error: var(--epods--color-signal-error-border);
+	--epods--input-border-readonly: var(--epods--color-border-active);
+	--epods--input-border-warning: var(--epods--color-signal-warning-border);
+	--epods--input-border-positive: var(--epods--color-signal-success-border);
+	--epods--input-border-disabled: var(--epods--color-border-disabled);
+	--epods--input-fill: var(--epods--color-bg-input);
+	--epods--input-fill-error: var(--epods--color-signal-error-bg);
+	--epods--input-fill-readonly: var(--epods--color-bg-input-readonly);
+	--epods--input-fill-warning: var(--epods--color-signal-warning-bg);
+	--epods--input-fill-positive: var(--epods--color-signal-success-bg);
+	--epods--input-shadow-error: 0 0 0 1px  var(--epods--color-signal-error-border);
+	--epods--input-shadow-warning: 0 0 0 1px  var(--epods--color-signal-warning-border);
+	--epods--input-shadow-positive: 0 0 0 1px  var(--epods--color-signal-success-border);
+	--epods--input-shadow-focused-error: 0 0 0 1px  var(--epods--color-signal-error-border), 0 0 0 3px var(--epods--color-signal-error-bg-darker);
+	--epods--input-shadow-focused-warning: 0 0 0 1px  var(--epods--color-signal-warning-border), 0 0 0 3px var(--epods--color-signal-warning-bg-darker);
+	--epods--input-shadow-focused-positive: 0 0 0 1px  var(--epods--color-signal-success-border), 0 0 0 3px var(--epods--color-signal-success-bg-darker);
 }

@@ -1,4 +1,4 @@
-import * as React from 'react';
+import React from 'react';
 import { ApplicationNumber } from '../index';
 import { FormControl } from '../../Form-control';
 import { Dropdown } from '../../Dropdown';

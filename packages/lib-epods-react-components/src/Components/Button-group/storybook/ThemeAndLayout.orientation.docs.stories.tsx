@@ -2,7 +2,6 @@ import React from 'react';
 
 import { ButtonGroup } from '..';
 import { Button } from '../../Button';
-import { useStyletron } from '../../../Themes';
 import { DropdownButton } from '../../Dropdown-button';
 
 export default {
@@ -13,8 +12,7 @@ export default {
   },
   argTypes: {},
   parameters: {
-    docs: {
-    },
+    docs: {},
   },
 };
 
@@ -45,7 +43,7 @@ export const Orientation = () => {
         <Button aria-hidden="true" iconBefore="mode_edit" className="force-square-width-based"></Button>
         <DropdownButton
           buttonClassName="force-square-width-based"
-          buttonGroupShape="last"
+          buttongroupShape="last"
           onItemSelect={(item: any) => console.log(`${item} is selected in the dropdown`)}
           popoverPlacement="rightTop"
           iconChevron="keyboard_arrow_right"

@@ -14,7 +14,6 @@ export default {
     barcolor: { table: { category: 'Theming and layout' } },
     showLabel: { table: { category: 'Content' } },
     getProgressLabel: { table: { category: 'Content' } },
-
     ...getStorybookBaseTableConfig,
   },
   parameters: {

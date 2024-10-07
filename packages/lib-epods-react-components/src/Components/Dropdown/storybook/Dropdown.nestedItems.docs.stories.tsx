@@ -1,6 +1,6 @@
 import { Primary } from '@storybook/addon-docs';
 import React, { useState } from 'react';
-import { Dropdown } from '..';
+import { Dropdown as Select } from '..';
 import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
 import { FormControl } from '../../Form-control';
 import { MIcon } from '../../Icon';
@@ -8,7 +8,7 @@ import { Value } from '../types';
 
 export default {
   title: 'Forms/Select/Patterns/Nested Items (Experimental)',
-  component: Dropdown,
+  component: Select,
   parameters: {
     docs: {
       page: () => (
@@ -31,7 +31,7 @@ const FIRST_CHILD = [
       </span>
     ),
   },
-  { divider: true },
+  { separator: true, disabled: true },
   { id: '11', label: 'You have to update the style' },
   { id: '12', label: '..and then the overrides props' },
   { id: '13', label: 'with a custom component' },
@@ -75,11 +75,11 @@ export const NestedItems = (args: any) => {
         caption="Optional help text"
         label={
           <>
-            Dropdown example <span className="regular">(optional)</span>
+            Select example <span className="regular">(optional)</span>
           </>
         }
       >
-        <Dropdown
+        <Select
           options={items}
           labelKey="label"
           id="dynamicId-101"

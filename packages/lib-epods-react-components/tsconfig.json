@@ -28,7 +28,7 @@
     "baseUrl": "./",
     "types": ["node", "jest", "@testing-library/jest-dom", "resize-observer-browser"]
   },
-  "include": ["src/**/*", "src/custom.d.ts"],
+  "include": ["src", "src/custom.d.ts"],
   "exclude": [
     "node_modules",
     "build",

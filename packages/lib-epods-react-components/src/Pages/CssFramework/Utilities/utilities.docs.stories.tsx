@@ -1,9 +1,9 @@
 import React from 'react';
-
+import { Column } from '../../../Components/Column';
 import { DataTable } from '../../../Components/Data-table';
 import { Input } from '../../../Components/Input';
 import { dataClasses } from './utilities_table.min';
-import { Column } from '../../../Components/Column';
+
 export default {
   title: 'CssFramework/Utilities',
   parameters: {

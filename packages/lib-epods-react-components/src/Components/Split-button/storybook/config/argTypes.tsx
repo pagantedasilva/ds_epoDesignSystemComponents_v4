@@ -1,6 +1,3 @@
-import React from 'react';
-import { getStorybookBaseTableConfig, getStorybookFormTableConfig } from '../../../../Utilities/types/SharedProps';
-
 export const argTypes = {
   theme: {
     description: 'Defines the variant of the component',

@@ -1,9 +1,9 @@
+import { Primary } from '@storybook/addon-docs';
 import React from 'react';
 import { Avatar } from '..';
 import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
-import { Primary } from '@storybook/addon-docs';
-import { useStyletron } from '../../../Themes';
 import { Button } from '../../Button';
+
 export default {
   title: 'Information/Avatar/Status/Focusable',
   component: Avatar,
@@ -20,7 +20,6 @@ export default {
 };
 
 export const Focusable = () => {
-  const [css] = useStyletron();
   return (
     <Button
       theme="minimal"

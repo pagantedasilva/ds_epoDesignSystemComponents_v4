@@ -88,13 +88,13 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
               <div className={css(noEllipsis ? { ...snackbarIconStyle, alignSelf: 'baseline' } : snackbarIconStyle)}>
                 {displayTitleOnTooltip || typeof text !== 'string' ? (
                   <StatefulTooltip placement="bottom" ignoreBoundary content={propTitle || AUTOMATIC_TITLES[kind]}>
-                    <MIcon tabindex="0" icon={kindIcon} color={colorIcon} size={'var(--epods--feddback-icon-size)'} />
+                    <MIcon tabindex="0" icon={kindIcon} color={colorIcon} size={'var(--epods--feedback-icon-size)'} />
                   </StatefulTooltip>
                 ) : (
                   <MIcon
                     icon={kindIcon}
                     color={colorIcon}
-                    size={'var(--epods--feddback-icon-size)'}
+                    size={'var(--epods--feedback-icon-size)'}
                     aria-hidden="true"
                   />
                 )}

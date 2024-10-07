@@ -4,7 +4,7 @@ import { IDummyProps } from './types';
 import { overrides as customOverrides } from './overrides';
 import { mergeOverrides } from 'baseui';
 
-export const View: any = React.forwardRef((props: IDummyProps, ref: any) => {
+export const View = React.forwardRef((props: IDummyProps, ref: any) => {
   const {
     clearable = false,
     required = false,

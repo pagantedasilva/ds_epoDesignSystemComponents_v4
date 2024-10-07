@@ -1,12 +1,14 @@
-import React, { ReactNode, useEffect, useRef, useState } from 'react';
-import { DataTree, Row } from '..';
-import { Dropdown } from '../..';
 import ChevronRight from '@epo/epods-svg-icons/lib/Icons/ChevronRight';
 import { Email } from '@epo/epods-svg-icons/lib/Icons/Email';
 import { KeyboardArrowDown } from '@epo/epods-svg-icons/lib/Icons/KeyboardArrowDown';
+import React, { ReactNode, useEffect, useRef, useState } from 'react';
+import { useStyletron } from 'styletron-react';
+import { DataTree, Row } from '..';
+import { Dropdown } from '../..';
 import { Badge } from '../../Badge';
 import { Button } from '../../Button';
 import { Column } from '../../Column';
+import { OnChangeParams, Option } from '../../Dropdown/types';
 import { Input } from '../../Input';
 import { Link } from '../../Link';
 import { Tag } from '../../Tag';
@@ -22,9 +24,6 @@ import {
   dataBMCD,
   folderStructureData,
 } from './exampleData';
-import { ExtendedPaginatorTemplate } from '../../Paginator/types';
-import { OnChangeParams, Option } from '../../Dropdown/types';
-import { useStyletron } from 'styletron-react';
 
 export default {
   title: 'Information/DataTree',

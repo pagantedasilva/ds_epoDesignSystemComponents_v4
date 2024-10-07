@@ -24,47 +24,48 @@ export default {
     },
   },
 };
-
-const folder = {
-  name: '',
-  children: [
-    {
-      name: 'Fruits',
-      extra: 'extra',
-      children: [
-        { name: 'Avocados', id: 'Avocados' },
-        { name: 'Bananas' },
-        { name: 'Berries' },
-        { name: 'Oranges' },
-        { name: 'Pears' },
-      ],
-    },
-    {
-      name: 'Drinks',
-      children: [
-        { name: 'Apple Juice' },
-        { name: 'Chocolate' },
-        { name: 'Coffee' },
-        {
-          name: 'Tea',
-          children: [{ name: 'Black Tea' }, { name: 'Green Tea' }, { name: 'Red Tea' }, { name: 'Matcha' }],
-        },
-      ],
-    },
-    {
-      name: 'Vegetables',
-      children: [{ name: 'Beets' }, { name: 'Carrots' }, { name: 'Celery' }, { name: 'Lettuce' }, { name: 'Onions' }],
-    },
-  ],
-};
-
-const data = flattenTree(folder);
-
 export const MultiselectOption01 = () => {
   const [text, setText] = React.useState('');
   const [selected, setSelected] = React.useState<any>(null);
   const [css] = useStyletron();
-  const tifOptions = selected && Array.from(selected).map((value, key) => <p key={key}>{data[value as any].name}</p>);
+
+  const folder = {
+    name: '',
+    children: [
+      {
+        name: 'Fruits',
+        extra: 'extra',
+        children: [
+          { name: 'Avocados', id: 'Avocados' },
+          { name: 'Bananas' },
+          { name: 'Berries' },
+          { name: 'Oranges' },
+          { name: 'Pears' },
+        ],
+      },
+      {
+        name: 'Drinks',
+        children: [
+          { name: 'Apple Juice' },
+          { name: 'Chocolate' },
+          { name: 'Coffee' },
+          {
+            name: 'Tea',
+            children: [{ name: 'Black Tea' }, { name: 'Green Tea' }, { name: 'Red Tea' }, { name: 'Matcha' }],
+          },
+        ],
+      },
+      {
+        name: 'Vegetables',
+        children: [{ name: 'Beets' }, { name: 'Carrots' }, { name: 'Celery' }, { name: 'Lettuce' }, { name: 'Onions' }],
+      },
+    ],
+  };
+
+  const data = flattenTree(folder);
+
+  const tifOptions = selected && Array.from(selected).map((value, key) => <p>{data[value as any].name}</p>);
+
   return (
     <div style={{ background: 'var(--epods--color-bg-canvas)', height: '500px', display: 'flex' }}>
       <div
@@ -87,11 +88,11 @@ export const MultiselectOption01 = () => {
           propagateSelectUpwards
           onClick={({ ...rest }) => console.log('::- onClick :: ', rest)}
           onFocus={({ ...rest }) => console.log('::- onFocus :: ', rest)}
-          onSelect={({ treeState }) => {
+          onSelect={({ treeState, element, isSelected, ...rest }) => {
             console.log(treeState.selectedIds);
             setSelected(treeState.selectedIds);
           }}
-          onExpand={({ isExpanded, element }) => isExpanded && setText(element.name)}
+          onExpand={({ isExpanded, element, ...rest }) => isExpanded && setText(element.name)}
           togglableSelect
           nodeRenderer={({
             element,
@@ -101,6 +102,7 @@ export const MultiselectOption01 = () => {
             isDisabled,
             isHalfSelected,
             getNodeProps,
+            level,
             handleSelect,
             handleExpand,
             dispatch,

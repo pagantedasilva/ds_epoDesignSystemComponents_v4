@@ -1,6 +1,6 @@
 import { Primary } from '@storybook/addon-docs';
 import React, { useState } from 'react';
-import { Dropdown } from '..';
+import { Dropdown as Select } from '..';
 import { useStyletron } from '../../../Themes';
 import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
 import { FormControl } from '../../Form-control';
@@ -8,7 +8,7 @@ import { ISmartProps, Value } from '../types';
 
 export default {
   title: 'Forms/Select/Patterns/End Enhancer Label Info',
-  component: Dropdown,
+  component: Select,
   parameters: {
     docs: {
       page: () => (
@@ -23,18 +23,6 @@ export default {
 
 export const EndEnhancerLabelInfo = (args: ISmartProps) => {
   const [value, setValue] = useState<Value>([{ label: 'Azure', id: '#F0FFFF' }]);
-  const [css] = useStyletron();
-  const afterOptions = (color: string) => {
-    return {
-      marginRight: '8px',
-      height: '16px',
-      width: '16px',
-      borderRadius: '4px',
-      display: 'inline-block',
-      backgroundColor: color,
-      border: '1px solid #999',
-    };
-  };
 
   return (
     <div style={{ width: '350px', height: '260px' }}>
@@ -42,11 +30,11 @@ export const EndEnhancerLabelInfo = (args: ISmartProps) => {
         caption="Optional help text"
         label={
           <>
-            Dropdown example <span className="regular">(optional)</span>
+            Select example <span className="regular">(optional)</span>
           </>
         }
       >
-        <Dropdown
+        <Select
           options={[
             {
               label: 'Aqua',

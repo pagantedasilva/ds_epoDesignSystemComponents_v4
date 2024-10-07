@@ -1,11 +1,10 @@
-import * as React from 'react';
+import React from 'react';
 
 import { List } from '..';
 import { ISmartProps } from '../types';
-import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
 
+import { ArgsTable, Primary, PRIMARY_STORY } from '@storybook/addon-docs';
 import { Decorator } from '../../../Utilities/Storybook/DocsDecorator';
-import { Primary, ArgsTable, PRIMARY_STORY } from '@storybook/addon-docs';
 import { examplesJson, infoDescription } from './config/DocsConfig';
 import { argTypes } from './config/argTypes';
 

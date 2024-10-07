@@ -1,15 +1,13 @@
-import React, { useState } from 'react';
-import { FormControl } from '../../Form-control';
-import { useStyletron } from '../../../Themes';
-import { Label } from '../../Typography';
+import { ArgsTable, Primary, PRIMARY_STORY } from '@storybook/addon-docs';
+import React from 'react';
 import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
-import { Primary, ArgsTable, PRIMARY_STORY } from '@storybook/addon-docs';
+import { Label } from '../../Typography';
 //import { TimePicker } from 'baseui/timepicker';
 import { TimePicker, TimePickerProps } from '../';
 let date = new Date();
 
 export default {
-  title: 'Drupal/Forms/TimePicker',
+  title: 'Forms/Experimental/TimePicker',
   component: TimePicker,
   argTypes: {
     format: {

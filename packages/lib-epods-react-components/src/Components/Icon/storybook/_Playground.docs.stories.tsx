@@ -2,10 +2,9 @@ import React from 'react';
 
 import { MIcon } from '..';
 import { DocMIcon as Icon, IPropTypes } from './IconDoc';
-import { getStorybookBaseTableConfig, getStorybookFormTableConfig } from '../../../Utilities/types/SharedProps';
 
+import { ArgsTable, Primary, PRIMARY_STORY } from '@storybook/addon-docs';
 import { Decorator } from '../../../Utilities/Storybook/DocsDecorator';
-import { Primary, ArgsTable, PRIMARY_STORY } from '@storybook/addon-docs';
 import { examplesJson, infoDescription } from './config/DocsConfig';
 
 export default {

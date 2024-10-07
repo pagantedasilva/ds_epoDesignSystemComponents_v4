@@ -1,9 +1,7 @@
-import { Style } from '@epo/epods-svg-icons/lib/Icons/Style'; // theme
-import { ViewCompact } from '@epo/epods-svg-icons/lib/Icons/ViewCompact'; // patterns
 import { Transform } from '@epo/epods-svg-icons/lib/Icons/Transform'; // Variants
-import { Sitemap } from '@epo/epods-svg-icons/lib/Icons/Sitemap'; // STATUS
-import { ButtonOverrides } from './DocsOverrides';
+import { ViewCompact } from '@epo/epods-svg-icons/lib/Icons/ViewCompact'; // patterns
 import React from 'react';
+import { ButtonOverrides } from './DocsOverrides';
 
 export const infoDescription = {
   name: 'Data table',

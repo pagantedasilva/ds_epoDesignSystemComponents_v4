@@ -6,7 +6,16 @@ import { argsTypes } from './config/argsTypes';
 export default {
   title: 'Experimental/Accordion/Demo',
   component: Accordion,
-  argTypes: argsTypes,
+  argTypes: {
+    accordion: { table: { category: 'Layout' }, control: { type: 'boolean' } },
+  },
+  parameters: {
+    docs: {
+      description: {
+        component: '',
+      },
+    },
+  },
 };
 
 export const Demo = ({ accordion, onChange, ...args }) => {

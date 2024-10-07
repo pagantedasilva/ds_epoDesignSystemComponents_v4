@@ -3,6 +3,7 @@ import { Avatar } from '..';
 import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
 import { Primary } from '@storybook/addon-docs';
 import { C5s } from '../../Typography';
+
 export default {
   title: 'Information/Avatar/Responsive/Truncate',
   component: Avatar,

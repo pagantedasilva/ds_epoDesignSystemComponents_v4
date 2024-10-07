@@ -27,34 +27,6 @@ export const infoDescription = {
 // GROUPS: responsive (DevicesOther)
 export const examplesJson = [
   {
-    group: 'Theme and layout',
-    icon: ({ size, color }: any) => <ViewCompact size={size} color={color} />,
-    examples: [
-      {
-        title: 'Themes',
-        storyId: 'forms-textarea-theme-and-layout-themes--themes',
-        cols: 'col-12',
-        tags: [
-          { label: 'Pattern', theme: 'info' },
-          { label: 'v2.0', theme: 'danger' },
-          { label: 'v3.0', theme: 'positive' },
-          { label: 'v4.0', theme: 'positive' },
-        ],
-      },
-      {
-        title: 'Captions',
-        storyId: 'forms-textarea-theme-and-layout-captions--captions',
-        cols: 'col-12',
-        tags: [
-          { label: 'Pattern', theme: 'info' },
-          { label: 'v2.0', theme: 'danger' },
-          { label: 'v3.0', theme: 'positive' },
-          { label: 'v4.0', theme: 'positive' },
-        ],
-      },
-    ],
-  },
-  {
     group: 'Behaviours',
     icon: ({ size, color }: any) => <ViewCompact size={size} color={color} />,
     examples: [
@@ -66,7 +38,32 @@ export const examplesJson = [
           { label: 'Basic', theme: 'info' },
           { label: 'v2.0', theme: 'warning' },
           { label: 'v3.0', theme: 'positive' },
-          { label: 'v4.0', theme: 'positive' },
+        ],
+      },
+      {
+        title: 'Autosize',
+        storyId: 'forms-textarea-behaviours-autosize--autosize',
+        cols: 'col-12 col-md-6',
+        tags: [
+          { label: 'Basic', theme: 'info' },
+          { label: 'v2.0', theme: 'warning' },
+          { label: 'v3.0', theme: 'positive' },
+        ],
+      },
+    ],
+  },
+  {
+    group: 'pattenrs',
+    icon: ({ size, color }: any) => <ViewCompact size={size} color={color} />,
+    examples: [
+      {
+        title: 'Phantom save',
+        storyId: 'forms-textarea-patterns-phantom-save--phantom-save',
+        cols: 'col-12 col-md-6',
+        tags: [
+          { label: 'Basic', theme: 'info' },
+          { label: 'v2.0', theme: 'warning' },
+          { label: 'v3.0', theme: 'positive' },
         ],
       },
     ],

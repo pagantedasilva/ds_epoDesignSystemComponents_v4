@@ -19,7 +19,7 @@ export default {
   },
 };
 
-export const VerticalLayout = (args: CheckboxProps) => {
+export const VerticalLayout = (args: any) => {
   const [valueFirst, setValueFirst] = useState(false);
   const [valueSecond, setValueSecond] = useState(true);
   const [valueThird, setValueThird] = useState(false);
@@ -42,7 +42,7 @@ export const VerticalLayout = (args: CheckboxProps) => {
                 aria-label="Checkbox label"
                 className="mt-xs"
                 checked={valueSecond}
-                onChange={(e) => setValueSecond(e.target.checked)}
+                onChange={(e: any) => setValueSecond(e.target.checked)}
               >
                 {args.children || 'Checkbox label'}
               </Checkbox>
@@ -54,7 +54,7 @@ export const VerticalLayout = (args: CheckboxProps) => {
                 description={args.description || 'Checkbox label'}
                 isIndeterminate
                 checked={valueThird}
-                onChange={(e) => setValueThird(e.target.checked)}
+                onChange={(e: any) => setValueThird(e.target.checked)}
               >
                 {args.children || 'Short label'}
               </Checkbox>
@@ -70,7 +70,7 @@ export const VerticalLayout = (args: CheckboxProps) => {
                 error
                 aria-label="Checkbox label"
                 checked={valueFirst}
-                onChange={(e) => setValueFirst(e.target.checked)}
+                onChange={(e: any) => setValueFirst(e.target.checked)}
                 description={args.description || 'Optional text'}
               >
                 {args.children || 'Long checkbox item label'}
@@ -81,7 +81,7 @@ export const VerticalLayout = (args: CheckboxProps) => {
                 aria-label="Checkbox label"
                 description={args.description || 'Optional text'}
                 checked={valueSecond}
-                onChange={(e) => setValueSecond(e.target.checked)}
+                onChange={(e: any) => setValueSecond(e.target.checked)}
                 error
               >
                 {args.children || 'Checkbox label'}
@@ -94,7 +94,7 @@ export const VerticalLayout = (args: CheckboxProps) => {
                 isIndeterminate
                 error
                 checked={valueThird}
-                onChange={(e) => setValueThird(e.target.checked)}
+                onChange={(e: any) => setValueThird(e.target.checked)}
               >
                 {args.children || 'Short label'}
               </Checkbox>
@@ -111,7 +111,7 @@ export const VerticalLayout = (args: CheckboxProps) => {
                 aria-label="Checkbox label"
                 description={args.description || 'Long checkbox item label'}
                 checked={valueFirst}
-                onChange={(e) => setValueFirst(e.target.checked)}
+                onChange={(e: any) => setValueFirst(e.target.checked)}
               >
                 {args.children || 'Checkboxlabel'}
               </Checkbox>
@@ -122,7 +122,7 @@ export const VerticalLayout = (args: CheckboxProps) => {
                 description={args.description || 'Optional text'}
                 disabled
                 checked={valueSecond}
-                onChange={(e) => setValueSecond(e.target.checked)}
+                onChange={(e: any) => setValueSecond(e.target.checked)}
               >
                 {args.children || 'Checkbox label'}
               </Checkbox>
@@ -134,7 +134,7 @@ export const VerticalLayout = (args: CheckboxProps) => {
                 isIndeterminate
                 disabled
                 checked={valueThird}
-                onChange={(e) => setValueThird(e.target.checked)}
+                onChange={(e: any) => setValueThird(e.target.checked)}
               >
                 {args.children || 'Short label'}
               </Checkbox>

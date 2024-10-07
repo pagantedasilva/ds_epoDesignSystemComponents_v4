@@ -15,9 +15,9 @@ export const sliderRootStyles = () => {
 
 export const sliderTrackStyles = () => {
   return {
-    style: ({ $theme }) => {
+    style: () => {
       return {
-        paddingBottom: $theme.slider.trackPaddingBottom,
+        paddingBottom: 'var(--epods-slider-trackPaddingBottom)',
       };
     },
   };
@@ -32,31 +32,35 @@ export const sliderInnerTrackStyles = (props: IDummyProps) => {
   const thumbsNumber = props.value.length;
 
   return {
-    style: ({ $theme }) => {
+    style: () => {
       const trackActiveBackground = props.disabled
         ? 'var(--epods--color-bg-primary-disabled)'
-        : $theme.slider.trackActiveBackground;
-      const trackBackground = props.disabled ? 'var(--epods--color-bg-inactive)' : $theme.slider.trackBackground;
+        : 'var(--epods--slider--trackActiveBackgroundColor)';
+      const trackBackground = props.disabled
+        ? 'var(--epods--slider--trackInactiveBackgroundColor)'
+        : 'var(--epods--slider--trackInactiveBackgroundColor)';
 
       return {
         background:
           thumbsNumber > 1
             ? `linear-gradient(to right, ${trackBackground} 0%, ${trackBackground} ${percent0}%, ${trackActiveBackground} ${percent0}%, ${trackActiveBackground} ${percent1}%, ${trackBackground} ${percent1}%, ${trackBackground} 100%)`
             : `linear-gradient(to right, ${trackActiveBackground} 0%, ${trackActiveBackground} ${percent0}%, ${trackBackground} ${percent0}%, ${trackBackground} 100%)`,
-        height: $theme.slider.trackHeight,
+        height: 'var(--epods-slider-trackHeight)',
       };
     },
   };
 };
 
 export const sliderThumbStyles = (props: IDummyProps) => {
+  const sliderThumbMode = props.value.length == 1 ? 'default' : 'range';
+
   return {
-    style: ({ $theme }) => {
+    style: ({ $thumbIndex }) => {
       if (props.kind === 'circle') {
         return {
-          height: $theme.slider.thumbCircleWidh,
-          width: $theme.slider.thumbCircleHeight,
-          display: 'flex',
+          height: 'var(--epods-slider-thumbCircleWidh)',
+          width: 'var(--epods-slider-thumbCircleHeight)',
+          display: 'flex' as any,
           alignItems: 'center',
           justifyContent: 'center',
           ...borderRadius('50%'),
@@ -64,22 +68,40 @@ export const sliderThumbStyles = (props: IDummyProps) => {
           borderColor: props.disabled ? 'var(--epods--color-border-light)' : 'var(--epods--color-border)',
           borderStyle: 'solid',
           textAlign: 'center' as 'center',
-          backgroundColor: $theme.slider.thumbBackground,
+          backgroundColor: 'var(--epods--color-grey-0)',
           color: props.disabled ? 'var(--epods--color-text-disabled)' : 'var(--epods--color-text-primary)',
           fontSize: 'var(--epods--font-size-p)',
-          boxShadow: '0px 4px 8px rgba(94, 124, 143, 0.3)',
+          boxShadow: 'var(--epods--slider--thumbShadow)',
           ':focus': props.disabled ? null : focusRing,
         };
       }
       return {
-        height: $theme.slider.thumbHeight,
-        width: $theme.slider.thumbWidth,
-        ...borderRadius('2.5px'),
+        height: '24px',
+        width:
+          sliderThumbMode == 'default'
+            ? 'var(--epods--slider--thumb-defaultModeWidth)'
+            : 'var(--epods--slider--thumb-rangeModeWidth)',
+        borderTopLeftRadius:
+          $thumbIndex === 0
+            ? 'var(--epods--slider--thumbBorderRadius)'
+            : 'var(--epods--slider--splittingThumbBorderRadius)',
+        borderBottomLeftRadius:
+          $thumbIndex === 0
+            ? 'var(--epods--slider--thumbBorderRadius)'
+            : 'var(--epods--slider--splittingThumbBorderRadius)',
+        borderBottomRightRadius:
+          $thumbIndex === 0 && sliderThumbMode === 'range'
+            ? 'var(--epods--slider--splittingThumbBorderRadius)'
+            : 'var(--epods--slider--thumbBorderRadius)',
+        borderTopRightRadius:
+          $thumbIndex === 0 && sliderThumbMode === 'range'
+            ? 'var(--epods--slider--splittingThumbBorderRadius)'
+            : 'var(--epods--slider--thumbBorderRadius)',
         ...borderWidth('1px'),
         borderColor: 'var(--epods--color-border)',
         borderStyle: 'solid',
-        backgroundColor: $theme.slider.thumbBackground,
-        boxShadow: '0px 4px 8px rgba(94, 124, 143, 0.3)',
+        backgroundColor: 'var(--epods--color-grey-0)',
+        boxShadow: 'var(--epods--slider--thumbShadow)',
         ':focus': props.disabled ? null : focusRing,
       };
     },
@@ -88,18 +110,18 @@ export const sliderThumbStyles = (props: IDummyProps) => {
 
 export const sliderInnerThumbStyles = (kind?: keyof typeof KIND) => {
   return {
-    style: ({ $theme }) => {
+    style: () => {
       if (kind === 'circle') {
         return {
-          display: 'none',
+          display: 'none' as any,
         };
       }
       return {
-        width: $theme.slider.thumbTickWidth,
-        height: $theme.slider.thumbTickHeight,
+        width: 'var(--epods--slider--inner-thumb-width)',
+        height: 'var(--epods--slider--inner-thumb-height)',
         position: 'absolute',
         top: '6px',
-        backgroundColor: 'var(--epods--color-bluegrey-600)',
+        backgroundColor: 'var(--epods--slider--innerThumbColor)',
       };
     },
   };
@@ -107,7 +129,7 @@ export const sliderInnerThumbStyles = (kind?: keyof typeof KIND) => {
 
 export const sliderThumbValueStyles = (kind?: keyof typeof KIND) => {
   return {
-    style: ({ $theme }) => {
+    style: () => {
       if (kind === 'circle') {
         return {
           top: 'unset',
@@ -119,12 +141,12 @@ export const sliderThumbValueStyles = (kind?: keyof typeof KIND) => {
       }
       return {
         fontFamily: 'var(--epods--font-base)',
-        color: 'inherit',
-        fontSize: 'var(--epods--font-size-p)',
-        lineHeight: 'var(--epods--line-height-p)',
-        top: $theme.slider.thumbValueTop,
+        color: 'var(--epods--slider--thumbValueColor)',
+        fontSize: 'var(--epods--slider--thumbValueFontSize)',
+        lineHeight: 'var(--epods--slider--thumbValueLineHeight)',
+        top: 'var(--epods-slider-thumbValueTop)',
         width: 'auto',
-        height: $theme.slider.thumbTickHeight,
+        height: 'var(--epods--slider--inner-thumb-width)',
         outline: 'none',
         backgroundColor: 'none',
         paddingTop: 0,

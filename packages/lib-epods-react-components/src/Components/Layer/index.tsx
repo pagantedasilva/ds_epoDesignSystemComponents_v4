@@ -1,16 +1,45 @@
 import { useStyletron } from 'baseui';
 import { Layer, NormalizedOffsets, PopperDataObject, TetherBehavior } from 'baseui/layer';
-import * as React from 'react';
+import React from 'react';
+import meta from '../../meta-data.json';
+import { paddingSize } from '../../Utilities/utils/Theming';
 import { TooltipProps } from '../Tooltip';
-import { tooltipBaseStyle } from '../Tooltip/styles';
-import { LayerTooltipProps, WrapperProps } from './types';
+import { commonTooltipInnerOverrides } from '../Tooltip/styles';
+import { LayerTooltipProps } from './types';
 
-function Wrapper(props: WrapperProps) {
+const tooltipBaseStyle = (props: any) => {
+  const { size = 'default' } = props;
+
+  return {
+    maxWidth: '600px',
+    fontFamily: 'var(--epods--font-base)',
+    ...paddingSize(
+      'var(--epods--space-inset-xs)', //$theme.tooltip.tooltipPaddingTopBottom,
+      'var(--epods--space-inset-s)', //$theme.tooltip.tooltipPaddingLeftRight,
+      'var(--epods--space-inset-xs)', //$theme.tooltip.tooltipPaddingTopBottom,
+      'var(--epods--space-inset-s)' //$theme.tooltip.tooltipPaddingLeftRight,
+    ),
+    fontSize: 'var(--epods--tooltip-' + size + '-font-size)',
+    lineHeight: 'var(--epods--tooltip-' + size + '-line-height)',
+    ':hover': {
+      cursor: 'pointer',
+    },
+    ...commonTooltipInnerOverrides,
+  };
+};
+
+function Wrapper(props: any) {
   const [css] = useStyletron();
   const { offset, children, forwardedRef } = props;
   return (
     <div
+      data-epo={`epo-tooltip-${meta.version}`}
       className={css({
+        backgroundColor: 'var(--epods--tooltip-background)',
+        borderTopRightRadius: 'var(--epods--tooltip-radius)',
+        borderTopLeftRadius: 'var(--epods--tooltip-radius)',
+        borderBottomRightRadius: 'var(--epods--tooltip-radius)',
+        borderBottomLeftRadius: 'var(--epods--tooltip-radius)',
         position: 'absolute',
         top: `${offset.top}px` || 0,
         left: `${offset.left}px` || 0,

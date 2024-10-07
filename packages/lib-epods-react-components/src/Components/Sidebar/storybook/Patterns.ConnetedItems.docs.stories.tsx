@@ -1,46 +1,19 @@
 import { Primary } from '@storybook/addon-docs';
-import React, { useId } from 'react';
+import React from 'react';
 import { SideBarProps, Sidebar, SidebarGroup, SidebarGroupProps, SidebarItem, SidebarMultiItem } from '../';
-import { ReactFocusLock, useStyletron } from '../../../Themes';
+import { useStyletron } from '../../../Themes';
 import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
 import { Button } from '../../Button';
 import { StatefulPopover } from '../../Popover';
-import { argTypes } from './config/argTypes';
 
 export default {
   title: 'Navigation/Sidebar/Patterns/Connected Items',
   component: Sidebar,
   argTypes: {
-    ...argTypes,
-    widthExpanded: {
-      table: {
-        category: 'Theme and layout',
-        type: {
-          summary: 'string',
-        },
-      },
-      control: { type: 'text' },
-      defaultValue: '300px',
-    },
-    defaultIsCollapsed: {
-      table: {
-        category: 'Theme and layout',
-        type: {
-          summary: 'boolean',
-        },
-      },
-      control: { type: 'boolean' },
-      defaultValue: false,
-    },
+    widthExpanded: { table: { category: 'Theme and layout' }, defaultValue: '300px' },
+    defaultIsCollapsed: { table: { category: 'Theme and layout' }, defaultValue: false },
     collapseButtonPlacement: {
-      table: {
-        category: 'Theme and layout',
-        type: {
-          summary: ['top', 'bottom'],
-        },
-      },
-      control: { type: 'select' },
-      description: 'Defines the placement of the collapse/expand button on the sidebar',
+      table: { category: 'Theme and layout' },
       options: ['top', 'bottom'],
       defaultValue: 'top',
     },
@@ -48,61 +21,30 @@ export default {
     items: { table: { disable: true } },
     bottomGroup: { table: { disable: true } },
     onIsCollapsedChange: { table: { disable: true } },
-    hideCollapseButton: {
-      table: {
-        category: 'Theme and layout',
-        type: {
-          summary: 'boolean',
-        },
-      },
-      control: { type: 'boolean' },
-      description: 'Hides the collapse/expand button from the component',
-      defaultValue: false,
-    },
-    asOverlay: {
-      description: 'Shows the sidebar as an overlay',
-      table: {
-        category: 'Theme and layout',
-        type: {
-          summary: 'boolean',
-        },
-      },
-      control: { type: 'boolean' },
-      defaultValue: false,
-    },
-    fixable: {
-      table: {
-        category: 'Theme and layout',
-        type: {
-          summary: 'boolean',
-        },
-      },
-      control: { type: 'boolean' },
-      defaultValue: false,
-    },
-    resizable: {
-      table: {
-        category: 'Theme and layout',
-        type: {
-          summary: 'boolean',
-        },
-      },
-      control: { type: 'boolean' },
-      defaultValue: false,
-    },
+    hideCollapseButton: { table: { category: 'Theme and layout' }, defaultValue: false },
+    asOverlay: { table: { category: 'Theme and layout' }, defaultValue: false },
+    fixable: { table: { category: 'Theme and layout' }, control: { type: 'boolean' }, defaultValue: false },
+    resizable: { table: { category: 'Theme and layout' }, control: { type: 'boolean' }, defaultValue: false },
     size: {
-      table: {
-        category: 'Theme and layout',
-        type: {
-          summary: ['mini', 'compact', 'default', 'large'],
-        },
-      },
+      table: { category: 'Theme and layout' },
       control: {
         type: 'select',
         options: ['mini', 'compact', 'default', 'large'],
       },
       default: 'default',
     },
+    // -----------------------------------
+    /* id: { table: { disable: true } },
+		key: { table: { disable: true } },
+		ref: { table: { disable: true } },
+		className: { table: { disable: true } },
+		'root-ref': { table: { disable: true } },
+		'root-role': { table: { disable: true } },
+		'root-tabindex': { table: { disable: true } },
+		'root-props': { table: { disable: true } },
+		name: { table: { disable: true } },
+		tabIndex: { table: { disable: true } },
+		'input-props': { table: { disable: true } }, */
   },
   parameters: {
     docs: {
@@ -127,13 +69,13 @@ export const ConnectedItems = ({ widthExpanded = '300px', defaultIsCollapsed = t
 
   // TODO: replace with common SidebarMenuItem component
   function SidebarMenuItem(props: SidebarMenuItemProps) {
-    const menuId = useId();
+    const menuId = React.useId();
 
     return (
       <StatefulPopover
         inverted
         ignoreBoundary
-        autoFocus={false}
+        autoFocus
         focusLock
         renderAll
         content={() =>
@@ -192,98 +134,94 @@ export const ConnectedItems = ({ widthExpanded = '300px', defaultIsCollapsed = t
           defaultIsCollapsed={true}
         >
           <SidebarGroup aria-label="Primary" className={`border-top border-light`}>
-            <ReactFocusLock>
+            <SidebarItem
+              icon="mode_edit"
+              as="button"
+              onClick={() => setSelected(1)}
+              isactive={(selected == 1).toString()}
+            >
+              Item 1
+            </SidebarItem>
+            <SidebarItem
+              icon="mode_edit"
+              as="button"
+              onClick={() => setSelected(2)}
+              isactive={(selected == 2).toString()}
+            >
+              Item 2
+            </SidebarItem>
+            <SidebarMultiItem
+              active={selected == 4 || selected == 3 || selected == 51 || selected == 52 || selected == 53}
+            >
               <SidebarItem
                 icon="mode_edit"
                 as="button"
-                onClick={() => setSelected(1)}
-                isactive={(selected == 1).toString()}
+                onClick={() => setSelected(3)}
+                isactive={(selected == 3).toString()}
               >
-                Item 1
+                Item 3
               </SidebarItem>
               <SidebarItem
                 icon="mode_edit"
                 as="button"
-                onClick={() => setSelected(2)}
-                isactive={(selected == 2).toString()}
+                onClick={() => setSelected(4)}
+                isactive={(selected == 4).toString()}
               >
-                Item 2
+                Item 4
               </SidebarItem>
-              <SidebarMultiItem
-                active={selected == 4 || selected == 3 || selected == 51 || selected == 52 || selected == 53}
-              >
-                <SidebarItem
-                  icon="mode_edit"
-                  as="button"
-                  onClick={() => setSelected(3)}
-                  isactive={(selected == 3).toString()}
-                >
-                  Item 3
-                </SidebarItem>
-                <SidebarItem
-                  icon="mode_edit"
-                  as="button"
-                  onClick={() => setSelected(4)}
-                  isactive={(selected == 4).toString()}
-                >
-                  Item 4
-                </SidebarItem>
-                <SidebarMenuItem
-                  icon="list"
-                  hasTooltip={false}
-                  id="sidebar-item-1-item-trigger"
-                  isactive={(selected == 5 || selected == 51 || selected == 52 || selected == 53).toString()}
-                  onClick={() => setSelected(5)}
-                  subItems={({ groupProps }) => (
-                    <div className={css({ width: '250px' })}>
-                      <SidebarGroup {...groupProps} aria-label={'sub group'}>
-                        <ReactFocusLock returnFocus>
-                          <SidebarItem
-                            hasTooltip={false}
-                            isCollapsible={false}
-                            as="button"
-                            onClick={() => setSelected(51)}
-                            isactive={(selected == 51).toString()}
-                          >
-                            Item 5.1
-                          </SidebarItem>
-                          <SidebarItem
-                            hasTooltip={false}
-                            isCollapsible={false}
-                            as="button"
-                            onClick={() => setSelected(52)}
-                            isactive={(selected == 52).toString()}
-                          >
-                            Item 5.2
-                          </SidebarItem>
-                          <SidebarItem
-                            hasTooltip={false}
-                            isCollapsible={false}
-                            as="button"
-                            onClick={() => setSelected(53)}
-                            isactive={(selected == 53).toString()}
-                          >
-                            Item 5.3
-                          </SidebarItem>
-                        </ReactFocusLock>
-                      </SidebarGroup>
-                    </div>
-                  )}
-                >
-                  <div className="d-flex justify-content-between">
-                    <div>Item 5</div>
+              <SidebarMenuItem
+                icon="list"
+                hasTooltip={true}
+                id="sidebar-item-1-item-trigger"
+                isactive={(selected == 5 || selected == 51 || selected == 52 || selected == 53).toString()}
+                onClick={() => setSelected(5)}
+                subItems={({ groupProps }) => (
+                  <div className={css({ width: '250px' })}>
+                    <SidebarGroup {...groupProps} aria-label={'sub group'}>
+                      <SidebarItem
+                        hasTooltip={false}
+                        isCollapsible={false}
+                        as="button"
+                        onClick={() => setSelected(51)}
+                        isactive={(selected == 51).toString()}
+                      >
+                        Item 5.1
+                      </SidebarItem>
+                      <SidebarItem
+                        hasTooltip={false}
+                        isCollapsible={false}
+                        as="button"
+                        onClick={() => setSelected(52)}
+                        isactive={(selected == 52).toString()}
+                      >
+                        Item 5.2
+                      </SidebarItem>
+                      <SidebarItem
+                        hasTooltip={false}
+                        isCollapsible={false}
+                        as="button"
+                        onClick={() => setSelected(53)}
+                        isactive={(selected == 53).toString()}
+                      >
+                        Item 5.3
+                      </SidebarItem>
+                    </SidebarGroup>
                   </div>
-                </SidebarMenuItem>
-              </SidebarMultiItem>
-              <SidebarItem
-                icon="mode_edit"
-                as="button"
-                onClick={() => setSelected(6)}
-                isactive={(selected == 6).toString()}
+                )}
               >
-                Item 6
-              </SidebarItem>
-            </ReactFocusLock>
+                <div className="d-flex justify-content-between">
+                  <div>Item 5</div>
+                </div>
+              </SidebarMenuItem>
+            </SidebarMultiItem>
+            <SidebarItem
+              icon="mode_edit"
+              as="button"
+              onClick={() => setSelected(6)}
+              isactive={(selected == 6).toString()}
+            >
+              Item 6
+            </SidebarItem>
           </SidebarGroup>
         </Sidebar>
       </div>

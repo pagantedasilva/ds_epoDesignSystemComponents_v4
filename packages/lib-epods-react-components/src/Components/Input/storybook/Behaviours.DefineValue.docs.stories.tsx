@@ -9,14 +9,12 @@ export default {
   argTypes: argTypes,
   parameters: {
     actions: {},
-    docs: {
-    },
+    docs: {},
   },
 };
 
 export const DefineValue = (args: InputProps) => {
   const [value, setValue] = useState('Default');
-
   return (
     <div className="p-m">
       <Input

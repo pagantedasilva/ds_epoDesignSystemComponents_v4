@@ -8,8 +8,8 @@ import TabsNext from '../component/SessionTabs/TabsNext';
 
 describe('SessionTabs component', () => {
   /* const activateTab = jest.fn();
-	const swapSession = jest.fn();
-	const onDropdownAction = jest.fn(); */
+  const swapSession = jest.fn();
+  const onDropdownAction = jest.fn(); */
 
   const defaultTabOptions = [
     {
@@ -165,7 +165,7 @@ describe('SessionTabs component', () => {
     expect(screen.getByText('Content for Tab 1')).toBeInTheDocument();
   });
 
-  test('should change active tab with userEvent.keyboard', () => {
+  test('should change active tab with keyboard', () => {
     render(<SessionTabsComponent />);
     const tabs = screen.queryAllByTestId('session-tabs-tab');
     fireEvent.click(tabs[1]);
@@ -173,7 +173,7 @@ describe('SessionTabs component', () => {
     expect(screen.queryByText('Content for Tab 1')).not.toBeInTheDocument();
 
     userEvent.tab({ shift: false }); // :O it works like this?! With only one [Tab]?!
-    userEvent.keyboard('{Enter}');
+    keyboard('{Enter}');
 
     expect(screen.getByText('Content for Tab 1')).toBeInTheDocument();
   });
@@ -187,7 +187,7 @@ describe('SessionTabs component', () => {
     expect(tabsAfter.length).toBe(4);
   });
 
-  test('should create new tab with userEvent.keyboard', () => {
+  test('should create new tab with keyboard', () => {
     render(<SessionTabsComponent />);
     // screen.debug();
     const tabsBefore = screen.queryAllByTestId('session-tabs-tab');
@@ -197,7 +197,7 @@ describe('SessionTabs component', () => {
     userEvent.tab({ shift: false }); // Tab 2 DropdownMenu
     // userEvent.tab({ shift: false }); // Tab 3 is disabled
     expect(screen.getByTestId('add-new-session-link')).toHaveFocus();
-    userEvent.keyboard('{Enter}');
+    keyboard('{Enter}');
     const tabsAfter = screen.queryAllByTestId('session-tabs-tab');
     expect(tabsAfter.length).toBe(4);
   });
@@ -214,7 +214,7 @@ describe('SessionTabs component', () => {
     userEvent.dblClick(tabTitle[1]);
     // console.log(container.getElementsByTagName('input')[0].outerHTML);
 
-    userEvent.keyboard('000');
+    keyboard('000');
     // console.log(screen.getAllByTestId('session-tabs-list-item')[1].outerHTML);
     fireEvent.click(screen.getByText('Content for Tab 2'));
     console.log(
@@ -226,7 +226,7 @@ describe('SessionTabs component', () => {
     // const tabs = screen.queryAllByTestId("session-tabs-tab");
   });
 
-  test('should rename active tab with userEvent.keyboard', () => {
+  test('should rename active tab with keyboard', () => {
     const { container } = render(<SessionTabsComponent />);
     const tabTitle = screen.getAllByTestId('session-tabs-menu-input-container');
     expect(tabTitle[0].textContent).toBe('Tab 1');
@@ -234,11 +234,11 @@ describe('SessionTabs component', () => {
     expect(tabTitle[2].textContent).toBe('Tab 3');
     userEvent.tab({ shift: false }); // li Tab 1
     userEvent.tab({ shift: false }); // li Tab 2
-    userEvent.keyboard('{Enter}');
-    userEvent.keyboard('{Enter}');
+    keyboard('{Enter}');
+    keyboard('{Enter}');
     // console.log(container.getElementsByTagName('input')[0].outerHTML);
-    userEvent.keyboard('000');
-    userEvent.keyboard('{Enter}');
+    keyboard('000');
+    keyboard('{Enter}');
     expect(tabTitle[0].textContent).toBe('Tab 1');
     expect(tabTitle[1].textContent).toBe('Tab 2000');
     expect(tabTitle[2].textContent).toBe('Tab 3');
@@ -260,17 +260,17 @@ describe('SessionTabs component', () => {
     expect(screen.getByTestId('session-tabs-list').textContent).toBe('Tab 2Tab 1Tab 3');
   });
 
-  xtest('should move tab with userEvent.keyboard', () => {
+  xtest('should move tab with keyboard', () => {
     render(<SessionTabsComponent />);
     expect(screen.getByTestId('session-tabs-list').textContent).toBe('Tab 1Tab 2Tab 3');
     // Focusing a tab and pressing space, then move the tab with the arrows
     userEvent.tab({ shift: false }); // Tab 1
     // userEvent.tab({ shift: false }); // Tab 2
     expect(screen.getByTestId('add-new-session-link')).toHaveFocus();
-    userEvent.keyboard('{Space}');
-    userEvent.keyboard('[ArrowRight]');
-    // userEvent.keyboard('[ArrowLeft]');
-    userEvent.keyboard('{Space}');
+    keyboard('{Space}');
+    keyboard('[ArrowRight]');
+    // keyboard('[ArrowLeft]');
+    keyboard('{Space}');
     expect(screen.getByTestId('session-tabs-list').textContent).toBe('Tab 2Tab 1Tab 3');
   });
 
@@ -279,7 +279,7 @@ describe('SessionTabs component', () => {
     expect(screen.getByTestId('session-tabs-list').textContent).toBe('Tab 1Tab 2Tab 3');
     const tabs = screen.queryAllByTestId('session-tabs-tab');
     fireEvent.contextMenu(tabs[0]);
-    expect(screen.getByLabelText('Menu')).toBeInTheDocument();
+    expect(screen.getByLabelText('Clone')).toBeInTheDocument();
     // console.log(container.querySelector('[aria-label="Menu"]')?.parentElement?.outerHTML);
     // navigate to options
     // open options
@@ -289,31 +289,31 @@ describe('SessionTabs component', () => {
     // expect tab title twice and options menu not visible
   });
 
-  xtest('should clone tab with userEvent.keyboard on Dropdown button', () => {
+  xtest('should clone tab with keyboard on Dropdown button', () => {
     render(<SessionTabsComponent />);
     const tabsBefore = screen.queryAllByTestId('session-tabs-tab');
     expect(tabsBefore.length).toBe(3);
     userEvent.tab({ shift: false }); // Tab 1
     userEvent.tab({ shift: false }); // Tab 2
     userEvent.tab({ shift: false }); // Tab 2 options
-    userEvent.keyboard('{Enter}');
+    keyboard('{Enter}');
     userEvent.tab({ shift: false }); // Clone Tab 2
-    userEvent.keyboard('{Enter}');
+    keyboard('{Enter}');
     const tabsAfter = screen.queryAllByTestId('session-tabs-tab');
     expect(tabsAfter.length).toBe(4);
     expect(screen.getByTestId('session-tabs-list').textContent).toBe('Tab 1Tab 2Tab 2Tab 3');
   });
 
-  xtest('should delete active tab with userEvent.keyboard on Dropdown button', () => {
+  xtest('should delete active tab with keyboard on Dropdown button', () => {
     render(<SessionTabsComponent />);
     expect(screen.getByTestId('session-tabs-list').textContent).toBe('Tab 1Tab 2Tab 3');
     userEvent.tab({ shift: false }); // Tab 1
     userEvent.tab({ shift: false }); // Tab 2
     // userEvent.tab({ shift: false }); // Tab 2 options
-    userEvent.keyboard('{Enter}');
+    keyboard('{Enter}');
     userEvent.tab({ shift: false }); // Tab 2 options Clone
-    userEvent.keyboard('[ArrowDown]');
-    userEvent.keyboard('{Enter}');
+    keyboard('[ArrowDown]');
+    keyboard('{Enter}');
     expect(screen.getByTestId('session-tabs-list').textContent).toBe('Tab 1Tab 3');
   });
   /* 
@@ -610,11 +610,11 @@ describe.skip('SessionTabs component with false props', () => {
     expect(tabTitle[2].textContent).toBe('Tab 3');
     userEvent.tab({ shift: false }); // li Tab 1
     userEvent.tab({ shift: false }); // li Tab 2
-    userEvent.keyboard('{Enter}');
-    userEvent.keyboard('{Enter}');
+    keyboard('{Enter}');
+    keyboard('{Enter}');
     expect(container.getElementsByTagName('input')[0]).not.toBeInTheDocument();
-    userEvent.keyboard('000');
-    userEvent.keyboard('{Enter}');
+    keyboard('000');
+    keyboard('{Enter}');
     expect(tabTitle[1].textContent).toBe('Tab 2');
   });
   // cannot move tab

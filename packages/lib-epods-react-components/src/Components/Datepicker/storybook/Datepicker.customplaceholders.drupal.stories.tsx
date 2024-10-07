@@ -5,7 +5,7 @@ import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
 import { Primary } from '@storybook/addon-docs';
 
 export default {
-  title: 'Drupal/Forms/Datepicker/CustomPlaceholders',
+  title: 'Forms/Datepicker/CustomPlaceholders',
   component: Datepicker,
   parameters: {
     epo: 'drupal-playground',
@@ -28,7 +28,7 @@ export const Example = () => {
     setValue([new Date()]);
   }, []);
 
-  const myOnChange = ({ date }) => {
+  const myOnChange = ({ date }: any) => {
     setValue(Array.isArray(date) ? date : [date]);
   };
   return (
@@ -55,6 +55,7 @@ export const Example = () => {
           }}
         />
       </FormControl>
+      <span ref={ref}></span>
     </div>
   );
 };

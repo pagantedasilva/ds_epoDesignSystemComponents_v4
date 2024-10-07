@@ -9,8 +9,7 @@ export default {
   argTypes: argTypes,
   parameters: {
     actions: {},
-    docs: {
-    },
+    docs: {},
   },
 };
 
