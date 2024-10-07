@@ -249,7 +249,7 @@ describe('LayerTooltip component with defined props and child components (Button
 
     await new Promise((r) => setTimeout(r, 600));
 
-    expect(container.querySelector('div[data-epo="epo-layertooltip-inner"]')).toBeInTheDocument();
+    expect(await container.querySelector('div[data-epo="epo-layertooltip-inner"]')).toBeInTheDocument();
     screen.getByText(
       'Tether component provides a behavior where its content positioned relatively to a provided anchor element.',
       { selector: 'p' }
