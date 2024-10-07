@@ -21,7 +21,8 @@ export const useSimpleFocusManager = (customConfig = {}) => {
 	const CHARS_Z = 90;
 	const SYMBOL_0 = 186;
 	const SYMBOL_N = 222;
-
+	const BACKSPACE = 8;
+	const DELETE = 46;
 	const DEFAULT_ITEM_FLAG = 'data-kb-key'
 
 	/**
@@ -176,6 +177,7 @@ export const useSimpleFocusManager = (customConfig = {}) => {
 		const isAllowedKey = isWithinRange(e.keyCode, keyCodeRanges.charactersAndNumbers) ||
 			isWithinRange(e.keyCode, keyCodeRanges.numpad) ||
 			isWithinRange(e.keyCode, keyCodeRanges.symbols) ||
+			e.keyCode === BACKSPACE ||
 			(config.xaxisarrows && (e.keyCode === ARROW_LEFT || e.keyCode === ARROW_RIGHT));
 
 		if (_inputRef && config.inputControler && isAllowedKey) {
