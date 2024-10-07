@@ -14,17 +14,6 @@ export default {
           <Primary />
         </div>
       ),
-      source: {
-        type: 'code',
-        code: `export const Example = () => {
-	return (
-		<div className="m-s">
-			<Avatar {...args} name={multipleNames}></Avatar>
-			<span className="ml-s">{multipleNames}</span>
-		</div>
-	);
-};`,
-      },
     },
   },
 };

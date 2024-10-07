@@ -40,36 +40,6 @@ export default {
   parameters: {
     epo: 'drupal-playground',
     docs: {
-      source: {
-        type: 'code', // It shows all code of story not only the button definition
-        code: `export const Example = (args: IExampleProps) => {
-	const [isChecked, setChecked] = React.useState(false);
-	return (
-		<div className="p-m" style={{ width: '300px' }}>
-			<Toggle {...args} 
-				className={args.justifyContentBetween 
-					? "justify-content-between w100 d-flex" 
-					: "d-flex"} 
-				checked={isChecked} 
-				innerLabels={args.innerLabels && ['On', 'Off']} 
-				onChange={(e: any) => setChecked(e.target.checked)}
-			>
-				Toggle with large label
-			</Toggle>
-			<Toggle {...args} 
-				className={args.justifyContentBetween 
-					? "justify-content-between w100 d-flex" 
-					: "d-flex"} 
-				checked={!isChecked} 
-				innerLabels={args.innerLabels && ['On', 'Off']} 
-				onChange={(e: any) => setChecked(!e.target.checked)}
-			>
-				Toggle label
-			</Toggle>
-		</div>
-	);
-};`,
-      },
       page: () => (
         <div className="docstable">
           <style>{playgroundStyles}</style>

@@ -6,7 +6,7 @@ import { Grid, CardBasicExample, DisplayIndicator } from './utils';
 import { Sidebar, SidebarItem, SidebarGroup, SidebarGroupProps, SideBarProps } from '../../Components/Sidebar';
 
 export default {
-  title: 'CssFramework/Grid/Grid Alignments 2',
+  title: 'CssFramework/Layout/Examples/Grid Alignments 2',
   parameters: {
     docs: {
       page: () => (

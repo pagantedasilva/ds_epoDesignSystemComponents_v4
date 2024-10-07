@@ -21,28 +21,6 @@ export default {
           <Primary />
         </div>
       ),
-      source: {
-        type: 'code',
-        code: `export const Example = () => {
-	const [started, setStart] = React.useState(false);
-	React.useEffect(() => {
-		if (started) {
-			setTimeout(() => {
-				setStart(false);
-			}, 3000);
-		}
-	}, [started]);
-
-	return (
-		<>
-			<Button className="mr-m mb-m" startEnhancer={() => <Spinner theme='inherit' />} text="loading..." />
-			<Button className="mr-m mb-m" isLoading={started} onClick={() => setStart(true)}>
-				Start
-			</Button>
-		</>
-	);
-};`,
-      },
     },
   },
 };

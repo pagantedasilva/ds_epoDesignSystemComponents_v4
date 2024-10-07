@@ -18,54 +18,6 @@ export default {
           <Primary />
         </div>
       ),
-      source: {
-        type: 'code',
-        code: `export const OverlayMode = () => {
-	const [css] = useStyletron();
-	const boxShadow = '3px 0px 3px -3px gray';
-	const sideBarContainerStyle = {
-		background: '#fafafa',
-		height: '600px',
-		display: 'flex',
-		color: 'var(--epods--color-grey-950)',
-	};
-
-	return (
-		<div className={css(sideBarContainerStyle)}>
-			<div
-				className={css({
-					background: 'var(--epods-bg)',
-					boxShadow,
-					height: '100%',
-				})}
-			>
-				<Sidebar asOverlay>
-					<SidebarGroup aria-label="Actions">
-						<SidebarItem icon="account_balance" href="javascript:void(0)">
-							Menu item
-						</SidebarItem>
-						<SidebarItem icon="account_balance" href="javascript:void(0)" isactive="true">
-							Medium menu item
-						</SidebarItem>
-						<SidebarItem icon="account_balance" href="javascript:void(0)">
-							This is a long menu item
-						</SidebarItem>
-					</SidebarGroup>
-				</Sidebar>
-			</div>
-			<div className={'p-m ' + css({ display: 'flex', flex: '1' })}>
-				<p>
-					Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore
-					et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut
-					aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse
-					cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in
-					culpa qui officia deserunt mollit anim id est laborum.
-				</p>
-			</div>
-		</div>
-	);
-};`,
-      },
     },
   },
 };

@@ -11,10 +11,6 @@ export default {
   parameters: {
     actions: {},
     docs: {
-      source: {
-        type: 'code',
-        code: ``,
-      },
       description: {
         component: '',
       },
@@ -90,7 +86,7 @@ export function ColorPickerTable() {
         onChangeColor={handleRowColorChange}
         rowColors={rowColors}
       />
-      <table>
+      <table className="table">
         <thead>
           {table.getHeaderGroups().map((headerGroup) => (
             <tr key={headerGroup.id}>

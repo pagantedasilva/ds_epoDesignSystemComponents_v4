@@ -11,7 +11,7 @@ import { FixedSizeList } from 'react-window';
 import { optionContentStyle } from '../styles';
 
 export default {
-  title: 'Forms/Dropdown/Patterns/With Many Items',
+  title: 'Forms/Select/Patterns/With Many Items',
   component: Dropdown,
   parameters: {
     docs: {
@@ -21,10 +21,6 @@ export default {
           <Primary />
         </div>
       ),
-      source: {
-        type: 'code',
-        code: ``,
-      },
     },
   },
 };

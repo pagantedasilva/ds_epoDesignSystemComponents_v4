@@ -22,51 +22,6 @@ export default {
           <Primary />
         </div>
       ),
-      source: {
-        type: 'code',
-        code: `<>
-				<Input
-					placeholder="Search"
-					aria-label="Search input"
-					onChange={handleOnSearch}
-					iconBefore="search"
-					clearable
-					value={query}
-					className="my-m"
-				/>
-				<div style={{ backgroundColor: 'var(--epods--color-brand-grey)', padding: '16px' }}>
-					{itemResults.map((item, index) => {
-						const concatItemString = \`\${item.brand} \${item.type} \${item.year}\`;
-						return (
-							<div key={index}>
-								<Checkbox
-									aria-label="Checkbox label"
-									data-attr="custom attr"
-									className={\`test-class mb-m\`}
-									id={\`test-id-\${index}\`}
-									name={\`test-name-\${index}\`}
-									checked={item.checked}
-									onChange={() => {
-										handleUpdate(item.id);
-									}}
-								>
-									<Highlighter
-										highlightClassName={css({
-											color: \`var(--epods--color-text-primary)\`,
-											fontFamily: \`var(--epods--font-base-bold)\`,
-											background: 'transparent',
-										})}
-										searchWords={[query]}
-										autoEscape
-										textToHighlight={concatItemString}
-									/>
-								</Checkbox>
-							</div>
-						);
-					})}
-				</div>
-			</>`,
-      },
     },
   },
 };

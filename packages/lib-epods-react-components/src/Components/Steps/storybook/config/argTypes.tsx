@@ -32,9 +32,9 @@ export const argTypes = {
   variant: {
     description: 'Defines the variant of the component',
     table: { category: 'Content', type: 'select' },
-    control: { type: 'select', options: ['circle', 'square', 'square-number', 'circle-number'] },
-    defaultValue: 'square-number',
-    type: { summary: ['circle', 'square', 'square-number', 'circle-number'] },
+    control: { type: 'select', options: ['circle', 'square', 'decorated-square', 'decorated-circle'] },
+    defaultValue: 'decorated-square',
+    type: { summary: ['circle', 'square', 'decorated-square', 'decorated-circle'] },
   },
   placement: {
     description: 'Defines the position of the component',

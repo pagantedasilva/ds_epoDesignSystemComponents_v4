@@ -32,7 +32,6 @@ export const examplesJson = [
                 cols: "col-md-6",
                 tags: [
                     { label: "Pattern", theme: "info" },
-                    { label: "v3.1", theme: "positive" },
                 ]
             },{
                 title: "Nested menu",
@@ -40,7 +39,6 @@ export const examplesJson = [
                 cols: "col-md-6",
                 tags: [
                     { label: "Pattern", theme: "info" },
-                    { label: "v3.1", theme: "positive" },
                 ]
             },{
                 title: "Secondary actions",
@@ -48,7 +46,6 @@ export const examplesJson = [
                 cols: "col-md-6",
                 tags: [
                     { label: "Pattern", theme: "info" },
-                    { label: "v3.1", theme: "positive" },
                 ]
             }
         ]
@@ -63,7 +60,6 @@ export const examplesJson = [
                 cols: "col-md-6",
                 tags: [
                     { label: "Pattern", theme: "info" },
-                    { label: "v3.1", theme: "positive" },
                 ]
             },{
                 title: "Multi-select",
@@ -71,7 +67,6 @@ export const examplesJson = [
                 cols: "col-md-6",
                 tags: [
                     { label: "Pattern", theme: "info" },
-                    { label: "v3.1", theme: "positive" },
                 ]
             },{
                 title: "Multi-select with checkboxes",
@@ -79,7 +74,6 @@ export const examplesJson = [
                 cols: "col-md-6",
                 tags: [
                     { label: "Pattern", theme: "info" },
-                    { label: "v3.1", theme: "positive" },
                 ]
             },{
                 title: "Nested multi-select with checkboxes",
@@ -87,7 +81,6 @@ export const examplesJson = [
                 cols: "col-md-6",
                 tags: [
                     { label: "Pattern", theme: "info" },
-                    { label: "v3.1", theme: "positive" },
                 ]
             },{
                 title: "Combined selection modes",
@@ -95,7 +88,6 @@ export const examplesJson = [
                 cols: "col-md-6",
                 tags: [
                     { label: "Pattern", theme: "info" },
-                    { label: "v3.1", theme: "positive" },
                 ]
             }
         ]
@@ -110,7 +102,6 @@ export const examplesJson = [
                 cols: "col-md-6",
                 tags: [
                     { label: "Pattern", theme: "info" },
-                    { label: "v3.1", theme: "positive" },
                 ]
             },{
                 title: "Signal colours",
@@ -118,7 +109,6 @@ export const examplesJson = [
                 cols: "col-md-6",
                 tags: [
                     { label: "Pattern", theme: "info" },
-                    { label: "v3.1", theme: "positive" },
                 ]
             },{
                 title: "Groups and separators",
@@ -126,7 +116,6 @@ export const examplesJson = [
                 cols: "col-md-6",
                 tags: [
                     { label: "Pattern", theme: "info" },
-                    { label: "v3.1", theme: "positive" },
                 ]
             }
         ]
@@ -141,7 +130,6 @@ export const examplesJson = [
                 cols: "col-md-6",
                 tags: [
                     { label: "Pattern", theme: "info" },
-                    { label: "v3.1", theme: "positive" },
                 ]
             },{
                 title: "Select with nested options",
@@ -149,7 +137,6 @@ export const examplesJson = [
                 cols: "col-md-6",
                 tags: [
                     { label: "Pattern", theme: "info" },
-                    { label: "v3.1", theme: "positive" },
                 ]
             },{
                 title: "Combobox",
@@ -157,7 +144,6 @@ export const examplesJson = [
                 cols: "col-md-6",
                 tags: [
                     { label: "Pattern", theme: "info" },
-                    { label: "v3.1", theme: "positive" },
                 ]
             },{
                 title: "Context menu",
@@ -165,7 +151,6 @@ export const examplesJson = [
                 cols: "col-md-6",
                 tags: [
                     { label: "Pattern", theme: "info" },
-                    { label: "v3.1", theme: "positive" },
                 ]
             }
         ]
