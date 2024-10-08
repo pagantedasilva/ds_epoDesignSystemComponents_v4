@@ -14,7 +14,7 @@ export default {
 };
 
 export const PlaygroundLite = ({ ...args }: LabelProps) => {
-  const { variant = 'regular', labelText = 'Text label', mediaIcon = 'Facebook', position = 'left' } = args;
+  const { variant = 'regular', mediaIcon = 'Facebook', position = 'left', children } = args;
 
   const [css] = useStyletron();
 
@@ -27,12 +27,11 @@ export const PlaygroundLite = ({ ...args }: LabelProps) => {
     <div className={divClassName} style={{ width: labelWidth }}>
       <Label
         variant={variant}
-        labelText={labelText}
         mediaIcon={mediaIcon}
         position={position}
         className={labelClassName}
       >
-        {variant === 'social-media' && mediaIcon ? mediaIcon : labelText}
+        {children}
       </Label>
     </div>
   );
