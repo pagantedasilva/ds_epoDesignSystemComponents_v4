@@ -5,7 +5,6 @@ export type CorporateBadgeProps = {
   children?: React.ReactNode;
   theme?: 'light' | 'dark' | 'info' | 'warning' | 'error' | 'success';
   isNotification?: boolean;
-  fontWeight?: 'regular' | 'semibold';
 } & React.ComponentPropsWithRef<'span'>;
 
 const CorporateBadgeStyles = (props) => ({
