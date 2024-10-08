@@ -51,6 +51,40 @@
   --epods--phone-dropdown-compact-font-size: 18px;
   --epods--phone-dropdown-mini-font-size: 14px;
 
+  // Corporate
+  --epods--dropdown-root-gap: unset;
+  --epods--dropdown-action-icon-height: 18px;
+  --epods--dropdown-action-icon-line-height: var(--epods--font-size-p);
+  --epods--dropdown-action-icon-display: block;
+  --epods--dropdown-background-color: var(--epods--color-bg-input);
+  --epods--dropdown-background-color-disabled: var(--epods--color-bg-input);
+  --epods--dropdown-text-color-disabled: var(--epods--color-bg-input);
+
+  --epods--dropdown-popover-border-radius: var(--epods--border-radius);
+  --epods--dropdown-popover-border-color: var(--epods--color-border-light);
+  --epods--dropdown-popover-box-shadow: var(--epods--box-shadow-third-bottom);
+  --epods--dropdown-popover-padding-top: var(--epods--dropdown-popover-padding-v);
+  --epods--dropdown-popover-padding-bottom: calc(var(--epods--dropdown-popover-padding-v) - 5px);
+  --epods--dropdown-popover-padding-y: 0;
+  --epods--dropdown-popover-active-list-additional-padding: 30px;
+
+  // 'regular' size
+  --epods--dropdown-popover-option-regular-size-padding-top: 5px;
+  --epods--dropdown-popover-option-regular-size-padding-right: 9px;
+  --epods--dropdown-popover-option-regular-size-padding-left: 9px;
+  --epods--dropdown-popover-option-regular-size-padding-bottom: 5px;
+  // 'dense' size
+  --epods--dropdown-popover-option-dense-size-padding-top: 5px;
+  --epods--dropdown-popover-option-dense-size-padding-right: 9px;
+  --epods--dropdown-popover-option-dense-size-padding-left: 9px;
+  --epods--dropdown-popover-option-dense-size-padding-bottom: 5px;
+
+  --epods--dropdown-popover-option-separation: 2px;
+  --epods--dropdown-popover-option-color-selected: var(--epods--color-text-primary);
+  --epods--dropdown-popover-option-tick-display: none;
+  --epods--dropdown-popover-option-multi-checkbox-display: unset;
+  --epods--dropdown-popover-option-active-border-color: var(--epods--color-border-active);
+
   @media screen and (min-width: $epo-laptop-xl2) {
     /* Dropdown */
     --epods--dropdown-input-size-default: 24px;
@@ -67,11 +101,6 @@
 
     --epods--dropdown-large-height: 36px; // removed 2 px because of the borders
   }
-
-  // CORPORATEBADGE WILL CHANGE THIS VALUES:
-  --epods--dropdown-margin-top: var(--epods--space-inset-s); // OK
-  --epods--dropdown-box-shadow: var(--epods--box-shadow-third-bottom); // OK
-  --epods--dropdown-border-radius: var(--epods--border-radius); // OK
 }
 
 [data-epo*='epo-dropdown-'] ul[data-baseweb='menu'] {
