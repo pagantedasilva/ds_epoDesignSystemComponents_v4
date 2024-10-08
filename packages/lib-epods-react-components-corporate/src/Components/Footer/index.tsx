@@ -1,5 +1,6 @@
 import React from 'react';
 import { FooterSubcomponentsProps } from './types';
+import * as meta from '../../meta-data.json';
 
 import {
   PreFooterContainer,
@@ -29,7 +30,7 @@ export const Footer = React.forwardRef<HTMLDivElement, FooterSubcomponentsProps>
   const { children, ...rest } = props;
 
   return (
-    <footer ref={ref} {...rest}>
+    <footer data-epo={`epo-footer-${meta.version}`} {...{ part: `epo-footer-${meta.version}` }} ref={ref} {...rest}>
       {children}
     </footer>
   );
