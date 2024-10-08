@@ -1,6 +1,7 @@
 import React from 'react';
 import { useStyletron } from '@epo/epods-react-components';
 import { SocialMediaIcons } from '../SocialMediaIcons';
+import * as meta from '../../meta-data.json';
 
 export type LabelProps = {
   children?: React.ReactNode;
@@ -61,6 +62,7 @@ export const Label = React.forwardRef<HTMLSpanElement, LabelProps>((props, ref) 
       ref={ref}
       className={`${className} ${useCss({ ...appliedStyles, borderRadius: LabelAlignmentBorderRadius[position] })}`}
       {...rest}
+      data-epo={`epo-label-${meta.version}`} {...{ part: `epo-label-${meta.version}` }}
     >
       {variant === 'social-media' && mediaIcon ? <SocialMediaIcons variant={mediaIcon} /> : labelText || children}
     </span>

@@ -1,14 +1,19 @@
 import React from 'react';
+import { soMeIconStyles } from './styles';
+import { useStyletron } from '@epo/epods-react-components/lib/Themes';
 
 const FacebookIcon = () => {
+  const [css] = useStyletron();
   return (
-    <svg width="100%" height="100%" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <path d="M32 0H0V32H32V0Z" fill="#3B5998" />
-      <path
-        d="M21.667 14V11.3005C21.667 10.1304 21.9266 9.50048 23.7474 9.50048H26V5H22.5332C18.2002 5 16.4668 7.97005 16.4668 11.3005V14H13V18.4995H16.4668V32H21.667V18.4995H25.4808L26 14H21.667Z"
-        fill="white"
-      />
-    </svg>
+    <span className={css(soMeIconStyles)}>
+      <svg width="100%" height="100%" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M32 0H0V32H32V0Z" fill="#3B5998" />
+        <path
+          d="M21.667 14V11.3005C21.667 10.1304 21.9266 9.50048 23.7474 9.50048H26V5H22.5332C18.2002 5 16.4668 7.97005 16.4668 11.3005V14H13V18.4995H16.4668V32H21.667V18.4995H25.4808L26 14H21.667Z"
+          fill="white"
+        />
+      </svg>
+    </span>
   );
 };
 
