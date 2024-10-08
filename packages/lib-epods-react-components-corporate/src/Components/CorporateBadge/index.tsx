@@ -58,17 +58,19 @@ const CorporateBadgeStyles = (isNotification) => ({
 });
 
 export const CorporateBadge = React.forwardRef((props: CorporateBadgeProps, ref) => {
-
   const { children, theme = 'light', className, ...rest } = props;
 
-  console.log({children});
-  
   const isNotification = children == '' || children == undefined;
   const _badgeStyles = CorporateBadgeStyles(isNotification);
-  console.log({isNotification});
 
   return (
-    <BaseBadge {...rest} {..._badgeStyles[theme]} ref={ref} className={`${className || ''}`} isNotification={isNotification}>
+    <BaseBadge
+      {...rest}
+      {..._badgeStyles[theme]}
+      ref={ref}
+      className={`${className || ''}`}
+      isNotification={isNotification}
+    >
       {children}
     </BaseBadge>
   );
