@@ -41,7 +41,7 @@ export const IsNOTNotification = ({ children = '1', theme }: CorporateBadgeProps
       >
         List Item
       </span>
-      <CorporateBadge theme={theme} isNotification={false}>
+      <CorporateBadge theme={theme}>
         {children}
       </CorporateBadge>
     </div>

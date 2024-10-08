@@ -22,6 +22,9 @@
 
   --epods--feedback-shadow: none;
 
+  --epods--feedback-link-font-weight: 800;
+
+
   @media screen and (min-width: $epo-laptop-xl2) {
     --epods--feedback-height: 40px;
   }
@@ -52,10 +55,4 @@
 	--epods--feddback-bg-success: var(--epods--color-signal-success-bg);
 	--epods--feddback-icon-success: var(--epods--color-signal-success-icon);
 	--epods--feddback-text-success: var(--epods--color-text-primary); */
-}
-
-[epo-theme='corporate']
- [data-epo='epo-feedback-#{$version}'],
-[epo-theme='corporate'] ::part(epo-feedback-#{$version}) {
-  --epods--feedback-link-font-weight: 800;
 }

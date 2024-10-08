@@ -29,7 +29,7 @@ export const IsNotification = ({ children, theme }: CorporateBadgeProps) => {
 
   return (
     <div className="d-flex p-m align-items-center">
-      <CorporateBadge theme={theme} isNotification={true} />
+      <CorporateBadge theme={theme}  />
 
       <span
         className={css({
