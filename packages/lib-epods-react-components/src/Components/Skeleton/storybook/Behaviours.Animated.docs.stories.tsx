@@ -13,7 +13,6 @@ export default {
     borderRadius: { table: { category: 'Layout' } },
     animation: { table: { category: 'Behaviour' } },
     overrides: { table: { disable: true } },
-    id: { table: { disable: true, category: 'Root item properties' } },
     mode: { table: { disable: true } },
     key: { table: { disable: true } },
     ...getStorybookBaseTableConfig,

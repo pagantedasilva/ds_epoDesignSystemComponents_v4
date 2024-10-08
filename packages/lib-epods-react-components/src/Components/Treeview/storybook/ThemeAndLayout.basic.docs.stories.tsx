@@ -25,44 +25,45 @@ export default {
   },
 };
 
-const folder = {
-  name: '',
-  children: [
-    {
-      name: 'Fruits',
-      extra: 'extra',
-      children: [
-        { name: 'Avocados', id: 'Avocados' },
-        { name: 'Bananas' },
-        { name: 'Berries' },
-        { name: 'Oranges' },
-        { name: 'Pears' },
-      ],
-    },
-    {
-      name: 'Drinks',
-      children: [
-        { name: 'Apple Juice' },
-        { name: 'Chocolate' },
-        { name: 'Coffee' },
-        {
-          name: 'Tea',
-          children: [{ name: 'Black Tea' }, { name: 'Green Tea' }, { name: 'Red Tea' }, { name: 'Matcha' }],
-        },
-      ],
-    },
-    {
-      name: 'Vegetables',
-      children: [{ name: 'Beets' }, { name: 'Carrots' }, { name: 'Celery' }, { name: 'Lettuce' }, { name: 'Onions' }],
-    },
-  ],
-};
-
-const data = flattenTree(folder);
-
 export const Basic = () => {
   const [text, setText] = React.useState('');
   const [css] = useStyletron();
+
+  const folder = {
+    name: '',
+    children: [
+      {
+        name: 'Fruits',
+        extra: 'extra',
+        children: [
+          { name: 'Avocados', id: 'Avocados' },
+          { name: 'Bananas' },
+          { name: 'Berries' },
+          { name: 'Oranges' },
+          { name: 'Pears' },
+        ],
+      },
+      {
+        name: 'Drinks',
+        children: [
+          { name: 'Apple Juice' },
+          { name: 'Chocolate' },
+          { name: 'Coffee' },
+          {
+            name: 'Tea',
+            children: [{ name: 'Black Tea' }, { name: 'Green Tea' }, { name: 'Red Tea' }, { name: 'Matcha' }],
+          },
+        ],
+      },
+      {
+        name: 'Vegetables',
+        children: [{ name: 'Beets' }, { name: 'Carrots' }, { name: 'Celery' }, { name: 'Lettuce' }, { name: 'Onions' }],
+      },
+    ],
+  };
+
+  const data = flattenTree(folder);
+
   return (
     <div style={{ background: 'var(--epods--color-bg-canvas)', height: '500px', display: 'flex' }}>
       <div
@@ -81,7 +82,7 @@ export const Basic = () => {
           data={data}
           className="basic"
           aria-label="basic example tree"
-          onSelect={({ element, isSelected }) => {
+          onSelect={({ treeState, element, isSelected, ...rest }) => {
             isSelected && setText(element.name);
           }}
           nodeRenderer={({ element, getNodeProps, isExpanded, isBranch }) => (

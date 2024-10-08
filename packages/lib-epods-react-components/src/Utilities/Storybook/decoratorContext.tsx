@@ -1,4 +1,4 @@
-import * as React from 'react';
+import React from 'react';
 
 //type Action = { type: 'changelog', status: boolean } | { type: 'info', status: boolean } | { type: 'playground' } | { type: 'examples' } | { type: 'API' } | { type: 'Theme and layout' } | { type: 'States' } | { type: 'Variants' } | { type: 'Patterns' } | { type: 'all' }
 type Action = { type: string; status?: boolean };

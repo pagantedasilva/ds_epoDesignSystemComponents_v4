@@ -32,7 +32,7 @@ export const HorizontalLayout = () => {
               aria-label="Checkbox label"
               description={'Optional text'}
               checked={valueFirst}
-              onChange={(e) => setValueFirst(e.target.checked)}
+              onChange={(e: any) => setValueFirst(e.target.checked)}
             >
               {'Long checkbox item label'}
             </Checkbox>
@@ -42,7 +42,7 @@ export const HorizontalLayout = () => {
               aria-label="Checkbox label"
               description={'Optional text'}
               checked={valueSecond}
-              onChange={(e) => setValueSecond(e.target.checked)}
+              onChange={(e: any) => setValueSecond(e.target.checked)}
             >
               {'Checkbox label'}
             </Checkbox>
@@ -53,7 +53,7 @@ export const HorizontalLayout = () => {
               description={'Checkbox label'}
               isIndeterminate
               checked={valueThird}
-              onChange={(e) => setValueThird(e.target.checked)}
+              onChange={(e: any) => setValueThird(e.target.checked)}
             >
               {'Short label'}
             </Checkbox>
@@ -68,7 +68,7 @@ export const HorizontalLayout = () => {
               aria-label="Checkbox label"
               description={'Optional text'}
               checked={valueFirst}
-              onChange={(e) => setValueFirst(e.target.checked)}
+              onChange={(e: any) => setValueFirst(e.target.checked)}
             >
               {'Long checkbox item label'}
             </Checkbox>
@@ -78,7 +78,7 @@ export const HorizontalLayout = () => {
               aria-label="Checkbox label"
               description={'Optional text'}
               checked={valueSecond}
-              onChange={(e) => setValueSecond(e.target.checked)}
+              onChange={(e: any) => setValueSecond(e.target.checked)}
               error
             >
               {'Checkbox label'}
@@ -91,7 +91,7 @@ export const HorizontalLayout = () => {
               isIndeterminate
               error
               checked={valueThird}
-              onChange={(e) => setValueThird(e.target.checked)}
+              onChange={(e: any) => setValueThird(e.target.checked)}
             >
               {'Short label'}
             </Checkbox>
@@ -106,7 +106,7 @@ export const HorizontalLayout = () => {
               aria-label="Checkbox label"
               description={'Optional text'}
               checked={valueFirst}
-              onChange={(e) => setValueFirst(e.target.checked)}
+              onChange={(e: any) => setValueFirst(e.target.checked)}
             >
               {'Long checkbox item label'}
             </Checkbox>
@@ -116,7 +116,7 @@ export const HorizontalLayout = () => {
               aria-label="Checkbox label"
               description={'Optional text'}
               checked={valueSecond}
-              onChange={(e) => setValueSecond(e.target.checked)}
+              onChange={(e: any) => setValueSecond(e.target.checked)}
               disabled
             >
               {'Checkbox label'}
@@ -129,7 +129,7 @@ export const HorizontalLayout = () => {
               isIndeterminate
               disabled
               checked={valueThird}
-              onChange={(e) => setValueThird(e.target.checked)}
+              onChange={(e: any) => setValueThird(e.target.checked)}
             >
               {'Short label'}
             </Checkbox>

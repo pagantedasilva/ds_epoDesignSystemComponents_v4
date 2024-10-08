@@ -8,6 +8,7 @@ import { argTypes } from './config/argTypes';
 import { examplesJson, infoDescription } from './config/DocsConfig';
 import { IPropTypes, Tabs } from './TabsMotionDoc';
 import { MIcon } from '../../Icon';
+import { SizeType } from '../../Typography/types';
 
 export default {
   title: 'Navigation/Tabs',
@@ -38,7 +39,7 @@ export const PlaygroundLite = (args: IPropTypes) => {
         noUnderline={args.noUnderline}
       >
         <Tab title="First">
-          <Paragraph size={args.size}>Content 1</Paragraph>
+          <Paragraph size={args.size as SizeType}>Content 1</Paragraph>
         </Tab>
         <Tab
           title={
@@ -48,7 +49,7 @@ export const PlaygroundLite = (args: IPropTypes) => {
             </>
           }
         >
-          <Paragraph size={args.size}>Content 2</Paragraph>
+          <Paragraph size={args.size as SizeType}>Content 2</Paragraph>
         </Tab>
         <Tab
           title={
@@ -58,7 +59,7 @@ export const PlaygroundLite = (args: IPropTypes) => {
             </>
           }
         >
-          <Paragraph size={args.size}>Content 3</Paragraph>
+          <Paragraph size={args.size as SizeType}>Content 3</Paragraph>
         </Tab>
       </Tabs>
     </div>

@@ -1,18 +1,12 @@
-import * as React from 'react';
-import { ApplicationNumber } from '../index';
-import { FormControl } from '../../Form-control';
-import { Dropdown } from '../../Dropdown';
+import { Primary } from '@storybook/addon-docs';
+import React from 'react';
 import { useState } from 'react';
 import { useStyletron } from '../../../Themes';
-import { TContextMenuItems, TPhaseTypes, TProcedureTypes } from '../types';
-import { PLACEMENT } from 'baseui/popover';
-import { Button } from '../../Button';
-import { MIcon } from '../../Icon';
-import { StatefulPopover } from '../../Popover';
-import { List } from '../../List';
-import { MoreVert } from '@epo/epods-svg-icons/lib/Icons/MoreVert';
 import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
-import { Primary } from '@storybook/addon-docs';
+import { Dropdown } from '../../Dropdown';
+import { FormControl } from '../../Form-control';
+import { ApplicationNumber } from '../index';
+import { TPhaseTypes, TProcedureTypes } from '../types';
 
 export default {
   title: 'EPO/ApplicationNumber/ThemeAndLayout/Dossier',

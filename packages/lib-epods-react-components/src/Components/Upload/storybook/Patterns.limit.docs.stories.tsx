@@ -50,7 +50,7 @@ export const LimitToOneFile = () => {
   };
 
   return (
-    <div style={{ width: '700px' }}>
+    <div className="d-flex mb-l justify-content-center" style={{ maxWidth: '700px' }}>
       <_FileUpload
         name="defaultUpload"
         onUpload={onUpload}

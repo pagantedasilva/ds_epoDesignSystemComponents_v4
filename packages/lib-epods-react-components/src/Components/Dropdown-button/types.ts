@@ -211,6 +211,11 @@ export interface ISharedOwnProps {
   onItemSelect?: (item: TItem) => void;
 
   focusInset?: boolean;
+  /*
+   * Distinguish between all the corporate components that
+   * can be using use this neutral Dropdown-button component
+   */
+  testId?: string;
 }
 
 // External libraries props shared between smart and dummy

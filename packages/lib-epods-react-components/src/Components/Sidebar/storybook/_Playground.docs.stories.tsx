@@ -40,7 +40,7 @@ export const PlaygroundLite = ({
           backgroundColor: 'var(--epods--color-bg)',
           height: '100%',
           /* overflowX: 'hidden',
-					overflowY: 'hidden', */
+          overflowY: 'hidden', */
         })}
       >
         <Sidebar
@@ -49,6 +49,7 @@ export const PlaygroundLite = ({
           widthExpanded={widthExpanded}
           defaultIsCollapsed={defaultIsCollapsed}
           onlyExpandOnClick={onlyExpandOnClick}
+          autoFocusExpandButton
           middleGroup={
             <SidebarGroup aria-label="Actions" className={`border-top border-bottom border-light`}>
               <SidebarItem icon="mode_edit" href="javascript:void(0)" hasTooltip>

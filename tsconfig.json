@@ -9,7 +9,7 @@
     "target": "es6",
     "sourceMap": true,
     "jsx": "react",
-    "moduleResolution": "node",
+    "moduleResolution": "Node",
     "allowSyntheticDefaultImports": true
   },
   "exclude": ["node_modules"]

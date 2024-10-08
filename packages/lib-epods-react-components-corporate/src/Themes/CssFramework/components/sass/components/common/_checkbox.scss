@@ -1,57 +1,87 @@
 /* Checkbox & radio */
-[data-epo='epo-checkbox-#{$version}'],
-[data-epo='epo-radio-#{$version}'],
-[data-epo='epo-toggle-#{$version}'],
-[data-epo='epo-data-tree-#{$version}'],
-[data-epo='epo-data-table-#{$version}'],
-.p-datatable-#{$version},
-.p-treetable-#{$version},
-:root ::part(epo-checkbox-#{$version}),
-:root ::part(epo-radio-#{$version}),
-:root ::part(epo-toggle-#{$version}),
-:root ::part(epo-table-#{$version}),
-:root ::part(p-datatable-#{$version}),
-:root ::part(p-treetable-#{$version}) {
+[epo-theme='corporate'] [data-epo='epo-checkbox-#{$version}'],
+[epo-theme='corporate'] [data-epo='epo-radio-#{$version}'],
+[epo-theme='corporate'] [data-epo='epo-toggle-#{$version}'],
+[epo-theme='corporate'] [data-epo='epo-data-tree-#{$version}'],
+[epo-theme='corporate'] [data-epo='epo-data-table-#{$version}'],
+[epo-theme='corporate'] .p-datatable-#{$version},
+[epo-theme='corporate'] .p-treetable-#{$version},
+[epo-theme='corporate'] ::part(epo-checkbox-#{$version}),
+[epo-theme='corporate'] ::part(epo-radio-#{$version}),
+[epo-theme='corporate'] ::part(epo-toggle-#{$version}),
+[epo-theme='corporate'] ::part(epo-table-#{$version}),
+[epo-theme='corporate'] ::part(p-datatable-#{$version}),
+[epo-theme='corporate'] ::part(p-treetable-#{$version}) {
 	--epods--checkbox-tickFill: var(--epods--color-bg-inactive-boxes);
+	--epods--toggle-tickFill: var(--epods--color-corporate-cool-grey-47);
 	--epods--checkbox-tickFillHover: var(--epods--color-bg-inactive-boxes-hover);
+	--epods--toggle-tickFillHover: var(--epods--color-corporate-cool-grey-47);
 	--epods--checkbox-tickFillActive: var(--epods--color-bg-inactive-boxes);
 	--epods--checkbox-tickFillSelected: var(--epods--color-bg-primary);
-	--epods--checkbox-tickFillSelectedHover: var(--epods--color-bg-primary-hover);
+	--epods--toggle-tickFillSelected: var(--epods--color-corporate-blue-500);
+	--epods--checkbox-tickFillSelectedHover: var(--epods--color-bg-primary);
+	--epods--toggle-tickFillSelectedHover: var(--epods--color-corporate-blue-500);
 	--epods--checkbox-tickFillSelectedHoverActive: var(--epods--color-bg-primary-active);
-	--epods--checkbox-tickFillSelectedDisabled: var(--epods--color-bg-primary-disabled);
-	--epods--checkbox-tickFillError: var(--epods--color-signal-error-border);
-	--epods--checkbox-tickFillErrorHover: var(--epods--color-bg-inactive-boxes-hover);
+	--epods--checkbox-tickFillSelectedDisabled: var(--epods--color-corporate-cool-grey-94);
+	--epods--checkbox-tickFillError: var(--epods--color-signal-error-bg);
+	--epods--checkbox-tickFillErrorHover: var(--epods--color-signal-error-bg);
+	--epods--toggle-tickFillErrorHover: var(--epods--color-corporate-cool-grey-47);
 	--epods--checkbox-tickFillErrorHoverActive: var(--epods--color-deeporange-200);
-	--epods--checkbox-tickFillErrorSelected: var(--epods--color-deeporange-a-700);
+	--epods--checkbox-tickFillErrorSelected: var(--epods--color-signal-error-bg);
+	--epods--radioGroup-tickFillErrorSelected: var(--epods--color-corporate-error);
 	--epods--checkbox-tickFillErrorSelectedHover: var(--epods--color-deeporange-600);
 	--epods--checkbox-tickFillErrorSelectedHoverActive: var(--epods--color-deeporange-900);
-	--epods--checkbox-tickFillDisabled: var(--epods--color-blue-100);
-	--epods--checkbox-tickBorder: var(--epods--color-border);
-	--epods--checkbox-tickBorderDisabled: var(--epods--color-border-light);
-	--epods--checkbox-tickBorderError: var(--epods--color-signal-error-border);
+	--epods--checkbox-tickFillDisabled: var(--epods--color-corporate-cool-grey-94);
+	--epods--checkbox-tickBorder: var(--epods--color-bg-inactive-boxes);
+	--epods--checkbox-tickBorderDisabled: var(--epods--color-corporate-cool-grey-94);
+	--epods--checkbox-tickBorderErrorWidth: 1px;
+	--epods--checkbox-tickBorderErrorWidthUnchecked: 2px;
+	--epods--checkbox-tickBorderError: var(--epods--color-corporate-error);
 	--epods--checkbox-tickMarkFill: var(--epods--color-text-inverted);
-	--epods--checkbox-tickMarkFillError: var(--epods--color-text-inverted);
-	--epods--checkbox-tickMarkFillDisabled: var(--epods--color-text-inverted);
+	--epods--checkbox-tickMarkFillError: var(--epods--color-corporate-error);
+	--epods--checkbox-tickMarkFillDisabled: var(--epods--color-corporate-cool-grey-73);
+	--epods--checkbox-tickShadow: 0 !important;
+	--epods--checkbox-tickShadowHover: 0 !important;
+	--epods--checkbox-tickShadowFocus: 0 0 0 2px var(--epods--color-border-focus) !important;
+	--epods--checkbox-tickShadowFocusNoGap: 0 0 0px 2.01px var(--epods--color-border-focus) !important;
+	--epods--checkbox-tickShadowFocusNoGapHover: 0 0 0px 2.01px var(--epods--color-border-focus) !important;
+	--epods--checkbox-tickShadowFocusError: 0 !important;
+	--epods--checkbox-tickShadowFocusErrorNoGap: 0 !important;
+	--epods--checkbox-tickShadowFocusErrorNoGapHover: 0 !important;
+	--epods--color-text-error: var(--epods--color-corporate-error);
+
 
 	/* Shapes */
 	--epods--checkbox-label-color: var(--epods--color-text-primary);
-	--epods--checkbox-label-horizontal-padding: 16px;
+	--epods--checkbox-label-horizontal-padding: 10px;
 	--epods--checkbox-caption-size: var(--epods--font-size-base-c6);
 	--epods--checkbox-caption-height: var(--epods--line-height-c6);
 	--epods--checkbox-caption-color: var(--epods--color-text-disabled);
-	--epods--checkbox-caption-margin: 28px;
+	--epods--checkbox-caption-error-color: var(--epods--color-signal-error-text);
+	--epods--checkbox-caption-margin-large: 4px;
+	--epods--checkbox-caption-margin-default: 4px;
+	--epods--checkbox-caption-margin-mini: 4px;
+	--epods--checkbox-label-top-padding: 2px;
 
-	--epods--checkbox-outer-size: 18px;
+	--epods--checkbox-outer-size: 20px;
+	--epods--checkbox-outer-size-large: 20px;
+	--epods--checkbox-outer-size-default: 20px;
+	--epods--checkbox-outer-size-mini: 20px;
+
+	--epods--radio-size-inner: 8px;
 
 	--epods--checkbox-size-base: var(--epods--checkbox-outer-size);
+	--epods--checkbox-size-large: var(--epods--checkbox-outer-size-large);
+	--epods--checkbox-size-default: var(--epods--checkbox-outer-size-default);
+	--epods--checkbox-size-mini: var(--epods--checkbox-outer-size-mini);
 
 	/**
 	LABEL FONT SIZE
 	*/
-	--epods--checkbox-label-large-font-size: var(--epods--font-size-p);
-	--epods--checkbox-label-default-font-size: var(--epods--font-size-p);
-	--epods--checkbox-label-compact-font-size: var(--epods--font-size-c5);
-	--epods--checkbox-label-mini-font-size: var(--epods--font-size-c6);
+	--epods--checkbox-label-large-font-size: 14px;
+	--epods--checkbox-label-default-font-size: 14px;
+	--epods--checkbox-label-compact-font-size: 14px;
+	--epods--checkbox-label-mini-font-size: 14px;
 
 	--epods--checkbox-caption-large-size: var(--epods--font-size-c5);
 	--epods--checkbox-caption-large-line-height: var(--epods--line-height-c5);
@@ -70,27 +100,10 @@
 	/** */
 	--epods--checkbox-label-color: var(--epods--color-text-primary);
 
-	--epods--checkbox-caption-margin: 27px;
-	--epods--checkbox-label-horizontal-padding: 14px;
+	--epods--checkbox-caption-margin: 5px;
 
 	@media screen and (min-width: $epo-laptop-xl2) {
-		--epods--checkbox-caption-margin: 28px;
-		--epods--checkbox-label-horizontal-padding: 16px;
-
-		/**
-		LABEL FONT SIZE
-		*/
-		--epods--checkbox-label-large-font-size: var(--epods--font-size-p);
-		--epods--checkbox-label-default-font-size: var(--epods--font-size-p);
-		--epods--checkbox-label-compact-font-size: var(--epods--font-size-c5);
-		--epods--checkbox-label-mini-font-size: var(--epods--font-size-c6);
-
-		/**
-		LABEL LINE HEIGHT SIZE
-		*/
-		--epods--checkbox-label-large-line-height: var(--epods--line-height-p);
-		--epods--checkbox-label-default-line-height: var(--epods--line-height-p);
-		--epods--checkbox-label-compact-line-height: var(--epods--line-height-c5);
-		--epods--checkbox-label-mini-line-height: var(--epods--line-height-c6);
+		--epods--checkbox-caption-margin: 0px;
+		--epods--checkbox-label-horizontal-padding: 12px;
 	}
 }

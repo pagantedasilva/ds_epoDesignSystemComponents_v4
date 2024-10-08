@@ -1,11 +1,8 @@
 import React from 'react';
 
-import { Button, ButtonProps } from '..';
-import { Primary, ArgsTable, PRIMARY_STORY } from '@storybook/addon-docs';
+import { Primary } from '@storybook/addon-docs';
+import { Button } from '..';
 import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
-import { TButton } from '..';
-import { Link } from '../../Link';
-import { Star } from '@epo/epods-svg-icons/lib/Icons/Star';
 
 export default {
   title: 'Basics/Button/ThemeAndLayout/Shapes',

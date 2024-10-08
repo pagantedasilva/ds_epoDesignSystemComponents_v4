@@ -13,8 +13,7 @@ export default {
   },
   argTypes: {},
   parameters: {
-    docs: {
-    },
+    docs: {},
   },
 };
 
@@ -44,7 +43,7 @@ export const Dropdown = () => {
         <Button>Button</Button>
         <DropdownButton
           className={css({ marginLeft: '1px' })}
-          buttonGroupShape="last"
+          buttongroupShape="last"
           onItemSelect={(item: any) => console.log(`${item} is selected`)}
           items={[
             { label: 'Item One', icon: 'create' },

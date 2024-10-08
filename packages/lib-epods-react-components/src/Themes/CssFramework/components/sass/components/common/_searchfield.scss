@@ -1,0 +1,43 @@
+/* SearchField */
+.corporate-searchfield-component {
+	&:focus-within {
+		.corporate-searchfield-button {
+			border-top: 1px solid var(--epods--searchfield-root-focus-color);
+			border-right: 1px solid var(--epods--searchfield-root-focus-color);
+			border-bottom: 1px solid var(--epods--searchfield-root-focus-color);
+			border-left: 1px solid transparent;
+		}
+	}
+	.corporate-searchfield-button:focus {
+		border-top: unset;
+		border-right: unset;
+		border-bottom: unset;
+		border-left: unset;
+	}
+}
+
+:root,
+[epo-theme='corporate'] {
+	--epods--searchfield-root-height-large: 52px;
+	--epods--searchfield-root-height-medium: 36px;
+	--epods--searchfield-root-border-radius: 4px;
+	--epods--searchfield-root-focus-color: var(--epods--color-corporate-focus-inverted);
+	--epods--searchfield-root-focus-outline: solid 1px var(--epods--searchfield-root-focus-color);
+	--epods--searchfield-root-focus-outline-offset: -1px;
+	--epods--searchfield-root-focus-box-shadow: 0 0 0px 4px var(--epods--color-corporate-focus),
+		0 0 0px 1px var(--epods--searchfield-root-focus-color);
+
+	--epods--searchfield-input-border-color: var(--epods--color-corporate-cool-grey-78);
+	--epods--searchfield-input-border-color-disabled: var(--epods--color-corporate-cool-grey-73);
+
+	--epods--searchfield-button-icon-size-medium: 24px;
+	--epods--searchfield-button-icon-size-large: 36px;
+	--epods--searchfield-button-icon-color-medium: var(--epods--color-corporate-cool-grey-15);
+	--epods--searchfield-button-icon-color-large: var(--epods--color-corporate-cool-grey-97);
+	--epods--searchfield-button-icon-color-medium-disabled: var(--epods--color-corporate-cool-grey-73);
+	--epods--searchfield-button-icon-color-large-disabled: var(--epods--color-corporate-cool-grey-97);
+	--epods--searchfield-button-background-color-medium: var(--epods--color-corporate-cool-grey-78);
+	--epods--searchfield-button-background-color-large: var(--epods--color-corporate-primary-blue-40);
+	--epods--searchfield-button-background-color-medium-disabled: var(--epods--color-corporate-cool-grey-97);
+	--epods--searchfield-button-background-color-large-disabled: var(--epods--color-corporate-primary-blue-88);
+}

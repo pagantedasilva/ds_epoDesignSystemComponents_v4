@@ -1,16 +1,15 @@
-import { TabsOverrides } from 'baseui/tabs-motion';
 import { getBaseCustomProps } from '../../Utilities/types/SharedProps';
 import {
-  tabHighlightStyles,
-  tabBorderStyles,
-  tabRootStyles,
   isPresetTabsSize,
-  tabsSizes,
+  tabBorderStyles,
+  tabHighlightStyles,
   tabListStyles,
+  tabRootStyles,
+  tabsSizes,
 } from './styles';
 import { TItem, TSize } from './types';
 
-export const overrides = (props, orientation): TabsOverrides => {
+export const overrides = (props: any, orientation: any, showArrows: { left: boolean; right: boolean }) => {
   const {
     headerColor,
     initTab,
@@ -25,19 +24,21 @@ export const overrides = (props, orientation): TabsOverrides => {
     fitTabs,
     size,
     arrows,
-    onTabChange,
     ...rest
   } = props;
+
   return {
     Root: {
       style: () => {
         return {
-          ...tabRootStyles(!!reverse, orientation),
+          ...tabRootStyles(!!reverse, orientation, size),
         };
       },
       props: {
         ...rest,
         ...getBaseCustomProps(props),
+        /* 'data-epo': `epo-tabs-${meta.version}`,
+				part: `epo-tabs-${meta.version}`, */
       },
     },
     TabBorder: {
@@ -53,14 +54,17 @@ export const overrides = (props, orientation): TabsOverrides => {
     TabList: {
       style: () => {
         return {
-          ...tabListStyles(props),
+          ...tabListStyles(props, showArrows),
         };
+      },
+      props: {
+        id: 'epo-tabs-tablist',
       },
     },
   };
 };
 
-export const customTabOverrides = (item: TItem, size: TSize, headerColor) => {
+export const customTabOverrides = (item: TItem, size: TSize, headerColor: any) => {
   const TabPanelComponentOverride = item.content ? {} : { component: () => null };
   const selectedSize = size && isPresetTabsSize(size) ? tabsSizes[size] : {};
 
@@ -72,11 +76,11 @@ export const customTabOverrides = (item: TItem, size: TSize, headerColor) => {
       style: { marginRight: '2px' },
     },
     Tab: {
-      style: ({ $isActive }) => {
+      style: ({ $isActive }: any) => {
         return {
           ...selectedSize,
           flexShrink: '0',
-          background:
+          backgroundColor:
             $isActive && headerColor ? 'var(--epods--color-bg) !important' : 'var(--epods--color-bg-transparent)',
           color: 'var(--epods--color-text-tab)',
           fontFamily: 'var(--epods--font-base-semibold)',

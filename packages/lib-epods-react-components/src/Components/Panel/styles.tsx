@@ -1,4 +1,3 @@
-import { focusRingOutline } from '../../Themes/base/focusRing';
 import { StyleObject } from 'styletron-react';
 import {
   borderColor,
@@ -9,6 +8,7 @@ import {
   paddingSize,
 } from '../../Utilities/utils/Theming';
 import { IDummyProps } from './types';
+import { focusRingOutline } from '../../Themes/base/focusRing';
 
 const roundersHeader: { [key: string]: string } = {
   rounded: 'var(--epods--border-radius)',

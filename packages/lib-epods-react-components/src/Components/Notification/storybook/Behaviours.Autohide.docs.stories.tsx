@@ -26,10 +26,12 @@ export const Autohide = ({
   link = { text: 'Open page', url: 'javascript:void(0)' },
   ...args
 }: NotificationProps) => (
-  <Notification
-    text={'Here is a clear explanation of the message props: autohide'}
-    theme="info"
-    externalLink={{ text: 'Take action', action: () => alert('click') }}
-    link={{ text: 'Open page', url: 'javascript:void(0)' }}
-  />
+  <>
+    <Notification
+      text={'Here is a clear explanation of the message props: autohide'}
+      theme="info"
+      externalLink={{ text: 'Take action', action: () => alert('click') }}
+      link={{ text: 'Open page', url: 'javascript:void(0)' }}
+    />
+  </>
 );

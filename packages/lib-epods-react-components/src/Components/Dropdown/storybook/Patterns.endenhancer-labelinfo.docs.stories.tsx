@@ -23,18 +23,6 @@ export default {
 
 export const EndEnhancerLabelInfo = (args: ISmartProps) => {
   const [value, setValue] = useState<Value>([{ label: 'Azure', id: '#F0FFFF' }]);
-  const [css] = useStyletron();
-  const afterOptions = (color: string) => {
-    return {
-      marginRight: '8px',
-      height: '16px',
-      width: '16px',
-      borderRadius: '4px',
-      display: 'inline-block',
-      backgroundColor: color,
-      border: '1px solid #999',
-    };
-  };
 
   return (
     <div style={{ width: '350px', height: '260px' }}>

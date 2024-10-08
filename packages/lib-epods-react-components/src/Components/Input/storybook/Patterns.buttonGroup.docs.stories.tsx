@@ -1,12 +1,12 @@
 import React, { useState } from 'react';
 import { Input, InputProps } from '..';
 
-import { ArgsTable, PRIMARY_STORY, Primary } from '@storybook/addon-docs';
-import { useStyletron } from '../../../Themes';
 import { Decorator } from '../../../Utilities/Storybook/DocsDecorator';
-import { Button } from '../../Button';
+import { Primary, ArgsTable, PRIMARY_STORY } from '@storybook/addon-docs/blocks';
 import { examplesJson, infoDescription } from './config/DocsConfig';
 import { argTypes } from './config/argTypes';
+import { Button } from '../../Button';
+import { useStyletron } from '../../../Themes';
 
 export default {
   title: 'Forms/Input/Patterns/Group',

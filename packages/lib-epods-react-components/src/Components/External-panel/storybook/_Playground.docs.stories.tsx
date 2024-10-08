@@ -5,7 +5,7 @@ import { Button } from '../../Button';
 import { ExternalPanel, ExternalPanelProps } from '../index';
 
 export default {
-  title: 'Experimental/External Panel Demo',
+  title: 'Overlays/External Panel Demo',
   component: ExternalPanel,
   argTypes: {
     engine: { table: { disable: true } },

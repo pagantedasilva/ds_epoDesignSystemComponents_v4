@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React from 'react';
 import { Tooltip, TooltipProps } from '../..';
 import { getStorybookBaseTableConfig } from '../../../../Utilities/types/SharedProps';
 import { Link } from '../../../Link';

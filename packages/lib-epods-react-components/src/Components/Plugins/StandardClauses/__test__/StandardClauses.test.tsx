@@ -1,4 +1,5 @@
-import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { cleanup, fireEvent, render, screen } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
 import { BaseProvider } from 'baseui';
 import React, { useState } from 'react';
 import { Client as Styletron } from 'styletron-engine-atomic';
@@ -7,7 +8,6 @@ import { StandardClauses as StandardClausesComponent } from '..';
 import { Theme } from '../../../../Themes/themeProvider/ThemeProvider';
 import { Button } from '../../../Button';
 import { dataSC } from '../../MockData';
-import userEvent from '@testing-library/user-event';
 
 const StandardClauses = (props: { handleClose: () => void; handleSave: (text: string) => void }) => {
   const engine = new Styletron({ prefix: 'epo_' });

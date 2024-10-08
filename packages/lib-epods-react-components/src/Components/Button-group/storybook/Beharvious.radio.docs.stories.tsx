@@ -11,8 +11,7 @@ export default {
   },
   argTypes: {},
   parameters: {
-    docs: {
-    },
+    docs: {},
   },
 };
 

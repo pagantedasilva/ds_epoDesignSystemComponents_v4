@@ -24,45 +24,45 @@ export default {
     },
   },
 };
-
-const folder = {
-  name: '',
-  children: [
-    {
-      name: 'Fruits',
-      extra: 'extra',
-      children: [
-        { name: 'Avocados', id: 'Avocados' },
-        { name: 'Bananas' },
-        { name: 'Berries' },
-        { name: 'Oranges' },
-        { name: 'Pears' },
-      ],
-    },
-    {
-      name: 'Drinks',
-      children: [
-        { name: 'Apple Juice' },
-        { name: 'Chocolate' },
-        { name: 'Coffee' },
-        {
-          name: 'Tea',
-          children: [{ name: 'Black Tea' }, { name: 'Green Tea' }, { name: 'Red Tea' }, { name: 'Matcha' }],
-        },
-      ],
-    },
-    {
-      name: 'Vegetables',
-      children: [{ name: 'Beets' }, { name: 'Carrots' }, { name: 'Celery' }, { name: 'Lettuce' }, { name: 'Onions' }],
-    },
-  ],
-};
-
-const data = flattenTree(folder);
-
 export const Directories = () => {
   const [text, setText] = React.useState('');
   const [css] = useStyletron();
+
+  const folder = {
+    name: '',
+    children: [
+      {
+        name: 'Fruits',
+        extra: 'extra',
+        children: [
+          { name: 'Avocados', id: 'Avocados' },
+          { name: 'Bananas' },
+          { name: 'Berries' },
+          { name: 'Oranges' },
+          { name: 'Pears' },
+        ],
+      },
+      {
+        name: 'Drinks',
+        children: [
+          { name: 'Apple Juice' },
+          { name: 'Chocolate' },
+          { name: 'Coffee' },
+          {
+            name: 'Tea',
+            children: [{ name: 'Black Tea' }, { name: 'Green Tea' }, { name: 'Red Tea' }, { name: 'Matcha' }],
+          },
+        ],
+      },
+      {
+        name: 'Vegetables',
+        children: [{ name: 'Beets' }, { name: 'Carrots' }, { name: 'Celery' }, { name: 'Lettuce' }, { name: 'Onions' }],
+      },
+    ],
+  };
+
+  const data = flattenTree(folder);
+
   return (
     <div style={{ background: 'var(--epods--color-bg-canvas)', height: '500px', display: 'flex' }}>
       <div
@@ -80,35 +80,42 @@ export const Directories = () => {
         <TreeView
           data={data}
           aria-label="directory tree"
-          onSelect={({ element, isSelected }) => {
+          onSelect={({ treeState, element, isSelected, ...rest }) => {
             isSelected && setText(element.name);
           }}
-          nodeRenderer={({ element, isBranch, isExpanded, isDisabled, getNodeProps, dispatch }) => (
+          nodeRenderer={({
+            element,
+            isBranch,
+            isExpanded,
+            isSelected,
+            isDisabled,
+            isHalfSelected,
+            getNodeProps,
+            level,
+            handleSelect,
+            handleExpand,
+            dispatch,
+          }) => (
             <TreeItem {...getNodeProps()}>
               <LabelContainer>
                 <LabelArrow isOpen={isExpanded} isBranch={isBranch} />
                 <LabelIcon icon={isBranch ? 'folder' : 'insert_drive_file'} />
                 <Label>{element.name}</Label>
-                {(isExpanded ||
-                  getNodeProps()['aria-selected'] ||
-                  getNodeProps()['data-selected'] ||
-                  getNodeProps().className.indexOf('tree-node--selected') >= 0) && (
-                  <LabelActions>
-                    <Button
-                      theme="tertiary"
-                      size="compact"
-                      onClick={(e: any) => {
-                        e.stopPropagation();
-                        dispatch({
-                          type: isDisabled ? 'ENABLE' : 'DISABLE',
-                          id: element.id,
-                        });
-                      }}
-                    >
-                      {isDisabled ? 'Enable' : 'Disable'}
-                    </Button>
-                  </LabelActions>
-                )}
+                <LabelActions>
+                  <Button
+                    theme="tertiary"
+                    size="compact"
+                    onClick={(e: any) => {
+                      e.stopPropagation();
+                      dispatch({
+                        type: isDisabled ? 'ENABLE' : 'DISABLE',
+                        id: element.id,
+                      });
+                    }}
+                  >
+                    {isDisabled ? 'Enable' : 'Disable'}
+                  </Button>
+                </LabelActions>
               </LabelContainer>
             </TreeItem>
           )}

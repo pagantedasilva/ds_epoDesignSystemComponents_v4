@@ -1,12 +1,11 @@
 import { ArgsTable, Primary, PRIMARY_STORY } from '@storybook/addon-docs';
-import React, { useState, useMemo } from 'react';
-import { Decorator } from '../../../Utilities/Storybook/DocsDecorator';
-import { examplesJson, infoDescription } from './config/DocsConfig';
-import PanelResizerContainer from '../../../../../lib-epods-product-patterns/src/Components/PanelResizer__PoC/component/PanelResizer/PanelResizer_PoC';
 import { useStyletron } from 'baseui';
-import { Slider, SliderProps } from '../../Slider';
-import { Toggle } from '../../Toggle';
+import React, { useMemo, useState } from 'react';
+import PanelResizerContainer from '../../../../../lib-epods-product-patterns/src/Components/PanelResizer__PoC/component/PanelResizer/PanelResizer_PoC';
+import { Decorator } from '../../../Utilities/Storybook/DocsDecorator';
 import { Button } from '../../Button';
+import { Slider } from '../../Slider';
+import { examplesJson, infoDescription } from './config/DocsConfig';
 
 export default {
   title: 'Product patterns/Ansera/Drawers',

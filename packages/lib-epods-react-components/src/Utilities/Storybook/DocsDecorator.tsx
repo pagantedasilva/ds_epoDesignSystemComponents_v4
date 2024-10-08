@@ -178,10 +178,15 @@ export const Layout = ({ Primary, ArgsTable, PRIMARY_STORY, examplesJson, infoDe
         isOpen={!!openStory}
         onClose={() => setOpenStory(false)}
         closeable
-        header='Story'        
+        header="Story"
         className={css({ marginTop: '44px' })}
       >
-        <iframe src={openStory} title="story frame" className="w-100 border-0" style={{height: 'calc(100% - 60px'}}></iframe>
+        <iframe
+          src={openStory}
+          title="story frame"
+          className="w-100 border-0"
+          style={{ height: 'calc(100% - 60px' }}
+        ></iframe>
       </Dialog>
     </div>
   );

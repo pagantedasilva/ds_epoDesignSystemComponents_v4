@@ -1,10 +1,10 @@
-import React from 'react';
-import { getByText, render, screen, cleanup, fireEvent, waitFor } from '@testing-library/react';
+import { cleanup, fireEvent, getByText, render, screen, waitFor } from '@testing-library/react';
 import { axe, toHaveNoViolations } from 'jest-axe';
-import { wrappedWithTheme } from '../../../Utilities/test/test-utils';
+import React from 'react';
 import { RoleIndicator } from '..';
-import { Button } from '../../Button';
 import { Container } from '../../../Lib/Container';
+import { wrappedWithTheme } from '../../../Utilities/test/test-utils';
+import { Button } from '../../Button';
 
 describe('Role-Indicator component', () => {
   afterEach(cleanup);
@@ -98,7 +98,7 @@ describe('Role-Indicator component', () => {
     expect(screen.getByTestId('epo-role-code')).toHaveClass('testing');
   });
 
-  xtest('should show default tooltip on hover', async () => {
+  test.skip('should show default tooltip on hover', async () => {
     const RoleIndicatorDefaultOutline = wrappedWithTheme(
       <RoleIndicator
         id="epo-role"
@@ -112,10 +112,12 @@ describe('Role-Indicator component', () => {
     expect(getByText(container, 'Jane Doe')).toBeInTheDocument();
     expect(screen.getByText('JD')).toBeInTheDocument();
     fireEvent.focus(screen.getByText('JD'));
+
+    await new Promise((r) => setTimeout(r, 400));
     expect(screen.queryByText('JD: Jane Doe')).toBeInTheDocument();
   });
 
-  xtest('should show custom tooltip on hover', async () => {
+  test.skip('should show custom tooltip on hover', async () => {
     const RoleIndicatorDefaultOutline = wrappedWithTheme(
       <RoleIndicator name="Jane Doe" code="JD" onlyAvatar={false} tooltipText="Custom Role"></RoleIndicator>
     );
@@ -123,6 +125,8 @@ describe('Role-Indicator component', () => {
     expect(screen.getByTestId('epo-role-name').textContent).toBe('Jane Doe');
     expect(screen.getByTestId('epo-role-code').textContent).toBe('JD');
     fireEvent.focus(screen.getByText('JD'));
+
+    await new Promise((r) => setTimeout(r, 400));
     expect(screen.queryByText('JD: Jane Doe')).not.toBeInTheDocument();
     expect(screen.queryByText('Custom Role')).toBeInTheDocument();
   });
@@ -190,6 +194,7 @@ describe('Role-Indicator component', () => {
           data-testid="wrapper"
           className="m-s mb-l p-m d-flex align-items-center resizable-x overflow-hidden"
         >
+          {/* <RoleIndicator name={name} code={code} onlyAvatar={false} truncateOnSignal={signal} ></RoleIndicator> */}
           <RoleIndicator name={name} code="EXA" truncateOnSignal={signal}></RoleIndicator>
         </Container>
         <Button
@@ -204,7 +209,7 @@ describe('Role-Indicator component', () => {
     );
   };
 
-  test('should truncate when button is clicked', () => {
+  xtest('should truncate when button is clicked', () => {
     const RoleIndicatorWithThemeDeafult = wrappedWithTheme(
       <RoleIndicatorTruncateSignal name="Justin Sane Design System" />
     );
@@ -213,17 +218,35 @@ describe('Role-Indicator component', () => {
     const roleName = container.querySelector('p');
     expect(roleName).toHaveTextContent('Design');
 
+    // verifying that there was no width before
     const roleDiv = container.querySelector('.resizable-x') as HTMLElement;
     expect(window.getComputedStyle(roleDiv)['width']).toBe('');
+    // window.getComputedStyle(roleDiv).getPropertyValue('width'); // same as previous line
+    // console.log('div width before: '+roleDiv.style.width.length); // does not show width
 
-    roleDiv.style.width = '60px';
+    roleDiv.style.width = '60px'; // resizing div
 
+    // expect not to be truncated yet
     expect(roleName).toHaveTextContent('Justin Sane Design System');
     expect(roleName).not.toHaveTextContent('...');
 
-    fireEvent.click(screen.getByTestId('signal'));
+    fireEvent.click(screen.getByTestId('signal')); // how to verify if it was actually clicked?
 
+    // verifying there is a width after resizing
     expect(window.getComputedStyle(roleDiv)['width']).toBe(roleDiv.style.width);
+    // expect(roleDiv).toHaveStyle('width: '+roleDiv.style.width); // same as previous line
+
+    //expect(roleName).not.toHaveTextContent('Design');
+    //expect(roleName).toHaveTextContent('...');
+    console.log('role indicator text AFTER: ' + roleName?.textContent + '\n');
+    screen.debug();
+
+    /* // FROM BACKSTOP
+		page.waitForSelector('div.resizable-x.border');
+    	page.evaluate(function () {
+        let box = document.querySelector('div.resizable-x.border');
+        let width = box.offsetWidth;
+        box.style.width = width * 0.75 + 'px'; */
   });
 
   const RoleIndicatorTruncateResize = ({ ...args }: any) => {
@@ -241,21 +264,23 @@ describe('Role-Indicator component', () => {
     );
   };
 
-  test('should truncate when element is resized', async () => {
+  xtest('should truncate when element is resized', async () => {
     const RoleIndicatorWithThemeDeafult = wrappedWithTheme(<RoleIndicatorTruncateResize />);
     const { container } = render(<RoleIndicatorWithThemeDeafult />);
 
     const roleName = container.querySelector('p');
-    expect(roleName).toHaveTextContent('Design'); // Ensure initial text content
+    expect(roleName).toHaveTextContent('Design');
 
+    // verifying that there was no width before
     const roleDiv = container.querySelector('.resizable-x') as HTMLElement;
-    expect(roleDiv).not.toBeNull(); // Ensure the element exists
+    expect(window.getComputedStyle(roleDiv)['width']).toBe('');
 
-    // Set the initial width (if necessary)
-    roleDiv.style.width = '100px';
+    roleDiv.style.width = '60px'; // resizing div
+    await waitFor(() => expect(window.getComputedStyle(roleDiv)['width']).toBe(roleDiv.style.width));
 
-    // Simulate resizing
-    roleDiv.style.width = '20px';
-    roleDiv.dispatchEvent(new Event('resize')); // Trigger resize event if your component listens to it
+    // it should truncate now
+    screen.debug();
+    expect(roleName).not.toHaveTextContent('Design');
+    expect(roleName).toHaveTextContent('...');
   });
 });

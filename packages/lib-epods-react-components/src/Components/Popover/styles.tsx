@@ -9,11 +9,23 @@ const PopoverSizes: { [key: string]: string } = {
   mini: 'var(--epods--popover-mini-size)',
 };
 
-const PopoverPadding: { [key: string]: string } = {
-  large: 'var(--epods--popover-large-padding)',
-  default: 'var(--epods--popover-default-padding)',
-  compact: 'var(--epods--popover-compact-padding)',
-  mini: 'var(--epods--popover-mini-padding)',
+const PopoverPadding: { [key: string]: { right: string; leftVertical: string } } = {
+  large: {
+    right: 'var(--epods--popover-large-padding-right)',
+    leftVertical: 'var(--epods--popover-large-padding-leftVertical)',
+  },
+  default: {
+    right: 'var(--epods--popover-default-padding-right)',
+    leftVertical: 'var(--epods--popover-default-padding-leftVertical)',
+  },
+  compact: {
+    right: 'var(--epods--popover-compact-padding-right)',
+    leftVertical: 'var(--epods--popover-compact-padding-leftVertical)',
+  },
+  mini: {
+    right: 'var(--epods--popover-mini-padding-right)',
+    leftVertical: 'var(--epods--popover-mini-padding-leftVertical)',
+  },
 };
 
 const PopoverFontSize: { [key: string]: string } = {

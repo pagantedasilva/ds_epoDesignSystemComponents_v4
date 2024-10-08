@@ -1,4 +1,4 @@
-import * as React from 'react';
+import React from 'react';
 import { useStyletron } from '@epo/epods-react-components/lib/Themes';
 import { Badge } from '@epo/epods-react-components/lib/Components/Badge';
 import { ArrowDirection, FocusManager } from '@epo/epods-react-components/lib/Lib/FocusManager';

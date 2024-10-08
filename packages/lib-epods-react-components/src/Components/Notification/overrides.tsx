@@ -10,13 +10,14 @@ import { ToastOverrides } from 'baseui/toast';
 export const overrides = (props: ISmartProps): ToastOverrides => {
   const HTMLAttrs = getHTMLAttributes(props);
   const kindNotification = props.theme;
-  const { shadow } = props;
+  const { shadow, title, text, link } = props;
+  const onlyText = (!title || !text) && !link;
 
   return {
     Body: {
-      style: ({ $theme }) => {
+      style: () => {
         return {
-          ...notificationBaseStyle($theme, kindNotification, shadow),
+          ...notificationBaseStyle(kindNotification, shadow, onlyText),
         };
       },
       props: {

@@ -31,7 +31,7 @@ export const Icons = () => {
               aria-label="Favourite"
               checked={checkA}
               id="e01"
-              onChange={(e) => {
+              onChange={(e: any) => {
                 const target = e.target as HTMLInputElement;
                 setCheckA(target.checked);
               }}
@@ -52,7 +52,7 @@ export const Icons = () => {
               aria-label="Like"
               checked={checkB}
               id="e02"
-              onChange={(e) => {
+              onChange={(e: any) => {
                 const target = e.target as HTMLInputElement;
                 setCheckB(target.checked);
               }}

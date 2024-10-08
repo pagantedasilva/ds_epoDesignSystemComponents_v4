@@ -1,13 +1,13 @@
-import React from 'react';
-import { Toast as ToastBW } from 'baseui/toast';
-import { IDummyProps } from './types';
-import { Link } from '../Link';
-import { notificationActionStyle, notificationExternalLinkStyle, notificationTextStyle } from './styles';
-import { overrides as customOverrides } from './overrides';
-import { Button } from '../Button';
-import { styled, useStyletron } from '../../Themes';
 import { mergeOverrides } from 'baseui';
+import { Toast as ToastBW } from 'baseui/toast';
+import React from 'react';
+import { styled, useStyletron } from '../../Themes';
+import { Button } from '../Button';
 import { MIcon } from '../Icon';
+import { Link } from '../Link';
+import { overrides as customOverrides } from './overrides';
+import { notificationActionStyle, notificationExternalLinkStyle, notificationTextStyle } from './styles';
+import { IDummyProps } from './types';
 
 type EpoType = IDummyProps;
 

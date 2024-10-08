@@ -1,10 +1,9 @@
 import React from 'react';
 
-import { Button, ButtonProps } from '..';
-import { Primary, ArgsTable, PRIMARY_STORY } from '@storybook/addon-docs';
-import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
-import { TButton } from '..';
 import { OpenInNew } from '@epo/epods-svg-icons/lib/Icons/OpenInNew';
+import { Primary } from '@storybook/addon-docs';
+import { Button } from '..';
+import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
 
 export default {
   title: 'Basics/Button/Variants/Link',

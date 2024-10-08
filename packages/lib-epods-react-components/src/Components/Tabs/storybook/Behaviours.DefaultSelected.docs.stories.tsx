@@ -116,19 +116,6 @@ export const ManageSelected = () => {
           ),
         },
         {
-          content: (
-            <div>
-              <Paragraph>Content 3</Paragraph>
-              <Button
-                className="ml-auto"
-                onClick={() => {
-                  setActiveTab(0);
-                }}
-              >
-                First tab
-              </Button>
-            </div>
-          ),
           value: '2',
           title: 'Tab without content',
         },

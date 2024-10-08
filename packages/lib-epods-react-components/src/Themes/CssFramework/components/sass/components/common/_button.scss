@@ -2,6 +2,9 @@
 .epo-upload-#{$version},
 :root ::part(epo-button-#{$version}),
 :root ::part(epo-upload-#{$version}) {
+
+	--epods--button-font-family-weight: var(--epoda--font-base-semibold);
+
 	/**
 	* SIZING
 	*/
@@ -31,13 +34,13 @@
 	--epods--button-mini-icon-margin: var(--epods--space-inset-xs2);
 
 	--epods--button-large-font-size: var(--epods--font-size-h4);
-	--epods--button-default-font-size: var(--epods--font-size-h5);
-	--epods--button-compact-font-size: var(--epods--font-size-h5);
+	--epods--button-default-font-size: var(--epods--font-size-p);
+	--epods--button-compact-font-size: var(--epods--font-size-p);
 	--epods--button-mini-font-size: var(--epods--font-size-h6);
 
 	--epods--button-large-line-height: var(--epods--line-height-p);
-	--epods--button-default-line-height: var(--epods--line-height-c5);
-	--epods--button-compact-line-height: var(--epods--line-height-c5);
+	--epods--button-default-line-height: var(--epods--line-height-p);
+	--epods--button-compact-line-height: var(--epods--line-height-p);
 	--epods--button-mini-line-height: var(--epods--line-height-h6);
 
 	--epods--button-large-icon-size: var(--epods--icon-small);
@@ -63,24 +66,22 @@
 		--epods--button-onlyicon-default-width: var(--epods--button-default-height);
 		--epods--button-onlyicon-compact-width: var(--epods--button-compact-height);
 		--epods--button-onlyicon-mini-width: var(--epods--button-mini-height);
-
-		--epods--button-large-font-size: var(--epods--font-size-h4);
-		--epods--button-default-font-size: var(--epods--font-size-h5);
-		--epods--button-compact-font-size: var(--epods--font-size-h5);
-		--epods--button-mini-font-size: var(--epods--font-size-h6);
 	}
 }
 
 /**
 * BUTTONS ---NEW---
 */
-.epo-upload-#{$version},
+
+[data-epo='epo-button-#{$version}'],
+[epo-theme='corporate'] .epo-upload-#{$version},
 :root ::part(epo-button-#{$version}),
-:root ::part(epo-upload-#{$version}),
-[data-epo='epo-button-#{$version}'] {
-	--epods--font-base: var(--epods--font-secondary);
+:root ::part(epo-upload-#{$version}) {
+
+
+	/* --epods--font-base: var(--epods--font-secondary);
 	--epods--font-base-semibold: var(--epods--font-secondary-semibold);
-	--epods--font-base-bold: var(--epods--font-secondary-bold);
+	--epods--font-base-bold: var(--epods--font-secondary-bold); */
 
 	--epods--button-primary-border-width: 0px;
 	--epods--button-secondary-border-width: 1px;

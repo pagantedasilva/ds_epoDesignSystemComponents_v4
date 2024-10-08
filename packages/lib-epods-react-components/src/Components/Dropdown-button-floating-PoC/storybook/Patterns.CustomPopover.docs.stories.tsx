@@ -112,7 +112,6 @@ export const CustomListOptions = () => {
             styleListContainer={{
               width: '300px',
             }}
-            // overrides={overridesSample}
           />
         </div>
 
@@ -145,12 +144,6 @@ export const CustomListOptions = () => {
       >
         <h3>Z index 1</h3>
         <p></p>
-        {/* <div className={css({
-					zIndex: "1",
-					width: "1000px"
-				})}> */}
-
-        {/* </div> */}
       </div>
     </div>
   );

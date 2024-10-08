@@ -1,12 +1,6 @@
+import { Primary } from '@storybook/addon-docs';
 import React from 'react';
-import { Label } from '../../Components/Typography';
-import { Button } from '../../Components/Button';
-import { ButtonGroup } from '../../Components/Button-group';
-import { Grid, CardExample } from './utils';
-import { PlaceholderComponent } from '../../Utilities/utils/Storybook/Customs';
-import { Header } from '../../Components/Header-next';
-import { Primary, ArgsTable, PRIMARY_STORY } from '@storybook/addon-docs';
-import { Toggle } from '../../Components';
+import { CardExample, Grid } from './utils';
 
 export default {
   title: 'CssFramework/Layout/Examples/Container',
