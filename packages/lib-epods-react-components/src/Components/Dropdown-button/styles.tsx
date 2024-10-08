@@ -34,9 +34,9 @@ export const popOverBodyStyle = () => {
   return {
     // width: '900px',
     zIndex: 100,
-    marginTop: 'var(--epods--dropdown-margin-top)',
-    boxShadow: 'var(--epods--dropdown-box-shadow)', 
-    ...borderRadius('var(--epods--dropdown-border-radius)'),
+    marginTop: 'var(--epods--dropdown-button-margin-top)',
+    boxShadow: 'var(--epods--dropdown-button-box-shadow)',
+    ...borderRadius('var(--epods--dropdown-button-border-radius)'),
     ...borderWidth('var(--epods--border-width)'),
     borderStyle: 'solid',
     ...borderColor('var(--epods--color-border-light)'),

@@ -1,0 +1,7 @@
+[data-epo='epo-dropdownpanel-#{$version}'],
+:root ::part(epo-dropdownpanel-#{$version}) {
+  // Overwritten in Corporate Dropdown button
+  --epods--dropdown-button-margin-top: var(--epods--space-inset-s);
+  --epods--dropdown-button-box-shadow: var(--epods--box-shadow-third-bottom);
+  --epods--dropdown-button-border-radius: var(--epods--border-radius);
+}

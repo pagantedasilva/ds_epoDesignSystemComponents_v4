@@ -7,9 +7,9 @@ export default {
   title: 'Information/SocialMediaIcons',
   component: SocialMediaIcons,
   argTypes: argTypes,
-  // args: {
-  //   story: 'prod',
-  // },
+  args: {
+    story: 'prod',
+  },
 };
 
 export const PlaygroundLite = ({ ...args }: SocialMediaIconsProps) => {
