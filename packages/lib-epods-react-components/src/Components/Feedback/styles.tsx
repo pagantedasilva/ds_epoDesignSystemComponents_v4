@@ -12,7 +12,8 @@ export const snackbarBaseStylesInline = {
 
 export const snackbarColor = (
   kind: 'info' | 'positive' | 'warning' | 'negative' | 'phantom' | undefined,
-  phantom: boolean) => {
+  phantom: boolean
+) => {
   if (phantom) {
     return {
       backgroundColor: 'transparent',
@@ -135,6 +136,5 @@ export const snackbarLinkStyle = {
   paddingLeft: 'var(--epods--feedback-link-padding-left)',
   paddingRight: 'var(--epods--feedback-link-padding-right)',
   fontSize: 'var(--epods--feedback-text-font-size)',
-  fontWeight: 'var(--epods--feedback-link-font-weight)',
   flexShrink: 0,
 };
