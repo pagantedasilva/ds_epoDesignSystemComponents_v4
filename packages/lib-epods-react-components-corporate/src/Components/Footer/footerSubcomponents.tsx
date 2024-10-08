@@ -159,7 +159,7 @@ export const FooterContainerItem = React.forwardRef<HTMLDivElement, FooterLinkab
   const [useCss] = useStyletron();
   return (
     <div ref={ref} className={useCss(footerRow)}>
-      <Link href={href}>
+      <Link className={useCss({borderBottom: 'none'})} href={href}>
         <span className={useCss(footerTextStyles)}>{children}</span>
       </Link>
     </div>
