@@ -8,7 +8,13 @@ export const SocialMediaIcons = React.forwardRef<HTMLSpanElement, SocialMediaIco
   const IconComponent = iconsMap[variant];
 
   return (
-    <span ref={ref} {...rest} style={{ display: 'inline-block', width: '100%', height: '100%' }} data-epo={`epo-socialmediaicons-${meta.version}`} {...{ part: `epo-socialmediaicons-${meta.version}` }}>
+    <span
+      ref={ref}
+      style={{ display: 'inline-block', width: '100%', height: '100%' }}
+      data-epo={`epo-socialmediaicons-${meta.version}`}
+      {...{ part: `epo-socialmediaicons-${meta.version}` }}
+      {...rest}
+    >
       <IconComponent />
     </span>
   );

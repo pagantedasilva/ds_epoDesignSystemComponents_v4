@@ -15,7 +15,7 @@
 [epo-theme='corporate'] :root ::part(epo-custombutton-#{$version}),
 [epo-theme='corporate'] [data-epo='epo-custombutton-#{$version}'] 
  {
-  --epods--dropdown-margin-top: 8px;
+  --epods--dropdown-margin-top: 4px;
   --epods--dropdown-box-shadow: 0px 2px 15px 0px #0000001A;
   --epods--dropdown-border-radius: 6px;
 }
