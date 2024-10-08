@@ -1,8 +1,0 @@
-/* SocialMediaIcons */
-[epo-theme='corporate'] [data-epo='epo-socialmediaicons-#{$version}'],
-:root [epo-theme='corporate'] ::part(epo-socialmediaicons-#{$version}) {
-    --epods--someicons-border-radius-top-left : unset;
-    --epods--someicons-border-radius-top-right : unset;
-    --epods--someicons-border-radius-bottom-right : unset;
-    --epods--someicons-border-radius-bottom-left : unset;
-}

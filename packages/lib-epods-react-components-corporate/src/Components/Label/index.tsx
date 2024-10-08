@@ -47,11 +47,9 @@ export const Label = React.forwardRef<HTMLSpanElement, LabelProps>((props, ref) 
       maxHeight: '28px',
     },
     'social-media': {
-      color: 'var(--epods--color-corporate-white)',
-      backgroundColor: 'yellow',
+      overflow: 'hidden',
       width: '32px',
       height: '32px',
-      fontSize: '32px',
     },
   };
 
@@ -60,7 +58,7 @@ export const Label = React.forwardRef<HTMLSpanElement, LabelProps>((props, ref) 
   return (
     <span
       ref={ref}
-      className={`${className} ${useCss({ ...appliedStyles, borderRadius: LabelAlignmentBorderRadius[position] })}`}
+      className={`${className} ${useCss({ ...LabelVariantsStyles[variant], borderRadius: LabelAlignmentBorderRadius[position] })}`}
       {...rest}
       data-epo={`epo-label-${meta.version}`} {...{ part: `epo-label-${meta.version}` }}
     >

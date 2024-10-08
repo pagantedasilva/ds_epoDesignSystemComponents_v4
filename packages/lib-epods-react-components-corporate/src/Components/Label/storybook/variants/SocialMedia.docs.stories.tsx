@@ -16,8 +16,14 @@ export default {
         control: { type: 'select', options: ['Facebook', 'Twitter', 'LinkedIn', 'Youtube', 'TikTok', 'Instagram'] },
         defaultValue: 'Facebook',
       },
+      position: {
+        table: { category: 'Theming and layout', disable: false },
+        options: ['left', 'right'],
+        description: 'Controls how to position the label.',
+        control: { type: 'select', options: ['left', 'right'] },
+        defaultValue: 'right',
+      },
       variant: { table: { disable: true }, hide: true },
-      position: { table: { disable: true }, hide: true },
       labelText: { table: { disable: true }, hide: true },
       story: { table: { disable: true }, hide: true },
   },
@@ -26,19 +32,32 @@ export default {
   },
 };
 
+// export const SocialMedia = ({ ...args }: LabelProps) => {
+//   const [css] = useStyletron();
+
+//   const { mediaIcon='Facebook', position = 'left' } = args;
+//   const divClassName = 'position-relative border border-light rounded force-square-width-based';
+//   const labelClassName = `position-absolute mt-m ${position === 'left' ? css({ left: '0' }) : css({ right: '0' })}`;
+//   const labelWidth = '32px';
+
+//   return (
+//     <div className={divClassName} style={{ width: labelWidth }}>
+//       <Label variant='social-media' position={position} className={labelClassName}/>
+//     </div>
+//   );
+// };
+
 export const SocialMedia = ({ ...args }: LabelProps) => {
-  const { mediaIcon='Facebook' } = args;
+  const [css] = useStyletron();
+  const { position = 'left' } = args;
 
-
-  const labelWidth = '32px';
+  const divClassName = 'position-relative border border-light rounded force-square-width-based';
+  const labelClassName = `position-absolute mt-m ${position === 'left' ? css({ left: '0' }) : css({ right: '0' })}`;
+  const labelWidth = '300px';
 
   return (
-    <div
-      style={{ width: labelWidth }}
-    >
-      <Label variant='social-media' mediaIcon={mediaIcon} >
-        {mediaIcon}
-      </Label>
+    <div className={divClassName} style={{ width: labelWidth }}>
+      <Label variant='social-media' mediaIcon={args.mediaIcon} position={position} className={labelClassName} />
     </div>
   );
 };
