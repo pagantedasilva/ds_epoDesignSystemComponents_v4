@@ -99,3 +99,17 @@ module.exports = {
 To catch accessibility (a11y) issues as early in the development process as possible, we use Axe linter. A linter from `Deque Systems` that will flag accessibility problems as any linter would other issues. For it to be able to understand what our components are "under the hood", we need to add some configuration. We can find the configuration file `axe-linter.yml` in the root file. This will map our components and props to native HTML tags and attributes.
 
 ## Scripts
+
+### Root
+
+### React Components
+
+### Corporate Components
+
+### Product patterns
+
+### Iconography
+
+### CKEditor Build
+
+### CKEditor Component
