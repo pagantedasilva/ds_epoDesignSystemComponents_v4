@@ -1,5 +1,5 @@
-[data-epo='epo-custombutton-#{$version}'] [data-epo='epo-button-#{$version}'],
-[data-epo='epo-custombutton-#{$version}'] [data-epo='epo-list-#{$version}'] {
+[epo-theme='corporate'] [data-epo='epo-custombutton-#{$version}'] [data-epo='epo-button-#{$version}'],
+[epo-theme='corporate'] [data-epo='epo-custombutton-#{$version}'] [data-epo='epo-list-#{$version}'] {
   --epods--button-large-horizontal-padding: 6px;
   --epods--button-large-font-size: var(--epods--font-size-c6);
   --epods--button-large-line-height: var(--epods--line-height-c6);
