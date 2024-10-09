@@ -83,6 +83,12 @@ export function getUserRole(variable: string) {
       return 'DI';
     case 'CDR':
       return 'CDR';
+    case 'ORIGINATOR':
+      return 'OR';
+    case 'FIRST_REVIEWER':
+      return '1R';
+    case 'SECOND_REVIEWER':
+      return '2R';
     default:
       return 'NA';
   }
