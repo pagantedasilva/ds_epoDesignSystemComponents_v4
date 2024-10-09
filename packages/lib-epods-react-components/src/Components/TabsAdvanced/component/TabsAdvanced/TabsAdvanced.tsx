@@ -6,13 +6,14 @@ import { useStyletron } from '../../../../Themes';
 import { TabMenu } from './TabMenu/TabMenu';
 import { NewTab } from './NewTab/NewTab';
 import * as meta from '../../../../meta-data.json';
+import { TabsAdvancedProps } from "../../types"
 
 const NAVIGATION_ACTIVE = 1;
 const NAVIGATION_DISABLED = 0;
 const NAVIGATION_HIDDEN = -1;
 const SCROLL_INCREMENT = 100;
 
-const TabsAdvanced = (props) => {
+const TabsAdvanced: React.FC<TabsAdvancedProps> = (props) => {
   const {
     items,
     activeItemId,
@@ -30,45 +31,31 @@ const TabsAdvanced = (props) => {
     showOptions,
     createTab,
     allowCreate,
-    customCreate,
-    getShortcutCombination,
-    changeDefaultSessionTemplate,
+    customCreate: customCreateButton,
     swapSession,
     className,
     controlsOnDisabledTabs = false,
   } = props;
 
-  const scrollContainerRef = useRef<HTMLInputElement>(null);
-  const ulRef = useRef<HTMLInputElement>(null);
-  const tabsNextPopoverRef = useRef<HTMLInputElement>(null);
-  const intervalObj = useRef<any>(null);
+  const scrollContainerRef = useRef<HTMLDivElement>(null);
+  const ulRef = useRef<HTMLUListElement>(null);
+  const tabsNextPopoverRef = useRef<HTMLSpanElement>(null);
+  const intervalObj = useRef<NodeJS.Timeout | null>(null);
 
   const [css] = useStyletron();
 
-  const [state, setState] = useState<{
-    leftNav: number;
-    rightNav: number;
-    scrollLeft: number;
-    tabAlignRightMenuIndex: number | null;
-    clientWidth: number;
-    showOptions: boolean;
-  }>({
+  const [state, setState] = useState({
     leftNav: NAVIGATION_HIDDEN,
     rightNav: NAVIGATION_HIDDEN,
     scrollLeft: 0,
-    tabAlignRightMenuIndex: null,
+    tabAlignRightMenuIndex: null as number | null,
     clientWidth: 0,
     showOptions: true,
   });
 
-  // TODO: Research if neccesary
-  const [activeDndId, setActiveDndId] = useState(null);
+  const [activeDndId, setActiveDndId] = useState<string | null>(null);
 
-  const {
-    width,
-    height,
-    ref: containerRef,
-  } = useResizeDetector<HTMLDivElement>({
+  const { width, ref: containerRef } = useResizeDetector<HTMLDivElement>({
     refreshMode: 'debounce',
     refreshRate: 100,
     skipOnMount: false,
@@ -82,8 +69,7 @@ const TabsAdvanced = (props) => {
     scrollToTab(activeItemId);
   }, [activeItemId]);
 
-  // Handles when a navButton is pressed
-  const onNavButtonPressed = (direction) => {
+  const onNavButtonPressed = (direction: 'left' | 'right') => {
     intervalObj.current = setInterval(() => {
       if (scrollContainerRef.current && ulRef.current) {
         if (direction === 'left') {
@@ -129,12 +115,8 @@ const TabsAdvanced = (props) => {
     }
   };
 
-  /**
-   * Given a tabId, scrolls the container, left or right depending on its current position
-   * @param tabId The ID of the current active tab
-   */
-  const scrollToTab = (tabId) => {
-    setTimeout(function () {
+  const scrollToTab = (tabId: string | number) => {
+    setTimeout(() => {
       const tabBar = scrollContainerRef.current;
       if (tabBar) {
         const tabElement = tabBar.querySelector(`[data-key="${tabId}"]`);
@@ -154,7 +136,7 @@ const TabsAdvanced = (props) => {
     }, 1);
   };
 
-  const navButton = (direction) => {
+  const navButton = (direction: 'left' | 'right') => {
     const type = `${direction}Nav`;
     const arrowType = direction === 'left' ? 'backward' : 'forward';
     const title = `Scroll tabs ${arrowType}`;
@@ -293,7 +275,7 @@ const TabsAdvanced = (props) => {
           {/* Right navigation button */ navButton('right')}
         </div>
 
-        {(allowCreate || customCreate) && (
+        {(allowCreate || customCreateButton) && (
           <div
             className={css({
               flex: '0 0 auto',
@@ -303,13 +285,8 @@ const TabsAdvanced = (props) => {
             })}
             data-epo={`epo-tabs-session-new-tab-${meta.version}`}
           >
-            {customCreate || (
-              <NewTab
-                createTab={createTab}
-                getShortcutCombination={getShortcutCombination}
-                allowCreate={allowCreate}
-                changeDefaultSessionTemplate={changeDefaultSessionTemplate}
-              />
+            {customCreateButton || (
+              <NewTab createTab={createTab} allowCreate={allowCreate} />
             )}
           </div>
         )}

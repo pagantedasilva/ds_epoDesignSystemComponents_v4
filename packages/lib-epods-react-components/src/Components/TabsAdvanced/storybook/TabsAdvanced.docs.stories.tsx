@@ -3,6 +3,7 @@ import React, { useState, useMemo } from 'react';
 import { Decorator } from '../../../Utilities/Storybook/DocsDecorator';
 import TabsAdvanced from '../component/TabsAdvanced/TabsAdvanced';
 import { examplesJson, infoDescription } from './config/DocsConfig';
+import { DropdownAction, TabItem, TabPopoverOption } from '../types'
 
 const defaultTabOptions = [
   {
@@ -120,65 +121,30 @@ export default {
 };
 
 export const PlaygroundLite = (args: any) => {
-  const fixedTabs = [
-    {
-      id: '0',
-      name: 'Test tab 1',
-      editName: (newName) => {
-        handleNameChange(newName, '0');
-      },
-    },
-    {
-      id: '1',
-      name: 'Test tab 2',
-      editName: (newName) => {
-        handleNameChange(newName, '1');
-      },
-      prependPopoverOptions: [{ label: 'Option 1', icon: false, id: 'option-1', actionId: 'option-1' }],
-    },
-    {
-      id: '2',
-      name: 'Test tab 3',
-      editName: (newName) => {
-        handleNameChange(newName, '2');
-      },
-      appendPopoverOptions: [
-        {
-          label: 'Option 1',
-          icon: false,
-          id: 'option-1',
-          subList: [
-            { label: 'You have to update the style', actionId: 'option-1' },
-            { label: '..and then the overrides props', actionId: 'option-1' },
-            { label: 'with a custom component', actionId: 'option-1' },
-          ],
-        },
-      ],
-    },
-  ];
 
-  const appendPopoverOptions = useMemo(
+  const appendPopoverOptions: TabPopoverOption[] = useMemo(
     () => [
       {
         label: 'Option 1',
         icon: false,
         id: 'option-1',
         subList: [
-          { label: 'You have to update the style', actionId: 'option-1' },
+          { label: 'You have to update the style', actionId: 'option-1', id: 'sub-option-1' },
           {
-            label:
-              '..and then the overrides props in a very very very very very very very very very very very long text',
+            label: '..and then the overrides props in a very very very very very very very very very very very long text',
             actionId: 'option-1',
+            id: 'sub-option-2',
             subList: [
-              { label: 'You have to update the style', actionId: 'option-1' },
-              { label: '..and then the overrides props', actionId: 'option-1' },
+              { label: 'You have to update the style', actionId: 'option-1', id: 'nested-sub-option-1' },
+              { label: '..and then the overrides props', actionId: 'option-1', id: 'nested-sub-option-2' },
               {
                 label: 'with a custom component in a very very very very very very very very very very very long text',
                 actionId: 'option-1',
+                id: 'nested-sub-option-3',
               },
             ],
           },
-          { label: 'with a custom component', actionId: 'option-1' },
+          { label: 'with a custom component', actionId: 'option-1', id: 'sub-option-3' },
         ],
       },
     ],
@@ -188,7 +154,7 @@ export const PlaygroundLite = (args: any) => {
   // Sets multiple tabs for overflow testing
   const numTabs = 30;
 
-  const proceduralTabs = Array.from({ length: numTabs }, (_, index) => ({
+  const proceduralTabs: TabItem[] = Array.from({ length: numTabs }, (_, index) => ({
     id: index.toString(),
     name: `Test tab ${index + 1}`,
     editName: (newName) => {
@@ -199,7 +165,7 @@ export const PlaygroundLite = (args: any) => {
 
   const [tabs, setTabs] = useState(proceduralTabs);
 
-  const tabsWithCustomMenu = useMemo(() => {
+  const tabsWithCustomMenu: TabItem[] = useMemo(() => {
     return tabs.map((tab) => ({
       prependPopoverOptions: [...appendPopoverOptions],
       ...tab,
@@ -250,7 +216,7 @@ export const PlaygroundLite = (args: any) => {
     }
   };
 
-  const handleCreateTab = (e) => {
+  const handleCreateTab = () => {
     const id = (tabs.length + 1).toString();
     const newTab = {
       id: id,

@@ -162,11 +162,11 @@ const TabMenuButton: React.FC<TabMenuButtonProps> = ({
                 })}
               />
             }
-            onClick={(selectedItem: any) => {
-              if (selectedItem?.item.actionId === 'rename') {
+            onClick={(e: any) => {
+              if (e?.item.actionId === 'rename') {
                 setTabEditing(true);
               } else {
-                onDropdownAction(selectedItem, id);
+                onDropdownAction(e, id);
               }
             }}
           />

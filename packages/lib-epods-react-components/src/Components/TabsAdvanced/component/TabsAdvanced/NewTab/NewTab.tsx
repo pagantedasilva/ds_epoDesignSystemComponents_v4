@@ -1,17 +1,17 @@
 import React from 'react';
-import { Link } from '../../../../Link';
-import { useStyletron } from '../../../../../Themes';
+import { useStyletron } from 'baseui';
 import { Button } from '../../../../Button';
+import { NewTabProps } from 'src/Components/TabsAdvanced/types';
 
 const linkTestId = 'add-new-session';
 
-export const NewTab = (props: any) => {
+export const NewTab: React.FC<NewTabProps> = (props) => {
   const [css] = useStyletron();
 
-  const handleCreateSession = (template = null) => {
+  const handleCreateSession = () => {
     const { createTab, allowCreate } = props;
     if (allowCreate) {
-      createTab(template);
+      createTab();
     }
   };
 
@@ -29,7 +29,7 @@ export const NewTab = (props: any) => {
       <Button
         theme="tertiary-phantom"
         data-testid={`${linkTestId}-link`}
-        onClick={(e) => handleCreateSession()}
+        onClick={() => handleCreateSession()}
         iconBefore="add"
       >
         New tab

@@ -6,7 +6,6 @@ import { wrappedWithTheme } from '../../../Utilities/test/test-utils';
 import { render, screen, fireEvent, cleanup } from '@testing-library/react';
 import TabsAdvanced from '../component/TabsAdvanced/TabsAdvanced';
 import { NewTabs } from '../component';
-import { forEach } from 'lodash';
 
 describe('SessionTabs component', () => {
   /* const activateTab = jest.fn();
