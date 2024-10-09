@@ -135,7 +135,7 @@ export const SoMeCombo = React.forwardRef<HTMLDivElement, SoMeComboProps>((props
       <span style={{ height: '40px', minWidth: '40px' }}>
         <SocialMediaIcons variant={soMeIconsVariant} />
       </span>
-      <Link href={href}>
+      <Link className={useCss({borderBottom: 'none'})} href={href}>
         <span className={useCss(preFooterSoMeIconsTextStyles)}>{children}</span>
       </Link>
     </div>
@@ -159,7 +159,7 @@ export const FooterContainerItem = React.forwardRef<HTMLDivElement, FooterLinkab
   const [useCss] = useStyletron();
   return (
     <div ref={ref} className={useCss(footerRow)}>
-      <Link href={href}>
+      <Link className={useCss({borderBottom: 'none'})} href={href}>
         <span className={useCss(footerTextStyles)}>{children}</span>
       </Link>
     </div>

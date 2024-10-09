@@ -1,5 +1,5 @@
 export const argTypes = {
-  soMeIconsVariant: {
+  variant: {
     table: { category: 'Theming and layout', disable: false },
     options: ['Facebook', 'Twitter', 'LinkedIn', 'Youtube', 'TikTok', 'Instagram'],
     description: 'Controls the variant',
