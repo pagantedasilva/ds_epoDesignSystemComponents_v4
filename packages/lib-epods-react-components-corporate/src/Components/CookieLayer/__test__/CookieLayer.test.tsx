@@ -1,7 +1,7 @@
 import React from 'react';
 import { render } from '@testing-library/react';
 import '@testing-library/jest-dom/extend-expect';
-import { ButtonSection, SecondaryButton, PrimaryButton } from '../cookieLayerSubcomponents';
+import { ButtonSection, AcceptButton, RejectButton } from '../cookieLayerSubcomponents';
 
 describe('CookieLayer Subcomponents', () => {
   test('ButtonSection renders children correctly', () => {
@@ -13,22 +13,22 @@ describe('CookieLayer Subcomponents', () => {
     expect(getByText('Test Child')).toBeInTheDocument();
   });
 
-  test('SecondaryButton renders children correctly', () => {
+  test('AcceptButton renders children correctly', () => {
     const { getByText } = render(
-      <SecondaryButton>
-        <div>Secondary Button</div>
-      </SecondaryButton>
+      <AcceptButton>
+        <div>Accept Button</div>
+      </AcceptButton>
     );
-    expect(getByText('Secondary Button')).toBeInTheDocument();
+    expect(getByText('Accept Button')).toBeInTheDocument();
   });
 
-  test('PrimaryButton renders children correctly', () => {
+  test('RejectButton renders children correctly', () => {
     const { getByText } = render(
-      <PrimaryButton>
-        <div>Primary Button</div>
-      </PrimaryButton>
+      <RejectButton>
+        <div>Reject Button</div>
+      </RejectButton>
     );
-    expect(getByText('Primary Button')).toBeInTheDocument();
+    expect(getByText('Reject Button')).toBeInTheDocument();
   });
 
 });

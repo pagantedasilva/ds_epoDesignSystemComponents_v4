@@ -42,19 +42,19 @@ export const CookiesInfoLink = React.forwardRef<HTMLDivElement, CookieLayerProps
 });
 export const ButtonSection = generateSubcomponent(buttonSection);
 export const RejectButton = React.forwardRef<HTMLDivElement, CookieLayerProps>((props, ref) => {
-  const { onClick, children } = props;
+  const { clickAction, children } = props;
   const [css] = useStyletron();
   return (
-    <Button ref={ref} className={css(secondaryButton)} theme="minimal-inverted" onClick={onClick}>
+    <Button ref={ref} className={css(secondaryButton)} theme="minimal-inverted" onClick={clickAction}>
       {children}
     </Button>
   );
 });
 export const AcceptButton = React.forwardRef<HTMLDivElement, CookieLayerProps>((props, ref) => {
-  const { onClick, children } = props;
+  const { clickAction, children } = props;
   const [css] = useStyletron();
   return (
-    <Button ref={ref} className={css(primaryButton)} theme="inverted" onClick={onClick}>
+    <Button ref={ref} className={css(primaryButton)} theme="inverted" onClick={clickAction}>
       {children}
     </Button>
   );

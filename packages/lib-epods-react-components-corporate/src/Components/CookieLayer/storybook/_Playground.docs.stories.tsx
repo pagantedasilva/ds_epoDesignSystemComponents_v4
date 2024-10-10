@@ -53,8 +53,8 @@ export const PlaygroundLite = ({ ...args }: CookieLayerProps) => {
         </CookiesInfoLink>
       </TextSection>
       <ButtonSection>
-        <RejectButton onClick={() => handleButtonClick('reject')}>{secondaryButtonText}</RejectButton>
-        <AcceptButton onClick={() => handleButtonClick('accept')}>{primaryButtonText}</AcceptButton>
+        <RejectButton clickAction={() => handleButtonClick('reject')}>{secondaryButtonText}</RejectButton>
+        <AcceptButton clickAction={() => handleButtonClick('accept')}>{primaryButtonText}</AcceptButton>
       </ButtonSection>
     </CookieLayer>
   );
