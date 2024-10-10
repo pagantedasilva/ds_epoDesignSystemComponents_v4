@@ -290,11 +290,12 @@ describe('File Input component', () => {
     await userEvent.click(searchFile);
 
     expect(screen.getByTestId('epo-fileinput-recent-list').textContent).toBe(dossiers.join(''));
+    expect(screen.queryAllByRole('listitem')).not.toHaveLength(0);
 
     await userEvent.click(document.body);
-    // await userEvent.click(screen.getByTestId('epo-file-number-input'));
+    await waitForElementToBeRemoved(() => screen.queryAllByRole('listitem')[0]);
 
-    expect(screen.queryAllByRole('listitem').length).toBe(0);
+    expect(screen.queryAllByRole('listitem')).toHaveLength(0);
   });
 
   test('should close list item when press Tab key', async () => {
@@ -305,10 +306,10 @@ describe('File Input component', () => {
     await userEvent.click(searchFile);
 
     expect(screen.getByTestId('epo-fileinput-recent-list').textContent).toBe(dossiers.join(''));
-
-    await userEvent.keyboard('[Tab]');
-
-    expect(screen.queryAllByRole('listitem').length).toBe(0);
+    await act(async () => {
+      await userEvent.keyboard('[Tab]');
+    });
+    expect(screen.queryAllByRole('listitem')).toHaveLength(0);
   });
 
   test.skip('tooltip is rendered on hover', async () => {
