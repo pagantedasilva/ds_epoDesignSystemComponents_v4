@@ -1,37 +1,27 @@
 import { StyleObject } from 'src/Themes';
 
 export const linkStyle = (size, variant) => {
-
   return {
     position: 'relative',
     textDecoration: 'none',
-    color: 'black',
+    color: 'var(--epods--color-text-button-tertiary)',
     ':hover': {
       borderBottomColor: 'red',
       borderBottomWidth: '0px',
       textDecoration: 'none',
     },
-    ':hover::after': {
-      borderBottomColor: 'none',
+    '::after': {
       content: '""',
       position: 'absolute',
       left: '0',
       right: '0',
       bottom: variant !== 'List' ? '4px' : size == 'normal' ? '9px' : '5px',
-      height: '1px',
-      backgroundColor: 'var(--epods--color-corporate-primary-blue-36)',
+      height: '0',
+      backgroundColor: 'var(--epods--color-bg-primary-active)',
       opacity: '1',
     },
-    '::after': {
-      borderBottomColor: 'none',
-      content: '""',
-      position: 'absolute',
-      left: '0',
-      right: '0',
-      bottom: variant !== 'List' ? '4px' : size == 'normal' ? '9px' : '5px',
-      height: '1px',
-      backgroundColor: 'var(--epods--color-corporate-primary-blue-36)',
-      opacity: '0',
+    ':hover::after': {
+      height: 'var(--epods--link-after-height)',
     },
     ':active': {
       borderBottomColor: 'none',
@@ -41,14 +31,12 @@ export const linkStyle = (size, variant) => {
       borderBottomColor: 'none',
       textDecoration: 'none',
     },
-  };
+  } as StyleObject;
 };
 
 export const parentStyle = (variant: string) => {
   return {
-    borderBottomColor: 'red',
     textDecoration: 'none !important',
     display: variant === 'Inline' ? 'inline-flex' : 'flex',
-    // alignItems: 'baseline',
   } as StyleObject;
 };

@@ -1,14 +1,15 @@
 /* Link */
-[data-epo='epo-link-#{$version}'],
-:root ::part(epo-link-#{$version}) {
+[epo-theme='corporate'] [data-epo='epo-link-#{$version}'],
+[epo-theme='corporate'] :root ::part(epo-link-#{$version}) {
   --epods--link-text: var(--epods--color-text-primary-action);
   --epods--link-visited: var(--epods--color-link-text-visited);
   --epods--link-hover: var(--epods--color-link-text-hover);
   --epods--link-active: var(--epods--color-link-text-active);
   --epods--link-disabled: var(--epods--color-link-text-disabled);
   --epods--link-icon-margin: var(--epods--space-inset-xxs);
-  --epods--link-font-weight: 600;
-  --epods-link-border-bottom-width: 0;
+  --epods--link-border-bottom-width: 0;
+  --epods--link-font-family: var(--epods--font-base-semibold);
+  --epods--link-after-height: 1px;
 
   /**
 	FONT SIZE
@@ -24,6 +25,5 @@
 
   //INHERIT
   --epods--link-font-size: var(--epods--link-default-font-size);
-	--epods--link-line-height: var(--epods--link-default-line-height);
+  --epods--link-line-height: var(--epods--link-default-line-height);
 }
-

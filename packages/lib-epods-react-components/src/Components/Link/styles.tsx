@@ -35,15 +35,15 @@ const getLineHeight = (size: TSize) => {
 export const linkStyles = ({ disabled, theme, size }: { disabled: boolean; theme: typeof Theme; size: TSize }) => {
   return {
     textDecoration: 'none',
-    fontFamily: 'var(--epods--font-base)',
-    fontWeight: 'var(--epods--font-weight',
+    fontFamily: 'var(--epods--link-font-family)',
+    fontWeight: 'var(--epods--font-weight)',
     fontSize: getFontSize(size),
     lineHeight: getLineHeight(size),
     cursor: disabled ? 'not-allowed' : 'pointer',
     ...borderRadius('0px'),
     borderTopWidth: '0px',
     borderRightWidth: '0px',
-    borderBottomWidth: 'var(--epods-link-border-bottom-width)',
+    borderBottomWidth: 'var(--epods--link-border-bottom-width)',
     borderLeftWidth: '0px',
     paddingRight: '0',
     paddingLeft: '0',
@@ -74,17 +74,17 @@ export const linkStyles = ({ disabled, theme, size }: { disabled: boolean; theme
 
 export const StyledLink = styled<IDummyProps, 'a', typeof Theme>('a', ({ disabled, $theme, size = 'default' }) => ({
   textDecoration: 'none',
-  fontFamily: 'var(--epods--font-base)',
+  fontFamily: 'var(--epods--link-font-family)',
   fontSize: getFontSize(size),
-  fontWeight: 'var(--epods--link-font-weight)',
+  fontWeight: 'normal',
   lineHeight: getLineHeight(size),
   cursor: disabled ? 'not-allowed' : 'pointer',
-  borderBottomWidth: 'var(--epods-link-border-bottom-width)',
+  borderBottomWidth: 'var(--epods--link-border-bottom-width)',
   borderBottomStyle: 'solid',
   borderBottomColor: 'transparent',
   color: disabled ? $theme.link.linkDisabled : $theme.colors.linkText,
   ':hover': {
-    borderBottomWidth: 'var(--epods-link-border-bottom-width)',
+    borderBottomWidth: 'var(--epods--link-border-bottom-width)',
     color: disabled ? $theme.link.linkDisabled : $theme.colors.linkHover,
     borderBottomColor: 'unset',
     textDecoration: 'none',
@@ -107,7 +107,7 @@ export const iconStyles = (
   propsStyles?: StyleObject
 ) => ({
   fontSize: getFontSize(size),
-  fontWeight: 'var(--epods--link-font-weight)',
+  fontWeight: 'normal',
   lineHeight: getLineHeight(size),
   verticalAlign: 'sub',
   color: disabled ? theme.link.linkDisabled : theme.colors.linkText,
