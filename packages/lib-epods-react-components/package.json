@@ -74,8 +74,5 @@
   },
   "devDependencies": {
     "@epo/epods-svg-icons": "*"
-  },
-  "overrides": {
-    "webpack": "5.89.0"
   }
 }
