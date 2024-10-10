@@ -4,7 +4,7 @@ import { DatePickerProps } from '..';
 import { argTypes } from './config/argTypes';
 
 export default {
-  title: 'Information/DatePicker',
+  title: 'Forms/DatePicker',
   component: DatePicker,
   argTypes: argTypes,
   args: {
