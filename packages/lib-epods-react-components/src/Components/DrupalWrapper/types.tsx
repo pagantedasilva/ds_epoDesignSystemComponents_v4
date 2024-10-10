@@ -11,6 +11,7 @@ export interface DrupalWrapperProps {
   active: TActiveURL;
   sideNavigation?: TSideNavigation;
   children?: ReactNode;
+  analyticsURL?: string;
 }
 export type TSideNavigation = { navigationItems: SideNavItem[]; activeItemId: string | number };
 export type TActiveURL = 'components' | 'guidelines' | 'accessibility' | 'resources' | 'about' | 'analytics';

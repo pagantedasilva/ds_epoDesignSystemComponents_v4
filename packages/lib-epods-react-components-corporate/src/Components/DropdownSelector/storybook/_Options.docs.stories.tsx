@@ -2,7 +2,7 @@ import React from 'react';
 import { DropdownSelectorOption } from '..';
 
 export default {
-  title: 'Forms/Dropdown/Options',
+  // title: 'Forms/Dropdown/Options',
   component: DropdownSelectorOption,
   argTypes: {
     children: {

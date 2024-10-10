@@ -201,9 +201,13 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
   const getLabel = ({ option }: any) => {
     const itemBefore =
       props.value && props.value.find((element: any) => element.id == option.id) ? (
-        <span>{elementBefore(props, option, 'selected')}</span>
+        <span className={css({ display: 'var(--epods--dropdown-popover-option-multi-checkbox-display)' })}>
+          {elementBefore(props, option, 'selected')}
+        </span>
       ) : (
-        <span>{elementBefore(props, option, 'default')}</span>
+        <span className={css({ display: 'var(--epods--dropdown-popover-option-multi-checkbox-display)' })}>
+          {elementBefore(props, option, 'default')}
+        </span>
       );
 
     return (

@@ -102,10 +102,13 @@ export const DrupalSideNav = ({ sideNavigation, root }: { sideNavigation: TSideN
 
   return (
     <div
-      className={css({
-        width: '244px',
-        backgroundColor: '#EEEFF2',
-      })}
+      className={
+        'scrollable-y ' +
+        css({
+          width: '244px',
+          backgroundColor: '#EEEFF2',
+        })
+      }
     >
       <FocusManager
         direction={ArrowDirection.UpDown}
