@@ -13,47 +13,12 @@ import {
   primaryButton,
   cookiesInfoLink,
 } from './styles';
+import { generateSubcomponent } from './utils';
 
-export const CookieLayerContainer = React.forwardRef<HTMLDivElement, CookieLayerProps>((props, ref) => {
-  const { children } = props;
-  const [css] = useStyletron();
-  return (
-    <div ref={ref} className={css(cookieLayerContainerWrapper)}>
-      {children}
-    </div>
-  );
-});
-
-export const TextSection = React.forwardRef<HTMLDivElement, CookieLayerProps>((props, ref) => {
-  const { children } = props;
-  const [css] = useStyletron();
-  return (
-    <div ref={ref} className={css(textSection)}>
-      {children}
-    </div>
-  );
-});
-
-export const Header = React.forwardRef<HTMLDivElement, CookieLayerProps>((props, ref) => {
-  const { children } = props;
-  const [css] = useStyletron();
-  return (
-    <div ref={ref} className={css(header)}>
-      {children}
-    </div>
-  );
-});
-
-export const Text = React.forwardRef<HTMLDivElement, CookieLayerProps>((props, ref) => {
-  const { children } = props;
-  const [css] = useStyletron();
-  return (
-    <div ref={ref} className={css(text)}>
-      {children}
-    </div>
-  );
-});
-
+export const CookieLayerContainer = generateSubcomponent(cookieLayerContainerWrapper);
+export const TextSection = generateSubcomponent(textSection);
+export const Header = generateSubcomponent(header);
+export const Text = generateSubcomponent(text);
 export const CookiesInfoLink = React.forwardRef<HTMLDivElement, CookieLayerProps>((props, ref) => {
   const { children } = props;
   const [css] = useStyletron();
@@ -63,28 +28,17 @@ export const CookiesInfoLink = React.forwardRef<HTMLDivElement, CookieLayerProps
     </div>
   );
 });
-
-export const ButtonSection = React.forwardRef<HTMLDivElement, CookieLayerProps>((props, ref) => {
+export const ButtonSection = generateSubcomponent(buttonSection);
+export const RejectButton = React.forwardRef<HTMLDivElement, CookieLayerProps>((props, ref) => {
   const { children } = props;
   const [css] = useStyletron();
   return (
-    <div ref={ref} className={css(buttonSection)}>
-      {children}
-    </div>
-  );
-});
-
-export const SecondaryButton = React.forwardRef<HTMLDivElement, CookieLayerProps>((props, ref) => {
-  const { children } = props;
-  const [css] = useStyletron();
-  return (
-    <Button ref={ref} className={css(secondaryButton)} theme="secondary">
+    <Button ref={ref} className={css(secondaryButton)} theme="minimal-inverted">
       {children}
     </Button>
   );
 });
-
-export const PrimaryButton = React.forwardRef<HTMLDivElement, CookieLayerProps>((props, ref) => {
+export const AcceptButton = React.forwardRef<HTMLDivElement, CookieLayerProps>((props, ref) => {
   const { children } = props;
   const [css] = useStyletron();
   return (

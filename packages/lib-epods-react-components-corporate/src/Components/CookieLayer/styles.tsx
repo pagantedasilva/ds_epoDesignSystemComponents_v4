@@ -77,15 +77,15 @@ export const buttonSection: StyleObject = {
 
 export const secondaryButton: StyleObject = {
     minWidth: '115px',
-    ':hover': {
-        color: 'var(--epods--color-text-button-secondary-hover)',
-        backgroundColor: 'var(--epods--color-bg-secondary-hover)',
-    }
+    // ':hover': {
+    //     color: 'var(--epods--color-text-button-secondary-hover)',
+    //     backgroundColor: 'var(--epods--color-bg-secondary-hover)',
+    // }
 }
 
 export const primaryButton: StyleObject = {
-    ':hover': {
-        color: 'var(--epods--color-text-button-secondary)',
-        backgroundColor: 'var(--epods--color-text-button-secondary-hover)',
-    }
+    // ':hover': {
+    //     color: 'var(--epods--color-text-button-secondary)',
+    //     backgroundColor: 'var(--epods--color-text-button-secondary-hover)',
+    // }
 }
