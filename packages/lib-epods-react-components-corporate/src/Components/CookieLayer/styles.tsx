@@ -20,7 +20,6 @@ export const cookieLayerContainer: StyleObject = {
     width: '100%',
     maxWidth: '1200px',
     gap: '16px',
-    border:'1px solid red',
     paddingTop: '24px',
     paddingRight: '16px',
     paddingBottom: '24px',
@@ -39,7 +38,6 @@ export const cookieLayerContainer: StyleObject = {
 export const textSection: StyleObject = {
     color: 'white',
     maxWidth: '794px',
-    border:'1px solid green'
 }
 
 export const header: StyleObject = {
@@ -74,7 +72,6 @@ export const buttonSection: StyleObject = {
     wrap: 'nowrap',
     gap: '16px',
     justifyContent: 'right',
-    border:'1px solid orange'
 }
 
 export const secondaryButton: StyleObject = {

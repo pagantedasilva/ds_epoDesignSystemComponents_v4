@@ -31,15 +31,12 @@ export const PlaygroundLite = ({ ...args }: CookieLayerProps) => {
   const linkAddress = '#';
   const secondaryButtonText = 'No, thanks';
   const primaryButtonText = 'Accept';
+  const [css] = useStyletron();
 
   const [isVisible, setIsVisible] = useState(true);
-
   const handleButtonClick = (action: 'accept' | 'reject') => {
     setIsVisible(false);
-    console.log(`Cookies ${action}ed`);
   };
-
-  const [css] = useStyletron();
   if (!isVisible) {
     return <></>;
   }
