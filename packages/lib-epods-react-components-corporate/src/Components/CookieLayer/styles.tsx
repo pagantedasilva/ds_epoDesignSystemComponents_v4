@@ -10,35 +10,36 @@ export const cookieLayerContainerWrapper: StyleObject = {
     display: 'flex',
     flex: 'row',
     justifyContent: 'center',
-    paddingTop: '24px',
-    paddingRight: '16px',
-    paddingBottom: '24px',
-    paddingLeft: '16px',
-    '@media (min-width: 732px)': {
-        paddingTop: '24px',
-        paddingRight: '32px',
-        paddingBottom: '24px',
-        paddingLeft: '32px',
-    },
 };
 
 export const cookieLayerContainer: StyleObject = {
     display: 'flex',
     flex: 'row',
-    justifyContent: 'center',
+    justifyContent: 'space-between',
     alignItems: 'end',
     width: '100%',
     maxWidth: '1200px',
+    gap: '16px',
+    border:'1px solid red',
+    paddingTop: '24px',
+    paddingRight: '16px',
+    paddingBottom: '24px',
+    paddingLeft: '16px',
     flexDirection: 'column',
     '@media (min-width: 768px)': {
         flexDirection: 'row',
     },
-    gap: '16px',
+    '@media (min-width: 732px)': {
+        paddingRight: '32px',
+        paddingLeft: '32px',
+    },
+    
 };
 
 export const textSection: StyleObject = {
     color: 'white',
     maxWidth: '794px',
+    border:'1px solid green'
 }
 
 export const header: StyleObject = {
@@ -72,20 +73,14 @@ export const buttonSection: StyleObject = {
     display: 'flex',
     wrap: 'nowrap',
     gap: '16px',
-    justifyContent: 'right'
+    justifyContent: 'right',
+    border:'1px solid orange'
 }
 
 export const secondaryButton: StyleObject = {
-    minWidth: '115px',
-    // ':hover': {
-    //     color: 'var(--epods--color-text-button-secondary-hover)',
-    //     backgroundColor: 'var(--epods--color-bg-secondary-hover)',
-    // }
+    textWrap: 'nowrap',
 }
 
 export const primaryButton: StyleObject = {
-    // ':hover': {
-    //     color: 'var(--epods--color-text-button-secondary)',
-    //     backgroundColor: 'var(--epods--color-text-button-secondary-hover)',
-    // }
+    textWrap: 'nowrap',
 }

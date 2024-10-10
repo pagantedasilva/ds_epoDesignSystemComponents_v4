@@ -5,6 +5,7 @@ import { Button } from '../Button';
 import { Link } from '@epo/epods-react-components/src/Components/Link';
 import {
   cookieLayerContainerWrapper,
+  cookieLayerContainer,
   textSection,
   header,
   text,
@@ -15,12 +16,23 @@ import {
 } from './styles';
 import { generateSubcomponent } from './utils';
 
-export const CookieLayerContainer = generateSubcomponent(cookieLayerContainerWrapper);
+export const CookieLayerContainer = React.forwardRef<HTMLDivElement, CookieLayerProps>((props, ref) => {
+  const { children } = props;
+  const [css] = useStyletron();
+  return (
+    <div ref={ref} className={css(cookieLayerContainerWrapper)}>
+      <div className={css(cookieLayerContainer)}>
+      {children}
+      </div>
+    </div>
+  );
+});
+
 export const TextSection = generateSubcomponent(textSection);
 export const Header = generateSubcomponent(header);
 export const Text = generateSubcomponent(text);
 export const CookiesInfoLink = React.forwardRef<HTMLDivElement, CookieLayerProps>((props, ref) => {
-  const { children } = props;
+  const { linkAddress, children } = props;
   const [css] = useStyletron();
   return (
     <div ref={ref}>
@@ -30,19 +42,19 @@ export const CookiesInfoLink = React.forwardRef<HTMLDivElement, CookieLayerProps
 });
 export const ButtonSection = generateSubcomponent(buttonSection);
 export const RejectButton = React.forwardRef<HTMLDivElement, CookieLayerProps>((props, ref) => {
-  const { children } = props;
+  const { onClick, children } = props;
   const [css] = useStyletron();
   return (
-    <Button ref={ref} className={css(secondaryButton)} theme="minimal-inverted">
+    <Button ref={ref} className={css(secondaryButton)} theme="minimal-inverted" onClick={onClick}>
       {children}
     </Button>
   );
 });
 export const AcceptButton = React.forwardRef<HTMLDivElement, CookieLayerProps>((props, ref) => {
-  const { children } = props;
+  const { onClick, children } = props;
   const [css] = useStyletron();
   return (
-    <Button ref={ref} className={css(primaryButton)} theme="inverted">
+    <Button ref={ref} className={css(primaryButton)} theme="inverted" onClick={onClick}>
       {children}
     </Button>
   );
