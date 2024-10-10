@@ -1,5 +1,5 @@
 import { FormControl as BaseFormControl } from '@epo/epods-react-components/lib/Components/Form-control';
-import React from 'react';
+import React, { ReactNode } from 'react';
 import { useStyletron } from '../../Themes';
 import { Helper } from './partials/helper';
 import { baseOverridenStyles, labelWrapperStyles } from './styles';
@@ -13,7 +13,7 @@ export const FormControl = React.forwardRef((props: FormControlProps, ref) => {
     <BaseFormControl
       {...rest}
       ref={ref}
-      label={<span className={css(labelWrapperStyles)}>{label}</span>}
+      label={<span className={css(labelWrapperStyles)}>{label as ReactNode}</span>}
       caption={caption}
       error={error}
       disabled={disabled}
@@ -22,7 +22,7 @@ export const FormControl = React.forwardRef((props: FormControlProps, ref) => {
           style: { ...baseOverridenStyles(props) },
         },
         Caption: {
-          component: () => <Helper caption={caption} error={error} disabled={disabled} />,
+          component: () => <Helper caption={caption as ReactNode} error={error as ReactNode} disabled={disabled} />,
         },
       }}
     >
