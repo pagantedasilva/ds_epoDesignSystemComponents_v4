@@ -101,7 +101,11 @@ export const StyledLink = styled<IDummyProps, 'a', typeof Theme>('a', ({ disable
 }));
 
 /** Icons */
-export const iconStyles = ({ disabled, size = 'default' }: IDummyProps, theme: typeof Theme, propsStyles?: StyleObject) => ({
+export const iconStyles = (
+  { disabled, size = 'default' }: IDummyProps,
+  theme: typeof Theme,
+  propsStyles?: StyleObject
+) => ({
   fontSize: getFontSize(size),
   fontWeight: 'var(--epods--link-font-weight)',
   lineHeight: getLineHeight(size),
