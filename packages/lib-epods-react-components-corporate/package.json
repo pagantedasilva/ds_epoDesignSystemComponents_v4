@@ -11,7 +11,8 @@
   },
   "types": "lib/index.d.ts",
   "dependencies": {
-    "@epo/epods-react-components": "*"
+    "@epo/epods-react-components": "*",
+    "@epo/epods-svg-icons": "*"
   },
   "peerDependencies": {},
   "scripts": {
