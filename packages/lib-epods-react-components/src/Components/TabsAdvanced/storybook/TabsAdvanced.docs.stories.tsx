@@ -3,7 +3,7 @@ import React, { useState, useMemo } from 'react';
 import { Decorator } from '../../../Utilities/Storybook/DocsDecorator';
 import TabsAdvanced from '../component/TabsAdvanced/TabsAdvanced';
 import { examplesJson, infoDescription } from './config/DocsConfig';
-import { DropdownAction, TabItem, TabPopoverOption } from '../types'
+import { TabItem, TabPopoverOption, DropdownEvent } from '../types'
 
 const defaultTabOptions = [
   {
@@ -163,7 +163,7 @@ export const PlaygroundLite = (args: any) => {
     disabled: index === 2,
   }));
 
-  const [tabs, setTabs] = useState(proceduralTabs);
+  const [tabs, setTabs] = useState<TabItem[]>(proceduralTabs);
 
   const tabsWithCustomMenu: TabItem[] = useMemo(() => {
     return tabs.map((tab) => ({
@@ -177,7 +177,7 @@ export const PlaygroundLite = (args: any) => {
   const dropdownOptions = args.dropdownOptions;
   const contextMenuOptions = args.contextMenuOptions;
 
-  const swapElements = (index1, index2) => {
+  const swapElements = (index1: number, index2: number) => {
     let newTabs = Array.from(tabs);
     let temp = newTabs[index1];
     newTabs[index1] = newTabs[index2];
@@ -185,8 +185,8 @@ export const PlaygroundLite = (args: any) => {
     setTabs(newTabs);
   };
 
-  const handleAction = (action, tabId) => {
-    switch (action.item.actionId) {
+  const handleAction = (event: DropdownEvent, tabId) => {
+    switch (event.item.actionId) {
       case 'clone':
         const selectedTab = tabs.find((tab) => tab.id === tabId);
         const selectedTabIndex = tabs.findIndex((tab) => tab.id === tabId);
@@ -231,7 +231,7 @@ export const PlaygroundLite = (args: any) => {
     setSelectedTab(id);
   };
 
-  const handleNameChange = (newName, id) => {
+  const handleNameChange = (newName: string, id: string) => {
     setTabs((prevTabs) => {
       return prevTabs.map((tab) => {
         if (tab.id === id) {

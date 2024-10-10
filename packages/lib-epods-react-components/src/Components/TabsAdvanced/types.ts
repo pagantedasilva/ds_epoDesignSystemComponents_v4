@@ -17,9 +17,8 @@ export interface TabPopoverOption {
   subList?: TabPopoverOption[]; // Sub-options for nested actions
 }
 
-export interface DropdownAction {
-  action: TabPopoverOption;
-  tabId: string | number;
+export interface DropdownEvent {
+  item: TabPopoverOption;
 }
 
 export interface TabsAdvancedProps {
@@ -29,7 +28,7 @@ export interface TabsAdvancedProps {
   onTabRenamed?: (id: string | number, newName: string) => void; // Function called when tab is renamed
   dropdownOptions?: TabPopoverOption[]; // Dropdown menu options for each tab
   contextMenuOptions?: TabPopoverOption[]; // Context menu options for each tab
-  onDropdownAction?: ({ action, tabId }: DropdownAction) => void; // Action handler for dropdown/context menu
+  onDropdownAction?: (action, tabId) => void; // Action handler for dropdown/context menu
   allowEdit?: boolean; // Flag to allow editing tab names
   allowDnd?: boolean; // Flag to allow drag-and-drop tab reordering
   phantom?: boolean; // Option to display phantom-style tabs
