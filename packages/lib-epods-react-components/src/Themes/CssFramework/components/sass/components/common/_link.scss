@@ -1,27 +1,30 @@
 /* Link */
 [data-epo='epo-link-#{$version}'],
 :root ::part(epo-link-#{$version}) {
-	--epods--link-text: var(--epods--color-text-primary-action);
-	--epods--link-visited: var(--epods--color-link-text-visited);
-	--epods--link-hover: var(--epods--color-link-text-hover);
-	--epods--link-active: var(--epods--color-link-text-active);
-	--epods--link-disabled: var(--epods--color-link-text-disabled);
-	--epods--link-icon-margin: 4px;
-	--epods--link-icon-size: 18px;
+  --epods--link-text: var(--epods--color-text-primary-action);
+  --epods--link-visited: var(--epods--color-link-text-visited);
+  --epods--link-hover: var(--epods--color-link-text-hover);
+  --epods--link-active: var(--epods--color-link-text-active);
+  --epods--link-disabled: var(--epods--color-link-text-disabled);
+  --epods--link-icon-margin: 4px;
+  --epods--link-icon-size: 18px;
+  --epods--link-border-bottom-width: 1px;
+  --epods--link-font-family: var(--epods--font-base);
+  --epods--link-after-height: 0;
 
-	/**
+  /**
 	FONT SIZE
 	*/
-	--epods--link-default-font-size: var(--epods--font-size-p);
-	--epods--link-compact-font-size: var(--epods--font-size-c5);
-	--epods--link-mini-font-size: var(--epods--font-size-c6);
-	--epods--link-large-font-size: var(--epods--font-size-p);
+  --epods--link-default-font-size: inherit;
+  --epods--link-compact-font-size: var(--epods--font-size-c5);
+  --epods--link-mini-font-size: var(--epods--font-size-c6);
+  --epods--link-large-font-size: var(--epods--font-size-p);
 
-	/**
+  /**
 	LINE HEIGHT SIZE
 	*/
-	--epods--link-default-line-height: var(--epods--line-height-p);
-	--epods--link-compact-line-height: var(--epods--line-height-c5);
-	--epods--link-mini-line-height: var(--epods--line-height-c6);
-	--epods--link-large-line-height: var(--epods--line-height-p);
+  --epods--link-default-line-height: inherit;
+  --epods--link-compact-line-height: var(--epods--line-height-c5);
+  --epods--link-mini-line-height: var(--epods--line-height-c6);
+  --epods--link-large-line-height: var(--epods--line-height-p);
 }

@@ -1,27 +1,29 @@
 /* Link */
-[data-epo='epo-link-#{$version}'],
-:root ::part(epo-link-#{$version}) {
-	--epods--link-text: var(--epods--color-text-primary-action);
-	--epods--link-visited: var(--epods--color-link-text-visited);
-	--epods--link-hover: var(--epods--color-link-text-hover);
-	--epods--link-active: var(--epods--color-link-text-active);
-	--epods--link-disabled: var(--epods--color-link-text-disabled);
-	--epods--link-icon-margin: 4px;
-	--epods--link-icon-size: 18px;
+[epo-theme='corporate'] [data-epo='epo-link-#{$version}'],
+[epo-theme='corporate'] :root ::part(epo-link-#{$version}) {
+  --epods--link-text: var(--epods--color-text-primary-action);
+  --epods--link-visited: var(--epods--color-link-text-visited);
+  --epods--link-hover: var(--epods--color-link-text-hover);
+  --epods--link-active: var(--epods--color-link-text-active);
+  --epods--link-disabled: var(--epods--color-link-text-disabled);
+  --epods--link-icon-margin: var(--epods--space-inset-xxs);
+  --epods--link-border-bottom-width: 0;
+  --epods--link-font-family: var(--epods--font-base-semibold);
+  --epods--link-after-height: 1px;
 
-	/**
+  /**
 	FONT SIZE
 	*/
-	--epods--link-default-font-size: var(--epods--font-size-p);
-	--epods--link-compact-font-size: var(--epods--font-size-c5);
-	--epods--link-mini-font-size: var(--epods--font-size-c6);
-	--epods--link-large-font-size: var(--epods--font-size-p);
+  --epods--link-default-font-size: var(--epods--font-size-p);
+  --epods--link-compact-font-size: var(--epods--font-size-c5);
+  --epods--link-mini-font-size: var(--epods--font-size-c5s);
+  --epods--link-large-font-size: var(--epods--font-size-p);
 
-	/**
+  /**
 	LINE HEIGHT SIZE
 	*/
-	--epods--link-default-line-height: var(--epods--line-height-p);
-	--epods--link-compact-line-height: var(--epods--line-height-c5);
-	--epods--link-mini-line-height: var(--epods--line-height-c6);
-	--epods--link-large-line-height: var(--epods--line-height-p);
+  --epods--link-default-line-height: var(--epods--line-height-link);
+  --epods--link-compact-line-height: var(--epods--line-height-c5);
+  --epods--link-mini-line-height: var(--epods--line-height-c5s);
+  --epods--link-large-line-height: var(--epods--line-height-p);
 }
