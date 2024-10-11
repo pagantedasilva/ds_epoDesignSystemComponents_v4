@@ -13,21 +13,13 @@ export const DatePicker = React.forwardRef<HTMLSpanElement, DatePickerProps>((pr
   const { variant, children, dataType, value, ...rest } = props;
 
   const icon = variant === 'Month-year-picker' ? 'calendar_month' : 'calendar_cursor';
-  const range = variant === 'Calendar flyout' && dataType == 'Dates range' ;
-
-  console.clear();
-  console.log({ variant });
-  console.log({ icon });
-  console.log({ dataType });
-  console.log({ range });
-  const [useCss] = useStyletron();
+  const range = variant === 'Calendar flyout' && dataType == 'Dates range';
 
   return (
     <>
       <BaseDatepicker
         {...rest}
         ref={ref}
-        formatString='dd.MM.yyyy'
         value={value}
         clearable={false}
         range={range}
@@ -36,6 +28,22 @@ export const DatePicker = React.forwardRef<HTMLSpanElement, DatePickerProps>((pr
         // value={value}
         icon={icon}
         iconPosition="after"
+        formatString="dd.MM.yyyy"
+        ///////////////////////////////////////////
+        // formatString="yyyy-MM"
+        // PARA OCULTAR LOS DIAS
+          // overrides={{
+          //   CalendarContainer: {
+          //     style: () => ({
+          //       display: 'none',
+          //     }),
+          //   },
+          //   MonthHeader: {
+          //     style: () => ({
+          //       display: 'none',
+          //     }),
+          //   },
+          // }}
       />
     </>
   );

@@ -11,7 +11,6 @@ import { overridesShared as calendarOverrides } from '../Calendar-base/overrides
 const InputIcon = ({ size = 'small', icon }: { size?: string, icon?: string }) => {
   const [css]: any = useStyletron();
 
-  console.log('Y por fin el icono en InputIcon de Overrides de NEUTRAL:', icon);
   const _iconSize = size == 'large' ? 'var(--epods--button-large-icon-size)' : 'var(--epods--button-default-icon-size)';
   return (
     <MIcon
