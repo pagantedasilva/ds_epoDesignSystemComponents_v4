@@ -48,9 +48,9 @@ export const overrides = (props: IDummyProps, dataProps: any, dataAria: any, noD
 
   return {
     Root: {
-      style: ({ $theme, $isFocused, $error, $positive }: any) => {
+      style: ({ $isFocused, $error, $positive }: any) => {
         return {
-          ...InputBaseFontStyle($theme, rest),
+          ...InputBaseFontStyle(rest),
           ...InputBaseStyle(props, $isFocused),
           // Note: for some reason warning is not passed in this function
           // (maybe it comes from form control)
@@ -76,10 +76,10 @@ export const overrides = (props: IDummyProps, dataProps: any, dataAria: any, noD
       },
     },
     Input: {
-      style: ({ $theme, $isFocused }: any) =>
+      style: ({$isFocused}) =>
         !$isFocused && props.phantom && !!props.asTitle
           ? {
-              ...InputBaseFontStyle($theme, rest),
+              ...InputBaseFontStyle(rest),
               ...InputSpacing(props),
               ...InputDisabledStyle(props),
               ...InputColorStyle(props),
@@ -95,7 +95,7 @@ export const overrides = (props: IDummyProps, dataProps: any, dataAria: any, noD
               fontFamily: 'var(--epods--font-secondary-semibold)',
             }
           : {
-              ...InputBaseFontStyle($theme, rest),
+              ...InputBaseFontStyle(rest),
               ...InputSpacing(props),
               ...InputDisabledStyle(props),
               ...InputColorStyle(props),
@@ -103,6 +103,7 @@ export const overrides = (props: IDummyProps, dataProps: any, dataAria: any, noD
               backgroundColor: 'transparent',
               height: `var(--epods--input-${rest.size}-height)`,
             },
+
       props: {
         ...getFormCustomProps(props),
         ...dataAria,
