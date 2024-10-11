@@ -14,17 +14,12 @@
     "build-css": "rollup --config config-files/rollup-css-only.config.js",
     "build-prod": "rollup --config config-files/rollup.config.js",
     "test": "jest --coverage --verbose --env=jsdom --passWithNoTests --no-watchman --maxWorkers=5 --collectCoverage",
-    "test-u": "npm test -- -u",
-    "test:single": "jest File-number-input --verbose --env=jsdom --passWithNoTests",
-    "test:snapshot": "jest --coverage --env=jsdom --passWithNoTests --no-watchman --maxWorkers=5 --updateSnapshot",
+    "test:single": "jest \".*$npm_config_testname.*\\.test\\.tsx\" --verbose --env=jsdom --passWithNoTests",
+    "test:snapshot": "jest --coverage --env=jsdom --passWithNoTests --updateSnapshot",
     "test:watch": "jest --coverage --env=jsdom --passWithNoTests --watch",
     "storybook": "start-storybook -p 33131",
-    "storybook-docs": "start-storybook  --docs",
     "build-storybook": "build-storybook  -c .storybook -o .out",
-    "build-storybook-docs": "build-storybook --docs",
-    "prepublishOnly": "npm run build-prod",
-    "lint": "eslint ./src/Components/Datepicker/** --color --quiet --fix",
-    "tsc": "tsc"
+    "prepublishOnly": "npm run build-prod"
   },
   "eslintConfig": {
     "extends": "react-app"
