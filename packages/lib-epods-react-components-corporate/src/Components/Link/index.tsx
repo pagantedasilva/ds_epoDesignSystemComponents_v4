@@ -11,15 +11,15 @@ export type LinkProps = {
   variant?: 'Standalone' | 'External' | 'List' | 'Inline';
   icon?: string;
   label?: string;
-  url?: string;
+  href?: string;
   size?: string;
 } & React.ComponentPropsWithRef<'span'>;
 
 export const Link = React.forwardRef<HTMLSpanElement, LinkProps>((props, ref) => {
-  const { variant = 'Standalone', children = '', icon = '', url = '#', size = 'Normal', className, ...rest } = props;
+  const { variant = 'Standalone', children = '', icon = '', href = '#', size = 'Normal', className, ...rest } = props;
 
   const IconBefore = variant === 'External' && 'open_in_new';
-  const MIconSize = size == 'normal' ? 'medium' : size; /// SHOULD BE A NUMBER, NOT medium
+  const MIconSize = size == 'normal' ? '24px' : '20px';
   const [css] = useStyletron();
 
   return (
@@ -35,7 +35,7 @@ export const Link = React.forwardRef<HTMLSpanElement, LinkProps>((props, ref) =>
       )}
       <span className={css(linkStyle(size, variant))}>
         <BaseLink
-          href={url}
+          href={href}
           size={size == 'normal' ? 'default' : 'mini'}
           iconBefore={IconBefore}
           className={`${css({ ':focus': { borderRadius: '4px' } })} ${className}`}

@@ -13,7 +13,7 @@ const LinkFontSizes: { [key: string]: string } = {
 };
 
 const LinkLineHeightSizes: { [key: string]: string } = {
-  default: 'var(--epods--link-line-height)',
+  default: 'var(--epods--link-default-line-height)',
   compact: 'var(--epods--link-compact-line-height)',
   mini: 'var(--epods--link-mini-line-height)',
   large: 'var(--epods--link-large-line-height)',

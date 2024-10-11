@@ -20,10 +20,11 @@
   /**
 	LINE HEIGHT SIZE
 	*/
-  --epods--link-default-line-height: var(--epods--line-height-p);
+  --epods--link-default-line-height: var(--epods--line-height-link);
+  --epods--link-compact-line-height: var(--epods--line-height-c5);
   --epods--link-mini-line-height: var(--epods--line-height-c5s);
+  --epods--link-large-line-height: var(--epods--line-height-p);
 
   //INHERIT
   --epods--link-font-size: var(--epods--link-default-font-size);
-  --epods--link-line-height: var(--epods--link-default-line-height);
 }
