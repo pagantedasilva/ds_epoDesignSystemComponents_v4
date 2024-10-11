@@ -6,7 +6,7 @@ import { IDummyProps, TSize } from './types';
 import { StyleObject } from 'styletron-standard';
 
 const LinkFontSizes: { [key: string]: string } = {
-  default: 'var(--epods--link-font-size)',
+  default: 'var(--epods--link-default-font-size)',
   compact: 'var(--epods--link-compact-font-size)',
   mini: 'var(--epods--link-mini-font-size)',
   large: 'var(--epods--link-large-ont-size)',

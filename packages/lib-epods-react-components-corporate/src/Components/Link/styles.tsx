@@ -15,7 +15,7 @@ export const linkStyle = (size, variant) => {
       position: 'absolute',
       left: '0',
       right: '0',
-      bottom: variant !== 'List' ? '4px' : size == 'normal' ? '9px' : '5px',
+      bottom: '0',
       height: '0',
       backgroundColor: 'var(--epods--color-bg-primary-active)',
       opacity: '1',
@@ -38,5 +38,6 @@ export const parentStyle = (variant: string) => {
   return {
     textDecoration: 'none !important',
     display: variant === 'Inline' ? 'inline-flex' : 'flex',
+    alignItems: 'center',
   } as StyleObject;
 };

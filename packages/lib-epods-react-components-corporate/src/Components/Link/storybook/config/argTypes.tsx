@@ -8,22 +8,19 @@ export const argTypes = {
   },
   icon: {
     table: { category: 'Content' },
-    description:
-      'Icon: Only for the \'LIst\' variant',
+    description: "Icon: Only for the 'List' variant",
     control: { type: 'text' },
     defaultValue: 'open_in_new',
   },
-  label: {
+  children: {
     table: { category: 'Content' },
-    description:
-      'Label: describes where the user is linked or what the link contains',
-    control: { type: 'text' },
-    defaultValue: 'Label text',
+    description: 'Describes where the user is linked or what the link contains',
+    control: { type: 'string' },
+    defaultValue: 'Label content',
   },
-  url: {
+  href: {
     table: { category: 'Content' },
-    description:
-      'URL',
+    description: 'Href direction',
     control: { type: 'text' },
     defaultValue: '#',
   },

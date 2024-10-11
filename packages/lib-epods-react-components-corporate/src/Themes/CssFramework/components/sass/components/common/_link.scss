@@ -15,7 +15,9 @@
 	FONT SIZE
 	*/
   --epods--link-default-font-size: var(--epods--font-size-p);
+  --epods--link-compact-font-size: var(--epods--font-size-c5);
   --epods--link-mini-font-size: var(--epods--font-size-c5s);
+  --epods--link-large-font-size: var(--epods--font-size-p);
 
   /**
 	LINE HEIGHT SIZE
@@ -24,7 +26,4 @@
   --epods--link-compact-line-height: var(--epods--line-height-c5);
   --epods--link-mini-line-height: var(--epods--line-height-c5s);
   --epods--link-large-line-height: var(--epods--line-height-p);
-
-  //INHERIT
-  --epods--link-font-size: var(--epods--link-default-font-size);
 }

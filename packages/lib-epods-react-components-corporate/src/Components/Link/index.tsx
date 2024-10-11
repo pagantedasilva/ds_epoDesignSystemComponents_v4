@@ -10,9 +10,8 @@ export type LinkProps = {
   children?: React.ReactNode;
   variant?: 'Standalone' | 'External' | 'List' | 'Inline';
   icon?: string;
-  label?: string;
   href?: string;
-  size?: string;
+  size?: 'normal' | 'small';
 } & React.ComponentPropsWithRef<'span'>;
 
 export const Link = React.forwardRef<HTMLSpanElement, LinkProps>((props, ref) => {
@@ -27,9 +26,11 @@ export const Link = React.forwardRef<HTMLSpanElement, LinkProps>((props, ref) =>
       className={css(parentStyle(variant))}
       data-epo={`epo-link-${meta.version}`}
       {...{ part: `epo-link-${meta.version}` }}
+      ref={ref}
+      {...rest}
     >
       {variant === 'List' && (
-        <span className="mr-s">
+        <span className={`mr-s ${css({ height: MIconSize })}`}>
           <MIcon icon={icon} size={MIconSize}></MIcon>
         </span>
       )}
