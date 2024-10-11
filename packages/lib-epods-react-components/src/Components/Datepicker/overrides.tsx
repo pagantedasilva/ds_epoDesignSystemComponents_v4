@@ -8,15 +8,16 @@ import * as meta from '../../meta-data.json';
 import { overridesInput } from './overridesInput';
 import { overridesShared as calendarOverrides } from '../Calendar-base/overrides'; //(props: any, dataProps: any, dataAria: any, propsRest: any)
 
-const InputIcon = ({ size = 'small' }: { size?: string }) => {
+const InputIcon = ({ size = 'small', icon }: { size?: string, icon?: string }) => {
   const [css]: any = useStyletron();
 
+  console.log('Y por fin el icono en InputIcon de Overrides de NEUTRAL:', icon);
   const _iconSize = size == 'large' ? 'var(--epods--button-large-icon-size)' : 'var(--epods--button-default-icon-size)';
   return (
     <MIcon
-      icon="calendar_today"
+      icon={icon}
       size={_iconSize}
-      color="var(--epods--color-text-primary)"
+      color='var(--epods--color-text-primary)'
       className={css({
         marginRight: 'var(--epods--space-inset-negative-xs2)',
         display: 'block',
@@ -28,6 +29,7 @@ const InputIcon = ({ size = 'small' }: { size?: string }) => {
 };
 
 export const overrides = (props: ISmartProps, dataProps: any, dataAria: any, propsRest: any, IOverrides: any) => {
+
   const InputOver = IOverrides
     ? mergeOverrides(
         overridesInput(props as any, dataProps, dataAria, propsRest) as any,
@@ -74,7 +76,8 @@ export const overrides = (props: ISmartProps, dataProps: any, dataAria: any, pro
           : props.timeSelectStart
             ? 'dd.mm.yyyy hh:mm'
             : 'dd.mm.yyyy',
-        startEnhancer: <InputIcon size={props.size} />,
+        startEnhancer: props.iconPosition == 'before' && <InputIcon size={props.size} icon={props.icon}/>,
+        endEnhancer: props.iconPosition == 'after' &&  <InputIcon size={props.size} icon={props.icon}/>,
         clearOnEscape: true,
         overrides: { ...InputOver },
         ...IOverrides?.props,

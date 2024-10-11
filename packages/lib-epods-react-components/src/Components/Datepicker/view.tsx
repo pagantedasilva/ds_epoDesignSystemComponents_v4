@@ -19,6 +19,9 @@ export const View = React.forwardRef((props: EpoType, ref: any) => {
     value,
     readOnly,
     disabled,
+    icon = 'calendar_today',
+    iconPosition = 'left',
+    range = false,
     ...rest
   } = props;
   const HTMLAttrs = getHTMLAttributes(props);
@@ -39,6 +42,12 @@ export const View = React.forwardRef((props: EpoType, ref: any) => {
     InputOverrides
   );
 
+  console.log('props en NEUTRAL view');
+  console.log({props});
+  console.log('overrides en NEUTRAL view');
+  console.log(overrides ? mergeOverrides(customOverridesResults, localOverrides as any) : customOverridesResults);
+  console.log('range en NEUTRAL view', range);
+
   return (
     <>
       <Datepicker
@@ -50,6 +59,7 @@ export const View = React.forwardRef((props: EpoType, ref: any) => {
         value={value}
         clearable={!!(clearable && value)}
         disabled={readOnly ? true : disabled}
+        range = {range}
       />
       {formatString}
     </>

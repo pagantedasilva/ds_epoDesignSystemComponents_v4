@@ -2,4 +2,6 @@
 :root ::part(epo-datepicker-#{$version}) {
 	--epods--datepicker-font-base: var(--epods--font-base);
 	--epods--datepicker-font-size: var(--epods--font-size-p);
+	--epods--datepicker-input-calendar-icon: calendar_today;
+
 }

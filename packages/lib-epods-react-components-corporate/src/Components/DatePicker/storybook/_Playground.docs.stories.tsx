@@ -13,15 +13,31 @@ export default {
 };
 
 export const PlaygroundLite = ({ ...args }: DatePickerProps) => {
-  const { variant, DatePickerText, position } = args;
+  const [value, setValue] = React.useState([]);
+  const ref = React.useRef();
+
+  React.useEffect(() => {
+    setValue([new Date()]);
+  }, []);
+
+  const maxDate = new Date(new Date().getFullYear(), +new Date().getMonth() + 1, new Date().getDay());
+
+  const { variant, dataType } = args;
 
   return (
-    <div>
-      <DatePicker 
-      // variant={variant} DatePickerText={DatePickerText} position={position}
-      >
-        {DatePickerText}
-      </DatePicker>
+    <div
+      className="p-xs my-0"
+      style={{
+        width: '400px',
+        height: '450px',
+      }}
+    >
+      <DatePicker
+        variant={variant}
+        dataType={dataType}
+        value={value}
+        // variant={variant} DatePickerText={DatePickerText} position={position}
+      />
     </div>
   );
 };
