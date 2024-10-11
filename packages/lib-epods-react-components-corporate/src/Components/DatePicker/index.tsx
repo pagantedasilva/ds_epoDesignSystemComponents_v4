@@ -12,7 +12,7 @@ export type DatePickerProps = {
 export const DatePicker = React.forwardRef<HTMLSpanElement, DatePickerProps>((props, ref) => {
   const { variant, children, dataType, value, ...rest } = props;
 
-  const icon = variant === 'Calendar flyout' ? 'calendar_month' : 'calendar_cursor';
+  const icon = variant === 'Month-year-picker' ? 'calendar_month' : 'calendar_cursor';
   const range = variant === 'Calendar flyout' && dataType == 'Dates range' ;
 
   console.clear();
