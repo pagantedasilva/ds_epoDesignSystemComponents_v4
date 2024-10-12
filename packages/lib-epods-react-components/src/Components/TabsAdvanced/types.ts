@@ -48,3 +48,33 @@ export interface NewTabProps {
   createTab: () => void;
   allowCreate: boolean;
 }
+
+export interface TabMenuButtonProps {
+  name: string;
+  isActive: boolean;
+  isDisabled: boolean;
+  isDragging: boolean;
+  id: string;
+  isTabEditing: boolean;
+  dropdownOptions: any[];
+  setTabEditing: (e: any) => void;
+  handleClick: (e: React.MouseEvent) => void;
+  handleInput: any;
+  handleInputBlur: any;
+  handleNameChange: any;
+  inputRef: any;
+  labelRef: any;
+  tabRef: any;
+  tabIndex: string | number;
+  isDragOverlay: boolean;
+}
+
+export interface SessionTabProps {
+  isActive: boolean;
+  isDisabled: boolean;
+  isDragging: boolean;
+  onClick: (e) => void;
+  children: JSX.Element | JSX.Element[];
+  edit: boolean;
+  isDragOverlay: boolean;
+}

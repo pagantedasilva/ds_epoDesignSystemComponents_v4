@@ -1,40 +1,12 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, useContext } from 'react';
+import { TabsContext } from '../TabsAdvanced';
 import { SessionTab } from '../SessionTab/SessionTab';
-import { Input, DropdownButton } from '../../../../../Components';
+import { Input } from '../../../../../Components';
 import { useStyletron } from 'baseui';
 import { focusRingInset } from '../../../../../Themes/base/focusRing';
 import { FloatingDropdownMenu } from '../../../../Floating-ui/Components/FloatingDropdownMenu';
 import { Button } from '../../../../Button';
-
-export interface TabMenuButtonProps {
-  name: string;
-  isActive: boolean;
-  isDisabled: boolean;
-  isDragging: boolean;
-  dropdownOptions: any[];
-  onDropdownAction: (item: any, id: string) => void;
-  popoverRef: any;
-  id: string;
-  isTabEditing: boolean;
-  setTabEditing: (e: any) => void;
-  handleClick: (e: React.MouseEvent) => void;
-  handleInput: any;
-  handleInputBlur: any;
-  handleNameChange: any;
-  inputRef: any;
-  labelRef: any;
-  tabRef: any;
-  truncateText: boolean;
-  size: string;
-  phantom?: boolean;
-  showOptions?: boolean;
-  callToClose: any;
-  tabIndex: string | number;
-  closeContextMenu?: any;
-  className?: string;
-  controlsOnDisabledTabs: boolean;
-  isDragOverlay: boolean;
-}
+import { TabMenuButtonProps } from 'src/Components/TabsAdvanced/types';
 
 const SESS_TITLE_MAX_LEN = 35;
 const testId = 'session-tabs-menu';
@@ -45,8 +17,6 @@ const TabMenuButton: React.FC<TabMenuButtonProps> = ({
   isDisabled,
   isDragging,
   dropdownOptions,
-  onDropdownAction,
-  popoverRef,
   id,
   isTabEditing,
   setTabEditing,
@@ -57,17 +27,20 @@ const TabMenuButton: React.FC<TabMenuButtonProps> = ({
   inputRef,
   labelRef,
   tabRef,
-  truncateText,
-  size,
-  phantom,
-  showOptions = true,
-  callToClose,
   tabIndex,
-  closeContextMenu,
-  className,
-  controlsOnDisabledTabs,
   isDragOverlay,
 }) => {
+
+  const tabsContext = useContext(TabsContext);
+
+  const {
+    onDropdownAction,
+    size,
+    truncateText,
+    showOptions,
+    controlsOnDisabledTabs,
+  } = tabsContext || {};
+
   const [css, theme] = useStyletron();
 
   useEffect(() => {
@@ -84,8 +57,6 @@ const TabMenuButton: React.FC<TabMenuButtonProps> = ({
       onClick={handleClick}
       ref={tabRef}
       edit={isTabEditing}
-      phantom={phantom}
-      className={className}
       isDragOverlay={isDragOverlay}
     >
       <div

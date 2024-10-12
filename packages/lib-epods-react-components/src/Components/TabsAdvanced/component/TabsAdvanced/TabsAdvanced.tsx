@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useRef, useState, createContext } from 'react';
 import { TButton } from '../../../Button';
 import { focusRingInset } from '../../../../Themes/base/focusRing';
 import { useResizeDetector } from 'react-resize-detector';
@@ -6,7 +6,9 @@ import { useStyletron } from '../../../../Themes';
 import { TabMenu } from './TabMenu/TabMenu';
 import { NewTab } from './NewTab/NewTab';
 import * as meta from '../../../../meta-data.json';
-import { TabsAdvancedProps } from "../../types"
+import { TabsAdvancedProps, } from "../../types";
+
+export const TabsContext = createContext<TabsAdvancedProps | null>(null);
 
 const NAVIGATION_ACTIVE = 1;
 const NAVIGATION_DISABLED = 0;
@@ -71,7 +73,7 @@ const TabsAdvanced: React.FC<TabsAdvancedProps> = (props) => {
 
   const onNavButtonPressed = (direction: 'left' | 'right') => {
     intervalObj.current = setInterval(() => {
-      if (scrollContainerRef.current && ulRef.current) {
+      if (scrollContainerRef.current) {
         if (direction === 'left') {
           scrollContainerRef.current.scrollLeft -= SCROLL_INCREMENT;
         } else {
@@ -200,98 +202,79 @@ const TabsAdvanced: React.FC<TabsAdvancedProps> = (props) => {
   };
 
   return (
-    <div ref={containerRef} data-epo={`epo-tabs-session-${meta.version}`}>
-      <span id="tabs-next-popover-mount-node" ref={tabsNextPopoverRef} />
-      <div
-        className={css({
-          display: 'flex',
-          height: `${componentHeight()}px`,
-          pointerEvents: 'none',
-          maxWidth: 'max-content',
-          outline: activeDndId ? '1px dashed var(--epods--color-blue-a-700)' : 'none',
-        })}
-        data-epo={`epo-tabs-session-root-${meta.version}`}
-      >
+    <TabsContext.Provider value={props}>
+      <div ref={containerRef} data-epo={`epo-tabs-session-${meta.version}`}>
+        <span id="tabs-next-popover-mount-node" ref={tabsNextPopoverRef} />
         <div
           className={css({
             display: 'flex',
-            height: '100%',
-            maxWidth: '100%',
-            overflow: 'hidden',
-            backgroundColor: 'var(--epods--color-bg)',
-            gap: '8px',
+            height: `${componentHeight()}px`,
+            pointerEvents: 'none',
+            maxWidth: 'max-content',
           })}
-          data-epo={`epo-tabs-session-tabs-${meta.version}`}
+          data-epo={`epo-tabs-session-root-${meta.version}`}
         >
-          {/* Left navigation button */ navButton('left')}
-
           <div
-            id="sessionsWrap"
             className={css({
               display: 'flex',
               height: '100%',
-              overflowX: 'scroll',
-              '::-webkit-scrollbar': {
-                display: 'none',
-              },
-              scrollbarWidth: 'auto',
-              scrollbarColor: 'auto',
-            })}
-            ref={scrollContainerRef}
-          >
-            <TabMenu
-              onTabRenamed={onTabRenamed}
-              makeTabVisible={() => {
-                requestAnimationFrame(() => {
-                  scrollToTab(activeItemId);
-                });
-              }}
-              popoverRef={tabsNextPopoverRef.current}
-              createTab={createTab}
-              activateTab={activateTab}
-              items={items}
-              activeItemId={activeItemId}
-              allowCreate={allowCreate}
-              allowEdit={allowEdit}
-              allowDnd={allowDnd}
-              ref={ulRef}
-              swapSession={swapSession}
-              dropdownOptions={dropdownOptions}
-              contextMenuOptions={contextMenuOptions}
-              onDropdownAction={onDropdownAction}
-              activeDndId={activeDndId}
-              setActiveDndId={setActiveDndId}
-              phantom={phantom}
-              size={size}
-              contextMenuOnlyOnActive={contextMenuOnlyOnActive}
-              truncateText={truncateText}
-              showOptions={showOptions}
-              updateNavState={updateNavState}
-              className={className}
-              controlsOnDisabledTabs={controlsOnDisabledTabs}
-            />
-          </div>
-
-          {/* Right navigation button */ navButton('right')}
-        </div>
-
-        {(allowCreate || customCreateButton) && (
-          <div
-            className={css({
-              flex: '0 0 auto',
-              paddingLeft: '8px',
-              pointerEvents: 'all',
+              maxWidth: '100%',
+              overflow: 'hidden',
               backgroundColor: 'var(--epods--color-bg)',
+              gap: '8px',
             })}
-            data-epo={`epo-tabs-session-new-tab-${meta.version}`}
+            data-epo={`epo-tabs-session-tabs-${meta.version}`}
           >
-            {customCreateButton || (
-              <NewTab createTab={createTab} allowCreate={allowCreate} />
-            )}
+            {/* Left navigation button */ navButton('left')}
+
+            <div
+              id="sessionsWrap"
+              className={css({
+                display: 'flex',
+                height: '100%',
+                scrollbarWidth: "none",
+                overflowX: 'scroll',
+                '::-webkit-scrollbar': {
+                  display: 'none',
+                },
+              })}
+              ref={scrollContainerRef}
+            >
+              <TabMenu
+                makeTabVisible={() => {
+                  requestAnimationFrame(() => {
+                    scrollToTab(activeItemId);
+                  });
+                }}
+                popoverRef={tabsNextPopoverRef.current}
+                swapSession={swapSession}
+                activeDndId={activeDndId}
+                setActiveDndId={setActiveDndId}
+                updateNavState={updateNavState}
+              />
+            </div>
+
+            {/* Right navigation button */ navButton('right')}
           </div>
-        )}
+
+          {(allowCreate || customCreateButton) && (
+            <div
+              className={css({
+                flex: '0 0 auto',
+                paddingLeft: '8px',
+                pointerEvents: 'all',
+                backgroundColor: 'var(--epods--color-bg)',
+              })}
+              data-epo={`epo-tabs-session-new-tab-${meta.version}`}
+            >
+              {customCreateButton || (
+                <NewTab createTab={createTab} allowCreate={allowCreate} />
+              )}
+            </div>
+          )}
+        </div>
       </div>
-    </div>
+    </TabsContext.Provider>
   );
 };
 

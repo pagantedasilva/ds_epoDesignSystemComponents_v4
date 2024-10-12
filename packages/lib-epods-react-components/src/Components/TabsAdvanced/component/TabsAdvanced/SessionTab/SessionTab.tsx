@@ -1,22 +1,20 @@
-import React, { useEffect, useState, useMemo } from 'react';
+import React, { useEffect, useState, useMemo, useContext } from 'react';
+import { TabsContext } from '../TabsAdvanced';
 import { useStyletron } from 'baseui';
-
-interface SessionTabProps {
-  isActive: boolean;
-  isDisabled: boolean;
-  isDragging: boolean;
-  onClick: (e) => void;
-  children: JSX.Element | JSX.Element[];
-  edit: boolean;
-  phantom?: boolean;
-  className?: any;
-  isDragOverlay: boolean;
-}
+import { SessionTabProps } from 'src/Components/TabsAdvanced/types';
 
 const WIDTH_AUTO_CSS = 'width: auto;';
+
 export const SessionTab = React.forwardRef<HTMLDivElement, SessionTabProps>((props, ref: any) => {
+  const tabsContext = useContext(TabsContext);
+
+  const {
+    phantom,
+    className,
+  } = tabsContext || {};
+
   const [css, theme] = useStyletron();
-  const { isActive, isDisabled, isDragging, onClick, edit, phantom, children, className, isDragOverlay } = props;
+  const { isActive, isDisabled, isDragging, onClick, edit, children, isDragOverlay } = props;
   const [data, setData] = useState({
     width: 0,
     widthCss: WIDTH_AUTO_CSS,

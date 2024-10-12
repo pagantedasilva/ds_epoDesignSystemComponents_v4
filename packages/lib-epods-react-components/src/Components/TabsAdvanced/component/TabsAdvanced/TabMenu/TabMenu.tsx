@@ -1,4 +1,5 @@
-import React, { useRef, useState } from 'react';
+import React, { useContext, useRef, useState } from 'react';
+import { TabsContext } from '../TabsAdvanced';
 import { createPortal } from 'react-dom';
 import { useStyletron } from 'styletron-react';
 import TabMenuButton from '../TabMenuButton/TabMenuButton';
@@ -23,7 +24,7 @@ import {
 import { restrictToHorizontalAxis } from '@dnd-kit/modifiers';
 import { CSS } from '@dnd-kit/utilities';
 import { useContextMenu } from '../../../../Contextmenu-next';
-import { FloatingContextMenu } from '../../../../Floating-ui/Components/FloatingDropdownMenu'
+import { FloatingContextMenu } from '../../../../Floating-ui/Components/FloatingDropdownMenu';
 
 const testId = 'session-tabs';
 
@@ -45,6 +46,30 @@ interface ItemType {
 }
 
 const _TabMenu = (props) => {
+
+  const {
+    listRef,
+    popoverRef,
+    makeTabVisible,
+    swapSession,
+    activeDndId,
+    setActiveDndId,
+    updateNavState,
+  } = props;
+
+  const tabsContext = useContext(TabsContext);
+
+  const {
+    items,
+    activeItemId,
+    dropdownOptions,
+    contextMenuOptions,
+    onDropdownAction,
+    phantom,
+    contextMenuOnlyOnActive,
+  } = tabsContext || {};
+
+
   const activationConstraint = {
     distance: 1,
   };
@@ -75,7 +100,7 @@ const _TabMenu = (props) => {
     if (activeElement && typeof activeElement.blur === 'function') {
       activeElement.blur();
     }
-    props.setActiveDndId(event.active.id);
+    setActiveDndId(event.active.id);
   }
 
   const handleDragOver = (event) => {
@@ -83,41 +108,18 @@ const _TabMenu = (props) => {
     const overId = event.over?.id;
 
     if (overId && activeId !== overId) {
-      const { items, swapSession } = props;
 
-      const oldIndex = items.findIndex((item) => item.id === activeId);
-      const newIndex = items.findIndex((item) => item.id === overId);
+      const oldIndex = items?.findIndex((item) => item.id === activeId);
+      const newIndex = items?.findIndex((item) => item.id === overId);
 
       swapSession(oldIndex, newIndex);
     }
   };
 
   const handleDragEnd = () => {
-    props.setActiveDndId(null);
-    props.updateNavState();
+    setActiveDndId(null);
+    updateNavState();
   };
-
-  const {
-    items,
-    activeItemId,
-    activateTab,
-    listRef,
-    onTabRenamed,
-    dropdownOptions,
-    contextMenuOptions,
-    onDropdownAction,
-    allowEdit,
-    allowDnd,
-    popoverRef,
-    phantom,
-    size,
-    contextMenuOnlyOnActive,
-    truncateText,
-    showOptions,
-    makeTabVisible,
-    className,
-    controlsOnDisabledTabs,
-  } = props;
 
   const screenReaderInstructions: ScreenReaderInstructions = {
     draggable: `
@@ -151,7 +153,7 @@ const _TabMenu = (props) => {
         if (contextMenuOnlyOnActive && itemId !== activeItemId) {
           return;
         }
-        const selectedItemId = items.find((item) => String(item.id) === String(itemId))
+        const selectedItemId = items?.find((item) => String(item.id) === String(itemId));
         setCurrentContextMenuItem(selectedItemId);
         onContextMenu(e);
       }
@@ -208,25 +210,13 @@ const _TabMenu = (props) => {
                   item={item}
                   isActive={item.id === activeItemId}
                   isDisabled={item.disabled}
-                  activateTab={activateTab}
                   currentEditingTab={currentEditingTab}
                   setCurrentEditingTab={setCurrentEditingTab}
-                  onTabRenamed={onTabRenamed}
-                  dropdownOptions={dropdownOptions}
                   closeContextMenu={closeContextMenu}
                   callToClose={callToClose}
-                  onDropdownAction={onDropdownAction}
-                  allowEdit={allowEdit}
-                  allowDnd={allowDnd}
                   popoverRef={popoverRef}
-                  phantom={phantom}
-                  size={size}
-                  truncateText={truncateText}
-                  showOptions={showOptions}
                   makeTabVisible={makeTabVisible}
                   onContextMenu={handleContextMenu}
-                  className={className}
-                  controlsOnDisabledTabs={controlsOnDisabledTabs}
                 />
               );
             })}
@@ -245,7 +235,7 @@ const _TabMenu = (props) => {
                   if (selectedItem?.item?.actionId === 'rename') {
                     setTimeout(() => {
                       setCurrentEditingTab(currentContextMenuItem.id);
-                    }, 200)
+                    }, 200);
                   } else {
                     onDropdownAction(selectedItem, currentContextMenuItem.id);
                   }
@@ -258,41 +248,29 @@ const _TabMenu = (props) => {
         </div>
       </SortableContext>
       {createPortal(
-        <DragOverlay>{props.activeDndId ? renderSortableItemDragOverlay(props.activeDndId) : null}</DragOverlay>,
+        <DragOverlay>{activeDndId ? renderSortableItemDragOverlay(activeDndId) : null}</DragOverlay>,
         document.body
       )}
     </DndContext>
   );
 
   function renderSortableItemDragOverlay(id: UniqueIdentifier) {
-    const item = items.find((dndItem: any) => dndItem?.id === id);
-    const index = items.indexOf(id);
+    const item = items?.find((dndItem: any) => dndItem?.id === id);
+    const index = items?.indexOf(id);
     return (
       <TabMenuRenderer
         tabIndex={index === 0 ? 'first' : index == items.length - 1 ? 'last' : index}
         key={id}
         item={item}
         isActive={id === activeItemId}
-        isDisabled={item.disabled}
-        activateTab={activateTab}
+        isDisabled={item?.disabled}
         currentEditingTab={currentEditingTab}
         setCurrentEditingTab={setCurrentEditingTab}
-        onTabRenamed={onTabRenamed}
-        dropdownOptions={dropdownOptions}
         closeContextMenu={closeContextMenu}
         callToClose={callToClose}
-        onDropdownAction={onDropdownAction}
-        allowEdit={true}
-        allowDnd={allowDnd}
         popoverRef={popoverRef}
-        phantom={phantom}
-        size={size}
-        truncateText={truncateText}
-        showOptions={showOptions}
         makeTabVisible={makeTabVisible}
         onContextMenu={handleContextMenu}
-        className={className}
-        controlsOnDisabledTabs={controlsOnDisabledTabs}
         isDragOverlay={true}
       />
     );
@@ -303,28 +281,25 @@ const TabMenuRenderer = ({
   item,
   isActive,
   isDisabled,
-  dropdownOptions,
-  closeContextMenu,
-  callToClose,
-  onDropdownAction,
-  activateTab,
   currentEditingTab,
   setCurrentEditingTab,
-  onTabRenamed,
-  allowEdit,
-  allowDnd,
-  popoverRef,
-  phantom,
-  size,
-  truncateText,
-  showOptions,
   tabIndex,
   makeTabVisible,
   onContextMenu,
-  className,
-  controlsOnDisabledTabs,
   isDragOverlay = false,
 }) => {
+
+  const tabsContext = useContext(TabsContext);
+
+  const {
+    activateTab,
+    dropdownOptions,
+    allowEdit,
+    allowDnd,
+    showOptions,
+    controlsOnDisabledTabs,
+  } = tabsContext || {};
+
   const [css] = useStyletron();
   const [tabName, setTabName] = useState(item.name);
 
@@ -435,8 +410,6 @@ const TabMenuRenderer = ({
       >
         <TabMenuButton
           tabIndex={tabIndex}
-          closeContextMenu={closeContextMenu}
-          popoverRef={popoverRef}
           id={item.id}
           name={tabName}
           isActive={isActive}
@@ -453,7 +426,6 @@ const TabMenuRenderer = ({
               ...(item.appendPopoverOptions ? [{ separator: true, disabled: true }, ...item.appendPopoverOptions] : []),
             ]
           }
-          onDropdownAction={onDropdownAction}
           handleClick={handleClick}
           handleInput={handleInput}
           handleInputBlur={handleInputBlur}
@@ -461,13 +433,6 @@ const TabMenuRenderer = ({
           inputRef={inputRef}
           labelRef={labelRef}
           tabRef={tabRef}
-          truncateText={truncateText}
-          phantom={phantom}
-          size={size}
-          showOptions={showOptions}
-          callToClose={callToClose}
-          className={className}
-          controlsOnDisabledTabs={controlsOnDisabledTabs}
           isDragOverlay={isDragOverlay}
         />
       </li>
