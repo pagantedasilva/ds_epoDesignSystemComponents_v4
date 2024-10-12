@@ -1,5 +1,5 @@
 import React, { createContext } from 'react';
-import ScrollableTabFrame from './TabsAdvanced/TabsAdvanced';
+import ScrollableTabFrame from './TabsAdvanced/ScrollableTabFrame';
 import { TabsAdvancedProps } from '../types';
 
 export const TabsContext = createContext<TabsAdvancedProps | null>(null);

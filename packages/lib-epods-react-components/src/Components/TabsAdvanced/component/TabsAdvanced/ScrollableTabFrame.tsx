@@ -4,27 +4,26 @@ import { TButton } from '../../../Button';
 import { focusRingInset } from '../../../../Themes/base/focusRing';
 import { useResizeDetector } from 'react-resize-detector';
 import { useStyletron } from '../../../../Themes';
-import { TabMenu } from './TabMenu/TabMenu';
+import { DndList } from './DndList/DndList';
 import { NewTab } from './NewTabButton/NewTabButton';
 import * as meta from '../../../../meta-data.json';
-
-const NAVIGATION_ACTIVE = 1;
-const NAVIGATION_DISABLED = 0;
-const NAVIGATION_HIDDEN = -1;
-const SCROLL_INCREMENT = 100;
+import {
+  NAVIGATION_ACTIVE,
+  NAVIGATION_DISABLED,
+  NAVIGATION_HIDDEN,
+  SCROLL_INCREMENT,
+  FRAME_HEIGHT_COMPACT,
+  FRAME_HEIGHT_DEFAULT,
+  FRAME_HEIGHT_MINI,
+  DATA_EPO_PREFIX,
+} from '../../constants';
 
 const ScrollableTabFrame = () => {
   const tabsContext = useContext(TabsContext);
 
-  const {
-    items,
-    activeItemId,
-    size,
-    swapSession,
-  } = tabsContext || {};
+  const { items, activeItemId, size, swapSession } = tabsContext || {};
 
   const scrollContainerRef = useRef<HTMLDivElement>(null);
-  const tabsNextPopoverRef = useRef<HTMLSpanElement>(null);
   const intervalObj = useRef<NodeJS.Timeout | null>(null);
 
   const [css] = useStyletron();
@@ -37,8 +36,6 @@ const ScrollableTabFrame = () => {
     clientWidth: 0,
     showOptions: true,
   });
-
-  const [activeDndId, setActiveDndId] = useState<string | null>(null);
 
   const { width, ref: containerRef } = useResizeDetector<HTMLDivElement>({
     refreshMode: 'debounce',
@@ -177,17 +174,18 @@ const ScrollableTabFrame = () => {
   const componentHeight = () => {
     switch (size) {
       case 'mini':
-        return 36;
+        return FRAME_HEIGHT_MINI;
       case 'compact':
-        return 38;
+        return FRAME_HEIGHT_COMPACT;
       default:
-        return 42;
+        return FRAME_HEIGHT_DEFAULT;
     }
   };
 
   return (
-    <div ref={containerRef} data-epo={`epo-tabs-session-${meta.version}`}>
-      <span id="tabs-next-popover-mount-node" ref={tabsNextPopoverRef} />
+    <div ref={containerRef} data-epo={`${DATA_EPO_PREFIX}-${meta.version}`}>
+      {/* TODO: check next spam use*/}
+      <span id="tabs-next-popover-mount-node" />
       <div
         className={css({
           display: 'flex',
@@ -195,7 +193,7 @@ const ScrollableTabFrame = () => {
           pointerEvents: 'none',
           maxWidth: 'max-content',
         })}
-        data-epo={`epo-tabs-session-root-${meta.version}`}
+        data-epo={`${DATA_EPO_PREFIX}-root-${meta.version}`}
       >
         <div
           className={css({
@@ -206,7 +204,7 @@ const ScrollableTabFrame = () => {
             backgroundColor: 'var(--epods--color-bg)',
             gap: '8px',
           })}
-          data-epo={`epo-tabs-session-tabs-${meta.version}`}
+          data-epo={`${DATA_EPO_PREFIX}-tabs-${meta.version}`}
         >
           {/* Left navigation button */ navButton('left')}
 
@@ -215,23 +213,20 @@ const ScrollableTabFrame = () => {
             className={css({
               display: 'flex',
               height: '100%',
-              scrollbarWidth: "none",
               overflowX: 'scroll',
+              scrollbarWidth: 'none',
               '::-webkit-scrollbar': {
                 display: 'none',
               },
             })}
             ref={scrollContainerRef}
           >
-            <TabMenu
+            <DndList
               makeTabVisible={() => {
                 requestAnimationFrame(() => {
                   scrollToTab(activeItemId);
                 });
               }}
-              popoverRef={tabsNextPopoverRef.current}
-              activeDndId={activeDndId}
-              setActiveDndId={setActiveDndId}
               updateNavState={updateNavState}
             />
           </div>

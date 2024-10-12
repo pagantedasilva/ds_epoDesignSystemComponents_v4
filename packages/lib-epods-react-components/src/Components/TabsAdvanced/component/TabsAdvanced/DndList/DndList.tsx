@@ -25,36 +25,16 @@ import { restrictToHorizontalAxis } from '@dnd-kit/modifiers';
 import { CSS } from '@dnd-kit/utilities';
 import { useContextMenu } from '../../../../Contextmenu-next';
 import { FloatingContextMenu } from '../../../../Floating-ui/Components/FloatingDropdownMenu';
+import { TabItem } from '../../../types'
+import { TEST_ID } from 'src/Components/TabsAdvanced/constants';
 
-const testId = 'session-tabs';
-
-interface PopoverOptions {
-  icon: boolean | undefined;
-  id: string | undefined;
-  label: string;
-  subList: PopoverOptions | undefined;
-  actionId: string | undefined;
-}
-
-interface ItemType {
-  appendPopoverOptions: [PopoverOptions];
-  prependPopoverOptions: [PopoverOptions];
-  disabled: boolean;
-  editName: () => void;
-  id: string;
-  name: string;
-}
-
-const _TabMenu = (props) => {
-
+export const DndList = (props) => {
   const {
-    listRef,
-    popoverRef,
     makeTabVisible,
-    activeDndId,
-    setActiveDndId,
     updateNavState,
   } = props;
+
+  const [activeDndId, setActiveDndId] = useState<string | null>(null);
 
   const tabsContext = useContext(TabsContext);
 
@@ -129,7 +109,7 @@ const _TabMenu = (props) => {
 		`,
   };
 
-  const [currentContextMenuItem, setCurrentContextMenuItem] = useState<ItemType | undefined>(undefined);
+  const [currentContextMenuItem, setCurrentContextMenuItem] = useState<TabItem | undefined>(undefined);
   const [currentEditingTab, setCurrentEditingTab] = useState<string | undefined>(undefined);
   const [callToClose, setCallToClose] = useState(false);
 
@@ -177,7 +157,7 @@ const _TabMenu = (props) => {
           style={{
             display: 'inline-block',
           }}
-          data-testid={`${testId}-dropbox`}
+          data-testid={`${TEST_ID}-dropbox`}
         >
           <ul
             style={{
@@ -195,10 +175,9 @@ const _TabMenu = (props) => {
               borderLeft: `1px solid var(--epods--color-bg${!phantom && '-secondary'})`,
               borderRight: `1px solid var(--epods--color-bg${!phantom && '-secondary'})`,
             }}
-            ref={listRef}
             role="tablist"
             data-name="sessions"
-            data-testid={`${testId}-list`}
+            data-testid={`${TEST_ID}-list`}
           // TODO: Fix "aria-labelledby" accesibility issues
           // aria-labelledby="tablist-1"
           >
@@ -214,7 +193,6 @@ const _TabMenu = (props) => {
                   setCurrentEditingTab={setCurrentEditingTab}
                   closeContextMenu={closeContextMenu}
                   callToClose={callToClose}
-                  popoverRef={popoverRef}
                   makeTabVisible={makeTabVisible}
                   onContextMenu={handleContextMenu}
                 />
@@ -268,7 +246,6 @@ const _TabMenu = (props) => {
         setCurrentEditingTab={setCurrentEditingTab}
         closeContextMenu={closeContextMenu}
         callToClose={callToClose}
-        popoverRef={popoverRef}
         makeTabVisible={makeTabVisible}
         onContextMenu={handleContextMenu}
         isDragOverlay={true}
@@ -388,7 +365,7 @@ const TabMenuRenderer = ({
         style={style}
         {...attributes}
         {...listeners}
-        data-testid={`${testId}-list-item-${tabIndex}`}
+        data-testid={`${TEST_ID}-list-item-${tabIndex}`}
         tabIndex={!controlsOnDisabledTabs && isDisabled ? -1 : 0}
         // TODO: Fix "aria-labelledby" and "aria-controls" accesibility issues
         // aria-controls={`tabpanel-${item.id}`}
@@ -439,5 +416,3 @@ const TabMenuRenderer = ({
     </>
   );
 };
-
-export const TabMenu = React.forwardRef((props: any, ref) => <_TabMenu listRef={ref} {...props} />);
