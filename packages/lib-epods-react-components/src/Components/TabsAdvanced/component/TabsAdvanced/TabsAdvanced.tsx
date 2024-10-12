@@ -4,7 +4,7 @@ import { focusRingInset } from '../../../../Themes/base/focusRing';
 import { useResizeDetector } from 'react-resize-detector';
 import { useStyletron } from '../../../../Themes';
 import { TabMenu } from './TabMenu/TabMenu';
-import { NewTab } from './NewTab/NewTab';
+import { NewTab } from './NewTabButton/NewTabButton';
 import * as meta from '../../../../meta-data.json';
 import { TabsAdvancedProps, } from "../../types";
 
@@ -33,14 +33,13 @@ const TabsAdvanced: React.FC<TabsAdvancedProps> = (props) => {
     showOptions,
     createTab,
     allowCreate,
-    customCreate: customCreateButton,
+    customCreate,
     swapSession,
     className,
     controlsOnDisabledTabs = false,
   } = props;
 
   const scrollContainerRef = useRef<HTMLDivElement>(null);
-  const ulRef = useRef<HTMLUListElement>(null);
   const tabsNextPopoverRef = useRef<HTMLSpanElement>(null);
   const intervalObj = useRef<NodeJS.Timeout | null>(null);
 
@@ -86,7 +85,8 @@ const TabsAdvanced: React.FC<TabsAdvancedProps> = (props) => {
 
   // Handles when a navButton is released
   const onNavButtonReleased = () => {
-    clearInterval(intervalObj.current);
+    clearInterval(intervalObj.current as NodeJS.Timeout);
+    intervalObj.current = null;
   };
 
   /**
@@ -257,21 +257,7 @@ const TabsAdvanced: React.FC<TabsAdvancedProps> = (props) => {
             {/* Right navigation button */ navButton('right')}
           </div>
 
-          {(allowCreate || customCreateButton) && (
-            <div
-              className={css({
-                flex: '0 0 auto',
-                paddingLeft: '8px',
-                pointerEvents: 'all',
-                backgroundColor: 'var(--epods--color-bg)',
-              })}
-              data-epo={`epo-tabs-session-new-tab-${meta.version}`}
-            >
-              {customCreateButton || (
-                <NewTab createTab={createTab} allowCreate={allowCreate} />
-              )}
-            </div>
-          )}
+          <NewTab />
         </div>
       </div>
     </TabsContext.Provider>
