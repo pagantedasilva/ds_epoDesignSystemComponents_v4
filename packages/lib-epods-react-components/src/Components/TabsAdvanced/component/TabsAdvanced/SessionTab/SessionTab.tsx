@@ -1,5 +1,5 @@
 import React, { useEffect, useState, useMemo, useContext } from 'react';
-import { TabsContext } from '../TabsAdvanced';
+import { TabsContext } from '../..';
 import { useStyletron } from 'baseui';
 import { SessionTabProps } from 'src/Components/TabsAdvanced/types';
 

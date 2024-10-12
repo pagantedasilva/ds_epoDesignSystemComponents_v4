@@ -1,4 +1,5 @@
-import React, { useEffect, useRef, useState, createContext } from 'react';
+import React, { useEffect, useRef, useState, useContext } from 'react';
+import { TabsContext } from '..';
 import { TButton } from '../../../Button';
 import { focusRingInset } from '../../../../Themes/base/focusRing';
 import { useResizeDetector } from 'react-resize-detector';
@@ -6,38 +7,21 @@ import { useStyletron } from '../../../../Themes';
 import { TabMenu } from './TabMenu/TabMenu';
 import { NewTab } from './NewTabButton/NewTabButton';
 import * as meta from '../../../../meta-data.json';
-import { TabsAdvancedProps, } from "../../types";
-
-export const TabsContext = createContext<TabsAdvancedProps | null>(null);
 
 const NAVIGATION_ACTIVE = 1;
 const NAVIGATION_DISABLED = 0;
 const NAVIGATION_HIDDEN = -1;
 const SCROLL_INCREMENT = 100;
 
-const TabsAdvanced: React.FC<TabsAdvancedProps> = (props) => {
+const ScrollableTabFrame = () => {
+  const tabsContext = useContext(TabsContext);
+
   const {
     items,
     activeItemId,
-    activateTab,
-    onTabRenamed,
-    dropdownOptions,
-    contextMenuOptions,
-    onDropdownAction,
-    allowEdit,
-    allowDnd,
-    phantom = false,
     size,
-    contextMenuOnlyOnActive,
-    truncateText,
-    showOptions,
-    createTab,
-    allowCreate,
-    customCreate,
     swapSession,
-    className,
-    controlsOnDisabledTabs = false,
-  } = props;
+  } = tabsContext || {};
 
   const scrollContainerRef = useRef<HTMLDivElement>(null);
   const tabsNextPopoverRef = useRef<HTMLSpanElement>(null);
@@ -117,7 +101,7 @@ const TabsAdvanced: React.FC<TabsAdvancedProps> = (props) => {
     }
   };
 
-  const scrollToTab = (tabId: string | number) => {
+  const scrollToTab = (tabId: string | number | undefined) => {
     setTimeout(() => {
       const tabBar = scrollContainerRef.current;
       if (tabBar) {
@@ -202,66 +186,63 @@ const TabsAdvanced: React.FC<TabsAdvancedProps> = (props) => {
   };
 
   return (
-    <TabsContext.Provider value={props}>
-      <div ref={containerRef} data-epo={`epo-tabs-session-${meta.version}`}>
-        <span id="tabs-next-popover-mount-node" ref={tabsNextPopoverRef} />
+    <div ref={containerRef} data-epo={`epo-tabs-session-${meta.version}`}>
+      <span id="tabs-next-popover-mount-node" ref={tabsNextPopoverRef} />
+      <div
+        className={css({
+          display: 'flex',
+          height: `${componentHeight()}px`,
+          pointerEvents: 'none',
+          maxWidth: 'max-content',
+        })}
+        data-epo={`epo-tabs-session-root-${meta.version}`}
+      >
         <div
           className={css({
             display: 'flex',
-            height: `${componentHeight()}px`,
-            pointerEvents: 'none',
-            maxWidth: 'max-content',
+            height: '100%',
+            maxWidth: '100%',
+            overflow: 'hidden',
+            backgroundColor: 'var(--epods--color-bg)',
+            gap: '8px',
           })}
-          data-epo={`epo-tabs-session-root-${meta.version}`}
+          data-epo={`epo-tabs-session-tabs-${meta.version}`}
         >
+          {/* Left navigation button */ navButton('left')}
+
           <div
+            id="sessionsWrap"
             className={css({
               display: 'flex',
               height: '100%',
-              maxWidth: '100%',
-              overflow: 'hidden',
-              backgroundColor: 'var(--epods--color-bg)',
-              gap: '8px',
+              scrollbarWidth: "none",
+              overflowX: 'scroll',
+              '::-webkit-scrollbar': {
+                display: 'none',
+              },
             })}
-            data-epo={`epo-tabs-session-tabs-${meta.version}`}
+            ref={scrollContainerRef}
           >
-            {/* Left navigation button */ navButton('left')}
-
-            <div
-              id="sessionsWrap"
-              className={css({
-                display: 'flex',
-                height: '100%',
-                scrollbarWidth: "none",
-                overflowX: 'scroll',
-                '::-webkit-scrollbar': {
-                  display: 'none',
-                },
-              })}
-              ref={scrollContainerRef}
-            >
-              <TabMenu
-                makeTabVisible={() => {
-                  requestAnimationFrame(() => {
-                    scrollToTab(activeItemId);
-                  });
-                }}
-                popoverRef={tabsNextPopoverRef.current}
-                swapSession={swapSession}
-                activeDndId={activeDndId}
-                setActiveDndId={setActiveDndId}
-                updateNavState={updateNavState}
-              />
-            </div>
-
-            {/* Right navigation button */ navButton('right')}
+            <TabMenu
+              makeTabVisible={() => {
+                requestAnimationFrame(() => {
+                  scrollToTab(activeItemId);
+                });
+              }}
+              popoverRef={tabsNextPopoverRef.current}
+              activeDndId={activeDndId}
+              setActiveDndId={setActiveDndId}
+              updateNavState={updateNavState}
+            />
           </div>
 
-          <NewTab />
+          {/* Right navigation button */ navButton('right')}
         </div>
+
+        <NewTab />
       </div>
-    </TabsContext.Provider>
+    </div>
   );
 };
 
-export default TabsAdvanced;
+export default ScrollableTabFrame;

@@ -1,7 +1,76 @@
-/* eslint-disable @typescript-eslint/no-use-before-define */
-import React from 'react';
-import TabsAdvanced from './TabsAdvanced/TabsAdvanced';
+import React, { createContext } from 'react';
+import ScrollableTabFrame from './TabsAdvanced/TabsAdvanced';
+import { TabsAdvancedProps } from '../types';
 
-export const NewTabs = React.forwardRef((props: any, ref: any) => {
-  return <TabsAdvanced {...props} ref={ref} />;
+export const TabsContext = createContext<TabsAdvancedProps | null>(null);
+
+export const TabsAdvanced = React.forwardRef((props: TabsAdvancedProps) => {
+  const {
+    items,
+    activeItemId,
+    activateTab,
+    onTabRenamed,
+    dropdownOptions,
+    contextMenuOptions,
+    onDropdownAction,
+    allowEdit,
+    allowDnd,
+    phantom = false,
+    size,
+    contextMenuOnlyOnActive,
+    truncateText,
+    showOptions,
+    createTab,
+    allowCreate,
+    customCreate,
+    swapSession,
+    className,
+    controlsOnDisabledTabs = false,
+  } = props;
+
+  return (
+    <TabsContext.Provider value={{
+      items,
+      activeItemId,
+      activateTab,
+      onTabRenamed,
+      dropdownOptions,
+      contextMenuOptions,
+      onDropdownAction,
+      allowEdit,
+      allowDnd,
+      phantom,
+      size,
+      contextMenuOnlyOnActive,
+      truncateText,
+      showOptions,
+      createTab,
+      allowCreate,
+      customCreate,
+      swapSession,
+      className,
+      controlsOnDisabledTabs,
+    }}>
+      <ScrollableTabFrame />
+    </TabsContext.Provider>
+  );
 });
+
+// To refactor
+
+// export const TabsNew = React.forwardRef((props: any, ref: any) => {
+//   return (
+//     <TabsContext.Provider value={props}>
+//       <ScrollableTabFrame>
+//         <DndTabs>
+//           items.map((item) => {
+//             return(
+//               <TabItem />
+//             )
+//           })
+//         </DndTabs>
+//       </ScrollableTabFrame>
+//       // <NewTabButton />
+//     </TabsContext.Provider>
+//   )
+// });

@@ -1,5 +1,5 @@
 import React, { useContext, useRef, useState } from 'react';
-import { TabsContext } from '../TabsAdvanced';
+import { TabsContext } from '../..';
 import { createPortal } from 'react-dom';
 import { useStyletron } from 'styletron-react';
 import TabMenuButton from '../TabMenuButton/TabMenuButton';
@@ -51,7 +51,6 @@ const _TabMenu = (props) => {
     listRef,
     popoverRef,
     makeTabVisible,
-    swapSession,
     activeDndId,
     setActiveDndId,
     updateNavState,
@@ -65,6 +64,7 @@ const _TabMenu = (props) => {
     dropdownOptions,
     contextMenuOptions,
     onDropdownAction,
+    swapSession,
     phantom,
     contextMenuOnlyOnActive,
   } = tabsContext || {};

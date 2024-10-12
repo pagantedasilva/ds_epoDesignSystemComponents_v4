@@ -1,5 +1,5 @@
 import React, { useEffect, useContext } from 'react';
-import { TabsContext } from '../TabsAdvanced';
+import { TabsContext } from '../..';
 import { SessionTab } from '../SessionTab/SessionTab';
 import { Input } from '../../../../../Components';
 import { useStyletron } from 'baseui';
@@ -41,7 +41,7 @@ const TabMenuButton: React.FC<TabMenuButtonProps> = ({
     controlsOnDisabledTabs,
   } = tabsContext || {};
 
-  const [css, theme] = useStyletron();
+  const [css] = useStyletron();
 
   useEffect(() => {
     if (isTabEditing && inputRef.current) {
