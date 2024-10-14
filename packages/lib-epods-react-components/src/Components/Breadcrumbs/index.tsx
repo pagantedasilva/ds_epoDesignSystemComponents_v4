@@ -101,8 +101,15 @@ export const Breadcrumbs = React.forwardRef((props: BreadcrumbsProps, ref: any) 
                 key={key}
                 iconBefore={'home'}
                 className={css(breadcrumbsHomeIconStyle)}
+                size="16px"
+                iconStyles={{
+                  color: 'var(--epods--breadcrumbs-icon-color) !important',
+                  ':hover': {
+                    color: 'var(--epods--breadcrumbs-icon-color-hover) !important',
+                  },
+                }}
                 aria-label="Homepage"
-                data-testid="epo-bbreadcrumbs-home"
+                data-testid="epo-breadcrumbs-home"
               />
             </Tooltip>
           );

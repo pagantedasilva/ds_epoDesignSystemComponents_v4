@@ -105,6 +105,7 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
     if (e.key === 'ArrowDown') {
       e.preventDefault();
       setOpen(true);
+      onOpenCallback && onOpenCallback();
     }
     onKeyDown && onKeyDown(e);
   };
@@ -248,7 +249,7 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
   return (
     <>
       <div
-        data-testid="epo-dropdownpanel"
+        data-testid={testId}
         ref={buttonRef}
         className={`${props.className} ${css({ display: 'inline-flex' })}`}
         {...props.rootProps}

@@ -1,5 +1,5 @@
 import React from 'react';
-import { focusRing, focusRingInset } from '../../Themes/base/focusRing';
+import { focusRingInset } from '../../Themes/base/focusRing';
 import { getBaseCustomProps, getFormCustomProps } from '../../Utilities/types/SharedProps';
 import { CloseIconComponent } from '../../Utilities/utils/Theming';
 import meta from '../../meta-data.json';
@@ -41,8 +41,13 @@ export const overrides = (props: IDummyProps, dataProps: any, dataAria: any, noD
     clearTooltipPlacement,
     ...rest
   } = noDataAriaProps;
+
   delete rest['root-props'];
   delete rest['input-props'];
+  // We don't need to pass disableFocusRing prop to the input component props
+  delete rest['disableFocusRing'];
+  delete dataProps['disableFocusRing'];
+  delete dataAria['disableFocusRing'];
 
   return {
     Root: {

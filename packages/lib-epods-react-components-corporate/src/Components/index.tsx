@@ -7,6 +7,7 @@ export { Panel } from './Panel';
 export { Popover } from './Popover';
 export { Radio } from './Radio';
 export { RadioGroup } from './Radio-group';
+export { SocialMediaIcons } from './SocialMediaIcons';
 export { Tag } from './Tag';
 export { Toggle } from './Toggle';
 export { Tooltip } from './Tooltip';

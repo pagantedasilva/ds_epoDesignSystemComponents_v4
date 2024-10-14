@@ -1,0 +1,105 @@
+[epo-theme='corporate'] :root ::part(epo-paginator-#{$version}),
+[epo-theme='corporate'] [data-epo='epo-paginator-#{$version}'] {
+  --epods--paginator--rows-dropdown-width: auto;
+  --epods--color-border: var(--epods--color-corporate-grey-500);
+  --epods--color-bg-input: var(--epods--color-bg-tertiary);
+  --epods--color-bg-paginator-toggle: var(--epods--color-corporate-grey-500);
+  --epods--paginator-background-color-hover: var(--epods--color-bluegrey-800);
+}
+
+[epo-theme='corporate'] [data-epo='epo-paginator-#{$version}'].corporate-paginator {
+  .p-paginator {
+    display: flex;
+    justify-content: flex-end;
+    > :first-child {
+      margin-right: auto;
+    }
+  }
+
+  .p-dropdown {
+    --epods--paginator--rows-dropdown-width: auto;
+    border: none !important;
+    padding: 6px 8px 7px 14px;
+    gap: 4px;
+    .p-dropdown-label {
+      padding: 0 !important;
+      font-family: var(--epods--font-primary-semibold) !important;
+      font-size: var(--epods--font-size-c5s) !important;
+      line-height: var(--epods--line-height-c5s) !important;
+    }
+    .p-dropdown-trigger-icon {
+      align-content: center;
+    }
+  }
+
+  .p-dropdown:focus {
+    box-shadow: 0 0 0 2px var(--epods--color-corporate-focus-inverted) !important;
+  }
+
+  .p-dropdown.p-focus {
+    outline-color: var(--epods--color-corporate-focus-inverted) !important;
+  }
+
+  // Adjust styles for smaller screens
+  @media (max-width: 768px) {
+    .p-paginator {
+      flex-direction: column !important;
+      align-items: center !important;
+    }
+
+    // Dropdown on the first line
+    .p-paginator > span:not(.p-paginator-pages) {
+      display: flex;
+      justify-content: center;
+      width: 100%;
+      margin-bottom: 10px;
+    }
+
+    // Group the previous button, page numbers, and next button together
+    .p-paginator > .prev-page-link,
+    .p-paginator > .next-page-link {
+      display: inline-flex !important;
+      justify-content: center;
+      align-items: center;
+      width: 100%;
+    }
+
+    .p-paginator {
+      display: block;
+      text-align: center;
+    }
+
+    // Centering the buttons together on the second line
+    .p-paginator > .p-paginator-pages {
+      display: inline-flex;
+      justify-content: center;
+      margin: 0 10px;
+    }
+
+    // Add spacing between the buttons for better visual layout
+    .p-paginator button {
+      margin: 0 4px;
+    }
+  }
+
+  .p-paginator-pages button:focus {
+    box-shadow: 0 0 0 2.01px var(--epods--color-corporate-focus-inverted) !important;
+  }
+
+  .p-paginator-pages button.p-highlight,
+  .p-paginator-pages button.p-highlight:hover {
+    color: white;
+  }
+
+  .prev-page-link,
+  .next-page-link {
+    border-width: 0px !important;
+    &:disabled {
+      background-color: transparent !important;
+    }
+  }
+
+  .p-dropdown:not(.p-disabled).p-focus {
+    box-shadow: none !important;
+  }
+}

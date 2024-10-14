@@ -21,7 +21,7 @@ describe('FormControl component', () => {
     expect(results).toHaveNoViolations();
   });
 
-  test('is rendered', () => {
+  test('match snapshot', () => {
     const { getByTestId } = render(<FromControlWithTheme />);
     expect(getByTestId('epo-formcontrol')).toMatchSnapshot();
   });

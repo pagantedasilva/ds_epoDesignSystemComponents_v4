@@ -43,7 +43,7 @@ export const RenderBasicItemsList = (item: TItem & { size: any; isCustom: boolea
     enhancer = item.icon;
   }
 
-  if (!item) {
+  if (!item.id) {
     console.warn('DS components - The list has items without ids. It is recommended to add id on each item.');
   }
 
@@ -53,6 +53,7 @@ export const RenderBasicItemsList = (item: TItem & { size: any; isCustom: boolea
     <>
       {item.separator ? (
         <div
+          data-testid="list-overrides-separator"
           className={css({
             height: '1px',
             background: 'var(--epods--color-border-light)',
