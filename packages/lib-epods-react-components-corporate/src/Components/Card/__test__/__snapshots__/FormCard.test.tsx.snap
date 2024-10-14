@@ -25,6 +25,7 @@ exports[`FormCard component is rendered as grid 1`] = `
       <i
         aria-hidden="false"
         class="mr-m  epo-icons icon-home"
+        data-testid="home-icon"
       />
       <div
         class="text-semibold"
@@ -37,11 +38,11 @@ exports[`FormCard component is rendered as grid 1`] = `
     <button
       class=""
       data-baseweb="button"
-      data-epo="epo-button-30x"
+      data-epo="epo-button-40x"
       data-size="compact"
       data-theme="inverted"
       overrides="[object Object]"
-      part="epo-button-30x"
+      part="epo-button-40x"
       theme="inverted"
     >
       <div
@@ -50,6 +51,7 @@ exports[`FormCard component is rendered as grid 1`] = `
         <i
           aria-hidden="false"
           class="undefined  epo-icons icon-apps"
+          data-testid="apps-icon"
         />
       </div>
        
@@ -99,6 +101,7 @@ exports[`FormCard component is rendered as list 1`] = `
       <i
         aria-hidden="false"
         class="mr-m  epo-icons icon-home"
+        data-testid="home-icon"
       />
       <div
         class="mr-m text-semibold"

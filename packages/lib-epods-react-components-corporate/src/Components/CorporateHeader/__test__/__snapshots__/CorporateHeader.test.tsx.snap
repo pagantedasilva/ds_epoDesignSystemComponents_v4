@@ -557,11 +557,11 @@ exports[`CorporateHeader component is rendered 1`] = `
               aria-label="Search button"
               class=""
               data-baseweb="button"
-              data-epo="epo-button-30x"
+              data-epo="epo-button-40x"
               data-size="default"
               data-theme="minimal"
               overrides="[object Object]"
-              part="epo-button-30x"
+              part="epo-button-40x"
               theme="minimal"
             >
               <div
@@ -570,6 +570,7 @@ exports[`CorporateHeader component is rendered 1`] = `
                 <i
                   aria-hidden="false"
                   class="undefined  epo-icons icon-search"
+                  data-testid="search-icon"
                 />
               </div>
                
@@ -583,8 +584,6 @@ exports[`CorporateHeader component is rendered 1`] = `
             >
               <div>
                 <div
-                  aria-expanded="false"
-                  aria-haspopup="true"
                   class=""
                   data-baseweb="select"
                 >
@@ -595,7 +594,6 @@ exports[`CorporateHeader component is rendered 1`] = `
                       class=""
                     >
                       <div
-                        aria-selected="true"
                         class=""
                         value="Website"
                       >
@@ -607,10 +605,7 @@ exports[`CorporateHeader component is rendered 1`] = `
                       </div>
                       <div
                         aria-disabled="false"
-                        aria-expanded="false"
-                        aria-label="Selected Website. "
                         class=""
-                        role="listbox"
                         tabindex="0"
                       >
                         <input
@@ -626,6 +621,7 @@ exports[`CorporateHeader component is rendered 1`] = `
                       <i
                         aria-hidden="false"
                         class="undefined  epo-icons icon-keyboard_arrow_down"
+                        data-testid="keyboard_arrow_down-icon"
                       />
                     </div>
                   </div>
@@ -647,8 +643,6 @@ exports[`CorporateHeader component is rendered 1`] = `
           >
             <div>
               <div
-                aria-expanded="false"
-                aria-haspopup="true"
                 class=""
                 data-baseweb="select"
               >
@@ -659,7 +653,6 @@ exports[`CorporateHeader component is rendered 1`] = `
                     class=""
                   >
                     <div
-                      aria-selected="true"
                       class=""
                       value="fr_FR"
                     >
@@ -671,10 +664,7 @@ exports[`CorporateHeader component is rendered 1`] = `
                     </div>
                     <div
                       aria-disabled="false"
-                      aria-expanded="false"
-                      aria-label="Selected French. "
                       class=""
-                      role="listbox"
                       tabindex="0"
                     >
                       <input
@@ -690,6 +680,7 @@ exports[`CorporateHeader component is rendered 1`] = `
                     <i
                       aria-hidden="false"
                       class="undefined  epo-icons icon-keyboard_arrow_down"
+                      data-testid="keyboard_arrow_down-icon"
                     />
                   </div>
                 </div>
@@ -706,16 +697,17 @@ exports[`CorporateHeader component is rendered 1`] = `
         aria-label="Open menu"
         class=""
         data-baseweb="button"
-        data-epo="epo-button-30x"
+        data-epo="epo-button-40x"
         data-size="large"
         data-theme="minimal"
         overrides="[object Object]"
-        part="epo-button-30x"
+        part="epo-button-40x"
         theme="minimal"
       >
         <i
           aria-hidden="false"
           class="undefined  epo-icons icon-menu"
+          data-testid="menu-icon"
         />
          
       </button>
@@ -749,6 +741,7 @@ exports[`CorporateHeader component is rendered 1`] = `
             <i
               aria-hidden="false"
               class="undefined  epo-icons icon-navigate_next"
+              data-testid="navigate_next-icon"
             />
           </div>
         </button>
@@ -770,6 +763,7 @@ exports[`CorporateHeader component is rendered 1`] = `
             <i
               aria-hidden="false"
               class="undefined  epo-icons icon-navigate_next"
+              data-testid="navigate_next-icon"
             />
           </div>
         </button>
@@ -794,11 +788,11 @@ exports[`CorporateHeader component is rendered 1`] = `
           aria-label="Close button"
           class=""
           data-baseweb="button"
-          data-epo="epo-button-30x"
+          data-epo="epo-button-40x"
           data-size="default"
           data-theme="minimal"
           overrides="[object Object]"
-          part="epo-button-30x"
+          part="epo-button-40x"
           theme="minimal"
         >
           <div
@@ -807,6 +801,7 @@ exports[`CorporateHeader component is rendered 1`] = `
             <i
               aria-hidden="false"
               class="undefined  epo-icons icon-close"
+              data-testid="close-icon"
             />
           </div>
            
@@ -822,8 +817,6 @@ exports[`CorporateHeader component is rendered 1`] = `
     >
       <div>
         <div
-          aria-expanded="false"
-          aria-haspopup="true"
           class=""
           data-baseweb="select"
         >
@@ -834,7 +827,6 @@ exports[`CorporateHeader component is rendered 1`] = `
               class=""
             >
               <div
-                aria-selected="true"
                 class=""
                 value="fr_FR"
               >
@@ -846,10 +838,7 @@ exports[`CorporateHeader component is rendered 1`] = `
               </div>
               <div
                 aria-disabled="false"
-                aria-expanded="false"
-                aria-label="Selected French. "
                 class=""
-                role="listbox"
                 tabindex="0"
               >
                 <input
@@ -865,6 +854,7 @@ exports[`CorporateHeader component is rendered 1`] = `
               <i
                 aria-hidden="false"
                 class="undefined  epo-icons icon-keyboard_arrow_down"
+                data-testid="keyboard_arrow_down-icon"
               />
             </div>
           </div>
