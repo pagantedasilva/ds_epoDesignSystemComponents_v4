@@ -23,7 +23,7 @@ export const PlaygroundLite = ({ accordion, ...args }: { accordion: boolean; arg
         maxWidth: '876px',
       }}
     >
-      <StatefulPanel {...args}>
+      <StatefulPanel {...args} expanded={true}>
         <PlaceholderComponent className="mt-0 mb-0" />
       </StatefulPanel>
     </div>

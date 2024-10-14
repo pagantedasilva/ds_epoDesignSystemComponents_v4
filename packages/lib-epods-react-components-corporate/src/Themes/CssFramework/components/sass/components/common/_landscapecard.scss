@@ -1,0 +1,13 @@
+:root,
+[epo-theme='corporate'] {
+  --epods--landscapecard-flex-direction: column;
+  --epods--landscapecard-image-width: 100%;
+  --epods--landscapecard-content-width: 100%;
+  
+  @media screen and (min-width: $tablet-portrait-md) {
+      --epods--landscapecard-flex-direction: row;
+      --epods--landscapecard-image-width: 60%;
+      --epods--landscapecard-content-width: 40%;
+  }
+
+}

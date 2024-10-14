@@ -9,7 +9,7 @@ export const rootStyles: StyleObject = {
 };
 
 export const activeStyles: StyleObject = {
-  maxWidth: 'calc(100vw - 92px - var(--epods--corporateheader-root-x-padding))',
+  maxWidth: 'calc(100vw - 92px - var(--epods--corporateheader-root-x-padding) - var(--epods--corporateheader-root-x-padding))',
   right: '0',
   [CorporateHeaderMDBreakpoint]: {
     maxWidth: '454px',
@@ -26,7 +26,7 @@ export const inactiveStyles: StyleObject = {
 export const inputWrapperStyles: StyleObject = {
   position: 'absolute',
   right: '0',
-  width: 'calc(100vw - 92px - var(--epods--corporateheader-root-x-padding))',
+  width: 'calc(100vw - 92px - var(--epods--corporateheader-root-x-padding) - var(--epods--corporateheader-root-x-padding))',
   height: '100%',
   borderBottomLeftRadius: 'var(--epods--border-radius)',
   borderBottomRightRadius: 'var(--epods--border-radius)',
