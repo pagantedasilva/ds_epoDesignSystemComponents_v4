@@ -1,5 +1,5 @@
 import React from 'react';
-import { render, screen, cleanup } from '@testing-library/react';
+import { render, screen, cleanup, waitFor } from '@testing-library/react';
 import { axe, toHaveNoViolations } from 'jest-axe';
 
 import { Feedback } from '..';
@@ -62,8 +62,7 @@ describe('Feedback component', () => {
     expect(screen.getByText('Error:')).toBeInTheDocument();
   });
 
-  xtest('is autohide', async () => {
-    jest.setTimeout(2000);
+  test('is autohide', async () => {
     const FeedbackWithTheme = wrappedWithTheme(
       <Feedback
         text="Here is a clear explanation of the message props: autohide duration = 100"
@@ -77,7 +76,8 @@ describe('Feedback component', () => {
     expect(
       screen.getByText('Here is a clear explanation of the message props: autohide duration = 100')
     ).toBeInTheDocument();
-    await new Promise((r) => setTimeout(r, 1000));
-    expect(screen.queryByTestId('epo-feedback')).not.toBeInTheDocument();
+    await waitFor(() => {
+      expect(screen.queryByTestId('epo-feedback')).not.toBeInTheDocument();
+    });
   });
 });

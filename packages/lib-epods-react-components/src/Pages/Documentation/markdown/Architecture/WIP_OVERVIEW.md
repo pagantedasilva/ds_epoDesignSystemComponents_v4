@@ -76,7 +76,7 @@ The mono-repository solution that the DS uses is [`Lerna v4`](https://lerna.js.o
 
 #### Prettier
 
-As it is common, the DS has formatting rules in place to harmonize the code stile an prevent noise, from different code formatting in the code, while doing PRs or merging code. The DS uses the well known library "prettier". You can find both config files for this `.prettierignore` (with the files to be ignored) and `..prettierrc.js` with the formatting configuration.
+As it is common, the DS has formatting rules in place to harmonize the code stile an prevent noise, from different code formatting in the code, while doing PRs or merging code. The DS uses the well known library "prettier". You can find both config files for this `.prettierignore` (with the files to be ignored) and `.prettierrc.js` with the formatting configuration.
 
 ```js
 module.exports = {
@@ -96,20 +96,276 @@ module.exports = {
 
 #### Axe linter
 
-To catch accessibility (a11y) issues as early in the development process as possible, we use Axe linter. A linter from `Deque Systems` that will flag accessibility problems as any linter would other issues. For it to be able to understand what our components are "under the hood", we need to add some configuration. We can find the configuration file `axe-linter.yml` in the root file. This will map our components and props to native HTML tags and attributes.
+To catch accessibility (a11y) issues as early in the development process as possible, we use Axe linter. A linter from `Deque Systems` that will flag accessibility problems as any linter would other issues. For it to be able to understand what our components are "under the hood", we need to add some configuration. We can find the configuration file `axe-linter.yml` in the root file. This will map our components and props to native HTML tags and attributes. For extra information on how this is set up in GitHub Actions check [the specific documentation](../Accessibility/AXE_LINTER.md) for it.
 
 ## Scripts
 
 ### Root
 
-### React Components
+- **install-all-ci**: Installs all dependencies and creates all necessary symlinks matching exactly `package-lock` versions. Used for CI/CD.
 
-### Corporate Components
+```sh
+npm ci && npm run && lerna bootstrap --hoist
+```
+
+- **install-all**: Installs all dependencies and creates all necessary symlinks, updating minor versions of packaged allowed. Sets up `gcloud token` before running.
+
+```sh
+npm run gcloud-token && npm install && lerna bootstrap --hoist
+```
+
+- **gcloud-token**: Sets up the `gcloud-token` to be able to access the GAR registry.
+
+```sh
+npm_config_registry=https://registry.npmjs.org npx google-artifactregistry-auth
+```
+
+- **bootstrap**: Installs all the packages (same as npm install), and creates all necessary symlinks.
+
+```sh
+lerna bootstrap --hoist
+```
+
+- **build-prod**: Builds the packages in the desired order. This is due that `lerna build` had some issues in CI/CD and other specific environments.
+
+```sh
+npm run lib-svg-icons:build-prod && npm run lib-react-ui:build-prod && npm run lib-ckeditor-build:build-prod && npm run lib-ckeditor-component:build-prod && npm run lib-patterns-ui:build-prod && npm run lib-react-ui-corporate:build-prod
+```
+
+- **test**: Run `test` script for all packages.
+
+```sh
+lerna run test --stream
+```
+
+- **pretty**: Enforces prettier configuration on all files.
+
+```sh
+prettier --write \"./**/*.{js,jsx,mjs,cjs,ts,tsx,json,html}\"
+```
+
+- **lerna-publish**: Publishes the packages that its version is not already published.
+
+```sh
+lerna publish from-package --no-verify-access --yes
+```
+
+- **server**: Locally runs the static storybook build on `.out`.
+
+```sh
+http-server ./packages/lib-epods-react-components/.out
+```
+
+- **<PACKAGE_NAME>:build-prod**: Runs the `build-prod` command of <PACKAGE_NAME>.
+
+```sh
+lerna run build-prod --scope=<PACKAGE_NAME> --stream
+```
+
+- **<PACKAGE_NAME>:test:snapshot**: Runs the `test:snapshot` command of <PACKAGE_NAME>
+
+```sh
+lerna run test:snapshot --scope=<PACKAGE_NAME> --stream
+```
+
+- **lib-react-ui:test:report**: Runs the `test` command of `@epo/epods-react-components` and runs the static HTML coverage report.
+
+```sh
+lerna run test --scope=@epo/epods-react-components --stream && http-server ./packages/lib-epods-react-components/coverage/lcov-report
+```
+
+- **<PACKAGE_NAME>:build-css**: Runs the `build-css` command of <PACKAGE_NAME>.
+
+```sh
+lerna run build-css --scope=<PACKAGE_NAME> --stream
+```
+
+- **<PACKAGE_NAME>:storybook**: Runs the `storybook` command of <PACKAGE_NAME>.
+
+```sh
+lerna run storybook --scope=<PACKAGE_NAME> --stream
+```
+
+- **<PACKAGE_NAME>:test:single**: Runs the `test:single` command of <PACKAGE_NAME>. Use example: `npm run lib-react-ui:test:single -- file-input`
+
+```sh
+lerna run test:single --scope=<PACKAGE_NAME> --stream -- --testname
+```
+
+- **lib-react-ui:test:watch**: Runs the `test:watch` command of `@epo/epods-react-components`.
+
+```sh
+lerna run test:watch --scope=@epo/epods-react-components --stream
+```
+
+- **<PACKAGE_NAME>:build-storybook**: Runs the `build-storybook` command of <PACKAGE_NAME>.
+
+```sh
+lerna run build-storybook --scope=<PACKAGE_NAME> --stream
+```
+
+- **storybook-new**: Will rum the PoC for the decoupled storybook. This is an initial PoC not to be used outside development purposes.
+
+```sh
+storybook dev -p 600
+```
+
+### Neutral & Corporate Components
+
+- **build-css**: Calls rollup to bundle only the CSS the project.
+
+```sh
+rollup --config config-files/rollup-css-only.config.js
+```
+
+- **build-prod**: Calls rollup to bundle the project.
+
+```sh
+ rollup --config config-files/rollup.config.js
+```
+
+- **test**: Runs all tests of the package, and updates the snapshots.
+
+```sh
+jest --coverage --verbose --env=jsdom --passWithNoTests --no-watchman --maxWorkers=5 --collectCoverage
+```
+
+- **test:single**: Runs the test that file name matches the pattern `testname.test.tsx`.
+
+```sh
+jest \".*$npm_config_testname.*\\.test\\.tsx\" --verbose --env=jsdom --passWithNoTests
+```
+
+- **test**: Runs all tests of the package, and updates the snapshots.
+
+```sh
+jest --coverage --env=jsdom --passWithNoTests --no-watchman --updateSnapshot
+```
+
+- **test:watch**: Runs all tests of the package, in watch mode.
+
+```sh
+jest --coverage --env=jsdom --passWithNoTests --watch
+```
+
+- **storybook**: Starts storybook at port 33131
+
+```sh
+start-storybook -p 33131
+```
+
+- **build-storybook**: Builds the storybook page inside `.out` file.
+
+```sh
+build-storybook -c .storybook -o .out
+```
+
+- **prepublishOnly**: Lifecycle hook from Lerna, called before the publish step.
+
+```sh
+npm run build-prod
+```
 
 ### Product patterns
 
+- **build-prod**: Calls rollup to bundle the project.
+
+```sh
+rollup --config config-files/rollup.config.js
+```
+
+- **test**: Runs all tests of the package, with 5 workers (CI/CD limitations) and collects its coverage.
+
+```sh
+jest --coverage --verbose --env=jsdom --passWithNoTests --no-watchman --maxWorkers=5 --collectCoverage
+```
+
+- **test:single**: Runs the test that file name matches the pattern `testname.test.tsx`.
+
+```sh
+jest \".*$npm_config_testname.*\\.test\\.tsx\" --verbose --env=jsdom --passWithNoTests
+```
+
+- **test**: Runs all tests of the package, and updates the snapshots.
+
+```sh
+jest --coverage --env=jsdom --passWithNoTests --no-watchman --maxWorkers=5 --updateSnapshot
+```
+
+- **test:watch**: Runs all tests of the package, in watch mode.
+
+```sh
+jest --coverage --env=jsdom --passWithNoTests --watch
+```
+
+- **build-storybook**: Builds the storybook page inside `.out` file.
+
+```sh
+build-storybook  -c .storybook -o .out
+```
+
+- **prepublishOnly**: Lifecycle hook from Lerna, called before the publish step.
+
+```sh
+npm run build-prod
+```
+
 ### Iconography
+
+- **build-prod**: Calls rollup to bundle the iconography.
+
+```sh
+rollup --config config-files/rollup.config.js
+```
+
+- **prepublishOnly**: Lifecycle hook from Lerna, called before the publish step.
+
+```sh
+npm run build-prod
+```
 
 ### CKEditor Build
 
+- **build-dev**: Bundle for development and testing.
+
+```sh
+webpack --mode development
+```
+
+- **build-prod**: Bundles the CKEditor build with webpack, and moves the dist to `ckeditor-component`.
+
+```sh
+webpack --mode production && node move-dist-to-component
+```
+
+- **prepublishOnly**: Lifecycle hook from Lerna, called before the publish step.
+
+```sh
+npm run build-prod
+```
+
 ### CKEditor Component
+
+- **build-prod**: Runs all the necessary actions to get a production ready bundle. Calling any other scripts necessary to import or manage the necessary files. Finally, it calls for rollup to bundle the files.
+
+```sh
+npm run import-css && npm run export-editor && rollup --config rollup.config.js
+```
+
+- **import-css**: Since our solution involves an \<iframe>, we need to import the necessary stylesheets for our DS component to work within it.
+
+```sh
+node scripts/import-css.js
+```
+
+- **export-editor**: Generates the \<iframe> that will contain the editor. It will get the CKEditor build and the styles, add them to the component and generates a component ready to be bundled.
+
+```sh
+node scripts/export-editor.js
+```
+
+- **prepublishOnly**: Lifecycle hook from Lerna, called before the publish step.
+
+```sh
+npm run build-prod
+```

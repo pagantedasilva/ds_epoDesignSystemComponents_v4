@@ -16,7 +16,7 @@ export default {
 };
 
 export const PlaygroundLite = ({ accordion, ...args }: { accordion: boolean; args: PanelProps }) => {
-  const [isExpanded, setIsExpanded] = useState(false);
+  const [isExpanded, setIsExpanded] = useState(true);
   return (
     <div
       className="p-m my-0"

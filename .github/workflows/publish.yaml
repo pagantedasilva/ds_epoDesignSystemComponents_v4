@@ -121,5 +121,5 @@ jobs:
         with:
           build-config: |
             dir: "."
-            buildCmds: "npm i npx && git stash && npm run install-all-ci && npm run build-prod && npm run test-all && npm run lerna-publish"
+            buildCmds: "npm i npx && git stash && npm run install-all-ci && npm run build-prod && npm run test && npm run lerna-publish"
           build-tool: ${{env.buildTool}}

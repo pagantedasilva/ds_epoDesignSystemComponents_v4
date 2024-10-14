@@ -22,8 +22,10 @@ const IconEnhancer = (icon: ReactNode, size?: keyof typeof SIZE, disabled?: bool
 };
 
 export const View = React.forwardRef((props: IDummyProps, ref: any) => {
-  const HTMLAttrs = getHTMLAttributes(props);
-  const { overrides, size = 'default', ...rest } = props;
+  // Input component is not using disableFocusRing prop
+  // TODO: refactor overrides to use it instead of including it in rest
+  const { overrides, size = 'default', disableFocusRing, ...rest } = props;
+  const HTMLAttrs = getHTMLAttributes({ ...rest, size });
 
   return (
     <Input
@@ -33,8 +35,11 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
       size={size}
       overrides={
         overrides
-          ? mergeOverrides(customOverrides(rest, HTMLAttrs.dataProps, HTMLAttrs.ariaProps, HTMLAttrs.rest), overrides)
-          : customOverrides(rest, HTMLAttrs.dataProps, HTMLAttrs.ariaProps, HTMLAttrs.rest)
+          ? mergeOverrides(
+              customOverrides({ ...rest, disableFocusRing }, HTMLAttrs.dataProps, HTMLAttrs.ariaProps, HTMLAttrs.rest),
+              overrides
+            )
+          : customOverrides({ ...rest, disableFocusRing }, HTMLAttrs.dataProps, HTMLAttrs.ariaProps, HTMLAttrs.rest)
       }
       endEnhancer={props.iconAfter ? IconEnhancer(props.iconAfter, props.size, props.disabled) : props.endEnhancer}
       startEnhancer={

@@ -41,7 +41,7 @@ export const overrides = (
   css: (a: StyleObject) => string,
   ref: any,
   selectRef: any
-): SelectOverrides => {
+) => {
   const HTMLAttrs = getHTMLAttributes(props);
 
   return {

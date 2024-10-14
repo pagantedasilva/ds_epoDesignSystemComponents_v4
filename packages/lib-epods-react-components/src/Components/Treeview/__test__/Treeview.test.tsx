@@ -616,11 +616,6 @@ describe('Treeview with checkboxes', () => {
     await new Promise((r) => setTimeout(r, 100));
 
     const focusedItems = container.querySelectorAll('div[class*="focused"]'); // find item with class containing focused
-    /* console.log('# focused items: '+focusedItems.length)
-		for (let i = 0; i < focusedItems.length; i++) {
-			const item = focusedItems[i] as HTMLElement;
-			console.log(item.outerHTML);
-		} */
 
     expect(focusedItems.length).toBe(1);
     expect(focusedItems[0].textContent).toContain('Avocados');
@@ -637,11 +632,6 @@ describe('Treeview with checkboxes', () => {
     await new Promise((r) => setTimeout(r, 100));
 
     const focusedItems = container.querySelectorAll('div[class*="focused"]');
-    /* console.log('# focused items: '+focusedItems.length)
-		for (let i = 0; i < focusedItems.length; i++) {
-			const item = focusedItems[i] as HTMLElement;
-			console.log(item.outerHTML);
-		} */
 
     expect(focusedItems.length).toBe(1);
     expect(focusedItems[0].textContent).toContain('Drinks');

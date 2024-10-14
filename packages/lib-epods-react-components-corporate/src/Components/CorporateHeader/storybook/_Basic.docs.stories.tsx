@@ -19,6 +19,7 @@ import { CorporateHeaderTabSection } from '../sections/Tabs';
 import { CorporateHeaderSearch } from '../subcomponents/Search';
 import { CorporateHeaderStandardProps } from '../types';
 import { XLTabLeftSection, XLTabRightSection } from './parts/XLTabSection';
+import { Button } from '../../Button';
 
 export default {
   title: 'Navigation/Corporate Header',
@@ -180,6 +181,36 @@ export const _CorporateHeader = ({ ...args }: CorporateHeaderStandardProps) => {
               <DropdownSelectorOption value="Menu Item 3 value">Menu Item 3</DropdownSelectorOption>
             </CorporateHeaderSearch>
           </CorporateHeaderButtonSection>
+        </CorporateHeader>
+      </LanguageProvider>
+
+      <div
+        className={`p-l d-flex justify-content-between flex-wrap ${css({
+          gap: 'var(--epods--space-inset-m)',
+        })}`}
+      >
+        {renderContentCards()}
+      </div>
+    </>
+  );
+};
+
+export const _CorporateHeaderSimple = ({ ...args }: CorporateHeaderStandardProps) => {
+  const [css] = useStyletron();
+
+  return (
+    <>
+      <LanguageProvider>
+        <CorporateHeader menuButtonLabel="Open menu" {...args}>
+          <CorporateHeaderLogoSection
+            title="EPO Service Name"
+            logoLabel="Logo icon"
+            onClick={(event) => alert('logoClick')}
+            onTitleClick={(event) => alert('titleClick')}
+          />
+          <CorporateHeaderButtonSection>
+            <Button theme="secondary">Custom</Button>
+        </CorporateHeaderButtonSection>
         </CorporateHeader>
       </LanguageProvider>
 

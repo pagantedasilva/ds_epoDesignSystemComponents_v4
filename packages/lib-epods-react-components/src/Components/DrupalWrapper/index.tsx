@@ -6,7 +6,12 @@ import { DrupalWrapperProps } from './types';
 
 export const DrupalWrapper = React.forwardRef((props: DrupalWrapperProps, ref: any) => {
   const [css] = useStyletron();
-
+  const {
+    children,
+    active,
+    sideNavigation,
+    analyticsURL = 'https://pages.git.epo.org/design-system/ds_analytics/',
+  } = props;
   return (
     <div
       id="drupal-wrapper"
@@ -16,7 +21,7 @@ export const DrupalWrapper = React.forwardRef((props: DrupalWrapperProps, ref: a
     >
       <DrupalHeader />
       <div className="d-flex flex-grow-1 overflow-hidden">
-        <DrupalAside active={props.active} sideNavigation={props.sideNavigation} />
+        <DrupalAside active={active} sideNavigation={sideNavigation} analyticsURL={analyticsURL} />
         <main
           className={
             'flex-grow-1 overflow-auto ' +
@@ -27,7 +32,7 @@ export const DrupalWrapper = React.forwardRef((props: DrupalWrapperProps, ref: a
             })
           }
         >
-          {props.children}
+          {children}
         </main>
       </div>
     </div>

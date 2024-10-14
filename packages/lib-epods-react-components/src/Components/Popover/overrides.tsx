@@ -30,6 +30,7 @@ export const overrides = (props) => {
     onEsc,
     onClick,
     inverted,
+    popoverMargin,
     ...rest
   } = props;
 
