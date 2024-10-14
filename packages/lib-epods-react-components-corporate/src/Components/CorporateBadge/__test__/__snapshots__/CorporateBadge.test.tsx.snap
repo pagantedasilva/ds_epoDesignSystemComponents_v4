@@ -3,7 +3,6 @@
 exports[`CorporateBadge Component Tests has snapshot render successfully 1`] = `
 <div>
   <span
-    backgroundcolor="var(--epods--color-corporate-cool-grey-87)"
     borderradius="4px"
     borderstyle="none"
     class=""

@@ -1,6 +1,6 @@
 // Jest Snapshot v1, https://goo.gl/fbAQLP
 
-exports[`FormControl component is rendered 1`] = `
+exports[`FormControl component match snapshot 1`] = `
 <div
   class="test"
   data-epo="epo-form-control"
@@ -41,7 +41,7 @@ exports[`FormControl component is rendered 1`] = `
           aria-label="Input label"
           aria-required="false"
           autocomplete="off"
-          class="epo_az epo_c3 epo_c9 epo_ca epo_cb epo_cc epo_cd epo_ce epo_cf epo_cg epo_ch epo_ah epo_br epo_bq epo_ci epo_cj epo_ck epo_cl epo_cm epo_cn epo_bg epo_bh epo_bi epo_bj epo_c2 epo_co epo_cp epo_cq"
+          class="epo_az epo_c3 epo_c9 epo_ca epo_cb epo_cc epo_cd epo_ce epo_cf epo_cg epo_ch epo_ah epo_br epo_bq epo_ci epo_cj epo_ck epo_cl epo_cm epo_cn epo_bg epo_bh epo_bi epo_bj epo_c2 epo_co epo_cp epo_bx"
           id="hello-input"
           inputmode="text"
           placeholder=""
@@ -52,7 +52,7 @@ exports[`FormControl component is rendered 1`] = `
       </div>
     </div>
     <div
-      class="epo_ag epo_by epo_af epo_cr epo_cs epo_ct epo_cu epo_cv"
+      class="epo_ag epo_by epo_af epo_cq epo_cr epo_cs epo_ct epo_cu"
     >
       Optional caption
     </div>
