@@ -5,12 +5,6 @@ import { focusRingInset } from '../../Themes/base/focusRing';
 
 
 // ScrollableTabFrame styles
-export const navButtonStyles = {
-  flex: '0 0 auto',
-  display: 'flex',
-  alignItems: 'center',
-  pointerEvents: 'all',
-};
 export const rootScrollableStyles = (size: any): StyleObject => {
   const componentHeight = () => {
     switch (size) {
@@ -35,6 +29,7 @@ export const navButtonContainerStyles: StyleObject = {
   height: '100%',
   maxWidth: '100%',
   overflow: 'hidden',
+  alignItems: 'center',
   backgroundColor: 'var(--epods--color-bg)',
   gap: '8px',
 };
@@ -106,8 +101,8 @@ export const dropdownButtonContainerStyles = (
   isActive: boolean,
   isTabEditing: boolean,
   isDisabled: boolean,
-  controlsOnDisabledTabs: boolean,
-  showOptions: boolean
+  controlsOnDisabledTabs: any,
+  showOptions: any
 ): StyleObject => ({
   display:
     ((isActive && !isTabEditing) || (isDisabled && controlsOnDisabledTabs)) && showOptions ? 'flex' : 'none',

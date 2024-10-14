@@ -3,7 +3,7 @@ import React, { useState, useMemo } from 'react';
 import { Decorator } from '../../../Utilities/Storybook/DocsDecorator';
 import { TabsAdvanced as TabsAdvanced } from '../component/';
 import { examplesJson, infoDescription } from './config/DocsConfig';
-import { TabItem, TabPopoverOption, DropdownEvent } from '../types'
+import { ITabItem, TabPopoverOption, DropdownEvent } from '../types'
 
 const defaultTabOptions = [
   {
@@ -154,7 +154,7 @@ export const PlaygroundLite = (args: any) => {
   // Sets multiple tabs for overflow testing
   const numTabs = 30;
 
-  const proceduralTabs: TabItem[] = Array.from({ length: numTabs }, (_, index) => ({
+  const proceduralTabs: ITabItem[] = Array.from({ length: numTabs }, (_, index) => ({
     id: index.toString(),
     name: `Test tab ${index + 1}`,
     editName: (newName) => {
@@ -163,9 +163,9 @@ export const PlaygroundLite = (args: any) => {
     disabled: index === 2,
   }));
 
-  const [tabs, setTabs] = useState<TabItem[]>(proceduralTabs);
+  const [tabs, setTabs] = useState<ITabItem[]>(proceduralTabs);
 
-  const tabsWithCustomMenu: TabItem[] = useMemo(() => {
+  const tabsWithCustomMenu: ITabItem[] = useMemo(() => {
     return tabs.map((tab) => ({
       prependPopoverOptions: [...appendPopoverOptions],
       ...tab,

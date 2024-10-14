@@ -1,11 +1,10 @@
 import React, { useState, useEffect, useContext, useRef } from 'react';
 import { TabsContext } from '../..';
-import { SessionTab } from '../SessionTab/SessionTab';
 import { Input } from '../../../../../Components';
 import { useStyletron } from 'baseui';
 import { FloatingDropdownMenu } from '../../../../Floating-ui/Components/FloatingDropdownMenu';
 import { Button } from '../../../../Button';
-import { TabMenuButtonProps, TabItem } from '../../../types';
+import { TabMenuButtonProps, ITabItem } from '../../../types';
 import {
   labelStyles,
   inputContainerStyles,
@@ -16,7 +15,7 @@ import {
 } from '../../../styles';
 import { SESS_TITLE_MAX_LEN, testId } from '../../../constants';
 
-const TabMenuButton = ({ id, isDragging, isDragOverlay, makeTabVisible }) => {
+const TabItem = ({ item, isDragging, isDragOverlay, makeTabVisible }) => {
   const tabsContext = useContext(TabsContext);
 
   const {
@@ -36,7 +35,7 @@ const TabMenuButton = ({ id, isDragging, isDragOverlay, makeTabVisible }) => {
     className,
   } = tabsContext || {};
 
-  const item = items?.find((item: TabItem) => item?.id === id);
+  const { id } = item;
   const index = items?.indexOf(id);
   const { disabled: isDisabled } = item;
 
@@ -84,7 +83,7 @@ const TabMenuButton = ({ id, isDragging, isDragOverlay, makeTabVisible }) => {
       setInputTabName(item?.name);
     } else {
       setCurrentEditingTab(undefined);
-      item.editName(inputTabName);
+      item?.editName(inputTabName);
     }
     setCurrentEditingTab(undefined);
   };
@@ -184,4 +183,4 @@ const TabMenuButton = ({ id, isDragging, isDragOverlay, makeTabVisible }) => {
   );
 };
 
-export default TabMenuButton;
+export default TabItem;

@@ -1,4 +1,4 @@
-export interface TabItem {
+export interface ITabItem {
   id: string | number;
   name: string;
   disabled?: boolean;
@@ -22,9 +22,9 @@ export interface DropdownEvent {
 }
 
 export interface TabsAdvancedProps {
-  items: TabItem[];
+  items: ITabItem[];
   activeItemId: string | number;
-  activateTab: (id: string | number) => void;
+  activateTab: (id: string | number) => void; // TO check in Ansera
   onTabRenamed?: (id: string | number, newName: string) => void;
   dropdownOptions?: TabPopoverOption[];
   contextMenuOptions?: TabPopoverOption[];
@@ -36,12 +36,17 @@ export interface TabsAdvancedProps {
   contextMenuOnlyOnActive?: boolean;
   truncateText?: boolean;
   showOptions?: boolean;
-  createTab?: (template?: TabItem) => void;
+  createTab?: (template?: ITabItem) => void;
   allowCreate?: boolean;
   customCreate?: React.ReactNode;
-  swapSession?: (index1: number, index2: number) => void;
-  className?: string;
+  swapSession: (index1: number, index2: number) => void;
+  className?: string; // TODO
   controlsOnDisabledTabs?: boolean;
+}
+
+export interface ITabsContextTypeExtended extends TabsAdvancedProps {
+  currentEditingTab: string | undefined;
+  setCurrentEditingTab: (id: any) => void;
 }
 
 export interface TabMenuButtonProps {

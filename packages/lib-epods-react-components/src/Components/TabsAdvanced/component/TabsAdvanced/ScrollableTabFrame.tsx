@@ -5,7 +5,7 @@ import { focusRingInset } from '../../../../Themes/base/focusRing';
 import { useResizeDetector } from 'react-resize-detector';
 import { useStyletron } from '../../../../Themes';
 import { DndList } from './DndList/DndList';
-import { NewTab } from './NewTabButton/NewTabButton';
+import { NewTabButton } from './NewTabButton/NewTabButton';
 import * as meta from '../../../../meta-data.json';
 import {
   NAVIGATION_ACTIVE,
@@ -14,12 +14,7 @@ import {
   SCROLL_INCREMENT,
   DATA_EPO_PREFIX,
 } from '../../constants';
-import {
-  navButtonStyles,
-  rootScrollableStyles,
-  scrollableContainerStyles,
-  navButtonContainerStyles,
-} from '../../styles';
+import { rootScrollableStyles, scrollableContainerStyles, navButtonContainerStyles } from '../../styles';
 
 const ScrollableTabFrame = () => {
   const tabsContext = useContext(TabsContext);
@@ -133,35 +128,34 @@ const ScrollableTabFrame = () => {
     const stopHandler = onNavButtonReleased;
     if (state[type] !== NAVIGATION_HIDDEN) {
       return (
-        <div className={css({ navButtonStyles })}>
-          <TButton
-            disabled={state[type] === NAVIGATION_DISABLED}
-            theme="tertiary-phantom"
-            iconBefore={`keyboard_arrow_${direction}`}
-            overrides={{
-              BaseButton: {
-                style: {
-                  ':focus': focusRingInset,
-                },
+        <TButton
+          disabled={state[type] === NAVIGATION_DISABLED}
+          theme="tertiary-phantom"
+          iconBefore={`keyboard_arrow_${direction}`}
+          overrides={{
+            BaseButton: {
+              style: {
+                ':focus': focusRingInset,
               },
-            }}
-            size={size}
-            tooltip={{
-              content: title,
-              placement: 'bottomLeft',
-            }}
-            aria-label={title}
-            onKeyDown={(e) => {
-              (e.key === 'Enter' || e.code === 'Space') && startHandler();
-            }}
-            onKeyUp={(e) => {
-              (e.key === 'Enter' || e.code === 'Space') && stopHandler();
-            }}
-            onMouseDown={startHandler}
-            onMouseUp={stopHandler}
-            data-dir={direction}
-          />
-        </div>
+            },
+          }}
+          className={css({ pointerEvents: 'all' })}
+          size={size}
+          tooltip={{
+            content: title,
+            placement: 'bottomLeft',
+          }}
+          aria-label={title}
+          onKeyDown={(e) => {
+            (e.key === 'Enter' || e.code === 'Space') && startHandler();
+          }}
+          onKeyUp={(e) => {
+            (e.key === 'Enter' || e.code === 'Space') && stopHandler();
+          }}
+          onMouseDown={startHandler}
+          onMouseUp={stopHandler}
+          data-dir={direction}
+        />
       );
     }
     return null;
@@ -187,7 +181,7 @@ const ScrollableTabFrame = () => {
           {/* Right navigation button */ navButton('right')}
         </div>
 
-        <NewTab />
+        <NewTabButton />
       </div>
     </div>
   );

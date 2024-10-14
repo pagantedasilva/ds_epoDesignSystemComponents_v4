@@ -2,7 +2,7 @@ import React, { useContext, useRef, useState } from 'react';
 import { TabsContext } from '../..';
 import { createPortal } from 'react-dom';
 import { useStyletron } from 'styletron-react';
-import TabMenuButton from '../TabMenuButton/TabMenuButton';
+import TabItem from '../TabMenuButton/TabMenuButton';
 import {
   DndContext,
   KeyboardSensor,
@@ -25,7 +25,7 @@ import { restrictToHorizontalAxis } from '@dnd-kit/modifiers';
 import { CSS } from '@dnd-kit/utilities';
 import { useContextMenu } from '../../../../Contextmenu-next';
 import { FloatingContextMenu } from '../../../../Floating-ui/Components/FloatingDropdownMenu';
-import { TabItem } from '../../../types'
+import { ITabItem } from '../../../types'
 import { TEST_ID } from '../../../constants';
 import { uListStyles, listItemStyles } from '../../../styles';
 
@@ -112,7 +112,7 @@ export const DndList = (props) => {
 		`,
   };
 
-  const [currentContextMenuItem, setCurrentContextMenuItem] = useState<TabItem | undefined>(undefined);
+  const [currentContextMenuItem, setCurrentContextMenuItem] = useState<ITabItem | undefined>(undefined);
   const [callToClose, setCallToClose] = useState(false);
 
   const { menuProps, onContextMenu, closeContextMenu } = useContextMenu({ onShow, onHide });
@@ -171,12 +171,12 @@ export const DndList = (props) => {
           >
             {items?.map((item, index) => {
               return (
-                <TabMenuRenderer
+                <DndItem
                   tabIndex={index == 0 ? 'first' : index == items.length - 1 ? 'last' : index}
                   key={item.id}
                   item={item}
-                  closeContextMenu={closeContextMenu}
-                  callToClose={callToClose}
+                  // closeContextMenu={closeContextMenu}
+                  // callToClose={callToClose}
                   makeTabVisible={makeTabVisible}
                   onContextMenu={handleContextMenu}
                 />
@@ -194,11 +194,11 @@ export const DndList = (props) => {
                     : []),
                 ]}
                 onClick={(selectedItem: any) => {
-                  if (selectedItem?.item?.actionId === 'rename') {
+                  if (selectedItem.item.actionId === 'rename') {
                     setTimeout(() => {
                       setCurrentEditingTab(currentContextMenuItem.id);
                     }, 200);
-                  } else {
+                  } else if (onDropdownAction) {
                     onDropdownAction(selectedItem, currentContextMenuItem.id);
                   }
                 }}
@@ -217,15 +217,15 @@ export const DndList = (props) => {
   );
 
   function renderSortableItemDragOverlay(id: UniqueIdentifier) {
-    const item = items?.find((dndItem: any) => dndItem?.id === id);
+    const item = items?.find((dndItem: any) => dndItem.id === id);
     const index = items?.indexOf(id);
     return (
-      <TabMenuRenderer
-        tabIndex={index === 0 ? 'first' : index == items.length - 1 ? 'last' : index}
+      <DndItem
         key={id}
         item={item}
-        closeContextMenu={closeContextMenu}
-        callToClose={callToClose}
+        tabIndex={index === 0 ? 'first' : index == items.length - 1 ? 'last' : index}
+        // closeContextMenu={closeContextMenu}
+        // callToClose={callToClose}
         makeTabVisible={makeTabVisible}
         onContextMenu={handleContextMenu}
         isDragOverlay={true}
@@ -234,9 +234,8 @@ export const DndList = (props) => {
   }
 };
 
-const TabMenuRenderer = ({
+const DndItem = ({
   item,
-  isDisabled,
   tabIndex,
   makeTabVisible,
   onContextMenu,
@@ -254,13 +253,14 @@ const TabMenuRenderer = ({
     activeItemId,
   } = tabsContext || {};
 
-  const isActive = activeItemId === item.id;
+  const { id, isDisabled } = item;
+  const isActive = activeItemId === id;
 
   const [css] = useStyletron();
 
   const { attributes, isDragging, listeners, setNodeRef, transform, transition } = useSortable({
-    id: item.id,
-    disabled: !allowDnd || currentEditingTab === item.id,
+    id: id,
+    disabled: !allowDnd || currentEditingTab === id,
   });
 
   // TODO: Unify styles with styletron
@@ -273,8 +273,8 @@ const TabMenuRenderer = ({
   return (
     <>
       <li
-        key={item.id}
-        data-key={item.id}
+        key={id}
+        data-key={id}
         className={css(listItemStyles(isDisabled))}
         ref={setNodeRef}
         style={style}
@@ -283,25 +283,25 @@ const TabMenuRenderer = ({
         data-testid={`${TEST_ID}-list-item-${tabIndex}`}
         tabIndex={!controlsOnDisabledTabs && isDisabled ? -1 : 0}
         // TODO: Fix "aria-labelledby" and "aria-controls" accesibility issues
-        // aria-controls={`tabpanel-${item.id}`}
-        // aria-labelledby={`tab-${item.id}`}
-        aria-roledescription={`sortable-tabpanel-${item.id}`}
+        // aria-controls={`tabpanel-${id}`}
+        // aria-labelledby={`tab-${id}`}
+        aria-roledescription={`sortable-tabpanel-${id}`}
         role="tab"
         aria-disabled={isDisabled}
         aria-selected={isActive ? 'true' : 'false'}
         onKeyPress={(e) => {
           if (e.key === 'Enter' && !item.disabled) {
             if (isActive) {
-              setCurrentEditingTab(item.id);
+              setCurrentEditingTab(id);
             } else {
-              activateTab(item.id, item.index);
+              activateTab(id, item.index);
             }
           }
         }}
         onContextMenu={onContextMenu}
       >
-        <TabMenuButton
-          id={item.id}
+        <TabItem
+          item={item}
           isDragging={isDragging}
           isDragOverlay={isDragOverlay}
           makeTabVisible={makeTabVisible}

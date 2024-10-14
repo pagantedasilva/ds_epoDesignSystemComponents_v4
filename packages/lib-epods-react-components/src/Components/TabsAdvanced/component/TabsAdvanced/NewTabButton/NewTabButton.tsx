@@ -6,7 +6,7 @@ import * as meta from '../../../../../meta-data.json';
 
 const linkTestId = 'add-new-session';
 
-export const NewTab = () => {
+export const NewTabButton = () => {
   const tabsContext = useContext(TabsContext);
   const {
     createTab,
