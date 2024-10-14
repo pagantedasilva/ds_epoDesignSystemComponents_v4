@@ -12,7 +12,6 @@ export const popoverOverrides = {
       width: 'auto',
       height: 'auto',
       backgroundColor: 'var(--epods--color-bg-transparent)',
-      overflow: 'visible',
     }),
   },
   Inner: {

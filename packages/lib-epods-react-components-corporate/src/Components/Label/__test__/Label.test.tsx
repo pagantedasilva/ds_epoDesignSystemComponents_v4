@@ -8,7 +8,6 @@ expect.extend(toHaveNoViolations);
 describe('Label Component', () => {
   const defaultProps: LabelProps = {
     variant: 'regular',
-    labelText: 'Test Label',
     mediaIcon: 'Facebook',
     position: 'left',
   };
@@ -16,7 +15,7 @@ describe('Label Component', () => {
   afterEach(cleanup);
 
   it('renders the label text', () => {
-    const { getByText } = render(<Label {...defaultProps} />);
+    const { getByText } = render(<Label {...defaultProps}>Test Label</Label>);
     expect(getByText('Test Label')).toBeInTheDocument();
   });
 
@@ -31,7 +30,11 @@ describe('Label Component', () => {
   });
 
   it('renders the label text when variant is not social-media', () => {
-    const { getByText } = render(<Label {...defaultProps} variant="regular" labelText="Regular Label" />);
+    const { getByText } = render(
+      <Label {...defaultProps} variant="regular">
+        Regular Label
+      </Label>
+    );
     expect(getByText('Regular Label')).toBeInTheDocument();
   });
 

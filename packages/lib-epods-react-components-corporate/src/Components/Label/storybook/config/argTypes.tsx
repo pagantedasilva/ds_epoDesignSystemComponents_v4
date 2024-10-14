@@ -21,10 +21,10 @@ export const argTypes = {
     control: { type: 'select', options: ['Facebook', 'Twitter', 'LinkedIn', 'Youtube', 'TikTok', 'Instagram'] },
     defaultValue: 'Facebook',
   },
-  labelText: {
+  children: {
     table: { category: 'Content' },
     description:
-      'Content of the label. It will be displayed if (variant is not social-media) or (mediaIcon is empty empty). Otherwise mediaIcon will be displayed instead.',
+      'Content of the label. It will be displayed if variant is not social-media.',
     control: { type: 'text' },
     defaultValue: 'Label text',
   },

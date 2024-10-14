@@ -1,11 +1,9 @@
 import React, { ForwardedRef } from 'react';
 
 import { useStyletron } from '@epo/epods-react-components/lib/Themes';
-import { marginSize } from '@epo/epods-react-components/lib/Utilities/utils/Theming';
 
 import { contentStyles, imageStyles, rootStyles } from './styles';
 import { LandscapeCardImageProps, LandscapeCardProps } from './types';
-import { url } from 'inspector';
 
 export const LandscapeCard = React.forwardRef((props: LandscapeCardProps, ref: ForwardedRef<HTMLDivElement>) => {
   const { className, ...rest } = props;
