@@ -3,20 +3,20 @@ import { TabsContext } from '../..';
 import { SessionTab } from '../SessionTab/SessionTab';
 import { Input } from '../../../../../Components';
 import { useStyletron } from 'baseui';
-import { focusRingInset } from '../../../../../Themes/base/focusRing';
 import { FloatingDropdownMenu } from '../../../../Floating-ui/Components/FloatingDropdownMenu';
 import { Button } from '../../../../Button';
-import { TabMenuButtonProps, TabItem } from 'src/Components/TabsAdvanced/types';
+import { TabMenuButtonProps, TabItem } from '../../../types';
+import {
+  labelStyles,
+  inputContainerStyles,
+  dropdownButtonContainerStyles,
+  dropdownButtonStyles,
+  inputFieldStyles,
+  sessionTabStyles,
+} from '../../../styles';
+import { SESS_TITLE_MAX_LEN, testId } from '../../../constants';
 
-const SESS_TITLE_MAX_LEN = 35;
-const testId = 'session-tabs-menu';
-
-const TabMenuButton = ({
-  id,
-  isDragging,
-  isDragOverlay,
-}) => {
-
+const TabMenuButton = ({ id, isDragging, isDragOverlay, makeTabVisible }) => {
   const tabsContext = useContext(TabsContext);
 
   const {
@@ -32,6 +32,8 @@ const TabMenuButton = ({
     setCurrentEditingTab,
     dropdownOptions,
     activeItemId,
+    phantom,
+    className,
   } = tabsContext || {};
 
   const item = items?.find((item: TabItem) => item?.id === id);
@@ -39,35 +41,31 @@ const TabMenuButton = ({
   const { disabled: isDisabled } = item;
 
   const isActive = activeItemId === id;
-  const isTabEditing = currentEditingTab === id
+  const isTabEditing = currentEditingTab === id;
 
   const [inputTabName, setInputTabName] = useState(item?.name);
 
-
-  const [css] = useStyletron();
+  const [css, theme] = useStyletron();
 
   const inputRef = useRef<HTMLInputElement>(null);
   const labelRef = useRef<HTMLSpanElement>(null);
   const tabRef = useRef<HTMLDivElement>(null);
 
-
-
   const handleClick = (e: React.MouseEvent | React.KeyboardEvent) => {
     if (isActive && e.target && (e.target === labelRef.current || e.target === tabRef.current)) {
       if (allowEdit) {
         setCurrentEditingTab(id);
-        // makeTabVisible(); TODO
+        makeTabVisible();
       }
     }
     e.preventDefault();
     e.stopPropagation();
     if (isActive && allowEdit) {
       setCurrentEditingTab(id);
-      // makeTabVisible(); TODO
+      makeTabVisible();
     } else if (!isDisabled && activateTab) {
       // return activateTab(id, index);
       return activateTab(id);
-
     }
     return null;
   };
@@ -80,7 +78,6 @@ const TabMenuButton = ({
       element.hasAttribute('aria-label') &&
       element.getAttribute('aria-label') === 'Clear'
     ) {
-      console.log("return")
       return;
     }
     if (inputTabName === '') {
@@ -123,28 +120,13 @@ const TabMenuButton = ({
   }, [isTabEditing]);
 
   return (
-    <SessionTab
-      isActive={isActive}
-      isDisabled={isDisabled}
-      isDragging={isDragging}
+    <div
       onClick={handleClick}
+      className={`${css(sessionTabStyles({ isActive, isDisabled, isDragging, isDragOverlay, phantom, theme, isTabEditing }))} ${className || ''}`}
       ref={tabRef}
-      edit={isTabEditing}
-      isDragOverlay={isDragOverlay}
+      data-testid="session-tabs-tab"
     >
-      <div
-        className={css({
-          fontFamily: 'var(--epods--font-base-semibold)',
-          fontSize: size === 'default' ? 'var(--epods--font-size-c5)' : 'var(--epods--font-size-c6)',
-          lineHeight: 'var(--epods--line-height-c6)',
-          width: 'inherit',
-          cursor: 'inherit',
-          div: {
-            paddingRight: 0,
-          },
-        })}
-        data-testid={`${testId}-input-container`}
-      >
+      <div className={css(inputContainerStyles(size))} data-testid={`${testId}-input-container`}>
         {isTabEditing ? (
           <Input
             value={inputTabName}
@@ -158,21 +140,10 @@ const TabMenuButton = ({
             onKeyDown={handleInput}
             id={`${testId}-input-${id}`}
             clearTooltipPlacement={index === items?.length ? 'left' : 'right'}
-            className={css({ maxWidth: truncateText ? '150px' : undefined })}
+            className={css(inputFieldStyles(truncateText))}
           />
         ) : (
-          <span
-            ref={labelRef}
-            className={css({
-              display: 'block',
-              userSelect: 'none',
-              overflow: 'hidden',
-              textOverflow: truncateText ? 'ellipsis' : undefined,
-              maxWidth: truncateText ? '150px' : undefined,
-              width: 'auto',
-            })}
-            data-testid={`${testId}-input-label`}
-          >
+          <span ref={labelRef} className={css(labelStyles(truncateText))} data-testid={`${testId}-input-label`}>
             {item?.name}
           </span>
         )}
@@ -182,11 +153,9 @@ const TabMenuButton = ({
         <></>
       ) : (
         <div
-          className={css({
-            display:
-              ((isActive && !isTabEditing) || (isDisabled && controlsOnDisabledTabs)) && showOptions ? 'flex' : 'none',
-            marginLeft: '4px',
-          })}
+          className={css(
+            dropdownButtonContainerStyles(isActive, isTabEditing, isDisabled, controlsOnDisabledTabs, showOptions)
+          )}
           onClick={(e) => e.stopPropagation()}
         >
           <FloatingDropdownMenu
@@ -197,18 +166,13 @@ const TabMenuButton = ({
                 size="compact"
                 aria-label="Tab options"
                 theme="tertiary-phantom"
-                className={css({
-                  aspectRatio: '1 / 1 !important',
-                  minWidth: 'unset !important',
-                  overflow: 'hidden',
-                  width: '18px !important',
-                  ':focus': focusRingInset,
-                })}
+                className={css(dropdownButtonStyles)}
               />
             }
             onClick={(e: any) => {
               if (e?.item.actionId === 'rename') {
                 setCurrentEditingTab(id);
+                makeTabVisible()
               } else {
                 onDropdownAction && onDropdownAction(e, id);
               }
@@ -216,7 +180,7 @@ const TabMenuButton = ({
           />
         </div>
       )}
-    </SessionTab>
+    </div>
   );
 };
 

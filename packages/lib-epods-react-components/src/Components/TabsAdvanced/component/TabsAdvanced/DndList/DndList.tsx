@@ -27,8 +27,10 @@ import { useContextMenu } from '../../../../Contextmenu-next';
 import { FloatingContextMenu } from '../../../../Floating-ui/Components/FloatingDropdownMenu';
 import { TabItem } from '../../../types'
 import { TEST_ID } from '../../../constants';
+import { uListStyles, listItemStyles } from '../../../styles';
 
 export const DndList = (props) => {
+  const [css] = useStyletron();
   const {
     makeTabVisible,
     updateNavState,
@@ -111,7 +113,6 @@ export const DndList = (props) => {
   };
 
   const [currentContextMenuItem, setCurrentContextMenuItem] = useState<TabItem | undefined>(undefined);
-  // const [currentEditingTab, setCurrentEditingTab] = useState<string | undefined>(undefined);
   const [callToClose, setCallToClose] = useState(false);
 
   const { menuProps, onContextMenu, closeContextMenu } = useContextMenu({ onShow, onHide });
@@ -161,21 +162,7 @@ export const DndList = (props) => {
           data-testid={`${TEST_ID}-dropbox`}
         >
           <ul
-            style={{
-              overflow: currentEditingTab === undefined ? 'clip' : undefined,
-              height: '100%',
-              display: 'inline-block',
-              listStyleType: 'none',
-              listStylePosition: 'outside',
-              margin: '0',
-              padding: '0',
-              whiteSpace: 'nowrap',
-              pointerEvents: 'all',
-              borderTop: `2px solid var(--epods--color-bg${!phantom && '-secondary'})`,
-              borderBottom: `2px solid var(--epods--color-bg${!phantom && '-secondary'})`,
-              borderLeft: `1px solid var(--epods--color-bg${!phantom && '-secondary'})`,
-              borderRight: `1px solid var(--epods--color-bg${!phantom && '-secondary'})`,
-            }}
+            className={css(uListStyles(currentEditingTab, phantom))}
             role="tablist"
             data-name="sessions"
             data-testid={`${TEST_ID}-list`}
@@ -288,19 +275,7 @@ const TabMenuRenderer = ({
       <li
         key={item.id}
         data-key={item.id}
-        className={css({
-          color: isDisabled ? 'var(--epods--color-text-tab-disabled)' : 'var(--epods--color-grey-950)',
-          listStyle: 'type: none',
-          marginLeft: '0',
-          textAlign: 'center',
-          verticalAlign: 'bottom',
-          fontSize: '100%',
-          height: '100%',
-          ':focus-visible': {
-            outlineWidth: '0 !important',
-            border: '2px solid var(--epods--color-bg-primary) !important',
-          },
-        })}
+        className={css(listItemStyles(isDisabled))}
         ref={setNodeRef}
         style={style}
         {...attributes}
@@ -329,6 +304,7 @@ const TabMenuRenderer = ({
           id={item.id}
           isDragging={isDragging}
           isDragOverlay={isDragOverlay}
+          makeTabVisible={makeTabVisible}
         />
       </li>
     </>

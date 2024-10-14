@@ -3,8 +3,8 @@ export interface TabItem {
   name: string;
   disabled?: boolean;
   editName?: (newName: string) => void;
-  prependPopoverOptions?: TabPopoverOption[]; // Popover options before the tab
-  appendPopoverOptions?: TabPopoverOption[]; // Popover options after the tab
+  prependPopoverOptions?: TabPopoverOption[];
+  appendPopoverOptions?: TabPopoverOption[];
 }
 
 export interface TabPopoverOption {
@@ -14,7 +14,7 @@ export interface TabPopoverOption {
   actionId?: string;
   colorIcon?: string;
   disabled?: boolean;
-  subList?: TabPopoverOption[]; // Sub-options for nested actions
+  subList?: TabPopoverOption[];
 }
 
 export interface DropdownEvent {

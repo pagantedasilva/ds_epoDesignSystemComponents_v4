@@ -12,11 +12,14 @@ import {
   NAVIGATION_DISABLED,
   NAVIGATION_HIDDEN,
   SCROLL_INCREMENT,
-  FRAME_HEIGHT_COMPACT,
-  FRAME_HEIGHT_DEFAULT,
-  FRAME_HEIGHT_MINI,
   DATA_EPO_PREFIX,
 } from '../../constants';
+import {
+  navButtonStyles,
+  rootScrollableStyles,
+  scrollableContainerStyles,
+  navButtonContainerStyles,
+} from '../../styles';
 
 const ScrollableTabFrame = () => {
   const tabsContext = useContext(TabsContext);
@@ -130,14 +133,7 @@ const ScrollableTabFrame = () => {
     const stopHandler = onNavButtonReleased;
     if (state[type] !== NAVIGATION_HIDDEN) {
       return (
-        <div
-          className={css({
-            flex: '0 0 auto',
-            display: 'flex',
-            alignItems: 'center',
-            pointerEvents: 'all',
-          })}
-        >
+        <div className={css({ navButtonStyles })}>
           <TButton
             disabled={state[type] === NAVIGATION_DISABLED}
             theme="tertiary-phantom"
@@ -171,56 +167,14 @@ const ScrollableTabFrame = () => {
     return null;
   };
 
-  const componentHeight = () => {
-    switch (size) {
-      case 'mini':
-        return FRAME_HEIGHT_MINI;
-      case 'compact':
-        return FRAME_HEIGHT_COMPACT;
-      default:
-        return FRAME_HEIGHT_DEFAULT;
-    }
-  };
-
   return (
     <div ref={containerRef} data-epo={`${DATA_EPO_PREFIX}-${meta.version}`}>
       {/* TODO: check next spam use*/}
       <span id="tabs-next-popover-mount-node" />
-      <div
-        className={css({
-          display: 'flex',
-          height: `${componentHeight()}px`,
-          pointerEvents: 'none',
-          maxWidth: 'max-content',
-        })}
-        data-epo={`${DATA_EPO_PREFIX}-root-${meta.version}`}
-      >
-        <div
-          className={css({
-            display: 'flex',
-            height: '100%',
-            maxWidth: '100%',
-            overflow: 'hidden',
-            backgroundColor: 'var(--epods--color-bg)',
-            gap: '8px',
-          })}
-          data-epo={`${DATA_EPO_PREFIX}-tabs-${meta.version}`}
-        >
+      <div className={css(rootScrollableStyles(size))} data-epo={`${DATA_EPO_PREFIX}-root-${meta.version}`}>
+        <div className={css(navButtonContainerStyles)} data-epo={`${DATA_EPO_PREFIX}-tabs-${meta.version}`}>
           {/* Left navigation button */ navButton('left')}
-
-          <div
-            id="sessionsWrap"
-            className={css({
-              display: 'flex',
-              height: '100%',
-              overflowX: 'scroll',
-              scrollbarWidth: 'none',
-              '::-webkit-scrollbar': {
-                display: 'none',
-              },
-            })}
-            ref={scrollContainerRef}
-          >
+          <div id="sessionsWrap" className={css(scrollableContainerStyles)} ref={scrollContainerRef}>
             <DndList
               makeTabVisible={() => {
                 requestAnimationFrame(() => {
@@ -230,7 +184,6 @@ const ScrollableTabFrame = () => {
               updateNavState={updateNavState}
             />
           </div>
-
           {/* Right navigation button */ navButton('right')}
         </div>
 
