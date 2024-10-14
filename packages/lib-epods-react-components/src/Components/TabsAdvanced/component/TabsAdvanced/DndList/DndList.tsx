@@ -26,7 +26,7 @@ import { CSS } from '@dnd-kit/utilities';
 import { useContextMenu } from '../../../../Contextmenu-next';
 import { FloatingContextMenu } from '../../../../Floating-ui/Components/FloatingDropdownMenu';
 import { TabItem } from '../../../types'
-import { TEST_ID } from 'src/Components/TabsAdvanced/constants';
+import { TEST_ID } from '../../../constants';
 
 export const DndList = (props) => {
   const {
@@ -46,9 +46,10 @@ export const DndList = (props) => {
     onDropdownAction,
     swapSession,
     phantom,
+    currentEditingTab,
+    setCurrentEditingTab,
     contextMenuOnlyOnActive,
   } = tabsContext || {};
-
 
   const activationConstraint = {
     distance: 1,
@@ -110,7 +111,7 @@ export const DndList = (props) => {
   };
 
   const [currentContextMenuItem, setCurrentContextMenuItem] = useState<TabItem | undefined>(undefined);
-  const [currentEditingTab, setCurrentEditingTab] = useState<string | undefined>(undefined);
+  // const [currentEditingTab, setCurrentEditingTab] = useState<string | undefined>(undefined);
   const [callToClose, setCallToClose] = useState(false);
 
   const { menuProps, onContextMenu, closeContextMenu } = useContextMenu({ onShow, onHide });
@@ -187,10 +188,6 @@ export const DndList = (props) => {
                   tabIndex={index == 0 ? 'first' : index == items.length - 1 ? 'last' : index}
                   key={item.id}
                   item={item}
-                  isActive={item.id === activeItemId}
-                  isDisabled={item.disabled}
-                  currentEditingTab={currentEditingTab}
-                  setCurrentEditingTab={setCurrentEditingTab}
                   closeContextMenu={closeContextMenu}
                   callToClose={callToClose}
                   makeTabVisible={makeTabVisible}
@@ -240,10 +237,6 @@ export const DndList = (props) => {
         tabIndex={index === 0 ? 'first' : index == items.length - 1 ? 'last' : index}
         key={id}
         item={item}
-        isActive={id === activeItemId}
-        isDisabled={item?.disabled}
-        currentEditingTab={currentEditingTab}
-        setCurrentEditingTab={setCurrentEditingTab}
         closeContextMenu={closeContextMenu}
         callToClose={callToClose}
         makeTabVisible={makeTabVisible}
@@ -256,10 +249,7 @@ export const DndList = (props) => {
 
 const TabMenuRenderer = ({
   item,
-  isActive,
   isDisabled,
-  currentEditingTab,
-  setCurrentEditingTab,
   tabIndex,
   makeTabVisible,
   onContextMenu,
@@ -270,15 +260,16 @@ const TabMenuRenderer = ({
 
   const {
     activateTab,
-    dropdownOptions,
-    allowEdit,
     allowDnd,
-    showOptions,
     controlsOnDisabledTabs,
+    currentEditingTab,
+    setCurrentEditingTab,
+    activeItemId,
   } = tabsContext || {};
 
+  const isActive = activeItemId === item.id;
+
   const [css] = useStyletron();
-  const [tabName, setTabName] = useState(item.name);
 
   const { attributes, isDragging, listeners, setNodeRef, transform, transition } = useSortable({
     id: item.id,
@@ -290,57 +281,6 @@ const TabMenuRenderer = ({
     transform: CSS.Translate.toString(transform),
     transition,
     display: 'inline-flex',
-  };
-
-  const inputRef = useRef<HTMLInputElement>(null);
-  const labelRef = useRef<HTMLSpanElement>(null);
-  const tabRef = useRef<HTMLDivElement>(null);
-
-  const handleInputBlur = (e: React.FocusEvent<HTMLInputElement> | React.KeyboardEvent<HTMLInputElement>) => {
-    const element = (e as React.FocusEvent<HTMLInputElement>).relatedTarget;
-    if (
-      element &&
-      element instanceof HTMLElement &&
-      element.hasAttribute('aria-label') &&
-      element.getAttribute('aria-label') === 'Clear'
-    ) {
-      return;
-    }
-    if (tabName === '') {
-      setTabName(item.name);
-    } else {
-      setCurrentEditingTab(undefined);
-      item.editName(tabName);
-    }
-    setCurrentEditingTab(undefined);
-  };
-
-  const handleNameChange = (e: any) => {
-    setTabName(e.target.value);
-  };
-
-  const handleInput = (e: React.KeyboardEvent<HTMLInputElement>) => {
-    if (e.key === 'Enter' || e.key === 'Tab') {
-      handleInputBlur(e);
-    }
-  };
-
-  const handleClick = (e: React.MouseEvent | React.KeyboardEvent) => {
-    if (isActive && e.target && (e.target === labelRef.current || e.target === tabRef.current)) {
-      if (allowEdit) {
-        setCurrentEditingTab(item.id);
-        makeTabVisible();
-      }
-    }
-    e.preventDefault();
-    e.stopPropagation();
-    if (isActive && allowEdit) {
-      setCurrentEditingTab(item.id);
-      makeTabVisible();
-    } else if (!isDisabled) {
-      return activateTab(item.id, item.index);
-    }
-    return null;
   };
 
   return (
@@ -386,30 +326,8 @@ const TabMenuRenderer = ({
         onContextMenu={onContextMenu}
       >
         <TabMenuButton
-          tabIndex={tabIndex}
           id={item.id}
-          name={tabName}
-          isActive={isActive}
-          isDisabled={isDisabled}
           isDragging={isDragging}
-          isTabEditing={currentEditingTab === item.id}
-          setTabEditing={() => setCurrentEditingTab(item.id)}
-          dropdownOptions={
-            showOptions && [
-              ...(item.prependPopoverOptions
-                ? [...item.prependPopoverOptions, { separator: true, disabled: true }]
-                : []),
-              ...dropdownOptions,
-              ...(item.appendPopoverOptions ? [{ separator: true, disabled: true }, ...item.appendPopoverOptions] : []),
-            ]
-          }
-          handleClick={handleClick}
-          handleInput={handleInput}
-          handleInputBlur={handleInputBlur}
-          handleNameChange={handleNameChange}
-          inputRef={inputRef}
-          labelRef={labelRef}
-          tabRef={tabRef}
           isDragOverlay={isDragOverlay}
         />
       </li>

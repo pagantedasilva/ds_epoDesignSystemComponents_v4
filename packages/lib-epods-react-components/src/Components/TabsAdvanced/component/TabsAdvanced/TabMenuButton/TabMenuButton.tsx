@@ -1,4 +1,4 @@
-import React, { useEffect, useContext } from 'react';
+import React, { useState, useEffect, useContext, useRef } from 'react';
 import { TabsContext } from '../..';
 import { SessionTab } from '../SessionTab/SessionTab';
 import { Input } from '../../../../../Components';
@@ -6,42 +6,115 @@ import { useStyletron } from 'baseui';
 import { focusRingInset } from '../../../../../Themes/base/focusRing';
 import { FloatingDropdownMenu } from '../../../../Floating-ui/Components/FloatingDropdownMenu';
 import { Button } from '../../../../Button';
-import { TabMenuButtonProps } from 'src/Components/TabsAdvanced/types';
+import { TabMenuButtonProps, TabItem } from 'src/Components/TabsAdvanced/types';
 
 const SESS_TITLE_MAX_LEN = 35;
 const testId = 'session-tabs-menu';
 
-const TabMenuButton: React.FC<TabMenuButtonProps> = ({
-  name,
-  isActive,
-  isDisabled,
-  isDragging,
-  dropdownOptions,
+const TabMenuButton = ({
   id,
-  isTabEditing,
-  setTabEditing,
-  handleClick,
-  handleInput,
-  handleInputBlur,
-  handleNameChange,
-  inputRef,
-  labelRef,
-  tabRef,
-  tabIndex,
+  isDragging,
   isDragOverlay,
 }) => {
 
   const tabsContext = useContext(TabsContext);
 
   const {
+    items,
     onDropdownAction,
     size,
     truncateText,
     showOptions,
     controlsOnDisabledTabs,
+    activateTab,
+    allowEdit,
+    currentEditingTab,
+    setCurrentEditingTab,
+    dropdownOptions,
+    activeItemId,
   } = tabsContext || {};
 
+  const item = items?.find((item: TabItem) => item?.id === id);
+  const index = items?.indexOf(id);
+  const { disabled: isDisabled } = item;
+
+  const isActive = activeItemId === id;
+  const isTabEditing = currentEditingTab === id
+
+  const [inputTabName, setInputTabName] = useState(item?.name);
+
+
   const [css] = useStyletron();
+
+  const inputRef = useRef<HTMLInputElement>(null);
+  const labelRef = useRef<HTMLSpanElement>(null);
+  const tabRef = useRef<HTMLDivElement>(null);
+
+
+
+  const handleClick = (e: React.MouseEvent | React.KeyboardEvent) => {
+    if (isActive && e.target && (e.target === labelRef.current || e.target === tabRef.current)) {
+      if (allowEdit) {
+        setCurrentEditingTab(id);
+        // makeTabVisible(); TODO
+      }
+    }
+    e.preventDefault();
+    e.stopPropagation();
+    if (isActive && allowEdit) {
+      setCurrentEditingTab(id);
+      // makeTabVisible(); TODO
+    } else if (!isDisabled && activateTab) {
+      // return activateTab(id, index);
+      return activateTab(id);
+
+    }
+    return null;
+  };
+
+  const handleInputBlur = (e: React.FocusEvent<HTMLInputElement> | React.KeyboardEvent<HTMLInputElement>) => {
+    const element = (e as React.FocusEvent<HTMLInputElement>).relatedTarget;
+    if (
+      element &&
+      element instanceof HTMLElement &&
+      element.hasAttribute('aria-label') &&
+      element.getAttribute('aria-label') === 'Clear'
+    ) {
+      console.log("return")
+      return;
+    }
+    if (inputTabName === '') {
+      setInputTabName(item?.name);
+    } else {
+      setCurrentEditingTab(undefined);
+      item.editName(inputTabName);
+    }
+    setCurrentEditingTab(undefined);
+  };
+
+  const handleNameChange = (e: any) => {
+    setInputTabName(e.target.value);
+  };
+
+  const handleInput = (e: React.KeyboardEvent<HTMLInputElement>) => {
+    if (e.key === 'Enter' || e.key === 'Tab') {
+      handleInputBlur(e);
+    }
+  };
+
+  const getProcessedDropdownOptions = () => {
+    if (!showOptions) return undefined;
+
+    const prependOptions = item?.prependPopoverOptions
+      ? [...item.prependPopoverOptions, { separator: true, disabled: true }]
+      : [];
+
+    const appendOptions = item?.appendPopoverOptions
+      ? [{ separator: true, disabled: true }, ...item.appendPopoverOptions]
+      : [];
+
+    return [...prependOptions, ...dropdownOptions, ...appendOptions];
+  };
 
   useEffect(() => {
     if (isTabEditing && inputRef.current) {
@@ -74,7 +147,7 @@ const TabMenuButton: React.FC<TabMenuButtonProps> = ({
       >
         {isTabEditing ? (
           <Input
-            value={name}
+            value={inputTabName}
             size="mini"
             maxLength={SESS_TITLE_MAX_LEN}
             autoFocus={false}
@@ -84,7 +157,7 @@ const TabMenuButton: React.FC<TabMenuButtonProps> = ({
             onBlur={handleInputBlur}
             onKeyDown={handleInput}
             id={`${testId}-input-${id}`}
-            clearTooltipPlacement={tabIndex === 'last' ? 'left' : 'right'}
+            clearTooltipPlacement={index === items?.length ? 'left' : 'right'}
             className={css({ maxWidth: truncateText ? '150px' : undefined })}
           />
         ) : (
@@ -100,12 +173,12 @@ const TabMenuButton: React.FC<TabMenuButtonProps> = ({
             })}
             data-testid={`${testId}-input-label`}
           >
-            {name}
+            {item?.name}
           </span>
         )}
       </div>
 
-      {!dropdownOptions?.length && !isTabEditing ? (
+      {isTabEditing ? (
         <></>
       ) : (
         <div
@@ -117,7 +190,7 @@ const TabMenuButton: React.FC<TabMenuButtonProps> = ({
           onClick={(e) => e.stopPropagation()}
         >
           <FloatingDropdownMenu
-            items={dropdownOptions}
+            items={getProcessedDropdownOptions()}
             buttonComponent={
               <Button
                 iconBefore="more_vert"
@@ -135,9 +208,9 @@ const TabMenuButton: React.FC<TabMenuButtonProps> = ({
             }
             onClick={(e: any) => {
               if (e?.item.actionId === 'rename') {
-                setTabEditing(true);
+                setCurrentEditingTab(id);
               } else {
-                onDropdownAction(e, id);
+                onDropdownAction && onDropdownAction(e, id);
               }
             }}
           />
