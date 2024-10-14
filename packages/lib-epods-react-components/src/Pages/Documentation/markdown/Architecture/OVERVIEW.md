@@ -34,7 +34,7 @@ The core React components for the design system. This package contains all the n
 
 ### lib-epods-react-components-corporate
 
-Corporate-specific components.
+This package is a super-set of the root DS, it re-styles, add features, and specific components for corporate applications. It follows [the theming architecture](./WIP_THEMING.md) to update the styles when necessary.
 
 ### lib-epods-svg-icons
 
