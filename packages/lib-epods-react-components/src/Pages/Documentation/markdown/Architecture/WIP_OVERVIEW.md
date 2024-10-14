@@ -102,6 +102,114 @@ To catch accessibility (a11y) issues as early in the development process as poss
 
 ### Root
 
+- **install-all-ci**: Installs all dependencies and creates all necessary symlinks matching exactly `package-lock` versions. Used for CI/CD.
+
+```sh
+npm ci && npm run && lerna bootstrap --hoist
+```
+
+- **install-all**: Installs all dependencies and creates all necessary symlinks, updating minor versions of packaged allowed. Sets up `gcloud token` before running.
+
+```sh
+npm run gcloud-token && npm install && lerna bootstrap --hoist
+```
+
+- **gcloud-token**: Sets up the `gcloud-token` to be able to access the GAR registry.
+
+```sh
+npm_config_registry=https://registry.npmjs.org npx google-artifactregistry-auth
+```
+
+- **bootstrap**: Installs all the packages (same as npm install), and creates all necessary symlinks.
+
+```sh
+lerna bootstrap --hoist
+```
+
+- **build-prod**: Builds the packages in the desired order. This is due that `lerna build` had some issues in CI/CD and other specific environments.
+
+```sh
+npm run lib-svg-icons:build-prod && npm run lib-react-ui:build-prod && npm run lib-ckeditor-build:build-prod && npm run lib-ckeditor-component:build-prod && npm run lib-patterns-ui:build-prod && npm run lib-react-ui-corporate:build-prod
+```
+
+- **test**: Run `test` script for all packages.
+
+```sh
+lerna run test --stream
+```
+
+- **pretty**: Enforces prettier configuration on all files.
+
+```sh
+prettier --write \"./**/*.{js,jsx,mjs,cjs,ts,tsx,json,html}\"
+```
+
+- **lerna-publish**: Publishes the packages that its version is not already published.
+
+```sh
+lerna publish from-package --no-verify-access --yes
+```
+
+- **server**: Locally runs the static storybook build on `.out`.
+
+```sh
+http-server ./packages/lib-epods-react-components/.out
+```
+
+- **<PACKAGE_NAME>:build-prod**: Runs the `build-prod` command of <PACKAGE_NAME>.
+
+```sh
+lerna run build-prod --scope=<PACKAGE_NAME> --stream
+```
+
+- **<PACKAGE_NAME>:test:snapshot**: Runs the `test:snapshot` command of <PACKAGE_NAME>
+
+```sh
+lerna run test:snapshot --scope=<PACKAGE_NAME> --stream
+```
+
+- **lib-react-ui:test:report**: Runs the `test` command of `@epo/epods-react-components` and runs the static HTML coverage report.
+
+```sh
+lerna run test --scope=@epo/epods-react-components --stream && http-server ./packages/lib-epods-react-components/coverage/lcov-report
+```
+
+- **<PACKAGE_NAME>:build-css**: Runs the `build-css` command of <PACKAGE_NAME>.
+
+```sh
+lerna run build-css --scope=<PACKAGE_NAME> --stream
+```
+
+- **<PACKAGE_NAME>:storybook**: Runs the `storybook` command of <PACKAGE_NAME>.
+
+```sh
+lerna run storybook --scope=<PACKAGE_NAME> --stream
+```
+
+- **<PACKAGE_NAME>:test:single**: Runs the `test:single` command of <PACKAGE_NAME>. Use example: `npm run lib-react-ui:test:single -- file-input`
+
+```sh
+lerna run test:single --scope=<PACKAGE_NAME> --stream -- --testname
+```
+
+- **lib-react-ui:test:watch**: Runs the `test:watch` command of `@epo/epods-react-components`.
+
+```sh
+lerna run test:watch --scope=@epo/epods-react-components --stream
+```
+
+- **<PACKAGE_NAME>:build-storybook**: Runs the `build-storybook` command of <PACKAGE_NAME>.
+
+```sh
+lerna run build-storybook --scope=<PACKAGE_NAME> --stream
+```
+
+- **storybook-new**: Will rum the PoC for the decoupled storybook. This is an initial PoC not to be used outside development purposes.
+
+```sh
+storybook dev -p 600
+```
+
 ### Neutral & Corporate Components
 
 - **build-css**: Calls rollup to bundle only the CSS the project.

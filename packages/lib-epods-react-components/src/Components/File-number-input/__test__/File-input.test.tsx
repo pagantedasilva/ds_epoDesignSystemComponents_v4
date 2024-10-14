@@ -262,8 +262,9 @@ describe('File Input component', () => {
   });
 
   test('should highlight list item when it matches input value', async () => {
-    window.HTMLElement.prototype.scrollIntoView = function () {};
-    render(<FileInputWithTheme />);
+    await act(async () => {
+      render(<FileInputWithTheme />);
+    });
 
     const searchFile: HTMLElement = screen.getByLabelText('Enter number');
     expect(searchFile).toBeDefined();
@@ -287,15 +288,21 @@ describe('File Input component', () => {
     const searchFile: HTMLElement = screen.getByLabelText('Enter number');
     expect(searchFile).toBeDefined();
 
-    await userEvent.click(searchFile);
+    await act(async () => {
+      await userEvent.click(searchFile);
+      jest.runAllTimers();
+    });
 
     expect(screen.getByTestId('epo-fileinput-recent-list').textContent).toBe(dossiers.join(''));
     expect(screen.queryAllByRole('listitem')).not.toHaveLength(0);
 
-    await userEvent.click(document.body);
-    await waitForElementToBeRemoved(() => screen.queryAllByRole('listitem')[0]);
-
-    expect(screen.queryAllByRole('listitem')).toHaveLength(0);
+    await act(async () => {
+      await userEvent.click(document.body);
+      jest.runAllTimers();
+    });
+    await waitFor(() => {
+      expect(screen.queryAllByRole('listitem')).toHaveLength(0);
+    });
   });
 
   test('should close list item when press Tab key', async () => {
@@ -309,7 +316,9 @@ describe('File Input component', () => {
     await act(async () => {
       await userEvent.keyboard('[Tab]');
     });
-    expect(screen.queryAllByRole('listitem')).toHaveLength(0);
+    await waitFor(() => {
+      expect(screen.queryAllByRole('listitem')).toHaveLength(0);
+    });
   });
 
   test.skip('tooltip is rendered on hover', async () => {
