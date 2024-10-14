@@ -25,7 +25,7 @@ export const WeekdayHeaderStyles = () => {
 const getDisabledColorIfNeedIt = (disabled: boolean) =>
   disabled ? 'var(--epods--color-text-disabled)' : 'var(--epods--color-text-primary)';
 
-export const DayStyles = ({ $theme, $isHighlighted, $selected, $isHovered, $outsideMonth, $date, $disabled }: any) => {
+export const DayStyles = ({ $isHighlighted, $selected, $isHovered, $outsideMonth, $date, $disabled }: any) => {
   const today = new Date(new Date().setHours(0, 0, 0, 0)).toISOString();
   const isToday = $date.toISOString() === today;
 
@@ -46,12 +46,12 @@ export const DayStyles = ({ $theme, $isHighlighted, $selected, $isHovered, $outs
       }
     : $isHovered
       ? {
-          backgroundColor: 'transparent',
+          backgroundColor: 'var(--epods--calendar-day-background-hovered)',
           borderTopWidth: '1px',
           borderRightWidth: '1px',
           borderBottomWidth: '1px',
           borderLeftWidth: '1px',
-          ...borderStyle('solid'),
+          ...borderStyle('var(--epods--calendar-day-border-hovered)'),
           borderTopColor: 'var(--epods--color-text-primary)',
           borderRightColor: 'var(--epods--color-text-primary)',
           borderBottomColor: 'var(--epods--color-text-primary)',

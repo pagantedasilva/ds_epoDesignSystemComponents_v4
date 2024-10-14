@@ -35,7 +35,11 @@ export const PlaygroundLite = ({ ...args }: DatePickerProps) => {
       <DatePicker
         variant={variant}
         dataType={dataType}
+        maxDate={maxDate}
         value={value}
+        onChange={({ date }) => {
+          setValue(Array.isArray(date) ? date : [date]);
+        }}
         // variant={variant} DatePickerText={DatePickerText} position={position}
       />
     </div>

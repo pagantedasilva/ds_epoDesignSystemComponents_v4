@@ -20,7 +20,7 @@ export const View = React.forwardRef((props: EpoType, ref: any) => {
     readOnly,
     disabled,
     icon = 'calendar_today',
-    iconPosition = 'left',
+    iconPosition = 'before',
     range = false,
     ...rest
   } = props;
@@ -42,20 +42,40 @@ export const View = React.forwardRef((props: EpoType, ref: any) => {
     InputOverrides
   );
 
+  const currentDate = new Date();
+  const getSimpleDate = (d) => {
+    return new Date(d.getFullYear(), d.getMonth(), d.getDate()); // Devuelve un objeto Date solo con la fecha
+  };
+  const otroOverrides = {
+    Day: {
+      style: ({ $date }) => {
+        const otherDate = new Date($date);
+        const isToday = getSimpleDate(currentDate).getTime() === getSimpleDate(otherDate).getTime();
+        return {
+          border: isToday ? 'solid 1px var(--epods--calendar-day-today-border)' : 'none',
+          borderRadius: '4px'
+        };
+      },
+    },
+  };
+
+  console.log({value});
+
   return (
     <>
       <Datepicker
         {...rest}
         ref={ref}
         formatString={formatString ? formatString : props.timeSelectStart ? 'dd.MM.yyyy hh:mm' : 'dd.MM.yyyy'}
-        overrides={overrides ? mergeOverrides(customOverridesResults, localOverrides as any) : customOverridesResults}
+        // overrides={overrides ? mergeOverrides(customOverridesResults, mergeOverrides(localOverrides as any, otroOverrides))}
+        overrides={mergeOverrides(customOverridesResults, mergeOverrides(localOverrides as any, otroOverrides))}
         locale={locale}
         value={value}
         clearable={!!(clearable && value)}
         disabled={readOnly ? true : disabled}
-        range = {range}
+        range={range}
       />
-      {formatString}
+      {formatString} {currentDate.toLocaleString()} 
     </>
   );
 });
