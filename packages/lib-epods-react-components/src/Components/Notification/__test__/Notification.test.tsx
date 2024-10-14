@@ -1,5 +1,5 @@
 import React from 'react';
-import { render, screen, cleanup } from '@testing-library/react';
+import { render, screen, cleanup, waitFor } from '@testing-library/react';
 import { axe, toHaveNoViolations } from 'jest-axe';
 
 import { Notification } from '..';
@@ -48,7 +48,6 @@ describe('Notification component', () => {
   });
 
   test('has autohide', async () => {
-    jest.setTimeout(1000);
     const NotificationWithTheme = wrappedWithTheme(
       <Notification
         text={'Here is a clear explanation of the message props: autohide duration = 100'}
@@ -64,7 +63,9 @@ describe('Notification component', () => {
     expect(
       screen.getByText('Here is a clear explanation of the message props: autohide duration = 100')
     ).toBeInTheDocument();
-    await new Promise((r) => setTimeout(r, 1000));
-    expect(screen.queryByTestId('epo-notification')).toBeNull();
+
+    await waitFor(() => {
+      expect(screen.queryByTestId('epo-notification')).not.toBeInTheDocument();
+    });
   });
 });

@@ -11,6 +11,7 @@ exports[`PanelCard Component renders 1`] = `
     <i
       aria-hidden="false"
       class=" epo_aw epo_ax epo_ay epo_az epo_b0 epo_b1 epo_b2 epo_b3 epo_b4 epo_b5 epo-icons icon-info"
+      data-testid="info-icon"
     />
     <h4
       class="epo_as epo_at epo_au epo_av"

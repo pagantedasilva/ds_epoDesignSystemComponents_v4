@@ -353,7 +353,7 @@ exports[`File Input styles should match snapshot with compact size 1`] = `
       part="epo-input-40x"
     >
       <div
-        class="epo_au epo_aq epo_bv epo_b5 epo_b6 epo_hc epo_ee epo_bb epo_hd epo_by epo_bz epo_bk epo_c0 epo_c1 epo_c2 epo_c3 epo_c4"
+        class="epo_au epo_aq epo_bv epo_b5 epo_b6 epo_hc epo_ei epo_bb epo_hd epo_by epo_bz epo_bk epo_c0 epo_c1 epo_c2 epo_c3 epo_c4"
         data-baseweb="base-input"
       >
         <input
@@ -412,7 +412,7 @@ exports[`File Input styles should match snapshot with error state 1`] = `
   <div
     aria-expanded="false"
     aria-haspopup="true"
-    class="d-inline-flex epo_al epo_am epo_an epo_ao epo_ap epo_fv epo_fw epo_fx epo_fy"
+    class="d-inline-flex epo_al epo_am epo_an epo_ao epo_ap epo_ed epo_ee epo_ef epo_eg"
     tabindex="-1"
   >
     <div
