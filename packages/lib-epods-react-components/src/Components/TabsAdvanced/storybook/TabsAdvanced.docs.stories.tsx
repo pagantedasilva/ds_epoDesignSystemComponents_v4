@@ -3,9 +3,10 @@ import React, { useState, useMemo } from 'react';
 import { Decorator } from '../../../Utilities/Storybook/DocsDecorator';
 import { TabsAdvanced as TabsAdvanced } from '../component/';
 import { examplesJson, infoDescription } from './config/DocsConfig';
-import { ITabItem, TabPopoverOption, DropdownEvent } from '../types'
+import { ITabItem, ITabPopoverOption, IDropdownEvent } from '../types'
+import { CLONE_ACTION, RENAME_ACTION, DELETE_ACTION } from '../constants';
 
-const defaultTabOptions = [
+const defaultTabOptions: ITabPopoverOption[] = [
   {
     label: 'Session history',
     icon: false,
@@ -122,7 +123,7 @@ export default {
 
 export const PlaygroundLite = (args: any) => {
 
-  const appendPopoverOptions: TabPopoverOption[] = useMemo(
+  const appendPopoverOptions: ITabPopoverOption[] = useMemo(
     () => [
       {
         label: 'Option 1',
@@ -185,9 +186,9 @@ export const PlaygroundLite = (args: any) => {
     setTabs(newTabs);
   };
 
-  const handleAction = (event: DropdownEvent, tabId) => {
+  const handleAction = (event: IDropdownEvent, tabId) => {
     switch (event.item.actionId) {
-      case 'clone':
+      case CLONE_ACTION:
         const selectedTab = tabs.find((tab) => tab.id === tabId);
         const selectedTabIndex = tabs.findIndex((tab) => tab.id === tabId);
         if (selectedTab) {
@@ -203,9 +204,10 @@ export const PlaygroundLite = (args: any) => {
           setTabs(tabsCopy);
         }
         break;
-      case 'rename':
+      case RENAME_ACTION:
+        // Rename case is managed internally
         break;
-      case 'delete':
+      case DELETE_ACTION:
         const newDeleteTabs = tabs.filter((tab) => tab.id !== tabId);
         setTabs(newDeleteTabs);
         setSelectedTab(newDeleteTabs[0].id);

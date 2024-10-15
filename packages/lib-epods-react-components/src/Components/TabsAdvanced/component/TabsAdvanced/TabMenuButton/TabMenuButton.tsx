@@ -4,7 +4,6 @@ import { Input } from '../../../../../Components';
 import { useStyletron } from 'baseui';
 import { FloatingDropdownMenu } from '../../../../Floating-ui/Components/FloatingDropdownMenu';
 import { Button } from '../../../../Button';
-import { TabMenuButtonProps, ITabItem } from '../../../types';
 import {
   labelStyles,
   inputContainerStyles,
@@ -13,9 +12,11 @@ import {
   inputFieldStyles,
   sessionTabStyles,
 } from '../../../styles';
-import { SESS_TITLE_MAX_LEN, testId } from '../../../constants';
+import { SESS_TITLE_MAX_LEN, testId, RENAME_ACTION, DIRECTION_LEFT, DIRECTION_RIGHT } from '../../../constants';
+import { getProcessedOptions } from '../../../utils';
+import { TabItemProps } from '../../../types';
 
-const TabItem = ({ item, isDragging, isDragOverlay, makeTabVisible }) => {
+const TabItem = (props: TabItemProps) => {
   const tabsContext = useContext(TabsContext);
 
   const {
@@ -35,12 +36,13 @@ const TabItem = ({ item, isDragging, isDragOverlay, makeTabVisible }) => {
     className,
   } = tabsContext || {};
 
-  const { id, index, disabled: isDisabled } = item;
+  const { item, isDragging, isDragOverlay, makeTabVisible } = props
+  const { id, index, disabled } = item;
 
   const isActive = activeItemId === id;
   const isTabEditing = currentEditingTab === id;
 
-  const [inputTabName, setInputTabName] = useState(item?.name);
+  const [inputTabName, setInputTabName] = useState(item.name);
 
   const [css, theme] = useStyletron();
 
@@ -60,7 +62,7 @@ const TabItem = ({ item, isDragging, isDragOverlay, makeTabVisible }) => {
     if (isActive && allowEdit) {
       setCurrentEditingTab(id);
       makeTabVisible();
-    } else if (!isDisabled && activateTab) {
+    } else if (!disabled && activateTab) {
       // return activateTab(id, index);
       return activateTab(id);
     }
@@ -78,10 +80,10 @@ const TabItem = ({ item, isDragging, isDragOverlay, makeTabVisible }) => {
       return;
     }
     if (inputTabName === '') {
-      setInputTabName(item?.name);
+      setInputTabName(item.name);
     } else {
       setCurrentEditingTab(undefined);
-      item?.editName(inputTabName);
+      item.editName(inputTabName);
     }
     setCurrentEditingTab(undefined);
   };
@@ -96,20 +98,6 @@ const TabItem = ({ item, isDragging, isDragOverlay, makeTabVisible }) => {
     }
   };
 
-  const getProcessedDropdownOptions = () => {
-    if (!showOptions) return undefined;
-
-    const prependOptions = item?.prependPopoverOptions
-      ? [...item.prependPopoverOptions, { separator: true, disabled: true }]
-      : [];
-
-    const appendOptions = item?.appendPopoverOptions
-      ? [{ separator: true, disabled: true }, ...item.appendPopoverOptions]
-      : [];
-
-    return [...prependOptions, ...dropdownOptions, ...appendOptions];
-  };
-
   useEffect(() => {
     if (isTabEditing && inputRef.current) {
       inputRef.current.focus({ preventScroll: true });
@@ -119,7 +107,7 @@ const TabItem = ({ item, isDragging, isDragOverlay, makeTabVisible }) => {
   return (
     <div
       onClick={handleClick}
-      className={`${css(sessionTabStyles({ isActive, isDisabled, isDragging, isDragOverlay, phantom, theme, isTabEditing }))} ${className || ''}`}
+      className={`${css(sessionTabStyles({ isActive, disabled, isDragging, isDragOverlay, phantom, theme, isTabEditing }))} ${className || ''}`}
       ref={tabRef}
       data-testid="session-tabs-tab"
     >
@@ -136,12 +124,12 @@ const TabItem = ({ item, isDragging, isDragOverlay, makeTabVisible }) => {
             onBlur={handleInputBlur}
             onKeyDown={handleInput}
             id={`${testId}-input-${id}`}
-            clearTooltipPlacement={index === items?.length ? 'left' : 'right'}
+            clearTooltipPlacement={index === items.length ? DIRECTION_LEFT : DIRECTION_RIGHT}
             className={css(inputFieldStyles(truncateText))}
           />
         ) : (
           <span ref={labelRef} className={css(labelStyles(truncateText))} data-testid={`${testId}-input-label`}>
-            {item?.name}
+            {item.name}
           </span>
         )}
       </div>
@@ -151,12 +139,12 @@ const TabItem = ({ item, isDragging, isDragOverlay, makeTabVisible }) => {
       ) : (
         <div
           className={css(
-            dropdownButtonContainerStyles(isActive, isTabEditing, isDisabled, controlsOnDisabledTabs, showOptions)
+            dropdownButtonContainerStyles(isActive, isTabEditing, disabled, controlsOnDisabledTabs, showOptions)
           )}
           onClick={(e) => e.stopPropagation()}
         >
           <FloatingDropdownMenu
-            items={getProcessedDropdownOptions()}
+            items={getProcessedOptions(item, showOptions, dropdownOptions)}
             buttonComponent={
               <Button
                 iconBefore="more_vert"
@@ -167,7 +155,7 @@ const TabItem = ({ item, isDragging, isDragOverlay, makeTabVisible }) => {
               />
             }
             onClick={(e: any) => {
-              if (e.item.actionId === 'rename') {
+              if (e.item.actionId === RENAME_ACTION) {
                 setTimeout(() => {
                   setCurrentEditingTab(id);
                   makeTabVisible()

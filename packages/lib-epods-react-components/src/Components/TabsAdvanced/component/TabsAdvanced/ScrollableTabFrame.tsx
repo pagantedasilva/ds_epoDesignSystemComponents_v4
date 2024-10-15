@@ -13,6 +13,8 @@ import {
   NAVIGATION_HIDDEN,
   SCROLL_INCREMENT,
   DATA_EPO_PREFIX,
+  DIRECTION_LEFT,
+  DIRECTION_RIGHT,
 } from '../../constants';
 import { rootScrollableStyles, scrollableContainerStyles, navButtonContainerStyles } from '../../styles';
 
@@ -30,9 +32,7 @@ const ScrollableTabFrame = () => {
     leftNav: NAVIGATION_HIDDEN,
     rightNav: NAVIGATION_HIDDEN,
     scrollLeft: 0,
-    tabAlignRightMenuIndex: null as number | null,
     clientWidth: 0,
-    showOptions: true,
   });
 
   const { width, ref: containerRef } = useResizeDetector<HTMLDivElement>({
@@ -52,7 +52,7 @@ const ScrollableTabFrame = () => {
   const onNavButtonPressed = (direction: 'left' | 'right') => {
     intervalObj.current = setInterval(() => {
       if (scrollContainerRef.current) {
-        if (direction === 'left') {
+        if (direction === DIRECTION_LEFT) {
           scrollContainerRef.current.scrollLeft -= SCROLL_INCREMENT;
         } else {
           scrollContainerRef.current.scrollLeft += SCROLL_INCREMENT;
@@ -119,7 +119,7 @@ const ScrollableTabFrame = () => {
 
   const navButton = (direction: 'left' | 'right') => {
     const type = `${direction}Nav`;
-    const arrowType = direction === 'left' ? 'backward' : 'forward';
+    const arrowType = direction === DIRECTION_LEFT ? 'backward' : 'forward';
     const title = `Scroll tabs ${arrowType}`;
     if (state[type] < NAVIGATION_ACTIVE) {
       onNavButtonReleased();
@@ -167,7 +167,7 @@ const ScrollableTabFrame = () => {
       <span id="tabs-next-popover-mount-node" />
       <div className={css(rootScrollableStyles(size))} data-epo={`${DATA_EPO_PREFIX}-root-${meta.version}`}>
         <div className={css(navButtonContainerStyles)} data-epo={`${DATA_EPO_PREFIX}-tabs-${meta.version}`}>
-          {/* Left navigation button */ navButton('left')}
+          {/* Left navigation button */ navButton(DIRECTION_LEFT)}
           <div id="sessionsWrap" className={css(scrollableContainerStyles)} ref={scrollContainerRef}>
             <DndList
               makeTabVisible={() => {
@@ -178,7 +178,7 @@ const ScrollableTabFrame = () => {
               updateNavState={updateNavState}
             />
           </div>
-          {/* Right navigation button */ navButton('right')}
+          {/* Right navigation button */ navButton(DIRECTION_RIGHT)}
         </div>
 
         <NewTabButton />

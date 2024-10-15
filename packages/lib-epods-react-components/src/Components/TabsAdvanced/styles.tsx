@@ -99,9 +99,9 @@ export const inputContainerStyles = (size: any): StyleObject => ({
 export const dropdownButtonContainerStyles = (
   isActive: boolean,
   isTabEditing: boolean,
-  isDisabled: boolean,
-  controlsOnDisabledTabs: any,
-  showOptions: any
+  isDisabled: boolean | undefined,
+  controlsOnDisabledTabs: boolean | undefined,
+  showOptions: boolean | undefined,
 ): StyleObject => ({
   display:
     ((isActive && !isTabEditing) || (isDisabled && controlsOnDisabledTabs)) && showOptions ? 'flex' : 'none',
@@ -122,7 +122,7 @@ export const inputFieldStyles = (truncateText: any): StyleObject => ({
 // SessionTab styles
 interface SessionTabStylesParams {
   isActive: boolean;
-  isDisabled: boolean;
+  disabled: boolean | undefined;
   isDragging: boolean;
   isDragOverlay: boolean;
   phantom: any;
@@ -132,7 +132,7 @@ interface SessionTabStylesParams {
 
 export const sessionTabStyles = ({
   isActive,
-  isDisabled,
+  disabled,
   isDragging,
   isDragOverlay,
   phantom,
@@ -140,7 +140,7 @@ export const sessionTabStyles = ({
   isTabEditing: edit,
 }: SessionTabStylesParams): StyleObject => {
   const handleCursor = (() => {
-    if (isDisabled) {
+    if (disabled) {
       return 'not-allowed';
     } else if (!edit && !isDragging) {
       return 'grab';
@@ -155,7 +155,7 @@ export const sessionTabStyles = ({
     backgroundColor: isActive && !phantom ? 'var(--epods--color-bg-toggle-active)' : 'var(--epods--color-bg)',
     color: isActive
       ? 'var(--epods--color-text-primary-action)'
-      : isDisabled
+      : disabled
         ? 'var(--epods--color-text-tab-disabled) !important'
         : 'var(--epods--color-text-secondary)',
     cursor: handleCursor(),
@@ -169,7 +169,7 @@ export const sessionTabStyles = ({
     borderLeft: phantom ? 'none' : '1px solid var(--epods--color-bg-secondary)',
     width: 'auto',
     ':hover': {
-      backgroundColor: isDisabled
+      backgroundColor: disabled
         ? 'var(--epods--color-bg)'
         : !phantom
           ? 'var(--epods--color-bg-secondary)'

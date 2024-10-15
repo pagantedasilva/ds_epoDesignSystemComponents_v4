@@ -1,3 +1,5 @@
+import { ITabItem, ITabPopoverOption } from './types';
+
 /**
  * This function does the same as the following code:
  *   const oldIndex = items.findIndex((item) => item.id === activeId);
@@ -47,3 +49,21 @@ export function findActiveItemAndIndex(items: any[], activeDndId: any): { active
 
   return { activeItem, activeItemIndex };
 }
+
+export const getProcessedOptions = (
+  item: ITabItem,
+  showOptions: boolean | undefined,
+  options: ITabPopoverOption[] | undefined
+) => {
+  if (!showOptions) return undefined;
+
+  const prependOptions = item.prependPopoverOptions
+    ? [...item.prependPopoverOptions, { separator: true, disabled: true }]
+    : [];
+  const defaultOptions = options ?? [];
+  const appendOptions = item.appendPopoverOptions
+    ? [{ separator: true, disabled: true }, ...item.appendPopoverOptions]
+    : [];
+
+  return [...prependOptions, ...defaultOptions, ...appendOptions];
+};

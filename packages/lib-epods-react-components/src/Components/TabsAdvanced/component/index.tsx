@@ -44,23 +44,3 @@ export const TabsAdvanced = React.forwardRef((props: TabsAdvancedProps) => {
     </TabsContext.Provider>
   );
 });
-
-
-// To refactor
-
-// export const TabsNew = React.forwardRef((props: any, ref: any) => {
-//   return (
-//     <TabsContext.Provider value={props}>
-//       <ScrollableTabFrame>
-//         <DndTabs>
-//           items.map((item) => {
-//             return(
-//               <TabItem />
-//             )
-//           })
-//         </DndTabs>
-//       </ScrollableTabFrame>
-//       // <NewTabButton />
-//     </TabsContext.Provider>
-//   )
-// });

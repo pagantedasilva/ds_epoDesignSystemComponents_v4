@@ -25,16 +25,13 @@ import { restrictToHorizontalAxis } from '@dnd-kit/modifiers';
 import { CSS } from '@dnd-kit/utilities';
 import { useContextMenu } from '../../../../Contextmenu-next';
 import { FloatingContextMenu } from '../../../../Floating-ui/Components/FloatingDropdownMenu';
-import { ITabItem } from '../../../types'
-import { TEST_ID } from '../../../constants';
+import { ITabItem, ITabItemExtended, DndListProps } from '../../../types'
+import { TEST_ID, DND_ACTIVATION_DISTANCE, SCREEN_READER_INSTRUCTIONS, FIRST_TAB_INDEX, LAST_TAB_INDEX, RENAME_ACTION } from '../../../constants';
 import { uListStyles, listItemStyles } from '../../../styles';
-import { findIndexes, findActiveItemAndIndex } from '../../../utils';
+import { findIndexes, findActiveItemAndIndex, getProcessedOptions } from '../../../utils';
 
-interface ITabItemExtended extends ITabItem {
-  index: number;
-}
 
-export const DndList = (props) => {
+export const DndList = (props: DndListProps) => {
   const [css] = useStyletron();
   const {
     makeTabVisible,
@@ -57,10 +54,11 @@ export const DndList = (props) => {
     setCurrentEditingTab,
     contextMenuOnlyOnActive,
     activateTab,
+    showOptions,
   } = tabsContext || {};
 
   const activationConstraint = {
-    distance: 1,
+    distance: DND_ACTIVATION_DISTANCE,
   };
 
   const mouseSensor = useSensor(MouseSensor, {
@@ -110,11 +108,7 @@ export const DndList = (props) => {
   };
 
   const screenReaderInstructions: ScreenReaderInstructions = {
-    draggable: `
-		  To pick up a sortable item, press the space bar.
-		  While sorting, use the arrow keys to move the item.
-		  Press space again to drop the item in its new position, or press escape to cancel.
-		`,
+    draggable: SCREEN_READER_INSTRUCTIONS,
   };
 
   const [currentContextMenuItem, setCurrentContextMenuItem] = useState<ITabItem | undefined>(undefined);
@@ -172,22 +166,14 @@ export const DndList = (props) => {
           >
             {items?.map((item, index) => {
               return (
-                renderItem(item.id, index, false)
+                renderItem(item.id, false)
               );
             })}
             {currentContextMenuItem && (
               <FloatingContextMenu
-                items={[
-                  ...(currentContextMenuItem.prependPopoverOptions
-                    ? [...currentContextMenuItem.prependPopoverOptions, { separator: true, disabled: true }]
-                    : []),
-                  ...contextMenuOptions,
-                  ...(currentContextMenuItem.appendPopoverOptions
-                    ? [{ separator: true, disabled: true }, ...currentContextMenuItem.appendPopoverOptions]
-                    : []),
-                ]}
+                items={getProcessedOptions(currentContextMenuItem, showOptions, contextMenuOptions)}
                 onClick={(selectedItem: any) => {
-                  if (selectedItem.item.actionId === 'rename') {
+                  if (selectedItem.item.actionId === RENAME_ACTION) {
                     setTimeout(() => {
                       activateTab(currentContextMenuItem.id)
                       setCurrentEditingTab(currentContextMenuItem.id);
@@ -204,13 +190,13 @@ export const DndList = (props) => {
         </div>
       </SortableContext>
       {createPortal(
-        <DragOverlay>{activeDndItem ? renderItem(activeDndItem.id, activeDndItem.index, true) : null}</DragOverlay>,
+        <DragOverlay>{activeDndItem ? renderItem(activeDndItem.id, true) : null}</DragOverlay>,
         document.body
       )}
     </DndContext>
   );
 
-  function renderItem(id: UniqueIdentifier, index: number, isDragOverlay: boolean) {
+  function renderItem(id: UniqueIdentifier, isDragOverlay: boolean) {
     const item = items?.find((dndItem: any) => dndItem.id === id);
     return (
       <DndItem
@@ -245,7 +231,7 @@ const DndItem = ({
 
   const { id, isDisabled, index } = item;
   const isActive = activeItemId === id;
-  const tabIndex = index === 0 ? 'first' : index == items.length - 1 ? 'last' : index
+  const tabIndex = index === 0 ? FIRST_TAB_INDEX : index == items.length - 1 ? LAST_TAB_INDEX : index
 
   const [css] = useStyletron();
 
