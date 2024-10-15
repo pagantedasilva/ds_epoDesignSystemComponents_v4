@@ -1,6 +1,6 @@
 import React from 'react';
 import { MdPreview } from './utils';
-import Environments_guide from './markdown/Architecture/WIP_ENVIRONMENTS.md';
+import Environments_guide from './markdown/Architecture/ENVIRONMENTS.md';
 import Overview_guide from './markdown/Architecture/OVERVIEW.md';
 import Theming_guide from './markdown/Architecture/WIP_THEMING.md';
 import './style.scss';
