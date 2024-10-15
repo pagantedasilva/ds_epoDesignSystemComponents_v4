@@ -35,9 +35,7 @@ const TabItem = ({ item, isDragging, isDragOverlay, makeTabVisible }) => {
     className,
   } = tabsContext || {};
 
-  const { id } = item;
-  const index = items?.indexOf(id);
-  const { disabled: isDisabled } = item;
+  const { id, index, disabled: isDisabled } = item;
 
   const isActive = activeItemId === id;
   const isTabEditing = currentEditingTab === id;
@@ -169,9 +167,11 @@ const TabItem = ({ item, isDragging, isDragOverlay, makeTabVisible }) => {
               />
             }
             onClick={(e: any) => {
-              if (e?.item.actionId === 'rename') {
-                setCurrentEditingTab(id);
-                makeTabVisible()
+              if (e.item.actionId === 'rename') {
+                setTimeout(() => {
+                  setCurrentEditingTab(id);
+                  makeTabVisible()
+                }, 200)
               } else {
                 onDropdownAction && onDropdownAction(e, id);
               }

@@ -1,5 +1,4 @@
 import type { StyleObject } from 'styletron-react';
-import { styled } from 'baseui';
 import { FRAME_HEIGHT_COMPACT, FRAME_HEIGHT_DEFAULT, FRAME_HEIGHT_MINI } from './constants';
 import { focusRingInset } from '../../Themes/base/focusRing';
 

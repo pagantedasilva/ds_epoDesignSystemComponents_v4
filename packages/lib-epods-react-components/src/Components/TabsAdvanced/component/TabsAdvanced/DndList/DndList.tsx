@@ -29,6 +29,10 @@ import { ITabItem } from '../../../types'
 import { TEST_ID } from '../../../constants';
 import { uListStyles, listItemStyles } from '../../../styles';
 
+interface ITabItemExtended extends ITabItem {
+  index: number;
+}
+
 export const DndList = (props) => {
   const [css] = useStyletron();
   const {
@@ -36,7 +40,7 @@ export const DndList = (props) => {
     updateNavState,
   } = props;
 
-  const [activeDndId, setActiveDndId] = useState<string | null>(null);
+  const [activeDndItem, setActiveDndItem] = useState<ITabItemExtended | undefined>(undefined);
 
   const tabsContext = useContext(TabsContext);
 
@@ -51,6 +55,7 @@ export const DndList = (props) => {
     currentEditingTab,
     setCurrentEditingTab,
     contextMenuOnlyOnActive,
+    activateTab,
   } = tabsContext || {};
 
   const activationConstraint = {
@@ -83,7 +88,10 @@ export const DndList = (props) => {
     if (activeElement && typeof activeElement.blur === 'function') {
       activeElement.blur();
     }
-    setActiveDndId(event.active.id);
+    const activeDndId = event.active.id
+    const activeItem = items.find((item) => (item.id === activeDndId))
+    const activeItemIndex = items.indexOf(activeDndId)
+    setActiveDndItem({ ...activeItem, activeItemIndex });
   }
 
   const handleDragOver = (event) => {
@@ -100,7 +108,7 @@ export const DndList = (props) => {
   };
 
   const handleDragEnd = () => {
-    setActiveDndId(null);
+    setActiveDndItem(undefined);
     updateNavState();
   };
 
@@ -113,13 +121,9 @@ export const DndList = (props) => {
   };
 
   const [currentContextMenuItem, setCurrentContextMenuItem] = useState<ITabItem | undefined>(undefined);
-  const [callToClose, setCallToClose] = useState(false);
 
-  const { menuProps, onContextMenu, closeContextMenu } = useContextMenu({ onShow, onHide });
+  const { menuProps, onContextMenu, closeContextMenu } = useContextMenu({ onHide });
 
-  function onShow() {
-    setCallToClose(!callToClose);
-  }
   function onHide() {
     setCurrentContextMenuItem(undefined);
   }
@@ -171,15 +175,7 @@ export const DndList = (props) => {
           >
             {items?.map((item, index) => {
               return (
-                <DndItem
-                  tabIndex={index == 0 ? 'first' : index == items.length - 1 ? 'last' : index}
-                  key={item.id}
-                  item={item}
-                  // closeContextMenu={closeContextMenu}
-                  // callToClose={callToClose}
-                  makeTabVisible={makeTabVisible}
-                  onContextMenu={handleContextMenu}
-                />
+                renderItem(item.id, index, false)
               );
             })}
             {currentContextMenuItem && (
@@ -196,6 +192,7 @@ export const DndList = (props) => {
                 onClick={(selectedItem: any) => {
                   if (selectedItem.item.actionId === 'rename') {
                     setTimeout(() => {
+                      activateTab(currentContextMenuItem.id)
                       setCurrentEditingTab(currentContextMenuItem.id);
                     }, 200);
                   } else if (onDropdownAction) {
@@ -210,25 +207,21 @@ export const DndList = (props) => {
         </div>
       </SortableContext>
       {createPortal(
-        <DragOverlay>{activeDndId ? renderSortableItemDragOverlay(activeDndId) : null}</DragOverlay>,
+        <DragOverlay>{activeDndItem ? renderItem(activeDndItem.id, activeDndItem.index, true) : null}</DragOverlay>,
         document.body
       )}
     </DndContext>
   );
 
-  function renderSortableItemDragOverlay(id: UniqueIdentifier) {
+  function renderItem(id: UniqueIdentifier, index: number, isDragOverlay: boolean) {
     const item = items?.find((dndItem: any) => dndItem.id === id);
-    const index = items?.indexOf(id);
     return (
       <DndItem
         key={id}
         item={item}
-        tabIndex={index === 0 ? 'first' : index == items.length - 1 ? 'last' : index}
-        // closeContextMenu={closeContextMenu}
-        // callToClose={callToClose}
         makeTabVisible={makeTabVisible}
         onContextMenu={handleContextMenu}
-        isDragOverlay={true}
+        isDragOverlay={isDragOverlay}
       />
     );
   }
@@ -236,7 +229,6 @@ export const DndList = (props) => {
 
 const DndItem = ({
   item,
-  tabIndex,
   makeTabVisible,
   onContextMenu,
   isDragOverlay = false,
@@ -251,10 +243,12 @@ const DndItem = ({
     currentEditingTab,
     setCurrentEditingTab,
     activeItemId,
+    items,
   } = tabsContext || {};
 
-  const { id, isDisabled } = item;
+  const { id, isDisabled, index } = item;
   const isActive = activeItemId === id;
+  const tabIndex = index === 0 ? 'first' : index == items.length - 1 ? 'last' : index
 
   const [css] = useStyletron();
 
@@ -271,42 +265,42 @@ const DndItem = ({
   };
 
   return (
-    <>
-      <li
-        key={id}
-        data-key={id}
-        className={css(listItemStyles(isDisabled))}
-        ref={setNodeRef}
-        style={style}
-        {...attributes}
-        {...listeners}
-        data-testid={`${TEST_ID}-list-item-${tabIndex}`}
-        tabIndex={!controlsOnDisabledTabs && isDisabled ? -1 : 0}
-        // TODO: Fix "aria-labelledby" and "aria-controls" accesibility issues
-        // aria-controls={`tabpanel-${id}`}
-        // aria-labelledby={`tab-${id}`}
-        aria-roledescription={`sortable-tabpanel-${id}`}
-        role="tab"
-        aria-disabled={isDisabled}
-        aria-selected={isActive ? 'true' : 'false'}
-        onKeyPress={(e) => {
-          if (e.key === 'Enter' && !item.disabled) {
-            if (isActive) {
-              setCurrentEditingTab(id);
-            } else {
-              activateTab(id, item.index);
-            }
+    <li
+      key={id}
+      data-key={id}
+      className={css(listItemStyles(isDisabled))}
+      ref={setNodeRef}
+      style={style}
+      {...attributes}
+      {...listeners}
+      data-testid={`${TEST_ID}-list-item-${tabIndex}`}
+      tabIndex={!controlsOnDisabledTabs && isDisabled ? -1 : 0}
+      // TODO: Fix "aria-labelledby" and "aria-controls" accesibility issues
+      // aria-controls={`tabpanel-${id}`}
+      // aria-labelledby={`tab-${id}`}
+      aria-roledescription={`sortable-tabpanel-${id}`}
+      role="tab"
+      aria-disabled={isDisabled}
+      aria-selected={isActive ? 'true' : 'false'}
+      onKeyPress={(e) => {
+        if (e.key === 'Enter' && !item.disabled) {
+          if (isActive) {
+            setCurrentEditingTab(id);
+            makeTabVisible();
+          } else {
+            // activateTab(id, index);
+            activateTab(id);
           }
-        }}
-        onContextMenu={onContextMenu}
-      >
-        <TabItem
-          item={item}
-          isDragging={isDragging}
-          isDragOverlay={isDragOverlay}
-          makeTabVisible={makeTabVisible}
-        />
-      </li>
-    </>
+        }
+      }}
+      onContextMenu={onContextMenu}
+    >
+      <TabItem
+        item={item}
+        isDragging={isDragging}
+        isDragOverlay={isDragOverlay}
+        makeTabVisible={makeTabVisible}
+      />
+    </li>
   );
 };
