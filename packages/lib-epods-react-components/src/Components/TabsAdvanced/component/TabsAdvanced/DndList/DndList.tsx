@@ -28,6 +28,7 @@ import { FloatingContextMenu } from '../../../../Floating-ui/Components/Floating
 import { ITabItem } from '../../../types'
 import { TEST_ID } from '../../../constants';
 import { uListStyles, listItemStyles } from '../../../styles';
+import { findIndexes, findActiveItemAndIndex } from '../../../utils';
 
 interface ITabItemExtended extends ITabItem {
   index: number;
@@ -89,20 +90,16 @@ export const DndList = (props) => {
       activeElement.blur();
     }
     const activeDndId = event.active.id
-    const activeItem = items.find((item) => (item.id === activeDndId))
-    const activeItemIndex = items.indexOf(activeDndId)
+    const { activeItem, activeItemIndex } = findActiveItemAndIndex(items, activeDndId);
     setActiveDndItem({ ...activeItem, activeItemIndex });
   }
 
   const handleDragOver = (event) => {
     const activeId = event.active.id;
-    const overId = event.over?.id;
+    const overId = event.over.id;
 
     if (overId && activeId !== overId) {
-
-      const oldIndex = items?.findIndex((item) => item.id === activeId);
-      const newIndex = items?.findIndex((item) => item.id === overId);
-
+      const { oldIndex, newIndex } = findIndexes(items, activeId, overId);
       swapSession(oldIndex, newIndex);
     }
   };
