@@ -34,7 +34,7 @@ The core React components for the design system. This package contains all the n
 
 ### lib-epods-react-components-corporate
 
-Corporate-specific components.
+This package is a super-set of the root DS, it re-styles, add features, and specific components for corporate applications. It follows [the theming architecture](./WIP_THEMING.md) to update the styles when necessary.
 
 ### lib-epods-svg-icons
 
@@ -59,6 +59,10 @@ For the rest of the packages, you can find the `rollup.config.js` file either on
 ### Components
 
 The DS library uses third party components as its base. The main packages used by the DS are [BaseWeb](https://baseweb.design/) and [PrimeReact](https://primereact.org/), both are well established component libraries with a big community behind. Most of the components have as base `BaseWeb`, the components that use `PrimeReact` are the following: `DataTable`, `TreeTable`, `Paginator`, `Upload` and `Carousel`. Also, the DS uses [Styletron](https://styletron.org/) to style its components. Finally, note that there are other libraries used in our components that helps with utilities: [@dnd-kit](https://docs.dndkit.com/), [react-color](https://casesandberg.github.io/react-color/), [react-focus-lock](https://github.com/theKashey/react-focus-lock#readme), [react-highlight-words](https://github.com/bvaughn/react-highlight-words#readme), [react-hotkeys-hook](https://react-hotkeys-hook.vercel.app/), [react-resize-detector](https://github.com/maslianok/react-resize-detector), [react-speech-recognition](https://webspeechrecognition.com/), [react-to-print](https://github.com/MatthewHerbst/react-to-print#readme). Finally, aside from these, the DS has provided some use examples of [TanStack Table](https://tanstack.com/table/latest), to cover use cases that do not fit PrimeReact's table.
+
+#### BaseWeb overrides
+
+BaseWeb has a feature called `overrides`. Overrides gives us full access to all sub-components that form their components. With overrides we can modify styles, props, and even replace the whole sub-component. BaseWeb has an overrides tab in each of their components for ease to use, and a great [understanding overrides document](https://baseweb.design/guides/understanding-overrides/) that will guide developers understand the concept.
 
 ### Documentation
 
