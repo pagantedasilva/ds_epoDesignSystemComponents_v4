@@ -3,7 +3,7 @@
 exports[`Link component is rendered as a button 1`] = `
 <button
   class="epo_ae undefined epo_af epo_ag epo_bf epo_ah epo_aj epo_ak epo_bg epo_bh epo_bi epo_bj epo_bk epo_bl epo_al epo_bm epo_bn epo_bo epo_am epo_an epo_bp epo_ao epo_ae epo_bq epo_br epo_bs epo_aq epo_ar epo_as epo_at epo_au epo_av epo_aw epo_ax epo_ay epo_az epo_b0"
-  data-epo="epo-link-30x"
+  data-epo="epo-link-40x"
   data-testid="epo-link"
   part="epo-link-40x"
 >
@@ -22,6 +22,7 @@ exports[`Link component is rendered with icon after 1`] = `
   <i
     aria-hidden="true"
     class="epo_be epo_ah epo_ai epo_aj epo_b2 epo_ao epo_aq epo_at epo_av epo_b3 epo_b4 epo_b5 epo_b6 epo_b7 epo_b8 epo_b9 epo_ba epo_bb epo_bc epo-icons icon-edit"
+    data-testid="edit-icon"
     focusable="false"
   />
 </a>
@@ -37,6 +38,7 @@ exports[`Link component is rendered with icon before 1`] = `
   <i
     aria-hidden="true"
     class="epo_bd epo_ah epo_ai epo_aj epo_b2 epo_ao epo_aq epo_at epo_av epo_b3 epo_b4 epo_b5 epo_b6 epo_b7 epo_b8 epo_b9 epo_ba epo_bb epo_bc epo-icons icon-edit"
+    data-testid="edit-icon"
     focusable="false"
   />
   Icon Before link
