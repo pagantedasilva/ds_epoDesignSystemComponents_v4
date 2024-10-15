@@ -64,6 +64,89 @@ The DS library uses third party components as its base. The main packages used b
 
 BaseWeb has a feature called `overrides`. Overrides gives us full access to all sub-components that form their components. With overrides we can modify styles, props, and even replace the whole sub-component. BaseWeb has an overrides tab in each of their components for ease to use, and a great [understanding overrides document](https://baseweb.design/guides/understanding-overrides/) that will guide developers understand the concept.
 
+### Styling with Styletron
+
+#### Style Function
+
+​Styletron allows you to style React components with high performance and an abstract style at the component level. The library proposes a good CSS and JS solution for creating a custom component of React that Styletron renders as common elements of HTML. To use the library, provide an instance of the "styletron engine" as a wrapper for your application.
+
+To use the library, install the styletron-engine-atomic and styletron-react packages from the npm repository.
+
+In the next section, we have included a simple example that shows how to use the library. In this case, we have used the "styled" function which expects two arguments:
+
+- **element type**: the underlying DOM element
+- **style function/object**: styles to be applied
+
+```js
+import React from "react";
+
+import { Provider as StyletronProvider, styled } from "styletron-react";
+import { Client as Styletron } from "styletron-engine-atomic";
+
+function SampleCode() {
+  //Create a client engine instance
+  const engine = new Styletron();
+
+  //Create styled components with styled function
+  const Button = styled("button", props => ({
+    backgroundColor: 'var(--epods--color-brand-red)',
+    ':hover': {
+      backgroundColor: 'var(--epods--color-secondary)',
+    },
+  }))
+
+  const Title = styled("h4", props => ({
+    color: 'var(--epods--color-primary)'
+  }))
+
+  return (
+    // 2. Provide the engine to the app
+    <StyletronProvider value={engine}>
+      <div className="App">
+        <Title className"text-uppercase">Sample code</Title>
+        <Button className="py-3">Native button</Button>
+      </div>
+    </StyletronProvider>
+  );
+}
+
+export default SampleCode;
+```
+
+> [!NOTE] You can [add a prefix](https://styletron.org/api-reference#options) for all generated class names. This is recommended to prevent possible clashing of class names within MFE.
+
+#### Inline styles in classNames
+
+​Inline-styles are specified with a JavaScript object that is sent directly using HTML or JSX. Replace the "-" character in the object keys of the camelCase text.
+
+```js
+import React from 'react';
+import { useStyletron } from '@epo/epods-react-components/lib/Themes';
+
+function sampleCode() {
+  const [css] = useStyletron();
+
+  const titleStyles = {
+    color: 'var(--epods--color-primary)',
+  };
+
+  return (
+    <div className="App">
+      <h4 className={css(titleStyles)}>Sample code</h4>
+      <button className={css({ backgroundColor: 'var(--epods--color-brand-red)' })}>Native button</button>
+    </div>
+  );
+}
+export default sampleCode;
+```
+
+There are two options. Complete **one** of the following:
+
+- Create an object with style information and refer to it in the style attribute:
+  `className={css(titleStyles)}`
+- Style the component by passing the style directly:
+  `className={css({ backgroundColor: "var(--epods--color-brand-red)" })}`
+
 ### Documentation
 
 To document and showcase how the components work, we use [Storybook v6](https://storybook.js.org/) and its plugins. As it's common, the configuration is inside the `.storybook` folder. For legacy reasons, at the moment of writing this document, the `.stroybook` is within the `lib-epods-react-components` package. In the config you will find the addons used, highlighting the use of:
