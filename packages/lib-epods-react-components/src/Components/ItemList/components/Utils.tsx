@@ -10,7 +10,7 @@ export const useSelectHandler = (customConfig = {}) => {
   };
   const [selectedOption, setSelectedOption] = useState<string[]>([]);
 
-  const onClickHandler = (id) => {
+  const onClickHandler = (id, callback) => {
     // codition for multi select
     if (config.isMulti) {
       // Nested options
@@ -19,8 +19,10 @@ export const useSelectHandler = (customConfig = {}) => {
         if (index > -1) {
           selectedOption.splice(index, 1);
           setSelectedOption([...selectedOption]);
+          callback && callback([...selectedOption])
         } else {
           setSelectedOption([...id]);
+          callback && callback([...id])
         }
         // Single options
       } else {
@@ -28,8 +30,10 @@ export const useSelectHandler = (customConfig = {}) => {
         if (index > -1) {
           selectedOption.splice(index, 1);
           setSelectedOption([...selectedOption]);
+          callback && callback([...selectedOption])
         } else {
           setSelectedOption([...selectedOption, id]);
+          callback && callback([...selectedOption, id])
         }
       }
     } else {
@@ -42,15 +46,19 @@ export const useSelectHandler = (customConfig = {}) => {
           if (index > -1) {
             selectedOption.splice(index, 1);
             setSelectedOption([...selectedOption]);
+            callback && callback([...selectedOption])
           } else {
             setSelectedOption([id]);
+            callback && callback([id])
           }
         }
       } else {
         if (id.constructor.name == 'Array') {
           setSelectedOption(id);
+          callback && callback([id])
         } else {
           setSelectedOption([id]);
+          callback && callback([id])
         }
       }
     }
