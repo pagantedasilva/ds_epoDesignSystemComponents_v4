@@ -19,6 +19,10 @@ export interface ISharedOwnProps {
    */
   globalMenu?: ReactNode | boolean;
   /**
+   * 
+   */
+  hamburgerMenu?: ReactNode;
+  /**
    * Defines the onClick event for menu
    */
   onClickGlobalMenu?: (event: MouseEvent) => void;
