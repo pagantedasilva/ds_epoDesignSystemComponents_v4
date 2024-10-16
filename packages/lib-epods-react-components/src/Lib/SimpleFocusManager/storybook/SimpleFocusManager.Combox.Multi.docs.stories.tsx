@@ -32,36 +32,17 @@ export default {
 	},
 };
 
-const CheckboxOn = styled<'span', { ishighlighted }>('span', ({ ishighlighted }: any) => {
+const CheckboxBox = styled<'span', { ishighlighted }>('span', ({ ishighlighted }: any) => {
 	return {
 	  display: 'flex',
-	  height: '18px',
-	  width: '18px',
+	  height: '16px',
+	  width: '16px',
 	  ...borderColor('var(--epods--color-bluegrey-500)'),
 	  borderWidth: '1px',
 	  borderStyle: 'solid',
 	  boxShadow: 'none',
 	  borderRadius: 'var(--epods--border-radius)',
-	  backgroundColor: 'var(--epods--color-bg-primary)',
-	 // backgroundColor: ishighlighted ? 'var(--epods--color-bg-primary-hover)' : 'var(--epods--color-bg-primary)',
-	  marginRight: '8px',
-	  paddingLeft: '0px',
-	};
-  });
-  
-  const CheckboxOff = styled<'span', { ishighlighted }>('span', ({ ishighlighted }: any) => {
-	return {
-	  display: 'flex',
-	  height: '18px',
-	  width: '18px',
-	  ...borderColor('var(--epods--color-bluegrey-500)'),
-	  borderWidth: '1px',
-	  borderStyle: 'solid',
-	  boxShadow: 'white 0px 0px 0px 2px inset',
-	  borderRadius: 'var(--epods--border-radius)',
-	//   backgroundColor: ishighlighted
-	// 	? 'var(--epods--color-bg-inactive-boxes-hover)'
-	// 	: 'var(--epods--color-bg-inactive-boxes)',
+	  backgroundColor: ishighlighted ? 'var(--epods--color-bg-primary)' : 'transparent',
 	  marginRight: '8px',
 	  paddingLeft: '0px',
 	};
@@ -116,12 +97,10 @@ export const ComboBoxMulti = () => {
 	const { handleKeyDown, focusFirst, setupParent, inputRef } = useSimpleFocusManager();
 	const { handleOnSearch, itemResults, Highlighter, setQuery, query } = useHighlighterFilter(items, ['label']);
 	const { selectedOption, setSelectedOption, onClickHandler } = useSelectHandler({ isMulti: true });
-	const [chevron, setChevron] = React.useState('keyboard_arrow_down');
 	const [isSelectAll, setIsSelectAll] = React.useState(false);
 	const [allSelected, setAllSelected] = React.useState(false);
 	const [isAutoSave, setIsAutoSave] = React.useState(false);
 	const dropdownRef = React.useRef<any>();
-	const selectAllRef = React.useRef<any>();
 	const autoSaveRef = React.useRef<any>();
 	const saveRef = React.useRef<any>();
 	const [savedOptions, setSavedOptions] = React.useState<any>([]);
@@ -136,11 +115,6 @@ export const ComboBoxMulti = () => {
 			setSavedOptions(selectedOption)
 		}
 	}, [isAutoSave])
-
-	React.useEffect(() => {
-		console.log("selectedOption", selectedOption)
-		isAutoSave && setSavedOptions(selectedOption)
-	}, [selectedOption])
 
 	const handleSelectAll = () => {
 		if (allSelected) {
@@ -175,10 +149,12 @@ export const ComboBoxMulti = () => {
 					onClickOutside={() => {
 						setOpen(false);
 						setQuery("");
+						!isAutoSave && setSelectedOption(savedOptions)
 					}}
 					onEsc={() => {
 						setOpen(false);
 						setQuery("");
+						!isAutoSave && setSelectedOption(savedOptions)
 					}}
 					
 					placement="bottomLeft"
@@ -191,8 +167,14 @@ export const ComboBoxMulti = () => {
 						} as any,
 					)}
 					onClick={() => {
-						setOpen(!isOpen);
-						focusFirst();
+						if (isOpen){
+							!isAutoSave && setSelectedOption(savedOptions)
+						}
+						setOpen(true) 
+					}}
+					
+					onFocus={() => {
+						setOpen(true) 
 					}}
 					content={
 						<div className={css({width: dropdownRef.current ? dropdownRef.current.clientWidth + 'px' : '300px'})}>
@@ -208,10 +190,10 @@ export const ComboBoxMulti = () => {
 								disableClearTooltip
 								onFocus={() => {
 									setOpen(true) // Needed?
+									inputRef.current.children[0].select();
 								}}
 								onClick={(e) => {
 									e.stopPropagation();
-
 									inputRef.current.children[0].select();
 								}}
 								onChange={(e) => {
@@ -237,12 +219,6 @@ export const ComboBoxMulti = () => {
 													e.preventDefault();
 													focusFirst();
 												}
-												// Escape
-												/* if (e.keyCode === 27) {
-													e.preventDefault();
-													e.stopPropagation();
-													setQuery("");
-												} */
 											},
 										},
 									},
@@ -250,54 +226,29 @@ export const ComboBoxMulti = () => {
 								autoComplete="off"
 								aria-autocomplete="none"
 							/>
-							{query != "" &&
-								<div className="px-s2"
-									onKeyDown={(e) => {
-										// Arrow left
-										if (e.keyCode === 37) {
-											e.preventDefault();
-											inputRef.current.children[0].focus();
-											inputRef.current.children[0].select();
-											//inputRef.current.focus();
-										}
-										// Arrow right
-										if (e.keyCode === 39) {
-											e.preventDefault();
-											focusFirst();
-										}
-									}}>
-									<Checkbox ref={selectAllRef} checked={allSelected} onChange={() => { handleSelectAll(); setAllSelected(!isSelectAll) }}><b>Select all</b></Checkbox>
-								</div>
-							}
 							<div className="pt-xs" {...setupParent()}
 								onKeyDown={(e) => {
 									// Arrow left
 									if (e.keyCode === 37) {
 										e.preventDefault();
-										//focus checkbox
 										if (query == "") {
 											inputRef.current.children[0].focus();
 										} else {
-											selectAllRef.current.inputRef.current.focus();
+											inputRef.current.children[0].focus();
+											inputRef.current.children[0].select();
 										}
-										//inputRef.current.focus();
 									}
 									// Arrow right
 									if (e.keyCode === 39) {
 										e.preventDefault();
 										autoSaveRef.current.inputRef.current.focus();
-										//focusFirst();
-										// focus footer
 									}
 								}}>
-
 								{itemResults.map((item, index) => {
 									return (
 										<Item
-											//key={item.id}
 											key={index + 1} //{item.id}
 											id={item.id}
-											//id={index + 1} //{item.id}
 											label={
 												<Highlighter
 													highlightClassName={css({
@@ -313,21 +264,18 @@ export const ComboBoxMulti = () => {
 											}
 											iconSize="18px"
 											icon={selectedOption.find((s) => s == item.id)
-												? <CheckboxOn ishighlighted/> //<Checkbox readOnly disabled checked className="mr-s" />
-												: <CheckboxOff ishighlighted/> //<Checkbox readOnly disabled className="mr-s" />
+												? <CheckboxBox ishighlighted={true}>
+													<MIcon icon="check" color="var(--epods--color-text-inverted)" size="14px" />
+												</CheckboxBox>
+												: <CheckboxBox ishighlighted={false}/>
 											}
-											//icon={selectedOption.find((s) => s == index + 1) ? 'check_box' : 'check_box_outline_blank'}
 											actions={item.actions}
 											disabled={item.disabled}
 											selected={selectedOption.find((s) => s == item.id)}
-											//selected={selectedOption.find((s) => s == index + 1)}
 											mainButtonProps={{
 												onClick: () => {
-													onClickHandler(item.id)
+													onClickHandler(item.id, (data) => {isAutoSave && setSavedOptions(data)})
 													setAllSelected(checkAllSelected())
-													//isAutoSave && setSavedOptions(selectedOption)
-													//onClickHandler(index + 1);
-													//setQuery("");
 												},
 												onKeyDown: (e) => {
 													// Ctrl + A
@@ -347,14 +295,12 @@ export const ComboBoxMulti = () => {
 							</div>
 							<hr className="my-m" />
 							<div className="d-flex justify-content-between px-m pb-m">
-
 								<div
 									onKeyDown={(e) => {
 										// Arrow left
 										if (e.keyCode === 37) {
 											e.preventDefault();
 											focusFirst();
-											//inputRef.current.focus();
 										}
 										// Arrow right
 										if (e.keyCode === 39) {
@@ -371,7 +317,6 @@ export const ComboBoxMulti = () => {
 										if (e.keyCode === 37) {
 											e.preventDefault();
 											autoSaveRef.current.inputRef.current.focus();
-											//inputRef.current.focus();
 										}
 									}}>
 									<Button ref={saveRef} theme="primary" disabled={isAutoSave} onClick={() => {
@@ -387,11 +332,10 @@ export const ComboBoxMulti = () => {
 				>
 					<Button
 						className={`w-100 justify-content-between text-primary bg 
-							${css(chevron == 'keyboard_arrow_up' ? focusRingOutline : {})} 
+							${css(isOpen ? focusRingOutline : {})} 
 							${css({ ':focus': { ...focusRingOutline, boxShadow: 'none !important' } })}`}
 						theme="tertiary"
-						iconAfter={chevron}
-
+						iconAfter={isOpen ? 'keyboard_arrow_up' : 'keyboard_arrow_down'}
 						onKeyDown={(e) => {
 							if (e.keyCode === 40) {
 								e.preventDefault();
@@ -405,12 +349,7 @@ export const ComboBoxMulti = () => {
 							<Badge>{savedOptions.length}</Badge>
 						</div>
 					</Button>
-
 				</Popover>
-
-
-
-
 			</div>
 		</>
 	);
