@@ -7,7 +7,6 @@ import sass from 'rollup-plugin-sass';
 import typescript from 'rollup-plugin-typescript2';
 import { iconsBarrel } from './rollup.barrel.icons.ts';
 
-var external = require('@yelo/rollup-node-external');
 const clear = require('rollup-plugin-clear');
 const distFolder = 'lib';
 
@@ -22,7 +21,6 @@ export default [
         sourcemap: false,
       },
     ],
-    external: external(),
     preserveModules: true,
     plugins: [
       peerDepsExternal(),

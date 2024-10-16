@@ -11,24 +11,20 @@
   },
   "types": "lib/index.d.ts",
   "dependencies": {
-    "@epo/epods-react-components": "*"
+    "@epo/epods-react-components": "*",
+    "@epo/epods-svg-icons": "*"
   },
   "peerDependencies": {},
   "scripts": {
     "build-css": "rollup --config config-files/rollup-css-only.config.js",
     "build-prod": "rollup --config config-files/rollup.config.js",
     "test": "jest --coverage --verbose --env=jsdom --passWithNoTests --no-watchman --maxWorkers=5 --coverage",
-    "test-u": "npm test -- -u",
-    "test:single": "jest Header-next --verbose --env=jsdom --passWithNoTests --updateSnapshot",
-    "test:snapshot": "jest --coverage --env=jsdom --passWithNoTests --no-watchman --maxWorkers=5 --updateSnapshot",
+    "test:single": "npm_config_testname=$npm_config_testname jest \"$npm_config_testname*.test.tsx\" --verbose --env=jsdom --passWithNoTests",
+    "test:snapshot": "jest --coverage --env=jsdom --passWithNoTests --updateSnapshot",
     "test:watch": "jest --coverage --env=jsdom --passWithNoTests --watch",
     "storybook": "start-storybook",
-    "storybook-docs": "start-storybook  --docs",
     "build-storybook": "build-storybook  -c .storybook -o .out",
-    "build-storybook-docs": "build-storybook --docs",
-    "prepublishOnly": "npm run build-prod",
-    "lint": "eslint ./src/Components/Datepicker/** --color --quiet --fix",
-    "tsc": "tsc"
+    "prepublishOnly": "npm run build-prod"
   },
   "eslintConfig": {
     "extends": "react-app"

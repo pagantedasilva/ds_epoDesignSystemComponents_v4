@@ -30,6 +30,7 @@ export const StatefulPanel = ({
   return (
     <BaseStatefulPanel
       {...props}
+      initialState={{expanded: !!expanded}}
       hideShadow
       overrides={
         props.overrides

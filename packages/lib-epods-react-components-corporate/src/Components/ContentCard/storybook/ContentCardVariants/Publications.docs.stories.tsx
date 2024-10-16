@@ -1,5 +1,5 @@
-import { BookOpenVariant } from '@epo/epods-react-components/lib/Icons/BookOpenVariant';
-import { ThumbUp } from '@epo/epods-react-components/lib/Icons/ThumbUp';
+import { BookOpenVariant } from '@epo/epods-svg-icons/lib/Icons/BookOpenVariant';
+import { ThumbUp } from '@epo/epods-svg-icons/lib/Icons/ThumbUp';
 import { MIcon } from '@epo/epods-react-components/lib/Components/Icon';
 import { Implode } from '@epo/epods-react-components/lib/Components/Implode';
 import React from 'react';

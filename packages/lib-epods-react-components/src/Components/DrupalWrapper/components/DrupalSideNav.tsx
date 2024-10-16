@@ -1,4 +1,4 @@
-import React, { SyntheticEvent, useCallback, useMemo, useState } from 'react';
+import React, { SyntheticEvent, useCallback, useEffect, useMemo, useState } from 'react';
 import { ArrowDirection, FocusManager } from '../../../Lib/FocusManager';
 import { useStyletron } from '../../../Themes';
 import { Button } from '../../Button';
@@ -21,13 +21,46 @@ export const DrupalSideNav = ({ sideNavigation, root }: { sideNavigation: TSideN
   }, []);
 
   const displayRootMenu = useCallback(
-    (e: SyntheticEvent<HTMLButtonElement, Event>) => {
-      e.stopPropagation();
+    (e?: SyntheticEvent<HTMLButtonElement, Event>) => {
+      e?.stopPropagation();
       setItems(navigationItems);
       setIsNestedItem(false);
     },
     [navigationItems]
   );
+
+  // This function finds the path to the active item in the navigation tree
+  const findActiveItemPath = useCallback(
+    (items: SideNavItem[], path: number[] = []): number[] | undefined => {
+      for (let i = 0; i < items.length; i++) {
+        const item = items[i];
+        // If the current item is the active item, return the path to it
+        if (item.id === activeItemId) {
+          return [...path, i];
+        }
+        // If the current item has nested items, recursively search them
+        if (item.items) {
+          const nestedPath = findActiveItemPath(item.items, [...path, i]);
+          // If a path is found in the nested items, return it
+          if (nestedPath) {
+            return nestedPath;
+          }
+        }
+      }
+      // If no active item is found, return undefined
+      return undefined;
+    },
+    [activeItemId]
+  );
+
+  useEffect(() => {
+    const activePath = findActiveItemPath(navigationItems);
+    if (activePath) {
+      // Navigation only can have two levels for now (root and children)
+      activePath.length > 1 ? displayNestedMenu(activePath[0]) : displayRootMenu();
+    }
+  }, [navigationItems, findActiveItemPath, displayNestedMenu]);
+
   const SidebarItems = useCallback(
     () => (
       <>
@@ -69,10 +102,13 @@ export const DrupalSideNav = ({ sideNavigation, root }: { sideNavigation: TSideN
 
   return (
     <div
-      className={css({
-        width: '244px',
-        backgroundColor: '#EEEFF2',
-      })}
+      className={
+        'scrollable-y ' +
+        css({
+          width: '244px',
+          backgroundColor: '#EEEFF2',
+        })
+      }
     >
       <FocusManager
         direction={ArrowDirection.UpDown}

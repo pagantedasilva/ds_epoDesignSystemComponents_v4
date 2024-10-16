@@ -2,9 +2,7 @@
 
 ## System design: - Interface definition / API reference, links to service Swagger pages
 
-Explain folder structure of monorepo & package scripts...? Add docs on how it works?
-
-- Explicar cada paquete del monorepo
+Missing corporate
 
 ## Infrastructure view: - List of environments
 
@@ -36,39 +34,14 @@ Explain folder structure of monorepo & package scripts...? Add docs on how it wo
 - [GitHub Pages](https://pages.git.epo.org/design-system/ds_epoDesignSystemComponents_vite/?path=/story/basics-button--playground-lite)
 - [Sonarqube](https://sonarqube.internal.epo.org/dashboard?id=des:epo-design-system-vite)
 
-### Tools used
-
-Libraries? Bundlers? ...???
-
-### XXX CI/CD
-
-GH actions (Explain actions & Branch protection) (Contactos y personas de referencia)
-
-### etc
-
-How to use icon script || Axe linter || What else? (nespresso?)
-
-### XXX Guide for setting up Development Environment
-
-README
-
-### XXX Guide for performing Deployments and Releases
-
-GH action & GAR url
-
-## Operation manuals/HOWTOs: - Logging & monitoring (how/where to check logs, etc)
-
-Logs & monitoring -> GH & GH actions
-
 #### Other information (Open text)
 
 - Microfrontend explanation videos (Annex)
 - Audit template for projects
-- Open doors & recurring meeting
-- Seed with MFE (not oficial repo) *IONUT*
-- Newer seed unestable seed *FLORINEL & NIKOS*
-- Flexlayout repo *MANU & WALTER*
-- Extract Drupal docs => (CSS vars structure, etc.) *Developers page on Drupal*
+- Seed with MFE (not oficial repo) _IONUT_
+- Newer seed unestable seed _FLORINEL & NIKOS_
+- Flexlayout repo _MANU & WALTER_
+- Extract Drupal docs => (CSS vars structure, etc.) _Developers page on Drupal_
 - Introduccion a BaseWeb & Primereact
 - Matomo
 - How do sprints go
