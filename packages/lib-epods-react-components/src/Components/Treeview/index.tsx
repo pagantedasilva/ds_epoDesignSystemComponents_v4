@@ -119,6 +119,7 @@ export {
   LabelIcon,
   LinkLabel,
   TreeItem,
+  TreeItemPhantom,
   TreeItemElement,
 } from './viewTreeItem';
 export { flattenTree, propagateSelectChange };
