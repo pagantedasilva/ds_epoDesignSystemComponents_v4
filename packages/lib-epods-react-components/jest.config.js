@@ -5,7 +5,6 @@ const TEST_COMPONENTS_REVIEW = [
   '/src/Components/Drag-and-drop',
   '/src/Components/Drag-and-drop-v2',
   '/src/Components/Drag-and-drop-v3',
-  // '/src/Components/File-number-input',
   '/src/Components/List',
   '/src/Components/SessionTabs',
   '/src/Components/Time-picker',
@@ -68,10 +67,6 @@ const config = {
     '/src/Components/Implode',
     '/src/Components/Item',
     '/src/Components/ItemList',
-    // Definition changing
-    '/src/Components/History',
-    '/src/Components/History-v2',
-    '/src/Components/History-v3',
   ],
   reporters: [
     'default',
