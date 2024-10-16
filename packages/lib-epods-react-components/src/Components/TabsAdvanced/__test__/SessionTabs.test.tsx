@@ -279,7 +279,6 @@ describe('TabsAdvanced component', () => {
     const { container } = render(<SessionTabsComponent />);
     expect(screen.getByTestId('session-tabs-list').textContent).toBe('Tab 1 Tab 2 Tab 3 ');
     const tabs = screen.queryAllByTestId(TAB_ITEM_TEST_ID);
-    // console.log("TAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABS", tabs)
     fireEvent.contextMenu(tabs[0]);
     // expect(screen.getByLabelText('Clone')).toBeInTheDocument(); // TODO: Fix test
     // console.log(container.querySelector('[aria-label="Menu"]')?.parentElement?.outerHTML);

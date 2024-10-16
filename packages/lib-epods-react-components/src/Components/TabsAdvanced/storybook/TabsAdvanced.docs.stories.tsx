@@ -84,30 +84,6 @@ export default {
     allowDnd: true,
     dropdownOptions: defaultTabOptions,
     contextMenuOptions: defaultTabOptions,
-    items: [
-      {
-        id: '0',
-        name: 'Test tab 1',
-        editName: (newName) => {
-          handleNameChange(newName, '0');
-        },
-      },
-      {
-        id: '1',
-        name: 'Test tab 2',
-        editName: (newName) => {
-          handleNameChange(newName, '1');
-        },
-      },
-      {
-        id: '2',
-        name: 'Test tab 3',
-        editName: (newName) => {
-          handleNameChange(newName, '2');
-        },
-        popoverOptions: [{ label: 'Option 1', icon: false, id: 'option-1', actionId: 'option-1' }],
-      },
-    ],
     phantomTabs: false,
     size: 'default',
     contextMenuOnlyOnActive: false,
@@ -158,7 +134,7 @@ export const PlaygroundLite = (args: any) => {
   const proceduralTabs: ITabItem[] = Array.from({ length: numTabs }, (_, index) => ({
     id: index.toString(),
     name: `Test tab ${index + 1}`,
-    editName: (newName) => {
+    editName: (newName: string) => {
       handleNameChange(newName, index.toString());
     },
     disabled: index === 2,
@@ -192,14 +168,19 @@ export const PlaygroundLite = (args: any) => {
         const selectedTab = tabs.find((tab) => tab.id === tabId);
         const selectedTabIndex = tabs.findIndex((tab) => tab.id === tabId);
         if (selectedTab) {
+          const clonnedTabId = (tabs.length + 1).toString()
           const newTab = {
-            id: (tabs.length + 1).toString(),
+            id: clonnedTabId,
             name: selectedTab.name,
-            editName: (newName: any) => { },
+            editName: (newName: string) => {
+              handleNameChange(newName, clonnedTabId);
+            },
             disabled: false,
           };
-
-          const tabsCopy = JSON.parse(JSON.stringify(tabs));
+          const tabsCopy = tabs.map((tab) => ({
+            ...tab,
+            editName: tab.editName,
+          }));
           tabsCopy.splice(selectedTabIndex + 1, 0, newTab);
           setTabs(tabsCopy);
         }
@@ -223,7 +204,7 @@ export const PlaygroundLite = (args: any) => {
     const newTab = {
       id: id,
       name: `Test tab ${id}`,
-      editName: (newName) => {
+      editName: (newName: string) => {
         handleNameChange(newName, id);
       },
       disabled: false,

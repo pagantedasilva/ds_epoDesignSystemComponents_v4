@@ -1,5 +1,5 @@
 export interface ITabItem {
-  id: string | number;
+  id: string | number; // TODO: set string or number
   name: string;
   disabled?: boolean;
   editName: (newName: string) => void;
