@@ -1,9 +1,10 @@
 import React, { useState } from 'react';
 import { ResponsiveLayout, ResponsiveLayoutProps } from './ResponsiveLayout/index';
-import { Button } from '../../Components/index';
+import { Button } from '../../Components/Button';
+import { Link } from '../../Components/Link';
 
 export default {
-  title: 'CssTemplate/ResponsiveTemplate',
+  title: 'CssFramework/Layout/Templates',
   component: ResponsiveLayout,
   argTypes: {
     headerTitle: {
@@ -43,18 +44,20 @@ const Template = () => {
         sideBarContent={
           <div style={{ height: '4000px' }}>
             <p className="mt-0 ">This is the sidebar</p>
+            <hr />
+            <p className="text-semibold">Check the full code of this example in <Link target="_blank" href="https://git.epo.org/design-system/ds_epoDesignSystemComponents_v4/tree/develop/packages/lib-epods-react-components/src/Pages/CssTemplates">GitHub</Link></p>
           </div>
         }
         primaryContent={
-          <div style={{ height: '4000px' }}>
+          <div style={{ height: '4000px' }} className="border border-dashed border-light">
             <p className="mt-0 ">This is the primary content</p>
-            <Button onClick={() => setContent('sideContent')}>Move to secondary content</Button>
+            <Button className="d-sm-block d-ls-none" onClick={() => setContent('sideContent')}>Move to secondary content</Button>
           </div>
         }
         secondaryContent={
-          <div style={{ height: '4000px' }}>
+          <div style={{ height: '4000px' }} className="border border-dashed border-light">
             <p className="mt-0 ">This is the secondary content</p>
-            <Button onClick={() => setContent('content')}>Move to primary content</Button>
+            <Button className="d-sm-block d-ls-none" onClick={() => setContent('content')}>Move to primary content</Button>
           </div>
         }
         changeContent={content}
