@@ -36,6 +36,34 @@ export const TreeItem = styled<any, 'div', typeof Theme>('div', ({ ...props }: a
   } as any;
 });
 
+export const TreeItemPhantom = styled<any, 'div', typeof Theme>('div', ({ ...props }: any) => {
+  const verticalPadding =
+    props.size && props.size !== 'default'
+      ? `calc(var(--epods--treeview-${props.size}-item-padding-v) / 2)`
+      : 'calc(var(--epods--treeview-item-padding-v) / 2)';
+      const horizontalPadding =
+        props.size && props.size !== 'default'
+          ? `var(--epods--treeview-${props.size}-item-padding-h)`
+          : 'var(--epods--treeview-item-padding-h)';
+  return {
+    display: 'flex',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    opacity: props.disabled ? 0.5 : 1,
+    ...paddingSize(verticalPadding, '0', verticalPadding, horizontalPadding),
+    marginTop: verticalPadding,
+    marginBottom: verticalPadding,
+    fontFamily: 'var(--epods--font-base-semibold)',
+    cursor: 'pointer',
+    color: 'var(--epods--color-text-primary)',
+    backgroundColor: 'var(--epods--color-bg-transparent) !important',
+    borderRightWidth: '0',
+    ':hover': {
+      backgroundColor: 'var(--epods--color-bg-hover)',
+    },
+  } as any;
+});
+
 export const TreeItemElement = styled<any, 'div', typeof Theme>('div', () => {
   return {
     marginRight: 'var(--epods--space-inset-s)',
@@ -154,37 +182,25 @@ export const LabelArrow = ({ isOpen, isBranch, onClick, indentation }: any) => {
         },
       }
     : {};
-  return isOpen ? (
+  return (
     <MIcon
-      icon="keyboard_arrow_down"
+      icon={isOpen ? "keyboard_arrow_down" : "keyboard_arrow_right" }
       size="18px"
-      title="arrow_down"
+      title={isOpen ? "arrow_down": "arrow_right" }
       color="var(--epods--color-text-ds-blue)"
       className={
         'mr-s ' + onClick &&
         css({
           ':hover': { backgroundColor: 'var(--epods--color-text-inverted)' },
           marginRight: 'var(--epods--space-inset-s)',
+          padding: '3px',
+          borderRadius: '4px',
+          lineHeight: '18px'
         })
       }
       {...clickProps}
     ></MIcon>
-  ) : (
-    <MIcon
-      icon="keyboard_arrow_right"
-      size="18px"
-      title="arrow_right"
-      color="var(--epods--color-text-ds-blue)"
-      className={
-        'mr-s ' + onClick &&
-        css({
-          ':hover': { backgroundColor: 'var(--epods--color-text-inverted)' },
-          marginRight: 'var(--epods--space-inset-s)',
-        })
-      }
-      {...clickProps}
-    ></MIcon>
-  );
+  ) 
 };
 
 export const LabelCheckBox = ({ variant, ...rest }: any) => {
