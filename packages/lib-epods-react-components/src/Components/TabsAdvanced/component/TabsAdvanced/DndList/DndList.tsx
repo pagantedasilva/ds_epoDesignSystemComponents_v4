@@ -25,10 +25,10 @@ import { restrictToHorizontalAxis } from '@dnd-kit/modifiers';
 import { CSS } from '@dnd-kit/utilities';
 import { useContextMenu } from '../../../../Contextmenu-next';
 import { FloatingContextMenu } from '../../../../Floating-ui/Components/FloatingDropdownMenu';
-import { ITabItem, ITabItemExtended, DndListProps } from '../../../types'
+import { ITabItem, DndListProps, DndItemProps } from '../../../types'
 import { TEST_ID, DND_ACTIVATION_DISTANCE, SCREEN_READER_INSTRUCTIONS, FIRST_TAB_INDEX, LAST_TAB_INDEX, RENAME_ACTION } from '../../../constants';
 import { uListStyles, listItemStyles } from '../../../styles';
-import { findIndexes, findActiveItemAndIndex, getProcessedOptions } from '../../../utils';
+import { findIndexes, findItemAndIndexById, getProcessedOptions } from '../../../utils';
 
 
 export const DndList = (props: DndListProps) => {
@@ -38,7 +38,7 @@ export const DndList = (props: DndListProps) => {
     updateNavState,
   } = props;
 
-  const [activeDndItem, setActiveDndItem] = useState<ITabItemExtended | undefined>(undefined);
+  const [activeDndItem, setActiveDndItem] = useState<ITabItem | undefined>(undefined);
 
   const tabsContext = useContext(TabsContext);
 
@@ -88,8 +88,8 @@ export const DndList = (props: DndListProps) => {
       activeElement.blur();
     }
     const activeDndId = event.active.id
-    const { activeItem, activeItemIndex } = findActiveItemAndIndex(items, activeDndId);
-    setActiveDndItem({ ...activeItem, activeItemIndex });
+    const { item: activeItem, index } = findItemAndIndexById(items, activeDndId);
+    setActiveDndItem(activeItem);
   }
 
   const handleDragOver = (event) => {
@@ -197,10 +197,11 @@ export const DndList = (props: DndListProps) => {
   );
 
   function renderItem(id: UniqueIdentifier, isDragOverlay: boolean) {
-    const item = items?.find((dndItem: any) => dndItem.id === id);
+    const { item, index } = findItemAndIndexById(items, id);
     return (
       <DndItem
         key={id}
+        index={index}
         item={item}
         makeTabVisible={makeTabVisible}
         onContextMenu={handleContextMenu}
@@ -212,10 +213,11 @@ export const DndList = (props: DndListProps) => {
 
 const DndItem = ({
   item,
+  index,
   makeTabVisible,
   onContextMenu,
-  isDragOverlay = false,
-}) => {
+  isDragOverlay,
+}: DndItemProps) => {
 
   const tabsContext = useContext(TabsContext);
 
@@ -229,7 +231,7 @@ const DndItem = ({
     items,
   } = tabsContext || {};
 
-  const { id, isDisabled, index } = item;
+  const { id, disabled: isItemDisabled, } = item;
   const isActive = activeItemId === id;
   const tabIndex = index === 0 ? FIRST_TAB_INDEX : index == items.length - 1 ? LAST_TAB_INDEX : index
 
@@ -251,22 +253,22 @@ const DndItem = ({
     <li
       key={id}
       data-key={id}
-      className={css(listItemStyles(isDisabled))}
+      className={css(listItemStyles(isItemDisabled))}
       ref={setNodeRef}
       style={style}
       {...attributes}
       {...listeners}
       data-testid={`${TEST_ID}-list-item-${tabIndex}`}
-      tabIndex={!controlsOnDisabledTabs && isDisabled ? -1 : 0}
+      tabIndex={!controlsOnDisabledTabs && isItemDisabled ? -1 : 0}
       // TODO: Fix "aria-labelledby" and "aria-controls" accesibility issues
       // aria-controls={`tabpanel-${id}`}
       // aria-labelledby={`tab-${id}`}
       aria-roledescription={`sortable-tabpanel-${id}`}
       role="tab"
-      aria-disabled={isDisabled}
+      aria-disabled={isItemDisabled}
       aria-selected={isActive ? 'true' : 'false'}
       onKeyPress={(e) => {
-        if (e.key === 'Enter' && !item.disabled) {
+        if (e.key === 'Enter' && !isItemDisabled) {
           if (isActive) {
             setCurrentEditingTab(id);
             makeTabVisible();
@@ -280,6 +282,7 @@ const DndItem = ({
     >
       <TabItem
         item={item}
+        index={index}
         isDragging={isDragging}
         isDragOverlay={isDragOverlay}
         makeTabVisible={makeTabVisible}

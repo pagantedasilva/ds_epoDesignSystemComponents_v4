@@ -1,3 +1,4 @@
+import { UniqueIdentifier } from '@dnd-kit/core';
 import { ITabItem, ITabPopoverOption } from './types';
 
 /**
@@ -33,21 +34,21 @@ export function findIndexes(items: any[], activeId: any, overId: any): { oldInde
  *   const activeItemIndex = items.indexOf(activeDndId)
  * But it uses native JS loop operator for performance improvement
  */
-export function findActiveItemAndIndex(items: any[], activeDndId: any): { activeItem: any; activeItemIndex: number } {
-  let activeItem = null;
-  let activeItemIndex = -1;
+export function findItemAndIndexById(items: any[], itemId: UniqueIdentifier): { item: any; index: number } {
+  let item = null;
+  let itemIndex = -1;
 
   if (items) {
     for (let i = 0; i < items.length; i++) {
-      if (items[i].id === activeDndId) {
-        activeItem = items[i];
-        activeItemIndex = i;
+      if (items[i].id === itemId) {
+        item = items[i];
+        itemIndex = i;
         break;
       }
     }
   }
 
-  return { activeItem, activeItemIndex };
+  return { item: item, index: itemIndex };
 }
 
 export const getProcessedOptions = (

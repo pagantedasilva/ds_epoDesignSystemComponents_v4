@@ -36,8 +36,8 @@ const TabItem = (props: TabItemProps) => {
     className,
   } = tabsContext || {};
 
-  const { item, isDragging, isDragOverlay, makeTabVisible } = props
-  const { id, index, disabled } = item;
+  const { item, index, isDragging, isDragOverlay, makeTabVisible } = props
+  const { id, disabled } = item;
 
   const isActive = activeItemId === id;
   const isTabEditing = currentEditingTab === id;

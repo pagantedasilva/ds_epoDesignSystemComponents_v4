@@ -7,10 +7,6 @@ export interface ITabItem {
   appendPopoverOptions?: ITabPopoverOption[];
 }
 
-export interface ITabItemExtended extends ITabItem {
-  index: number;
-}
-
 export interface ITabPopoverOption {
   label: string;
   icon?: string | boolean;
@@ -58,39 +54,18 @@ export interface DndListProps {
   updateNavState: () => void;
 }
 
+export interface DndItemProps {
+  item: ITabItem;
+  index: number;
+  makeTabVisible: () => void;
+  onContextMenu: (e: any) => void;
+  isDragOverlay: boolean;
+}
+
 export interface TabItemProps {
-  item: ITabItemExtended;
+  item: ITabItem;
+  index: number;
   isDragging: boolean;
   isDragOverlay: boolean;
   makeTabVisible: () => void;
 }
-
-// export interface TabMenuButtonProps {
-//   name: string;
-//   isActive: boolean;
-//   isDisabled: boolean;
-//   isDragging: boolean;
-//   id: string;
-//   isTabEditing: boolean;
-//   dropdownOptions: any[];
-//   setTabEditing: (e: any) => void;
-//   handleClick: (e: React.MouseEvent) => void;
-//   handleInput: any;
-//   handleInputBlur: any;
-//   handleNameChange: any;
-//   inputRef: any;
-//   labelRef: any;
-//   tabRef: any;
-//   tabIndex: string | number;
-//   isDragOverlay: boolean;
-// }
-
-// export interface SessionTabProps {
-//   isActive: boolean;
-//   isDisabled: boolean;
-//   isDragging: boolean;
-//   onClick: (e) => void;
-//   children: JSX.Element | JSX.Element[];
-//   edit: boolean;
-//   isDragOverlay: boolean;
-// }

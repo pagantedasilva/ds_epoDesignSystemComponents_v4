@@ -60,9 +60,9 @@ export const uListStyles = (currentEditingTab: any, phantom: any): StyleObject =
     borderRight: `1px solid var(--epods--color-bg${!phantom && '-secondary'})`,
   };
 };
-export const listItemStyles = (isDisabled: any): StyleObject => {
+export const listItemStyles = (disabled: boolean | undefined): StyleObject => {
   return {
-    color: isDisabled ? 'var(--epods--color-text-tab-disabled)' : 'var(--epods--color-grey-950)',
+    color: disabled ? 'var(--epods--color-text-tab-disabled)' : 'var(--epods--color-grey-950)',
     listStyle: 'type: none',
     marginLeft: '0',
     textAlign: 'center',
@@ -78,7 +78,7 @@ export const listItemStyles = (isDisabled: any): StyleObject => {
 
 
 // TabMenuButton styles
-export const labelStyles = (truncateText: any): StyleObject => ({
+export const labelStyles = (truncateText: boolean | undefined): StyleObject => ({
   display: 'block',
   userSelect: 'none',
   overflow: 'hidden',
