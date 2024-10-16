@@ -41,4 +41,5 @@ import {Warning} from "@-icons/lib/Icons/Warning"
 /Nombre componente SVG
 <Warning  size="18px" color="red" />
 
-5. 
+5. Final checks
+lib/Icons/*/index2.js

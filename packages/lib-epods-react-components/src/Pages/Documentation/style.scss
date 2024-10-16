@@ -131,6 +131,11 @@ li {
     vertical-align: super;
     line-height: 0;
  }
+
+ img {
+   max-width: 100%;
+ }
+
  * {
       -webkit-print-color-adjust: exact;
  }
