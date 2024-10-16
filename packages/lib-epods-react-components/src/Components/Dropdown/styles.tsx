@@ -32,35 +32,35 @@ export const dropdownStatusStyle = (
 ) => {
   const focusCrtl = $isFocused
     ? {
-        backgroundColor: 'var(--epods--color-bg-input)',
-        //...focusRingNoGap,
-        //...borderColor('transparent !important'),
-        ':focus-within': {
-          ...borderColor('transparent !important'),
-          ...focusRingNoGap,
-        },
-      }
+      backgroundColor: 'var(--epods--color-bg-input)',
+      //...focusRingNoGap,
+      //...borderColor('transparent !important'),
+      ':focus-within': {
+        ...borderColor('transparent !important'),
+        ...focusRingNoGap,
+      },
+    }
     : {};
 
   const errorCrtl = $error
     ? {
-        backgroundColor: 'var(--epods--color-signal-error-bg)',
-        ...borderColor('var(--epods--color-signal-error-border)'),
-      }
+      backgroundColor: 'var(--epods--color-signal-error-bg)',
+      ...borderColor('var(--epods--color-signal-error-border)'),
+    }
     : {};
 
   const positiveCrtl = $positive
     ? {
-        backgroundColor: 'var(--epods--color-signal-success-bg)',
-        ...borderColor('var(--epods--color-signal-success-border)'),
-      }
+      backgroundColor: 'var(--epods--color-signal-success-bg)',
+      ...borderColor('var(--epods--color-signal-success-border)'),
+    }
     : {};
 
   const readonlyCtrl = readOnly
     ? {
-        backgroundColor: 'var(--epods--color-bg-input-readonly)',
-        ...borderColor('var(--epods--color-border)'),
-      }
+      backgroundColor: 'var(--epods--color-bg-input-readonly)',
+      ...borderColor('var(--epods--color-border)'),
+    }
     : {};
 
   const defaultCrtl = {
@@ -406,5 +406,6 @@ export const OptionLabel = styled('span', () => {
     whiteSpace: 'nowrap',
     overflow: 'hidden',
     textOverflow: 'ellipsis',
+    paddingLeft: '4px'
   };
 });
