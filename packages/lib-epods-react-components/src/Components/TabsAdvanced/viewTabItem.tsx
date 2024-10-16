@@ -12,7 +12,7 @@ import {
   inputFieldStyles,
   sessionTabStyles,
 } from './styles';
-import { SESS_TITLE_MAX_LEN, testId, RENAME_ACTION, DIRECTION_LEFT, DIRECTION_RIGHT } from './constants';
+import { SESS_TITLE_MAX_LEN, testId, RENAME_ACTION, DIRECTION_LEFT, DIRECTION_RIGHT, TAB_ITEM_TEST_ID } from './constants';
 import { getProcessedOptions } from './utils';
 import { TabItemProps } from './types';
 
@@ -109,7 +109,7 @@ const TabItem = (props: TabItemProps) => {
       onClick={handleClick}
       className={`${css(sessionTabStyles({ isActive, disabled, isDragging, isDragOverlay, phantom, theme, isTabEditing }))} ${className || ''}`}
       ref={tabRef}
-      data-testid="session-tabs-tab"
+      data-testid={TAB_ITEM_TEST_ID}
     >
       <div className={css(inputContainerStyles(size))} data-testid={`${testId}-input-container`}>
         {isTabEditing ? (

@@ -1,6 +1,6 @@
 // Jest Snapshot v1, https://goo.gl/fbAQLP
 
-exports[`SessionTabs component is rendered with default props 1`] = `
+exports[`TabsAdvanced component is rendered with default props 1`] = `
 <div
   class="p-m"
   data-testid="epo-tabs"
@@ -12,15 +12,15 @@ exports[`SessionTabs component is rendered with default props 1`] = `
       id="tabs-next-popover-mount-node"
     />
     <div
-      class="epo_ae epo_af epo_ag epo_ah epo_ai"
+      class="epo_ae epo_af epo_ag epo_ah"
       data-epo="epo-tabs-session-root-30x"
     >
       <div
-        class="epo_ae epo_aj epo_ak epo_al epo_am epo_an"
+        class="epo_ae epo_ai epo_aj epo_ak epo_al epo_am epo_an"
         data-epo="epo-tabs-session-tabs-30x"
       >
         <div
-          class="epo_ae epo_aj epo_ao epo_ap epo_aq epo_ar"
+          class="epo_ae epo_ai epo_ao epo_ap epo_aq"
           id="sessionsWrap"
         >
           <div
@@ -28,17 +28,17 @@ exports[`SessionTabs component is rendered with default props 1`] = `
             style="display: inline-block;"
           >
             <ul
+              class="epo_ai epo_ar epo_as epo_at epo_au epo_av epo_aw epo_ax epo_ay epo_az epo_b0 epo_b1"
               data-name="sessions"
               data-testid="session-tabs-list"
               role="tablist"
-              style="overflow: clip; height: 100%; display: inline-block; list-style-type: none; list-style-position: outside; margin: 0px; padding: 0px; white-space: nowrap; pointer-events: all;"
             >
               <li
                 aria-describedby="DndDescribedBy-0"
                 aria-disabled="false"
                 aria-roledescription="sortable-tabpanel-0"
                 aria-selected="false"
-                class="epo_av epo_aw epo_ax epo_ay epo_az epo_b0 epo_aj epo_b1 epo_b2"
+                class="epo_b2 epo_b3 epo_b4 epo_b5 epo_b6 epo_b7 epo_ai epo_b8 epo_b9"
                 data-key="0"
                 data-testid="session-tabs-list-item-first"
                 role="tab"
@@ -46,19 +46,51 @@ exports[`SessionTabs component is rendered with default props 1`] = `
                 tabindex="0"
               >
                 <div
-                  class="epo_am epo_bb epo_bc epo_ae epo_bd epo_be epo_bf epo_bg epo_bh epo_bi epo_bj epo_ba epo_bk epo_bl epo_at epo_bm epo_bn epo_bo epo_bp epo_bq epo_br epo_bs epo_bt epo_bu epo_bv epo_bw epo_bx epo_by"
+                  class="epo_am epo_ba epo_bb epo_ae epo_al epo_bc epo_bd epo_be epo_bf epo_bg epo_bh epo_bi epo_bj epo_bk epo_bl epo_bm epo_bn epo_bo epo_bp epo_bq epo_br epo_bs epo_bt epo_bu epo_bv epo_bw epo_bx epo_by "
                   data-testid="session-tabs-tab"
                 >
                   <div
-                    class="epo_b3 epo_b4 epo_b5 epo_b6 epo_b7"
+                    class="epo_bz epo_c0 epo_c1 epo_c2 epo_c3"
                     data-testid="session-tabs-menu-input-container"
                   >
                     <span
-                      class="epo_b8 epo_b9 epo_al epo_ba"
+                      class="epo_c4 epo_c5 epo_ak epo_bi"
                       data-testid="session-tabs-menu-input-label"
                     >
                       Tab 1
                     </span>
+                  </div>
+                  <div
+                    class="epo_c6 epo_c7"
+                  >
+                    <div
+                      aria-expanded="false"
+                      aria-haspopup="menu"
+                      aria-label="[object Object]"
+                      class="epo_cf epo_cg epo_av epo_as epo_ch epo_ci epo_cj epo_ck epo_cl"
+                      id="floating-ui-om2m2"
+                    >
+                      <button
+                        aria-label="Tab options"
+                        class="epo_c8 epo_c9 epo_ak epo_ca epo_cb epo_cc epo_cd epo_ce epo_cm epo_bc epo_al epo_cn epo_co epo_cp epo_cq epo_cr epo_cs epo_ct epo_cu epo_cv epo_cg epo_cw epo_cx epo_cy epo_cz epo_d0 epo_d1 epo_d2 epo_d3 epo_d4 epo_d5 epo_d6 epo_d7 epo_d8 epo_d9 epo_da epo_b4 epo_db epo_dc epo_dd epo_de epo_df epo_dg epo_dh epo_di epo_dj epo_dk epo_dl epo_dm epo_dn epo_do epo_dp epo_dq epo_cf epo_dr epo_ds epo_dt epo_du epo_dv epo_bi epo_dw epo_be epo_dx epo_aj epo_dy epo_dz epo_e0 epo_e1 epo_e2 epo_e3 epo_e4 epo_e5 epo_cd epo_ce epo_e6"
+                        data-baseweb="button"
+                        data-epo="epo-button-30x"
+                        data-size="compact"
+                        data-theme="tertiary-phantom"
+                        part="epo-button-30x"
+                        theme="tertiary-phantom"
+                      >
+                        <div
+                          class="epo_ae epo_dc epo_e7"
+                        >
+                          <i
+                            aria-hidden="false"
+                            class="undefined epo_e8 epo_e9 epo_ea epo_eb epo_ec epo_ed epo_ee epo_ef epo_e7 epo_ar epo-icons icon-more_vert"
+                          />
+                        </div>
+                         
+                      </button>
+                    </div>
                   </div>
                 </div>
               </li>
@@ -67,7 +99,7 @@ exports[`SessionTabs component is rendered with default props 1`] = `
                 aria-disabled="false"
                 aria-roledescription="sortable-tabpanel-1"
                 aria-selected="false"
-                class="epo_av epo_aw epo_ax epo_ay epo_az epo_b0 epo_aj epo_b1 epo_b2"
+                class="epo_b2 epo_b3 epo_b4 epo_b5 epo_b6 epo_b7 epo_ai epo_b8 epo_b9"
                 data-key="1"
                 data-testid="session-tabs-list-item-1"
                 role="tab"
@@ -75,19 +107,51 @@ exports[`SessionTabs component is rendered with default props 1`] = `
                 tabindex="0"
               >
                 <div
-                  class="epo_am epo_bb epo_bc epo_ae epo_bd epo_be epo_bf epo_bg epo_bh epo_bi epo_bj epo_ba epo_bk epo_bl epo_at epo_bm epo_bn epo_bo epo_bp epo_bq epo_br epo_bs epo_bt epo_bu epo_bv epo_bw epo_bx epo_by"
+                  class="epo_am epo_ba epo_bb epo_ae epo_al epo_bc epo_bd epo_be epo_bf epo_bg epo_bh epo_bi epo_bj epo_bk epo_bl epo_bm epo_bn epo_bo epo_bp epo_bq epo_br epo_bs epo_bt epo_bu epo_bv epo_bw epo_bx epo_by "
                   data-testid="session-tabs-tab"
                 >
                   <div
-                    class="epo_b3 epo_b4 epo_b5 epo_b6 epo_b7"
+                    class="epo_bz epo_c0 epo_c1 epo_c2 epo_c3"
                     data-testid="session-tabs-menu-input-container"
                   >
                     <span
-                      class="epo_b8 epo_b9 epo_al epo_ba"
+                      class="epo_c4 epo_c5 epo_ak epo_bi"
                       data-testid="session-tabs-menu-input-label"
                     >
                       Tab 2
                     </span>
+                  </div>
+                  <div
+                    class="epo_c6 epo_c7"
+                  >
+                    <div
+                      aria-expanded="false"
+                      aria-haspopup="menu"
+                      aria-label="[object Object]"
+                      class="epo_cf epo_cg epo_av epo_as epo_ch epo_ci epo_cj epo_ck epo_cl"
+                      id="floating-ui-kiej5"
+                    >
+                      <button
+                        aria-label="Tab options"
+                        class="epo_c8 epo_c9 epo_ak epo_ca epo_cb epo_cc epo_cd epo_ce epo_cm epo_bc epo_al epo_cn epo_co epo_cp epo_cq epo_cr epo_cs epo_ct epo_cu epo_cv epo_cg epo_cw epo_cx epo_cy epo_cz epo_d0 epo_d1 epo_d2 epo_d3 epo_d4 epo_d5 epo_d6 epo_d7 epo_d8 epo_d9 epo_da epo_b4 epo_db epo_dc epo_dd epo_de epo_df epo_dg epo_dh epo_di epo_dj epo_dk epo_dl epo_dm epo_dn epo_do epo_dp epo_dq epo_cf epo_dr epo_ds epo_dt epo_du epo_dv epo_bi epo_dw epo_be epo_dx epo_aj epo_dy epo_dz epo_e0 epo_e1 epo_e2 epo_e3 epo_e4 epo_e5 epo_cd epo_ce epo_e6"
+                        data-baseweb="button"
+                        data-epo="epo-button-30x"
+                        data-size="compact"
+                        data-theme="tertiary-phantom"
+                        part="epo-button-30x"
+                        theme="tertiary-phantom"
+                      >
+                        <div
+                          class="epo_ae epo_dc epo_e7"
+                        >
+                          <i
+                            aria-hidden="false"
+                            class="undefined epo_e8 epo_e9 epo_ea epo_eb epo_ec epo_ed epo_ee epo_ef epo_e7 epo_ar epo-icons icon-more_vert"
+                          />
+                        </div>
+                         
+                      </button>
+                    </div>
                   </div>
                 </div>
               </li>
@@ -96,7 +160,7 @@ exports[`SessionTabs component is rendered with default props 1`] = `
                 aria-disabled="true"
                 aria-roledescription="sortable-tabpanel-2"
                 aria-selected="false"
-                class="epo_bz epo_aw epo_ax epo_ay epo_az epo_b0 epo_aj epo_b1 epo_b2"
+                class="epo_eg epo_b3 epo_b4 epo_b5 epo_b6 epo_b7 epo_ai epo_b8 epo_b9"
                 data-key="2"
                 data-testid="session-tabs-list-item-last"
                 role="tab"
@@ -104,19 +168,51 @@ exports[`SessionTabs component is rendered with default props 1`] = `
                 tabindex="-1"
               >
                 <div
-                  class="epo_am epo_c0 epo_c1 epo_ae epo_bd epo_be epo_bf epo_bg epo_bh epo_bi epo_bj epo_ba epo_c2 epo_bl epo_at epo_bm epo_bn epo_bo epo_bp epo_bq epo_br epo_bs epo_bt epo_bu epo_bv epo_bw epo_bx epo_by"
+                  class="epo_am epo_eh epo_ei epo_ae epo_al epo_bc epo_bd epo_be epo_bf epo_bg epo_bh epo_bi epo_ej epo_bk epo_bl epo_bm epo_bn epo_bo epo_bp epo_bq epo_br epo_bs epo_bt epo_bu epo_bv epo_bw epo_bx epo_by "
                   data-testid="session-tabs-tab"
                 >
                   <div
-                    class="epo_b3 epo_b4 epo_b5 epo_b6 epo_b7"
+                    class="epo_bz epo_c0 epo_c1 epo_c2 epo_c3"
                     data-testid="session-tabs-menu-input-container"
                   >
                     <span
-                      class="epo_b8 epo_b9 epo_al epo_ba"
+                      class="epo_c4 epo_c5 epo_ak epo_bi"
                       data-testid="session-tabs-menu-input-label"
                     >
                       Tab 3
                     </span>
+                  </div>
+                  <div
+                    class="epo_c6 epo_c7"
+                  >
+                    <div
+                      aria-expanded="false"
+                      aria-haspopup="menu"
+                      aria-label="[object Object]"
+                      class="epo_cf epo_cg epo_av epo_as epo_ch epo_ci epo_cj epo_ck epo_cl"
+                      id="floating-ui-o8y68"
+                    >
+                      <button
+                        aria-label="Tab options"
+                        class="epo_c8 epo_c9 epo_ak epo_ca epo_cb epo_cc epo_cd epo_ce epo_cm epo_bc epo_al epo_cn epo_co epo_cp epo_cq epo_cr epo_cs epo_ct epo_cu epo_cv epo_cg epo_cw epo_cx epo_cy epo_cz epo_d0 epo_d1 epo_d2 epo_d3 epo_d4 epo_d5 epo_d6 epo_d7 epo_d8 epo_d9 epo_da epo_b4 epo_db epo_dc epo_dd epo_de epo_df epo_dg epo_dh epo_di epo_dj epo_dk epo_dl epo_dm epo_dn epo_do epo_dp epo_dq epo_cf epo_dr epo_ds epo_dt epo_du epo_dv epo_bi epo_dw epo_be epo_dx epo_aj epo_dy epo_dz epo_e0 epo_e1 epo_e2 epo_e3 epo_e4 epo_e5 epo_cd epo_ce epo_e6"
+                        data-baseweb="button"
+                        data-epo="epo-button-30x"
+                        data-size="compact"
+                        data-theme="tertiary-phantom"
+                        part="epo-button-30x"
+                        theme="tertiary-phantom"
+                      >
+                        <div
+                          class="epo_ae epo_dc epo_e7"
+                        >
+                          <i
+                            aria-hidden="false"
+                            class="undefined epo_e8 epo_e9 epo_ea epo_eb epo_ec epo_ed epo_ee epo_ef epo_e7 epo_ar epo-icons icon-more_vert"
+                          />
+                        </div>
+                         
+                      </button>
+                    </div>
                   </div>
                 </div>
               </li>
@@ -127,10 +223,10 @@ exports[`SessionTabs component is rendered with default props 1`] = `
             style="display: none;"
           >
             
-		  To pick up a sortable item, press the space bar.
-		  While sorting, use the arrow keys to move the item.
-		  Press space again to drop the item in its new position, or press escape to cancel.
-		
+	To pick up a sortable item, press the space bar.
+	While sorting, use the arrow keys to move the item.
+	Press space again to drop the item in its new position, or press escape to cancel.
+
           </div>
           <div
             aria-atomic="true"
@@ -142,15 +238,15 @@ exports[`SessionTabs component is rendered with default props 1`] = `
         </div>
       </div>
       <div
-        class="epo_as epo_at epo_au epo_am"
+        class="epo_ek epo_bl epo_ax epo_am"
         data-epo="epo-tabs-session-new-tab-30x"
       >
         <div
-          class="epo_bg epo_b9 epo_aj epo_ae epo_bd"
+          class="epo_be epo_c5 epo_ai epo_ae epo_al"
           data-testid="add-new-session-link-container"
         >
           <button
-            class="epo_c3 epo_be epo_bd epo_c4 epo_c5 epo_c6 epo_c7 epo_c8 epo_c9 epo_ca epo_cb epo_cc epo_ai epo_cd epo_ce epo_cf epo_cg epo_ch epo_ci epo_cj epo_ck epo_cl epo_cm epo_cn epo_co epo_cp epo_cq epo_cr epo_ax epo_cs epo_ct epo_cu epo_cv epo_cw epo_cx epo_cy epo_cz epo_d0 epo_d1 epo_d2 epo_d3 epo_d4 epo_d5 epo_d6 epo_d7 epo_d8 epo_d9 epo_da epo_db epo_dc epo_dd epo_ba epo_de epo_bg epo_df epo_ak epo_dg epo_dh epo_di epo_dj epo_dk epo_dl epo_dm epo_dn epo_do epo_dp epo_dq"
+            class="epo_cm epo_bc epo_al epo_cn epo_co epo_cp epo_cq epo_cr epo_cs epo_ct epo_cu epo_cv epo_cg epo_cw epo_cx epo_cy epo_cz epo_d0 epo_d1 epo_d2 epo_d3 epo_d4 epo_d5 epo_d6 epo_d7 epo_d8 epo_d9 epo_da epo_b4 epo_db epo_dc epo_dd epo_de epo_el epo_dg epo_em epo_di epo_dj epo_dk epo_dl epo_en epo_eo epo_ep epo_eq epo_dq epo_cf epo_dr epo_ds epo_dt epo_du epo_dv epo_bi epo_dw epo_be epo_er epo_aj epo_es epo_dz epo_e0 epo_e1 epo_e2 epo_e3 epo_e4 epo_e5 epo_cd epo_ce epo_e6"
             data-baseweb="button"
             data-epo="epo-button-30x"
             data-testid="add-new-session-link"
@@ -159,11 +255,11 @@ exports[`SessionTabs component is rendered with default props 1`] = `
             theme="tertiary-phantom"
           >
             <div
-              class="epo_ae epo_dr epo_ds"
+              class="epo_ae epo_et epo_e7"
             >
               <i
                 aria-hidden="false"
-                class="undefined epo_dt epo_du epo_dv epo_dw epo_dx epo_dy epo_dz epo_e0 epo_ds epo_e1 epo-icons icon-add"
+                class="undefined epo_e8 epo_e9 epo_ea epo_eb epo_ec epo_ed epo_ee epo_ef epo_e7 epo_ar epo-icons icon-add"
               />
             </div>
             New tab
@@ -179,7 +275,7 @@ exports[`SessionTabs component is rendered with default props 1`] = `
 </div>
 `;
 
-exports[`SessionTabs component should render with compact size 1`] = `
+exports[`TabsAdvanced component should render with compact size 1`] = `
 <div
   class="p-m"
   data-testid="epo-tabs"
@@ -191,15 +287,15 @@ exports[`SessionTabs component should render with compact size 1`] = `
       id="tabs-next-popover-mount-node"
     />
     <div
-      class="epo_ae epo_e4 epo_ag epo_ah epo_ai"
+      class="epo_ae epo_ew epo_ag epo_ah"
       data-epo="epo-tabs-session-root-30x"
     >
       <div
-        class="epo_ae epo_aj epo_ak epo_al epo_am epo_an"
+        class="epo_ae epo_ai epo_aj epo_ak epo_al epo_am epo_an"
         data-epo="epo-tabs-session-tabs-30x"
       >
         <div
-          class="epo_ae epo_aj epo_ao epo_ap epo_aq epo_ar"
+          class="epo_ae epo_ai epo_ao epo_ap epo_aq"
           id="sessionsWrap"
         >
           <div
@@ -207,17 +303,17 @@ exports[`SessionTabs component should render with compact size 1`] = `
             style="display: inline-block;"
           >
             <ul
+              class="epo_ai epo_ar epo_as epo_at epo_au epo_av epo_aw epo_ax epo_ay epo_az epo_b0 epo_b1"
               data-name="sessions"
               data-testid="session-tabs-list"
               role="tablist"
-              style="overflow: clip; height: 100%; display: inline-block; list-style-type: none; list-style-position: outside; margin: 0px; padding: 0px; white-space: nowrap; pointer-events: all;"
             >
               <li
                 aria-describedby="DndDescribedBy-2"
                 aria-disabled="false"
                 aria-roledescription="sortable-tabpanel-0"
                 aria-selected="false"
-                class="epo_av epo_aw epo_ax epo_ay epo_az epo_b0 epo_aj epo_b1 epo_b2"
+                class="epo_b2 epo_b3 epo_b4 epo_b5 epo_b6 epo_b7 epo_ai epo_b8 epo_b9"
                 data-key="0"
                 data-testid="session-tabs-list-item-first"
                 role="tab"
@@ -225,19 +321,51 @@ exports[`SessionTabs component should render with compact size 1`] = `
                 tabindex="0"
               >
                 <div
-                  class="epo_am epo_bb epo_bc epo_ae epo_bd epo_be epo_bf epo_bg epo_bh epo_bi epo_bj epo_ba epo_bk epo_bl epo_at epo_bm epo_bn epo_bo epo_bp epo_bq epo_br epo_bs epo_bt epo_bu epo_bv epo_bw epo_bx epo_by"
+                  class="epo_am epo_ba epo_bb epo_ae epo_al epo_bc epo_bd epo_be epo_bf epo_bg epo_bh epo_bi epo_bj epo_bk epo_bl epo_bm epo_bn epo_bo epo_bp epo_bq epo_br epo_bs epo_bt epo_bu epo_bv epo_bw epo_bx epo_by "
                   data-testid="session-tabs-tab"
                 >
                   <div
-                    class="epo_b3 epo_e3 epo_b5 epo_b6 epo_b7"
+                    class="epo_bz epo_ev epo_c1 epo_c2 epo_c3"
                     data-testid="session-tabs-menu-input-container"
                   >
                     <span
-                      class="epo_b8 epo_b9 epo_al epo_ba"
+                      class="epo_c4 epo_c5 epo_ak epo_bi"
                       data-testid="session-tabs-menu-input-label"
                     >
                       Tab 1
                     </span>
+                  </div>
+                  <div
+                    class="epo_c6 epo_c7"
+                  >
+                    <div
+                      aria-expanded="false"
+                      aria-haspopup="menu"
+                      aria-label="[object Object]"
+                      class="epo_cf epo_cg epo_av epo_as epo_ch epo_ci epo_cj epo_ck epo_cl"
+                      id="floating-ui-aa2m20"
+                    >
+                      <button
+                        aria-label="Tab options"
+                        class="epo_c8 epo_c9 epo_ak epo_ca epo_cb epo_cc epo_cd epo_ce epo_cm epo_bc epo_al epo_cn epo_co epo_cp epo_cq epo_cr epo_cs epo_ct epo_cu epo_cv epo_cg epo_cw epo_cx epo_cy epo_cz epo_d0 epo_d1 epo_d2 epo_d3 epo_d4 epo_d5 epo_d6 epo_d7 epo_d8 epo_d9 epo_da epo_b4 epo_db epo_dc epo_dd epo_de epo_df epo_dg epo_dh epo_di epo_dj epo_dk epo_dl epo_dm epo_dn epo_do epo_dp epo_dq epo_cf epo_dr epo_ds epo_dt epo_du epo_dv epo_bi epo_dw epo_be epo_dx epo_aj epo_dy epo_dz epo_e0 epo_e1 epo_e2 epo_e3 epo_e4 epo_e5 epo_cd epo_ce epo_e6"
+                        data-baseweb="button"
+                        data-epo="epo-button-30x"
+                        data-size="compact"
+                        data-theme="tertiary-phantom"
+                        part="epo-button-30x"
+                        theme="tertiary-phantom"
+                      >
+                        <div
+                          class="epo_ae epo_dc epo_e7"
+                        >
+                          <i
+                            aria-hidden="false"
+                            class="undefined epo_e8 epo_e9 epo_ea epo_eb epo_ec epo_ed epo_ee epo_ef epo_e7 epo_ar epo-icons icon-more_vert"
+                          />
+                        </div>
+                         
+                      </button>
+                    </div>
                   </div>
                 </div>
               </li>
@@ -246,7 +374,7 @@ exports[`SessionTabs component should render with compact size 1`] = `
                 aria-disabled="false"
                 aria-roledescription="sortable-tabpanel-1"
                 aria-selected="false"
-                class="epo_av epo_aw epo_ax epo_ay epo_az epo_b0 epo_aj epo_b1 epo_b2"
+                class="epo_b2 epo_b3 epo_b4 epo_b5 epo_b6 epo_b7 epo_ai epo_b8 epo_b9"
                 data-key="1"
                 data-testid="session-tabs-list-item-1"
                 role="tab"
@@ -254,19 +382,51 @@ exports[`SessionTabs component should render with compact size 1`] = `
                 tabindex="0"
               >
                 <div
-                  class="epo_am epo_bb epo_bc epo_ae epo_bd epo_be epo_bf epo_bg epo_bh epo_bi epo_bj epo_ba epo_bk epo_bl epo_at epo_bm epo_bn epo_bo epo_bp epo_bq epo_br epo_bs epo_bt epo_bu epo_bv epo_bw epo_bx epo_by"
+                  class="epo_am epo_ba epo_bb epo_ae epo_al epo_bc epo_bd epo_be epo_bf epo_bg epo_bh epo_bi epo_bj epo_bk epo_bl epo_bm epo_bn epo_bo epo_bp epo_bq epo_br epo_bs epo_bt epo_bu epo_bv epo_bw epo_bx epo_by "
                   data-testid="session-tabs-tab"
                 >
                   <div
-                    class="epo_b3 epo_e3 epo_b5 epo_b6 epo_b7"
+                    class="epo_bz epo_ev epo_c1 epo_c2 epo_c3"
                     data-testid="session-tabs-menu-input-container"
                   >
                     <span
-                      class="epo_b8 epo_b9 epo_al epo_ba"
+                      class="epo_c4 epo_c5 epo_ak epo_bi"
                       data-testid="session-tabs-menu-input-label"
                     >
                       Tab 2
                     </span>
+                  </div>
+                  <div
+                    class="epo_c6 epo_c7"
+                  >
+                    <div
+                      aria-expanded="false"
+                      aria-haspopup="menu"
+                      aria-label="[object Object]"
+                      class="epo_cf epo_cg epo_av epo_as epo_ch epo_ci epo_cj epo_ck epo_cl"
+                      id="floating-ui-izcs23"
+                    >
+                      <button
+                        aria-label="Tab options"
+                        class="epo_c8 epo_c9 epo_ak epo_ca epo_cb epo_cc epo_cd epo_ce epo_cm epo_bc epo_al epo_cn epo_co epo_cp epo_cq epo_cr epo_cs epo_ct epo_cu epo_cv epo_cg epo_cw epo_cx epo_cy epo_cz epo_d0 epo_d1 epo_d2 epo_d3 epo_d4 epo_d5 epo_d6 epo_d7 epo_d8 epo_d9 epo_da epo_b4 epo_db epo_dc epo_dd epo_de epo_df epo_dg epo_dh epo_di epo_dj epo_dk epo_dl epo_dm epo_dn epo_do epo_dp epo_dq epo_cf epo_dr epo_ds epo_dt epo_du epo_dv epo_bi epo_dw epo_be epo_dx epo_aj epo_dy epo_dz epo_e0 epo_e1 epo_e2 epo_e3 epo_e4 epo_e5 epo_cd epo_ce epo_e6"
+                        data-baseweb="button"
+                        data-epo="epo-button-30x"
+                        data-size="compact"
+                        data-theme="tertiary-phantom"
+                        part="epo-button-30x"
+                        theme="tertiary-phantom"
+                      >
+                        <div
+                          class="epo_ae epo_dc epo_e7"
+                        >
+                          <i
+                            aria-hidden="false"
+                            class="undefined epo_e8 epo_e9 epo_ea epo_eb epo_ec epo_ed epo_ee epo_ef epo_e7 epo_ar epo-icons icon-more_vert"
+                          />
+                        </div>
+                         
+                      </button>
+                    </div>
                   </div>
                 </div>
               </li>
@@ -275,7 +435,7 @@ exports[`SessionTabs component should render with compact size 1`] = `
                 aria-disabled="true"
                 aria-roledescription="sortable-tabpanel-2"
                 aria-selected="false"
-                class="epo_bz epo_aw epo_ax epo_ay epo_az epo_b0 epo_aj epo_b1 epo_b2"
+                class="epo_eg epo_b3 epo_b4 epo_b5 epo_b6 epo_b7 epo_ai epo_b8 epo_b9"
                 data-key="2"
                 data-testid="session-tabs-list-item-last"
                 role="tab"
@@ -283,19 +443,51 @@ exports[`SessionTabs component should render with compact size 1`] = `
                 tabindex="-1"
               >
                 <div
-                  class="epo_am epo_c0 epo_c1 epo_ae epo_bd epo_be epo_bf epo_bg epo_bh epo_bi epo_bj epo_ba epo_c2 epo_bl epo_at epo_bm epo_bn epo_bo epo_bp epo_bq epo_br epo_bs epo_bt epo_bu epo_bv epo_bw epo_bx epo_by"
+                  class="epo_am epo_eh epo_ei epo_ae epo_al epo_bc epo_bd epo_be epo_bf epo_bg epo_bh epo_bi epo_ej epo_bk epo_bl epo_bm epo_bn epo_bo epo_bp epo_bq epo_br epo_bs epo_bt epo_bu epo_bv epo_bw epo_bx epo_by "
                   data-testid="session-tabs-tab"
                 >
                   <div
-                    class="epo_b3 epo_e3 epo_b5 epo_b6 epo_b7"
+                    class="epo_bz epo_ev epo_c1 epo_c2 epo_c3"
                     data-testid="session-tabs-menu-input-container"
                   >
                     <span
-                      class="epo_b8 epo_b9 epo_al epo_ba"
+                      class="epo_c4 epo_c5 epo_ak epo_bi"
                       data-testid="session-tabs-menu-input-label"
                     >
                       Tab 3
                     </span>
+                  </div>
+                  <div
+                    class="epo_c6 epo_c7"
+                  >
+                    <div
+                      aria-expanded="false"
+                      aria-haspopup="menu"
+                      aria-label="[object Object]"
+                      class="epo_cf epo_cg epo_av epo_as epo_ch epo_ci epo_cj epo_ck epo_cl"
+                      id="floating-ui-8h6a26"
+                    >
+                      <button
+                        aria-label="Tab options"
+                        class="epo_c8 epo_c9 epo_ak epo_ca epo_cb epo_cc epo_cd epo_ce epo_cm epo_bc epo_al epo_cn epo_co epo_cp epo_cq epo_cr epo_cs epo_ct epo_cu epo_cv epo_cg epo_cw epo_cx epo_cy epo_cz epo_d0 epo_d1 epo_d2 epo_d3 epo_d4 epo_d5 epo_d6 epo_d7 epo_d8 epo_d9 epo_da epo_b4 epo_db epo_dc epo_dd epo_de epo_df epo_dg epo_dh epo_di epo_dj epo_dk epo_dl epo_dm epo_dn epo_do epo_dp epo_dq epo_cf epo_dr epo_ds epo_dt epo_du epo_dv epo_bi epo_dw epo_be epo_dx epo_aj epo_dy epo_dz epo_e0 epo_e1 epo_e2 epo_e3 epo_e4 epo_e5 epo_cd epo_ce epo_e6"
+                        data-baseweb="button"
+                        data-epo="epo-button-30x"
+                        data-size="compact"
+                        data-theme="tertiary-phantom"
+                        part="epo-button-30x"
+                        theme="tertiary-phantom"
+                      >
+                        <div
+                          class="epo_ae epo_dc epo_e7"
+                        >
+                          <i
+                            aria-hidden="false"
+                            class="undefined epo_e8 epo_e9 epo_ea epo_eb epo_ec epo_ed epo_ee epo_ef epo_e7 epo_ar epo-icons icon-more_vert"
+                          />
+                        </div>
+                         
+                      </button>
+                    </div>
                   </div>
                 </div>
               </li>
@@ -306,10 +498,10 @@ exports[`SessionTabs component should render with compact size 1`] = `
             style="display: none;"
           >
             
-		  To pick up a sortable item, press the space bar.
-		  While sorting, use the arrow keys to move the item.
-		  Press space again to drop the item in its new position, or press escape to cancel.
-		
+	To pick up a sortable item, press the space bar.
+	While sorting, use the arrow keys to move the item.
+	Press space again to drop the item in its new position, or press escape to cancel.
+
           </div>
           <div
             aria-atomic="true"
@@ -321,15 +513,15 @@ exports[`SessionTabs component should render with compact size 1`] = `
         </div>
       </div>
       <div
-        class="epo_as epo_at epo_au epo_am"
+        class="epo_ek epo_bl epo_ax epo_am"
         data-epo="epo-tabs-session-new-tab-30x"
       >
         <div
-          class="epo_bg epo_b9 epo_aj epo_ae epo_bd"
+          class="epo_be epo_c5 epo_ai epo_ae epo_al"
           data-testid="add-new-session-link-container"
         >
           <button
-            class="epo_c3 epo_be epo_bd epo_c4 epo_c5 epo_c6 epo_c7 epo_c8 epo_c9 epo_ca epo_cb epo_cc epo_ai epo_cd epo_ce epo_cf epo_cg epo_ch epo_ci epo_cj epo_ck epo_cl epo_cm epo_cn epo_co epo_cp epo_cq epo_cr epo_ax epo_cs epo_ct epo_cu epo_cv epo_cw epo_cx epo_cy epo_cz epo_d0 epo_d1 epo_d2 epo_d3 epo_d4 epo_d5 epo_d6 epo_d7 epo_d8 epo_d9 epo_da epo_db epo_dc epo_dd epo_ba epo_de epo_bg epo_df epo_ak epo_dg epo_dh epo_di epo_dj epo_dk epo_dl epo_dm epo_dn epo_do epo_dp epo_dq"
+            class="epo_cm epo_bc epo_al epo_cn epo_co epo_cp epo_cq epo_cr epo_cs epo_ct epo_cu epo_cv epo_cg epo_cw epo_cx epo_cy epo_cz epo_d0 epo_d1 epo_d2 epo_d3 epo_d4 epo_d5 epo_d6 epo_d7 epo_d8 epo_d9 epo_da epo_b4 epo_db epo_dc epo_dd epo_de epo_el epo_dg epo_em epo_di epo_dj epo_dk epo_dl epo_en epo_eo epo_ep epo_eq epo_dq epo_cf epo_dr epo_ds epo_dt epo_du epo_dv epo_bi epo_dw epo_be epo_er epo_aj epo_es epo_dz epo_e0 epo_e1 epo_e2 epo_e3 epo_e4 epo_e5 epo_cd epo_ce epo_e6"
             data-baseweb="button"
             data-epo="epo-button-30x"
             data-testid="add-new-session-link"
@@ -338,11 +530,11 @@ exports[`SessionTabs component should render with compact size 1`] = `
             theme="tertiary-phantom"
           >
             <div
-              class="epo_ae epo_dr epo_ds"
+              class="epo_ae epo_et epo_e7"
             >
               <i
                 aria-hidden="false"
-                class="undefined epo_dt epo_du epo_dv epo_dw epo_dx epo_dy epo_dz epo_e0 epo_ds epo_e1 epo-icons icon-add"
+                class="undefined epo_e8 epo_e9 epo_ea epo_eb epo_ec epo_ed epo_ee epo_ef epo_e7 epo_ar epo-icons icon-add"
               />
             </div>
             New tab
@@ -358,7 +550,7 @@ exports[`SessionTabs component should render with compact size 1`] = `
 </div>
 `;
 
-exports[`SessionTabs component should render with mini size 1`] = `
+exports[`TabsAdvanced component should render with mini size 1`] = `
 <div
   class="p-m"
   data-testid="epo-tabs"
@@ -370,15 +562,15 @@ exports[`SessionTabs component should render with mini size 1`] = `
       id="tabs-next-popover-mount-node"
     />
     <div
-      class="epo_ae epo_e2 epo_ag epo_ah epo_ai"
+      class="epo_ae epo_eu epo_ag epo_ah"
       data-epo="epo-tabs-session-root-30x"
     >
       <div
-        class="epo_ae epo_aj epo_ak epo_al epo_am epo_an"
+        class="epo_ae epo_ai epo_aj epo_ak epo_al epo_am epo_an"
         data-epo="epo-tabs-session-tabs-30x"
       >
         <div
-          class="epo_ae epo_aj epo_ao epo_ap epo_aq epo_ar"
+          class="epo_ae epo_ai epo_ao epo_ap epo_aq"
           id="sessionsWrap"
         >
           <div
@@ -386,17 +578,17 @@ exports[`SessionTabs component should render with mini size 1`] = `
             style="display: inline-block;"
           >
             <ul
+              class="epo_ai epo_ar epo_as epo_at epo_au epo_av epo_aw epo_ax epo_ay epo_az epo_b0 epo_b1"
               data-name="sessions"
               data-testid="session-tabs-list"
               role="tablist"
-              style="overflow: clip; height: 100%; display: inline-block; list-style-type: none; list-style-position: outside; margin: 0px; padding: 0px; white-space: nowrap; pointer-events: all;"
             >
               <li
                 aria-describedby="DndDescribedBy-1"
                 aria-disabled="false"
                 aria-roledescription="sortable-tabpanel-0"
                 aria-selected="false"
-                class="epo_av epo_aw epo_ax epo_ay epo_az epo_b0 epo_aj epo_b1 epo_b2"
+                class="epo_b2 epo_b3 epo_b4 epo_b5 epo_b6 epo_b7 epo_ai epo_b8 epo_b9"
                 data-key="0"
                 data-testid="session-tabs-list-item-first"
                 role="tab"
@@ -404,19 +596,51 @@ exports[`SessionTabs component should render with mini size 1`] = `
                 tabindex="0"
               >
                 <div
-                  class="epo_am epo_bb epo_bc epo_ae epo_bd epo_be epo_bf epo_bg epo_bh epo_bi epo_bj epo_ba epo_bk epo_bl epo_at epo_bm epo_bn epo_bo epo_bp epo_bq epo_br epo_bs epo_bt epo_bu epo_bv epo_bw epo_bx epo_by"
+                  class="epo_am epo_ba epo_bb epo_ae epo_al epo_bc epo_bd epo_be epo_bf epo_bg epo_bh epo_bi epo_bj epo_bk epo_bl epo_bm epo_bn epo_bo epo_bp epo_bq epo_br epo_bs epo_bt epo_bu epo_bv epo_bw epo_bx epo_by "
                   data-testid="session-tabs-tab"
                 >
                   <div
-                    class="epo_b3 epo_e3 epo_b5 epo_b6 epo_b7"
+                    class="epo_bz epo_ev epo_c1 epo_c2 epo_c3"
                     data-testid="session-tabs-menu-input-container"
                   >
                     <span
-                      class="epo_b8 epo_b9 epo_al epo_ba"
+                      class="epo_c4 epo_c5 epo_ak epo_bi"
                       data-testid="session-tabs-menu-input-label"
                     >
                       Tab 1
                     </span>
+                  </div>
+                  <div
+                    class="epo_c6 epo_c7"
+                  >
+                    <div
+                      aria-expanded="false"
+                      aria-haspopup="menu"
+                      aria-label="[object Object]"
+                      class="epo_cf epo_cg epo_av epo_as epo_ch epo_ci epo_cj epo_ck epo_cl"
+                      id="floating-ui-at9511"
+                    >
+                      <button
+                        aria-label="Tab options"
+                        class="epo_c8 epo_c9 epo_ak epo_ca epo_cb epo_cc epo_cd epo_ce epo_cm epo_bc epo_al epo_cn epo_co epo_cp epo_cq epo_cr epo_cs epo_ct epo_cu epo_cv epo_cg epo_cw epo_cx epo_cy epo_cz epo_d0 epo_d1 epo_d2 epo_d3 epo_d4 epo_d5 epo_d6 epo_d7 epo_d8 epo_d9 epo_da epo_b4 epo_db epo_dc epo_dd epo_de epo_df epo_dg epo_dh epo_di epo_dj epo_dk epo_dl epo_dm epo_dn epo_do epo_dp epo_dq epo_cf epo_dr epo_ds epo_dt epo_du epo_dv epo_bi epo_dw epo_be epo_dx epo_aj epo_dy epo_dz epo_e0 epo_e1 epo_e2 epo_e3 epo_e4 epo_e5 epo_cd epo_ce epo_e6"
+                        data-baseweb="button"
+                        data-epo="epo-button-30x"
+                        data-size="compact"
+                        data-theme="tertiary-phantom"
+                        part="epo-button-30x"
+                        theme="tertiary-phantom"
+                      >
+                        <div
+                          class="epo_ae epo_dc epo_e7"
+                        >
+                          <i
+                            aria-hidden="false"
+                            class="undefined epo_e8 epo_e9 epo_ea epo_eb epo_ec epo_ed epo_ee epo_ef epo_e7 epo_ar epo-icons icon-more_vert"
+                          />
+                        </div>
+                         
+                      </button>
+                    </div>
                   </div>
                 </div>
               </li>
@@ -425,7 +649,7 @@ exports[`SessionTabs component should render with mini size 1`] = `
                 aria-disabled="false"
                 aria-roledescription="sortable-tabpanel-1"
                 aria-selected="false"
-                class="epo_av epo_aw epo_ax epo_ay epo_az epo_b0 epo_aj epo_b1 epo_b2"
+                class="epo_b2 epo_b3 epo_b4 epo_b5 epo_b6 epo_b7 epo_ai epo_b8 epo_b9"
                 data-key="1"
                 data-testid="session-tabs-list-item-1"
                 role="tab"
@@ -433,19 +657,51 @@ exports[`SessionTabs component should render with mini size 1`] = `
                 tabindex="0"
               >
                 <div
-                  class="epo_am epo_bb epo_bc epo_ae epo_bd epo_be epo_bf epo_bg epo_bh epo_bi epo_bj epo_ba epo_bk epo_bl epo_at epo_bm epo_bn epo_bo epo_bp epo_bq epo_br epo_bs epo_bt epo_bu epo_bv epo_bw epo_bx epo_by"
+                  class="epo_am epo_ba epo_bb epo_ae epo_al epo_bc epo_bd epo_be epo_bf epo_bg epo_bh epo_bi epo_bj epo_bk epo_bl epo_bm epo_bn epo_bo epo_bp epo_bq epo_br epo_bs epo_bt epo_bu epo_bv epo_bw epo_bx epo_by "
                   data-testid="session-tabs-tab"
                 >
                   <div
-                    class="epo_b3 epo_e3 epo_b5 epo_b6 epo_b7"
+                    class="epo_bz epo_ev epo_c1 epo_c2 epo_c3"
                     data-testid="session-tabs-menu-input-container"
                   >
                     <span
-                      class="epo_b8 epo_b9 epo_al epo_ba"
+                      class="epo_c4 epo_c5 epo_ak epo_bi"
                       data-testid="session-tabs-menu-input-label"
                     >
                       Tab 2
                     </span>
+                  </div>
+                  <div
+                    class="epo_c6 epo_c7"
+                  >
+                    <div
+                      aria-expanded="false"
+                      aria-haspopup="menu"
+                      aria-label="[object Object]"
+                      class="epo_cf epo_cg epo_av epo_as epo_ch epo_ci epo_cj epo_ck epo_cl"
+                      id="floating-ui-q5vc14"
+                    >
+                      <button
+                        aria-label="Tab options"
+                        class="epo_c8 epo_c9 epo_ak epo_ca epo_cb epo_cc epo_cd epo_ce epo_cm epo_bc epo_al epo_cn epo_co epo_cp epo_cq epo_cr epo_cs epo_ct epo_cu epo_cv epo_cg epo_cw epo_cx epo_cy epo_cz epo_d0 epo_d1 epo_d2 epo_d3 epo_d4 epo_d5 epo_d6 epo_d7 epo_d8 epo_d9 epo_da epo_b4 epo_db epo_dc epo_dd epo_de epo_df epo_dg epo_dh epo_di epo_dj epo_dk epo_dl epo_dm epo_dn epo_do epo_dp epo_dq epo_cf epo_dr epo_ds epo_dt epo_du epo_dv epo_bi epo_dw epo_be epo_dx epo_aj epo_dy epo_dz epo_e0 epo_e1 epo_e2 epo_e3 epo_e4 epo_e5 epo_cd epo_ce epo_e6"
+                        data-baseweb="button"
+                        data-epo="epo-button-30x"
+                        data-size="compact"
+                        data-theme="tertiary-phantom"
+                        part="epo-button-30x"
+                        theme="tertiary-phantom"
+                      >
+                        <div
+                          class="epo_ae epo_dc epo_e7"
+                        >
+                          <i
+                            aria-hidden="false"
+                            class="undefined epo_e8 epo_e9 epo_ea epo_eb epo_ec epo_ed epo_ee epo_ef epo_e7 epo_ar epo-icons icon-more_vert"
+                          />
+                        </div>
+                         
+                      </button>
+                    </div>
                   </div>
                 </div>
               </li>
@@ -454,7 +710,7 @@ exports[`SessionTabs component should render with mini size 1`] = `
                 aria-disabled="true"
                 aria-roledescription="sortable-tabpanel-2"
                 aria-selected="false"
-                class="epo_bz epo_aw epo_ax epo_ay epo_az epo_b0 epo_aj epo_b1 epo_b2"
+                class="epo_eg epo_b3 epo_b4 epo_b5 epo_b6 epo_b7 epo_ai epo_b8 epo_b9"
                 data-key="2"
                 data-testid="session-tabs-list-item-last"
                 role="tab"
@@ -462,19 +718,51 @@ exports[`SessionTabs component should render with mini size 1`] = `
                 tabindex="-1"
               >
                 <div
-                  class="epo_am epo_c0 epo_c1 epo_ae epo_bd epo_be epo_bf epo_bg epo_bh epo_bi epo_bj epo_ba epo_c2 epo_bl epo_at epo_bm epo_bn epo_bo epo_bp epo_bq epo_br epo_bs epo_bt epo_bu epo_bv epo_bw epo_bx epo_by"
+                  class="epo_am epo_eh epo_ei epo_ae epo_al epo_bc epo_bd epo_be epo_bf epo_bg epo_bh epo_bi epo_ej epo_bk epo_bl epo_bm epo_bn epo_bo epo_bp epo_bq epo_br epo_bs epo_bt epo_bu epo_bv epo_bw epo_bx epo_by "
                   data-testid="session-tabs-tab"
                 >
                   <div
-                    class="epo_b3 epo_e3 epo_b5 epo_b6 epo_b7"
+                    class="epo_bz epo_ev epo_c1 epo_c2 epo_c3"
                     data-testid="session-tabs-menu-input-container"
                   >
                     <span
-                      class="epo_b8 epo_b9 epo_al epo_ba"
+                      class="epo_c4 epo_c5 epo_ak epo_bi"
                       data-testid="session-tabs-menu-input-label"
                     >
                       Tab 3
                     </span>
+                  </div>
+                  <div
+                    class="epo_c6 epo_c7"
+                  >
+                    <div
+                      aria-expanded="false"
+                      aria-haspopup="menu"
+                      aria-label="[object Object]"
+                      class="epo_cf epo_cg epo_av epo_as epo_ch epo_ci epo_cj epo_ck epo_cl"
+                      id="floating-ui-guv017"
+                    >
+                      <button
+                        aria-label="Tab options"
+                        class="epo_c8 epo_c9 epo_ak epo_ca epo_cb epo_cc epo_cd epo_ce epo_cm epo_bc epo_al epo_cn epo_co epo_cp epo_cq epo_cr epo_cs epo_ct epo_cu epo_cv epo_cg epo_cw epo_cx epo_cy epo_cz epo_d0 epo_d1 epo_d2 epo_d3 epo_d4 epo_d5 epo_d6 epo_d7 epo_d8 epo_d9 epo_da epo_b4 epo_db epo_dc epo_dd epo_de epo_df epo_dg epo_dh epo_di epo_dj epo_dk epo_dl epo_dm epo_dn epo_do epo_dp epo_dq epo_cf epo_dr epo_ds epo_dt epo_du epo_dv epo_bi epo_dw epo_be epo_dx epo_aj epo_dy epo_dz epo_e0 epo_e1 epo_e2 epo_e3 epo_e4 epo_e5 epo_cd epo_ce epo_e6"
+                        data-baseweb="button"
+                        data-epo="epo-button-30x"
+                        data-size="compact"
+                        data-theme="tertiary-phantom"
+                        part="epo-button-30x"
+                        theme="tertiary-phantom"
+                      >
+                        <div
+                          class="epo_ae epo_dc epo_e7"
+                        >
+                          <i
+                            aria-hidden="false"
+                            class="undefined epo_e8 epo_e9 epo_ea epo_eb epo_ec epo_ed epo_ee epo_ef epo_e7 epo_ar epo-icons icon-more_vert"
+                          />
+                        </div>
+                         
+                      </button>
+                    </div>
                   </div>
                 </div>
               </li>
@@ -485,10 +773,10 @@ exports[`SessionTabs component should render with mini size 1`] = `
             style="display: none;"
           >
             
-		  To pick up a sortable item, press the space bar.
-		  While sorting, use the arrow keys to move the item.
-		  Press space again to drop the item in its new position, or press escape to cancel.
-		
+	To pick up a sortable item, press the space bar.
+	While sorting, use the arrow keys to move the item.
+	Press space again to drop the item in its new position, or press escape to cancel.
+
           </div>
           <div
             aria-atomic="true"
@@ -500,15 +788,15 @@ exports[`SessionTabs component should render with mini size 1`] = `
         </div>
       </div>
       <div
-        class="epo_as epo_at epo_au epo_am"
+        class="epo_ek epo_bl epo_ax epo_am"
         data-epo="epo-tabs-session-new-tab-30x"
       >
         <div
-          class="epo_bg epo_b9 epo_aj epo_ae epo_bd"
+          class="epo_be epo_c5 epo_ai epo_ae epo_al"
           data-testid="add-new-session-link-container"
         >
           <button
-            class="epo_c3 epo_be epo_bd epo_c4 epo_c5 epo_c6 epo_c7 epo_c8 epo_c9 epo_ca epo_cb epo_cc epo_ai epo_cd epo_ce epo_cf epo_cg epo_ch epo_ci epo_cj epo_ck epo_cl epo_cm epo_cn epo_co epo_cp epo_cq epo_cr epo_ax epo_cs epo_ct epo_cu epo_cv epo_cw epo_cx epo_cy epo_cz epo_d0 epo_d1 epo_d2 epo_d3 epo_d4 epo_d5 epo_d6 epo_d7 epo_d8 epo_d9 epo_da epo_db epo_dc epo_dd epo_ba epo_de epo_bg epo_df epo_ak epo_dg epo_dh epo_di epo_dj epo_dk epo_dl epo_dm epo_dn epo_do epo_dp epo_dq"
+            class="epo_cm epo_bc epo_al epo_cn epo_co epo_cp epo_cq epo_cr epo_cs epo_ct epo_cu epo_cv epo_cg epo_cw epo_cx epo_cy epo_cz epo_d0 epo_d1 epo_d2 epo_d3 epo_d4 epo_d5 epo_d6 epo_d7 epo_d8 epo_d9 epo_da epo_b4 epo_db epo_dc epo_dd epo_de epo_el epo_dg epo_em epo_di epo_dj epo_dk epo_dl epo_en epo_eo epo_ep epo_eq epo_dq epo_cf epo_dr epo_ds epo_dt epo_du epo_dv epo_bi epo_dw epo_be epo_er epo_aj epo_es epo_dz epo_e0 epo_e1 epo_e2 epo_e3 epo_e4 epo_e5 epo_cd epo_ce epo_e6"
             data-baseweb="button"
             data-epo="epo-button-30x"
             data-testid="add-new-session-link"
@@ -517,11 +805,11 @@ exports[`SessionTabs component should render with mini size 1`] = `
             theme="tertiary-phantom"
           >
             <div
-              class="epo_ae epo_dr epo_ds"
+              class="epo_ae epo_et epo_e7"
             >
               <i
                 aria-hidden="false"
-                class="undefined epo_dt epo_du epo_dv epo_dw epo_dx epo_dy epo_dz epo_e0 epo_ds epo_e1 epo-icons icon-add"
+                class="undefined epo_e8 epo_e9 epo_ea epo_eb epo_ec epo_ed epo_ee epo_ef epo_e7 epo_ar epo-icons icon-add"
               />
             </div>
             New tab

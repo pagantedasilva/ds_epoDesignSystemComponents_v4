@@ -28,6 +28,7 @@ export const SCREEN_READER_INSTRUCTIONS = `
 export const FIRST_TAB_INDEX = 'first';
 export const LAST_TAB_INDEX = 'last';
 
-// TabMenu constants
+// TabItem constants
 export const SESS_TITLE_MAX_LEN = 35;
 export const testId = `${TEST_ID}-menu`;
+export const TAB_ITEM_TEST_ID = 'session-tabs-tab';

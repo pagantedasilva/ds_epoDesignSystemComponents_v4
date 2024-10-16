@@ -24,7 +24,7 @@ const ScrollableTabFrame = () => {
   const { items, activeItemId, size, swapSession } = tabsContext || {};
 
   const scrollContainerRef = useRef<HTMLDivElement>(null);
-  const intervalObj = useRef<NodeJS.Timeout | null>(null);
+  const intervalObj = useRef<number | null>(null);
 
   const [css] = useStyletron();
 
@@ -50,7 +50,7 @@ const ScrollableTabFrame = () => {
   }, [activeItemId]);
 
   const onNavButtonPressed = (direction: 'left' | 'right') => {
-    intervalObj.current = setInterval(() => {
+    intervalObj.current = window.setInterval(() => {
       if (scrollContainerRef.current) {
         if (direction === DIRECTION_LEFT) {
           scrollContainerRef.current.scrollLeft -= SCROLL_INCREMENT;
@@ -62,11 +62,13 @@ const ScrollableTabFrame = () => {
     }, 50);
   };
 
-  // Handles when a navButton is released
   const onNavButtonReleased = () => {
-    clearInterval(intervalObj.current as NodeJS.Timeout);
-    intervalObj.current = null;
+    if (intervalObj.current !== null) {
+      clearInterval(intervalObj.current);
+      intervalObj.current = null;
+    }
   };
+
 
   /**
    * Adjusts the status of the navButtons depending on the current container scroll

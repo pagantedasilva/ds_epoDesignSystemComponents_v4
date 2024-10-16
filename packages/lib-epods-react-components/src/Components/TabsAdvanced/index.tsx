@@ -29,7 +29,7 @@ const defaultContextValue: ITabsContextTypeExtended = {
 
 export const TabsContext = createContext<ITabsContextTypeExtended>(defaultContextValue);
 
-export const TabsAdvanced = React.forwardRef((props: TabsAdvancedProps) => {
+export const TabsAdvanced = React.forwardRef((props: TabsAdvancedProps, ref) => {
 
   const [currentEditingTab, setCurrentEditingTab] = useState<string>('');
   const contextValue: ITabsContextTypeExtended = {
