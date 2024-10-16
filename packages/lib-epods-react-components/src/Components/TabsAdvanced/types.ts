@@ -58,7 +58,6 @@ export interface DndItemProps {
   item: ITabItem;
   index: number;
   makeTabVisible: () => void;
-  onContextMenu: (e: any) => void;
   isDragOverlay: boolean;
 }
 

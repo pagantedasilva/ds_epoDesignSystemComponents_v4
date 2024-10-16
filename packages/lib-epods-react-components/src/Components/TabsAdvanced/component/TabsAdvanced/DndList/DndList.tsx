@@ -23,13 +23,12 @@ import {
 } from '@dnd-kit/sortable';
 import { restrictToHorizontalAxis } from '@dnd-kit/modifiers';
 import { CSS } from '@dnd-kit/utilities';
-import { useContextMenu } from '../../../../Contextmenu-next';
-import { FloatingContextMenu } from '../../../../Floating-ui/Components/FloatingDropdownMenu';
 import { ITabItem, DndListProps, DndItemProps } from '../../../types'
 import { TEST_ID, DND_ACTIVATION_DISTANCE, SCREEN_READER_INSTRUCTIONS, FIRST_TAB_INDEX, LAST_TAB_INDEX, RENAME_ACTION } from '../../../constants';
 import { uListStyles, listItemStyles } from '../../../styles';
 import { findIndexes, findItemAndIndexById, getProcessedOptions } from '../../../utils';
-
+import { FloatingContextMenu } from '../../../../Floating-ui/Components/FloatingDropdownMenu';
+import { useContextMenu } from '../../../../Contextmenu-next';
 
 export const DndList = (props: DndListProps) => {
   const [css] = useStyletron();
@@ -44,17 +43,9 @@ export const DndList = (props: DndListProps) => {
 
   const {
     items,
-    activeItemId,
-    dropdownOptions,
-    contextMenuOptions,
-    onDropdownAction,
     swapSession,
     phantom,
     currentEditingTab,
-    setCurrentEditingTab,
-    contextMenuOnlyOnActive,
-    activateTab,
-    showOptions,
   } = tabsContext || {};
 
   const activationConstraint = {
@@ -111,32 +102,6 @@ export const DndList = (props: DndListProps) => {
     draggable: SCREEN_READER_INSTRUCTIONS,
   };
 
-  const [currentContextMenuItem, setCurrentContextMenuItem] = useState<ITabItem | undefined>(undefined);
-
-  const { menuProps, onContextMenu, closeContextMenu } = useContextMenu({ onHide });
-
-  function onHide() {
-    setCurrentContextMenuItem(undefined);
-  }
-
-  const handleContextMenu = (e: any) => {
-    if (!(contextMenuOptions?.length ?? dropdownOptions?.length)) {
-      return;
-    } else {
-      // Find the li item to get the id
-      const closestLi = e.target.closest('li');
-      if (closestLi) {
-        const itemId = closestLi.getAttribute('data-key');
-        if (contextMenuOnlyOnActive && itemId !== activeItemId) {
-          return;
-        }
-        const selectedItemId = items?.find((item) => String(item.id) === String(itemId));
-        setCurrentContextMenuItem(selectedItemId);
-        onContextMenu(e);
-      }
-    }
-  };
-
   return (
     <DndContext
       onDragStart={handleDragStart}
@@ -169,23 +134,6 @@ export const DndList = (props: DndListProps) => {
                 renderItem(item.id, false)
               );
             })}
-            {currentContextMenuItem && (
-              <FloatingContextMenu
-                items={getProcessedOptions(currentContextMenuItem, showOptions, contextMenuOptions)}
-                onClick={(selectedItem: any) => {
-                  if (selectedItem.item.actionId === RENAME_ACTION) {
-                    setTimeout(() => {
-                      activateTab(currentContextMenuItem.id)
-                      setCurrentEditingTab(currentContextMenuItem.id);
-                    }, 200);
-                  } else if (onDropdownAction) {
-                    onDropdownAction(selectedItem, currentContextMenuItem.id);
-                  }
-                }}
-                menuProps={menuProps}
-                closeContextMenu={closeContextMenu}
-              />
-            )}
           </ul>
         </div>
       </SortableContext>
@@ -200,11 +148,9 @@ export const DndList = (props: DndListProps) => {
     const { item, index } = findItemAndIndexById(items, id);
     return (
       <DndItem
-        key={id}
-        index={index}
         item={item}
+        index={index}
         makeTabVisible={makeTabVisible}
-        onContextMenu={handleContextMenu}
         isDragOverlay={isDragOverlay}
       />
     );
@@ -215,7 +161,6 @@ const DndItem = ({
   item,
   index,
   makeTabVisible,
-  onContextMenu,
   isDragOverlay,
 }: DndItemProps) => {
 
@@ -229,6 +174,11 @@ const DndItem = ({
     setCurrentEditingTab,
     activeItemId,
     items,
+    showOptions,
+    dropdownOptions,
+    onDropdownAction,
+    contextMenuOptions,
+    contextMenuOnlyOnActive,
   } = tabsContext || {};
 
   const { id, disabled: isItemDisabled, } = item;
@@ -249,44 +199,75 @@ const DndItem = ({
     display: 'inline-flex',
   };
 
+  const { menuProps, onContextMenu, closeContextMenu } = useContextMenu();
+
+  const handleContextMenu = (e: any) => {
+    if (!(contextMenuOptions?.length ?? dropdownOptions?.length)) {
+      return;
+    } else {
+      if (contextMenuOnlyOnActive && item.id !== activeItemId) {
+        return;
+      }
+      onContextMenu(e);
+    }
+  };
+
   return (
-    <li
-      key={id}
-      data-key={id}
-      className={css(listItemStyles(isItemDisabled))}
-      ref={setNodeRef}
-      style={style}
-      {...attributes}
-      {...listeners}
-      data-testid={`${TEST_ID}-list-item-${tabIndex}`}
-      tabIndex={!controlsOnDisabledTabs && isItemDisabled ? -1 : 0}
-      // TODO: Fix "aria-labelledby" and "aria-controls" accesibility issues
-      // aria-controls={`tabpanel-${id}`}
-      // aria-labelledby={`tab-${id}`}
-      aria-roledescription={`sortable-tabpanel-${id}`}
-      role="tab"
-      aria-disabled={isItemDisabled}
-      aria-selected={isActive ? 'true' : 'false'}
-      onKeyPress={(e) => {
-        if (e.key === 'Enter' && !isItemDisabled) {
-          if (isActive) {
-            setCurrentEditingTab(id);
-            makeTabVisible();
-          } else {
-            // activateTab(id, index);
-            activateTab(id);
+    <>
+      <li
+        key={id}
+        data-key={id}
+        className={css(listItemStyles(isItemDisabled))}
+        ref={setNodeRef}
+        style={style}
+        {...attributes}
+        {...listeners}
+        data-testid={`${TEST_ID}-list-item-${tabIndex}`}
+        tabIndex={!controlsOnDisabledTabs && isItemDisabled ? -1 : 0}
+        // TODO: Fix "aria-labelledby" and "aria-controls" accesibility issues
+        // aria-controls={`tabpanel-${id}`}
+        // aria-labelledby={`tab-${id}`}
+        aria-roledescription={`sortable-tabpanel-${id}`}
+        role="tab"
+        aria-disabled={isItemDisabled}
+        aria-selected={isActive ? 'true' : 'false'}
+        onKeyPress={(e) => {
+          if (e.key === 'Enter' && !isItemDisabled) {
+            if (isActive) {
+              setCurrentEditingTab(id);
+              makeTabVisible();
+            } else {
+              // activateTab(id, index);
+              activateTab(id);
+            }
           }
-        }
-      }}
-      onContextMenu={onContextMenu}
-    >
-      <TabItem
-        item={item}
-        index={index}
-        isDragging={isDragging}
-        isDragOverlay={isDragOverlay}
-        makeTabVisible={makeTabVisible}
+        }}
+        onContextMenu={handleContextMenu}
+      >
+        <TabItem
+          item={item}
+          index={index}
+          isDragging={isDragging}
+          isDragOverlay={isDragOverlay}
+          makeTabVisible={makeTabVisible}
+        />
+      </li>
+
+      <FloatingContextMenu
+        items={getProcessedOptions(item, showOptions, contextMenuOptions)}
+        onClick={(selectedItem: any) => {
+          if (selectedItem.item.actionId === RENAME_ACTION) {
+            setTimeout(() => {
+              activateTab(item.id)
+              setCurrentEditingTab(item.id);
+            }, 200);
+          } else if (onDropdownAction) {
+            onDropdownAction(selectedItem, item.id);
+          }
+        }}
+        menuProps={menuProps}
+        closeContextMenu={closeContextMenu}
       />
-    </li>
+    </>
   );
 };

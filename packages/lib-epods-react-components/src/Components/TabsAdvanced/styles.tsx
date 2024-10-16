@@ -137,14 +137,14 @@ export const sessionTabStyles = ({
   isDragOverlay,
   phantom,
   theme,
-  isTabEditing: edit,
+  isTabEditing,
 }: SessionTabStylesParams): StyleObject => {
   const handleCursor = (() => {
     if (disabled) {
       return 'not-allowed';
-    } else if (!edit && !isDragging) {
+    } else if (!isTabEditing && !isDragging) {
       return 'grab';
-    } else if (!edit && isDragging) {
+    } else if (!isTabEditing && isDragging) {
       return 'grabbing';
     }
     return 'default';
@@ -178,7 +178,7 @@ export const sessionTabStyles = ({
     },
     paddingLeft: theme.sizing.scale300,
     paddingRight: theme.sizing.scale300,
-    zIndex: edit ? '1' : undefined,
+    zIndex: isTabEditing ? '1' : undefined,
     ':after': {
       content: '""',
       display: 'block',

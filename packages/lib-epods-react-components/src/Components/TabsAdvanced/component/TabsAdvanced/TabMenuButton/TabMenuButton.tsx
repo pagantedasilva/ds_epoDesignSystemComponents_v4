@@ -160,8 +160,8 @@ const TabItem = (props: TabItemProps) => {
                   setCurrentEditingTab(id);
                   makeTabVisible()
                 }, 200)
-              } else {
-                onDropdownAction && onDropdownAction(e, id);
+              } else if (onDropdownAction) {
+                onDropdownAction(e, id);
               }
             }}
           />
