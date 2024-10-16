@@ -320,7 +320,7 @@ jest --coverage --verbose --env=jsdom --passWithNoTests --no-watchman --maxWorke
 - **test:single**: Runs the test that file name matches the pattern `testname.test.tsx`.
 
 ```sh
-jest \".*$npm_config_testname.*\\.test\\.tsx\" --verbose --env=jsdom --passWithNoTests
+npm_config_testname=$npm_config_testname jest \"$npm_config_testname*.test.tsx\" --verbose --env=jsdom --passWithNoTests
 ```
 
 - **test**: Runs all tests of the package, and updates the snapshots.
@@ -370,7 +370,7 @@ jest --coverage --verbose --env=jsdom --passWithNoTests --no-watchman --maxWorke
 - **test:single**: Runs the test that file name matches the pattern `testname.test.tsx`.
 
 ```sh
-jest \".*$npm_config_testname.*\\.test\\.tsx\" --verbose --env=jsdom --passWithNoTests
+npm_config_testname=$npm_config_testname jest \"$npm_config_testname*.test.tsx\" --verbose --env=jsdom --passWithNoTests
 ```
 
 - **test**: Runs all tests of the package, and updates the snapshots.
