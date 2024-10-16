@@ -1,8 +1,8 @@
 import React, { useContext, useRef, useState } from 'react';
-import { TabsContext } from '../..';
+import { TabsContext } from '.';
 import { createPortal } from 'react-dom';
 import { useStyletron } from 'styletron-react';
-import TabItem from '../TabMenuButton/TabMenuButton';
+import TabItem from './viewTabItem';
 import {
   DndContext,
   KeyboardSensor,
@@ -23,12 +23,12 @@ import {
 } from '@dnd-kit/sortable';
 import { restrictToHorizontalAxis } from '@dnd-kit/modifiers';
 import { CSS } from '@dnd-kit/utilities';
-import { ITabItem, DndListProps, DndItemProps } from '../../../types'
-import { TEST_ID, DND_ACTIVATION_DISTANCE, SCREEN_READER_INSTRUCTIONS, FIRST_TAB_INDEX, LAST_TAB_INDEX, RENAME_ACTION } from '../../../constants';
-import { uListStyles, listItemStyles } from '../../../styles';
-import { findIndexes, findItemAndIndexById, getProcessedOptions } from '../../../utils';
-import { FloatingContextMenu } from '../../../../Floating-ui/Components/FloatingDropdownMenu';
-import { useContextMenu } from '../../../../Contextmenu-next';
+import { ITabItem, DndListProps, DndItemProps } from './types'
+import { TEST_ID, DND_ACTIVATION_DISTANCE, SCREEN_READER_INSTRUCTIONS, FIRST_TAB_INDEX, LAST_TAB_INDEX, RENAME_ACTION } from './constants';
+import { uListStyles, listItemStyles } from './styles';
+import { findIndexes, findItemAndIndexById, getProcessedOptions } from './utils';
+import { FloatingContextMenu } from '../Floating-ui/Components/FloatingDropdownMenu';
+import { useContextMenu } from '../Contextmenu-next';
 
 export const DndList = (props: DndListProps) => {
   const [css] = useStyletron();

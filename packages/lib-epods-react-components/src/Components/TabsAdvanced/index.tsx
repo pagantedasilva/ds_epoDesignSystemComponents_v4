@@ -1,6 +1,6 @@
 import React, { createContext, useState, useMemo } from 'react';
-import ScrollableTabFrame from './TabsAdvanced/ScrollableTabFrame';
-import { TabsAdvancedProps, ITabsContextTypeExtended } from '../types';
+import ScrollableTabFrame from './viewScrollableTabFrame';
+import { TabsAdvancedProps, ITabsContextTypeExtended } from './types';
 
 const defaultContextValue: ITabsContextTypeExtended = {
   items: [],

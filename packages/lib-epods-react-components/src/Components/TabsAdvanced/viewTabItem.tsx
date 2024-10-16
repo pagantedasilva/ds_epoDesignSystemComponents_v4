@@ -1,9 +1,9 @@
 import React, { useState, useEffect, useContext, useRef } from 'react';
-import { TabsContext } from '../..';
-import { Input } from '../../../../../Components';
+import { TabsContext } from '.';
+import { Input } from '..';
 import { useStyletron } from 'baseui';
-import { FloatingDropdownMenu } from '../../../../Floating-ui/Components/FloatingDropdownMenu';
-import { Button } from '../../../../Button';
+import { FloatingDropdownMenu } from '../Floating-ui/Components/FloatingDropdownMenu';
+import { Button } from '../Button';
 import {
   labelStyles,
   inputContainerStyles,
@@ -11,10 +11,10 @@ import {
   dropdownButtonStyles,
   inputFieldStyles,
   sessionTabStyles,
-} from '../../../styles';
-import { SESS_TITLE_MAX_LEN, testId, RENAME_ACTION, DIRECTION_LEFT, DIRECTION_RIGHT } from '../../../constants';
-import { getProcessedOptions } from '../../../utils';
-import { TabItemProps } from '../../../types';
+} from './styles';
+import { SESS_TITLE_MAX_LEN, testId, RENAME_ACTION, DIRECTION_LEFT, DIRECTION_RIGHT } from './constants';
+import { getProcessedOptions } from './utils';
+import { TabItemProps } from './types';
 
 const TabItem = (props: TabItemProps) => {
   const tabsContext = useContext(TabsContext);

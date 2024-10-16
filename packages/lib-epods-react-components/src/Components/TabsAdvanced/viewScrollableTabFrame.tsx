@@ -1,12 +1,12 @@
 import React, { useEffect, useRef, useState, useContext } from 'react';
-import { TabsContext } from '..';
-import { TButton } from '../../../Button';
-import { focusRingInset } from '../../../../Themes/base/focusRing';
+import { TabsContext } from './';
+import { TButton } from '../Button';
+import { focusRingInset } from '../../Themes/base/focusRing';
 import { useResizeDetector } from 'react-resize-detector';
-import { useStyletron } from '../../../../Themes';
-import { DndList } from './DndList/DndList';
-import { NewTabButton } from './NewTabButton/NewTabButton';
-import * as meta from '../../../../meta-data.json';
+import { useStyletron } from '../../Themes';
+import { DndList } from './viewDndList';
+import { NewTabButton } from './viewNewTabButton';
+import * as meta from '../../meta-data.json';
 import {
   NAVIGATION_ACTIVE,
   NAVIGATION_DISABLED,
@@ -15,8 +15,8 @@ import {
   DATA_EPO_PREFIX,
   DIRECTION_LEFT,
   DIRECTION_RIGHT,
-} from '../../constants';
-import { rootScrollableStyles, scrollableContainerStyles, navButtonContainerStyles } from '../../styles';
+} from './constants';
+import { rootScrollableStyles, scrollableContainerStyles, navButtonContainerStyles } from './styles';
 
 const ScrollableTabFrame = () => {
   const tabsContext = useContext(TabsContext);

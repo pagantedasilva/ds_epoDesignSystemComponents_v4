@@ -1,7 +1,7 @@
 import { ArgsTable, Primary, PRIMARY_STORY } from '@storybook/addon-docs/blocks';
 import React, { useState, useMemo } from 'react';
 import { Decorator } from '../../../Utilities/Storybook/DocsDecorator';
-import { TabsAdvanced as TabsAdvanced } from '../component/';
+import { TabsAdvanced as TabsAdvanced } from '..';
 import { examplesJson, infoDescription } from './config/DocsConfig';
 import { ITabItem, ITabPopoverOption, IDropdownEvent } from '../types'
 import { CLONE_ACTION, RENAME_ACTION, DELETE_ACTION } from '../constants';
