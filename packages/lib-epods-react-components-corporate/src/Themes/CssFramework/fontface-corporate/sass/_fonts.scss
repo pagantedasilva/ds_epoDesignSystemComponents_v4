@@ -1,19 +1,34 @@
 @import '~@fontsource/open-sans/scss/mixins';
 
-@include faces($display: fallback, $fontDir: '~@fontsource/open-sans/files', $weight: 400, $family: 'opensans-regular');
-
-@include faces($display: fallback, $fontDir: '~@fontsource/open-sans/files', $weight: 600, $family: 'opensans-regular');
+@include faces(
+  $display: fallback,
+  $directory: '~@fontsource/open-sans/files',
+  $weights: 400,
+  $family: 'opensans-regular'
+);
 
 @include faces(
   $display: fallback,
-  $fontDir: '~@fontsource/open-sans/files',
-  $weight: 600,
+  $directory: '~@fontsource/open-sans/files',
+  $weights: 600,
+  $family: 'opensans-regular'
+);
+
+@include faces(
+  $display: fallback,
+  $directory: '~@fontsource/open-sans/files',
+  $weights: 600,
   $family: 'opensans-semibold'
 );
 
-@include faces($display: fallback, $fontDir: '~@fontsource/open-sans/files', $weight: 700, $family: 'opensans-regular');
+@include faces(
+  $display: fallback,
+  $directory: '~@fontsource/open-sans/files',
+  $weights: 700,
+  $family: 'opensans-regular'
+);
 
-@include faces($display: fallback, $fontDir: '~@fontsource/open-sans/files', $weight: 800, $family: 'opensans-bold');
+@include faces($display: fallback, $directory: '~@fontsource/open-sans/files', $weights: 800, $family: 'opensans-bold');
 
 :root,
 :host {
