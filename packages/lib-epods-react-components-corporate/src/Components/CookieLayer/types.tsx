@@ -1,5 +1,4 @@
-export type CookieLayerProps = {
-    children?: React.ReactNode,
-    linkAddress?: string,
-    clickAction?: () => void
-} & React.ComponentPropsWithRef<'div'>;
+export type CookieLayerProps = React.ComponentPropsWithRef<'div'>;
+
+export type CookieLayerLinkProps = CookieLayerProps & { url?: string };
+export type CookieLayerButtonProps = CookieLayerProps & { clickAction?: () => void };

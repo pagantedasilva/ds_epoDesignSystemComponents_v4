@@ -1,83 +1,77 @@
 import { StyleObject } from 'src/Themes';
 
 export const cookieLayerContainerWrapper: StyleObject = {
-    marginTop: '0px',
-    marginRight: '0px',
-    marginBottom: '0px',
-    marginLeft: '0px',
-    width: '100%',
-    backgroundColor: 'var(--epods--color-corporate-primary-blue-36)',
-    display: 'flex',
-    flex: 'row',
-    justifyContent: 'center',
+  marginTop: '0px',
+  marginRight: '0px',
+  marginBottom: '0px',
+  marginLeft: '0px',
+  width: '100%',
+  backgroundColor: 'var(--epods--color-bg-primary-active)',
+  display: 'flex',
+  flex: 'row',
+  justifyContent: 'center',
 };
 
 export const cookieLayerContainer: StyleObject = {
-    display: 'flex',
-    flex: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'end',
-    width: '100%',
-    maxWidth: '1200px',
-    gap: '16px',
-    paddingTop: '24px',
-    paddingRight: '16px',
-    paddingBottom: '24px',
-    paddingLeft: '16px',
-    flexDirection: 'column',
-    '@media (min-width: 768px)': {
-        flexDirection: 'row',
-    },
-    '@media (min-width: 732px)': {
-        paddingRight: '32px',
-        paddingLeft: '32px',
-    },
-    
+  display: 'flex',
+  flex: 'row',
+  justifyContent: 'space-between',
+  alignItems: 'end',
+  width: '100%',
+  maxWidth: '1200px',
+  gap: '16px',
+  paddingTop: '24px',
+  paddingRight: '16px',
+  paddingBottom: '24px',
+  paddingLeft: '16px',
+  flexDirection: 'column',
+  '@media (min-width: 748px)': {
+    flexDirection: 'row',
+    paddingRight: '32px',
+    paddingLeft: '32px',
+  },
 };
 
 export const textSection: StyleObject = {
-    color: 'white',
-    maxWidth: '794px',
-}
+  color: 'var(--epods--color-text-inverted)',
+  maxWidth: '794px',
+};
 
 export const header: StyleObject = {
-    fontSize: 'var(--epods--font-size-h3)',
-    lineHeight: 'var(--epods--line-height-h4)',
-    paddingBottom: 'var(--epods--space-inset-m)',
-}
+  fontFamily: 'var(--epods--font-base-semibold)',
+  paddingBottom: 'var(--epods--space-inset-m)',
+};
 
 export const text: StyleObject = {
-    fontSize: 'var(--epods--font-size-c5)',
-    lineHeight: 'var(--epods--line-height-h4)',
-}
+  fontSize: 'var(--epods--font-size-c5)',
+  lineHeight: 'var(--epods--line-height-h4)',
+};
 
 export const cookiesInfoLink: StyleObject = {
-    fontSize: 'var(--epods--font-size-c5)',
-    lineHeight: 'var(--epods--line-height-h4)',
-    fontWeight: '600 !important',
-    color: 'white !important',
-}
-
+  fontSize: 'var(--epods--font-size-c5)',
+  lineHeight: 'var(--epods--line-height-h4)',
+  fontWeight: '600 !important',
+  color: 'var(--epods--color-text-inverted) !important',
+  '::after': {
+    backgroundColor: 'var(--epods--color-text-inverted) !important',
+  },
+};
 
 export const linkStyle: StyleObject = {
-    color: 'white !important',
-    fontSize: 'var(--epods--font-size-c5)',
-    // lineHeight: 'var(--epods--line-height-h4)',
-    lineHeight: '14px',
-    fontWeight: '600',
-}
+  color: 'var(--epods--color-text-inverted) !important',
+};
 
 export const buttonSection: StyleObject = {
-    display: 'flex',
-    wrap: 'nowrap',
-    gap: '16px',
-    justifyContent: 'right',
-}
+  display: 'flex',
+  wrap: 'nowrap',
+  gap: '16px',
+  justifyContent: 'right',
+};
 
 export const secondaryButton: StyleObject = {
-    textWrap: 'nowrap',
-}
+  textWrap: 'nowrap',
+};
 
 export const primaryButton: StyleObject = {
-    textWrap: 'nowrap',
-}
+  textWrap: 'nowrap',
+};

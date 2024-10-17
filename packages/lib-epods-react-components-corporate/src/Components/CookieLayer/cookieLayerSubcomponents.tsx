@@ -1,8 +1,8 @@
 import { useStyletron } from '@epo/epods-react-components';
 import React from 'react';
-import { CookieLayerProps } from './types';
+import { CookieLayerProps, CookieLayerLinkProps, CookieLayerButtonProps } from './types';
 import { Button } from '../Button';
-import { Link } from '@epo/epods-react-components/src/Components/Link';
+import { Link } from '../Link';
 import {
   cookieLayerContainerWrapper,
   cookieLayerContainer,
@@ -14,34 +14,47 @@ import {
   primaryButton,
   cookiesInfoLink,
 } from './styles';
-import { generateSubcomponent } from './utils';
+import { ForwardedGenericSubcomponent } from './utils';
 
 export const CookieLayerContainer = React.forwardRef<HTMLDivElement, CookieLayerProps>((props, ref) => {
   const { children } = props;
   const [css] = useStyletron();
   return (
     <div ref={ref} className={css(cookieLayerContainerWrapper)}>
-      <div className={css(cookieLayerContainer)}>
-      {children}
-      </div>
+      <div className={css(cookieLayerContainer)}>{children}</div>
     </div>
   );
 });
 
-export const TextSection = generateSubcomponent(textSection);
-export const Header = generateSubcomponent(header);
-export const Text = generateSubcomponent(text);
-export const CookiesInfoLink = React.forwardRef<HTMLDivElement, CookieLayerProps>((props, ref) => {
-  const { linkAddress, children } = props;
+export const TextSection = React.forwardRef<HTMLDivElement, CookieLayerProps>((props, ref) => (
+  <ForwardedGenericSubcomponent as="div" ref={ref} styleObject={textSection} {...props} />
+));
+
+export const Header = React.forwardRef<HTMLHeadingElement, CookieLayerProps>((props, ref) => (
+  <ForwardedGenericSubcomponent as="h4" ref={ref} className="mt-0 mb-0" styleObject={header} {...props} />
+));
+
+export const Text = React.forwardRef<HTMLDivElement, CookieLayerProps>((props, ref) => (
+  <ForwardedGenericSubcomponent as="div" ref={ref} styleObject={text} {...props} />
+));
+
+export const ButtonSection = React.forwardRef<HTMLDivElement, CookieLayerProps>((props, ref) => (
+  <ForwardedGenericSubcomponent as="div" ref={ref} styleObject={buttonSection} {...props} />
+));
+
+export const CookiesInfoLink = React.forwardRef<HTMLDivElement, CookieLayerLinkProps>((props, ref) => {
+  const { url: linkAddress, children } = props;
   const [css] = useStyletron();
   return (
     <div ref={ref}>
-      <Link className={css(cookiesInfoLink)}>{children}</Link>
+      <Link className={css(cookiesInfoLink)} href={linkAddress} size="normal">
+        {children}
+      </Link>
     </div>
   );
 });
-export const ButtonSection = generateSubcomponent(buttonSection);
-export const RejectButton = React.forwardRef<HTMLDivElement, CookieLayerProps>((props, ref) => {
+
+export const RejectButton = React.forwardRef<HTMLDivElement, CookieLayerButtonProps>((props, ref) => {
   const { clickAction, children } = props;
   const [css] = useStyletron();
   return (
@@ -50,7 +63,8 @@ export const RejectButton = React.forwardRef<HTMLDivElement, CookieLayerProps>((
     </Button>
   );
 });
-export const AcceptButton = React.forwardRef<HTMLDivElement, CookieLayerProps>((props, ref) => {
+
+export const AcceptButton = React.forwardRef<HTMLDivElement, CookieLayerButtonProps>((props, ref) => {
   const { clickAction, children } = props;
   const [css] = useStyletron();
   return (

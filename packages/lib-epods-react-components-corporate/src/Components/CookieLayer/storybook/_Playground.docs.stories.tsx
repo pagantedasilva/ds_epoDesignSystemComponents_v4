@@ -34,28 +34,27 @@ export const PlaygroundLite = ({ ...args }: CookieLayerProps) => {
   const [css] = useStyletron();
 
   const [isVisible, setIsVisible] = useState(true);
-  const handleButtonClick = (action: 'accept' | 'reject') => {
+  const handleButtonClick = () => {
     setIsVisible(false);
   };
-  if (!isVisible) {
-    return <></>;
-  }
 
   return (
-    <CookieLayer>
-      <TextSection>
-        <Header>{headerText}</Header>
-        <Text>
-          {text} 
-        </Text>
-        <CookiesInfoLink className={css(linkStyle)} linkAddress={linkAddress}>
-          {linkText}
-        </CookiesInfoLink>
-      </TextSection>
-      <ButtonSection>
-        <RejectButton clickAction={() => handleButtonClick('reject')}>{secondaryButtonText}</RejectButton>
-        <AcceptButton clickAction={() => handleButtonClick('accept')}>{primaryButtonText}</AcceptButton>
-      </ButtonSection>
-    </CookieLayer>
+    <>
+      {isVisible && (
+        <CookieLayer>
+          <TextSection>
+            <Header>{headerText}</Header>
+            <Text>{text}</Text>
+            <CookiesInfoLink className={css(linkStyle)} url={linkAddress}>
+              {linkText}
+            </CookiesInfoLink>
+          </TextSection>
+          <ButtonSection>
+            <RejectButton clickAction={() => handleButtonClick()}>{secondaryButtonText}</RejectButton>
+            <AcceptButton clickAction={() => handleButtonClick()}>{primaryButtonText}</AcceptButton>
+          </ButtonSection>
+        </CookieLayer>
+      )}
+    </>
   );
 };
