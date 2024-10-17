@@ -15,6 +15,7 @@ export interface ITabPopoverOption {
   colorIcon?: string;
   disabled?: boolean;
   subList?: ITabPopoverOption[];
+  separator?: boolean;
 }
 
 export interface IDropdownEvent {

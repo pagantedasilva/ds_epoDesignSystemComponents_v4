@@ -1,6 +1,7 @@
 import React from 'react';
 import { Menu, MenuItem } from './FloatingPopovers';
 import { PopoverSeparator } from './PopoverListItem';
+import { RecursiveSubMenuProps } from '../types';
 
 export const FloatingDropdownMenu = (props: any) => {
   const { items, buttonComponent, onClick } = props;
@@ -41,12 +42,12 @@ export const FloatingContextMenu = (props: any) => {
   );
 };
 
-const RecursiveSubMenu = (props: any) => {
+const RecursiveSubMenu = (props: RecursiveSubMenuProps) => {
   const { items, onClick } = props;
 
   return (
     <>
-      {items.map((item, index) => {
+      {items?.map((item, index) => {
         if (item.separator) {
           return <PopoverSeparator key={`separator-${index}`} />;
         }

@@ -2,7 +2,7 @@ import React, { useState, useEffect, useContext, useRef } from 'react';
 import { TabsContext } from '.';
 import { Input } from '..';
 import { useStyletron } from 'baseui';
-import { FloatingDropdownMenu } from '../Floating-ui/Components/FloatingDropdownMenu';
+import { FloatingDropdownMenu } from '../Floating-ui/Components/viewFloatingElements';
 import { Button } from '../Button';
 import {
   labelStyles,

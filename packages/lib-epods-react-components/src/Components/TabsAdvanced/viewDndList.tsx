@@ -27,7 +27,7 @@ import { ITabItem, DndListProps, DndItemProps } from './types'
 import { TEST_ID, DND_ACTIVATION_DISTANCE, SCREEN_READER_INSTRUCTIONS, FIRST_TAB_INDEX, LAST_TAB_INDEX, RENAME_ACTION } from './constants';
 import { uListStyles, listItemStyles } from './styles';
 import { findIndexes, findItemAndIndexById, getProcessedOptions } from './utils';
-import { FloatingContextMenu } from '../Floating-ui/Components/FloatingDropdownMenu';
+import { FloatingContextMenu } from '../Floating-ui/Components/viewFloatingElements';
 import { useContextMenu } from '../Contextmenu-next';
 
 export const DndList = (props: DndListProps) => {
