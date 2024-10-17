@@ -12,12 +12,10 @@ import {
 import { CookieLayer } from '../index';
 import { linkStyle } from '../styles';
 import { CookieLayerProps } from '../types';
-import { argTypes } from './config/argTypes';
 
 export default {
-  title: 'Components&Patterns/CookieLayer',
+  title: 'Modals/CookieLayer',
   component: CookieLayer,
-  argTypes: argTypes,
   // args: {
   //   story: 'prod',
   // },
