@@ -1,11 +1,18 @@
 import { useStyletron } from '@epo/epods-react-components';
 import React from 'react';
 import * as meta from '../../meta-data.json';
-import { CookieLayerContainer } from './cookieLayerSubcomponents';
+import {
+  CookieLayerContainer,
+  TextSection,
+  Header,
+  Text,
+  ButtonSection,
+  CookiesInfoLink,
+  RejectButton,
+  AcceptButton,
+} from './cookieLayerSubcomponents';
 import { cookieLayerContainer, cookieLayerContainerWrapper } from './styles';
 import { CookieLayerProps } from './types';
-
-export { CookieLayerContainer };
 
 export type ScratchComponentProps = {
   children?: React.ReactNode;
@@ -28,3 +35,5 @@ export const CookieLayer = React.forwardRef<HTMLDivElement, CookieLayerProps>((p
     </div>
   );
 });
+
+export { CookieLayerContainer, TextSection, Header, Text, ButtonSection, CookiesInfoLink, RejectButton, AcceptButton };

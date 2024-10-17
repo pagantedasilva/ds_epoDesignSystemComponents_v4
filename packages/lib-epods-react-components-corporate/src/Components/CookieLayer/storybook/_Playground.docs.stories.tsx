@@ -1,6 +1,7 @@
-import { useStyletron } from '@epo/epods-react-components/src/Themes';
+import { useStyletron } from '@epo/epods-react-components';
 import React, { useState } from 'react';
 import {
+  CookieLayer,
   AcceptButton,
   ButtonSection,
   CookiesInfoLink,
@@ -8,8 +9,7 @@ import {
   RejectButton,
   Text,
   TextSection,
-} from '../cookieLayerSubcomponents';
-import { CookieLayer } from '../index';
+} from '../index';
 import { linkStyle } from '../styles';
 import { CookieLayerProps } from '../types';
 
