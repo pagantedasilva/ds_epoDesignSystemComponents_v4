@@ -98,6 +98,19 @@ export const StyledLink = styled<IDummyProps, 'a', typeof Theme>('a', ({ disable
     textDecoration: 'none',
   },
   ':focus': focusRing,
+  '::after': {
+    content: '""',
+    position: 'absolute',
+    left: '0',
+    right: '0',
+    bottom: '0',
+    height: '0',
+    backgroundColor: 'var(--epods--color-bg-primary-active)',
+    opacity: '1',
+  },
+  ':hover::after': {
+    height: 'var(--epods--link-after-height)',
+  },
 }));
 
 /** Icons */
