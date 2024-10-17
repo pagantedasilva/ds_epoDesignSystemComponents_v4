@@ -36,7 +36,19 @@ export const ParentItem = ({
 
   return (
     <div ref={ref} className={className}>
-      <div>
+      <div 
+        // Test open on hover
+        // onMouseEnter={(e) => {
+        //   setIsPopoverOpen((prev) => {
+        //     return true;
+        //   });
+        // }}
+        // onMouseLeave={(e) => {
+        //   setIsPopoverOpen((prev) => {
+        //     return false;
+        //   });
+        // }}
+      >
         <ItemWrapper key={id} {...rest} id={id} className={`d-flex align-items-center ${wrapperClassName}`} size={size}>
           <Popover
             focusLock
