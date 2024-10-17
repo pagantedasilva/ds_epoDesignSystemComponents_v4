@@ -46,15 +46,17 @@ See the [Theme tab of CSS variables](/resources-and-support/getting-started/de
 
 To create a new theme, redefine the values from a copy of the light theme and import those into your project as the main theme.
 
+
+
+## Architecture
+
+|  |  |
+|--|--|
+| ![SCSS Structure](images/CSSArchitecture.png) | ![SCSS Structure](images/ThemeLevelsDiagram.png) |
+
+
+## Theme Designer
 View an early version of the [Theme editor tool](https://designsystem.internal.epo.org/sites/storybook-v3/iframe.html?args=&id=themedesigner--example&viewMode=story).
 
----
+![Theme Designer](images/ThemeDesigner.png)
 
-
-
-
----
-
-> Documentation for CSS variables:
-
-> Documentation for CSS utilities:
