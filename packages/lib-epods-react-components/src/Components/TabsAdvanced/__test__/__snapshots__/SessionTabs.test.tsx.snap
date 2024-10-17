@@ -68,7 +68,7 @@ exports[`TabsAdvanced component is rendered with default props 1`] = `
                       aria-haspopup="menu"
                       aria-label="[object Object]"
                       class="epo_cf epo_cg epo_av epo_as epo_ch epo_ci epo_cj epo_ck epo_cl"
-                      id="floating-ui-78m12"
+                      id="floating-ui-kxpr2"
                     >
                       <button
                         aria-label="Tab options"
@@ -129,7 +129,7 @@ exports[`TabsAdvanced component is rendered with default props 1`] = `
                       aria-haspopup="menu"
                       aria-label="[object Object]"
                       class="epo_cf epo_cg epo_av epo_as epo_ch epo_ci epo_cj epo_ck epo_cl"
-                      id="floating-ui-4gkp5"
+                      id="floating-ui-slfy5"
                     >
                       <button
                         aria-label="Tab options"
@@ -190,7 +190,7 @@ exports[`TabsAdvanced component is rendered with default props 1`] = `
                       aria-haspopup="menu"
                       aria-label="[object Object]"
                       class="epo_cf epo_cg epo_av epo_as epo_ch epo_ci epo_cj epo_ck epo_cl"
-                      id="floating-ui-cnge8"
+                      id="floating-ui-dsut8"
                     >
                       <button
                         aria-label="Tab options"
@@ -343,7 +343,7 @@ exports[`TabsAdvanced component should render with compact size 1`] = `
                       aria-haspopup="menu"
                       aria-label="[object Object]"
                       class="epo_cf epo_cg epo_av epo_as epo_ch epo_ci epo_cj epo_ck epo_cl"
-                      id="floating-ui-pi6920"
+                      id="floating-ui-knkl20"
                     >
                       <button
                         aria-label="Tab options"
@@ -404,7 +404,7 @@ exports[`TabsAdvanced component should render with compact size 1`] = `
                       aria-haspopup="menu"
                       aria-label="[object Object]"
                       class="epo_cf epo_cg epo_av epo_as epo_ch epo_ci epo_cj epo_ck epo_cl"
-                      id="floating-ui-c4lv23"
+                      id="floating-ui-i7bb23"
                     >
                       <button
                         aria-label="Tab options"
@@ -465,7 +465,7 @@ exports[`TabsAdvanced component should render with compact size 1`] = `
                       aria-haspopup="menu"
                       aria-label="[object Object]"
                       class="epo_cf epo_cg epo_av epo_as epo_ch epo_ci epo_cj epo_ck epo_cl"
-                      id="floating-ui-ndtc26"
+                      id="floating-ui-8gmz26"
                     >
                       <button
                         aria-label="Tab options"
@@ -618,7 +618,7 @@ exports[`TabsAdvanced component should render with mini size 1`] = `
                       aria-haspopup="menu"
                       aria-label="[object Object]"
                       class="epo_cf epo_cg epo_av epo_as epo_ch epo_ci epo_cj epo_ck epo_cl"
-                      id="floating-ui-2ll711"
+                      id="floating-ui-d2kj11"
                     >
                       <button
                         aria-label="Tab options"
@@ -679,7 +679,7 @@ exports[`TabsAdvanced component should render with mini size 1`] = `
                       aria-haspopup="menu"
                       aria-label="[object Object]"
                       class="epo_cf epo_cg epo_av epo_as epo_ch epo_ci epo_cj epo_ck epo_cl"
-                      id="floating-ui-g2u614"
+                      id="floating-ui-aqoc14"
                     >
                       <button
                         aria-label="Tab options"
@@ -740,7 +740,7 @@ exports[`TabsAdvanced component should render with mini size 1`] = `
                       aria-haspopup="menu"
                       aria-label="[object Object]"
                       class="epo_cf epo_cg epo_av epo_as epo_ch epo_ci epo_cj epo_ck epo_cl"
-                      id="floating-ui-oq9017"
+                      id="floating-ui-iibt17"
                     >
                       <button
                         aria-label="Tab options"
