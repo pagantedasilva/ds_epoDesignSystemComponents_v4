@@ -149,6 +149,7 @@ export const DndList = (props: DndListProps) => {
     return (
       <DndItem
         item={item}
+        key={index}
         index={index}
         makeTabVisible={makeTabVisible}
         isDragOverlay={isDragOverlay}

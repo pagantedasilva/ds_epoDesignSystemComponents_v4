@@ -188,7 +188,7 @@ export const sessionTabStyles = ({
       maxWidth: 'calc(100% - 30px)',
       width: '100%',
       position: 'absolute',
-      backgroundColor: phantom && isActive ? 'var(--epods--color-bg-primary)' : '',
+      backgroundColor: phantom && isActive ? 'var(--epods--color-bg-primary)' : undefined,
       left: '50%',
       transform: 'translate(-50%, 50%)',
       bottom: '1px',
