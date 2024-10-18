@@ -16,6 +16,8 @@ export const ParentItem = ({
   icon,
   iconSize,
   size,
+  className,
+  wrapperClassName,
   ...rest
 }: any) => {
   const splitSubitemsRef = React.useRef<any>(null);
@@ -33,9 +35,21 @@ export const ParentItem = ({
 	const ariaDisabled = disabled ? {"aria-disabled": "true"} : {} */
 
   return (
-    <div ref={ref}>
-      <div>
-        <ItemWrapper key={id} {...rest} id={id} className="d-flex align-items-center" size={size}>
+    <div ref={ref} className={className}>
+      <div 
+        // Test open on hover
+        // onMouseEnter={(e) => {
+        //   setIsPopoverOpen((prev) => {
+        //     return true;
+        //   });
+        // }}
+        // onMouseLeave={(e) => {
+        //   setIsPopoverOpen((prev) => {
+        //     return false;
+        //   });
+        // }}
+      >
+        <ItemWrapper key={id} {...rest} id={id} className={`d-flex align-items-center ${wrapperClassName}`} size={size}>
           <Popover
             focusLock
             renderAll

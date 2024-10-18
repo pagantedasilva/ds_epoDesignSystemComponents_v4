@@ -28,6 +28,8 @@ export const ChildItem = ({
   showActionsOnFocus,
   showActionsOnHover,
   customItem,
+  className,
+  wrapperClassName,
   ...rest
 }: any) => {
   const { handleKeyDown, setupParent, parentRef, focusFirst } = useSimpleFocusManager({
@@ -96,7 +98,7 @@ export const ChildItem = ({
   };
 
   return (
-    <div ref={ref}>
+    <div ref={ref} className={className}>
       <div ref={parentRef} {...manageFocusIn} {...manageHoverIn}>
         <ItemWrapper
           key={id} /* {...item} */
@@ -105,7 +107,7 @@ export const ChildItem = ({
           onKeyDown={(e) => {
             handleKeyDown(e);
           }}
-          className="d-flex align-items-center"
+          className={`d-flex align-items-center ${wrapperClassName}`}
           size={size}
           selectedPath={selectedPath}
           data-hightlighted={isHighlited.toString}
@@ -121,11 +123,11 @@ export const ChildItem = ({
               size={size}
               iconSize={iconSize}
               /* selectedPath={selectedPath} */
-              {...mainButtonProps}
+              {...mainButtonProps} // Review if needed
               showCheckbox={showCheckbox}
               isSelected={rest.selected}
               {...restMainButtonProps}
-              onKeyDown={(e) => {
+              onKeyDown={(e) => { // Review if needed, incase using mainButtonProps
                 onKeyDown(e);
               }}
             >
