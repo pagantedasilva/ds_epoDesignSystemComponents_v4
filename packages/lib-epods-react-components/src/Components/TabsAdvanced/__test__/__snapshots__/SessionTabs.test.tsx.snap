@@ -68,7 +68,6 @@ exports[`TabsAdvanced component is rendered with default props 1`] = `
                       aria-haspopup="menu"
                       aria-label="[object Object]"
                       class="epo_cf epo_cg epo_av epo_as epo_ch epo_ci epo_cj epo_ck epo_cl"
-                      id="floating-ui-kxpr2"
                     >
                       <button
                         aria-label="Tab options"
@@ -129,7 +128,6 @@ exports[`TabsAdvanced component is rendered with default props 1`] = `
                       aria-haspopup="menu"
                       aria-label="[object Object]"
                       class="epo_cf epo_cg epo_av epo_as epo_ch epo_ci epo_cj epo_ck epo_cl"
-                      id="floating-ui-slfy5"
                     >
                       <button
                         aria-label="Tab options"
@@ -190,7 +188,6 @@ exports[`TabsAdvanced component is rendered with default props 1`] = `
                       aria-haspopup="menu"
                       aria-label="[object Object]"
                       class="epo_cf epo_cg epo_av epo_as epo_ch epo_ci epo_cj epo_ck epo_cl"
-                      id="floating-ui-dsut8"
                     >
                       <button
                         aria-label="Tab options"
@@ -343,7 +340,6 @@ exports[`TabsAdvanced component should render with compact size 1`] = `
                       aria-haspopup="menu"
                       aria-label="[object Object]"
                       class="epo_cf epo_cg epo_av epo_as epo_ch epo_ci epo_cj epo_ck epo_cl"
-                      id="floating-ui-knkl20"
                     >
                       <button
                         aria-label="Tab options"
@@ -404,7 +400,6 @@ exports[`TabsAdvanced component should render with compact size 1`] = `
                       aria-haspopup="menu"
                       aria-label="[object Object]"
                       class="epo_cf epo_cg epo_av epo_as epo_ch epo_ci epo_cj epo_ck epo_cl"
-                      id="floating-ui-i7bb23"
                     >
                       <button
                         aria-label="Tab options"
@@ -465,7 +460,6 @@ exports[`TabsAdvanced component should render with compact size 1`] = `
                       aria-haspopup="menu"
                       aria-label="[object Object]"
                       class="epo_cf epo_cg epo_av epo_as epo_ch epo_ci epo_cj epo_ck epo_cl"
-                      id="floating-ui-8gmz26"
                     >
                       <button
                         aria-label="Tab options"
@@ -618,7 +612,6 @@ exports[`TabsAdvanced component should render with mini size 1`] = `
                       aria-haspopup="menu"
                       aria-label="[object Object]"
                       class="epo_cf epo_cg epo_av epo_as epo_ch epo_ci epo_cj epo_ck epo_cl"
-                      id="floating-ui-d2kj11"
                     >
                       <button
                         aria-label="Tab options"
@@ -679,7 +672,6 @@ exports[`TabsAdvanced component should render with mini size 1`] = `
                       aria-haspopup="menu"
                       aria-label="[object Object]"
                       class="epo_cf epo_cg epo_av epo_as epo_ch epo_ci epo_cj epo_ck epo_cl"
-                      id="floating-ui-aqoc14"
                     >
                       <button
                         aria-label="Tab options"
@@ -740,7 +732,6 @@ exports[`TabsAdvanced component should render with mini size 1`] = `
                       aria-haspopup="menu"
                       aria-label="[object Object]"
                       class="epo_cf epo_cg epo_av epo_as epo_ch epo_ci epo_cj epo_ck epo_cl"
-                      id="floating-ui-iibt17"
                     >
                       <button
                         aria-label="Tab options"

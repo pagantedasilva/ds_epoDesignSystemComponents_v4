@@ -57,7 +57,7 @@ describe('TabsAdvanced component', () => {
               {
                 id: tabs.length.toString(),
                 name: selectedTab.name,
-                editName: (newName: any) => { },
+                editName: (newName: any) => {},
                 disabled: false,
               },
             ]);
@@ -141,19 +141,52 @@ describe('TabsAdvanced component', () => {
 
   test('is rendered with default props', () => {
     const { getByTestId } = render(<SessionTabsComponent />);
-    expect(getByTestId('epo-tabs')).toMatchSnapshot();
+    const tabs = getByTestId('epo-tabs');
+    const removeFloatingUiIds = (element) => {
+      element.querySelectorAll('[id]').forEach((node) => {
+        if (/^floating-ui-.*/.test(node.id)) {
+          node.removeAttribute('id');
+        }
+      });
+    };
+
+    removeFloatingUiIds(tabs);
+
+    expect(tabs).toMatchSnapshot();
   });
 
   test('should render with mini size', () => {
     const SessionTabsMini = wrappedWithTheme(<SessionsTab size="mini" />);
     const { getByTestId } = render(<SessionTabsMini />);
-    expect(getByTestId('epo-tabs')).toMatchSnapshot();
+    const tabs = getByTestId('epo-tabs');
+    const removeFloatingUiIds = (element) => {
+      element.querySelectorAll('[id]').forEach((node) => {
+        if (/^floating-ui-.*/.test(node.id)) {
+          node.removeAttribute('id');
+        }
+      });
+    };
+
+    removeFloatingUiIds(tabs);
+
+    expect(tabs).toMatchSnapshot();
   });
 
   test('should render with compact size', () => {
     const SessionTabsCompact = wrappedWithTheme(<SessionsTab size="compact" />);
     const { getByTestId } = render(<SessionTabsCompact />);
-    expect(getByTestId('epo-tabs')).toMatchSnapshot();
+    const tabs = getByTestId('epo-tabs');
+    const removeFloatingUiIds = (element) => {
+      element.querySelectorAll('[id]').forEach((node) => {
+        if (/^floating-ui-.*/.test(node.id)) {
+          node.removeAttribute('id');
+        }
+      });
+    };
+
+    removeFloatingUiIds(tabs);
+
+    expect(tabs).toMatchSnapshot();
   });
 
   test('should change active tab with click', () => {
@@ -383,7 +416,7 @@ describe('SessionTabs component with tab overflow', () => {
               {
                 id: tabs.length.toString(),
                 name: selectedTab.name,
-                editName: (newName: any) => { },
+                editName: (newName: any) => {},
                 disabled: false,
               },
             ]);
@@ -518,7 +551,7 @@ describe.skip('SessionTabs component with false props', () => {
               {
                 id: tabs.length.toString(),
                 name: selectedTab.name,
-                editName: (newName: any) => { },
+                editName: (newName: any) => {},
                 disabled: false,
               },
             ]);
@@ -593,7 +626,18 @@ describe.skip('SessionTabs component with false props', () => {
 
   test('is rendered with default props', () => {
     const { getByTestId } = render(<SessionTabsComponent />);
-    expect(getByTestId('epo-tabs')).toMatchSnapshot();
+    const tabs = getByTestId('epo-tabs');
+    const removeFloatingUiIds = (element) => {
+      element.querySelectorAll('[id]').forEach((node) => {
+        if (/^floating-ui-.*/.test(node.id)) {
+          node.removeAttribute('id');
+        }
+      });
+    };
+
+    removeFloatingUiIds(tabs);
+
+    expect(tabs).toMatchSnapshot();
   });
 
   test('should not be able to create new tab', () => {
