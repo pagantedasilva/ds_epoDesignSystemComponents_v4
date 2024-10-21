@@ -48,6 +48,36 @@
 	--epods--line-height-c6: 18px;
 
 	/**/
+	/* Old variables that are still used by some projects (this in v4 won't exist anymore */
+	/* -------------------------------- */
+
+	--epods--font-size-base-p: var(--epods--font-size-p);
+	--epods--font-size-base-h1: var(--epods--font-size-h1)
+	--epods--font-size-base-h2: var(--epods--font-size-h2);
+	--epods--font-size-base-h3: var(--epods--font-size-h3);
+	--epods--font-size-base-h4: var(--epods--font-size-h4);
+	--epods--font-size-base-h5: var(--epods--font-size-h5);
+	--epods--font-size-base-h6: var(--epods--font-size-h6);
+	--epods--font-size-base-link: var(--epods--font-size-link);
+	--epods--font-size-base-c5: var(--epods--font-size-c5);
+	--epods--font-size-base-c6: var(--epods--font-size-c6);
+
+	--epods--line-height-base-p: var(--epods--line-height-p);
+	--epods--line-height-base-h1: var(--epods--line-height-h1);
+	--epods--line-height-base-h2: var(--epods--line-height-h2);
+	--epods--line-height-base-h3: var(--epods--line-height-h3);
+	--epods--line-height-base-h4: var(--epods--line-height-h4);
+	--epods--line-height-base-h5: var(--epods--line-height-h5);
+	--epods--line-height-base-h6: var(--epods--line-height-h6);
+	--epods--line-height-base-link: var(--epods--line-height-link);
+	--epods--line-height-base-c5: var(--epods--line-height-c5);
+	--epods--line-height-base-c6: var(--epods--line-height-c6);
+
+	/**/
+	/* End  */
+	/* -------------------------------- */	
+
+	/**/
 	/* FONT WEIGHTS */
 	/* -------------------------------- */
 	--epods--text-regular-font-weight: 400;
