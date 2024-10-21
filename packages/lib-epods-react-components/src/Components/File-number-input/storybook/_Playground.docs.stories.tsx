@@ -5,6 +5,8 @@ import { Primary, ArgsTable, PRIMARY_STORY } from '@storybook/addon-docs/blocks'
 import { argTypes } from './config/argTypes';
 import { Decorator } from '../../../Utilities/Storybook/DocsDecorator';
 import { examplesJson, infoDescription } from './config/DocsConfig';
+import { Button } from '../../Button';
+import { Input } from '../../Input';
 
 export default {
   title: 'EPO/FileNumberInput',
@@ -27,8 +29,27 @@ export const PlaygroundLite = ({ ...args }: FileNumberInputProps) => {
   const [result, setResult] = React.useState('');
   const [dValue, setdValue] = React.useState('');
 
+  const menuItems = [
+    {
+      id: 'open-in-new-tab',
+      label: 'Open in new tab',
+      icon: 'open_in_new',
+      onItemSelect: () => console.log('open in new selected'),
+      closeOnSelect: true,
+    },
+    { id: 'open-in-disabled', label: 'Open in:', icon: 'apps', disabled: true },
+    { id: 'ansera', label: 'Ansera', href: '//www.example.com/ansera', closeOnSelect: true },
+    {
+      id: 'dfr',
+      label: 'DFR',
+      href: '//www.example.com/dfr',
+      onItemSelect: () => console.log('DFR selected'),
+      closeOnSelect: true,
+    },
+  ];
+
   return (
-    <div className="p-m d-flex" style={{ height: '400px', zIndex: 2 }}>
+    <div className="p-m xxd-flex" style={{ height: '400px', zIndex: 2 }}>
       <FileNumberInput
         {...args}
         dossiers={dossiers}
@@ -50,6 +71,10 @@ export const PlaygroundLite = ({ ...args }: FileNumberInputProps) => {
           setResult(item + ' was selected by clicking on action button');
           setdValue('');
         }}
+        enableContextMenu
+        contextMenuItems={menuItems}
+        // inputWidth="499px"
+        // size="compact"
       />
       <div>{result ? <p className="ml-m">{result}</p> : null}</div>
     </div>

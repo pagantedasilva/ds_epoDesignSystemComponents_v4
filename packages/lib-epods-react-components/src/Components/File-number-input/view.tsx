@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef, useImperativeHandle } from 'react';
+import React, { useState, useEffect, useRef, useImperativeHandle, FocusEvent } from 'react';
 
 import { PLACEMENT } from 'baseui/popover';
 const Highlighter = require('react-highlight-words');
@@ -19,8 +19,11 @@ import { IDummyProps } from './types';
 import { focusRingOutline, focusRingInset, focusRingNoGap } from '../../Themes/base/focusRing';
 import { borderColor, borderRadius } from '../../Utilities/utils/Theming';
 import {
-  containerStyleBySize,
+  borderRadiusContainer,
+  containerMaxWithBySize,
   cssStyleBySize,
+  getBaseButtonStyle,
+  getInputStyle,
   iconSize,
   itemFileNumberInputStyling,
   popoverStylesBySize,
@@ -55,6 +58,7 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
     onItemSelect,
     onInputSelect,
     onButtonClick,
+    onBlur,
     listPlacement = PLACEMENT.bottomLeft,
     buttonOverrides,
     popoverMountNode,
@@ -69,7 +73,8 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
     enableContextMenu = false,
     contextMenuItems,
     errorMessage,
-    maxListHeight,
+    maxHeightList,
+    inputWidth,
     autofocus,
     defaultValue,
     isErrorRightAligned = false,
@@ -126,6 +131,8 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
   const inputRef = useRef<HTMLInputElement>(null);
   const listRef = useRef<HTMLUListElement>(null);
 
+  console.warn('DS library - File-number-input - do not use inputWidth and size in the same time');
+
   /**
    * All these for props changes
    */
@@ -172,16 +179,21 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
   useEffect(() => {
     if (isError || autofocus) {
       inputRef.current?.focus();
-      setInputFocused(true);
+      // setInputFocused(true);
     }
   }, [isError, autofocus]);
 
-  const containerFocusStyle = isInputFocused
-    ? {
-        ...focusRingOutline,
-        ...borderRadius('var(--epods--border-radius)'),
-      }
-    : {};
+  // const containerFocusStyle = isInputFocused
+  //   ? {
+  //       ...focusRingOutline,
+  //       ...borderRadius('var(--epods--border-radius)'),
+  //     }
+  //   : {};
+
+  const containerFocusStyle = {
+    ...focusRingOutline,
+    ...borderRadius('var(--epods--border-radius)'),
+  };
 
   const rightCaptionAlignment = isErrorRightAligned
     ? {
@@ -237,7 +249,7 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
     if (inputValue && onInputSelect) {
       onInputSelect(inputValue);
       inputRef.current?.blur();
-      setInputFocused(false);
+      // setInputFocused(false);
       setIsFilteringOn(false);
       setTypedString('');
       setNoOfTyping(0);
@@ -265,6 +277,8 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
     return isKeyPressed(event, 'ArrowUp') || isKeyPressed(event, 'ArrowDown');
   }, []);
 
+  console.log('inputWidth', inputWidth);
+
   return (
     <FormControl
       className={css({ margin: '0px' })}
@@ -279,6 +293,8 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
           style: () => {
             return {
               marginBottom: '0px',
+              width: inputWidth || containerMaxWithBySize(size),
+              border: 'solid red 1px',
             };
           },
         },
@@ -294,13 +310,12 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
         part: `epo-file-number-input-${meta.version}`,
       }}
     >
-      <div data-testid="epo-file-number-input" className="d-inline-flex align-items-center">
+      <div data-testid="epo-file-number-input" className="d-inline-flex align-items-center w-100">
         <Popover
           autoFocus={false}
           focusLock={false}
           className={css({
-            ...popoverStylesBySize(size),
-            maxHeight: maxListHeight || '400px',
+            maxHeight: maxHeightList || '400px',
             overflowY: 'auto',
             padding: '0px',
             marginTop: 'var(--epods--space-inset-s)',
@@ -311,6 +326,8 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
               style: {
                 boxShadow: 'var(--epods--box-shadow-third-bottom)',
                 ...borderRadius('var(--epods--border-radius)'),
+                width: inputWidth ? '100%' : popoverStylesBySize(size),
+                color: 'red',
               },
             },
           }}
@@ -323,7 +340,6 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
           size={size}
           onClickOutside={() => {
             setIsListOpen(false);
-            setInputFocused(false);
             setInputValue(previousValue);
             setFilteredDossiers(initialDossiers);
             setTypedString('');
@@ -333,7 +349,6 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
           }}
           onEsc={() => {
             setIsListOpen(false);
-            setInputFocused(false);
             setInputValue(previousValue);
             setFilteredDossiers(initialDossiers);
             setTypedString('');
@@ -367,7 +382,6 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
                     if (onItemSelect) {
                       onItemSelect(target.innerText);
                       inputRef.current?.blur();
-                      setInputFocused(false);
                       setIsFilteringOn(false);
                       setTypedString('');
                       setNoOfTyping(0);
@@ -397,7 +411,6 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
                       if (onItemSelect) {
                         onItemSelect(selectedItem);
                         inputRef.current?.blur();
-                        setInputFocused(false);
                         setIsFilteringOn(false);
                         setTypedString('');
                         setNoOfTyping(0);
@@ -464,6 +477,11 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
         >
           <div
             ref={ref}
+            onBlur={(event: FocusEvent<HTMLDivElement>) => {
+              if (onBlur) {
+                onBlur(event);
+              }
+            }}
             onKeyDown={(event: React.KeyboardEvent<HTMLDivElement>) => {
               if (isEnterPressed(event)) {
                 if (isListOpen) {
@@ -525,10 +543,12 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
             }}
             tabIndex={-1}
             className={
-              'd-inline-flex ' +
+              'd-inline-flex w-100 ' +
               css({
-                ...containerStyleBySize(size),
-                ...containerFocusStyle,
+                ':focus-within': {
+                  ...containerFocusStyle,
+                },
+                ...borderRadiusContainer,
               })
             }
           >
@@ -547,31 +567,7 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
               }}
               overrides={{
                 Root: {
-                  style: () => {
-                    return {
-                      borderTopRightRadius: '0px',
-                      borderBottomRightRadius: '0px',
-                      borderRight: 'none',
-                      borderTopColor: isHoverActive
-                        ? 'var(--epods--color-border-active)'
-                        : 'var(--epods--color-border)',
-                      borderTopStyle: 'solid',
-                      borderTopWidth: '1px',
-                      borderLeftColor: isHoverActive
-                        ? 'var(--epods--color-border-active)'
-                        : 'var(--epods--color-border)',
-                      borderLeftStyle: 'solid',
-                      borderLeftWidth: '1px',
-                      borderBottomColor: isHoverActive
-                        ? 'var(--epods--color-border-active)'
-                        : 'var(--epods--color-border)',
-                      borderBottpmStyle: 'solid',
-                      borderBottomWidth: '1px',
-                      ':hover': {
-                        ...borderColor('var(--epods--color-border-active)'),
-                      },
-                    };
-                  },
+                  style: () => getInputStyle(isHoverActive),
                 },
               }}
               inputRef={inputRef}
@@ -583,7 +579,6 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
                   const target = event.target;
                   target.select();
 
-                  setInputFocused(true);
                   openListAndHighlightTheItem();
 
                   /**
@@ -609,7 +604,6 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
               onKeyDown={(event: React.KeyboardEvent<HTMLInputElement>) => {
                 if (event.key === 'Tab') {
                   setIsListOpen(false);
-                  setInputFocused(false);
                 }
               }}
               value={inputValue}
@@ -644,11 +638,7 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
                 overrides={{
                   ...buttonOverrides,
                   BaseButton: {
-                    style: () => {
-                      return {
-                        borderColor: isHoverActive ? 'var(--epods--color-border-active)' : 'var(--epods--color-border)',
-                      };
-                    },
+                    style: () => getBaseButtonStyle(isHoverActive),
                     props: {
                       onMouseEnter: () => {
                         setIsHoverActive(true);
@@ -664,9 +654,7 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
                     onButtonClick(inputValue);
                     setPreviousErrorMessage('');
                     setIsListOpen(false);
-                    setInputFocused(false);
                     inputRef.current?.blur();
-                    setInputFocused(false);
                     setIsFilteringOn(false);
                     setTypedString('');
                     setNoOfTyping(0);

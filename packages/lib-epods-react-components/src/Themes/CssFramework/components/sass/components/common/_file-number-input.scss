@@ -1,14 +1,14 @@
 [data-epo='epo-file-number-input-#{$version}'],
 :root ::part(epo-file-number-input-#{$version}) {
-	--epods--file-number-input-container-mini-size: 160px;
-    --epods--file-number-input-container-compact-size: 170px;
-    --epods--file-number-input-container-default-size: 183px;
+  --epods--file-number-input-container-mini-size: 160px;
+  --epods--file-number-input-container-compact-size: 170px;
+  --epods--file-number-input-container-default-size: 238px; // 183px;
 
-	--epods--file-number-input-popover-top-mini-size: 4px;
-    --epods--file-number-input-popover-top-compact-size: 5px;
-    --epods--file-number-input-popover-top-default-size: 5px;
+  --epods--file-number-input-popover-top-mini-size: 4px;
+  --epods--file-number-input-popover-top-compact-size: 5px;
+  --epods--file-number-input-popover-top-default-size: 5px;
 
-    --epods--file-number-input-popover-width-mini-size: 177px;
-    --epods--file-number-input-popover-width-compact-size: 220px;
-    --epods--file-number-input-popover-width-default-size: 220px;
+  --epods--file-number-input-popover-width-mini-size: 177px;
+  --epods--file-number-input-popover-width-compact-size: 220px;
+  --epods--file-number-input-popover-width-default-size: 220px; // 220px;
 }

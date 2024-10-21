@@ -1,4 +1,4 @@
-import { ReactNode } from 'react';
+import { ChangeEvent, ReactNode, FocusEvent } from 'react';
 
 import { ButtonProps } from 'baseui/button';
 import { ButtonOverrides } from 'baseui/button';
@@ -49,6 +49,10 @@ export interface ISharedOwnProps {
    * Callback called when list is closed
    */
   onListClose?: () => void;
+  /**
+   * Callback called when input blur is triggered
+   */
+  onBlur?: (event: FocusEvent<HTMLDivElement>) => void;
   /**
    * Callback called when item list click event is triggered or enter/space key pressed
    */
@@ -104,7 +108,11 @@ export interface ISharedOwnProps {
   /**
    * The max height of the list
    */
-  maxListHeight?: string;
+  maxHeightList?: string;
+  /**
+   * The input width (e.g. used when mini, compact, default are not enough)
+   */
+  inputWidth?: string;
   /**
    * Focus on the input when component is loaded
    */
