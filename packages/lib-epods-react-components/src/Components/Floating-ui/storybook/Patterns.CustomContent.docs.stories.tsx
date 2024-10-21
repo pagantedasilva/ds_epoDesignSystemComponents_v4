@@ -32,27 +32,29 @@ export const CustomContent = () => {
   const ItemWithUseEffect = () => {
     React.useEffect(() => {
       setTimeout(() => {
-        inputRef.current?.focus()
-      }, 1)
-    }, [])
+        inputRef.current?.focus();
+      }, 1);
+    }, []);
 
     const inputRef = React.useRef<HTMLInputElement | null>(null);
     const [value, setValue] = useState('Default');
 
     return (
-      <div onClick={(e) => {
-        e.preventDefault()
-        e.stopPropagation()
-      }}>
-        <div onMouseDown={() => console.log("test")}>
+      <div
+        onClick={(e) => {
+          e.preventDefault();
+          e.stopPropagation();
+        }}
+      >
+        <div onMouseDown={() => console.log('test')}>
           <div>
-            <Icon icon='drawers_outline' />
+            <Icon icon="drawers_outline" />
             <div>Edit drawer label</div>
           </div>
           <div>Changes apply to this drawer</div>
           <FormControl
             caption="Optional help text"
-            error={() => console.log("error")}
+            error={() => console.log('error')}
             positive={true}
             disabled={false}
             warning={false}
@@ -83,34 +85,35 @@ export const CustomContent = () => {
         </div>
       </div>
     );
-  }
+  };
 
   const ItemWithFocusLock = () => {
-
     React.useEffect(() => {
       setTimeout(() => {
-        inputRef.current?.focus()
-      }, 1100)
-    }, [])
+        inputRef.current?.focus();
+      }, 1100);
+    }, []);
 
     const inputRef = React.useRef<HTMLInputElement | null>(null);
     const [value, setValue] = useState('Default');
 
     return (
       <FocusLock returnFocus>
-        <div onClick={(e) => {
-          e.preventDefault()
-          e.stopPropagation()
-        }}>
-          <div onMouseDown={() => console.log("test")}>
+        <div
+          onClick={(e) => {
+            e.preventDefault();
+            e.stopPropagation();
+          }}
+        >
+          <div onMouseDown={() => console.log('test')}>
             <div>
-              <Icon icon='drawers_outline' />
+              <Icon icon="drawers_outline" />
               <div>Edit drawer label</div>
             </div>
             <div>Changes apply to this drawer</div>
             <FormControl
               caption="Optional help text"
-              error={() => console.log("error")}
+              error={() => console.log('error')}
               positive={true}
               disabled={false}
               warning={false}
@@ -149,18 +152,20 @@ export const CustomContent = () => {
     const [value, setValue] = useState('Default');
 
     return (
-      <div onClick={(e) => {
-        e.preventDefault()
-        e.stopPropagation()
-      }}>
+      <div
+        onClick={(e) => {
+          e.preventDefault();
+          e.stopPropagation();
+        }}
+      >
         <div>
-          <Icon icon='drawers_outline' />
+          <Icon icon="drawers_outline" />
           <div>Edit drawer label</div>
         </div>
         <div>Changes apply to this drawer</div>
         <FormControl
           caption="Optional help text"
-          error={() => console.log("error")}
+          error={() => console.log('error')}
           positive={true}
           disabled={false}
           warning={false}
@@ -190,26 +195,25 @@ export const CustomContent = () => {
         </FormControl>
       </div>
     );
-  }
+  };
 
   const ItemWithFloatingFocus = () => {
     const { context } = useFloating();
-
 
     const inputRef = React.useRef<HTMLInputElement | null>(null);
     const [value, setValue] = useState('Default');
 
     return (
       <FloatingFocusManager context={context} initialFocus={inputRef}>
-        <div onMouseDown={() => console.log("test")}>
+        <div onMouseDown={() => console.log('test')}>
           <div>
-            <Icon icon='drawers_outline' />
+            <Icon icon="drawers_outline" />
             <div>Edit drawer label</div>
           </div>
           <div>Changes apply to this drawer</div>
           <FormControl
             caption="Optional help text"
-            error={() => console.log("error")}
+            error={() => console.log('error')}
             positive={true}
             disabled={false}
             warning={false}
@@ -240,17 +244,25 @@ export const CustomContent = () => {
         </div>
       </FloatingFocusManager>
     );
-  }
+  };
 
   return (
     <div className={css({ display: 'flex', flexDirection: 'row', gap: '4px' })}>
-      <div className={css({ maxWidth: "280px", height: "180px", display: "flex", flexDirection: "column", justifyContent: "space-between" })}>
+      <div
+        className={css({
+          maxWidth: '280px',
+          height: '180px',
+          display: 'flex',
+          flexDirection: 'column',
+          justifyContent: 'space-between',
+        })}
+      >
         <h4>1. Setting the focus via react-focus-lock (Current implementation in Ansera)(Several bugs)</h4>
         <DecorativeDrawer>
           <FloatingDropdownMenu
             items={generateItems(<ItemWithFocusLock />)}
             buttonComponent={
-              <Button iconBefore="more_vert" size="default" aria-label="Edit" theme='tertiary-phantom' />
+              <Button iconBefore="more_vert" size="default" aria-label="Edit" theme="tertiary-phantom" />
             }
             onClick={(selectedItem) => {
               alert('element Clicked');
@@ -259,13 +271,21 @@ export const CustomContent = () => {
           />
         </DecorativeDrawer>
       </div>
-      <div className={css({ maxWidth: "280px", height: "180px", display: "flex", flexDirection: "column", justifyContent: "space-between" })}>
+      <div
+        className={css({
+          maxWidth: '280px',
+          height: '180px',
+          display: 'flex',
+          flexDirection: 'column',
+          justifyContent: 'space-between',
+        })}
+      >
         <h4>2. No focus managment (default FloatingUI behavior)</h4>
         <DecorativeDrawer>
           <FloatingDropdownMenu
             items={generateItems(<ItemWithNoFocusManagement />)}
             buttonComponent={
-              <Button iconBefore="more_vert" size="default" aria-label="Edit" theme='tertiary-phantom' />
+              <Button iconBefore="more_vert" size="default" aria-label="Edit" theme="tertiary-phantom" />
             }
             onClick={(selectedItem) => {
               alert('element Clicked');
@@ -274,13 +294,21 @@ export const CustomContent = () => {
           />
         </DecorativeDrawer>
       </div>
-      <div className={css({ maxWidth: "280px", height: "180px", display: "flex", flexDirection: "column", justifyContent: "space-between" })}>
+      <div
+        className={css({
+          maxWidth: '280px',
+          height: '180px',
+          display: 'flex',
+          flexDirection: 'column',
+          justifyContent: 'space-between',
+        })}
+      >
         <h4>3. Setting the focus programatically via useEffect</h4>
         <DecorativeDrawer>
           <FloatingDropdownMenu
             items={generateItems(<ItemWithUseEffect />)}
             buttonComponent={
-              <Button iconBefore="more_vert" size="default" aria-label="Edit" theme='tertiary-phantom' />
+              <Button iconBefore="more_vert" size="default" aria-label="Edit" theme="tertiary-phantom" />
             }
             onClick={(selectedItem) => {
               alert('element Clicked');
@@ -290,13 +318,21 @@ export const CustomContent = () => {
         </DecorativeDrawer>
       </div>
 
-      <div className={css({ maxWidth: "280px", height: "180px", display: "flex", flexDirection: "column", justifyContent: "space-between" })}>
+      <div
+        className={css({
+          maxWidth: '280px',
+          height: '180px',
+          display: 'flex',
+          flexDirection: 'column',
+          justifyContent: 'space-between',
+        })}
+      >
         <h4>4. Setting the focus via FloatingUI focus manager (Not working yet)</h4>
         <DecorativeDrawer>
           <FloatingDropdownMenu
             items={generateItems(<ItemWithFloatingFocus />)}
             buttonComponent={
-              <Button iconBefore="more_vert" size="default" aria-label="Edit" theme='tertiary-phantom' />
+              <Button iconBefore="more_vert" size="default" aria-label="Edit" theme="tertiary-phantom" />
             }
             onClick={(selectedItem) => {
               alert('element Clicked');
@@ -310,32 +346,31 @@ export const CustomContent = () => {
 };
 
 const DecorativeDrawer = (props) => {
-  const { children } = props
+  const { children } = props;
   const [css] = useStyletron();
 
   return (
-    <div className={css({
-      display: "flex",
-      flexDirection: "row",
-      alignItems: "center",
-      justifyContent: "center",
-      border: '1px solid grey;',
-      borderRadius: '6px',
-      gap: "2px",
-      padding: "2px",
-      width: "fit-content"
-    })}>
-      <Button iconBefore="tag" size="default" aria-label="Edit" theme='tertiary-phantom' />
+    <div
+      className={css({
+        display: 'flex',
+        flexDirection: 'row',
+        alignItems: 'center',
+        justifyContent: 'center',
+        border: '1px solid grey;',
+        borderRadius: '6px',
+        gap: '2px',
+        padding: '2px',
+        width: 'fit-content',
+      })}
+    >
+      <Button iconBefore="tag" size="default" aria-label="Edit" theme="tertiary-phantom" />
       <div>Tag drawer name</div>
-      <Button iconBefore="add" size="default" aria-label="Edit" theme='tertiary-phantom' />
-      <Button iconBefore="open_panel" size="default" aria-label="Edit" theme='tertiary-phantom' />
-      <>
-        {children}
-      </>
+      <Button iconBefore="add" size="default" aria-label="Edit" theme="tertiary-phantom" />
+      <Button iconBefore="open_panel" size="default" aria-label="Edit" theme="tertiary-phantom" />
+      <>{children}</>
     </div>
-  )
-}
-
+  );
+};
 
 const generateItems = (inputItem) => [
   {
@@ -396,4 +431,4 @@ const generateItems = (inputItem) => [
       },
     ],
   },
-]
+];
