@@ -2,6 +2,7 @@ import React from 'react';
 import { WebAppsHeaderProps } from './types';
 import { useStyletron } from '@epo/epods-react-components';
 import { MenuButton } from './MenuButton';
+import { EpoLogo } from './assets/EpoLogo';
 
 // TODOs
 // Add passing classname
@@ -42,7 +43,7 @@ export const WebAppsHeader = React.forwardRef((props: WebAppsHeaderProps, ref) =
           })}
         >
           <MenuButton isOpen={isMenuOpened} onClick={() => onMenuButtonClick()} />
-          <div>Logo</div>
+          <EpoLogo size="48px" />
         </div>
         <div className={css({ flexGrow: '0', backgroundColor: 'orange', width: '100%', height: '4px' })}></div>
       </div>
