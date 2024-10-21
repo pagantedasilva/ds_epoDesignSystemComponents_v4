@@ -64,6 +64,10 @@ export interface ISharedOwnProps {
    * Disable tooltip of clear input
    */
   disableClearTooltip?: boolean;
+  /**
+   * Makes the dialog draggable by the header
+   */
+  isDraggable?: boolean;
 }
 
 // External libraries props shared between smart and dummy

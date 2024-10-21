@@ -1,13 +1,13 @@
 import { ISmartProps } from './types';
 import { getHTMLAttributes } from '../../Utilities/utils/Funtions/data-aria-attrs';
 import { getBaseCustomProps } from '../../Utilities/types/SharedProps';
-import { StyleObject } from 'styletron-react';
 import { dialogBackdropStyles, dialogCloseIconStyle, dialogDialogStyles, dialogRootStyles } from './styles';
 import React from 'react';
 import { CloseIconComponent } from '../../Utilities/utils/Theming';
 import * as meta from '../../meta-data.json';
+import { StyleObject } from 'src/Themes';
 
-export const overrides = (props: ISmartProps) => {
+export const overrides = (props: ISmartProps, setNodeRef, dragStyles = {}) => {
   const HTMLAttrs = getHTMLAttributes(props);
 
   return {
@@ -26,9 +26,10 @@ export const overrides = (props: ISmartProps) => {
     },
     Dialog: {
       style: () => {
-        return dialogDialogStyles(props) as StyleObject;
+        return { ...dialogDialogStyles(props), ...dragStyles } as StyleObject;
       },
       props: {
+        ref: setNodeRef,
         ...getBaseCustomProps(props),
         ...HTMLAttrs.dataProps,
         ...HTMLAttrs.ariaProps,

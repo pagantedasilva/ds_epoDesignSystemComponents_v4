@@ -30,10 +30,11 @@ export const StandardClausesDialog: React.FC<StandardClausesDialogProps> = ({
       <Dialog
         aria-label="" // We don't want aria-label on the Dialog
         data-testid="epods-standard-clauses-dialog"
+        isDraggable={true}
         isOpen={isOpen}
         onClose={handleClose}
         mountNode={mountNode || (spanRef.current as any)}
-        hideHeader={true}
+        header="Standard Clauses"
         overrides={{
           Dialog: {
             style: () => {

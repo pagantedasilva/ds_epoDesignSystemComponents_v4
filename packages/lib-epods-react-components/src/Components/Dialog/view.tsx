@@ -1,15 +1,51 @@
-import React from 'react';
+import { DndContext, useDraggable } from '@dnd-kit/core';
+import { mergeOverrides } from 'baseui';
 import { Modal } from 'baseui/modal';
-import { IDummyProps } from './types';
-import { overrides as customOverrides } from './overrides';
+import React, { useCallback, useMemo, useRef, useState } from 'react';
 import { styled, useStyletron } from '../../Themes';
 import { MIcon } from '../Icon';
+import { overrides as customOverrides } from './overrides';
 import { dialogHeaderIconStyles, dialogHeaderTextStyles } from './styles';
-import { mergeOverrides } from 'baseui';
+import { IDummyProps } from './types';
+import { Coordinates, CSS } from '@dnd-kit/utilities';
+import { TopLeft } from '../History-v2/Components/HistoryItemWrapper';
 
 export const View = React.forwardRef((props: IDummyProps, ref: any) => {
-  const { kind = 'neutral', icon, unstable_ModalBackdropScroll, overrides, size, layout, ...rest } = props;
+  const myRef = useRef<any>();
+  const [{ x, y }, setCoordinates] = useState<Coordinates>({ x: 0, y: 0 });
+
+  const handleDragEnd = useCallback(({ delta }) => {
+    setCoordinates(({ x, y }) => ({
+      x: x + delta.x,
+      y: y + delta.y,
+    }));
+  }, []);
+
+  return (
+    <DndContext onDragEnd={handleDragEnd}>
+      <DialogComponent {...props} ref={ref} myRef={myRef} top={y} left={x} />
+      <span ref={myRef}></span>
+    </DndContext>
+  );
+});
+
+const DialogComponent = React.forwardRef((props: IDummyProps & { top: number; left: number; myRef: any }, ref: any) => {
+  const {
+    kind = 'neutral',
+    icon,
+    unstable_ModalBackdropScroll,
+    overrides,
+    size,
+    layout,
+    isDraggable = true,
+    top,
+    left,
+    myRef,
+    ...rest
+  } = props;
+
   const [css]: any = useStyletron();
+
   const iconColor: any = {
     info: 'var(--epods--color-signal-info-icon)',
     positive: 'var(--epods--color-signal-success-icon)',
@@ -31,48 +67,55 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
     default: 'chat_bubble',
   };
 
-  const myRef = React.useRef<any>();
+  const { attributes, listeners, setNodeRef, transform, isDragging } = useDraggable({
+    id: 'draggable-dialog',
+  });
 
-  const DialogComponent = () => {
-    return (
-      <div>
-        <Modal
-          {...rest}
-          size={layout}
-          ref={ref}
-          overrides={overrides ? mergeOverrides(customOverrides(props), overrides as any) : customOverrides(props)}
-          unstable_ModalBackdropScroll={true}
-          mountNode={props.mountNode || myRef.current}
-        >
-          {!props.hideHeader && (
-            <DialogHeader>
-              <div className={css(dialogHeaderIconStyles(size))}>
-                {icon && typeof icon == 'string' ? (
-                  <MIcon icon={icon} size={'var(--epods--dialog-header-icon-size)'} color={iconColor[kind]} />
-                ) : (
-                  icon
-                )}
-                {!icon && (
-                  <MIcon icon={_icon[kind]} size={'var(--epods--dialog-header-icon-size)'} color={iconColor[kind]} />
-                )}
-              </div>
-              <div className={css(dialogHeaderTextStyles(props))}>{props.header}</div>
-            </DialogHeader>
-          )}
-          {props.children}
-        </Modal>
-      </div>
-    );
-  };
+  const dragStyles = useMemo(
+    () => ({
+      transform: `translate3d(${left + (transform?.x ?? 0)}px, ${top + (transform?.y ?? 0)}px, 0)`,
+      transition: isDragging ? 'none' : 'transform 0.3s ease-out',
+      position: 'fixed' as const,
+    }),
+    [top, left, transform, isDragging]
+  );
+
   return (
-    <>
-      <DialogComponent />
-      <span ref={myRef}></span>
-    </>
+    <Modal
+      {...rest}
+      size={layout}
+      ref={ref}
+      overrides={
+        overrides
+          ? mergeOverrides(customOverrides(props, setNodeRef, dragStyles), overrides as any)
+          : customOverrides(props, setNodeRef, dragStyles)
+      }
+      unstable_ModalBackdropScroll={true}
+      mountNode={props.mountNode || myRef.current}
+    >
+      {!props.hideHeader && (
+        <div {...listeners} {...attributes} style={{ cursor: 'move' }}>
+          <DialogHeader>
+            <div className={css(dialogHeaderIconStyles(size))}>
+              {icon && typeof icon == 'string' ? (
+                <MIcon icon={icon} size={'var(--epods--dialog-header-icon-size)'} color={iconColor[kind]} />
+              ) : (
+                icon
+              )}
+              {!icon && (
+                <MIcon icon={_icon[kind]} size={'var(--epods--dialog-header-icon-size)'} color={iconColor[kind]} />
+              )}
+            </div>
+            <div className={css(dialogHeaderTextStyles(props))}>{props.header}</div>
+          </DialogHeader>
+        </div>
+      )}
+      {props.children}
+    </Modal>
   );
 });
 
-const DialogHeader = styled('div', ({ $theme }: any) => {
+const DialogHeader = styled('div', () => {
   return {
     display: 'flex',
     alignItems: 'center',
@@ -112,107 +155,3 @@ export const DialogFooter = styled('div', () => {
     width: '100%',
   };
 });
-
-/*********************************************************************/
-/*********************************************************************/
-/*********************************************************************/
-/*																	 */
-/*	   New view with included footer ready for the DS version 4.0	 */
-/*							DO NOT DELETE							 */
-/*	  When DS v4.0 ready replace the view from above with this one	 */
-/*********************************************************************/
-/*********************************************************************/
-/*********************************************************************/
-
-// import React from 'react';
-// import { Modal } from 'baseui/modal';
-// import { IDummyProps } from './types';
-// import { overrides as customOverrides } from './overrides';
-// import { styled, useStyletron } from '../../Themes';
-// import { MIcon } from '../Icon';
-// import { dialogHeaderIconStyles, dialogHeaderTextStyles, dialogFooterStyles } from './styles';
-// import { mergeOverrides } from 'baseui';
-
-// export const View = React.forwardRef((props: IDummyProps, ref: any) => {
-//     const { kind = 'neutral', icon, unstable_ModalBackdropScroll, overrides, size, layout, ...rest } = props;
-//     const [css]: any = useStyletron();
-//     const iconColor: any = {
-//         info: 'var(--epods--color-signal-info-icon)',
-//         positive: 'var(--epods--color-signal-success-icon)',
-//         success: 'var(--epods--color-signal-success-icon)',
-//         warning: 'var(--epods--color-signal-warning-icon)',
-//         negative: 'var(--epods--color-signal-error-icon)',
-//         error: 'var(--epods--color-signal-error-icon)',
-//         neutral: 'var(--epods--color-text-ds-blue)',
-//         default: 'var(--epods--color-text-ds-blue)',
-//     };
-//     const _icon: any = {
-//         negative: 'error',
-//         error: 'error',
-//         positive: 'check_circle',
-//         success: 'check_circle',
-//         warning: 'warning',
-//         info: 'info',
-//         neutral: 'chat_bubble',
-//         default: 'chat_bubble',
-//     };
-
-//     const myRef = React.useRef<any>();
-
-//     const DialogComponent = () => {
-//         return (
-//             <div>
-//                 <Modal
-//                     {...rest}
-//                     size={layout}
-//                     ref={ref}
-//                     overrides={
-//                         overrides ? mergeOverrides(customOverrides(props), overrides as any) : customOverrides(props)
-//                     }
-//                     unstable_ModalBackdropScroll={true}
-//                     mountNode={myRef.current}
-//                 >
-//                     {!props.hideHeader && (
-//                         <DialogHeader>
-//                             <div className={css(dialogHeaderIconStyles(size))}>
-//                                 {icon && typeof icon == 'string' ? (
-//                                     <MIcon
-//                                         icon={icon}
-//                                         size={'var(--epods--dialog-header-icon-size)'}
-//                                         color={iconColor[kind]}
-//                                     />
-//                                 ) : (
-//                                     icon
-//                                 )}
-//                                 {!icon && (
-//                                     <MIcon
-//                                         icon={_icon[kind]}
-//                                         size={'var(--epods--dialog-header-icon-size)'}
-//                                         color={iconColor[kind]}
-//                                     />
-//                                 )}
-//                             </div>
-//                             <div className={css(dialogHeaderTextStyles(props))}>{props.header}</div>
-//                         </DialogHeader>
-//                     )}
-//                     {props.children}
-//                     {props.footer && <div className={css(dialogFooterStyles(props))}>{props.footer}</div>}
-//                 </Modal>
-//             </div>
-//         );
-//     };
-//     return (
-//         <>
-//             <DialogComponent />
-//             <span ref={myRef}></span>
-//         </>
-//     );
-// });
-
-// const DialogHeader = styled('div', ({ $theme }: any) => {
-//     return {
-//         display: 'flex',
-//         alignItems: 'center',
-//         marginBottom: 'var(--epods--space-inset-s)',
-//     };
-// });
