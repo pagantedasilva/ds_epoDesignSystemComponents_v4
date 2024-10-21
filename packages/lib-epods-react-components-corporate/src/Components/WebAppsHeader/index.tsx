@@ -1,6 +1,6 @@
 import React from 'react';
 import { WebAppsHeaderProps } from './types';
-import { useStyletron } from '@epo/epods-react-components';
+import { useStyletron } from '../../Themes';
 import { MenuButton } from './MenuButton';
 import { EpoLogo } from './assets/EpoLogo';
 
@@ -9,7 +9,7 @@ import { EpoLogo } from './assets/EpoLogo';
 // add part and data
 
 export const WebAppsHeader = React.forwardRef((props: WebAppsHeaderProps, ref) => {
-  const { children, className, isMenuOpened, onMenuButtonClick, ...rest } = props;
+  const { children, className, buttonSection, isMenuOpened, onMenuButtonClick, ...rest } = props;
   const [css] = useStyletron();
 
   return (
@@ -68,11 +68,21 @@ export const WebAppsHeader = React.forwardRef((props: WebAppsHeaderProps, ref) =
             alignItems: 'center',
           })}
         >
-          <div>Service name</div>
+          <div
+            className={css({
+              fontSize: '15px',
+              lineHeight: '130%',
+              textTransform: 'uppercase',
+              color: 'var(--epods--color-corporate-cool-grey-15)',
+            })}
+          >
+            Service name
+          </div>
           <div
             className={css({
               display: 'flex',
               alignItems: 'center',
+              gap: '8px',
             })}
           >
             <div
@@ -86,7 +96,14 @@ export const WebAppsHeader = React.forwardRef((props: WebAppsHeaderProps, ref) =
             >
               Hide on mobile section
             </div>
-            <div>Button section</div>
+            <div
+              className={css({
+                display: 'flex',
+                alignItems: 'center',
+              })}
+            >
+              {buttonSection}
+            </div>
           </div>
         </div>
         <div className={css({ flexGrow: '0', backgroundColor: 'black', width: '100%', height: '4px' })}></div>
