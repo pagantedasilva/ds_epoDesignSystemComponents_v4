@@ -14,7 +14,7 @@ export const Playground = ({ children, theme }: CorporateBadgeProps) => {
   const [css] = useStyletron();
 
   return (
-    <div className="d-flex p-m">
+    <div className="d-flex p-m align-items-center">
       {!isNotification && (
         <span
           className={css({
@@ -25,7 +25,7 @@ export const Playground = ({ children, theme }: CorporateBadgeProps) => {
           List Item
         </span>
       )}
-        <CorporateBadge theme={theme} isNotification={isNotification}>
+        <CorporateBadge theme={theme} >
           {children}
         </CorporateBadge>
       {isNotification && (

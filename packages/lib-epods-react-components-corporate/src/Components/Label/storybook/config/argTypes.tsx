@@ -15,16 +15,16 @@ export const argTypes = {
   },
   mediaIcon: {
     table: { category: 'Theming and layout' },
-    options: ['Facebook', 'Twitter', 'Linkedin', 'Youtube', 'TikTok', 'Instagram'],
+    options: ['Facebook', 'Twitter', 'LinkedIn', 'Youtube', 'TikTok', 'Instagram'],
     description:
       'Icon to use for social-media variant. It will be displayed if (variant == social-media) and (mediaIcon is not empty). Otherwise labelText will be displayed instead.',
-      control: { type: 'select', options: ['Facebook', 'Twitter', 'Linkedin', 'Youtube', 'TikTok', 'Instagram']},
+    control: { type: 'select', options: ['Facebook', 'Twitter', 'LinkedIn', 'Youtube', 'TikTok', 'Instagram'] },
     defaultValue: 'Facebook',
   },
-  labelText: {
+  children: {
     table: { category: 'Content' },
     description:
-      'Content of the label. It will be displayed if (variant is not social-media) or (mediaIcon is empty empty). Otherwise mediaIcon will be displayed instead.',
+      'Content of the label. It will be displayed if variant is not social-media.',
     control: { type: 'text' },
     defaultValue: 'Label text',
   },

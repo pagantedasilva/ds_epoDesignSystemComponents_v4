@@ -125,7 +125,7 @@ function ViewLocal(props: IDummyProps) {
   const codePhase = phase && phase.length > 0 ? phaseChar(phase) : '';
 
   // Phase might be defined with an unexpected phase
-  if (phase.length > 0 && phase !== 'undefined' && !isPhaseValid) {
+  if (phase.length > 0 && phase !== 'undefined' && !isPhaseValid(phase)) {
     console.warn(
       "The phase value has an unexpected value. It accepts any value of 'search', 'examination', 'opposition', 'appeal', 'post grant'"
     );

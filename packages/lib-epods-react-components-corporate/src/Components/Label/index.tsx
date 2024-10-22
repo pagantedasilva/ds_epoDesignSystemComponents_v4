@@ -1,17 +1,17 @@
 import React from 'react';
 import { useStyletron } from '@epo/epods-react-components';
 import { SocialMediaIcons } from '../SocialMediaIcons';
+import * as meta from '../../meta-data.json';
 
 export type LabelProps = {
   children?: React.ReactNode;
   variant?: 'regular' | 'promotional' | 'social-media';
   position?: 'left' | 'right';
-  labelText?: string;
-  mediaIcon?: 'Facebook' | 'Twitter' | 'Linkedin' | 'Youtube' | 'TikTok' | 'Instagram';
+  mediaIcon?: 'Facebook' | 'Twitter' | 'LinkedIn' | 'Youtube' | 'TikTok' | 'Instagram';
 } & React.ComponentPropsWithRef<'span'>;
 
 export const Label = React.forwardRef<HTMLSpanElement, LabelProps>((props, ref) => {
-  const { variant = 'regular', position = 'left', mediaIcon, labelText, children, className, ...rest } = props;
+  const { variant = 'regular', position = 'left', mediaIcon, children, className, ...rest } = props;
 
   const [useCss] = useStyletron();
 
@@ -46,11 +46,9 @@ export const Label = React.forwardRef<HTMLSpanElement, LabelProps>((props, ref) 
       maxHeight: '28px',
     },
     'social-media': {
-      color: 'var(--epods--color-corporate-white)',
-      backgroundColor: 'yellow',
+      overflow: 'hidden',
       width: '32px',
       height: '32px',
-      fontSize: '32px',
     },
   };
 
@@ -59,14 +57,11 @@ export const Label = React.forwardRef<HTMLSpanElement, LabelProps>((props, ref) 
   return (
     <span
       ref={ref}
-      className={`${className} ${useCss({ ...appliedStyles, borderRadius: LabelAlignmentBorderRadius[position] })}`}
+      className={`${className} ${useCss({ ...LabelVariantsStyles[variant], borderRadius: LabelAlignmentBorderRadius[position] })}`}
       {...rest}
+      data-epo={`epo-label-${meta.version}`} {...{ part: `epo-label-${meta.version}` }}
     >
-      {variant === 'social-media' && mediaIcon ? (
-        <SocialMediaIcons variant={mediaIcon} />
-      ) : (
-        labelText || children
-      )}
+      {variant === 'social-media' && mediaIcon ? <SocialMediaIcons variant={mediaIcon} /> : children}
     </span>
   );
 });

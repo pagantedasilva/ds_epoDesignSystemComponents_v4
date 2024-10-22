@@ -121,6 +121,10 @@ export interface ISharedOwnProps {
    * Automatically selects on focus the existing content and prepares the field for replacement with the next key press
    */
   autoSelectOnFocus?: boolean;
+  /**
+   * Adds highlight in options list based on input query
+   */
+  highlightedSearch?: boolean;
 }
 
 type ISharedExternalProps = SelectProps; // External libraries props shared between smart and dummy

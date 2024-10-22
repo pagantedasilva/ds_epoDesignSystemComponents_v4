@@ -1,0 +1,14 @@
+export const variants = {
+  FACEBOOK: 'Facebook',
+  TWITTER: 'Twitter',
+  LINKEDIN: 'LinkedIn',
+  YOUTUBE: 'Youtube',
+  TIKTOK: 'TikTok',
+  INSTAGRAM: 'Instagram',
+} as const;
+
+export type SoMeIconsVariant = (typeof variants)[keyof typeof variants];
+
+export type SocialMediaIconsProps = {
+  variant?: SoMeIconsVariant;
+} & React.ComponentPropsWithRef<'span'>;
