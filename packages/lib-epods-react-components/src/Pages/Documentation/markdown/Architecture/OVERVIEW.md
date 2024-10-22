@@ -34,7 +34,7 @@ The core React components for the design system. This package contains all the n
 
 ### lib-epods-react-components-corporate
 
-Corporate-specific components.
+This package is a super-set of the root DS, it re-styles, add features, and specific components for corporate applications. It follows [the theming architecture](./WIP_THEMING.md) to update the styles when necessary.
 
 ### lib-epods-svg-icons
 
@@ -59,6 +59,93 @@ For the rest of the packages, you can find the `rollup.config.js` file either on
 ### Components
 
 The DS library uses third party components as its base. The main packages used by the DS are [BaseWeb](https://baseweb.design/) and [PrimeReact](https://primereact.org/), both are well established component libraries with a big community behind. Most of the components have as base `BaseWeb`, the components that use `PrimeReact` are the following: `DataTable`, `TreeTable`, `Paginator`, `Upload` and `Carousel`. Also, the DS uses [Styletron](https://styletron.org/) to style its components. Finally, note that there are other libraries used in our components that helps with utilities: [@dnd-kit](https://docs.dndkit.com/), [react-color](https://casesandberg.github.io/react-color/), [react-focus-lock](https://github.com/theKashey/react-focus-lock#readme), [react-highlight-words](https://github.com/bvaughn/react-highlight-words#readme), [react-hotkeys-hook](https://react-hotkeys-hook.vercel.app/), [react-resize-detector](https://github.com/maslianok/react-resize-detector), [react-speech-recognition](https://webspeechrecognition.com/), [react-to-print](https://github.com/MatthewHerbst/react-to-print#readme). Finally, aside from these, the DS has provided some use examples of [TanStack Table](https://tanstack.com/table/latest), to cover use cases that do not fit PrimeReact's table.
+
+#### BaseWeb overrides
+
+BaseWeb has a feature called `overrides`. Overrides gives us full access to all sub-components that form their components. With overrides we can modify styles, props, and even replace the whole sub-component. BaseWeb has an overrides tab in each of their components for ease to use, and a great [understanding overrides document](https://baseweb.design/guides/understanding-overrides/) that will guide developers understand the concept.
+
+### Styling with Styletron
+
+#### Style Function
+
+​Styletron allows you to style React components with high performance and an abstract style at the component level. The library proposes a good CSS and JS solution for creating a custom component of React that Styletron renders as common elements of HTML. To use the library, provide an instance of the "styletron engine" as a wrapper for your application.
+
+To use the library, install the styletron-engine-atomic and styletron-react packages from the npm repository.
+
+In the next section, we have included a simple example that shows how to use the library. In this case, we have used the "styled" function which expects two arguments:
+
+- **element type**: the underlying DOM element
+- **style function/object**: styles to be applied
+
+```js
+import React from "react";
+
+import { Provider as StyletronProvider, styled } from "styletron-react";
+import { Client as Styletron } from "styletron-engine-atomic";
+
+function SampleCode() {
+  //Create a client engine instance
+  const engine = new Styletron();
+
+  //Create styled components with styled function
+  const Button = styled("button", props => ({
+    backgroundColor: 'var(--epods--color-brand-red)',
+    ':hover': {
+      backgroundColor: 'var(--epods--color-secondary)',
+    },
+  }))
+
+  const Title = styled("h4", props => ({
+    color: 'var(--epods--color-primary)'
+  }))
+
+  return (
+    // 2. Provide the engine to the app
+    <StyletronProvider value={engine}>
+      <div className="App">
+        <Title className"text-uppercase">Sample code</Title>
+        <Button className="py-3">Native button</Button>
+      </div>
+    </StyletronProvider>
+  );
+}
+
+export default SampleCode;
+```
+
+> [!NOTE] You can [add a prefix](https://styletron.org/api-reference#options) for all generated class names. This is recommended to prevent possible clashing of class names within MFE.
+
+#### Inline styles in classNames
+
+​Inline-styles are specified with a JavaScript object that is sent directly using HTML or JSX. Replace the "-" character in the object keys of the camelCase text.
+
+```js
+import React from 'react';
+import { useStyletron } from '@epo/epods-react-components/lib/Themes';
+
+function sampleCode() {
+  const [css] = useStyletron();
+
+  const titleStyles = {
+    color: 'var(--epods--color-primary)',
+  };
+
+  return (
+    <div className="App">
+      <h4 className={css(titleStyles)}>Sample code</h4>
+      <button className={css({ backgroundColor: 'var(--epods--color-brand-red)' })}>Native button</button>
+    </div>
+  );
+}
+export default sampleCode;
+```
+
+There are two options. Complete **one** of the following:
+
+- Create an object with style information and refer to it in the style attribute:
+  `className={css(titleStyles)}`
+- Style the component by passing the style directly:
+  `className={css({ backgroundColor: "var(--epods--color-brand-red)" })}`
 
 ### Documentation
 
@@ -233,7 +320,7 @@ jest --coverage --verbose --env=jsdom --passWithNoTests --no-watchman --maxWorke
 - **test:single**: Runs the test that file name matches the pattern `testname.test.tsx`.
 
 ```sh
-jest \".*$npm_config_testname.*\\.test\\.tsx\" --verbose --env=jsdom --passWithNoTests
+npm_config_testname=$npm_config_testname jest \"$npm_config_testname*.test.tsx\" --verbose --env=jsdom --passWithNoTests
 ```
 
 - **test**: Runs all tests of the package, and updates the snapshots.
@@ -283,7 +370,7 @@ jest --coverage --verbose --env=jsdom --passWithNoTests --no-watchman --maxWorke
 - **test:single**: Runs the test that file name matches the pattern `testname.test.tsx`.
 
 ```sh
-jest \".*$npm_config_testname.*\\.test\\.tsx\" --verbose --env=jsdom --passWithNoTests
+npm_config_testname=$npm_config_testname jest \"$npm_config_testname*.test.tsx\" --verbose --env=jsdom --passWithNoTests
 ```
 
 - **test**: Runs all tests of the package, and updates the snapshots.

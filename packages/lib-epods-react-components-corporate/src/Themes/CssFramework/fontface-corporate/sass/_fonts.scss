@@ -1,43 +1,38 @@
-@import "~@fontsource/open-sans/scss/mixins";
+@import '~@fontsource/open-sans/scss/mixins';
 
-@include fontFace(
-	$display: fallback,
-	$fontDir: "~@fontsource/open-sans/files",
-	$weight: 400,
-	$fontName: "opensans-regular"
+@include faces(
+  $display: fallback,
+  $directory: '~@fontsource/open-sans/files',
+  $weights: 400,
+  $family: 'opensans-regular'
 );
 
-@include fontFace(
-	$display: fallback,
-	$fontDir: "~@fontsource/open-sans/files",
-	$weight: 600,
-	$fontName: "opensans-regular"
+@include faces(
+  $display: fallback,
+  $directory: '~@fontsource/open-sans/files',
+  $weights: 600,
+  $family: 'opensans-regular'
 );
 
-@include fontFace(
-	$display: fallback,
-	$fontDir: "~@fontsource/open-sans/files",
-	$weight: 600,
-	$fontName: "opensans-semibold"
+@include faces(
+  $display: fallback,
+  $directory: '~@fontsource/open-sans/files',
+  $weights: 600,
+  $family: 'opensans-semibold'
 );
 
-@include fontFace(
-	$display: fallback,
-	$fontDir: "~@fontsource/open-sans/files",
-	$weight: 700,
-	$fontName: "opensans-regular"
+@include faces(
+  $display: fallback,
+  $directory: '~@fontsource/open-sans/files',
+  $weights: 700,
+  $family: 'opensans-regular'
 );
 
+@include faces($display: fallback, $directory: '~@fontsource/open-sans/files', $weights: 800, $family: 'opensans-bold');
 
-@include fontFace(
-	$display: fallback,
-	$fontDir: "~@fontsource/open-sans/files",
-	$weight: 800,
-	$fontName: "opensans-bold"
-);
-/* 
-:root, :host {
-	--epods--font-base: var(--epods--font-primary);
-	--epods--font-base-semibold: var(--epods--font-primary-semibold);
-	--epods--font-base-bold: var(--epods--font-primary-bold);
-} */
+:root,
+:host {
+  --epods--font-base: var(--epods--font-primary);
+  --epods--font-base-semibold: var(--epods--font-primary-semibold);
+  --epods--font-base-bold: var(--epods--font-primary-bold);
+}

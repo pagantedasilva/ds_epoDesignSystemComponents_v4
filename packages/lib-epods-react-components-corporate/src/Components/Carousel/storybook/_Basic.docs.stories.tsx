@@ -1,6 +1,6 @@
 import React from 'react';
 
-import { ThumbUp } from '@epo/epods-react-components/lib/Icons/ThumbUp';
+import { ThumbUp } from '@epo/epods-svg-icons/lib/Icons/ThumbUp';
 import { MIcon } from '@epo/epods-react-components/lib/Components/Icon';
 import { Implode } from '@epo/epods-react-components/lib/Components/Implode';
 import { PrimeCarousel } from '..';
