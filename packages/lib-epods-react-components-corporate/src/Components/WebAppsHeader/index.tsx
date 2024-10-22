@@ -3,14 +3,25 @@ import { WebAppsHeaderProps } from './types';
 import { useStyletron } from '../../Themes';
 import { MenuButton } from './MenuButton';
 import { EpoLogo } from './assets/EpoLogo';
+import { ButtonWrap } from './assets/ButtonWrap';
 
 // TODOs
 // Add passing classname
 // add part and data
 
 export const WebAppsHeader = React.forwardRef((props: WebAppsHeaderProps, ref) => {
-  const { children, className, buttonSection, onlyDesktopButtonSection, isMenuOpened, onMenuButtonClick, ...rest } =
-    props;
+  const {
+    buttonSection,
+    children,
+    className,
+    isMenuOpened,
+    onLogoClick,
+    onlyDesktopButtonSection,
+    onMenuButtonClick,
+    onTitleClick,
+    title,
+    ...rest
+  } = props;
   const [css] = useStyletron();
 
   return (
@@ -43,7 +54,7 @@ export const WebAppsHeader = React.forwardRef((props: WebAppsHeaderProps, ref) =
           })}
         >
           <MenuButton isOpen={isMenuOpened} onClick={() => onMenuButtonClick()} />
-          <EpoLogo size="48px" />
+          <Logo onClick={onLogoClick} />
         </div>
         <div
           className={css({
@@ -74,16 +85,7 @@ export const WebAppsHeader = React.forwardRef((props: WebAppsHeaderProps, ref) =
             alignItems: 'center',
           })}
         >
-          <div
-            className={css({
-              fontSize: '15px',
-              lineHeight: '130%',
-              textTransform: 'uppercase',
-              color: 'var(--epods--color-corporate-cool-grey-15)',
-            })}
-          >
-            Service name
-          </div>
+          <Title title={title} onClick={onTitleClick} />
           <div
             className={css({
               display: 'flex',
@@ -126,3 +128,46 @@ export const WebAppsHeader = React.forwardRef((props: WebAppsHeaderProps, ref) =
     </div>
   );
 });
+
+const Title = (props) => {
+  const [css] = useStyletron();
+  const { onClick, title } = props;
+
+  return onClick ? (
+    <ButtonWrap onClick={onClick}>
+      <div
+        className={css({
+          fontSize: '15px',
+          lineHeight: '130%',
+          textTransform: 'uppercase',
+          color: 'var(--epods--color-corporate-cool-grey-15)',
+        })}
+      >
+        {title}
+      </div>
+    </ButtonWrap>
+  ) : (
+    <div
+      className={css({
+        fontSize: '15px',
+        lineHeight: '130%',
+        textTransform: 'uppercase',
+        color: 'var(--epods--color-corporate-cool-grey-15)',
+      })}
+    >
+      {title}
+    </div>
+  );
+};
+
+const Logo = (props) => {
+  const { onClick } = props;
+
+  return onClick ? (
+    <ButtonWrap label="logo" onClick={onClick}>
+      <EpoLogo size="48px" />
+    </ButtonWrap>
+  ) : (
+    <EpoLogo size="48px" />
+  );
+};

@@ -1,7 +1,9 @@
 import React from 'react';
 
 export type WebAppsHeaderProps = {
-  provisional?: string;
   buttonSection?: React.ReactNode;
+  onLogoClick?: (event: any) => void;
   onlyDesktopButtonSection?: React.ReactNode;
+  onTitleClick?: (event: any) => void;
+  title?: string;
 } & React.ComponentPropsWithRef<any>;

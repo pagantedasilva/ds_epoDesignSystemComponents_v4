@@ -16,7 +16,7 @@ export default {
 
 export const Playground = ({ ...args }: WebAppsHeaderProps) => {
   const [isMenuOpened, setIsMenuOpened] = useState(false);
-  const [selectedValue, setSelectedValue] = useState<DropdownSelectorOptionObject[]>([
+  const [selectedLanguage, setSelectedLanguage] = useState<DropdownSelectorOptionObject[]>([
     {
       closedDisplayValue: 'EN',
       id: 'en_EN',
@@ -43,20 +43,23 @@ export const Playground = ({ ...args }: WebAppsHeaderProps) => {
   ];
 
   const onSelectHandler = (value) => {
-    setSelectedValue(value);
+    setSelectedLanguage(value);
   };
 
   return (
     <>
       <WebAppsHeader
         {...args}
+        title="Service Name"
         isMenuOpened={isMenuOpened}
         onMenuButtonClick={() => setIsMenuOpened((prevState) => !prevState)}
+        onLogoClick={() => console.log('logo click')}
+        onTitleClick={() => console.log('title click')}
         buttonSection={<SearchButton placeholder={'Search here'} />}
         onlyDesktopButtonSection={
           <>
             <Button onlyIcon shape="round" theme="minimal" iconBefore="person"></Button>
-            <DropdownSelector value={selectedValue} onSelect={onSelectHandler}>
+            <DropdownSelector value={selectedLanguage} onSelect={onSelectHandler}>
               {languages.map((language) => (
                 <DropdownSelectorOption key={language.id} value={language.id} closedDisplayValue={language.shortLabel}>
                   {language.label}
