@@ -8,12 +8,8 @@ export const rootStyles: StyleObject = {
 };
 
 export const activeStyles: StyleObject = {
-  maxWidth:
-    'calc(100vw - 92px - var(--epods--corporateheader-root-x-padding) - var(--epods--corporateheader-root-x-padding))',
+  maxWidth: '228px',
   right: '0',
-  '@media screen and (min-width: 768px)': {
-    maxWidth: '454px',
-  },
 };
 
 export const inactiveStyles: StyleObject = {
@@ -26,8 +22,7 @@ export const inactiveStyles: StyleObject = {
 export const inputWrapperStyles: StyleObject = {
   position: 'absolute',
   right: '0',
-  width:
-    'calc(100vw - 92px - var(--epods--corporateheader-root-x-padding) - var(--epods--corporateheader-root-x-padding))',
+  width: '228px',
   height: '100%',
   borderBottomLeftRadius: 'var(--epods--border-radius)',
   borderBottomRightRadius: 'var(--epods--border-radius)',
@@ -69,4 +64,7 @@ export const buttonStyles: StyleObject = {
   transform: 'translateY(-50%)',
   width: '100%',
   height: '100%',
+  display: 'flex',
+  justifyContent: 'center',
+  alignItems: 'center',
 };

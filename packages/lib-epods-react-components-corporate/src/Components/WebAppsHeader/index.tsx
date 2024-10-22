@@ -9,7 +9,8 @@ import { EpoLogo } from './assets/EpoLogo';
 // add part and data
 
 export const WebAppsHeader = React.forwardRef((props: WebAppsHeaderProps, ref) => {
-  const { children, className, buttonSection, isMenuOpened, onMenuButtonClick, ...rest } = props;
+  const { children, className, buttonSection, onlyDesktopButtonSection, isMenuOpened, onMenuButtonClick, ...rest } =
+    props;
   const [css] = useStyletron();
 
   return (
@@ -27,7 +28,6 @@ export const WebAppsHeader = React.forwardRef((props: WebAppsHeaderProps, ref) =
         className={`${className} ${css({
           display: 'flex',
           flexDirection: 'column',
-          backgroundColor: 'red',
           minHeight: '100%',
         })}`}
       >
@@ -45,13 +45,19 @@ export const WebAppsHeader = React.forwardRef((props: WebAppsHeaderProps, ref) =
           <MenuButton isOpen={isMenuOpened} onClick={() => onMenuButtonClick()} />
           <EpoLogo size="48px" />
         </div>
-        <div className={css({ flexGrow: '0', backgroundColor: 'orange', width: '100%', height: '4px' })}></div>
+        <div
+          className={css({
+            flexGrow: '0',
+            backgroundColor: 'var(--epods--color-corporate-brand-red)',
+            width: '100%',
+            height: '4px',
+          })}
+        ></div>
       </div>
       <div
         className={`${className} ${css({
           display: 'flex',
           flexDirection: 'column',
-          backgroundColor: 'green',
           minHeight: '100%',
           flexGrow: '1',
         })}`}
@@ -87,26 +93,35 @@ export const WebAppsHeader = React.forwardRef((props: WebAppsHeaderProps, ref) =
           >
             <div
               className={css({
-                display: 'none',
-                '@media screen and (min-width: 768px)': {
-                  display: 'flex',
-                  alignItems: 'center',
-                },
-              })}
-            >
-              Hide on mobile section
-            </div>
-            <div
-              className={css({
+                gap: '8px',
                 display: 'flex',
                 alignItems: 'center',
               })}
             >
               {buttonSection}
             </div>
+            <div
+              className={css({
+                display: 'none',
+                '@media screen and (min-width: 768px)': {
+                  display: 'flex',
+                  alignItems: 'center',
+                  gap: '8px',
+                },
+              })}
+            >
+              {onlyDesktopButtonSection}
+            </div>
           </div>
         </div>
-        <div className={css({ flexGrow: '0', backgroundColor: 'black', width: '100%', height: '4px' })}></div>
+        <div
+          className={css({
+            flexGrow: '0',
+            backgroundColor: 'var(--epods--color-corporate-brand-grey)',
+            width: '100%',
+            height: '4px',
+          })}
+        ></div>
       </div>
     </div>
   );

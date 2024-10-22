@@ -2,6 +2,9 @@ import React, { useState } from 'react';
 import { WebAppsHeader } from '..';
 import { WebAppsHeaderProps } from '../types';
 import { SearchButton } from '../subcomponents/SearchButton';
+import { DropdownSelector, DropdownSelectorOption } from '../../DropdownSelector';
+import { DropdownSelectorOptionObject } from '../../DropdownSelector/types';
+import { Button } from '../../Button';
 
 export default {
   title: 'Navigation/WebAppsHeader',
@@ -13,6 +16,35 @@ export default {
 
 export const Playground = ({ ...args }: WebAppsHeaderProps) => {
   const [isMenuOpened, setIsMenuOpened] = useState(false);
+  const [selectedValue, setSelectedValue] = useState<DropdownSelectorOptionObject[]>([
+    {
+      closedDisplayValue: 'EN',
+      id: 'en_EN',
+      label: 'English',
+    },
+  ]);
+
+  const languages = [
+    {
+      shortLabel: 'EN',
+      id: 'en_EN',
+      label: 'English',
+    },
+    {
+      shortLabel: 'FR',
+      id: 'fr_FR',
+      label: 'French',
+    },
+    {
+      shortLabel: 'DE',
+      id: 'de_DE',
+      label: 'German',
+    },
+  ];
+
+  const onSelectHandler = (value) => {
+    setSelectedValue(value);
+  };
 
   return (
     <>
@@ -20,7 +52,20 @@ export const Playground = ({ ...args }: WebAppsHeaderProps) => {
         {...args}
         isMenuOpened={isMenuOpened}
         onMenuButtonClick={() => setIsMenuOpened((prevState) => !prevState)}
-        buttonSection={<SearchButton />}
+        buttonSection={<SearchButton placeholder={'Search here'} />}
+        onlyDesktopButtonSection={
+          <>
+            <Button onlyIcon shape="round" theme="minimal" iconBefore="person"></Button>
+            <DropdownSelector value={selectedValue} onSelect={onSelectHandler}>
+              {languages.map((language) => (
+                <DropdownSelectorOption key={language.id} value={language.id} closedDisplayValue={language.shortLabel}>
+                  {language.label}
+                </DropdownSelectorOption>
+              ))}
+            </DropdownSelector>
+            <Button onlyIcon shape="round" theme="minimal" iconBefore="apps"></Button>
+          </>
+        }
       ></WebAppsHeader>
       <div>openMenu: {isMenuOpened ? 'true' : 'false'}</div>
     </>
