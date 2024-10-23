@@ -4,13 +4,13 @@ import { Button } from '../../Button';
 import { DropdownSelector, DropdownSelectorOption } from '../../DropdownSelector';
 import { DropdownSelectorOptionObject } from '../../DropdownSelector/types';
 import { WebAppsHeaderProps } from '../types';
+import { argTypes } from './config/argTypes';
+import { action } from '@storybook/addon-actions';
 
 export default {
   title: 'Navigation/WebAppsHeader',
   component: WebAppsHeader,
-  args: {
-    story: 'prod',
-  },
+  argTypes: argTypes,
 };
 
 const OnlyDesktopButtonSection = () => {
@@ -62,16 +62,19 @@ const OnlyDesktopButtonSection = () => {
 export const Playground = ({ ...args }: WebAppsHeaderProps) => {
   const [isMenuOpened, setIsMenuOpened] = useState(false);
 
+  const handleMenuButtonClick = (event) => {
+    action('onMenuButtonClick')(event);
+    setIsMenuOpened((prevState) => !prevState);
+  };
+
   return (
     <>
       <WebAppsHeader
         {...args}
-        title="Service Name"
-        menuButtonLabel="Open / Close menu button"
         isMenuOpened={isMenuOpened}
-        onMenuButtonClick={() => setIsMenuOpened((prevState) => !prevState)}
-        onLogoClick={() => console.log('logo click')}
-        onTitleClick={() => console.log('title click')}
+        onMenuButtonClick={handleMenuButtonClick}
+        onLogoClick={(event) => action('onLogoClick')(event)}
+        onTitleClick={(event) => action('onTitleClick')(event)}
         buttonSection={<SearchButton placeholder={'Search here'} searchButtonLabel="Search button" />}
         onlyDesktopButtonSection={<OnlyDesktopButtonSection />}
       ></WebAppsHeader>

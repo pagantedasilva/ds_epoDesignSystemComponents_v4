@@ -1,5 +1,6 @@
 import React from 'react';
 import { useStyletron } from '../../Themes';
+import * as meta from '../../meta-data.json';
 import {
   leftBarStyles,
   leftContentStyles,
@@ -16,30 +17,32 @@ import { MenuButton } from './subcomponents/MenuButton';
 import { Title } from './subcomponents/Title';
 import { WebAppsHeaderProps } from './types';
 
-// TODOs
-// add part and data
-
 export { SearchButton } from './subcomponents/SearchButton';
 
 export const WebAppsHeader = React.forwardRef((props: WebAppsHeaderProps, ref) => {
   const {
     buttonSection,
-    children,
     className,
     isMenuOpened,
+    menuButtonLabel,
     onLogoClick,
     onlyDesktopButtonSection,
     onMenuButtonClick,
     onTitleClick,
     title,
-    menuButtonLabel,
     ...rest
   } = props;
 
   const [css] = useStyletron();
 
   return (
-    <div className={`${className || ''} ${css(wrapperStyles)}`} {...rest} ref={ref}>
+    <div
+      className={`${className || ''} ${css(wrapperStyles)}`}
+      {...rest}
+      ref={ref}
+      data-epo={`epo-webappsheader-${meta.version}`}
+      {...{ part: `epo-webappsheader-${meta.version}` }}
+    >
       <div className={`${css(leftSectionStyles)}`}>
         <div className={css(leftContentStyles)}>
           <MenuButton label={menuButtonLabel} isOpen={isMenuOpened} onClick={() => onMenuButtonClick()} />
