@@ -1,6 +1,6 @@
 import { useStyletron } from '@epo/epods-react-components';
 import React from 'react';
-import { Button } from '../Button';
+import { Button } from '../../Button';
 
 export const MenuButton = (props) => {
   const { isOpen, onClick, label } = props;

@@ -6,4 +6,5 @@ export type WebAppsHeaderProps = {
   onlyDesktopButtonSection?: React.ReactNode;
   onTitleClick?: (event: any) => void;
   title?: string;
+  menuButtonLabel?: string;
 } & React.ComponentPropsWithRef<any>;

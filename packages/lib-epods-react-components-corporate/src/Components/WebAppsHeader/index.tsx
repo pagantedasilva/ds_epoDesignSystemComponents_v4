@@ -1,9 +1,20 @@
 import React from 'react';
-import { WebAppsHeaderProps } from './types';
 import { useStyletron } from '../../Themes';
-import { MenuButton } from './MenuButton';
-import { EpoLogo } from './assets/EpoLogo';
-import { ButtonWrap } from './utils/ButtonWrap';
+import {
+  leftBarStyles,
+  leftContentStyles,
+  leftSectionStyles,
+  rightBarStyles,
+  rightButtonsStyles,
+  rightContentStyles,
+  rightDesktopButtonsStyles,
+  rightSectionStyles,
+  wrapperStyles,
+} from './styles';
+import { Logo } from './subcomponents/Logo';
+import { MenuButton } from './subcomponents/MenuButton';
+import { Title } from './subcomponents/Title';
+import { WebAppsHeaderProps } from './types';
 
 // TODOs
 // add part and data
@@ -24,152 +35,28 @@ export const WebAppsHeader = React.forwardRef((props: WebAppsHeaderProps, ref) =
     menuButtonLabel,
     ...rest
   } = props;
+
   const [css] = useStyletron();
 
   return (
-    <div
-      className={`${className} ${css({
-        display: 'flex',
-        width: '100%',
-        backgroundColor: 'var(--epods--color-bg)',
-        minHeight: '68px',
-      })}`}
-      {...rest}
-      ref={ref}
-    >
-      <div
-        className={`${className} ${css({
-          display: 'flex',
-          flexDirection: 'column',
-          minHeight: '100%',
-        })}`}
-      >
-        <div
-          className={css({
-            flexGrow: '1',
-            paddingTop: '8px',
-            paddingBottom: '8px',
-            paddingLeft: '16px',
-            display: 'flex',
-            alignItems: 'center',
-            gap: '16px',
-          })}
-        >
+    <div className={`${className || ''} ${css(wrapperStyles)}`} {...rest} ref={ref}>
+      <div className={`${css(leftSectionStyles)}`}>
+        <div className={css(leftContentStyles)}>
           <MenuButton label={menuButtonLabel} isOpen={isMenuOpened} onClick={() => onMenuButtonClick()} />
           <Logo onClick={onLogoClick} />
         </div>
-        <div
-          className={css({
-            flexGrow: '0',
-            backgroundColor: 'var(--epods--color-corporate-brand-red)',
-            width: '100%',
-            height: '4px',
-          })}
-        ></div>
+        <div className={css(leftBarStyles)} />
       </div>
-      <div
-        className={`${className} ${css({
-          display: 'flex',
-          flexDirection: 'column',
-          minHeight: '100%',
-          flexGrow: '1',
-        })}`}
-      >
-        <div
-          className={css({
-            flexGrow: '1',
-            paddingTop: '8px',
-            paddingBottom: '8px',
-            paddingLeft: '16px',
-            paddingRight: '16px',
-            display: 'flex',
-            justifyContent: 'space-between',
-            alignItems: 'center',
-          })}
-        >
+      <div className={`${css(rightSectionStyles)}`}>
+        <div className={css(rightContentStyles)}>
           <Title title={title} onClick={onTitleClick} />
-          <div
-            className={css({
-              display: 'flex',
-              alignItems: 'center',
-              gap: '8px',
-            })}
-          >
-            <div
-              className={css({
-                gap: '8px',
-                display: 'flex',
-                alignItems: 'center',
-              })}
-            >
-              {buttonSection}
-            </div>
-            <div
-              className={css({
-                display: 'none',
-                '@media screen and (min-width: 768px)': {
-                  display: 'flex',
-                  alignItems: 'center',
-                  gap: '8px',
-                },
-              })}
-            >
-              {onlyDesktopButtonSection}
-            </div>
+          <div className={css(rightButtonsStyles)}>
+            <div className={css(rightButtonsStyles)}>{buttonSection}</div>
+            <div className={css(rightDesktopButtonsStyles)}>{onlyDesktopButtonSection}</div>
           </div>
         </div>
-        <div
-          className={css({
-            flexGrow: '0',
-            backgroundColor: 'var(--epods--color-corporate-brand-grey)',
-            width: '100%',
-            height: '4px',
-          })}
-        ></div>
+        <div className={css(rightBarStyles)}></div>
       </div>
     </div>
   );
 });
-
-const Title = (props) => {
-  const [css] = useStyletron();
-  const { onClick, title } = props;
-
-  return onClick ? (
-    <ButtonWrap onClick={onClick}>
-      <div
-        className={css({
-          fontSize: '15px',
-          lineHeight: '130%',
-          textTransform: 'uppercase',
-          color: 'var(--epods--color-corporate-cool-grey-15)',
-        })}
-      >
-        {title}
-      </div>
-    </ButtonWrap>
-  ) : (
-    <div
-      className={css({
-        fontSize: '15px',
-        lineHeight: '130%',
-        textTransform: 'uppercase',
-        color: 'var(--epods--color-corporate-cool-grey-15)',
-      })}
-    >
-      {title}
-    </div>
-  );
-};
-
-const Logo = (props) => {
-  const { onClick } = props;
-
-  return onClick ? (
-    <ButtonWrap label="logo" onClick={onClick}>
-      <EpoLogo size="48px" />
-    </ButtonWrap>
-  ) : (
-    <EpoLogo size="48px" />
-  );
-};
