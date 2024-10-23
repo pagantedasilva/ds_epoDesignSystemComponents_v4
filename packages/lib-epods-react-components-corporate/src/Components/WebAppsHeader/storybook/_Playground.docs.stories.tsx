@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { WebAppsHeader } from '..';
 import { WebAppsHeaderProps } from '../types';
-import { SearchButton } from '../subcomponents/SearchButton';
+import { SearchButton } from '..';
 import { DropdownSelector, DropdownSelectorOption } from '../../DropdownSelector';
 import { DropdownSelectorOptionObject } from '../../DropdownSelector/types';
 import { Button } from '../../Button';
@@ -51,14 +51,15 @@ export const Playground = ({ ...args }: WebAppsHeaderProps) => {
       <WebAppsHeader
         {...args}
         title="Service Name"
+        menuButtonLabel="Open / Close menu button"
         isMenuOpened={isMenuOpened}
         onMenuButtonClick={() => setIsMenuOpened((prevState) => !prevState)}
         onLogoClick={() => console.log('logo click')}
         onTitleClick={() => console.log('title click')}
-        buttonSection={<SearchButton placeholder={'Search here'} />}
+        buttonSection={<SearchButton placeholder={'Search here'} searchButtonLabel="Search button" />}
         onlyDesktopButtonSection={
           <>
-            <Button onlyIcon shape="round" theme="minimal" iconBefore="person"></Button>
+            <Button aria-label="person button" onlyIcon shape="round" theme="minimal" iconBefore="person"></Button>
             <DropdownSelector value={selectedLanguage} onSelect={onSelectHandler}>
               {languages.map((language) => (
                 <DropdownSelectorOption key={language.id} value={language.id} closedDisplayValue={language.shortLabel}>
@@ -66,11 +67,11 @@ export const Playground = ({ ...args }: WebAppsHeaderProps) => {
                 </DropdownSelectorOption>
               ))}
             </DropdownSelector>
-            <Button onlyIcon shape="round" theme="minimal" iconBefore="apps"></Button>
+            <Button aria-label="apps button" onlyIcon shape="round" theme="minimal" iconBefore="apps"></Button>
           </>
         }
       ></WebAppsHeader>
-      <div>openMenu: {isMenuOpened ? 'true' : 'false'}</div>
+      <h5>isMenuOpened: {isMenuOpened ? 'true' : 'false'}</h5>
     </>
   );
 };

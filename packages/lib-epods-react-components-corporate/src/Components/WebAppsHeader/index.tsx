@@ -3,11 +3,12 @@ import { WebAppsHeaderProps } from './types';
 import { useStyletron } from '../../Themes';
 import { MenuButton } from './MenuButton';
 import { EpoLogo } from './assets/EpoLogo';
-import { ButtonWrap } from './assets/ButtonWrap';
+import { ButtonWrap } from './utils/ButtonWrap';
 
 // TODOs
-// Add passing classname
 // add part and data
+
+export { SearchButton } from './subcomponents/SearchButton';
 
 export const WebAppsHeader = React.forwardRef((props: WebAppsHeaderProps, ref) => {
   const {
@@ -20,6 +21,7 @@ export const WebAppsHeader = React.forwardRef((props: WebAppsHeaderProps, ref) =
     onMenuButtonClick,
     onTitleClick,
     title,
+    menuButtonLabel,
     ...rest
   } = props;
   const [css] = useStyletron();
@@ -53,7 +55,7 @@ export const WebAppsHeader = React.forwardRef((props: WebAppsHeaderProps, ref) =
             gap: '16px',
           })}
         >
-          <MenuButton isOpen={isMenuOpened} onClick={() => onMenuButtonClick()} />
+          <MenuButton label={menuButtonLabel} isOpen={isMenuOpened} onClick={() => onMenuButtonClick()} />
           <Logo onClick={onLogoClick} />
         </div>
         <div
