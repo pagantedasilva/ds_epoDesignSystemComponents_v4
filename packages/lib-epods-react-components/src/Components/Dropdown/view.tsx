@@ -8,6 +8,7 @@ import { LocaleProvider, useStyletron } from '../../Themes';
 import { mergeOverrides } from 'baseui';
 import { Overrides } from 'baseui/overrides';
 import { filterOptions } from './utils';
+const Highlighter = require('react-highlight-words');
 
 const SelectComponent = require('baseui/select/select-component').default;
 const MultiValue = require('baseui/select/multi-value').default;
@@ -49,14 +50,16 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
     escapeClearsValue = true,
     overrides,
     getOptionLabel,
-    autoSelectOnFocus = false
+    autoSelectOnFocus = false,
+    highlightedSearch = false,
   } = props;
 
   const [css] = useStyletron();
   const [isExpanded, setIsExpanded] = useState<boolean>(!!props.startOpen);
   const [isFreshFocus, setIsFreshFocus] = useState<boolean>(true);
   const [typing, setTyping] = useState<string>('');
-  const [filteredOptions, setFilteredOptions] = useState<Array<any>>(props.options as any || []);
+  const [filteredOptions, setFilteredOptions] = useState<Array<any>>((props.options as any) || []);
+  const [inputValue, setInputValue] = useState('');
 
   const innerRef = ref?.current;
   const combinedRef = useCombinedRefs(ref, innerRef);
@@ -69,15 +72,15 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 
   const findTargetElement = (startingElement: HTMLElement | null): HTMLElement | null => {
     let currentElement: HTMLElement | null = startingElement;
-  
+
     while (currentElement) {
       if (currentElement.matches('[data-epo="epo-dropdown-single-value"]')) {
         return currentElement;
       }
 
-      currentElement = currentElement.previousElementSibling as HTMLElement || currentElement.parentElement;
+      currentElement = (currentElement.previousElementSibling as HTMLElement) || currentElement.parentElement;
     }
-  
+
     return null;
   };
 
@@ -87,7 +90,7 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
     while (activeElement && activeElement.shadowRoot) {
       activeElement = activeElement.shadowRoot.activeElement;
     }
-  
+
     return activeElement === element;
   };
 
@@ -121,7 +124,7 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
       };
     }
   }, [combinedRef]);
- 
+
   //TODO: The handleKeydown, onFocus and everything related to the feature of autoSelectOnFocus will be removed after the combobox is implemented
   useEffect(() => {
     setFilteredOptions(props.options as any);
@@ -130,7 +133,6 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
   const handleKeyDown = useCallback(
     (event: KeyboardEvent) => {
       if (inputRef.current && isElementFocused(inputRef.current) && autoSelectOnFocus) {
-
         const targetElement = findTargetElement(inputRef.current);
         if (!targetElement) return;
 
@@ -148,7 +150,7 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
           const filtered = filterOptions(props.options, typing + event.key, props.getOptionLabel, labelKey);
           setFilteredOptions(filtered);
           event.preventDefault();
-        } 
+        }
       }
     },
     [typing, isFreshFocus, props.options, labelKey, props.getOptionLabel, props.onInputChange]
@@ -159,7 +161,7 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
     if (currentInput) {
       currentInput.addEventListener('keydown', handleKeyDown);
     }
-  
+
     return () => {
       if (currentInput) {
         currentInput.removeEventListener('keydown', handleKeyDown);
@@ -169,20 +171,20 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 
   const handleFocus = useCallback(() => {
     if (!inputRef.current || !autoSelectOnFocus) return;
-  
+
     const targetElement = findTargetElement(inputRef.current);
     if (!targetElement) return;
-  
+
     if (targetElement) {
       const range = document.createRange();
       const selection = window.getSelection();
-  
+
       if (selection) {
         range.selectNodeContents(targetElement);
         selection.removeAllRanges();
         selection.addRange(range);
       }
-  
+
       setIsFreshFocus(true);
     }
   }, [autoSelectOnFocus]);
@@ -196,6 +198,17 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
       }
       return item == 'selected' ? _props.itemBefore.selected : _props.itemBefore.default;
     }
+  };
+
+  const applyHighlight = (text: string) => {
+    return (
+      <Highlighter
+        searchWords={[inputValue]}
+        autoEscape={true}
+        textToHighlight={text}
+        highlightStyle={{ fontWeight: 'bold', backgroundColor: 'transparent' }}
+      />
+    );
   };
 
   const getLabel = ({ option }: any) => {
@@ -229,13 +242,14 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
               alignItems: 'center',
               width: '100%',
               height: 'var(--epods--list-item-' + size + '-height)',
+              paddingLeft: '8px'
             }}
           >
             {itemBefore}
-            <span>{option.before}</span>
+            <span>{highlightedSearch ? applyHighlight(option.before) : option.before}</span>
             {/* Note: we need font-family inherit as the selected one
             is bold and the global styles for the span override this :( */}
-            <OptionLabel>{option.label}</OptionLabel>
+            <OptionLabel>{highlightedSearch ? applyHighlight(option.label) : option.label}</OptionLabel>
             <span>{option.after}</span>
           </div>
         )}
@@ -259,6 +273,10 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
       <div>
         <SelectComponent
           {...props}
+          onInputChange={(e) => {
+            props.onInputChange && props.onInputChange(e);
+            highlightedSearch && setInputValue(e.target.value);
+          }}
           ref={combinedRef}
           valueComponent={props.multi ? MultiValue : SingleValue}
           error={error}
@@ -276,6 +294,7 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
           }}
           onClose={() => {
             setIsExpanded(false);
+            highlightedSearch && setInputValue('');
             props.onClose && props.onClose();
           }}
           overrides={overrides ? mergeOverrides(localOverrides, overrides as Overrides<any>) : localOverrides}
