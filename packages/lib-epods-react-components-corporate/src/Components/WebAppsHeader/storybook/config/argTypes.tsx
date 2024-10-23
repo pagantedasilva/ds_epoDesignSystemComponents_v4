@@ -77,4 +77,12 @@ export const argTypes = {
     control: { type: 'text' },
     defaultValue: 'Service Name',
   },
+  overrides: {
+    description:
+      'Override components for MenuButton, Logo, and Title (e.g. overrides={{ Logo: { component: () => <h4>test</h4> } }})',
+    table: {
+      category: 'Custom Components',
+    },
+    control: { disable: true },
+  },
 };
