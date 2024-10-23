@@ -27,7 +27,7 @@ export const View = React.forwardRef((props: EpoType, ref: any) => {
   const HTMLAttrs = getHTMLAttributes(props);
   let InputOverrides = { ...overrides?.Input };
   let localOverrides = overrides;
-
+  
   // We enforce an Input here. why? I suppose it comes from the legacy code
   if (overrides?.Input) {
     let { Input: any, ...restOverrides } = overrides;
@@ -44,22 +44,26 @@ export const View = React.forwardRef((props: EpoType, ref: any) => {
 
   const currentDate = new Date();
   const getSimpleDate = (d) => {
-    return new Date(d.getFullYear(), d.getMonth(), d.getDate()); // Devuelve un objeto Date solo con la fecha
+    return new Date(d.getFullYear(), d.getMonth(), d.getDate()); 
   };
-  const otroOverrides = {
+  const corporateOverrides = {
     Day: {
       style: ({ $date }) => {
         const otherDate = new Date($date);
         const isToday = getSimpleDate(currentDate).getTime() === getSimpleDate(otherDate).getTime();
+        const isCurrentDateInValue = Array.isArray(value) && value.length > 0 && value.some(val => {
+          return getSimpleDate(new Date(val)).getTime() === getSimpleDate(currentDate).getTime();
+        });
+
+        const borderStyle = isToday && !isCurrentDateInValue ? 'solid 1px var(--epods--calendar-day-today-border)' : 'none';
         return {
-          border: isToday ? 'solid 1px var(--epods--calendar-day-today-border)' : 'none',
-          borderRadius: '4px'
+          border: borderStyle,
+          borderRadius: '4px',
         };
       },
     },
   };
 
-  console.log({value});
 
   return (
     <>
@@ -67,15 +71,13 @@ export const View = React.forwardRef((props: EpoType, ref: any) => {
         {...rest}
         ref={ref}
         formatString={formatString ? formatString : props.timeSelectStart ? 'dd.MM.yyyy hh:mm' : 'dd.MM.yyyy'}
-        // overrides={overrides ? mergeOverrides(customOverridesResults, mergeOverrides(localOverrides as any, otroOverrides))}
-        overrides={mergeOverrides(customOverridesResults, mergeOverrides(localOverrides as any, otroOverrides))}
+        overrides={mergeOverrides(customOverridesResults, mergeOverrides(localOverrides as any, corporateOverrides))}
         locale={locale}
         value={value}
         clearable={!!(clearable && value)}
         disabled={readOnly ? true : disabled}
         range={range}
       />
-      {formatString} {currentDate.toLocaleString()} 
     </>
   );
 });

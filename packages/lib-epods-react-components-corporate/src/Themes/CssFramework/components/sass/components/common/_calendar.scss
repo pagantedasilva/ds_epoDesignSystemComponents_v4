@@ -1,5 +1,5 @@
-[data-epo='epo-datepicker-#{$version}'],
-:root ::part(epo-datepicker-#{$version}) {
+[epo-theme='corporate'] [data-epo='epo-datepicker-#{$version}'],
+[epo-theme='corporate'] :root ::part(epo-datepicker-#{$version}) {
 	// Global background and text colors
 	--epods--calendar-background: var(--epods--color-bg-third-elevation);
 	--epods--calendar-foreground: var(--epods--color-text-primary);
@@ -10,7 +10,8 @@
 	--epods--calendar-foreground-disabled: var(--epods--color-text-disabled);
 
 	// Header background and text colors
-	--epods--calendar-header-background: var(--epods--color-bluegrey-50);
+	// --epods--calendar-header-background: var(--epods--color-bluegrey-50);
+	--epods--calendar-header-background: var(--epods--color-corporate-cool-grey-94);
 	--epods--calendar-header-foreground: var(--epods--color-text-primary);
 	--epods--calendar-header-background-active: var(--epods--color-text-primary); // Unknown
 	--epods--calendar-header-foreground-disabled: var(--epods--color-text-disabled);

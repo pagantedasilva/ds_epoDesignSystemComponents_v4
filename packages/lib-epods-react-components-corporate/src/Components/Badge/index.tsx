@@ -34,6 +34,7 @@ const BadgeStyles = (props) => ({
 export const Badge = React.forwardRef((props: BadgeProps, ref) => {
   const { children, theme = 'light', className, ...rest } = props;
   const _badgeStyles = BadgeStyles(props);
+  console.log({props});
 
   return (
     <BaseBadge {...rest} {..._badgeStyles[theme]} ref={ref} className={`${className || ''}`}>

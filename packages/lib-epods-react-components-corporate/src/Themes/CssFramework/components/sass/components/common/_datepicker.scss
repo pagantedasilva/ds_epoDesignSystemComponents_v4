@@ -1,15 +1,14 @@
-[data-epo='epo-datepicker-#{$version}'],
-:root ::part(epo-datepicker-#{$version}) {
+[epo-theme='corporate'] [data-epo='epo-datepicker-#{$version}'],
+:root [epo-theme='corporate'] ::part(epo-datepicker-#{$version}) {
 	--epods--datepicker-font-base: var(--epods--font-base);
 	--epods--datepicker-font-size: var(--epods--font-size-p);
 
 	--epods--calendar-day-background-hovered: var(--epods--color-corporate-cool-grey-87);
 	--epods--calendar-day-border-hovered: none;
 
-	--epods--calendar-day-background-selected: var(--epods--color-bg-hover);
+	--epods--calendar-day-background-selected: var(--epods--color-corporate-cool-grey-47);
 	--epods--calendar-day-foreground-selected: var(--epods--color-text-primary);
 	--epods--calendar-day-background-selected-highlighted: var(--epods--color-bg-hover);
 	--epods--calendar-day-foreground-selected-highlighted: var(--epods--color-text-primary);
 	--epods--calendar-day-today-border: var(--epods--color-corporate-cool-grey-15);
-
 }

@@ -1,7 +1,7 @@
 import React from 'react';
-import { DatePicker } from '../index';
-import { DatePickerProps } from '..';
-import { argTypes } from './config/argTypes';
+import { DatePicker } from '../../index';
+import { DatePickerProps } from '../../types';
+import { argTypes } from '../config/argTypes';
 
 export default {
   title: 'Forms/DatePicker',
@@ -12,17 +12,17 @@ export default {
   },
 };
 
-export const PlaygroundLite = ({ ...args }: DatePickerProps) => {
+export const CalendarFlyoutSingleDate = ({ ...args }: DatePickerProps) => {
   const [value, setValue] = React.useState([]);
   const ref = React.useRef();
 
   React.useEffect(() => {
-    setValue([new Date()]);
-  }, []);
-
-  const maxDate = new Date(new Date().getFullYear(), +new Date().getMonth() + 1, new Date().getDay());
-
-  const { variant, dataType } = args;
+    if (args.autoFill) {
+      setValue([new Date()]);
+    } else {
+      setValue([]);
+    }
+  }, [args.autoFill]);
 
   return (
     <div
@@ -33,14 +33,16 @@ export const PlaygroundLite = ({ ...args }: DatePickerProps) => {
       }}
     >
       <DatePicker
-        variant={variant}
-        dataType={dataType}
-        maxDate={maxDate}
+        labelText="Label text"
+        placeholder="DD.MM.YYYY"
+        variant="Calendar flyout"
+        dataType="Single date"
         value={value}
         onChange={({ date }) => {
           setValue(Array.isArray(date) ? date : [date]);
         }}
-        // variant={variant} DatePickerText={DatePickerText} position={position}
+        warningMessage="Warning message"
+        {...args}
       />
     </div>
   );

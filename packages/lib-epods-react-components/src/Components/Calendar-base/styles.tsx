@@ -1,6 +1,4 @@
 import { styled, StyletronComponent } from 'styletron-react';
-import { Theme } from '../../Themes/themeProvider/ThemeProvider';
-import { focusRing, focusRingNoGap } from '../../Themes/base/focusRing';
 import { borderColor, borderRadius, borderStyle, borderWidth } from '../../Utilities/utils/Theming';
 
 export const MonthYearSelectIconContainer: StyletronComponent<any> = styled('div', {
@@ -18,7 +16,8 @@ export const WeekdayHeaderStyles = () => {
     paddingTop: '0',
     paddingBottom: '0',
     lineHeight: 'var(--epods--line-height-p)',
-    backgroundColor: 'var(--epods--color-bg-heading)',
+    // backgroundColor: 'var(--epods--color-bg-heading)',
+    backgroundColor: 'var(--epods--calendar-header-background)',
   };
 };
 
@@ -118,7 +117,7 @@ export const DatepickerSpacingMonthSelector = () => {
     paddingRight: 'var(--epods--space-inset-m)',
     paddingTop: 'var(--epods--calendar-container-padding-top)',
     paddingBottom: 'var(--epods--calendar-container-padding-bottom)',
-    backgroundColor: 'var(--epods--color-bg-heading)',
+    backgroundColor: 'var(--epods--calendar-header-background)',
   };
 };
 

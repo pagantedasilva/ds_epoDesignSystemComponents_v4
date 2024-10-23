@@ -20,6 +20,8 @@ export interface ISharedOwnProps {
   icon?: string; // TO BE CHANGED BY CORPORATE DATEPICKER
   iconPosition?: string; // TO BE CHANGED BY CORPORATE DATEPICKER
   range?: boolean; // TO BE CHANGED BY CORPORATE DATEPICKER
+
+  placeholder?: string // TO DEFINE THE INPUT PLACEHODLER
 }
 
 // External libraries props shared between smart and dummy

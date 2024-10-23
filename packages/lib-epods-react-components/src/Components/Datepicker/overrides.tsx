@@ -8,7 +8,7 @@ import * as meta from '../../meta-data.json';
 import { overridesInput } from './overridesInput';
 import { overridesShared as calendarOverrides } from '../Calendar-base/overrides'; //(props: any, dataProps: any, dataAria: any, propsRest: any)
 
-const InputIcon = ({ size = 'small', icon }: { size?: string, icon?: string }) => {
+const InputIcon = ({ size = 'small', icon }: { size?: string; icon?: string }) => {
   const [css]: any = useStyletron();
 
   const _iconSize = size == 'large' ? 'var(--epods--button-large-icon-size)' : 'var(--epods--button-default-icon-size)';
@@ -16,7 +16,8 @@ const InputIcon = ({ size = 'small', icon }: { size?: string, icon?: string }) =
     <MIcon
       icon={icon}
       size={_iconSize}
-      color='var(--epods--color-text-primary)'
+      // color='var(--epods--color-text-primary)'
+      color='var(--epods--datepicker-icon-color)'
       className={css({
         marginRight: 'var(--epods--space-inset-negative-xs2)',
         display: 'block',
@@ -65,18 +66,21 @@ export const overrides = (props: ISmartProps, dataProps: any, dataAria: any, pro
     },
     Input: {
       props: {
+        style: { display: 'none'},
         id: props.id,
         ...dataAria,
         ...getFormCustomProps(props),
-        placeholder: props.range
-          ? props.timeSelectStart
-            ? 'dd.mm.yyyy hh:mm - dd.mm.yyyy hh:mm'
-            : 'dd.mm.yyyy - dd.mm.yyyy'
-          : props.timeSelectStart
-            ? 'dd.mm.yyyy hh:mm'
-            : 'dd.mm.yyyy',
-        startEnhancer: props.iconPosition == 'before' && <InputIcon size={props.size} icon={props.icon}/>,
-        endEnhancer: props.iconPosition == 'after' &&  <InputIcon size={props.size} icon={props.icon}/>,
+        placeholder: props.placeholder
+          ? props.placeholder
+          : props.range
+            ? props.timeSelectStart
+              ? 'dd.mm.yyyy hh:mm - dd.mm.yyyy hh:mm'
+              : 'dd.mm.yyyy - dd.mm.yyyy'
+            : props.timeSelectStart
+              ? 'dd.mm.yyyy hh:mm'
+              : 'dd.mm.yyyy',
+        startEnhancer: props.iconPosition == 'before' && <InputIcon size={props.size} icon={props.icon} />,
+        endEnhancer: props.iconPosition == 'after' && <InputIcon size={props.size} icon={props.icon} />,
         clearOnEscape: true,
         overrides: { ...InputOver },
         ...IOverrides?.props,

@@ -1,33 +1,36 @@
 export const argTypes = {
-  'aria-label': {
-    description: '',
-    table: {
-      disable: true,
+  variant: {
+    description: 'Controls the variant',
+    table: { category: 'Theme and layout', disable: true },
+    control: {
+      type: 'select',
+      options: ['Calendar flyout', 'Month-year-picker'],
     },
+    hide: true,
   },
-  'aria-describedby': {
-    description: '',
-    table: {
-      disable: true,
+  dataType: {
+    description: 'Controls the type of selection. Only needed for Calendar flyout variant',
+    table: { category: 'Theme and layout', disable: true },
+    control: {
+      type: 'select',
+      options: ['Single date', 'Dates range'],
     },
+    hide: true,
   },
-  'aria-labelledby': {
-    description: '',
+  range: {
+    description: 'Defines if the user can select a range of dates',
     table: {
+      category: 'Theme and layout',
+      type: {
+        summary: 'Boolean',
+      },
+      defaultValue: {
+        summary: false,
+      },
       disable: true,
     },
-  },
-  displayValueAtRangeIndex: {
-    description: '',
-    table: {
-      disable: true,
-    },
-  },
-  formatDisplayValue: {
-    description: '',
-    table: {
-      disable: true,
-    },
+    control: { type: 'boolean' },
+    hide: true,
   },
   error: {
     description: 'Renders component in error state',
@@ -61,22 +64,22 @@ export const argTypes = {
     },
     defaultValue: false,
   },
-  readonly: {
-    description: 'Renders the list in a readonly mode',
-    table: {
-      category: 'Theme and layout',
-      type: {
-        summary: 'Boolean',
-      },
-      defaultValue: {
-        summary: false,
-      },
-      control: {
-        type: 'boolean',
-      },
-    },
-    defaultValue: false,
-  },
+  // readonly: {
+  //   description: 'Renders the list in a readonly mode',
+  //   table: {
+  //     category: 'Theme and layout',
+  //     type: {
+  //       summary: 'Boolean',
+  //     },
+  //     defaultValue: {
+  //       summary: false,
+  //     },
+  //     control: {
+  //       type: 'boolean',
+  //     },
+  //   },
+  //   defaultValue: false,
+  // },
   positive: {
     description: 'Renders component in positive state',
     table: {
@@ -93,25 +96,8 @@ export const argTypes = {
     },
     defaultValue: false,
   },
-  size: {
-    description: 'Defines the size of the component based on a list of presets',
-    table: {
-      category: 'Theme and layout',
-      type: {
-        summary: '"mini" | "compact" | "default"',
-      },
-      defaultValue: {
-        summary: 'default',
-      },
-    },
-    control: {
-      type: 'select',
-      options: ['mini', 'compact', 'default'],
-    },
-    defaultValue: 'default',
-  },
-  range: {
-    description: 'Defines if the user can select a range of dates',
+  autoFill: {
+    description: 'Renders component in autoFill state',
     table: {
       category: 'Theme and layout',
       type: {
@@ -120,24 +106,124 @@ export const argTypes = {
       defaultValue: {
         summary: false,
       },
+      control: {
+        type: 'boolean',
+      },
+      disable: true
     },
     defaultValue: false,
-    control: { type: 'boolean' },
+    hide:true
   },
-  clearable: {
-    description: 'If true, a clear input icon button is added',
+  // icon: {
+  //   description: 'Icon for the Input',
+  //   table: {
+  //     category: 'Theme and layout',
+  //     type: {
+  //       summary: 'String',
+  //     },
+  //     defaultValue: {
+  //       summary: 'calendar_today',
+  //     },
+  //   },
+  //   control: { type: 'text' },
+  //   defaultValue: 'calendar_today',
+  // },
+  // iconPosition: {
+  //   description: 'Position of the icon',
+  //   table: {
+  //     category: 'Theme and layout',
+  //     type: {
+  //       summary: '"before" | "after"',
+  //     },
+  //     defaultValue: {
+  //       summary: 'calendar_today',
+  //     },
+  //   },
+  //   control: { type: 'select' },
+  //   defaultValue: 'before',
+  // },
+
+  'aria-label': {
+    description: '',
     table: {
-      category: 'Theme and layout',
-      type: {
-        summary: 'Boolean',
-      },
-      defaultValue: {
-        summary: false,
-      },
+      disable: true,
     },
-    defaultValue: false,
-    control: { type: 'boolean' },
   },
+  'aria-describedby': {
+    description: '',
+    table: {
+      disable: true,
+    },
+  },
+  'aria-labelledby': {
+    description: '',
+    table: {
+      disable: true,
+    },
+  },
+  displayValueAtRangeIndex: {
+    description: '',
+    table: {
+      disable: true,
+    },
+  },
+  formatDisplayValue: {
+    description: '',
+    table: {
+      disable: true,
+    },
+  },
+  // position: {
+  //   table: { category: 'Theming and layout', disable: false },
+  //   options: ['left', 'right'],
+  //   description: 'Controls how to position the label.',
+  //   control: { type: 'select', options: ['left', 'right'] },
+  //   defaultValue: 'left',
+  // },
+  labelText: {
+    table: { category: 'Content', disable: true },
+    description: 'Content of the label',
+    control: { type: 'text' },
+    hide: true,
+  },
+  warningMessage: {
+    table: { category: 'Content', disable: true },
+    description: 'Content of the Warning message',
+    control: { type: 'text' },
+    hide: true,
+  },
+  //   size: {
+  //   description: 'Defines the size of the component based on a list of presets',
+  //   table: {
+  //     category: 'Theme and layout',
+  //     type: {
+  //       summary: '"mini" | "compact" | "default"',
+  //     },
+  //     defaultValue: {
+  //       summary: 'default',
+  //     },
+  //   },
+  //   control: {
+  //     type: 'select',
+  //     options: ['mini', 'compact', 'default'],
+  //   },
+  //   defaultValue: 'default',
+  // },
+
+  // clearable: {
+  //   description: 'If true, a clear input icon button is added',
+  //   table: {
+  //     category: 'Theme and layout',
+  //     type: {
+  //       summary: 'Boolean',
+  //     },
+  //     defaultValue: {
+  //       summary: false,
+  //     },
+  //   },
+  //   defaultValue: false,
+  //   control: { type: 'boolean' },
+  // },
   disableClearTooltip: {
     description: 'Clear tooltip is not displayed',
     table: {
@@ -148,9 +234,11 @@ export const argTypes = {
       defaultValue: {
         summary: false,
       },
+      disable: true,
     },
     defaultValue: false,
     control: { type: 'boolean' },
+    hide: true,
   },
   excludeDates: {
     description: 'A list of dates to disable',
@@ -162,8 +250,10 @@ export const argTypes = {
       defaultValue: {
         summary: 'undefined',
       },
+      disable: true,
     },
     defaultValue: undefined,
+    hide: true,
   },
   filterDate: {
     description:
@@ -172,12 +262,12 @@ export const argTypes = {
       disable: true,
     },
   },
-  formatString: {
-    description: 'String format passed to date-fns',
-    table: {
-      category: 'Theme and layout',
-    },
-  },
+  // formatString: {
+  //   description: 'String format passed to date-fns',
+  //   table: {
+  //     category: 'Theme and layout',
+  //   },
+  // },
   highlightDate: {
     description: 'Indicates a highlighted date on hover and keyboard navigation',
     table: {
@@ -194,6 +284,7 @@ export const argTypes = {
       defaultValue: {
         summary: 'undefined',
       },
+      disable: true,
     },
     defaultValue: undefined,
   },
@@ -202,12 +293,14 @@ export const argTypes = {
     table: {
       disable: true,
     },
+    hide: true,
   },
   mask: {
     description: 'Mask used for the text input that is passed to a react-input-mask',
     table: {
       disable: true,
     },
+    hide: true,
   },
   maxDate: {
     description: 'A max date that is selectable',
@@ -219,8 +312,10 @@ export const argTypes = {
       defaultValue: {
         summary: 'undefined',
       },
+      disable: true,
     },
     defaultValue: undefined,
+    hide: true,
   },
   minDate: {
     description: 'A minimum date that is selectable',
@@ -232,8 +327,10 @@ export const argTypes = {
       defaultValue: {
         summary: 'undefined',
       },
+      disable: true,
     },
     defaultValue: undefined,
+    hide: true,
   },
   mountNode: {
     description: 'Sets an HTML element where the calendar will be mounted',
@@ -245,36 +342,47 @@ export const argTypes = {
       defaultValue: {
         summary: 'undefined',
       },
+      disable: true,
     },
     defaultValue: undefined,
+    hide: true,
   },
   monthsShown: {
     description: 'Number of months rendered in the calendar',
     table: {
       category: 'Theme and layout',
+      disable: true,
     },
     control: { type: 'number' },
+    hide: true,
   },
   onChange: {
     table: { disable: true },
+    hide: true,
   },
   onDayClick: {
     table: { disable: true },
+    hide: true,
   },
   onDayMouseLeave: {
     table: { disable: true },
+    hide: true,
   },
   onDayMouseOver: {
     table: { disable: true },
+    hide: true,
   },
   onMonthChange: {
     table: { disable: true },
+    hide: true,
   },
   onYearChange: {
     table: { disable: true },
+    hide: true,
   },
   onClose: {
     table: { disable: true },
+    hide: true,
   },
   orientation: {
     description: 'Sets the orientation of the calendar when multiple months are displayed',
@@ -286,9 +394,11 @@ export const argTypes = {
       defaultValue: {
         summary: 'horizontal',
       },
+      disable: true,
     },
     control: { type: 'select', options: ['horizontal', 'vertical'] },
     defaultValue: 'horizontal',
+    hide: true,
   },
   peekNextMonth: {
     description: 'Defines if dates outside of the range of the current month are displayed',
@@ -300,12 +410,13 @@ export const argTypes = {
       defaultValue: {
         summary: false,
       },
+      disable: true,
     },
     control: {
       type: 'boolean',
     },
-
     defaultValue: false,
+    hide: true,
   },
   quickSelect: {
     description: 'Display select for quickly choosing date ranges. range must be true as well',
@@ -317,6 +428,7 @@ export const argTypes = {
       defaultValue: {
         summary: false,
       },
+      disable: true,
     },
     control: {
       type: 'boolean',
@@ -335,8 +447,10 @@ export const argTypes = {
       defaultValue: {
         summary: 'undefined',
       },
+      disable: true,
     },
     defaultValue: undefined,
+    hide: true,
   },
   timeSelectEnd: {
     description: 'Determines if TimePicker component will be enabled for end time',
@@ -348,12 +462,13 @@ export const argTypes = {
       defaultValue: {
         summary: false,
       },
+      disable: true,
     },
     control: {
       type: 'boolean',
     },
-
     defaultValue: false,
+    hide: true,
   },
   timeSelectStart: {
     description: 'Determines if TimePicker component will be enabled for start time',
@@ -365,12 +480,13 @@ export const argTypes = {
       defaultValue: {
         summary: false,
       },
+      disable: true,
     },
     control: {
       type: 'boolean',
     },
-
     defaultValue: false,
+    hide: true,
   },
   trapTabbing: {
     description: 'Defines if tabbing inside the calendar is circled within it',
@@ -382,12 +498,13 @@ export const argTypes = {
       defaultValue: {
         summary: false,
       },
+      disable: true,
     },
     control: {
       type: 'boolean',
     },
-
     defaultValue: false,
+    hide: true,
   },
   value: {
     description: 'Selected date',
@@ -399,23 +516,25 @@ export const argTypes = {
       defaultValue: {
         summary: 'undefined',
       },
+      disable: true,
     },
     defaultValue: undefined,
+    hide: true,
   },
-  placeholder: {
-    description: 'Placeholder for the datepicker',
-    table: {
-      category: 'Theme and layout',
-      type: {
-        summary: 'String',
-      },
-      defaultValue: {
-        summary: 'dd.mm.yyyy',
-      },
-    },
-    control: { type: 'text' },
-    defaultValue: false,
-  },
+  // placeholder: {
+  //   description: 'Placeholder for the datepicker',
+  //   table: {
+  //     category: 'Content',
+  //     type: {
+  //       summary: 'String',
+  //     },
+  //     defaultValue: {
+  //       summary: 'DD.MM.YYYY',
+  //     },
+  //   },
+  //   control: { type: 'text' },
+  //   defaultValue: 'DD.MM.YYYY',
+  // },
   required: {
     description: 'Renders component in a required state',
     table: {
@@ -426,41 +545,15 @@ export const argTypes = {
       defaultValue: {
         summary: false,
       },
+      disable: true,
     },
     control: {
       type: 'boolean',
     },
-
     defaultValue: false,
+    hide: true,
   },
-  icon: {
-    description: 'Icon for the Input',
-    table: {
-      category: 'Theme and layout',
-      type: {
-        summary: 'String',
-      },
-      defaultValue: {
-        summary: 'calendar_today',
-      },
-    },
-    control: { type: 'text' },
-    defaultValue: 'calendar_today',
-  },
-  iconPosition: {
-    description: 'Position of the icon',
-    table: {
-      category: 'Theme and layout',
-      type: {
-        summary: '"before" | "after"',
-      },
-      defaultValue: {
-        summary: 'calendar_today',
-      },
-    },
-    control: { type: 'select' },
-    defaultValue: 'before',
-  },
+
   //*/
   // -----------------------------------
   id: { table: { disable: true } },
@@ -479,40 +572,4 @@ export const argTypes = {
       disable: true,
     },
   },
-
-  //////
-
-  variant: {
-    description: 'Controls the variant',
-    table: { category: 'Theming and layout' },
-    control: {
-      type: 'select',
-      options: ['Calendar flyout', 'Month-year-picker'],
-    },
-    defaultValue: 'Calendar flyout',
-  },
-  dataType: {
-    description: 'Controls the type of selection. Only needed for Calendar flyout variant',
-    table: { category: 'Theming and layout' },
-    control: {
-      type: 'select',
-      options: ['Single date', 'Dates range'],
-    },
-    defaultValue: 'Single date',
-  },
-  // position: {
-  //   table: { category: 'Theming and layout', disable: false },
-  //   options: ['left', 'right'],
-  //   description: 'Controls how to position the label.',
-  //   control: { type: 'select', options: ['left', 'right'] },
-  //   defaultValue: 'left',
-  // },
-  // labelText: {
-  //   table: { category: 'Content' },
-  //   description:
-  //     'Content of the label',
-  //   control: { type: 'text' },
-  //   defaultValue: 'Label text',
-  // },
-  // story: { table: { disable: true }, hide: true },
 };
