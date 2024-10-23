@@ -1,6 +1,6 @@
 import { useStyletron } from '@epo/epods-react-components';
 import { MIcon } from '@epo/epods-react-components/lib/Components/Icon';
-import { Datepicker as BaseDatepicker } from '@epo/epods-react-components/src/Components/Datepicker';
+import { Datepicker as BaseDatepicker } from '@epo/epods-react-components/lib/Components/Datepicker';
 import React, { useEffect } from 'react';
 import { FormControl } from '../FormControl';
 import { warningMessageStyle, warningMessageTextStyle } from './styles';
