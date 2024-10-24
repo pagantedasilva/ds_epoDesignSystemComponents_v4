@@ -31,6 +31,7 @@ export const WebAppsHeader = React.forwardRef((props: WebAppsHeaderProps, ref) =
     onTitleClick,
     title,
     overrides,
+    children,
     ...rest
   } = props;
 
@@ -49,13 +50,14 @@ export const WebAppsHeader = React.forwardRef((props: WebAppsHeaderProps, ref) =
           {overrides?.MenuButton?.component() || (
             <MenuButton label={menuButtonLabel} isOpen={isMenuOpened} onClick={() => onMenuButtonClick()} />
           )}
-          {overrides?.Logo?.component() || <Logo onClick={onLogoClick} />}
+          {overrides?.Logo?.component?.() || <Logo onClick={onLogoClick} />}
         </div>
         <div className={css(leftBarStyles)} />
       </div>
       <div className={`${css(rightSectionStyles)}`}>
         <div className={css(rightContentStyles)}>
-          {overrides?.Title?.component() || <Title title={title} onClick={onTitleClick} />}
+          {overrides?.Title?.component?.() || <Title title={title} onClick={onTitleClick} />}
+          {children}
           <div className={css(rightButtonsStyles)}>
             <div className={css(rightButtonsStyles)}>{buttonSection}</div>
             <div className={css(rightDesktopButtonsStyles)}>{onlyDesktopButtonSection}</div>

@@ -7,15 +7,15 @@ export type WebAppsHeaderProps = {
   onTitleClick?: (event: any) => void;
   title?: string;
   menuButtonLabel?: string;
-  overrides: {
-    MenuButton: {
-      component: React.ReactNode;
+  overrides?: {
+    MenuButton?: {
+      component?: React.ReactNode;
     };
-    Logo: {
-      component: React.ReactNode;
+    Logo?: {
+      component?: React.ReactNode;
     };
-    Title: {
-      component: React.ReactNode;
+    Title?: {
+      component?: React.ReactNode;
     };
   };
 } & React.ComponentPropsWithRef<any>;
