@@ -1,6 +1,6 @@
 import React from 'react';
-import { useCallback, useState } from 'react';
-import { FloatingDropdownMenu } from '../Components/FloatingDropdownMenu';
+import { useState } from 'react';
+import { FloatingDropdownMenu } from '../index';
 import { useStyletron } from 'styletron-react';
 import FocusLock, { useFocusScope } from 'react-focus-lock';
 import { Button, FormControl, Icon, Input } from '../..';

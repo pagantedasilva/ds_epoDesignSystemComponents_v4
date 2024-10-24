@@ -7,7 +7,6 @@ export interface MenuProps {
 }
 
 // TODO: Simplify label and icon as they are inside item object
-
 export interface MenuItemProps {
   item?: any;
   label: string;

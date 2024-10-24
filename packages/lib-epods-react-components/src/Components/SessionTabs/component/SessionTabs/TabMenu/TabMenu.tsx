@@ -23,7 +23,7 @@ import {
 import { restrictToHorizontalAxis } from '@dnd-kit/modifiers';
 import { CSS } from '@dnd-kit/utilities';
 import { useContextMenu } from '../../../../Contextmenu-next';
-import { FloatingContextMenu } from '../../../../Floating-ui/Components/FloatingDropdownMenu'
+import { FloatingContextMenu } from '../../../../Floating-ui'
 
 const testId = 'session-tabs';
 

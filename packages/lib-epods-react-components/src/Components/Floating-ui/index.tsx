@@ -1,15 +1,30 @@
 import React from 'react';
-import { MultiLevelMenu, MenuItem } from './FloatingPopovers';
-import { PopoverSeparator } from './PopoverListItem';
+import { MultiLevelMenuItem } from './viewMultiLevelMenuItem';
+import { MenuItem } from './Components/viewSingleMenuItem';
+import { PopoverSeparator } from './Components/PopoverListItem';
 import { contextMenuRootStyle } from './styles';
+
+export const MenuContext = React.createContext<{
+  getItemProps: (userProps?: React.HTMLProps<HTMLElement>) => Record<string, unknown>;
+  activeIndex: number | null;
+  setActiveIndex: React.Dispatch<React.SetStateAction<number | null>>;
+  setHasFocusInside: React.Dispatch<React.SetStateAction<boolean>>;
+  isOpen: boolean;
+}>({
+  getItemProps: () => ({}),
+  activeIndex: null,
+  setActiveIndex: () => { },
+  setHasFocusInside: () => { },
+  isOpen: false,
+});
 
 export const FloatingDropdownMenu = (props: any) => {
   const { items, buttonComponent, onClick } = props;
 
   return (
-    <MultiLevelMenu label={buttonComponent}>
+    <MultiLevelMenuItem label={buttonComponent}>
       <RecursiveSubMenu items={items} onClick={onClick} />
-    </MultiLevelMenu>
+    </MultiLevelMenuItem>
   );
 };
 
@@ -23,9 +38,9 @@ export const FloatingContextMenu = (props: any) => {
       ref={menuProps.ref}
       style={contextMenuRootStyle(menuProps)}
     >
-      <MultiLevelMenu label="" closeContextMenu={closeContextMenu}>
+      <MultiLevelMenuItem label="" closeContextMenu={closeContextMenu}>
         <RecursiveSubMenu items={items} onClick={onClick} />
-      </MultiLevelMenu>
+      </MultiLevelMenuItem>
     </div>
   );
 };
@@ -41,9 +56,9 @@ const RecursiveSubMenu = (props: any) => {
         }
         if (item.subList) {
           return (
-            <MultiLevelMenu key={`submenu-${index}`} label={item.label} icon={item.icon}>
+            <MultiLevelMenuItem key={`submenu-${index}`} label={item.label} icon={item.icon}>
               <RecursiveSubMenu items={item.subList} onClick={onClick} />
-            </MultiLevelMenu>
+            </MultiLevelMenuItem>
           );
         } else {
           return <MenuItem key={`item-${index}`} label={item.label} icon={item.icon} onClick={onClick} item={item} />;

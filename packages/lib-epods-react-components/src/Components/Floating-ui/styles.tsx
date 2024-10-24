@@ -21,7 +21,7 @@ export const ulStyles = (): StyleObject => {
 };
 
 
-export const rootItemStyles = (isOpen): StyleObject => {
+export const singleItemStyles = (isOpen): StyleObject => {
   return {
     backgroundColor: isOpen ? "red" : 'transparent', // TODO: Align with UX isOpen styles
     // backgroundColor: 'transparent',

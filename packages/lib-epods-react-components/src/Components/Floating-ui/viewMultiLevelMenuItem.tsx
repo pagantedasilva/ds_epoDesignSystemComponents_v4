@@ -1,7 +1,7 @@
 import * as React from 'react';
-import { MenuProps, MenuItemProps } from './types';
+import { MenuProps } from './types';
 import { TEST_ID } from './constants';
-import { ulStyles, rootItemStyles } from './styles';
+import { ulStyles, singleItemStyles } from './styles';
 
 import {
   autoUpdate,
@@ -28,26 +28,11 @@ import {
   useRole,
   useTypeahead,
 } from '@floating-ui/react';
-
+import { MenuContext } from '.';
 import { useStyletron } from 'styletron-react';
-import { PopoverListItem } from './PopoverListItem';
+import { PopoverListItem } from './Components/PopoverListItem';
 
-const MenuContext = React.createContext<{
-  getItemProps: (userProps?: React.HTMLProps<HTMLElement>) => Record<string, unknown>;
-  activeIndex: number | null;
-  setActiveIndex: React.Dispatch<React.SetStateAction<number | null>>;
-  setHasFocusInside: React.Dispatch<React.SetStateAction<boolean>>;
-  isOpen: boolean;
-}>({
-  getItemProps: () => ({}),
-  activeIndex: null,
-  setActiveIndex: () => { },
-  setHasFocusInside: () => { },
-  isOpen: false,
-});
-
-
-export const MultiLevelMenu = React.forwardRef<HTMLButtonElement, MenuProps & React.HTMLProps<HTMLButtonElement>>(
+export const MultiLevelMenuItem = React.forwardRef<HTMLButtonElement, MenuProps & React.HTMLProps<HTMLButtonElement>>(
   ({ children, label, icon, closeContextMenu, ...props }, forwardedRef) => {
     const [css] = useStyletron();
 
@@ -155,7 +140,7 @@ export const MultiLevelMenu = React.forwardRef<HTMLButtonElement, MenuProps & Re
           data-open={isOpen ? '' : undefined}
           data-nested={isNested ? '' : undefined}
           data-focus-inside={hasFocusInside ? '' : undefined}
-          className={css(rootItemStyles(isOpen))}
+          className={css(singleItemStyles(isOpen))}
           {...getReferenceProps(
             parent.getItemProps({
               ...props,
@@ -212,44 +197,3 @@ export const MultiLevelMenu = React.forwardRef<HTMLButtonElement, MenuProps & Re
     return renderItem;
   }
 );
-
-export const MenuItem = React.forwardRef<
-  HTMLButtonElement,
-  MenuItemProps & React.ButtonHTMLAttributes<HTMLButtonElement>
->(({ item, disabled, icon, label, ...props }, forwardedRef) => {
-  const [css] = useStyletron();
-  const menu = React.useContext(MenuContext);
-  const listItem = useListItem({ label: disabled ? null : label });
-  const tree = useFloatingTree();
-  const isActive = listItem.index === menu.activeIndex;
-
-  return (
-    <div
-      ref={useMergeRefs<HTMLElement>([listItem.ref, forwardedRef])}
-      role="menuitem"
-      tabIndex={isActive ? 0 : -1}
-      aria-disabled={item.disabled}
-      {...menu.getItemProps({
-        onClick(event: React.MouseEvent<HTMLButtonElement>) {
-          props.onClick?.({ event, item } as any);
-          tree?.events.emit('click');
-        },
-        onKeyDown(event: React.KeyboardEvent<HTMLDivElement>) {
-          if (event.key === "Enter") {
-            event.preventDefault();
-            props.onClick?.({ event, item } as any);
-            tree?.events.emit('click');
-          }
-        },
-        onFocus(event: React.FocusEvent<HTMLButtonElement>) {
-          props.onFocus?.(event);
-          menu.setHasFocusInside(true);
-        },
-      })}
-      aria-label={item.label}
-      className={css(rootItemStyles(false))}
-    >
-      {React.cloneElement(<PopoverListItem />, { label, icon, disabled: item.disabled })}
-    </div>
-  );
-});

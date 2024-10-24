@@ -1,5 +1,5 @@
 import React from 'react';
-import { FloatingDropdownMenu } from '../Components/FloatingDropdownMenu';
+import { FloatingDropdownMenu } from '../index';
 import { useStyletron } from 'styletron-react';
 import { Button } from '../../Button';
 import { generateNestedList, exampleContentGenerator, SliderControls, cardClass } from './utils/StorybookUtils';
