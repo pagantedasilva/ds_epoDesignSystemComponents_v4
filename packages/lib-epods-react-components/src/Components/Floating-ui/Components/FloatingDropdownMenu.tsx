@@ -1,14 +1,15 @@
 import React from 'react';
-import { Menu, MenuItem } from './FloatingPopovers';
+import { MultiLevelMenu, MenuItem } from './FloatingPopovers';
 import { PopoverSeparator } from './PopoverListItem';
+import { contextMenuRootStyle } from './styles';
 
 export const FloatingDropdownMenu = (props: any) => {
   const { items, buttonComponent, onClick } = props;
 
   return (
-    <Menu label={buttonComponent}>
+    <MultiLevelMenu label={buttonComponent}>
       <RecursiveSubMenu items={items} onClick={onClick} />
-    </Menu>
+    </MultiLevelMenu>
   );
 };
 
@@ -20,23 +21,11 @@ export const FloatingContextMenu = (props: any) => {
   return (
     <div
       ref={menuProps.ref}
-      style={{
-        position: 'absolute',
-        top: menuProps.anchorPoint.y,
-        left: menuProps.anchorPoint.x - 60,  // TODO: Fix hardcoded coordinates
-        height: "0px",
-        width: "0px",
-      }}
+      style={contextMenuRootStyle(menuProps)}
     >
-      <Menu
-        label=""
-        closeContextMenu={closeContextMenu}
-      >
-        <RecursiveSubMenu
-          items={items}
-          onClick={onClick}
-        />
-      </Menu>
+      <MultiLevelMenu label="" closeContextMenu={closeContextMenu}>
+        <RecursiveSubMenu items={items} onClick={onClick} />
+      </MultiLevelMenu>
     </div>
   );
 };
@@ -52,9 +41,9 @@ const RecursiveSubMenu = (props: any) => {
         }
         if (item.subList) {
           return (
-            <Menu key={`submenu-${index}`} label={item.label} icon={item.icon}>
+            <MultiLevelMenu key={`submenu-${index}`} label={item.label} icon={item.icon}>
               <RecursiveSubMenu items={item.subList} onClick={onClick} />
-            </Menu>
+            </MultiLevelMenu>
           );
         } else {
           return <MenuItem key={`item-${index}`} label={item.label} icon={item.icon} onClick={onClick} item={item} />;

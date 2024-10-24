@@ -1,0 +1,51 @@
+import type { StyleObject } from 'styletron-react';
+
+export const ulStyles = (): StyleObject => {
+  // TODO: add props to handle maxHeight and maxWidth customization
+  return {
+    padding: 'var(--epods--space-inset-xs)',
+    borderRadius: '6px',
+    outline: '0',
+    display: 'flex',
+    flexDirection: 'column',
+    gap: 'var(--epods--space-inset-s)',
+    minWidth: '22.8rem',
+    maxWidth: '30rem',
+    maxHeight: '80vh',
+    overflowY: 'auto',
+    boxShadow: 'var(--epods--box-shadow-third-bottom)',
+    background: 'var(--epods--color-bg-third-elevation)',
+    border: '1px solid lightgrey',
+    zIndex: 'var(--epods--zindex-dropdown)',
+  };
+};
+
+
+export const rootItemStyles = (isOpen): StyleObject => {
+  return {
+    backgroundColor: isOpen ? "red" : 'transparent', // TODO: Align with UX isOpen styles
+    // backgroundColor: 'transparent',
+    outline: 'none',
+    padding: '0',
+    listStyleType: 'none',
+    border: 'var(--epods--list-item-transparent-border)',
+    ':focus': hoverFocusLiCss,
+    ':focus-visible': hoverFocusLiCss,
+
+  }
+};
+
+const hoverFocusLiCss = {
+  border: 'var(--epods--list-item-hover-border)',
+  borderRadius: 'var(--epods--list-item-border-radius)',
+};
+
+export const contextMenuRootStyle = (menuProps: any) => {
+  return {
+    position: 'absolute' as 'absolute',
+    top: `${menuProps.anchorPoint.y}px`,
+    left: `${menuProps.anchorPoint.x}px`,
+    height: '0px',
+    width: '0px',
+  };
+};

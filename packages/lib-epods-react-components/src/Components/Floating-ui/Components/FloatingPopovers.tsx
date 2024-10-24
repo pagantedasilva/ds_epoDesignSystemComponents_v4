@@ -1,4 +1,7 @@
 import * as React from 'react';
+import { MenuProps, MenuItemProps } from './types';
+import { TEST_ID } from './constants';
+import { ulStyles, rootItemStyles } from './styles';
 
 import {
   autoUpdate,
@@ -29,21 +32,6 @@ import {
 import { useStyletron } from 'styletron-react';
 import { PopoverListItem } from './PopoverListItem';
 
-const hoverFocusLiCss = {
-  border: 'var(--epods--list-item-hover-border)',
-  borderRadius: 'var(--epods--list-item-border-radius)',
-};
-
-const liCss = {
-  backgroundColor: 'transparent',
-  outline: 'none',
-  padding: '0',
-  listStyleType: 'none',
-  border: 'var(--epods--list-item-transparent-border)',
-  ':focus': hoverFocusLiCss,
-  ':focus-visible': hoverFocusLiCss,
-};
-
 const MenuContext = React.createContext<{
   getItemProps: (userProps?: React.HTMLProps<HTMLElement>) => Record<string, unknown>;
   activeIndex: number | null;
@@ -58,17 +46,8 @@ const MenuContext = React.createContext<{
   isOpen: false,
 });
 
-interface MenuProps {
-  label: string;
-  nested?: boolean;
-  children?: React.ReactNode;
-  icon?: any;
-  closeContextMenu?: () => void;
-}
 
-const testId = 'floating-popover';
-
-export const MenuComponent = React.forwardRef<HTMLButtonElement, MenuProps & React.HTMLProps<HTMLButtonElement>>(
+export const MultiLevelMenu = React.forwardRef<HTMLButtonElement, MenuProps & React.HTMLProps<HTMLButtonElement>>(
   ({ children, label, icon, closeContextMenu, ...props }, forwardedRef) => {
     const [css] = useStyletron();
 
@@ -167,7 +146,7 @@ export const MenuComponent = React.forwardRef<HTMLButtonElement, MenuProps & Rea
       }
     }, [isOpen])
 
-    return (
+    const renderItem = (
       <FloatingNode id={nodeId}>
         <div
           ref={useMergeRefs<HTMLElement>([refs.setReference, item.ref, forwardedRef])}
@@ -176,7 +155,7 @@ export const MenuComponent = React.forwardRef<HTMLButtonElement, MenuProps & Rea
           data-open={isOpen ? '' : undefined}
           data-nested={isNested ? '' : undefined}
           data-focus-inside={hasFocusInside ? '' : undefined}
-          className={css(liCss)}
+          className={css(rootItemStyles(isOpen))}
           {...getReferenceProps(
             parent.getItemProps({
               ...props,
@@ -211,24 +190,9 @@ export const MenuComponent = React.forwardRef<HTMLButtonElement, MenuProps & Rea
                 >
                   <ul
                     ref={refs.setFloating}
-                    className={css({
-                      padding: 'var(--epods--space-inset-xs)',
-                      borderRadius: '6px',
-                      outline: '0',
-                      display: 'flex',
-                      flexDirection: 'column',
-                      gap: 'var(--epods--space-inset-s)',
-                      minWidth: '22.8rem',
-                      maxWidth: '30rem',
-                      maxHeight: '80vh',
-                      overflowY: 'auto',
-                      boxShadow: 'var(--epods--box-shadow-third-bottom)',
-                      background: 'var(--epods--color-bg-third-elevation)',
-                      border: '1px solid lightgrey',
-                      zIndex: 'var(--epods--zindex-dropdown)',
-                    })}
+                    className={css(ulStyles())}
                     style={floatingStyles}
-                    data-testid={`${testId}-list`}
+                    data-testid={`${TEST_ID}-list`}
                     {...getFloatingProps()}
                   >
                     {children}
@@ -240,16 +204,14 @@ export const MenuComponent = React.forwardRef<HTMLButtonElement, MenuProps & Rea
         </MenuContext.Provider>
       </FloatingNode>
     );
+
+    if (parentId === null) {
+      return <FloatingTree>{renderItem}</FloatingTree>;
+    }
+
+    return renderItem;
   }
 );
-
-// TODO: Simplify label and icon as they are inside item object
-interface MenuItemProps {
-  item?: any;
-  label: string;
-  disabled?: boolean;
-  icon: string;
-}
 
 export const MenuItem = React.forwardRef<
   HTMLButtonElement,
@@ -285,25 +247,9 @@ export const MenuItem = React.forwardRef<
         },
       })}
       aria-label={item.label}
-      className={css(liCss)}
+      className={css(rootItemStyles(false))}
     >
       {React.cloneElement(<PopoverListItem />, { label, icon, disabled: item.disabled })}
     </div>
   );
 });
-
-export const Menu = React.forwardRef<HTMLButtonElement, MenuProps & React.HTMLProps<HTMLButtonElement>>(
-  (props, ref) => {
-    const parentId = useFloatingParentNodeId();
-
-    if (parentId === null) {
-      return (
-        <FloatingTree>
-          <MenuComponent {...props} ref={ref} />
-        </FloatingTree>
-      );
-    }
-
-    return <MenuComponent {...props} ref={ref} />;
-  }
-);
