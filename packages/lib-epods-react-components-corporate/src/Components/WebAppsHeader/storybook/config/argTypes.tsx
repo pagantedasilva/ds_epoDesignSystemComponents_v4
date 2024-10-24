@@ -42,7 +42,7 @@ export const argTypes = {
     },
     control: { disable: true },
   },
-  onlyDesktopButtonSection: {
+  utilitiesSection: {
     description: 'Displays the button section only on desktop view',
     table: {
       category: 'Theme and layout',

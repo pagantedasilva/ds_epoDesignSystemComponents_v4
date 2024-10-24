@@ -61,7 +61,7 @@ export const rightButtonsStyles = {
   gap: 'var(--epods--space-inset-xs2)',
 } as StyleObject;
 
-export const rightDesktopButtonsStyles = {
+export const rightUtilitiesStyles = {
   display: 'none',
   '@media screen and (min-width: 768px)': rightButtonsStyles,
 } as StyleObject;

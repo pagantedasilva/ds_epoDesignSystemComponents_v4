@@ -13,7 +13,7 @@ export default {
   argTypes: argTypes,
 };
 
-const OnlyDesktopButtonSection = () => {
+const UtilitiesSection = () => {
   const [selectedLanguage, setSelectedLanguage] = useState<DropdownSelectorOptionObject[]>([
     {
       closedDisplayValue: 'EN',
@@ -76,7 +76,7 @@ export const Playground = ({ ...args }: WebAppsHeaderProps) => {
         onLogoClick={(event) => action('onLogoClick')(event)}
         onTitleClick={(event) => action('onTitleClick')(event)}
         buttonSection={<SearchButton placeholder={'Search here'} searchButtonLabel="Search button" />}
-        onlyDesktopButtonSection={<OnlyDesktopButtonSection />}
+        utilitiesSection={<UtilitiesSection />}
       ></WebAppsHeader>
       <h5>isMenuOpened: {isMenuOpened ? 'true' : 'false'}</h5>
     </>

@@ -8,7 +8,7 @@ import {
   rightBarStyles,
   rightButtonsStyles,
   rightContentStyles,
-  rightDesktopButtonsStyles,
+  rightUtilitiesStyles,
   rightSectionStyles,
   wrapperStyles,
 } from './styles';
@@ -26,7 +26,7 @@ export const WebAppsHeader = React.forwardRef((props: WebAppsHeaderProps, ref) =
     isMenuOpened,
     menuButtonLabel,
     onLogoClick,
-    onlyDesktopButtonSection,
+    utilitiesSection,
     onMenuButtonClick,
     onTitleClick,
     title,
@@ -60,7 +60,7 @@ export const WebAppsHeader = React.forwardRef((props: WebAppsHeaderProps, ref) =
           {children}
           <div className={css(rightButtonsStyles)}>
             <div className={css(rightButtonsStyles)}>{buttonSection}</div>
-            <div className={css(rightDesktopButtonsStyles)}>{onlyDesktopButtonSection}</div>
+            <div className={css(rightUtilitiesStyles)}>{utilitiesSection}</div>
           </div>
         </div>
         <div className={css(rightBarStyles)}></div>
