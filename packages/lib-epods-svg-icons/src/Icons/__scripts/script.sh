@@ -40,9 +40,13 @@ rm input.tmp
 rm Table.tmp
 
 rm ../../../config-files/rollup.barrel.icons.ts
+mv rollup.barrel.icons.ts rollup.barrel.icons2.ts
+awk '!seen[tolower($0)]++' rollup.barrel.icons2.ts > rollup.barrel.icons.ts
 mv rollup.barrel.icons.ts ../../../config-files/rollup.barrel.icons.ts
+rm rollup.barrel.icons2.ts
 
 rm ../../../../lib-epods-react-components/src/Components/Icon/storybook/Data.tsx
+mv Data.tsx Data2.tsx
+awk '!seen[tolower($0)]++' Data2.tsx > Data.tsx
 mv Data.tsx ../../../../lib-epods-react-components/src/Components/Icon/storybook/Data.tsx
-
-find ../ -type f -name "index2.js" -execdir mv {} index.js \;
+rm Data2.tsx

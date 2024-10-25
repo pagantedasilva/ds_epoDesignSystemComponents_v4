@@ -1420,19 +1420,8 @@ import { Accessible } from '@epo/epods-svg-icons/lib/Icons/Accessible'
 import { Accessibility } from '@epo/epods-svg-icons/lib/Icons/Accessibility'
 import { AcUnit } from '@epo/epods-svg-icons/lib/Icons/AcUnit'
 import { Abstract } from '@epo/epods-svg-icons/lib/Icons/Abstract'
-import { OPUSLogo } from '@epo/epods-svg-icons/lib/Icons/OPUSLogo'
-import { OPUS } from '@epo/epods-svg-icons/lib/Icons/OPUS'
-import { OPSTLogo } from '@epo/epods-svg-icons/lib/Icons/OPSTLogo'
-import { OPST } from '@epo/epods-svg-icons/lib/Icons/OPST'
 import { FO } from '@epo/epods-svg-icons/lib/Icons/FO'
-import { EPyQUELogo } from '@epo/epods-svg-icons/lib/Icons/EPyQUELogo'
-import { EPyQUE } from '@epo/epods-svg-icons/lib/Icons/EPyQUE'
-import { DFR } from '@epo/epods-svg-icons/lib/Icons/DFR'
 import { CMLogo } from '@epo/epods-svg-icons/lib/Icons/CMLogo'
-import { CLASMALogo } from '@epo/epods-svg-icons/lib/Icons/CLASMALogo'
-import { CLASMA } from '@epo/epods-svg-icons/lib/Icons/CLASMA'
-import { BMCDLogo } from '@epo/epods-svg-icons/lib/Icons/BMCDLogo'
-import { BMCD } from '@epo/epods-svg-icons/lib/Icons/BMCD'
 import { CdRotation } from '@epo/epods-svg-icons/lib/Icons/CdRotation'
 export const data = [
 { data: { title: 'ZoomOutMap', text: 'ZoomOutMap', tag: <ZoomOutMap />, ligature: 'zoom_out_map', description: 'import { ZoomOutMap } from "@epo/epods-svg-icons/lib/Icons/ZoomOutMap"', }, },
@@ -2856,18 +2845,8 @@ export const data = [
 { data: { title: 'Accessibility', text: 'Accessibility', tag: <Accessibility />, ligature: 'accessibility', description: 'import { Accessibility } from "@epo/epods-svg-icons/lib/Icons/Accessibility"', }, },
 { data: { title: 'AcUnit', text: 'AcUnit', tag: <AcUnit />, ligature: 'ac_unit', description: 'import { AcUnit } from "@epo/epods-svg-icons/lib/Icons/AcUnit"', }, },
 { data: { title: 'Abstract', text: 'Abstract', tag: <Abstract />, ligature: 'abstract', description: 'import { Abstract } from "@epo/epods-svg-icons/lib/Icons/Abstract"', }, },
-{ data: { title: 'OPUSLogo', text: 'OPUSLogo', tag: <OPUSLogo />, ligature: 'OPUS_logo', description: 'import { OPUSLogo } from "@epo/epods-svg-icons/lib/Icons/OPUSLogo"', }, },
-{ data: { title: 'OPUS', text: 'OPUS', tag: <OPUS />, ligature: 'OPUS_logo', description: 'import { OPUS } from "@epo/epods-svg-icons/lib/Icons/OPUS"', }, },
-{ data: { title: 'OPSTLogo', text: 'OPSTLogo', tag: <OPSTLogo />, ligature: 'OPST_logo', description: 'import { OPSTLogo } from "@epo/epods-svg-icons/lib/Icons/OPSTLogo"', }, },
-{ data: { title: 'OPST', text: 'OPST', tag: <OPST />, ligature: 'OPST_logo', description: 'import { OPST } from "@epo/epods-svg-icons/lib/Icons/OPST"', }, },
 { data: { title: 'FO', text: 'FO', tag: <FO />, ligature: 'form_drafter_logo', description: 'import { FO } from "@epo/epods-svg-icons/lib/Icons/FO"', }, },
-{ data: { title: 'EPyQUELogo', text: 'EPyQUELogo', tag: <EPyQUELogo />, ligature: 'EPyQUE_logo', description: 'import { EPyQUELogo } from "@epo/epods-svg-icons/lib/Icons/EPyQUELogo"', }, },
-{ data: { title: 'EPyQUE', text: 'EPyQUE', tag: <EPyQUE />, ligature: 'EPyQUE_logo', description: 'import { EPyQUE } from "@epo/epods-svg-icons/lib/Icons/EPyQUE"', }, },
-{ data: { title: 'DFR', text: 'DFR', tag: <DFR />, ligature: 'dfr', description: 'import { DFR } from "@epo/epods-svg-icons/lib/Icons/DFR"', }, },
 { data: { title: 'CMLogo', text: 'CMLogo', tag: <CMLogo />, ligature: 'CM_logo', description: 'import { CMLogo } from "@epo/epods-svg-icons/lib/Icons/CMLogo"', }, },
-{ data: { title: 'CLASMALogo', text: 'CLASMALogo', tag: <CLASMALogo />, ligature: 'CLASMA_logo', description: 'import { CLASMALogo } from "@epo/epods-svg-icons/lib/Icons/CLASMALogo"', }, },
-{ data: { title: 'CLASMA', text: 'CLASMA', tag: <CLASMA />, ligature: 'CLASMA_logo', description: 'import { CLASMA } from "@epo/epods-svg-icons/lib/Icons/CLASMA"', }, },
 { data: { title: 'BMCDLogo', text: 'BMCDLogo', tag: <BMCDLogo />, ligature: 'bulk_edit', description: 'import { BMCDLogo } from "@epo/epods-svg-icons/lib/Icons/BMCDLogo"', }, },
-{ data: { title: 'BMCD', text: 'BMCD', tag: <BMCD />, ligature: 'BMCD_logo', description: 'import { BMCD } from "@epo/epods-svg-icons/lib/Icons/BMCD"', }, },
 { data: { title: 'CdRotation', text: 'CdRotation', tag: <CdRotation />, ligature: 'd_rotation', description: 'import { CdRotation } from "@epo/epods-svg-icons/lib/Icons/CdRotation"', }, },
 ];
