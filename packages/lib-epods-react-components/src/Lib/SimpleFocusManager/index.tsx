@@ -35,6 +35,7 @@ export const useSimpleFocusManager = (customConfig = {}) => {
 			listManagement: true,
 			inputControler: true,
 			quickNextAndPrevious: false,
+			quickNextAndPreviousVertical: false,
 			nested: { index: null, parent: null },
 			itemFlag: "data-kb-key"
 		}, ...customConfig
@@ -133,6 +134,19 @@ export const useSimpleFocusManager = (customConfig = {}) => {
 					preventAndAct(e, () => (focusPrevious()));
 					break;
 				case ARROW_RIGHT:
+					preventAndAct(e, () => (focusNext()));
+					break;
+				default:
+					break;
+			}
+		}
+
+		if (config.quickNextAndPreviousVertical) {
+			switch (e.keyCode) {
+				case ARROW_UP:
+					preventAndAct(e, () => (focusPrevious()));
+					break;
+				case ARROW_DOWN:
 					preventAndAct(e, () => (focusNext()));
 					break;
 				default:

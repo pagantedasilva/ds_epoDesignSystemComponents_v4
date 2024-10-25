@@ -10,7 +10,7 @@ import { Item } from '../../../Components/ItemList/components/Item';
 import { useSelectHandler } from '../../../Components/ItemList/components/Utils';
 
 export default {
-	title: 'Navigation/ItemList/Submenu onHover',
+	title: 'Navigation/ItemList/Submenu On Hover',
 	component: Input,
 	argTypes: {},
 	args: {
@@ -118,6 +118,26 @@ export const SubmenuOnHover = () => {
 						},
 					],
 				},
+				{
+					id: '0.4.1.3',
+					label: 'Subitem 103',
+				},
+				{
+					id: '0.4.1.4',
+					label: 'Subitem 104',
+				},
+				{
+					id: '0.4.1.5',
+					label: 'Subitem 105',
+				},
+				{
+					id: '0.4.1.6',
+					label: 'Subitem 106',
+				},
+				{
+					id: '0.4.1.7',
+					label: 'Subitem 107',
+				},
 			],
 		},
 	];
@@ -130,7 +150,7 @@ export const SubmenuOnHover = () => {
 					width: '250px',
 				}}
 			>
-				<div className="p-s w-100" {...setupParent()}>
+				<div className="w-100" {...setupParent()}>
 					{items.map((item, index) => {
 						return (
 							<Item

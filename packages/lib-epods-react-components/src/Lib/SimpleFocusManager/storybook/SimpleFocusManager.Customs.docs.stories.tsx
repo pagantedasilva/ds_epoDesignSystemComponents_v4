@@ -9,6 +9,7 @@ import { useSelectHandler } from '../../../Components/ItemList/components/Utils'
 import { examplesJson, infoDescription } from './config/DocsConfig';
 import { ButtonGroup } from '../../../Components/Button-group';
 import { Button } from '../../../Components/Button';
+import { MIcon } from '../../../Components/Icon';
 
 export default {
 	title: 'Navigation/ItemList/Custom Items',
@@ -72,6 +73,9 @@ export const CustomItems = () => {
 					'aria-label': 'Home action',
 				},
 			],
+			customActions: <div>
+				<MIcon icon="apps" />
+			</div>
 		},
 		{
 			id: '0.4',
@@ -88,6 +92,9 @@ export const CustomItems = () => {
 				</div>
 			),
 			disabled: true,
+			customActions: <div>
+				<MIcon icon="apps" />
+			</div>
 		},
 		{
 			id: '0.3',
@@ -104,10 +111,15 @@ export const CustomItems = () => {
 				</div>
 			),
 			customActions: (
+				<div className="d-flex align-items-strech">
 				<div className="p-s d-flex flex-column gap-s">
 					<Button aria-hidden="true" iconBefore="pin" className="force-square-width-based" shape='pill' theme="secondary"></Button>
 					<Button aria-hidden="true" iconBefore="mode_edit" className="force-square-width-based" shape='pill' theme="secondary"></Button>
 					<Button aria-hidden="true" iconBefore="tune" className="force-square-width-based" shape='pill' theme="secondary"></Button>
+				</div>
+				<div className="d-flex align-items-center">
+					<MIcon icon="apps" />
+				</div>
 				</div>),
 		},
 	];
@@ -139,7 +151,7 @@ export const CustomItems = () => {
 								'data-kb-key': index,
 								className: "p-0"
 							}}
-							className="border-top border-bottom border-light mb-m"
+							className={`${ items.length == index+1 ? "" : "border-bottom"}  border-light mb-s pb-s`}
 							wrapperClassName="m-0 rounded-0"
 						/>
 					);
