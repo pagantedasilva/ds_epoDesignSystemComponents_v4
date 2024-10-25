@@ -96,7 +96,7 @@ export const ChildItem = ({
   };
 
   return (
-    <div ref={ref} data-testid="child-item">
+    <div ref={ref} data-testid="item-list-child-item">
       <div ref={parentRef} {...manageFocusIn} {...manageHoverIn}>
         <ItemWrapper
           key={id} /* {...item} */

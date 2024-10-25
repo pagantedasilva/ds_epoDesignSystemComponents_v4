@@ -43,7 +43,7 @@ describe('Item component', () => {
             <Item {...baseProps} id="0.01" />
         );
         const { getByTestId } = render(<ItemWithThemeDefault />);
-        expect(getByTestId('child-item')).toBeInTheDocument();
+        expect(getByTestId('item-list-child-item')).toBeInTheDocument();
     });
 
     test('renders ParentItem when id is provided and isParent is true', () => {
@@ -51,7 +51,7 @@ describe('Item component', () => {
             <Item {...baseProps} id="0.01" isParent mainButtonProps={{ onkeydown: () => { } }} />
         );
         const { getByTestId } = render(<ItemWithThemeDefault />);
-        expect(getByTestId('parent-item')).toBeInTheDocument();
+        expect(getByTestId('item-list-parent-item')).toBeInTheDocument();
     });
 
     test('renders GroupItem when id is not provided', () => {
@@ -59,7 +59,7 @@ describe('Item component', () => {
             <Item  {...baseProps} />
         );
         const { getByTestId } = render(<ItemWithThemeDefault />);
-        expect(getByTestId('group-item')).toBeInTheDocument();
+        expect(getByTestId('item-list-group-item')).toBeInTheDocument();
     });
 
     test('is disabled button if Item when disabled is true, in ChildItem', () => {  
