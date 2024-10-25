@@ -28,11 +28,13 @@ export const SingleLevelMenuItem = React.forwardRef<
       aria-disabled={item.disabled}
       {...context.getItemProps({
         onClick(event: React.MouseEvent<HTMLButtonElement>) {
+          if (disabled) return
           props.onClick?.({ event, item } as any);
           tree?.events.emit('click');
         },
         onKeyDown(event: React.KeyboardEvent<HTMLDivElement>) {
           if (event.key === "Enter") {
+            if (disabled) return
             event.preventDefault();
             props.onClick?.({ event, item } as any);
             tree?.events.emit('click');

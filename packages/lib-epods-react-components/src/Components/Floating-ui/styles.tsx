@@ -23,12 +23,12 @@ export const ulStyles = (): StyleObject => {
 
 export const singleItemStyles = (isOpen): StyleObject => {
   return {
-    backgroundColor: isOpen ? "red" : 'transparent', // TODO: Align with UX isOpen styles
-    // backgroundColor: 'transparent',
+    backgroundColor: 'transparent',
     outline: 'none',
     padding: '0',
     listStyleType: 'none',
-    border: 'var(--epods--list-item-transparent-border)',
+    border: isOpen ? 'var(--epods--list-item-hover-border)' : 'var(--epods--list-item-transparent-border)',
+    borderRadius: isOpen ? 'var(--epods--list-item-border-radius)' : undefined,
     ':focus': hoverFocusLiCss,
     ':focus-visible': hoverFocusLiCss,
 
