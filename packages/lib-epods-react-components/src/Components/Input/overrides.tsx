@@ -17,6 +17,7 @@ import {
 } from './styles';
 import { IDummyProps } from './types';
 import { CloseIconComponent } from '../../Utilities/utils/Theming';
+import { StyleObject } from '../../Themes';
 import * as meta from '../../meta-data.json';
 
 export const overrides = (props: IDummyProps, dataProps: any, dataAria: any, noDataAriaProps: any) => {
@@ -55,7 +56,7 @@ export const overrides = (props: IDummyProps, dataProps: any, dataAria: any, noD
           // Note: for some reason warning is not passed in this function
           // (maybe it comes from form control)
           ...InputEpoCustoms($isFocused, $error, $positive, warning || false, props),
-        };
+        } as StyleObject;
       },
       props: {
         ...getBaseCustomProps(props),
@@ -76,7 +77,7 @@ export const overrides = (props: IDummyProps, dataProps: any, dataAria: any, noD
       },
     },
     Input: {
-      style: ({$isFocused}) =>
+      style: ({ $isFocused }) =>
         !$isFocused && props.phantom && !!props.asTitle
           ? {
               ...InputBaseFontStyle(rest),
