@@ -58,7 +58,6 @@ const config = {
     '/src/Components/Column',
     '/src/Components/Row',
     // Experimental components
-    '/src/Components/Accordion',
     '/src/Components/AppSwitcher',
     '/src/Components/Drag-and-drop',
     '/src/Components/Drag-and-drop-v2',
