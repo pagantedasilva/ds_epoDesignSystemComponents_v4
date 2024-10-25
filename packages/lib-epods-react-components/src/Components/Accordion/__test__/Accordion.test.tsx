@@ -89,6 +89,16 @@ describe('Accordion component', () => {
 });
 
 describe('StatelessAccordion Component', () => {
+  test('renders without children', () => {
+    render(
+      <StatelessAccordion expanded={[1]}>
+      </StatelessAccordion>
+    );
+    // screen.debug();
+    const ulElement = screen.getByTestId('epo-accordion').firstChild as HTMLElement;
+    expect(ulElement.children.length).toBe(0);
+  });
+
   test('renders children correctly', () => {
     render(
       <StatelessAccordion expanded={[1]}>
