@@ -41,7 +41,7 @@ export const ParentItem = ({
   const _chevron = anchored == 'right' ? { iconBefore: 'navigate_before' } : { iconAfter: 'navigate_next' };
 
   return (
-    <div ref={ref} className={className}>
+    <div ref={ref} className={className} data-testid="item-list-parent-item">
       <div
         onMouseEnter={(e) => {
           openOnHover &&

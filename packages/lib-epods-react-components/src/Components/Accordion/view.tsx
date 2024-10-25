@@ -48,7 +48,7 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
   const myRef = React.useRef<any>();
 
   return (
-    <div ref={ref} data-epo="epo-accordion" className={props.wrapperClassName}>
+    <div ref={ref} data-epo="epo-accordion" data-testid="epo-accordion" className={props.wrapperClassName}>
       <Accordion
         {...rest}
         ref={myRef}
