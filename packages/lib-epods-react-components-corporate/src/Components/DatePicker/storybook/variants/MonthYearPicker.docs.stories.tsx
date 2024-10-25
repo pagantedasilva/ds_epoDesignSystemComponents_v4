@@ -2,7 +2,8 @@ import React from 'react';
 import { DatePicker } from '../../index';
 import { DatePickerProps } from '../../types';
 import { argTypes } from '../config/argTypes';
-import { monthYearPickerOverrides } from '../../overrides';
+import { FormControl } from '../../../FormControl';
+import { CaptionSubcomponent } from '../../captionSubcomponent';
 
 export default {
   title: 'Forms/DatePicker',
@@ -33,29 +34,34 @@ export const MonthYearPicker = ({ ...args }: DatePickerProps) => {
         height: '450px',
       }}
     >
-      <DatePicker
-        labelText="Label text"
-        placeholder="MM.YYYY"
-        variant="Month-year-picker"
-        value={value}
-        onMonthChange={({ date }) => {
-          const selectedDate = Array.isArray(date) ? date[0] : date;
-          if (selectedDate) {
-            const newDate = new Date(selectedDate);
-            setValue(newDate);
-          }
-        }}
-        onYearChange={({ date }) => {
-          const selectedDate = Array.isArray(date) ? date[0] : date;
-          if (selectedDate) {
-            const newDate = new Date(selectedDate);
-            setValue(newDate);
-          }
-        }}
-        formatString="MM.yyyy"
-        warningMessage="Warning message"
-        {...args}
-      />
+      <FormControl
+        label={args.labelText}
+        caption={CaptionSubcomponent(args.error, args.warningMessage)}
+      >
+        <DatePicker
+          labelText="Label text"
+          placeholder="MM.YYYY"
+          variant="Month-year-picker"
+          value={value}
+          onMonthChange={({ date }) => {
+            const selectedDate = Array.isArray(date) ? date[0] : date;
+            if (selectedDate) {
+              const newDate = new Date(selectedDate);
+              setValue(newDate);
+            }
+          }}
+          onYearChange={({ date }) => {
+            const selectedDate = Array.isArray(date) ? date[0] : date;
+            if (selectedDate) {
+              const newDate = new Date(selectedDate);
+              setValue(newDate);
+            }
+          }}
+          formatString="MM.yyyy"
+          warningMessage="Warning message"
+          {...args}
+        />
+      </FormControl>
     </div>
   );
 };

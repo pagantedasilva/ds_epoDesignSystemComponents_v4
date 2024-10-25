@@ -2,7 +2,8 @@ import React from 'react';
 import { DatePicker } from '../../index';
 import { DatePickerProps } from '../../types';
 import { argTypes } from '../config/argTypes';
-import { calendarFlyoutOverrides } from '../../overrides'
+import { FormControl } from '../../../FormControl';
+import { CaptionSubcomponent } from '../../captionSubcomponent';
 
 export default {
   title: 'Forms/DatePicker',
@@ -38,18 +39,23 @@ export const CalendarFlyoutDatesRange = ({ ...args }: DatePickerProps) => {
         height: '450px',
       }}
     >
-      <DatePicker
-        labelText="Label text"
-        placeholder="DD.MM.YYYY - DD.MM.YYYY"
-        variant="Calendar flyout"
-        dataType="Dates range"
-        value={value}
-        onChange={({ date }) => {
-          setValue(Array.isArray(date) ? date : [date]);
-        }}
-        warningMessage="Warning message"
-        {...args}
-      />
+      <FormControl
+        label={args.labelText}
+        caption={CaptionSubcomponent(args.error, args.warningMessage)}
+      >
+        <DatePicker
+          labelText="Label text"
+          placeholder="DD.MM.YYYY - DD.MM.YYYY"
+          variant="Calendar flyout"
+          dataType="Dates range"
+          value={value}
+          onChange={({ date }) => {
+            setValue(Array.isArray(date) ? date : [date]);
+          }}
+          warningMessage="Warning message"
+          {...args}
+        />
+      </FormControl>
     </div>
   );
 };

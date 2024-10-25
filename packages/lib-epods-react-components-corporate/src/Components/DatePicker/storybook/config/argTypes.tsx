@@ -191,6 +191,7 @@ export const argTypes = {
     description: 'Content of the Warning message',
     control: { type: 'text' },
     hide: true,
+    defaultValue: 'Warning message',
   },
   //   size: {
   //   description: 'Defines the size of the component based on a list of presets',
