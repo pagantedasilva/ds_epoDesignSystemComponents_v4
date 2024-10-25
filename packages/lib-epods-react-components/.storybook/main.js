@@ -102,7 +102,7 @@ module.exports = {
     '@storybook/addon-controls',
     //'@storybook/addon-essentials',
     '@storybook/addon-storysource',
-    'storybook-dark-mode',
+    //'storybook-dark-mode',
     // 'storybook-addon-themes',
     //'storybook-custom-theme-switcher',
     // 'storybook-addon-designs',

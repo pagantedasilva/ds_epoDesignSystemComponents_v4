@@ -25,12 +25,12 @@ import '../src/Themes/CssFramework/utilities/sass/container.scss';
 import '../src/Themes/CssFramework/utilities/sass/main.scss';
 
 // Corporate
-import '../src/Themes/CssFramework/fontface-corporate/sass/main.scss';
-import '../../lib-epods-react-components-corporate/src/Themes/CssFramework/color-palette/sass/main.scss';
-import '../../lib-epods-react-components-corporate/src/Themes/CssFramework/sizing/sass/main.scss';
-import '../../lib-epods-react-components-corporate/src/Themes/CssFramework/theme-light/sass/main.scss';
-import '../../lib-epods-react-components-corporate/src/Themes/CssFramework/components/sass/components/common';
-import '../../lib-epods-react-components-corporate/src/Themes/CssFramework/components/sass/components/primereact';
+// import '../src/Themes/CssFramework/fontface-corporate/sass/main.scss';
+// import '../../lib-epods-react-components-corporate/src/Themes/CssFramework/color-palette/sass/main.scss';
+// import '../../lib-epods-react-components-corporate/src/Themes/CssFramework/sizing/sass/main.scss';
+// import '../../lib-epods-react-components-corporate/src/Themes/CssFramework/theme-light/sass/main.scss';
+// import '../../lib-epods-react-components-corporate/src/Themes/CssFramework/components/sass/components/common';
+// import '../../lib-epods-react-components-corporate/src/Themes/CssFramework/components/sass/components/primereact';
 
 /*/ // BUILD
 import './CSS/reset.min.css'; // root
@@ -96,31 +96,31 @@ export const parameters = {
     },
   },
   controls: { expanded: true },
-  darkMode: {
-    // Override the corporate dark theme
-    dark: { ...themes.dark, appBg: '#2f3a40' },
-    // Override the corporate light theme
-    light: { ...themes.light, appBg: 'white' },
-    current: 'neutral',
-    darkClass: 'dark',
-    lightClass: 'neutral',
-    classTarget: 'body',
-    stylePreview: true,
-  },
-  theme: {
-    selector: 'body',
-    dataAttr: 'epo-theme',
-    /* Put all theme options in
-	  themeOptions. You can name
-	  customeTheme as you want.*/
-    themeOptions: {
-      default: '', // empty string for option to get back to default theme
-      customeNeutralLight: 'light',
-      customeNeutralDark: 'dark',
-      customeCoporate: 'corporate',
-    },
-    defaultTheme: '',
-  },
+  // darkMode: {
+  //   // Override the corporate dark theme
+  //   dark: { ...themes.dark, appBg: '#2f3a40' },
+  //   // Override the corporate light theme
+  //   light: { ...themes.light, appBg: 'white' },
+  //   current: 'neutral',
+  //   darkClass: 'dark',
+  //   lightClass: 'neutral',
+  //   classTarget: 'body',
+  //   stylePreview: true,
+  // },
+  // theme: {
+  //   selector: 'body',
+  //   dataAttr: 'epo-theme',
+  //   /* Put all theme options in
+	//   themeOptions. You can name
+	//   customeTheme as you want.*/
+  //   themeOptions: {
+  //     default: '', // empty string for option to get back to default theme
+  //     customeNeutralLight: 'light',
+  //     customeNeutralDark: 'dark',
+  //     customeCoporate: 'corporate',
+  //   },
+  //   defaultTheme: '',
+  // },
 };
 
 export const decorators = [
