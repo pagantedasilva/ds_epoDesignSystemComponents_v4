@@ -15,7 +15,7 @@ export const GroupItem = ({
   ...rest
 }: any) => {
   return (
-    <div>
+    <div data-testid="group-item">
       <div>
         <ItemWrapper key={id} {...rest} className="d-flex align-items-center">
           <MainButtonOption disabled={true} icon={icon} {...mainButtonProps} isGroupLabel>

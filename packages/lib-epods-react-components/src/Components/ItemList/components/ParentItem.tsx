@@ -33,7 +33,7 @@ export const ParentItem = ({
 	const ariaDisabled = disabled ? {"aria-disabled": "true"} : {} */
 
   return (
-    <div ref={ref}>
+    <div ref={ref} data-testid="parent-item">
       <div>
         <ItemWrapper key={id} {...rest} id={id} className="d-flex align-items-center" size={size}>
           <Popover
