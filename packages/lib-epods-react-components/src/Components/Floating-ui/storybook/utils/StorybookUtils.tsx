@@ -15,6 +15,14 @@ export const cardClass: StyleObject = {
   padding: '8px',
 };
 
+export const containerStyles: StyleObject = {
+  maxWidth: '280px',
+  height: '180px',
+  display: 'flex',
+  flexDirection: 'column',
+  justifyContent: 'space-between',
+}
+
 export const SliderControls = ({ itemsPerLevel, setItemsPerLevel, numberOfItems, setNumberOfItems }) => {
   const [css] = useStyletron();
 

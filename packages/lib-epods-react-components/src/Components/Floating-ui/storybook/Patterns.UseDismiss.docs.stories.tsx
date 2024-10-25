@@ -3,10 +3,10 @@ import { useState } from 'react';
 import { FloatingDropdownMenu } from '../index';
 import { useStyletron } from 'styletron-react';
 import { Button, FormControl, Icon, Input } from '../..';
-import { generateTagDrawerItems, DecorativeDrawer } from './utils/StorybookUtils';
+import { generateTagDrawerItems, DecorativeDrawer, containerStyles } from './utils/StorybookUtils';
 
 export default {
-  title: 'Experimental/FloatingUI/Patterns',
+  title: 'Experimental/FloatingUI/Hooks',
   component: FloatingDropdownMenu,
   argTypes: {
     items: { table: { category: 'Content' } },
@@ -77,14 +77,6 @@ export const UseDismiss = () => {
       </div>
     );
   };
-
-  const containerStyles = {
-    maxWidth: '280px',
-    height: '180px',
-    display: 'flex',
-    flexDirection: 'column',
-    justifyContent: 'space-between',
-  }
 
   return (
     <div className={css({ display: 'flex', flexDirection: 'row', gap: '4px' })}>

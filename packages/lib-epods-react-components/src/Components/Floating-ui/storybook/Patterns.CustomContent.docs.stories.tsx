@@ -3,6 +3,8 @@ import { useState } from 'react';
 import { FloatingDropdownMenu } from '../index';
 import { useStyletron } from 'styletron-react';
 import { Button, FormControl, Icon, Input } from '../..';
+import { generateTagDrawerItems, DecorativeDrawer, containerStyles } from './utils/StorybookUtils';
+
 
 export default {
   title: 'Experimental/FloatingUI/Patterns',
@@ -138,18 +140,12 @@ export const CustomContent = () => {
   return (
     <div className={css({ display: 'flex', flexDirection: 'row', gap: '4px' })}>
       <div
-        className={css({
-          maxWidth: '280px',
-          height: '180px',
-          display: 'flex',
-          flexDirection: 'column',
-          justifyContent: 'space-between',
-        })}
+        className={css(containerStyles)}
       >
         <h4>2. No focus managment (default FloatingUI behavior)</h4>
         <DecorativeDrawer>
           <FloatingDropdownMenu
-            items={generateItems(<ItemWithNoFocusManagement />)}
+            items={generateTagDrawerItems(<ItemWithNoFocusManagement />)}
             buttonComponent={
               <Button iconBefore="more_vert" size="default" aria-label="Edit" theme="tertiary-phantom" />
             }
@@ -161,18 +157,12 @@ export const CustomContent = () => {
         </DecorativeDrawer>
       </div>
       <div
-        className={css({
-          maxWidth: '280px',
-          height: '180px',
-          display: 'flex',
-          flexDirection: 'column',
-          justifyContent: 'space-between',
-        })}
+        className={css(containerStyles)}
       >
         <h4>3. Setting the focus programatically via useEffect</h4>
         <DecorativeDrawer>
           <FloatingDropdownMenu
-            items={generateItems(<ItemWithUseEffect />)}
+            items={generateTagDrawerItems(<ItemWithUseEffect />)}
             buttonComponent={
               <Button iconBefore="more_vert" size="default" aria-label="Edit" theme="tertiary-phantom" />
             }
@@ -186,91 +176,3 @@ export const CustomContent = () => {
     </div>
   );
 };
-
-const DecorativeDrawer = (props) => {
-  const { children } = props;
-  const [css] = useStyletron();
-
-  return (
-    <div
-      className={css({
-        display: 'flex',
-        flexDirection: 'row',
-        alignItems: 'center',
-        justifyContent: 'center',
-        border: '1px solid grey;',
-        borderRadius: '6px',
-        gap: '2px',
-        padding: '2px',
-        width: 'fit-content',
-      })}
-    >
-      <Button iconBefore="tag" size="default" aria-label="Edit" theme="tertiary-phantom" />
-      <div>Tag drawer name</div>
-      <Button iconBefore="add" size="default" aria-label="Edit" theme="tertiary-phantom" />
-      <Button iconBefore="open_panel" size="default" aria-label="Edit" theme="tertiary-phantom" />
-      <>{children}</>
-    </div>
-  );
-};
-
-const generateItems = (inputItem) => [
-  {
-    label: `Add document`,
-    id: 'AddDocument',
-    icon: 'add',
-    disabled: false,
-  },
-  {
-    label: `Remove from drawer`,
-    id: 'RemoveFromDrawer',
-    icon: 'remove_circle_outline',
-    disabled: true,
-  },
-  {
-    label: `Open list of documents`,
-    id: 'OpenListOfDocuments',
-    icon: 'close_panel',
-  },
-  { separator: true },
-  { label: 'Show as results', id: 'ShowAsResult' },
-  { label: 'Open in W view', id: 'OpenInWView' },
-  {
-    label: 'Combi',
-    id: 'Combi',
-    subList: [
-      { label: 'Combi (Doc.)', id: 'COMBI_DOCUMENT' },
-      { label: 'Combi (Family)', id: 'COMBI_FAMILY' },
-      { label: 'Combi (Ex.Fam.)', id: 'COMBI_EXTENDED_FAMILY' },
-    ],
-  },
-  { separator: true },
-  { label: 'Import X-File', id: 'ImportXFile' },
-  { label: 'Export as X-File', id: 'ExportAsXFile' },
-  { separator: true },
-  {
-    label: 'Edit drawer label',
-    id: 'EditDrawerLabel',
-    subList: [
-      {
-        label: inputItem,
-        id: 'EditDrawerLabelSubMenu',
-        noHover: true,
-      },
-    ],
-  },
-  { label: 'Empty drawer', id: 'EmptyDrawer' },
-  { label: 'Remove drawer', id: 'RemoveDrawer' },
-  { separator: true },
-  {
-    label: 'Edit tag',
-    id: 'EditTag',
-    subList: [
-      {
-        label: inputItem,
-        id: 'EditTagSubMenu',
-        noHover: true,
-      },
-    ],
-  },
-];
