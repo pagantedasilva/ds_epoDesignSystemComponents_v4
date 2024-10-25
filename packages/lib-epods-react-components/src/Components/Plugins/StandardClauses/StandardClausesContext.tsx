@@ -23,7 +23,7 @@ export const StandardClausesContent = ({
   const [css] = useStyletron();
 
   const handleSaveText = () => {
-    handleSave(selected?.description || '', selected);
+    handleSave(DOMPurify.sanitize(selected?.description || '', { USE_PROFILES: { html: true } }), selected);
   };
 
   const handleChangeSearchInput = (input: React.ChangeEvent<HTMLInputElement>) => {
