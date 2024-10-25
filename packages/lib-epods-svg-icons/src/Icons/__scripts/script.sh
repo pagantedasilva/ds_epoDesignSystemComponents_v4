@@ -45,3 +45,4 @@ mv rollup.barrel.icons.ts ../../../config-files/rollup.barrel.icons.ts
 rm ../../../../lib-epods-react-components/src/Components/Icon/storybook/Data.tsx
 mv Data.tsx ../../../../lib-epods-react-components/src/Components/Icon/storybook/Data.tsx
 
+find ../ -type f -name "index2.js" -execdir mv {} index.js \;
