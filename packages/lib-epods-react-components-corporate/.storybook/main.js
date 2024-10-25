@@ -53,4 +53,14 @@ module.exports = {
   core: {
     builder: 'webpack5',
   },
+  /**
+   * Prevents error see:
+   *
+    https://github.com/storybookjs/storybook/issues/21642
+   *
+    https://github.com/hipstersmoothie/react-docgen-typescript-plugin/issues/78
+   */
+  typescript: {
+    reactDocgen: 'none',
+  },
 };

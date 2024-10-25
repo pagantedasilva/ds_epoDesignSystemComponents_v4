@@ -2,8 +2,8 @@ import React, { useState } from 'react';
 import { isConstructorDeclaration } from 'typescript';
 import { Button } from '../../lib-epods-react-components/src/Components/Button';
 import { useStyletron } from '../../lib-epods-react-components/src/Themes';
-import { WbIncandescent } from '../../lib-epods-react-components/src/Icons/WbIncandescent';
-import { WbSunny } from '../../lib-epods-react-components/src/Icons/WbSunny';
+import { WbIncandescent } from '@epo/epods-svg-icons/lib/Icons/WbIncandescent';
+import { WbSunny } from '@epo/epods-svg-icons/lib/Icons/WbSunny';
 
 export const ThemeSwitcher = ({ children, story }: any) => {
   const [value, setValue] = useState(false);
