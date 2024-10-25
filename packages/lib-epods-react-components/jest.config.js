@@ -64,8 +64,6 @@ const config = {
     '/src/Components/DrupalWrapper',
     '/src/Components/Editor',
     '/src/Components/Implode',
-    '/src/Components/Item',
-    '/src/Components/ItemList',
   ],
   reporters: [
     'default',
