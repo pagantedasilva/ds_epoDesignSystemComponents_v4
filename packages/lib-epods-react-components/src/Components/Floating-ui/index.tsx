@@ -1,21 +1,17 @@
 import React from 'react';
 import { MultiLevelMenuItem } from './viewMultiLevelMenuItem';
-import { MenuItem } from './Components/viewSingleMenuItem';
+import { SingleLevelMenuItem } from './viewSingleLevelMenuItem';
 import { PopoverSeparator } from './Components/PopoverListItem';
 import { contextMenuRootStyle } from './styles';
+import { IMenuContext } from './types';
 
-export const MenuContext = React.createContext<{
-  getItemProps: (userProps?: React.HTMLProps<HTMLElement>) => Record<string, unknown>;
-  activeIndex: number | null;
-  setActiveIndex: React.Dispatch<React.SetStateAction<number | null>>;
-  setHasFocusInside: React.Dispatch<React.SetStateAction<boolean>>;
-  isOpen: boolean;
-}>({
+export const MenuContext = React.createContext<IMenuContext>({
   getItemProps: () => ({}),
   activeIndex: null,
   setActiveIndex: () => { },
   setHasFocusInside: () => { },
   isOpen: false,
+  overrides: {},
 });
 
 export const FloatingDropdownMenu = (props: any) => {
@@ -61,7 +57,7 @@ const RecursiveSubMenu = (props: any) => {
             </MultiLevelMenuItem>
           );
         } else {
-          return <MenuItem key={`item-${index}`} label={item.label} icon={item.icon} onClick={onClick} item={item} />;
+          return <SingleLevelMenuItem key={`item-${index}`} label={item.label} icon={item.icon} onClick={onClick} item={item} />;
         }
       })}
     </>

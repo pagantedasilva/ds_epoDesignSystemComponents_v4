@@ -1,24 +1,24 @@
 import * as React from 'react';
-import { MenuItemProps } from '../types';
-import { singleItemStyles } from '../styles';
+import { MenuItemProps } from './types';
+import { singleItemStyles } from './styles';
 import {
   useFloatingTree,
   useListItem,
   useMergeRefs,
 } from '@floating-ui/react';
-import { MenuContext } from '..';
+import { MenuContext } from '.';
 import { useStyletron } from 'styletron-react';
-import { PopoverListItem } from './PopoverListItem';
+import { PopoverListItem } from './Components/PopoverListItem';
 
-export const MenuItem = React.forwardRef<
+export const SingleLevelMenuItem = React.forwardRef<
   HTMLButtonElement,
   MenuItemProps & React.ButtonHTMLAttributes<HTMLButtonElement>
 >(({ item, disabled, icon, label, ...props }, forwardedRef) => {
   const [css] = useStyletron();
-  const menu = React.useContext(MenuContext);
+  const context = React.useContext(MenuContext);
   const listItem = useListItem({ label: disabled ? null : label });
   const tree = useFloatingTree();
-  const isActive = listItem.index === menu.activeIndex;
+  const isActive = listItem.index === context.activeIndex;
 
   return (
     <div
@@ -26,7 +26,7 @@ export const MenuItem = React.forwardRef<
       role="menuitem"
       tabIndex={isActive ? 0 : -1}
       aria-disabled={item.disabled}
-      {...menu.getItemProps({
+      {...context.getItemProps({
         onClick(event: React.MouseEvent<HTMLButtonElement>) {
           props.onClick?.({ event, item } as any);
           tree?.events.emit('click');
@@ -40,7 +40,7 @@ export const MenuItem = React.forwardRef<
         },
         onFocus(event: React.FocusEvent<HTMLButtonElement>) {
           props.onFocus?.(event);
-          menu.setHasFocusInside(true);
+          context.setHasFocusInside(true);
         },
       })}
       aria-label={item.label}

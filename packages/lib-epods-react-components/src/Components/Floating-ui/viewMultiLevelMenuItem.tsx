@@ -42,7 +42,15 @@ export const MultiLevelMenuItem = React.forwardRef<HTMLButtonElement, MenuProps 
 
     const elementsRef = React.useRef<Array<HTMLButtonElement | null>>([]);
     const labelsRef = React.useRef<Array<string | null>>([]);
-    const parent = React.useContext(MenuContext);
+    const context = React.useContext(MenuContext);
+    const { overrides } = context;
+    const {
+      useRoleOverrides = {},
+      useDismissOverrides = {},
+      useListNavigationOverrides = {},
+      useTypeaheadOverrides = {},
+      safePolygonOverrides = {},
+    } = overrides ?? {};
 
     const tree = useFloatingTree();
     const nodeId = useFloatingNodeId();
@@ -50,7 +58,7 @@ export const MultiLevelMenuItem = React.forwardRef<HTMLButtonElement, MenuProps 
     const item = useListItem();
 
     const isNested = parentId != null;
-    const { floatingStyles, refs, context } = useFloating<HTMLButtonElement>({
+    const { floatingStyles, refs, context: floatingContext } = useFloating<HTMLButtonElement>({
       nodeId,
       open: isOpen,
       onOpenChange: setIsOpen,
@@ -60,27 +68,29 @@ export const MultiLevelMenuItem = React.forwardRef<HTMLButtonElement, MenuProps 
       whileElementsMounted: autoUpdate,
     });
 
-    const hover = useHover(context, {
+    const hover = useHover(floatingContext, {
       enabled: isNested,
-      handleClose: safePolygon(),
+      handleClose: safePolygon(safePolygonOverrides),
     });
-    const click = useClick(context, {
+    const click = useClick(floatingContext, {
       event: 'mousedown',
       toggle: !isNested,
       ignoreMouse: isNested,
     });
-    const role = useRole(context, { role: 'menu' });
-    const dismiss = useDismiss(context, { bubbles: true });
-    const listNavigation = useListNavigation(context, {
+    const role = useRole(floatingContext, { role: 'menu', ...useRoleOverrides });
+    const dismiss = useDismiss(floatingContext, { ...useDismissOverrides });
+    const listNavigation = useListNavigation(floatingContext, {
       listRef: elementsRef,
       activeIndex,
       nested: isNested,
       onNavigate: setActiveIndex,
+      ...useListNavigationOverrides,
     });
-    const typeahead = useTypeahead(context, {
+    const typeahead = useTypeahead(floatingContext, {
       listRef: labelsRef,
       onMatch: isOpen ? setActiveIndex : undefined,
       activeIndex,
+      ...useTypeaheadOverrides,
     });
 
     const { getReferenceProps, getFloatingProps, getItemProps } = useInteractions([
@@ -135,19 +145,19 @@ export const MultiLevelMenuItem = React.forwardRef<HTMLButtonElement, MenuProps 
       <FloatingNode id={nodeId}>
         <div
           ref={useMergeRefs<HTMLElement>([refs.setReference, item.ref, forwardedRef])}
-          tabIndex={!isNested ? undefined : parent.activeIndex === item.index ? 0 : -1}
+          tabIndex={!isNested ? undefined : context.activeIndex === item.index ? 0 : -1}
           role={isNested ? 'menuitem' : undefined}
           data-open={isOpen ? '' : undefined}
           data-nested={isNested ? '' : undefined}
           data-focus-inside={hasFocusInside ? '' : undefined}
           className={css(singleItemStyles(isOpen))}
           {...getReferenceProps(
-            parent.getItemProps({
+            context.getItemProps({
               ...props,
               onFocus(event: React.FocusEvent<HTMLButtonElement>) {
                 props.onFocus?.(event);
                 setHasFocusInside(false);
-                parent.setHasFocusInside(true);
+                context.setHasFocusInside(true);
               },
             })
           )}
@@ -168,7 +178,7 @@ export const MultiLevelMenuItem = React.forwardRef<HTMLButtonElement, MenuProps 
             {isOpen && (
               <FloatingPortal>
                 <FloatingFocusManager
-                  context={context}
+                  context={floatingContext}
                   modal={false}
                   initialFocus={isNested ? -1 : 0}
                   returnFocus={!isNested}
