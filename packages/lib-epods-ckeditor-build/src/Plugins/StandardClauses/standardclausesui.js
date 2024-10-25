@@ -51,9 +51,10 @@ export default class StandardClausesUI extends Plugin {
             renderComponent(SCInput(false));
           },
           handleSave: (text) => {
-            model.change((writer) => {
-              const textNode = writer.createText(text);
-              model.insertContent(textNode, editor.model.document.getRoot(), 'end');
+            model.change(() => {
+              const viewFragment = editor.data.processor.toView(text);
+              const modelFragment = editor.data.toModel(viewFragment);
+              model.insertContent(modelFragment);
             });
           },
           standardCauses: standardClausesData,
