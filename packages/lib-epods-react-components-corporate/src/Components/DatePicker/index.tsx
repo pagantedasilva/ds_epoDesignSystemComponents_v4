@@ -5,10 +5,9 @@ import React, { useEffect } from 'react';
 import { FormControl } from '../FormControl';
 import { warningMessageStyle, warningMessageTextStyle } from './styles';
 import { DatePickerProps } from './types';
+import { calendarFlyoutOverrides, monthYearPickerOverrides } from './overrides';
 
 export const DatePicker = React.forwardRef<HTMLSpanElement, DatePickerProps>((props, ref) => {
-  console.log('props en DatePicker CORPORATE');
-  console.log(props);
   const { variant, children, dataType, placeholder, value, labelText, error, warningMessage, ...rest } = props;
   const [useCss] = useStyletron();
 
@@ -39,6 +38,7 @@ export const DatePicker = React.forwardRef<HTMLSpanElement, DatePickerProps>((pr
           iconPosition="after"
           range={range}
           error={error}
+          overrides={variant == 'Month-year-picker' ? monthYearPickerOverrides : calendarFlyoutOverrides(value)}
           {...rest}
         />
       </FormControl>

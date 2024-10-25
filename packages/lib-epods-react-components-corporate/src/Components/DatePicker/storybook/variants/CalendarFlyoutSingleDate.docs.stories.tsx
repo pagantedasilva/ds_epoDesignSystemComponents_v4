@@ -2,6 +2,7 @@ import React from 'react';
 import { DatePicker } from '../../index';
 import { DatePickerProps } from '../../types';
 import { argTypes } from '../config/argTypes';
+import { calendarFlyoutOverrides } from '../../overrides'
 
 export default {
   title: 'Forms/DatePicker',

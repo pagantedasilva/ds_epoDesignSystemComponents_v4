@@ -42,36 +42,13 @@ export const View = React.forwardRef((props: EpoType, ref: any) => {
     InputOverrides
   );
 
-  const currentDate = new Date();
-  const getSimpleDate = (d) => {
-    return new Date(d.getFullYear(), d.getMonth(), d.getDate()); 
-  };
-  const corporateOverrides = {
-    Day: {
-      style: ({ $date }) => {
-        const otherDate = new Date($date);
-        const isToday = getSimpleDate(currentDate).getTime() === getSimpleDate(otherDate).getTime();
-        const isCurrentDateInValue = Array.isArray(value) && value.length > 0 && value.some(val => {
-          return getSimpleDate(new Date(val)).getTime() === getSimpleDate(currentDate).getTime();
-        });
-
-        const borderStyle = isToday && !isCurrentDateInValue ? 'solid 1px var(--epods--calendar-day-today-border)' : 'none';
-        return {
-          border: borderStyle,
-          borderRadius: '4px',
-        };
-      },
-    },
-  };
-
-
   return (
     <>
       <Datepicker
         {...rest}
         ref={ref}
         formatString={formatString ? formatString : props.timeSelectStart ? 'dd.MM.yyyy hh:mm' : 'dd.MM.yyyy'}
-        overrides={mergeOverrides(customOverridesResults, mergeOverrides(localOverrides as any, corporateOverrides))}
+        overrides={mergeOverrides(customOverridesResults, localOverrides as any)}
         locale={locale}
         value={value}
         clearable={!!(clearable && value)}

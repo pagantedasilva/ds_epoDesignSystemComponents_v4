@@ -2,6 +2,7 @@ import React from 'react';
 import { DatePicker } from '../../index';
 import { DatePickerProps } from '../../types';
 import { argTypes } from '../config/argTypes';
+import { calendarFlyoutOverrides } from '../../overrides'
 
 export default {
   title: 'Forms/DatePicker',
@@ -23,7 +24,6 @@ export const CalendarFlyoutDatesRange = ({ ...args }: DatePickerProps) => {
       const today = new Date();
       const oneWeekAgo = new Date();
       oneWeekAgo.setDate(today.getDate() - 7);
-
       setValue([oneWeekAgo, today]);
     } else {
       setValue([]);
