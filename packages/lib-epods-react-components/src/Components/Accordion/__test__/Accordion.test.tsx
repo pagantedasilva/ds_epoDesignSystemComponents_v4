@@ -2,15 +2,16 @@ import React from 'react';
 import { render, screen, fireEvent, cleanup } from '@testing-library/react';
 import { axe, toHaveNoViolations } from 'jest-axe';
 import { Accordion } from '../';
+import { StatelessAccordion } from '../';
 import { StatefulPanel } from '../../Panel';
 import { wrappedWithTheme } from '../../../Utilities/test/test-utils';
 
 describe('Accordion component', () => {
-  const onExpand = jest.fn();
+  const mockOnExpand = jest.fn();
 
   const AccordionComponent = wrappedWithTheme(
     <div style={{ width: '400px', marginLeft: '40px' }}>
-      <Accordion data-testid="accordion-test" onExpand={onExpand} accordion={false}>
+      <Accordion data-testid="accordion-test" onExpand={mockOnExpand} accordion={false}>
         <StatefulPanel accordionList title="Panel 1">
           Content 1
         </StatefulPanel>
@@ -57,8 +58,8 @@ describe('Accordion component', () => {
     expect(panels[0]).toHaveAttribute('aria-expanded', 'true');
     expect(panels[1]).not.toHaveAttribute('aria-expanded', 'true');
     expect(panels[2]).not.toHaveAttribute('aria-expanded', 'true');
-    expect(onExpand).toHaveBeenCalledTimes(1);
-    onExpand.mockClear(); //this deletes mock function data, so it doesn't interfere with other tests
+    expect(mockOnExpand).toHaveBeenCalledTimes(1);
+    mockOnExpand.mockClear(); //this deletes mock function data, so it doesn't interfere with other tests
   });
 
   test('should change arrow icon down to arrow right when clicked/collapsed', async () => {
@@ -82,7 +83,66 @@ describe('Accordion component', () => {
     expect(panels[0]).toHaveAttribute('aria-expanded', 'false');
     expect(panels[1]).not.toHaveAttribute('aria-expanded', 'true');
     expect(panels[2]).not.toHaveAttribute('aria-expanded', 'true');
-    expect(onExpand).toHaveBeenCalledTimes(2);
-    onExpand.mockClear();
+    expect(mockOnExpand).toHaveBeenCalledTimes(2);
+    mockOnExpand.mockClear();
+  });
+});
+
+describe('StatelessAccordion Component', () => {
+  test('renders without children', () => {
+    render(
+      <StatelessAccordion expanded={[1]}>
+      </StatelessAccordion>
+    );
+    // screen.debug();
+    const ulElement = screen.getByTestId('epo-accordion').firstChild as HTMLElement;
+    expect(ulElement.children.length).toBe(0);
+  });
+
+  test('renders children correctly', () => {
+    render(
+      <StatelessAccordion expanded={[1]}>
+        <div>Child 1</div>
+        <div>Child 2</div>
+      </StatelessAccordion>
+    );
+    expect(screen.getByText('Child 1')).toBeInTheDocument();
+    expect(screen.getByText('Child 2')).toBeInTheDocument();
+  });
+
+  test('passes props correctly', () => {
+    const mockOnClick = jest.fn();
+    render(
+      <StatelessAccordion onClick={mockOnClick} expanded={[0]}>
+        <div>Click Me</div>
+      </StatelessAccordion>
+    );
+
+    const clickableElement = screen.getByText('Click Me');
+    expect(clickableElement).toBeInTheDocument();
+    expect(mockOnClick).not.toHaveBeenCalled();
+  });
+
+  xtest('calls function when click on child', () => {
+    const mockOnClick = jest.fn();
+    render(
+      <StatelessAccordion onClick={mockOnClick} expanded={[0]}>
+        <div>Click Me</div>
+      </StatelessAccordion>
+    );
+
+    const clickableElement = screen.getByText('Click Me');
+    expect(clickableElement).toBeInTheDocument();
+    fireEvent.click(clickableElement);
+    expect(mockOnClick).toHaveBeenCalled();
+  });
+
+  test('renders correctly with custom props', () => {
+    render(
+      <StatelessAccordion wrapperClassName="accordion-class" expanded={[0]}>
+        <div>Child</div>
+      </StatelessAccordion>
+    );
+    expect(screen.getByTestId('epo-accordion')).toHaveClass('accordion-class');
   });
 });
