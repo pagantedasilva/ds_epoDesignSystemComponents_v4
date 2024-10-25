@@ -68,7 +68,9 @@ export const Example = () => {
   const [activeId, setActiveId] = useState<string>('2_LIBRARY_IN_APPS');
 
   const values: IItems[] = [{ home: true }, { label: 'Services' }, { label: 'Platforms' }, { label: 'Technologies' }];
-
+  const handleClick = () => {
+    setActiveId(activeId === '2_LIBRARY_IN_APPS' ? '2.2_TEST' : '2_LIBRARY_IN_APPS');
+  };
   return (
     <DrupalWrapper active="analytics" sideNavigation={{ navigationItems: ANALYTICS_SIDE_NAV, activeItemId: activeId }}>
       <style>
@@ -77,7 +79,7 @@ export const Example = () => {
 				}`}
       </style>
       <Breadcrumbs className="pt-m p-bm" items={values} />
-      <Button onClick={() => setActiveId('4_WEBSITE')}>Change active</Button>
+      <Button onClick={handleClick}>Change active</Button>
       <p>Children</p>
     </DrupalWrapper>
   );

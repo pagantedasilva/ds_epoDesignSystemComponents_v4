@@ -32,7 +32,7 @@ export const overrides = (props: any, isExpanded: boolean, positive: boolean, ic
 
   return {
     Root: {
-      style: ({ $theme }: any) => {
+      style: () => {
         return { ...rootStyle() };
       },
       props: {
@@ -43,7 +43,7 @@ export const overrides = (props: any, isExpanded: boolean, positive: boolean, ic
     },
     /* BORDES AND COLORS */
     ControlContainer: {
-      style: ({ $isFocused, $error, $multi, $theme, $disabled }: any) => {
+      style: ({ $isFocused, $error, $theme, $disabled }) => {
         return {
           ...(dropdownStatusStyle($error, positive, $isFocused, $disabled, $theme, props.readOnly) as any),
           ...props.ControlContainerStyle,
@@ -175,19 +175,6 @@ export const overrides = (props: any, isExpanded: boolean, positive: boolean, ic
               'data-epo': `epo-dropdown-${meta.version}`,
               part: `epo-dropdown-${meta.version}`,
             },
-            /* component: (bodyProps: any) => {///TODO: test after v3.0
-							return (<div style={{
-								...popOverBodyStyle(),
-							}} {...{
-								...props.PopoverBodyProps,
-								'data-epo': `epo-dropdown-${meta.version}`,
-								part: `epo-dropdown-${meta.version}`,
-							}}>
-								<div>{props.beforeList}asdf asdf</div>
-								<div {...bodyProps}></div>
-								<div>{props.afterList}asdf asdf </div>
-							</div>)
-						} */
           },
         },
       },

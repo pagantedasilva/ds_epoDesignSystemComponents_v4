@@ -1,15 +1,13 @@
-import React from 'react';
-import { InsertPhotoOutline } from '@epo/epods-react-components/lib/Icons/InsertPhotoOutline';
-import { ThumbUp } from '@epo/epods-react-components/lib/Icons/ThumbUp';
 import { MIcon } from '@epo/epods-react-components/lib/Components/Icon';
 import { Implode } from '@epo/epods-react-components/lib/Components/Implode';
+import { ThumbUp } from '@epo/epods-svg-icons/lib/Icons/ThumbUp';
+import React from 'react';
 import { DashboardCardCarousel } from '..';
-import { useStyletron } from '../../../Themes';
-import { ContentCard } from '../../ContentCard';
-import { DashboardCardStandardProps } from '../types';
-import { CardTitleSubcomponent } from '../../CardSubcomponents/Title';
 import { CardInformationSubcomponent } from '../../CardSubcomponents/Information';
 import { StorybookImageMock } from '../../CardSubcomponents/StorybookImageMock';
+import { CardTitleSubcomponent } from '../../CardSubcomponents/Title';
+import { ContentCard } from '../../ContentCard';
+import { DashboardCardStandardProps } from '../types';
 
 export default {
   title: 'Cards/Dashboard Card',

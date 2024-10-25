@@ -1,4 +1,4 @@
-import { Language } from '@epo/epods-react-components/lib/Icons/Language';
+import { Language } from '@epo/epods-svg-icons/lib/Icons/Language';
 import React from 'react';
 import { ContentCard, ContentCardButtonMenu, ContentCardContent, ContentCardTag, ContentCardTagSection } from '../..';
 import { Button } from '../../../Button';

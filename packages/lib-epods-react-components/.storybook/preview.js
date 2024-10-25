@@ -8,7 +8,6 @@ import addHeadWarning from './head-warning'; // BUILD
 import { ThemeSwitcherPG } from './ThemeSwitcherPG';
 
 //* SERVE remove 1st slash to switch between SERVE or BUILD commented section
-import '../src/Themes/CssFramework/abstracts/iconography/variables.scss';
 import '../src/Themes/CssFramework/color-palette/sass/main.scss'; // root
 import '../src/Themes/CssFramework/components/sass/components/common';
 import '../src/Themes/CssFramework/components/sass/components/primereact';
@@ -26,11 +25,12 @@ import '../src/Themes/CssFramework/utilities/sass/container.scss';
 import '../src/Themes/CssFramework/utilities/sass/main.scss';
 
 // Corporate
-//import '../src/Themes/CssFramework/fontface-corporate/sass/main.scss';
-//import './CSS-Corporate/color-palette.min.css';
-//import './CSS-Corporate/sizing.min.css';
-//import './CSS-Corporate/theme-light.min.css';
-//import './CSS-Corporate/components.min.css';
+import '../src/Themes/CssFramework/fontface-corporate/sass/main.scss';
+import '../../lib-epods-react-components-corporate/src/Themes/CssFramework/color-palette/sass/main.scss';
+import '../../lib-epods-react-components-corporate/src/Themes/CssFramework/sizing/sass/main.scss';
+import '../../lib-epods-react-components-corporate/src/Themes/CssFramework/theme-light/sass/main.scss';
+import '../../lib-epods-react-components-corporate/src/Themes/CssFramework/components/sass/components/common';
+import '../../lib-epods-react-components-corporate/src/Themes/CssFramework/components/sass/components/primereact';
 
 /*/ // BUILD
 import './CSS/reset.min.css'; // root

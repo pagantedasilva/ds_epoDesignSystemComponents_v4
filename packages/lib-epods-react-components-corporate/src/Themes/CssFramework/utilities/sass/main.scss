@@ -11,4 +11,20 @@
     .line-height-extra-small {
         line-height: var(--epods--line-height-c6) !important;
     }
+
+    ul-list-info li::marker {
+        color: var(--epods--color-signal-info-icon);
+    }
+
+    ul-list-warning li::marker {
+        color: var(--epods--color-signal-warning-icon);
+    }
+
+    ul-list-error li::marker {
+        color: var(--epods--color-signal-error-icon);
+    }
+
+    ul-list-success li::marker {
+        color: var(--epods--color-signal-success-icon);
+    }
 }
