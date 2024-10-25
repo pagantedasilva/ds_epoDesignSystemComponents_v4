@@ -16,15 +16,31 @@
     font-size: 62.5%;
   }
 
-  html, body {
+  html,
+  body {
     background: rgb(245 245 245) !important;
+    font-family:
+      'sourcesanspro-regular',
+      'Source Sans Pro',
+      'source sans pro',
+      system-ui,
+      -apple-system,
+      BlinkMacSystemFont,
+      'Roboto',
+      'Segoe UI',
+      Helvetica,
+      Arial,
+      sans-serif,
+      'Apple Color Emoji',
+      'Segoe UI Emoji',
+      'Segoe UI Symbol';
   }
-  
-  img[src="./logo_epo.png"] {
-    height: 62px;
-}
 
-button[title="Shortcuts"] {
+  img[src='./logo_epo.png'] {
+    height: 62px;
+  }
+
+  button[title='Shortcuts'] {
     border-radius: 4px;
     background: white;
     color: #333;
@@ -33,7 +49,7 @@ button[title="Shortcuts"] {
     display: flex;
     align-items: center;
     justify-content: center;
-}
+  }
 
   button,
   input,
@@ -43,6 +59,7 @@ button[title="Shortcuts"] {
       'sourcesanspro-regular',
       'Source Sans Pro',
       'source sans pro',
+      system-ui,
       -apple-system,
       BlinkMacSystemFont,
       'Roboto',
@@ -74,6 +91,7 @@ button[title="Shortcuts"] {
       'sourcesanspro-regular',
       'Source Sans Pro',
       'source sans pro',
+      system-ui,
       -apple-system,
       BlinkMacSystemFont,
       'Roboto',
@@ -100,6 +118,7 @@ button[title="Shortcuts"] {
       'sourcesanspro-regular',
       'Source Sans Pro',
       'source sans pro',
+      system-ui,
       -apple-system,
       BlinkMacSystemFont,
       'Roboto',
@@ -117,73 +136,86 @@ button[title="Shortcuts"] {
     background: white;
     font-size: 16px;
     height: 32px;
-}
+  }
 
-svg:has(+ input) path, svg:has(+ input) {
+  svg:has(+ input) path,
+  svg:has(+ input) {
     color: black;
     opacity: 1;
     width: 14px !important;
     height: 14px !important;
     font-weight: bold;
-}
+  }
 
-a.sidebar-item svg, button.sidebar-item svg {
-  width: 0;
-}
+  a.sidebar-item svg,
+  button.sidebar-item svg {
+    width: 0;
+  }
 
-button.sidebar-item > span {
+  button.sidebar-item > span {
     border-left-color: black !important;
     margin-top: 8px;
-}
+  }
 
-div.sidebar-subheading {
+  div.sidebar-subheading {
     border-bottom: 1px solid lightgray;
     margin-top: 24px;
     padding-bottom: 8px;
-}
+  }
 
-div.sidebar-subheading button[data-action="collapse-root"] > span {
-  display: none;
-}
+  div.sidebar-subheading button[data-action='collapse-root'] > span {
+    display: none;
+  }
 
-div.sidebar-subheading button[data-action="collapse-root"] {
+  div.sidebar-subheading button[data-action='collapse-root'] {
     text-transform: none;
     color: black;
     letter-spacing: 0;
     font-size: 20px;
     padding-left: 6px;
     line-height: 24px;
-}
+  }
 
-tbody.docblock-argstable-body * {
+  tbody.docblock-argstable-body * {
     text-transform: none;
     letter-spacing: 0;
     font-size: 14px;
-}
+  }
 
-.sidebar-header, div.search-field {
+  .sidebar-header,
+  div.search-field {
     margin-left: -10px;
     margin-right: -10px;
-}
+  }
 
-div[role="main"] > div {
+  div[role='main'] > div {
     box-shadow: none;
     border: 1px solid lightgray;
-}
+  }
 
-tr[title*="Hide"] span, tr[title*="Show"] span {
+  tr[title*='Hide'] span,
+  tr[title*='Show'] span {
     font-weight: 700;
     color: black;
-}
-tr[title*="Hide"] td, tr[title*="Show"] td {
-  background: rgb(245 245 245) !important;
-}
+  }
+  tr[title*='Hide'] td,
+  tr[title*='Show'] td {
+    background: rgb(245 245 245) !important;
+  }
 
-tr[title*="Hide"] *, tr[title*="Show"] * {
+  tr[title*='Hide'] *,
+  tr[title*='Show'] * {
     cursor: pointer !important;
-}
+  }
 
-
+  div#storybook-explorer-menu:before {
+    content: 'Version 4.0';
+    background: #c9e7ff;
+    padding: 6px;
+    border-radius: 4px;
+    text-align: center;
+    font-family: system-ui;
+  }
 </style>
 
 <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet" />
