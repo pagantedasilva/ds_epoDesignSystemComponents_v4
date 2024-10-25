@@ -1,5 +1,5 @@
 import * as React from 'react';
-import { MenuProps } from './types';
+import { MultiLevelMenuItemProps } from './types';
 import { TEST_ID } from './constants';
 import { ulStyles, singleItemStyles } from './styles';
 
@@ -32,7 +32,7 @@ import { MenuContext } from '.';
 import { useStyletron } from 'styletron-react';
 import { PopoverListItem } from './Components/PopoverListItem';
 
-export const MultiLevelMenuItem = React.forwardRef<HTMLButtonElement, MenuProps & React.HTMLProps<HTMLButtonElement>>(
+export const MultiLevelMenuItem = React.forwardRef<HTMLButtonElement, MultiLevelMenuItemProps & React.HTMLProps<HTMLButtonElement>>(
   ({ children, label, icon, closeContextMenu, ...props }, forwardedRef) => {
     const [css] = useStyletron();
 
@@ -165,38 +165,28 @@ export const MultiLevelMenuItem = React.forwardRef<HTMLButtonElement, MenuProps 
         >
           {isNested ? React.cloneElement(<PopoverListItem />, { label, icon, isNested }) : label}
         </div>
-        <MenuContext.Provider
-          value={{
-            activeIndex,
-            setActiveIndex,
-            getItemProps,
-            setHasFocusInside,
-            isOpen,
-          }}
-        >
-          <FloatingList elementsRef={elementsRef} labelsRef={labelsRef}>
-            {isOpen && (
-              <FloatingPortal>
-                <FloatingFocusManager
-                  context={floatingContext}
-                  modal={false}
-                  initialFocus={isNested ? -1 : 0}
-                  returnFocus={!isNested}
+        <FloatingList elementsRef={elementsRef} labelsRef={labelsRef}>
+          {isOpen && (
+            <FloatingPortal>
+              <FloatingFocusManager
+                context={floatingContext}
+                modal={false}
+                initialFocus={isNested ? -1 : 0}
+                returnFocus={!isNested}
+              >
+                <ul
+                  ref={refs.setFloating}
+                  className={css(ulStyles())}
+                  style={floatingStyles}
+                  data-testid={`${TEST_ID}-list`}
+                  {...getFloatingProps()}
                 >
-                  <ul
-                    ref={refs.setFloating}
-                    className={css(ulStyles())}
-                    style={floatingStyles}
-                    data-testid={`${TEST_ID}-list`}
-                    {...getFloatingProps()}
-                  >
-                    {children}
-                  </ul>
-                </FloatingFocusManager>
-              </FloatingPortal>
-            )}
-          </FloatingList>
-        </MenuContext.Provider>
+                  {children}
+                </ul>
+              </FloatingFocusManager>
+            </FloatingPortal>
+          )}
+        </FloatingList>
       </FloatingNode>
     );
 

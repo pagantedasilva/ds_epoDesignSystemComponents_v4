@@ -3,7 +3,7 @@ import { MultiLevelMenuItem } from './viewMultiLevelMenuItem';
 import { SingleLevelMenuItem } from './viewSingleLevelMenuItem';
 import { PopoverSeparator } from './Components/PopoverListItem';
 import { contextMenuRootStyle } from './styles';
-import { IMenuContext } from './types';
+import { IMenuContext, IFloatingDropdownMenuOverrides } from './types';
 
 export const MenuContext = React.createContext<IMenuContext>({
   getItemProps: () => ({}),
@@ -14,13 +14,26 @@ export const MenuContext = React.createContext<IMenuContext>({
   overrides: {},
 });
 
-export const FloatingDropdownMenu = (props: any) => {
-  const { items, buttonComponent, onClick } = props;
+export const FloatingDropdownMenu = (props: IFloatingDropdownMenuOverrides) => {
+  const { items, buttonComponent, onClick, overrides } = props;
+  const contextValue = {
+    getItemProps: () => ({}),
+    activeIndex: null,
+    setActiveIndex: () => { },
+    setHasFocusInside: () => { },
+    isOpen: false,
+    overrides
+  };
 
   return (
-    <MultiLevelMenuItem label={buttonComponent}>
-      <RecursiveSubMenu items={items} onClick={onClick} />
-    </MultiLevelMenuItem>
+    <MenuContext.Provider
+      value={contextValue}
+    >
+      <MultiLevelMenuItem label={buttonComponent}>
+        <RecursiveSubMenu items={items} onClick={onClick} />
+      </MultiLevelMenuItem>
+    </MenuContext.Provider>
+
   );
 };
 

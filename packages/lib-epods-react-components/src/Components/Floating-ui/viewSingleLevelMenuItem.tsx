@@ -1,5 +1,5 @@
 import * as React from 'react';
-import { MenuItemProps } from './types';
+import { SingleLevelMenuItemProps } from './types';
 import { singleItemStyles } from './styles';
 import {
   useFloatingTree,
@@ -12,7 +12,7 @@ import { PopoverListItem } from './Components/PopoverListItem';
 
 export const SingleLevelMenuItem = React.forwardRef<
   HTMLButtonElement,
-  MenuItemProps & React.ButtonHTMLAttributes<HTMLButtonElement>
+  SingleLevelMenuItemProps & React.ButtonHTMLAttributes<HTMLButtonElement>
 >(({ item, disabled, icon, label, ...props }, forwardedRef) => {
   const [css] = useStyletron();
   const context = React.useContext(MenuContext);

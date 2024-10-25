@@ -6,8 +6,8 @@ import {
   UseTypeaheadProps,
 } from '@floating-ui/react';
 
-export interface MenuProps {
-  label: string;
+export interface MultiLevelMenuItemProps {
+  label: any;
   nested?: boolean;
   children?: React.ReactNode;
   icon?: any;
@@ -15,7 +15,7 @@ export interface MenuProps {
 }
 
 // TODO: Simplify label and icon as they are inside item object
-export interface MenuItemProps {
+export interface SingleLevelMenuItemProps {
   item?: any;
   label: string;
   disabled?: boolean;
@@ -32,7 +32,7 @@ export interface IMenuContext {
 }
 
 export interface IFloatingOverrides {
-  // useFloating?: any; //
+  // useFloating?: UseFloatingProps; //
   // useInteractions?: any; //
   // useHover?: UseHoverProps; //
   // useFocus?: UseFocusProps; //
@@ -52,3 +52,10 @@ export interface IFloatingOverrides {
 //   transform: boolean;
 //   middleware: [];
 // }
+
+export interface IFloatingDropdownMenuOverrides {
+  items: any[];
+  buttonComponent: any;
+  onClick: (item: any) => void;
+  overrides?: IFloatingOverrides;
+}
