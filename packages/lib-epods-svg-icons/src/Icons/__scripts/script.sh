@@ -1,5 +1,8 @@
 #!/bin/bash
 
+
+find .. -maxdepth 1 -type d ! -name '_*' ! -name '.' ! -name '..' -exec rm -rf {} +
+
 cat EPO-DS-Custom-Icon-Font-V2.svg | grep unicode | grep -v '&#' > input.tmp
 file='input.tmp'
 
@@ -14,12 +17,12 @@ while read line; do
 	ligature=`echo $line | cut -d'=' -f3 | cut -d'"' -f2`
 	svg=`echo $line | cut -d'=' -f5 | cut -d'"' -f2`
 	#echo $name $nname
-	if [ ! -d "./$name" ] 
+	if [ ! -d "../$name" ] 
 	then
 
-		cp -r ./_Component ./$name
-		sed -i "s/PLACEHOLDERICON/$name/g" ./$name/index.tsx || echo error: $name
-		sed -i "s/PLACEHOLDERSVG/$svg/g" ./$name/index.tsx || echo error: $name
+		cp -r ./_Component ../$name
+		sed -i "s/PLACEHOLDERICON/$name/g" ../$name/index.tsx || echo error: $name
+		sed -i "s/PLACEHOLDERSVG/$svg/g" ../$name/index.tsx || echo error: $name
 		echo "import { $name } from '@epo/epods-svg-icons/lib/Icons/$name'" >> Data.tsx
 
 		echo "{ data: { title: '$name', text: '$name', tag: <$name />, ligature: '$ligature', description: 'import { $name } from \"@epo/epods-svg-icons/lib/Icons/$name\"', }, }," >> Data.tmp
@@ -31,3 +34,19 @@ done < $file
 echo "], };" >> rollup.barrel.icons.ts
 echo "];" >> Data.tmp
 cat Data.tmp >> Data.tsx
+
+rm Data.tmp
+rm input.tmp
+rm Table.tmp
+
+rm ../../../config-files/rollup.barrel.icons.ts
+mv rollup.barrel.icons.ts rollup.barrel.icons2.ts
+awk '!seen[tolower($0)]++' rollup.barrel.icons2.ts > rollup.barrel.icons.ts
+mv rollup.barrel.icons.ts ../../../config-files/rollup.barrel.icons.ts
+rm rollup.barrel.icons2.ts
+
+rm ../../../../lib-epods-react-components/src/Components/Icon/storybook/Data.tsx
+mv Data.tsx Data2.tsx
+awk '!seen[tolower($0)]++' Data2.tsx > Data.tsx
+mv Data.tsx ../../../../lib-epods-react-components/src/Components/Icon/storybook/Data.tsx
+rm Data2.tsx
