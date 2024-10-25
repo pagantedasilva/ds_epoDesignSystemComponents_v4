@@ -35,19 +35,19 @@ export const ParentItem = ({
 	const ariaDisabled = disabled ? {"aria-disabled": "true"} : {} */
 
   return (
-    <div ref={ref} className={className}>
-      <div 
-        // Test open on hover
-        // onMouseEnter={(e) => {
-        //   setIsPopoverOpen((prev) => {
-        //     return true;
-        //   });
-        // }}
-        // onMouseLeave={(e) => {
-        //   setIsPopoverOpen((prev) => {
-        //     return false;
-        //   });
-        // }}
+    <div ref={ref} className={className} data-testid="item-list-parent-item">
+      <div
+      // Test open on hover
+      // onMouseEnter={(e) => {
+      //   setIsPopoverOpen((prev) => {
+      //     return true;
+      //   });
+      // }}
+      // onMouseLeave={(e) => {
+      //   setIsPopoverOpen((prev) => {
+      //     return false;
+      //   });
+      // }}
       >
         <ItemWrapper key={id} {...rest} id={id} className={`d-flex align-items-center ${wrapperClassName}`} size={size}>
           <Popover
