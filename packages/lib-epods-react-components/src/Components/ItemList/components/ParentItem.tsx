@@ -18,6 +18,8 @@ export const ParentItem = ({
   size,
   className,
   wrapperClassName,
+  openOnHover,
+  anchored,
   ...rest
 }: any) => {
   const splitSubitemsRef = React.useRef<any>(null);
@@ -29,25 +31,32 @@ export const ParentItem = ({
 
   const { onKeyDown, ...restMainButtonProps } = mainButtonProps;
   const ARROW_RIGHT = 39;
-
+  const ARROW_LEFT = 37;
   /* 
 	const ariaSelected = selected ? {"aria-selected": "true"} : {}
 	const ariaDisabled = disabled ? {"aria-disabled": "true"} : {} */
 
+  let timeoutID;
+
+  const _chevron = anchored == 'right' ? { iconBefore: 'navigate_before' } : { iconAfter: 'navigate_next' };
+
   return (
     <div ref={ref} className={className}>
-      <div 
-        // Test open on hover
-        // onMouseEnter={(e) => {
-        //   setIsPopoverOpen((prev) => {
-        //     return true;
-        //   });
-        // }}
-        // onMouseLeave={(e) => {
-        //   setIsPopoverOpen((prev) => {
-        //     return false;
-        //   });
-        // }}
+      <div
+        onMouseEnter={(e) => {
+          openOnHover &&
+            setIsPopoverOpen((prev) => {
+              clearTimeout(timeoutID);
+              return true;
+            });
+        }}
+        onMouseLeave={(e) => {
+          if (openOnHover) {
+            timeoutID = setTimeout(() => {
+              setIsPopoverOpen(false);
+            }, 75);
+          }
+        }}
       >
         <ItemWrapper key={id} {...rest} id={id} className={`d-flex align-items-center ${wrapperClassName}`} size={size}>
           <Popover
@@ -55,9 +64,10 @@ export const ParentItem = ({
             renderAll
             autoFocus
             inverted
-            placement="right"
+            placement={anchored == 'right' ? 'leftTop' : 'rightTop'}
             mountNode={splitSubitemsRef.current}
-            content={<>{subitems}</>}
+            content={<div className="p-xs">{subitems}</div>}
+            showArrow={false}
             ignoreBoundary
             isOpen={isPopoverOpen}
             onEsc={() => {
@@ -67,6 +77,21 @@ export const ParentItem = ({
               setIsPopoverOpen((prev) => {
                 return !prev;
               });
+            }}
+            overrides={{
+              Body: {
+                style: {
+                  marginTop: '0',
+                  marginBottom: '0',
+                  marginRight: '0',
+                  marginLeft: '0',
+                  boxShadow: 'var(--epods--box-shadow-third-bottom) !important',
+                  borderTopLeftRadius: '4px',
+                  borderTopRightRadius: '4px',
+                  borderBottomRightRadius: '4px',
+                  borderBottomLeftRadius: '4px',
+                },
+              },
             }}
           >
             <MainButtonOption
@@ -79,13 +104,21 @@ export const ParentItem = ({
               {...restMainButtonProps}
               aria-expanded={isPopoverOpen ? 'true' : 'false'}
               aria-haspopup="true"
+              anchored={anchored}
               onKeyDown={(e) => {
                 onKeyDown(e);
-                if (e.keyCode == ARROW_RIGHT) {
-                  setIsPopoverOpen(true);
+                if (anchored == 'right') {
+                  if (e.keyCode == ARROW_LEFT) {
+                    setIsPopoverOpen(true);
+                  }
+                } else {
+                  if (e.keyCode == ARROW_RIGHT) {
+                    setIsPopoverOpen(true);
+                  }
                 }
               }}
-              iconAfter="navigate_next"
+              //iconAfter="navigate_next"
+              {..._chevron}
             >
               {label}
             </MainButtonOption>

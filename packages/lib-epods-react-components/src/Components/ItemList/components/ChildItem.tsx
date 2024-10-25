@@ -30,12 +30,15 @@ export const ChildItem = ({
   customItem,
   className,
   wrapperClassName,
+  disableNavigation,
+  navigationConfig,
   ...rest
 }: any) => {
   const { handleKeyDown, setupParent, parentRef, focusFirst } = useSimpleFocusManager({
     inputControler: false,
     listManagement: false,
     quickNextAndPrevious: true,
+    ...navigationConfig,
     //nested: { index, parent } // TEST DO NOT REMOVE for managing the parent of the parent
   });
 
@@ -105,7 +108,7 @@ export const ChildItem = ({
           {...rest}
           id={id}
           onKeyDown={(e) => {
-            handleKeyDown(e);
+            !disableNavigation && handleKeyDown(e);
           }}
           className={`d-flex align-items-center ${wrapperClassName}`}
           size={size}
@@ -127,7 +130,8 @@ export const ChildItem = ({
               showCheckbox={showCheckbox}
               isSelected={rest.selected}
               {...restMainButtonProps}
-              onKeyDown={(e) => { // Review if needed, incase using mainButtonProps
+              onKeyDown={(e) => {
+                // Review if needed, incase using mainButtonProps
                 onKeyDown(e);
               }}
             >
@@ -161,7 +165,8 @@ export const ChildItem = ({
                 inverted
                 placement="right"
                 mountNode={splitSubitemsRef.current}
-                content={<>{subitems}</>}
+                content={<div className="p-xs">{subitems}</div>}
+                showArrow={false}
                 ignoreBoundary
                 isOpen={isPopoverOpen}
                 onEsc={() => {
@@ -171,6 +176,21 @@ export const ChildItem = ({
                   setIsPopoverOpen((prev) => {
                     return !prev;
                   });
+                }}
+                overrides={{
+                  Body: {
+                    style: {
+                      marginTop: '0',
+                      marginBottom: '0',
+                      marginRight: '0',
+                      marginLeft: '0',
+                      boxShadow: 'var(--epods--box-shadow-third-bottom) !important',
+                      borderTopLeftRadius: '4px',
+                      borderTopRightRadius: '4px',
+                      borderBottomRightRadius: '4px',
+                      borderBottomLeftRadius: '4px',
+                    },
+                  },
                 }}
               >
                 <Button

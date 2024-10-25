@@ -19,7 +19,7 @@ export const SubList = ({ onSelect, items, path, selectedPath = [], isMulti, ...
   }, [selectedPath]);
 
   return (
-    <div {...setupParent()}>
+    <div {...setupParent()} className="rounded">
       {items.map((item, index) => {
         return (
           <Item
@@ -31,6 +31,8 @@ export const SubList = ({ onSelect, items, path, selectedPath = [], isMulti, ...
             icon={item.icon}
             showCheckbox={item.showCheckbox}
             isParent={item.isParent}
+            openOnHover={item.openOnHover}
+            anchored={item.anchored}
             addSeparator={item.addSeparator}
             selected={selectedOption.find((s) => s == item.id)}
             isSubitem={true}
