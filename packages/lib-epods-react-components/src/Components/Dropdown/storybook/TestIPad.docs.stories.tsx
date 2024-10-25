@@ -1,13 +1,12 @@
+import { Primary } from '@storybook/addon-docs/blocks';
 import React, { useState } from 'react';
-import { FormControl } from '../../Form-control';
 import { Dropdown } from '..';
 import { useStyletron } from '../../../Themes';
-import { ISmartProps, Value } from '../types';
-import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
-import { Primary, ArgsTable, PRIMARY_STORY } from '@storybook/addon-docs/blocks';
-import { MIcon } from '../../Icon';
-import { DropdownButton } from '../../Dropdown-button';
 import { focusRingOutline } from '../../../Themes/base/focusRing';
+import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
+import { DropdownButton } from '../../Dropdown-button';
+import { FormControl } from '../../Form-control';
+import { ISmartProps, Value } from '../types';
 
 export default {
   title: 'Forms/Select/IPad Issues',
@@ -29,14 +28,8 @@ export const IssueOpenKeyboardOnSelectPreset = (args: ISmartProps) => {
 
   const [item, setItem] = React.useState(null);
   const [chevron, setChevron] = React.useState('keyboard_arrow_down');
-  const [isOpen, setOpen] = useState<boolean>(false);
   const [css] = useStyletron();
-  const [dditems, setDditems] = React.useState([
-    { label: 'Aqua', id: '#00FFFF' },
-    { label: 'Aquamarine', id: '#7FFFD4' },
-    { label: 'Azure', id: '#F0FFFF' },
-    { label: 'Beige', id: '#F5F5DC' },
-  ]);
+
   const itemRef = React.useRef<any>();
 
   return (
@@ -98,19 +91,25 @@ export const IssueOpenKeyboardOnSelectPreset = (args: ISmartProps) => {
       <FormControl label="Dropdown example">
         <DropdownButton
           buttonClassName={`w-100 justify-content-between text-primary bg 
-            ${css(isOpen ? focusRingOutline : {})} 
+            ${css(chevron == 'keyboard_arrow_up' ? focusRingOutline : {})} 
             ${css({ ':focus': { ...focusRingOutline, boxShadow: 'none !important' } })}`}
           className="w-100"
           theme="tertiary"
           styleListContainer={{
             width: itemRef.current ? itemRef.current.offsetWidth + 'px' : '350px',
           }}
-          iconChevron={isOpen ? 'keyboard_arrow_up' : 'keyboard_arrow_down'}
+          onOpenCallback={() => {
+            setChevron('keyboard_arrow_up');
+          }}
+          onClose={() => {
+            setChevron('keyboard_arrow_down');
+          }}
+          iconChevron={chevron}
           items={[{ label: 'Item one' }, { label: 'Item two' }, { label: 'Item three' }, { label: 'Item four' }]}
           onItemSelect={(item: any) => {
             setItem(item['item'].label);
             setChevron('keyboard_arrow_down');
-            setOpen(false);
+            console.log(itemRef.current);
           }}
           popoverListOverrides={{
             Option: {
@@ -130,17 +129,6 @@ export const IssueOpenKeyboardOnSelectPreset = (args: ISmartProps) => {
               },
             },
           }}
-          popoverProps={
-            {
-              isOpen: isOpen,
-              onClickOutside: () => {
-                setOpen(false);
-              },
-              onClick: () => {
-                setOpen(!isOpen);
-              },
-            } as any
-          }
         >
           {item || 'Select any item'}
         </DropdownButton>

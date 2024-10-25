@@ -2,8 +2,8 @@ import { useStyletron } from 'baseui';
 import React, { useEffect } from 'react';
 import { Input } from '../../../../../Components';
 import { focusRingInset } from '../../../../../Themes/base/focusRing';
+import { FloatingDropdownMenu } from '../../../../Floating-ui/Components/FloatingDropdownMenu';
 import { Button } from '../../../../Button';
-import { FloatingDropdownMenu } from '../../../../Dropdown-button-floating-PoC/Components/FloatingDropdownMenu';
 import { SessionTab } from '../SessionTab/SessionTab';
 
 export interface TabMenuButtonProps {

@@ -1,5 +1,5 @@
 import React from 'react';
-import { OpenInNew } from '../../../../../lib-epods-react-components/src/Icons/OpenInNew';
+import { OpenInNew } from '@epo/epods-svg-icons/lib/Icons/OpenInNew';
 import { Button } from '..';
 
 export default {

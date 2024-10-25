@@ -12,9 +12,7 @@
   "types": "lib/index.d.ts",
   "scripts": {
     "build-prod": "rollup --config config-files/rollup.config.js",
-    "prepublishOnly": "npm run build-prod",
-    "lint": "eslint ./src/Components/Datepicker/** --color --quiet --fix",
-    "tsc": "tsc"
+    "prepublishOnly": "npm run build-prod"
   },
   "eslintConfig": {
     "extends": "react-app"

@@ -3,7 +3,7 @@ import { Option } from 'baseui/select';
 import MultiValue from 'baseui/select/multi-value';
 import SelectComponent from 'baseui/select/select-component';
 import SingleValue from 'baseui/select/value';
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { LocaleProvider, useStyletron } from '../../Themes';
 import { localeDropdown } from './i18n';
 import { overrides as customOverrides } from './overrides';
@@ -12,7 +12,7 @@ import { OptionLabel } from './styles';
 import { IDummyProps } from './types';
 
 /**
- * Used to use the expected ref - to be removed when we update bseui library
+ * Used to use the expected ref - to be removed when we update baseui library
  * @param refs
  */
 function useCombinedRefs(...refs: any) {
@@ -69,14 +69,15 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 
   const [css] = useStyletron();
   const [isExpanded, setIsExpanded] = useState<boolean>(!!startOpen);
-  const combinedRef = useCombinedRefs(ref, ref?.current);
+  const innerRef = ref?.current;
+  const combinedRef = useCombinedRefs(ref, innerRef);
   const mountNodeRef = React.useRef<HTMLSpanElement>(null);
 
-  const containsNode = React.useCallback((parent: HTMLElement, child: HTMLElement) => {
+  const containsNode = (parent: HTMLElement, child: HTMLElement) => {
     return child && parent && parent.contains(child);
-  }, []);
+  };
 
-  React.useEffect(() => {
+  useEffect(() => {
     const localRef: any = combinedRef.current;
     if (localRef) {
       const handleTouchOutside = (event: TouchEvent) => {
@@ -85,10 +86,6 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
         if (containsNode(localRef.dropdown.current, target)) return;
 
         if (!containsNode(localRef.anchor.current, target)) {
-          /**
-           * There is no need to reset the input value
-           * https://github.com/uber/baseweb/blob/8d2f903d34c52200603699b2d3c8132e53a990b4/src/select/select-component.js#L187
-           * */
           localRef.props.onClose();
         }
       };
@@ -108,7 +105,6 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
           localRef.handleBlur(event);
         }
       };
-
       localRef.handleTouchOutside = handleTouchOutside;
       localRef.handleClickOutside = handleClickOutside;
     }
@@ -194,3 +190,5 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
     </LocaleProvider>
   );
 });
+
+export default View;

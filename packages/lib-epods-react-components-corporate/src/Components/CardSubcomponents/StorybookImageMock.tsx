@@ -1,5 +1,5 @@
 import React from 'react';
-import { InsertPhotoOutline } from '@epo/epods-react-components/lib/Icons/InsertPhotoOutline';
+import { InsertPhotoOutline } from '@epo/epods-svg-icons/lib/Icons/InsertPhotoOutline';
 import { useStyletron } from '../../Themes';
 
 type MockImageProps = {

@@ -55,8 +55,14 @@ export const CorporateHeaderWithProvider = React.forwardRef(
     }
 
     const { isOpened, setIsOpened, isScrolled } = functionalContext;
-    const { setSelectedMenu, setSelectedItemProps, setLevel1Items, setSelectedLevel1Props, setSelectedLevel2Props } =
-      menuContext;
+    const {
+      level1Items,
+      setSelectedMenu,
+      setSelectedItemProps,
+      setLevel1Items,
+      setSelectedLevel1Props,
+      setSelectedLevel2Props,
+    } = menuContext;
 
     useEffect(() => {
       if (isOpened === false) {
@@ -107,15 +113,21 @@ export const CorporateHeaderWithProvider = React.forwardRef(
           >
             {children}
           </div>
-          <CorporateHeaderHamburgerButton
-            ariaLabel={menuButtonLabel}
-            opened={isOpened}
-            scrolled={isScrolled}
-            onToggle={() => setIsOpened((lastState) => !lastState)}
-          />
+          {level1Items.length > 0 && (
+            <CorporateHeaderHamburgerButton
+              ariaLabel={menuButtonLabel}
+              opened={isOpened}
+              scrolled={isScrolled}
+              onToggle={() => setIsOpened((lastState) => !lastState)}
+            />
+          )}
         </div>
-        <CorporateHeaderMenu />
-        <CorporateHeaderMenuButtons />
+        {level1Items.length > 0 && (
+          <>
+            <CorporateHeaderMenu />
+            <CorporateHeaderMenuButtons />
+          </>
+        )}
         <CorporateHeaderRootBorderBottom isScrolled={isScrolled} />
       </nav>
     );

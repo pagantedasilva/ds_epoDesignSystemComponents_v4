@@ -1,24 +1,31 @@
-import { act, cleanup, fireEvent, queryByTestId, render, screen, waitFor } from '@testing-library/react';
+import {
+  act,
+  cleanup,
+  queryByTestId,
+  render,
+  screen,
+  waitFor,
+  waitForElementToBeRemoved,
+} from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
 import { axe, toHaveNoViolations } from 'jest-axe';
 import React from 'react';
-
-import userEvent from '@testing-library/user-event';
 import { FileNumberInput, FileNumberInputProps } from '..';
 import { wrappedWithTheme } from '../../../Utilities/test/test-utils';
 import FileNumberInputContextMenu from '../Components/FileNumberInputContextMenu';
 
 describe('File Input component', () => {
   const dossiers = ['EP15168899', 'EP06804383', 'EP20177698', '133166451', 'EP16188638', '15168899'];
-  const mockonItemSelect = jest.fn((item) => {
+  const mockOnItemSelect = jest.fn((item) => {
     item + ' was selected by selecting an item';
   });
-  const mockonInputSelect = jest.fn((item) => {
+  const mockOnInputSelect = jest.fn((item) => {
     item + ' was selected from input';
   });
-  const mockonButtonClick = jest.fn((item) => {
+  const mockOnButtonClick = jest.fn((item) => {
     item + ' was selected by clicking on action button';
   });
-  const mockonListOpen = jest.fn(() => {
+  const mockOnListOpen = jest.fn(() => {
     'List is open';
   });
 
@@ -30,17 +37,20 @@ describe('File Input component', () => {
           autoFocus
           inputPlaceholder="Enter number"
           actionButtonTooltip="Open"
-          onItemSelect={mockonItemSelect}
-          onInputSelect={mockonInputSelect}
-          onButtonClick={mockonButtonClick}
-          onListOpen={mockonListOpen}
+          onItemSelect={mockOnItemSelect}
+          onInputSelect={mockOnInputSelect}
+          onButtonClick={mockOnButtonClick}
+          onListOpen={mockOnListOpen}
         />
       </div>
     );
   };
-  const FileInputWithTheme = wrappedWithTheme(<FileNumbInput dossiers={dossiers} />);
+
+  let FileInputWithTheme;
+
   // TODO handle warnings
   beforeEach(() => {
+    FileInputWithTheme = wrappedWithTheme(<FileNumbInput dossiers={dossiers} />);
     jest.spyOn(console, 'warn').mockImplementation(() => {});
   });
 
@@ -50,7 +60,7 @@ describe('File Input component', () => {
   });
   expect.extend(toHaveNoViolations);
 
-  xtest('has no a11y errors', async () => {
+  test.skip('has no a11y errors', async () => {
     const { container } = render(<FileInputWithTheme />);
     const results = await axe(container);
     expect(results).toHaveNoViolations();
@@ -68,7 +78,8 @@ describe('File Input component', () => {
     expect(screen.getByRole('textbox')).toBeInTheDocument();
 
     userEvent.click(screen.getByLabelText('Enter number'));
-    expect(screen.getByTestId('epo-file-number-input')).toBeInTheDocument();
+
+    expect(screen.getByTestId('epo-file-number-input')).toBeVisible();
 
     const recentList = container.querySelectorAll('[data-item]');
     for (let item = 0; item < recentList.length; item++) {
@@ -92,11 +103,14 @@ describe('File Input component', () => {
     const searchFile: HTMLElement = screen.getByRole('textbox');
     expect(searchFile).toBeDefined();
 
-    userEvent.click(screen.getByLabelText('Enter number'));
+    await act(async () => {
+      await userEvent.click(screen.getByLabelText('Enter number'));
+    });
+
     expect(screen.getByTestId('epo-file-number-input')).toBeInTheDocument();
 
-    act(() => {
-      userEvent.type(searchFile, 'testquery{enter}');
+    await act(async () => {
+      await userEvent.type(searchFile, 'testquery{enter}');
     });
 
     await waitFor(() => {
@@ -107,19 +121,20 @@ describe('File Input component', () => {
 
   test('list is filtered when user types on input', async () => {
     const { container } = render(<FileInputWithTheme />);
-
     const searchFile: HTMLElement = screen.getByLabelText('Enter number');
+
     expect(searchFile).toBeDefined();
 
-    act(() => {
-      fireEvent.change(searchFile, { target: { value: 133166451 } });
+    await act(async () => {
+      await userEvent.type(searchFile, '133166451');
     });
 
     await screen.findAllByTestId('epo-fileinput-recent-list');
     expect(container.querySelectorAll('[data-item]').length).toBe(1);
 
-    act(() => {
-      fireEvent.change(searchFile, { target: { value: 'EP' } });
+    await act(async () => {
+      await userEvent.clear(searchFile);
+      await userEvent.type(searchFile, 'EP');
     });
 
     await screen.findAllByTestId('epo-fileinput-recent-list');
@@ -132,65 +147,61 @@ describe('File Input component', () => {
     const searchFile: HTMLElement = screen.getByLabelText('Enter number');
     expect(searchFile).toBeDefined();
 
-    act(() => {
-      fireEvent.change(searchFile, { target: { value: 133166451 } });
+    await act(async () => {
+      await userEvent.type(searchFile, '133166451');
     });
 
     await screen.findAllByTestId('epo-fileinput-recent-list');
     expect(container.querySelectorAll('[data-item]').length).toBe(1);
 
-    act(() => {
-      // fireEvent.change(searchFile, { target: { value: 'EP' } });
-      fireEvent.click(container.querySelectorAll('[data-item]')[0]);
+    await act(async () => {
+      await userEvent.click(container.querySelectorAll('[data-item]')[0]);
     });
 
     await screen.findAllByTestId('epo-fileinput-recent-list');
+    await waitForElementToBeRemoved(() => container.querySelectorAll('[data-item]')[0]);
     expect(container.querySelectorAll('[data-item]').length).toBe(0);
-    expect(mockonItemSelect).toHaveBeenCalled();
+    expect(mockOnItemSelect).toHaveBeenCalled();
   });
 
   test('item is selected using enter', async () => {
     const { container } = render(<FileInputWithTheme />);
-    const typedInput = 133166451;
+    const typedInput = '133166451';
 
     const searchFile: HTMLElement = screen.getByLabelText('Enter number');
     expect(searchFile).toBeDefined();
 
-    act(() => {
-      fireEvent.change(searchFile, { target: { value: typedInput } });
+    await act(async () => {
+      await userEvent.type(searchFile, typedInput);
     });
 
     await screen.findAllByTestId('epo-fileinput-recent-list');
     expect(container.querySelectorAll('[data-item]').length).toBe(1);
 
-    act(() => {
-      fireEvent.keyDown(searchFile, { key: 'Enter', code: 'Enter' });
-    });
+    userEvent.keyboard('[Enter]');
 
     await screen.findAllByTestId('epo-fileinput-recent-list');
-    expect(mockonInputSelect).toHaveBeenCalledWith(typedInput.toString());
+    expect(mockOnInputSelect).toHaveBeenCalledWith(typedInput.toString());
   });
 
   test('onInputSelect is triggered with NumpadEnter key', async () => {
     const { container } = render(<FileInputWithTheme />);
-    const typedInput = 133166451;
+    const typedInput = '133166451';
 
     const searchFile: HTMLElement = screen.getByLabelText('Enter number');
     expect(searchFile).toBeDefined();
 
-    act(() => {
-      fireEvent.change(searchFile, { target: { value: typedInput } });
+    await act(async () => {
+      await userEvent.type(searchFile, typedInput);
     });
 
     await screen.findAllByTestId('epo-fileinput-recent-list');
     expect(container.querySelectorAll('[data-item]').length).toBe(1);
 
-    act(() => {
-      fireEvent.keyDown(searchFile, { key: 'NumpadEnter', code: 'NumpadEnter' });
-    });
+    userEvent.keyboard('[NumpadEnter]');
 
     await screen.findAllByTestId('epo-fileinput-recent-list');
-    expect(mockonInputSelect).toHaveBeenCalledWith(typedInput.toString());
+    expect(mockOnInputSelect).toHaveBeenCalledWith(typedInput.toString());
   });
 
   test('should trigger onItemSelect when pressed Enter on file list item', async () => {
@@ -200,15 +211,13 @@ describe('File Input component', () => {
     const searchFile: HTMLElement = screen.getByLabelText('Enter number');
     expect(searchFile).toBeDefined();
 
-    act(() => {
-      fireEvent.change(searchFile, { target: { value: 'EP' } });
+    await act(async () => {
+      await userEvent.type(searchFile, 'EP');
     });
 
     await screen.findAllByTestId('epo-fileinput-recent-list');
 
-    act(() => {
-      fireEvent.keyDown(searchFile, { key: 'ArrowDown', code: 'ArrowDown' });
-    });
+    userEvent.keyboard('[ArrowDown]');
 
     expect(container.querySelectorAll('[data-item]').length).toBe(4);
   });
@@ -256,14 +265,15 @@ describe('File Input component', () => {
   });
 
   test('should highlight list item when it matches input value', async () => {
-    window.HTMLElement.prototype.scrollIntoView = function () {};
-    render(<FileInputWithTheme />);
+    await act(async () => {
+      render(<FileInputWithTheme />);
+    });
 
     const searchFile: HTMLElement = screen.getByLabelText('Enter number');
     expect(searchFile).toBeDefined();
 
-    act(() => {
-      fireEvent.change(searchFile, { target: { value: '88' } });
+    await act(async () => {
+      await userEvent.type(searchFile, '88');
     });
 
     await screen.findAllByTestId('epo-fileinput-recent-list');
@@ -281,15 +291,21 @@ describe('File Input component', () => {
     const searchFile: HTMLElement = screen.getByLabelText('Enter number');
     expect(searchFile).toBeDefined();
 
-    await userEvent.click(searchFile);
+    await act(async () => {
+      await userEvent.click(searchFile);
+      jest.runAllTimers();
+    });
 
     expect(screen.getByTestId('epo-fileinput-recent-list').textContent).toBe(dossiers.join(''));
+    expect(screen.queryAllByRole('listitem')).not.toHaveLength(0);
 
-    // await fireEvent.click(document);
-    await userEvent.click(document.body);
-    // await userEvent.click(screen.getByTestId('epo-file-number-input'));
-
-    expect(screen.queryAllByRole('listitemx').length).toBe(0);
+    await act(async () => {
+      await userEvent.click(document.body);
+      jest.runAllTimers();
+    });
+    await waitFor(() => {
+      expect(screen.queryAllByRole('listitem')).toHaveLength(0);
+    });
   });
 
   test('should close list item when press Tab key', async () => {
@@ -298,27 +314,27 @@ describe('File Input component', () => {
     expect(searchFile).toBeDefined();
 
     await userEvent.click(searchFile);
-    expect(screen.getByTestId('epo-fileinput-recent-list').textContent).toBe(dossiers.join(''));
 
-    await userEvent.keyboard('{Tab}');
-    expect(screen.queryAllByRole('listitem').length).toBe(0);
+    expect(screen.getByTestId('epo-fileinput-recent-list').textContent).toBe(dossiers.join(''));
+    await act(async () => {
+      await userEvent.keyboard('[Tab]');
+    });
+    await waitFor(() => {
+      expect(screen.queryAllByRole('listitem')).toHaveLength(0);
+    });
   });
 
-  xtest('tooltip is rendered on hover', async () => {
+  test.skip('tooltip is rendered on hover', async () => {
     render(<FileInputWithTheme />);
     const button = screen.getByRole('button');
+
     expect(button).toBeInTheDocument();
 
-    // act(() => {
-    //   fireEvent.mouseOver(button);
-    // });
-    await userEvent.hover(button);
+    await userEvent.hover(button.children[0]);
 
-    // await new Promise((r) => setTimeout(r, 3000));
-    // await screen.findAllByTestId('epo-fileinput-recent-list');
-    const tooltip = await screen.getByRole('tooltip');
-
-    expect(tooltip).toBeInTheDocument();
+    await waitFor(() => {
+      expect(screen.getByRole('tooltip')).toBeInTheDocument();
+    });
   });
 
   test('should have focus on input when rendered and show list', async () => {
@@ -336,13 +352,13 @@ describe('File Input component', () => {
 
 describe('File Input styles', () => {
   const dossiers = ['EP15168899', 'EP06804383', 'EP20177698', '133166451', 'EP16188638', '15168899'];
-  const mockonItemSelect = jest.fn((item) => {
+  const mockOnItemSelect = jest.fn((item) => {
     item + ' was selected by selecting an item';
   });
-  const mockonInputSelect = jest.fn((item) => {
+  const mockOnInputSelect = jest.fn((item) => {
     item + ' was selected from input';
   });
-  const mockonButtonClick = jest.fn((item) => {
+  const mockOnButtonClick = jest.fn((item) => {
     item + ' was selected by clicking on action button';
   });
 
@@ -354,7 +370,7 @@ describe('File Input styles', () => {
 
   // listPlacement
   const FileNumbInputListPlacement = ({ ...args }: FileNumberInputProps) => {
-    const [result, setResult] = React.useState('');
+    const [result] = React.useState('');
     return (
       <div className="p-m d-flex align-items-center">
         <FileNumberInput
@@ -364,93 +380,96 @@ describe('File Input styles', () => {
           actionButtonTooltip="Button"
           arialLabel="Number input"
           isErrorRightAligned={true}
-          onItemSelect={mockonItemSelect}
-          onInputSelect={mockonInputSelect}
-          onButtonClick={mockonButtonClick}
+          onItemSelect={mockOnItemSelect}
+          onInputSelect={mockOnInputSelect}
+          onButtonClick={mockOnButtonClick}
         />
         <div>{result ? <p className="ml-m">{result}</p> : null}</div>
       </div>
     );
   };
-  const FNIListauto = wrappedWithTheme(<FileNumbInputListPlacement dossiers={dossiers} listPlacement="auto" />);
-  const FNIListbottom = wrappedWithTheme(<FileNumbInputListPlacement dossiers={dossiers} listPlacement="bottom" />);
-  const FNIListbottomLeft = wrappedWithTheme(
-    <FileNumbInputListPlacement dossiers={dossiers} listPlacement="bottomLeft" />
-  );
-  const FNIListbottomRight = wrappedWithTheme(
-    <FileNumbInputListPlacement dossiers={dossiers} listPlacement="bottomRight" />
-  );
-  const FNIListleft = wrappedWithTheme(<FileNumbInputListPlacement dossiers={dossiers} listPlacement="left" />);
-  const FNIListleftTop = wrappedWithTheme(<FileNumbInputListPlacement dossiers={dossiers} listPlacement="leftTop" />);
-  const FNIListleftBottom = wrappedWithTheme(
-    <FileNumbInputListPlacement dossiers={dossiers} listPlacement="leftBottom" />
-  );
-  const FNIListright = wrappedWithTheme(<FileNumbInputListPlacement dossiers={dossiers} listPlacement="right" />);
-  const FNIListrightTop = wrappedWithTheme(<FileNumbInputListPlacement dossiers={dossiers} listPlacement="rightTop" />);
-  const FNIListrightBottom = wrappedWithTheme(
-    <FileNumbInputListPlacement dossiers={dossiers} listPlacement="rightBottom" />
-  );
-  const FNIListtop = wrappedWithTheme(<FileNumbInputListPlacement dossiers={dossiers} listPlacement="top" />);
-  const FNIListtopLeft = wrappedWithTheme(<FileNumbInputListPlacement dossiers={dossiers} listPlacement="topLeft" />);
-  const FNIListtopRight = wrappedWithTheme(<FileNumbInputListPlacement dossiers={dossiers} listPlacement="topRight" />);
 
   test('should match snapshot with auto listPlacement', () => {
-    const { getByTestId } = render(<FNIListauto />);
+    const FniListAuto = wrappedWithTheme(<FileNumbInputListPlacement dossiers={dossiers} listPlacement="auto" />);
+    const { getByTestId } = render(<FniListAuto />);
     expect(getByTestId('epo-file-number-input')).toMatchSnapshot();
   });
 
   test('should match snapshot with bottom listPlacement', () => {
-    const { getByTestId } = render(<FNIListbottom />);
+    const FniListBottom = wrappedWithTheme(<FileNumbInputListPlacement dossiers={dossiers} listPlacement="bottom" />);
+    const { getByTestId } = render(<FniListBottom />);
     expect(getByTestId('epo-file-number-input')).toMatchSnapshot();
   });
 
   test('should match snapshot with bottom left listPlacement', () => {
-    const { getByTestId } = render(<FNIListbottomLeft />);
+    const FniListBottomLeft = wrappedWithTheme(
+      <FileNumbInputListPlacement dossiers={dossiers} listPlacement="bottomLeft" />
+    );
+    const { getByTestId } = render(<FniListBottomLeft />);
     expect(getByTestId('epo-file-number-input')).toMatchSnapshot();
   });
 
   test('should match snapshot with bottom right listPlacement', () => {
-    const { getByTestId } = render(<FNIListbottomRight />);
+    const FniListBottomRight = wrappedWithTheme(
+      <FileNumbInputListPlacement dossiers={dossiers} listPlacement="bottomRight" />
+    );
+    const { getByTestId } = render(<FniListBottomRight />);
     expect(getByTestId('epo-file-number-input')).toMatchSnapshot();
   });
 
   test('should match snapshot with left listPlacement', () => {
-    const { getByTestId } = render(<FNIListleft />);
+    const FniListLeft = wrappedWithTheme(<FileNumbInputListPlacement dossiers={dossiers} listPlacement="left" />);
+    const { getByTestId } = render(<FniListLeft />);
     expect(getByTestId('epo-file-number-input')).toMatchSnapshot();
   });
 
   test('should match snapshot with left top listPlacement', () => {
-    const { getByTestId } = render(<FNIListleftTop />);
+    const FniListLeftTop = wrappedWithTheme(<FileNumbInputListPlacement dossiers={dossiers} listPlacement="leftTop" />);
+    const { getByTestId } = render(<FniListLeftTop />);
     expect(getByTestId('epo-file-number-input')).toMatchSnapshot();
   });
 
   test('should match snapshot with left bottom listPlacement', () => {
-    const { getByTestId } = render(<FNIListleftBottom />);
+    const FniListLeftBottom = wrappedWithTheme(
+      <FileNumbInputListPlacement dossiers={dossiers} listPlacement="leftBottom" />
+    );
+    const { getByTestId } = render(<FniListLeftBottom />);
     expect(getByTestId('epo-file-number-input')).toMatchSnapshot();
   });
 
   test('should match snapshot with right listPlacement', () => {
-    const { getByTestId } = render(<FNIListright />);
+    const FniListRight = wrappedWithTheme(<FileNumbInputListPlacement dossiers={dossiers} listPlacement="right" />);
+    const { getByTestId } = render(<FniListRight />);
     expect(getByTestId('epo-file-number-input')).toMatchSnapshot();
   });
 
   test('should match snapshot with right top listPlacement', () => {
-    const { getByTestId } = render(<FNIListrightTop />);
+    const FniListRightTop = wrappedWithTheme(
+      <FileNumbInputListPlacement dossiers={dossiers} listPlacement="rightTop" />
+    );
+    const { getByTestId } = render(<FniListRightTop />);
     expect(getByTestId('epo-file-number-input')).toMatchSnapshot();
   });
 
-  test('should match snapshot with right listPlacement', () => {
-    const { getByTestId } = render(<FNIListrightBottom />);
+  test('should match snapshot with right bottom listPlacement', () => {
+    const FniListRightBottom = wrappedWithTheme(
+      <FileNumbInputListPlacement dossiers={dossiers} listPlacement="rightBottom" />
+    );
+    const { getByTestId } = render(<FniListRightBottom />);
     expect(getByTestId('epo-file-number-input')).toMatchSnapshot();
   });
 
   test('should match snapshot with top listPlacement', () => {
-    const { getByTestId } = render(<FNIListtop />);
+    const FniListTop = wrappedWithTheme(<FileNumbInputListPlacement dossiers={dossiers} listPlacement="top" />);
+    const { getByTestId } = render(<FniListTop />);
     expect(getByTestId('epo-file-number-input')).toMatchSnapshot();
   });
 
   test('should match snapshot with top right listPlacement', () => {
-    const { getByTestId } = render(<FNIListtopRight />);
+    const FniListTopRight = wrappedWithTheme(
+      <FileNumbInputListPlacement dossiers={dossiers} listPlacement="topRight" />
+    );
+    const { getByTestId } = render(<FniListTopRight />);
     expect(getByTestId('epo-file-number-input')).toMatchSnapshot();
   });
 
@@ -481,8 +500,8 @@ describe('File Input styles', () => {
     const searchFile: HTMLElement = screen.getByLabelText('Enter number');
     expect(searchFile).toBeDefined();
 
-    act(() => {
-      fireEvent.change(searchFile, { target: { value: 'ep' } });
+    await act(async () => {
+      await userEvent.type(searchFile, 'ep');
     });
 
     await screen.findAllByTestId('epo-fileinput-recent-list');
@@ -591,62 +610,71 @@ describe('File Input w/ Context Menu', () => {
     expect(screen.getByTestId('epo-file-input-context-menu')).toBeInTheDocument();
   });
 
-  test('should open the context menu on button click', () => {
+  test('should open the context menu on button click', async () => {
     render(<FileNumberInputContextMenu items={items} size="small" disabled={false} />);
-    fireEvent.click(screen.getByTestId('epo-file-input-context-menu'));
+    await userEvent.click(screen.getByTestId('epo-file-input-context-menu'));
     expect(screen.getByRole('list')).toBeInTheDocument();
   });
 
-  test('should close the context menu on button click', () => {
+  test('should close the context menu on button click', async () => {
     render(<FileNumberInputContextMenu items={items} size="small" disabled={false} />);
-    fireEvent.click(screen.getByTestId('epo-file-input-context-menu'));
+    await act(async () => {
+      await userEvent.click(screen.getByTestId('epo-file-input-context-menu'));
+    });
 
     expect(screen.getByRole('list')).toBeInTheDocument();
-    fireEvent.click(screen.getByTestId('epo-file-input-context-menu'));
+
+    await act(async () => {
+      await userEvent.click(screen.getByTestId('epo-file-input-context-menu'));
+    });
+
+    await waitForElementToBeRemoved(() => screen.queryByRole('list'));
 
     expect(screen.queryByRole('list')).not.toBeInTheDocument();
   });
 
-  test('should call onItemSelect when an enabled item is clicked', () => {
+  test('should call onItemSelect when an enabled item is clicked', async () => {
     render(<FileNumberInputContextMenu items={items} size="small" disabled={false} />);
-    fireEvent.click(screen.getByTestId('epo-file-input-context-menu'));
-    act(() => {
-      fireEvent.click(screen.getByText('Item 1'));
+    await userEvent.click(screen.getByTestId('epo-file-input-context-menu'));
+    await act(async () => {
+      await userEvent.click(screen.getByText('Item 1'));
     });
     expect(items[0].onItemSelect).toHaveBeenCalledTimes(1);
   });
 
-  test('should not call onItemSelect when a disabled item is clicked', () => {
+  test('should not call onItemSelect when a disabled item is clicked', async () => {
     render(<FileNumberInputContextMenu items={items} size="small" disabled={false} />);
-    fireEvent.click(screen.getByTestId('epo-file-input-context-menu'));
-    act(() => {
-      fireEvent.click(screen.getByText('Item 3'));
+    await userEvent.click(screen.getByTestId('epo-file-input-context-menu'));
+    await act(async () => {
+      await userEvent.click(screen.getByText('Item 3'));
     });
     expect(items[1].onItemSelect).not.toHaveBeenCalled();
   });
 
-  xtest('should open the link when an item with href is clicked', async () => {
+  test.skip('should open the link when an item with href is clicked', async () => {
     const openMock = jest.spyOn(window, 'open').mockImplementation();
 
     render(<FileNumberInputContextMenu items={items} size="small" disabled={false} />);
-    await fireEvent.click(screen.getByTestId('epo-file-input-context-menu'));
+    await userEvent.click(screen.getByTestId('epo-file-input-context-menu'));
 
     await userEvent.click(screen.getByText('Item 3'));
     expect(openMock).toHaveBeenCalled();
   });
 
-  test('should navigate through the menu using arrow keys', () => {
+  test('should navigate through the menu using arrow keys', async () => {
     render(<FileNumberInputContextMenu items={items} size="small" disabled={false} />);
-    fireEvent.click(screen.getByTestId('epo-file-input-context-menu'));
+    await act(async () => {
+      await userEvent.click(screen.getByTestId('epo-file-input-context-menu'));
+    });
 
-    act(() => {
-      fireEvent.keyDown(screen.getByTestId('epo-file-input-context-menu'), { key: 'ArrowDown', code: 'ArrowDown' });
+    await act(async () => {
+      await userEvent.type(screen.getByTestId('epo-file-input-context-menu'), '[ArrowDown]');
     });
 
     expect(screen.getByText('Item 1')).toHaveStyle('background-color: var(--epods--color-bg-active)');
 
-    act(() => {
-      fireEvent.keyDown(screen.getByTestId('epo-file-input-context-menu'), { key: 'ArrowDown', code: 'ArrowDown' });
+    await act(async () => {
+      await userEvent.type(screen.getByTestId('epo-file-input-context-menu'), '[ArrowDown]');
     });
 
     expect(screen.getByText('Item 2')).toHaveStyle('background-color: var(--epods--color-bg-active)');

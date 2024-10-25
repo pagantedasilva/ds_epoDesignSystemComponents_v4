@@ -45,7 +45,7 @@ export const SidebarMenuItem = (props: SidebarMenuItemProps) => {
         mountNode={mountRef.current}
         onEsc={() => {
           setIsOpened(false);
-          setIsFocused(Math.random()); // TODO: experimental
+          setIsFocused(Date.now()); // TODO: experimental
         }}
       >
         <div>

@@ -258,6 +258,7 @@ export const SidebarSplitItem: ComponentWithAs<any, SidebarItemProps> = ({
               disabled={disabled}
               iconBefore="navigate_next"
               size={'mini'}
+              aria-label="navigate next"
               overrides={{
                 BaseButton: {
                   style: {

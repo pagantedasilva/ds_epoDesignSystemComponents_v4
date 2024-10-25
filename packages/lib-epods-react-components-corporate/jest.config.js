@@ -21,7 +21,7 @@ module.exports = {
     '^.+\\.(css|less|scss)$': 'identity-obj-proxy',
     '^src/(.*)$': '<rootDir>/src/$1',
   },
-  setupFilesAfterEnv: ['<rootDir>/setupTests.ts'],
+  setupFilesAfterEnv: ['./setup-jest.js'],
   collectCoverageFrom: [
     'src/Components/**',
     /**
