@@ -11,7 +11,6 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
   const HTMLAttrs = getHTMLAttributes(props);
   const { overrides, size = 'default', ...rest } = props;
 
-  console.log('props en la view de input', {props});
   const _iconSize =
     props.size === 'large' ? 'var(--epods--button-large-icon-size)' : 'var(--epods--button-default-icon-size)';
 
