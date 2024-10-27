@@ -178,7 +178,6 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
   useEffect(() => {
     if (isError || autofocus) {
       inputRef.current?.focus();
-      // setInputFocused(true);
     }
   }, [isError, autofocus]);
 
