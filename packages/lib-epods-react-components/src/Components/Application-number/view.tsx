@@ -154,7 +154,6 @@ function ViewLocal(props: IDummyProps) {
           onClick={() => writeToClipboard(labelApplicationNumber, APPLICATION_NUMBER_TAG)}
         >
           {isPhaseDisplayed && (
-            // <Tooltip content={phaseTooltip} placement="top">
             <button
               className={phaseCssRules}
               data-testid="epo-phase-application-number"
@@ -164,7 +163,6 @@ function ViewLocal(props: IDummyProps) {
             >
               {codePhase}
             </button>
-            // </Tooltip>
           )}
           <Tooltip content="Click to copy the number" placement="top">
             <button
@@ -177,7 +175,6 @@ function ViewLocal(props: IDummyProps) {
             </button>
           </Tooltip>
           {language && (
-            // <Tooltip content="Procedural language" placement="top">
             <button
               className={css(applicationLanguageStyle(procedureCode, theme))}
               data-epo={`epo-language-application-number-${meta.version}`}
@@ -187,7 +184,6 @@ function ViewLocal(props: IDummyProps) {
             >
               {language}
             </button>
-            // </Tooltip>
           )}
         </div>
         <span ref={ref}></span>

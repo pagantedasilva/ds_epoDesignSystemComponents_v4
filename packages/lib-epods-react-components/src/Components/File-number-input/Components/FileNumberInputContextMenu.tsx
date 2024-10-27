@@ -208,7 +208,6 @@ const FileNumberInputContextMenu = forwardRef((props: { items: any; size: string
             isSelected={isContextMenuOpen}
             aria-label="More actions"
             aria-disabled={true}
-            // disabled={disabled}
             size={buttonSize}
             className={
               `force-square-height-based ml-xs ` +
