@@ -105,3 +105,14 @@ export const getBaseButtonStyle = (isHoverActive): StyleObject => {
     },
   };
 };
+
+export const getLisItemStyle = ({ size, index, highlightedIndex }): StyleObject => {
+  return {
+    backgroundColor: highlightedIndex === index ? 'var(--epods--color-bg-active)' : 'transparent',
+    ...cssStyleBySize(size),
+    ...itemFileNumberInputStyling,
+    cursor: 'pointer',
+    outline: '1px solid transparent',
+    outlineOffset: '-1px',
+  };
+};

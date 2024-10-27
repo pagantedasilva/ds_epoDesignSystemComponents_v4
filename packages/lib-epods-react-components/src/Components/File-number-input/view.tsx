@@ -14,10 +14,10 @@ import { Input } from '../Input';
 
 import { ArrowForward } from '../../Icons/ArrowForward';
 
-import { IDummyProps } from './types';
+import { IDummyProps, PopoverMenuRef } from './types';
 
-import { focusRingOutline, focusRingInset, focusRingNoGap } from '../../Themes/base/focusRing';
-import { borderColor, borderRadius } from '../../Utilities/utils/Theming';
+import { focusRingOutline } from '../../Themes/base/focusRing';
+import { borderRadius } from '../../Utilities/utils/Theming';
 import {
   borderRadiusContainer,
   containerMaxWithBySize,
@@ -130,8 +130,7 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
   const spanRef = useRef<any>(null);
   const inputRef = useRef<HTMLInputElement>(null);
   const listRef = useRef<HTMLUListElement>(null);
-
-  console.warn('DS library - File-number-input - do not use inputWidth and size in the same time');
+  const moreActionsPopoverRef = useRef<PopoverMenuRef>(null);
 
   /**
    * All these for props changes
@@ -183,13 +182,6 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
     }
   }, [isError, autofocus]);
 
-  // const containerFocusStyle = isInputFocused
-  //   ? {
-  //       ...focusRingOutline,
-  //       ...borderRadius('var(--epods--border-radius)'),
-  //     }
-  //   : {};
-
   const containerFocusStyle = {
     ...focusRingOutline,
     ...borderRadius('var(--epods--border-radius)'),
@@ -225,6 +217,10 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
      */
     if (!isListOpen) {
       setIsListOpen(() => {
+        if (moreActionsPopoverRef.current !== null) {
+          moreActionsPopoverRef.current.closeMoreActionsPopover();
+        }
+
         if (!inputValue) {
           if (dossiers.length <= 0) {
             return false;
@@ -249,10 +245,19 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
     if (inputValue && onInputSelect) {
       onInputSelect(inputValue);
       inputRef.current?.blur();
-      // setInputFocused(false);
       setIsFilteringOn(false);
       setTypedString('');
       setNoOfTyping(0);
+    }
+  };
+
+  const onClosePopoverList = () => {
+    setIsListOpen(false);
+    setInputValue(previousValue);
+    setFilteredDossiers(initialDossiers);
+    setTypedString('');
+    if (onListClose) {
+      onListClose();
     }
   };
 
@@ -277,7 +282,7 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
     return isKeyPressed(event, 'ArrowUp') || isKeyPressed(event, 'ArrowDown');
   }, []);
 
-  console.log('inputWidth', inputWidth);
+  console.log('isContextMenuButtonDisabled', isContextMenuButtonDisabled);
 
   return (
     <FormControl
@@ -293,8 +298,11 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
           style: () => {
             return {
               marginBottom: '0px',
+              /**
+               * The input is variable. We need to increase the width in case of context menu disabled
+               */
+              // width: !enableContextMenu ? `calc(${computedInput} - 30px)` : computedInput,
               width: inputWidth || containerMaxWithBySize(size),
-              border: 'solid red 1px',
             };
           },
         },
@@ -338,24 +346,8 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
           isOpen={isListOpen}
           popoverMargin={8}
           size={size}
-          onClickOutside={() => {
-            setIsListOpen(false);
-            setInputValue(previousValue);
-            setFilteredDossiers(initialDossiers);
-            setTypedString('');
-            if (onListClose) {
-              onListClose();
-            }
-          }}
-          onEsc={() => {
-            setIsListOpen(false);
-            setInputValue(previousValue);
-            setFilteredDossiers(initialDossiers);
-            setTypedString('');
-            if (onListClose) {
-              onListClose();
-            }
-          }}
+          onClickOutside={onClosePopoverList}
+          onEsc={onClosePopoverList}
           inverted
           content={() => (
             <ul
@@ -630,6 +622,7 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
               <Button
                 tabIndex={-1}
                 aria-label={actionButtonTooltip}
+                aria-expanded={isListOpen}
                 // There is an issue with the square buttons for mini and compact size.
                 // e.g. It has to be applied force-square-height-based class
                 // Only default size has a squared shape.
@@ -676,6 +669,7 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
             items={contextMenuItems}
             size={size}
             disabled={isError || isContextMenuButtonDisabled}
+            ref={moreActionsPopoverRef}
           />
         )}
       </div>

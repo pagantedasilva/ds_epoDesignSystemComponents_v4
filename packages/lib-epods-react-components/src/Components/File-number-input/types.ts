@@ -182,3 +182,7 @@ export interface IDummyOwnProps {}
 export interface IHandlers {
   // onChangeHandler: SelectProps['onChange'];
 }
+
+export interface PopoverMenuRef {
+  closeMoreActionsPopover: () => void;
+}
