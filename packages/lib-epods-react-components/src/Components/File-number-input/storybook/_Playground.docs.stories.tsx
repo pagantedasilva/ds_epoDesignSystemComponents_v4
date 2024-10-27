@@ -71,9 +71,8 @@ export const PlaygroundLite = ({ ...args }: FileNumberInputProps) => {
           setResult(item + ' was selected by clicking on action button');
           setdValue('');
         }}
-        enableContextMenu
+        // enableContextMenu
         contextMenuItems={menuItems}
-        // inputWidth="499px"
         // size="compact"
       />
       <div>{result ? <p className="ml-m">{result}</p> : null}</div>
