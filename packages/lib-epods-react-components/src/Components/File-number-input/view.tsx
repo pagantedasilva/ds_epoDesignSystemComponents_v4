@@ -282,8 +282,6 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
     return isKeyPressed(event, 'ArrowUp') || isKeyPressed(event, 'ArrowDown');
   }, []);
 
-  console.log('isContextMenuButtonDisabled', isContextMenuButtonDisabled);
-
   return (
     <FormControl
       className={css({ margin: '0px' })}
@@ -301,7 +299,6 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
               /**
                * The input is variable. We need to increase the width in case of context menu disabled
                */
-              // width: !enableContextMenu ? `calc(${computedInput} - 30px)` : computedInput,
               width: inputWidth || containerMaxWithBySize(size),
             };
           },
