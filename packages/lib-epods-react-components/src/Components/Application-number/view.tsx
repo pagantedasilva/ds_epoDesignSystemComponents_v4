@@ -154,15 +154,17 @@ function ViewLocal(props: IDummyProps) {
           onClick={() => writeToClipboard(labelApplicationNumber, APPLICATION_NUMBER_TAG)}
         >
           {isPhaseDisplayed && (
-            <button
-              className={phaseCssRules}
-              data-testid="epo-phase-application-number"
-              data-epo={`epo-phase-application-number-${meta.version}`}
-              {...restPhaseProps}
-              tabIndex={-1}
-            >
-              {codePhase}
-            </button>
+            <Tooltip content={phaseTooltip} placement="top">
+              <button
+                className={phaseCssRules}
+                data-testid="epo-phase-application-number"
+                data-epo={`epo-phase-application-number-${meta.version}`}
+                {...restPhaseProps}
+                tabIndex={-1}
+              >
+                {codePhase}
+              </button>
+            </Tooltip>
           )}
           <Tooltip content="Click to copy the number" placement="top">
             <button
@@ -175,15 +177,17 @@ function ViewLocal(props: IDummyProps) {
             </button>
           </Tooltip>
           {language && (
-            <button
-              className={css(applicationLanguageStyle(procedureCode, theme))}
-              data-epo={`epo-language-application-number-${meta.version}`}
-              data-testid="epo-language-application-number"
-              {...restLanguageProps}
-              tabIndex={-1}
-            >
-              {language}
-            </button>
+            <Tooltip content="Procedural language" placement="top">
+              <button
+                className={css(applicationLanguageStyle(procedureCode, theme))}
+                data-epo={`epo-language-application-number-${meta.version}`}
+                data-testid="epo-language-application-number"
+                {...restLanguageProps}
+                tabIndex={-1}
+              >
+                {language}
+              </button>
+            </Tooltip>
           )}
         </div>
         <span ref={ref}></span>
