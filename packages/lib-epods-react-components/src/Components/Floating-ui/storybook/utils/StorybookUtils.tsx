@@ -74,7 +74,7 @@ export const generateNestedList = (depth, numItems, contentGenerator) => {
 
     return Array.from({ length: numItems }, (_, index) => {
       const content = contentGenerator(level, index);
-      let sublist: any = [];
+      let sublist: any = undefined;
       if (index % 2 === 0 && level < depth) {
         sublist = generateItem(level + 1);
       }
