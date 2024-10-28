@@ -186,38 +186,6 @@ export const argTypes = {
     hide: true,
     defaultValue: 'Warning message',
   },
-  //   size: {
-  //   description: 'Defines the size of the component based on a list of presets',
-  //   table: {
-  //     category: 'Theme and layout',
-  //     type: {
-  //       summary: '"mini" | "compact" | "default"',
-  //     },
-  //     defaultValue: {
-  //       summary: 'default',
-  //     },
-  //   },
-  //   control: {
-  //     type: 'select',
-  //     options: ['mini', 'compact', 'default'],
-  //   },
-  //   defaultValue: 'default',
-  // },
-
-  // clearable: {
-  //   description: 'If true, a clear input icon button is added',
-  //   table: {
-  //     category: 'Theme and layout',
-  //     type: {
-  //       summary: 'Boolean',
-  //     },
-  //     defaultValue: {
-  //       summary: false,
-  //     },
-  //   },
-  //   defaultValue: false,
-  //   control: { type: 'boolean' },
-  // },
   disableClearTooltip: {
     description: 'Clear tooltip is not displayed',
     table: {

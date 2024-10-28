@@ -12,3 +12,8 @@
 	--epods--calendar-day-foreground-selected-highlighted: var(--epods--color-text-primary);
 	--epods--calendar-day-today-border: var(--epods--color-corporate-cool-grey-15);
 }
+
+[epo-theme='corporate'],
+:root [epo-theme='corporate'] {
+	--epods--datepicker-icon-color: var(--epods--color-corporate-cool-grey-15);
+}
