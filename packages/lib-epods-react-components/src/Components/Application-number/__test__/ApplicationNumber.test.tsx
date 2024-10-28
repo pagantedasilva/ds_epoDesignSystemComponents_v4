@@ -6,6 +6,7 @@ import { ApplicationNumber } from '../';
 import { isPhaseValid, phaseChar } from '../utils';
 import userEvent from '@testing-library/user-event';
 import { TPhaseTypes } from '../types';
+import { View } from '../view';
 
 describe('ApplicationNumber component', () => {
   const ApplicationNumberWithThemeDefault = wrappedWithTheme(
