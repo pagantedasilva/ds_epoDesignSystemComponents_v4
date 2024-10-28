@@ -6,13 +6,13 @@ import { IDummyProps, TSize } from './types';
 import { StyleObject } from 'styletron-standard';
 
 const LinkFontSizes: { [key: string]: string } = {
-  default: 'inherit',
+  default: 'var(--epods--link-default-font-size)',
   compact: 'var(--epods--link-compact-font-size)',
   mini: 'var(--epods--link-mini-font-size)',
 };
 
 const LinkLineHeightSizes: { [key: string]: string } = {
-  default: 'inherit',
+  default: 'var(--epods--link-default-line-height)',
   compact: 'var(--epods--link-compact-line-height)',
   mini: 'var(--epods--link-mini-line-height)',
 };
@@ -41,15 +41,15 @@ export const linkStyles = ({
 }): StyleObject => {
   return {
     textDecoration: 'none',
-    fontFamily: 'var(--epods--font-base)',
-    fontWeight: 'normal',
+    fontFamily: 'var(--epods--link-font-family)',
+    fontWeight: 'var(--epods--font-weight)',
     fontSize: getFontSize(size),
     lineHeight: getLineHeight(size),
     cursor: disabled ? 'not-allowed' : 'pointer',
     ...borderRadius('0px'),
     borderTopWidth: '0px',
     borderRightWidth: '0px',
-    borderBottomWidth: '1px',
+    borderBottomWidth: 'var(--epods--link-border-bottom-width)',
     borderLeftWidth: '0px',
     paddingRight: '0',
     paddingLeft: '0',
@@ -80,17 +80,17 @@ export const linkStyles = ({
 
 export const StyledLink = styled<'a', IDummyProps, typeof Theme>('a', ({ disabled, $theme, size = 'default' }) => ({
   textDecoration: 'none',
-  fontFamily: 'var(--epods--font-base)',
-  fontWeight: 'normal',
+  fontFamily: 'var(--epods--link-font-family)',
   fontSize: getFontSize(size),
+  fontWeight: 'normal',
   lineHeight: getLineHeight(size),
   cursor: disabled ? 'not-allowed' : 'pointer',
-  borderBottomWidth: '1px',
+  borderBottomWidth: 'var(--epods--link-border-bottom-width)',
   borderBottomStyle: 'solid',
   borderBottomColor: 'transparent',
   color: disabled ? $theme.link.linkDisabled : $theme.colors.linkText,
   ':hover': {
-    borderBottomWidth: '1px',
+    borderBottomWidth: 'var(--epods--link-border-bottom-width)',
     color: disabled ? $theme.link.linkDisabled : $theme.colors.linkHover,
     borderBottomColor: 'unset',
     textDecoration: 'none',
@@ -113,6 +113,7 @@ export const iconStyles = (
   propsStyles?: StyleObject
 ) => ({
   fontSize: getFontSize(size),
+  fontWeight: 'normal',
   lineHeight: getLineHeight(size),
   verticalAlign: 'sub',
   color: disabled ? theme.link.linkDisabled : theme.colors.linkText,

@@ -33,9 +33,9 @@ export const popoverArrow = () => {
 export const popOverBodyStyle = () => {
   return {
     zIndex: 100,
-    marginTop: 'var(--epods--space-inset-s)',
-    boxShadow: 'var(--epods--box-shadow-third-bottom)',
-    ...borderRadius('var(--epods--border-radius)'),
+    marginTop: 'var(--epods--dropdown-button-margin-top)',
+    boxShadow: 'var(--epods--dropdown-button-box-shadow)',
+    ...borderRadius('var(--epods--dropdown-button-border-radius)'),
     ...borderWidth('var(--epods--border-width)'),
     borderStyle: 'solid',
     ...borderColor('var(--epods--color-border-light)'),
