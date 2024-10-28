@@ -56,7 +56,6 @@ export const Playground = ({ error, disabled, ...args }: DropdownProps) => {
       >
         <Dropdown
           {...args}
-          size="dense"
           error={error}
           className={css({ maxWidth: '324px' })}
           id="epo-dropdown-97586"
