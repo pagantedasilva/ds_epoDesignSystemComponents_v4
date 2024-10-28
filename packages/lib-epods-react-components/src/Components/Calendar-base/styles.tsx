@@ -16,7 +16,6 @@ export const WeekdayHeaderStyles = () => {
     paddingTop: '0',
     paddingBottom: '0',
     lineHeight: 'var(--epods--line-height-p)',
-    // backgroundColor: 'var(--epods--color-bg-heading)',
     backgroundColor: 'var(--epods--calendar-header-background)',
   };
 };

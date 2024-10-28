@@ -16,8 +16,7 @@ const InputIcon = ({ size = 'small', icon }: { size?: string; icon?: string }) =
     <MIcon
       icon={icon}
       size={_iconSize}
-      // color='var(--epods--color-text-primary)'
-      color='var(--epods--datepicker-icon-color)'
+      color='var(--epods--datepicker-icon-color)' // In neutral should be var(--epods--color-text-primary)
       className={css({
         marginRight: 'var(--epods--space-inset-negative-xs2)',
         display: 'block',
