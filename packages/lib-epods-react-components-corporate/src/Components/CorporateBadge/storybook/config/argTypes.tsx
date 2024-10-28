@@ -13,6 +13,7 @@ export const argTypes = {
       category: 'Content',
     },
     control: { type: 'text' },
+    defaultValue: ''
   },
   size: {
     table: { disable: true },

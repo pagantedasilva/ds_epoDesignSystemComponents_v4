@@ -1,39 +1,42 @@
 /* Feedback */
 [epo-theme='corporate'] [data-epo='epo-feedback-#{$version}'],
 [epo-theme='corporate'] ::part(epo-feedback-#{$version}) {
-	--epods--feedback-height: 38px;
-	--epods--feedback-body-padding-topBottom: var(--epods--space-inset-s);
-	--epods--feedback-body-padding-rightLeft: var(--epods--space-inset-s2);
-	--epods--feedback-title-margin: var(--epods--space-inset-xs2);
-	--epods--feedback-link-padding-left: var(--epods--space-inset-l);
-	--epods--feedback-link-padding-right: var(--epods--space-inset-s2);
-	--epods--feedback-text-line-height: var(--epods--line-height-p);
-	--epods--feedback-text-font-size: var(--epods--font-size-c5s);
-	--epods--feedback-static-text-line-height: 24px;
-	--epods--feedback-border-width-top: 0px;
-	--epods--feedback-border-width-right: 0px;
-	--epods--feedback-border-width-bottom: 0px;
-	--epods--feedback-border-width-left: 0px;
-	--epods--feedback-border-color-neutral: var(--epods--color-corporate-cool-grey-78);
-	--epods--feedback-border-color-info: var(--epods--color-corporate-cool-grey-78);
-	--epods--feedback-border-color-warning: var(--epods--color-corporate-cool-grey-78);
-	--epods--feedback-border-color-error: var(--epods--color-corporate-cool-grey-78);
-	--epods--feedback-border-color-success: var(--epods--color-corporate-cool-grey-78);
+  --epods--feedback-height: 38px;
+  --epods--feedback-body-padding-topBottom: var(--epods--space-inset-s);
+  --epods--feedback-body-padding-rightLeft: var(--epods--space-inset-s2);
+  --epods--feedback-title-margin: var(--epods--space-inset-xs2);
+  --epods--feedback-link-padding-left: var(--epods--space-inset-l);
+  --epods--feedback-link-padding-right: var(--epods--space-inset-s2);
+  --epods--feedback-text-line-height: var(--epods--line-height-p);
+  --epods--feedback-text-font-size: var(--epods--font-size-c5s);
+  --epods--feedback-static-text-line-height: 24px;
+  --epods--feedback-border-width-top: 0px;
+  --epods--feedback-border-width-right: 0px;
+  --epods--feedback-border-width-bottom: 0px;
+  --epods--feedback-border-width-left: 0px;
+  --epods--feedback-border-color-neutral: var(--epods--color-corporate-cool-grey-78);
+  --epods--feedback-border-color-info: var(--epods--color-corporate-cool-grey-78);
+  --epods--feedback-border-color-warning: var(--epods--color-corporate-cool-grey-78);
+  --epods--feedback-border-color-error: var(--epods--color-corporate-cool-grey-78);
+  --epods--feedback-border-color-success: var(--epods--color-corporate-cool-grey-78);
 
-	--epods--feedback-shadow: none;
+  --epods--feedback-shadow: none;
 
-	@media screen and (min-width: $epo-laptop-xl2) {
-		--epods--feedback-height: 40px;
-	}
+  --epods--feedback-link-font-weight: 800;
 
-	--epods--feedback-icon-size: 24px;
-	
-	--epods--feedback-title-diaplay-mode: block;
-	--epods--feedback-align-items: start;
 
-	--epods--feddback-border-radius: 4px;
+  @media screen and (min-width: $epo-laptop-xl2) {
+    --epods--feedback-height: 40px;
+  }
 
-/* 	--epods--feddback-border-info: var(--epods--color-signal-info-border);
+  --epods--feedback-icon-size: 24px;
+
+  --epods--feedback-title-diaplay-mode: block;
+  --epods--feedback-align-items: start;
+
+  --epods--feddback-border-radius: 4px;
+
+  /* 	--epods--feddback-border-info: var(--epods--color-signal-info-border);
 	--epods--feddback-bg-info: var(--epods--color-signal-info-bg);
 	--epods--feddback-icon-info: var(--epods--color-signal-info-icon);
 	--epods--feddback-text-info: var(--epods--color-text-primary);
