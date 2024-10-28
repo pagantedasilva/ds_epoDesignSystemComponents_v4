@@ -3,7 +3,7 @@ import { useState } from 'react';
 import { FloatingDropdownMenu } from '../index';
 import { useStyletron } from 'styletron-react';
 import { Button, FormControl, Icon, Input } from '../..';
-import { generateTagDrawerItems, DecorativeDrawer } from './utils/StorybookUtils';
+import { generateTagDrawerItems, DecorativeDrawer, containerStyles } from './utils/StorybookUtils';
 import { UseListNavigationProps } from '@floating-ui/react';
 
 export default {
@@ -78,14 +78,6 @@ export const UseListNavigation = () => {
       </div>
     );
   };
-
-  const containerStyles = {
-    maxWidth: '280px',
-    height: '180px',
-    display: 'flex',
-    flexDirection: 'column',
-    justifyContent: 'space-between',
-  }
 
   return (
     <div className={css({ display: 'flex', flexDirection: 'row', gap: '4px' })}>

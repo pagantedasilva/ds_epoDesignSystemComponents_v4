@@ -3,7 +3,7 @@ import { MultiLevelMenuItem } from './viewMultiLevelMenuItem';
 import { SingleLevelMenuItem } from './viewSingleLevelMenuItem';
 import { PopoverSeparator } from './Components/PopoverListItem';
 import { contextMenuRootStyle } from './styles';
-import { IMenuContext, IFloatingDropdownMenuOverrides } from './types';
+import { IMenuContext, IFloatingDropdownMenuOverrides, IFloatingListOverrides } from './types';
 
 export const MenuContext = React.createContext<IMenuContext>({
   getItemProps: () => ({}),
@@ -38,19 +38,54 @@ export const FloatingDropdownMenu = (props: IFloatingDropdownMenuOverrides) => {
 };
 
 export const FloatingContextMenu = (props: any) => {
-  const { items, onClick, menuProps, closeContextMenu } = props;
+  const { items, onClick, menuProps, closeContextMenu, overrides } = props;
 
   if (!menuProps.visible) return null;
 
+  const contextValue = {
+    getItemProps: () => ({}),
+    activeIndex: null,
+    setActiveIndex: () => { },
+    setHasFocusInside: () => { },
+    isOpen: false,
+    overrides
+  };
+
   return (
-    <div
-      ref={menuProps.ref}
-      style={contextMenuRootStyle(menuProps)}
+    <MenuContext.Provider
+      value={contextValue}
     >
-      <MultiLevelMenuItem label="" closeContextMenu={closeContextMenu}>
-        <RecursiveSubMenu items={items} onClick={onClick} />
-      </MultiLevelMenuItem>
-    </div>
+      <div
+        ref={menuProps.ref}
+        style={contextMenuRootStyle(menuProps)}
+      >
+        <MultiLevelMenuItem label="" closeContextMenu={closeContextMenu}>
+          <RecursiveSubMenu items={items} onClick={onClick} />
+        </MultiLevelMenuItem>
+      </div>
+    </MenuContext.Provider>
+  );
+};
+
+export const FloatingListMenu = (props: IFloatingListOverrides) => {
+  const { items, onClick, overrides } = props;
+  const contextValue = {
+    getItemProps: () => ({}),
+    activeIndex: null,
+    setActiveIndex: () => { },
+    setHasFocusInside: () => { },
+    isOpen: false,
+    standaloneList: true,
+    overrides,
+  };
+
+  return (
+    <MenuContext.Provider
+      value={contextValue}
+    >
+      <RecursiveSubMenu items={items} onClick={onClick} />
+    </MenuContext.Provider>
+
   );
 };
 

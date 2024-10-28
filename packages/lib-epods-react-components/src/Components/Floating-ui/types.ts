@@ -28,6 +28,7 @@ export interface IMenuContext {
   setActiveIndex: React.Dispatch<React.SetStateAction<number | null>>;
   setHasFocusInside: React.Dispatch<React.SetStateAction<boolean>>;
   isOpen: boolean;
+  standaloneList?: boolean;
   overrides?: IFloatingOverrides;
 }
 
@@ -56,6 +57,12 @@ export interface IFloatingOverrides {
 export interface IFloatingDropdownMenuOverrides {
   items: any[];
   buttonComponent: any;
+  onClick: (item: any) => void;
+  overrides?: IFloatingOverrides;
+}
+
+export interface IFloatingListOverrides {
+  items: any[];
   onClick: (item: any) => void;
   overrides?: IFloatingOverrides;
 }
