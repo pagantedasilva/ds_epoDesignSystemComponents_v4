@@ -24,7 +24,7 @@ const onlyIcon = (childrenText: any, initProps: any) => {
 export const buttonBaseStyle = (_props: any) => {
   return {
     ...marginSize('0', '0', '0', '0'),
-    fontFamily: 'var(--epods--button-font-family-weight)',
+    fontFamily: 'var(--epods--button-font-family)',
     fontWeight: '100',
     width: 'auto',
     verticalAlign: 'middle',
@@ -42,7 +42,7 @@ export const buttonBaseStyle = (_props: any) => {
 export const buttonSizes = (props: ButtonProps, initProps: any, childrenText: any) => {
   const { size = 'default' } = props;
   return {
-    fontFamily: 'var(--epods--button-font-family-weight)',
+    fontFamily: 'var(--epods--button-font-family)',
     fontWeight: '100',
     fontSize: 'var(--epods--button-' + size + '-font-size)',
     lineHeight: 'var(--epods--button-' + size + '-line-height)',
