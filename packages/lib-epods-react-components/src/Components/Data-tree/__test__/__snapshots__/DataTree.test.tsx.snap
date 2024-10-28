@@ -289,7 +289,7 @@ exports[`DataTree component is rendered 1`] = `
               class=""
             >
               <span
-                class="epo_fp epo_fq epo_fr epo_fs epo_ft epo_fu epo_fv epo_fw epo_fx epo_fy epo_fz epo_g0 epo_g1 epo_g2 epo_g3 epo_co epo_bg epo_g4 epo_g5 epo_g6 epo_g7 epo_g8"
+                class="epo_fq epo_fr epo_fs epo_ft epo_fu epo_fv epo_fw epo_fx epo_fy epo_fz epo_g0 epo_g1 epo_g2 epo_dd epo_g3 epo_co epo_bg epo_g4 epo_g5 epo_g6 epo_g7 epo_g8"
                 data-epo="epo-badge-30x"
               >
                 Badge 1
@@ -363,7 +363,7 @@ exports[`DataTree component is rendered 1`] = `
               class=""
             >
               <span
-                class="epo_fp epo_fq epo_fr epo_fs epo_ft epo_fu epo_fv epo_fw epo_fx epo_fy epo_fz epo_g0 epo_g1 epo_g2 epo_g3 epo_co epo_bg epo_g4 epo_g5 epo_g6 epo_g7 epo_g8"
+                class="epo_fq epo_fr epo_fs epo_ft epo_fu epo_fv epo_fw epo_fx epo_fy epo_fz epo_g0 epo_g1 epo_g2 epo_dd epo_g3 epo_co epo_bg epo_g4 epo_g5 epo_g6 epo_g7 epo_g8"
                 data-epo="epo-badge-30x"
               >
                 Badge 2
@@ -437,7 +437,7 @@ exports[`DataTree component is rendered 1`] = `
               class=""
             >
               <span
-                class="epo_fp epo_fq epo_fr epo_fs epo_ft epo_fu epo_fv epo_fw epo_fx epo_fy epo_fz epo_g0 epo_g1 epo_g2 epo_g3 epo_co epo_bg epo_g4 epo_g5 epo_g6 epo_g7 epo_g8"
+                class="epo_fq epo_fr epo_fs epo_ft epo_fu epo_fv epo_fw epo_fx epo_fy epo_fz epo_g0 epo_g1 epo_g2 epo_dd epo_g3 epo_co epo_bg epo_g4 epo_g5 epo_g6 epo_g7 epo_g8"
                 data-epo="epo-badge-30x"
               >
                 Badge 3
@@ -511,7 +511,7 @@ exports[`DataTree component is rendered 1`] = `
               class=""
             >
               <span
-                class="epo_fp epo_fq epo_fr epo_fs epo_ft epo_fu epo_fv epo_fw epo_fx epo_fy epo_fz epo_g0 epo_g1 epo_g2 epo_g3 epo_co epo_bg epo_g4 epo_g5 epo_g6 epo_g7 epo_g8"
+                class="epo_fq epo_fr epo_fs epo_ft epo_fu epo_fv epo_fw epo_fx epo_fy epo_fz epo_g0 epo_g1 epo_g2 epo_dd epo_g3 epo_co epo_bg epo_g4 epo_g5 epo_g6 epo_g7 epo_g8"
                 data-epo="epo-badge-30x"
               >
                 Badge
