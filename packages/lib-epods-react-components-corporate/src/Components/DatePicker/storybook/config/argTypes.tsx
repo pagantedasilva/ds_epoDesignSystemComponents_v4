@@ -173,18 +173,11 @@ export const argTypes = {
       disable: true,
     },
   },
-  // position: {
-  //   table: { category: 'Theming and layout', disable: false },
-  //   options: ['left', 'right'],
-  //   description: 'Controls how to position the label.',
-  //   control: { type: 'select', options: ['left', 'right'] },
-  //   defaultValue: 'left',
-  // },
   labelText: {
     table: { category: 'Content', disable: true },
     description: 'Content of the label',
     control: { type: 'text' },
-    hide: true,
+    defaultValue: 'Label text'
   },
   warningMessage: {
     table: { category: 'Content', disable: true },
