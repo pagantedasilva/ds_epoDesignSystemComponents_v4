@@ -319,6 +319,7 @@ describe('File Input component', () => {
     await act(async () => {
       await userEvent.keyboard('[Tab]');
     });
+
     await waitFor(() => {
       expect(screen.queryAllByRole('listitem')).toHaveLength(0);
     });

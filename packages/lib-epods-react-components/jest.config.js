@@ -52,12 +52,14 @@ const config = {
     '/src/Components/Patterns',
     '/src/Components/Plugins/index.tsx',
     '/src/Components/index.tsx',
+    // Alias Components
+    '/src/Components/List-nested',    
+    '/src/Components/Select',
     // PrimeReact components
     '/src/Components/Column-group',
     '/src/Components/Column',
     '/src/Components/Row',
     // Experimental components
-    '/src/Components/Accordion',
     '/src/Components/AppSwitcher',
     '/src/Components/Drag-and-drop',
     '/src/Components/Drag-and-drop-v2',
@@ -65,8 +67,6 @@ const config = {
     '/src/Components/DrupalWrapper',
     '/src/Components/Editor',
     '/src/Components/Implode',
-    '/src/Components/Item',
-    '/src/Components/ItemList',
   ],
   reporters: [
     'default',
