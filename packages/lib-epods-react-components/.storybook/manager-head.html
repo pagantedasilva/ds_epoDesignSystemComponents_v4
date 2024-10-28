@@ -182,13 +182,24 @@
     font-size: 14px;
   }
 
-  .sidebar-header,
+  <<<<<<< HEAD .sidebar-header,
   div.search-field {
     margin-left: -10px;
     margin-right: -10px;
   }
 
-  div[role='main'] > div {
+  ======= .sidebar-header {
+    margin-left: -10px;
+    margin-right: 10px;
+  }
+
+  div.search-field {
+    margin-left: -10px;
+    margin-right: 10px;
+    max-width: 400px;
+  }
+
+  >>>>>>>af2c95b388b1fdad15c322d6cda264bf9c5a479c div[role='main'] > div {
     box-shadow: none;
     border: 1px solid lightgray;
   }
@@ -215,6 +226,62 @@
     border-radius: 4px;
     text-align: center;
     font-family: system-ui;
+  }
+
+  li.search-result-item {
+    margin-top: 10px;
+  }
+
+  li.search-result-item a {
+    font-size: 16px;
+  }
+
+  li.search-result-item .search-result-item--label > span {
+    font-size: 14px;
+    color: #777;
+  }
+
+  li.search-result-item .search-result-item--label > span span:nth-child(2) {
+    font-weight: 700;
+    font-size: 15px;
+    color: #333;
+  }
+
+  li.search-result-item a svg {
+    opacity: 0;
+  }
+
+  li.search-result-item button {
+    font-size: 16px;
+    color: #333;
+  }
+
+  li.search-result-item a strong,
+  li.search-result-item button strong {
+    font-weight: 400;
+  }
+
+  li.search-result-item a strong mark,
+  li.search-result-item button strong mark {
+    font-weight: 600;
+    color: #333;
+  }
+
+  li.search-result-item button svg {
+    color: transparent;
+    border-width: 2px 2px 0 0;
+    border-style: solid;
+    border-color: black;
+    transform: rotate(45deg);
+    width: 6px;
+    height: 6px;
+    margin-top: 7px;
+    margin-right: 11px;
+    opacity: 0;
+  }
+
+  li.search-result-item:has(button) {
+    display: none;
   }
 </style>
 
