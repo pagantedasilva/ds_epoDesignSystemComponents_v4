@@ -14,8 +14,6 @@ import { borderRadius } from '../../../Utilities/utils/Theming';
 import { cssStyleBySize, itemFileNumberInputStyling } from '../styles';
 import { LayerTooltip } from '../../Layer';
 import { SIZE as ButtonSizeType } from '../../Button/types';
-import { pointerCursor } from 'src/Components/Dossier-input/styles';
-import { cornersOfRectangle } from '@dnd-kit/core/dist/utilities/algorithms/helpers';
 
 const FileNumberInputContextMenu = forwardRef((props: { items: any; size: string; disabled: boolean }, ref) => {
   const popoverRef = React.useRef<any>(null);
