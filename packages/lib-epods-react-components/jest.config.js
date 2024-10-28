@@ -52,6 +52,9 @@ const config = {
     '/src/Components/Patterns',
     '/src/Components/Plugins/index.tsx',
     '/src/Components/index.tsx',
+    // Alias Components
+    '/src/Components/List-nested',    
+    '/src/Components/Select',
     // PrimeReact components
     '/src/Components/Column-group',
     '/src/Components/Column',
