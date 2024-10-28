@@ -16,15 +16,16 @@
     font-size: 62.5%;
   }
 
-  html, body {
+  html,
+  body {
     background: rgb(245 245 245) !important;
   }
-  
-  img[src="./logo_epo.png"] {
-    height: 62px;
-}
 
-button[title="Shortcuts"] {
+  img[src='./logo_epo.png'] {
+    height: 62px;
+  }
+
+  button[title='Shortcuts'] {
     border-radius: 4px;
     background: white;
     color: #333;
@@ -33,7 +34,7 @@ button[title="Shortcuts"] {
     display: flex;
     align-items: center;
     justify-content: center;
-}
+  }
 
   button,
   input,
@@ -117,73 +118,138 @@ button[title="Shortcuts"] {
     background: white;
     font-size: 16px;
     height: 32px;
-}
+  }
 
-svg:has(+ input) path, svg:has(+ input) {
+  svg:has(+ input) path,
+  svg:has(+ input) {
     color: black;
     opacity: 1;
     width: 14px !important;
     height: 14px !important;
     font-weight: bold;
-}
+  }
 
-a.sidebar-item svg, button.sidebar-item svg {
-  width: 0;
-}
+  a.sidebar-item svg,
+  button.sidebar-item svg {
+    width: 0;
+  }
 
-button.sidebar-item > span {
+  button.sidebar-item > span {
     border-left-color: black !important;
     margin-top: 8px;
-}
+  }
 
-div.sidebar-subheading {
+  div.sidebar-subheading {
     border-bottom: 1px solid lightgray;
     margin-top: 24px;
     padding-bottom: 8px;
-}
+  }
 
-div.sidebar-subheading button[data-action="collapse-root"] > span {
-  display: none;
-}
+  div.sidebar-subheading button[data-action='collapse-root'] > span {
+    display: none;
+  }
 
-div.sidebar-subheading button[data-action="collapse-root"] {
+  div.sidebar-subheading button[data-action='collapse-root'] {
     text-transform: none;
     color: black;
     letter-spacing: 0;
     font-size: 20px;
     padding-left: 6px;
     line-height: 24px;
-}
+  }
 
-tbody.docblock-argstable-body * {
+  tbody.docblock-argstable-body * {
     text-transform: none;
     letter-spacing: 0;
     font-size: 14px;
-}
+  }
 
-.sidebar-header, div.search-field {
+  .sidebar-header {
     margin-left: -10px;
-    margin-right: -10px;
-}
+    margin-right: 10px;
+  }
 
-div[role="main"] > div {
+  div.search-field {
+    margin-left: -10px;
+    margin-right: 10px;
+    max-width: 400px;
+  }
+
+  div[role='main'] > div {
     box-shadow: none;
     border: 1px solid lightgray;
-}
+  }
 
-tr[title*="Hide"] span, tr[title*="Show"] span {
+  tr[title*='Hide'] span,
+  tr[title*='Show'] span {
     font-weight: 700;
     color: black;
-}
-tr[title*="Hide"] td, tr[title*="Show"] td {
-  background: rgb(245 245 245) !important;
-}
+  }
+  tr[title*='Hide'] td,
+  tr[title*='Show'] td {
+    background: rgb(245 245 245) !important;
+  }
 
-tr[title*="Hide"] *, tr[title*="Show"] * {
+  tr[title*='Hide'] *,
+  tr[title*='Show'] * {
     cursor: pointer !important;
-}
+  }
 
+  li.search-result-item {
+    margin-top: 10px;
+  }
 
+  li.search-result-item a {
+    font-size: 16px;
+  }
+
+  li.search-result-item .search-result-item--label > span {
+    font-size: 14px;
+    color: #777;
+  }
+
+  li.search-result-item .search-result-item--label > span span:nth-child(2) {
+    font-weight: 700;
+    font-size: 15px;
+    color: #333;
+  }
+
+  li.search-result-item a svg {
+    opacity: 0;
+  }
+
+  li.search-result-item button {
+    font-size: 16px;
+    color: #333;
+  }
+
+  li.search-result-item a strong,
+  li.search-result-item button strong {
+    font-weight: 400;
+  }
+
+  li.search-result-item a strong mark,
+  li.search-result-item button strong mark {
+    font-weight: 600;
+    color: #333;
+  }
+
+  li.search-result-item button svg {
+    color: transparent;
+    border-width: 2px 2px 0 0;
+    border-style: solid;
+    border-color: black;
+    transform: rotate(45deg);
+    width: 6px;
+    height: 6px;
+    margin-top: 7px;
+    margin-right: 11px;
+    opacity: 0;
+  }
+
+  li.search-result-item:has(button) {
+    display: none;
+  }
 </style>
 
 <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet" />
