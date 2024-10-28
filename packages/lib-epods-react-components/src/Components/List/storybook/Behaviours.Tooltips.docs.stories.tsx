@@ -9,56 +9,34 @@ import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
 import { Primary, ArgsTable, PRIMARY_STORY } from '@storybook/addon-docs/blocks';
 import { useStyletron } from '../../../Themes';
 
-
 export default {
-	title: 'Information/List/Behaviours/Tooltips',
-	component: List,
-	argTypes: {},
-	parameters: {
-		docs: {
-			source: {
-				type: 'code',
-				code: `export const Example = () => {
-	return (
-		<List
-			styleListContainer={{
-				width: '300px',
-				boxShadow: '0 0 0 transparent',
-			}}
-			onItemSelect={(item: any) => console.log('selected item', item)}
-			items={[
-				{ label: 'Item One', icon: 'mode_edit' },
-				{ label: 'Item Two', icon: 'search' },
-				{ label: 'Item Three', icon: false },
-				{ label: 'Item Four', icon: false },
-			]}
-		/>
-	);
-};`
-			},
-			page: () => (
-				<div className="docstable">
-					<style>{playgroundStyles}</style>
-					<Primary />
-				</div>
-			),
-		},
-	},
+  title: 'Information/List/Behaviours/Tooltips',
+  component: List,
+  argTypes: {},
+  parameters: {
+    docs: {
+      page: () => (
+        <div className="docstable">
+          <style>{playgroundStyles}</style>
+          <Primary />
+        </div>
+      ),
+    },
+  },
 };
 
-
 export const Tooltips = () => {
-	return (
-		<>
-			<List
-				items={[
-					{ label: 'Item one', tooltip: 'Tooltip text one' },
-					{ separator: true, disabled: true },
-					{ label: 'Item two', tooltip: 'Tooltip text two' },
-					{ label: 'Item three', tooltip: 'Tooltip text three' },
-					{ label: 'Item four', tooltip: 'Tooltip text  four' }
-				]}
-			/>
-		</>
-	);
+  return (
+    <>
+      <List
+        items={[
+          { label: 'Item one', tooltip: 'Tooltip text one' },
+          { separator: true, disabled: true },
+          { label: 'Item two', tooltip: 'Tooltip text two' },
+          { label: 'Item three', tooltip: 'Tooltip text three' },
+          { label: 'Item four', tooltip: 'Tooltip text  four' },
+        ]}
+      />
+    </>
+  );
 };

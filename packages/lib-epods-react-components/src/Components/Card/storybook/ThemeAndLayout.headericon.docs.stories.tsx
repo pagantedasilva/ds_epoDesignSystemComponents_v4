@@ -10,47 +10,27 @@ import { MIcon } from '../../Icon';
 import { Contributions } from '../../../Icons/Contributions';
 
 export default {
-	title: 'Information/Card/ThemeAndLayout/Icon',
-	component: Card,
+  title: 'Information/Card/ThemeAndLayout/Icon',
+  component: Card,
 
-	parameters: {
-		docs: {
-			page: () => (
-				<div className="docstable">
-					<style>{playgroundStyles}</style>
-					<Primary />
-				</div>
-			),
-			source: {
-				type: 'code',
-				code: `export const Example = () => {
-	return (
-		<div
-			className="p-m my-0"
-			style={{ height: '300px', width: '500px' }}
-		>
-			<Card header="Card header" icon={<Contributions />}>
-				<PlaceholderComponent className="mt-0 mb-0" />
-			</Card>
-		</div>
-	);
-};`
-			},
-		},
-	},
+  parameters: {
+    docs: {
+      page: () => (
+        <div className="docstable">
+          <style>{playgroundStyles}</style>
+          <Primary />
+        </div>
+      ),
+    },
+  },
 };
 
 export const Icon = () => {
-	return (
-		<div
-			className="p-m my-0"
-			style={{ height: '200px', width: '500px' }}
-		>
-			<Card header="Card header" icon={<Contributions />}>
-				<PlaceholderComponent className="mt-0 mb-0" />
-			</Card>
-		</div>
-	);
+  return (
+    <div className="p-m my-0" style={{ height: '200px', width: '500px' }}>
+      <Card header="Card header" icon={<Contributions />}>
+        <PlaceholderComponent className="mt-0 mb-0" />
+      </Card>
+    </div>
+  );
 };
-
-

@@ -1,38 +1,29 @@
-import React, { useState } from 'react';
-import { StatefulTooltip } from './TooltipDoc';
-import { Link } from '../../Link';
+import React from 'react';
 import { TooltipProps } from '..';
-import { getStorybookBaseTableConfig } from '../../../Utilities/types/SharedProps';
-import { Tooltip, StatelessTooltip } from '..';
-
-import { Textarea } from '../../Textarea';
-import { Button } from '../../Button';
-import { useStyletron } from '../../../Themes';
-import { FormControl } from '../../Form-control';
-import { StatefulTooltip as BaseTooltip } from '../base';
+import { StatefulTooltip } from '..';
 
 export default {
-	title: 'Overlays/Tooltip/Patterns/Define Anchor',
-	component: StatefulTooltip,
-	argsType: {},
-	parameters: {
-		docs: {
-			description: {
-				component: '',
-			},
-		},
-	},
+  title: 'Overlays/Tooltip/Patterns/Define Anchor',
+  component: StatefulTooltip,
+  argsType: {},
+  parameters: {
+    docs: {
+      description: {
+        component: '',
+      },
+    },
+  },
 };
 
-
 export const DefineAnchor = (args: TooltipProps) => {
-	return (
-		<StatefulTooltip
-			content="Tooltip "
-			placement="right"
-			anchor={{ Anchor: 'span', anchorProps: { style: { display: 'inline-block' } } }}
-		>
-			<div style={{ display: 'inline-block' }}>Some text in DIV</div>
-		</StatefulTooltip>
-	);
+  return (
+    <StatefulTooltip
+      content="Tooltip "
+      placement="right"
+      anchor={{ Anchor: 'h4', anchorProps: { className: 'd-inline-block m-0' } }}
+      iconBefore="warning"
+    >
+      <div style={{ display: 'inline-block' }}>Some text in DIV</div>
+    </StatefulTooltip>
+  );
 };

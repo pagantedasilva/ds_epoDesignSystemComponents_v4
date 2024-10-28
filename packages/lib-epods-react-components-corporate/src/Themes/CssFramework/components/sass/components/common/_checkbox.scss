@@ -6,12 +6,12 @@
 [epo-theme='corporate'] [data-epo='epo-data-table-#{$version}'],
 [epo-theme='corporate'] .p-datatable-#{$version},
 [epo-theme='corporate'] .p-treetable-#{$version},
-[epo-theme='corporate'] :root ::part(epo-checkbox-#{$version}),
-[epo-theme='corporate'] :root ::part(epo-radio-#{$version}),
-[epo-theme='corporate'] :root ::part(epo-toggle-#{$version}),
-[epo-theme='corporate'] :root ::part(epo-table-#{$version}),
-[epo-theme='corporate'] :root ::part(p-datatable-#{$version}),
-[epo-theme='corporate'] :root ::part(p-treetable-#{$version}) {
+[epo-theme='corporate'] ::part(epo-checkbox-#{$version}),
+[epo-theme='corporate'] ::part(epo-radio-#{$version}),
+[epo-theme='corporate'] ::part(epo-toggle-#{$version}),
+[epo-theme='corporate'] ::part(epo-table-#{$version}),
+[epo-theme='corporate'] ::part(p-datatable-#{$version}),
+[epo-theme='corporate'] ::part(p-treetable-#{$version}) {
 	--epods--checkbox-tickFill: var(--epods--color-bg-inactive-boxes);
 	--epods--toggle-tickFill: var(--epods--color-corporate-cool-grey-47);
 	--epods--checkbox-tickFillHover: var(--epods--color-bg-inactive-boxes-hover);
@@ -57,9 +57,11 @@
 	--epods--checkbox-caption-size: var(--epods--font-size-base-c6);
 	--epods--checkbox-caption-height: var(--epods--line-height-c6);
 	--epods--checkbox-caption-color: var(--epods--color-text-disabled);
-	--epods--checkbox-caption-margin-large: 0px;
-	--epods--checkbox-caption-margin-default: 0px;
-	--epods--checkbox-caption-margin-mini: 0px;
+	--epods--checkbox-caption-error-color: var(--epods--color-signal-error-text);
+	--epods--checkbox-caption-margin-large: 4px;
+	--epods--checkbox-caption-margin-default: 4px;
+	--epods--checkbox-caption-margin-mini: 4px;
+	--epods--checkbox-label-top-padding: 2px;
 
 	--epods--checkbox-outer-size: 20px;
 	--epods--checkbox-outer-size-large: 20px;
@@ -98,26 +100,10 @@
 	/** */
 	--epods--checkbox-label-color: var(--epods--color-text-primary);
 
-	--epods--checkbox-caption-margin: 0px;
+	--epods--checkbox-caption-margin: 5px;
 
 	@media screen and (min-width: $epo-laptop-xl2) {
 		--epods--checkbox-caption-margin: 0px;
 		--epods--checkbox-label-horizontal-padding: 12px;
-
-		/**
-		LABEL FONT SIZE
-		*/
-		--epods--checkbox-label-large-font-size: 14px;
-		--epods--checkbox-label-default-font-size: 14px;
-		--epods--checkbox-label-compact-font-size: 14px;
-		--epods--checkbox-label-mini-font-size: 14px;
-
-		/**
-		LABEL LINE HEIGHT SIZE
-		*/
-		--epods--checkbox-label-large-line-height: var(--epods--line-height-p);
-		--epods--checkbox-label-default-line-height: var(--epods--line-height-p);
-		--epods--checkbox-label-compact-line-height: var(--epods--line-height-c5);
-		--epods--checkbox-label-mini-line-height: var(--epods--line-height-c6);
 	}
 }

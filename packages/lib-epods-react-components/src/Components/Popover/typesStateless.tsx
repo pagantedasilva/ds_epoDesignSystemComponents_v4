@@ -2,45 +2,45 @@ import { PopoverProps } from 'baseui/popover';
 import { BaseCustomProps } from '../../Utilities/types/SharedProps';
 
 export interface State {
-	isOpen: boolean;
+  isOpen: boolean;
 }
 
 export interface STATE_CHANGE_TYPE {
-	open: 'open';
-	close: 'close';
+  open: 'open';
+  close: 'close';
 }
 
 export type StateReducer = (
-	stateChangeType: STATE_CHANGE_TYPE[keyof STATE_CHANGE_TYPE],
-	nextState: State,
-	currentState: State,
+  stateChangeType: STATE_CHANGE_TYPE[keyof STATE_CHANGE_TYPE],
+  nextState: State,
+  currentState: State
 ) => State;
 
 export interface AccessibilityType {
-	none: 'none';
-	menu: 'menu';
-	tooltip: 'tooltip';
+  none: 'none';
+  menu: 'menu';
+  tooltip: 'tooltip';
 }
 
 export interface TriggerType {
-	click: 'click';
-	hover: 'hover';
+  click: 'click';
+  hover: 'hover';
 }
 
 export interface TetherPlacement {
-	auto: 'auto';
-	topLeft: 'topLeft';
-	top: 'top';
-	topRight: 'topRight';
-	rightTop: 'rightTop';
-	right: 'right';
-	rightBottom: 'rightBottom';
-	bottomRight: 'bottomRight';
-	bottom: 'bottom';
-	bottomLeft: 'bottomLeft';
-	leftBottom: 'leftBottom';
-	left: 'left';
-	leftTop: 'leftTop';
+  auto: 'auto';
+  topLeft: 'topLeft';
+  top: 'top';
+  topRight: 'topRight';
+  rightTop: 'rightTop';
+  right: 'right';
+  rightBottom: 'rightBottom';
+  bottomRight: 'bottomRight';
+  bottom: 'bottom';
+  bottomLeft: 'bottomLeft';
+  leftBottom: 'leftBottom';
+  left: 'left';
+  leftTop: 'leftTop';
 }
 
 export type TSize = 'large' | 'default' | 'compact' | 'mini' | string;
@@ -51,10 +51,10 @@ export type TSize = 'large' | 'default' | 'compact' | 'mini' | string;
  * ----------------------------------
  */
 export interface ISharedOwnProps {
-	anchorProps?: any;
-	overrides?: any;
-	size?: TSize;
-	inverted?: boolean;
+  anchorProps?: any;
+  overrides?: any;
+  size?: TSize;
+  inverted?: boolean;
 }
 
 // External libraries props shared between smart and dummy
@@ -102,5 +102,5 @@ export type IDummyProps = ISharedProps & ISharedExternalProps;
  */
 // Sonar cube recommends us to remove interfaces with empty members
 // export interface IHandlers {
-	// onChangeHandler: SelectProps['onChange'];
+// onChangeHandler: SelectProps['onChange'];
 // }

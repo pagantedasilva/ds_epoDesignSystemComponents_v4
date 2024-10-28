@@ -29,8 +29,8 @@ import '@epo/epods-react-components/lib/CSS/iconography-full.min.css';
 import '@epo/epods-react-components/lib/CSS/theme-light.min.css';
 import '../src/Themes/CssFramework/theme-light/sass/main.scss'; // base
 import '@epo/epods-react-components/lib/CSS/components.min.css';
-import '../src/Themes/CssFramework/components/sass/components/common';
-import '../src/Themes/CssFramework/components/sass/components/primereact';
+import '../src/Themes/CssFramework/components/sass/components/common/index.scss';
+import '../src/Themes/CssFramework/components/sass/components/primereact/index.scss';
 import './dark.css';
 
 // CSS UTILITIES
@@ -60,120 +60,110 @@ import './CSS/container.min.css';
 const pjson = require('../package.json');
 
 if (process.env.NODE_ENV === 'development') {
-	addHeadWarning('development', 'Under development');
+  addHeadWarning('development', 'Under development');
 }
 
 const engine = new Styletron({ prefix: 'epo-gsb-' });
 
 export const parameters = {
-	exportedParameter: 'exportedParameter',
-	a11y: {
-		config: {},
-		options: {
-			checks: { 'color-contrast': { options: { noScroll: true } } },
-			restoreScroll: true,
-		},
-	},
-	options: {
-		storySort: {
-			order: [
-				'Intro',
-				'ComponentsLibrary',
-				['GettingStarted'],
-				['Instalation', 'SimpleReactApp', 'ShadowRoot', 'StylingWithStyletron'],
-				'Pages',
-				['CssFramework', 'Home', 'Login', 'Admin'],
-				'Components',
-				'Basics',
-				['Button', 'ButtonGroup', 'DropdownButton', 'SplitButton', 'Iconography'],
-				'EPO',
-				['Header', 'ApplicationNumber', 'DossierInput', 'Examiner'],
-				'Forms',
-				[
-					'Input',
-					'Textarea',
-					'Checkbox',
-					'RadioGroup',
-					'Toggle',
-					'Dropdown',
-					'Datepicker',
-					'Slider',
-					'FileUpload',
-				],
-				'Navigation',
-				'Information',
-				'Overlays',
-				'Filters',
-				'Experimental',
-				'CssFramework',
-				'Drupal',
-			],
-		},
-	},
-	controls: { expanded: true },
-	darkMode: {
-		// Override the corporate dark theme
-		dark: { ...themes.light, appBg: 'white' },
-		// Override the corporate light theme
-		light: { ...themes.light, appBg: 'white' },
-		current: 'light',
-		darkClass: 'dark',
-		lightClass: 'light',
-		classTarget: 'body',
-		stylePreview: true,
-	},
-	theme: {
-		selector: 'body',
-		dataAttr: 'epo-theme',
-		/* Put all theme options in
+  exportedParameter: 'exportedParameter',
+  a11y: {
+    config: {},
+    options: {
+      checks: { 'color-contrast': { options: { noScroll: true } } },
+      restoreScroll: true,
+    },
+  },
+  options: {
+    storySort: {
+      order: [
+        'Intro',
+        'ComponentsLibrary',
+        ['GettingStarted'],
+        ['Instalation', 'SimpleReactApp', 'ShadowRoot', 'StylingWithStyletron'],
+        'Pages',
+        ['CssFramework', 'Home', 'Login', 'Admin'],
+        'Components',
+        'Basics',
+        ['Button', 'ButtonGroup', 'DropdownButton', 'SplitButton', 'Iconography'],
+        'EPO',
+        ['Header', 'ApplicationNumber', 'DossierInput', 'Examiner'],
+        'Forms',
+        ['Input', 'Textarea', 'Checkbox', 'RadioGroup', 'Toggle', 'Dropdown', 'Datepicker', 'Slider', 'FileUpload'],
+        'Navigation',
+        'Information',
+        'Overlays',
+        'Filters',
+        'Experimental',
+        'CssFramework',
+        'Drupal',
+      ],
+    },
+  },
+  controls: { expanded: true },
+  darkMode: {
+    // Override the corporate dark theme
+    dark: { ...themes.light, appBg: 'white' },
+    // Override the corporate light theme
+    light: { ...themes.light, appBg: 'white' },
+    current: 'light',
+    darkClass: 'dark',
+    lightClass: 'light',
+    classTarget: 'body',
+    stylePreview: true,
+  },
+  theme: {
+    selector: 'body',
+    dataAttr: 'epo-theme',
+    /* Put all theme options in
 	  themeOptions. You can name
 	  customeTheme as you want.*/
-		themeOptions: {
-			default: 'corporate', // empty string for option to get back to default theme
-			customeLight: 'light',
-			customeCoporate: 'corporate',
-			customeITC: 'itc',
-		},
-		defaultTheme: 'corporate',
-	},
+    themeOptions: {
+      default: 'corporate', // empty string for option to get back to default theme
+      customeLight: 'light',
+      customeCoporate: 'corporate',
+      customeITC: 'itc',
+    },
+    defaultTheme: 'corporate',
+  },
 };
 
 export const decorators = [
-	(Story, options) => {
-		return (
-			<StyletronProvider value={engine} style={{ height: '100%' }}>
-				<BaseProvider theme={Theme} style={{ height: '100%' }}>
-					{options?.parameters?.epo === 'drupal-playground' ? (
-						<div style={{ height: '100%', backgroundColor: 'var(--epods--color-bg-canvas)' }}>
-							<style>{`.docs-story > div { padding: 0;}`}</style>
-							<div
-								id="epods-version-indicator"
-								style={{
-									position: 'absolute',
-									top: '80px',
-									right: '18px',
-									top: '11px',
-									right: '22px',
-									fontSize: '14px',
-									minHeight: '32px !important',
-									maxHeight: '32px !important',
-									minWidth: '42px !important',
-									maxWidth: '52px !important',
-								}}
-							>
-								{pjson.version}
-							</div>
-							<ThemeSwitcherPG type="global" style={{ height: '100%' }} story={Story}>
-								<Story style={{ height: '100%' }} />
-							</ThemeSwitcherPG>
-						</div>
-					) : (
-						<div class="corpora te-theme">
-							<Story style={{ height: '100%' }} />
-						</div>
-					)}
-				</BaseProvider>
-			</StyletronProvider>
-		);
-	},
+  (Story, options) => {
+    return (
+      <StyletronProvider value={engine} style={{ height: '100%' }}>
+        <BaseProvider theme={Theme} style={{ height: '100%' }}>
+          {options?.parameters?.epo === 'drupal-playground' ? (
+            <div style={{ height: '100%', backgroundColor: 'var(--epods--color-bg-canvas)' }}>
+              <style>{`.docs-story > div { padding: 0;}`}</style>
+              <div
+                id="epods-version-indicator"
+                style={{
+                  position: 'absolute',
+                  top: '80px',
+                  right: '18px',
+                  top: '11px',
+                  right: '22px',
+                  fontSize: '14px',
+                  minHeight: '32px !important',
+                  maxHeight: '32px !important',
+                  minWidth: '42px !important',
+                  maxWidth: '52px !important',
+                }}
+              >
+                {pjson.version}
+              </div>
+              <ThemeSwitcherPG type="global" style={{ height: '100%' }} story={Story}>
+                <Story style={{ height: '100%' }} />
+              </ThemeSwitcherPG>
+            </div>
+          ) : (
+            <div class="corpora te-theme">
+              <Story style={{ height: '100%' }} />
+            </div>
+          )}
+        </BaseProvider>
+      </StyletronProvider>
+    );
+  },
 ];

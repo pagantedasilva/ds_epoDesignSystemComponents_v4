@@ -2,16 +2,20 @@ import { ProgressBarProps } from 'baseui/progress-bar';
 import { BaseCustomProps } from '../../Utilities/types/SharedProps';
 
 export interface SIZE {
-	small: 'small';
-	large: 'large';
+  small: 'small';
+  large: 'large';
 }
 
 // // Dummy and Smart shared props
 export interface ISharedOwnProps {
-	/**
-	 * Defines the colour of the progress bar
-	 */
-	barcolor?: string;
+  /**
+   * Defines the colour of the progress bar
+   */
+  barcolor?: string;
+  /**
+   * Defines if the label is outside when the progress bar is on large mode.
+   */
+  outsideLabel?: boolean;
 }
 
 // External libraries props shared between smart and dummy
@@ -53,5 +57,5 @@ export interface IDummyOwnProps {}
  * ---------------------------------
  */
 export interface IHandlers {
-	// onChangeHandler: SelectProps['onChange'];
+  // onChangeHandler: SelectProps['onChange'];
 }

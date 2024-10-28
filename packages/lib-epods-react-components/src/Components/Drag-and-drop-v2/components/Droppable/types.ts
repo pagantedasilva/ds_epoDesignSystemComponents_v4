@@ -7,14 +7,14 @@ import { ReactNode } from 'react';
  * ----------------------------------
  */
 export interface ISharedOwnProps {
-	/**
-	 * Arguments for the 'useDroppable' hook
-	 */
-	useDroppableArguments: UseDroppableArguments;
-	/**
-	 * Content of the droppable area
-	 */
-	children?: ReactNode;
+  /**
+   * Arguments for the 'useDroppable' hook
+   */
+  useDroppableArguments: UseDroppableArguments;
+  /**
+   * Content of the droppable area
+   */
+  children?: ReactNode;
 }
 
 type ISharedProps = ISharedOwnProps;
@@ -53,5 +53,5 @@ export interface IDummyOwnProps {}
  * ---------------------------------
  */
 export interface IHandlers {
-	// onChangeHandler: SelectProps['onChange'];
+  // onChangeHandler: SelectProps['onChange'];
 }

@@ -5,46 +5,44 @@ import { Primary, ArgsTable, PRIMARY_STORY } from '@storybook/addon-docs/blocks'
 import { Button } from '../../Button';
 import { Paragraph } from '../../Typography';
 export default {
-	title: 'Experimental/Layer Tooltip Demo',
-	component: LayerTooltip,
-	argTypes: {
-		size: { options: ["mini", "compact", "default", "large"] },
-		mouseTooltipLifetime: { type: 'number', defaultValue: '5000' },
-		mouseTooltipDelay: { type: 'number', defaultValue: '400' },
-		triggerType: {
-			defaultValue: 'hover',
-			options: ['hover', 'click'],
-			control: { type: 'select', options: ['hover', 'click'], }
-		},
-	},
-	parameters: {
-		docs: {
-			source: {
-				type: 'code', // It shows all code of story not only the button definition
-				code: ``,
-			},
-			page: () => (
-				<div className="docstable">
-					<style>{playgroundStyles}</style>
-					<Primary />
-					<ArgsTable story={PRIMARY_STORY} />
-				</div>
-			),
-		},
-	},
+  title: 'Experimental/Layer Tooltip Demo',
+  component: LayerTooltip,
+  argTypes: {
+    size: { options: ['mini', 'compact', 'default', 'large'] },
+    mouseTooltipLifetime: { type: 'number', defaultValue: '5000' },
+    mouseTooltipDelay: { type: 'number', defaultValue: '400' },
+    triggerType: {
+      defaultValue: 'hover',
+      options: ['hover', 'click'],
+      control: { type: 'select', options: ['hover', 'click'] },
+    },
+  },
+  parameters: {
+    docs: {
+      page: () => (
+        <div className="docstable">
+          <style>{playgroundStyles}</style>
+          <Primary />
+          <ArgsTable story={PRIMARY_STORY} />
+        </div>
+      ),
+    },
+  },
 };
 
 export const LayerTooltipDemo = (args: any) => {
-	return (
-		<div style={{ margin: '125px auto 125px 500px' }}>
-			<LayerTooltip {...args} content={
-				<Paragraph size={args.size} className="m-0 text-inverted">
-					Tether component provides a behavior where its content positioned relatively to a provided anchor element.
-				</Paragraph>} >
-				<Button ellipsis onClick={() => alert("Button event")}>
-					Hover me
-				</Button>
-			</LayerTooltip>
-		</div>
-	)
+  return (
+    <div style={{ margin: '125px auto 125px 500px' }}>
+      <LayerTooltip
+        {...args}
+        content={
+          'Tether component provides a behavior where its content positioned relatively to a provided anchor element.'
+        }
+      >
+        <Button ellipsis onClick={() => alert('Button event')}>
+          Hover me
+        </Button>
+      </LayerTooltip>
+    </div>
+  );
 };

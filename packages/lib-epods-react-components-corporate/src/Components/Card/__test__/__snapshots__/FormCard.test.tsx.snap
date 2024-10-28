@@ -1,0 +1,174 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`FormCard component is rendered 1`] = `
+<div
+  class="  rounded pt-s2 px-m1 pb-m border"
+  data-testid="epo-formcard"
+  mode="grid"
+/>
+`;
+
+exports[`FormCard component is rendered as grid 1`] = `
+<div
+  class=" mb-m rounded pt-s2 px-m1 pb-m border"
+  data-testid="epo-formcard-grid"
+  mode="grid"
+>
+  <div
+    class="d-flex align-items-center justify-content-between 
+            border-bottom border-light pb-s2 mb-m 
+            "
+  >
+    <div
+      class="d-flex align-items-center"
+    >
+      <i
+        aria-hidden="false"
+        class="mr-m  epo-icons icon-home"
+      />
+      <div
+        class="text-semibold"
+      >
+        1
+        . 
+        First card
+      </div>
+    </div>
+    <button
+      class=""
+      data-baseweb="button"
+      data-epo="epo-button-30x"
+      data-size="compact"
+      data-theme="inverted"
+      overrides="[object Object]"
+      part="epo-button-30x"
+      theme="inverted"
+    >
+      <div
+        class=""
+      >
+        <i
+          aria-hidden="false"
+          class="undefined  epo-icons icon-apps"
+        />
+      </div>
+       
+    </button>
+  </div>
+  <dl
+    class="d-grid grid-template-columns column-gap-l mw-100  "
+  >
+    <dt
+      class="text-left text-ellipsis-2 "
+    >
+      Item 01
+    </dt>
+    <dd
+      class="text-left text-semibold text-ellipsis-2  "
+    >
+      Form Card Item Value
+    </dd>
+    <dt
+      class="text-left text-ellipsis-2 "
+    >
+      Form Card Item Label 01
+    </dt>
+    <dd
+      class="text-left text-semibold text-ellipsis-2  "
+    >
+      Form Card Item Value
+    </dd>
+  </dl>
+</div>
+`;
+
+exports[`FormCard component is rendered as list 1`] = `
+<div
+  class="d-flex align-items-center  rounded pt-s2 px-m1 pb-m border"
+  data-testid="epo-formcard-list"
+  mode="list"
+>
+  <div
+    class="d-flex align-items-center justify-content-between 
+             
+            "
+  >
+    <div
+      class="d-flex align-items-center"
+    >
+      <i
+        aria-hidden="false"
+        class="mr-m  epo-icons icon-home"
+      />
+      <div
+        class="mr-m text-semibold"
+      >
+        <div
+          class="text-center text-muted"
+        >
+          No.
+        </div>
+        <div
+          class="text-center"
+        >
+          1
+        </div>
+      </div>
+    </div>
+  </div>
+  <dl
+    class="d-grid grid-template-columns column-gap-l mw-100  "
+  >
+    <dt
+      class="text-left text-ellipsis-2 "
+    >
+      Item 01
+    </dt>
+    <dd
+      class="text-left text-semibold text-ellipsis-2  "
+    >
+      Form Card Item Value
+    </dd>
+    <dt
+      class="text-left text-ellipsis-2 "
+    >
+      Form Card Item Label 01
+    </dt>
+    <dd
+      class="text-left text-semibold text-ellipsis-2  "
+    >
+      Form Card Item Value
+    </dd>
+    <dt
+      class="text-left text-ellipsis-2 "
+    >
+      Form Card Item Label 01
+    </dt>
+    <dd
+      class="text-left text-semibold text-ellipsis-2  "
+    >
+      Form Card Item Value
+    </dd>
+    <dt
+      class="text-left text-ellipsis-2 "
+    >
+      Form Card Item Label 01
+    </dt>
+    <dd
+      class="text-left text-semibold text-ellipsis-2  "
+    >
+      Form Card Item Value
+    </dd>
+    <dt
+      class="text-left text-ellipsis-2 "
+    >
+      Form Card Item Label 01
+    </dt>
+    <dd
+      class="text-left text-semibold text-ellipsis-2  "
+    >
+      Form Card Item Value
+    </dd>
+  </dl>
+</div>
+`;

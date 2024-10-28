@@ -1,34 +1,38 @@
-import { StandardEngine, Styletron } from 'styletron-react';
+import { StandardEngine, StyleObject, Styletron } from 'styletron-react';
 import React, { ReactNode } from 'react';
 import { BaseCustomProps } from '../../Utilities/types/SharedProps';
 
 export type TSize = 'default' | 'compact' | 'mini' | string;
 export interface ISharedOwnProps {
-	//collapsed?: boolean;
-	/**
-	 * Renders component in disabled state
-	 */
-	disabled?: boolean;
-	/**
-	 * An icon rendered at the start of the input
-	 */
-	iconBefore?: React.ReactNode;
-	/**
-	 * An icon rendered at the end of the input
-	 */
-	iconAfter?: React.ReactNode;
-	/**
-	 * Text within the link
-	 */
-	children?: React.ReactNode;
-	/**
-	 * Sizes of the link
-	 */
-	size?: TSize;
-	/**
-	 * Add copatibility with reacct-router. as property not working as spected
-	 */
-	to?: string;
+  //collapsed?: boolean;
+  /**
+   * Renders component in disabled state
+   */
+  disabled?: boolean;
+  /**
+   * An icon rendered at the start of the input
+   */
+  iconBefore?: React.ReactNode;
+  /**
+   * An icon rendered at the end of the input
+   */
+  iconAfter?: React.ReactNode;
+  /**
+   * Text within the link
+   */
+  children?: React.ReactNode;
+  /**
+   * Sizes of the link
+   */
+  size?: TSize;
+  /**
+   * Add copatibility with reacct-router. as property not working as spected
+   */
+  to?: string;
+  /**
+   * Add custom styles to the icon if it is defined with iconBefore or iconAfter
+   */
+  iconStyles?: StyleObject;
 }
 
 type ISharedExternalProps = {}; // External libraries props shared between smart and dummy
@@ -68,5 +72,5 @@ export interface IDummyOwnProps {}
  * ---------------------------------
  */
 export interface IHandlers {
-	// onChangeHandler: SelectProps['onChange'];
+  // onChangeHandler: SelectProps['onChange'];
 }

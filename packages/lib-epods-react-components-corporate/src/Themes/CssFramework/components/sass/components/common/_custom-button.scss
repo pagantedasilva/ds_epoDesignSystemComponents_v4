@@ -1,0 +1,20 @@
+[epo-theme='corporate'] [data-epo='epo-custombutton-#{$version}'] [data-epo='epo-button-#{$version}'],
+[epo-theme='corporate'] [data-epo='epo-custombutton-#{$version}'] [data-epo='epo-list-#{$version}'] {
+  --epods--button-large-horizontal-padding: 6px;
+  --epods--button-large-font-size: var(--epods--font-size-c6);
+  --epods--button-large-line-height: var(--epods--line-height-c6);
+  --epods--dropdown-large-font-size: var(--epods--font-size-c5s);
+  --epods--dropdown-large-line-height: var(--epods--line-height-c5s);
+  --epods--space-inset-m: 8px;
+  --epods--button-large-icon-size: var(--epods--font-size-p);
+  --epods--button-large-icon-margin: var(--epods--space-inset-xs2);
+  --epods--color-bg-minimal-hover: transparent;
+  --epods--color-bg-minimal-active: transparent;
+}
+
+[epo-theme='corporate'] :root ::part(epo-custombutton-#{$version}),
+[epo-theme='corporate'] [data-epo='epo-custombutton-#{$version}'] {
+  --epods--dropdown-button-margin-top: 4px;
+  --epods--dropdown-button-box-shadow: 0px 2px 15px 0px #0000001a;
+  --epods--dropdown-button-border-radius: 6px;
+}

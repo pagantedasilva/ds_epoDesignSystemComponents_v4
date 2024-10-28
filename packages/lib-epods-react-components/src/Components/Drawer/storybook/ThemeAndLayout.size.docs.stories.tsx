@@ -10,87 +10,82 @@ import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
 import { Primary } from '@storybook/addon-docs/blocks';
 
 export default {
-	title: 'Overlays/Drawer/ThemeAndLayout/Sizes',
-	component: Drawer,
-	argTypes: {
-		isOpen: { table: { category: 'Control' } },
-		anchor: { table: { category: 'Control' } },
-		closeable: { table: { category: 'Control' } },
-		size: { table: { category: 'Control' } },
-		offset: { table: { category: 'Control' } },
-		zIndex: { table: { category: 'Control' } },
-		showBackdrop: { table: { category: 'Control' } },
-		children: { table: { category: 'Content' } },
-		maintitle: { table: { category: 'Content' } },
-		subtitle: { table: { category: 'Content' } },
-		onBackdropClick: { table: { category: 'Events' }, action: 'onBackdropClick' },
-		onClose: { table: { category: 'Events' }, action: 'onClose' },
-		onEscapeKeyDown: { table: { category: 'Events' }, action: 'onEscapeKeyDown' },
-		id: { table: { category: 'Root item properties' } },
-		...getStorybookBaseTableConfig,
-	},
-	decorators: [
-		Story => (
-			<div
-
-				style={{
-					// backgroundColor: '#f2f2f2',
-					// minHeight: '400px',
-					// margin: '-1em',
-					// height: '100vh',
-					// overflowY: 'hidden',
-					zIndex: 3
-				}}
-			>
-				<Story />
-			</div>
-		),
-	],
-	parameters: {
-		docs: {
-			page: () => (
-				<div className="docstable">
-					<style>{playgroundStyles}</style>
-					<Primary />
-				</div>
-			),
-			source: {
-				// type: 'code', // It shows all code of story not only the Drawer definition
-			},
-			description: {
-				// component: ''
-			},
-		},
-	},
+  title: 'Overlays/Drawer/ThemeAndLayout/Sizes',
+  component: Drawer,
+  argTypes: {
+    isOpen: { table: { category: 'Control' } },
+    anchor: { table: { category: 'Control' } },
+    closeable: { table: { category: 'Control' } },
+    size: { table: { category: 'Control' } },
+    offset: { table: { category: 'Control' } },
+    zIndex: { table: { category: 'Control' } },
+    showBackdrop: { table: { category: 'Control' } },
+    children: { table: { category: 'Content' } },
+    maintitle: { table: { category: 'Content' } },
+    subtitle: { table: { category: 'Content' } },
+    onBackdropClick: { table: { category: 'Events' }, action: 'onBackdropClick' },
+    onClose: { table: { category: 'Events' }, action: 'onClose' },
+    onEscapeKeyDown: { table: { category: 'Events' }, action: 'onEscapeKeyDown' },
+    id: { table: { category: 'Root item properties' } },
+    ...getStorybookBaseTableConfig,
+  },
+  decorators: [
+    (Story) => (
+      <div
+        style={{
+          // backgroundColor: '#f2f2f2',
+          // minHeight: '400px',
+          // margin: '-1em',
+          // height: '100vh',
+          // overflowY: 'hidden',
+          zIndex: 3,
+        }}
+      >
+        <Story />
+      </div>
+    ),
+  ],
+  parameters: {
+    docs: {
+      page: () => (
+        <div className="docstable">
+          <style>{playgroundStyles}</style>
+          <Primary />
+        </div>
+      ),
+      description: {
+        // component: ''
+      },
+    },
+  },
 };
 
-
 export const Sizes = (args: DrawerProps) => {
-	const [openDrawer, setOpenDrawer] = useState(false);
-	return (
-		<div>
-			<Button
-				className="m-m"
-				onClick={() => {
-					setOpenDrawer(true);
-				}}
-			>
-				Open Drawer
-			</Button>
-			<Drawer
-				showBackdrop={false}
-				anchor="top"
-				isOpen={openDrawer}
-				onClose={() => {
-					setOpenDrawer(false);
-				}}
-				zIndex={1040}
-			>
-				<DrawerTitle>Title</DrawerTitle>
-				<DrawerSubtitle>Subtitle</DrawerSubtitle>
-				<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit lorem ipsum dolor sit amet</p>
-				<Button className="m-m">Got it</Button>
-			</Drawer>
-		</div>
-	);
+  const [openDrawer, setOpenDrawer] = useState(false);
+  return (
+    <div>
+      <Button
+        className="m-m"
+        onClick={() => {
+          setOpenDrawer(true);
+        }}
+      >
+        Open Drawer
+      </Button>
+      <Drawer
+        showBackdrop={false}
+        anchor="top"
+        isOpen={openDrawer}
+        onClose={() => {
+          setOpenDrawer(false);
+        }}
+        zIndex={1040}
+      >
+        <DrawerTitle>Title</DrawerTitle>
+        <DrawerSubtitle>Subtitle</DrawerSubtitle>
+        <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit lorem ipsum dolor sit amet</p>
+        <Button className="m-m">Got it</Button>
+      </Drawer>
+    </div>
+  );
 };

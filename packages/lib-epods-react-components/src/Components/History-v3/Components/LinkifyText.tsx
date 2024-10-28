@@ -8,7 +8,7 @@ interface LinkifyTextProps {
 
 export const LinkifyText: React.FC<LinkifyTextProps> = ({ text }) => {
   const [css]: any = useStyletron();
-  
+
   const urlRegex = /(https?:\/\/[^\s]+)/g;
   const parts = text.split(urlRegex);
 
@@ -20,10 +20,11 @@ export const LinkifyText: React.FC<LinkifyTextProps> = ({ text }) => {
             href={part}
             key={index}
             className={`linkify-text ${css({
-              maxWidth: 'fit-content'
-          })}`}
+              maxWidth: 'fit-content',
+            })}`}
             target="_blank"
-            rel="noopener noreferrer">
+            rel="noopener noreferrer"
+          >
             {part}
           </Link>
         ) : (

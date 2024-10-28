@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { StatefulPopover, StatefulPopoverProps, PopoverProps, Popover } from '../..'
+import { StatefulPopover, StatefulPopoverProps, PopoverProps, Popover } from '../..';
 import { Link } from '../../../Link';
 import { Input } from '../../../Input';
 import { ISmartProps } from '../../typesStateless';
@@ -12,42 +12,41 @@ import { FormControl } from '../../../Form-control';
 import { StatefulPopover as BaseStatefulPopover, Popover as BaseStatelessPopover } from '../../base';
 
 export default {
-	title: 'Overlays/Popover',
-	component: StatefulPopover,
-	argTypes: {
-		placement: { table: { category: 'Theming and layout' } },
-		children: { table: { category: 'Content' } },
-		content: { table: { category: 'Content' } },
-		accessibilityType: { table: { category: 'Control' } },
-		mountNode: { table: { category: 'Control' } },
-		focusLock: { table: { category: 'Control' } },
-		autoFocus: { table: { category: 'Control' } },
-		returnFocus: { table: { category: 'Control' } },
-		dismissOnClickOutside: { table: { category: 'Control' } },
-		dismissOnEsc: { table: { category: 'Control' } },
-		ignoreBoundary: { table: { category: 'Control' } },
-		popperOptions: { table: { category: 'Control' } },
-		renderAll: { table: { category: 'Control' } },
-		isOpen: { table: { category: 'Control' } },
-		initialState: { table: { category: 'Control' } },
-		stateReducer: { table: { disable: true } },
-		onMouseEnterDelay: { table: { disable: true } },
-		onMouseLeaveDelay: { table: { disable: true } },
-		animateOutTime: { table: { disable: true } },
-		onBlur: { table: { category: 'Events' } },
-		onFocus: { table: { category: 'Events' } },
-		onClose: { table: { category: 'Events' } },
-		onOpen: { table: { category: 'Events' } },
-	},
-	parameters: {
-		docs: {
-			description: {
-				component: '',
-			},
-		},
-	},
+  title: 'Overlays/Popover',
+  component: StatefulPopover,
+  argTypes: {
+    placement: { table: { category: 'Theming and layout' } },
+    children: { table: { category: 'Content' } },
+    content: { table: { category: 'Content' } },
+    accessibilityType: { table: { category: 'Control' } },
+    mountNode: { table: { category: 'Control' } },
+    focusLock: { table: { category: 'Control' } },
+    autoFocus: { table: { category: 'Control' } },
+    returnFocus: { table: { category: 'Control' } },
+    dismissOnClickOutside: { table: { category: 'Control' } },
+    dismissOnEsc: { table: { category: 'Control' } },
+    ignoreBoundary: { table: { category: 'Control' } },
+    popperOptions: { table: { category: 'Control' } },
+    renderAll: { table: { category: 'Control' } },
+    isOpen: { table: { category: 'Control' } },
+    initialState: { table: { category: 'Control' } },
+    stateReducer: { table: { disable: true } },
+    onMouseEnterDelay: { table: { disable: true } },
+    onMouseLeaveDelay: { table: { disable: true } },
+    animateOutTime: { table: { disable: true } },
+    onBlur: { table: { category: 'Events' } },
+    onFocus: { table: { category: 'Events' } },
+    onClose: { table: { category: 'Events' } },
+    onOpen: { table: { category: 'Events' } },
+  },
+  parameters: {
+    docs: {
+      description: {
+        component: '',
+      },
+    },
+  },
 };
-
 
 // export const TooltipDropdown = (args: PopoverProps) => {
 // 	const [isOpen, setIsOpenT] = React.useState<boolean>(false);
@@ -98,33 +97,32 @@ export default {
 // 	);
 // };
 
-
 export const StatelessBaseComponent = (args: StatefulPopoverProps) => {
-	const [isOpen, setIsOpen] = React.useState<boolean>(false);
-	const myRef = React.useRef(null);
+  const [isOpen, setIsOpen] = React.useState<boolean>(false);
+  const myRef = React.useRef(null);
 
-	return (
-		<p style={{ textAlign: 'center' }}>
-			<BaseStatelessPopover
-				ref={myRef}
-				showArrow
-				isOpen={isOpen}
-				onClick={() => setIsOpen(true)}
-				onEsc={() => setIsOpen(false)}
-				content="Popovers display short messages."
-			>
-				<Button theme="tertiary">Click here to open</Button>
-			</BaseStatelessPopover>
-		</p>
-	);
+  return (
+    <p style={{ textAlign: 'center' }}>
+      <BaseStatelessPopover
+        ref={myRef}
+        showArrow
+        isOpen={isOpen}
+        onClick={() => setIsOpen(true)}
+        onEsc={() => setIsOpen(false)}
+        content="Popovers display short messages."
+      >
+        <Button theme="tertiary">Click here to open</Button>
+      </BaseStatelessPopover>
+    </p>
+  );
 };
 
 export const StatefulBaseComponent = (args: StatefulPopoverProps) => {
-	return (
-		<p style={{ textAlign: 'center' }}>
-			<BaseStatefulPopover content="Popovers display short messages." showArrow>
-				<Button theme="tertiary">Popover stateful example</Button>
-			</BaseStatefulPopover>
-		</p>
-	);
+  return (
+    <p style={{ textAlign: 'center' }}>
+      <BaseStatefulPopover content="Popovers display short messages." showArrow>
+        <Button theme="tertiary">Popover stateful example</Button>
+      </BaseStatefulPopover>
+    </p>
+  );
 };

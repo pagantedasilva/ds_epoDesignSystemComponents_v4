@@ -1,26 +1,34 @@
-import React from "react"
-import { styled, useStyletron } from '@epo/epods-react-components/src/Themes';
+import React from 'react';
+import { styled, useStyletron } from '@epo/epods-react-components/lib/Themes';
 
-import { Dialog as BaseDialog, DialogProps as BaseDialogProps, DialogBody as BaseDialogBody, DialogFooter as BaseDialogFooter } from '@epo/epods-react-components/src/Components/Dialog';
-import { css } from "@storybook/theming";
-import { dialogHeaderIconStyles, dialogHeaderTextStyles } from "@epo/epods-react-components/src/Components/Dialog/styles";
-import { MIcon } from "@epo/epods-react-components/src/Components/Icon";
+import {
+  Dialog as BaseDialog,
+  DialogProps as BaseDialogProps,
+  DialogBody as BaseDialogBody,
+  DialogFooter as BaseDialogFooter,
+} from '@epo/epods-react-components/lib/Components/Dialog';
+import { css } from '@storybook/theming';
+import {
+  dialogHeaderIconStyles,
+  dialogHeaderTextStyles,
+} from '@epo/epods-react-components/lib/Components/Dialog/styles';
+import { MIcon } from '@epo/epods-react-components/lib/Components/Icon';
 
-export type DialogProps = Omit<Omit<BaseDialogProps, 'kind'>, 'hideHeader'>
-    & { size: 'default' | 'compact' }
+export type DialogProps = Omit<Omit<BaseDialogProps, 'kind'>, 'hideHeader'> & { size: 'default' | 'compact' };
 
 export const Dialog = React.forwardRef((props: DialogProps, ref) => {
-    const { children, ...rest } = props
-    const [css] = useStyletron();
+  const { children, ...rest } = props;
+  const [css] = useStyletron();
 
-    return (<BaseDialog {...rest} ref={ref} hideHeader={false} >
-        {children}
-    </BaseDialog>)
-})
+  return (
+    <BaseDialog {...rest} ref={ref} hideHeader={false}>
+      {children}
+    </BaseDialog>
+  );
+});
 
-export const DialogFooter = BaseDialogFooter
-export const DialogBody = BaseDialogBody
-
+export const DialogFooter = BaseDialogFooter;
+export const DialogBody = BaseDialogBody;
 
 /* export const DialogFooter = styled('div', () => {
     return {
@@ -39,7 +47,6 @@ export const DialogBody = BaseDialogBody
     };
 }); */
 
-
 /* export const DialogHeader = styled('div', ({ $theme }: any) => {
     return {
         display: 'flex',
@@ -51,7 +58,6 @@ export const DialogBody = BaseDialogBody
         paddingLeft: 'var(--epods--dialog-left-header-padding)',
     };
 }); */
-
 
 /* export const DialogHeader = (props) => {
     const { icon, size, onClose } = props

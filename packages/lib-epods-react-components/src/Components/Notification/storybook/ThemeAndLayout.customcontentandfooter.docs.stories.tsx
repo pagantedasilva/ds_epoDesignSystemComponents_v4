@@ -8,43 +8,32 @@ import { Link } from '../../Link';
 import { Button } from '../../Button';
 
 export default {
-    title: 'Overlays/Notification/Patterns/Custom Content And Footer',
-    component: Notification,
-    parameters: {
-        docs: {
-            page: () => (
-                <div className="docstable">
-                    <style>{playgroundStyles}</style>
-                    <Primary />
-                </div>
-            ),
-            source: {
-                type: 'code',
-                code: `export const Example = () => {
-    const title = 'Notification title'
-    return (<Notification title={title} >
-        <PlaceholderComponent />
-        <NotificationFooter>
-            <Link href="#">Read more</Link>
-            <Button>Go</Button>
-        </NotificationFooter>
-    </Notification>);
-}`
-            },
-        },
+  title: 'Overlays/Notification/Patterns/Custom Content And Footer',
+  component: Notification,
+  parameters: {
+    docs: {
+      page: () => (
+        <div className="docstable">
+          <style>{playgroundStyles}</style>
+          <Primary />
+        </div>
+      ),
     },
+  },
 };
 
 export const CustomContentAndFooter = () => {
-    const title = 'Notification title'
-    const text = 'User communication coming from the system or from another user, i.e., inbox message'
-    return (<div className="p-m my-0" style={{ height: '280px' }}>
-        <Notification title={title} text={text}  >
-            <PlaceholderComponent />
-            <NotificationFooter>
-                <Link href="#">Read more</Link>
-                <Button>Go</Button>
-            </NotificationFooter>
-        </Notification>
-    </div>);
-}
+  const title = 'Notification title';
+  const text = 'User communication coming from the system or from another user, i.e., inbox message';
+  return (
+    <div className="p-m my-0" style={{ height: '280px' }}>
+      <Notification title={title} text={text}>
+        <PlaceholderComponent className="text-wrap" />
+        <NotificationFooter>
+          <Link href="#">Read more</Link>
+          <Button>Go</Button>
+        </NotificationFooter>
+      </Notification>
+    </div>
+  );
+};

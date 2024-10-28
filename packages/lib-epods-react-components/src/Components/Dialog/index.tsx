@@ -8,7 +8,7 @@ export type CLOSE_SOURCE = _CLOSE_SOURCE;
 export type DialogProps = Omit<ISmartProps, 'css'>;
 
 export const Dialog = React.forwardRef((props: DialogProps, ref: any) => {
-	return <View {...props} ref={ref} />;
+  return <View {...props} ref={ref} />;
 });
 
 export { DialogFooter } from './view';

@@ -4,7 +4,7 @@ import { withOverrides } from '../../../Utilities/hoc/withOverrides';
 import { BaseComponentStyling } from './BaseComponentStyling';
 
 const BaseComponentCheckbox = (props: BaseUICheckboxProps) => {
-	return <BaseUICheckbox />;
+  return <BaseUICheckbox />;
 };
 
 export const Checkbox = withOverrides<BaseUICheckboxProps>(BaseComponentCheckbox, BaseComponentStyling as any);

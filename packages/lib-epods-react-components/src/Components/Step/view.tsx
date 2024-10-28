@@ -9,12 +9,9 @@ import { overrides } from './overrides';
 type EpoType = IDummyProps & withPermissionsProps;
 
 export const View = (props: EpoType) => {
-	return (
-			<StepBW
-				{...props}
-				overrides={overrides(props)}
-			>
-				{props.children}
-			</StepBW>
-	);
+  return (
+    <StepBW {...props} overrides={overrides(props)}>
+      {props.children}
+    </StepBW>
+  );
 };
