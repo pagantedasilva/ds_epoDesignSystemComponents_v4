@@ -5,7 +5,6 @@ import { IDummyProps } from './types';
 import { overrides as customOverrides } from './overrides';
 import { getHTMLAttributes } from '../../Utilities/utils/Funtions/data-aria-attrs';
 import { mergeOverrides } from 'baseui';
-import FormatListNumbered from 'src/Icons/FormatListNumbered';
 
 export const View = React.forwardRef((props: IDummyProps, ref: any) => {
   const HTMLAttrs = getHTMLAttributes(props);
