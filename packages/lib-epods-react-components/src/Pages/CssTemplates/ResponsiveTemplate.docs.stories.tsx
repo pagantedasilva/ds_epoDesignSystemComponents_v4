@@ -8,25 +8,25 @@ export default {
   component: ResponsiveLayout,
   argTypes: {
     headerTitle: {
-      type: { name: 'string' },
+      name: 'string',
       defaultValue: 'This is a title',
       description: 'Title displayed in the header of the layout.',
       control: { type: 'text' },
     },
     sideBarContent: {
-      type: { name: 'object' },
+      name: 'object',
       defaultValue: <p className="p-m">This is the sidebar</p>,
       description: 'Content to display in the sidebar.',
       control: { type: 'object' },
     },
     primaryContent: {
-      type: { name: 'object' },
+      name: 'object',
       defaultValue: <p className="p-m">This is the primary content</p>,
       description: 'Primary content to display in the main section.',
       control: { type: 'object' },
     },
     secondaryContent: {
-      type: { name: 'object' },
+      name: 'object',
       defaultValue: <p className="p-m">This is the secondary content</p>,
       description: 'Secondary content to display in the side section.',
       control: { type: 'object' },
@@ -45,19 +45,31 @@ const Template = () => {
           <div style={{ height: '4000px' }}>
             <p className="mt-0 ">This is the sidebar</p>
             <hr />
-            <p className="text-semibold">Check the full code of this example in <Link target="_blank" href="https://git.epo.org/design-system/ds_epoDesignSystemComponents_v4/tree/develop/packages/lib-epods-react-components/src/Pages/CssTemplates">GitHub</Link></p>
+            <p className="text-semibold">
+              Check the full code of this example in{' '}
+              <Link
+                target="_blank"
+                href="https://git.epo.org/design-system/ds_epoDesignSystemComponents_v4/tree/develop/packages/lib-epods-react-components/src/Pages/CssTemplates"
+              >
+                GitHub
+              </Link>
+            </p>
           </div>
         }
         primaryContent={
           <div style={{ height: '4000px' }} className="border border-dashed border-light">
             <p className="mt-0 ">This is the primary content</p>
-            <Button className="d-sm-block d-ls-none" onClick={() => setContent('sideContent')}>Move to secondary content</Button>
+            <Button className="d-sm-block d-ls-none" onClick={() => setContent('sideContent')}>
+              Move to secondary content
+            </Button>
           </div>
         }
         secondaryContent={
           <div style={{ height: '4000px' }} className="border border-dashed border-light">
             <p className="mt-0 ">This is the secondary content</p>
-            <Button className="d-sm-block d-ls-none" onClick={() => setContent('content')}>Move to primary content</Button>
+            <Button className="d-sm-block d-ls-none" onClick={() => setContent('content')}>
+              Move to primary content
+            </Button>
           </div>
         }
         changeContent={content}

@@ -19,9 +19,6 @@ export const argTypes = {
         summary: 'primary',
       },
     },
-    type: {
-      required: false,
-    },
     control: {
       type: 'select',
       options: ['primary', 'secondary', 'tertiary', 'toggle', 'tertiary-phantom', 'toggle-phantom'],
@@ -44,9 +41,6 @@ export const argTypes = {
       defaultValue: {
         summary: 'default',
       },
-    },
-    type: {
-      required: false,
     },
     control: {
       type: 'select',
@@ -71,9 +65,6 @@ export const argTypes = {
         summary: 'round',
       },
     },
-    type: {
-      required: false,
-    },
     control: {
       type: 'select',
       options: ['default', 'pill', 'round', 'square', 'first', 'last'],
@@ -97,9 +88,6 @@ export const argTypes = {
         summary: false,
       },
     },
-    type: {
-      required: false,
-    },
     control: {
       type: 'boolean',
     },
@@ -121,9 +109,6 @@ export const argTypes = {
       defaultValue: {
         summary: false,
       },
-    },
-    type: {
-      required: false,
     },
     control: {
       type: 'boolean',
@@ -147,9 +132,6 @@ export const argTypes = {
         summary: false,
       },
     },
-    type: {
-      required: false,
-    },
     control: {
       type: 'boolean',
     },
@@ -171,9 +153,6 @@ export const argTypes = {
       defaultValue: {
         summary: 'button',
       },
-    },
-    type: {
-      required: false,
     },
     control: {
       type: 'select',
@@ -198,9 +177,6 @@ export const argTypes = {
         summary: false,
       },
     },
-    type: {
-      required: false,
-    },
     control: {
       type: 'boolean',
     },
@@ -222,9 +198,6 @@ export const argTypes = {
       defaultValue: {
         summary: false,
       },
-    },
-    type: {
-      required: false,
     },
     control: {
       type: 'boolean',
@@ -248,9 +221,6 @@ export const argTypes = {
         summary: 'undefined',
       },
     },
-    type: {
-      required: false,
-    },
     control: {
       type: 'text',
     },
@@ -272,9 +242,6 @@ export const argTypes = {
       defaultValue: {
         summary: 'undefined',
       },
-    },
-    type: {
-      required: false,
     },
     control: {
       type: 'text',
@@ -298,9 +265,6 @@ export const argTypes = {
         summary: 'undefined',
       },
     },
-    type: {
-      required: false,
-    },
     control: {
       type: 'text',
     },
@@ -322,9 +286,6 @@ export const argTypes = {
       defaultValue: {
         summary: 'undefined',
       },
-    },
-    type: {
-      required: false,
     },
     control: {
       type: 'text',
@@ -351,9 +312,6 @@ export const argTypes = {
         summary: 'undefined',
       },
     },
-    type: {
-      required: false,
-    },
     control: {
       type: 'text',
     },
@@ -375,9 +333,6 @@ export const argTypes = {
       defaultValue: {
         summary: 'undefined',
       },
-    },
-    type: {
-      required: false,
     },
     control: {
       disable: true,
@@ -401,9 +356,6 @@ export const argTypes = {
         summary: 'undefined',
       },
     },
-    type: {
-      required: false,
-    },
     control: {
       disable: true,
     },
@@ -425,9 +377,6 @@ export const argTypes = {
       defaultValue: {
         summary: 'undefined',
       },
-    },
-    type: {
-      required: false,
     },
     control: {
       disable: true,
@@ -451,9 +400,6 @@ export const argTypes = {
         summary: 'undefined',
       },
     },
-    type: {
-      required: false,
-    },
     control: {
       disable: true,
     },
@@ -475,9 +421,6 @@ export const argTypes = {
       defaultValue: {
         summary: 'undefined',
       },
-    },
-    type: {
-      required: false,
     },
     control: {
       disable: true,

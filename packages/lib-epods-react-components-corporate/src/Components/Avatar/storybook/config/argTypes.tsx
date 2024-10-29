@@ -55,9 +55,6 @@ export const argTypes = {
         summary: 'default',
       },
     },
-    type: {
-      required: false,
-    },
     control: { type: 'text' },
   },
   shape: {
@@ -72,9 +69,6 @@ export const argTypes = {
       defaultValue: {
         summary: 'circle',
       },
-    },
-    type: {
-      required: false,
     },
     control: { type: 'select', options: ['square', 'circle'] },
     defaultValue: 'circle',
