@@ -71,7 +71,7 @@ export const MultiLevelMenuItem = React.forwardRef<HTMLButtonElement, MultiLevel
       nodeId,
       open: isOpen,
       onOpenChange: setIsOpen,
-      placement: isNested ? 'right-start' : 'bottom-start',
+      placement: isNested ? 'right-start' as 'right-start' : 'bottom-start' as 'bottom-start',
       middleware: [offset({ mainAxis: isNested ? 0 : 4, alignmentAxis: isNested ? -4 : 0 }), flip(), shift()],
       whileElementsMounted: autoUpdate,
       ...useFloatingOverrides,
