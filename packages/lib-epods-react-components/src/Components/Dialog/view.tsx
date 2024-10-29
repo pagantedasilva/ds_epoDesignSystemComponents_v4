@@ -38,6 +38,7 @@ const DialogComponent = React.forwardRef((props: IDummyProps & { top: number; le
     size,
     layout,
     isDraggable = true,
+    displayHeaderIcon = true,
     top,
     left,
     myRef,
@@ -96,16 +97,18 @@ const DialogComponent = React.forwardRef((props: IDummyProps & { top: number; le
       {!props.hideHeader && (
         <div {...listeners} {...attributes} style={{ cursor: 'move' }}>
           <DialogHeader>
-            <div className={css(dialogHeaderIconStyles(size))}>
-              {icon && typeof icon == 'string' ? (
-                <MIcon icon={icon} size={'var(--epods--dialog-header-icon-size)'} color={iconColor[kind]} />
-              ) : (
-                icon
-              )}
-              {!icon && (
-                <MIcon icon={_icon[kind]} size={'var(--epods--dialog-header-icon-size)'} color={iconColor[kind]} />
-              )}
-            </div>
+            {displayHeaderIcon && (
+              <div className={css(dialogHeaderIconStyles(size))}>
+                {icon && typeof icon == 'string' ? (
+                  <MIcon icon={icon} size={'var(--epods--dialog-header-icon-size)'} color={iconColor[kind]} />
+                ) : (
+                  icon
+                )}
+                {!icon && (
+                  <MIcon icon={_icon[kind]} size={'var(--epods--dialog-header-icon-size)'} color={iconColor[kind]} />
+                )}
+              </div>
+            )}
             <div className={css(dialogHeaderTextStyles(props))}>{props.header}</div>
           </DialogHeader>
         </div>

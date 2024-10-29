@@ -68,6 +68,10 @@ export interface ISharedOwnProps {
    * Makes the dialog draggable by the header
    */
   isDraggable?: boolean;
+  /**
+   * If false removes the icon on the header
+   */
+  displayHeaderIcon?: boolean;
 }
 
 // External libraries props shared between smart and dummy
