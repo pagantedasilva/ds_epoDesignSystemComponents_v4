@@ -3,7 +3,7 @@ import { DropdownSelector, DropdownSelectorOption } from '..';
 import { DropdownSelectorOptionObject, DropdownSelectorProps } from '../types';
 
 export default {
-  title: 'Forms/Dropdown',
+  // title: 'Forms/Dropdown',
   component: DropdownSelector,
   argTypes: {
     onSelect: {

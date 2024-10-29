@@ -25,7 +25,7 @@ export const Playground = ({ children, theme }: CorporateBadgeProps) => {
           List Item
         </span>
       )}
-        <CorporateBadge theme={theme} isNotification={isNotification}>
+        <CorporateBadge theme={theme} >
           {children}
         </CorporateBadge>
       {isNotification && (

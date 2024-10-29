@@ -18,3 +18,14 @@
 
   --epods--breadcrumbs-last-item-font: var(--epods--font-base-bold);
 }
+
+
+[epo-theme='corporate'] [data-epo='epo-breadcrumbs-#{$version}'] {
+  ol {
+    li {
+      a:focus {
+        border-radius: 4px;
+      }
+    }
+  }
+}
