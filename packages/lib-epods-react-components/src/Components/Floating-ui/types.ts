@@ -4,6 +4,8 @@ import {
   UseListNavigationProps,
   UseRoleProps,
   UseTypeaheadProps,
+  UseFloatingOptions,
+  UseHoverProps,
 } from '@floating-ui/react';
 
 export interface MultiLevelMenuItemProps {
@@ -33,17 +35,17 @@ export interface IMenuContext {
 }
 
 export interface IFloatingOverrides {
-  // useFloating?: UseFloatingProps; //
-  // useInteractions?: any; //
-  // useHover?: UseHoverProps; //
-  // useFocus?: UseFocusProps; //
+  useFloatingOverrides?: UseFloatingOptions; //
+  // useInteractionsOverrides?: any; //
+  useHoverOverrides?: UseHoverProps;
+  // useFocusOverrides?: UseFocusProps; //
   useClickOverrides?: UseClickProps;
   useRoleOverrides?: UseRoleProps;
   useDismissOverrides?: UseDismissProps;
   useListNavigationOverrides?: UseListNavigationProps;
   useTypeaheadOverrides?: UseTypeaheadProps;
-  // useTransition?: UseTransitionStatusProps | UseTransitionStylesProps; //
-  // useClientPoint?: UseClientPointProps; //
+  // useTransitionOverrides?: UseTransitionStatusProps | UseTransitionStylesProps; //
+  // useClientPointOverrides?: UseClientPointProps; //
   safePolygonOverrides?: any;
 }
 

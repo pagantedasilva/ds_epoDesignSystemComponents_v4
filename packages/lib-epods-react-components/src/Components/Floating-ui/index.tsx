@@ -83,7 +83,9 @@ export const FloatingListMenu = (props: IFloatingListOverrides) => {
     <MenuContext.Provider
       value={contextValue}
     >
-      <RecursiveSubMenu items={items} onClick={onClick} />
+      <MultiLevelMenuItem label="">
+        <RecursiveSubMenu items={items} onClick={onClick} />
+      </MultiLevelMenuItem>
     </MenuContext.Provider>
 
   );
