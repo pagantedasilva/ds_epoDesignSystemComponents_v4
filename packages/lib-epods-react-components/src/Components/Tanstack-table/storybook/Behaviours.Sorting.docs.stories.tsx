@@ -14,6 +14,7 @@ export default {
   component: <SortingTable />,
   argTypes: {},
   parameters: {
+    poc: true,
     actions: {},
     docs: {
       description: {

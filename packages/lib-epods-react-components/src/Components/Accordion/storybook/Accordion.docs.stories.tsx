@@ -4,12 +4,13 @@ import { Panel } from '../../Panel';
 import { argsTypes } from './config/argsTypes';
 
 export default {
-  title: 'Experimental/Accordion/Demo',
+  title: 'Navigation/Accordion/Demo',
   component: Accordion,
   argTypes: {
     accordion: { table: { category: 'Layout' }, control: { type: 'boolean' } },
   },
   parameters: {
+    nonstable: true,
     docs: {
       description: {
         component: '',
