@@ -160,6 +160,7 @@ function ViewLocal(props: IDummyProps) {
                 data-testid="epo-phase-application-number"
                 data-epo={`epo-phase-application-number-${meta.version}`}
                 {...restPhaseProps}
+                tabIndex={-1}
               >
                 {codePhase}
               </button>
@@ -182,6 +183,7 @@ function ViewLocal(props: IDummyProps) {
                 data-epo={`epo-language-application-number-${meta.version}`}
                 data-testid="epo-language-application-number"
                 {...restLanguageProps}
+                tabIndex={-1}
               >
                 {language}
               </button>
