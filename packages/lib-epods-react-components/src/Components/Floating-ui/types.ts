@@ -47,6 +47,8 @@ export interface IFloatingOverrides {
   // useTransitionOverrides?: UseTransitionStatusProps | UseTransitionStylesProps; //
   // useClientPointOverrides?: UseClientPointProps; //
   safePolygonOverrides?: any;
+  ulStylesOverrides?: React.CSSProperties;
+  singleItemStylesOverrides?: React.CSSProperties;
 }
 
 // interface UseFloatingProps {

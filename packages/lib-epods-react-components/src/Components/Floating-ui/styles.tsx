@@ -1,6 +1,6 @@
 import type { StyleObject } from 'styletron-react';
 
-export const ulStyles = (): StyleObject => {
+export const ulStyles = (ulStylesOverrides): StyleObject => {
   // TODO: add props to handle maxHeight and maxWidth customization
   return {
     padding: 'var(--epods--space-inset-xs)',
@@ -17,11 +17,12 @@ export const ulStyles = (): StyleObject => {
     background: 'var(--epods--color-bg-third-elevation)',
     border: '1px solid lightgrey',
     zIndex: 'var(--epods--zindex-dropdown)',
+    ...ulStylesOverrides,
   };
 };
 
 
-export const singleItemStyles = (isOpen): StyleObject => {
+export const singleItemStyles = (isOpen, singleItemStylesOverrides): StyleObject => {
   return {
     backgroundColor: 'transparent',
     outline: 'none',
@@ -31,7 +32,7 @@ export const singleItemStyles = (isOpen): StyleObject => {
     borderRadius: isOpen ? 'var(--epods--list-item-border-radius)' : undefined,
     ':focus': hoverFocusLiCss,
     ':focus-visible': hoverFocusLiCss,
-
+    ...singleItemStylesOverrides,
   }
 };
 

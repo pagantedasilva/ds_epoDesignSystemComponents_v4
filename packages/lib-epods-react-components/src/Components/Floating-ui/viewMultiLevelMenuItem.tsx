@@ -57,6 +57,8 @@ export const MultiLevelMenuItem = React.forwardRef<HTMLButtonElement, MultiLevel
       safePolygonOverrides = {},
       // useTransitionOverrides = {},
       // useClientPointOverrides = {},
+      ulStylesOverrides = {},
+      singleItemStylesOverrides = {},
     } = overrides ?? {};
 
     const tree = useFloatingTree();
@@ -70,7 +72,7 @@ export const MultiLevelMenuItem = React.forwardRef<HTMLButtonElement, MultiLevel
       open: isOpen,
       onOpenChange: setIsOpen,
       placement: isNested ? 'right-start' : 'bottom-start',
-      middleware: [offset({ mainAxis: isNested ? 0 : 4, alignmentAxis: isNested ? -4 : 0 }), shift()],
+      middleware: [offset({ mainAxis: isNested ? 0 : 4, alignmentAxis: isNested ? -4 : 0 }), flip(), shift()],
       whileElementsMounted: autoUpdate,
       ...useFloatingOverrides,
     });
@@ -150,25 +152,7 @@ export const MultiLevelMenuItem = React.forwardRef<HTMLButtonElement, MultiLevel
       }
     }, [isOpen])
 
-    const renderListWithChildren = (
-      <FloatingFocusManager
-        context={floatingContext}
-      // modal={false}
-      // initialFocus={isNested ? -1 : 0}
-      // returnFocus={!isNested}
-      >
-        <ul
-          ref={refs.setFloating}
-          className={css(ulStyles())}
-          data-testid={`${TEST_ID}-list`}
-          {...getFloatingProps()}
-        >
-          Children
-          {children}
-        </ul>
-      </FloatingFocusManager>
-    )
-
+    // Used for standalone list
     const renderItemWrapper = (
       <FloatingNode id={nodeId}>
         <div
@@ -178,7 +162,7 @@ export const MultiLevelMenuItem = React.forwardRef<HTMLButtonElement, MultiLevel
           data-open={isOpen ? '' : undefined}
           data-nested={isNested ? '' : undefined}
           data-focus-inside={hasFocusInside ? '' : undefined}
-          className={css(singleItemStyles(isOpen))}
+          className={css(singleItemStyles(isOpen, singleItemStylesOverrides))}
           {...getReferenceProps(
             context.getItemProps({
               ...props,
@@ -192,7 +176,22 @@ export const MultiLevelMenuItem = React.forwardRef<HTMLButtonElement, MultiLevel
           aria-label={label}
         >
           <FloatingList elementsRef={elementsRef} labelsRef={labelsRef}>
-            {renderListWithChildren}
+
+            <FloatingFocusManager
+              context={floatingContext}
+              modal={false}
+              initialFocus={isNested ? -1 : 0}
+              returnFocus={!isNested}
+            >
+              <ul
+                ref={refs.setFloating}
+                className={css(ulStyles(ulStylesOverrides))}
+                data-testid={`${TEST_ID}-list`}
+                {...getFloatingProps()}
+              >
+                {children}
+              </ul>
+            </FloatingFocusManager>
           </FloatingList>
         </div>
       </FloatingNode>
@@ -207,7 +206,7 @@ export const MultiLevelMenuItem = React.forwardRef<HTMLButtonElement, MultiLevel
           data-open={isOpen ? '' : undefined}
           data-nested={isNested ? '' : undefined}
           data-focus-inside={hasFocusInside ? '' : undefined}
-          className={css(singleItemStyles(isOpen))}
+          className={css(singleItemStyles(isOpen, singleItemStylesOverrides))}
           {...getReferenceProps(
             context.getItemProps({
               ...props,
@@ -233,7 +232,7 @@ export const MultiLevelMenuItem = React.forwardRef<HTMLButtonElement, MultiLevel
               >
                 <ul
                   ref={refs.setFloating}
-                  className={css(ulStyles())}
+                  className={css(ulStyles(ulStylesOverrides))}
                   style={floatingStyles}
                   data-testid={`${TEST_ID}-list`}
                   {...getFloatingProps()}

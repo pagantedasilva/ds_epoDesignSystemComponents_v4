@@ -16,6 +16,8 @@ export const SingleLevelMenuItem = React.forwardRef<
 >(({ item, disabled, icon, label, ...props }, forwardedRef) => {
   const [css] = useStyletron();
   const context = React.useContext(MenuContext);
+  const { overrides } = context;
+  const { singleItemStylesOverrides } = overrides ?? {};
   const listItem = useListItem({ label: disabled ? null : label });
   const tree = useFloatingTree();
   const isActive = listItem.index === context.activeIndex;
@@ -46,7 +48,7 @@ export const SingleLevelMenuItem = React.forwardRef<
         },
       })}
       aria-label={item.label}
-      className={css(singleItemStyles(false))}
+      className={css(singleItemStyles(false, singleItemStylesOverrides))}
     >
       {React.cloneElement(<PopoverListItem />, { label, icon, disabled: item.disabled })}
     </div>
