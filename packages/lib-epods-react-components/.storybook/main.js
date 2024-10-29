@@ -20,6 +20,7 @@ module.exports = {
     '../src/Components/Card/**/*.@(pg|docs|drupal).stories.@(tsx|mdx)',
     '../src/Components/Checkbox/**/*.@(pg|docs|drupal).stories.@(tsx|mdx)',
     '../src/Components/Contextmenu/**/*.@(pg|docs|drupal).stories.@(tsx|mdx)',
+    '../src/Components/Combobox/**/*.@(pg|docs|drupal).stories.@(tsx|mdx)',
     '../src/Components/Data-table/**/*.@(pg|docs|drupal).stories.@(tsx|mdx)',
     '../src/Components/Data-tree/**/*.@(pg|docs|drupal).stories.@(tsx|mdx)',
     '../src/Components/Datepicker/**/*.@(pg|docs|drupal).stories.@(tsx|mdx)',

@@ -1,6 +1,7 @@
-/* Checkbox */
 [data-epo='epo-dropdown-#{$version}'],
 :root ::part(epo-dropdown-#{$version}),
+[data-epo='epo-combobox-#{$version}'],
+:root ::part(epo-combobox-#{$version}),
 [data-epo='epo-dropdownpanel-#{$version}'],
 :root ::part(epo-dropdownpanel-#{$version}),
 [data-epo='epo-phone-input-#{$version}'],
@@ -96,4 +97,12 @@
 			width: 36px;
 		}
 	}
+}
+
+[data-epo='epo-combobox-#{$version}'] > :not(li):first-child {
+	border-width: 0;
+}
+
+[data-epo='epo-combobox-#{$version}'] [data-baseweb='base-input'], input {
+	font-size: inherit !important;
 }

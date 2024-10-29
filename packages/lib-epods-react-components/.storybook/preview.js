@@ -81,7 +81,7 @@ export const parameters = {
         'EPO',
         ['Header', 'ApplicationNumber', 'DossierInput', 'Examiner'],
         'Forms',
-        ['Input', 'Textarea', 'Checkbox', 'RadioGroup', 'Toggle', 'Dropdown', 'Datepicker', 'Slider', 'FileUpload'],
+        ['Input', 'Textarea', 'Checkbox', 'Combobox', 'RadioGroup', 'Toggle', 'Dropdown', 'Datepicker', 'Slider', 'FileUpload'],
         'Navigation',
         'Information',
         'Overlays',
