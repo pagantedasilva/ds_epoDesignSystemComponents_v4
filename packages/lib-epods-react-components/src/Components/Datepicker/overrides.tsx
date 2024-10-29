@@ -81,8 +81,8 @@ export const overrides = (props: ISmartProps, dataProps: any, dataAria: any, pro
             : props.timeSelectStart
               ? 'dd.mm.yyyy hh:mm'
               : 'dd.mm.yyyy',
-        startEnhancer: (props.iconPosition && props.iconPosition === 'before') ? <InputIcon size={props.size} icon={props.icon} />: <InputIcon size={props.size} icon='calendar_today'/>,
-        endEnhancer: props.iconPosition == 'after' && <InputIcon size={props.size} icon={props.icon} />,
+        startEnhancer: (props.iconPosition !== 'after') && <InputIcon size={props.size} icon='calendar_today'/>,
+        endEnhancer: props.iconPosition === 'after' && <InputIcon size={props.size} icon={props.icon} />,
         clearOnEscape: true,
         overrides: { ...InputOver },
         ...IOverrides?.props,

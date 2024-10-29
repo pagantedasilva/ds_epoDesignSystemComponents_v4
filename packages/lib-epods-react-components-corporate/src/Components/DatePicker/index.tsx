@@ -1,8 +1,7 @@
 import { Datepicker as BaseDatepicker } from '@epo/epods-react-components/src/Components/Datepicker';
-import React, { useEffect } from 'react';
-import { warningMessageStyle, warningMessageTextStyle } from './styles';
-import { DatePickerProps } from './types';
+import React from 'react';
 import { calendarFlyoutOverrides, monthYearPickerOverrides } from './overrides';
+import { DatePickerProps } from './types';
 
 export const DatePicker = React.forwardRef<HTMLSpanElement, DatePickerProps>((props, ref) => {
   const { variant, children, dataType, placeholder, value, labelText, error, warningMessage, ...rest } = props;

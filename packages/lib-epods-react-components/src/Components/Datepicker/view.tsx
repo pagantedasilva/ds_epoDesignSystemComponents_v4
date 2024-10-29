@@ -24,6 +24,7 @@ export const View = React.forwardRef((props: EpoType, ref: any) => {
     range = false,
     ...rest
   } = props;
+
   const HTMLAttrs = getHTMLAttributes(props);
   let InputOverrides = { ...overrides?.Input };
   let localOverrides = overrides;
