@@ -23,7 +23,7 @@ import {
 } from '@dnd-kit/sortable';
 import { restrictToHorizontalAxis } from '@dnd-kit/modifiers';
 import { CSS } from '@dnd-kit/utilities';
-import { ITabItem, DndListProps, DndItemProps } from './types'
+import { ITabItem, DndListProps, DndItemProps, ITabPopoverOption } from './types'
 import { TEST_ID, DND_ACTIVATION_DISTANCE, SCREEN_READER_INSTRUCTIONS, FIRST_TAB_INDEX, LAST_TAB_INDEX, RENAME_ACTION } from './constants';
 import { uListStyles, listItemStyles } from './styles';
 import { findIndexes, findItemAndIndexById, getProcessedOptions } from './utils';
@@ -146,15 +146,17 @@ export const DndList = (props: DndListProps) => {
 
   function renderItem(id: UniqueIdentifier, isDragOverlay: boolean) {
     const { item, index } = findItemAndIndexById(items, id);
-    return (
-      <DndItem
-        item={item}
-        key={index}
-        index={index}
-        makeTabVisible={makeTabVisible}
-        isDragOverlay={isDragOverlay}
-      />
-    );
+    if (item) {
+      return (
+        <DndItem
+          item={item}
+          key={index}
+          index={index}
+          makeTabVisible={makeTabVisible}
+          isDragOverlay={isDragOverlay}
+        />
+      );
+    }
   }
 };
 
@@ -202,7 +204,7 @@ const DndItem = ({
 
   const { menuProps, onContextMenu, closeContextMenu } = useContextMenu();
 
-  const handleContextMenu = (e: any) => {
+  const handleContextMenu = (e: React.MouseEvent) => {
     if (!(contextMenuOptions?.length ?? dropdownOptions?.length)) {
       return;
     } else {
@@ -256,7 +258,7 @@ const DndItem = ({
 
       <FloatingContextMenu
         items={getProcessedOptions(item, showOptions, contextMenuOptions)}
-        onClick={(selectedItem: any) => {
+        onClick={(selectedItem: { item: ITabPopoverOption }) => {
           if (selectedItem.item.actionId === RENAME_ACTION) {
             setTimeout(() => {
               activateTab(item.id)

@@ -1,7 +1,8 @@
 import type { StyleObject } from 'styletron-react';
 import { FRAME_HEIGHT_COMPACT, FRAME_HEIGHT_DEFAULT, FRAME_HEIGHT_MINI } from './constants';
 import { focusRingInset } from '../../Themes/base/focusRing';
-import { TSize } from './types';
+import { TSize, TtabId } from './types';
+import { Theme } from 'baseui';
 
 // ScrollableTabFrame styles
 export const rootScrollableStyles = (size: TSize): StyleObject => {
@@ -10,7 +11,6 @@ export const rootScrollableStyles = (size: TSize): StyleObject => {
     mini: FRAME_HEIGHT_MINI,
     compact: FRAME_HEIGHT_COMPACT,
     default: FRAME_HEIGHT_DEFAULT,
-    large: FRAME_HEIGHT_DEFAULT,
   };
 
   return {
@@ -40,7 +40,7 @@ export const scrollableContainerStyles: StyleObject = {
 };
 
 // DndList styles
-export const uListStyles = (currentEditingTab: any, phantom: any): StyleObject => {
+export const uListStyles = (currentEditingTab: TtabId | undefined, phantom: boolean | undefined): StyleObject => {
   return {
     overflow: currentEditingTab === undefined ? 'clip' : undefined,
     height: '100%',
@@ -122,9 +122,9 @@ interface SessionTabStylesParams {
   disabled: boolean | undefined;
   isDragging: boolean;
   isDragOverlay: boolean;
-  phantom: any;
-  theme: any;
-  isTabEditing: any;
+  phantom?: boolean;
+  theme: Theme;
+  isTabEditing: boolean;
 }
 
 export const sessionTabStyles = ({

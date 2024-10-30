@@ -1,10 +1,10 @@
 import React, { createContext, useState } from 'react';
 import ScrollableTabFrame from './viewScrollableTabFrame';
-import { TabsAdvancedProps, ITabsContextTypeExtended } from './types';
+import { TabsAdvancedProps, ITabsContextTypeExtended, TtabId } from './types';
 
 const defaultContextValue: ITabsContextTypeExtended = {
   items: [],
-  activeItemId: '',
+  activeItemId: undefined,
   activateTab: () => { },
   onTabRenamed: () => { },
   dropdownOptions: [],
@@ -13,7 +13,7 @@ const defaultContextValue: ITabsContextTypeExtended = {
   allowEdit: false,
   allowDnd: false,
   phantom: false,
-  size: undefined,
+  size: 'default',
   contextMenuOnlyOnActive: false,
   truncateText: false,
   showOptions: false,
@@ -21,7 +21,7 @@ const defaultContextValue: ITabsContextTypeExtended = {
   allowCreate: false,
   customCreate: false,
   swapSession: () => { },
-  className: '',
+  className: undefined,
   controlsOnDisabledTabs: false,
   currentEditingTab: '',
   setCurrentEditingTab: () => { }
@@ -31,7 +31,7 @@ export const TabsContext = createContext<ITabsContextTypeExtended>(defaultContex
 
 export const TabsAdvanced = React.forwardRef((props: TabsAdvancedProps, ref) => {
 
-  const [currentEditingTab, setCurrentEditingTab] = useState<string>('');
+  const [currentEditingTab, setCurrentEditingTab] = useState<TtabId | undefined>(undefined);
   const contextValue: ITabsContextTypeExtended = {
     ...props,
     currentEditingTab,

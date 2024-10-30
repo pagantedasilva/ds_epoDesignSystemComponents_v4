@@ -1,5 +1,5 @@
 import { UniqueIdentifier } from '@dnd-kit/core';
-import { ITabItem, ITabPopoverOption } from './types';
+import { ITabItem, ITabPopoverOption, TtabId } from './types';
 
 /**
  * This function does the same as the following code:
@@ -7,7 +7,11 @@ import { ITabItem, ITabPopoverOption } from './types';
  *   const newIndex = items.findIndex((item) => item.id === overId);
  * But it uses native JS loop operator for performance improvement
  */
-export function findIndexes(items: any[], activeId: any, overId: any): { oldIndex: number; newIndex: number } {
+export function findIndexes(
+  items: ITabItem[],
+  activeId: TtabId,
+  overId: TtabId
+): { oldIndex: number; newIndex: number } {
   let oldIndex = -1;
   let newIndex = -1;
 
@@ -34,8 +38,11 @@ export function findIndexes(items: any[], activeId: any, overId: any): { oldInde
  *   const activeItemIndex = items.indexOf(activeDndId)
  * But it uses native JS loop operator for performance improvement
  */
-export function findItemAndIndexById(items: any[], itemId: UniqueIdentifier): { item: any; index: number } {
-  let item = null;
+export function findItemAndIndexById(
+  items: ITabItem[],
+  itemId: UniqueIdentifier
+): { item: ITabItem | undefined; index: number } {
+  let item: ITabItem | undefined = undefined;
   let itemIndex = -1;
 
   if (items) {

@@ -167,7 +167,7 @@ const ScrollableTabFrame = () => {
     <div ref={containerRef} data-epo={`${DATA_EPO_PREFIX}-${meta.version}`}>
       {/* TODO: check next spam use*/}
       <span id="tabs-next-popover-mount-node" />
-      <div className={css(rootScrollableStyles(size))} data-epo={`${DATA_EPO_PREFIX}-root-${meta.version}`}>
+      <div className={css(rootScrollableStyles(size || 'default'))} data-epo={`${DATA_EPO_PREFIX}-root-${meta.version}`}>
         <div className={css(navButtonContainerStyles)} data-epo={`${DATA_EPO_PREFIX}-tabs-${meta.version}`}>
           {/* Left navigation button */ navButton(DIRECTION_LEFT)}
           <div id="sessionsWrap" className={css(scrollableContainerStyles)} ref={scrollContainerRef}>

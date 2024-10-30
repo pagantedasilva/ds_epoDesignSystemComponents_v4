@@ -88,7 +88,7 @@ const TabItem = (props: TabItemProps) => {
     setCurrentEditingTab(undefined);
   };
 
-  const handleNameChange = (e: any) => {
+  const handleNameChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     setInputTabName(e.target.value);
   };
 
@@ -111,7 +111,7 @@ const TabItem = (props: TabItemProps) => {
       ref={tabRef}
       data-testid={TAB_ITEM_TEST_ID}
     >
-      <div className={css(inputContainerStyles(size))} data-testid={`${testId}-input-container`}>
+      <div className={css(inputContainerStyles(size || 'default'))} data-testid={`${testId}-input-container`}>
         {isTabEditing ? (
           <Input
             value={inputTabName}
@@ -125,7 +125,7 @@ const TabItem = (props: TabItemProps) => {
             onKeyDown={handleInput}
             id={`${testId}-input-${id}`}
             clearTooltipPlacement={index === items.length ? DIRECTION_LEFT : DIRECTION_RIGHT}
-            className={css(inputFieldStyles(truncateText))}
+            className={css(inputFieldStyles(truncateText || false))}
           />
         ) : (
           <span ref={labelRef} className={css(labelStyles(truncateText))} data-testid={`${testId}-input-label`}>
@@ -154,7 +154,7 @@ const TabItem = (props: TabItemProps) => {
                 className={css(dropdownButtonStyles)}
               />
             }
-            onClick={(e: any) => {
+            onClick={(e: { item: { actionId: string } }) => {
               if (e.item.actionId === RENAME_ACTION) {
                 setTimeout(() => {
                   setCurrentEditingTab(id);

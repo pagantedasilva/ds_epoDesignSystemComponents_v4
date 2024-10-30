@@ -1,5 +1,9 @@
+export type TtabId = string | number;
+
+export type TSize = 'mini' | 'compact' | 'default';
+
 export interface ITabItem {
-  id: string | number; // TODO: set string or number
+  id: TtabId;
   name: string;
   disabled?: boolean;
   editName: (newName: string) => void;
@@ -24,16 +28,16 @@ export interface IDropdownEvent {
 
 export interface TabsAdvancedProps {
   items: ITabItem[];
-  activeItemId: string | number;
-  activateTab: (id: string | number) => void; // TODO check in Ansera
-  onTabRenamed?: (id: string | number, newName: string) => void;
+  activeItemId: TtabId | undefined;
+  activateTab: (id: TtabId) => void; // TODO check in Ansera
+  onTabRenamed?: (id: TtabId, newName: string) => void;
   dropdownOptions?: ITabPopoverOption[];
   contextMenuOptions?: ITabPopoverOption[];
   onDropdownAction?: (action, tabId) => void;
   allowEdit?: boolean;
   allowDnd?: boolean;
   phantom?: boolean;
-  size?: 'mini' | 'compact' | 'default';
+  size?: TSize;
   contextMenuOnlyOnActive?: boolean;
   truncateText?: boolean;
   showOptions?: boolean;
@@ -41,13 +45,13 @@ export interface TabsAdvancedProps {
   allowCreate?: boolean;
   customCreate?: React.ReactNode;
   swapSession: (index1: number, index2: number) => void;
-  className?: string; // TODO
+  className?: React.CSSProperties;
   controlsOnDisabledTabs?: boolean;
 }
 
 export interface ITabsContextTypeExtended extends TabsAdvancedProps {
-  currentEditingTab: string | undefined;
-  setCurrentEditingTab: (id: any) => void;
+  currentEditingTab: TtabId | undefined;
+  setCurrentEditingTab: React.Dispatch<React.SetStateAction<TtabId | undefined>>;
 }
 
 export interface DndListProps {
@@ -69,5 +73,3 @@ export interface TabItemProps {
   isDragOverlay: boolean;
   makeTabVisible: () => void;
 }
-
-export type TSize = 'mini' | 'compact' | 'default' | 'large';
