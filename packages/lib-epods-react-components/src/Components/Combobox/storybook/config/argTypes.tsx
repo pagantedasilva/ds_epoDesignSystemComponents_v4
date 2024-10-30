@@ -52,6 +52,16 @@ export const argTypes = {
     control: 'boolean',
     defaultValue: false,
   },
+  autoSelectOnFocus: {
+    description: 'Automatically selects on focus the existing content and prepares the field for replacement with the next key press.',
+    table: {
+      category: 'Behavior',
+      type: { summary: 'Boolean' },
+      defaultValue: { summary: false },
+    },
+    control: 'boolean',
+    defaultValue: false,
+  },
   readOnly: {
     description: 'Defines if the control is not editable.',
     table: {

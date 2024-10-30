@@ -114,4 +114,24 @@ describe('Combobox component', () => {
 
     expect(comboboxInput).toHaveFocus();
   });
+
+  test('auto-selects text content on focus when autoSelectOnFocus is true', () => {
+    render(
+      <Combobox
+        data-testid="epo-combobox"
+        id="epo-combobox-97586"
+        value="Azure"
+        mapOptionToString={(option) => option.label}
+        onChange={onChange}
+        options={options}
+        autoSelectOnFocus
+      />
+    );
+  
+    const comboboxInput = screen.getByDisplayValue('Azure') as HTMLInputElement;
+    fireEvent.focus(comboboxInput);
+  
+    expect(comboboxInput.selectionStart).toBe(0);
+    expect(comboboxInput.selectionEnd).toBe('Azure'.length);
+  });
 });

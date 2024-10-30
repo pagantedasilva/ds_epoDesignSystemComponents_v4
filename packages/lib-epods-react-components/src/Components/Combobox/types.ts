@@ -115,6 +115,11 @@ export interface ISharedOwnProps {
    * Initial text provided to the input element.
    */
   value: string;
+  
+  /**
+   * Automatically selects on focus the existing content and prepares the field for replacement with the next key press
+   */
+  autoSelectOnFocus?: boolean;
 }
 
 type ISharedExternalProps = ComboboxProps; // External libraries props shared between smart and dummy

@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import { Combobox } from 'baseui/combobox';
 import { mergeOverrides } from 'baseui';
 import { overrides as customOverrides } from './overrides';
@@ -12,6 +12,7 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
     onFocus,
     onBlur,
     positive = false,
+    autoSelectOnFocus = false,
     ...rest
   } = props;
   const [isFocused, setIsFocused] = useState(false);
@@ -19,6 +20,12 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 
   const handleFocus = (event:  React.ChangeEvent<HTMLInputElement>) => {
     setIsFocused(true);
+
+    // Auto-select content if autoSelectOnFocus is enabled
+    if (autoSelectOnFocus && event.target instanceof HTMLInputElement) {
+      event.target.select();
+    }
+
     if (onFocus) {
       onFocus(event);
     }

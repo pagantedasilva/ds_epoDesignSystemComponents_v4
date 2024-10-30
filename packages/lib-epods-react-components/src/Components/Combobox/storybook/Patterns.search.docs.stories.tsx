@@ -6,7 +6,7 @@ import { FormControl } from '../../Form-control';
 import { ISmartProps, Option } from '../types';
 
 export default {
-  title: 'Forms/Combobox/Patterns/search',
+  title: 'Forms/Combobox/Patterns/Search',
   component: Combobox,
   parameters: {
     docs: {

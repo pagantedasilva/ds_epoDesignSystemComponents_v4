@@ -23,37 +23,73 @@ export const infoDescription = {
 
 export const examplesJson = [
   {
+    group: 'Theme and layout',
+    icon: ({ size, color }: any) => <ViewCompact size={size} color={color} />,
+    examples: [
+      {
+        title: 'Themes',
+        storyId: 'forms-combobox-theme-and-layout-themes--themes',
+        cols: 'col-12',
+        tags: [
+          { label: 'Pattern', theme: 'info' },
+          { label: 'v3.0', theme: 'positive' },
+          { label: 'v4.0', theme: 'positive' },
+        ],
+      },
+      {
+        title: 'Sizes',
+        storyId: 'forms-combobox-theme-and-layout-sizes--sizes',
+        cols: 'col-12',
+        tags: [
+          { label: 'Pattern', theme: 'info' },
+          { label: 'v3.0', theme: 'positive' },
+          { label: 'v4.0', theme: 'positive' },
+        ],
+      },
+    ],
+  },
+  {
     group: 'Patterns',
     icon: ({ size, color }: any) => <ViewCompact size={size} color={color} />,
     examples: [
       {
-        title: 'Custom Value Label',
-        storyId: 'forms-select-patterns-custom-selected-label--custom-selected-label',
+        title: 'Async call',
+        storyId: 'forms-combobox-patterns-async-call--async-call',
         cols: 'col-md-12 col-lg-6',
         tags: [
           { label: 'Pattern', theme: 'info' },
-          { label: 'v2.0', theme: 'danger' },
-          { label: 'v3.0', theme: 'positive' },
+          { label: 'v3.0', theme: 'info' },
+          { label: 'v4.0', theme: 'positive' },
         ],
       },
       {
-        title: 'Item Before Depending On Status',
-        storyId: 'forms-select-patterns-start-enhancer-status--start-enhancer-status',
+        title: 'Node replacement',
+        storyId: 'forms-combobox-patterns-node-replacement--node-replacement',
         cols: 'col-md-12 col-lg-6',
         tags: [
           { label: 'Pattern', theme: 'info' },
-          { label: 'v2.0', theme: 'danger' },
-          { label: 'v3.0', theme: 'positive' },
+          { label: 'v3.0', theme: 'info' },
+          { label: 'v4.0', theme: 'positive' },
         ],
       },
       {
-        title: 'Popover enhancers',
-        storyId: 'forms-select-patterns-popover-enhancer--popover-enhancer',
+        title: 'Combobox search',
+        storyId: 'forms-combobox-patterns-search--search',
         cols: 'col-md-12 col-lg-6',
         tags: [
           { label: 'Pattern', theme: 'info' },
-          { label: 'v2.0', theme: 'danger' },
-          { label: 'v3.0', theme: 'positive' },
+          { label: 'v3.0', theme: 'info' },
+          { label: 'v4.0', theme: 'positive' },
+        ],
+      },
+      {
+        title: 'Combobox overrides',
+        storyId: 'forms-combobox-patterns-overrides--overrides',
+        cols: 'col-md-12 col-lg-6',
+        tags: [
+          { label: 'Pattern', theme: 'info' },
+          { label: 'v3.0', theme: 'info' },
+          { label: 'v4.0', theme: 'positive' },
         ],
       },
     ],
@@ -82,6 +118,22 @@ export const examplesJson = [
           { label: 'v3.0', theme: 'positive' },
         ],
       },
+    ],
+  },
+  {
+    group: 'Behaviours',
+    icon: ({ size, color }: any) => <Style size={size} color={color} />,
+    examples: [
+      {
+        title: 'Combobox auto focus on select',
+        storyId: 'forms-combobox-patterns-overrides--overrides',
+        cols: 'col-md-12',
+        tags: [
+          { label: 'Basic', theme: 'info' },
+          { label: 'v2.0', theme: 'positive' },
+          { label: 'v3.0', theme: 'positive' },
+        ],
+      }
     ],
   },
 ];

@@ -93,6 +93,34 @@ export const Filter = (args: ISmartProps) => {
     );
 };
 
+export const FilterWithAutoSelectOnFocus = (args: ISmartProps) => {
+  const [value, setValue] = React.useState('');
+  const [css] = useStyletron();
+
+  function mapOptionToString(option: Option): string {
+    return option.label;
+  }
+
+  const filteredOptions = React.useMemo(() => {
+    return options.filter((option) => {
+      const optionAsString = mapOptionToString(option);
+      return optionAsString.toLowerCase().includes(value.toLowerCase());
+    });
+  }, [options, value]);
+
+  return (
+    <div className={css({ width: '375px', padding: '12px 48px' })}>
+      <Combobox
+        value={value}
+        onChange={(nextValue) => setValue(nextValue)}
+        mapOptionToString={(option) => option.label}
+        options={filteredOptions}
+        autoSelectOnFocus
+      />
+    </div>
+  );
+};
+
 export const Variants = (args: ISmartProps) => {
   return (
     <div style={{ width: '400px' }}>
