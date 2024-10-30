@@ -1,24 +1,21 @@
 import type { StyleObject } from 'styletron-react';
 import { FRAME_HEIGHT_COMPACT, FRAME_HEIGHT_DEFAULT, FRAME_HEIGHT_MINI } from './constants';
 import { focusRingInset } from '../../Themes/base/focusRing';
-
+import { TSize } from './types';
 
 // ScrollableTabFrame styles
-export const rootScrollableStyles = (size: any): StyleObject => {
-  const componentHeight = () => {
-    switch (size) {
-      case 'mini':
-        return FRAME_HEIGHT_MINI;
-      case 'compact':
-        return FRAME_HEIGHT_COMPACT;
-      default:
-        return FRAME_HEIGHT_DEFAULT;
-    }
+export const rootScrollableStyles = (size: TSize): StyleObject => {
+
+  const componentHeight: Record<TSize, number> = {
+    mini: FRAME_HEIGHT_MINI,
+    compact: FRAME_HEIGHT_COMPACT,
+    default: FRAME_HEIGHT_DEFAULT,
+    large: FRAME_HEIGHT_DEFAULT,
   };
 
   return {
     display: 'flex',
-    height: `${componentHeight()}px`,
+    height: `${componentHeight[size] || FRAME_HEIGHT_DEFAULT}px`,
     pointerEvents: 'none',
     maxWidth: 'max-content',
   };
@@ -86,7 +83,7 @@ export const labelStyles = (truncateText: boolean | undefined): StyleObject => (
   maxWidth: truncateText ? '150px' : undefined,
   width: 'auto',
 });
-export const inputContainerStyles = (size: any): StyleObject => ({
+export const inputContainerStyles = (size: TSize): StyleObject => ({
   fontFamily: 'var(--epods--font-base-semibold)',
   fontSize: size === 'default' ? 'var(--epods--font-size-c5)' : 'var(--epods--font-size-c6)',
   lineHeight: 'var(--epods--line-height-c6)',
@@ -114,7 +111,7 @@ export const dropdownButtonStyles: StyleObject = {
   width: '18px !important',
   ':focus': focusRingInset,
 };
-export const inputFieldStyles = (truncateText: any): StyleObject => ({
+export const inputFieldStyles = (truncateText: boolean): StyleObject => ({
   maxWidth: truncateText ? '150px' : undefined,
 });
 

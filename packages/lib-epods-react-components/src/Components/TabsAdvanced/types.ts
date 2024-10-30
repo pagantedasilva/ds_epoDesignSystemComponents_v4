@@ -69,3 +69,5 @@ export interface TabItemProps {
   isDragOverlay: boolean;
   makeTabVisible: () => void;
 }
+
+export type TSize = 'mini' | 'compact' | 'default' | 'large';
