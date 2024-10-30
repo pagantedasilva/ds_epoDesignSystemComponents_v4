@@ -4,9 +4,7 @@ import { focusRingInset } from '../../Themes/base/focusRing';
 import { TSize, TtabId } from './types';
 import { Theme } from 'baseui';
 
-// ScrollableTabFrame styles
 export const rootScrollableStyles = (size: TSize): StyleObject => {
-
   const componentHeight: Record<TSize, number> = {
     mini: FRAME_HEIGHT_MINI,
     compact: FRAME_HEIGHT_COMPACT,
@@ -115,9 +113,7 @@ export const inputFieldStyles = (truncateText: boolean): StyleObject => ({
   maxWidth: truncateText ? '150px' : undefined,
 });
 
-
-// SessionTab styles
-interface SessionTabStylesParams {
+interface TabItemStylesParams {
   isActive: boolean;
   disabled: boolean | undefined;
   isDragging: boolean;
@@ -127,7 +123,7 @@ interface SessionTabStylesParams {
   isTabEditing: boolean;
 }
 
-export const sessionTabStyles = ({
+export const TabItemStyles = ({
   isActive,
   disabled,
   isDragging,
@@ -135,7 +131,7 @@ export const sessionTabStyles = ({
   phantom,
   theme,
   isTabEditing,
-}: SessionTabStylesParams): StyleObject => {
+}: TabItemStylesParams): StyleObject => {
   const handleCursor = (() => {
     if (disabled) {
       return 'not-allowed';

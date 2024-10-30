@@ -10,7 +10,7 @@ import {
   dropdownButtonContainerStyles,
   dropdownButtonStyles,
   inputFieldStyles,
-  sessionTabStyles,
+  TabItemStyles,
 } from './styles';
 import { SESS_TITLE_MAX_LEN, testId, RENAME_ACTION, DIRECTION_LEFT, DIRECTION_RIGHT, TAB_ITEM_TEST_ID } from './constants';
 import { getProcessedOptions } from './utils';
@@ -107,7 +107,7 @@ const TabItem = (props: TabItemProps) => {
   return (
     <div
       onClick={handleClick}
-      className={`${css(sessionTabStyles({ isActive, disabled, isDragging, isDragOverlay, phantom, theme, isTabEditing }))} ${className || ''}`}
+      className={`${css(TabItemStyles({ isActive, disabled, isDragging, isDragOverlay, phantom, theme, isTabEditing }))} ${className || ''}`}
       ref={tabRef}
       data-testid={TAB_ITEM_TEST_ID}
     >
