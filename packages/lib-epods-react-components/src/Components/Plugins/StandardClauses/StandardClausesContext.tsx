@@ -38,7 +38,7 @@ export const StandardClausesContent = ({
 
     const sc = standardCausesData.filter((item) => {
       const values = item.clauses.filter((row) => {
-        return row.title.toLowerCase().includes(subStr);
+        return row.title.toLowerCase().includes(subStr.toLowerCase());
       });
       return !!values.length;
     });
