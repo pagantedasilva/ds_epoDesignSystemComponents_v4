@@ -74,8 +74,7 @@ const DialogComponent = React.forwardRef((props: IDummyProps & { top: number; le
   const dragStyles = useMemo(
     () => ({
       transform: `translate3d(${left + (transform?.x ?? 0)}px, ${top + (transform?.y ?? 0)}px, 0)`,
-      transition: isDragging ? 'none' : 'transform 0.3s ease-out',
-      position: 'fixed' as const,
+      position: 'fixed',
     }),
     [top, left, transform, isDragging]
   );
