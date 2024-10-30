@@ -8,7 +8,7 @@ export default {
 };
 
 export const StandardClausesPlugin = () => {
-  const [isOpen, setIsOpen] = useState(true);
+  const [isOpen, setIsOpen] = useState(false);
 
   const handleClose = () => {
     setIsOpen(false);

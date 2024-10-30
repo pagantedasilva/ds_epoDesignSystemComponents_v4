@@ -1,13 +1,13 @@
 import DOMPurify from 'dompurify';
-import React, { CSSProperties, useState } from 'react';
-import { useStyletron } from '../../../Themes';
+import React, { useState } from 'react';
+import meta from '../../../meta-data.json';
+import { StyleObject, useStyletron } from '../../../Themes';
 import { Button } from '../../Button';
 import { DialogFooter } from '../../Dialog';
 import { Input } from '../../Input';
 import { StatefulPanel } from '../../Panel';
 import { RadioGroup } from '../../Radio-group';
 import { StandardClauseItems, StandardClausesContentProps } from './types';
-import meta from '../../../meta-data.json';
 
 export const StandardClausesContent = ({
   handleClose,
@@ -52,7 +52,7 @@ export const StandardClausesContent = ({
     setValue(e.target.value);
   };
 
-  const mimicTextArea: CSSProperties = {
+  const mimicTextArea: StyleObject = {
     backgroundColor: 'var(--epods--textarea-background-color-readonly)',
     borderColor: 'var(--epods--textarea-border-color-readonly)',
     borderRadius: 'var(--epods--border-radius)',
@@ -65,8 +65,9 @@ export const StandardClausesContent = ({
   };
 
   return (
-    <div id="standard-clause-parent" data-testid="epods-standard-clauses-context" className="h-100">
-      <div className="d-flex flex-column h-100 pb-m2 pr-m2 pl-m2">
+    <div data-testid="epods-standard-clauses-context" className="flex-grow-1">
+      {/* Using "h-100" triggers a scrollbar to show on resize */}
+      <div className={`d-flex flex-column pb-m2 pr-m2 pl-m2 ${css({ height: '100%' })}`}>
         <div className="pb-m">
           <Input
             id="standard-clause-search-input"
@@ -83,6 +84,7 @@ export const StandardClausesContent = ({
             'pb-l pt-xs px-xs ' +
             css({
               overflow: 'auto',
+              height: 'var(--epods--standard-clauses-accordion-section-height)',
             })
           }
           data-testid="epods-sc-accordion"
@@ -120,7 +122,7 @@ export const StandardClausesContent = ({
         </div>
         <div
           data-epo={`epo-textarea-${meta.version}`}
-          style={mimicTextArea}
+          className={css({ ...mimicTextArea, height: 'var(--epods--standard-clauses-textarea-section-height)' })}
           dangerouslySetInnerHTML={{
             __html: DOMPurify.sanitize(selected?.description || '', { USE_PROFILES: { html: true } }),
           }}

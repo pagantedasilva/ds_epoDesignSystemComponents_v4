@@ -1,8 +1,8 @@
 import React from 'react';
+import meta from '../../../meta-data.json';
 import { Dialog } from '../../Dialog';
 import { StandardClausesContent } from './StandardClausesContext';
 import { StandardClauseItems, StandardClausesDialogProps } from './types';
-import { H3 } from '../../Typography';
 
 export const StandardClausesDialog: React.FC<StandardClausesDialogProps> = ({
   openModal,
@@ -27,7 +27,7 @@ export const StandardClausesDialog: React.FC<StandardClausesDialogProps> = ({
   const spanRef = React.useRef(null);
 
   return (
-    <>
+    <div data-epo={`epo-standard-clauses-${meta.version}`}>
       <Dialog
         aria-label="" // We don't want aria-label on the Dialog
         data-testid="epods-standard-clauses-dialog"
@@ -44,7 +44,17 @@ export const StandardClausesDialog: React.FC<StandardClausesDialogProps> = ({
         overrides={{
           Dialog: {
             style: () => {
-              return { height: '85vh', overflow: 'auto', minHeight: 'fit-content', margin: '8px', padding: '0' };
+              return {
+                margin: '8px',
+                minHeight: 'var(--epods--standard-clauses-min-height)',
+                minWidth: 'var(--epods--standard-clauses-min-width)',
+                overflow: 'auto',
+                padding: '0',
+                resize: 'both',
+                width: 'var(--epods--standard-clauses-min-width)',
+                display: 'flex',
+                flexDirection: 'column',
+              };
             },
           },
         }}
@@ -56,6 +66,6 @@ export const StandardClausesDialog: React.FC<StandardClausesDialogProps> = ({
         />
       </Dialog>
       <span ref={spanRef}></span>
-    </>
+    </div>
   );
 };
