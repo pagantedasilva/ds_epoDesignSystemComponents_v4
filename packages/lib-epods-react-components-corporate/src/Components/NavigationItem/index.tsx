@@ -11,11 +11,30 @@ import { CorporateBadge, CorporateBadgeNotification } from '../CorporateBadge';
 import { NavigationItemProps } from './types';
 import { Tooltip } from '../Tooltip';
 
-const forwardItem = (icon, isExpanded, children, badge, hasChevron) => {
+export const NavigationItem = React.forwardRef<HTMLDivElement, NavigationItemProps>((props, ref) => {
+  const {
+    itemPosition,
+    isExpanded,
+    children,
+    icon,
+    badge,
+    hasChevron,
+    isActive,
+    theme,
+    handleSelectedItemValue,
+    ...rest
+  } = props;
+
   const [useCss] = useStyletron();
 
-  return (
-    <>
+  const navigationContent = (
+    <div
+      className={useCss(navigationItemWrapperStyles(isExpanded, isActive, theme))}
+      tabIndex={0}
+      {...rest}
+      role="button"
+      onClick={() => handleSelectedItemValue(itemPosition)}
+    >
       <div className={useCss(navigationItemStyles)}>
         {icon && (badge === '' || badge == undefined) && (
           <MIcon icon={icon} size="var(--epods--icon-small)" color="--epods--color-corporate-neutral-white" />
@@ -41,28 +60,12 @@ const forwardItem = (icon, isExpanded, children, badge, hasChevron) => {
           />
         )}
       </div>
-    </>
-  );
-};
-
-export const NavigationItem = React.forwardRef<HTMLDivElement, NavigationItemProps>((props, ref) => {
-  const { isExpanded, children, icon, badge, hasChevron, isActive, theme, ...rest } = props;
-
-  const [useCss] = useStyletron();
-
-  const navigationContent = (
-    <div
-      className={useCss(navigationItemWrapperStyles(isExpanded, isActive, theme))}
-      tabIndex={0}
-      {...rest}
-      role="button"
-      onClick={() => console.log('click')}
-    >
-      {forwardItem(icon, isExpanded, children, badge, hasChevron)}
     </div>
   );
 
-  return <Tooltip content={isExpanded ? null : children} placement="right">
-  {navigationContent}
-</Tooltip>
+  return (
+    <Tooltip content={isExpanded ? null : children} placement="right">
+      {navigationContent}
+    </Tooltip>
+  );
 });
