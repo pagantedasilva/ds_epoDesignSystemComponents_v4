@@ -111,7 +111,7 @@ const DialogComponent = React.forwardRef((props: IDummyProps & { top: number; le
     >
       {!props.hideHeader &&
         (isDraggable ? (
-          <div {...listeners} {...attributes} style={{ cursor: 'move' }}>
+          <div {...listeners} {...attributes} style={{ cursor: 'move' }} data-testid="draggable-dialog">
             <Header />
           </div>
         ) : (
