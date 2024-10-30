@@ -1,4 +1,5 @@
 import { DndContext, useDraggable } from '@dnd-kit/core';
+import { Coordinates } from '@dnd-kit/utilities';
 import { mergeOverrides } from 'baseui';
 import { Modal } from 'baseui/modal';
 import React, { useCallback, useMemo, useRef, useState } from 'react';
@@ -7,8 +8,6 @@ import { MIcon } from '../Icon';
 import { overrides as customOverrides } from './overrides';
 import { dialogHeaderIconStyles, dialogHeaderTextStyles } from './styles';
 import { IDummyProps } from './types';
-import { Coordinates, CSS } from '@dnd-kit/utilities';
-import { TopLeft } from '../History-v2/Components/HistoryItemWrapper';
 
 export const View = React.forwardRef((props: IDummyProps, ref: any) => {
   const myRef = useRef<any>();
@@ -37,7 +36,7 @@ const DialogComponent = React.forwardRef((props: IDummyProps & { top: number; le
     overrides,
     size,
     layout,
-    isDraggable = true,
+    isDraggable = false,
     displayHeaderIcon = true,
     top,
     left,
@@ -81,6 +80,22 @@ const DialogComponent = React.forwardRef((props: IDummyProps & { top: number; le
     [top, left, transform, isDragging]
   );
 
+  const Header = () => (
+    <DialogHeader>
+      {displayHeaderIcon && (
+        <div className={css(dialogHeaderIconStyles(size))}>
+          {icon && typeof icon == 'string' ? (
+            <MIcon icon={icon} size={'var(--epods--dialog-header-icon-size)'} color={iconColor[kind]} />
+          ) : (
+            icon
+          )}
+          {!icon && <MIcon icon={_icon[kind]} size={'var(--epods--dialog-header-icon-size)'} color={iconColor[kind]} />}
+        </div>
+      )}
+      <div className={css(dialogHeaderTextStyles(props))}>{props.header}</div>
+    </DialogHeader>
+  );
+
   return (
     <Modal
       {...rest}
@@ -94,25 +109,14 @@ const DialogComponent = React.forwardRef((props: IDummyProps & { top: number; le
       unstable_ModalBackdropScroll={true}
       mountNode={props.mountNode || myRef.current}
     >
-      {!props.hideHeader && (
-        <div {...listeners} {...attributes} style={{ cursor: 'move' }}>
-          <DialogHeader>
-            {displayHeaderIcon && (
-              <div className={css(dialogHeaderIconStyles(size))}>
-                {icon && typeof icon == 'string' ? (
-                  <MIcon icon={icon} size={'var(--epods--dialog-header-icon-size)'} color={iconColor[kind]} />
-                ) : (
-                  icon
-                )}
-                {!icon && (
-                  <MIcon icon={_icon[kind]} size={'var(--epods--dialog-header-icon-size)'} color={iconColor[kind]} />
-                )}
-              </div>
-            )}
-            <div className={css(dialogHeaderTextStyles(props))}>{props.header}</div>
-          </DialogHeader>
-        </div>
-      )}
+      {!props.hideHeader &&
+        (isDraggable ? (
+          <div {...listeners} {...attributes} style={{ cursor: 'move' }}>
+            <Header />
+          </div>
+        ) : (
+          <Header />
+        ))}
       {props.children}
     </Modal>
   );

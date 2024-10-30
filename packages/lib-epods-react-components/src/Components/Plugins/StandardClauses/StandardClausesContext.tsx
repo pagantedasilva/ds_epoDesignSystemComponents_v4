@@ -66,7 +66,7 @@ export const StandardClausesContent = ({
 
   return (
     <div id="standard-clause-parent" data-testid="epods-standard-clauses-context" className="h-100">
-      <div className="d-flex flex-column h-100">
+      <div className="d-flex flex-column h-100 pb-m2 pr-m2 pl-m2">
         <div className="pb-m">
           <Input
             id="standard-clause-search-input"
