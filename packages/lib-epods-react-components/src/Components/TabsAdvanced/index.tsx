@@ -5,11 +5,11 @@ import { TabsAdvancedProps, ITabsContextTypeExtended, TtabId } from './types';
 const defaultContextValue: ITabsContextTypeExtended = {
   items: [],
   activeItemId: undefined,
-  activateTab: () => { },
-  onTabRenamed: () => { },
+  activateTab: () => {},
+  onTabRenamed: () => {},
   dropdownOptions: [],
   contextMenuOptions: [],
-  onDropdownAction: () => { },
+  onDropdownAction: () => {},
   allowEdit: false,
   allowDnd: false,
   phantom: false,
@@ -17,14 +17,14 @@ const defaultContextValue: ITabsContextTypeExtended = {
   contextMenuOnlyOnActive: false,
   truncateText: false,
   showOptions: false,
-  createTab: () => { },
+  createTab: () => {},
   allowCreate: false,
   customCreate: false,
-  swapSession: () => { },
+  swapSession: () => {},
   className: undefined,
   controlsOnDisabledTabs: false,
   currentEditingTab: '',
-  setCurrentEditingTab: () => { },
+  setCurrentEditingTab: () => {},
 };
 
 export const TabsContext = createContext<ITabsContextTypeExtended>(defaultContextValue);

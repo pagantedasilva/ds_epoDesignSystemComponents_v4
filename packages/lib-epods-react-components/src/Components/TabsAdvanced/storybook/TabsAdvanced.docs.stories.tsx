@@ -3,7 +3,7 @@ import React, { useState, useMemo } from 'react';
 import { Decorator } from '../../../Utilities/Storybook/DocsDecorator';
 import { TabsAdvanced as TabsAdvanced } from '..';
 import { examplesJson, infoDescription } from './config/DocsConfig';
-import { ITabItem, ITabPopoverOption, IDropdownEvent } from '../types'
+import { ITabItem, ITabPopoverOption, IDropdownEvent } from '../types';
 import { CLONE_ACTION, RENAME_ACTION, DELETE_ACTION } from '../constants';
 
 const defaultTabOptions: ITabPopoverOption[] = [
@@ -98,7 +98,6 @@ export default {
 };
 
 export const PlaygroundLite = (args: any) => {
-
   const appendPopoverOptions: ITabPopoverOption[] = useMemo(
     () => [
       {
@@ -108,7 +107,8 @@ export const PlaygroundLite = (args: any) => {
         subList: [
           { label: 'You have to update the style', actionId: 'option-1', id: 'sub-option-1' },
           {
-            label: '..and then the overrides props in a very very very very very very very very very very very long text',
+            label:
+              '..and then the overrides props in a very very very very very very very very very very very long text',
             actionId: 'option-1',
             id: 'sub-option-2',
             subList: [
@@ -168,7 +168,7 @@ export const PlaygroundLite = (args: any) => {
         const selectedTab = tabs.find((tab) => tab.id === tabId);
         const selectedTabIndex = tabs.findIndex((tab) => tab.id === tabId);
         if (selectedTab) {
-          const clonnedTabId = (tabs.length + 1).toString()
+          const clonnedTabId = (tabs.length + 1).toString();
           const newTab = {
             id: clonnedTabId,
             name: selectedTab.name,
