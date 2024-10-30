@@ -1,38 +1,28 @@
-import { borderRadius, marginSize, paddingSize } from '../../Utilities/utils/Theming';
+import { StyleObject } from 'src/Themes';
+import { borderColor, borderRadius, marginSize, paddingSize } from '../../Utilities/utils/Theming';
 
-export const containerStyleBySize = (size) => {
+export const borderRadiusContainer = {
+  borderTopLeftRadius: 'var(--epods--border-radius)',
+  borderTopRightRadius: 'var(--epods--border-radius)',
+  borderBottomRightRadius: 'var(--epods--border-radius)',
+  borderBottomLeftRadius: 'var(--epods--border-radius)',
+};
+
+export const containerMaxWithBySize = (size) => {
   const containerSizes = {
-    mini: {
-      maxWidth: 'var(--epods--file-number-input-container-mini-size)',
-    },
-    compact: {
-      maxWidth: 'var(--epods--file-number-input-container-compact-size)',
-    },
-    default: {
-      maxWidth: 'var(--epods--file-number-input-container-default-size)',
-    },
+    mini: 'var(--epods--file-number-input-container-mini-size)',
+    compact: 'var(--epods--file-number-input-container-compact-size)',
+    default: 'var(--epods--file-number-input-container-default-size)',
   };
 
-  return {
-    borderTopLeftRadius: 'var(--epods--border-radius)',
-    borderTopRightRadius: 'var(--epods--border-radius)',
-    borderBottomRightRadius: 'var(--epods--border-radius)',
-    borderBottomLeftRadius: 'var(--epods--border-radius)',
-    ...containerSizes[size],
-  };
+  return containerSizes[size];
 };
 
 export const popoverStylesBySize = (size) => {
   const popoverSizes = {
-    mini: {
-      width: 'var(--epods--file-number-input-popover-width-mini-size)',
-    },
-    compact: {
-      width: 'var(--epods--file-number-input-popover-width-compact-size)',
-    },
-    default: {
-      width: 'var(--epods--file-number-input-popover-width-default-size)',
-    },
+    mini: 'var(--epods--file-number-input-popover-width-mini-size)',
+    compact: 'var(--epods--file-number-input-popover-width-compact-size)',
+    default: 'var(--epods--file-number-input-popover-width-default-size)',
   };
 
   return popoverSizes[size];
@@ -83,4 +73,46 @@ export const itemFileNumberInputStyling = {
     '0',
     'var(--epods--dropdown-popover-option-padding-h)'
   ),
+};
+
+export const getInputStyle = (isHoverActive): StyleObject => {
+  return {
+    borderTopRightRadius: '0px',
+    borderBottomRightRadius: '0px',
+    borderRight: 'none',
+    borderTopColor: isHoverActive ? 'var(--epods--color-border-active)' : 'var(--epods--color-border)',
+    borderTopStyle: 'solid',
+    borderTopWidth: '1px',
+    borderLeftColor: isHoverActive ? 'var(--epods--color-border-active)' : 'var(--epods--color-border)',
+    borderLeftStyle: 'solid',
+    borderLeftWidth: '1px',
+    borderBottomColor: isHoverActive ? 'var(--epods--color-border-active)' : 'var(--epods--color-border)',
+    borderBottpmStyle: 'solid',
+    borderBottomWidth: '1px',
+    ':hover': {
+      ...borderColor('var(--epods--color-border-active)'),
+    },
+    width: '100%',
+  };
+};
+
+export const getBaseButtonStyle = (isHoverActive): StyleObject => {
+  return {
+    borderColor: isHoverActive ? 'var(--epods--color-border-active)' : 'var(--epods--color-border)',
+    ':focus': {
+      outline: 'none',
+      boxShadow: 'none',
+    },
+  };
+};
+
+export const getLisItemStyle = ({ size, index, highlightedIndex }): StyleObject => {
+  return {
+    backgroundColor: highlightedIndex === index ? 'var(--epods--color-bg-active)' : 'transparent',
+    ...cssStyleBySize(size),
+    ...itemFileNumberInputStyling,
+    cursor: 'pointer',
+    outline: '1px solid transparent',
+    outlineOffset: '-1px',
+  };
 };

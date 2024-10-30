@@ -1,4 +1,4 @@
-import React, { useState, useMemo } from 'react';
+import React, { useState, useMemo, forwardRef, useImperativeHandle } from 'react';
 
 import { PLACEMENT } from 'baseui/popover';
 
@@ -13,15 +13,28 @@ import { borderRadius } from '../../../Utilities/utils/Theming';
 
 import { cssStyleBySize, itemFileNumberInputStyling } from '../styles';
 import { LayerTooltip } from '../../Layer';
+import { SIZE as ButtonSizeType } from '../../Button/types';
 
-const FileNumberInputContextMenu = (props) => {
-  const ref = React.useRef<any>(null);
+const FileNumberInputContextMenu = forwardRef((props: { items: any; size: string; disabled: boolean }, ref) => {
+  const popoverRef = React.useRef<any>(null);
   const [css]: any = useStyletron();
-  const { items, size, disabled } = props;
+  const { items, size = 'default', disabled } = props;
 
   const [highlightedIndex, setHighlightedIndex] = useState(-1);
   const [enabledHighlightedIndex, setEnabledHighlightedIndex] = useState(-1);
   const [isContextMenuOpen, setIsContextMenuOpen] = useState(false);
+  const buttonSize = ButtonSizeType[size];
+
+  useImperativeHandle(ref, () => {
+    return {
+      closeMoreActionsPopover() {
+        /**
+         * Close menu from parent
+         */
+        closeContextMenuAndResetIndex();
+      },
+    };
+  }, []);
 
   /**
    * We need internal highlight index because some items might be disabled.
@@ -43,6 +56,18 @@ const FileNumberInputContextMenu = (props) => {
   const closeContextMenuAndResetIndex = () => {
     setIsContextMenuOpen(false);
     setHighlightedIndex(-1);
+    setEnabledHighlightedIndex(-1);
+  };
+
+  const openContextMenu = (event) => {
+    if (disabled) {
+      event.preventDefault();
+      return;
+    }
+
+    setIsContextMenuOpen(!isContextMenuOpen);
+    setHighlightedIndex(0);
+    setEnabledHighlightedIndex(0);
   };
 
   return (
@@ -75,10 +100,7 @@ const FileNumberInputContextMenu = (props) => {
       size={size}
       inverted
       isOpen={isContextMenuOpen}
-      onClick={() => {
-        setIsContextMenuOpen(!isContextMenuOpen);
-        setHighlightedIndex(-1);
-      }}
+      onClick={openContextMenu}
       onClickOutside={closeContextMenuAndResetIndex}
       onEsc={closeContextMenuAndResetIndex}
       content={() => {
@@ -117,7 +139,7 @@ const FileNumberInputContextMenu = (props) => {
                 <li
                   data-id={item.id}
                   key={item.label + item.href}
-                  tabIndex={item.disabled ? -1 : 0}
+                  tabIndex={-1}
                   className={`d-flex px-s py-xxs align-items-center ${flexJustifyItems} ${css({
                     color: item.disabled ? 'var(--epods--color-text-disabled)' : 'var(--epods--color-text-primary)',
                     ...borderRadius('var(--epods--border-radius)'),
@@ -166,7 +188,7 @@ const FileNumberInputContextMenu = (props) => {
           </ul>
         );
       }}
-      mountNode={ref.current}
+      mountNode={popoverRef.current}
       showArrow={false}
     >
       <div>
@@ -178,16 +200,32 @@ const FileNumberInputContextMenu = (props) => {
           content="More actions"
         >
           <Button
+            tabIndex={0}
             data-testid="epo-file-input-context-menu"
+            aria-expanded={isContextMenuOpen}
             isSelected={isContextMenuOpen}
-            aria-label={disabled}
-            disabled={disabled}
-            size={size}
-            className="force-square-height-based ml-xs"
+            aria-label="More actions"
+            aria-disabled={true}
+            size={buttonSize}
+            className={
+              `force-square-height-based ml-xs ` +
+              css({
+                cursor: disabled ? 'not-allowed' : 'default',
+                pointerEvents: disabled ? 'none' : 'auto',
+                color: disabled ? 'var(--epods--color-text-disabled)' : 'var(--epods--color-text-primary)',
+              })
+            }
             theme="tertiary-phantom"
             endEnhancer={() => <MoreVert size="small" title="Open menu" />}
             onKeyDown={(event: React.KeyboardEvent<HTMLButtonElement>) => {
-              if (isContextMenuOpen && ['Enter', 'NumpadEnter'].includes(event.code)) {
+              /**
+               * Open ctx menu with arrow down/up
+               */
+              if (!isContextMenuOpen && ['ArrowDown', 'ArrowUp'].includes(event.code)) {
+                openContextMenu(event);
+              }
+
+              if (isContextMenuOpen && ['Enter', 'NumpadEnter', 'Space'].includes(event.code)) {
                 if (items[highlightedIndex].onItemSelect) {
                   items[highlightedIndex].onItemSelect();
                 }
@@ -212,10 +250,10 @@ const FileNumberInputContextMenu = (props) => {
             }}
           />
         </LayerTooltip>
-        <span ref={ref}></span>
+        <span ref={popoverRef}></span>
       </div>
     </Popover>
   );
-};
+});
 
 export default FileNumberInputContextMenu;

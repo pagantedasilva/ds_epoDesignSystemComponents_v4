@@ -1,14 +1,13 @@
-import React, { useState } from 'react';
+import DOMPurify from 'dompurify';
+import React, { CSSProperties, useState } from 'react';
 import { useStyletron } from '../../../Themes';
 import { Button } from '../../Button';
 import { DialogFooter } from '../../Dialog';
 import { Input } from '../../Input';
 import { StatefulPanel } from '../../Panel';
-import { Radio } from '../../Radio';
 import { RadioGroup } from '../../Radio-group';
 import { StandardClauseItems, StandardClausesContentProps } from './types';
-import { Textarea } from '../../Textarea';
-import { InputOverrides } from 'baseui/input';
+import meta from '../../../meta-data.json';
 
 export const StandardClausesContent = ({
   handleClose,
@@ -24,7 +23,7 @@ export const StandardClausesContent = ({
   const [css] = useStyletron();
 
   const handleSaveText = () => {
-    handleSave(selected?.description || '', selected);
+    handleSave(DOMPurify.sanitize(selected?.description || '', { USE_PROFILES: { html: true } }), selected);
   };
 
   const handleChangeSearchInput = (input: React.ChangeEvent<HTMLInputElement>) => {
@@ -51,6 +50,18 @@ export const StandardClausesContent = ({
     const selectedClause = standardClauses[index].clauses.filter((clause) => clause.id === e.target.value)[0];
     setSelected(selectedClause);
     setValue(e.target.value);
+  };
+
+  const mimicTextArea: CSSProperties = {
+    backgroundColor: 'var(--epods--textarea-background-color-readonly)',
+    borderColor: 'var(--epods--textarea-border-color-readonly)',
+    borderRadius: 'var(--epods--border-radius)',
+    borderStyle: 'solid',
+    borderWidth: 'var(--epods--textarea-border-width)',
+    color: 'var(--epods--textarea-text-color-disabled)',
+    flexGrow: 1,
+    overflow: 'auto',
+    padding: 'var(--epods--textarea-default-padding-horizontal) var(--epods--textarea-default-padding-vertical)',
   };
 
   return (
@@ -107,20 +118,13 @@ export const StandardClausesContent = ({
             );
           })}
         </div>
-        <Textarea
-          readOnly
-          value={selected?.description}
-          aria-label="Selected standard clause"
-          overrides={
-            {
-              Root: {
-                style: {
-                  flexGrow: 1,
-                },
-              },
-            } as InputOverrides
-          }
-        />
+        <div
+          data-epo={`epo-textarea-${meta.version}`}
+          style={mimicTextArea}
+          dangerouslySetInnerHTML={{
+            __html: DOMPurify.sanitize(selected?.description || '', { USE_PROFILES: { html: true } }),
+          }}
+        ></div>
         <DialogFooter id="standard-clause-dialog">
           <div>
             <Button className="mr-s" onClick={handleClose} theme="secondary">

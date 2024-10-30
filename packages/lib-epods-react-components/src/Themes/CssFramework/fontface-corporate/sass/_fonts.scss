@@ -1,43 +1,36 @@
-@import "~@fontsource/open-sans/scss/mixins";
+/* open-sans-latin-400-normal */
+@font-face {
+	font-family: 'opensans-regular';
+	font-style: normal;
+	font-display: swap;
+	font-weight: 400;
+	src: url(~@fontsource/open-sans/files/open-sans-latin-400-normal.woff2) format('woff2'), url(~@fontsource/open-sans/files/open-sans-latin-400-normal.woff) format('woff');
+	unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+  }
+  
+  /* open-sans-latin-600-normal */
+  @font-face {
+	font-family: 'opensans-semibold';
+	font-style: normal;
+	font-display: swap;
+	font-weight: 600;
+	src: url(~@fontsource/open-sans/files/open-sans-latin-600-normal.woff2) format('woff2'), url(~@fontsource/open-sans/files/open-sans-latin-600-normal.woff) format('woff');
+	unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+  }
+  
+  /* open-sans-latin-700-normal */
+  @font-face {
+	font-family: 'opensans-bold';
+	font-style: normal;
+	font-display: swap;
+	font-weight: 700;
+	src: url(~@fontsource/open-sans/files/open-sans-latin-700-normal.woff2) format('woff2'), url(~@fontsource/open-sans/files/open-sans-latin-700-normal.woff) format('woff');
+	unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+  }
 
-@include fontFace(
-	$display: fallback,
-	$fontDir: "~@fontsource/open-sans/files",
-	$weight: 400,
-	$fontName: "opensans-regular"
-);
 
-@include fontFace(
-	$display: fallback,
-	$fontDir: "~@fontsource/open-sans/files",
-	$weight: 600,
-	$fontName: "opensans-regular"
-);
-
-@include fontFace(
-	$display: fallback,
-	$fontDir: "~@fontsource/open-sans/files",
-  $weight: 600,
-  $fontName: "opensans-semibold"
-);
-
-@include fontFace(
-	$display: fallback,
-	$fontDir: "~@fontsource/open-sans/files",
-	$weight: 700,
-	$fontName: "opensans-regular"
-);
-
-
-@include fontFace(
-	$display: fallback,
-	$fontDir: "~@fontsource/open-sans/files",
-  $weight: 800,
-  $fontName: "opensans-bold"
-);
-/* 
 :root, :host {
 	--epods--font-base: var(--epods--font-primary);
 	--epods--font-base-semibold: var(--epods--font-primary-semibold);
 	--epods--font-base-bold: var(--epods--font-primary-bold);
-} */
+}

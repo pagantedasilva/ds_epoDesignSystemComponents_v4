@@ -125,7 +125,7 @@ function ViewLocal(props: IDummyProps) {
   const codePhase = phase && phase.length > 0 ? phaseChar(phase) : '';
 
   // Phase might be defined with an unexpected phase
-  if (phase.length > 0 && phase !== 'undefined' && !isPhaseValid) {
+  if (phase.length > 0 && phase !== 'undefined' && !isPhaseValid(phase)) {
     console.warn(
       "The phase value has an unexpected value. It accepts any value of 'search', 'examination', 'opposition', 'appeal', 'post grant'"
     );
@@ -160,6 +160,7 @@ function ViewLocal(props: IDummyProps) {
                 data-testid="epo-phase-application-number"
                 data-epo={`epo-phase-application-number-${meta.version}`}
                 {...restPhaseProps}
+                tabIndex={-1}
               >
                 {codePhase}
               </button>
@@ -182,6 +183,7 @@ function ViewLocal(props: IDummyProps) {
                 data-epo={`epo-language-application-number-${meta.version}`}
                 data-testid="epo-language-application-number"
                 {...restLanguageProps}
+                tabIndex={-1}
               >
                 {language}
               </button>

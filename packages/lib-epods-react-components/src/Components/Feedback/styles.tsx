@@ -12,7 +12,8 @@ export const snackbarBaseStylesInline = {
 
 export const snackbarColor = (
   kind: 'info' | 'positive' | 'warning' | 'negative' | 'phantom' | undefined,
-  phantom: boolean) => {
+  phantom: boolean
+) => {
   if (phantom) {
     return {
       backgroundColor: 'transparent',
