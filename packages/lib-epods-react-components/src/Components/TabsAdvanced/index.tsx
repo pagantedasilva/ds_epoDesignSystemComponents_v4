@@ -24,13 +24,12 @@ const defaultContextValue: ITabsContextTypeExtended = {
   className: undefined,
   controlsOnDisabledTabs: false,
   currentEditingTab: '',
-  setCurrentEditingTab: () => { }
+  setCurrentEditingTab: () => { },
 };
 
 export const TabsContext = createContext<ITabsContextTypeExtended>(defaultContextValue);
 
 export const TabsAdvanced = React.forwardRef((props: TabsAdvancedProps, ref) => {
-
   const [currentEditingTab, setCurrentEditingTab] = useState<TtabId | undefined>(undefined);
   const contextValue: ITabsContextTypeExtended = {
     ...props,

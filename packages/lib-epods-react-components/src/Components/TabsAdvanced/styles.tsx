@@ -71,7 +71,6 @@ export const listItemStyles = (disabled: boolean | undefined): StyleObject => {
   };
 };
 
-
 // TabMenuButton styles
 export const labelStyles = (truncateText: boolean | undefined): StyleObject => ({
   display: 'block',
@@ -96,10 +95,9 @@ export const dropdownButtonContainerStyles = (
   isTabEditing: boolean,
   isDisabled: boolean | undefined,
   controlsOnDisabledTabs: boolean | undefined,
-  showOptions: boolean | undefined,
+  showOptions: boolean | undefined
 ): StyleObject => ({
-  display:
-    ((isActive && !isTabEditing) || (isDisabled && controlsOnDisabledTabs)) && showOptions ? 'flex' : 'none',
+  display: ((isActive && !isTabEditing) || (isDisabled && controlsOnDisabledTabs)) && showOptions ? 'flex' : 'none',
   marginLeft: '4px',
 });
 export const dropdownButtonStyles: StyleObject = {
@@ -132,7 +130,7 @@ export const TabItemStyles = ({
   theme,
   isTabEditing,
 }: TabItemStylesParams): StyleObject => {
-  const handleCursor = (() => {
+  const handleCursor = () => {
     if (disabled) {
       return 'not-allowed';
     } else if (!isTabEditing && !isDragging) {
@@ -141,8 +139,8 @@ export const TabItemStyles = ({
       return 'grabbing';
     }
     return 'default';
-  });
-  return ({
+  };
+  return {
     opacity: isDragging && !isDragOverlay ? 0 : undefined,
     boxShadow: isDragOverlay ? 'inset 0px 0px 0px 2px var(--ck-color-focus-border) !important' : undefined,
     backgroundColor: isActive && !phantom ? 'var(--epods--color-bg-toggle-active)' : 'var(--epods--color-bg)',
@@ -186,5 +184,5 @@ export const TabItemStyles = ({
       transform: 'translate(-50%, 50%)',
       bottom: '1px',
     },
-  })
+  };
 };

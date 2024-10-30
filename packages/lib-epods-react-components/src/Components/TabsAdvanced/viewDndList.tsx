@@ -23,8 +23,15 @@ import {
 } from '@dnd-kit/sortable';
 import { restrictToHorizontalAxis } from '@dnd-kit/modifiers';
 import { CSS } from '@dnd-kit/utilities';
-import { ITabItem, DndListProps, DndItemProps, ITabPopoverOption } from './types'
-import { TEST_ID, DND_ACTIVATION_DISTANCE, SCREEN_READER_INSTRUCTIONS, FIRST_TAB_INDEX, LAST_TAB_INDEX, RENAME_ACTION } from './constants';
+import { ITabItem, DndListProps, DndItemProps, ITabPopoverOption } from './types';
+import {
+  TEST_ID,
+  DND_ACTIVATION_DISTANCE,
+  SCREEN_READER_INSTRUCTIONS,
+  FIRST_TAB_INDEX,
+  LAST_TAB_INDEX,
+  RENAME_ACTION,
+} from './constants';
 import { uListStyles, listItemStyles } from './styles';
 import { findIndexes, findItemAndIndexById, getProcessedOptions } from './utils';
 import { FloatingContextMenu } from '../Floating-ui/Components/viewFloatingElements';
@@ -32,21 +39,13 @@ import { useContextMenu } from '../Contextmenu-next';
 
 export const DndList = (props: DndListProps) => {
   const [css] = useStyletron();
-  const {
-    makeTabVisible,
-    updateNavState,
-  } = props;
+  const { makeTabVisible, updateNavState } = props;
 
   const [activeDndItem, setActiveDndItem] = useState<ITabItem | undefined>(undefined);
 
   const tabsContext = useContext(TabsContext);
 
-  const {
-    items,
-    swapSession,
-    phantom,
-    currentEditingTab,
-  } = tabsContext || {};
+  const { items, swapSession, phantom, currentEditingTab } = tabsContext || {};
 
   const activationConstraint = {
     distance: DND_ACTIVATION_DISTANCE,
@@ -78,7 +77,7 @@ export const DndList = (props: DndListProps) => {
     if (activeElement && typeof activeElement.blur === 'function') {
       activeElement.blur();
     }
-    const activeDndId = event.active.id
+    const activeDndId = event.active.id;
     const { item: activeItem, index } = findItemAndIndexById(items, activeDndId);
     setActiveDndItem(activeItem);
   }
@@ -126,13 +125,11 @@ export const DndList = (props: DndListProps) => {
             role="tablist"
             data-name="sessions"
             data-testid={`${TEST_ID}-list`}
-          // TODO: Fix "aria-labelledby" accesibility issues
-          // aria-labelledby="tablist-1"
+            // TODO: Fix "aria-labelledby" accesibility issues
+            // aria-labelledby="tablist-1"
           >
             {items?.map((item, index) => {
-              return (
-                renderItem(item.id, false)
-              );
+              return renderItem(item.id, false);
             })}
           </ul>
         </div>
@@ -148,25 +145,13 @@ export const DndList = (props: DndListProps) => {
     const { item, index } = findItemAndIndexById(items, id);
     if (item) {
       return (
-        <DndItem
-          item={item}
-          key={index}
-          index={index}
-          makeTabVisible={makeTabVisible}
-          isDragOverlay={isDragOverlay}
-        />
+        <DndItem item={item} key={index} index={index} makeTabVisible={makeTabVisible} isDragOverlay={isDragOverlay} />
       );
     }
   }
 };
 
-const DndItem = ({
-  item,
-  index,
-  makeTabVisible,
-  isDragOverlay,
-}: DndItemProps) => {
-
+const DndItem = ({ item, index, makeTabVisible, isDragOverlay }: DndItemProps) => {
   const tabsContext = useContext(TabsContext);
 
   const {
@@ -184,9 +169,9 @@ const DndItem = ({
     contextMenuOnlyOnActive,
   } = tabsContext || {};
 
-  const { id, disabled: isItemDisabled, } = item;
+  const { id, disabled: isItemDisabled } = item;
   const isActive = activeItemId === id;
-  const tabIndex = index === 0 ? FIRST_TAB_INDEX : index == items.length - 1 ? LAST_TAB_INDEX : index
+  const tabIndex = index === 0 ? FIRST_TAB_INDEX : index == items.length - 1 ? LAST_TAB_INDEX : index;
 
   const [css] = useStyletron();
 
@@ -261,7 +246,7 @@ const DndItem = ({
         onClick={(selectedItem: { item: ITabPopoverOption }) => {
           if (selectedItem.item.actionId === RENAME_ACTION) {
             setTimeout(() => {
-              activateTab(item.id)
+              activateTab(item.id);
               setCurrentEditingTab(item.id);
             }, 200);
           } else if (onDropdownAction) {

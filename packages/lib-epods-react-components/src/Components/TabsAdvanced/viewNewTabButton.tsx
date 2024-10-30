@@ -8,11 +8,7 @@ const linkTestId = 'add-new-session';
 
 export const NewTabButton = () => {
   const tabsContext = useContext(TabsContext);
-  const {
-    createTab,
-    allowCreate,
-    customCreate,
-  } = tabsContext || {};
+  const { createTab, allowCreate, customCreate } = tabsContext || {};
 
   const [css] = useStyletron();
 

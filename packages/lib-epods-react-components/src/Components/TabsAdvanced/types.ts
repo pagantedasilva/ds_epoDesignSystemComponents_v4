@@ -14,7 +14,7 @@ export interface ITabItem {
 export interface ITabPopoverOption {
   label: string;
   icon?: string | boolean;
-  id?: string; // TODO: check
+  id?: string;
   actionId?: string;
   colorIcon?: string;
   disabled?: boolean;

@@ -12,7 +12,14 @@ import {
   inputFieldStyles,
   TabItemStyles,
 } from './styles';
-import { SESS_TITLE_MAX_LEN, testId, RENAME_ACTION, DIRECTION_LEFT, DIRECTION_RIGHT, TAB_ITEM_TEST_ID } from './constants';
+import {
+  SESS_TITLE_MAX_LEN,
+  testId,
+  RENAME_ACTION,
+  DIRECTION_LEFT,
+  DIRECTION_RIGHT,
+  TAB_ITEM_TEST_ID,
+} from './constants';
 import { getProcessedOptions } from './utils';
 import { TabItemProps } from './types';
 
@@ -36,7 +43,7 @@ const TabItem = (props: TabItemProps) => {
     className,
   } = tabsContext || {};
 
-  const { item, index, isDragging, isDragOverlay, makeTabVisible } = props
+  const { item, index, isDragging, isDragOverlay, makeTabVisible } = props;
   const { id, disabled } = item;
 
   const isActive = activeItemId === id;
@@ -158,8 +165,8 @@ const TabItem = (props: TabItemProps) => {
               if (e.item.actionId === RENAME_ACTION) {
                 setTimeout(() => {
                   setCurrentEditingTab(id);
-                  makeTabVisible()
-                }, 200)
+                  makeTabVisible();
+                }, 200);
               } else if (onDropdownAction) {
                 onDropdownAction(e, id);
               }
