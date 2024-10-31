@@ -8,12 +8,13 @@ export const PrimeCarousel = React.forwardRef((props: PrimeCarouselStandardProps
 
   return (
     <div
-      className={`${className && className} prime-carousel ${disablePaddingX ? 'px-0' : ''}`}
       data-testid="epo-primecarousel"
       data-epo={`epo-carousel-${meta.version}`}
-      {...{part: `epo-carousel-${meta.version}`}}
+      {...{ part: `epo-carousel-${meta.version}` }}
     >
-      <Carousel {...props} className={`epo-carousel`} />
+      <div className={`${className && className} prime-carousel ${disablePaddingX ? 'px-0' : ''}`}>
+        <Carousel {...props} className={`epo-carousel`} />
+      </div>
     </div>
   );
 });

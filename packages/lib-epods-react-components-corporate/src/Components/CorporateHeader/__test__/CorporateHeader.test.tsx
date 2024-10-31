@@ -4,8 +4,8 @@ import React, { createContext, ReactNode, useContext, useEffect, useMemo, useSta
 import { axe, toHaveNoViolations } from 'jest-axe';
 
 import { useStyletron } from '@epo/epods-react-components/lib/Themes';
-import { CardTitleSubcomponent } from 'src/Components/CardSubcomponents/Title';
-import { DropdownSelectorOptionObject } from 'src/Components/DropdownSelector/types';
+import { CardTitleSubcomponent } from '../../CardSubcomponents/Title';
+import { DropdownSelectorOptionObject } from '../../DropdownSelector/types';
 import { CorporateHeader } from '..';
 import { wrappedWithTheme } from '../../../Utilities/test/test-utils';
 import { ContentCard, ContentCardContent } from '../../ContentCard/index';
