@@ -99,9 +99,6 @@ export const argTypes = {
         summary: 'default',
       },
     },
-    type: {
-      required: false,
-    },
     control: {
       type: 'select',
       options: ['mini', 'compact', 'default', 'large'],

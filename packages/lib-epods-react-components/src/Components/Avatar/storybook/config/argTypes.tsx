@@ -55,9 +55,6 @@ export const argTypes = {
         summary: 'default',
       },
     },
-    type: {
-      required: false,
-    },
     control: { type: 'text' },
   },
   // -----------------------------------

@@ -326,9 +326,6 @@ export const argTypes = {
       ],
       defaultValue: 'Toolbar',
     },
-    type: {
-      summary: 'string',
-    },
   },
   paginatorLeft: {
     description: 'Content for the left side of the paginator',

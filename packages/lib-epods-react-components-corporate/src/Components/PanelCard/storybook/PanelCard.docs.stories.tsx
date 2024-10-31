@@ -20,9 +20,6 @@ export default {
           summary: 'default',
         },
       },
-      type: {
-        required: false,
-      },
       control: {
         type: 'select',
         options: ['default', 'info'],

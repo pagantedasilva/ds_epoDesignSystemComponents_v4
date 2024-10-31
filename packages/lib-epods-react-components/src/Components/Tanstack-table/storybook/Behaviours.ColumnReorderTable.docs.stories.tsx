@@ -9,6 +9,7 @@ export default {
   component: ColumnReorderTable,
   argTypes: {},
   parameters: {
+    poc: true,
     actions: {},
     docs: {
       description: {

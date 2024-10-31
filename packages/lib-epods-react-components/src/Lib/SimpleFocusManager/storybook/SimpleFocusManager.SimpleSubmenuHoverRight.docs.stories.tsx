@@ -17,6 +17,7 @@ export default {
 		story: 'prod',
 	},
 	parameters: {
+		experimental: true,
 		...Decorator(Primary, ArgsTable, PRIMARY_STORY, [], {}, {}),
 	},
 };
