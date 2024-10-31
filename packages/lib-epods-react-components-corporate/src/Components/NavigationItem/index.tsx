@@ -13,7 +13,6 @@ import { Tooltip } from '../Tooltip';
 
 export const NavigationItem = React.forwardRef<HTMLDivElement, NavigationItemProps>((props, ref) => {
   const {
-    itemPosition,
     isExpanded,
     children,
     icon,
@@ -21,7 +20,9 @@ export const NavigationItem = React.forwardRef<HTMLDivElement, NavigationItemPro
     hasChevron,
     isActive,
     theme,
-    handleSelectedItemValue,
+    handleClick,
+    item,
+    level,
     ...rest
   } = props;
 
@@ -33,7 +34,7 @@ export const NavigationItem = React.forwardRef<HTMLDivElement, NavigationItemPro
       tabIndex={0}
       {...rest}
       role="button"
-      onClick={() => handleSelectedItemValue(itemPosition)}
+      onClick={() => handleClick(item, level)}
     >
       <div className={useCss(navigationItemStyles)}>
         {icon && (badge === '' || badge == undefined) && (

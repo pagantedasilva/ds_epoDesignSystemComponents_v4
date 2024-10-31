@@ -7,5 +7,15 @@ export type NavigationItemProps = {
   hasChevron?: boolean;
   isActive?: boolean;
   theme?: 'primary' | 'secondary';
-  handleSelectedItemValue?: any; // TO DO: GIVE TYPE
+  handleClick?: any;
+  item?: NavigationItemType | NavigationItemType[];
+  level?: number;
 } & React.ComponentPropsWithRef<'div'>;
+
+export type NavigationItemType = {
+  icon: string;
+  label: string;
+  to?: string;
+  badge?: string;
+  submenu?: NavigationItemType[];
+};

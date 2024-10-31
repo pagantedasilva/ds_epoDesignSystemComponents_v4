@@ -3,7 +3,7 @@ import { NavigationItem } from '../index';
 import { NavigationItemProps } from '../types';
 import { argTypes } from './config/argTypes';
 import { useStyletron } from '../../../Themes';
-import { NavigationPanel }from '../../NavigationPanel'
+import { PrimaryPanel }from '../../NavigationWebApp/index'
 
 export default {
   title: 'Navigation/NavigationItem',
@@ -17,8 +17,7 @@ export const Primary = ({ ...args }: NavigationItemProps) => {
   const [css]: any = useStyletron();
 
   return (
-    // <div className={css({ backgroundColor: 'var(--epods--color-corporate-cool-grey-15)' })}>
-    <NavigationPanel expanded={isExpanded}>
+    <div className={css({ backgroundColor: 'var(--epods--color-corporate-cool-grey-15)' })}>
     <NavigationItem
       isExpanded={isExpanded}
       icon={icon}
@@ -46,6 +45,6 @@ export const Primary = ({ ...args }: NavigationItemProps) => {
       >
         {children}
       </NavigationItem>
-    </NavigationPanel>
+      </div>
   );
 };
