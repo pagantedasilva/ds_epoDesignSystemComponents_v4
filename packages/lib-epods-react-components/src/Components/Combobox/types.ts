@@ -1,7 +1,5 @@
 import { ComboboxProps } from 'baseui/combobox';
-import React from 'react';
 import { BaseCustomFormProps } from '../../Utilities/types/SharedProps';
-import { ComboboxOverrides } from 'baseui/combobox/types';
 
 export const SIZE = {
   mini: 'mini',
@@ -17,110 +15,48 @@ export type Option = {
 
 export type Value = ReadonlyArray<Option>;
 
-// Dummy and Smart shared props
 export interface ISharedOwnProps {
   /**
-   * Defines if the control is not editable.
+   * If true, makes the input field uneditable.
    */
   readOnly?: boolean;
 
   /**
-   * Label used for the listbox/popup with options.
+   * Additional properties to pass to the popover that contains the dropdown.
    */
-  listBoxLabel?: string;
-
-  /**
-   * Used to render a custom node besides the default.
-   */
-  mapOptionToNode?: React.ComponentType<{
-    isSelected: boolean;
-    option: Option;
-  }>;
-
-  /**
-   * Options are often fetched from a remote server, provides a simple way to
-   * map whatever value the client gets into a visible string in the list item.
-   */
-  mapOptionToString: (a: Option) => string;
-
-  /**
-   * A ref to access the inner Input component.
-   */
-  inputRef?: React.RefObject<HTMLElement>;
-
-  /**
-   * Called when the input loses focus.
-   */
-  onBlur?: (a: React.ChangeEvent<HTMLInputElement>) => unknown;
-
-  /**
-   * Called when the input value changes or an option is selected.
-   * If the user selects a suggested option, that option will be provided as the second parameter.
-   * Otherwise, the second parameter will be null.
-   */
-  onChange: (b: string, a: Option | null) => unknown;
-
-  /**
-   * Called when the input enters focus.
-   */
-  onFocus?: (a: React.ChangeEvent<HTMLInputElement>) => unknown;
-
-  /**
-   * Called when no option is selected, and the enter key is pressed.
-   * The argument to this function is another function to close the listbox if needed.
-   */
-  onSubmit?: (a: { closeListbox: () => void; value: string }) => unknown;
-
-  /**
-   * Data to populate list items in the dropdown menu.
-   */
-  options: Option[];
-
-  /**
-   * Custom overrides for the Combobox component.
-   */
-  overrides?: ComboboxOverrides;
-
-  /**
-  * Object for adding properties to the popover
-  */
   PopoverProps?: object;
 
   /**
-   * Object for adding properties to the popover body props
+   * Additional properties to pass to the popover body, which wraps the dropdown content.
    */
   PopoverBodyProps?: object;
 
   /**
-   * Add or override styles in the ListBox
+   * Style overrides for the dropdown list container.
    */
   ListBoxStyle?: object;
 
   /**
-   * Add or override styles in the ListItem
+   * Style overrides for each item in the dropdown list.
    */
   ListItemStyle?: object;
 
   /**
-   * Add or override styles in the ListBox
+   * Style overrides for the input field container.
    */
   InputContainerStyle?: object;
 
   /**
-   * Configures the height of input and list item elements.
+   * Specifies the height (and optionally width) of input and list items.
    */
   size?: keyof typeof SIZE;
 
   /**
-   * Initial text provided to the input element.
-   */
-  value: string;
-  
-  /**
-   * Automatically selects on focus the existing content and prepares the field for replacement with the next key press
+   * Automatically selects all input text on focus, making it easier to replace.
    */
   autoSelectOnFocus?: boolean;
 }
+
 
 type ISharedExternalProps = ComboboxProps; // External libraries props shared between smart and dummy
 
