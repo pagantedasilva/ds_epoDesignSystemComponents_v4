@@ -49,7 +49,7 @@ export const popoverBaseStyle = (props: StatefulPopoverProps & PopoverProps): St
   const width = isPresetPopoverSize ? PopoverSizes[size] : size;
 
   const isPresetPopoverPaddingSize = ['large', 'default', 'compact', 'mini'].includes(size);
-  const paddingValueSize = isPresetPopoverPaddingSize ? PopoverPadding[size] : size;
+  const paddingValueSize = isPresetPopoverPaddingSize ? PopoverPadding[size] : PopoverPadding['default'];
 
   const isPresetPopoverFontSize = ['large', 'default', 'compact', 'mini'].includes(size);
   const fontSize = isPresetPopoverFontSize ? PopoverFontSize[size] : size;
@@ -63,7 +63,12 @@ export const popoverBaseStyle = (props: StatefulPopoverProps & PopoverProps): St
     fontFamily: 'var(--epods--font-base)',
     border: 'none',
     ...marginSize('0px', '0px', '0px', '0px'),
-    ...paddingSize(`${paddingValueSize}`, `${paddingValueSize}`, `${paddingValueSize}`, `${paddingValueSize}`),
+    ...paddingSize(
+      `${paddingValueSize.leftVertical}`,
+      `${paddingValueSize.right}`,
+      `${paddingValueSize.leftVertical}`,
+      `${paddingValueSize.leftVertical}`
+    ),
     fontSize: fontSize,
     lineHeight: lineHeight,
     ...borderRadius('0px'),
