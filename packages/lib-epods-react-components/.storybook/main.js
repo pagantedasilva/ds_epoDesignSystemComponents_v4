@@ -95,16 +95,16 @@ module.exports = {
   ],
 
   addons: [
-    //'@storybook/addon-links',
-    //'@storybook/addon-viewport',
+    '@storybook/addon-links',
+    '@storybook/addon-viewport',
     '@storybook/addon-a11y',
     '@storybook/addon-docs',
     '@storybook/addon-controls',
-    //'@storybook/addon-essentials',
+    '@storybook/addon-essentials',
     '@storybook/addon-storysource',
-    'storybook-dark-mode',
+    //'storybook-dark-mode',
     // 'storybook-addon-themes',
-    'storybook-custom-theme-switcher',
+    //'storybook-custom-theme-switcher',
     // 'storybook-addon-designs',
     {
       name: '@storybook/addon-postcss',

@@ -110,12 +110,14 @@ export const View = (props: IDummyProps) => {
     onClickGlobalMenu,
     leftSide,
     rightSide,
+    hamburgerMenu,
     backgroundColor = 'var(--epods--color-bg)',
     ...rest
   } = props;
   return (
     <HeaderContainer backgroundColor={backgroundColor} {...rest}>
       <HeaderSubContainerMain>
+        {hamburgerMenu && hamburgerMenu}
         {logo && <HeaderLogo alt="Logo European Patent Office" src={logo} />}
         {globalMenu && <HeaderGlobalMenu onClickDrawer={onClickGlobalMenu} />}
         {appName && <HeaderTitle>{appName}</HeaderTitle>}
