@@ -314,4 +314,114 @@ describe('Item component', () => {
         fireEvent.keyDown(buttonElement, { key: 'Enter', code: 'Enter' });
         expect(mockOnKeyDown).toHaveBeenCalled();
     });
+
+    test('ItemWrapper should have correct default styles and attributes', () => {
+        const ItemWithThemeDefault = wrappedWithTheme(
+            <Item {...baseProps} id="0.01" />
+        );
+        const { container } = render(<ItemWithThemeDefault />);
+    
+        const divElement = container.querySelector('div[data-epo^="epo-item-"][part^="epo-item-"]');
+        expect(divElement).toBeInTheDocument();
+        if (!divElement) {
+            throw new Error('No se encontró el div con el selector proporcionado');
+        }
+    
+        expect(divElement).toHaveStyle(`
+            cursor: pointer;
+            margin-top: 0px;
+            margin-right: var(--epods--space-inset-xs);
+            margin-bottom: var(--epods--space-inset-xs);
+            margin-left: var(--epods--space-inset-xs);
+            width: 100%;
+            overflow: hidden;
+            border-radius: 4px;
+            flex-grow: 1;
+            display: flex;
+        `);
+
+        expect(divElement).toHaveAttribute('aria-disabled', 'false');
+
+        const childDivElement = divElement.querySelector('div');
+        expect(childDivElement).toBeInTheDocument();
+        expect(childDivElement).toHaveAttribute('id', '0.01');
+        expect(childDivElement).toHaveStyle(`
+            display: flex;
+            align-items: center;
+            overflow: hidden;
+            width: 100%;
+            border-radius: 4px;
+            min-height: 26px;
+            background-color: transparent;
+            font-size: var(--epods--dropdown-default-font-size);
+        `);
+
+        const parentDivElement = divElement.parentElement;
+        expect(parentDivElement).toBeInTheDocument();
+        expect(parentDivElement).toHaveStyle(`
+            display: flex;
+            alignItems: center;
+            width: 100%;
+        `);
+      });
+
+      test('ItemWrapper should have correct styles when size is compact', () => {
+        const ItemWithThemeDefault = wrappedWithTheme(
+            <Item {...baseProps} id="0.01" size='compact' />
+        );
+        const { container } = render(<ItemWithThemeDefault />);
+    
+        const divElement = container.querySelector('div[data-epo^="epo-item-"][part^="epo-item-"]');
+        expect(divElement).toBeInTheDocument();
+        if (!divElement) {
+            throw new Error('No se encontró el div con el selector proporcionado');
+        }
+
+        const childDivElement = divElement.querySelector('div');
+        expect(childDivElement).toBeInTheDocument();
+        expect(childDivElement).toHaveAttribute('id', '0.01');
+        expect(childDivElement).toHaveStyle(`
+            min-height: 20px;
+            font-size: var(--epods--dropdown-compact-font-size);
+        `);
+      });
+
+      test('ItemWrapper should have correct styles when size is large', () => {
+        const ItemWithThemeDefault = wrappedWithTheme(
+            <Item {...baseProps} id="0.01" size='large' />
+        );
+        const { container, getByRole } = render(<ItemWithThemeDefault />);
+    
+        const divElement = container.querySelector('div[data-epo^="epo-item-"][part^="epo-item-"]');
+        expect(divElement).toBeInTheDocument();
+        if (!divElement) {
+            throw new Error('No se encontró el div con el selector proporcionado');
+        }
+
+        const childDivElement = divElement.querySelector('div');
+        expect(childDivElement).toBeInTheDocument();
+        expect(childDivElement).toHaveStyle(`
+            font-size: var(--epods--dropdown-large-font-size);
+        `);
+      });
+
+      test('ItemWrapper should have correct styles when size is large and selected true', () => {
+        const ItemWithThemeDefault = wrappedWithTheme(
+            <Item {...baseProps} id="0.01" size='mini' selected />
+        );
+        const { container } = render(<ItemWithThemeDefault />);
+    
+        const divElement = container.querySelector('div[data-epo^="epo-item-"][part^="epo-item-"]');
+        expect(divElement).toBeInTheDocument();
+        if (!divElement) {
+            throw new Error('No se encontró el div con el selector proporcionado');
+        }
+
+        const childDivElement = divElement.querySelector('div');
+        expect(childDivElement).toBeInTheDocument();
+        expect(childDivElement).toHaveStyle(`
+            font-size: var(--epods--dropdown-mini-font-size);
+            background-color: var(--epods--color-bg-active);
+        `);
+      });
 });
