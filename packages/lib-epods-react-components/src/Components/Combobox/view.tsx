@@ -18,7 +18,7 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
   const [isFocused, setIsFocused] = useState(false);
   const localOverrides = customOverrides(props, positive, isFocused);
 
-  const handleFocus = (event:  React.ChangeEvent<HTMLInputElement>) => {
+  const handleFocus = (event: React.ChangeEvent<HTMLInputElement>) => {
     setIsFocused(true);
 
     // Auto-select content if autoSelectOnFocus is enabled

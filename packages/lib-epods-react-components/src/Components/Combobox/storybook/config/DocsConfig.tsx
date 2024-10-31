@@ -104,8 +104,8 @@ export const examplesJson = [
         cols: 'col-md-12',
         tags: [
           { label: 'Basic', theme: 'info' },
-          { label: 'v2.0', theme: 'positive' },
           { label: 'v3.0', theme: 'positive' },
+          { label: 'v4.0', theme: 'positive' },
         ],
       }
     ],
