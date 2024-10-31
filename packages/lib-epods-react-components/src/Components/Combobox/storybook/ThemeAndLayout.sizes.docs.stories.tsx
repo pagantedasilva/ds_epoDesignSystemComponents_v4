@@ -44,7 +44,7 @@ export const Sizes = (args: ComboboxProps) => {
         <FormControl label="Default">
           <Combobox
             options={options}
-            mapOptionToString={(option) => option.label}
+            mapOptionToString={(option: any) => option.label}
             value={''}
             onChange={(nextValue ) => {
                 console.log(nextValue);
@@ -56,7 +56,7 @@ export const Sizes = (args: ComboboxProps) => {
         <FormControl label="Mini">
           <Combobox
               options={options}
-              mapOptionToString={(option) => option.label}
+              mapOptionToString={(option: any) => option.label}
               value={''}
               onChange={(nextValue ) => {
                   console.log(nextValue);
@@ -69,7 +69,7 @@ export const Sizes = (args: ComboboxProps) => {
         <FormControl label="Compact">
           <Combobox
               options={options}
-              mapOptionToString={(option) => option.label}
+              mapOptionToString={(option: any) => option.label}
               value={''}
               onChange={(nextValue ) => {
                   console.log(nextValue);
@@ -82,7 +82,7 @@ export const Sizes = (args: ComboboxProps) => {
         <FormControl label="Large">
           <Combobox
               options={options}
-              mapOptionToString={(option) => option.label}
+              mapOptionToString={(option: any) => option.label}
               value={''}
               onChange={(nextValue ) => {
                   console.log(nextValue);

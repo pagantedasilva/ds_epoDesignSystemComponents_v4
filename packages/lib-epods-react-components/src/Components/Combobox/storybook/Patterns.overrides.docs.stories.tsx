@@ -53,7 +53,7 @@ export const Overrides = (args: ISmartProps) => {
       >
       <Combobox
         value={value}
-        mapOptionToString={(o) => o.label}
+        mapOptionToString={(o: any) => o.label}
         onChange={(nextValue) => setValue(nextValue)}
         options={bffOptions}
         overrides={{

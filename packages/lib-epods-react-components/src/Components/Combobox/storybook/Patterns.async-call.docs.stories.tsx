@@ -74,7 +74,7 @@ export const AsyncCall = (args: ISmartProps) => {
      <Combobox
         value={value}
         onChange={handleChange}
-        mapOptionToString={(option) => option.label}
+        mapOptionToString={(option: any) => option.label}
         options={options}
       />
       </FormControl>

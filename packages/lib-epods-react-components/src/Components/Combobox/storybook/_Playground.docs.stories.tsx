@@ -68,7 +68,7 @@ export const PlaygroundLite = ({ positive, error, disabled, size, ...args }: Com
           size={size}
           className={css({ maxWidth: '300px' })}
           id="epo-combobox"
-          mapOptionToString={(option) => option.label}
+          mapOptionToString={(option: any) => option.label}
           value={value}
           onChange={(nextValue ) => {
             setValue(nextValue );

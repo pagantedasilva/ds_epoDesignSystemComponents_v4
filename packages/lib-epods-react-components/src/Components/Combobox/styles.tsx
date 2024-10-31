@@ -56,7 +56,7 @@ export const comboboxStatusStyle = (
   const defaultCrtl = {
     backgroundColor: 'var(--epods--color-bg-input)',
     ...borderColor($disabled ? 'var(--epods--color-border-light)' : 'var(--epods--color-border)'),
-    borderStyle: 'solid',
+    ...borderStyle('solid'),
     ':hover': {
       ...borderColor($disabled ? 'var(--epods--color-border-light)' : 'var(--epods--color-border-active)'),
     }

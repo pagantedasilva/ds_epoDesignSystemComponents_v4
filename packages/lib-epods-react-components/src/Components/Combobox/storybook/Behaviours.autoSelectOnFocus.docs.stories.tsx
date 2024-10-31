@@ -65,7 +65,7 @@ export const AutoSelectOnFocus = (args: ISmartProps) => {
       <Combobox
         value={value}
         onChange={(nextValue) => setValue(nextValue)}
-        mapOptionToString={(option) => option.label}
+        mapOptionToString={(option: any) => option.label}
         options={filteredOptions}
         autoSelectOnFocus
       />

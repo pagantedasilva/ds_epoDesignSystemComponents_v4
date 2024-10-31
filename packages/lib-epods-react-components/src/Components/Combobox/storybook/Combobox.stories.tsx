@@ -54,7 +54,7 @@ export const Info = (args: ISmartProps) => {
           {...args}
           className={css({ maxWidth: '300px' })}
           id="epo-combobox"
-          mapOptionToString={(option) => option.label}
+          mapOptionToString={(option: any) => option.label}
           value={value}
           onChange={(nextValue ) => {
             setValue(nextValue );
@@ -86,7 +86,7 @@ export const Filter = (args: ISmartProps) => {
         <Combobox
           value={value}
           onChange={(nextValue) => setValue(nextValue)}
-          mapOptionToString={(option) => option.label}
+          mapOptionToString={(option: any) => option.label}
           options={filteredOptions}
         />
       </div>
@@ -102,7 +102,7 @@ export const FilterWithAutoSelectOnFocus = (args: ISmartProps) => {
   }
 
   const filteredOptions = React.useMemo(() => {
-    return options.filter((option) => {
+    return options.filter((option: any) => {
       const optionAsString = mapOptionToString(option);
       return optionAsString.toLowerCase().includes(value.toLowerCase());
     });
@@ -113,7 +113,7 @@ export const FilterWithAutoSelectOnFocus = (args: ISmartProps) => {
       <Combobox
         value={value}
         onChange={(nextValue) => setValue(nextValue)}
-        mapOptionToString={(option) => option.label}
+        mapOptionToString={(option: any) => option.label}
         options={filteredOptions}
         autoSelectOnFocus
       />
@@ -126,7 +126,7 @@ export const Variants = (args: ISmartProps) => {
     <div style={{ width: '400px' }}>
       <Combobox
         options={options}
-        mapOptionToString={(option) => option.label}
+        mapOptionToString={(option: any) => option.label}
         value={''}
         onChange={(nextValue ) => {
             console.log(nextValue);
@@ -136,7 +136,7 @@ export const Variants = (args: ISmartProps) => {
       <br />
       <Combobox
         options={options}
-        mapOptionToString={(option) => option.label}
+        mapOptionToString={(option: any) => option.label}
         value={''}
         onChange={(nextValue ) => {
             console.log(nextValue);
@@ -146,7 +146,7 @@ export const Variants = (args: ISmartProps) => {
       <br />
       <Combobox 
         options={options} 
-        mapOptionToString={(option) => option.label}
+        mapOptionToString={(option: any) => option.label}
         value={''}
         onChange={(nextValue ) => {
             console.log(nextValue);
@@ -156,7 +156,7 @@ export const Variants = (args: ISmartProps) => {
       <br />
       <Combobox
         options={options}
-        mapOptionToString={(option) => option.label}
+        mapOptionToString={(option: any) => option.label}
         value={''}
         onChange={(nextValue ) => {
             console.log(nextValue);
@@ -173,7 +173,7 @@ export const Sizes = (args: ISmartProps) => {
     <Combobox
         size="mini"
         options={options}
-        mapOptionToString={(option) => option.label}
+        mapOptionToString={(option: any) => option.label}
         value={''}
         onChange={(nextValue ) => {
             console.log(nextValue);
@@ -183,7 +183,7 @@ export const Sizes = (args: ISmartProps) => {
       <Combobox
         size="compact"
         options={options}
-        mapOptionToString={(option) => option.label}
+        mapOptionToString={(option: any) => option.label}
         value={''}
         onChange={(nextValue ) => {
             console.log(nextValue);
@@ -193,7 +193,7 @@ export const Sizes = (args: ISmartProps) => {
       <Combobox
         size="default"
         options={options}
-        mapOptionToString={(option) => option.label}
+        mapOptionToString={(option: any) => option.label}
         value={''}
         onChange={(nextValue ) => {
             console.log(nextValue);
@@ -203,7 +203,7 @@ export const Sizes = (args: ISmartProps) => {
       <Combobox
         size="large"
         options={options}
-        mapOptionToString={(option) => option.label}
+        mapOptionToString={(option: any) => option.label}
         value={''}
         onChange={(nextValue ) => {
             console.log(nextValue);
@@ -228,7 +228,7 @@ export const LongOptionLabelText = (args: ISmartProps) => {
       <Combobox
         className={css({ width: '400px' })}
         id="epo-dropdown-97586"
-        mapOptionToString={(option) => option.label}
+        mapOptionToString={(option: any) => option.label}
         value={value}
         onChange={(nextValue ) => {
           setValue(nextValue );

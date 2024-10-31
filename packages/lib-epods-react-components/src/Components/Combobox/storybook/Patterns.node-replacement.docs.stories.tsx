@@ -78,7 +78,7 @@ export const NodeReplacement = (args: ISmartProps) => {
       <Combobox
         value={value}
         onChange={(nextValue) => setValue(nextValue)}
-        mapOptionToString={(o) => o.label}
+        mapOptionToString={(o: any) => o.label}
         mapOptionToNode={replacementNode}
         options={bffOptions}
       />

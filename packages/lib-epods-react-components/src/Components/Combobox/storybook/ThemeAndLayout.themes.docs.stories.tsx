@@ -44,7 +44,7 @@ export const Themes = (args: ComboboxProps) => {
         <FormControl label="Default">
           <Combobox
             options={options}
-            mapOptionToString={(option) => option.label}
+            mapOptionToString={(option: any) => option.label}
             value={''}
             onChange={(nextValue ) => {
                 console.log(nextValue);
@@ -56,7 +56,7 @@ export const Themes = (args: ComboboxProps) => {
         <FormControl label="Disabled" disabled>
           <Combobox
               options={options}
-              mapOptionToString={(option) => option.label}
+              mapOptionToString={(option: any) => option.label}
               value={''}
               onChange={(nextValue ) => {
                   console.log(nextValue);
@@ -69,7 +69,7 @@ export const Themes = (args: ComboboxProps) => {
         <FormControl label="ReadOnly">
           <Combobox
               options={options}
-              mapOptionToString={(option) => option.label}
+              mapOptionToString={(option: any) => option.label}
               value={''}
               onChange={(nextValue ) => {
                   console.log(nextValue);
@@ -82,7 +82,7 @@ export const Themes = (args: ComboboxProps) => {
         <FormControl label="Error" error>
           <Combobox
               options={options}
-              mapOptionToString={(option) => option.label}
+              mapOptionToString={(option: any) => option.label}
               value={''}
               onChange={(nextValue ) => {
                   console.log(nextValue);
@@ -95,7 +95,7 @@ export const Themes = (args: ComboboxProps) => {
         <FormControl label="Positive" positive>
           <Combobox
               options={options}
-              mapOptionToString={(option) => option.label}
+              mapOptionToString={(option: any) => option.label}
               value={''}
               onChange={(nextValue ) => {
                   console.log(nextValue);
