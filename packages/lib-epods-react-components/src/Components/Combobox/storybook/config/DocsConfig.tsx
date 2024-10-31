@@ -95,32 +95,6 @@ export const examplesJson = [
     ],
   },
   {
-    group: 'Variants',
-    icon: ({ size, color }: any) => <Style size={size} color={color} />,
-    examples: [
-      {
-        title: 'Filter',
-        storyId: 'forms-select-variants--filter',
-        cols: 'col-md-12',
-        tags: [
-          { label: 'Basic', theme: 'info' },
-          { label: 'v2.0', theme: 'positive' },
-          { label: 'v3.0', theme: 'positive' },
-        ],
-      },
-      {
-        title: 'Custom Width Item List',
-        storyId: 'forms-select-variants--custom-width-item-list',
-        cols: 'col-md-12',
-        tags: [
-          { label: 'Basic', theme: 'info' },
-          { label: 'v2.0', theme: 'positive' },
-          { label: 'v3.0', theme: 'positive' },
-        ],
-      },
-    ],
-  },
-  {
     group: 'Behaviours',
     icon: ({ size, color }: any) => <Style size={size} color={color} />,
     examples: [
