@@ -144,9 +144,7 @@ export const DndList = (props: DndListProps) => {
   function renderItem(id: UniqueIdentifier, isDragOverlay: boolean) {
     const { item, index } = findItemAndIndexById(items, id);
     if (item) {
-      return (
-        <DndItem item={item} key={index} index={index} makeTabVisible={makeTabVisible} isDragOverlay={isDragOverlay} />
-      );
+      return <DndItem item={item} index={index} makeTabVisible={makeTabVisible} isDragOverlay={isDragOverlay} />;
     }
   }
 };
