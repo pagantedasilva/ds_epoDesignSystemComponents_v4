@@ -17,11 +17,6 @@ export type Value = ReadonlyArray<Option>;
 
 export interface ISharedOwnProps {
   /**
-   * If true, sets the input field's style to indicate a positive or success 
-   */
-  positive?: boolean;
-
-  /**
    * If true, makes the input field uneditable.
    */
   readOnly?: boolean;
