@@ -11,13 +11,26 @@ export const argTypes = {
         summary: 'primary',
       },
     },
-    type: {
-      required: false,
-    },
-    defaultValue: 'primary',
     control: {
       type: 'select',
       options: ['primary', 'secondary', 'tertiary', 'toggle'],
+    },
+  },
+  size: {
+    description: 'Defines the size of the component based on a list of presets',
+    table: {
+      category: 'Theming and layout',
+      disable: false,
+      type: {
+        summary: "'mini', 'compact', 'default'",
+      },
+      defaultValue: {
+        summary: 'default',
+      },
+    },
+    control: {
+      type: 'select',
+      options: ['mini', 'compact', 'default'],
     },
   },
   disabled: {
@@ -31,9 +44,6 @@ export const argTypes = {
       defaultValue: {
         summary: false,
       },
-    },
-    type: {
-      required: false,
     },
     defaultValue: false,
     control: { type: 'boolean' },
@@ -54,23 +64,6 @@ export const argTypes = {
     control: {
       type: 'select',
       options: ['default', 'pill', 'round', 'square', 'first', 'last'],
-    },
-  },
-  size: {
-    description: 'Defines the size of the component based on a list of presets',
-    table: {
-      category: 'Theming and layout',
-      disable: false,
-      type: {
-        summary: "'mini', 'compact', 'default'",
-      },
-      defaultValue: {
-        summary: 'default',
-      },
-    },
-    control: {
-      type: 'select',
-      options: ['mini', 'compact', 'default'],
     },
   },
   disableKeyboardSupport: {

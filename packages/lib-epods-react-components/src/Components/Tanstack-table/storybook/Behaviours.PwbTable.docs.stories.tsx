@@ -9,6 +9,7 @@ export default {
   component: PwbTable,
   argTypes: {},
   parameters: {
+    poc: true,
     actions: {},
     docs: {
       description: {

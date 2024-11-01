@@ -10,6 +10,7 @@ export default {
   component: RowColorPickerTable,
   argTypes: {},
   parameters: {
+    poc: true,
     actions: {},
     docs: {
       description: {
@@ -234,7 +235,8 @@ function GenericTable<T>({ columns, items, onRowClick }: GenericTableProps<T>) {
           taskKeys={Object.keys(taskTypeToDefaultColor)}
           rowColors={rowColors}
         />
-        <table className="table"
+        <table
+          className="table"
           style={{
             borderCollapse: 'collapse',
             tableLayout: 'fixed',

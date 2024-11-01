@@ -60,7 +60,11 @@ export const ListItemStyle = ({
         ? 'var(--epods--color-bg-visited)'
         : 'none',
     borderRadius: 'var(--epods--list-item-border-radius)',
-    border: 'var(--epods--list-item-transparent-border)',
+    border: $selected
+      ? 'var(--epods--list-item-transparent-border)'
+      : $isHighlighted
+        ? 'var(--epods--list-item-hover-border)'
+        : 'var(--epods--list-item-transparent-border)', //var(--epods--list-item-transparent-border)
     ':hover': {
       border: 'var(--epods--list-item-hover-border)',
       ..._hoverDisabled,

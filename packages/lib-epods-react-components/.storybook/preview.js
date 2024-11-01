@@ -6,6 +6,7 @@ import { BaseProvider } from '../src/Themes/';
 import { Theme } from '../src/Themes/themeProvider/ThemeProvider';
 import addHeadWarning from './head-warning'; // BUILD
 import { ThemeSwitcherPG } from './ThemeSwitcherPG';
+import { Badge } from '../src/Components/Badge'
 
 //* SERVE remove 1st slash to switch between SERVE or BUILD commented section
 import '../src/Themes/CssFramework/color-palette/sass/main.scss'; // root
@@ -25,12 +26,12 @@ import '../src/Themes/CssFramework/utilities/sass/container.scss';
 import '../src/Themes/CssFramework/utilities/sass/main.scss';
 
 // Corporate
-import '../src/Themes/CssFramework/fontface-corporate/sass/main.scss';
-import '../../lib-epods-react-components-corporate/src/Themes/CssFramework/color-palette/sass/main.scss';
-import '../../lib-epods-react-components-corporate/src/Themes/CssFramework/sizing/sass/main.scss';
-import '../../lib-epods-react-components-corporate/src/Themes/CssFramework/theme-light/sass/main.scss';
-import '../../lib-epods-react-components-corporate/src/Themes/CssFramework/components/sass/components/common';
-import '../../lib-epods-react-components-corporate/src/Themes/CssFramework/components/sass/components/primereact';
+// import '../src/Themes/CssFramework/fontface-corporate/sass/main.scss';
+// import '../../lib-epods-react-components-corporate/src/Themes/CssFramework/color-palette/sass/main.scss';
+// import '../../lib-epods-react-components-corporate/src/Themes/CssFramework/sizing/sass/main.scss';
+// import '../../lib-epods-react-components-corporate/src/Themes/CssFramework/theme-light/sass/main.scss';
+// import '../../lib-epods-react-components-corporate/src/Themes/CssFramework/components/sass/components/common';
+// import '../../lib-epods-react-components-corporate/src/Themes/CssFramework/components/sass/components/primereact';
 
 /*/ // BUILD
 import './CSS/reset.min.css'; // root
@@ -96,31 +97,31 @@ export const parameters = {
     },
   },
   controls: { expanded: true },
-  darkMode: {
-    // Override the corporate dark theme
-    dark: { ...themes.dark, appBg: '#2f3a40' },
-    // Override the corporate light theme
-    light: { ...themes.light, appBg: 'white' },
-    current: 'neutral',
-    darkClass: 'dark',
-    lightClass: 'neutral',
-    classTarget: 'body',
-    stylePreview: true,
-  },
-  theme: {
-    selector: 'body',
-    dataAttr: 'epo-theme',
-    /* Put all theme options in
-	  themeOptions. You can name
-	  customeTheme as you want.*/
-    themeOptions: {
-      default: '', // empty string for option to get back to default theme
-      customeNeutralLight: 'light',
-      customeNeutralDark: 'dark',
-      customeCoporate: 'corporate',
-    },
-    defaultTheme: '',
-  },
+  // darkMode: {
+  //   // Override the corporate dark theme
+  //   dark: { ...themes.dark, appBg: '#2f3a40' },
+  //   // Override the corporate light theme
+  //   light: { ...themes.light, appBg: 'white' },
+  //   current: 'neutral',
+  //   darkClass: 'dark',
+  //   lightClass: 'neutral',
+  //   classTarget: 'body',
+  //   stylePreview: true,
+  // },
+  // theme: {
+  //   selector: 'body',
+  //   dataAttr: 'epo-theme',
+  //   /* Put all theme options in
+	//   themeOptions. You can name
+	//   customeTheme as you want.*/
+  //   themeOptions: {
+  //     default: '', // empty string for option to get back to default theme
+  //     customeNeutralLight: 'light',
+  //     customeNeutralDark: 'dark',
+  //     customeCoporate: 'corporate',
+  //   },
+  //   defaultTheme: '',
+  // },
 };
 
 export const decorators = [
@@ -154,6 +155,9 @@ export const decorators = [
             </div>
           ) : (
             <div class="corpora te-theme">
+              {options?.parameters?.experimental && <div className="text-right"><Badge theme="red">Experimental</Badge></div>}
+              {options?.parameters?.poc && <div className="text-right"><Badge theme="red">Proof of concept</Badge></div>}
+              {options?.parameters?.nonstable && <div className="text-right"><Badge theme="red" backgroundColor="var(--epods--color-signal-warning-border)">Non stable</Badge></div>}
               <Story style={{ height: '100%' }} />
             </div>
           )}

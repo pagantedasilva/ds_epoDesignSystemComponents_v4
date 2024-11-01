@@ -307,9 +307,6 @@ export const argTypes = {
         summary: 'horizontal',
       },
     },
-    type: {
-      required: false,
-    },
     control: {
       type: 'select',
       options: ['horizontal', 'vertical'],

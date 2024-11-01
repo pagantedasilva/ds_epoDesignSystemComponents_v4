@@ -43,8 +43,13 @@
   /* Popover */
   --epods--dropdown-popover-padding-v: 9px;
   --epods--dropdown-popover-padding-h: 5px;
-  --epods--dropdown-popover-option-padding-v: 5px;
+  --epods--dropdown-popover-option-padding-v: 0px;
   --epods--dropdown-popover-option-padding-h: 9px;
+
+  --epods--dropdown-popover-option-padding-top: var(--epods--dropdown-popover-option-padding-v);
+  --epods--dropdown-popover-option-padding-right: var(--epods--dropdown-popover-option-padding-h);
+  --epods--dropdown-popover-option-padding-bottom: var(--epods--dropdown-popover-option-padding-v);
+  --epods--dropdown-popover-option-padding-left: var(--epods--dropdown-popover-option-padding-h);
   //--epods--dropdown-popover-option-border-color-hover: var(--epods--color-bluegrey-800);
 
   --epods--phone-dropdown-large-font-size: 32px;
@@ -80,7 +85,7 @@
   --epods--dropdown-popover-option-dense-size-padding-left: 9px;
   --epods--dropdown-popover-option-dense-size-padding-bottom: 5px;
 
-  --epods--dropdown-popover-option-separation: 2px;
+  --epods--dropdown-popover-option-separation: 5px;
   --epods--dropdown-popover-option-color-selected: var(--epods--color-text-primary);
   --epods--dropdown-popover-option-tick-display: none;
   --epods--dropdown-popover-option-multi-checkbox-display: unset;
@@ -97,7 +102,7 @@
     /* Popover */
     --epods--dropdown-popover-padding-v: 8px;
     --epods--dropdown-popover-padding-h: 5px;
-    --epods--dropdown-popover-option-padding-v: 4px;
+    --epods--dropdown-popover-option-padding-v: 0px;
     --epods--dropdown-popover-option-padding-h: 8px;
 
     --epods--dropdown-large-height: 36px; // removed 2 px because of the borders

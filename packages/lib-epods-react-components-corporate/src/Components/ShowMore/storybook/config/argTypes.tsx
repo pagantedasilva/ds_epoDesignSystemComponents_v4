@@ -86,9 +86,6 @@ export const argTypes = {
         //detail: 'Something'
       },
     },
-    type: {
-      required: false,
-    },
     control: {
       type: 'select',
       options: [
@@ -129,9 +126,6 @@ export const argTypes = {
         //detail: 'Something'
       },
     },
-    type: {
-      required: false,
-    },
     control: {
       type: 'select',
       options: ['default', 'neutral', 'positive', 'negative', 'info', 'warning', 'phantom'],
@@ -160,9 +154,6 @@ export const argTypes = {
         summary: 'default',
         //detail: 'Something'
       },
-    },
-    type: {
-      required: false,
     },
     control: {
       type: 'select',
@@ -193,9 +184,6 @@ export const argTypes = {
         //detail: 'Something'
       },
     },
-    type: {
-      required: false,
-    },
     control: {
       type: 'text',
     },
@@ -224,9 +212,6 @@ export const argTypes = {
         //detail: 'Something'
       },
     },
-    type: {
-      required: false,
-    },
     control: {
       type: 'text',
     },
@@ -254,9 +239,6 @@ export const argTypes = {
         summary: 'left',
         //detail: 'Something'
       },
-    },
-    type: {
-      required: false,
     },
     control: {
       type: 'select',
