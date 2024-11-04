@@ -1,7 +1,7 @@
 const { defaults } = require('jest-config');
 
 const TEST_COMPONENTS_REVIEW = [
-  '/src/Components/Data-tree',
+  // '/src/Components/Data-tree',
   '/src/Components/Drag-and-drop',
   '/src/Components/Drag-and-drop-v2',
   '/src/Components/Drag-and-drop-v3',
