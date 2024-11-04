@@ -6,6 +6,7 @@ import { PrimaryPanel } from './primaryPanel';
 import { SecondaryPanel } from './secondaryPanel';
 import { NavigationPanelProps } from './types';
 import { navigationPanelRootStyles } from './styles';
+import { convertToLinkedList } from './utils';
 
 export const NavigationWebApp = (props: NavigationPanelProps) => {
   const { className, theme, overlay, isExpanded, navigation = [], ...rest } = props;
@@ -14,8 +15,13 @@ export const NavigationWebApp = (props: NavigationPanelProps) => {
   const [submenuHistory, setSubmenuHistory] = React.useState<NavigationItemType[][]>([navigation]);
 
   console.clear();
-  console.log({ navigation });
+  console.log('navigation');
+  console.log(navigation);
   console.log({ submenuHistory });
+  
+  const linkedList = convertToLinkedList(navigation);
+  console.log('linkedList');
+  console.log(linkedList);
 
   const handleItemClick = (item) => {
     if ('submenu' in item) {
