@@ -22,7 +22,6 @@ export const NavigationItem = React.forwardRef<HTMLDivElement, NavigationItemPro
     theme,
     handleClick,
     item,
-    level,
     ...rest
   } = props;
 
@@ -34,7 +33,7 @@ export const NavigationItem = React.forwardRef<HTMLDivElement, NavigationItemPro
       tabIndex={0}
       {...rest}
       role="button"
-      onClick={() => handleClick(item, level)}
+      onClick={() => handleClick(item)}
     >
       <div className={useCss(navigationItemStyles)}>
         {icon && (badge === '' || badge == undefined) && (
