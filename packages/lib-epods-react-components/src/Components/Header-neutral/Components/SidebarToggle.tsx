@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 
 import { useStyletron } from '../../../Themes';
 
@@ -11,11 +11,14 @@ const SidebarToggle: React.FunctionComponent<ISidebarToggle> = ({
   size,
   onClickSidebarToggle,
   sidebarToggleClassName = '',
+  sidebarState = false
 }) => {
   const [css]: any = useStyletron();
   const classname =
     ' d-flex align-items-center justify-content-center' +
     (sidebarToggleClassName.length > 0 ? ' ' + sidebarToggleClassName : '');
+
+  const [isSidebarOpen, setIsSidebarOpen] = useState(sidebarState);
 
   return (
     <Button
@@ -24,8 +27,14 @@ const SidebarToggle: React.FunctionComponent<ISidebarToggle> = ({
           ...iconWrapperStyle(size),
         }) + classname
       }
-      aria-label="Menu Button"
-      onClick={(event) => onClickSidebarToggle && onClickSidebarToggle(event)}
+      aria-label={isSidebarOpen ? 'Collapse sidebar' : 'Expand sidebar'}
+      aria-expanded={isSidebarOpen}
+      onClick={(event) => {
+        if (onClickSidebarToggle) {
+          setIsSidebarOpen(!isSidebarOpen)
+          onClickSidebarToggle(event);
+        }
+      }}
       tabIndex={0}
       id="ds-header-hamburger-menu-button"
       /**

@@ -129,7 +129,6 @@ export const DFRUseCase = ({ ...args }: HeaderNeutralProps) => {
       </div>
       <HeaderDivider />
       <FileNumberInput
-        autofocus
         dossiers={dossiers}
         inputPlaceholder="Enter file number"
         actionButtonTooltip="Open"

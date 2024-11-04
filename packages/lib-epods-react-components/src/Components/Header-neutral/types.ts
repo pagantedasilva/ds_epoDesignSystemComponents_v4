@@ -25,6 +25,10 @@ export interface ISidebarToggle {
    * Event called when user clicks on
    */
   onClickSidebarToggle?: (value) => void;
+  /**
+   * Used for accessibility labels
+   */
+  sidebarState?: boolean;
 }
 
 export enum ActiveSideCanvas {

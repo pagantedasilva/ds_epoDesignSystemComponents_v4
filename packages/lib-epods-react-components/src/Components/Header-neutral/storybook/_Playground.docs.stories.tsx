@@ -83,6 +83,7 @@ export const PlaygroundLite = ({ ...args }: HeaderNeutralProps) => {
       <Button
         theme="toggle"
         isSelected={isTOCOpen}
+        aria-label="Open TOC/UA/CD"
         onClick={() => {
           setIsTOCOpen(!isTOCOpen);
         }}
@@ -97,7 +98,7 @@ export const PlaygroundLite = ({ ...args }: HeaderNeutralProps) => {
       <Button
         theme="toggle"
         endEnhancer={<EqualizeViewers size="small" />}
-        aria-label="equalise_viewers"
+        aria-label="Equalise viewers"
         style={{
           marginRight: 'var(--epods--space-inset-s2)',
         }}
@@ -163,7 +164,6 @@ export const PlaygroundLite = ({ ...args }: HeaderNeutralProps) => {
         toggleSidebar={isSidebarToggleButton}
         onClickSidebarToggle={() => {
           setIsSidebarOpen(!isSidebarOpen);
-          console.log('toggle on');
         }}
         productLogo
         productLogoContainer={<MIcon icon="toolbar_position_top" size="var(--epods--icon-medium)" />}
