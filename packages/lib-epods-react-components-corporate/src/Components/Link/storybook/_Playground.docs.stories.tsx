@@ -10,11 +10,5 @@ export default {
 };
 
 export const PlaygroundLite = ({ ...args }: LinkProps) => {
-  const { variant, children, icon, href, size } = args;
-
-  return (
-    <Link variant={variant} icon={icon} href={href} size={size}>
-      {children}
-    </Link>
-  );
+  return <Link {...args} />;
 };
