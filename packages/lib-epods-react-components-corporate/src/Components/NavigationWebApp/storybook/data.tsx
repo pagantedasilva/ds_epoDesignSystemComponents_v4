@@ -33,7 +33,7 @@ export const navigation: NavigationItemType[] = [
                     {
                         icon: '',
                         label: 'Language',
-                        to: 'language SECTION',
+                        to: () => console.log('language SECTION'),
                     },
                     {
                         icon: '',

@@ -13,11 +13,11 @@ export type NavigationItemProps = {
 } & React.ComponentPropsWithRef<'div'>;
 
 export type NavigationItemType = {
-  id?: string;
-  icon?: string;
+  icon: string;
   label: string;
   to?: string;
   parent?: string;
   children?: string[] | '';
   submenu?: NavigationItemType[];
+  badge?: string;
 };

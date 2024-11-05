@@ -1,38 +1,53 @@
 import { NavigationItemType } from '../NavigationItem/types';
+import { LinkedListItemType } from './types';
 
-export const convertToLinkedList = (arr: NavigationItemType[], parentId: string = ''): NavigationItemType[] => {
-  const result: NavigationItemType[] = [];
+export const convertToLinkedList = (arr: NavigationItemType[], parentId: string = ''): LinkedListItemType[] => {
+  const result: LinkedListItemType[] = [];
   let idCounter = 1;
 
-  function recurse(items: NavigationItemType[], parentId: string): NavigationItemType[] {
+  function recurse(items: NavigationItemType[], parentId: string): string[] {
     const childrenIds: string[] = [];
 
     items.forEach((item) => {
       const id = parentId ? `${parentId}.${idCounter}` : `${idCounter}`;
       idCounter++;
 
-      const newItem: NavigationItemType = {
+      const newItem: LinkedListItemType = {
         id: id,
         icon: item.icon,
         label: item.label,
-        to: item.to || '',
+        to: item.to ?? '',
         parent: parentId,
         children: item.submenu ? [] : '',
+        badge: item.badge ?? ''
       };
 
       childrenIds.push(id);
 
       if (item.submenu) {
         const children = recurse(item.submenu, id);
-        newItem.children = children.map((child) => child.id);
+        newItem.children = children;
       }
 
       result.push(newItem);
     });
 
-    return result.filter((item) => childrenIds.includes(item.id));
+    return childrenIds;
   }
 
   recurse(arr, parentId);
   return result;
 };
+
+
+export const getParent = (id) => {
+  const partes = id.split('.');
+    
+  if (partes.length < 2) {
+      return null; 
+  }
+
+  const padre = partes.slice(0, -1).join('.');
+
+  return padre;
+}

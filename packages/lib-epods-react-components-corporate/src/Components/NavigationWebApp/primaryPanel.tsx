@@ -1,32 +1,28 @@
-import React, { useEffect } from 'react';
-import { StyleObject, useStyletron } from '../../Themes';
+import React from 'react';
+import { useStyletron } from '../../Themes';
 import { NavigationItem } from '../NavigationItem/index';
-import { NavigationItemType } from '../NavigationItem/types';
 
 export const PrimaryPanel = (args) => {
-    const { isExpanded, icon, badge, hasChevron, isActive, children, navigationTree, handleItemClick} = args;
-    const [selectedItem, setSelectedItem] = React.useState('');
-  
+    const { isExpanded, navigationTree, handleItemClick } = args;
     const [css]: any = useStyletron();
-  
+
     return (
       <>
-        {navigationTree.map((item, index) => {
-          return (
-            <NavigationItem
-              isExpanded={isExpanded}
-              icon={item.icon}
-              badge={item.badge}
-              hasChevron={'submenu' in item}
-              isActive={false}
-              theme="primary"
-              handleClick={handleItemClick}
-              item={item}
-            >
-              {item.label}
-            </NavigationItem>
-          );
-        })}
+        {navigationTree.map((item, index) => (
+          <NavigationItem
+            key={index}
+            isExpanded={isExpanded}
+            icon={item.icon}
+            badge={item.badge}
+            hasChevron={Array.isArray(item.children) && item.children.length > 0}
+            isActive={false}
+            theme="primary"
+            handleClick={() => handleItemClick(item)}
+            item={item}
+          >
+            {item.label}
+          </NavigationItem>
+        ))}
       </>
     );
-  };
+};

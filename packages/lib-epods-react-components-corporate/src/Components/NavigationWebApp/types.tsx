@@ -6,3 +6,13 @@ export type NavigationPanelProps = {
   isExpanded?: boolean;
   navigation?: NavigationItemType[];
 } & React.ComponentPropsWithRef<'div'>;
+
+export type LinkedListItemType = {
+  id: string;
+  icon: string;
+  label: string;
+  to: string;
+  parent: string;
+  children: string[] | '';
+  badge?: string;
+};
