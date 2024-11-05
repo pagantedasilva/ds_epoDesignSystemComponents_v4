@@ -44,7 +44,7 @@ export const NavigationItem = React.forwardRef<HTMLDivElement, NavigationItemPro
             <MIcon icon={icon} size="var(--epods--icon-small)" color="--epods--color-corporate-neutral-white" />
           </CorporateBadgeNotification>
         )}
-        {isExpanded && <div className={`text-ellipsis-1 ${useCss(navigationItemTextStyles)}`}>{children}</div>}
+        {<div className={`text-ellipsis-1 ${useCss(navigationItemTextStyles(isExpanded))}`}>{children}</div>}
       </div>
       <div className="d-flex align-items-center">
         {isExpanded && badge !== '' && badge !== undefined && (

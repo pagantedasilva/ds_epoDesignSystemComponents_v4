@@ -16,17 +16,20 @@ export const navigationItemWrapperStyles = (isExpanded, isActive, theme) => {
     paddingLeft: 'var(--epods--space-inset-s)',
     paddingBottom: 'var(--epods--space-inset-s)',
     paddingRight: 'var(--epods--space-inset-s)',
-    backgroundColor: isActive ? 'var(--epods--color-corporate-red)' : theme == 'secondary' ? 'var(--epods--color-corporate-cool-grey-35)' : 'transparent',
+    backgroundColor: isActive
+      ? 'var(--epods--color-corporate-red)'
+      : theme == 'secondary'
+        ? 'var(--epods--color-corporate-cool-grey-35)'
+        : 'transparent',
     ':hover': {
       backgroundColor: !isActive ? 'var(--epods--color-corporate-cool-grey-35)' : 'var(--epods--color-corporate-red)',
     },
-    //transition: 'width 1s ease',
     overflow: 'hidden',
     ':focus': {
       outline: 'none',
       boxShadow: '0 0 0 4px #00D3FF66, #00D3FF66 0 0 0 2px',
     },
-    marginBottom: 'var(--epods--space-inset-xxs)'
+    marginBottom: 'var(--epods--space-inset-xxs)',
   };
 };
 
@@ -37,9 +40,13 @@ export const navigationItemStyles: StyleObject = {
   gap: 'var(--epods--space-inset-s)',
 };
 
-export const navigationItemTextStyles: StyleObject = {
-  fontSize: '15px',
-  lineHeight: '22.5px',
+export const navigationItemTextStyles = (isExpanded) => {
+  return {
+    fontSize: '15px',
+    lineHeight: '22.5px',
+    opacity: isExpanded ? 1 : 0,
+    transition: 'opacity 1s ease',
+  } as StyleObject;
 };
 
 export const navigationItemBadgeStyles = (isExpanded) => {
