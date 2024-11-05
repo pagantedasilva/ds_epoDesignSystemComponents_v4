@@ -15,4 +15,5 @@ export type LinkedListItemType = {
   parent: string;
   children: string[] | '';
   badge?: string;
+  isActive?: boolean;
 };

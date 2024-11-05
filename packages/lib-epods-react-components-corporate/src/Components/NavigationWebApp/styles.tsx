@@ -10,3 +10,11 @@ export const navigationPanelRootStyles = (theme, overlay, isExpanded) => {
       transition: 'width 1s ease',
     } as StyleObject;
   };
+
+export const openCloseSecondaryPanel = (value) => {
+  return {
+    flexGrow: 1,
+    opacity: value ? 1 : 0,
+    transition: 'opacity 1s ease'
+  }
+}

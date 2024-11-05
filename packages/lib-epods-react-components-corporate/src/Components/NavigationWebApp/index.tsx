@@ -3,32 +3,40 @@ import { useStyletron } from '../../Themes';
 import { PrimaryPanel } from './primaryPanel';
 import { SecondaryPanel } from './secondaryPanel';
 import { NavigationPanelProps } from './types';
-import { navigationPanelRootStyles } from './styles';
+import { navigationPanelRootStyles, openCloseSecondaryPanel } from './styles';
 import { convertToLinkedList } from './utils';
 import { LinkedListItemType } from './types';
 import { getParent } from './utils';
+import { includes } from 'lodash';
 
 export const NavigationWebApp = (props: NavigationPanelProps) => {
   const { className, theme, overlay, isExpanded, navigation = [], ...rest } = props;
   const [css] = useStyletron();
 
   const linkedList: LinkedListItemType[] = convertToLinkedList(navigation);
-  const itemsInPrimary = linkedList.filter((item) => item.parent === '');
+  const [itemsInPrimary, setItemsInPrimary] = useState(linkedList.filter((item) => item.parent === ''));
 
   const [openSubmenu, setOpenSubmenu] = useState<LinkedListItemType[]>([]);
   const [isSubmenuLevelOne, setIsSubmenuLevelOne] = useState<boolean>(true);
-  
-  
+
   const handleItemClick = (item: LinkedListItemType) => {
     if (item.children && Array.isArray(item.children) && item.children.length > 0) {
       const children = linkedList.filter((linkedItem) => linkedItem.parent === item.id);
       setOpenSubmenu(children);
       setIsSubmenuLevelOne(!item.id.includes('.'));
-      console.log('GO TO SUBMENU:', item.id);
     } else {
-      console.log('GO TO CONTENT:', item.label);
       setOpenSubmenu([]);
     }
+
+    if (!item.id.includes('.'))
+      setItemsInPrimary((previous) =>
+        previous.map((i) => {
+          return {
+            ...i,
+            isActive: i.id == item.id,
+          };
+        })
+      );
   };
 
   const handleBackClick = () => {
@@ -36,7 +44,6 @@ export const NavigationWebApp = (props: NavigationPanelProps) => {
     const grandparentItemId = openSubmenu.length > 0 ? getParent(parentItemId) : '';
     const parentFamilyItems = linkedList.filter((item) => item.parent === grandparentItemId);
     setOpenSubmenu(parentFamilyItems);
-    console.log({ grandparentItemId });
     setIsSubmenuLevelOne(!grandparentItemId.includes('.'));
   };
 
@@ -62,25 +69,19 @@ export const NavigationWebApp = (props: NavigationPanelProps) => {
     <div className="flex-grow-1 d-flex">
       <aside className="d-flex position-relative">
         <div className={css(navigationPanelRootStyles('primary', overlay, isExpanded))} {...rest}>
-          <PrimaryPanel 
-            isExpanded={isExpanded} 
-            navigationTree={itemsInPrimary} 
-            handleItemClick={handleItemClick} 
-          />
+          <PrimaryPanel isExpanded={isExpanded} navigationTree={itemsInPrimary} handleItemClick={handleItemClick} />
         </div>
       </aside>
-      {openSubmenu.length > 0 && (
-        <main className="flex-grow-1">
-          <div ref={submenuRef} className={css(navigationPanelRootStyles('secondary', overlay, true))} {...rest}>
-            <SecondaryPanel
-              submenu={openSubmenu}
-              handleItemClick={handleItemClick}
-              handleBackClick={handleBackClick}
-              showBackButton={!isSubmenuLevelOne}
-            />
-          </div>
-        </main>
-      )}
+      <main className={css(openCloseSecondaryPanel(openSubmenu.length > 0))}>
+        <div ref={submenuRef} className={css(navigationPanelRootStyles('secondary', overlay, true))} {...rest}>
+          <SecondaryPanel
+            submenu={openSubmenu}
+            handleItemClick={handleItemClick}
+            handleBackClick={handleBackClick}
+            showBackButton={!isSubmenuLevelOne}
+          />
+        </div>
+      </main>
     </div>
   );
 };

@@ -15,7 +15,7 @@ export const PrimaryPanel = (args) => {
             icon={item.icon}
             badge={item.badge}
             hasChevron={Array.isArray(item.children) && item.children.length > 0}
-            isActive={false}
+            isActive={item.isActive}
             theme="primary"
             handleClick={() => handleItemClick(item)}
             item={item}
