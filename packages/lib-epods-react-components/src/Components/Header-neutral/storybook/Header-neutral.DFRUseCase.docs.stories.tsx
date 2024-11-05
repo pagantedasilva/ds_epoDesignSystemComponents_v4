@@ -15,6 +15,7 @@ import { Badge } from '../../Badge';
 import { useStyletron } from '../../../Themes';
 
 import './DFR.scss';
+import { ApplicationNumberSampleContextMenu, ApplicationNumberWithMenu } from '../../Application-number/storybook/ApplicationNumber.drupal.stories';
 
 export default {
   title: 'EPO/HeaderNeutral/Variants',
@@ -48,7 +49,7 @@ export const DFRUseCase = ({ ...args }: HeaderNeutralProps) => {
       <ApplicationNumber
         number="EP20177698"
         procedureType="EP"
-        contextMenu={<Button className="ml-s h-auto p-xs" theme="toggle" iconBefore="more_vert" />}
+        contextMenu={<ApplicationNumberSampleContextMenu applicationNumber='EP20177698' dossierNumber="EP20177698" />}
       />
       <HeaderDivider />
     </div>
@@ -132,6 +133,7 @@ export const DFRUseCase = ({ ...args }: HeaderNeutralProps) => {
         dossiers={dossiers}
         inputPlaceholder="Enter file number"
         actionButtonTooltip="Open"
+        arialLabel="Enter file number"
         onItemSelect={(item) => console.log('item selected', item)}
         onInputSelect={(value) => console.log('input selected', value)}
         onButtonClick={(value) => console.log('button clicked', value)}

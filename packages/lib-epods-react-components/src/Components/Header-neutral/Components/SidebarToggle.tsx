@@ -29,6 +29,7 @@ const SidebarToggle: React.FunctionComponent<ISidebarToggle> = ({
       }
       aria-label={isSidebarOpen ? 'Collapse sidebar' : 'Expand sidebar'}
       aria-expanded={isSidebarOpen}
+      aria-hidden={isSidebarOpen}
       onClick={(event) => {
         if (onClickSidebarToggle) {
           setIsSidebarOpen(!isSidebarOpen)

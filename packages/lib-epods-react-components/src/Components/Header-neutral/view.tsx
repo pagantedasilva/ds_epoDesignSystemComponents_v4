@@ -133,7 +133,7 @@ export const View = (props: IDummyProps) => {
             <SidebarToggle
               sidebarToggleClassName={sidebarToggleClassName}
               size={size}
-              onClickSidebarToggle={(state) => onClickSidebarToggle(state)}
+              onClickSidebarToggle={(state) => onClickSidebarToggle && onClickSidebarToggle(state)}
               sidebarState={isHeaderSideCanvasOpen}
             />
           )}
