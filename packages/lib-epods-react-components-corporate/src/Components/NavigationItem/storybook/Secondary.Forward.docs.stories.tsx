@@ -3,7 +3,6 @@ import { NavigationItem } from '../index';
 import { NavigationItemProps } from '../types';
 import { argTypes } from './config/argTypes';
 import { useStyletron } from '../../../Themes';
-import { SecondaryPanel } from '../../NavigationWebApp/index';
 
 export default {
   title: 'Navigation/NavigationItem',
@@ -17,7 +16,8 @@ export const Secondary = ({ ...args }: NavigationItemProps) => {
   const [css]: any = useStyletron();
 
   return (
-    <div className={css({ backgroundColor: 'var(--epods--color-corporate-cool-grey-39)' })}>
+    <div className={css({ backgroundColor: 'var(--epods--color-corporate-cool-grey-29)' })}>
+      
       <NavigationItem isExpanded={true} icon="arrow_back" isActive={isActive} theme="secondary">
         Back
       </NavigationItem>
