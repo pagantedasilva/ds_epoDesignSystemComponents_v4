@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useRef, useEffect } from 'react';
 import { useStyletron } from '../../Themes';
 import { PrimaryPanel } from './primaryPanel';
 import { SecondaryPanel } from './secondaryPanel';
@@ -17,7 +17,8 @@ export const NavigationWebApp = (props: NavigationPanelProps) => {
 
   const [openSubmenu, setOpenSubmenu] = useState<LinkedListItemType[]>([]);
   const [isSubmenuLevelOne, setIsSubmenuLevelOne] = useState<boolean>(true);
-
+  
+  
   const handleItemClick = (item: LinkedListItemType) => {
     if (item.children && Array.isArray(item.children) && item.children.length > 0) {
       const children = linkedList.filter((linkedItem) => linkedItem.parent === item.id);
@@ -35,20 +36,42 @@ export const NavigationWebApp = (props: NavigationPanelProps) => {
     const grandparentItemId = openSubmenu.length > 0 ? getParent(parentItemId) : '';
     const parentFamilyItems = linkedList.filter((item) => item.parent === grandparentItemId);
     setOpenSubmenu(parentFamilyItems);
-    console.log({grandparentItemId});
+    console.log({ grandparentItemId });
     setIsSubmenuLevelOne(!grandparentItemId.includes('.'));
   };
+
+  // TO CLOSE SECONDARY PANEL WHEN CLICKING OUTSIDE
+  const submenuRef = useRef<HTMLDivElement>(null);
+
+  const handleClickOutside = (event: MouseEvent) => {
+    if (submenuRef.current && !submenuRef.current.contains(event.target as Node)) {
+      setOpenSubmenu([]);
+      setIsSubmenuLevelOne(true);
+    }
+  };
+
+  useEffect(() => {
+    document.addEventListener('mousedown', handleClickOutside);
+    return () => {
+      document.removeEventListener('mousedown', handleClickOutside);
+    };
+  }, []);
+  //
 
   return (
     <div className="flex-grow-1 d-flex">
       <aside className="d-flex position-relative">
         <div className={css(navigationPanelRootStyles('primary', overlay, isExpanded))} {...rest}>
-          <PrimaryPanel isExpanded={isExpanded} navigationTree={itemsInPrimary} handleItemClick={handleItemClick} />
+          <PrimaryPanel 
+            isExpanded={isExpanded} 
+            navigationTree={itemsInPrimary} 
+            handleItemClick={handleItemClick} 
+          />
         </div>
       </aside>
       {openSubmenu.length > 0 && (
         <main className="flex-grow-1">
-          <div className={css(navigationPanelRootStyles('secondary', overlay, true))} {...rest}>
+          <div ref={submenuRef} className={css(navigationPanelRootStyles('secondary', overlay, true))} {...rest}>
             <SecondaryPanel
               submenu={openSubmenu}
               handleItemClick={handleItemClick}
