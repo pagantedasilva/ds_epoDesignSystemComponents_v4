@@ -1,6 +1,6 @@
 {
   "name": "@epo/epods-ckeditor-component",
-  "version": "0.0.37",
+  "version": "3.1.1",
   "description": "",
   "private": false,
   "main": "lib/index.js",

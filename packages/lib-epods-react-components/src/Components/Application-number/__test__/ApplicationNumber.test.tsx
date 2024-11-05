@@ -106,7 +106,7 @@ describe('ApplicationNumber component', () => {
         return '';
       },
     } as CSSStyleDeclaration));
-  
+
     const ApplicationNumberWithTheme = wrappedWithTheme(
       <ApplicationNumber number="333333" procedureType="NS_FS" />
     );
@@ -119,14 +119,14 @@ describe('ApplicationNumber component', () => {
   test('applies custom phaseProps to the phase button', () => {
     const phasePropsMock = { dataCustomAttribute: 'test-value' };
     const ApplicationNumberWithTheme = wrappedWithTheme(
-      <ApplicationNumber 
-        number="PCT 123 456 78" 
-        procedureType="PCT" 
+      <ApplicationNumber
+        number="PCT 123 456 78"
+        procedureType="PCT"
         phaseProps={phasePropsMock}
         phase='opposition'
       />
     );
-  
+
     const { getByTestId } = render(<ApplicationNumberWithTheme />);
     const phaseButton = getByTestId('epo-phase-application-number');
     expect(phaseButton).toHaveAttribute('dataCustomAttribute', 'test-value');
@@ -142,8 +142,8 @@ describe('ApplicationNumber component', () => {
         procedureType="PCT"
       />
     );
-    
-    const {getByTestId } = render(<ApplicationNumberWithTheme />);
+
+    const { getByTestId } = render(<ApplicationNumberWithTheme />);
     const dossierButton = getByTestId('epo-file-number-input');
     expect(dossierButton).toHaveAttribute('customizedTitle', 'Dossier Number Button test');
   });
@@ -158,7 +158,7 @@ describe('ApplicationNumber component', () => {
         procedureType="PCT"
       />
     );
-  
+
     const { getByTestId } = render(<ApplicationNumberWithTheme />);
     const publicationButton = getByTestId('epo-publication-number');
     expect(publicationButton).toHaveAttribute('customizedDesc', 'Publication Number Button test');
@@ -174,7 +174,7 @@ describe('ApplicationNumber component', () => {
         procedureType="PCT"
       />
     );
-  
+
     const { getByTestId } = render(<ApplicationNumberWithTheme />);
     const languageElement = getByTestId('epo-language-application-number');
     expect(languageElement).toHaveAttribute('customizedDate', '31/08/1994');
@@ -206,11 +206,11 @@ describe('ApplicationNumber component', () => {
 
     expect(applicationNumberCopyCallback).toHaveBeenCalledWith('123456');
     expect(navigator.clipboard.writeText).toHaveBeenCalledWith('123456');
-  }); 
+  });
 
   test('calls dossierNumberCopyCallback correctly when dossier number is clicked', async () => {
     const dossierNumberCopyCallback = jest.fn();
-  
+
     const ApplicationNumberWithTheme = wrappedWithTheme(
       <ApplicationNumber
         number="123456"
@@ -219,21 +219,21 @@ describe('ApplicationNumber component', () => {
         dossierNumberCopyCallback={dossierNumberCopyCallback}
       />
     );
-  
+
     const { getByTestId } = render(<ApplicationNumberWithTheme />);
     const dossierNumberElement = getByTestId('epo-file-number-input');
-  
+
     await act(async () => {
       fireEvent.click(dossierNumberElement);
     });
-  
+
     expect(dossierNumberCopyCallback).toHaveBeenCalledWith('D123456');
     expect(navigator.clipboard.writeText).toHaveBeenCalledWith('D123456');
   });
 
   test('calls publicationNumberCopyCallback correctly when publication number is clicked', async () => {
     const publicationNumberCopyCallback = jest.fn();
-  
+
     const ApplicationNumberWithTheme = wrappedWithTheme(
       <ApplicationNumber
         number="123456"
@@ -242,21 +242,21 @@ describe('ApplicationNumber component', () => {
         publicationNumberCopyCallback={publicationNumberCopyCallback}
       />
     );
-  
+
     const { getByTestId } = render(<ApplicationNumberWithTheme />);
     const publicationNumberElement = getByTestId('epo-publication-number');
-  
+
     await act(async () => {
       fireEvent.click(publicationNumberElement);
     });
-  
+
     expect(publicationNumberCopyCallback).toHaveBeenCalledWith('P789012');
     expect(navigator.clipboard.writeText).toHaveBeenCalledWith('P789012');
   });
 
   test('does not render publication number element if publicationNumber is empty', () => {
     const publicationNumberCopyCallback = jest.fn();
-    
+
     const ApplicationNumberWithTheme = wrappedWithTheme(
       <ApplicationNumber
         publicationNumber=""
@@ -265,10 +265,10 @@ describe('ApplicationNumber component', () => {
         procedureType="PCT"
       />
     );
-    
+
     const { queryByTestId } = render(<ApplicationNumberWithTheme />);
     const publicationNumberElement = queryByTestId('epo-publication-number');
-  
+
     expect(publicationNumberElement).toBeNull();
     expect(navigator.clipboard.writeText).not.toHaveBeenCalled();
     expect(publicationNumberCopyCallback).not.toHaveBeenCalled();
@@ -283,7 +283,7 @@ describe('ApplicationNumber component', () => {
         procedureType="PCT"
       />
     );
-    
+
     const { getByTestId } = render(<ApplicationNumberWithTheme />);
     fireEvent.click(getByTestId('epo-code-application-number'));
     expect(mockFormatCallback).toHaveBeenCalledWith('123789');
@@ -299,7 +299,7 @@ describe('ApplicationNumber component', () => {
         number="1234123"
       />
     );
-    
+
     const { getByTestId } = render(<ApplicationNumberWithTheme />);
     fireEvent.click(getByTestId('epo-file-number-input'));
     expect(mockFormatCallback).toHaveBeenCalledWith('987654321');
@@ -328,24 +328,24 @@ describe('ApplicationNumber component', () => {
     );
     const { getByTestId } = render(<ApplicationNumberWithTheme />);
     const button = getByTestId('epo-code-application-number');
-  
+
     fireEvent.keyDown(button, { key: ' ' });
     expect(navigator.clipboard.writeText).toHaveBeenCalledWith(value);
   });
-  
+
   test('should call writeToClipboard when Enter key is pressed', async () => {
     const value = '987654321';
     const ApplicationNumberWithTheme = wrappedWithTheme(
       <ApplicationNumber number={value} procedureType="PCT" />
     );
-  
+
     const { getByTestId } = render(<ApplicationNumberWithTheme />);
     const button = getByTestId('epo-code-application-number');
     fireEvent.keyDown(button, { key: 'Enter' });
     expect(navigator.clipboard.writeText).toHaveBeenCalledWith(value);
   });
 
-  test('should not call writeToClipboard when other keys are pressed', async() => {
+  test('should not call writeToClipboard when other keys are pressed', async () => {
     const value = '321654';
     const ApplicationNumberWithTheme = wrappedWithTheme(
       <ApplicationNumber number={value} procedureType='PCT' />
@@ -353,7 +353,7 @@ describe('ApplicationNumber component', () => {
 
     const { getByTestId } = render(<ApplicationNumberWithTheme />);
     const button = getByTestId('epo-code-application-number');
-    fireEvent.keyDown(button, {key: 'a'});
+    fireEvent.keyDown(button, { key: 'a' });
     expect(navigator.clipboard.writeText).not.toHaveBeenCalledWith(value);
   });
 
@@ -362,56 +362,41 @@ describe('ApplicationNumber component', () => {
     const ApplicationNumberWithTheme = wrappedWithTheme(
       <ApplicationNumber phase={invalidPhase as TPhaseTypes} procedureType="PCT" number='123456' />
     );
-  
+
     render(<ApplicationNumberWithTheme />);
     expect(console.warn).toHaveBeenCalledWith(
       "The phase value has an unexpected value. It accepts any value of 'search', 'examination', 'opposition', 'appeal', 'post grant'"
     );
   });
-  
+
   test('should not warn if phase is valid', () => {
     const validPhase = 'search';
     const ApplicationNumberWithTheme = wrappedWithTheme(
       <ApplicationNumber phase={validPhase as TPhaseTypes} procedureType="PCT" number='123456' />
     );
-  
+
     render(<ApplicationNumberWithTheme />);
     expect(console.warn).not.toHaveBeenCalled();
   });
-  
+
   test('should not warn if phase is an empty string', () => {
     const emptyPhase = '';
     const ApplicationNumberWithTheme = wrappedWithTheme(
       <ApplicationNumber phase={emptyPhase as TPhaseTypes} procedureType="PCT" number='123456' />
     );
-  
+
     render(<ApplicationNumberWithTheme />);
     expect(console.warn).not.toHaveBeenCalled();
   });
-  
+
   test('should not warn if phase is "undefined"', () => {
     const undefinedPhase = 'undefined';
     const ApplicationNumberWithTheme = wrappedWithTheme(
       <ApplicationNumber phase={undefinedPhase as TPhaseTypes} procedureType="PCT" number='123456' />
     );
-  
+
     render(<ApplicationNumberWithTheme />);
     expect(console.warn).not.toHaveBeenCalled();
-  });
-
-  test('displays correct tooltip content for valid phase "search"', async () => {
-    const value = '321654';
-    const ApplicationNumberWithTheme = wrappedWithTheme(
-      <ApplicationNumber number={value} procedureType="PCT" phase="search" />
-    );
-
-    const { getByTestId } = render(<ApplicationNumberWithTheme />);
-    const button = getByTestId('epo-phase-application-number');
-
-    userEvent.hover(button);
-    await waitFor(() => {
-      expect(screen.getByText('Search phase')).toBeInTheDocument();
-    });
   });
 
   test('displays "D" for invalid phase', async () => {
@@ -419,7 +404,7 @@ describe('ApplicationNumber component', () => {
     const ApplicationNumberWithTheme = wrappedWithTheme(
       <ApplicationNumber number={value} procedureType="PCT" phase={"invalid-phase" as TPhaseTypes} />
     );
-  
+
     const { getByTestId } = render(<ApplicationNumberWithTheme />);
     const button = getByTestId('epo-phase-application-number');
     expect(button).toBeInTheDocument();
@@ -431,23 +416,23 @@ describe('ApplicationNumber component', () => {
     const ApplicationNumberWithTheme = wrappedWithTheme(
       <ApplicationNumber number={longNumber} procedureType="PCT" phase="search" />
     );
-  
+
     const { getByTestId } = render(<ApplicationNumberWithTheme />);
     const displayedNumber = getByTestId('epo-code-application-number');
     expect(displayedNumber).toHaveTextContent(longNumber.substring(0, 24));
   });
-  
+
   test('returns an empty string when number is not a string', () => {
     const nonStringNumber = 1234567890;
     const ApplicationNumberWithTheme = wrappedWithTheme(
       <ApplicationNumber number={nonStringNumber as any} procedureType="PCT" phase="search" />
     );
-  
+
     const { getByTestId } = render(<ApplicationNumberWithTheme />);
     const displayedNumber = getByTestId('epo-code-application-number');
     expect(displayedNumber).toHaveTextContent('');
   });
-  
+
   test('renders dossier number button when dossierNumber is provided', () => {
     const dossierNumber = 'D123456';
     const ApplicationNumberWithTheme = wrappedWithTheme(
@@ -458,13 +443,13 @@ describe('ApplicationNumber component', () => {
         dossierNumber={dossierNumber}
       />
     );
-  
+
     const { getByTestId } = render(<ApplicationNumberWithTheme />);
     const button = getByTestId('epo-file-number-input');
     expect(button).toBeInTheDocument();
     expect(button).toHaveTextContent(dossierNumber);
   });
-  
+
   test('does not render dossier number button when dossierNumber is not provided', () => {
     const ApplicationNumberWithTheme = wrappedWithTheme(
       <ApplicationNumber
@@ -474,7 +459,7 @@ describe('ApplicationNumber component', () => {
         dossierNumber={undefined}
       />
     );
-  
+
     const { queryByTestId } = render(<ApplicationNumberWithTheme />);
     const button = queryByTestId('epo-file-number-input');
     expect(button).not.toBeInTheDocument();

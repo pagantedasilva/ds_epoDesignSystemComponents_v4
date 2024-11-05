@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef, useImperativeHandle } from 'react';
+import React, { useState, useEffect, useRef, useImperativeHandle, FocusEvent } from 'react';
 
 import { PLACEMENT } from 'baseui/popover';
 const Highlighter = require('react-highlight-words');
@@ -14,13 +14,16 @@ import { Input } from '../Input';
 
 import { ArrowForward } from '../../Icons/ArrowForward';
 
-import { IDummyProps } from './types';
+import { IDummyProps, PopoverMenuRef } from './types';
 
-import { focusRingOutline, focusRingInset, focusRingNoGap } from '../../Themes/base/focusRing';
-import { borderColor, borderRadius } from '../../Utilities/utils/Theming';
+import { focusRingOutline } from '../../Themes/base/focusRing';
+import { borderRadius } from '../../Utilities/utils/Theming';
 import {
-  containerStyleBySize,
+  borderRadiusContainer,
+  containerMaxWithBySize,
   cssStyleBySize,
+  getBaseButtonStyle,
+  getInputStyle,
   iconSize,
   itemFileNumberInputStyling,
   popoverStylesBySize,
@@ -55,6 +58,7 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
     onItemSelect,
     onInputSelect,
     onButtonClick,
+    onBlur,
     listPlacement = PLACEMENT.bottomLeft,
     buttonOverrides,
     popoverMountNode,
@@ -69,7 +73,8 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
     enableContextMenu = false,
     contextMenuItems,
     errorMessage,
-    maxListHeight,
+    maxHeightList,
+    inputWidth,
     autofocus,
     defaultValue,
     isErrorRightAligned = false,
@@ -125,6 +130,7 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
   const spanRef = useRef<any>(null);
   const inputRef = useRef<HTMLInputElement>(null);
   const listRef = useRef<HTMLUListElement>(null);
+  const moreActionsPopoverRef = useRef<PopoverMenuRef>(null);
 
   /**
    * All these for props changes
@@ -172,21 +178,18 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
   useEffect(() => {
     if (isError || autofocus) {
       inputRef.current?.focus();
-      setInputFocused(true);
     }
   }, [isError, autofocus]);
 
-  const containerFocusStyle = isInputFocused
-    ? {
-        ...focusRingOutline,
-        ...borderRadius('var(--epods--border-radius)'),
-      }
-    : {};
+  const containerFocusStyle = {
+    ...focusRingOutline,
+    ...borderRadius('var(--epods--border-radius)'),
+  };
 
   const rightCaptionAlignment = isErrorRightAligned
     ? {
-        right: '0px',
-      }
+      right: '0px',
+    }
     : {};
 
   const filterData = (byBalue) => {
@@ -213,6 +216,10 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
      */
     if (!isListOpen) {
       setIsListOpen(() => {
+        if (moreActionsPopoverRef.current !== null) {
+          moreActionsPopoverRef.current.closeMoreActionsPopover();
+        }
+
         if (!inputValue) {
           if (dossiers.length <= 0) {
             return false;
@@ -237,10 +244,19 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
     if (inputValue && onInputSelect) {
       onInputSelect(inputValue);
       inputRef.current?.blur();
-      setInputFocused(false);
       setIsFilteringOn(false);
       setTypedString('');
       setNoOfTyping(0);
+    }
+  };
+
+  const onClosePopoverList = () => {
+    setIsListOpen(false);
+    setInputValue(previousValue);
+    setFilteredDossiers(initialDossiers);
+    setTypedString('');
+    if (onListClose) {
+      onListClose();
     }
   };
 
@@ -279,6 +295,10 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
           style: () => {
             return {
               marginBottom: '0px',
+              /**
+               * The input is variable. We need to increase the width in case of context menu disabled
+               */
+              width: inputWidth || (enableContextMenu ? popoverStylesBySize(size) : containerMaxWithBySize(size)),
             };
           },
         },
@@ -294,13 +314,12 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
         part: `epo-file-number-input-${meta.version}`,
       }}
     >
-      <div data-testid="epo-file-number-input" className="d-inline-flex align-items-center">
+      <div data-testid="epo-file-number-input" className="d-inline-flex align-items-center w-100">
         <Popover
           autoFocus={false}
           focusLock={false}
           className={css({
-            ...popoverStylesBySize(size),
-            maxHeight: maxListHeight || '400px',
+            maxHeight: maxHeightList || '400px',
             overflowY: 'auto',
             padding: '0px',
             marginTop: 'var(--epods--space-inset-s)',
@@ -311,6 +330,8 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
               style: {
                 boxShadow: 'var(--epods--box-shadow-third-bottom)',
                 ...borderRadius('var(--epods--border-radius)'),
+                width: inputWidth ? '100%' : popoverStylesBySize(size),
+                color: 'red',
               },
             },
           }}
@@ -321,26 +342,8 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
           isOpen={isListOpen}
           popoverMargin={8}
           size={size}
-          onClickOutside={() => {
-            setIsListOpen(false);
-            setInputFocused(false);
-            setInputValue(previousValue);
-            setFilteredDossiers(initialDossiers);
-            setTypedString('');
-            if (onListClose) {
-              onListClose();
-            }
-          }}
-          onEsc={() => {
-            setIsListOpen(false);
-            setInputFocused(false);
-            setInputValue(previousValue);
-            setFilteredDossiers(initialDossiers);
-            setTypedString('');
-            if (onListClose) {
-              onListClose();
-            }
-          }}
+          onClickOutside={onClosePopoverList}
+          onEsc={onClosePopoverList}
           inverted
           content={() => (
             <ul
@@ -367,7 +370,6 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
                     if (onItemSelect) {
                       onItemSelect(target.innerText);
                       inputRef.current?.blur();
-                      setInputFocused(false);
                       setIsFilteringOn(false);
                       setTypedString('');
                       setNoOfTyping(0);
@@ -397,7 +399,6 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
                       if (onItemSelect) {
                         onItemSelect(selectedItem);
                         inputRef.current?.blur();
-                        setInputFocused(false);
                         setIsFilteringOn(false);
                         setTypedString('');
                         setNoOfTyping(0);
@@ -464,6 +465,11 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
         >
           <div
             ref={ref}
+            onBlur={(event: FocusEvent<HTMLDivElement>) => {
+              if (onBlur) {
+                onBlur(event);
+              }
+            }}
             onKeyDown={(event: React.KeyboardEvent<HTMLDivElement>) => {
               if (isEnterPressed(event)) {
                 if (isListOpen) {
@@ -525,10 +531,12 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
             }}
             tabIndex={-1}
             className={
-              'd-inline-flex ' +
+              'd-inline-flex w-100 ' +
               css({
-                ...containerStyleBySize(size),
-                ...containerFocusStyle,
+                ':focus-within': {
+                  ...containerFocusStyle,
+                },
+                ...borderRadiusContainer,
               })
             }
           >
@@ -547,31 +555,7 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
               }}
               overrides={{
                 Root: {
-                  style: () => {
-                    return {
-                      borderTopRightRadius: '0px',
-                      borderBottomRightRadius: '0px',
-                      borderRight: 'none',
-                      borderTopColor: isHoverActive
-                        ? 'var(--epods--color-border-active)'
-                        : 'var(--epods--color-border)',
-                      borderTopStyle: 'solid',
-                      borderTopWidth: '1px',
-                      borderLeftColor: isHoverActive
-                        ? 'var(--epods--color-border-active)'
-                        : 'var(--epods--color-border)',
-                      borderLeftStyle: 'solid',
-                      borderLeftWidth: '1px',
-                      borderBottomColor: isHoverActive
-                        ? 'var(--epods--color-border-active)'
-                        : 'var(--epods--color-border)',
-                      borderBottpmStyle: 'solid',
-                      borderBottomWidth: '1px',
-                      ':hover': {
-                        ...borderColor('var(--epods--color-border-active)'),
-                      },
-                    };
-                  },
+                  style: () => getInputStyle(isHoverActive),
                 },
               }}
               inputRef={inputRef}
@@ -583,7 +567,6 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
                   const target = event.target;
                   target.select();
 
-                  setInputFocused(true);
                   openListAndHighlightTheItem();
 
                   /**
@@ -609,7 +592,6 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
               onKeyDown={(event: React.KeyboardEvent<HTMLInputElement>) => {
                 if (event.key === 'Tab') {
                   setIsListOpen(false);
-                  setInputFocused(false);
                 }
               }}
               value={inputValue}
@@ -636,6 +618,7 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
               <Button
                 tabIndex={-1}
                 aria-label={actionButtonTooltip}
+                aria-expanded={isListOpen}
                 // There is an issue with the square buttons for mini and compact size.
                 // e.g. It has to be applied force-square-height-based class
                 // Only default size has a squared shape.
@@ -644,11 +627,7 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
                 overrides={{
                   ...buttonOverrides,
                   BaseButton: {
-                    style: () => {
-                      return {
-                        borderColor: isHoverActive ? 'var(--epods--color-border-active)' : 'var(--epods--color-border)',
-                      };
-                    },
+                    style: () => getBaseButtonStyle(isHoverActive),
                     props: {
                       onMouseEnter: () => {
                         setIsHoverActive(true);
@@ -664,9 +643,7 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
                     onButtonClick(inputValue);
                     setPreviousErrorMessage('');
                     setIsListOpen(false);
-                    setInputFocused(false);
                     inputRef.current?.blur();
-                    setInputFocused(false);
                     setIsFilteringOn(false);
                     setTypedString('');
                     setNoOfTyping(0);
@@ -688,6 +665,7 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
             items={contextMenuItems}
             size={size}
             disabled={isError || isContextMenuButtonDisabled}
+            ref={moreActionsPopoverRef}
           />
         )}
       </div>

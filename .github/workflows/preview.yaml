@@ -7,6 +7,7 @@ on:
       - opened
       - reopened
       - synchronize
+      - closed
 
 # Sets permissions of the GITHUB_TOKEN to allow deployment to GitHub Pages
 permissions: write-all
@@ -35,6 +36,7 @@ jobs:
           path: ./.github/epo
       - name: Setup Pages
         uses: ./.github/epo/composite/build
+        if: github.event.action != 'closed'
         with:
           build-config: |
             dir: "."
@@ -45,3 +47,4 @@ jobs:
         with:
           source-dir: ./packages/lib-epods-react-components/.out
           custom-url: pages.git.epo.org/web/ds_epoDesignSystemComponents
+          action: auto

@@ -66,6 +66,8 @@ export default [
         format: 'cjs',
         name: 'Example',
         sourcemap: false,
+        preserveModules: true,
+        preserveModulesRoot: 'src',
       },
       // {
       // 	dir: distFolder,
