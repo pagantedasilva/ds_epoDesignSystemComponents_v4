@@ -14,7 +14,6 @@ export const argTypes = {
     defaultValue: 'none',
     options: ['popover', 'menu', 'none'],
     description: 'Controls how this popover behaves for screen readers and other assistive devices',
-    type: { name: 'string', required: false },
     control: { type: 'select', options: ['popover', 'menu', 'none'] },
   },
   focusLock: {

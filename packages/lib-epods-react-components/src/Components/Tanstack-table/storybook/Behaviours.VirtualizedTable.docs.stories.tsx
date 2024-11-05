@@ -7,6 +7,7 @@ export default {
   component: VirtualizedTable,
   argTypes: {},
   parameters: {
+    poc: true,
     actions: {},
     docs: {
       description: {
@@ -116,7 +117,8 @@ function VirtualizedTableExample<T>({
           gridTemplateColumns,
         }}
       >
-        <table className="table"
+        <table
+          className="table"
           style={{
             borderCollapse: 'collapse',
             tableLayout: 'fixed',

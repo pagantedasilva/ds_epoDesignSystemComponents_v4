@@ -9,6 +9,7 @@ export default {
   component: ColumnColorPickerTable,
   argTypes: {},
   parameters: {
+    poc: true,
     actions: {},
     docs: {
       description: {

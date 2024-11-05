@@ -19,9 +19,6 @@ export const argTypes = {
         summary: '',
       },
     },
-    type: {
-      required: false,
-    },
     control: {
       type: 'string',
     },
@@ -43,9 +40,6 @@ export const argTypes = {
       defaultValue: {
         summary: 'default',
       },
-    },
-    type: {
-      required: false,
     },
     control: {
       type: 'select',
@@ -70,9 +64,6 @@ export const argTypes = {
         summary: '',
       },
     },
-    type: {
-      required: false,
-    },
     control: {
       type: 'string',
     },
@@ -94,9 +85,6 @@ export const argTypes = {
       defaultValue: {
         summary: '<div></div>',
       },
-    },
-    type: {
-      required: false,
     },
     control: {
       type: 'ReactNode',
@@ -120,9 +108,6 @@ export const argTypes = {
         summary: '<div></div>',
       },
     },
-    type: {
-      required: false,
-    },
     control: {
       type: 'ReactNode',
     },
@@ -145,9 +130,6 @@ export const argTypes = {
         summary: '',
       },
     },
-    type: {
-      required: false,
-    },
     control: {
       type: 'number',
     },
@@ -169,9 +151,6 @@ export const argTypes = {
       defaultValue: {
         summary: '',
       },
-    },
-    type: {
-      required: false,
     },
     control: {
       type: 'boolean',
@@ -204,9 +183,6 @@ export const argTypes = {
         summary: '',
       },
     },
-    type: {
-      required: false,
-    },
     control: {
       type: 'string',
     },
@@ -228,9 +204,6 @@ export const argTypes = {
       defaultValue: {
         summary: '',
       },
-    },
-    type: {
-      required: false,
     },
     control: {
       type: 'ReactNode',
@@ -254,9 +227,6 @@ export const argTypes = {
         summary: '',
       },
     },
-    type: {
-      required: false,
-    },
     control: {
       type: 'string',
     },
@@ -278,9 +248,6 @@ export const argTypes = {
       defaultValue: {
         summary: '',
       },
-    },
-    type: {
-      required: false,
     },
     control: {
       type: 'ReactNode',
@@ -304,9 +271,6 @@ export const argTypes = {
         summary: '',
       },
     },
-    type: {
-      required: false,
-    },
     control: {
       type: 'string',
     },
@@ -328,9 +292,6 @@ export const argTypes = {
       defaultValue: {
         summary: '',
       },
-    },
-    type: {
-      required: false,
     },
     control: {
       type: 'boolean',
@@ -363,9 +324,6 @@ export const argTypes = {
         summary: '',
       },
     },
-    type: {
-      required: false,
-    },
     control: {
       type: 'boolean',
     },
@@ -396,9 +354,6 @@ export const argTypes = {
       defaultValue: {
         summary: '',
       },
-    },
-    type: {
-      required: false,
     },
     control: {
       type: 'boolean',
@@ -431,9 +386,6 @@ export const argTypes = {
         summary: '',
       },
     },
-    type: {
-      required: false,
-    },
     control: {
       type: 'boolean',
     },
@@ -465,9 +417,6 @@ export const argTypes = {
         summary: '',
       },
     },
-    type: {
-      required: false,
-    },
     control: {
       type: 'string',
     },
@@ -489,9 +438,6 @@ export const argTypes = {
       defaultValue: {
         summary: '',
       },
-    },
-    type: {
-      required: false,
     },
     control: {
       type: 'IUtilityButtonType',
@@ -515,9 +461,6 @@ export const argTypes = {
         summary: '',
       },
     },
-    type: {
-      required: false,
-    },
     control: {
       type: 'boolean',
     },
@@ -539,9 +482,6 @@ export const argTypes = {
       defaultValue: {
         summary: '',
       },
-    },
-    type: {
-      required: false,
     },
     control: {
       type: 'string',
@@ -565,9 +505,6 @@ export const argTypes = {
         summary: '',
       },
     },
-    type: {
-      required: false,
-    },
     control: {
       type: 'string',
     },
@@ -589,9 +526,6 @@ export const argTypes = {
       defaultValue: {
         summary: '',
       },
-    },
-    type: {
-      required: false,
     },
     control: {
       type: 'ReactNode',
@@ -616,9 +550,6 @@ export const argTypes = {
         summary: '1280',
       },
     },
-    type: {
-      required: false,
-    },
     control: {
       type: 'number',
     },
@@ -641,9 +572,6 @@ export const argTypes = {
         summary: '',
       },
     },
-    type: {
-      required: false,
-    },
     control: {
       type: 'boolean',
     },
@@ -665,9 +593,6 @@ export const argTypes = {
       defaultValue: {
         summary: '',
       },
-    },
-    type: {
-      required: false,
     },
     control: {
       type: 'string',

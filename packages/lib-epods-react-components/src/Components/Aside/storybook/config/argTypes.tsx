@@ -19,9 +19,6 @@ export const argTypes = {
         summary: 'false',
       },
     },
-    type: {
-      required: false,
-    },
     control: {
       type: 'boolean',
     },
@@ -43,9 +40,6 @@ export const argTypes = {
       defaultValue: {
         summary: '0',
       },
-    },
-    type: {
-      required: false,
     },
     control: {
       type: 'number',
@@ -69,9 +63,6 @@ export const argTypes = {
         summary: '[]',
       },
     },
-    type: {
-      required: false,
-    },
     control: {
       type: 'number[]',
     },
@@ -93,9 +84,6 @@ export const argTypes = {
       defaultValue: {
         summary: 'false',
       },
-    },
-    type: {
-      required: false,
     },
     control: {
       type: 'boolean',
@@ -119,9 +107,6 @@ export const argTypes = {
         summary: 'undefined',
       },
     },
-    type: {
-      required: false,
-    },
     control: {
       type: 'object',
     },
@@ -143,9 +128,6 @@ export const argTypes = {
       defaultValue: {
         summary: 'false',
       },
-    },
-    type: {
-      required: false,
     },
     control: {
       type: 'boolean',
@@ -169,9 +151,6 @@ export const argTypes = {
         summary: '200',
       },
     },
-    type: {
-      required: false,
-    },
     control: {
       type: 'String',
     },
@@ -193,9 +172,6 @@ export const argTypes = {
       defaultValue: {
         summary: '200',
       },
-    },
-    type: {
-      required: false,
     },
     control: {
       type: 'String',
@@ -219,9 +195,6 @@ export const argTypes = {
         summary: 'Style the header of component. Use object',
       },
     },
-    type: {
-      required: false,
-    },
     control: {
       type: 'object',
     },
@@ -244,9 +217,6 @@ export const argTypes = {
         summary: 'Style the body component. Use object',
       },
     },
-    type: {
-      required: false,
-    },
     control: {
       type: 'object',
     },
@@ -268,9 +238,6 @@ export const argTypes = {
       defaultValue: {
         summary: 'Style the container component. Use object',
       },
-    },
-    type: {
-      required: false,
     },
     control: {
       type: 'object',

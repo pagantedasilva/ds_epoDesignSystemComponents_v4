@@ -102,7 +102,7 @@ export const overrides = (
         return {
           ...display,
           ...inputSizesStyle(props),
-          color: 'var(--epods--color-text-secondary)',
+          color: props.disabled ? 'var(--epods--color-text-disabled)' : 'var(--epods--color-text-secondary)',
         };
       },
       props: {
@@ -147,9 +147,9 @@ export const overrides = (
           data-epo="epo-dropdown-select-arrow"
           className={css({
             pointerEvents: 'none',
-            display: 'block',
-            height: '18px',
-            lineHeight: 'var(--epods--font-size-p)',
+            display: 'var(--epods--dropdown-action-icon-display)',
+            height: 'var(--epods--dropdown-action-icon-height)',
+            lineHeight: 'var(--epods--dropdown-action-icon-line-height)',
             marginLeft: 'var(--epods--dropdown-action-icon-spacing)',
           })}
         >

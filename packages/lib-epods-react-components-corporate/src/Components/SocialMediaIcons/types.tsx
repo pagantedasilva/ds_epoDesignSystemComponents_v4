@@ -1,4 +1,4 @@
-export const SoMeIconsVariants = {
+export const variants = {
   FACEBOOK: 'Facebook',
   TWITTER: 'Twitter',
   LINKEDIN: 'LinkedIn',
@@ -7,7 +7,7 @@ export const SoMeIconsVariants = {
   INSTAGRAM: 'Instagram',
 } as const;
 
-export type SoMeIconsVariant = (typeof SoMeIconsVariants)[keyof typeof SoMeIconsVariants];
+export type SoMeIconsVariant = (typeof variants)[keyof typeof variants];
 
 export type SocialMediaIconsProps = {
   variant?: SoMeIconsVariant;

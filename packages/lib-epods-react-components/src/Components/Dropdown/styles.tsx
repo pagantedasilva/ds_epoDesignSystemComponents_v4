@@ -62,7 +62,9 @@ export const dropdownStatusStyle = (
     : {};
 
   const defaultCrtl = {
-    backgroundColor: 'var(--epods--color-bg-input)',
+    backgroundColor: $disabled
+      ? 'var(--epods--dropdown-background-color-disabled)'
+      : 'var(--epods--dropdown-background-color)',
     ...borderColor($disabled ? 'var(--epods--color-border-light)' : 'var(--epods--color-border)'),
     ':hover': {
       ...borderColor($disabled ? 'var(--epods--color-border-light)' : 'var(--epods--color-border-active)'),
@@ -71,6 +73,7 @@ export const dropdownStatusStyle = (
 
   return {
     ...{
+      columnGap: 'var(--epods--dropdown-root-gap)',
       ...borderRadius('var(--epods--border-radius)'),
       ...borderWidth('var(--epods--border-width)'),
     },
@@ -163,30 +166,30 @@ export const popOverBodyStyle = () => {
   return {
     zIndex: 100,
     marginTop: 'var(--epods--space-inset-s)',
-    boxShadow: 'var(--epods--box-shadow-third-bottom)',
-    ...borderRadius('var(--epods--border-radius)'),
+    boxShadow: 'var(--epods--dropdown-popover-box-shadow)',
+    ...borderRadius('var(--epods--dropdown-popover-border-radius)'),
     ...borderStyle('solid'),
     ...borderWidth('var(--epods--border-width)'),
-    ...borderColor('var(--epods--color-border-light)'),
+    ...borderColor('var(--epods--dropdown-popover-border-color)'),
     backgroundColor: 'var(--epods--color-bg-third-elevation)',
     overflow: 'hidden',
     ...paddingSize(
-      'var(--epods--dropdown-popover-padding-v)',
-      '0',
-      'calc(var(--epods--dropdown-popover-padding-v) - 5px)',
-      '0'
+      'var(--epods--dropdown-popover-padding-top)',
+      'var(--epods--dropdown-popover-padding-y)',
+      'var(--epods--dropdown-popover-padding-bottom)',
+      'var(--epods--dropdown-popover-padding-y)'
     ),
   };
 };
 
 export const optionContentStyle = ($selected: boolean, $isHighlighted: boolean, props: any) => {
   return {
-    ...marginSize('0', '0', '5px', '0'),
+    ...marginSize('0', '0', 'var(--epods--dropdown-popover-option-separation)', '0'),
     ...paddingSize(
-      '0',
-      'var(--epods--dropdown-popover-option-padding-h)',
-      '0',
-      'var(--epods--dropdown-popover-option-padding-h)'
+      'var(--epods--dropdown-popover-option-padding-top)',
+      'var(--epods--dropdown-popover-option-padding-right)',
+      'var(--epods--dropdown-popover-option-padding-bottom)',
+      'var(--epods--dropdown-popover-option-padding-left)'
     ),
     display: 'flex',
     alignItems: 'center',
@@ -203,7 +206,7 @@ export const optionContentStyle = ($selected: boolean, $isHighlighted: boolean, 
     color: 'var(--epods--color-text-primary)',
     ...borderWidth('var(--epods--border-width)'),
     ...borderStyle('solid'),
-    ...borderColor($isHighlighted ? 'var(--epods--color-border-active)' : 'transparent'),
+    ...borderColor($isHighlighted ? 'var(--epods--dropdown-popover-option-active-border-color)' : 'transparent'),
     backgroundColor: $selected && props.preset != 'multi' ? 'var(--epods--color-bg-active)' : 'transparent',
     ...borderRadius('var(--epods--border-radius)'),
     span: {

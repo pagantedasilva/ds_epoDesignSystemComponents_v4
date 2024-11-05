@@ -92,9 +92,6 @@ export const argTypes = {
         summary: 'undefined',
       },
     },
-    type: {
-      required: false,
-    },
     control: {
       disable: true,
     },
@@ -109,9 +106,6 @@ export const argTypes = {
       defaultValue: {
         summary: 'undefined',
       },
-    },
-    type: {
-      required: false,
     },
     control: {
       disable: true,
@@ -128,9 +122,6 @@ export const argTypes = {
         summary: 'undefined',
       },
     },
-    type: {
-      required: false,
-    },
     control: {
       disable: true,
     },
@@ -145,9 +136,6 @@ export const argTypes = {
       defaultValue: {
         summary: 'undefined',
       },
-    },
-    type: {
-      required: false,
     },
     control: {
       disable: true,
@@ -164,9 +152,6 @@ export const argTypes = {
         summary: 'undefined',
       },
     },
-    type: {
-      required: false,
-    },
     control: {
       disable: true,
     },
@@ -181,9 +166,6 @@ export const argTypes = {
       defaultValue: {
         summary: 'undefined',
       },
-    },
-    type: {
-      required: false,
     },
     control: {
       disable: true,

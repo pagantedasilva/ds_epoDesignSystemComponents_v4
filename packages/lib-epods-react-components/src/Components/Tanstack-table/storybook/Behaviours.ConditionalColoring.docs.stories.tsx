@@ -6,6 +6,7 @@ export default {
   component: ConditionalColoringTable,
   argTypes: {},
   parameters: {
+    poc: true,
     actions: {},
     docs: {
       description: {
@@ -144,7 +145,8 @@ function GenericTable<T>({ columns, items, onRowClick }: GenericTableProps<T>) {
           gridTemplateColumns,
         }}
       >
-        <table className="table"
+        <table
+          className="table"
           style={{
             borderCollapse: 'collapse',
             tableLayout: 'fixed',

@@ -44,15 +44,9 @@ export default {
       table: {
         category: 'Theme',
         disable: false,
-        type: {
-          summary: 'String',
-        },
         defaultValue: {
           summary: 'default',
         },
-      },
-      type: {
-        required: false,
       },
       control: {
         type: 'select',
@@ -115,7 +109,6 @@ export const PlaygroundLite = ({ logo, appName, globalMenu, rightSide, leftSide,
             Invoices
           </Link>
         </div>
-
       </div>
     );
   };

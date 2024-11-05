@@ -6,6 +6,7 @@ export default {
   component: InfiniteScrollTable,
   argTypes: {},
   parameters: {
+    poc: true,
     actions: {},
     docs: {
       description: {

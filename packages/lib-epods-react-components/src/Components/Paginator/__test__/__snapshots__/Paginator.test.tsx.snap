@@ -1686,16 +1686,16 @@ exports[`Paginator with Toolbar template is rendered 1`] = `
               data-testid="epo-dropdown"
             >
               <div
-                class="epo_bg epo_bh epo_be epo_bf epo_ct epo_cv epo_cw epo_cu epo_ev epo_ax epo_ew epo_ex epo_ey epo_ez epo_am epo_ao epo_an epo_ap epo_f0 epo_d2 epo_d3 epo_f1 epo_cs epo_cr epo_cp epo_cq epo_d8 epo_f2 epo_f3 epo_f4 epo_f5"
+                class="epo_bg epo_bh epo_be epo_bf epo_ct epo_cv epo_cw epo_cu epo_ev epo_ax epo_ew epo_ex epo_ey epo_ez epo_am epo_ao epo_an epo_ap epo_f0 epo_d2 epo_d3 epo_f1 epo_cs epo_cr epo_cp epo_cq epo_f2 epo_f3 epo_f4 epo_f5 epo_f6 epo_f7"
                 data-epo="epo-dropdown-40x"
                 part="epo-dropdown-40x"
               >
                 <div
-                  class="epo_ct epo_bv epo_f6 epo_f7 epo_f8 epo_cu epo_ag epo_f9 epo_cv epo_fa epo_fb epo_fc epo_da epo_fd epo_fe epo_dc epo_ff"
+                  class="epo_ct epo_bv epo_f8 epo_f9 epo_fa epo_cu epo_ag epo_fb epo_cv epo_fc epo_fd epo_fe epo_da epo_ff epo_fg epo_dc epo_fh"
                   data-epo="epo-dropdown-value-container"
                 >
                   <div
-                    class="epo_fg epo_ct epo_fh epo_fi epo_bx epo_cv epo_fj epo_fk epo_fl"
+                    class="epo_fi epo_ct epo_fj epo_fk epo_bx epo_cv epo_fl epo_fm epo_fn"
                     data-epo="epo-dropdown-single-value"
                     data-testid="epo-dropdown-single-value"
                     value="5"
@@ -1704,7 +1704,7 @@ exports[`Paginator with Toolbar template is rendered 1`] = `
                   </div>
                   <div
                     aria-label="Selected 5."
-                    class="epo_bv epo_ci epo_bx epo_bn epo_du epo_dw epo_dv epo_dx epo_ar epo_ct epo_aq epo_b7 epo_b9 epo_fh epo_b8 epo_fa epo_fb epo_fm epo_da epo_fi epo_fn"
+                    class="epo_bv epo_ci epo_bx epo_bn epo_du epo_dw epo_dv epo_dx epo_ar epo_ct epo_aq epo_b7 epo_b9 epo_fj epo_b8 epo_fc epo_fd epo_fo epo_da epo_fk epo_fp"
                     role="listbox"
                   >
                     <input
@@ -1713,24 +1713,24 @@ exports[`Paginator with Toolbar template is rendered 1`] = `
                       aria-haspopup="listbox"
                       aria-label="paginator-dropdown"
                       autocomplete="off"
-                      class="epo_er epo_ff epo_d6 epo_dk epo_dc epo_cg epo_g4 epo_bx epo_fp epo_du epo_dw epo_dv epo_dx epo_ar epo_ci epo_aq epo_b7 epo_b9 epo_b6 epo_b8 epo_fa epo_fb epo_fm epo_da epo_fi"
+                      class="epo_er epo_fh epo_d6 epo_dk epo_dc epo_cg epo_g6 epo_bx epo_fr epo_du epo_dw epo_dv epo_dx epo_ar epo_ci epo_aq epo_b7 epo_b9 epo_b6 epo_b8 epo_fc epo_fd epo_fo epo_da epo_fk"
                       data-epo="epo-dropdown-input"
                       role="combobox"
                       tabindex="0"
                       value=""
                     />
                     <div
-                      class="epo_er epo_ff epo_d6 epo_dk epo_fq epo_fr epo_fs epo_ft epo_fi epo_fu epo_fv epo_dc"
+                      class="epo_er epo_fh epo_d6 epo_dk epo_fs epo_ft epo_fu epo_fv epo_fk epo_fw epo_fx epo_dc"
                     />
                   </div>
                 </div>
                 <div
-                  class="epo_ct epo_bv epo_cu epo_fw epo_ag epo_fx epo_fy"
+                  class="epo_ct epo_bv epo_cu epo_fy epo_ag epo_fz epo_g0"
                   data-epo="epo-dropdown-icons-container"
                   data-testid="epo-dropdown-icons-container"
                 >
                   <span
-                    class="epo_fz epo_g0 epo_g1 epo_g2 epo_g3"
+                    class="epo_g1 epo_g2 epo_g3 epo_g4 epo_g5"
                     data-epo="epo-dropdown-select-arrow"
                   >
                     <i

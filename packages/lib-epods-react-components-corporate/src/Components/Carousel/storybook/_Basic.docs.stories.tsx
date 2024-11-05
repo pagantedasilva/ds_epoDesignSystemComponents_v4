@@ -28,6 +28,19 @@ export default {
       defaultValue: true,
       control: { type: 'boolean' },
     },
+    disablePaddingX: {
+      description: 'Disables horizontal padding.',
+      table: {
+        type: {
+          summary: 'Boolean',
+        },
+        defaultValue: {
+          summary: false,
+        },
+      },
+      defaultValue: false,
+      control: { type: 'boolean' },
+    },
     overrides: { table: { disable: false } },
   },
 };
@@ -37,7 +50,7 @@ const StoryCard = (likes: number) => {
     <ContentCard
       key={`storybook-primecarousel-${likes}`}
       style={{ '--epods--contentcard-root-width': 'none', border: 'none' }}
-      className="m-s"
+      className="m-s border border-light rounded"
     >
       <StorybookImageMock className="mx-l" />
       <div className="pt-s">
@@ -61,7 +74,7 @@ const StoryCard = (likes: number) => {
 export const _Carousel = ({ ...args }: PrimeCarouselStandardProps) => {
   const mockLikes = [3, 5, 7, 9, 11, 13, 15];
   return (
-    <div style={{ maxWidth: 'var(--epods--primecarousel-root-width)' }}>
+    <div style={{ maxWidth: '600px' }} className="border border-dashed rounded">
       <PrimeCarousel
         key={JSON.stringify(args)}
         {...args}
@@ -80,7 +93,7 @@ export const _Carousel = ({ ...args }: PrimeCarouselStandardProps) => {
         value={mockLikes}
         itemTemplate={StoryCard}
         circular={true}
-        className={'mx-n-s'}
+        className={args.disablePaddingX ? 'mx-n-s' : ' '}
       />
     </div>
   );
