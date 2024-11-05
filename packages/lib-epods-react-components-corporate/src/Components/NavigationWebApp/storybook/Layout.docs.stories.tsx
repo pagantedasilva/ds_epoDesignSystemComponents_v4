@@ -1,24 +1,26 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { NavigationWebApp } from '../index';
 import { Button } from '@epo/epods-react-components/lib/Components/Button';
-import { MIcon } from '@epo/epods-react-components/lib/Components/Icon';
-import { useStyletron } from '../../../Themes';
-
 import { navigation } from './data';
+import { DropdownSelectorOptionObject } from '../../DropdownSelector/types';
+import { DropdownSelector, DropdownSelectorOption } from '../../DropdownSelector';
+import { SearchButton, WebAppsHeader } from '../../WebAppsHeader';
+import { argTypes } from '../../WebAppsHeader/storybook/config/argTypes';
+import { WebAppsHeaderProps } from '../../WebAppsHeader/types';
 
 export default {
   title: 'Navigation/NavigationWebApp',
   component: NavigationWebApp,
+  argTypes: argTypes,
 };
 
-export const Layout = () => {
+export const Layout = ({ ...args }: WebAppsHeaderProps) => {
   /* 
   BY DEFAULT... THE PRIMARY MENU WILL COLLAPSE 'AUTOMATICALLY' WHEN USER SELECTS AN ITEM...
   UNLESS THE USER CLICKS ON THE BURGUER MENU. BECAUSE AFTER THAT, IT WON'T BE AUTOMATIC ANY MORE
   */
-  const [isExpanded, setIsExpanded] = React.useState(true);
-  const [isAutomatic, setIsAutomatic] = React.useState(true);
-  const [css] = useStyletron();
+  const [isExpanded, setIsExpanded] = useState(true);
+  const [isAutomatic, setIsAutomatic] = useState(true);
 
   const handleExpander = () => {
     setIsExpanded(!isExpanded);
@@ -31,31 +33,64 @@ export const Layout = () => {
     }
   };
 
+  const UtilitiesSection = () => {
+    const [selectedLanguage, setSelectedLanguage] = useState<DropdownSelectorOptionObject[]>([
+      {
+        closedDisplayValue: 'EN',
+        id: 'en_EN',
+        label: 'English',
+      },
+    ]);
+
+    const onSelectHandler = (value) => {
+      setSelectedLanguage(value);
+    };
+
+    const languages = [
+      {
+        shortLabel: 'EN',
+        id: 'en_EN',
+        label: 'English',
+      },
+      {
+        shortLabel: 'FR',
+        id: 'fr_FR',
+        label: 'French',
+      },
+      {
+        shortLabel: 'DE',
+        id: 'de_DE',
+        label: 'German',
+      },
+    ];
+
+    return (
+      <>
+        <Button aria-label="person button" onlyIcon shape="round" theme="minimal" iconBefore="person"></Button>
+        <DropdownSelector value={selectedLanguage} onSelect={onSelectHandler}>
+          {languages.map((language) => (
+            <DropdownSelectorOption key={language.id} value={language.id} closedDisplayValue={language.shortLabel}>
+              {language.label}
+            </DropdownSelectorOption>
+          ))}
+        </DropdownSelector>
+        <Button aria-label="apps button" onlyIcon shape="round" theme="minimal" iconBefore="apps"></Button>
+      </>
+    );
+  };
+
+
   return (
     <div className="vw-100 vh-100 d-flex flex-column m-n-s">
-      <header className="border-bottom p-xxs">
-        <Button
-          aria-label={isExpanded ? 'Collapse sidebar' : 'Expand sidebar'}
-          aria-expanded={isExpanded}
-          theme="tertiary-phantom"
-          onClick={() => handleExpander()}
-          className={css({
-            marginTop: '12px',
-            marginBottom: '12px',
-            marginLeft: '8px',
-            paddingTop: '8px',
-            paddingRight: '8px',
-            paddingBottom: '8px',
-            paddingLeft: '8px',
-          })}
-        >
-          <MIcon
-            icon={isExpanded ? 'menu_close' : 'menu_open'}
-            size="var(--epods--icon-small)"
-            color="--epods--color-corporate-neutral-white"
-          />
-        </Button>
-      </header>
+      <WebAppsHeader
+        {...args}
+        isMenuOpened={isExpanded}
+        onMenuButtonClick={() => handleExpander()}
+        onLogoClick={() => handleExpander()}
+        onTitleClick={() => handleExpander()}
+        buttonSection={<SearchButton placeholder={'Search here'} searchButtonLabel="Search button" />}
+        utilitiesSection={<UtilitiesSection />}
+      ></WebAppsHeader>
 
       <NavigationWebApp isExpanded={isExpanded} navigation={navigation} contract={contract} />
     </div>

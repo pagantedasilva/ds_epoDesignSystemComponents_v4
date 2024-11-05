@@ -33,7 +33,7 @@ export const navigation: NavigationItemType[] = [
                     {
                         icon: '',
                         label: 'Language',
-                        to: () => console.log('language SECTION'),
+                        to: 'language SECTION',
                     },
                     {
                         icon: '',
@@ -48,6 +48,61 @@ export const navigation: NavigationItemType[] = [
                                 icon: '',
                                 label: 'SMS Notifications',
                                 to: 'sms notifications SECTION',
+                            },
+                            {
+                                icon: 'arrow_forward',
+                                label: 'Go Lower',
+                                submenu: [
+                                    {
+                                        icon: '',
+                                        label: 'And lower 1',
+                                        submenu: [
+                                            {
+                                                icon: '',
+                                                label: 'Go lower 1.1',
+                                                to: 'language SECTION',
+                                            },
+                                            {
+                                                icon: '',
+                                                label: 'Go lower 1.2',
+                                                badge: 'OK',
+                                                submenu: [
+                                                    {
+                                                        icon: '',
+                                                        label: 'Go lower 1.2.1',
+                                                        to: 'email notifications SECTION',
+                                                    },
+                                                    {
+                                                        icon: '',
+                                                        label: 'Go lower 1.1.2',
+                                                        to: 'sms notifications SECTION',
+                                                    },
+                                                ],
+                                            },
+                                            {
+                                                icon: '',
+                                                label: 'Go lower 1.3',
+                                                submenu: [
+                                                    {
+                                                        icon: '',
+                                                        label: 'Go lower 1.3.3',
+                                                        to: 'email notifications SECTION',
+                                                    },
+                                                    {
+                                                        icon: '',
+                                                        label: 'Go lower 1.3.4',
+                                                        to: 'sms notifications SECTION',
+                                                    },
+                                                ],
+                                            },
+                                        ],
+                                    },
+                                    {
+                                        icon: '',
+                                        label: 'And lower 2',
+                                        to: 'privacy SECTION',
+                                    },
+                                ],
                             },
                         ],
                     },
