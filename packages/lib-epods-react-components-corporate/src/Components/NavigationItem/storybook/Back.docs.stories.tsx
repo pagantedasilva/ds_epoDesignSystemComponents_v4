@@ -37,7 +37,7 @@ export const Back = ({ ...args }: NavigationItemProps) => {
 
   return (
     <div className={css({ backgroundColor: 'var(--epods--color-corporate-cool-grey-29)' })}>
-      <NavigationItem isExpanded={isExpanded} icon="arrow_back" isActive={isActive} theme="secondary">
+      <NavigationItem isExpanded={isExpanded} icon="arrow_back" theme="secondary">
         Back
       </NavigationItem>
     </div>

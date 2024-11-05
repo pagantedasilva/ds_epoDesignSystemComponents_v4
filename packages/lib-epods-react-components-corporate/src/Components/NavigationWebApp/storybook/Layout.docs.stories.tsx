@@ -35,6 +35,8 @@ export const Layout = () => {
     <div className="vw-100 vh-100 d-flex flex-column m-n-s">
       <header className="border-bottom p-xxs">
         <Button
+          aria-label={isExpanded ? 'Collapse sidebar' : 'Expand sidebar'}
+          aria-expanded={isExpanded}
           theme="tertiary-phantom"
           onClick={() => handleExpander()}
           className={css({
@@ -55,7 +57,7 @@ export const Layout = () => {
         </Button>
       </header>
 
-      <NavigationWebApp isExpanded={isExpanded} navigation={navigation} contract={contract}/>
+      <NavigationWebApp isExpanded={isExpanded} navigation={navigation} contract={contract} />
     </div>
   );
 };

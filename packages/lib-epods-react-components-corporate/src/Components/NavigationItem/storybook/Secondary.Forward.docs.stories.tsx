@@ -18,7 +18,7 @@ export const Secondary = ({ ...args }: NavigationItemProps) => {
   return (
     <div className={css({ backgroundColor: 'var(--epods--color-corporate-cool-grey-29)' })}>
       
-      <NavigationItem isExpanded={true} icon="arrow_back" isActive={isActive} theme="secondary">
+      <NavigationItem isExpanded={true} icon="arrow_back" theme="secondary">
         Back
       </NavigationItem>
       <NavigationItem isExpanded={true} icon={icon} badge={badge} hasChevron={hasChevron} isActive={isActive}>
