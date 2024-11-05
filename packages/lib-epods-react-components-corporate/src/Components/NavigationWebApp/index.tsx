@@ -13,37 +13,37 @@ export const NavigationWebApp = (props: NavigationPanelProps) => {
   const [css] = useStyletron();
 
   const linkedList: LinkedListItemType[] = convertToLinkedList(navigation);
-  const itemsInPrimary = linkedList.filter(item => item.parent === '');
+  const itemsInPrimary = linkedList.filter((item) => item.parent === '');
 
   const [openSubmenu, setOpenSubmenu] = useState<LinkedListItemType[]>([]);
   const [isSubmenuLevelOne, setIsSubmenuLevelOne] = useState<boolean>(true);
 
   const handleItemClick = (item: LinkedListItemType) => {
     if (item.children && Array.isArray(item.children) && item.children.length > 0) {
-      const children = linkedList.filter(linkedItem => linkedItem.parent === item.id);
+      const children = linkedList.filter((linkedItem) => linkedItem.parent === item.id);
       setOpenSubmenu(children);
       setIsSubmenuLevelOne(!item.id.includes('.'));
+      console.log('GO TO SUBMENU:', item.id);
     } else {
       console.log('GO TO CONTENT:', item.label);
+      setOpenSubmenu([]);
     }
   };
 
   const handleBackClick = () => {
     const parentItemId = openSubmenu.length > 0 ? getParent(openSubmenu[0].id) : '';
-    const parentItems = linkedList.filter(item => item.parent === parentItemId);
-    setOpenSubmenu(parentItems);
-    setIsSubmenuLevelOne(true); 
+    const grandparentItemId = openSubmenu.length > 0 ? getParent(parentItemId) : '';
+    const parentFamilyItems = linkedList.filter((item) => item.parent === grandparentItemId);
+    setOpenSubmenu(parentFamilyItems);
+    console.log({grandparentItemId});
+    setIsSubmenuLevelOne(!grandparentItemId.includes('.'));
   };
 
   return (
     <div className="flex-grow-1 d-flex">
       <aside className="d-flex position-relative">
         <div className={css(navigationPanelRootStyles('primary', overlay, isExpanded))} {...rest}>
-          <PrimaryPanel
-            isExpanded={isExpanded}
-            navigationTree={itemsInPrimary}
-            handleItemClick={handleItemClick}
-          />
+          <PrimaryPanel isExpanded={isExpanded} navigationTree={itemsInPrimary} handleItemClick={handleItemClick} />
         </div>
       </aside>
       {openSubmenu.length > 0 && (

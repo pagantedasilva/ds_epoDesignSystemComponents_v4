@@ -26,7 +26,7 @@ export const SecondaryPanel = (args) => {
           handleClick={() => handleItemClick(item)}
           item={item}
         >
-          {item.label}
+          {item.label} id: {item.id} parent: {item.parent}
         </NavigationItem>
       ))}
     </>
