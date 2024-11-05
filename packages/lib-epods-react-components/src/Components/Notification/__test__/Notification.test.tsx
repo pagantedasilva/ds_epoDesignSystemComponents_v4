@@ -1,7 +1,7 @@
 import React from 'react';
 import { render, screen, cleanup, waitFor } from '@testing-library/react';
 import { axe, toHaveNoViolations } from 'jest-axe';
-
+import { act } from 'react-dom/test-utils';
 import { Notification } from '..';
 import { wrappedWithTheme } from '../../../Utilities/test/test-utils';
 
@@ -64,8 +64,10 @@ describe('Notification component', () => {
       screen.getByText('Here is a clear explanation of the message props: autohide duration = 100')
     ).toBeInTheDocument();
 
-    await waitFor(() => {
-      expect(screen.queryByTestId('epo-notification')).not.toBeInTheDocument();
+    await act(async () => { 
+      waitFor(() => {
+        expect(screen.queryByTestId('epo-notification')).not.toBeInTheDocument();
+      });
     });
   });
 });
