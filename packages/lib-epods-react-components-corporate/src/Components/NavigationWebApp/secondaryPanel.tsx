@@ -6,8 +6,6 @@ export const SecondaryPanel = (args) => {
   const { submenu, handleItemClick, handleBackClick, showBackButton } = args;
   const [css]: any = useStyletron();
 
-  console.log('SHOWBACK BUTTON', showBackButton);
-
   return (
     <>
       {showBackButton && (
@@ -26,7 +24,7 @@ export const SecondaryPanel = (args) => {
           handleClick={() => handleItemClick(item)}
           item={item}
         >
-          {item.label} id: {item.id} parent: {item.parent}
+          {item.label}
         </NavigationItem>
       ))}
     </>

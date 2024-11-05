@@ -37,11 +37,10 @@ export const NavigationWebApp = (props: NavigationPanelProps) => {
           };
         })
       );
-      contract();
+    contract();
   };
 
   const handleBackClick = () => {
-
     const parentItemId = openSubmenu.length > 0 ? getParent(openSubmenu[0].id) : '';
     const grandparentItemId = openSubmenu.length > 0 ? getParent(parentItemId) : '';
     const parentFamilyItems = linkedList.filter((item) => item.parent === grandparentItemId);
