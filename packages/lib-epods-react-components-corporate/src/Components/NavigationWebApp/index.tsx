@@ -10,7 +10,7 @@ import { getParent } from './utils';
 import { includes } from 'lodash';
 
 export const NavigationWebApp = (props: NavigationPanelProps) => {
-  const { className, theme, overlay, isExpanded, navigation = [], ...rest } = props;
+  const { className, theme, overlay, isExpanded, contract, navigation = [], ...rest } = props;
   const [css] = useStyletron();
 
   const linkedList: LinkedListItemType[] = convertToLinkedList(navigation);
@@ -37,9 +37,11 @@ export const NavigationWebApp = (props: NavigationPanelProps) => {
           };
         })
       );
+      contract();
   };
 
   const handleBackClick = () => {
+
     const parentItemId = openSubmenu.length > 0 ? getParent(openSubmenu[0].id) : '';
     const grandparentItemId = openSubmenu.length > 0 ? getParent(parentItemId) : '';
     const parentFamilyItems = linkedList.filter((item) => item.parent === grandparentItemId);

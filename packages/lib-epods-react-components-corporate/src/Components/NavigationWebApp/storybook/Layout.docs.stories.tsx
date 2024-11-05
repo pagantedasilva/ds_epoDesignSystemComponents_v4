@@ -12,15 +12,32 @@ export default {
 };
 
 export const Layout = () => {
-  const [isExpanded, setIsExpanded] = React.useState(false);
+  /* 
+  BY DEFAULT... THE PRIMARY MENU WILL COLLAPSE 'AUTOMATICALLY' WHEN USER SELECTS AN ITEM...
+  UNLESS THE USER CLICKS ON THE BURGUER MENU. BECAUSE AFTER THAT, IT WON'T BE AUTOMATIC ANY MORE
+  */
+  const [isExpanded, setIsExpanded] = React.useState(true); 
+  const [isAutomatic, setIsAutomatic] = React.useState(true); 
   const [css] = useStyletron();
+
+  const handleExpander = () => {
+    setIsExpanded(!isExpanded);
+    setIsAutomatic(false);
+  };
+
+  const contract = () => {
+    if (isAutomatic) {
+      setIsExpanded(false);
+      console.log('contrayendo');
+    }
+  };
 
   return (
     <div className="vw-100 vh-100 d-flex flex-column m-n-s">
       <header className="border-bottom p-xxs">
         <Button
           theme="tertiary-phantom"
-          onClick={() => setIsExpanded(!isExpanded)}
+          onClick={() => handleExpander()}
           className={css({
             marginTop: '12px',
             marginBottom: '12px',
@@ -39,7 +56,7 @@ export const Layout = () => {
         </Button>
       </header>
 
-      <NavigationWebApp isExpanded={isExpanded} navigation={navigation} />
+      <NavigationWebApp isExpanded={isExpanded} navigation={navigation} contract={contract} />
     </div>
   );
 };
