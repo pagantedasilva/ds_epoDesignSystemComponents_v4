@@ -13,7 +13,7 @@ import {
 } from '../Input/styles';
 import { IDummyProps } from '../Input/types';
 
-import * as meta from '../../meta-data.json';
+import meta from '../../meta-data.json';
 import { CloseIconComponent } from '../../Utilities/utils/Theming';
 
 export const overridesInput = (props: IDummyProps, dataProps: any, dataAria: any, noDataAriaProps: any) => {

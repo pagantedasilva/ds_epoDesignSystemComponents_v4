@@ -1,6 +1,6 @@
 import { useStyletron } from '@epo/epods-react-components';
 import React from 'react';
-import * as meta from '../../meta-data.json';
+import meta from '../../meta-data.json';
 import {
   CookieLayerContainer,
   TextSection,

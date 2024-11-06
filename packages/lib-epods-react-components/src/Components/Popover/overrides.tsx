@@ -1,4 +1,4 @@
-import * as meta from '../../meta-data.json';
+import meta from '../../meta-data.json';
 import { getBaseCustomProps } from '../../Utilities/types/SharedProps';
 import { borderColor, borderWidth, borderRadius } from '../../Utilities/utils/Theming';
 import { popoverArrow, popoverBaseStyle } from './styles';

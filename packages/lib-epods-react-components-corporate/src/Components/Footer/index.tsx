@@ -1,6 +1,6 @@
 import React from 'react';
 import { FooterSubcomponentsProps } from './types';
-import * as meta from '../../meta-data.json';
+import meta from '../../meta-data.json';
 
 import {
   PreFooterContainer,

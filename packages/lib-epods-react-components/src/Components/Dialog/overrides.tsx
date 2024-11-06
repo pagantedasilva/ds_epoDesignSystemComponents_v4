@@ -4,7 +4,7 @@ import { getBaseCustomProps } from '../../Utilities/types/SharedProps';
 import { dialogBackdropStyles, dialogCloseIconStyle, dialogDialogStyles, dialogRootStyles } from './styles';
 import React from 'react';
 import { CloseIconComponent } from '../../Utilities/utils/Theming';
-import * as meta from '../../meta-data.json';
+import meta from '../../meta-data.json';
 import { StyleObject } from 'src/Themes';
 
 export const overrides = (props: ISmartProps, setNodeRef, dragStyles = {}) => {

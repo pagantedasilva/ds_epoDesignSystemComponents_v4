@@ -1,6 +1,6 @@
 import { getBaseCustomProps } from '../../Utilities/types/SharedProps';
 import { buttonBaseStyle, buttonSizes, buttonKinds, shapes } from './styles';
-import * as meta from '../../meta-data.json';
+import meta from '../../meta-data.json';
 import { paddingSize } from '../../Utilities/utils/Theming';
 
 export const overrides = (props: any, newProps: any, childrenText: any, ariaChecked: any) => {

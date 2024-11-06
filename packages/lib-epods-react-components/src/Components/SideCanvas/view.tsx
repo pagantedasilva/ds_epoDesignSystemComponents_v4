@@ -2,7 +2,7 @@ import React, { useRef, forwardRef } from 'react';
 import { useSideCanvasStyles } from './styles';
 import { IDummyProps } from './types';
 import useOnClickOutside from '../../Utilities/hooks/useOnClickOutside';
-import * as meta from '../../meta-data.json';
+import meta from '../../meta-data.json';
 
 export const View = forwardRef<HTMLDivElement, IDummyProps>(
   (

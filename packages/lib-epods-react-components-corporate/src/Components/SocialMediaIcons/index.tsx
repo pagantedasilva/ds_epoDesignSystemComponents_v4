@@ -1,7 +1,7 @@
 import React from 'react';
 import { iconsMap } from './icons';
 import { SocialMediaIconsProps } from './types';
-import * as meta from '../../meta-data.json';
+import meta from '../../meta-data.json';
 
 export const SocialMediaIcons = React.forwardRef<HTMLSpanElement, SocialMediaIconsProps>((props, ref) => {
   const { variant = 'Facebook', ...rest } = props;

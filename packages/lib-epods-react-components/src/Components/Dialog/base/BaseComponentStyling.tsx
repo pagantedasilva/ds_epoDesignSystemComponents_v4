@@ -3,7 +3,7 @@ import { getHTMLAttributes } from '../../../Utilities/utils/Funtions/data-aria-a
 import { getBaseCustomProps } from '../../../Utilities/types/SharedProps';
 import { StyleObject } from 'styletron-react';
 import { dialogBackdropStyles, dialogDialogStyles, dialogRootStyles } from '../styles';
-import * as meta from '../../../meta-data.json';
+import meta from '../../../meta-data.json';
 import { ModalProps as BaseUIDialogProps } from 'baseui/modal';
 
 export const BaseComponentStyling = (props: BaseUIDialogProps) => {

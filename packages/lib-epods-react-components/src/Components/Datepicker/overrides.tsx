@@ -4,7 +4,7 @@ import { getBaseCustomProps, getFormCustomProps } from '../../Utilities/types/Sh
 import { ISmartProps } from './types';
 import { useStyletron } from '../../Themes';
 import { mergeOverrides } from 'baseui';
-import * as meta from '../../meta-data.json';
+import meta from '../../meta-data.json';
 import { overridesInput } from './overridesInput';
 import { overridesShared as calendarOverrides } from '../Calendar-base/overrides'; //(props: any, dataProps: any, dataAria: any, propsRest: any)
 

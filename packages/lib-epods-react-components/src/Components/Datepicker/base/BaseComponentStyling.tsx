@@ -6,7 +6,7 @@ import {
   DayStyles,
   WeekdayHeaderStyles,
 } from '../../Calendar-base/styles';
-import * as meta from '../../../meta-data.json';
+import meta from '../../../meta-data.json';
 import React from 'react';
 import { borderRadius } from '../../../Utilities/utils/Theming';
 import { getBaseCustomProps } from '../../../Utilities/types/SharedProps';

@@ -3,7 +3,7 @@ import { MIcon } from '../Icon';
 import { IDummyProps } from './typesLegacy';
 import { styled, useStyletron } from '../../Themes';
 import { headerRootStyles } from './styles';
-import * as meta from '../../meta-data.json';
+import meta from '../../meta-data.json';
 
 const HeaderLogo = styled('img', ({ $theme }: any) => {
   return {
