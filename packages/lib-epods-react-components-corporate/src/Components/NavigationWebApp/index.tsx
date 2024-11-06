@@ -74,7 +74,9 @@ export const NavigationWebApp = (props: NavigationPanelProps) => {
         </div>
       </aside>
       <main className={css(openCloseSecondaryPanel(openSubmenu.length > 0))}>
-        <div ref={submenuRef} className={css(navigationPanelRootStyles('secondary', overlay, true))} {...rest}>
+        <div 
+        // ref={submenuRef} RESET THE NAVIGATION WHEN CLICKING OUTSIDE
+        className={css(navigationPanelRootStyles('secondary', overlay, true))} {...rest}>
           <SecondaryPanel
             submenu={openSubmenu}
             handleItemClick={handleItemClick}
