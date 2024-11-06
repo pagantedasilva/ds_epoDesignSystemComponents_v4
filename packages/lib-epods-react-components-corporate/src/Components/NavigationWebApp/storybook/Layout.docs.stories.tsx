@@ -8,6 +8,7 @@ import { SearchButton, WebAppsHeader } from '../../WebAppsHeader';
 import { argTypes } from '../../WebAppsHeader/storybook/config/argTypes';
 import { WebAppsHeaderProps } from '../../WebAppsHeader/types';
 
+
 export default {
   title: 'Navigation/NavigationWebApp',
   component: NavigationWebApp,

@@ -4,7 +4,7 @@ export type NavigationPanelProps = {
   theme?: 'primary' | 'secondary';
   overlay?: boolean;
   isExpanded?: boolean;
-  contract: any;
+  contract: () => void;
   navigation?: NavigationItemType[];
 } & React.ComponentPropsWithRef<'div'>;
 

@@ -1,6 +1,7 @@
 import React from 'react';
 import { useStyletron } from '../../Themes';
 import { NavigationItem } from '../NavigationItem/index';
+import { ArrowDirection, FocusManager } from '@epo/epods-react-components/lib/Lib/FocusManager';
 
 export const PrimaryPanel = (args) => {
     const { isExpanded, navigationTree, handleItemClick } = args;
@@ -8,6 +9,8 @@ export const PrimaryPanel = (args) => {
 
     return (
       <>
+        <FocusManager direction={ArrowDirection.UpDown} enableLooping={true}>
+
         {navigationTree.map((item, index) => (
           <NavigationItem
             key={index}
@@ -23,6 +26,8 @@ export const PrimaryPanel = (args) => {
             {item.label}
           </NavigationItem>
         ))}
+        </FocusManager >
+
       </>
     );
 };

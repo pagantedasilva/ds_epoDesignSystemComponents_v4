@@ -4,6 +4,7 @@ export const navigation: NavigationItemType[] = [
     {
         icon: 'markunread',
         label: 'Mail',
+        badge: '32',
         to: 'mail SECTION',
     },
     {
@@ -73,7 +74,7 @@ export const navigation: NavigationItemType[] = [
                                                         to: 'email notifications SECTION',
                                                     },
                                                     {
-                                                        icon: '',
+                                                        icon: 'mode_edit',
                                                         label: 'Go lower 1.1.2',
                                                         to: 'sms notifications SECTION',
                                                     },
