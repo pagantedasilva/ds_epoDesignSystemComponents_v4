@@ -128,13 +128,25 @@ export const StandardClausesContent = ({
           }}
         ></div>
         <DialogFooter id="standard-clause-dialog">
-          <div>
-            <Button className="mr-s" onClick={handleClose} theme="secondary">
-              {'Cancel'}
+          <div className="w-100 d-flex justify-content-between">
+            <Button className="mr-s" onClick={handleClose} theme="tertiary">
+              {'Close'}
             </Button>
-            <Button id="standard-clause-insertBtn" onClick={handleSaveText} disabled={!selected}>
-              {'Insert'}
-            </Button>
+            <div>
+              <Button className="mr-s" onClick={handleSaveText} theme="secondary">
+                {'Insert clause'}
+              </Button>
+              <Button
+                id="standard-clause-insertBtn"
+                onClick={() => {
+                  handleSaveText();
+                  handleClose();
+                }}
+                disabled={!selected}
+              >
+                {'Insert clause and close'}
+              </Button>
+            </div>
           </div>
         </DialogFooter>
       </div>
