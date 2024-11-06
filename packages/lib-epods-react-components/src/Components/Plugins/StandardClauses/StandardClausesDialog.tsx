@@ -18,8 +18,8 @@ export const StandardClausesDialog: React.FC<StandardClausesDialogProps> = ({
   }, [openModal]);
 
   const onHandleSave = React.useCallback(
-    (txt: string, clause?: StandardClauseItems) => {
-      handleSave(txt, clause);
+    (txt: string, clauses?: StandardClauseItems[]) => {
+      handleSave(txt, clauses);
     },
     [handleSave]
   );
@@ -59,11 +59,7 @@ export const StandardClausesDialog: React.FC<StandardClausesDialogProps> = ({
           },
         }}
       >
-        <StandardClausesContent
-          handleClose={handleClose}
-          handleSave={onHandleSave}
-          standardCausesData={standardCauses}
-        />
+        <StandardClausesContent handleClose={handleClose} handleSave={onHandleSave} standardCauses={standardCauses} />
       </Dialog>
       <span ref={spanRef}></span>
     </div>
