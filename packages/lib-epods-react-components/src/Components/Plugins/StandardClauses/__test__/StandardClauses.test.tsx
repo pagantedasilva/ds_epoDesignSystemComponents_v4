@@ -9,8 +9,6 @@ import { Button } from '../../../Button';
 import { dataSC } from '../../MockData';
 import { keyboard } from '@testing-library/user-event/dist/keyboard';
 import userEvent from '@testing-library/user-event';
-import { actions } from 'react-table';
-import { act } from 'react-test-renderer';
 
 const StandardClauses = (props: { handleClose: () => void; handleSave: (text: string) => void }) => {
   const engine = new Styletron({ prefix: 'epo_' });
@@ -110,7 +108,8 @@ describe('Standard clauses plugin', () => {
     const searchComponent = screen.getByPlaceholderText('Search standard clauses') as HTMLInputElement;
     expect(accordionComponent.childElementCount).toEqual(dataSC.length);
     // Only 'Summary of consultation' should be displayed
-    userEvent.type(searchComponent, 'summ');
+    fireEvent.focus(searchComponent);
+    keyboard('summ');
     expect(accordionComponent.childElementCount).toEqual(1);
     expect(screen.getByText('Summary of consultation')).toBeInTheDocument();
     searchComponent.setSelectionRange(0, 4);

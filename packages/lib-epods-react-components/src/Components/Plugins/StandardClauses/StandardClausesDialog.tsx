@@ -1,5 +1,4 @@
 import React from 'react';
-import meta from '../../../meta-data.json';
 import { Dialog } from '../../Dialog';
 import { StandardClausesContent } from './StandardClausesContext';
 import { StandardClauseItems, StandardClausesDialogProps } from './types';
@@ -18,8 +17,8 @@ export const StandardClausesDialog: React.FC<StandardClausesDialogProps> = ({
   }, [openModal]);
 
   const onHandleSave = React.useCallback(
-    (txt: string, clauses?: StandardClauseItems[]) => {
-      handleSave(txt, clauses);
+    (txt: string, clause?: StandardClauseItems) => {
+      handleSave(txt, clause);
     },
     [handleSave]
   );
@@ -31,40 +30,23 @@ export const StandardClausesDialog: React.FC<StandardClausesDialogProps> = ({
       <Dialog
         aria-label="" // We don't want aria-label on the Dialog
         data-testid="epods-standard-clauses-dialog"
-        isDraggable={true}
         isOpen={isOpen}
         onClose={handleClose}
-        displayHeaderIcon={false}
         mountNode={mountNode || (spanRef.current as any)}
-        header={
-          <h3 className="text-bold m-0 p-m2 pb-s2" style={{ lineHeight: 'var(--epods--line-height-c6)' }}>
-            Standard Clauses
-          </h3>
-        }
+        hideHeader={true}
         overrides={{
-          DialogContainer: {
-            props: {
-              'data-epo': `epo-standard-clauses-${meta.version}`,
-            },
-          },
           Dialog: {
             style: () => {
-              return {
-                margin: '8px',
-                minHeight: 'var(--epods--standard-clauses-min-height)',
-                minWidth: 'var(--epods--standard-clauses-min-width)',
-                overflow: 'auto',
-                padding: '0',
-                resize: 'both',
-                width: 'var(--epods--standard-clauses-min-width)',
-                display: 'flex',
-                flexDirection: 'column',
-              };
+              return { height: '85vh', overflow: 'auto', minHeight: 'fit-content', margin: '8px' };
             },
           },
         }}
       >
-        <StandardClausesContent handleClose={handleClose} handleSave={onHandleSave} standardCauses={standardCauses} />
+        <StandardClausesContent
+          handleClose={handleClose}
+          handleSave={onHandleSave}
+          standardCausesData={standardCauses}
+        />
       </Dialog>
       <span ref={spanRef}></span>
     </>

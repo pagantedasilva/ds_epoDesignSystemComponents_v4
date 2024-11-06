@@ -1,18 +1,58 @@
 import DOMPurify from 'dompurify';
-import React, { useMemo, useState } from 'react';
-import meta from '../../../meta-data.json';
-import { StyleObject, useStyletron } from '../../../Themes';
+import React, { CSSProperties, useState } from 'react';
+import { useStyletron } from '../../../Themes';
 import { Button } from '../../Button';
-import { Checkbox } from '../../Checkbox';
 import { DialogFooter } from '../../Dialog';
 import { Input } from '../../Input';
 import { StatefulPanel } from '../../Panel';
+import { RadioGroup } from '../../Radio-group';
 import { StandardClauseItems, StandardClausesContentProps } from './types';
-import { useClauseSearch } from './useClauseSearch';
+import meta from '../../../meta-data.json';
 
-export const StandardClausesContent = ({ handleClose, handleSave, standardCauses }: StandardClausesContentProps) => {
-  const CLAUSES_SEPARATOR = '</br></br>'; // Double to add a line between clauses
-  const TEXT_AREA_STYLES: StyleObject = {
+export const StandardClausesContent = ({
+  handleClose,
+  handleSave,
+  standardCausesData,
+}: StandardClausesContentProps) => {
+  const [value, setValue] = useState('');
+
+  const [searchText, setSearchText] = useState<string>('');
+  const [selected, setSelected] = useState<StandardClauseItems>();
+
+  const [standardClauses, setStandardClauses] = useState(standardCausesData);
+  const [css] = useStyletron();
+
+  const handleSaveText = () => {
+    handleSave(DOMPurify.sanitize(selected?.description || '', { USE_PROFILES: { html: true } }), selected);
+  };
+
+  const handleChangeSearchInput = (input: React.ChangeEvent<HTMLInputElement>) => {
+    const subStr = input.target.value;
+
+    setSearchText(input.target.value || '');
+
+    if (!subStr.length) {
+      setStandardClauses(standardCausesData);
+      return;
+    }
+
+    const sc = standardCausesData.filter((item) => {
+      const values = item.clauses.filter((row) => {
+        return row.title.toLowerCase().includes(subStr);
+      });
+      return !!values.length;
+    });
+
+    setStandardClauses([...sc]);
+  };
+
+  const radioHandler = (e, index) => {
+    const selectedClause = standardClauses[index].clauses.filter((clause) => clause.id === e.target.value)[0];
+    setSelected(selectedClause);
+    setValue(e.target.value);
+  };
+
+  const mimicTextArea: CSSProperties = {
     backgroundColor: 'var(--epods--textarea-background-color-readonly)',
     borderColor: 'var(--epods--textarea-border-color-readonly)',
     borderRadius: 'var(--epods--border-radius)',
@@ -24,46 +64,15 @@ export const StandardClausesContent = ({ handleClose, handleSave, standardCauses
     padding: 'var(--epods--textarea-default-padding-horizontal) var(--epods--textarea-default-padding-vertical)',
   };
 
-  const [text, setText] = useState<string>('');
-  const [checkedClauses, setCheckedClauses] = useState<{ [key: string]: string }>({});
-  const { searchText, filteredClauses, handleSearch } = useClauseSearch(standardCauses);
-  const [css] = useStyletron();
-
-  const sanitizedText = useMemo(() => DOMPurify.sanitize(text || '', { USE_PROFILES: { html: true } }), [text]);
-
-  const handleSaveText = () => {
-    // TODO: Needs to change for plugin
-    handleSave(sanitizedText, undefined); // change null for clauses
-  };
-
-  const handleCheckedClause = (e) => {
-    const { name: id, value } = e.target;
-    setCheckedClauses((prev) => {
-      const updated = {
-        ...prev,
-        [id]: prev[id] ? '' : value,
-      };
-      setText(
-        Object.values(updated)
-          .filter((val) => val !== '') // Removing "" values to prevent joining empty strings (Deleted keys)
-          .join(CLAUSES_SEPARATOR)
-      );
-      return updated;
-    });
-  };
-
   return (
-    <div data-testid="epods-standard-clauses-context" className="flex-grow-1">
-      {/* Using "h-100" triggers a scrollbar to show on resize */}
-      <div className={`d-flex flex-column pb-m2 pr-m2 pl-m2 ${css({ height: '100%' })}`}>
+    <div id="standard-clause-parent" data-testid="epods-standard-clauses-context" className="h-100">
+      <div className="d-flex flex-column h-100">
         <div className="pb-m">
           <Input
             id="standard-clause-search-input"
             aria-label="Search standard clauses"
             placeholder={'Search standard clauses'}
-            onChange={(e) => {
-              handleSearch(e.target.value);
-            }}
+            onChange={handleChangeSearchInput}
             tabIndex={0}
             value={searchText}
             iconBefore="search"
@@ -74,12 +83,11 @@ export const StandardClausesContent = ({ handleClose, handleSave, standardCauses
             'pb-l pt-xs px-xs ' +
             css({
               overflow: 'auto',
-              height: 'var(--epods--standard-clauses-accordion-section-height)',
             })
           }
           data-testid="epods-sc-accordion"
         >
-          {filteredClauses.map((item) => {
+          {standardClauses.map((item, index) => {
             return (
               <div key={item.name}>
                 <StatefulPanel
@@ -91,22 +99,20 @@ export const StandardClausesContent = ({ handleClose, handleSave, standardCauses
                   hideHorizontalSpacing
                   title={item.name}
                 >
-                  {item.clauses.map((clause: StandardClauseItems) => {
-                    return (
-                      <Checkbox
-                        key={clause.id}
-                        name={clause.id}
-                        value={clause.description}
-                        checked={!!checkedClauses[clause.id]}
-                        className={css({ padding: 'var(--epods--space-inset-squish-s)' })}
-                        onChange={(e) => {
-                          handleCheckedClause(e);
-                        }}
-                      >
-                        {clause.title}
-                      </Checkbox>
-                    );
-                  })}
+                  <RadioGroup
+                    name="radio-g"
+                    value={value}
+                    onChange={(e) => radioHandler(e, index)}
+                    className={css({ padding: 'var(--epods--space-inset-squish-s)' })}
+                    items={item.clauses.map((row) => {
+                      return {
+                        id: row.id,
+                        value: row.id,
+                        label: row.title,
+                        className: 'pt-xs pb-xs',
+                      };
+                    })}
+                  />
                 </StatefulPanel>
               </div>
             );
@@ -114,31 +120,19 @@ export const StandardClausesContent = ({ handleClose, handleSave, standardCauses
         </div>
         <div
           data-epo={`epo-textarea-${meta.version}`}
-          className={css({ ...TEXT_AREA_STYLES, height: 'var(--epods--standard-clauses-textarea-section-height)' })}
+          style={mimicTextArea}
           dangerouslySetInnerHTML={{
-            __html: sanitizedText,
+            __html: DOMPurify.sanitize(selected?.description || '', { USE_PROFILES: { html: true } }),
           }}
         ></div>
         <DialogFooter id="standard-clause-dialog">
-          <div className="w-100 d-flex justify-content-between">
-            <Button className="mr-s" onClick={handleClose} theme="tertiary">
-              {'Close'}
+          <div>
+            <Button className="mr-s" onClick={handleClose} theme="secondary">
+              {'Cancel'}
             </Button>
-            <div>
-              <Button className="mr-s" onClick={handleSaveText} theme="secondary">
-                {'Insert clause'}
-              </Button>
-              <Button
-                id="standard-clause-insertBtn"
-                onClick={() => {
-                  handleSaveText();
-                  handleClose();
-                }}
-                disabled={!text}
-              >
-                {'Insert clause and close'}
-              </Button>
-            </div>
+            <Button id="standard-clause-insertBtn" onClick={handleSaveText} disabled={!selected}>
+              {'Insert'}
+            </Button>
           </div>
         </DialogFooter>
       </div>
