@@ -5,19 +5,17 @@ export const MonthYearSelectIconContainer: StyletronComponent<any> = styled('div
   height: '20px',
 });
 
-export const WeekdayHeaderStyles = () => {
-  return {
-    color: 'var(--epods--color-text-primary)',
-    fontSize: 'var(--epods--font-size-p)',
-    fontFamily: 'var(--epods--font-base)',
-    width: 'var(--epods--calendar-day-width)',
-    height: 'var(--epods--line-height-p)',
-    marginBottom: 'var(--epods--calendar-week-padding-bottom)',
-    paddingTop: '0',
-    paddingBottom: '0',
-    lineHeight: 'var(--epods--line-height-p)',
-    backgroundColor: 'var(--epods--calendar-header-background)',
-  };
+export const WeekdayHeaderStyles = {
+  color: 'var(--epods--color-text-primary)',
+  fontSize: 'var(--epods--font-size-p)',
+  fontFamily: 'var(--epods--font-base)',
+  width: 'var(--epods--calendar-day-width)',
+  height: 'var(--epods--line-height-p)',
+  marginBottom: 'var(--epods--calendar-week-padding-bottom)',
+  paddingTop: '0',
+  paddingBottom: '0',
+  lineHeight: 'var(--epods--line-height-p)',
+  backgroundColor: 'var(--epods--calendar-header-background)',
 };
 
 const getDisabledColorIfNeedIt = (disabled: boolean) =>
@@ -101,32 +99,26 @@ export const DayStyles = ({ $isHighlighted, $selected, $isHovered, $outsideMonth
   };
 };
 
-export const DatepickerSpacingGlobal = () => {
-  return {
-    paddingLeft: 'var(--epods--calendar-container-padding-horizontal)',
-    paddingRight: 'var(--epods--calendar-container-padding-horizontal)',
-    paddingTop: 'var(--epods--calendar-container-padding-top)',
-    paddingBottom: 'var(--epods--calendar-container-padding-bottom)',
-  };
+export const DatepickerSpacingGlobal = {
+  paddingLeft: 'var(--epods--calendar-container-padding-horizontal)',
+  paddingRight: 'var(--epods--calendar-container-padding-horizontal)',
+  paddingTop: 'var(--epods--calendar-container-padding-top)',
+  paddingBottom: 'var(--epods--calendar-container-padding-bottom)',
 };
 
-export const DatepickerSpacingMonthSelector = () => {
-  return {
-    paddingLeft: 'var(--epods--space-inset-m)',
-    paddingRight: 'var(--epods--space-inset-m)',
-    paddingTop: 'var(--epods--calendar-container-padding-top)',
-    paddingBottom: 'var(--epods--calendar-container-padding-bottom)',
-    backgroundColor: 'var(--epods--calendar-header-background)',
-  };
+export const DatepickerSpacingMonthSelector = {
+  paddingLeft: 'var(--epods--space-inset-m)',
+  paddingRight: 'var(--epods--space-inset-m)',
+  paddingTop: 'var(--epods--calendar-container-padding-top)',
+  paddingBottom: 'var(--epods--calendar-container-padding-bottom)',
+  backgroundColor: 'var(--epods--calendar-header-background)',
 };
 
-export const DatepickerSpacingWeek = () => {
-  return {
-    paddingBottom: '0',
-    marginTop: '0',
-    marginBottom: '0',
-    paddingTop: '0',
-  };
+export const DatepickerSpacingWeek = {
+  paddingBottom: '0',
+  marginTop: '0',
+  marginBottom: '0',
+  paddingTop: '0',
 };
 
 export const DatepickerMonthSelectorOption = ({ $isHighlighted }: any) => {

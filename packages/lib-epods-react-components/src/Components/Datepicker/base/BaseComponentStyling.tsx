@@ -37,10 +37,10 @@ export const BaseComponentStyling = (props: any) => ({
     },
   },
   CalendarContainer: {
-    style: () => DatepickerSpacingGlobal(),
+    style: () => DatepickerSpacingGlobal,
   },
   CalendarHeader: {
-    style: () => DatepickerSpacingMonthSelector(),
+    style: () => DatepickerSpacingMonthSelector,
   },
   MonthYearSelectButton: {
     style: () => {
@@ -70,10 +70,10 @@ export const BaseComponentStyling = (props: any) => ({
     },
   },
   WeekdayHeader: {
-    style: () => WeekdayHeaderStyles(),
+    style: () => WeekdayHeaderStyles,
   },
   Week: {
-    style: () => DatepickerSpacingWeek(),
+    style: () => DatepickerSpacingWeek,
   },
   Day: {
     style: (props: any) => {

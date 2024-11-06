@@ -4,12 +4,12 @@ export const argTypes = {
     table: { category: 'Theme and layout', disable: true },
     control: {
       type: 'select',
-      options: ['Calendar flyout', 'Month-year-picker'],
+      options: ['flyout', 'month'],
     },
     hide: true,
   },
   dataType: {
-    description: 'Controls the type of selection. Only needed for Calendar flyout variant',
+    description: 'Controls the type of selection. Only needed for flyout variant',
     table: { category: 'Theme and layout', disable: true },
     control: {
       type: 'select',
@@ -46,6 +46,7 @@ export const argTypes = {
         type: 'boolean',
       },
     },
+    control: 'boolean',
     defaultValue: false,
   },
   disabled: {
@@ -62,24 +63,9 @@ export const argTypes = {
         type: 'boolean',
       },
     },
+    control: 'boolean',
     defaultValue: false,
   },
-  // readonly: {
-  //   description: 'Renders the list in a readonly mode',
-  //   table: {
-  //     category: 'Theme and layout',
-  //     type: {
-  //       summary: 'Boolean',
-  //     },
-  //     defaultValue: {
-  //       summary: false,
-  //     },
-  //     control: {
-  //       type: 'boolean',
-  //     },
-  //   },
-  //   defaultValue: false,
-  // },
   positive: {
     description: 'Renders component in positive state',
     table: {
@@ -94,55 +80,9 @@ export const argTypes = {
         type: 'boolean',
       },
     },
+    control: 'boolean',
     defaultValue: false,
   },
-  autoFill: {
-    description: 'Renders component in autoFill state',
-    table: {
-      category: 'Theme and layout',
-      type: {
-        summary: 'Boolean',
-      },
-      defaultValue: {
-        summary: false,
-      },
-      control: {
-        type: 'boolean',
-      },
-      disable: true
-    },
-    defaultValue: false,
-    hide:true
-  },
-  // icon: {
-  //   description: 'Icon for the Input',
-  //   table: {
-  //     category: 'Theme and layout',
-  //     type: {
-  //       summary: 'String',
-  //     },
-  //     defaultValue: {
-  //       summary: 'calendar_today',
-  //     },
-  //   },
-  //   control: { type: 'text' },
-  //   defaultValue: 'calendar_today',
-  // },
-  // iconPosition: {
-  //   description: 'Position of the icon',
-  //   table: {
-  //     category: 'Theme and layout',
-  //     type: {
-  //       summary: '"before" | "after"',
-  //     },
-  //     defaultValue: {
-  //       summary: 'calendar_today',
-  //     },
-  //   },
-  //   control: { type: 'select' },
-  //   defaultValue: 'before',
-  // },
-
   'aria-label': {
     description: '',
     table: {
@@ -172,19 +112,6 @@ export const argTypes = {
     table: {
       disable: true,
     },
-  },
-  labelText: {
-    table: { category: 'Content', disable: true },
-    description: 'Content of the label',
-    control: { type: 'text' },
-    defaultValue: 'Label text'
-  },
-  warningMessage: {
-    table: { category: 'Content', disable: true },
-    description: 'Content of the Warning message',
-    control: { type: 'text' },
-    hide: true,
-    defaultValue: 'Warning message',
   },
   disableClearTooltip: {
     description: 'Clear tooltip is not displayed',
@@ -224,12 +151,6 @@ export const argTypes = {
       disable: true,
     },
   },
-  // formatString: {
-  //   description: 'String format passed to date-fns',
-  //   table: {
-  //     category: 'Theme and layout',
-  //   },
-  // },
   highlightDate: {
     description: 'Indicates a highlighted date on hover and keyboard navigation',
     table: {

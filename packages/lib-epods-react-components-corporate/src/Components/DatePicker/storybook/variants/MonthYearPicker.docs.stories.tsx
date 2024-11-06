@@ -3,7 +3,6 @@ import { DatePicker } from '../../index';
 import { DatePickerProps } from '../../types';
 import { argTypes } from '../config/argTypes';
 import { FormControl } from '../../../FormControl';
-import { CaptionSubcomponent } from '../../captionSubcomponent';
 
 export default {
   title: 'Forms/DatePicker',
@@ -16,15 +15,6 @@ export default {
 
 export const MonthYearPicker = ({ ...args }: DatePickerProps) => {
   const [value, setValue] = React.useState<Date | null>(null);
-  const ref = React.useRef(null);
-
-  React.useEffect(() => {
-    if (args.autoFill) {
-      setValue([new Date()]);
-    } else {
-      setValue([]);
-    }
-  }, [args.autoFill]);
 
   return (
     <div
@@ -34,14 +24,11 @@ export const MonthYearPicker = ({ ...args }: DatePickerProps) => {
         height: '450px',
       }}
     >
-      <FormControl
-        label={args.labelText}
-        caption={CaptionSubcomponent(args.error, args.warningMessage)}
-      >
+      <FormControl label={'Label text'} error={args.error} caption={args.error && 'Warning message'}>
         <DatePicker
           labelText="Label text"
           placeholder="MM.YYYY"
-          variant="Month-year-picker"
+          variant="month"
           value={value}
           onMonthChange={({ date }) => {
             const selectedDate = Array.isArray(date) ? date[0] : date;

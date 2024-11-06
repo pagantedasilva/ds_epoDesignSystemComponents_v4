@@ -28,7 +28,7 @@ export const View = React.forwardRef((props: EpoType, ref: any) => {
   const HTMLAttrs = getHTMLAttributes(props);
   let InputOverrides = { ...overrides?.Input };
   let localOverrides = overrides;
-  
+
   // We enforce an Input here. why? I suppose it comes from the legacy code
   if (overrides?.Input) {
     let { Input: any, ...restOverrides } = overrides;
@@ -49,7 +49,7 @@ export const View = React.forwardRef((props: EpoType, ref: any) => {
         {...rest}
         ref={ref}
         formatString={formatString ? formatString : props.timeSelectStart ? 'dd.MM.yyyy hh:mm' : 'dd.MM.yyyy'}
-        overrides={mergeOverrides(customOverridesResults, localOverrides as any)}
+        overrides={overrides ? mergeOverrides(customOverridesResults, localOverrides as any) : customOverridesResults}
         locale={locale}
         value={value}
         clearable={!!(clearable && value)}

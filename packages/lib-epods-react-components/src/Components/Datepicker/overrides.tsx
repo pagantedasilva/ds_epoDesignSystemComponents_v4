@@ -14,9 +14,9 @@ const InputIcon = ({ size = 'small', icon }: { size?: string; icon?: string }) =
   const _iconSize = size == 'large' ? 'var(--epods--button-large-icon-size)' : 'var(--epods--button-default-icon-size)';
   return (
     <MIcon
-      icon={icon}
+      icon={icon || 'calendar_today'}
       size={_iconSize}
-      color='var(--epods--datepicker-icon-color)' // In neutral should be var(--epods--color-text-primary)
+      color="var(--epods--datepicker-icon-color)"
       className={css({
         marginRight: 'var(--epods--space-inset-negative-xs2)',
         display: 'block',
@@ -28,16 +28,12 @@ const InputIcon = ({ size = 'small', icon }: { size?: string; icon?: string }) =
 };
 
 export const overrides = (props: ISmartProps, dataProps: any, dataAria: any, propsRest: any, IOverrides: any) => {
-
   const InputOver = IOverrides
     ? mergeOverrides(
         overridesInput(props as any, dataProps, dataAria, propsRest) as any,
         IOverrides?.props?.overrides as any
       )
     : overridesInput(props as any, dataProps, dataAria, propsRest);
-
-    console.log('props en NEUTRAL overrides');
-    console.log({props});
 
   return {
     Root: {
@@ -68,7 +64,6 @@ export const overrides = (props: ISmartProps, dataProps: any, dataAria: any, pro
     },
     Input: {
       props: {
-        style: { display: 'none'},
         id: props.id,
         ...dataAria,
         ...getFormCustomProps(props),
@@ -81,7 +76,7 @@ export const overrides = (props: ISmartProps, dataProps: any, dataAria: any, pro
             : props.timeSelectStart
               ? 'dd.mm.yyyy hh:mm'
               : 'dd.mm.yyyy',
-        startEnhancer: (props.iconPosition !== 'after') && <InputIcon size={props.size} icon='calendar_today'/>,
+        startEnhancer: props.iconPosition !== 'after' && <InputIcon size={props.size} icon="calendar_today" />,
         endEnhancer: props.iconPosition === 'after' && <InputIcon size={props.size} icon={props.icon} />,
         clearOnEscape: true,
         overrides: { ...InputOver },
