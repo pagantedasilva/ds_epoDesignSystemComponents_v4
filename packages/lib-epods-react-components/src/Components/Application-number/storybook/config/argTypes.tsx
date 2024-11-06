@@ -13,9 +13,6 @@ export const argTypes = {
         summary: 'EN',
       },
     },
-    type: {
-      required: false,
-    },
     defaultValue: 'EN',
   },
   phase: {
@@ -29,9 +26,6 @@ export const argTypes = {
       defaultValue: {
         summary: 'search',
       },
-    },
-    type: {
-      required: false,
     },
     defaultValue: 'search',
   },
@@ -47,9 +41,6 @@ export const argTypes = {
         summary: 'PCT',
       },
     },
-    type: {
-      required: false,
-    },
     defaultValue: 'PCT',
   },
   number: {
@@ -63,9 +54,6 @@ export const argTypes = {
       defaultValue: {
         summary: '1234 567 89',
       },
-    },
-    type: {
-      required: false,
     },
     defaultValue: '1234 567 89',
   },
@@ -81,9 +69,6 @@ export const argTypes = {
         summary: false,
       },
     },
-    type: {
-      required: false,
-    },
     defaultValue: false,
   },
   publicationNumber: {
@@ -97,9 +82,6 @@ export const argTypes = {
       defaultValue: {
         summary: false,
       },
-    },
-    type: {
-      required: false,
     },
     defaultValue: false,
   },
@@ -151,9 +133,6 @@ export const argTypes = {
         summary: 'primary',
         //detail: 'Something'
       },
-    },
-    type: {
-      required: false,
     },
     control: {
       type: 'select',

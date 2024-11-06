@@ -14,7 +14,6 @@ const PopoverContent = (props: IDummyProps, setOpen, closeDropdownButton) => {
     props.nestedComponent
   ) : (
     <List
-      hideFocusRing
       size={props.size}
       multiselect={props.multiselect}
       items={props.items}

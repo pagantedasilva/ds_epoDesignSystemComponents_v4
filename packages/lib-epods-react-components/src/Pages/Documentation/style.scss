@@ -11,6 +11,24 @@ h2, h3, h4, h5, h6 {
     margin-bottom: 16px;
  }
 
+ h1 {
+   border-bottom: 1px solid gray;
+   padding-bottom: 8px;
+ }
+
+ h2 {
+   border-bottom: 1px solid lightgray;
+   padding-bottom: 8px;
+ }
+
+ h2 {
+   margin-top: 48px;
+ }
+
+ h1 + h2 {
+   margin-top: 36px;
+ }
+
  body {
     font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
     font-size: 13px;
@@ -79,17 +97,21 @@ li {
     border-bottom: 1px solid #ccc;
  }
  blockquote {
-    padding-left: 16px;
-    margin: 16px 0;
-    position: relative;
+   padding-left: 16px;
+   padding-top: 16px;
+   position: relative;
+   padding-bottom: 16px;
+   background: #f8f8f8;
+   margin: 16px 0;
  }
  blockquote:before {
     content: " ";
     margin-left: -16px;
     position: absolute;
-    width: 6px;
+    width: 4px;
     height: 100%;
     background: lightgray;
+    top: 0px;
  }
  blockquote p,  blockquote li {
     font-size: 16px;
@@ -131,14 +153,26 @@ li {
     vertical-align: super;
     line-height: 0;
  }
+
+ img {
+   max-width: 100%;
+ }
+
+ td {
+   vertical-align: top;
+ }
+
  * {
       -webkit-print-color-adjust: exact;
  }
 
  @media print {
-      body,code,pre code,h1,h2,h3,h4,h5,h6 {
-           color: black;
-      }
+   body,code,h1,h2,h3,h4,h5,h6 {
+        color: black;
+   }
+   pre code {
+        color: white;
+   }
       table, pre {
            page-break-inside: avoid;
       }

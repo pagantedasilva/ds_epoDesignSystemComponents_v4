@@ -57,9 +57,6 @@ export const argTypes = {
         summary: 'rounded',
       },
     },
-    type: {
-      required: false,
-    },
     control: {
       type: 'select',
       options: [
@@ -91,9 +88,6 @@ export const argTypes = {
         summary: 'default',
       },
     },
-    type: {
-      required: false,
-    },
     control: {
       type: 'select',
       options: ['default', 'light-grey', 'dark-grey'],
@@ -113,9 +107,6 @@ export const argTypes = {
       defaultValue: {
         summary: 'default',
       },
-    },
-    type: {
-      required: false,
     },
     control: {
       type: 'select',

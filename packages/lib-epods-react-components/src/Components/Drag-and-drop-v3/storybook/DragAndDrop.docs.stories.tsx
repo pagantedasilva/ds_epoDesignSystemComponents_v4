@@ -38,6 +38,7 @@ export default {
     ...getStorybookBaseTableConfig,
   },
   parameters: {
+    poc: true,
     actions: {},
     docs: {
       description: {

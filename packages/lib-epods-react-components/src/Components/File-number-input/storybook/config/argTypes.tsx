@@ -20,9 +20,6 @@ export const argTypes = {
         summary: 'Recently opened',
       },
     },
-    type: {
-      required: false,
-    },
     control: {
       type: 'ReactNode',
     },
@@ -45,9 +42,6 @@ export const argTypes = {
         summary: 'Enter number',
       },
     },
-    type: {
-      required: false,
-    },
     control: {
       type: 'string',
     },
@@ -69,9 +63,6 @@ export const argTypes = {
       defaultValue: {
         summary: 'default',
       },
-    },
-    type: {
-      required: false,
     },
     control: {
       type: 'select',
@@ -96,9 +87,6 @@ export const argTypes = {
         summary: "['EP15168899', 'EP06804383', 'EP20177698', '133166451', 'EP16188638', '15168899'],",
       },
     },
-    type: {
-      required: true,
-    },
     control: {
       type: 'object',
     },
@@ -120,9 +108,6 @@ export const argTypes = {
       defaultValue: {
         summary: '<span ref={ref}></span>',
       },
-    },
-    type: {
-      required: false,
     },
     control: {
       type: 'ReactNode',
@@ -146,9 +131,6 @@ export const argTypes = {
         summary: 'bottomLeft',
       },
     },
-    type: {
-      required: false,
-    },
     control: {
       type: 'PLACEMENT',
     },
@@ -170,9 +152,6 @@ export const argTypes = {
       defaultValue: {
         summary: 'Object',
       },
-    },
-    type: {
-      required: false,
     },
     control: {
       type: 'object',
@@ -196,9 +175,6 @@ export const argTypes = {
         summary: 'Object',
       },
     },
-    type: {
-      required: false,
-    },
     control: {
       type: 'Object',
     },
@@ -220,9 +196,6 @@ export const argTypes = {
       defaultValue: {
         summary: 'Object',
       },
-    },
-    type: {
-      required: false,
     },
     control: {
       type: 'Object',
@@ -246,9 +219,6 @@ export const argTypes = {
         summary: 'false',
       },
     },
-    type: {
-      required: false,
-    },
     control: {
       type: 'boolean',
     },
@@ -270,9 +240,6 @@ export const argTypes = {
       defaultValue: {
         summary: 'Enter number',
       },
-    },
-    type: {
-      required: false,
     },
     control: {
       type: 'string',
@@ -296,9 +263,6 @@ export const argTypes = {
         summary: 'Open',
       },
     },
-    type: {
-      required: false,
-    },
     control: {
       type: 'string',
     },
@@ -320,9 +284,6 @@ export const argTypes = {
       defaultValue: {
         summary: 'Apply custom classname on the button',
       },
-    },
-    type: {
-      required: false,
     },
     control: {
       type: 'string',
@@ -346,9 +307,6 @@ export const argTypes = {
         summary: '',
       },
     },
-    type: {
-      required: false,
-    },
     control: {
       type: 'string',
     },
@@ -370,9 +328,6 @@ export const argTypes = {
       defaultValue: {
         summary: '400px',
       },
-    },
-    type: {
-      required: false,
     },
     control: {
       type: 'string',
@@ -396,9 +351,6 @@ export const argTypes = {
         summary: 'By default is false',
       },
     },
-    type: {
-      required: false,
-    },
     control: {
       type: 'boolean',
     },
@@ -420,9 +372,6 @@ export const argTypes = {
       defaultValue: {
         summary: '',
       },
-    },
-    type: {
-      required: false,
     },
     control: {
       type: 'string',
@@ -446,9 +395,6 @@ export const argTypes = {
         summary: 'false',
       },
     },
-    type: {
-      required: false,
-    },
     control: {
       type: 'boolean',
     },
@@ -471,9 +417,6 @@ export const argTypes = {
         summary: 'false',
       },
     },
-    type: {
-      required: false,
-    },
     control: {
       type: 'boolean',
     },
@@ -495,9 +438,6 @@ export const argTypes = {
       defaultValue: {
         summary: 'false',
       },
-    },
-    type: {
-      required: false,
     },
     control: {
       type: 'boolean',
@@ -530,9 +470,6 @@ export const argTypes = {
       defaultValue: {
         summary: 'Enter number',
       },
-    },
-    type: {
-      required: false,
     },
     control: {
       type: 'object',
