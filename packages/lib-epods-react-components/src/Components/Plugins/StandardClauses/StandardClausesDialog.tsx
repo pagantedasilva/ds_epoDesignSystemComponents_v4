@@ -27,7 +27,7 @@ export const StandardClausesDialog: React.FC<StandardClausesDialogProps> = ({
   const spanRef = React.useRef(null);
 
   return (
-    <div data-epo={`epo-standard-clauses-${meta.version}`}>
+    <>
       <Dialog
         aria-label="" // We don't want aria-label on the Dialog
         data-testid="epods-standard-clauses-dialog"
@@ -42,6 +42,11 @@ export const StandardClausesDialog: React.FC<StandardClausesDialogProps> = ({
           </h3>
         }
         overrides={{
+          DialogContainer: {
+            props: {
+              'data-epo': `epo-standard-clauses-${meta.version}`,
+            },
+          },
           Dialog: {
             style: () => {
               return {
@@ -62,6 +67,6 @@ export const StandardClausesDialog: React.FC<StandardClausesDialogProps> = ({
         <StandardClausesContent handleClose={handleClose} handleSave={onHandleSave} standardCauses={standardCauses} />
       </Dialog>
       <span ref={spanRef}></span>
-    </div>
+    </>
   );
 };

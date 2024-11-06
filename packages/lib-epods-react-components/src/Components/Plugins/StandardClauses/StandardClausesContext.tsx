@@ -12,6 +12,18 @@ import { useClauseSearch } from './useClauseSearch';
 
 export const StandardClausesContent = ({ handleClose, handleSave, standardCauses }: StandardClausesContentProps) => {
   const CLAUSES_SEPARATOR = '</br></br>'; // Double to add a line between clauses
+  const TEXT_AREA_STYLES: StyleObject = {
+    backgroundColor: 'var(--epods--textarea-background-color-readonly)',
+    borderColor: 'var(--epods--textarea-border-color-readonly)',
+    borderRadius: 'var(--epods--border-radius)',
+    borderStyle: 'solid',
+    borderWidth: 'var(--epods--textarea-border-width)',
+    color: 'var(--epods--textarea-text-color-disabled)',
+    flexGrow: 1,
+    overflow: 'auto',
+    padding: 'var(--epods--textarea-default-padding-horizontal) var(--epods--textarea-default-padding-vertical)',
+  };
+
   const [text, setText] = useState<string>('');
   const [checkedClauses, setCheckedClauses] = useState<{ [key: string]: string }>({});
   const { searchText, filteredClauses, handleSearch } = useClauseSearch(standardCauses);
@@ -38,18 +50,6 @@ export const StandardClausesContent = ({ handleClose, handleSave, standardCauses
       );
       return updated;
     });
-  };
-
-  const mimicTextArea: StyleObject = {
-    backgroundColor: 'var(--epods--textarea-background-color-readonly)',
-    borderColor: 'var(--epods--textarea-border-color-readonly)',
-    borderRadius: 'var(--epods--border-radius)',
-    borderStyle: 'solid',
-    borderWidth: 'var(--epods--textarea-border-width)',
-    color: 'var(--epods--textarea-text-color-disabled)',
-    flexGrow: 1,
-    overflow: 'auto',
-    padding: 'var(--epods--textarea-default-padding-horizontal) var(--epods--textarea-default-padding-vertical)',
   };
 
   return (
@@ -114,7 +114,7 @@ export const StandardClausesContent = ({ handleClose, handleSave, standardCauses
         </div>
         <div
           data-epo={`epo-textarea-${meta.version}`}
-          className={css({ ...mimicTextArea, height: 'var(--epods--standard-clauses-textarea-section-height)' })}
+          className={css({ ...TEXT_AREA_STYLES, height: 'var(--epods--standard-clauses-textarea-section-height)' })}
           dangerouslySetInnerHTML={{
             __html: sanitizedText,
           }}
