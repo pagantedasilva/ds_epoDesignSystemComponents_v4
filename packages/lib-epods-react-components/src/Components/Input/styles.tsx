@@ -19,11 +19,13 @@ export const InputBaseStyle = (props: IDummyProps, _isFocused: boolean) => {
   };
 };
 
-export const InputBaseFontStyle = ($theme: any, props: IDummyProps) => {
+export const InputBaseFontStyle = (props: IDummyProps) => {
   return {
     maxWidth: '100%',
     minWidth: '0',
-    ...$theme.typography.fontBaseP,
+    fontFamily: 'var(--epods--font-secondary)',
+    fontWeight: 'normal',
+    lineHeight: 'var(--epods--line-height-p)',
     fontSize: props.size ? `var(--epods--input-${props.size}-font-size)` : 'var(--epods--input-default-font-size)',
     color: 'var(--epods--color-input-text)',
   };
