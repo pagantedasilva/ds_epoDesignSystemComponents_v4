@@ -17,7 +17,7 @@ export const carouselNavigatorStyles: StyleObject = {
   },
 };
 export const labelWrapperPadding: StyleObject = {
-  padding:'4px 6px 4px 0',
+  padding: '4px 6px 4px 0',
 
   [CorporateNavigatorSMBreakpoint]: {
     gap: '4px',
@@ -48,7 +48,12 @@ export const labelStyles: (
 ) => StyleObject = (isActive, index, totalLabels, mediaQuery) => ({
   gap: 'var(--epods--space-inset-xs2)',
   backgroundColor: isActive ? '#ECF2F9' : '#FFFFFF',
-  ...paddingSize('var(--epods--space-inset-xxs)', 'var(--epods--space-inset-xs2)', 'var(--epods--space-inset-xxs)', 'var(--epods--space-inset-xs2)'),
+  ...paddingSize(
+    'var(--epods--space-inset-xxs)',
+    'var(--epods--space-inset-xs2)',
+    'var(--epods--space-inset-xxs)',
+    'var(--epods--space-inset-xs2)'
+  ),
   cursor: 'pointer',
   border: 'none',
   borderTop: isActive ? '2px solid #0262CA' : 'none',
@@ -58,7 +63,6 @@ export const labelStyles: (
   '&:hover': {
     backgroundColor: isActive ? '#0262CA' : '#ECF2F9',
   },
-
 
   [CorporateNavigatorSMBreakpoint]: {
     padding: '4px',
@@ -83,7 +87,10 @@ export const labelContentStyles: StyleObject = {
   },
 };
 
-export const circleStyles: (isActive: boolean, mediaQuery?: boolean) => StyleObject = (isActive, mediaQuery = true) => ({
+export const circleStyles: (isActive: boolean, mediaQuery?: boolean) => StyleObject = (
+  isActive,
+  mediaQuery = true
+) => ({
   backgroundColor: isActive ? '#0262CA' : '#FFFFFF',
   border: '1px solid #000',
   borderRadius: '50%',

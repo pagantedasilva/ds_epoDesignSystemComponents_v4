@@ -12,9 +12,13 @@ export const PrimeCarousel = React.forwardRef((props: PrimeCarouselStandardProps
       data-epo={`epo-carousel-${meta.version}`}
       {...{ part: `epo-carousel-${meta.version}` }}
     >
-      <div className={`${className && className} prime-carousel ${disablePaddingX ? 'px-0' : '' } border`}>
-        <Carousel {...rest} circular={circular} page={page} className={`epo-carousel ${showNavigators ? '' : 'hide-indicators'} ${phantom ? '' : 'phantom-carousel'}`}
-        onPageChange={onPageChange}
+      <div className={`${className && className} prime-carousel ${disablePaddingX ? 'px-0' : ''} border`}>
+        <Carousel
+          {...rest}
+          circular={circular}
+          page={page}
+          className={`epo-carousel ${showNavigators ? '' : 'hide-indicators'} ${phantom ? '' : 'phantom-carousel'}`}
+          onPageChange={onPageChange}
         />
       </div>
     </div>

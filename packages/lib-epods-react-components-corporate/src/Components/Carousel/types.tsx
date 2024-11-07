@@ -8,5 +8,5 @@ export type PrimeCarouselStandardProps = {
   value: any[];
   itemTemplate: (item: any) => React.ReactNode;
   showNavigators?: boolean;
-  phantom?:boolean;
+  phantom?: boolean;
 } & React.ComponentPropsWithRef<any>;

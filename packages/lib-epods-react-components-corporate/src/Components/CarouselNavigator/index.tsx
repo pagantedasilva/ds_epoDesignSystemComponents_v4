@@ -23,10 +23,10 @@ export const CarouselNavigator = React.forwardRef((props: CarouselNavigatorStand
   const intervalRef = useRef<NodeJS.Timeout | number | null>(null);
 
   const onPauseClick = () => {
-      setPauseActive((prev) => !prev);
-      togglePause()
+    setPauseActive((prev) => !prev);
+    togglePause();
   };
-  
+
   const [css] = useStyletron();
 
   useEffect(() => {
@@ -54,7 +54,11 @@ export const CarouselNavigator = React.forwardRef((props: CarouselNavigatorStand
   }, [infiniteLoop, pauseActive, labelTabs.length, onTabClick]);
 
   return (
-    <div data-testid="epo-carousel-navigator" data-epo={`epo-carousel-navigator-${meta.version}`} {...{ part: `epo-carousel-navigator-${meta.version}` }}>
+    <div
+      data-testid="epo-carousel-navigator"
+      data-epo={`epo-carousel-navigator-${meta.version}`}
+      {...{ part: `epo-carousel-navigator-${meta.version}` }}
+    >
       <div className={`carousel-navigator d-flex justify-content-center ${css(carouselNavigatorStyles)}`}>
         {labelTabs.map((label, index) => (
           <div
@@ -84,7 +88,9 @@ export const CarouselNavigator = React.forwardRef((props: CarouselNavigatorStand
           className={`d-flex justify-content-center align-items-center ${css(pauseButtonContainerStyles)}`}
         >
           <div className={`${css(pauseButtonCircleStyles(pauseActive))}`}>
-            <span className={css(circlePauseButtonTextStyles(pauseActive))}><MIcon icon="pause" size='12px' style={{paddingTop:'1px'}}/></span>
+            <span className={css(circlePauseButtonTextStyles(pauseActive))}>
+              <MIcon icon="pause" size="12px" style={{ paddingTop: '1px' }} />
+            </span>
           </div>
         </button>
       </div>
