@@ -23,6 +23,7 @@ export const MenuButton = (props) => {
       <div className={`${css({ display: 'none', '@media (min-width: 992px)': { display: 'block' } })}`}>
         <Button
           aria-label={buttonLabel}
+          aria-expanded={isOpen ? true : false}
           shape="round"
           theme="minimal"
           iconBefore={isOpen ? 'menu_close' : 'menu_open'}

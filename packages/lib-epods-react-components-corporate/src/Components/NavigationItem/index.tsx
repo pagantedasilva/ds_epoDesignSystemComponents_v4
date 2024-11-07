@@ -24,6 +24,7 @@ export const NavigationItem = React.forwardRef<HTMLDivElement, NavigationItemPro
     item,
     ...rest
   } = props;
+  console.log('children', children);
 
   const [useCss] = useStyletron();
 
@@ -33,6 +34,9 @@ export const NavigationItem = React.forwardRef<HTMLDivElement, NavigationItemPro
       tabIndex={0}
       {...rest}
       role="button"
+      aria-label={typeof children === 'string' ? children : undefined}
+      aria-current={isActive}
+      aria-expanded={isExpanded}
       onClick={() => handleClick(item)}
     >
       <div className={useCss(navigationItemStyles)}>
