@@ -18,6 +18,7 @@ import {
 import { IDummyProps } from './types';
 import { CloseIconComponent } from '../../Utilities/utils/Theming';
 import meta from '../../meta-data.json';
+import { StyleObject } from '../../Themes';
 
 export const overrides = (props: IDummyProps, dataProps: any, dataAria: any, noDataAriaProps: any) => {
   const {
