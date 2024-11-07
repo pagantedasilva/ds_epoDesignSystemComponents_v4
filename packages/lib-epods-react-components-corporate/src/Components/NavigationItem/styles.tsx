@@ -12,6 +12,7 @@ export const navigationItemWrapperStyles = (isExpanded, isActive, theme) => {
     minHeight: '48px',
     color: 'var(--epods--color-corporate-neutral-white)',
     borderRadius: 'var(--epods--border-radius)',
+    borderWidth: '0',
     paddingTop: 'var(--epods--space-inset-s)',
     paddingLeft: 'var(--epods--space-inset-s)',
     paddingBottom: 'var(--epods--space-inset-s)',

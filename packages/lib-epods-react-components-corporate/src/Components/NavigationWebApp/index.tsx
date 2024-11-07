@@ -67,16 +67,17 @@ export const NavigationWebApp = (props: NavigationPanelProps) => {
   //
 
   return (
-    <div className="flex-grow-1 d-flex">
+    <div
+      className="flex-grow-1 d-flex"
+      ref={submenuRef} // RESET THE NAVIGATION WHEN CLICKING OUTSIDE
+    >
       <aside className="d-flex position-relative">
         <div className={css(navigationPanelRootStyles('primary', overlay, isExpanded))} {...rest}>
           <PrimaryPanel isExpanded={isExpanded} navigationTree={itemsInPrimary} handleItemClick={handleItemClick} />
         </div>
       </aside>
       <main className={css(openCloseSecondaryPanel(openSubmenu.length > 0))}>
-        <div 
-        // ref={submenuRef} RESET THE NAVIGATION WHEN CLICKING OUTSIDE
-        className={css(navigationPanelRootStyles('secondary', overlay, true))} {...rest}>
+        <div className={css(navigationPanelRootStyles('secondary', overlay, true))} {...rest}>
           <SecondaryPanel
             submenu={openSubmenu}
             handleItemClick={handleItemClick}

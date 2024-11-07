@@ -10,7 +10,7 @@ export type NavigationItemProps = {
   handleClick?: any;
   item?: NavigationItemType | NavigationItemType[];
   level?: number;
-} & React.ComponentPropsWithRef<'div'>;
+} & React.ComponentPropsWithRef<'button'>;
 
 export type NavigationItemType = {
   icon: string;

@@ -11,7 +11,7 @@ import { CorporateBadge, CorporateBadgeNotification } from '../CorporateBadge';
 import { NavigationItemProps } from './types';
 import { Tooltip } from '../Tooltip';
 
-export const NavigationItem = React.forwardRef<HTMLDivElement, NavigationItemProps>((props, ref) => {
+export const NavigationItem = React.forwardRef<HTMLButtonElement, NavigationItemProps>((props, ref) => {
   const {
     isExpanded,
     children,
@@ -29,15 +29,14 @@ export const NavigationItem = React.forwardRef<HTMLDivElement, NavigationItemPro
   const [useCss] = useStyletron();
 
   const navigationContent = (
-    <div
+    <button
       className={useCss(navigationItemWrapperStyles(isExpanded, isActive, theme))}
-      tabIndex={0}
       {...rest}
-      role="button"
       aria-label={typeof children === 'string' ? children : undefined}
       aria-current={isActive}
       aria-expanded={isExpanded}
       onClick={() => handleClick(item)}
+      ref={ref}
     >
       <div className={useCss(navigationItemStyles)}>
         {icon && (badge === '' || badge == undefined) && (
@@ -64,7 +63,7 @@ export const NavigationItem = React.forwardRef<HTMLDivElement, NavigationItemPro
           />
         )}
       </div>
-    </div>
+    </button>
   );
 
   return (
