@@ -11,6 +11,8 @@
   --epods--primecarousel-carouselbuttons-display: flex;
 }
 
+
+
 :root [data-epo='epo-carousel-#{$version}'],
 [epo-theme='corporate'] [data-epo='epo-carousel-#{$version}'] {
   .prime-carousel {
@@ -23,6 +25,22 @@
 
       .p-link:hover {
         cursor: pointer;
+      }
+
+      &.hide-indicators .p-carousel-content .p-carousel-indicators {
+        display: none;
+      }
+
+      &.phantom-carousel .p-carousel-content .p-carousel-container .p-carousel-prev,
+      &.phantom-carousel .p-carousel-content .p-carousel-container .p-carousel-next {
+        //transform: none;
+        //background: #F6F7F8;
+        display: none;
+
+        // .p-carousel-prev-icon,
+        // .p-carousel-next-icon {
+        //   color: #21252C;
+        // }
       }
 
       .p-carousel-indicators {
@@ -59,6 +77,7 @@
         padding: 8px;
         border: none;
         background-color: var(--epods--color-bg-primary-active);
+        background-color: black;
         border-radius: 50%;
 
         &.p-carousel-prev {
@@ -71,15 +90,14 @@
           transform: translateX(50%);
         }
 
-        &.p-carousel-next {
-          right: 0;
-          transform: translateX(50%);
-        }
-
         & .p-carousel-prev-icon,
         & .p-carousel-next-icon {
           display: flex;
           color: var(--epods--color-text-inverted);
+
+          & .phantom-carousel {
+            color: none !important;
+          }
 
           &:before {
             font-family: 'EPO-DS-Custom-Icon-Font-V2';
@@ -178,6 +196,12 @@
   /* END CSS FROM PRIMEREACT */
 
   /* BEGIN CSS FROM THEME */
+
+  &.phantom-carousel .p-carousel .p-carousel-content .p-carousel-prev,
+  &.phantom-carousel .p-carousel .p-carousel-content .p-carousel-next {
+    background: none !important;
+  }
+
   .p-carousel .p-carousel-content .p-carousel-prev,
   .p-carousel .p-carousel-content .p-carousel-next {
     width: var(--epods--icon-x-large);

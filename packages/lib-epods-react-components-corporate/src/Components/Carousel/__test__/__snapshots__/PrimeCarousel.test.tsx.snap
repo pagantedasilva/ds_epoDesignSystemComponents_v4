@@ -7,10 +7,10 @@ exports[`PrimeCarousel component is rendered 1`] = `
   part="epo-carousel-30x"
 >
   <div
-    class="undefined prime-carousel "
+    class="undefined prime-carousel  border"
   >
     <div
-      class="p-carousel p-component p-carousel-horizontal epo-carousel"
+      class="p-carousel p-component p-carousel-horizontal epo-carousel hide-indicators phantom-carousel"
       pr_id_1=""
     >
       <div
