@@ -14,22 +14,17 @@ on:
         required: true
         default: 'false'
         type: boolean
-        description: 'Publish components in Nexus repository'
+        description: 'Publish components to GAR'
       publish_corporate:
         required: true
         default: 'false'
         type: boolean
-        description: 'Publish Corporate components in Nexus repository'
+        description: 'Publish corporate components to GAR'
       publish_editor:
         required: true
         default: 'false'
         type: boolean
-        description: 'Publish editor in Nexus repository'
-      sonar_qube:
-        required: true
-        default: 'false'
-        type: boolean
-        description: 'Run sonarqube analysis'
+        description: 'Publish editor to GAR'
 
 jobs:
   build:
@@ -43,7 +38,8 @@ jobs:
         with:
           node-version: ${{ inputs.node_version || env.NODE_VERSION }}
 
-      - uses: actions/checkout@v4
+      - name: Checkout
+        uses: actions/checkout@v4
         with:
           # fetch the entire repo. Otherwise, "git info" fails
           fetch-depth: 0
@@ -55,10 +51,6 @@ jobs:
           repository: platform/gh-actions
           ref: v1.6.8
           path: ./.github/epo
-
-      - name: Cleanup gh-actions files
-        shell: bash
-        run: find ./.github/epo -mindepth 1 -maxdepth 1 ! -name dist ! -name actions ! -name composite ! -name configs -exec rm -rf {} + #prevent unnecessary gh-actions sources from interfering with target repo sources
 
       - name: Prepare environment variables
         uses: ./.github/epo/actions/prepare-env-vars

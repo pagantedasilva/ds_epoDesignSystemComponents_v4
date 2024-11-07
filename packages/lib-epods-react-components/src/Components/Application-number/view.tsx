@@ -138,7 +138,6 @@ function ViewLocal(props: IDummyProps) {
   }
 
   const validatedProcedure = validProcedureTypes.includes(procedureType.toUpperCase()) ? procedureType : 'ns_default';
-  const phaseTooltip = `${phaseLabel} phase`;
   const procedureCode = procedureTypes[validatedProcedure.toUpperCase()].code || '';
   const limitedAppNumber = typeof number === 'string' ? number.substring(0, 24) : '';
   const labelApplicationNumber = `${limitedAppNumber}`;
@@ -154,17 +153,15 @@ function ViewLocal(props: IDummyProps) {
           onClick={() => writeToClipboard(labelApplicationNumber, APPLICATION_NUMBER_TAG)}
         >
           {isPhaseDisplayed && (
-            <Tooltip content={phaseTooltip} placement="top">
-              <button
-                className={phaseCssRules}
-                data-testid="epo-phase-application-number"
-                data-epo={`epo-phase-application-number-${meta.version}`}
-                {...restPhaseProps}
-                tabIndex={-1}
-              >
-                {codePhase}
-              </button>
-            </Tooltip>
+            <button
+              className={phaseCssRules}
+              data-testid="epo-phase-application-number"
+              data-epo={`epo-phase-application-number-${meta.version}`}
+              {...restPhaseProps}
+              tabIndex={-1}
+            >
+              {codePhase}
+            </button>
           )}
           <Tooltip content="Click to copy the number" placement="top">
             <button
@@ -177,17 +174,15 @@ function ViewLocal(props: IDummyProps) {
             </button>
           </Tooltip>
           {language && (
-            <Tooltip content="Procedural language" placement="top">
-              <button
-                className={css(applicationLanguageStyle(procedureCode, theme))}
-                data-epo={`epo-language-application-number-${meta.version}`}
-                data-testid="epo-language-application-number"
-                {...restLanguageProps}
-                tabIndex={-1}
-              >
-                {language}
-              </button>
-            </Tooltip>
+            <button
+              className={css(applicationLanguageStyle(procedureCode, theme))}
+              data-epo={`epo-language-application-number-${meta.version}`}
+              data-testid="epo-language-application-number"
+              {...restLanguageProps}
+              tabIndex={-1}
+            >
+              {language}
+            </button>
           )}
         </div>
         <span ref={ref}></span>

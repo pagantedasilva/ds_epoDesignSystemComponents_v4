@@ -188,8 +188,8 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 
   const rightCaptionAlignment = isErrorRightAligned
     ? {
-        right: '0px',
-      }
+      right: '0px',
+    }
     : {};
 
   const filterData = (byBalue) => {
@@ -298,7 +298,7 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
               /**
                * The input is variable. We need to increase the width in case of context menu disabled
                */
-              width: inputWidth || containerMaxWithBySize(size),
+              width: inputWidth || (enableContextMenu ? popoverStylesBySize(size) : containerMaxWithBySize(size)),
             };
           },
         },

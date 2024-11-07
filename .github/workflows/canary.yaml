@@ -1,0 +1,96 @@
+name: Publish canary
+
+env:
+  GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+  NODE_VERSION: '20'
+
+on:
+  workflow_dispatch:
+    inputs:
+      node_version:
+        description: 'Node version'
+        required: true
+        default: '20'
+      publish_components:
+        required: true
+        default: 'false'
+        type: boolean
+        description: 'Publish components to GAR'
+      publish_corporate:
+        required: true
+        default: 'false'
+        type: boolean
+        description: 'Publish corporate components to GAR'
+      publish_editor:
+        required: true
+        default: 'false'
+        type: boolean
+        description: 'Publish editor to GAR'
+
+jobs:
+  build:
+    runs-on: web-default
+    env:
+      buildTool: npm
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # pulls all history and tags for Lerna to detect which packages changed
+
+      - name: Use Node.js ${{ inputs.node_version || env.NODE_VERSION }}
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ inputs.node_version || env.NODE_VERSION }}
+
+      # Checks-out EPO github actions library. PAT secret is a token which provides access to epo-cbdp/gh-actions repo. Contact TDA to add it to your organization
+      - name: Private EPO actions checkout
+        uses: actions/checkout@v4
+        with:
+          repository: platform/gh-actions
+          ref: v1.6.8
+          path: ./.github/epo
+
+      - name: Bump up DS version
+        uses: ./.github/epo/composite/build
+        if: ${{ inputs.publish_components }}
+        with:
+          build-config: |
+            dir: "."
+            buildCmds: "cd packages/lib-epods-react-components && npm version prerelease --preid=canary && git add . && git commit -m 'Bump react components canary version'"
+          build-tool: ${{env.buildTool}}
+
+      - name: Bump up Corporate version
+        uses: ./.github/epo/composite/build
+        if: ${{ inputs.publish_corporate }}
+        with:
+          build-config: |
+            dir: "."
+            buildCmds: "cd packages/lib-epods-react-components-corporate && npm version prerelease --preid=canary && git add . && git commit -m 'Bump Corporate react components version'"
+          build-tool: ${{env.buildTool}}
+
+      - name: Bump up Editor version
+        uses: ./.github/epo/composite/build
+        if: ${{ inputs.publish_editor }}
+        with:
+          build-config: |
+            dir: "."
+            buildCmds: "cd packages/lib-epods-ckeditor-component && npm version prerelease --preid=canary && cd ../lib-epods-ckeditor-component && npm version prerelease --preid=canary && git add . && git commit -m 'Bump editor canary version'"
+          build-tool: ${{env.buildTool}}
+
+      - name: Push version change
+        uses: ./.github/epo/composite/build
+        with:
+          build-config: |
+            dir: "."
+            buildCmds: "git push origin ${{ github.ref_name }}"
+          build-tool: ${{env.buildTool}}
+
+      - name: Build, Test and Publish Components
+        uses: ./.github/epo/composite/build
+        with:
+          # NOTE: Remove or add steps depending on the specific needs of the canary
+          build-config: |
+            dir: "."
+            buildCmds: "npm i npx && git stash && npm run install-all && npm run build-prod && npm run test && npm run lerna-publish"
+          build-tool: ${{env.buildTool}}
