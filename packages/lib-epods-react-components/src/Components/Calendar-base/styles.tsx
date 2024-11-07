@@ -1,31 +1,27 @@
 import { styled, StyletronComponent } from 'styletron-react';
-import { Theme } from '../../Themes/themeProvider/ThemeProvider';
-import { focusRing, focusRingNoGap } from '../../Themes/base/focusRing';
 import { borderColor, borderRadius, borderStyle, borderWidth } from '../../Utilities/utils/Theming';
 
 export const MonthYearSelectIconContainer: StyletronComponent<any> = styled('div', {
   height: '20px',
 });
 
-export const WeekdayHeaderStyles = ($theme: typeof Theme) => {
-  return {
-    color: 'var(--epods--color-text-primary)',
-    fontSize: 'var(--epods--font-size-p)',
-    fontFamily: 'var(--epods--font-base)',
-    width: $theme.calendar.dayWidth,
-    height: 'var(--epods--line-height-p)',
-    marginBottom: $theme.calendar.weekPaddingBottom,
-    paddingTop: '0',
-    paddingBottom: '0',
-    lineHeight: 'var(--epods--line-height-p)',
-    backgroundColor: 'var(--epods--color-bg-heading)',
-  };
+export const WeekdayHeaderStyles = {
+  color: 'var(--epods--color-text-primary)',
+  fontSize: 'var(--epods--font-size-p)',
+  fontFamily: 'var(--epods--font-base)',
+  width: 'var(--epods--calendar-day-width)',
+  height: 'var(--epods--line-height-p)',
+  marginBottom: 'var(--epods--calendar-week-padding-bottom)',
+  paddingTop: '0',
+  paddingBottom: '0',
+  lineHeight: 'var(--epods--line-height-p)',
+  backgroundColor: 'var(--epods--calendar-header-background)',
 };
 
 const getDisabledColorIfNeedIt = (disabled: boolean) =>
   disabled ? 'var(--epods--color-text-disabled)' : 'var(--epods--color-text-primary)';
 
-export const DayStyles = ({ $theme, $isHighlighted, $selected, $isHovered, $outsideMonth, $date, $disabled }: any) => {
+export const DayStyles = ({ $isHighlighted, $selected, $isHovered, $outsideMonth, $date, $disabled }: any) => {
   const today = new Date(new Date().setHours(0, 0, 0, 0)).toISOString();
   const isToday = $date.toISOString() === today;
 
@@ -46,12 +42,12 @@ export const DayStyles = ({ $theme, $isHighlighted, $selected, $isHovered, $outs
       }
     : $isHovered
       ? {
-          backgroundColor: 'transparent',
+          backgroundColor: 'var(--epods--calendar-day-background-hovered)',
           borderTopWidth: '1px',
           borderRightWidth: '1px',
           borderBottomWidth: '1px',
           borderLeftWidth: '1px',
-          ...borderStyle('solid'),
+          ...borderStyle('var(--epods--calendar-day-border-hovered)'),
           borderTopColor: 'var(--epods--color-text-primary)',
           borderRightColor: 'var(--epods--color-text-primary)',
           borderBottomColor: 'var(--epods--color-text-primary)',
@@ -64,14 +60,14 @@ export const DayStyles = ({ $theme, $isHighlighted, $selected, $isHovered, $outs
   };
 
   return {
-    width: $theme.calendar.dayWidth,
-    height: $theme.calendar.dayHeight,
-    lineHeight: $theme.calendar.dayHeight,
+    width: 'var(--epods--calendar-day-width)',
+    height: 'var(--epods--calendar-day-height)',
+    lineHeight: 'var(--epods--calendar-day-height)',
     fontSize: 'var(--epods--font-size-p)',
     paddingBottom: '0',
     paddingTop: '0',
-    marginTop: $theme.calendar.marginTop,
-    marginBottom: $theme.calendar.marginBottom,
+    marginTop: 'var(--epods--calendar-day-margin-top)',
+    marginBottom: 'var(--epods--calendar-day-margin-bottom)',
     fontFamily: 'var(--epods--font-base)',
     color: $selected ? 'var(--epods--color-text-inverted)' : getDisabledColorIfNeedIt($disabled),
     ':before': {
@@ -103,32 +99,26 @@ export const DayStyles = ({ $theme, $isHighlighted, $selected, $isHovered, $outs
   };
 };
 
-export const DatepickerSpacingGlobal = (theme: typeof Theme) => {
-  return {
-    paddingLeft: theme.calendar.containerPaddingHorizontal,
-    paddingRight: theme.calendar.containerPaddingHorizontal,
-    paddingTop: theme.calendar.containerPaddingTop,
-    paddingBottom: theme.calendar.containerPaddingBottom,
-  };
+export const DatepickerSpacingGlobal = {
+  paddingLeft: 'var(--epods--calendar-container-padding-horizontal)',
+  paddingRight: 'var(--epods--calendar-container-padding-horizontal)',
+  paddingTop: 'var(--epods--calendar-container-padding-top)',
+  paddingBottom: 'var(--epods--calendar-container-padding-bottom)',
 };
 
-export const DatepickerSpacingMonthSelector = (theme: typeof Theme) => {
-  return {
-    paddingLeft: 'var(--epods--space-inset-m)',
-    paddingRight: 'var(--epods--space-inset-m)',
-    paddingTop: theme.calendar.containerPaddingTop,
-    paddingBottom: theme.calendar.containerPaddingBottom,
-    backgroundColor: 'var(--epods--color-bg-heading)',
-  };
+export const DatepickerSpacingMonthSelector = {
+  paddingLeft: 'var(--epods--space-inset-m)',
+  paddingRight: 'var(--epods--space-inset-m)',
+  paddingTop: 'var(--epods--calendar-container-padding-top)',
+  paddingBottom: 'var(--epods--calendar-container-padding-bottom)',
+  backgroundColor: 'var(--epods--calendar-header-background)',
 };
 
-export const DatepickerSpacingWeek = (theme: typeof Theme) => {
-  return {
-    paddingBottom: '0',
-    marginTop: '0',
-    marginBottom: '0',
-    paddingTop: '0',
-  };
+export const DatepickerSpacingWeek = {
+  paddingBottom: '0',
+  marginTop: '0',
+  marginBottom: '0',
+  paddingTop: '0',
 };
 
 export const DatepickerMonthSelectorOption = ({ $isHighlighted }: any) => {

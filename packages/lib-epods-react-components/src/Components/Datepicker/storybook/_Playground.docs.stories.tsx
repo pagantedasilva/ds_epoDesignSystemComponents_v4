@@ -59,7 +59,6 @@ export const PlaygroundLite = ({ size, formatString, ...args }: DatepickerProps)
           onChange={({ date }) => {
             //@ts-ignore
             setValue(Array.isArray(date) ? date : [date]);
-            console.log('changed');
           }}
           mountNode={ref.current}
         />
