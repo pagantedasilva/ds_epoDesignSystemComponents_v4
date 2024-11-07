@@ -51,6 +51,8 @@ export const FloatingContextMenu = (props: any) => {
     overrides
   };
 
+  console.log('menuProps', menuProps);
+
   return (
     <MenuContext.Provider
       value={contextValue}

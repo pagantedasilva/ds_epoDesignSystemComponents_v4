@@ -44,22 +44,6 @@ export const MultiLevelMenuItem = React.forwardRef<HTMLButtonElement, MultiLevel
     const labelsRef = React.useRef<Array<string | null>>([]);
     const context = React.useContext(MenuContext);
     const { overrides, standaloneList } = context;
-    const {
-      useFloatingOverrides = {},
-      // useInteractionsOverrides = {},
-      useHoverOverrides = {},
-      // useFocusOverrides = {},
-      useClickOverrides = {},
-      useRoleOverrides = {},
-      useDismissOverrides = {},
-      useListNavigationOverrides = {},
-      useTypeaheadOverrides = {},
-      safePolygonOverrides = {},
-      // useTransitionOverrides = {},
-      // useClientPointOverrides = {},
-      ulStylesOverrides = {},
-      singleItemStylesOverrides = {},
-    } = overrides ?? {};
 
     const tree = useFloatingTree();
     const nodeId = useFloatingNodeId();
@@ -75,8 +59,23 @@ export const MultiLevelMenuItem = React.forwardRef<HTMLButtonElement, MultiLevel
       placement: isNested ? 'right-start' : 'bottom-start',
       middleware: [offset({ mainAxis: isNested ? 0 : 4, alignmentAxis: isNested ? -4 : 0 }), flip(), shift()],
       whileElementsMounted: autoUpdate,
-      ...useFloatingOverrides,
+      // ...useFloatingOverrides,
     });
+
+    const {
+      useHoverOverrides = {},
+      useClickOverrides = {},
+      useRoleOverrides = {},
+      useDismissOverrides = {},
+      useListNavigationOverrides = {},
+      useTypeaheadOverrides = {},
+      safePolygonOverrides = {},
+      ulStylesOverrides = {
+        ...floatingStyles,
+        top: isNested ? '-14px' : 0
+      },
+      singleItemStylesOverrides = {},
+    } = overrides ?? {};
 
     const hover = useHover(floatingContext, {
       enabled: isNested,
@@ -234,7 +233,7 @@ export const MultiLevelMenuItem = React.forwardRef<HTMLButtonElement, MultiLevel
                 <ul
                   ref={refs.setFloating}
                   className={css(ulStyles(ulStylesOverrides))}
-                  style={floatingStyles}
+                  // style={{ ...floatingStyles}}
                   data-testid={`${TEST_ID}-list`}
                   {...getFloatingProps()}
                 >

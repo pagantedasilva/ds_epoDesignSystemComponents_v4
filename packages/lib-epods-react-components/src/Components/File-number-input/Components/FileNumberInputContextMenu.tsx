@@ -248,7 +248,7 @@ const FileNumberInputContextMenu = forwardRef((props: { items: any; size: string
           placement="auto"
           triggerType="hover"
           mouseTooltipLifetime={1000}
-          mouseTooltipDelay={2000}
+          mouseTooltipDelay={500}
           content="More actions"
         >
           <Button
