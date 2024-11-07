@@ -5,7 +5,7 @@ function getComponentId(componentName) {
 module.exports = {
   getComponentId,
   // baseUrl: 'https://pages.git.epo.org/web/ds_epoDesignSystemComponents/', //PROD
-  baseUrl: 'https://designsystem.internal.epo.org/sites/storybook-v3/', //EXTERNAL
+  baseUrl: 'https://designsystem.internal.epo.org/sites/storybook-v4/', //EXTERNAL
   // baseUrl: 'http://localhost:59922/', //local
 };
 
