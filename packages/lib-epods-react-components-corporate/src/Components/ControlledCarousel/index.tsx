@@ -2,7 +2,7 @@ import React, { useState, useEffect, useRef } from 'react';
 import { PrimeCarousel } from '../Carousel';
 import { CarouselNavigator } from '../CarouselNavigator';
 import { useStyletron } from '@epo/epods-react-components';
-import { controlledCarouselStyles, primeCarouselStyles, carouselNavigatorStyles } from './styles';
+import { primeCarouselStyles, carouselNavigatorStyles } from './styles';
 import { usePrevious } from '@epo/epods-react-components/lib/Components/Treeview/TreeView/utils';
 import { Button } from '../Button';
 
@@ -23,28 +23,13 @@ export const ControlledCarousel: React.FC<ControlledCarouselProps> = ({
   phantom = false,
 }) => {
   const [activePage, setActivePage] = useState(0);
-  const [isPaused, setIsPaused] = useState(false);
-  const prevActivePage = usePrevious(activePage);
   const totalPages = items?.length || 0;
   const [css] = useStyletron();
 
   const intervalRef = useRef<number | null>(null);
 
-  const togglePause = (value) => {
-    setIsPaused((prev) => !prev);
-  };
-
   const handlePageChange = (newPage: number) => {
     setActivePage(newPage);
-  };
-
-  const onPageChange = (event: any) => {
-    if (prevActivePage === 0 && activePage === event.page && isPaused) {
-      handlePageChange(items.length - 1);
-    } else {
-      handlePageChange(event.page);
-    }
-    console.log('event', event);
   };
 
   if (activePage > items.length - 1) {
@@ -80,10 +65,7 @@ export const ControlledCarousel: React.FC<ControlledCarouselProps> = ({
   }
 
   return (
-    <div
-      className={`controlled-carousel ${css(controlledCarouselStyles(showNavigators))}`}
-      data-epo="epo-controlled-carousel"
-    >
+    <div className={`controlled-carousel`} data-epo="epo-controlled-carousel">
       <div className={`position-relative ${css(primeCarouselStyles)}`}>
         <Button
           theme="inverted"
@@ -124,7 +106,6 @@ export const ControlledCarousel: React.FC<ControlledCarouselProps> = ({
               handlePageChange(index);
             }}
             mediaQuery={false}
-            togglePause={togglePause}
           />
         </div>
       </div>

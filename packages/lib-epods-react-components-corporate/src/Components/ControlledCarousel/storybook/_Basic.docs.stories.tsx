@@ -53,7 +53,6 @@ export const _ControlledCarousel = ({ ...args }: ControlledCarouselProps) => {
         ]}
         items={mockItems}
         circular={true}
-        /* className={'mx-n-s'} */
       />
     </div>
   );

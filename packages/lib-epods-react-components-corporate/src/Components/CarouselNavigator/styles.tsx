@@ -12,20 +12,21 @@ export const carouselNavigatorStyles: StyleObject = {
   gap: '1px',
 
   [CorporateNavigatorSMBreakpoint]: {
-    gap: '4px',
+    gap: 'var(--epods--space-inset-xxs)',
   },
 };
+
 export const labelWrapperPadding: StyleObject = {
-  padding: '4px 6px 4px 0',
+  padding: 'var(--epods--space-inset-xxs) 6px var(--epods--space-inset-xxs) 0',
 
   [CorporateNavigatorSMBreakpoint]: {
-    gap: '4px',
+    gap: 'var(--epods--space-inset-xxs)',
   },
 };
 
 export const labelWrapper: (isActive: boolean) => StyleObject = (isActive) => ({
   boxShadow: '0 4px 8px rgba(0, 0, 0, 0.1)',
-  borderRadius: '4px',
+  borderRadius: 'var(--epods--border-radius)',
   maxWidth: '160px',
 
   [CorporateNavigatorSMBreakpoint]: {
@@ -35,7 +36,7 @@ export const labelWrapper: (isActive: boolean) => StyleObject = (isActive) => ({
   '&:focus:not(:active)': {
     boxShadow: isActive ? '0 0 5px #00D3FF' : '0 4px 8px rgba(0, 0, 0, 0.1)',
     border: '2px solid #00D3FF',
-    borderRadius: isActive ? 'none' : '4px',
+    borderRadius: isActive ? 'none' : 'var(--epods--border-radius)',
   },
 });
 
@@ -56,15 +57,14 @@ export const labelStyles: (
   cursor: 'pointer',
   border: 'none',
   borderTop: isActive ? '2px solid var(--epods--color-signal-info-icon)' : 'none',
-  borderRadius: index === 0 ? '4px 0 0 4px' : '0',
-  //minWidth: '116px',
+  borderRadius: index === 0 ? 'var(--epods--border-radius) 0 0 var(--epods--border-radius)' : '0',
 
   '&:hover': {
     backgroundColor: isActive ? 'var(--epods--color-signal-info-icon)' : 'var(--epods--color-corporate-info-bg)',
   },
 
   [CorporateNavigatorSMBreakpoint]: {
-    padding: '4px',
+    padding: 'var(--epods--space-inset-xxs)',
   },
 });
 
@@ -86,7 +86,7 @@ export const circleStyles: (isActive: boolean, mediaQuery?: boolean) => StyleObj
   mediaQuery = true
 ) => ({
   backgroundColor: isActive ? 'var(--epods--color-signal-info-icon)' : 'var(--epods--color-text-button)',
-  border: '1px solid var(--epods--color-corporate-neutral-black)',
+  border: isActive ? '1px solid var(--epods--color-corporate-neutral-black)' : 'none',
   borderRadius: '50%',
   width: '16px',
   height: '16px',
@@ -133,7 +133,7 @@ export const pauseButtonContainerStyles: StyleObject = {
   border: 'none',
   cursor: 'pointer',
   boxShadow: '0 4px 8px rgba(0, 0, 0, 0.1)',
-  borderRadius: '0 4px 4px 0',
+  borderRadius: '0 var(--epods--border-radius) var(--epods--border-radius) 0',
 
   '&:focus': {
     border: '2px solid #00D3FF',
@@ -147,7 +147,6 @@ export const pauseButtonCircleStyles: (isActive: boolean) => StyleObject = (isAc
   width: '16px',
   height: '16px',
   fontSize: '12px',
-  fontWeight: 'bold',
   color: isActive ? 'var(--epods--color-text-button)' : 'var(--epods--color-corporate-neutral-black)',
   alignItems: 'center',
   justifyContent: 'center',
@@ -158,7 +157,7 @@ export const pauseButtonCircleStyles: (isActive: boolean) => StyleObject = (isAc
   },
 
   [CorporateNavigatorSMBreakpoint]: {
-    gap: '4px',
+    gap: 'var(--epods--space-inset-xxs)',
     width: '16px',
     height: '16px',
     boxShadow: 'none',
