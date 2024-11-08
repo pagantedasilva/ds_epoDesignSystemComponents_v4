@@ -28,7 +28,7 @@ export const ControlledCarousel: React.FC<ControlledCarouselProps> = ({
   const totalPages = items?.length || 0;
   const [css] = useStyletron();
 
-  const intervalRef = useRef<NodeJS.Timeout | null>(null);
+  const intervalRef = useRef<number | null>(null);
 
   const togglePause = (value) => {
     setIsPaused((prev) => !prev);
@@ -63,7 +63,7 @@ export const ControlledCarousel: React.FC<ControlledCarouselProps> = ({
 
   useEffect(() => {
     if (autoplayInterval && circular) {
-      intervalRef.current = setInterval(() => {
+      intervalRef.current = window.setInterval(() => {
         setActivePage((prevPage) => (prevPage + 1) % totalPages);
       }, autoplayInterval);
     }
