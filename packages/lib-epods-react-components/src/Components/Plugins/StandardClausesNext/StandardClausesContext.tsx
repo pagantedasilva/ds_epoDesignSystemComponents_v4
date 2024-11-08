@@ -17,6 +17,7 @@ export const StandardClausesContent = ({
   standardCauses,
 }: StandardClausesContentPropsNext) => {
   const CLAUSES_SEPARATOR = '</br></br>'; // Double to add a line between clauses
+  const CLAUSE_PLACEHOLDER = 'Select standard clauses from list';
   const TEXT_AREA_STYLES: StyleObject = {
     backgroundColor: 'var(--epods--textarea-background-color-readonly)',
     borderColor: 'var(--epods--textarea-border-color-readonly)',
@@ -38,6 +39,8 @@ export const StandardClausesContent = ({
 
   const handleSaveText = () => {
     handleSave(sanitizedText, undefined); // TODO: change undefined for clauses
+    setCheckedClauses({});
+    setText('');
   };
 
   const handleCheckedClause = (e) => {
@@ -64,7 +67,7 @@ export const StandardClausesContent = ({
           <Input
             id="standard-clause-search-input"
             aria-label="Search standard clauses"
-            placeholder={'Search standard clauses'}
+            placeholder={'Search'}
             onChange={(e) => {
               handleSearch(e.target.value);
             }}
@@ -75,7 +78,7 @@ export const StandardClausesContent = ({
         </div>
         <div
           className={
-            'pb-l pt-xs px-xs ' +
+            'mb-m2 pt-xs px-xs ' +
             css({
               overflow: 'auto',
               height: 'var(--epods--standard-clauses-accordion-section-height)',
@@ -121,7 +124,7 @@ export const StandardClausesContent = ({
           data-epo={`epo-textarea-${meta.version}`}
           className={css({ ...TEXT_AREA_STYLES, height: 'var(--epods--standard-clauses-textarea-section-height)' })}
           dangerouslySetInnerHTML={{
-            __html: sanitizedText,
+            __html: sanitizedText || CLAUSE_PLACEHOLDER,
           }}
         ></div>
         <DialogFooter id="standard-clause-dialog">

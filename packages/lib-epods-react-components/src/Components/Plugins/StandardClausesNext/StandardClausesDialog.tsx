@@ -35,11 +35,13 @@ export const StandardClausesDialog: React.FC<StandardClausesDialogPropsNext> = (
         isDraggable={true}
         isOpen={isOpen}
         onClose={handleClose}
+        focusLock={true}
+        disableClearTooltip={true}
         displayHeaderIcon={false}
         mountNode={mountNode || (spanRef.current as any)}
         header={
           <h3 className="text-bold m-0 p-m2 pb-s2" style={{ lineHeight: 'var(--epods--line-height-c6)' }}>
-            Standard Clauses
+            {'Standard clauses'}
           </h3>
         }
         overrides={{

@@ -8,6 +8,7 @@ import { MIcon } from '../Icon';
 import { overrides as customOverrides } from './overrides';
 import { dialogHeaderIconStyles, dialogHeaderTextStyles } from './styles';
 import { IDummyProps } from './types';
+import { focusRingInset } from '../../Themes/base/focusRing';
 
 export const View = React.forwardRef((props: IDummyProps, ref: any) => {
   const myRef = useRef<any>();
@@ -110,7 +111,12 @@ const DialogComponent = React.forwardRef((props: IDummyProps & { top: number; le
     >
       {!props.hideHeader &&
         (isDraggable ? (
-          <div {...listeners} {...attributes} style={{ cursor: 'move' }} data-testid="draggable-dialog">
+          <div
+            {...listeners}
+            {...attributes}
+            className={css({ cursor: 'move', ':focus': { ...focusRingInset } })}
+            data-testid="draggable-dialog"
+          >
             <Header />
           </div>
         ) : (
