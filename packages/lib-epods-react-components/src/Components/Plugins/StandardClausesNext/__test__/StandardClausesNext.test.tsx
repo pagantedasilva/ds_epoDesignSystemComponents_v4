@@ -106,7 +106,7 @@ describe('Standard clauses plugin', () => {
     render(<StandardClausesNext handleClose={mockHandleClose} handleSave={mockHandleSave} />);
     fireEvent.click(screen.getByTestId('open-sc-dialog'));
     const accordionComponent = screen.getByTestId('epods-sc-accordion');
-    const searchComponent = screen.getByPlaceholderText('Search standard clauses') as HTMLInputElement;
+    const searchComponent = screen.getByPlaceholderText('Search') as HTMLInputElement;
     expect(accordionComponent.childElementCount).toEqual(dataSC.length);
     // Only 'Summary of consultation' should be displayed
     userEvent.type(searchComponent, 'summ');

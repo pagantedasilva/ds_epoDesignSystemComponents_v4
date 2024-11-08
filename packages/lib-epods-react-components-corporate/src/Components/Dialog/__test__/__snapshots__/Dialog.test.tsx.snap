@@ -4,46 +4,37 @@ exports[`Dialog component is rendered 1`] = `
 <div
   aria-label="dialog"
   aria-modal="true"
-  class="epo_an epo_b9 epo_ba epo_bb epo_bc epo_bd epo_be epo_bf epo_bg epo_bh epo_bi epo_bj epo_b4 epo_bk epo_bl epo_b6 epo_b7 epo_bm epo_bn epo_bo epo_bp epo_ax epo_bq epo_br epo_bs epo_bt epo_bu epo_bv epo_bw epo_bx epo_by epo_bz epo_c0 epo_c1 epo_c2 epo_c3 epo_c4 epo_c5 epo_c6 epo_am epo_aw epo_c7"
+  class="epo_ae epo_b3 epo_b4 epo_b5 epo_b6 epo_b7 epo_b8 epo_b9 epo_ba epo_bb epo_bc epo_bd epo_ay epo_be epo_bf epo_b0 epo_b1 epo_bg epo_bh epo_bi epo_bj epo_ap epo_bk epo_bl epo_bm epo_bn epo_bo epo_bp epo_bq epo_br epo_bs epo_bt epo_bu epo_bv epo_bw epo_bx epo_by epo_bz epo_c0 epo_al epo_ao"
   data-epo="epo-dialog-modal-30x"
   data-testid="epo-dialog"
 >
   <div
-    class="epo_ae epo_af epo_c8 epo_c9 epo_ca epo_cb epo_cc"
+    class="epo_aq epo_ar epo_c7 epo_c8 epo_c9 epo_ca epo_cb"
   >
     <div
-      aria-describedby="DndDescribedBy-0"
-      aria-disabled="false"
-      aria-roledescription="draggable"
-      role="button"
-      style="cursor: move;"
-      tabindex="0"
+      class="epo_aq epo_ar epo_c1 epo_c2"
     >
-      <div
-        class="epo_ae epo_af epo_ag epo_ah"
-      >
-        <i
-          aria-hidden="false"
-          class="undefined epo_cd epo_ce epo_cf epo_cg epo_ch epo_ci epo_cj epo_ck epo_cl epo_cm epo-icons icon-chat_bubble"
-        />
-      </div>
-      <div
-        class="epo_ai epo_aj epo_ak epo_al epo_am"
-      >
-        Test header
-      </div>
+      <i
+        aria-hidden="false"
+        class="undefined epo_cc epo_cd epo_ce epo_cf epo_cg epo_ch epo_ci epo_cj epo_ck epo_cl epo-icons icon-chat_bubble"
+      />
+    </div>
+    <div
+      class="epo_c3 epo_c4 epo_c5 epo_c6 epo_al"
+    >
+      Test header
     </div>
   </div>
   <p>
     Dialog body text
   </p>
   <div
-    class="epo_cn epo_co epo_cp epo_cq"
+    class="epo_cm epo_cn epo_co epo_cp"
     data-epo="close-button"
   >
     <span
       aria-label="Close"
-      class="epo_ae epo_cn epo_cs epo_ct epo_cu epo_cv epo_cw epo_cx"
+      class="epo_aq epo_cm epo_cr epo_cs epo_ct epo_cu epo_cv epo_cw"
       role="button"
       tabindex="0"
     >
@@ -51,7 +42,7 @@ exports[`Dialog component is rendered 1`] = `
         aria-expanded="false"
         aria-haspopup="true"
         aria-hidden="false"
-        class=" epo_cy epo_cz epo_d0 epo_d1 epo_d2 epo_d3 epo_d4 epo_ck epo_am epo_cm epo-icons icon-close"
+        class=" epo_cx epo_cy epo_cz epo_d0 epo_d1 epo_d2 epo_d3 epo_cj epo_al epo_cl epo-icons icon-close"
         id="bui1__anchor"
       />
     </span>
