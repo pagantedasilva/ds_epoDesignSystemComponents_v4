@@ -1,12 +1,11 @@
 import { paddingSize } from '@epo/epods-react-components/lib/Utilities/utils/Theming';
-import { relative } from 'path';
 import { StyleObject } from 'src/Themes';
 
 export const CorporateNavigatorMDBreakpoint = '@media screen and (max-width: 768px)';
 export const CorporateNavigatorSMBreakpoint = '@media screen and (max-width: 300px)';
 
 export const carouselNavigatorStyles: StyleObject = {
-  backgroundColor: '#FFFFFF',
+  backgroundColor: 'var(--epods--color-text-button)',
   height: '36px',
   padding:
     'var(--epods--primecarousel-root-padding-top) var(--epods--primecarousel-root-padding-right) var(--epods--primecarousel-root-padding-bottom) var(--epods--primecarousel-root-padding-left)',
@@ -45,9 +44,9 @@ export const labelStyles: (
   index: number,
   totalLabels?: number,
   mediaQuery?: boolean
-) => StyleObject = (isActive, index, totalLabels, mediaQuery) => ({
+) => StyleObject = (isActive, index) => ({
   gap: 'var(--epods--space-inset-xs2)',
-  backgroundColor: isActive ? '#ECF2F9' : '#FFFFFF',
+  backgroundColor: isActive ? 'var(--epods--color-corporate-info-bg)' : 'var(--epods--color-text-button)',
   ...paddingSize(
     'var(--epods--space-inset-xxs)',
     'var(--epods--space-inset-xs2)',
@@ -56,12 +55,12 @@ export const labelStyles: (
   ),
   cursor: 'pointer',
   border: 'none',
-  borderTop: isActive ? '2px solid #0262CA' : 'none',
+  borderTop: isActive ? '2px solid var(--epods--color-signal-info-icon)' : 'none',
   borderRadius: index === 0 ? '4px 0 0 4px' : '0',
   //minWidth: '116px',
 
   '&:hover': {
-    backgroundColor: isActive ? '#0262CA' : '#ECF2F9',
+    backgroundColor: isActive ? 'var(--epods--color-signal-info-icon)' : 'var(--epods--color-corporate-info-bg)',
   },
 
   [CorporateNavigatorSMBreakpoint]: {
@@ -73,7 +72,6 @@ export const labelContentStyles: StyleObject = {
   [CorporateNavigatorMDBreakpoint]: {
     display: 'none',
   },
-  //display: 'block',
   overflow: 'hidden',
   whiteSpace: 'normal',
 
@@ -81,41 +79,33 @@ export const labelContentStyles: StyleObject = {
   display: '-webkit-box',
   WebkitLineClamp: 2,
   WebkitBoxOrient: 'vertical',
-
-  '&:hover': {
-    backgroundColor: 'cyan',
-  },
 };
 
 export const circleStyles: (isActive: boolean, mediaQuery?: boolean) => StyleObject = (
   isActive,
   mediaQuery = true
 ) => ({
-  backgroundColor: isActive ? '#0262CA' : '#FFFFFF',
-  border: '1px solid #000',
+  backgroundColor: isActive ? 'var(--epods--color-signal-info-icon)' : 'var(--epods--color-text-button)',
+  border: '1px solid var(--epods--color-corporate-neutral-black)',
   borderRadius: '50%',
   width: '16px',
   height: '16px',
   fontSize: '12px',
   fontWeight: '100',
   fontFamily: 'var(--epods--font-base-bold)',
-  color: isActive ? '#FFFFFF' : '#000',
+  color: isActive ? 'var(--epods--color-text-button)' : 'var(--epods--color-corporate-neutral-black)',
   display: 'flex',
   alignItems: 'center',
   justifyContent: 'center',
   flexShrink: '0',
-
-  '&:hover': {
-    backgroundColor: 'cyan',
-  },
 
   ...(mediaQuery && {
     [CorporateNavigatorSMBreakpoint]: {
       border: 'none',
       width: isActive ? '20px' : '12px',
       height: isActive ? '20px' : '12px',
-      color: 'black',
-      backgroundColor: 'black',
+      color: 'var(--epods--color-corporate-neutral-black)',
+      backgroundColor: 'var(--epods--color-corporate-neutral-black)',
     },
   }),
 });
@@ -124,14 +114,12 @@ export const circleTextStyles: StyleObject = {
   fontFamily: 'var(--epods--font-base)',
   fontSize: '12px',
   lineHeight: '0px',
-  fontWeight: '100',
 };
 
 export const labelTextStyles: StyleObject = {
   fontFamily: 'var(--epods--font-base-semibold)',
   fontSize: '10px',
-  fontWeight: '100',
-  color: '#000',
+  color: 'var(--epods--color-corporate-neutral-black)',
 };
 
 export const pauseButtonContainerStyles: StyleObject = {
@@ -140,7 +128,7 @@ export const pauseButtonContainerStyles: StyleObject = {
   alignItems: 'center',
   width: '36px',
   height: '36px',
-  backgroundColor: '#FFFFFF',
+  backgroundColor: 'var(--epods--color-text-button)',
   color: 'var(--epods--color-corporate-primary-blue-40)',
   border: 'none',
   cursor: 'pointer',
@@ -153,20 +141,20 @@ export const pauseButtonContainerStyles: StyleObject = {
 };
 
 export const pauseButtonCircleStyles: (isActive: boolean) => StyleObject = (isActive) => ({
-  backgroundColor: isActive ? '#0262CA' : '#FFFFFF',
-  border: '1px solid #0262CA',
+  backgroundColor: isActive ? 'var(--epods--color-signal-info-icon)' : 'var(--epods--color-text-button)',
+  border: '1px solid var(--epods--color-signal-info-icon)',
   borderRadius: '50%',
   width: '16px',
   height: '16px',
   fontSize: '12px',
   fontWeight: 'bold',
-  color: isActive ? '#FFFFFF' : '#000',
+  color: isActive ? 'var(--epods--color-text-button)' : 'var(--epods--color-corporate-neutral-black)',
   alignItems: 'center',
   justifyContent: 'center',
   position: 'relative',
 
   '&:hover': {
-    backgroundColor: '#0262CA',
+    backgroundColor: 'var(--epods--color-signal-info-icon)',
   },
 
   [CorporateNavigatorSMBreakpoint]: {
@@ -179,5 +167,5 @@ export const pauseButtonCircleStyles: (isActive: boolean) => StyleObject = (isAc
 });
 
 export const circlePauseButtonTextStyles: (isActive: boolean) => StyleObject = (isActive) => ({
-  color: isActive ? '#FFFFFF' : '#0262CA',
+  color: isActive ? 'var(--epods--color-text-button)' : 'var(--epods--color-signal-info-icon)',
 });

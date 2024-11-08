@@ -72,7 +72,7 @@ export const CarouselNavigator = React.forwardRef((props: CarouselNavigatorStand
                 }
                 setSelectedTab(index);
               }}
-              className={`w-100 d-flex justify-content-start align-items-center ${css(labelStyles(index === selectedTab, index, labelTabs.length, mediaQuery))}`}
+              className={`w-100 d-flex justify-content-start align-items-center ${css(labelStyles(index === selectedTab, index))}`}
             >
               <div className={`${css(circleStyles(index === selectedTab, mediaQuery))}`}>
                 <span className={css(circleTextStyles)}>{index + 1}</span>
