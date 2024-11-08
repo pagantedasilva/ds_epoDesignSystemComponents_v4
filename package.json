@@ -19,7 +19,7 @@
     "fix": "stylelint ./**/*.scss --fix",
     "pretty": "prettier --write \"./**/*.{js,jsx,mjs,cjs,ts,tsx,json,html}\"",
     "lerna-publish": "lerna publish from-package --no-verify-access --yes",
-    "lerna-canary": "lerna publish --canary --preid canary --no-verify-access --yes",
+    "lerna-canary": "lerna publish from-package --canary --no-verify-access --yes",
     "server": "http-server ./packages/lib-epods-react-components/.out",
     "lib-ckeditor-build:build-prod": "lerna run build-prod --scope=@epo/epods-ckeditor-build --stream",
     "lib-ckeditor-component:build-prod": "lerna run build-prod --scope=@epo/epods-ckeditor-component --stream",

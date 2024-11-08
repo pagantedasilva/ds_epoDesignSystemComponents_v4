@@ -93,5 +93,5 @@ jobs:
           # NOTE: Remove or add steps depending on the specific needs of the canary
           build-config: |
             dir: "."
-            buildCmds: "npm i npx && git stash && npm run install-all && npm run lerna-publish"
+            buildCmds: "npm i npx && git stash && npm run install-all && npm run lerna-canary"
           build-tool: ${{env.buildTool}}
