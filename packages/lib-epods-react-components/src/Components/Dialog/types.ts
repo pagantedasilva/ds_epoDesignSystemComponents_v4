@@ -65,6 +65,10 @@ export interface ISharedOwnProps {
    */
   disableClearTooltip?: boolean;
   /**
+   * Makes the dialog draggable by the header
+   */
+  isDraggable?: boolean;
+  /**
    * If false removes the icon on the header
    */
   displayHeaderIcon?: boolean;
