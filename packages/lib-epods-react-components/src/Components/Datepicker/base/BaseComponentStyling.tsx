@@ -37,13 +37,13 @@ export const BaseComponentStyling = (props: any) => ({
     },
   },
   CalendarContainer: {
-    style: ({ $theme }: any) => DatepickerSpacingGlobal($theme),
+    style: () => DatepickerSpacingGlobal,
   },
   CalendarHeader: {
-    style: ({ $theme }: any) => DatepickerSpacingMonthSelector($theme),
+    style: () => DatepickerSpacingMonthSelector,
   },
   MonthYearSelectButton: {
-    style: ({ $theme }: any) => {
+    style: () => {
       return {
         height: '26px',
         ...borderRadius('var(--epods--border-radius)'),
@@ -70,10 +70,10 @@ export const BaseComponentStyling = (props: any) => ({
     },
   },
   WeekdayHeader: {
-    style: ({ $theme }: any) => WeekdayHeaderStyles($theme),
+    style: () => WeekdayHeaderStyles,
   },
   Week: {
-    style: ({ $theme }: any) => DatepickerSpacingWeek($theme),
+    style: () => DatepickerSpacingWeek,
   },
   Day: {
     style: (props: any) => {

@@ -43,13 +43,16 @@ const YearButton = ({ icon, tooltip, children, ...rest }: any) => {
 export const overridesShared = (props: any, dataProps: any, dataAria: any, propsRest: any) => {
   return {
     CalendarHeader: {
-      style: ({ $theme }: any) => DatepickerSpacingMonthSelector($theme),
+      style: () => DatepickerSpacingMonthSelector,
     },
     CalendarContainer: {
-      style: ({ $theme }: any) => DatepickerSpacingGlobal($theme),
+      style: () => DatepickerSpacingGlobal,
+    },
+    MonthHeader: {
+      style: () => ({ backgroundColor: 'var(--epods--calendar-header-background)' }),
     },
     MonthYearSelectButton: {
-      style: ({ $theme }: any) => {
+      style: () => {
         return {
           height: '26px',
           ...borderRadius('var(--epods--border-radius)'),
@@ -92,10 +95,10 @@ export const overridesShared = (props: any, dataProps: any, dataAria: any, props
       },
     },
     WeekdayHeader: {
-      style: ({ $theme }: any) => WeekdayHeaderStyles($theme),
+      style: () => WeekdayHeaderStyles,
     },
     Week: {
-      style: ({ $theme }: any) => DatepickerSpacingWeek($theme),
+      style: () => DatepickerSpacingWeek,
     },
     Day: {
       style: (props: any) => {

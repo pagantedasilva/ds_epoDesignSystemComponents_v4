@@ -435,6 +435,34 @@ export const argTypes = {
 
     defaultValue: false,
   },
+  icon: {
+    description: 'Icon for the Input',
+    table: {
+      category: 'Theme and layout',
+      type: {
+        summary: 'String',
+      },
+      defaultValue: {
+        summary: 'calendar_today',
+      },
+    },
+    control: { type: 'text' },
+    defaultValue: 'calendar_today',
+  },
+  iconPosition: {
+    description: 'Position of the icon',
+    table: {
+      category: 'Theme and layout',
+      type: {
+        summary: '"before" | "after"',
+      },
+      defaultValue: {
+        summary: 'calendar_today',
+      },
+    },
+    control: { type: 'select' },
+    defaultValue: 'before',
+  },
   //*/
   // -----------------------------------
   id: { table: { disable: true } },
