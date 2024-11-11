@@ -4,7 +4,7 @@
 
 import React, { useState } from 'react';
 import { StyleObject, useStyletron } from '../../../Themes';
-import * as meta from '../../../meta-data.json';
+import meta from '../../../meta-data.json';
 import { MIcon, NoIcon } from '../../Icon';
 import { ListItemStyle, basicItemOptionStyle, containerStyle, utilEnhancerStyle } from '../styles';
 import { Button } from '../../Button';

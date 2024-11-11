@@ -12,7 +12,7 @@ import { getHTMLAttributes } from '../../Utilities/utils/Funtions/data-aria-attr
 import { CheckboxOverrides } from 'baseui/checkbox';
 import { getBaseCustomProps, getFormCustomProps } from '../../Utilities/types/SharedProps';
 import { StyleObject } from 'styletron-standard';
-import * as meta from '../../meta-data.json';
+import meta from '../../meta-data.json';
 
 export const overrides = (props: IDummyProps): CheckboxOverrides => {
   const HTMLAttrs = getHTMLAttributes(props);

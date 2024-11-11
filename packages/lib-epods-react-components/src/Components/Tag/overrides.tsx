@@ -12,7 +12,7 @@ import { getBaseCustomProps } from '../../Utilities/types/SharedProps';
 import { Tooltip } from '../Tooltip';
 import { Button } from '../Button';
 import { paddingSize } from '../../Utilities/utils/Theming';
-import * as meta from '../../meta-data.json';
+import meta from '../../meta-data.json';
 import { MIcon } from '../Icon';
 
 export const overrides = (props: IDummyProps, dataProps: any, dataAria: any, theme: any, size: TSize) => {

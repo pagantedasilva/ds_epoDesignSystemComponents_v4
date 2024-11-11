@@ -5,7 +5,7 @@ import { useResizeDetector } from 'react-resize-detector';
 import { useStyletron } from '../../../../Themes';
 import { TabMenu } from './TabMenu/TabMenu';
 import { NewTab } from './NewTab/NewTab';
-import * as meta from '../../../../meta-data.json';
+import meta from '../../../../meta-data.json';
 
 const NAVIGATION_ACTIVE = 1;
 const NAVIGATION_DISABLED = 0;

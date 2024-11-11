@@ -1,5 +1,5 @@
 import { ISmartProps } from './types';
-import * as meta from '../../meta-data.json';
+import meta from '../../meta-data.json';
 
 export const overrides = (props: ISmartProps) => {
   const { overrides, size = 'default', ...rest } = props;
