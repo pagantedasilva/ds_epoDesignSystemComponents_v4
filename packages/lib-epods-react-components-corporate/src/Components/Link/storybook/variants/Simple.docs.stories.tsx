@@ -10,20 +10,18 @@ export default {
 };
 
 export const Simple = ({ ...args }: LinkProps) => {
-  const { children, href } = args;
-
   return (
     <div className="d-flex" style={{ gap: '32px' }}>
       <div className="d-flex flex-column justify-content-between" style={{ gap: '16px' }}>
         <div className="h5">Normal</div>
         <div style={{ lineHeight: '24px', fontSize: '16px' }}>
-          <Link href={href}>{children}</Link>
+          <Link {...args} />
         </div>
       </div>
       <div className="d-flex flex-column justify-content-between" style={{ gap: '16px' }}>
         <div className="h5">Small</div>
         <div style={{ lineHeight: '20px', fontSize: '14px' }}>
-          <Link href={href}>{children}</Link>
+          <Link {...args} />
         </div>
       </div>
     </div>

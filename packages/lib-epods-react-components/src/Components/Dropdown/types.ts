@@ -117,6 +117,10 @@ export interface ISharedOwnProps {
    * Disable tooltip of clear icon input
    */
   disableClearTooltip?: boolean;
+  /**
+   * Adds highlight in options list based on input query
+   */
+  highlightedSearch?: boolean;
 }
 
 type ISharedExternalProps = SelectProps; // External libraries props shared between smart and dummy

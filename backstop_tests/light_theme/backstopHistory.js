@@ -45,7 +45,7 @@ module.exports = {
   scenarios: [
     {
       label: 'with list layout and descending sort',
-      url: baseUrl + 'iframe.html?id=epo-history--playground-lite',
+      url: baseUrl + 'iframe.html?id=product-patterns-pwb-history--playground-lite',
       hideSelectors: ['#epods-theme-switcher-indicator'],
       selectors: 'viewport',
       postInteractionWait: 1000,
@@ -55,7 +55,7 @@ module.exports = {
     },
     {
       label: 'with list layout after clicking ascending sort',
-      url: baseUrl + 'iframe.html?id=epo-history--playground-lite',
+      url: baseUrl + 'iframe.html?id=product-patterns-pwb-history--playground-lite',
       hideSelectors: ['#epods-theme-switcher-indicator'],
       selectors: 'viewport',
       clickSelector: 'button[aria-label="Sort Ascending"]',
@@ -66,7 +66,7 @@ module.exports = {
     },
     {
       label: 'with list layout after clicking toggle screen button',
-      url: baseUrl + 'iframe.html?id=epo-history--playground-lite',
+      url: baseUrl + 'iframe.html?id=product-patterns-pwb-history--playground-lite',
       hideSelectors: ['#epods-theme-switcher-indicator'],
       selectors: 'viewport',
       clickSelector: 'button[aria-label="Toggle previous actions"]',
@@ -77,7 +77,7 @@ module.exports = {
     },
     {
       label: 'with grid layout and descending sort',
-      url: baseUrl + 'iframe.html?id=epo-history--playground-lite',
+      url: baseUrl + 'iframe.html?id=product-patterns-pwb-history--playground-lite',
       hideSelectors: ['#epods-theme-switcher-indicator'],
       selectors: 'viewport',
       clickSelectors: ['button[aria-label="Display grid"]'],
@@ -88,7 +88,7 @@ module.exports = {
     },
     {
       label: 'with grid layout after clicking ascending sort',
-      url: baseUrl + 'iframe.html?id=epo-history--playground-lite',
+      url: baseUrl + 'iframe.html?id=product-patterns-pwb-history--playground-lite',
       hideSelectors: ['#epods-theme-switcher-indicator'],
       selectors: 'viewport',
       clickSelectors: ['button[aria-label="Display grid"]', 'button[aria-label="Sort Ascending"]'],
@@ -99,7 +99,7 @@ module.exports = {
     },
     {
       label: 'with list layout after clicking toggle screen button',
-      url: baseUrl + 'iframe.html?id=epo-history--playground-lite',
+      url: baseUrl + 'iframe.html?id=product-patterns-pwb-history--playground-lite',
       clickSelectors: ['button[aria-label="Display grid"]', 'button[aria-label="Toggle previous actions"]'],
       hideSelectors: ['#epods-theme-switcher-indicator'],
       selectors: 'viewport',

@@ -6,7 +6,7 @@ import { argTypes } from '../config/argTypes';
 export default {
   title: 'Navigation/Link/Inline',
   component: Link,
-  argTypes: {},
+  argTypes: argTypes,
 };
 
 export const Inline = ({ ...args }: LinkProps) => {
