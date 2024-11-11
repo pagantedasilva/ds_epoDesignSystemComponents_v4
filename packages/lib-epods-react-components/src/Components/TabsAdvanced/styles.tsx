@@ -39,6 +39,7 @@ export const scrollableContainerStyles: StyleObject = {
 
 // DndList styles
 export const uListStyles = (currentEditingTab: TtabId | undefined, phantom: boolean | undefined): StyleObject => {
+  const borderColor = `var(--epods--color-bg${!phantom && '-secondary'})`;
   return {
     overflow: currentEditingTab === undefined ? 'clip' : undefined,
     height: '100%',
@@ -49,10 +50,10 @@ export const uListStyles = (currentEditingTab: TtabId | undefined, phantom: bool
     padding: '0',
     whiteSpace: 'nowrap',
     pointerEvents: 'all',
-    borderTop: `2px solid var(--epods--color-bg${!phantom && '-secondary'})`,
-    borderBottom: `2px solid var(--epods--color-bg${!phantom && '-secondary'})`,
-    borderLeft: `1px solid var(--epods--color-bg${!phantom && '-secondary'})`,
-    borderRight: `1px solid var(--epods--color-bg${!phantom && '-secondary'})`,
+    borderTop: `2px solid ${borderColor}`,
+    borderBottom: `2px solid ${borderColor}`,
+    borderLeft: `1px solid ${borderColor}`,
+    borderRight: `1px solid ${borderColor}`,
   };
 };
 export const listItemStyles = (disabled: boolean | undefined): StyleObject => {
@@ -131,13 +132,9 @@ export const TabItemStyles = ({
   isTabEditing,
 }: TabItemStylesParams): StyleObject => {
   const handleCursor = () => {
-    if (disabled) {
-      return 'not-allowed';
-    } else if (!isTabEditing && !isDragging) {
-      return 'grab';
-    } else if (!isTabEditing && isDragging) {
-      return 'grabbing';
-    }
+    if (disabled) return 'not-allowed';
+    if (!isTabEditing && !isDragging) return 'grab';
+    if (!isTabEditing && isDragging) return 'grabbing';
     return 'default';
   };
   return {
