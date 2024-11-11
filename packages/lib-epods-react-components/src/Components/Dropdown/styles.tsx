@@ -394,5 +394,6 @@ export const OptionLabel = styled('span', () => {
     whiteSpace: 'nowrap',
     overflow: 'hidden',
     textOverflow: 'ellipsis',
+    paddingLeft: '4px',
   };
 });
