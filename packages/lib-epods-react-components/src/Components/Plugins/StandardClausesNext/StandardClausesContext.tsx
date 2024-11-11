@@ -1,15 +1,16 @@
 import DOMPurify from 'dompurify';
 import React, { useMemo, useState } from 'react';
 import meta from '../../../meta-data.json';
-import { StyleObject, useStyletron } from '../../../Themes';
+import { useStyletron } from '../../../Themes';
 import { Button } from '../../Button';
 import { Checkbox } from '../../Checkbox';
 import { DialogFooter } from '../../Dialog';
 import { Input } from '../../Input';
 import { StatefulPanel } from '../../Panel';
-import { StandardClausesContentPropsNext } from './types';
-import { useClauseSearch } from '../StandardClauses/useClauseSearch';
+import { mimicTextArea } from '../StandardClauses/styles';
 import { StandardClauseItems } from '../StandardClauses/types';
+import { useClauseSearch } from '../StandardClauses/useClauseSearch';
+import { StandardClausesContentPropsNext } from './types';
 
 export const StandardClausesContent = ({
   handleClose,
@@ -18,17 +19,6 @@ export const StandardClausesContent = ({
 }: StandardClausesContentPropsNext) => {
   const CLAUSES_SEPARATOR = '</br></br>'; // Double to add a line between clauses
   const CLAUSE_PLACEHOLDER = 'Select standard clauses from list';
-  const TEXT_AREA_STYLES: StyleObject = {
-    backgroundColor: 'var(--epods--textarea-background-color-readonly)',
-    borderColor: 'var(--epods--textarea-border-color-readonly)',
-    borderRadius: 'var(--epods--border-radius)',
-    borderStyle: 'solid',
-    borderWidth: 'var(--epods--textarea-border-width)',
-    color: 'var(--epods--textarea-text-color-disabled)',
-    flexGrow: 1,
-    overflow: 'auto',
-    padding: 'var(--epods--textarea-default-padding-horizontal) var(--epods--textarea-default-padding-vertical)',
-  };
 
   const [text, setText] = useState<string>('');
   const [checkedClauses, setCheckedClauses] = useState<{ [key: string]: string }>({});
@@ -122,7 +112,7 @@ export const StandardClausesContent = ({
         </div>
         <div
           data-epo={`epo-textarea-${meta.version}`}
-          className={css({ ...TEXT_AREA_STYLES, height: 'var(--epods--standard-clauses-textarea-section-height)' })}
+          className={css({ ...mimicTextArea, height: 'var(--epods--standard-clauses-textarea-section-height)' })}
           dangerouslySetInnerHTML={{
             __html: sanitizedText || CLAUSE_PLACEHOLDER,
           }}
@@ -130,11 +120,11 @@ export const StandardClausesContent = ({
         <DialogFooter id="standard-clause-dialog">
           <div className="w-100 d-flex justify-content-between">
             <Button className="mr-s" onClick={handleClose} theme="tertiary">
-              {'Close'}
+              Close
             </Button>
             <div>
               <Button className="mr-s" onClick={handleSaveText} theme="secondary" disabled={!text}>
-                {'Insert clause'}
+                Insert clause
               </Button>
               <Button
                 id="standard-clause-insertBtn"
@@ -144,7 +134,7 @@ export const StandardClausesContent = ({
                 }}
                 disabled={!text}
               >
-                {'Insert clause and close'}
+                Insert clause and close
               </Button>
             </div>
           </div>

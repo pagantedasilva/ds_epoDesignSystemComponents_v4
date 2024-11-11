@@ -1,4 +1,3 @@
-import { ReactNode } from 'react';
 import { StandardClause, StandardClauseItems } from '../StandardClauses/types';
 
 type StandardClausesContentPropsNext = Omit<StandardClausesDialogPropsNext, 'openModal' | 'mountNode'>;
@@ -8,7 +7,7 @@ type StandardClausesDialogPropsNext = {
   handleClose: () => void;
   handleSave: (text: string, clauses?: StandardClauseItems[]) => void;
   standardCauses: StandardClause[];
-  mountNode?: ReactNode;
+  mountNode?: HTMLElement;
 };
 
-export type { StandardClausesDialogPropsNext, StandardClausesContentPropsNext };
+export type { StandardClausesContentPropsNext, StandardClausesDialogPropsNext };
