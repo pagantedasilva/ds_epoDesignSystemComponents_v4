@@ -45,7 +45,7 @@ module.exports = {
   scenarios: [
     {
       label: 'with default mode',
-      url: baseUrl + 'iframe.html?id=navigation-stepper--playground-lite&args=&viewMode=story',
+      url: baseUrl + 'iframe.html?id=navigation-steps--playground-lite&args=&viewMode=story',
       hoverSelector: 'span.p-steps-number',
       selectors: ['#root'],
       postInteractionWait: 1000,
@@ -55,13 +55,14 @@ module.exports = {
     },
     {
       label: 'with custom icons',
-      url: baseUrl + 'iframe.html?id=navigation-stepper-patterns-custom-icons--custom-icons&args=&viewMode=story',
+      url: baseUrl + 'iframe.html?id=navigation-steps--icons&args=&viewMode=story',
       selectors: ['#root'],
       postInteractionWait: 1000,
       selectorExpansion: true,
       misMatchThreshold: 0.1,
       requireSameDimensions: true,
     },
+    // add other props
   ],
   paths: {
     bitmaps_reference: 'backstop_data/light_theme/stepper_test/bitmaps_reference',

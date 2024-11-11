@@ -40,6 +40,7 @@ const myDarkThemeSlider = require('./dark_theme/backstopSlider');
 const myDarkThemeSpinner = require('./dark_theme/backstopSpinner');
 const myDarkThemeSplitbutton = require('./dark_theme/backstopSplitbutton');
 const myDarkThemeTabs = require('./dark_theme/backstopTabs');
+const myDarkThemeTabsAdvanced = require('./dark_theme/backstopTabsAdvanced');
 const myDarkThemeTag = require('./dark_theme/backstopTag');
 const myDarkThemeTextarea = require('./dark_theme/backstopTextarea');
 const myDarkThemeToggle = require('./dark_theme/backstopToggle');
@@ -88,6 +89,7 @@ const myLightThemeSlider = require('./light_theme/backstopSlider');
 const myLightThemeSpinner = require('./light_theme/backstopSpinner');
 const myLightThemeSplitbutton = require('./light_theme/backstopSplitbutton');
 const myLightThemeTabs = require('./light_theme/backstopTabs');
+const myLightThemeTabsAdvanced = require('./light_theme/backstopTabsAdvanced');
 const myLightThemeTag = require('./light_theme/backstopTag');
 const myLightThemeTextarea = require('./light_theme/backstopTextarea');
 const myLightThemeToggle = require('./light_theme/backstopToggle');
@@ -162,6 +164,7 @@ var allScenarios = [].concat(
   getLabel(myDarkThemeSpinner.onReadyScript, myDarkThemeSpinner.scenarios, myDarkThemeSpinner.id),
   getLabel(myDarkThemeSplitbutton.onReadyScript, myDarkThemeSplitbutton.scenarios, myDarkThemeSplitbutton.id),
   getLabel(myDarkThemeTabs.onReadyScript, myDarkThemeTabs.scenarios, myDarkThemeTabs.id),
+  getLabel(myDarkThemeTabsAdvanced.onReadyScript, myDarkThemeTabsAdvanced.scenarios, myDarkThemeTabsAdvanced.id),
   getLabel(myDarkThemeTag.onReadyScript, myDarkThemeTag.scenarios, myDarkThemeTag.id),
   getLabel(myDarkThemeTextarea.onReadyScript, myDarkThemeTextarea.scenarios, myDarkThemeTextarea.id),
   getLabel(myDarkThemeToggle.onReadyScript, myDarkThemeToggle.scenarios, myDarkThemeToggle.id),
@@ -226,6 +229,7 @@ var allScenarios = [].concat(
   getLabel(myLightThemeSpinner.onReadyScript, myLightThemeSpinner.scenarios, myLightThemeSpinner.id),
   getLabel(myLightThemeSplitbutton.onReadyScript, myLightThemeSplitbutton.scenarios, myLightThemeSplitbutton.id),
   getLabel(myLightThemeTabs.onReadyScript, myLightThemeTabs.scenarios, myLightThemeTabs.id),
+  getLabel(myLightThemeTabsAdvanced.onReadyScript, myLightThemeTabsAdvanced.scenarios, myLightThemeTabsAdvanced.id),
   getLabel(myLightThemeTag.onReadyScript, myLightThemeTag.scenarios, myLightThemeTag.id),
   getLabel(myLightThemeTextarea.onReadyScript, myLightThemeTextarea.scenarios, myLightThemeTextarea.id),
   getLabel(myLightThemeToggle.onReadyScript, myLightThemeToggle.scenarios, myLightThemeToggle.id),
