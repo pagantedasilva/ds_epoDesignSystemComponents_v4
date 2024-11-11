@@ -47,6 +47,7 @@ export const overrides = (props: ISmartProps, setNodeRef, dragStyles = {}) => {
         return !props.hideHeader ? (
           <CloseIconComponent
             size="large"
+            tabIndex={props.isDraggable ? 1 : 0} // Needs 1 or it is not focusable with draggable header
             onClick={onClick}
             style={dialogCloseIconStyle(props.size)}
             disableClearTooltip={props.disableClearTooltip}

@@ -1,60 +1,38 @@
-import React from 'react';
-import meta from '../../../meta-data.json';
+import React, { FC, useCallback, useRef } from 'react';
 import { Dialog } from '../../Dialog';
 import { StandardClausesContent } from './StandardClausesContext';
 import { StandardClauseItems, StandardClausesDialogProps } from './types';
+import { dialogStyles } from './styles';
 
-export const StandardClausesDialog: React.FC<StandardClausesDialogProps> = ({
+export const StandardClausesDialog: FC<StandardClausesDialogProps> = ({
   openModal,
   handleClose,
   handleSave,
   standardCauses,
   mountNode,
 }) => {
-  const [isOpen, setIsOpen] = React.useState(false);
+  const spanRef = useRef<HTMLSpanElement>(null);
 
-  React.useEffect(() => {
-    setIsOpen(openModal);
-  }, [openModal]);
-
-  const onHandleSave = React.useCallback(
+  const onHandleSave = useCallback(
     (txt: string, clause?: StandardClauseItems) => {
       handleSave(txt, clause);
     },
     [handleSave]
   );
 
-  const spanRef = React.useRef(null);
-
   return (
-    <div data-epo={`epo-standard-clauses-${meta.version}`}>
+    <>
       <Dialog
         aria-label="" // We don't want aria-label on the Dialog
         data-testid="epods-standard-clauses-dialog"
-        isDraggable={true}
-        isOpen={isOpen}
+        isOpen={openModal}
         onClose={handleClose}
-        displayHeaderIcon={false}
         mountNode={mountNode || (spanRef.current as any)}
-        header={
-          <h3 className="text-bold m-0 p-m2 pb-s2" style={{ lineHeight: 'var(--epods--line-height-c6)' }}>
-            Standard Clauses
-          </h3>
-        }
+        hideHeader={true}
         overrides={{
           Dialog: {
             style: () => {
-              return {
-                margin: '8px',
-                minHeight: 'var(--epods--standard-clauses-min-height)',
-                minWidth: 'var(--epods--standard-clauses-min-width)',
-                overflow: 'auto',
-                padding: '0',
-                resize: 'both',
-                width: 'var(--epods--standard-clauses-min-width)',
-                display: 'flex',
-                flexDirection: 'column',
-              };
+              return dialogStyles;
             },
           },
         }}
@@ -66,6 +44,6 @@ export const StandardClausesDialog: React.FC<StandardClausesDialogProps> = ({
         />
       </Dialog>
       <span ref={spanRef}></span>
-    </div>
+    </>
   );
 };
