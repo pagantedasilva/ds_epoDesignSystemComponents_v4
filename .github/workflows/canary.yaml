@@ -29,6 +29,7 @@ on:
 
 jobs:
   build:
+    if: github.ref != 'refs/heads/develop'
     runs-on: web-default
     env:
       buildTool: npm
@@ -92,5 +93,5 @@ jobs:
           # NOTE: Remove or add steps depending on the specific needs of the canary
           build-config: |
             dir: "."
-            buildCmds: "npm i npx && git stash && npm run install-all && npm run build-prod && npm run test && npm run lerna-publish"
+            buildCmds: "npm i npx && git stash && npm run install-all && npm run lerna-canary"
           build-tool: ${{env.buildTool}}
