@@ -4,7 +4,7 @@ import { useStyletron } from 'baseui';
 import { TooltipProps } from '../Tooltip';
 import { paddingSize } from '../../Utilities/utils/Theming';
 import { commonTooltipInnerOverrides } from '../Tooltip/styles';
-import * as meta from '../../meta-data.json';
+import meta from '../../meta-data.json';
 
 const tooltipBaseStyle = (props: any) => {
   const { size = 'default' } = props;

@@ -3,7 +3,7 @@ import React from 'react';
 import { Steps } from 'primereact/steps';
 import { getBaseCustomProps } from '../../Utilities/types/SharedProps';
 import { IDummyProps } from './types';
-import * as meta from '../../meta-data.json';
+import meta from '../../meta-data.json';
 
 export const View = React.forwardRef((props: IDummyProps, ref: any) => {
   const { testId = 'epo-step', model, variant, ...rest } = props;

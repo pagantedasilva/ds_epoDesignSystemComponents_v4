@@ -7,7 +7,7 @@ import { ComponentWithAs } from '../../Utilities/types/As';
 import { StyletronComponent } from 'styletron-react';
 import { getBaseCustomProps } from '../../Utilities/types/SharedProps';
 import { StyledLinkAsButton, StyledElementWithCustomStyle } from './view';
-import * as meta from '../../meta-data.json';
+import meta from '../../meta-data.json';
 
 export type LinkProps = Omit<ISmartProps, 'css'>;
 

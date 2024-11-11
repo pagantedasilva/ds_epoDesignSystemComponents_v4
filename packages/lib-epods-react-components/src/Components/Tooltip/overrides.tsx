@@ -1,4 +1,4 @@
-import * as meta from '../../meta-data.json';
+import meta from '../../meta-data.json';
 import { TooltipProps } from './';
 import { commonTooltipArrowOverrides, commonTooltipBodyOverrides, commonTooltipInnerOverrides } from './styles';
 

@@ -7,7 +7,7 @@ import { Popover, StatefulPopover } from '../Popover';
 //import { ListItemStyle } from '../List/styles';
 import { TItem } from '../List/types';
 import { focusRingInset, focusRingNoGap } from '../../Themes/base/focusRing';
-import * as meta from '../../meta-data.json';
+import meta from '../../meta-data.json';
 import { UncontrolledPopover } from '../Popover/view';
 import { ArrowDirection, FocusManager } from '../../Lib/FocusManager';
 

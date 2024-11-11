@@ -5,7 +5,7 @@ import { languageProvider } from './i18n';
 import { FileUpload } from 'primereact/fileupload';
 import { getBaseCustomProps } from '../../Utilities/types/SharedProps';
 import { IDummyProps } from './types';
-import * as meta from '../../meta-data.json';
+import meta from '../../meta-data.json';
 
 const EmptyTemplate = ({ dragDropLabel, auto }: any) => {
   const [useCss] = useStyletron();

@@ -1,7 +1,7 @@
 import * as React from 'react';
 import debounce from 'lodash.debounce';
 
-import * as meta from '../../meta-data.json';
+import meta from '../../meta-data.json';
 import { useToggleDropdownButton, useResizeObserver } from './Hooks';
 import { IDummyProps, PriorityContainerState } from './types';
 import { reducer } from './utils';

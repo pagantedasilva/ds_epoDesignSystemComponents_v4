@@ -1,7 +1,7 @@
 import React from 'react';
 import { ISmartProps } from './types';
 import { View } from './view';
-import * as meta from '../../meta-data.json';
+import meta from '../../meta-data.json';
 
 export type SpinnerProps = Omit<ISmartProps, 'css'>;
 

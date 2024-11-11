@@ -5,7 +5,7 @@ import { getHTMLAttributes } from '../../../Utilities/utils/Funtions/data-aria-a
 import { ALL_STYLES } from '../../Checkbox/styles';
 import { focusRing } from '../../../Themes/base/focusRing';
 import { State, FormState, PseudoState } from '../../Checkbox/styles';
-import * as meta from '../../../meta-data.json';
+import meta from '../../../meta-data.json';
 
 export const BaseComponentStyling = (props: any) => ({
   Root: {

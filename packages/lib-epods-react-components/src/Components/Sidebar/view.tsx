@@ -3,7 +3,7 @@ import React, { useEffect } from 'react';
 import { StyletronComponent } from 'styletron-react';
 import { ArrowDirection, FocusManager } from '../../Lib/FocusManager';
 import { borderColor, borderWidth } from '../../Utilities/utils/Theming';
-import * as meta from '../../meta-data.json';
+import meta from '../../meta-data.json';
 import { MIcon } from '../Icon';
 import { STYLES } from './styles';
 import { IDummyProps } from './types';
@@ -66,8 +66,7 @@ export const CustomSidebar: React.FC<IDummyProps> = ({
      * Triggers the onIsCollapsedChange to listen the state externally
      */
     onIsCollapsedChange && onIsCollapsedChange(isCollapsed);
-    setFocusOnPinButton()
-
+    setFocusOnPinButton();
   };
 
   const onMouseEnter = (event: any) => {
@@ -100,7 +99,7 @@ export const CustomSidebar: React.FC<IDummyProps> = ({
         (expandButtonElement.childNodes[0] as HTMLElement).focus();
       }
     }
-  }
+  };
 
   const isInitialRender = React.useRef(true);
 

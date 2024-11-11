@@ -264,7 +264,6 @@ export const Range = (args: IPropTypes) => {
 
   const ref = React.useRef();
   const myOnChange = ({ date }: any) => {
-    console.log('date', date);
     setValue(Array.isArray(date) ? date : [date]);
   };
 

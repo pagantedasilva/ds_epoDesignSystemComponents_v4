@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { useStyletron } from '../../Themes';
-import * as meta from '../../meta-data.json';
+import meta from '../../meta-data.json';
 import { MIcon, NoIcon } from '../Icon';
 import { Button } from '../Button';
 import { StatefulPopover } from '../Popover';

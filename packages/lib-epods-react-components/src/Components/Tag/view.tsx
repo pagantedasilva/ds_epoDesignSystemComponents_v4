@@ -6,7 +6,7 @@ import { getHTMLAttributes } from '../../Utilities/utils/Funtions/data-aria-attr
 import { useStyletron } from '../../Themes';
 import { mergeOverrides } from 'baseui';
 import { Theme } from '../../Themes/themeProvider/ThemeProvider';
-import * as meta from '../../meta-data.json';
+import meta from '../../meta-data.json';
 
 export const View = React.forwardRef((props: IDummyProps, ref: any) => {
   const [, theme]: [any, typeof Theme] = useStyletron();

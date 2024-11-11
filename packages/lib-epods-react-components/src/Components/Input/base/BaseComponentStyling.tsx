@@ -13,7 +13,7 @@ import {
   InputColorStyle,
 } from '../styles';
 import { CloseIconComponent } from '../../../Utilities/utils/Theming';
-import * as meta from '../../../meta-data.json';
+import meta from '../../../meta-data.json';
 import { InputProps as BaseUIInputProps } from 'baseui/input';
 
 export const BaseComponentStyling = (props: BaseUIInputProps = {}) => {
@@ -23,9 +23,9 @@ export const BaseComponentStyling = (props: BaseUIInputProps = {}) => {
 
   return {
     Root: {
-      style: ({ $theme, $isFocused, $error, $positive }: any) => {
+      style: ({ $isFocused, $error, $positive }: any) => {
         return {
-          ...InputBaseFontStyle($theme, props),
+          ...InputBaseFontStyle(props),
           ...InputBaseStyle(props, $isFocused),
           ...InputEpoCustoms($isFocused, $error, $positive, warning, props),
         };
@@ -45,9 +45,9 @@ export const BaseComponentStyling = (props: BaseUIInputProps = {}) => {
       },
     },
     Input: {
-      style: ({ $theme }: any) => {
+      style: () => {
         return {
-          ...InputBaseFontStyle($theme, props),
+          ...InputBaseFontStyle(props),
           ...InputSpacing(props),
           ...InputDisabledStyle(props),
           ...InputColorStyle(props),
@@ -91,7 +91,7 @@ export const BaseComponentStyling = (props: BaseUIInputProps = {}) => {
       },
     },
     EndEnhancer: {
-      style: ({ $theme }: any) => {
+      style: () => {
         return {
           ...IconAfterInputStyles(),
           backgroundColor: 'transparent',
@@ -99,7 +99,7 @@ export const BaseComponentStyling = (props: BaseUIInputProps = {}) => {
       },
     },
     StartEnhancer: {
-      style: ({ $theme }: any) => {
+      style: () => {
         return {
           ...IconBeforeInputStyles(),
           backgroundColor: 'transparent',
