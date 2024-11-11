@@ -6,7 +6,7 @@ import { useResizeDetector } from 'react-resize-detector';
 import { useStyletron } from '../../Themes';
 import { DndList } from './viewDndList';
 import { NewTabButton } from './viewNewTabButton';
-import * as meta from '../../meta-data.json';
+import meta from '../../meta-data.json';
 import {
   NAVIGATION_ACTIVE,
   NAVIGATION_DISABLED,

@@ -1,6 +1,6 @@
 import React from 'react';
 import { marginSize, paddingSize } from '../../../Utilities/utils/Theming';
-import * as meta from '../../../meta-data.json';
+import meta from '../../../meta-data.json';
 import { getBaseCustomProps } from '../../../Utilities/types/SharedProps';
 import { TooltipProps } from '../index';
 

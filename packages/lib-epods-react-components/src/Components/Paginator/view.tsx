@@ -2,7 +2,7 @@ import React from 'react';
 import { IDummyProps } from './types';
 import { Paginator } from 'primereact/paginator';
 import { getPaginatorTemplate } from './templates';
-import * as meta from '../../meta-data.json';
+import meta from '../../meta-data.json';
 
 export const View = (props: IDummyProps) => {
   const { onPageChange, paginatorTemplate, rootref, ...rest } = props;

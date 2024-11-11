@@ -2,7 +2,7 @@ import React, { useContext } from 'react';
 import { TabsContext } from '.';
 import { useStyletron } from 'baseui';
 import { Button } from '../Button';
-import * as meta from '../../meta-data.json';
+import meta from '../../meta-data.json';
 
 const linkTestId = 'add-new-session';
 

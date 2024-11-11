@@ -5,7 +5,7 @@ import { Checkbox } from '../Checkbox';
 import { StatefulMenu } from 'baseui/menu';
 import { IDummyProps, TItem } from './types';
 import { MIcon, NoIcon } from '../Icon';
-import * as meta from '../../meta-data.json';
+import meta from '../../meta-data.json';
 import { focusRing } from '../../Themes/base/focusRing';
 import { borderColor, borderRadius, borderWidth } from '../../Utilities/utils/Theming';
 import { Button } from '../Button';
@@ -98,11 +98,11 @@ export const RenderBasicItemsList = (item: TItem & { size: any; isCustom: boolea
                         overflow: 'hidden',
                         whiteSpace: 'nowrap',
                         width: '100%',
-                        flexGrow: '1'
+                        flexGrow: '1',
                       }
                     : {
-                      flexGrow: '1'
-                    }
+                        flexGrow: '1',
+                      }
                 }
               >
                 {item.label}

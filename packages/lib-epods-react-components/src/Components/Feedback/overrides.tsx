@@ -3,7 +3,7 @@ import { snackbarBaseStyle } from './styles';
 import { getHTMLAttributes } from '../../Utilities/utils/Funtions/data-aria-attrs';
 import { getBaseCustomProps } from '../../Utilities/types/SharedProps';
 import { CloseButtonComponent } from '../../Utilities/utils/CloseButtonComponent';
-import * as meta from '../../meta-data.json';
+import meta from '../../meta-data.json';
 
 export const overrides = (props: any) => {
   const HTMLAttrs = getHTMLAttributes(props);

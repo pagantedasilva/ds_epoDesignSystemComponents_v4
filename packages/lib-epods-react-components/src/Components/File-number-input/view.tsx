@@ -3,7 +3,7 @@ import React, { useState, useEffect, useRef, useImperativeHandle, FocusEvent } f
 import { PLACEMENT } from 'baseui/popover';
 const Highlighter = require('react-highlight-words');
 
-import * as meta from '../../meta-data.json';
+import meta from '../../meta-data.json';
 
 import { useStyletron } from '../../Themes';
 import { Popover } from '../Popover';

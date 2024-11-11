@@ -1,4 +1,4 @@
-import * as meta from '../../../meta-data.json';
+import meta from '../../../meta-data.json';
 import React from 'react';
 
 export const BaseComponentStyling = (props: any) => ({

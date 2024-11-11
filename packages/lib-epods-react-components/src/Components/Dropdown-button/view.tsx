@@ -8,7 +8,7 @@ import { useStyletron } from 'baseui';
 import { Popover } from '../Popover';
 import { mergeOverrides } from 'baseui';
 
-import * as meta from '../../meta-data.json';
+import meta from '../../meta-data.json';
 
 export const View = React.forwardRef((props: IDummyProps, ref: any) => {
   const {
@@ -71,7 +71,7 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
       case 'ArrowDown':
         e.preventDefault();
         setOpen(true);
-        onOpenCallback && onOpenCallback()
+        onOpenCallback && onOpenCallback();
         break;
     }
     onKeyDown && onKeyDown(e);

@@ -1,4 +1,4 @@
-import * as meta from '../../../meta-data.json';
+import meta from '../../../meta-data.json';
 import React from 'react';
 import { borderRadius, paddingSize } from '../../../Utilities/utils/Theming';
 
