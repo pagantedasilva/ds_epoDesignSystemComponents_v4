@@ -1,5 +1,5 @@
 import React from 'react';
-import { render, screen, cleanup } from '@testing-library/react';
+import { render, screen, cleanup, fireEvent } from '@testing-library/react';
 import { axe, toHaveNoViolations } from 'jest-axe';
 
 import { Dialog } from '..';
@@ -46,5 +46,34 @@ describe('Dialog component', () => {
   test('is rendered with clear base icon', () => {
     const { container } = render(<DialogWithThemeDefault />);
     expect(container.querySelector('.icon-close')).toBeInTheDocument();
+  });
+
+  test("header's icon is not displayed", () => {
+    const DialogWithTheme = wrappedWithTheme(
+      <Dialog icon="chat" kind="neutral" isOpen data-testid="epo-dialog" displayHeaderIcon={false} header="Test header">
+        <p>Dialog body text</p>
+      </Dialog>
+    );
+    const { container } = render(<DialogWithTheme />);
+
+    expect(container.querySelector('.icon-chat_bubble')).not.toBeInTheDocument();
+  });
+
+  test('contains draggable div', () => {
+    const DialogWithTheme = wrappedWithTheme(
+      <Dialog
+        icon="chat"
+        kind="neutral"
+        isOpen
+        data-testid="epo-dialog"
+        isDraggable={true}
+        header={<div>Test header</div>}
+      >
+        <p>Dialog body text</p>
+      </Dialog>
+    );
+    render(<DialogWithTheme />);
+    const draggableElement = screen.getByTestId('draggable-dialog');
+    expect(draggableElement).toBeInTheDocument();
   });
 });
