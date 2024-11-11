@@ -40,7 +40,6 @@ export const barrel = {
     'src/Components/Spinner/index.tsx',
     'src/Components/Tab/index.tsx',
     'src/Components/Tabs/index.tsx',
-    'src/Components/TabsAdvanced/index.tsx',
     'src/Components/Tag/index.tsx',
     'src/Components/Textarea/index.tsx',
     'src/Components/Toggle/index.tsx',
