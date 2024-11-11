@@ -1,6 +1,5 @@
 import React from 'react';
 import { render } from '@testing-library/react';
-import '@testing-library/jest-dom/extend-expect';
 import { ButtonSection, AcceptButton, RejectButton } from '../cookieLayerSubcomponents';
 
 describe('CookieLayer Subcomponents', () => {
@@ -30,5 +29,4 @@ describe('CookieLayer Subcomponents', () => {
     );
     expect(getByText('Reject Button')).toBeInTheDocument();
   });
-
 });
