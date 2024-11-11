@@ -14,6 +14,7 @@ export const barrel = {
     'src/Components/Checkbox/index.tsx',
     'src/Components/Column/index.tsx',
     'src/Components/Column-group/index.tsx',
+    'src/Components/Combobox/index.tsx',
     'src/Components/Row/index.tsx',
     'src/Components/Contextmenu/index.tsx',
     'src/Components/Data-table/index.tsx',

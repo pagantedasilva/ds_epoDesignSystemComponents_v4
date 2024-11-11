@@ -13,6 +13,7 @@ export default {
     onClick: { table: { category: 'Events' }, action: 'onClick' },
   },
   parameters: {
+    experimental: true,
     docs: {
       source: {
         type: 'code',

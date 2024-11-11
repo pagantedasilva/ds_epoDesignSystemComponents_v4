@@ -143,11 +143,13 @@ export const MainButtonOption = React.forwardRef(
       onClick,
       actionsOnSelected,
       iconAfter,
+      iconBefore,
       showCheckbox,
       signal,
       size,
       selectedPath,
       childItems,
+      className,
       ...rest
     }: any,
     ref: any
@@ -171,9 +173,10 @@ export const MainButtonOption = React.forwardRef(
           //onToggle && onToggle(id)
           onClick && onClick(e);
         }}
-        className={css({ ...mainButtonStyle(disabled, signal, size), ...isGroupLabel })}
+        className={className + ' ' + css({ ...mainButtonStyle(disabled, signal, size), ...isGroupLabel })}
         {...rest}
       >
+        {iconBefore && <MIcon icon={iconBefore} />}
         {showCheckbox && <Checkbox checked={isSelected} disabled={disabled} className="mr-s2" />}
         {icon && <div className={css({ flexShrink: 0, display: 'flex' })}>{enhancer}</div>}
         <div className="w-100 text-left">

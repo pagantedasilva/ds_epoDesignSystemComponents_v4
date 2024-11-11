@@ -3,12 +3,13 @@ import React from 'react';
 import { Panel } from '../../Panel';
 
 export default {
-  title: 'Experimental/Accordion/Stateless',
+  title: 'Navigation/Accordion/Stateless',
   component: StatelessAccordion,
   argTypes: {
     accordion: { table: { category: 'Layout' }, control: { type: 'boolean' } },
   },
   parameters: {
+    nonstable: true,
     docs: {
       description: {
         component: '',

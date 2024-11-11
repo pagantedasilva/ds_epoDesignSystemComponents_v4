@@ -34,20 +34,17 @@ export const argTypes = {
     table: { category: 'Content', type: 'select' },
     control: { type: 'select', options: ['circle', 'square', 'decorated-square', 'decorated-circle'] },
     defaultValue: 'decorated-square',
-    type: { summary: ['circle', 'square', 'decorated-square', 'decorated-circle'] },
   },
   placement: {
     description: 'Defines the position of the component',
     table: { category: 'Content', type: 'select' },
     control: { type: 'select', options: ['left', 'center'] },
     defaultValue: 'left',
-    type: { summary: ['left', 'center'] },
   },
   size: {
     description: 'Defines the position of the component',
     table: { category: 'Content', type: 'select' },
     control: { type: 'select', options: ['default', 'large'] },
     defaultValue: 'default',
-    type: { summary: ['default', 'large'] },
   },
 };

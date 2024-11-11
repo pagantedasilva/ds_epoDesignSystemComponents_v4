@@ -9,6 +9,7 @@ export default {
   component: ColumnVisibilityToggleTable,
   argTypes: {},
   parameters: {
+    poc: true,
     actions: {},
     docs: {
       description: {

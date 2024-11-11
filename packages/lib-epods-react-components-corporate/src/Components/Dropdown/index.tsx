@@ -27,7 +27,11 @@ export const Dropdown = React.forwardRef((props: DropdownProps, ref) => {
       searchable={false}
       error={error}
       onChange={(params) => onChangeHandler(params)}
-      overrides={overrides ? mergeOverrides(customOverrides(props), overrides as any) : customOverrides(props)}
+      overrides={
+        overrides
+          ? mergeOverrides(customOverrides({ ...props, size }), overrides as any)
+          : customOverrides({ ...props, size })
+      }
       getOptionLabel={(params) => {
         const { option, optionState } = params;
         const morePaddingLeft = optionState.$selected

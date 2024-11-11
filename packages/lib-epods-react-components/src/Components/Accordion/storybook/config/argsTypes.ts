@@ -66,9 +66,6 @@ export const argsTypes = {
   },
   size: {
     description: 'Defines the size of the component',
-    type: {
-      required: false,
-    },
     options: ['mini', 'compact', 'default', 'large'],
     control: {
       type: 'select',
