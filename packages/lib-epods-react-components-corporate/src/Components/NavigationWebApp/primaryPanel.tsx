@@ -12,7 +12,8 @@ export const PrimaryPanel = (args) => {
 
   return (
     <>
-      <div ref={parentRef}>
+      <div ref={parentRef}
+      >
         {navigationTree.map((item, index) => (
           <NavigationItem
             key={index}

@@ -8,40 +8,51 @@ import { ArrowDirection, FocusManager } from '@epo/epods-react-components/lib/Li
 export const SecondaryPanel = (args) => {
   const { submenu, handleItemClick, handleBackClick, showBackButton } = args;
   const [css]: any = useStyletron();
-	const { handleKeyDown, parentRef, focusFirst } = useSimpleFocusManager({ xaxisarrows: false });
+
+  const navigableItems = showBackButton ? ['back', ...submenu] : submenu;
+  
+  const { handleKeyDown, parentRef, focusFirst } = useSimpleFocusManager({ xaxisarrows: false });
 
   React.useEffect(() => {
-    if (submenu.length > 0) {
+    if (navigableItems.length > 0) {
       focusFirst()
     }
-  }, [submenu])
+  }, [navigableItems])
 
   return (
-    <>
     <div ref={parentRef}>
-         {showBackButton &&  <NavigationItem icon="arrow_back" isExpanded theme="secondary" handleClick={handleBackClick} style={{display:showBackButton ? 'flex' : 'none'}}>
-            Back
-          </NavigationItem>}
+      {showBackButton && (
+        <NavigationItem 
+          icon="arrow_back" 
+          isExpanded 
+          theme="secondary" 
+          handleClick={handleBackClick}
+          onKeyDown={(e) => {
+            handleKeyDown(e, 0, navigableItems.length);
+          }}
+          data-kb-key={0}
+        >
+          Back
+        </NavigationItem>
+      )}
 
-        {submenu.map((item, index) => {
-          return  (
-          <NavigationItem
-            key={index}
-            isExpanded={true}
-            icon={item.icon}
-            badge={item.badge}
-            hasChevron={Array.isArray(item.children) && item.children.length > 0}
-            handleClick={() => handleItemClick(item)}
-            onKeyDown={(e) => {
-              handleKeyDown(e, index, submenu.length);
-            }}
-            data-kb-key={index}
-            item={item}
-          >
-            {item.label}
-          </NavigationItem>
-        )})}
-      </div>
-    </>
+      {submenu.map((item, index) => (
+        <NavigationItem
+          key={index}
+          isExpanded={true}
+          icon={item.icon}
+          badge={item.badge}
+          hasChevron={Array.isArray(item.children) && item.children.length > 0}
+          handleClick={() => handleItemClick(item)}
+          onKeyDown={(e) => {
+            handleKeyDown(e, showBackButton ? index + 1 : index, navigableItems.length);
+          }}
+          data-kb-key={showBackButton ? index + 1 : index}
+          item={item}
+        >
+          {item.label}
+        </NavigationItem>
+      ))}
+    </div>
   );
 };
