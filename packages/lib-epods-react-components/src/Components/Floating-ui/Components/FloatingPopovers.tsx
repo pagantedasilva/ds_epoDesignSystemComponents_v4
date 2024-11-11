@@ -28,6 +28,7 @@ import {
 
 import { useStyletron } from 'styletron-react';
 import { PopoverListItem } from './PopoverListItem';
+import { MenuItemProps } from '../types';
 
 const hoverFocusLiCss = {
   border: 'var(--epods--list-item-hover-border)',
@@ -243,13 +244,7 @@ export const MenuComponent = React.forwardRef<HTMLButtonElement, MenuProps & Rea
   }
 );
 
-// TODO: Simplify label and icon as they are inside item object
-interface MenuItemProps {
-  item?: any;
-  label: string;
-  disabled?: boolean;
-  icon: string;
-}
+
 
 export const MenuItem = React.forwardRef<
   HTMLButtonElement,
