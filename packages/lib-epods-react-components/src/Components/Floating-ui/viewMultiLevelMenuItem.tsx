@@ -51,6 +51,11 @@ export const MultiLevelMenuItem = React.forwardRef<HTMLButtonElement, MultiLevel
     const item = useListItem();
 
     const isNested = (parentId !== null);
+
+    const {
+      useFloatingOverrides = {},
+    } = overrides ?? {};
+
     const { floatingStyles, refs, context: floatingContext } = useFloating<HTMLButtonElement>({
       nodeId,
       open: isOpen,
@@ -59,7 +64,7 @@ export const MultiLevelMenuItem = React.forwardRef<HTMLButtonElement, MultiLevel
       placement: isNested ? 'right-start' : 'bottom-start',
       middleware: [offset({ mainAxis: isNested ? 0 : 4, alignmentAxis: isNested ? -4 : 0 }), flip(), shift()],
       whileElementsMounted: autoUpdate,
-      // ...useFloatingOverrides,
+      ...useFloatingOverrides,
     });
 
     const {
@@ -223,7 +228,7 @@ export const MultiLevelMenuItem = React.forwardRef<HTMLButtonElement, MultiLevel
         </div>
         <FloatingList elementsRef={elementsRef} labelsRef={labelsRef}>
           {isOpen && (
-            <FloatingPortal>
+            <FloatingPortal >
               <FloatingFocusManager
                 context={floatingContext}
                 modal={false}
