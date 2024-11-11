@@ -47,7 +47,7 @@ exports[`CarouselNavigator component is rendered 1`] = `
           <span
             class=""
           >
-            3
+            2
           </span>
         </div>
         <div
@@ -73,7 +73,7 @@ exports[`CarouselNavigator component is rendered 1`] = `
           <span
             class=""
           >
-            4
+            3
           </span>
         </div>
         <div
@@ -99,7 +99,7 @@ exports[`CarouselNavigator component is rendered 1`] = `
           <span
             class=""
           >
-            5
+            4
           </span>
         </div>
         <div
@@ -125,7 +125,7 @@ exports[`CarouselNavigator component is rendered 1`] = `
           <span
             class=""
           >
-            6
+            5
           </span>
         </div>
         <div
@@ -151,7 +151,7 @@ exports[`CarouselNavigator component is rendered 1`] = `
           <span
             class=""
           >
-            7
+            6
           </span>
         </div>
         <div
@@ -177,7 +177,7 @@ exports[`CarouselNavigator component is rendered 1`] = `
           <span
             class=""
           >
-            8
+            7
           </span>
         </div>
         <div
