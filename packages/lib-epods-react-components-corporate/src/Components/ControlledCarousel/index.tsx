@@ -3,7 +3,6 @@ import { PrimeCarousel } from '../Carousel';
 import { CarouselNavigator } from '../CarouselNavigator';
 import { useStyletron } from '@epo/epods-react-components';
 import { primeCarouselStyles, carouselNavigatorStyles } from './styles';
-import { usePrevious } from '@epo/epods-react-components/lib/Components/Treeview/TreeView/utils';
 import { Button } from '../Button';
 
 export interface ControlledCarouselProps {
