@@ -1,8 +1,8 @@
 @import '../../../../abstracts/meta-data';
 @import '../../../../abstracts/breakpoints';
 
-@import 'applicationNumber';
 @import 'appSwitcher';
+@import 'applicationNumber';
 @import 'avatar';
 @import 'badge';
 @import 'breadcrumbs';
@@ -19,8 +19,10 @@
 @import 'dropdownButton';
 @import 'editor';
 @import 'feedback';
+@import 'file-number-input';
 @import 'formcontrol';
 @import 'header';
+@import 'header-neutral';
 @import 'input';
 @import 'link';
 @import 'list';
@@ -29,10 +31,12 @@
 @import 'popover';
 @import 'progressbar';
 @import 'role-indicator';
+@import 'sideCanvas';
 @import 'sidebar';
 @import 'skeleton';
 @import 'slider';
 @import 'spinner';
+@import 'standard-clauses';
 @import 'tab-custom';
 @import 'tabs';
 @import 'tag';
@@ -40,9 +44,6 @@
 @import 'toggle';
 @import 'toolbar';
 @import 'tooltip';
-@import 'file-number-input';
-@import 'header-neutral';
-@import 'sideCanvas';
 
 // Corporate
 @import 'searchfield';

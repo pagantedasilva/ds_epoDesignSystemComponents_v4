@@ -52,7 +52,7 @@
     "test": "jest --coverage --verbose --env=jsdom --passWithNoTests --no-watchman --maxWorkers=5 --coverage",
     "test-u": "npm test -- -u",
     "test:single": "npm_config_testname=$npm_config_testname jest \"$npm_config_testname*.test.tsx\" --verbose --env=jsdom --passWithNoTests",
-    "test:snapshot": "jest --coverage --env=jsdom --passWithNoTests --no-watchman --maxWorkers=5 --updateSnapshot",
+    "test:snapshot": "jest --coverage --env=jsdom --passWithNoTests --no-watchman --updateSnapshot",
     "test:watch": "jest --coverage --env=jsdom --passWithNoTests --watch",
     "storybook": "start-storybook",
     "storybook-docs": "start-storybook  --docs",

@@ -19,8 +19,12 @@ export const View = React.forwardRef((props: EpoType, ref: any) => {
     value,
     readOnly,
     disabled,
+    icon = 'calendar_today',
+    iconPosition = 'before',
+    range = false,
     ...rest
   } = props;
+
   const HTMLAttrs = getHTMLAttributes(props);
   let InputOverrides = { ...overrides?.Input };
   let localOverrides = overrides;
@@ -50,8 +54,8 @@ export const View = React.forwardRef((props: EpoType, ref: any) => {
         value={value}
         clearable={!!(clearable && value)}
         disabled={readOnly ? true : disabled}
+        range={range}
       />
-      {formatString}
     </>
   );
 });

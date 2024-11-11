@@ -1,13 +1,35 @@
-import React from 'react';
+import { DndContext, useDraggable } from '@dnd-kit/core';
+import { Coordinates } from '@dnd-kit/utilities';
+import { mergeOverrides } from 'baseui';
 import { Modal } from 'baseui/modal';
-import { IDummyProps } from './types';
-import { overrides as customOverrides } from './overrides';
+import React, { useCallback, useMemo, useRef, useState } from 'react';
 import { styled, useStyletron } from '../../Themes';
 import { MIcon } from '../Icon';
+import { overrides as customOverrides } from './overrides';
 import { dialogHeaderIconStyles, dialogHeaderTextStyles } from './styles';
-import { mergeOverrides } from 'baseui';
+import { IDummyProps } from './types';
+import { focusRingInset } from '../../Themes/base/focusRing';
 
 export const View = React.forwardRef((props: IDummyProps, ref: any) => {
+  const myRef = useRef<any>();
+  const [{ x, y }, setCoordinates] = useState<Coordinates>({ x: 0, y: 0 });
+
+  const handleDragEnd = useCallback(({ delta }) => {
+    setCoordinates(({ x, y }) => ({
+      x: x + delta.x,
+      y: y + delta.y,
+    }));
+  }, []);
+
+  return (
+    <DndContext onDragEnd={handleDragEnd}>
+      <DialogComponent {...props} ref={ref} myRef={myRef} top={y} left={x} />
+      <span ref={myRef}></span>
+    </DndContext>
+  );
+});
+
+const DialogComponent = React.forwardRef((props: IDummyProps & { top: number; left: number; myRef: any }, ref: any) => {
   const {
     kind = 'neutral',
     icon,
@@ -15,10 +37,16 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
     overrides,
     size,
     layout,
+    isDraggable = false,
     displayHeaderIcon = true,
+    top,
+    left,
+    myRef,
     ...rest
   } = props;
+
   const [css]: any = useStyletron();
+
   const iconColor: any = {
     info: 'var(--epods--color-signal-info-icon)',
     positive: 'var(--epods--color-signal-success-icon)',
@@ -40,46 +68,62 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
     default: 'chat_bubble',
   };
 
-  const myRef = React.useRef<any>();
+  const { attributes, listeners, setNodeRef, transform, isDragging } = useDraggable({
+    id: 'draggable-dialog',
+  });
 
-  const DialogComponent = () => {
-    return (
-      <div>
-        <Modal
-          {...rest}
-          size={layout}
-          ref={ref}
-          overrides={overrides ? mergeOverrides(customOverrides(props), overrides as any) : customOverrides(props)}
-          unstable_ModalBackdropScroll={true}
-          mountNode={props.mountNode || myRef.current}
-        >
-          {!props.hideHeader && (
-            <DialogHeader>
-              {displayHeaderIcon && (
-                <div className={css(dialogHeaderIconStyles(size))}>
-                  {icon && typeof icon == 'string' ? (
-                    <MIcon icon={icon} size={'var(--epods--dialog-header-icon-size)'} color={iconColor[kind]} />
-                  ) : (
-                    icon
-                  )}
-                  {!icon && (
-                    <MIcon icon={_icon[kind]} size={'var(--epods--dialog-header-icon-size)'} color={iconColor[kind]} />
-                  )}
-                </div>
-              )}
-              <div className={css(dialogHeaderTextStyles(props))}>{props.header}</div>
-            </DialogHeader>
+  const dragStyles = useMemo(
+    () => ({
+      transform: `translate3d(${left + (transform?.x ?? 0)}px, ${top + (transform?.y ?? 0)}px, 0)`,
+      position: 'fixed',
+    }),
+    [top, left, transform, isDragging]
+  );
+
+  const Header = () => (
+    <DialogHeader>
+      {displayHeaderIcon && (
+        <div className={css(dialogHeaderIconStyles(size))}>
+          {icon && typeof icon == 'string' ? (
+            <MIcon icon={icon} size={'var(--epods--dialog-header-icon-size)'} color={iconColor[kind]} />
+          ) : (
+            icon
           )}
-          {props.children}
-        </Modal>
-      </div>
-    );
-  };
+          {!icon && <MIcon icon={_icon[kind]} size={'var(--epods--dialog-header-icon-size)'} color={iconColor[kind]} />}
+        </div>
+      )}
+      <div className={css(dialogHeaderTextStyles(props))}>{props.header}</div>
+    </DialogHeader>
+  );
+
   return (
-    <>
-      <DialogComponent />
-      <span ref={myRef}></span>
-    </>
+    <Modal
+      {...rest}
+      size={layout}
+      ref={ref}
+      overrides={
+        overrides
+          ? mergeOverrides(customOverrides(props, setNodeRef, dragStyles), overrides as any)
+          : customOverrides(props, setNodeRef, dragStyles)
+      }
+      unstable_ModalBackdropScroll={true}
+      mountNode={props.mountNode || myRef.current}
+    >
+      {!props.hideHeader &&
+        (isDraggable ? (
+          <div
+            {...listeners}
+            {...attributes}
+            className={css({ cursor: 'move', ':focus': { ...focusRingInset } })}
+            data-testid="draggable-dialog"
+          >
+            <Header />
+          </div>
+        ) : (
+          <Header />
+        ))}
+      {props.children}
+    </Modal>
   );
 });
 

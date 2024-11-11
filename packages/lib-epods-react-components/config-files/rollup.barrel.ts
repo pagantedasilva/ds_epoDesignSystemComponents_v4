@@ -94,6 +94,7 @@ export const barrel = {
     // 'src/Components/Editor/index.tsx',
     'src/Components/Plugins/StandardClauses/index.ts',
     'src/Components/ItemList/index.tsx',
+    'src/Components/Combobox/index.tsx',
 
     // OTHERS
     'src/Components/SidebarLegacy/index.tsx',

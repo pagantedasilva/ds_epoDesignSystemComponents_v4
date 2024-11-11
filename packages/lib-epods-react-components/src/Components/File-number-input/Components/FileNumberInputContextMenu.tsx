@@ -14,6 +14,7 @@ import { borderRadius } from '../../../Utilities/utils/Theming';
 import { cssStyleBySize, itemFileNumberInputStyling } from '../styles';
 import { LayerTooltip } from '../../Layer';
 import { SIZE as ButtonSizeType } from '../../Button/types';
+import { focusRingNoGap } from '../../../Themes/base/focusRing';
 
 const FileNumberInputContextMenu = forwardRef((props: { items: any; size: string; disabled: boolean }, ref) => {
   const popoverRef = React.useRef<any>(null);
@@ -68,11 +69,45 @@ const FileNumberInputContextMenu = forwardRef((props: { items: any; size: string
     setIsContextMenuOpen(!isContextMenuOpen);
     setHighlightedIndex(0);
     setEnabledHighlightedIndex(0);
+
+    setTimeout(() => {
+      const popoverElement = popoverRef.current as HTMLSpanElement;
+      const listElement = popoverElement.querySelector('ul') as HTMLUListElement;
+
+      if (listElement) {
+        listElement.focus();
+      }
+    }, 200);
   };
+
+  const onSelect = (event) => {
+    const target = event.target as HTMLLIElement;
+    const dataIdAtribute = target.getAttribute('data-id');
+
+    if (!dataIdAtribute) return;
+    const selectedItem = items.find((item) => item.id === dataIdAtribute);
+
+    if (!selectedItem) return;
+
+    if (selectedItem.disabled) {
+      event.preventDefault();
+    } else {
+      if (selectedItem.onItemSelect) {
+        selectedItem.onItemSelect();
+
+        if (selectedItem.closeOnSelect) {
+          closeContextMenuAndResetIndex();
+        }
+      }
+
+      if (selectedItem.href) {
+        window.open(selectedItem.href);
+      }
+    }
+  }
 
   return (
     <Popover
-      focusLock={false}
       autoFocus={false}
       popoverMargin={4}
       className={css({
@@ -86,6 +121,7 @@ const FileNumberInputContextMenu = forwardRef((props: { items: any; size: string
           style: {
             boxShadow: 'var(--epods--box-shadow-third-bottom)',
             ...borderRadius('var(--epods--border-radius)'),
+            ...focusRingNoGap
           },
         },
         Inner: {
@@ -100,37 +136,53 @@ const FileNumberInputContextMenu = forwardRef((props: { items: any; size: string
       size={size}
       inverted
       isOpen={isContextMenuOpen}
-      onClick={openContextMenu}
+      onClick={(event) => {
+        openContextMenu(event);
+      }}
       onClickOutside={closeContextMenuAndResetIndex}
       onEsc={closeContextMenuAndResetIndex}
       content={() => {
         return (
           <ul
-            className={'m-0 p-0 ' + css({ listStyleType: 'none' })}
-            onClick={(event) => {
-              const target = event.target as HTMLLIElement;
-              const dataIdAtribute = target.getAttribute('data-id');
+            tabIndex={0}
+            style={{ outline: 'none' }}
+            onKeyDown={(event: React.KeyboardEvent<HTMLUListElement>) => {
+              if (isContextMenuOpen && ['Enter', 'NumpadEnter', 'Space'].includes(event.code)) {
+                const selectedItem = items[highlightedIndex];
 
-              if (!dataIdAtribute) return;
-              const selectedItem = items.find((item) => item.id === dataIdAtribute);
-
-              if (!selectedItem) return;
-
-              if (selectedItem.disabled) {
-                event.preventDefault();
-              } else {
                 if (selectedItem.onItemSelect) {
-                  selectedItem.onItemSelect();
-                  if (selectedItem.closeOnSelect) {
-                    closeContextMenuAndResetIndex();
-                  }
+                  items[highlightedIndex].onItemSelect();
+                }
+
+                if (selectedItem.closeOnSelect) {
+                  closeContextMenuAndResetIndex();
                 }
 
                 if (selectedItem.href) {
                   window.open(selectedItem.href);
                 }
+
+                return;
+              }
+
+              if (isContextMenuOpen && ['ArrowDown', 'ArrowUp'].includes(event.code)) {
+                let newIndex = enabledHighlightedIndex + (event.code === 'ArrowDown' ? 1 : -1);
+
+                if (newIndex < 0) {
+                  newIndex = internalHightlightedIndexArray.length - 1;
+                }
+                if (newIndex >= internalHightlightedIndexArray.length) {
+                  newIndex = 0;
+                }
+
+                if (newIndex >= 0 && newIndex < internalHightlightedIndexArray.length) {
+                  setEnabledHighlightedIndex(newIndex);
+                  setHighlightedIndex(internalHightlightedIndexArray[newIndex]);
+                }
               }
             }}
+            className={'m-0 p-0 ' + css({ listStyleType: 'none' })}
+            onClick={(event) => onSelect(event)}
           >
             {items.map((item, index) => {
               const flexJustifyItems = item.iconAfter ? ' justify-content-between' : '';
@@ -217,42 +269,16 @@ const FileNumberInputContextMenu = forwardRef((props: { items: any; size: string
             }
             theme="tertiary-phantom"
             endEnhancer={() => <MoreVert size="small" title="Open menu" />}
-            onKeyDown={(event: React.KeyboardEvent<HTMLButtonElement>) => {
-              /**
-               * Open ctx menu with arrow down/up
-               */
+            onKeyDown={(event) => {
               if (!isContextMenuOpen && ['ArrowDown', 'ArrowUp'].includes(event.code)) {
                 openContextMenu(event);
-              }
-
-              if (isContextMenuOpen && ['Enter', 'NumpadEnter', 'Space'].includes(event.code)) {
-                if (items[highlightedIndex].onItemSelect) {
-                  items[highlightedIndex].onItemSelect();
-                }
-                return;
-              }
-
-              if (isContextMenuOpen && ['ArrowDown', 'ArrowUp'].includes(event.code)) {
-                let newIndex = enabledHighlightedIndex + (event.code === 'ArrowDown' ? 1 : -1);
-
-                if (newIndex < 0) {
-                  newIndex = internalHightlightedIndexArray.length - 1;
-                }
-                if (newIndex >= internalHightlightedIndexArray.length) {
-                  newIndex = 0;
-                }
-
-                if (newIndex >= 0 && newIndex < internalHightlightedIndexArray.length) {
-                  setEnabledHighlightedIndex(newIndex);
-                  setHighlightedIndex(internalHightlightedIndexArray[newIndex]);
-                }
               }
             }}
           />
         </LayerTooltip>
         <span ref={popoverRef}></span>
       </div>
-    </Popover>
+    </Popover >
   );
 });
 
