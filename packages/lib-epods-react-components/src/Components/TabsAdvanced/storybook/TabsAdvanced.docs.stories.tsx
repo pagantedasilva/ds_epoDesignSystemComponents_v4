@@ -1,10 +1,11 @@
 import { ArgsTable, Primary, PRIMARY_STORY } from '@storybook/addon-docs';
-import React, { useState, useMemo } from 'react';
+import React, { useMemo, useState } from 'react';
+import { TabsAdvanced } from '..';
 import { Decorator } from '../../../Utilities/Storybook/DocsDecorator';
-import TabsAdvanced from '../component/SessionTabs/TabsNext';
-import { examplesJson, infoDescription } from './config/DocsConfig';
+import { CLONE_ACTION, DELETE_ACTION, RENAME_ACTION } from '../constants';
+import { IDropdownEvent, ITabItem, ITabPopoverOption } from '../types';
 
-const defaultTabOptions = [
+const defaultTabOptions: ITabPopoverOption[] = [
   {
     label: 'Session history',
     icon: false,
@@ -82,30 +83,6 @@ export default {
     allowDnd: true,
     dropdownOptions: defaultTabOptions,
     contextMenuOptions: defaultTabOptions,
-    items: [
-      /* {
-        id: '0',
-        name: 'Test tab 1',
-        editName: (newName) => {
-          handleNameChange(newName, '0');
-        },
-      },
-      {
-        id: '1',
-        name: 'Test tab 2',
-        editName: (newName) => {
-          handleNameChange(newName, '1');
-        },
-      },
-      {
-        id: '2',
-        name: 'Test tab 3',
-        editName: (newName) => {
-          handleNameChange(newName, '2');
-        },
-        popoverOptions: [{ label: 'Option 1', icon: false, id: 'option-1', actionId: 'option-1' }],
-      }, */
-    ],
     phantomTabs: false,
     size: 'default',
     contextMenuOnlyOnActive: false,
@@ -120,78 +97,30 @@ export default {
 };
 
 export const PlaygroundLite = (args: any) => {
-
-  const handleNameChange = (newName, id) => {
-    setTabs((prevTabs) => {
-      return prevTabs.map((tab) => {
-        if (tab.id === id) {
-          return { ...tab, name: newName };
-        } else {
-          return tab;
-        }
-      });
-    });
-  };
-
-  const fixedTabs = [
-    {
-      id: '0',
-      name: 'Test tab 1',
-      editName: (newName) => {
-        handleNameChange(newName, '0');
-      },
-    },
-    {
-      id: '1',
-      name: 'Test tab 2',
-      editName: (newName) => {
-        handleNameChange(newName, '1');
-      },
-      prependPopoverOptions: [{ label: 'Option 1', icon: false, id: 'option-1', actionId: 'option-1' }],
-    },
-    {
-      id: '2',
-      name: 'Test tab 3',
-      editName: (newName) => {
-        handleNameChange(newName, '2');
-      },
-      appendPopoverOptions: [
-        {
-          label: 'Option 1',
-          icon: false,
-          id: 'option-1',
-          subList: [
-            { label: 'You have to update the style', actionId: 'option-1' },
-            { label: '..and then the overrides props', actionId: 'option-1' },
-            { label: 'with a custom component', actionId: 'option-1' },
-          ],
-        },
-      ],
-    },
-  ];
-
-  const appendPopoverOptions = useMemo(
+  const appendPopoverOptions: ITabPopoverOption[] = useMemo(
     () => [
       {
         label: 'Option 1',
         icon: false,
         id: 'option-1',
         subList: [
-          { label: 'You have to update the style', actionId: 'option-1' },
+          { label: 'You have to update the style', actionId: 'option-1', id: 'sub-option-1' },
           {
             label:
               '..and then the overrides props in a very very very very very very very very very very very long text',
             actionId: 'option-1',
+            id: 'sub-option-2',
             subList: [
-              { label: 'You have to update the style', actionId: 'option-1' },
-              { label: '..and then the overrides props', actionId: 'option-1' },
+              { label: 'You have to update the style', actionId: 'option-1', id: 'nested-sub-option-1' },
+              { label: '..and then the overrides props', actionId: 'option-1', id: 'nested-sub-option-2' },
               {
                 label: 'with a custom component in a very very very very very very very very very very very long text',
                 actionId: 'option-1',
+                id: 'nested-sub-option-3',
               },
             ],
           },
-          { label: 'with a custom component', actionId: 'option-1' },
+          { label: 'with a custom component', actionId: 'option-1', id: 'sub-option-3' },
         ],
       },
     ],
@@ -201,18 +130,18 @@ export const PlaygroundLite = (args: any) => {
   // Sets multiple tabs for overflow testing
   const numTabs = 30;
 
-  const proceduralTabs = Array.from({ length: numTabs }, (_, index) => ({
+  const proceduralTabs: ITabItem[] = Array.from({ length: numTabs }, (_, index) => ({
     id: index.toString(),
     name: `Test tab ${index + 1}`,
-    editName: (newName) => {
+    editName: (newName: string) => {
       handleNameChange(newName, index.toString());
     },
     disabled: index === 2,
   }));
 
-  const [tabs, setTabs] = useState(proceduralTabs);
+  const [tabs, setTabs] = useState<ITabItem[]>(proceduralTabs);
 
-  const tabsWithCustomMenu = useMemo(() => {
+  const tabsWithCustomMenu: ITabItem[] = useMemo(() => {
     return tabs.map((tab) => ({
       prependPopoverOptions: [...appendPopoverOptions],
       ...tab,
@@ -224,7 +153,7 @@ export const PlaygroundLite = (args: any) => {
   const dropdownOptions = args.dropdownOptions;
   const contextMenuOptions = args.contextMenuOptions;
 
-  const swapElements = (index1, index2) => {
+  const swapElements = (index1: number, index2: number) => {
     let newTabs = Array.from(tabs);
     let temp = newTabs[index1];
     newTabs[index1] = newTabs[index2];
@@ -232,27 +161,33 @@ export const PlaygroundLite = (args: any) => {
     setTabs(newTabs);
   };
 
-  const handleAction = (action, tabId) => {
-    switch (action.item.actionId) {
-      case 'clone':
+  const handleAction = (event: IDropdownEvent, tabId) => {
+    switch (event.item.actionId) {
+      case CLONE_ACTION:
         const selectedTab = tabs.find((tab) => tab.id === tabId);
         const selectedTabIndex = tabs.findIndex((tab) => tab.id === tabId);
         if (selectedTab) {
+          const clonnedTabId = (tabs.length + 1).toString();
           const newTab = {
-            id: (tabs.length + 1).toString(),
+            id: clonnedTabId,
             name: selectedTab.name,
-            editName: (newName: any) => {},
+            editName: (newName: string) => {
+              handleNameChange(newName, clonnedTabId);
+            },
             disabled: false,
           };
-
-          const tabsCopy = JSON.parse(JSON.stringify(tabs));
+          const tabsCopy = tabs.map((tab) => ({
+            ...tab,
+            editName: tab.editName,
+          }));
           tabsCopy.splice(selectedTabIndex + 1, 0, newTab);
           setTabs(tabsCopy);
         }
         break;
-      case 'rename':
+      case RENAME_ACTION:
+        // Rename case is managed internally
         break;
-      case 'delete':
+      case DELETE_ACTION:
         const newDeleteTabs = tabs.filter((tab) => tab.id !== tabId);
         setTabs(newDeleteTabs);
         setSelectedTab(newDeleteTabs[0].id);
@@ -263,12 +198,12 @@ export const PlaygroundLite = (args: any) => {
     }
   };
 
-  const handleCreateTab = (e) => {
+  const handleCreateTab = () => {
     const id = (tabs.length + 1).toString();
     const newTab = {
       id: id,
       name: `Test tab ${id}`,
-      editName: (newName) => {
+      editName: (newName: string) => {
         handleNameChange(newName, id);
       },
       disabled: false,
@@ -276,6 +211,18 @@ export const PlaygroundLite = (args: any) => {
     const newTabs = tabs.concat([newTab]);
     setTabs(newTabs);
     setSelectedTab(id);
+  };
+
+  const handleNameChange = (newName: string, id: string) => {
+    setTabs((prevTabs) => {
+      return prevTabs.map((tab) => {
+        if (tab.id === id) {
+          return { ...tab, name: newName };
+        } else {
+          return tab;
+        }
+      });
+    });
   };
 
   return (

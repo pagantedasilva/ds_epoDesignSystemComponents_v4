@@ -60,28 +60,21 @@ const replacementNode = ({ isSelected, option }) => {
       {option.label}
     </div>
   );
-}
+};
 
 export const NodeReplacement = (args: ISmartProps) => {
   const [value, setValue] = useState('');
 
   return (
     <div style={{ width: '400px', height: '260px' }}>
-      <FormControl
-        caption="Optional help text"
-        label={
-          <>
-            Combobox with different node
-          </>
-        }
-      >
-      <Combobox
-        value={value}
-        onChange={(nextValue) => setValue(nextValue)}
-        mapOptionToString={(o: any) => o.label}
-        mapOptionToNode={replacementNode}
-        options={bffOptions}
-      />
+      <FormControl caption="Optional help text" label={<>Combobox with different node</>}>
+        <Combobox
+          value={value}
+          onChange={(nextValue) => setValue(nextValue)}
+          mapOptionToString={(o: any) => o.label}
+          mapOptionToNode={replacementNode}
+          options={bffOptions}
+        />
       </FormControl>
     </div>
   );

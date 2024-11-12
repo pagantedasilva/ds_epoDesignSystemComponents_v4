@@ -43,6 +43,20 @@ export const argTypes = {
     },
     type: 'boolean',
   },
+  displayHeaderIcon: {
+    description: "Set to true to hide header's icon",
+    table: {
+      table: { category: 'Content' },
+      type: {
+        summary: 'boolean',
+      },
+      defaultValue: {
+        summary: true,
+      },
+    },
+    defaultValue: true,
+    control: { type: 'boolean' },
+  },
   size: {
     description: 'Defines the size of the component based on a list of presets',
     table: { category: 'Content' },
@@ -59,6 +73,20 @@ export const argTypes = {
     description: 'Footer of the dialog',
     table: { category: 'Content' },
     type: 'string',
+  },
+  isDraggable: {
+    description: 'Set to true will allow the dialog to be dragged by the header',
+    table: {
+      table: { category: 'Control' },
+      type: {
+        summary: 'boolean',
+      },
+      defaultValue: {
+        summary: false,
+      },
+    },
+    defaultValue: false,
+    control: { type: 'boolean' },
   },
   isOpen: {
     description: 'Sets the status of the drawer',

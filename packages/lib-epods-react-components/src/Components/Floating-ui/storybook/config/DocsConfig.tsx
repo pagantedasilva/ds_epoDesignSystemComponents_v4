@@ -20,7 +20,7 @@ export const infoDescription = {
     'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-docs/', // TODO
   repository: 'ssh://git@bitbucket-p.internal.epo.org:7999/common/epo-designsystem-components.git',
   original: '',
-  usedby: ['SessionTabs'],
+  usedby: ['TabsAdvanced'],
   uses: ['Icon', 'Button', 'Popover', 'List'],
   changelog: [
     { type: 'RELEASE', version: '3.0.0', description: 'New major version released.' },

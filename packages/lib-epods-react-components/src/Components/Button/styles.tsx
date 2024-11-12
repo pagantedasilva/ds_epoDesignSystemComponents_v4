@@ -25,8 +25,8 @@ const onlyIcon = (childrenText: any, initProps: ButtonProps) => {
 export const buttonBaseStyle = () => {
   return {
     ...marginSize('0', '0', '0', '0'),
-    fontFamily: 'var(--epods--font-base)', // todo check if needed
-    fontWeight: '600',
+    fontFamily: 'var(--epods--button-font-family)',
+    fontWeight: '100',
     width: 'auto',
     verticalAlign: 'middle',
     ...borderWidth('0'),
@@ -43,12 +43,12 @@ export const buttonBaseStyle = () => {
 export const buttonSizes = (props: ButtonProps, initProps: ButtonProps, childrenText: any) => {
   const { size = 'default' } = props;
   return {
-    fontFamily: 'var(--epods--font-base-semibold)',
-    fontSize: `var(--epods--button-${size}-font-size)`,
-    lineHeight: `var(--epods--button-${size}-line-height)`,
-    fontWeight: 100,
-    paddingTop: `var(--epods--button-${size}-vertical-padding)`,
-    paddingBottom: `var(--epods--button-${size}-vertical-padding)`,
+    fontFamily: 'var(--epods--button-font-family)',
+    fontWeight: '100',
+    fontSize: 'var(--epods--button-' + size + '-font-size)',
+    lineHeight: 'var(--epods--button-' + size + '-line-height)',
+    paddingTop: 'var(--epods--button-' + size + '-vertical-padding)', //'var(--epods--topBottom-space-button)',
+    paddingBottom: 'var(--epods--button-' + size + '-vertical-padding)',
     paddingLeft:
       size === 'default' && onlyIcon(childrenText, initProps)
         ? 'var(--epods--space-inset-xs2)'

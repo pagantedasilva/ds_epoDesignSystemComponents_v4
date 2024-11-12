@@ -6,7 +6,6 @@ import { List } from '../List';
 import { Popover } from '../Popover';
 import { overrides as customOverrides, popoverOverrides as customPopoverOverrides } from './overrides';
 import { IDummyProps } from './types';
-
 import meta from '../../meta-data.json';
 
 const PopoverContent = (props: IDummyProps, setOpen, closeDropdownButton) => {

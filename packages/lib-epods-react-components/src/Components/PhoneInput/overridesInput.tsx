@@ -12,11 +12,10 @@ import {
   InputColorStyle,
 } from '../Input/styles';
 import { IDummyProps } from '../Input/types';
-
 import meta from '../../meta-data.json';
 import { CloseIconComponent } from '../../Utilities/utils/Theming';
 
-export const overridesInput = (props: IDummyProps, dataProps: any, dataAria: any, noDataAriaProps: any) => {
+export const overridesInput = (props: IDummyProps, noDataAriaProps: any) => {
   const {
     clearOnEscape,
     autoComplete,
@@ -32,12 +31,12 @@ export const overridesInput = (props: IDummyProps, dataProps: any, dataAria: any
 
   return {
     Root: {
-      style: ({ $theme, $isFocused, $error, $positive }: any) => {
+      style: ({ $isFocused, $error, $positive }: any) => {
         return {
-          ...InputBaseFontStyle($theme, props),
-          ...InputBaseStyle($theme, props, $isFocused),
-          ...InputEpoCustoms($theme, $isFocused, $error, $positive, false, props),
-          ...InputEpoCustoms($theme, $isFocused, $error, $positive, warning || false, props),
+          ...InputBaseFontStyle(props),
+          ...InputBaseStyle(props, $isFocused),
+          ...InputEpoCustoms($isFocused, $error, $positive, false, props),
+          ...InputEpoCustoms($isFocused, $error, $positive, warning || false, props),
           height: `var(--epods--input-${size}-height)`,
         };
       },
@@ -56,12 +55,12 @@ export const overridesInput = (props: IDummyProps, dataProps: any, dataAria: any
       },
     },
     Input: {
-      style: ({ $theme }: any) => {
+      style: () => {
         return {
-          ...InputBaseFontStyle($theme, props),
-          ...InputSpacing($theme, props),
+          ...InputBaseFontStyle(props),
+          ...InputSpacing(props),
           ...InputDisabledStyle(props),
-          ...InputColorStyle($theme, props),
+          ...InputColorStyle(props),
           backgroundColor: 'transparent',
           color: 'var(--epods--color-text-primary)',
           height: `var(--epods--input-${size}-height)`,

@@ -30,16 +30,15 @@ export const FileNumberInputWithContextMenu = ({ ...args }: FileNumberInputProps
     {
       id: 'open-in-new-tab',
       label: 'Open in new tab',
-      iconBefore: 'open_in_new',
+      icon: 'open_in_new',
       onItemSelect: () => console.log('open in new selected'),
       closeOnSelect: true,
     },
-    { id: 'open-in-disabled', label: 'Open in:', iconBefore: 'apps', disabled: true },
+    { id: 'open-in-disabled', label: 'Open in:', icon: 'apps', disabled: true },
     { id: 'ansera', label: 'Ansera', href: '//www.example.com/ansera', closeOnSelect: true },
     {
       id: 'dfr',
       label: 'DFR',
-      iconAfter: 'launch',
       href: '//www.example.com/dfr',
       onItemSelect: () => console.log('DFR selected'),
       closeOnSelect: true,
@@ -47,7 +46,7 @@ export const FileNumberInputWithContextMenu = ({ ...args }: FileNumberInputProps
   ];
 
   return (
-    <div className="p-m " style={{ height: '400px', zIndex: 2 }}>
+    <div className="p-m d-flex" style={{ height: '400px', zIndex: 2 }}>
       <FileNumberInput
         {...args}
         dossiers={['EP15168899', 'EP06804383', 'EP20177698', '133166451', 'EP16188638', '15168899']}
@@ -68,6 +67,9 @@ export const FileNumberInputWithContextMenu = ({ ...args }: FileNumberInputProps
           setResult(item + ' was selected by clicking on action button');
           setdValue('');
         }}
+        inputPlaceholder="Enter number"
+        actionButtonTooltip="Open"
+        defaultValue={dValue}
       />
       <div>{result ? <p className="ml-m">{result}</p> : null}</div>
     </div>

@@ -46,8 +46,8 @@ export const Sizes = (args: ComboboxProps) => {
             options={options}
             mapOptionToString={(option: any) => option.label}
             value={''}
-            onChange={(nextValue ) => {
-                console.log(nextValue);
+            onChange={(nextValue) => {
+              console.log(nextValue);
             }}
           />
         </FormControl>
@@ -55,40 +55,40 @@ export const Sizes = (args: ComboboxProps) => {
       <div className="w-6-24 pr-m">
         <FormControl label="Mini">
           <Combobox
-              options={options}
-              mapOptionToString={(option: any) => option.label}
-              value={''}
-              onChange={(nextValue ) => {
-                  console.log(nextValue);
-              }}
-              size="mini"
-            />
+            options={options}
+            mapOptionToString={(option: any) => option.label}
+            value={''}
+            onChange={(nextValue) => {
+              console.log(nextValue);
+            }}
+            size="mini"
+          />
         </FormControl>
       </div>
       <div className="w-6-24 pr-m">
         <FormControl label="Compact">
           <Combobox
-              options={options}
-              mapOptionToString={(option: any) => option.label}
-              value={''}
-              onChange={(nextValue ) => {
-                  console.log(nextValue);
-              }}
-              size="compact"
-            />
+            options={options}
+            mapOptionToString={(option: any) => option.label}
+            value={''}
+            onChange={(nextValue) => {
+              console.log(nextValue);
+            }}
+            size="compact"
+          />
         </FormControl>
       </div>
       <div className="w-6-24 pr-m">
         <FormControl label="Large">
           <Combobox
-              options={options}
-              mapOptionToString={(option: any) => option.label}
-              value={''}
-              onChange={(nextValue ) => {
-                  console.log(nextValue);
-              }}
-              size="large"
-            />
+            options={options}
+            mapOptionToString={(option: any) => option.label}
+            value={''}
+            onChange={(nextValue) => {
+              console.log(nextValue);
+            }}
+            size="large"
+          />
         </FormControl>
       </div>
     </div>

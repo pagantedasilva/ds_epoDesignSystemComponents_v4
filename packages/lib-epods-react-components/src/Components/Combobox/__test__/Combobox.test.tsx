@@ -3,6 +3,7 @@ import { axe, toHaveNoViolations } from 'jest-axe';
 import React from 'react';
 import { Combobox } from '..';
 import { wrappedWithTheme } from '../../../Utilities/test/test-utils';
+import { Value } from '../types';
 
 describe('Combobox component', () => {
   let options = [
@@ -21,7 +22,7 @@ describe('Combobox component', () => {
         data-testid="epo-combobox"
         id="epo-combobox-97586"
         value={value}
-        mapOptionToString={(option: any) => option.label}
+        mapOptionToString={(option) => option.label}
         onChange={onChange}
         options={options}
       />
@@ -70,7 +71,7 @@ describe('Combobox component', () => {
   test('allows keyboard navigation', async () => {
     renderCombobox('Azure');
     const comboboxInput = screen.getByDisplayValue('Azure');
-    
+
     fireEvent.click(comboboxInput);
 
     fireEvent.keyDown(comboboxInput, { key: 'ArrowDown' });
@@ -93,14 +94,14 @@ describe('Combobox component', () => {
   test('does not crash when there are no options', () => {
     const emptyOptions = [];
     const { container } = render(
-        <Combobox
-          data-testid="epo-combobox-empty"
-          id="epo-combobox-empty"
-          value={''}
-          mapOptionToString={(option: any) => option.label}
-          onChange={onChange}
-          options={emptyOptions}
-        />
+      <Combobox
+        data-testid="epo-combobox-empty"
+        id="epo-combobox-empty"
+        value={''}
+        mapOptionToString={(option) => option.label}
+        onChange={onChange}
+        options={emptyOptions}
+      />
     );
     expect(container).toBeInTheDocument();
   });
@@ -110,7 +111,7 @@ describe('Combobox component', () => {
     const comboboxInput = screen.getByDisplayValue('Azure');
 
     fireEvent.click(comboboxInput);
-    fireEvent.click(screen.getByText('Aquamarine')); 
+    fireEvent.click(screen.getByText('Aquamarine'));
 
     expect(comboboxInput).toHaveFocus();
   });
@@ -121,16 +122,16 @@ describe('Combobox component', () => {
         data-testid="epo-combobox"
         id="epo-combobox-97586"
         value="Azure"
-        mapOptionToString={(option: any) => option.label}
+        mapOptionToString={(option) => option.label}
         onChange={onChange}
         options={options}
         autoSelectOnFocus
       />
     );
-  
+
     const comboboxInput = screen.getByDisplayValue('Azure') as HTMLInputElement;
     fireEvent.focus(comboboxInput);
-  
+
     expect(comboboxInput.selectionStart).toBe(0);
     expect(comboboxInput.selectionEnd).toBe('Azure'.length);
   });

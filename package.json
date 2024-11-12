@@ -12,6 +12,7 @@
     "install-all": "npm run gcloud-token && npm install && lerna bootstrap --hoist",
     "install-all-ci": "npm ci && npm run && lerna bootstrap --hoist",
     "lerna-publish": "lerna publish from-package --no-verify-access --yes",
+    "lerna-canary": "lerna publish from-package --canary --no-verify-access --yes",
     "lib-ckeditor-build:build-prod": "lerna run build-prod --scope=@epo/epods-ckeditor-build --stream",
     "lib-ckeditor-component:build-prod": "lerna run build-prod --scope=@epo/epods-ckeditor-component --stream",
     "lib-patterns-ui:build-prod": "lerna run build-prod --scope=@epo/epods-product-patterns --stream",

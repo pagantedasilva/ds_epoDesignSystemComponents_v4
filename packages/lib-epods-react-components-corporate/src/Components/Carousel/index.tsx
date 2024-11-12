@@ -1,7 +1,7 @@
 import React from 'react';
 import { Carousel } from 'primereact/carousel';
 import { PrimeCarouselStandardProps } from './types';
-import * as meta from '../../meta-data.json';
+import meta from '../../meta-data.json';
 
 export const PrimeCarousel = React.forwardRef((props: PrimeCarouselStandardProps) => {
   const { className, disablePaddingX } = props;

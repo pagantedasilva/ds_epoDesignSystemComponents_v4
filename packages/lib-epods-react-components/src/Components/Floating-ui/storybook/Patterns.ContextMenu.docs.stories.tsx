@@ -1,5 +1,5 @@
 import React from 'react';
-import { FloatingDropdownMenu, FloatingContextMenu } from '../Components/FloatingDropdownMenu';
+import { FloatingDropdownMenu, FloatingContextMenu } from '../Components/viewFloatingElements';
 import { useStyletron } from 'styletron-react';
 import { Button } from '../../Button';
 import { useContextMenu } from '../../Contextmenu';
