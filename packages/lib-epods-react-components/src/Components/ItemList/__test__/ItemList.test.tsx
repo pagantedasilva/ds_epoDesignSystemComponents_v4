@@ -63,7 +63,7 @@ describe('Item component', () => {
         expect(getByTestId('item-list-group-item')).toBeInTheDocument();
     });
 
-    test('is disabled button if Item when disabled is true, in ChildItem', () => {
+    test('Should disable button when prop "disabled" is true, in ChildItem', () => {
         const ItemWithThemeDefault = wrappedWithTheme(
             <Item {...baseProps} id="0.01" disabled />
         );
@@ -205,7 +205,7 @@ describe('Item component', () => {
         expect(iconElement).not.toBeInTheDocument();
     });
 
-    test('is disabled button if Item when disabled is true, in ParentItem', () => {
+    test('Should disable button when prop "disabled" is true, in ParentItem', () => {
         const ItemWithThemeDefault = wrappedWithTheme(
             <Item {...baseProps} id="0.01" disabled isParent mainButtonProps={{ onkeydown: () => { } }} />
         );
@@ -267,7 +267,7 @@ describe('Item component', () => {
         await waitFor(() => expect(queryByText('SubItem Content')).not.toBeVisible());
     });
 
-    test('is disabled button if Item when disabled is true, in GroupItem', () => {
+    test('Should disable button when prop "disabled" is true, in GroupItem', () => {
         const ItemWithThemeDefault = wrappedWithTheme(
             <Item {...baseProps} disabled />
         );
@@ -322,11 +322,8 @@ describe('Item component', () => {
         );
         const { container } = render(<ItemWithThemeDefault />);
 
-        const divElement = container.querySelector('div[data-epo^="epo-item-"][part^="epo-item-"]');
+        const divElement = container.querySelector('div[data-epo^="epo-item-"][part^="epo-item-"]') as HTMLElement;
         expect(divElement).toBeInTheDocument();
-        if (!divElement) {
-            throw new Error('No se encontró el div con el selector proporcionado');
-        }
 
         expect(divElement).toHaveStyle(`
             cursor: pointer;
@@ -372,12 +369,8 @@ describe('Item component', () => {
         );
         const { container } = render(<ItemWithThemeDefault />);
 
-        const divElement = container.querySelector('div[data-epo^="epo-item-"][part^="epo-item-"]');
+        const divElement = container.querySelector('div[data-epo^="epo-item-"][part^="epo-item-"]') as HTMLElement;
         expect(divElement).toBeInTheDocument();
-        if (!divElement) {
-            throw new Error('No se encontró el div con el selector proporcionado');
-        }
-
         const childDivElement = divElement.querySelector('div');
         expect(childDivElement).toBeInTheDocument();
         expect(childDivElement).toHaveAttribute('id', '0.01');
@@ -391,13 +384,10 @@ describe('Item component', () => {
         const ItemWithThemeDefault = wrappedWithTheme(
             <Item {...baseProps} id="0.01" size='large' />
         );
-        const { container, getByRole } = render(<ItemWithThemeDefault />);
+        const { container } = render(<ItemWithThemeDefault />);
 
-        const divElement = container.querySelector('div[data-epo^="epo-item-"][part^="epo-item-"]');
+        const divElement = container.querySelector('div[data-epo^="epo-item-"][part^="epo-item-"]') as HTMLElement;
         expect(divElement).toBeInTheDocument();
-        if (!divElement) {
-            throw new Error('No se encontró el div con el selector proporcionado');
-        }
 
         const childDivElement = divElement.querySelector('div');
         expect(childDivElement).toBeInTheDocument();
@@ -412,11 +402,8 @@ describe('Item component', () => {
         );
         const { container } = render(<ItemWithThemeDefault />);
 
-        const divElement = container.querySelector('div[data-epo^="epo-item-"][part^="epo-item-"]');
+        const divElement = container.querySelector('div[data-epo^="epo-item-"][part^="epo-item-"]') as HTMLElement;
         expect(divElement).toBeInTheDocument();
-        if (!divElement) {
-            throw new Error('No se encontró el div con el selector proporcionado');
-        }
 
         const childDivElement = divElement.querySelector('div');
         expect(childDivElement).toBeInTheDocument();
