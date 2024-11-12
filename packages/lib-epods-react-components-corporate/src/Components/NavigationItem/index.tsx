@@ -24,7 +24,6 @@ export const NavigationItem = React.forwardRef<HTMLButtonElement, NavigationItem
     item,
     ...rest
   } = props;
-  console.log('children', children);
 
   const [useCss] = useStyletron();
 

@@ -4,14 +4,32 @@ import { NavigationItem } from '../NavigationItem/index';
 import ReactFocusLock from 'react-focus-lock';
 import { useSimpleFocusManager } from '../../../../lib-epods-react-components/src/Lib/SimpleFocusManager';
 import { ArrowDirection, FocusManager } from '@epo/epods-react-components/lib/Lib/FocusManager';
+import { backButtonStyle } from './styles';
 
 export const SecondaryPanel = (args) => {
-  const { submenu, handleItemClick, handleBackClick, showBackButton } = args;
+  const { 
+    submenu, 
+    handleItemClick, 
+    handleBackClick, 
+    showBackButton, 
+    // previousActiveItem
+   } = args;
   const [css]: any = useStyletron();
 
   const navigableItems = showBackButton ? ['back', ...submenu] : submenu;
   
-  const { handleKeyDown, parentRef, focusFirst } = useSimpleFocusManager({ xaxisarrows: false });
+  const { handleKeyDown, parentRef, focusFirst } = useSimpleFocusManager({ 
+  // const { handleKeyDown: baseHandleKeyDown, parentRef, focusFirst } = useSimpleFocusManager({ 
+    xaxisarrows: false,
+    onEnter: (index) => {
+      const actualIndex = showBackButton ? index - 1 : index;
+      if (index === 0 && showBackButton) {
+        handleBackClick();
+      } else {
+        handleItemClick(submenu[actualIndex]);
+      }
+    }
+  });
 
   React.useEffect(() => {
     if (navigableItems.length > 0) {
@@ -20,12 +38,12 @@ export const SecondaryPanel = (args) => {
   }, [navigableItems])
 
   return (
-    <div ref={parentRef}>
+    <div ref={parentRef} className={showBackButton && css(backButtonStyle())}>
       {showBackButton && (
-        <NavigationItem 
-          icon="arrow_back" 
-          isExpanded 
-          theme="secondary" 
+        <NavigationItem
+          icon="arrow_back"
+          isExpanded
+          theme="secondary"
           handleClick={handleBackClick}
           onKeyDown={(e) => {
             handleKeyDown(e, 0, navigableItems.length);

@@ -1,41 +1,84 @@
-import React from 'react';
+import React, { useRef } from 'react';
 import { useStyletron } from '../../Themes';
 import { NavigationItem } from '../NavigationItem/index';
-import { ArrowDirection, FocusManager } from '@epo/epods-react-components/lib/Lib/FocusManager';
 import { useSimpleFocusManager } from '@epo/epods-react-components/lib/Lib/SimpleFocusManager';
+import { LinkedListItemType } from './types';
 
-export const PrimaryPanel = (args) => {
+interface PrimaryPanelProps {
+  isExpanded: boolean;
+  navigationTree: LinkedListItemType[];
+  handleItemClick: (item: LinkedListItemType) => void;
+}
+
+export const PrimaryPanel = (args: PrimaryPanelProps) => {
   const { isExpanded, navigationTree, handleItemClick } = args;
   const [css]: any = useStyletron();
+  const itemRefs = useRef<{ [key: string]: HTMLElement | null }>({});
 
-	const { handleKeyDown, parentRef } = useSimpleFocusManager({ xaxisarrows: false });
+  const { handleKeyDown: baseHandleKeyDown, parentRef } = useSimpleFocusManager({ 
+    xaxisarrows: false,
+    onEnter: (index) => {
+      handleItemClick(navigationTree[index]);
+    },
+  });
+
+  const handleKeyDown = (e: React.KeyboardEvent, index: number, length: number) => {
+    if (e.key === 'ArrowRight') {
+      e.preventDefault();
+      handleItemClick(navigationTree[index]);
+    } else {
+      baseHandleKeyDown(e, index, length);
+    }
+    if (e.key === 'Home') {
+      e.preventDefault();
+      const firstElement = document.querySelector('[data-kb-key="0"]') as HTMLElement;
+      if (firstElement) {
+        firstElement.focus();
+      }
+    } else if (e.key === 'End') {
+      e.preventDefault();
+      const lastElement = document.querySelector(`[data-kb-key="${navigationTree.length - 1}"]`) as HTMLElement;
+      if (lastElement) {
+        lastElement.focus();
+      }
+    } else {
+      baseHandleKeyDown(e, index, length);
+    }
+  };
 
   return (
-    <>
-      <div ref={parentRef}
-      >
-        {navigationTree.map((item, index) => (
-          <NavigationItem
-            key={index}
-            isExpanded={isExpanded}
-            icon={item.icon}
-            badge={item.badge}
-            hasChevron={Array.isArray(item.children) && item.children.length > 0}
-            isActive={item.isActive}
-            theme="primary"
-            handleClick={() => {
-              handleItemClick(item)
-            }}
-            onKeyDown={(e) => {
-              handleKeyDown(e, index, navigationTree.length);
-            }}
-            data-kb-key={index}
-            item={item}
-          >
-            {item.label}
-          </NavigationItem>
-        ))}
-      </div>
-    </>
+    <div 
+      ref={parentRef}
+      role="menu"
+      aria-orientation="vertical"
+    >
+      {navigationTree.map((item, index) => (
+        <NavigationItem
+          key={item.id}
+          ref={(el) => itemRefs.current[item.id] = el}
+          isExpanded={isExpanded}
+          icon={item.icon}
+          badge={item.badge}
+          hasChevron={Array.isArray(item.children) && item.children.length > 0}
+          isActive={item.isActive}
+          theme="primary"
+          handleClick={() => {
+            handleItemClick(item);
+            // Enfocar el item después del click
+            itemRefs.current[item.id]?.focus();
+          }}
+          onKeyDown={(e) => {
+            handleKeyDown(e, index, navigationTree.length);
+          }}
+          data-kb-key={index}
+          tabIndex={0}
+          role="menuitem"
+          aria-expanded={item.isActive && Array.isArray(item.children) && item.children.length > 0}
+          item={item}
+        >
+          {item.label}
+        </NavigationItem>
+      ))}
+    </div>
   );
 };

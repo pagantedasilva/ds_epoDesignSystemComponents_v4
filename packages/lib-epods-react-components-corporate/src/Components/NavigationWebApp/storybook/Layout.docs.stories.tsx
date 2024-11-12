@@ -26,6 +26,7 @@ export const Layout = ({ ...args }: WebAppsHeaderProps) => {
   const handleExpander = () => {
     setIsExpanded(!isExpanded);
     setIsAutomatic(false);
+    console.log({isExpanded});
   };
 
   const contract = () => {
@@ -90,10 +91,12 @@ export const Layout = ({ ...args }: WebAppsHeaderProps) => {
         onLogoClick={() => handleExpander()}
         onTitleClick={() => handleExpander()}
         buttonSection={<SearchButton placeholder={'Search here'} searchButtonLabel="Search button" />}
-        utilitiesSection={<UtilitiesSection />}
+        utilitiesSection={<UtilitiesSection 
+        
+        />}
       ></WebAppsHeader>
 
-      <NavigationWebApp isExpanded={isExpanded} navigation={navigation} contract={contract} />
+      <NavigationWebApp isExpanded={isExpanded} setIsExpanded={setIsExpanded} navigation={navigation} contract={contract} />
     </div>
   );
 };

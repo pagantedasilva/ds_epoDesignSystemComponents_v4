@@ -3,19 +3,18 @@ import { useStyletron } from '../../Themes';
 import { PrimaryPanel } from './primaryPanel';
 import { SecondaryPanel } from './secondaryPanel';
 import { NavigationPanelProps } from './types';
-import { navigationPanelRootStyles, openCloseSecondaryPanel } from './styles';
+import { navigationPrimaryPanelStyles, navigationSecondaryPanelStyles, openCloseSecondaryPanel } from './styles';
 import { convertToLinkedList } from './utils';
 import { LinkedListItemType } from './types';
 import { getParent } from './utils';
-import { includes } from 'lodash';
 
 export const NavigationWebApp = (props: NavigationPanelProps) => {
-  const { className, theme, overlay, isExpanded, contract, navigation = [], ...rest } = props;
+
+  const { className, theme, overlay, isExpanded = false, setIsExpanded, contract, navigation = [], ...rest } = props;
   const [css] = useStyletron();
 
   const linkedList: LinkedListItemType[] = convertToLinkedList(navigation);
   const [itemsInPrimary, setItemsInPrimary] = useState(linkedList.filter((item) => item.parent === ''));
-
   const [openSubmenu, setOpenSubmenu] = useState<LinkedListItemType[]>([]);
   const [isSubmenuLevelOne, setIsSubmenuLevelOne] = useState<boolean>(true);
 
@@ -26,6 +25,7 @@ export const NavigationWebApp = (props: NavigationPanelProps) => {
       setIsSubmenuLevelOne(!item.id.includes('.'));
     } else {
       setOpenSubmenu([]);
+      setIsExpanded(false);
     }
 
     if (!item.id.includes('.'))
@@ -58,13 +58,34 @@ export const NavigationWebApp = (props: NavigationPanelProps) => {
     }
   };
 
+  const handleEscapeKey = (event: KeyboardEvent) => {
+    if (event.key === 'Escape' && openSubmenu.length > 0) {
+      setOpenSubmenu([]);
+      setIsSubmenuLevelOne(true);
+      
+      const activeItem = itemsInPrimary.find(item => item.isActive);
+      if (activeItem) {
+        const element = document.querySelector(`[data-kb-key="${itemsInPrimary.findIndex(item => item.id === activeItem.id)}"]`) as HTMLElement;
+        if (element) {
+          element.focus();
+        }
+      }
+    }
+  };
+
   useEffect(() => {
     document.addEventListener('mousedown', handleClickOutside);
     return () => {
       document.removeEventListener('mousedown', handleClickOutside);
     };
   }, []);
-  //
+
+  useEffect(() => {
+    document.addEventListener('keydown', handleEscapeKey);
+    return () => {
+      document.removeEventListener('keydown', handleEscapeKey);
+    };
+  }, [openSubmenu, itemsInPrimary]); 
 
   return (
     <div
@@ -72,12 +93,12 @@ export const NavigationWebApp = (props: NavigationPanelProps) => {
       ref={submenuRef} // RESET THE NAVIGATION WHEN CLICKING OUTSIDE
     >
       <aside className="d-flex position-relative">
-        <div className={css(navigationPanelRootStyles('primary', overlay, isExpanded))} {...rest}>
+        <div className={css(navigationPrimaryPanelStyles(overlay, isExpanded, openSubmenu))} {...rest}>
           <PrimaryPanel isExpanded={isExpanded} navigationTree={itemsInPrimary} handleItemClick={handleItemClick} />
         </div>
       </aside>
       <main className={css(openCloseSecondaryPanel(openSubmenu.length > 0))}>
-        <div className={css(navigationPanelRootStyles('secondary', overlay, true))} {...rest}>
+        <div className={css(navigationSecondaryPanelStyles(overlay, openSubmenu.length>0))} {...rest}>
           <SecondaryPanel
             submenu={openSubmenu}
             handleItemClick={handleItemClick}

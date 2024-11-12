@@ -5,23 +5,23 @@ export const navigation: NavigationItemType[] = [
         icon: 'markunread',
         label: 'Mail',
         badge: '32',
-        to: 'mail SECTION',
+        to: 'mail',
     },
     {
         icon: 'phone',
         label: 'Phone book',
-        to: 'phone SECTION',
+        to: 'phone',
     },
     {
         icon: 'account_balance',
         label: 'Balance',
-        to: 'balance SECTION',
+        to: 'balance',
     },
     {
         icon: 'shopping_cart',
         label: 'Shopping cart',
         badge: '4',
-        to: 'shopping cart SECTION',
+        to: 'shopping_cart',
     },
     {
         icon: 'wrench',
@@ -34,7 +34,7 @@ export const navigation: NavigationItemType[] = [
                     {
                         icon: '',
                         label: 'Language',
-                        to: 'language SECTION',
+                        to: 'language',
                     },
                     {
                         icon: '',
@@ -43,12 +43,12 @@ export const navigation: NavigationItemType[] = [
                             {
                                 icon: '',
                                 label: 'Email Notifications',
-                                to: 'email notifications SECTION',
+                                to: 'email_notifications',
                             },
                             {
                                 icon: '',
                                 label: 'SMS Notifications',
-                                to: 'sms notifications SECTION',
+                                to: 'sms_notifications',
                             },
                             {
                                 icon: 'arrow_forward',
@@ -61,7 +61,7 @@ export const navigation: NavigationItemType[] = [
                                             {
                                                 icon: '',
                                                 label: 'Go lower 1.1',
-                                                to: 'language SECTION',
+                                                to: 'language',
                                             },
                                             {
                                                 icon: '',
@@ -71,12 +71,12 @@ export const navigation: NavigationItemType[] = [
                                                     {
                                                         icon: '',
                                                         label: 'Go lower 1.2.1',
-                                                        to: 'email notifications SECTION',
+                                                        to: 'email_notifications',
                                                     },
                                                     {
                                                         icon: 'mode_edit',
                                                         label: 'Go lower 1.1.2',
-                                                        to: 'sms notifications SECTION',
+                                                        to: 'sms_notifications',
                                                     },
                                                 ],
                                             },
@@ -87,12 +87,12 @@ export const navigation: NavigationItemType[] = [
                                                     {
                                                         icon: '',
                                                         label: 'Go lower 1.3.3',
-                                                        to: 'email notifications SECTION',
+                                                        to: 'email_notifications',
                                                     },
                                                     {
                                                         icon: '',
                                                         label: 'Go lower 1.3.4',
-                                                        to: 'sms notifications SECTION',
+                                                        to: 'sms_notifications',
                                                     },
                                                 ],
                                             },
@@ -101,7 +101,7 @@ export const navigation: NavigationItemType[] = [
                                     {
                                         icon: '',
                                         label: 'And lower 2',
-                                        to: 'privacy SECTION',
+                                        to: 'privacy',
                                     },
                                 ],
                             },
@@ -112,7 +112,7 @@ export const navigation: NavigationItemType[] = [
             {
                 icon: '',
                 label: 'Privacy',
-                to: 'privacy SECTION',
+                to: 'privacy',
             },
         ],
     },
@@ -127,12 +127,12 @@ export const navigation: NavigationItemType[] = [
                     {
                         icon: '',
                         label: 'Sub-navigation Item 1',
-                        to: 'Sub-navigation Item 1 SECTION',
+                        to: 'subnavigation_item_1',
                     },
                     {
                         icon: '',
                         label: 'Sub-navigation Item 2',
-                        to: 'Sub-navigation Item 2 SECTION',
+                        to: 'subnavigation_item_2',
                     },
                 ],
             },
@@ -143,12 +143,12 @@ export const navigation: NavigationItemType[] = [
                     {
                         icon: '',
                         label: 'Sub-item 1',
-                        to: 'Sub-item 1 SECTION',
+                        to: 'Subitem_1',
                     },
                     {
                         icon: '',
                         label: 'Sub-item 2',
-                        to: 'Sub-item 2 SECTION',
+                        to: 'Subitem_2',
                     },
                 ],
             },
@@ -165,19 +165,19 @@ export const navigation: NavigationItemType[] = [
                     {
                         icon: '',
                         label: 'User Management',
-                        to: 'user management SECTION',
+                        to: 'user_management',
                     },
                     {
                         icon: '',
                         label: 'Permissions',
-                        to: 'permissions SECTION',
+                        to: 'permissions',
                     },
                 ],
             },
             {
                 icon: '',
                 label: 'Regular User',
-                to: 'regular user SECTION',
+                to: 'regular_user',
             },
         ],
     },

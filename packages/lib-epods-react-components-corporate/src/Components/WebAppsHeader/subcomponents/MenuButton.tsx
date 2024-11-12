@@ -12,11 +12,12 @@ export const MenuButton = (props) => {
       <div className={`${css({ '@media (min-width: 992px)': { display: 'none' } })}`}>
         <Button
           aria-label={buttonLabel}
+          aria-expanded={isOpen ? true : false}
           size="default"
           shape="round"
           theme="minimal"
           onlyIcon
-          iconBefore="menu"
+          iconBefore={isOpen ? 'close' : 'menu'}
           onClick={onClick}
         />
       </div>

@@ -6,6 +6,7 @@ export type NavigationPanelProps = {
   isExpanded?: boolean;
   contract: () => void;
   navigation?: NavigationItemType[];
+  setIsExpanded: (e)=>void;
 } & React.ComponentPropsWithRef<'div'>;
 
 export type LinkedListItemType = {
