@@ -29,7 +29,6 @@ export const StandardClausesContent = ({
   const sanitizedText = useMemo(() => DOMPurify.sanitize(text || '', { USE_PROFILES: { html: true } }), [text]);
 
   const handleSaveText = () => {
-    console.log(selected);
     handleSave(sanitizedText, selected);
     setCheckedClauses({});
     setText('');
@@ -38,7 +37,6 @@ export const StandardClausesContent = ({
 
   const handleCheckedClause = (e, index) => {
     const { name: id, value, checked } = e.target;
-    // console.log(JSON.parse(clause));
     setCheckedClauses((prev) => {
       const updated = {
         ...prev,
