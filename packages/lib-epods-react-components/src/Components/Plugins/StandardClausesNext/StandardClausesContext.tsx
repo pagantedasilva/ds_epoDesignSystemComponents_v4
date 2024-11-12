@@ -21,6 +21,7 @@ export const StandardClausesContent = ({
   const CLAUSE_PLACEHOLDER = 'Select standard clauses from list';
 
   const [text, setText] = useState<string>('');
+  const [selected, setSelected] = useState<StandardClauseItems[]>([]);
   const [checkedClauses, setCheckedClauses] = useState<{ [key: string]: string }>({});
   const { searchText, filteredClauses, handleSearch } = useClauseSearch(standardCauses);
   const [css] = useStyletron();
@@ -28,13 +29,16 @@ export const StandardClausesContent = ({
   const sanitizedText = useMemo(() => DOMPurify.sanitize(text || '', { USE_PROFILES: { html: true } }), [text]);
 
   const handleSaveText = () => {
-    handleSave(sanitizedText, undefined); // TODO: change undefined for clauses
+    console.log(selected);
+    handleSave(sanitizedText, selected);
     setCheckedClauses({});
     setText('');
+    setSelected([]);
   };
 
-  const handleCheckedClause = (e) => {
-    const { name: id, value } = e.target;
+  const handleCheckedClause = (e, index) => {
+    const { name: id, value, checked } = e.target;
+    // console.log(JSON.parse(clause));
     setCheckedClauses((prev) => {
       const updated = {
         ...prev,
@@ -46,6 +50,13 @@ export const StandardClausesContent = ({
           .join(CLAUSES_SEPARATOR)
       );
       return updated;
+    });
+    setSelected((prev) => {
+      const selectedClause = filteredClauses[index].clauses.filter((clause) => clause.id === id)[0];
+      if (checked) {
+        return [...prev, selectedClause];
+      }
+      return prev?.filter((clause) => clause.id !== id);
     });
   };
 
@@ -76,7 +87,7 @@ export const StandardClausesContent = ({
           }
           data-testid="epods-sc-accordion"
         >
-          {filteredClauses.map((item) => {
+          {filteredClauses.map((item, index) => {
             return (
               <div key={item.name}>
                 <StatefulPanel
@@ -97,7 +108,7 @@ export const StandardClausesContent = ({
                           checked={!!checkedClauses[clause.id]}
                           className={css({ padding: 'var(--epods--space-inset-squish-s)' })}
                           onChange={(e) => {
-                            handleCheckedClause(e);
+                            handleCheckedClause(e, index);
                           }}
                         >
                           {clause.title}
