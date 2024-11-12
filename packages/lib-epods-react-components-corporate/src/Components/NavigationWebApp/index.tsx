@@ -49,7 +49,7 @@ export const NavigationWebApp = (props: NavigationPanelProps) => {
   };
 
   // TO CLOSE SECONDARY PANEL WHEN CLICKING OUTSIDE
-  const submenuRef = useRef<HTMLDivElement>(null);
+  const submenuRef = useRef<HTMLDivElement | null>(null);
 
   const handleClickOutside = (event: MouseEvent) => {
     if (submenuRef.current && !submenuRef.current.contains(event.target as Node)) {
@@ -90,15 +90,16 @@ export const NavigationWebApp = (props: NavigationPanelProps) => {
   return (
     <div
       className="flex-grow-1 d-flex"
-      ref={submenuRef} // RESET THE NAVIGATION WHEN CLICKING OUTSIDE
-    >
+      >
       <aside className="d-flex position-relative">
         <div className={css(navigationPrimaryPanelStyles(overlay, isExpanded, openSubmenu))} {...rest}>
           <PrimaryPanel isExpanded={isExpanded} navigationTree={itemsInPrimary} handleItemClick={handleItemClick} />
         </div>
       </aside>
       <main className={css(openCloseSecondaryPanel(openSubmenu.length > 0))}>
-        <div className={css(navigationSecondaryPanelStyles(overlay, openSubmenu.length>0))} {...rest}>
+        <div className={css(navigationSecondaryPanelStyles(overlay, openSubmenu.length>0))} {...rest}
+            ref={submenuRef} // RESET THE NAVIGATION WHEN CLICKING OUTSIDE
+          >
           <SecondaryPanel
             submenu={openSubmenu}
             handleItemClick={handleItemClick}

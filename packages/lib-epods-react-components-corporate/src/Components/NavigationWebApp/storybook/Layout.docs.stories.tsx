@@ -26,7 +26,6 @@ export const Layout = ({ ...args }: WebAppsHeaderProps) => {
   const handleExpander = () => {
     setIsExpanded(!isExpanded);
     setIsAutomatic(false);
-    console.log({isExpanded});
   };
 
   const contract = () => {

@@ -1,8 +1,6 @@
 import { StyleObject } from "src/Themes";
 
 export const navigationPrimaryPanelStyles = (overlay, isExpanded, openSubmenu) => {
-  console.log('En navigatgionPrimaryPanelStyles');
-  console.log({overlay}, {isExpanded}, openSubmenu.length);
   return {
 
     '@media (max-width: 991px)': {

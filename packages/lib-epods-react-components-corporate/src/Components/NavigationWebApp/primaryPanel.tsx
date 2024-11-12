@@ -64,7 +64,6 @@ export const PrimaryPanel = (args: PrimaryPanelProps) => {
           theme="primary"
           handleClick={() => {
             handleItemClick(item);
-            // Enfocar el item después del click
             itemRefs.current[item.id]?.focus();
           }}
           onKeyDown={(e) => {
