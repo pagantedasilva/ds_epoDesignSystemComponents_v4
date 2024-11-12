@@ -75,21 +75,23 @@ export const info = () => {
             <div className="d-flex justify-content-space-between" style={{ flexDirection: 'column' }}>
               {i === 0 && (
                 <div
-                  className="d-flex align-items-center justify-content-center"
-                  style={{
-                    display: 'inline-flex',
-                    width: '20px',
-                    height: '20px',
-                    borderRadius: '50%',
-                    backgroundColor: '#404955',
-                    color: 'white',
-                    fontSize: '16px',
-                    lineHeight: '20px',
-                    fontWeight: '600',
-                  }}
-                >
-                  {ColumnBodyOptions.rowIndex + 1}
-                </div>
+                className="d-flex align-items-center justify-content-center"
+                style={{
+                  display: 'flex', 
+                  justifyContent: 'center', 
+                  alignItems: 'center',
+                  width: '20px',
+                  height: '20px',
+                  borderRadius: '50%',
+                  backgroundColor: '#404955',
+                  color: 'white',
+                  fontSize: '16px',
+                  lineHeight: '20px',
+                  fontWeight: '600',
+                }}
+              >
+                {ColumnBodyOptions.rowIndex + 1}
+              </div>
               )}
               <div
                 style={{
