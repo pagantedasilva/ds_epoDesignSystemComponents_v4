@@ -82,20 +82,25 @@ export const documents = () => {
                 }}
               >
                 {i === selectedColumns.length - 1 ? (
-                  <div className="d-flex justify-content-space-between gap-xs" >
-
-                    <div className='d-flex algin-items-center gap-xs m-s' style={{backgroundColor:'#404955', color:'#FFFFFF'}}>
+                  <div className="d-flex justify-content-space-between gap-xs">
+                    <div
+                      className="d-flex algin-items-center gap-xs"
+                      style={{ backgroundColor: '#404955', color: '#FFFFFF', padding: '9px', borderRadius: '4px' }}
+                    >
                       <MIcon
                         style={{
                           width: '20px',
-                          height: '20px',                
+                          height: '20px',
                         }}
                         icon="picture_as_pdf"
                       />
                       PDF
                     </div>
 
-                    <div className='d-flex align-items-center gap-xs m-s' style={{backgroundColor:'#D9DDE3', color:'#21252C'}}>
+                    <div
+                      className="d-flex align-items-center gap-xs"
+                      style={{ backgroundColor: '#D9DDE3', color: '#21252C', padding: '9px', borderRadius: '4px' }}
+                    >
                       <MIcon
                         style={{
                           width: '20px',
@@ -105,7 +110,6 @@ export const documents = () => {
                       />
                       HTML
                     </div>
-
                   </div>
                 ) : (
                   data[ColumnBodyOptions.field]
@@ -115,11 +119,7 @@ export const documents = () => {
           </div>
         )}
         field={col.field}
-        header={
-          <div className="d-flex align-items-center gap-s">
-            {col.header}
-          </div>
-        }
+        header={<div className="d-flex align-items-center gap-s">{col.header}</div>}
       />
     );
   });
@@ -127,9 +127,7 @@ export const documents = () => {
   return (
     <div>
       <div className="card">
-        <DataTableCorporate value={products} >
-          {dynamicColumns}
-        </DataTableCorporate>
+        <DataTableCorporate value={products}>{dynamicColumns}</DataTableCorporate>
       </div>
     </div>
   );
