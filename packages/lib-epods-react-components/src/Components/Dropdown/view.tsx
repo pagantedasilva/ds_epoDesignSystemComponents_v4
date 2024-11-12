@@ -10,6 +10,7 @@ import { overrides as customOverrides } from './overrides';
 import { presets } from './presets';
 import { OptionLabel } from './styles';
 import { IDummyProps } from './types';
+const Highlighter = require('react-highlight-words');
 
 /**
  * Used to use the expected ref - to be removed when we update baseui library
@@ -65,10 +66,12 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
     disabled,
     readOnly,
     multi,
+    highlightedSearch = false,
   } = props;
 
   const [css] = useStyletron();
   const [isExpanded, setIsExpanded] = useState<boolean>(!!startOpen);
+  const [inputValue, setInputValue] = useState('');
   const innerRef = ref?.current;
   const combinedRef = useCombinedRefs(ref, innerRef);
   const mountNodeRef = React.useRef<HTMLSpanElement>(null);
@@ -110,6 +113,17 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
     }
   }, [combinedRef, containsNode]);
 
+  const applyHighlight = (text: string) => {
+    return (
+      <Highlighter
+        searchWords={[inputValue]}
+        autoEscape={true}
+        textToHighlight={text}
+        highlightStyle={{ fontWeight: 'bold', backgroundColor: 'transparent' }}
+      />
+    );
+  };
+
   const getLabel = React.useCallback(
     ({ option }: Option) => {
       const itemBefore = value?.find((element: Option) => element.id == option.id) ? (
@@ -121,7 +135,7 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
       );
 
       return (
-        <>
+        <React.Fragment>
           {option.separator ? (
             <div
               className={css({
@@ -131,25 +145,26 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
                 marginTop: '0',
                 marginBottom: '0',
               })}
-            />
+            ></div>
           ) : (
             <div
               style={{
                 display: 'flex',
                 alignItems: 'center',
                 width: '100%',
-                height: `var(--epods--list-item-${size}-height)`,
+                height: 'var(--epods--list-item-' + size + '-height)',
+                paddingLeft: '8px',
               }}
             >
-              <span>{itemBefore}</span>
-              <span>{option.before}</span>
+              {itemBefore}
+              <span>{highlightedSearch ? applyHighlight(option.before) : option.before}</span>
               {/* Note: we need font-family inherit as the selected one
-					is bold and the global styles for the span override this :( */}
-              <OptionLabel>{option.label}</OptionLabel>
+            is bold and the global styles for the span override this :( */}
+              <OptionLabel>{highlightedSearch ? applyHighlight(option.label) : option.label}</OptionLabel>
               <span>{option.after}</span>
             </div>
           )}
-        </>
+        </React.Fragment>
       );
     },
     [css, value, props, size]
@@ -162,7 +177,8 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 
   const handleClose = React.useCallback(() => {
     setIsExpanded(false);
-    onClose && onClose();
+    highlightedSearch && setInputValue('');
+    props.onClose && props.onClose();
   }, [onClose]);
 
   const localOverrides = customOverrides(props, isExpanded, positive, icon, css, mountNodeRef, combinedRef);
@@ -172,6 +188,10 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
       <div>
         <SelectComponent
           {...props}
+          onInputChange={(e) => {
+            props.onInputChange && props.onInputChange(e);
+            highlightedSearch && setInputValue(e.target.value);
+          }}
           ref={combinedRef}
           valueComponent={multi ? MultiValue : SingleValue}
           error={error}
