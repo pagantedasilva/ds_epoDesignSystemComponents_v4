@@ -1,4 +1,4 @@
-import { cleanup, fireEvent, render, screen } from '@testing-library/react';
+import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { BaseProvider } from 'baseui';
 import React, { useState } from 'react';
@@ -98,7 +98,7 @@ describe('Standard clauses plugin', () => {
     );
   });
 
-  xtest('search filters elements', () => {
+  test('search filters elements', async () => {
     const mockHandleClose = jest.fn();
     const mockHandleSave = jest.fn();
     render(<StandardClauses handleClose={mockHandleClose} handleSave={mockHandleSave} />);
@@ -107,12 +107,11 @@ describe('Standard clauses plugin', () => {
     const searchComponent = screen.getByPlaceholderText('Search standard clauses') as HTMLInputElement;
     expect(accordionComponent.childElementCount).toEqual(dataSC.length);
     // Only 'Summary of consultation' should be displayed
-    fireEvent.focus(searchComponent);
     userEvent.type(searchComponent, 'summ');
-    expect(accordionComponent.childElementCount).toEqual(1);
+    await waitFor(() => expect(accordionComponent.childElementCount).toEqual(1));
     expect(screen.getByText('Summary of consultation')).toBeInTheDocument();
     searchComponent.setSelectionRange(0, 4);
-    userEvent.type(searchComponent, '{backspace}');
-    expect(accordionComponent.childElementCount).toEqual(dataSC.length);
+    userEvent.clear(searchComponent);
+    await waitFor(() => expect(accordionComponent.childElementCount).toEqual(dataSC.length));
   });
 });

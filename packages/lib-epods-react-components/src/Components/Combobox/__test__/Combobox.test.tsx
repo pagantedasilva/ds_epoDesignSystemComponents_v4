@@ -3,7 +3,6 @@ import { axe, toHaveNoViolations } from 'jest-axe';
 import React from 'react';
 import { Combobox } from '..';
 import { wrappedWithTheme } from '../../../Utilities/test/test-utils';
-import { Value } from '../types';
 
 describe('Combobox component', () => {
   let options = [
@@ -22,7 +21,7 @@ describe('Combobox component', () => {
         data-testid="epo-combobox"
         id="epo-combobox-97586"
         value={value}
-        mapOptionToString={(option) => option.label}
+        mapOptionToString={(option: any) => option.label}
         onChange={onChange}
         options={options}
       />
@@ -98,7 +97,7 @@ describe('Combobox component', () => {
         data-testid="epo-combobox-empty"
         id="epo-combobox-empty"
         value={''}
-        mapOptionToString={(option) => option.label}
+        mapOptionToString={(option: any) => option.label}
         onChange={onChange}
         options={emptyOptions}
       />
@@ -122,7 +121,7 @@ describe('Combobox component', () => {
         data-testid="epo-combobox"
         id="epo-combobox-97586"
         value="Azure"
-        mapOptionToString={(option) => option.label}
+        mapOptionToString={(option: any) => option.label}
         onChange={onChange}
         options={options}
         autoSelectOnFocus

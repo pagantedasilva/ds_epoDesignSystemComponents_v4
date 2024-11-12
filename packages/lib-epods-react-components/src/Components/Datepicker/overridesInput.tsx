@@ -49,7 +49,7 @@ export const overridesInput = (props: IDummyProps, noDataAriaProps): InputOverri
           ...InputBaseFontStyle(props),
           ...InputSpacing(props),
           ...InputDisabledStyle(props),
-          ...InputColorStyle($theme, props),
+          ...InputColorStyle(props),
           backgroundColor: 'transparent',
           color: 'var(--epods--color-text-primary)',
           height: `var(--epods--input-${props.size}-height)`,

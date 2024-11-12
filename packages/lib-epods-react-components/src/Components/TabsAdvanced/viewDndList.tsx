@@ -35,7 +35,7 @@ import {
 import { uListStyles, listItemStyles } from './styles';
 import { findIndexes, findItemAndIndexById, getProcessedOptions } from './utils';
 import { FloatingContextMenu } from '../Floating-ui/Components/viewFloatingElements';
-import { useContextMenu } from '../Contextmenu-next';
+import { useContextMenu } from '../Contextmenu';
 
 export const DndList = (props: DndListProps) => {
   const [css] = useStyletron();

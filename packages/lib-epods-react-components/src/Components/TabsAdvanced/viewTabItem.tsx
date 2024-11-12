@@ -76,7 +76,7 @@ const TabItem = (props: TabItemProps) => {
     return null;
   };
 
-  const handleInputBlur = (e: React.FocusEvent<HTMLInputElement> | React.KeyboardEvent<HTMLInputElement>) => {
+  const handleInputBlur = (e: React.FocusEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     const element = (e as React.FocusEvent<HTMLInputElement>).relatedTarget;
     if (
       element &&
@@ -95,11 +95,11 @@ const TabItem = (props: TabItemProps) => {
     setCurrentEditingTab(undefined);
   };
 
-  const handleNameChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+  const handleNameChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     setInputTabName(e.target.value);
   };
 
-  const handleInput = (e: React.KeyboardEvent<HTMLInputElement>) => {
+  const handleInput = (e) => {
     if (e.key === 'Enter' || e.key === 'Tab') {
       handleInputBlur(e);
     }

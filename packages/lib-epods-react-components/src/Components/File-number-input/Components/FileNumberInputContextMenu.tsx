@@ -40,7 +40,7 @@ const FileNumberInputContextMenu = forwardRef((props: { items: any; size: string
    * We need internal highlight index because some items might be disabled.
    * The highlight should happen only for enabled items
    */
-  const internalHightlightedIndexArray = useMemo(() => {
+  const internalHighlightedIndexArray = useMemo(() => {
     let i = 0;
     let result: number[] = [];
     items.forEach((item, index) => {
@@ -71,7 +71,7 @@ const FileNumberInputContextMenu = forwardRef((props: { items: any; size: string
 
     setTimeout(() => {
       const popoverElement = popoverRef.current as HTMLSpanElement;
-      const listElement = popoverElement.querySelector('ul') as HTMLUListElement;
+      const listElement = popoverElement?.querySelector('ul') as HTMLUListElement;
 
       if (listElement) {
         listElement.focus();
@@ -81,10 +81,10 @@ const FileNumberInputContextMenu = forwardRef((props: { items: any; size: string
 
   const onSelect = (event) => {
     const target = event.target as HTMLLIElement;
-    const dataIdAtribute = target.getAttribute('data-id');
+    const dataIdAttribute = target.getAttribute('data-id');
 
-    if (!dataIdAtribute) return;
-    const selectedItem = items.find((item) => item.id === dataIdAtribute);
+    if (!dataIdAttribute) return;
+    const selectedItem = items.find((item) => item.id === dataIdAttribute);
 
     if (!selectedItem) return;
 
@@ -168,15 +168,15 @@ const FileNumberInputContextMenu = forwardRef((props: { items: any; size: string
                 let newIndex = enabledHighlightedIndex + (event.code === 'ArrowDown' ? 1 : -1);
 
                 if (newIndex < 0) {
-                  newIndex = internalHightlightedIndexArray.length - 1;
+                  newIndex = internalHighlightedIndexArray.length - 1;
                 }
-                if (newIndex >= internalHightlightedIndexArray.length) {
+                if (newIndex >= internalHighlightedIndexArray.length) {
                   newIndex = 0;
                 }
 
-                if (newIndex >= 0 && newIndex < internalHightlightedIndexArray.length) {
+                if (newIndex >= 0 && newIndex < internalHighlightedIndexArray.length) {
                   setEnabledHighlightedIndex(newIndex);
-                  setHighlightedIndex(internalHightlightedIndexArray[newIndex]);
+                  setHighlightedIndex(internalHighlightedIndexArray[newIndex]);
                 }
               }
             }}

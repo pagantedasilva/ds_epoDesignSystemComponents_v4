@@ -65,7 +65,6 @@ module.exports = {
     '../src/Components/Radio-group/**/*.@(pg|docs|drupal).stories.@(tsx|mdx)',
     '../src/Components/Radio/**/*.@(pg|docs|drupal).stories.@(tsx|mdx)',
     '../src/Components/Role-indicator/**/*.stories.@(tsx|mdx)',
-    '../src/Components/SessionTabs/**/*.@(pg|docs|drupal).stories.@(tsx|mdx)',
     '../src/Components/Settings-panel/**/*.stories.@(tsx|mdx)',
     '../src/Components/SideCanvas/**/*.@(pg|docs|drupal).stories.@(tsx|mdx)',
     '../src/Components/Sidebar/**/*.@(pg|docs|drupal).stories.@(tsx|mdx)',
