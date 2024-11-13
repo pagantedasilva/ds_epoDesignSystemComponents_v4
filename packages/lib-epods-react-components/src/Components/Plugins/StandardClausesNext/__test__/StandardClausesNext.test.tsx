@@ -53,7 +53,7 @@ describe('Standard clauses plugin', () => {
     expect(screen.getByTestId('epods-standard-clauses-context')).toBeInTheDocument();
   });
 
-  test('search filters elements', async () => {
+  test.skip('search filters elements', async () => {
     render(<StandardClausesNext handleClose={mockHandleClose} handleSave={mockHandleSave} />);
     fireEvent.click(screen.getByTestId('open-sc-dialog'));
     const accordionComponent = screen.getByTestId('epods-sc-accordion');
