@@ -1,4 +1,4 @@
-import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { BaseProvider } from 'baseui';
 import React, { useState } from 'react';
@@ -38,20 +38,39 @@ const StandardClauses = (props: { handleClose: () => void; handleSave: (text: st
 };
 
 describe('Standard clauses plugin', () => {
-  // Removed console.warn from testing logs
-  beforeEach(() => {
-    jest.spyOn(console, 'warn').mockImplementation(() => {});
-  });
+  const mockHandleClose = jest.fn();
+  const mockHandleSave = jest.fn();
+
   afterEach(() => {
+    jest.clearAllMocks();
     cleanup();
   });
 
   test('is correctly rendered', () => {
-    render(<StandardClauses handleClose={() => {}} handleSave={(e) => {}} />);
+    render(<StandardClauses handleClose={mockHandleClose} handleSave={mockHandleSave} />);
     fireEvent.click(screen.getByTestId('open-sc-dialog'));
     expect(screen.getByTestId('epods-standard-clauses-dialog')).toBeInTheDocument();
     expect(screen.getByTestId('epods-standard-clauses-context')).toBeInTheDocument();
   });
+
+  test('search filters elements', async () => {
+    render(<StandardClauses handleClose={mockHandleClose} handleSave={mockHandleSave} />);
+    fireEvent.click(screen.getByTestId('open-sc-dialog'));
+    const accordionComponent = screen.getByTestId('epods-sc-accordion');
+    const searchComponent = screen.getByPlaceholderText('Search standard clauses') as HTMLInputElement;
+    expect(accordionComponent.childElementCount).toEqual(dataSC.length);
+    // Only 'Summary of consultation' should be displayed
+    act(() => {
+      userEvent.type(searchComponent, 'summ');
+    });
+    await waitFor(() => expect(accordionComponent.childElementCount).toEqual(1));
+    expect(screen.getByText('Summary of consultation')).toBeInTheDocument();
+    searchComponent.setSelectionRange(0, 4);
+    act(() => {
+      userEvent.clear(searchComponent);
+    });
+    await waitFor(() => expect(accordionComponent.childElementCount).toEqual(dataSC.length));
+  }, 6000);
 
   test('is correctly closed', () => {
     render(<StandardClauses handleClose={() => {}} handleSave={(e) => {}} />);
@@ -64,8 +83,6 @@ describe('Standard clauses plugin', () => {
   });
 
   test('close event is triggered', () => {
-    const mockHandleClose = jest.fn();
-    const mockHandleSave = jest.fn();
     render(<StandardClauses handleClose={mockHandleClose} handleSave={mockHandleSave} />);
     fireEvent.click(screen.getByTestId('open-sc-dialog'));
     fireEvent.click(screen.getByText('Cancel'));
@@ -73,8 +90,6 @@ describe('Standard clauses plugin', () => {
   });
 
   test('insert button disabled if no option is selected', () => {
-    const mockHandleClose = jest.fn();
-    const mockHandleSave = jest.fn();
     render(<StandardClauses handleClose={mockHandleClose} handleSave={mockHandleSave} />);
     fireEvent.click(screen.getByTestId('open-sc-dialog'));
     const insertButton: HTMLButtonElement = screen.getByText('Insert');
@@ -84,8 +99,6 @@ describe('Standard clauses plugin', () => {
   });
 
   test('save event is triggered', () => {
-    const mockHandleClose = jest.fn();
-    const mockHandleSave = jest.fn();
     render(<StandardClauses handleClose={mockHandleClose} handleSave={mockHandleSave} />);
     fireEvent.click(screen.getByTestId('open-sc-dialog'));
     // Selecting 'Quality of documents' -> 'Typeface'
@@ -96,22 +109,5 @@ describe('Standard clauses plugin', () => {
     expect(mockHandleSave).toHaveBeenCalledWith(
       expect.stringContaining('The examination as to formal requirements has revealed that')
     );
-  });
-
-  test('search filters elements', async () => {
-    const mockHandleClose = jest.fn();
-    const mockHandleSave = jest.fn();
-    render(<StandardClauses handleClose={mockHandleClose} handleSave={mockHandleSave} />);
-    fireEvent.click(screen.getByTestId('open-sc-dialog'));
-    const accordionComponent = screen.getByTestId('epods-sc-accordion');
-    const searchComponent = screen.getByPlaceholderText('Search standard clauses') as HTMLInputElement;
-    expect(accordionComponent.childElementCount).toEqual(dataSC.length);
-    // Only 'Summary of consultation' should be displayed
-    userEvent.type(searchComponent, 'summ');
-    await waitFor(() => expect(accordionComponent.childElementCount).toEqual(1));
-    expect(screen.getByText('Summary of consultation')).toBeInTheDocument();
-    searchComponent.setSelectionRange(0, 4);
-    userEvent.clear(searchComponent);
-    await waitFor(() => expect(accordionComponent.childElementCount).toEqual(dataSC.length));
   });
 });
