@@ -75,10 +75,7 @@ export const MultiLevelMenuItem = React.forwardRef<HTMLButtonElement, MultiLevel
       useListNavigationOverrides = {},
       useTypeaheadOverrides = {},
       safePolygonOverrides = {},
-      ulStylesOverrides = {
-        ...floatingStyles,
-        top: isNested ? '-14px' : 0
-      },
+      ulStylesOverrides = {},
       singleItemStylesOverrides = {},
     } = overrides ?? {};
 
@@ -190,7 +187,7 @@ export const MultiLevelMenuItem = React.forwardRef<HTMLButtonElement, MultiLevel
             >
               <ul
                 ref={refs.setFloating}
-                className={css(ulStyles(ulStylesOverrides))}
+                className={css(ulStyles(ulStylesOverrides, floatingStyles))}
                 data-testid={`${TEST_ID}-list`}
                 {...getFloatingProps()}
               >
@@ -237,7 +234,7 @@ export const MultiLevelMenuItem = React.forwardRef<HTMLButtonElement, MultiLevel
               >
                 <ul
                   ref={refs.setFloating}
-                  className={css(ulStyles(ulStylesOverrides))}
+                  className={css(ulStyles(ulStylesOverrides, floatingStyles))}
                   // style={{ ...floatingStyles}}
                   data-testid={`${TEST_ID}-list`}
                   {...getFloatingProps()}
@@ -252,8 +249,6 @@ export const MultiLevelMenuItem = React.forwardRef<HTMLButtonElement, MultiLevel
     );
 
     if (!isNested && standaloneList) {
-      console.log("activeIndex", context)
-      console.log("floatingContext", floatingContext)
       return <FloatingTree>{renderItemWrapper}</FloatingTree>;
     }
 
