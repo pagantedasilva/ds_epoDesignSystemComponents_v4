@@ -92,13 +92,11 @@ export const Middleware = () => {
             onClick={(selectedItem) => {
               console.log('selectedItem?.item.actionId', selectedItem?.item.actionId);
             }}
-            overrides={
-              {
-                useFloatingOverrides: {
-                  middleware: [offset(25)],
-                },
-              }
-            }
+            overrides={{
+              useFloatingOverrides: {
+                middleware: [offset(25)],
+              },
+            }}
           />
         </DecorativeDrawer>
       </div>
@@ -113,13 +111,11 @@ export const Middleware = () => {
             onClick={(selectedItem) => {
               console.log('selectedItem?.item.actionId', selectedItem?.item.actionId);
             }}
-            overrides={
-              {
-                useFloatingOverrides: {
-                  middleware: [autoPlacement()],
-                },
-              }
-            }
+            overrides={{
+              useFloatingOverrides: {
+                middleware: [autoPlacement()],
+              },
+            }}
           />
         </DecorativeDrawer>
       </div>
@@ -134,21 +130,18 @@ export const Middleware = () => {
             onClick={(selectedItem) => {
               console.log('selectedItem?.item.actionId', selectedItem?.item.actionId);
             }}
-            overrides={
-              {
-                useFloatingOverrides: {
-                  middleware: [flip({
+            overrides={{
+              useFloatingOverrides: {
+                middleware: [
+                  flip({
                     fallbackPlacements: ['right', 'bottom', 'left'],
-                  })],
-                },
-              }
-            }
+                  }),
+                ],
+              },
+            }}
           />
         </DecorativeDrawer>
       </div>
     </div>
   );
 };
-
-
-

@@ -34,7 +34,7 @@ export const ContextMenu = () => {
   const items = generateNestedList(itemsPerLevel, numberOfItems, exampleContentGenerator);
 
   // Important: Floating ContextMenu requires the DS useContextMenu hook or a custom solution
-  const { menuProps, onContextMenu, closeContextMenu } = useContextMenu()
+  const { menuProps, onContextMenu, closeContextMenu } = useContextMenu();
 
   return (
     <div
@@ -52,10 +52,7 @@ export const ContextMenu = () => {
         setNumberOfItems={setNumberOfItems}
       />
 
-      <div
-        className={css(cardClass)}
-        onContextMenu={onContextMenu}
-      >
+      <div className={css(cardClass)} onContextMenu={onContextMenu}>
         <h3>Floating context menu</h3>
 
         <p>Right click to show context menu</p>
@@ -68,9 +65,7 @@ export const ContextMenu = () => {
           }}
           menuProps={menuProps}
           closeContextMenu={closeContextMenu}
-          overrides={
-            { ulStylesOverrides: { maxHeight: "300px" } }
-          }
+          overrides={{ ulStylesOverrides: { maxHeight: '300px' } }}
         />
       </div>
     </div>

@@ -8,8 +8,8 @@ import { IMenuContext, IFloatingDropdownMenuOverrides, IFloatingListOverrides } 
 export const MenuContext = React.createContext<IMenuContext>({
   getItemProps: () => ({}),
   activeIndex: null,
-  setActiveIndex: () => { },
-  setHasFocusInside: () => { },
+  setActiveIndex: () => {},
+  setHasFocusInside: () => {},
   isOpen: false,
   overrides: {},
 });
@@ -19,21 +19,18 @@ export const FloatingDropdownMenu = (props: IFloatingDropdownMenuOverrides) => {
   const contextValue = {
     getItemProps: () => ({}),
     activeIndex: null,
-    setActiveIndex: () => { },
-    setHasFocusInside: () => { },
+    setActiveIndex: () => {},
+    setHasFocusInside: () => {},
     isOpen: false,
-    overrides
+    overrides,
   };
 
   return (
-    <MenuContext.Provider
-      value={contextValue}
-    >
+    <MenuContext.Provider value={contextValue}>
       <MultiLevelMenuItem label={buttonComponent}>
         <RecursiveSubMenu items={items} onClick={onClick} />
       </MultiLevelMenuItem>
     </MenuContext.Provider>
-
   );
 };
 
@@ -45,20 +42,15 @@ export const FloatingContextMenu = (props: any) => {
   const contextValue = {
     getItemProps: () => ({}),
     activeIndex: null,
-    setActiveIndex: () => { },
-    setHasFocusInside: () => { },
+    setActiveIndex: () => {},
+    setHasFocusInside: () => {},
     isOpen: false,
-    overrides
+    overrides,
   };
 
   return (
-    <MenuContext.Provider
-      value={contextValue}
-    >
-      <div
-        ref={menuProps.ref}
-        style={contextMenuRootStyle(menuProps)}
-      >
+    <MenuContext.Provider value={contextValue}>
+      <div ref={menuProps.ref} style={contextMenuRootStyle(menuProps)}>
         <MultiLevelMenuItem label="" closeContextMenu={closeContextMenu}>
           <RecursiveSubMenu items={items} onClick={onClick} />
         </MultiLevelMenuItem>
@@ -72,22 +64,19 @@ export const FloatingListMenu = (props: IFloatingListOverrides) => {
   const contextValue = {
     getItemProps: () => ({}),
     activeIndex: null,
-    setActiveIndex: () => { },
-    setHasFocusInside: () => { },
+    setActiveIndex: () => {},
+    setHasFocusInside: () => {},
     isOpen: false,
     standaloneList: true,
     overrides,
   };
 
   return (
-    <MenuContext.Provider
-      value={contextValue}
-    >
+    <MenuContext.Provider value={contextValue}>
       <MultiLevelMenuItem label="">
         <RecursiveSubMenu items={items} onClick={onClick} />
       </MultiLevelMenuItem>
     </MenuContext.Provider>
-
   );
 };
 
@@ -107,7 +96,15 @@ const RecursiveSubMenu = (props: any) => {
             </MultiLevelMenuItem>
           );
         } else {
-          return <SingleLevelMenuItem key={`item-${index}`} label={item.label} icon={item.icon} onClick={onClick} item={item} />;
+          return (
+            <SingleLevelMenuItem
+              key={`item-${index}`}
+              label={item.label}
+              icon={item.icon}
+              onClick={onClick}
+              item={item}
+            />
+          );
         }
       })}
     </>

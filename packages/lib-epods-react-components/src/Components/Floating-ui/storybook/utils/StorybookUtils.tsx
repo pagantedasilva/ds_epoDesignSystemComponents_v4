@@ -21,7 +21,7 @@ export const containerStyles: StyleObject = {
   display: 'flex',
   flexDirection: 'column',
   justifyContent: 'space-between',
-}
+};
 
 export const SliderControls = ({ itemsPerLevel, setItemsPerLevel, numberOfItems, setNumberOfItems }) => {
   const [css] = useStyletron();

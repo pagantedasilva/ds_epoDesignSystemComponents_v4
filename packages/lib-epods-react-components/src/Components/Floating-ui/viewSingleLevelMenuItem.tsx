@@ -1,11 +1,7 @@
 import * as React from 'react';
 import { SingleLevelMenuItemProps } from './types';
 import { singleItemStyles } from './styles';
-import {
-  useFloatingTree,
-  useListItem,
-  useMergeRefs,
-} from '@floating-ui/react';
+import { useFloatingTree, useListItem, useMergeRefs } from '@floating-ui/react';
 import { MenuContext } from '.';
 import { useStyletron } from 'styletron-react';
 import { PopoverListItem } from './Components/PopoverListItem';
@@ -30,13 +26,13 @@ export const SingleLevelMenuItem = React.forwardRef<
       aria-disabled={item.disabled}
       {...context.getItemProps({
         onClick(event: React.MouseEvent<HTMLButtonElement>) {
-          if (disabled) return
+          if (disabled) return;
           props.onClick?.({ event, item } as any);
           tree?.events.emit('click');
         },
         onKeyDown(event: React.KeyboardEvent<HTMLDivElement>) {
-          if (event.key === "Enter") {
-            if (disabled) return
+          if (event.key === 'Enter') {
+            if (disabled) return;
             event.preventDefault();
             props.onClick?.({ event, item } as any);
             tree?.events.emit('click');

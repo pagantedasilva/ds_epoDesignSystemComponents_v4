@@ -106,9 +106,7 @@ export const UseListNavigation = () => {
             onClick={(selectedItem) => {
               console.log('selectedItem?.item.actionId', selectedItem?.item.actionId);
             }}
-            overrides={
-              { useListNavigationOverrides: { openOnArrowKeyDown: false } as UseListNavigationProps }
-            }
+            overrides={{ useListNavigationOverrides: { openOnArrowKeyDown: false } as UseListNavigationProps }}
           />
         </DecorativeDrawer>
       </div>
@@ -123,15 +121,10 @@ export const UseListNavigation = () => {
             onClick={(selectedItem) => {
               console.log('selectedItem?.item.actionId', selectedItem?.item.actionId);
             }}
-            overrides={
-              { useListNavigationOverrides: { loop: true } as UseListNavigationProps }
-            }
+            overrides={{ useListNavigationOverrides: { loop: true } as UseListNavigationProps }}
           />
         </DecorativeDrawer>
       </div>
     </div>
   );
 };
-
-
-

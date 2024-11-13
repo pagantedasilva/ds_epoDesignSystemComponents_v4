@@ -107,17 +107,12 @@ export const UseFloating = () => {
             onClick={(selectedItem) => {
               console.log('selectedItem?.item.actionId', selectedItem?.item.actionId);
             }}
-            overrides={
-              {
-                useFloatingOverrides: { placement: 'left-start' as Placement },
-              }
-            }
+            overrides={{
+              useFloatingOverrides: { placement: 'left-start' as Placement },
+            }}
           />
         </DecorativeDrawer>
       </div>
     </div>
   );
 };
-
-
-

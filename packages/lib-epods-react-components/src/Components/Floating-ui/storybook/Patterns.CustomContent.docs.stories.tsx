@@ -5,7 +5,6 @@ import { useStyletron } from 'styletron-react';
 import { Button, FormControl, Icon, Input } from '../..';
 import { generateTagDrawerItems, DecorativeDrawer, containerStyles } from './utils/StorybookUtils';
 
-
 export default {
   title: 'Experimental/FloatingUI/Patterns',
   component: FloatingDropdownMenu,
@@ -139,9 +138,7 @@ export const CustomContent = () => {
 
   return (
     <div className={css({ display: 'flex', flexDirection: 'row', gap: '4px' })}>
-      <div
-        className={css(containerStyles)}
-      >
+      <div className={css(containerStyles)}>
         <h4>2. No focus managment (default FloatingUI behavior)</h4>
         <DecorativeDrawer>
           <FloatingDropdownMenu
@@ -156,9 +153,7 @@ export const CustomContent = () => {
           />
         </DecorativeDrawer>
       </div>
-      <div
-        className={css(containerStyles)}
-      >
+      <div className={css(containerStyles)}>
         <h4>3. Setting the focus programatically via useEffect</h4>
         <DecorativeDrawer>
           <FloatingDropdownMenu

@@ -106,15 +106,10 @@ export const UseTypeahead = () => {
             onClick={(selectedItem) => {
               console.log('selectedItem?.item.actionId', selectedItem?.item.actionId);
             }}
-            overrides={
-              { useTypeaheadOverrides: { enabled: false } as UseTypeaheadProps }
-            }
+            overrides={{ useTypeaheadOverrides: { enabled: false } as UseTypeaheadProps }}
           />
         </DecorativeDrawer>
       </div>
     </div>
   );
 };
-
-
-
