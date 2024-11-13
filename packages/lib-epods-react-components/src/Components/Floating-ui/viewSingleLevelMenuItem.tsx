@@ -9,12 +9,12 @@ import { PopoverListItem } from './Components/PopoverListItem';
 export const SingleLevelMenuItem = React.forwardRef<
   HTMLButtonElement,
   SingleLevelMenuItemProps & React.ButtonHTMLAttributes<HTMLButtonElement>
->(({ item, disabled, icon, label, ...props }, forwardedRef) => {
+>(({ item, icon, label, ...props }, forwardedRef) => {
   const [css] = useStyletron();
   const context = React.useContext(MenuContext);
   const { overrides } = context;
   const { singleItemStylesOverrides } = overrides ?? {};
-  const listItem = useListItem({ label: disabled ? null : label });
+  const listItem = useListItem({ label: item.disabled ? null : label });
   const tree = useFloatingTree();
   const isActive = listItem.index === context.activeIndex;
 
@@ -24,20 +24,35 @@ export const SingleLevelMenuItem = React.forwardRef<
       role="menuitem"
       tabIndex={isActive ? 0 : -1}
       aria-disabled={item.disabled}
-      {...context.getItemProps({
-        onClick(event: React.MouseEvent<HTMLButtonElement>) {
-          if (disabled) return;
+      onClick={(event: React.MouseEvent<HTMLDivElement>) => {
+        if (!item.disabled) {
           props.onClick?.({ event, item } as any);
           tree?.events.emit('click');
-        },
-        onKeyDown(event: React.KeyboardEvent<HTMLDivElement>) {
-          if (event.key === 'Enter') {
-            if (disabled) return;
-            event.preventDefault();
-            props.onClick?.({ event, item } as any);
-            tree?.events.emit('click');
-          }
-        },
+        }
+      }}
+      onKeyDown={(event: React.KeyboardEvent<HTMLDivElement>) => {
+        event.preventDefault();
+        if (event.key === 'Enter' && !item.disabled) {
+          props.onClick?.({ event, item } as any);
+          tree?.events.emit('click');
+        }
+      }}
+      // TODO: Check why context props are not working
+      {...context.getItemProps({
+        // onClick(event: React.MouseEvent<HTMLDivElement>) {
+        //   console.log('onClick');
+        //   if (disabled) return;
+        //   props.onClick?.({ event, item } as any);
+        //   tree?.events.emit('click');
+        // },
+        // onKeyDown(event: React.KeyboardEvent<HTMLDivElement>) {
+        //   if (event.key === 'Enter') {
+        //     if (disabled) return;
+        //     event.preventDefault();
+        //     props.onClick?.({ event, item } as any);
+        //     tree?.events.emit('click');
+        //   }
+        // },
         onFocus(event: React.FocusEvent<HTMLButtonElement>) {
           props.onFocus?.(event);
           context.setHasFocusInside(true);
