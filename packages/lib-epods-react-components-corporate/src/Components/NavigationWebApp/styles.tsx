@@ -1,6 +1,6 @@
 import { StyleObject } from "src/Themes";
 
-export const navigationLanguagesPanelStyles = (overlay, isExpanded, openSubmenu) => {
+export const navigationLanguagesPanelStyles = (openSubmenu) => {
   return {
 
     '@media screen and (max-width: 768px)': {
@@ -12,7 +12,7 @@ export const navigationLanguagesPanelStyles = (overlay, isExpanded, openSubmenu)
     },
 
     backgroundColor: 'var(--epods--color-corporate-cool-grey-29)',
-    position: overlay ? 'absolute' : 'relative',
+    position: 'relative',
     padding: 'var(--epods--space-inset-xs)',
     height: '64px',
     width: openSubmenu ? '400px' : '0px',
@@ -21,10 +21,11 @@ export const navigationLanguagesPanelStyles = (overlay, isExpanded, openSubmenu)
   } as StyleObject;
 };
 
-export const navigationPrimaryPanelStyles = (overlay, isExpanded, openSubmenu) => {
+export const navigationPrimaryPanelStyles = (isExpanded, openSubmenu) => {
   return {
 
     '@media screen and (max-width: 768px)': {
+      display: isExpanded ? 'block' : 'none',
       opacity: !isExpanded ? 0 : openSubmenu.length > 0 ? 0 : 1,
       zIndex: 1000,
       width: '100vw',
@@ -35,14 +36,14 @@ export const navigationPrimaryPanelStyles = (overlay, isExpanded, openSubmenu) =
 
     opacity: 1,
     backgroundColor: '#333a44',
-    position: overlay ? 'absolute' : 'relative',
+    position: 'relative',
     height: '100%',
     width: isExpanded ? '400px' : '64px',
     transition: 'width 1s ease',
   } as StyleObject;
 };
 
-export const navigationSecondaryPanelStyles = (overlay, openSubmenu) => {
+export const navigationSecondaryPanelStyles = (openSubmenu) => {
   return {
 
     '@media screen and (max-width: 768px)': {
@@ -53,7 +54,7 @@ export const navigationSecondaryPanelStyles = (overlay, openSubmenu) => {
     },
 
     backgroundColor: 'var(--epods--color-corporate-cool-grey-29)',
-    position: overlay ? 'absolute' : 'relative',
+    position: 'relative',
     padding: 'var(--epods--space-inset-xs)',
     height: '100%',
     width: openSubmenu ? '400px' : '0px',

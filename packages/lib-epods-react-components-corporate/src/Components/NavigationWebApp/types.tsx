@@ -1,14 +1,11 @@
 import { NavigationItemType } from '../NavigationItem/types';
 
 export type NavigationPanelProps = {
-  theme?: 'primary' | 'secondary';
-  overlay?: boolean;
   isExpanded?: boolean;
+  setIsExpanded: (e) => void;
   contract: () => void;
   navigation?: NavigationItemType[];
   languages?: NavigationItemType[];
-  setIsExpanded: (e) => void;
-  utilitiesSection?: React.ReactNode;
 } & React.ComponentPropsWithRef<'div'>;
 
 export type LinkedListItemType = {
