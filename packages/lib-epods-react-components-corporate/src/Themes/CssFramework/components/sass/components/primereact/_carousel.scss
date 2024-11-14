@@ -25,15 +25,6 @@
         cursor: pointer;
       }
 
-      &.hide-indicators .p-carousel-content .p-carousel-indicators {
-        display: none;
-      }
-
-      &.phantom-carousel .p-carousel-content .p-carousel-container .p-carousel-prev,
-      &.phantom-carousel .p-carousel-content .p-carousel-container .p-carousel-next {
-        display: none;
-      }
-
       .p-carousel-indicators {
         bottom: 0;
         width: 100%;
@@ -85,10 +76,6 @@
         & .p-carousel-next-icon {
           display: flex;
           color: var(--epods--color-text-inverted);
-
-          & .phantom-carousel {
-            color: none !important;
-          }
 
           &:before {
             font-family: 'EPO-DS-Custom-Icon-Font-V2';
@@ -188,11 +175,6 @@
 
   /* BEGIN CSS FROM THEME */
 
-  &.phantom-carousel .p-carousel .p-carousel-content .p-carousel-prev,
-  &.phantom-carousel .p-carousel .p-carousel-content .p-carousel-next {
-    background: none !important;
-  }
-
   .p-carousel .p-carousel-content .p-carousel-prev,
   .p-carousel .p-carousel-content .p-carousel-next {
     width: var(--epods--icon-x-large);
@@ -247,4 +229,38 @@
   }
 
   /* END CSS FROM THEME */
+}
+
+:root [data-epo='epo-controlled-carousel-#{$version}'],
+[epo-theme='corporate'] [data-epo='epo-controlled-carousel-#{$version}'] {
+  .prime-carousel {
+    .p-carousel {
+      &.hide-indicators .p-carousel-content .p-carousel-indicators {
+        display: none;
+      }
+
+      &.phantom-carousel .p-carousel-content .p-carousel-container .p-carousel-prev,
+      &.phantom-carousel .p-carousel-content .p-carousel-container .p-carousel-next {
+        display: none;
+      }
+
+      .p-carousel-prev {
+        & .p-carousel-prev-icon {
+          & .phantom-carousel {
+            color: none !important;
+          }
+        }
+      }
+    }
+
+    &.phantom-carousel .p-carousel .p-carousel-content .p-carousel-prev,
+    &.phantom-carousel .p-carousel .p-carousel-content .p-carousel-next {
+      background: none !important;
+    }
+  }
+
+  &.phantom-carousel .p-carousel .p-carousel-content .p-carousel-prev,
+  &.phantom-carousel .p-carousel .p-carousel-content .p-carousel-next {
+    background: none !important;
+  }
 }

@@ -4,6 +4,7 @@ import { CarouselNavigator } from '../CarouselNavigator';
 import { useStyletron } from '@epo/epods-react-components';
 import { primeCarouselStyles, carouselNavigatorStyles } from './styles';
 import { Button } from '../Button';
+import meta from '../../meta-data.json';
 
 export interface ControlledCarouselProps {
   items: any[];
@@ -64,7 +65,11 @@ export const ControlledCarousel: React.FC<ControlledCarouselProps> = ({
   }
 
   return (
-    <div className={`controlled-carousel`} data-epo="epo-controlled-carousel">
+    <div
+      data-testid="epo-controlled-carousel"
+      data-epo={`epo-controlled-carousel-${meta.version}`}
+      {...{ part: `epo-carousel-${meta.version}` }}
+    >
       <div className={`position-relative ${css(primeCarouselStyles)}`}>
         <Button
           theme="inverted"
@@ -104,7 +109,6 @@ export const ControlledCarousel: React.FC<ControlledCarouselProps> = ({
               handleUserInteraction();
               handlePageChange(index);
             }}
-            mediaQuery={false}
           />
         </div>
       </div>

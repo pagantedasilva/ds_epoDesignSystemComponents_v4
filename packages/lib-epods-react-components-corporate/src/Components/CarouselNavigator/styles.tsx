@@ -28,9 +28,14 @@ export const labelWrapper: (isActive: boolean) => StyleObject = (isActive) => ({
   boxShadow: '0 4px 8px rgba(0, 0, 0, 0.1)',
   borderRadius: 'var(--epods--border-radius)',
   maxWidth: '160px',
+  justifyContent: 'start',
 
   [CorporateNavigatorSMBreakpoint]: {
     boxShadow: 'none',
+  },
+
+  [CorporateNavigatorMDBreakpoint]: {
+    maxWidth: '36px',
   },
 
   '&:focus:not(:active)': {
@@ -66,6 +71,9 @@ export const labelStyles: (
   [CorporateNavigatorSMBreakpoint]: {
     padding: 'var(--epods--space-inset-xxs)',
   },
+  [CorporateNavigatorMDBreakpoint]: {
+    justifyContent: 'center',
+  },
 });
 
 export const labelContentStyles: StyleObject = {
@@ -86,7 +94,7 @@ export const circleStyles: (isActive: boolean, mediaQuery?: boolean) => StyleObj
   mediaQuery = true
 ) => ({
   backgroundColor: isActive ? 'var(--epods--color-signal-info-icon)' : 'var(--epods--color-text-button)',
-  border: isActive ? '1px solid var(--epods--color-corporate-neutral-black)' : 'none',
+  border: `1px solid ${isActive ? 'var(--epods--color-signal-info-icon)' : 'var(--epods--color-corporate-neutral-black)'}`,
   borderRadius: '50%',
   width: '16px',
   height: '16px',

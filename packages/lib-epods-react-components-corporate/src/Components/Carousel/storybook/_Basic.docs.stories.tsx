@@ -50,7 +50,7 @@ const StoryCard = (likes: number) => {
     <ContentCard
       key={`storybook-primecarousel-${likes}`}
       style={{ '--epods--contentcard-root-width': 'none', border: 'none' }}
-      className="m-s border border-light rounded"
+      className="m-s border border-light rounded p-m"
     >
       <StorybookImageMock className="mx-l" />
       <div className="pt-s">
@@ -74,7 +74,7 @@ const StoryCard = (likes: number) => {
 export const _Carousel = ({ ...args }: PrimeCarouselStandardProps) => {
   const mockLikes = [3, 5, 7, 9, 11, 13, 15];
   return (
-    <div style={{ maxWidth: '600px' }} className="border border-dashed rounded">
+    <div className="border border-dashed rounded">
       <PrimeCarousel
         key={JSON.stringify(args)}
         {...args}

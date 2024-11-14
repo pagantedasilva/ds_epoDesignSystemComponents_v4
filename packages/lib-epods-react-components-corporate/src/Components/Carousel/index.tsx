@@ -12,7 +12,7 @@ export const PrimeCarousel = React.forwardRef((props: PrimeCarouselStandardProps
       data-epo={`epo-carousel-${meta.version}`}
       {...{ part: `epo-carousel-${meta.version}` }}
     >
-      <div className={`${className && className} prime-carousel ${disablePaddingX ? 'px-0' : ''} border`}>
+      <div className={`${className || ''} prime-carousel ${disablePaddingX ? 'px-0' : ''}`}>
         <Carousel
           {...rest}
           circular={circular}
