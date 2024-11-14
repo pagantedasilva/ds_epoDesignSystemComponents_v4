@@ -1,7 +1,7 @@
 import React from 'react';
 import { IDummyProps } from './types';
 import { ToolbarWrapper, toolbarChildStyle } from './styles';
-import * as meta from '../../meta-data.json';
+import meta from '../../meta-data.json';
 import { useStyletron } from 'styletron-react';
 
 const ToolbarContainer = ({ className, children, size = 'default', ...rest }: IDummyProps) => {

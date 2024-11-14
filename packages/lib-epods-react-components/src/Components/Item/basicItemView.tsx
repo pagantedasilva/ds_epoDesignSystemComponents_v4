@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { borderRadius, marginSize } from '../../Utilities/utils/Theming';
 import { StyleObject, Theme, useStyletron } from '../../Themes';
 import { TItem } from '../List/types';
-import * as meta from '../../meta-data.json';
+import meta from '../../meta-data.json';
 import { MIcon, NoIcon } from '../Icon';
 
 type TUtilClassname = {

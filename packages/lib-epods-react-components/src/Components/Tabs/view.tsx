@@ -2,7 +2,7 @@ import { mergeOverrides, useStyletron } from 'baseui';
 import { Tab, Tabs } from 'baseui/tabs-motion';
 import { debounce } from 'lodash';
 import React, { useCallback, useEffect, useRef, useState } from 'react';
-import * as meta from '../../meta-data.json';
+import meta from '../../meta-data.json';
 import { withPermissionsProps } from '../../Utilities/hoc/withPermissions';
 import { MIcon } from '../Icon';
 import { overrides as customOverrides, customTabOverrides } from './overrides';

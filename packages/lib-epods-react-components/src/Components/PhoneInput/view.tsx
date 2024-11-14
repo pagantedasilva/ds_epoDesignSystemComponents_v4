@@ -4,7 +4,7 @@ import React from 'react';
 import { getHTMLAttributes } from '../../Utilities/utils/Funtions/data-aria-attrs';
 import { overrides as customOverrides } from './overrides';
 import { IDummyProps } from './types';
-import * as meta from '../../meta-data.json';
+import meta from '../../meta-data.json';
 import { useStyletron } from 'styletron-react';
 import { MIcon } from '../Icon';
 

@@ -6,7 +6,7 @@ import {
   externalPanelPanelContainerStyles,
   externalPanelContentStyles,
 } from './styles';
-import * as meta from '../../meta-data.json';
+import meta from '../../meta-data.json';
 
 export const ExternalPanelView = React.forwardRef((props: IDummyProps, ref: any) => {
   const { layout = 'default', cover, ...rest } = props;

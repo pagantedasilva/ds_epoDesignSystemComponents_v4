@@ -4,7 +4,7 @@ import React from 'react';
 import { useStyletron } from '@epo/epods-react-components';
 import { MIcon } from '@epo/epods-react-components/src/Components/Icon'; // change to lib
 import { linkStyle, parentStyle } from './styles';
-import * as meta from '../../meta-data.json';
+import meta from '../../meta-data.json';
 
 export type LinkProps = {
   children?: React.ReactNode;

@@ -1,6 +1,6 @@
 import React, { useCallback, useState } from 'react';
 import { useStyletron } from '../../Themes';
-import * as meta from '../../meta-data.json';
+import meta from '../../meta-data.json';
 import { BasicItem } from './ItemView';
 import {
   containerStyle,

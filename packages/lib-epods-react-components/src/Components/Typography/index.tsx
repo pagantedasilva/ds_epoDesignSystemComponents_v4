@@ -2,7 +2,7 @@ import { useStyletron } from 'baseui';
 import React from 'react';
 import { StyleObject } from 'src/Themes';
 import { withTooltip } from './../../Utilities/hoc/withTooltip';
-import * as meta from '../../meta-data.json';
+import meta from '../../meta-data.json';
 import { withLayerTooltip } from '../Layer';
 import { ContextMenu, ContextMenuItem, useContextMenu } from '../Contextmenu-next';
 

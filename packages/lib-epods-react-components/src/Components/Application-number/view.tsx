@@ -13,7 +13,7 @@ import {
 import { IDummyProps, TCopiedValueLocation } from './types';
 import { StatefulTooltip as Tooltip } from '../Tooltip';
 import { validPhases, isPhaseValid, phaseChar, procedureTypes, validProcedureTypes } from './utils';
-import * as meta from '../../meta-data.json';
+import meta from '../../meta-data.json';
 
 function ViewLocal(props: IDummyProps) {
   const {

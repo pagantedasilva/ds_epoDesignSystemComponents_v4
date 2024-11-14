@@ -1,5 +1,5 @@
 import React, { useRef } from 'react';
-import * as meta from '../../../meta-data.json';
+import meta from '../../../meta-data.json';
 import { handleKeyDown } from './keyEvents';
 import { useTree } from './reducer';
 import { baseClassNames, clickActions, treeTypes, TreeviewProps } from './types';

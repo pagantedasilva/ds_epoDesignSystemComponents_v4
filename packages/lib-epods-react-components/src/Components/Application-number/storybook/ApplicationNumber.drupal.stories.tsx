@@ -11,6 +11,7 @@ import { MIcon } from '../../Icon';
 import { StatefulPopover } from '../../Popover';
 import { List } from '../../List';
 import { MoreVert } from '../../../Icons/MoreVert';
+import { LayerTooltip } from '../../Layer';
 
 export default {
   title: 'Information/ApplicationNumber',
@@ -269,13 +270,13 @@ const SampleMenu = (props) => {
   );
 };
 
-const SamplePopover = (props: { items: TContextMenuItems[]; appNumber: string; dossierNumber: string }) => {
+const SamplePopover = (props: { items: TContextMenuItems[]; applicationNumber: string; dossierNumber: string }) => {
   const onItemSelect = (parameter: any) => {
     if (parameter.item.label.toLowerCase().includes('copy')) {
       const copyValues = [
         {
           isValid: parameter.item.label.toLowerCase().includes('application number'),
-          value: props.appNumber,
+          value: props.applicationNumber,
         },
         {
           isValid: parameter.item.label.toLowerCase().includes('dossier'),
@@ -301,16 +302,39 @@ const SamplePopover = (props: { items: TContextMenuItems[]; appNumber: string; d
       mountNode={ref.current}
     >
       <>
-        <Button
-          className="ml-s h-auto p-xs"
-          theme="tertiary"
-          endEnhancer={() => <MoreVert size="small" title="Open menu" />}
-        />
+        <LayerTooltip
+          placement="auto"
+          triggerType="hover"
+          mouseTooltipLifetime={1000}
+          mouseTooltipDelay={500}
+          content="More actions"
+        >
+          <Button
+            aria-label='More actions'
+            className="ml-s h-auto p-xs"
+            theme="tertiary"
+            endEnhancer={() => <MoreVert size="small" title="Open menu" />}
+          />
+        </LayerTooltip>
         <span ref={ref}></span>
       </>
     </StatefulPopover>
   );
 };
+
+export const ApplicationNumberSampleContextMenu = ({ applicationNumber, dossierNumber }) => {
+  const menuItems = [
+    { label: 'Copy application number', iconBefore: 'content_copy' },
+    { label: 'Copy dossier number', iconBefore: 'content_copy' },
+    { label: 'Share with...', iconBefore: 'share' },
+    { label: 'Open in:', disabled: true },
+    { label: 'DI+', iconAfter: 'launch', href: '//www.example.com/apple' },
+    { label: 'Phoenix', iconAfter: 'launch', href: '//www.example.com/apple' },
+    { label: 'Muse', iconAfter: 'launch', href: '//www.example.com/apple' },
+  ];
+
+  return <SamplePopover items={menuItems} applicationNumber={applicationNumber} dossierNumber={dossierNumber} />
+}
 
 export const ApplicationNumberWithMenu = () => {
   const [phaseValue, setPhaseValue] = useState<{ label: string; id: TPhaseTypes }[]>([
@@ -363,7 +387,7 @@ export const ApplicationNumberWithMenu = () => {
           formatApplicationNumberBeforeCopyCallback={(value) => value.replace(/\s/g, '')}
           formatDossierNumberBeforeCopyCallback={(value) => value.replace(/\s/g, '')}
           contextMenu={
-            <SamplePopover items={menuItems} appNumber={appNumberValue[0].label} dossierNumber={dossierNumber} />
+            <ApplicationNumberSampleContextMenu dossierNumber="SA 154 38987" applicationNumber={appNumberValue[0].number} />
           }
         />
       </div>

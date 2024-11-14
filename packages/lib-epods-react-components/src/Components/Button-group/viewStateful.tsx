@@ -5,7 +5,7 @@ import { overrides as customOverrides } from './overrides';
 import { useStyletron } from '../../Themes';
 import { firstButtonStyles, buttonBaseStyles } from './styles';
 import { mergeOverrides } from 'baseui';
-import * as meta from '../../meta-data.json';
+import meta from '../../meta-data.json';
 import { ToolbarButton } from './view';
 
 export const StatefulView = (props: IDummyProps & Omit<Omit<StatefulButtonGroupProps, 'kind'>, 'children'>) => {

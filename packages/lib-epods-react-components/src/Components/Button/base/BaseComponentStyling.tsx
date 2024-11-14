@@ -1,5 +1,5 @@
 import { buttonBaseStyle, buttonKinds, buttonSizes, shapes } from '../styles';
-import * as meta from '../../../meta-data.json';
+import meta from '../../../meta-data.json';
 
 export const BaseComponentStyling = (props: any, childrenText: any, ariaChecked: any) => {
   const { iconBefore, iconAfter, isLoading, isSelected, startEnhancer, endEnhancer, ...rest } = props;

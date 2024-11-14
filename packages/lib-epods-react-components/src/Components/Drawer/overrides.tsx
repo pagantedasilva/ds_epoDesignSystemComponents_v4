@@ -6,7 +6,7 @@ import { getHTMLAttributes } from '../../Utilities/utils/Funtions/data-aria-attr
 import { Theme } from '../../Themes/themeProvider/ThemeProvider';
 import { CloseIconComponent } from '../../Utilities/utils/Theming';
 import { Button } from '../Button';
-import * as meta from '../../meta-data.json';
+import meta from '../../meta-data.json';
 
 export const overrides = (props: ISmartProps, theme: typeof Theme, css: any, onDettach: any, dettached: boolean) => {
   const HTMLAttrs = getHTMLAttributes(props);

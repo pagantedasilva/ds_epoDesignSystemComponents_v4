@@ -72,6 +72,7 @@ export { List } from './List';
 export { NestedList } from './List-nested';
 export { Tab } from './Tab';
 export { Tabs } from './Tabs';
+export { TabsAdvanced } from './TabsAdvanced';
 export { Tag } from './Tag';
 export { TreeView } from './Treeview';
 export { Sidebar } from './Sidebar';
