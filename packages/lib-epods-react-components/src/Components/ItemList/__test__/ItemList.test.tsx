@@ -4,6 +4,7 @@ import { axe, toHaveNoViolations } from 'jest-axe';
 
 import { Item } from '../index';
 import { wrappedWithTheme } from '../../../Utilities/test/test-utils';
+import { useSelectHandler } from '../components/Utils';
 
 describe('Item component', () => {
 
@@ -62,21 +63,21 @@ describe('Item component', () => {
         expect(getByTestId('item-list-group-item')).toBeInTheDocument();
     });
 
-    test('is disabled button if Item when disabled is true, in ChildItem', () => {  
+    test('Should disable button when prop "disabled" is true, in ChildItem', () => {
         const ItemWithThemeDefault = wrappedWithTheme(
             <Item {...baseProps} id="0.01" disabled />
         );
-      
+
         const { getByRole } = render(<ItemWithThemeDefault />);
         const buttonElement = getByRole('button', { name: /Item 001/i });
         expect(buttonElement).toBeDisabled();
     });
 
-    test('show icon when is provided, in ChildItem', () => {  
+    test('show icon when is provided, in ChildItem', () => {
         const ItemWithThemeDefault = wrappedWithTheme(
             <Item {...baseProps} id="0.01" icon='apps' />
         );
-      
+
         const { getByRole, container } = render(<ItemWithThemeDefault />);
         const buttonElement = getByRole('button', { name: /Item 001/i });
         expect(buttonElement).toBeInTheDocument();
@@ -123,7 +124,7 @@ describe('Item component', () => {
                 onClick: mockOnClick,
                 onKeyDown: mockOnKeyDown,
                 'data-kb-key': 1,
-            }} 
+            }}
             />
         );
         const { getByRole } = render(<ItemWithThemeDefault />);
@@ -140,11 +141,11 @@ describe('Item component', () => {
 
     test('should show action icon on focus and hide it on blur when showActionsOnFocus is true, in ChildItem', () => {
         const mockOnClick = jest.fn();
-    
+
         const ItemWithThemeDefault = wrappedWithTheme(
-            <Item 
-                {...baseProps} 
-                id="0.01" 
+            <Item
+                {...baseProps}
+                id="0.01"
                 showActionsOnFocus={true}
                 actions={[
                     {
@@ -155,17 +156,17 @@ describe('Item component', () => {
                 ]}
             />
         );
-    
+
         const { getByRole, container } = render(<ItemWithThemeDefault />);
-    
+
         const buttonElement = getByRole('button', { name: /Item 001/i });
         let iconElement = container.querySelector('i');
         expect(iconElement).not.toBeInTheDocument();
-    
+
         fireEvent.focus(buttonElement);
         iconElement = container.querySelector('i');
         expect(iconElement).toBeInTheDocument();
-    
+
         fireEvent.blur(buttonElement);
         iconElement = container.querySelector('i');
         expect(iconElement).not.toBeInTheDocument();
@@ -173,11 +174,11 @@ describe('Item component', () => {
 
     test('should show action icon on mouse enter and hide it on mouse leave when showActionsOnHover is true, in ChildItem', () => {
         const mockOnClick = jest.fn();
-    
+
         const ItemWithThemeDefault = wrappedWithTheme(
-            <Item 
-                {...baseProps} 
-                id="0.01" 
+            <Item
+                {...baseProps}
+                id="0.01"
                 showActionsOnHover={true}
                 actions={[
                     {
@@ -188,27 +189,27 @@ describe('Item component', () => {
                 ]}
             />
         );
-    
+
         const { getByRole, container } = render(<ItemWithThemeDefault />);
         const buttonElement = getByRole('button', { name: /Item 001/i });
-    
+
         let iconElement = container.querySelector('i');
         expect(iconElement).not.toBeInTheDocument();
-    
+
         fireEvent.mouseEnter(buttonElement);
         iconElement = container.querySelector('i');
         expect(iconElement).toBeInTheDocument();
-    
+
         fireEvent.mouseLeave(buttonElement);
         iconElement = container.querySelector('i');
         expect(iconElement).not.toBeInTheDocument();
     });
 
-    test('is disabled button if Item when disabled is true, in ParentItem', () => {  
+    test('Should disable button when prop "disabled" is true, in ParentItem', () => {
         const ItemWithThemeDefault = wrappedWithTheme(
             <Item {...baseProps} id="0.01" disabled isParent mainButtonProps={{ onkeydown: () => { } }} />
         );
-      
+
         const { getByRole } = render(<ItemWithThemeDefault />);
         const buttonElement = getByRole('button', { name: /Item 001/i });
         expect(buttonElement).toBeDisabled();
@@ -222,13 +223,13 @@ describe('Item component', () => {
         expect(getByRole('separator')).toBeInTheDocument();
     });
 
-    test('should open and close popover on button click and outside click, in ParentItem', async() => {
+    test('should open and close popover on button click and outside click, in ParentItem', async () => {
         const ItemWithThemeDefault = wrappedWithTheme(
             <Item {...baseProps} id="0.01" subitems={<div>SubItem Content</div>} isParent mainButtonProps={{ onkeydown: () => { } }} />
         );
         const { getByRole, queryByText, getByText } = render(<ItemWithThemeDefault />);
         const buttonElement = getByRole('button', { name: /Item 001/i });
-        
+
         expect(queryByText('SubItem Content')).not.toBeVisible();
 
         fireEvent.click(buttonElement);
@@ -238,7 +239,7 @@ describe('Item component', () => {
         await waitFor(() => expect(queryByText('SubItem Content')).not.toBeVisible());
     });
 
-    test('onClick and onKeyDown executes in ParentItem', async() => {
+    test('onClick and onKeyDown executes in ParentItem', async () => {
         const mockOnClick = jest.fn();
         const mockOnKeyDown = jest.fn();
 
@@ -247,7 +248,7 @@ describe('Item component', () => {
                 onClick: mockOnClick,
                 onKeyDown: mockOnKeyDown,
                 'data-kb-key': 1,
-            }} 
+            }}
             />
         );
         const { getByRole, getByText, queryByText } = render(<ItemWithThemeDefault />);
@@ -266,21 +267,21 @@ describe('Item component', () => {
         await waitFor(() => expect(queryByText('SubItem Content')).not.toBeVisible());
     });
 
-    test('is disabled button if Item when disabled is true, in GroupItem', () => {  
+    test('Should disable button when prop "disabled" is true, in GroupItem', () => {
         const ItemWithThemeDefault = wrappedWithTheme(
             <Item {...baseProps} disabled />
         );
-      
+
         const { getByRole } = render(<ItemWithThemeDefault />);
         const buttonElement = getByRole('button', { name: /Item 001/i });
         expect(buttonElement).toBeDisabled();
     });
 
-    test('show icon when is provided, in GroupItem', () => {  
+    test('show icon when is provided, in GroupItem', () => {
         const ItemWithThemeDefault = wrappedWithTheme(
             <Item {...baseProps} icon='apps' iconSize='26px' />
         );
-      
+
         const { getByRole, container } = render(<ItemWithThemeDefault />);
         const buttonElement = getByRole('button', { name: /Item 001/i });
         expect(buttonElement).toBeInTheDocument();
@@ -303,7 +304,7 @@ describe('Item component', () => {
             <Item {...baseProps} mainButtonProps={{
                 onKeyDown: mockOnKeyDown,
                 'data-kb-key': 1,
-            }} 
+            }}
             />
         );
         const { getByRole } = render(<ItemWithThemeDefault />);
@@ -320,13 +321,10 @@ describe('Item component', () => {
             <Item {...baseProps} id="0.01" />
         );
         const { container } = render(<ItemWithThemeDefault />);
-    
-        const divElement = container.querySelector('div[data-epo^="epo-item-"][part^="epo-item-"]');
+
+        const divElement = container.querySelector('div[data-epo^="epo-item-"][part^="epo-item-"]') as HTMLElement;
         expect(divElement).toBeInTheDocument();
-        if (!divElement) {
-            throw new Error('No se encontró el div con el selector proporcionado');
-        }
-    
+
         expect(divElement).toHaveStyle(`
             cursor: pointer;
             margin-top: 0px;
@@ -363,20 +361,16 @@ describe('Item component', () => {
             alignItems: center;
             width: 100%;
         `);
-      });
+    });
 
-      test('ItemWrapper should have correct styles when size is compact', () => {
+    test('ItemWrapper should have correct styles when size is compact', () => {
         const ItemWithThemeDefault = wrappedWithTheme(
             <Item {...baseProps} id="0.01" size='compact' />
         );
         const { container } = render(<ItemWithThemeDefault />);
-    
-        const divElement = container.querySelector('div[data-epo^="epo-item-"][part^="epo-item-"]');
-        expect(divElement).toBeInTheDocument();
-        if (!divElement) {
-            throw new Error('No se encontró el div con el selector proporcionado');
-        }
 
+        const divElement = container.querySelector('div[data-epo^="epo-item-"][part^="epo-item-"]') as HTMLElement;
+        expect(divElement).toBeInTheDocument();
         const childDivElement = divElement.querySelector('div');
         expect(childDivElement).toBeInTheDocument();
         expect(childDivElement).toHaveAttribute('id', '0.01');
@@ -384,38 +378,32 @@ describe('Item component', () => {
             min-height: 20px;
             font-size: var(--epods--dropdown-compact-font-size);
         `);
-      });
+    });
 
-      test('ItemWrapper should have correct styles when size is large', () => {
+    test('ItemWrapper should have correct styles when size is large', () => {
         const ItemWithThemeDefault = wrappedWithTheme(
             <Item {...baseProps} id="0.01" size='large' />
         );
-        const { container, getByRole } = render(<ItemWithThemeDefault />);
-    
-        const divElement = container.querySelector('div[data-epo^="epo-item-"][part^="epo-item-"]');
+        const { container } = render(<ItemWithThemeDefault />);
+
+        const divElement = container.querySelector('div[data-epo^="epo-item-"][part^="epo-item-"]') as HTMLElement;
         expect(divElement).toBeInTheDocument();
-        if (!divElement) {
-            throw new Error('No se encontró el div con el selector proporcionado');
-        }
 
         const childDivElement = divElement.querySelector('div');
         expect(childDivElement).toBeInTheDocument();
         expect(childDivElement).toHaveStyle(`
             font-size: var(--epods--dropdown-large-font-size);
         `);
-      });
+    });
 
-      test('ItemWrapper should have correct styles when size is large and selected true', () => {
+    test('ItemWrapper should have correct styles when size is large and selected true', () => {
         const ItemWithThemeDefault = wrappedWithTheme(
             <Item {...baseProps} id="0.01" size='mini' selected />
         );
         const { container } = render(<ItemWithThemeDefault />);
-    
-        const divElement = container.querySelector('div[data-epo^="epo-item-"][part^="epo-item-"]');
+
+        const divElement = container.querySelector('div[data-epo^="epo-item-"][part^="epo-item-"]') as HTMLElement;
         expect(divElement).toBeInTheDocument();
-        if (!divElement) {
-            throw new Error('No se encontró el div con el selector proporcionado');
-        }
 
         const childDivElement = divElement.querySelector('div');
         expect(childDivElement).toBeInTheDocument();
@@ -423,5 +411,90 @@ describe('Item component', () => {
             font-size: var(--epods--dropdown-mini-font-size);
             background-color: var(--epods--color-bg-active);
         `);
-      });
-});
+    });
+
+    test('Should render split when is provided', () => {
+        const ItemWithThemeDefault = wrappedWithTheme(
+            <Item {...baseProps} id="0.01" split={<>I am a split</>} />
+        );
+        const { getAllByText } = render(<ItemWithThemeDefault />);
+        const splitContent = getAllByText('I am a split');
+        expect(splitContent[0]).toBeInTheDocument();
+    });
+
+    test('Should render MainButtonOption with correct default styles', () => {
+        const ItemWithThemeDefault = wrappedWithTheme(
+            <Item {...baseProps} id="0.01" />
+        );
+        const { container } = render(<ItemWithThemeDefault />);
+        const mainButtonOption = container.querySelectorAll('button[data-epo="list-option-button"]');
+        expect(mainButtonOption[0]).toBeInTheDocument();
+        expect(mainButtonOption[0]).toHaveStyle(`
+            display: flex;
+            flex-grow: 1;
+            align-items: center;
+            border-width: 0;
+            width: 100%;
+            cursor: pointer;
+            overflow: hidden;
+            font-family: var(--epods--font-secondary);
+            font-weight: 100;
+        `);
+    });
+
+    test('Should render chekbox when is provided', () => {
+        const ItemWithThemeDefault = wrappedWithTheme(
+            <Item {...baseProps} id="0.01" showCheckbox />
+        );
+        const { getAllByRole } = render(<ItemWithThemeDefault />);
+        const checkbox = getAllByRole('checkbox')[0];
+        expect(checkbox).toBeInTheDocument();
+    });
+
+    test('Should render chekbox when is provided', () => {
+        const ItemWithThemeDefault = wrappedWithTheme(
+            <Item {...baseProps} id="0.01" showCheckbox />
+        );
+        const { getAllByRole } = render(<ItemWithThemeDefault />);
+        const checkbox = getAllByRole('checkbox')[0];
+        expect(checkbox).toBeInTheDocument();
+    });
+
+    test('should select multiple items when isMulti is true', () => {
+
+        const TestMultiSelectComponent = () => {
+            const { onClickHandler, selectedOption } = useSelectHandler({ isMulti: true });
+
+            const items = [
+                { id: '0.1', label: 'Item 001' },
+                { id: '0.2', label: 'Item 002' },
+                { id: '0.3', label: 'Item 003' },
+            ];
+
+            return (
+                <div>
+                    {items.map((item) => (
+                        <Item
+                            isMulti
+                            key={item.id}
+                            id={item.id}
+                            label={item.label}
+                            selected={selectedOption.includes(item.id)}
+                            mainButtonProps={{
+                                onClick: () => onClickHandler(item.id, () => { }),
+                            }}
+                        />
+                    ))}
+                </div>
+            );
+        };
+
+        const { getByRole } = render(<TestMultiSelectComponent />);
+
+        fireEvent.click(getByRole('button', { name: 'Item 001' }));
+        fireEvent.click(getByRole('button', { name: 'Item 003' }));
+
+        expect(getByRole('button', { name: 'Item 001' })).toHaveAttribute('aria-selected', 'true');
+        expect(getByRole('button', { name: 'Item 003' })).toHaveAttribute('aria-selected', 'true');
+    });
+  });
