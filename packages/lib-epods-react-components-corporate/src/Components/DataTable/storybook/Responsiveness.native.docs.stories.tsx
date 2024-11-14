@@ -1,6 +1,6 @@
 import { Primary } from '@storybook/addon-docs';
 import React from 'react';
-import { DataTableCorporate } from '..';
+import { DataTable } from '..';
 import { playgroundStyles } from '../../../../../lib-epods-react-components/src/Utilities/utils/Storybook/Customs';
 import { Column } from '../../../../../lib-epods-react-components/src/Components/Column';
 
@@ -8,7 +8,7 @@ import { dataCars } from './mockData/exampleData';
 
 export default {
   title: 'Information/DataTable/Responsivenesss/Native',
-  component: DataTableCorporate,
+  component: DataTable,
   parameters: {
     docs: {
       page: () => (
@@ -57,7 +57,7 @@ export const Native = () => {
 
   return (
     <div>
-      <DataTableCorporate value={dataCars} paginator emptyMessage="No records found">
+      <DataTable value={dataCars} paginator emptyMessage="No records found">
         <Column
           field="vin"
           header="Vin"
@@ -90,7 +90,7 @@ export const Native = () => {
           filterPlaceholder="Color contains"
           style={{ width: '150px', minWidth: '100px', maxWidth: '100%' }}
         />
-      </DataTableCorporate>
+      </DataTable>
     </div>
   );
 };

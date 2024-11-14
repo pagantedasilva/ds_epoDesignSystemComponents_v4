@@ -1,4 +1,4 @@
-export type DataTableCorporateProps = {
+export type DataTableProps = {
     children?: React.ReactNode;
     overrides?: {
       style?: object;

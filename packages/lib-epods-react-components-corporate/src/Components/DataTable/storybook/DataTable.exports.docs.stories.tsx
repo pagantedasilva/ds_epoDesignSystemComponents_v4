@@ -1,12 +1,12 @@
 import React, { useRef } from 'react';
-import { DataTableCorporate } from '..';
+import { DataTable } from '..';
 import { Button } from '../../Button';
 import { Column } from '../../../../../lib-epods-react-components/src/Components/Column'
 import { dataCars } from './mockData/exampleData';
 
 export default {
   title: 'Information/DataTable/Export',
-  component: DataTableCorporate,
+  component: DataTable,
   parameters: {
     docs: {
       description: {
@@ -33,12 +33,12 @@ export const Export = () => {
   return (
     <div>
       <div className="card">
-        <DataTableCorporate value={cars} header={header} ref={dt}>
+        <DataTable value={cars} header={header} ref={dt}>
           <Column field="vin" header="Vin"></Column>
           <Column field="brand" header="Brand"></Column>
           <Column field="color" header="Color"></Column>
           <Column field="year" header="Year"></Column>
-        </DataTableCorporate>
+        </DataTable>
       </div>
     </div>
   );

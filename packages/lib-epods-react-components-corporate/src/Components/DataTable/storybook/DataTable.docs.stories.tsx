@@ -1,5 +1,5 @@
 import React, { useRef, useState } from 'react';
-import { DataTableCorporate } from '..';
+import { DataTable } from '..';
 import { Button } from '../../Button';
 import { Column } from '../../../../../lib-epods-react-components/src/Components/Column'
 import { Datepicker } from '../../../../../lib-epods-react-components/src/Components/Datepicker';
@@ -23,12 +23,12 @@ type Value = ReadonlyArray<Option>;
 
 export default {
   title: 'Information/DataTable',
-  component: DataTableCorporate,
+  component: DataTable,
 };
 
 export const Info = () => {
   return (
-    <DataTableCorporate value={dataCars} tableStyle={{ minWidth: '50rem' }}>
+    <DataTable value={dataCars} tableStyle={{ minWidth: '50rem' }}>
       <Column
         field="vin"
         header="Lorem Ipsum is simply dummy text of the printing and typesetting industry"
@@ -38,7 +38,7 @@ export const Info = () => {
       <Column field="year" header="Year" style={{ width: '25%' }} sortable />
       <Column field="brand" header="Brand" style={{ width: '25%' }} sortable />
       <Column field="color" header="Color" style={{ width: '25%' }} sortable />
-    </DataTableCorporate>
+    </DataTable>
   );
 };
 
@@ -102,7 +102,7 @@ export const Default = () => {
   return (
     <div className="datatable-responsive-demo">
       <div className="card">
-        <DataTableCorporate
+        <DataTable
           dataKey="id"
           value={leads}
           showGridlines
@@ -171,7 +171,7 @@ export const Default = () => {
               </div>
             }
           />
-        </DataTableCorporate>
+        </DataTable>
       </div>
     </div>
   );
@@ -201,7 +201,7 @@ export const Filter = () => {
   };
   return (
     <>
-      <DataTableCorporate value={dataCars} emptyMessage="No records found" filterDisplay="row">
+      <DataTable value={dataCars} emptyMessage="No records found" filterDisplay="row">
         <Column
           field="year"
           header="Year"
@@ -233,7 +233,7 @@ export const Filter = () => {
           filterPlaceholder="Color contains"
           style={{ width: '33%' }}
         />
-      </DataTableCorporate>
+      </DataTable>
     </>
   );
 };
@@ -261,7 +261,7 @@ export const Template = () => {
   const footer = <b>{`There are ${carCount} cars`}</b>;
 
   return (
-    <DataTableCorporate value={cars} header={header} footer={footer} showGridlines>
+    <DataTable value={cars} header={header} footer={footer} showGridlines>
       <Column field="vin" header="Vin" />
       <Column field="year" header="Year" />
       <Column field="brand" header="Brand" body={brandTemplate} align="center" />
@@ -276,7 +276,7 @@ export const Template = () => {
           </div>
         }
       />
-    </DataTableCorporate>
+    </DataTable>
   );
 };
 
@@ -360,7 +360,7 @@ export const MultipleFilters = () => {
   return (
     <div className="datatable-responsive-demo">
       <div className="card">
-        <DataTableCorporate
+        <DataTable
           value={items}
           showGridlines
           header={header}
@@ -431,7 +431,7 @@ export const MultipleFilters = () => {
               </div>
             }
           />
-        </DataTableCorporate>
+        </DataTable>
       </div>
     </div>
   );
@@ -515,7 +515,7 @@ export const Actions = () => {
   return (
     <div className="datatable-responsive-demo">
       <div className="card">
-        <DataTableCorporate
+        <DataTable
           value={items}
           showGridlines
           header={header}
@@ -543,7 +543,7 @@ export const Actions = () => {
               </div>
             }
           />
-        </DataTableCorporate>
+        </DataTable>
       </div>
     </div>
   );
@@ -578,7 +578,7 @@ const DragAndDropDemo = (props: any) => {
     );
   };
   return (
-    <DataTableCorporate
+    <DataTable
       value={items}
       header={header}
       globalFilter={globalFilter}
@@ -602,7 +602,7 @@ const DragAndDropDemo = (props: any) => {
         reorderable={false}
         header={<Button iconBefore="settings" theme="minimal" aria-label="global settings" />}
       />
-    </DataTableCorporate>
+    </DataTable>
   );
 };
 

@@ -1,6 +1,6 @@
 import { Primary } from '@storybook/addon-docs';
 import React, { useState } from 'react';
-import { DataTableCorporate } from '..';
+import { DataTable } from '..';
 import { playgroundStyles } from '../../../../../lib-epods-react-components/src/Utilities/utils/Storybook/Customs';
 import { Column } from '../../../../../lib-epods-react-components/src/Components/Column';
 import { CarsData } from './mockData/exampleData';
@@ -9,7 +9,7 @@ import { Toggle } from '../../Toggle';
 
 export default {
   title: 'Information/DataTable/Selection/Radio',
-  component: DataTableCorporate,
+  component: DataTable,
   parameters: {
     docs: {
       page: () => (
@@ -57,7 +57,7 @@ export const Radio = () => {
       <Toggle checked={rowSelection} labelPlacement="right" onChange={(e) => setRowSelection(e.target.checked)}>
         Allow row selection
       </Toggle>
-      <DataTableCorporate
+      <DataTable
         value={dataCars}
         footer={displaySelection(selectedCar)}
         selection={selectedCar}
@@ -69,7 +69,7 @@ export const Radio = () => {
         <Column field="year" header="Year" />
         <Column field="brand" header="Brand" />
         <Column field="color" header="Color" />
-      </DataTableCorporate>
+      </DataTable>
     </div>
   );
 };

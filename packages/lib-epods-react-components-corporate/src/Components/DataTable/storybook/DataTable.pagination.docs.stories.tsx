@@ -1,6 +1,6 @@
 import { Primary } from '@storybook/addon-docs';
 import React, { useState } from 'react';
-import { DataTableCorporate } from '..';
+import { DataTable } from '..';
 import { playgroundStyles } from '../../../../../lib-epods-react-components/src/Utilities/utils/Storybook/Customs';
 import { Column } from '../../../../../lib-epods-react-components/src/Components/Column'
 import { CarsData, bigCarDataSet } from './mockData/exampleData';
@@ -20,7 +20,7 @@ type Value = ReadonlyArray<Option>;
 
 export default {
   title: 'Information/DataTable/Pagination',
-  component: DataTableCorporate,
+  component: DataTable,
   parameters: {
     docs: {
       page: () => (
@@ -37,12 +37,12 @@ export const Basic = () => {
   const dataCars: CarsData[] = bigCarDataSet;
 
   return (
-    <DataTableCorporate value={dataCars} paginator rows={5} rowsPerPageOptions={[5, 10, 25, 50]}>
+    <DataTable value={dataCars} paginator rows={5} rowsPerPageOptions={[5, 10, 25, 50]}>
       <Column field="vin" header="Vin" />
       <Column field="year" header="Year" />
       <Column field="brand" header="Brand" />
       <Column field="color" header="Color" />
-    </DataTableCorporate>
+    </DataTable>
   );
 };
 
@@ -75,7 +75,7 @@ export const Templates = () => {
         />
       </div>
 
-      <DataTableCorporate
+      <DataTable
         value={dataCars}
         paginator
         rows={5}
@@ -87,7 +87,7 @@ export const Templates = () => {
         <Column field="year" header="Year" />
         <Column field="brand" header="Brand" />
         <Column field="color" header="Color" />
-      </DataTableCorporate>
+      </DataTable>
     </>
   );
 };

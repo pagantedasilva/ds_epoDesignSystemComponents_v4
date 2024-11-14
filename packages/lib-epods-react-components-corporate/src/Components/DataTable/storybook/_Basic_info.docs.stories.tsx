@@ -1,13 +1,13 @@
 import { Primary } from '@storybook/addon-docs';
 import React, { useEffect, useState } from 'react';
-import { DataTableCorporate } from '..';
+import { DataTable } from '..';
 import { playgroundStyles } from '../../../../../lib-epods-react-components/src/Utilities/utils/Storybook/Customs';
 import { Column } from '@epo/epods-react-components/lib/Components/Column';
 import { MIcon } from '@epo/epods-react-components/lib/Components/Icon';
 
 export default {
   title: 'Information/DataTable/Variants',
-  component: DataTableCorporate,
+  component: DataTable,
   parameters: {
     docs: {
       page: () => (
@@ -77,17 +77,18 @@ export const info = () => {
                 <div
                 className="d-flex align-items-center justify-content-center"
                 style={{
-                  display: 'flex', 
-                  justifyContent: 'center', 
+                  display: 'flex',
+                  justifyContent: 'center',
                   alignItems: 'center',
-                  width: '20px',
+                  width: ColumnBodyOptions.rowIndex + 1 >= 10 ? '29px' : '20px',
                   height: '20px',
-                  borderRadius: '50%',
+                  borderRadius: ColumnBodyOptions.rowIndex + 1 >= 10 ? '45%' : '50%',
                   backgroundColor: '#404955',
                   color: 'white',
                   fontSize: '16px',
                   lineHeight: '20px',
                   fontWeight: '600',
+                  transform: 'translateY(3px)',
                 }}
               >
                 {ColumnBodyOptions.rowIndex + 1}
@@ -111,7 +112,7 @@ export const info = () => {
             {col.header}
             <MIcon
               /* size="extra small" */ style={{
-                width: '20px',
+                width: '14px',
                 height: '20px',
               }}
               icon="info"
@@ -125,10 +126,10 @@ export const info = () => {
   return (
     <div>
       <div className="card">
-        <DataTableCorporate value={products} /*  header={headerContent} */>
+        <DataTable value={products} /*  header={headerContent} */>
           {/*  <Column field="vin" header="Code" /> */}
           {dynamicColumns}
-        </DataTableCorporate>
+        </DataTable>
       </div>
     </div>
   );

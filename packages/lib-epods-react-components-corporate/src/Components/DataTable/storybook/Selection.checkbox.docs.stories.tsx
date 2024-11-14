@@ -1,6 +1,6 @@
 import { Primary } from '@storybook/addon-docs';
 import React, { useState } from 'react';
-import { DataTableCorporate } from '..';
+import { DataTable } from '..';
 import { playgroundStyles } from '../../../../../lib-epods-react-components/src/Utilities/utils/Storybook/Customs';
 import { Column } from '../../../../../lib-epods-react-components/src/Components/Column';
 import { CarsData } from './mockData/exampleData';
@@ -9,7 +9,7 @@ import { Toggle } from '../../Toggle';
 
 export default {
   title: 'Information/DataTable/Selection/Checkbox',
-  component: DataTableCorporate ,
+  component: DataTable ,
   parameters: {
     docs: {
       page: () => (
@@ -71,7 +71,7 @@ export const Checkbox = () => {
         </Toggle>
       </div>
 
-      <DataTableCorporate 
+      <DataTable 
         value={dataCars}
         footer={displaySelection(selectedCars)}
         selection={selectedCars}
@@ -84,7 +84,7 @@ export const Checkbox = () => {
         <Column field="year" header="Year" />
         <Column field="brand" header="Brand" />
         <Column field="color" header="Color" />
-      </DataTableCorporate >
+      </DataTable >
     </div>
   );
 };

@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { Column } from '../../../../../lib-epods-react-components/src/Components/Column';
 import { useStyletron } from '../../../Themes';
-import { DataTableCorporate } from '..';
+import { DataTable } from '..';
 import { playgroundStyles } from '../../../../../lib-epods-react-components/src/Utilities/utils/Storybook/Customs';
 import { Primary } from '@storybook/addon-docs';
 import { Dropdown } from '../../Dropdown';
@@ -9,7 +9,7 @@ import { Container } from '../../../../../lib-epods-react-components/src/Lib/Con
 
 export default {
   title: 'Information/DataTable/Responsiveness/ResizeDetector',
-  component: DataTableCorporate,
+  component: DataTable,
   parameters: {
     docs: {
       page: () => (
@@ -152,7 +152,7 @@ export const ResizeDetector = () => {
           }
         }}
       >
-        <DataTableCorporate
+        <DataTable
           value={products} /* header={headerContent} */
           expandedRows={expandedRows}
           onRowToggle={(e: any) => expandHandler(e)}
@@ -161,7 +161,7 @@ export const ResizeDetector = () => {
           {size < 600 && <Column expander={true} className="cnt-1 p-s text-center" />}
           <Column field="vin" header="Code" className={size < 600 ? 'cnt-2' : 'cnt-1'} />
           {dynamicColumns}
-        </DataTableCorporate>
+        </DataTable>
       </Container>
     </div>
   );

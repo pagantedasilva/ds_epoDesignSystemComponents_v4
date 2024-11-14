@@ -1,6 +1,6 @@
 import { Primary } from '@storybook/addon-docs';
 import React, { useEffect, useState } from 'react';
-import { DataTableCorporate } from '..';
+import { DataTable } from '..';
 import { useStyletron } from '../../../Themes';
 import { playgroundStyles } from '../../../../../lib-epods-react-components/src/Utilities/utils/Storybook/Customs';
 import { Column } from '@epo/epods-react-components/lib/Components/Column';
@@ -8,7 +8,7 @@ import { Dropdown } from '../../Dropdown';
 
 export default {
   title: 'Information/DataTable/Behaviors',
-  component: DataTableCorporate,
+  component: DataTable,
   parameters: {
     docs: {
       page: () => (
@@ -105,10 +105,10 @@ export const ColumnsHide = () => {
   return (
     <div>
       <div className="card">
-        <DataTableCorporate value={products} header={headerContent}>
+        <DataTable value={products} header={headerContent}>
           <Column field="vin" header="Code" />
           {dynamicColumns}
-        </DataTableCorporate>
+        </DataTable>
       </div>
     </div>
   );

@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { DataTableCorporate } from '..';
+import { DataTable } from '..';
 import { PlaceholderComponent } from '../../../../../lib-epods-react-components/src/Utilities/utils/Storybook/Customs';
 import { Column } from '../../../../../lib-epods-react-components/src/Components/Column'
 import { CarsData, dataCars } from './mockData/exampleData';
@@ -7,7 +7,7 @@ import { DataTableExpandedRows, DataTableRowToggleEvent } from 'primereact/datat
 
 export default {
   title: 'Information/DataTable/Expands',
-  component: DataTableCorporate,
+  component: DataTable,
   parameters: {
     docs: {
       description: {
@@ -62,7 +62,7 @@ export const RowGroupsExpand = () => {
 
   return (
     <div className="card">
-      <DataTableCorporate
+      <DataTable
         value={cars}
         rowGroupMode="subheader"
         groupRowsBy="color"
@@ -80,7 +80,7 @@ export const RowGroupsExpand = () => {
         <Column field="brand" header="Name"></Column>
         <Column field="year" header="Year"></Column>
         <Column field="vin" header="Vin"></Column>
-      </DataTableCorporate>
+      </DataTable>
     </div>
   );
 };
@@ -100,7 +100,7 @@ export const Expand = () => {
   };
 
   return (
-    <DataTableCorporate
+    <DataTable
       value={dataCars}
       expandedRows={expandedRows}
       onRowToggle={(e: DataTableRowToggleEvent) => expandHandler(e)}
@@ -112,6 +112,6 @@ export const Expand = () => {
       <Column field="year" header="Year" />
       <Column field="brand" header="Brand" />
       <Column field="color" header="Color" />
-    </DataTableCorporate>
+    </DataTable>
   );
 };

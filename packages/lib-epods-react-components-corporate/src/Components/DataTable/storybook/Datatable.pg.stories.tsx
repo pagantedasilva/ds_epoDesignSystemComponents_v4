@@ -1,6 +1,6 @@
 import { ArgsTable, PRIMARY_STORY, Primary } from '@storybook/addon-docs';
 import React, { createRef, useEffect, useRef, useState } from 'react';
-import { DataTableCorporate } from '..';
+import { DataTable } from '..';
 import { playgroundStyles } from '../../../../../lib-epods-react-components/src/Utilities/utils/Storybook/Customs';
 import { Badge } from '../../Badge';
 import { Column } from '../../../../../lib-epods-react-components/src/Components/Column'
@@ -11,7 +11,7 @@ import { Tag } from '../../Tag';
 
 export default {
   title: 'Drupal/Information/Datatable',
-  component: DataTableCorporate,
+  component: DataTable,
   parameters: {
     epo: 'drupal-playground',
     docs: {
@@ -168,7 +168,7 @@ export const PlaygroundLite = ({
 
   return (
     <div style={{ minHeight: '350px', height: '800px' }}>
-      <DataTableCorporate
+      <DataTable
         paginatorTemplate={paginatorTemplate}
         rows={rows}
         alwaysShowPaginator={alwaysShowPaginator}
@@ -238,7 +238,7 @@ export const PlaygroundLite = ({
           filterField="data.button"
           style={{ width: '120px' }}
         />
-      </DataTableCorporate>
+      </DataTable>
     </div>
   );
 };

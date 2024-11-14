@@ -3,8 +3,8 @@ import { Column } from '../../../../../lib-epods-react-components/src/Components
 import { Button } from '../../Button';
 import { Tag } from '../../Tag';
 import { data2 as data } from '../../../../../lib-epods-react-components/src/Components/Data-tree/storybook/exampleData';
-import { DataTableCorporate } from '..';
-import { DataTableCorporateProps } from '../types';
+import { DataTable } from '..';
+import { DataTableProps } from '../types';
 import { playgroundStyles } from '../../../../../lib-epods-react-components/src/Utilities/utils/Storybook/Customs';
 import { Input } from '../../Input';
 import { useStyletron } from '../../../Themes';
@@ -15,7 +15,7 @@ import { argTypes } from './config/argTypes';
 
 export default {
   title: 'Information/Datatable',
-  component: DataTableCorporate,
+  component: DataTable,
   argTypes: argTypes /* {
 		id: { table: { disable: true } },
 		value: { table: { disable: true } },
@@ -293,7 +293,7 @@ export const PlaygroundLite = ({
 
   return (
     <div style={{ minHeight: '350px', height: '800px' }}>
-      <DataTableCorporate
+      <DataTable
         paginatorTemplate={paginatorTemplate}
         rowsPerPage={rowsPerPage}
         alwaysShowPaginator={alwaysShowPaginator}
@@ -365,7 +365,7 @@ export const PlaygroundLite = ({
           filterField="data.button"
           style={{ width: '120px' }}
         />
-      </DataTableCorporate>
+      </DataTable>
     </div>
   );
 };

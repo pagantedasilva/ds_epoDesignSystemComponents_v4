@@ -1,9 +1,9 @@
 import React from 'react';
-import { DataTable } from 'primereact/datatable';
-import { DataTableCorporateProps } from './types';
+import { DataTable as BaseDataTable} from 'primereact/datatable';
+import { DataTableProps } from './types';
 import * as meta from '../../meta-data.json';
 
-export const DataTableCorporate = React.forwardRef((props: DataTableCorporateProps) => {
+export const DataTable = React.forwardRef((props: DataTableProps) => {
   const { className } = props;
 
   return (
@@ -13,7 +13,7 @@ export const DataTableCorporate = React.forwardRef((props: DataTableCorporatePro
       {...{ part: `epo-datatable-${meta.version}` }}
     >
       <div className={`${className && className} datatable`}>
-        <DataTable {...props} className={`epo-datatable`} />
+        <BaseDataTable {...props} className={`epo-datatable`} />
       </div>
     </div>
   );

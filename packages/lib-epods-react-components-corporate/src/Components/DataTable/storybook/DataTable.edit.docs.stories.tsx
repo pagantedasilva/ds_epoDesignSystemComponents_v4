@@ -3,7 +3,7 @@ import { StyledDropdownListItem } from 'baseui/select';
 import React, { useEffect, useState } from 'react';
 import { FixedSizeList } from 'react-window';
 import { withStyle } from 'styletron-react';
-import { DataTableCorporate } from '..';
+import { DataTable } from '..';
 import { Column } from '../../../../../lib-epods-react-components/src/Components/Column'
 import { Dropdown } from '../../Dropdown';
 import { optionContentStyle } from '../../../../../lib-epods-react-components/src/Components/Dropdown/styles';
@@ -13,7 +13,7 @@ import { documentCodes } from './mockData/DFR_DOC_CODES';
 
 export default {
   title: 'Information/DataTable',
-  component: DataTableCorporate,
+  component: DataTable,
   parameters: {
     docs: {
       description: {
@@ -169,7 +169,7 @@ export const Edit = () => {
 
   return (
     <>
-      <DataTableCorporate value={products} editMode="cell">
+      <DataTable value={products} editMode="cell">
         <Column field="code" header="Code" editor={codeEditor} style={{ width: '25%' }}></Column>
         <Column
           field="name"
@@ -186,7 +186,7 @@ export const Edit = () => {
           style={{ width: '25%' }}
         ></Column>
         <Column field="price" header="Price" editor={priceEditor} style={{ width: '25%' }}></Column>
-      </DataTableCorporate>
+      </DataTable>
     </>
   );
 };

@@ -1,5 +1,5 @@
 import React from 'react';
-import { DataTableCorporate } from '..';
+import { DataTable } from '..';
 import { Column } from '../../../../../lib-epods-react-components/src/Components/Column'
 import { dataCars, sales } from './mockData/exampleData';
 import { ColumnGroup } from 'primereact/columngroup';
@@ -7,7 +7,7 @@ import { Row } from 'primereact/row';
 
 export default {
   title: 'Information/DataTable/Groups',
-  component: DataTableCorporate,
+  component: DataTable,
   parameters: {
     docs: {
       description: {
@@ -47,13 +47,13 @@ export const ColumnGroups = () => {
   );
   return (
     <div>
-      <DataTableCorporate value={sales} headerColumnGroup={headerGroup} footerColumnGroup={footerGroup}>
+      <DataTable value={sales} headerColumnGroup={headerGroup} footerColumnGroup={footerGroup}>
         <Column field="brand" />
         <Column field="lastYearSale" />
         <Column field="thisYearSale" />
         <Column field="lastYearProfit" />
         <Column field="thisYearProfit" />
-      </DataTableCorporate>
+      </DataTable>
     </div>
   );
 };
@@ -112,7 +112,7 @@ export const RowGroups = () => {
   return (
     <div>
       <div className="card">
-        <DataTableCorporate
+        <DataTable
           value={cars}
           rowGroupMode="subheader"
           groupRowsBy="color"
@@ -127,7 +127,7 @@ export const RowGroups = () => {
           <Column field="brand" header="Name"></Column>
           <Column field="year" header="Year"></Column>
           <Column field="vin" header="Vin"></Column>
-        </DataTableCorporate>
+        </DataTable>
       </div>
     </div>
   );
@@ -157,7 +157,7 @@ export const RowSpanGroups = () => {
 
   return (
     <div className="card">
-      <DataTableCorporate
+      <DataTable
         value={cars}
         rowGroupMode="rowspan"
         groupRowsBy="color"
@@ -175,7 +175,7 @@ export const RowSpanGroups = () => {
         <Column field="brand" header="Name"></Column>
         <Column field="year" header="Year"></Column>
         <Column field="vin" header="Vin"></Column>
-      </DataTableCorporate>
+      </DataTable>
     </div>
   );
 };

@@ -1,13 +1,13 @@
 import { Primary } from '@storybook/addon-docs';
 import React from 'react';
-import { DataTableCorporate } from '..';
+import { DataTable } from '..';
 import { playgroundStyles } from '../../../../../lib-epods-react-components/src/Utilities/utils/Storybook/Customs';
 import { Column } from '@epo/epods-react-components/lib/Components/Column';
 import { H2, TParagraph } from '@epo/epods-react-components/lib/Components/Typography';
 
 export default {
   title: 'Information/DataTable/Behaviors',
-  component:DataTableCorporate,
+  component:DataTable,
   parameters: {
     docs: {
       page: () => (
@@ -45,15 +45,15 @@ export const ColumnsResize = () => {
   return (
     <>
       <H2>Fit mode</H2>
-      <DataTableCorporate value={dataCars} resizableColumns scrollable scrollHeight={'300px'}>
+      <DataTable value={dataCars} resizableColumns scrollable scrollHeight={'300px'}>
         <Column field="vin" header="Vin" style={{ width: 'auto' }} />
         <Column field="year" header="Year" style={{ width: '100px' }} />
         <Column field="brand" header="Brand" style={{ width: '200px' }} body={brandBody} />
         <Column field="color" header="Color" style={{ width: '200px' }} className="no-resizable" />
-      </DataTableCorporate>
+      </DataTable>
       <br />
       <H2>Expand mode</H2>
-      <DataTableCorporate
+      <DataTable
         value={dataCars}
         resizableColumns
         columnResizeMode="expand"
@@ -65,7 +65,7 @@ export const ColumnsResize = () => {
         <Column field="year" header="Year" style={{ width: '100px' }} />
         <Column field="brand" header="Brand" style={{ width: 'auto' }} body={brandBody} />
         <Column field="color" header="Color" style={{ width: '200px' }} className="no-resizable" />
-      </DataTableCorporate>
+      </DataTable>
     </>
   );
 };

@@ -1,13 +1,13 @@
 import { Primary } from '@storybook/addon-docs';
 import React, { useEffect, useState } from 'react';
-import { DataTableCorporate } from '..';
+import { DataTable } from '..';
 import { playgroundStyles } from '../../../../../lib-epods-react-components/src/Utilities/utils/Storybook/Customs';
 import { Column } from '@epo/epods-react-components/lib/Components/Column';
 import { MIcon } from '@epo/epods-react-components/lib/Components/Icon';
 
 export default {
   title: 'Information/DataTable/Variants',
-  component: DataTableCorporate,
+  component: DataTable,
   parameters: {
     docs: {
       page: () => (
@@ -118,7 +118,7 @@ export const coverage = () => {
   return (
     <div>
       <div className="card">
-        <DataTableCorporate value={products}>{dynamicColumns}</DataTableCorporate>
+        <DataTable value={products}>{dynamicColumns}</DataTable>
       </div>
     </div>
   );

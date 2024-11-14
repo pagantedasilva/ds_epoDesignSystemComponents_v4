@@ -1,6 +1,6 @@
 import { Primary } from '@storybook/addon-docs';
 import React, { useState } from 'react';
-import { DataTableCorporate } from '..';
+import { DataTable } from '..';
 import { playgroundStyles } from '../../../../../lib-epods-react-components/src/Utilities/utils/Storybook/Customs';
 import { Column } from '../../../../../lib-epods-react-components/src/Components/Column';
 import { Toggle } from '../../Toggle';
@@ -9,7 +9,7 @@ import { DataTableSelectionMultipleChangeEvent } from 'primereact/datatable';
 
 export default {
   title: 'Information/DataTable/Selection/Multiple',
-  component:  DataTableCorporate,
+  component:  DataTable,
   parameters: {
     docs: {
       page: () => (
@@ -59,7 +59,7 @@ export const Multiple = () => {
       <Toggle checked={dragSelection} labelPlacement="right" onChange={(e) => setDragSelection(e.target.checked)}>
         Drag selection
       </Toggle>
-      < DataTableCorporate
+      < DataTable
         value={dataCars}
         selectionMode="multiple"
         footer={displaySelection(selectedCars)}
@@ -73,7 +73,7 @@ export const Multiple = () => {
         <Column field="year" header="Year" />
         <Column field="brand" header="Brand" />
         <Column field="color" header="Color" />
-      </ DataTableCorporate>
+      </ DataTable>
     </div>
   );
 };

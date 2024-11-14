@@ -1,6 +1,6 @@
 import { Primary } from '@storybook/addon-docs';
 import React, { useState } from 'react';
-import { DataTableCorporate } from '..';
+import { DataTable } from '..';
 import { playgroundStyles } from '../../../../../lib-epods-react-components/src/Utilities/utils/Storybook/Customs';
 import { Column } from '../../../../../lib-epods-react-components/src/Components/Column';
 import { CarsData } from './mockData/exampleData';
@@ -8,7 +8,7 @@ import { DataTableSelectionSingleChangeEvent } from 'primereact/datatable';
 
 export default {
   title: 'Information/DataTable/Selection/Single',
-  component: DataTableCorporate,
+  component: DataTable,
   parameters: {
     docs: {
       page: () => (
@@ -51,7 +51,7 @@ export const Single = () => {
   };
 
   return (
-    <DataTableCorporate
+    <DataTable
       value={dataCars}
       selectionMode="single"
       footer={displaySelection(selectedCar)}
@@ -62,6 +62,6 @@ export const Single = () => {
       <Column field="year" header="Year" />
       <Column field="brand" header="Brand" />
       <Column field="color" header="Color" />
-    </DataTableCorporate>
+    </DataTable>
   );
 };
