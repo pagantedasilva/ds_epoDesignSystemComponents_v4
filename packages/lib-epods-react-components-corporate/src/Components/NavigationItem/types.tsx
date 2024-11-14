@@ -13,7 +13,7 @@ export type NavigationItemProps = {
 } & React.ComponentPropsWithRef<'button'>;
 
 export type NavigationItemType = {
-  icon: string;
+  icon?: string;
   label: string;
   to?: string;
   parent?: string;

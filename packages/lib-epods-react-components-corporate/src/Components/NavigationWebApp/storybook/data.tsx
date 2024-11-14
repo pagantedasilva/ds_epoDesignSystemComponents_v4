@@ -182,3 +182,18 @@ export const navigation: NavigationItemType[] = [
         ],
     },
 ];
+
+export const languages: NavigationItemType[] = [
+    {
+        label: 'English',
+        to: 'english',
+    },
+    {
+        label: 'French',
+        to: 'french',
+    },
+    {
+        label: 'German',
+        to: 'german',
+    },
+];

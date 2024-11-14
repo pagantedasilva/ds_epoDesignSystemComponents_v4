@@ -81,7 +81,7 @@ export const DropdownSelector: React.FC<DropdownSelectorProps> = (props) => {
         searchable={false}
         getOptionLabel={getOptionLabel}
         getValueLabel={getValueLabel}
-        overrides={overrides(variant, insetFocus)}
+        overrides={overrides(variant, insetFocus )}
         placeholder={placeholder}
       />
     </div>

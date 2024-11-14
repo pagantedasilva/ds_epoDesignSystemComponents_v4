@@ -8,6 +8,7 @@ export type DropdownSelectorProps = {
   onSelect?: (value) => void;
   value?: DropdownSelectorOptionObject[];
   placeholder?: string;
+  theme?:string;
 } & React.ComponentProps<'div'>;
 
 export type DropdownSelectorOptionProps = {

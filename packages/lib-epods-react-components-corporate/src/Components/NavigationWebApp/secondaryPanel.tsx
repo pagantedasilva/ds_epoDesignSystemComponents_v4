@@ -53,7 +53,6 @@ export const SecondaryPanel = (args) => {
           Back
         </NavigationItem>
       )}
-
       {submenu.map((item, index) => (
         <NavigationItem
           key={index}

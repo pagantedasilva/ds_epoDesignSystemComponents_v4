@@ -51,6 +51,7 @@ export const PrimaryPanel = (args: PrimaryPanelProps) => {
       ref={parentRef}
       role="menu"
       aria-orientation="vertical"
+      style={{padding: 'var(--epods--space-inset-s)'}}
     >
       {navigationTree.map((item, index) => (
         <NavigationItem
