@@ -30,34 +30,41 @@ export const SingleLevelMenuItem = React.forwardRef<
           tree?.events.emit('click');
         }
       }}
-      onKeyDown={(event: React.KeyboardEvent<HTMLDivElement>) => {
+      onKeyDown={(event: React.KeyboardEvent<HTMLElement>) => {
+        if ((event.target as HTMLElement).tagName === 'INPUT') {
+          return; // Let the input items manage keyboard events
+        }
         event.preventDefault();
         if (event.key === 'Enter' && !item.disabled) {
           props.onClick?.({ event, item } as any);
           tree?.events.emit('click');
         }
       }}
+      onFocus={(event: React.FocusEvent<HTMLElement>) => {
+        props.onFocus?.(event as React.FocusEvent<HTMLButtonElement>);
+        context.setHasFocusInside(true);
+      }}
       // TODO: Check why context props are not working
-      {...context.getItemProps({
-        // onClick(event: React.MouseEvent<HTMLDivElement>) {
-        //   console.log('onClick');
-        //   if (disabled) return;
-        //   props.onClick?.({ event, item } as any);
-        //   tree?.events.emit('click');
-        // },
-        // onKeyDown(event: React.KeyboardEvent<HTMLDivElement>) {
-        //   if (event.key === 'Enter') {
-        //     if (disabled) return;
-        //     event.preventDefault();
-        //     props.onClick?.({ event, item } as any);
-        //     tree?.events.emit('click');
-        //   }
-        // },
-        onFocus(event: React.FocusEvent<HTMLButtonElement>) {
-          props.onFocus?.(event);
-          context.setHasFocusInside(true);
-        },
-      })}
+      // {...context.getItemProps({
+      // onClick(event: React.MouseEvent<HTMLDivElement>) {
+      //   console.log('onClick');
+      //   if (disabled) return;
+      //   props.onClick?.({ event, item } as any);
+      //   tree?.events.emit('click');
+      // },
+      // onKeyDown(event: React.KeyboardEvent<HTMLDivElement>) {
+      //   if (event.key === 'Enter') {
+      //     if (disabled) return;
+      //     event.preventDefault();
+      //     props.onClick?.({ event, item } as any);
+      //     tree?.events.emit('click');
+      //   }
+      // },
+      // onFocus(event: React.FocusEvent<HTMLButtonElement>) {
+      //   props.onFocus?.(event);
+      //   context.setHasFocusInside(true);
+      // },
+      // })}
       aria-label={item.label}
       className={css(singleItemStyles(false, singleItemStylesOverrides))}
     >

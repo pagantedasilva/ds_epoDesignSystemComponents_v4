@@ -4,6 +4,7 @@ import { FloatingDropdownMenu } from '../index';
 import { useStyletron } from 'styletron-react';
 import { Button, FormControl, Icon, Input } from '../..';
 import { generateTagDrawerItems, DecorativeDrawer, containerStyles } from './utils/StorybookUtils';
+import { UseTypeaheadProps } from '@floating-ui/react';
 
 export default {
   title: 'Experimental/FloatingUI/Patterns',
@@ -77,7 +78,6 @@ export const CustomContent = () => {
               disabled={false}
               onChange={(e: any) => {
                 setValue(e.target.value);
-                console.log(inputRef);
               }}
             />
           </FormControl>
@@ -164,6 +164,9 @@ export const CustomContent = () => {
             onClick={(selectedItem) => {
               alert('element Clicked');
               console.log('selectedItem?.item.actionId', selectedItem?.item.actionId);
+            }}
+            overrides={{
+              useTypeaheadOverrides: { enabled: false } as UseTypeaheadProps, // Necessary for allow keyboard events on the input component
             }}
           />
         </DecorativeDrawer>
