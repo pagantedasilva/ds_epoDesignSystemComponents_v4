@@ -30,7 +30,7 @@ export const headlines = () => {
     vin: string;
     name: string;
     cost: string;
-    headline?:string
+    headline?: string;
   }
 
   const [products, setProducts] = useState<Data[]>([]);
@@ -39,32 +39,32 @@ export const headlines = () => {
   const columns = [
     { field: 'vin', header: 'Code' },
     { field: 'name', header: 'Name of fee' },
-    { field: 'cost', header: 'EUR' }
+    { field: 'cost', header: 'EUR' },
   ];
 
   const dataAttributes = [
-    {vin: '000', name:'Attribute info', cost:'10,00', headline:'h3' },
-    {vin: '000', name:'Attribute info', cost:'10,00', headline:'h4' },
-    {vin: '000', name:'Attribute info', cost:'10,00' },
-    {vin: '000', name:'Attribute info', cost:'10,00' },
-    {vin: '000', name:'Attribute info', cost:'10,00' },
-    {vin: '000', name:'Attribute info', cost:'10,00' },
-    {vin: '000', name:'Attribute info', cost:'10,00' },
-    {vin: '000', name:'Attribute info', cost:'10,00' },
-    {vin: '000', name:'Attribute info', cost:'10,00', headline:'h4' },
-    {vin: '000', name:'Attribute info', cost:'10,00', headline:'h5' },
-    {vin: '000', name:'Attribute info', cost:'10,00' },
-    {vin: '000', name:'Attribute info', cost:'10,00' },
-    {vin: '000', name:'Attribute info', cost:'10,00' },
-    {vin: '000', name:'Attribute info', cost:'10,00' },
-    {vin: '000', name:'Attribute info', cost:'10,00' },
-    {vin: '000', name:'Attribute info', cost:'10,00' },
-    {vin: '000', name:'Attribute info', cost:'10,00', headline:'h4' },
-    {vin: '000', name:'Attribute info', cost:'10,00' },
-    {vin: '000', name:'Attribute info', cost:'10,00' },
-    {vin: '000', name:'Attribute info', cost:'10,00' },
-    {vin: '000', name:'Attribute info', cost:'10,00' },
-    {vin: '000', name:'Attribute info', cost:'10,00' },
+    { vin: '000', name: 'Attribute info as Headline 3', cost: '10,00', headline: 'h3' },
+    { vin: '000', name: 'Attribute info as hedaline 4', cost: '10,00', headline: 'h4' },
+    { vin: '000', name: 'Attribute info', cost: '10,00' },
+    { vin: '000', name: 'Attribute info', cost: '10,00' },
+    { vin: '000', name: 'Attribute info', cost: '10,00' },
+    { vin: '000', name: 'Attribute info', cost: '10,00' },
+    { vin: '000', name: 'Attribute info', cost: '10,00' },
+    { vin: '000', name: 'Attribute info', cost: '10,00' },
+    { vin: '000', name: 'Attribute info as hedaline 4', cost: '10,00', headline: 'h4' },
+    { vin: '000', name: 'Attribute info as hedaline 5', cost: '10,00', headline: 'h5' },
+    { vin: '000', name: 'Attribute info', cost: '10,00' },
+    { vin: '000', name: 'Attribute info', cost: '10,00' },
+    { vin: '000', name: 'Attribute info', cost: '10,00' },
+    { vin: '000', name: 'Attribute info', cost: '10,00' },
+    { vin: '000', name: 'Attribute info', cost: '10,00' },
+    { vin: '000', name: 'Attribute info', cost: '10,00' },
+    { vin: '000', name: 'Attribute info as hedaline 4', cost: '10,00', headline: 'h4' },
+    { vin: '000', name: 'Attribute info', cost: '10,00' },
+    { vin: '000', name: 'Attribute info', cost: '10,00' },
+    { vin: '000', name: 'Attribute info', cost: '10,00' },
+    { vin: '000', name: 'Attribute info', cost: '10,00' },
+    { vin: '000', name: 'Attribute info', cost: '10,00' },
   ];
 
   useEffect(() => {
@@ -80,16 +80,22 @@ export const headlines = () => {
         if (data.headline && col.field === 'name') {
           const Tag = data.headline as keyof JSX.IntrinsicElements;
           return (
-            <div style={{ display: 'flex', alignItems: 'center' }}>
-              <Tag>{data.name}</Tag>
+            <div
+              style={{ display: 'flex', alignItems: 'center', margin: '0px' }}
+            >
+              <Tag
+                style={{ margin: '0px' }}
+              >
+                {data.name}
+              </Tag>
             </div>
           );
         }
-  
+
         if (data.headline && col.field !== 'name') {
           return null;
         }
-  
+
         return (
           <div>
             <div className="d-flex justify-content-space-between" style={{ flexDirection: 'column' }}>
@@ -110,14 +116,11 @@ export const headlines = () => {
       header={<div className="d-flex align-items-center gap-s">{col.header}</div>}
     />
   ));
-  
 
   return (
     <div>
       <div className="card">
-        <DataTable value={products}>
-          {dynamicColumns}
-        </DataTable>
+        <DataTable value={products}>{dynamicColumns}</DataTable>
       </div>
     </div>
   );

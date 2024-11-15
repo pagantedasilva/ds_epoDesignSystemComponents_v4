@@ -20,20 +20,21 @@ export default {
   },
 };
 
+interface Coverage {
+  country: string;
+  kind: string;
+  lang: string;
+  fPub: string;
+  lPub: string;
+  coverage: Number;
+}
+
 export const coverage = () => {
   interface Columns {
     field: string;
     header: string;
   }
 
-  interface Coverage {
-    country: string;
-    kind: string;
-    lang: string;
-    fPub: string;
-    lPub: string;
-    coverage: Number;
-  }
 
   const [products, setProducts] = useState<Coverage[]>([]);
   const [selectedColumns, setSelectedColumns] = useState<Columns[]>([]);
