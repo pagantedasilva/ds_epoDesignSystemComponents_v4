@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { CarouselNavigator } from '..';
 import { CarouselNavigatorStandardProps } from '../types';
 
@@ -34,26 +34,19 @@ export const _CarouselNavigator = ({ ...args }: CarouselNavigatorStandardProps) 
     { id: 7, content: 'Seventh topic name' },
   ];
 
+  const [activePage, setActivePage] = useState(0);
+  const [isPaused, setIsPaused] = useState(false);
+
   return (
     <div style={{ maxWidth: 'var(--epods--carouselNavigator-root-width)' }}>
       <CarouselNavigator
         key={JSON.stringify(args)}
         {...args}
-        responsiveOptions={[
-          {
-            breakpoint: '10000px',
-            numVisible: 3,
-            numScroll: 3,
-          },
-          {
-            breakpoint: '768px',
-            numVisible: 1,
-            numScroll: 1,
-          },
-        ]}
         labelTabs={mockLabels}
-        circular={true}
-        mediaQuery={true}
+        activePage={activePage}
+        pauseActive={isPaused}
+        togglePause={() => setIsPaused((prev) => !prev)}
+        onTabClick={(index) => setActivePage(index)}
         className={'mx-n-s'}
       />
     </div>

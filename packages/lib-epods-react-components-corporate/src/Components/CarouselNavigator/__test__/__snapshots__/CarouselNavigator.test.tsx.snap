@@ -195,17 +195,12 @@ exports[`CarouselNavigator component is rendered 1`] = `
       class="d-flex justify-content-center align-items-center "
     >
       <div
-        class=""
+        class="d-flex justify-content-center align-items-center "
       >
-        <span
-          class=""
-        >
-          <i
-            aria-hidden="false"
-            class="undefined  epo-icons icon-pause"
-            style="padding-top: 1px;"
-          />
-        </span>
+        <i
+          aria-hidden="false"
+          class="undefined  epo-icons icon-pause"
+        />
       </div>
     </button>
   </div>

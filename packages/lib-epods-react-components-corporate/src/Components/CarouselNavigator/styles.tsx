@@ -35,7 +35,9 @@ export const labelWrapper: (isActive: boolean) => StyleObject = (isActive) => ({
   },
 
   [CorporateNavigatorMDBreakpoint]: {
-    maxWidth: '36px',
+    height: '40px',
+    minWidth: '40px',
+    maxWidth: '40px',
   },
 
   '&:focus:not(:active)': {
@@ -45,12 +47,10 @@ export const labelWrapper: (isActive: boolean) => StyleObject = (isActive) => ({
   },
 });
 
-export const labelStyles: (
-  isActive: boolean,
-  index: number,
-  totalLabels?: number,
-  mediaQuery?: boolean
-) => StyleObject = (isActive, index) => ({
+export const labelStyles: (isActive: boolean, index: number, totalLabels?: number) => StyleObject = (
+  isActive,
+  index
+) => ({
   gap: 'var(--epods--space-inset-xs2)',
   backgroundColor: isActive ? 'var(--epods--color-corporate-info-bg)' : 'var(--epods--color-text-button)',
   ...paddingSize(
@@ -89,15 +89,12 @@ export const labelContentStyles: StyleObject = {
   WebkitBoxOrient: 'vertical',
 };
 
-export const circleStyles: (isActive: boolean, mediaQuery?: boolean) => StyleObject = (
-  isActive,
-  mediaQuery = true
-) => ({
+export const circleStyles: (isActive: boolean) => StyleObject = (isActive) => ({
   backgroundColor: isActive ? 'var(--epods--color-signal-info-icon)' : 'var(--epods--color-text-button)',
   border: `1px solid ${isActive ? 'var(--epods--color-signal-info-icon)' : 'var(--epods--color-corporate-neutral-black)'}`,
   borderRadius: '50%',
-  width: '16px',
-  height: '16px',
+  width: '20px',
+  height: '20px',
   fontSize: '12px',
   fontWeight: '100',
   fontFamily: 'var(--epods--font-base-bold)',
@@ -107,15 +104,11 @@ export const circleStyles: (isActive: boolean, mediaQuery?: boolean) => StyleObj
   justifyContent: 'center',
   flexShrink: '0',
 
-  ...(mediaQuery && {
-    [CorporateNavigatorSMBreakpoint]: {
-      border: 'none',
-      width: isActive ? '20px' : '12px',
-      height: isActive ? '20px' : '12px',
-      color: 'var(--epods--color-corporate-neutral-black)',
-      backgroundColor: 'var(--epods--color-corporate-neutral-black)',
-    },
-  }),
+  [CorporateNavigatorSMBreakpoint]: {
+    border: 'none',
+    color: 'var(--epods--color-corporate-neutral-black)',
+    backgroundColor: 'var(--epods--color-corporate-neutral-black)',
+  },
 });
 
 export const circleTextStyles: StyleObject = {
@@ -143,6 +136,11 @@ export const pauseButtonContainerStyles: StyleObject = {
   boxShadow: '0 4px 8px rgba(0, 0, 0, 0.1)',
   borderRadius: '0 var(--epods--border-radius) var(--epods--border-radius) 0',
 
+  [CorporateNavigatorMDBreakpoint]: {
+    height: '40px',
+    minWidth: '40px',
+    maxWidth: '40px',
+  },
   '&:focus': {
     border: '2px solid #00D3FF',
   },
@@ -152,8 +150,8 @@ export const pauseButtonCircleStyles: (isActive: boolean) => StyleObject = (isAc
   backgroundColor: isActive ? 'var(--epods--color-signal-info-icon)' : 'var(--epods--color-text-button)',
   border: '1px solid var(--epods--color-signal-info-icon)',
   borderRadius: '50%',
-  width: '16px',
-  height: '16px',
+  width: '20px',
+  height: '20px',
   fontSize: '12px',
   color: isActive ? 'var(--epods--color-text-button)' : 'var(--epods--color-corporate-neutral-black)',
   alignItems: 'center',

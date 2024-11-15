@@ -23,13 +23,20 @@ export const ControlledCarousel: React.FC<ControlledCarouselProps> = ({
   phantom = false,
 }) => {
   const [activePage, setActivePage] = useState(0);
+  const [pauseActive, setPauseActive] = useState(false);
   const totalPages = items?.length || 0;
+
+  const onPauseClick = () => {
+    setPauseActive((prev) => !prev);
+  };
+
   const [css] = useStyletron();
 
   const intervalRef = useRef<number | null>(null);
 
-  const handlePageChange = (newPage: number) => {
+  const handleNavigatorClick = (newPage: number) => {
     setActivePage(newPage);
+    setPauseActive(true);
   };
 
   if (activePage > items.length - 1) {
@@ -39,15 +46,8 @@ export const ControlledCarousel: React.FC<ControlledCarouselProps> = ({
     setActivePage(items.length - 1);
   }
 
-  const handleUserInteraction = () => {
-    if (intervalRef.current) {
-      clearInterval(intervalRef.current);
-      intervalRef.current = null;
-    }
-  };
-
   useEffect(() => {
-    if (autoplayInterval && circular) {
+    if (autoplayInterval && circular && !pauseActive) {
       intervalRef.current = window.setInterval(() => {
         setActivePage((prevPage) => (prevPage + 1) % totalPages);
       }, autoplayInterval);
@@ -58,7 +58,7 @@ export const ControlledCarousel: React.FC<ControlledCarouselProps> = ({
         clearInterval(intervalRef.current);
       }
     };
-  }, [autoplayInterval, circular, totalPages]);
+  }, [autoplayInterval, circular, totalPages, pauseActive]);
 
   if (totalPages === 0) {
     return <div>No items to display</div>;
@@ -104,11 +104,12 @@ export const ControlledCarousel: React.FC<ControlledCarouselProps> = ({
           <CarouselNavigator
             labelTabs={items.map((item, index) => ({ id: index, content: `${item.label}` }))}
             infiniteLoop={circular}
-            activeTab={activePage}
+            activePage={activePage}
             onTabClick={(index) => {
-              handleUserInteraction();
-              handlePageChange(index);
+              handleNavigatorClick(index);
             }}
+            pauseActive={pauseActive}
+            togglePause={onPauseClick}
           />
         </div>
       </div>
