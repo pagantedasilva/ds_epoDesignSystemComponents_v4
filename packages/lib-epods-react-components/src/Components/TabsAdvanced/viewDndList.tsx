@@ -34,7 +34,7 @@ import {
 } from './constants';
 import { uListStyles, listItemStyles } from './styles';
 import { findIndexes, findItemAndIndexById, getProcessedOptions } from './utils';
-import { FloatingContextMenu } from '../Floating-ui/Components/viewFloatingElements';
+import { FloatingContextMenu } from '../Floating-ui';
 import { useContextMenu } from '../Contextmenu-next';
 
 export const DndList = (props: DndListProps) => {
