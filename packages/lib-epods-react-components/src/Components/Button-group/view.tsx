@@ -5,7 +5,7 @@ import { overrides as customOverrides } from './overrides';
 import { useStyletron } from '../../Themes';
 import { firstButtonStyles, buttonBaseStyles } from './styles';
 import { mergeOverrides } from 'baseui';
-import * as meta from '../../meta-data.json';
+import meta from '../../meta-data.json';
 
 export const ToolbarButton = (props: any) => {
   const { item, childrenProps, disableKeyboardSupport = false, dataKey, hideLabel, ...rest } = props;

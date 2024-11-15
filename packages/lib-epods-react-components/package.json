@@ -1,6 +1,6 @@
 {
   "name": "@epo/epods-react-components",
-  "version": "3.1.142-canary.1",
+  "version": "3.1.143",
   "private": false,
   "main": "lib/index.js",
   "files": [
@@ -51,8 +51,8 @@
     "build-prod": "rollup --config config-files/rollup.config.js",
     "test": "jest --coverage --verbose --env=jsdom --passWithNoTests --no-watchman --maxWorkers=5 --coverage",
     "test-u": "npm test -- -u",
-    "test:single": "jest \".*$npm_config_testname.*\\.test\\.tsx\" --verbose --env=jsdom --passWithNoTests",
-    "test:snapshot": "jest --coverage --env=jsdom --passWithNoTests --no-watchman --maxWorkers=5 --updateSnapshot",
+    "test:single": "npm_config_testname=$npm_config_testname jest \"$npm_config_testname*.test.tsx\" --verbose --env=jsdom --passWithNoTests",
+    "test:snapshot": "jest --coverage --env=jsdom --passWithNoTests --no-watchman --updateSnapshot",
     "test:watch": "jest --coverage --env=jsdom --passWithNoTests --watch",
     "storybook": "start-storybook",
     "storybook-docs": "start-storybook  --docs",

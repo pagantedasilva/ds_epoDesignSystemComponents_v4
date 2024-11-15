@@ -13,7 +13,7 @@ import { getBaseCustomProps } from '../../Utilities/types/SharedProps';
 import { useStyletron } from '../../Themes';
 import { Button } from '../Button';
 import { borderRadius } from '../../Utilities/utils/Theming';
-import * as meta from '../../meta-data.json';
+import meta from '../../meta-data.json';
 
 const datepickerLiterals = {
   prevMonth: 'Previous month',
