@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import { Switch } from '../index';
 import { SwitchProps } from '../types';
 import { argTypes } from './config/argTypes';
@@ -13,6 +13,12 @@ export const PlaygroundLite = ({ ...args }: SwitchProps) => {
   const [isCheckedLargeLabel, setCheckedLargeLabel] = React.useState(args.checked);
   const [isCheckedNoLabel, setCheckedNoLabel] = React.useState(args.checked);
   const [isChecked, setChecked] = React.useState(args.checked);
+
+  useEffect(() => {
+    setCheckedLargeLabel(args.checked);
+    setCheckedNoLabel(args.checked);
+    setChecked(args.checked);
+  }, [args.checked]);
 
   return (
     <div className="p-m" style={{ width: '300px' }}>
