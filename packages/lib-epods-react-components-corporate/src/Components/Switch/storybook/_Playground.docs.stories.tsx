@@ -10,29 +10,24 @@ export default {
 };
 
 export const PlaygroundLite = ({ ...args }: SwitchProps) => {
-  const [isCheckedLargeLabel, setCheckedLargeLabel] = React.useState(false);
-  const [isChecked, setChecked] = React.useState(false);
+  const [isCheckedLargeLabel, setCheckedLargeLabel] = React.useState(args.checked);
+  const [isCheckedNoLabel, setCheckedNoLabel] = React.useState(args.checked);
+  const [isChecked, setChecked] = React.useState(args.checked);
 
   return (
     <div className="p-m" style={{ width: '300px' }}>
       <Switch
+        className="d-flex"
         {...args}
-        className={args.justifyContentBetween ? 'justify-content-between w100 d-flex' : 'd-flex'}
         checked={isCheckedLargeLabel}
-        innerLabels={args.innerLabels && ['On', 'Off']}
         onChange={(e: any) => setCheckedLargeLabel(e.target.checked)}
       >
         Toggle with large label
       </Switch>
-      <Switch
-        {...args}
-        className={args.justifyContentBetween ? 'justify-content-between w100 d-flex' : 'd-flex'}
-        checked={!isChecked}
-        innerLabels={args.innerLabels && ['On', 'Off']}
-        onChange={(e: any) => setChecked(!e.target.checked)}
-      >
+      <Switch className="d-flex" {...args} checked={isChecked} onChange={(e: any) => setChecked(!e.target.checked)}>
         Toggle label
       </Switch>
+      <Switch {...args} checked={isCheckedNoLabel} onChange={(e: any) => setCheckedNoLabel(!e.tasizrget.checked)} />
     </div>
   );
 };

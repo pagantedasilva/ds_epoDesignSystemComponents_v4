@@ -1,12 +1,4 @@
 export const argTypes = {
-  justifyContentBetween: {
-    table: {
-      category: 'Non-properties',
-    },
-    control: {
-      type: 'boolean',
-    },
-  },
   disabled: {
     description: 'Renders the list in a disabled mode',
     table: {
@@ -73,36 +65,44 @@ export const argTypes = {
   children: {
     description: 'Label for the checkbox',
     table: {
-      disable: true,
-    },
-    defaultValue: 'Checkbox label',
-  },
-  innerLabels: {
-    description: 'TBD',
-    table: {
       category: 'Theme and layout',
-    },
-    control: {
-      type: 'boolean',
-    },
-  },
-  toggleSize: {
-    description: 'Defines the size of the component based on a list of presets',
-    table: {
-      category: 'Theme and layout',
+      disable: false,
       type: {
-        summary: ['mini', 'compact', 'default', 'large'],
+        summary: 'String',
       },
       defaultValue: {
-        summary: 'default',
+        summary: 'Search',
       },
     },
-    control: {
-      type: 'select',
-      options: ['mini', 'compact', 'default', 'large'],
-    },
-    defaultValue: 'default',
+    defaultValue: 'Checkbox label',
+    control: { type: 'text' },
   },
+  // innerLabels: {
+  //   description: 'TBD',
+  //   table: {
+  //     category: 'Theme and layout',
+  //   },
+  //   control: {
+  //     type: 'boolean',
+  //   },
+  // },
+  // toggleSize: {
+  //   description: 'Defines the size of the component based on a list of presets',
+  //   table: {
+  //     category: 'Theme and layout',
+  //     type: {
+  //       summary: ['mini', 'compact', 'default', 'large'],
+  //     },
+  //     defaultValue: {
+  //       summary: 'default',
+  //     },
+  //   },
+  //   control: {
+  //     type: 'select',
+  //     options: ['mini', 'compact', 'default', 'large'],
+  //   },
+  //   defaultValue: 'default',
+  // },
   autoFocus: {
     description: 'Sets the focus in the element on the first mount',
     table: {
