@@ -9,5 +9,5 @@ export { Radio } from './Radio';
 export { RadioGroup } from './Radio-group';
 export { SocialMediaIcons } from './SocialMediaIcons';
 export { Tag } from './Tag';
-export { Switch as Toggle } from './Switch';
+export { Switch } from './Switch';
 export { Tooltip } from './Tooltip';

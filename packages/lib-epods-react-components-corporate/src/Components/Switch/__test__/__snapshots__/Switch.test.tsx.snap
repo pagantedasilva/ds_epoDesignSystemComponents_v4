@@ -1,17 +1,17 @@
 // Jest Snapshot v1, https://goo.gl/fbAQLP
 
-exports[`Toggle component is rendered 1`] = `
+exports[`Switch component is rendered 1`] = `
 <label
   class="epo_ae epo_af epo_ag epo_ah epo_ai epo_aj epo_ak"
   data-baseweb="checkbox"
   data-epo="epo-toggle-40x"
-  data-testid="epo-toggle"
+  data-testid="epo-switch"
   part="epo-toggle-40x"
 >
   <div
     class="epo_al epo_am epo_an epo_ao epo_ap epo_aq epo_aj epo_ar epo_as epo_at epo_au epo_av"
   >
-    Toggle label
+    Switch label
   </div>
   <span
     class="epo_ag epo_aw epo_ax epo_ay epo_az epo_b0 epo_b1 epo_b2 epo_b3 epo_b4 epo_b5 epo_b6 epo_b7 epo_b8 epo_b9 epo_ba epo_bb epo_bc epo_bd"
@@ -29,18 +29,18 @@ exports[`Toggle component is rendered 1`] = `
 </label>
 `;
 
-exports[`Toggle component is rendered in disabled mode 1`] = `
+exports[`Switch component is rendered in disabled mode 1`] = `
 <label
   class="epo_ae epo_af epo_ag epo_cc epo_ai epo_aj epo_ak"
   data-baseweb="checkbox"
   data-epo="epo-toggle-40x"
-  data-testid="epo-toggle-disabled"
+  data-testid="epo-switch-disabled"
   part="epo-toggle-40x"
 >
   <div
     class="epo_al epo_am epo_an epo_ao epo_ap epo_aq epo_aj epo_ar epo_as epo_at epo_au epo_av"
   >
-    Toggle label
+    Switch label
   </div>
   <span
     class="epo_ag epo_cd epo_ax epo_ay epo_az epo_b0 epo_b1 epo_b2 epo_b3 epo_b4 epo_b5 epo_b6 epo_b7 epo_b8 epo_b9 epo_ba epo_bb epo_bc epo_bd"

@@ -1,3 +1,3 @@
-import { ToggleProps as BaseToggleProps } from '@epo/epods-react-components/lib/Components/Toggle';
+import { ToggleProps } from '@epo/epods-react-components/lib/Components/Toggle';
 
-export type SwitchProps = BaseToggleProps;
+export type SwitchProps = ToggleProps;
