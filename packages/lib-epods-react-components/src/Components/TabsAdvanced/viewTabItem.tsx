@@ -151,7 +151,7 @@ const TabItem = (props: TabItemProps) => {
           onClick={(e) => e.stopPropagation()}
         >
           <FloatingDropdownMenu
-            items={getProcessedOptions(item, showOptions, dropdownOptions)}
+            items={getProcessedOptions(item, showOptions, dropdownOptions) as any[]}
             buttonComponent={
               <Button
                 iconBefore="more_vert"
