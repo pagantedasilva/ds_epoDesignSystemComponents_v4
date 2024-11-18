@@ -1,6 +1,9 @@
 /* Switch */
 [epo-theme='corporate'] [data-epo='epo-toggle-#{$version}'],
 [epo-theme='corporate'] :root ::part(epo-toggle-#{$version}) {
+  --epods--toggle-label-color: var(--epods--color-text-button-toggle);
+  --epods--toggle-label-color-disabled: var(--epods--color-corporate-cool-grey-78);
+
   // MINI
   --epods--mini-no-inner-label-toggle-width: 35px;
   --epods--mini-no-inner-toggle-circle-off-offset: translateX(1px);

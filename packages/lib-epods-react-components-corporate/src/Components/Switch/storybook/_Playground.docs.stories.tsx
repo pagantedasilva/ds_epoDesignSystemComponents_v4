@@ -24,10 +24,10 @@ export const PlaygroundLite = ({ ...args }: SwitchProps) => {
       >
         Toggle with large label
       </Switch>
-      <Switch className="d-flex" {...args} checked={isChecked} onChange={(e: any) => setChecked(!e.target.checked)}>
+      <Switch className="d-flex" {...args} checked={isChecked} onChange={(e: any) => setChecked(e.target.checked)}>
         Toggle label
       </Switch>
-      <Switch {...args} checked={isCheckedNoLabel} onChange={(e: any) => setCheckedNoLabel(!e.tasizrget.checked)} />
+      <Switch {...args} checked={isCheckedNoLabel} onChange={(e: any) => setCheckedNoLabel(e.target.checked)} />
     </div>
   );
 };

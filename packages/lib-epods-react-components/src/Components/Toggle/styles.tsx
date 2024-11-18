@@ -168,11 +168,11 @@ export const ToggleInnerLabelStyles = ({ $checked }, props: ISmartCustomProps): 
       };
 };
 
-export const ToggleLabelStyles = ({ $theme, $checked }): StyleObject => ({
+export const ToggleLabelStyles = ({ $theme, $disabled }): StyleObject => ({
   ...marginSize('0', '0', '0', '0'),
   ...paddingSize('0', '0', '0', '0'),
   lineHeight: $theme.radio.labelHeight, // TODO: Need to review the CSS framework, it shod be 24px when fontsize is 16px
   fontFamily: 'var(--epods--font-base)',
   fontSize: 'var(--epods--default-toggle-font-size)',
-  color: 'var(--epods--color-text-primary)',
+  color: $disabled ? 'var(--epods--toggle-label-color-disabled)' : 'var(--epods--toggle-label-color)',
 });
