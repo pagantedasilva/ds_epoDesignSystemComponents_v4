@@ -39,6 +39,7 @@ export const SingleLevelMenuItem = React.forwardRef<
           props.onClick?.({ event, item } as any);
           tree?.events.emit('click');
         }
+        item.onKeyDown && item.onKeyDown(event as any);
       }}
       onFocus={(event: React.FocusEvent<HTMLElement>) => {
         props.onFocus?.(event as React.FocusEvent<HTMLButtonElement>);
