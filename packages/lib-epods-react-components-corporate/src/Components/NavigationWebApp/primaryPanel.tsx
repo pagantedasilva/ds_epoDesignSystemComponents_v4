@@ -55,6 +55,7 @@ export const PrimaryPanel = (args: PrimaryPanelProps) => {
     >
       {navigationTree.map((item, index) => (
         <NavigationItem
+        isCard={false}
           key={item.id}
           ref={(el) => itemRefs.current[item.id] = el}
           isExpanded={isExpanded}

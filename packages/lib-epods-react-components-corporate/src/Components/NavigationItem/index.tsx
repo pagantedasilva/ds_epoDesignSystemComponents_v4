@@ -6,6 +6,7 @@ import {
   navigationItemStyles,
   navigationItemTextStyles,
   navigationItemBadgeStyles,
+  navigationCardStyles,
 } from './styles';
 import { CorporateBadge, CorporateBadgeNotification } from '../CorporateBadge';
 import { NavigationItemProps } from './types';
@@ -22,6 +23,7 @@ export const NavigationItem = React.forwardRef<HTMLButtonElement, NavigationItem
     theme,
     handleClick,
     item,
+    isCard,
     ...rest
   } = props;
 
@@ -37,7 +39,7 @@ export const NavigationItem = React.forwardRef<HTMLButtonElement, NavigationItem
       onClick={() => handleClick(item)}
       ref={ref}
     >
-      <div className={useCss(navigationItemStyles)}>
+      <div className={useCss(!isCard ? navigationItemStyles : navigationCardStyles)}>
         {icon && (badge === '' || badge == undefined) && (
           <MIcon icon={icon} size="var(--epods--icon-small)" color="--epods--color-corporate-neutral-white" />
         )}
@@ -46,7 +48,8 @@ export const NavigationItem = React.forwardRef<HTMLButtonElement, NavigationItem
             <MIcon icon={icon} size="var(--epods--icon-small)" color="--epods--color-corporate-neutral-white" />
           </CorporateBadgeNotification>
         )}
-        {<div className={`text-ellipsis-1 ${useCss(navigationItemTextStyles(isExpanded))}`}>{children}</div>}
+        {isCard && <div className={`${useCss(navigationItemTextStyles(isExpanded))}`}>{children}</div>}
+        {!isCard && <div className={`text-ellipsis-1 ${useCss(navigationItemTextStyles(isExpanded))}`}>{children}</div>}
       </div>
       <div className="d-flex align-items-center">
         {isExpanded && badge !== '' && badge !== undefined && (
@@ -64,6 +67,7 @@ export const NavigationItem = React.forwardRef<HTMLButtonElement, NavigationItem
       </div>
     </button>
   );
+
 
   return (
     <Tooltip content={isExpanded ? null : children} placement="right">

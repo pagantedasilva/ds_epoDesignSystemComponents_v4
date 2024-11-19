@@ -41,6 +41,12 @@ export const navigationItemStyles: StyleObject = {
   gap: 'var(--epods--space-inset-s)',
 };
 
+export const navigationCardStyles: StyleObject = {
+  justifyContent: 'space-between',
+  alignItems: 'center',
+  gap: 'var(--epods--space-inset-s)',
+};
+
 export const navigationItemTextStyles = (isExpanded) => {
   return {
     fontSize: '15px',

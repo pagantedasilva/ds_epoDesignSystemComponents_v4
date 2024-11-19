@@ -8,15 +8,14 @@ export const navigationLanguagesPanelStyles = (openSubmenu) => {
       opacity: openSubmenu ? 1 : 0,
       zIndex: 1001,
       minWidth: '100%',
-      transition: 'opacity 1s ease',
     },
 
     backgroundColor: 'var(--epods--color-corporate-cool-grey-29)',
     position: 'relative',
     padding: 'var(--epods--space-inset-xs)',
-    height: '64px',
+    // height: '64px',
+    height: '70px',
     width: openSubmenu ? '400px' : '0px',
-    transition: 'width 1s ease',
     display: 'none',
   } as StyleObject;
 };
@@ -109,3 +108,13 @@ export const navTopUtilitiesStyles = {
 export const secondaryNavigationPanelUtilitiesStyles = {
   display: ''
 } as StyleObject;
+
+export const columns = () => {
+  return {
+    display: 'flex',
+    wrap: 'wrap',
+    flex: '1 1 30%'
+
+    
+  } as StyleObject
+}

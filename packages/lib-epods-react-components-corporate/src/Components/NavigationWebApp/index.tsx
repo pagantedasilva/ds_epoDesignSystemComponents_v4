@@ -12,31 +12,27 @@ import { Button } from '@epo/epods-react-components';
 
 export const NavigationWebApp = (props: NavigationPanelProps) => {
 
-  const { isExpanded = false, setIsExpanded, contract, navigation = [], languages = [] } = props;
+  const { isExpanded = false, setIsExpanded, contract, navigation = [], languages = [], navigationUtilitiesMenu, navigationUtilitiesContent, selectedUtility, resetSelectedUtility } = props;
 
   const linkedList: LinkedListItemType[] = convertToLinkedList(navigation);
-  const languagesList: LinkedListItemType[] = convertToLinkedList(languages);
   const [itemsInPrimary, setItemsInPrimary] = useState(linkedList.filter((item) => item.parent === '')); // Extracts the items to be rendered in the primaryPanel
   const [openSubmenu, setOpenSubmenu] = useState<LinkedListItemType[]>([]);
+  const [oldOpenSubmenu, setOldOpenSubmenu] = useState<LinkedListItemType[]>([]);
   const [isSubmenuLevelOne, setIsSubmenuLevelOne] = useState<boolean>(true);
   const [isLanguagesOpen, setIsLanguagesOpen] = useState<boolean>(false);
 
   const submenuRef = useRef<HTMLDivElement | null>(null);
 
-  const handleLanguagesButton = () => {
-    setIsLanguagesOpen(!isLanguagesOpen);
-    const oldOpenSubmenu = [...openSubmenu];
-    setOpenSubmenu(languagesList);
-  };
-
   const handleItemClick = (item: LinkedListItemType) => {
     setIsLanguagesOpen(false);
     if (item.children && Array.isArray(item.children) && item.children.length > 0) { // If it opens a submenu
+      console.log('CLICK EN EL IF');
       const children = linkedList.filter((linkedItem) => linkedItem.parent === item.id);
       setOpenSubmenu(children); // Go deeper!
+      setOldOpenSubmenu(openSubmenu);
       setIsSubmenuLevelOne(!item.id.includes('.')); // 
-      console.log({ openSubmenu });
     } else { // If it doesnt' opens a submenu
+      console.log('CLICK EN EL ELSE');
       setOpenSubmenu([]);
       setIsExpanded(false);
     }
@@ -54,23 +50,34 @@ export const NavigationWebApp = (props: NavigationPanelProps) => {
   };
 
   const handleBackClick = () => {
+    if (isLanguagesOpen) { // If is a language restore the last openSubmenu
+      setOpenSubmenu(oldOpenSubmenu);
+    } else { // Else, go back
+      const parentItemId = openSubmenu.length > 0 ? getParent(openSubmenu[0].parent) : ''; // Finds out its parent
+      const parentFamilyItems = linkedList.filter((item) => item.parent === parentItemId); // And finds out the list at parent's level
+      setOpenSubmenu(parentFamilyItems);
+      setIsSubmenuLevelOne(!parentItemId.includes('.'));
+      setOldOpenSubmenu(openSubmenu);
+    }
     setIsLanguagesOpen(false);
-    const parentItemId = openSubmenu.length > 0 ? getParent(openSubmenu[0].parent) : ''; // Finds out its parent
-    const parentFamilyItems = linkedList.filter((item) => item.parent === parentItemId); // And finds out the list at parent's level
-    setOpenSubmenu(parentFamilyItems);
-    setIsSubmenuLevelOne(!parentItemId.includes('.'));
   };
 
-  const handleClickOutside = (event: MouseEvent) => {
-    if (submenuRef.current && !submenuRef.current.contains(event.target as Node)) {
-      setOpenSubmenu([]);
-      setIsSubmenuLevelOne(true);
-      setIsLanguagesOpen(false);
-    }
-  };
+  // const handleClickOutside = (event: MouseEvent) => {
+  //   if (submenuRef.current && !submenuRef.current.contains(event.target as Node)) {
+  //     setOpenSubmenu([]);
+  //     setIsSubmenuLevelOne(true);
+  //     setIsLanguagesOpen(false);
+  //     if (resetSelectedUtility) {
+  //       resetSelectedUtility();
+  //   }
+  //   }
+  // };
 
   const handleEscapeKey = (event: KeyboardEvent) => {
-    setIsLanguagesOpen(false);
+    if (resetSelectedUtility) {
+      resetSelectedUtility();
+    }
+
     if (event.key === 'Escape' && openSubmenu.length > 0) {
       setOpenSubmenu([]);
       setIsSubmenuLevelOne(true);
@@ -85,12 +92,12 @@ export const NavigationWebApp = (props: NavigationPanelProps) => {
     }
   };
 
-  useEffect(() => {
-    document.addEventListener('mousedown', handleClickOutside);
-    return () => {
-      document.removeEventListener('mousedown', handleClickOutside);
-    };
-  }, []);
+  // useEffect(() => {
+  //   document.addEventListener('mousedown', handleClickOutside);
+  //   return () => {
+  //     document.removeEventListener('mousedown', handleClickOutside);
+  //   };
+  // }, []);
 
   useEffect(() => {
     document.addEventListener('keydown', handleEscapeKey);
@@ -108,36 +115,24 @@ export const NavigationWebApp = (props: NavigationPanelProps) => {
         <aside className="d-flex position-relative">
           <div className={css(navigationPrimaryPanelStyles(isExpanded, openSubmenu))}>
             {isExpanded &&
-              <div className={css(navTopUtilitiesStyles)}>
-                <Button aria-label="person button" onlyIcon shape="round" theme="minimal-inverted" iconBefore="person"></Button>
-                <Button aria-label="language button" shape="round" theme="minimal-inverted" onClick={() => handleLanguagesButton()}>EN</Button>
-                <Button aria-label="apps button" onlyIcon shape="round" theme="minimal-inverted" iconBefore="apps"></Button>
-              </div>
+              <div className={css(navTopUtilitiesStyles)}>{navigationUtilitiesMenu}</div>
             }
-            <PrimaryPanel isExpanded={isExpanded} navigationTree={itemsInPrimary} handleItemClick={handleItemClick} />
+            {selectedUtility == '' && <PrimaryPanel isExpanded={isExpanded} navigationTree={itemsInPrimary} handleItemClick={handleItemClick} />}
           </div>
         </aside>
 
         <main className={css(openCloseSecondaryPanel(openSubmenu.length > 0))}>
           {isExpanded &&
-            <div className={css(navTopUtilitiesStyles)}>
-              <Button aria-label="person button" onlyIcon shape="round" theme="minimal-inverted" iconBefore="person"></Button>
-              <Button aria-label="language button" shape="round" theme="minimal-inverted" onClick={() => handleLanguagesButton()}>EN</Button>
-              <Button aria-label="apps button" onlyIcon shape="round" theme="minimal-inverted" iconBefore="apps"></Button>
-            </div>
+            <div className={css(navTopUtilitiesStyles)}>{navigationUtilitiesMenu}</div>
           }
           <div className={css(navigationSecondaryPanelStyles(openSubmenu.length > 0))}
-            ref={submenuRef}
+          ref={submenuRef}
           >
-            <SecondaryPanel
-              submenu={isLanguagesOpen ? languages : openSubmenu}
-              handleItemClick={handleItemClick}
-              handleBackClick={handleBackClick}
-              showBackButton={isLanguagesOpen ? true : !isSubmenuLevelOne}
-            />
+            {selectedUtility == '' && <SecondaryPanel submenu={openSubmenu} handleItemClick={handleItemClick} handleBackClick={handleBackClick} showBackButton={isLanguagesOpen ? true : !isSubmenuLevelOne} />}
+            {selectedUtility != '' && navigationUtilitiesContent}
           </div>
         </main>
       </div>
     </>
   );
-};
+}

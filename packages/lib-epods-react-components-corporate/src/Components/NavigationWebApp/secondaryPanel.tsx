@@ -41,6 +41,7 @@ export const SecondaryPanel = (args) => {
     <div ref={parentRef} className={showBackButton && css(backButtonStyle())}>
       {showBackButton && (
         <NavigationItem
+        isCard={false}
           icon="arrow_back"
           isExpanded
           theme="secondary"
@@ -55,6 +56,7 @@ export const SecondaryPanel = (args) => {
       )}
       {submenu.map((item, index) => (
         <NavigationItem
+        isCard={false}
           key={index}
           isExpanded={true}
           icon={item.icon}

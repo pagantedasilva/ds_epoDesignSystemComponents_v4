@@ -10,6 +10,7 @@ export type NavigationItemProps = {
   handleClick?: any;
   item?: NavigationItemType | NavigationItemType[];
   level?: number;
+  isCard?: boolean;
 } & React.ComponentPropsWithRef<'button'>;
 
 export type NavigationItemType = {
