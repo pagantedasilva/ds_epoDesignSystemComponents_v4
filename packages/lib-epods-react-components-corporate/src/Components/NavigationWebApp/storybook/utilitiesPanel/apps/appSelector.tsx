@@ -1,16 +1,17 @@
-import React, { useRef } from 'react';
-import { useStyletron } from '../../../../Themes';
-import { NavigationItem } from '../../../NavigationItem/index';
+import React from 'react';
+import { useStyletron } from '../../../../../Themes';
+import { NavigationItem } from '../../../../NavigationItem/index';
 import ReactFocusLock from 'react-focus-lock';
-import { useSimpleFocusManager } from '../../../../../../lib-epods-react-components/src/Lib/SimpleFocusManager';
+import { useSimpleFocusManager } from '../../../../../../../lib-epods-react-components/src/Lib/SimpleFocusManager';
 import { ArrowDirection, FocusManager } from '@epo/epods-react-components/lib/Lib/FocusManager';
-import { backButtonStyle, columns, navigationSecondaryPanelStyles, navTopUtilitiesStyles, openCloseSecondaryPanel, utilitiesContentWrappingStyles } from '../../styles';
+import { backButtonStyle, navigationSecondaryPanelStyles, openCloseSecondaryPanel } from '../../../styles';
 
 export const AppSelector = (args) => {
     const {
         apps,
         handleAppSelection,
         selectedApp,
+        handleUtilitySelection,
         // handleBackClick, 
         // showBackButton, 
         // previousActiveItem
@@ -39,7 +40,6 @@ export const AppSelector = (args) => {
 
     const [css]: any = useStyletron();
     return (
-
         <div
             ref={parentRef}
             className={css(backButtonStyle())}>
@@ -48,13 +48,13 @@ export const AppSelector = (args) => {
                 icon="arrow_back"
                 isExpanded
                 theme="secondary"
-                // handleClick={handleBackClick}
                 // onKeyDown={(e) => {
                 //   handleKeyDown(e, 0, navigableItems.length);
                 // }}
                 data-kb-key={0}
+                handleClick={()=> handleUtilitySelection('')}
             >
-                Back
+                Back to navigation
             </NavigationItem>
             <div className={css({ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '10px' })}>
                 {apps.map((item, index) => (

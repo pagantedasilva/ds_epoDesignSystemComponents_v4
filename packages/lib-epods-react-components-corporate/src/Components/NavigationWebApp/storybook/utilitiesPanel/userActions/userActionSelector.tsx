@@ -1,16 +1,17 @@
-import React, { useRef } from 'react';
-import { useStyletron } from '../../../../Themes';
-import { NavigationItem } from '../../../NavigationItem/index';
+import React from 'react';
+import { useStyletron } from '../../../../../Themes';
+import { NavigationItem } from '../../../../NavigationItem/index';
 import ReactFocusLock from 'react-focus-lock';
-import { useSimpleFocusManager } from '../../../../../../lib-epods-react-components/src/Lib/SimpleFocusManager';
+import { useSimpleFocusManager } from '../../../../../../../lib-epods-react-components/src/Lib/SimpleFocusManager';
 import { ArrowDirection, FocusManager } from '@epo/epods-react-components/lib/Lib/FocusManager';
-import { backButtonStyle, navigationSecondaryPanelStyles, navTopUtilitiesStyles, openCloseSecondaryPanel, utilitiesContentWrappingStyles } from '../../styles';
+import { backButtonStyle, navigationSecondaryPanelStyles, openCloseSecondaryPanel } from '../../../styles';
 
 export const UserActionSelector = (args) => {
   const {
     userActions,
     handleUserActionSelection,
     selectedUserAction,
+    handleUtilitySelection,
     // handleBackClick, 
     // showBackButton, 
     // previousActiveItem
@@ -39,8 +40,6 @@ export const UserActionSelector = (args) => {
 
   const [css]: any = useStyletron();
   return (
-
-
       <div
         ref={parentRef}
         className={css(backButtonStyle())}>
@@ -49,11 +48,11 @@ export const UserActionSelector = (args) => {
           icon="arrow_back"
           isExpanded
           theme="secondary"
-          // handleClick={handleBackClick}
           // onKeyDown={(e) => {
           //   handleKeyDown(e, 0, navigableItems.length);
           // }}
           data-kb-key={0}
+          handleClick={()=> handleUtilitySelection('')}
         >
           Back to navigation
         </NavigationItem>
@@ -74,7 +73,5 @@ export const UserActionSelector = (args) => {
           </NavigationItem>
         ))}
       </div>
-
-
   );
 };

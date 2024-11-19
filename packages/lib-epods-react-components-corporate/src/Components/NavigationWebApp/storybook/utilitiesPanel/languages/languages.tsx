@@ -1,4 +1,4 @@
-import { LanguageType } from "../../types";
+import { LanguageType } from "./types";
 
 export const languages: LanguageType[] = [
     {

@@ -2,43 +2,37 @@ import React, { useState, useRef, useEffect } from 'react';
 import { useStyletron } from '../../Themes';
 import { PrimaryPanel } from './primaryPanel';
 import { SecondaryPanel } from './secondaryPanel';
-import { NavigationPanelProps } from './types';
-import { navigationPrimaryPanelStyles, navigationSecondaryPanelStyles, openCloseSecondaryPanel } from './styles';
-import { convertToLinkedList } from './utils';
-import { LinkedListItemType } from './types';
-import { getParent } from './utils';
-import { navTopUtilitiesStyles } from './styles';
-import { Button } from '@epo/epods-react-components';
+import { LinkedListItemType, NavigationPanelProps } from './types';
+import { convertToLinkedList, getParent } from './utils';
+import { navigationPrimaryPanelStyles, navigationSecondaryPanelStyles, openCloseSecondaryPanel, navTopUtilitiesStyles } from './styles';
 
 export const NavigationWebApp = (props: NavigationPanelProps) => {
 
-  const { isExpanded = false, setIsExpanded, contract, navigation = [], languages = [], navigationUtilitiesMenu, navigationUtilitiesContent, selectedUtility, resetSelectedUtility } = props;
+  const { isMobile, isMenuOpen, isExpanded = false, setIsExpanded, isUtilitiesPanelOpen, setIsUtilitiesPanelOpen, contract, navigation = [], languages = [], navigationUtilitiesMenu, navigationUtilitiesContent, selectedUtility, resetSelectedUtility } = props;
 
   const linkedList: LinkedListItemType[] = convertToLinkedList(navigation);
-  const [itemsInPrimary, setItemsInPrimary] = useState(linkedList.filter((item) => item.parent === '')); // Extracts the items to be rendered in the primaryPanel
+  const [itemsInPrimary, setItemsInPrimary] = useState(linkedList.filter((item) => item.parent === ''));
   const [openSubmenu, setOpenSubmenu] = useState<LinkedListItemType[]>([]);
   const [oldOpenSubmenu, setOldOpenSubmenu] = useState<LinkedListItemType[]>([]);
   const [isSubmenuLevelOne, setIsSubmenuLevelOne] = useState<boolean>(true);
-  const [isLanguagesOpen, setIsLanguagesOpen] = useState<boolean>(false);
 
+  const utilitiesMenuRef = useRef<HTMLDivElement | null>(null);
   const submenuRef = useRef<HTMLDivElement | null>(null);
 
   const handleItemClick = (item: LinkedListItemType) => {
-    setIsLanguagesOpen(false);
-    if (item.children && Array.isArray(item.children) && item.children.length > 0) { // If it opens a submenu
-      console.log('CLICK EN EL IF');
+    setIsUtilitiesPanelOpen(false);
+    if (item.children && Array.isArray(item.children) && item.children.length > 0) {
       const children = linkedList.filter((linkedItem) => linkedItem.parent === item.id);
-      setOpenSubmenu(children); // Go deeper!
+      setOpenSubmenu(children);
       setOldOpenSubmenu(openSubmenu);
       setIsSubmenuLevelOne(!item.id.includes('.')); // 
-    } else { // If it doesnt' opens a submenu
-      console.log('CLICK EN EL ELSE');
+    } else {
       setOpenSubmenu([]);
       setIsExpanded(false);
     }
 
-    if (!item.id.includes('.')) // Finds out who's the parent of the current submenu to mark it as 'active'. This will be usefull to render it in red.
-      setItemsInPrimary((previous) => // To pass the list of itemsInPrimary to the primaryPanel as a prop
+    if (!item.id.includes('.'))
+      setItemsInPrimary((previous) =>
         previous.map((i) => {
           return {
             ...i,
@@ -50,28 +44,46 @@ export const NavigationWebApp = (props: NavigationPanelProps) => {
   };
 
   const handleBackClick = () => {
-    if (isLanguagesOpen) { // If is a language restore the last openSubmenu
+    if (isUtilitiesPanelOpen) {
       setOpenSubmenu(oldOpenSubmenu);
-    } else { // Else, go back
-      const parentItemId = openSubmenu.length > 0 ? getParent(openSubmenu[0].parent) : ''; // Finds out its parent
-      const parentFamilyItems = linkedList.filter((item) => item.parent === parentItemId); // And finds out the list at parent's level
+    } else {
+      const parentItemId = openSubmenu.length > 0 ? getParent(openSubmenu[0].parent) : '';
+      const parentFamilyItems = linkedList.filter((item) => item.parent === parentItemId);
       setOpenSubmenu(parentFamilyItems);
       setIsSubmenuLevelOne(!parentItemId.includes('.'));
       setOldOpenSubmenu(openSubmenu);
     }
-    setIsLanguagesOpen(false);
+    setIsUtilitiesPanelOpen(false);
   };
 
-  // const handleClickOutside = (event: MouseEvent) => {
-  //   if (submenuRef.current && !submenuRef.current.contains(event.target as Node)) {
-  //     setOpenSubmenu([]);
-  //     setIsSubmenuLevelOne(true);
-  //     setIsLanguagesOpen(false);
-  //     if (resetSelectedUtility) {
-  //       resetSelectedUtility();
-  //   }
-  //   }
-  // };
+  const handleClickOutside = (event: MouseEvent) => {
+    if (
+      utilitiesMenuRef.current && !utilitiesMenuRef.current.contains(event.target as Node) ||
+      submenuRef.current && !submenuRef.current.contains(event.target as Node)
+    ) {
+      console.log('fuera!!!');
+      setOpenSubmenu([]);
+      setIsSubmenuLevelOne(true);
+      setIsUtilitiesPanelOpen(false);
+      if (resetSelectedUtility) {
+        resetSelectedUtility();
+      }
+    }
+  };
+
+  useEffect(() => {
+    document.addEventListener('mousedown', handleClickOutside);
+    return () => {
+      document.removeEventListener('mousedown', handleClickOutside);
+    };
+  }, []);
+
+  useEffect(() => {
+    document.addEventListener('keydown', handleEscapeKey);
+    return () => {
+      document.removeEventListener('keydown', handleEscapeKey);
+    };
+  }, [openSubmenu, itemsInPrimary]);
 
   const handleEscapeKey = (event: KeyboardEvent) => {
     if (resetSelectedUtility) {
@@ -92,43 +104,21 @@ export const NavigationWebApp = (props: NavigationPanelProps) => {
     }
   };
 
-  // useEffect(() => {
-  //   document.addEventListener('mousedown', handleClickOutside);
-  //   return () => {
-  //     document.removeEventListener('mousedown', handleClickOutside);
-  //   };
-  // }, []);
-
-  useEffect(() => {
-    document.addEventListener('keydown', handleEscapeKey);
-    return () => {
-      document.removeEventListener('keydown', handleEscapeKey);
-    };
-  }, [openSubmenu, itemsInPrimary]);
-
   const [css] = useStyletron();
   return (
     <>
-      <div
-        className="flex-grow-1 d-flex"
-      >
+      <div className="flex-grow-1 d-flex">
         <aside className="d-flex position-relative">
-          <div className={css(navigationPrimaryPanelStyles(isExpanded, openSubmenu))}>
-            {isExpanded &&
-              <div className={css(navTopUtilitiesStyles)}>{navigationUtilitiesMenu}</div>
-            }
+          <div className={css(navigationPrimaryPanelStyles(isMenuOpen, isExpanded, openSubmenu))}>
+            {isExpanded && <div className={css(navTopUtilitiesStyles)} ref={utilitiesMenuRef}>{navigationUtilitiesMenu}</div>}
             {selectedUtility == '' && <PrimaryPanel isExpanded={isExpanded} navigationTree={itemsInPrimary} handleItemClick={handleItemClick} />}
           </div>
         </aside>
 
         <main className={css(openCloseSecondaryPanel(openSubmenu.length > 0))}>
-          {isExpanded &&
-            <div className={css(navTopUtilitiesStyles)}>{navigationUtilitiesMenu}</div>
-          }
-          <div className={css(navigationSecondaryPanelStyles(openSubmenu.length > 0))}
-          ref={submenuRef}
-          >
-            {selectedUtility == '' && <SecondaryPanel submenu={openSubmenu} handleItemClick={handleItemClick} handleBackClick={handleBackClick} showBackButton={isLanguagesOpen ? true : !isSubmenuLevelOne} />}
+          {isExpanded && <div className={css(navTopUtilitiesStyles)}>{navigationUtilitiesMenu}</div>}
+          <div className={css(navigationSecondaryPanelStyles(openSubmenu.length > 0))} ref={submenuRef}>
+            {selectedUtility == '' && <SecondaryPanel submenu={openSubmenu} handleItemClick={handleItemClick} handleBackClick={handleBackClick} showBackButton={isUtilitiesPanelOpen ? true : !isSubmenuLevelOne} />}
             {selectedUtility != '' && navigationUtilitiesContent}
           </div>
         </main>

@@ -1,4 +1,4 @@
-import { AppType } from "../../types";
+import { AppType } from "./types";
 
 export const apps: AppType[] = [
     {

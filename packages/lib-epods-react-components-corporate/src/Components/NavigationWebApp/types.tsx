@@ -1,8 +1,12 @@
 import { NavigationItemType } from '../NavigationItem/types';
 
 export type NavigationPanelProps = {
-  isExpanded?: boolean;
+  isMobile?: boolean;
+  isMenuOpen?: boolean;
   setIsExpanded: (e) => void;
+  isExpanded?: boolean;
+  isUtilitiesPanelOpen?: boolean;
+  setIsUtilitiesPanelOpen: (e) => void;
   contract: () => void;
   navigation?: NavigationItemType[];
   languages?: NavigationItemType[];
@@ -21,23 +25,4 @@ export type LinkedListItemType = {
   children: string[] | '';
   badge?: string;
   isActive?: boolean;
-};
-
-export type LanguageType = {
-  shortLabel: string,
-  id: string,
-  label: string,
-};
-
-export type UserActionType = {
-  icon?: string;
-  label: string;
-  to: string;
-  badge?: string;
-};
-export type AppType = {
-  icon?: string;
-  label: string;
-  to: string;
-  badge?: string;
 };

@@ -31,7 +31,7 @@ export const NavigationItem = React.forwardRef<HTMLButtonElement, NavigationItem
 
   const navigationContent = (
     <button
-      className={useCss(navigationItemWrapperStyles(isExpanded, isActive, theme))}
+      className={useCss(navigationItemWrapperStyles(isExpanded, isActive, theme, isCard))}
       {...rest}
       aria-label={typeof children === 'string' ? children : undefined}
       aria-current={isActive}

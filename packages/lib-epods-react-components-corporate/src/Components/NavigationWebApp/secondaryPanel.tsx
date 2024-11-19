@@ -1,4 +1,4 @@
-import React, { useRef } from 'react';
+import React from 'react';
 import { useStyletron } from '../../Themes';
 import { NavigationItem } from '../NavigationItem/index';
 import ReactFocusLock from 'react-focus-lock';

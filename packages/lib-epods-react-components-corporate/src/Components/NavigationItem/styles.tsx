@@ -1,10 +1,11 @@
 import { StyleObject } from '@epo/epods-react-components';
 
-export const navigationItemWrapperStyles = (isExpanded, isActive, theme) => {
+export const navigationItemWrapperStyles = (isExpanded, isActive, theme, isCard) => {
   return {
     cursor: 'pointer',
     display: 'flex',
-    justifyContent: 'space-between',
+    // justifyContent: 'space-between',
+    justifyContent: isCard? 'center' : 'space-between',
     alignItems: 'center',
     //width: !isExpanded ? 'var(--epods--space-inset-xl)' : '100%',
     width: '100%',

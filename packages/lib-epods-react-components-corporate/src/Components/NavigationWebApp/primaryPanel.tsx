@@ -1,8 +1,8 @@
 import React, { useRef } from 'react';
 import { useStyletron } from '../../Themes';
 import { NavigationItem } from '../NavigationItem/index';
-import { useSimpleFocusManager } from '@epo/epods-react-components/lib/Lib/SimpleFocusManager';
 import { LinkedListItemType } from './types';
+import { useSimpleFocusManager } from '../../../../lib-epods-react-components/src/Lib/SimpleFocusManager';
 
 interface PrimaryPanelProps {
   isExpanded: boolean;

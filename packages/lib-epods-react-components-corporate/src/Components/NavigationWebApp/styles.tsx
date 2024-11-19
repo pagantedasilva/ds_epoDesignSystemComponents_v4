@@ -1,31 +1,30 @@
 import { StyleObject } from "src/Themes";
 
-export const navigationLanguagesPanelStyles = (openSubmenu) => {
+// export const navigationLanguagesPanelStyles = (openSubmenu) => {
+//   return {
+
+//     '@media screen and (max-width: 768px)': {
+//       display: 'block',
+//       opacity: openSubmenu ? 1 : 0,
+//       zIndex: 1001,
+//       minWidth: '100%',
+//     },
+
+//     backgroundColor: 'var(--epods--color-corporate-cool-grey-29)',
+//     position: 'relative',
+//     padding: 'var(--epods--space-inset-xs)',
+//     height: '64px',
+//     width: openSubmenu ? '400px' : '0px',
+//     display: 'none',
+//   } as StyleObject;
+// };
+
+export const navigationPrimaryPanelStyles = (isMenuOpen, isExpanded, openSubmenu) => {
   return {
 
     '@media screen and (max-width: 768px)': {
-      display: 'block',
-      opacity: openSubmenu ? 1 : 0,
-      zIndex: 1001,
-      minWidth: '100%',
-    },
-
-    backgroundColor: 'var(--epods--color-corporate-cool-grey-29)',
-    position: 'relative',
-    padding: 'var(--epods--space-inset-xs)',
-    // height: '64px',
-    height: '70px',
-    width: openSubmenu ? '400px' : '0px',
-    display: 'none',
-  } as StyleObject;
-};
-
-export const navigationPrimaryPanelStyles = (isExpanded, openSubmenu) => {
-  return {
-
-    '@media screen and (max-width: 768px)': {
-      display: isExpanded ? 'block' : 'none',
-      opacity: !isExpanded ? 0 : openSubmenu.length > 0 ? 0 : 1,
+      display: (isExpanded || isMenuOpen) ? 'block' : 'none',
+      opacity: (!isExpanded || !isMenuOpen) ? 0 : openSubmenu.length > 0 ? 0 : 1,
       zIndex: 1000,
       width: '100vw',
       transition: 'opacity 1s ease',
@@ -78,17 +77,17 @@ export const backButtonStyle = () => {
   } as StyleObject;
 }
 
-export const rightUtilitiesStyles = () => {
-  return {
-    display: 'none',
+// export const rightUtilitiesStyles = () => {
+//   return {
+//     display: 'none',
 
-    '@media screen and (max-width: 768px)': {
-      display: 'flex',
-      alignItems: 'center',
-      gap: 'var(--epods--space-inset-xs2)',
-    },
-  } as StyleObject;
-}
+//     '@media screen and (max-width: 768px)': {
+//       display: 'flex',
+//       alignItems: 'center',
+//       gap: 'var(--epods--space-inset-xs2)',
+//     },
+//   } as StyleObject;
+// }
 
 export const navTopUtilitiesStyles = {
   display: 'none',
@@ -101,20 +100,17 @@ export const navTopUtilitiesStyles = {
     paddingTop: '16px',
     paddingBottom: '16px',
     paddingLeft: '16px',
+    borderBottom: '1px var(--epods--color-corporate-cool-grey-47) solid',
     
   },
 }
 
-export const secondaryNavigationPanelUtilitiesStyles = {
-  display: ''
-} as StyleObject;
+// export const secondaryNavigationPanelUtilitiesStyles = {
+//   display: ''
+// } as StyleObject;
 
-export const columns = () => {
+export const navigationUtilitiesMenuButton = (isActive) => {
   return {
-    display: 'flex',
-    wrap: 'wrap',
-    flex: '1 1 30%'
-
-    
+    backgroundColor: isActive ? 'var(--epods--color-corporate-cool-grey-35)' : 'unset'
   } as StyleObject
 }
