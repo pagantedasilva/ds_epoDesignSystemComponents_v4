@@ -8,13 +8,61 @@ import { navigationPrimaryPanelStyles, navigationSecondaryPanelStyles, openClose
 
 export const NavigationWebApp = (props: NavigationPanelProps) => {
 
-  const { isMobile, isMenuOpen, isExpanded = false, setIsExpanded, isUtilitiesPanelOpen, setIsUtilitiesPanelOpen, contract, navigation = [], languages = [], navigationUtilitiesMenu, navigationUtilitiesContent, selectedUtility, resetSelectedUtility } = props;
+  const { isOpenOrExpanded, setIsOpenOrExpanded, navigation = [], languages = [], navigationUtilitiesMenu, navigationUtilitiesContent, selectedUtility, resetSelectedUtility } = props;
 
   const linkedList: LinkedListItemType[] = convertToLinkedList(navigation);
   const [itemsInPrimary, setItemsInPrimary] = useState(linkedList.filter((item) => item.parent === ''));
   const [openSubmenu, setOpenSubmenu] = useState<LinkedListItemType[]>([]);
   const [oldOpenSubmenu, setOldOpenSubmenu] = useState<LinkedListItemType[]>([]);
   const [isSubmenuLevelOne, setIsSubmenuLevelOne] = useState<boolean>(true);
+
+  const [isMobile, setIsMobile] = useState(false);
+  const [isMenuOpen, setIsMenuOpen] = useState(!isMobile);
+  const [isExpanded, setIsExpanded] = useState(!isMobile);
+  const [isAutomatic, setIsAutomatic] = useState(!isMobile);
+  const [isUtilitiesPanelOpen, setIsUtilitiesPanelOpen] = useState(false);
+
+  useEffect(() => {
+    setIsMenuOpen(isOpenOrExpanded);
+    setIsExpanded(isOpenOrExpanded)
+  }, [isOpenOrExpanded])
+
+  useEffect(() => {
+
+  }, [])
+  useEffect(() => {
+    console.log('initial useEffect')
+    const handleResize = () => {
+      const isMobileNow = window.innerWidth < 768;
+      if (isMobile !== isMobileNow) {
+        setIsMobile(isMobileNow);
+      }
+    };
+
+    window.addEventListener('resize', handleResize);
+
+    // Call handleResize initially in case the window size is already below 768px
+    handleResize();
+
+    return () => window.removeEventListener('resize', handleResize);
+  }, []);
+
+  const handleExpander = () => {
+    setisMobile(window.matchMedia("(max-width: 768px)").matches)
+    if (isMobile) {
+      setIsMenuOpen(!isMenuOpen);
+      setIsExpanded(true);
+    } else {
+      setIsExpanded(!isExpanded);
+      setIsAutomatic(false);
+    }
+  };
+
+  const contract = () => {
+    if (isAutomatic && !isMobile) {
+        setIsExpanded(false);
+    }
+  };
 
   const utilitiesMenuRef = useRef<HTMLDivElement | null>(null);
   const submenuRef = useRef<HTMLDivElement | null>(null);

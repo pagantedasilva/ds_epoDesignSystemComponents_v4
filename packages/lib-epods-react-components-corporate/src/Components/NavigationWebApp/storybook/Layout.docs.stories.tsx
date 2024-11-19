@@ -28,33 +28,14 @@ export default {
 
 export const Layout = ({ ...args }: WebAppsHeaderProps) => {
 
-  // Habría que pasar ciertos estados al Index para que el desarrollador no tenga que estar gestionando!!!!!!!!!!!!!!!
-  const [isMobile, setisMobile] = useState(window.matchMedia("(max-width: 768px)").matches);
-  const [isMenuOpen, setIsMenuOpen] = useState(!isMobile);
-  const [isExpanded, setIsExpanded] = useState(!isMobile);
-  const [isAutomatic, setIsAutomatic] = useState(!isMobile);
-  const [isUtilitiesPanelOpen, setIsUtilitiesPanelOpen] = useState(false);
+  const [isOpenOrExpanded, setIsOpenOrExpanded] = useState<boolean>(false);
+
   const [selectedUtility, setSelectedUtility] = useState<string>('');
   const [selectedLanguage, setSelectedLanguage] = useState<LanguageType>(languages[0]);
   const [selectedUserAction, setSelectedUserAction] = useState<UserActionType>(userActions[0]);
   const [selectedApp, setSelectedApp] = useState<AppType>(userActions[0]);
 
-  const handleExpander = () => {
-    setisMobile(window.matchMedia("(max-width: 768px)").matches)
-    if (isMobile) {
-      setIsMenuOpen(!isMenuOpen);
-      setIsExpanded(true);
-    } else {
-      setIsExpanded(!isExpanded);
-      setIsAutomatic(false);
-    }
-  };
 
-  const contract = () => {
-    if (isAutomatic && !isMobile) {
-        setIsExpanded(false);
-    }
-  };
 
   const handleUtilitySelection = (utility: string) => {
     console.log(utility);
@@ -91,27 +72,20 @@ const handleUserActionSelection = (userAction: UserActionType) => {
       <div className="vw-100 vh-100 d-flex flex-column m-n-s">
         <WebAppsHeader
           {...args}
-          isMenuOpened={isExpanded}
-          onMenuButtonClick={() => handleExpander()}
-          onLogoClick={() => handleExpander()}
-          onTitleClick={() => handleExpander()}
+          isMenuOpened={isOpenOrExpanded}
+          onMenuButtonClick={() => setIsOpenOrExpanded((prev) => !prev)}
           buttonSection={<SearchButton placeholder={'Search here'} searchButtonLabel="Search button" />}
           utilitiesSection={<HeaderUtilitiesSection languages={languages} selectedLanguage={selectedLanguage} handleLanguageSelection={handleLanguageSelection} />}
         ></WebAppsHeader>
-        Menu is {!isMenuOpen && 'NOT'} open ·&nbsp;
+        {/* Menu is {!isMenuOpen && 'NOT'} open ·&nbsp;
         Is {!isExpanded && 'NOT'} expanded ·&nbsp;
         Is {!isAutomatic && 'NOT'} automatic · &nbsp;
         Is {!isMobile && 'NOT'} mobile · &nbsp;
-        Utilities Panel is {!isUtilitiesPanelOpen && 'NOT'} open · &nbsp;
+        Utilities Panel is {!isUtilitiesPanelOpen && 'NOT'} open · &nbsp; */}
         Utility: {selectedUtility}
         <NavigationWebApp
-          isExpanded={isExpanded}
-          setIsExpanded={setIsExpanded}
-          isMobile={isMobile}
-          isMenuOpen={isMenuOpen}
-          isUtilitiesPanelOpen={isUtilitiesPanelOpen}
-          setIsUtilitiesPanelOpen={setIsUtilitiesPanelOpen}
-          contract={contract}
+          isOpenOrExpanded={isOpenOrExpanded}
+          setIsOpenOrExpanded={(isOpen) => {setIsOpenOrExpanded(isOpen)}}
           navigation={navigation}
           navigationUtilitiesMenu={
             <NavigationUtilitiesMenu
