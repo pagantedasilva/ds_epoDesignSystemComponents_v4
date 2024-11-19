@@ -29,6 +29,57 @@ export default {
 export const CustomContent = () => {
   const [css] = useStyletron();
 
+  const ItemWithDefaultFocus = () => {
+    const inputRef = React.useRef<HTMLInputElement | null>(null);
+    const [value, setValue] = useState('Default');
+
+    return (
+      <div
+        onClick={(e) => {
+          e.preventDefault();
+          e.stopPropagation();
+        }}
+      >
+        <div onMouseDown={() => console.log('test')}>
+          <div>
+            <Icon icon="drawers_outline" />
+            <div>Edit drawer label</div>
+          </div>
+          <div>Changes apply to this drawer</div>
+          <FormControl
+            caption="Optional help text"
+            error={() => console.log('error')}
+            positive={true}
+            disabled={false}
+            warning={false}
+            size={'default'}
+            label={
+              <>
+                Input example <span className="regular">(optional)</span>
+              </>
+            }
+          >
+            <Input
+              ref={inputRef}
+              tabIndex={0}
+              name="name"
+              id="id-input"
+              data-test="test"
+              value={value}
+              size={'default'}
+              aria-label="Real label"
+              warning={false}
+              disabled={false}
+              onChange={(e: any) => {
+                setValue(e.target.value);
+              }}
+            />
+          </FormControl>
+        </div>
+      </div>
+    );
+  };
+
   const ItemWithUseEffect = () => {
     React.useEffect(() => {
       setTimeout(() => {
@@ -86,9 +137,10 @@ export const CustomContent = () => {
     );
   };
 
-  const ItemWithNoFocusManagement = () => {
+  const ItemWithDSFocusManagement = () => {
     const inputRef = React.useRef<HTMLInputElement | null>(null);
     const [value, setValue] = useState('Default');
+    const labelButtonRef = React.useRef<HTMLInputElement | null>();
 
     return (
       <div
@@ -97,10 +149,17 @@ export const CustomContent = () => {
           e.stopPropagation();
         }}
       >
-        <div>
+        <button
+          className="bg border-0 d-flex align-items-center w-100"
+          ref={labelButtonRef as any}
+          onMouseLeave={(e) => {
+            e.currentTarget.setAttribute('z-index', '0');
+          }}
+          tabIndex={-1}
+        >
           <Icon icon="drawers_outline" />
           <div>Edit drawer label</div>
-        </div>
+        </button>
         <div>Changes apply to this drawer</div>
         <FormControl
           caption="Optional help text"
@@ -115,22 +174,63 @@ export const CustomContent = () => {
             </>
           }
         >
-          <Input
-            ref={inputRef}
-            tabIndex={0}
-            name="name"
-            id="id-input"
-            data-test="test"
-            value={value}
-            size={'default'}
-            aria-label="Real label"
-            warning={false}
-            disabled={false}
-            onChange={(e: any) => {
-              setValue(e.target.value);
-              console.log(inputRef);
-            }}
-          />
+          <div
+            className={css({
+              display: 'flex',
+              flexDirection: 'column',
+              gap: '6px',
+            })}
+          >
+            <Input
+              tabIndex={0}
+              name="name"
+              id="id-input"
+              data-test="test"
+              value={value}
+              size={'default'}
+              aria-label="Real label"
+              warning={false}
+              disabled={false}
+              onChange={(e: any) => {
+                setValue(e.target.value);
+                console.log(inputRef);
+              }}
+              onFocus={() => {
+                labelButtonRef.current?.setAttribute('z-index', '0');
+              }}
+            />
+            <Input
+              tabIndex={0}
+              name="name"
+              id="id-input"
+              data-test="test"
+              value={value}
+              size={'default'}
+              aria-label="Real label"
+              warning={false}
+              disabled={false}
+              onChange={(e: any) => {
+                setValue(e.target.value);
+                console.log(inputRef);
+              }}
+              onFocus={() => {
+                labelButtonRef.current?.setAttribute('z-index', '0');
+              }}
+            />
+            <div
+              className={css({
+                display: 'flex',
+                gap: '6px',
+              })}
+            >
+              <Button size="default" aria-label="Edit">
+                Save
+              </Button>
+              <Button size="default" aria-label="Edit">
+                Cancel
+              </Button>
+            </div>
+          </div>
         </FormControl>
       </div>
     );
@@ -139,10 +239,10 @@ export const CustomContent = () => {
   return (
     <div className={css({ display: 'flex', flexDirection: 'row', gap: '4px' })}>
       <div className={css(containerStyles)}>
-        <h4>2. No focus managment (default FloatingUI behavior)</h4>
+        <h4>1. No focus managment (Default FloatingUI behavior)</h4>
         <DecorativeDrawer>
           <FloatingDropdownMenu
-            items={generateTagDrawerItems(<ItemWithNoFocusManagement />)}
+            items={generateTagDrawerItems(<ItemWithDefaultFocus />)}
             buttonComponent={
               <Button iconBefore="more_vert" size="default" aria-label="Edit" theme="tertiary-phantom" />
             }
@@ -154,7 +254,7 @@ export const CustomContent = () => {
         </DecorativeDrawer>
       </div>
       <div className={css(containerStyles)}>
-        <h4>3. Setting the focus programatically via useEffect</h4>
+        <h4>2. Setting the focus programatically via useEffect</h4>
         <DecorativeDrawer>
           <FloatingDropdownMenu
             items={generateTagDrawerItems(<ItemWithUseEffect />)}
@@ -167,6 +267,21 @@ export const CustomContent = () => {
             }}
             overrides={{
               useTypeaheadOverrides: { enabled: false } as UseTypeaheadProps, // Necessary for allow keyboard events on the input component
+            }}
+          />
+        </DecorativeDrawer>
+      </div>
+      <div className={css(containerStyles)}>
+        <h4>3. DS focus management</h4>
+        <DecorativeDrawer>
+          <FloatingDropdownMenu
+            items={generateTagDrawerItems(<ItemWithDSFocusManagement />)}
+            buttonComponent={
+              <Button iconBefore="more_vert" size="default" aria-label="Edit" theme="tertiary-phantom" />
+            }
+            onClick={(selectedItem) => {
+              alert('element Clicked');
+              console.log('selectedItem?.item.actionId', selectedItem?.item.actionId);
             }}
           />
         </DecorativeDrawer>
