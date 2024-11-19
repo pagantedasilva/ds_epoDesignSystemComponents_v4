@@ -31,13 +31,15 @@ export const PlaygroundLite = ({
   disableClearTooltip,
   isDraggable,
   displayHeaderIcon,
-}: DialogProps) => {
+  nonModal,
+}: DialogProps & { nonModal: boolean }) => {
   const [isOpen, setIsOpen] = useState(false);
 
   return (
     <div className="p-m" style={{ height: '250px' }}>
       <Button onClick={() => setIsOpen(true)}>Open dialog</Button>
       <Dialog
+        nonModal={nonModal}
         header={header}
         kind={kind}
         icon={icon}

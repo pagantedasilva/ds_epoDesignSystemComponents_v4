@@ -130,9 +130,9 @@ export const dialogDialogStyles = (props: IDummyProps) => {
 };
 
 // TODO change background color to var(--epods--color-grey-950) with color opacity (needed alignment with UX team)
-export const dialogBackdropStyles = {
-  backgroundColor: 'rgba(69, 90, 100, 0.15)',
-  zIndex: 'var(--epods--zindex-modal-backdrop)' as any,
+export const dialogBackdropStyles = (props: IDummyProps) => {
+  const backgroundColor = props.nonModal ? 'transparent' : 'rgba(69, 90, 100, 0.15)';
+  return { backgroundColor, zIndex: 'var(--epods--zindex-modal-backdrop)' as any };
 };
 
 export const dialogHeaderTextStyles = (props: IDummyProps) => {

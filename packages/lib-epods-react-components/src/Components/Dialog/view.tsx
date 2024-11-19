@@ -42,6 +42,8 @@ const DialogComponent = React.forwardRef((props: IDummyProps & { top: number; le
     top,
     left,
     myRef,
+    focusLock,
+    nonModal = false,
     ...rest
   } = props;
 
@@ -101,6 +103,7 @@ const DialogComponent = React.forwardRef((props: IDummyProps & { top: number; le
       {...rest}
       size={layout}
       ref={ref}
+      focusLock={!props.nonModal}
       overrides={
         overrides
           ? mergeOverrides(customOverrides(props, setNodeRef, dragStyles), overrides as any)
