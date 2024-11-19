@@ -1,19 +1,18 @@
 import { NavigationItemType } from '../NavigationItem/types';
 
 export type NavigationPanelProps = {
-  isMobile?: boolean;
-  isMenuOpen?: boolean;
-  setIsExpanded: (e) => void;
-  isExpanded?: boolean;
-  isUtilitiesPanelOpen?: boolean;
-  setIsUtilitiesPanelOpen: (e) => void;
-  contract: () => void;
+  isOpenOrExpanded: boolean;
+  setIsOpenOrExpanded: (e) => void;
+  // isExpanded?: boolean;
+  // isUtilitiesPanelOpen?: boolean;
+  // setIsUtilitiesPanelOpen: (e) => void;
+  // contract: () => void;
   navigation?: NavigationItemType[];
   languages?: NavigationItemType[];
   navigationUtilitiesMenu?: React.ReactNode;
   navigationUtilitiesContent?: React.ReactNode;
   selectedUtility?: string;
-  resetSelectedUtility? : () => void;
+  resetSelectedUtility?: () => void;
 } & React.ComponentPropsWithRef<'div'>;
 
 export type LinkedListItemType = {

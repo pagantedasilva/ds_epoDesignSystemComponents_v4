@@ -4,11 +4,24 @@ import { PrimaryPanel } from './primaryPanel';
 import { SecondaryPanel } from './secondaryPanel';
 import { LinkedListItemType, NavigationPanelProps } from './types';
 import { convertToLinkedList, getParent } from './utils';
-import { navigationPrimaryPanelStyles, navigationSecondaryPanelStyles, openCloseSecondaryPanel, navTopUtilitiesStyles } from './styles';
+import {
+  navigationPrimaryPanelStyles,
+  navigationSecondaryPanelStyles,
+  openCloseSecondaryPanel,
+  navTopUtilitiesStyles,
+} from './styles';
 
 export const NavigationWebApp = (props: NavigationPanelProps) => {
-
-  const { isOpenOrExpanded, setIsOpenOrExpanded, navigation = [], languages = [], navigationUtilitiesMenu, navigationUtilitiesContent, selectedUtility, resetSelectedUtility } = props;
+  const {
+    isOpenOrExpanded,
+    setIsOpenOrExpanded,
+    navigation = [],
+    languages = [],
+    navigationUtilitiesMenu,
+    navigationUtilitiesContent,
+    selectedUtility,
+    resetSelectedUtility,
+  } = props;
 
   const linkedList: LinkedListItemType[] = convertToLinkedList(navigation);
   const [itemsInPrimary, setItemsInPrimary] = useState(linkedList.filter((item) => item.parent === ''));
@@ -16,22 +29,21 @@ export const NavigationWebApp = (props: NavigationPanelProps) => {
   const [oldOpenSubmenu, setOldOpenSubmenu] = useState<LinkedListItemType[]>([]);
   const [isSubmenuLevelOne, setIsSubmenuLevelOne] = useState<boolean>(true);
 
-  const [isMobile, setIsMobile] = useState(false);
+  const [isFirstLoad, setIsFirstLoad] = useState(true);
+  const [isMobile, setIsMobile] = useState(true);
   const [isMenuOpen, setIsMenuOpen] = useState(!isMobile);
-  const [isExpanded, setIsExpanded] = useState(!isMobile);
-  const [isAutomatic, setIsAutomatic] = useState(!isMobile);
+  const [isExpanded, setIsExpanded] = useState(true);
+  // const [isAutomatic, setIsAutomatic] = useState(!isMobile);
   const [isUtilitiesPanelOpen, setIsUtilitiesPanelOpen] = useState(false);
 
   useEffect(() => {
-    setIsMenuOpen(isOpenOrExpanded);
-    setIsExpanded(isOpenOrExpanded)
-  }, [isOpenOrExpanded])
+    if (!isFirstLoad) {
+      setIsMenuOpen(isOpenOrExpanded);
+      setIsExpanded(isOpenOrExpanded);
+    }
+  }, [isOpenOrExpanded]);
 
   useEffect(() => {
-
-  }, [])
-  useEffect(() => {
-    console.log('initial useEffect')
     const handleResize = () => {
       const isMobileNow = window.innerWidth < 768;
       if (isMobile !== isMobileNow) {
@@ -43,24 +55,25 @@ export const NavigationWebApp = (props: NavigationPanelProps) => {
 
     // Call handleResize initially in case the window size is already below 768px
     handleResize();
+    setIsFirstLoad(false);
 
     return () => window.removeEventListener('resize', handleResize);
   }, []);
 
-  const handleExpander = () => {
-    setisMobile(window.matchMedia("(max-width: 768px)").matches)
-    if (isMobile) {
-      setIsMenuOpen(!isMenuOpen);
-      setIsExpanded(true);
-    } else {
-      setIsExpanded(!isExpanded);
-      setIsAutomatic(false);
-    }
-  };
+  // const handleExpander = () => {
+  //   setisMobile(window.matchMedia('(max-width: 768px)').matches);
+  //   if (isMobile) {
+  //     setIsMenuOpen(!isMenuOpen);
+  //     setIsExpanded(true);
+  //   } else {
+  //     setIsExpanded(!isExpanded);
+  //     setIsAutomatic(false);
+  //   }
+  // };
 
   const contract = () => {
-    if (isAutomatic && !isMobile) {
-        setIsExpanded(false);
+    if (!isMobile) {
+      setIsExpanded(false);
     }
   };
 
@@ -73,7 +86,7 @@ export const NavigationWebApp = (props: NavigationPanelProps) => {
       const children = linkedList.filter((linkedItem) => linkedItem.parent === item.id);
       setOpenSubmenu(children);
       setOldOpenSubmenu(openSubmenu);
-      setIsSubmenuLevelOne(!item.id.includes('.')); // 
+      setIsSubmenuLevelOne(!item.id.includes('.')); //
     } else {
       setOpenSubmenu([]);
       setIsExpanded(false);
@@ -106,8 +119,8 @@ export const NavigationWebApp = (props: NavigationPanelProps) => {
 
   const handleClickOutside = (event: MouseEvent) => {
     if (
-      utilitiesMenuRef.current && !utilitiesMenuRef.current.contains(event.target as Node) ||
-      submenuRef.current && !submenuRef.current.contains(event.target as Node)
+      (utilitiesMenuRef.current && !utilitiesMenuRef.current.contains(event.target as Node)) ||
+      (submenuRef.current && !submenuRef.current.contains(event.target as Node))
     ) {
       console.log('fuera!!!');
       setOpenSubmenu([]);
@@ -142,9 +155,11 @@ export const NavigationWebApp = (props: NavigationPanelProps) => {
       setOpenSubmenu([]);
       setIsSubmenuLevelOne(true);
 
-      const activeItem = itemsInPrimary.find(item => item.isActive);
+      const activeItem = itemsInPrimary.find((item) => item.isActive);
       if (activeItem) {
-        const element = document.querySelector(`[data-kb-key="${itemsInPrimary.findIndex(item => item.id === activeItem.id)}"]`) as HTMLElement;
+        const element = document.querySelector(
+          `[data-kb-key="${itemsInPrimary.findIndex((item) => item.id === activeItem.id)}"]`
+        ) as HTMLElement;
         if (element) {
           element.focus();
         }
@@ -158,19 +173,32 @@ export const NavigationWebApp = (props: NavigationPanelProps) => {
       <div className="flex-grow-1 d-flex">
         <aside className="d-flex position-relative">
           <div className={css(navigationPrimaryPanelStyles(isMenuOpen, isExpanded, openSubmenu))}>
-            {isExpanded && <div className={css(navTopUtilitiesStyles)} ref={utilitiesMenuRef}>{navigationUtilitiesMenu}</div>}
-            {selectedUtility == '' && <PrimaryPanel isExpanded={isExpanded} navigationTree={itemsInPrimary} handleItemClick={handleItemClick} />}
+            {isExpanded && (
+              <div className={css(navTopUtilitiesStyles)} ref={utilitiesMenuRef}>
+                {navigationUtilitiesMenu}
+              </div>
+            )}
+            {selectedUtility == '' && (
+              <PrimaryPanel isExpanded={isExpanded} navigationTree={itemsInPrimary} handleItemClick={handleItemClick} />
+            )}
           </div>
         </aside>
 
         <main className={css(openCloseSecondaryPanel(openSubmenu.length > 0))}>
           {isExpanded && <div className={css(navTopUtilitiesStyles)}>{navigationUtilitiesMenu}</div>}
           <div className={css(navigationSecondaryPanelStyles(openSubmenu.length > 0))} ref={submenuRef}>
-            {selectedUtility == '' && <SecondaryPanel submenu={openSubmenu} handleItemClick={handleItemClick} handleBackClick={handleBackClick} showBackButton={isUtilitiesPanelOpen ? true : !isSubmenuLevelOne} />}
+            {selectedUtility == '' && (
+              <SecondaryPanel
+                submenu={openSubmenu}
+                handleItemClick={handleItemClick}
+                handleBackClick={handleBackClick}
+                showBackButton={isUtilitiesPanelOpen ? true : !isSubmenuLevelOne}
+              />
+            )}
             {selectedUtility != '' && navigationUtilitiesContent}
           </div>
         </main>
       </div>
     </>
   );
-}
+};
