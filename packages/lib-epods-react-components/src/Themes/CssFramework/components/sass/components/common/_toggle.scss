@@ -4,6 +4,11 @@
   --epods--toggle-label-color: var(--epods--color-text-primary);
   --epods--toggle-label-color-disabled: var(--epods--color-text-primary);
 
+  --epods--toggle-circle-error-border-width: 1px;
+  --epods--toggle-track-error-border-width: 1px;
+  --epods--toggle-track-error-outline-width: 0;
+  --epods--toggle-track-error-outline-color: var(--epods--color-bg-toggle-error);
+
   // MINI
   --epods--mini-no-inner-label-toggle-width: 35px;
   --epods--mini-no-inner-toggle-circle-off-offset: translateX(1px);
