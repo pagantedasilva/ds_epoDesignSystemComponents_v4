@@ -41,8 +41,8 @@
   // DEFAULT
 
   --epods--default-no-inner-label-toggle-width: 40px;
-  --epods--default-no-inner-toggle-circle-off-offset: translateX(-2px);
-  --epods--default-no-inner-toggle-circle-on-offset: translateX(15px);
+  --epods--default-no-inner-toggle-circle-off-offset: translateX(2px);
+  --epods--default-no-inner-toggle-circle-on-offset: translateX(20px);
 
   --epods--default-toggle-height: 22px;
   --epods--default-toggle-width: 50px;
@@ -51,7 +51,7 @@
   --epods--default-toggle-circle-off-offset: translateX(0px);
   --epods--default-toggle-circle-on-offset: translateX(26px);
   --epods--default-toggle-border-radius: 50px;
-  --epods--default-toggle-padding: 4px;
+  --epods--default-toggle-padding: 0;
   --epods--default-toggle-font-size: var(--epods--font-size-c5s);
   --epods--default-toggle-on-label-left-offset: 7px;
   --epods--default-toggle-off-label-right-offset: 7px;
