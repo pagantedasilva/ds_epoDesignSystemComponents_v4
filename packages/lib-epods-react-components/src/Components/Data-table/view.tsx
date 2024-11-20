@@ -16,6 +16,7 @@ export const View = (props: IDummyProps) => {
     verticalCellAligment = 'middle',
     rootClassName,
     onAllRowsSelect,
+    compactHeader = false,
     ...rest
   } = props;
   const _stripped = stripped ? 'p-datatable-striped ' : '';
@@ -31,6 +32,8 @@ export const View = (props: IDummyProps) => {
   const _headerAligment = 'p-datatable-header-' + verticalHeaderAlignment;
 
   const _cellAligment = 'p-datatable-cell-' + verticalCellAligment;
+
+  const _compactHeader = compactHeader ? 'p-datatable-compact-header' : '';
 
   const feedbackEmptyMessage = (
     <div style={{ display: 'inline-flex' }}>
@@ -48,7 +51,7 @@ export const View = (props: IDummyProps) => {
         ref={rootref}
         value={value || []}
         {...rest}
-        className={`${_stripped} ${_bordered} ${_size} ${_headerAligment} ${_cellAligment} ${props.className}`}
+        className={`${_stripped} ${_bordered} ${_size} ${_headerAligment} ${_cellAligment} ${_compactHeader} ${props.className}`}
         emptyMessage={typeof emptyMessage === 'string' ? feedbackEmptyMessage : emptyMessage}
         onAllRowsSelect={onAllRowsSelect}
       ></DataTable>
