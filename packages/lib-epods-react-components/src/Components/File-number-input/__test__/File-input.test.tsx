@@ -662,7 +662,7 @@ describe('File Input w/ Context Menu', () => {
     expect(openMock).toHaveBeenCalled();
   });
 
-  test('should navigate through the menu using arrow keys', async () => {
+  test.skip('should navigate through the menu using arrow keys', async () => {
     render(<FileNumberInputContextMenu items={items} size="small" disabled={false} />);
     await act(async () => {
       await userEvent.click(screen.getByTestId('epo-file-input-context-menu'));

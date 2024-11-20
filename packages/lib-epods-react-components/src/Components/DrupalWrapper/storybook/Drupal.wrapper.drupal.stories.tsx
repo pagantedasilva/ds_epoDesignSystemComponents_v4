@@ -71,6 +71,11 @@ export const Example = () => {
   const handleClick = () => {
     setActiveId(activeId === '2_LIBRARY_IN_APPS' ? '2.2_TEST' : '2_LIBRARY_IN_APPS');
   };
+
+  const handleInnerChange = () => {
+    setActiveId(activeId === '2.1_TEST' ? '2.2_TEST' : '2.1_TEST');
+  };
+  const showInnerNav = activeId === '2.2_TEST' || activeId === '2.1_TEST';
   return (
     <DrupalWrapper active="analytics" sideNavigation={{ navigationItems: ANALYTICS_SIDE_NAV, activeItemId: activeId }}>
       <style>
@@ -80,6 +85,11 @@ export const Example = () => {
       </style>
       <Breadcrumbs className="pt-m p-bm" items={values} />
       <Button onClick={handleClick}>Change active</Button>
+      {showInnerNav && (
+        <Button className="pl-s" onClick={handleInnerChange}>
+          Change inner nav
+        </Button>
+      )}
       <p>Children</p>
     </DrupalWrapper>
   );
