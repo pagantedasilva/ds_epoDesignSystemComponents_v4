@@ -59,16 +59,12 @@
         padding: 8px;
         border: none;
         background-color: var(--epods--color-bg-primary-active);
+        background-color: black;
         border-radius: 50%;
 
         &.p-carousel-prev {
           left: 0;
           transform: translateX(-50%);
-        }
-
-        &.p-carousel-next {
-          right: 0;
-          transform: translateX(50%);
         }
 
         &.p-carousel-next {
@@ -178,6 +174,7 @@
   /* END CSS FROM PRIMEREACT */
 
   /* BEGIN CSS FROM THEME */
+
   .p-carousel .p-carousel-content .p-carousel-prev,
   .p-carousel .p-carousel-content .p-carousel-next {
     width: var(--epods--icon-x-large);
@@ -232,4 +229,38 @@
   }
 
   /* END CSS FROM THEME */
+}
+
+:root [data-epo='epo-controlled-carousel-#{$version}'],
+[epo-theme='corporate'] [data-epo='epo-controlled-carousel-#{$version}'] {
+  .prime-carousel {
+    .p-carousel {
+      &.hide-indicators .p-carousel-content .p-carousel-indicators {
+        display: none;
+      }
+
+      &.phantom-carousel .p-carousel-content .p-carousel-container .p-carousel-prev,
+      &.phantom-carousel .p-carousel-content .p-carousel-container .p-carousel-next {
+        display: none;
+      }
+
+      .p-carousel-prev {
+        & .p-carousel-prev-icon {
+          & .phantom-carousel {
+            color: none !important;
+          }
+        }
+      }
+    }
+
+    &.phantom-carousel .p-carousel .p-carousel-content .p-carousel-prev,
+    &.phantom-carousel .p-carousel .p-carousel-content .p-carousel-next {
+      background: none !important;
+    }
+  }
+
+  &.phantom-carousel .p-carousel .p-carousel-content .p-carousel-prev,
+  &.phantom-carousel .p-carousel .p-carousel-content .p-carousel-next {
+    background: none !important;
+  }
 }

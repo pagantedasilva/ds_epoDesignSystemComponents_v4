@@ -1,5 +1,8 @@
 export { Badge } from './Badge';
 export { Button } from './Button';
+export { PrimeCarousel } from './Carousel';
+export { CarouselNavigator } from './CarouselNavigator';
+export { ControlledCarousel } from './ControlledCarousel';
 export { Checkbox } from './Checkbox';
 export { Dialog } from './Dialog';
 export { Snackbar } from './Snackbar';
