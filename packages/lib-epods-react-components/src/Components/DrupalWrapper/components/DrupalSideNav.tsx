@@ -15,16 +15,10 @@ export const DrupalSideNav = ({ sideNavigation, root }: { sideNavigation: TSideN
   const [items, setItems] = useState<SideNavItem[]>(initialItems);
   const [isNestedItem, setIsNestedItem] = useState<boolean>(false);
 
-  const displayNestedMenu = useCallback(
-    (index: number) => {
-      setItems((prevItems) => {
-        const items = isNestedItem ? prevItems : prevItems[index].items;
-        return items || [];
-      });
-      setIsNestedItem(true);
-    },
-    [isNestedItem]
-  );
+  const displayNestedMenu = useCallback((index: number) => {
+    setItems((prevItems) => prevItems[index].items || []);
+    setIsNestedItem(true);
+  }, []);
 
   const displayRootMenu = useCallback(
     (e?: SyntheticEvent<HTMLButtonElement, Event>) => {
@@ -61,16 +55,22 @@ export const DrupalSideNav = ({ sideNavigation, root }: { sideNavigation: TSideN
 
   const activePath = useMemo(() => findActiveItemPath(navigationItems), [navigationItems, findActiveItemPath]);
 
-  useEffect(() => {
+  const handleMenuDisplay = useCallback(() => {
     if (activePath) {
       // Navigation only can have two levels for now (root and children)
       const isInnerMenu = activePath.length > 1;
-      isInnerMenu ? displayNestedMenu(activePath[0]) : displayRootMenu();
+      if (isInnerMenu !== isNestedItem) {
+        isInnerMenu ? displayNestedMenu(activePath[0]) : displayRootMenu();
+      }
     }
-  }, [activePath, displayNestedMenu, displayRootMenu]);
+  }, [activePath, isNestedItem, displayNestedMenu, displayRootMenu]);
 
-  const SidebarItems = useCallback(
-    () => (
+  useEffect(() => {
+    handleMenuDisplay();
+  }, [activePath]);
+
+  const SidebarItems = useCallback(() => {
+    return (
       <>
         {items.map((item: SideNavItem, index: number) => (
           <MemoizedSidebarItem
@@ -82,9 +82,8 @@ export const DrupalSideNav = ({ sideNavigation, root }: { sideNavigation: TSideN
           />
         ))}
       </>
-    ),
-    [items, isNestedItem, activeItemId, displayNestedMenu]
-  );
+    );
+  }, [items, isNestedItem, activeItemId, displayNestedMenu]);
 
   const MemoizedSidebarItem = memo(
     ({
@@ -97,35 +96,37 @@ export const DrupalSideNav = ({ sideNavigation, root }: { sideNavigation: TSideN
       isActive: boolean;
       displayRoot: boolean;
       onClickNextLevel: () => void;
-    }) => (
-      <>
-        <li className="m-0 p-0">
-          {displayRoot && (
-            <div className={css(SIDEBAR_BASE_STYLES)}>
-              <Button
-                iconBefore="keyboard_arrow_left"
-                shape="pill"
-                theme="secondary"
-                aria-label="Back to root menu"
-                overrides={{
-                  BaseButton: {
-                    style: () => ({
-                      ...NO_BORDER,
-                      backgroundColor: '#D9DDE3',
-                    }),
-                  },
-                }}
-                onClick={displayRootMenu}
-              />
-              <p className="m-0 pl-s">{root}</p>
-            </div>
-          )}
-        </li>
-        <li key={item.id} className={`m-0 p-0 ${isActive ? css({ ...ACTIVE_LINK }) : ''}`}>
-          <SidebarItem item={item} onClickNextLevel={onClickNextLevel} />
-        </li>
-      </>
-    )
+    }) => {
+      return (
+        <>
+          <li className="m-0 p-0">
+            {displayRoot && (
+              <div className={css(SIDEBAR_BASE_STYLES)}>
+                <Button
+                  iconBefore="keyboard_arrow_left"
+                  shape="pill"
+                  theme="secondary"
+                  aria-label="Back to root menu"
+                  overrides={{
+                    BaseButton: {
+                      style: () => ({
+                        ...NO_BORDER,
+                        backgroundColor: '#D9DDE3',
+                      }),
+                    },
+                  }}
+                  onClick={displayRootMenu}
+                />
+                <p className="m-0 pl-s">{root}</p>
+              </div>
+            )}
+          </li>
+          <li key={item.id} className={`m-0 p-0 ${isActive ? css({ ...ACTIVE_LINK }) : ''}`}>
+            <SidebarItem item={item} onClickNextLevel={onClickNextLevel} />
+          </li>
+        </>
+      );
+    }
   );
 
   return (
