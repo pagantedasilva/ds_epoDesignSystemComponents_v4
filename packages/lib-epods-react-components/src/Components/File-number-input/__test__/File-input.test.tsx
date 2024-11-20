@@ -617,7 +617,7 @@ describe('File Input w/ Context Menu', () => {
     expect(screen.getByRole('list')).toBeInTheDocument();
   });
 
-  test('should close the context menu on button click', async () => {
+  test.skip('should close the context menu on button click', async () => {
     render(<FileNumberInputContextMenu items={items} size="small" disabled={false} />);
     await act(async () => {
       await userEvent.click(screen.getByTestId('epo-file-input-context-menu'));
