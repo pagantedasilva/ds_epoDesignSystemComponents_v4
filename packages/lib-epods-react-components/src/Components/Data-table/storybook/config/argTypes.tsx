@@ -14,6 +14,13 @@ export const argTypes = {
   stripped: { table: { category: 'Experimental (non-validated)' }, type: 'boolean' },
   bordered: { table: { category: 'Experimental (non-validated)' }, type: 'boolean' },
   verticalCellAligment: { table: { category: 'Experimental (non-validated)' } },
+  compactHeader: {
+    description: 'Defines the header sorting icons hiding mode',
+    table: { category: 'Experimental (non-validated)' },
+    type: {
+      summary: 'boolean',
+    },
+  },
   loading: {
     description: 'Displays a loading graphic to indicate data load is in progress',
     table: { category: 'Theme and layout' },

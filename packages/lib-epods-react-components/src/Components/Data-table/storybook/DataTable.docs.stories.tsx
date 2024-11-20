@@ -128,6 +128,7 @@ export default {
     columns: { table: { disable: true } },
     hideColumns: { table: { disable: true } },
     justifyCenterHeader: { table: { disable: true } },
+    compactHeader: { table: { disable: false } },
   },
   parameters: {
     docs: {

@@ -163,6 +163,8 @@ export const PlaygroundLite = ({
   rowsPerPage,
   alwaysShowPaginator,
   paginator,
+  sortMode,
+  compactHeader,
 }: any) => {
   const [items, setItems] = useState([]);
 
@@ -314,6 +316,8 @@ export const PlaygroundLite = ({
         globalFilter={globalFilterValue}
         onRowReorder={onRowReorder}
         selection={selectedCars3}
+        sortMode={sortMode}
+        compactHeader={compactHeader}
         onSelectionChange={(e: any) => setSelectedCars3(e.value)}
       >
         {!_selectable && <Column rowReorder style={{ width: '0em', paddingRight: '0' }} />}

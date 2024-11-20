@@ -118,6 +118,16 @@ export const examplesJson = [
           { label: 'v3.0', theme: 'positive' },
         ],
       },
+      {
+        title: 'Compact Header',
+        storyId: 'information-datatable-compactheader--example',
+        cols: 'col-md-12',
+        tags: [
+          { label: 'Basic', theme: 'info' },
+          // { label: 'v2.0', theme: 'warning' },
+          { label: 'v3.0', theme: 'positive' },
+        ],
+      },
     ],
   },
   {
