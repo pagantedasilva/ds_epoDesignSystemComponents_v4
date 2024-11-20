@@ -2,24 +2,23 @@ import React from 'react';
 import { useStyletron } from '../../Themes';
 import { NavigationItem } from '../NavigationItem/index';
 import ReactFocusLock from 'react-focus-lock';
-import { useSimpleFocusManager } from '../../../../lib-epods-react-components/src/Lib/SimpleFocusManager';
-import { ArrowDirection, FocusManager } from '@epo/epods-react-components/lib/Lib/FocusManager';
+import { useSimpleFocusManager } from '@epo/epods-react-components/lib/Lib/SimpleFocusManager';
 import { backButtonStyle } from './styles';
 
 export const SecondaryPanel = (args) => {
-  const { 
-    submenu, 
-    handleItemClick, 
-    handleBackClick, 
-    showBackButton, 
+  const {
+    submenu,
+    handleItemClick,
+    handleBackClick,
+    showBackButton,
     // previousActiveItem
-   } = args;
+  } = args;
   const [css]: any = useStyletron();
 
   const navigableItems = showBackButton ? ['back', ...submenu] : submenu;
-  
-  const { handleKeyDown, parentRef, focusFirst } = useSimpleFocusManager({ 
-  // const { handleKeyDown: baseHandleKeyDown, parentRef, focusFirst } = useSimpleFocusManager({ 
+
+  const { handleKeyDown, parentRef, focusFirst } = useSimpleFocusManager({
+    // const { handleKeyDown: baseHandleKeyDown, parentRef, focusFirst } = useSimpleFocusManager({
     xaxisarrows: false,
     onEnter: (index) => {
       const actualIndex = showBackButton ? index - 1 : index;
@@ -28,20 +27,20 @@ export const SecondaryPanel = (args) => {
       } else {
         handleItemClick(submenu[actualIndex]);
       }
-    }
+    },
   });
 
   React.useEffect(() => {
     if (navigableItems.length > 0) {
-      focusFirst()
+      focusFirst();
     }
-  }, [navigableItems])
+  }, [navigableItems]);
 
   return (
     <div ref={parentRef} className={showBackButton && css(backButtonStyle())}>
       {showBackButton && (
         <NavigationItem
-        isCard={false}
+          isCard={false}
           icon="arrow_back"
           isExpanded
           theme="secondary"
@@ -56,7 +55,7 @@ export const SecondaryPanel = (args) => {
       )}
       {submenu.map((item, index) => (
         <NavigationItem
-        isCard={false}
+          isCard={false}
           key={index}
           isExpanded={true}
           icon={item.icon}

@@ -62,7 +62,10 @@ export const Layout = ({ ...args }: WebAppsHeaderProps) => {
   };
 
   const toggleMenuFromHeader = () => setIsMenuOpen((prev) => !prev);
-  const toggleMenuFromSidebar = (state) => setIsMenuOpen(state);
+  const toggleMenuFromSidebar = (state) => {
+    console.log(state);
+    setIsMenuOpen(state);
+  };
 
   return (
     <div className="vw-100 vh-100 d-flex flex-column m-n-s">
@@ -83,8 +86,8 @@ export const Layout = ({ ...args }: WebAppsHeaderProps) => {
         Is {!isExpanded && 'NOT'} expanded ·&nbsp;
         Is {!isAutomatic && 'NOT'} automatic · &nbsp;
         Is {!isMobile && 'NOT'} mobile · &nbsp;
-        Utilities Panel is {!isUtilitiesPanelOpen && 'NOT'} open · &nbsp; */}
-      Utility: {selectedUtility}
+        Utilities Panel is {!isUtilitiesPanelOpen && 'NOT'} open · &nbsp;
+      Utility: {selectedUtility} */}
       <NavigationWebApp
         isMenuOpen={isMenuOpen}
         toggleMenu={toggleMenuFromSidebar}

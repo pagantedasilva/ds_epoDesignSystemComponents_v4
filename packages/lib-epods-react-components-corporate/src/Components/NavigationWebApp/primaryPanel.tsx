@@ -2,7 +2,7 @@ import React, { useRef } from 'react';
 import { useStyletron } from '../../Themes';
 import { NavigationItem } from '../NavigationItem/index';
 import { LinkedListItemType } from './types';
-import { useSimpleFocusManager } from '../../../../lib-epods-react-components/src/Lib/SimpleFocusManager';
+import { useSimpleFocusManager } from '@epo/epods-react-components/lib/Lib/SimpleFocusManager';
 
 interface PrimaryPanelProps {
   isExpanded: boolean;
@@ -15,7 +15,7 @@ export const PrimaryPanel = (args: PrimaryPanelProps) => {
   const [css]: any = useStyletron();
   const itemRefs = useRef<{ [key: string]: HTMLElement | null }>({});
 
-  const { handleKeyDown: baseHandleKeyDown, parentRef } = useSimpleFocusManager({ 
+  const { handleKeyDown: baseHandleKeyDown, parentRef } = useSimpleFocusManager({
     xaxisarrows: false,
     onEnter: (index) => {
       handleItemClick(navigationTree[index]);
@@ -47,17 +47,12 @@ export const PrimaryPanel = (args: PrimaryPanelProps) => {
   };
 
   return (
-    <div 
-      ref={parentRef}
-      role="menu"
-      aria-orientation="vertical"
-      style={{padding: 'var(--epods--space-inset-s)'}}
-    >
+    <div ref={parentRef} role="menu" aria-orientation="vertical" style={{ padding: 'var(--epods--space-inset-s)' }}>
       {navigationTree.map((item, index) => (
         <NavigationItem
-        isCard={false}
+          isCard={false}
           key={item.id}
-          ref={(el) => itemRefs.current[item.id] = el}
+          ref={(el) => (itemRefs.current[item.id] = el)}
           isExpanded={isExpanded}
           icon={item.icon}
           badge={item.badge}

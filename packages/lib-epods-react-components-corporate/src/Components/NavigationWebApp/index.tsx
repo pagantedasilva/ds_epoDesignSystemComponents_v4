@@ -24,6 +24,10 @@ export const NavigationWebApp = (props: NavigationPanelProps) => {
   } = props;
 
   const linkedList: LinkedListItemType[] = convertToLinkedList(navigation);
+
+  const utilitiesMenuRef = useRef<HTMLDivElement | null>(null);
+  const submenuRef = useRef<HTMLDivElement | null>(null);
+
   const [itemsInPrimary, setItemsInPrimary] = useState(linkedList.filter((item) => item.parent === ''));
   const [openSubmenu, setOpenSubmenu] = useState<LinkedListItemType[]>([]);
   const [oldOpenSubmenu, setOldOpenSubmenu] = useState<LinkedListItemType[]>([]);
@@ -31,13 +35,9 @@ export const NavigationWebApp = (props: NavigationPanelProps) => {
   const [isSubmenuLevelOne, setIsSubmenuLevelOne] = useState<boolean>(true);
 
   const [isFirstLoad, setIsFirstLoad] = useState(true);
-  const [isMobile, setIsMobile] = useState(true);
+  const [isMobile, setIsMobile] = useState(window.innerWidth < 768);
   const [isExpanded, setIsExpanded] = useState(true);
   const [isUtilitiesPanelOpen, setIsUtilitiesPanelOpen] = useState(false);
-
-  // useEffect(() => {
-  //   if()
-  // }, [isMobile]);
 
   useEffect(() => {
     if (!isFirstLoad) {
@@ -46,43 +46,39 @@ export const NavigationWebApp = (props: NavigationPanelProps) => {
         setIsExpanded(true);
       } else {
         setIsExpanded(isMenuOpen);
+        setIsMobileMenuOpen(false);
       }
     }
   }, [isMenuOpen]);
 
-  useEffect(() => {
-    if (isMobile && isMobileMenuOpen) {
-      toggleMenu(true);
-    } else if (isMobile && !isMobileMenuOpen) {
-      toggleMenu(false);
-    }
-  }, [isMobile]);
-
-  useEffect(() => {
-    const handleResize = () => {
-      const isMobileNow = window.innerWidth < 768;
-      if (isMobile !== isMobileNow) {
-        setIsMobile(isMobileNow);
-      }
-    };
-
-    window.addEventListener('resize', handleResize);
-
-    // Call handleResize initially in case the window size is already below 768px
-    handleResize();
-    setIsFirstLoad(false);
-
-    return () => window.removeEventListener('resize', handleResize);
-  }, []);
-
-  const contract = () => {
-    if (!isMobile) {
-      setIsExpanded(false);
+  const handleResize = () => {
+    const isMobileNow = window.innerWidth < 768;
+    if (isMobile !== isMobileNow) {
+      setIsMobile(isMobileNow);
     }
   };
 
-  const utilitiesMenuRef = useRef<HTMLDivElement | null>(null);
-  const submenuRef = useRef<HTMLDivElement | null>(null);
+  useEffect(() => {
+    window.addEventListener('resize', handleResize);
+    handleResize();
+    if (isMobile) {
+      setIsMobileMenuOpen(false);
+      toggleMenu(false);
+    }
+
+    return () => {
+      window.removeEventListener('resize', handleResize);
+    };
+  }, [isMobile]);
+
+  useEffect(() => {
+    document.addEventListener('mousedown', handleClickOutside);
+    toggleMenu(!isMobile);
+    setIsFirstLoad(false);
+    return () => {
+      document.removeEventListener('mousedown', handleClickOutside);
+    };
+  }, []);
 
   const handleItemClick = (item: LinkedListItemType) => {
     setIsUtilitiesPanelOpen(false);
@@ -105,7 +101,10 @@ export const NavigationWebApp = (props: NavigationPanelProps) => {
           };
         })
       );
-    contract();
+
+    if (!isMobile) {
+      setIsExpanded(false);
+    }
   };
 
   const handleBackClick = () => {
@@ -126,7 +125,6 @@ export const NavigationWebApp = (props: NavigationPanelProps) => {
       (utilitiesMenuRef.current && !utilitiesMenuRef.current.contains(event.target as Node)) ||
       (submenuRef.current && !submenuRef.current.contains(event.target as Node))
     ) {
-      console.log('fuera!!!');
       setOpenSubmenu([]);
       setIsSubmenuLevelOne(true);
       setIsUtilitiesPanelOpen(false);
@@ -135,13 +133,6 @@ export const NavigationWebApp = (props: NavigationPanelProps) => {
       }
     }
   };
-
-  useEffect(() => {
-    document.addEventListener('mousedown', handleClickOutside);
-    return () => {
-      document.removeEventListener('mousedown', handleClickOutside);
-    };
-  }, []);
 
   useEffect(() => {
     document.addEventListener('keydown', handleEscapeKey);
@@ -189,6 +180,7 @@ export const NavigationWebApp = (props: NavigationPanelProps) => {
 
       <main className={css(openCloseSecondaryPanel(openSubmenu.length > 0))}>
         {isExpanded && <div className={css(navTopUtilitiesStyles)}>{navigationUtilitiesMenu}</div>}
+
         <div className={css(navigationSecondaryPanelStyles(openSubmenu.length > 0))} ref={submenuRef}>
           {selectedUtility == '' && (
             <SecondaryPanel
