@@ -1,8 +1,8 @@
 import { NavigationItemType } from '../NavigationItem/types';
 
 export type NavigationPanelProps = {
-  isOpenOrExpanded: boolean;
-  setIsOpenOrExpanded: (e) => void;
+  isMenuOpen: boolean;
+  toggleMenu: (e) => void;
   // isExpanded?: boolean;
   // isUtilitiesPanelOpen?: boolean;
   // setIsUtilitiesPanelOpen: (e) => void;

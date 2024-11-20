@@ -24,7 +24,7 @@ export default {
 };
 
 export const Layout = ({ ...args }: WebAppsHeaderProps) => {
-  const [isOpenOrExpanded, setIsOpenOrExpanded] = useState<boolean>(false);
+  const [isMenuOpen, setIsMenuOpen] = useState<boolean>(false);
 
   const [selectedUtility, setSelectedUtility] = useState<string>('');
   const [selectedLanguage, setSelectedLanguage] = useState<LanguageType>(languages[0]);
@@ -61,69 +61,68 @@ export const Layout = ({ ...args }: WebAppsHeaderProps) => {
     // setIsExpanded(false);
   };
 
+  const toggleMenuFromHeader = () => setIsMenuOpen((prev) => !prev);
+  const toggleMenuFromSidebar = (state) => setIsMenuOpen(state);
+
   return (
-    <>
-      <div className="vw-100 vh-100 d-flex flex-column m-n-s">
-        <WebAppsHeader
-          {...args}
-          isMenuOpened={isOpenOrExpanded}
-          onMenuButtonClick={() => setIsOpenOrExpanded((prev) => !prev)}
-          buttonSection={<SearchButton placeholder={'Search here'} searchButtonLabel="Search button" />}
-          utilitiesSection={
-            <HeaderUtilitiesSection
-              languages={languages}
-              selectedLanguage={selectedLanguage}
-              handleLanguageSelection={handleLanguageSelection}
-            />
-          }
-        ></WebAppsHeader>
-        {/* Menu is {!isMenuOpen && 'NOT'} open ·&nbsp;
+    <div className="vw-100 vh-100 d-flex flex-column m-n-s">
+      <WebAppsHeader
+        {...args}
+        isMenuOpened={isMenuOpen}
+        onMenuButtonClick={toggleMenuFromHeader}
+        buttonSection={<SearchButton placeholder={'Search here'} searchButtonLabel="Search button" />}
+        utilitiesSection={
+          <HeaderUtilitiesSection
+            languages={languages}
+            selectedLanguage={selectedLanguage}
+            handleLanguageSelection={handleLanguageSelection}
+          />
+        }
+      ></WebAppsHeader>
+      {/* Menu is {!isMenuOpen && 'NOT'} open ·&nbsp;
         Is {!isExpanded && 'NOT'} expanded ·&nbsp;
         Is {!isAutomatic && 'NOT'} automatic · &nbsp;
         Is {!isMobile && 'NOT'} mobile · &nbsp;
         Utilities Panel is {!isUtilitiesPanelOpen && 'NOT'} open · &nbsp; */}
-        Utility: {selectedUtility}
-        <NavigationWebApp
-          isOpenOrExpanded={isOpenOrExpanded}
-          setIsOpenOrExpanded={(isOpen) => {
-            setIsOpenOrExpanded(isOpen);
-          }}
-          navigation={navigation}
-          navigationUtilitiesMenu={
-            <NavigationUtilitiesMenu
-              selectedUtility={selectedUtility}
+      Utility: {selectedUtility}
+      <NavigationWebApp
+        isMenuOpen={isMenuOpen}
+        toggleMenu={toggleMenuFromSidebar}
+        navigation={navigation}
+        navigationUtilitiesMenu={
+          <NavigationUtilitiesMenu
+            selectedUtility={selectedUtility}
+            handleUtilitySelection={handleUtilitySelection}
+            selectedLanguage={selectedLanguage}
+          />
+        }
+        navigationUtilitiesContent={
+          selectedUtility === 'user_utility' ? (
+            <UserActionSelector
+              userActions={userActions}
+              handleUserActionSelection={handleUserActionSelection}
+              selectedUserAction={selectedUserAction}
               handleUtilitySelection={handleUtilitySelection}
-              selectedLanguage={selectedLanguage}
             />
-          }
-          navigationUtilitiesContent={
-            selectedUtility === 'user_utility' ? (
-              <UserActionSelector
-                userActions={userActions}
-                handleUserActionSelection={handleUserActionSelection}
-                selectedUserAction={selectedUserAction}
-                handleUtilitySelection={handleUtilitySelection}
-              />
-            ) : selectedUtility === 'language_utility' ? (
-              <LanguageSelector
-                languages={languages}
-                handleLanguageSelection={handleLanguageSelection}
-                selectedLanguage={selectedLanguage}
-                handleUtilitySelection={handleUtilitySelection}
-              />
-            ) : selectedUtility === 'apps_utility' ? (
-              <AppSelector
-                apps={apps}
-                handleAppSelection={handleAppSelection}
-                selectedApp={selectedApp}
-                handleUtilitySelection={handleUtilitySelection}
-              />
-            ) : null
-          }
-          selectedUtility={selectedUtility}
-          resetSelectedUtility={() => setSelectedUtility('')}
-        />
-      </div>
-    </>
+          ) : selectedUtility === 'language_utility' ? (
+            <LanguageSelector
+              languages={languages}
+              handleLanguageSelection={handleLanguageSelection}
+              selectedLanguage={selectedLanguage}
+              handleUtilitySelection={handleUtilitySelection}
+            />
+          ) : selectedUtility === 'apps_utility' ? (
+            <AppSelector
+              apps={apps}
+              handleAppSelection={handleAppSelection}
+              selectedApp={selectedApp}
+              handleUtilitySelection={handleUtilitySelection}
+            />
+          ) : null
+        }
+        selectedUtility={selectedUtility}
+        resetSelectedUtility={() => setSelectedUtility('')}
+      />
+    </div>
   );
 };
