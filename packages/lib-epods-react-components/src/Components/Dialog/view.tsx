@@ -39,6 +39,7 @@ const DialogComponent = React.forwardRef((props: IDummyProps & { top: number; le
     layout,
     isDraggable = false,
     displayHeaderIcon = true,
+    onClose,
     top,
     left,
     myRef,
@@ -82,6 +83,10 @@ const DialogComponent = React.forwardRef((props: IDummyProps & { top: number; le
     [top, left, transform, isDragging]
   );
 
+  const handleClose = (args: { closeSource?: any }) => {
+    if (!nonModal && onClose) onClose(args.closeSource);
+  };
+
   const Header = () => (
     <DialogHeader>
       {displayHeaderIcon && (
@@ -103,7 +108,8 @@ const DialogComponent = React.forwardRef((props: IDummyProps & { top: number; le
       {...rest}
       size={layout}
       ref={ref}
-      focusLock={!props.nonModal}
+      focusLock={!nonModal}
+      onClose={handleClose}
       overrides={
         overrides
           ? mergeOverrides(customOverrides(props, setNodeRef, dragStyles), overrides as any)
