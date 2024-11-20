@@ -77,32 +77,6 @@ export const argTypes = {
     defaultValue: 'Checkbox label',
     control: { type: 'text' },
   },
-  // innerLabels: {
-  //   description: 'TBD',
-  //   table: {
-  //     category: 'Theme and layout',
-  //   },
-  //   control: {
-  //     type: 'boolean',
-  //   },
-  // },
-  // toggleSize: {
-  //   description: 'Defines the size of the component based on a list of presets',
-  //   table: {
-  //     category: 'Theme and layout',
-  //     type: {
-  //       summary: ['mini', 'compact', 'default', 'large'],
-  //     },
-  //     defaultValue: {
-  //       summary: 'default',
-  //     },
-  //   },
-  //   control: {
-  //     type: 'select',
-  //     options: ['mini', 'compact', 'default', 'large'],
-  //   },
-  //   defaultValue: 'default',
-  // },
   autoFocus: {
     description: 'Sets the focus in the element on the first mount',
     table: {
