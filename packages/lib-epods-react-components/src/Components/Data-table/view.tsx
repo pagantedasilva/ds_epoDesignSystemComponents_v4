@@ -33,7 +33,7 @@ export const View = (props: IDummyProps) => {
 
   const _cellAligment = 'p-datatable-cell-' + verticalCellAligment;
 
-  const _compactHeader = compactHeader ? 'p-datatable-compact-header' : '';
+  const _compactHeader = compactHeader ? 'p-datatable-header-compact' : '';
 
   const feedbackEmptyMessage = (
     <div style={{ display: 'inline-flex' }}>

@@ -87,6 +87,10 @@ export interface ISharedOwnProps {
   children?: any;
   size?: 'mini' | 'compact' | 'default' | 'large';
   justifyCenterHeader?: boolean;
+  /**
+   * Defines the header sorting icons hiding mode, valid values are "true" and "false".
+   * @defaultValue false
+   */
   compactHeader?: boolean;
 }
 
