@@ -43,50 +43,43 @@ export const Overrides = (args: ISmartProps) => {
 
   return (
     <div style={{ width: '400px', height: '260px' }}>
-      <FormControl
-        caption="Optional help text"
-        label={
-          <>
-            Combobox with search example
-          </>
-        }
-      >
-      <Combobox
-        value={value}
-        mapOptionToString={(o: any) => o.label}
-        onChange={(nextValue) => setValue(nextValue)}
-        options={bffOptions}
-        overrides={{
-          Root: { style: { padding: '10px', backgroundColor: 'var(--epods--color-blue-100)' } },
-          InputContainer: {
-            style: { padding: '10px', backgroundColor: 'var(--epods--color-lightgreen-900)' },
-          },
-          Input: {
-            props: {
-              overrides: {
-                Root: {
-                  style: { padding: '10px', backgroundColor: 'var(--epods--color-bluegrey-700)' },
+      <FormControl caption="Optional help text" label={<>Combobox with search example</>}>
+        <Combobox
+          value={value}
+          mapOptionToString={(o: any) => o.label}
+          onChange={(nextValue) => setValue(nextValue)}
+          options={bffOptions}
+          overrides={{
+            Root: { style: { padding: '10px', backgroundColor: 'var(--epods--color-blue-100)' } },
+            InputContainer: {
+              style: { padding: '10px', backgroundColor: 'var(--epods--color-lightgreen-900)' },
+            },
+            Input: {
+              props: {
+                overrides: {
+                  Root: {
+                    style: { padding: '10px', backgroundColor: 'var(--epods--color-bluegrey-700)' },
+                  },
                 },
               },
             },
-          },
-          Popover: {
-            props: {
-              overrides: {
-                Body: {
-                  style: { padding: '12px', backgroundColor: 'var(--epods--color-bluegrey-700)reen' },
+            Popover: {
+              props: {
+                overrides: {
+                  Body: {
+                    style: { padding: '12px', backgroundColor: 'var(--epods--color-bluegrey-700)reen' },
+                  },
                 },
               },
             },
-          },
-          ListBox: {
-            style: { padding: '12px', backgroundColor: 'var(--epods--color-lightgreen-900)' },
-          },
-          ListItem: {
-            style: { padding: '12px', backgroundColor: 'var(--epods--color-blue-100)' },
-          },
-        }}
-      />
+            ListBox: {
+              style: { padding: '12px', backgroundColor: 'var(--epods--color-lightgreen-900)' },
+            },
+            ListItem: {
+              style: { padding: '12px', backgroundColor: 'var(--epods--color-blue-100)' },
+            },
+          }}
+        />
       </FormControl>
     </div>
   );

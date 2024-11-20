@@ -1,4 +1,4 @@
-import { SelectOverrides, StyledDropdown } from 'baseui/select';
+import { StyledDropdown } from 'baseui/select';
 import React from 'react';
 import { StyleObject } from 'styletron-standard';
 import { getBaseCustomProps, getFormCustomProps } from '../../Utilities/types/SharedProps';

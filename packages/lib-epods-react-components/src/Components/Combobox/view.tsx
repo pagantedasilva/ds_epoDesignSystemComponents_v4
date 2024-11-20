@@ -31,7 +31,7 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
     }
   };
 
-  const handleBlur = (event:  React.ChangeEvent<HTMLInputElement>) => {
+  const handleBlur = (event: React.ChangeEvent<HTMLInputElement>) => {
     setIsFocused(false);
     if (onBlur) {
       onBlur(event);

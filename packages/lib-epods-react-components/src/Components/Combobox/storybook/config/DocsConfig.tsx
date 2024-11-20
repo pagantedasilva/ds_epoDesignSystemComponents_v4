@@ -16,9 +16,7 @@ export const infoDescription = {
   original: 'https://baseweb.design/components/combobox/',
   usedby: [],
   uses: [],
-  changelog: [
-    { type: 'RELEASE', version: '4.0.0', description: 'New major version released.' }
-  ],
+  changelog: [{ type: 'RELEASE', version: '4.0.0', description: 'New major version released.' }],
 };
 
 export const examplesJson = [
@@ -107,7 +105,7 @@ export const examplesJson = [
           { label: 'v3.0', theme: 'positive' },
           { label: 'v4.0', theme: 'positive' },
         ],
-      }
+      },
     ],
   },
 ];

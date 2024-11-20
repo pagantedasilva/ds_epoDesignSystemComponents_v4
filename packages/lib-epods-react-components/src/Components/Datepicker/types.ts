@@ -28,6 +28,12 @@ export interface ISharedOwnProps {
    * Sets the orientation of the calendar when multiple months are displayed
    */
   orientation?: (typeof ORIENTATION)[keyof typeof ORIENTATION];
+
+  icon?: string; // TO BE CHANGED BY CORPORATE DATEPICKER
+  iconPosition?: string; // TO BE CHANGED BY CORPORATE DATEPICKER
+  range?: boolean; // TO BE CHANGED BY CORPORATE DATEPICKER
+
+  placeholder?: string; // TO DEFINE THE INPUT PLACEHODLER
 }
 
 // External libraries props shared between smart and dummy

@@ -1,5 +1,5 @@
 import { Tabs as BaseTabs } from '@epo/epods-react-components/lib/Components/Tabs';
-import * as meta from '@epo/epods-react-components/lib/meta-data.json';
+import meta from '@epo/epods-react-components/lib/meta-data.json';
 import { getBaseCustomProps } from '@epo/epods-react-components/lib/Utilities/types/SharedProps';
 import { mergeOverrides } from 'baseui';
 import classnames from 'classnames';

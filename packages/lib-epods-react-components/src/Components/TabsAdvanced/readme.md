@@ -37,11 +37,11 @@ import { restrictToParentElement } from '@dnd-kit/modifiers';
 
 ```
 
--   ~~**closestCorners** is [recommended for sortable lists](https://docs.dndkit.com/presets/sortable#collision-detection-algorithm) and it avoids the jumping effect but the item still have a bug when dragged to the end because it is pushing its container~~
+- ~~**closestCorners** is [recommended for sortable lists](https://docs.dndkit.com/presets/sortable#collision-detection-algorithm) and it avoids the jumping effect but the item still have a bug when dragged to the end because it is pushing its container~~
 
--   **pointerWithin** is used instead of **closestCorners** to avoid side effects bugs when dragging over small tabs at beggining or the end of the tabs lists
+- **pointerWithin** is used instead of **closestCorners** to avoid side effects bugs when dragging over small tabs at beggining or the end of the tabs lists
 
--   **restrictToParentElement** avoids pushing the item container above its limits on sortable lists
+- **restrictToParentElement** avoids pushing the item container above its limits on sortable lists
 
 # Code references
 

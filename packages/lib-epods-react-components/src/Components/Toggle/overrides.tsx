@@ -1,17 +1,17 @@
+import { CheckboxOverrides } from 'baseui/checkbox';
+import meta from '../../meta-data.json';
+import { getBaseCustomProps, getFormCustomProps } from '../../Utilities/types/SharedProps';
+import { getHTMLAttributes } from '../../Utilities/utils/Funtions/data-aria-attrs';
 import {
-  ToggleTrackBaseStyles,
   ToggleBaseStyles,
-  ToggleTrack,
   ToggleCircleStyles,
-  ToggleTrackInnerLabelStyles,
   ToggleInnerLabelStyles,
   ToggleLabelStyles,
+  ToggleTrack,
+  ToggleTrackBaseStyles,
+  ToggleTrackInnerLabelStyles,
 } from './styles';
 import { IDummyProps } from './types';
-import { getHTMLAttributes } from '../../Utilities/utils/Funtions/data-aria-attrs';
-import { CheckboxOverrides } from 'baseui/checkbox';
-import { getBaseCustomProps, getFormCustomProps } from '../../Utilities/types/SharedProps';
-import meta from '../../meta-data.json';
 
 export const overrides = (props: IDummyProps): CheckboxOverrides => {
   const HTMLAttrs = getHTMLAttributes(props);

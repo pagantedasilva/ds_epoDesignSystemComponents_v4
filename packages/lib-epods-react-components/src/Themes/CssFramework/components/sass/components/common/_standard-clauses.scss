@@ -1,0 +1,7 @@
+[data-epo='epo-standard-clauses-#{$version}'],
+:root ::part(epo-standard-clauses-#{$version}) {
+  --epods--standard-clauses-accordion-section-height: 419px;
+  --epods--standard-clauses-textarea-section-height: 200px;
+  --epods--standard-clauses-min-height: 819px;
+  --epods--standard-clauses-min-width: 490px;
+}

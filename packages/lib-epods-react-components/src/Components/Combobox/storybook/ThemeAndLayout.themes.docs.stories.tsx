@@ -46,8 +46,8 @@ export const Themes = (args: ComboboxProps) => {
             options={options}
             mapOptionToString={(option: any) => option.label}
             value={''}
-            onChange={(nextValue ) => {
-                console.log(nextValue);
+            onChange={(nextValue) => {
+              console.log(nextValue);
             }}
           />
         </FormControl>
@@ -55,53 +55,53 @@ export const Themes = (args: ComboboxProps) => {
       <div className="w-6-24 pr-m">
         <FormControl label="Disabled" disabled>
           <Combobox
-              options={options}
-              mapOptionToString={(option: any) => option.label}
-              value={''}
-              onChange={(nextValue ) => {
-                  console.log(nextValue);
-              }}
-              disabled
-            />
+            options={options}
+            mapOptionToString={(option: any) => option.label}
+            value={''}
+            onChange={(nextValue) => {
+              console.log(nextValue);
+            }}
+            disabled
+          />
         </FormControl>
       </div>
       <div className="w-6-24 pr-m">
         <FormControl label="ReadOnly">
           <Combobox
-              options={options}
-              mapOptionToString={(option: any) => option.label}
-              value={''}
-              onChange={(nextValue ) => {
-                  console.log(nextValue);
-              }}
-              readOnly
-            />
+            options={options}
+            mapOptionToString={(option: any) => option.label}
+            value={''}
+            onChange={(nextValue) => {
+              console.log(nextValue);
+            }}
+            readOnly
+          />
         </FormControl>
       </div>
       <div className="w-6-24 pr-m">
         <FormControl label="Error" error>
           <Combobox
-              options={options}
-              mapOptionToString={(option: any) => option.label}
-              value={''}
-              onChange={(nextValue ) => {
-                  console.log(nextValue);
-              }}
-              error
-            />
+            options={options}
+            mapOptionToString={(option: any) => option.label}
+            value={''}
+            onChange={(nextValue) => {
+              console.log(nextValue);
+            }}
+            error
+          />
         </FormControl>
       </div>
       <div className="w-6-24 pr-m">
         <FormControl label="Positive" positive>
           <Combobox
-              options={options}
-              mapOptionToString={(option: any) => option.label}
-              value={''}
-              onChange={(nextValue ) => {
-                  console.log(nextValue);
-              }}
-              positive
-            />
+            options={options}
+            mapOptionToString={(option: any) => option.label}
+            value={''}
+            onChange={(nextValue) => {
+              console.log(nextValue);
+            }}
+            positive
+          />
         </FormControl>
       </div>
     </div>
