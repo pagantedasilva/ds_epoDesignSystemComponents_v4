@@ -13,9 +13,10 @@ import {
 } from './styles';
 import { Button } from '../Button';
 import { NavigationItem } from '../NavigationItem';
+import { NavigationUtilitiesListComponent } from './utilitiesListMenu';
 
 export const NavigationWebApp = (props: NavigationPanelProps) => {
-  const { isMenuOpen, toggleMenu, navigation = [], navigationUtilitiesList, navigationUtilitiesContent } = props;
+  const { selectedLanguageLabel, isMenuOpen, toggleMenu, navigation = [], navigationUtilitiesList, navigationUtilitiesContent } = props;
 
   const [css] = useStyletron();
 
@@ -165,25 +166,14 @@ export const NavigationWebApp = (props: NavigationPanelProps) => {
     <div className="flex-grow-1 d-flex">
       <aside className="d-flex position-relative">
         <div className={css(navigationPrimaryPanelStyles(isMobileMenuOpen, isExpanded, openSubmenu))}>
-          {isExpanded && (
-            <div className={css(navTopUtilitiesStyles)} ref={utilitiesMenuRef}>
-              {navigationUtilitiesList?.map((item) => {
-                return (
-                  <Button
-                    key={`utilities_list_button_${item.name}`}
-                    aria-label={`${item.label} button`}
-                    shape="round"
-                    theme="minimal-inverted"
-                    onClick={() => {
-                      setSelectedUtility(item.name);
-                    }}
-                    iconBefore={item.icon}
-                    className={css(navigationUtilitiesMenuButton(selectedUtility === item.name))}
-                  />
-                );
-              })}
-            </div>
-          )}
+          <NavigationUtilitiesListComponent
+          selectedLanguageLabel={selectedLanguageLabel}
+            isExpanded={isExpanded}
+            navigationUtilitiesList={navigationUtilitiesList}
+            selectedUtility={selectedUtility}
+            setSelectedUtility={setSelectedUtility}
+            ref={submenuRef}
+          />
           {selectedUtility == '' && (
             <PrimaryPanel isExpanded={isExpanded} navigationTree={itemsInPrimary} handleItemClick={handleItemClick} />
           )}
@@ -191,7 +181,14 @@ export const NavigationWebApp = (props: NavigationPanelProps) => {
       </aside>
 
       <main className={css(openCloseSecondaryPanel(openSubmenu.length > 0 || selectedUtility != ''))}>
-        {/* {isExpanded && <div className={css(navTopUtilitiesStyles)}>{navigationUtilitiesMenu}</div>} */}
+        { isMenuOpen && <NavigationUtilitiesListComponent
+            isExpanded={isExpanded}
+            navigationUtilitiesList={navigationUtilitiesList}
+            selectedUtility={selectedUtility}
+            setSelectedUtility={setSelectedUtility}
+            ref={submenuRef}
+          />
+        }
 
         <div
           className={css(navigationSecondaryPanelStyles(openSubmenu.length > 0 || selectedUtility != ''))}

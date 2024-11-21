@@ -30,6 +30,11 @@ export const Layout = ({ ...args }: WebAppsHeaderProps) => {
   const [selectedLanguage, setSelectedLanguage] = useState<LanguageType>(languages[0]);
   const [selectedUserAction, setSelectedUserAction] = useState<UserActionType>(userActions[0]);
   const [selectedApp, setSelectedApp] = useState<AppType>(userActions[0]);
+  const [navigationUtilitiesList, setNavigationUtilitiesList] = useState([
+    { icon: 'person', label: 'User', name: 'user_utility' },
+    { icon: '', label: 'Language', name: 'language_utility' },
+    { icon: 'apps', label: 'Apps', name: 'apps_utility' },
+  ]);
 
   const handleLanguageSelection = (language: LanguageType) => {
     console.log(language);
@@ -77,12 +82,13 @@ export const Layout = ({ ...args }: WebAppsHeaderProps) => {
         Utilities Panel is {!isUtilitiesPanelOpen && 'NOT'} open · &nbsp;
       Utility: {selectedUtility} */}
       <NavigationWebApp
+      selectedLanguageLabel={selectedLanguage.shortLabel}
         isMenuOpen={isMenuOpen}
         toggleMenu={toggleMenuFromSidebar}
         navigation={navigation}
         navigationUtilitiesList={[
-          { icon: 'user', label: 'User', name: 'user_utility' },
-          { icon: 'language', label: 'Language', name: 'language_utility' },
+          { icon: 'person', label: 'User', name: 'user_utility' },
+          { icon: '', label: 'Language', name: 'language_utility' },
           { icon: 'apps', label: 'Apps', name: 'apps_utility' },
         ]}
         navigationUtilitiesContent={[

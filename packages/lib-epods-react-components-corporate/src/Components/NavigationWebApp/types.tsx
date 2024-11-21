@@ -2,6 +2,7 @@ import React from 'react';
 import { NavigationItemType } from '../NavigationItem/types';
 
 export type NavigationPanelProps = {
+  selectedLanguageLabel: string;
   isMenuOpen: boolean;
   toggleMenu: (e) => void;
   // isExpanded?: boolean;
@@ -16,11 +17,12 @@ export type NavigationPanelProps = {
   // resetSelectedUtility?: () => void;
 } & React.ComponentPropsWithRef<'div'>;
 
-type UtilitiesListItem = {
+export type UtilitiesListItem = {
   icon: string;
   label: string;
   name: string;
 };
+
 type UtilitiesContent = {
   utilityName: string;
   utilityContent: () => React.JSX.Element;
