@@ -202,7 +202,7 @@ export const NavigationWebApp = (props: NavigationPanelProps) => {
               submenu={openSubmenu}
               handleItemClick={handleItemClick}
               handleBackClick={handleBackClick}
-              showBackButton={isUtilitiesPanelOpen ? true : !isSubmenuLevelOne}
+              showBackButton={isMobile ? true : !isSubmenuLevelOne}
             />
           )}
           {selectedUtility !== '' && (
