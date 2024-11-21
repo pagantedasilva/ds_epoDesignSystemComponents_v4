@@ -1,7 +1,7 @@
 import { DndContext, useDraggable } from '@dnd-kit/core';
 import { Coordinates } from '@dnd-kit/utilities';
 import { mergeOverrides } from 'baseui';
-import { Modal } from 'baseui/modal';
+import { Modal, CLOSE_SOURCE } from 'baseui/modal';
 import React, { useCallback, useMemo, useRef, useState } from 'react';
 import { styled, useStyletron } from '../../Themes';
 import { MIcon } from '../Icon';
@@ -84,7 +84,11 @@ const DialogComponent = React.forwardRef((props: IDummyProps & { top: number; le
   );
 
   const handleClose = (args: { closeSource?: any }) => {
-    if (!nonModal && onClose) onClose(args.closeSource);
+    if (onClose) {
+      if (!nonModal || args.closeSource !== CLOSE_SOURCE.backdrop) {
+        onClose(args.closeSource);
+      }
+    }
   };
 
   const Header = () => (
