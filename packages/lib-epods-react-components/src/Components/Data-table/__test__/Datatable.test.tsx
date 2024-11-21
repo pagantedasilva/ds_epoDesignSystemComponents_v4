@@ -14,7 +14,7 @@ import { Badge } from '../../Badge';
 import { BaseProvider } from '../../../Themes';
 import { Theme } from '../../../Themes/themeProvider/ThemeProvider';
 
-const DataTableComponent = () => {
+const DataTableComponent = (props) => {
   const onChange = jest.fn((event: any) => event.value);
   const onSelectionChange = jest.fn((event: any) => event.value);
 
@@ -69,6 +69,7 @@ const DataTableComponent = () => {
       emptyMessage="No records found."
       onSelectionChange={onSelectionChange}
       reorderableColumns
+      {...props}
     >
       <Column rowReorder style={{ width: '0em' }} />
       <Column
@@ -144,7 +145,7 @@ const DataTableComponent = () => {
 describe('Datatable component', () => {
   const DatatableWithThemeDefault = wrappedWithTheme(
     <BaseProvider theme={Theme}>
-      <DataTableComponent data-testid="epo-datatable" />
+      <DataTableComponent />
     </BaseProvider>
   );
 
@@ -163,5 +164,15 @@ describe('Datatable component', () => {
     expect(screen.queryAllByText('Downloads text')[0]).toBeInTheDocument();
     expect(screen.getByText('Desktop text')).toBeInTheDocument();
     expect(screen.queryAllByText('Tag 4')[0]).toBeInTheDocument();
+  });
+  
+  test('should add p-datatable-header-compact class', () => {
+     const DataTableWitCompactHeaderMode = wrappedWithTheme(
+       <DataTableComponent compactHeader={true} />
+     );
+    render(<DataTableWitCompactHeaderMode />);
+    expect(
+      screen.getByTestId('epo-data-table').getElementsByClassName('p-datatable-header-compact')[0]
+    ).toBeInTheDocument();
   });
 });

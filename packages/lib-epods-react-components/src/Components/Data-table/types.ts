@@ -92,6 +92,10 @@ export interface ISharedOwnProps {
    * @defaultValue false
    */
   compactHeader?: boolean;
+  /**
+   * Unique identifier for test purposes.
+   */
+  testId?: string;
 }
 
 export interface ISharedExternalProps {

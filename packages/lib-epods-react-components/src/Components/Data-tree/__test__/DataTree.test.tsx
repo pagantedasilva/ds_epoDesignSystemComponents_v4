@@ -76,6 +76,7 @@ const DataTreeComponent = (props: any) => {
       emptyMessage="No records found."
       selectionMode="checkbox"
       onSelectionChange={onSelectionChange}
+      compactHeader={props.compactHeader}
     >
       <Column
         field="text"
@@ -262,5 +263,15 @@ describe('DataTree component', () => {
       fireEvent.click(await screen.findByLabelText('Next'));
     });
     expect(await screen.findByText('2 of 2', { selector: "span[class='p-paginator-current']" })).toBeInTheDocument();
+  });
+
+  test('should add p-treetable-header-compact class', () => {
+    const DataTreeWithTheme = wrappedWithTheme(
+      <DataTreeComponent testId={`${testId}-compactHeader`} compactHeader={true} />
+    );
+    render(<DataTreeWithTheme />);
+    expect(
+      screen.getByTestId('epo-data-tree-compactHeader').getElementsByClassName('p-treetable-header-compact')[0]
+    ).toBeInTheDocument();
   });
 });

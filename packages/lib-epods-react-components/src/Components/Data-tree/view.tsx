@@ -28,7 +28,7 @@ export const View = (props: IDummyProps) => {
 
   const _headerAlignment = 'p-treetable-header-' + verticalHeaderAlignment;
   const _cellAligment = 'p-treetable-cell-' + verticalCellAligment;
-  const _compactHeader = compactHeader ? 'p-treetable-header-compact' : '';
+  const _compactHeader = compactHeader ? ' p-treetable-header-compact' : '';
 
   return (
     <div
@@ -40,7 +40,7 @@ export const View = (props: IDummyProps) => {
       <TreeTable
         ref={rootref}
         {...rest}
-        className={`${props.className} ${_stripped} ${_bordered} ${_size} ${_headerAlignment} ${_cellAligment} ${_compactHeader}`}
+        className={`${props.className} ${_stripped} ${_bordered} ${_size} ${_headerAlignment} ${_cellAligment}${_compactHeader}`}
       ></TreeTable>
     </div>
   );

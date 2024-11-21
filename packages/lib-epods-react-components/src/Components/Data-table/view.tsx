@@ -17,6 +17,7 @@ export const View = (props: IDummyProps) => {
     rootClassName,
     onAllRowsSelect,
     compactHeader = false,
+    testId = 'epo-data-table',
     ...rest
   } = props;
   const _stripped = stripped ? 'p-datatable-striped ' : '';
@@ -33,7 +34,7 @@ export const View = (props: IDummyProps) => {
 
   const _cellAligment = 'p-datatable-cell-' + verticalCellAligment;
 
-  const _compactHeader = compactHeader ? 'p-datatable-header-compact' : '';
+  const _compactHeader = compactHeader ? 'p-datatable-header-compact ' : '';
 
   const feedbackEmptyMessage = (
     <div style={{ display: 'inline-flex' }}>
@@ -43,6 +44,7 @@ export const View = (props: IDummyProps) => {
 
   return (
     <div
+      data-testid={testId}
       data-epo={`epo-data-table-${meta.version}`}
       {...{ part: `epo-data-table-${meta.version}` }}
       className={`epo-data-table-${meta.version} ${rootClassName}`}
@@ -51,7 +53,7 @@ export const View = (props: IDummyProps) => {
         ref={rootref}
         value={value || []}
         {...rest}
-        className={`${_stripped} ${_bordered} ${_size} ${_headerAligment} ${_cellAligment} ${_compactHeader} ${props.className}`}
+        className={`${_stripped} ${_bordered} ${_size} ${_headerAligment} ${_cellAligment} ${_compactHeader}${props.className}`}
         emptyMessage={typeof emptyMessage === 'string' ? feedbackEmptyMessage : emptyMessage}
         onAllRowsSelect={onAllRowsSelect}
       ></DataTable>
