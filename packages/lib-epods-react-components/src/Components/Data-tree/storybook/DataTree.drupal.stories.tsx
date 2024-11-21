@@ -169,6 +169,8 @@ export const Paginator = () => {
       globalFilter={globalFilter1}
       header={header1}
       selectionMode="checkbox"
+      compactHeader={true}
+      sortMode="multiple"
       onSelectionChange={(e: any) => setSelectedNodeKeys1(e.value)}
       paginator
       rowsPerPage={3}
@@ -390,6 +392,16 @@ export const Sort = () => {
         <Column field="type" header="Type" sortable></Column>
       </DataTree>
     </>
+  );
+};
+
+export const CompactHeader = () => {
+  return (
+    <DataTree value={folderStructureData} compactHeader={true} sortMode='multiple'>
+      <Column field="name" header="Name" expander sortable></Column>
+      <Column field="size" header="Size" sortable></Column>
+      <Column field="type" header="Type" sortable></Column>
+    </DataTree>
   );
 };
 

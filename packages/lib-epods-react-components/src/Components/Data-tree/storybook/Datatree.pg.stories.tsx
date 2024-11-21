@@ -157,6 +157,11 @@ export default {
       table: { category: 'Custom properties' },
       control: { type: 'select', options: ['bottom', 'middle', 'top'], defaultValue: 'middle' },
     },
+    compactHeader: {
+      table: { category: 'Custom properties' },
+      type: 'boolean',
+      defaultValue: false,
+    },
   },
   parameters: {
     epo: 'drupal-playground',
@@ -186,6 +191,7 @@ export const PlaygroundLite = ({
   rowsPerPage,
   alwaysShowPaginator,
   paginator,
+  compactHeader,
 }: any) => {
   const [globalFilter1, setGlobalFilter1] = useState(null);
 
@@ -257,6 +263,7 @@ export const PlaygroundLite = ({
       verticalHeaderAlignment={verticalHeaderAlignment}
       verticalCellAligment={verticalCellAligment}
       size={size}
+      compactHeader={compactHeader}
     >
       <Column
         field="title"
