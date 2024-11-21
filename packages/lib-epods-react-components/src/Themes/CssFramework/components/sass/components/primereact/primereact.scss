@@ -1211,6 +1211,19 @@ input.p-dropdown-label {
 	user-select: none;
 }
 
+/* Compact header */
+.p-treetable.p-treetable-header-compact .p-treetable-thead > tr > th.p-sortable-column {
+	:not(.p-column-title, .p-column-title *) {
+		visibility: hidden;
+	}
+
+	&:hover {
+		:not(.p-column-title, .p-column-title *) {
+			visibility: visible;
+		}
+	}
+}
+
 .p-treetable-auto-layout > .p-treetable-wrapper {
 	overflow-x: auto;
 }
