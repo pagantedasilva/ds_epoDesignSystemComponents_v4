@@ -7,43 +7,41 @@ import { ArrowDirection, FocusManager } from '@epo/epods-react-components/lib/Li
 import { backButtonStyle, navigationSecondaryPanelStyles, openCloseSecondaryPanel } from '../../../styles';
 
 export const AppSelector = (args) => {
-    const {
-        apps,
-        handleAppSelection,
-        selectedApp,
-        handleUtilitySelection,
-        // handleBackClick, 
-        // showBackButton, 
-        // previousActiveItem
-    } = args;
+  const {
+    apps,
+    handleAppSelection,
+    selectedApp,
+    handleUtilitySelection,
+    // handleBackClick,
+    // showBackButton,
+    // previousActiveItem
+  } = args;
 
-    const navigableItems = ['back', ...apps];
+  const navigableItems = ['back', ...apps];
 
-    const { handleKeyDown, parentRef, focusFirst } = useSimpleFocusManager({
-        // const { handleKeyDown: baseHandleKeyDown, parentRef, focusFirst } = useSimpleFocusManager({ 
-        xaxisarrows: false,
-        onEnter: (index) => {
-            const actualIndex = index - 1;
-            if (index === 0) {
-                // handleBackClick();
-            } else {
-                // handleItemClick(languages[actualIndex]);
-            }
-        }
-    });
+  const { handleKeyDown, parentRef, focusFirst } = useSimpleFocusManager({
+    // const { handleKeyDown: baseHandleKeyDown, parentRef, focusFirst } = useSimpleFocusManager({
+    xaxisarrows: false,
+    onEnter: (index) => {
+      const actualIndex = index - 1;
+      if (index === 0) {
+        // handleBackClick();
+      } else {
+        // handleItemClick(languages[actualIndex]);
+      }
+    },
+  });
 
-    React.useEffect(() => {
-        if (navigableItems.length > 0) {
-            focusFirst()
-        }
-    }, [])
+  React.useEffect(() => {
+    if (navigableItems.length > 0) {
+      focusFirst();
+    }
+  }, []);
 
-    const [css]: any = useStyletron();
-    return (
-        <div
-            ref={parentRef}
-            className={css(backButtonStyle())}>
-            <NavigationItem
+  const [css]: any = useStyletron();
+  return (
+    <div ref={parentRef} className={css(backButtonStyle())}>
+      {/* <NavigationItem
                 isCard={false}
                 icon="arrow_back"
                 isExpanded
@@ -55,25 +53,25 @@ export const AppSelector = (args) => {
                 handleClick={()=> handleUtilitySelection('')}
             >
                 Back to navigation
-            </NavigationItem>
-            <div className={css({ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '10px' })}>
-                {apps.map((item, index) => (
-                    <NavigationItem
-                        isCard={true}
-                        key={index}
-                        isExpanded={true}
-                        icon={item.icon}
-                        handleClick={() => handleAppSelection(item)}
-                        onKeyDown={(e) => {
-                            handleKeyDown(e, index + 1);
-                        }}
-                        data-kb-key={index + 1}
-                        item={item}
-                    >
-                        {item.label}
-                    </NavigationItem>
-                ))}
-            </div>
-        </div>
-    );
+            </NavigationItem> */}
+      <div className={css({ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '10px' })}>
+        {apps.map((item, index) => (
+          <NavigationItem
+            isCard={true}
+            key={index}
+            isExpanded={true}
+            icon={item.icon}
+            handleClick={() => handleAppSelection(item)}
+            onKeyDown={(e) => {
+              handleKeyDown(e, index + 1);
+            }}
+            data-kb-key={index + 1}
+            item={item}
+          >
+            {item.label}
+          </NavigationItem>
+        ))}
+      </div>
+    </div>
+  );
 };

@@ -26,38 +26,26 @@ export default {
 export const Layout = ({ ...args }: WebAppsHeaderProps) => {
   const [isMenuOpen, setIsMenuOpen] = useState<boolean>(false);
 
-  const [selectedUtility, setSelectedUtility] = useState<string>('');
+  // const [selectedUtility, setSelectedUtility] = useState<string>('');
   const [selectedLanguage, setSelectedLanguage] = useState<LanguageType>(languages[0]);
   const [selectedUserAction, setSelectedUserAction] = useState<UserActionType>(userActions[0]);
   const [selectedApp, setSelectedApp] = useState<AppType>(userActions[0]);
 
-  const handleUtilitySelection = (utility: string) => {
-    console.log(utility);
-    if (selectedUtility != utility) {
-      setSelectedUtility(utility);
-    } else {
-      setSelectedUtility('');
-    }
-  };
-
   const handleLanguageSelection = (language: LanguageType) => {
     console.log(language);
     setSelectedLanguage(language);
-    setSelectedUtility('');
     // setIsExpanded(false);
   };
 
   const handleUserActionSelection = (userAction: UserActionType) => {
     console.log(userAction);
     setSelectedUserAction(userAction);
-    setSelectedUtility('');
     // setIsExpanded(false);
   };
 
   const handleAppSelection = (app: AppType) => {
     console.log(app);
     setSelectedApp(app);
-    setSelectedUtility('');
     // setIsExpanded(false);
   };
 
@@ -92,39 +80,41 @@ export const Layout = ({ ...args }: WebAppsHeaderProps) => {
         isMenuOpen={isMenuOpen}
         toggleMenu={toggleMenuFromSidebar}
         navigation={navigation}
-        navigationUtilitiesMenu={
-          <NavigationUtilitiesMenu
-            selectedUtility={selectedUtility}
-            handleUtilitySelection={handleUtilitySelection}
-            selectedLanguage={selectedLanguage}
-          />
-        }
-        navigationUtilitiesContent={
-          selectedUtility === 'user_utility' ? (
-            <UserActionSelector
-              userActions={userActions}
-              handleUserActionSelection={handleUserActionSelection}
-              selectedUserAction={selectedUserAction}
-              handleUtilitySelection={handleUtilitySelection}
-            />
-          ) : selectedUtility === 'language_utility' ? (
-            <LanguageSelector
-              languages={languages}
-              handleLanguageSelection={handleLanguageSelection}
-              selectedLanguage={selectedLanguage}
-              handleUtilitySelection={handleUtilitySelection}
-            />
-          ) : selectedUtility === 'apps_utility' ? (
-            <AppSelector
-              apps={apps}
-              handleAppSelection={handleAppSelection}
-              selectedApp={selectedApp}
-              handleUtilitySelection={handleUtilitySelection}
-            />
-          ) : null
-        }
-        selectedUtility={selectedUtility}
-        resetSelectedUtility={() => setSelectedUtility('')}
+        navigationUtilitiesList={[
+          { icon: 'user', label: 'User', name: 'user_utility' },
+          { icon: 'language', label: 'Language', name: 'language_utility' },
+          { icon: 'apps', label: 'Apps', name: 'apps_utility' },
+        ]}
+        navigationUtilitiesContent={[
+          {
+            utilityName: 'user_utility',
+            utilityContent: () => (
+              <UserActionSelector
+                userActions={userActions}
+                handleUserActionSelection={handleUserActionSelection}
+                selectedUserAction={selectedUserAction}
+              />
+            ),
+          },
+          {
+            utilityName: 'language_utility',
+            utilityContent: () => (
+              <LanguageSelector
+                languages={languages}
+                handleLanguageSelection={handleLanguageSelection}
+                selectedLanguage={selectedLanguage}
+              />
+            ),
+          },
+          {
+            utilityName: 'apps_utility',
+            utilityContent: () => (
+              <AppSelector apps={apps} handleAppSelection={handleAppSelection} selectedApp={selectedApp} />
+            ),
+          },
+        ]}
+        // selectedUtility={selectedUtility}
+        // resetSelectedUtility={() => setSelectedUtility('')}
       />
     </div>
   );

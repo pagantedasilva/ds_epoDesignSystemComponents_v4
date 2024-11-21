@@ -1,3 +1,4 @@
+import React from 'react';
 import { NavigationItemType } from '../NavigationItem/types';
 
 export type NavigationPanelProps = {
@@ -9,11 +10,21 @@ export type NavigationPanelProps = {
   // contract: () => void;
   navigation?: NavigationItemType[];
   languages?: NavigationItemType[];
-  navigationUtilitiesMenu?: React.ReactNode;
-  navigationUtilitiesContent?: React.ReactNode;
-  selectedUtility?: string;
-  resetSelectedUtility?: () => void;
+  navigationUtilitiesList?: UtilitiesListItem[];
+  navigationUtilitiesContent?: UtilitiesContent[];
+  // selectedUtility?: string;
+  // resetSelectedUtility?: () => void;
 } & React.ComponentPropsWithRef<'div'>;
+
+type UtilitiesListItem = {
+  icon: string;
+  label: string;
+  name: string;
+};
+type UtilitiesContent = {
+  utilityName: string;
+  utilityContent: () => React.JSX.Element;
+};
 
 export type LinkedListItemType = {
   id: string;

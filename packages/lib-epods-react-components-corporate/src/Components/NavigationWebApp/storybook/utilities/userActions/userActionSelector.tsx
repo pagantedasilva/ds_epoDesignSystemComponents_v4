@@ -12,15 +12,15 @@ export const UserActionSelector = (args) => {
     handleUserActionSelection,
     selectedUserAction,
     handleUtilitySelection,
-    // handleBackClick, 
-    // showBackButton, 
+    // handleBackClick,
+    // showBackButton,
     // previousActiveItem
   } = args;
 
   const navigableItems = ['back', ...userActions];
 
   const { handleKeyDown, parentRef, focusFirst } = useSimpleFocusManager({
-    // const { handleKeyDown: baseHandleKeyDown, parentRef, focusFirst } = useSimpleFocusManager({ 
+    // const { handleKeyDown: baseHandleKeyDown, parentRef, focusFirst } = useSimpleFocusManager({
     xaxisarrows: false,
     onEnter: (index) => {
       const actualIndex = index - 1;
@@ -29,21 +29,19 @@ export const UserActionSelector = (args) => {
       } else {
         // handleItemClick(languages[actualIndex]);
       }
-    }
+    },
   });
 
   React.useEffect(() => {
     if (navigableItems.length > 0) {
-      focusFirst()
+      focusFirst();
     }
-  }, [])
+  }, []);
 
   const [css]: any = useStyletron();
   return (
-      <div
-        ref={parentRef}
-        className={css(backButtonStyle())}>
-        <NavigationItem
+    <div ref={parentRef} className={css(backButtonStyle())}>
+      {/* <NavigationItem
         isCard={false}
           icon="arrow_back"
           isExpanded
@@ -55,23 +53,23 @@ export const UserActionSelector = (args) => {
           handleClick={()=> handleUtilitySelection('')}
         >
           Back to navigation
-        </NavigationItem>
-        {userActions.map((item, index) => (
-          <NavigationItem
+        </NavigationItem> */}
+      {userActions.map((item, index) => (
+        <NavigationItem
           isCard={false}
-            key={index}
-            isExpanded={true}
-            icon={item.icon}
-            handleClick={() => handleUserActionSelection(item)}
-            onKeyDown={(e) => {
-              handleKeyDown(e, index + 1);
-            }}
-            data-kb-key={index + 1}
-            item={item}
-          >
-            {item.label}
-          </NavigationItem>
-        ))}
-      </div>
+          key={index}
+          isExpanded={true}
+          icon={item.icon}
+          handleClick={() => handleUserActionSelection(item)}
+          onKeyDown={(e) => {
+            handleKeyDown(e, index + 1);
+          }}
+          data-kb-key={index + 1}
+          item={item}
+        >
+          {item.label}
+        </NavigationItem>
+      ))}
+    </div>
   );
 };

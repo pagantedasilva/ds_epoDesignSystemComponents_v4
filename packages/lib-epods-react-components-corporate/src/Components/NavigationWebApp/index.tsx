@@ -9,25 +9,22 @@ import {
   navigationSecondaryPanelStyles,
   openCloseSecondaryPanel,
   navTopUtilitiesStyles,
+  navigationUtilitiesMenuButton,
 } from './styles';
+import { Button } from '../Button';
+import { NavigationItem } from '../NavigationItem';
 
 export const NavigationWebApp = (props: NavigationPanelProps) => {
-  const {
-    isMenuOpen,
-    toggleMenu,
-    navigation = [],
-    languages = [],
-    navigationUtilitiesMenu,
-    navigationUtilitiesContent,
-    selectedUtility,
-    resetSelectedUtility,
-  } = props;
+  const { isMenuOpen, toggleMenu, navigation = [], navigationUtilitiesList, navigationUtilitiesContent } = props;
+
+  const [css] = useStyletron();
 
   const linkedList: LinkedListItemType[] = convertToLinkedList(navigation);
 
   const utilitiesMenuRef = useRef<HTMLDivElement | null>(null);
   const submenuRef = useRef<HTMLDivElement | null>(null);
 
+  const [selectedUtility, setSelectedUtility] = useState('');
   const [itemsInPrimary, setItemsInPrimary] = useState(linkedList.filter((item) => item.parent === ''));
   const [openSubmenu, setOpenSubmenu] = useState<LinkedListItemType[]>([]);
   const [oldOpenSubmenu, setOldOpenSubmenu] = useState<LinkedListItemType[]>([]);
@@ -60,10 +57,14 @@ export const NavigationWebApp = (props: NavigationPanelProps) => {
 
   useEffect(() => {
     window.addEventListener('resize', handleResize);
-    handleResize();
+    // handleResize();
+
+    setIsMobileMenuOpen(false);
     if (isMobile) {
-      setIsMobileMenuOpen(false);
       toggleMenu(false);
+    } else {
+      setIsExpanded(!!openSubmenu);
+      toggleMenu(!!openSubmenu);
     }
 
     return () => {
@@ -81,15 +82,20 @@ export const NavigationWebApp = (props: NavigationPanelProps) => {
   }, []);
 
   const handleItemClick = (item: LinkedListItemType) => {
-    setIsUtilitiesPanelOpen(false);
-    if (item.children && Array.isArray(item.children) && item.children.length > 0) {
+    if (item.children?.length > 0) {
       const children = linkedList.filter((linkedItem) => linkedItem.parent === item.id);
       setOpenSubmenu(children);
       setOldOpenSubmenu(openSubmenu);
-      setIsSubmenuLevelOne(!item.id.includes('.')); //
+      setIsSubmenuLevelOne(!item.id.includes('.'));
+    } else if (isMobile) {
+      setIsUtilitiesPanelOpen(false);
+      setIsMobileMenuOpen(false);
+      setIsExpanded(false);
+      toggleMenu(false);
     } else {
       setOpenSubmenu([]);
       setIsExpanded(false);
+      toggleMenu(false);
     }
 
     if (!item.id.includes('.'))
@@ -122,15 +128,12 @@ export const NavigationWebApp = (props: NavigationPanelProps) => {
 
   const handleClickOutside = (event: MouseEvent) => {
     if (
-      (utilitiesMenuRef.current && !utilitiesMenuRef.current.contains(event.target as Node)) ||
-      (submenuRef.current && !submenuRef.current.contains(event.target as Node))
+      !utilitiesMenuRef?.current?.contains(event.target as Node) &&
+      !submenuRef?.current?.contains(event.target as Node)
     ) {
       setOpenSubmenu([]);
       setIsSubmenuLevelOne(true);
       setIsUtilitiesPanelOpen(false);
-      if (resetSelectedUtility) {
-        resetSelectedUtility();
-      }
     }
   };
 
@@ -142,10 +145,6 @@ export const NavigationWebApp = (props: NavigationPanelProps) => {
   }, [openSubmenu, itemsInPrimary]);
 
   const handleEscapeKey = (event: KeyboardEvent) => {
-    if (resetSelectedUtility) {
-      resetSelectedUtility();
-    }
-
     if (event.key === 'Escape' && openSubmenu.length > 0) {
       setOpenSubmenu([]);
       setIsSubmenuLevelOne(true);
@@ -162,14 +161,27 @@ export const NavigationWebApp = (props: NavigationPanelProps) => {
     }
   };
 
-  const [css] = useStyletron();
   return (
     <div className="flex-grow-1 d-flex">
       <aside className="d-flex position-relative">
         <div className={css(navigationPrimaryPanelStyles(isMobileMenuOpen, isExpanded, openSubmenu))}>
           {isExpanded && (
             <div className={css(navTopUtilitiesStyles)} ref={utilitiesMenuRef}>
-              {navigationUtilitiesMenu}
+              {navigationUtilitiesList?.map((item) => {
+                return (
+                  <Button
+                    key={`utilities_list_button_${item.name}`}
+                    aria-label={`${item.label} button`}
+                    shape="round"
+                    theme="minimal-inverted"
+                    onClick={() => {
+                      setSelectedUtility(item.name);
+                    }}
+                    iconBefore={item.icon}
+                    className={css(navigationUtilitiesMenuButton(selectedUtility === item.name))}
+                  />
+                );
+              })}
             </div>
           )}
           {selectedUtility == '' && (
@@ -178,10 +190,13 @@ export const NavigationWebApp = (props: NavigationPanelProps) => {
         </div>
       </aside>
 
-      <main className={css(openCloseSecondaryPanel(openSubmenu.length > 0))}>
-        {isExpanded && <div className={css(navTopUtilitiesStyles)}>{navigationUtilitiesMenu}</div>}
+      <main className={css(openCloseSecondaryPanel(openSubmenu.length > 0 || selectedUtility != ''))}>
+        {/* {isExpanded && <div className={css(navTopUtilitiesStyles)}>{navigationUtilitiesMenu}</div>} */}
 
-        <div className={css(navigationSecondaryPanelStyles(openSubmenu.length > 0))} ref={submenuRef}>
+        <div
+          className={css(navigationSecondaryPanelStyles(openSubmenu.length > 0 || selectedUtility != ''))}
+          ref={submenuRef}
+        >
           {selectedUtility == '' && (
             <SecondaryPanel
               submenu={openSubmenu}
@@ -190,7 +205,24 @@ export const NavigationWebApp = (props: NavigationPanelProps) => {
               showBackButton={isUtilitiesPanelOpen ? true : !isSubmenuLevelOne}
             />
           )}
-          {selectedUtility != '' && navigationUtilitiesContent}
+          {selectedUtility !== '' && (
+            <>
+              <NavigationItem
+                isCard={false}
+                icon="arrow_back"
+                isExpanded
+                theme="secondary"
+                // onKeyDown={(e) => {
+                //   handleKeyDown(e, 0, navigableItems.length);
+                // }}
+                data-kb-key={0}
+                handleClick={() => setSelectedUtility('')}
+              >
+                Back to navigation
+              </NavigationItem>
+              {navigationUtilitiesContent?.find((item) => item.utilityName === selectedUtility)?.utilityContent?.()}
+            </>
+          )}
         </div>
       </main>
     </div>
