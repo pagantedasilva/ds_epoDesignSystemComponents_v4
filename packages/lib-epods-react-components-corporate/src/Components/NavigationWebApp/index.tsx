@@ -10,6 +10,7 @@ import {
   openCloseSecondaryPanel,
   navTopUtilitiesStyles,
   navigationUtilitiesMenuButton,
+  navigationWrapper,
 } from './styles';
 import { Button } from '../Button';
 import { NavigationItem } from '../NavigationItem';
@@ -129,7 +130,7 @@ export const NavigationWebApp = (props: NavigationPanelProps) => {
 
   const handleClickOutside = (event: MouseEvent) => {
     if (
-      !utilitiesMenuRef?.current?.contains(event.target as Node) &&
+      // !utilitiesMenuRef?.current?.contains(event.target as Node) ||
       !submenuRef?.current?.contains(event.target as Node)
     ) {
       setOpenSubmenu([]);
@@ -163,7 +164,7 @@ export const NavigationWebApp = (props: NavigationPanelProps) => {
   };
 
   return (
-    <div className="flex-grow-1 d-flex">
+    <div className={css(navigationWrapper)} ref={submenuRef}>
       <aside className="d-flex position-relative">
         <div className={css(navigationPrimaryPanelStyles(isMobileMenuOpen, isExpanded, openSubmenu))}>
           { isMobile && <NavigationUtilitiesListComponent
@@ -171,7 +172,7 @@ export const NavigationWebApp = (props: NavigationPanelProps) => {
           navigationUtilitiesList={navigationUtilitiesList}
           selectedUtility={selectedUtility}
           setSelectedUtility={setSelectedUtility}
-          ref={submenuRef}
+          // ref={submenuRef}
           />}
           {selectedUtility == '' && (
             <PrimaryPanel isExpanded={isExpanded} navigationTree={itemsInPrimary} handleItemClick={handleItemClick} />
@@ -185,13 +186,13 @@ export const NavigationWebApp = (props: NavigationPanelProps) => {
             navigationUtilitiesList={navigationUtilitiesList}
             selectedUtility={selectedUtility}
             setSelectedUtility={setSelectedUtility}
-            ref={submenuRef}
+            // ref={utilitiesMenuRef}
           />
         }
 
         <div
           className={css(navigationSecondaryPanelStyles(openSubmenu.length > 0 || selectedUtility != ''))}
-          ref={submenuRef}
+          // ref={submenuRef}
         >
           {selectedUtility == '' && (
             <SecondaryPanel

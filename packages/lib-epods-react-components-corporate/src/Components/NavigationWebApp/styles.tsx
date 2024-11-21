@@ -62,7 +62,7 @@ export const navigationSecondaryPanelStyles = (openSubmenu) => {
 
 export const openCloseSecondaryPanel = (value) => {
   return {
-    flexGrow: 1,
+    flexGrow: 0,
     opacity: value ? 1 : 0,
     transition: 'opacity 1s ease'
   }
@@ -113,4 +113,10 @@ export const navigationUtilitiesMenuButton = (isActive) => {
   return {
     backgroundColor: isActive ? 'var(--epods--color-corporate-cool-grey-35)' : 'unset'
   } as StyleObject
+}
+
+export const navigationWrapper =  {
+  display: 'flex',
+  height: '100vh',
+  width: 'fit-content',
 }
