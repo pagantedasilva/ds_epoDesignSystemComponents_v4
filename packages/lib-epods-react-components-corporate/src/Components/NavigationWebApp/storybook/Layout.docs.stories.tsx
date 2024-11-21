@@ -88,7 +88,7 @@ export const Layout = ({ ...args }: WebAppsHeaderProps) => {
         navigation={navigation}
         navigationUtilitiesList={[
           { icon: 'person', label: 'User', name: 'user_utility' },
-          { icon: '', label: 'Language', name: 'language_utility' },
+          { icon: '', label: 'Language', name: 'language_utility', selectedLanguageShortLabel: selectedLanguage.shortLabel },
           { icon: 'apps', label: 'Apps', name: 'apps_utility' },
         ]}
         navigationUtilitiesContent={[

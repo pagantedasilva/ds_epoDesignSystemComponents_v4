@@ -166,14 +166,13 @@ export const NavigationWebApp = (props: NavigationPanelProps) => {
     <div className="flex-grow-1 d-flex">
       <aside className="d-flex position-relative">
         <div className={css(navigationPrimaryPanelStyles(isMobileMenuOpen, isExpanded, openSubmenu))}>
-          <NavigationUtilitiesListComponent
-          selectedLanguageLabel={selectedLanguageLabel}
+          { isMobile && <NavigationUtilitiesListComponent
           isExpanded={isExpanded}
           navigationUtilitiesList={navigationUtilitiesList}
           selectedUtility={selectedUtility}
           setSelectedUtility={setSelectedUtility}
           ref={submenuRef}
-          />
+          />}
           {selectedUtility == '' && (
             <PrimaryPanel isExpanded={isExpanded} navigationTree={itemsInPrimary} handleItemClick={handleItemClick} />
           )}
@@ -181,8 +180,7 @@ export const NavigationWebApp = (props: NavigationPanelProps) => {
       </aside>
 
       <main className={css(openCloseSecondaryPanel(openSubmenu.length > 0 || selectedUtility != ''))}>
-        { isMenuOpen && <NavigationUtilitiesListComponent
-          selectedLanguageLabel={selectedLanguageLabel}
+        { isMobile && <NavigationUtilitiesListComponent
             isExpanded={isExpanded}
             navigationUtilitiesList={navigationUtilitiesList}
             selectedUtility={selectedUtility}

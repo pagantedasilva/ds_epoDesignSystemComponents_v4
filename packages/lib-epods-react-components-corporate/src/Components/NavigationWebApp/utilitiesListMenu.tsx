@@ -9,7 +9,6 @@ import {
 import { Button } from '../Button';
 
 type UtilitiesListMenuProps = {
-  selectedLanguageLabel: string;
   isExpanded: boolean;
   navigationUtilitiesList?: UtilitiesListItem[];
   selectedUtility: string;
@@ -18,7 +17,7 @@ type UtilitiesListMenuProps = {
 
 export const NavigationUtilitiesListComponent = forwardRef<HTMLDivElement, UtilitiesListMenuProps>((props: UtilitiesListMenuProps, ref) => {
 
-  const { selectedLanguageLabel, isExpanded, navigationUtilitiesList, selectedUtility, setSelectedUtility } = props;
+  const { isExpanded, navigationUtilitiesList, selectedUtility, setSelectedUtility } = props;
 
   const [css] = useStyletron();
 
@@ -39,7 +38,7 @@ export const NavigationUtilitiesListComponent = forwardRef<HTMLDivElement, Utili
                 iconBefore={item.icon}
                 className={css(navigationUtilitiesMenuButton(selectedUtility === item.name))}
               >
-              {item.icon === '' && (selectedLanguageLabel || 'EN')}
+              {item.icon === '' && item.selectedLanguageShortLabel}
               </Button>
             );
           })}

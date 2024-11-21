@@ -21,6 +21,7 @@ export type UtilitiesListItem = {
   icon: string;
   label: string;
   name: string;
+  selectedLanguageShortLabel?: string;
 };
 
 type UtilitiesContent = {
