@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Dialog, DialogProps, DialogFooter } from '..';
+import { Dialog, DialogFooter } from '..';
 import { Button } from '../../Button';
 import { Primary } from '@storybook/addon-docs/blocks';
 import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
@@ -20,7 +20,7 @@ export default {
   },
 };
 
-export const Example = ({ header = 'Lorem ipsum dolor sit amet', ...args }: DialogProps) => {
+export const Example = () => {
   const [isOpen, setIsOpen] = useState(false);
   return (
     <>
@@ -34,8 +34,7 @@ export const Example = ({ header = 'Lorem ipsum dolor sit amet', ...args }: Dial
           console.log('clcik on cross');
           setIsOpen(false);
         }}
-        header="Lorem ipsum dolor sit amet"
-        {...args}
+        header="Dialog header title"
       >
         <Paragraph>
           Lorem ipsum dolor sit amet, consectetur adipiscing elit. Consequat nisi nunc turpis dictumst aliquet.
