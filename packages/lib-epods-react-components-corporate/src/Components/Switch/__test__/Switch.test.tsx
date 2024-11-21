@@ -1,6 +1,5 @@
 import React from 'react';
-import { render, getByLabelText, cleanup } from '@testing-library/react';
-import userEvent from '@testing-library/user-event';
+import { render, getByLabelText, cleanup, fireEvent } from '@testing-library/react';
 import { axe, toHaveNoViolations } from 'jest-axe';
 
 import { wrappedWithTheme } from '../../../Utilities/test/test-utils';
@@ -48,7 +47,7 @@ describe('Switch component', () => {
     const switchTest = getByTestId('epo-switch-state');
 
     expect(getByLabelText(switchTest, 'toggle')).toHaveAttribute('aria-checked', 'false');
-    userEvent.click(switchTest);
+    fireEvent.click(switchTest);
     expect(getByLabelText(switchTest, 'toggle')).toHaveAttribute('aria-checked', 'true');
   });
 });
