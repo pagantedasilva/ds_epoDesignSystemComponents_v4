@@ -30,10 +30,7 @@ export const Example = () => {
         icon="chat"
         kind="neutral"
         isOpen={isOpen}
-        onClose={() => {
-          console.log('clcik on cross');
-          setIsOpen(false);
-        }}
+        onClose={() => setIsOpen(false)}
         header="Dialog header title"
       >
         <Paragraph>
