@@ -59,21 +59,57 @@ export const CustomContent = () => {
               </>
             }
           >
-            <Input
-              ref={inputRef}
-              tabIndex={0}
-              name="name"
-              id="id-input"
-              data-test="test"
-              value={value}
-              size={'default'}
-              aria-label="Real label"
-              warning={false}
-              disabled={false}
-              onChange={(e: any) => {
-                setValue(e.target.value);
-              }}
-            />
+            <div
+              className={css({
+                display: 'flex',
+                flexDirection: 'column',
+                gap: '6px',
+              })}
+            >
+              <Input
+                tabIndex={0}
+                name="name"
+                id="id-input"
+                data-test="test"
+                value={value}
+                size={'default'}
+                aria-label="Real label"
+                warning={false}
+                disabled={false}
+                onChange={(e: any) => {
+                  setValue(e.target.value);
+                  console.log(inputRef);
+                }}
+              />
+              <Input
+                tabIndex={0}
+                name="name"
+                id="id-input"
+                data-test="test"
+                value={value}
+                size={'default'}
+                aria-label="Real label"
+                warning={false}
+                disabled={false}
+                onChange={(e: any) => {
+                  setValue(e.target.value);
+                  console.log(inputRef);
+                }}
+              />
+              <div
+                className={css({
+                  display: 'flex',
+                  gap: '6px',
+                })}
+              >
+                <Button size="default" aria-label="Edit">
+                  Save
+                </Button>
+                <Button size="default" aria-label="Edit">
+                  Cancel
+                </Button>
+              </div>
+            </div>
           </FormControl>
         </div>
       </div>

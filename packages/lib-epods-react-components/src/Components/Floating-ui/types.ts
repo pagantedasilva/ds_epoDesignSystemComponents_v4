@@ -24,18 +24,24 @@ export interface SingleLevelMenuItemProps {
   icon: string;
 }
 
+export interface IRootMenuContext {
+  overrides?: IFloatingOverrides;
+  standaloneList?: boolean;
+}
 export interface IMenuContext {
   getItemProps: (userProps?: React.HTMLProps<HTMLElement>) => Record<string, unknown>;
   activeIndex: number | null;
   setActiveIndex: React.Dispatch<React.SetStateAction<number | null>>;
   setHasFocusInside: React.Dispatch<React.SetStateAction<boolean>>;
   isOpen: boolean;
-  standaloneList?: boolean;
-  overrides?: IFloatingOverrides;
 }
 
+/**
+ * Interface to manage floating UI hooks overrides
+ * Commented hooks are not currently used or required for customization
+ */
 export interface IFloatingOverrides {
-  useFloatingOverrides?: UseFloatingOptions; //
+  useFloatingOverrides?: UseFloatingOptions;
   // useInteractionsOverrides?: any; //
   useHoverOverrides?: UseHoverProps;
   // useFocusOverrides?: UseFocusProps; //
@@ -50,13 +56,6 @@ export interface IFloatingOverrides {
   ulStylesOverrides?: React.CSSProperties;
   singleItemStylesOverrides?: React.CSSProperties;
 }
-
-// interface UseFloatingProps {
-//   placement: Placement;
-//   strategy: Strategy;
-//   transform: boolean;
-//   middleware: [];
-// }
 
 export interface IFloatingDropdownMenuOverrides {
   items: any[];
