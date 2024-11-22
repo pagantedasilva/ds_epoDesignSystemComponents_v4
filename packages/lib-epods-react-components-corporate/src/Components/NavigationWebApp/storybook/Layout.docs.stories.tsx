@@ -73,7 +73,7 @@ export const Layout = ({ ...args }: WebAppsHeaderProps) => {
   return (
     <div className="vw-100 vh-100 d-flex flex-column m-n-s">
       <WebAppsHeader
-       ref={webAppsHeaderRef}
+        ref={webAppsHeaderRef}
         {...args}
         isMenuOpened={isMenuOpenOrExpanded}
         onMenuButtonClick={toggleMenuFromHeader}
@@ -93,7 +93,7 @@ export const Layout = ({ ...args }: WebAppsHeaderProps) => {
         Utilities Panel is {!isUtilitiesPanelOpen && 'NOT'} open · &nbsp;
       Utility: {selectedUtility} */}
       <NavigationWebApp
-      webAppsHeaderRef={webAppsHeaderRef} 
+        webAppsHeaderRef={webAppsHeaderRef}
         isInitiallyAutomatic={isInitiallyAutomatic}
         isMenuOpenOrExpanded={isMenuOpenOrExpanded}
         setIsMenuOpenOrExpanded={setIsMenuOpenOrExpanded}

@@ -19,27 +19,24 @@ import { StyleObject } from "src/Themes";
 //   } as StyleObject;
 // };
 
-export const navigationPrimaryPanelStyles = (isAutomatic, isMenuOpen, isExpanded, openSubmenu) => {
+export const navigationPrimaryPanelStyles = (isMenuOpenOrExpanded) => {
   return {
 
     '@media screen and (max-width: 768px)': {
-      display: (isExpanded || isMenuOpen) ? 'block' : 'none',
-      opacity: (!isExpanded || !isMenuOpen) ? 0 : openSubmenu.length > 0 ? 0 : 1,
+      display: (isMenuOpenOrExpanded) ? 'block' : 'none',
       zIndex: 1000,
       width: '100vw',
-      transition: 'opacity 1s ease',
       position: 'fixed',
       left: 0,
     },
 
-    opacity: 1,
     backgroundColor: '#333a44',
     position: 'relative',
     height: '100%',
-    width: (isExpanded)
+    width: (isMenuOpenOrExpanded)
       ? '400px'
-        : '64px',
-    transition: 'width 1s ease',
+      : '68px',
+    transition: 'width 1s ease'
   } as StyleObject;
 };
 
@@ -47,10 +44,10 @@ export const navigationSecondaryPanelStyles = (openSubmenu) => {
   return {
 
     '@media screen and (max-width: 768px)': {
-      opacity: openSubmenu ? 1 : 0,
       zIndex: 1001,
-      minWidth: '100%',
-      transition: 'opacity 1s ease',
+      display: 'flex'
+      // opacity: openSubmenu ? 1 : 0,
+      // transition: 'opacity 1s ease',
     },
 
     backgroundColor: 'var(--epods--color-corporate-cool-grey-29)',
@@ -121,4 +118,17 @@ export const navigationWrapper = {
   display: 'flex',
   height: '100vh',
   width: 'fit-content',
+}
+
+
+
+
+export const fadeIn = {
+  opacity: 1,
+  transition: 'opacity 0.3s ease-in',
+}
+
+export const fadeOut = {
+  opacity: 0,
+  transition: 'opacity 0.3s ease-out',
 }

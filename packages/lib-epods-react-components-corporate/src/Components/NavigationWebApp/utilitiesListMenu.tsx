@@ -33,12 +33,14 @@ export const NavigationUtilitiesListComponent = forwardRef<HTMLDivElement, Utili
                 shape="round"
                 theme="minimal-inverted"
                 onClick={() => {
-                  setSelectedUtility(item.name);
+                  if (item.name !== selectedUtility) {
+                    setSelectedUtility(item.name);
+                  } else { setSelectedUtility('') }
                 }}
                 iconBefore={item.icon}
                 className={css(navigationUtilitiesMenuButton(selectedUtility === item.name))}
               >
-              {item.icon === '' && item.selectedLanguageShortLabel}
+                {item.icon === '' && item.selectedLanguageShortLabel}
               </Button>
             );
           })}
