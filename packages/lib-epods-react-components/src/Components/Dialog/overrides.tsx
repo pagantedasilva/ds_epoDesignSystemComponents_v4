@@ -34,6 +34,7 @@ export const overrides = (props: ISmartProps, setNodeRef, dragStyles = {}) => {
         ...HTMLAttrs.dataProps,
         ...HTMLAttrs.ariaProps,
         'data-epo': `epo-dialog-modal-${meta.version}`,
+        'aria-modal': !props.nonModal,
       },
     },
     DialogContainer: {

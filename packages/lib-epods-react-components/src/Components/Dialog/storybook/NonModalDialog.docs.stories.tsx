@@ -34,9 +34,8 @@ export const Example = () => {
         header="Dialog header title"
       >
         <Paragraph>
-          Lorem ipsum dolor sit amet, consectetur adipiscing elit. Consequat nisi nunc turpis dictumst aliquet.
-          Dignissim tortor nam duis cursus. Mauris vitae, enim aliquam arcu tempor diam enim sit. Accumsan, cursus in
-          maecenas sit convallis.
+          This is a <strong>non-modal dialog</strong>. You can interact with elements outside this dialog while it
+          remains open. Try clicking on buttons or other interactive elements behind the dialog to see how it works.
         </Paragraph>
         <DialogFooter>
           <Button onClick={() => setIsOpen(false)} theme="secondary" className="mr-s">

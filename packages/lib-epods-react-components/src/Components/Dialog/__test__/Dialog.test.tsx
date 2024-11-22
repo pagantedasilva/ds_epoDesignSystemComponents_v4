@@ -1,5 +1,5 @@
 import React from 'react';
-import { render, screen, cleanup } from '@testing-library/react';
+import { render, screen, cleanup, fireEvent } from '@testing-library/react';
 import { axe, toHaveNoViolations } from 'jest-axe';
 
 import { Dialog } from '..';
@@ -75,5 +75,29 @@ describe('Dialog component', () => {
     render(<DialogWithTheme />);
     const draggableElement = screen.getByTestId('draggable-dialog');
     expect(draggableElement).toBeInTheDocument();
+  });
+
+  test('disables the modal functionality', () => {
+    const DialogWithTheme = wrappedWithTheme(
+      <>
+        <button data-testid="background-button">Background Button</button>
+        <Dialog icon="chat" kind="neutral" isOpen data-testid="epo-dialog" header="Test header" nonModal>
+          <p>Dialog body text</p>
+        </Dialog>
+      </>
+    );
+
+    render(<DialogWithTheme />);
+
+    const dialogElement = screen.getByTestId('epo-dialog');
+    const backgroundButton = screen.getByTestId('background-button');
+
+    expect(dialogElement.getAttribute('aria-modal')).toBe('false');
+
+    backgroundButton.focus();
+    expect(document.activeElement).toBe(backgroundButton);
+
+    fireEvent.click(backgroundButton);
+    expect(dialogElement).toBeInTheDocument();
   });
 });
