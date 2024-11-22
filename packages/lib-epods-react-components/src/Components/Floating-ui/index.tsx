@@ -66,7 +66,7 @@ const RecursiveSubMenu = (props: any) => {
 
   return (
     <>
-      {items.map((item, index) => {
+      {items?.map((item, index) => {
         if (item.separator) {
           return <PopoverSeparator key={`separator-${index}`} />;
         }
