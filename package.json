@@ -14,6 +14,7 @@
     "postBootstrap": "lerna run postBootstrap --stream",
     "build-prod": "npm run lib-react-ui:build-prod && npm run lib-ckeditor-build:build-prod && npm run lib-ckeditor-component:build-prod && npm run lib-react-ui-corporate:build-prod",
     "test": "lerna run test --stream",
+    "test:snapshot": "lerna run test:snapshot --stream",
     "test:coverage": "react-scripts test --watchAll=false --coverage",
     "lint": "lerna run lint --stream",
     "fix": "stylelint ./**/*.scss --fix",

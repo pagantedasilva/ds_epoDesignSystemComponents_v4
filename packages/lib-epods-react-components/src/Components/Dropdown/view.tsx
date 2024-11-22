@@ -241,8 +241,8 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
               display: 'flex',
               alignItems: 'center',
               width: '100%',
-              height: 'var(--epods--list-item-' + size + '-height)',
-              paddingLeft: '8px'
+              minHeight: 'var(--epods--list-item-' + size + '-height)',
+              paddingLeft: '8px',
             }}
           >
             {itemBefore}
