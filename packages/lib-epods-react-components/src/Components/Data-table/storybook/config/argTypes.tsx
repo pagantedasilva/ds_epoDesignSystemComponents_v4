@@ -16,7 +16,7 @@ export const argTypes = {
   verticalCellAligment: { table: { category: 'Experimental (non-validated)' } },
   compactHeader: {
     description: 'Defines the header sorting icons hiding mode',
-    table: { category: 'Experimental (non-validated)' },
+    table: { category: 'Theme and layout' },
     type: {
       summary: 'boolean',
     },
