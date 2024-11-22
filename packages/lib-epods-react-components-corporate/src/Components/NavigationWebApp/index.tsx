@@ -16,72 +16,55 @@ import { Button } from '../Button';
 import { NavigationItem } from '../NavigationItem';
 import { NavigationUtilitiesListComponent } from './utilitiesListMenu';
 
-export const NavigationWebApp = (props: NavigationPanelProps) => {
-  const { selectedLanguageLabel, isMenuOpen, toggleMenu, navigation = [], navigationUtilitiesList, navigationUtilitiesContent } = props;
+export const NavigationWebApp = (props: NavigationPanelProps & { webAppsHeaderRef: React.RefObject<HTMLDivElement> }) => {
+  // PROPS
+  const { 
+    isInitiallyAutomatic, 
+    isMenuOpenOrExpanded, 
+    setIsMenuOpenOrExpanded, 
+    toggleMenu, 
+    navigation = [], 
+    navigationUtilitiesList, 
+    navigationUtilitiesContent,
+    selectedLanguageLabel, 
+  } = props;
 
-  const [css] = useStyletron();
-
+  // INITIAL OPERATIONS
   const linkedList: LinkedListItemType[] = convertToLinkedList(navigation);
 
-  const utilitiesMenuRef = useRef<HTMLDivElement | null>(null);
-  const submenuRef = useRef<HTMLDivElement | null>(null);
+  ///////////////////////////////////////////////////
+  // STATES
+  const [isMobile, setIsMobile] = useState(window.innerWidth < 768);
+  const [isAutomatic, setIsAutomatic] = useState(isInitiallyAutomatic && !isMobile);
+  const [isExpanded, setIsExpanded] = useState(isMenuOpenOrExpanded);
+  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState<boolean>(false);
 
-  const [selectedUtility, setSelectedUtility] = useState('');
+  // NAVIGATION
   const [itemsInPrimary, setItemsInPrimary] = useState(linkedList.filter((item) => item.parent === ''));
   const [openSubmenu, setOpenSubmenu] = useState<LinkedListItemType[]>([]);
   const [oldOpenSubmenu, setOldOpenSubmenu] = useState<LinkedListItemType[]>([]);
-  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState<boolean>(false);
   const [isSubmenuLevelOne, setIsSubmenuLevelOne] = useState<boolean>(true);
-
-  const [isFirstLoad, setIsFirstLoad] = useState(true);
-  const [isMobile, setIsMobile] = useState(window.innerWidth < 768);
-  const [isExpanded, setIsExpanded] = useState(true);
+  
+  // RELATED TO UTILITIES
   const [isUtilitiesPanelOpen, setIsUtilitiesPanelOpen] = useState(false);
+  const [selectedUtility, setSelectedUtility] = useState('');
+  
+  
+  /////////////////
+  // REFS
+  const utilitiesMenuRef = useRef<HTMLDivElement | null>(null);
+  const submenuRef = useRef<HTMLDivElement | null>(null);
+  ///////////////////////////////////////////////////
+  
 
-  useEffect(() => {
-    if (!isFirstLoad) {
-      if (isMobile) {
-        setIsMobileMenuOpen(isMenuOpen);
-        setIsExpanded(true);
-      } else {
-        setIsExpanded(isMenuOpen);
-        setIsMobileMenuOpen(false);
-      }
-    }
-  }, [isMenuOpen]);
-
+  //////////////////////
+  // FUNCTIONS
   const handleResize = () => {
     const isMobileNow = window.innerWidth < 768;
     if (isMobile !== isMobileNow) {
       setIsMobile(isMobileNow);
     }
-  };
-
-  useEffect(() => {
-    window.addEventListener('resize', handleResize);
-    // handleResize();
-
-    setIsMobileMenuOpen(false);
-    if (isMobile) {
-      toggleMenu(false);
-    } else {
-      setIsExpanded(!!openSubmenu);
-      toggleMenu(!!openSubmenu);
-    }
-
-    return () => {
-      window.removeEventListener('resize', handleResize);
-    };
-  }, [isMobile]);
-
-  useEffect(() => {
-    document.addEventListener('mousedown', handleClickOutside);
-    toggleMenu(!isMobile);
-    setIsFirstLoad(false);
-    return () => {
-      document.removeEventListener('mousedown', handleClickOutside);
-    };
-  }, []);
+  }; // OK!
 
   const handleItemClick = (item: LinkedListItemType) => {
     if (item.children?.length > 0) {
@@ -89,12 +72,16 @@ export const NavigationWebApp = (props: NavigationPanelProps) => {
       setOpenSubmenu(children);
       setOldOpenSubmenu(openSubmenu);
       setIsSubmenuLevelOne(!item.id.includes('.'));
+      if (isAutomatic) { toggleMenu(false) }
+
     } else if (isMobile) {
       setIsUtilitiesPanelOpen(false);
       setIsMobileMenuOpen(false);
-      setIsExpanded(false);
+      setIsMenuOpenOrExpanded(isInitiallyAutomatic? false: isMenuOpenOrExpanded);
+      setIsExpanded(isAutomatic? false: isMenuOpenOrExpanded);
       toggleMenu(false);
     } else {
+      setIsMenuOpenOrExpanded(false);
       setOpenSubmenu([]);
       setIsExpanded(false);
       toggleMenu(false);
@@ -110,7 +97,7 @@ export const NavigationWebApp = (props: NavigationPanelProps) => {
         })
       );
 
-    if (!isMobile) {
+    if (!isMobile && isAutomatic) {
       setIsExpanded(false);
     }
   };
@@ -129,22 +116,18 @@ export const NavigationWebApp = (props: NavigationPanelProps) => {
   };
 
   const handleClickOutside = (event: MouseEvent) => {
+
     if (
-      // !utilitiesMenuRef?.current?.contains(event.target as Node) ||
-      !submenuRef?.current?.contains(event.target as Node)
+      !submenuRef?.current?.contains(event.target as Node) && 
+      !props.webAppsHeaderRef?.current?.contains(event.target as Node)
     ) {
       setOpenSubmenu([]);
       setIsSubmenuLevelOne(true);
       setIsUtilitiesPanelOpen(false);
+      setIsAutomatic(false);
+      toggleMenu(false);
     }
   };
-
-  useEffect(() => {
-    document.addEventListener('keydown', handleEscapeKey);
-    return () => {
-      document.removeEventListener('keydown', handleEscapeKey);
-    };
-  }, [openSubmenu, itemsInPrimary]);
 
   const handleEscapeKey = (event: KeyboardEvent) => {
     if (event.key === 'Escape' && openSubmenu.length > 0) {
@@ -163,10 +146,70 @@ export const NavigationWebApp = (props: NavigationPanelProps) => {
     }
   };
 
+  //////////////////////
+  // EFFECTS
+  useEffect(() => {
+    document.addEventListener('mousedown', handleClickOutside);
+    toggleMenu(!isMobile);
+    return () => {
+      document.removeEventListener('mousedown', handleClickOutside);
+    };
+  }, []);
+
+  useEffect(() => {
+    window.addEventListener('resize', handleResize);
+    // handleResize();
+    setIsMobileMenuOpen(false);
+    if (isMobile) {
+      toggleMenu(false);
+    } else {
+      setIsExpanded(!!openSubmenu);
+      toggleMenu(!!openSubmenu);
+    }
+
+    return () => {
+      window.removeEventListener('resize', handleResize);
+    };
+  }, [isMobile]);
+
+  useEffect(() => {
+    if (!isAutomatic) {
+      if (isMobile) {
+        setIsMobileMenuOpen(isMenuOpenOrExpanded);
+        setIsExpanded(true);
+      } else {
+        setIsExpanded(isMenuOpenOrExpanded);
+        setIsMobileMenuOpen(false);
+      }
+    } else {
+      setIsExpanded(isMenuOpenOrExpanded);
+    }
+  }, [isMenuOpenOrExpanded]);
+
+  useEffect(() => {
+    document.addEventListener('keydown', handleEscapeKey);
+    return () => {
+      document.removeEventListener('keydown', handleEscapeKey);
+    };
+  }, [openSubmenu, itemsInPrimary]);
+
+  ///////////
+  // CONSOLE
+  console.clear();
+  console.log({isAutomatic});
+  console.log({isMenuOpenOrExpanded});
+  console.log({isExpanded});
+  console.log({isMobileMenuOpen});
+  console.log({isSubmenuLevelOne});
+  console.log({openSubmenu});
+
+
+  // JSX
+  const [css] = useStyletron();
   return (
     <div className={css(navigationWrapper)} ref={submenuRef}>
       <aside className="d-flex position-relative">
-        <div className={css(navigationPrimaryPanelStyles(isMobileMenuOpen, isExpanded, openSubmenu))}>
+        <div className={css(navigationPrimaryPanelStyles(isAutomatic, isMobileMenuOpen, isExpanded, openSubmenu))}>
           { isMobile && <NavigationUtilitiesListComponent
           isExpanded={isExpanded}
           navigationUtilitiesList={navigationUtilitiesList}

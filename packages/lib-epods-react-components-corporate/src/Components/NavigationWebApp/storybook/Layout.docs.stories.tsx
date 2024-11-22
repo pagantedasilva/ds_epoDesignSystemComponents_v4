@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useRef, useState } from 'react';
 import { NavigationWebApp } from '../index';
 import { navigation } from './navigation';
 
@@ -24,47 +24,58 @@ export default {
 };
 
 export const Layout = ({ ...args }: WebAppsHeaderProps) => {
-  const [isMenuOpen, setIsMenuOpen] = useState<boolean>(false);
 
-  // const [selectedUtility, setSelectedUtility] = useState<string>('');
+  ///////////////////////////////////////////////////
+  // STATES
+  const [isMenuOpenOrExpanded, setIsMenuOpenOrExpanded] = useState<boolean>(false);
+  const [isInitiallyAutomatic, setIsInitiallyAutomatic] = useState<boolean>(true);
+
+
+  const [selectedUtility, setSelectedUtility] = useState<string>('');
   const [selectedLanguage, setSelectedLanguage] = useState<LanguageType>(languages[0]);
   const [selectedUserAction, setSelectedUserAction] = useState<UserActionType>(userActions[0]);
   const [selectedApp, setSelectedApp] = useState<AppType>(userActions[0]);
-  const [navigationUtilitiesList, setNavigationUtilitiesList] = useState([
-    { icon: 'person', label: 'User', name: 'user_utility' },
-    { icon: '', label: 'Language', name: 'language_utility' },
-    { icon: 'apps', label: 'Apps', name: 'apps_utility' },
-  ]);
 
+
+  /////////////
+  // FUNCTIONS
   const handleLanguageSelection = (language: LanguageType) => {
-    console.log(language);
     setSelectedLanguage(language);
     // setIsExpanded(false);
   };
 
   const handleUserActionSelection = (userAction: UserActionType) => {
-    console.log(userAction);
     setSelectedUserAction(userAction);
     // setIsExpanded(false);
   };
 
   const handleAppSelection = (app: AppType) => {
-    console.log(app);
     setSelectedApp(app);
     // setIsExpanded(false);
   };
 
-  const toggleMenuFromHeader = () => setIsMenuOpen((prev) => !prev);
-  const toggleMenuFromSidebar = (state) => {
-    console.log(state);
-    setIsMenuOpen(state);
+  const toggleMenuFromHeader = () => {
+    setIsMenuOpenOrExpanded((prev) => !prev);
+    setIsInitiallyAutomatic(false);
   };
 
+  const toggleMenuFromSidebar = (state) => {
+    console.log(state);
+    setIsMenuOpenOrExpanded(state);
+  };
+
+
+  ///// REF
+  const webAppsHeaderRef = useRef<HTMLDivElement | null>(null);
+
+
+  // JSX
   return (
     <div className="vw-100 vh-100 d-flex flex-column m-n-s">
       <WebAppsHeader
+       ref={webAppsHeaderRef}
         {...args}
-        isMenuOpened={isMenuOpen}
+        isMenuOpened={isMenuOpenOrExpanded}
         onMenuButtonClick={toggleMenuFromHeader}
         buttonSection={<SearchButton placeholder={'Search here'} searchButtonLabel="Search button" />}
         utilitiesSection={
@@ -82,8 +93,10 @@ export const Layout = ({ ...args }: WebAppsHeaderProps) => {
         Utilities Panel is {!isUtilitiesPanelOpen && 'NOT'} open · &nbsp;
       Utility: {selectedUtility} */}
       <NavigationWebApp
-      selectedLanguageLabel={selectedLanguage.shortLabel}
-        isMenuOpen={isMenuOpen}
+      webAppsHeaderRef={webAppsHeaderRef} 
+        isInitiallyAutomatic={isInitiallyAutomatic}
+        isMenuOpenOrExpanded={isMenuOpenOrExpanded}
+        setIsMenuOpenOrExpanded={setIsMenuOpenOrExpanded}
         toggleMenu={toggleMenuFromSidebar}
         navigation={navigation}
         navigationUtilitiesList={[
@@ -119,8 +132,9 @@ export const Layout = ({ ...args }: WebAppsHeaderProps) => {
             ),
           },
         ]}
-        // selectedUtility={selectedUtility}
-        // resetSelectedUtility={() => setSelectedUtility('')}
+        selectedLanguageLabel={selectedLanguage.shortLabel}
+      // selectedUtility={selectedUtility}
+      // resetSelectedUtility={() => setSelectedUtility('')}
       />
     </div>
   );

@@ -19,7 +19,7 @@ import { StyleObject } from "src/Themes";
 //   } as StyleObject;
 // };
 
-export const navigationPrimaryPanelStyles = (isMenuOpen, isExpanded, openSubmenu) => {
+export const navigationPrimaryPanelStyles = (isAutomatic, isMenuOpen, isExpanded, openSubmenu) => {
   return {
 
     '@media screen and (max-width: 768px)': {
@@ -36,7 +36,9 @@ export const navigationPrimaryPanelStyles = (isMenuOpen, isExpanded, openSubmenu
     backgroundColor: '#333a44',
     position: 'relative',
     height: '100%',
-    width: isExpanded ? '400px' : '64px',
+    width: (isExpanded)
+      ? '400px'
+        : '64px',
     transition: 'width 1s ease',
   } as StyleObject;
 };
@@ -101,7 +103,7 @@ export const navTopUtilitiesStyles = {
     paddingBottom: '16px',
     paddingLeft: '16px',
     borderBottom: '1px var(--epods--color-corporate-cool-grey-47) solid',
-    
+
   },
 }
 
@@ -115,7 +117,7 @@ export const navigationUtilitiesMenuButton = (isActive) => {
   } as StyleObject
 }
 
-export const navigationWrapper =  {
+export const navigationWrapper = {
   display: 'flex',
   height: '100vh',
   width: 'fit-content',
