@@ -192,12 +192,12 @@ export const optionContentStyle = ($theme: any, $selected: any, $isHighlighted: 
       'var(--epods--dropdown-popover-option-separation)',
       'var(--epods--dropdown-popover-padding-h)'
     ),
-    ...paddingSize(
+    /* ...paddingSize(
       'var(--epods--dropdown-popover-option-padding-top)',
       'var(--epods--dropdown-popover-option-padding-right)',
       'var(--epods--dropdown-popover-option-padding-bottom)',
       'var(--epods--dropdown-popover-option-padding-left)'
-    ),
+    ), */
     display: 'flex',
     alignItems: 'center',
     fontFamily: $selected ? 'var(--epods--font-base-semibold)' : 'var(--epods--font-base)',
