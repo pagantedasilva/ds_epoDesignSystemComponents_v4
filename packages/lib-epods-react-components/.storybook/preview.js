@@ -101,17 +101,17 @@ export const parameters = {
     },
   },
   controls: { expanded: true },
-  darkMode: {
-    // Override the corporate dark theme
-    dark: { ...themes.dark, appBg: '#2f3a40' },
-    // Override the corporate light theme
-    light: { ...themes.light, appBg: 'white' },
-    current: 'neutral',
-    darkClass: 'dark',
-    lightClass: 'neutral',
-    classTarget: 'body',
-    stylePreview: true,
-  },
+  // darkMode: {
+  //   // Override the corporate dark theme
+  //   dark: { ...themes.dark, appBg: '#2f3a40' },
+  //   // Override the corporate light theme
+  //   light: { ...themes.light, appBg: 'white' },
+  //   current: 'neutral',
+  //   darkClass: 'dark',
+  //   lightClass: 'neutral',
+  //   classTarget: 'body',
+  //   stylePreview: true,
+  // },
   theme: {
     selector: 'body',
     dataAttr: 'epo-theme',
