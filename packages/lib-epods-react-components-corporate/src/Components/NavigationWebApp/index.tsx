@@ -253,7 +253,7 @@ export const NavigationWebApp = (props: NavigationPanelProps & { webAppsHeaderRe
         }
 
         <div
-          className={css(navigationSecondaryPanelStyles(openSubmenu.length > 0 || selectedUtility != ''))}
+          className={css(navigationSecondaryPanelStyles(openSubmenu.length > 0 || selectedUtility != '', isMobile))}
         >
           {selectedUtility == '' && (
             <div className={isTransitioning ? css(fadeOut) + ' ' + css(moveLeft) : css(fadeIn) }>

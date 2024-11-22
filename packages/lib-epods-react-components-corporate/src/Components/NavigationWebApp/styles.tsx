@@ -40,7 +40,7 @@ export const navigationPrimaryPanelStyles = (isMenuOpenOrExpanded) => {
   } as StyleObject;
 };
 
-export const navigationSecondaryPanelStyles = (openSubmenu) => {
+export const navigationSecondaryPanelStyles = (openSubmenu, isMobile) => {
   return {
 
     '@media screen and (max-width: 768px)': {
@@ -54,7 +54,11 @@ export const navigationSecondaryPanelStyles = (openSubmenu) => {
     position: 'relative',
     padding: 'var(--epods--space-inset-xs)',
     height: '100%',
-    width: openSubmenu ? '400px' : '0px',
+    width: openSubmenu
+      ? !isMobile
+        ? '400px'
+        : '100vh'
+      : '0px',
     transition: 'width 1s ease',
   } as StyleObject;
 };
