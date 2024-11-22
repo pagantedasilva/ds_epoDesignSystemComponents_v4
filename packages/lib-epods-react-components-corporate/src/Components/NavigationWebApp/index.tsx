@@ -13,6 +13,8 @@ import {
   navigationWrapper,
   fadeOut,
   fadeIn,
+  moveDown,
+  moveLeft,
 } from './styles';
 import { Button } from '../Button';
 import { NavigationItem } from '../NavigationItem';
@@ -68,12 +70,10 @@ export const NavigationWebApp = (props: NavigationPanelProps & { webAppsHeaderRe
     if (isMobile !== isMobileNow) {
       setIsMobile(isMobileNow);
     }
-  }; // OK!
+  }; 
 
   const handleItemClick = (item: LinkedListItemType) => {
-    setIsTransitioning(true); // Iniciar la transición
-    console.log('INICIANDO LA TRANSICION');
-
+    setIsTransitioning(true);
     setTimeout(() => {
 
       if (item.children?.length > 0) {
@@ -109,12 +109,13 @@ export const NavigationWebApp = (props: NavigationPanelProps & { webAppsHeaderRe
         setIsExpanded(false);
       }
 
-      setIsTransitioning(false); // Finalizar la transición
-      console.log('FINALIZANDO LA TRANSICION');
-    }, 300); // Duración de la animación
+      setIsTransitioning(false);
+    }, 300);
   };
 
   const handleBackClick = () => {
+    setIsTransitioning(true);
+    setTimeout(() => {
     if (isUtilitiesPanelOpen) {
       setOpenSubmenu(oldOpenSubmenu);
     } else {
@@ -125,6 +126,8 @@ export const NavigationWebApp = (props: NavigationPanelProps & { webAppsHeaderRe
       setOldOpenSubmenu(openSubmenu);
     }
     setIsUtilitiesPanelOpen(false);
+    setIsTransitioning(false);
+  }, 300)
   };
 
   const handleClickOutside = (event: MouseEvent) => {
@@ -253,7 +256,7 @@ export const NavigationWebApp = (props: NavigationPanelProps & { webAppsHeaderRe
           className={css(navigationSecondaryPanelStyles(openSubmenu.length > 0 || selectedUtility != ''))}
         >
           {selectedUtility == '' && (
-            <div className={isTransitioning ? css(fadeOut) : css(fadeIn)}>
+            <div className={isTransitioning ? css(fadeOut) + ' ' + css(moveLeft) : css(fadeIn) }>
             <SecondaryPanel
               submenu={openSubmenu}
               handleItemClick={handleItemClick}

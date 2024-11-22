@@ -132,3 +132,23 @@ export const fadeOut = {
   opacity: 0,
   transition: 'opacity 0.3s ease-out',
 }
+
+export const moveUp = {
+  transform: 'translateY(50px)',
+  transition: 'transform 0.6s ease-in',
+}
+
+export const moveRight = {
+  transform: 'translateX(50px)',
+  transition: 'transform 0.6s ease-in',
+}
+
+export const moveDown = {
+  transform: 'translateY(-50px)',
+  transition: 'transform 0.6s ease-in',
+}
+
+export const moveLeft = {
+  transform: 'translateX(-50px)',
+  transition: 'transform 0.6s ease-in',
+}
