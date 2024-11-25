@@ -52,14 +52,12 @@ export const overrides = (props: IDummyProps, dataProps: any, dataAria: any, noD
 
   return {
     Root: {
-      style: ({ $isFocused, $error, $positive }: any) => {
+      style: ({ $isFocused, $error, $warning, $positive }: any) => {
         return {
           ...InputBaseFontStyle(rest),
           ...InputBaseStyle(props, $isFocused),
-          // Note: for some reason warning is not passed in this function
-          // (maybe it comes from form control)
           ...InputEpoCustoms($isFocused, $error, $positive, warning || false, props),
-        } as StyleObject;
+        };
       },
       props: {
         ...getBaseCustomProps(props),

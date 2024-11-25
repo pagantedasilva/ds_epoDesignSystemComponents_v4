@@ -22,11 +22,11 @@ export const overrides = (props: IDummyProps, size: keyof typeof TSize, dataProp
   const isOverline = props.theme.includes('outline');
   return {
     Root: {
-      style: ({ $theme }) => {
+      style: () => {
         if (isOverline) {
           return {
             ...tagDefaultStyles(props, tagSize),
-            ...tagOutlinedStyles(props, $theme),
+            ...tagOutlinedStyles(props),
           };
         } else return tagDefaultStyles(props, tagSize);
       },
@@ -97,9 +97,9 @@ export const overrides = (props: IDummyProps, size: keyof typeof TSize, dataProp
       ),
     },
     Text: {
-      style: ({ $theme }) => {
+      style: () => {
         return {
-          ...tagTextStyles(props, $theme, tagSize),
+          ...tagTextStyles(props, tagSize),
         };
       },
       props: {

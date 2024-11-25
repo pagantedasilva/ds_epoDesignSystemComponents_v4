@@ -37,11 +37,7 @@ export const RadioRoot = () => {
   };
 };
 
-export const RadioLabel = (
-  $theme: any,
-  $disabled: boolean,
-  { size = 'default', textDisplayMode = 'truncated' }: ISmartProps
-) => {
+export const RadioLabel = ($disabled: boolean, { size = 'default', textDisplayMode = 'truncated' }: ISmartProps) => {
   const isTruncated = textDisplayMode === 'truncated';
 
   return {
@@ -89,7 +85,7 @@ export const RadioInput = (props: ISmartProps) => {
         marginRight: '0',
         marginBottom: 'var(--epods--space-inset-s)',
         marginLeft: '0',
-      }; // TODO: create new variable
+      };
   return {
     cursor: !props.disabled ? 'pointer' : 'not-allowed',
     height: 'var(--epods--checkbox-size-base)',

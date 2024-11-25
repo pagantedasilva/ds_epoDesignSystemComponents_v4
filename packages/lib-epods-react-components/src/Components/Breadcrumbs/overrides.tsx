@@ -9,7 +9,7 @@ import { getBaseCustomProps } from '../../Utilities/types/SharedProps';
 import meta from '../../meta-data.json';
 
 export const overrides = (props: ISmartProps) => {
-  const { collapse, ...rest } = props;
+  const { collapse, collapsePopover, ...rest } = props;
   return {
     ListItem: {
       style: () => {

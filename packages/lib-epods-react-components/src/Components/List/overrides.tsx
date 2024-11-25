@@ -261,8 +261,8 @@ export const RenderChildComponents = ({
               },
               overrides: {
                 ListItem: {
-                  style: ({ $theme, $selected, $isHighlighted, $disabled }: any) =>
-                    ListItemStyle({ $theme, $selected, $isHighlighted, $disabled, size, isCustom }),
+                  style: ({ $selected, $isHighlighted, $disabled }: any) =>
+                    ListItemStyle({ $selected, $isHighlighted, $disabled, size, isCustom }),
                 },
               },
             },
@@ -273,13 +273,11 @@ export const RenderChildComponents = ({
   );
 };
 
-const ListItem = ({ $theme, $selected, $isHighlighted, $disabled, size, isCustom, children, ...props }: any) => {
+const ListItem = ({ $selected, $isHighlighted, $disabled, size, isCustom, children, ...props }: any) => {
   const [css] = useStyletron();
   return (
     <li {...props}>
-      <div className={css(ListItemStyle({ $theme, $selected, $isHighlighted, $disabled, size, isCustom }))}>
-        {children}
-      </div>
+      <div className={css(ListItemStyle({ $selected, $isHighlighted, $disabled, size, isCustom }))}>{children}</div>
     </li>
   );
 };
@@ -344,8 +342,8 @@ export const overrides = (props: IDummyProps) => {
         part: `epo-list-${meta.version}`,
         overrides: {
           ListItem: {
-            style: ({ $theme, $selected, $isHighlighted, $disabled, ...args }: any) => {
-              return ListItemStyle({ $theme, $selected, $isHighlighted, $disabled, size, isCustom });
+            style: ({ $selected, $isHighlighted, $disabled, ...args }: any) => {
+              return ListItemStyle({ $selected, $isHighlighted, $disabled, size, isCustom });
             },
           },
           ChildMenuPopover: {
