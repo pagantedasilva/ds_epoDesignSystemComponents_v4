@@ -133,7 +133,7 @@ export const SidebarItem: ComponentWithAs<any, SidebarItemProps> = ({
   if (hasTooltip && isCollapsed && isCollapsible) {
     return (
       <Tooltip content={children} placement="right">
-        <div>
+        <div data-testid='tooltip-sidebar-item'>
           <Item />
         </div>
       </Tooltip>
