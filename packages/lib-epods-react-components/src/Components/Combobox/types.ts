@@ -17,6 +17,21 @@ export type Value = ReadonlyArray<Option>;
 
 export interface ISharedOwnProps {
   /**
+   * If true, disables the input field and prevents the dropdown list from opening
+   */
+  disabled?: boolean;
+
+  /**
+   * If true, sets the input field's style to indicate an error
+   */
+  error?: boolean;
+
+  /**
+   * If true, sets the input field's style to indicate a positive or success
+   */
+  positive?: boolean;
+
+  /**
    * If true, makes the input field uneditable.
    */
   readOnly?: boolean;
@@ -56,7 +71,6 @@ export interface ISharedOwnProps {
    */
   autoSelectOnFocus?: boolean;
 }
-
 
 type ISharedExternalProps = ComboboxProps; // External libraries props shared between smart and dummy
 

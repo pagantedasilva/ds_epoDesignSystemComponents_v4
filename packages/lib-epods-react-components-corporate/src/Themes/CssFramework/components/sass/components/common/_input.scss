@@ -76,4 +76,7 @@
 	--epods--input-shadow-focused-error: 0 0 0 1px  var(--epods--color-signal-error-border), 0 0 0 3px var(--epods--color-signal-error-bg-darker);
 	--epods--input-shadow-focused-warning: 0 0 0 1px  var(--epods--color-signal-warning-border), 0 0 0 3px var(--epods--color-signal-warning-bg-darker);
 	--epods--input-shadow-focused-positive: 0 0 0 1px  var(--epods--color-signal-success-border), 0 0 0 3px var(--epods--color-signal-success-bg-darker);
+
+	// Datepicker input
+	--epods--datepicker-icon-color: var(--epods--color-corporate-cool-grey-15);
 }

@@ -32,6 +32,7 @@
     "src/**/__test__",
     //"src/**/*.stories.tsx",
     "src/Pages",
-    "src/**/Storybook"
+    "src/**/Storybook",
+    "node_modules"
   ]
 }

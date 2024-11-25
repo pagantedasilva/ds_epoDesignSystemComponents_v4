@@ -56,9 +56,8 @@ export const barrel = {
     'src/Components/Steps/index.tsx',
     'src/Components/Tab/index.tsx',
     'src/Components/Tabs/index.tsx',
+    // 'src/Components/TabsAdvanced/index.tsx',
     'src/Components/TabsAdvanced/index.tsx',
-    // 'src/Components/SessionTabs/index.tsx',
-    'src/Components/SessionTabs/component/index.tsx',
     'src/Components/Tag/index.tsx',
     'src/Components/Textarea/index.tsx',
     'src/Components/Typography/index.tsx',
@@ -76,6 +75,7 @@ export const barrel = {
     'src/Components/File-number-input/index.tsx',
     'src/Components/Implode/index.tsx',
     // 'src/Components/Editor/index.tsx',
+    'src/Components/Combobox/index.tsx',
     'src/Components/Plugins/StandardClauses/index.ts',
     // OTHERS
     'src/Lib/KeyboardShortcuts/index.ts',

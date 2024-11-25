@@ -41,7 +41,7 @@ export const PlaygroundLite = ({ positive, error, disabled, size, ...args }: Com
     { label: 'Violet', id: '#F0FFF1' },
     { label: 'Cyan', id: '#F5F5D1' },
   ];
-  
+
   return (
     <div
       className="p-xs my-0"
@@ -68,14 +68,14 @@ export const PlaygroundLite = ({ positive, error, disabled, size, ...args }: Com
           size={size}
           className={css({ maxWidth: '300px' })}
           id="epo-combobox"
-          mapOptionToString={(option: any) => option.label}
+          mapOptionToString={(option) => option.label}
           value={value}
-          onChange={(nextValue ) => {
-            setValue(nextValue );
+          onChange={(nextValue) => {
+            setValue(nextValue);
             console.log(nextValue);
           }}
-          options={options}>
-        </Combobox>
+          options={options}
+        ></Combobox>
       </FormControl>
     </div>
   );

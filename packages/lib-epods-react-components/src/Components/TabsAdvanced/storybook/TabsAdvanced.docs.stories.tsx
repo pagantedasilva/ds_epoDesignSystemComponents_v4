@@ -1,0 +1,253 @@
+import { ArgsTable, Primary, PRIMARY_STORY } from '@storybook/addon-docs';
+import React, { useMemo, useState } from 'react';
+import { TabsAdvanced } from '..';
+import { Decorator } from '../../../Utilities/Storybook/DocsDecorator';
+import { CLONE_ACTION, DELETE_ACTION, RENAME_ACTION } from '../constants';
+import { IDropdownEvent, ITabItem, ITabPopoverOption } from '../types';
+
+const defaultTabOptions: ITabPopoverOption[] = [
+  {
+    label: 'Session history',
+    icon: false,
+  },
+  { label: 'Clone', icon: 'content_copy', actionId: 'clone' },
+  { label: 'Rename', icon: 'mode_edit', actionId: 'rename' },
+  {
+    label: 'Delete',
+    icon: 'delete',
+    actionId: 'delete',
+    colorIcon: 'var(--epods--color-text-disabled)',
+    disabled: true,
+  },
+];
+
+export default {
+  title: 'Navigation/TabsAdvanced',
+  component: TabsAdvanced,
+  argTypes: {
+    activeItemId: { description: 'Item identifier of active tab.' },
+    dropdownOptions: { description: 'JSON to configure the actions of each tab.' },
+    contextMenuOptions: { description: 'JSON to configure the actions of each tab.' },
+    allowCreate: { description: 'Flag to show or hide the create new tab button.' },
+    allowEdit: { description: 'Flag to allow tab name changes.' },
+    allowDnd: { description: 'Flag to allow tab order changes.' },
+    items: { description: 'JSON to configure the tabs.' },
+    createTab: {
+      description:
+        "This method is called when 'New Tab' button is pressed. It should update 'items' property with the new tab.",
+    },
+    activateTab: {
+      description: "This method is called when user activates a different tab. It should update the 'activeItemId'.",
+    },
+    swapTabs: {
+      description:
+        "This method is called when user changes the tabs order. It should update 'items' property with the new order.",
+    },
+    onDropdownAction: {
+      description:
+        'This method is called when user performs an action in a tab. It receives as argument the action itself and the tab identifier.',
+    },
+    size: {
+      description: 'Defines the size of the component based on a list of presets',
+      table: {
+        category: 'Theme and layout',
+        type: {
+          summary: '"mini" | "compact" | "default"',
+        },
+        defaultValue: {
+          summary: 'default',
+        },
+      },
+      control: {
+        type: 'select',
+        options: ['mini', 'compact', 'default'],
+      },
+    },
+    phantomTabs: { description: 'Allows to select between the default solid tabs or phantom styled tabs' },
+    contextMenuOnlyOnActive: { description: 'Disables the right click context menu on non active tabs.' },
+    truncateText: { description: 'Limits the text size to 150px and truncates it on overflow.' },
+    showOptions: {
+      description: 'Set the display property of the handle dropdown button.',
+    },
+    className: {
+      description: 'Set the custom styles for the tabs container.',
+    },
+    controlsOnDisabledTabs: {
+      description: 'Enables the Dropdown and the Context menus for disabled tabs and makes them focusable.',
+    },
+  },
+  args: {
+    activeItemId: '1',
+    allowCreate: true,
+    allowEdit: true,
+    allowDnd: true,
+    dropdownOptions: defaultTabOptions,
+    contextMenuOptions: defaultTabOptions,
+    phantomTabs: false,
+    size: 'default',
+    contextMenuOnlyOnActive: false,
+    truncateText: false,
+    showOptions: true,
+    className: {},
+    controlsOnDisabledTabs: true,
+  },
+  parameters: {
+    ...Decorator(Primary, ArgsTable, PRIMARY_STORY, [], {}, {}),
+  },
+};
+
+export const PlaygroundLite = (args: any) => {
+  const appendPopoverOptions: ITabPopoverOption[] = useMemo(
+    () => [
+      {
+        label: 'Option 1',
+        icon: false,
+        id: 'option-1',
+        subList: [
+          { label: 'You have to update the style', actionId: 'option-1', id: 'sub-option-1' },
+          {
+            label:
+              '..and then the overrides props in a very very very very very very very very very very very long text',
+            actionId: 'option-1',
+            id: 'sub-option-2',
+            subList: [
+              { label: 'You have to update the style', actionId: 'option-1', id: 'nested-sub-option-1' },
+              { label: '..and then the overrides props', actionId: 'option-1', id: 'nested-sub-option-2' },
+              {
+                label: 'with a custom component in a very very very very very very very very very very very long text',
+                actionId: 'option-1',
+                id: 'nested-sub-option-3',
+              },
+            ],
+          },
+          { label: 'with a custom component', actionId: 'option-1', id: 'sub-option-3' },
+        ],
+      },
+    ],
+    []
+  );
+
+  // Sets multiple tabs for overflow testing
+  const numTabs = 30;
+
+  const proceduralTabs: ITabItem[] = Array.from({ length: numTabs }, (_, index) => ({
+    id: index.toString(),
+    name: `Test tab ${index + 1}`,
+    editName: (newName: string) => {
+      handleNameChange(newName, index.toString());
+    },
+    disabled: index === 2,
+  }));
+
+  const [tabs, setTabs] = useState<ITabItem[]>(proceduralTabs);
+
+  const tabsWithCustomMenu: ITabItem[] = useMemo(() => {
+    return tabs.map((tab) => ({
+      prependPopoverOptions: [...appendPopoverOptions],
+      ...tab,
+      appendPopoverOptions: [...appendPopoverOptions],
+    }));
+  }, [tabs, appendPopoverOptions]);
+
+  const [selectedTab, setSelectedTab] = useState(args.activeItemId);
+  const dropdownOptions = args.dropdownOptions;
+  const contextMenuOptions = args.contextMenuOptions;
+
+  const swapElements = (index1: number, index2: number) => {
+    let newTabs = Array.from(tabs);
+    let temp = newTabs[index1];
+    newTabs[index1] = newTabs[index2];
+    newTabs[index2] = temp;
+    setTabs(newTabs);
+  };
+
+  const handleAction = (event: IDropdownEvent, tabId) => {
+    switch (event.item.actionId) {
+      case CLONE_ACTION:
+        const selectedTab = tabs.find((tab) => tab.id === tabId);
+        const selectedTabIndex = tabs.findIndex((tab) => tab.id === tabId);
+        if (selectedTab) {
+          const clonnedTabId = (tabs.length + 1).toString();
+          const newTab = {
+            id: clonnedTabId,
+            name: selectedTab.name,
+            editName: (newName: string) => {
+              handleNameChange(newName, clonnedTabId);
+            },
+            disabled: false,
+          };
+          const tabsCopy = tabs.map((tab) => ({
+            ...tab,
+            editName: tab.editName,
+          }));
+          tabsCopy.splice(selectedTabIndex + 1, 0, newTab);
+          setTabs(tabsCopy);
+        }
+        break;
+      case RENAME_ACTION:
+        // Rename case is managed internally
+        break;
+      case DELETE_ACTION:
+        const newDeleteTabs = tabs.filter((tab) => tab.id !== tabId);
+        setTabs(newDeleteTabs);
+        setSelectedTab(newDeleteTabs[0].id);
+        break;
+      case 'option-1':
+        alert('Custom tab options');
+        break;
+    }
+  };
+
+  const handleCreateTab = () => {
+    const id = (tabs.length + 1).toString();
+    const newTab = {
+      id: id,
+      name: `Test tab ${id}`,
+      editName: (newName: string) => {
+        handleNameChange(newName, id);
+      },
+      disabled: false,
+    };
+    const newTabs = tabs.concat([newTab]);
+    setTabs(newTabs);
+    setSelectedTab(id);
+  };
+
+  const handleNameChange = (newName: string, id: string) => {
+    setTabs((prevTabs) => {
+      return prevTabs.map((tab) => {
+        if (tab.id === id) {
+          return { ...tab, name: newName };
+        } else {
+          return tab;
+        }
+      });
+    });
+  };
+
+  return (
+    <div className="p-m">
+      <TabsAdvanced
+        activateTab={setSelectedTab}
+        items={tabsWithCustomMenu}
+        createTab={handleCreateTab}
+        activeItemId={selectedTab && selectedTab.toString()}
+        allowCreate={args.allowCreate}
+        allowEdit={args.allowEdit}
+        allowDnd={args.allowDnd}
+        swapSession={swapElements}
+        dropdownOptions={dropdownOptions}
+        contextMenuOptions={contextMenuOptions}
+        onDropdownAction={handleAction}
+        phantom={args.phantomTabs}
+        size={args.size}
+        contextMenuOnlyOnActive={args.contextMenuOnlyOnActive}
+        truncateText={args.truncateText}
+        showOptions={args.showOptions}
+        className={args.className}
+        controlsOnDisabledTabs={args.controlsOnDisabledTabs}
+      />
+      <p>Content for {tabs.find((tab) => tab.id == selectedTab)?.name}</p>
+    </div>
+  );
+};

@@ -1,15 +1,14 @@
-import React, { useState } from 'react';
+import React from 'react';
 
 import { Dropdown as BaseDropdown } from '@epo/epods-react-components/lib/Components/Dropdown';
-import { overrides as customOverrides } from './overrides';
 import { mergeOverrides } from 'baseui';
+import { overrides as customOverrides } from './overrides';
 
-import { useStyletron } from '../../Themes';
-import { DropdownProps } from './types';
 import { OnChangeParams } from '@epo/epods-react-components/lib/Components/Dropdown/types';
 import { MIcon } from '@epo/epods-react-components/lib/Components/Icon';
+import { useStyletron } from '../../Themes';
 import { optionTick } from './styles';
-import { Checkbox, Radio } from '@epo/epods-react-components';
+import { DropdownProps } from './types';
 
 export const Dropdown = React.forwardRef((props: DropdownProps, ref) => {
   const { error, overrides, onChange, size, listType = 'simple', ...rest } = props;

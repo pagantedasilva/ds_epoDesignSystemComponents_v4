@@ -9,15 +9,15 @@ import { calendarOverrides } from './overridesCalendar';
 import { overridesInput } from './overridesInput';
 import { DatepickerOverrides } from 'baseui/datepicker';
 
-const InputIcon = ({ size = 'small' }: { size?: string }) => {
+const InputIcon = ({ size = 'small', icon }: { size?: string; icon?: string }) => {
   const [css] = useStyletron();
 
   const _iconSize = size == 'large' ? 'var(--epods--button-large-icon-size)' : 'var(--epods--button-default-icon-size)';
   return (
     <MIcon
-      icon="calendar_today"
+      icon={icon || 'calendar_today'}
       size={_iconSize}
-      color="var(--epods--color-text-primary)"
+      color="var(--epods--datepicker-icon-color)"
       className={css({
         marginRight: 'var(--epods--space-inset-negative-splus)',
         display: 'block',
@@ -82,8 +82,17 @@ export const overrides = (props, dataProps, dataAria, IOverrides): DatepickerOve
         id: props.id,
         ...dataAria,
         ...getFormCustomProps(props),
-        placeholder: getPlaceholder(props.placeholder),
-        startEnhancer: <InputIcon size={props.size} />,
+        placeholder: props.placeholder
+          ? props.placeholder
+          : props.range
+            ? props.timeSelectStart
+              ? 'dd.mm.yyyy hh:mm - dd.mm.yyyy hh:mm'
+              : 'dd.mm.yyyy - dd.mm.yyyy'
+            : props.timeSelectStart
+              ? 'dd.mm.yyyy hh:mm'
+              : 'dd.mm.yyyy',
+        startEnhancer: props.iconPosition !== 'after' && <InputIcon size={props.size} icon="calendar_today" />,
+        endEnhancer: props.iconPosition === 'after' && <InputIcon size={props.size} icon={props.icon} />,
         clearOnEscape: true,
         overrides: { ...InputOver },
         ...IOverrides?.props,

@@ -1,0 +1,58 @@
+import { useStyletron } from '@epo/epods-react-components';
+import React, { useState } from 'react';
+import {
+  CookieLayer,
+  AcceptButton,
+  ButtonSection,
+  CookiesInfoLink,
+  Header,
+  RejectButton,
+  Text,
+  TextSection,
+} from '../index';
+import { linkStyle } from '../styles';
+import { CookieLayerProps } from '../types';
+
+export default {
+  title: 'Modals/CookieLayer',
+  component: CookieLayer,
+  // args: {
+  //   story: 'prod',
+  // },
+};
+
+export const PlaygroundLite = ({ ...args }: CookieLayerProps) => {
+  const headerText = 'We use cookies  H4';
+  const text =
+    'We use cookies on our website to support technical features that enhance your user experience. We also use analytics. By clicking the Accept button, you agree to us doing so.';
+  const linkText = 'Access full information on cookies that we use';
+  const linkAddress = '#';
+  const secondaryButtonText = 'No, thanks';
+  const primaryButtonText = 'Accept';
+  const [css] = useStyletron();
+
+  const [isVisible, setIsVisible] = useState(true);
+  const handleButtonClick = () => {
+    setIsVisible(false);
+  };
+
+  return (
+    <>
+      {isVisible && (
+        <CookieLayer>
+          <TextSection>
+            <Header>{headerText}</Header>
+            <Text>{text}</Text>
+            <CookiesInfoLink className={css(linkStyle)} url={linkAddress}>
+              {linkText}
+            </CookiesInfoLink>
+          </TextSection>
+          <ButtonSection>
+            <RejectButton clickAction={() => handleButtonClick()}>{secondaryButtonText}</RejectButton>
+            <AcceptButton clickAction={() => handleButtonClick()}>{primaryButtonText}</AcceptButton>
+          </ButtonSection>
+        </CookieLayer>
+      )}
+    </>
+  );
+};

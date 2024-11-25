@@ -1,4 +1,4 @@
-import React, { useState, useMemo } from 'react';
+import React, { useState, useMemo, forwardRef, useImperativeHandle } from 'react';
 
 import { PLACEMENT } from 'baseui/popover';
 
@@ -12,21 +12,35 @@ import { borderRadius } from '../../../Utilities/utils/Theming';
 
 import { cssStyleBySize, itemFileNumberInputStyling } from '../styles';
 import { LayerTooltip } from '../../Layer';
+import { focusRingNoGap } from '../../../Themes/base/focusRing';
+import { SIZE as ButtonSizeType } from 'baseui/input';
 
-const FileNumberInputContextMenu = (props) => {
-  const ref = React.useRef<any>(null);
+const FileNumberInputContextMenu = forwardRef((props: { items: any; size: string; disabled: boolean }, ref) => {
+  const popoverRef = React.useRef<any>(null);
   const [css]: any = useStyletron();
-  const { items, size, disabled } = props;
+  const { items, size = 'default', disabled } = props;
 
   const [highlightedIndex, setHighlightedIndex] = useState(-1);
   const [enabledHighlightedIndex, setEnabledHighlightedIndex] = useState(-1);
   const [isContextMenuOpen, setIsContextMenuOpen] = useState(false);
+  const buttonSize = ButtonSizeType[size];
+
+  useImperativeHandle(ref, () => {
+    return {
+      closeMoreActionsPopover() {
+        /**
+         * Close menu from parent
+         */
+        closeContextMenuAndResetIndex();
+      },
+    };
+  }, []);
 
   /**
    * We need internal highlight index because some items might be disabled.
    * The highlight should happen only for enabled items
    */
-  const internalHightlightedIndexArray = useMemo(() => {
+  const internalHighlightedIndexArray = useMemo(() => {
     let i = 0;
     let result: number[] = [];
     items.forEach((item, index) => {
@@ -42,11 +56,57 @@ const FileNumberInputContextMenu = (props) => {
   const closeContextMenuAndResetIndex = () => {
     setIsContextMenuOpen(false);
     setHighlightedIndex(-1);
+    setEnabledHighlightedIndex(-1);
+  };
+
+  const openContextMenu = (event) => {
+    if (disabled) {
+      event.preventDefault();
+      return;
+    }
+
+    setIsContextMenuOpen(!isContextMenuOpen);
+    setHighlightedIndex(0);
+    setEnabledHighlightedIndex(0);
+
+    setTimeout(() => {
+      const popoverElement = popoverRef.current as HTMLSpanElement;
+      const listElement = popoverElement?.querySelector('ul') as HTMLUListElement;
+
+      if (listElement) {
+        listElement.focus();
+      }
+    }, 200);
+  };
+
+  const onSelect = (event) => {
+    const target = event.target as HTMLLIElement;
+    const dataIdAttribute = target.getAttribute('data-id');
+
+    if (!dataIdAttribute) return;
+    const selectedItem = items.find((item) => item.id === dataIdAttribute);
+
+    if (!selectedItem) return;
+
+    if (selectedItem.disabled) {
+      event.preventDefault();
+    } else {
+      if (selectedItem.onItemSelect) {
+        selectedItem.onItemSelect();
+
+        if (selectedItem.closeOnSelect) {
+          closeContextMenuAndResetIndex();
+        }
+      }
+
+      if (selectedItem.href) {
+        window.open(selectedItem.href);
+      }
+    }
   };
 
   return (
     <Popover
-      focusLock={false}
       autoFocus={false}
       popoverMargin={4}
       className={css({
@@ -60,6 +120,7 @@ const FileNumberInputContextMenu = (props) => {
           style: {
             boxShadow: 'var(--epods--box-shadow-third-bottom)',
             ...borderRadius('var(--epods--border-radius)'),
+            ...focusRingNoGap,
           },
         },
         Inner: {
@@ -74,40 +135,53 @@ const FileNumberInputContextMenu = (props) => {
       size={size}
       inverted
       isOpen={isContextMenuOpen}
-      onClick={() => {
-        setIsContextMenuOpen(!isContextMenuOpen);
-        setHighlightedIndex(-1);
+      onClick={(event) => {
+        openContextMenu(event);
       }}
       onClickOutside={closeContextMenuAndResetIndex}
       onEsc={closeContextMenuAndResetIndex}
       content={() => {
         return (
           <ul
-            className={'m-0 p-0 ' + css({ listStyleType: 'none' })}
-            onClick={(event) => {
-              const target = event.target as HTMLLIElement;
-              const dataIdAtribute = target.getAttribute('data-id');
+            tabIndex={0}
+            style={{ outline: 'none' }}
+            onKeyDown={(event: React.KeyboardEvent<HTMLUListElement>) => {
+              if (isContextMenuOpen && ['Enter', 'NumpadEnter', 'Space'].includes(event.code)) {
+                const selectedItem = items[highlightedIndex];
 
-              if (!dataIdAtribute) return;
-              const selectedItem = items.find((item) => item.id === dataIdAtribute);
-
-              if (!selectedItem) return;
-
-              if (selectedItem.disabled) {
-                event.preventDefault();
-              } else {
                 if (selectedItem.onItemSelect) {
-                  selectedItem.onItemSelect();
-                  if (selectedItem.closeOnSelect) {
-                    closeContextMenuAndResetIndex();
-                  }
+                  items[highlightedIndex].onItemSelect();
+                }
+
+                if (selectedItem.closeOnSelect) {
+                  closeContextMenuAndResetIndex();
                 }
 
                 if (selectedItem.href) {
                   window.open(selectedItem.href);
                 }
+
+                return;
+              }
+
+              if (isContextMenuOpen && ['ArrowDown', 'ArrowUp'].includes(event.code)) {
+                let newIndex = enabledHighlightedIndex + (event.code === 'ArrowDown' ? 1 : -1);
+
+                if (newIndex < 0) {
+                  newIndex = internalHighlightedIndexArray.length - 1;
+                }
+                if (newIndex >= internalHighlightedIndexArray.length) {
+                  newIndex = 0;
+                }
+
+                if (newIndex >= 0 && newIndex < internalHighlightedIndexArray.length) {
+                  setEnabledHighlightedIndex(newIndex);
+                  setHighlightedIndex(internalHighlightedIndexArray[newIndex]);
+                }
               }
             }}
+            className={'m-0 p-0 ' + css({ listStyleType: 'none' })}
+            onClick={(event) => onSelect(event)}
           >
             {items.map((item, index) => {
               const flexJustifyItems = item.iconAfter ? ' justify-content-between' : '';
@@ -116,7 +190,7 @@ const FileNumberInputContextMenu = (props) => {
                 <li
                   data-id={item.id}
                   key={item.label + item.href}
-                  tabIndex={item.disabled ? -1 : 0}
+                  tabIndex={-1}
                   className={`d-flex px-s py-xxs align-items-center ${flexJustifyItems} ${css({
                     color: item.disabled ? 'var(--epods--color-text-disabled)' : 'var(--epods--color-text-primary)',
                     ...borderRadius('var(--epods--border-radius)'),
@@ -165,7 +239,7 @@ const FileNumberInputContextMenu = (props) => {
           </ul>
         );
       }}
-      mountNode={ref.current}
+      mountNode={popoverRef.current}
       showArrow={false}
     >
       <div>
@@ -177,44 +251,34 @@ const FileNumberInputContextMenu = (props) => {
           content="More actions"
         >
           <Button
+            tabIndex={0}
             data-testid="epo-file-input-context-menu"
+            aria-expanded={isContextMenuOpen}
             isSelected={isContextMenuOpen}
-            aria-label={disabled}
-            disabled={disabled}
-            size={size}
-            className="force-square-height-based ml-xs"
+            aria-label="More actions"
+            aria-disabled={true}
+            size={buttonSize}
+            className={
+              `force-square-height-based ml-xs ` +
+              css({
+                cursor: disabled ? 'not-allowed' : 'default',
+                pointerEvents: disabled ? 'none' : 'auto',
+                color: disabled ? 'var(--epods--color-text-disabled)' : 'var(--epods--color-text-primary)',
+              })
+            }
             theme="tertiary-phantom"
             endEnhancer={() => <MIcon icon="more_vert" size="small" title="Open menu" />}
-            onKeyDown={(event: React.KeyboardEvent<HTMLButtonElement>) => {
-              if (isContextMenuOpen && ['Enter', 'NumpadEnter'].includes(event.code)) {
-                if (items[highlightedIndex].onItemSelect) {
-                  items[highlightedIndex].onItemSelect();
-                }
-                return;
-              }
-
-              if (isContextMenuOpen && ['ArrowDown', 'ArrowUp'].includes(event.code)) {
-                let newIndex = enabledHighlightedIndex + (event.code === 'ArrowDown' ? 1 : -1);
-
-                if (newIndex < 0) {
-                  newIndex = internalHightlightedIndexArray.length - 1;
-                }
-                if (newIndex >= internalHightlightedIndexArray.length) {
-                  newIndex = 0;
-                }
-
-                if (newIndex >= 0 && newIndex < internalHightlightedIndexArray.length) {
-                  setEnabledHighlightedIndex(newIndex);
-                  setHighlightedIndex(internalHightlightedIndexArray[newIndex]);
-                }
+            onKeyDown={(event) => {
+              if (!isContextMenuOpen && ['ArrowDown', 'ArrowUp'].includes(event.code)) {
+                openContextMenu(event);
               }
             }}
           />
         </LayerTooltip>
-        <span ref={ref}></span>
+        <span ref={popoverRef}></span>
       </div>
     </Popover>
   );
-};
+});
 
 export default FileNumberInputContextMenu;
