@@ -81,7 +81,7 @@ describe('Dialog component', () => {
     const DialogWithTheme = wrappedWithTheme(
       <>
         <button data-testid="background-button">Background Button</button>
-        <Dialog icon="chat" kind="neutral" isOpen data-testid="epo-dialog" header="Test header" nonModal>
+        <Dialog icon="chat" kind="neutral" isOpen data-testid="epo-dialog" header="Test header" isModal={false}>
           <p>Dialog body text</p>
         </Dialog>
       </>
@@ -92,7 +92,7 @@ describe('Dialog component', () => {
     const dialogElement = screen.getByTestId('epo-dialog');
     const backgroundButton = screen.getByTestId('background-button');
 
-    expect(dialogElement.getAttribute('aria-modal')).toBe('false');
+    expect(dialogElement.getAttribute('aria-modal')).toBeNull();
 
     backgroundButton.focus();
     expect(document.activeElement).toBe(backgroundButton);

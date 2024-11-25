@@ -122,12 +122,12 @@ export const argTypes = {
     description: 'Sets the modal role attribute',
     table: { category: 'Control' },
   },
-  nonModal: {
-    description: 'Disables the modal functionality.',
+  isModal: {
+    description: 'Controls the modal functionality.',
     table: {
       category: 'Control',
     },
-    defaultValue: false,
+    defaultValue: true,
     control: {
       type: 'boolean',
     },

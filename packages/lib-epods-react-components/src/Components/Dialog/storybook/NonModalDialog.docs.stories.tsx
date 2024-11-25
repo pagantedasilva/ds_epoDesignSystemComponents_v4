@@ -24,9 +24,9 @@ export const Example = () => {
   const [isOpen, setIsOpen] = useState(false);
   return (
     <>
-      <Button onClick={() => setIsOpen(true)}>Open dialog</Button>
+      <Button onClick={() => setIsOpen(!isOpen)}>{isOpen ? 'Close' : 'Open'} dialog</Button>
       <Dialog
-        nonModal
+        isModal={false}
         icon="chat"
         kind="neutral"
         isOpen={isOpen}
@@ -35,7 +35,7 @@ export const Example = () => {
       >
         <Paragraph>
           This is a <strong>non-modal dialog</strong>. You can interact with elements outside this dialog while it
-          remains open. Try clicking on buttons or other interactive elements behind the dialog to see how it works.
+          remains open. Try clicking on buttons within the same frame to see how it works.
         </Paragraph>
         <DialogFooter>
           <Button onClick={() => setIsOpen(false)} theme="secondary" className="mr-s">

@@ -44,7 +44,7 @@ const DialogComponent = React.forwardRef((props: IDummyProps & { top: number; le
     left,
     myRef,
     focusLock,
-    nonModal = false,
+    isModal = true,
     ...rest
   } = props;
 
@@ -85,7 +85,7 @@ const DialogComponent = React.forwardRef((props: IDummyProps & { top: number; le
 
   const handleClose = (args: { closeSource?: any }) => {
     if (onClose) {
-      if (!nonModal || args.closeSource !== CLOSE_SOURCE.backdrop) {
+      if (isModal || args.closeSource !== CLOSE_SOURCE.backdrop) {
         onClose(args.closeSource);
       }
     }
@@ -112,7 +112,7 @@ const DialogComponent = React.forwardRef((props: IDummyProps & { top: number; le
       {...rest}
       size={layout}
       ref={ref}
-      focusLock={!nonModal}
+      focusLock={isModal}
       onClose={handleClose}
       overrides={
         overrides

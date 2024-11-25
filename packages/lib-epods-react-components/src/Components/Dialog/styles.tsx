@@ -105,7 +105,7 @@ export const dialogRootStyles = (props: IDummyProps): StyleObject => {
     lineHeight,
     fontFamily: 'var(--epods--font-base)',
     zIndex: 'var(--epods--zindex-dialog)' as any,
-    pointerEvents: props.nonModal ? 'none' : 'auto',
+    pointerEvents: props.isModal === false ? 'none' : 'auto',
   };
 };
 
@@ -132,11 +132,11 @@ export const dialogDialogStyles = (props: IDummyProps) => {
 
 // TODO change background color to var(--epods--color-grey-950) with color opacity (needed alignment with UX team)
 export const dialogBackdropStyles = (props: IDummyProps): StyleObject => {
-  const backgroundColor = props.nonModal ? 'transparent' : 'rgba(69, 90, 100, 0.15)';
+  const backgroundColor = props.isModal === false ? 'transparent' : 'rgba(69, 90, 100, 0.15)';
   return {
     backgroundColor,
     zIndex: 'var(--epods--zindex-modal-backdrop)' as any,
-    pointerEvents: props.nonModal ? 'none' : 'auto',
+    pointerEvents: props.isModal === false ? 'none' : 'auto',
   };
 };
 

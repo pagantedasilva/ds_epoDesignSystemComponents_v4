@@ -73,9 +73,9 @@ export interface ISharedOwnProps {
    */
   displayHeaderIcon?: boolean;
   /**
-   * If true, removes the backdrop and focus lock. False by default.
+   * If false, removes the backdrop and focus lock. True by default.
    */
-  nonModal?: boolean;
+  isModal?: boolean;
 }
 
 // External libraries props shared between smart and dummy
