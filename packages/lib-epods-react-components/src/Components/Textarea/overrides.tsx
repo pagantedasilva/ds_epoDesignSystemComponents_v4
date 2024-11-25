@@ -79,7 +79,7 @@ export const overrides = (props: IDummyProps, disabled: any) => {
         key: props.key,
         tabIndex: -1,
       },
-      style: ({ $theme, $isFocused, $error, $positive }: any) => {
+      style: ({ $isFocused, $error, $positive }: any) => {
         return {
           // Colors and status
           ...TextareaBaseFontStyle(props),

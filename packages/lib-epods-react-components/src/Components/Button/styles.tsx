@@ -31,7 +31,7 @@ export const buttonBaseStyle = () => {
     verticalAlign: 'middle',
     ...borderWidth('0'),
     position: 'relative',
-    transitionDuration: '0 !important', //TODO: check to remove !important,
+    transitionDuration: '0 !important',
     textDecoration: 'none',
     boxShadow: 'none',
     ':hover': {
@@ -47,7 +47,7 @@ export const buttonSizes = (props: ButtonProps, initProps: ButtonProps, children
     fontWeight: '100',
     fontSize: 'var(--epods--button-' + size + '-font-size)',
     lineHeight: 'var(--epods--button-' + size + '-line-height)',
-    paddingTop: 'var(--epods--button-' + size + '-vertical-padding)', //'var(--epods--topBottom-space-button)',
+    paddingTop: 'var(--epods--button-' + size + '-vertical-padding)',
     paddingBottom: 'var(--epods--button-' + size + '-vertical-padding)',
     paddingLeft:
       size === 'default' && onlyIcon(childrenText, initProps)

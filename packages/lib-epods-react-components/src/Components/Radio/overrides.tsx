@@ -20,8 +20,8 @@ export const overrides = (props: any, dataProps: any, dataAria: any): RadioOverr
       },
     },
     Label: {
-      style: ({ $theme, $disabled }: any) => {
-        return RadioLabel($theme, $disabled, props) as StyleObject;
+      style: ({ $disabled }: any) => {
+        return RadioLabel($disabled, props) as StyleObject;
       },
     },
     Input: {

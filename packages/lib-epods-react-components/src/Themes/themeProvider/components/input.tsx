@@ -14,36 +14,9 @@ export const Input = {
   inputBorderError: 'var(--epods--color-signal-error-border)',
   inputBorderPositive: 'var(--epods--color-signal-success-border)',
   inputBorderWarning: 'var(--epods--color-signal-warning-border)',
-  inputEnhancerFill: '#EEEEEE', // TODO: dont know what it is
-  inputEnhancerFillDisabled: '#EEEEEE', // TODO: dont know what it is
-  inputEnhancerTextDisabled: '#AFAFAF', // TODO: dont know what it is
+  inputEnhancerFill: '#EEEEEE', // Note: not used since we have custom enhancers
+  inputEnhancerFillDisabled: '#EEEEEE', // Note: not used since we have custom enhancers
+  inputEnhancerTextDisabled: '#AFAFAF', // Note: not used since we have custom enhancers
   inputPlaceholder: 'var(--epods--color-text-disabled)',
   inputPlaceholderDisabled: 'var(--epods--color-text-disabled)',
-};
-
-export const CustomInput = {
-  inputHeight: 'var(--epods--height-input)',
-  inputColorHeight: 'var(--epods--height-color-input)',
-  inputBorderWidth: 'var(--epods--border-width-input)',
-  inputHoverBorder: 'var(--epods--color-border)',
-  inputFocusWidth: 'var(--epods--focus-width-input)',
-  inputPaddingTopBottom: 'var(--epods--padding-topBottom-input)',
-  inputPaddingSide: 'var(--epods--padding-left-input)',
-  inputColorHeightP: 'var(--epods--padding-color-height-input)',
-};
-
-export const CustomTextareaColors = {
-  textareaTextColor: 'var(--epods--color-text-primary)',
-  textareaPlaceholderColor: 'var(--epods--color-text-disabled)',
-};
-
-export const CustomTextarea = {
-  inputBorderWidth: 'var(--epods--border-width-input)',
-  inputFocusWidth: 'var(--epods--focus-width-input)',
-  textSize: 'var(--epods--textarea-text-size)',
-  textHeight: 'var(--epods--textarea-text-height)',
-  paddingTop: 'var(--epods--textarea-padding-top)',
-  paddingBottom: 'var(--epods--textarea-padding-bottom)',
-  paddingRight: 'var(--epods--textarea-padding-right)',
-  paddingLeft: 'var(--epods--textarea-padding-left)',
 };
