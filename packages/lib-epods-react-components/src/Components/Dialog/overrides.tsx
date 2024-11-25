@@ -30,11 +30,11 @@ export const overrides = (props: ISmartProps, setNodeRef, dragStyles = {}) => {
       },
       props: {
         ref: setNodeRef,
-        role: 'dialog',
         ...getBaseCustomProps(props),
         ...HTMLAttrs.dataProps,
         ...HTMLAttrs.ariaProps,
         'data-epo': `epo-dialog-modal-${meta.version}`,
+        role: 'dialog',
         'aria-modal': (props.isModal ?? true) || undefined,
       },
     },
