@@ -77,22 +77,6 @@ export const MultiLevelMenuItem = React.forwardRef<
 
   const isNested = parentId !== null;
 
-  const handleOnOpenChange = (isOpen) => {
-    if (isOpen === false) {
-      const currentParentIndex = parent.activeIndex;
-
-      /**
-       * Handles to return the focus to the parent
-       * For some reason it is needed to set it to null before assigning the active index
-       */
-      setTimeout(() => {
-        parent.setActiveIndex(null);
-        parent.setActiveIndex(currentParentIndex);
-      }, 50);
-    }
-    setIsOpen(isOpen);
-  };
-
   const {
     floatingStyles,
     refs,
@@ -100,7 +84,7 @@ export const MultiLevelMenuItem = React.forwardRef<
   } = useFloating<HTMLButtonElement>({
     nodeId,
     open: isOpen,
-    onOpenChange: handleOnOpenChange,
+    onOpenChange: setIsOpen,
     // @ts-ignore // TODO: REVIEW TYPING ISSUE
     placement: isNested ? 'right-start' : 'bottom-start',
     middleware: [offset({ mainAxis: isNested ? 0 : 4, alignmentAxis: isNested ? -4 : 0 }), flip(), shift()],
@@ -110,7 +94,6 @@ export const MultiLevelMenuItem = React.forwardRef<
 
   const hover = useHover(floatingContext, {
     enabled: isNested,
-    delay: { open: 75 },
     handleClose: safePolygon(safePolygonOverrides),
     ...useHoverOverrides,
   });
@@ -220,7 +203,7 @@ export const MultiLevelMenuItem = React.forwardRef<
               context={floatingContext}
               modal={false}
               initialFocus={isNested ? -1 : 0}
-              returnFocus={!isNested}
+              returnFocus={true}
             >
               <ul
                 ref={refs.setFloating}
@@ -277,7 +260,7 @@ export const MultiLevelMenuItem = React.forwardRef<
                 context={floatingContext}
                 modal={false}
                 initialFocus={isNested ? -1 : 0}
-                returnFocus={!isNested}
+                returnFocus={true}
               >
                 <ul
                   ref={refs.setFloating}
