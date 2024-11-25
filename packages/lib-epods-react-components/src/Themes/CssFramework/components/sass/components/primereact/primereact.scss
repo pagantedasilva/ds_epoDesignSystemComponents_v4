@@ -574,7 +574,8 @@ button {
 		visibility: hidden;
 	}
 
-	&:hover {
+	&:hover,
+	&:focus-visible {
 		:not(.p-column-title, .p-column-title *) {
 			visibility: visible;
 		}
@@ -1217,11 +1218,17 @@ input.p-dropdown-label {
 		visibility: hidden;
 	}
 
-	&:hover {
+	&:hover,
+	&:focus-visible {
 		:not(.p-column-title, .p-column-title *) {
 			visibility: visible;
 		}
 	}
+	
+	.p-sortable-column-badge {
+			background-color: inherit;
+			color: inherit;
+		}
 }
 
 .p-treetable-auto-layout > .p-treetable-wrapper {
