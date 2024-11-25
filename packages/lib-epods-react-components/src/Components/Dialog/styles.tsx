@@ -121,9 +121,8 @@ export const dialogDialogStyles = (props: IDummyProps): StyleObject => {
   const leftPadding = setPresetDialogSize(size) ? PaddingSizes[size].left : size;
 
   return {
-    position: 'relative',
     boxShadow: 'var(--epods--dialog-box-shadow)',
-    zIndex: 'var(--epods--zindex-dialog)' as any,
+    zIndex: 'var(--epods--zindex-dialog)',
     ...paddingSize(topPadding, rightPadding, bottomPadding, leftPadding),
     ...dialogDialogColor(props.kind),
     width,

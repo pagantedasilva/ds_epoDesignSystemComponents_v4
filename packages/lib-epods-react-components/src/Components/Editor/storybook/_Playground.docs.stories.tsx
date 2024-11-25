@@ -58,6 +58,7 @@ export const StyleTesting = (args) => {
     },
     standardClauses: {
       standardClausesData: dataSC,
+      isRichVersion: true,
     },
     language: 'en-gb',
     image: {

@@ -1,5 +1,4 @@
 import { DropdownProps as BaseDropdownProps } from '@epo/epods-react-components/lib/Components/Dropdown';
-import React from 'react';
 
 export type DropdownProps = Omit<
   BaseDropdownProps,

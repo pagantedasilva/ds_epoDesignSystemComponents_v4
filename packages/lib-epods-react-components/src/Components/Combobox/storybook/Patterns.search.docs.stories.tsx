@@ -41,9 +41,9 @@ const bffOptions: Option[] = [
 export const Search = (args: ISmartProps) => {
   const [value, setValue] = useState('');
 
-  const mapOptionToString = (option: Option): string  => {
+  const mapOptionToString = (option: Option): string => {
     return option.label;
-  }
+  };
 
   const filteredOptions = React.useMemo(() => {
     return bffOptions.filter((option) => {
@@ -54,20 +54,13 @@ export const Search = (args: ISmartProps) => {
 
   return (
     <div style={{ width: '400px', height: '260px' }}>
-      <FormControl
-        caption="Optional help text"
-        label={
-          <>
-            Combobox with search example
-          </>
-        }
-      >
-      <Combobox
-        value={value}
-        onChange={(nextValue) => setValue(nextValue)}
-        mapOptionToString={(option: any) => option.label}
-        options={filteredOptions}
-      />
+      <FormControl caption="Optional help text" label={<>Combobox with search example</>}>
+        <Combobox
+          value={value}
+          onChange={(nextValue) => setValue(nextValue)}
+          mapOptionToString={(option: any) => option.label}
+          options={filteredOptions}
+        />
       </FormControl>
     </div>
   );

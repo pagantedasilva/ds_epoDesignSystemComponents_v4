@@ -29,28 +29,6 @@ export const argTypes = {
       disable: true,
     },
   },
-  required: {
-    description: 'Renders component in required state',
-    table: {
-      category: 'Theme and layout',
-      type: {
-        summary: 'Boolean',
-      },
-      defaultValue: {
-        summary: false,
-      },
-    },
-    defaultValue: false,
-    control: { type: 'boolean' },
-  },
-  placeholder: {
-    description: 'Placeholder for the input',
-    table: {
-      category: 'Theme and layout',
-    },
-    defaultValue: '',
-    control: { type: 'text' },
-  },
   warning: {
     description: 'Renders component in error state',
     table: {
@@ -443,6 +421,66 @@ export const argTypes = {
       },
     },
   },
+  placeholder: {
+    description: 'Placeholder for the datepicker',
+    table: {
+      category: 'Theme and layout',
+      type: {
+        summary: 'String',
+      },
+      defaultValue: {
+        summary: 'dd.mm.yyyy',
+      },
+    },
+    control: { type: 'text' },
+    defaultValue: false,
+  },
+  required: {
+    description: 'Renders component in a required state',
+    table: {
+      category: 'Options',
+      type: {
+        summary: 'Boolean',
+      },
+      defaultValue: {
+        summary: false,
+      },
+    },
+    control: {
+      type: 'boolean',
+    },
+
+    defaultValue: false,
+  },
+  icon: {
+    description: 'Icon for the Input',
+    table: {
+      category: 'Theme and layout',
+      type: {
+        summary: 'String',
+      },
+      defaultValue: {
+        summary: 'calendar_today',
+      },
+    },
+    control: { type: 'text' },
+    defaultValue: 'calendar_today',
+  },
+  iconPosition: {
+    description: 'Position of the icon',
+    table: {
+      category: 'Theme and layout',
+      type: {
+        summary: '"before" | "after"',
+      },
+      defaultValue: {
+        summary: 'calendar_today',
+      },
+    },
+    control: { type: 'select' },
+    defaultValue: 'before',
+  },
+  //*/
   // -----------------------------------
   id: { table: { disable: true } },
   ref: { table: { disable: true } },

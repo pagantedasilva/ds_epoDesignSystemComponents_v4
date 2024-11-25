@@ -26,12 +26,12 @@ import '../src/Themes/CssFramework/utilities/sass/container.scss';
 import '../src/Themes/CssFramework/utilities/sass/main.scss';
 
 // Corporate
-// import '../src/Themes/CssFramework/fontface-corporate/sass/main.scss';
-// import '../../lib-epods-react-components-corporate/src/Themes/CssFramework/color-palette/sass/main.scss';
-// import '../../lib-epods-react-components-corporate/src/Themes/CssFramework/sizing/sass/main.scss';
-// import '../../lib-epods-react-components-corporate/src/Themes/CssFramework/theme-light/sass/main.scss';
-// import '../../lib-epods-react-components-corporate/src/Themes/CssFramework/components/sass/components/common';
-// import '../../lib-epods-react-components-corporate/src/Themes/CssFramework/components/sass/components/primereact';
+import '../src/Themes/CssFramework/fontface-corporate/sass/main.scss';
+import '../../lib-epods-react-components-corporate/src/Themes/CssFramework/color-palette/sass/main.scss';
+import '../../lib-epods-react-components-corporate/src/Themes/CssFramework/sizing/sass/main.scss';
+import '../../lib-epods-react-components-corporate/src/Themes/CssFramework/theme-light/sass/main.scss';
+import '../../lib-epods-react-components-corporate/src/Themes/CssFramework/components/sass/components/common';
+import '../../lib-epods-react-components-corporate/src/Themes/CssFramework/components/sass/components/primereact';
 
 /*/ // BUILD
 import './CSS/reset.min.css'; // root

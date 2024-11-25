@@ -1,0 +1,17 @@
+export const dialogStyles = {
+  marginTop: '8px',
+  marginBottom: '8px',
+  marginRight: '8px',
+  marginLeft: '8px',
+  minHeight: 'var(--epods--standard-clauses-min-height)',
+  minWidth: 'var(--epods--standard-clauses-min-width)',
+  overflow: 'auto',
+  paddingTop: '0',
+  paddingBottom: '0',
+  paddingLeft: '0',
+  paddingRight: '0',
+  resize: 'both',
+  width: 'var(--epods--standard-clauses-min-width)',
+  display: 'flex',
+  flexDirection: 'column',
+} as const;

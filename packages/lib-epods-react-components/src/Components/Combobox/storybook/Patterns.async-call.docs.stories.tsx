@@ -38,9 +38,9 @@ const bffOptions: Option[] = [
   { label: 'Cyan', id: '#F5F5D1' },
 ];
 
-const mapOptionToString = (option: Option): string  => {
+const mapOptionToString = (option: Option): string => {
   return option.label;
-}
+};
 
 function fetchOptions(searchTerm, callback) {
   setTimeout(() => {
@@ -63,20 +63,13 @@ export const AsyncCall = (args: ISmartProps) => {
 
   return (
     <div style={{ width: '400px', height: '260px' }}>
-      <FormControl
-        caption="Optional help text"
-        label={
-          <>
-            Combobox with async example
-          </>
-        }
-      >
-     <Combobox
-        value={value}
-        onChange={handleChange}
-        mapOptionToString={(option: any) => option.label}
-        options={options}
-      />
+      <FormControl caption="Optional help text" label={<>Combobox with async example</>}>
+        <Combobox
+          value={value}
+          onChange={handleChange}
+          mapOptionToString={(option: any) => option.label}
+          options={options}
+        />
       </FormControl>
     </div>
   );

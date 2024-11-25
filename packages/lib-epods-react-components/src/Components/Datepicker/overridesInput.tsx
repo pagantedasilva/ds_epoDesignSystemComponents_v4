@@ -1,5 +1,8 @@
+import type { InputOverrides } from 'baseui/input';
 import React from 'react';
+import meta from '../../meta-data.json';
 import { focusRing } from '../../Themes/base/focusRing';
+import { CloseIconComponent } from '../../Utilities/utils/Theming';
 import {
   ForceRemoveBorders,
   IconAfterInputStyles,
@@ -13,10 +16,6 @@ import {
 } from '../Input/styles';
 import { IDummyProps } from '../Input/types';
 
-import type { InputOverrides } from 'baseui/input';
-import meta from '../../meta-data.json';
-import { CloseIconComponent } from '../../Utilities/utils/Theming';
-
 export const overridesInput = (props: IDummyProps, noDataAriaProps): InputOverrides => {
   const { clearOnEscape, autoComplete, autoFocus, inputRef, className, ...rest } = noDataAriaProps;
   delete rest['root-props'];
@@ -24,12 +23,11 @@ export const overridesInput = (props: IDummyProps, noDataAriaProps): InputOverri
 
   return {
     Root: {
-      style: ({ $theme, $isFocused, $error, $positive }) => {
+      style: ({ $isFocused, $error, $positive }: any) => {
         return {
-          ...InputBaseFontStyle($theme, props),
-          ...InputBaseStyle($theme, props, $isFocused),
-          ...InputEpoCustoms($theme, $isFocused, $error, $positive, !!props.warning, props),
-          backgroundColor: props.readOnly ? 'var(--epods--color-bg-input-readonly)' : 'transparent',
+          ...InputBaseFontStyle(props),
+          ...InputBaseStyle(props, $isFocused),
+          ...InputEpoCustoms($isFocused, $error, $positive, false, props),
         };
       },
       props: {
@@ -46,12 +44,12 @@ export const overridesInput = (props: IDummyProps, noDataAriaProps): InputOverri
       },
     },
     Input: {
-      style: ({ $theme }) => {
+      style: () => {
         return {
-          ...InputBaseFontStyle($theme, props),
-          ...InputSpacing($theme, props),
+          ...InputBaseFontStyle(props),
+          ...InputSpacing(props),
           ...InputDisabledStyle(props),
-          ...InputColorStyle($theme, props),
+          ...InputColorStyle(props),
           backgroundColor: 'transparent',
           color: 'var(--epods--color-text-primary)',
           height: `var(--epods--input-${props.size}-height)`,

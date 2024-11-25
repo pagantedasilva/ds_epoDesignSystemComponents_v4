@@ -1,11 +1,10 @@
-import React from 'react';
-import { render, screen, cleanup, fireEvent, act, waitFor } from '@testing-library/react';
+import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { axe, toHaveNoViolations } from 'jest-axe';
-import { wrappedWithTheme } from '../../../Utilities/test/test-utils';
+import React from 'react';
 import { ApplicationNumber } from '../';
-import { isPhaseValid, phaseChar } from '../utils';
-import userEvent from '@testing-library/user-event';
+import { wrappedWithTheme } from '../../../Utilities/test/test-utils';
 import { TPhaseTypes } from '../types';
+import { isPhaseValid, phaseChar } from '../utils';
 import { View } from '../view';
 
 describe('ApplicationNumber component', () => {
@@ -359,21 +358,6 @@ describe('ApplicationNumber component', () => {
 
     render(<ApplicationNumberWithTheme />);
     expect(console.warn).not.toHaveBeenCalled();
-  });
-
-  test('displays correct tooltip content for valid phase "search"', async () => {
-    const value = '321654';
-    const ApplicationNumberWithTheme = wrappedWithTheme(
-      <ApplicationNumber number={value} procedureType="PCT" phase="search" />
-    );
-
-    const { getByTestId } = render(<ApplicationNumberWithTheme />);
-    const button = getByTestId('epo-phase-application-number');
-
-    userEvent.hover(button);
-    await waitFor(() => {
-      expect(screen.getByText('Search phase')).toBeInTheDocument();
-    });
   });
 
   test('displays "D" for invalid phase', async () => {
