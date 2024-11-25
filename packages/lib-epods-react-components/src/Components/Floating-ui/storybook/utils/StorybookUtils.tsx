@@ -137,11 +137,13 @@ export const generateTagDrawerItems = (inputItem) => [
     label: 'Edit drawer label',
     id: 'EditDrawerLabel',
     subList: [
+      { label: 'Prev item', id: 'COMBI_DOCUMENTA' },
       {
         label: inputItem,
         id: 'EditDrawerLabelSubMenu',
         noHover: true,
       },
+      { label: 'Next item', id: 'COMBI_EXTENDED_FAMILYA' },
     ],
   },
   { label: 'Empty drawer', id: 'EmptyDrawer' },
