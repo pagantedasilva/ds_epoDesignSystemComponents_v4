@@ -23,9 +23,8 @@ import { NavigationUtilitiesListComponent } from './utilitiesListMenu';
 export const NavigationWebApp = (props: NavigationPanelProps & { webAppsHeaderRef: React.RefObject<HTMLDivElement> }) => {
   // PROPS
   const {
-    isInitiallyAutomatic,
+    isInitiallyCollapsed = false,
     isMenuOpenOrExpanded,
-    setIsMenuOpenOrExpanded,
     toggleMenu,
     navigation = [],
     navigationUtilitiesList,
@@ -39,9 +38,9 @@ export const NavigationWebApp = (props: NavigationPanelProps & { webAppsHeaderRe
   ///////////////////////////////////////////////////
   // STATES
   const [isMobile, setIsMobile] = useState(window.innerWidth < 768);
-  const [isAutomatic, setIsAutomatic] = useState(isInitiallyAutomatic && !isMobile);
-  const [isExpanded, setIsExpanded] = useState(isMenuOpenOrExpanded);
+  const [isExpanded, setIsExpanded] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState<boolean>(false);
+  const [isFirstPanelClick, setIsFirstPanelClick] = useState<boolean>(true);
 
   // NAVIGATION
   const [itemsInPrimary, setItemsInPrimary] = useState(linkedList.filter((item) => item.parent === ''));
@@ -70,7 +69,7 @@ export const NavigationWebApp = (props: NavigationPanelProps & { webAppsHeaderRe
     if (isMobile !== isMobileNow) {
       setIsMobile(isMobileNow);
     }
-  }; 
+  };
 
   const handleItemClick = (item: LinkedListItemType) => {
     setIsTransitioning(true);
@@ -81,18 +80,17 @@ export const NavigationWebApp = (props: NavigationPanelProps & { webAppsHeaderRe
         setOpenSubmenu(children);
         setOldOpenSubmenu(openSubmenu);
         setIsSubmenuLevelOne(!item.id.includes('.'));
-        if (isAutomatic) { toggleMenu(false) }
+        if (isFirstPanelClick && !isMobile) { setIsExpanded(false); toggleMenu(false); setIsFirstPanelClick(false) }
       } else if (isMobile) {
         setIsUtilitiesPanelOpen(false);
         setIsMobileMenuOpen(false);
-        setIsMenuOpenOrExpanded(isInitiallyAutomatic ? false : isMenuOpenOrExpanded);
-        setIsExpanded(isAutomatic ? false : isMenuOpenOrExpanded);
+        setIsExpanded(true);
         toggleMenu(false);
       } else {
-        setIsMenuOpenOrExpanded(false);
         setOpenSubmenu([]);
         setIsExpanded(false);
         toggleMenu(false);
+        setIsFirstPanelClick(false);
       }
 
       if (!item.id.includes('.'))
@@ -105,10 +103,6 @@ export const NavigationWebApp = (props: NavigationPanelProps & { webAppsHeaderRe
           })
         );
 
-      if (!isMobile && isAutomatic) {
-        setIsExpanded(false);
-      }
-
       setIsTransitioning(false);
     }, 300);
   };
@@ -116,18 +110,18 @@ export const NavigationWebApp = (props: NavigationPanelProps & { webAppsHeaderRe
   const handleBackClick = () => {
     setIsTransitioning(true);
     setTimeout(() => {
-    if (isUtilitiesPanelOpen) {
-      setOpenSubmenu(oldOpenSubmenu);
-    } else {
-      const parentItemId = openSubmenu.length > 0 ? getParent(openSubmenu[0].parent) : '';
-      const parentFamilyItems = linkedList.filter((item) => item.parent === parentItemId);
-      setOpenSubmenu(parentFamilyItems);
-      setIsSubmenuLevelOne(!parentItemId.includes('.'));
-      setOldOpenSubmenu(openSubmenu);
-    }
-    setIsUtilitiesPanelOpen(false);
-    setIsTransitioning(false);
-  }, 300)
+      if (isUtilitiesPanelOpen) {
+        setOpenSubmenu(oldOpenSubmenu);
+      } else {
+        const parentItemId = openSubmenu.length > 0 ? getParent(openSubmenu[0].parent) : '';
+        const parentFamilyItems = linkedList.filter((item) => item.parent === parentItemId);
+        setOpenSubmenu(parentFamilyItems);
+        setIsSubmenuLevelOne(!parentItemId.includes('.'));
+        setOldOpenSubmenu(openSubmenu);
+      }
+      setIsUtilitiesPanelOpen(false);
+      setIsTransitioning(false);
+    }, 300)
   };
 
   const handleClickOutside = (event: MouseEvent) => {
@@ -139,7 +133,6 @@ export const NavigationWebApp = (props: NavigationPanelProps & { webAppsHeaderRe
       setOpenSubmenu([]);
       setIsSubmenuLevelOne(true);
       setIsUtilitiesPanelOpen(false);
-      setIsAutomatic(false);
       toggleMenu(false);
     }
   };
@@ -165,7 +158,19 @@ export const NavigationWebApp = (props: NavigationPanelProps & { webAppsHeaderRe
   // EFFECTS
   useEffect(() => {
     document.addEventListener('mousedown', handleClickOutside);
-    toggleMenu(!isMobile);
+    // if (isMobile) {
+    //   toggleMenu(false);
+    //   setIsExpanded(true);
+    // } else {
+    //   if(isInitiallyCollapsed) {
+    //     toggleMenu(false);
+    //     setIsExpanded(false);
+    //   } else {
+    //     toggleMenu(true);
+    //     setIsExpanded(true);
+    //   }
+    // }
+    // toggleMenu(!isMobile);
     return () => {
       document.removeEventListener('mousedown', handleClickOutside);
     };
@@ -177,9 +182,11 @@ export const NavigationWebApp = (props: NavigationPanelProps & { webAppsHeaderRe
     setIsMobileMenuOpen(false);
     if (isMobile) {
       toggleMenu(false);
+      setIsExpanded(true);
     } else {
-      setIsExpanded(!!openSubmenu);
-      toggleMenu(!!openSubmenu);
+      setIsExpanded(!!openSubmenu && !isInitiallyCollapsed);
+      toggleMenu(!!openSubmenu && !isInitiallyCollapsed);
+      setIsMobileMenuOpen(false);
     }
 
     return () => {
@@ -188,21 +195,15 @@ export const NavigationWebApp = (props: NavigationPanelProps & { webAppsHeaderRe
   }, [isMobile]);
 
   useEffect(() => {
-    if (!isAutomatic) {
-      if (isMobile) {
-        setIsMobileMenuOpen(isMenuOpenOrExpanded);
-        if (isExpanded) {
-          setSelectedUtility('');
-          setOpenSubmenu([]);
-        }
-        setIsExpanded(true);
-      } else {
-        setIsExpanded(isMenuOpenOrExpanded);
-        setIsMobileMenuOpen(false);
-      }
+    if (isMobile) {
+      setIsMobileMenuOpen(isMenuOpenOrExpanded);
+      setSelectedUtility('');
+      setOpenSubmenu([]);
+      setIsExpanded(true);
     } else {
       setIsExpanded(isMenuOpenOrExpanded);
     }
+
   }, [isMenuOpenOrExpanded]);
 
   useEffect(() => {
@@ -256,13 +257,13 @@ export const NavigationWebApp = (props: NavigationPanelProps & { webAppsHeaderRe
           className={css(navigationSecondaryPanelStyles(openSubmenu.length > 0 || selectedUtility != '', isMobile))}
         >
           {selectedUtility == '' && (
-            <div className={isTransitioning ? css(fadeOut) + ' ' + css(moveLeft) : css(fadeIn) }>
-            <SecondaryPanel
-              submenu={openSubmenu}
-              handleItemClick={handleItemClick}
-              handleBackClick={handleBackClick}
-              showBackButton={isMobile ? true : !isSubmenuLevelOne}
-            />
+            <div className={isTransitioning ? css(fadeOut) + ' ' + css(moveLeft) : css(fadeIn)}>
+              <SecondaryPanel
+                submenu={openSubmenu}
+                handleItemClick={handleItemClick}
+                handleBackClick={handleBackClick}
+                showBackButton={isMobile ? true : !isSubmenuLevelOne}
+              />
             </div>
           )}
 

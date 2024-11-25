@@ -2,10 +2,9 @@ import React from 'react';
 import { NavigationItemType } from '../NavigationItem/types';
 
 export type NavigationPanelProps = {
-  isInitiallyAutomatic: boolean;
+  isInitiallyCollapsed?: boolean;
   selectedLanguageLabel: string;
   isMenuOpenOrExpanded: boolean;
-  setIsMenuOpenOrExpanded: (e) => void;
   toggleMenu: (e) => void;
   // isExpanded?: boolean;
   // isUtilitiesPanelOpen?: boolean;

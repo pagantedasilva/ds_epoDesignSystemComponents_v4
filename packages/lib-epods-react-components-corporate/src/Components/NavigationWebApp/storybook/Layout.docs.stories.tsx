@@ -28,8 +28,6 @@ export const Layout = ({ ...args }: WebAppsHeaderProps) => {
   ///////////////////////////////////////////////////
   // STATES
   const [isMenuOpenOrExpanded, setIsMenuOpenOrExpanded] = useState<boolean>(false);
-  const [isInitiallyAutomatic, setIsInitiallyAutomatic] = useState<boolean>(true);
-
 
   const [selectedUtility, setSelectedUtility] = useState<string>('');
   const [selectedLanguage, setSelectedLanguage] = useState<LanguageType>(languages[0]);
@@ -56,7 +54,6 @@ export const Layout = ({ ...args }: WebAppsHeaderProps) => {
 
   const toggleMenuFromHeader = () => {
     setIsMenuOpenOrExpanded((prev) => !prev);
-    setIsInitiallyAutomatic(false);
   };
 
   const toggleMenuFromSidebar = (state) => {
@@ -94,9 +91,7 @@ export const Layout = ({ ...args }: WebAppsHeaderProps) => {
       Utility: {selectedUtility} */}
       <NavigationWebApp
         webAppsHeaderRef={webAppsHeaderRef}
-        isInitiallyAutomatic={isInitiallyAutomatic}
         isMenuOpenOrExpanded={isMenuOpenOrExpanded}
-        setIsMenuOpenOrExpanded={setIsMenuOpenOrExpanded}
         toggleMenu={toggleMenuFromSidebar}
         navigation={navigation}
         navigationUtilitiesList={[
