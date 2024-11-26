@@ -3,9 +3,9 @@ import React from 'react';
 import { ThumbUp } from '@epo/epods-react-components/lib/Icons/ThumbUp';
 import { MIcon } from '@epo/epods-react-components/lib/Components/Icon';
 import { Implode } from '@epo/epods-react-components/lib/Components/Implode';
-import { CardInformationSubcomponent } from 'src/Components/CardSubcomponents/Information';
-import { CardTitleSubcomponent } from 'src/Components/CardSubcomponents/Title';
-import { ContentCard } from 'src/Components/ContentCard';
+import { CardInformationSubcomponent } from '../..//CardSubcomponents/Information';
+import { CardTitleSubcomponent } from '../../CardSubcomponents/Title';
+import { ContentCard } from '../../ContentCard';
 import { PrimeCarousel } from '..';
 import { wrappedWithTheme } from '../../../Utilities/test/test-utils';
 
