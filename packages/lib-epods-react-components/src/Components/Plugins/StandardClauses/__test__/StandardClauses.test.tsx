@@ -1,4 +1,5 @@
-import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
 import { BaseProvider } from 'baseui';
 import React, { useState } from 'react';
 import { Client as Styletron } from 'styletron-engine-atomic';
@@ -8,7 +9,6 @@ import { Theme } from '../../../../Themes/themeProvider/ThemeProvider';
 import { Button } from '../../../Button';
 import { dataSC } from '../../MockData';
 import { keyboard } from '@testing-library/user-event/dist/keyboard';
-import userEvent from '@testing-library/user-event';
 
 const StandardClauses = (props: { handleClose: () => void; handleSave: (text: string) => void }) => {
   const engine = new Styletron({ prefix: 'epo_' });
@@ -39,16 +39,16 @@ const StandardClauses = (props: { handleClose: () => void; handleSave: (text: st
 };
 
 describe('Standard clauses plugin', () => {
-  // Removed console.warn from testing logs
-  beforeEach(() => {
-    jest.spyOn(console, 'warn').mockImplementation(() => {});
-  });
+  const mockHandleClose = jest.fn();
+  const mockHandleSave = jest.fn();
+
   afterEach(() => {
+    jest.restoreAllMocks();
     cleanup();
   });
 
   test('is correctly rendered', () => {
-    render(<StandardClauses handleClose={() => {}} handleSave={(e) => {}} />);
+    render(<StandardClauses handleClose={mockHandleClose} handleSave={mockHandleSave} />);
     fireEvent.click(screen.getByTestId('open-sc-dialog'));
     expect(screen.getByTestId('epods-standard-clauses-dialog')).toBeInTheDocument();
     expect(screen.getByTestId('epods-standard-clauses-context')).toBeInTheDocument();
@@ -65,8 +65,6 @@ describe('Standard clauses plugin', () => {
   });
 
   test('close event is triggered', () => {
-    const mockHandleClose = jest.fn();
-    const mockHandleSave = jest.fn();
     render(<StandardClauses handleClose={mockHandleClose} handleSave={mockHandleSave} />);
     fireEvent.click(screen.getByTestId('open-sc-dialog'));
     fireEvent.click(screen.getByText('Cancel'));
@@ -74,8 +72,6 @@ describe('Standard clauses plugin', () => {
   });
 
   test('insert button disabled if no option is selected', () => {
-    const mockHandleClose = jest.fn();
-    const mockHandleSave = jest.fn();
     render(<StandardClauses handleClose={mockHandleClose} handleSave={mockHandleSave} />);
     fireEvent.click(screen.getByTestId('open-sc-dialog'));
     const insertButton: HTMLButtonElement = screen.getByText('Insert');
@@ -85,8 +81,6 @@ describe('Standard clauses plugin', () => {
   });
 
   test('save event is triggered', () => {
-    const mockHandleClose = jest.fn();
-    const mockHandleSave = jest.fn();
     render(<StandardClauses handleClose={mockHandleClose} handleSave={mockHandleSave} />);
     fireEvent.click(screen.getByTestId('open-sc-dialog'));
     // Selecting 'Quality of documents' -> 'Typeface'
