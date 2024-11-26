@@ -23,7 +23,8 @@ export const NavigationUtilitiesListComponent = forwardRef<HTMLDivElement, Utili
 
   return (
     <>
-      {isExpanded && (
+      {isExpanded && 
+      (
         <div className={css(navTopUtilitiesStyles)} ref={ref}>
           {navigationUtilitiesList?.map((item) => {
             return (

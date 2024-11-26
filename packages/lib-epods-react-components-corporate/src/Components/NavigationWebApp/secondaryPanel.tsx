@@ -33,6 +33,31 @@ export const SecondaryPanel = (args) => {
     }
   }, [navigableItems]);
 
+
+  // const { handleKeyDown: baseHandleKeyDown, parentRef, focusFirst } = useSimpleFocusManager({
+  //   xaxisarrows: false,
+  //   onEnter: (index) => {
+  //     const actualIndex = showBackButton ? index - 1 : index;
+  //     if (index === 0 && showBackButton) {
+  //       handleBackClick();
+  //     } else {
+  //       handleItemClick(submenu[actualIndex]);
+  //     }
+  //   },
+  // });
+
+  // const handleKeyDown = (e: React.KeyboardEvent, index: number, length: number) => {
+  //   if (e.key === 'ArrowRight') {
+  //     console.log('AQUI 1');
+  //     e.preventDefault();
+  //     handleItemClick(submenu[index]);
+  //   } else {
+  //     console.log('AQUI 2');
+  //     baseHandleKeyDown(e, index, length);
+  //   } 
+  // };
+
+
   return (
     <div ref={parentRef}>
       {showBackButton && (
