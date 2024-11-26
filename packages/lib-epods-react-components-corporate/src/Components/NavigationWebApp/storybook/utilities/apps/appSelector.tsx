@@ -4,7 +4,6 @@ import { NavigationItem } from '../../../../NavigationItem/index';
 import ReactFocusLock from 'react-focus-lock';
 import { useSimpleFocusManager } from '../../../../../../../lib-epods-react-components/src/Lib/SimpleFocusManager';
 import { ArrowDirection, FocusManager } from '@epo/epods-react-components/lib/Lib/FocusManager';
-import { backButtonStyle, navigationSecondaryPanelStyles, openCloseSecondaryPanel } from '../../../styles';
 
 export const AppSelector = (args) => {
   const {
@@ -40,7 +39,7 @@ export const AppSelector = (args) => {
 
   const [css]: any = useStyletron();
   return (
-    <div ref={parentRef} className={css(backButtonStyle())}>
+    <div ref={parentRef}>
       {/* <NavigationItem
                 isCard={false}
                 icon="arrow_back"

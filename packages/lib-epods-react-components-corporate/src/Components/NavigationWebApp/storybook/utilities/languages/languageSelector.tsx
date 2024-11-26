@@ -2,7 +2,6 @@ import React from 'react';
 import { useSimpleFocusManager } from '../../../../../../../lib-epods-react-components/src/Lib/SimpleFocusManager';
 import { useStyletron } from '../../../../../Themes';
 import { NavigationItem } from '../../../../NavigationItem/index';
-import { backButtonStyle } from '../../../styles';
 
 export const LanguageSelector = (args) => {
   const {
@@ -38,7 +37,7 @@ export const LanguageSelector = (args) => {
 
   const [css]: any = useStyletron();
   return (
-    <div ref={parentRef} className={css(backButtonStyle())}>
+    <div ref={parentRef}>
       {languages.map((item, index) => (
         <NavigationItem
           isCard={false}

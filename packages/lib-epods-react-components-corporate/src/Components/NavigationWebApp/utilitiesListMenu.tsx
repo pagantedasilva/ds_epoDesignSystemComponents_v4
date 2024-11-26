@@ -4,7 +4,7 @@ import { useStyletron } from '../../Themes';
 import { UtilitiesListItem } from './types';
 import {
   navTopUtilitiesStyles,
-  navigationUtilitiesMenuButton,
+  navigationUtilitiesMenuButtonStyles,
 } from './styles';
 import { Button } from '../Button';
 
@@ -38,7 +38,7 @@ export const NavigationUtilitiesListComponent = forwardRef<HTMLDivElement, Utili
                   } else { setSelectedUtility('') }
                 }}
                 iconBefore={item.icon}
-                className={css(navigationUtilitiesMenuButton(selectedUtility === item.name))}
+                className={css(navigationUtilitiesMenuButtonStyles(selectedUtility === item.name))}
               >
                 {item.icon === '' && item.selectedLanguageShortLabel}
               </Button>

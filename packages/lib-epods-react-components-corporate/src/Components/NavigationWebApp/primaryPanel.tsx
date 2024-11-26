@@ -3,6 +3,7 @@ import { useStyletron } from '../../Themes';
 import { NavigationItem } from '../NavigationItem/index';
 import { LinkedListItemType } from './types';
 import { useSimpleFocusManager } from '@epo/epods-react-components/lib/Lib/SimpleFocusManager';
+import { mainWrapperInPrimaryPanel } from './styles';
 
 interface PrimaryPanelProps {
   isExpanded: boolean;
@@ -47,7 +48,7 @@ export const PrimaryPanel = (args: PrimaryPanelProps) => {
   };
 
   return (
-    <div ref={parentRef} role="menu" aria-orientation="vertical" style={{ padding: 'var(--epods--space-inset-s)' }}>
+    <div ref={parentRef}>
       {navigationTree.map((item, index) => (
         <NavigationItem
           isCard={false}

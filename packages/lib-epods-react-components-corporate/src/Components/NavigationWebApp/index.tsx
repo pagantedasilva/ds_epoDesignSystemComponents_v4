@@ -5,23 +5,23 @@ import { SecondaryPanel } from './secondaryPanel';
 import { LinkedListItemType, NavigationPanelProps } from './types';
 import { convertToLinkedList, getParent } from './utils';
 import {
-  navigationPrimaryPanelStyles,
+  navigationUtilitiesAndPrimaryPanelWrapper,
   navigationSecondaryPanelStyles,
-  openCloseSecondaryPanel,
+  navigationUtilitiesAndSecondaryPanelWrapper,
   navTopUtilitiesStyles,
-  navigationUtilitiesMenuButton,
   navigationWrapper,
   fadeOut,
   fadeIn,
   moveDown,
   moveLeft,
+  mainWrapperInPrimaryPanel,
+  navigationSecondaryPanelWrapper,
 } from './styles';
 import { Button } from '../Button';
 import { NavigationItem } from '../NavigationItem';
 import { NavigationUtilitiesListComponent } from './utilitiesListMenu';
 
 export const NavigationWebApp = (props: NavigationPanelProps & { webAppsHeaderRef: React.RefObject<HTMLDivElement> }) => {
-  // PROPS
   const {
     isInitiallyCollapsed = false,
     isMenuOpenOrExpanded,
@@ -32,38 +32,37 @@ export const NavigationWebApp = (props: NavigationPanelProps & { webAppsHeaderRe
     selectedLanguageLabel,
   } = props;
 
-  // INITIAL OPERATIONS
+
   const linkedList: LinkedListItemType[] = convertToLinkedList(navigation);
 
-  ///////////////////////////////////////////////////
-  // STATES
+
+
   const [isMobile, setIsMobile] = useState(window.innerWidth < 768);
   const [isExpanded, setIsExpanded] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState<boolean>(false);
   const [isFirstPanelClick, setIsFirstPanelClick] = useState<boolean>(true);
 
-  // NAVIGATION
+
   const [itemsInPrimary, setItemsInPrimary] = useState(linkedList.filter((item) => item.parent === ''));
   const [openSubmenu, setOpenSubmenu] = useState<LinkedListItemType[]>([]);
   const [oldOpenSubmenu, setOldOpenSubmenu] = useState<LinkedListItemType[]>([]);
   const [isSubmenuLevelOne, setIsSubmenuLevelOne] = useState<boolean>(true);
 
-  // RELATED TO UTILITIES
+
   const [isUtilitiesPanelOpen, setIsUtilitiesPanelOpen] = useState(false);
   const [selectedUtility, setSelectedUtility] = useState('');
 
-  // ARELATED TO ANIMATIONS
+
   const [isTransitioning, setIsTransitioning] = useState(false);
 
-  /////////////////
-  // REFS
-  const utilitiesMenuRef = useRef<HTMLDivElement | null>(null);
+
+
   const submenuRef = useRef<HTMLDivElement | null>(null);
-  ///////////////////////////////////////////////////
 
 
-  //////////////////////
-  // FUNCTIONS
+
+
+
   const handleResize = () => {
     const isMobileNow = window.innerWidth < 768;
     if (isMobile !== isMobileNow) {
@@ -154,8 +153,8 @@ export const NavigationWebApp = (props: NavigationPanelProps & { webAppsHeaderRe
     }
   };
 
-  //////////////////////
-  // EFFECTS
+
+
   useEffect(() => {
     document.addEventListener('mousedown', handleClickOutside);
     // if (isMobile) {
@@ -213,38 +212,30 @@ export const NavigationWebApp = (props: NavigationPanelProps & { webAppsHeaderRe
     };
   }, [openSubmenu, itemsInPrimary]);
 
-  ///////////
-  // CONSOLE
-  // console.clear();
-  // console.log({ isAutomatic });
-  // console.log({ isMenuOpenOrExpanded });
-  // console.log({ isExpanded });
-  // console.log({ isMobile });
-  // console.log({ isMobileMenuOpen });
-  // console.log({ isSubmenuLevelOne });
-  // console.log({ openSubmenu });
-  // console.log({ selectedUtility });
 
 
-  // JSX
+
   const [css] = useStyletron();
   return (
     <div className={css(navigationWrapper)} ref={submenuRef}>
       <aside className="d-flex position-relative">
-        <div className={css(navigationPrimaryPanelStyles(isMenuOpenOrExpanded))}>
-          {isMobileMenuOpen && <NavigationUtilitiesListComponent
-            isExpanded={isExpanded}
-            navigationUtilitiesList={navigationUtilitiesList}
-            selectedUtility={selectedUtility}
-            setSelectedUtility={setSelectedUtility}
-          />}
+        <div className={css(navigationUtilitiesAndPrimaryPanelWrapper(isMenuOpenOrExpanded))}>
+          {isMobileMenuOpen &&
+            <NavigationUtilitiesListComponent
+              isExpanded={isExpanded}
+              navigationUtilitiesList={navigationUtilitiesList}
+              selectedUtility={selectedUtility}
+              setSelectedUtility={setSelectedUtility}
+            />}
           {(!isMobile || (isMobile && isMobileMenuOpen && openSubmenu.length === 0 && selectedUtility == '')) && (
-            <PrimaryPanel isExpanded={isExpanded} navigationTree={itemsInPrimary} handleItemClick={handleItemClick} />
+            <div role="menu" aria-orientation="vertical" className={css(mainWrapperInPrimaryPanel)}>
+              <PrimaryPanel isExpanded={isExpanded} navigationTree={itemsInPrimary} handleItemClick={handleItemClick} />
+            </div>
           )}
         </div>
       </aside>
 
-      <main className={css(openCloseSecondaryPanel(openSubmenu.length > 0 || selectedUtility != ''))}>
+      <main className={css(navigationUtilitiesAndSecondaryPanelWrapper(openSubmenu.length > 0 || selectedUtility != ''))}>
         {isMobileMenuOpen && <NavigationUtilitiesListComponent
           isExpanded={isExpanded}
           navigationUtilitiesList={navigationUtilitiesList}
@@ -254,10 +245,10 @@ export const NavigationWebApp = (props: NavigationPanelProps & { webAppsHeaderRe
         }
 
         <div
-          className={css(navigationSecondaryPanelStyles(openSubmenu.length > 0 || selectedUtility != '', isMobile))}
+          className={css(navigationSecondaryPanelWrapper(openSubmenu.length > 0 || selectedUtility != '', isMobile))}
         >
           {selectedUtility == '' && (
-            <div className={isTransitioning ? css(fadeOut) + ' ' + css(moveLeft) : css(fadeIn)}>
+            <div className={isTransitioning ? css(fadeOut) + ' ' + css(moveLeft) : css(fadeIn)} style={{ width: '100%' }}>
               <SecondaryPanel
                 submenu={openSubmenu}
                 handleItemClick={handleItemClick}

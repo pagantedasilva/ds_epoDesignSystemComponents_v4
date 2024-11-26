@@ -3,7 +3,6 @@ import { useStyletron } from '../../Themes';
 import { NavigationItem } from '../NavigationItem/index';
 import ReactFocusLock from 'react-focus-lock';
 import { useSimpleFocusManager } from '@epo/epods-react-components/lib/Lib/SimpleFocusManager';
-import { backButtonStyle } from './styles';
 
 export const SecondaryPanel = (args) => {
   const {
@@ -11,14 +10,12 @@ export const SecondaryPanel = (args) => {
     handleItemClick,
     handleBackClick,
     showBackButton,
-    // previousActiveItem
   } = args;
   const [css]: any = useStyletron();
 
   const navigableItems = showBackButton ? ['back', ...submenu] : submenu;
 
   const { handleKeyDown, parentRef, focusFirst } = useSimpleFocusManager({
-    // const { handleKeyDown: baseHandleKeyDown, parentRef, focusFirst } = useSimpleFocusManager({
     xaxisarrows: false,
     onEnter: (index) => {
       const actualIndex = showBackButton ? index - 1 : index;
@@ -37,7 +34,7 @@ export const SecondaryPanel = (args) => {
   }, [navigableItems]);
 
   return (
-    <div ref={parentRef} className={showBackButton && css(backButtonStyle())}>
+    <div ref={parentRef}>
       {showBackButton && (
         <NavigationItem
           isCard={false}

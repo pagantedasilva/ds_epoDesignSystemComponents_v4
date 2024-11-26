@@ -6,16 +6,10 @@ export type NavigationPanelProps = {
   selectedLanguageLabel: string;
   isMenuOpenOrExpanded: boolean;
   toggleMenu: (e) => void;
-  // isExpanded?: boolean;
-  // isUtilitiesPanelOpen?: boolean;
-  // setIsUtilitiesPanelOpen: (e) => void;
-  // contract: () => void;
   navigation?: NavigationItemType[];
   languages?: NavigationItemType[];
   navigationUtilitiesList?: UtilitiesListItem[];
   navigationUtilitiesContent?: UtilitiesContent[];
-  // selectedUtility?: string;
-  // resetSelectedUtility?: () => void;
 } & React.ComponentPropsWithRef<'div'>;
 
 export type UtilitiesListItem = {
