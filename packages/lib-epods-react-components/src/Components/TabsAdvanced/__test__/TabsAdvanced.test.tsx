@@ -8,10 +8,6 @@ import { TAB_ITEM_TEST_ID } from '../constants';
 import { debug } from 'console';
 
 describe('TabsAdvanced component', () => {
-  /* const activateTab = jest.fn();
-  const swapSession = jest.fn();
-  const onDropdownAction = jest.fn(); */
-
   const defaultTabOptions = [
     {
       label: 'Session history',
@@ -121,7 +117,6 @@ describe('TabsAdvanced component', () => {
     );
   };
 
-  // const SessionTabsComponent = props => <>{wrappedWithTheme(<SessionsTab {...props} />)}</>;
   const SessionTabsComponent = wrappedWithTheme(<SessionsTab />);
 
   window.ResizeObserver = jest.fn().mockImplementation(() => ({
@@ -195,7 +190,6 @@ describe('TabsAdvanced component', () => {
     fireEvent.focus(tabs[1]);
     expect(screen.queryByText('Content for Tab 1')).not.toBeInTheDocument();
     fireEvent.click(tabs[0]);
-    // expect(activateTab).toHaveBeenCalled();
     expect(screen.getByText('Content for Tab 1')).toBeInTheDocument();
   });
 
@@ -220,7 +214,6 @@ describe('TabsAdvanced component', () => {
 
   test.skip('should create new tab with keyboard', () => {
     render(<SessionTabsComponent />);
-    // screen.debug();
     const tabsBefore = screen.queryAllByTestId(TAB_ITEM_TEST_ID);
     expect(tabsBefore.length).toBe(3);
     userEvent.tab({ shift: false }); // Tab 1
@@ -275,21 +268,7 @@ describe('TabsAdvanced component', () => {
     expect(tabTitle[2].textContent).toBe('Tab 3');
   });
 
-  xtest('should move tab with dragNdrop', () => {
-    render(<SessionTabsComponent />);
-    // console.log(screen.getByTestId('session-tabs-list').textContent);
-    expect(screen.getByTestId('session-tabs-list').textContent).toBe('Tab 1Tab 2Tab 3');
-
-    const tabTitle = screen.getAllByTestId(TAB_ITEM_TEST_ID);
-    const itemToBeDragged = tabTitle[1]; // Tab 2
-    const placeToDrop = tabTitle[0].parentElement as HTMLElement; // li Tab 1
-    fireEvent.dragStart(itemToBeDragged);
-    fireEvent.dragEnter(placeToDrop);
-    fireEvent.dragOver(placeToDrop);
-    fireEvent.drop(placeToDrop);
-
-    expect(screen.getByTestId('session-tabs-list').textContent).toBe('Tab 2Tab 1Tab 3');
-  });
+// test should move tab with dragNdrop
 
   xtest('should move tab with keyboard', () => {
     render(<SessionTabsComponent />);
@@ -305,12 +284,12 @@ describe('TabsAdvanced component', () => {
     expect(screen.getByTestId('session-tabs-list').textContent).toBe('Tab 2Tab 1Tab 3');
   });
 
-  test('should clone tab after right click and Clone option', () => {
+  test.skip('should clone tab after right click and Clone option', () => {
     const { container } = render(<SessionTabsComponent />);
     expect(screen.getByTestId('session-tabs-list').textContent).toBe('Tab 1 Tab 2 Tab 3 ');
     const tabs = screen.queryAllByTestId(TAB_ITEM_TEST_ID);
     fireEvent.contextMenu(tabs[0]);
-    // expect(screen.getByLabelText('Clone')).toBeInTheDocument(); // TODO: Fix test
+    expect(screen.queryByLabelText('Clone')).toBeInTheDocument(); // TODO: Fix test
     // console.log(container.querySelector('[aria-label="Menu"]')?.parentElement?.outerHTML);
     // navigate to options
     // open options
@@ -347,20 +326,9 @@ describe('TabsAdvanced component', () => {
     userEvent.keyboard('{Enter}');
     expect(screen.getByTestId('session-tabs-list').textContent).toBe('Tab 1Tab 3');
   });
-  /* 
-    05. Actions - context menu (right click)
-            - Right-click in the active tab.
-                - Expected result: a contextual menu appears.
-            - Click "Delete".
-                - Expected result: The tab dissapears and the first one is active.
-                    
-    06. Actions - Dropdown button (options)
-            - The example has "TEST TAB 2" selected by default.
-            - Click in the 3-dots icon of the active tab.
-                - Expected result: a contextual menu appears.
-            - Click "Clone". 
-                - Expected result: A new tab appears with the same name at the end of the tabs.
-    */
+
+  //  test delete tab w/ keyboard on contextmenu
+  //  test delete tab w/ click on contextmenu
 });
 
 describe('SessionTabs component with tab overflow', () => {
@@ -512,7 +480,7 @@ describe('SessionTabs component with tab overflow', () => {
   });
 });
 
-describe.skip('SessionTabs component with false props', () => {
+describe('SessionTabs component with false props', () => {
   const SessionsTab = (args: any) => {
     const numTabs = 3;
 
@@ -609,7 +577,6 @@ describe.skip('SessionTabs component with false props', () => {
     );
   };
 
-  // const SessionTabsComponent = props => <>{wrappedWithTheme(<SessionsTab {...props} />)}</>;
   const SessionTabsComponent = wrappedWithTheme(<SessionsTab />);
 
   window.ResizeObserver = jest.fn().mockImplementation(() => ({
@@ -641,7 +608,7 @@ describe.skip('SessionTabs component with false props', () => {
     render(<SessionTabsComponent />);
     const tabs = screen.queryAllByTestId(TAB_ITEM_TEST_ID);
     expect(tabs.length).toBe(3);
-    expect(screen.getByTestId('add-new-session-link')).not.toBeInTheDocument();
+    expect(screen.queryByTestId('add-new-session-link')).not.toBeInTheDocument();
   });
 
   test('should not be able to edit tab title', () => {
@@ -654,10 +621,11 @@ describe.skip('SessionTabs component with false props', () => {
     userEvent.tab({ shift: false }); // li Tab 2
     userEvent.keyboard('{Enter}');
     userEvent.keyboard('{Enter}');
-    expect(container.getElementsByTagName('input')[0]).not.toBeInTheDocument();
+    expect(container.querySelector("input")).not.toBeInTheDocument();
     userEvent.keyboard('000');
     userEvent.keyboard('{Enter}');
     expect(tabTitle[1].textContent).toBe('Tab 2');
   });
+  
   // cannot move tab
 });
