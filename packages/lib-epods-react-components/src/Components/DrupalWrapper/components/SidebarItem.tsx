@@ -1,7 +1,7 @@
 import { SideNavItem } from '../types';
 import { useStyletron } from '../../../Themes';
 import React, { useCallback } from 'react';
-import { SIDEBAR_BASE_STYLES, NO_BORDER } from '../const';
+import { SIDEBAR_BASE_STYLES, NO_BORDER } from '../styles';
 import { Button } from '../../Button';
 
 export const SidebarItem = (props: { item: SideNavItem; onClickNextLevel?: () => void }) => {

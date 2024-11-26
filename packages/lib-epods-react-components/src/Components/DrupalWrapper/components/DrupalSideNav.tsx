@@ -2,7 +2,7 @@ import React, { memo, SyntheticEvent, useCallback, useEffect, useMemo, useState 
 import { ArrowDirection, FocusManager } from '../../../Lib/FocusManager';
 import { useStyletron } from '../../../Themes';
 import { Button } from '../../Button';
-import { ACTIVE_LINK, NO_BORDER, SIDEBAR_BASE_STYLES } from '../const';
+import { ACTIVE_LINK, NO_BORDER, NO_OVERFLOW, SIDEBAR_BASE_STYLES } from '../styles';
 import { SideNavItem, TSideNavigation } from '../types';
 import { SidebarItem } from './SidebarItem';
 
@@ -99,7 +99,7 @@ export const DrupalSideNav = ({ sideNavigation, root }: { sideNavigation: TSideN
     }) => {
       return (
         <>
-          <li className="m-0 p-0">
+          <li className={`m-0 p-0 ${css({ ...NO_OVERFLOW })}`}>
             {displayRoot && (
               <div className={css(SIDEBAR_BASE_STYLES)}>
                 <Button
@@ -121,7 +121,7 @@ export const DrupalSideNav = ({ sideNavigation, root }: { sideNavigation: TSideN
               </div>
             )}
           </li>
-          <li key={item.id} className={`m-0 p-0 ${isActive ? css({ ...ACTIVE_LINK }) : ''}`}>
+          <li key={item.id} className={`m-0 p-0 ${css({ ...NO_OVERFLOW })} ${isActive ? css({ ...ACTIVE_LINK }) : ''}`}>
             <SidebarItem item={item} onClickNextLevel={onClickNextLevel} />
           </li>
         </>
