@@ -2,7 +2,10 @@ export const dialogStyles = {
   height: '85vh',
   overflow: 'auto',
   minHeight: 'fit-content',
-  margin: '8px',
+  marginTop: '8px',
+  marginBottom: '8px',
+  marginRight: '8px',
+  marginLeft: '8px',
 } as const;
 
 export const mimicTextArea = {
