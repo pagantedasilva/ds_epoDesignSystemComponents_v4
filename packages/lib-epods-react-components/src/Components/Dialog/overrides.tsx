@@ -36,6 +36,7 @@ export const overrides = (props: ISmartProps, setNodeRef, dragStyles = {}) => {
         'data-epo': `epo-dialog-modal-${meta.version}`,
         role: 'dialog',
         'aria-modal': (props.isModal ?? true) || undefined,
+        'aria-label': props.header || undefined,
       },
     },
     DialogContainer: {

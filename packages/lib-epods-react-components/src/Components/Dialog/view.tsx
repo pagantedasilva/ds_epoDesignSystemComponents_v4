@@ -112,7 +112,7 @@ const DialogComponent = React.forwardRef((props: IDummyProps & { top: number; le
       {...rest}
       size={layout}
       ref={ref}
-      focusLock={isModal}
+      focusLock={focusLock ?? (isModal !== false && (isModal ?? true))}
       onClose={handleClose}
       overrides={
         overrides

@@ -31,6 +31,7 @@ export const PlaygroundLite = ({
   disableClearTooltip,
   isDraggable,
   displayHeaderIcon,
+  focusLock,
   isModal,
 }: DialogProps) => {
   const [isOpen, setIsOpen] = useState(false);
@@ -49,7 +50,7 @@ export const PlaygroundLite = ({
         isDraggable={isDraggable}
         displayHeaderIcon={displayHeaderIcon}
         autofocus={false}
-        focusLock={false}
+        focusLock={focusLock}
         layout={layout}
         hideHeader={hideHeader}
         headerEllipsis={headerEllipsis}
