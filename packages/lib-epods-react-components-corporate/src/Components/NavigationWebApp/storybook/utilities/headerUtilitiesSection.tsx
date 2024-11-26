@@ -2,12 +2,10 @@ import React, { useState } from 'react';
 import { Button } from '@epo/epods-react-components/lib/Components/Button';
 import { DropdownSelectorOptionObject } from '../../../DropdownSelector/types';
 import { DropdownSelector, DropdownSelectorOption } from '../../../DropdownSelector';
-import { useStyletron } from '../../../../Themes';
 
 export const HeaderUtilitiesSection = (props) => {
 const {languages, selectedLanguage, handleLanguageSelection} = props;
   
-    const [css] = useStyletron();
   
     return (
       <>

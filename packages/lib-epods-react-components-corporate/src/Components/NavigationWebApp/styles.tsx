@@ -1,41 +1,26 @@
 import { StyleObject } from "src/Themes";
 
-// export const navigationLanguagesPanelStyles = (openSubmenu) => {
-//   return {
-
-//     '@media screen and (max-width: 768px)': {
-//       display: 'block',
-//       opacity: openSubmenu ? 1 : 0,
-//       zIndex: 1001,
-//       minWidth: '100%',
-//     },
-
-//     backgroundColor: 'var(--epods--color-corporate-cool-grey-29)',
-//     position: 'relative',
-//     padding: 'var(--epods--space-inset-xs)',
-//     height: '64px',
-//     width: openSubmenu ? '400px' : '0px',
-//     display: 'none',
-//   } as StyleObject;
-// };
-
 export const navigationWrapper = {
   display: 'flex',
   height: '100vh',
   width: 'fit-content',
 }
   // ASIDE: (PRIMARY PANEL)
+  // -----
   export const navigationUtilitiesAndPrimaryPanelWrapper = (isMenuOpenOrExpanded) => {
     return {
 
       '@media screen and (max-width: 768px)': {
-        display: (isMenuOpenOrExpanded) ? 'block' : 'none',
+        // display: (isMenuOpenOrExpanded) ? 'block' : 'none',
         zIndex: 1000,
         width: '100vw',
         // height: '100%',
         position: 'fixed',
         // position: 'relative',
         left: 0,
+        visibility: (isMenuOpenOrExpanded) ? '1' : '0',
+        opacity: (isMenuOpenOrExpanded) ? '1' : '0',
+        transition: 'opacity 1s ease, visibility 1s ease'
       },
       
       backgroundColor: '#333a44',
@@ -66,7 +51,7 @@ export const navigationWrapper = {
 
       export const navigationUtilitiesMenuButtonStyles = (isActive) => {
         return {
-          backgroundColor: isActive ? 'var(--epods--color-corporate-cool-grey-35)' : 'unset'
+          backgroundColor: isActive ? 'var(--epods--color-corporate-cool-grey-35) !important' : 'unset'
         } as StyleObject
       }
 
@@ -75,6 +60,7 @@ export const navigationWrapper = {
     }
 
   // MAIN: (SECONDARY PANEL)
+  // ----
   export const navigationUtilitiesAndSecondaryPanelWrapper = (value) => {
     return {
       flexGrow: 0,
@@ -90,16 +76,15 @@ export const navigationWrapper = {
     
         '@media screen and (max-width: 768px)': {
           zIndex: 1001,
-          // opacity: openSubmenu ? 1 : 0,
-          // transition: 'opacity 1s ease',
+          transition: 'opacity 1s ease, visibility 1s ease'
         },
     
         backgroundColor: 'var(--epods--color-corporate-cool-grey-29)',
         padding: 'var(--epods--space-inset-s)',
-        position: 'relative', // Cambiado a posición absoluta
-        top: 0, // Asegura que empiece desde la parte superior
-        bottom: 0, // Asegura que termine en la parte inferior
-        height: '100%', // Asegura que el panel secundario ocupe toda la altura del padre
+        position: 'relative', 
+        top: 0, 
+        bottom: 0, 
+        height: '100%',
         width: openSubmenu
           ? !isMobile
             ? '400px'
@@ -110,28 +95,10 @@ export const navigationWrapper = {
     };
 
 
-// export const rightUtilitiesStyles = () => {
-//   return {
-//     display: 'none',
-
-//     '@media screen and (max-width: 768px)': {
-//       display: 'flex',
-//       alignItems: 'center',
-//       gap: 'var(--epods--space-inset-xs2)',
-//     },
-//   } as StyleObject;
-// }
 
 
 
-// export const secondaryNavigationPanelUtilitiesStyles = {
-//   display: ''
-// } as StyleObject;
-
-
-
-
-
+// ANIMATIONS
 export const fadeIn = {
   opacity: 1,
   transition: 'opacity 0.3s ease-in',

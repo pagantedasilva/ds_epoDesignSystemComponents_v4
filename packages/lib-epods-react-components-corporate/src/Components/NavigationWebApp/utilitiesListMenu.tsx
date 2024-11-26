@@ -40,7 +40,7 @@ export const NavigationUtilitiesListComponent = forwardRef<HTMLDivElement, Utili
                 iconBefore={item.icon}
                 className={css(navigationUtilitiesMenuButtonStyles(selectedUtility === item.name))}
               >
-                {item.icon === '' && item.selectedLanguageShortLabel}
+                {item.icon === '' && item.selectedLanguageShortLabel} 
               </Button>
             );
           })}

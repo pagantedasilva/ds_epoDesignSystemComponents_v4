@@ -32,6 +32,7 @@ export const navigationItemWrapperStyles = (isExpanded, isActive, theme, isCard)
       boxShadow: '0 0 0 4px #00D3FF66, #00D3FF66 0 0 0 2px',
     },
     marginBottom: 'var(--epods--space-inset-xxs)',
+    transition: 'opacity 1s ease, visibility 1s ease'
   };
 };
 

@@ -6,16 +6,14 @@ import { LinkedListItemType, NavigationPanelProps } from './types';
 import { convertToLinkedList, getParent } from './utils';
 import {
   navigationUtilitiesAndPrimaryPanelWrapper,
-  navigationSecondaryPanelStyles,
   navigationUtilitiesAndSecondaryPanelWrapper,
-  navTopUtilitiesStyles,
+  navigationSecondaryPanelWrapper,
   navigationWrapper,
   fadeOut,
   fadeIn,
   moveDown,
   moveLeft,
   mainWrapperInPrimaryPanel,
-  navigationSecondaryPanelWrapper,
 } from './styles';
 import { Button } from '../Button';
 import { NavigationItem } from '../NavigationItem';
