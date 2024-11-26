@@ -85,6 +85,29 @@
       }
     }
 
+    .p-inputtext {
+      font-family: var(--epods--font-base);
+      font-size: var(--epods--font-size-p);
+      color: var(--epods--color-input-text);
+      width: 100%;
+      padding: var(--epods--padding-topBottom-input) var(--epods--padding-left-input);
+      height: var(--epods--height-input);
+      background-color: var(--epods--color-bg-input);
+      border-color: var(--epods--color-border);
+
+      &::placeholder {
+        color: var(--epods--color-input-placeholder);
+      }
+
+      &:enabled:focus {
+        box-shadow: 0 0 0 var(--epods--focus-width-input) var(--epods--color-border-focus);
+        border-color: var(--epods--color-border-active);
+      }
+      &:enabled:hover {
+        border: 1px solid var(--epods--color-border-active);
+      }
+    }
+
     .p-column-resizer {
       background: var(--epods--color-border-light);
       border-radius: 3px;
