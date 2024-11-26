@@ -50,10 +50,10 @@ export const uListStyles = (currentEditingTab: TtabId | undefined, phantom: bool
     padding: '0',
     whiteSpace: 'nowrap',
     pointerEvents: 'all',
-    borderTop: `2px solid ${borderColor}`,
-    borderBottom: `2px solid ${borderColor}`,
-    borderLeft: `1px solid ${borderColor}`,
-    borderRight: `1px solid ${borderColor}`,
+    borderTop: `var(--epods--tab-advanced-border-width) solid ${borderColor}`,
+    borderBottom: `var(--epods--tab-advanced-border-width) solid ${borderColor}`,
+    borderLeft: `var(--epods--tab-advanced-border-width) solid ${borderColor}`,
+    borderRight: `var(--epods--tab-advanced-border-width) solid ${borderColor}`,
   };
 };
 export const listItemStyles = (disabled: boolean | undefined): StyleObject => {
@@ -152,9 +152,12 @@ export const TabItemStyles = ({
     flexDirection: 'row',
     minWidth: '0',
     position: 'relative',
-    borderTop: isActive && !phantom ? '2px solid var(--epods--color-bg-primary)' : '2px solid transparent',
-    borderRight: phantom ? 'none' : '1px solid var(--epods--color-bg-secondary)',
-    borderLeft: phantom ? 'none' : '1px solid var(--epods--color-bg-secondary)',
+    borderTop:
+      isActive && !phantom
+        ? 'var(--epods--tab-advanced-selected-clue-height) solid var(--epods--color-bg-primary)'
+        : 'var(--epods--tab-advanced-selected-clue-height) solid transparent',
+    borderRight: phantom ? 'none' : 'var(--epods--tab-advanced-separator-width) solid var(--epods--color-bg-secondary)',
+    borderLeft: phantom ? 'none' : 'var(--epods--tab-advanced-separator-width) solid var(--epods--color-bg-secondary)',
     width: 'auto',
     ':hover': {
       backgroundColor: disabled
