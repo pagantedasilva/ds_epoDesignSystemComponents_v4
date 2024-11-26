@@ -40,7 +40,7 @@ export const overrides = (props: ISmartProps, setNodeRef, dragStyles = {}) => {
     },
     DialogContainer: {
       style: {
-        ...dialogBackdropStyles(props),
+        ...dialogBackdropStyles(props.isModal ?? true),
       },
     },
     Close: {

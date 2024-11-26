@@ -131,12 +131,12 @@ export const dialogDialogStyles = (props: IDummyProps) => {
 };
 
 // TODO change background color to var(--epods--color-grey-950) with color opacity (needed alignment with UX team)
-export const dialogBackdropStyles = (props: IDummyProps): StyleObject => {
-  const backgroundColor = props.isModal === false ? 'transparent' : 'rgba(69, 90, 100, 0.15)';
+export const dialogBackdropStyles = (isModal: boolean): StyleObject => {
+  const backgroundColor = isModal === false ? 'transparent' : 'rgba(69, 90, 100, 0.15)';
   return {
     backgroundColor,
     zIndex: 'var(--epods--zindex-modal-backdrop)' as any,
-    pointerEvents: props.isModal === false ? 'none' : 'auto',
+    pointerEvents: isModal === false ? 'none' : 'auto',
   };
 };
 
