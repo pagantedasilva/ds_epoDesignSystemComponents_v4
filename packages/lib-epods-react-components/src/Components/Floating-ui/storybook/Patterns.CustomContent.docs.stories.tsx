@@ -173,101 +173,115 @@ export const CustomContent = () => {
     );
   };
 
-  const ItemWithDSFocusManagement = () => {
+  const ItemWithCircularFocus = () => {
     const inputRef = React.useRef<HTMLInputElement | null>(null);
-    const [value, setValue] = useState('Default');
-    const labelButtonRef = React.useRef<HTMLInputElement | null>();
+    const containerRef = React.useRef<HTMLDivElement | null>(null);
+    const [value, setValue] = React.useState('Default');
+
+    const handleKeyDown = (event: React.KeyboardEvent) => {
+      if (event.key !== 'Tab') return;
+
+      const focusableElements = Array.from(
+        containerRef.current?.querySelectorAll(
+          'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])'
+        ) || []
+      );
+
+      if (focusableElements.length === 0) return;
+
+      const firstElement = focusableElements[0] as HTMLElement;
+      const lastElement = focusableElements[focusableElements.length - 1] as HTMLElement;
+
+      if (event.shiftKey && document.activeElement === firstElement) {
+        event.preventDefault();
+        lastElement.focus();
+      } else if (!event.shiftKey && document.activeElement === lastElement) {
+        event.preventDefault();
+        firstElement.focus();
+      }
+    };
 
     return (
       <div
+        ref={containerRef}
+        onKeyDown={handleKeyDown}
         onClick={(e) => {
           e.preventDefault();
           e.stopPropagation();
         }}
       >
-        <button
-          className="bg border-0 d-flex align-items-center w-100"
-          ref={labelButtonRef as any}
-          onMouseLeave={(e) => {
-            e.currentTarget.setAttribute('z-index', '0');
-          }}
-          tabIndex={-1}
-        >
-          <Icon icon="drawers_outline" />
-          <div>Edit drawer label</div>
-        </button>
-        <div>Changes apply to this drawer</div>
-        <FormControl
-          caption="Optional help text"
-          error={() => console.log('error')}
-          positive={true}
-          disabled={false}
-          warning={false}
-          size={'default'}
-          label={
-            <>
-              Input example <span className="regular">(optional)</span>
-            </>
-          }
-        >
-          <div
-            className={css({
-              display: 'flex',
-              flexDirection: 'column',
-              gap: '6px',
-            })}
+        <div onMouseDown={() => console.log('test')}>
+          <div>
+            <Icon icon="drawers_outline" />
+            <div>Edit drawer label</div>
+          </div>
+          <div>Changes apply to this drawer</div>
+          <FormControl
+            caption="Optional help text"
+            error={() => console.log('error')}
+            positive={true}
+            disabled={false}
+            warning={false}
+            size={'default'}
+            label={
+              <>
+                Input example <span className="regular">(optional)</span>
+              </>
+            }
           >
-            <Input
-              tabIndex={0}
-              name="name"
-              id="id-input"
-              data-test="test"
-              value={value}
-              size={'default'}
-              aria-label="Real label"
-              warning={false}
-              disabled={false}
-              onChange={(e: any) => {
-                setValue(e.target.value);
-                console.log(inputRef);
-              }}
-              onFocus={() => {
-                labelButtonRef.current?.setAttribute('z-index', '0');
-              }}
-            />
-            <Input
-              tabIndex={0}
-              name="name"
-              id="id-input"
-              data-test="test"
-              value={value}
-              size={'default'}
-              aria-label="Real label"
-              warning={false}
-              disabled={false}
-              onChange={(e: any) => {
-                setValue(e.target.value);
-                console.log(inputRef);
-              }}
-              onFocus={() => {
-                labelButtonRef.current?.setAttribute('z-index', '0');
-              }}
-            />
             <div
               className={css({
                 display: 'flex',
+                flexDirection: 'column',
                 gap: '6px',
               })}
             >
-              <Button size="default" aria-label="Edit">
-                Save
-              </Button>
-              <Button size="default" aria-label="Edit">
-                Cancel
-              </Button>
+              <Input
+                tabIndex={0}
+                name="name"
+                id="id-input"
+                data-test="test"
+                value={value}
+                size={'default'}
+                aria-label="Real label"
+                warning={false}
+                disabled={false}
+                onChange={(e: any) => {
+                  setValue(e.target.value);
+                  console.log(inputRef);
+                }}
+              />
+              <Input
+                tabIndex={0}
+                name="name"
+                id="id-input"
+                data-test="test"
+                value={value}
+                size={'default'}
+                aria-label="Real label"
+                warning={false}
+                disabled={false}
+                onChange={(e: any) => {
+                  setValue(e.target.value);
+                  console.log(inputRef);
+                }}
+              />
+              <div
+                className={css({
+                  display: 'flex',
+                  gap: '6px',
+                })}
+              >
+                <Button size="default" aria-label="Edit">
+                  Save
+                </Button>
+                <Button size="default" aria-label="Edit">
+                  Cancel
+                </Button>
+              </div>
             </div>
-          </div>
-        </FormControl>
+          </FormControl>
+        </div>
       </div>
     );
   };
@@ -308,10 +322,10 @@ export const CustomContent = () => {
         </DecorativeDrawer>
       </div>
       <div className={css(containerStyles)}>
-        <h4>3. DS focus management</h4>
+        <h4>3. Circular focus on input</h4>
         <DecorativeDrawer>
           <FloatingDropdownMenu
-            items={generateTagDrawerItems(<ItemWithDSFocusManagement />)}
+            items={generateTagDrawerItems(<ItemWithCircularFocus />)}
             buttonComponent={
               <Button iconBefore="more_vert" size="default" aria-label="Edit" theme="tertiary-phantom" />
             }
