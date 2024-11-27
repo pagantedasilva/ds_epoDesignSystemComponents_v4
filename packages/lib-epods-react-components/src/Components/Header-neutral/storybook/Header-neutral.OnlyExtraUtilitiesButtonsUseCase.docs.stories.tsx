@@ -15,6 +15,7 @@ import { Badge } from '../../Badge';
 import { useStyletron } from '../../../Themes';
 
 import './DFR.scss';
+import { Tooltip } from '../../Tooltip';
 
 export default {
   title: 'EPO/HeaderNeutral/Variants',
@@ -70,7 +71,9 @@ export const OnlyExtraUtilitiesButtonUseCase = ({ ...args }: HeaderNeutralProps)
       <ApplicationNumber
         number="EP20177698"
         procedureType="EP"
-        contextMenu={<Button className="ml-s h-auto p-xs" theme="toggle" iconBefore="more_vert" />}
+        contextMenu={<Tooltip content="More actions">
+          <Button className="ml-s h-auto p-xs" theme="toggle" iconBefore="more_vert" aria-label="More actions" />
+        </Tooltip>}
       />
       <HeaderDivider />
       <Button
