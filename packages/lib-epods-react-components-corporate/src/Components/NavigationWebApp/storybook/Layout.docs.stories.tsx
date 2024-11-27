@@ -15,6 +15,8 @@ import { UserActionSelector } from './utilities/userActions/userActionSelector';
 import { apps } from './utilities/apps/apps';
 import { AppType } from './utilities/apps/types';
 import { AppSelector } from './utilities/apps/appSelector';
+import { FooterMinimal } from '../../Footer/storybook/assets/Footer';
+import { useStyletron } from '../../../Themes';
 
 export default {
   title: 'Navigation/NavigationWebApp',
@@ -23,13 +25,12 @@ export default {
 };
 
 export const Layout = ({ ...args }: WebAppsHeaderProps) => {
-
   const [isMenuOpenOrExpanded, setIsMenuOpenOrExpanded] = useState<boolean>(false);
   const [selectedLanguage, setSelectedLanguage] = useState<LanguageType>(languages[0]);
   const [selectedUserAction, setSelectedUserAction] = useState<UserActionType>(userActions[0]);
   const [selectedApp, setSelectedApp] = useState<AppType>(userActions[0]);
 
-
+  const [css] = useStyletron();
 
   const handleLanguageSelection = (language: LanguageType) => {
     setSelectedLanguage(language);
@@ -52,15 +53,12 @@ export const Layout = ({ ...args }: WebAppsHeaderProps) => {
     setIsMenuOpenOrExpanded(state);
   };
 
-
-
   const webAppsHeaderRef = useRef<HTMLDivElement | null>(null);
 
-
-
   return (
-    <div className="vw-100 vh-100 d-flex flex-column m-n-s">
+    <div>
       <WebAppsHeader
+        className={`position-sticky ${css({ top: 0, zIndex: 'var(--epods--zindex-sticky)' })}`}
         ref={webAppsHeaderRef}
         {...args}
         isMenuOpened={isMenuOpenOrExpanded}
@@ -74,47 +72,78 @@ export const Layout = ({ ...args }: WebAppsHeaderProps) => {
           />
         }
       ></WebAppsHeader>
-
-      <NavigationWebApp
-        webAppsHeaderRef={webAppsHeaderRef}
-        isMenuOpenOrExpanded={isMenuOpenOrExpanded}
-        toggleMenu={toggleMenuFromSidebar}
-        navigation={navigation}
-        navigationUtilitiesList={[
-          { icon: 'person', label: 'User', name: 'user_utility' },
-          { icon: '', label: 'Language', name: 'language_utility', selectedLanguageShortLabel: selectedLanguage.shortLabel },
-          { icon: 'apps', label: 'Apps', name: 'apps_utility' },
-        ]}
-        navigationUtilitiesContent={[
-          {
-            utilityName: 'user_utility',
-            utilityContent: () => (
-              <UserActionSelector
-                userActions={userActions}
-                handleUserActionSelection={handleUserActionSelection}
-                selectedUserAction={selectedUserAction}
-              />
-            ),
-          },
-          {
-            utilityName: 'language_utility',
-            utilityContent: () => (
-              <LanguageSelector
-                languages={languages}
-                handleLanguageSelection={handleLanguageSelection}
-                selectedLanguage={selectedLanguage}
-              />
-            ),
-          },
-          {
-            utilityName: 'apps_utility',
-            utilityContent: () => (
-              <AppSelector apps={apps} handleAppSelection={handleAppSelection} selectedApp={selectedApp} />
-            ),
-          },
-        ]}
-        selectedLanguageLabel={selectedLanguage.shortLabel}
-      />
+      <div className="d-flex">
+        <NavigationWebApp
+          // className="position-fixed"
+          webAppsHeaderRef={webAppsHeaderRef}
+          isMenuOpenOrExpanded={isMenuOpenOrExpanded}
+          toggleMenu={toggleMenuFromSidebar}
+          navigation={navigation}
+          navigationUtilitiesList={[
+            { icon: 'person', label: 'User', name: 'user_utility' },
+            {
+              icon: '',
+              label: 'Language',
+              name: 'language_utility',
+              selectedLanguageShortLabel: selectedLanguage.shortLabel,
+            },
+            { icon: 'apps', label: 'Apps', name: 'apps_utility' },
+          ]}
+          navigationUtilitiesContent={[
+            {
+              utilityName: 'user_utility',
+              utilityContent: () => (
+                <UserActionSelector
+                  userActions={userActions}
+                  handleUserActionSelection={handleUserActionSelection}
+                  selectedUserAction={selectedUserAction}
+                />
+              ),
+            },
+            {
+              utilityName: 'language_utility',
+              utilityContent: () => (
+                <LanguageSelector
+                  languages={languages}
+                  handleLanguageSelection={handleLanguageSelection}
+                  selectedLanguage={selectedLanguage}
+                />
+              ),
+            },
+            {
+              utilityName: 'apps_utility',
+              utilityContent: () => (
+                <AppSelector apps={apps} handleAppSelection={handleAppSelection} selectedApp={selectedApp} />
+              ),
+            },
+          ]}
+          selectedLanguageLabel={selectedLanguage.shortLabel}
+        />
+        <div className="w-100 h-100 m-s">
+          <div className="justify-content-center rounded-lg bg-info d-flex align-center p-xl my-xl w-100">
+            Test content
+          </div>
+          <div className="justify-content-center rounded-lg bg-info d-flex align-center p-xl my-xl w-100">
+            Test content
+          </div>
+          <div className="justify-content-center rounded-lg bg-info d-flex align-center p-xl my-xl w-100">
+            Test content
+          </div>
+          <div className="justify-content-center rounded-lg bg-info d-flex align-center p-xl my-xl w-100">
+            Test content
+          </div>
+          <div className="justify-content-center rounded-lg bg-info d-flex align-center p-xl my-xl w-100">
+            Test content
+          </div>
+          <div className="justify-content-center rounded-lg bg-info d-flex align-center p-xl my-xl w-100">
+            Test content
+          </div>
+          <div className="justify-content-center rounded-lg bg-info d-flex align-center p-xl my-xl w-100">
+            Test content
+          </div>
+        </div>
+      </div>
+      <FooterMinimal />
     </div>
   );
 };
