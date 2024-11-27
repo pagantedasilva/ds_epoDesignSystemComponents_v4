@@ -1,12 +1,12 @@
 import React from 'react';
 import { render, cleanup } from '@testing-library/react';
 import { axe, toHaveNoViolations } from 'jest-axe';
-import { Label, LabelProps } from '..';
+import { CardLabel, CardLabelProps } from '..';
 
 expect.extend(toHaveNoViolations);
 
 describe('Label Component', () => {
-  const defaultProps: LabelProps = {
+  const defaultProps: CardLabelProps = {
     variant: 'regular',
     mediaIcon: 'Facebook',
     position: 'left',
@@ -15,25 +15,25 @@ describe('Label Component', () => {
   afterEach(cleanup);
 
   it('renders the label text', () => {
-    const { getByText } = render(<Label {...defaultProps}>Test Label</Label>);
+    const { getByText } = render(<CardLabel {...defaultProps}>Test Label</CardLabel>);
     expect(getByText('Test Label')).toBeInTheDocument();
   });
 
   it('renders the correct variant', () => {
-    const { container } = render(<Label {...defaultProps} variant="promotional" />);
+    const { container } = render(<CardLabel {...defaultProps} variant="promotional" />);
     expect(container.firstChild).toHaveStyle('background-color: var(--epods--color-bg-primary-active)');
   });
 
   it('renders the social media icon when variant is social-media', () => {
-    const { container } = render(<Label {...defaultProps} variant="social-media" mediaIcon="Facebook" />);
+    const { container } = render(<CardLabel {...defaultProps} variant="social-media" mediaIcon="Facebook" />);
     expect(container.querySelector('svg')).toBeInTheDocument();
   });
 
   it('renders the label text when variant is not social-media', () => {
     const { getByText } = render(
-      <Label {...defaultProps} variant="regular">
+      <CardLabel {...defaultProps} variant="regular">
         Regular Label
-      </Label>
+      </CardLabel>
     );
     expect(getByText('Regular Label')).toBeInTheDocument();
   });
