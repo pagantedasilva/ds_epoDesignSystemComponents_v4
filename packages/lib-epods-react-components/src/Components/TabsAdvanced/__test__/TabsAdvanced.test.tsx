@@ -5,6 +5,7 @@ import { keyboard } from '@testing-library/user-event/dist/keyboard';
 import { wrappedWithTheme } from '../../../Utilities/test/test-utils';
 import { render, screen, fireEvent, cleanup } from '@testing-library/react';
 import { TabsAdvanced } from '../';
+import { ITabItem, TTabPopoverOption, IDropdownEvent } from '../types';
 import { TAB_ITEM_TEST_ID } from '../constants';
 
 describe('TabsAdvanced component', () => {
@@ -12,10 +13,9 @@ describe('TabsAdvanced component', () => {
   const swapSession = jest.fn();
   const onDropdownAction = jest.fn(); */
 
-  const defaultTabOptions = [
+  const defaultTabOptions: TTabPopoverOption[] = [
     {
       label: 'Session history',
-      icon: false,
     },
     { label: 'Clone', icon: 'content_copy', actionId: 'clone' },
     { label: 'Rename', icon: 'mode_edit', actionId: 'rename' },
@@ -310,7 +310,7 @@ describe('TabsAdvanced component', () => {
 
   test('should clone tab after right click and Clone option', () => {
     const { container } = render(<SessionTabsComponent />);
-    expect(screen.getByTestId('session-tabs-list').textContent).toBe('Tab 1 Tab 2 Tab 3 ');
+    expect(screen.getByTestId('session-tabs-list').textContent).toBe('Tab 1Tab 2Tab 3');
     const tabs = screen.queryAllByTestId(TAB_ITEM_TEST_ID);
     fireEvent.contextMenu(tabs[0]);
     // expect(screen.getByLabelText('Clone')).toBeInTheDocument(); // TODO: Fix test
@@ -370,11 +370,9 @@ describe('SessionTabs component with tab overflow', () => {
   const defaultTabOptions = [
     {
       label: 'Session history',
-      icon: false,
     },
     {
       label: 'Session history',
-      icon: false,
     },
     { label: 'Clone', icon: 'content_copy', actionId: 'clone' },
     { label: 'Rename', icon: 'mode_edit', actionId: 'rename' },

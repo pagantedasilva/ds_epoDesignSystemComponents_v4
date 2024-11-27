@@ -52,13 +52,14 @@ export const PopoverListItem = (props: any) => {
           className={css({
             fontFamily: 'var(--epods--font-secondary)',
             fontWeight: '100',
-            fontSize: size === 'compact'
-              ? 'var(--epods--dropdown-compact-font-size)'
-              : size === 'large'
-                ? 'var(--epods--dropdown-large-font-size)'
-                : size === 'mini'
-                  ? 'var(--epods--dropdown-mini-font-size)'
-                  : 'var(--epods--dropdown-default-font-size)',
+            fontSize:
+              size === 'compact'
+                ? 'var(--epods--dropdown-compact-font-size)'
+                : size === 'large'
+                  ? 'var(--epods--dropdown-large-font-size)'
+                  : size === 'mini'
+                    ? 'var(--epods--dropdown-mini-font-size)'
+                    : 'var(--epods--dropdown-default-font-size)',
           })}
         >
           {label}
