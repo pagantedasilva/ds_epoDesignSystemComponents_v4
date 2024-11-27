@@ -66,8 +66,6 @@ export const View = (props: IDummyProps) => {
   });
   const [isHeaderSideCanvasOpen, setIsHeaderSideCanvasOpen] = useState<boolean>(false);
 
-  console.log('view, ', tooltipProductLogo)
-
   const clearSideCanvas = () => {
     setIsHeaderSideCanvasOpen(false);
     setActiveSideCanvas(ActiveSideCanvas.NONE);

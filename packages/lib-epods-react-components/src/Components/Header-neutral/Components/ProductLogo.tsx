@@ -24,7 +24,7 @@ const ProductLogo: React.FunctionComponent<IProductLogo> = ({
   size,
   productLogoClassname = '',
   productLogoContainer,
-  tooltipProductLogo = 'aa',
+  tooltipProductLogo = '',
   tooltipPlacement = 'bottom',
   showProductLogoTooltipWhenViewportWidthHas = 1280,
 }) => {
