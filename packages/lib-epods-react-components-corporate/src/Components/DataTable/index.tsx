@@ -3,6 +3,7 @@ import { DataTable as BaseDataTable} from 'primereact/datatable';
 import { DataTableProps } from './types';
 import * as meta from '../../meta-data.json';
 
+export { Column } from '@epo/epods-react-components/lib/Components/Column';
 export const DataTable = React.forwardRef((props: DataTableProps) => {
   const { className } = props;
 

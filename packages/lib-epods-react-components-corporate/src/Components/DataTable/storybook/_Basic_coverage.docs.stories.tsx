@@ -4,6 +4,7 @@ import { DataTable } from '..';
 import { playgroundStyles } from '../../../../../lib-epods-react-components/src/Utilities/utils/Storybook/Customs';
 import { Column } from '@epo/epods-react-components/lib/Components/Column';
 import { MIcon } from '@epo/epods-react-components/lib/Components/Icon';
+import { useStyletron } from 'styletron-react';
 
 export default {
   title: 'Information/DataTable/Variants',
@@ -29,15 +30,15 @@ interface Coverage {
   coverage: Number;
 }
 
+interface Columns {
+  field: string;
+  header: string;
+}
+
 export const coverage = () => {
-  interface Columns {
-    field: string;
-    header: string;
-  }
-
-
   const [products, setProducts] = useState<Coverage[]>([]);
   const [selectedColumns, setSelectedColumns] = useState<Columns[]>([]);
+  const [css] = useStyletron();
 
   const columns = [
     { field: 'country', header: 'Attribute name' },
@@ -116,11 +117,5 @@ export const coverage = () => {
     />
   ));
 
-  return (
-    <div>
-      <div className="card">
-        <DataTable value={products}>{dynamicColumns}</DataTable>
-      </div>
-    </div>
-  );
+  return <DataTable value={products}>{dynamicColumns}</DataTable>;
 };

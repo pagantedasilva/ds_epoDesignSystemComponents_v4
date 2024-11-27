@@ -1,4 +1,5 @@
 @layer primereact {
+  [epo-theme='corporate'] {
   .p-carousel {
     .p-carousel-indicators .p-carousel-indicator.p-highlight button {
       background-color: $primaryColor;
@@ -23,193 +24,6 @@
     }
   }
 
-  /** TABLE **/
-  .p-datatable {
-    .p-datatable-tbody {
-      > tr {
-        &.p-datatable-dragpoint-top > td {
-          box-shadow: inset 0 2px 0 0 $primaryColor;
-        }
-
-        &.p-datatable-dragpoint-bottom > td {
-          box-shadow: inset 0 -2px 0 0 $primaryColor;
-        }
-      }
-    }
-
-    &.p-datatable {
-      &.p-datatable-xs {
-        .p-datatable-header,
-        .p-datatable-thead > tr > th,
-        .p-datatable-tbody > tr > td,
-        .p-datatable-tfoot > tr > td,
-        .p-datatable-footer,
-        .p-datatable-thead > tr > th.p-filter-column {
-          @include datatable-sizes(
-            var(--epods--space-inset-xs2) var(--epods--space-inset-s),
-            var(--epods--font-size-base-c6),
-            var(--epods--line-height-base-c6)
-          );
-        }
-      }
-
-      &.p-datatable-sm {
-        .p-datatable-header,
-        .p-datatable-thead > tr > th,
-        .p-datatable-tbody > tr > td,
-        .p-datatable-tfoot > tr > td,
-        .p-datatable-footer,
-        .p-datatable-thead > tr > th.p-filter-column {
-          @include datatable-sizes(
-            var(--epods--space-inset-s) var(--epods--space-inset-s) var(--epods--space-inset-s)
-              var(--epods--space-inset-s),
-            var(--epods--font-size-base-c5),
-            var(--epods--line-height-base-c5)
-          );
-        }
-      }
-
-      &.p-datatable-lg {
-        .p-datatable-header,
-        .p-datatable-thead > tr > th,
-        .p-datatable-tbody > tr > td,
-        .p-datatable-tfoot > tr > td,
-        .p-datatable-footer,
-        .p-datatable-thead > tr > th.p-filter-column {
-          @include datatable-sizes(
-            var(--epods--space-inset-m) var(--epods--space-inset-s),
-            var(--epods--font-size-p),
-            var(--epods--line-height-base-p)
-          );
-        }
-      }
-    }
-
-    .p-inputtext {
-      font-family: var(--epods--font-base);
-      font-size: var(--epods--font-size-p);
-      color: var(--epods--color-input-text);
-      width: 100%;
-      padding: var(--epods--padding-topBottom-input) var(--epods--padding-left-input);
-      height: var(--epods--height-input);
-      background-color: var(--epods--color-bg-input);
-      border-color: var(--epods--color-border);
-
-      &::placeholder {
-        color: var(--epods--color-input-placeholder);
-      }
-
-      &:enabled:focus {
-        box-shadow: 0 0 0 var(--epods--focus-width-input) var(--epods--color-border-focus);
-        border-color: var(--epods--color-border-active);
-      }
-      &:enabled:hover {
-        border: 1px solid var(--epods--color-border-active);
-      }
-    }
-
-    .p-column-resizer {
-      background: var(--epods--color-border-light);
-      border-radius: 3px;
-      margin-top: 5px !important;
-      height: 80% !important;
-
-      &:hover {
-        width: 5px;
-        background: var(--epods--color-border);
-      }
-    }
-
-    .p-row-toggler {
-      margin-right: var(--epods--space-inset-s2);
-    }
-  }
-
-  /** TREE **/
-  .p-treetable {
-    .p-column-title {
-      font-family: var(--epods--font-base-bold);
-    }
-
-    .p-inputtext {
-      width: 100%;
-      height: var(--epods--height-input);
-    }
-
-    .p-treetable-tbody > tr > td:first-child {
-      padding: var(--epods--space-inset-s);
-    }
-
-    .p-treetable-tbody > tr > td {
-      padding: var(--epods--space-inset-s2) var(--epods--space-inset-s) var(--epods--space-inset-s2)
-        var(--epods--space-inset-s);
-    }
-
-    &.p-treetable-sm .p-treetable-tbody > tr > td {
-      padding: var(--epods--space-inset-s);
-    }
-
-    .p-treetable-toggle,
-    .p-checkbox {
-      padding: 0 !important;
-      margin-bottom: 2px !important;
-      min-width: 0 !important;
-      width: var(--epods--icon-small) !important;
-      height: var(--epods--icon-small) !important;
-    }
-
-    .p-treetable-toggle {
-      margin-right: 6px !important;
-    }
-
-    .p-checkbox {
-      margin-right: 8px !important;
-    }
-
-    .p-treetable-search {
-      max-width: 300px;
-    }
-
-    .p-treetable-thead > tr:not(:last-of-type) > th {
-      border: none;
-
-      &.p-filter-column {
-        padding: 0 var(--epods--space-inset-s) var(--epods--space-inset-s2) var(--epods--space-inset-s);
-      }
-    }
-
-    .p-treetable-thead > tr > th.p-filter-column {
-      padding: 0 var(--epods--space-inset-s) var(--epods--space-inset-s2) var(--epods--space-inset-s);
-    }
-
-    .p-column-resizer {
-      background: var(--epods--color-border-light);
-      border: 1px solid transparent;
-      border-radius: 3px;
-      cursor: col-resize;
-      display: block;
-      height: 60%;
-      margin: 0;
-      padding: 0;
-      position: absolute !important;
-      right: 1px;
-      top: 20%;
-      width: 3px;
-
-      &:hover {
-        background: var(--epods--color-border);
-        right: 0;
-        width: 5px;
-      }
-    }
-
-    p {
-      margin: 0;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
-    }
-  }
 
   /** PAGINATOR **/
   .p-paginator {
@@ -400,7 +214,9 @@
       margin: 0;
       border-radius: 0;
     }
+    
   }
+}
 
   /** FILE UPLOAD **/
   .p-fileupload {
@@ -671,3 +487,205 @@
     }
   }
 }
+
+
+
+  /** TABLE **/
+  .p-datatable {
+    .p-datatable-tbody {
+      > tr {
+        &.p-datatable-dragpoint-top > td {
+          box-shadow: inset 0 2px 0 0 $primaryColor;
+        }
+
+        &.p-datatable-dragpoint-bottom > td {
+          box-shadow: inset 0 -2px 0 0 $primaryColor;
+        }
+      }
+    }
+
+    .p-datatable-header,
+    .p-datatable-thead > tr > th,
+    .p-datatable-tbody > tr > td,
+    .p-datatable-tfoot > tr > td,
+    .p-datatable-footer,
+    .p-datatable-thead > tr > th.p-filter-column {
+      @include datatable-sizes(
+        var(--epods--space-inset-m),
+        var(--epods--font-size-c5s),
+        var(--epods--line-height-c5s)
+      );
+    }
+
+
+
+      &.p-datatable-xs {
+        .p-datatable-header,
+        .p-datatable-thead > tr > th,
+        .p-datatable-tbody > tr > td,
+        .p-datatable-tfoot > tr > td,
+        .p-datatable-footer,
+        .p-datatable-thead > tr > th.p-filter-column {
+          @include datatable-sizes(
+            var(--epods--space-inset-s),
+            var(--epods--font-size-c6),
+            var(--epods--line-height-c6)
+          );
+        }
+      }
+
+      &.p-datatable-sm {
+        .p-datatable-header,
+        .p-datatable-thead > tr > th,
+        .p-datatable-tbody > tr > td,
+        .p-datatable-tfoot > tr > td,
+        .p-datatable-footer,
+        .p-datatable-thead > tr > th.p-filter-column {
+          @include datatable-sizes(
+            var(--epods--space-inset-s),
+            var(--epods--font-size-c6),
+            var(--epods--line-height-c6)
+          );
+        }
+      }
+
+      &.p-datatable-lg {
+        .p-datatable-header,
+        .p-datatable-thead > tr > th,
+        .p-datatable-tbody > tr > td,
+        .p-datatable-tfoot > tr > td,
+        .p-datatable-footer,
+        .p-datatable-thead > tr > th.p-filter-column {
+          @include datatable-sizes(
+            var(--epods--space-inset-m),
+            var(--epods--font-size-p),
+            var(--epods--line-height-p)
+          );
+        }
+      }
+
+    .p-inputtext {
+      font-family: var(--epods--font-base);
+      font-size: var(--epods--font-size-p);
+      color: var(--epods--color-input-text);
+      width: 100%;
+      padding: var(--epods--padding-topBottom-input) var(--epods--padding-left-input);
+      height: var(--epods--height-input);
+      background-color: var(--epods--color-bg-input);
+      border-color: var(--epods--color-border);
+
+      &::placeholder {
+        color: var(--epods--color-input-placeholder);
+      }
+
+      &:enabled:focus {
+        box-shadow: 0 0 0 var(--epods--focus-width-input) var(--epods--color-border-focus);
+        border-color: var(--epods--color-border-active);
+      }
+      &:enabled:hover {
+        border: 1px solid var(--epods--color-border-active);
+      }
+    }
+
+    .p-column-resizer {
+      background: var(--epods--color-border-light);
+      border-radius: 3px;
+      margin-top: 5px !important;
+      height: 80% !important;
+
+      &:hover {
+        width: 5px;
+        background: var(--epods--color-border);
+      }
+    }
+
+    .p-row-toggler {
+      margin-right: var(--epods--space-inset-s2);
+    }
+  }
+
+  /** TREE **/
+  .p-treetable {
+    .p-column-title {
+      font-family: var(--epods--font-base-bold);
+    }
+
+    .p-inputtext {
+      width: 100%;
+      height: var(--epods--height-input);
+    }
+
+    .p-treetable-tbody > tr > td:first-child {
+      padding: var(--epods--space-inset-s);
+    }
+
+    .p-treetable-tbody > tr > td {
+      padding: var(--epods--space-inset-s2) var(--epods--space-inset-s) var(--epods--space-inset-s2)
+        var(--epods--space-inset-s);
+    }
+
+    &.p-treetable-sm .p-treetable-tbody > tr > td {
+      padding: var(--epods--space-inset-s);
+    }
+
+    .p-treetable-toggle,
+    .p-checkbox {
+      padding: 0 !important;
+      margin-bottom: 2px !important;
+      min-width: 0 !important;
+      width: var(--epods--icon-small) !important;
+      height: var(--epods--icon-small) !important;
+    }
+
+    .p-treetable-toggle {
+      margin-right: 6px !important;
+    }
+
+    .p-checkbox {
+      margin-right: 8px !important;
+    }
+
+    .p-treetable-search {
+      max-width: 300px;
+    }
+
+    .p-treetable-thead > tr:not(:last-of-type) > th {
+      border: none;
+
+      &.p-filter-column {
+        padding: 0 var(--epods--space-inset-s) var(--epods--space-inset-s2) var(--epods--space-inset-s);
+      }
+    }
+
+    .p-treetable-thead > tr > th.p-filter-column {
+      padding: 0 var(--epods--space-inset-s) var(--epods--space-inset-s2) var(--epods--space-inset-s);
+    }
+
+    .p-column-resizer {
+      background: var(--epods--color-border-light);
+      border: 1px solid transparent;
+      border-radius: 3px;
+      cursor: col-resize;
+      display: block;
+      height: 60%;
+      margin: 0;
+      padding: 0;
+      position: absolute !important;
+      right: 1px;
+      top: 20%;
+      width: 3px;
+
+      &:hover {
+        background: var(--epods--color-border);
+        right: 0;
+        width: 5px;
+      }
+    }
+
+    p {
+      margin: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+  }

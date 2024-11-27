@@ -20,22 +20,22 @@ export default {
   },
 };
 
+interface Columns {
+  field: string;
+  header: string;
+}
+
+interface Sentiments {
+  name: string;
+  vGood?: boolean;
+  good?: boolean;
+  neutral: boolean;
+  poor: boolean;
+  vPoor: boolean;
+}
 export const sentiment = () => {
-  interface Columns {
-    field: string;
-    header: string;
-  }
 
-  interface Sentiments {
-    name: string;
-    vGood?:boolean;
-    good?:boolean;
-    neutral:boolean;
-    poor:boolean;
-    vPoor:boolean;
-  }
-
-  const [products, setProducts] = useState<Sentiments []>([]);
+  const [products, setProducts] = useState<Sentiments[]>([]);
   const [selectedColumns, setSelectedColumns] = useState<Columns[]>([]);
 
   const columns = [
@@ -48,19 +48,19 @@ export const sentiment = () => {
   ];
 
   const dataSentiments = [
-    {name:'Attribute info', vGood:true, good:false, neutral:true, poor:true,vPoor:true },
-    {name:'Attribute info', vGood:true, good:true, neutral:true, poor:true,vPoor:true },
-    {name:'Attribute info', vGood:true, good:true, neutral:true, poor:true,vPoor:true },
-    {name:'Attribute info', vGood:true, good:true, neutral:true, poor:true,vPoor:true },
-    {name:'Attribute info', vGood:true, good:true, neutral:true, poor:true,vPoor:true },
-    {name:'Attribute info', vGood:true, good:true, neutral:true, poor:true,vPoor:true },
-    {name:'Attribute info', vGood:true, good:true, neutral:true, poor:true,vPoor:true },
-    {name:'Attribute info', vGood:true, good:true, neutral:true, poor:true,vPoor:true },
-    {name:'Attribute info', vGood:true, good:true, neutral:true, poor:true,vPoor:true },
-    {name:'Attribute info', vGood:true, good:true, neutral:true, poor:true,vPoor:true },
-    {name:'Attribute info', vGood:true, good:true, neutral:true, poor:true,vPoor:true },
-    {name:'Attribute info', vGood:true, good:true, neutral:true, poor:true,vPoor:true },
-    {name:'Attribute info', vGood:true, good:true, neutral:true, poor:true,vPoor:true },
+    { name: 'Attribute info', vGood: true, good: false, neutral: true, poor: true, vPoor: true },
+    { name: 'Attribute info', vGood: true, good: true, neutral: true, poor: true, vPoor: true },
+    { name: 'Attribute info', vGood: true, good: true, neutral: true, poor: true, vPoor: true },
+    { name: 'Attribute info', vGood: true, good: true, neutral: true, poor: true, vPoor: true },
+    { name: 'Attribute info', vGood: true, good: true, neutral: true, poor: true, vPoor: true },
+    { name: 'Attribute info', vGood: true, good: true, neutral: true, poor: true, vPoor: true },
+    { name: 'Attribute info', vGood: true, good: true, neutral: true, poor: true, vPoor: true },
+    { name: 'Attribute info', vGood: true, good: true, neutral: true, poor: true, vPoor: true },
+    { name: 'Attribute info', vGood: true, good: true, neutral: true, poor: true, vPoor: true },
+    { name: 'Attribute info', vGood: true, good: true, neutral: true, poor: true, vPoor: true },
+    { name: 'Attribute info', vGood: true, good: true, neutral: true, poor: true, vPoor: true },
+    { name: 'Attribute info', vGood: true, good: true, neutral: true, poor: true, vPoor: true },
+    { name: 'Attribute info', vGood: true, good: true, neutral: true, poor: true, vPoor: true },
   ];
 
   useEffect(() => {
@@ -87,29 +87,13 @@ export const sentiment = () => {
             </div>
           );
         }
-  
-        return (
-          <div style={{ fontSize: '14px', fontWeight: '600' }}>
-            {data[col.field]}
-          </div>
-        );
+
+        return <div style={{ fontSize: '14px', fontWeight: '600' }}>{data[col.field]}</div>;
       }}
       field={col.field}
-      header={
-        <div className="d-flex align-items-center gap-s">
-          {col.header}
-        </div>
-      }
+      header={<div className="d-flex align-items-center gap-s">{col.header}</div>}
     />
   ));
-  
-  return (
-    <div>
-      <div className="card">
-        <DataTable value={products} >
-          {dynamicColumns}
-        </DataTable>
-      </div>
-    </div>
-  );
+
+  return <DataTable value={products}>{dynamicColumns}</DataTable>;
 };

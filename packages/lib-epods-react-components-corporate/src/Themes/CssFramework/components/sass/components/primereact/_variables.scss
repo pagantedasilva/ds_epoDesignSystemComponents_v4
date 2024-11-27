@@ -530,8 +530,7 @@ $tableBodyRowHoverBg: $shade200 !default;
 $tableBodyRowTextHoverColor: $shade700 !default;
 $tableBodyCellBorder: 1px solid $shade300 !default;
 $tableBodyCellBorderWidth: 0 0 1px 0 !default;
-$tableBodyCellPadding: var(--epods--space-inset-s2) var(--epods--space-inset-s) var(--epods--space-inset-s2)
-	var(--epods--space-inset-s) !default;
+$tableBodyCellPadding: var(--epods--space-inset-m) !default;
 $tableBodyRowOutlineColor: var(--epods--color-border-focus) !default;
 
 $tableFooterCellPadding: 1rem 1rem !default;
@@ -877,10 +876,10 @@ $imagePreviewActionIconFontSize: 1.5rem !default;
 $imagePreviewActionIconBorderRadius: 50% !default;
 
 :root {
-	font-family: var(--epods--font-secondary);
+	font-family: var(--epods--font-base);
 	font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
 	font-variation-settings: normal;
-	--font-family: var(--epods--font-secondary);
+	--font-family: var(--epods--font-base);
 	--font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
 	--surface-a: #{$shade000};
 	--surface-b: #{$shade100};
