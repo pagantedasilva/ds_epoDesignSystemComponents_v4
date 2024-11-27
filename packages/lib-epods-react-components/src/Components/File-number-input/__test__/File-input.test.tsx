@@ -1,14 +1,11 @@
-import React from 'react';
-import { render, screen, cleanup, fireEvent, act } from '@testing-library/react';
+import { act, cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { axe, toHaveNoViolations } from 'jest-axe';
-
-import { FileNumberInput, FileNumberInputProps } from '..';
-import FileNumberInputContextMenu from '../Components/FileNumberInputContextMenu';
-import { wrappedWithTheme } from '../../../Utilities/test/test-utils';
+import React from 'react';
 import userEvent from '@testing-library/user-event';
 import { keyboard } from '@testing-library/user-event/dist/keyboard';
-import { PLACEMENT } from 'baseui/popover';
-import { forEach } from 'lodash';
+import { FileNumberInput, FileNumberInputProps } from '..';
+import { wrappedWithTheme } from '../../../Utilities/test/test-utils';
+import FileNumberInputContextMenu from '../Components/FileNumberInputContextMenu';
 
 describe('File Input component', () => {
   const dossiers = ['EP15168899', 'EP06804383', 'EP20177698', '133166451', 'EP16188638', '15168899'];
