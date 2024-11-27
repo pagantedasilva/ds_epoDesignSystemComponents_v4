@@ -1,11 +1,11 @@
 import React from 'react';
-import { HeadlineComponent, HeadlinesPanel } from '../index';
+import { HeadlineComponent, ExpandingSectionPanel } from '../index';
 import { HeadlinesPanelProps } from '../types';
 import { argTypes } from './config/argTypes';
 
 export default {
-  title: 'Information/Headlines',
-  component: HeadlinesPanel,
+  title: 'Information/ExpandingSectionPanel',
+  component: ExpandingSectionPanel,
   argTypes: argTypes,
   args: {
     story: 'prod',
@@ -20,7 +20,7 @@ export const Playground = ({ ...args }: HeadlinesPanelProps) => {
         maxWidth: '876px',
       }}
     >
-      <HeadlinesPanel {...args}>
+      <ExpandingSectionPanel {...args}>
         <HeadlineComponent
           checked
           headline="Headline 5"
@@ -44,7 +44,7 @@ export const Playground = ({ ...args }: HeadlinesPanelProps) => {
           headline="Headline 5"
           description="Short discription text dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam."
         />
-      </HeadlinesPanel>
+      </ExpandingSectionPanel>
     </div>
   );
 };

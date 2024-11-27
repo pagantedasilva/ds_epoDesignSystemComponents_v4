@@ -6,7 +6,7 @@ export type IHeadline = {
   id: string;
 };
 
-export type HeadlinesContextType = {
+export type ExpandingSectionPanelContextType = {
   headlinesList: IHeadline[];
   setHeadlinesList: React.Dispatch<React.SetStateAction<IHeadline[]>>;
 };

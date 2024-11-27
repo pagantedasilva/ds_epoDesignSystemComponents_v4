@@ -15,10 +15,10 @@ import {
   panelOverrides,
   textContainerStyle,
 } from './styles';
-import { HeadlineProps, HeadlinesContextType, HeadlinesPanelProps, IHeadline } from './types';
+import { HeadlineProps, ExpandingSectionPanelContextType, HeadlinesPanelProps, IHeadline } from './types';
 import { Truncated } from './utils';
 
-const HeadlinesContext = createContext<HeadlinesContextType | null>(null);
+const ExpandingSectionPanelContext = createContext<ExpandingSectionPanelContextType | null>(null);
 
 const LineSeparator = ({ separatorText = 'Or only specific fields' }: { separatorText?: string }) => {
   const [css] = useStyletron();
@@ -62,7 +62,7 @@ const renderHeader = (
   );
 };
 
-export const HeadlinesPanel = React.forwardRef<HTMLElement, HeadlinesPanelProps>((props, ref) => {
+export const ExpandingSectionPanel = React.forwardRef<HTMLElement, HeadlinesPanelProps>((props, ref) => {
   const { children, title, subtitle, expanded = false, separatorText, ...rest } = props;
   const [css] = useStyletron();
   const [headlinesList, setHeadlinesList] = useState<IHeadline[]>([]);
@@ -107,7 +107,7 @@ export const HeadlinesPanel = React.forwardRef<HTMLElement, HeadlinesPanelProps>
       chevronPlacement="right"
     >
       {separatorText && <LineSeparator separatorText={separatorText} />}
-      <HeadlinesContext.Provider value={value}>
+      <ExpandingSectionPanelContext.Provider value={value}>
         <div className={css(flexContainerStyle)}>
           {React.Children.map(children, (child, index) =>
             React.isValidElement(child) ? (
@@ -117,7 +117,7 @@ export const HeadlinesPanel = React.forwardRef<HTMLElement, HeadlinesPanelProps>
             ) : null
           )}
         </div>
-      </HeadlinesContext.Provider>
+      </ExpandingSectionPanelContext.Provider>
     </StatefulPanel>
   );
 });
@@ -126,7 +126,7 @@ export const HeadlineComponent = React.forwardRef<HTMLElement, HeadlineProps>((p
   const { checked: initialChecked, id, headline, description, onChange } = props;
   const [css] = useStyletron();
   const [internalChecked, setInternalChecked] = useState(initialChecked);
-  const context = useContext(HeadlinesContext);
+  const context = useContext(ExpandingSectionPanelContext);
 
   const isChecked = () => {
     if (context) {
