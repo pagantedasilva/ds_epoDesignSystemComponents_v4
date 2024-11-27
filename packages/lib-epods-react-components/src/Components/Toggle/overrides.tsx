@@ -35,8 +35,8 @@ export const overrides = (props: IDummyProps): CheckboxOverrides => {
       },
     },
     Label: {
-      style: () => {
-        return ToggleLabelStyles();
+      style: ({ $disabled }) => {
+        return ToggleLabelStyles($disabled);
       },
     },
     Toggle: {

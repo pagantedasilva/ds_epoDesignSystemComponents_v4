@@ -34,7 +34,7 @@ export const ToggleCircleStyles = ({ $error, $checked, $isHovered }, size: keyof
   width: `var(--epods--${size}-toggle-circle-width)`,
   height: `var(--epods--${size}-toggle-circle-height)`,
   backgroundColor: 'var(--epods--color-text-inverted)',
-  ...borderWidth($error && !$checked ? '1px' : '0'),
+  ...borderWidth($error && !$checked ? 'var(--epods--toggle-circle-error-border-width)' : '0'),
   ...borderStyle('solid'),
   ...borderColor($isHovered ? 'var(--epods--color-bg-toggle-off-hover)' : 'var(--epods--color-bg-toggle-error)'),
   ...marginSize('0px !important', '0px !important', '0px !important', '0px !important'),
@@ -72,11 +72,14 @@ export const ToggleTrack = (
   if ($error) {
     result = {
       ...result,
-      ...borderWidth('1px'),
+      ...borderWidth('var(--epods--toggle-track-error-border-width)'),
       ...borderStyle('solid'),
       ...borderColor('var(--epods--color-bg-toggle-error)'),
       // override focusRing color
       '--epods--color-bg-primary': 'var(--epods--color-bg-toggle-error)',
+      outline: 'var(--epods--toggle-track-error-outline-width) var(--epods--color-bg-toggle-error) solid',
+      outlineOffset: '-1px',
+      ...(!$checked ? { boxShadow: '0 0 0 1px var(--epods--color-bg-toggle-error)' } : {}),
     };
 
     if ($isHovered) {
@@ -167,11 +170,11 @@ export const ToggleInnerLabelStyles = ({ $checked }, props: ISmartCustomProps): 
       };
 };
 
-export const ToggleLabelStyles = (): StyleObject => ({
+export const ToggleLabelStyles = ($disabled): StyleObject => ({
   ...marginSize('0', '0', '0', '0'),
   ...paddingSize('0', '0', '0', '0'),
   lineHeight: 'var(--epods--line-height-p)',
   fontFamily: 'var(--epods--font-base)',
-  fontSize: 'var(--epods--font-size-p)',
-  color: 'var(--epods--color-text-primary)',
+  fontSize: 'var(--epods--default-toggle-font-size)',
+  color: $disabled ? 'var(--epods--toggle-label-color-disabled)' : 'var(--epods--toggle-label-color)',
 });
