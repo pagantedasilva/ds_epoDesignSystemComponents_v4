@@ -95,7 +95,7 @@ const setPresetDialogSize = (size: string) => {
   return ['default', 'compact', 'mini', 'large'].includes(size);
 };
 
-export const dialogRootStyles = (props: IDummyProps) => {
+export const dialogRootStyles = (props: IDummyProps): StyleObject => {
   const { size = 'default' } = props;
   const fontSize = setPresetDialogSize(size) ? ModalTextSizes[size] : size;
   const lineHeight = setPresetDialogSize(size) ? ModalLineHeightSizes[size] : size;
@@ -105,6 +105,7 @@ export const dialogRootStyles = (props: IDummyProps) => {
     lineHeight,
     fontFamily: 'var(--epods--font-base)',
     zIndex: 'var(--epods--zindex-dialog)' as any,
+    pointerEvents: props.isModal === false ? 'none' : 'auto',
   };
 };
 
@@ -130,9 +131,13 @@ export const dialogDialogStyles = (props: IDummyProps) => {
 };
 
 // TODO change background color to var(--epods--color-grey-950) with color opacity (needed alignment with UX team)
-export const dialogBackdropStyles = {
-  backgroundColor: 'rgba(69, 90, 100, 0.15)',
-  zIndex: 'var(--epods--zindex-modal-backdrop)' as any,
+export const dialogBackdropStyles = (isModal: boolean): StyleObject => {
+  const backgroundColor = isModal === false ? 'transparent' : 'rgba(69, 90, 100, 0.15)';
+  return {
+    backgroundColor,
+    zIndex: 'var(--epods--zindex-modal-backdrop)' as any,
+    pointerEvents: isModal === false ? 'none' : 'auto',
+  };
 };
 
 export const dialogHeaderTextStyles = (props: IDummyProps) => {

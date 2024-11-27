@@ -122,6 +122,16 @@ export const argTypes = {
     description: 'Sets the modal role attribute',
     table: { category: 'Control' },
   },
+  isModal: {
+    description: 'Controls the modal functionality.',
+    table: {
+      category: 'Control',
+    },
+    defaultValue: true,
+    control: {
+      type: 'boolean',
+    },
+  },
   unstable_ModalBackdropScroll: { table: { disable: true } },
   // -----------------------------------
   id: { table: { disable: true } },
