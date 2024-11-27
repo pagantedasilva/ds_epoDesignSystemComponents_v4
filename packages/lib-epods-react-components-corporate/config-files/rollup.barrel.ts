@@ -10,6 +10,7 @@ export const barrel = {
     'src/Components/CardSubcomponents/index.tsx',
     'src/Components/Carousel/index.tsx',
     'src/Components/Checkbox/index.tsx',
+    'src/Components/Chip/index.tsx',
     'src/Components/CookieLayer/index.tsx',
     'src/Components/ContentCard/index.tsx',
     'src/Components/CorporateHeader/index.tsx',

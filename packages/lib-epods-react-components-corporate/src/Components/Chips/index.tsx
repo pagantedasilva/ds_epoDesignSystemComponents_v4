@@ -1,13 +1,13 @@
 import { Badge as BaseBadge } from '@epo/epods-react-components/lib/Components/Badge';
 import React from 'react';
 
-export type BadgeProps = {
+export type ChipProps = {
   children?: React.ReactNode;
   theme?: 'light' | 'dark';
   outline?: boolean;
 } & React.ComponentPropsWithRef<'span'>;
 
-const BadgeStyles = (props) => ({
+const ChipStyles = (props) => ({
   light: {
     borderStyle: 'solid',
     borderColor: 'var(--epods--color-corporate-cool-grey-15)',
@@ -30,9 +30,9 @@ const BadgeStyles = (props) => ({
   } as any,
 });
 
-export const Badge = React.forwardRef((props: BadgeProps, ref) => {
+export const Chip = React.forwardRef((props: ChipProps, ref) => {
   const { children, theme = 'light', className, ...rest } = props;
-  const _badgeStyles = BadgeStyles(props);
+  const _badgeStyles = ChipStyles(props);
 
   return (
     <BaseBadge {...rest} {..._badgeStyles[theme]} ref={ref} className={`${className || ''}`}>
