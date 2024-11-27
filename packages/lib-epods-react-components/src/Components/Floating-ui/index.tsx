@@ -3,13 +3,13 @@ import { MultiLevelMenuItem } from './viewMultiLevelMenuItem';
 import { SingleLevelMenuItem } from './viewSingleLevelMenuItem';
 import { PopoverSeparator } from './Components/PopoverListItem';
 import { contextMenuRootStyle } from './styles';
-import { IRootMenuContext, IFloatingDropdownMenuOverrides, IFloatingListOverrides } from './types';
+import { IRootMenuContext, TDropdownMenuProps, TListProps, TContextMenuProps, TRecursiveSubMenuProps } from './types';
 
 export const RootMenuContext = React.createContext<IRootMenuContext>({
   overrides: {},
 });
 
-export const FloatingDropdownMenu = (props: IFloatingDropdownMenuOverrides) => {
+export const FloatingDropdownMenu = (props: TDropdownMenuProps) => {
   const { items, buttonComponent, onClick, overrides } = props;
   const contextValue = {
     overrides,
@@ -17,14 +17,14 @@ export const FloatingDropdownMenu = (props: IFloatingDropdownMenuOverrides) => {
 
   return (
     <RootMenuContext.Provider value={contextValue}>
-      <MultiLevelMenuItem label={buttonComponent}>
+      <MultiLevelMenuItem label={buttonComponent as string}>
         <RecursiveSubMenu items={items} onClick={onClick} />
       </MultiLevelMenuItem>
     </RootMenuContext.Provider>
   );
 };
 
-export const FloatingContextMenu = (props: any) => {
+export const FloatingContextMenu = (props: TContextMenuProps) => {
   const { items, onClick, menuProps, closeContextMenu, overrides } = props;
 
   if (!menuProps.visible) return null;
@@ -44,7 +44,7 @@ export const FloatingContextMenu = (props: any) => {
   );
 };
 
-export const FloatingListMenu = (props: IFloatingListOverrides) => {
+export const FloatingListMenu = (props: TListProps) => {
   const { items, onClick, overrides } = props;
 
   const contextValue = {
@@ -61,31 +61,23 @@ export const FloatingListMenu = (props: IFloatingListOverrides) => {
   );
 };
 
-const RecursiveSubMenu = (props: any) => {
+const RecursiveSubMenu = (props: TRecursiveSubMenuProps) => {
   const { items, onClick } = props;
 
   return (
     <>
-      {items?.map((item, index) => {
+      {items.map((item, index) => {
         if (item.separator) {
           return <PopoverSeparator key={`separator-${index}`} />;
         }
         if (item.subList) {
           return (
-            <MultiLevelMenuItem key={`submenu-${index}`} label={item.label} icon={item.icon}>
+            <MultiLevelMenuItem key={`submenu-${index}`} label={item.label as string} icon={item.icon}>
               <RecursiveSubMenu items={item.subList} onClick={onClick} />
             </MultiLevelMenuItem>
           );
         } else {
-          return (
-            <SingleLevelMenuItem
-              key={`item-${index}`}
-              label={item.label}
-              icon={item.icon}
-              onClick={onClick}
-              item={item}
-            />
-          );
+          return <SingleLevelMenuItem key={`item-${index}`} item={item} onClick={onClick as any} />;
         }
       })}
     </>

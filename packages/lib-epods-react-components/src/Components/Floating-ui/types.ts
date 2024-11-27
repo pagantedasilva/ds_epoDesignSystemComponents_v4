@@ -8,20 +8,32 @@ import {
   UseHoverProps,
 } from '@floating-ui/react';
 
+export type TItemLabel = string | React.ReactNode;
+export type TOnClick = {
+  event: React.MouseEvent<HTMLDivElement> | React.KeyboardEvent<HTMLDivElement>;
+  item: IMenuItem;
+};
+
+export interface IMenuItem {
+  label: TItemLabel;
+  icon?: string;
+  disabled?: boolean;
+  separator?: boolean;
+  subList?: IMenuItem[];
+}
+
 export interface MultiLevelMenuItemProps {
-  label: any;
+  label: TItemLabel;
   nested?: boolean;
   children?: React.ReactNode;
-  icon?: any;
+  icon?: React.ReactNode;
   closeContextMenu?: () => void;
 }
 
 // TODO: Simplify label and icon as they are inside item object
 export interface SingleLevelMenuItemProps {
-  item?: any;
-  label: string;
-  disabled?: boolean;
-  icon: string;
+  item: IMenuItem;
+  onClick: ({ event, item }: TOnClick) => void;
 }
 
 export interface IRootMenuContext {
@@ -57,15 +69,21 @@ export interface IFloatingOverrides {
   singleItemStylesOverrides?: React.CSSProperties;
 }
 
-export interface IFloatingDropdownMenuOverrides {
-  items: any[];
-  buttonComponent: any;
-  onClick: (item: any) => void;
+interface IFloatingCommonProps {
+  items: IMenuItem[];
+  onClick: ({ event, item }: TOnClick) => void;
   overrides?: IFloatingOverrides;
+}
+interface IDropdownMenuProps {
+  buttonComponent: TItemLabel;
 }
 
-export interface IFloatingListOverrides {
-  items: any[];
-  onClick: (item: any) => void;
-  overrides?: IFloatingOverrides;
+interface IContextMenuProps {
+  menuProps: any;
+  closeContextMenu: any;
 }
+
+export type TDropdownMenuProps = IFloatingCommonProps & IDropdownMenuProps;
+export type TListProps = IFloatingCommonProps;
+export type TContextMenuProps = IFloatingCommonProps & IContextMenuProps;
+export type TRecursiveSubMenuProps = IFloatingCommonProps;

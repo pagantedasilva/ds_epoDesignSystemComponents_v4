@@ -1,5 +1,5 @@
 import * as React from 'react';
-import { SingleLevelMenuItemProps } from './types';
+import { SingleLevelMenuItemProps, TOnClick } from './types';
 import { singleItemStyles } from './styles';
 import { useFloatingTree, useListItem, useMergeRefs } from '@floating-ui/react';
 import { MenuContext } from './viewMultiLevelMenuItem';
@@ -10,13 +10,13 @@ import { PopoverListItem } from './Components/PopoverListItem';
 export const SingleLevelMenuItem = React.forwardRef<
   HTMLButtonElement,
   SingleLevelMenuItemProps & React.ButtonHTMLAttributes<HTMLButtonElement>
->(({ item, icon, label, ...props }, forwardedRef) => {
+>(({ item, ...props }, forwardedRef) => {
   const [css] = useStyletron();
   const { overrides } = React.useContext(RootMenuContext);
 
   const menu = React.useContext(MenuContext);
   const { singleItemStylesOverrides } = overrides ?? {};
-  const listItem = useListItem({ label: item.disabled ? null : label });
+  const listItem = useListItem({ label: item.disabled ? null : item.label?.toString() });
   const tree = useFloatingTree();
   const isActive = listItem.index === menu.activeIndex;
 
@@ -29,7 +29,7 @@ export const SingleLevelMenuItem = React.forwardRef<
       {...menu.getItemProps({
         onClick(event: React.MouseEvent<HTMLDivElement>) {
           if (!item.disabled) {
-            props.onClick?.({ event, item } as any);
+            props.onClick?.({ event, item } as TOnClick);
             tree?.events.emit('click');
           }
         },
@@ -39,19 +39,18 @@ export const SingleLevelMenuItem = React.forwardRef<
             return;
           }
           if (event.key === 'Enter' && !item.disabled) {
-            props.onClick?.({ event, item } as any);
+            props.onClick?.({ event, item } as TOnClick);
             tree?.events.emit('click');
           }
         },
         onFocus(event: React.FocusEvent<HTMLButtonElement>) {
-          props.onFocus?.(event as React.FocusEvent<HTMLButtonElement>);
+          props.onFocus?.(event);
           menu.setHasFocusInside(true);
         },
       })}
-      aria-label={item.label}
       className={css(singleItemStyles(false, singleItemStylesOverrides))}
     >
-      {React.cloneElement(<PopoverListItem />, { label, icon, disabled: item.disabled })}
+      {React.cloneElement(<PopoverListItem />, { label: item.label, icon: item.icon, disabled: item.disabled })}
     </div>
   );
 });
