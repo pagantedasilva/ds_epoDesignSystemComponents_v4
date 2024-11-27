@@ -22,6 +22,7 @@ import {
 } from './constants';
 import { getProcessedOptions } from './utils';
 import { TabItemProps } from './types';
+import type { TOnClick, IMenuItem } from '../Floating-ui/types';
 
 const TabItem = (props: TabItemProps) => {
   const tabsContext = useContext(TabsContext);
@@ -150,28 +151,31 @@ const TabItem = (props: TabItemProps) => {
           )}
           onClick={(e) => e.stopPropagation()}
         >
-          <FloatingDropdownMenu
-            items={getProcessedOptions(item, showOptions, dropdownOptions) as any[]}
-            buttonComponent={
-              <Button
-                iconBefore="more_vert"
-                size="compact"
-                aria-label="Tab options"
-                theme="tertiary-phantom"
-                className={css(dropdownButtonStyles)}
-              />
-            }
-            onClick={(e: { item: { actionId: string } }) => {
-              if (e.item.actionId === RENAME_ACTION) {
-                setTimeout(() => {
-                  setCurrentEditingTab(id);
-                  makeTabVisible();
-                }, 200);
-              } else if (onDropdownAction) {
-                onDropdownAction(e, id);
+          {showOptions && dropdownOptions && (
+            <FloatingDropdownMenu
+              items={getProcessedOptions(item, dropdownOptions) as IMenuItem[]}
+              buttonComponent={
+                <Button
+                  iconBefore="more_vert"
+                  size="compact"
+                  aria-label="Tab options"
+                  theme="tertiary-phantom"
+                  className={css(dropdownButtonStyles)}
+                />
               }
-            }}
-          />
+              // @ts-ignore
+              onClick={(event, selectedItem) => {
+                if (event.item.actionId === RENAME_ACTION) {
+                  setTimeout(() => {
+                    setCurrentEditingTab(id);
+                    makeTabVisible();
+                  }, 200);
+                } else if (onDropdownAction) {
+                  onDropdownAction(event, id);
+                }
+              }}
+            />
+          )}
         </div>
       )}
     </div>

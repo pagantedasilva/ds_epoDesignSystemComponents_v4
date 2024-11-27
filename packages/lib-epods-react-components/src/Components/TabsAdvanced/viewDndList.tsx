@@ -23,7 +23,7 @@ import {
 } from '@dnd-kit/sortable';
 import { restrictToHorizontalAxis } from '@dnd-kit/modifiers';
 import { CSS } from '@dnd-kit/utilities';
-import { ITabItem, DndListProps, DndItemProps, ITabPopoverOption } from './types';
+import { ITabItem, DndListProps, DndItemProps } from './types';
 import {
   TEST_ID,
   DND_ACTIVATION_DISTANCE,
@@ -35,6 +35,7 @@ import {
 import { uListStyles, listItemStyles } from './styles';
 import { findIndexes, findItemAndIndexById, getProcessedOptions } from './utils';
 import { FloatingContextMenu } from '../Floating-ui';
+import type { TOnClick, IMenuItem } from '../Floating-ui/types';
 import { useContextMenu } from '../Contextmenu-next';
 
 export const DndList = (props: DndListProps) => {
@@ -144,7 +145,9 @@ export const DndList = (props: DndListProps) => {
   function renderItem(id: UniqueIdentifier, isDragOverlay: boolean) {
     const { item, index } = findItemAndIndexById(items, id);
     if (item) {
-      return <DndItem item={item} index={index} makeTabVisible={makeTabVisible} isDragOverlay={isDragOverlay} />;
+      return (
+        <DndItem item={item} index={index} key={index} makeTabVisible={makeTabVisible} isDragOverlay={isDragOverlay} />
+      );
     }
   }
 };
@@ -239,21 +242,24 @@ const DndItem = ({ item, index, makeTabVisible, isDragOverlay }: DndItemProps) =
         />
       </li>
 
-      <FloatingContextMenu
-        items={getProcessedOptions(item, showOptions, contextMenuOptions)}
-        onClick={(selectedItem: { item: ITabPopoverOption }) => {
-          if (selectedItem.item.actionId === RENAME_ACTION) {
-            setTimeout(() => {
-              activateTab(item.id);
-              setCurrentEditingTab(item.id);
-            }, 200);
-          } else if (onDropdownAction) {
-            onDropdownAction(selectedItem, item.id);
-          }
-        }}
-        menuProps={menuProps}
-        closeContextMenu={closeContextMenu}
-      />
+      {showOptions && contextMenuOptions && (
+        <FloatingContextMenu
+          items={getProcessedOptions(item, contextMenuOptions) as IMenuItem[]}
+          // @ts-ignore
+          onClick={(event, selectedItem) => {
+            if (event.item.actionId === RENAME_ACTION) {
+              setTimeout(() => {
+                activateTab(item.id);
+                setCurrentEditingTab(item.id);
+              }, 200);
+            } else if (onDropdownAction) {
+              onDropdownAction(event, item.id);
+            }
+          }}
+          menuProps={menuProps}
+          closeContextMenu={closeContextMenu}
+        />
+      )}
     </>
   );
 };
