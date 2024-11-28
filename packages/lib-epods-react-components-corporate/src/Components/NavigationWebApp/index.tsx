@@ -173,6 +173,7 @@ export const NavigationWebApp = (
       toggleMenu(false);
       setIsExpanded(true);
     } else {
+      setSelectedUtility('');
       setIsExpanded(!!openSubmenu && !isInitiallyCollapsed);
       toggleMenu(!!openSubmenu && !isInitiallyCollapsed);
     }
