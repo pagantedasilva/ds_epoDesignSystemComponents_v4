@@ -139,7 +139,7 @@ const FileNumberInputContextMenu = forwardRef((props: { items: any; size: string
       inverted
       isOpen={isContextMenuOpen}
       onBlur={() => setIsListFocused(false)}
-      onFocus={() => setIsListFocused(false)}
+      onFocus={() => setIsListFocused(true)}
       onClick={(event) => {
         openContextMenu(event);
       }}
