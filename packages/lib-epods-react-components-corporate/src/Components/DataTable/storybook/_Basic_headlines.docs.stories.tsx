@@ -52,7 +52,7 @@ export const headlines = () => {
     <DataTable value={dataAttributes} tableStyle={{ minWidth: '50rem' }}>
       <Column className={css({ width: '100px' })} field="vin" header="Code"></Column>
       <Column field="name" header="Name of fee"></Column>
-      <Column className={css({ width: '200px', textAlign: 'right' })} field="cost" header="EUR"></Column>
+      <Column className={css({ width: '200px', textAlign: 'right' })} field="cost" header="EUR"  alignHeader='right' ></Column>
     </DataTable>
   );
 };

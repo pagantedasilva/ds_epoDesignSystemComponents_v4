@@ -3,7 +3,7 @@ import React, { useEffect, useState } from 'react';
 import { DataTable } from '..';
 import { playgroundStyles } from '../../../../../lib-epods-react-components/src/Utilities/utils/Storybook/Customs';
 import { Column } from '@epo/epods-react-components/lib/Components/Column';
-import { MIcon } from '@epo/epods-react-components/lib/Components/Icon';
+import { useStyletron } from 'styletron-react';
 
 export default {
   title: 'Information/DataTable/Variants',
@@ -20,11 +20,6 @@ export default {
   },
 };
 
-interface Columns {
-  field: string;
-  header: string;
-}
-
 interface Sentiments {
   name: string;
   vGood?: boolean;
@@ -33,19 +28,9 @@ interface Sentiments {
   poor: boolean;
   vPoor: boolean;
 }
+
 export const sentiment = () => {
-
-  const [products, setProducts] = useState<Sentiments[]>([]);
-  const [selectedColumns, setSelectedColumns] = useState<Columns[]>([]);
-
-  const columns = [
-    { field: 'name', header: 'Attribute name' },
-    { field: 'vGood', header: '1 - Very Good' },
-    { field: 'good', header: '2 - Good' },
-    { field: 'neutral', header: '3 - Neutral' },
-    { field: 'poor', header: '4 - Poor' },
-    { field: 'vPoor', header: '5 - Very Poor' },
-  ];
+  const [css] = useStyletron();
 
   const dataSentiments = [
     { name: 'Attribute info', vGood: true, good: false, neutral: true, poor: true, vPoor: true },
@@ -63,37 +48,37 @@ export const sentiment = () => {
     { name: 'Attribute info', vGood: true, good: true, neutral: true, poor: true, vPoor: true },
   ];
 
-  useEffect(() => {
-    setProducts(dataSentiments);
-    setSelectedColumns(columns);
-  }, []);
+  const bodyTemplate = () => {
+    return (
+      data: Sentiments,
+      ColumnBodyOptions: { field: string | number; rowIndex: React.Key | null | undefined }
+    ) => {
+      if (typeof data[ColumnBodyOptions.field] === 'boolean') {
+        return (
+          <div key={ColumnBodyOptions.rowIndex} className="d-flex align-items-center">
+            <div
+              style={{
+                width: '20px',
+                height: '20px',
+                borderRadius: '50%',
+                backgroundColor: data[ColumnBodyOptions.field] ? '#D9DDE3' : 'red',
+              }}
+            ></div>
+          </div>
+        );
+      }
+      return <div /* style={{ fontSize: '14px', fontWeight: '600' }} */>{data[ColumnBodyOptions.field]}</div>;
+    };
+  };
 
-  const dynamicColumns = selectedColumns.map((col, i) => (
-    <Column
-      key={col.field}
-      //className="w-300"
-      body={(data) => {
-        if (typeof data[col.field] === 'boolean') {
-          return (
-            <div className="d-flex align-items-center">
-              <div
-                style={{
-                  width: '20px',
-                  height: '20px',
-                  borderRadius: '50%',
-                  backgroundColor: data[col.field] ? '#D9DDE3' : 'red',
-                }}
-              ></div>
-            </div>
-          );
-        }
-
-        return <div style={{ fontSize: '14px', fontWeight: '600' }}>{data[col.field]}</div>;
-      }}
-      field={col.field}
-      header={<div className="d-flex align-items-center gap-s">{col.header}</div>}
-    />
-  ));
-
-  return <DataTable value={products}>{dynamicColumns}</DataTable>;
+  return (
+    <DataTable value={dataSentiments} tableStyle={{ minWidth: '50rem' }}>
+      <Column body={bodyTemplate()} field="name" header="Attribute name"></Column>
+      <Column body={bodyTemplate()} field="vGood" header="1 - Very Good"></Column>
+      <Column body={bodyTemplate()} field="good" header="2 - Good"></Column>
+      <Column body={bodyTemplate()} field="neutral" header="3 - Neutral"></Column>
+      <Column body={bodyTemplate()} field="poor" header="4 - Poor"></Column>
+      <Column body={bodyTemplate()} field="vPoor" header="5 - Very Poor"></Column>
+    </DataTable>
+  );
 };

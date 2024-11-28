@@ -30,24 +30,8 @@ interface Coverage {
   coverage: Number;
 }
 
-interface Columns {
-  field: string;
-  header: string;
-}
-
 export const coverage = () => {
-  const [products, setProducts] = useState<Coverage[]>([]);
-  const [selectedColumns, setSelectedColumns] = useState<Columns[]>([]);
   const [css] = useStyletron();
-
-  const columns = [
-    { field: 'country', header: 'Attribute name' },
-    { field: 'kind', header: '1 - Very Good' },
-    { field: 'lang', header: '2 - Good' },
-    { field: 'fPub', header: '3 - Neutral' },
-    { field: 'lPub', header: '4 - Poor' },
-    { field: 'coverage', header: '5 - Very Poor' },
-  ];
 
   const dataCoverage = [
     { country: 'AP', kind: 'A', lang: 'English', fPub: '1985-07-04', lPub: '2021-07-04', coverage: 1338 },
@@ -71,51 +55,53 @@ export const coverage = () => {
     { country: 'AP', kind: 'A', lang: 'English', fPub: '1985-07-04', lPub: '2021-07-04', coverage: 1338 },
   ];
 
-  useEffect(() => {
-    setProducts(dataCoverage);
-    setSelectedColumns(columns);
-  }, []);
+  const bodyTemplate = () => {
+    return (data: Coverage, ColumnBodyOptions: { field: string | number; rowIndex: React.Key | null | undefined }) => {
+      return (
+        <div>
+          {isDateString(data[ColumnBodyOptions.field]) ? (
+            <div>
+              <span>{data[ColumnBodyOptions.field]}</span>
+              <a href="#" style={{ display: 'block', marginTop: '4px', color: '#0073e6', textDecoration: 'underline' }}>
+                This is a link
+              </a>
+            </div>
+          ) : (
+            data[ColumnBodyOptions.field]
+          )}
+        </div>
+      );
+    };
+  };
 
   const isDateString = (value: string): boolean => {
     const dateRegex = /^\d{4}-\d{2}-\d{2}$/;
     return dateRegex.test(value);
   };
 
-  const dynamicColumns = selectedColumns.map((col, i) => (
-    <Column
-      key={col.field}
-      className="w-300"
-      bodyStyle={{ backgroundColor: i >= selectedColumns.length - 2 ? '#ECF4E7' : 'transparent' }}
-      body={(data) => {
-        const value = data[col.field];
-
-        return (
-          <div
-            style={{
-              fontSize: '14px',
-              fontWeight: '600',
-            }}
-          >
-            {isDateString(value) ? (
-              <div>
-                <span>{value}</span>
-                <a
-                  href="#"
-                  style={{ display: 'block', marginTop: '4px', color: '#0073e6', textDecoration: 'underline' }}
-                >
-                  This is a link
-                </a>
-              </div>
-            ) : (
-              value
-            )}
-          </div>
-        );
-      }}
-      field={col.field}
-      header={<div className="d-flex align-items-center gap-s">{col.header}</div>}
-    />
-  ));
-
-  return <DataTable value={products}>{dynamicColumns}</DataTable>;
+  return (
+    <DataTable value={dataCoverage} tableStyle={{ minWidth: '50rem' }}>
+      <Column className={css({ width: '16.66%' })} body={bodyTemplate()} field="country" header="Country Code"></Column>
+      <Column className={css({ width: '16.66%' })} body={bodyTemplate()} field="kind" header="Kind"></Column>
+      <Column className={css({ width: '16.66%' })} body={bodyTemplate()} field="lang" header="Language"></Column>
+      <Column
+        className={css({ width: '16.66%' })}
+        body={bodyTemplate()}
+        field="fPub"
+        header="First Publication"
+      ></Column>
+      <Column
+        className={css({ width: '16.66%', backgroundColor: '#ECF4E7' })}
+        body={bodyTemplate()}
+        field="lPub"
+        header="Last Publication"
+      ></Column>
+      <Column
+        className={css({ width: '16.66%', backgroundColor: '#ECF4E7' })}
+        body={bodyTemplate()}
+        field="coverage"
+        header="Total Coverage"
+      ></Column>
+    </DataTable>
+  );
 };

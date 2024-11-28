@@ -69,18 +69,15 @@ export const documents = () => {
   const dynamicColumns = selectedColumns.map((col, i) => {
     return (
       <Column
+        style={{
+          width: '25%',
+        }}
         className="w-300"
         key={col.field}
         body={(data, ColumnBodyOptions) => (
           <div key={col.field}>
             <div className="d-flex justify-content-space-between" style={{ flexDirection: 'column' }}>
-              <div
-                style={{
-                  fontSize: '14px',
-                  lineHeight: '20px',
-                  fontWeight: '600',
-                }}
-              >
+              <div>
                 {i === selectedColumns.length - 1 ? (
                   <div className="d-flex justify-content-space-between gap-xs">
                     <div
@@ -124,11 +121,5 @@ export const documents = () => {
     );
   });
 
-  return (
-    <div>
-      <div className="card">
-        <DataTable value={products}>{dynamicColumns}</DataTable>
-      </div>
-    </div>
-  );
+  return <DataTable value={products}>{dynamicColumns}</DataTable>;
 };
