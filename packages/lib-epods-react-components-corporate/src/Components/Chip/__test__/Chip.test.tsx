@@ -31,7 +31,7 @@ describe('Chip Component Tests', () => {
       </>
     );
   };
-  const ChipWithTheme = wrappedWithTheme(<Themes data-testid="epo-badge-themes" />);
+  const ChipWithTheme = wrappedWithTheme(<Themes data-testid="epo-chip-themes" />);
 
   afterEach(cleanup);
   expect.extend(toHaveNoViolations);
@@ -45,7 +45,7 @@ describe('Chip Component Tests', () => {
   test('has snapshot render successfully', () => {
     const chip = render(
       <Chip theme="light">
-        <div>This is a div to test snapshots of the Badge component.</div>
+        <div>This is a div to test snapshots of the Chip component.</div>
       </Chip>
     );
     expect(chip.container).toMatchSnapshot();
@@ -62,15 +62,15 @@ describe('Chip Component Tests', () => {
 
   test('is rendered with themes', () => {
     const chip = render(<ChipWithTheme />);
-    expect(chip.getAllByText('Badge -').length).toBe(3); // One for each theme
+    expect(chip.getAllByText('Chip -').length).toBe(3); // One for each theme
   });
 
   test('it has correct color', () => {
     const TestComponent = withStyletronProvider(
-      withThemeProvider(() => <Chip data-testid="test-badge-color"></Chip>)
+      withThemeProvider(() => <Chip data-testid="test-chip-color"></Chip>)
     );
     const { container } = render(<TestComponent />);
-    const viewportTestId = getByTestId(container, 'test-badge-color');
+    const viewportTestId = getByTestId(container, 'test-chip-color');
     const style = getComputedStyle(viewportTestId);
 
     style.color = 'white';
@@ -82,7 +82,7 @@ describe('Chip Component Tests', () => {
   test('render with custom classname', () => {
     const chip = render(
       <Chip className="foo">
-        <div>This is a div to test snapshots of the Badge component.</div>
+        <div>This is a div to test snapshots of the Chip component.</div>
       </Chip>
     );
     expect(chip.container.querySelector('.foo')).toBeInTheDocument();

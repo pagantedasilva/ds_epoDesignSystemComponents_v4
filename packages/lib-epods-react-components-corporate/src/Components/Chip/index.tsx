@@ -32,10 +32,10 @@ const ChipStyles = (props) => ({
 
 export const Chip = React.forwardRef((props: ChipProps, ref) => {
   const { children, theme = 'light', className, ...rest } = props;
-  const _badgeStyles = ChipStyles(props);
+  const _chipStyles = ChipStyles(props);
 
   return (
-    <BaseBadge {...rest} {..._badgeStyles[theme]} ref={ref} className={`${className || ''}`}>
+    <BaseBadge {...rest} {..._chipStyles[theme]} ref={ref} className={`${className || ''}`}>
       {children}
     </BaseBadge>
   );

@@ -14,7 +14,7 @@ exports[`Chip Component Tests has snapshot render successfully 1`] = `
     textcolor="var(--epods--color-corporate-cool-grey-15)"
   >
     <div>
-      This is a div to test snapshots of the Badge component.
+      This is a div to test snapshots of the Chip component.
     </div>
   </span>
 </div>
