@@ -5,6 +5,7 @@ import { playgroundStyles } from '../../../../../lib-epods-react-components/src/
 import { Column } from '@epo/epods-react-components/lib/Components/Column';
 import { MIcon } from '@epo/epods-react-components/lib/Components/Icon';
 import { background } from '@storybook/theming';
+import { Button } from '@epo/epods-react-components';
 
 export default {
   title: 'Information/DataTable/Variants',
@@ -80,33 +81,8 @@ export const documents = () => {
               <div>
                 {i === selectedColumns.length - 1 ? (
                   <div className="d-flex justify-content-space-between gap-xs">
-                    <div
-                      className="d-flex algin-items-center gap-xs"
-                      style={{ backgroundColor: '#404955', color: '#FFFFFF', padding: '9px', borderRadius: '4px' }}
-                    >
-                      <MIcon
-                        style={{
-                          width: '20px',
-                          height: '20px',
-                        }}
-                        icon="picture_as_pdf"
-                      />
-                      PDF
-                    </div>
-
-                    <div
-                      className="d-flex align-items-center gap-xs"
-                      style={{ backgroundColor: '#D9DDE3', color: '#21252C', padding: '9px', borderRadius: '4px' }}
-                    >
-                      <MIcon
-                        style={{
-                          width: '20px',
-                          height: '20px',
-                        }}
-                        icon="arrow_forward"
-                      />
-                      HTML
-                    </div>
+                    <Button theme='secondary' size='default' iconBefore="picture_as_pdf">PDF</Button>
+                     <Button theme='tertiary' size='default' iconBefore="arrow_forward">HTML</Button>
                   </div>
                 ) : (
                   data[ColumnBodyOptions.field]

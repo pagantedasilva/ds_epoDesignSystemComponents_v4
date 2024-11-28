@@ -492,6 +492,13 @@
 
   /** TABLE **/
   .p-datatable {
+    .p-column-title{
+      font-family: $tableHeaderCellFontFamily;
+      font-weight: $tableHeaderCellFontWeight;
+      font-size: var(--epods--font-size-c5s);
+      line-height: var(--epods--line-height-c5s)
+      /* font-size: ; */
+    }
     .p-datatable-tbody {
       > tr {
         &.p-datatable-dragpoint-top > td {

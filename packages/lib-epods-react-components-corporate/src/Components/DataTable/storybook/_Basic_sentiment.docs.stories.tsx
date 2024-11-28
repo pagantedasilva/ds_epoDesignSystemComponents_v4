@@ -67,7 +67,7 @@ export const sentiment = () => {
           </div>
         );
       }
-      return <div /* style={{ fontSize: '14px', fontWeight: '600' }} */>{data[ColumnBodyOptions.field]}</div>;
+      return <div>{data[ColumnBodyOptions.field]}</div>;
     };
   };
 
