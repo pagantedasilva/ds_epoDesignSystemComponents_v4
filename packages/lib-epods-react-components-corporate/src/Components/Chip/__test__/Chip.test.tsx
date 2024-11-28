@@ -6,11 +6,11 @@ import { Chip, ChipProps } from '../../Chip';
 import { axe, toHaveNoViolations } from 'jest-axe';
 import { withStyletronProvider, withThemeProvider, wrappedWithTheme } from '../../../Utilities/test/test-utils';
 
-describe('Badge Component Tests', () => {
+describe('Chip Component Tests', () => {
   const Themes = ({
     children = (
       <>
-        <b>Badge -</b>&nbsp;<span style={{ fontFamily: 'var(--epods--font-base)' }}>123</span>
+        <b>Chip -</b>&nbsp;<span style={{ fontFamily: 'var(--epods--font-base)' }}>123</span>
       </>
     ),
     ...args
@@ -31,13 +31,13 @@ describe('Badge Component Tests', () => {
       </>
     );
   };
-  const BadgeWithTheme = wrappedWithTheme(<Themes data-testid="epo-badge-themes" />);
+  const ChipWithTheme = wrappedWithTheme(<Themes data-testid="epo-badge-themes" />);
 
   afterEach(cleanup);
   expect.extend(toHaveNoViolations);
 
   test('has no a11y errors', async () => {
-    const { container } = render(<BadgeWithTheme />);
+    const { container } = render(<ChipWithTheme />);
     const results = await axe(container);
     expect(results).toHaveNoViolations();
   });
@@ -61,7 +61,7 @@ describe('Badge Component Tests', () => {
   });
 
   test('is rendered with themes', () => {
-    const chip = render(<BadgeWithTheme />);
+    const chip = render(<ChipWithTheme />);
     expect(chip.getAllByText('Badge -').length).toBe(3); // One for each theme
   });
 
