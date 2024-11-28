@@ -1,7 +1,7 @@
 import { cleanup, getByTestId, render } from '@testing-library/react';
 import React from 'react';
 
-import { Badge, BadgeProps } from '../../Badge';
+import { Chip, ChipProps } from '../../Chip';
 
 import { axe, toHaveNoViolations } from 'jest-axe';
 import { withStyletronProvider, withThemeProvider, wrappedWithTheme } from '../../../Utilities/test/test-utils';
@@ -14,7 +14,7 @@ describe('Badge Component Tests', () => {
       </>
     ),
     ...args
-  }: BadgeProps) => {
+  }: ChipProps) => {
     const themes: Array<'light' | 'dark' | undefined> = ['light', 'dark', undefined];
     return (
       <>
@@ -22,9 +22,9 @@ describe('Badge Component Tests', () => {
           {themes.map((theme) => (
             <div key={theme}>
               <p className="mt-s mb-s">{theme}</p>
-              <Badge className="mr-l mb-m" theme={theme} {...args}>
+              <Chip className="mr-l mb-m" theme={theme} {...args}>
                 {children}
-              </Badge>
+              </Chip>
             </div>
           ))}
         </div>
@@ -44,18 +44,18 @@ describe('Badge Component Tests', () => {
 
   test('has snapshot render successfully', () => {
     const badge = render(
-      <Badge theme="light">
+      <Chip theme="light">
         <div>This is a div to test snapshots of the Badge component.</div>
-      </Badge>
+      </Chip>
     );
     expect(badge.container).toMatchSnapshot();
   });
 
   test('it has text', () => {
     const badge = render(
-      <Badge>
+      <Chip>
         <div>User registered since 2005</div>
-      </Badge>
+      </Chip>
     );
     expect(badge.getByText(/User registered since 2005/i).textContent).toBe('User registered since 2005');
   });
@@ -67,7 +67,7 @@ describe('Badge Component Tests', () => {
 
   test('it has correct color', () => {
     const TestComponent = withStyletronProvider(
-      withThemeProvider(() => <Badge data-testid="test-badge-color"></Badge>)
+      withThemeProvider(() => <Chip data-testid="test-badge-color"></Chip>)
     );
     const { container } = render(<TestComponent />);
     const viewportTestId = getByTestId(container, 'test-badge-color');
@@ -81,9 +81,9 @@ describe('Badge Component Tests', () => {
 
   test('render with custom classname', () => {
     const badge = render(
-      <Badge className="foo">
+      <Chip className="foo">
         <div>This is a div to test snapshots of the Badge component.</div>
-      </Badge>
+      </Chip>
     );
     expect(badge.container.querySelector('.foo')).toBeInTheDocument();
   });
