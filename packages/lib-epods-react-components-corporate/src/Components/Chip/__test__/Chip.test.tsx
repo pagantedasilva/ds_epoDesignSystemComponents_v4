@@ -43,26 +43,26 @@ describe('Badge Component Tests', () => {
   });
 
   test('has snapshot render successfully', () => {
-    const badge = render(
+    const chip = render(
       <Chip theme="light">
         <div>This is a div to test snapshots of the Badge component.</div>
       </Chip>
     );
-    expect(badge.container).toMatchSnapshot();
+    expect(chip.container).toMatchSnapshot();
   });
 
   test('it has text', () => {
-    const badge = render(
+    const chip = render(
       <Chip>
         <div>User registered since 2005</div>
       </Chip>
     );
-    expect(badge.getByText(/User registered since 2005/i).textContent).toBe('User registered since 2005');
+    expect(chip.getByText(/User registered since 2005/i).textContent).toBe('User registered since 2005');
   });
 
   test('is rendered with themes', () => {
-    const badge = render(<BadgeWithTheme />);
-    expect(badge.getAllByText('Badge -').length).toBe(3); // One for each theme
+    const chip = render(<BadgeWithTheme />);
+    expect(chip.getAllByText('Badge -').length).toBe(3); // One for each theme
   });
 
   test('it has correct color', () => {
@@ -80,11 +80,11 @@ describe('Badge Component Tests', () => {
   });
 
   test('render with custom classname', () => {
-    const badge = render(
+    const chip = render(
       <Chip className="foo">
         <div>This is a div to test snapshots of the Badge component.</div>
       </Chip>
     );
-    expect(badge.container.querySelector('.foo')).toBeInTheDocument();
+    expect(chip.container.querySelector('.foo')).toBeInTheDocument();
   });
 });
