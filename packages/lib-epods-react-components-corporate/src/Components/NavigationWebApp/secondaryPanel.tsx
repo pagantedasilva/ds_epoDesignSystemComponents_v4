@@ -5,12 +5,7 @@ import ReactFocusLock from 'react-focus-lock';
 import { useSimpleFocusManager } from '@epo/epods-react-components/lib/Lib/SimpleFocusManager';
 
 export const SecondaryPanel = (args) => {
-  const {
-    submenu,
-    handleItemClick,
-    handleBackClick,
-    showBackButton,
-  } = args;
+  const { submenu, handleItemClick, handleBackClick, showBackButton } = args;
   const [css]: any = useStyletron();
 
   const navigableItems = showBackButton ? ['back', ...submenu] : submenu;
@@ -33,7 +28,6 @@ export const SecondaryPanel = (args) => {
     }
   }, [navigableItems]);
 
-
   // const { handleKeyDown: baseHandleKeyDown, parentRef, focusFirst } = useSimpleFocusManager({
   //   xaxisarrows: false,
   //   onEnter: (index) => {
@@ -54,9 +48,8 @@ export const SecondaryPanel = (args) => {
   //   } else {
   //     console.log('AQUI 2');
   //     baseHandleKeyDown(e, index, length);
-  //   } 
+  //   }
   // };
-
 
   return (
     <div ref={parentRef}>

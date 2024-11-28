@@ -8,6 +8,7 @@ import {
   navigationUtilitiesAndPrimaryPanelWrapper,
   navigationUtilitiesAndSecondaryPanelWrapper,
   navigationSecondaryPanelWrapper,
+  mainWrapperInSecondaryPanel,
   navigationWrapper,
   fadeOut,
   fadeIn,
@@ -174,7 +175,6 @@ export const NavigationWebApp = (
     } else {
       setIsExpanded(!!openSubmenu && !isInitiallyCollapsed);
       toggleMenu(!!openSubmenu && !isInitiallyCollapsed);
-      setIsMobileMenuOpen(false);
     }
 
     return () => {
@@ -202,72 +202,78 @@ export const NavigationWebApp = (
 
   return (
     <div className={css(navigationWrapper)} ref={submenuRef}>
-      <aside className="d-flex position-relative">
-        <div className={css(navigationUtilitiesAndPrimaryPanelWrapper(isMenuOpenOrExpanded))}>
-          {isMobileMenuOpen && (
-            <NavigationUtilitiesListComponent
-              isExpanded={isExpanded}
-              navigationUtilitiesList={navigationUtilitiesList}
-              selectedUtility={selectedUtility}
-              setSelectedUtility={setSelectedUtility}
-            />
-          )}
-          {(!isMobile || (isMobile && isMobileMenuOpen && openSubmenu.length === 0 && selectedUtility == '')) && (
-            <div role="menu" aria-orientation="vertical" className={css(mainWrapperInPrimaryPanel)}>
-              <PrimaryPanel isExpanded={isExpanded} navigationTree={itemsInPrimary} handleItemClick={handleItemClick} />
-            </div>
-          )}
-        </div>
-      </aside>
+      {isMobileMenuOpen && (
+        <NavigationUtilitiesListComponent
+          isExpanded={isExpanded}
+          navigationUtilitiesList={navigationUtilitiesList}
+          selectedUtility={selectedUtility}
+          setSelectedUtility={setSelectedUtility}
+        />
+      )}
+      <div className="position-relative w-100 h-100">
+        <aside className="d-flex position-relative h-100">
+          <div className={css(navigationUtilitiesAndPrimaryPanelWrapper(isMenuOpenOrExpanded))}>
+            {(!isMobile || (isMobile && isMobileMenuOpen && openSubmenu.length === 0 && selectedUtility == '')) && (
+              <div role="menu" aria-orientation="vertical" className={css(mainWrapperInPrimaryPanel)}>
+                <PrimaryPanel
+                  isExpanded={isExpanded}
+                  navigationTree={itemsInPrimary}
+                  handleItemClick={handleItemClick}
+                />
+              </div>
+            )}
+          </div>
+        </aside>
 
-      <main
-        className={css(navigationUtilitiesAndSecondaryPanelWrapper(openSubmenu.length > 0 || selectedUtility != ''))}
-      >
-        {isMobileMenuOpen && (
+        <main
+          className={css(navigationUtilitiesAndSecondaryPanelWrapper(openSubmenu.length > 0 || selectedUtility != ''))}
+        >
+          <div className={css(mainWrapperInSecondaryPanel)}>
+            <div className={css({ padding: 'var(--epods--space-inset-s)' })}>
+              {/* {isMobileMenuOpen && (
           <NavigationUtilitiesListComponent
             isExpanded={isExpanded}
             navigationUtilitiesList={navigationUtilitiesList}
             selectedUtility={selectedUtility}
             setSelectedUtility={setSelectedUtility}
           />
-        )}
+        )} */}
 
-        <div
-          className={css(navigationSecondaryPanelWrapper(openSubmenu.length > 0 || selectedUtility != '', isMobile))}
-        >
-          {selectedUtility == '' && (
-            <div
-              className={isTransitioning ? css(fadeOut) + ' ' + css(moveLeft) : css(fadeIn)}
-              style={{ width: '100%' }}
-            >
-              <SecondaryPanel
-                submenu={openSubmenu}
-                handleItemClick={handleItemClick}
-                handleBackClick={handleBackClick}
-                showBackButton={isMobile ? true : !isSubmenuLevelOne}
-              />
+              {/* <div className={css(navigationSecondaryPanelWrapper(openSubmenu.length > 0 || selectedUtility != ''))}> */}
+              {selectedUtility == '' && (
+                <div
+                  className={`${css(mainWrapperInSecondaryPanel)} ${isTransitioning ? css(fadeOut) + ' ' + css(moveLeft) : css(fadeIn)}`}
+                >
+                  <SecondaryPanel
+                    submenu={openSubmenu}
+                    handleItemClick={handleItemClick}
+                    handleBackClick={handleBackClick}
+                    showBackButton={isMobile ? true : !isSubmenuLevelOne}
+                  />
+                </div>
+              )}
+
+              {selectedUtility !== '' && isMobileMenuOpen && (
+                // SHOW SELECTED UTILITY
+                <>
+                  <NavigationItem
+                    isCard={false}
+                    icon="arrow_back"
+                    isExpanded
+                    theme="secondary"
+                    data-kb-key={0}
+                    handleClick={() => setSelectedUtility('')}
+                  >
+                    Back to navigation
+                  </NavigationItem>
+                  {navigationUtilitiesContent?.find((item) => item.utilityName === selectedUtility)?.utilityContent?.()}
+                </>
+                /////////////////////////
+              )}
             </div>
-          )}
-
-          {selectedUtility !== '' && isMobileMenuOpen && (
-            // SHOW SELECTED UTILITY
-            <>
-              <NavigationItem
-                isCard={false}
-                icon="arrow_back"
-                isExpanded
-                theme="secondary"
-                data-kb-key={0}
-                handleClick={() => setSelectedUtility('')}
-              >
-                Back to navigation
-              </NavigationItem>
-              {navigationUtilitiesContent?.find((item) => item.utilityName === selectedUtility)?.utilityContent?.()}
-            </>
-            /////////////////////////
-          )}
-        </div>
-      </main>
+          </div>
+        </main>
+      </div>
     </div>
   );
 };

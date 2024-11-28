@@ -22,6 +22,9 @@ export default {
   title: 'Navigation/NavigationWebApp',
   component: NavigationWebApp,
   argTypes: argTypes,
+  parameters: {
+    layout: 'fullscreen',
+  },
 };
 
 export const Layout = ({ ...args }: WebAppsHeaderProps) => {
