@@ -1,48 +1,89 @@
-import { ITabPopoverOption } from '../TabsAdvanced/types';
+import {
+  UseClickProps,
+  UseDismissProps,
+  UseListNavigationProps,
+  UseRoleProps,
+  UseTypeaheadProps,
+  UseFloatingOptions,
+  UseHoverProps,
+} from '@floating-ui/react';
 
-export interface RecursiveSubMenuProps {
-  items: ITabPopoverOption[];
-  onClick: () => void;
+export type TItemLabel = string | React.ReactNode;
+export type TOnClick = {
+  event: React.MouseEvent<HTMLDivElement> | React.KeyboardEvent<HTMLDivElement>;
+  item: IMenuItem;
+};
+
+export interface IMenuItem {
+  label: TItemLabel;
+  icon?: string;
+  disabled?: boolean;
+  separator?: boolean;
+  subList?: IMenuItem[];
 }
 
-export interface MenuProps {
-  label: string | React.ReactNode;
+export interface MultiLevelMenuItemProps {
+  label: TItemLabel;
   nested?: boolean;
   children?: React.ReactNode;
-  icon?: any;
+  icon?: React.ReactNode;
   closeContextMenu?: () => void;
 }
 
-export interface MenuItemProps {
-  item?: any;
-  label: string;
-  disabled?: boolean;
-  icon?: string | boolean;
-  onClick: () => void;
+// TODO: Simplify label and icon as they are inside item object
+export interface SingleLevelMenuItemProps {
+  item: IMenuItem;
+  onClick: ({ event, item }: TOnClick) => void;
 }
 
-// export interface MenuItemType {
-//   label: string;
-//   icon?: React.ReactNode;
-//   separator?: boolean;
-//   subList?: MenuItemType[];
-// }
+export interface IRootMenuContext {
+  overrides?: IFloatingOverrides;
+  standaloneList?: boolean;
+}
+export interface IMenuContext {
+  getItemProps: (userProps?: React.HTMLProps<HTMLElement>) => Record<string, unknown>;
+  activeIndex: number | null;
+  setActiveIndex: React.Dispatch<React.SetStateAction<number | null>>;
+  setHasFocusInside: React.Dispatch<React.SetStateAction<boolean>>;
+  isOpen: boolean;
+}
 
-// export interface FloatingDropdownMenuProps {
-//   items: MenuItemType[];
-//   buttonComponent: React.ReactNode;
-//   onClick: (item: MenuItemType) => void;
-// }
+/**
+ * Interface to manage floating UI hooks overrides
+ * Commented hooks are not currently used or required for customization
+ */
+export interface IFloatingOverrides {
+  useFloatingOverrides?: UseFloatingOptions;
+  // useInteractionsOverrides?: any; //
+  useHoverOverrides?: UseHoverProps;
+  // useFocusOverrides?: UseFocusProps; //
+  useClickOverrides?: UseClickProps;
+  useRoleOverrides?: UseRoleProps;
+  useDismissOverrides?: UseDismissProps;
+  useListNavigationOverrides?: UseListNavigationProps;
+  useTypeaheadOverrides?: UseTypeaheadProps;
+  // useTransitionOverrides?: UseTransitionStatusProps | UseTransitionStylesProps; //
+  // useClientPointOverrides?: UseClientPointProps; //
+  safePolygonOverrides?: any;
+  ulStylesOverrides?: React.CSSProperties;
+  singleItemStylesOverrides?: React.CSSProperties;
+}
 
-// export interface MenuPropsOld {
-//   visible: boolean;
-//   ref: React.RefObject<HTMLDivElement>;
-//   anchorPoint: { x: number; y: number };
-// }
+interface IFloatingCommonProps {
+  items: IMenuItem[];
+  onClick: ({ event, item }: TOnClick) => void;
+  overrides?: IFloatingOverrides;
+}
+interface IDropdownMenuProps {
+  buttonComponent: TItemLabel;
+}
 
-// export interface FloatingContextMenuProps {
-//   items: MenuItemType[];
-//   onClick: (item: MenuItemType) => void;
-//   menuProps: MenuPropsOld;
-//   closeContextMenu: () => void;
-// }
+interface IContextMenuProps {
+  menuProps: any;
+  closeContextMenu: any;
+}
+
+export type TDropdownMenuProps = IFloatingCommonProps & IDropdownMenuProps;
+export type TListProps = IFloatingCommonProps;
+export type TContextMenuProps = IFloatingCommonProps & IContextMenuProps;
+export type TRecursiveSubMenuProps = IFloatingCommonProps;

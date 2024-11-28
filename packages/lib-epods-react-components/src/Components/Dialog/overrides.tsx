@@ -34,11 +34,14 @@ export const overrides = (props: ISmartProps, setNodeRef, dragStyles = {}) => {
         ...HTMLAttrs.dataProps,
         ...HTMLAttrs.ariaProps,
         'data-epo': `epo-dialog-modal-${meta.version}`,
+        role: 'dialog',
+        'aria-modal': (props.isModal ?? true) || undefined,
+        'aria-label': props.header || undefined,
       },
     },
     DialogContainer: {
       style: {
-        ...dialogBackdropStyles,
+        ...dialogBackdropStyles(props.isModal ?? true),
       },
     },
     Close: {
