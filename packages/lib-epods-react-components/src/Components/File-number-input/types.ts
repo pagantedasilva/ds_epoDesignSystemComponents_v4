@@ -52,7 +52,7 @@ export interface ISharedOwnProps {
   /**
    * Callback called when input blur is triggered
    */
-  onBlur?: (event: FocusEvent<HTMLDivElement>, inputValue: string) => void;
+  onBlur?: (event: FocusEvent<HTMLDivElement>, inputValue?: string) => void;
   /**
    * Callback called when item list click event is triggered or enter/space key pressed
    */
