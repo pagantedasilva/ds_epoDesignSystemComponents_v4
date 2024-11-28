@@ -39,7 +39,7 @@ describe('Label Component', () => {
   });
 
   it('should have no accessibility violations', async () => {
-    const { container } = render(<Label {...defaultProps} />);
+    const { container } = render(<CardLabel {...defaultProps} />);
     const results = await axe(container);
     expect(results).toHaveNoViolations();
   });
