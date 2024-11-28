@@ -467,7 +467,7 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
             ref={ref}
             onBlur={(event: FocusEvent<HTMLDivElement>) => {
               if (onBlur) {
-                onBlur(event);
+                onBlur(event, inputValue);
               }
             }}
             onKeyDown={(event: React.KeyboardEvent<HTMLDivElement>) => {
