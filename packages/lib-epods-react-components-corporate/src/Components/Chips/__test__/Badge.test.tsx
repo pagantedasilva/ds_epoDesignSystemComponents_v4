@@ -1,7 +1,7 @@
 import { cleanup, getByTestId, render } from '@testing-library/react';
 import React from 'react';
 
-import { Badge, BadgeProps } from '../index';
+import { Badge, BadgeProps } from '../../Badge';
 
 import { axe, toHaveNoViolations } from 'jest-axe';
 import { withStyletronProvider, withThemeProvider, wrappedWithTheme } from '../../../Utilities/test/test-utils';
