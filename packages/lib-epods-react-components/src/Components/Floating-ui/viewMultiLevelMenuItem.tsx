@@ -47,7 +47,7 @@ export const MultiLevelMenuItem = React.forwardRef<
 >(({ children, label, icon, closeContextMenu, ...props }, forwardedRef) => {
   const [css] = useStyletron();
   const rootMenuContext = React.useContext(RootMenuContext);
-  const { overrides, standaloneList } = rootMenuContext;
+  const { overrides, standaloneList, callToClose } = rootMenuContext;
 
   const {
     useFloatingOverrides = {},
@@ -165,6 +165,13 @@ export const MultiLevelMenuItem = React.forwardRef<
       closeContextMenu();
     }
   }, [isOpen]);
+
+  // Close the whole menu given an external event
+  React.useEffect(() => {
+    if (callToClose) {
+      setIsOpen(false);
+    }
+  }, [callToClose]);
 
   // Used for standalone list
   const renderItemWrapper = (

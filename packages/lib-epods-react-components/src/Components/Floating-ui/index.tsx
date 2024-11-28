@@ -10,9 +10,10 @@ export const RootMenuContext = React.createContext<IRootMenuContext>({
 });
 
 export const FloatingDropdownMenu = (props: TDropdownMenuProps) => {
-  const { items, buttonComponent, onClick, overrides } = props;
+  const { items, buttonComponent, onClick, callToClose, overrides } = props;
   const contextValue = {
     overrides,
+    callToClose,
   };
 
   return (
@@ -25,12 +26,13 @@ export const FloatingDropdownMenu = (props: TDropdownMenuProps) => {
 };
 
 export const FloatingContextMenu = (props: TContextMenuProps) => {
-  const { items, onClick, menuProps, closeContextMenu, overrides } = props;
+  const { items, onClick, menuProps, closeContextMenu, callToClose, overrides } = props;
 
   if (!menuProps.visible) return null;
 
   const contextValue = {
     overrides,
+    callToClose,
   };
 
   return (
@@ -45,11 +47,12 @@ export const FloatingContextMenu = (props: TContextMenuProps) => {
 };
 
 export const FloatingListMenu = (props: TListProps) => {
-  const { items, onClick, overrides } = props;
+  const { items, onClick, callToClose, overrides } = props;
 
   const contextValue = {
     standaloneList: true,
     overrides,
+    callToClose,
   };
 
   return (

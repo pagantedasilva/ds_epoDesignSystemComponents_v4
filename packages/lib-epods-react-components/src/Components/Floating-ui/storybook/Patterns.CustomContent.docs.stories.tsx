@@ -286,6 +286,40 @@ export const CustomContent = () => {
     );
   };
 
+  const [closeEvent, setCloseEvent] = React.useState(null);
+
+  const ItemWithCallToClose = () => {
+    return (
+      <div
+        onClick={(e) => {
+          e.preventDefault();
+          e.stopPropagation();
+        }}
+        onKeyDown={(e) => {
+          e.preventDefault();
+          e.stopPropagation();
+        }}
+        className={css({ display: 'flex', flexDirection: 'column', gap: '4px' })}
+      >
+        <Button
+          size="default"
+          aria-label="Edit"
+          onClick={(e) => {
+            setCloseEvent(e);
+          }}
+          onKeyDown={(e) => {
+            setCloseEvent(e as any);
+          }}
+        >
+          Close via callToClose prop
+        </Button>
+        <Button size="default" aria-label="Edit">
+          Button with no call to close
+        </Button>
+      </div>
+    );
+  };
+
   return (
     <div className={css({ display: 'flex', flexDirection: 'row', gap: '4px' })}>
       <div className={css(containerStyles)}>
@@ -333,6 +367,22 @@ export const CustomContent = () => {
               alert('element Clicked');
               console.log('selectedItem?.item.actionId', selectedItem?.item.actionId);
             }}
+          />
+        </DecorativeDrawer>
+      </div>
+      <div className={css(containerStyles)}>
+        <h4>4. Close on external event</h4>
+        <DecorativeDrawer>
+          <FloatingDropdownMenu
+            items={generateTagDrawerItems(<ItemWithCallToClose />)}
+            buttonComponent={
+              <Button iconBefore="more_vert" size="default" aria-label="Edit" theme="tertiary-phantom" />
+            }
+            onClick={(selectedItem) => {
+              alert('element Clicked');
+              console.log('selectedItem?.item.actionId', selectedItem?.item.actionId);
+            }}
+            callToClose={closeEvent}
           />
         </DecorativeDrawer>
       </div>

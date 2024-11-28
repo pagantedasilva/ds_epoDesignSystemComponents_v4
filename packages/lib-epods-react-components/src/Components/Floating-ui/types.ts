@@ -39,6 +39,7 @@ export interface SingleLevelMenuItemProps {
 export interface IRootMenuContext {
   overrides?: IFloatingOverrides;
   standaloneList?: boolean;
+  callToClose?: any;
 }
 export interface IMenuContext {
   getItemProps: (userProps?: React.HTMLProps<HTMLElement>) => Record<string, unknown>;
@@ -73,6 +74,7 @@ interface IFloatingCommonProps {
   items: IMenuItem[];
   onClick: ({ event, item }: TOnClick) => void;
   overrides?: IFloatingOverrides;
+  callToClose?: any;
 }
 interface IDropdownMenuProps {
   buttonComponent: TItemLabel;
