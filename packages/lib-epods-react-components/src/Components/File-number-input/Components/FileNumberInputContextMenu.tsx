@@ -25,6 +25,7 @@ const FileNumberInputContextMenu = forwardRef((props: { items: any; size: string
   const [enabledHighlightedIndex, setEnabledHighlightedIndex] = useState(-1);
   const [isContextMenuOpen, setIsContextMenuOpen] = useState(false);
   const buttonSize = ButtonSizeType[size];
+  const [isListFocused, setIsListFocused] = useState(false);
 
   useImperativeHandle(ref, () => {
     return {
@@ -106,9 +107,12 @@ const FileNumberInputContextMenu = forwardRef((props: { items: any; size: string
     }
   }
 
+  const activeFocus = isListFocused ? focusRingNoGap : {};
+
   return (
     <Popover
-      autoFocus={false}
+      returnFocus
+      autoFocus
       popoverMargin={4}
       className={css({
         width: '180px',
@@ -118,24 +122,24 @@ const FileNumberInputContextMenu = forwardRef((props: { items: any; size: string
       })}
       overrides={{
         Body: {
-          style: {
+          style: ({
             boxShadow: 'var(--epods--box-shadow-third-bottom)',
             ...borderRadius('var(--epods--border-radius)'),
-            ...focusRingNoGap
-          },
+            ...activeFocus
+          }),
         },
         Inner: {
-          style: () => {
-            return {
-              ...borderRadius('var(--epods--border-radius)'),
-            };
-          },
+          style: ({
+            ...borderRadius('var(--epods--border-radius)'),
+          }),
         },
       }}
       placement={PLACEMENT.bottomLeft}
       size={size}
       inverted
       isOpen={isContextMenuOpen}
+      onBlur={() => setIsListFocused(false)}
+      onFocus={() => setIsListFocused(true)}
       onClick={(event) => {
         openContextMenu(event);
       }}
@@ -247,9 +251,9 @@ const FileNumberInputContextMenu = forwardRef((props: { items: any; size: string
         <LayerTooltip
           placement="auto"
           triggerType="hover"
-          mouseTooltipLifetime={1000}
-          mouseTooltipDelay={2000}
-          content="More actions"
+          mouseTooltipLifetime={4000}
+          mouseTooltipDelay={disabled ? 2000 : 500}
+          content={disabled ? "Please enter a valid number to access more actions" : "More actions"}
         >
           <Button
             tabIndex={0}
