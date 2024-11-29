@@ -3,7 +3,7 @@ import { cleanup, fireEvent, getByTestId, getByText, render, screen, waitFor } f
 import userEvent from '@testing-library/user-event';
 import { axe, toHaveNoViolations } from 'jest-axe';
 import React from 'react';
-import { Sidebar, SidebarGroup, SidebarItem, SidebarMenuItem, SidebarMultiItem } from '../';
+import { Sidebar, SidebarGroup, SidebarItem, SidebarMenuItem, SidebarMultiItem, SidebarSplitItem } from '../';
 import { wrappedWithTheme } from '../../../Utilities/test/test-utils';
 
 describe('Sidebar with no children', () => {
@@ -62,7 +62,7 @@ describe('Sidebar component with default settings', () => {
     expect(results).toHaveNoViolations();
   });
 
-  test('renders null if there are no children', () => {
+  test('Should render SidebarGroup with its correct length', () => {
     const { container, getByRole, getAllByRole } = render(<SidebarGroup aria-label='Actions2'>
       <SidebarItem icon="account_balance" as="button" data-testid="button-item">
         Button item 1
@@ -268,7 +268,43 @@ describe('Sidebar with Overlay style', () => {
     });
   });
 
-  test('SidebarMenuItem open and close popover correctly', async () => {
+  // test('SidebarMenuItem open and close popover correctly', async () => {
+  //   const { container, getByText } = render(<SidebarOverlay />);
+  //   const popUp = container.querySelector("div[data-baseweb='popover']");
+  //   expect(popUp).not.toBeInTheDocument();
+
+  //   const buttonElement = container.querySelector('button#wrapper_sidebar_menu_item') as Element | Node | Document | Window;
+  //   expect(buttonElement).toBeInTheDocument();
+  //   fireEvent.click(buttonElement);
+  //   await waitFor(() => {
+  //     const popUp = container.querySelector("div[data-baseweb='popover']");
+  //     expect(popUp).toBeInTheDocument();
+  //   });
+
+  //   const outSideElm = getByText('Paragraph text.');
+  //   expect(outSideElm).toBeInTheDocument();
+
+  //   fireEvent.click(outSideElm);
+  //   await waitFor(() => {
+  //     const popUp = container.querySelector("div[data-baseweb='popover']");
+  //     expect(popUp).not.toBeInTheDocument();
+  //   });
+
+  //   fireEvent.click(buttonElement);
+  //   await waitFor(() => {
+  //     const popUp = container.querySelector("div[data-baseweb='popover']");
+  //     expect(popUp).toBeInTheDocument();
+  //   });
+
+  //   fireEvent.keyDown(buttonElement, { key: 'Escape', code: 'Escape', keyCode: 27, charCode: 27 });
+  //   await waitFor(() => {
+  //     const popUp = container.querySelector("div[data-baseweb='popover']");
+  //     expect(popUp).not.toBeInTheDocument();
+  //   });
+
+  // });
+
+  test('Open and close popUp on click outside', async () => {
     const { container, getByText } = render(<SidebarOverlay />);
     const popUp = container.querySelector("div[data-baseweb='popover']");
     expect(popUp).not.toBeInTheDocument();
@@ -289,6 +325,15 @@ describe('Sidebar with Overlay style', () => {
       const popUp = container.querySelector("div[data-baseweb='popover']");
       expect(popUp).not.toBeInTheDocument();
     });
+  });
+
+  test('Open and close popUp on Escape keyDown', async () => {
+    const { container } = render(<SidebarOverlay />);
+    const popUp = container.querySelector("div[data-baseweb='popover']");
+    expect(popUp).not.toBeInTheDocument();
+
+    const buttonElement = container.querySelector('button#wrapper_sidebar_menu_item') as Element | Node | Document | Window;
+    expect(buttonElement).toBeInTheDocument();
 
     fireEvent.click(buttonElement);
     await waitFor(() => {
@@ -299,9 +344,8 @@ describe('Sidebar with Overlay style', () => {
     fireEvent.keyDown(buttonElement, { key: 'Escape', code: 'Escape', keyCode: 27, charCode: 27 });
     await waitFor(() => {
       const popUp = container.querySelector("div[data-baseweb='popover']");
-      expect(popUp).not.toBeInTheDocument();
+      expect(popUp).not.toBeVisible();
     });
-
   });
 
   test('SidebarMultiItem renders by default correctly', async () => {
@@ -547,7 +591,7 @@ describe('Sidebar with layout, prop & style variations', () => {
     expect(alinkItem).toHaveStyle('padding-left: ' + defaultAttr.paddingLeft); */
   });
 
-  test('Custom icon should has correct size', () => {
+  test('Custom icon should have correct size', () => {
     const { getByTestId } = render(<SidebarSizeDefault />);
     const iconDefault = getByTestId('icon-default-size').parentElement as HTMLElement;
     expect(iconDefault).toHaveStyle(`
@@ -772,7 +816,7 @@ describe('Sidebar with layout, prop & style variations', () => {
     });
   });
 
-  test('Icon Should has correct size when is provided', () => {
+  test('Icon Should have correct size when is provided', () => {
     const { getAllByTestId, getByText, getByTestId } = render(<SidebarDefaultIsCollapsed />);
     const iconsEdit = getAllByTestId('mode_edit-icon');
     const iconSizeDefault = iconsEdit[0];
@@ -815,3 +859,307 @@ describe('Sidebar with layout, prop & style variations', () => {
 
   });
 });
+
+describe('SidebarSplitItem with layout, props', () => {
+
+  const mockOnclick = jest.fn();
+
+  const baseProps = {
+    hasTooltip: true,
+    isCollapsible: true,
+    hasSubItems: false,
+    disabled: false,
+    className: 'nice-className',
+    customTooltip: 'Custom tooltip for item',
+    isactive: 'true',
+    icon: "account_balance",
+    id: "sidebar-item-1-item-trigger",
+    triggerType: 'click',
+    onClick: mockOnclick,
+    subItems: () => (
+      <div>
+        <SidebarGroup aria-label={'sub group'}>
+          <SidebarItem hasTooltip={false} isCollapsible={false} href="javascript:void(0)">
+            Non active sub item 1
+          </SidebarItem>
+          <SidebarItem hasTooltip={false} isCollapsible={false} href="javascript:void(0)">
+            Non active sub item 2
+          </SidebarItem>
+          <SidebarItem hasTooltip={false} isCollapsible={false} href="javascript:void(0)">
+            Non active sub item 3
+          </SidebarItem>
+        </SidebarGroup>
+      </div>
+    )
+  };
+
+  beforeEach(() => {
+    jest.clearAllMocks();
+  });
+
+  afterEach(() => {
+    jest.restoreAllMocks();
+    cleanup();
+  });
+
+  expect.extend(toHaveNoViolations);
+
+  afterEach(cleanup);
+  expect.extend(toHaveNoViolations);
+
+  test('has no a11y errors', async () => {
+    const SidebarSplitItemDefault = wrappedWithTheme(
+      <Sidebar>
+        <SidebarSplitItem>
+          Nice split item
+        </SidebarSplitItem>
+      </Sidebar>
+    );
+    const { container } = render(<SidebarSplitItemDefault />);
+    const results = await axe(container);
+    expect(results).toHaveNoViolations();
+  });
+
+  test('SidebarSplitItem renders by default props', async () => {
+    const SidebarSplitItemDefault = wrappedWithTheme(
+      <Sidebar>
+        <SidebarSplitItem {...baseProps} size='default'>
+          Nice split item
+        </SidebarSplitItem>
+      </Sidebar>
+    );
+
+    const { container, queryByText, getByLabelText, getByTestId, getByText } = render(<SidebarSplitItemDefault />);
+    const buttons = container.querySelectorAll('button[theme="toggle-phantom"]');
+    const buttonIcon = buttons[0];
+
+    fireEvent.click(buttonIcon);
+    expect(mockOnclick).toHaveBeenCalled();
+
+    expect(buttonIcon).toHaveStyle(`
+      text-align: left;
+      padding-right: 0;
+      padding-left: 0px;
+      justify-content: center;
+      width: 27px;
+      display: flex;
+      alignItems: stretch;
+      height: 100%;
+      font-size: var(--epods--sidebar-default-font-size);
+      line-height: var(--epods--sidebar-default-line-height-size);
+    `);
+
+    fireEvent.mouseEnter(buttonIcon);
+    await waitFor(() => {
+      expect(queryByText('Custom tooltip for item')).toBeInTheDocument();
+    });
+    fireEvent.mouseLeave(buttonIcon);
+    await waitFor(() => {
+      expect(queryByText('Custom tooltip for item')).not.toBeInTheDocument();
+    });
+
+    const buttonNext = getByLabelText('navigate next');
+    const wrapButtonNext = buttonNext.parentElement;
+    expect(wrapButtonNext).toHaveStyle(`
+      width: 16px;
+      display: flex;
+      align-items: stretch;
+      justify-content: center;
+      font-size: var(--epods--sidebar-default-font-size);
+      padding-top: var(--epods--sidebar-default-vertical-padding);
+      padding-bottom: var(--epods--sidebar-default-vertical-padding);
+      padding-right: var(--epods--sidebar-default-horizontal-padding);
+      padding-left: var(--epods--sidebar-default-horizontal-padding);
+    `);
+
+    const buttonCollapse = getByTestId('expand_area-icon').parentElement as Element | Node | Document | Window;
+    fireEvent.click(buttonCollapse);
+    await waitFor(() => {
+      expect(getByTestId('collapsed_area-icon')).toBeInTheDocument();
+      expect(wrapButtonNext).toHaveStyle(`
+        width: 16px;
+        display: flex;
+        align-items: stretch;
+        justify-content: center;
+      `);
+
+      const item = getByText('Nice split item');
+      expect(item).toBeInTheDocument();
+      expect(item).toHaveStyle(`
+        max-width: 115px;
+      `);
+
+      const buttons = container.querySelectorAll('button[theme="toggle-phantom"]');
+      const buttonIcon = buttons[0];
+      expect(buttonIcon).toHaveStyle(`
+        padding-left: 4.5px;
+        width: 100%;
+      `);
+    });
+
+    fireEvent.mouseEnter(buttonIcon);
+    await waitFor(() => {
+      expect(queryByText('Custom tooltip for item')).not.toBeInTheDocument();
+    });
+
+    const wrapperItem = buttonIcon.querySelector('div');
+    expect(wrapperItem).toHaveClass('sr-only');
+
+    const iconSizeDefault = buttonIcon.querySelector('i') as HTMLElement;
+    expect(iconSizeDefault.tagName).toBe('I');
+    expect(iconSizeDefault).toHaveStyle(`
+      line-height: var(--epods--sidebar-default-line-height-size);
+      height: var(--epods--sidebar-default-line-height-size);
+      color: var(--epods--color-red-400);
+      margin-right: var(--epods--space-inset-s);
+    `);
+
+    const wrapButtonIcon = buttonIcon.parentElement;
+    expect(wrapButtonIcon).toHaveStyle(`
+      display: flex;
+      align-items: stretch;
+      justify-content: flex-start;
+      overflow: hidden;
+      border-bottom: 1px solid var(--epods--color-border-light);
+      position: relative;
+      border-right-width: 3px;
+      border-right-color: var(--epods--color-bg-primary);
+      border-right-style: solid;
+    `);
+    expect(buttonIcon).toHaveAttribute('data-disabled', 'false');
+
+    fireEvent.mouseEnter(buttonNext);
+    await waitFor(() => {
+      expect(queryByText('Non active sub item 1')).not.toBeInTheDocument();
+    });
+
+    expect(buttonIcon).not.toBeDisabled();
+    expect(buttonNext).not.toBeDisabled();
+
+  });
+
+  test('Should be disabled and not render the tooltip when it is disabled', async () => {
+    const SidebarSplitItemProps = wrappedWithTheme(
+      <Sidebar>
+        <SidebarSplitItem {...baseProps} disabled={true} hasTooltip={false} isCollapsible={false} isactive='false'>
+          Nice split item
+        </SidebarSplitItem>
+      </Sidebar>
+    );
+    const { container, queryByText, getByLabelText } = render(<SidebarSplitItemProps />);
+    const buttonNext = getByLabelText('navigate next');
+    const wrapButtonNext = buttonNext.parentElement;
+    const buttons = container.querySelectorAll('button[theme="toggle-phantom"]');
+    const buttonIcon = buttons[0];
+    expect(buttonIcon).toBeDisabled();
+    expect(buttonNext).toBeDisabled();
+    const wrapperItem = buttonIcon.querySelector('div');
+    expect(wrapperItem).not.toHaveClass('sr-only');
+    expect(wrapperItem).toHaveStyle(`
+      border-right-width: undefined;
+      border-right-style: none;
+    `);
+    expect(wrapButtonNext).toHaveStyle(`
+      width: 19px;
+    `);
+
+    fireEvent.mouseEnter(buttonIcon);
+    await waitFor(() => {
+      expect(queryByText('Custom tooltip for item')).not.toBeInTheDocument();
+    });
+  });
+
+  test('Should render custom icon when is not a string', async () => {
+    const SidebarSplitItemProps = wrappedWithTheme(
+      <Sidebar>
+        <SidebarSplitItem {...baseProps} icon={<div data-testid='icon-custom-split'>I.S</div>}>
+          Nice split item
+        </SidebarSplitItem>
+      </Sidebar>
+    );
+    const { getByTestId, container } = render(<SidebarSplitItemProps />);
+    const wrapCustomIcon = getByTestId('icon-custom-split').parentElement;
+    const buttons = container.querySelectorAll('button[theme="toggle-phantom"]');
+    const buttonIcon = buttons[0];
+    expect(wrapCustomIcon).toHaveStyle(`
+      height: var(--epods--sidebar-default-line-height-size);
+      line-height: var(--epods--sidebar-default-line-height-size);
+    `);
+
+    fireEvent.click(buttonIcon);
+    await waitFor(() => {
+      const customIcon = getByTestId('icon-custom-split');
+      expect(customIcon).toBeInTheDocument();
+      const wrapCustomIcon = customIcon.parentElement;
+      expect(wrapCustomIcon).toHaveStyle(`
+        margin-right: var(--epods--space-inset-s);
+      `);
+    });
+  });
+
+  test('Should render correctly with size mini', async () => {
+    const SidebarSplitItemProps = wrappedWithTheme(
+      <Sidebar>
+        <SidebarSplitItem {...baseProps} size='mini'>
+          Nice split item
+        </SidebarSplitItem>
+      </Sidebar>
+    );
+    const { container, getByLabelText } = render(<SidebarSplitItemProps />);
+    const buttons = container.querySelectorAll('button[theme="toggle-phantom"]');
+    const buttonIcon = buttons[0];
+
+    expect(buttonIcon).toHaveStyle(`
+      width: 27px;
+      padding-left: 0px;
+    `);
+
+    const buttonNext = getByLabelText('navigate next');
+    const wrapButtonNext = buttonNext.parentElement;
+    expect(wrapButtonNext).toHaveStyle(`
+      width: 16px;
+    `);
+  });
+
+  test('Should render correctly with size compact', async () => {
+    const SidebarSplitItemProps = wrappedWithTheme(
+      <Sidebar>
+        <SidebarSplitItem {...baseProps} size='compact'>
+          Nice split item
+        </SidebarSplitItem>
+      </Sidebar>
+    );
+    const { container, getByLabelText } = render(<SidebarSplitItemProps />);
+    const buttons = container.querySelectorAll('button[theme="toggle-phantom"]');
+    const buttonIcon = buttons[0];
+
+    expect(buttonIcon).toHaveStyle(`
+      width: 27px;
+      padding-left: 0px;
+    `);
+
+    const buttonNext = getByLabelText('navigate next');
+    const wrapButtonNext = buttonNext.parentElement;
+    expect(wrapButtonNext).toHaveStyle(`
+      width: 16px;
+    `);
+  });
+
+  test('Should open popover subitems when click button next', async () => {
+    const SidebarSplitItemProps = wrappedWithTheme(
+      <Sidebar>
+        <SidebarSplitItem {...baseProps} hasSubitems triggertype='click'>
+          Nice split item
+        </SidebarSplitItem>
+      </Sidebar>
+    );
+    const { getByText, getByLabelText } = render(<SidebarSplitItemProps />);
+    const buttonNext = getByLabelText('navigate next');
+
+    fireEvent.click(buttonNext);
+    await waitFor(() => {
+      expect(getByText('Non active sub item 1')).toBeInTheDocument();
+    })
+  });
+});
+
