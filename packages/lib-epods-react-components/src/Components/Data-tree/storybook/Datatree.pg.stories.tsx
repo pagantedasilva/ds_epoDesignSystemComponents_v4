@@ -1,11 +1,11 @@
-import { ArgsTable, Primary, PRIMARY_STORY } from '@storybook/addon-docs/blocks';
 import React, { useState } from 'react';
-import { DataTree } from '..';
-import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
 import { Column } from '../../Column';
 import { Input } from '../../Input';
 import { Link } from '../../Link';
 import { data2 as data } from '../exampleData';
+import { Primary, ArgsTable, PRIMARY_STORY } from '@storybook/addon-docs/blocks';
+import { DataTree } from '..';
+import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
 export default {
   title: 'Drupal/Information/Datatree',
   component: DataTree,

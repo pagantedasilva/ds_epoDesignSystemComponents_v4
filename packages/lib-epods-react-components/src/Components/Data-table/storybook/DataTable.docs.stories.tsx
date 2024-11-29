@@ -1,17 +1,17 @@
-import React, { useEffect, useRef, useState } from 'react';
-import { DataTable } from '..';
-import { useStyletron } from '../../../Themes';
-import { focusRingInset } from '../../../Themes/base/focusRing';
-import { Button } from '../../Button';
+import React, { useRef, useEffect, useState } from 'react';
 import { Column } from '../../Column';
-import { Datepicker } from '../../Datepicker';
-import { Dialog, DialogFooter } from '../../Dialog';
+import { Button } from '../../Button';
+import { Tag } from '../../Tag';
+import { Input } from '../../Input';
 import { Dropdown } from '../../Dropdown';
+import { dataCars, leads, scrollData, statuses } from '../exampleData';
+import { useStyletron } from '../../../Themes';
+import { DataTable } from '..';
+import { Datepicker } from '../../Datepicker';
+import { focusRingInset } from '../../../Themes/base/focusRing';
 import { DropdownButton } from '../../Dropdown-button';
 import { MIcon } from '../../Icon';
-import { Input } from '../../Input';
-import { Tag } from '../../Tag';
-import { dataCars, leads, scrollData, statuses } from '../exampleData';
+import { Dialog, DialogFooter } from '../../Dialog';
 
 export default {
   title: 'Information/DataTable',

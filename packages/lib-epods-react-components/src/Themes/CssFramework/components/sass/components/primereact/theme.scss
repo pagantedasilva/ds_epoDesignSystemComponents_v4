@@ -1266,10 +1266,10 @@
 		     color: var(--epods--color-text-primary-action);
 		 }
 	}
-	// .p-treetable .p-sortable-column.p-highlight .p-sortable-column-icon {
+	.p-treetable .p-sortable-column.p-highlight .p-sortable-column-icon {
 		// color: #2196f3;
-		// color: var(--epods--color-text-primary-action);
-	//}
+		color: var(--epods--color-text-primary-action);
+	}
 	.p-treetable .p-treetable-tbody > tr {
 		background: #ffffff;
 		color: #495057;
@@ -1865,7 +1865,7 @@
 		color: var(--epods--color-text-primary);
 		margin-left: 5px;
 	}
-	.p-datatable .p-sortable-column .p-sortable-column-badge { // 
+	.p-datatable .p-sortable-column .p-sortable-column-badge {
 		border-radius: 50%;
 		height: 1.143rem;
 		min-width: 1.143rem;

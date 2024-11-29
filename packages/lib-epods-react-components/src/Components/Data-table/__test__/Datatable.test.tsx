@@ -1,17 +1,18 @@
-import { cleanup, render, screen } from '@testing-library/react';
-import { axe, toHaveNoViolations } from 'jest-axe';
 import React from 'react';
-import { DataTable } from '../';
-import { BaseProvider } from '../../../Themes';
-import { Theme } from '../../../Themes/themeProvider/ThemeProvider';
+import { render, screen, cleanup } from '@testing-library/react';
+import { axe, toHaveNoViolations } from 'jest-axe';
 import { wrappedWithTheme } from '../../../Utilities/test/test-utils';
-import { Badge } from '../../Badge';
-import { Button } from '../../Button';
+
+import { DataTable } from '../';
 import { Column } from '../../Column';
+import { data } from '../exampleData';
 import { Input } from '../../Input';
+import { Button } from '../../Button';
 import { Link } from '../../Link';
 import { Tag } from '../../Tag';
-import { data } from '../exampleData';
+import { Badge } from '../../Badge';
+import { BaseProvider } from '../../../Themes';
+import { Theme } from '../../../Themes/themeProvider/ThemeProvider';
 
 const DataTableComponent = (props) => {
   const onChange = jest.fn((event: any) => event.value);

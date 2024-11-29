@@ -12,15 +12,15 @@ import { Link } from '../../Link';
 import { Tag } from '../../Tag';
 import { Tooltip } from '../../Tooltip';
 import {
-    asyncDataBMCD,
-    BMCDParent,
-    brands,
-    carBrands,
-    carColors,
-    cars,
-    data,
-    dataBMCD,
-    folderStructureData
+  asyncDataBMCD,
+  BMCDParent,
+  brands,
+  carBrands,
+  carColors,
+  cars,
+  data,
+  dataBMCD,
+  folderStructureData
 } from '../exampleData';
 
 export default {

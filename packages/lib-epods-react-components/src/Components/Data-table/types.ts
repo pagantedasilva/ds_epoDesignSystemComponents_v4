@@ -1,10 +1,10 @@
 import {
-    DataTableCellClickEventParams,
-    DataTableColumnResizerClickParams,
-    DataTableEditingRows,
-    DataTableRowEditParams,
-    DataTableSelectParams,
-    DataTableUnselectParams
+  DataTableCellClickEventParams,
+  DataTableColumnResizerClickParams,
+  DataTableEditingRows,
+  DataTableRowEditParams,
+  DataTableSelectParams,
+  DataTableUnselectParams
 } from 'primereact/datatable';
 import { PaginatorTemplate } from '../Paginator/types';
 

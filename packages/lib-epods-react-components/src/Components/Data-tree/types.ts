@@ -1,7 +1,8 @@
-import { PaginatorTemplate as PrimePaginatorTemplate } from 'primereact/paginator';
-import TreeNode from 'primereact/treenode';
-import { TreeTableSelectionKeys, TreeTableSelectionParams } from 'primereact/treetable';
 import { PaginatorTemplate } from '../Paginator/types';
+import { PaginatorTemplate as PrimePaginatorTemplate } from 'primereact/paginator';
+
+import TreeNode from 'primereact/treenode';
+import { TreeTableSelectionParams, TreeTableSelectionKeys } from 'primereact/treetable';
 
 export type PaginatorPositionType = 'top' | 'bottom' | 'both';
 

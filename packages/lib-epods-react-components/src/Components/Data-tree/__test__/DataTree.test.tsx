@@ -1,13 +1,14 @@
-import { cleanup, fireEvent, render, screen } from '@testing-library/react';
-import { axe, toHaveNoViolations } from 'jest-axe';
 import React from 'react';
+import { render, screen, fireEvent, cleanup } from '@testing-library/react';
+import { axe, toHaveNoViolations } from 'jest-axe';
 import { act } from 'react-dom/test-utils';
-import { Badge, Button, Column, DataTree } from '../..';
-import { wrappedWithTheme } from '../../../Utilities/test/test-utils';
+import { DataTree, Badge, Button, Column } from '../..';
+import { Tag } from '../../Tag';
 import { Input } from '../../Input';
 import { Link } from '../../Link';
-import { Tag } from '../../Tag';
 import { data } from '../exampleData';
+
+import { wrappedWithTheme } from '../../../Utilities/test/test-utils';
 
 const DataTreeComponent = (props: any) => {
   const onChange = jest.fn((event: any) => event.value);

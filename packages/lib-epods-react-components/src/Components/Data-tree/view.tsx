@@ -1,7 +1,8 @@
-import { TreeTable } from 'primereact/treetable';
 import React from 'react';
-import meta from '../../meta-data.json';
+
+import { TreeTable } from 'primereact/treetable';
 import { IDummyProps } from './types';
+import meta from '../../meta-data.json';
 
 export const View = (props: IDummyProps) => {
   const {

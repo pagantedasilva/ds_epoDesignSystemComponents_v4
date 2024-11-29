@@ -1,16 +1,16 @@
-import { ArgsTable, Primary, PRIMARY_STORY } from '@storybook/addon-docs/blocks';
-import React, { createRef, useEffect, useRef, useState } from 'react';
-import { DataTable } from '..';
-import { Decorator } from '../../../Utilities/Storybook/DocsDecorator';
-import { Badge } from '../../Badge';
-import { Button } from '../../Button';
+import React, { useRef, useEffect, useState, createRef } from 'react';
 import { Column } from '../../Column';
-import { data2 as data } from '../../Data-tree/exampleData';
-import { Input } from '../../Input';
+import { Button } from '../../Button';
 import { Tag } from '../../Tag';
-import { argTypes } from './config/argTypes';
-import { examplesJson, infoDescription } from './config/DocsConfig';
+import { Badge } from '../../Badge';
+import { data2 as data } from '../../Data-tree/exampleData';
+import { DataTable } from '..';
+import { Input } from '../../Input';
 
+import { Decorator } from '../../../Utilities/Storybook/DocsDecorator';
+import { Primary, ArgsTable, PRIMARY_STORY } from '@storybook/addon-docs/blocks';
+import { examplesJson, infoDescription } from './config/DocsConfig';
+import { argTypes } from './config/argTypes';
 
 export default {
   title: 'Information/Datatable',
