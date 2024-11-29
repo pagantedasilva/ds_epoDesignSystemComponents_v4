@@ -155,5 +155,8 @@
   },
   "husky": {
     "hooks": {}
+  },
+  "overrides": {
+    "nwsapi": "2.2.13"
   }
 }
