@@ -12,7 +12,9 @@
 [epo-theme='corporate'] ::part(epo-table-#{$version}),
 [epo-theme='corporate'] ::part(p-datatable-#{$version}),
 [epo-theme='corporate'] ::part(p-treetable-#{$version}) {
+	--epods--checkbox-tickIconDisabled: var(--epods--color-corporate-cool-grey-73);
 	--epods--checkbox-tickIconError: var(--epods--color-corporate-red);
+	--epods--checkbox-tickIconErrorDisabled: var(--epods--color-corporate-red);
 	--epods--checkbox-tickFill: var(--epods--color-bg-inactive-boxes);
 	--epods--toggle-tickFill: var(--epods--color-corporate-cool-grey-47);
 	--epods--checkbox-tickFillHover: var(--epods--color-bg-inactive-boxes-hover);

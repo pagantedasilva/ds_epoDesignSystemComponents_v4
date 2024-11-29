@@ -92,10 +92,17 @@ interface ICheckboxIcon {
   className: string;
 }
 
-export const CheckboxIcon = (error = false) => {
+export const CheckboxIcon = (disabled = false, error = false) => {
   return {
     fill: 'var(--epods--color-text-inverted)',
-    color: error ? 'var(--epods--checkbox-tickIconError)' : 'var(--epods--color-text-inverted)',
+    color:
+      error && disabled
+        ? 'var(--epods--checkbox-tickIconErrorDisabled)'
+        : error
+          ? 'var(--epods--checkbox-tickIconError)'
+          : disabled
+            ? 'var(--epods--checkbox-tickIconDisabled)'
+            : 'var(--epods--color-text-inverted)',
     fontSize: '16px',
     width: '16px',
     height: '16px',

@@ -23,6 +23,7 @@ export const overrides = (props) => {
     isFocused,
     isIndeterminate,
     children,
+    disabled,
     error,
     positive,
   } = HTMLAttrs.rest;
@@ -82,7 +83,7 @@ export const overrides = (props) => {
         return CheckboxCheckmark($isFocused, $isHovered, $disabled, $checked, $isIndeterminate, props, checkboxSize);
       },
       props: {
-        children: <MIcon icon={icon} color="var(--epods--color-text-inverted)" size="small" style={CheckboxIcon(error)} />,
+        children: <MIcon icon={icon} color="var(--epods--color-text-inverted)" size="small" style={CheckboxIcon(disabled, error)} />,
       },
     },
     Input: {
