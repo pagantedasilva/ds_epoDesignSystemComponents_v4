@@ -1,21 +1,23 @@
 import * as React from 'react';
 import { SingleLevelMenuItemProps, TOnClick } from './types';
-import { singleItemStyles } from './styles';
+import { menuItemWrapperStyles } from './styles';
 import { useFloatingTree, useListItem, useMergeRefs } from '@floating-ui/react';
 import { MenuContext } from './viewMultiLevelMenuItem';
 import { RootMenuContext } from '.';
 import { useStyletron } from 'styletron-react';
-import { PopoverListItem } from './Components/PopoverListItem';
+import { MenuItem } from './Components/viewMenuElements';
 
 export const SingleLevelMenuItem = React.forwardRef<
   HTMLButtonElement,
   SingleLevelMenuItemProps & React.ButtonHTMLAttributes<HTMLButtonElement>
 >(({ item, ...props }, forwardedRef) => {
   const [css] = useStyletron();
-  const { overrides } = React.useContext(RootMenuContext);
+
+  const rootMenuContext = React.useContext(RootMenuContext);
+  const { stylesOverrides } = rootMenuContext;
+  const { itemWrapperStyles = {} } = stylesOverrides ?? {};
 
   const menu = React.useContext(MenuContext);
-  const { singleItemStylesOverrides } = overrides ?? {};
   const listItem = useListItem({ label: item.disabled ? null : item.label?.toString() });
   const tree = useFloatingTree();
   const isActive = listItem.index === menu.activeIndex;
@@ -34,7 +36,7 @@ export const SingleLevelMenuItem = React.forwardRef<
           }
         },
         onKeyDown(event: React.KeyboardEvent<HTMLDivElement>) {
-          if ((event.target as HTMLElement).tagName === 'INPUT') {
+          if ((event.target as HTMLElement).tagName === 'INPUT' && event.key !== 'Escape') {
             event.stopPropagation();
             return;
           }
@@ -48,9 +50,9 @@ export const SingleLevelMenuItem = React.forwardRef<
           menu.setHasFocusInside(true);
         },
       })}
-      className={css(singleItemStyles(false, singleItemStylesOverrides))}
+      className={css(menuItemWrapperStyles(false, itemWrapperStyles))}
     >
-      {React.cloneElement(<PopoverListItem />, { label: item.label, icon: item.icon, disabled: item.disabled })}
+      {React.cloneElement(<MenuItem />, { label: item.label, icon: item.icon, disabled: item.disabled })}
     </div>
   );
 });

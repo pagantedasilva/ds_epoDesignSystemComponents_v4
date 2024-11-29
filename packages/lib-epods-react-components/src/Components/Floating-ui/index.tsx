@@ -1,18 +1,22 @@
 import React from 'react';
 import { MultiLevelMenuItem } from './viewMultiLevelMenuItem';
 import { SingleLevelMenuItem } from './viewSingleLevelMenuItem';
-import { PopoverSeparator } from './Components/PopoverListItem';
+import { MenuSeparator } from './Components/viewMenuElements';
 import { contextMenuRootStyle } from './styles';
+import { useStyletron } from 'styletron-react';
 import { IRootMenuContext, TDropdownMenuProps, TListProps, TContextMenuProps, TRecursiveSubMenuProps } from './types';
 
 export const RootMenuContext = React.createContext<IRootMenuContext>({
-  overrides: {},
+  floatingOverrides: {},
+  stylesOverrides: {},
 });
 
 export const FloatingDropdownMenu = (props: TDropdownMenuProps) => {
-  const { items, buttonComponent, onClick, overrides } = props;
+  const { items, buttonComponent, onClick, callToClose, floatingOverrides, stylesOverrides } = props;
   const contextValue = {
-    overrides,
+    floatingOverrides,
+    callToClose,
+    stylesOverrides,
   };
 
   return (
@@ -25,17 +29,19 @@ export const FloatingDropdownMenu = (props: TDropdownMenuProps) => {
 };
 
 export const FloatingContextMenu = (props: TContextMenuProps) => {
-  const { items, onClick, menuProps, closeContextMenu, overrides } = props;
+  const { items, onClick, menuProps, closeContextMenu, callToClose, floatingOverrides } = props;
+  const [css] = useStyletron();
 
   if (!menuProps.visible) return null;
 
   const contextValue = {
-    overrides,
+    floatingOverrides,
+    callToClose,
   };
 
   return (
     <RootMenuContext.Provider value={contextValue}>
-      <div ref={menuProps.ref} style={contextMenuRootStyle(menuProps)}>
+      <div ref={menuProps.ref} className={css(contextMenuRootStyle(menuProps))}>
         <MultiLevelMenuItem label="" closeContextMenu={closeContextMenu}>
           <RecursiveSubMenu items={items} onClick={onClick} />
         </MultiLevelMenuItem>
@@ -45,11 +51,12 @@ export const FloatingContextMenu = (props: TContextMenuProps) => {
 };
 
 export const FloatingListMenu = (props: TListProps) => {
-  const { items, onClick, overrides } = props;
+  const { items, onClick, callToClose, floatingOverrides, stylesOverrides } = props;
 
   const contextValue = {
     standaloneList: true,
-    overrides,
+    floatingOverrides,
+    callToClose,
   };
 
   return (
@@ -68,7 +75,7 @@ const RecursiveSubMenu = (props: TRecursiveSubMenuProps) => {
     <>
       {items.map((item, index) => {
         if (item.separator) {
-          return <PopoverSeparator key={`separator-${index}`} />;
+          return <MenuSeparator key={`separator-${index}`} />;
         }
         if (item.subList) {
           return (

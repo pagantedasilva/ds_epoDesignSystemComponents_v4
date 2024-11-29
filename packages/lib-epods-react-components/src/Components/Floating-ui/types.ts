@@ -7,6 +7,7 @@ import {
   UseFloatingOptions,
   UseHoverProps,
 } from '@floating-ui/react';
+import type { StyleObject } from 'styletron-react';
 
 export type TItemLabel = string | React.ReactNode;
 export type TOnClick = {
@@ -37,8 +38,10 @@ export interface SingleLevelMenuItemProps {
 }
 
 export interface IRootMenuContext {
-  overrides?: IFloatingOverrides;
+  floatingOverrides?: IFloatingOverrides;
+  stylesOverrides?: IStylesOverrides;
   standaloneList?: boolean;
+  callToClose?: any;
 }
 export interface IMenuContext {
   getItemProps: (userProps?: React.HTMLProps<HTMLElement>) => Record<string, unknown>;
@@ -65,14 +68,24 @@ export interface IFloatingOverrides {
   // useTransitionOverrides?: UseTransitionStatusProps | UseTransitionStylesProps; //
   // useClientPointOverrides?: UseClientPointProps; //
   safePolygonOverrides?: any;
-  ulStylesOverrides?: React.CSSProperties;
-  singleItemStylesOverrides?: React.CSSProperties;
+}
+
+export interface IStylesOverrides {
+  ulStyles?: StyleObject;
+  itemWrapperStyles?: StyleObject;
+  menuItemRootStyles?: StyleObject;
+  menuItemContentStyles?: StyleObject;
+  menuItemLabelStyles?: StyleObject;
+  menuSeparatorStyles?: StyleObject;
+  // TODO: contextMenuRootStyles?: StyleObject;
 }
 
 interface IFloatingCommonProps {
   items: IMenuItem[];
   onClick: ({ event, item }: TOnClick) => void;
-  overrides?: IFloatingOverrides;
+  floatingOverrides?: IFloatingOverrides;
+  stylesOverrides?: IStylesOverrides;
+  callToClose?: any;
 }
 interface IDropdownMenuProps {
   buttonComponent: TItemLabel;

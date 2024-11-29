@@ -107,7 +107,7 @@ export const StylesOverrides = () => {
             onClick={(selectedItem) => {
               console.log('selectedItem?.item.actionId', selectedItem?.item.actionId);
             }}
-            overrides={{ ulStylesOverrides: { maxWidth: '600px' } }}
+            stylesOverrides={{ ulStyles: { maxWidth: '600px' } }}
           />
         </DecorativeDrawer>
       </div>
