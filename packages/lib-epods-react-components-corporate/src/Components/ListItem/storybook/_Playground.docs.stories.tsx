@@ -128,9 +128,9 @@ export const PlaygroundLite = ({ ...args }: ListItemProps) => {
   const _type = args.type ? 'News' : undefined;
   const _likes = args.likes ? 5 : undefined;
   const _locationTags = args.locationTags ? ['Location 01', 'Location 02'] : undefined;
-  const _breadCrumbs = args.breadCrumbs ? ['Home', 'Current'] : undefined;
+  const _breadCrumbs = args.breadCrumbs ? [{ label: 'Home' }, { label: 'Current' }] : undefined;
   const _registration = args.registration ? true : undefined;
-  const _tags = args.tags ? ['Tag 01', 'Tag 02'] : undefined;
+  const _tags = args.tags ? [{ label: 'Tag 01' }, { label: 'Tag 02' }] : undefined;
   const _calendar = args.calendar ? new Date('2024-05-12') : undefined;
   const _arrow = args.arrow ? true : undefined;
   const _download = args.download ? true : undefined;

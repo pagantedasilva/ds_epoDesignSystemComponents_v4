@@ -35,6 +35,7 @@ export const itemListImageStyles = (disableResponsiveness) => {
         [ItemListSMBreakpoint]: {
           height: 'auto',
           marginRight: '0',
+          marginBottom: 'var(--epods--space-inset-m)',
         },
       };
 
@@ -48,7 +49,8 @@ export const itemListImageStyles = (disableResponsiveness) => {
     display: 'flex',
     flexShrink: '0',
     marginRight: 'var(--epods--space-inset-m)',
-    marginBottom: 'var(--epods--space-inset-m)',
+    marginBottom: '0',
+    backgroundColor: 'var(--epods--color-bg-canvas)',
     ..._responsiveness,
   } as StyleObject;
 };
