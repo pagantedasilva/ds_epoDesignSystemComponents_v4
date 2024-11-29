@@ -1,6 +1,6 @@
 import * as React from 'react';
 import { SingleLevelMenuItemProps, TOnClick } from './types';
-import { singleItemStyles } from './styles';
+import { menuItemWrapperStyles } from './styles';
 import { useFloatingTree, useListItem, useMergeRefs } from '@floating-ui/react';
 import { MenuContext } from './viewMultiLevelMenuItem';
 import { RootMenuContext } from '.';
@@ -15,7 +15,7 @@ export const SingleLevelMenuItem = React.forwardRef<
   const { overrides } = React.useContext(RootMenuContext);
 
   const menu = React.useContext(MenuContext);
-  const { singleItemStylesOverrides } = overrides ?? {};
+  const { menuItemWrapperStylesOverrides } = overrides ?? {};
   const listItem = useListItem({ label: item.disabled ? null : item.label?.toString() });
   const tree = useFloatingTree();
   const isActive = listItem.index === menu.activeIndex;
@@ -48,7 +48,7 @@ export const SingleLevelMenuItem = React.forwardRef<
           menu.setHasFocusInside(true);
         },
       })}
-      className={css(singleItemStyles(false, singleItemStylesOverrides))}
+      className={css(menuItemWrapperStyles(false, menuItemWrapperStylesOverrides))}
     >
       {React.cloneElement(<PopoverListItem />, { label: item.label, icon: item.icon, disabled: item.disabled })}
     </div>

@@ -7,6 +7,7 @@ import {
   UseFloatingOptions,
   UseHoverProps,
 } from '@floating-ui/react';
+import type { StyleObject } from 'styletron-react';
 
 export type TItemLabel = string | React.ReactNode;
 export type TOnClick = {
@@ -66,8 +67,8 @@ export interface IFloatingOverrides {
   // useTransitionOverrides?: UseTransitionStatusProps | UseTransitionStylesProps; //
   // useClientPointOverrides?: UseClientPointProps; //
   safePolygonOverrides?: any;
-  ulStylesOverrides?: React.CSSProperties;
-  singleItemStylesOverrides?: React.CSSProperties;
+  ulStylesOverrides?: StyleObject;
+  menuItemWrapperStylesOverrides?: StyleObject;
 }
 
 interface IFloatingCommonProps {

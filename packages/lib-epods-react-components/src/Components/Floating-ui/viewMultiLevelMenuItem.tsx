@@ -1,7 +1,8 @@
 import * as React from 'react';
 import { MultiLevelMenuItemProps } from './types';
 import { TEST_ID } from './constants';
-import { ulStyles, singleItemStyles } from './styles';
+import { ulStyles, menuItemWrapperStyles } from './styles';
+import type { StyleObject } from 'styletron-react';
 
 import {
   autoUpdate,
@@ -59,7 +60,7 @@ export const MultiLevelMenuItem = React.forwardRef<
     useTypeaheadOverrides = {},
     safePolygonOverrides = {},
     ulStylesOverrides = {},
-    singleItemStylesOverrides = {},
+    menuItemWrapperStylesOverrides = {},
   } = overrides ?? {};
 
   const [isOpen, setIsOpen] = React.useState(closeContextMenu ? true : false);
@@ -183,7 +184,7 @@ export const MultiLevelMenuItem = React.forwardRef<
         data-open={isOpen ? '' : undefined}
         data-nested={isNested ? '' : undefined}
         data-focus-inside={hasFocusInside ? '' : undefined}
-        className={css(singleItemStyles(isOpen, singleItemStylesOverrides))}
+        className={css(menuItemWrapperStyles(isOpen, menuItemWrapperStylesOverrides))}
         {...getReferenceProps(
           parent.getItemProps({
             ...props,
@@ -214,7 +215,7 @@ export const MultiLevelMenuItem = React.forwardRef<
             >
               <ul
                 ref={refs.setFloating}
-                className={css(ulStyles(ulStylesOverrides, floatingStyles))}
+                className={css(ulStyles(ulStylesOverrides, floatingStyles as StyleObject))}
                 data-testid={`${TEST_ID}-list`}
                 {...getFloatingProps()}
               >
@@ -236,7 +237,7 @@ export const MultiLevelMenuItem = React.forwardRef<
         data-open={isOpen ? '' : undefined}
         data-nested={isNested ? '' : undefined}
         data-focus-inside={hasFocusInside ? '' : undefined}
-        className={css(singleItemStyles(isOpen, singleItemStylesOverrides))}
+        className={css(menuItemWrapperStyles(isOpen, menuItemWrapperStylesOverrides))}
         {...getReferenceProps(
           parent.getItemProps({
             ...props,
@@ -271,7 +272,7 @@ export const MultiLevelMenuItem = React.forwardRef<
               >
                 <ul
                   ref={refs.setFloating}
-                  className={css(ulStyles(ulStylesOverrides, floatingStyles))}
+                  className={css(ulStyles(ulStylesOverrides, floatingStyles as StyleObject))}
                   // style={{ ...floatingStyles}}
                   data-testid={`${TEST_ID}-list`}
                   {...getFloatingProps()}

@@ -20,7 +20,10 @@ export const ulStyles = (ulStylesOverrides: StyleObject = {}, floatingStyles: St
   ...ulStylesOverrides,
 });
 
-export const singleItemStyles = (isOpen: boolean, singleItemStylesOverrides: StyleObject = {}): StyleObject => ({
+export const menuItemWrapperStyles = (
+  isOpen: boolean,
+  menuItemWrapperStylesOverrides: StyleObject = {}
+): StyleObject => ({
   backgroundColor: 'transparent',
   outline: 'none',
   padding: '0',
@@ -29,7 +32,7 @@ export const singleItemStyles = (isOpen: boolean, singleItemStylesOverrides: Sty
   borderRadius: isOpen ? 'var(--epods--list-item-border-radius)' : undefined,
   ':focus': hoverFocusLiCss,
   ':focus-visible': hoverFocusLiCss,
-  ...singleItemStylesOverrides,
+  ...menuItemWrapperStylesOverrides,
 });
 
 const hoverFocusLiCss: StyleObject = {
