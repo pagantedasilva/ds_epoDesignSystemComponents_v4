@@ -1,4 +1,4 @@
-import { Checkbox as BaseCheckbox } from '@epo/epods-react-components/src/Components/Checkbox';
+import { Checkbox as BaseCheckbox } from '@epo/epods-react-components/lib/Components/Checkbox';
 import React from 'react';
 import { CheckboxProps } from './types';
 
