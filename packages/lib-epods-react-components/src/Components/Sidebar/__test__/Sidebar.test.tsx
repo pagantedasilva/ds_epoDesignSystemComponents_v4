@@ -268,42 +268,6 @@ describe('Sidebar with Overlay style', () => {
     });
   });
 
-  // test('SidebarMenuItem open and close popover correctly', async () => {
-  //   const { container, getByText } = render(<SidebarOverlay />);
-  //   const popUp = container.querySelector("div[data-baseweb='popover']");
-  //   expect(popUp).not.toBeInTheDocument();
-
-  //   const buttonElement = container.querySelector('button#wrapper_sidebar_menu_item') as Element | Node | Document | Window;
-  //   expect(buttonElement).toBeInTheDocument();
-  //   fireEvent.click(buttonElement);
-  //   await waitFor(() => {
-  //     const popUp = container.querySelector("div[data-baseweb='popover']");
-  //     expect(popUp).toBeInTheDocument();
-  //   });
-
-  //   const outSideElm = getByText('Paragraph text.');
-  //   expect(outSideElm).toBeInTheDocument();
-
-  //   fireEvent.click(outSideElm);
-  //   await waitFor(() => {
-  //     const popUp = container.querySelector("div[data-baseweb='popover']");
-  //     expect(popUp).not.toBeInTheDocument();
-  //   });
-
-  //   fireEvent.click(buttonElement);
-  //   await waitFor(() => {
-  //     const popUp = container.querySelector("div[data-baseweb='popover']");
-  //     expect(popUp).toBeInTheDocument();
-  //   });
-
-  //   fireEvent.keyDown(buttonElement, { key: 'Escape', code: 'Escape', keyCode: 27, charCode: 27 });
-  //   await waitFor(() => {
-  //     const popUp = container.querySelector("div[data-baseweb='popover']");
-  //     expect(popUp).not.toBeInTheDocument();
-  //   });
-
-  // });
-
   test('Open and close popUp on click outside', async () => {
     const { container, getByText } = render(<SidebarOverlay />);
     const popUp = container.querySelector("div[data-baseweb='popover']");
