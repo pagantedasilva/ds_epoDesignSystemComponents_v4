@@ -12,6 +12,7 @@
 :root ::part(epo-table-#{$version}),
 :root ::part(p-datatable-#{$version}),
 :root ::part(p-treetable-#{$version}) {
+	--epods--checkbox-tickIconError: var(--epods--color-text-inverted);
 	--epods--checkbox-tickFill: var(--epods--color-bg-inactive-boxes);
 	--epods--toggle-tickFill: var(--epods--color-bg-toggle-off);
 	--epods--checkbox-tickFillHover: var(--epods--color-bg-inactive-boxes-hover);

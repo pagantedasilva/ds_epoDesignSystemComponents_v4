@@ -12,25 +12,26 @@
 [epo-theme='corporate'] ::part(epo-table-#{$version}),
 [epo-theme='corporate'] ::part(p-datatable-#{$version}),
 [epo-theme='corporate'] ::part(p-treetable-#{$version}) {
+	--epods--checkbox-tickIconError: var(--epods--color-corporate-red);
 	--epods--checkbox-tickFill: var(--epods--color-bg-inactive-boxes);
 	--epods--toggle-tickFill: var(--epods--color-corporate-cool-grey-47);
 	--epods--checkbox-tickFillHover: var(--epods--color-bg-inactive-boxes-hover);
 	--epods--toggle-tickFillHover: var(--epods--color-corporate-cool-grey-47);
 	--epods--checkbox-tickFillActive: var(--epods--color-bg-inactive-boxes);
-	--epods--checkbox-tickFillSelected: var(--epods--color-bg-primary);
+	--epods--checkbox-tickFillSelected: var(--epods--color-corporate-blue-500);
 	--epods--toggle-tickFillSelected: var(--epods--color-corporate-blue-500);
-	--epods--checkbox-tickFillSelectedHover: var(--epods--color-bg-primary);
+	--epods--checkbox-tickFillSelectedHover: var(--epods--color-corporate-primary-blue-36);
 	--epods--toggle-tickFillSelectedHover: var(--epods--color-corporate-blue-500);
 	--epods--checkbox-tickFillSelectedHoverActive: var(--epods--color-bg-primary-active);
 	--epods--checkbox-tickFillSelectedDisabled: var(--epods--color-corporate-cool-grey-94);
-	--epods--checkbox-tickFillError: var(--epods--color-signal-error-bg);
-	--epods--checkbox-tickFillErrorHover: var(--epods--color-signal-error-bg);
-	--epods--toggle-tickFillErrorHover: var(--epods--color-corporate-cool-grey-47);
-	--epods--checkbox-tickFillErrorHoverActive: var(--epods--color-deeporange-200);
+	--epods--checkbox-tickFillError: var(--epods--color-corporate-error-bg);
+	--epods--checkbox-tickFillErrorHover: var(--epods--color-corporate-error-bg);
+	--epods--toggle-tickFillErrorHover: var(--epods--color-corporate-error-bg);
+	--epods--checkbox-tickFillErrorHoverActive: var(--epods--color-corporate-error-bg);
 	--epods--checkbox-tickFillErrorSelected: var(--epods--color-signal-error-bg);
 	--epods--radioGroup-tickFillErrorSelected: var(--epods--color-corporate-error);
-	--epods--checkbox-tickFillErrorSelectedHover: var(--epods--color-deeporange-600);
-	--epods--checkbox-tickFillErrorSelectedHoverActive: var(--epods--color-deeporange-900);
+	--epods--checkbox-tickFillErrorSelectedHover: var(--epods--color-corporate-error-bg);
+	--epods--checkbox-tickFillErrorSelectedHoverActive: var(--epods--color-corporate-error-bg);
 	--epods--checkbox-tickFillDisabled: var(--epods--color-corporate-cool-grey-94);
 	--epods--checkbox-tickBorder: var(--epods--color-bg-inactive-boxes);
 	--epods--checkbox-tickBorderDisabled: var(--epods--color-corporate-cool-grey-94);
@@ -42,7 +43,7 @@
 	--epods--checkbox-tickMarkFillDisabled: var(--epods--color-corporate-cool-grey-73);
 	--epods--checkbox-tickShadow: 0 !important;
 	--epods--checkbox-tickShadowHover: 0 !important;
-	--epods--checkbox-tickShadowFocus: 0 0 0 2px var(--epods--color-border-focus) !important;
+	--epods--checkbox-tickShadowFocus: 0 !important;
 	--epods--checkbox-tickShadowFocusNoGap: 0 0 0px 2.01px var(--epods--color-border-focus) !important;
 	--epods--checkbox-tickShadowFocusNoGapHover: 0 0 0px 2.01px var(--epods--color-border-focus) !important;
 	--epods--checkbox-tickShadowFocusError: 0 !important;
