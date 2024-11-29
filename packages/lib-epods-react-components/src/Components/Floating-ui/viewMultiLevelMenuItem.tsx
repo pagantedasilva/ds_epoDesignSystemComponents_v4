@@ -48,7 +48,7 @@ export const MultiLevelMenuItem = React.forwardRef<
 >(({ children, label, icon, closeContextMenu, ...props }, forwardedRef) => {
   const [css] = useStyletron();
   const rootMenuContext = React.useContext(RootMenuContext);
-  const { overrides, standaloneList, callToClose } = rootMenuContext;
+  const { floatingOverrides, stylesOverrides, standaloneList, callToClose } = rootMenuContext;
 
   const {
     useFloatingOverrides = {},
@@ -59,9 +59,9 @@ export const MultiLevelMenuItem = React.forwardRef<
     useListNavigationOverrides = {},
     useTypeaheadOverrides = {},
     safePolygonOverrides = {},
-    ulStylesOverrides = {},
-    menuItemWrapperStylesOverrides = {},
-  } = overrides ?? {};
+  } = floatingOverrides ?? {};
+
+  const { ulStyles: ulStylesOverrides = {}, itemWrapperStyles = {} } = stylesOverrides ?? {};
 
   const [isOpen, setIsOpen] = React.useState(closeContextMenu ? true : false);
   const [hasFocusInside, setHasFocusInside] = React.useState(false);
@@ -184,7 +184,7 @@ export const MultiLevelMenuItem = React.forwardRef<
         data-open={isOpen ? '' : undefined}
         data-nested={isNested ? '' : undefined}
         data-focus-inside={hasFocusInside ? '' : undefined}
-        className={css(menuItemWrapperStyles(isOpen, menuItemWrapperStylesOverrides))}
+        className={css(menuItemWrapperStyles(isOpen, itemWrapperStyles))}
         {...getReferenceProps(
           parent.getItemProps({
             ...props,
@@ -237,7 +237,7 @@ export const MultiLevelMenuItem = React.forwardRef<
         data-open={isOpen ? '' : undefined}
         data-nested={isNested ? '' : undefined}
         data-focus-inside={hasFocusInside ? '' : undefined}
-        className={css(menuItemWrapperStyles(isOpen, menuItemWrapperStylesOverrides))}
+        className={css(menuItemWrapperStyles(isOpen, itemWrapperStyles))}
         {...getReferenceProps(
           parent.getItemProps({
             ...props,

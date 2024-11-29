@@ -65,7 +65,7 @@ export const ContextMenu = () => {
           }}
           menuProps={menuProps}
           closeContextMenu={closeContextMenu}
-          overrides={{ ulStylesOverrides: { maxHeight: '300px' } }}
+          stylesOverrides={{ ulStyles: { maxHeight: '300px' } }}
         />
       </div>
     </div>

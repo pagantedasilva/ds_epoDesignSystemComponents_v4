@@ -329,7 +329,7 @@ export const CustomContent = () => {
               alert('element Clicked');
               console.log('selectedItem?.item.actionId', selectedItem?.item.actionId);
             }}
-            overrides={{
+            floatingOverrides={{
               useTypeaheadOverrides: { enabled: false } as UseTypeaheadProps, // Necessary for allow keyboard events on the input component
             }}
           />

@@ -12,10 +12,12 @@ export const SingleLevelMenuItem = React.forwardRef<
   SingleLevelMenuItemProps & React.ButtonHTMLAttributes<HTMLButtonElement>
 >(({ item, ...props }, forwardedRef) => {
   const [css] = useStyletron();
-  const { overrides } = React.useContext(RootMenuContext);
+
+  const rootMenuContext = React.useContext(RootMenuContext);
+  const { stylesOverrides } = rootMenuContext;
+  const { itemWrapperStyles = {} } = stylesOverrides ?? {};
 
   const menu = React.useContext(MenuContext);
-  const { menuItemWrapperStylesOverrides } = overrides ?? {};
   const listItem = useListItem({ label: item.disabled ? null : item.label?.toString() });
   const tree = useFloatingTree();
   const isActive = listItem.index === menu.activeIndex;
@@ -48,7 +50,7 @@ export const SingleLevelMenuItem = React.forwardRef<
           menu.setHasFocusInside(true);
         },
       })}
-      className={css(menuItemWrapperStyles(false, menuItemWrapperStylesOverrides))}
+      className={css(menuItemWrapperStyles(false, itemWrapperStyles))}
     >
       {React.cloneElement(<MenuItem />, { label: item.label, icon: item.icon, disabled: item.disabled })}
     </div>

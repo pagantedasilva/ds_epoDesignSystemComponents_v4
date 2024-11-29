@@ -38,7 +38,8 @@ export interface SingleLevelMenuItemProps {
 }
 
 export interface IRootMenuContext {
-  overrides?: IFloatingOverrides;
+  floatingOverrides?: IFloatingOverrides;
+  stylesOverrides?: IStylesOverrides;
   standaloneList?: boolean;
   callToClose?: any;
 }
@@ -67,14 +68,24 @@ export interface IFloatingOverrides {
   // useTransitionOverrides?: UseTransitionStatusProps | UseTransitionStylesProps; //
   // useClientPointOverrides?: UseClientPointProps; //
   safePolygonOverrides?: any;
-  ulStylesOverrides?: StyleObject;
-  menuItemWrapperStylesOverrides?: StyleObject;
+}
+
+export interface IStylesOverrides {
+  ulStyles?: StyleObject;
+  itemWrapperStyles?: StyleObject;
+  // TODO
+  menuItemRootStyles?: StyleObject;
+  menuItemContentStyles?: StyleObject;
+  menuItemLabelStyles?: StyleObject;
+  menuSeparatorStyles?: StyleObject;
+  contextMenuRootStyles?: StyleObject;
 }
 
 interface IFloatingCommonProps {
   items: IMenuItem[];
   onClick: ({ event, item }: TOnClick) => void;
-  overrides?: IFloatingOverrides;
+  floatingOverrides?: IFloatingOverrides;
+  stylesOverrides?: IStylesOverrides;
   callToClose?: any;
 }
 interface IDropdownMenuProps {
