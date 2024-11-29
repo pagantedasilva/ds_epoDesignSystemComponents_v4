@@ -1,14 +1,13 @@
-import React from 'react';
-import { render, screen, fireEvent, cleanup } from '@testing-library/react';
+import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { axe, toHaveNoViolations } from 'jest-axe';
+import React from 'react';
 import { act } from 'react-dom/test-utils';
-import { DataTree, Badge, Button, Column } from '../..';
-import { Tag } from '../../Tag';
+import { Badge, Button, Column, DataTree } from '../..';
+import { wrappedWithTheme } from '../../../Utilities/test/test-utils';
 import { Input } from '../../Input';
 import { Link } from '../../Link';
+import { Tag } from '../../Tag';
 import { data } from '../exampleData';
-
-import { wrappedWithTheme } from '../../../Utilities/test/test-utils';
 
 const DataTreeComponent = (props: any) => {
   const onChange = jest.fn((event: any) => event.value);
@@ -76,7 +75,7 @@ const DataTreeComponent = (props: any) => {
       emptyMessage="No records found."
       selectionMode="checkbox"
       onSelectionChange={onSelectionChange}
-      compactHeader={props.compactHeader}
+      sortingIconHide={props.sortingIconHide}
     >
       <Column
         field="text"
@@ -265,13 +264,13 @@ describe('DataTree component', () => {
     expect(await screen.findByText('2 of 2', { selector: "span[class='p-paginator-current']" })).toBeInTheDocument();
   });
 
-  test('should add p-treetable-header-compact class', () => {
+  test('should add p-treetable-sorting-icon-hide class', () => {
     const DataTreeWithTheme = wrappedWithTheme(
-      <DataTreeComponent testId={`${testId}-compactHeader`} compactHeader={true} />
+      <DataTreeComponent testId={`${testId}-sortingIconHide`} sortingIconHide={true} />
     );
     render(<DataTreeWithTheme />);
     expect(
-      screen.getByTestId('epo-data-tree-compactHeader').getElementsByClassName('p-treetable-header-compact')[0]
+      screen.getByTestId('epo-data-tree-sortingIconHide').getElementsByClassName('p-treetable-sorting-icon-hide')[0]
     ).toBeInTheDocument();
   });
 });

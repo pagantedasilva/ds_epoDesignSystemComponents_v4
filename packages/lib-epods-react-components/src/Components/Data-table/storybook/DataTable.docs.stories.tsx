@@ -1,22 +1,17 @@
-import React, { useRef, useEffect, useState } from 'react';
-import { ColumnGroup, DataTableProps as IPropTypes, Row } from '..';
-import { Column } from '../../Column';
-import { Button } from '../../Button';
-import { Tag } from '../../Tag';
-import { Input } from '../../Input';
-import { Link } from '../../Link';
-import { Badge } from '../../Badge';
-import { Dropdown } from '../../Dropdown';
-import { dataCars, data, leads, sales, scrollData, statuses } from '../exampleData';
-import { useStyletron } from '../../../Themes';
+import React, { useEffect, useRef, useState } from 'react';
 import { DataTable } from '..';
-import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
-import { Primary, DocsStory, SourceContainer } from '@storybook/addon-docs/blocks';
-import { Datepicker } from '../../Datepicker';
+import { useStyletron } from '../../../Themes';
 import { focusRingInset } from '../../../Themes/base/focusRing';
+import { Button } from '../../Button';
+import { Column } from '../../Column';
+import { Datepicker } from '../../Datepicker';
+import { Dialog, DialogFooter } from '../../Dialog';
+import { Dropdown } from '../../Dropdown';
 import { DropdownButton } from '../../Dropdown-button';
 import { MIcon } from '../../Icon';
-import { Dialog, DialogFooter } from '../../Dialog';
+import { Input } from '../../Input';
+import { Tag } from '../../Tag';
+import { dataCars, leads, scrollData, statuses } from '../exampleData';
 
 export default {
   title: 'Information/DataTable',
@@ -128,7 +123,7 @@ export default {
     columns: { table: { disable: true } },
     hideColumns: { table: { disable: true } },
     justifyCenterHeader: { table: { disable: true } },
-    compactHeader: { table: { disable: false } },
+    sortingIconHide: { table: { disable: false } },
   },
   parameters: {
     docs: {

@@ -1,18 +1,17 @@
-import React from 'react';
-import { render, screen, cleanup } from '@testing-library/react';
+import { cleanup, render, screen } from '@testing-library/react';
 import { axe, toHaveNoViolations } from 'jest-axe';
-import { wrappedWithTheme } from '../../../Utilities/test/test-utils';
-
+import React from 'react';
 import { DataTable } from '../';
-import { Column } from '../../Column';
-import { data } from '../exampleData';
-import { Input } from '../../Input';
-import { Button } from '../../Button';
-import { Link } from '../../Link';
-import { Tag } from '../../Tag';
-import { Badge } from '../../Badge';
 import { BaseProvider } from '../../../Themes';
 import { Theme } from '../../../Themes/themeProvider/ThemeProvider';
+import { wrappedWithTheme } from '../../../Utilities/test/test-utils';
+import { Badge } from '../../Badge';
+import { Button } from '../../Button';
+import { Column } from '../../Column';
+import { Input } from '../../Input';
+import { Link } from '../../Link';
+import { Tag } from '../../Tag';
+import { data } from '../exampleData';
 
 const DataTableComponent = (props) => {
   const onChange = jest.fn((event: any) => event.value);
@@ -165,14 +164,12 @@ describe('Datatable component', () => {
     expect(screen.getByText('Desktop text')).toBeInTheDocument();
     expect(screen.queryAllByText('Tag 4')[0]).toBeInTheDocument();
   });
-  
-  test('should add p-datatable-header-compact class', () => {
-     const DataTableWitCompactHeaderMode = wrappedWithTheme(
-       <DataTableComponent compactHeader={true} />
-     );
-    render(<DataTableWitCompactHeaderMode />);
+
+  test('should add p-datatable-sorting-icon-hide class', () => {
+    const DataTableWitsortingIconHideMode = wrappedWithTheme(<DataTableComponent sortingIconHide={true} />);
+    render(<DataTableWitsortingIconHideMode />);
     expect(
-      screen.getByTestId('epo-data-table').getElementsByClassName('p-datatable-header-compact')[0]
+      screen.getByTestId('epo-data-table').getElementsByClassName('p-datatable-sorting-icon-hide')[0]
     ).toBeInTheDocument();
   });
 });

@@ -16,7 +16,7 @@ export const View = (props: IDummyProps) => {
     verticalCellAligment = 'middle',
     rootClassName,
     onAllRowsSelect,
-    compactHeader = false,
+    sortingIconHide = false,
     testId = 'epo-data-table',
     ...rest
   } = props;
@@ -34,7 +34,7 @@ export const View = (props: IDummyProps) => {
 
   const _cellAligment = 'p-datatable-cell-' + verticalCellAligment;
 
-  const _compactHeader = compactHeader ? 'p-datatable-header-compact ' : '';
+  const _sortingIconHide = sortingIconHide ? 'p-datatable-sorting-icon-hide ' : '';
 
   const feedbackEmptyMessage = (
     <div style={{ display: 'inline-flex' }}>
@@ -53,7 +53,7 @@ export const View = (props: IDummyProps) => {
         ref={rootref}
         value={value || []}
         {...rest}
-        className={`${_stripped} ${_bordered} ${_size} ${_headerAligment} ${_cellAligment} ${_compactHeader}${props.className}`}
+        className={`${_stripped} ${_bordered} ${_size} ${_headerAligment} ${_cellAligment} ${_sortingIconHide}${props.className}`}
         emptyMessage={typeof emptyMessage === 'string' ? feedbackEmptyMessage : emptyMessage}
         onAllRowsSelect={onAllRowsSelect}
       ></DataTable>

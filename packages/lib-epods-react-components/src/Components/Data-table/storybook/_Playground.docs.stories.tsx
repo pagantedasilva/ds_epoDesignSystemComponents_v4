@@ -1,18 +1,16 @@
-import React, { useRef, useEffect, useState, createRef } from 'react';
-import { Column } from '../../Column';
-import { Button } from '../../Button';
-import { Tag } from '../../Tag';
-import { Badge } from '../../Badge';
-import { data2 as data } from '../../Data-tree/exampleData';
-import { DataTable, DataTableProps } from '..';
-import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
-import { Input } from '../../Input';
-import { useStyletron } from '../../../Themes';
-
+import { ArgsTable, Primary, PRIMARY_STORY } from '@storybook/addon-docs/blocks';
+import React, { createRef, useEffect, useRef, useState } from 'react';
+import { DataTable } from '..';
 import { Decorator } from '../../../Utilities/Storybook/DocsDecorator';
-import { Primary, ArgsTable, PRIMARY_STORY } from '@storybook/addon-docs/blocks';
-import { examplesJson, infoDescription } from './config/DocsConfig';
+import { Badge } from '../../Badge';
+import { Button } from '../../Button';
+import { Column } from '../../Column';
+import { data2 as data } from '../../Data-tree/exampleData';
+import { Input } from '../../Input';
+import { Tag } from '../../Tag';
 import { argTypes } from './config/argTypes';
+import { examplesJson, infoDescription } from './config/DocsConfig';
+
 
 export default {
   title: 'Information/Datatable',
@@ -164,7 +162,7 @@ export const PlaygroundLite = ({
   alwaysShowPaginator,
   paginator,
   sortMode,
-  compactHeader,
+  sortingIconHide,
 }: any) => {
   const [items, setItems] = useState([]);
 
@@ -317,7 +315,7 @@ export const PlaygroundLite = ({
         onRowReorder={onRowReorder}
         selection={selectedCars3}
         sortMode={sortMode}
-        compactHeader={compactHeader}
+        sortingIconHide={sortingIconHide}
         onSelectionChange={(e: any) => setSelectedCars3(e.value)}
       >
         {!_selectable && <Column rowReorder style={{ width: '0em', paddingRight: '0' }} />}

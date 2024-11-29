@@ -1,9 +1,7 @@
-import { Style } from '../../../../Icons/Style'; // theme
-import { ViewCompact } from '../../../../Icons/ViewCompact'; // patterns
-import { Transform } from '../../../../Icons/Transform'; // Variants
-import { Sitemap } from '../../../../Icons/Sitemap'; // STATUS
-import { ButtonOverrides } from './DocsOverrides';
 import React from 'react';
+import { Transform } from '../../../../Icons/Transform'; // Variants
+import { ViewCompact } from '../../../../Icons/ViewCompact'; // patterns
+import { ButtonOverrides } from './DocsOverrides';
 
 export const infoDescription = {
   name: 'Data table',
@@ -119,12 +117,12 @@ export const examplesJson = [
         ],
       },
       {
-        title: 'Compact Header',
-        storyId: 'information-datatable-compactheader--example',
+        title: 'Sorting Icon Hide',
+        storyId: 'information-datatable-sortingiconhide--example',
         cols: 'col-md-12',
         tags: [
           { label: 'Basic', theme: 'info' },
-          // { label: 'v2.0', theme: 'warning' },
+          { label: 'v2.0', theme: 'warning' },
           { label: 'v3.0', theme: 'positive' },
         ],
       },

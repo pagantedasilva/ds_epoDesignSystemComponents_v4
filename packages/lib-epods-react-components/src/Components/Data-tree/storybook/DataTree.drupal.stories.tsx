@@ -12,15 +12,15 @@ import { Link } from '../../Link';
 import { Tag } from '../../Tag';
 import { Tooltip } from '../../Tooltip';
 import {
-  asyncDataBMCD,
-  BMCDParent,
-  brands,
-  carBrands,
-  carColors,
-  cars,
-  data,
-  dataBMCD,
-  folderStructureData,
+    asyncDataBMCD,
+    BMCDParent,
+    brands,
+    carBrands,
+    carColors,
+    cars,
+    data,
+    dataBMCD,
+    folderStructureData
 } from '../exampleData';
 
 export default {
@@ -169,7 +169,7 @@ export const Paginator = () => {
       globalFilter={globalFilter1}
       header={header1}
       selectionMode="checkbox"
-      compactHeader={true}
+      sortingIconHide={true}
       sortMode="multiple"
       onSelectionChange={(e: any) => setSelectedNodeKeys1(e.value)}
       paginator
@@ -395,9 +395,9 @@ export const Sort = () => {
   );
 };
 
-export const CompactHeader = () => {
+export const sortingIconHide = () => {
   return (
-    <DataTree value={folderStructureData} compactHeader={true} sortMode='multiple'>
+    <DataTree value={folderStructureData} sortingIconHide={true} sortMode="multiple">
       <Column field="name" header="Name" expander sortable></Column>
       <Column field="size" header="Size" sortable></Column>
       <Column field="type" header="Type" sortable></Column>

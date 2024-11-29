@@ -1,8 +1,7 @@
-import { PaginatorTemplate } from '../Paginator/types';
 import { PaginatorTemplate as PrimePaginatorTemplate } from 'primereact/paginator';
-
 import TreeNode from 'primereact/treenode';
-import { TreeTableSelectionParams, TreeTableSelectionKeys } from 'primereact/treetable';
+import { TreeTableSelectionKeys, TreeTableSelectionParams } from 'primereact/treetable';
+import { PaginatorTemplate } from '../Paginator/types';
 
 export type PaginatorPositionType = 'top' | 'bottom' | 'both';
 
@@ -88,7 +87,7 @@ export interface ISharedOwnProps {
    * Defines the header sorting icons hiding mode, valid values are "true" and "false".
    * @defaultValue false
    */
-  compactHeader?: boolean;
+  sortingIconHide?: boolean;
 }
 
 export interface ISharedExternalProps {

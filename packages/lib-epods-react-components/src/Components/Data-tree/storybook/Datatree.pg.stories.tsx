@@ -1,11 +1,11 @@
+import { ArgsTable, Primary, PRIMARY_STORY } from '@storybook/addon-docs/blocks';
 import React, { useState } from 'react';
+import { DataTree } from '..';
+import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
 import { Column } from '../../Column';
 import { Input } from '../../Input';
 import { Link } from '../../Link';
 import { data2 as data } from '../exampleData';
-import { Primary, ArgsTable, PRIMARY_STORY } from '@storybook/addon-docs/blocks';
-import { DataTree, DataTreeProps } from '..';
-import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
 export default {
   title: 'Drupal/Information/Datatree',
   component: DataTree,
@@ -157,7 +157,7 @@ export default {
       table: { category: 'Custom properties' },
       control: { type: 'select', options: ['bottom', 'middle', 'top'], defaultValue: 'middle' },
     },
-    compactHeader: {
+    sortingIconHide: {
       table: { category: 'Custom properties' },
       type: 'boolean',
       defaultValue: false,
@@ -191,7 +191,7 @@ export const PlaygroundLite = ({
   rowsPerPage,
   alwaysShowPaginator,
   paginator,
-  compactHeader,
+  sortingIconHide,
 }: any) => {
   const [globalFilter1, setGlobalFilter1] = useState(null);
 
@@ -263,7 +263,7 @@ export const PlaygroundLite = ({
       verticalHeaderAlignment={verticalHeaderAlignment}
       verticalCellAligment={verticalCellAligment}
       size={size}
-      compactHeader={compactHeader}
+      sortingIconHide={sortingIconHide}
     >
       <Column
         field="title"

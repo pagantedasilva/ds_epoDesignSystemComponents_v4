@@ -1,10 +1,10 @@
 import {
-  DataTableCellClickEventParams,
-  DataTableColumnResizerClickParams,
-  DataTableEditingRows,
-  DataTableRowEditParams,
-  DataTableSelectParams,
-  DataTableUnselectParams,
+    DataTableCellClickEventParams,
+    DataTableColumnResizerClickParams,
+    DataTableEditingRows,
+    DataTableRowEditParams,
+    DataTableSelectParams,
+    DataTableUnselectParams
 } from 'primereact/datatable';
 import { PaginatorTemplate } from '../Paginator/types';
 
@@ -91,7 +91,7 @@ export interface ISharedOwnProps {
    * Defines the header sorting icons hiding mode, valid values are "true" and "false".
    * @defaultValue false
    */
-  compactHeader?: boolean;
+  sortingIconHide?: boolean;
   /**
    * Unique identifier for test purposes.
    */
