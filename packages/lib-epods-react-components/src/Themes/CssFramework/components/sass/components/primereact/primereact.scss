@@ -568,18 +568,44 @@ button {
 	z-index: 1;
 }
 
-/* Compact header */
-.p-datatable.p-datatable-header-compact .p-datatable-thead > tr > th.p-sortable-column {
-	:not(.p-column-title, .p-column-title *) {
-		visibility: hidden;
-	}
+/* header sorting icon hide*/
+.p-datatable.p-datatable-sorting-icon-hide .p-datatable-thead > tr > th.p-sortable-column {
+  position: relative;
 
-	&:hover,
-	&:focus-visible {
-		:not(.p-column-title, .p-column-title *) {
-			visibility: visible;
-		}
-	}
+  .p-column-title {
+    max-width: 100% !important;
+  }
+
+  & .p-sortable-column-icon,
+  & .p-sortable-column-badge {
+    background-color: inherit;
+    visibility: hidden;
+    position: absolute;
+    top: calc(50% - var(--epods--space-inset-s));
+  }
+
+  .p-sortable-column-badge {
+    right: 5px;
+  }
+
+  .p-sortable-column-icon {
+    right: 5px;
+  }
+
+  &:has(.p-sortable-column-badge) {
+    .p-sortable-column-icon {
+      right: 18px;
+    }
+  }
+
+  &:hover,
+  &:focus-visible {
+    & .p-sortable-column-icon,
+    & .p-sortable-column-badge {
+      visibility: visible;
+
+    }
+  }
 }
 
 
@@ -1212,18 +1238,43 @@ input.p-dropdown-label {
 	user-select: none;
 }
 
-/* Compact header */
-.p-treetable.p-treetable-header-compact .p-treetable-thead > tr > th.p-sortable-column {
-	:not(.p-column-title, .p-column-title *) {
-		visibility: hidden;
-	}
+/* header sorting icon hide*/
+.p-treetable.p-treetable-sorting-icon-hide .p-treetable-thead > tr > th.p-sortable-column {
+  position: relative;
 
-	&:hover,
-	&:focus-visible {
-		:not(.p-column-title, .p-column-title *) {
-			visibility: visible;
-		}
-	}
+  .p-column-title {
+    max-width: 100% !important;
+  }
+
+  & .p-sortable-column-icon,
+  & .p-sortable-column-badge {
+    background-color: inherit;
+    visibility: hidden;
+    position: absolute;
+    top: calc(50% - var(--epods--space-inset-s));
+  }
+
+  .p-sortable-column-badge {
+    right: 5px;
+  }
+
+  .p-sortable-column-icon {
+    right: 5px;
+  }
+
+  &:has(.p-sortable-column-badge) {
+    .p-sortable-column-icon {
+      right: 18px;
+    }
+  }
+
+  &:hover,
+  &:focus-visible {
+    & .p-sortable-column-icon,
+    & .p-sortable-column-badge {
+      visibility: visible;
+    }
+  }
 }
 
 .p-treetable-auto-layout > .p-treetable-wrapper {
