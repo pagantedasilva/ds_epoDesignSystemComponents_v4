@@ -1,53 +1,20 @@
 import React from 'react';
-import { useSimpleFocusManager } from '../../../../../../../lib-epods-react-components/src/Lib/SimpleFocusManager';
 import { useStyletron } from '../../../../../Themes';
 import { NavigationItem } from '../../../../NavigationItem/index';
 
 export const LanguageSelector = (args) => {
-  const {
-    languages,
-    handleLanguageSelection,
-    selectedLanguage,
-    handleUtilitySelection,
-    // handleBackClick,
-    // showBackButton,
-    // previousActiveItem
-  } = args;
-
-  const navigableItems = ['back', ...languages];
-
-  const { handleKeyDown, parentRef, focusFirst } = useSimpleFocusManager({
-    // const { handleKeyDown: baseHandleKeyDown, parentRef, focusFirst } = useSimpleFocusManager({
-    xaxisarrows: false,
-    onEnter: (index) => {
-      const actualIndex = index - 1;
-      if (index === 0) {
-        // handleBackClick();
-      } else {
-        // handleItemClick(languages[actualIndex]);
-      }
-    },
-  });
-
-  React.useEffect(() => {
-    if (navigableItems.length > 0) {
-      focusFirst();
-    }
-  }, []);
-
+  const { languages, handleLanguageSelection, selectedLanguage } = args;
   const [css]: any = useStyletron();
+
   return (
-    <div ref={parentRef}>
+    <div className={`d-flex flex-column ${css({ gap: 'var(--epods--space-inset-xs2)' })}`}>
       {languages.map((item, index) => (
         <NavigationItem
           isCard={false}
-          key={index}
+          key={item.label.replace(/([a-z])([A-Z])/g, '$1-$2').toLowerCase()}
           isExpanded={true}
           icon={selectedLanguage.label === item.label ? 'check' : ' '}
           handleClick={() => handleLanguageSelection(item)}
-          onKeyDown={(e) => {
-            handleKeyDown(e, index + 1);
-          }}
           data-kb-key={index + 1}
           item={item}
         >

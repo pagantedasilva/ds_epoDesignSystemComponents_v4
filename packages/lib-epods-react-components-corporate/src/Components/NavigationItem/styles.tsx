@@ -5,7 +5,7 @@ export const navigationItemWrapperStyles = (isExpanded, isActive, theme, isCard)
     cursor: 'pointer',
     display: 'flex',
     // justifyContent: 'space-between',
-    justifyContent: isCard? 'center' : 'space-between',
+    justifyContent: isCard ? 'center' : 'space-between',
     alignItems: 'center',
     //width: !isExpanded ? 'var(--epods--space-inset-xl)' : '100%',
     width: '100%',
@@ -31,8 +31,7 @@ export const navigationItemWrapperStyles = (isExpanded, isActive, theme, isCard)
       outline: 'none',
       boxShadow: '0 0 0 4px #00D3FF66, #00D3FF66 0 0 0 2px',
     },
-    marginBottom: 'var(--epods--space-inset-xxs)',
-    transition: 'opacity 1s ease, visibility 1s ease'
+    transition: 'opacity 1s ease, visibility 1s ease',
   };
 };
 

@@ -52,7 +52,7 @@ export const SecondaryPanel = (args) => {
   // };
 
   return (
-    <div ref={parentRef}>
+    <div className={`d-flex flex-column ${css({ gap: 'var(--epods--space-inset-xs2)' })}`} ref={parentRef}>
       {showBackButton && (
         <NavigationItem
           isCard={false}
@@ -71,7 +71,7 @@ export const SecondaryPanel = (args) => {
       {submenu.map((item, index) => (
         <NavigationItem
           isCard={false}
-          key={index}
+          key={item.label.replace(/([a-z])([A-Z])/g, '$1-$2').toLowerCase()}
           isExpanded={true}
           icon={item.icon}
           badge={item.badge}

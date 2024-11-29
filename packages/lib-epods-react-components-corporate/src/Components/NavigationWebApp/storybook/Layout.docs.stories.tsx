@@ -122,28 +122,14 @@ export const Layout = ({ ...args }: WebAppsHeaderProps) => {
           ]}
           selectedLanguageLabel={selectedLanguage.shortLabel}
         />
-        <div className="w-100 h-100 m-s">
-          <div className="justify-content-center rounded-lg bg-info d-flex align-center p-xl my-xl w-100">
-            Test content
-          </div>
-          <div className="justify-content-center rounded-lg bg-info d-flex align-center p-xl my-xl w-100">
-            Test content
-          </div>
-          <div className="justify-content-center rounded-lg bg-info d-flex align-center p-xl my-xl w-100">
-            Test content
-          </div>
-          <div className="justify-content-center rounded-lg bg-info d-flex align-center p-xl my-xl w-100">
-            Test content
-          </div>
-          <div className="justify-content-center rounded-lg bg-info d-flex align-center p-xl my-xl w-100">
-            Test content
-          </div>
-          <div className="justify-content-center rounded-lg bg-info d-flex align-center p-xl my-xl w-100">
-            Test content
-          </div>
-          <div className="justify-content-center rounded-lg bg-info d-flex align-center p-xl my-xl w-100">
-            Test content
-          </div>
+        <div className="w-100 h-100 m-s d-flex flex-column" style={{ gap: '16px' }}>
+          <div className="justify-content-center rounded-lg bg-info d-flex align-center p-xl w-100">Test content</div>
+          <div className="justify-content-center rounded-lg bg-info d-flex align-center p-xl w-100">Test content</div>
+          <div className="justify-content-center rounded-lg bg-info d-flex align-center p-xl w-100">Test content</div>
+          <div className="justify-content-center rounded-lg bg-info d-flex align-center p-xl w-100">Test content</div>
+          <div className="justify-content-center rounded-lg bg-info d-flex align-center p-xl w-100">Test content</div>
+          <div className="justify-content-center rounded-lg bg-info d-flex align-center p-xl w-100">Test content</div>
+          <div className="justify-content-center rounded-lg bg-info d-flex align-center p-xl w-100">Test content</div>
         </div>
       </div>
       <FooterMinimal />

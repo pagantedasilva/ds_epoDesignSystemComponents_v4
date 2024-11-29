@@ -48,7 +48,7 @@ export const PrimaryPanel = (args: PrimaryPanelProps) => {
   };
 
   return (
-    <div ref={parentRef}>
+    <div className={`d-flex flex-column ${css({ gap: 'var(--epods--space-inset-xs2)' })}`} ref={parentRef}>
       {navigationTree.map((item, index) => (
         <NavigationItem
           isCard={false}
