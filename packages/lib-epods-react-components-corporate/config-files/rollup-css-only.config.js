@@ -41,5 +41,4 @@ export default [
   { ...createCSS('theme-light/index.js', 'theme-light') },
   { ...createCSS('theme-dark/index.js', 'theme-dark') },
   { ...createCSS('components/index.js', 'components') },
-  { ...createCSS('components/index.js', 'components') },
 ];
