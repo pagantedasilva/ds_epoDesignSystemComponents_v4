@@ -32,7 +32,7 @@ import {
 import { RootMenuContext } from '.';
 import type { IMenuContext } from './types';
 import { useStyletron } from 'styletron-react';
-import { PopoverListItem } from './Components/PopoverListItem';
+import { MenuItem } from './Components/viewMenuElements';
 
 export const MenuContext = React.createContext<IMenuContext>({
   getItemProps: () => ({}),
@@ -250,7 +250,7 @@ export const MultiLevelMenuItem = React.forwardRef<
         )}
         aria-label={label}
       >
-        {isNested ? React.cloneElement(<PopoverListItem />, { label, icon, isNested }) : label}
+        {isNested ? React.cloneElement(<MenuItem />, { label, icon, isNested }) : label}
       </div>
       <MenuContext.Provider
         value={{

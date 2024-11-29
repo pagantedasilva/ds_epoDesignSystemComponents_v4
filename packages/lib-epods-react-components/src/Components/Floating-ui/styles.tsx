@@ -40,7 +40,7 @@ const hoverFocusLiCss: StyleObject = {
   borderRadius: 'var(--epods--list-item-border-radius)',
 };
 
-export const popoverListItemStyles = (disabled: boolean): StyleObject => ({
+export const MenuItemRootStyles = (disabled: boolean): StyleObject => ({
   display: 'flex',
   alignItems: 'center',
   borderRadius: 'var(--epods--list-item-border-radius)',
@@ -61,13 +61,13 @@ export const popoverListItemStyles = (disabled: boolean): StyleObject => ({
   },
 });
 
-export const popoverListItemContentStyles: StyleObject = {
+export const MenuItemContentStyles: StyleObject = {
   display: 'flex',
   alignItems: 'center',
   gap: '6px',
 };
 
-export const popoverListItemLabelStyles = (size: string): StyleObject => ({
+export const MenuItemLabelStyles = (size: string): StyleObject => ({
   fontFamily: 'var(--epods--font-secondary)',
   fontWeight: '100',
   fontSize:
@@ -80,7 +80,7 @@ export const popoverListItemLabelStyles = (size: string): StyleObject => ({
           : 'var(--epods--dropdown-default-font-size)',
 });
 
-export const popoverSeparatorStyles: StyleObject = {
+export const menuSeparatorStyles: StyleObject = {
   borderTop: '1px solid var(--epods--color-border-light)',
   width: '95%',
   marginTop: 0,

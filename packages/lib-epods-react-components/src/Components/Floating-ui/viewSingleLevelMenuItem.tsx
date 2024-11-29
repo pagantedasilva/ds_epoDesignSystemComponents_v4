@@ -5,7 +5,7 @@ import { useFloatingTree, useListItem, useMergeRefs } from '@floating-ui/react';
 import { MenuContext } from './viewMultiLevelMenuItem';
 import { RootMenuContext } from '.';
 import { useStyletron } from 'styletron-react';
-import { PopoverListItem } from './Components/PopoverListItem';
+import { MenuItem } from './Components/viewMenuElements';
 
 export const SingleLevelMenuItem = React.forwardRef<
   HTMLButtonElement,
@@ -50,7 +50,7 @@ export const SingleLevelMenuItem = React.forwardRef<
       })}
       className={css(menuItemWrapperStyles(false, menuItemWrapperStylesOverrides))}
     >
-      {React.cloneElement(<PopoverListItem />, { label: item.label, icon: item.icon, disabled: item.disabled })}
+      {React.cloneElement(<MenuItem />, { label: item.label, icon: item.icon, disabled: item.disabled })}
     </div>
   );
 });

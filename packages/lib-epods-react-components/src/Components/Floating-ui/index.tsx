@@ -1,7 +1,7 @@
 import React from 'react';
 import { MultiLevelMenuItem } from './viewMultiLevelMenuItem';
 import { SingleLevelMenuItem } from './viewSingleLevelMenuItem';
-import { PopoverSeparator } from './Components/PopoverListItem';
+import { MenuSeparator } from './Components/viewMenuElements';
 import { contextMenuRootStyle } from './styles';
 import { useStyletron } from 'styletron-react';
 import { IRootMenuContext, TDropdownMenuProps, TListProps, TContextMenuProps, TRecursiveSubMenuProps } from './types';
@@ -73,7 +73,7 @@ const RecursiveSubMenu = (props: TRecursiveSubMenuProps) => {
     <>
       {items.map((item, index) => {
         if (item.separator) {
-          return <PopoverSeparator key={`separator-${index}`} />;
+          return <MenuSeparator key={`separator-${index}`} />;
         }
         if (item.subList) {
           return (
