@@ -32,13 +32,15 @@ export const PrimaryPanel = (args: PrimaryPanelProps) => {
     }
     if (e.key === 'Home') {
       e.preventDefault();
-      const firstElement = document.querySelector('[data-kb-key="0"]') as HTMLElement;
+      const firstElement = parentRef.current.querySelector('[data-kb-key="0"]') as HTMLElement;
       if (firstElement) {
         firstElement.focus();
       }
     } else if (e.key === 'End') {
       e.preventDefault();
-      const lastElement = document.querySelector(`[data-kb-key="${navigationTree.length - 1}"]`) as HTMLElement;
+      const lastElement = parentRef.current.querySelector(
+        `[data-kb-key="${navigationTree.length - 1}"]`
+      ) as HTMLElement;
       if (lastElement) {
         lastElement.focus();
       }
@@ -69,7 +71,6 @@ export const PrimaryPanel = (args: PrimaryPanelProps) => {
           }}
           data-kb-key={index}
           tabIndex={0}
-          role="menuitem"
           aria-expanded={item.isActive && Array.isArray(item.children) && item.children.length > 0}
           item={item}
         >

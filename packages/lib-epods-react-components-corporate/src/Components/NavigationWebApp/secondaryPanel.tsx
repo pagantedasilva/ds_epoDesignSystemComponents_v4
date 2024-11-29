@@ -10,8 +10,12 @@ export const SecondaryPanel = (args) => {
 
   const navigableItems = showBackButton ? ['back', ...submenu] : submenu;
 
-  const { handleKeyDown, parentRef, focusFirst } = useSimpleFocusManager({
-    xaxisarrows: false,
+  const {
+    handleKeyDown: baseHandleKeyDown,
+    parentRef,
+    focusFirst,
+  } = useSimpleFocusManager({
+    // xaxisarrows: false,
     onEnter: (index) => {
       const actualIndex = showBackButton ? index - 1 : index;
       if (index === 0 && showBackButton) {
@@ -21,6 +25,32 @@ export const SecondaryPanel = (args) => {
       }
     },
   });
+
+  const handleKeyDown = (e: React.KeyboardEvent, index: number, length: number) => {
+    if (e.key === 'ArrowRight') {
+      e.preventDefault();
+      handleItemClick(submenu[showBackButton ? index - 1 : index]);
+    } else if (e.key === 'ArrowLeft') {
+      e.preventDefault();
+      handleBackClick();
+    } else if (e.key === 'Home') {
+      e.preventDefault();
+      const firstElement = parentRef.current.querySelector('[data-kb-key="0"]') as HTMLElement;
+      if (firstElement) {
+        firstElement.focus();
+      }
+    } else if (e.key === 'End') {
+      e.preventDefault();
+      const lastElement = parentRef.current.querySelector(
+        `[data-kb-key="${showBackButton ? submenu.length : submenu.length - 1}"]`
+      ) as HTMLElement;
+      if (lastElement) {
+        lastElement.focus();
+      }
+    } else {
+      baseHandleKeyDown(e, index, length);
+    }
+  };
 
   React.useEffect(() => {
     if (navigableItems.length > 0) {
@@ -78,8 +108,10 @@ export const SecondaryPanel = (args) => {
           hasChevron={Array.isArray(item.children) && item.children.length > 0}
           handleClick={() => handleItemClick(item)}
           onKeyDown={(e) => {
+            // handleKeyDown(e, index, navigableItems.length);
             handleKeyDown(e, showBackButton ? index + 1 : index, navigableItems.length);
           }}
+          // data-kb-key={index}
           data-kb-key={showBackButton ? index + 1 : index}
           item={item}
         >

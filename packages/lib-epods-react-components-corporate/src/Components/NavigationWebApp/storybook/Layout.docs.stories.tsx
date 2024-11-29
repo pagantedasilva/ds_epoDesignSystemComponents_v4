@@ -52,7 +52,6 @@ export const Layout = ({ ...args }: WebAppsHeaderProps) => {
   };
 
   const toggleMenuFromSidebar = (state) => {
-    console.log(state);
     setIsMenuOpenOrExpanded(state);
   };
 
