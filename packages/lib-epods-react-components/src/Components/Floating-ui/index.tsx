@@ -3,6 +3,7 @@ import { MultiLevelMenuItem } from './viewMultiLevelMenuItem';
 import { SingleLevelMenuItem } from './viewSingleLevelMenuItem';
 import { PopoverSeparator } from './Components/PopoverListItem';
 import { contextMenuRootStyle } from './styles';
+import { useStyletron } from 'styletron-react';
 import { IRootMenuContext, TDropdownMenuProps, TListProps, TContextMenuProps, TRecursiveSubMenuProps } from './types';
 
 export const RootMenuContext = React.createContext<IRootMenuContext>({
@@ -27,6 +28,7 @@ export const FloatingDropdownMenu = (props: TDropdownMenuProps) => {
 
 export const FloatingContextMenu = (props: TContextMenuProps) => {
   const { items, onClick, menuProps, closeContextMenu, callToClose, overrides } = props;
+  const [css] = useStyletron();
 
   if (!menuProps.visible) return null;
 
@@ -37,7 +39,7 @@ export const FloatingContextMenu = (props: TContextMenuProps) => {
 
   return (
     <RootMenuContext.Provider value={contextValue}>
-      <div ref={menuProps.ref} style={contextMenuRootStyle(menuProps)}>
+      <div ref={menuProps.ref} className={css(contextMenuRootStyle(menuProps))}>
         <MultiLevelMenuItem label="" closeContextMenu={closeContextMenu}>
           <RecursiveSubMenu items={items} onClick={onClick} />
         </MultiLevelMenuItem>
