@@ -40,7 +40,7 @@ const hoverFocusLiCss: StyleObject = {
   borderRadius: 'var(--epods--list-item-border-radius)',
 };
 
-export const MenuItemRootStyles = (disabled: boolean): StyleObject => ({
+export const menuItemRootStyles = (disabled: boolean, menuItemRootStylesOverrides = {}): StyleObject => ({
   display: 'flex',
   alignItems: 'center',
   borderRadius: 'var(--epods--list-item-border-radius)',
@@ -59,15 +59,17 @@ export const MenuItemRootStyles = (disabled: boolean): StyleObject => ({
     backgroundColor: 'transparent !important',
     color: 'var(--epods--color-text-disabled)',
   },
+  ...menuItemRootStylesOverrides,
 });
 
-export const MenuItemContentStyles: StyleObject = {
+export const menuItemContentStyles = (menuItemContentStylesOverrides: StyleObject = {}): StyleObject => ({
   display: 'flex',
   alignItems: 'center',
   gap: '6px',
-};
+  ...menuItemContentStylesOverrides,
+});
 
-export const MenuItemLabelStyles = (size: string): StyleObject => ({
+export const menuItemLabelStyles = (size: string, menuItemLabelStylesOverrides: StyleObject = {}): StyleObject => ({
   fontFamily: 'var(--epods--font-secondary)',
   fontWeight: '100',
   fontSize:
@@ -78,14 +80,16 @@ export const MenuItemLabelStyles = (size: string): StyleObject => ({
         : size === 'mini'
           ? 'var(--epods--dropdown-mini-font-size)'
           : 'var(--epods--dropdown-default-font-size)',
+  ...menuItemLabelStylesOverrides,
 });
 
-export const menuSeparatorStyles: StyleObject = {
+export const menuSeparatorStyles = (menuSeparatorStylesOverrides: StyleObject = {}): StyleObject => ({
   borderTop: '1px solid var(--epods--color-border-light)',
   width: '95%',
   marginTop: 0,
   marginBottom: 0,
-};
+  ...menuSeparatorStylesOverrides,
+});
 
 export const contextMenuRootStyle = (menuProps: any): StyleObject => ({
   position: 'absolute',

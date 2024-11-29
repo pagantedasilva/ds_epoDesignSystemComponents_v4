@@ -73,12 +73,11 @@ export interface IFloatingOverrides {
 export interface IStylesOverrides {
   ulStyles?: StyleObject;
   itemWrapperStyles?: StyleObject;
-  // TODO
   menuItemRootStyles?: StyleObject;
   menuItemContentStyles?: StyleObject;
   menuItemLabelStyles?: StyleObject;
   menuSeparatorStyles?: StyleObject;
-  contextMenuRootStyles?: StyleObject;
+  // TODO: contextMenuRootStyles?: StyleObject;
 }
 
 interface IFloatingCommonProps {
