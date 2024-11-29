@@ -34,7 +34,7 @@ export const SingleLevelMenuItem = React.forwardRef<
           }
         },
         onKeyDown(event: React.KeyboardEvent<HTMLDivElement>) {
-          if ((event.target as HTMLElement).tagName === 'INPUT') {
+          if ((event.target as HTMLElement).tagName === 'INPUT' && event.key !== 'Escape') {
             event.stopPropagation();
             return;
           }
