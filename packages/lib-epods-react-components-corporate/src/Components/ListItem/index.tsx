@@ -16,6 +16,7 @@ import { Button } from '../Button';
 import { useStyletron } from '../../Themes';
 import { useSimpleFocusManager } from '@epo/epods-react-components/lib/Lib/SimpleFocusManager';
 import { CalendarBadge, CalendarBadgeDay, CalendarBadgeMonth } from '../CalendarBadge';
+import { Tag } from '../Tag';
 
 export interface ListItemProps {
   image?: ReactNode;
@@ -27,9 +28,9 @@ export interface ListItemProps {
   type?: 'Basic' | 'News' | 'Event' | 'FAQ' | 'Artist' | 'Procedural' | 'Publication' | 'Video';
   likes?: number;
   locationTags?: string[];
-  breadCrumbs?: string[];
+  breadCrumbs?: { label: string; action?: any }[];
   registration?: boolean;
-  tags?: string[];
+  tags?: { label: string; action?: any }[];
   calendar?: Date;
   arrow?: boolean;
   download?: boolean;
@@ -117,7 +118,7 @@ export const ListItem = ({
           className={`d-flex align-items-stretch justify-content-start mb-xxs ${css(itemListFlexStyles(disableResponsiveness))}`}
         >
           {(image || calendar) && (
-            <div className={`${imageClassName ?? ''} ${css(itemListImageStyles(disableResponsiveness))} bg-canvas`}>
+            <div className={`${imageClassName ?? ''} ${css(itemListImageStyles(disableResponsiveness))}`}>
               {image}
               {calendar && (
                 <CalendarBadge
@@ -136,12 +137,7 @@ export const ListItem = ({
 
           {eventP && <div className="d-flex">{eventP}</div>}
           <div className="">
-            <div
-              className={`${mainContentClassName ?? ''} mt-xxs mb-xxs`}
-              onClick={(e) => {
-                e.stopPropagation();
-              }}
-            >
+            <div className={`${mainContentClassName ?? ''} mt-xxs mb-xxs`}>
               {type && type == 'Publication' && (
                 <h4 className={`m-0 mb-xxs mt-xxs text-primary ${css(itemListLongText(disableResponsiveness))}`}>
                   {header}
@@ -186,33 +182,53 @@ export const ListItem = ({
               {subtitle && <p className="text-wrap c5s text-primary mb-0 mt-xxs text-semibold">{subtitle}</p>}
               {description && <p className="text-wrap c5s text-primary mb-0 mt-xxs">{description}</p>}
               {locationTags && (
-                <Implode
-                  separator={<MIcon icon="dot_view" size="11px" color="var(--epods--color-text-primary)" />}
-                  className="flex-wrap mt-m mb-0"
-                  listClassName="flex-wrap"
+                <div
+                  className=" mt-m mb-0"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                  }}
                 >
-                  {locationTags.map((tag, index) => (
-                    <div className="d-flex align-items-center text-nowrap text-semibold c5s" key={index}>
-                      {(hasSpecialLocation && (tag === 'The Hague' || tag === 'Munich')) || !hasSpecialLocation ? (
-                        <LocationOn size="16px" />
-                      ) : null}
-                      {tag}
-                    </div>
-                  ))}
-                </Implode>
+                  <Implode
+                    separator={<MIcon icon="dot_view" size="11px" color="var(--epods--color-text-primary)" />}
+                    className="flex-wrap"
+                    listClassName="flex-wrap"
+                  >
+                    {locationTags.map((tag, index) => (
+                      <div className="d-flex align-items-center text-nowrap text-semibold c5s" key={index}>
+                        {(hasSpecialLocation && (tag === 'The Hague' || tag === 'Munich')) || !hasSpecialLocation ? (
+                          <LocationOn size="16px" />
+                        ) : null}
+                        {tag}
+                      </div>
+                    ))}
+                  </Implode>
+                </div>
               )}
               {breadCrumbs && (
-                <div {...setupParentBreadcrumbs()}>
+                <div
+                  {...setupParentBreadcrumbs()}
+                  onClick={(e) => {
+                    e.stopPropagation();
+                  }}
+                  className={`${css({ cursor: 'default' })}`}
+                >
                   <Implode
-                    separator={type !== 'Procedural' ? <span className="c6 text-semibold">/</span> : null}
+                    separator={<span className="c6 text-semibold text-ds-dark">/</span>}
                     className="flex-wrap mt-m mb-0"
                     listClassName="flex-wrap"
                   >
                     {breadCrumbs.map((bread, index) => (
-                      <a
+                      <span
                         key={index}
-                        className="c6 text-semibold"
-                        href="#"
+                        role="button"
+                        tabIndex={bread.action ? 0 : -1}
+                        className={`${css({
+                          cursor: bread.action ? 'pointer' : 'default',
+                          ':hover': {
+                            borderBottom: bread.action ? '1px solid gray' : '0',
+                          },
+                        })} c6 text-semibold text-ds-dark`}
+                        onClick={(e) => bread.action(e)}
                         onKeyDown={(e) => {
                           if (e.code == 'ArrowLeft') {
                             e.preventDefault();
@@ -224,8 +240,8 @@ export const ListItem = ({
                           return;
                         }}
                       >
-                        {bread}
-                      </a>
+                        {bread.label}
+                      </span>
                     ))}
                   </Implode>
                 </div>
@@ -246,26 +262,21 @@ export const ListItem = ({
               )}
 
               {tags && (
-                <div className="d-flex flex-wrap gap-s mt-m">
+                <div
+                  className={`${css({ cursor: 'default' })} d-flex flex-wrap gap-s mt-m`}
+                  onClick={(e) => {
+                    e.stopPropagation();
+                  }}
+                >
                   {tags.map((tag, index) => (
-                    <Badge
-                      key={index}
-                      style={{
-                        fontSize: '12px',
-                        lineHeight: '18px',
-                        height: '20px',
-                        paddingRight: '8px',
-                        paddingLeft: '8px',
-                        fontFamily: 'var(--epods--font-base-semibold)',
-                      }}
-                    >
-                      {tag}
-                    </Badge>
+                    <Tag key={index} size="compact" closeable={false} onClick={tag.action}>
+                      {tag.label}
+                    </Tag>
                   ))}
                 </div>
               )}
               {languages && (
-                <div className="d-flex gap-xxs align-items-center mt-m mb-0 c6 text-semibold" style={{ color: 'grey' }}>
+                <div className="d-flex gap-xxs align-items-center mt-m mb-0 c6 text-semibold text-ds-dark">
                   {languages.join(', ')}
                 </div>
               )}

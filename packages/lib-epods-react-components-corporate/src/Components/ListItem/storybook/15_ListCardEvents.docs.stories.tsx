@@ -76,7 +76,7 @@ export const CardEvents = () => {
                   height: '80px',
                 })}
               />
-              {index < items.length - 1 && <hr className="m-0" />}
+              {index < items.length - 1 && <hr className="m-0 border-0 border-top" />}
             </>
           );
         })}

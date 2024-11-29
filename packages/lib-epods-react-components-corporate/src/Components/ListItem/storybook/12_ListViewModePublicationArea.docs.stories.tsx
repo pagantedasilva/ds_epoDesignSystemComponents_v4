@@ -31,7 +31,7 @@ export const PublicationArea = () => {
         />
       ),
       image: <img src="https://picsum.photos/260/180" />,
-      tags: ['2021', 'Tag 2', 'Tag 3', 'Tag 4', 'Tag 5'],
+      tags: [{ label: '2021' }, { label: 'Tag 2' }, { label: 'Tag 3' }, { label: 'Tag 4' }, { label: 'Tag 5' }],
       languages: ['English', 'German', 'French'],
       actionsIcon: [
         {
@@ -65,7 +65,7 @@ export const PublicationArea = () => {
         />
       ),
       image: <img src="https://picsum.photos/260/180" />,
-      tags: ['2021', 'Tag 2', 'Tag 3', 'Tag 4', 'Tag 5'],
+      tags: [{ label: '2021' }, { label: 'Tag 2' }, { label: 'Tag 3' }, { label: 'Tag 4' }, { label: 'Tag 5' }],
       languages: ['English', 'French'],
       actionsIcon: [
         {
@@ -120,7 +120,7 @@ export const PublicationArea = () => {
                   height: 'auto',
                 })}`}
               />
-              {index < items.length - 1 && <hr className="m-0" />}
+              {index < items.length - 1 && <hr className="m-0 border-0 border-top" />}
             </>
           );
         })}

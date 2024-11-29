@@ -24,16 +24,60 @@ export const Artist = () => {
       description:
         'Lorem ipsum dolor sit amet consectetur adipiscing elit pellentesque venenatis lacinia, donec massa habitant malesuada platea molestie porta mollis consequat cum suspendisse, primis taciti nisl justo vivamus faucibus posuere ad quam.',
       image: <img src="https://picsum.photos/180/100" />,
-      breadCrumbs: ['Level 1', 'Level 2', 'Level 3', 'Level 4', 'Level 5', 'Level 6', 'Level 7'],
-      tags: ['2021', 'Tag 2', 'Tag 3', 'Tag 4', 'Tag 5'],
+      breadCrumbs: [
+        {
+          label: 'Level 1',
+          action: () => {
+            alert('Click!');
+          },
+        },
+        {
+          label: 'Level 2',
+          action: () => {
+            alert('Click!');
+          },
+        },
+        {
+          label: 'Level 3',
+          action: () => {
+            alert('Click!');
+          },
+        },
+        {
+          label: 'Level 4',
+        },
+      ],
+      tags: [{ label: '2021' }, { label: 'Tag 2' }, { label: 'Tag 3' }, { label: 'Tag 4' }, { label: 'Tag 5' }],
     },
     {
       title: 'Report on e-GCC meeting',
       description:
         'Lorem ipsum dolor sit amet consectetur adipiscing elit pellentesque venenatis lacinia, donec massa habitant malesuada platea molestie porta mollis consequat cum suspendisse, primis taciti nisl justo vivamus faucibus posuere ad quam.',
       image: <img src="https://picsum.photos/180/100" />,
-      breadCrumbs: ['Level 1', 'Level 2', 'Level 3', 'Level 4', 'Level 5', 'Level 6', 'Level 7'],
-      tags: ['2021', 'Tag 2', 'Tag 3', 'Tag 4', 'Tag 5'],
+      breadCrumbs: [
+        {
+          label: 'Level 1',
+          action: () => {
+            alert('Click!');
+          },
+        },
+        {
+          label: 'Level 2',
+          action: () => {
+            alert('Click!');
+          },
+        },
+        {
+          label: 'Level 3',
+          action: () => {
+            alert('Click!');
+          },
+        },
+        {
+          label: 'Level 4',
+        },
+      ],
+      tags: [{ label: '2021' }, { label: 'Tag 2' }, { label: 'Tag 3' }, { label: 'Tag 4' }, { label: 'Tag 5' }],
     },
   ];
 
@@ -58,7 +102,7 @@ export const Artist = () => {
                   cursor: 'pointer',
                 })}`}
               />
-              {index < items.length - 1 && <hr className="m-0" />}
+              {index < items.length - 1 && <hr className="m-0 border-0 border-top" />}
             </>
           );
         })}

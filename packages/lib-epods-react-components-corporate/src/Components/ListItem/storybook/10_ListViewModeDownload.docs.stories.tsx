@@ -55,7 +55,7 @@ export const Download = () => {
                 })}`}
                 mainContentClassName="align-self-center"
               />
-              {index < items.length - 1 && <hr className="m-0" />}
+              {index < items.length - 1 && <hr className="m-0 border-0 border-top" />}
             </>
           );
         })}

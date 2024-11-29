@@ -47,7 +47,7 @@ export const Announcement = () => {
                   cursor: 'pointer',
                 })}`}
               />
-              {index < items.length - 1 && <hr className="m-0" />}
+              {index < items.length - 1 && <hr className="m-0 border-0 border-top" />}
             </>
           );
         })}

@@ -26,7 +26,29 @@ export const Basic = () => {
         'Lorem ipsum dolor sit amet consectetur adipiscing elit pellentesque venenatis lacinia, donec massa habitant malesuada platea molestie porta mollis consequat cum suspendisse, primis taciti nisl justo vivamus faucibus posuere ad quam.',
       image: <img src="https://picsum.photos/180/100" />,
       type: 'Basic',
-      breadCrumbs: ['Level 1', 'Level 2', 'Level 3', 'Level 4', 'Level 5', 'Level 6', 'Level 7'],
+      breadCrumbs: [
+        {
+          label: 'Level 1',
+          action: () => {
+            alert('Click!');
+          },
+        },
+        {
+          label: 'Level 2',
+          action: () => {
+            alert('Click!');
+          },
+        },
+        {
+          label: 'Level 3',
+          action: () => {
+            alert('Click!');
+          },
+        },
+        {
+          label: 'Level 4',
+        },
+      ],
     },
     {
       date: '2024.03.2322',
@@ -35,7 +57,29 @@ export const Basic = () => {
         'Lorem ipsum dolor sit amet consectetur adipiscing elit pellentesque venenatis lacinia, donec massa habitant malesuada platea molestie porta mollis consequat cum suspendisse, primis taciti nisl justo vivamus faucibus posuere ad quam.',
       image: <img src="https://picsum.photos/180/100" />,
       type: 'Basic',
-      breadCrumbs: ['Level 1', 'Level 2', 'Level 3', 'Level 4', 'Level 5', 'Level 6', 'Level 7'],
+      breadCrumbs: [
+        {
+          label: 'Level 1',
+          action: () => {
+            alert('Click!');
+          },
+        },
+        {
+          label: 'Level 2',
+          action: () => {
+            alert('Click!');
+          },
+        },
+        {
+          label: 'Level 3',
+          action: () => {
+            alert('Click!');
+          },
+        },
+        {
+          label: 'Level 4',
+        },
+      ],
     },
   ];
 
@@ -61,7 +105,7 @@ export const Basic = () => {
                   cursor: 'pointer',
                 })}`}
               />
-              {index < items.length - 1 && <hr className="m-0" />}
+              {index < items.length - 1 && <hr className="m-0 border-0 border-top" />}
             </>
           );
         })}
