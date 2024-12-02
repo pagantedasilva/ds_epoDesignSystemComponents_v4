@@ -14,7 +14,7 @@ import {
 import { NavigationUtilitiesListComponent } from './utilitiesListMenu';
 import { UtilityPanel } from './utilityPanel';
 
-export const NavigationWebApp = (
+export const WebAppsNavigation = (
   props: NavigationPanelProps & { webAppsHeaderRef: React.RefObject<HTMLDivElement> }
 ) => {
   const {

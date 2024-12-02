@@ -11,3 +11,5 @@ export { SocialMediaIcons } from './SocialMediaIcons';
 export { Tag } from './Tag';
 export { Toggle } from './Toggle';
 export { Tooltip } from './Tooltip';
+export { WebAppsHeader } from './WebAppsHeader';
+export { WebAppsNavigation } from './WebAppsNavigation';

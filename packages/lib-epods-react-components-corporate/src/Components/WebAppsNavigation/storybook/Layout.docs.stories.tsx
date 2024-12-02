@@ -1,5 +1,5 @@
 import React, { useRef, useState } from 'react';
-import { NavigationWebApp } from '../index';
+import { WebAppsNavigation } from '../index';
 import { navigation } from './navigation';
 
 import { SearchButton, WebAppsHeader } from '../../WebAppsHeader';
@@ -19,8 +19,8 @@ import { FooterMinimal } from '../../Footer/storybook/assets/Footer';
 import { useStyletron } from '../../../Themes';
 
 export default {
-  title: 'Navigation/NavigationWebApp',
-  component: NavigationWebApp,
+  title: 'Navigation/WebAppsNavigation',
+  component: WebAppsNavigation,
   argTypes: argTypes,
   parameters: {
     layout: 'fullscreen',
@@ -75,8 +75,7 @@ export const Layout = ({ ...args }: WebAppsHeaderProps) => {
         }
       ></WebAppsHeader>
       <div className="d-flex">
-        <NavigationWebApp
-          // className="position-fixed"
+        <WebAppsNavigation
           webAppsHeaderRef={webAppsHeaderRef}
           isMenuOpenOrExpanded={isMenuOpenOrExpanded}
           toggleMenu={toggleMenuFromSidebar}
