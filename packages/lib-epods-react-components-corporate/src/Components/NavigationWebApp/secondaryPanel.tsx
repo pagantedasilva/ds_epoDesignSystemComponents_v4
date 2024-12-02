@@ -58,29 +58,6 @@ export const SecondaryPanel = (args) => {
     }
   }, [navigableItems]);
 
-  // const { handleKeyDown: baseHandleKeyDown, parentRef, focusFirst } = useSimpleFocusManager({
-  //   xaxisarrows: false,
-  //   onEnter: (index) => {
-  //     const actualIndex = showBackButton ? index - 1 : index;
-  //     if (index === 0 && showBackButton) {
-  //       handleBackClick();
-  //     } else {
-  //       handleItemClick(submenu[actualIndex]);
-  //     }
-  //   },
-  // });
-
-  // const handleKeyDown = (e: React.KeyboardEvent, index: number, length: number) => {
-  //   if (e.key === 'ArrowRight') {
-  //     console.log('AQUI 1');
-  //     e.preventDefault();
-  //     handleItemClick(submenu[index]);
-  //   } else {
-  //     console.log('AQUI 2');
-  //     baseHandleKeyDown(e, index, length);
-  //   }
-  // };
-
   return (
     <div className={`d-flex flex-column ${css({ gap: 'var(--epods--space-inset-xs2)' })}`} ref={parentRef}>
       {showBackButton && (
@@ -108,10 +85,8 @@ export const SecondaryPanel = (args) => {
           hasChevron={Array.isArray(item.children) && item.children.length > 0}
           handleClick={() => handleItemClick(item)}
           onKeyDown={(e) => {
-            // handleKeyDown(e, index, navigableItems.length);
             handleKeyDown(e, showBackButton ? index + 1 : index, navigableItems.length);
           }}
-          // data-kb-key={index}
           data-kb-key={showBackButton ? index + 1 : index}
           item={item}
         >

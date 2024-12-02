@@ -3,7 +3,6 @@ import { useStyletron } from '../../Themes';
 import { NavigationItem } from '../NavigationItem/index';
 import { LinkedListItemType } from './types';
 import { useSimpleFocusManager } from '@epo/epods-react-components/lib/Lib/SimpleFocusManager';
-import { mainWrapperInPrimaryPanel } from './styles';
 
 interface PrimaryPanelProps {
   isExpanded: boolean;

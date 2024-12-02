@@ -118,10 +118,9 @@ export const NavigationWebApp = (
 
       const activeItem = itemsInPrimary.find((item) => item.isActive);
       if (activeItem) {
-        const element = document.querySelector(
-          `[data-kb-key="${itemsInPrimary.findIndex((item) => item.id === activeItem.id)}"]`
-        ) as HTMLElement;
-        if (element) {
+        const index = itemsInPrimary.findIndex((item) => item.id === activeItem.id);
+        const element = document.querySelector(`[data-kb-key="${index}"]`);
+        if (element instanceof HTMLElement) {
           element.focus();
         }
       }

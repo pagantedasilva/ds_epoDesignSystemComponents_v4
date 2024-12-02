@@ -19,7 +19,7 @@ export const convertToLinkedList = (arr: NavigationItemType[], parentId: string 
         to: item.to ?? '',
         parent: parentId,
         children: item.submenu ? [] : '',
-        badge: item.badge ?? ''
+        badge: item.badge ?? '',
       };
 
       childrenIds.push(id);
@@ -39,15 +39,14 @@ export const convertToLinkedList = (arr: NavigationItemType[], parentId: string 
   return result;
 };
 
-
 export const getParent = (id) => {
-  const partes = id.split('.');
-    
-  if (partes.length < 2) {
-      return null; 
+  const parts = id.split('.');
+
+  if (parts.length < 2) {
+    return null;
   }
 
-  const padre = partes.slice(0, -1).join('.');
+  const parent = parts.slice(0, -1).join('.');
 
-  return padre;
-}
+  return parent;
+};
