@@ -219,7 +219,7 @@ export const contentStyles = ({
     fontSize: 'var(--epods--font-size-h6)',
     fontWeight: 'normal', // reset
     lineHeight: 'var(--epods--line-height-p)',
-    backgroundColor: transparentContent ?? 'transparent',
+    backgroundColor: transparentContent && 'transparent',
   } as StyleObject;
 };
 
