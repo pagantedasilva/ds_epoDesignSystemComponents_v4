@@ -1,4 +1,4 @@
-type UserActionType = {
+export type UserActionType = {
   icon?: string;
   label: string;
   to: string;

@@ -52,12 +52,13 @@ export const WebAppsNavigation = React.forwardRef(
       }
     };
 
-    const handleItemClick = (item: LinkedListItemType) => {
-      if (item.children?.length > 0) {
-        const children = linkedList.filter((linkedItem) => linkedItem.parent === item.id);
-        setOpenSubmenu(children);
+    const handleItemClick = (selectedItem: LinkedListItemType) => {
+      if (selectedItem.children?.length > 0) {
+        const submenuItems = linkedList.filter((linkedItem) => linkedItem.parent === selectedItem.id);
+        setOpenSubmenu(submenuItems);
         setOldOpenSubmenu(openSubmenu);
-        setIsSubmenuLevelOne(!item.id.includes('.'));
+        setIsSubmenuLevelOne(!selectedItem.id.includes('.'));
+
         if (isFirstPanelClick && !isMobile) {
           setIsExpanded(false);
           toggleMenu(false);
@@ -75,15 +76,16 @@ export const WebAppsNavigation = React.forwardRef(
         setIsFirstPanelClick(false);
       }
 
-      if (!item.id.includes('.'))
-        setItemsInPrimary((previous) =>
-          previous.map((i) => {
-            return {
-              ...i,
-              isActive: i.id == item.id,
-            };
-          })
+      if (!selectedItem.id.includes('.')) {
+        setItemsInPrimary((previousItems) =>
+          previousItems.map((item) => ({
+            ...item,
+            isActive: item.id === selectedItem.id,
+          }))
         );
+      }
+
+      selectedItem?.click?.();
     };
 
     const handleBackClick = () => {

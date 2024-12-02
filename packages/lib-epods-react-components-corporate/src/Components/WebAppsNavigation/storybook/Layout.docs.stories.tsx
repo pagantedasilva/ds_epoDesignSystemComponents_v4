@@ -6,14 +6,11 @@ import { SearchButton, WebAppsHeader } from '../../WebAppsHeader';
 import { argTypes } from '../../WebAppsHeader/storybook/config/argTypes';
 import { WebAppsHeaderProps } from '../../WebAppsHeader/types';
 import { HeaderUtilitiesSection } from './utilities/headerUtilitiesSection';
-import { languages } from './utilities/languages/languages';
-import { LanguageType } from './utilities/languages/types';
+import { LanguageType, languages } from './utilities/languages/languages';
 import { LanguageSelector } from './utilities/languages/languageSelector';
-import { userActions } from './utilities/userActions/userActions';
-import { UserActionType } from './utilities/userActions/types';
+import { UserActionType, userActions } from './utilities/userActions/userActions';
 import { UserActionSelector } from './utilities/userActions/userActionSelector';
-import { apps } from './utilities/apps/apps';
-import { AppType } from './utilities/apps/types';
+import { AppType, apps } from './utilities/apps/apps';
 import { AppSelector } from './utilities/apps/appSelector';
 import { FooterMinimal } from '../../Footer/storybook/assets/Footer';
 import { useStyletron } from '../../../Themes';
@@ -118,7 +115,6 @@ export const Layout = ({ ...args }: WebAppsHeaderProps) => {
               ),
             },
           ]}
-          selectedLanguageLabel={selectedLanguage.shortLabel}
         />
         <div className="w-100 h-100 m-s d-flex flex-column" style={{ gap: '16px' }}>
           <div className="justify-content-center rounded-lg bg-info d-flex align-center p-xl w-100">Test content</div>

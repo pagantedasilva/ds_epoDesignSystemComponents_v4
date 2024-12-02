@@ -5,23 +5,23 @@ export const navigation: NavigationItemType[] = [
     icon: 'markunread',
     label: 'Mail',
     badge: '32',
-    to: 'mail',
+    click: () => console.log('mail'),
   },
   {
     icon: 'phone',
     label: 'Phone book',
-    to: 'phone',
+    click: () => console.log('phone'),
   },
   {
     icon: 'account_balance',
     label: 'Balance',
-    to: 'balance',
+    click: () => console.log('balance'),
   },
   {
     icon: 'shopping_cart',
     label: 'Shopping cart',
     badge: '4',
-    to: 'shopping_cart',
+    click: () => console.log('shopping_cart'),
   },
   {
     icon: 'wrench',
@@ -34,7 +34,7 @@ export const navigation: NavigationItemType[] = [
           {
             icon: '',
             label: 'Language',
-            to: 'language',
+            click: () => console.log('language'),
           },
           {
             icon: '',
@@ -43,12 +43,12 @@ export const navigation: NavigationItemType[] = [
               {
                 icon: '',
                 label: 'Email Notifications',
-                to: 'email_notifications',
+                click: () => console.log('email_notifications'),
               },
               {
                 icon: '',
                 label: 'SMS Notifications',
-                to: 'sms_notifications',
+                click: () => console.log('sms_notifications'),
               },
               {
                 icon: 'arrow_forward',
@@ -61,7 +61,7 @@ export const navigation: NavigationItemType[] = [
                       {
                         icon: '',
                         label: 'Go lower 1.1',
-                        to: 'language',
+                        click: () => console.log('language'),
                       },
                       {
                         icon: '',
@@ -71,12 +71,12 @@ export const navigation: NavigationItemType[] = [
                           {
                             icon: '',
                             label: 'Go lower 1.2.1',
-                            to: 'email_notifications',
+                            click: () => console.log('email_notifications'),
                           },
                           {
                             icon: 'mode_edit',
                             label: 'Go lower 1.1.2',
-                            to: 'sms_notifications',
+                            click: () => console.log('sms_notifications'),
                           },
                         ],
                       },
@@ -87,12 +87,12 @@ export const navigation: NavigationItemType[] = [
                           {
                             icon: '',
                             label: 'Go lower 1.3.3',
-                            to: 'email_notifications',
+                            click: () => console.log('email_notifications'),
                           },
                           {
                             icon: '',
                             label: 'Go lower 1.3.4',
-                            to: 'sms_notifications',
+                            click: () => console.log('sms_notifications'),
                           },
                         ],
                       },
@@ -101,7 +101,7 @@ export const navigation: NavigationItemType[] = [
                   {
                     icon: '',
                     label: 'And lower 2',
-                    to: 'privacy',
+                    click: () => console.log('privacy'),
                   },
                 ],
               },
@@ -112,7 +112,7 @@ export const navigation: NavigationItemType[] = [
       {
         icon: '',
         label: 'Privacy',
-        to: 'privacy',
+        click: () => console.log('privacy'),
       },
     ],
   },
@@ -127,12 +127,12 @@ export const navigation: NavigationItemType[] = [
           {
             icon: '',
             label: 'Sub-navigation Item 1',
-            to: 'subnavigation_item_1',
+            click: () => console.log('subnavigation_item_1'),
           },
           {
             icon: '',
             label: 'Sub-navigation Item 2',
-            to: 'subnavigation_item_2',
+            click: () => console.log('subnavigation_item_2'),
           },
         ],
       },
@@ -143,12 +143,12 @@ export const navigation: NavigationItemType[] = [
           {
             icon: '',
             label: 'Sub-item 1',
-            to: 'Subitem_1',
+            click: () => console.log('Subitem_1'),
           },
           {
             icon: '',
             label: 'Sub-item 2',
-            to: 'Subitem_2',
+            click: () => console.log('Subitem_2'),
           },
         ],
       },
@@ -165,19 +165,19 @@ export const navigation: NavigationItemType[] = [
           {
             icon: '',
             label: 'User Management',
-            to: 'user_management',
+            click: () => console.log('user_management'),
           },
           {
             icon: '',
             label: 'Permissions',
-            to: 'permissions',
+            click: () => console.log('permissions'),
           },
         ],
       },
       {
         icon: '',
         label: 'Regular User',
-        to: 'regular_user',
+        click: () => console.log('regular_user'),
       },
     ],
   },

@@ -16,7 +16,7 @@ export type NavigationItemProps = {
 export type NavigationItemType = {
   icon?: string;
   label: string;
-  to?: string;
+  click?: () => void;
   parent?: string;
   children?: string[] | '';
   submenu?: NavigationItemType[];

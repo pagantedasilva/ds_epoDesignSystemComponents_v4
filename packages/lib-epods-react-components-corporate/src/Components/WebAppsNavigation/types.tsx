@@ -3,11 +3,9 @@ import { NavigationItemType } from '../NavigationItem/types';
 
 export type NavigationPanelProps = {
   isInitiallyCollapsed?: boolean;
-  selectedLanguageLabel: string;
   isMenuOpenOrExpanded: boolean;
   toggleMenu: (e) => void;
   navigation?: NavigationItemType[];
-  languages?: NavigationItemType[];
   navigationUtilitiesList?: UtilitiesListItem[];
   navigationUtilitiesContent?: UtilitiesContent[];
 } & React.ComponentPropsWithRef<'div'>;
@@ -28,7 +26,7 @@ export type LinkedListItemType = {
   id: string;
   icon: string;
   label: string;
-  to: string;
+  click: () => void;
   parent: string;
   children: string[] | '';
   badge?: string;

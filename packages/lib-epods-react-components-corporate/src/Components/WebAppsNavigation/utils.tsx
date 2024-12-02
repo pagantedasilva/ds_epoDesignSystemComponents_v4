@@ -16,7 +16,7 @@ export const convertToLinkedList = (arr: NavigationItemType[], parentId: string 
         id: id,
         icon: item.icon || '',
         label: item.label,
-        to: item.to ?? '',
+        click: item.click || (() => {}),
         parent: parentId,
         children: item.submenu ? [] : '',
         badge: item.badge ?? '',
