@@ -1,9 +1,9 @@
 import React, { forwardRef } from 'react';
-import { useStyletron } from '../../Themes';
+import { useStyletron } from '../../../Themes';
 
-import { UtilitiesListItem } from './types';
-import { navTopUtilitiesStyles, navigationUtilitiesMenuButtonStyles } from './styles';
-import { Button } from '../Button';
+import { UtilitiesListItem } from '../types';
+import { navTopUtilitiesStyles, navigationUtilitiesMenuButtonStyles } from '../styles';
+import { Button } from '../../Button';
 
 type UtilitiesListMenuProps = {
   isExpanded: boolean;

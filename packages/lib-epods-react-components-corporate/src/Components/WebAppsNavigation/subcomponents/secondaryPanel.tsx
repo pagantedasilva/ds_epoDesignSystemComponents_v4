@@ -1,6 +1,6 @@
 import React from 'react';
-import { useStyletron } from '../../Themes';
-import { NavigationItem } from '../NavigationItem/index';
+import { useStyletron } from '../../../Themes';
+import { NavigationItem } from '../../NavigationItem/index';
 import ReactFocusLock from 'react-focus-lock';
 import { useSimpleFocusManager } from '@epo/epods-react-components/lib/Lib/SimpleFocusManager';
 

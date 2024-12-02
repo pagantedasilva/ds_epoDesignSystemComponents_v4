@@ -1,7 +1,7 @@
 import React, { useRef } from 'react';
-import { useStyletron } from '../../Themes';
-import { NavigationItem } from '../NavigationItem/index';
-import { LinkedListItemType } from './types';
+import { useStyletron } from '../../../Themes';
+import { NavigationItem } from '../../NavigationItem/index';
+import { LinkedListItemType } from '../types';
 import { useSimpleFocusManager } from '@epo/epods-react-components/lib/Lib/SimpleFocusManager';
 
 interface PrimaryPanelProps {

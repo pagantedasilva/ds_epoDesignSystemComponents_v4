@@ -1,4 +1,8 @@
-import { LanguageType } from './types';
+type LanguageType = {
+  shortLabel: string;
+  id: string;
+  label: string;
+};
 
 export const languages: LanguageType[] = [
   {
