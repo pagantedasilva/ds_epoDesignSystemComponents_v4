@@ -49,15 +49,17 @@ export const argTypes = {
       category: 'Theme',
       disable: false,
       type: {
-        summary: 'mini | compact | default | large | x-large',
+       // summary: 'mini | compact | default | large | x-large',
+        summary: 'compact | default | large',
       },
+      control: { type: 'select', options: ['small', 'normal', 'large'] },
       defaultValue: {
         summary: 'default',
       },
     },
     control: { type: 'text' },
   },
-  shape: {
+ /*  shape: {
     description: 'Defines the shape variant of the component',
     name: <h5 className="m-0 mb-xs">shape</h5>,
     table: {
@@ -72,7 +74,7 @@ export const argTypes = {
     },
     control: { type: 'select', options: ['square', 'circle'] },
     defaultValue: 'circle',
-  },
+  }, */
   // -----------------------------------
   id: { table: { disable: true } },
   key: { table: { disable: true } },
