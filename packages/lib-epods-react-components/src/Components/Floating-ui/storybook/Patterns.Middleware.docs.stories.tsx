@@ -92,7 +92,7 @@ export const Middleware = () => {
             onClick={(selectedItem) => {
               console.log('selectedItem?.item.actionId', selectedItem?.item.actionId);
             }}
-            overrides={{
+            floatingOverrides={{
               useFloatingOverrides: {
                 middleware: [offset(25)],
               },
@@ -111,7 +111,7 @@ export const Middleware = () => {
             onClick={(selectedItem) => {
               console.log('selectedItem?.item.actionId', selectedItem?.item.actionId);
             }}
-            overrides={{
+            floatingOverrides={{
               useFloatingOverrides: {
                 middleware: [autoPlacement()],
               },
@@ -130,7 +130,7 @@ export const Middleware = () => {
             onClick={(selectedItem) => {
               console.log('selectedItem?.item.actionId', selectedItem?.item.actionId);
             }}
-            overrides={{
+            floatingOverrides={{
               useFloatingOverrides: {
                 middleware: [
                   flip({

@@ -12,13 +12,13 @@ export const SingleLevelMenuItem = React.forwardRef<
   SingleLevelMenuItemProps & React.ButtonHTMLAttributes<HTMLButtonElement>
 >(({ item, ...props }, forwardedRef) => {
   const [css] = useStyletron();
-
+  const { label, icon, disabled, itemStylesOverrides } = item;
   const rootMenuContext = React.useContext(RootMenuContext);
   const { stylesOverrides } = rootMenuContext;
-  const { itemWrapperStyles = {} } = stylesOverrides ?? {};
+  const { itemWrapperStyles: globalItemWrapperStyles = {} } = stylesOverrides ?? {};
 
   const menu = React.useContext(MenuContext);
-  const listItem = useListItem({ label: item.disabled ? null : item.label?.toString() });
+  const listItem = useListItem({ label: disabled ? null : label?.toString() });
   const tree = useFloatingTree();
   const isActive = listItem.index === menu.activeIndex;
 
@@ -27,10 +27,10 @@ export const SingleLevelMenuItem = React.forwardRef<
       ref={useMergeRefs<HTMLElement>([listItem.ref, forwardedRef])}
       role="menuitem"
       tabIndex={isActive ? 0 : -1}
-      aria-disabled={item.disabled}
+      aria-disabled={disabled}
       {...menu.getItemProps({
         onClick(event: React.MouseEvent<HTMLDivElement>) {
-          if (!item.disabled) {
+          if (!disabled) {
             props.onClick?.({ event, item } as TOnClick);
             tree?.events.emit('click');
           }
@@ -40,7 +40,7 @@ export const SingleLevelMenuItem = React.forwardRef<
             event.stopPropagation();
             return;
           }
-          if (event.key === 'Enter' && !item.disabled) {
+          if (event.key === 'Enter' && !disabled) {
             props.onClick?.({ event, item } as TOnClick);
             tree?.events.emit('click');
           }
@@ -50,9 +50,9 @@ export const SingleLevelMenuItem = React.forwardRef<
           menu.setHasFocusInside(true);
         },
       })}
-      className={css(menuItemWrapperStyles(false, itemWrapperStyles))}
+      className={css(menuItemWrapperStyles(false, globalItemWrapperStyles, itemStylesOverrides?.itemWrapperStyles))}
     >
-      {React.cloneElement(<MenuItem />, { label: item.label, icon: item.icon, disabled: item.disabled })}
+      {React.cloneElement(<MenuItem />, { item: item })}
     </div>
   );
 });

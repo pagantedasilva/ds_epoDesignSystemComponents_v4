@@ -1,6 +1,10 @@
 import type { StyleObject } from 'styletron-react';
 
-export const ulStyles = (ulStylesOverrides: StyleObject = {}, floatingStyles: StyleObject = {}): StyleObject => ({
+export const ulStyles = (
+  globalOverrides: StyleObject = {},
+  itemOverrides: StyleObject = {},
+  floatingStyles: StyleObject = {}
+): StyleObject => ({
   padding: 'var(--epods--space-inset-xs)',
   borderRadius: '6px',
   outline: '0',
@@ -17,12 +21,14 @@ export const ulStyles = (ulStylesOverrides: StyleObject = {}, floatingStyles: St
   zIndex: 'var(--epods--zindex-dropdown)',
   ...floatingStyles,
   top: '-15px', // TODO: Fix hardcoded value
-  ...ulStylesOverrides,
+  ...globalOverrides,
+  ...itemOverrides,
 });
 
 export const menuItemWrapperStyles = (
   isOpen: boolean,
-  menuItemWrapperStylesOverrides: StyleObject = {}
+  globalOverrides: StyleObject = {},
+  itemOverrides: StyleObject = {}
 ): StyleObject => ({
   backgroundColor: 'transparent',
   outline: 'none',
@@ -32,7 +38,8 @@ export const menuItemWrapperStyles = (
   borderRadius: isOpen ? 'var(--epods--list-item-border-radius)' : undefined,
   ':focus': hoverFocusLiCss,
   ':focus-visible': hoverFocusLiCss,
-  ...menuItemWrapperStylesOverrides,
+  ...globalOverrides,
+  ...itemOverrides,
 });
 
 const hoverFocusLiCss: StyleObject = {
@@ -40,7 +47,7 @@ const hoverFocusLiCss: StyleObject = {
   borderRadius: 'var(--epods--list-item-border-radius)',
 };
 
-export const menuItemRootStyles = (disabled: boolean, menuItemRootStylesOverrides = {}): StyleObject => ({
+export const menuItemRootStyles = (disabled: boolean, globalOverrides = {}, itemOverrides = {}): StyleObject => ({
   display: 'flex',
   alignItems: 'center',
   borderRadius: 'var(--epods--list-item-border-radius)',
@@ -59,17 +66,22 @@ export const menuItemRootStyles = (disabled: boolean, menuItemRootStylesOverride
     backgroundColor: 'transparent !important',
     color: 'var(--epods--color-text-disabled)',
   },
-  ...menuItemRootStylesOverrides,
+  ...globalOverrides,
+  ...itemOverrides,
 });
 
-export const menuItemContentStyles = (menuItemContentStylesOverrides: StyleObject = {}): StyleObject => ({
+export const menuItemContentStyles = (
+  globalOverrides: StyleObject = {},
+  itemOverrides: StyleObject = {}
+): StyleObject => ({
   display: 'flex',
   alignItems: 'center',
   gap: '6px',
-  ...menuItemContentStylesOverrides,
+  ...globalOverrides,
+  ...itemOverrides,
 });
 
-export const menuItemLabelStyles = (size: string, menuItemLabelStylesOverrides: StyleObject = {}): StyleObject => ({
+export const menuItemLabelStyles = (size: string, globalOverrides = {}, itemOverrides = {}): StyleObject => ({
   fontFamily: 'var(--epods--font-secondary)',
   fontWeight: '100',
   fontSize:
@@ -80,15 +92,16 @@ export const menuItemLabelStyles = (size: string, menuItemLabelStylesOverrides: 
         : size === 'mini'
           ? 'var(--epods--dropdown-mini-font-size)'
           : 'var(--epods--dropdown-default-font-size)',
-  ...menuItemLabelStylesOverrides,
+  ...globalOverrides,
+  ...itemOverrides,
 });
 
-export const menuSeparatorStyles = (menuSeparatorStylesOverrides: StyleObject = {}): StyleObject => ({
+export const menuSeparatorStyles = (globalOverrides: StyleObject = {}): StyleObject => ({
   borderTop: '1px solid var(--epods--color-border-light)',
   width: '95%',
   marginTop: 0,
   marginBottom: 0,
-  ...menuSeparatorStylesOverrides,
+  ...globalOverrides,
 });
 
 export const contextMenuRootStyle = (menuProps: any): StyleObject => ({
