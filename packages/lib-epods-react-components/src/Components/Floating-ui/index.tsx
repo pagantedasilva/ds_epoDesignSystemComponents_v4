@@ -4,7 +4,14 @@ import { SingleLevelMenuItem } from './viewSingleLevelMenuItem';
 import { MenuSeparator } from './Components/viewMenuElements';
 import { contextMenuRootStyle } from './styles';
 import { useStyletron } from 'styletron-react';
-import { IRootMenuContext, TDropdownMenuProps, TListProps, TContextMenuProps, TRecursiveSubMenuProps } from './types';
+import {
+  IMenuItem,
+  IRootMenuContext,
+  TDropdownMenuProps,
+  TListProps,
+  TContextMenuProps,
+  TRecursiveSubMenuProps,
+} from './types';
 
 export const RootMenuContext = React.createContext<IRootMenuContext>({
   floatingOverrides: {},
@@ -19,9 +26,11 @@ export const FloatingDropdownMenu = (props: TDropdownMenuProps) => {
     stylesOverrides,
   };
 
+  const rootItem: IMenuItem = { label: buttonComponent };
+
   return (
     <RootMenuContext.Provider value={contextValue}>
-      <MultiLevelMenuItem label={buttonComponent as string}>
+      <MultiLevelMenuItem item={rootItem}>
         <RecursiveSubMenu items={items} onClick={onClick} />
       </MultiLevelMenuItem>
     </RootMenuContext.Provider>
@@ -36,14 +45,16 @@ export const FloatingContextMenu = (props: TContextMenuProps) => {
 
   const contextValue = {
     floatingOverrides,
-    stylesOverrides,
     callToClose,
+    stylesOverrides,
   };
+
+  const rootItem: IMenuItem = { label: '' };
 
   return (
     <RootMenuContext.Provider value={contextValue}>
       <div ref={menuProps.ref} className={css(contextMenuRootStyle(menuProps))}>
-        <MultiLevelMenuItem label="" closeContextMenu={closeContextMenu}>
+        <MultiLevelMenuItem item={rootItem} closeContextMenu={closeContextMenu}>
           <RecursiveSubMenu items={items} onClick={onClick} />
         </MultiLevelMenuItem>
       </div>
@@ -55,15 +66,17 @@ export const FloatingListMenu = (props: TListProps) => {
   const { items, onClick, callToClose, floatingOverrides, stylesOverrides } = props;
 
   const contextValue = {
-    standaloneList: true,
     floatingOverrides,
-    stylesOverrides,
     callToClose,
+    stylesOverrides,
+    standaloneList: true,
   };
+
+  const rootItem: IMenuItem = { label: '' };
 
   return (
     <RootMenuContext.Provider value={contextValue}>
-      <MultiLevelMenuItem label="">
+      <MultiLevelMenuItem item={rootItem}>
         <RecursiveSubMenu items={items} onClick={onClick} />
       </MultiLevelMenuItem>
     </RootMenuContext.Provider>
@@ -81,7 +94,7 @@ const RecursiveSubMenu = (props: TRecursiveSubMenuProps) => {
         }
         if (item.subList) {
           return (
-            <MultiLevelMenuItem key={`submenu-${index}`} label={item.label as string} icon={item.icon}>
+            <MultiLevelMenuItem key={`submenu-${index}`} item={item}>
               <RecursiveSubMenu items={item.subList} onClick={onClick} />
             </MultiLevelMenuItem>
           );

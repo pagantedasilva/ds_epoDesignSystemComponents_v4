@@ -21,13 +21,13 @@ export interface IMenuItem {
   disabled?: boolean;
   separator?: boolean;
   subList?: IMenuItem[];
+  // itemFloatingOverrides?: IFloatingOverrides;
+  itemStylesOverrides?: IStylesOverrides;
 }
 
 export interface MultiLevelMenuItemProps {
-  label: TItemLabel;
-  nested?: boolean;
+  item: IMenuItem;
   children?: React.ReactNode;
-  icon?: React.ReactNode;
   closeContextMenu?: () => void;
 }
 
