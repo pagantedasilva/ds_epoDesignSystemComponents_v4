@@ -29,13 +29,14 @@ export const FloatingDropdownMenu = (props: TDropdownMenuProps) => {
 };
 
 export const FloatingContextMenu = (props: TContextMenuProps) => {
-  const { items, onClick, menuProps, closeContextMenu, callToClose, floatingOverrides } = props;
+  const { items, onClick, menuProps, closeContextMenu, callToClose, floatingOverrides, stylesOverrides } = props;
   const [css] = useStyletron();
 
   if (!menuProps.visible) return null;
 
   const contextValue = {
     floatingOverrides,
+    stylesOverrides,
     callToClose,
   };
 
@@ -56,6 +57,7 @@ export const FloatingListMenu = (props: TListProps) => {
   const contextValue = {
     standaloneList: true,
     floatingOverrides,
+    stylesOverrides,
     callToClose,
   };
 

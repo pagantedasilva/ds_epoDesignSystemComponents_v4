@@ -91,7 +91,7 @@ export const UseDismiss = () => {
             onClick={(selectedItem) => {
               console.log('selectedItem?.item.actionId', selectedItem?.item.actionId);
             }}
-            overrides={{ useDismissOverrides: { bubbles: true } }}
+            floatingOverrides={{ useDismissOverrides: { bubbles: true } }}
           />
         </DecorativeDrawer>
       </div>
@@ -106,7 +106,7 @@ export const UseDismiss = () => {
             onClick={(selectedItem) => {
               console.log('selectedItem?.item.actionId', selectedItem?.item.actionId);
             }}
-            overrides={{ useDismissOverrides: { escapeKey: false } }}
+            floatingOverrides={{ useDismissOverrides: { escapeKey: false } }}
           />
         </DecorativeDrawer>
       </div>
@@ -121,7 +121,7 @@ export const UseDismiss = () => {
             onClick={(selectedItem) => {
               console.log('selectedItem?.item.actionId', selectedItem?.item.actionId);
             }}
-            overrides={{ useDismissOverrides: { bubbles: false } }}
+            floatingOverrides={{ useDismissOverrides: { bubbles: false } }}
           />
         </DecorativeDrawer>
       </div>

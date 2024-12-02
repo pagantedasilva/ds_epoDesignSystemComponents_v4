@@ -1,7 +1,7 @@
 import * as React from 'react';
 import { MultiLevelMenuItemProps } from './types';
 import { TEST_ID } from './constants';
-import { ulStyles, menuItemWrapperStyles } from './styles';
+import { ulStyles as ulContainerStyles, menuItemWrapperStyles } from './styles';
 import type { StyleObject } from 'styletron-react';
 
 import {
@@ -61,7 +61,7 @@ export const MultiLevelMenuItem = React.forwardRef<
     safePolygonOverrides = {},
   } = floatingOverrides ?? {};
 
-  const { ulStyles: ulStylesOverrides = {}, itemWrapperStyles = {} } = stylesOverrides ?? {};
+  const { ulStyles = {}, itemWrapperStyles = {} } = stylesOverrides ?? {};
 
   const [isOpen, setIsOpen] = React.useState(closeContextMenu ? true : false);
   const [hasFocusInside, setHasFocusInside] = React.useState(false);
@@ -215,7 +215,7 @@ export const MultiLevelMenuItem = React.forwardRef<
             >
               <ul
                 ref={refs.setFloating}
-                className={css(ulStyles(ulStylesOverrides, floatingStyles as StyleObject))}
+                className={css(ulContainerStyles(ulStyles, floatingStyles as StyleObject))}
                 data-testid={`${TEST_ID}-list`}
                 {...getFloatingProps()}
               >
@@ -272,7 +272,7 @@ export const MultiLevelMenuItem = React.forwardRef<
               >
                 <ul
                   ref={refs.setFloating}
-                  className={css(ulStyles(ulStylesOverrides, floatingStyles as StyleObject))}
+                  className={css(ulContainerStyles(ulStyles, floatingStyles as StyleObject))}
                   // style={{ ...floatingStyles}}
                   data-testid={`${TEST_ID}-list`}
                   {...getFloatingProps()}
