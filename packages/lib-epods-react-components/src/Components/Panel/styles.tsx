@@ -144,7 +144,7 @@ export const PanelContainerStyles = ({
         ..._shadow,
         ...roundersDefinition,
         ...themeDefinition,
-        backgroundColor: 'transparent',
+        backgroundColor: 'var(--epods--color-bg-second-elevation)',
       };
     },
   };
@@ -169,7 +169,7 @@ export const panelContentStyles = ({ rounded = 'rounded-0', secondLevel, ...prop
         borderBottomRightRadius: roundersDefinition,
         borderBottomLeftRadius: roundersDefinition,
         transitionDuration: '0s',
-        backgroundColor: props.contentBackground || 'transparent',
+        backgroundColor: props.contentBackground || 'var(--epods--color-bg-second-elevation)',
         color: $theme.panel.panelTextColor,
       };
     },
@@ -219,7 +219,7 @@ export const contentStyles = ({
     fontSize: 'var(--epods--font-size-h6)',
     fontWeight: 'normal', // reset
     lineHeight: 'var(--epods--line-height-p)',
-    backgroundColor: transparentContent && 'transparent',
+    backgroundColor: transparentContent ?? 'transparent',
   } as StyleObject;
 };
 
@@ -254,12 +254,19 @@ export const panelHeaderStyles = ({ rounded = 'rounded-0', size = 'default', sec
           }
         : borderRadius(rounded);
 
+  const roundedDefinitionsOpen = (expanded) => {
+    if (expanded) {
+      return { ...roundersDefinition, borderBottomRightRadius: '0', borderBottomLeftRadius: '0' };
+    }
+    return roundersDefinition;
+  };
+
   const isPresetSizes = ['mini', 'compact', 'default', 'large'].includes(size);
   const sizesDefinition = isPresetSizes ? sizes[size] : sizes['default'];
   const horizontalSpacing = props.hideHorizontalSpacing ? '0' : size === 'large' ? sizes['default'] : sizesDefinition;
 
   return {
-    style: ({ $theme, $isFocused }) => {
+    style: ({ $theme, $isFocused, $expanded, ...rest }) => {
       return {
         color: secondLevel ? $theme.panel.subPanelTextColor : $theme.panel.panelTextColor,
         fontSize: secondLevel ? $theme.panel.subPanelHeaderTextSize : $theme.panel.panelHeaderTextSize,
@@ -268,13 +275,13 @@ export const panelHeaderStyles = ({ rounded = 'rounded-0', size = 'default', sec
         flexFlow: props.chevronPlacement == 'right' ? 'row' : 'row-reverse',
         outline: $isFocused ? '2px solid ' + $theme.colors.focus : undefined,
         outlineOffset: '0',
-        ...roundersDefinition,
+        ...roundedDefinitionsOpen($expanded),
         //...ellipsis, //TODO: to implement like card, need layout
         backgroundColor: secondLevel
           ? 'rgba(255, 255, 255, 0.5)'
           : props.headerBackground
             ? props.headerBackground
-            : 'transparent',
+            : 'var(--epods--color-bg-second-elevation)',
         ...paddingSize(sizesDefinition, horizontalSpacing, sizesDefinition, horizontalSpacing),
         ':hover': {
           color: $theme.panel.panelTextColor,
