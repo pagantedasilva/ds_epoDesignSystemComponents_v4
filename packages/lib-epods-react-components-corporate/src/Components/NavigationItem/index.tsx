@@ -13,19 +13,7 @@ import { NavigationItemProps } from './types';
 import { Tooltip } from '../Tooltip';
 
 export const NavigationItem = React.forwardRef<HTMLButtonElement, NavigationItemProps>((props, ref) => {
-  const {
-    isExpanded,
-    children,
-    icon,
-    badge,
-    hasChevron,
-    isActive,
-    theme,
-    handleClick,
-    item,
-    isCard,
-    ...rest
-  } = props;
+  const { isExpanded, children, icon, badge, hasChevron, isActive, theme, handleClick, item, isCard, ...rest } = props;
 
   const [useCss] = useStyletron();
 
@@ -41,11 +29,11 @@ export const NavigationItem = React.forwardRef<HTMLButtonElement, NavigationItem
     >
       <div className={useCss(!isCard ? navigationItemStyles : navigationCardStyles)}>
         {icon && (badge === '' || badge == undefined) && (
-          <MIcon icon={icon} size="var(--epods--icon-small)" color="--epods--color-corporate-neutral-white" />
+          <MIcon icon={icon} size="var(--epods--icon-small)" color="var(--epods--color-corporate-neutral-white)" />
         )}
         {icon && badge !== '' && badge !== undefined && (
           <CorporateBadgeNotification theme={'error'} hideNotification={isExpanded}>
-            <MIcon icon={icon} size="var(--epods--icon-small)" color="--epods--color-corporate-neutral-white" />
+            <MIcon icon={icon} size="var(--epods--icon-small)" color="var(--epods--color-corporate-neutral-white)" />
           </CorporateBadgeNotification>
         )}
         {isCard && <div className={`${useCss(navigationItemTextStyles(isExpanded))}`}>{children}</div>}
@@ -61,13 +49,12 @@ export const NavigationItem = React.forwardRef<HTMLButtonElement, NavigationItem
           <MIcon
             icon="keyboard_arrow_right"
             size="var(--epods--icon-small)"
-            color="--epods--color-corporate-neutral-white"
+            color="var(--epods--color-corporate-neutral-white)"
           />
         )}
       </div>
     </button>
   );
-
 
   return (
     <Tooltip content={isExpanded ? null : children} placement="right">

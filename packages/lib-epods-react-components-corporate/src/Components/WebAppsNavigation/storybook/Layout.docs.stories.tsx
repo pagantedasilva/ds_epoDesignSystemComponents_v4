@@ -65,7 +65,6 @@ export const Layout = ({ ...args }: WebAppsHeaderProps) => {
       <WebAppsHeader
         className={`position-sticky ${css({ top: 0, zIndex: 'var(--epods--zindex-sticky)' })}`}
         ref={webAppsHeaderRef}
-        {...args}
         isMenuOpened={isMenuOpenOrExpanded}
         onMenuButtonClick={toggleMenuFromHeader}
         buttonSection={<SearchButton placeholder={'Search here'} searchButtonLabel="Search button" />}
