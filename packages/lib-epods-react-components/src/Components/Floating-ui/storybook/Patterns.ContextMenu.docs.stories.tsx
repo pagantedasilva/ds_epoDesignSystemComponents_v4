@@ -61,7 +61,7 @@ export const ContextMenu = () => {
           items={items}
           onClick={(selectedItem) => {
             alert('element Clicked');
-            console.log('selectedItem?.item.actionId', selectedItem?.item.actionId);
+            console.log('selectedItem', selectedItem);
           }}
           menuProps={menuProps}
           closeContextMenu={closeContextMenu}

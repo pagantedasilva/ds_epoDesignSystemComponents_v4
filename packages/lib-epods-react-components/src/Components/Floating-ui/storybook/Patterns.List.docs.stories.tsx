@@ -60,16 +60,8 @@ export const ListMenu = () => {
           items={items}
           onClick={(selectedItem) => {
             alert('element Clicked');
-            console.log('selectedItem?.item.actionId', selectedItem?.item.actionId);
+            console.log('selectedItem', selectedItem);
           }}
-          // overrides={{
-          //   useFloatingOverrides: { placement: 'right-start' },
-          //   useClickOverrides: {
-          //     toggle: false,
-          //     ignoreMouse: true
-          //   },
-          //   useHoverOverrides: { enabled: true }
-          // }}
         />
       </div>
     </div>

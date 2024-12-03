@@ -41,7 +41,7 @@ export const CustomContent = () => {
           e.stopPropagation();
         }}
       >
-        <div onMouseDown={() => console.log('test')}>
+        <div>
           <div>
             <Icon icon="drawers_outline" />
             <div>Edit drawer label</div>
@@ -49,7 +49,7 @@ export const CustomContent = () => {
           <div>Changes apply to this drawer</div>
           <FormControl
             caption="Optional help text"
-            error={() => console.log('error')}
+            error={() => {}}
             positive={true}
             disabled={false}
             warning={false}
@@ -79,7 +79,6 @@ export const CustomContent = () => {
                 disabled={false}
                 onChange={(e: any) => {
                   setValue(e.target.value);
-                  console.log(inputRef);
                 }}
               />
               <Input
@@ -94,7 +93,6 @@ export const CustomContent = () => {
                 disabled={false}
                 onChange={(e: any) => {
                   setValue(e.target.value);
-                  console.log(inputRef);
                 }}
               />
               <div
@@ -134,7 +132,7 @@ export const CustomContent = () => {
           e.stopPropagation();
         }}
       >
-        <div onMouseDown={() => console.log('test')}>
+        <div>
           <div>
             <Icon icon="drawers_outline" />
             <div>Edit drawer label</div>
@@ -142,7 +140,7 @@ export const CustomContent = () => {
           <div>Changes apply to this drawer</div>
           <FormControl
             caption="Optional help text"
-            error={() => console.log('error')}
+            error={() => {}}
             positive={true}
             disabled={false}
             warning={false}
@@ -190,7 +188,7 @@ export const CustomContent = () => {
           e.stopPropagation();
         }}
       >
-        <div onMouseDown={() => console.log('test')}>
+        <div>
           <div>
             <Icon icon="drawers_outline" />
             <div>Edit drawer label</div>
@@ -198,7 +196,7 @@ export const CustomContent = () => {
           <div>Changes apply to this drawer</div>
           <FormControl
             caption="Optional help text"
-            error={() => console.log('error')}
+            error={() => {}}
             positive={true}
             disabled={false}
             warning={false}
@@ -229,7 +227,6 @@ export const CustomContent = () => {
                 disabled={false}
                 onChange={(e: any) => {
                   setValue(e.target.value);
-                  console.log(inputRef);
                 }}
               />
               <Input
@@ -245,7 +242,6 @@ export const CustomContent = () => {
                 disabled={false}
                 onChange={(e: any) => {
                   setValue(e.target.value);
-                  console.log(inputRef);
                 }}
               />
               <div
@@ -314,7 +310,7 @@ export const CustomContent = () => {
             }
             onClick={(selectedItem) => {
               alert('element Clicked');
-              console.log('selectedItem?.item.actionId', selectedItem?.item.actionId);
+              console.log('selectedItem', selectedItem);
             }}
           />
         </DecorativeDrawer>
@@ -329,7 +325,7 @@ export const CustomContent = () => {
             }
             onClick={(selectedItem) => {
               alert('element Clicked');
-              console.log('selectedItem?.item.actionId', selectedItem?.item.actionId);
+              console.log('selectedItem', selectedItem);
             }}
             floatingOverrides={{
               useTypeaheadOverrides: { enabled: false } as UseTypeaheadProps, // Necessary for allow keyboard events on the input component
@@ -347,7 +343,7 @@ export const CustomContent = () => {
             }
             onClick={(selectedItem) => {
               alert('element Clicked');
-              console.log('selectedItem?.item.actionId', selectedItem?.item.actionId);
+              console.log('selectedItem', selectedItem);
             }}
           />
         </DecorativeDrawer>
@@ -362,7 +358,7 @@ export const CustomContent = () => {
             }
             onClick={(selectedItem) => {
               alert('element Clicked');
-              console.log('selectedItem?.item.actionId', selectedItem?.item.actionId);
+              console.log('selectedItem', selectedItem);
             }}
             callToClose={closeEvent}
           />

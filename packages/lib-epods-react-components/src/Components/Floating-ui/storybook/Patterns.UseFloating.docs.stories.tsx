@@ -48,7 +48,7 @@ export const UseFloating = () => {
         <div>Changes apply to this drawer</div>
         <FormControl
           caption="Optional help text"
-          error={() => console.log('error')}
+          error={() => {}}
           positive={true}
           disabled={false}
           warning={false}
@@ -91,7 +91,7 @@ export const UseFloating = () => {
               <Button iconBefore="more_vert" size="default" aria-label="Edit" theme="tertiary-phantom" />
             }
             onClick={(selectedItem) => {
-              console.log('selectedItem?.item.actionId', selectedItem?.item.actionId);
+              console.log('selectedItem', selectedItem);
             }}
           />
         </DecorativeDrawer>
@@ -105,7 +105,7 @@ export const UseFloating = () => {
               <Button iconBefore="more_vert" size="default" aria-label="Edit" theme="tertiary-phantom" />
             }
             onClick={(selectedItem) => {
-              console.log('selectedItem?.item.actionId', selectedItem?.item.actionId);
+              console.log('selectedItem', selectedItem);
             }}
             floatingOverrides={{
               useFloatingOverrides: { placement: 'left-start' as Placement },

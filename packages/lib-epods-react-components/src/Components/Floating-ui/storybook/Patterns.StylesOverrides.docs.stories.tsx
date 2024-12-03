@@ -47,7 +47,7 @@ export const StylesOverrides = () => {
         <div>Changes apply to this drawer</div>
         <FormControl
           caption="Optional help text"
-          error={() => console.log('error')}
+          error={() => {}}
           positive={true}
           disabled={false}
           warning={false}
@@ -71,7 +71,6 @@ export const StylesOverrides = () => {
             disabled={false}
             onChange={(e: any) => {
               setValue(e.target.value);
-              console.log(inputRef);
             }}
           />
         </FormControl>
@@ -157,7 +156,7 @@ export const StylesOverrides = () => {
               <Button iconBefore="more_vert" size="default" aria-label="Edit" theme="tertiary-phantom" />
             }
             onClick={(selectedItem) => {
-              console.log('selectedItem?.item.actionId', selectedItem?.item.actionId);
+              console.log('selectedItem', selectedItem);
             }}
           />
         </DecorativeDrawer>
@@ -171,7 +170,7 @@ export const StylesOverrides = () => {
               <Button iconBefore="more_vert" size="default" aria-label="Edit" theme="tertiary-phantom" />
             }
             onClick={(selectedItem) => {
-              console.log('selectedItem?.item.actionId', selectedItem?.item.actionId);
+              console.log('selectedItem', selectedItem);
             }}
             stylesOverrides={{ ulStyles: { maxWidth: '600px' }, menuItemLabelStyles: { backgroundColor: 'lightblue' } }}
           />
@@ -186,7 +185,7 @@ export const StylesOverrides = () => {
               <Button iconBefore="more_vert" size="default" aria-label="Edit" theme="tertiary-phantom" />
             }
             onClick={(selectedItem) => {
-              console.log('selectedItem?.item.actionId', selectedItem?.item.actionId);
+              console.log('selectedItem', selectedItem);
             }}
             // stylesOverrides={{ ulStyles: { maxWidth: '600px' }, menuItemLabelStyles: { backgroundColor: 'lightblue' } }}
           />
