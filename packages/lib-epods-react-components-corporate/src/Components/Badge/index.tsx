@@ -3,39 +3,74 @@ import React from 'react';
 
 export type BadgeProps = {
   children?: React.ReactNode;
-  theme?: 'light' | 'dark';
-  outline?: boolean;
+  theme?: 'light' | 'dark' | 'info' | 'warning' | 'error' | 'success';
 } & React.ComponentPropsWithRef<'span'>;
 
-const BadgeStyles = (props) => ({
+const BadgeStyles = (isNotification) => ({
   light: {
-    borderStyle: 'solid',
-    borderColor: 'var(--epods--color-corporate-cool-grey-15)',
-    borderWidth: props.outline ? '1px' : '0px',
-    borderRadius: 'pill',
+    borderStyle: 'none',
+    borderRadius: '4px',
     backgroundColor: 'var(--epods--color-corporate-cool-grey-87)',
     textColor: 'var(--epods--color-corporate-cool-grey-15)',
-    fontSize: 'regular',
-    fontWeight: 'regular',
+    size: isNotification ? 'compact' : 'mini',
+    fontWeight: 'semibold',
   } as any,
   dark: {
-    borderStyle: 'solid',
-    borderColor: 'var(--epods--color-corporate-neutral-white)',
-    borderWidth: props.outline ? '1px' : '0px',
-    borderRadius: 'pill',
+    borderStyle: 'none',
+    borderRadius: '4px',
     backgroundColor: 'var(--epods--color-corporate-cool-grey-29)',
     textColor: 'var(--epods--color-corporate-neutral-white)',
-    fontSize: 'regular',
-    fontWeight: 'regular',
+    size: isNotification ? 'compact' : 'mini',
+    fontWeight: 'semibold',
   } as any,
+  info: {
+    borderStyle: 'none',
+    borderRadius: '4px',
+    backgroundColor: 'var(--epods--color-signal-info-icon)',
+    textColor: 'var(--epods--color-corporate-neutral-white)',
+    size: isNotification ? 'compact' : 'mini',
+    fontWeight: 'semibold',
+  },
+  warning: {
+    borderStyle: 'none',
+    borderRadius: '4px',
+    backgroundColor: 'var(--epods--color-corporate-warning)',
+    textColor: 'var(--epods--color-corporate-neutral-white)',
+    size: isNotification ? 'compact' : 'mini',
+    fontWeight: 'semibold',
+  },
+  error: {
+    borderStyle: 'none',
+    borderRadius: '4px',
+    backgroundColor: 'var(--epods--color-corporate-error)',
+    textColor: 'var(--epods--color-corporate-neutral-white)',
+    size: isNotification ? 'compact' : 'mini',
+    fontWeight: 'semibold',
+  },
+  success: {
+    borderStyle: 'none',
+    borderRadius: '4px',
+    backgroundColor: 'var(--epods--color-corporate-success)',
+    textColor: 'var(--epods--color-corporate-neutral-white)',
+    size: isNotification ? 'compact' : 'mini',
+    fontWeight: 'semibold',
+  },
 });
 
 export const Badge = React.forwardRef((props: BadgeProps, ref) => {
   const { children, theme = 'light', className, ...rest } = props;
-  const _badgeStyles = BadgeStyles(props);
+
+  const isNotification = children == '' || children == undefined;
+  const _badgeStyles = BadgeStyles(isNotification);
 
   return (
-    <BaseBadge {...rest} {..._badgeStyles[theme]} ref={ref} className={`${className || ''}`}>
+    <BaseBadge
+      {...rest}
+      {..._badgeStyles[theme]}
+      ref={ref}
+      className={`${className || ''}`}
+      isNotification={isNotification}
+    >
       {children}
     </BaseBadge>
   );
