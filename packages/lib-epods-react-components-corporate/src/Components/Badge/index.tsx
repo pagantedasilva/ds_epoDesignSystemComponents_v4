@@ -1,4 +1,4 @@
-import { Badge as BaseBadge } from '@epo/epods-react-components/lib/Components/Badge';
+import { Badge as BaseBadge, BadgeProps as BadgeBaseProps } from '@epo/epods-react-components/lib/Components/Badge';
 import React from 'react';
 
 export type BadgeProps = {

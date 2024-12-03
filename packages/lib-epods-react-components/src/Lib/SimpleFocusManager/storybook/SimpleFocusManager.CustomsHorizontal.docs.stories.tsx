@@ -11,7 +11,7 @@ import { ButtonGroup } from '../../../Components/Button-group';
 import { Button } from '../../../Components/Button';
 
 export default {
-	title: 'Navigation/ItemList/Custom Items',
+	title: 'Navigation/ItemList/Custom Items 2',
 	component: Item,
 	argTypes: {},
 	args: {

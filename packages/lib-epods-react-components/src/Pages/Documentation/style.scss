@@ -1,75 +1,93 @@
-h1, h2, h3, h4, h5, h6, p, blockquote {
+.container_md_docs {
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6,
+  p,
+  blockquote {
     margin: 0;
     padding: 0;
- }
+  }
 
-h2, h3, h4, h5, h6 {
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
     margin-top: 24px;
- }
+  }
 
- h1, h2, h3, h4, h5, h6 {
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
     margin-bottom: 16px;
- }
+  }
 
- h1 {
-   border-bottom: 1px solid gray;
-   padding-bottom: 8px;
- }
+  h1 {
+    border-bottom: 1px solid gray;
+    padding-bottom: 8px;
+  }
 
- h2 {
-   border-bottom: 1px solid lightgray;
-   padding-bottom: 8px;
- }
+  h2 {
+    border-bottom: 1px solid lightgray;
+    padding-bottom: 8px;
+  }
 
- h2 {
-   margin-top: 48px;
- }
+  h2 {
+    margin-top: 48px;
+  }
 
- h1 + h2 {
-   margin-top: 36px;
- }
+  h1 + h2 {
+    margin-top: 36px;
+  }
 
- body {
-    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  body {
+    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
     font-size: 13px;
     line-height: 18px;
     margin: 10px 13px 10px 13px;
- }
- table {
-      margin: 10px 0 15px 0;
-      border-collapse: collapse;
- }
- td,th {	
-      border: 1px solid #ddd;
-      padding: 3px 10px;
- }
- th {
-      padding: 5px 10px;	
-      background-color: #f2f2f2;
- }
- a {
+  }
+  table {
+    margin: 10px 0 15px 0;
+    border-collapse: collapse;
+  }
+  td,
+  th {
+    border: 1px solid #ddd;
+    padding: 3px 10px;
+  }
+  th {
+    padding: 5px 10px;
+    background-color: #f2f2f2;
+  }
+  a {
     color: #59acf3;
- }
- a:hover {
+  }
+  a:hover {
     color: #a7d8ff;
     text-decoration: none;
- }
- a img {
+  }
+  a img {
     border: none;
- }
- p {
+  }
+  p {
     margin-bottom: 9px;
- }
+  }
 
- ul {
+  ul {
     padding-left: 16px;
-}
+  }
 
-li {
+  li {
     line-height: 26px;
     margin-bottom: 9px;
-}
- /* h1, h2, h3, h4, h5, h6 {
+  }
+  /* h1, h2, h3, h4, h5, h6 {
     line-height: 36px;
  }
  h1 {
@@ -91,35 +109,36 @@ li {
  h6 {
     font-size: 13px;
  } */
- hr {
+  hr {
     margin: 0 0 19px;
     border: 0;
     border-bottom: 1px solid #ccc;
- }
- blockquote {
-   padding-left: 16px;
-   padding-top: 16px;
-   position: relative;
-   padding-bottom: 16px;
-   background: #f8f8f8;
-   margin: 16px 0;
- }
- blockquote:before {
-    content: " ";
+  }
+  blockquote {
+    padding-left: 16px;
+    padding-top: 16px;
+    position: relative;
+    padding-bottom: 16px;
+    background: #f8f8f8;
+    margin: 16px 0;
+  }
+  blockquote:before {
+    content: ' ';
     margin-left: -16px;
     position: absolute;
     width: 4px;
     height: 100%;
     background: lightgray;
     top: 0px;
- }
- blockquote p,  blockquote li {
+  }
+  blockquote p,
+  blockquote li {
     font-size: 16px;
     font-weight: 300;
     margin-bottom: 9px;
- }
- 
- code {
+  }
+
+  code {
     padding: 1px 3px;
     font-size: 14px;
     -webkit-border-radius: 3px;
@@ -127,9 +146,10 @@ li {
     border-radius: 3px;
     background: #e8e8e8;
     color: #353535;
- }
- 
- pre, pre code {
+  }
+
+  pre,
+  pre code {
     display: block;
     padding: 14px;
     margin: 0 0 18px;
@@ -141,39 +161,48 @@ li {
     background-color: #282a36;
     border-radius: 6px;
     color: #fff;
- }
- pre code {
+  }
+  pre code {
     font-size: 14px;
     line-height: 20px;
     padding: 0;
     background: transparent;
- }
- sup {
+  }
+  sup {
     font-size: 0.83em;
     vertical-align: super;
     line-height: 0;
- }
+  }
 
- img {
-   max-width: 100%;
- }
+  img {
+    max-width: 100%;
+  }
 
- td {
-   vertical-align: top;
- }
+  td {
+    vertical-align: top;
+  }
 
- * {
-      -webkit-print-color-adjust: exact;
- }
+  * {
+    -webkit-print-color-adjust: exact;
+  }
 
- @media print {
-   body,code,h1,h2,h3,h4,h5,h6 {
-        color: black;
-   }
-   pre code {
-        color: white;
-   }
-      table, pre {
-           page-break-inside: avoid;
-      }
- }
+  @media print {
+    body,
+    code,
+    h1,
+    h2,
+    h3,
+    h4,
+    h5,
+    h6 {
+      color: black;
+    }
+    pre code {
+      color: white;
+    }
+    table,
+    pre {
+      page-break-inside: avoid;
+    }
+  }
+}

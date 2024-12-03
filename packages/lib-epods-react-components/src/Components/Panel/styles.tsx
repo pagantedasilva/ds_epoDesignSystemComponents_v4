@@ -163,14 +163,14 @@ export const panelContentStyles = ({ rounded = 'rounded-0', secondLevel, ...prop
   const roundersDefinition = isPresetRounders ? roundersContent[rounded] : rounded;
 
   return {
-    style: ({ $theme }) => {
+    style: () => {
       return {
         ...paddingSize('0', '0', '0', '0'),
         borderBottomRightRadius: roundersDefinition,
         borderBottomLeftRadius: roundersDefinition,
         transitionDuration: '0s',
         backgroundColor: props.contentBackground || 'var(--epods--color-bg-second-elevation)',
-        color: $theme.panel.panelTextColor,
+        color: 'var(--epods--color-text-ds-dark)',
       };
     },
   };
@@ -266,14 +266,14 @@ export const panelHeaderStyles = ({ rounded = 'rounded-0', size = 'default', sec
   const horizontalSpacing = props.hideHorizontalSpacing ? '0' : size === 'large' ? sizes['default'] : sizesDefinition;
 
   return {
-    style: ({ $theme, $isFocused, $expanded, ...rest }) => {
+    style: ({ $isFocused, $expanded, ...rest }) => {
       return {
-        color: secondLevel ? $theme.panel.subPanelTextColor : $theme.panel.panelTextColor,
-        fontSize: secondLevel ? $theme.panel.subPanelHeaderTextSize : $theme.panel.panelHeaderTextSize,
+        color: secondLevel ? 'var(--epods--color-text-button-tertiary)' : 'var(--epods--color-text-ds-dark)',
+        fontSize: secondLevel ? 'var(--epods--subpanel-header_text-size)' : 'var(--epods--panel-header_text-size)',
         ...borderWidth('0'),
         justifyContent: props.chevronPlacement == 'right' ? 'space-between' : 'flex-end',
         flexFlow: props.chevronPlacement == 'right' ? 'row' : 'row-reverse',
-        outline: $isFocused ? '2px solid ' + $theme.colors.focus : undefined,
+        outline: $isFocused ? '2px solid ' + 'var(--epods--color-border-focus)' : undefined,
         outlineOffset: '0',
         ...roundedDefinitionsOpen($expanded),
         //...ellipsis, //TODO: to implement like card, need layout
@@ -284,7 +284,7 @@ export const panelHeaderStyles = ({ rounded = 'rounded-0', size = 'default', sec
             : 'var(--epods--color-bg-second-elevation)',
         ...paddingSize(sizesDefinition, horizontalSpacing, sizesDefinition, horizontalSpacing),
         ':hover': {
-          color: $theme.panel.panelTextColor,
+          color: 'var(--epods--color-text-ds-dark)',
         },
         ':focus': {
           ...focusRingOutline,

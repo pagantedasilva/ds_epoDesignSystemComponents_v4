@@ -98,7 +98,7 @@ export const CustomStatelessAccordion: React.FC<{
                     },
                 },
                 PanelContainer: {
-                    style: ({ $theme }) => ({
+                    style: () => ({
                         borderWidth: '1',
                         borderColor: 'var(--epods--color-bluegrey-100)',
                     })
