@@ -4,7 +4,6 @@ import { FloatingDropdownMenu } from '../index';
 import { useStyletron } from 'styletron-react';
 import { Button, FormControl, Icon, Input } from '../..';
 import { generateTagDrawerItems, DecorativeDrawer, containerStyles } from './utils/StorybookUtils';
-import { UseTypeaheadProps } from '@floating-ui/react';
 
 export default {
   title: 'Experimental/FloatingUI/Hooks',
@@ -80,6 +79,73 @@ export const StylesOverrides = () => {
     );
   };
 
+  const itemsWithIndividualStyles = [
+    {
+      label: 'itemWrapperStyles (Parent)',
+      itemStylesOverrides: {
+        itemWrapperStyles: { backgroundColor: 'lightblue' },
+      },
+      subList: [
+        {
+          label: 'itemWrapperStyles',
+          icon: 'folder',
+          itemStylesOverrides: {
+            itemWrapperStyles: { backgroundColor: 'lightblue' },
+          },
+        },
+        {
+          label: 'menuItemRootStyles',
+          icon: 'folder',
+          itemStylesOverrides: {
+            menuItemRootStyles: { backgroundColor: 'lightblue' },
+          },
+        },
+        {
+          label: 'menuItemContentStyles',
+          icon: 'folder',
+          itemStylesOverrides: {
+            menuItemContentStyles: { backgroundColor: 'lightblue' },
+          },
+        },
+        {
+          label: 'menuItemLabelStyles',
+          icon: 'folder',
+          itemStylesOverrides: {
+            menuItemLabelStyles: { backgroundColor: 'lightblue' },
+          },
+        },
+      ],
+    },
+    {
+      label: 'ulStyles (Border in nested list)',
+      itemStylesOverrides: {
+        ulStyles: { border: '6px solid lightblue' },
+      },
+      icon: 'folder',
+
+      subList: [
+        {
+          label: 'default item',
+        },
+        {
+          label: 'default item',
+        },
+        {
+          label: 'default item',
+        },
+        {
+          label: 'default item',
+        },
+        {
+          label: 'default item',
+        },
+        {
+          label: 'default item',
+        },
+      ],
+    },
+  ];
+
   return (
     <div className={css({ display: 'flex', flexDirection: 'row', gap: '4px' })}>
       <div className={css({ containerStyles })}>
@@ -97,7 +163,7 @@ export const StylesOverrides = () => {
         </DecorativeDrawer>
       </div>
       <div className={css({ containerStyles })}>
-        <h4>2. Styles overriden</h4>
+        <h4>2. Global styles overriden</h4>
         <DecorativeDrawer>
           <FloatingDropdownMenu
             items={generateTagDrawerItems(<ItemWithNoFocusManagement />)}
@@ -107,7 +173,22 @@ export const StylesOverrides = () => {
             onClick={(selectedItem) => {
               console.log('selectedItem?.item.actionId', selectedItem?.item.actionId);
             }}
-            overrides={{ ulStylesOverrides: { maxWidth: '600px' } }}
+            stylesOverrides={{ ulStyles: { maxWidth: '600px' }, menuItemLabelStyles: { backgroundColor: 'lightblue' } }}
+          />
+        </DecorativeDrawer>
+      </div>
+      <div className={css({ containerStyles })}>
+        <h4>3. Individual styles overriden</h4>
+        <DecorativeDrawer>
+          <FloatingDropdownMenu
+            items={itemsWithIndividualStyles}
+            buttonComponent={
+              <Button iconBefore="more_vert" size="default" aria-label="Edit" theme="tertiary-phantom" />
+            }
+            onClick={(selectedItem) => {
+              console.log('selectedItem?.item.actionId', selectedItem?.item.actionId);
+            }}
+            // stylesOverrides={{ ulStyles: { maxWidth: '600px' }, menuItemLabelStyles: { backgroundColor: 'lightblue' } }}
           />
         </DecorativeDrawer>
       </div>

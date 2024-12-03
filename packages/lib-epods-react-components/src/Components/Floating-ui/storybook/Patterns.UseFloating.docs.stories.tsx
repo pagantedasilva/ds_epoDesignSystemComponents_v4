@@ -107,7 +107,7 @@ export const UseFloating = () => {
             onClick={(selectedItem) => {
               console.log('selectedItem?.item.actionId', selectedItem?.item.actionId);
             }}
-            overrides={{
+            floatingOverrides={{
               useFloatingOverrides: { placement: 'left-start' as Placement },
             }}
           />

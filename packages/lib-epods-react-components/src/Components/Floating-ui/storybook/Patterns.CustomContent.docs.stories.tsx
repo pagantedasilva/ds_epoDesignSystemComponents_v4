@@ -5,6 +5,7 @@ import { useStyletron } from 'styletron-react';
 import { Button, FormControl, Icon, Input } from '../..';
 import { generateTagDrawerItems, DecorativeDrawer, containerStyles } from './utils/StorybookUtils';
 import { UseTypeaheadProps } from '@floating-ui/react';
+import { handleCircularFocus } from '../utils';
 
 export default {
   title: 'Experimental/FloatingUI/Patterns',
@@ -178,33 +179,12 @@ export const CustomContent = () => {
     const containerRef = React.useRef<HTMLDivElement | null>(null);
     const [value, setValue] = React.useState('Default');
 
-    const handleKeyDown = (event: React.KeyboardEvent) => {
-      if (event.key !== 'Tab') return;
-
-      const focusableElements = Array.from(
-        containerRef.current?.querySelectorAll(
-          'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])'
-        ) || []
-      );
-
-      if (focusableElements.length === 0) return;
-
-      const firstElement = focusableElements[0] as HTMLElement;
-      const lastElement = focusableElements[focusableElements.length - 1] as HTMLElement;
-
-      if (event.shiftKey && document.activeElement === firstElement) {
-        event.preventDefault();
-        lastElement.focus();
-      } else if (!event.shiftKey && document.activeElement === lastElement) {
-        event.preventDefault();
-        firstElement.focus();
-      }
-    };
-
     return (
       <div
         ref={containerRef}
-        onKeyDown={handleKeyDown}
+        onKeyDown={(e) => {
+          handleCircularFocus(e, containerRef);
+        }}
         onClick={(e) => {
           e.preventDefault();
           e.stopPropagation();
@@ -286,6 +266,40 @@ export const CustomContent = () => {
     );
   };
 
+  const [closeEvent, setCloseEvent] = React.useState(null);
+
+  const ItemWithCallToClose = () => {
+    return (
+      <div
+        onClick={(e) => {
+          e.preventDefault();
+          e.stopPropagation();
+        }}
+        onKeyDown={(e) => {
+          e.preventDefault();
+          e.stopPropagation();
+        }}
+        className={css({ display: 'flex', flexDirection: 'column', gap: '4px' })}
+      >
+        <Button
+          size="default"
+          aria-label="Edit"
+          onClick={(e) => {
+            setCloseEvent(e);
+          }}
+          onKeyDown={(e) => {
+            setCloseEvent(e as any);
+          }}
+        >
+          Close via callToClose prop
+        </Button>
+        <Button size="default" aria-label="Edit">
+          Button with no call to close
+        </Button>
+      </div>
+    );
+  };
+
   return (
     <div className={css({ display: 'flex', flexDirection: 'row', gap: '4px' })}>
       <div className={css(containerStyles)}>
@@ -315,7 +329,7 @@ export const CustomContent = () => {
               alert('element Clicked');
               console.log('selectedItem?.item.actionId', selectedItem?.item.actionId);
             }}
-            overrides={{
+            floatingOverrides={{
               useTypeaheadOverrides: { enabled: false } as UseTypeaheadProps, // Necessary for allow keyboard events on the input component
             }}
           />
@@ -333,6 +347,22 @@ export const CustomContent = () => {
               alert('element Clicked');
               console.log('selectedItem?.item.actionId', selectedItem?.item.actionId);
             }}
+          />
+        </DecorativeDrawer>
+      </div>
+      <div className={css(containerStyles)}>
+        <h4>4. Close on external event</h4>
+        <DecorativeDrawer>
+          <FloatingDropdownMenu
+            items={generateTagDrawerItems(<ItemWithCallToClose />)}
+            buttonComponent={
+              <Button iconBefore="more_vert" size="default" aria-label="Edit" theme="tertiary-phantom" />
+            }
+            onClick={(selectedItem) => {
+              alert('element Clicked');
+              console.log('selectedItem?.item.actionId', selectedItem?.item.actionId);
+            }}
+            callToClose={closeEvent}
           />
         </DecorativeDrawer>
       </div>

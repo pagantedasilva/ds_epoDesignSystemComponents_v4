@@ -91,9 +91,7 @@ export const SafePolygon = () => {
             onClick={(selectedItem) => {
               console.log('selectedItem?.item.actionId', selectedItem?.item.actionId);
             }}
-            overrides={
-              { useDismissOverrides: { bubbles: true } }
-            }
+            floatingOverrides={{ useDismissOverrides: { bubbles: true } }}
           />
         </DecorativeDrawer>
       </div>
@@ -108,15 +106,10 @@ export const SafePolygon = () => {
             onClick={(selectedItem) => {
               console.log('selectedItem?.item.actionId', selectedItem?.item.actionId);
             }}
-            overrides={
-              { safePolygonOverrides: { requireIntent: false } }
-            }
+            floatingOverrides={{ safePolygonOverrides: { requireIntent: false } }}
           />
         </DecorativeDrawer>
       </div>
     </div>
   );
 };
-
-
-

@@ -1,7 +1,8 @@
 import * as React from 'react';
 import { MultiLevelMenuItemProps } from './types';
 import { TEST_ID } from './constants';
-import { ulStyles, singleItemStyles } from './styles';
+import { ulStyles as ulContainerStyles, menuItemWrapperStyles } from './styles';
+import type { StyleObject } from 'styletron-react';
 
 import {
   autoUpdate,
@@ -31,7 +32,7 @@ import {
 import { RootMenuContext } from '.';
 import type { IMenuContext } from './types';
 import { useStyletron } from 'styletron-react';
-import { PopoverListItem } from './Components/PopoverListItem';
+import { MenuItem } from './Components/viewMenuElements';
 
 export const MenuContext = React.createContext<IMenuContext>({
   getItemProps: () => ({}),
@@ -44,10 +45,13 @@ export const MenuContext = React.createContext<IMenuContext>({
 export const MultiLevelMenuItem = React.forwardRef<
   HTMLButtonElement,
   MultiLevelMenuItemProps & React.HTMLProps<HTMLButtonElement>
->(({ children, label, icon, closeContextMenu, ...props }, forwardedRef) => {
+>(({ item: listItem, children, closeContextMenu, ...props }, forwardedRef) => {
   const [css] = useStyletron();
+  const { label, itemStylesOverrides = {} } = listItem;
+  const { ulStyles, itemWrapperStyles } = itemStylesOverrides;
+
   const rootMenuContext = React.useContext(RootMenuContext);
-  const { overrides, standaloneList } = rootMenuContext;
+  const { floatingOverrides, stylesOverrides, standaloneList, callToClose } = rootMenuContext;
 
   const {
     useFloatingOverrides = {},
@@ -58,9 +62,9 @@ export const MultiLevelMenuItem = React.forwardRef<
     useListNavigationOverrides = {},
     useTypeaheadOverrides = {},
     safePolygonOverrides = {},
-    ulStylesOverrides = {},
-    singleItemStylesOverrides = {},
-  } = overrides ?? {};
+  } = floatingOverrides ?? {};
+
+  const { ulStyles: globalUlStyles = {}, itemWrapperStyles: globalItemWrapperStyles = {} } = stylesOverrides ?? {};
 
   const [isOpen, setIsOpen] = React.useState(closeContextMenu ? true : false);
   const [hasFocusInside, setHasFocusInside] = React.useState(false);
@@ -166,6 +170,13 @@ export const MultiLevelMenuItem = React.forwardRef<
     }
   }, [isOpen]);
 
+  // Close the whole menu given an external event
+  React.useEffect(() => {
+    if (callToClose) {
+      setIsOpen(false);
+    }
+  }, [callToClose]);
+
   // Used for standalone list
   const renderItemWrapper = (
     <FloatingNode id={nodeId}>
@@ -176,7 +187,7 @@ export const MultiLevelMenuItem = React.forwardRef<
         data-open={isOpen ? '' : undefined}
         data-nested={isNested ? '' : undefined}
         data-focus-inside={hasFocusInside ? '' : undefined}
-        className={css(singleItemStyles(isOpen, singleItemStylesOverrides))}
+        className={css(menuItemWrapperStyles(isOpen, globalItemWrapperStyles, itemWrapperStyles))}
         {...getReferenceProps(
           parent.getItemProps({
             ...props,
@@ -187,7 +198,7 @@ export const MultiLevelMenuItem = React.forwardRef<
             },
           })
         )}
-        aria-label={label}
+        aria-label={typeof label === 'string' ? label : undefined}
       >
         <MenuContext.Provider
           value={{
@@ -207,7 +218,7 @@ export const MultiLevelMenuItem = React.forwardRef<
             >
               <ul
                 ref={refs.setFloating}
-                className={css(ulStyles(ulStylesOverrides, floatingStyles))}
+                className={css(ulContainerStyles(globalUlStyles, ulStyles, floatingStyles as StyleObject))}
                 data-testid={`${TEST_ID}-list`}
                 {...getFloatingProps()}
               >
@@ -229,7 +240,7 @@ export const MultiLevelMenuItem = React.forwardRef<
         data-open={isOpen ? '' : undefined}
         data-nested={isNested ? '' : undefined}
         data-focus-inside={hasFocusInside ? '' : undefined}
-        className={css(singleItemStyles(isOpen, singleItemStylesOverrides))}
+        className={css(menuItemWrapperStyles(isOpen, globalItemWrapperStyles, itemWrapperStyles))}
         {...getReferenceProps(
           parent.getItemProps({
             ...props,
@@ -240,9 +251,9 @@ export const MultiLevelMenuItem = React.forwardRef<
             },
           })
         )}
-        aria-label={label}
+        aria-label={typeof label === 'string' ? label : undefined}
       >
-        {isNested ? React.cloneElement(<PopoverListItem />, { label, icon, isNested }) : label}
+        {isNested ? React.cloneElement(<MenuItem />, { item: listItem, isNested: isNested }) : label}
       </div>
       <MenuContext.Provider
         value={{
@@ -264,7 +275,7 @@ export const MultiLevelMenuItem = React.forwardRef<
               >
                 <ul
                   ref={refs.setFloating}
-                  className={css(ulStyles(ulStylesOverrides, floatingStyles))}
+                  className={css(ulContainerStyles(globalUlStyles, ulStyles, floatingStyles as StyleObject))}
                   // style={{ ...floatingStyles}}
                   data-testid={`${TEST_ID}-list`}
                   {...getFloatingProps()}
