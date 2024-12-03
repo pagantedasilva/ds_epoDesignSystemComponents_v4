@@ -15,7 +15,7 @@ export default {
 export const PlaygroundLite = ({ name = 'Florinel Maierean', size, icon, ...args }: AvatarProps) => {
   return (
     <div className="p-m d-flex align-items-center">
-      <Avatar {...args} name={name} size={size} icon={icon}></Avatar>
+      <Avatar {...args} name={name} size={size}></Avatar>
       <span className="ml-s">{name}</span>
     </div>
   );

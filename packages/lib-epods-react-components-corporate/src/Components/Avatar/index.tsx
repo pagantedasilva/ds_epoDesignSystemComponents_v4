@@ -5,7 +5,7 @@ import { AvatarProps } from './types';
 import { MIcon } from '@epo/epods-react-components/lib/Components/Icon';
 
 export const Avatar = React.forwardRef((props: AvatarProps, ref) => {
-  const { children, shape, name = '', size, icon, src, ...rest } = props;
+  const { children, shape, name = 'Florinel Maierean', size, icon=false, src, ...rest } = props;
 
   let baseSizeProp = 'default';
   let iconSizeProp = 'medium';
