@@ -55,23 +55,6 @@ export const View = React.forwardRef((props: EpoType, ref: any) => {
       kind={undefined}
       overrides={overrides ? mergeOverrides(customOverrides(props), overrides as any) : customOverrides(props)}
     >
-      {!showIcon && (
-        <div
-          style={{
-            ...(onlyText && {
-              display: 'var(--epods--notification-icon-display)',
-              alignItems: 'var(--epods--notification-icon-alignItems)',
-            }),
-          }}
-        >
-          <MIcon
-            icon={overrideIcon || kindIcon}
-            color={colorIcon}
-            size="var(--epods--notification-icon-size)"
-            aria-hidden="true"
-          />
-        </div>
-      )}
       <div
         style={{
           flexGrow: 1,
@@ -79,9 +62,28 @@ export const View = React.forwardRef((props: EpoType, ref: any) => {
           ...(onlyText && { padding: 'var(--epods--notification-body-padding-vertical) 0' }),
         }}
       >
-        <div className={css({ ...(!onlyText && { margin: 'var(--epods--notification-title-margin)' }) })}>
-          {title && <div className={css(notificationTitleStyle)}>{title}</div>}
-        </div>
+        {(title || showIcon) && (
+          <div
+            className={css({
+              display: 'flex',
+              alignItems: 'center',
+              gap: 'var(--epods--space-inset-s2)',
+              marginBottom: 'var(--epods--space-inset-m)',
+            })}
+          >
+            {showIcon && (
+              <div style={{ display: 'flex', alignItems: 'center' }}>
+                <MIcon
+                  icon={overrideIcon || kindIcon}
+                  color={colorIcon}
+                  size="var(--epods--notification-icon-size)"
+                  aria-hidden="true"
+                />
+              </div>
+            )}
+            {title && <div className={css(notificationTitleStyle)}>{title}</div>}
+          </div>
+        )}
         <span style={notificationTextStyle}>{textToShow}</span>
         {children}
         {(externalLink || link) && (
