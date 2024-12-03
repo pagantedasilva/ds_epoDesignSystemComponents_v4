@@ -1,9 +1,7 @@
 /* Badge */
 [epo-theme='corporate'] [data-epo='epo-badge-#{$version}'],
-[epo-theme='corporate'] ::part(epo-badge-#{$version}) {
-	--epods--badge-default-min-width: 24px;
-	--epods--badge-default-height: 24px;
-	--epods--badge-default-line-height: var(--epods--line-height-base-p);
-	--epods--badge-default-font-size: var(--epods--font-size-p);
-	--epods--badge-default-paddingX: 10px;
+:root [epo-theme='corporate'] ::part(epo-badge-#{$version}) {
+  --epods--badge-compact-min-width: 18px;
+  --epods--badge-compact-height: 18px;
+
 }
