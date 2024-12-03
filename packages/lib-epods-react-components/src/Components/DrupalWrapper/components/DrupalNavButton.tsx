@@ -1,7 +1,7 @@
 import { Button } from '../../Button';
 import { useStyletron } from '../../../Themes';
 import React from 'react';
-import { BORDER_RADIUS_0 } from '../const';
+import { BORDER_RADIUS_0 } from '../styles';
 import { MIcon } from '../../Icon';
 
 export const DrupalNavButton = ({ icon, label, isSelected = false, linkTo }) => {

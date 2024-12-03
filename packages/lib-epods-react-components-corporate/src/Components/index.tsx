@@ -9,7 +9,7 @@ export { Radio } from './Radio';
 export { RadioGroup } from './Radio-group';
 export { SocialMediaIcons } from './SocialMediaIcons';
 export { Tag } from './Tag';
-export { Toggle } from './Toggle';
+export { Switch } from './Switch';
 export { Tooltip } from './Tooltip';
 export { WebAppsHeader } from './WebAppsHeader';
 export { WebAppsNavigation } from './WebAppsNavigation';

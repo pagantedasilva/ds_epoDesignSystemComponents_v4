@@ -5,6 +5,7 @@ export const SidebarMultiItem = (props?: any) => {
   const [css] = useStyletron();
   return (
     <div
+      data-testid='sidebar-multi-item'
       className={css({
         position: 'relative',
         ':before': {
