@@ -53,7 +53,7 @@
 
 [data-epo='epo-tabs-session-#{$version}'],
 :root ::part(epo-tabs-session-#{$version}) {
-  --epods--tab-advanced-selected-clue-height: 2px;
+  --epods--tab-advanced-selected-clue-height: 4px;
   --epods--tab-advanced-separator-width: 0.5px;
   --epods--tab-advanced-border-width: 1px;
 }
