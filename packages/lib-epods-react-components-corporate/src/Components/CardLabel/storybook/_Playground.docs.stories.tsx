@@ -1,19 +1,19 @@
 import React from 'react';
-import { Label } from '../index';
-import { LabelProps } from '..';
+import { CardLabel } from '../index';
+import { CardLabelProps } from '..';
 import { argTypes } from './config/argTypes';
 import { useStyletron } from '@epo/epods-react-components';
 
 export default {
-  title: 'Information/Label',
-  component: Label,
+  title: 'Information/CardLabel',
+  component: CardLabel,
   argTypes: argTypes,
   args: {
     story: 'prod',
   },
 };
 
-export const PlaygroundLite = ({ ...args }: LabelProps) => {
+export const PlaygroundLite = ({ ...args }: CardLabelProps) => {
   const { variant = 'regular', mediaIcon = 'Facebook', position = 'left', children } = args;
 
   const [css] = useStyletron();
@@ -25,14 +25,14 @@ export const PlaygroundLite = ({ ...args }: LabelProps) => {
 
   return (
     <div className={divClassName} style={{ width: labelWidth }}>
-      <Label
+      <CardLabel
         variant={variant}
         mediaIcon={mediaIcon}
         position={position}
         className={labelClassName}
       >
         {children}
-      </Label>
+      </CardLabel>
     </div>
   );
 };
