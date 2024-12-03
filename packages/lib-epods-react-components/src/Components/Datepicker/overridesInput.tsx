@@ -23,11 +23,12 @@ export const overridesInput = (props: IDummyProps, noDataAriaProps): InputOverri
 
   return {
     Root: {
-      style: ({ $isFocused, $error, $positive }: any) => {
+      style: ({ $isFocused, $error, $positive }) => {
         return {
           ...InputBaseFontStyle(props),
           ...InputBaseStyle(props, $isFocused),
-          ...InputEpoCustoms($isFocused, $error, $positive, false, props),
+          ...InputEpoCustoms($isFocused, $error, $positive, !!props.warning, props),
+          backgroundColor: props.readOnly ? 'var(--epods--color-bg-input-readonly)' : 'transparent',
         };
       },
       props: {

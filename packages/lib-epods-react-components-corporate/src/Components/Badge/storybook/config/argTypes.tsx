@@ -1,43 +1,11 @@
-import React from 'react';
-import { themeColoursArray } from '../../../../../../lib-epods-react-components/src/Utilities/Storybook/_helpers';
-
 export const argTypes = {
   theme: {
     description: 'Defines the variant of the component',
     table: { category: 'Theme and layout' },
     control: {
       type: 'select',
-      options: [
-        'blue',
-        'green',
-        'red',
-        'grey',
-        'default',
-        'lightindigo',
-        'lightpurple',
-        'lightblue',
-        'lightneutral',
-        'lightamber',
-        'outline',
-      ],
+      options: ['light', 'dark', 'info', 'warning', 'error', 'success'],
     },
-  },
-  size: {
-    description: 'Defines the size of the component based on a list of presets',
-    table: { category: 'Theme and layout' },
-    control: {
-      type: 'select',
-      options: ['default', 'compact'],
-    },
-    defaultValue: 'default',
-  },
-  disabled: {
-    description: '',
-    table: {
-      disable: true,
-      category: 'Theme and layout',
-    },
-    control: { type: 'boolean' },
   },
   children: {
     description: 'Content of the badge',
@@ -45,100 +13,50 @@ export const argTypes = {
       category: 'Content',
     },
     control: { type: 'text' },
+    defaultValue: ''
+  },
+  size: {
+    table: { disable: true },
+    defaultValue: 'default',
+  },
+  isNotification: {
+    table: { disable: true },
+  },
+  disabled: {
+    table: { disable: true },
   },
   backgroundColor: {
-    description: 'Background color of the badge',
-    table: { category: 'Theme options' },
-    control: {
-      type: 'select',
-      options: themeColoursArray,
-    },
+    table: { disable: true },
   },
   disabledBackgroundColor: {
-    description: 'Disabled background color of the badge',
-    table: {
-      disable: true,
-      category: 'Theme options',
-    },
-    control: {
-      type: 'select',
-      options: themeColoursArray,
-    },
+    table: { disable: true },
   },
   textColor: {
-    description: 'Text color of the badge',
-    table: { category: 'Theme options' },
-    control: {
-      type: 'select',
-      options: themeColoursArray,
-    },
+    table: { disable: true },
   },
   disabledTextColor: {
-    description: 'Disabled text color of the badge',
-    table: {
-      disable: true,
-      category: 'Theme options',
-    },
-    control: {
-      type: 'select',
-      options: themeColoursArray,
-    },
+    table: { disable: true },
   },
   borderColor: {
-    description: 'Border color of the badge',
-    table: { category: 'Theme options' },
-    control: {
-      type: 'select',
-      options: themeColoursArray,
-    },
+    table: { disable: true },
   },
   disabledBorderColor: {
-    description: 'Disabled border color of the badge',
-    table: {
-      disable: true,
-      category: 'Theme options',
-    },
-    control: {
-      type: 'select',
-      options: themeColoursArray,
-    },
+    table: { disable: true },
   },
   borderWidth: {
-    description: 'Border width of the badge',
-    table: { category: 'Theme options' },
+    table: { disable: true },
   },
   borderRadius: {
-    description: 'Border radius of the badge',
-    table: { category: 'Theme options' },
-    control: {
-      type: 'select',
-      options: ['square', 'rounded', 'rounded-sm', 'rounded-lg'],
-    },
+    table: { disable: true },
   },
   borderStyle: {
-    description: 'Border style of the badge',
-    table: { category: 'Theme options' },
-    control: {
-      type: 'select',
-      options: ['solid', 'dashed', 'dotted'],
-    },
+    table: { disable: true },
   },
   fontSize: {
-    description: 'Font size of the badge',
-    table: { category: 'Theme options' },
-    control: {
-      type: 'select',
-      options: ['compact', 'default'],
-    },
+    table: { disable: true },
   },
   fontWeight: {
-    description: 'Font weight of the badge',
-    table: { category: 'Theme options' },
-    control: {
-      type: 'select',
-      options: ['regular', 'semibold', 'bold'],
-    },
-    defaultValue: 'regular',
+    table: { disable: true },
   },
   ariaLabel: { table: { disable: true } },
   id: { table: { disable: true } },

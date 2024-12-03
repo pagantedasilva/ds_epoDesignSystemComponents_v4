@@ -164,8 +164,8 @@ export const TabItemStyles = ({
           : 'transparent',
       color: !phantom ? 'var(--epods--color-text-secondary)' : 'var(--epods--color-bluegrey-900)',
     },
-    paddingLeft: theme.sizing.scale300,
-    paddingRight: theme.sizing.scale300,
+    paddingLeft: 'var(--epods--space-inset-s)',
+    paddingRight: 'var(--epods--space-inset-s)',
     zIndex: isTabEditing ? '1' : undefined,
     ':after': {
       content: '""',

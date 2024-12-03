@@ -23,8 +23,10 @@ export const overrides = (props: ISmartProps, HTMLAttrs: any) => {
       },
     },
     BarProgress: {
-      style: ({ $theme }: any) => {
-        const barColor = props.barcolor ? { background: props.barcolor } : { backgroundColor: $theme.colors.primary };
+      style: () => {
+        const barColor = props.barcolor
+          ? { background: props.barcolor }
+          : { backgroundColor: 'var(--epods--color-bg-primary)' };
 
         let barSize =
           props.size === 'large' ? barProgressLargeStyle(props.value, props.showLabel, props.outsideLabel) : {};

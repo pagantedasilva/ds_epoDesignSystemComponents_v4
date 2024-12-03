@@ -15,19 +15,3 @@ export const Calendar = {
   calendarDayBackgroundSelectedHighlighted: 'var(--epods--calendar-day-background-selected-highlighted)',
   calendarDayForegroundSelectedHighlighted: 'var(--epods--calendar-day-foreground-selected-highlighted)',
 };
-
-export const CustomCalendar = {
-  dayWidth: 'var(--epods--calendar-day-width)',
-  dayHeight: 'var(--epods--calendar-day-height)',
-
-  marginTop: 'var(--epods--calendar-day-margin-top)',
-  marginBottom: 'var(--epods--calendar-day-margin-bottom)',
-
-  containerPaddingTop: 'var(--epods--calendar-container-padding-top)',
-  containerPaddingBottom: 'var(--epods--calendar-container-padding-bottom)',
-  containerPaddingHorizontal: 'var(--epods--calendar-container-padding-horizontal)',
-
-  weekPaddingBottom: 'var(--epods--calendar-week-padding-bottom)',
-
-  calendarHeaderBackground: 'var(--epods--calendar-header-background)',
-};
