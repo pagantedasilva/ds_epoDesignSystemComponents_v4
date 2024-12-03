@@ -4,7 +4,7 @@ import { NavigationItemType } from '../NavigationItem/types';
 export type NavigationPanelProps = {
   isInitiallyCollapsed?: boolean;
   isMenuOpenOrExpanded: boolean;
-  toggleMenu: (e) => void;
+  toggleMenu: (menuOpenOrClose: boolean) => void;
   navigation?: NavigationItemType[];
   navigationUtilitiesList?: UtilitiesListItem[];
   navigationUtilitiesContent?: UtilitiesContent[];

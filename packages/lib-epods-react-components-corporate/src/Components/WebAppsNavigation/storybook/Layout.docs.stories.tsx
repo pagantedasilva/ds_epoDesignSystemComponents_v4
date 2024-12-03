@@ -1,9 +1,8 @@
-import React, { useRef, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { WebAppsNavigation } from '../index';
 import { navigation } from './navigation';
 
 import { SearchButton, WebAppsHeader } from '../../WebAppsHeader';
-import { argTypes } from '../../WebAppsHeader/storybook/config/argTypes';
 import { WebAppsHeaderProps } from '../../WebAppsHeader/types';
 import { HeaderUtilitiesSection } from './utilities/headerUtilitiesSection';
 import { LanguageType, languages } from './utilities/languages/languages';
@@ -14,6 +13,7 @@ import { AppType, apps } from './utilities/apps/apps';
 import { AppSelector } from './utilities/apps/appSelector';
 import { FooterMinimal } from '../../Footer/storybook/assets/Footer';
 import { useStyletron } from '../../../Themes';
+import { argTypes } from './config/argTypes';
 
 export default {
   title: 'Navigation/WebAppsNavigation',
@@ -29,6 +29,12 @@ export const Layout = ({ ...args }: WebAppsHeaderProps) => {
   const [selectedLanguage, setSelectedLanguage] = useState<LanguageType>(languages[0]);
   const [selectedUserAction, setSelectedUserAction] = useState<UserActionType>(userActions[0]);
   const [selectedApp, setSelectedApp] = useState<AppType>(userActions[0]);
+
+  const { isInitiallyCollapsed, isMenuOpenOrExpanded: isArgsOpenOrExpanded } = args;
+
+  useEffect(() => {
+    setIsMenuOpenOrExpanded(isArgsOpenOrExpanded);
+  }, [isArgsOpenOrExpanded]);
 
   const [css] = useStyletron();
 
@@ -115,6 +121,7 @@ export const Layout = ({ ...args }: WebAppsHeaderProps) => {
               ),
             },
           ]}
+          isInitiallyCollapsed={isInitiallyCollapsed}
         />
         <div className="w-100 h-100 m-s d-flex flex-column" style={{ gap: '16px' }}>
           <div className="justify-content-center rounded-lg bg-info d-flex align-center p-xl w-100">Test content</div>
