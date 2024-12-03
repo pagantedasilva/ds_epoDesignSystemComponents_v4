@@ -144,7 +144,7 @@ export const PanelContainerStyles = ({
         ..._shadow,
         ...roundersDefinition,
         ...themeDefinition,
-        backgroundColor: 'var(--epods--color-bg-second-elevation)',
+        backgroundColor: 'transparent',
       };
     },
   };
