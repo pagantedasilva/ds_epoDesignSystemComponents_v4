@@ -2,7 +2,6 @@ import React from 'react';
 import { Avatar } from '../index';
 import { AvatarProps } from '../types';
 import { argTypes } from './config/argTypes';
-import { MIcon } from '@epo/epods-react-components/lib/Components/Icon';
 
 export default {
   title: 'Information/Avatar',
