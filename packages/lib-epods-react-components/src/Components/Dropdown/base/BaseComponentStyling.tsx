@@ -23,7 +23,7 @@ export const BaseComponentStyling = (props: any) => ({
   },
   /* BORDER AND COLORS */
   ControlContainer: {
-    style: ({ $isFocused, $error, $theme, $disabled, $positive }: any) => {
+    style: ({ $isFocused, $error, $disabled, $positive }: any) => {
       const { readOnly = false } = props;
 
       return {
@@ -56,7 +56,7 @@ export const BaseComponentStyling = (props: any) => ({
     },
   },
   ValueContainer: {
-    style: ({ $theme }: any) => {
+    style: () => {
       return {
         cursor: props.preset === 'multi' ? 'pointer' : undefined,
         ...valueContainerInputBadge(props),

@@ -119,7 +119,6 @@ describe('Breadcrumbs component', () => {
     render(<BreadcrumbsWithTheme />);
     expect(screen.getByLabelText('Homepage')).toBeInTheDocument();
   });
-  // TODO: review (Warning: React does not recognize the `collapsePopover` prop on a DOM element.)
   test('should render with collapse popover', async () => {
     const BreadcrumbsWithTheme = wrappedWithTheme(<Breadcrumbs items={values} collapsePopover={true} collapse />);
     render(<BreadcrumbsWithTheme />);

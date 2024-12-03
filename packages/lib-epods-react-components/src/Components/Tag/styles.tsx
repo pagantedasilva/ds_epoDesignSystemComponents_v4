@@ -95,15 +95,15 @@ export const tagDefaultStyles = (props: IDummyProps, size: keyof typeof TSize): 
   };
 };
 
-export const tagOutlinedStyles = (props: IDummyProps, $theme: typeof Theme): StyleObject => {
+export const tagOutlinedStyles = (props: IDummyProps): StyleObject => {
   const { theme } = props;
 
   return {
     ...borderWidth('1px'),
     ...borderColor(
       props.disabled
-        ? 'white' //$theme.tag.tagOutlineBorderDisabledColor
-        : props.customColor || $theme.tag.tagOutlineTextColor
+        ? 'white' //'var(--epods--color-text-tag-outline-disabled)'
+        : props.customColor || 'var(--epods--color-text-tag-outline)'
     ),
     backgroundColor: props.disabled ? getDisabledBackgroundColor(theme) : props.customColor || backgroundColors[theme],
   };
@@ -155,7 +155,7 @@ export const tagActionStyles = (props: IDummyProps, $isFocused: boolean, size: k
   };
 };
 
-export const tagTextStyles = (props: IDummyProps, $theme: typeof Theme, size: keyof typeof TSize): StyleObject => {
+export const tagTextStyles = (props: IDummyProps, size: keyof typeof TSize): StyleObject => {
   const { theme } = props;
 
   return {

@@ -14,10 +14,10 @@ const tooltipBaseStyle = (props: any) => {
     maxWidth: '600px',
     fontFamily: 'var(--epods--font-base)',
     ...paddingSize(
-      'var(--epods--space-inset-xs)', //$theme.tooltip.tooltipPaddingTopBottom,
-      'var(--epods--space-inset-s)', //$theme.tooltip.tooltipPaddingLeftRight,
-      'var(--epods--space-inset-xs)', //$theme.tooltip.tooltipPaddingTopBottom,
-      'var(--epods--space-inset-s)' //$theme.tooltip.tooltipPaddingLeftRight,
+      'var(--epods--space-inset-xs)',
+      'var(--epods--space-inset-s)', 
+      'var(--epods--space-inset-xs)',
+      'var(--epods--space-inset-s)' 
     ),
     fontSize: 'var(--epods--tooltip-' + size + '-font-size)',
     lineHeight: 'var(--epods--tooltip-' + size + '-line-height)',
