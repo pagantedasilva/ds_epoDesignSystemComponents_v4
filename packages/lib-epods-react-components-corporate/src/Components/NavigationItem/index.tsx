@@ -24,7 +24,7 @@ export const NavigationItem = React.forwardRef<HTMLButtonElement, NavigationItem
       aria-label={typeof children === 'string' ? children : undefined}
       aria-current={isActive}
       aria-expanded={isExpanded}
-      onClick={() => handleClick(item)}
+      onClick={() => handleClick?.(item)}
       ref={ref}
     >
       <div className={useCss(!isCard ? navigationItemStyles : navigationCardStyles)}>

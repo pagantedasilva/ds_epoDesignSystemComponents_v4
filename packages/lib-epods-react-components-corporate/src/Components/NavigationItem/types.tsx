@@ -7,7 +7,7 @@ export type NavigationItemProps = {
   hasChevron?: boolean;
   isActive?: boolean;
   theme?: 'primary' | 'secondary';
-  handleClick?: any;
+  handleClick?: (item?: NavigationItemType | NavigationItemType[]) => void;
   item?: NavigationItemType | NavigationItemType[];
   level?: number;
   isCard?: boolean;

@@ -31,12 +31,16 @@ export default {
 };
 
 export const Back = ({ ...args }: NavigationItemProps) => {
-  const { isExpanded, isActive } = args;
+  const { isExpanded } = args;
 
   const [css]: any = useStyletron();
 
   return (
-    <div className={css({ backgroundColor: 'var(--epods--color-corporate-cool-grey-29)' })}>
+    <div
+      className={css({
+        backgroundColor: 'var(--epods--color-corporate-cool-grey-29)',
+      })}
+    >
       <NavigationItem isExpanded={isExpanded} icon="arrow_back" theme="secondary">
         Back
       </NavigationItem>
