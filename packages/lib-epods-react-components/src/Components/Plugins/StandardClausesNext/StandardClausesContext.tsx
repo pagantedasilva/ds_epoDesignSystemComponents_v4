@@ -133,7 +133,7 @@ export const StandardClausesContent = ({
             </Button>
             <div>
               <Button className="mr-s" onClick={handleSaveText} theme="secondary" disabled={!text}>
-                Insert clause
+                Insert
               </Button>
               <Button
                 id="standard-clause-insertBtn"
@@ -143,7 +143,7 @@ export const StandardClausesContent = ({
                 }}
                 disabled={!text}
               >
-                Insert clause and close
+                Insert and close
               </Button>
             </div>
           </div>

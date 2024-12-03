@@ -73,8 +73,8 @@ describe('Standard clauses plugin', () => {
   test('insert button disabled if no option is selected', () => {
     render(<StandardClausesNext handleClose={mockHandleClose} handleSave={mockHandleSave} />);
     fireEvent.click(screen.getByTestId('open-sc-dialog'));
-    const insertButton: HTMLButtonElement = screen.getByText('Insert clause');
-    const insertAndCloseButton: HTMLButtonElement = screen.getByText('Insert clause and close');
+    const insertButton: HTMLButtonElement = screen.getByText('Insert');
+    const insertAndCloseButton: HTMLButtonElement = screen.getByText('Insert and close');
     expect(insertButton).toBeDisabled();
     expect(insertAndCloseButton).toBeDisabled();
     fireEvent.click(insertButton);
@@ -87,7 +87,7 @@ describe('Standard clauses plugin', () => {
     // Selecting 'Quality of documents' -> 'Typeface'
     fireEvent.click(screen.getByText('Quality of documents'));
     fireEvent.click(screen.getByText('Typeface'));
-    fireEvent.click(screen.getByText('Insert clause'));
+    fireEvent.click(screen.getByText('Insert'));
     expect(mockHandleSave).toHaveBeenCalledTimes(1);
     expect(mockHandleSave).toHaveBeenCalledWith(
       expect.stringContaining('The examination as to formal requirements has revealed that')
