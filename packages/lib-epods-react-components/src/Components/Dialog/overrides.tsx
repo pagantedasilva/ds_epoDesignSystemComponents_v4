@@ -45,7 +45,6 @@ export const overrides = (props: ISmartProps, setNodeRef, dragStyles = {}) => {
       props: {},
       component: ({ onClick }) => {
         return !props.hideHeader ? (
-          // TODO: REVIEW onHover issue (Warning: Unknown event handler property `onHover`. It will be ignored.)
           <CloseIconComponent
             size="large"
             tabIndex={props.isDraggable ? 1 : 0} // Needs 1 or it is not focusable with draggable header

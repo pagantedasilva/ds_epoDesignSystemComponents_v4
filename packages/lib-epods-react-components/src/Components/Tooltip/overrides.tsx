@@ -16,7 +16,7 @@ export const overrides = (props: TooltipProps) => ({
   Inner: {
     props: {
       id: props.id,
-      onHover: (e: any) => {
+      onMouseEnter: (e: any) => {
         e.stopPropagation();
       },
     },
