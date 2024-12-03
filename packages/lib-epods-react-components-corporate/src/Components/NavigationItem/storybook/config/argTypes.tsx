@@ -1,6 +1,3 @@
-// theme: primary, secondary (para el back)
-// quitar isBack (se hace lo mismo con secondary y customizando label e icono()
-
 export const argTypes = {
   isExpanded: {
     description: 'Is expanded',

@@ -12,7 +12,7 @@ export default {
 };
 
 export const Primary = ({ ...args }: NavigationItemProps) => {
-  const { isExpanded, icon, badge, hasChevron, isActive, children } = args;
+  const { isExpanded, icon, badge, hasChevron, children } = args;
 
   const [activeButtons, setActiveButtons] = React.useState({
     '1': false,
@@ -23,7 +23,6 @@ export const Primary = ({ ...args }: NavigationItemProps) => {
   const [css]: any = useStyletron();
 
   const handleItemClick = (index: number) => () => {
-    console.log('click', index);
     setActiveButtons({ ...activeButtons, [index]: !activeButtons[index] });
   };
 

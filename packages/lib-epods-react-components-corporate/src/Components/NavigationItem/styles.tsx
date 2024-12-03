@@ -4,12 +4,10 @@ export const navigationItemWrapperStyles = (isExpanded, isActive, theme, isCard)
   return {
     cursor: 'pointer',
     display: 'flex',
-    // justifyContent: 'space-between',
     justifyContent: isCard ? 'center' : 'space-between',
     alignItems: 'center',
-    //width: !isExpanded ? 'var(--epods--space-inset-xl)' : '100%',
     width: '100%',
-    minWidth: '48px', //TODO: crear vble propia, no usar de espaciados que son para margenes y paddings
+    minWidth: '48px',
     minHeight: '48px',
     color: 'var(--epods--color-corporate-neutral-white)',
     borderRadius: 'var(--epods--border-radius)',

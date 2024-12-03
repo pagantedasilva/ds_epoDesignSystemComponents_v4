@@ -11,13 +11,12 @@ export default {
 };
 
 export const Secondary = ({ ...args }: NavigationItemProps) => {
-  const { isExpanded, icon, badge, hasChevron, isActive, children } = args;
+  const { icon, badge, hasChevron, isActive, children } = args;
 
   const [css]: any = useStyletron();
 
   return (
     <div className={css({ backgroundColor: 'var(--epods--color-corporate-cool-grey-29)' })}>
-      
       <NavigationItem isExpanded={true} icon="arrow_back" theme="secondary">
         Back
       </NavigationItem>
