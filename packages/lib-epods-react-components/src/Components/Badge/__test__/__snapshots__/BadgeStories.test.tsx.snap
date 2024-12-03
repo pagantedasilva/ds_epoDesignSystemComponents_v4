@@ -25,7 +25,7 @@ exports[`Badge component story tests Snapshot render Themes successfully 1`] = `
         green
       </p>
       <span
-        class=" mr-l mb-m"
+        class="mr-l mb-m "
         data-epo="epo-badge-40x"
       >
         <div>
@@ -40,7 +40,7 @@ exports[`Badge component story tests Snapshot render Themes successfully 1`] = `
         red
       </p>
       <span
-        class=" mr-l mb-m"
+        class="mr-l mb-m "
         data-epo="epo-badge-40x"
       >
         <div>
@@ -55,7 +55,7 @@ exports[`Badge component story tests Snapshot render Themes successfully 1`] = `
         blue
       </p>
       <span
-        class=" mr-l mb-m"
+        class="mr-l mb-m "
         data-epo="epo-badge-40x"
       >
         <div>
@@ -70,7 +70,7 @@ exports[`Badge component story tests Snapshot render Themes successfully 1`] = `
         grey
       </p>
       <span
-        class=" mr-l mb-m"
+        class="mr-l mb-m "
         data-epo="epo-badge-40x"
       >
         <div>
@@ -85,7 +85,7 @@ exports[`Badge component story tests Snapshot render Themes successfully 1`] = `
         default
       </p>
       <span
-        class=" mr-l mb-m"
+        class="mr-l mb-m "
         data-epo="epo-badge-40x"
       >
         <div>
@@ -100,7 +100,7 @@ exports[`Badge component story tests Snapshot render Themes successfully 1`] = `
         lightindigo
       </p>
       <span
-        class=" mr-l mb-m"
+        class="mr-l mb-m "
         data-epo="epo-badge-40x"
       >
         <div>
@@ -115,7 +115,7 @@ exports[`Badge component story tests Snapshot render Themes successfully 1`] = `
         lightpurple
       </p>
       <span
-        class=" mr-l mb-m"
+        class="mr-l mb-m "
         data-epo="epo-badge-40x"
       >
         <div>
@@ -130,7 +130,7 @@ exports[`Badge component story tests Snapshot render Themes successfully 1`] = `
         lightblue
       </p>
       <span
-        class=" mr-l mb-m"
+        class="mr-l mb-m "
         data-epo="epo-badge-40x"
       >
         <div>
@@ -145,7 +145,7 @@ exports[`Badge component story tests Snapshot render Themes successfully 1`] = `
         lightneutral
       </p>
       <span
-        class=" mr-l mb-m"
+        class="mr-l mb-m "
         data-epo="epo-badge-40x"
       >
         <div>
@@ -160,7 +160,7 @@ exports[`Badge component story tests Snapshot render Themes successfully 1`] = `
         lightamber
       </p>
       <span
-        class=" mr-l mb-m"
+        class="mr-l mb-m "
         data-epo="epo-badge-40x"
       >
         <div>
@@ -175,7 +175,7 @@ exports[`Badge component story tests Snapshot render Themes successfully 1`] = `
         outline
       </p>
       <span
-        class=" mr-l mb-m"
+        class="mr-l mb-m "
         data-epo="epo-badge-40x"
       >
         <div>
