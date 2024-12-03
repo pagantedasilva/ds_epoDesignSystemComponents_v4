@@ -34,7 +34,7 @@ export const ToggleCircleStyles = ({ $theme, $error, $checked, $isHovered }, siz
   width: `var(--epods--${size}-toggle-circle-width)`,
   height: `var(--epods--${size}-toggle-circle-height)`,
   backgroundColor: $theme.toggle.toggleCircleBackground,
-  ...borderWidth($error && !$checked ? '1px' : '0'),
+  ...borderWidth($error && !$checked ? 'var(--epods--toggle-circle-error-border-width)' : '0'),
   ...borderStyle('solid'),
   ...borderColor($isHovered ? $theme.toggle.toggleTrackErrorHoverBorder : $theme.toggle.toggleTrackErrorBorder),
   ...marginSize('0px !important', '0px !important', '0px !important', '0px !important'),
@@ -73,11 +73,14 @@ export const ToggleTrack = (
   if ($error) {
     result = {
       ...result,
-      ...borderWidth('1px'),
+      ...borderWidth('var(--epods--toggle-track-error-border-width)'),
       ...borderStyle('solid'),
       ...borderColor($theme.toggle.toggleTrackErrorBorder),
       // override focusRing color
       '--epods--color-bg-primary': $theme.toggle.toggleTrackErrorBorder,
+      outline: 'var(--epods--toggle-track-error-outline-width) var(--epods--color-bg-toggle-error) solid',
+      outlineOffset: '-1px',
+      ...(!$checked ? { boxShadow: '0 0 0 1px var(--epods--color-bg-toggle-error)' } : {}),
     };
 
     if ($isHovered) {
@@ -168,11 +171,11 @@ export const ToggleInnerLabelStyles = ({ $checked }, props: ISmartCustomProps): 
       };
 };
 
-export const ToggleLabelStyles = ({ $theme }): StyleObject => ({
+export const ToggleLabelStyles = ({ $theme, $disabled }): StyleObject => ({
   ...marginSize('0', '0', '0', '0'),
   ...paddingSize('0', '0', '0', '0'),
   lineHeight: $theme.radio.labelHeight, // TODO: Need to review the CSS framework, it shod be 24px when fontsize is 16px
   fontFamily: 'var(--epods--font-base)',
-  fontSize: $theme.radio.labelSize,
-  color: 'var(--epods--color-text-primary)',
+  fontSize: 'var(--epods--default-toggle-font-size)',
+  color: $disabled ? 'var(--epods--toggle-label-color-disabled)' : 'var(--epods--toggle-label-color)',
 });

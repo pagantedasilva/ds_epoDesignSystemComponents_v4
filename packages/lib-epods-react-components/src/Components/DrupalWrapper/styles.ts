@@ -17,6 +17,9 @@ export const SIDEBAR_BASE_STYLES: StyleObject = {
 export const ACTIVE_LINK: StyleObject = {
   borderRight: '5px solid #066ae3',
   background: 'linear-gradient(0deg, #E3F2FD, #E3F2FD), linear-gradient(0deg, #CFD8DC, #CFD8DC) !important',
+};
+
+export const NO_OVERFLOW: StyleObject = {
   maxWidth: '100%',
   textOverflow: 'ellipsis',
   overflow: 'hidden',

@@ -1,6 +1,6 @@
 import { PLACEMENT } from 'baseui/popover';
-import React from 'react';
-import { useUID } from 'react-uid';
+import React, { useId } from 'react';
+// import { useUID } from 'react-uid';
 import useOnClickOutside from '../../Utilities/hooks/useOnClickOutside';
 import { Popover } from '../Popover';
 import { SidebarMenuItemProps } from './types';
@@ -8,7 +8,7 @@ import { SidebarItem } from './viewSidebarItem';
 
 export const SidebarMenuItem = (props: SidebarMenuItemProps) => {
   const { id, isCollapsible = true, subItems, callToClose, popoverPlacement = PLACEMENT.rightTop } = props;
-  const menuId = useUID();
+  const menuId = useId();
   const [isOpened, setIsOpened] = React.useState(false);
   const [isFocused, setIsFocused] = React.useState<any>(null);
 
