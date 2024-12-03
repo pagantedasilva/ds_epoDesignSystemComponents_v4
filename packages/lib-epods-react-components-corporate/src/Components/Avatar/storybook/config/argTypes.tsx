@@ -43,38 +43,39 @@ export const argTypes = {
 
   size: {
     description: 'Defines the size variant of the component',
-    defaultValue: undefined,
     name: <h5 className="m-0 mb-xs">size</h5>,
     table: {
       category: 'Theme',
       disable: false,
       type: {
-       // summary: 'mini | compact | default | large | x-large',
-        summary: 'compact | default | large',
+        summary: 'small | normal | large',
       },
-      control: { type: 'select', options: ['small', 'normal', 'large'] },
+      
       defaultValue: {
         summary: 'default',
       },
     },
-    control: { type: 'text' },
+    control: { type: 'select', options: ['small', 'normal', 'large'] },
+    defaultValue: 'normal',
   },
- /*  shape: {
-    description: 'Defines the shape variant of the component',
-    name: <h5 className="m-0 mb-xs">shape</h5>,
+  icon: {
+    description: 'Defines if is shown as an icon',
+    name: <h5 className="m-0 mb-xs">icon</h5>,
     table: {
-      category: 'Theme',
+      category: 'Content',
       disable: false,
       type: {
-        summary: 'square | circle',
+        summary: 'true |false',
       },
+      
       defaultValue: {
-        summary: 'circle',
+        summary: 'false',
       },
     },
-    control: { type: 'select', options: ['square', 'circle'] },
-    defaultValue: 'circle',
-  }, */
+    control: { type: 'select', options: [true, false] },
+    defaultValue: 'normal',
+  },
+
   // -----------------------------------
   id: { table: { disable: true } },
   key: { table: { disable: true } },
@@ -84,7 +85,6 @@ export const argTypes = {
   'root-role': { table: { disable: true } },
   'root-tabindex': { table: { disable: true } },
   'root-props': { table: { disable: true } },
-  // name: { table: { disable: true } },
   tabIndex: { table: { disable: true } },
   'input-props': { table: { disable: true } },
   story: { table: { disable: true }, hide: true },

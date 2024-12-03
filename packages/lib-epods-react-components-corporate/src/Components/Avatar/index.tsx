@@ -2,18 +2,23 @@ import React from 'react';
 
 import { Avatar as BaseAvatar } from '@epo/epods-react-components/lib/Components/Avatar';
 import { AvatarProps } from './types';
+import { MIcon } from '@epo/epods-react-components/lib/Components/Icon';
 
 export const Avatar = React.forwardRef((props: AvatarProps, ref) => {
   const { children, shape, name = '', size, icon, src, ...rest } = props;
 
   let baseSizeProp = 'default';
+  let iconSizeProp = 'medium';
 
   if (size === 'small') {
-    baseSizeProp = 'compact';
+    baseSizeProp = 'mini';
+    iconSizeProp = 'var(--epods--avatar-min-icon-size)';
   } else if (size === 'normal') {
     baseSizeProp = 'default';
+    iconSizeProp = 'var(--epods--avatar-default-icon-size)';
   } else if (size === 'large') {
     baseSizeProp = 'large';
+    iconSizeProp = 'var(--epods--avatar-large-icon-size)';
   }
 
   return (
@@ -27,22 +32,26 @@ export const Avatar = React.forwardRef((props: AvatarProps, ref) => {
         Avatar: {
           style: { ...(shape === 'circle' && { borderRadius: '50%' }) },
           component: () => {
-            if (icon) {
-              return <div className='d-flex align-items-center justify-content-center w-100 h-100' style={{
-                borderRadius: '50%',
-                backgroundColor: '#f0f0f0',
-                fontSize: '0.8em',
-                fontWeight: 'bold',
-                color: '#666',
-              }}>{icon}</div>;
+            if (icon && icon === true) {
+              return (
+                <div
+                  className="d-flex align-items-center justify-content-center w-100 h-100 rounded-circle"
+                  style={{
+                    backgroundColor: 'var(--epods--color-bg-tertiary)',
+                  }}
+                >
+                  {<MIcon icon="person" size={iconSizeProp} color={'var(--epods--color-bg-secondary-active)'} />}
+                </div>
+              );
             } else if (src) {
-              return <img src={src} alt={name} style={{ width: '100%', height: '100%', borderRadius: '50%' }} />;
-            }
+              return <img src={src} alt={name} className='w-100 h-100 rounded-circle' />;
+            } 
           },
         },
+        Initials: {
+          ...(src || icon) && {component: () => <></>}
+        }
       }}
-    >
-      {children}
-    </BaseAvatar>
+    />
   );
 });

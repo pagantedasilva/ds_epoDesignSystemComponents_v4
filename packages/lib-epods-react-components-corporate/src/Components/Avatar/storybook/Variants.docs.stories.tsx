@@ -1,8 +1,6 @@
 import React from 'react';
 import { Avatar } from '../index';
 import { AvatarProps } from '../types';
-import { argTypes } from './config/argTypes';
-import { MIcon } from '@epo/epods-react-components/lib/Components/Icon';
 
 export default {
   title: 'Information/Avatar/Variants',
@@ -13,7 +11,7 @@ export default {
   },
 };
 
-export const Variants = ({ name = 'Jorge Fernandes', size }: AvatarProps) => {
+export const Variants = ({ name = 'Florinel Maierean', size }: AvatarProps) => {
   return (
     <div className="p-m d-flex align-items-center flex-column">
       Image
@@ -24,9 +22,9 @@ export const Variants = ({ name = 'Jorge Fernandes', size }: AvatarProps) => {
       </div>
       Icon
       <div className="p-m d-flex align-items-start gap-s">
-        <Avatar icon={<MIcon icon="person" size="small" />} size="small" shape='circle'></Avatar>
-        <Avatar icon={<MIcon icon="person" size="medium" />} size="normal"></Avatar>
-        <Avatar icon={<MIcon icon="person" size="large" />} size="large"></Avatar>
+        <Avatar icon={true} size="small" shape='circle'></Avatar>
+        <Avatar icon={true} size="normal"></Avatar>
+        <Avatar icon={true} size="large"></Avatar>
       </div>
       Initials
       <div className="p-m d-flex align-items-start gap-s">

@@ -161,12 +161,12 @@ describe('Avatar name variations - with empty name ("")', () => {
 describe('Avatar style variations - with name and size', () => {
   const expectedAttr = {
     backgroundColor: 'var(--epods--avatar-background)',
-    width: 'var(--epods--avartar-x-large-size)',
-    minWidth: 'var(--epods--avartar-x-large-size)',
-    maxWidth: 'var(--epods--avartar-x-large-size)',
-    height: 'var(--epods--avartar-x-large-size)',
-    minHeight: 'var(--epods--avartar-x-large-size)',
-    maxHeight: 'var(--epods--avartar-x-large-size)',
+    width: 'var(--epods--avatar-x-large-size)',
+    minWidth: 'var(--epods--avatar-x-large-size)',
+    maxWidth: 'var(--epods--avatar-x-large-size)',
+    height: 'var(--epods--avatar-x-large-size)',
+    minHeight: 'var(--epods--avatar-x-large-size)',
+    maxHeight: 'var(--epods--avatar-x-large-size)',
     borderBottomLeftRadius: '50%',
     borderBottomRightRadius: '50%',
     borderTopLeftRadius: '50%',
