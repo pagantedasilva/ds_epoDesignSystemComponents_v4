@@ -50,7 +50,6 @@ export const overrides = (props: any, dataAria: any, dataProps: any, theme: type
       },
       component: ({ ...labelProps }) => {
         const [css] = useStyletron();
-        console.log(labelProps);
         return (
           <div className={css({ width: '100%' })}>
             <div {...labelProps} className={css(CheckboxLabel({}, labelProps['$disabled'], props) as any)} />
