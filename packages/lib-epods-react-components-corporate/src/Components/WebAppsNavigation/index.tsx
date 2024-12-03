@@ -5,11 +5,11 @@ import { SecondaryPanel } from './subcomponents/secondaryPanel';
 import { LinkedListItemType, NavigationPanelProps } from './types';
 import { convertToLinkedList, getParent } from './utils';
 import {
-  navigationUtilitiesAndPrimaryPanelWrapper,
-  navigationUtilitiesAndSecondaryPanelWrapper,
-  mainWrapperInSecondaryPanel,
+  primaryPanelWrapper,
+  secondaryPanelWrapper,
+  secondaryPanelSticky,
   navigationWrapper,
-  mainWrapperInPrimaryPanel,
+  primaryPanelSticky,
 } from './styles';
 import { NavigationUtilitiesListComponent } from './subcomponents/utilitiesListMenu';
 import { UtilityPanel } from './subcomponents/utilityPanel';
@@ -174,7 +174,7 @@ export const WebAppsNavigation = React.forwardRef(
     }, [openSubmenu, itemsInPrimary]);
 
     return (
-      <div className={css(navigationWrapper)} ref={innerRef}>
+      <aside className={css(navigationWrapper)} ref={innerRef}>
         {isMobileMenuOpen && (
           <NavigationUtilitiesListComponent
             isExpanded={isExpanded}
@@ -184,10 +184,10 @@ export const WebAppsNavigation = React.forwardRef(
           />
         )}
         <div className="position-relative w-100 h-100">
-          <aside className="d-flex position-relative h-100">
-            <div className={css(navigationUtilitiesAndPrimaryPanelWrapper(isMenuOpenOrExpanded))}>
+          <div className="d-flex position-relative h-100">
+            <div className={css(primaryPanelWrapper(isMenuOpenOrExpanded))}>
               {(!isMobile || (isMobile && isMobileMenuOpen && openSubmenu.length === 0 && selectedUtility == '')) && (
-                <div role="menu" aria-orientation="vertical" className={css(mainWrapperInPrimaryPanel)}>
+                <div role="menu" aria-orientation="vertical" className={css(primaryPanelSticky)}>
                   <PrimaryPanel
                     isExpanded={isExpanded}
                     navigationTree={itemsInPrimary}
@@ -196,17 +196,13 @@ export const WebAppsNavigation = React.forwardRef(
                 </div>
               )}
             </div>
-          </aside>
+          </div>
 
-          <main
-            className={css(
-              navigationUtilitiesAndSecondaryPanelWrapper(openSubmenu.length > 0 || selectedUtility != '')
-            )}
-          >
-            <div className={css(mainWrapperInSecondaryPanel)}>
+          <div className={css(secondaryPanelWrapper(openSubmenu.length > 0 || selectedUtility != ''))}>
+            <div className={css(secondaryPanelSticky)}>
               <div className={css({ padding: 'var(--epods--space-inset-s)' })}>
                 {selectedUtility == '' && (
-                  <div className={`${css(mainWrapperInSecondaryPanel)}`}>
+                  <div className={css(secondaryPanelSticky)}>
                     <SecondaryPanel
                       submenu={openSubmenu}
                       handleItemClick={handleItemClick}
@@ -225,9 +221,9 @@ export const WebAppsNavigation = React.forwardRef(
                 )}
               </div>
             </div>
-          </main>
+          </div>
         </div>
-      </div>
+      </aside>
     );
   }
 );

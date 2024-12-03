@@ -1,6 +1,6 @@
 import { StyleObject } from '@epo/epods-react-components';
 
-export const navigationItemWrapperStyles = (isExpanded, isActive, theme, isCard) => {
+export const navigationItemWrapperStyles = (isActive, theme, isCard) => {
   return {
     cursor: 'pointer',
     display: 'flex',
@@ -9,7 +9,7 @@ export const navigationItemWrapperStyles = (isExpanded, isActive, theme, isCard)
     width: '100%',
     minWidth: '48px',
     minHeight: '48px',
-    color: 'var(--epods--color-corporate-neutral-white)',
+    color: 'var(--epods--color-text-button)',
     borderRadius: 'var(--epods--border-radius)',
     borderWidth: '0',
     paddingTop: 'var(--epods--space-inset-s)',
@@ -19,10 +19,10 @@ export const navigationItemWrapperStyles = (isExpanded, isActive, theme, isCard)
     backgroundColor: isActive
       ? 'var(--epods--color-corporate-red)'
       : theme == 'secondary'
-        ? 'var(--epods--color-corporate-cool-grey-35)'
+        ? 'var(--epods--color-bg-secondary-hover)'
         : 'transparent',
     ':hover': {
-      backgroundColor: !isActive ? 'var(--epods--color-corporate-cool-grey-35)' : 'var(--epods--color-corporate-red)',
+      backgroundColor: !isActive ? 'var(--epods--color-bg-secondary-hover)' : 'var(--epods--color-corporate-red)',
     },
     overflow: 'hidden',
     ':focus': {
@@ -49,7 +49,7 @@ export const navigationCardStyles: StyleObject = {
 export const navigationItemTextStyles = (isExpanded) => {
   return {
     fontSize: '15px',
-    lineHeight: '22.5px',
+    lineHeight: '22px',
     opacity: isExpanded ? 1 : 0,
     transition: 'opacity 1s ease',
   } as StyleObject;

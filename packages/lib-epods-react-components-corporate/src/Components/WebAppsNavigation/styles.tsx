@@ -13,7 +13,7 @@ export const navigationWrapper = {
 
 // ASIDE: (PRIMARY PANEL)
 // -----
-export const navigationUtilitiesAndPrimaryPanelWrapper = (isMenuOpenOrExpanded) => {
+export const primaryPanelWrapper = (isMenuOpenOrExpanded) => {
   return {
     '@media screen and (max-width: 768px)': {
       zIndex: 1000,
@@ -44,17 +44,17 @@ export const navTopUtilitiesStyles = {
     paddingTop: 'var(--epods--space-inset-m)',
     paddingBottom: 'var(--epods--space-inset-m)',
     paddingLeft: 'var(--epods--space-inset-m)',
-    borderBottom: '1px var(--epods--color-corporate-cool-grey-47) solid',
+    borderBottom: '1px var(--epods--color-border-active) solid',
   },
 };
 
 export const navigationUtilitiesMenuButtonStyles = (isActive) => {
   return {
-    backgroundColor: isActive ? 'var(--epods--color-corporate-cool-grey-35) !important' : 'unset',
+    backgroundColor: isActive ? 'var(--epods--color-bg-secondary-hover) !important' : 'unset',
   } as StyleObject;
 };
 
-export const mainWrapperInPrimaryPanel = {
+export const primaryPanelSticky = {
   '@media screen and (max-width: 768px)': {
     width: '100%',
   },
@@ -63,7 +63,7 @@ export const mainWrapperInPrimaryPanel = {
   padding: 'var(--epods--space-inset-xs2)',
 } as StyleObject;
 
-export const mainWrapperInSecondaryPanel = {
+export const secondaryPanelSticky = {
   '@media screen and (max-width: 768px)': {
     width: '100%',
   },
@@ -73,21 +73,21 @@ export const mainWrapperInSecondaryPanel = {
 
 // MAIN: (SECONDARY PANEL)
 // ----
-export const navigationUtilitiesAndSecondaryPanelWrapper = (openSubmenu) => {
+export const secondaryPanelWrapper = (isOpen) => {
   return {
     '@media screen and (max-width: 768px)': {
       zIndex: 1001,
       transition: 'opacity 1s ease, visibility 1s ease',
-      width: openSubmenu ? '100%' : '0px',
+      width: isOpen ? '100%' : '0px',
       left: '0',
     },
 
-    display: openSubmenu ? 'block' : 'none',
+    display: isOpen ? 'block' : 'none',
     backgroundColor: 'var(--epods--color-corporate-cool-grey-29)',
     position: 'absolute',
     top: 0,
     left: '100%',
     height: '100%',
-    width: openSubmenu ? '400px' : '0px',
+    width: isOpen ? '400px' : '0px',
   } as StyleObject;
 };

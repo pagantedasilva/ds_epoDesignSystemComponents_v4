@@ -15,11 +15,11 @@ import { Tooltip } from '../Tooltip';
 export const NavigationItem = React.forwardRef<HTMLButtonElement, NavigationItemProps>((props, ref) => {
   const { isExpanded, children, icon, badge, hasChevron, isActive, theme, handleClick, item, isCard, ...rest } = props;
 
-  const [useCss] = useStyletron();
+  const [css] = useStyletron();
 
   const navigationContent = (
     <button
-      className={useCss(navigationItemWrapperStyles(isExpanded, isActive, theme, isCard))}
+      className={css(navigationItemWrapperStyles(isActive, theme, isCard))}
       {...rest}
       aria-label={typeof children === 'string' ? children : undefined}
       aria-current={isActive}
@@ -27,30 +27,26 @@ export const NavigationItem = React.forwardRef<HTMLButtonElement, NavigationItem
       onClick={() => handleClick?.(item)}
       ref={ref}
     >
-      <div className={useCss(!isCard ? navigationItemStyles : navigationCardStyles)}>
+      <div className={css(!isCard ? navigationItemStyles : navigationCardStyles)}>
         {icon && (badge === '' || badge == undefined) && (
-          <MIcon icon={icon} size="var(--epods--icon-small)" color="var(--epods--color-corporate-neutral-white)" />
+          <MIcon icon={icon} size="var(--epods--icon-small)" color="var(--epods--color-text-button)" />
         )}
         {icon && badge !== '' && badge !== undefined && (
           <CorporateBadgeNotification theme={'error'} hideNotification={isExpanded}>
-            <MIcon icon={icon} size="var(--epods--icon-small)" color="var(--epods--color-corporate-neutral-white)" />
+            <MIcon icon={icon} size="var(--epods--icon-small)" color="var(--epods--color-text-button)" />
           </CorporateBadgeNotification>
         )}
-        {isCard && <div className={`${useCss(navigationItemTextStyles(isExpanded))}`}>{children}</div>}
-        {!isCard && <div className={`text-ellipsis-1 ${useCss(navigationItemTextStyles(isExpanded))}`}>{children}</div>}
+        {isCard && <div className={`${css(navigationItemTextStyles(isExpanded))}`}>{children}</div>}
+        {!isCard && <div className={`text-ellipsis-1 ${css(navigationItemTextStyles(isExpanded))}`}>{children}</div>}
       </div>
       <div className="d-flex align-items-center">
         {isExpanded && badge !== '' && badge !== undefined && (
-          <CorporateBadge theme={'error'} className={useCss(navigationItemBadgeStyles(isExpanded))}>
+          <CorporateBadge theme={'error'} className={css(navigationItemBadgeStyles(isExpanded))}>
             {badge}
           </CorporateBadge>
         )}
         {hasChevron && isExpanded && (
-          <MIcon
-            icon="keyboard_arrow_right"
-            size="var(--epods--icon-small)"
-            color="var(--epods--color-corporate-neutral-white)"
-          />
+          <MIcon icon="keyboard_arrow_right" size="var(--epods--icon-small)" color="var(--epods--color-text-button)" />
         )}
       </div>
     </button>
