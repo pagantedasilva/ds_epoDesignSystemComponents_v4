@@ -60,26 +60,26 @@ const CorporateBadgeStyles = (isNotification) => ({
 
 const notficationStyles = (hideNotification) => {
   const _notification = hideNotification
-  ? {}
-  : {
-    ':after': {
-      content: '" "',
-      backgroundColor: 'var(--epods--color-corporate-error)',
-      width: '6px',
-      height: '6px',
-      position: 'absolute',
-      top: '-6px',
-      right: '-6px',
-      borderRadius: '3px'
-    }
-  }
+    ? {}
+    : {
+        ':after': {
+          content: '" "',
+          backgroundColor: 'var(--epods--color-corporate-error)',
+          width: '6px',
+          height: '6px',
+          position: 'absolute',
+          top: '-6px',
+          right: '-6px',
+          borderRadius: '3px',
+        },
+      };
   return {
     position: 'relative',
     display: 'inline-flex',
     alignItems: 'center',
-    ..._notification
-  } as StyleObject
-}
+    ..._notification,
+  } as StyleObject;
+};
 
 export const CorporateBadge = React.forwardRef((props: CorporateBadgeProps, ref) => {
   const { children, theme = 'light', className, ...rest } = props;
@@ -100,11 +100,13 @@ export const CorporateBadge = React.forwardRef((props: CorporateBadgeProps, ref)
   );
 });
 
-
-export const CorporateBadgeNotification = React.forwardRef((props: CorporateBadgeProps & {hideNotification?: boolean}, ref) => {
+export const CorporateBadgeNotification = React.forwardRef<
+  HTMLDivElement,
+  CorporateBadgeProps & { hideNotification?: boolean }
+>((props: CorporateBadgeProps & { hideNotification?: boolean }, ref) => {
   const { children, theme = 'light', className, hideNotification = false, ...rest } = props;
 
-  const [css] = useStyletron()
+  const [css] = useStyletron();
 
   return (
     <div
@@ -115,5 +117,4 @@ export const CorporateBadgeNotification = React.forwardRef((props: CorporateBadg
       {children}
     </div>
   );
-
-})
+});

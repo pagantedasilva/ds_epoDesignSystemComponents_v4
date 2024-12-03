@@ -50,6 +50,14 @@ export const argTypes = {
     },
     control: { type: 'object' },
   },
+  webAppsHeaderRef: {
+    description: 'Reference to the WebAppsHeader for it to be excluded from the click outside listener',
+    table: {
+      category: 'Theme and layout',
+      type: { summary: 'string' },
+    },
+    control: { type: 'text' },
+  },
   className: {
     description: 'Additional CSS class names for the component',
     table: {

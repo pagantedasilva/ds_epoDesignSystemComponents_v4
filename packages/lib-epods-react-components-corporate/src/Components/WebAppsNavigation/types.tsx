@@ -8,6 +8,7 @@ export type NavigationPanelProps = {
   navigation?: NavigationItemType[];
   navigationUtilitiesList?: UtilitiesListItem[];
   navigationUtilitiesContent?: UtilitiesContent[];
+  webAppsHeaderRef?: React.RefObject<HTMLDivElement>;
 } & React.ComponentPropsWithRef<'div'>;
 
 export type UtilitiesListItem = {

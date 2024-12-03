@@ -11,6 +11,7 @@ import {
 import { CorporateBadge, CorporateBadgeNotification } from '../CorporateBadge';
 import { NavigationItemProps } from './types';
 import { Tooltip } from '../Tooltip';
+import * as meta from '../../meta-data.json';
 
 export const NavigationItem = React.forwardRef<HTMLButtonElement, NavigationItemProps>((props, ref) => {
   const { isExpanded, children, icon, badge, hasChevron, isActive, theme, handleClick, item, isCard, ...rest } = props;
@@ -26,6 +27,8 @@ export const NavigationItem = React.forwardRef<HTMLButtonElement, NavigationItem
       aria-expanded={isExpanded}
       onClick={() => handleClick?.(item)}
       ref={ref}
+      data-epo={`epo-navigationitem-${meta.version}`}
+      {...{ part: `epo-navigationitem-${meta.version}` }}
     >
       <div className={css(!isCard ? navigationItemStyles : navigationCardStyles)}>
         {icon && (badge === '' || badge == undefined) && (
