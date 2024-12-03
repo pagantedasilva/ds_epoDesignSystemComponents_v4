@@ -72,7 +72,6 @@ export const UseFloating = () => {
             disabled={false}
             onChange={(e: any) => {
               setValue(e.target.value);
-              console.log(inputRef);
             }}
           />
         </FormControl>
