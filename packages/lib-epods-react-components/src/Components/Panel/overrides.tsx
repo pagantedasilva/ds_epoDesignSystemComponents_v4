@@ -11,9 +11,9 @@ import { IDummyProps } from './types';
 export const PanelOverrides = (props: IDummyProps) => {
   const HTMLAttrs = getHTMLAttributes(props);
   const headerId = useId();
-  const StyledIconOverrides: StyletronComponent<any, any> = styled('div', ({ $theme }: any) => {
+  const StyledIconOverrides: StyletronComponent<any, any> = styled('div', () => {
     return {
-      marginRight: $theme.panel.panelHeaderIconMarginRight,
+      marginRight: 'var(--epods--panel-header-padding-margin-icon)',
     };
   });
 

@@ -262,7 +262,7 @@ export const DialogFooter = styled('div', () => {
 //     );
 // });
 
-// const DialogHeader = styled('div', ({ $theme }: any) => {
+// const DialogHeader = styled('div', () => {
 //     return {
 //         display: 'flex',
 //         alignItems: 'center',

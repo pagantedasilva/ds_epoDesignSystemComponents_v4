@@ -15,7 +15,6 @@ import { Theme as _Theme } from './themeProvider/ThemeProvider';
 
 import ReactFocusLock from 'react-focus-lock';
 
-//TODO: review // do
 import { Theme as _ITheme } from 'baseui/theme';
 
 export const ColorPalette = _ColorPalette;
@@ -29,7 +28,6 @@ export const BaseProvider = _BaseProvider;
 export const styled = _styled;
 export const LocaleProvider = _LocaleProvider;
 export type ITheme = _ITheme & {
-  // TODO: update the type
   textarea: object;
   input: object;
   button: object;

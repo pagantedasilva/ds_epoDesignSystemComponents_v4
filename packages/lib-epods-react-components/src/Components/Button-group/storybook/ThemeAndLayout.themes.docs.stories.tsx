@@ -15,8 +15,7 @@ export default {
   },
 };
 
-const clickControl = (selected: number[], index: number, setSelected: any) => {
-  // TODO: check for setSelected type, should not be any
+const clickControl = (selected: number[], index: number, setSelected) => {
   if (index >= -1) {
     if (!selected.includes(index)) {
       setSelected([...selected, index]);
