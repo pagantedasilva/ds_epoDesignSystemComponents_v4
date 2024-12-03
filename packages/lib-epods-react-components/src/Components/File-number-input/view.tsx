@@ -615,47 +615,49 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
               }}
             />
             <Tooltip content={actionButtonTooltip}>
-              <Button
-                tabIndex={-1}
-                aria-label={actionButtonTooltip}
-                aria-expanded={isListOpen}
-                // There is an issue with the square buttons for mini and compact size.
-                // e.g. It has to be applied force-square-height-based class
-                // Only default size has a squared shape.
-                className={size !== 'default' ? 'force-square-height-based ' : '' + buttonClassName}
-                {...rest}
-                overrides={{
-                  ...buttonOverrides,
-                  BaseButton: {
-                    style: () => getBaseButtonStyle(isHoverActive),
-                    props: {
-                      onMouseEnter: () => {
-                        setIsHoverActive(true);
-                      },
-                      onMouseLeave: () => {
-                        setIsHoverActive(false);
+              <span>
+                <Button
+                  tabIndex={-1}
+                  aria-label={actionButtonTooltip}
+                  aria-expanded={isListOpen}
+                  // There is an issue with the square buttons for mini and compact size.
+                  // e.g. It has to be applied force-square-height-based class
+                  // Only default size has a squared shape.
+                  className={size !== 'default' ? 'force-square-height-based ' : '' + buttonClassName}
+                  {...rest}
+                  overrides={{
+                    ...buttonOverrides,
+                    BaseButton: {
+                      style: () => getBaseButtonStyle(isHoverActive),
+                      props: {
+                        onMouseEnter: () => {
+                          setIsHoverActive(true);
+                        },
+                        onMouseLeave: () => {
+                          setIsHoverActive(false);
+                        },
                       },
                     },
-                  },
-                }}
-                onClick={() => {
-                  if (inputValue && onButtonClick) {
-                    onButtonClick(inputValue);
-                    setPreviousErrorMessage('');
-                    setIsListOpen(false);
-                    inputRef.current?.blur();
-                    setIsFilteringOn(false);
-                    setTypedString('');
-                    setNoOfTyping(0);
-                  }
-                }}
-                size={size}
-                type={type}
-                theme="tertiary"
-                shape="last"
-                {...buttonProps}
-                startEnhancer={<ArrowForward size={iconSize(size)} />}
-              />
+                  }}
+                  onClick={() => {
+                    if (inputValue && onButtonClick) {
+                      onButtonClick(inputValue);
+                      setPreviousErrorMessage('');
+                      setIsListOpen(false);
+                      inputRef.current?.blur();
+                      setIsFilteringOn(false);
+                      setTypedString('');
+                      setNoOfTyping(0);
+                    }
+                  }}
+                  size={size}
+                  type={type}
+                  theme="tertiary"
+                  shape="last"
+                  {...buttonProps}
+                  startEnhancer={<ArrowForward size={iconSize(size)} />}
+                />
+              </span>
             </Tooltip>
           </div>
         </Popover>
