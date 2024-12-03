@@ -36,10 +36,26 @@ export const SingleLevelMenuItem = React.forwardRef<
           }
         },
         onKeyDown(event: React.KeyboardEvent<HTMLDivElement>) {
-          if ((event.target as HTMLElement).tagName === 'INPUT' && event.key !== 'Escape') {
+          const target = event.target as HTMLElement;
+
+          // Stop propagation for input interactions except Escape
+          if (target.tagName === 'INPUT' && event.key !== 'Escape') {
             event.stopPropagation();
             return;
           }
+
+          // Check for clear button inside the input component"
+          const isClearButton =
+            target.tagName === 'SPAN' &&
+            target.getAttribute('role') === 'button' &&
+            target.getAttribute('aria-label') === 'Clear';
+
+          if (isClearButton && event.key === 'Enter') {
+            event.stopPropagation();
+            return;
+          }
+
+          // Default Enter behavior for other elements
           if (event.key === 'Enter' && !disabled) {
             props.onClick?.({ event, item } as TOnClick);
             tree?.events.emit('click');

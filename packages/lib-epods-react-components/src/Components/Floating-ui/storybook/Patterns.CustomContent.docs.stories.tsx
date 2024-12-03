@@ -217,6 +217,7 @@ export const CustomContent = () => {
               })}
             >
               <Input
+                clearable
                 tabIndex={0}
                 name="name"
                 id="id-input"
@@ -232,6 +233,7 @@ export const CustomContent = () => {
                 }}
               />
               <Input
+                clearable
                 tabIndex={0}
                 name="name"
                 id="id-input"
