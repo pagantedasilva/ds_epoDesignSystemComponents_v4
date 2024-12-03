@@ -1,4 +1,4 @@
-import { CorporateBadge } from '../../../CorporateBadge';
+import { Badge } from '../../../Badge';
 import React from 'react';
 
 export const argTypes = {
@@ -22,11 +22,11 @@ export const argTypes = {
         label: (
           <div className="d-flex justify-content-between align-items-center w-100">
             <span>Notification</span>
-            <CorporateBadge theme="info">4</CorporateBadge>
+            <Badge theme="info">4</Badge>
           </div>
         ),
       },
-      { label: 'Settings', after: <CorporateBadge theme="info" className="flex-shrink-0">4</CorporateBadge> },
+      { label: 'Settings', after: <Badge theme="info" className="flex-shrink-0">4</Badge> },
       { label: 'Logout' },
     ],
   },
