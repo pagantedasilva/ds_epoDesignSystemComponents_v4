@@ -45,8 +45,8 @@ const _Link: ComponentWithAs<any, LinkProps> = (props) => {
           icon={props.iconBefore}
           size={size}
           className={css({
-            ...iconBeforeStyles(props, theme),
-            ...iconStyles(props, theme, props.iconStyles),
+            ...iconBeforeStyles(props),
+            ...iconStyles(props, props.iconStyles),
           })}
           aria-hidden="true"
           focusable={false}
@@ -59,8 +59,8 @@ const _Link: ComponentWithAs<any, LinkProps> = (props) => {
           icon={props.iconAfter}
           size={size}
           className={css({
-            ...iconAfterStyles(props, theme),
-            ...iconStyles({ ...props, disabled: props.disabled }, theme, props.iconStyles),
+            ...iconAfterStyles(props),
+            ...iconStyles({ ...props, disabled: props.disabled }, props.iconStyles),
           })}
           aria-hidden="true"
           focusable={false}

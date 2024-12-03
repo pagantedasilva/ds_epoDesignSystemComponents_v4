@@ -48,9 +48,7 @@ const overrides = {
     ...components.Feedback,
     ...components.Checkbox,
     ...components.Toggle,
-    ...components.Panel,
     ...components.Breadcrumbs,
-    ...components.Treeview,
 
     background: 'var(--epods--color-bg)',
     backgroundAlt: 'var(--epods--color-bg-canvas)',
@@ -398,86 +396,6 @@ const overrides = {
 
 const baseTheme = createTheme(primitives, overrides);
 
-//TODO: Review typing interface
 export const Theme: any = {
   ...baseTheme,
-  //Add here custom colors and vars
-  textarea: {
-    ...components.CustomTextarea,
-    ...components.CustomTextareaColors,
-  },
-  input: {
-    ...components.CustomInput,
-  },
-  button: {
-    ...components.customButtons,
-  },
-  radio: {
-    // TODO: check to delete
-    ...components.CustomRadio,
-  },
-  tab: {
-    ...components.CustomTab,
-  },
-  dropdown: {
-    ...components.CustomDropdown,
-  },
-  link: {
-    ...components.CustomLink,
-  },
-  feedback: {
-    ...components.CustomFeedback,
-  },
-  checkbox: {
-    // TODO: check to delete
-    ...components.CustomCheckbox,
-  },
-  toggle: {
-    ...components.CustomToggle,
-  },
-  notification: {
-    ...components.CustomNotification,
-  },
-  tooltip: {
-    ...components.CustomTooltip,
-  },
-  panel: {
-    ...components.CustomPanel,
-  },
-  popover: {
-    ...components.CustomPopover,
-  },
-  dialog: {
-    ...components.CustomDialog,
-  },
-  slider: {
-    ...components.CustomSlider,
-  },
-  breadcrumbs: {
-    ...components.CustomBreadcrumbs,
-  },
-  calendar: {
-    ...components.CustomCalendar,
-  },
-  datepicker: {
-    ...components.CustomDatepicker,
-  },
-  card: {
-    ...components.CustomCard,
-  },
-  tag: {
-    ...components.CustomTag,
-  },
-  treeview: {
-    ...components.CustomTreeview,
-  },
-  list: {
-    ...components.List,
-  },
-  skeleton: {
-    ...components.Skeleton,
-  },
-  spinner: {
-    ...components.Spinner,
-  },
 };

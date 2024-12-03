@@ -1,8 +1,6 @@
 import { Style } from '@epo/epods-svg-icons/lib/Icons/Style'; // theme
 import React from 'react';
 
-// TODO: to have one only place for all assets
-
 export const infoDescription = {
   name: 'Header-neutral',
   version: 'v4.0.0',

@@ -725,7 +725,7 @@ module.exports = {
     <p>&nbsp;</p>
     {/* 		<h2>Considerations for having several web-component declarations</h2>
 		<hr />
-		<p>TODO: Ask for help to @Florinel</p> */}
+		<p>Ask for help to @Florinel</p> */}
   </div>
 );
 
