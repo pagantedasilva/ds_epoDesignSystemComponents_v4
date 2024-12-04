@@ -14,7 +14,6 @@ export const MenuItem = (props: any) => {
   const { item, isNested, size = 'default' } = props;
   const { label, icon, disabled, itemStylesOverrides = {} } = item;
 
-  console.log('item', item.label);
   const { menuItemRootStyles, menuItemContentStyles, menuItemLabelStyles } = itemStylesOverrides;
 
   const rootMenuContext = React.useContext(RootMenuContext);

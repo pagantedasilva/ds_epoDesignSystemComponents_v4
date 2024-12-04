@@ -58,7 +58,7 @@ export const DropdownButton = () => {
           }
           onClick={(selectedItem) => {
             alert('element Clicked');
-            console.log('selectedItem?.item.actionId', selectedItem?.item.actionId);
+            console.log('selectedItem', selectedItem);
           }}
         />
       </div>

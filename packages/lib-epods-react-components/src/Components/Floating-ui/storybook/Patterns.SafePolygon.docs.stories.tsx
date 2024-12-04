@@ -46,7 +46,7 @@ export const SafePolygon = () => {
         <div>Changes apply to this drawer</div>
         <FormControl
           caption="Optional help text"
-          error={() => console.log('error')}
+          error={() => {}}
           positive={true}
           disabled={false}
           warning={false}
@@ -70,7 +70,6 @@ export const SafePolygon = () => {
             disabled={false}
             onChange={(e: any) => {
               setValue(e.target.value);
-              console.log(inputRef);
             }}
           />
         </FormControl>
@@ -89,7 +88,7 @@ export const SafePolygon = () => {
               <Button iconBefore="more_vert" size="default" aria-label="Edit" theme="tertiary-phantom" />
             }
             onClick={(selectedItem) => {
-              console.log('selectedItem?.item.actionId', selectedItem?.item.actionId);
+              console.log('selectedItem', selectedItem);
             }}
             floatingOverrides={{ useDismissOverrides: { bubbles: true } }}
           />
@@ -104,7 +103,7 @@ export const SafePolygon = () => {
               <Button iconBefore="more_vert" size="default" aria-label="Edit" theme="tertiary-phantom" />
             }
             onClick={(selectedItem) => {
-              console.log('selectedItem?.item.actionId', selectedItem?.item.actionId);
+              console.log('selectedItem', selectedItem);
             }}
             floatingOverrides={{ safePolygonOverrides: { requireIntent: false } }}
           />
