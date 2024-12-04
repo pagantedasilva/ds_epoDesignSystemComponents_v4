@@ -37,43 +37,47 @@ exports[`File Input component should match snapshot 1`] = `
         />
       </div>
     </div>
-    <button
+    <span
       aria-describedby="bui3"
       aria-expanded="true"
       aria-haspopup="true"
-      aria-label="Open"
-      class="undefined epo_cu epo_cv epo_bz epo_cw epo_cx epo_cy epo_cz epo_d0 epo_b7 epo_b9 epo_b8 epo_ba epo_cl epo_d1 epo_d2 epo_d3 epo_d4 epo_d5 epo_d6 epo_d7 epo_d8 epo_d9 epo_da epo_db epo_dc epo_dd epo_de epo_df epo_dg epo_dh epo_di epo_dj epo_dk epo_dl epo_dm epo_dn epo_at epo_au epo_do epo_dp epo_dq epo_dr epo_ds epo_dt epo_du epo_dv epo_dw epo_dx epo_dy epo_dz epo_e0 epo_e1 epo_e2 epo_ay epo_e3 epo_br epo_e4 epo_e5 epo_bm epo_bn epo_bl epo_bk epo_e6 epo_e7 epo_e8 epo_e9 epo_ea epo_eb"
-      data-baseweb="button"
-      data-epo="epo-button-30x"
-      data-size="default"
-      data-theme="tertiary"
       id="bui3__anchor"
-      overrides="[object Object]"
-      part="epo-button-30x"
-      shape="last"
-      tabindex="-1"
-      theme="tertiary"
-      type="button"
     >
-      <div
-        class="epo_b0 epo_di epo_c6"
+      <button
+        aria-expanded="false"
+        aria-label="Open"
+        class="undefined epo_cu epo_cv epo_bz epo_cw epo_cx epo_cy epo_cz epo_d0 epo_b7 epo_b9 epo_b8 epo_ba epo_cl epo_d1 epo_d2 epo_d3 epo_d4 epo_d5 epo_d6 epo_d7 epo_d8 epo_d9 epo_da epo_db epo_dc epo_dd epo_de epo_df epo_dg epo_dh epo_di epo_dj epo_dk epo_dl epo_dm epo_dn epo_at epo_au epo_do epo_dp epo_dq epo_dr epo_ds epo_dt epo_du epo_dv epo_dw epo_dx epo_dy epo_dz epo_e0 epo_e1 epo_e2 epo_ay epo_e3 epo_br epo_e4 epo_e5 epo_bm epo_bn epo_bl epo_bk epo_e6 epo_e7 epo_e8 epo_e9 epo_ea epo_eb"
+        data-baseweb="button"
+        data-epo="epo-button-30x"
+        data-size="default"
+        data-theme="tertiary"
+        overrides="[object Object]"
+        part="epo-button-30x"
+        shape="last"
+        tabindex="-1"
+        theme="tertiary"
+        type="button"
       >
-        <svg
-          aria-hidden="true"
-          as="svg"
-          class="undefined epo_ec epo_ed epo_ee epo_ef epo_eg epo_eh epo_ei epo_ej epo_ek epo_el epo_em"
-          data-testid="ArrowForwardIcon"
-          focusable="false"
-          viewBox="0 -20 1100 1100"
+        <div
+          class="epo_b0 epo_di epo_c6"
         >
-          <path
-            d="M512 854l342-342-342-342-60 60 238 240h-520v84h520l-238 240z"
-            transform="scale(1,1)"
-          />
-        </svg>
-      </div>
-       
-    </button>
+          <svg
+            aria-hidden="true"
+            as="svg"
+            class="undefined epo_ec epo_ed epo_ee epo_ef epo_eg epo_eh epo_ei epo_ej epo_ek epo_el epo_em"
+            data-testid="ArrowForwardIcon"
+            focusable="false"
+            viewBox="0 -20 1100 1100"
+          >
+            <path
+              d="M512 854l342-342-342-342-60 60 238 240h-520v84h520l-238 240z"
+              transform="scale(1,1)"
+            />
+          </svg>
+        </div>
+         
+      </button>
+    </span>
   </div>
   <span />
 </div>
@@ -116,43 +120,47 @@ exports[`File Input styles should match snapshot with auto listPlacement 1`] = `
         />
       </div>
     </div>
-    <button
+    <span
       aria-describedby="bui3"
       aria-expanded="true"
       aria-haspopup="true"
-      aria-label="Button"
-      class="undefined epo_cu epo_cv epo_bz epo_cw epo_cx epo_cy epo_cz epo_d0 epo_b7 epo_b9 epo_b8 epo_ba epo_cl epo_d1 epo_d2 epo_d3 epo_d4 epo_d5 epo_d6 epo_d7 epo_d8 epo_d9 epo_da epo_db epo_dc epo_dd epo_de epo_df epo_dg epo_dh epo_di epo_dj epo_dk epo_dl epo_dm epo_dn epo_at epo_au epo_do epo_dp epo_dq epo_dr epo_ds epo_dt epo_du epo_dv epo_dw epo_dx epo_dy epo_dz epo_e0 epo_e1 epo_e2 epo_ay epo_e3 epo_br epo_e4 epo_e5 epo_bm epo_bn epo_bl epo_bk epo_e6 epo_e7 epo_e8 epo_e9 epo_ea epo_eb"
-      data-baseweb="button"
-      data-epo="epo-button-30x"
-      data-size="default"
-      data-theme="tertiary"
       id="bui3__anchor"
-      overrides="[object Object]"
-      part="epo-button-30x"
-      shape="last"
-      tabindex="-1"
-      theme="tertiary"
-      type="button"
     >
-      <div
-        class="epo_b0 epo_di epo_c6"
+      <button
+        aria-expanded="false"
+        aria-label="Button"
+        class="undefined epo_cu epo_cv epo_bz epo_cw epo_cx epo_cy epo_cz epo_d0 epo_b7 epo_b9 epo_b8 epo_ba epo_cl epo_d1 epo_d2 epo_d3 epo_d4 epo_d5 epo_d6 epo_d7 epo_d8 epo_d9 epo_da epo_db epo_dc epo_dd epo_de epo_df epo_dg epo_dh epo_di epo_dj epo_dk epo_dl epo_dm epo_dn epo_at epo_au epo_do epo_dp epo_dq epo_dr epo_ds epo_dt epo_du epo_dv epo_dw epo_dx epo_dy epo_dz epo_e0 epo_e1 epo_e2 epo_ay epo_e3 epo_br epo_e4 epo_e5 epo_bm epo_bn epo_bl epo_bk epo_e6 epo_e7 epo_e8 epo_e9 epo_ea epo_eb"
+        data-baseweb="button"
+        data-epo="epo-button-30x"
+        data-size="default"
+        data-theme="tertiary"
+        overrides="[object Object]"
+        part="epo-button-30x"
+        shape="last"
+        tabindex="-1"
+        theme="tertiary"
+        type="button"
       >
-        <svg
-          aria-hidden="true"
-          as="svg"
-          class="undefined epo_ec epo_ed epo_ee epo_ef epo_eg epo_eh epo_ei epo_ej epo_ek epo_el epo_em"
-          data-testid="ArrowForwardIcon"
-          focusable="false"
-          viewBox="0 -20 1100 1100"
+        <div
+          class="epo_b0 epo_di epo_c6"
         >
-          <path
-            d="M512 854l342-342-342-342-60 60 238 240h-520v84h520l-238 240z"
-            transform="scale(1,1)"
-          />
-        </svg>
-      </div>
-       
-    </button>
+          <svg
+            aria-hidden="true"
+            as="svg"
+            class="undefined epo_ec epo_ed epo_ee epo_ef epo_eg epo_eh epo_ei epo_ej epo_ek epo_el epo_em"
+            data-testid="ArrowForwardIcon"
+            focusable="false"
+            viewBox="0 -20 1100 1100"
+          >
+            <path
+              d="M512 854l342-342-342-342-60 60 238 240h-520v84h520l-238 240z"
+              transform="scale(1,1)"
+            />
+          </svg>
+        </div>
+         
+      </button>
+    </span>
   </div>
   <span />
 </div>
@@ -197,42 +205,46 @@ exports[`File Input styles should match snapshot with error state 1`] = `
         />
       </div>
     </div>
-    <button
+    <span
       aria-expanded="false"
       aria-haspopup="true"
-      aria-label="Open"
-      class="undefined epo_cu epo_cv epo_bz epo_cw epo_cx epo_cy epo_cz epo_d0 epo_b7 epo_b9 epo_b8 epo_ba epo_cl epo_d1 epo_d2 epo_d3 epo_d4 epo_d5 epo_d6 epo_d7 epo_d8 epo_d9 epo_da epo_db epo_dc epo_dd epo_de epo_df epo_dg epo_dh epo_di epo_dj epo_dk epo_dl epo_dm epo_dn epo_at epo_au epo_do epo_dp epo_dq epo_dr epo_ds epo_dt epo_du epo_dv epo_dw epo_dx epo_dy epo_dz epo_e0 epo_e1 epo_e2 epo_ay epo_e3 epo_br epo_e4 epo_e5 epo_bm epo_bn epo_bl epo_bk epo_e6 epo_e7 epo_e8 epo_e9 epo_ea epo_eb"
-      data-baseweb="button"
-      data-epo="epo-button-30x"
-      data-size="default"
-      data-theme="tertiary"
       id="bui3__anchor"
-      overrides="[object Object]"
-      part="epo-button-30x"
-      shape="last"
-      tabindex="-1"
-      theme="tertiary"
-      type="button"
     >
-      <div
-        class="epo_b0 epo_di epo_c6"
+      <button
+        aria-expanded="false"
+        aria-label="Open"
+        class="undefined epo_cu epo_cv epo_bz epo_cw epo_cx epo_cy epo_cz epo_d0 epo_b7 epo_b9 epo_b8 epo_ba epo_cl epo_d1 epo_d2 epo_d3 epo_d4 epo_d5 epo_d6 epo_d7 epo_d8 epo_d9 epo_da epo_db epo_dc epo_dd epo_de epo_df epo_dg epo_dh epo_di epo_dj epo_dk epo_dl epo_dm epo_dn epo_at epo_au epo_do epo_dp epo_dq epo_dr epo_ds epo_dt epo_du epo_dv epo_dw epo_dx epo_dy epo_dz epo_e0 epo_e1 epo_e2 epo_ay epo_e3 epo_br epo_e4 epo_e5 epo_bm epo_bn epo_bl epo_bk epo_e6 epo_e7 epo_e8 epo_e9 epo_ea epo_eb"
+        data-baseweb="button"
+        data-epo="epo-button-30x"
+        data-size="default"
+        data-theme="tertiary"
+        overrides="[object Object]"
+        part="epo-button-30x"
+        shape="last"
+        tabindex="-1"
+        theme="tertiary"
+        type="button"
       >
-        <svg
-          aria-hidden="true"
-          as="svg"
-          class="undefined epo_ec epo_ed epo_ee epo_ef epo_eg epo_eh epo_ei epo_ej epo_ek epo_el epo_em"
-          data-testid="ArrowForwardIcon"
-          focusable="false"
-          viewBox="0 -20 1100 1100"
+        <div
+          class="epo_b0 epo_di epo_c6"
         >
-          <path
-            d="M512 854l342-342-342-342-60 60 238 240h-520v84h520l-238 240z"
-            transform="scale(1,1)"
-          />
-        </svg>
-      </div>
-       
-    </button>
+          <svg
+            aria-hidden="true"
+            as="svg"
+            class="undefined epo_ec epo_ed epo_ee epo_ef epo_eg epo_eh epo_ei epo_ej epo_ek epo_el epo_em"
+            data-testid="ArrowForwardIcon"
+            focusable="false"
+            viewBox="0 -20 1100 1100"
+          >
+            <path
+              d="M512 854l342-342-342-342-60 60 238 240h-520v84h520l-238 240z"
+              transform="scale(1,1)"
+            />
+          </svg>
+        </div>
+         
+      </button>
+    </span>
   </div>
   <span />
 </div>
@@ -275,43 +287,47 @@ exports[`File Input styles should match snapshot with mini size 1`] = `
         />
       </div>
     </div>
-    <button
+    <span
       aria-describedby="bui3"
       aria-expanded="true"
       aria-haspopup="true"
-      aria-label="Button"
-      class="force-square-height-based  epo_cu epo_cv epo_bz epo_cw epo_cx epo_cy epo_cz epo_d0 epo_b7 epo_b9 epo_b8 epo_ba epo_cl epo_d1 epo_d2 epo_d3 epo_d4 epo_d5 epo_d6 epo_d7 epo_d8 epo_d9 epo_da epo_db epo_dc epo_dd epo_de epo_df epo_dg epo_dh epo_di epo_dj epo_dk epo_i0 epo_dm epo_i1 epo_at epo_au epo_do epo_dp epo_i2 epo_i3 epo_i4 epo_i5 epo_du epo_dv epo_dw epo_dx epo_dy epo_dz epo_e0 epo_e1 epo_e2 epo_ay epo_i6 epo_br epo_i7 epo_e5 epo_bm epo_bn epo_bl epo_bk epo_e6 epo_e7 epo_e8 epo_e9 epo_ea epo_eb"
-      data-baseweb="button"
-      data-epo="epo-button-30x"
-      data-size="mini"
-      data-theme="tertiary"
       id="bui3__anchor"
-      overrides="[object Object]"
-      part="epo-button-30x"
-      shape="last"
-      tabindex="-1"
-      theme="tertiary"
-      type="button"
     >
-      <div
-        class="epo_b0 epo_di epo_c6"
+      <button
+        aria-expanded="false"
+        aria-label="Button"
+        class="force-square-height-based  epo_cu epo_cv epo_bz epo_cw epo_cx epo_cy epo_cz epo_d0 epo_b7 epo_b9 epo_b8 epo_ba epo_cl epo_d1 epo_d2 epo_d3 epo_d4 epo_d5 epo_d6 epo_d7 epo_d8 epo_d9 epo_da epo_db epo_dc epo_dd epo_de epo_df epo_dg epo_dh epo_di epo_dj epo_dk epo_i0 epo_dm epo_i1 epo_at epo_au epo_do epo_dp epo_i2 epo_i3 epo_i4 epo_i5 epo_du epo_dv epo_dw epo_dx epo_dy epo_dz epo_e0 epo_e1 epo_e2 epo_ay epo_i6 epo_br epo_i7 epo_e5 epo_bm epo_bn epo_bl epo_bk epo_e6 epo_e7 epo_e8 epo_e9 epo_ea epo_eb"
+        data-baseweb="button"
+        data-epo="epo-button-30x"
+        data-size="mini"
+        data-theme="tertiary"
+        overrides="[object Object]"
+        part="epo-button-30x"
+        shape="last"
+        tabindex="-1"
+        theme="tertiary"
+        type="button"
       >
-        <svg
-          aria-hidden="true"
-          as="svg"
-          class="undefined epo_ec epo_ed epo_ee epo_ef epo_eg epo_eh epo_ei epo_ej epo_ek epo_el epo_em"
-          data-testid="ArrowForwardIcon"
-          focusable="false"
-          viewBox="0 -20 1100 1100"
+        <div
+          class="epo_b0 epo_di epo_c6"
         >
-          <path
-            d="M512 854l342-342-342-342-60 60 238 240h-520v84h520l-238 240z"
-            transform="scale(1,1)"
-          />
-        </svg>
-      </div>
-       
-    </button>
+          <svg
+            aria-hidden="true"
+            as="svg"
+            class="undefined epo_ec epo_ed epo_ee epo_ef epo_eg epo_eh epo_ei epo_ej epo_ek epo_el epo_em"
+            data-testid="ArrowForwardIcon"
+            focusable="false"
+            viewBox="0 -20 1100 1100"
+          >
+            <path
+              d="M512 854l342-342-342-342-60 60 238 240h-520v84h520l-238 240z"
+              transform="scale(1,1)"
+            />
+          </svg>
+        </div>
+         
+      </button>
+    </span>
   </div>
   <span />
 </div>
@@ -354,43 +370,47 @@ exports[`File Input styles should match snapshot with mini size 2`] = `
         />
       </div>
     </div>
-    <button
+    <span
       aria-describedby="bui3"
       aria-expanded="true"
       aria-haspopup="true"
-      aria-label="Button"
-      class="force-square-height-based  epo_cu epo_cv epo_bz epo_cw epo_cx epo_cy epo_cz epo_d0 epo_b7 epo_b9 epo_b8 epo_ba epo_cl epo_d1 epo_d2 epo_d3 epo_d4 epo_d5 epo_d6 epo_d7 epo_d8 epo_d9 epo_da epo_db epo_dc epo_dd epo_de epo_df epo_dg epo_dh epo_di epo_dj epo_dk epo_id epo_dm epo_ie epo_at epo_au epo_do epo_dp epo_if epo_ig epo_ih epo_ii epo_du epo_dv epo_dw epo_dx epo_dy epo_dz epo_e0 epo_e1 epo_e2 epo_ay epo_ij epo_br epo_ik epo_e5 epo_bm epo_bn epo_bl epo_bk epo_e6 epo_e7 epo_e8 epo_e9 epo_ea epo_eb"
-      data-baseweb="button"
-      data-epo="epo-button-30x"
-      data-size="compact"
-      data-theme="tertiary"
       id="bui3__anchor"
-      overrides="[object Object]"
-      part="epo-button-30x"
-      shape="last"
-      tabindex="-1"
-      theme="tertiary"
-      type="button"
     >
-      <div
-        class="epo_b0 epo_di epo_c6"
+      <button
+        aria-expanded="false"
+        aria-label="Button"
+        class="force-square-height-based  epo_cu epo_cv epo_bz epo_cw epo_cx epo_cy epo_cz epo_d0 epo_b7 epo_b9 epo_b8 epo_ba epo_cl epo_d1 epo_d2 epo_d3 epo_d4 epo_d5 epo_d6 epo_d7 epo_d8 epo_d9 epo_da epo_db epo_dc epo_dd epo_de epo_df epo_dg epo_dh epo_di epo_dj epo_dk epo_id epo_dm epo_ie epo_at epo_au epo_do epo_dp epo_if epo_ig epo_ih epo_ii epo_du epo_dv epo_dw epo_dx epo_dy epo_dz epo_e0 epo_e1 epo_e2 epo_ay epo_ij epo_br epo_ik epo_e5 epo_bm epo_bn epo_bl epo_bk epo_e6 epo_e7 epo_e8 epo_e9 epo_ea epo_eb"
+        data-baseweb="button"
+        data-epo="epo-button-30x"
+        data-size="compact"
+        data-theme="tertiary"
+        overrides="[object Object]"
+        part="epo-button-30x"
+        shape="last"
+        tabindex="-1"
+        theme="tertiary"
+        type="button"
       >
-        <svg
-          aria-hidden="true"
-          as="svg"
-          class="undefined epo_ec epo_ed epo_ee epo_ef epo_eg epo_eh epo_ei epo_ej epo_ek epo_el epo_em"
-          data-testid="ArrowForwardIcon"
-          focusable="false"
-          viewBox="0 -20 1100 1100"
+        <div
+          class="epo_b0 epo_di epo_c6"
         >
-          <path
-            d="M512 854l342-342-342-342-60 60 238 240h-520v84h520l-238 240z"
-            transform="scale(1,1)"
-          />
-        </svg>
-      </div>
-       
-    </button>
+          <svg
+            aria-hidden="true"
+            as="svg"
+            class="undefined epo_ec epo_ed epo_ee epo_ef epo_eg epo_eh epo_ei epo_ej epo_ek epo_el epo_em"
+            data-testid="ArrowForwardIcon"
+            focusable="false"
+            viewBox="0 -20 1100 1100"
+          >
+            <path
+              d="M512 854l342-342-342-342-60 60 238 240h-520v84h520l-238 240z"
+              transform="scale(1,1)"
+            />
+          </svg>
+        </div>
+         
+      </button>
+    </span>
   </div>
   <span />
 </div>
@@ -433,42 +453,46 @@ exports[`File Input w/ Context Menu should match snapshot with contextmenu 1`] =
         />
       </div>
     </div>
-    <button
+    <span
       aria-expanded="false"
       aria-haspopup="true"
-      aria-label="Open"
-      class="undefined epo_cu epo_cv epo_bz epo_cw epo_cx epo_cy epo_cz epo_d0 epo_b7 epo_b9 epo_b8 epo_ba epo_cl epo_d1 epo_d2 epo_d3 epo_d4 epo_d5 epo_d6 epo_d7 epo_d8 epo_d9 epo_da epo_db epo_dc epo_dd epo_de epo_df epo_dg epo_dh epo_di epo_dj epo_dk epo_dl epo_dm epo_dn epo_at epo_au epo_do epo_dp epo_dq epo_dr epo_ds epo_dt epo_du epo_dv epo_dw epo_dx epo_dy epo_dz epo_e0 epo_e1 epo_e2 epo_ay epo_e3 epo_br epo_e4 epo_e5 epo_bm epo_bn epo_bl epo_bk epo_e6 epo_e7 epo_e8 epo_e9 epo_ea epo_eb"
-      data-baseweb="button"
-      data-epo="epo-button-30x"
-      data-size="default"
-      data-theme="tertiary"
       id="bui3__anchor"
-      overrides="[object Object]"
-      part="epo-button-30x"
-      shape="last"
-      tabindex="-1"
-      theme="tertiary"
-      type="button"
     >
-      <div
-        class="epo_b0 epo_di epo_c6"
+      <button
+        aria-expanded="false"
+        aria-label="Open"
+        class="undefined epo_cu epo_cv epo_bz epo_cw epo_cx epo_cy epo_cz epo_d0 epo_b7 epo_b9 epo_b8 epo_ba epo_cl epo_d1 epo_d2 epo_d3 epo_d4 epo_d5 epo_d6 epo_d7 epo_d8 epo_d9 epo_da epo_db epo_dc epo_dd epo_de epo_df epo_dg epo_dh epo_di epo_dj epo_dk epo_dl epo_dm epo_dn epo_at epo_au epo_do epo_dp epo_dq epo_dr epo_ds epo_dt epo_du epo_dv epo_dw epo_dx epo_dy epo_dz epo_e0 epo_e1 epo_e2 epo_ay epo_e3 epo_br epo_e4 epo_e5 epo_bm epo_bn epo_bl epo_bk epo_e6 epo_e7 epo_e8 epo_e9 epo_ea epo_eb"
+        data-baseweb="button"
+        data-epo="epo-button-30x"
+        data-size="default"
+        data-theme="tertiary"
+        overrides="[object Object]"
+        part="epo-button-30x"
+        shape="last"
+        tabindex="-1"
+        theme="tertiary"
+        type="button"
       >
-        <svg
-          aria-hidden="true"
-          as="svg"
-          class="undefined epo_ec epo_ed epo_ee epo_ef epo_eg epo_eh epo_ei epo_ej epo_ek epo_el epo_em"
-          data-testid="ArrowForwardIcon"
-          focusable="false"
-          viewBox="0 -20 1100 1100"
+        <div
+          class="epo_b0 epo_di epo_c6"
         >
-          <path
-            d="M512 854l342-342-342-342-60 60 238 240h-520v84h520l-238 240z"
-            transform="scale(1,1)"
-          />
-        </svg>
-      </div>
-       
-    </button>
+          <svg
+            aria-hidden="true"
+            as="svg"
+            class="undefined epo_ec epo_ed epo_ee epo_ef epo_eg epo_eh epo_ei epo_ej epo_ek epo_el epo_em"
+            data-testid="ArrowForwardIcon"
+            focusable="false"
+            viewBox="0 -20 1100 1100"
+          >
+            <path
+              d="M512 854l342-342-342-342-60 60 238 240h-520v84h520l-238 240z"
+              transform="scale(1,1)"
+            />
+          </svg>
+        </div>
+         
+      </button>
+    </span>
   </div>
   <span />
   <div
