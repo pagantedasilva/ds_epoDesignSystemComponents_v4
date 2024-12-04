@@ -16,7 +16,6 @@ export const MenuButton = (props) => {
           size="default"
           shape="round"
           theme="minimal"
-          onlyIcon
           iconBefore={isOpen ? 'close' : 'menu'}
           onClick={onClick}
         />

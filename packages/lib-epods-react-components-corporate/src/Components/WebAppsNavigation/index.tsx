@@ -23,6 +23,7 @@ export const WebAppsNavigation = React.forwardRef((props: NavigationPanelProps, 
     navigation = [],
     navigationUtilitiesList,
     navigationUtilitiesContent,
+    webAppsHeaderRef,
     ...rest
   } = props;
 
@@ -105,7 +106,7 @@ export const WebAppsNavigation = React.forwardRef((props: NavigationPanelProps, 
   const handleClickOutside = (event: MouseEvent) => {
     if (
       !innerRef?.current?.contains(event.target as Node) &&
-      !props.webAppsHeaderRef?.current?.contains(event.target as Node)
+      !webAppsHeaderRef?.current?.contains(event.target as Node)
     ) {
       setOpenSubmenu([]);
       setIsSubmenuLevelOne(true);

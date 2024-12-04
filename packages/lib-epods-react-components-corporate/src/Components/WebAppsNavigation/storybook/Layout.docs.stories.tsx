@@ -31,12 +31,11 @@ export const Layout = ({ ...args }: WebAppsHeaderProps) => {
   const [selectedApp, setSelectedApp] = useState<AppType>(userActions[0]);
 
   const { isInitiallyCollapsed, isMenuOpenOrExpanded: isArgsOpenOrExpanded } = args;
+  const [css] = useStyletron();
 
   useEffect(() => {
     setIsMenuOpenOrExpanded(isArgsOpenOrExpanded);
   }, [isArgsOpenOrExpanded]);
-
-  const [css] = useStyletron();
 
   const handleLanguageSelection = (language: LanguageType) => {
     setSelectedLanguage(language);
