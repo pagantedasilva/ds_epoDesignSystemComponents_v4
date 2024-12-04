@@ -3,11 +3,7 @@ import React from 'react';
 export const argTypes = {
   name: {
     description: 'Name of the component',
-    name: (
-      <>
-        <h5 className="m-0 mb-xs">name</h5>
-      </>
-    ),
+    name: 'name',
     table: {
       category: 'Content',
       type: {
@@ -18,15 +14,13 @@ export const argTypes = {
       },
     },
     control: { type: 'text' },
-    defaultValue: 'Florinel Maierean',
+    defaultValue: 'John Marston',
   },
   src: {
     description: 'Image of the avatar',
     name: (
       <>
-        <h5 className="m-0 mb-xs">
-          src<small style={{ color: '#666' }}>{'(image url)'}</small>
-        </h5>
+        src <small style={{ color: '#666' }}>{'(image url)'}</small>
       </>
     ),
     table: {
@@ -43,16 +37,16 @@ export const argTypes = {
 
   size: {
     description: 'Defines the size variant of the component',
-    name: <h5 className="m-0 mb-xs">size</h5>,
+    name: 'size',
     table: {
       category: 'Theme',
       disable: false,
       type: {
         summary: 'small | normal | large',
       },
-      
+
       defaultValue: {
-        summary: 'default',
+        summary: 'normal',
       },
     },
     control: { type: 'select', options: ['small', 'normal', 'large'] },
@@ -60,19 +54,19 @@ export const argTypes = {
   },
   icon: {
     description: 'Defines if is shown as an icon',
-    name: <h5 className="m-0 mb-xs">icon</h5>,
+    name: 'icon',
     table: {
       category: 'Content',
       disable: false,
       type: {
-        summary: 'true | false',
+        summary: 'Boolean',
       },
-      
+
       defaultValue: {
         summary: false,
       },
     },
-    control: { type: 'select', options: [true, false] },
+    control: { type: 'boolean' },
     defaultValue: false,
   },
 
