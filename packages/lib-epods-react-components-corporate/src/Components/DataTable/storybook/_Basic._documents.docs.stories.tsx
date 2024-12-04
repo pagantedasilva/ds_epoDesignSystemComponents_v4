@@ -81,8 +81,12 @@ export const documents = () => {
               <div>
                 {i === selectedColumns.length - 1 ? (
                   <div className="d-flex justify-content-space-between gap-xs">
-                    <Button theme='secondary' size='default' iconBefore="picture_as_pdf">PDF</Button>
-                     <Button theme='tertiary' size='default' iconBefore="arrow_forward">HTML</Button>
+                    <Button theme="secondary" size="default" iconBefore="picture_as_pdf" className="my-n-s">
+                      PDF
+                    </Button>
+                    <Button theme="tertiary" size="default" iconBefore="arrow_forward" className="my-n-s">
+                      HTML
+                    </Button>
                   </div>
                 ) : (
                   data[ColumnBodyOptions.field]
