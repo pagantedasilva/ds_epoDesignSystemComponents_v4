@@ -8,7 +8,7 @@ import {
   navigationItemBadgeStyles,
   navigationCardStyles,
 } from './styles';
-import { CorporateBadge, CorporateBadgeNotification } from '../CorporateBadge';
+import { Badge, BadgeNotification } from '../Badge';
 import { NavigationItemProps } from './types';
 import { Tooltip } from '../Tooltip';
 import * as meta from '../../meta-data.json';
@@ -35,18 +35,18 @@ export const NavigationItem = React.forwardRef<HTMLButtonElement, NavigationItem
           <MIcon icon={icon} size="var(--epods--icon-small)" color="var(--epods--color-text-button)" />
         )}
         {icon && badge !== '' && badge !== undefined && (
-          <CorporateBadgeNotification theme={'error'} hideNotification={isExpanded}>
+          <BadgeNotification theme={'error'} hideNotification={isExpanded}>
             <MIcon icon={icon} size="var(--epods--icon-small)" color="var(--epods--color-text-button)" />
-          </CorporateBadgeNotification>
+          </BadgeNotification>
         )}
         {isCard && <div className={`${css(navigationItemTextStyles(isExpanded))}`}>{children}</div>}
         {!isCard && <div className={`text-ellipsis-1 ${css(navigationItemTextStyles(isExpanded))}`}>{children}</div>}
       </div>
       <div className="d-flex align-items-center">
         {isExpanded && badge !== '' && badge !== undefined && (
-          <CorporateBadge theme={'error'} className={css(navigationItemBadgeStyles(isExpanded))}>
+          <Badge theme={'error'} className={css(navigationItemBadgeStyles(isExpanded))}>
             {badge}
-          </CorporateBadge>
+          </Badge>
         )}
         {hasChevron && isExpanded && (
           <MIcon icon="keyboard_arrow_right" size="var(--epods--icon-small)" color="var(--epods--color-text-button)" />
