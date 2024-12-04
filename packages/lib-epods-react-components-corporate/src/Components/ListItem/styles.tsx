@@ -1,20 +1,3 @@
-/* Media queries for each breakpoint */
-/* @media (min-width: 1200px) { 
-  width: 894px;
-}
-@media (max-width: 1199px) and (min-width: 992px) { 
-  width: 728px;
-}
-@media (max-width: 991px) and (min-width: 768px) {
-  width: 624px;
-}
-@media (max-width: 767px) and (min-width: 576px) {
-  width: 536px;
-}
-@media (max-width: 575px) { 
-  width: 344px;
-} */
-
 import { StyleObject } from 'src/Themes';
 
 export const ItemListXLBreakpoint = '@media screen and (max-width: 1200px)';

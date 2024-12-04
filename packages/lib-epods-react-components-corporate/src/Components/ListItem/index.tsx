@@ -1,8 +1,7 @@
-import React, { ReactNode, useRef } from 'react';
+import React, { useRef } from 'react';
 import { MIcon } from '@epo/epods-react-components/lib/Components/Icon';
 import { Implode } from '@epo/epods-react-components/lib/Components/Implode';
 import { LocationOn } from '@epo/epods-svg-icons/lib/Icons/LocationOn';
-import { Badge } from '../Badge';
 import { CorporateBadge } from '../CorporateBadge';
 import {
   itemListArrowMobileStyles,
@@ -17,36 +16,7 @@ import { useStyletron } from '../../Themes';
 import { useSimpleFocusManager } from '@epo/epods-react-components/lib/Lib/SimpleFocusManager';
 import { CalendarBadge, CalendarBadgeDay, CalendarBadgeMonth } from '../CalendarBadge';
 import { Tag } from '../Tag';
-
-export interface ListItemProps {
-  image?: ReactNode;
-  eventP?: ReactNode;
-  title?: ReactNode;
-  subtitle?: ReactNode;
-  description?: ReactNode;
-  date?: string;
-  type?: 'Basic' | 'News' | 'Event' | 'FAQ' | 'Artist' | 'Procedural' | 'Publication' | 'Video';
-  likes?: number;
-  locationTags?: string[];
-  breadCrumbs?: { label: string; action?: any }[];
-  registration?: boolean;
-  tags?: { label: string; action?: any }[];
-  calendar?: Date;
-  arrow?: boolean;
-  download?: boolean;
-  languages?: string[];
-  simpleIcon?: string | boolean;
-  actionsIcon?: { icon: string; action: any }[];
-  header?: string;
-  onKeyDown?: (e: any) => void;
-  dataKbKey?: number;
-  disableResponsiveness?: boolean;
-  floatingActions?: boolean;
-  rootClassName?: string;
-  className?: string;
-  mainContentClassName?: string;
-  imageClassName?: string;
-}
+import ListItemProps from './types';
 
 export const ListItem = ({
   title,
@@ -75,19 +45,19 @@ export const ListItem = ({
   mainContentClassName,
   imageClassName,
 }: ListItemProps) => {
-  let icon = 'language';
+ 
+  const IconMapping = {
+    Basic: 'language',
+    News: 'newspaper_variant_outline',
+    Event: 'event_date',
+    FAQ: 'help_outline',
+    Artist: 'palette',
+    Procedural: '',
+    Publication: '',
+    Video: 'videocam_outline',
+  };
 
-  if (type === 'News') {
-    icon = 'newspaper_variant_outline';
-  } else if (type === 'Event') {
-    icon = 'event_date';
-  } else if (type === 'FAQ') {
-    icon = 'help_outline';
-  } else if (type === 'Artist') {
-    icon = 'palette';
-  } else if (type === 'Procedural' || type === 'Publication') {
-    icon = '';
-  }
+  const icon = type ? IconMapping[type] : 'language';
 
   const hasSpecialLocation = locationTags?.includes('The Hague') || locationTags?.includes('Munich');
   const { handleKeyDown, setupParent } = useSimpleFocusManager({ xaxisarrows: false, itemFlag: 'my-custom-key' });

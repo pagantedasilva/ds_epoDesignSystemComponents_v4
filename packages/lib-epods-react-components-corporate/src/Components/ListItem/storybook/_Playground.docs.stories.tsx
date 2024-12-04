@@ -1,5 +1,7 @@
 import React from 'react';
-import { ListItem, ListItemProps } from '..';
+import { ListItem } from '..';
+import ListItemProps from '../types'
+
 //import { argTypes } from './config/argTypes';
 
 export default {
