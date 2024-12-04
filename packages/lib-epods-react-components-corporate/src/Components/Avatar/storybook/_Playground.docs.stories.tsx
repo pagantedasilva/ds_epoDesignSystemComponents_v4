@@ -12,10 +12,10 @@ export default {
   },
 };
 
-export const PlaygroundLite = ({ name = 'Florinel Maierean', size, icon, ...args }: AvatarProps) => {
+export const PlaygroundLite = ({ name = 'Florinel Maierean', size, icon=false, ...args }: AvatarProps) => {
   return (
     <div className="p-m d-flex align-items-center">
-      <Avatar {...args} name={name} size={size}></Avatar>
+      <Avatar {...args} name={name} size={size} icon={icon} />
       <span className="ml-s">{name}</span>
     </div>
   );

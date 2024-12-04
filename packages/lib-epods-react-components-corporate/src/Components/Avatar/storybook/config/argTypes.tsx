@@ -65,15 +65,15 @@ export const argTypes = {
       category: 'Content',
       disable: false,
       type: {
-        summary: 'true |false',
+        summary: 'true | false',
       },
       
       defaultValue: {
-        summary: 'false',
+        summary: false,
       },
     },
     control: { type: 'select', options: [true, false] },
-    defaultValue: 'normal',
+    defaultValue: false,
   },
 
   // -----------------------------------
