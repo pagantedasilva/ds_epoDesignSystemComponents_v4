@@ -161,12 +161,12 @@ describe('Avatar name variations - with empty name ("")', () => {
 describe('Avatar style variations - with name and size', () => {
   const expectedAttr = {
     backgroundColor: 'var(--epods--avatar-background)',
-    width: 'var(--epods--avatar-x-large-size)',
-    minWidth: 'var(--epods--avatar-x-large-size)',
-    maxWidth: 'var(--epods--avatar-x-large-size)',
-    height: 'var(--epods--avatar-x-large-size)',
-    minHeight: 'var(--epods--avatar-x-large-size)',
-    maxHeight: 'var(--epods--avatar-x-large-size)',
+    width: 'var(--epods--avatar-large-size)',
+    minWidth: 'var(--epods--avatar-large-size)',
+    maxWidth: 'var(--epods--avatar-large-size)',
+    height: 'var(--epods--avatar-large-size)',
+    minHeight: 'var(--epods--avatar-large-size)',
+    maxHeight: 'var(--epods--avatar-large-size)',
     borderBottomLeftRadius: '50%',
     borderBottomRightRadius: '50%',
     borderTopLeftRadius: '50%',
@@ -187,11 +187,11 @@ describe('Avatar style variations - with name and size', () => {
 
     expect(baseComponent).toHaveStyle('background-color: ' + expectedAttr.backgroundColor);
     expect(baseComponent).toHaveStyle('width: ' + expectedAttr.width);
-    /* expect(baseComponent).toHaveStyle('min-width: ' + expectedAttr.minWidth);
+    expect(baseComponent).toHaveStyle('min-width: ' + expectedAttr.minWidth);
     expect(baseComponent).toHaveStyle('max-width: ' + expectedAttr.maxWidth);
     expect(baseComponent).toHaveStyle('height: ' + expectedAttr.height);
     expect(baseComponent).toHaveStyle('min-height: ' + expectedAttr.minHeight);
-    expect(baseComponent).toHaveStyle('max-height: ' + expectedAttr.maxHeight); */
+    expect(baseComponent).toHaveStyle('max-height: ' + expectedAttr.maxHeight);
     expect(baseComponent).toHaveStyle('border-bottom-left-radius: ' + expectedAttr.borderBottomLeftRadius);
     expect(baseComponent).toHaveStyle('border-bottom-right-radius: ' + expectedAttr.borderBottomRightRadius);
     expect(baseComponent).toHaveStyle('border-top-right-radius: ' + expectedAttr.borderTopRightRadius);
