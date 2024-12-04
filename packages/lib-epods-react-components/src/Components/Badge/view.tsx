@@ -11,7 +11,7 @@ export const View = (props: IBadgeProps & { rootRef }) => {
 
   const [css] = useStyletron();
   const classNames = className
-    ? css(BadgeStyles(theme, disabled, determinateSize, { ...rest, backgroundColor })) + ' ' + className
+    ? className + ' ' + css(BadgeStyles(theme, disabled, determinateSize, { ...rest, backgroundColor }))
     : css(BadgeStyles(theme, disabled, determinateSize, { ...rest, backgroundColor }));
 
   return (

@@ -169,7 +169,7 @@ export const panelContentStyles = ({ rounded = 'rounded-0', secondLevel, ...prop
         borderBottomRightRadius: roundersDefinition,
         borderBottomLeftRadius: roundersDefinition,
         transitionDuration: '0s',
-        backgroundColor: props.contentBackground || 'transparent',
+        backgroundColor: props.contentBackground || 'var(--epods--color-bg-second-elevation)',
         color: 'var(--epods--color-text-ds-dark)',
       };
     },
@@ -254,12 +254,19 @@ export const panelHeaderStyles = ({ rounded = 'rounded-0', size = 'default', sec
           }
         : borderRadius(rounded);
 
+  const roundedDefinitionsOpen = (expanded) => {
+    if (expanded) {
+      return { ...roundersDefinition, borderBottomRightRadius: '0', borderBottomLeftRadius: '0' };
+    }
+    return roundersDefinition;
+  };
+
   const isPresetSizes = ['mini', 'compact', 'default', 'large'].includes(size);
   const sizesDefinition = isPresetSizes ? sizes[size] : sizes['default'];
   const horizontalSpacing = props.hideHorizontalSpacing ? '0' : size === 'large' ? sizes['default'] : sizesDefinition;
 
   return {
-    style: ({ $isFocused }) => {
+    style: ({ $isFocused, $expanded, ...rest }) => {
       return {
         color: secondLevel ? 'var(--epods--color-text-button-tertiary)' : 'var(--epods--color-text-ds-dark)',
         fontSize: secondLevel ? 'var(--epods--subpanel-header_text-size)' : 'var(--epods--panel-header_text-size)',
@@ -268,12 +275,13 @@ export const panelHeaderStyles = ({ rounded = 'rounded-0', size = 'default', sec
         flexFlow: props.chevronPlacement == 'right' ? 'row' : 'row-reverse',
         outline: $isFocused ? '2px solid ' + 'var(--epods--color-border-focus)' : undefined,
         outlineOffset: '0',
-        ...roundersDefinition,
+        ...roundedDefinitionsOpen($expanded),
+        //...ellipsis, //TODO: to implement like card, need layout
         backgroundColor: secondLevel
           ? 'rgba(255, 255, 255, 0.5)'
           : props.headerBackground
             ? props.headerBackground
-            : 'transparent',
+            : 'var(--epods--color-bg-second-elevation)',
         ...paddingSize(sizesDefinition, horizontalSpacing, sizesDefinition, horizontalSpacing),
         ':hover': {
           color: 'var(--epods--color-text-ds-dark)',
