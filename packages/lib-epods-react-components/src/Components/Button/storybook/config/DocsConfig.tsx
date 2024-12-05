@@ -5,8 +5,6 @@ import { Sitemap } from '@epo/epods-svg-icons/lib/Icons/Sitemap'; // STATUS
 import { ButtonOverrides } from './DocsOverrides';
 import React from 'react';
 
-// TODO: to have one only place for all assets
-
 export const infoDescription = {
   name: 'Button',
   version: 'v3.0.25',

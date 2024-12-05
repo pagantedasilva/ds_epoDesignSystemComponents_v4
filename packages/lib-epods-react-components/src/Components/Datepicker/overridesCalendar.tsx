@@ -39,13 +39,13 @@ const MonthButtons = ({ icon, tooltip, children, ...rest }) => {
 export const calendarOverrides = (): DatePickerOverrides => {
   return {
     CalendarHeader: {
-      style: ({ $theme }) => DatePickerSpacingMonthSelector($theme),
+      style: () => DatePickerSpacingMonthSelector(),
     },
     CalendarContainer: {
-      style: ({ $theme }) => DatePickerSpacingGlobal($theme),
+      style: () => DatePickerSpacingGlobal(),
     },
     MonthContainer: {
-      style: (props) => MonthContainerStyles(props),
+      style: () => MonthContainerStyles(),
     },
     MonthYearSelectButton: {
       style: () => {
@@ -90,7 +90,7 @@ export const calendarOverrides = (): DatePickerOverrides => {
       },
     },
     WeekdayHeader: {
-      style: ({ $theme }) => WeekdayHeaderStyles($theme),
+      style: () => WeekdayHeaderStyles(),
     },
     Week: {
       style: () => DatePickerSpacingWeek(),
