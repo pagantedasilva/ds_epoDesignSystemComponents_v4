@@ -231,6 +231,12 @@ describe('Avatar style variations - with name, size and src', () => {
 
     expect(imgComponent).toHaveAttribute('src', validSrc);
     expect(baseComponent).toHaveStyle('background-color: ' + expectedAttr.backgroundColor);
+    expect(baseComponent).toHaveStyle('width: ' + expectedAttr.width);
+    expect(baseComponent).toHaveStyle('min-width: ' + expectedAttr.minWidth);
+    expect(baseComponent).toHaveStyle('max-width: ' + expectedAttr.maxWidth);
+    expect(baseComponent).toHaveStyle('height: ' + expectedAttr.height);
+    expect(baseComponent).toHaveStyle('min-height: ' + expectedAttr.minHeight);
+    expect(baseComponent).toHaveStyle('max-height: ' + expectedAttr.maxHeight);
     expect(baseComponent).toHaveStyle('border-bottom-left-radius: ' + expectedAttr.borderBottomLeftRadius);
     expect(baseComponent).toHaveStyle('border-bottom-right-radius: ' + expectedAttr.borderBottomRightRadius);
     expect(baseComponent).toHaveStyle('border-top-right-radius: ' + expectedAttr.borderTopRightRadius);
