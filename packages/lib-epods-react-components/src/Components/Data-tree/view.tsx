@@ -13,6 +13,7 @@ export const View = (props: IDummyProps) => {
     size,
     verticalHeaderAlignment = 'middle',
     verticalCellAligment = 'middle',
+    sortingIconHide = false,
     ...rest
   } = props;
   const _stripped = stripped ? 'p-treetable-striped ' : '';
@@ -27,6 +28,7 @@ export const View = (props: IDummyProps) => {
 
   const _headerAlignment = 'p-treetable-header-' + verticalHeaderAlignment;
   const _cellAligment = 'p-treetable-cell-' + verticalCellAligment;
+  const _sortingIconHide = sortingIconHide ? ' p-treetable-sorting-icon-hide' : '';
 
   return (
     <div
@@ -38,7 +40,7 @@ export const View = (props: IDummyProps) => {
       <TreeTable
         ref={rootref}
         {...rest}
-        className={`${props.className} ${_stripped} ${_bordered} ${_size} ${_headerAlignment} ${_cellAligment}`}
+        className={`${props.className} ${_stripped} ${_bordered} ${_size} ${_headerAlignment} ${_cellAligment}${_sortingIconHide}`}
       ></TreeTable>
     </div>
   );

@@ -76,6 +76,7 @@ const DataTreeComponent = (props: any) => {
       emptyMessage="No records found."
       selectionMode="checkbox"
       onSelectionChange={onSelectionChange}
+      sortingIconHide={props.sortingIconHide}
     >
       <Column
         field="text"
@@ -262,5 +263,15 @@ describe('DataTree component', () => {
       fireEvent.click(await screen.findByLabelText('Next'));
     });
     expect(await screen.findByText('2 of 2', { selector: "span[class='p-paginator-current']" })).toBeInTheDocument();
+  });
+
+  test('should add p-treetable-sorting-icon-hide class', () => {
+    const DataTreeWithTheme = wrappedWithTheme(
+      <DataTreeComponent testId={`${testId}-sortingIconHide`} sortingIconHide={true} />
+    );
+    render(<DataTreeWithTheme />);
+    expect(
+      screen.getByTestId('epo-data-tree-sortingIconHide').getElementsByClassName('p-treetable-sorting-icon-hide')[0]
+    ).toBeInTheDocument();
   });
 });

@@ -4,10 +4,8 @@ import { Button } from '../../Button';
 import { Tag } from '../../Tag';
 import { Badge } from '../../Badge';
 import { data2 as data } from '../../Data-tree/exampleData';
-import { DataTable, DataTableProps } from '..';
-import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
+import { DataTable } from '..';
 import { Input } from '../../Input';
-import { useStyletron } from '../../../Themes';
 
 import { Decorator } from '../../../Utilities/Storybook/DocsDecorator';
 import { Primary, ArgsTable, PRIMARY_STORY } from '@storybook/addon-docs/blocks';
@@ -163,6 +161,8 @@ export const PlaygroundLite = ({
   rowsPerPage,
   alwaysShowPaginator,
   paginator,
+  sortMode,
+  sortingIconHide,
 }: any) => {
   const [items, setItems] = useState([]);
 
@@ -314,6 +314,8 @@ export const PlaygroundLite = ({
         globalFilter={globalFilterValue}
         onRowReorder={onRowReorder}
         selection={selectedCars3}
+        sortMode={sortMode}
+        sortingIconHide={sortingIconHide}
         onSelectionChange={(e: any) => setSelectedCars3(e.value)}
       >
         {!_selectable && <Column rowReorder style={{ width: '0em', paddingRight: '0' }} />}

@@ -20,7 +20,7 @@ import {
   cars,
   data,
   dataBMCD,
-  folderStructureData,
+  folderStructureData
 } from '../exampleData';
 
 export default {
@@ -169,6 +169,8 @@ export const Paginator = () => {
       globalFilter={globalFilter1}
       header={header1}
       selectionMode="checkbox"
+      sortingIconHide={true}
+      sortMode="multiple"
       onSelectionChange={(e: any) => setSelectedNodeKeys1(e.value)}
       paginator
       rowsPerPage={3}
@@ -390,6 +392,16 @@ export const Sort = () => {
         <Column field="type" header="Type" sortable></Column>
       </DataTree>
     </>
+  );
+};
+
+export const sortingIconHide = () => {
+  return (
+    <DataTree value={folderStructureData} sortingIconHide={true} sortMode="multiple">
+      <Column field="name" header="Name" expander sortable></Column>
+      <Column field="size" header="Size" sortable></Column>
+      <Column field="type" header="Type" sortable></Column>
+    </DataTree>
   );
 };
 

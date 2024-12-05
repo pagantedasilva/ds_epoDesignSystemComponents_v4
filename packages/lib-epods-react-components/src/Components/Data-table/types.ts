@@ -4,10 +4,9 @@ import {
   DataTableEditingRows,
   DataTableRowEditParams,
   DataTableSelectParams,
-  DataTableUnselectParams,
+  DataTableUnselectParams
 } from 'primereact/datatable';
 import { PaginatorTemplate } from '../Paginator/types';
-import { DataTableSelectParams } from 'primereact/datatable';
 
 type SortOrderType = 1 | 0 | -1 | undefined | null;
 
@@ -83,11 +82,20 @@ export interface ISmartState {}
 export interface ISharedOwnProps {
   stripped?: boolean;
   bordered?: boolean;
-  columns?: { field: string; header: string }[] | undefined;
+  columns?: { field: string; header: string }[];
   hideColumns?: 'header' | 'footer';
   children?: any;
   size?: 'mini' | 'compact' | 'default' | 'large';
   justifyCenterHeader?: boolean;
+  /**
+   * Defines the header sorting icons hiding mode, valid values are "true" and "false".
+   * @defaultValue false
+   */
+  sortingIconHide?: boolean;
+  /**
+   * Unique identifier for test purposes.
+   */
+  testId?: string;
 }
 
 export interface ISharedExternalProps {
@@ -146,7 +154,7 @@ export interface ISharedExternalProps {
   /**
    * Order to sort the data by default.
    */
-  sortOrder?: 1 | 0 | -1 | undefined | null;
+  sortOrder?: 1 | 0 | -1 | null;
   /**
    * An array of SortMeta objects to sort the data by default in multiple sort mode.
    */
@@ -154,11 +162,11 @@ export interface ISharedExternalProps {
   /**
    * Defines whether sorting works on single column or on multiple columns.
    */
-  sortMode?: 'multiple' | 'single' | undefined;
+  sortMode?: 'multiple' | 'single';
   /**
    * Default sort order of an unsorted column.
    */
-  defaultSortOrder?: 0 | 1 | -1 | null | undefined;
+  defaultSortOrder?: 0 | 1 | -1 | null;
   /**
    * When enabled, columns can have an un-sorted state.
    */
@@ -170,7 +178,7 @@ export interface ISharedExternalProps {
   /**
    * Specifies the selection mode, valid values are "single" and "multiple".
    */
-  selectionMode?: 'multiple' | 'single' | 'checkbox' | 'radiobutton' | undefined;
+  selectionMode?: 'multiple' | 'single' | 'checkbox' | 'radiobutton';
   /**
    * Selected row in single mode or an array of values in multiple mode.
    */
@@ -182,7 +190,7 @@ export interface ISharedExternalProps {
   /**
    * Algorithm to define if a row is selected, valid values are "equals" that compares by reference and "deepEquals" that compares all fields.
    */
-  compareSelectionBy?: 'deepEquals' | 'equals' | undefined;
+  compareSelectionBy?: 'deepEquals' | 'equals';
   /**
    * A property to uniquely identify a record in data.
    */
@@ -228,7 +236,7 @@ export interface ISharedExternalProps {
   /**
    * Defines whether the overall table width should change on column resize, valid values are "fit" and "expand".
    */
-  columnResizeMode?: 'fit' | 'expand' | undefined;
+  columnResizeMode?: 'fit' | 'expand';
   /**
    * When enabled, columns can be reordered using drag and drop.
    */
@@ -320,7 +328,7 @@ export interface ISharedExternalProps {
   /**
    * Defines where a stateful table keeps its state, valid values are "session" for sessionStorage, "local" for localStorage and "custom".
    */
-  stateStorage?: 'custom' | 'local' | 'session' | undefined;
+  stateStorage?: 'custom' | 'local' | 'session';
   /**
    * Defines editing mode, options are "cell" and "row".
    */

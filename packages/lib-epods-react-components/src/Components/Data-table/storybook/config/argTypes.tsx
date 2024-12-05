@@ -1,5 +1,3 @@
-import React from 'react';
-
 export const argTypes = {
   header: { table: { category: 'Example properties' }, type: 'boolean' },
   footer: { table: { category: 'Example properties' }, type: 'boolean' },
@@ -14,6 +12,13 @@ export const argTypes = {
   stripped: { table: { category: 'Experimental (non-validated)' }, type: 'boolean' },
   bordered: { table: { category: 'Experimental (non-validated)' }, type: 'boolean' },
   verticalCellAligment: { table: { category: 'Experimental (non-validated)' } },
+  sortingIconHide: {
+    description: 'Defines the header sorting icons hiding mode',
+    table: { category: 'Theme and layout' },
+    type: {
+      summary: 'boolean',
+    },
+  },
   loading: {
     description: 'Displays a loading graphic to indicate data load is in progress',
     table: { category: 'Theme and layout' },

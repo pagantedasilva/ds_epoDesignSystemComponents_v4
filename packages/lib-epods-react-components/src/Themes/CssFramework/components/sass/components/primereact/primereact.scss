@@ -568,6 +568,47 @@ button {
 	z-index: 1;
 }
 
+/* header sorting icon hide*/
+.p-datatable.p-datatable-sorting-icon-hide .p-datatable-thead > tr > th.p-sortable-column {
+  position: relative;
+
+  .p-column-title {
+    max-width: 100% !important;
+  }
+
+  & .p-sortable-column-icon,
+  & .p-sortable-column-badge {
+    background-color: inherit;
+    visibility: hidden;
+    position: absolute;
+    top: calc(50% - var(--epods--space-inset-s));
+  }
+
+  .p-sortable-column-badge {
+    right: 5px;
+  }
+
+  .p-sortable-column-icon {
+    right: 5px;
+  }
+
+  &:has(.p-sortable-column-badge) {
+    .p-sortable-column-icon {
+      right: 18px;
+    }
+  }
+
+  &:hover,
+  &:focus-visible {
+    & .p-sortable-column-icon,
+    & .p-sortable-column-badge {
+      visibility: visible;
+
+    }
+  }
+}
+
+
 .p-dropdown {
 	display: inline-flex;
 	cursor: pointer;
@@ -1195,6 +1236,45 @@ input.p-dropdown-label {
 .p-treetable .p-sortable-column {
 	cursor: pointer;
 	user-select: none;
+}
+
+/* header sorting icon hide*/
+.p-treetable.p-treetable-sorting-icon-hide .p-treetable-thead > tr > th.p-sortable-column {
+  position: relative;
+
+  .p-column-title {
+    max-width: 100% !important;
+  }
+
+  & .p-sortable-column-icon,
+  & .p-sortable-column-badge {
+    background-color: inherit;
+    visibility: hidden;
+    position: absolute;
+    top: calc(50% - var(--epods--space-inset-s));
+  }
+
+  .p-sortable-column-badge {
+    right: 5px;
+  }
+
+  .p-sortable-column-icon {
+    right: 5px;
+  }
+
+  &:has(.p-sortable-column-badge) {
+    .p-sortable-column-icon {
+      right: 18px;
+    }
+  }
+
+  &:hover,
+  &:focus-visible {
+    & .p-sortable-column-icon,
+    & .p-sortable-column-badge {
+      visibility: visible;
+    }
+  }
 }
 
 .p-treetable-auto-layout > .p-treetable-wrapper {

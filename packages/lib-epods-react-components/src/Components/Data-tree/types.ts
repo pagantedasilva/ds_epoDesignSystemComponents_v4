@@ -84,6 +84,11 @@ export interface ISharedOwnProps {
   stripped?: boolean;
   bordered?: boolean;
   size?: 'mini' | 'compact' | 'default' | 'large';
+  /**
+   * Defines the header sorting icons hiding mode, valid values are "true" and "false".
+   * @defaultValue false
+   */
+  sortingIconHide?: boolean;
 }
 
 export interface ISharedExternalProps {
@@ -226,7 +231,7 @@ export interface ISharedExternalProps {
   /**
    * Mode for filtering valid values are lenient and strict. Default is lenient.
    */
-  filterMode?: 'lenient' | 'strict' | undefined;
+  filterMode?: 'lenient' | 'strict';
   /**
    * ColumnCroup component for header.
    */

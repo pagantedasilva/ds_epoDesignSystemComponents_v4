@@ -1244,8 +1244,8 @@
 		height: 1.143rem;
 		min-width: 1.143rem;
 		line-height: 1.143rem;
-		color: #495057;
-		background: #e3f2fd;
+		// color: #495057;
+		// background: #e3f2fd;
 		margin-left: 5px;
 	}
 	.p-treetable .p-sortable-column:not(.p-highlight):hover {
@@ -1260,6 +1260,11 @@
 	.p-treetable .p-sortable-column.p-highlight {
 		// background: #f8f9fa;
 		// color: #2196f3;
+		 .p-sortable-column-icon,
+		 .p-sortable-column-badge {
+			 background-color: inherit;
+		     color: var(--epods--color-text-primary-action);
+		 }
 	}
 	.p-treetable .p-sortable-column.p-highlight .p-sortable-column-icon {
 		// color: #2196f3;
