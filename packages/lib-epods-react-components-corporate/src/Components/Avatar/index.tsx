@@ -7,35 +7,30 @@ import { MIcon } from '@epo/epods-react-components/lib/Components/Icon';
 export const Avatar = React.forwardRef((props: AvatarProps, ref) => {
   const { children, shape = 'circle', name, size = 'normal', icon = false, ...rest } = props;
 
-  let baseSizeProp = 'default';
-  let iconSizeProp = 'medium';
-
-  if (size === 'small') {
-    baseSizeProp = 'mini';
-    iconSizeProp = 'var(--epods--avatar-min-icon-size)';
-  } else if (size === 'normal') {
-    baseSizeProp = 'default';
-    iconSizeProp = 'var(--epods--avatar-default-icon-size)';
-  } else if (size === 'large') {
-    baseSizeProp = 'large';
-    iconSizeProp = 'var(--epods--avatar-large-icon-size)';
-  } else {
-    baseSizeProp = size;
-    iconSizeProp = size;
-  }
-
-  const backgroundColor = () => {
-    if (icon) {
-      return { backgroundColor: 'var(--epods--color-bg-tertiary)' };
-    } else {
-      return {};
-    }
+  const sizeMapping = {
+    small: {
+      baseSize: 'mini',
+      iconSize: 'var(--epods--avatar-min-icon-size)',
+    },
+    normal: {
+      baseSize: 'default',
+      iconSize: 'var(--epods--avatar-default-icon-size)',
+    },
+    large: {
+      baseSize: 'large',
+      iconSize: 'var(--epods--avatar-large-icon-size)',
+    },
   };
+
+  const { baseSize, iconSize } = sizeMapping[size] || { baseSize: size, iconSize: size };
+
+  const backgroundColor = icon ? { backgroundColor: 'var(--epods--color-bg-tertiary)' } : {};
+  const borderRadiusStyle = shape === 'square' ? { borderRadius: '0' } : {};
 
   const IconAvatar = () => {
     return (
       <div className="d-flex align-items-center justify-content-center w-100 h-100 rounded-circle">
-        <MIcon icon="person" size={iconSizeProp} color={'var(--epods--color-bg-secondary-active)'} />
+        <MIcon icon="person" size={iconSize} color={'var(--epods--color-bg-secondary-active)'} />
       </div>
     );
   };
@@ -45,17 +40,17 @@ export const Avatar = React.forwardRef((props: AvatarProps, ref) => {
       {...rest}
       name={name}
       ref={ref}
-      size={baseSizeProp}
+      size={baseSize}
       overrides={{
         Root: {
           ...(icon && { props: { 'aria-label': name || 'Avatar picture' } }),
           style: {
-            ...(shape === 'square' && { borderRadius: '0' }),
-            ...backgroundColor(),
+            ...borderRadiusStyle,
+            ...backgroundColor,
           },
         },
         Avatar: {
-          style: { ...(shape === 'square' && { borderRadius: '0' }) },
+          style: { ...borderRadiusStyle },
           ...(icon && { component: IconAvatar }),
         },
         Initials: {
