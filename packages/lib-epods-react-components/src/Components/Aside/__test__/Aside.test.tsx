@@ -1,5 +1,5 @@
 import React from 'react';
-import { render, screen, cleanup, waitFor } from '@testing-library/react';
+import { render, screen, cleanup, waitFor, fireEvent } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { axe, toHaveNoViolations } from 'jest-axe';
 import { wrappedWithTheme } from '../../../Utilities/test/test-utils';
@@ -242,6 +242,19 @@ describe('Aside component with size variations', () => {
   const changeSize = jest.fn();
   const pinMode = jest.fn();
 
+  const baseProps = {
+    "data-testid": "aside-test",
+    onClose: () => closeAside(),
+    pinMode: { default: false },
+    containerSizes: [500, 800, 1200],
+    closeable: true,
+    pinable: true,
+    minimumOverlayWidth: 450,
+    onSizeChanged: () => changeSize(),
+    onPinModeChanged: () => pinMode(),
+    defaultSizeIndex: -1,
+  };
+
   const AsideWithThemeDefault = wrappedWithTheme(
     <>
       <Button
@@ -256,16 +269,7 @@ describe('Aside component with size variations', () => {
       <div className={'d-flex bg-canvas overflow-hidden'} style={{ height: '600px' }}>
         <div>
           <Aside
-            data-testid="aside-test"
-            onClose={() => closeAside()}
-            pinMode={{ default: false }}
-            containerSizes={[500, 800, 1200]}
-            closeable
-            pinable
-            minimumOverlayWidth={450}
-            onSizeChanged={() => changeSize()}
-            onPinModeChanged={() => pinMode()}
-            defaultSizeIndex={-1}
+            {...baseProps}
           >
             <p>
               This is a test! On this section there can be a variety of content, such as text, tables, images, videos,
@@ -332,5 +336,159 @@ describe('Aside component with size variations', () => {
     userEvent.click(screen.getByText('S', { selector: 'button' }));
     expect(screen.getByTestId('aside-test').querySelector('[data-epo="overlay"]')).toHaveStyle('width: 500px');
     expect(changeSize).toHaveBeenCalled();
+  });
+
+  test('Should have correct standard width for overlay which different sizes', async () => {
+    const AsideWithThemeDefault = wrappedWithTheme(
+      <>
+        <div className={'d-flex bg-canvas overflow-hidden'} style={{ height: '600px', minHeight: '600px', minWidth: '1200px' }}>
+          <div>
+            <Aside
+              {...baseProps}
+            >
+              <p>
+                content aside.
+              </p>
+            </Aside>
+          </div>
+          <div>
+            <div className={`p-m m-m bg border border-light rounded`}>
+              <p>
+                Some content more.
+              </p>
+            </div>
+          </div>
+        </div>
+      </>
+    );
+
+    const { container, getByTestId, getByRole, getByLabelText } = render(<AsideWithThemeDefault />);
+    const placeholder = container.querySelector('[data-epo="placeholder"]');
+    const overlay = getByTestId('overlay');
+    const buttonS = getByRole('button', { name: 'S' });
+    const buttonM = getByRole('button', { name: 'M' });
+    const buttonL = getByRole('button', { name: 'L' });
+    const pinButton = getByLabelText('Pin Button');
+    expect(placeholder).toBeInTheDocument();
+    expect(overlay).toBeInTheDocument();
+    expect(buttonS).toBeInTheDocument();
+    expect(buttonM).toBeInTheDocument();
+    expect(buttonL).toBeInTheDocument();
+    expect(pinButton).toBeInTheDocument();
+
+    expect(placeholder).toHaveStyle(`
+      width: 0px;
+    `);
+
+    fireEvent.click(buttonS);
+    await waitFor(() => {
+      expect(overlay).toHaveStyle(`
+        width: 500px;
+      `);
+      expect(placeholder).toHaveStyle(`
+      width: 0px;
+    `);
+    });
+
+    fireEvent.click(buttonM);
+    await waitFor(() => {
+      expect(overlay).toHaveStyle(`
+        width: 800px;
+      `);
+      expect(placeholder).toHaveStyle(`
+      width: 0px;
+    `);
+    });
+
+    fireEvent.click(buttonL);
+    await waitFor(() => {
+      expect(overlay).toHaveStyle(`
+        width: 1200px;
+      `);
+      expect(placeholder).toHaveStyle(`
+      width: 0px;
+    `);
+    });
+
+    fireEvent.click(pinButton);
+
+    fireEvent.click(buttonS);
+    await waitFor(() => {
+      expect(placeholder).toHaveStyle(`
+        width: 500px;
+      `);
+    });
+
+    fireEvent.click(buttonM);
+    await waitFor(() => {
+      expect(placeholder).toHaveStyle(`
+        width: 800px;
+      `);
+    });
+
+    fireEvent.click(buttonL);
+    await waitFor(() => {
+      expect(placeholder).toHaveStyle(`
+        width: 1200px;
+      `);
+    });
+  });
+
+  test('Should have correct initial width for placeholder overlay', async () => {
+    const AsideWithThemeDefault = wrappedWithTheme(
+      <>
+        <div className={'d-flex bg-canvas overflow-hidden'} style={{ height: '600px', minHeight: '600px', minWidth: '1200px' }}>
+          <div>
+            <Aside
+              {...baseProps} initialOverlayWidth={550}
+            >
+              <p>
+                content aside.
+              </p>
+            </Aside>
+          </div>
+          <div>
+            <div className={`p-m m-m bg border border-light rounded`}>
+              <p>
+                Some content more.
+              </p>
+            </div>
+          </div>
+        </div>
+      </>
+    );
+
+    const { container, getByTestId, getByRole, getByLabelText } = render(<AsideWithThemeDefault />);
+    const placeholder = container.querySelector('[data-epo="placeholder"]');
+    const draggable = container.querySelector('[draggable="true"]') as Element | Node | Document | Window;
+    const pinButton = getByLabelText('Pin Button');
+    const overlay = getByTestId('overlay');
+
+    expect(draggable).toHaveStyle(`
+      cursor: default;
+    `);
+
+    expect(overlay).toHaveStyle(`
+      width: 550px;
+    `);
+
+    expect(placeholder).toHaveStyle(`
+      width: 0px;
+    `);
+
+    fireEvent.dragStart(draggable);
+    await waitFor(() => {
+      expect(draggable).toHaveStyle(`
+        cursor: context-menu;
+      `);
+    });
+
+    fireEvent.click(pinButton);
+
+    await waitFor(() => {
+      expect(placeholder).toHaveStyle(`
+        width: 550px;
+      `);
+    });
   });
 });
