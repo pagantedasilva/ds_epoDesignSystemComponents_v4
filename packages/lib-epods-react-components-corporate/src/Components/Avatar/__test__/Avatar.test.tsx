@@ -201,7 +201,7 @@ describe('Avatar style variations - with name and size', () => {
 
 describe('Avatar style variations - with name, size and src', () => {
   const expectedAttr = {
-    backgroundColor: 'transparent',
+    backgroundColor: 'var(--epods--avatar-background)',
     borderBottomLeftRadius: '50%',
     borderBottomRightRadius: '50%',
     borderTopLeftRadius: '50%',
