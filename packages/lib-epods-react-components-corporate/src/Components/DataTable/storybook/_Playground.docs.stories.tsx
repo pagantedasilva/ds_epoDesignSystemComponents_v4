@@ -1,5 +1,5 @@
 import React, { useRef, useEffect, useState, createRef } from 'react';
-import { Column } from '../../../../../lib-epods-react-components/src/Components/Column'
+import { Column } from '../../../../../lib-epods-react-components/src/Components/Column';
 import { Button } from '../../Button';
 import { Tag } from '../../Tag';
 import { data2 as data } from '../../../../../lib-epods-react-components/src/Components/Data-tree/storybook/exampleData';
@@ -15,7 +15,6 @@ import { argTypes } from './config/argTypes';
 
 export default {
   title: 'Information/Datatable',
-  component: DataTable,
   argTypes: argTypes,
   args: {
     story: 'prod',
@@ -27,9 +26,10 @@ export const PlaygroundLite = ({
   footer,
   reordenable,
   sortable,
-  bordered,
-  stripped,
+  showGridlines,
+  stripedRows,
   filter,
+  filterAdvanced,
   selectable,
   size,
   verticalCellAligment,
@@ -55,48 +55,51 @@ export const PlaygroundLite = ({
     setItems(data);
   }, []);
 
-  const headerBar = (
-    <>
-      <div className="mt-n-s2">
-        <div className="d-flex align-items-center justify-content-between px-l">
-          <h3 className="my-m">Table title</h3>
-          <div className="p-datatable-search">
-            <Input
-              type="search"
-              onChange={(e: any) => {
-                setGlobalFilter((e.target as HTMLInputElement).value);
-              }}
-              placeholder={globalSearchPlaceholder}
-              aria-label="Real label"
-              //iconBefore="search"
-            />
+  const headerBar = () => {
+    const _size = size == 'small' ? 'compact' : 'default';
+    return (
+      <>
+        <div className="mt-n-s2">
+          <div className="d-flex align-items-center justify-content-between px-l">
+            <h3 className="my-m">Table title</h3>
+            <div className="p-datatable-search">
+              <Input
+                type="search"
+                onChange={(e: any) => {
+                  setGlobalFilter((e.target as HTMLInputElement).value);
+                }}
+                placeholder={globalSearchPlaceholder}
+                aria-label="Real label"
+                //iconBefore="search"
+              />
+            </div>
           </div>
+          <span className="hr mx-n-s d-block my-0" />
+          <div className="py-s  px-l">
+            {/*  <b>{selectedCars3?.length || 0} Selected </b> */}
+            <Button size={_size} className="ml-m" shape="first" disabled={!_selectable} theme="secondary">
+              Bulk action
+            </Button>
+            <Button size={_size} shape="last" disabled={!_selectable} theme="secondary">
+              Bulk action
+            </Button>
+            <Button
+              size={_size}
+              className="ml-m"
+              //theme="toggle"
+              isSelected={!_selectable}
+              onClick={() => {
+                _setSelectable(!_selectable);
+              }}
+            >
+              Reordenable
+            </Button>
+          </div>
+          <span className="hr mx-n-s d-block my-0" />
         </div>
-        <span className="hr mx-n-s d-block my-0" />
-        <div className="py-s  px-l">
-         {/*  <b>{selectedCars3?.length || 0} Selected </b> */}
-          <Button size={size} className="ml-m" shape="first" disabled={!_selectable} theme="secondary">
-            Bulk action
-          </Button>
-          <Button size={size} shape="last" disabled={!_selectable} theme="secondary">
-            Bulk action
-          </Button>
-          <Button
-            size={size}
-            className="ml-m"
-            //theme="toggle"
-            isSelected={!_selectable}
-            onClick={() => {
-              _setSelectable(!_selectable);
-            }}
-          >
-            Reordenable
-          </Button>
-        </div>
-        <span className="hr mx-n-s d-block my-0" />
-      </div>
-    </>
-  );
+      </>
+    );
+  };
 
   const displaySelection = (data: any) => {
     if (!data || data.length === 0) {
@@ -156,10 +159,11 @@ export const PlaygroundLite = ({
   };
 
   const buttonBodyTemplate = (value) => {
+    const _size = size == 'small' ? 'mini' : 'default';
     return (
       <>
         <span className="p-column-title">Action</span>
-        <Button onClick={() => console.log(dt)} theme="tertiary">
+        <Button onClick={() => console.log(dt)} theme="tertiary" className="my-n-m" size={_size}>
           {value.data.button}
         </Button>
       </>
@@ -179,8 +183,8 @@ export const PlaygroundLite = ({
         fixedPaginator={fixedPaginator}
         header={header && headerBar}
         footer={footer && footerBar}
-        bordered={bordered}
-        stripped={stripped}
+        showGridlines={showGridlines}
+        stripedRows={stripedRows}
         verticalCellAligment={verticalCellAligment}
         size={size}
         ref={dt}
@@ -191,6 +195,7 @@ export const PlaygroundLite = ({
         onRowReorder={onRowReorder}
         selection={selectedCars3}
         onSelectionChange={(e: any) => setSelectedCars3(e.value)}
+        filterDisplay={filterAdvanced ? 'menu' : 'row'}
       >
         {!_selectable && <Column rowReorder style={{ width: '0em', paddingRight: '0' }} />}
         {_selectable && <Column selectionMode="multiple" style={{ width: '3em' }} />}
