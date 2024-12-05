@@ -5,7 +5,7 @@ import { AvatarProps } from './types';
 import { MIcon } from '@epo/epods-react-components/lib/Components/Icon';
 
 export const Avatar = React.forwardRef((props: AvatarProps, ref) => {
-  const { children, shape = 'circle', name, size, icon = false, src, ...rest } = props;
+  const { children, shape = 'circle', name, size, icon = false, ...rest } = props;
 
   let baseSizeProp = 'default';
   let iconSizeProp = 'medium';
@@ -22,13 +22,19 @@ export const Avatar = React.forwardRef((props: AvatarProps, ref) => {
   }
 
   const backgroundColor = () => {
-    if (src) {
-      return { backgroundColor: 'transparent' };
-    } else if (icon) {
+    if (icon) {
       return { backgroundColor: 'var(--epods--color-bg-tertiary)' };
     } else {
       return {};
     }
+  };
+
+  const IconAvatar = () => {
+    return (
+      <div className="d-flex align-items-center justify-content-center w-100 h-100 rounded-circle">
+        <MIcon icon="person" size={iconSizeProp} color={'var(--epods--color-bg-secondary-active)'} />
+      </div>
+    );
   };
 
   return (
@@ -39,7 +45,7 @@ export const Avatar = React.forwardRef((props: AvatarProps, ref) => {
       size={baseSizeProp}
       overrides={{
         Root: {
-          ...((src || icon) && { props: { 'aria-label': name || 'Avatar picture' } }),
+          ...(icon && { props: { 'aria-label': name || 'Avatar picture' } }),
           style: {
             ...(shape === 'square' && { borderRadius: '0' }),
             ...backgroundColor(),
@@ -47,20 +53,10 @@ export const Avatar = React.forwardRef((props: AvatarProps, ref) => {
         },
         Avatar: {
           style: { ...(shape === 'square' && { borderRadius: '0' }) },
-          component: () => {
-            if (icon && icon === true) {
-              return (
-                <div className="d-flex align-items-center justify-content-center w-100 h-100 rounded-circle">
-                  <MIcon icon="person" size={iconSizeProp} color={'var(--epods--color-bg-secondary-active)'} />
-                </div>
-              );
-            } else if (src) {
-              return <img src={src} aria-label={name || 'Avatar picture'} className="w-100 h-100 rounded-circle" />;
-            }
-          },
+          ...(icon && { component: IconAvatar }),
         },
         Initials: {
-          ...((src || icon) && { component: () => <></> }),
+          ...(icon && { component: () => <></> }),
         },
       }}
     />
