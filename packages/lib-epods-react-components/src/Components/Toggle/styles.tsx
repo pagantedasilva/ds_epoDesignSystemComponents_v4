@@ -30,20 +30,19 @@ export const ToggleTrackBaseStyles = (props: ISmartCustomProps): StyleObject => 
   };
 };
 
-export const ToggleCircleStyles = ({ $theme, $error, $checked, $isHovered }, size: keyof typeof Size = 'default') => ({
+export const ToggleCircleStyles = ({ $error, $checked, $isHovered }, size: keyof typeof Size = 'default') => ({
   width: `var(--epods--${size}-toggle-circle-width)`,
   height: `var(--epods--${size}-toggle-circle-height)`,
-  backgroundColor: $theme.toggle.toggleCircleBackground,
+  backgroundColor: 'var(--epods--color-text-inverted)',
   ...borderWidth($error && !$checked ? 'var(--epods--toggle-circle-error-border-width)' : '0'),
   ...borderStyle('solid'),
-  ...borderColor($isHovered ? $theme.toggle.toggleTrackErrorHoverBorder : $theme.toggle.toggleTrackErrorBorder),
+  ...borderColor($isHovered ? 'var(--epods--color-bg-toggle-off-hover)' : 'var(--epods--color-bg-toggle-error)'),
   ...marginSize('0px !important', '0px !important', '0px !important', '0px !important'),
   boxShadow: 'none',
 });
 
 // Toggle track default styles
 export const ToggleTrack = (
-  $theme,
   $isHovered: boolean,
   $error: boolean,
   $checked: boolean,
@@ -52,13 +51,13 @@ export const ToggleTrack = (
 ) => {
   // Default
   let result: {} = {
-    backgroundColor: $theme.colors.toggleTrackFill,
+    backgroundColor: 'var(--epods--color-bg-toggle-off)',
     ...borderWidth('1px'),
     ...($isFocused ? focusRing : {}),
   };
 
   if ($isHovered) {
-    result = { ...result, backgroundColor: $theme.toggle.toggleTrackHover };
+    result = { ...result, backgroundColor: 'var(--epods--color-bg-toggle-off-hover)' };
   }
 
   // Checked
@@ -75,9 +74,9 @@ export const ToggleTrack = (
       ...result,
       ...borderWidth('var(--epods--toggle-track-error-border-width)'),
       ...borderStyle('solid'),
-      ...borderColor($theme.toggle.toggleTrackErrorBorder),
+      ...borderColor('var(--epods--color-bg-toggle-error)'),
       // override focusRing color
-      '--epods--color-bg-primary': $theme.toggle.toggleTrackErrorBorder,
+      '--epods--color-bg-primary': 'var(--epods--color-bg-toggle-error)',
       outline: 'var(--epods--toggle-track-error-outline-width) var(--epods--color-bg-toggle-error) solid',
       outlineOffset: '-1px',
       ...(!$checked ? { boxShadow: '0 0 0 1px var(--epods--color-bg-toggle-error)' } : {}),
@@ -86,22 +85,22 @@ export const ToggleTrack = (
     if ($isHovered) {
       result = {
         ...result,
-        backgroundColor: $theme.toggle.toggleTrackErrorHover,
-        ...borderColor($theme.toggle.toggleTrackErrorHoverBorder),
+        backgroundColor: 'var(--epods--color-bg-toggle-off-hover)',
+        ...borderColor('var(--epods--color-bg-toggle-off-hover)'),
       };
     }
     if ($checked) {
       result = {
         ...result,
         ...borderStyle('solid'),
-        backgroundColor: $theme.toggle.toggleTrackErrorChecked,
+        backgroundColor: 'var(--epods--color-bg-toggle-error)',
       };
 
       if ($isHovered) {
         result = {
           ...result,
-          backgroundColor: $theme.toggle.toggleTrackErrorCheckedHover,
-          ...borderColor($theme.toggle.toggleTrackErrorCheckedHover),
+          backgroundColor: 'var(--epods--color-bg-toggle-error-hover)',
+          ...borderColor('var(--epods--color-bg-toggle-error-hover)'),
         };
       }
     }
@@ -111,12 +110,12 @@ export const ToggleTrack = (
   if ($disabled) {
     result = {
       ...result,
-      backgroundColor: $theme.colors.toggleTrackFillDisabled,
+      backgroundColor: 'var(--epods--color-bg-toggle-off-disabled)',
     };
     if ($checked) {
       result = {
         ...result,
-        backgroundColor: $theme.toggle.toggleTrackDisabledChecked,
+        backgroundColor: 'var(--epods--color-bg-primary-disabled)',
       };
     }
   }
@@ -171,10 +170,10 @@ export const ToggleInnerLabelStyles = ({ $checked }, props: ISmartCustomProps): 
       };
 };
 
-export const ToggleLabelStyles = ({ $theme, $disabled }): StyleObject => ({
+export const ToggleLabelStyles = ($disabled): StyleObject => ({
   ...marginSize('0', '0', '0', '0'),
   ...paddingSize('0', '0', '0', '0'),
-  lineHeight: $theme.radio.labelHeight, // TODO: Need to review the CSS framework, it shod be 24px when fontsize is 16px
+  lineHeight: 'var(--epods--line-height-p)',
   fontFamily: 'var(--epods--font-base)',
   fontSize: 'var(--epods--default-toggle-font-size)',
   color: $disabled ? 'var(--epods--toggle-label-color-disabled)' : 'var(--epods--toggle-label-color)',

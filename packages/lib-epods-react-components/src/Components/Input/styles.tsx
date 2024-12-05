@@ -23,9 +23,9 @@ export const InputBaseFontStyle = (props: IDummyProps) => {
   return {
     maxWidth: '100%',
     minWidth: '0',
-    fontFamily: 'var(--epods--font-secondary)',
-    fontWeight: 'normal',
     lineHeight: 'var(--epods--line-height-p)',
+    fontFamily: 'var(--epods--font-base)',
+    fontWeight: '100',
     fontSize: props.size ? `var(--epods--input-${props.size}-font-size)` : 'var(--epods--input-default-font-size)',
     color: 'var(--epods--color-input-text)',
   };
@@ -39,66 +39,48 @@ export const InputSpacing = (props: IDummyProps) => {
   };
 };
 
-const InputContainerFocused = ($isFocused: boolean) => {
+const InputContainerFocused = ($isFocused: boolean, size: string = 'default') => {
   return {
     ...($isFocused ? focusRingNoGap : {}),
     ...borderColor('transparent !important'),
   };
 };
 
-const InputContainerError = ($error: boolean, $isFocused: boolean) => {
+const InputContainerError = ($error: boolean) => {
   return {
-    ...borderColor($error ? 'var(--epods--input-border-error)' : 'var(--epods--input-border)'),
-    backgroundColor: $error ? 'var(--epods--input-fill-error)' : 'var(--epods--color-bg-input)',
-    boxShadow: $error
-      ? $isFocused
-        ? 'var(--epods--input-shadow-focused-error)'
-        : 'var(--epods--input-shadow-error)'
-      : 'none',
+    ...borderColor($error ? 'var(--epods--color-signal-error-border)' : 'var(--epods--color-border)'),
+    backgroundColor: $error ? 'var(--epods--color-signal-error-bg)' : 'var(--epods--color-bg-input)',
   };
 };
 
-const InputContainerWarning = ($warning: boolean, $isFocused: boolean) => {
+const InputContainerWarning = ($warning: boolean) => {
   return {
-    ...borderColor($warning ? 'var(--epods--input-border-warning)' : 'var(--epods--input-border)'),
-    backgroundColor: $warning ? 'var(--epods--input-fill-warning)' : 'var(--epods--input-fill)',
-    boxShadow: $warning
-      ? $isFocused
-        ? 'var(--epods--input-shadow-focused-warning)'
-        : 'var(--epods--input-shadow-warning)'
-      : 'none',
-    // ? 'var(--epods--input-shadow-warning)' : 'none'
+    ...borderColor($warning ? 'var(--epods--color-signal-warning-border)' : 'var(--epods--color-border)'),
+    backgroundColor: $warning ? 'var(--epods--color-signal-warning-bg)' : 'var(--epods--color-bg-input)',
   };
 };
 
-const InputContainerPositive = ($positive: boolean, $isFocused: boolean) => {
+const InputContainerPositive = ($positive: boolean) => {
   return {
-    ...borderColor($positive ? 'var(--epods--input-border-positive)' : 'var(--epods--input-border)'),
-    backgroundColor: $positive ? 'var(--epods--input-fill-positive)' : 'var(--epods--input-fill)',
-    boxShadow: $positive
-      ? $isFocused
-        ? 'var(--epods--input-shadow-focused-positive)'
-        : 'var(--epods--input-shadow-positive)'
-      : 'none',
-    // ? 'var(--epods--input-shadow-positive)' : 'none'
+    ...borderColor($positive ? 'var(--epods--color-signal-success-border)' : 'var(--epods--color-border)'),
+    backgroundColor: $positive ? 'var(--epods--color-signal-success-bg)' : 'var(--epods--color-bg-input)',
   };
 };
 
 const InputReadonlyStyles = (phantom: boolean) => {
   return {
     backgroundColor: 'var(--epods--color-bg-input-readonly)',
-    ...borderColor(phantom ? 'transparent' : 'var(--epods--input-border-readonly)'),
-    boxShadow: 'none',
+    ...borderColor(phantom ? 'transparent' : 'var(--epods--color-border)'),
     ':hover': {
       backgroundColor: 'var(--epods--color-bg-input-readonly)',
-      ...borderColor('var(--epods--input-border)'),
+      ...borderColor('var(--epods--color-border)'),
     },
   };
 };
 
 const InputDisabledStyles = () => {
   return {
-    ...borderColor('var(--epods--input-border-disabled)'),
+    ...borderColor('var(--epods--color-border-light)'),
     ...borderWidth('var(--epods--border-width-input)'),
     backgroundColor: 'var(--epods--color-bg-input)',
     color: 'var(--epods--color-text-disabled)',
@@ -115,16 +97,17 @@ export const InputEpoCustoms = (
   $warning: boolean,
   props: IDummyProps
 ) => {
-  const { disableFocusRing = false } = props;
+  const { disableFocusRing = false, size } = props;
 
-  const focusCtrl = !disableFocusRing && $isFocused ? InputContainerFocused($isFocused) : {};
-  const errorCtrl = $error ? InputContainerError($error, $isFocused) : {};
-  const positiveCtrl = $positive ? InputContainerPositive($positive, $isFocused) : {};
-  const warningCtrl = $warning ? InputContainerWarning($warning, $isFocused) : {};
-  const readonlyCtrl = props.readOnly && !props.disabled ? InputReadonlyStyles(!!props.phantom) : {};
+  const focusCtrl = !disableFocusRing && $isFocused ? InputContainerFocused($isFocused, size) : {};
+  const errorCtrl = $error ? InputContainerError($error) : {};
+  const positiveCtrl = $positive ? InputContainerPositive($positive) : {};
+  const warningCtrl = $warning ? InputContainerWarning($warning) : {};
+  // const readonlyCtrl = props.readOnly && !props.disabled ? InputReadonlyStyles(!!props.phantom) : {};
+  const readonlyCtrl = props.readOnly && !props.disabled ? InputDisabledStyles() : {}; // Done to make readOnly and disable look the same
   const disabledCtrl = props.disabled && !props.readOnly ? InputDisabledStyles() : {};
   const readOnlyColorType =
-    props.readOnly && props.disabled ? { backgroundColor: 'var(--epods--input-fill-readonly)' } : {};
+    props.readOnly && props.disabled ? { backgroundColor: 'var(--epods--color-bg-input-readonly)' } : {};
 
   return {
     ...focusCtrl,
@@ -138,7 +121,6 @@ export const InputEpoCustoms = (
 };
 
 export const ForceRemoveBorders = {
-  //TODO: remove !important
   maxWidth: '100%',
   boxShadow: 'none !important',
   ...borderWidth('0 !important'),
@@ -165,7 +147,7 @@ export const InputColorStyle = (props: IDummyProps) => {
 export const IconBeforeInputStyles = () => {
   return {
     paddingLeft: '0',
-    paddingRight: 'var(--epods--space-inset-xs2)', //$theme.input.inputPaddingRightIconBefore,
+    paddingRight: 'var(--epods--space-inset-xs2)',
     alignItems: 'center',
     display: 'flex',
   };
@@ -174,7 +156,7 @@ export const IconBeforeInputStyles = () => {
 export const IconAfterInputStyles = () => {
   return {
     paddingLeft: 'var(--epods--space-inset-xs) !important',
-    paddingRight: 'var(--epods--space-inset-s)', //$theme.input.inputPaddingRightIconAfter,
+    paddingRight: 'var(--epods--space-inset-s)',
     alignItems: 'center',
     display: 'flex',
   };

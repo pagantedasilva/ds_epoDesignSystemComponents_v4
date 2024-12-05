@@ -20,7 +20,7 @@ import { CardSubcomponentProps } from '../../../CardSubcomponents/types';
 import { CardTitleSubcomponent } from '../../../CardSubcomponents/Title';
 import { CardInformationSubcomponent } from '../../../CardSubcomponents/Information';
 import { Card } from '../../../Card';
-import { Label } from '../../../Label';
+import { CardLabel } from '../../../CardLabel';
 
 export default {
   title: 'Cards/Content Card/Variants/Events',

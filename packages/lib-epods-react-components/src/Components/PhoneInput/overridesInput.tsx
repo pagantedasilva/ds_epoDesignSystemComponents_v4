@@ -95,7 +95,7 @@ export const overridesInput = (props: IDummyProps, noDataAriaProps: any) => {
       },
     },
     EndEnhancer: {
-      style: ({ $theme }: any) => {
+      style: () => {
         return {
           ...IconAfterInputStyles(),
           backgroundColor: 'transparent',
@@ -103,7 +103,7 @@ export const overridesInput = (props: IDummyProps, noDataAriaProps: any) => {
       },
     },
     StartEnhancer: {
-      style: ({ $theme }: any) => {
+      style: () => {
         return {
           ...IconBeforeInputStyles(),
           backgroundColor: 'transparent',

@@ -3,7 +3,7 @@ import React, { useState } from 'react';
 import { Button } from '../../Button/index';
 import { Popover } from '../../Popover/index';
 import { ItemWrapper, MainButtonOption, SecondaryActions } from './DeclarativeView';
-import { splitButtonStyle } from '../../ItemList/styles';
+import { splitButtonStyle } from '../styles';
 import useOnClickOutside from '../../../Utilities/hooks/useOnClickOutside';
 import { useSimpleFocusManager } from '../../../Lib/SimpleFocusManager';
 
