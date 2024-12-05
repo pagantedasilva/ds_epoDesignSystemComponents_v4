@@ -202,6 +202,12 @@ describe('Avatar style variations - with name and size', () => {
 describe('Avatar style variations - with name, size and src', () => {
   const expectedAttr = {
     backgroundColor: 'var(--epods--avatar-background)',
+    width: '200px',
+    minWidth: '200px',
+    maxWidth: '200px',
+    height: '200px',
+    minHeight: '200px',
+    maxHeight: '200px',
     borderBottomLeftRadius: '50%',
     borderBottomRightRadius: '50%',
     borderTopLeftRadius: '50%',
@@ -210,7 +216,7 @@ describe('Avatar style variations - with name, size and src', () => {
 
   const validSrc = 'https://picsum.photos/130';
 
-  const AvatarComponent = wrappedWithTheme(<Avatar name={'Florinel Maierean'} size={'small'} src={validSrc}></Avatar>);
+  const AvatarComponent = wrappedWithTheme(<Avatar name={'Florinel Maierean'} size="200px" src={validSrc}></Avatar>);
 
   afterEach(cleanup);
   expect.extend(toHaveNoViolations);

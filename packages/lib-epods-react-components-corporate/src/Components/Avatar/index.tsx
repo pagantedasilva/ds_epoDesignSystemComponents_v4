@@ -5,7 +5,7 @@ import { AvatarProps } from './types';
 import { MIcon } from '@epo/epods-react-components/lib/Components/Icon';
 
 export const Avatar = React.forwardRef((props: AvatarProps, ref) => {
-  const { children, shape = 'circle', name, size, icon = false, ...rest } = props;
+  const { children, shape = 'circle', name, size = 'normal', icon = false, ...rest } = props;
 
   let baseSizeProp = 'default';
   let iconSizeProp = 'medium';
@@ -19,6 +19,9 @@ export const Avatar = React.forwardRef((props: AvatarProps, ref) => {
   } else if (size === 'large') {
     baseSizeProp = 'large';
     iconSizeProp = 'var(--epods--avatar-large-icon-size)';
+  } else {
+    baseSizeProp = size;
+    iconSizeProp = size;
   }
 
   const backgroundColor = () => {
