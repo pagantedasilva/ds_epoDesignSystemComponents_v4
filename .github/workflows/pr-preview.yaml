@@ -51,4 +51,4 @@ jobs:
         uses: rossjrw/pr-preview-action@v1
         with:
           source-dir: ./packages/lib-epods-react-components-corporate/.out
-          custom-url: pages.git.epo.org/design-system/ds_epoDesignSystemComponents_v4_corporate/
+          custom-url: pages.git.epo.org/design-system/ds_epoDesignSystemComponents_v4_corporate
