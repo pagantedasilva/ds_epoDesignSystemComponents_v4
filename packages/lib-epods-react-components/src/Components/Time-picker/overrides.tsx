@@ -43,9 +43,9 @@ export const overrides = (props: any, isExpanded: boolean, positive: boolean, ic
     },
     /* BORDES AND COLORS */
     ControlContainer: {
-      style: ({ $isFocused, $error, $theme, $disabled }) => {
+      style: ({ $isFocused, $error, $disabled }) => {
         return {
-          ...(dropdownStatusStyle($error, positive, $isFocused, $disabled, $theme, props.readOnly) as any),
+          ...(dropdownStatusStyle($error, positive, $isFocused, $disabled, props.readOnly) as any),
           ...props.ControlContainerStyle,
         };
       },
@@ -83,10 +83,10 @@ export const overrides = (props: any, isExpanded: boolean, positive: boolean, ic
       },
     },
     ValueContainer: {
-      style: ({ $theme }: any) => {
+      style: () => {
         return {
           cursor: props.preset === 'multi' ? 'pointer' : undefined,
-          ...(valueContainerPaddingStyles($theme, props) as any), // left paddings
+          ...(valueContainerPaddingStyles(props) as any), // left paddings
           color: 'var(--epods--color-text-primary)',
         };
       },

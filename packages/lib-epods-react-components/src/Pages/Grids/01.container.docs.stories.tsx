@@ -36,8 +36,7 @@ export default {
 };
 
 /* 
-export const clickControl = (mode "checkbox" | "radio", selected: number[], index: number, setSelected: any) => {
-	// TODO: check for setSelected type, should not be any
+export const clickControl = (mode "checkbox" | "radio", selected: number[], index: number, setSelected: boolean) => {
 	if (index >= -1) {
 		if (mode === 'checkbox') {
 			if (!selected.includes(index)) {
@@ -85,33 +84,33 @@ export const Container = () => {
   return (
     <div className="vh-100 w-100 m-0 p-0 overflow-hidden bg-body text-primary d-flex flex-column">
       <Header
-				backgroundColor='var(--epods--color-bg)'
-				zIndex={101}
-				productName='CSS Grids'
-				globalNavigation={true}
-				className='mb-s'
-				leftLayout={
-					<>
-						<Label className='ml-m mr-s'>Container: </Label>
-						<ButtonGroup theme='toggle' onClick={onClickHandle} mode='radio' selected={selected}>
-							<Button ellipsis>Default</Button>
-							<Button ellipsis>Fluid</Button>
-							<Button ellipsis>Fixed</Button>
-						</ButtonGroup>
-						<Label className='ml-m mr-s'>Layouts: </Label>
-						<ButtonGroup theme='toggle' onClick={onClickHandle2} mode='radio' selected={selected2}>
-							<Button ellipsis>Base grid</Button>
-							<Button ellipsis>Subgrid</Button>
-							<Button ellipsis>Subgrid no-gutter</Button>
-						</ButtonGroup>
-						<ButtonGroup theme='toggle' onClick={onClickHandle3} mode='checkbox' selected={selected3}>
-							<Button ellipsis>Grid</Button>
-							<Button ellipsis>Regions</Button>
-							<Button ellipsis>Content</Button>
-						</ButtonGroup>
-					</>
-				}
-			/>
+        backgroundColor="var(--epods--color-bg)"
+        zIndex={101}
+        productName="CSS Grids"
+        globalNavigation={true}
+        className="mb-s"
+        leftLayout={
+          <>
+            <Label className="ml-m mr-s">Container: </Label>
+            <ButtonGroup theme="toggle" onClick={onClickHandle} mode="radio" selected={selected}>
+              <Button ellipsis>Default</Button>
+              <Button ellipsis>Fluid</Button>
+              <Button ellipsis>Fixed</Button>
+            </ButtonGroup>
+            <Label className="ml-m mr-s">Layouts: </Label>
+            <ButtonGroup theme="toggle" onClick={onClickHandle2} mode="radio" selected={selected2}>
+              <Button ellipsis>Base grid</Button>
+              <Button ellipsis>Subgrid</Button>
+              <Button ellipsis>Subgrid no-gutter</Button>
+            </ButtonGroup>
+            <ButtonGroup theme="toggle" onClick={onClickHandle3} mode="checkbox" selected={selected3}>
+              <Button ellipsis>Grid</Button>
+              <Button ellipsis>Regions</Button>
+              <Button ellipsis>Content</Button>
+            </ButtonGroup>
+          </>
+        }
+      />
 
       <main role="main" data-themeswitcher="theme-switcher-control" className="m-0 p-0  flex-grow-1">
         <div className={`${container} h-100 position-relative`}>

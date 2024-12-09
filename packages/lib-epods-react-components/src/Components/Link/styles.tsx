@@ -30,15 +30,7 @@ const getLineHeight = (size: TSize) => {
 /**
  * LINK STYLES
  */
-export const linkStyles = ({
-  disabled,
-  theme,
-  size,
-}: {
-  disabled: boolean;
-  theme: typeof Theme;
-  size: TSize;
-}): StyleObject => {
+export const linkStyles = ({ disabled, size }: { disabled: boolean; size: TSize }): StyleObject => {
   return {
     textDecoration: 'none',
     fontFamily: 'var(--epods--link-font-family)',
@@ -56,29 +48,29 @@ export const linkStyles = ({
     borderBottomStyle: 'solid',
     borderBottomColor: 'transparent',
     backgroundColor: 'transparent',
-    color: disabled ? theme.link.linkDisabled : theme.colors.linkText,
+    color: disabled ? 'var(--epods--color-link-text-disabled)' : 'var(--epods--color-link-text)',
     display: 'inline-flex',
     alignItems: 'center',
     ':hover': {
       borderBottomWidth: '1px',
       marginBottom: '-1px',
-      color: disabled ? theme.link.linkDisabled : theme.colors.linkHover,
+      color: disabled ? 'var(--epods--color-link-text-disabled)' : 'var(--epods--color-link-text-hover)',
       borderBottomColor: 'unset',
       textDecoration: 'none',
     },
     ':active': {
-      color: disabled ? theme.link.linkDisabled : theme.colors.linkActive,
+      color: disabled ? 'var(--epods--color-link-text-disabled)' : 'var(--epods--color-link-text-active)',
       textDecoration: 'none',
     },
     ':visited': {
-      color: disabled ? theme.link.linkDisabled : theme.colors.linkVisited,
+      color: disabled ? 'var(--epods--color-link-text-disabled)' : 'var(--epods--color-link-text-visited)',
       textDecoration: 'none',
     },
     ':focus': focusRing,
   };
 };
 
-export const StyledLink = styled<'a', IDummyProps, typeof Theme>('a', ({ disabled, $theme, size = 'default' }) => ({
+export const StyledLink = styled<'a', IDummyProps, typeof Theme>('a', ({ disabled, size = 'default' }) => ({
   textDecoration: 'none',
   fontFamily: 'var(--epods--link-font-family)',
   fontSize: getFontSize(size),
@@ -88,19 +80,19 @@ export const StyledLink = styled<'a', IDummyProps, typeof Theme>('a', ({ disable
   borderBottomWidth: 'var(--epods--link-border-bottom-width)',
   borderBottomStyle: 'solid',
   borderBottomColor: 'transparent',
-  color: disabled ? $theme.link.linkDisabled : $theme.colors.linkText,
+  color: disabled ? 'var(--epods--color-link-text-disabled)' : 'var(--epods--color-link-text)',
   ':hover': {
     borderBottomWidth: 'var(--epods--link-border-bottom-width)',
-    color: disabled ? $theme.link.linkDisabled : $theme.colors.linkHover,
+    color: disabled ? 'var(--epods--color-link-text-disabled)' : 'var(--epods--color-link-text-hover)',
     borderBottomColor: 'unset',
     textDecoration: 'none',
   },
   ':active': {
-    color: disabled ? $theme.link.linkDisabled : $theme.colors.linkActive,
+    color: disabled ? 'var(--epods--color-link-text-disabled)' : 'var(--epods--color-link-text-active)',
     textDecoration: 'none',
   },
   ':visited': {
-    color: disabled ? $theme.link.linkDisabled : $theme.colors.linkVisited,
+    color: disabled ? 'var(--epods--color-link-text-disabled)' : 'var(--epods--color-link-text-visited)',
     textDecoration: 'none',
   },
   ':focus': focusRing,
@@ -120,24 +112,20 @@ export const StyledLink = styled<'a', IDummyProps, typeof Theme>('a', ({ disable
 }));
 
 /** Icons */
-export const iconStyles = (
-  { disabled, size = 'default' }: IDummyProps,
-  theme: typeof Theme,
-  propsStyles?: StyleObject
-) => ({
+export const iconStyles = ({ disabled, size = 'default' }: IDummyProps, propsStyles?: StyleObject) => ({
   fontSize: getFontSize(size),
   fontWeight: 'normal',
   lineHeight: getLineHeight(size),
   verticalAlign: 'sub',
-  color: disabled ? theme.link.linkDisabled : theme.colors.linkText,
+  color: disabled ? 'var(--epods--color-link-text-disabled)' : 'var(--epods--color-link-text)',
   ':hover': {
-    color: disabled ? theme.link.linkDisabled : theme.colors.linkHover,
+    color: disabled ? 'var(--epods--color-link-text-disabled)' : 'var(--epods--color-link-text-hover)',
   },
   ':active': {
-    color: disabled ? theme.link.linkDisabled : theme.colors.linkActive,
+    color: disabled ? 'var(--epods--color-link-text-disabled)' : 'var(--epods--color-link-text-active)',
   },
   ':visited': {
-    color: disabled ? theme.link.linkDisabled : theme.colors.linkVisited,
+    color: disabled ? 'var(--epods--color-link-text-disabled)' : 'var(--epods--color-link-text-visited)',
   },
   ...propsStyles,
 });
@@ -146,10 +134,10 @@ export const wrapperStyle = (): StyleObject => {
   return { display: 'inline-flex' };
 };
 
-export const iconBeforeStyles = (props: IDummyProps, theme: typeof Theme): StyleObject => {
-  return { marginRight: props.children ? theme.link.iconMargin : '0' };
+export const iconBeforeStyles = (props: IDummyProps): StyleObject => {
+  return { marginRight: props.children ? 'var(--epods--link-icon-margin)' : '0' };
 };
 
-export const iconAfterStyles = (props: IDummyProps, theme: typeof Theme): StyleObject => {
-  return { marginLeft: props.children ? theme.link.iconMargin : '0' };
+export const iconAfterStyles = (props: IDummyProps): StyleObject => {
+  return { marginLeft: props.children ? 'var(--epods--link-icon-margin)' : '0' };
 };

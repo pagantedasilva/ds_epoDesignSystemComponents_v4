@@ -48,7 +48,7 @@ exports[`Card component is rendered with react node body 1`] = `
             Card title
           </div>
           <span
-            class="epo_ce epo_cf epo_cg epo_ch epo_ci epo_cj epo_ck epo_cl epo_cm epo_cn epo_co epo_cp epo_cq epo_cr epo_cs epo_ct epo_be epo_cu epo_cv epo_cw epo_cx epo_cy ml-s"
+            class="ml-s epo_ce epo_cf epo_cg epo_ch epo_ci epo_cj epo_ck epo_cl epo_cm epo_cn epo_co epo_cp epo_cq epo_cr epo_cs epo_ct epo_be epo_cu epo_cv epo_cw epo_cx epo_cy"
             data-epo="epo-badge-40x"
           >
             1
@@ -91,7 +91,7 @@ exports[`Card component is rendered with thumbnail 1`] = `
             Card title
           </div>
           <span
-            class="epo_ce epo_cf epo_cg epo_ch epo_ci epo_cj epo_ck epo_cl epo_cm epo_cn epo_co epo_cp epo_cq epo_cr epo_cs epo_ct epo_be epo_cu epo_cv epo_cw epo_cx epo_cy ml-s"
+            class="ml-s epo_ce epo_cf epo_cg epo_ch epo_ci epo_cj epo_ck epo_cl epo_cm epo_cn epo_co epo_cp epo_cq epo_cr epo_cs epo_ct epo_be epo_cu epo_cv epo_cw epo_cx epo_cy"
             data-epo="epo-badge-40x"
           >
             1
@@ -199,7 +199,7 @@ exports[`Card component renders with ellipses 1`] = `
             Card title
           </div>
           <span
-            class="epo_ce epo_cf epo_cg epo_ch epo_ci epo_cj epo_ck epo_cl epo_cm epo_cn epo_co epo_cp epo_cq epo_cr epo_cs epo_ct epo_be epo_cu epo_cv epo_cw epo_cx epo_cy ml-s"
+            class="ml-s epo_ce epo_cf epo_cg epo_ch epo_ci epo_cj epo_ck epo_cl epo_cm epo_cn epo_co epo_cp epo_cq epo_cr epo_cs epo_ct epo_be epo_cu epo_cv epo_cw epo_cx epo_cy"
             data-epo="epo-badge-40x"
           >
             1

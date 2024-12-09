@@ -73,8 +73,7 @@ export const AnseraAccordion = () => {
         hideHorizontalSpacing
         hideVerticalSpacing
         title={sectionTitle}
-        headerBackground="white"
-        transparentContent
+        contentBackground="transparent"
       >
         <div style={{ paddingLeft: '36px' }}>Section content</div>
       </StatefulPanel>
@@ -86,8 +85,7 @@ export const AnseraAccordion = () => {
         hideHorizontalSpacing
         hideVerticalSpacing
         title={sectionTitle}
-        headerBackground="white"
-        transparentContent
+        contentBackground="transparent"
       >
         <div style={{ paddingLeft: '36px' }}>Section content</div>
       </StatefulPanel>
@@ -98,8 +96,7 @@ export const AnseraAccordion = () => {
         hideBorderBottom
         hideHorizontalSpacing
         hideVerticalSpacing
-        headerBackground="white"
-        transparentContent
+        contentBackground="transparent"
         title={
           <div className={'d-flex justify-content-between align-items-center w-100 '}>
             <div>{sectionTitle}</div>
@@ -163,6 +160,7 @@ export const AnseraAccordion = () => {
           hideVerticalSpacing
           hideShadow
           secondLevel
+          contentBackground="transparent"
         >
           <div style={{ paddingLeft: '36px' }}>Section content</div>
         </StatefulPanel>
@@ -176,6 +174,7 @@ export const AnseraAccordion = () => {
           hideBorderTop
           hideShadow
           secondLevel
+          contentBackground="transparent"
         >
           <div style={{ paddingLeft: '36px' }}>Section content</div>
         </StatefulPanel>
@@ -188,8 +187,7 @@ export const AnseraAccordion = () => {
         hideHorizontalSpacing
         hideVerticalSpacing
         title={sectionTitle}
-        headerBackground="white"
-        transparentContent
+        contentBackground="transparent"
       >
         <div style={{ paddingLeft: '36px' }}>Section content</div>
       </StatefulPanel>
@@ -199,8 +197,7 @@ export const AnseraAccordion = () => {
         rounded="rounded-last"
         hideHorizontalSpacing
         hideVerticalSpacing
-        headerBackground="white"
-        transparentContent
+        contentBackground="transparent"
         title={
           <div className={'d-flex justify-content-between align-items-center w-100 '}>
             <div>{sectionTitle}</div>
@@ -232,6 +229,7 @@ export const AnseraAccordion = () => {
         <StatefulPanel
           size="compact"
           rounded="rounded-0"
+          contentBackground="transparent"
           title={
             <div className={'d-flex justify-content-between align-items-center w-100 '}>
               <div>{subSectionTitle}</div>

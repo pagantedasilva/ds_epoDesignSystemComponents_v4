@@ -48,6 +48,3 @@ export const Buttons = {
   buttonDisabledSpinnerForeground: '#AFAFAF',
   buttonDisabledSpinnerBackground: '#E2E2E2',
 };
-
-//Add here custom vars
-export const customButtons = {};

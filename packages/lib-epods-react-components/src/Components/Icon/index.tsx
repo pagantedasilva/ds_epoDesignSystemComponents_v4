@@ -101,7 +101,6 @@ class ErrorBoundary extends React.Component<{ children: ReactNode }, { hasError:
 	};
 
 	// Storybook not working, even giving a path "../../Icons/"
-	// TODO: Need to test on real app
 	// If not working, this DIcon component have to be copied and pasted into projects
 	let MyComponent = lazy(() => import(path + pascalCase(icon)));
 

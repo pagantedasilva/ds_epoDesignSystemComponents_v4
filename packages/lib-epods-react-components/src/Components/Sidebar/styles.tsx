@@ -77,7 +77,7 @@ const defaultValues = {
 
 export const getSize = (size: TSize) => (size && isPresetSidebarSize(size) ? SidebarSizes[size] : defaultValues);
 
-export function itemStyles({ isactive, size }: SidebarItemProps & { $theme: typeof Theme }): StyleObject {
+export function itemStyles({ isactive, size }: SidebarItemProps): StyleObject {
   return {
     position: 'relative',
     // Override button default styles
@@ -86,14 +86,8 @@ export function itemStyles({ isactive, size }: SidebarItemProps & { $theme: type
     borderTop: 0,
     borderBottom: 0,
     textAlign: 'left',
-
-    width: '100%', //TODO: review if it is really needed :: icononly === 'true' ? undefined : '100%',
-
+    width: '100%', //review if it is really needed :: icononly === 'true' ? undefined : '100%',
     borderRightWidth: '0px', //'5px',
-
-    //paddingRight: 'var(--epods--space-inset-m)', //icononly === 'true' ? 'var(--epods--space-inset-l)' : $theme.sizing.scale700,
-    //paddingLeft: 'var(--epods--space-inset-m)',
-
     cursor: 'pointer',
     display: 'flex',
     alignItems: 'center',
@@ -104,7 +98,6 @@ export function itemStyles({ isactive, size }: SidebarItemProps & { $theme: type
     fontFamily: 'var(--epods--font-base-semibold)',
     fontWeight: 'normal',
     textDecoration: 'none',
-
     ...getSize(size),
 
     ':hover': {

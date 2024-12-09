@@ -120,9 +120,9 @@ interface ICheckboxCustomIcon {
 
 export const CheckboxCustomIcon = styled<'i', ICheckboxCustomIcon>(
   'i',
-  ({ checked, checkmarkIconActive, isFocused, disabled, $theme }) => {
+  ({ checked, checkmarkIconActive, isFocused, disabled }) => {
     const colorStatus = checked
-      ? checkmarkIconActive || $theme.colors.tickFillSelected
+      ? checkmarkIconActive || 'var(--epods--checkbox-tickFillSelected)'
       : 'var(--epods--checkbox-tickFill)';
     return {
       width: '16px',
@@ -130,7 +130,7 @@ export const CheckboxCustomIcon = styled<'i', ICheckboxCustomIcon>(
       display: 'flex',
       justifyContent: 'center',
       alignItems: 'center',
-      color: disabled ? $theme.colors.tickFillDisabled : colorStatus,
+      color: disabled ? 'var(--epods--checkbox-tickFillSelectedDisabled)' : colorStatus,
       fontSize: '22px',
       fontFamily: 'EPO-DS-Custom-Icon-Font-V2 !important',
       fontStyle: 'normal',
