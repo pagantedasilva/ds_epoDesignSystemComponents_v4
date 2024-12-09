@@ -30,6 +30,7 @@ export default [
   { ...createCSS('typography/index.js', 'typography') },
   { ...createCSS('color-palette/index.js', 'color-palette') },
   { ...createCSS('sizing/index.js', 'sizing') },
+  { ...createCSS('typography/index.js', 'typography') },
   { ...createCSS('theme-light/index.js', 'theme-light') },
   { ...createCSS('theme-light-mfe/index.js', 'theme-light-mfe') },
   { ...createCSS('theme-dark/index.js', 'theme-dark') },
