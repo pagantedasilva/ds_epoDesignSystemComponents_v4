@@ -1,26 +1,14 @@
-import { Splitter, SplitterPanel, SplitterProps } from 'primereact/splitter';
+import { Splitter, SplitterPanel } from 'primereact/splitter';
 import React from 'react';
+import { ISmartProps } from './types';
 
-export type SplitterPropsExt = SplitterProps & { panels: React.ReactNode[] };
+export const View = React.forwardRef((props: ISmartProps, ref: any) => {
+  const { children, dblClickHandler, pt, ...rest } = props;
 
-export const View = React.forwardRef((props: SplitterPropsExt, ref: any) => {
   return (
-    <Splitter
-      pt={{
-        gutterHandler: () => ({
-          style: {
-            display: 'none',
-          },
-        }),
-        gutter: () => ({
-          style: {
-            border: '1px solid var(--epods--color-border)',
-          },
-        }),
-      }}
-    >
-      {props.panels.map((panel, index) => (
-        <SplitterPanel key={index}>{panel}</SplitterPanel>
+    <Splitter {...rest} ref={ref} pt={{ gutter: { onDoubleClick: dblClickHandler || null, tabIndex: 0 }, ...pt }}>
+      {React.Children.map(children, (child) => (
+        <SplitterPanel>{child}</SplitterPanel>
       ))}
     </Splitter>
   );
