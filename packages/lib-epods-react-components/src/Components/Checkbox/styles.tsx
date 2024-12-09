@@ -306,7 +306,7 @@ export const ALL_STYLES = {
       },
       [PseudoState.HOVER]: {
         backgroundColor: 'var(--epods--checkbox-tickFillErrorHover)',
-        ...borderColor('var(--epods--checkbox-tickBorderError)'),
+        ...borderColor('var(--epods--checkbox-tickBorderErrorHover)'),
         boxShadow: 'var(--epods--checkbox-tickShadow)',
       },
       [PseudoState.DISABLED]: {
