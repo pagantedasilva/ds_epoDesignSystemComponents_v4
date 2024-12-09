@@ -1,12 +1,15 @@
 /* eslint-disable no-script-url */
-import { cleanup, fireEvent, getByTestId, getByText, render, screen, waitFor } from '@testing-library/react';
-import userEvent from '@testing-library/user-event';
+import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { axe, toHaveNoViolations } from 'jest-axe';
 import React from 'react';
 import { Sidebar, SidebarGroup, SidebarItem, SidebarMenuItem, SidebarMultiItem, SidebarSplitItem } from '../';
 import { wrappedWithTheme } from '../../../Utilities/test/test-utils';
 
 describe('Sidebar with no children', () => {
+  beforeEach(() => {
+    jest.clearAllMocks();
+  });
+
   afterEach(cleanup);
   expect.extend(toHaveNoViolations);
 
@@ -21,6 +24,10 @@ describe('Sidebar with no children', () => {
 });
 
 describe('Sidebar component with default settings', () => {
+  beforeEach(() => {
+    jest.clearAllMocks();
+  });
+
   const SidebarWithThemeDefault = wrappedWithTheme(
     <div>
       <div>
@@ -825,6 +832,9 @@ describe('Sidebar with layout, prop & style variations', () => {
 });
 
 describe('SidebarSplitItem with layout, props', () => {
+  beforeEach(() => {
+    jest.clearAllMocks();
+  });
 
   const mockOnclick = jest.fn();
 
@@ -857,18 +867,11 @@ describe('SidebarSplitItem with layout, props', () => {
     )
   };
 
-  beforeEach(() => {
-    jest.clearAllMocks();
-  });
-
   afterEach(() => {
     jest.restoreAllMocks();
     cleanup();
   });
 
-  expect.extend(toHaveNoViolations);
-
-  afterEach(cleanup);
   expect.extend(toHaveNoViolations);
 
   test('has no a11y errors', async () => {

@@ -1,12 +1,16 @@
 import React from 'react';
 import { render, screen, cleanup, waitFor, fireEvent } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { axe, toHaveNoViolations } from 'jest-axe';
+import { toHaveNoViolations } from 'jest-axe';
 import { wrappedWithTheme } from '../../../Utilities/test/test-utils';
 import { Aside } from '..';
 import { Button } from '../../Button';
 
 describe('Aside component with no children', () => {
+  beforeEach(() => {
+    jest.clearAllMocks();
+  });
+
   afterEach(cleanup);
   expect.extend(toHaveNoViolations);
 
@@ -23,6 +27,10 @@ describe('Aside component with no children', () => {
 });
 
 describe('Aside component with prop variations', () => {
+  beforeEach(() => {
+    jest.clearAllMocks();
+  });
+
   afterEach(cleanup);
   expect.extend(toHaveNoViolations);
 
@@ -101,6 +109,10 @@ describe('Aside component with prop variations', () => {
 });
 
 describe('Aside component functionality with default settings', () => {
+  beforeEach(() => {
+    jest.clearAllMocks();
+  });
+
   const setIsOpen = jest.fn();
   const closeAside = jest.fn();
   const changeSize = jest.fn();
@@ -237,6 +249,10 @@ describe('Aside component functionality with default settings', () => {
 });
 
 describe('Aside component with size variations', () => {
+  beforeEach(() => {
+    jest.clearAllMocks();
+  });
+
   const setIsOpen = jest.fn();
   const closeAside = jest.fn();
   const changeSize = jest.fn();
@@ -330,10 +346,10 @@ describe('Aside component with size variations', () => {
 
     expect(screen.getByText('This is a test', { exact: false })).toBeInTheDocument();
 
-    userEvent.click(screen.getByText('L', { selector: 'button' }));
+    fireEvent.click(screen.getByText('L', { selector: 'button' }));
     expect(changeSize).toHaveBeenCalled();
 
-    userEvent.click(screen.getByText('S', { selector: 'button' }));
+    fireEvent.click(screen.getByText('S', { selector: 'button' }));
     expect(screen.getByTestId('aside-test').querySelector('[data-epo="overlay"]')).toHaveStyle('width: 500px');
     expect(changeSize).toHaveBeenCalled();
   });
