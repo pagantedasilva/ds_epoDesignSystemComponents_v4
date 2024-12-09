@@ -193,7 +193,7 @@ export const CheckboxLabel = ($disabled: boolean, props: IDummyProps) => {
   const isTruncated = textDisplayMode === 'truncated';
 
   return {
-    paddingLeft: props.children ? 'var(--epods--space-inset-s)' : '0',
+    paddingLeft: props.children ? 'var(--epods--checkbox-label-padding-left)' : '0',
     alignItems: 'center',
     overflow: isTruncated ? 'hidden' : 'visible',
     whiteSpace: isTruncated ? 'nowrap' : 'normal',
