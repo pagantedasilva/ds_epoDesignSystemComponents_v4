@@ -1,5 +1,5 @@
 import { ISmartProps } from './types';
-import meta from '../../meta-data.json';
+import * as meta from '../../meta-data.json';
 
 export const overrides = (props: ISmartProps) => {
   const { overrides, size = 'default', ...rest } = props;
@@ -15,8 +15,8 @@ export const overrides = (props: ISmartProps) => {
   let _globalSize = size;
   let _globalFontSize = 'var(--epods--font-size-p)';
   if (Object.values(TSIZE).includes(size)) {
-    _globalSize = 'var(--epods--avartar-' + size + '-size)';
-    _globalFontSize = 'var(--epods--avartar-' + size + '-font-size)';
+    _globalSize = 'var(--epods--avatar-' + size + '-size)';
+    _globalFontSize = 'var(--epods--avatar-' + size + '-font-size)';
   }
 
   return {
