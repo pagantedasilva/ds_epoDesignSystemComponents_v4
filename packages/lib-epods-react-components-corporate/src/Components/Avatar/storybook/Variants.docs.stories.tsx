@@ -16,21 +16,21 @@ export const Variants = () => {
     <div className="p-m d-flex align-items-center flex-column">
       Image
       <div className="p-m d-flex align-items-start gap-s">
-        <Avatar src={'https://picsum.photos/id/433/72'} size="small"></Avatar>
-        <Avatar src={'https://picsum.photos/id/433/72'} size="normal"></Avatar>
-        <Avatar src={'https://picsum.photos/id/433/72'} size="large"></Avatar>
+        <Avatar name="John Marston" src={'https://picsum.photos/id/433/72'} size="small" />
+        <Avatar name="John Marston" src={'https://picsum.photos/id/433/72'} size="normal" />
+        <Avatar name="John Marston" src={'https://picsum.photos/id/433/72'} size="large" />
       </div>
       Icon
       <div className="p-m d-flex align-items-start gap-s">
-        <Avatar icon={true} size="small" shape="circle"></Avatar>
-        <Avatar icon={true} size="normal"></Avatar>
-        <Avatar icon={true} size="large"></Avatar>
+        <Avatar name="John Marston" icon={true} size="small" shape="circle" />
+        <Avatar name="John Marston" icon={true} size="normal" />
+        <Avatar name="John Marston" icon={true} size="large" />
       </div>
       Initials
       <div className="p-m d-flex align-items-start gap-s">
-        <Avatar name="John Marston" size="small"></Avatar>
-        <Avatar name="John Marston" size="normal"></Avatar>
-        <Avatar name="John Marston" size="large"></Avatar>
+        <Avatar name="John Marston" size="small" />
+        <Avatar name="John Marston" size="normal" />
+        <Avatar name="John Marston" size="large" />
       </div>
     </div>
   );
