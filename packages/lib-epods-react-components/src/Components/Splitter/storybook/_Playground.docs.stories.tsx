@@ -3,28 +3,40 @@ import React from 'react';
 import { Splitter } from '..';
 import { Decorator } from '../../../Utilities/Storybook/DocsDecorator';
 import { ISmartProps } from '../types';
-// import { examplesJson, infoDescription } from '../../Dialog/storybook/config/DocsConfig';
+import { examplesJson } from './config//DocsConfig';
 import { argTypes } from './config/argTypes';
 
-const examplesJson = [];
-const infoDescription = {};
-
 export default {
-  title: 'Experimental/Splitter',
+  title: 'Navigation/Splitter',
   component: Splitter,
   args: {
     story: 'prod',
   },
   argTypes,
   parameters: {
-    ...Decorator(Primary, ArgsTable, PRIMARY_STORY, examplesJson, infoDescription, argTypes),
+    ...Decorator(Primary, ArgsTable, PRIMARY_STORY, examplesJson, {}, argTypes),
   },
 };
 
-export const Playground = ({ layout = 'horizontal' }: ISmartProps) => {
+export const Playground = ({
+  layout = 'horizontal',
+  gutterSize = 1,
+  stateKey,
+  stateStorage,
+  step,
+  unstyled = false,
+}: ISmartProps) => {
   return (
     <div className="p-m" style={{ height: '400px', width: '100%' }}>
-      <Splitter layout={layout} style={{ height: '100%' }}>
+      <Splitter
+        layout={layout}
+        gutterSize={gutterSize}
+        stateKey={stateKey}
+        stateStorage={stateStorage}
+        step={step}
+        unstyled={unstyled}
+        style={{ height: '100%' }}
+      >
         <div>
           <h3>Panel 1</h3>
           <p>This is the content of the first panel. Try resizing the panels by dragging the divider.</p>
