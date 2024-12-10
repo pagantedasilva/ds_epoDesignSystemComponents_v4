@@ -56,7 +56,7 @@
     "test:watch": "jest --coverage --env=jsdom --passWithNoTests --watch",
     "storybook": "start-storybook",
     "storybook-docs": "start-storybook  --docs",
-    "build-storybook": "build-storybook  -c .storybook -o .out",
+    "build-storybook": "build-storybook -c .storybook -o .out",
     "build-storybook-docs": "build-storybook --docs",
     "prepublishOnly": "npm run build-prod",
     "lint": "eslint ./src/Components/Datepicker/** --color --quiet --fix",

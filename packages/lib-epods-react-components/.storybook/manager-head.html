@@ -16,6 +16,41 @@
     font-size: 62.5%;
   }
 
+  html,
+  body {
+    background: rgb(245 245 245) !important;
+    font-family:
+      'sourcesanspro-regular',
+      'Source Sans Pro',
+      'source sans pro',
+      system-ui,
+      -apple-system,
+      BlinkMacSystemFont,
+      'Roboto',
+      'Segoe UI',
+      Helvetica,
+      Arial,
+      sans-serif,
+      'Apple Color Emoji',
+      'Segoe UI Emoji',
+      'Segoe UI Symbol';
+  }
+
+  img[src='./logo_epo.png'] {
+    height: 62px;
+  }
+
+  button[title='Shortcuts'] {
+    border-radius: 4px;
+    background: white;
+    color: #333;
+    height: 32px;
+    width: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
   button,
   input,
   textarea,
@@ -24,6 +59,7 @@
       'sourcesanspro-regular',
       'Source Sans Pro',
       'source sans pro',
+      system-ui,
       -apple-system,
       BlinkMacSystemFont,
       'Roboto',
@@ -49,12 +85,15 @@
   }
 
   a.sidebar-item,
-  button.sidebar-item {
-    font-size: 18px;
+  button.sidebar-item,
+  a.sidebar-item *,
+  button.sidebar-item *,
+  div#storybook-explorer-menu {
     font-family:
       'sourcesanspro-regular',
       'Source Sans Pro',
       'source sans pro',
+      system-ui,
       -apple-system,
       BlinkMacSystemFont,
       'Roboto',
@@ -65,32 +104,175 @@
       'Apple Color Emoji',
       'Segoe UI Emoji',
       'Segoe UI Symbol';
+  }
+
+  a.sidebar-item,
+  button.sidebar-item {
     line-height: 22px;
     padding-top: 8px;
     padding-bottom: 8px;
   }
 
-  button.sidebar-item {
-    font-weight: bold;
-  }
-
+  a.sidebar-item,
+  button.sidebar-item,
   a.sidebar-item *,
   button.sidebar-item * {
     font-size: 16px;
-    font-family:
-      'sourcesanspro-regular',
-      'Source Sans Pro',
-      'source sans pro',
-      -apple-system,
-      BlinkMacSystemFont,
-      'Roboto',
-      'Segoe UI',
-      Helvetica,
-      Arial,
-      sans-serif,
-      'Apple Color Emoji',
-      'Segoe UI Emoji',
-      'Segoe UI Symbol';
+  }
+
+  button.sidebar-item {
+    font-weight: 600;
+  }
+
+  .search-field input {
+    border-radius: 4px !important;
+    background: white;
+    font-size: 16px;
+    height: 32px;
+  }
+
+  svg:has(+ input) path,
+  svg:has(+ input) {
+    color: black;
+    opacity: 1;
+    width: 14px !important;
+    height: 14px !important;
+    font-weight: bold;
+  }
+
+  a.sidebar-item svg,
+  button.sidebar-item svg {
+    width: 0;
+  }
+
+  button.sidebar-item > span {
+    border-left-color: black !important;
+    margin-top: 8px;
+  }
+
+  div.sidebar-subheading {
+    border-bottom: 1px solid lightgray;
+    margin-top: 24px;
+    padding-bottom: 8px;
+  }
+
+  div.sidebar-subheading button[data-action='collapse-root'] > span {
+    display: none;
+  }
+
+  div.sidebar-subheading button[data-action='collapse-root'] {
+    text-transform: none;
+    color: black;
+    letter-spacing: 0;
+    font-size: 20px;
+    padding-left: 6px;
+    line-height: 24px;
+  }
+
+  tbody.docblock-argstable-body * {
+    text-transform: none;
+    letter-spacing: 0;
+    font-size: 14px;
+  }
+
+  .sidebar-header,
+  div.search-field {
+    margin-left: -10px;
+    margin-right: -10px;
+  }
+
+  
+  div.search-field {
+    margin-left: -10px;
+    margin-right: 10px;
+    max-width: 400px;
+  }
+
+  div[role='main'] > div {
+    box-shadow: none;
+    border: 1px solid lightgray;
+  }
+
+  tr[title*='Hide'] span,
+  tr[title*='Show'] span {
+    font-weight: 700;
+    color: black;
+  }
+  tr[title*='Hide'] td,
+  tr[title*='Show'] td {
+    background: rgb(245 245 245) !important;
+  }
+
+  tr[title*='Hide'] *,
+  tr[title*='Show'] * {
+    cursor: pointer !important;
+  }
+
+  div#storybook-explorer-menu:before {
+    content: 'Version 3.1';
+    background: #c9e7ff;
+    padding: 6px;
+    border-radius: 4px;
+    text-align: center;
+    font-family: system-ui;
+  }
+
+  /* Search area */
+  li.search-result-item {
+    margin-top: 10px;
+    padding-inline-end: 5px;
+  }
+
+  li.search-result-item a {
+    font-size: 16px;
+  }
+
+  li.search-result-item .search-result-item--label > span {
+    font-size: 14px;
+    color: #777;
+  }
+
+  li.search-result-item .search-result-item--label > span span:nth-child(2) {
+    font-weight: 700;
+    font-size: 15px;
+    color: #333;
+  }
+
+  li.search-result-item a svg {
+    opacity: 0;
+  }
+
+  li.search-result-item button {
+    font-size: 16px;
+    color: #333;
+  }
+
+  li.search-result-item a strong,
+  li.search-result-item button strong {
+    font-weight: 400;
+  }
+
+  li.search-result-item a strong mark,
+  li.search-result-item button strong mark {
+    font-weight: 600;
+    color: #333;
+  }
+
+  li.search-result-item button svg {
+    color: transparent;
+    border-width: 2px 2px 0 0;
+    border-style: solid;
+    border-color: black;
+    transform: rotate(45deg);
+    width: 6px;
+    height: 6px;
+    margin-top: 7px;
+    margin-right: 11px;
+    opacity: 0;
+  }
+
+  li.search-result-item:has(button) {
+    display: none;
   }
 </style>
 
