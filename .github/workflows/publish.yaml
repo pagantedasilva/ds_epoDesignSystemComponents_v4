@@ -30,9 +30,18 @@ jobs:
   build:
     # The type of runner that the job will run on. Should always be self-hosted
     runs-on: design-system-default
+    permissions:
+      contents: 'write'
+      packages: 'write'
+      actions: 'read'
     env:
       buildTool: npm
     steps:
+      - uses: actions/create-github-app-token@v1
+        id: app-token
+        with:
+          app-id: ${{ vars.RELEASE_APPID }}
+          private-key: ${{ secrets.RELEASE_PACKAGE_PK}}
       - name: Setup Node
         uses: actions/setup-node@v4
         with:

@@ -31,9 +31,18 @@ jobs:
   build:
     if: github.ref != 'refs/heads/develop'
     runs-on: design-system-default
+    permissions:
+      contents: 'write'
+      packages: 'write'
+      actions: 'read'
     env:
       buildTool: npm
     steps:
+      - uses: actions/create-github-app-token@v1
+        id: app-token
+        with:
+          app-id: ${{ vars.RELEASE_APPID }}
+          private-key: ${{ secrets.RELEASE_PACKAGE_PK}}
       - name: Checkout
         uses: actions/checkout@v4
         with:
