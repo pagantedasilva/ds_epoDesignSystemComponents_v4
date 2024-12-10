@@ -19,7 +19,7 @@ concurrency:
 
 jobs:
   deploy-preview:
-    runs-on: web-default
+    runs-on: design-system-default
     steps:
       - name: Setup Node
         uses: actions/setup-node@v4
