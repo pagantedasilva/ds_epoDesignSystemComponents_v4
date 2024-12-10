@@ -1,6 +1,6 @@
 import React from 'react';
 import { HeadlineComponent, ExpandingSectionPanel } from '../index';
-import { HeadlinesPanelProps } from '../types';
+import { ExpandingSectionPanelProps } from '../types';
 import { argTypes } from './config/argTypes';
 
 export default {
@@ -12,7 +12,7 @@ export default {
   },
 };
 
-export const Playground = ({ ...args }: HeadlinesPanelProps) => {
+export const Playground = ({ ...args }: ExpandingSectionPanelProps) => {
   return (
     <div
       className="p-m"

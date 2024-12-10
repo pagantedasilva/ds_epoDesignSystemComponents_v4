@@ -1,17 +1,17 @@
 import React from 'react';
 import { CorporateStatefulPanelProps } from '../Panel/types';
 
-export type IHeadline = {
+export type IPanel = {
   checked: boolean;
   id: string;
 };
 
 export type ExpandingSectionPanelContextType = {
-  headlinesList: IHeadline[];
-  setHeadlinesList: React.Dispatch<React.SetStateAction<IHeadline[]>>;
+  panelsList: IPanel[];
+  setPanelsList: React.Dispatch<React.SetStateAction<IPanel[]>>;
 };
 
-export type HeadlinesPanelProps = {
+export type ExpandingSectionPanelProps = {
   /**
    * Child elements to be rendered within the panel.
    */
@@ -27,7 +27,7 @@ export type HeadlinesPanelProps = {
   separatorText?: string;
 } & Omit<CorporateStatefulPanelProps, 'hideSeparator'>;
 
-export type HeadlineProps = {
+export type ExpandingSectionProps = {
   /**
    * Indicates whether the headline is checked or not.
    */
