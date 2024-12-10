@@ -1,5 +1,6 @@
 import React from 'react';
-import { DataTable as BaseDataTable} from 'primereact/datatable';
+//import { DataTable as BaseDataTable} from 'primereact/datatable';
+import { DataTable as BaseDataTable } from '@epo/epods-react-components/lib/Components/Data-table';
 import { DataTableProps } from './types';
 import * as meta from '../../meta-data.json';
 
