@@ -3,7 +3,7 @@
 exports[`Chip Component Tests has snapshot render successfully 1`] = `
 <div>
   <span
-    class=""
+    class="  "
     data-epo="epo-badge-40x"
   >
     <div>
