@@ -41,7 +41,7 @@ describe('DashboardCardCarousel component', () => {
   };
 
   const DashboardCardCarouselWithThemeDefault = wrappedWithTheme(
-    <DashboardCardCarousel data-testid="epo-dashboardcard" key={JSON.stringify({ infiniteLoop: true })} infiniteLoop>
+    <DashboardCardCarousel data-testid="epo-dashboardcard" key={JSON.stringify({ circular: true })} circular>
       {mockLikes.map((likes) => testCard(likes))}
     </DashboardCardCarousel>
   );

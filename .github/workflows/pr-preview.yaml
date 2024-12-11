@@ -47,7 +47,7 @@ jobs:
         with:
           umbrella-dir: ./pr-preview/corporate
           source-dir: ./packages/lib-epods-react-components-corporate/.out
-          custom-url: pages.git.epo.org/design-system/ds_epoDesignSystemComponents_v4/corporate
+          custom-url: pages.git.epo.org/design-system/ds_epoDesignSystemComponents_v4
       - name: Deploy preview
         uses: rossjrw/pr-preview-action@v1
         with:
