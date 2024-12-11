@@ -1,5 +1,5 @@
 import React from 'react';
-import { useStyletron } from '../../Themes';
+import { StyleObject, useStyletron } from '../../Themes';
 
 export type CardProps = {
   border?: 'default' | 'light' | 'none';
@@ -60,3 +60,21 @@ export const Card = React.forwardRef((props: any, ref) => {
     </div>
   );
 });
+
+export const CardImage = (props) => {
+  const [css] = useStyletron();
+  const { className, children, url = 'https://picsum.photos/600/300', ...rest } = props;
+  const _background = props.noImage
+    ? ({ position: 'relative' } as StyleObject)
+    : ({
+        height: '220px',
+        backgroundImage: 'url("' + url + '")',
+        backgroundColor: '#E9EEF1',
+        backgroundRepeat: 'no-repeat',
+        backgroundSize: 'cover',
+        backgroundPositionY: '25%',
+        backgroundPositionX: '50%',
+        position: 'relative',
+      } as StyleObject);
+  return <div className={`${className} mx-n-m1 mt-n-s2 ${css(_background)}`}>{children}</div>;
+};

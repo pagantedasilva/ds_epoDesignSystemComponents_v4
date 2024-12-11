@@ -18,6 +18,7 @@
   --epods--font-size-tiny: 12px;
   --epods--font-size-c6: var(--epods--font-size-tiny);
   --epods--font-size-list: 16px;
+  --epods--font-size-card: 14px;
 
   /***/
   /* Line height Typography */
@@ -37,6 +38,7 @@
   --epods--line-height-tiny: 18px;
   --epods--line-height-c6: 18px;
   --epods--line-height-list: 24px;
+  --epods--line-height-card: 24px;
 
   /***/
   /* Margin bottom */
@@ -56,6 +58,7 @@
   --epods--margin-bottom-tiny: 20px;
   --epods--margin-bottom-c6: 18px;
   --epods--margin-bottom-list: 8px;
+  --epods--margin-bottom-card: 8px;
 
   @media screen and (min-width: $tablet-landscape-lg) {
     /***/
