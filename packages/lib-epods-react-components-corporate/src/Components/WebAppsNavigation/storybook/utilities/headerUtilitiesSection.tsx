@@ -1,7 +1,7 @@
 import React, { useEffect } from 'react';
 import { Button } from '@epo/epods-react-components/lib/Components/Button';
 import { DropdownSelector, DropdownSelectorOption } from '../../../DropdownSelector';
-import { LanguageType } from './languages/languages';
+import { LanguageType } from './languages/types';
 import { DropdownSelectorOptionObject } from '../../../DropdownSelector/types';
 
 export const HeaderUtilitiesSection = (props) => {

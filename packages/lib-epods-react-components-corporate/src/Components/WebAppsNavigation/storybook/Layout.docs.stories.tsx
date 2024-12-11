@@ -5,15 +5,18 @@ import { navigation } from './navigation';
 import { SearchButton, WebAppsHeader } from '../../WebAppsHeader';
 import { WebAppsHeaderProps } from '../../WebAppsHeader/types';
 import { HeaderUtilitiesSection } from './utilities/headerUtilitiesSection';
-import { LanguageType, languages } from './utilities/languages/languages';
+import { languages } from './utilities/languages/languages';
 import { LanguageSelector } from './utilities/languages/languageSelector';
-import { UserActionType, userActions } from './utilities/userActions/userActions';
+import { userActions } from './utilities/userActions/userActions';
 import { UserActionSelector } from './utilities/userActions/userActionSelector';
-import { AppType, apps } from './utilities/apps/apps';
+import { apps } from './utilities/apps/apps';
 import { AppSelector } from './utilities/apps/appSelector';
 import { FooterMinimal } from '../../Footer/storybook/assets/Footer';
 import { useStyletron } from '../../../Themes';
 import { argTypes } from './config/argTypes';
+import { LanguageType } from './utilities/languages/types';
+import { UserActionType } from './utilities/userActions/types';
+import { AppType } from './utilities/apps/types';
 
 export default {
   title: 'Navigation/WebAppsNavigation',
@@ -77,6 +80,7 @@ export const Layout = ({ ...args }: WebAppsHeaderProps) => {
       ></WebAppsHeader>
       <div className="d-flex">
         <WebAppsNavigation
+          backButtonText="Back"
           webAppsHeaderRef={webAppsHeaderRef}
           isMenuOpenOrExpanded={isMenuOpenOrExpanded}
           toggleMenu={toggleMenuFromSidebar}

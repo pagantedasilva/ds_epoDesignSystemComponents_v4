@@ -58,7 +58,7 @@ const BadgeStyles = (isNotification) => ({
   },
 });
 
-const notficationStyles = (hideNotification) => {
+const notificationStyles = (hideNotification) => {
   const _notification = hideNotification
     ? {}
     : {
@@ -110,7 +110,7 @@ export const BadgeNotification = React.forwardRef<HTMLDivElement, BadgeProps & {
       <div
         {...rest}
         ref={ref}
-        className={`${className || ''} position-relative ${css(notficationStyles(hideNotification))}`}
+        className={`${className || ''} position-relative ${css(notificationStyles(hideNotification))}`}
       >
         {children}
       </div>

@@ -1,9 +1,4 @@
-export type UserActionType = {
-  icon?: string;
-  label: string;
-  to: string;
-  badge?: string;
-};
+import { UserActionType } from './types';
 
 export const userActions: UserActionType[] = [
   {

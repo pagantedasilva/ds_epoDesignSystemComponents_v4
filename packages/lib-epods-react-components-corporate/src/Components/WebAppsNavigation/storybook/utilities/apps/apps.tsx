@@ -1,9 +1,4 @@
-export type AppType = {
-  icon?: string;
-  label: string;
-  to: string;
-  badge?: string;
-};
+import { AppType } from './types';
 
 export const apps: AppType[] = [
   {

@@ -10,8 +10,8 @@ interface PrimaryPanelProps {
   handleItemClick: (item: LinkedListItemType) => void;
 }
 
-export const PrimaryPanel = (args: PrimaryPanelProps) => {
-  const { isExpanded, navigationTree, handleItemClick } = args;
+export const PrimaryPanel = (props: PrimaryPanelProps) => {
+  const { isExpanded, navigationTree, handleItemClick } = props;
   const [css]: any = useStyletron();
   const itemRefs = useRef<{ [key: string]: HTMLElement | null }>({});
 
@@ -23,28 +23,28 @@ export const PrimaryPanel = (args: PrimaryPanelProps) => {
   });
 
   const handleKeyDown = (e: React.KeyboardEvent, index: number, length: number) => {
-    if (e.key === 'ArrowRight') {
-      e.preventDefault();
-      handleItemClick(navigationTree[index]);
-    } else {
-      baseHandleKeyDown(e, index, length);
-    }
-    if (e.key === 'Home') {
-      e.preventDefault();
-      const firstElement = parentRef.current.querySelector('[data-kb-key="0"]') as HTMLElement;
-      if (firstElement) {
-        firstElement.focus();
+    switch (e.key) {
+      case 'ArrowRight':
+        e.preventDefault();
+        handleItemClick(navigationTree[index]);
+        break;
+      case 'Home': {
+        e.preventDefault();
+        const firstElement = parentRef.current.querySelector('[data-kb-key="0"]') as HTMLElement;
+        firstElement?.focus(); // Should work if not, use if
+        break;
       }
-    } else if (e.key === 'End') {
-      e.preventDefault();
-      const lastElement = parentRef.current.querySelector(
-        `[data-kb-key="${navigationTree.length - 1}"]`
-      ) as HTMLElement;
-      if (lastElement) {
-        lastElement.focus();
+      case 'End': {
+        e.preventDefault();
+        const lastElement = parentRef.current.querySelector(
+          `[data-kb-key="${navigationTree.length - 1}"]`
+        ) as HTMLElement;
+        lastElement?.focus(); // Should work if not, use if
+        break;
       }
-    } else {
-      baseHandleKeyDown(e, index, length);
+      default:
+        baseHandleKeyDown(e, index, length);
+        break;
     }
   };
 

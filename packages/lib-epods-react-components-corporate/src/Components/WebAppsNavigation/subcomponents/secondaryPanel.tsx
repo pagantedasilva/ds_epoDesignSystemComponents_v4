@@ -1,11 +1,10 @@
 import React from 'react';
 import { useStyletron } from '../../../Themes';
 import { NavigationItem } from '../../NavigationItem/index';
-import ReactFocusLock from 'react-focus-lock';
 import { useSimpleFocusManager } from '@epo/epods-react-components/lib/Lib/SimpleFocusManager';
 
-export const SecondaryPanel = (args) => {
-  const { submenu, handleItemClick, handleBackClick, showBackButton } = args;
+export const SecondaryPanel = (props) => {
+  const { submenu, handleItemClick, handleBackClick, showBackButton, backButtonText } = props;
   const [css]: any = useStyletron();
 
   const navigableItems = showBackButton ? ['back', ...submenu] : submenu;
@@ -15,7 +14,6 @@ export const SecondaryPanel = (args) => {
     parentRef,
     focusFirst,
   } = useSimpleFocusManager({
-    // xaxisarrows: false,
     onEnter: (index) => {
       const actualIndex = showBackButton ? index - 1 : index;
       if (index === 0 && showBackButton) {
@@ -27,28 +25,33 @@ export const SecondaryPanel = (args) => {
   });
 
   const handleKeyDown = (e: React.KeyboardEvent, index: number, length: number) => {
-    if (e.key === 'ArrowRight') {
-      e.preventDefault();
-      handleItemClick(submenu[showBackButton ? index - 1 : index]);
-    } else if (e.key === 'ArrowLeft') {
-      e.preventDefault();
-      handleBackClick();
-    } else if (e.key === 'Home') {
-      e.preventDefault();
-      const firstElement = parentRef.current.querySelector('[data-kb-key="0"]') as HTMLElement;
-      if (firstElement) {
-        firstElement.focus();
+    switch (e.key) {
+      case 'ArrowRight':
+        e.preventDefault();
+        handleItemClick(submenu[showBackButton ? index - 1 : index]);
+        break;
+      case 'ArrowLeft': {
+        e.preventDefault();
+        handleBackClick();
+        break;
       }
-    } else if (e.key === 'End') {
-      e.preventDefault();
-      const lastElement = parentRef.current.querySelector(
-        `[data-kb-key="${showBackButton ? submenu.length : submenu.length - 1}"]`
-      ) as HTMLElement;
-      if (lastElement) {
-        lastElement.focus();
+      case 'Home': {
+        e.preventDefault();
+        const firstElement = parentRef.current.querySelector('[data-kb-key="0"]') as HTMLElement;
+        firstElement?.focus();
+        break;
       }
-    } else {
-      baseHandleKeyDown(e, index, length);
+      case 'End': {
+        e.preventDefault();
+        const lastElement = parentRef.current.querySelector(
+          `[data-kb-key="${showBackButton ? submenu.length : submenu.length - 1}"]`
+        ) as HTMLElement;
+        lastElement?.focus();
+        break;
+      }
+      default:
+        baseHandleKeyDown(e, index, length);
+        break;
     }
   };
 
@@ -72,7 +75,7 @@ export const SecondaryPanel = (args) => {
           }}
           data-kb-key={0}
         >
-          Back
+          {backButtonText || 'Back'}
         </NavigationItem>
       )}
       {submenu.map((item, index) => (

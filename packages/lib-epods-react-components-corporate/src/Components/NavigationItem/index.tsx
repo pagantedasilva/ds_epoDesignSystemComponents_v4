@@ -31,19 +31,20 @@ export const NavigationItem = React.forwardRef<HTMLButtonElement, NavigationItem
       {...{ part: `epo-navigationitem-${meta.version}` }}
     >
       <div className={css(!isCard ? navigationItemStyles : navigationCardStyles)}>
-        {icon && (badge === '' || badge == undefined) && (
+        {icon && !badge && (
           <MIcon icon={icon} size="var(--epods--icon-small)" color="var(--epods--color-text-button)" />
         )}
-        {icon && badge !== '' && badge !== undefined && (
+        {icon && badge && (
           <BadgeNotification theme={'error'} hideNotification={isExpanded}>
             <MIcon icon={icon} size="var(--epods--icon-small)" color="var(--epods--color-text-button)" />
           </BadgeNotification>
         )}
-        {isCard && <div className={`${css(navigationItemTextStyles(isExpanded))}`}>{children}</div>}
-        {!isCard && <div className={`text-ellipsis-1 ${css(navigationItemTextStyles(isExpanded))}`}>{children}</div>}
+        <div className={`${css(navigationItemTextStyles(isExpanded))} ${!isCard ? 'text-ellipsis-1' : ''}`}>
+          {children}
+        </div>
       </div>
       <div className="d-flex align-items-center">
-        {isExpanded && badge !== '' && badge !== undefined && (
+        {isExpanded && badge && (
           <Badge theme={'error'} className={css(navigationItemBadgeStyles(isExpanded))}>
             {badge}
           </Badge>

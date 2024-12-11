@@ -24,6 +24,7 @@ export const WebAppsNavigation = React.forwardRef((props: NavigationPanelProps, 
     navigationUtilitiesList,
     navigationUtilitiesContent,
     webAppsHeaderRef,
+    backButtonText,
     ...rest
   } = props;
 
@@ -212,6 +213,7 @@ export const WebAppsNavigation = React.forwardRef((props: NavigationPanelProps, 
               {selectedUtility == '' && (
                 <div className={css(secondaryPanelSticky)}>
                   <SecondaryPanel
+                    backButtonText={backButtonText}
                     submenu={openSubmenu}
                     handleItemClick={handleItemClick}
                     handleBackClick={handleBackClick}
