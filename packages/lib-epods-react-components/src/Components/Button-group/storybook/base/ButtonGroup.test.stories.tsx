@@ -36,8 +36,7 @@ export default {
   },
 };
 
-const clickControl = (args: IDummyProps, selected: number[], index: number, setSelected: any) => {
-  // TODO: check for setSelected type, should not be any
+const clickControl = (args: IDummyProps, selected: number[], index: number, setSelected) => {
   if (index >= -1) {
     if (args.mode === 'checkbox') {
       if (!selected.includes(index)) {

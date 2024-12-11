@@ -81,6 +81,6 @@ export const popoverBaseStyle = (props: StatefulPopoverProps & PopoverProps): St
 
 export const popoverArrow = (props: StatefulPopoverProps & PopoverProps): StyleObject => {
   return {
-    backgroundColor: props.inverted ? 'var(--epods--color-bg-third-elevation)' : ' var(--epods--color-bg-overlays)', //$theme.popover.popoverBackground,
+    backgroundColor: props.inverted ? 'var(--epods--color-bg-third-elevation)' : ' var(--epods--color-bg-overlays)',
   };
 };

@@ -3,14 +3,14 @@ import { useStyletron } from '@epo/epods-react-components';
 import { SocialMediaIcons } from '../SocialMediaIcons';
 import meta from '../../meta-data.json';
 
-export type LabelProps = {
+export type CardLabelProps = {
   children?: React.ReactNode;
   variant?: 'regular' | 'promotional' | 'social-media';
   position?: 'left' | 'right';
   mediaIcon?: 'Facebook' | 'Twitter' | 'LinkedIn' | 'Youtube' | 'TikTok' | 'Instagram';
 } & React.ComponentPropsWithRef<'span'>;
 
-export const Label = React.forwardRef<HTMLSpanElement, LabelProps>((props, ref) => {
+export const CardLabel = React.forwardRef<HTMLSpanElement, CardLabelProps>((props, ref) => {
   const { variant = 'regular', position = 'left', mediaIcon, children, className, ...rest } = props;
 
   const [useCss] = useStyletron();

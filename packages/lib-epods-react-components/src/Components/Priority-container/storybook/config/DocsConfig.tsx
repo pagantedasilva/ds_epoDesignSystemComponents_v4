@@ -2,8 +2,6 @@ import { ViewCompact } from '@epo/epods-svg-icons/lib/Icons/ViewCompact'; // pat
 import React from 'react';
 import { ButtonOverrides } from './DocsOverrides';
 
-// TODO: to have one only place for all assets
-
 export const infoDescription = {
   name: 'Button',
   version: 'v3.0.25',

@@ -23,7 +23,7 @@ export const barrel = {
     'src/Components/Footer/index.tsx',
     'src/Components/ExpandingSectionPanel/index.tsx',
     'src/Components/Input/index.tsx',
-    'src/Components/Label/index.tsx',
+    'src/Components/CardLabel/index.tsx',
     'src/Components/LandscapeCard/index.tsx',
     'src/Components/Notification/index.tsx',
     'src/Components/Paginator/index.tsx',

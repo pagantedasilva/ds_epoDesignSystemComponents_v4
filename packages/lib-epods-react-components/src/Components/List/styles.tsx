@@ -3,14 +3,12 @@ import { Theme } from '../../Themes/themeProvider/ThemeProvider';
 import { marginSize } from '../../Utilities/utils/Theming';
 
 export const ListItemStyle = ({
-  $theme = Theme,
   $selected,
   $isHighlighted,
   $disabled,
   size,
   isCustom,
 }: {
-  $theme: typeof Theme;
   $isHighlighted: boolean;
   size?: string;
   $disabled?: boolean;

@@ -113,6 +113,7 @@ export default [
   },
   { ...createCSS('color-palette/index.js', 'color-palette') },
   { ...createCSS('sizing/index.js', 'sizing') },
+  { ...createCSS('typography/index.js', 'typography') },
   { ...createCSS('theme-light/index.js', 'theme-light') },
   { ...createCSS('theme-dark/index.js', 'theme-dark') },
   { ...createCSS('components/index.js', 'components') },

@@ -108,20 +108,20 @@ export const parameters = {
   //   classTarget: 'body',
   //   stylePreview: true,
   // },
-  // theme: {
-  //   selector: 'body',
-  //   dataAttr: 'epo-theme',
-  //   /* Put all theme options in
-	//   themeOptions. You can name
-	//   customeTheme as you want.*/
-  //   themeOptions: {
-  //     default: '', // empty string for option to get back to default theme
-  //     customeNeutralLight: 'light',
-  //     customeNeutralDark: 'dark',
-  //     customeCoporate: 'corporate',
-  //   },
-  //   defaultTheme: '',
-  // },
+  theme: {
+    selector: 'body',
+    dataAttr: 'epo-theme',
+    /* Put all theme options in
+	  themeOptions. You can name
+	  customeTheme as you want.*/
+    themeOptions: {
+      default: '', // empty string for option to get back to default theme
+      customeNeutralLight: 'light',
+      customeNeutralDark: 'dark',
+      customeCoporate: 'corporate',
+    },
+    defaultTheme: '',
+  },
 };
 
 export const decorators = [
@@ -154,7 +154,7 @@ export const decorators = [
               </ThemeSwitcherPG>
             </div>
           ) : (
-            <div class="corpora te-theme">
+            <div className="corporate-theme">
               {options?.parameters?.experimental && <div className="text-right"><Badge theme="red">Experimental</Badge></div>}
               {options?.parameters?.poc && <div className="text-right"><Badge theme="red">Proof of concept</Badge></div>}
               {options?.parameters?.nonstable && <div className="text-right"><Badge theme="red" backgroundColor="var(--epods--color-signal-warning-border)">Non stable</Badge></div>}

@@ -16,8 +16,8 @@ interface ICheckboxIcon {
 
 const CheckboxIcon = styled<'i', ICheckboxIcon, any>('i', ({ $theme }) => {
   return {
-    color: $theme.colors.tickMarkFill,
-    fontSize: $theme.components.checkbox.tickSize,
+    color: 'var(--epods--color-text-inverted)',
+    fontSize: 'var(--epods--checkbox-size-base)',
     verticalAlign: '0',
   };
 });
@@ -30,7 +30,6 @@ const CheckboxIndeterminateIcon = (props: any) => {
   return <CheckboxIcon className="material-icons">checked</CheckboxIcon>;
 };
 
-// TODO: to discuss
 export const IconsOverwrite = {
   icons: {
     Check: CheckboxCheckIcon,

@@ -8,10 +8,11 @@ import { examplesJson, infoDescription } from './config/DocsConfig';
 import { argTypes } from './config/argTypes';
 
 export default {
-  title: 'Drupal/Navigation/Aside',
+  title: 'Product patterns/DFR/Aside',
   component: Aside,
   argTypes: argTypes,
   parameters: {
+    experimental: true,
     ...Decorator(Primary, ArgsTable, PRIMARY_STORY, examplesJson, infoDescription, argTypes),
   },
 };

@@ -15,7 +15,7 @@ export default {
   title: 'Navigation/Carousel',
   component: PrimeCarousel,
   argTypes: {
-    infiniteLoop: {
+    circular: {
       description: 'Set if the carousel loops',
       table: {
         type: {
@@ -92,8 +92,6 @@ export const _Carousel = ({ ...args }: PrimeCarouselStandardProps) => {
         ]}
         value={mockLikes}
         itemTemplate={StoryCard}
-        circular={true}
-        className={args.disablePaddingX ? 'mx-n-s' : ' '}
       />
     </div>
   );

@@ -1,41 +1,38 @@
 import { Badge as BaseBadge } from '@epo/epods-react-components/lib/Components/Badge';
 import React from 'react';
-
-export type ChipProps = {
-  children?: React.ReactNode;
-  theme?: 'light' | 'dark';
-  outline?: boolean;
-} & React.ComponentPropsWithRef<'span'>;
-
-const ChipStyles = (props) => ({
-  light: {
-    borderStyle: 'solid',
-    borderColor: 'var(--epods--color-corporate-cool-grey-15)',
-    borderWidth: props.outline ? '1px' : '0px',
-    borderRadius: 'pill',
-    backgroundColor: 'var(--epods--color-corporate-cool-grey-87)',
-    textColor: 'var(--epods--color-corporate-cool-grey-15)',
-    fontSize: 'regular',
-    fontWeight: 'regular',
-  } as any,
-  dark: {
-    borderStyle: 'solid',
-    borderColor: 'var(--epods--color-corporate-neutral-white)',
-    borderWidth: props.outline ? '1px' : '0px',
-    borderRadius: 'pill',
-    backgroundColor: 'var(--epods--color-corporate-cool-grey-29)',
-    textColor: 'var(--epods--color-corporate-neutral-white)',
-    fontSize: 'regular',
-    fontWeight: 'regular',
-  } as any,
-});
+import { useStyletron } from '../../Themes';
+import { ChipProps } from './types';
 
 export const Chip = React.forwardRef((props: ChipProps, ref) => {
-  const { children, theme = 'light', className, ...rest } = props;
-  const _chipStyles = ChipStyles(props);
+  const { children, theme = 'light', outline, className, ...rest } = props;
+
+  const [css] = useStyletron();
+
+  const _chipStyles = {
+    light: {
+      borderStyle: 'solid !important',
+      borderColor: 'var(--epods--color-corporate-cool-grey-15) !important',
+      borderWidth: outline ? '1px !important' : '0px !important',
+      borderRadius: 'pill !important',
+      backgroundColor: 'var(--epods--color-corporate-cool-grey-87) !important',
+      color: 'var(--epods--color-corporate-cool-grey-15) !important',
+      fontSize: 'regular !important',
+      fontWeight: 'regular !important',
+    } as any,
+    dark: {
+      borderStyle: 'solid !important',
+      borderColor: 'var(--epods--color-corporate-neutral-white) !important',
+      borderWidth: outline ? '1px !important' : '0px !important',
+      borderRadius: 'pill !important',
+      backgroundColor: 'var(--epods--color-corporate-cool-grey-29) !important',
+      color: 'var(--epods--color-corporate-neutral-white) !important',
+      fontSize: 'regular !important',
+      fontWeight: 'regular !important',
+    } as any,
+  };
 
   return (
-    <BaseBadge {...rest} {..._chipStyles[theme]} ref={ref} className={`${className || ''}`}>
+    <BaseBadge {...rest} ref={ref} className={`${className || ''} ${css(_chipStyles[theme])}`}>
       {children}
     </BaseBadge>
   );
