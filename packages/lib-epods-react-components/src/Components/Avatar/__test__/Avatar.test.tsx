@@ -144,12 +144,12 @@ describe('Avatar name variations - with empty name ("")', () => {
 describe('Avatar style variations - with name and size', () => {
   const expectedAttr = {
     backgroundColor: 'var(--epods--avatar-background)',
-    width: 'var(--epods--avartar-x-large-size)',
-    minWidth: 'var(--epods--avartar-x-large-size)',
-    maxWidth: 'var(--epods--avartar-x-large-size)',
-    height: 'var(--epods--avartar-x-large-size)',
-    minHeight: 'var(--epods--avartar-x-large-size)',
-    maxHeight: 'var(--epods--avartar-x-large-size)',
+    width: 'var(--epods--avatar-x-large-size)',
+    minWidth: 'var(--epods--avatar-x-large-size)',
+    maxWidth: 'var(--epods--avatar-x-large-size)',
+    height: 'var(--epods--avatar-x-large-size)',
+    minHeight: 'var(--epods--avatar-x-large-size)',
+    maxHeight: 'var(--epods--avatar-x-large-size)',
     borderBottomLeftRadius: '50%',
     borderBottomRightRadius: '50%',
     borderTopLeftRadius: '50%',
@@ -463,12 +463,12 @@ describe('Overrides - Calling Style default functions for Root, Avatar', () => {
 
   xtest('Avatar Style with size and didImageFailToLoad undefined', () => {
     const avatarExpAns = {
-      width: 'var(--epods--avartar-default-size)',
-      minWidth: 'var(--epods--avartar-default-size)',
-      maxWidth: 'var(--epods--avartar-default-size)',
-      height: 'var(--epods--avartar-default-size)',
-      minHeight: 'var(--epods--avartar-default-size)',
-      maxHeight: 'var(--epods--avartar-default-size)',
+      width: 'var(--epods--avatar-default-size)',
+      minWidth: 'var(--epods--avatar-default-size)',
+      maxWidth: 'var(--epods--avatar-default-size)',
+      height: 'var(--epods--avatar-default-size)',
+      minHeight: 'var(--epods--avatar-default-size)',
+      maxHeight: 'var(--epods--avatar-default-size)',
     };
 
     const overridesCust = customOverrides({
@@ -480,7 +480,7 @@ describe('Overrides - Calling Style default functions for Root, Avatar', () => {
       $theme: {
         avatar: {
           background: 'var(--epods--avatar-background)',
-          size: 'var(--epods--avartar-default-size)',
+          size: 'var(--epods--avatar-default-size)',
         },
       },
       $size: undefined,
@@ -494,12 +494,12 @@ describe('Overrides - Calling Style default functions for Root, Avatar', () => {
 
   test('Avatar Style with size undefined but didImageFailToLoad defined', () => {
     const avatarExpAns = {
-      width: 'var(--epods--avartar-default-size)',
-      minWidth: 'var(--epods--avartar-default-size)',
-      maxWidth: 'var(--epods--avartar-default-size)',
-      height: 'var(--epods--avartar-default-size)',
-      minHeight: 'var(--epods--avartar-default-size)',
-      maxHeight: 'var(--epods--avartar-default-size)',
+      width: 'var(--epods--avatar-default-size)',
+      minWidth: 'var(--epods--avatar-default-size)',
+      maxWidth: 'var(--epods--avatar-default-size)',
+      height: 'var(--epods--avatar-default-size)',
+      minHeight: 'var(--epods--avatar-default-size)',
+      maxHeight: 'var(--epods--avatar-default-size)',
       backgroundColor: 'var(--epods--avatar-background)',
     };
 
@@ -512,7 +512,7 @@ describe('Overrides - Calling Style default functions for Root, Avatar', () => {
       $theme: {
         avatar: {
           background: 'var(--epods--avatar-background)',
-          size: 'var(--epods--avartar-default-size)',
+          size: 'var(--epods--avatar-default-size)',
         },
       },
       $size: undefined,
