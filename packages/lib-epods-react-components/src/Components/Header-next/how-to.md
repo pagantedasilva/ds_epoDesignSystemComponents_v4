@@ -95,7 +95,7 @@ import { Header} from '@epo/epods-react-components/lib/Components/Header-next';
   	</StyletronProvider>
   ```
   - *KEYBOARD_SHORTCUTS* - a list of shortcuts. It can be empty array in case of undefined shortcuts
-  - rest of the props are part of the setup DS library. [More details](https://git.epo.org/web/ds_epoDesignSystemComponents/blob/develop/packages/lib-epods-react-components/src/Lib/KeyboardShortcuts/how-to-use.md) about how to setup the keyboard library
+  - rest of the props are part of the setup DS library. [More details](https://git.epo.org/design-system/ds_epoDesignSystemComponents/blob/develop/packages/lib-epods-react-components/src/Lib/KeyboardShortcuts/how-to-use.md) about how to setup the keyboard library
 - *onClickKeyboardShortcut* `(event: MouseEvent) => void` - click event for keyboard shortcuts button
 - *settings* - `boolean` enables settings panel
 - *onClickSettings* `(event: MouseEvent) => void` - click event for settigns panel

@@ -16,7 +16,7 @@
     4. Run *git config --global credential.helper "/mnt/c/Program\ Files/Git/mingw64/bin/git-credential-manager-core.exe"*.
        Note: Search before for git-credential-manager-core.exe. You will find it if you installed git credentials core on previoous step. I have it under /c/Users/IP93816/AppData/Local/Programs/Git/mingw64/bin/git-credential-manager-core.exe
     6. More Details [here](https://confluence-p.internal.epo.org/display/EA/Frontend+development+-+tips) and [here](https://learn.microsoft.com/en-us/windows/wsl/tutorials/wsl-git)
-9. Clone DS library - git clone [DS repo](https://git.epo.org/web/ds_epoDesignSystemComponents/tree/develop)
+9. Clone DS library - git clone [DS repo](https://git.epo.org/design-system/ds_epoDesignSystemComponents/tree/develop)
 10. Setup DS library 
     1. Go into the folder cloned before
     2. Run `npm run install-all`
