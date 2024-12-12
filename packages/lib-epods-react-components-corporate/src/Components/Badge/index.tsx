@@ -1,5 +1,6 @@
 import { Badge as BaseBadge, BadgeProps as BadgeBaseProps } from '@epo/epods-react-components/lib/Components/Badge';
 import React from 'react';
+import { StyleObject, useStyletron } from '../../Themes';
 
 export type BadgeProps = {
   children?: React.ReactNode;
@@ -57,6 +58,29 @@ const BadgeStyles = (isNotification) => ({
   },
 });
 
+const notificationStyles = (hideNotification) => {
+  const _notification = hideNotification
+    ? {}
+    : {
+        ':after': {
+          content: '" "',
+          backgroundColor: 'var(--epods--color-corporate-error)',
+          width: '6px',
+          height: '6px',
+          position: 'absolute',
+          top: '-6px',
+          right: '-6px',
+          borderRadius: '3px',
+        },
+      };
+  return {
+    position: 'relative',
+    display: 'inline-flex',
+    alignItems: 'center',
+    ..._notification,
+  } as StyleObject;
+};
+
 export const Badge = React.forwardRef((props: BadgeProps, ref) => {
   const { children, theme = 'light', className, ...rest } = props;
 
@@ -75,3 +99,21 @@ export const Badge = React.forwardRef((props: BadgeProps, ref) => {
     </BaseBadge>
   );
 });
+
+export const BadgeNotification = React.forwardRef<HTMLDivElement, BadgeProps & { hideNotification?: boolean }>(
+  (props: BadgeProps & { hideNotification?: boolean }, ref) => {
+    const { children, theme = 'light', className, hideNotification = false, ...rest } = props;
+
+    const [css] = useStyletron();
+
+    return (
+      <div
+        {...rest}
+        ref={ref}
+        className={`${className || ''} position-relative ${css(notificationStyles(hideNotification))}`}
+      >
+        {children}
+      </div>
+    );
+  }
+);

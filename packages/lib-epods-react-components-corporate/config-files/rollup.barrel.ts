@@ -23,6 +23,7 @@ export const barrel = {
     'src/Components/Input/index.tsx',
     'src/Components/CardLabel/index.tsx',
     'src/Components/LandscapeCard/index.tsx',
+    'src/Components/NavigationItem/index.tsx',
     'src/Components/Notification/index.tsx',
     'src/Components/Paginator/index.tsx',
     'src/Components/Panel/index.tsx',
@@ -42,5 +43,7 @@ export const barrel = {
     'src/Components/Textarea/index.tsx',
     'src/Components/Switch/index.tsx',
     'src/Components/Tooltip/index.tsx',
+    'src/Components/WebAppsHeader/index.tsx',
+    'src/Components/WebAppsNavigation/index.tsx',
   ],
 };

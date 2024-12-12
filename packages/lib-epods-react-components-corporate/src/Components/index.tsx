@@ -13,3 +13,5 @@ export { SocialMediaIcons } from './SocialMediaIcons';
 export { Tag } from './Tag';
 export { Switch } from './Switch';
 export { Tooltip } from './Tooltip';
+export { WebAppsHeader } from './WebAppsHeader';
+export { WebAppsNavigation } from './WebAppsNavigation';
