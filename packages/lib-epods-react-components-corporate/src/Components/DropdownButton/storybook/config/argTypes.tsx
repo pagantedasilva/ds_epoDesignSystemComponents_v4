@@ -18,7 +18,7 @@ export const argTypes = {
       type: 'select',
       options: ['primary', 'secondary', 'tertiary', 'toggle'],
     },
-    defualtValue: 'primary',
+    defaultValue: 'primary',
   },
   size: {
     description: 'Defines the size of the component based on a list of presets',
