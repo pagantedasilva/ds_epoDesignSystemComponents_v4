@@ -38,7 +38,7 @@ describe('PrimeCarousel component', () => {
   };
 
   const PrimeCarouselWithThemeDefault = wrappedWithTheme(
-    <PrimeCarousel key={JSON.stringify({ infiniteLoop: true })} infiniteLoop>
+    <PrimeCarousel key={JSON.stringify({ circular: true })} circular>
       {mockLikes.map((likes) => testCarousel(likes))}
     </PrimeCarousel>
   );
