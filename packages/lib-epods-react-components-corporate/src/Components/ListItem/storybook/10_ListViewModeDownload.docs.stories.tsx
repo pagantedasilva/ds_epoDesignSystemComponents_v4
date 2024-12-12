@@ -1,8 +1,6 @@
-import { Item } from '@epo/epods-react-components/lib/Components/ItemList/components/Item';
 import { useSimpleFocusManager } from '@epo/epods-react-components/lib/Lib/SimpleFocusManager';
 import React from 'react';
 import { ListItem } from '..';
-import { StorybookImageMock } from '../../CardSubcomponents/StorybookImageMock';
 import { useStyletron } from '../../../Themes';
 
 export default {

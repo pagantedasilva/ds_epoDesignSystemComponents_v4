@@ -4,10 +4,11 @@ import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
 import { Label } from '../../Typography';
 //import { TimePicker } from 'baseui/timepicker';
 import { TimePicker, TimePickerProps } from '../';
+import { Decorator } from '../../../Utilities/Storybook/DocsDecorator';
 let date = new Date();
 
 export default {
-  title: 'Forms/Experimental/TimePicker',
+  title: 'Forms/TimePicker',
   component: TimePicker,
   argTypes: {
     format: {
@@ -55,10 +56,6 @@ export default {
     },
     clearable: {
       table: { disable: true },
-      control: { type: 'boolean' },
-    },
-    isLoading: {
-      table: { category: 'Theming and layout' },
       control: { type: 'boolean' },
     },
     maxDropdownHeight: {
@@ -133,21 +130,16 @@ export default {
     tabIndex: { table: { disable: true } },
     'input-props': { table: { disable: true } },
   },
+  args: {
+    story: 'prod',
+  },
   parameters: {
-    epo: 'drupal-playground',
-    docs: {
-      page: () => (
-        <div className="docstable">
-          <style>{playgroundStyles}</style>
-          <Primary />
-          <ArgsTable story={PRIMARY_STORY} />
-        </div>
-      ),
-    },
+    experimental: true,
+    ...Decorator(Primary, ArgsTable, PRIMARY_STORY, [], {}, {}),
   },
 };
 
-export const PlaygroundLite = ({ value, onChange, ...args }: TimePickerProps) => {
+export const Playground = ({ value, onChange, ...args }: TimePickerProps) => {
   const [val, setValue] = React.useState(new Date());
 
   return (

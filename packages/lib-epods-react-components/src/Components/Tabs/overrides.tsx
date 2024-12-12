@@ -24,6 +24,7 @@ export const overrides = (props: any, orientation: any, showArrows: { left: bool
     fitTabs,
     size,
     arrows,
+    onTabChange,
     ...rest
   } = props;
 

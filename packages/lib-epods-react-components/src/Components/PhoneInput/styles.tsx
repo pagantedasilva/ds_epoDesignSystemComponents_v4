@@ -18,7 +18,6 @@ export const dropdownStatusStyle = (
   $positive: boolean,
   $isFocused: boolean,
   $disabled: boolean,
-  $theme: any,
   readOnly: any
 ) => {
   const focusCrtl = $isFocused

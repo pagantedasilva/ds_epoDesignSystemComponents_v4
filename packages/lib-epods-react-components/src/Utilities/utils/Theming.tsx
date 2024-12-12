@@ -21,7 +21,6 @@ export const CloseIcon = ({ style = {}, role = 'button', tabIndex = 0, size = 'd
 
 export interface CloseIconComponentProps {
   onClick?: any;
-  onHover?: any;
   onKeyPress?: any;
   style?: StyleObject;
   role?: 'button';
@@ -89,10 +88,8 @@ const CloseIconWrapper = React.forwardRef(
 );
 
 export const CloseIconComponent: React.FC<CloseIconComponentProps> = (props: CloseIconComponentProps) => {
-  // TODO: REVIEW 'onHover' (Warning: Unknown event handler property `onHover`. It will be ignored.)
   const {
     onClick,
-    onHover,
     onKeyPress,
     style = {},
     role,

@@ -2,6 +2,7 @@ export { Badge } from './Badge';
 export { Button } from './Button';
 export { Checkbox } from './Checkbox';
 export { Dialog } from './Dialog';
+export { FormControl } from './FormControl';
 export { Snackbar } from './Snackbar';
 export { Panel } from './Panel';
 export { Popover } from './Popover';

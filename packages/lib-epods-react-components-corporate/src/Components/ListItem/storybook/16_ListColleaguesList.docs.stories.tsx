@@ -1,12 +1,7 @@
-import { Item } from '@epo/epods-react-components/lib/Components/ItemList/components/Item';
 import { useSimpleFocusManager } from '@epo/epods-react-components/lib/Lib/SimpleFocusManager';
 import React from 'react';
 import { ListItem } from '..';
-import { StorybookImageMock } from '../../CardSubcomponents/StorybookImageMock';
 import { useStyletron } from '../../../Themes';
-import { Implode } from '@epo/epods-react-components/lib/Components/Implode';
-import { MIcon } from '@epo/epods-react-components/lib/Components/Icon';
-import { EventBadge, EventBadgeDay, EventBadgeMonth } from '../../CalendarBadge';
 import { Avatar } from '../../Avatar';
 
 export default {
