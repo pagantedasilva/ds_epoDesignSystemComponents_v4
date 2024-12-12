@@ -63,6 +63,6 @@ jobs:
         if: github.ref == 'refs/heads/develop'
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
-          publish_dir: './packages/lib-epods-react-corporate-components/.out'
+          publish_dir: './packages/lib-epods-react-components-corporate/.out'
           destination_dir: 'corporate'
           keep_files: true
