@@ -134,7 +134,7 @@ export const decorators = [
               </ThemeSwitcherPG>
             </div>
           ) : (
-            <div class="corpora te-theme">
+            <div className="corporate-theme">
               {options?.parameters?.experimental && <div className="text-right"><Badge theme="red">Experimental</Badge></div>}
               {options?.parameters?.poc && <div className="text-right"><Badge theme="red">Proof of concept</Badge></div>}
               {options?.parameters?.nonstable && <div className="text-right"><Badge theme="red" backgroundColor="var(--epods--color-signal-warning-border)">Non stable</Badge></div>}

@@ -11,7 +11,7 @@ export default {
   title: 'Cards/Dashboard Card',
   component: DashboardCardCarousel,
   argTypes: {
-    infiniteLoop: {
+    circular: {
       description: 'Set if the carousel loops',
       table: {
         type: {

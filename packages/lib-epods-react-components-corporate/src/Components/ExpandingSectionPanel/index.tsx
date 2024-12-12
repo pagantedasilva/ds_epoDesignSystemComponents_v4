@@ -15,10 +15,10 @@ import {
   panelOverrides,
   textContainerStyle,
 } from './styles';
-import { HeadlineProps, HeadlinesContextType, HeadlinesPanelProps, IHeadline } from './types';
+import { ExpandingSectionProps, ExpandingSectionPanelContextType, ExpandingSectionPanelProps, IPanel } from './types';
 import { Truncated } from './utils';
 
-const HeadlinesContext = createContext<HeadlinesContextType | null>(null);
+const ExpandingSectionPanelContext = createContext<ExpandingSectionPanelContextType | null>(null);
 
 const LineSeparator = ({ separatorText = 'Or only specific fields' }: { separatorText?: string }) => {
   const [css] = useStyletron();
@@ -33,7 +33,7 @@ const LineSeparator = ({ separatorText = 'Or only specific fields' }: { separato
 };
 
 const renderHeader = (
-  setHeadlinesList: React.Dispatch<React.SetStateAction<IHeadline[]>>,
+  setPanelsList: React.Dispatch<React.SetStateAction<IPanel[]>>,
   headerCheckboxProps: { isIndeterminate: boolean; checked: boolean },
   header?: React.ReactNode | string,
   description?: React.ReactNode | string
@@ -45,7 +45,7 @@ const renderHeader = (
         <Checkbox
           {...headerCheckboxProps}
           onChange={() =>
-            setHeadlinesList((value) =>
+            setPanelsList((value) =>
               value.map((headline) => ({
                 ...headline,
                 checked: !headerCheckboxProps.checked,
@@ -62,76 +62,77 @@ const renderHeader = (
   );
 };
 
-export const HeadlinesPanel = React.forwardRef<HTMLElement, HeadlinesPanelProps>((props, ref) => {
+export const ExpandingSectionPanel = React.forwardRef((props: ExpandingSectionPanelProps, ref: any) => {
   const { children, title, subtitle, expanded = false, separatorText, ...rest } = props;
   const [css] = useStyletron();
-  const [headlinesList, setHeadlinesList] = useState<IHeadline[]>([]);
+  const [panelsList, setPanelsList] = useState<IPanel[]>([]);
   const [isExpanded, setIsExpanded] = useState<boolean>(expanded);
   const [headerCheckboxProps, setHeaderCheckboxProps] = useState({ isIndeterminate: false, checked: false });
 
-  // Generates the HeadlinesList for the context.
+  // Generates the PanelsList for the context.
   useEffect(() => {
-    const initialHeadlinesList: IHeadline[] = [];
+    const initialPanelsList: IPanel[] = [];
     React.Children.forEach(children, (child) => {
       if (React.isValidElement(child)) {
-        initialHeadlinesList.push({
+        initialPanelsList.push({
           checked: child.props.checked || false,
           id: child.props.id || uuidv4(), // TODO: Change to useId on v4.
         });
       }
     });
-    setHeadlinesList(initialHeadlinesList);
+    setPanelsList(initialPanelsList);
   }, [children]);
 
   // Generates the HeaderCheckbox props.
   useEffect(() => {
-    const checkedLength = headlinesList.filter((headline) => headline.checked).length;
+    const checkedLength = panelsList.filter((headline) => headline.checked).length;
     setHeaderCheckboxProps(
-      checkedLength === headlinesList.length
+      checkedLength === panelsList.length
         ? { isIndeterminate: false, checked: true }
         : checkedLength > 0
           ? { isIndeterminate: true, checked: false }
           : { isIndeterminate: false, checked: false }
     );
-  }, [headlinesList]);
+  }, [panelsList]);
 
-  const value = useMemo(() => ({ headlinesList, setHeadlinesList }), [headlinesList]);
+  const value = useMemo(() => ({ panelsList, setPanelsList }), [panelsList]);
 
   return (
     <StatefulPanel
       {...rest}
       onChange={() => setIsExpanded((value) => !value)}
       hideSeparator={!!separatorText}
-      title={renderHeader(setHeadlinesList, headerCheckboxProps, title, subtitle)}
+      title={renderHeader(setPanelsList, headerCheckboxProps, title, subtitle)}
       overrides={panelOverrides(isExpanded)}
       chevronPlacement="right"
+      ref={ref}
     >
       {separatorText && <LineSeparator separatorText={separatorText} />}
-      <HeadlinesContext.Provider value={value}>
+      <ExpandingSectionPanelContext.Provider value={value}>
         <div className={css(flexContainerStyle)}>
           {React.Children.map(children, (child, index) =>
             React.isValidElement(child) ? (
               <div className={css(flexChildStyle)}>
-                {React.cloneElement(child, { ...child.props, id: headlinesList[index]?.id })}
+                {React.cloneElement(child, { ...child.props, id: panelsList[index]?.id })}
               </div>
             ) : null
           )}
         </div>
-      </HeadlinesContext.Provider>
+      </ExpandingSectionPanelContext.Provider>
     </StatefulPanel>
   );
 });
 
-export const HeadlineComponent = React.forwardRef<HTMLElement, HeadlineProps>((props, ref) => {
+export const HeadlineComponent = React.forwardRef((props: ExpandingSectionProps, ref: any) => {
   const { checked: initialChecked, id, headline, description, onChange } = props;
   const [css] = useStyletron();
   const [internalChecked, setInternalChecked] = useState(initialChecked);
-  const context = useContext(HeadlinesContext);
+  const context = useContext(ExpandingSectionPanelContext);
 
   const isChecked = () => {
     if (context) {
-      const { headlinesList } = context;
-      return headlinesList.find((value) => value.id === id)?.checked;
+      const { panelsList } = context;
+      return panelsList.find((value) => value.id === id)?.checked;
     }
     return internalChecked;
   };
@@ -143,9 +144,9 @@ export const HeadlineComponent = React.forwardRef<HTMLElement, HeadlineProps>((p
     setInternalChecked(() => {
       const newCheckState = !isChecked();
       if (context) {
-        const { setHeadlinesList } = context;
-        setHeadlinesList((prevHeadlinesList) =>
-          prevHeadlinesList.map((headline) => (headline.id === id ? { ...headline, checked: newCheckState } : headline))
+        const { setPanelsList } = context;
+        setPanelsList((prevPanelsList) =>
+          prevPanelsList.map((headline) => (headline.id === id ? { ...headline, checked: newCheckState } : headline))
         );
       }
       return newCheckState;
@@ -153,7 +154,7 @@ export const HeadlineComponent = React.forwardRef<HTMLElement, HeadlineProps>((p
   };
 
   return (
-    <div className="d-flex justify-content-between align-items-center w-100 m-0">
+    <div className="d-flex justify-content-between align-items-center w-100 m-0" ref={ref}>
       <div className="d-flex m-0 mr-m align-self-start">
         <Checkbox checked={isChecked()} onChange={handleCheckboxChange} />
       </div>

@@ -7,6 +7,8 @@ import { PriorityContainer } from '../';
 import ToggleDropdownButton from '../Components/ToggleDropdownButton';
 import { ButtonGroup } from '../../Button-group';
 import { Button, TButton } from '../../Button';
+import { PriorityContainerState } from '../types';
+import { reducer } from '../utils';
 
 describe('Priority Container with Horizontal Elements component', () => {
   // Removed console.error from testing logs (DOM element warning `hideLabel`)
@@ -243,5 +245,80 @@ describe('ToggleDropdownButton component', () => {
     );
     const { container } = render(<ToggleDropdownButtonWithTheme />);
     expect(container).toBeInTheDocument();
+  });
+});
+
+describe('Priority-container reducer', () => {
+  test('should handle the move action correctly', () => {
+    const initialState: PriorityContainerState = {
+      children: [<div key="1">Item 1</div>, <div key="2">Item 2</div>],
+      dropdownItems: [],
+      lastItemWidth: [],
+    };
+
+    const action = {
+      type: 'move',
+      payload: {
+        lastItem: { clientWidth: 50 },
+      },
+    };
+
+    const newState = reducer(initialState, action);
+
+    expect(newState.children).toHaveLength(1);
+    expect(newState.dropdownItems).toHaveLength(1);
+    expect(newState.dropdownItems[0].key).toBe('2');
+    expect(newState.lastItemWidth).toContain(50);
+  });
+
+  test('should handle the move action correctly when no payload.lastItem is provided', () => {
+    const initialState: PriorityContainerState = {
+      children: [<div key="1">Item 1</div>, <div key="2">Item 2</div>],
+      dropdownItems: [],
+      lastItemWidth: [],
+    };
+
+    const action = {
+      type: 'move',
+      payload: {},
+    };
+
+    const newState = reducer(initialState, action);
+
+    expect(newState.children).toHaveLength(1);
+    expect(newState.dropdownItems).toHaveLength(1);
+    expect(newState.dropdownItems[0].key).toBe('2');
+    expect(newState.lastItemWidth).toHaveLength(0);
+  });
+
+  test('should handle the return action correctly', () => {
+    const initialState: PriorityContainerState = {
+      children: [<div key="1">Item 1</div>],
+      dropdownItems: [<div key="2">Item 2</div>],
+      lastItemWidth: [50],
+    };
+
+    const action = { type: 'return' };
+
+    const newState = reducer(initialState, action);
+
+    expect(newState.children).toHaveLength(2);
+    expect(newState.children[1].key).toBe('2');
+    expect(newState.dropdownItems).toHaveLength(0);
+    expect(newState.lastItemWidth).toHaveLength(0);
+  });
+
+  test('should return the same state for unknown action types', () => {
+    const initialState: PriorityContainerState = {
+      children: [<div key="1">Item 1</div>],
+      dropdownItems: [<div key="2">Item 2</div>],
+      lastItemWidth: [50],
+    };
+
+    const action = { type: 'unknown' };
+
+    const newState = reducer(initialState, action);
+
+    expect(newState).toEqual(initialState);
   });
 });

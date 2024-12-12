@@ -7,7 +7,7 @@ exports[`PrimeCarousel component is rendered 1`] = `
   part="epo-carousel-40x"
 >
   <div
-    class="undefined prime-carousel "
+    class="prime-carousel  "
   >
     <div
       class="epo-carousel p-carousel p-component p-carousel-horizontal"
@@ -27,10 +27,9 @@ exports[`PrimeCarousel component is rendered 1`] = `
         >
           <button
             aria-label="Previous Page"
-            class="p-carousel-prev p-link p-disabled"
+            class="p-carousel-prev p-link"
             data-pc-group-section="navigator"
             data-pc-section="previousbutton"
-            disabled=""
             type="button"
           >
             <svg
@@ -62,10 +61,9 @@ exports[`PrimeCarousel component is rendered 1`] = `
           </div>
           <button
             aria-label="Next Page"
-            class="p-carousel-next p-link p-disabled"
+            class="p-carousel-next p-link"
             data-pc-group-section="navigator"
             data-pc-section="nextbutton"
-            disabled=""
             type="button"
           >
             <svg
