@@ -52,7 +52,7 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
             className={
               `m-0 ` +
               css({
-                ...getCaptionStyleBySize(props.size),
+                ...getCaptionStyleBySize(),
               })
             }
           >
@@ -68,7 +68,7 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
             className={
               `m-0 m-25 ` +
               css({
-                ...getCaptionStyleBySize(props.size),
+                ...getCaptionStyleBySize(),
               })
             }
           >

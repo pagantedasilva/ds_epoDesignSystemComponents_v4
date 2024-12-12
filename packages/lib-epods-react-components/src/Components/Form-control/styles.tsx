@@ -84,10 +84,10 @@ export const CaptionBase = (
   };
 };
 
-const getCaptionStyleBySize = (size) => {
+export const getCaptionStyleBySize = () => {
   return {
-    fontSize: 'var(--epods--fcontrol-' + size + '-caption-font-size)',
-    lineHeight: 'var(--epods--fcontrol-' + size + '-caption-line-height-size)',
+    fontSize: 'var(--epods--fcontrol-mini-caption-font-size)',
+    lineHeight: 'var(--epods--fcontrol-mini-caption-line-height-size)',
     fontFamily: 'var(--epods--font-secondary)',
   };
 };
