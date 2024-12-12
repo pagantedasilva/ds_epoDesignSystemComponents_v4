@@ -14,7 +14,7 @@ export default {
 export const _News = () => {
   return (
     <Card shadow={false}>
-      <CardImage>
+      <CardImage url="https://picsum.photos/600/300">
         <div className="pt-m">
           <CardLabel>News</CardLabel>
         </div>

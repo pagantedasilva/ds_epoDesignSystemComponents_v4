@@ -14,7 +14,7 @@ export const Graphical = () => {
   const [css] = useStyletron();
   return (
     <Card shadow={false}>
-      <CardImage>
+      <CardImage url="https://picsum.photos/600/300">
         <div className="pt-m">
           <CardLabel>Photos</CardLabel>
         </div>

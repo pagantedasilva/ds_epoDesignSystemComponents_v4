@@ -1,24 +1,14 @@
 import React from 'react';
-import {
-  ContentCard,
-  ContentCardContent,
-  ContentCardNoMedia,
-  ContentCardTag,
-  ContentCardTagSection,
-} from '../../ContentCard';
-import { Tag } from '../../Tag';
 import { Card, CardImage } from '../../Card';
-import { CardSubcomponentProps } from '../../CardSubcomponents/types';
-import { CardTextSubcomponent } from '../../CardSubcomponents/Text';
-import { CardTitleSubcomponent } from '../../CardSubcomponents/Title';
 import { CardLabel } from '../../CardLabel';
+import { Tag } from '../../Tag';
 
 export default {
   title: 'Information/Card/Variants',
   component: Card,
 };
 
-export const _FAQ = ({ ...args }: CardSubcomponentProps) => {
+export const _FAQ = () => {
   return (
     <Card shadow={false}>
       <CardImage noImage>
@@ -31,12 +21,12 @@ export const _FAQ = ({ ...args }: CardSubcomponentProps) => {
         <p className="my-0 display-card">
           The EPO published its Annual Review 2022 today. The publication highlights a year of rapid transformatio...
         </p>
-        <ContentCardTagSection className="pb-0">
-          <Tag closeable={false}>Award</Tag>
-          <Tag closeable={false}>Tag 2</Tag>
+        <div className="d-flex gap-xs mt-s">
+          <Tag closeable={false}>2023</Tag>
+          <Tag closeable={false}>Statistics</Tag>
           <Tag closeable={false}>Tag 3</Tag>
           <Tag closeable={false}>Tag 4</Tag>
-        </ContentCardTagSection>
+        </div>
       </div>
     </Card>
   );

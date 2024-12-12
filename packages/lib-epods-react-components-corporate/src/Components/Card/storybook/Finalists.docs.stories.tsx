@@ -14,7 +14,7 @@ export const _EIAFinalists = () => {
 
   return (
     <Card shadow={false}>
-      <CardImage>
+      <CardImage url="https://picsum.photos/600/300">
         <div className="pt-m">
           <CardLabel>Finalist</CardLabel>
           <Button

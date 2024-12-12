@@ -1,37 +1,16 @@
 import React from 'react';
-import { ContentCard, ContentCardContent, ContentCardTag } from '../..';
-import { useStyletron } from '../../../../Themes';
-import { CardInformationSubcomponent } from '../../../CardSubcomponents/Information';
-import { StorybookImageMock } from '../../../CardSubcomponents/StorybookImageMock';
-import { CardTextSubcomponent } from '../../../CardSubcomponents/Text';
-import { CardTitleSubcomponent } from '../../../CardSubcomponents/Title';
-import { CardSubcomponentProps } from '../../../CardSubcomponents/types';
+import { useStyletron } from '../../../Themes';
+import { Card, CardImage } from '../../Card';
+import { CardLabel } from '../../CardLabel';
+import { Link } from '../../Link';
 
 export default {
-  title: 'Cards/Content Card/Variants/Social Media',
-  component: ContentCard,
+  title: 'Information/Card/Variants',
+  component: Card,
 };
 
-export const _SocialMedia = ({ ...args }: CardSubcomponentProps) => {
+export const _SocialMedia = () => {
   const [css] = useStyletron();
-
-  const FacebookIcon = () => {
-    return (
-      <svg
-        className={css({ position: 'absolute', bottom: '0', right: '6px' })}
-        width="16"
-        height="31"
-        viewBox="0 0 16 31"
-        fill="none"
-        xmlns="http://www.w3.org/2000/svg"
-      >
-        <path
-          d="M10.3753 10.75V7.71304C10.3753 6.39673 10.6674 5.68804 12.7158 5.68804H15.25V0.625H11.3499C6.47521 0.625 4.52514 3.9663 4.52514 7.71304V10.75H0.625V15.812H4.52514V31H10.3753V15.812H14.6659L15.25 10.75H10.3753Z"
-          fill="white"
-        />
-      </svg>
-    );
-  };
 
   const EpoLogo = () => {
     return (
@@ -74,51 +53,31 @@ export const _SocialMedia = ({ ...args }: CardSubcomponentProps) => {
   };
 
   return (
-    <ContentCard {...args}>
-      <ContentCardTag>Social media</ContentCardTag>
-      <div
-        className={css({
-          position: 'absolute',
-          top: 'var(--epods--space-inset-m)',
-          right: '0',
-          width: '36px',
-          height: '36px',
-          backgroundColor: '#3B5998',
-          borderRadius: 'var(--epods--border-radius) 0px 0px var(--epods--border-radius)',
-        })}
-      >
-        <FacebookIcon />
-      </div>
-      <StorybookImageMock />
-      <ContentCardContent>
-        <CardInformationSubcomponent>
-          <div>30.01.2023</div>
-        </CardInformationSubcomponent>
-        <CardTitleSubcomponent>Long night of museums in Munich</CardTitleSubcomponent>
+    <Card shadow={false}>
+      <CardImage url="https://picsum.photos/600/300">
+        <CardLabel position="left" className="mt-m position-absolute">
+          Social media
+        </CardLabel>
+        <CardLabel
+          className={'mt-m position-absolute ' + css({ right: 0 })}
+          mediaIcon="Facebook"
+          variant="social-media"
+          position="right"
+        />
+      </CardImage>
+      <div className="mt-m d-flex flex-column gap-xs">
+        <div className="text-semibold c5s text-ds">30.01.2023</div>
+        <h5 className="my-0">Long night of museums in Munich</h5>
 
-        <CardTextSubcomponent>
+        <p className="my-0 display-card">
           If you know of any SMEs or #startups in the field of #3Dprinting, share this playlist with them. It include
-          expert advice on trends, IP rights & new economic models: bit.ly/3jEBF0W
-        </CardTextSubcomponent>
-        <div
-          className={css({
-            display: 'flex',
-            alignItems: 'center',
-            gap: 'var(--epods--space-inset-m)',
-            paddingTop: 'var(--epods--space-inset-s)',
-          })}
-        >
+          expert advice on trends, IP rights & new economic models: <Link href="#">bit.ly/3jEBF0W</Link>
+        </p>
+        <div className="d-flex align-items-center gap-s mt-s">
           <EpoLogo />
-          <p
-            className={css({
-              fontSize: 'var(--epods--font-size-c5s)',
-              lineHeight: 'var(--epods--line-height-c5s)',
-            })}
-          >
-            EuropeanPatentOffice @EPOorg
-          </p>
+          <p className="display-card">EuropeanPatentOffice @EPOorg</p>
         </div>
-      </ContentCardContent>
-    </ContentCard>
+      </div>
+    </Card>
   );
 };

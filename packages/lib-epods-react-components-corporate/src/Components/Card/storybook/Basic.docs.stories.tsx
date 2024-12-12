@@ -1,20 +1,19 @@
 import React from 'react';
 import { useStyletron } from '../../../Themes';
 import { Card, CardImage } from '../../Card';
-import { ContentCard, ContentCardTag } from '../../ContentCard';
-import { Tag } from '../../Tag';
 import { CardLabel } from '../../CardLabel';
+import { Tag } from '../../Tag';
 
 export default {
   title: 'Information/Card/Variants',
-  component: ContentCard,
+  component: Card,
 };
 
 export const Basic = () => {
   const [css] = useStyletron();
   return (
     <Card shadow={false}>
-      <CardImage>
+      <CardImage url="https://picsum.photos/600/300">
         <div className="pt-m">
           <CardLabel>Page</CardLabel>
         </div>

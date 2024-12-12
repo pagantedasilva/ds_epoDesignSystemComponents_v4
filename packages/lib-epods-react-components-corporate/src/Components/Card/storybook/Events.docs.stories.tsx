@@ -19,7 +19,7 @@ export const _Events = () => {
   const [css] = useStyletron();
   return (
     <Card shadow={false}>
-      <CardImage>
+      <CardImage url="https://picsum.photos/600/300">
         <CardLabel position="left" className="mt-m position-absolute">
           Event
         </CardLabel>

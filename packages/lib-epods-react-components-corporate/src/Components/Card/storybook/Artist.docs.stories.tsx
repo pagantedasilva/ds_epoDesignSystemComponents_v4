@@ -10,7 +10,7 @@ export const Artist = () => {
   const [css] = useStyletron();
   return (
     <Card shadow={false}>
-      <CardImage />
+      <CardImage url="https://picsum.photos/600/300" />
       <h5 className="mt-m mb-0">Report on e-GCC meeting</h5>
     </Card>
   );

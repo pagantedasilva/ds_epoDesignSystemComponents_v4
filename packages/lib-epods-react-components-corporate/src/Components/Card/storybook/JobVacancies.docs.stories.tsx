@@ -1,19 +1,8 @@
-import { LocationOn } from '@epo/epods-svg-icons/lib/Icons/LocationOn';
 import { MIcon } from '@epo/epods-react-components/lib/Components/Icon';
 import { Implode } from '@epo/epods-react-components/lib/Components/Implode';
+import { LocationOn } from '@epo/epods-svg-icons/lib/Icons/LocationOn';
 import React from 'react';
-import {
-  ContentCard,
-  ContentCardContent,
-  ContentCardKeyPoints,
-  ContentCardNoMedia,
-  ContentCardTag,
-} from '../../ContentCard';
 import { Card, CardImage } from '..';
-import { CardInformationSubcomponent } from '../../CardSubcomponents/Information';
-import { CardTextSubcomponent } from '../../CardSubcomponents/Text';
-import { CardTitleSubcomponent } from '../../CardSubcomponents/Title';
-import { CardSubcomponentProps } from '../../CardSubcomponents/types';
 import { CardLabel } from '../../CardLabel';
 
 export default {
