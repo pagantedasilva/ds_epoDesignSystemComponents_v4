@@ -1,10 +1,9 @@
-import React, { useState, useEffect, useContext, ReactNode, useMemo, createContext } from 'react';
 import { action } from '@storybook/addon-actions';
+import React, { createContext, ReactNode, useContext, useEffect, useMemo, useState } from 'react';
 import { CorporateHeader } from '..';
 import { useStyletron } from '../../../Themes';
-import { StorybookImageMock } from '../../CardSubcomponents/StorybookImageMock';
-import { CardTitleSubcomponent } from '../../CardSubcomponents/Title';
-import { ContentCard, ContentCardContent } from '../../ContentCard';
+import { Button } from '../../Button';
+import { Card, CardImage } from '../../Card';
 import { DropdownSelector, DropdownSelectorOption } from '../../DropdownSelector';
 import { DropdownSelectorOptionObject } from '../../DropdownSelector/types';
 import { CorporateHeaderNavigationItemLvl1 } from '../logics/NavigationItemLvl1';
@@ -19,7 +18,6 @@ import { CorporateHeaderTabSection } from '../sections/Tabs';
 import { CorporateHeaderSearch } from '../subcomponents/Search';
 import { CorporateHeaderStandardProps } from '../types';
 import { XLTabLeftSection, XLTabRightSection } from './parts/XLTabSection';
-import { Button } from '../../Button';
 
 export default {
   title: 'Navigation/Corporate Header',
@@ -35,12 +33,12 @@ const cardData = Array(21).fill({
 
 const renderContentCards = () =>
   cardData.map((data, index) => (
-    <ContentCard key={index}>
-      <StorybookImageMock />
-      <ContentCardContent>
-        <CardTitleSubcomponent>{data.title}</CardTitleSubcomponent>
-      </ContentCardContent>
-    </ContentCard>
+    <Card shadow={false} key={index}>
+      <CardImage url="https://picsum.photos/600/300"></CardImage>
+      <div className="mt-m d-flex flex-column gap-xs">
+        <h5 className="my-0">{data.title}</h5>
+      </div>
+    </Card>
   ));
 
 const tabSection = (
@@ -210,7 +208,7 @@ export const _CorporateHeaderSimple = ({ ...args }: CorporateHeaderStandardProps
           />
           <CorporateHeaderButtonSection>
             <Button theme="secondary">Custom</Button>
-        </CorporateHeaderButtonSection>
+          </CorporateHeaderButtonSection>
         </CorporateHeader>
       </LanguageProvider>
 
