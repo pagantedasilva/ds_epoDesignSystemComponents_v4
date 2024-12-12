@@ -62,60 +62,54 @@ exports[`DashboardCardCarousel component is rendered 1`] = `
               data-pc-section="itemcloned"
             >
               <div
-                class="epo_ae epo_af epo_ag epo_ah epo_ai epo_aj "
-                style="--epods--contentcard-root-width: none;"
+                class=" epo_ae epo_af epo_ag epo_ah epo_ai border-0 rounded bg"
               >
                 <div
-                  class="pt-s"
+                  class="undefined mx-n-m1 mt-n-s2 epo_aj epo_ak epo_al epo_am epo_an epo_ao epo_ap epo_aq"
                 >
                   <div
-                    class="epo_ak epo_al epo_am epo_an mb-xxs"
+                    class="pt-m"
                   >
+                    <span
+                      class="undefined epo_ar epo_as epo_at epo_au epo_av epo_aw epo_ax epo_ay epo_az epo_b0 epo_b1"
+                      data-epo="epo-label-40x"
+                      part="epo-label-40x"
+                    >
+                      News
+                    </span>
+                  </div>
+                </div>
+                <div
+                  class="mt-m mx-n-m1 d-flex flex-column gap-xs"
+                >
+                  <div>
                     <div
-                      class="epo_ao epo_ap flex-wrap"
+                      class="epo_b2 epo_b3 flex-wrap"
                       data-epo="epo-implode"
                     >
                       <ul
-                        class="epo_aq epo_ao epo_ap epo_ar epo_as epo_at epo_au epo_av epo_aw epo_ax epo_ay flex-wrap"
+                        class="epo_b4 epo_b2 epo_b3 epo_b5 epo_b6 epo_b7 epo_b8 epo_b9 epo_ba epo_bb epo_bc flex-wrap text-semibold c5s text-ds"
                       >
                         <li
-                          class="epo_ao epo_ap"
+                          class="epo_b2 epo_b3"
                         >
                           <div>
                             <div>
-                              23.01.2023
+                              30.01.2023
                             </div>
                           </div>
                           <div
-                            class="epo_az epo_b0"
+                            class="epo_bd epo_be"
                           >
                             <i
                               aria-hidden="false"
-                              class="undefined epo_b1 epo_b2 epo_b3 epo_b4 epo_b5 epo_b6 epo_b7 epo_b8 epo_b9 epo_ba epo-icons icon-dot_view"
+                              class="undefined epo_bf epo_bg epo_bh epo_bi epo_bj epo_bk epo_bl epo_bm epo_bn epo_bo epo-icons icon-dot_view"
                               data-testid="dot_view-icon"
                             />
                           </div>
                         </li>
                         <li
-                          class="epo_ao epo_ap"
-                        >
-                          <div>
-                            <div>
-                              10:30 min
-                            </div>
-                          </div>
-                          <div
-                            class="epo_az epo_b0"
-                          >
-                            <i
-                              aria-hidden="false"
-                              class="undefined epo_b1 epo_b2 epo_b3 epo_b4 epo_b5 epo_b6 epo_b7 epo_b8 epo_b9 epo_ba epo-icons icon-dot_view"
-                              data-testid="dot_view-icon"
-                            />
-                          </div>
-                        </li>
-                        <li
-                          class="epo_ao epo_ap"
+                          class="epo_b2 epo_b3"
                         >
                           <div>
                             <div
@@ -124,7 +118,7 @@ exports[`DashboardCardCarousel component is rendered 1`] = `
                               <svg
                                 aria-hidden="true"
                                 as="svg"
-                                class="m-xxxs epo_bb epo_bc epo_bd epo_ba epo_be epo_bf epo_bg epo_bh epo_bi epo_bj epo_bk"
+                                class="m-xxxs epo_bp epo_bq epo_br epo_bo epo_bs epo_bt epo_bu epo_bv epo_bw epo_bx epo_by"
                                 data-testid="ThumbUpIcon"
                                 focusable="false"
                                 viewBox="0 -20 1100 1100"
@@ -134,19 +128,28 @@ exports[`DashboardCardCarousel component is rendered 1`] = `
                                   transform="scale(1,1)"
                                 />
                               </svg>
-                               
-                              9
+                               2
                             </div>
                           </div>
                         </li>
                       </ul>
                     </div>
+                    <div
+                      class=" text-semibold c5s text-ds"
+                    >
+                      by President
+                    </div>
                   </div>
                   <h5
-                    class="epo_bl epo_bm epo_bn "
+                    class="my-0"
                   >
-                    Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.
+                    Long night of museums in Munich
                   </h5>
+                  <p
+                    class="my-0 display-card"
+                  >
+                    Presentation of the film ”Exploring Art at the European Patent Office” & night tours on art in the ...
+                  </p>
                 </div>
               </div>
             </div>
@@ -161,60 +164,54 @@ exports[`DashboardCardCarousel component is rendered 1`] = `
               role="group"
             >
               <div
-                class="epo_ae epo_af epo_ag epo_ah epo_ai epo_aj "
-                style="--epods--contentcard-root-width: none;"
+                class=" epo_ae epo_af epo_ag epo_ah epo_ai border-0 rounded bg"
               >
                 <div
-                  class="pt-s"
+                  class="undefined mx-n-m1 mt-n-s2 epo_aj epo_ak epo_al epo_am epo_an epo_ao epo_ap epo_aq"
                 >
                   <div
-                    class="epo_ak epo_al epo_am epo_an mb-xxs"
+                    class="pt-m"
                   >
+                    <span
+                      class="undefined epo_ar epo_as epo_at epo_au epo_av epo_aw epo_ax epo_ay epo_az epo_b0 epo_b1"
+                      data-epo="epo-label-40x"
+                      part="epo-label-40x"
+                    >
+                      News
+                    </span>
+                  </div>
+                </div>
+                <div
+                  class="mt-m mx-n-m1 d-flex flex-column gap-xs"
+                >
+                  <div>
                     <div
-                      class="epo_ao epo_ap flex-wrap"
+                      class="epo_b2 epo_b3 flex-wrap"
                       data-epo="epo-implode"
                     >
                       <ul
-                        class="epo_aq epo_ao epo_ap epo_ar epo_as epo_at epo_au epo_av epo_aw epo_ax epo_ay flex-wrap"
+                        class="epo_b4 epo_b2 epo_b3 epo_b5 epo_b6 epo_b7 epo_b8 epo_b9 epo_ba epo_bb epo_bc flex-wrap text-semibold c5s text-ds"
                       >
                         <li
-                          class="epo_ao epo_ap"
+                          class="epo_b2 epo_b3"
                         >
                           <div>
                             <div>
-                              23.01.2023
+                              30.01.2023
                             </div>
                           </div>
                           <div
-                            class="epo_az epo_b0"
+                            class="epo_bd epo_be"
                           >
                             <i
                               aria-hidden="false"
-                              class="undefined epo_b1 epo_b2 epo_b3 epo_b4 epo_b5 epo_b6 epo_b7 epo_b8 epo_b9 epo_ba epo-icons icon-dot_view"
+                              class="undefined epo_bf epo_bg epo_bh epo_bi epo_bj epo_bk epo_bl epo_bm epo_bn epo_bo epo-icons icon-dot_view"
                               data-testid="dot_view-icon"
                             />
                           </div>
                         </li>
                         <li
-                          class="epo_ao epo_ap"
-                        >
-                          <div>
-                            <div>
-                              10:30 min
-                            </div>
-                          </div>
-                          <div
-                            class="epo_az epo_b0"
-                          >
-                            <i
-                              aria-hidden="false"
-                              class="undefined epo_b1 epo_b2 epo_b3 epo_b4 epo_b5 epo_b6 epo_b7 epo_b8 epo_b9 epo_ba epo-icons icon-dot_view"
-                              data-testid="dot_view-icon"
-                            />
-                          </div>
-                        </li>
-                        <li
-                          class="epo_ao epo_ap"
+                          class="epo_b2 epo_b3"
                         >
                           <div>
                             <div
@@ -223,7 +220,7 @@ exports[`DashboardCardCarousel component is rendered 1`] = `
                               <svg
                                 aria-hidden="true"
                                 as="svg"
-                                class="m-xxxs epo_bb epo_bc epo_bd epo_ba epo_be epo_bf epo_bg epo_bh epo_bi epo_bj epo_bk"
+                                class="m-xxxs epo_bp epo_bq epo_br epo_bo epo_bs epo_bt epo_bu epo_bv epo_bw epo_bx epo_by"
                                 data-testid="ThumbUpIcon"
                                 focusable="false"
                                 viewBox="0 -20 1100 1100"
@@ -233,19 +230,28 @@ exports[`DashboardCardCarousel component is rendered 1`] = `
                                   transform="scale(1,1)"
                                 />
                               </svg>
-                               
-                              3
+                               2
                             </div>
                           </div>
                         </li>
                       </ul>
                     </div>
+                    <div
+                      class=" text-semibold c5s text-ds"
+                    >
+                      by President
+                    </div>
                   </div>
                   <h5
-                    class="epo_bl epo_bm epo_bn "
+                    class="my-0"
                   >
-                    Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.
+                    Long night of museums in Munich
                   </h5>
+                  <p
+                    class="my-0 display-card"
+                  >
+                    Presentation of the film ”Exploring Art at the European Patent Office” & night tours on art in the ...
+                  </p>
                 </div>
               </div>
             </div>
@@ -261,60 +267,54 @@ exports[`DashboardCardCarousel component is rendered 1`] = `
               role="group"
             >
               <div
-                class="epo_ae epo_af epo_ag epo_ah epo_ai epo_aj "
-                style="--epods--contentcard-root-width: none;"
+                class=" epo_ae epo_af epo_ag epo_ah epo_ai border-0 rounded bg"
               >
                 <div
-                  class="pt-s"
+                  class="undefined mx-n-m1 mt-n-s2 epo_aj epo_ak epo_al epo_am epo_an epo_ao epo_ap epo_aq"
                 >
                   <div
-                    class="epo_ak epo_al epo_am epo_an mb-xxs"
+                    class="pt-m"
                   >
+                    <span
+                      class="undefined epo_ar epo_as epo_at epo_au epo_av epo_aw epo_ax epo_ay epo_az epo_b0 epo_b1"
+                      data-epo="epo-label-40x"
+                      part="epo-label-40x"
+                    >
+                      News
+                    </span>
+                  </div>
+                </div>
+                <div
+                  class="mt-m mx-n-m1 d-flex flex-column gap-xs"
+                >
+                  <div>
                     <div
-                      class="epo_ao epo_ap flex-wrap"
+                      class="epo_b2 epo_b3 flex-wrap"
                       data-epo="epo-implode"
                     >
                       <ul
-                        class="epo_aq epo_ao epo_ap epo_ar epo_as epo_at epo_au epo_av epo_aw epo_ax epo_ay flex-wrap"
+                        class="epo_b4 epo_b2 epo_b3 epo_b5 epo_b6 epo_b7 epo_b8 epo_b9 epo_ba epo_bb epo_bc flex-wrap text-semibold c5s text-ds"
                       >
                         <li
-                          class="epo_ao epo_ap"
+                          class="epo_b2 epo_b3"
                         >
                           <div>
                             <div>
-                              23.01.2023
+                              30.01.2023
                             </div>
                           </div>
                           <div
-                            class="epo_az epo_b0"
+                            class="epo_bd epo_be"
                           >
                             <i
                               aria-hidden="false"
-                              class="undefined epo_b1 epo_b2 epo_b3 epo_b4 epo_b5 epo_b6 epo_b7 epo_b8 epo_b9 epo_ba epo-icons icon-dot_view"
+                              class="undefined epo_bf epo_bg epo_bh epo_bi epo_bj epo_bk epo_bl epo_bm epo_bn epo_bo epo-icons icon-dot_view"
                               data-testid="dot_view-icon"
                             />
                           </div>
                         </li>
                         <li
-                          class="epo_ao epo_ap"
-                        >
-                          <div>
-                            <div>
-                              10:30 min
-                            </div>
-                          </div>
-                          <div
-                            class="epo_az epo_b0"
-                          >
-                            <i
-                              aria-hidden="false"
-                              class="undefined epo_b1 epo_b2 epo_b3 epo_b4 epo_b5 epo_b6 epo_b7 epo_b8 epo_b9 epo_ba epo-icons icon-dot_view"
-                              data-testid="dot_view-icon"
-                            />
-                          </div>
-                        </li>
-                        <li
-                          class="epo_ao epo_ap"
+                          class="epo_b2 epo_b3"
                         >
                           <div>
                             <div
@@ -323,7 +323,7 @@ exports[`DashboardCardCarousel component is rendered 1`] = `
                               <svg
                                 aria-hidden="true"
                                 as="svg"
-                                class="m-xxxs epo_bb epo_bc epo_bd epo_ba epo_be epo_bf epo_bg epo_bh epo_bi epo_bj epo_bk"
+                                class="m-xxxs epo_bp epo_bq epo_br epo_bo epo_bs epo_bt epo_bu epo_bv epo_bw epo_bx epo_by"
                                 data-testid="ThumbUpIcon"
                                 focusable="false"
                                 viewBox="0 -20 1100 1100"
@@ -333,19 +333,28 @@ exports[`DashboardCardCarousel component is rendered 1`] = `
                                   transform="scale(1,1)"
                                 />
                               </svg>
-                               
-                              5
+                               2
                             </div>
                           </div>
                         </li>
                       </ul>
                     </div>
+                    <div
+                      class=" text-semibold c5s text-ds"
+                    >
+                      by President
+                    </div>
                   </div>
                   <h5
-                    class="epo_bl epo_bm epo_bn "
+                    class="my-0"
                   >
-                    Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.
+                    Long night of museums in Munich
                   </h5>
+                  <p
+                    class="my-0 display-card"
+                  >
+                    Presentation of the film ”Exploring Art at the European Patent Office” & night tours on art in the ...
+                  </p>
                 </div>
               </div>
             </div>
@@ -361,60 +370,54 @@ exports[`DashboardCardCarousel component is rendered 1`] = `
               role="group"
             >
               <div
-                class="epo_ae epo_af epo_ag epo_ah epo_ai epo_aj "
-                style="--epods--contentcard-root-width: none;"
+                class=" epo_ae epo_af epo_ag epo_ah epo_ai border-0 rounded bg"
               >
                 <div
-                  class="pt-s"
+                  class="undefined mx-n-m1 mt-n-s2 epo_aj epo_ak epo_al epo_am epo_an epo_ao epo_ap epo_aq"
                 >
                   <div
-                    class="epo_ak epo_al epo_am epo_an mb-xxs"
+                    class="pt-m"
                   >
+                    <span
+                      class="undefined epo_ar epo_as epo_at epo_au epo_av epo_aw epo_ax epo_ay epo_az epo_b0 epo_b1"
+                      data-epo="epo-label-40x"
+                      part="epo-label-40x"
+                    >
+                      News
+                    </span>
+                  </div>
+                </div>
+                <div
+                  class="mt-m mx-n-m1 d-flex flex-column gap-xs"
+                >
+                  <div>
                     <div
-                      class="epo_ao epo_ap flex-wrap"
+                      class="epo_b2 epo_b3 flex-wrap"
                       data-epo="epo-implode"
                     >
                       <ul
-                        class="epo_aq epo_ao epo_ap epo_ar epo_as epo_at epo_au epo_av epo_aw epo_ax epo_ay flex-wrap"
+                        class="epo_b4 epo_b2 epo_b3 epo_b5 epo_b6 epo_b7 epo_b8 epo_b9 epo_ba epo_bb epo_bc flex-wrap text-semibold c5s text-ds"
                       >
                         <li
-                          class="epo_ao epo_ap"
+                          class="epo_b2 epo_b3"
                         >
                           <div>
                             <div>
-                              23.01.2023
+                              30.01.2023
                             </div>
                           </div>
                           <div
-                            class="epo_az epo_b0"
+                            class="epo_bd epo_be"
                           >
                             <i
                               aria-hidden="false"
-                              class="undefined epo_b1 epo_b2 epo_b3 epo_b4 epo_b5 epo_b6 epo_b7 epo_b8 epo_b9 epo_ba epo-icons icon-dot_view"
+                              class="undefined epo_bf epo_bg epo_bh epo_bi epo_bj epo_bk epo_bl epo_bm epo_bn epo_bo epo-icons icon-dot_view"
                               data-testid="dot_view-icon"
                             />
                           </div>
                         </li>
                         <li
-                          class="epo_ao epo_ap"
-                        >
-                          <div>
-                            <div>
-                              10:30 min
-                            </div>
-                          </div>
-                          <div
-                            class="epo_az epo_b0"
-                          >
-                            <i
-                              aria-hidden="false"
-                              class="undefined epo_b1 epo_b2 epo_b3 epo_b4 epo_b5 epo_b6 epo_b7 epo_b8 epo_b9 epo_ba epo-icons icon-dot_view"
-                              data-testid="dot_view-icon"
-                            />
-                          </div>
-                        </li>
-                        <li
-                          class="epo_ao epo_ap"
+                          class="epo_b2 epo_b3"
                         >
                           <div>
                             <div
@@ -423,7 +426,7 @@ exports[`DashboardCardCarousel component is rendered 1`] = `
                               <svg
                                 aria-hidden="true"
                                 as="svg"
-                                class="m-xxxs epo_bb epo_bc epo_bd epo_ba epo_be epo_bf epo_bg epo_bh epo_bi epo_bj epo_bk"
+                                class="m-xxxs epo_bp epo_bq epo_br epo_bo epo_bs epo_bt epo_bu epo_bv epo_bw epo_bx epo_by"
                                 data-testid="ThumbUpIcon"
                                 focusable="false"
                                 viewBox="0 -20 1100 1100"
@@ -433,19 +436,28 @@ exports[`DashboardCardCarousel component is rendered 1`] = `
                                   transform="scale(1,1)"
                                 />
                               </svg>
-                               
-                              9
+                               2
                             </div>
                           </div>
                         </li>
                       </ul>
                     </div>
+                    <div
+                      class=" text-semibold c5s text-ds"
+                    >
+                      by President
+                    </div>
                   </div>
                   <h5
-                    class="epo_bl epo_bm epo_bn "
+                    class="my-0"
                   >
-                    Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.
+                    Long night of museums in Munich
                   </h5>
+                  <p
+                    class="my-0 display-card"
+                  >
+                    Presentation of the film ”Exploring Art at the European Patent Office” & night tours on art in the ...
+                  </p>
                 </div>
               </div>
             </div>
@@ -457,60 +469,54 @@ exports[`DashboardCardCarousel component is rendered 1`] = `
               data-pc-section="itemcloned"
             >
               <div
-                class="epo_ae epo_af epo_ag epo_ah epo_ai epo_aj "
-                style="--epods--contentcard-root-width: none;"
+                class=" epo_ae epo_af epo_ag epo_ah epo_ai border-0 rounded bg"
               >
                 <div
-                  class="pt-s"
+                  class="undefined mx-n-m1 mt-n-s2 epo_aj epo_ak epo_al epo_am epo_an epo_ao epo_ap epo_aq"
                 >
                   <div
-                    class="epo_ak epo_al epo_am epo_an mb-xxs"
+                    class="pt-m"
                   >
+                    <span
+                      class="undefined epo_ar epo_as epo_at epo_au epo_av epo_aw epo_ax epo_ay epo_az epo_b0 epo_b1"
+                      data-epo="epo-label-40x"
+                      part="epo-label-40x"
+                    >
+                      News
+                    </span>
+                  </div>
+                </div>
+                <div
+                  class="mt-m mx-n-m1 d-flex flex-column gap-xs"
+                >
+                  <div>
                     <div
-                      class="epo_ao epo_ap flex-wrap"
+                      class="epo_b2 epo_b3 flex-wrap"
                       data-epo="epo-implode"
                     >
                       <ul
-                        class="epo_aq epo_ao epo_ap epo_ar epo_as epo_at epo_au epo_av epo_aw epo_ax epo_ay flex-wrap"
+                        class="epo_b4 epo_b2 epo_b3 epo_b5 epo_b6 epo_b7 epo_b8 epo_b9 epo_ba epo_bb epo_bc flex-wrap text-semibold c5s text-ds"
                       >
                         <li
-                          class="epo_ao epo_ap"
+                          class="epo_b2 epo_b3"
                         >
                           <div>
                             <div>
-                              23.01.2023
+                              30.01.2023
                             </div>
                           </div>
                           <div
-                            class="epo_az epo_b0"
+                            class="epo_bd epo_be"
                           >
                             <i
                               aria-hidden="false"
-                              class="undefined epo_b1 epo_b2 epo_b3 epo_b4 epo_b5 epo_b6 epo_b7 epo_b8 epo_b9 epo_ba epo-icons icon-dot_view"
+                              class="undefined epo_bf epo_bg epo_bh epo_bi epo_bj epo_bk epo_bl epo_bm epo_bn epo_bo epo-icons icon-dot_view"
                               data-testid="dot_view-icon"
                             />
                           </div>
                         </li>
                         <li
-                          class="epo_ao epo_ap"
-                        >
-                          <div>
-                            <div>
-                              10:30 min
-                            </div>
-                          </div>
-                          <div
-                            class="epo_az epo_b0"
-                          >
-                            <i
-                              aria-hidden="false"
-                              class="undefined epo_b1 epo_b2 epo_b3 epo_b4 epo_b5 epo_b6 epo_b7 epo_b8 epo_b9 epo_ba epo-icons icon-dot_view"
-                              data-testid="dot_view-icon"
-                            />
-                          </div>
-                        </li>
-                        <li
-                          class="epo_ao epo_ap"
+                          class="epo_b2 epo_b3"
                         >
                           <div>
                             <div
@@ -519,7 +525,7 @@ exports[`DashboardCardCarousel component is rendered 1`] = `
                               <svg
                                 aria-hidden="true"
                                 as="svg"
-                                class="m-xxxs epo_bb epo_bc epo_bd epo_ba epo_be epo_bf epo_bg epo_bh epo_bi epo_bj epo_bk"
+                                class="m-xxxs epo_bp epo_bq epo_br epo_bo epo_bs epo_bt epo_bu epo_bv epo_bw epo_bx epo_by"
                                 data-testid="ThumbUpIcon"
                                 focusable="false"
                                 viewBox="0 -20 1100 1100"
@@ -529,19 +535,28 @@ exports[`DashboardCardCarousel component is rendered 1`] = `
                                   transform="scale(1,1)"
                                 />
                               </svg>
-                               
-                              3
+                               2
                             </div>
                           </div>
                         </li>
                       </ul>
                     </div>
+                    <div
+                      class=" text-semibold c5s text-ds"
+                    >
+                      by President
+                    </div>
                   </div>
                   <h5
-                    class="epo_bl epo_bm epo_bn "
+                    class="my-0"
                   >
-                    Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.
+                    Long night of museums in Munich
                   </h5>
+                  <p
+                    class="my-0 display-card"
+                  >
+                    Presentation of the film ”Exploring Art at the European Patent Office” & night tours on art in the ...
+                  </p>
                 </div>
               </div>
             </div>

@@ -20,9 +20,9 @@
     "build-prod": "rollup --config config-files/rollup.config.js",
     "test": "jest --coverage --verbose --env=jsdom --passWithNoTests --no-watchman --maxWorkers=5 --coverage",
     "test:single": "npm_config_testname=$npm_config_testname jest \"$npm_config_testname*.test.tsx\" --verbose --env=jsdom --passWithNoTests",
-    "test:snapshot": "jest --coverage --env=jsdom --passWithNoTests --updateSnapshot",
+    "test:snapshot": "jest --coverage --env=jsdom --passWithNoTests --no-watchman --updateSnapshot",
     "test:watch": "jest --coverage --env=jsdom --passWithNoTests --watch",
-    "storybook": "start-storybook",
+    "storybook": "start-storybook -p 33132",
     "build-storybook": "build-storybook  -c .storybook -o .out",
     "prepublishOnly": "npm run build-prod"
   },

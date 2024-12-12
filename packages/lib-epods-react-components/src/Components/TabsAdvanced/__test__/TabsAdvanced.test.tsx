@@ -6,6 +6,8 @@ import { TabsAdvanced } from '../';
 import { wrappedWithTheme } from '../../../Utilities/test/test-utils';
 import { TAB_ITEM_TEST_ID } from '../constants';
 import { debug } from 'console';
+import { ITabItem, ITabPopoverOption } from '../types';
+import { findIndexes, getProcessedOptions } from '../utils';
 
 describe('TabsAdvanced component', () => {
   const defaultTabOptions = [
@@ -628,4 +630,79 @@ describe('SessionTabs component with false props', () => {
   });
   
   // cannot move tab
+});
+
+describe('findIndexes', () => {
+  test('should return correct indexes when both IDs are found', () => {
+    const items: ITabItem[] = [
+      { id: '1', name: 'Tab 1', editName: jest.fn() },
+      { id: '2', name: 'Tab 2', editName: jest.fn() },
+      { id: '3', name: 'Tab 3', editName: jest.fn() },
+    ];
+    const result = findIndexes(items, '1', '3');
+    expect(result).toEqual({ oldIndex: 0, newIndex: 2 });
+  });
+
+  test('should return -1 for indexes when IDs are not found', () => {
+    const items: ITabItem[] = [
+      { id: '1', name: 'Tab 1', editName: jest.fn() },
+      { id: '2', name: 'Tab 2', editName: jest.fn() },
+    ];
+    const result = findIndexes(items, '4', '5');
+    expect(result).toEqual({ oldIndex: -1, newIndex: -1 });
+  });
+
+  test('should return -1 for both indexes when the list is empty', () => {
+    const items: ITabItem[] = [];
+    const result = findIndexes(items, '1', '2');
+    expect(result).toEqual({ oldIndex: -1, newIndex: -1 });
+  });
+
+  test('should return -1 for indexes when items is undefined', () => {
+    const result = findIndexes(undefined as unknown as ITabItem[], '1', '2');
+    expect(result).toEqual({ oldIndex: -1, newIndex: -1 });
+  });
+
+  describe('getProcessedOptions', () => {
+    test('should return undefined when showOptions is false', () => {
+      const item: ITabItem = { id: '1', name: 'Tab 1', editName: jest.fn() };
+      const result = getProcessedOptions(item, false, []);
+      expect(result).toBeUndefined();
+    });
+
+    test('should return combined options when showOptions is true', () => {
+      const item: ITabItem = {
+        id: '1',
+        name: 'Tab 1',
+        editName: jest.fn(),
+        prependPopoverOptions: [{ label: 'Prepend 1', disabled: false }],
+        appendPopoverOptions: [{ label: 'Append 1', disabled: false }],
+      };
+      const options: ITabPopoverOption[] = [{ label: 'Default 1', disabled: false }];
+      const result = getProcessedOptions(item, true, options);
+  
+      expect(result).toEqual([
+        { label: 'Prepend 1', disabled: false },
+        { separator: true, disabled: true },
+        { label: 'Default 1', disabled: false },
+        { separator: true, disabled: true },
+        { label: 'Append 1', disabled: false },
+      ]);
+    });
+
+    test('should handle missing prependPopoverOptions and appendPopoverOptions gracefully', () => {
+      const item: ITabItem = { id: '1', name: 'Tab 1', editName: jest.fn() };
+      const options: ITabPopoverOption[] = [{ label: 'Default 1', disabled: false }];
+      const result = getProcessedOptions(item, true, options);
+  
+      expect(result).toEqual([{ label: 'Default 1', disabled: false }]);
+    });
+
+    test('should return empty array when options and item options are undefined', () => {
+      const item: ITabItem = { id: '1', name: 'Tab 1', editName: jest.fn() };
+      const result = getProcessedOptions(item, true, undefined);
+  
+      expect(result).toEqual([]);
+    });
+  });
 });

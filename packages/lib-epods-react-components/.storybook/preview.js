@@ -1,14 +1,13 @@
-import { themes } from '@storybook/theming';
 import React from 'react';
 import { Client as Styletron } from 'styletron-engine-atomic';
 import { Provider as StyletronProvider } from 'styletron-react';
+import { Badge } from '../src/Components/Badge';
 import { BaseProvider } from '../src/Themes/';
 import { Theme } from '../src/Themes/themeProvider/ThemeProvider';
 import addHeadWarning from './head-warning'; // BUILD
 import { ThemeSwitcherPG } from './ThemeSwitcherPG';
-import { Badge } from '../src/Components/Badge'
 
-//* SERVE remove 1st slash to switch between SERVE or BUILD commented section
+
 import '../src/Themes/CssFramework/color-palette/sass/main.scss'; // root
 import '../src/Themes/CssFramework/components/sass/components/common';
 import '../src/Themes/CssFramework/components/sass/components/primereact';
@@ -26,33 +25,14 @@ import '../src/Themes/CssFramework/utilities/sass/container.scss';
 import '../src/Themes/CssFramework/utilities/sass/main.scss';
 
 // Corporate
-import '../src/Themes/CssFramework/fontface-corporate/sass/main.scss';
 import '../../lib-epods-react-components-corporate/src/Themes/CssFramework/color-palette/sass/main.scss';
-import '../../lib-epods-react-components-corporate/src/Themes/CssFramework/sizing/sass/main.scss';
-import '../../lib-epods-react-components-corporate/src/Themes/CssFramework/theme-light/sass/main.scss';
 import '../../lib-epods-react-components-corporate/src/Themes/CssFramework/components/sass/components/common';
 import '../../lib-epods-react-components-corporate/src/Themes/CssFramework/components/sass/components/primereact';
+import '../../lib-epods-react-components-corporate/src/Themes/CssFramework/sizing/sass/main.scss';
+import '../../lib-epods-react-components-corporate/src/Themes/CssFramework/theme-light/sass/main.scss';
+import '../src/Themes/CssFramework/fontface-corporate/sass/main.scss';
 
-/*/ // BUILD
-import './CSS/reset.min.css'; // root
-import './CSS/sizing.min.css'; // root
-import './CSS/color-palette.min.css'; // root
-import './CSS/theme-light.min.css'; // root
-import './CSS/theme-dark.min.css'; // root
-import './CSS/fontface-neutral.min.css';
-import './CSS/fontface-epoicons-full.min.css';
-import './CSS/typography.min.css';
-import './CSS/iconography-full.min.css';
-import './CSS/components.min.css';
-import './CSS/grid.min.css';
-import './CSS/utilities.min.css';
-import './CSS/container.min.css';
 
-import './CSS-Corporate/color-palette.min.css';
-import './CSS-Corporate/sizing.min.css';
-import './CSS-Corporate/theme-light.min.css';
-import './CSS-Corporate/components.min.css';
-//*/
 
 const pjson = require('../package.json');
 
@@ -154,7 +134,7 @@ export const decorators = [
               </ThemeSwitcherPG>
             </div>
           ) : (
-            <div class="corpora te-theme">
+            <div className="corporate-theme">
               {options?.parameters?.experimental && <div className="text-right"><Badge theme="red">Experimental</Badge></div>}
               {options?.parameters?.poc && <div className="text-right"><Badge theme="red">Proof of concept</Badge></div>}
               {options?.parameters?.nonstable && <div className="text-right"><Badge theme="red" backgroundColor="var(--epods--color-signal-warning-border)">Non stable</Badge></div>}

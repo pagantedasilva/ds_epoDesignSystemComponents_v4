@@ -1,30 +1,33 @@
 [epo-theme='corporate'] {
-    .text-small {
-        font-size: var(--epods--font-size-c5s) !important;
-    }
-    .line-height-small {
-        line-height: var(--epods--line-height-c5s) !important;
-    }
-    .text-extra-small {
-        font-size: var(--epods--font-size-c6) !important;
-    }
-    .line-height-extra-small {
-        line-height: var(--epods--line-height-c6) !important;
-    }
+  .text-small {
+    font-size: var(--epods--font-size-c5s) !important;
+  }
+  .text-ds {
+    color: var(--epods--color-corporate-cool-grey-47) !important;
+  }
+  .line-height-small {
+    line-height: var(--epods--line-height-c5s) !important;
+  }
+  .text-extra-small {
+    font-size: var(--epods--font-size-c6) !important;
+  }
+  .line-height-extra-small {
+    line-height: var(--epods--line-height-c6) !important;
+  }
 
-    ul-list-info li::marker {
-        color: var(--epods--color-signal-info-icon);
-    }
+  ul-list-info li::marker {
+    color: var(--epods--color-signal-info-icon);
+  }
 
-    ul-list-warning li::marker {
-        color: var(--epods--color-signal-warning-icon);
-    }
+  ul-list-warning li::marker {
+    color: var(--epods--color-signal-warning-icon);
+  }
 
-    ul-list-error li::marker {
-        color: var(--epods--color-signal-error-icon);
-    }
+  ul-list-error li::marker {
+    color: var(--epods--color-signal-error-icon);
+  }
 
-    ul-list-success li::marker {
-        color: var(--epods--color-signal-success-icon);
-    }
+  ul-list-success li::marker {
+    color: var(--epods--color-signal-success-icon);
+  }
 }

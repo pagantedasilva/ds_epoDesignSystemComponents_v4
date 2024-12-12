@@ -1,9 +1,8 @@
 import React from 'react';
 import { FlippingCard, FlippingCardBack, FlippingCardFront, FlippingCardOverlay, FlippingCardOverlayTitle } from '..';
-import { useStyletron } from '../../../Themes';
 import { Button } from '../../Button';
-import { StorybookImageMock } from '../../CardSubcomponents/StorybookImageMock';
 import { FlippingCardStandardProps } from '../types';
+import { CardImage } from '../../Card';
 
 export default {
   title: 'Cards/Flipping Card',
@@ -14,11 +13,10 @@ export default {
 };
 
 export const _FlippingCard = ({ ...args }: FlippingCardStandardProps) => {
-  const [css] = useStyletron();
   return (
     <FlippingCard {...args}>
       <FlippingCardFront>
-        <StorybookImageMock className={css({ height: '100% !important' })} />
+        <CardImage url="https://picsum.photos/600/300" />
         <FlippingCardOverlay>
           <FlippingCardOverlayTitle>A musical, dramatic, literary or artistic work?</FlippingCardOverlayTitle>
         </FlippingCardOverlay>

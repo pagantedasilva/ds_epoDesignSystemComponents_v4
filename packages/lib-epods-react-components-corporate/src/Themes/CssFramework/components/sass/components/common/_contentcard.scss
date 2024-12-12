@@ -1,68 +1,18 @@
 :root,
 [epo-theme='corporate'] {
-	--epods--contentcard-root-radius: 4px;
-	--epods--contentcard-root-border-color: var(--epods--color-border);
-	--epods--contentcard-root-width: 344px;
+  @media screen and (min-width: $smartphone-plus-xs) {
+    --epods-contentcard-overlay-height: 715px;
+  }
 
-	--epods--contentcard-content-padding-top: var(--epods--space-inset-m);
-	--epods--contentcard-content-padding-bottom: var(--epods--space-inset-m);
-	--epods--contentcard-content-padding-right: var(--epods--space-inset-m);
-	--epods--contentcard-content-padding-left: var(--epods--space-inset-m);
-	--epods--contentcard-content-gap: var(--epods--space-inset-xs);
+  @media screen and (min-width: $tablet-portrait-md) {
+    --epods-contentcard-overlay-height: 459px;
+  }
 
-	--epods--contentcard-tag-padding-top: var(--epods--space-inset-xxs);
-	--epods--contentcard-tag-padding-bottom: var(--epods--space-inset-xxs);
-	--epods--contentcard-tag-padding-right: var(--epods--space-inset-s);
-	--epods--contentcard-tag-padding-left: var(--epods--space-inset-s);
-	--epods--contentcard-tag-radius: var(--epods--border-radius);
-	--epods--contentcard-tag-top: var(--epods--space-inset-m);
-	--epods--contentcard-tag-color: var(--epods--color-corporate-neutral-white);
-	--epods--contentcard-tag-background-color: var(--epods--color-corporate-cool-grey-15);
+  @media screen and (min-width: $tablet-landscape-lg) {
+    --epods-contentcard-overlay-height: 389px;
+  }
 
-	--epods--contentcard-buttonmenu-top: var(--epods--space-inset-xs);
-	--epods--contentcard-buttonmenu-right: var(--epods--space-inset-xs);
-	--epods--contentcard-buttonmenu-gap: var(--epods--space-inset-xs);
-
-	--epods--contentcard-keypoints-color: var(--epods--color-corporate-cool-grey-15);
-	--epods--contentcard-keypoints-padding-top: var(--epods--space-inset-xs);
-	--epods--contentcard-keypoints-padding-bottom: var(--epods--space-inset-xs);
-
-	--epods--contentcard-tagsection-padding-top: var(--epods--space-inset-xs);
-	--epods--contentcard-tagsection-padding-bottom: var(--epods--space-inset-xs);
-
-	--epods--contentcard-footer-padding-top: var(--epods--space-inset-m);
-	--epods--contentcard-footer-border-color: var(--epods--color-border);
-
-	--epods--contentcard-overlay-padding-top: var(--epods--space-inset-m2);
-	--epods--contentcard-overlay-padding-bottom: var(--epods--space-inset-m2);
-	--epods--contentcard-overlay-padding-right: var(--epods--space-inset-m2);
-	--epods--contentcard-overlay-padding-left: var(--epods--space-inset-m2);
-	--epods--contentcard-overlay-height: 459px;
-	--epods--contentcard-overlay-background-color: var(--epods--color-corporate-neutral-grey-transparent-40);
-	--epods--contentcard-overlay-color: var(--epods--color-corporate-neutral-white);
-
-	--epods--contentcard-overlaydivider-background-color: var(--epods--color-corporate-neutral-white);
-	--epods--contentcard-overlaydivider-margin: var(--epods--space-inset-m2);
-	--epods--contentcard-overlaydivider-width: 34px;
-	--epods--contentcard-overlaydivider-height: 5px;
-
-	@media screen and (min-width: $smartphone-plus-xs) {
-		--epods--contentcard-root-width: 536px;
-		--epods-contentcard-overlay-height: 715px;
-	}
-
-	@media screen and (min-width: $tablet-portrait-md) {
-		--epods--contentcard-root-width: 224px;
-		--epods-contentcard-overlay-height: 459px;
-	}
-
-	@media screen and (min-width: $tablet-landscape-lg) {
-		--epods--contentcard-root-width: 292px;
-		--epods-contentcard-overlay-height: 389px;
-	}
-
-	@media screen and (min-width: $epo-laptop-small-xl) {
-		--epods--contentcard-root-width: 384px;
-		--epods-contentcard-overlay-height: 512px;
-	}
+  @media screen and (min-width: $epo-laptop-small-xl) {
+    --epods-contentcard-overlay-height: 512px;
+  }
 }

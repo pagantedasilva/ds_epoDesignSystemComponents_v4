@@ -933,6 +933,7 @@ export const iconsBarrel = {input: [
 'src/Icons/FeatureSearch/index.tsx',
 'src/Icons/FavoriteOutline/index.tsx',
 'src/Icons/Favorite/index.tsx',
+'src/Icons/FaultMode/index.tsx',
 'src/Icons/FastRewind/index.tsx',
 'src/Icons/FastForward/index.tsx',
 'src/Icons/FaceAgent/index.tsx',

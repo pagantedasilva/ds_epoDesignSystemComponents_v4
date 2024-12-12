@@ -3,45 +3,50 @@ import React from 'react';
 
 import { axe, toHaveNoViolations } from 'jest-axe';
 
-import { ThumbUp } from '@epo/epods-svg-icons/lib/Icons/ThumbUp';
 import { MIcon } from '@epo/epods-react-components/lib/Components/Icon';
 import { Implode } from '@epo/epods-react-components/lib/Components/Implode';
-import { CardInformationSubcomponent } from 'src/Components/CardSubcomponents/Information';
-import { CardTitleSubcomponent } from 'src/Components/CardSubcomponents/Title';
-import { ContentCard } from 'src/Components/ContentCard';
+import { ThumbUp } from '@epo/epods-svg-icons/lib/Icons/ThumbUp';
 import { DashboardCardCarousel } from '..';
 import { wrappedWithTheme } from '../../../Utilities/test/test-utils';
+import { Card, CardImage } from '../../Card';
+import { CardLabel } from '../../CardLabel';
 
 describe('DashboardCardCarousel component', () => {
   const mockLikes = [3, 5, 9];
 
   const testCard = (likes: number) => {
     return (
-      <ContentCard
-        key={`storybook-dashboard-card-${likes}`}
-        style={{ '--epods--contentcard-root-width': 'none', border: 'none' }}
-      >
-        <div className="pt-s">
-          <CardInformationSubcomponent className="mb-xxs">
-            <Implode separator={<MIcon icon="dot_view" size="11px" />} className="flex-wrap" listClassName="flex-wrap">
-              <div>23.01.2023</div>
-              <div>10:30 min</div>
+      <Card key={`storybook-dashboard-card-${likes}`} border="none" shadow={false}>
+        <CardImage url="https://picsum.photos/600/300">
+          <div className="pt-m">
+            <CardLabel>News</CardLabel>
+          </div>
+        </CardImage>
+        <div className="mt-m mx-n-m1 d-flex flex-column gap-xs">
+          <div>
+            <Implode
+              separator={<MIcon icon="dot_view" size="11px" />}
+              className="flex-wrap"
+              listClassName="flex-wrap text-semibold c5s text-ds"
+            >
+              <div>30.01.2023</div>
               <div className="d-flex align-items-center text-nowrap">
-                <ThumbUp className="m-xxxs" size="16px" /> {likes}
+                <ThumbUp className="m-xxxs" size="16px" /> 2
               </div>
             </Implode>
-          </CardInformationSubcomponent>
-          <CardTitleSubcomponent>
-            Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt ut labore et
-            dolore magna aliqua.
-          </CardTitleSubcomponent>
+            <div className=" text-semibold c5s text-ds">by President</div>
+          </div>
+          <h5 className="my-0">Long night of museums in Munich</h5>
+          <p className="my-0 display-card">
+            Presentation of the film ”Exploring Art at the European Patent Office” & night tours on art in the ...
+          </p>
         </div>
-      </ContentCard>
+      </Card>
     );
   };
 
   const DashboardCardCarouselWithThemeDefault = wrappedWithTheme(
-    <DashboardCardCarousel data-testid="epo-dashboardcard" key={JSON.stringify({ infiniteLoop: true })} infiniteLoop>
+    <DashboardCardCarousel data-testid="epo-dashboardcard" key={JSON.stringify({ circular: true })} circular>
       {mockLikes.map((likes) => testCard(likes))}
     </DashboardCardCarousel>
   );
