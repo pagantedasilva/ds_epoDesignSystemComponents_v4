@@ -13,7 +13,7 @@ exports[`NavigationItem component is rendered 1`] = `
     class=""
   >
     <div
-      class="text-ellipsis-1 "
+      class=" text-ellipsis-1"
     >
       test
     </div>

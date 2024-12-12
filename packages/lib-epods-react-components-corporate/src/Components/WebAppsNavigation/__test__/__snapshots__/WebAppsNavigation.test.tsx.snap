@@ -45,7 +45,7 @@ exports[`WebAppsNavigation component is rendered 1`] = `
                   />
                 </div>
                 <div
-                  class="text-ellipsis-1 "
+                  class=" text-ellipsis-1"
                 >
                   Mail
                 </div>
@@ -84,7 +84,7 @@ exports[`WebAppsNavigation component is rendered 1`] = `
                   data-testid="phone-icon"
                 />
                 <div
-                  class="text-ellipsis-1 "
+                  class=" text-ellipsis-1"
                 >
                   Phone book
                 </div>
@@ -112,7 +112,7 @@ exports[`WebAppsNavigation component is rendered 1`] = `
                   data-testid="account_balance-icon"
                 />
                 <div
-                  class="text-ellipsis-1 "
+                  class=" text-ellipsis-1"
                 >
                   Balance
                 </div>
@@ -144,7 +144,7 @@ exports[`WebAppsNavigation component is rendered 1`] = `
                   />
                 </div>
                 <div
-                  class="text-ellipsis-1 "
+                  class=" text-ellipsis-1"
                 >
                   Shopping cart
                 </div>
@@ -183,7 +183,7 @@ exports[`WebAppsNavigation component is rendered 1`] = `
                   data-testid="wrench-icon"
                 />
                 <div
-                  class="text-ellipsis-1 "
+                  class=" text-ellipsis-1"
                 >
                   Preferences
                 </div>
@@ -217,7 +217,7 @@ exports[`WebAppsNavigation component is rendered 1`] = `
                   data-testid="lightbulb_outline-icon"
                 />
                 <div
-                  class="text-ellipsis-1 "
+                  class=" text-ellipsis-1"
                 >
                   Ideas
                 </div>
@@ -251,7 +251,7 @@ exports[`WebAppsNavigation component is rendered 1`] = `
                   data-testid="person-icon"
                 />
                 <div
-                  class="text-ellipsis-1 "
+                  class=" text-ellipsis-1"
                 >
                   Users
                 </div>

@@ -31,7 +31,7 @@ export const PrimaryPanel = (props: PrimaryPanelProps) => {
       case 'Home': {
         e.preventDefault();
         const firstElement = parentRef.current.querySelector('[data-kb-key="0"]') as HTMLElement;
-        firstElement?.focus(); // Should work if not, use if
+        firstElement?.focus();
         break;
       }
       case 'End': {
@@ -39,7 +39,7 @@ export const PrimaryPanel = (props: PrimaryPanelProps) => {
         const lastElement = parentRef.current.querySelector(
           `[data-kb-key="${navigationTree.length - 1}"]`
         ) as HTMLElement;
-        lastElement?.focus(); // Should work if not, use if
+        lastElement?.focus();
         break;
       }
       default:
