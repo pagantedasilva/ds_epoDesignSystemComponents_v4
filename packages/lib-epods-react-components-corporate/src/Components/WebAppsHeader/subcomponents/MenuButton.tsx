@@ -1,4 +1,4 @@
-import { useStyletron } from '@epo/epods-react-components';
+import { useStyletron } from '../../../Themes';
 import React from 'react';
 import { Button } from '../../Button';
 
@@ -9,20 +9,21 @@ export const MenuButton = (props) => {
 
   return (
     <>
-      <div className={`${css({ '@media (min-width: 992px)': { display: 'none' } })}`}>
+      <div className={`${css({ '@media (min-width: 768px)': { display: 'none' } })}`}>
         <Button
           aria-label={buttonLabel}
+          aria-expanded={isOpen ? true : false}
           size="default"
           shape="round"
           theme="minimal"
-          onlyIcon
-          iconBefore="menu"
+          iconBefore={isOpen ? 'close' : 'menu'}
           onClick={onClick}
         />
       </div>
-      <div className={`${css({ display: 'none', '@media (min-width: 992px)': { display: 'block' } })}`}>
+      <div className={`${css({ display: 'none', '@media (min-width: 768px)': { display: 'block' } })}`}>
         <Button
           aria-label={buttonLabel}
+          aria-expanded={isOpen ? true : false}
           shape="round"
           theme="minimal"
           iconBefore={isOpen ? 'menu_close' : 'menu_open'}
