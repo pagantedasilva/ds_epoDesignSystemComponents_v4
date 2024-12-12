@@ -1,0 +1,294 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`WebAppsNavigation component is rendered 1`] = `
+<aside
+  class=""
+  data-epo="epo-webappsnavigation-40x"
+  data-testid="epo-webappsnavigation-test"
+  part="epo-webappsnavigation-40x"
+>
+  <div
+    class="position-relative w-100 h-100"
+  >
+    <div
+      class="d-flex position-relative h-100"
+    >
+      <div
+        class=""
+      >
+        <div
+          class=""
+        >
+          <div
+            class="d-flex flex-column "
+          >
+            <button
+              aria-expanded="true"
+              aria-label="Mail"
+              class=""
+              data-epo="epo-navigationitem-40x"
+              data-kb-key="0"
+              id="1__anchor"
+              part="epo-navigationitem-40x"
+              tabindex="0"
+            >
+              <div
+                class=""
+              >
+                <div
+                  class=" position-relative "
+                >
+                  <i
+                    aria-hidden="false"
+                    class="undefined  epo-icons icon-markunread"
+                    data-testid="markunread-icon"
+                  />
+                </div>
+                <div
+                  class=" text-ellipsis-1"
+                >
+                  Mail
+                </div>
+              </div>
+              <div
+                class="d-flex align-items-center"
+              >
+                <span
+                  borderradius="4px"
+                  borderstyle="none"
+                  class=""
+                  data-epo="epo-badge-40x"
+                  font-weight="semibold"
+                  textcolor="var(--epods--color-corporate-neutral-white)"
+                >
+                  32
+                </span>
+              </div>
+            </button>
+            <button
+              aria-expanded="true"
+              aria-label="Phone book"
+              class=""
+              data-epo="epo-navigationitem-40x"
+              data-kb-key="1"
+              id="2__anchor"
+              part="epo-navigationitem-40x"
+              tabindex="0"
+            >
+              <div
+                class=""
+              >
+                <i
+                  aria-hidden="false"
+                  class="undefined  epo-icons icon-phone"
+                  data-testid="phone-icon"
+                />
+                <div
+                  class=" text-ellipsis-1"
+                >
+                  Phone book
+                </div>
+              </div>
+              <div
+                class="d-flex align-items-center"
+              />
+            </button>
+            <button
+              aria-expanded="true"
+              aria-label="Balance"
+              class=""
+              data-epo="epo-navigationitem-40x"
+              data-kb-key="2"
+              id="3__anchor"
+              part="epo-navigationitem-40x"
+              tabindex="0"
+            >
+              <div
+                class=""
+              >
+                <i
+                  aria-hidden="false"
+                  class="undefined  epo-icons icon-account_balance"
+                  data-testid="account_balance-icon"
+                />
+                <div
+                  class=" text-ellipsis-1"
+                >
+                  Balance
+                </div>
+              </div>
+              <div
+                class="d-flex align-items-center"
+              />
+            </button>
+            <button
+              aria-expanded="true"
+              aria-label="Shopping cart"
+              class=""
+              data-epo="epo-navigationitem-40x"
+              data-kb-key="3"
+              id="4__anchor"
+              part="epo-navigationitem-40x"
+              tabindex="0"
+            >
+              <div
+                class=""
+              >
+                <div
+                  class=" position-relative "
+                >
+                  <i
+                    aria-hidden="false"
+                    class="undefined  epo-icons icon-shopping_cart"
+                    data-testid="shopping_cart-icon"
+                  />
+                </div>
+                <div
+                  class=" text-ellipsis-1"
+                >
+                  Shopping cart
+                </div>
+              </div>
+              <div
+                class="d-flex align-items-center"
+              >
+                <span
+                  borderradius="4px"
+                  borderstyle="none"
+                  class=""
+                  data-epo="epo-badge-40x"
+                  font-weight="semibold"
+                  textcolor="var(--epods--color-corporate-neutral-white)"
+                >
+                  4
+                </span>
+              </div>
+            </button>
+            <button
+              aria-expanded="true"
+              aria-label="Preferences"
+              class=""
+              data-epo="epo-navigationitem-40x"
+              data-kb-key="4"
+              id="5__anchor"
+              part="epo-navigationitem-40x"
+              tabindex="0"
+            >
+              <div
+                class=""
+              >
+                <i
+                  aria-hidden="false"
+                  class="undefined  epo-icons icon-wrench"
+                  data-testid="wrench-icon"
+                />
+                <div
+                  class=" text-ellipsis-1"
+                >
+                  Preferences
+                </div>
+              </div>
+              <div
+                class="d-flex align-items-center"
+              >
+                <i
+                  aria-hidden="false"
+                  class="undefined  epo-icons icon-keyboard_arrow_right"
+                  data-testid="keyboard_arrow_right-icon"
+                />
+              </div>
+            </button>
+            <button
+              aria-expanded="true"
+              aria-label="Ideas"
+              class=""
+              data-epo="epo-navigationitem-40x"
+              data-kb-key="5"
+              id="6__anchor"
+              part="epo-navigationitem-40x"
+              tabindex="0"
+            >
+              <div
+                class=""
+              >
+                <i
+                  aria-hidden="false"
+                  class="undefined  epo-icons icon-lightbulb_outline"
+                  data-testid="lightbulb_outline-icon"
+                />
+                <div
+                  class=" text-ellipsis-1"
+                >
+                  Ideas
+                </div>
+              </div>
+              <div
+                class="d-flex align-items-center"
+              >
+                <i
+                  aria-hidden="false"
+                  class="undefined  epo-icons icon-keyboard_arrow_right"
+                  data-testid="keyboard_arrow_right-icon"
+                />
+              </div>
+            </button>
+            <button
+              aria-expanded="true"
+              aria-label="Users"
+              class=""
+              data-epo="epo-navigationitem-40x"
+              data-kb-key="6"
+              id="7__anchor"
+              part="epo-navigationitem-40x"
+              tabindex="0"
+            >
+              <div
+                class=""
+              >
+                <i
+                  aria-hidden="false"
+                  class="undefined  epo-icons icon-person"
+                  data-testid="person-icon"
+                />
+                <div
+                  class=" text-ellipsis-1"
+                >
+                  Users
+                </div>
+              </div>
+              <div
+                class="d-flex align-items-center"
+              >
+                <i
+                  aria-hidden="false"
+                  class="undefined  epo-icons icon-keyboard_arrow_right"
+                  data-testid="keyboard_arrow_right-icon"
+                />
+              </div>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div
+      class=""
+    >
+      <div
+        class=""
+      >
+        <div
+          class=""
+        >
+          <div
+            class=""
+          >
+            <div
+              class="d-flex flex-column "
+            />
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</aside>
+`;

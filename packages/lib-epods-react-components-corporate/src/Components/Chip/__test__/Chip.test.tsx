@@ -1,10 +1,11 @@
 import { cleanup, getByTestId, render } from '@testing-library/react';
 import React from 'react';
 
-import { Chip, ChipProps } from '../../Chip';
+import { Chip } from '../../Chip';
 
 import { axe, toHaveNoViolations } from 'jest-axe';
 import { withStyletronProvider, withThemeProvider, wrappedWithTheme } from '../../../Utilities/test/test-utils';
+import { ChipProps } from '../types';
 
 describe('Chip Component Tests', () => {
   const Themes = ({
@@ -17,18 +18,16 @@ describe('Chip Component Tests', () => {
   }: ChipProps) => {
     const themes: Array<'light' | 'dark' | undefined> = ['light', 'dark', undefined];
     return (
-      <>
-        <div className="d-flex flex-wrap">
-          {themes.map((theme) => (
-            <div key={theme}>
-              <p className="mt-s mb-s">{theme}</p>
-              <Chip className="mr-l mb-m" theme={theme} {...args}>
-                {children}
-              </Chip>
-            </div>
-          ))}
-        </div>
-      </>
+      <div className="d-flex flex-wrap">
+        {themes.map((theme) => (
+          <div key={theme}>
+            <p className="mt-s mb-s">{theme}</p>
+            <Chip className="mr-l mb-m" theme={theme} {...args}>
+              {children}
+            </Chip>
+          </div>
+        ))}
+      </div>
     );
   };
   const ChipWithTheme = wrappedWithTheme(<Themes data-testid="epo-chip-themes" />);
@@ -66,9 +65,7 @@ describe('Chip Component Tests', () => {
   });
 
   test('it has correct color', () => {
-    const TestComponent = withStyletronProvider(
-      withThemeProvider(() => <Chip data-testid="test-chip-color"></Chip>)
-    );
+    const TestComponent = withStyletronProvider(withThemeProvider(() => <Chip data-testid="test-chip-color"></Chip>));
     const { container } = render(<TestComponent />);
     const viewportTestId = getByTestId(container, 'test-chip-color');
     const style = getComputedStyle(viewportTestId);

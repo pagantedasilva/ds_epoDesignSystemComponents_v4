@@ -17,6 +17,7 @@ exports[`WebAppsHeader component is rendered 1`] = `
         class=""
       >
         <button
+          aria-expanded="false"
           aria-label="Menu"
           class=""
           data-baseweb="button"
@@ -44,6 +45,7 @@ exports[`WebAppsHeader component is rendered 1`] = `
         class=""
       >
         <button
+          aria-expanded="false"
           aria-label="Menu"
           class=""
           data-baseweb="button"
