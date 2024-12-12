@@ -1,7 +1,7 @@
 import React, { ReactElement } from 'react';
 import { Button } from '../../../../Components/Button';
-import { StorybookImageMock } from '../../../../Components/CardSubcomponents/StorybookImageMock';
 import { useStyletron } from '../../../../Themes';
+import { CardImage } from '../../../Card';
 
 export const XLTabLeftSection: React.FC = (): ReactElement => {
   const [css] = useStyletron();
@@ -50,7 +50,7 @@ export const XLTabRightSection: React.FC = (): ReactElement => {
   const [css] = useStyletron();
   return (
     <div className={css({ display: 'flex', flexDirection: 'column', gap: 'var(--epods--space-inset-xxs)' })}>
-      <StorybookImageMock className={css({ aspectRatio: '3 / 1', width: '100%', maxHeight: '128px' })} />
+      <CardImage className={css({ aspectRatio: '3 / 1', width: '100%', maxHeight: '128px' })} />
       <p className={css({ marginTop: '0', marginBottom: '0' })}>Selected article</p>
     </div>
   );
