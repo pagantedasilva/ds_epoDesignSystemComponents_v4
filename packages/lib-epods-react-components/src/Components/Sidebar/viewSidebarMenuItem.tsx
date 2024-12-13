@@ -68,7 +68,13 @@ export const SidebarMenuItem = (props: SidebarMenuItemProps) => {
           setIsFocused(Math.random()); // TODO: experimental
         }}
       >
-        <div>
+        <div
+          onKeyDown={(e: React.KeyboardEvent) => {
+            if (e.key === 'ArrowRight') {
+              setIsOpened(true);
+            }
+          }}
+        >
           <SidebarItem
             isFocused={isFocused} // TODO: experimental
             as="button"
