@@ -1,22 +1,10 @@
 import { Primary } from '@storybook/addon-docs';
-import React, { useState } from 'react';
+import React from 'react';
 import { DataTable } from '..';
 import { playgroundStyles } from '../../../../../lib-epods-react-components/src/Utilities/utils/Storybook/Customs';
-import { Column } from '../../../../../lib-epods-react-components/src/Components/Column'
+import { Column } from '../../../../../lib-epods-react-components/src/Components/Column';
 import { CarsData, bigCarDataSet } from './mockData/exampleData';
-import { Dropdown } from '../../Dropdown';
-
-interface Option {
-  readonly id?: string | number;
-  readonly label?: React.ReactNode;
-  readonly disabled?: boolean;
-  readonly clearableValue?: boolean;
-  readonly isCreatable?: boolean;
-  readonly __optgroup?: string;
-  [others: string]: any;
-}
-
-type Value = ReadonlyArray<Option>;
+import { argTypes } from './config/argTypes';
 
 export default {
   title: 'Information/DataTable/Pagination',
@@ -31,13 +19,23 @@ export default {
       ),
     },
   },
+  /* argTypes: argTypes,
+  args: {
+    story: 'prod',
+  }, */
 };
 
 export const Basic = () => {
   const dataCars: CarsData[] = bigCarDataSet;
 
   return (
-    <DataTable value={dataCars} paginator rows={5} rowsPerPageOptions={[5, 10, 25, 50]}>
+    <DataTable
+      value={dataCars}
+      paginator
+      paginatorTemplate="ButtonsItemsGoToCorporate"
+      rows={5}
+      rowsPerPageOptions={[5, 10, 25, 50]}
+    >
       <Column field="vin" header="Vin" />
       <Column field="year" header="Year" />
       <Column field="brand" header="Brand" />
@@ -45,49 +43,23 @@ export const Basic = () => {
     </DataTable>
   );
 };
-
-export const Templates = () => {
+export const Template = ({ paginatorTemplate = 'ButtonsItemsGoToCorporate', paginator }: any) => {
   const dataCars: CarsData[] = bigCarDataSet;
-  const options = [
-    { label: 'Label', id: 'Label' },
-    { label: 'LabelBorder', id: 'LabelBorder' },
-    { label: 'GoTo', id: 'GoTo' },
-    { label: 'GoToBorder', id: 'GoToBorder' },
-    { label: 'GoToLabel', id: 'GoToLabel' },
-    { label: 'GoToLabelBorder', id: 'GoToLabelBorder' },
-    { label: 'ButtonsItemsGoToCorporate', id: 'ButtonsItemsGoToCorporate' },
-    { label: 'ButtonsItemsGoTo', id: 'ButtonsItemsGoTo' },
-    { label: 'ButtonsItemsGoToBorder', id: 'ButtonsItemsGoToBorder' },
-    { label: 'ItemsLabel', id: 'ItemsLabel' },
-    { label: 'ItemsLabelBorder', id: 'ItemsLabelBorder' },
-    { label: 'Toolbar', id: 'Toolbar' },
-  ];
-  const [paginatorTemplate, setPaginatorTemplate] = useState<Value>([options[0]]);
 
   return (
-    <>
-      <div style={{ width: '300px' }}>
-        <Dropdown
-          className="mb-s"
-          value={paginatorTemplate}
-          options={options}
-          onChange={(params) => setPaginatorTemplate(params.value)}
-        />
-      </div>
-
-      <DataTable
-        value={dataCars}
-        paginator
-        rows={5}
-        rowsPerPageOptions={[5, 10, 25, 50]}
-        tableStyle={{ minWidth: '50rem' }}
-        paginatorTemplate={paginatorTemplate[0].id as string}
-      >
-        <Column field="vin" header="Vin" />
-        <Column field="year" header="Year" />
-        <Column field="brand" header="Brand" />
-        <Column field="color" header="Color" />
-      </DataTable>
-    </>
+    <DataTable
+      value={dataCars}
+      paginator
+      rows={5}
+      rowsPerPageOptions={[5, 10, 25, 50]}
+      tableStyle={{ minWidth: '50rem' }}
+      paginatorTemplate={paginatorTemplate}
+      currentPageReportTemplate="{first} to {last} of {totalRecords}" /* paginatorLeft={paginatorLeft} paginatorRight={paginatorRight} */
+    >
+      <Column field="vin" header="VIn" style={{ width: '25%' }} />
+      <Column field="year" header="Year" style={{ width: '25%' }} />
+      <Column field="brand" header="Brand" style={{ width: '25%' }} />
+      <Column field="color" header="Color" style={{ width: '25%' }} />
+    </DataTable>
   );
 };

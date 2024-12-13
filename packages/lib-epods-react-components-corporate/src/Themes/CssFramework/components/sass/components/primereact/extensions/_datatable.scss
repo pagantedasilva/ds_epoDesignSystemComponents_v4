@@ -1,0 +1,129 @@
+[epo-theme='corporate'] :root ::part(epo-datatable-#{$version}),
+[epo-theme='corporate'] [data-epo='epo-datatable-#{$version}'] {
+  --epods--datatable--rows-dropdown-width: auto;
+  --epods--color-border: var(--epods--color-corporate-grey-500);
+  --epods--color-bg-input: var(--epods--color-bg-tertiary);
+  --epods--color-bg-datatable-toggle: var(--epods--color-corporate-grey-500);
+  --epods--datatable-background-color-hover: var(--epods--color-bluegrey-800);
+}
+
+.p-datatable {
+  .p-column-title {
+    font-family: $tableHeaderCellFontFamily;
+    font-weight: $tableHeaderCellFontWeight;
+    font-size: var(--epods--font-size-c5s);
+    line-height: var(--epods--line-height-c5s);
+    /* font-size: ; */
+  }
+  .p-datatable-tbody {
+    > tr {
+      &.p-datatable-dragpoint-top > td {
+        box-shadow: inset 0 2px 0 0 $primaryColor;
+      }
+
+      &.p-datatable-dragpoint-bottom > td {
+        box-shadow: inset 0 -2px 0 0 $primaryColor;
+      }
+    }
+  }
+
+  .p-datatable-header,
+  .p-datatable-thead > tr > th,
+  .p-datatable-tbody > tr > td,
+  .p-datatable-tfoot > tr > td,
+  .p-datatable-footer,
+  .p-datatable-thead > tr > th.p-filter-column {
+    @include datatable-sizes(var(--epods--space-inset-m), var(--epods--font-size-c5s), var(--epods--line-height-c5s));
+  }
+
+  &.p-datatable-xs {
+    .p-datatable-header,
+    .p-datatable-thead > tr > th,
+    .p-datatable-tbody > tr > td,
+    .p-datatable-tfoot > tr > td,
+    .p-datatable-footer,
+    .p-datatable-thead > tr > th.p-filter-column {
+      @include datatable-sizes(var(--epods--space-inset-s), var(--epods--font-size-c6), var(--epods--line-height-c6));
+    }
+  }
+
+  &.p-datatable-sm {
+    .p-datatable-header,
+    .p-datatable-thead > tr > th,
+    .p-datatable-tbody > tr > td,
+    .p-datatable-tfoot > tr > td,
+    .p-datatable-footer,
+    .p-datatable-thead > tr > th.p-filter-column {
+      @include datatable-sizes(var(--epods--space-inset-s), var(--epods--font-size-c6), var(--epods--line-height-c6));
+    }
+  }
+
+  &.p-datatable-lg {
+    .p-datatable-header,
+    .p-datatable-thead > tr > th,
+    .p-datatable-tbody > tr > td,
+    .p-datatable-tfoot > tr > td,
+    .p-datatable-footer,
+    .p-datatable-thead > tr > th.p-filter-column {
+      @include datatable-sizes(var(--epods--space-inset-m), var(--epods--font-size-p), var(--epods--line-height-p));
+    }
+  }
+
+  .p-inputtext {
+    font-family: var(--epods--font-base);
+    font-size: var(--epods--font-size-p);
+    color: var(--epods--color-input-text);
+    width: 100%;
+    padding: var(--epods--padding-topBottom-input) var(--epods--padding-left-input);
+    height: var(--epods--height-input);
+    background-color: var(--epods--color-bg-input);
+    border-color: var(--epods--color-border);
+
+    &::placeholder {
+      color: var(--epods--color-input-placeholder);
+    }
+
+    &:enabled:focus {
+      box-shadow: 0 0 0 var(--epods--focus-width-input) var(--epods--color-border-focus);
+      border-color: var(--epods--color-border-active);
+    }
+    &:enabled:hover {
+      border: 1px solid var(--epods--color-border-active);
+    }
+  }
+
+  .p-column-resizer {
+    background: var(--epods--color-border-light);
+    border-radius: 3px;
+    margin-top: 5px !important;
+    height: 80% !important;
+
+    &:hover {
+      width: 5px;
+      background: var(--epods--color-border);
+    }
+  }
+
+  .p-row-toggler {
+    margin-right: var(--epods--space-inset-s2);
+  }
+
+  // TODO: fixed break point, the index-tsx is fixing this specific breakpoint. 
+  // Is there a way to maky more dynamic the breakpoint? PrimeReack inject css code on runtime
+  @media (max-width: 768px) {
+    &.p-datatable-responsive-stack {
+      .p-datatable-tbody > tr > td {
+        display: block;
+        width: 100% !important; 
+        gap: var(--epods--space-inset-m);
+        box-sizing: border-box; 
+      }
+
+      .p-datatable-tbody > tr {
+        display: flex;
+        flex-direction: column; 
+        gap: var(--epods--space-inset-m);
+      }
+    }
+  }
+}

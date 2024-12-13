@@ -6,7 +6,6 @@ export const argTypes = {
   filter: { table: { category: 'Variants (non-properties)' }, type: 'boolean' },
   filterAdvanced: { table: { category: 'Variants (non-properties)' }, type: 'boolean' },
   sortable: { table: { category: 'Variants (non-properties)' }, type: 'boolean' },
-  reordenable: { table: { category: 'Column properties' }, type: 'boolean' },
   selectable: { table: { category: 'Column properties' }, type: 'boolean' },
   size: {
     table: { category: 'Experimental (non-validated)' },
@@ -19,24 +18,20 @@ export const argTypes = {
   paginator: {
     description: 'If true, pagination is enabled',
     table: { category: 'Pagination' },
-    type: {
-      summary: 'boolean',
-    },
+    type:'boolean'
   },
 
   paginatorPosition: {
     description: 'Position of the paginator options are "top", "bottom" or "both"',
     table: { category: 'Pagination' },
-    type: {
-      summary: 'string',
-    },
+    control: { type: 'select', options: ['top', 'bottom', 'both'], defaultValue: 'bottom' },
   },
 
-  responsive: {
-    description: 'Defines whether the columns should be stacked in smaller screens',
+  responsiveLayout: {
+    description: 'Defines whether the columns should be stacked in smaller screens. The valid options are scroll or stack',
     table: { category: 'Theme and layout' },
     type: {
-      summary: 'boolean',
+      summary: 'string',
     },
   },
   resizableColumns: {
@@ -132,15 +127,5 @@ export const argTypes = {
   justifyCenterHeader: { table: { disable: true } },
   forwardedRef: { table: { disable: true } },
   rootClassName: { table: { category: 'HTML attributes' } },
-  //paginator: { table: { category: 'Pagination' }, type: 'boolean', defaultValue: true },
-  //alwaysShowPaginator: { table: { category: 'Pagination' }, type: 'boolean', defaultValue: true },
-  rowsPerPage: { table: { category: 'Pagination' }, type: 'number', defaultValue: 5 },
-  paginatorTemplate: {
-    table: { category: 'Pagination' },
-    control: {
-      type: 'select',
-      options: ['Label', 'LabelBorder', 'GoTo', 'GoToBorder', 'GoToLabel', 'GoToLabelBorder'],
-      defaultValue: 'Label',
-    },
-  },
+ // rows: { description: 'Defines the number of rows per page', table: { category: 'Pagination' }, type: 'number', defaultValue: 5 },
 };

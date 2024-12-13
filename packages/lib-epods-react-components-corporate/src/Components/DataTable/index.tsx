@@ -12,7 +12,7 @@ export const DataTable = React.forwardRef((props: DataTableProps) => {
 
   return (
     <div
-      data-testid="epo-datatable"
+      data-testid="epo-datatable corporate-paginator"
       data-epo={`epo-datatable-${meta.version}`}
       {...{ part: `epo-datatable-${meta.version}` }}
     >

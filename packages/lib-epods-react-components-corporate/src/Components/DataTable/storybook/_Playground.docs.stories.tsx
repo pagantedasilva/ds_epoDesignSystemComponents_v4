@@ -2,16 +2,14 @@ import React, { useRef, useEffect, useState, createRef } from 'react';
 import { Column } from '../../../../../lib-epods-react-components/src/Components/Column';
 import { Button } from '../../Button';
 import { Tag } from '../../Tag';
-import { data2 as data } from '../../../../../lib-epods-react-components/src/Components/Data-tree/storybook/exampleData';
+import {
+  data2 as data,
+} from '../../../../../lib-epods-react-components/src/Components/Data-tree/storybook/exampleData';
 import { DataTable } from '..';
 import { DataTableProps } from '../types';
-import { playgroundStyles } from '../../../../../lib-epods-react-components/src/Utilities/utils/Storybook/Customs';
 import { Input } from '../../Input';
-import { useStyletron } from '../../../Themes';
-
-import { Primary, ArgsTable, PRIMARY_STORY } from '@storybook/addon-docs/blocks';
-//import { examplesJson, infoDescription } from './config/DocsConfig';
 import { argTypes } from './config/argTypes';
+import { Badge } from '@epo/epods-react-components';
 
 export default {
   title: 'Information/Datatable',
@@ -21,10 +19,11 @@ export default {
   },
 };
 
-export const PlaygroundLite = ({
+export const Playground = ({
   header,
   footer,
-  reordenable,
+  responsiveLayout,
+  reorderableColumns,
   sortable,
   showGridlines,
   stripedRows,
@@ -33,20 +32,22 @@ export const PlaygroundLite = ({
   selectable,
   size,
   verticalCellAligment,
-  paginatorTemplate,
   paginatorPosition,
-  fixedPaginator,
-  rowsPerPage,
+  rows = 5,
   alwaysShowPaginator,
   paginator,
-}: any) => {
-  const [items, setItems] = useState([]);
+  editMode,
+  scrollable,
+  scrollHeight = '400px',
+  selectionMode,
+}: DataTableProps) => {
+  const [items, setItems] = useState<DataTableProps[]>([]);
 
   const [globalFilterValue, setGlobalFilter] = useState<any>(null);
   const toast = useRef<any>(null);
   const dt = createRef();
 
-  const [selectedCars3, setSelectedCars3] = useState(null);
+  const [selectedCars3, setSelectedCars3] = useState<DataTableProps[] | null >(null);
   const [_selectable, _setSelectable] = useState(true);
 
   const globalSearchPlaceholder = 'Search';
@@ -55,8 +56,49 @@ export const PlaygroundLite = ({
     setItems(data);
   }, []);
 
+  const updateTextByKey = (data, keyToUpdate, field, newValue) => {
+    if (data.key === keyToUpdate) {
+      if (field in data.data) {
+        data.data[field] = newValue; 
+      }
+      return data;
+    }
+  
+    if (data.children && data.children.length > 0) {
+      data.children = data.children.map((child) =>
+        updateTextByKey(child, keyToUpdate, field, newValue)
+      );
+    }
+  
+    return data;
+  };
+
+  const cellEditor = (options) => {
+    return (
+      <input
+        type="text"
+        value={options.value || ''}
+        onChange={(e) => options.editorCallback(e.target.value)}
+        style={{ width: '100%' }}
+      />
+    );
+  };
+
+  const onCellEditComplete = (e) => {
+    const { rowData, field, newValue } = e;
+    if (field) {
+      setItems((prevItems) =>
+        prevItems.map((item) => updateTextByKey(item, rowData.key, field, newValue))
+      );
+    }
+    console.log('rowData:', rowData);
+  };
+
+  
+
   const headerBar = () => {
     const _size = size == 'small' ? 'compact' : 'default';
+
     return (
       <>
         <div className="mt-n-s2">
@@ -70,13 +112,12 @@ export const PlaygroundLite = ({
                 }}
                 placeholder={globalSearchPlaceholder}
                 aria-label="Real label"
-                //iconBefore="search"
               />
             </div>
           </div>
           <span className="hr mx-n-s d-block my-0" />
           <div className="py-s  px-l">
-            {/*  <b>{selectedCars3?.length || 0} Selected </b> */}
+            <b>{selectedCars3?.length ?? 0} Selected </b>
             <Button size={_size} className="ml-m" shape="first" disabled={!_selectable} theme="secondary">
               Bulk action
             </Button>
@@ -86,7 +127,6 @@ export const PlaygroundLite = ({
             <Button
               size={_size}
               className="ml-m"
-              //theme="toggle"
               isSelected={!_selectable}
               onClick={() => {
                 _setSelectable(!_selectable);
@@ -132,7 +172,7 @@ export const PlaygroundLite = ({
   const textBodyTemplate = (value) => {
     return (
       <>
-        <span className="p-column-title">Title</span>
+        {/* <span className="p-column-title">Title</span> */}
         <p className="text-semibold" style={{ whiteSpace: 'break-spaces' }}>
           {value.data.text}
         </p>
@@ -143,7 +183,7 @@ export const PlaygroundLite = ({
   const descriptionBodyTemplate = (value) => {
     return (
       <>
-        <span className="p-column-title">Description</span>
+        {/* <span className="p-column-title">Description</span> */}
         <p style={{ whiteSpace: 'break-spaces' }}>{value.data.description.substring(0, 150)}</p>
       </>
     );
@@ -152,17 +192,17 @@ export const PlaygroundLite = ({
   const badgeBodyTemplate = (value) => {
     return (
       <>
-        <span className="p-column-title">Number</span>
-        {/* <Badge theme="grey">{value.data.badge}</Badge> */}
+        {/* <span className="p-column-title">Number</span> */}
+       <Badge theme="grey">{value.data.badge}</Badge>
       </>
     );
   };
 
   const buttonBodyTemplate = (value) => {
-    const _size = size == 'small' ? 'mini' : 'default';
+    const _size = size == 'small' ? 'compact' : 'default';
     return (
       <>
-        <span className="p-column-title">Action</span>
+        {/* <span className="p-column-title">Action</span> */}
         <Button onClick={() => console.log(dt)} theme="tertiary" className="my-n-m" size={_size}>
           {value.data.button}
         </Button>
@@ -172,19 +212,21 @@ export const PlaygroundLite = ({
 
   const placeholder = 'Filtered by...';
 
+  console.log("responsiveLayout", responsiveLayout)
+
   return (
     <div style={{ minHeight: '350px', height: '800px' }}>
       <DataTable
-        paginatorTemplate={paginatorTemplate}
-        rowsPerPage={rowsPerPage}
+        rows={rows}
+        rowsPerPageOptions={rows}
         alwaysShowPaginator={alwaysShowPaginator}
         paginator={paginator}
         paginatorPosition={paginatorPosition}
-        fixedPaginator={fixedPaginator}
         header={header && headerBar}
         footer={footer && footerBar}
         showGridlines={showGridlines}
         stripedRows={stripedRows}
+        reorderableColumns={reorderableColumns}
         verticalCellAligment={verticalCellAligment}
         size={size}
         ref={dt}
@@ -196,9 +238,19 @@ export const PlaygroundLite = ({
         selection={selectedCars3}
         onSelectionChange={(e: any) => setSelectedCars3(e.value)}
         filterDisplay={filterAdvanced ? 'menu' : 'row'}
+        editMode={editMode}
+        scrollable={scrollable}
+        scrollHeight={scrollable && scrollHeight}
+        selectionMode={selectionMode}
+        responsiveLayout={responsiveLayout}
+    /*     className={responsiveLayout === "stack"? "p-datatble-stack" : ""} */
       >
-        {!_selectable && <Column rowReorder style={{ width: '0em', paddingRight: '0' }} />}
-        {_selectable && <Column selectionMode="multiple" style={{ width: '3em' }} />}
+        {selectable &&
+          (_selectable ? (
+            <Column selectionMode={selectionMode} style={{ width: '3em' }} />
+          ) : (
+            <Column rowReorder style={{ width: '0em', paddingRight: '0' }} />
+          ))}
 
         <Column
           field="text"
@@ -210,8 +262,9 @@ export const PlaygroundLite = ({
           filter={filter}
           filterMatchMode="contains"
           filterField="data.text"
-          /* className={css({ verticalAlign: 'top' })} */
           style={{ width: '25%' }}
+          editor={(options) => cellEditor(options)}
+          onCellEditComplete={onCellEditComplete}
         />
         <Column
           field="description"
@@ -231,20 +284,20 @@ export const PlaygroundLite = ({
           body={badgeBodyTemplate}
           sortable={sortable}
           sortField="data.badge"
-          filterPlaceholder={placeholder}
+          /* filterPlaceholder={placeholder}
           filter={filter}
           filterMatchMode="contains"
-          filterField="data.badge"
+          filterField="data.badge" */               
           style={{ width: '120px' }}
         />
         <Column
           field="button"
           header="Action"
           body={buttonBodyTemplate}
-          filterPlaceholder={placeholder}
+          /*  filterPlaceholder={placeholder}
           filter={filter}
           filterMatchMode="contains"
-          filterField="data.button"
+          filterField="data.button" */
           style={{ width: '120px' }}
         />
       </DataTable>
