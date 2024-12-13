@@ -28,7 +28,7 @@ type SidebarMenuItemProps = {
 } & React.ComponentProps<typeof SidebarItem>;
 
 export const SidebarMenuItem = (props: SidebarMenuItemProps) => {
-  const { id, isCollapsible = true, subItems, callToClose, popoverPlacement = PLACEMENT.rightTop } = props;
+  const { id, isCollapsible = true, subItems, callToClose, popoverPlacement = PLACEMENT.rightTop, className } = props;
   const menuId = useUID();
   const [isOpened, setIsOpened] = React.useState(false);
   const [isFocused, setIsFocused] = React.useState<any>(null);
@@ -38,7 +38,6 @@ export const SidebarMenuItem = (props: SidebarMenuItemProps) => {
   }, [callToClose]);
 
   const mountRef = React.useRef<any>(null);
-  const itemRef = React.useRef<any>(null);
 
   const { ref } = useOnClickOutside(() => {
     setIsOpened(false);
@@ -79,7 +78,7 @@ export const SidebarMenuItem = (props: SidebarMenuItemProps) => {
             aria-controls={menuId}
             icon={props.icon}
             isCollapsible={isCollapsible}
-            className="test-classname"
+            className={className}
             onClick={() => setIsOpened(!isOpened)}
             hasTooltip={!isOpened}
           >
