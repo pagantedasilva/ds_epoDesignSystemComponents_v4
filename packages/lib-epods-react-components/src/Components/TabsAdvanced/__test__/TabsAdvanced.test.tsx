@@ -21,7 +21,7 @@ describe('TabsAdvanced component', () => {
   ];
 
   const SessionsTab = (args: any) => {
-    const numTabs = 3;
+    const numTabs = args.numOfItems || 3;
 
     const proceduralTabs = Array.from({ length: numTabs }, (_, index) => ({
       id: index.toString(),
@@ -55,7 +55,7 @@ describe('TabsAdvanced component', () => {
               {
                 id: tabs.length.toString(),
                 name: selectedTab.name,
-                editName: (newName: any) => {},
+                editName: (newName: any) => { },
                 disabled: false,
               },
             ]);
@@ -233,23 +233,11 @@ describe('TabsAdvanced component', () => {
     expect(screen.getByTestId('session-tabs-list').textContent).toBe('Tab 1Tab 2Tab 3');
     const tabTitle = screen.getAllByTestId('session-tabs-menu-input-label');
 
-    // userEvent.click(tabTitle[1]);
-    // expect(tabTitle[1]).toHaveFocus();
-    // fireEvent.focus(tabTitle[1]);
-    // userEvent.click(tabTitle[1]);
     userEvent.dblClick(tabTitle[1]);
-    // console.log(container.getElementsByTagName('input')[0].outerHTML);
 
     userEvent.keyboard('000');
-    // console.log(screen.getAllByTestId('session-tabs-list-item')[1].outerHTML);
     fireEvent.click(screen.getByText('Content for Tab 2'));
-    console.log(
-      '-- TExt content -----------------------\n',
-      screen.getByTestId('session-tabs-list-item-1').textContent
-    );
     expect(tabTitle[1].textContent).toBe('Tab 2000');
-
-    // const tabs = screen.queryAllByTestId("session-tabs-tab");
   });
 
   test.skip('should rename active tab with keyboard', () => {
@@ -262,7 +250,6 @@ describe('TabsAdvanced component', () => {
     userEvent.tab({ shift: false }); // li Tab 2
     userEvent.keyboard('{Enter}');
     userEvent.keyboard('{Enter}');
-    // console.log(container.getElementsByTagName('input')[0].outerHTML);
     userEvent.keyboard('000');
     userEvent.keyboard('{Enter}');
     expect(tabTitle[0].textContent).toBe('Tab 1');
@@ -270,7 +257,7 @@ describe('TabsAdvanced component', () => {
     expect(tabTitle[2].textContent).toBe('Tab 3');
   });
 
-// test should move tab with dragNdrop
+  // test should move tab with dragNdrop
 
   xtest('should move tab with keyboard', () => {
     render(<SessionTabsComponent />);
@@ -292,7 +279,6 @@ describe('TabsAdvanced component', () => {
     const tabs = screen.queryAllByTestId(TAB_ITEM_TEST_ID);
     fireEvent.contextMenu(tabs[0]);
     expect(screen.queryByLabelText('Clone')).toBeInTheDocument(); // TODO: Fix test
-    // console.log(container.querySelector('[aria-label="Menu"]')?.parentElement?.outerHTML);
     // navigate to options
     // open options
     // expect options menu
@@ -331,6 +317,119 @@ describe('TabsAdvanced component', () => {
 
   //  test delete tab w/ keyboard on contextmenu
   //  test delete tab w/ click on contextmenu
+
+  test('Show input when is clicked an active item', async() => {  
+    const SessionTabsMini = wrappedWithTheme(<SessionsTab numOfItems={1} />);
+    const { container, getByLabelText, getByTestId, queryByRole } = render(<SessionTabsMini />);
+    const buttonTabOptions = getByLabelText('Tab options');
+    const sessionTabsTab = getByTestId('session-tabs-tab');
+    const inputEdit = container.querySelector('#session-tabs-menu-input-0');
+    expect(buttonTabOptions).toBeInTheDocument();
+    expect(sessionTabsTab).toBeInTheDocument();
+    expect(inputEdit).not.toBeInTheDocument();
+
+    fireEvent.click(sessionTabsTab);
+    fireEvent.click(sessionTabsTab);
+
+    await waitFor(() => {
+      const inputEdit = container.querySelector('#session-tabs-menu-input-0');
+      const sessionTabsTab = getByTestId('session-tabs-tab');
+      const buttonTabOptions = container.querySelector('button[aria-label="Tab options"]');
+
+      expect(inputEdit).toBeInTheDocument();
+      expect(inputEdit).toHaveStyle(`
+        max-width: 100%;
+      `);
+      expect(inputEdit).toHaveFocus();
+      expect(sessionTabsTab).toHaveStyle(`
+        z-index: 1;
+      `);
+      expect(buttonTabOptions).not.toBeInTheDocument();
+    });
+  });
+
+  test('Show name when is blur the input', async() => {  
+    const SessionTabsMini = wrappedWithTheme(<SessionsTab numOfItems={1} />);
+    const { container, getByLabelText, getByTestId } = render(<SessionTabsMini />);
+    const buttonTabOptions = getByLabelText('Tab options');
+    const sessionTabsTab = getByTestId('session-tabs-tab');
+    const inputEdit = container.querySelector('input[type="text"]') as Element | Node | Document | Window;
+    expect(buttonTabOptions).toBeInTheDocument();
+    expect(sessionTabsTab).toBeInTheDocument();
+    expect(inputEdit).not.toBeInTheDocument();
+
+    fireEvent.click(sessionTabsTab);
+    fireEvent.click(sessionTabsTab);
+
+    await waitFor(() => {
+      const inputEdit = container.querySelector('input[type="text"]') as Element | Node | Document | Window;
+      expect(inputEdit).toBeInTheDocument();
+    });
+
+    const inputEdit2 = container.querySelector('input[type="text"]') as Element | Node | Document | Window;
+    fireEvent.change(inputEdit2, { target: { value: 'item 1 edited' } });
+
+    fireEvent.blur(inputEdit2);
+    await waitFor(() => {
+      const spanText = getByTestId('session-tabs-menu-input-label');
+      expect(spanText).toBeInTheDocument();
+      expect(spanText).toHaveTextContent('item 1 edited');
+      const inputEdit2 = container.querySelector('input[type="text"]') as Element | Node | Document | Window;
+      expect(inputEdit2).not.toBeInTheDocument();
+    });
+
+    const sessionTabsTab2 = getByTestId('session-tabs-tab');
+    expect(sessionTabsTab2).toBeInTheDocument();
+
+    fireEvent.click(sessionTabsTab2);
+    fireEvent.click(sessionTabsTab2);
+
+    await waitFor(() => {
+      const inputEdit = container.querySelector('input[type="text"]') as Element | Node | Document | Window;
+      expect(inputEdit).toBeInTheDocument();
+    });
+
+    const inputEdit3 = container.querySelector('input[type="text"]') as Element | Node | Document | Window;
+
+    fireEvent.change(inputEdit3, { target: { value: 'item 1 edited 2' } });
+
+    fireEvent.keyDown(inputEdit3, { key: 'Enter', code: 'Enter', keyCode: 13 });
+
+    await waitFor(() => {
+      const spanText = getByTestId('session-tabs-menu-input-label');
+      expect(spanText).toBeInTheDocument();
+      expect(spanText).toHaveTextContent('item 1 edited 2');
+      const inputEdit3 = container.querySelector('input[type="text"]') as Element | Node | Document | Window;
+      expect(inputEdit3).not.toBeInTheDocument();
+
+    });
+
+    const sessionTabsTab3 = getByTestId('session-tabs-tab');
+    expect(sessionTabsTab3).toBeInTheDocument();
+
+    fireEvent.click(sessionTabsTab3);
+    fireEvent.click(sessionTabsTab3);
+
+    await waitFor(() => {
+      const inputEdit = container.querySelector('input[type="text"]') as Element | Node | Document | Window;
+      expect(inputEdit).toBeInTheDocument();
+    });
+
+    const inputEdit4 = container.querySelector('input[type="text"]') as Element | Node | Document | Window;
+
+    fireEvent.change(inputEdit4, { target: { value: 'item 1 edited 3' } });
+
+    fireEvent.keyDown(inputEdit4, { key: 'Tab', code: 'Tab', keyCode: 9 });
+
+    await waitFor(() => {
+      const spanText = getByTestId('session-tabs-menu-input-label');
+      expect(spanText).toBeInTheDocument();
+      expect(spanText).toHaveTextContent('item 1 edited 3');
+      const inputEdit4 = container.querySelector('input[type="text"]') as Element | Node | Document | Window;
+      expect(inputEdit4).not.toBeInTheDocument();
+    });
+  });
+
 });
 
 describe('SessionTabs component with tab overflow', () => {
@@ -383,7 +482,7 @@ describe('SessionTabs component with tab overflow', () => {
               {
                 id: tabs.length.toString(),
                 name: selectedTab.name,
-                editName: (newName: any) => {},
+                editName: (newName: any) => { },
                 disabled: false,
               },
             ]);
@@ -518,7 +617,7 @@ describe('SessionTabs component with false props', () => {
               {
                 id: tabs.length.toString(),
                 name: selectedTab.name,
-                editName: (newName: any) => {},
+                editName: (newName: any) => { },
                 disabled: false,
               },
             ]);
@@ -628,7 +727,7 @@ describe('SessionTabs component with false props', () => {
     userEvent.keyboard('{Enter}');
     expect(tabTitle[1].textContent).toBe('Tab 2');
   });
-  
+
   // cannot move tab
 });
 
@@ -663,46 +762,47 @@ describe('findIndexes', () => {
     expect(result).toEqual({ oldIndex: -1, newIndex: -1 });
   });
 
-  describe('getProcessedOptions', () => {
-    test('should return undefined when showOptions is false', () => {
-      const item: ITabItem = { id: '1', name: 'Tab 1', editName: jest.fn() };
-      const result = getProcessedOptions(item, false, []);
-      expect(result).toBeUndefined();
-    });
+});
 
-    test('should return combined options when showOptions is true', () => {
-      const item: ITabItem = {
-        id: '1',
-        name: 'Tab 1',
-        editName: jest.fn(),
-        prependPopoverOptions: [{ label: 'Prepend 1', disabled: false }],
-        appendPopoverOptions: [{ label: 'Append 1', disabled: false }],
-      };
-      const options: ITabPopoverOption[] = [{ label: 'Default 1', disabled: false }];
-      const result = getProcessedOptions(item, true, options);
-  
-      expect(result).toEqual([
-        { label: 'Prepend 1', disabled: false },
-        { separator: true, disabled: true },
-        { label: 'Default 1', disabled: false },
-        { separator: true, disabled: true },
-        { label: 'Append 1', disabled: false },
-      ]);
-    });
+describe('getProcessedOptions', () => {
+  test('should return undefined when showOptions is false', () => {
+    const item: ITabItem = { id: '1', name: 'Tab 1', editName: jest.fn() };
+    const result = getProcessedOptions(item, false, []);
+    expect(result).toBeUndefined();
+  });
 
-    test('should handle missing prependPopoverOptions and appendPopoverOptions gracefully', () => {
-      const item: ITabItem = { id: '1', name: 'Tab 1', editName: jest.fn() };
-      const options: ITabPopoverOption[] = [{ label: 'Default 1', disabled: false }];
-      const result = getProcessedOptions(item, true, options);
-  
-      expect(result).toEqual([{ label: 'Default 1', disabled: false }]);
-    });
+  test('should return combined options when showOptions is true', () => {
+    const item: ITabItem = {
+      id: '1',
+      name: 'Tab 1',
+      editName: jest.fn(),
+      prependPopoverOptions: [{ label: 'Prepend 1', disabled: false }],
+      appendPopoverOptions: [{ label: 'Append 1', disabled: false }],
+    };
+    const options: ITabPopoverOption[] = [{ label: 'Default 1', disabled: false }];
+    const result = getProcessedOptions(item, true, options);
 
-    test('should return empty array when options and item options are undefined', () => {
-      const item: ITabItem = { id: '1', name: 'Tab 1', editName: jest.fn() };
-      const result = getProcessedOptions(item, true, undefined);
-  
-      expect(result).toEqual([]);
-    });
+    expect(result).toEqual([
+      { label: 'Prepend 1', disabled: false },
+      { separator: true, disabled: true },
+      { label: 'Default 1', disabled: false },
+      { separator: true, disabled: true },
+      { label: 'Append 1', disabled: false },
+    ]);
+  });
+
+  test('should handle missing prependPopoverOptions and appendPopoverOptions gracefully', () => {
+    const item: ITabItem = { id: '1', name: 'Tab 1', editName: jest.fn() };
+    const options: ITabPopoverOption[] = [{ label: 'Default 1', disabled: false }];
+    const result = getProcessedOptions(item, true, options);
+
+    expect(result).toEqual([{ label: 'Default 1', disabled: false }]);
+  });
+
+  test('should return empty array when options and item options are undefined', () => {
+    const item: ITabItem = { id: '1', name: 'Tab 1', editName: jest.fn() };
+    const result = getProcessedOptions(item, true, undefined);
+
+    expect(result).toEqual([]);
   });
 });
