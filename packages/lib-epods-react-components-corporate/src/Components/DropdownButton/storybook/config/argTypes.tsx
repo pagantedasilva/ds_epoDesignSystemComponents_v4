@@ -6,7 +6,7 @@ export const argTypes = {
     table: {
       category: 'Layout and content',
       type: {
-        summary: '"primary" | "secondary" | "tertiary" | "toggle"',
+        summary: '"primary" | "secondary" | "tertiary" | "toggle" | "minimal"',
         //detail: 'something really really long',
       },
       defaultValue: {
@@ -16,7 +16,7 @@ export const argTypes = {
     },
     control: {
       type: 'select',
-      options: ['primary', 'secondary', 'tertiary', 'toggle'],
+      options: ['primary', 'secondary', 'tertiary', 'toggle', 'minimal'],
     },
     defaultValue: 'primary',
   },
@@ -48,26 +48,31 @@ export const argTypes = {
         //detail: 'something really really long',
       },
       defaultValue: {
-        summary: 'undefined',
+        summary: 'mode_edit',
+        // summary: 'more_horiz',
         //detail: 'Something'
       },
     },
+    control: { type: 'text' },
     defaultValue: 'mode_edit',
+    // defaultValue: 'more_horiz',
   },
+  // 'iconChevron' is actually adding the down arrow icon to the right side of the button. It sholud be done by 'showArrow'
   iconChevron: {
     description: 'Defines the icon for each list item',
     table: {
       category: 'Layout and content',
       type: {
-        summary: 'String | Boolean',
+        summary: 'String',
         //detail: 'something really really long',
       },
       defaultValue: {
-        summary: 'undefined',
+        summary: 'keyboard_arrow_down',
         //detail: 'Something'
       },
     },
-    defaultValue: 'mode_edit',
+    control: { type: 'text' },
+    defaultValue: 'keyboard_arrow_down',
   },
   disabled: {
     description: 'Renders the list in a disabled mode',
@@ -96,11 +101,11 @@ export const argTypes = {
         //detail: 'something really really long',
       },
       defaultValue: {
-        summary: false,
+        summary: true,
         //detail: 'Something'
       },
     },
-    defaultValue: false,
+    defaultValue: true,
     control: {
       type: 'boolean',
     },
@@ -179,12 +184,13 @@ export const argTypes = {
       type: {
         summary: "'default' | 'pill' | 'round' | 'square' | 'first' | 'last'",
         //detail: 'something really really long',
-      },
-      defaultValue: {
-        summary: false,
-        //detail: 'Something'
-      },
+      }
     },
+    control: {
+      type: 'select',
+      options: ['default', 'pill', 'round', 'square', 'first', 'last'],
+    },
+    defaultValue: 'round',
   },
   buttonGroupShape: {
     description: 'Defines the shape of the dropdown button inside of the button group',
@@ -195,7 +201,7 @@ export const argTypes = {
         //detail: 'something really really long',
       },
       defaultValue: {
-        summary: false,
+        summary: 'round',
         //detail: 'Something'
       },
     },

@@ -28,16 +28,22 @@ export const PlaygroundLite = (props: DropdownButtonProps & { exampleItems: stri
     isLoading,
     size = 'default',
     exampleItems = 'iconItems',
+    iconChevron,
     showArrow,
+    shape,
     ...args
   } = props;
 
   const basicItems = [{ label: 'Item one' }, { label: 'Item two' }, { label: 'Item three' }, { label: 'Item four' }];
   const iconItems = [
-    { id: 'icons_1', label: 'Item one', icon: 'create' },
-    { id: 'icons_2', label: 'Item two', icon: 'search' },
-    { id: 'icons_3', label: 'Item three', icon: 'home' },
-    { id: 'icons_4', label: 'Item four', icon: 'create' },
+    // { id: 'icons_1', label: 'Item one', icon: 'create' },
+    // { id: 'icons_2', label: 'Item two', icon: 'search' },
+    // { id: 'icons_3', label: 'Item three', icon: 'home' },
+    // { id: 'icons_4', label: 'Item four', icon: 'create' },
+    { id: 'icons_1', label: 'Search', icon: 'search' },
+    { id: 'icons_2', label: 'Print', icon: 'print' },
+    { id: 'icons_3', label: 'RSS Feed', icon: 'rss_feed' },
+    { id: 'icons_4', label: 'Contact the editor team', icon: 'flag' },
   ];
   const someIconItems = [
     { id: 'someicons_1', label: 'Item one', icon: 'create' },
@@ -135,6 +141,7 @@ export const PlaygroundLite = (props: DropdownButtonProps & { exampleItems: stri
           <DropdownButton 
            popoverListOverrides={{ List: { props: { 'data-testid': 'test id list' } } }}
            showArrow={showArrow}
+           iconChevron={iconChevron}
            icon={icon}
            size={size}
            isLoading={isLoading}
@@ -147,7 +154,7 @@ export const PlaygroundLite = (props: DropdownButtonProps & { exampleItems: stri
            multiselect={multiselect}
            styleListContainer={styleListContainer}
            items={items}
-          //  items={iconItems}
+           shape={shape}
            onItemSelect={(item: any) => (multiselect ? handleSelect(item) : console.log('selected item', item))}
            popoverOverrides={args.popoverOverrides}
            popoverMountNode={myRef.current || undefined}

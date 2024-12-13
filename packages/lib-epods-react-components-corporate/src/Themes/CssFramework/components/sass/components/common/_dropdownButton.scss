@@ -1,0 +1,14 @@
+// [epo-theme='corporate'] [data-epo='epo-popover-#{$version}'],
+// :root [epo-theme='corporate'] ::part(epo-popover-#{$version}) {
+//   // Overwritten in Corporate Dropdown button
+//   --epods--dropdown-button-margin-top: var(--epods--space-inset-s);
+//   --epods--dropdown-button-box-shadow: var(--epods--box-shadow-third-bottom);
+//   --epods--dropdown-button-border-radius: 100;
+// }
+
+// [epo-theme='corporate'] [data-epo='epo-button-#{$version}'],
+// :root [epo-theme='corporate'] ::part(epo-button-#{$version}) {
+//   // Overwritten in Corporate Dropdown button
+//   --epods--button-default-horizontal-padding: 0px;
+//   --epods--button-default-vertical-padding: 0px;
+// }
