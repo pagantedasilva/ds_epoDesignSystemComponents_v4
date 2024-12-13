@@ -64,7 +64,7 @@ export const Tag = React.forwardRef((props: TagProps, ref) => {
           style: {
             ..._outline,
             ..._size,
-            ...marginSize(0, 0, 0, 0),
+            ...marginSize('0', '0', '0', '0'),
           },
         },
         Text: {

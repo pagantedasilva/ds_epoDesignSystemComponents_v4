@@ -32,7 +32,7 @@ exports[`FormControl component match snapshot 1`] = `
       part="epo-input-40x"
     >
       <div
-        class="epo_ag epo_ah epo_c0 epo_ba epo_bb epo_c1 epo_c2 epo_c3 epo_c4 epo_c5 epo_c6 epo_bq epo_c7 epo_c8 epo_c9 epo_ca epo_cb"
+        class="epo_ag epo_ah epo_c0 epo_ba epo_bb epo_bg epo_c1 epo_bi epo_c2 epo_c3 epo_c4 epo_bq epo_c5 epo_c6 epo_c7 epo_c8 epo_c9"
         data-baseweb="base-input"
       >
         <input
@@ -41,7 +41,7 @@ exports[`FormControl component match snapshot 1`] = `
           aria-label="Input label"
           aria-required="false"
           autocomplete="off"
-          class="epo_az epo_c6 epo_cc epo_cd epo_ce epo_cf epo_cg epo_ch epo_ci epo_cj epo_ck epo_ah epo_br epo_bq epo_cl epo_cm epo_cn epo_co epo_cp epo_cq epo_bg epo_bh epo_bi epo_bj epo_c5 epo_cr epo_cs epo_bx"
+          class="epo_az epo_c4 epo_ca epo_cb epo_cc epo_cd epo_ce epo_cf epo_cg epo_ch epo_ci epo_ah epo_br epo_bq epo_cj epo_ck epo_cl epo_cm epo_cn epo_co epo_bg epo_bh epo_bi epo_bj epo_c3 epo_cp epo_cq epo_bx"
           id="hello-input"
           inputmode="text"
           placeholder=""
@@ -52,7 +52,7 @@ exports[`FormControl component match snapshot 1`] = `
       </div>
     </div>
     <div
-      class="epo_ag epo_by epo_af epo_ct epo_cu epo_cv epo_cw epo_cx"
+      class="epo_ag epo_by epo_af epo_cr epo_cs epo_ct epo_cu epo_cv"
     >
       Optional caption
     </div>
