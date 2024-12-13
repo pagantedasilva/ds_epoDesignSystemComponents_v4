@@ -233,23 +233,11 @@ describe('TabsAdvanced component', () => {
     expect(screen.getByTestId('session-tabs-list').textContent).toBe('Tab 1Tab 2Tab 3');
     const tabTitle = screen.getAllByTestId('session-tabs-menu-input-label');
 
-    // userEvent.click(tabTitle[1]);
-    // expect(tabTitle[1]).toHaveFocus();
-    // fireEvent.focus(tabTitle[1]);
-    // userEvent.click(tabTitle[1]);
     userEvent.dblClick(tabTitle[1]);
-    // console.log(container.getElementsByTagName('input')[0].outerHTML);
 
     userEvent.keyboard('000');
-    // console.log(screen.getAllByTestId('session-tabs-list-item')[1].outerHTML);
     fireEvent.click(screen.getByText('Content for Tab 2'));
-    // console.log(
-    //   '-- TExt content -----------------------\n',
-    //   screen.getByTestId('session-tabs-list-item-1').textContent
-    // );
     expect(tabTitle[1].textContent).toBe('Tab 2000');
-
-    // const tabs = screen.queryAllByTestId("session-tabs-tab");
   });
 
   test.skip('should rename active tab with keyboard', () => {
@@ -262,7 +250,6 @@ describe('TabsAdvanced component', () => {
     userEvent.tab({ shift: false }); // li Tab 2
     userEvent.keyboard('{Enter}');
     userEvent.keyboard('{Enter}');
-    // console.log(container.getElementsByTagName('input')[0].outerHTML);
     userEvent.keyboard('000');
     userEvent.keyboard('{Enter}');
     expect(tabTitle[0].textContent).toBe('Tab 1');
@@ -292,7 +279,6 @@ describe('TabsAdvanced component', () => {
     const tabs = screen.queryAllByTestId(TAB_ITEM_TEST_ID);
     fireEvent.contextMenu(tabs[0]);
     expect(screen.queryByLabelText('Clone')).toBeInTheDocument(); // TODO: Fix test
-    // console.log(container.querySelector('[aria-label="Menu"]')?.parentElement?.outerHTML);
     // navigate to options
     // open options
     // expect options menu
