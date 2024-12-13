@@ -28,13 +28,13 @@ exports[`SessionTabs component with false props is rendered with default props 1
             style="display: inline-block;"
           >
             <ul
-              class="epo_ar epo_ai epo_as epo_at epo_au epo_av epo_aw epo_ax epo_ay epo_f0 epo_f1 epo_f2 epo_f3"
+              class="epo_ar epo_ai epo_as epo_at epo_au epo_av epo_aw epo_ax epo_ay epo_h2 epo_h3 epo_h4 epo_h5"
               data-name="sessions"
               data-testid="session-tabs-list"
               role="tablist"
             >
               <li
-                aria-describedby="DndDescribedBy-7"
+                aria-describedby="DndDescribedBy-9"
                 aria-disabled="false"
                 aria-roledescription="sortable-tabpanel-0"
                 aria-selected="false"
@@ -46,7 +46,7 @@ exports[`SessionTabs component with false props is rendered with default props 1
                 tabindex="0"
               >
                 <div
-                  class="epo_am epo_bb epo_bc epo_ae epo_al epo_bd epo_be epo_bf epo_bg epo_f3 epo_f2 epo_bj epo_f4 epo_f5 epo_bm epo_bn epo_bo epo_bp epo_bq epo_br epo_bs epo_bt epo_bu epo_bv epo_bw epo_bx epo_by "
+                  class="epo_am epo_bb epo_bc epo_ae epo_al epo_bd epo_be epo_bf epo_bg epo_h5 epo_h4 epo_bj epo_h6 epo_h7 epo_bm epo_bn epo_bo epo_bp epo_bq epo_br epo_bs epo_bt epo_bu epo_bv epo_bw epo_bx epo_by "
                   data-testid="session-tabs-tab"
                 >
                   <div
@@ -68,7 +68,7 @@ exports[`SessionTabs component with false props is rendered with default props 1
                       aria-haspopup="menu"
                       aria-label="[object Object]"
                       class="epo_cf epo_cg epo_aw epo_at epo_ch epo_ci epo_cj epo_ck epo_cl"
-                      id=":r76:"
+                      id=":r7l:"
                     >
                       <button
                         aria-label="Tab options"
@@ -96,7 +96,7 @@ exports[`SessionTabs component with false props is rendered with default props 1
                 </div>
               </li>
               <li
-                aria-describedby="DndDescribedBy-7"
+                aria-describedby="DndDescribedBy-9"
                 aria-disabled="false"
                 aria-roledescription="sortable-tabpanel-1"
                 aria-selected="false"
@@ -108,7 +108,7 @@ exports[`SessionTabs component with false props is rendered with default props 1
                 tabindex="0"
               >
                 <div
-                  class="epo_am epo_bb epo_bc epo_ae epo_al epo_bd epo_be epo_bf epo_bg epo_f3 epo_f2 epo_bj epo_f4 epo_f5 epo_bm epo_bn epo_bo epo_bp epo_bq epo_br epo_bs epo_bt epo_bu epo_bv epo_bw epo_bx epo_by "
+                  class="epo_am epo_bb epo_bc epo_ae epo_al epo_bd epo_be epo_bf epo_bg epo_h5 epo_h4 epo_bj epo_h6 epo_h7 epo_bm epo_bn epo_bo epo_bp epo_bq epo_br epo_bs epo_bt epo_bu epo_bv epo_bw epo_bx epo_by "
                   data-testid="session-tabs-tab"
                 >
                   <div
@@ -130,7 +130,7 @@ exports[`SessionTabs component with false props is rendered with default props 1
                       aria-haspopup="menu"
                       aria-label="[object Object]"
                       class="epo_cf epo_cg epo_aw epo_at epo_ch epo_ci epo_cj epo_ck epo_cl"
-                      id=":r79:"
+                      id=":r7o:"
                     >
                       <button
                         aria-label="Tab options"
@@ -158,7 +158,7 @@ exports[`SessionTabs component with false props is rendered with default props 1
                 </div>
               </li>
               <li
-                aria-describedby="DndDescribedBy-7"
+                aria-describedby="DndDescribedBy-9"
                 aria-disabled="true"
                 aria-roledescription="sortable-tabpanel-2"
                 aria-selected="false"
@@ -170,7 +170,7 @@ exports[`SessionTabs component with false props is rendered with default props 1
                 tabindex="-1"
               >
                 <div
-                  class="epo_am epo_eh epo_ei epo_ae epo_al epo_bd epo_be epo_bf epo_bg epo_f3 epo_f2 epo_bj epo_ej epo_f5 epo_bm epo_bn epo_bo epo_bp epo_bq epo_br epo_bs epo_bt epo_bu epo_bv epo_bw epo_bx epo_by "
+                  class="epo_am epo_eh epo_ei epo_ae epo_al epo_bd epo_be epo_bf epo_bg epo_h5 epo_h4 epo_bj epo_ej epo_h7 epo_bm epo_bn epo_bo epo_bp epo_bq epo_br epo_bs epo_bt epo_bu epo_bv epo_bw epo_bx epo_by "
                   data-testid="session-tabs-tab"
                 >
                   <div
@@ -192,7 +192,7 @@ exports[`SessionTabs component with false props is rendered with default props 1
                       aria-haspopup="menu"
                       aria-label="[object Object]"
                       class="epo_cf epo_cg epo_aw epo_at epo_ch epo_ci epo_cj epo_ck epo_cl"
-                      id=":r7c:"
+                      id=":r7r:"
                     >
                       <button
                         aria-label="Tab options"
@@ -222,7 +222,7 @@ exports[`SessionTabs component with false props is rendered with default props 1
             </ul>
           </div>
           <div
-            id="DndDescribedBy-7"
+            id="DndDescribedBy-9"
             style="display: none;"
           >
             
@@ -234,7 +234,7 @@ exports[`SessionTabs component with false props is rendered with default props 1
           <div
             aria-atomic="true"
             aria-live="assertive"
-            id="DndLiveRegion-7"
+            id="DndLiveRegion-9"
             role="status"
             style="position: fixed; top: 0px; left: 0px; width: 1px; height: 1px; margin: -1px; border: 0px; padding: 0px; overflow: hidden; clip-path: inset(100%); white-space: nowrap;"
           />
