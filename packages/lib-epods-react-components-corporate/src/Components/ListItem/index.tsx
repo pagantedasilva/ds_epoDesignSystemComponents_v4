@@ -2,7 +2,7 @@ import React, { useRef } from 'react';
 import { MIcon } from '@epo/epods-react-components/lib/Components/Icon';
 import { Implode } from '@epo/epods-react-components/lib/Components/Implode';
 import { LocationOn } from '@epo/epods-svg-icons/lib/Icons/LocationOn';
-import { CorporateBadge } from '../CorporateBadge';
+import { Badge } from '../Badge';
 import {
   itemListArrowMobileStyles,
   itemListArrowStyles,
@@ -218,14 +218,14 @@ export const ListItem = ({
 
               {registration === true && (
                 <p className="d-flex gap-xxs align-items-center mt-m mb-0 c6 text-semibold text-success">
-                  <CorporateBadge theme="success" />
+                  <Badge theme="success" />
                   Registration open
                 </p>
               )}
 
               {registration === false && (
                 <p className="d-flex gap-xxs align-items-center mt-m mb-0 c6 text-semibold text-danger">
-                  <CorporateBadge theme="error" />
+                  <Badge theme="error" />
                   Registration closed
                 </p>
               )}
