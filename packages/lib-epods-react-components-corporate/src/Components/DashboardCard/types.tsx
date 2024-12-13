@@ -3,5 +3,5 @@ export type DashboardCardStandardProps = {
   overrides?: {
     style?: object;
   };
-  infiniteLoop?: boolean;
+  circular?: boolean;
 } & React.ComponentPropsWithRef<any>;

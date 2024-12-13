@@ -42,6 +42,10 @@ export const Tag = React.forwardRef((props: TagProps, ref) => {
         Root: {
           style: {
             ..._outline,
+            marginLeft: '0',
+            marginRight: '0',
+            marginTop: '0',
+            marginBottom: '0',
           },
         },
       }}

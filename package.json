@@ -24,7 +24,7 @@
     "lib-react-ui-corporate:storybook": "lerna run storybook --scope=@epo/epods-react-components-corporate --stream",
     "lib-react-ui-corporate:test": "lerna run test --scope=@epo/epods-react-components-corporate --stream",
     "lib-react-ui-corporate:test:single": "lerna run test:single --scope=@epo/epods-react-components-corporate --stream",
-    "lib-react-ui-corporate:test:snapshot": "lerna run test:snapshot --scope=@epo/epods-react-components --stream",
+    "lib-react-ui-corporate:test:snapshot": "lerna run test:snapshot --scope=@epo/epods-react-components-corporate --stream",
     "lib-react-ui:build-css": "lerna run build-css --scope=@epo/epods-react-components --stream",
     "lib-react-ui:build-prod": "lerna run build-prod --scope=@epo/epods-react-components --stream",
     "lib-react-ui:build-storybook": "lerna run build-storybook --scope=@epo/epods-react-components --stream",

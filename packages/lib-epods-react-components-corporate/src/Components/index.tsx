@@ -1,5 +1,6 @@
 export { Badge } from './Badge';
 export { Button } from './Button';
+export { Card } from './Card';
 export { Checkbox } from './Checkbox';
 export { Dialog } from './Dialog';
 export { FormControl } from './FormControl';
@@ -12,3 +13,5 @@ export { SocialMediaIcons } from './SocialMediaIcons';
 export { Tag } from './Tag';
 export { Switch } from './Switch';
 export { Tooltip } from './Tooltip';
+export { WebAppsHeader } from './WebAppsHeader';
+export { WebAppsNavigation } from './WebAppsNavigation';

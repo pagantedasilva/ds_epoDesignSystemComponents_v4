@@ -159,7 +159,7 @@ export const decorators = [
               </ThemeSwitcherPG>
             </div>
           ) : (
-            <div class="corpora te-theme">
+            <div className="corporate-theme">
               <Story style={{ height: '100%' }} />
             </div>
           )}
