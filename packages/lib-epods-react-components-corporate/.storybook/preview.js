@@ -120,17 +120,22 @@ export const parameters = {
 	  themeOptions. You can name
 	  customeTheme as you want.*/
     themeOptions: {
-      default: 'corporate', // empty string for option to get back to default theme
-      customeLight: 'light',
       customeCoporate: 'corporate',
+      customeLight: 'light',
       customeITC: 'itc',
     },
-    defaultTheme: 'corporate',
   },
 };
 
 export const decorators = [
+  
   (Story, options) => {
+    const theme = parameters?.theme?.defaultTheme || 'corporate';
+  
+  React.useEffect(() => {
+    document.body.setAttribute('epo-theme', theme);
+  }, [theme]);
+  
     return (
       <StyletronProvider value={engine} style={{ height: '100%' }}>
         <BaseProvider theme={Theme} style={{ height: '100%' }}>
