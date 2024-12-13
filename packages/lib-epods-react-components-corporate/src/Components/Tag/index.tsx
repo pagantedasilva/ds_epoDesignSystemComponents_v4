@@ -2,6 +2,7 @@ import React from 'react';
 import { TagPropsBase } from './types';
 //*/ Develop
 import { Tag as BaseTag } from '@epo/epods-react-components/lib/Components/Tag';
+import { marginSize } from '@epo/epods-react-components/lib/Utilities/utils/Theming';
 /*/
 //Build
 import { Tag as BaseTag } from '@epo/ epods-react-components/lib/Components/Tag';
@@ -10,7 +11,7 @@ import { Tag as BaseTag } from '@epo/ epods-react-components/lib/Components/Tag'
 export type TagProps = TagPropsBase & React.ComponentPropsWithRef<'span'>;
 
 export const Tag = React.forwardRef((props: TagProps, ref) => {
-  const { children, theme = 'light', outline = false, ...rest } = props;
+  const { children, theme = 'light', outline = false, size = 'compact', ...rest } = props;
 
   const _theme = {
     light: {
@@ -33,6 +34,26 @@ export const Tag = React.forwardRef((props: TagProps, ref) => {
       : { boxShadow: '0 0 0px 1px #FFF' }
     : {};
 
+  const _size =
+    size == 'compact'
+      ? {
+          fontSize: 'var(--epods--font-size-c6)',
+          lineHeight: 'var(--epods--line-height-c6)',
+          height: '20px',
+          paddingRight: 'var(--epods--space-inset-s)',
+          paddingLeft: 'var(--epods--space-inset-s)',
+          fontFamily: 'var(--epods--font-base-semibold)',
+        }
+      : {};
+
+  const _sizeText =
+    size == 'compact'
+      ? {
+          fontSize: 'inherit',
+          lineHeight: 'inherit',
+          fontFamily: 'inherit',
+        }
+      : {};
   return (
     <BaseTag
       {...rest}
@@ -42,10 +63,13 @@ export const Tag = React.forwardRef((props: TagProps, ref) => {
         Root: {
           style: {
             ..._outline,
-            marginLeft: '0',
-            marginRight: '0',
-            marginTop: '0',
-            marginBottom: '0',
+            ..._size,
+            ...marginSize('0', '0', '0', '0'),
+          },
+        },
+        Text: {
+          style: {
+            ..._sizeText,
           },
         },
       }}
