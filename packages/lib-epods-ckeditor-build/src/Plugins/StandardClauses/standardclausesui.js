@@ -1,6 +1,6 @@
 import Plugin from '@ckeditor/ckeditor5-core/src/plugin';
 import ButtonView from '@ckeditor/ckeditor5-ui/src/button/buttonview';
-import { BaseProvider, StandardClauses, Theme } from '@epo/epods-react-components';
+import { BaseProvider, StandardClauses, StandardClausesNext, Theme } from '@epo/epods-react-components';
 import React from 'react';
 import * as ReactDOM from 'react-dom';
 import { Client as Styletron } from 'styletron-engine-atomic';
@@ -15,8 +15,11 @@ export default class StandardClausesUI extends Plugin {
     this.editor.commands.add('openStandardClauses', new OpenStandardClauses(this.editor));
 
     // Setting inputs
+    const isRichVersion = this.editor.config.get('standardClauses.isRichVersion');
     const standardClausesData = this.editor.config.get('standardClauses.standardClausesData');
     const dialogWrapperRef = this.editor.config.get('standardClauses.dialogWrapperRef');
+    const StandardClausesComponent = isRichVersion ? StandardClausesNext : StandardClauses;
+    const prefix = isRichVersion ? 'epo-cke5-StandardClauses-rich-' : 'epo-cke5-StandardClauses-';
 
     // Check if we got an external ref to append the modal into
     let dialogWrapper = null;
@@ -30,7 +33,7 @@ export default class StandardClausesUI extends Plugin {
     }
 
     const engine = new Styletron({
-      prefix: 'epo-cke5-StandardClauses-',
+      prefix: prefix,
       container: dialogWrapper.getRootNode().head || dialogWrapper.getRootNode(), // If head element does not exist we deduce we are inside shadowDoM
     });
 
@@ -51,9 +54,10 @@ export default class StandardClausesUI extends Plugin {
             renderComponent(SCInput(false));
           },
           handleSave: (text) => {
-            model.change((writer) => {
-              const textNode = writer.createText(text);
-              model.insertContent(textNode, editor.model.document.getRoot(), 'end');
+            model.change(() => {
+              const viewFragment = editor.data.processor.toView(text);
+              const modelFragment = editor.data.toModel(viewFragment);
+              model.insertContent(modelFragment);
             });
           },
           standardCauses: standardClausesData,
@@ -66,7 +70,7 @@ export default class StandardClausesUI extends Plugin {
           value: engine,
           children: React.createElement(BaseProvider, {
             theme: Theme,
-            children: React.createElement(StandardClauses, props),
+            children: React.createElement(StandardClausesComponent, props),
           }),
         });
         ReactDOM.render(el, dialogWrapper);

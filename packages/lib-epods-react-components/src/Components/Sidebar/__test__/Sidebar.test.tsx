@@ -1,11 +1,15 @@
 /* eslint-disable no-script-url */
-import { cleanup, fireEvent, render, screen } from '@testing-library/react';
+import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { axe, toHaveNoViolations } from 'jest-axe';
 import React from 'react';
-import { Sidebar, SidebarGroup, SidebarItem } from '../';
+import { Sidebar, SidebarGroup, SidebarItem, SidebarMenuItem, SidebarMultiItem, SidebarSplitItem } from '../';
 import { wrappedWithTheme } from '../../../Utilities/test/test-utils';
 
 describe('Sidebar with no children', () => {
+  beforeEach(() => {
+    jest.clearAllMocks();
+  });
+
   afterEach(cleanup);
   expect.extend(toHaveNoViolations);
 
@@ -20,6 +24,10 @@ describe('Sidebar with no children', () => {
 });
 
 describe('Sidebar component with default settings', () => {
+  beforeEach(() => {
+    jest.clearAllMocks();
+  });
+
   const SidebarWithThemeDefault = wrappedWithTheme(
     <div>
       <div>
@@ -28,7 +36,7 @@ describe('Sidebar component with default settings', () => {
             <SidebarItem icon="account_balance" as="button" data-testid="button-item">
               Menu item
             </SidebarItem>
-            <SidebarItem icon="account_balance" isactive="true">
+            <SidebarItem icon="account_balance" isactive="true" color='error'>
               Medium menu item
             </SidebarItem>
             <SidebarItem icon="account_balance" data-testid="alink-item">
@@ -59,6 +67,27 @@ describe('Sidebar component with default settings', () => {
     const { container } = render(<SidebarWithThemeDefault />);
     const results = await axe(container);
     expect(results).toHaveNoViolations();
+  });
+
+  test('Should render SidebarGroup with its correct length', () => {
+    const { container, getByRole, getAllByRole } = render(<SidebarGroup aria-label='Actions2'>
+      <SidebarItem icon="account_balance" as="button" data-testid="button-item">
+        Button item 1
+      </SidebarItem>
+      <SidebarItem icon="account_balance" data-testid="alink-item">
+        Button item 2
+      </SidebarItem>
+    </SidebarGroup>);
+    const nav = getByRole('navigation');
+    expect(nav).toBeInTheDocument();
+
+    const list = getByRole('list');
+    expect(list).toBeInTheDocument();
+
+    const items = getAllByRole('listitem');
+    expect(items).toHaveLength(2);
+    expect(items[0]).toHaveTextContent('Button item 1');
+    expect(items[1]).toHaveTextContent('Button item 2');
   });
 
   test('is rendered', () => {
@@ -108,7 +137,16 @@ describe('Sidebar component with default settings', () => {
 });
 
 describe('Sidebar with Overlay style', () => {
-  afterEach(cleanup);
+
+  beforeEach(() => {
+    jest.clearAllMocks();
+  });
+
+  afterEach(() => {
+    jest.restoreAllMocks();
+    cleanup();
+  });
+
   expect.extend(toHaveNoViolations);
 
   //this can be found at packages\lib-epods-react-components\src\Components\Sidebar\view.tsx, line 151 and 268
@@ -126,10 +164,48 @@ describe('Sidebar with Overlay style', () => {
             <SidebarItem icon="account_balance" data-testid="alink-item">
               Link item
             </SidebarItem>
+            <SidebarMenuItem
+              icon="menu"
+              hasTooltip={true}
+              id="wrapper_sidebar_menu_item"
+              isCollapsible={true}
+              subItems={({ groupProps }) => (
+                <div style={{ width: '250px' }}>
+                  <SidebarGroup {...groupProps} aria-label={'sub group'}>
+                    <SidebarItem hasTooltip={false} isCollapsible={false} href="javascript:void(0)" color="error">
+                      Sub item 1
+                    </SidebarItem>
+                    <SidebarItem hasTooltip={false} isCollapsible={false} href="javascript:void(0)" color="warning">
+                      Sub item 2
+                    </SidebarItem>
+                    <SidebarItem hasTooltip={false} isCollapsible={false} href="javascript:void(0)" color="success">
+                      Sub item 3
+                    </SidebarItem>
+                    <SidebarItem hasTooltip={false} isCollapsible={false} href="javascript:void(0)" color="info">
+                      Sub item 4
+                    </SidebarItem>
+                  </SidebarGroup>
+                </div>
+              )}
+            >
+              Nice Menu
+            </SidebarMenuItem>
           </SidebarGroup>
+          <SidebarMultiItem
+          >
+            <SidebarItem hasTooltip={false} isCollapsible={false} href="javascript:void(0)" color="error">
+              Sub multi 1
+            </SidebarItem>
+            <SidebarItem hasTooltip={false} isCollapsible={false} href="javascript:void(0)" color="warning">
+              Sub multi 2
+            </SidebarItem>
+            <SidebarItem hasTooltip={false} isCollapsible={false} href="javascript:void(0)" color="success">
+              Sub multi 3
+            </SidebarItem>
+          </SidebarMultiItem>
         </Sidebar>
       </div>
-      <div className={'p-m'}>
+      <div className={'p-m'} style={{ margin: '300px' }}>
         <p>Paragraph text.</p>
       </div>
     </div>
@@ -178,11 +254,98 @@ describe('Sidebar with Overlay style', () => {
     expect(container.querySelector('.icon-collapsed_area')).toBeInTheDocument();
   });
 
+  test('SidebarMenuItem renders correctly', async () => {
+    const { container, getByText } = render(<SidebarOverlay />);
+    const wrapper = container.querySelector('#wrapper_sidebar_menu_item');
+    expect(wrapper).toBeInTheDocument();
+
+    const buttonElement = container.querySelector('button#wrapper_sidebar_menu_item') as Element | Node | Document | Window;
+    expect(buttonElement).toBeInTheDocument();
+    fireEvent.click(buttonElement);
+
+    await waitFor(() => {
+      const item1 = getByText('Sub item 1');
+      const item2 = getByText('Sub item 2');
+      const item3 = getByText('Sub item 3');
+      const item4 = getByText('Sub item 4');
+      expect(item1).toBeInTheDocument();
+      expect(item2).toBeInTheDocument();
+      expect(item3).toBeInTheDocument();
+      expect(item4).toBeInTheDocument();
+    });
+  });
+
+  test('Open and close popUp on click outside', async () => {
+    const { container, getByText } = render(<SidebarOverlay />);
+    const popUp = container.querySelector("div[data-baseweb='popover']");
+    expect(popUp).not.toBeInTheDocument();
+
+    const buttonElement = container.querySelector('button#wrapper_sidebar_menu_item') as Element | Node | Document | Window;
+    expect(buttonElement).toBeInTheDocument();
+    fireEvent.click(buttonElement);
+    await waitFor(() => {
+      const popUp = container.querySelector("div[data-baseweb='popover']");
+      expect(popUp).toBeInTheDocument();
+    });
+
+    const outSideElm = getByText('Paragraph text.');
+    expect(outSideElm).toBeInTheDocument();
+
+    fireEvent.click(outSideElm);
+    await waitFor(() => {
+      const popUp = container.querySelector("div[data-baseweb='popover']");
+      expect(popUp).not.toBeInTheDocument();
+    });
+  });
+
+  test('Open and close popUp on Escape keyDown', async () => {
+    const { container } = render(<SidebarOverlay />);
+    const popUp = container.querySelector("div[data-baseweb='popover']");
+    expect(popUp).not.toBeInTheDocument();
+
+    const buttonElement = container.querySelector('button#wrapper_sidebar_menu_item') as Element | Node | Document | Window;
+    expect(buttonElement).toBeInTheDocument();
+
+    fireEvent.click(buttonElement);
+    await waitFor(() => {
+      const popUp = container.querySelector("div[data-baseweb='popover']");
+      expect(popUp).toBeInTheDocument();
+    });
+
+    fireEvent.keyDown(buttonElement, { key: 'Escape', code: 'Escape', keyCode: 27, charCode: 27 });
+    await waitFor(() => {
+      const popUp = container.querySelector("div[data-baseweb='popover']");
+      expect(popUp).not.toBeVisible();
+    });
+  });
+
+  test('SidebarMultiItem renders by default correctly', async () => {
+    const { getByTestId } = render(<SidebarOverlay />);
+    const multiItem = getByTestId('sidebar-multi-item');
+    expect(multiItem).toBeInTheDocument();
+    expect(multiItem).toHaveStyle(`
+      position: relative;
+      background: var(--epods--color-bg-secondary-active);
+    `);
+  });
+
   //ADD SCENARIO: should keep expanded if button expand is clicked and mouseLeave
 });
 
 describe('Sidebar with layout, prop & style variations', () => {
-  afterEach(cleanup);
+
+  beforeEach(() => {
+    jest.clearAllMocks();
+  });
+
+  const mockOnChange = jest.fn();
+  const mockOnIsCollapsedChange = jest.fn();
+
+  afterEach(() => {
+    jest.restoreAllMocks();
+    cleanup();
+  });
+
   expect.extend(toHaveNoViolations);
 
   //LAYOUT bottomGroup items «««««««««««««««««««««««««««««««««««««««««««««««««««««
@@ -201,7 +364,21 @@ describe('Sidebar with layout, prop & style variations', () => {
               </SidebarItem>
             </SidebarGroup>
           }
-        ></Sidebar>
+        >
+          <SidebarMultiItem
+            active
+          >
+            <SidebarItem hasTooltip={false} isCollapsible={false} href="javascript:void(0)" color="error">
+              Sub multi2 1
+            </SidebarItem>
+            <SidebarItem hasTooltip={false} isCollapsible={false} href="javascript:void(0)" color="warning">
+              Sub multi2 2
+            </SidebarItem>
+            <SidebarItem hasTooltip={false} isCollapsible={false} href="javascript:void(0)" color="success">
+              Sub multi2 3
+            </SidebarItem>
+          </SidebarMultiItem>
+        </Sidebar>
       </div>
       <div className={'p-m'}>
         <p>Paragraph text.</p>
@@ -220,22 +397,41 @@ describe('Sidebar with layout, prop & style variations', () => {
     expect(screen.getByLabelText('Actions').parentElement).toHaveStyle('margin-top: auto'); //to verify that it is actually at the bottom
   });
 
+  test('with sidebar items on bottomGroup', () => {
+    const { getByTestId } = render(<SidebarBottomGroup />);
+    const multiItem = getByTestId('sidebar-multi-item');
+    expect(multiItem).toBeInTheDocument();
+    expect(multiItem).toHaveStyle(`
+      position: relative;
+      background: var(--epods--color-bg-overlays);
+    `);
+  });
+
   // PROP defaultIsCollapsed «««««««««««««««««««««««««««««««««««««««««««««««««««««
   const SidebarDefaultIsCollapsed = wrappedWithTheme(
     <div>
       <div>
-        <Sidebar data-testid="epo-sidebar" defaultIsCollapsed>
+        <Sidebar data-testid="epo-sidebar" defaultIsCollapsed onChange={mockOnChange} onIsCollapsedChange={mockOnIsCollapsedChange}
+          middleGroup={<SidebarGroup aria-label="Actions2" className={`border-top border-bottom border-light`}>
+            <SidebarItem icon="mode_edit" href="javascript:void(0)" hasTooltip hasSubitems>
+              Middle menu item 1
+            </SidebarItem>
+            <SidebarItem icon="mode_edit" href="javascript:void(0)" isCollapsible={false} size='large' color='error'>
+              Middle menu item 2
+            </SidebarItem>
+          </SidebarGroup>}
+        >
           <SidebarGroup aria-label="Actions">
-            <SidebarItem icon="account_balance" as="button" data-testid="button-item">
+            <SidebarItem icon="account_balance" as="button" data-testid="button-item" size='mini'>
               Menu item
             </SidebarItem>
-            <SidebarItem icon="account_balance" isactive="true">
+            <SidebarItem icon="account_balance" isactive="true" size='compact'>
               Medium menu item
             </SidebarItem>
             <SidebarItem icon="account_balance" data-testid="alink-item">
               This is a long menu item
             </SidebarItem>
-            <SidebarItem icon="account_balance">
+            <SidebarItem icon="account_balance" hasTooltip={false}>
               This is a very very long menu item, This is a very very long menu item
             </SidebarItem>
           </SidebarGroup>
@@ -255,13 +451,13 @@ describe('Sidebar with layout, prop & style variations', () => {
   });
 
   test('with defaultIsCollapsed, should have fixed width when clicked expand and icon should change', () => {
-    const { container } = render(<SidebarDefaultIsCollapsed />);
+    const { container, getByText } = render(<SidebarDefaultIsCollapsed />);
 
     // expect((screen.getByLabelText('Actions').parentElement)?.parentElement).toHaveStyle('width:auto');
     expect(container.querySelector('[data-testid="epo-sidebar"]') as HTMLElement).toHaveStyle({ width: 'auto' });
     expect(container.querySelector('.icon-expand_area')).toBeInTheDocument();
 
-    fireEvent.click(screen.getByText('Expand'));
+    fireEvent.click(getByText('Expand'));
 
     expect(container.querySelector('[data-testid="epo-sidebar"]') as HTMLElement).toHaveStyle({
       width: '' + sidebarExpandedWidth,
@@ -323,6 +519,18 @@ describe('Sidebar with layout, prop & style variations', () => {
               <SidebarItem icon="account_balance" size="default" data-testid="alink-item">
                 Link item
               </SidebarItem>
+              <SidebarItem icon={<div data-testid='icon-default-size'>D.I</div>} data-testid="alink-item">
+                Default item
+              </SidebarItem>
+              <SidebarItem color='error' icon={<div data-testid='icon-large-size'>L.I</div>} size="large" data-testid="alink-item">
+                Large item
+              </SidebarItem>
+              <SidebarItem icon={<div data-testid='icon-mini-size'>M.I</div>} size="mini" data-testid="alink-item">
+                Mini item
+              </SidebarItem>
+              <SidebarItem icon={<div data-testid='icon-compact-size'>C.I</div>} size="compact" data-testid="alink-item">
+                Compact item
+              </SidebarItem>
             </SidebarGroup>
           }
         ></Sidebar>
@@ -338,20 +546,50 @@ describe('Sidebar with layout, prop & style variations', () => {
     expect(buttonItem).toBeInTheDocument();
     expect(buttonItem).toHaveStyle('font-size: ' + defaultAttr.fontSize);
     /* expect(buttonItem).toHaveStyle('line-height: ' + defaultAttr.lineHeight);
-		expect(buttonItem).toHaveStyle('icon-size: ' + defaultAttr.iconSize);
-		expect(buttonItem).toHaveStyle('padding-top: ' + defaultAttr.paddingTop);
-		expect(buttonItem).toHaveStyle('padding-bottom: ' + defaultAttr.paddingBottom);
-		expect(buttonItem).toHaveStyle('padding-right: ' + defaultAttr.paddingRight);
-		expect(buttonItem).toHaveStyle('padding-left: ' + defaultAttr.paddingLeft); */
+    expect(buttonItem).toHaveStyle('icon-size: ' + defaultAttr.iconSize);
+    expect(buttonItem).toHaveStyle('padding-top: ' + defaultAttr.paddingTop);
+    expect(buttonItem).toHaveStyle('padding-bottom: ' + defaultAttr.paddingBottom);
+    expect(buttonItem).toHaveStyle('padding-right: ' + defaultAttr.paddingRight);
+    expect(buttonItem).toHaveStyle('padding-left: ' + defaultAttr.paddingLeft); */
     const alinkItem = container.querySelector('a[data-testid="alink-item"]');
     expect(alinkItem).toBeInTheDocument();
     expect(alinkItem).toHaveStyle('font-size: ' + defaultAttr.fontSize);
     /* expect(alinkItem).toHaveStyle('line-height: ' + defaultAttr.lineHeight);
-		expect(alinkItem).toHaveStyle('icon-size: ' + defaultAttr.iconSize);
-		expect(alinkItem).toHaveStyle('padding-top: ' + defaultAttr.paddingTop);
-		expect(alinkItem).toHaveStyle('padding-bottom: ' + defaultAttr.paddingBottom);
-		expect(alinkItem).toHaveStyle('padding-right: ' + defaultAttr.paddingRight);
-		expect(alinkItem).toHaveStyle('padding-left: ' + defaultAttr.paddingLeft); */
+    expect(alinkItem).toHaveStyle('icon-size: ' + defaultAttr.iconSize);
+    expect(alinkItem).toHaveStyle('padding-top: ' + defaultAttr.paddingTop);
+    expect(alinkItem).toHaveStyle('padding-bottom: ' + defaultAttr.paddingBottom);
+    expect(alinkItem).toHaveStyle('padding-right: ' + defaultAttr.paddingRight);
+    expect(alinkItem).toHaveStyle('padding-left: ' + defaultAttr.paddingLeft); */
+  });
+
+  test('Custom icon should have correct size', () => {
+    const { getByTestId } = render(<SidebarSizeDefault />);
+    const iconDefault = getByTestId('icon-default-size').parentElement as HTMLElement;
+    expect(iconDefault).toHaveStyle(`
+      line-height: var(--epods--sidebar-default-line-height-size);
+      height: var(--epods--sidebar-default-line-height-size);
+      color: inherit;
+      margin-right: var(--epods--space-inset-s);
+    `);
+
+    const iconLarge = getByTestId('icon-large-size').parentElement as HTMLElement;
+    expect(iconLarge).toHaveStyle(`
+      line-height: var(--epods--sidebar-default-line-height-size);
+      height: var(--epods--sidebar-default-line-height-size);
+      color: var(--epods--color-red-400);
+    `);
+
+    const iconMini = getByTestId('icon-mini-size').parentElement as HTMLElement;
+    expect(iconMini).toHaveStyle(`
+      line-height: var(--epods--sidebar-default-line-height-size);
+      height: var(--epods--sidebar-default-line-height-size);
+    `);
+
+    const iconCompact = getByTestId('icon-compact-size').parentElement as HTMLElement;
+    expect(iconCompact).toHaveStyle(`
+      line-height: var(--epods--sidebar-default-line-height-size);
+      height: var(--epods--sidebar-default-line-height-size);
+    `);
   });
 
   const SidebarSizeLarge = wrappedWithTheme(
@@ -382,20 +620,20 @@ describe('Sidebar with layout, prop & style variations', () => {
     expect(buttonItem).toBeInTheDocument();
     expect(buttonItem).toHaveStyle('font-size: ' + large.fontSize);
     /* expect(buttonItem).toHaveStyle('line-height: ' + large.lineHeight);
-		expect(buttonItem).toHaveStyle('icon-size: ' + large.iconSize);
-		expect(buttonItem).toHaveStyle('padding-top: ' + large.paddingTop);
-		expect(buttonItem).toHaveStyle('padding-bottom: ' + large.paddingBottom);
-		expect(buttonItem).toHaveStyle('padding-right: ' + large.paddingRight);
-		expect(buttonItem).toHaveStyle('padding-left: ' + large.paddingLeft); */
+    expect(buttonItem).toHaveStyle('icon-size: ' + large.iconSize);
+    expect(buttonItem).toHaveStyle('padding-top: ' + large.paddingTop);
+    expect(buttonItem).toHaveStyle('padding-bottom: ' + large.paddingBottom);
+    expect(buttonItem).toHaveStyle('padding-right: ' + large.paddingRight);
+    expect(buttonItem).toHaveStyle('padding-left: ' + large.paddingLeft); */
     const alinkItem = container.querySelector('a[data-testid="alink-item"]');
     expect(alinkItem).toBeInTheDocument();
     expect(alinkItem).toHaveStyle('font-size: ' + large.fontSize);
     /* expect(alinkItem).toHaveStyle('line-height: ' + large.lineHeight);
-		expect(alinkItem).toHaveStyle('icon-size: ' + large.iconSize);
-		expect(alinkItem).toHaveStyle('padding-top: ' + large.paddingTop);
-		expect(alinkItem).toHaveStyle('padding-bottom: ' + large.paddingBottom);
-		expect(alinkItem).toHaveStyle('padding-right: ' + large.paddingRight);
-		expect(alinkItem).toHaveStyle('padding-left: ' + large.paddingLeft); */
+    expect(alinkItem).toHaveStyle('icon-size: ' + large.iconSize);
+    expect(alinkItem).toHaveStyle('padding-top: ' + large.paddingTop);
+    expect(alinkItem).toHaveStyle('padding-bottom: ' + large.paddingBottom);
+    expect(alinkItem).toHaveStyle('padding-right: ' + large.paddingRight);
+    expect(alinkItem).toHaveStyle('padding-left: ' + large.paddingLeft); */
   });
 
   const SidebarSizeMini = wrappedWithTheme(
@@ -421,25 +659,27 @@ describe('Sidebar with layout, prop & style variations', () => {
     </div>
   );
   test('with size Mini', () => {
-    const { container } = render(<SidebarSizeMini />);
+    const { container, queryByTestId } = render(<SidebarSizeMini />);
     const buttonItem = container.querySelector('button[data-testid="button-item"]');
     expect(buttonItem).toBeInTheDocument();
     expect(buttonItem).toHaveStyle('font-size: ' + mini.fontSize);
     /* expect(buttonItem).toHaveStyle('line-height: ' + mini.lineHeight);
-		expect(buttonItem).toHaveStyle('icon-size: ' + mini.iconSize);
-		expect(buttonItem).toHaveStyle('padding-top: ' + mini.paddingTop);
-		expect(buttonItem).toHaveStyle('padding-bottom: ' + mini.paddingBottom);
-		expect(buttonItem).toHaveStyle('padding-right: ' + mini.paddingRight);
-		expect(buttonItem).toHaveStyle('padding-left: ' + mini.paddingLeft); */
+    expect(buttonItem).toHaveStyle('icon-size: ' + mini.iconSize);
+    expect(buttonItem).toHaveStyle('padding-top: ' + mini.paddingTop);
+    expect(buttonItem).toHaveStyle('padding-bottom: ' + mini.paddingBottom);
+    expect(buttonItem).toHaveStyle('padding-right: ' + mini.paddingRight);
+    expect(buttonItem).toHaveStyle('padding-left: ' + mini.paddingLeft); */
     const alinkItem = container.querySelector('a[data-testid="alink-item"]');
     expect(alinkItem).toBeInTheDocument();
     expect(alinkItem).toHaveStyle('font-size: ' + mini.fontSize);
     /* expect(alinkItem).toHaveStyle('line-height: ' + mini.lineHeight);
-		expect(alinkItem).toHaveStyle('icon-size: ' + mini.iconSize);
-		expect(alinkItem).toHaveStyle('padding-top: ' + mini.paddingTop);
-		expect(alinkItem).toHaveStyle('padding-bottom: ' + mini.paddingBottom);
-		expect(alinkItem).toHaveStyle('padding-right: ' + mini.paddingRight);
-		expect(alinkItem).toHaveStyle('padding-left: ' + mini.paddingLeft); */
+    expect(alinkItem).toHaveStyle('icon-size: ' + mini.iconSize);
+    expect(alinkItem).toHaveStyle('padding-top: ' + mini.paddingTop);
+    expect(alinkItem).toHaveStyle('padding-bottom: ' + mini.paddingBottom);
+    expect(alinkItem).toHaveStyle('padding-right: ' + mini.paddingRight);
+    expect(alinkItem).toHaveStyle('padding-left: ' + mini.paddingLeft); */
+    const iconNext = queryByTestId('navigate_next-icon');
+    expect(iconNext).not.toBeInTheDocument();
   });
 
   const SidebarSizeCompact = wrappedWithTheme(
@@ -471,20 +711,20 @@ describe('Sidebar with layout, prop & style variations', () => {
     expect(buttonItem).toBeInTheDocument();
     expect(buttonItem).toHaveStyle('font-size: ' + compact.fontSize);
     /* expect(buttonItem).toHaveStyle('line-height: ' + compact.lineHeight);
-		expect(buttonItem).toHaveStyle('icon-size: ' + compact.iconSize);
-		expect(buttonItem).toHaveStyle('padding-top: ' + compact.paddingTop);
-		expect(buttonItem).toHaveStyle('padding-bottom: ' + compact.paddingBottom);
-		expect(buttonItem).toHaveStyle('padding-right: ' + compact.paddingRight);
-		expect(buttonItem).toHaveStyle('padding-left: ' + compact.paddingLeft); */
+    expect(buttonItem).toHaveStyle('icon-size: ' + compact.iconSize);
+    expect(buttonItem).toHaveStyle('padding-top: ' + compact.paddingTop);
+    expect(buttonItem).toHaveStyle('padding-bottom: ' + compact.paddingBottom);
+    expect(buttonItem).toHaveStyle('padding-right: ' + compact.paddingRight);
+    expect(buttonItem).toHaveStyle('padding-left: ' + compact.paddingLeft); */
     const alinkItem = container.querySelector('a[data-testid="alink-item"]');
     expect(alinkItem).toBeInTheDocument();
     expect(alinkItem).toHaveStyle('font-size:' + compact.fontSize);
     /* expect(alinkItem).toHaveStyle('line-height: ' + compact.lineHeight);
-		expect(alinkItem).toHaveStyle('icon-size: ' + compact.iconSize);
-		expect(alinkItem).toHaveStyle('padding-top: ' + compact.paddingTop);
-		expect(alinkItem).toHaveStyle('padding-bottom: ' + compact.paddingBottom);
-		expect(alinkItem).toHaveStyle('padding-right: ' + compact.paddingRight);
-		expect(alinkItem).toHaveStyle('padding-left: ' + compact.paddingLeft); */
+    expect(alinkItem).toHaveStyle('icon-size: ' + compact.iconSize);
+    expect(alinkItem).toHaveStyle('padding-top: ' + compact.paddingTop);
+    expect(alinkItem).toHaveStyle('padding-bottom: ' + compact.paddingBottom);
+    expect(alinkItem).toHaveStyle('padding-right: ' + compact.paddingRight);
+    expect(alinkItem).toHaveStyle('padding-left: ' + compact.paddingLeft); */
   });
 
   // fixable, collapseButtonPlacement ("top","bottom"), hideCollapseButton, event onIsCollapsedChange (mock jest.fn)
@@ -493,4 +733,400 @@ describe('Sidebar with layout, prop & style variations', () => {
   // wait/verify for the fix
 
   //test is collapsed and tooltip has placement right
+
+  test('Should call onChange and onIsCollapsedChange event when isCollapse changes', async () => {
+    const { getByLabelText } = render(<SidebarDefaultIsCollapsed />);
+    const toggleCollapsed = getByLabelText('collapse');
+    expect(toggleCollapsed).toBeInTheDocument();
+
+    fireEvent.click(toggleCollapsed);
+    await waitFor(() => {
+      expect(mockOnChange).toHaveBeenCalledTimes(1);
+      expect(mockOnChange).toHaveBeenCalledWith(expect.objectContaining({
+        isCollapsed: false,
+        type: 'click',
+      }));
+      expect(mockOnIsCollapsedChange).toHaveBeenCalledTimes(1);
+      expect(mockOnIsCollapsedChange).toHaveBeenCalledWith(true);
+    });
+
+    const toggleExpanded = getByLabelText('collapse');
+    expect(toggleExpanded).toBeInTheDocument();
+    fireEvent.click(toggleExpanded);
+    await waitFor(() => {
+      expect(mockOnChange).toHaveBeenCalledTimes(2);
+      expect(mockOnChange).toHaveBeenCalledWith(expect.objectContaining({
+        isCollapsed: true,
+        type: 'click',
+      }));
+      expect(mockOnIsCollapsedChange).toHaveBeenCalledTimes(2);
+      expect(mockOnIsCollapsedChange).toHaveBeenCalledWith(false);
+    });
+  });
+
+  test('Should render middleGroup items when is provided', () => {
+    const { getByText } = render(<SidebarDefaultIsCollapsed />);
+    const itemMiddle = getByText('Middle menu item 1');
+    expect(itemMiddle).toBeInTheDocument();
+    const itemMiddle2 = getByText('Middle menu item 2');
+    expect(itemMiddle2).toBeInTheDocument();
+  });
+
+  test('SidebarItem Should render tooltip when hastooltip is true and get hovered ', async () => {
+    const { getAllByTestId, getByLabelText } = render(<SidebarDefaultIsCollapsed />);
+    const tooltips = getAllByTestId('tooltip-sidebar-item');
+    expect(tooltips[0]).toBeInTheDocument();
+    expect(tooltips).toHaveLength(tooltips.length);
+    expect(tooltips[0]).toBeVisible();
+
+    const toggleExpanded = getByLabelText('collapse');
+    expect(toggleExpanded).toBeInTheDocument();
+    fireEvent.click(toggleExpanded);
+    await waitFor(() => {
+      expect(tooltips[0]).not.toBeVisible();
+    });
+  });
+
+  test('Icon Should have correct size when is provided', () => {
+    const { getAllByTestId, getByText, getByTestId } = render(<SidebarDefaultIsCollapsed />);
+    const iconsEdit = getAllByTestId('mode_edit-icon');
+    const iconSizeDefault = iconsEdit[0];
+    expect(iconSizeDefault).toHaveStyle(`
+      line-height: var(--epods--sidebar-default-line-height-size);
+      height: var(--epods--sidebar-default-line-height-size);
+      color: inherit;
+      margin-right: var(--epods--space-inset-s);
+    `);
+    const iconNext = getByTestId('navigate_next-icon');
+    expect(iconNext).toBeInTheDocument();
+    expect(iconNext).toHaveStyle(`
+      position: absolute;
+      right: 2px;
+    `);
+
+    const iconSizeLarge = getByText('Middle menu item 2').previousElementSibling as HTMLElement;
+    expect(iconSizeLarge.tagName).toBe('I');
+    expect(iconSizeLarge).toHaveStyle(`
+    line-height: var(--epods--sidebar-default-line-height-size);
+    height: var(--epods--sidebar-default-line-height-size);
+    color: var(--epods--color-red-400);
+    `);
+
+    const iconSizeMini = getByText('Menu item').previousElementSibling as HTMLElement;
+    expect(iconSizeMini.tagName).toBe('I');
+    expect(iconSizeMini).toHaveStyle(`
+      line-height: var(--epods--sidebar-default-line-height-size);
+      height: var(--epods--sidebar-default-line-height-size);
+      color: inherit;
+    `);
+
+    const iconSizeCompact = getByText('Medium menu item').previousElementSibling as HTMLElement;
+    expect(iconSizeCompact.tagName).toBe('I');
+    expect(iconSizeCompact).toHaveStyle(`
+    line-height: var(--epods--sidebar-default-line-height-size);
+    height: var(--epods--sidebar-default-line-height-size);
+    color: var(--epods--color-red-400);
+  `);
+
+  });
 });
+
+describe('SidebarSplitItem with layout, props', () => {
+  beforeEach(() => {
+    jest.clearAllMocks();
+  });
+
+  const mockOnclick = jest.fn();
+
+  const baseProps = {
+    hasTooltip: true,
+    isCollapsible: true,
+    hasSubItems: false,
+    disabled: false,
+    className: 'nice-className',
+    customTooltip: 'Custom tooltip for item',
+    isactive: 'true',
+    icon: "account_balance",
+    id: "sidebar-item-1-item-trigger",
+    triggerType: 'click',
+    onClick: mockOnclick,
+    subItems: () => (
+      <div>
+        <SidebarGroup aria-label={'sub group'}>
+          <SidebarItem hasTooltip={false} isCollapsible={false} href="javascript:void(0)">
+            Non active sub item 1
+          </SidebarItem>
+          <SidebarItem hasTooltip={false} isCollapsible={false} href="javascript:void(0)">
+            Non active sub item 2
+          </SidebarItem>
+          <SidebarItem hasTooltip={false} isCollapsible={false} href="javascript:void(0)">
+            Non active sub item 3
+          </SidebarItem>
+        </SidebarGroup>
+      </div>
+    )
+  };
+
+  afterEach(() => {
+    jest.restoreAllMocks();
+    cleanup();
+  });
+
+  expect.extend(toHaveNoViolations);
+
+  test('has no a11y errors', async () => {
+    const SidebarSplitItemDefault = wrappedWithTheme(
+      <Sidebar>
+        <SidebarSplitItem>
+          Nice split item
+        </SidebarSplitItem>
+      </Sidebar>
+    );
+    const { container } = render(<SidebarSplitItemDefault />);
+    const results = await axe(container);
+    expect(results).toHaveNoViolations();
+  });
+
+  test('SidebarSplitItem renders by default props', async () => {
+    const SidebarSplitItemDefault = wrappedWithTheme(
+      <Sidebar>
+        <SidebarSplitItem {...baseProps} size='default'>
+          Nice split item
+        </SidebarSplitItem>
+      </Sidebar>
+    );
+
+    const { container, queryByText, getByLabelText, getByTestId, getByText } = render(<SidebarSplitItemDefault />);
+    const buttons = container.querySelectorAll('button[theme="toggle-phantom"]');
+    const buttonIcon = buttons[0];
+
+    fireEvent.click(buttonIcon);
+    expect(mockOnclick).toHaveBeenCalled();
+
+    expect(buttonIcon).toHaveStyle(`
+      text-align: left;
+      padding-right: 0;
+      padding-left: 0px;
+      justify-content: center;
+      width: 27px;
+      display: flex;
+      alignItems: stretch;
+      height: 100%;
+      font-size: var(--epods--sidebar-default-font-size);
+      line-height: var(--epods--sidebar-default-line-height-size);
+    `);
+
+    fireEvent.mouseEnter(buttonIcon);
+    await waitFor(() => {
+      expect(queryByText('Custom tooltip for item')).toBeInTheDocument();
+    });
+    fireEvent.mouseLeave(buttonIcon);
+    await waitFor(() => {
+      expect(queryByText('Custom tooltip for item')).not.toBeInTheDocument();
+    });
+
+    const buttonNext = getByLabelText('navigate next');
+    const wrapButtonNext = buttonNext.parentElement;
+    expect(wrapButtonNext).toHaveStyle(`
+      width: 16px;
+      display: flex;
+      align-items: stretch;
+      justify-content: center;
+      font-size: var(--epods--sidebar-default-font-size);
+      padding-top: var(--epods--sidebar-default-vertical-padding);
+      padding-bottom: var(--epods--sidebar-default-vertical-padding);
+      padding-right: var(--epods--sidebar-default-horizontal-padding);
+      padding-left: var(--epods--sidebar-default-horizontal-padding);
+    `);
+
+    const buttonCollapse = getByTestId('expand_area-icon').parentElement as Element | Node | Document | Window;
+    fireEvent.click(buttonCollapse);
+    await waitFor(() => {
+      expect(getByTestId('collapsed_area-icon')).toBeInTheDocument();
+      expect(wrapButtonNext).toHaveStyle(`
+        width: 16px;
+        display: flex;
+        align-items: stretch;
+        justify-content: center;
+      `);
+
+      const item = getByText('Nice split item');
+      expect(item).toBeInTheDocument();
+      expect(item).toHaveStyle(`
+        max-width: 115px;
+      `);
+
+      const buttons = container.querySelectorAll('button[theme="toggle-phantom"]');
+      const buttonIcon = buttons[0];
+      expect(buttonIcon).toHaveStyle(`
+        padding-left: 4.5px;
+        width: 100%;
+      `);
+    });
+
+    fireEvent.mouseEnter(buttonIcon);
+    await waitFor(() => {
+      expect(queryByText('Custom tooltip for item')).not.toBeInTheDocument();
+    });
+
+    const wrapperItem = buttonIcon.querySelector('div');
+    expect(wrapperItem).toHaveClass('sr-only');
+
+    const iconSizeDefault = buttonIcon.querySelector('i') as HTMLElement;
+    expect(iconSizeDefault.tagName).toBe('I');
+    expect(iconSizeDefault).toHaveStyle(`
+      line-height: var(--epods--sidebar-default-line-height-size);
+      height: var(--epods--sidebar-default-line-height-size);
+      color: var(--epods--color-red-400);
+      margin-right: var(--epods--space-inset-s);
+    `);
+
+    const wrapButtonIcon = buttonIcon.parentElement;
+    expect(wrapButtonIcon).toHaveStyle(`
+      display: flex;
+      align-items: stretch;
+      justify-content: flex-start;
+      overflow: hidden;
+      border-bottom: 1px solid var(--epods--color-border-light);
+      position: relative;
+      border-right-width: 3px;
+      border-right-color: var(--epods--color-bg-primary);
+      border-right-style: solid;
+    `);
+    expect(buttonIcon).toHaveAttribute('data-disabled', 'false');
+
+    fireEvent.mouseEnter(buttonNext);
+    await waitFor(() => {
+      expect(queryByText('Non active sub item 1')).not.toBeInTheDocument();
+    });
+
+    expect(buttonIcon).not.toBeDisabled();
+    expect(buttonNext).not.toBeDisabled();
+
+  });
+
+  test('Should be disabled and not render the tooltip when it is disabled', async () => {
+    const SidebarSplitItemProps = wrappedWithTheme(
+      <Sidebar>
+        <SidebarSplitItem {...baseProps} disabled={true} hasTooltip={false} isCollapsible={false} isactive='false'>
+          Nice split item
+        </SidebarSplitItem>
+      </Sidebar>
+    );
+    const { container, queryByText, getByLabelText } = render(<SidebarSplitItemProps />);
+    const buttonNext = getByLabelText('navigate next');
+    const wrapButtonNext = buttonNext.parentElement;
+    const buttons = container.querySelectorAll('button[theme="toggle-phantom"]');
+    const buttonIcon = buttons[0];
+    expect(buttonIcon).toBeDisabled();
+    expect(buttonNext).toBeDisabled();
+    const wrapperItem = buttonIcon.querySelector('div');
+    expect(wrapperItem).not.toHaveClass('sr-only');
+    expect(wrapperItem).toHaveStyle(`
+      border-right-width: undefined;
+      border-right-style: none;
+    `);
+    expect(wrapButtonNext).toHaveStyle(`
+      width: 19px;
+    `);
+
+    fireEvent.mouseEnter(buttonIcon);
+    await waitFor(() => {
+      expect(queryByText('Custom tooltip for item')).not.toBeInTheDocument();
+    });
+  });
+
+  test('Should render custom icon when is not a string', async () => {
+    const SidebarSplitItemProps = wrappedWithTheme(
+      <Sidebar>
+        <SidebarSplitItem {...baseProps} icon={<div data-testid='icon-custom-split'>I.S</div>}>
+          Nice split item
+        </SidebarSplitItem>
+      </Sidebar>
+    );
+    const { getByTestId, container } = render(<SidebarSplitItemProps />);
+    const wrapCustomIcon = getByTestId('icon-custom-split').parentElement;
+    const buttons = container.querySelectorAll('button[theme="toggle-phantom"]');
+    const buttonIcon = buttons[0];
+    expect(wrapCustomIcon).toHaveStyle(`
+      height: var(--epods--sidebar-default-line-height-size);
+      line-height: var(--epods--sidebar-default-line-height-size);
+    `);
+
+    fireEvent.click(buttonIcon);
+    await waitFor(() => {
+      const customIcon = getByTestId('icon-custom-split');
+      expect(customIcon).toBeInTheDocument();
+      const wrapCustomIcon = customIcon.parentElement;
+      expect(wrapCustomIcon).toHaveStyle(`
+        margin-right: var(--epods--space-inset-s);
+      `);
+    });
+  });
+
+  test('Should render correctly with size mini', async () => {
+    const SidebarSplitItemProps = wrappedWithTheme(
+      <Sidebar>
+        <SidebarSplitItem {...baseProps} size='mini'>
+          Nice split item
+        </SidebarSplitItem>
+      </Sidebar>
+    );
+    const { container, getByLabelText } = render(<SidebarSplitItemProps />);
+    const buttons = container.querySelectorAll('button[theme="toggle-phantom"]');
+    const buttonIcon = buttons[0];
+
+    expect(buttonIcon).toHaveStyle(`
+      width: 27px;
+      padding-left: 0px;
+    `);
+
+    const buttonNext = getByLabelText('navigate next');
+    const wrapButtonNext = buttonNext.parentElement;
+    expect(wrapButtonNext).toHaveStyle(`
+      width: 16px;
+    `);
+  });
+
+  test('Should render correctly with size compact', async () => {
+    const SidebarSplitItemProps = wrappedWithTheme(
+      <Sidebar>
+        <SidebarSplitItem {...baseProps} size='compact'>
+          Nice split item
+        </SidebarSplitItem>
+      </Sidebar>
+    );
+    const { container, getByLabelText } = render(<SidebarSplitItemProps />);
+    const buttons = container.querySelectorAll('button[theme="toggle-phantom"]');
+    const buttonIcon = buttons[0];
+
+    expect(buttonIcon).toHaveStyle(`
+      width: 27px;
+      padding-left: 0px;
+    `);
+
+    const buttonNext = getByLabelText('navigate next');
+    const wrapButtonNext = buttonNext.parentElement;
+    expect(wrapButtonNext).toHaveStyle(`
+      width: 16px;
+    `);
+  });
+
+  test('Should open popover subitems when click button next', async () => {
+    const SidebarSplitItemProps = wrappedWithTheme(
+      <Sidebar>
+        <SidebarSplitItem {...baseProps} hasSubitems triggertype='click'>
+          Nice split item
+        </SidebarSplitItem>
+      </Sidebar>
+    );
+    const { getByText, getByLabelText } = render(<SidebarSplitItemProps />);
+    const buttonNext = getByLabelText('navigate next');
+
+    fireEvent.click(buttonNext);
+    await waitFor(() => {
+      expect(getByText('Non active sub item 1')).toBeInTheDocument();
+    })
+  });
+});
+

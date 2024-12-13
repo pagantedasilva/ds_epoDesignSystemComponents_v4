@@ -1,7 +1,9 @@
 export { Badge } from './Badge';
 export { Button } from './Button';
+export { Card } from './Card';
 export { Checkbox } from './Checkbox';
 export { Dialog } from './Dialog';
+export { FormControl } from './FormControl';
 export { Snackbar } from './Snackbar';
 export { Panel } from './Panel';
 export { Popover } from './Popover';
@@ -9,5 +11,7 @@ export { Radio } from './Radio';
 export { RadioGroup } from './Radio-group';
 export { SocialMediaIcons } from './SocialMediaIcons';
 export { Tag } from './Tag';
-export { Toggle } from './Toggle';
+export { Switch } from './Switch';
 export { Tooltip } from './Tooltip';
+export { WebAppsHeader } from './WebAppsHeader';
+export { WebAppsNavigation } from './WebAppsNavigation';

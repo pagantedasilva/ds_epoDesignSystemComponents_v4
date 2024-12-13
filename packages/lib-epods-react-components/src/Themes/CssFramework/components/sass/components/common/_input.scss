@@ -77,6 +77,9 @@
 	--epods--input-shadow-focused-warning: 0 0 0 2px  var(--epods--color-border-focus);
 	--epods--input-shadow-focused-positive: 0 0 0 2px  var(--epods--color-border-focus);
 
+	//Datepicker Input	
+	--epods--datepicker-icon-color: var(--epods--color-text-primary);
+
 }
 
 [data-baseweb='phone-input'] {

@@ -4,12 +4,11 @@ import React, { createContext, ReactNode, useContext, useEffect, useMemo, useSta
 import { axe, toHaveNoViolations } from 'jest-axe';
 
 import { useStyletron } from '@epo/epods-react-components/lib/Themes';
-import { CardTitleSubcomponent } from '../../CardSubcomponents/Title';
-import { DropdownSelectorOptionObject } from '../../DropdownSelector/types';
 import { CorporateHeader } from '..';
 import { wrappedWithTheme } from '../../../Utilities/test/test-utils';
-import { ContentCard, ContentCardContent } from '../../ContentCard/index';
+import { Card } from '../../Card';
 import { DropdownSelector, DropdownSelectorOption } from '../../DropdownSelector/index';
+import { DropdownSelectorOptionObject } from '../../DropdownSelector/types';
 import { CorporateHeaderNavigationItemLvl1 } from '../logics/NavigationItemLvl1/index';
 import { CorporateHeaderNavigationItemLvl2 } from '../logics/NavigationItemLvl2/index';
 import { CorporateHeaderNavigationItemLvl2Left } from '../logics/NavigationItemLvl2Left/index';
@@ -40,11 +39,11 @@ describe('CorporateHeader component', () => {
 
   const renderContentCards = () =>
     cardData.map((data, index) => (
-      <ContentCard key={index}>
-        <ContentCardContent>
-          <CardTitleSubcomponent>{data.title}</CardTitleSubcomponent>
-        </ContentCardContent>
-      </ContentCard>
+      <Card shadow={false} key={index}>
+        <div className="mt-m d-flex flex-column gap-xs">
+          <h5 className="my-0">{data.title}</h5>
+        </div>
+      </Card>
     ));
 
   const tabSection = (

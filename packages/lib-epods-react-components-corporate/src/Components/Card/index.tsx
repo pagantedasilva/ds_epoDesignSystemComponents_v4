@@ -1,11 +1,12 @@
 import React from 'react';
-import { useStyletron } from '../../Themes';
+import { StyleObject, useStyletron } from '../../Themes';
 
 export type CardProps = {
   border?: 'default' | 'light' | 'none';
   shadow?: boolean;
   background?: 'default' | 'transparent' | 'primary' | 'secondary' | 'neutral';
   borderRounded?: boolean;
+  noPadding?: boolean;
 };
 
 export const Card = React.forwardRef((props: any, ref) => {
@@ -16,6 +17,7 @@ export const Card = React.forwardRef((props: any, ref) => {
     borderRounded = true,
     shadow = true,
     background = 'default',
+    noPadding = false,
     ...rest
   } = props;
   const [css] = useStyletron();
@@ -49,10 +51,10 @@ export const Card = React.forwardRef((props: any, ref) => {
       ref={ref}
       className={`${className || ''} ${css({
         ..._shadow,
-        paddingTop: 'var(--epods--space-inset-s2)',
-        paddingLeft: 'var(--epods--space-inset-m1)',
-        paddingRight: 'var(--epods--space-inset-m1)',
-        paddingBottom: 'var(--epods--space-inset-m)',
+        paddingTop: noPadding ? '0' : 'var(--epods--space-inset-s2)',
+        paddingLeft: noPadding ? '0' : 'var(--epods--space-inset-m1)',
+        paddingRight: noPadding ? '0' : 'var(--epods--space-inset-m1)',
+        paddingBottom: noPadding ? '0' : 'var(--epods--space-inset-m)',
         overflow: 'hidden',
       })} ${_border} ${_rounded} ${_background}`}
     >
@@ -60,3 +62,22 @@ export const Card = React.forwardRef((props: any, ref) => {
     </div>
   );
 });
+
+export const CardImage = (props) => {
+  const [css] = useStyletron();
+  const { className, children, url, fullHeight, ...rest } = props;
+  const _url = url ? 'url("' + url + '")' : undefined;
+  const _background = props.noImage
+    ? ({ position: 'relative' } as StyleObject)
+    : ({
+        height: fullHeight ? 'var(--epods-contentcard-overlay-height)' : '220px',
+        backgroundImage: _url,
+        backgroundColor: '#E9EEF1',
+        backgroundRepeat: 'no-repeat',
+        backgroundSize: 'cover',
+        backgroundPositionY: '25%',
+        backgroundPositionX: '50%',
+        position: 'relative',
+      } as StyleObject);
+  return <div className={`${className} mx-n-m1 mt-n-s2 ${css(_background)}`}>{children}</div>;
+};

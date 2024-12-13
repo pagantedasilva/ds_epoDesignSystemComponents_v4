@@ -17,6 +17,7 @@ import '@epo/epods-react-components/lib/CSS/color-palette.min.css'; // root
 import '../src/Themes/CssFramework/color-palette/sass/main.scss'; // root
 import '@epo/epods-react-components/lib/CSS/sizing.min.css'; // root
 import '../src/Themes/CssFramework/sizing/sass/main.scss'; // root
+import '../src/Themes/CssFramework/typography/sass/main.scss'; // root
 
 // CSS FONTS AND ICON
 import '@epo/epods-react-components/lib/CSS/fontface-neutral.min.css';
@@ -158,7 +159,7 @@ export const decorators = [
               </ThemeSwitcherPG>
             </div>
           ) : (
-            <div class="corpora te-theme">
+            <div className="corporate-theme">
               <Story style={{ height: '100%' }} />
             </div>
           )}

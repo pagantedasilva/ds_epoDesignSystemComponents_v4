@@ -11,7 +11,7 @@ export const View = (props: IBadgeProps & { rootRef }) => {
 
   const [css] = useStyletron();
   const classNames = className
-    ? css(BadgeStyles(theme, disabled, determinateSize, { ...rest, backgroundColor })) + ' ' + className
+    ? className + ' ' + css(BadgeStyles(theme, disabled, determinateSize, { ...rest, backgroundColor }))
     : css(BadgeStyles(theme, disabled, determinateSize, { ...rest, backgroundColor }));
 
   return (
@@ -22,7 +22,13 @@ export const View = (props: IBadgeProps & { rootRef }) => {
 };
 
 export const NotificationBadge = (props: IBadgeProps & { rootRef }) => {
-  const { rootRef, className, size = 'default', tooltipPlacement = 'auto', backgroundColor } = props;
+  const {
+    rootRef,
+    className,
+    size = 'default',
+    tooltipPlacement = 'auto',
+    backgroundColor = 'var(--epods--color-bg-badge-blue)',
+  } = props;
   const [css] = useStyletron();
 
   const classNames = className

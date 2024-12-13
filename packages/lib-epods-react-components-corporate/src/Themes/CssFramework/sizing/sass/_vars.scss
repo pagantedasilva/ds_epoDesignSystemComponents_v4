@@ -11,9 +11,14 @@
   --epods--font-size-h5: 16px;
   --epods--font-size-h6: 14px;
   --epods--font-size-link: 16px;
+  --epods--font-size-lead: 20px;
   --epods--font-size-c5: 16px;
-  --epods--font-size-c5s: 14px;
-  --epods--font-size-c6: 12px;
+  --epods--font-size-small: 14px;
+  --epods--font-size-c5s: var(--epods--font-size-small);
+  --epods--font-size-tiny: 12px;
+  --epods--font-size-c6: var(--epods--font-size-tiny);
+  --epods--font-size-list: 16px;
+  --epods--font-size-card: 14px;
 
   /***/
   /* Line height Typography */
@@ -21,14 +26,39 @@
   --epods--line-height-p: 24px;
   --epods--line-height-h1: 34px;
   --epods--line-height-h2: 28px;
-  --epods--line-height-h3: 26px;
+  --epods--line-height-h3: 28px;
   --epods--line-height-h4: 24px;
   --epods--line-height-h5: 24px;
   --epods--line-height-h6: 20px;
   --epods--line-height-link: 24px;
+  --epods--line-height-lead: 28px;
   --epods--line-height-c5: 22px;
+  --epods--line-height-small: 20px;
   --epods--line-height-c5s: 20px;
+  --epods--line-height-tiny: 18px;
   --epods--line-height-c6: 18px;
+  --epods--line-height-list: 24px;
+  --epods--line-height-card: 24px;
+
+  /***/
+  /* Margin bottom */
+  /* ------------------------- */
+  --epods--margin-bottom-p: 24px;
+  --epods--margin-bottom-h1: 24px;
+  --epods--margin-bottom-h2: 16px;
+  --epods--margin-bottom-h3: 12px;
+  --epods--margin-bottom-h4: 12px;
+  --epods--margin-bottom-h5: 8px;
+  --epods--margin-bottom-h6: 4px;
+  --epods--margin-bottom-link: 24px;
+  --epods--margin-bottom-lead: 24px;
+  --epods--margin-bottom-c5: 22px;
+  --epods--margin-bottom-small: 20px;
+  --epods--margin-bottom-c5s: 20px;
+  --epods--margin-bottom-tiny: 20px;
+  --epods--margin-bottom-c6: 18px;
+  --epods--margin-bottom-list: 8px;
+  --epods--margin-bottom-card: 8px;
 
   @media screen and (min-width: $tablet-landscape-lg) {
     /***/
@@ -45,7 +75,13 @@
     --epods--line-height-h1: 60px;
     --epods--line-height-h2: 38px;
     --epods--line-height-h3: 32px;
-    --epods--line-height-h4: 24px;
+
+    /***/
+    /* Margin bottom */
+    /* ------------------------- */
+    --epods--margin-bottom-h1: 48px;
+    --epods--margin-bottom-h2: 24px;
+    --epods--margin-bottom-h3: 16px;
   }
 
   /**/
@@ -108,7 +144,7 @@
   /* ------------------------- */
   --epods--space-inset-negative-xxxs: -2px;
   --epods--space-inset-negative-xxs: -4px;
-  --epods--space-inset-negative-xs: -8px;
+  --epods--space-inset-negative-xs: -7px;
   --epods--space-inset-negative-xs2: -8px;
   --epods--space-inset-negative-s: -12px;
   --epods--space-inset-negative-s2: -12px;

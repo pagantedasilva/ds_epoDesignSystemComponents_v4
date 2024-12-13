@@ -1,26 +1,25 @@
 import { styled, StyleObject, StyletronComponent } from 'styletron-react';
-import { Theme } from '../../Themes/themeProvider/ThemeProvider';
 import { borderColor, borderRadius, borderStyle, borderWidth } from '../../Utilities/utils/Theming';
 
 export const MonthYearSelectIconContainer: StyletronComponent<any, any> = styled('div', {
   height: '20px',
 });
 
-export const MonthContainerStyles = ($thwmw: typeof Theme): StyleObject => {
+export const MonthContainerStyles = (): StyleObject => {
   return {
     margin: 'var(--epods--space-inset-negative-s2)',
     gap: '0px',
   };
 };
 
-export const WeekdayHeaderStyles = ($theme: typeof Theme): StyleObject => {
+export const WeekdayHeaderStyles = (): StyleObject => {
   return {
     color: 'var(--epods--color-text-primary)',
     fontSize: 'var(--epods--font-size-p)',
     fontFamily: 'var(--epods--font-base)',
-    width: $theme.calendar.dayWidth,
+    width: 'var(--epods--calendar-day-width)',
     height: 'var(--epods--line-height-p)',
-    marginBottom: $theme.calendar.weekPaddingBottom,
+    marginBottom: 'var(--epods--calendar-week-padding-bottom)',
     paddingTop: '0',
     paddingBottom: '0',
     lineHeight: 'var(--epods--line-height-p)',
@@ -31,15 +30,7 @@ export const WeekdayHeaderStyles = ($theme: typeof Theme): StyleObject => {
 const getDisabledColorIfNeedIt = (disabled: boolean) =>
   disabled ? 'var(--epods--color-text-disabled)' : 'var(--epods--color-text-primary)';
 
-export const DayStyles = ({
-  $theme,
-  $isHighlighted,
-  $selected,
-  $isHovered,
-  $outsideMonth,
-  $date,
-  $disabled,
-}): StyleObject => {
+export const DayStyles = ({ $isHighlighted, $selected, $isHovered, $outsideMonth, $date, $disabled }): StyleObject => {
   const today = new Date(new Date().setHours(0, 0, 0, 0)).toISOString();
   const isToday = $date.toISOString() === today;
 
@@ -76,25 +67,25 @@ export const DayStyles = ({
     backgroundColor: 'var(--epods--color-bg-visited)',
   };
   return {
-    width: $theme.calendar.dayWidth,
-    height: $theme.calendar.dayHeight,
-    lineHeight: $theme.calendar.dayHeight,
+    width: 'var(--epods--calendar-day-width)',
+    height: 'var(--epods--calendar-day-height)',
+    lineHeight: 'var(--epods--calendar-day-height)',
     fontSize: 'var(--epods--font-size-p)',
     paddingBottom: '0',
     paddingTop: '0',
-    marginTop: $theme.calendar.marginTop,
-    marginBottom: $theme.calendar.marginBottom,
+    marginTop: 'var(--epods--calendar-day-margin-top)',
+    marginBottom: 'var(--epods--calendar-day-margin-bottom)',
     fontFamily: 'var(--epods--font-base)',
     color: $selected ? 'var(--epods--color-text-inverted)' : getDisabledColorIfNeedIt($disabled),
     ':before': {
-      height: $theme.calendar.dayHeight,
+      height: 'var(--epods--calendar-day-height)',
       top: 0,
       ...rangeBackgroundColor,
     },
     ':after': {
       ...borderRadius('var(--epods--border-radius)'),
-      width: $theme.calendar.dayWidth,
-      height: $theme.calendar.dayHeight,
+      width: 'var(--epods--calendar-day-width)',
+      height: 'var(--epods--calendar-day-height)',
       top: 0,
       left: 0,
       boxShadow: 'none',
@@ -121,23 +112,23 @@ export const DayStyles = ({
   };
 };
 
-export const DatePickerSpacingGlobal = (theme: typeof Theme): StyleObject => {
+export const DatePickerSpacingGlobal = (): StyleObject => {
   return {
-    paddingLeft: theme.calendar.containerPaddingHorizontal,
-    paddingRight: theme.calendar.containerPaddingHorizontal,
-    paddingTop: theme.calendar.containerPaddingTop,
-    paddingBottom: theme.calendar.containerPaddingBottom,
+    paddingLeft: 'var(--epods--calendar-container-padding-horizontal)',
+    paddingRight: 'var(--epods--calendar-container-padding-horizontal)',
+    paddingTop: 'var(--epods--calendar-container-padding-top)',
+    paddingBottom: 'var(--epods--calendar-container-padding-bottom)',
     margin: '0px',
     padding: '12px 7px',
   };
 };
 
-export const DatePickerSpacingMonthSelector = (theme: typeof Theme): StyleObject => {
+export const DatePickerSpacingMonthSelector = (): StyleObject => {
   return {
     paddingLeft: 'var(--epods--space-inset-m)',
     paddingRight: 'var(--epods--space-inset-m)',
-    paddingTop: theme.calendar.containerPaddingTop,
-    paddingBottom: theme.calendar.containerPaddingBottom,
+    paddingTop: 'var(--epods--calendar-container-padding-top)',
+    paddingBottom: 'var(--epods--calendar-container-padding-bottom)',
     backgroundColor: 'var(--epods--color-bg-heading)',
     width: '100%',
   };

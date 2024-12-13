@@ -26,7 +26,6 @@ export const dropdownStatusStyle = (
   $positive: boolean,
   $isFocused: boolean,
   $disabled: boolean,
-  $theme: any,
   readOnly: any
 ) => {
   const focusCrtl = $isFocused
@@ -117,7 +116,7 @@ export const defaultPaddingContainerStyles = {
 };
 
 // dropdownPaddingComboStyles
-export const valueContainerPaddingStyles = ($theme: any, props: IDummyProps) => {
+export const valueContainerPaddingStyles = (props: IDummyProps) => {
   const _size = props.size || 'default';
   return {
     minHeight: 'var(--epods--dropdown-' + _size + '-height)',
@@ -251,7 +250,7 @@ export const tagOverrideDropdown = (props: any) => {
             'aria-label': 'tag',
             'data-epo': 'epo-dropdown-tag-override',
           },
-          style: ({ $theme, $disabled }: any) => {
+          style: ({ $disabled }: any) => {
             return {
               paddingRight: $disabled ? '8px' : '0',
               paddingLeft: '8px',
@@ -293,7 +292,7 @@ export const tagOverrideDropdown = (props: any) => {
             'aria-hidden': 'false',
             'aria-label': 'Remove',
           },
-          style: ({ $theme, $disabled }: any) => {
+          style: ({ $disabled }: any) => {
             return {
               display: $disabled ? 'none' : 'inherit',
               borderBottomLeftRadius: '0',

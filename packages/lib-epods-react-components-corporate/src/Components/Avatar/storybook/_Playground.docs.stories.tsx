@@ -7,15 +7,12 @@ export default {
   title: 'Information/Avatar',
   component: Avatar,
   argTypes: argTypes,
-  args: {
-    story: 'prod',
-  },
 };
 
-export const PlaygroundLite = ({ name = 'Florinel Maierean', ...args }: AvatarProps) => {
+export const PlaygroundLite = ({ name, size, icon = false, ...args }: AvatarProps) => {
   return (
     <div className="p-m d-flex align-items-center">
-      <Avatar {...args} name={name}></Avatar>
+      <Avatar {...args} name={name} size={size} icon={icon} />
       <span className="ml-s">{name}</span>
     </div>
   );

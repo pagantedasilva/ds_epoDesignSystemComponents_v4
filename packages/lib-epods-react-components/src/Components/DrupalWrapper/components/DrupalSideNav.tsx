@@ -1,8 +1,8 @@
-import React, { SyntheticEvent, useCallback, useEffect, useMemo, useState } from 'react';
+import React, { memo, SyntheticEvent, useCallback, useEffect, useMemo, useState } from 'react';
 import { ArrowDirection, FocusManager } from '../../../Lib/FocusManager';
 import { useStyletron } from '../../../Themes';
 import { Button } from '../../Button';
-import { ACTIVE_LINK, NO_BORDER, SIDEBAR_BASE_STYLES } from '../const';
+import { ACTIVE_LINK, NO_BORDER, NO_OVERFLOW, SIDEBAR_BASE_STYLES } from '../styles';
 import { SideNavItem, TSideNavigation } from '../types';
 import { SidebarItem } from './SidebarItem';
 
@@ -53,51 +53,80 @@ export const DrupalSideNav = ({ sideNavigation, root }: { sideNavigation: TSideN
     [activeItemId]
   );
 
-  useEffect(() => {
-    const activePath = findActiveItemPath(navigationItems);
+  const activePath = useMemo(() => findActiveItemPath(navigationItems), [navigationItems, findActiveItemPath]);
+
+  const handleMenuDisplay = useCallback(() => {
     if (activePath) {
       // Navigation only can have two levels for now (root and children)
-      activePath.length > 1 ? displayNestedMenu(activePath[0]) : displayRootMenu();
+      const isInnerMenu = activePath.length > 1;
+      if (isInnerMenu !== isNestedItem) {
+        isInnerMenu ? displayNestedMenu(activePath[0]) : displayRootMenu();
+      }
     }
-  }, [navigationItems, findActiveItemPath, displayNestedMenu]);
+  }, [activePath, isNestedItem, displayNestedMenu, displayRootMenu]);
 
-  const SidebarItems = useCallback(
-    () => (
+  useEffect(() => {
+    handleMenuDisplay();
+  }, [activePath]);
+
+  const SidebarItems = useCallback(() => {
+    return (
       <>
-        {items.map((item: SideNavItem, index: number) => {
-          const displayRoot = isNestedItem && index === 0;
-          return (
-            <li
-              key={item.id}
-              className={item.id === activeItemId ? css({ ...ACTIVE_LINK, padding: 0, margin: 0 }) : 'm-0 p-0'}
-            >
-              {displayRoot && (
-                <div className={css(SIDEBAR_BASE_STYLES)}>
-                  <Button
-                    iconBefore="keyboard_arrow_left"
-                    shape="pill"
-                    theme="secondary"
-                    aria-label="Back to root menu"
-                    overrides={{
-                      BaseButton: {
-                        style: () => ({
-                          ...NO_BORDER,
-                          backgroundColor: '#D9DDE3',
-                        }),
-                      },
-                    }}
-                    onClick={displayRootMenu}
-                  />
-                  <p className="m-0 pl-s">{root}</p>
-                </div>
-              )}
-              <SidebarItem item={item} onClickNextLevel={() => displayNestedMenu(index)} />
-            </li>
-          );
-        })}
+        {items.map((item: SideNavItem, index: number) => (
+          <MemoizedSidebarItem
+            key={item.id}
+            item={item}
+            isActive={item.id === activeItemId}
+            displayRoot={isNestedItem && index === 0}
+            onClickNextLevel={() => displayNestedMenu(index)}
+          />
+        ))}
       </>
-    ),
-    [items, isNestedItem, activeItemId, root, displayRootMenu, displayNestedMenu]
+    );
+  }, [items, isNestedItem, activeItemId, displayNestedMenu]);
+
+  const MemoizedSidebarItem = memo(
+    ({
+      item,
+      isActive,
+      displayRoot,
+      onClickNextLevel,
+    }: {
+      item: SideNavItem;
+      isActive: boolean;
+      displayRoot: boolean;
+      onClickNextLevel: () => void;
+    }) => {
+      return (
+        <>
+          <li className={`m-0 p-0 ${css({ ...NO_OVERFLOW })}`}>
+            {displayRoot && (
+              <div className={css(SIDEBAR_BASE_STYLES)}>
+                <Button
+                  iconBefore="keyboard_arrow_left"
+                  shape="pill"
+                  theme="secondary"
+                  aria-label="Back to root menu"
+                  overrides={{
+                    BaseButton: {
+                      style: () => ({
+                        ...NO_BORDER,
+                        backgroundColor: '#D9DDE3',
+                      }),
+                    },
+                  }}
+                  onClick={displayRootMenu}
+                />
+                <p className="m-0 pl-s">{root}</p>
+              </div>
+            )}
+          </li>
+          <li key={item.id} className={`m-0 p-0 ${css({ ...NO_OVERFLOW })} ${isActive ? css({ ...ACTIVE_LINK }) : ''}`}>
+            <SidebarItem item={item} onClickNextLevel={onClickNextLevel} />
+          </li>
+        </>
+      );
+    }
   );
 
   return (

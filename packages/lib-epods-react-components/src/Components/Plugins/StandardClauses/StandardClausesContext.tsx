@@ -1,13 +1,15 @@
-import { InputOverrides } from 'baseui/input';
-import React, { useState } from 'react';
+import DOMPurify from 'dompurify';
+import React, { useMemo, useState } from 'react';
+import meta from '../../../meta-data.json';
 import { useStyletron } from '../../../Themes';
 import { Button } from '../../Button';
 import { DialogFooter } from '../../Dialog';
 import { Input } from '../../Input';
 import { StatefulPanel } from '../../Panel';
 import { RadioGroup } from '../../Radio-group';
-import { Textarea } from '../../Textarea';
+import { mimicTextArea } from './styles';
 import { StandardClauseItems, StandardClausesContentProps } from './types';
+import { useClauseSearch } from './useClauseSearch';
 
 export const StandardClausesContent = ({
   handleClose,
@@ -16,38 +18,21 @@ export const StandardClausesContent = ({
 }: StandardClausesContentProps) => {
   const [value, setValue] = useState('');
 
-  const [searchText, setSearchText] = useState<string>('');
   const [selected, setSelected] = useState<StandardClauseItems>();
-
-  const [standardClauses, setStandardClauses] = useState(standardCausesData);
+  const { searchText, filteredClauses, handleSearch } = useClauseSearch(standardCausesData);
   const [css] = useStyletron();
 
+  const sanitizedText = useMemo(
+    () => DOMPurify.sanitize(selected?.description || '', { USE_PROFILES: { html: true } }),
+    [selected?.description]
+  );
+
   const handleSaveText = () => {
-    handleSave(selected?.description || '', selected);
-  };
-
-  const handleChangeSearchInput = (input) => {
-    const subStr = input.target.value;
-
-    setSearchText(input.target.value || '');
-
-    if (!subStr.length) {
-      setStandardClauses(standardCausesData);
-      return;
-    }
-
-    const sc = standardCausesData.filter((item) => {
-      const values = item.clauses.filter((row) => {
-        return row.title.toLowerCase().includes(subStr);
-      });
-      return !!values.length;
-    });
-
-    setStandardClauses([...sc]);
+    handleSave(sanitizedText, selected);
   };
 
   const radioHandler = (e, index) => {
-    const selectedClause = standardClauses[index].clauses.filter((clause) => clause.id === e.target.value)[0];
+    const selectedClause = filteredClauses[index].clauses.filter((clause) => clause.id === e.target.value)[0];
     setSelected(selectedClause);
     setValue(e.target.value);
   };
@@ -60,7 +45,9 @@ export const StandardClausesContent = ({
             id="standard-clause-search-input"
             aria-label="Search standard clauses"
             placeholder={'Search standard clauses'}
-            onChange={handleChangeSearchInput}
+            onChange={(e) => {
+              handleSearch(e.target.value);
+            }}
             tabIndex={0}
             value={searchText}
             iconBefore="search"
@@ -75,7 +62,7 @@ export const StandardClausesContent = ({
           }
           data-testid="epods-sc-accordion"
         >
-          {standardClauses.map((item, index) => {
+          {filteredClauses.map((item, index) => {
             return (
               <div key={item.name}>
                 <StatefulPanel
@@ -106,20 +93,13 @@ export const StandardClausesContent = ({
             );
           })}
         </div>
-        <Textarea
-          readOnly
-          value={selected?.description}
-          aria-label="Selected standard clause"
-          overrides={
-            {
-              Root: {
-                style: {
-                  flexGrow: 1,
-                },
-              },
-            } as InputOverrides
-          }
-        />
+        <div
+          data-epo={`epo-textarea-${meta.version}`}
+          style={mimicTextArea}
+          dangerouslySetInnerHTML={{
+            __html: sanitizedText,
+          }}
+        ></div>
         <DialogFooter id="standard-clause-dialog">
           <div>
             <Button className="mr-s" onClick={handleClose} theme="secondary">

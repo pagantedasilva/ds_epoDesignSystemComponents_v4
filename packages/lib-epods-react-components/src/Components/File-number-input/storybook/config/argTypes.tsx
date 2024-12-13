@@ -69,6 +69,31 @@ export const argTypes = {
       options: ['mini', 'compact', 'default'],
     },
   },
+  inputWidth: {
+    description: 'Defines custom width of the input container',
+    defaultValue: undefined,
+    name: (
+      <>
+        <h5 className="m-0 mb-xs">Input width</h5>
+      </>
+    ),
+    table: {
+      category: 'Layout',
+      disable: false,
+      type: {
+        summary: 'String',
+      },
+      defaultValue: {
+        summary: 'default',
+      },
+    },
+    type: {
+      required: false,
+    },
+    control: {
+      type: 'string',
+    },
+  },
   dossiers: {
     description: 'List of items',
     defaultValue: ['EP15168899', 'EP06804383', 'EP20177698', '133166451', 'EP16188638', '15168899'],

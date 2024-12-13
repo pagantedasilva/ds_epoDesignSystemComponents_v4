@@ -47,7 +47,7 @@ export const CookiesInfoLink = React.forwardRef<HTMLDivElement, CookieLayerLinkP
   const [css] = useStyletron();
   return (
     <div ref={ref}>
-      <Link className={css(cookiesInfoLink)} href={linkAddress} size="normal">
+      <Link className={css(cookiesInfoLink)} href={linkAddress}>
         {children}
       </Link>
     </div>

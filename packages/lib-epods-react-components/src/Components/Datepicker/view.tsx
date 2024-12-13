@@ -1,6 +1,6 @@
 /* eslint-disable @typescript-eslint/no-unused-vars */
 import { mergeOverrides } from 'baseui';
-import { Datepicker as DatePicker, ORIENTATION } from 'baseui/datepicker';
+import { Datepicker as DatePicker } from 'baseui/datepicker';
 import { enGB } from 'date-fns/locale';
 import React from 'react';
 import { withPermissionsProps } from '../../Utilities/hoc';
@@ -23,8 +23,12 @@ export const View = React.forwardRef((props: EpoType, ref: any) => {
     password,
     placeholder,
     orientation,
+    icon = 'calendar_today',
+    iconPosition = 'before',
+    range = false,
     ...rest
   } = props;
+
   const HTMLAttrs = getHTMLAttributes(props);
   let InputOverrides = { ...overrides?.Input };
   let localOverrides = overrides;
@@ -53,8 +57,8 @@ export const View = React.forwardRef((props: EpoType, ref: any) => {
         value={value}
         clearable={!!(clearable && value)}
         disabled={readOnly ? true : disabled}
+        range={range}
       />
-      {formatString}
     </>
   );
 });

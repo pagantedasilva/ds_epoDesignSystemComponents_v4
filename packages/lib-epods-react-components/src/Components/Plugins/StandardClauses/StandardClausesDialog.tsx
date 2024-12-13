@@ -1,9 +1,10 @@
-import React, { useCallback, useRef } from 'react';
+import React, { FC, useCallback, useRef } from 'react';
 import { Dialog } from '../../Dialog';
 import { StandardClausesContent } from './StandardClausesContext';
 import { StandardClauseItems, StandardClausesDialogProps } from './types';
+import { dialogStyles } from './styles';
 
-export const StandardClausesDialog: React.FC<StandardClausesDialogProps> = ({
+export const StandardClausesDialog: FC<StandardClausesDialogProps> = ({
   openModal,
   handleClose,
   handleSave,
@@ -26,12 +27,12 @@ export const StandardClausesDialog: React.FC<StandardClausesDialogProps> = ({
         data-testid="epods-standard-clauses-dialog"
         isOpen={openModal}
         onClose={handleClose}
-        mountNode={mountNode || spanRef.current as any}
+        mountNode={mountNode || (spanRef.current as any)}
         hideHeader
         overrides={{
           Dialog: {
             style: () => {
-              return { height: '85vh', overflow: 'auto', minHeight: 'fit-content', margin: '8px' };
+              return dialogStyles;
             },
           },
         }}
@@ -42,7 +43,7 @@ export const StandardClausesDialog: React.FC<StandardClausesDialogProps> = ({
           standardCausesData={standardCauses}
         />
       </Dialog>
-      <span ref={spanRef}/>
+      <span ref={spanRef} />
     </>
   );
 };

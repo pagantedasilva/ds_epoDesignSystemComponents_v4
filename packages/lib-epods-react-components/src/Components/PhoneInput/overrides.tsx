@@ -16,8 +16,8 @@ export const overrides = ({
   flagOverrides,
 }: IOvveridesProps) => {
   const InputOverrides = IOverrides
-    ? mergeOverrides(overridesInput(props as any, dataProps, dataAria, noDataAriaProps), IOverrides?.props?.overrides)
-    : overridesInput(props as any, dataProps, dataAria, noDataAriaProps);
+    ? mergeOverrides(overridesInput(props as any, noDataAriaProps), IOverrides?.props?.overrides)
+    : overridesInput(props as any, noDataAriaProps);
 
   return {
     Input: {

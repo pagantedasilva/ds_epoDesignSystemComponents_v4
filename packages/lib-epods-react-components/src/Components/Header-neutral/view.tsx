@@ -20,6 +20,7 @@ export const View = (props: IDummyProps) => {
     backgroundColor = 'var(--epods--color-bg)',
     size = 'default',
     toggleSidebar,
+    sidebarState,
     sidebarToggleClassName,
     onClickSidebarToggle,
     productLogo,
@@ -131,7 +132,8 @@ export const View = (props: IDummyProps) => {
             <SidebarToggle
               sidebarToggleClassName={sidebarToggleClassName}
               size={size}
-              onClickSidebarToggle={onClickSidebarToggle}
+              onClickSidebarToggle={(state) => onClickSidebarToggle && onClickSidebarToggle(state)}
+              sidebarState={isHeaderSideCanvasOpen}
             />
           )}
           {productLogo && (
@@ -145,15 +147,17 @@ export const View = (props: IDummyProps) => {
             />
           )}
           {productName && (
-            <div
-              className={css({
+            <h1
+              className={'h3 ' + css({
                 display: 'var(--epods--header-product-name-display)',
                 paddingRight: 'var(--epods--space-inset-s2)',
                 width: 'max-content',
+                // fontFamily: 'inherit',
+                // fontWeight: 'var(--epods--text-h3-font-weight)'
               })}
             >
               {productName}
-            </div>
+            </h1>
           )}
           <HeaderDivider hasLeftSpacing={false} />
         </div>
@@ -185,7 +189,7 @@ export const View = (props: IDummyProps) => {
             activeSideCanvas={activeSideCanvas}
           />
         </div>
-      </HeaderContainer>
+      </HeaderContainer >
       <SideCanvas
         ref={ref}
         className={css({ zIndex: '1 !important', padding: '200px' })}

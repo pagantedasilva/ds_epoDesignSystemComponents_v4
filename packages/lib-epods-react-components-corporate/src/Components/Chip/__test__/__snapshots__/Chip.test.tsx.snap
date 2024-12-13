@@ -1,0 +1,14 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`Chip Component Tests has snapshot render successfully 1`] = `
+<div>
+  <span
+    class="  "
+    data-epo="epo-badge-40x"
+  >
+    <div>
+      This is a div to test snapshots of the Chip component.
+    </div>
+  </span>
+</div>
+`;

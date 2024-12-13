@@ -21,12 +21,11 @@ export const CloseIcon = ({ style = {}, role = 'button', tabIndex = 0, size = 'd
 
 export interface CloseIconComponentProps {
   onClick?: any;
-  onHover?: any;
   onKeyPress?: any;
   style?: StyleObject;
   role?: 'button';
   placement?: 'bottom' | 'left';
-  tabIndex?: 0;
+  tabIndex?: number;
   $clearable?: any;
   $creatable?: any;
   $isLoading?: any;
@@ -51,7 +50,7 @@ export interface CloseIconComponentProps {
 }
 
 const CloseIconWrapper = React.forwardRef(
-  ({ onClick, tooltipContent, onKeyPress, ...rest }: any, ref: ForwardedRef<HTMLSpanElement>) => {
+  ({ onClick, tooltipContent, onKeyPress, tabIndex = 0, ...rest }: any, ref: ForwardedRef<HTMLSpanElement>) => {
     const [css] = useStyletron();
 
     const onKeyPressLocal = (e: any) => {
@@ -70,7 +69,7 @@ const CloseIconWrapper = React.forwardRef(
       <span
         ref={ref}
         role="button"
-        tabIndex={0}
+        tabIndex={tabIndex}
         onClick={onClick}
         onKeyPress={onKeyPressLocal}
         aria-label={tooltipContent}
@@ -89,10 +88,8 @@ const CloseIconWrapper = React.forwardRef(
 );
 
 export const CloseIconComponent: React.FC<CloseIconComponentProps> = (props: CloseIconComponentProps) => {
-  // TODO: REVIEW 'onHover' (Warning: Unknown event handler property `onHover`. It will be ignored.)
   const {
     onClick,
-    onHover,
     onKeyPress,
     style = {},
     role,
@@ -140,7 +137,13 @@ export const CloseIconComponent: React.FC<CloseIconComponentProps> = (props: Clo
         placement={placement}
         ignoreBoundary
       >
-        <CloseIconWrapper onClick={onClick} tooltipContent={tooltipContent} onKeyPress={onKeyPress} {...args} />
+        <CloseIconWrapper
+          onClick={onClick}
+          tooltipContent={tooltipContent}
+          onKeyPress={onKeyPress}
+          tabIndex={tabIndex}
+          {...args}
+        />
       </StatelessTooltip>
       <span ref={mountNode}></span>
     </div>
