@@ -108,7 +108,7 @@ jobs:
       contents: read
       id-token: write
 
-    runs-on: web-default
+    runs-on: design-system-default
     needs: build
     steps:
       - name: Checkout
