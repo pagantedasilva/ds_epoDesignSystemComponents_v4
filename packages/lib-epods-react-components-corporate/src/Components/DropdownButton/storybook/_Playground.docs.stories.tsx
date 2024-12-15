@@ -36,14 +36,10 @@ export const PlaygroundLite = (props: DropdownButtonProps & { exampleItems: stri
 
   const basicItems = [{ label: 'Item one' }, { label: 'Item two' }, { label: 'Item three' }, { label: 'Item four' }];
   const iconItems = [
-    // { id: 'icons_1', label: 'Item one', icon: 'create' },
-    // { id: 'icons_2', label: 'Item two', icon: 'search' },
-    // { id: 'icons_3', label: 'Item three', icon: 'home' },
-    // { id: 'icons_4', label: 'Item four', icon: 'create' },
-    { id: 'icons_1', label: 'Search', icon: 'search' },
-    { id: 'icons_2', label: 'Print', icon: 'print' },
-    { id: 'icons_3', label: 'RSS Feed', icon: 'rss_feed' },
-    { id: 'icons_4', label: 'Contact the editor team', icon: 'flag' },
+    { id: 'icons_1', label: 'Item one', icon: 'create' },
+    { id: 'icons_2', label: 'Item two', icon: 'search' },
+    { id: 'icons_3', label: 'Item three', icon: 'home' },
+    { id: 'icons_4', label: 'Item four', icon: 'create' },
   ];
   const someIconItems = [
     { id: 'someicons_1', label: 'Item one', icon: 'create' },
