@@ -40,8 +40,14 @@ jobs:
         with:
           build-config: |
             dir: "."
-            buildCmds: NODE_OPTIONS="--max-old-space-size=8192" npm run install-all-ci && npm run build-prod && npm run lib-react-ui:build-storybook
+            buildCmds: NODE_OPTIONS="--max-old-space-size=8192" npm run install-all-ci && npm run build-prod && npm run lib-react-ui:build-storybook && npm run lib-react-ui-corporate:build-storybook
           build-tool: npm
+      - name: Deploy corporate preview
+        uses: rossjrw/pr-preview-action@v1
+        with:
+          umbrella-dir: ./pr-preview/corporate
+          source-dir: ./packages/lib-epods-react-components-corporate/.out
+          custom-url: pages.git.epo.org/design-system/ds_epoDesignSystemComponents_v4
       - name: Deploy preview
         uses: rossjrw/pr-preview-action@v1
         with:

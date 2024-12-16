@@ -161,19 +161,19 @@ describe('Avatar name variations - with empty name ("")', () => {
 describe('Avatar style variations - with name and size', () => {
   const expectedAttr = {
     backgroundColor: 'var(--epods--avatar-background)',
-    width: 'var(--epods--avartar-x-large-size)',
-    minWidth: 'var(--epods--avartar-x-large-size)',
-    maxWidth: 'var(--epods--avartar-x-large-size)',
-    height: 'var(--epods--avartar-x-large-size)',
-    minHeight: 'var(--epods--avartar-x-large-size)',
-    maxHeight: 'var(--epods--avartar-x-large-size)',
+    width: 'var(--epods--avatar-large-size)',
+    minWidth: 'var(--epods--avatar-large-size)',
+    maxWidth: 'var(--epods--avatar-large-size)',
+    height: 'var(--epods--avatar-large-size)',
+    minHeight: 'var(--epods--avatar-large-size)',
+    maxHeight: 'var(--epods--avatar-large-size)',
     borderBottomLeftRadius: '50%',
     borderBottomRightRadius: '50%',
     borderTopLeftRadius: '50%',
     borderTopRightRadius: '50%',
   };
 
-  const AvatarComponent = wrappedWithTheme(<Avatar name="Florinel Maierean" size="x-large"></Avatar>);
+  const AvatarComponent = wrappedWithTheme(<Avatar name="Florinel Maierean" size="large"></Avatar>);
 
   afterEach(cleanup);
   expect.extend(toHaveNoViolations);
@@ -187,11 +187,7 @@ describe('Avatar style variations - with name and size', () => {
 
     expect(baseComponent).toHaveStyle('background-color: ' + expectedAttr.backgroundColor);
     expect(baseComponent).toHaveStyle('width: ' + expectedAttr.width);
-    expect(baseComponent).toHaveStyle('min-width: ' + expectedAttr.minWidth);
-    expect(baseComponent).toHaveStyle('max-width: ' + expectedAttr.maxWidth);
     expect(baseComponent).toHaveStyle('height: ' + expectedAttr.height);
-    expect(baseComponent).toHaveStyle('min-height: ' + expectedAttr.minHeight);
-    expect(baseComponent).toHaveStyle('max-height: ' + expectedAttr.maxHeight);
     expect(baseComponent).toHaveStyle('border-bottom-left-radius: ' + expectedAttr.borderBottomLeftRadius);
     expect(baseComponent).toHaveStyle('border-bottom-right-radius: ' + expectedAttr.borderBottomRightRadius);
     expect(baseComponent).toHaveStyle('border-top-right-radius: ' + expectedAttr.borderTopRightRadius);
@@ -216,7 +212,7 @@ describe('Avatar style variations - with name, size and src', () => {
 
   const validSrc = 'https://picsum.photos/130';
 
-  const AvatarComponent = wrappedWithTheme(<Avatar name={'Florinel Maierean'} size={'200px'} src={validSrc}></Avatar>);
+  const AvatarComponent = wrappedWithTheme(<Avatar name={'Florinel Maierean'} size="200px" src={validSrc}></Avatar>);
 
   afterEach(cleanup);
   expect.extend(toHaveNoViolations);

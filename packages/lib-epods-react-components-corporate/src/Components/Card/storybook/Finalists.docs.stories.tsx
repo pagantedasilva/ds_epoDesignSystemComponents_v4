@@ -1,0 +1,39 @@
+import React from 'react';
+import { Card, CardImage } from '..';
+import { useStyletron } from '../../../Themes';
+import { Button } from '../../Button';
+import { CardLabel } from '../../CardLabel';
+
+export default {
+  title: 'Information/Card/Variants',
+  component: Card,
+};
+
+export const _EIAFinalists = () => {
+  const [css] = useStyletron();
+
+  return (
+    <Card shadow={false}>
+      <CardImage url="https://picsum.photos/600/300">
+        <div className="pt-m">
+          <CardLabel>Finalist</CardLabel>
+          <Button
+            className={`position-absolute mr-m ${css({ right: '0' })}`}
+            theme="secondary"
+            aria-label="action_name"
+            shape="pill"
+            size="compact"
+            onlyIcon
+            iconBefore={'more_horiz'}
+          />
+        </div>
+      </CardImage>
+      <div className="mt-m d-flex flex-column gap-xs">
+        <h5 className="my-0">EPO & the world of tomorrow</h5>
+        <p className="my-0 display-card">
+          Updates on public holidays, death insurance and the education & childcare reform
+        </p>
+      </div>
+    </Card>
+  );
+};

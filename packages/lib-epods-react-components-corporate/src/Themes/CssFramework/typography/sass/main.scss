@@ -275,4 +275,11 @@
     margin-top: 0;
     margin-bottom: var(--epods--margin-bottom-list);
   }
+
+  .display-card {
+    font-size: var(--epods--font-size-card);
+    line-height: var(--epods--line-height-card);
+    margin-top: 0;
+    margin-bottom: var(--epods--margin-bottom-card);
+  }
 }

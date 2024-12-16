@@ -12,6 +12,7 @@ export default {
         type: 'select',
         options: ['default', 'light', 'none'],
       },
+      defaultValue: 'default',
     },
     borderRounded: {
       description: '',
@@ -19,6 +20,7 @@ export default {
         category: 'Theme and layout',
       },
       control: { type: 'boolean' },
+      defaultValue: true,
     },
     shadow: {
       description: '',
@@ -26,6 +28,7 @@ export default {
         category: 'Theme and layout',
       },
       control: { type: 'boolean' },
+      defaultValue: true,
     },
     background: {
       description: '',
@@ -34,6 +37,7 @@ export default {
         type: 'select',
         options: ['default', 'transparent', 'primary', 'secondary', 'neutral'],
       },
+      defaultValue: 'default',
     },
   },
 };

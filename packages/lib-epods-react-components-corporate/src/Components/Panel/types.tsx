@@ -50,4 +50,4 @@ export type CorporateStatefulPanelProps = PanelProps &
   StatefulPanelProps & {
     subtitle?: string;
     children?: React.ReactNode;
-  };
+  } & React.RefAttributes<unknown>;

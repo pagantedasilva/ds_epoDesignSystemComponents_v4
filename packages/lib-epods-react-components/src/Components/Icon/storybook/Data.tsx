@@ -933,6 +933,7 @@ import { FeatureTable } from '@epo/epods-svg-icons/lib/Icons/FeatureTable';
 import { FeatureSearch } from '@epo/epods-svg-icons/lib/Icons/FeatureSearch';
 import { FavoriteOutline } from '@epo/epods-svg-icons/lib/Icons/FavoriteOutline';
 import { Favorite } from '@epo/epods-svg-icons/lib/Icons/Favorite';
+import { FaultMode } from '@epo/epods-svg-icons/lib/Icons/FaultMode';
 import { FastRewind } from '@epo/epods-svg-icons/lib/Icons/FastRewind';
 import { FastForward } from '@epo/epods-svg-icons/lib/Icons/FastForward';
 import { FaceAgent } from '@epo/epods-svg-icons/lib/Icons/FaceAgent';
@@ -9833,6 +9834,15 @@ export const data = [
       tag: <Favorite />,
       ligature: 'favorite',
       description: 'import { Favorite } from "@epo/epods-svg-icons/lib/Icons/Favorite"',
+    },
+  },
+  {
+    data: {
+      title: 'FaultMode',
+      text: 'FaultMode',
+      tag: <FaultMode />,
+      ligature: 'fault_mode',
+      description: 'import { FaultMode } from "@epo/epods-svg-icons/lib/Icons/FaultMode"',
     },
   },
   {

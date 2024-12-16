@@ -92,10 +92,17 @@ interface ICheckboxIcon {
   className: string;
 }
 
-export const CheckboxIcon = () => {
+export const CheckboxIcon = (disabled = false, error = false) => {
   return {
     fill: 'var(--epods--color-text-inverted)',
-    color: 'var(--epods--color-text-inverted)',
+    color:
+      error && disabled
+        ? 'var(--epods--checkbox-tickIconErrorDisabled)'
+        : error
+          ? 'var(--epods--checkbox-tickIconError)'
+          : disabled
+            ? 'var(--epods--checkbox-tickIconDisabled)'
+            : 'var(--epods--color-text-inverted)',
     fontSize: '16px',
     width: '16px',
     height: '16px',
@@ -186,7 +193,7 @@ export const CheckboxLabel = ($disabled: boolean, props: IDummyProps) => {
   const isTruncated = textDisplayMode === 'truncated';
 
   return {
-    paddingLeft: props.children ? 'var(--epods--space-inset-s)' : '0',
+    paddingLeft: props.children ? 'var(--epods--checkbox-label-padding-left)' : '0',
     alignItems: 'center',
     overflow: isTruncated ? 'hidden' : 'visible',
     whiteSpace: isTruncated ? 'nowrap' : 'normal',
@@ -234,8 +241,8 @@ export const ALL_STYLES = {
       },
       [PseudoState.HOVER]: {
         // Not on DS (copy of default)
-        backgroundColor: 'var(--epods--checkbox-tickFillSelected)',
-        ...borderColor('var(--epods--checkbox-tickFillSelected)'),
+        backgroundColor: 'var(--epods--checkbox-tickFillSelectedHover)',
+        ...borderColor('var(--epods--checkbox-tickFillSelectedHover)'),
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'center',
@@ -250,7 +257,7 @@ export const ALL_STYLES = {
     },
     [FormState.ERROR]: {
       [PseudoState.DEFAULT]: {
-        backgroundColor: 'var(--epods--checkbox-tickFillError)',
+        backgroundColor: 'var(--epods--checkbox-tickFillErrorSelected)',
         ...borderColor('var(--epods--checkbox-tickBorderError)'),
         // not in DS
         display: 'flex',
@@ -278,29 +285,29 @@ export const ALL_STYLES = {
       [PseudoState.DEFAULT]: {
         backgroundColor: 'var(--epods--checkbox-tickFill)',
         ...borderColor('var(--epods--checkbox-tickBorder)'),
-        boxShadow: 'var(--epods--color-bg) 0px 0px 0px 2.01px inset',
+        boxShadow: 'var(--epods--checkbox-tickShadow)',
       },
       [PseudoState.HOVER]: {
         backgroundColor: 'var(--epods--checkbox-tickFillHover)',
         ...borderColor('var(--epods--checkbox-tickBorder)'),
-        boxShadow: 'var(--epods--color-bg) 0px 0px 0px 2.01px inset',
+        boxShadow: 'var(--epods--checkbox-tickShadow)',
       },
       [PseudoState.DISABLED]: {
         backgroundColor: 'var(--epods--color-bg-inactive-boxes-disabled)',
         ...borderColor('var(--epods--checkbox-tickBorderDisabled)'),
-        boxShadow: 'var(--epods--color-bg) 0px 0px 0px 2.01px inset',
+        boxShadow: 'var(--epods--checkbox-tickShadow)',
       },
     },
     [FormState.ERROR]: {
       [PseudoState.DEFAULT]: {
-        backgroundColor: 'var(--epods--checkbox-tickFill)',
+        backgroundColor: 'var(--epods--checkbox-tickFillError)',
         ...borderColor('var(--epods--checkbox-tickBorderError)'),
-        boxShadow: 'var(--epods--color-bg) 0px 0px 0px 2.01px inset',
+        boxShadow: 'var(--epods--checkbox-tickShadow)var(--epods--color-bg) 0px 0px 0px 2.01px inset',
       },
       [PseudoState.HOVER]: {
-        backgroundColor: 'var(--epods--checkbox-tickFillHover)',
-        ...borderColor('var(--epods--checkbox-tickBorderError)'),
-        boxShadow: 'var(--epods--color-bg) 0px 0px 0px 2.01px inset',
+        backgroundColor: 'var(--epods--checkbox-tickFillErrorHover)',
+        ...borderColor('var(--epods--checkbox-tickBorderErrorHover)'),
+        boxShadow: 'var(--epods--checkbox-tickShadow)',
       },
       [PseudoState.DISABLED]: {
         // Not on DS

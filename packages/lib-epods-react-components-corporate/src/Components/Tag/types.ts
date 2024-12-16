@@ -7,6 +7,8 @@ export interface TagPropsBase {
 
   outline?: boolean;
 
+  size?: 'default' | 'compact';
+
   closeable?: boolean;
   disabled?: boolean;
   isFocused?: boolean;

@@ -3,11 +3,7 @@ import React from 'react';
 export const argTypes = {
   name: {
     description: 'Name of the component',
-    name: (
-      <>
-        <h5 className="m-0 mb-xs">name</h5>
-      </>
-    ),
+    name: 'name',
     table: {
       category: 'Content',
       type: {
@@ -18,15 +14,13 @@ export const argTypes = {
       },
     },
     control: { type: 'text' },
-    defaultValue: 'Florinel Maierean',
+    defaultValue: 'John Marston',
   },
   src: {
     description: 'Image of the avatar',
     name: (
       <>
-        <h5 className="m-0 mb-xs">
-          src<small style={{ color: '#666' }}>{'(image url)'}</small>
-        </h5>
+        src <small style={{ color: '#666' }}>{'(image url)'}</small>
       </>
     ),
     table: {
@@ -43,36 +37,39 @@ export const argTypes = {
 
   size: {
     description: 'Defines the size variant of the component',
-    defaultValue: undefined,
-    name: <h5 className="m-0 mb-xs">size</h5>,
+    name: 'size',
     table: {
       category: 'Theme',
       disable: false,
       type: {
-        summary: 'mini | compact | default | large | x-large',
+        summary: 'small | normal | large',
       },
+
       defaultValue: {
-        summary: 'default',
+        summary: 'normal',
       },
     },
-    control: { type: 'text' },
+    control: { type: 'select', options: ['small', 'normal', 'large'] },
+    defaultValue: 'normal',
   },
-  shape: {
-    description: 'Defines the shape variant of the component',
-    name: <h5 className="m-0 mb-xs">shape</h5>,
+  icon: {
+    description: 'Defines if is shown as an icon',
+    name: 'icon',
     table: {
-      category: 'Theme',
+      category: 'Content',
       disable: false,
       type: {
-        summary: 'square | circle',
+        summary: 'Boolean',
       },
+
       defaultValue: {
-        summary: 'circle',
+        summary: false,
       },
     },
-    control: { type: 'select', options: ['square', 'circle'] },
-    defaultValue: 'circle',
+    control: { type: 'boolean' },
+    defaultValue: false,
   },
+
   // -----------------------------------
   id: { table: { disable: true } },
   key: { table: { disable: true } },
@@ -82,7 +79,6 @@ export const argTypes = {
   'root-role': { table: { disable: true } },
   'root-tabindex': { table: { disable: true } },
   'root-props': { table: { disable: true } },
-  // name: { table: { disable: true } },
   tabIndex: { table: { disable: true } },
   'input-props': { table: { disable: true } },
   story: { table: { disable: true }, hide: true },
