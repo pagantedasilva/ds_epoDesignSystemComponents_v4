@@ -8,9 +8,8 @@ import { Button } from '../../Button';
 import { useStyletron } from '../../../Themes';
 
 export default {
-    title: 'Basics/DropdownButton/PageActions',
+    title: 'Basics/DropdownButton',
     component: DropdownButton,
-    argTypes: argTypes,
 };
 
 export const PageActionsDropDownButton = (props: DropdownButtonProps & { exampleItems: string }) => {
@@ -54,7 +53,7 @@ export const PageActionsDropDownButton = (props: DropdownButtonProps & { example
                     aria-label="action_name"
                     onlyIcon
                     shape="pill"
-                    size="compact"
+                    size="default"
                 />
                 <Button
                     theme="minimal"
@@ -62,20 +61,18 @@ export const PageActionsDropDownButton = (props: DropdownButtonProps & { example
                     aria-label="action_name"
                     onlyIcon
                     shape="pill"
-                    size="compact"
+                    size="default"
                 />
                 <Button theme="minimal"
-                    iconAfter="visibility"
+                    iconBefore="visibility"
                     aria-label="action_name"
                     onlyIcon
                     shape="pill"
-                    size="compact"
+                    size="default"
                 />
                 <Tooltip
                     triggerType="hover"
-                    mouseTooltipLifetime={5000}
-                    mouseTooltipDelay={0}
-                    placement="right"
+                    placement="bottomRight"
                     content={
                         <>Select an option</>
                     }
@@ -84,22 +81,23 @@ export const PageActionsDropDownButton = (props: DropdownButtonProps & { example
                         <DropdownButton
                             showArrow={false}
                             icon='more_horiz'
-                            size={size}
-                            popoverPlacement='bottomLeft'
+                            size="default"
+                            popoverPlacement='bottomRight'
                             theme='minimal'
                             items={items}
                             shape='pill'
-                            popoverOverrides={args.popoverOverrides}
+                            onlyIcon
+                            popoverOverrides={ args.popoverOverrides }
                             popoverListOverrides={{ List: { props: { 'data-testid': 'test id list' } } }}
                             popoverMountNode={myRef.current || undefined}
-                            buttonOverrides={{
-                                BaseButton: {
-                                    style: () => ({
-                                        padding: '0px 0px 0px 6px',
-                                        margin: '0px 0px 0px 0px'
-                                    })
-                                }
-                            }}
+                            // buttonOverrides={{
+                            //     BaseButton: {
+                            //         style: () => ({
+                            //             padding: '0px 0px 0px 2px',
+                            //             margin: '0px 0px 0px 0px'
+                            //         })
+                            //     }
+                            // }}
                         />
                     </span>
                 </Tooltip>

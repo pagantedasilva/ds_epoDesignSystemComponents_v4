@@ -126,8 +126,6 @@ export const PlaygroundLite = (props: DropdownButtonProps & { exampleItems: stri
 
       <Tooltip
         triggerType="hover"
-        mouseTooltipLifetime={5000}
-        mouseTooltipDelay={0}
         placement="right"
         content={
             <>Select an option</>
@@ -151,6 +149,7 @@ export const PlaygroundLite = (props: DropdownButtonProps & { exampleItems: stri
            styleListContainer={styleListContainer}
            items={items}
            shape={shape}
+           
            onItemSelect={(item: any) => (multiselect ? handleSelect(item) : console.log('selected item', item))}
            popoverOverrides={args.popoverOverrides}
            popoverMountNode={myRef.current || undefined}
