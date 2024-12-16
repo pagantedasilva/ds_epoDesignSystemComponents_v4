@@ -52,6 +52,7 @@ jobs:
         with:
           # fetch the entire repo. Otherwise, "git info" fails
           fetch-depth: 0
+          token: ${{ steps.app-token.outputs.token }}
 
       # Checks-out EPO github actions library. PAT secret is a token which provides access to epo-cbdp/gh-actions repo. Contact TDA to add it to your organization
       - name: Private EPO actions checkout
