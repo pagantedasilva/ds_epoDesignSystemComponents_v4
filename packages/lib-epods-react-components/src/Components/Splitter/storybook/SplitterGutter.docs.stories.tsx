@@ -19,18 +19,36 @@ export default {
 };
 
 export const DoubleClick = () => {
-  const doubleClickHandler = (e: SyntheticEvent) => {};
+  const doubleClickHandler = (e: SyntheticEvent) => {
+    e.preventDefault();
+
+    const splitterPanels = Array.from(document.querySelectorAll('.p-splitter-panel')) as HTMLElement[];
+
+    if (splitterPanels.length === 0) return;
+
+    const smallerPanelIndex = splitterPanels.reduceRight((smallestIndex, panel, index) => {
+      return panel.offsetWidth < splitterPanels[smallestIndex]?.offsetWidth ? index : smallestIndex;
+    }, 0);
+
+    splitterPanels.forEach((panel, index) => {
+      if (index === smallerPanelIndex) {
+        panel.style.flexBasis = '100%';
+      } else {
+        panel.style.flexBasis = '0%';
+      }
+    });
+  };
 
   return (
     <div className="p-m" style={{ height: '400px', width: '100%' }}>
-      <Splitter style={{ height: '100%' }} layout="horizontal" dblClickHandler={doubleClickHandler}>
-        <div style={{ width: '300px' }}>
+      <Splitter style={{ height: '100%' }} layout="horizontal" onGutterDoubleClick={doubleClickHandler}>
+        <div>
           <h3>Panel 1</h3>
-          <p>This panel has a fixed width of 300px and cannot be resized to a width smaller than 300px.</p>
+          <p>Double-clicking the splitter gutter will maximize the *smaller* of the two panels.</p>
         </div>
         <div>
           <h3>Panel 2</h3>
-          <p>This panel has no explicit minumum size.</p>
+          <p>Double-clicking the splitter gutter will maximize the *smaller* of the two panels.</p>
         </div>
       </Splitter>
     </div>

@@ -4,7 +4,6 @@ export const argTypes = {
     table: {
       category: 'content',
     },
-    type: 'ReactNode',
   },
   gutterSize: {
     description: 'Size of the divider in pixels.',
@@ -66,6 +65,13 @@ export const argTypes = {
   },
   ptOptions: {
     description: 'Used to configure passthrough (pt) options of the component.',
+    table: {
+      category: 'advanced',
+      defaultValue: { summary: 'null' },
+    },
+  },
+  onGutterDoubleClick: {
+    description: 'A callback function triggered on a gutter double-click event.',
     table: {
       category: 'advanced',
       defaultValue: { summary: 'null' },

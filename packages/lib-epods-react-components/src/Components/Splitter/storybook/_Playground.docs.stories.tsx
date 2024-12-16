@@ -18,7 +18,7 @@ export default {
   },
 };
 
-export const Playground = ({
+export const PlaygroundLite = ({
   layout = 'horizontal',
   gutterSize = 1,
   stateKey,

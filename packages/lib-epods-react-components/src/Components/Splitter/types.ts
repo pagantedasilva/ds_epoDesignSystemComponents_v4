@@ -5,9 +5,9 @@ export interface ISmartState {}
 // Dummy and Smart shared props
 export interface ISharedOwnProps {
   /**
-   * A callback function triggered on a double-click event.
+   * A callback function triggered on a gutter double-click event.
    */
-  dblClickHandler?: React.MouseEventHandler<HTMLElement>;
+  onGutterDoubleClick?: React.MouseEventHandler<HTMLElement>;
 }
 
 export type ISharedExternalProps = SplitterProps;
