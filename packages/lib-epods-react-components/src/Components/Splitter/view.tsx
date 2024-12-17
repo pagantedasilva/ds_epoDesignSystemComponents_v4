@@ -5,7 +5,7 @@ import { ISmartProps } from './types';
 export const View = React.forwardRef((props: ISmartProps, ref: any) => {
   const { children, onGutterDoubleClick = null, pt, ...rest } = props;
   return (
-    <Splitter {...rest} ref={ref} pt={{ gutter: { onDoubleClick: onGutterDoubleClick, tabIndex: 0 }, ...pt }}>
+    <Splitter {...rest} ref={ref} pt={{ ...pt, gutter: { onDoubleClick: onGutterDoubleClick, tabIndex: 0 } }}>
       {React.Children.map(children, (child) => (
         <SplitterPanel>{child}</SplitterPanel>
       ))}
