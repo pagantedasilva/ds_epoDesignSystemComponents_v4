@@ -4,7 +4,7 @@ export type BannerProps = {
     style?: object;
   };
   imageUrl?: string;
-  aspectRatio?: string;
+  aspectRatio?: number | string;
   captionTitle?: string;
   captionDescription?: string;
   captionAction?: any;
