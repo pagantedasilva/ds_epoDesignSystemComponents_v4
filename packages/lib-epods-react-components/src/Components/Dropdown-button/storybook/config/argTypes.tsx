@@ -6,7 +6,7 @@ export const argTypes = {
     table: {
       category: 'Layout and content',
       type: {
-        summary: '"primary" | "secondary" | "tertiary" | "toggle" | "minimal',
+        summary: '"primary" | "secondary" | "tertiary" | "toggle"',
         //detail: 'something really really long',
       },
       defaultValue: {
@@ -16,7 +16,7 @@ export const argTypes = {
     },
     control: {
       type: 'select',
-      options: ['primary', 'secondary', 'tertiary', 'toggle', 'minimal'],
+      options: ['primary', 'secondary', 'tertiary', 'toggle'],
     },
     defualtValue: 'primary',
   },

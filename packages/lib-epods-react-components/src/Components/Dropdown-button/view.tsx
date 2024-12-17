@@ -286,7 +286,7 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
         >
           <Button
             disabled={disabled}
-            iconAfter={showArrow && chevronIcon}
+            iconAfter={chevronIcon}
             onClick={(e) => {
               if (onClick) onClick(e);
             }}

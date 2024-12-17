@@ -3,6 +3,7 @@ export { Button } from './Button';
 export { Card } from './Card';
 export { Checkbox } from './Checkbox';
 export { Dialog } from './Dialog';
+export { DropdownButton } from './DropdownButton';
 export { FormControl } from './FormControl';
 export { Snackbar } from './Snackbar';
 export { Panel } from './Panel';
