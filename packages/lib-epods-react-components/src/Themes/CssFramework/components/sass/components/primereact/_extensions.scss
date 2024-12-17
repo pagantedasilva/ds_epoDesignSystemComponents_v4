@@ -694,18 +694,19 @@
 
 .p-splitter {
   border: 1px solid var(--epods--color-border);
+
   .p-splitter-gutter {
     background: var(--epods--color-border);
+    position: relative;
+
     .p-splitter-gutter-handle {
       display: none;
     }
-  }
-  .p-splitter-gutter {
-    position: relative;
-  }
-  .p-splitter-gutter::after {
-    content: '';
-    position: absolute;
+
+    &::after {
+      content: '';
+      position: absolute;
+    }
   }
 
   .p-splitter-gutter-resizing {
