@@ -23,7 +23,7 @@ export default {
 };
 
 export const Example = () => {
-  const [items, setItems] = useState([]);
+  const [items, setItems] = useState<any>([]);
   const [selectedRows, setSelectedRows] = useState(null);
   const [globalFilter, setGlobalFilter] = useState<any>(null);
   const toast = useRef<any>(null);
