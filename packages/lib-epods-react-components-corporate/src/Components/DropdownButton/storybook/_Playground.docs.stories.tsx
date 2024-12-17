@@ -5,16 +5,13 @@ import { argTypes } from './config/argTypes';
 
 import { Tooltip } from '../../Tooltip';
 
-
 export default {
   title: 'Basics/DropdownButton',
   component: DropdownButton,
   argTypes: argTypes,
 };
 
-// export const Playground = ({ ...args }: DropdownButtonProps) => {
 export const PlaygroundLite = (props: DropdownButtonProps & { exampleItems: string }) => {
-
   const {
     icon,
     disabled,
@@ -123,41 +120,32 @@ export const PlaygroundLite = (props: DropdownButtonProps & { exampleItems: stri
 
   return (
     <div style={{ height: '200px' }}>
-
-      <Tooltip
-        triggerType="hover"
-        placement="right"
-        content={
-            <>Select an option</>
-        }
-      >
+      <Tooltip triggerType="hover" placement="right" content={<>Select an option</>}>
         <span>
-          <DropdownButton 
-           popoverListOverrides={{ List: { props: { 'data-testid': 'test id list' } } }}
-           showArrow={showArrow}
-           iconChevron={iconChevron}
-           icon={icon}
-           size={size}
-           isLoading={isLoading}
-           popoverPlacement={popoverPlacement}
-           ignoreBoundary={ignoreBoundary}
-           disabled={disabled}
-           isPopoverOpen={isPopoverOpen}
-           closeOnScroll={closeOnScroll}
-           theme={theme}
-           multiselect={multiselect}
-           styleListContainer={styleListContainer}
-           items={items}
-           shape={shape}
-           
-           onItemSelect={(item: any) => (multiselect ? handleSelect(item) : console.log('selected item', item))}
-           popoverOverrides={args.popoverOverrides}
-           popoverMountNode={myRef.current || undefined}
+          <DropdownButton
+            popoverListOverrides={{ List: { props: { 'data-testid': 'test id list' } } }}
+            showArrow={showArrow}
+            iconChevron={iconChevron}
+            icon={icon}
+            size={size}
+            isLoading={isLoading}
+            popoverPlacement={popoverPlacement}
+            ignoreBoundary={ignoreBoundary}
+            disabled={disabled}
+            isPopoverOpen={isPopoverOpen}
+            closeOnScroll={closeOnScroll}
+            theme={theme}
+            multiselect={multiselect}
+            styleListContainer={styleListContainer}
+            items={items}
+            shape={shape}
+            onItemSelect={(item: any) => (multiselect ? handleSelect(item) : console.log('selected item', item))}
+            popoverOverrides={args.popoverOverrides}
+            popoverMountNode={myRef.current || undefined}
           />
         </span>
       </Tooltip>
       <small ref={myRef}></small>
-    </div >
+    </div>
   );
 };
-

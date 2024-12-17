@@ -4,11 +4,5 @@ import { DropdownButtonProps } from './types';
 import { buttonOverrides } from './overrides';
 
 export const DropdownButton = React.forwardRef((props: DropdownButtonProps, ref: any) => {
-
-  return (
-    <BaseDropdownButton
-      buttonOverrides={buttonOverrides(props)}
-      {...props}
-    />
-  );
+  return <BaseDropdownButton buttonOverrides={buttonOverrides(props)} {...props} ref={ref} />;
 });

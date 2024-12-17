@@ -7,11 +7,9 @@ export const argTypes = {
       category: 'Layout and content',
       type: {
         summary: '"primary" | "secondary" | "tertiary" | "toggle" | "minimal"',
-        //detail: 'something really really long',
       },
       defaultValue: {
         summary: 'primary',
-        //detail: 'Something'
       },
     },
     control: {
@@ -26,11 +24,9 @@ export const argTypes = {
       category: 'Layout and content',
       type: {
         summary: '"mini" | "compact" | "default"',
-        //detail: 'something really really long',
       },
       defaultValue: {
         summary: 'default',
-        //detail: 'Something'
       },
     },
     control: {
@@ -45,30 +41,23 @@ export const argTypes = {
       category: 'Layout and content',
       type: {
         summary: 'String',
-        //detail: 'something really really long',
       },
       defaultValue: {
         summary: 'mode_edit',
-        // summary: 'more_horiz',
-        //detail: 'Something'
       },
     },
     control: { type: 'text' },
     defaultValue: 'mode_edit',
-    // defaultValue: 'more_horiz',
   },
-  // 'iconChevron' is actually adding the down arrow icon to the right side of the button. It sholud be done by 'showArrow'
   iconChevron: {
     description: 'Defines the icon for each list item',
     table: {
       category: 'Layout and content',
       type: {
         summary: 'String',
-        //detail: 'something really really long',
       },
       defaultValue: {
         summary: 'keyboard_arrow_down',
-        //detail: 'Something'
       },
     },
     control: { type: 'text' },
@@ -80,11 +69,9 @@ export const argTypes = {
       category: 'Control',
       type: {
         summary: 'Boolean',
-        //detail: 'something really really long',
       },
       defaultValue: {
         summary: false,
-        //detail: 'Something'
       },
     },
     defaultValue: false,
@@ -98,11 +85,9 @@ export const argTypes = {
       category: 'Control',
       type: {
         summary: 'Boolean',
-        //detail: 'something really really long',
       },
       defaultValue: {
         summary: true,
-        //detail: 'Something'
       },
     },
     defaultValue: true,
@@ -116,11 +101,9 @@ export const argTypes = {
       category: 'Control',
       type: {
         summary: 'Boolean',
-        //detail: 'something really really long',
       },
       defaultValue: {
         summary: false,
-        //detail: 'Something'
       },
     },
     defaultValue: false,
@@ -135,11 +118,9 @@ export const argTypes = {
       type: {
         summary:
           "'bottomLeft' | 'auto' | 'topLeft' | 'top' | 'topRight' | 'rightTop' | 'right' | 'rightBottom' | 'bottomRight' | 'bottom' | 'leftBottom' | 'left' | 'leftTop'",
-        //detail: 'something really really long',
       },
       defaultValue: {
         summary: 'auto',
-        //detail: 'Something'
       },
     },
   },
@@ -149,11 +130,9 @@ export const argTypes = {
       category: 'Control',
       type: {
         summary: 'Boolean',
-        //detail: 'something really really long',
       },
       defaultValue: {
         summary: false,
-        //detail: 'Something'
       },
     },
     control: {
@@ -166,11 +145,9 @@ export const argTypes = {
       category: 'Control',
       type: {
         summary: 'Boolean',
-        //detail: 'something really really long',
       },
       defaultValue: {
         summary: false,
-        //detail: 'Something'
       },
     },
     control: {
@@ -183,8 +160,7 @@ export const argTypes = {
       category: 'Layout and content',
       type: {
         summary: "'default' | 'pill' | 'round' | 'square' | 'first' | 'last'",
-        //detail: 'something really really long',
-      }
+      },
     },
     control: {
       type: 'select',
@@ -198,11 +174,9 @@ export const argTypes = {
       category: 'Layout and content',
       type: {
         summary: "'default' | 'pill' | 'round' | 'square' | 'first' | 'last'",
-        //detail: 'something really really long',
       },
       defaultValue: {
         summary: 'round',
-        //detail: 'Something'
       },
     },
   },
@@ -220,11 +194,9 @@ export const argTypes = {
     checked: boolean;                    
     custom: any;                    
 }[]`,
-        //detail: 'something really really long',
       },
       defaultValue: {
         summary: false,
-        //detail: 'Something'
       },
     },
   },
@@ -235,11 +207,9 @@ export const argTypes = {
       disable: true,
       type: {
         summary: 'ReactNode',
-        //detail: 'something really really long',
       },
       defaultValue: {
         summary: 'undefined',
-        //detail: 'Something'
       },
     },
   },
@@ -256,11 +226,9 @@ export const argTypes = {
       category: 'Control',
       type: {
         summary: 'Boolean',
-        //detail: 'something really really long',
       },
       defaultValue: {
         summary: false,
-        //detail: 'Something'
       },
     },
   },
@@ -270,11 +238,9 @@ export const argTypes = {
       category: 'Control',
       type: {
         summary: 'Boolean',
-        //detail: 'something really really long',
       },
       defaultValue: {
         summary: false,
-        //detail: 'Something'
       },
     },
     defaultValue: false,
@@ -315,11 +281,9 @@ export const argTypes = {
       category: 'Control',
       type: {
         summary: 'Object',
-        //detail: 'something really really long',
       },
       defaultValue: {
         summary: 'undefined',
-        //detail: 'Something'
       },
     },
   },
@@ -329,11 +293,9 @@ export const argTypes = {
       category: 'Control',
       type: {
         summary: 'Object',
-        //detail: 'something really really long',
       },
       defaultValue: {
         summary: 'undefined',
-        //detail: 'Something'
       },
     },
   },
