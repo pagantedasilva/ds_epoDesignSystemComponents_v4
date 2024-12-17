@@ -148,15 +148,6 @@ exports[`Header-next component is rendered 1`] = `
           En
         </div>
          
-        <div
-          class="epo_ah epo_f4 epo_ci"
-        >
-          <i
-            aria-hidden="false"
-            class="undefined epo_c8 epo_c9 epo_ca epo_cb epo_cc epo_cd epo_ce epo_cf epo_ci epo_cg epo-icons icon-keyboard_arrow_down"
-            data-testid="keyboard_arrow_down-icon"
-          />
-        </div>
       </button>
       <span />
     </div>
@@ -330,7 +321,7 @@ exports[`Header-next component is rendered 1`] = `
     >
       <div
         aria-label="John Doe"
-        class="epo_f5 epo_f6 epo_f7 epo_f8 epo_f9 epo_b0 epo_cg epo_fa epo_fb epo_bh epo_fc epo_fd epo_fe epo_ff"
+        class="epo_f4 epo_f5 epo_f6 epo_f7 epo_f8 epo_b0 epo_cg epo_f9 epo_fa epo_bh epo_fb epo_fc epo_fd epo_fe"
         data-baseweb="avatar"
         data-epo="epo-avatar-40x"
         name="John Doe"
@@ -339,11 +330,11 @@ exports[`Header-next component is rendered 1`] = `
       >
         <img
           alt="John Doe"
-          class="epo_f6 epo_f7 epo_f8 epo_f9 epo_b0 epo_fg epo_fa epo_fb epo_fh epo_fc epo_fd epo_fe epo_ff"
+          class="epo_f5 epo_f6 epo_f7 epo_f8 epo_b0 epo_ff epo_f9 epo_fa epo_fg epo_fb epo_fc epo_fd epo_fe"
         />
         <div
           aria-hidden="true"
-          class="epo_bh epo_fi epo_c2 epo_c3 epo_fj epo_an epo_ah epo_by epo_ar"
+          class="epo_bh epo_fh epo_c2 epo_c3 epo_fi epo_an epo_ah epo_by epo_ar"
         >
           JD
         </div>
