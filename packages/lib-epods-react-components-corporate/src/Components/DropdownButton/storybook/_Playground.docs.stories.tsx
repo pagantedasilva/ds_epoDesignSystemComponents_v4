@@ -2,7 +2,6 @@ import React from 'react';
 import { DropdownButton } from '..';
 import { DropdownButtonProps } from '../types';
 import { argTypes } from './config/argTypes';
-
 import { Tooltip } from '../../Tooltip';
 
 export default {

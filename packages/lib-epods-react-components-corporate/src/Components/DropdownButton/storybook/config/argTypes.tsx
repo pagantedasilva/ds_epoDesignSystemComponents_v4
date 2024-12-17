@@ -1,5 +1,3 @@
-import React from 'react';
-
 export const argTypes = {
   theme: {
     description: 'Defines the variant of the component',
