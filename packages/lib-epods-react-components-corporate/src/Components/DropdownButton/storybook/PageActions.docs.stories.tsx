@@ -69,6 +69,7 @@ export const PageActionsDropDownButton = (props: DropdownButtonProps & { example
               showArrow={false}
               icon="more_horiz"
               size="default"
+              iconChevron=""
               popoverPlacement="bottomRight"
               theme="minimal"
               items={items}
