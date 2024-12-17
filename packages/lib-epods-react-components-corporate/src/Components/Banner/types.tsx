@@ -1,0 +1,11 @@
+export type BannerProps = {
+  children?: React.ReactNode;
+  overrides?: {
+    style?: object;
+  };
+  imageUrl?: string;
+  aspectRatio?: string;
+  captionTitle?: string;
+  captionDescription?: string;
+  captionAction?: any;
+};
