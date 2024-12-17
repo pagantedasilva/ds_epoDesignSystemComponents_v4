@@ -3,26 +3,26 @@ name: Deploy react-components/react-components-corporate storybook to GCS
 on:
   push:
     branches:
-      - "develop"
-      - "issue-2232/gcs_config-for-rc-storybook"
+      - 'develop'
+      - 'issue-2232/gcs_config-for-rc-storybook'
 
   # Allows you to run this workflow manually from the Actions tab
   workflow_dispatch:
     inputs:
       package:
-        description: "Choose the package for storybook deployment"
+        description: 'Choose the package for storybook deployment'
         required: true
-        default: "lib-epods-react-components"
+        default: 'lib-epods-react-components'
         options:
-          - "lib-epods-react-components"
-          - "lib-epods-react-components-corporate"
+          - 'lib-epods-react-components'
+          - 'lib-epods-react-components-corporate'
       node_version:
-        description: "Node version"
+        description: 'Node version'
         required: true
-        default: "20"
+        default: '20'
 
 env:
-  NODE_VERSION: "20"
+  NODE_VERSION: '20'
   BUILD_TOOL: npm
   PACKAGE: ${{ github.event.inputs.package || 'lib-epods-react-components' }}
 
@@ -61,7 +61,7 @@ jobs:
 
       - name: Log deployment source folder variables
         run: |
-         echo "DEPLOYMENT_SOURCE_FOLDER id ${{ env.DEPLOYMENT_SOURCE_FOLDER }} $DEPLOYMENT_SOURCE_FOLDER"
+          echo "DEPLOYMENT_SOURCE_FOLDER id ${{ env.DEPLOYMENT_SOURCE_FOLDER }} $DEPLOYMENT_SOURCE_FOLDER"
 
       - name: Get package alias and version
         id: package_version
@@ -97,11 +97,11 @@ jobs:
 
   deploy_gcs:
     env:
-      GH_PATH: "dist"
-      GCP_PROJECT: "np-epo-designsystem-prj-7f35"
-      GCP_WORKLOAD_PROVIDER: "projects/375841398616/locations/global/workloadIdentityPools/epo-systems/providers/github-enterprise"
-      GCP_SERVICE_ACCOUNT: "np-epo-sac-gcs-uploader@np-epo-designsystem-prj-7f35.iam.gserviceaccount.com"
-      DEPLOYMENT_TARGET_BUCKET: "gs://np-epo-designsystem-euwe3-gcs-main" #  remove gs:// if no SDK use
+      GH_PATH: 'dist'
+      GCP_PROJECT: 'np-epo-designsystem-prj-7f35'
+      GCP_WORKLOAD_PROVIDER: 'projects/375841398616/locations/global/workloadIdentityPools/epo-systems/providers/github-enterprise'
+      GCP_SERVICE_ACCOUNT: 'np-epo-sac-gcs-uploader@np-epo-designsystem-prj-7f35.iam.gserviceaccount.com'
+      DEPLOYMENT_TARGET_BUCKET: 'gs://np-epo-designsystem-euwe3-gcs-main' #  remove gs:// if no SDK use
       BASE_URL: design-system.apps-staging.epo.org
 
     permissions:
