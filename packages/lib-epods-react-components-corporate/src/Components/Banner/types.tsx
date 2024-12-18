@@ -8,4 +8,5 @@ export type BannerProps = {
   captionTitle?: string;
   captionDescription?: string;
   captionAction?: any;
+  item?: any;
 };
