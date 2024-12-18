@@ -10,19 +10,27 @@ export default {
 
 export const Playground = () => {
   const [css] = useStyletron();
-  const item = {
-    title: 'Are you new in patents?',
-    description:
-      'Our e-learning centre is home to downloadable materials, videos, quizzes, live webinars, forums and much more to help you get from idea to impact.',
-    type: 'Basic',
-    imageUrl: 'https://picsum.photos/600/300',
-    aspectRatio: '16 / 9',
-  };
-
+ 
   return (
     <div className={`d-flex p-m align-items-center gap-s ${css(mediaStyles())}`}>
-      <Banner item={item} />
-      <Banner item={item} />
+      <Banner
+        imageUrl={'https://picsum.photos/600/300'}
+        aspectRatio="16/9"
+        captionTitle={'Are you new in patents?'}
+        captionDescription={
+          'Our e-learning centre is home to downloadable materials, videos, quizzes, live webinars, forums and much more to help you get from idea to impact.'
+        }
+        captionAction={()=>{console.log('Teste')}}
+      />
+      <Banner
+        imageUrl={'https://picsum.photos/600/300'}
+        aspectRatio="16/9"
+        captionTitle={'Are you new in patents?'}
+        captionDescription={
+          'Our e-learning centre is home to downloadable materials, videos, quizzes, live webinars, forums and much more to help you get from idea to impact.'
+        }
+        captionAction={()=>{console.log('Teste')}}
+      />
     </div>
   );
 };
