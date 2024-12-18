@@ -53,7 +53,7 @@ export const argTypes = {
   selectionMode: {
     description: 'Defines the selection mode. Valid values include "single" and "multiple".',
     table: { category: 'Control' },
-    type: 'string',
+    control: { type: 'select', options: ['multiple', 'single'], defaultValue: 'multiple' },
   },
 
   selection: {
@@ -63,19 +63,12 @@ export const argTypes = {
       summary: 'any',
     },
   },
+  
   contextMenuSelection: {
     description: 'Selected row in single mode or an array of values in multiple mode',
     table: { category: 'Control' },
     type: {
       summary: 'any',
-    },
-  },
-
-  expandedRows: {
-    description: 'A collection of rows or a map object row data keys that are expanded',
-    table: { category: 'Control' },
-    type: {
-      summary: 'any[]',
     },
   },
 

@@ -37,7 +37,9 @@ export const Playground = ({
   scrollable,
   scrollHeight = '400px',
   selectionMode,
-  rowHover
+  selection,
+  rowHover,
+  resizableColumns,
 }: DataTableProps) => {
   const [items, setItems] = useState<DataTableProps[]>([]);
 
@@ -185,6 +187,7 @@ export const Playground = ({
     <div style={{ minHeight: '350px', height: '800px' }}>
       <DataTable
         rows={rows}
+        resizableColumns={resizableColumns}
         rowsPerPageOptions={rows}
         rowHover={rowHover}
         size={size}
@@ -212,7 +215,9 @@ export const Playground = ({
         selectionMode={selectionMode}
       >
         {selectable && !_selectable && <Column rowReorder style={{ width: '0em', paddingRight: '0' }} />}
-        {selectable && _selectable && <Column selectionMode="multiple" headerStyle={{ width: '3em' }} />}
+        {selectable && _selectable && (
+          <Column selectionMode={selectionMode === 'single' ? 'single' : 'multiple'} headerStyle={{ width: '3em' }} />
+        )}
 
         <Column
           field="text"
