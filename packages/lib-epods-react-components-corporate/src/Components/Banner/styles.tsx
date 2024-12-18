@@ -37,11 +37,11 @@ export const itemStyles = (aspectRatioPercentage) => {
   const styles = {
     bottom: '10px',
     left: '10px',
-    backgroundColor: '#fff',
+    backgroundColor: '#FFFFFFCC',
     width: 'calc(100% - 20px)',
     boxShadow: '0 2px 10px rgba(0, 0, 0, 0.2)',
     padding: '10px',
-    opacity: '75%',
+    opacity: '80%',
     '@media screen and (max-width: 992px)': {
       height: `calc(${aspectRatioPercentage} / 2)`,
     },
