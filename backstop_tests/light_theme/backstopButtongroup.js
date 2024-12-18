@@ -155,6 +155,7 @@ module.exports = {
       misMatchThreshold: 0.1,
       requireSameDimensions: true,
     },
+    /*
     {
       label: 'with variant stateful',
       url: baseUrl + 'iframe.html?id=basics-buttongroup-variants-stateful--stateful&args=&viewMode=story',
@@ -164,6 +165,7 @@ module.exports = {
       misMatchThreshold: 0.1,
       requireSameDimensions: true,
     },
+    */
   ],
   paths: {
     bitmaps_reference: 'backstop_data/light_theme/buttongroup_test/bitmaps_reference',

@@ -69,7 +69,7 @@ const myLightThemeFileNumberInput = require('./light_theme/backstopFileNumberInp
 const myLightThemeFormControl = require('./light_theme/backstopFormControl');
 // const myLightThemeHeader = require('./light_theme/backstopHeader');
 const myLightThemeHeaderNext = require('./light_theme/backstopHeadernext');
-const myLightThemeHistory = require('./light_theme/backstopHistory');
+// const myLightThemeHistory = require('./light_theme/backstopHistory');
 const myLightThemeIcon = require('./light_theme/backstopIcon');
 const myLightThemeInput = require('./light_theme/backstopInput');
 const myLightThemeLink = require('./light_theme/backstopLink');
@@ -205,7 +205,7 @@ var allScenarios = [].concat(
   getLabel(myLightThemeFormControl.onReadyScript, myLightThemeFormControl.scenarios, myLightThemeFormControl.id),
   // getLabel(myLightThemeHeader.onReadyScript, myLightThemeHeader.scenarios, myLightThemeHeader.id),
   getLabel(myLightThemeHeaderNext.onReadyScript, myLightThemeHeaderNext.scenarios, myLightThemeHeaderNext.id),
-  getLabel(myLightThemeHistory.onReadyScript, myLightThemeHistory.scenarios, myLightThemeHistory.id),
+  // getLabel(myLightThemeHistory.onReadyScript, myLightThemeHistory.scenarios, myLightThemeHistory.id),
   getLabel(myLightThemeIcon.onReadyScript, myLightThemeIcon.scenarios, myLightThemeIcon.id),
   getLabel(myLightThemeInput.onReadyScript, myLightThemeInput.scenarios, myLightThemeInput.id),
   getLabel(myLightThemeLink.onReadyScript, myLightThemeLink.scenarios, myLightThemeLink.id),

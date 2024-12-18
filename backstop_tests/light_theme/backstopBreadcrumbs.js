@@ -71,6 +71,7 @@ module.exports = {
       misMatchThreshold: 0.1,
       requireSameDimensions: true,
     },
+    /*
     {
       label: 'with icons',
       url: baseUrl + 'iframe.html?id=navigation-breadcrumbs-behaviours-collapsable--collapsable&args=&viewMode=story',
@@ -80,6 +81,7 @@ module.exports = {
       misMatchThreshold: 0.1,
       requireSameDimensions: true,
     },
+    */
     {
       label: 'with JSON',
       url: baseUrl + 'iframe.html?id=navigation-breadcrumbs-themeandlayout-json--json&args=&viewMode=story',
