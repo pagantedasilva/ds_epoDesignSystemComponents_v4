@@ -1,4 +1,5 @@
 export type BannerProps = {
+  className?: string;
   children?: React.ReactNode;
   overrides?: {
     style?: object;

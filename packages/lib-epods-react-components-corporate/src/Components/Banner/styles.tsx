@@ -1,5 +1,4 @@
 import { StyleObject } from '../../Themes';
-import { BannerProps } from './types';
 
 export const BannerXLBreakpoint = '@media screen and (max-width: 1200px)';
 export const BannerLGBreakpoint = '@media screen and (max-width: 992px)';
@@ -37,11 +36,10 @@ export const itemStyles = (aspectRatioPercentage) => {
   const styles = {
     bottom: '10px',
     left: '10px',
-    backgroundColor: '#FFFFFFCC',
+    backgroundColor: 'var(--epods--color-corporate-neutral-white-transparent-80)',
     width: 'calc(100% - 20px)',
     boxShadow: '0 2px 10px rgba(0, 0, 0, 0.2)',
     padding: '10px',
-    opacity: '80%',
     '@media screen and (max-width: 992px)': {
       height: `calc(${aspectRatioPercentage} / 2)`,
     },
