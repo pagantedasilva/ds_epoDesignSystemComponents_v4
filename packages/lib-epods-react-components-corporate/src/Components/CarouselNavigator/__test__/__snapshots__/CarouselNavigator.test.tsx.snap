@@ -1,0 +1,208 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`CarouselNavigator component is rendered 1`] = `
+<div
+  data-epo="epo-carousel-navigator-30x"
+  data-testid="epo-carousel-navigator"
+  part="epo-carousel-navigator-30x"
+>
+  <div
+    class="carousel-navigator d-flex justify-content-center "
+  >
+    <div
+      class="d-flex justify-content-start flex-grow-1  "
+    >
+      <button
+        class="w-100 d-flex align-items-center "
+      >
+        <div
+          class=""
+        >
+          <span
+            class=""
+          >
+            1
+          </span>
+        </div>
+        <div
+          class="label-content text-left  "
+        >
+          <span
+            class=""
+          >
+            We have only just begun
+          </span>
+        </div>
+      </button>
+    </div>
+    <div
+      class="d-flex justify-content-start flex-grow-1  "
+    >
+      <button
+        class="w-100 d-flex align-items-center "
+      >
+        <div
+          class=""
+        >
+          <span
+            class=""
+          >
+            2
+          </span>
+        </div>
+        <div
+          class="label-content text-left  "
+        >
+          <span
+            class=""
+          >
+            Commited to excellence
+          </span>
+        </div>
+      </button>
+    </div>
+    <div
+      class="d-flex justify-content-start flex-grow-1  "
+    >
+      <button
+        class="w-100 d-flex align-items-center "
+      >
+        <div
+          class=""
+        >
+          <span
+            class=""
+          >
+            3
+          </span>
+        </div>
+        <div
+          class="label-content text-left  "
+        >
+          <span
+            class=""
+          >
+            Have a novel idea? Check that is not taken
+          </span>
+        </div>
+      </button>
+    </div>
+    <div
+      class="d-flex justify-content-start flex-grow-1  "
+    >
+      <button
+        class="w-100 d-flex align-items-center "
+      >
+        <div
+          class=""
+        >
+          <span
+            class=""
+          >
+            4
+          </span>
+        </div>
+        <div
+          class="label-content text-left  "
+        >
+          <span
+            class=""
+          >
+            Strategic Plan 2023
+          </span>
+        </div>
+      </button>
+    </div>
+    <div
+      class="d-flex justify-content-start flex-grow-1  "
+    >
+      <button
+        class="w-100 d-flex align-items-center "
+      >
+        <div
+          class=""
+        >
+          <span
+            class=""
+          >
+            5
+          </span>
+        </div>
+        <div
+          class="label-content text-left  "
+        >
+          <span
+            class=""
+          >
+            Fifth topic name
+          </span>
+        </div>
+      </button>
+    </div>
+    <div
+      class="d-flex justify-content-start flex-grow-1  "
+    >
+      <button
+        class="w-100 d-flex align-items-center "
+      >
+        <div
+          class=""
+        >
+          <span
+            class=""
+          >
+            6
+          </span>
+        </div>
+        <div
+          class="label-content text-left  "
+        >
+          <span
+            class=""
+          >
+            Sixth topic name
+          </span>
+        </div>
+      </button>
+    </div>
+    <div
+      class="d-flex justify-content-start flex-grow-1  "
+    >
+      <button
+        class="w-100 d-flex align-items-center "
+      >
+        <div
+          class=""
+        >
+          <span
+            class=""
+          >
+            7
+          </span>
+        </div>
+        <div
+          class="label-content text-left  "
+        >
+          <span
+            class=""
+          >
+            Seventh topic name
+          </span>
+        </div>
+      </button>
+    </div>
+    <button
+      class="d-flex justify-content-center align-items-center "
+    >
+      <div
+        class="d-flex justify-content-center align-items-center "
+      >
+        <i
+          aria-hidden="false"
+          class="undefined  epo-icons icon-pause"
+        />
+      </div>
+    </button>
+  </div>
+</div>
+`;

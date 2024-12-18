@@ -22,6 +22,7 @@ export const View = (props: IDummyProps) => {
     toggleSidebar,
     sidebarState,
     sidebarToggleClassName,
+    sidebarTooltipButton,
     onClickSidebarToggle,
     productLogo,
     productLogoClassname,
@@ -59,7 +60,6 @@ export const View = (props: IDummyProps) => {
   } = props;
 
   const [css]: any = useStyletron();
-
   const [activeSideCanvas, setActiveSideCanvas] = useState<ActiveSideCanvas>(() => {
     return ActiveSideCanvas.NONE;
   });
@@ -134,6 +134,7 @@ export const View = (props: IDummyProps) => {
               size={size}
               onClickSidebarToggle={(state) => onClickSidebarToggle && onClickSidebarToggle(state)}
               sidebarState={isHeaderSideCanvasOpen}
+              sidebarTooltipButton={sidebarTooltipButton}
             />
           )}
           {productLogo && (

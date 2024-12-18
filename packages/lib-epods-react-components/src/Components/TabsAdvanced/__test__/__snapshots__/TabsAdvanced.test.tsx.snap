@@ -410,7 +410,7 @@ exports[`TabsAdvanced component is rendered with default props 1`] = `
                 aria-disabled="true"
                 aria-roledescription="sortable-tabpanel-2"
                 aria-selected="false"
-                class="epo_eg epo_b4 epo_b5 epo_b6 epo_b7 epo_b8 epo_ai epo_b9 epo_ba"
+                class="epo_c8 epo_b4 epo_b5 epo_b6 epo_b7 epo_b8 epo_ai epo_b9 epo_ba"
                 data-key="2"
                 data-testid="session-tabs-list-item-last"
                 role="tab"
@@ -418,7 +418,7 @@ exports[`TabsAdvanced component is rendered with default props 1`] = `
                 tabindex="-1"
               >
                 <div
-                  class="epo_am epo_eh epo_ei epo_ae epo_al epo_bd epo_be epo_bf epo_bg epo_bh epo_bi epo_bj epo_ej epo_bl epo_bm epo_bn epo_bo epo_bp epo_bq epo_br epo_bs epo_bt epo_bu epo_bv epo_bw epo_bx epo_by "
+                  class="epo_am epo_c9 epo_ca epo_ae epo_al epo_bd epo_be epo_bf epo_bg epo_bh epo_bi epo_bj epo_cb epo_bl epo_bm epo_bn epo_bo epo_bp epo_bq epo_br epo_bs epo_bt epo_bu epo_bv epo_bw epo_bx epo_by "
                   data-testid="session-tabs-tab"
                 >
                   <div
@@ -691,7 +691,7 @@ exports[`TabsAdvanced component should render with compact size 1`] = `
                 aria-disabled="true"
                 aria-roledescription="sortable-tabpanel-2"
                 aria-selected="false"
-                class="epo_eg epo_b4 epo_b5 epo_b6 epo_b7 epo_b8 epo_ai epo_b9 epo_ba"
+                class="epo_c8 epo_b4 epo_b5 epo_b6 epo_b7 epo_b8 epo_ai epo_b9 epo_ba"
                 data-key="2"
                 data-testid="session-tabs-list-item-last"
                 role="tab"
@@ -699,7 +699,7 @@ exports[`TabsAdvanced component should render with compact size 1`] = `
                 tabindex="-1"
               >
                 <div
-                  class="epo_am epo_eh epo_ei epo_ae epo_al epo_bd epo_be epo_bf epo_bg epo_bh epo_bi epo_bj epo_ej epo_bl epo_bm epo_bn epo_bo epo_bp epo_bq epo_br epo_bs epo_bt epo_bu epo_bv epo_bw epo_bx epo_by "
+                  class="epo_am epo_c9 epo_ca epo_ae epo_al epo_bd epo_be epo_bf epo_bg epo_bh epo_bi epo_bj epo_cb epo_bl epo_bm epo_bn epo_bo epo_bp epo_bq epo_br epo_bs epo_bt epo_bu epo_bv epo_bw epo_bx epo_by "
                   data-testid="session-tabs-tab"
                 >
                   <div
@@ -972,7 +972,7 @@ exports[`TabsAdvanced component should render with mini size 1`] = `
                 aria-disabled="true"
                 aria-roledescription="sortable-tabpanel-2"
                 aria-selected="false"
-                class="epo_eg epo_b4 epo_b5 epo_b6 epo_b7 epo_b8 epo_ai epo_b9 epo_ba"
+                class="epo_c8 epo_b4 epo_b5 epo_b6 epo_b7 epo_b8 epo_ai epo_b9 epo_ba"
                 data-key="2"
                 data-testid="session-tabs-list-item-last"
                 role="tab"
@@ -980,7 +980,7 @@ exports[`TabsAdvanced component should render with mini size 1`] = `
                 tabindex="-1"
               >
                 <div
-                  class="epo_am epo_eh epo_ei epo_ae epo_al epo_bd epo_be epo_bf epo_bg epo_bh epo_bi epo_bj epo_ej epo_bl epo_bm epo_bn epo_bo epo_bp epo_bq epo_br epo_bs epo_bt epo_bu epo_bv epo_bw epo_bx epo_by "
+                  class="epo_am epo_c9 epo_ca epo_ae epo_al epo_bd epo_be epo_bf epo_bg epo_bh epo_bi epo_bj epo_cb epo_bl epo_bm epo_bn epo_bo epo_bp epo_bq epo_br epo_bs epo_bt epo_bu epo_bv epo_bw epo_bx epo_by "
                   data-testid="session-tabs-tab"
                 >
                   <div

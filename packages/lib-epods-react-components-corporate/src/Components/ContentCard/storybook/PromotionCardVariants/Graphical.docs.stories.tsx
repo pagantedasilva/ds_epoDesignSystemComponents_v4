@@ -1,0 +1,34 @@
+import React from 'react';
+import { ContentCard, ContentCardButtonMenu, ContentCardContent, ContentCardTag } from '../..';
+import { Button } from '../../../Button';
+import { StorybookImageMock } from '../../../CardSubcomponents/StorybookImageMock';
+import { CardTitleSubcomponent } from '../../../CardSubcomponents/Title';
+import { CardSubcomponentProps } from '../../../CardSubcomponents/types';
+
+export default {
+  title: 'Cards/Promotion Card/Variants/Graphical',
+  component: ContentCard,
+};
+
+export const _Graphical = ({ ...args }: CardSubcomponentProps) => {
+  return (
+    <ContentCard {...args}>
+      <ContentCardTag>Photos</ContentCardTag>
+      <ContentCardButtonMenu>
+        <Button theme="secondary" iconAfter="zoom_in" aria-label="action_name" onlyIcon shape="pill" size="compact" />
+        <Button
+          theme="secondary"
+          iconAfter="more_horiz"
+          aria-label="action_name"
+          onlyIcon
+          shape="pill"
+          size="compact"
+        />
+      </ContentCardButtonMenu>
+      <StorybookImageMock />
+      <ContentCardContent>
+        <CardTitleSubcomponent>EPO & the world of tomorrow</CardTitleSubcomponent>
+      </ContentCardContent>
+    </ContentCard>
+  );
+};

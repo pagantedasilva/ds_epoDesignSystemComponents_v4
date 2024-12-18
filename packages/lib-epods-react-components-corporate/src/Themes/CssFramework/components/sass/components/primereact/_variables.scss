@@ -875,6 +875,8 @@ $imagePreviewActionIconHeight: 3rem !default;
 $imagePreviewActionIconFontSize: 1.5rem !default;
 $imagePreviewActionIconBorderRadius: 50% !default;
 
+@import '../../../../abstracts/meta-data.scss';
+
 :root {
 	font-family: var(--epods--font-secondary);
 	font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';

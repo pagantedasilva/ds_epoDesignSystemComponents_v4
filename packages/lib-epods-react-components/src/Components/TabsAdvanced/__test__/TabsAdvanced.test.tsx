@@ -5,15 +5,17 @@ import React, { useState } from 'react';
 import { TabsAdvanced } from '../';
 import { wrappedWithTheme } from '../../../Utilities/test/test-utils';
 import { TAB_ITEM_TEST_ID } from '../constants';
-import { debug } from 'console';
-import { ITabItem, ITabPopoverOption } from '../types';
+import { ITabItem, TTabPopoverOption } from '../types';
 import { findIndexes, getProcessedOptions } from '../utils';
 
 describe('TabsAdvanced component', () => {
-  const defaultTabOptions = [
+  /* const activateTab = jest.fn();
+  const swapSession = jest.fn();
+  const onDropdownAction = jest.fn(); */
+
+  const defaultTabOptions: TTabPopoverOption[] = [
     {
       label: 'Session history',
-      icon: false,
     },
     { label: 'Clone', icon: 'content_copy', actionId: 'clone' },
     { label: 'Rename', icon: 'mode_edit', actionId: 'rename' },
@@ -275,7 +277,7 @@ describe('TabsAdvanced component', () => {
 
   test.skip('should clone tab after right click and Clone option', () => {
     const { container } = render(<SessionTabsComponent />);
-    expect(screen.getByTestId('session-tabs-list').textContent).toBe('Tab 1 Tab 2 Tab 3 ');
+    expect(screen.getByTestId('session-tabs-list').textContent).toBe('Tab 1Tab 2Tab 3');
     const tabs = screen.queryAllByTestId(TAB_ITEM_TEST_ID);
     fireEvent.contextMenu(tabs[0]);
     expect(screen.queryByLabelText('Clone')).toBeInTheDocument(); // TODO: Fix test
@@ -436,11 +438,9 @@ describe('SessionTabs component with tab overflow', () => {
   const defaultTabOptions = [
     {
       label: 'Session history',
-      icon: false,
     },
     {
       label: 'Session history',
-      icon: false,
     },
     { label: 'Clone', icon: 'content_copy', actionId: 'clone' },
     { label: 'Rename', icon: 'mode_edit', actionId: 'rename' },
@@ -767,7 +767,7 @@ describe('findIndexes', () => {
 describe('getProcessedOptions', () => {
   test('should return undefined when showOptions is false', () => {
     const item: ITabItem = { id: '1', name: 'Tab 1', editName: jest.fn() };
-    const result = getProcessedOptions(item, false, []);
+    const result = getProcessedOptions(item, []);
     expect(result).toBeUndefined();
   });
 
@@ -779,8 +779,8 @@ describe('getProcessedOptions', () => {
       prependPopoverOptions: [{ label: 'Prepend 1', disabled: false }],
       appendPopoverOptions: [{ label: 'Append 1', disabled: false }],
     };
-    const options: ITabPopoverOption[] = [{ label: 'Default 1', disabled: false }];
-    const result = getProcessedOptions(item, true, options);
+    const options: TTabPopoverOption[] = [{ label: 'Default 1', disabled: false }];
+    const result = getProcessedOptions(item, options);
 
     expect(result).toEqual([
       { label: 'Prepend 1', disabled: false },
@@ -793,15 +793,15 @@ describe('getProcessedOptions', () => {
 
   test('should handle missing prependPopoverOptions and appendPopoverOptions gracefully', () => {
     const item: ITabItem = { id: '1', name: 'Tab 1', editName: jest.fn() };
-    const options: ITabPopoverOption[] = [{ label: 'Default 1', disabled: false }];
-    const result = getProcessedOptions(item, true, options);
+    const options: TTabPopoverOption[] = [{ label: 'Default 1', disabled: false }];
+    const result = getProcessedOptions(item, options);
 
     expect(result).toEqual([{ label: 'Default 1', disabled: false }]);
   });
 
   test('should return empty array when options and item options are undefined', () => {
     const item: ITabItem = { id: '1', name: 'Tab 1', editName: jest.fn() };
-    const result = getProcessedOptions(item, true, undefined);
+    const result = getProcessedOptions(item, undefined);
 
     expect(result).toEqual([]);
   });

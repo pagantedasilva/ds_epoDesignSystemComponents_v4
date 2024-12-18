@@ -446,7 +446,7 @@ exports[`File Input styles should match snapshot with error state 1`] = `
         />
       </div>
     </div>
-    <button
+    <span
       aria-expanded="false"
       aria-label="Open"
       class="undefined epo_cw epo_cx epo_bz epo_cy epo_cz epo_d0 epo_d1 epo_d2 epo_b7 epo_b9 epo_b8 epo_ba epo_cn epo_d3 epo_d4 epo_d5 epo_d6 epo_d7 epo_d8 epo_d9 epo_da epo_db epo_dc epo_dd epo_de epo_df epo_dg epo_dh epo_di epo_dj epo_dk epo_dl epo_dm epo_dn epo_bi epo_do epo_at epo_au epo_dp epo_dq epo_dr epo_ds epo_dt epo_du epo_dv epo_dw epo_dx epo_dy epo_dz epo_e0 epo_e1 epo_e2 epo_e3 epo_ay epo_e4 epo_br epo_e5 epo_e6 epo_bm epo_bn epo_bl epo_bk epo_e7 epo_e8 epo_e9 epo_ea epo_eb epo_ec"
@@ -1126,7 +1126,7 @@ exports[`File Input w/ Context Menu should match snapshot with contextmenu 1`] =
         />
       </div>
     </div>
-    <button
+    <span
       aria-expanded="false"
       aria-label="Open"
       class="undefined epo_cw epo_cx epo_bz epo_cy epo_cz epo_d0 epo_d1 epo_d2 epo_b7 epo_b9 epo_b8 epo_ba epo_cn epo_d3 epo_d4 epo_d5 epo_d6 epo_d7 epo_d8 epo_d9 epo_da epo_db epo_dc epo_dd epo_de epo_df epo_dg epo_dh epo_di epo_dj epo_dk epo_dl epo_dm epo_dn epo_bi epo_do epo_at epo_au epo_dp epo_dq epo_dr epo_ds epo_dt epo_du epo_dv epo_dw epo_dx epo_dy epo_dz epo_e0 epo_e1 epo_e2 epo_e3 epo_ay epo_e4 epo_br epo_e5 epo_e6 epo_bm epo_bn epo_bl epo_bk epo_e7 epo_e8 epo_e9 epo_ea epo_eb epo_ec"

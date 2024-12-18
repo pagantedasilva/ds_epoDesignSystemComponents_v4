@@ -61,7 +61,18 @@ export const parameters = {
         'EPO',
         ['Header', 'ApplicationNumber', 'DossierInput', 'Examiner'],
         'Forms',
-        ['Input', 'Textarea', 'Checkbox', 'Combobox', 'RadioGroup', 'Toggle', 'Dropdown', 'Datepicker', 'Slider', 'FileUpload'],
+        [
+          'Input',
+          'Textarea',
+          'Checkbox',
+          'Combobox',
+          'RadioGroup',
+          'Toggle',
+          'Dropdown',
+          'Datepicker',
+          'Slider',
+          'FileUpload',
+        ],
         'Navigation',
         'Information',
         'Overlays',
@@ -88,20 +99,20 @@ export const parameters = {
   //   classTarget: 'body',
   //   stylePreview: true,
   // },
-  theme: {
-    selector: 'body',
-    dataAttr: 'epo-theme',
-    /* Put all theme options in
-	  themeOptions. You can name
-	  customeTheme as you want.*/
-    themeOptions: {
-      default: '', // empty string for option to get back to default theme
-      customeNeutralLight: 'light',
-      customeNeutralDark: 'dark',
-      customeCoporate: 'corporate',
-    },
-    defaultTheme: '',
-  },
+  // theme: {
+  //   selector: 'body',
+  //   dataAttr: 'epo-theme',
+  //   /* Put all theme options in
+	//   themeOptions. You can name
+	//   customeTheme as you want.*/
+  //   themeOptions: {
+  //     default: '', // empty string for option to get back to default theme
+  //     customeNeutralLight: 'light',
+  //     customeNeutralDark: 'dark',
+  //     customeCoporate: 'corporate',
+  //   },
+  //   defaultTheme: '',
+  // },
 };
 
 export const decorators = [

@@ -1,0 +1,159 @@
+name: Deploy react-components/react-components-corporate storybook to GCS
+
+on:
+  # Allows you to run this workflow manually from the Actions tab
+  workflow_dispatch:
+    inputs:
+      package:
+        description: 'Choose the package for storybook deployment'
+        required: true
+        default: 'lib-epods-react-components'
+        options:
+          - 'lib-epods-react-components'
+          - 'lib-epods-react-components-corporate'
+      node_version:
+        description: 'Node version'
+        required: true
+        default: '20'
+
+env:
+  NODE_VERSION: '20'
+  BUILD_TOOL: npm
+  PACKAGE: ${{ github.event.inputs.package || 'lib-epods-react-components' }}
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  build:
+    runs-on: [design-system-default]
+    outputs:
+      package_version: ${{ steps.package_version.outputs.package_version }}
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ github.event.inputs.node_version || env.NODE_VERSION }}
+
+      - name: Private EPO actions checkout
+        uses: actions/checkout@v4
+        with:
+          repository: platform/gh-actions
+          ref: ${{ inputs.branch || 'master' }}
+          path: ./.github/epo
+
+      - name: Set deployment source folder
+        run: |
+          DEPLOYMENT_SOURCE_FOLDER=./packages/${{ env.PACKAGE }}
+          echo "DEPLOYMENT_SOURCE_FOLDER=$DEPLOYMENT_SOURCE_FOLDER" >> $GITHUB_ENV
+
+      - name: Log deployment source folder variables
+        run: |
+          echo "DEPLOYMENT_SOURCE_FOLDER id ${{ env.DEPLOYMENT_SOURCE_FOLDER }} $DEPLOYMENT_SOURCE_FOLDER"
+
+      - name: Get package alias and version
+        id: package_version
+        run: |
+          PACKAGE_VERSION=$(node -p "require('$DEPLOYMENT_SOURCE_FOLDER/package.json').version")
+          echo "PACKAGE_VERSION=$PACKAGE_VERSION" >> $GITHUB_ENV
+          echo "::set-output name=package_version::$PACKAGE_VERSION"
+
+          if [ '${{ env.PACKAGE }}' == 'lib-epods-react-components' ]; then
+            echo 'PACKAGE_ALIAS=lib-react-ui' >> $GITHUB_ENV
+          else
+            echo 'PACKAGE_ALIAS=lib-react-ui-corporate' >> $GITHUB_ENV
+          fi
+
+      - name: Build Storybook for ${{ env.PACKAGE }}
+        uses: ./.github/epo/composite/build
+        with:
+          build-tool: ${{ env.BUILD_TOOL }}
+          build-config: |
+            dir: "."
+            buildCmds: |
+              NODE_OPTIONS="--max-old-space-size=8192"
+              npm run install-all &&
+              npm run build-prod &&
+              npm run $PACKAGE_ALIAS:build-storybook
+
+        # upload artifacts (files or directories) within the workflow on GitHub and make them available for download to gcs after the workflow is completed.
+      - name: Upload storybook artifact
+        uses: actions/upload-artifact@v3
+        with:
+          name: rcv3-gcs-build
+          path: ${{ env.DEPLOYMENT_SOURCE_FOLDER }}/.out
+
+  deploy_gcs:
+    env:
+      GH_PATH: 'dist'
+      GCP_PROJECT: 'np-epo-designsystem-prj-7f35'
+      GCP_WORKLOAD_PROVIDER: 'projects/375841398616/locations/global/workloadIdentityPools/epo-systems/providers/github-enterprise'
+      GCP_SERVICE_ACCOUNT: 'np-epo-sac-gcs-uploader@np-epo-designsystem-prj-7f35.iam.gserviceaccount.com'
+      DEPLOYMENT_TARGET_BUCKET: 'gs://np-epo-designsystem-euwe3-gcs-main' #  remove gs:// if no SDK use
+      BASE_URL: design-system.apps-staging.epo.org
+
+    permissions:
+      contents: read
+      id-token: write
+
+    runs-on: design-system-default
+    needs: build
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Get major.minor version
+        id: major_minor_version
+        run: |
+          MAJOR_MINOR_VERSION=$(echo ${{ needs.build.outputs.package_version }} | cut -d '.' -f 1,2)
+          echo "MAJOR_MINOR_VERSION=$MAJOR_MINOR_VERSION" >> $GITHUB_ENV
+
+      - name: Set target package folder
+        run: |
+          if [ '${{ env.PACKAGE }}' == 'lib-epods-react-components' ]; then
+            echo 'DEPLOYMENT_TARGET_FOLDER=neutral' >> $GITHUB_ENV
+          else
+            echo 'DEPLOYMENT_TARGET_FOLDER=corporate' >> $GITHUB_ENV
+          fi
+
+      - name: Set dynamic destination path
+        id: set_destination_path
+        run: |
+          DESTINATION_PATH="${{ env.DEPLOYMENT_TARGET_BUCKET }}/storybook/${{ env.DEPLOYMENT_TARGET_FOLDER }}/${{ env.MAJOR_MINOR_VERSION }}"
+          echo "DESTINATION_PATH=$DESTINATION_PATH" >> $GITHUB_ENV
+
+      - uses: google-github-actions/auth@v1
+        id: google-auth
+        with:
+          workload_identity_provider: ${{ env.GCP_WORKLOAD_PROVIDER }}
+          service_account: ${{ env.GCP_SERVICE_ACCOUNT }}
+
+      - uses: actions/download-artifact@v3
+        with:
+          name: rcv3-gcs-build
+          path: ${{ env.GH_PATH }}
+
+      - name: Setup gcloud SDK
+        uses: google-github-actions/setup-gcloud@v2
+        with:
+          project_id: ${{ env.GCP_PROJECT }}
+
+      - name: Upload files to GCS, invalidate caches
+        run: |
+          # Upload, update GCS objects and set Cache-Control headers
+          # -r recursively copy the contents of any directories that match the source path expression
+          # --cache-control determines how caches should handle requests and responses
+          gcloud storage rsync --delete-unmatched-destination-objects --checksums-only --recursive --cache-control="public, max-age=3600" $GH_PATH/ $DESTINATION_PATH
+
+      - name: Log deployment details
+        run: |
+          echo "Storybook of ${{ env.PACKAGE }} version ${{ needs.build.outputs.package_version }} was deployed to: $DESTINATION_PATH"

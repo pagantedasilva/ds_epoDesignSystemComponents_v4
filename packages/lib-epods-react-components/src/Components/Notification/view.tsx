@@ -6,7 +6,12 @@ import { Button } from '../Button';
 import { MIcon } from '../Icon';
 import { Link } from '../Link';
 import { overrides as customOverrides } from './overrides';
-import { notificationActionStyle, notificationExternalLinkStyle, notificationTextStyle } from './styles';
+import {
+  notificationActionStyle,
+  notificationExternalLinkStyle,
+  notificationTextStyle,
+  notificationTitleStyle,
+} from './styles';
 import { IDummyProps } from './types';
 
 type EpoType = IDummyProps;
@@ -20,8 +25,9 @@ const limitText = (text: string, characterLimit = 200) => {
 
 export const View = React.forwardRef((props: EpoType, ref: any) => {
   const [css] = useStyletron();
-  const { overrides, showIcon, ...rest } = props;
+  const { overrides, showIcon, title, text, link, overrideIcon, ...rest } = props;
   const textToShow = props.text ? limitText(props.text) : undefined;
+  const onlyText = (!title || !text) && !link;
 
   let kindIcon = 'chat';
   let colorIcon = 'var(--epods--color-text-ds-blue)';
@@ -52,23 +58,33 @@ export const View = React.forwardRef((props: EpoType, ref: any) => {
       kind={undefined}
       overrides={overrides ? mergeOverrides(customOverrides(rest), overrides) : customOverrides(rest)}
     >
-      {showIcon && (
-        <div>
-          <MIcon icon={kindIcon} color={colorIcon} size={'24px'} aria-hidden="true"></MIcon>
-        </div>
-      )}
-      <div style={{ flexGrow: '1' }}>
-        {props.title && (
-          <div>
-            <h4
-              className={css({
-                marginTop: '0',
-                marginBottom: 'var(--epods--space-inset-m)',
-                color: 'var(--epods--color-text-primary)',
-              })}
-            >
-              {props.title}
-            </h4>
+      <div
+        style={{
+          flexGrow: 1,
+          width: 'auto',
+          ...(onlyText && { padding: 'var(--epods--notification-body-padding-vertical) 0' }),
+        }}
+      >
+        {(title || showIcon) && (
+          <div
+            className={css({
+              display: 'flex',
+              alignItems: 'center',
+              gap: 'var(--epods--space-inset-s2)',
+              marginBottom: 'var(--epods--space-inset-m)',
+            })}
+          >
+            {showIcon && (
+              <div style={{ display: 'flex', alignItems: 'center' }}>
+                <MIcon
+                  icon={overrideIcon || kindIcon}
+                  color={colorIcon}
+                  size="var(--epods--notification-icon-size)"
+                  aria-hidden="true"
+                />
+              </div>
+            )}
+            {title && <div className={css(notificationTitleStyle)}>{title}</div>}
           </div>
         )}
         <span style={notificationTextStyle}>{textToShow}</span>

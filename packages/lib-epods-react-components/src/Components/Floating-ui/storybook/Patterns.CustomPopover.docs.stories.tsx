@@ -1,5 +1,5 @@
 import React from 'react';
-import { FloatingDropdownMenu } from '../Components/viewFloatingElements';
+import { FloatingDropdownMenu } from '../index';
 import { useStyletron } from 'styletron-react';
 import { Button } from '../../Button';
 import { generateNestedList, exampleContentGenerator, SliderControls, cardClass } from './utils/StorybookUtils';
@@ -59,7 +59,7 @@ export const DropdownButton = () => {
           }
           onClick={(selectedItem) => {
             alert('element Clicked');
-            console.log('selectedItem?.item.actionId', selectedItem?.item.actionId);
+            console.log('selectedItem', selectedItem);
           }}
         />
       </div>

@@ -67,6 +67,14 @@ export const notificationTextStyle: React.CSSProperties = {
   color: 'var(--epods--color-text-primary)',
 };
 
+export const notificationTitleStyle = {
+  margin: 'var(--epods--notification-title-margin)',
+  color: 'var(--epods--color-text-primary)',
+  fontSize: 'var(--epods--notification-title-size)',
+  lineHeight: 'var(--epods--notification-title-lineHeight)',
+  fontWeight: 'var(--epods--notification-title-weight)',
+};
+
 export const notificationActionStyle: React.CSSProperties = {
   marginTop: 'var(--epods--notification-action-margin-top)',
   display: 'flex',
