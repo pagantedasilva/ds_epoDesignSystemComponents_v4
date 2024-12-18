@@ -18,7 +18,7 @@ export const Banner = (props: BannerProps) => {
       {...{ part: `epo-banner-${meta.version}` }}
       className={`position-relative w-100 ${css(wrapperStyles(item.imageUrl, aspectRatioPercentage, item.aspectRatio))}`}
     >
-      <div className={`d-flex position-absolute ${css(itemStyles())}`}>
+      <div className={`d-flex position-absolute rounded ${css(itemStyles(aspectRatioPercentage))}`}>
         <ListItem
           title={item.title}
           description={item.description}
@@ -26,7 +26,7 @@ export const Banner = (props: BannerProps) => {
           /* onKeyDown={(e) => {
                   handleKeyDown(e, index, items.length);
                 }} */
-          className={`border-0 m-0 ${css({
+          className={`epo-banner-list border-0 m-0 ${css({
             cursor: 'pointer',
           })}`}
         />
