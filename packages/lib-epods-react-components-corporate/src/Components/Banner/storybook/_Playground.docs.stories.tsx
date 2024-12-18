@@ -1,13 +1,11 @@
 import React from 'react';
 import { Banner } from '..';
-import { argTypes } from './config/argTypes';
 import { useStyletron } from '../../../Themes';
 import { mediaStyles } from './styles';
 
 export default {
   title: 'Information/Banner',
   component: Banner,
-  argTypes: argTypes,
 };
 
 export const Playground = () => {

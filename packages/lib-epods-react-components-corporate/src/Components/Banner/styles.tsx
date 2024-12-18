@@ -46,6 +46,5 @@ export const itemStyles = (aspectRatioPercentage) => {
       height: `calc(${aspectRatioPercentage} / 2)`,
     },
   } as StyleObject;
-  console.log('ITEMSTYLES', styles);
   return styles;
 };
