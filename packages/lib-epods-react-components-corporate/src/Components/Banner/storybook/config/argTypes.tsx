@@ -5,7 +5,7 @@ export const argTypes = {
       category: 'Content',
     },
     control: { type: 'text' },
-    defaultValue: 'https://picsum.photos/600/300', //'https://placehold.co/600x300/png',
+    defaultValue: 'https://picsum.photos/600/300',
   },
   aspectRatio: {
     description: 'Aspect Ratio of the image',
