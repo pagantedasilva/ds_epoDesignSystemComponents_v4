@@ -68,12 +68,6 @@ export const argTypes = {
     type: 'string',
   },
 
-  frozenWidth: {
-    description: 'Width of the frozen part in a scrollable DataTable',
-    table: { category: 'Control' },
-    type:  'string',
-  },
-
   //-----------------------------------
 
   story: { table: { disable: true } },
