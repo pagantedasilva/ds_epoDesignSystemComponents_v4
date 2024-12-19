@@ -37,7 +37,6 @@ export const Playground = ({
   scrollable,
   scrollHeight = '400px',
   selectionMode,
-  selection,
   rowHover,
   resizableColumns,
 }: DataTableProps) => {

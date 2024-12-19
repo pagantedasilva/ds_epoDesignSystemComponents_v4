@@ -56,22 +56,6 @@ export const argTypes = {
     control: { type: 'select', options: ['multiple', 'single'], defaultValue: 'multiple' },
   },
 
-  selection: {
-    description: 'Selected row in single mode or an array of values in multiple mode',
-    table: { category: 'Control' },
-    type: {
-      summary: 'any',
-    },
-  },
-  
-  contextMenuSelection: {
-    description: 'Selected row in single mode or an array of values in multiple mode',
-    table: { category: 'Control' },
-    type: {
-      summary: 'any',
-    },
-  },
-
   scrollable: {
     description: 'When specified, enables horizontal and/or vertical scrolling',
     table: { category: 'Control' },
