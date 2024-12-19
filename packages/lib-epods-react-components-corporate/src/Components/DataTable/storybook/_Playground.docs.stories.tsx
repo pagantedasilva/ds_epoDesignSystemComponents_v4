@@ -39,6 +39,7 @@ export const Playground = ({
   selectionMode,
   rowHover,
   resizableColumns,
+  frozen
 }: DataTableProps) => {
   const [items, setItems] = useState<DataTableProps[]>([]);
 
@@ -229,6 +230,7 @@ export const Playground = ({
           filterMatchMode="contains"
           filterField="data.text"
           style={{ width: '25%' }}
+          frozen={frozen}
         />
         <Column
           field="description"

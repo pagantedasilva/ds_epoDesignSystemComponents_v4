@@ -7,6 +7,7 @@ export const argTypes = {
   filterAdvanced: { table: { category: 'Variants (non-properties)' }, type: 'boolean' },
   sortable: { table: { category: 'Variants (non-properties)' }, type: 'boolean' },
   selectable: { table: { category: 'Column properties' }, type: 'boolean' },
+  frozen: { table: { category: 'Column properties' }, type: 'boolean' },
   size: {
     table: { category: 'Theme and layout' },
     control: { type: 'select', options: ['small', 'normal', 'large'], defaultValue: 'default' },
