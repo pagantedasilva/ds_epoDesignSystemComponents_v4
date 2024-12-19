@@ -64,7 +64,7 @@ module.exports = {
     {
       label: 'as notification',
       url: baseUrl + 'iframe.html?id=information-badge--playground&args=isNotification:true&viewMode=story',
-      selectors: ['span'],
+      // selectors: ['span'],
       postInteractionWait: 1000,
       selectorExpansion: true,
       misMatchThreshold: 0.1,
