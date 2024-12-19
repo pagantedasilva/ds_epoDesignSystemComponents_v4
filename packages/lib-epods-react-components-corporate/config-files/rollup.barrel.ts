@@ -12,7 +12,6 @@ export const barrel = {
     'src/Components/Checkbox/index.tsx',
     'src/Components/Chip/index.tsx',
     'src/Components/CookieLayer/index.tsx',
-    'src/Components/ContentCard/index.tsx',
     'src/Components/ControlledCarousel/index.tsx',
     'src/Components/CorporateBadge/index.tsx',
     'src/Components/CorporateHeader/index.tsx',

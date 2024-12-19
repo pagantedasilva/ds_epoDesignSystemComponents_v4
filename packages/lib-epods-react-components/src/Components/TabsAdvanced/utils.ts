@@ -58,7 +58,7 @@ export function findItemAndIndexById(
   return { item: item, index: itemIndex };
 }
 
-export const getProcessedOptions = (item: ITabItem, options: TTabPopoverOption[]) => {
+export const getProcessedOptions = (item: ITabItem, options?: TTabPopoverOption[]) => {
   const prependOptions = item.prependPopoverOptions
     ? [...item.prependPopoverOptions, { separator: true, disabled: true }]
     : [];
