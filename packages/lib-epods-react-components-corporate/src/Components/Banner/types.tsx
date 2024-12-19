@@ -9,4 +9,6 @@ export type BannerProps = {
   captionTitle?: string;
   captionDescription?: string;
   captionAction?: any;
+  maxWidth?:number | string
+  maxHeight?:number | string
 };

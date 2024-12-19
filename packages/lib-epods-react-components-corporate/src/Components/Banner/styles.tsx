@@ -5,34 +5,20 @@ export const BannerLGBreakpoint = '@media screen and (max-width: 992px)';
 export const BannerMDBreakpoint = '@media screen and (max-width: 768px)';
 export const BannerSMBreakpoint = '@media screen and (max-width: 510px)';
 
-export const wrapperStyles = (imageUrl, aspectRatioPercentage, aspectRatio) => {
+export const wrapperStyles = (imageUrl, aspectRatio, maxWidth, maxHeight) => {
   const styles = {
-    width: '100%',
-    maxWidth: '948px',
+    maxWidth: maxWidth,
     backgroundImage: `url(${imageUrl})`,
     backgroundSize: 'cover',
     backgroundPosition: 'center',
     backgroundRepeat: 'no-repeat',
-    paddingTop: `${aspectRatioPercentage}%`,
     aspectRatio: aspectRatio,
-    '@media screen and (max-width: 992px)': {
-      minWidth: '500px',
-    },
-    '@media screen and (max-width: 510px)': {
-      maxWidth: '568px',
-      maxHeight: '426px',
-      flexDirection: 'column',
-    },
-    '@media screen and (max-width: 300px)': {
-      maxWidth: '375px',
-      maxHeight: '500px',
-      flexDirection: 'column',
-    },
+    maxHeight:maxHeight,
   } as StyleObject;
   return styles;
 };
 
-export const itemStyles = (aspectRatioPercentage) => {
+export const itemStyles = () => {
   const styles = {
     bottom: '10px',
     left: '10px',
@@ -40,9 +26,6 @@ export const itemStyles = (aspectRatioPercentage) => {
     width: 'calc(100% - 20px)',
     boxShadow: '0 2px 10px rgba(0, 0, 0, 0.2)',
     padding: '10px',
-    '@media screen and (max-width: 992px)': {
-      height: `calc(${aspectRatioPercentage} / 2)`,
-    },
   } as StyleObject;
   return styles;
 };

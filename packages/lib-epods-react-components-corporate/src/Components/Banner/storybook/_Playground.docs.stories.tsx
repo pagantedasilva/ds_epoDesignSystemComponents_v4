@@ -1,10 +1,12 @@
 import React from 'react';
 import { Banner } from '..';
 import { useStyletron } from '../../../Themes';
+import { argTypes } from './config/argTypes';
 
 export default {
   title: 'Information/Banner',
   component: Banner,
+  argTypes: argTypes,
 };
 
 const mediaStyles = {
@@ -15,32 +17,38 @@ const mediaStyles = {
   },
 };
 
-export const Playground = () => {
+export const Playground = ({ imageUrl, aspectRatio, maxHeight, maxWidth, ...args }) => {
   const [css] = useStyletron();
 
   return (
     <div className={`d-flex p-m align-items-center gap-s ${css(mediaStyles)}`}>
       <Banner
-        imageUrl={'https://picsum.photos/600/300'}
-        aspectRatio="16/9"
+        imageUrl={imageUrl}
+        aspectRatio={aspectRatio}
         captionTitle={'Are you new in patents?'}
         captionDescription={
           'Our e-learning centre is home to downloadable materials, videos, quizzes, live webinars, forums and much more to help you get from idea to impact.'
         }
         captionAction={() => {
-          console.log('Caption click');
+          console.log('Teste');
         }}
+        maxHeight={maxHeight}
+        maxWidth={maxWidth}
+        {...args}
       />
       <Banner
-        imageUrl={'https://picsum.photos/600/300'}
-        aspectRatio="16/9"
+        imageUrl={imageUrl}
+        aspectRatio={aspectRatio}
         captionTitle={'Are you new in patents?'}
         captionDescription={
           'Our e-learning centre is home to downloadable materials, videos, quizzes, live webinars, forums and much more to help you get from idea to impact.'
         }
         captionAction={() => {
-          console.log('Caption click');
+          console.log('Teste');
         }}
+        maxHeight={maxHeight}
+        maxWidth={maxWidth}
+        {...args}
       />
     </div>
   );

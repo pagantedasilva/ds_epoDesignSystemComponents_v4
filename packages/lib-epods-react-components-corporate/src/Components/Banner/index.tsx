@@ -5,16 +5,14 @@ import { wrapperStyles, itemStyles } from './styles';
 import { ListItem } from '../ListItem';
 
 export const Banner = (props: BannerProps) => {
-  const { className, captionAction, imageUrl, aspectRatio, captionTitle, captionDescription } = props;
-  const parsedAspectRatio = typeof aspectRatio === 'string' ? parseFloat(aspectRatio) : aspectRatio;
-  const aspectRatioPercentage = parsedAspectRatio ? (1 / parsedAspectRatio) * 100 : 0;
+  const { className, captionAction, imageUrl, aspectRatio, captionTitle, captionDescription, maxWidth, maxHeight } = props;
   const [css] = useStyletron();
 
   return (
     <div
-      className={`${className || ''} position-relative w-100 ${css(wrapperStyles(imageUrl, aspectRatioPercentage, aspectRatio))}`}
+      className={`${className || ''} position-relative w-100 ${css(wrapperStyles(imageUrl, aspectRatio, maxWidth, maxHeight))}`}
     >
-      <div className={`d-flex position-absolute rounded ${css(itemStyles(aspectRatioPercentage))}`}>
+      <div className={`d-flex position-absolute rounded ${css(itemStyles())}`}>
         <ListItem
           title={captionTitle}
           description={captionDescription}
