@@ -30,7 +30,7 @@ export const Playground = ({ imageUrl, aspectRatio, maxHeight, maxWidth, ...args
           'Our e-learning centre is home to downloadable materials, videos, quizzes, live webinars, forums and much more to help you get from idea to impact.'
         }
         captionAction={() => {
-          console.log('Teste');
+          console.log('Banner click');
         }}
         maxHeight={maxHeight}
         maxWidth={maxWidth}
@@ -44,7 +44,7 @@ export const Playground = ({ imageUrl, aspectRatio, maxHeight, maxWidth, ...args
           'Our e-learning centre is home to downloadable materials, videos, quizzes, live webinars, forums and much more to help you get from idea to impact.'
         }
         captionAction={() => {
-          console.log('Teste');
+          console.log('Banner click');
         }}
         maxHeight={maxHeight}
         maxWidth={maxWidth}

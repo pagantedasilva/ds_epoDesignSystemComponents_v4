@@ -32,5 +32,4 @@ export const argTypes = {
     defaultValue: '948px',
   },
   buttons: { table: { disable: true }, hide: true },
-  overrides: { table: { disable: false }, hude: true },
 };
