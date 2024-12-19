@@ -29,6 +29,47 @@
     line-height: var(--epods--line-height-c5s);
     /* font-size: ; */
   }
+
+  .p-datatable-wrapper {
+    .p-checkbox.p-component.p-highlight {
+      border: none;
+
+      &:has(.p-checkbox-input:focus) {
+        outline: 2px solid var(--epods--checkbox-tickFillSelected);
+        padding: 3px;
+      }
+
+      .p-checkbox-box {
+        background: var(--epods--checkbox-tickFillSelected);
+        svg {
+          width: 12px;
+          height: 12px;
+        }
+      }
+    }
+
+    .p-checkbox.p-component {
+      border-radius: 4px;
+      border: 1px solid var(--epods--color-bg-scroll);
+      padding: 2px;
+      width: 24px;
+      height: 24px;
+
+      .p-checkbox-input {
+        width: 20px;
+        height: 20px;
+      }
+
+      .p-checkbox-box {
+        background: var(--epods--color-bg-scroll);
+        border: none;
+
+        &:enabled:hover {
+          background: var(--epods--checkbox-tickFillSelected);
+        }
+      }
+    }
+  }
   .p-datatable-tbody {
     > tr {
       &.p-datatable-dragpoint-top > td {
@@ -39,24 +80,19 @@
         box-shadow: inset 0 -2px 0 0 $primaryColor;
       }
 
-     /*  .p-checkbox.p-component.p-highlight {
-        border:none;
+      .p-checkbox.p-component.p-highlight {
+        border: none;
 
-        &:active {
-          border: 1px solid var(--epods--checkbox-tickFillSelected);
-          box-shadow: 0 0 0 2.01px var(--epods--color-bg), 0 0 0 4.01px var(--epods--color-border-focus) !important;
+        &:has(.p-checkbox-input:focus) {
+          outline: 2px solid var(--epods--checkbox-tickFillSelected);
+          padding: 3px;
         }
 
-        .p-checkbox-input:active{
-          box-shadow: 0 0 0 2.01px var(--epods--color-bg), 0 0 0 4.01px var(--epods--color-border-focus) !important;
-background-color: red;
-        }
-        
         .p-checkbox-box {
           background: var(--epods--checkbox-tickFillSelected);
           svg {
-            width:12px;
-            height:12px
+            width: 12px;
+            height: 12px;
           }
         }
       }
@@ -71,22 +107,17 @@ background-color: red;
         .p-checkbox-input {
           width: 20px;
           height: 20px;
-
-          &:focus {
-            outline: 10px solid black;
-          }
         }
 
         .p-checkbox-box {
           background: var(--epods--color-bg-scroll);
           border: none;
 
-          
           &:enabled:hover {
             background: var(--epods--checkbox-tickFillSelected);
           }
         }
-      } */
+      }
 
       .p-radiobutton .p-radiobutton-box {
         width: 20px;
