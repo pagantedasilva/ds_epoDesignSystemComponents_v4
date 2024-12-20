@@ -42,15 +42,17 @@ export const DoubleClick = () => {
   return (
     <div className="p-m" style={{ height: '400px', width: '100%' }}>
       <Splitter style={{ height: '100%' }} layout="horizontal" onGutterDoubleClick={doubleClickHandler}>
-        <div>
+        <div className="p-m overflow-auto h-100">
           <h3>Panel 1</h3>
           <p>
             Double-clicking the splitter gutter will maximize the <b>smaller</b> of the two panels.
           </p>
         </div>
-        <div>
+        <div className="p-m overflow-auto h-100">
           <h3>Panel 2</h3>
-          <p>Double-clicking the splitter gutter will maximize the <b>smaller</b> of the two panels.</p>
+          <p>
+            Double-clicking the splitter gutter will maximize the <b>smaller</b> of the two panels.
+          </p>
         </div>
       </Splitter>
     </div>

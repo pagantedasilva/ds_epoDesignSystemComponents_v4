@@ -37,11 +37,11 @@ export const PlaygroundLite = ({
         unstyled={unstyled}
         style={{ height: '100%' }}
       >
-        <div>
+        <div className="p-m overflow-auto h-100">
           <h3>Panel 1</h3>
           <p>This is the content of the first panel. Try resizing the panels by dragging the divider.</p>
         </div>
-        <div>
+        <div className="p-m overflow-auto h-100">
           <h3>Panel 2</h3>
           <p>This is the content of the second panel. Resize the panels to see the effect.</p>
         </div>
