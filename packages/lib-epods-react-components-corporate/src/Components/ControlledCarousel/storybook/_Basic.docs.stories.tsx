@@ -1,7 +1,7 @@
 import React from 'react';
 import { ControlledCarousel, ControlledCarouselProps } from '../index';
 import { Card } from '../../Card';
-import { InsertPhotoOutline } from '../../../../../lib-epods-svg-icons/src/Icons/InsertPhotoOutline';
+import {InsertPhotoOutline} from "@epo/epods-svg-icons/lib/Icons/InsertPhotoOutline"
 
 export default {
   title: 'Navigation/ControlledCarousel',
