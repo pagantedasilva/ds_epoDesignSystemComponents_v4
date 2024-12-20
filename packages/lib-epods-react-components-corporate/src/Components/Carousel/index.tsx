@@ -4,7 +4,7 @@ import { PrimeCarouselStandardProps } from './types';
 import meta from '../../meta-data.json';
 
 export const PrimeCarousel = React.forwardRef((props: PrimeCarouselStandardProps, ref: React.Ref<HTMLDivElement>) => {
-  const { className, disablePaddingX, showNavigators, phantom, onPageChange, circular, page, ...rest } = props;
+  const { className, disablePaddingX, showNavigators, phantom, onPageChange, circular, page = null, ...rest } = props;
 
   return (
     <div
