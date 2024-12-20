@@ -4,7 +4,7 @@
 [data-epo='epo-toggle-#{$version}'],
 [data-epo='epo-data-tree-#{$version}'],
 [data-epo='epo-data-table-#{$version}'],
-.p-datatable-#{$version},
+.epo-data-table-#{$version}, //
 .p-treetable-#{$version},
 :root ::part(epo-checkbox-#{$version}),
 :root ::part(epo-radio-#{$version}),
