@@ -4,7 +4,7 @@ import { Dropdown as BaseDropdown } from '@epo/epods-react-components/lib/Compon
 import { mergeOverrides } from 'baseui';
 import { overrides as customOverrides } from './overrides';
 
-import { OnChangeParams } from '@epo/epods-react-components/lib/Components/Dropdown/types';
+import { OnChangeParams } from "baseui/select/types"
 import { MIcon } from '@epo/epods-react-components/lib/Components/Icon';
 import { useStyletron } from '../../Themes';
 import { optionTick } from './styles';
