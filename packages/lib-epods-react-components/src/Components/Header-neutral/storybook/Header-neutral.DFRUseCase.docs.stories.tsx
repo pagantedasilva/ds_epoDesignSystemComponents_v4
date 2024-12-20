@@ -8,7 +8,6 @@ import { examplesJson, infoDescription } from './config/DocsConfig';
 import { MIcon } from '../../Icon';
 import { FileNumberInput } from '../../File-number-input';
 import { Button } from '../../Button';
-import { EqualizeViewers } from '@epo/epods-svg-icons/lib/Icons/EqualizeViewers';
 import { ApplicationNumber } from '../../Application-number';
 import { DropdownButton } from '../../Dropdown-button';
 import { Badge } from '../../Badge';
@@ -36,7 +35,6 @@ export default {
 export const DFRUseCase = ({ ...args }: HeaderNeutralProps) => {
   const [isFamilyCCDOpen, setIsFamilyCCDOpen] = React.useState(false);
   const [isOCROpen, setIsOCROpen] = React.useState(false);
-  const [isTOCOpen, setIsTOCOpen] = React.useState(false);
   const [isRightLayoutDisplayed, setIsRightLayoutDisplayed] = React.useState(true);
   const [isLeftLayoutDisplayed, setIsLeftLayoutDisplayed] = React.useState(true);
 
