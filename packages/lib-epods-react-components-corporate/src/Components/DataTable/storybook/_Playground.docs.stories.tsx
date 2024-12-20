@@ -214,9 +214,9 @@ export const Playground = ({
         scrollHeight={scrollable && scrollHeight}
         selectionMode={selectionMode}
       >
-        {selectable && !_selectable && <Column rowReorder style={{ width: '0em', paddingRight: '0' }} />}
+        {selectable && !_selectable && <Column frozen={frozen} rowReorder style={{ width: '0em', paddingRight: '0' }} />}
         {selectable && _selectable && (
-          <Column selectionMode={selectionMode === 'single' ? 'single' : 'multiple'} headerStyle={{ width: '3em' }} />
+          <Column frozen={frozen} selectionMode={selectionMode === 'single' ? 'single' : 'multiple'} headerStyle={{ width: '3em' }} />
         )}
 
         <Column
