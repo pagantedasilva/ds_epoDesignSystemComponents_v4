@@ -53,4 +53,110 @@ describe('Icon component', () => {
       expect(screen.getByText('Hello :)')).toBeDefined();
     }
   });
+
+  test('is rendered with correct color "validated"', () => {
+    const IconWithThemeProp = wrappedWithTheme(<MIcon data-testid="epo-icon" icon="warning" color='validated' />);
+    const { getByTestId } = render(<IconWithThemeProp />);
+    const iconTestId = getByTestId('epo-icon');
+    expect(iconTestId).toBeInTheDocument();
+    expect(iconTestId).toHaveStyle(`
+      color: var(--epods--color-signal-success-icon);
+    `);
+  });
+
+  test('is rendered with correct color "error"', () => {
+    const IconWithThemeProp = wrappedWithTheme(<MIcon data-testid="epo-icon" icon="warning" color='error' />);
+    const { getByTestId } = render(<IconWithThemeProp />);
+    const iconTestId = getByTestId('epo-icon');
+    expect(iconTestId).toBeInTheDocument();
+    expect(iconTestId).toHaveStyle(`
+      color: var(--epods--color-signal-error-icon);
+    `);
+  });
+
+  test('is rendered with correct color "warning"', () => {
+    const IconWithThemeProp = wrappedWithTheme(<MIcon data-testid="epo-icon" icon="warning" color='warning' />);
+    const { getByTestId } = render(<IconWithThemeProp />);
+    const iconTestId = getByTestId('epo-icon');
+    expect(iconTestId).toBeInTheDocument();
+    expect(iconTestId).toHaveStyle(`
+      color: var(--epods--color-signal-warning-icon);
+    `);
+  });
+
+  test('is rendered with correct color "information"', () => {
+    const IconWithThemeProp = wrappedWithTheme(<MIcon data-testid="epo-icon" icon="warning" color='information' />);
+    const { getByTestId } = render(<IconWithThemeProp />);
+    const iconTestId = getByTestId('epo-icon');
+    expect(iconTestId).toBeInTheDocument();
+    expect(iconTestId).toHaveStyle(`
+        color: var(--epods--color-signal-info-icon);
+    `);
+  });
+
+  test('is rendered with correct size "x-small"', () => {
+    const IconWithThemeProp = wrappedWithTheme(<MIcon data-testid="epo-icon" icon="warning" size='x-small' />);
+    const { getByTestId } = render(<IconWithThemeProp />);
+    const iconTestId = getByTestId('epo-icon');
+    expect(iconTestId).toBeInTheDocument();
+    expect(iconTestId).toHaveStyle(`
+      width: var(--epods--icon-x-small);
+      height: var(--epods--icon-x-small);
+    `);
+  });
+
+  test('is rendered with correct size "small"', () => {
+    const IconWithThemeProp = wrappedWithTheme(<MIcon data-testid="epo-icon" icon="warning" size='small' />);
+    const { getByTestId } = render(<IconWithThemeProp />);
+    const iconTestId = getByTestId('epo-icon');
+    expect(iconTestId).toBeInTheDocument();
+    expect(iconTestId).toHaveStyle(`
+      width: var(--epods--icon-small);
+      height: var(--epods--icon-small);
+    `);
+  });
+
+  test('is rendered with correct size "medium"', () => {
+    const IconWithThemeProp = wrappedWithTheme(<MIcon data-testid="epo-icon" icon="warning" size='medium' />);
+    const { getByTestId } = render(<IconWithThemeProp />);
+    const iconTestId = getByTestId('epo-icon');
+    expect(iconTestId).toBeInTheDocument();
+    expect(iconTestId).toHaveStyle(`
+      width: var(--epods--icon-medium);
+      height: var(--epods--icon-medium);
+    `);
+  });
+
+  test('is rendered with correct size "large"', () => {
+    const IconWithThemeProp = wrappedWithTheme(<MIcon data-testid="epo-icon" icon="warning" size='large' />);
+    const { getByTestId } = render(<IconWithThemeProp />);
+    const iconTestId = getByTestId('epo-icon');
+    expect(iconTestId).toBeInTheDocument();
+    expect(iconTestId).toHaveStyle(`
+      width: var(--epods--icon-large);
+      height: var(--epods--icon-large);
+    `);
+  });
+
+  test('is rendered with correct size "x-large"', () => {
+    const IconWithThemeProp = wrappedWithTheme(<MIcon data-testid="epo-icon" icon="warning" size='x-large' />);
+    const { getByTestId } = render(<IconWithThemeProp />);
+    const iconTestId = getByTestId('epo-icon');
+    expect(iconTestId).toBeInTheDocument();
+    expect(iconTestId).toHaveStyle(`
+      width: var(--epods--icon-x-large);
+      height: var(--epods--icon-x-large);
+    `);
+  });
+
+  test('is rendered with custom size provided', () => {
+    const IconWithThemeProp = wrappedWithTheme(<MIcon data-testid="epo-icon" icon="warning" size='11px' />);
+    const { getByTestId } = render(<IconWithThemeProp />);
+    const iconTestId = getByTestId('epo-icon');
+    expect(iconTestId).toBeInTheDocument();
+    expect(iconTestId).toHaveStyle(`
+      width: 11px;
+      height: 11px;
+    `);
+  });
 });

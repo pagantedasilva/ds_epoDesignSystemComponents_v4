@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link as BaseLink, LinkProps as BaseLinkProps } from '@epo/epods-react-components/lib/Components/Link';
-import { useStyletron } from '@epo/epods-react-components';
+import { useStyletron } from '../../Themes';
 import { ComponentWithAs } from '@epo/epods-react-components/lib/Utilities/types/As';
 import { linkStyle } from './styles';
 
@@ -10,5 +10,5 @@ export const Link = React.forwardRef<ComponentWithAs<any, BaseLinkProps>, LinkPr
   const { className, ...rest } = props;
   const [css] = useStyletron();
 
-  return <BaseLink ref={ref} className={`${css({ ...linkStyle })} ${className}`} {...rest} />;
+  return <BaseLink ref={ref} className={`${css({ ...linkStyle })} ${className || ''}`} {...rest} />;
 });
