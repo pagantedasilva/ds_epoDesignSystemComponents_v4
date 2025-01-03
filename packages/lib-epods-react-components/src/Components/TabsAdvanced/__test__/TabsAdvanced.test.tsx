@@ -123,7 +123,7 @@ describe('TabsAdvanced component', () => {
     );
   };
 
-  const SessionTabsComponent = wrappedWithTheme(<SessionsTab showOptions={true} />);
+  const SessionTabsComponent = wrappedWithTheme(<SessionsTab showOptions />);
 
   window.ResizeObserver = jest.fn().mockImplementation(() => ({
     observe: jest.fn(),
@@ -157,7 +157,7 @@ describe('TabsAdvanced component', () => {
   });
 
   test('should render with mini size', () => {
-    const SessionTabsMini = wrappedWithTheme(<SessionsTab size="mini" showOptions={true} />);
+    const SessionTabsMini = wrappedWithTheme(<SessionsTab size="mini" showOptions />);
     const { getByTestId } = render(<SessionTabsMini />);
     const tabs = getByTestId('epo-tabs');
     const removeFloatingUiIds = (element) => {
@@ -174,7 +174,7 @@ describe('TabsAdvanced component', () => {
   });
 
   test('should render with compact size', () => {
-    const SessionTabsCompact = wrappedWithTheme(<SessionsTab size="compact" showOptions={true} />);
+    const SessionTabsCompact = wrappedWithTheme(<SessionsTab size="compact" showOptions />);
     const { getByTestId } = render(<SessionTabsCompact />);
     const tabs = getByTestId('epo-tabs');
     const removeFloatingUiIds = (element) => {
@@ -323,7 +323,7 @@ describe('TabsAdvanced component', () => {
   //  test delete tab w/ click on contextmenu
 
   test('Show input when is clicked an active item when showOptions is true', async () => {
-    const SessionTabsMini = wrappedWithTheme(<SessionsTab numOfItems={1} showOptions={true} />);
+    const SessionTabsMini = wrappedWithTheme(<SessionsTab numOfItems={1} showOptions />);
     const { container, getByLabelText, getByTestId, queryByRole } = render(<SessionTabsMini />);
     const buttonTabOptions = getByLabelText('Tab options');
     const sessionTabsTab = getByTestId('session-tabs-tab');
@@ -353,7 +353,7 @@ describe('TabsAdvanced component', () => {
   });
 
   test('Show name when is blur the input when showOptions is true', async() => {  
-    const SessionTabsMini = wrappedWithTheme(<SessionsTab numOfItems={1} showOptions={true} />);
+    const SessionTabsMini = wrappedWithTheme(<SessionsTab numOfItems={1} showOptions />);
     const { container, getByLabelText, getByTestId } = render(<SessionTabsMini />);
     const buttonTabOptions = getByLabelText('Tab options');
     const sessionTabsTab = getByTestId('session-tabs-tab');
