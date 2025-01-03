@@ -28,36 +28,38 @@ const SidebarToggle: React.FunctionComponent<ISidebarToggle> = ({
 
   return (
     <Tooltip content={isSidebarOpen ? sidebarTooltipButton.open : sidebarTooltipButton.closed} placement={PLACEMENT.bottomLeft}>
-      <Button
-        className={
-          css({
-            ...iconWrapperStyle(size),
-          }) + classname
-        }
-        aria-label={isSidebarOpen ? sidebarTooltipButton.open : sidebarTooltipButton.closed}
-        aria-expanded={isSidebarOpen}
-        aria-hidden={isSidebarOpen}
-        onClick={(event) => {
-          if (onClickSidebarToggle) {
-            setIsSidebarOpen(!isSidebarOpen)
-            onClickSidebarToggle(event);
-          }
-        }}
-        tabIndex={0}
-        id="ds-header-hamburger-menu-button"
-        /**
-         * Used only for header buttons. All the header buttons different width & height
-         */
-        overrides={{
-          BaseButton: {
-            style: () => ({
+      <span>
+        <Button
+          id="ds-header-hamburger-menu-button"
+          className={
+            css({
               ...iconWrapperStyle(size),
-            }),
-          },
-        }}
-        theme="tertiary-phantom"
-        endEnhancer={() => <MIcon icon="menu" size="var(--epods--icon-medium)" title="menu icon" className={classname} />}
-      />
+            }) + classname
+          }
+          aria-label={isSidebarOpen ? sidebarTooltipButton.open : sidebarTooltipButton.closed}
+          aria-expanded={isSidebarOpen}
+          aria-hidden={isSidebarOpen}
+          onClick={(event) => {
+            if (onClickSidebarToggle) {
+              setIsSidebarOpen(!isSidebarOpen)
+              onClickSidebarToggle(event);
+            }
+          }}
+          tabIndex={0}
+          /**
+           * Used only for header buttons. All the header buttons different width & height
+           */
+          overrides={{
+            BaseButton: {
+              style: () => ({
+                ...iconWrapperStyle(size),
+              }),
+            },
+          }}
+          theme="tertiary-phantom"
+          endEnhancer={() => <MIcon icon="menu" size="var(--epods--icon-medium)" className={classname} />}
+        />
+      </span>
     </Tooltip>
   );
 };

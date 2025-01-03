@@ -124,6 +124,8 @@ export const View = (props: IDummyProps) => {
       {/*  <MatomoProvider value={instance}> */}
       <HeaderContainer
         backgroundColor={backgroundColor}
+        zIndex={zIndex}
+        size={size}
         className={'pl-s ' + css({ ...headerContainerStyle })}
         {...rest}
       >
@@ -190,7 +192,7 @@ export const View = (props: IDummyProps) => {
             activeSideCanvas={activeSideCanvas}
           />
         </div>
-      </HeaderContainer >
+      </HeaderContainer>
       <SideCanvas
         ref={ref}
         className={css({ zIndex: '1 !important', padding: '200px' })}
