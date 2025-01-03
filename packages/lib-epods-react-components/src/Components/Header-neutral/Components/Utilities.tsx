@@ -165,31 +165,32 @@ const Utilities: React.FunctionComponent<IUtilities & IActiveCanvas> = ({
       <div className={classname}>
         {utilitiesButtons().map(({ label, type, icon, onClickCallback, isActive, matomoId, dataMatomoId = '' }, index) => {
           return (
-            <Tooltip content={label} placement={PLACEMENT.bottomRight} ignoreBoundary>
-              <Button
-                className={iconContainerClassname}
-                isSelected={isActive ? isActive() : isSelectedInternalButton(type)}
-                onClick={(event) => {
-                  onClickCallback && onClickCallback(event);
-                }}
-                id={matomoId}
-                data-matomoUtilityButtonName={dataMatomoId}
-                key={'' + type + index}
-                tabIndex={0}
-                theme="tertiary-phantom"
-                arial-label={label}
-                /**
-                 * Used only for header buttons. All the header buttons different width & height
-                 */
-                overrides={{
-                  BaseButton: {
-                    style: () => ({
-                      ...iconWrapperStyle(size),
-                    }),
-                  },
-                }}
-                endEnhancer={() => <MIcon icon={icon} size="var(--epods--icon-medium)" title={`menu ${icon} icon`} />}
-              />
+            <Tooltip content={label} placement={PLACEMENT.bottomRight} ignoreBoundary key={'' + type + index}>
+              <span>
+                <Button
+                  className={iconContainerClassname}
+                  isSelected={isActive ? isActive() : isSelectedInternalButton(type)}
+                  onClick={(event) => {
+                    onClickCallback && onClickCallback(event);
+                  }}
+                  id={matomoId}
+                  data-matomoutilitybuttonname={dataMatomoId}
+                  tabIndex={0}
+                  theme="tertiary-phantom"
+                  arial-label={label}
+                  /**
+                   * Used only for header buttons. All the header buttons different width & height
+                   */
+                  overrides={{
+                    BaseButton: {
+                      style: () => ({
+                        ...iconWrapperStyle(size),
+                      }),
+                    },
+                  }}
+                  endEnhancer={() => <MIcon icon={icon} size="var(--epods--icon-medium)" />}
+                />
+              </span>
             </Tooltip>
           );
         })}
