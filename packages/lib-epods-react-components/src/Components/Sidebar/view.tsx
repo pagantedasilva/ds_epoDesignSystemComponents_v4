@@ -235,7 +235,7 @@ export const CustomSidebar: React.FC<IDummyProps> = ({
               onClick={onClickPinButton}
               onMouseEnter={onMouseEnter}
               onMouseLeave={onMouseLeave}
-              data-epo="epo-sidebar-30x"
+              data-epo="epo-sidebar-40x"
             >
               <MIcon
                 icon={iconType}
