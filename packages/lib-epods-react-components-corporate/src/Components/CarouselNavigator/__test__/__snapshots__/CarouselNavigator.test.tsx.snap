@@ -2,9 +2,9 @@
 
 exports[`CarouselNavigator component is rendered 1`] = `
 <div
-  data-epo="epo-carousel-navigator-30x"
+  data-epo="epo-carousel-navigator-40x"
   data-testid="epo-carousel-navigator"
-  part="epo-carousel-navigator-30x"
+  part="epo-carousel-navigator-40x"
 >
   <div
     class="carousel-navigator d-flex justify-content-center "
@@ -200,6 +200,7 @@ exports[`CarouselNavigator component is rendered 1`] = `
         <i
           aria-hidden="false"
           class="undefined  epo-icons icon-pause"
+          data-testid="pause-icon"
         />
       </div>
     </button>
