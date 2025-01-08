@@ -34,26 +34,27 @@ export const Tag = React.forwardRef((props: TagProps, ref) => {
       : { boxShadow: '0 0 0px 1px #FFF' }
     : {};
 
-  const _size =
-    size == 'compact'
-      ? {
-          fontSize: 'var(--epods--font-size-c6)',
-          lineHeight: 'var(--epods--line-height-c6)',
-          height: '20px',
-          paddingRight: 'var(--epods--space-inset-s)',
-          paddingLeft: 'var(--epods--space-inset-s)',
-          fontFamily: 'var(--epods--font-base-semibold)',
-        }
-      : {};
+  // const _size =
+  //   size == 'compact'
+  //     ? {
+  //         fontSize: 'var(--epods--font-size-c6)',
+  //         lineHeight: 'var(--epods--line-height-c6)',
+  //         height: '20px',
+  //         paddingRight: 'var(--epods--space-inset-s)',
+  //         paddingLeft: 'var(--epods--space-inset-s)',
+  //         fontFamily: 'var(--epods--font-base-semibold)',
+  //       }
+  //     : {};
 
-  const _sizeText =
-    size == 'compact'
-      ? {
-          fontSize: 'inherit',
-          lineHeight: 'inherit',
-          fontFamily: 'inherit',
-        }
-      : {};
+  // const _sizeText =
+  //   size == 'compact'
+  //     ? {
+  //         fontSize: 'inherit',
+  //         lineHeight: 'inherit',
+  //         fontFamily: 'inherit',
+  //       }
+  //     : {};
+
   return (
     <BaseTag
       {...rest}
@@ -63,13 +64,13 @@ export const Tag = React.forwardRef((props: TagProps, ref) => {
         Root: {
           style: {
             ..._outline,
-            ..._size,
+            // ..._size,
             ...marginSize('0', '0', '0', '0'),
           },
         },
         Text: {
           style: {
-            ..._sizeText,
+            // ..._sizeText,
           },
         },
       }}
