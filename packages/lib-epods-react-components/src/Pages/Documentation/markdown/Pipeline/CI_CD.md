@@ -50,6 +50,26 @@ This action, will change the package version to `X.canary-Y` of any packages che
 
 This action, similar to [Deploy PR preview](#deploy-pr-preview), it will commit to the `gh-pages` branch the static build provided by storybook. The difference is that these files will go to the root since this is the main build and the one you will be directed if we go to the main GitHub pages URL.
 
+### Deploy react-components/react-components-corporate storybook to GCS
+
+This action, similar to [Deploy static content to Pages](#deploy-static-content-to-pages), it commits the static build provided by Storybook to Google Cloud Storage. 
+
+> [!NOTE]
+> This action can be triggered from the default `develop` branch, to keep the deployed version of the Storybook’s static files up-to-date.
+
+This action allows you to choose the package, which storybook is about to deploy to the GCS: 
+- lib-epods-react-components
+- lib-epods-react-components-corporate
+
+The deployed Storybooks are available in the `np-epo-designsystem-euwe3-gcs-main` GCS bucket.
+The public URLs:
+
+|  package                                | version |       URL                                                             |
+|:---------------------------------------:|:--------|:---------------------------------------------------------------------:|
+|  `lib-epods-react-components`           | <x.y.z> | `https://designsystem.apps-staging.epo.org/storybook/neutral/<x.y>/`  |
+|  `lib-epods-react-components-corporate` | <x.y.z> | `https://designsystem.apps-staging.epo.org/storybook/corporate/<x.y>/`|
+
+
 ## Security
 
 EPO leverages GitHub's native tools to do an automatic security check to the code, using `codeQL`, and to the dependecies, using `dependabot`.
