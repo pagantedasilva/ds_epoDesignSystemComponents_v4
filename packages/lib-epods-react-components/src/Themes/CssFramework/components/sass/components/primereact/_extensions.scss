@@ -711,6 +711,7 @@
 
   .p-splitter-gutter-resizing {
     background: var(--epods--color-border-focus);
+    outline: 1px solid var(--epods--color-border-focus);
   }
 }
 
@@ -722,9 +723,6 @@
     height: 100%;
     width: 10px;
   }
-  .p-splitter-gutter-resizing {
-    width: 3px !important;
-  }
 }
 
 .p-splitter-vertical {
@@ -734,8 +732,5 @@
   .p-splitter-gutter::after {
     height: 10px;
     width: 100%;
-  }
-  .p-splitter-gutter-resizing {
-    height: 3px !important;
   }
 }

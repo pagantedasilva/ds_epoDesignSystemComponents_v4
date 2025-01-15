@@ -23,7 +23,7 @@ export const PlaygroundLite = ({
   gutterSize = 1,
   stateKey,
   stateStorage,
-  step,
+  step = 5,
   unstyled = false,
 }: ISmartProps) => {
   return (
