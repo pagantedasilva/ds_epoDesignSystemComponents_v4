@@ -10,7 +10,7 @@ import { ISmartProps } from './types';
 import { MIcon } from '../Icon';
 
 export const View = forwardRef((props: ISmartProps, ref: any) => {
-  const { size = 'default', className = '', ...rest } = props;
+  const { size = 'default', className = '', sortingIconHide = false, testId = 'epo-data-tree', ...rest } = props;
 
   const ICON_SIZE = 'small';
   const SORT_ICON_CLASS_NAME = 'p-sortable-column-icon ml-s mb-n-xs';
@@ -21,7 +21,9 @@ export const View = forwardRef((props: ISmartProps, ref: any) => {
     large: 'p-treetable-lg ',
   };
   const _size = _sizesMap[size];
-
+  const _sortingIconHide = sortingIconHide ? ' p-treetable-sorting-icon-hide' : '';
+  console.log(props, sortingIconHide, _sortingIconHide);
+  
   const paginatorTemplate: ExtendedPaginatorTemplate | undefined = getPaginatorTemplate(props.paginatorTemplate);
 
   const getSortIcon = (options) => {
@@ -54,7 +56,7 @@ export const View = forwardRef((props: ISmartProps, ref: any) => {
 
   return (
     <div
-      data-testid="epo-data-tree"
+      data-testid={testId}
       data-epo={`epo-data-tree-${meta.version}`}
       {...{ part: `epo-data-tree-${meta.version}` }}
       className={`epo-data-tree-${meta.version}`}
@@ -65,7 +67,7 @@ export const View = forwardRef((props: ISmartProps, ref: any) => {
         rowHover
         paginatorTemplate={paginatorTemplate}
         sortIcon={customSortIcon}
-        className={`${_size} ${className}`}
+        className={`${_size} ${className}${_sortingIconHide}`}
         togglerTemplate={togglerTemplate}
       />
     </div>

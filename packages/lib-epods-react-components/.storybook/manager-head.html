@@ -85,8 +85,10 @@
   }
 
   a.sidebar-item,
-  button.sidebar-item {
-    font-size: 16px;
+  button.sidebar-item,
+  a.sidebar-item *,
+  button.sidebar-item *,
+  div#storybook-explorer-menu {
     font-family:
       'sourcesanspro-regular',
       'Source Sans Pro',
@@ -102,6 +104,11 @@
       'Apple Color Emoji',
       'Segoe UI Emoji',
       'Segoe UI Symbol';
+    font-size: 16px;
+  }
+
+  a.sidebar-item,
+  button.sidebar-item {
     line-height: 22px;
     padding-top: 8px;
     padding-bottom: 8px;
@@ -109,26 +116,6 @@
 
   button.sidebar-item {
     font-weight: 600;
-  }
-
-  a.sidebar-item *,
-  button.sidebar-item * {
-    font-size: 16px;
-    font-family:
-      'sourcesanspro-regular',
-      'Source Sans Pro',
-      'source sans pro',
-      system-ui,
-      -apple-system,
-      BlinkMacSystemFont,
-      'Roboto',
-      'Segoe UI',
-      Helvetica,
-      Arial,
-      sans-serif,
-      'Apple Color Emoji',
-      'Segoe UI Emoji',
-      'Segoe UI Symbol';
   }
 
   .search-field input {
@@ -182,11 +169,13 @@
     font-size: 14px;
   }
 
+  .sidebar-header,
   div.search-field {
     margin-left: -10px;
-    margin-right: 10px;
+    margin-right: -10px;
   }
 
+  
   div.search-field {
     margin-left: -10px;
     margin-right: 10px;
@@ -222,8 +211,10 @@
     font-family: system-ui;
   }
 
+  /* Search area */
   li.search-result-item {
     margin-top: 10px;
+    padding-inline-end: 5px;
   }
 
   li.search-result-item a {

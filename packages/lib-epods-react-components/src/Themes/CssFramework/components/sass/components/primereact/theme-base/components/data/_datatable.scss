@@ -75,8 +75,7 @@
 			height: $tableSortableColumnBadgeSize;
 			min-width: $tableSortableColumnBadgeSize;
 			line-height: $tableSortableColumnBadgeSize;
-			color: $highlightTextColor;
-			background: $highlightBg;
+			color: $headerHighlightTextColor;
 			margin-left: 5px;
 		}
 
@@ -353,6 +352,54 @@
 				& + .p-row-expanded {
 					background: $tableBodyRowEvenBg;
 				}
+			}
+		}
+	}
+
+	/* header sorting icon hide*/
+	&.p-datatable-sorting-icon-hide .p-datatable-thead > tr > th.p-sortable-column {
+		position: relative;
+
+		.p-column-title {
+			max-width: 100% !important;
+		}
+
+		& .p-sortable-column-icon,
+		& .p-sortable-column-badge {
+			visibility: hidden;
+			position: absolute;
+			top: calc(50% - var(--epods--space-inset-s));
+		}
+
+		.p-sortable-column-badge {
+			right: 5px;
+		}
+
+		.p-sortable-column-icon {
+			right: 5px;
+		}
+
+		&:has(.p-sortable-column-badge) {
+			.p-sortable-column-icon {
+			right: 18px;
+			}
+		}
+
+		&:not(.p-highlight):hover,
+		&:not(.p-highlight):focus-visible {
+			.p-sortable-column-icon,
+			.p-sortable-column-badge {
+				visibility: visible;
+				background: $tableHeaderCellHoverBg;
+			}
+		}
+
+		&.p-highlight:hover,
+		&.p-highlight:focus-visible {
+			.p-sortable-column-icon,
+			.p-sortable-column-badge {
+				visibility: visible;
+				background: $tableHeaderCellHighlightHoverBg;
 			}
 		}
 	}

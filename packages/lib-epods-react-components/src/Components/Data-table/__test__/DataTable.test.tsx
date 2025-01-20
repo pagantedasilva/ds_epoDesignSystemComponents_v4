@@ -3,7 +3,7 @@ import { axe, toHaveNoViolations } from 'jest-axe';
 import React from 'react';
 import { wrappedWithTheme } from '../../../Utilities/test/test-utils';
 
-import { DataTable } from '../';
+import { DataTable } from '..';
 import { Badge } from '../../Badge';
 import { Button } from '../../Button';
 import { Column } from '../../Column';
@@ -12,7 +12,7 @@ import { Link } from '../../Link';
 import { Tag } from '../../Tag';
 import { data } from '../storybook/mockData/exampleData';
 
-const DataTableComponent = () => {
+const DataTableComponent = (props) => {
   const onChange = jest.fn((event: any) => event.value);
   const onSelectionChange = jest.fn((event: any) => event.value);
 
@@ -67,6 +67,8 @@ const DataTableComponent = () => {
       emptyMessage="No records found."
       onSelectionChange={onSelectionChange}
       reorderableColumns
+      testId
+      {...props}
     >
       <Column rowReorder style={{ width: '0em' }} />
       <Column
@@ -144,7 +146,7 @@ describe('Datatable component', () => {
   beforeEach(() => {
     jest.spyOn(console, 'error').mockImplementation(() => {});
   });
-  const DatatableWithThemeDefault = wrappedWithTheme(<DataTableComponent data-testid="epo-datatable" />);
+  const DatatableWithThemeDefault = wrappedWithTheme(<DataTableComponent />);
 
   afterEach(cleanup);
   expect.extend(toHaveNoViolations);
@@ -161,5 +163,15 @@ describe('Datatable component', () => {
     expect(screen.queryAllByText('Downloads text')[0]).toBeInTheDocument();
     expect(screen.getByText('Desktop text')).toBeInTheDocument();
     expect(screen.queryAllByText('Tag 4')[0]).toBeInTheDocument();
+  });
+
+  test('should add p-datatable-sorting-icon-hide class', () => {
+    const testId = 'test-id'
+    const DataTableWitsortingIconHideMode = wrappedWithTheme(
+      <DataTableComponent sortingIconHide={true} testId={testId} />
+    );
+    
+    render(<DataTableWitsortingIconHideMode />);
+    expect(screen.getByTestId(testId).getElementsByClassName('p-datatable-sorting-icon-hide')[0]).toBeInTheDocument();
   });
 });

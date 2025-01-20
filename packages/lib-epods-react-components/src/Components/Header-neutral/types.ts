@@ -29,6 +29,13 @@ export interface ISidebarToggle {
    * Used for accessibility labels
    */
   sidebarState?: boolean;
+  /**
+   * Sidebar tooltip as object. Has open and closed attributes
+   */
+  sidebarTooltipButton?: {
+    open: string;
+    closed: string;
+  };
 }
 
 export enum ActiveSideCanvas {
@@ -78,7 +85,7 @@ export interface IProductLogo {
    */
   tooltipPlacement?: TETHER_PLACEMENT[keyof TETHER_PLACEMENT];
   /**
-   * Shows product name as a tooltip when th eviewport is less then value.
+   * Shows product name as a tooltip when the viewport is less then value.
    * The prop is corelated with the product name
    * See DFR usecase storybook
    * Default value: 1280px

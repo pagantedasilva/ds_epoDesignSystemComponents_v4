@@ -8,6 +8,8 @@ export { CalendarBadge } from './CalendarBadge';
 export { Card } from './Card';
 export { CardLabel } from './CardLabel';
 export { PrimeCarousel } from './Carousel';
+export { CarouselNavigator } from './CarouselNavigator';
+export { ControlledCarousel } from './ControlledCarousel';
 export { Checkbox } from './Checkbox';
 export { Chip } from './Chip';
 export { CookieLayer } from './CookieLayer';
