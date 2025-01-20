@@ -42,7 +42,7 @@ describe('Standard clauses plugin', () => {
   const mockHandleSave = jest.fn();
 
   afterEach(() => {
-    jest.clearAllMocks();
+    jest.restoreAllMocks();
     cleanup();
   });
 

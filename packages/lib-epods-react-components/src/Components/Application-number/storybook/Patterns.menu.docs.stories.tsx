@@ -287,9 +287,19 @@ const SamplePopover = (props: {
     <StatefulPopover
       focusLock
       placement={PLACEMENT.bottomLeft}
+      showArrow={false}
       size="auto"
       content={({ close }) => <SampleMenu items={props.items} onItemSelect={onItemSelect} close={close} />}
       mountNode={ref.current}
+      overrides={
+        {
+          Inner: {
+            style: {
+              padding: '0px'
+            }
+          }
+        }
+      }
     >
       <Button
         className="ml-s h-auto p-xs"

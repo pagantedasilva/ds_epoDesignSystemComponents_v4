@@ -3,12 +3,11 @@ import React, { useMemo, useState } from 'react';
 import { TabsAdvanced } from '..';
 import { Decorator } from '../../../Utilities/Storybook/DocsDecorator';
 import { CLONE_ACTION, DELETE_ACTION, RENAME_ACTION } from '../constants';
-import { IDropdownEvent, ITabItem, ITabPopoverOption } from '../types';
+import { ITabItem, TTabPopoverOption, IDropdownEvent } from '../types';
 
-const defaultTabOptions: ITabPopoverOption[] = [
+const defaultTabOptions: TTabPopoverOption[] = [
   {
     label: 'Session history',
-    icon: false,
   },
   { label: 'Clone', icon: 'content_copy', actionId: 'clone' },
   { label: 'Rename', icon: 'mode_edit', actionId: 'rename' },
@@ -97,11 +96,10 @@ export default {
 };
 
 export const PlaygroundLite = (args: any) => {
-  const appendPopoverOptions: ITabPopoverOption[] = useMemo(
+  const appendPopoverOptions: TTabPopoverOption[] = useMemo(
     () => [
       {
         label: 'Option 1',
-        icon: false,
         id: 'option-1',
         subList: [
           { label: 'You have to update the style', actionId: 'option-1', id: 'sub-option-1' },

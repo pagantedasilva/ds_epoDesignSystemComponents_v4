@@ -191,6 +191,7 @@ export const CustomSidebar: React.FC<IDummyProps> = ({
                   aria-label="collapse"
                   data-epo="epo-sidebar-collapse"
                   size={size}
+                  className={className}
                 >
                   {navigationLabel}
                 </SidebarItem>
@@ -211,6 +212,7 @@ export const CustomSidebar: React.FC<IDummyProps> = ({
                     aria-label="collapse"
                     data-epo="epo-sidebar-collapse"
                     size={size}
+                    className={className}
                   >
                     {navigationLabel}
                   </SidebarItem>
@@ -227,12 +229,13 @@ export const CustomSidebar: React.FC<IDummyProps> = ({
                 css({
                   justifyContent: isContentPushed ? 'flex-end' : 'center',
                   height: 'var(--epods--sidebar-overlay-' + size + '-button)',
-                })
+                }) +
+                ` ${className || ''}	`
               }
               onClick={onClickPinButton}
               onMouseEnter={onMouseEnter}
               onMouseLeave={onMouseLeave}
-              data-epo="epo-sidebar-30x"
+              data-epo="epo-sidebar-40x"
             >
               <MIcon
                 icon={iconType}

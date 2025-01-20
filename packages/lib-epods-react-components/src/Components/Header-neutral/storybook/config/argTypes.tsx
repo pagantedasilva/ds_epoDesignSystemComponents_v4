@@ -547,7 +547,7 @@ export const argTypes = {
         summary: 'number',
       },
       defaultValue: {
-        summary: '1280',
+        summary: 1280,
       },
     },
     control: {

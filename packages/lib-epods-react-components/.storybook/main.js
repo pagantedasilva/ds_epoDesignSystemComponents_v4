@@ -6,6 +6,7 @@ module.exports = {
   core: {
     builder: 'webpack5',
   },
+  staticDirs: [{ from: 'public', to: './' }],
   stories: [
     '../../lib-epods-ckeditor-component/src/Components/Editor/storybook/*.@(pg|docs|drupal).stories.@(tsx|mdx)',
     '../src/Components/Accordion/**/*.@(pg|docs|drupal).stories.@(tsx|mdx)',
@@ -104,10 +105,14 @@ module.exports = {
     '@storybook/addon-controls',
     '@storybook/addon-essentials',
     '@storybook/addon-storysource',
-    //'storybook-dark-mode',
-    // 'storybook-addon-themes',
-    //'storybook-custom-theme-switcher',
-    // 'storybook-addon-designs',
+    ...(process.env.NODE_ENV === 'development'
+      ? [
+          'storybook-custom-theme-switcher',
+          //'storybook-dark-mode',
+          //'storybook-addon-themes',
+          // 'storybook-addon-designs',
+        ]
+      : []),
     {
       name: '@storybook/addon-postcss',
       options: {
@@ -138,10 +143,6 @@ module.exports = {
     // Return the altered config
     return config;
   },
-  core: {
-    builder: 'webpack5',
-  },
-
   /**
    * Prevents error see:
    * https://github.com/storybookjs/storybook/issues/21642

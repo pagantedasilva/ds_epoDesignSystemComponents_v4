@@ -1,8 +1,8 @@
 export const dialogStyles = {
-  marginTop: '8px',
-  marginBottom: '8px',
-  marginRight: '8px',
-  marginLeft: '8px',
+  marginTop: 'var(--epods--space-inset-s)',
+  marginBottom: 'var(--epods--space-inset-s)',
+  marginRight: 'var(--epods--space-inset-s)',
+  marginLeft: 'var(--epods--space-inset-s)',
   minHeight: 'var(--epods--standard-clauses-min-height)',
   minWidth: 'var(--epods--standard-clauses-min-width)',
   overflow: 'auto',
