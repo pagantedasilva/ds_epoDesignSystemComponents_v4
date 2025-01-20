@@ -45,10 +45,6 @@ export const PlaygroundLite = ({
           <h3>Panel 2</h3>
           <p>This is the content of the second panel. Resize the panels to see the effect.</p>
         </div>
-        <div className="p-m overflow-auto h-100">
-          <h3>Panel 3</h3>
-          <p>This is the content of the third panel.</p>
-        </div>
       </Splitter>
     </div>
   );
