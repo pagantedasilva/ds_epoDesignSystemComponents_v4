@@ -76,4 +76,28 @@ describe('Dialog component', () => {
     const draggableElement = screen.getByTestId('draggable-dialog');
     expect(draggableElement).toBeInTheDocument();
   });
+
+  test('disables the modal functionality', () => {
+    const DialogWithTheme = wrappedWithTheme(
+      <>
+        <button data-testid="background-button">Background Button</button>
+        <Dialog icon="chat" kind="neutral" isOpen data-testid="epo-dialog" header="Test header" isModal={false}>
+          <p>Dialog body text</p>
+        </Dialog>
+      </>
+    );
+
+    render(<DialogWithTheme />);
+
+    const dialogElement = screen.getByTestId('epo-dialog');
+    const backgroundButton = screen.getByTestId('background-button');
+
+    expect(dialogElement.getAttribute('aria-modal')).toBeNull();
+
+    backgroundButton.focus();
+    expect(document.activeElement).toBe(backgroundButton);
+
+    fireEvent.click(backgroundButton);
+    expect(dialogElement).toBeInTheDocument();
+  });
 });

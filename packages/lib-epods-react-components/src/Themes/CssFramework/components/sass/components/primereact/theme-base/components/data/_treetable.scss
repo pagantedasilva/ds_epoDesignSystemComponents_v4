@@ -148,6 +148,55 @@
 	justify-content: center;
 }
 
+/* header sorting icon hide*/
+.p-treetable.p-treetable-sorting-icon-hide .p-treetable-thead > tr > th.p-sortable-column {
+  position: relative;
+
+	.p-column-title {
+		max-width: 100% !important;
+	}
+
+	& .p-sortable-column-icon,
+	& .p-sortable-column-badge {
+		background-color: inherit;
+		visibility: hidden;
+		position: absolute;
+		top: calc(50% - var(--epods--space-inset-s));
+	}
+
+	.p-sortable-column-badge {
+		right: 5px;
+	}
+
+	.p-sortable-column-icon {
+		right: 5px;
+	}
+
+	&:has(.p-sortable-column-badge) {
+		.p-sortable-column-icon {
+		right: 18px;
+		}
+	}
+
+	&:not(.p-highlight):hover,
+	&:not(.p-highlight):focus-visible {
+		.p-sortable-column-icon,
+		.p-sortable-column-badge {
+			visibility: visible;
+			background: $tableHeaderCellHoverBg;
+		}
+	}
+
+	&.p-highlight:hover,
+	&.p-highlight:focus-visible {
+		.p-sortable-column-icon,
+		.p-sortable-column-badge {
+			visibility: visible;
+			background: $tableHeaderCellHighlightHoverBg;
+		}
+	}
+}
+
 // theme
 .p-treetable {
 	border: $tableBodyBorder;
@@ -215,7 +264,7 @@
 			height: $tableSortableColumnBadgeSize;
 			min-width: $tableSortableColumnBadgeSize;
 			line-height: $tableSortableColumnBadgeSize;
-			color: $highlightTextColor;
+			color: $headerHighlightTextColor;
 			background: $highlightBg;
 			margin-left: $inlineSpacing;
 		}

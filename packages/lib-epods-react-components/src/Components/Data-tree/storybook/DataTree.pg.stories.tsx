@@ -32,6 +32,11 @@ export default {
       options: ['mini', 'compact', 'default', 'large'],
       defaultValue: 'default',
     },
+    sortingIconHide: {
+      table: { category: 'Custom properties' },
+      type: 'boolean',
+      defaultValue: false,
+    },
   },
   parameters: {
     epo: 'drupal-playground',
@@ -59,6 +64,7 @@ export const PlaygroundLite = ({
   rows,
   alwaysShowPaginator,
   paginator,
+  sortingIconHide,
 }: any) => {
   const [globalFilter1, setGlobalFilter1] = useState(null);
 
@@ -124,6 +130,7 @@ export const PlaygroundLite = ({
       showGridlines={bordered}
       stripedRows={stripped}
       size={size}
+      sortingIconHide={sortingIconHide}
     >
       <Column
         field="title"

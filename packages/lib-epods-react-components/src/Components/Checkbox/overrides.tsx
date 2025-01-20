@@ -11,6 +11,7 @@ import {
   CheckboxLabel,
   CheckboxRoot,
 } from './styles';
+import { useStyletron } from 'styletron-react';
 
 export const overrides = (props) => {
   const HTMLAttrs = getHTMLAttributes(props);
@@ -59,8 +60,16 @@ export const overrides = (props) => {
       props: {
         className: props.labelClassName,
       },
-      style: ({ $disabled }) => {
-        return CheckboxLabel($disabled, props);
+      // style: ({ $disabled }) => {
+      //   return CheckboxLabel($disabled, props);
+      // },
+      component: ({ ...labelProps }) => {
+        const [css] = useStyletron();
+        return (
+          <div className={css({ width: '100%' })}>
+            <div {...labelProps} className={css(CheckboxLabel(labelProps['$disabled'], props) as any)} />
+          </div>
+        );
       },
     },
     Checkmark: {

@@ -31,16 +31,16 @@ export type Value = ReadonlyArray<Option>;
 export type OptgroupsT = { __ungrouped: Value; [key: string]: Value };
 export type OptionsT = Value | OptgroupsT;
 
-interface STATE_CHANGE_TYPE {
-  select: 'select';
-  remove: 'remove';
-  clear: 'clear';
+const STATE_CHANGE_TYPE = {
+  select: 'select',
+  remove: 'remove',
+  clear: 'clear',
 }
 
 export interface OnChangeParams {
   value: Value;
-  option?: Option;
-  type?: STATE_CHANGE_TYPE[keyof STATE_CHANGE_TYPE];
+  option: Option;
+  type: keyof typeof STATE_CHANGE_TYPE;
 }
 
 // // Dummy and Smart shared props
