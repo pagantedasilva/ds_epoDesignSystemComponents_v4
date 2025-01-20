@@ -1,3 +1,5 @@
+import type { IMenuItem } from '../Floating-ui/types';
+
 export type TtabId = string | number;
 
 export type TSize = 'mini' | 'compact' | 'default';
@@ -7,23 +9,20 @@ export interface ITabItem {
   name: string;
   disabled?: boolean;
   editName: (newName: string) => void;
-  prependPopoverOptions?: ITabPopoverOption[];
-  appendPopoverOptions?: ITabPopoverOption[];
+  prependPopoverOptions?: TTabPopoverOption[];
+  appendPopoverOptions?: TTabPopoverOption[];
 }
 
-export interface ITabPopoverOption {
-  label: string;
-  icon?: string | boolean;
+interface ITabPopoverOption {
   id?: string;
   actionId?: string;
   colorIcon?: string;
-  disabled?: boolean;
-  subList?: ITabPopoverOption[];
-  separator?: boolean;
 }
 
+export type TTabPopoverOption = ITabPopoverOption & IMenuItem;
+
 export interface IDropdownEvent {
-  item: ITabPopoverOption;
+  item: TTabPopoverOption;
 }
 
 export interface TabsAdvancedProps {
@@ -31,8 +30,8 @@ export interface TabsAdvancedProps {
   activeItemId: TtabId | undefined;
   activateTab: (id: TtabId) => void; // TODO check in Ansera
   onTabRenamed?: (id: TtabId, newName: string) => void;
-  dropdownOptions?: ITabPopoverOption[];
-  contextMenuOptions?: ITabPopoverOption[];
+  dropdownOptions?: TTabPopoverOption[];
+  contextMenuOptions?: TTabPopoverOption[];
   onDropdownAction?: (action, tabId) => void;
   allowEdit?: boolean;
   allowDnd?: boolean;

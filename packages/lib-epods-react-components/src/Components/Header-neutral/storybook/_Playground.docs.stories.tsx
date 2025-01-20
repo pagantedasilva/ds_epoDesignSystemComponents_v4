@@ -11,6 +11,7 @@ import { Button } from '../../Button';
 import { EqualizeViewers } from '@epo/epods-svg-icons/lib/Icons/EqualizeViewers';
 import { ApplicationNumber } from '../../Application-number';
 import { useStyletron } from '../../../Themes';
+import { Tooltip } from '../../Tooltip';
 
 export default {
   title: 'EPO/HeaderNeutral',
@@ -77,7 +78,9 @@ export const PlaygroundLite = ({ ...args }: HeaderNeutralProps) => {
       <ApplicationNumber
         number="EP20177698"
         procedureType="EP"
-        contextMenu={<Button className="ml-s h-auto p-xs" theme="toggle" iconBefore="more_vert" />}
+        contextMenu={<Tooltip content="More actions">
+          <Button className="ml-s h-auto p-xs" theme="toggle" iconBefore="more_vert" aria-label="More actions" />
+        </Tooltip>}
       />
       <HeaderDivider />
       <Button
@@ -125,6 +128,7 @@ export const PlaygroundLite = ({ ...args }: HeaderNeutralProps) => {
           textWrap: 'nowrap',
         }}
         size={args.size}
+        aria-label="OCR"
       >
         OCR
       </Button>
@@ -139,6 +143,7 @@ export const PlaygroundLite = ({ ...args }: HeaderNeutralProps) => {
           setIsFamilyCCDOpen(!isFamilyCCDOpen);
         }}
         size={args.size}
+        aria-label="Family CCD"
       >
         Family CCD
       </Button>
@@ -160,13 +165,14 @@ export const PlaygroundLite = ({ ...args }: HeaderNeutralProps) => {
     <>
       <HeaderNeutral
         {...args}
-        tooltipProductLogo={'Digital File Repository'}
+        tooltipProductLogo='Digital File Repository'
         toggleSidebar={isSidebarToggleButton}
         onClickSidebarToggle={() => {
           setIsSidebarOpen(!isSidebarOpen);
         }}
         productLogo
         productLogoContainer={<MIcon icon="toolbar_position_top" size="var(--epods--icon-medium)" />}
+        showProductLogoTooltipWhenViewportWidthHas={1200}
         productName="Digital file repository"
         enableAppSwitcher={isAppSwitcherEnabled}
         enableHelp={isHelpEnabled}

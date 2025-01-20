@@ -1,5 +1,5 @@
 import React from 'react';
-import { FloatingDropdownMenu, FloatingContextMenu } from '../Components/viewFloatingElements';
+import { FloatingDropdownMenu, FloatingContextMenu } from '../index';
 import { useStyletron } from 'styletron-react';
 import { Button } from '../../Button';
 import { useContextMenu } from '../../Contextmenu';
@@ -62,10 +62,11 @@ export const ContextMenu = () => {
           items={items}
           onClick={(selectedItem) => {
             alert('element Clicked');
-            console.log('selectedItem?.item.actionId', selectedItem?.item.actionId);
+            console.log('selectedItem', selectedItem);
           }}
           menuProps={menuProps}
           closeContextMenu={closeContextMenu}
+          stylesOverrides={{ ulStyles: { maxHeight: '300px' } }}
         />
       </div>
     </div>

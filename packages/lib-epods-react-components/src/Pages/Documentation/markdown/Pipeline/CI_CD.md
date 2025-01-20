@@ -33,9 +33,42 @@ This action, will bump up the version of any packages checked on the `workflow_d
 > [!NOTE]
 > This action uses a GitHub APP that is allowed to bypass the protection `rulesets` since it needs to modify the `package.json` and push those changes to the production branch.
 
+### Publish canary package [BETA]
+
+> [!CAUTION]
+> This action is still in a beta state and might fail unexpectedly due to unexpected package or repository states.
+
+This action is used to publish a `canary` version of the DS to EPO's GAR. This action is to test a specific state of the DS on a branch that is still not ready to go into the default branch.
+
+> [!NOTE]
+> This action can be triggered from any branch, except the default branch. The default branch NEVER should be used as canary since the branch should only include stable changes.
+
+This action is triggered manually and it requires to check what packages will be bundled and published, the node version can also be specified and by default it uses `v20.X`.
+This action, will change the package version to `X.canary-Y` of any packages checked on the `workflow_dispatch` input. Will make sure that everything builds and test are passing. Finally, it will publish any package version that's not already present in GAR `npm run install-all-ci && npm run lerna-canary`. It will also tag the package as `canary` in GAR.
+
 ### Deploy static content to Pages
 
 This action, similar to [Deploy PR preview](#deploy-pr-preview), it will commit to the `gh-pages` branch the static build provided by storybook. The difference is that these files will go to the root since this is the main build and the one you will be directed if we go to the main GitHub pages URL.
+
+### Deploy react-components/react-components-corporate storybook to GCS
+
+This action, similar to [Deploy static content to Pages](#deploy-static-content-to-pages), it commits the static build provided by Storybook to Google Cloud Storage. 
+
+> [!NOTE]
+> This action can be triggered from the default `develop` branch, to keep the deployed version of the Storybook’s static files up-to-date.
+
+This action allows you to choose the package, which storybook is about to deploy to the GCS: 
+- lib-epods-react-components
+- lib-epods-react-components-corporate
+
+The deployed Storybooks are available in the `np-epo-designsystem-euwe3-gcs-main` GCS bucket.
+The public URLs:
+
+|  package                                | version |       URL                                                             |
+|:---------------------------------------:|:--------|:---------------------------------------------------------------------:|
+|  `lib-epods-react-components`           | <x.y.z> | `https://designsystem.apps-staging.epo.org/storybook/neutral/<x.y>/`  |
+|  `lib-epods-react-components-corporate` | <x.y.z> | `https://designsystem.apps-staging.epo.org/storybook/corporate/<x.y>/`|
+
 
 ## Security
 

@@ -175,6 +175,8 @@ export const Paginator = () => {
         paginator
         footerColumnGroup={footerGroup}
         rows={5}
+        sortingIconHide={true}
+        sortMode="multiple"
       >
         <Column
           field="title"
@@ -261,12 +263,22 @@ export const Sort = () => {
       </DataTree>
       <br />
       <h3>Multiple sort</h3>
-      <DataTree value={folderStructureData} sortMode="multiple" defaultSortOrder={-1}>
+      <DataTree value={folderStructureData} sortMode="multiple" defaultSortOrder={-1} sortingIconHide={true}>
         <Column field="name" header="Name" expander sortable></Column>
         <Column field="size" header="Size" sortable></Column>
         <Column field="type" header="Type" sortable></Column>
       </DataTree>
     </>
+  );
+};
+
+export const sortingIconHide = () => {
+  return (
+    <DataTree value={folderStructureData} sortingIconHide={true} sortMode="multiple">
+      <Column field="name" header="Name" expander sortable></Column>
+      <Column field="size" header="Size" sortable></Column>
+      <Column field="type" header="Type" sortable></Column>
+    </DataTree>
   );
 };
 

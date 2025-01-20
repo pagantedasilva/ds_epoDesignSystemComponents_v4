@@ -48,12 +48,11 @@ export const CaptionBase = (
   ]);
   const statusColor = statusColorsMap.get(true) || 'var(--epods--color-text-caption)';
 
-  const _size = size ? size : isOverlay ? 'large' : 'default';
   const fontDef = {
     fontSize: isOverlay
       ? 'var(--epods--fcontrol-overlay-caption-font-size)'
-      : 'var(--epods--fcontrol-' + _size + '-caption-font-size)',
-    lineHeight: 'var(--epods--fcontrol-' + _size + '-caption-line-height-size)',
+      : 'var(--epods--fcontrol-mini-caption-font-size)',
+    lineHeight: 'var(--epods--fcontrol-mini-caption-line-height-size)',
     fontFamily: 'var(--epods--font-secondary)',
   };
   const minWidth = overlayCaptionMinWidth ? overlayCaptionMinWidth : '100%';
@@ -84,10 +83,10 @@ export const CaptionBase = (
   };
 };
 
-export const getCaptionStyleBySize = (size) => {
+export const getCaptionStyleBySize = () => {
   return {
-    fontSize: 'var(--epods--fcontrol-' + size + '-caption-font-size)',
-    lineHeight: 'var(--epods--fcontrol-' + size + '-caption-line-height-size)',
+    fontSize: 'var(--epods--fcontrol-mini-caption-font-size)',
+    lineHeight: 'var(--epods--fcontrol-mini-caption-line-height-size)',
     fontFamily: 'var(--epods--font-secondary)',
   };
 };
