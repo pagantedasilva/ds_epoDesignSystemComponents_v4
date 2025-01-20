@@ -7,6 +7,8 @@ import { iconWrapperStyle } from '../styles';
 import { MIcon } from '../../Icon';
 import { Button } from '../../Button';
 import { DropdownButton } from '../../Dropdown-button';
+import { PLACEMENT } from 'baseui/popover';
+import { Tooltip } from '../../Tooltip';
 
 const Utilities: React.FunctionComponent<IUtilities & IActiveCanvas> = ({
   size,
@@ -96,7 +98,7 @@ const Utilities: React.FunctionComponent<IUtilities & IActiveCanvas> = ({
           icon: 'settings',
           onClickCallback: onClickEnableSettings,
           matomoId: 'ds-header-settings-button',
-          dataMatomoId: '',
+          dataMatomoId: ''
         },
       ];
     }
@@ -161,33 +163,35 @@ const Utilities: React.FunctionComponent<IUtilities & IActiveCanvas> = ({
         <MIcon icon="more_horiz" size="var(--epods--icon-medium)" />
       </DropdownButton>
       <div className={classname}>
-        {utilitiesButtons().map(({ type, icon, onClickCallback, isActive, matomoId, dataMatomoId = '' }, index) => {
+        {utilitiesButtons().map(({ label, type, icon, onClickCallback, isActive, matomoId, dataMatomoId = '' }, index) => {
           return (
-            <Button
-              className={iconContainerClassname}
-              isSelected={isActive ? isActive() : isSelectedInternalButton(type)}
-              onClick={(event) => {
-                onClickCallback && onClickCallback(event);
-              }}
-              id={matomoId}
-              data-matomo={icon}
-              data-matomoUtilityButtonName={dataMatomoId}
-              key={'' + type + index}
-              tabIndex={0}
-              theme="tertiary-phantom"
-              aria-label={`${icon} label`}
-              /**
-               * Used only for header buttons. All the header buttons different width & height
-               */
-              overrides={{
-                BaseButton: {
-                  style: () => ({
-                    ...iconWrapperStyle(size),
-                  }),
-                },
-              }}
-              endEnhancer={() => <MIcon icon={icon} size="var(--epods--icon-medium)" title={`menu ${icon} icon`} />}
-            />
+            <Tooltip content={label} placement={PLACEMENT.bottomRight} ignoreBoundary key={'' + type + index}>
+              <span>
+                <Button
+                  className={iconContainerClassname}
+                  isSelected={isActive ? isActive() : isSelectedInternalButton(type)}
+                  onClick={(event) => {
+                    onClickCallback && onClickCallback(event);
+                  }}
+                  id={matomoId}
+                  data-matomoutilitybuttonname={dataMatomoId}
+                  tabIndex={0}
+                  theme="tertiary-phantom"
+                  arial-label={label}
+                  /**
+                   * Used only for header buttons. All the header buttons different width & height
+                   */
+                  overrides={{
+                    BaseButton: {
+                      style: () => ({
+                        ...iconWrapperStyle(size),
+                      }),
+                    },
+                  }}
+                  endEnhancer={() => <MIcon icon={icon} size="var(--epods--icon-medium)" />}
+                />
+              </span>
+            </Tooltip>
           );
         })}
       </div>

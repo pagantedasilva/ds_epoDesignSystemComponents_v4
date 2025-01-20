@@ -31,7 +31,7 @@ describe('Checkbox component', () => {
 
   test('is rendered with defined properties', () => {
     const { container } = render(<CheckboxWithThemeDefault />);
-    expect(screen.getByText('Checkbox label', { selector: 'label > div' })).toBeInTheDocument();
+    expect(screen.getByText('Checkbox label', { selector: 'label > div > div' })).toBeInTheDocument();
     expect(screen.getByText('Medium description', { selector: 'div > div' })).toBeInTheDocument();
     expect(container.querySelector("input[aria-checked='false']")).toBeInTheDocument();
     expect(container.querySelector("label[data-testid='epo-checkbox']")).toBeInTheDocument();
@@ -55,7 +55,7 @@ describe('Checkbox component', () => {
 
     const { container } = render(<CheckboxWithTheme />);
     expect(screen.getByText('star', { selector: 'i' })).toBeInTheDocument();
-    expect(screen.getByText('Checkbox label', { selector: 'label > div' })).toBeInTheDocument();
+    expect(screen.getByText('Checkbox label', { selector: 'label > div > div' })).toBeInTheDocument();
     expect(screen.getByText('Medium description', { selector: 'div > div' })).toBeInTheDocument();
     expect(container.querySelector("input[aria-checked='true']")).toBeInTheDocument();
     expect(container.querySelector("label[data-testid='epo-checkbox']")).toBeInTheDocument();

@@ -39,11 +39,13 @@
     "server": "http-server ./packages/lib-epods-react-components/.out",
     "storybook-new": "storybook dev -p 6006",
     "test": "lerna run test --stream",
-    "test:snapshot": "lerna run test:snapshot --stream"
+    "test:snapshot": "lerna run test:snapshot --stream",
+    "lint": "lerna run lint --stream",
+    "fix": "stylelint ./**/*.scss --fix"
   },
   "repository": {
     "type": "git",
-    "url": "https://git.epo.org/web/ds_epoDesignSystemComponents"
+    "url": "https://git.epo.org/design-system/ds_epoDesignSystemComponents"
   },
   "license": "ISC",
   "dependencies": {

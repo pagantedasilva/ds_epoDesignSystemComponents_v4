@@ -22,6 +22,15 @@ export interface ISharedOwnProps {
    * @defaultValue FirstPageLink PrevPageLink PageLinks NextPageLink LastPageLink RowsPerPageDropdown
    */
   paginatorTemplate?: ExtendedPaginatorTemplate;
+  /**
+   * Defines the header sorting icons hiding mode, valid values are "true" and "false".
+   * @defaultValue false
+   */
+  sortingIconHide?: boolean;
+  /**
+   * Unique identifier for test purposes.
+   */
+  testId?: string;
 }
 
 export type ISharedExternalProps = Omit<TreeTableProps, 'size' | 'paginatorTemplate'>;

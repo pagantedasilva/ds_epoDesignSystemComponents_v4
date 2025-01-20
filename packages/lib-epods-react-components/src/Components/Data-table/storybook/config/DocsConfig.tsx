@@ -60,6 +60,14 @@ export const examplesJson = [
           { label: 'v3.0', theme: 'positive' },
         ],
       },
+      {
+        title: 'Sorting Icon Hide',
+        storyId: 'information-datatable-sortingiconhide--example',
+        cols: 'col-12',
+        tags: [
+          { label: 'v3.0', theme: 'positive' },
+        ],
+      },
     ],
   },
   {
