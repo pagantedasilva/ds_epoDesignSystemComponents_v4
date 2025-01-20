@@ -6,7 +6,7 @@ module.exports = {
   core: {
     builder: 'webpack5',
   },
-  staticDirs: [{ from: 'public', to: './' }],
+  staticDirs: [{ from: 'public', to: './' }, { from: 'images', to: './images' }],
   stories: [
     '../../lib-epods-ckeditor-component/src/Components/Editor/storybook/*.@(pg|docs|drupal).stories.@(tsx|mdx)',
     '../src/Components/Accordion/**/*.@(pg|docs|drupal).stories.@(tsx|mdx)',
