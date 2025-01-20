@@ -90,8 +90,8 @@ const _type = {
     marginBottom: 'var(--epods--space-inset-m)',
     fontFamily: 'var(--epods--font-base)',
     color: 'var(--epods--color-text-primary)',
-    fontSize: 'var(--epods--font-size-c5)',
-    lineHeight: 'var(--epods--line-height-c6)',
+    fontSize: 'var(--epods--font-size-c5s)',
+    lineHeight: 'var(--epods--line-height-c5s)',
   },
   C6: {
     fontWeight: '100',

@@ -24,7 +24,6 @@ export default {
   },
 };
 
-
 export const info = () => {
   const [css] = useStyletron();
 
@@ -36,7 +35,13 @@ export const info = () => {
   ];
 
   const dataCars = [
-    { brand: 'VW', year: 2012, color: 'Orange Orange Orange Orange Orange Orange Orange Orange Orange Orange Orange Orange Orange Orange Orange Orange Orange Orange', vin: 'dsad231ff' },
+    {
+      brand: 'VW',
+      year: 2012,
+      color:
+        'Orange Orange Orange Orange Orange Orange Orange Orange Orange Orange Orange Orange Orange Orange Orange Orange Orange Orange',
+      vin: 'dsad231ff',
+    },
     { brand: 'Audi', year: 2011, color: 'Black', vin: 'gwregre345' },
     { brand: 'Renault', year: 2005, color: 'Gray', vin: 'h354htr' },
     { brand: 'BMW', year: 2003, color: 'Blue', vin: 'j6w54qgh' },
@@ -55,10 +60,13 @@ export const info = () => {
     return (data, ColumnBodyOptions) => (
       <div key={ColumnBodyOptions.rowIndex}>
         <div>
-          <Badge theme='dark' className="c6s force-square-height-based p-0 d-flex align-items-center justify-content-center">
+          <Badge
+            theme="dark"
+            className="c6s force-square-height-based p-0 d-flex align-items-center justify-content-center"
+          >
             <span>{ColumnBodyOptions.rowIndex + 1}</span>
-            </Badge>
-            <span className="d-block mt-xs">{data[ColumnBodyOptions.field]}</span>
+          </Badge>
+          <span className="d-block mt-xs">{data[ColumnBodyOptions.field]}</span>
         </div>
       </div>
     );
@@ -68,8 +76,8 @@ export const info = () => {
     return (data, ColumnBodyOptions) => (
       <div key={ColumnBodyOptions.rowIndex}>
         <div>
-          <Truncated className='mb-0' truncate={2}>
-          {data[ColumnBodyOptions.field]}
+          <Truncated className="mb-0" truncate={2} styles="C5s">
+            {data[ColumnBodyOptions.field]}
           </Truncated>
         </div>
       </div>
@@ -97,9 +105,24 @@ export const info = () => {
         field="vin"
         header={() => headerTemplate(columns[0])}
       ></Column>
-      <Column body={longTextTemplate()} className={css({ width: '25%' })} field="brand" header={() => headerTemplate(columns[1])}></Column>
-      <Column body={longTextTemplate()} className={css({ width: '25%' })} field="year" header={() => headerTemplate(columns[2])}></Column>
-      <Column body={longTextTemplate()} className={css({ width: '25%' })} field="color" header={() => headerTemplate(columns[3])}></Column>
+      <Column
+        body={longTextTemplate()}
+        className={css({ width: '25%' })}
+        field="brand"
+        header={() => headerTemplate(columns[1])}
+      ></Column>
+      <Column
+        body={longTextTemplate()}
+        className={css({ width: '25%' })}
+        field="year"
+        header={() => headerTemplate(columns[2])}
+      ></Column>
+      <Column
+        body={longTextTemplate()}
+        className={css({ width: '25%' })}
+        field="color"
+        header={() => headerTemplate(columns[3])}
+      ></Column>
     </DataTable>
   );
 };
