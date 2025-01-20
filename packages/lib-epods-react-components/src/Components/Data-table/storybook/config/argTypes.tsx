@@ -171,6 +171,15 @@ export const argTypes = {
       type: 'object',
     },
   },
+  sortingIconHide: {
+    description: 'Defines the header sorting icons hiding mode',
+    table: {
+      category: 'Theme and layout',
+      type: {
+        summary: 'boolean',
+      },
+    },
+  },
   value: {
     description: 'Array of objects to display',
     table: {

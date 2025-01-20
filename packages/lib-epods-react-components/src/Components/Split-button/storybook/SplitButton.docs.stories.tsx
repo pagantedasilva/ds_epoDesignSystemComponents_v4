@@ -38,7 +38,12 @@ export const Basic = ({ label, items = _items }) => {
 export const SizeMini = ({ label, items = _items }) => {
   return (
     <div className="p-m" style={{ height: '200px' }}>
-      <SplitButton size="mini" label={label} items={items} />
+      <SplitButton
+        size="mini"
+        label={label}
+        items={items}
+        optionsButtonProps={{ buttonClassName: 'force-square-height-based' }}
+      />
     </div>
   );
 };

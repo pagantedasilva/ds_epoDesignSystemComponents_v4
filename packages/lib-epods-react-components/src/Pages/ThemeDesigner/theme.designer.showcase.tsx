@@ -106,8 +106,8 @@ export const Showcase = ({ activeCodeView, colorOptions, sizeOptions, buttonOpti
               </pre>
               <Label>Notification</Label>
               <pre style={{ height: '300px' }} className="border bg-light scrollable-y mb-m text-primary">
-                {`.custom-theme [data-epo='epo-notification-30x'],
-.custom-theme ::part(epo-notification-30x) {`}
+                {`.custom-theme [data-epo='epo-notification-#{$version}'],
+.custom-theme ::part(epo-notification-#{$version}) {`}
                 {buildNotificationStyles()}
                 {`}`}
               </pre>
