@@ -1,5 +1,4 @@
 import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
-import userEvent from '@testing-library/user-event';
 import { BaseProvider } from 'baseui';
 import React, { useState } from 'react';
 import { Client as Styletron } from 'styletron-engine-atomic';
@@ -8,6 +7,7 @@ import { StandardClausesNext as StandardClausesComponent } from '..';
 import { Theme } from '../../../../Themes/themeProvider/ThemeProvider';
 import { Button } from '../../../Button';
 import { dataSC } from '../../MockData';
+import userEvent from '@testing-library/user-event';
 
 const StandardClausesNext = (props: { handleClose: () => void; handleSave: (text: string) => void }) => {
   const engine = new Styletron({ prefix: 'epo_' });
@@ -42,7 +42,7 @@ describe('Standard clauses plugin', () => {
   const mockHandleSave = jest.fn();
 
   afterEach(() => {
-    jest.clearAllMocks();
+    jest.restoreAllMocks();
     cleanup();
   });
 
@@ -92,8 +92,8 @@ describe('Standard clauses plugin', () => {
   test('insert button disabled if no option is selected', () => {
     render(<StandardClausesNext handleClose={mockHandleClose} handleSave={mockHandleSave} />);
     fireEvent.click(screen.getByTestId('open-sc-dialog'));
-    const insertButton: HTMLButtonElement = screen.getByText('Insert clause');
-    const insertAndCloseButton: HTMLButtonElement = screen.getByText('Insert clause and close');
+    const insertButton: HTMLButtonElement = screen.getByText('Insert');
+    const insertAndCloseButton: HTMLButtonElement = screen.getByText('Insert and close');
     expect(insertButton).toBeDisabled();
     expect(insertAndCloseButton).toBeDisabled();
     fireEvent.click(insertButton);
@@ -106,7 +106,7 @@ describe('Standard clauses plugin', () => {
     // Selecting 'Quality of documents' -> 'Typeface'
     fireEvent.click(screen.getByText('Quality of documents'));
     fireEvent.click(screen.getByText('Typeface'));
-    fireEvent.click(screen.getByText('Insert clause'));
+    fireEvent.click(screen.getByText('Insert'));
     expect(mockHandleSave).toHaveBeenCalledTimes(1);
     expect(mockHandleSave).toHaveBeenCalledWith(
       expect.stringContaining('The examination as to formal requirements has revealed that')

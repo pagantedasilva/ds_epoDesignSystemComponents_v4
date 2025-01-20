@@ -46,7 +46,7 @@ export const buttonSizes = (props: ButtonProps, initProps: ButtonProps, children
     fontFamily: 'var(--epods--button-font-family)',
     fontWeight: '100',
     fontSize: 'var(--epods--button-' + size + '-font-size)',
-    lineHeight: 'var(--epods--button-' + size + '-line-height)',
+    lineHeight: 'var(--epods--button-' + size + '-font-size)',
     paddingTop: 'var(--epods--button-' + size + '-vertical-padding)',
     paddingBottom: 'var(--epods--button-' + size + '-vertical-padding)',
     paddingLeft:

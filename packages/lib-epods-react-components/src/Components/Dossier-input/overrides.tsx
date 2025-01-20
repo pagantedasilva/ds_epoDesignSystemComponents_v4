@@ -3,7 +3,7 @@ import { Overrides } from 'baseui/overrides';
 import { dropdownStyle, pointerCursor, popoverStyle } from './styles';
 import { MIcon } from '../Icon';
 import React from 'react';
-import { borderRadius } from '../../Utilities/utils/Theming';
+import { borderRadius, paddingSize } from '../../Utilities/utils/Theming';
 
 export const overrides = (props: any, isExpanded: boolean, css: any) => {
   return {
@@ -19,6 +19,14 @@ export const overrides = (props: any, isExpanded: boolean, css: any) => {
     OptionContent: {
       props: {
         'data-epo': 'epo-dossier-input',
+      },
+      style: {
+        ...paddingSize(
+          'var(--epods--dropdown-popover-option-padding-top)',
+          'var(--epods--dropdown-popover-option-padding-right)',
+          'var(--epods--dropdown-popover-option-padding-bottom)',
+          'var(--epods--dropdown-popover-option-padding-left)'
+        ),
       },
     },
     IconsContainer: {

@@ -127,31 +127,6 @@
     font-family: inherit;
   }
 
-  a {
-    color: var(--epods--color-text-primary-action);
-    text-decoration: none;
-    font-weight: inherit;
-
-    &:hover {
-      text-decoration: underline;
-    }
-
-    &:active {
-      color: var(--epods--color-btn-link-active);
-      text-decoration: underline;
-    }
-
-    &:disabled {
-      color: var(--epods--color-link-text-disabled);
-      text-decoration: underline;
-    }
-
-    &:visited {
-      color: var(--epods--color-link-text-visited);
-      text-decoration: underline;
-    }
-  }
-
   b,
   strong {
     font-family: inherit;

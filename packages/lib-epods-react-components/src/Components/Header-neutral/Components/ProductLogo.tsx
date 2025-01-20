@@ -6,6 +6,20 @@ import { Tooltip } from '../../Tooltip';
 import { useStyletron } from '../../../Themes';
 import useScreenSize from '../../../Utilities/hooks/useScreenSize';
 
+const RenderProductLogo = (props) => {
+  const [css]: any = useStyletron();
+
+  return <div
+    className={
+      css({
+        ...iconWrapperStyle(props.size),
+      }) + props.classname
+    }
+  >
+    {props.productLogoContainer}
+  </div>
+}
+
 const ProductLogo: React.FunctionComponent<IProductLogo> = ({
   size,
   productLogoClassname = '',
@@ -26,21 +40,17 @@ const ProductLogo: React.FunctionComponent<IProductLogo> = ({
     tooltipContent = tooltipProductLogo;
   }
 
-  return (
-    <>
+  if (viewPortSize.width < showProductLogoTooltipWhenViewportWidthHas) {
+    return (
       <Tooltip content={tooltipContent} placement={tooltipPlacement}>
-        <div
-          className={
-            css({
-              ...iconWrapperStyle(size),
-            }) + classname
-          }
-        >
-          {productLogoContainer}
-        </div>
+        <span>
+          <RenderProductLogo size={size} classname={classname} productLogoContainer={productLogoContainer} />
+        </span>
       </Tooltip>
-    </>
-  );
+    );
+  }
+
+  return <RenderProductLogo size={size} classname={classname} productLogoContainer={productLogoContainer} />;
 };
 
 export default ProductLogo;

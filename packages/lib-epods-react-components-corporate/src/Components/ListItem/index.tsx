@@ -44,6 +44,8 @@ export const ListItem = ({
   className,
   mainContentClassName,
   imageClassName,
+  onClick,
+  overrides,
 }: ListItemProps) => {
   const IconMapping = {
     Basic: 'language',
@@ -74,7 +76,10 @@ export const ListItem = ({
     <div
       className={`${rootClassName ?? ''}  ${css(itemListWidthStyles(disableResponsiveness))}`}
       onKeyDown={onKeyDown}
-      onClick={() => titleRef.current?.focus()}
+      onClick={(e) => {
+        titleRef.current?.focus();
+        onClick?.(e);
+      }}
     >
       <div
         className={`${className ?? ''} ${css({
@@ -138,8 +143,7 @@ export const ListItem = ({
                 <h5 className={`m-0 mb-xxs mt-xxs text-primary ${css(itemListLongText(disableResponsiveness))}`}>
                   {
                     <a
-                      className={`epo-item-title ${css(itemListLongText(disableResponsiveness))}`}
-                      href="#"
+                      className={`epo-item-title ${css({ ...itemListLongText(disableResponsiveness), ...overrides?.title?.style })}`}
                       data-kb-key={dataKbKey}
                       ref={titleRef}
                     >
@@ -251,7 +255,7 @@ export const ListItem = ({
               )}
             </div>
             <div className={`${css(itemListArrowMobileStyles(disableResponsiveness))}`}>
-              <MIcon icon={simpleIcon} size="16px" />
+              <MIcon icon={simpleIcon} size={overrides?.chevron?.size || '16px'} />
             </div>
           </div>
         </div>
@@ -294,7 +298,7 @@ export const ListItem = ({
         )}
         {simpleIcon && !(actionsIcon && !floatingActions) && (
           <div className={`${css(itemListArrowStyles(disableResponsiveness))}`} style={{ marginLeft: '50px' }}>
-            <MIcon icon={simpleIcon} size="16px" />
+            <MIcon icon={simpleIcon} size={overrides?.chevron?.size || '16px'} />
           </div>
         )}
       </div>

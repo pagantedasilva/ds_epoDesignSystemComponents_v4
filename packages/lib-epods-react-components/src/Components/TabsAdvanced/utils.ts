@@ -1,5 +1,5 @@
 import { UniqueIdentifier } from '@dnd-kit/core';
-import { ITabItem, ITabPopoverOption, TtabId } from './types';
+import { ITabItem, TTabPopoverOption, TtabId } from './types';
 
 /**
  * This function does the same as the following code:
@@ -58,13 +58,7 @@ export function findItemAndIndexById(
   return { item: item, index: itemIndex };
 }
 
-export const getProcessedOptions = (
-  item: ITabItem,
-  showOptions: boolean | undefined,
-  options: ITabPopoverOption[] | undefined
-) => {
-  if (!showOptions) return undefined;
-
+export const getProcessedOptions = (item: ITabItem, options?: TTabPopoverOption[]) => {
   const prependOptions = item.prependPopoverOptions
     ? [...item.prependPopoverOptions, { separator: true, disabled: true }]
     : [];

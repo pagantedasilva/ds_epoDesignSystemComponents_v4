@@ -1,10 +1,10 @@
-import React from 'react';
+import React, { ForwardedRef } from 'react';
 import { Carousel } from 'primereact/carousel';
 import { PrimeCarouselStandardProps } from './types';
 import meta from '../../meta-data.json';
 
 export const PrimeCarousel = React.forwardRef((props: PrimeCarouselStandardProps, ref: React.Ref<HTMLDivElement>) => {
-  const { className, disablePaddingX, ...rest } = props;
+  const { className, disablePaddingX, showNavigators, phantom, onPageChange, circular, page = null, ...rest } = props;
 
   return (
     <div
@@ -14,8 +14,15 @@ export const PrimeCarousel = React.forwardRef((props: PrimeCarouselStandardProps
       ref={ref}
     >
       <div className={`prime-carousel ${disablePaddingX ? 'px-0' : ''} ${className || ''}`}>
-        <Carousel {...rest} className={`epo-carousel`} />
+        <Carousel
+            {...rest}
+            circular={circular}
+            page={page}
+            className={`epo-carousel ${showNavigators ? '' : 'hide-indicators'} ${phantom ? '' : 'phantom-carousel'}`}
+            onPageChange={onPageChange}
+          />
       </div>
     </div>
-  );
-});
+    );
+  }
+);
