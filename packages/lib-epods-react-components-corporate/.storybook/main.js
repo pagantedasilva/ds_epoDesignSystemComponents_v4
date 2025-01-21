@@ -6,21 +6,26 @@ module.exports = {
   core: {
     builder: 'webpack5',
   },
+  staticDirs: [{ from: 'public', to: './' }],
   stories: ['../src/Components/**/*.@(pg|docs|drupal).stories.@(tsx|mdx)'],
 
   addons: [
-    // '@storybook/addon-links',
-    // '@storybook/addon-viewport',
     '@storybook/addon-a11y',
-    //'@storybook/addon-docs',
+    '@storybook/addon-docs',
     '@storybook/addon-essentials',
-    // '@whitespace/storybook-addon-html',
-    // '@storybook/addon-storysource',
-    // 'storybook-dark-mode',
-    // 'storybook-addon-themes',
-    // '@storybook/addon-queryparams',
-    'storybook-custom-theme-switcher',
-    // 'storybook-addon-designs',
+    ...(process.env.NODE_ENV === 'development'
+      ? [
+          'storybook-custom-theme-switcher',
+          // '@storybook/addon-links',
+          // '@storybook/addon-viewport',
+          // '@whitespace/storybook-addon-html',
+          // '@storybook/addon-storysource',
+          // 'storybook-dark-mode',
+          // 'storybook-addon-themes',
+          // '@storybook/addon-queryparams',
+          // 'storybook-addon-designs',
+        ]
+      : []),
     {
       name: '@storybook/addon-postcss',
       options: {
@@ -49,9 +54,6 @@ module.exports = {
 
     // Return the altered config
     return config;
-  },
-  core: {
-    builder: 'webpack5',
   },
   /**
    * Prevents error see:
