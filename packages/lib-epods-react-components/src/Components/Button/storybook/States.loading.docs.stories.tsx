@@ -25,6 +25,7 @@ export default {
 
 export const Loading = () => {
   const [started, setStart] = React.useState(false);
+  const [startedB, setStartB] = React.useState(false);
   React.useEffect(() => {
     if (started) {
       setTimeout(() => {
@@ -33,10 +34,24 @@ export const Loading = () => {
     }
   }, [started]);
 
+  React.useEffect(() => {
+    if (startedB) {
+      setTimeout(() => {
+        setStartB(false);
+      }, 3000);
+    }
+  }, [startedB]);
+
   return (
     <>
-      <Button className="mr-m mb-m" startEnhancer={() => <Spinner theme="inherit" />} text="loading..." />
-      <Button className="mr-m mb-m" isLoading={started} onClick={() => setStart(true)}>
+      <Button
+        className="mr-m mb-m"
+        onClick={() => setStart(true)}
+        startEnhancer={started ? () => <Spinner theme="inherit" className="mr-xs" /> : undefined}
+      >
+        {started ? 'Loading...' : 'Start'}
+      </Button>
+      <Button className="mr-m mb-m" isLoading={startedB} onClick={() => setStartB(true)}>
         Start
       </Button>
     </>

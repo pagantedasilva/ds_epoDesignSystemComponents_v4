@@ -202,6 +202,9 @@ export const CheckboxLabel = ($disabled: boolean, props: IDummyProps) => {
     color: $disabled ? 'var(--epods--color-text-disabled)' : 'var(--epods--checkbox-label-color)',
     fontSize: CheckBoxFontSize[size],
     lineHeight: CheckBoxLineHeight[size],
+    //display: 'flex',
+    //flexDirection: 'row',
+    width: '100%',
   };
 };
 
@@ -332,10 +335,11 @@ export const CheckboxCheckmark = (
 
   return {
     // override for base web defaults
-    ...marginSize('0', '0', '0', '0'),
+    ...marginSize(props.textDisplayMode == 'truncated' ? '0' : '3px', '0', '0', '0'),
+    ...paddingSize('0', '0', '0', '0'),
     height: CheckBoxSize[checkboxSize],
     width: CheckBoxSize[checkboxSize],
-    position: 'static',
+    alignSelf: props.textDisplayMode == 'truncated' ? 'center' : 'baseline',
     ...borderStyle('solid'),
     ...borderWidth('1px'),
     ...borderColor('transparent'),

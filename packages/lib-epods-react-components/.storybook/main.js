@@ -4,8 +4,20 @@ const path = require('path');
 module.exports = {
   // opt in webpack5 (https://gist.github.com/shilman/8856ea1786dcd247139b47b270912324?ref=storybook-blog#upgrade)
   core: {
-    builder: 'webpack5',
+    builder: {
+      name: 'webpack5',
+      options: {
+        // This feature applies in development mode, and will mean your Storybook will start up faster,
+        // at the cost of slightly slower browsing time when you change stories. (https://storybook.js.org/docs/6/builders/webpack#lazy-compilation)
+        lazyCompilation: true,
+      },
+    },
   },
+  // Allows for automatic code splitting of the build (https://storybook.js.org/docs/6/builders/webpack#code-splitting)
+  features: {
+    storyStoreV7: true,
+  },
+  staticDirs: [{ from: 'public', to: './' }, { from: 'images', to: './images' }],
   stories: [
     '../../lib-epods-ckeditor-component/src/Components/Editor/storybook/*.@(pg|docs|drupal).stories.@(tsx|mdx)',
     '../src/Components/Accordion/**/*.@(pg|docs|drupal).stories.@(tsx|mdx)',
@@ -103,10 +115,14 @@ module.exports = {
     '@storybook/addon-controls',
     '@storybook/addon-essentials',
     '@storybook/addon-storysource',
-    //'storybook-dark-mode',
-    // 'storybook-addon-themes',
-    //'storybook-custom-theme-switcher',
-    // 'storybook-addon-designs',
+    ...(process.env.NODE_ENV === 'development'
+      ? [
+          'storybook-custom-theme-switcher',
+          //'storybook-dark-mode',
+          //'storybook-addon-themes',
+          // 'storybook-addon-designs',
+        ]
+      : []),
     {
       name: '@storybook/addon-postcss',
       options: {
@@ -137,10 +153,6 @@ module.exports = {
     // Return the altered config
     return config;
   },
-  core: {
-    builder: 'webpack5',
-  },
-
   /**
    * Prevents error see:
    * https://github.com/storybookjs/storybook/issues/21642

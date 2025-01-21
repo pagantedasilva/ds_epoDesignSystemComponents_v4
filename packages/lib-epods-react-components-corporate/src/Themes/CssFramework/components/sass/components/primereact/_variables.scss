@@ -1,16 +1,16 @@
 $colors: (
-	'blue': #3b82f6,
-	'green': #22c55e,
-	'yellow': #eab308,
-	'cyan': #06b6d4,
-	'pink': #ec4899,
-	'indigo': #6366f1,
-	'teal': #14b8a6,
-	'orange': #f97316,
-	'bluegray': #64748b,
-	'purple': #a855f7,
-	'red': #ff3d32,
-	'primary': $primaryColor,
+  'blue': #3b82f6,
+  'green': #22c55e,
+  'yellow': #eab308,
+  'cyan': #06b6d4,
+  'pink': #ec4899,
+  'indigo': #6366f1,
+  'teal': #14b8a6,
+  'orange': #f97316,
+  'bluegray': #64748b,
+  'purple': #a855f7,
+  'red': #ff3d32,
+  'primary': $primaryColor,
 );
 
 //reused color variables
@@ -34,14 +34,14 @@ $textSecondaryColor: $shade600 !default;
 $borderRadius: var(--epods--border-radius) !default;
 $transitionDuration: 0.2s !default;
 $formElementTransition:
-	background-color $transitionDuration,
-	color $transitionDuration,
-	border-color $transitionDuration,
-	box-shadow $transitionDuration !default;
+  background-color $transitionDuration,
+  color $transitionDuration,
+  border-color $transitionDuration,
+  box-shadow $transitionDuration !default;
 $actionIconTransition:
-	background-color $transitionDuration,
-	color $transitionDuration,
-	box-shadow $transitionDuration !default;
+  background-color $transitionDuration,
+  color $transitionDuration,
+  box-shadow $transitionDuration !default;
 $listItemTransition: box-shadow $transitionDuration !default;
 $primeIconFontSize: 16px !default;
 $divider: 1px solid $shade300 !default;
@@ -60,8 +60,8 @@ $focusOutlineColor: $primaryLightColor !default;
 $focusOutline: 0 none !default;
 $focusOutlineOffset: 0 !default;
 $focusShadow:
-	0 0 0 2.01px var(--epods--color-bg),
-	0 0 0 4.01px var(--epods--color-bg-primary) !default;
+  0 0 0 2.01px var(--epods--color-bg),
+  0 0 0 4.01px var(--epods--color-bg-primary) !default;
 
 //action icons
 $actionIconWidth: 2rem !default;
@@ -143,9 +143,9 @@ $buttonActiveBg: $primaryDarkerColor !default;
 $buttonTextActiveColor: $primaryTextColor !default;
 $buttonActiveBorderColor: $primaryDarkerColor !default;
 $raisedButtonShadow:
-	0 3px 1px -2px rgba(0, 0, 0, 0.2),
-	0 2px 2px 0 rgba(0, 0, 0, 0.14),
-	0 1px 5px 0 rgba(0, 0, 0, 0.12) !default;
+  0 3px 1px -2px rgba(0, 0, 0, 0.2),
+  0 2px 2px 0 rgba(0, 0, 0, 0.14),
+  0 1px 5px 0 rgba(0, 0, 0, 0.12) !default;
 $roundedButtonBorderRadius: 2rem !default;
 
 $textButtonHoverBgOpacity: 0.04 !default;
@@ -459,9 +459,9 @@ $cardSubTitleColor: $shade600 !default;
 $cardContentPadding: 1.25rem 0 !default;
 $cardFooterPadding: 1.25rem 0 0 0 !default;
 $cardShadow:
-	0 2px 1px -1px rgba(0, 0, 0, 0.2),
-	0 1px 1px 0 rgba(0, 0, 0, 0.14),
-	0 1px 3px 0 rgba(0, 0, 0, 0.12) !default;
+  0 2px 1px -1px rgba(0, 0, 0, 0.2),
+  0 1px 1px 0 rgba(0, 0, 0, 0.14),
+  0 1px 3px 0 rgba(0, 0, 0, 0.12) !default;
 
 //editor
 $editorToolbarBg: $panelHeaderBg !default;
@@ -500,16 +500,17 @@ $tableHeaderBorder: 0 !default;
 $tableHeaderBorderWidth: 0 !default;
 $tableHeaderBg: $shade100 !default;
 $tableHeaderTextColor: $shade800 !default;
-$tableHeaderFontFamily: var(--epods--font-base-semibold) !default;
+$tableHeaderFontFamily: var(--epods--font-base-bold) !default;
+$tableHeaderFontSize: var(--epods--font-size-h6) !default;
 $tableHeaderFontWeight: 100 !default;
 $tableHeaderPadding: var(--epods--space-inset-s2) var(--epods--space-inset-s) !default;
 
 $tableHeaderCellPadding: var(--epods--space-inset-s2) var(--epods--space-inset-s) var(--epods--space-inset-s2)
-	var(--epods--space-inset-s) !default;
+  var(--epods--space-inset-s) !default;
 $tableHeaderCellBg: $shade100 !default;
 $tableHeaderCellTextColor: $shade800 !default;
-$tableHeaderCellFontFamily: var(--epods--font-base-bold) !default;
-$tableHeaderCellFontWeight: 600 !default;
+$tableHeaderCellFontFamily: var(--epods--font-base-semibold) !default;
+$tableHeaderCellFontWeight: 100 !default;
 $tableHeaderCellBorder: 1px solid $shade300 !default;
 $tableHeaderCellBorderWidth: 0 0 1px 0 !default;
 $tableHeaderCellHoverBg: $shade200 !default;
@@ -529,8 +530,7 @@ $tableBodyRowHoverBg: $shade200 !default;
 $tableBodyRowTextHoverColor: $shade700 !default;
 $tableBodyCellBorder: 1px solid $shade300 !default;
 $tableBodyCellBorderWidth: 0 0 1px 0 !default;
-$tableBodyCellPadding: var(--epods--space-inset-s2) var(--epods--space-inset-s) var(--epods--space-inset-s2)
-	var(--epods--space-inset-s) !default;
+$tableBodyCellPadding: var(--epods--space-inset-m) !default;
 $tableBodyRowOutlineColor: var(--epods--color-border-focus) !default;
 
 $tableFooterCellPadding: 1rem 1rem !default;
@@ -875,55 +875,55 @@ $imagePreviewActionIconHeight: 3rem !default;
 $imagePreviewActionIconFontSize: 1.5rem !default;
 $imagePreviewActionIconBorderRadius: 50% !default;
 
-:root {
-	font-family: var(--epods--font-secondary);
-	font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
-	font-variation-settings: normal;
-	--font-family: var(--epods--font-secondary);
-	--font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
-	--surface-a: #{$shade000};
-	--surface-b: #{$shade100};
-	--surface-c: #{$shade200};
-	--surface-d: #{$shade300};
-	--surface-e: #{$shade000};
-	--surface-f: #{$shade000};
-	--text-color: #{$shade700};
-	--text-color-secondary: #{$shade600};
-	--primary-color: #{$primaryColor};
-	--primary-color-text: #{$primaryTextColor};
-	--surface-0: #ffffff;
-	--surface-50: #f9fafb;
-	--surface-100: #f3f4f6;
-	--surface-200: #e5e7eb;
-	--surface-300: #d1d5db;
-	--surface-400: #9ca3af;
-	--surface-500: #6b7280;
-	--surface-600: #4b5563;
-	--surface-700: #374151;
-	--surface-800: #1f2937;
-	--surface-900: #111827;
-	--gray-50: #f9fafb;
-	--gray-100: #f3f4f6;
-	--gray-200: #e5e7eb;
-	--gray-300: #d1d5db;
-	--gray-400: #9ca3af;
-	--gray-500: #6b7280;
-	--gray-600: #4b5563;
-	--gray-700: #374151;
-	--gray-800: #1f2937;
-	--gray-900: #111827;
-	--content-padding: #{$panelContentPadding};
-	--inline-spacing: #{$inlineSpacing};
-	--border-radius: #{$borderRadius};
-	--surface-ground: #f9fafb;
-	--surface-section: #ffffff;
-	--surface-card: #ffffff;
-	--surface-overlay: #ffffff;
-	--surface-border: #dfe7ef;
-	--surface-hover: #f6f9fc;
-	--focus-ring: #{$focusShadow};
-	--maskbg: #{$maskBg};
-	--highlight-bg: #{$highlightBg};
-	--highlight-text-color: #{$highlightTextColor};
-	color-scheme: light;
+:root [epo-theme='corporate'] {
+  font-family: var(--epods--font-base);
+  font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+  font-variation-settings: normal;
+  --font-family: var(--epods--font-base);
+  --font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+  --surface-a: #{$shade000};
+  --surface-b: #{$shade100};
+  --surface-c: #{$shade200};
+  --surface-d: #{$shade300};
+  --surface-e: #{$shade000};
+  --surface-f: #{$shade000};
+  --text-color: #{$shade700};
+  --text-color-secondary: #{$shade600};
+  --primary-color: #{$primaryColor};
+  --primary-color-text: #{$primaryTextColor};
+  --surface-0: #ffffff;
+  --surface-50: #f9fafb;
+  --surface-100: #f3f4f6;
+  --surface-200: #e5e7eb;
+  --surface-300: #d1d5db;
+  --surface-400: #9ca3af;
+  --surface-500: #6b7280;
+  --surface-600: #4b5563;
+  --surface-700: #374151;
+  --surface-800: #1f2937;
+  --surface-900: #111827;
+  --gray-50: #f9fafb;
+  --gray-100: #f3f4f6;
+  --gray-200: #e5e7eb;
+  --gray-300: #d1d5db;
+  --gray-400: #9ca3af;
+  --gray-500: #6b7280;
+  --gray-600: #4b5563;
+  --gray-700: #374151;
+  --gray-800: #1f2937;
+  --gray-900: #111827;
+  --content-padding: #{$panelContentPadding};
+  --inline-spacing: #{$inlineSpacing};
+  --border-radius: #{$borderRadius};
+  --surface-ground: #f9fafb;
+  --surface-section: #ffffff;
+  --surface-card: #ffffff;
+  --surface-overlay: #ffffff;
+  --surface-border: #dfe7ef;
+  --surface-hover: #f6f9fc;
+  --focus-ring: #{$focusShadow};
+  --maskbg: #{$maskBg};
+  --highlight-bg: #{$highlightBg};
+  --highlight-text-color: #{$highlightTextColor};
+  color-scheme: light;
 }

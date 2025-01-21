@@ -1,4 +1,4 @@
-import React, { createRef, useEffect, useRef, useState } from 'react';
+import React, { createRef, useRef, useState } from 'react';
 import { DataTable } from '..';
 import { Badge } from '../../Badge';
 import { Button } from '../../Button';
@@ -34,6 +34,8 @@ export const PlaygroundLite = ({
   alwaysShowPaginator,
   paginator,
   rows,
+  sortMode = 'multiple',
+  sortingIconHide,
   ...args
 }: any) => {
   const [items, setItems] = useState(data);
@@ -181,6 +183,8 @@ export const PlaygroundLite = ({
         selection={selectedCars3}
         dataKey="key"
         onSelectionChange={(e: any) => setSelectedCars3(e.value)}
+        sortMode={sortMode}
+        sortingIconHide={sortingIconHide}
       >
         {!_selectable && <Column rowReorder style={{ width: '0em', paddingRight: '0' }} />}
         {_selectable && <Column selectionMode="multiple" headerStyle={{ width: '3em' }} />}
