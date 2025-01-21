@@ -1,5 +1,6 @@
 [epo-theme='corporate'] :root ::part(epo-paginator-#{$version}),
-[epo-theme='corporate'] [data-epo='epo-paginator-#{$version}'] {
+[epo-theme='corporate'] [data-epo='epo-paginator-#{$version}'],
+[epo-theme='corporate'] [data-epo='epo-datatable-#{$version}'] .p-paginator {
   --epods--paginator--rows-dropdown-width: auto;
   --epods--color-border: var(--epods--color-corporate-grey-500);
   --epods--color-bg-input: var(--epods--color-bg-tertiary);
@@ -7,9 +8,11 @@
   --epods--paginator-background-color-hover: var(--epods--color-bluegrey-800);
 }
 
-[epo-theme='corporate'] [data-epo='epo-paginator-#{$version}'].corporate-paginator {
+[epo-theme='corporate'] [data-epo='epo-paginator-#{$version}'].corporate-paginator,
+[epo-theme='corporate'] [data-epo='epo-datatable-#{$version}'] {
   .p-paginator {
     display: flex;
+    flex-wrap: wrap;
     justify-content: flex-end;
     > :first-child {
       margin-right: auto;
@@ -26,6 +29,9 @@
       font-family: var(--epods--font-primary-semibold) !important;
       font-size: var(--epods--font-size-c5s) !important;
       line-height: var(--epods--line-height-c5s) !important;
+      display: flex;
+      align-items: center;
+      justify-items: center;
     }
     .p-dropdown-trigger-icon {
       align-content: center;
@@ -47,6 +53,10 @@
       align-items: center !important;
     }
 
+    > :first-child {
+      width: 100%; /* Makes the first span take the full width */
+    }
+
     // Dropdown on the first line
     .p-paginator > span:not(.p-paginator-pages) {
       display: flex;
@@ -56,12 +66,13 @@
     }
 
     // Group the previous button, page numbers, and next button together
-    .p-paginator > .prev-page-link,
-    .p-paginator > .next-page-link {
-      display: inline-flex !important;
+    .p-paginator-pages,
+    .prev-page-link,
+    .next-page-link {
+      display: inline-block !important;
       justify-content: center;
       align-items: center;
-      width: 100%;
+      width: auto;
     }
 
     .p-paginator {
@@ -71,7 +82,8 @@
 
     // Centering the buttons together on the second line
     .p-paginator > .p-paginator-pages {
-      display: inline-flex;
+      display: flex;
+      white-space: nowrap;
       justify-content: center;
       margin: 0 10px;
     }
