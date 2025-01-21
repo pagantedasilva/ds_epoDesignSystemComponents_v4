@@ -4,7 +4,15 @@ const path = require('path');
 module.exports = {
   // opt in webpack5 (https://gist.github.com/shilman/8856ea1786dcd247139b47b270912324?ref=storybook-blog#upgrade)
   core: {
-    builder: 'webpack5',
+    builder: {
+      name: 'webpack5',
+      options: {
+        lazyCompilation: true,
+      },
+    },
+  },
+  features: {
+    storyStoreV7: true,
   },
   staticDirs: [{ from: 'public', to: './' }],
   stories: [
