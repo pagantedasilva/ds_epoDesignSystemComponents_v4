@@ -4,7 +4,18 @@ const path = require('path');
 module.exports = {
   // opt in webpack5 (https://gist.github.com/shilman/8856ea1786dcd247139b47b270912324?ref=storybook-blog#upgrade)
   core: {
-    builder: 'webpack5',
+    builder: {
+      name: 'webpack5',
+      options: {
+        // This feature applies in development mode, and will mean your Storybook will start up faster,
+        // at the cost of slightly slower browsing time when you change stories. (https://storybook.js.org/docs/6/builders/webpack#lazy-compilation)
+        lazyCompilation: true,
+      },
+    },
+  },
+  // Allows for automatic code splitting of the build (https://storybook.js.org/docs/6/builders/webpack#code-splitting)
+  features: {
+    storyStoreV7: true,
   },
   staticDirs: [{ from: 'public', to: './' }, { from: 'images', to: './images' }],
   stories: [

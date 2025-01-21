@@ -1,0 +1,240 @@
+[epo-theme='corporate'] {
+  .p-column-filter-overlay {
+    .p-column-filter-buttonbar {
+      justify-content: flex-end !important;
+      gap: var(--epods--space-inset-xs);
+
+      .p-button {
+        .p-button-label {
+          font-family: var(--epods--font-base-semibold);
+        }
+      }
+    }
+  }
+}
+[epo-theme='corporate'] :root ::part(epo-datatable-#{$version}),
+[epo-theme='corporate'] [data-epo='epo-datatable-#{$version}'] {
+  --epods--datatable--rows-dropdown-width: auto;
+  --epods--color-border: var(--epods--color-corporate-grey-500);
+  --epods--color-bg-input: var(--epods--color-bg-tertiary);
+  --epods--color-bg-datatable-toggle: var(--epods--color-corporate-grey-500);
+  --epods--datatable-background-color-hover: var(--epods--color-bluegrey-800);
+}
+
+.p-datatable {
+  .p-column-title {
+    font-family: $tableHeaderCellFontFamily;
+    font-weight: $tableHeaderCellFontWeight;
+    font-size: var(--epods--font-size-c5s);
+    line-height: var(--epods--line-height-c5s);
+    /* font-size: ; */
+  }
+
+  .p-datatable-wrapper {
+    .p-checkbox.p-component.p-highlight {
+      border: none;
+
+      &:has(.p-checkbox-input:focus) {
+        outline: 2px solid var(--epods--checkbox-tickFillSelected);
+        padding: 3px;
+      }
+
+      .p-checkbox-box {
+        background: var(--epods--checkbox-tickFillSelected);
+        svg {
+          width: 12px;
+          height: 12px;
+        }
+      }
+    }
+
+    .p-checkbox.p-component {
+      border-radius: 4px;
+      border: 1px solid var(--epods--color-bg-scroll);
+      padding: 2px;
+      width: 24px;
+      height: 24px;
+
+      .p-checkbox-input {
+        width: 20px;
+        height: 20px;
+      }
+
+      .p-checkbox-box {
+        background: var(--epods--color-bg-scroll);
+        border: none;
+
+        &:enabled:hover {
+          background: var(--epods--checkbox-tickFillSelected);
+        }
+      }
+    }
+  }
+  .p-datatable-tbody {
+    > tr {
+      &.p-datatable-dragpoint-top > td {
+        box-shadow: inset 0 2px 0 0 $primaryColor;
+      }
+
+      &.p-datatable-dragpoint-bottom > td {
+        box-shadow: inset 0 -2px 0 0 $primaryColor;
+      }
+
+      .p-checkbox.p-component.p-highlight {
+        border: none;
+
+        &:has(.p-checkbox-input:focus) {
+          outline: 2px solid var(--epods--checkbox-tickFillSelected);
+          padding: 3px;
+        }
+
+        .p-checkbox-box {
+          background: var(--epods--checkbox-tickFillSelected);
+          svg {
+            width: 12px;
+            height: 12px;
+          }
+        }
+      }
+
+      .p-checkbox.p-component {
+        border-radius: 4px;
+        border: 1px solid var(--epods--color-bg-scroll);
+        padding: 2px;
+        width: 24px;
+        height: 24px;
+
+        .p-checkbox-input {
+          width: 20px;
+          height: 20px;
+        }
+
+        .p-checkbox-box {
+          background: var(--epods--color-bg-scroll);
+          border: none;
+
+          &:enabled:hover {
+            background: var(--epods--checkbox-tickFillSelected);
+          }
+        }
+      }
+
+      .p-radiobutton .p-radiobutton-box {
+        width: 20px;
+        height: 20px;
+
+        .p-radiobutton-icon {
+          width: 8px;
+          height: 8px;
+        }
+      }
+    }
+  }
+
+  .p-datatable-header {
+    input {
+      background: var(--epods--color-bg);
+    }
+  }
+
+  .p-datatable-header,
+  .p-datatable-thead > tr > th,
+  .p-datatable-tbody > tr > td,
+  .p-datatable-tfoot > tr > td,
+  .p-datatable-footer,
+  .p-datatable-thead > tr > th.p-filter-column {
+    @include datatable-sizes(var(--epods--space-inset-m), var(--epods--font-size-c5s), var(--epods--line-height-c5s));
+  }
+
+  &.p-datatable-xs {
+    .p-datatable-header,
+    .p-datatable-thead > tr > th,
+    .p-datatable-tbody > tr > td,
+    .p-datatable-tfoot > tr > td,
+    .p-datatable-footer,
+    .p-datatable-thead > tr > th.p-filter-column {
+      @include datatable-sizes(var(--epods--space-inset-s), var(--epods--font-size-c6), var(--epods--line-height-c6));
+    }
+  }
+
+  &.p-datatable-sm {
+    .p-datatable-header,
+    .p-datatable-thead > tr > th,
+    .p-datatable-tbody > tr > td,
+    .p-datatable-tfoot > tr > td,
+    .p-datatable-footer,
+    .p-datatable-thead > tr > th.p-filter-column {
+      @include datatable-sizes(var(--epods--space-inset-s), var(--epods--font-size-c6), var(--epods--line-height-c6));
+    }
+  }
+
+  &.p-datatable-lg {
+    .p-datatable-header,
+    .p-datatable-thead > tr > th,
+    .p-datatable-tbody > tr > td,
+    .p-datatable-tfoot > tr > td,
+    .p-datatable-footer,
+    .p-datatable-thead > tr > th.p-filter-column {
+      @include datatable-sizes(var(--epods--space-inset-m), var(--epods--font-size-p), var(--epods--line-height-p));
+    }
+  }
+
+  .p-inputtext {
+    font-family: var(--epods--font-base);
+    font-size: var(--epods--font-size-p);
+    color: var(--epods--color-input-text);
+    width: 100%;
+    padding: var(--epods--padding-topBottom-input) var(--epods--padding-left-input);
+    //height: var(--epods--height-input);
+    background-color: var(--epods--color-bg);
+    border-color: var(--epods--color-border);
+
+    &::placeholder {
+      color: var(--epods--color-input-placeholder);
+    }
+
+    &:enabled:focus {
+      //box-shadow: 0 0 0 var(--epods--focus-width-input) var(--epods--color-border-focus);
+      box-shadow: none;
+      border-color: var(--epods--color-border-active);
+    }
+    &:enabled:hover {
+      border: 1px solid var(--epods--color-border-active);
+    }
+  }
+
+  .p-column-resizer {
+    background: var(--epods--color-border-light);
+    border-radius: 3px;
+    margin-top: 5px !important;
+    height: 80% !important;
+
+    &:hover {
+      width: 5px;
+      background: var(--epods--color-border);
+    }
+  }
+
+  .p-row-toggler {
+    margin-right: var(--epods--space-inset-s2);
+  }
+
+  // TODO: fixed break point, the index-tsx is fixing this specific breakpoint.
+  // Is there a way to maky more dynamic the breakpoint? PrimeReack inject css code on runtime
+  @media (max-width: 768px) {
+    &.p-datatable-responsive-stack {
+      .p-datatable-tbody > tr > td {
+        display: block;
+        width: 100% !important;
+        gap: var(--epods--space-inset-m);
+        box-sizing: border-box;
+      }
+
+      .p-datatable-tbody > tr {
+        display: flex;
+        flex-direction: column;
+        gap: var(--epods--space-inset-m);
+      }
+    }
+  }
+}
