@@ -25,3 +25,18 @@ The splitter bar is defined with the role "separator" and the appropriate `aria-
 The `Splitter` component provides the `onGutterDoubleClick` prop to trigger a custom function on double-clicking the gutter. For an example implementation, refer to the `Splitter Gutter` story in Storybook.
 
 **For detailed documentation and usage examples, please refer to the official PrimeReact's Splitter documentation:** https://primereact.org/splitter/
+
+## API
+
+| **Name**            | **Description**                                                                            | **Default** |
+| ------------------- | ------------------------------------------------------------------------------------------ | ----------- |
+| children            | Used to get the child elements of the component.                                           | -           |
+| gutterSize          | Size of the divider in pixels.                                                             | 1           |
+| layout              | Orientation of the panels, valid values are "horizontal" and "vertical".                   | horizontal  |
+| stateKey            | Storage identifier of a stateful Splitter.                                                 | null        |
+| stateStorage        | Defines where a stateful splitter keeps its state, valid values are "session" and "local". | session     |
+| step                | Step factor to increment/decrement the size of the panels while pressing the arrow keys.   | 5           |
+| unstyled            | When enabled, it removes component-related styles in the core.                             | false       |
+| pt                  | Uses to pass attributes to DOM elements inside the component.                              | -           |
+| ptOptions           | Used to configure passthrough (pt) options of the component.                               | -           |
+| onGutterDoubleClick | A callback function triggered on a gutter double-click event.                              | -           |
