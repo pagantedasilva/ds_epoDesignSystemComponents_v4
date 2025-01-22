@@ -85,20 +85,6 @@ export const argTypes = {
     defaultValue: false,
     control: { type: 'boolean' },
   },
-  disableClearTooltip: {
-    description: 'Clear tooltip is not displayed',
-    table: {
-      category: 'Theme and layout',
-      type: {
-        summary: 'Boolean',
-      },
-      defaultValue: {
-        summary: false,
-      },
-    },
-    defaultValue: false,
-    control: { type: 'boolean' },
-  },
   maxLength: {
     description: 'Maximum number of characters accepted in the SearchField',
     table: {
@@ -129,21 +115,6 @@ export const argTypes = {
   },
   onChange: {
     description: 'Calls an onChange event',
-    table: {
-      category: 'Events',
-      type: {
-        summary: '(event) => void',
-      },
-      defaultValue: {
-        summary: 'undefined',
-      },
-    },
-    control: {
-      disable: true,
-    },
-  },
-  onClearClick: {
-    description: 'Calls an event when the input is cleared',
     table: {
       category: 'Events',
       type: {

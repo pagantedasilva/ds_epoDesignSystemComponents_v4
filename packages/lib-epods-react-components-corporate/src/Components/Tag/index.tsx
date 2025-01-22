@@ -11,7 +11,7 @@ import { Tag as BaseTag } from '@epo/ epods-react-components/lib/Components/Tag'
 export type TagProps = TagPropsBase & React.ComponentPropsWithRef<'span'>;
 
 export const Tag = React.forwardRef((props: TagProps, ref) => {
-  const { children, theme = 'light', outline = false, size = 'compact', ...rest } = props;
+  const { children, theme = 'light', outline = false, size = 'default', ...rest } = props;
 
   const _theme = {
     light: {
@@ -54,6 +54,7 @@ export const Tag = React.forwardRef((props: TagProps, ref) => {
           fontFamily: 'inherit',
         }
       : {};
+
   return (
     <BaseTag
       {...rest}
