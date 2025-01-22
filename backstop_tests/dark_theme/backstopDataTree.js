@@ -46,7 +46,7 @@ module.exports = {
     {
       label: 'with reorderable columns',
       url: baseUrl + 'iframe.html?id=information-datatree--reorderable-columns&args=&viewMode=story',
-      clickSelectors: ['.pi-chevron-right', '#root tr:nth-child(2) > td:nth-child(1) > button[type="button"] > i'],
+      clickSelectors: ['.icon-keyboard_arrow_right', '#root tr:nth-child(2) > td:nth-child(1) > button[type="button"] > i'],
       postInteractionWait: 1000,
       selectorExpansion: true,
       misMatchThreshold: 0.1,
@@ -54,8 +54,8 @@ module.exports = {
     },
     {
       label: 'with responsive templating',
-      url: baseUrl + 'iframe.html?id=information-datatree--templating&args=&viewMode=story',
-      clickSelectors: ['.pi-chevron-right', '#root tr:nth-child(2) > td:nth-child(1) > button[type="button"] > i'],
+      url: baseUrl + 'iframe.html?id=information-datatree--template&args=&viewMode=story',
+      clickSelectors: ['.icon-keyboard_arrow_right', '#root tr:nth-child(2) > td:nth-child(1) > button[type="button"] > i'],
       postInteractionWait: 1000,
       selectorExpansion: true,
       misMatchThreshold: 0.1,
@@ -73,7 +73,7 @@ module.exports = {
     {
       label: 'after sorting',
       url: baseUrl + 'iframe.html?id=information-datatree--sort&args=&viewMode=story',
-      clickSelectors: ['th:nth-child(2) > span.p-sortable-column-icon'],
+      clickSelectors: ['th:nth-child(2) span'],
       postInteractionWait: 1000,
       misMatchThreshold: 0.1,
       requireSameDimensions: true,
