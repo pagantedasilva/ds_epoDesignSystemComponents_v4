@@ -81,6 +81,7 @@ export const StyledLink = styled<'a', IDummyProps, typeof Theme>('a', ({ disable
   borderBottomStyle: 'solid',
   borderBottomColor: 'transparent',
   color: disabled ? 'var(--epods--color-link-text-disabled)' : 'var(--epods--color-link-text)',
+  position: 'relative',
   ':hover': {
     borderBottomWidth: 'var(--epods--link-border-bottom-width)',
     color: disabled ? 'var(--epods--color-link-text-disabled)' : 'var(--epods--color-link-text-hover)',

@@ -17,8 +17,6 @@ export type SearchFieldProps = Omit<
 > & {
   buttonIcon?: string;
   buttonLabel?: string;
-  clearTooltipContent?: string;
-  onClearClick?: () => void;
   onSearch?: (value: string, event?: Event) => void;
   size?: 'medium' | 'large';
 };

@@ -6,7 +6,6 @@ import { Input } from '../Input';
 import { Button } from '../Button';
 import { useStyletron } from '@epo/epods-react-components/lib/Themes';
 import { MIcon } from '@epo/epods-react-components/lib/Components/Icon';
-import { CancelIconComponent } from '../../Utilities/Components/CancelComponent';
 
 export const SearchField = React.forwardRef((props: SearchFieldProps & { onlyIcon?: boolean }, ref) => {
   const {
@@ -16,10 +15,7 @@ export const SearchField = React.forwardRef((props: SearchFieldProps & { onlyIco
     buttonLabel = 'Search',
     disabled = false,
     onSearch,
-    onClearClick,
     onChange,
-    disableClearTooltip = false,
-    clearTooltipContent,
     value,
     ...rest
   } = props;
@@ -63,20 +59,6 @@ export const SearchField = React.forwardRef((props: SearchFieldProps & { onlyIco
             style: (overrideArgs) => {
               return { ...inputRootStyles(props, overrideArgs) };
             },
-          },
-          ClearIcon: {
-            component: ({ ...args }: any) => (
-              <CancelIconComponent
-                disableClearTooltip={disableClearTooltip}
-                tooltipContent={clearTooltipContent || 'Clear'}
-                placement={'auto'}
-                {...args}
-                onClick={(e) => {
-                  args.onClick(e);
-                  onClearClick?.();
-                }}
-              />
-            ),
           },
         }}
       />
