@@ -1,5 +1,5 @@
 import React from 'react';
-import { render, screen, cleanup, fireEvent, waitFor, getByTestId } from '@testing-library/react';
+import { render, cleanup, fireEvent, waitFor } from '@testing-library/react';
 import { axe, toHaveNoViolations } from 'jest-axe';
 
 import { HeaderNeutral } from '../';
@@ -131,7 +131,6 @@ describe('Header component', () => {
       font-size: var(--epods--font-size-base-h5);
       z-index: 1072;
     `);
-    
     const sidebarToggle = container.querySelector('button#ds-header-hamburger-menu-button');
     expect(sidebarToggle).toBeInTheDocument();
     expect(sidebarToggle).toHaveStyle(`
@@ -200,7 +199,6 @@ describe('Header component', () => {
       width: 36px;
       height: 36px;
     `);
-    
     const iconApps = getByTestId('apps-icon');
     expect(iconApps).toBeInTheDocument();
 
@@ -210,7 +208,7 @@ describe('Header component', () => {
       width: 36px;
       height: 36px;
     `);
-    
+
     const iconExtraUtility = getByTestId('mode_edit-icon');
     expect(iconExtraUtility).toBeInTheDocument();
 
@@ -230,7 +228,7 @@ describe('Header component', () => {
     expect(rightLayout).toHaveClass('custom_right_layout_class')
   });
 
-  test('Should call function provided for OnClickSidebarToggle event', async() => {
+  test('Should call function provided for OnClickSidebarToggle event', async () => {
     const { container } = render(<DPComponentProps />);
     const sidebarToggle = container.querySelector('button#ds-header-hamburger-menu-button') as Element | Node | Document | Window;
     expect(sidebarToggle).toBeInTheDocument();
@@ -238,7 +236,7 @@ describe('Header component', () => {
     expect(mockOnClickSidebarToggle).toHaveBeenCalled();
   });
 
-  test('Should open SideCanvas when click appSwitcherButton and close', async() => {
+  test('Should open SideCanvas when click appSwitcherButton and close', async () => {
     const { container, getByText } = render(<DPComponentProps />);
     const appSwitcherButton = container.querySelector('#ds-header-app-switcher-button') as Element | Node | Document | Window;
     expect(appSwitcherButton).toBeInTheDocument();
@@ -260,7 +258,7 @@ describe('Header component', () => {
     });
   });
 
-  test('Should open SideCanvas when click settingsButton and close', async() => {
+  test('Should open SideCanvas when click settingsButton and close', async () => {
     const { container, getByText } = render(<DPComponentProps />);
     const settingsButton = container.querySelector('#ds-header-settings-button') as Element | Node | Document | Window;
     expect(settingsButton).toBeInTheDocument();
@@ -293,7 +291,7 @@ describe('Header component', () => {
     expect(mockOnClickEnable2ndWindow).toHaveBeenCalled();
   });
 
-  test('Should call function when click helpButton', async() => {
+  test('Should call function when click helpButton', async () => {
     const { container, getByText } = render(<DPComponentProps />);
     const helpButton = container.querySelector('#ds-header-help-button') as Element | Node | Document | Window;
     expect(helpButton).toBeInTheDocument();

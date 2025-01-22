@@ -1,0 +1,79 @@
+import React from 'react';
+
+export const argTypes = {
+  header: { table: { category: 'Variants (non-properties)' }, type: 'boolean' },
+  footer: { table: { category: 'Variants (non-properties)' }, type: 'boolean' },
+  filter: { table: { category: 'Variants (non-properties)' }, type: 'boolean' },
+  filterAdvanced: { table: { category: 'Variants (non-properties)' }, type: 'boolean' },
+  sortable: { table: { category: 'Variants (non-properties)' }, type: 'boolean' },
+  selectable: { table: { category: 'Column properties' }, type: 'boolean' },
+  frozen: { table: { category: 'Column properties' }, type: 'boolean' },
+  size: {
+    table: { category: 'Theme and layout' },
+    control: { type: 'select', options: ['small', 'normal', 'large'], defaultValue: 'default' },
+  },
+  stripedRows: { table: { category: 'Theme and layout' }, type: 'boolean' },
+  showGridlines: { table: { category: 'Theme and layout' }, type: 'boolean' },
+
+  paginator: {
+    description: 'If true, pagination is enabled',
+    table: { category: 'Pagination' },
+    type:'boolean'
+  },
+
+  paginatorPosition: {
+    description: 'Position of the paginator options are "top", "bottom" or "both"',
+    table: { category: 'Pagination' },
+    control: { type: 'select', options: ['top', 'bottom', 'both'], defaultValue: 'bottom' },
+  },
+
+  responsiveLayout: {
+    description: 'Defines whether the columns should be stacked in smaller screens. The valid options are scroll or stack',
+    table: { category: 'Theme and layout' },
+    type:  'string',
+  },
+
+  resizableColumns: {
+    description: 'When enabled, columns can be resized using drag and drop',
+    table: { category: 'Theme and layout' },
+    type: 'boolean',
+  },
+
+  reorderableColumns: {
+    description: 'When enabled, columns can be reordered using drag and drop',
+    table: { category: 'Theme and layout' },
+    type: 'boolean',
+  },
+
+  rowHover: {
+    description: 'When enabled, the background of rows change on hover',
+    table: { category: 'Theme and layout' },
+    type: 'boolean',
+  },
+
+  selectionMode: {
+    description: 'Defines the selection mode. Valid values include "single" and "multiple".',
+    table: { category: 'Control' },
+    control: { type: 'select', options: ['multiple', 'single'], defaultValue: 'multiple' },
+  },
+
+  scrollable: {
+    description: 'When specified, enables horizontal and/or vertical scrolling',
+    table: { category: 'Control' },
+    type: 'boolean',
+  },
+
+  scrollHeight: {
+    description: 'Height of the scroll viewport',
+    table: { category: 'Control' },
+    type: 'string',
+  },
+
+  //-----------------------------------
+
+  story: { table: { disable: true } },
+  columns: { table: { disable: true } },
+  hideColumns: { table: { disable: true } },
+  justifyCenterHeader: { table: { disable: true } },
+  forwardedRef: { table: { disable: true } },
+};

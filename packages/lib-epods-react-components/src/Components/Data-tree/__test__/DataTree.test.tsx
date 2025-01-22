@@ -11,7 +11,7 @@ import { wrappedWithTheme } from '../../../Utilities/test/test-utils';
 
 import meta from '../../../meta-data.json';
 
-const DataTreeComponent = ({paginator, alwaysShowPaginator, rows, ...rest}: any) => {
+const DataTreeComponent = ({paginator, alwaysShowPaginator, rows, sortingIconHide, ...rest}: any) => {
   const onChange = jest.fn((event: any) => event.value);
   const onSelectionChange = jest.fn((event: any) => event.value);
 
@@ -76,6 +76,7 @@ const DataTreeComponent = ({paginator, alwaysShowPaginator, rows, ...rest}: any)
       emptyMessage="No records found."
       selectionMode="checkbox"
       onSelectionChange={onSelectionChange}
+      sortingIconHide={sortingIconHide}
     >
       <Column
         field="text"
@@ -411,5 +412,15 @@ describe('DataTree component', () => {
 
     fireEvent.click(toggleButtonToOpen);
     expect(mockOnToggle).toHaveBeenCalled();
+  });
+
+  test('should add p-treetable-sorting-icon-hide class', () => {
+    const DataTreeWithTheme = wrappedWithTheme(
+      <DataTreeComponent testId={`${testId}-sortingIconHide`} sortingIconHide={true} />
+    );
+    render(<DataTreeWithTheme />);
+    expect(
+      screen.getByTestId('epo-data-tree-sortingIconHide').getElementsByClassName('p-treetable-sorting-icon-hide')[0]
+    ).toBeInTheDocument();
   });
 });

@@ -1,7 +1,7 @@
 import { DndContext, useDraggable } from '@dnd-kit/core';
 import { Coordinates } from '@dnd-kit/utilities';
 import { mergeOverrides } from 'baseui';
-import { Modal } from 'baseui/modal';
+import { Modal, CLOSE_SOURCE } from 'baseui/modal';
 import React, { useCallback, useMemo, useRef, useState } from 'react';
 import { styled, useStyletron } from '../../Themes';
 import { MIcon } from '../Icon';
@@ -38,9 +38,12 @@ const DialogComponent = React.forwardRef((props: IDummyProps & { top: number; le
     layout,
     isDraggable = false,
     displayHeaderIcon = true,
+    onClose,
     top,
     left,
     myRef,
+    focusLock,
+    isModal = true,
     ...rest
   } = props;
 
@@ -79,6 +82,14 @@ const DialogComponent = React.forwardRef((props: IDummyProps & { top: number; le
     [top, left, transform, isDragging]
   );
 
+  const handleClose = (args: { closeSource?: any }) => {
+    if (onClose) {
+      if (isModal || args.closeSource !== CLOSE_SOURCE.backdrop) {
+        onClose(args.closeSource);
+      }
+    }
+  };
+
   const Header = () => (
     <DialogHeader>
       {displayHeaderIcon && (
@@ -100,6 +111,8 @@ const DialogComponent = React.forwardRef((props: IDummyProps & { top: number; le
       {...rest}
       size={layout}
       ref={ref}
+      focusLock={focusLock ?? (isModal !== false && (isModal ?? true))}
+      onClose={handleClose}
       overrides={
         overrides
           ? mergeOverrides(customOverrides(props, setNodeRef, dragStyles), overrides as any)

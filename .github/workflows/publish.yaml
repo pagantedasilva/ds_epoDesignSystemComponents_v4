@@ -18,7 +18,7 @@ on:
         description: 'Publish components to GAR'
       publish_corporate:
         required: true
-        default: 'false'
+        default: false
         type: boolean
         description: 'Publish corporate components to GAR'
       publish_editor:

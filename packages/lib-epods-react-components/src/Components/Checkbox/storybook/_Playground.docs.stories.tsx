@@ -19,19 +19,14 @@ export default {
 };
 
 export const Playground = ({
-  children = 'Checkbox label',
+  children = 'Checkbox very long label to test the labelMode',
   description = 'Optional text',
   size,
   ...args
 }: CheckboxProps) => {
   const [value, setValue] = useState(false);
   return (
-    <div
-      className="p-m my-0"
-      style={{
-        width: 'fit-content',
-      }}
-    >
+    <div className="p-m my-0 resizable">
       <Checkbox
         {...args}
         aria-label="Checkbox label"
