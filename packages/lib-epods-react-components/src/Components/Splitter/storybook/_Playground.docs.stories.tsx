@@ -9,9 +9,6 @@ import { argTypes } from './config/argTypes';
 export default {
   title: 'Navigation/Splitter',
   component: Splitter,
-  args: {
-    story: 'prod',
-  },
   argTypes,
   parameters: {
     ...Decorator(Primary, ArgsTable, PRIMARY_STORY, examplesJson, {}, argTypes),

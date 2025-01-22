@@ -46,6 +46,7 @@ module.exports = {
     {
       label: 'with themes',
       url: baseUrl + 'iframe.html?id=information-badge-themeandlayout-themes--themes&args=&viewMode=story',
+      selectors: ['#root'],
       postInteractionWait: 1000,
       selectorExpansion: true,
       misMatchThreshold: 0.1,
@@ -54,6 +55,7 @@ module.exports = {
     {
       label: 'with placement',
       url: baseUrl + 'iframe.html?id=information-badge-patterns-indicator--indicator&args=&viewMode=story',
+      selectors: ['#root'],
       postInteractionWait: 1000,
       selectorExpansion: true,
       misMatchThreshold: 0.1,
@@ -62,6 +64,7 @@ module.exports = {
     {
       label: 'as notification',
       url: baseUrl + 'iframe.html?id=information-badge--playground&args=isNotification:true&viewMode=story',
+      // selectors: ['span'],
       postInteractionWait: 1000,
       selectorExpansion: true,
       misMatchThreshold: 0.1,

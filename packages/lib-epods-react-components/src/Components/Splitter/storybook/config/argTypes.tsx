@@ -2,12 +2,14 @@ export const argTypes = {
   children: {
     description: 'Used to get the child elements of the component.',
     table: {
+      disable: true,
       category: 'content',
     },
   },
   gutterSize: {
     description: 'Size of the divider in pixels.',
     table: {
+      disable: true,
       category: 'content',
       defaultValue: { summary: 1 },
     },
@@ -25,6 +27,7 @@ export const argTypes = {
   stateKey: {
     description: 'Storage identifier of a stateful Splitter.',
     table: {
+      disable: true,
       category: 'state',
       defaultValue: { summary: 'null' },
     },
@@ -34,6 +37,7 @@ export const argTypes = {
     description:
       'Defines where a stateful splitter keeps its state, valid values are "session" for sessionStorage and "local" for localStorage.',
     table: {
+      disable: true,
       category: 'state',
       defaultValue: { summary: 'session' },
     },
@@ -59,6 +63,7 @@ export const argTypes = {
   pt: {
     description: 'Uses to pass attributes to DOM elements inside the component.',
     table: {
+      disable: true,
       category: 'advanced',
       defaultValue: { summary: 'null' },
     },
@@ -66,6 +71,7 @@ export const argTypes = {
   ptOptions: {
     description: 'Used to configure passthrough (pt) options of the component.',
     table: {
+      disable: true,
       category: 'advanced',
       defaultValue: { summary: 'null' },
     },
@@ -73,6 +79,7 @@ export const argTypes = {
   onGutterDoubleClick: {
     description: 'A callback function triggered on a gutter double-click event.',
     table: {
+      disable: true,
       category: 'advanced',
       defaultValue: { summary: 'null' },
     },
