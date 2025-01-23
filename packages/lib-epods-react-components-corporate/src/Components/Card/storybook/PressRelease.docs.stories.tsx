@@ -35,10 +35,18 @@ export const PressRelease = () => {
           The EPO published its Annual Review 2022 today. The publication highlights a year of rapid transformatio...
         </p>
         <div className="d-flex gap-xs mt-s">
-          <Tag closeable={false}>2023</Tag>
-          <Tag closeable={false}>Statistics</Tag>
-          <Tag closeable={false}>Tag 3</Tag>
-          <Tag closeable={false}>Tag 4</Tag>
+          <Tag closeable={false} size="compact">
+            2023
+          </Tag>
+          <Tag closeable={false} size="compact">
+            Statistics
+          </Tag>
+          <Tag closeable={false} size="compact">
+            Tag 3
+          </Tag>
+          <Tag closeable={false} size="compact">
+            Tag 4
+          </Tag>
         </div>
       </div>
     </Card>

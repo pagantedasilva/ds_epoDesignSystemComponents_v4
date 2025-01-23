@@ -33,10 +33,18 @@ export const Graphical = () => {
       <div className="mt-m d-flex flex-column gap-xs">
         <h5 className="my-0">EPO & the world of tomorrow</h5>
         <div className="d-flex gap-xs mt-s">
-          <Tag closeable={false}>2023</Tag>
-          <Tag closeable={false}>Statistics</Tag>
-          <Tag closeable={false}>Tag 3</Tag>
-          <Tag closeable={false}>Tag 4</Tag>
+          <Tag closeable={false} size="compact">
+            2023
+          </Tag>
+          <Tag closeable={false} size="compact">
+            Statistics
+          </Tag>
+          <Tag closeable={false} size="compact">
+            Tag 3
+          </Tag>
+          <Tag closeable={false} size="compact">
+            Tag 4
+          </Tag>
         </div>
       </div>
     </Card>
