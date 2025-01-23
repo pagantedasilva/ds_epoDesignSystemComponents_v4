@@ -39,8 +39,22 @@ export const argTypes = {
     control: { type: 'boolean' },
   },
   size: {
-    description: '',
-    table: { disable: true },
+    description: 'Defines the size variant of the component',
+    defaultValue: undefined,
+    table: {
+      category: 'Theme',
+      disable: false,
+      type: {
+        summary: 'String',
+      },
+      defaultValue: {
+        summary: 'default',
+      },
+    },
+    control: {
+      type: 'select',
+      options: ['compact', 'default'],
+    },
   },
   customColor: {
     description: '',

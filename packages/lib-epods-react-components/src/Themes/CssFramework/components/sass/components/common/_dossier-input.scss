@@ -1,32 +1,37 @@
 /* Dossier input */
 [data-epo='epo-dossier-input'] {
-	--epods--dossier-input-width: 258px;
-	--epods--dossier-input-modal-footer-height: 42px;
-	--epods--dossier-input-modal-body-height: 320px;
-	--epods--dossier-input-padding-right-width-custom-button: 38px;
+  --epods--dossier-input-width: 258px;
+  --epods--dossier-input-modal-footer-height: 42px;
+  --epods--dossier-input-modal-body-height: 320px;
+  --epods--dossier-input-padding-right-width-custom-button: 38px;
 
-	@media screen and (min-width: $epo-laptop-xl2) {
-		--epods--dossier-input-width: 268px;
-		--epods--dossier-input-modal-footer-height: 47px;
-		--epods--dossier-input-modal-body-height: 324px;
-		--epods--dossier-input-padding-right-width-custom-button: 38px;
-	}
+  --epods--dropdown-popover-option-padding-top: 4px;
+  --epods--dropdown-popover-option-padding-right: 4px;
+  --epods--dropdown-popover-option-padding-bottom: 4px;
+  --epods--dropdown-popover-option-padding-left: 12px;
+
+  @media screen and (min-width: $epo-laptop-xl2) {
+    --epods--dossier-input-width: 268px;
+    --epods--dossier-input-modal-footer-height: 47px;
+    --epods--dossier-input-modal-body-height: 324px;
+    --epods--dossier-input-padding-right-width-custom-button: 38px;
+  }
 }
 
 ul[data-epo='epo-dossier-input'] {
-	li:not([role='option']):not([aria-live='polite']) {
-		background: var(--epods--color-bg-input);
-		border-bottom: none;
-		padding: var(--epods--space-inset-s) var(--epods--space-inset-m);
-		margin: 0;
-		color: var(--epods--color-text-disabled);
-	}
+  li:not([role='option']):not([aria-live='polite']) {
+    background: var(--epods--color-bg-input);
+    border-bottom: none;
+    padding: var(--epods--space-inset-s) var(--epods--space-inset-m);
+    margin: 0;
+    color: var(--epods--color-text-disabled);
+  }
 
-	li[aria-live='polite'] {
-		cursor: default;
-		padding-bottom: 0 !important;
-		padding-top: 0 !important;
-		border-bottom: none !important;
-		margin: 0 var(--epods--space-inset-xs) var(--epods--space-inset-s) var(--epods--space-inset-xs) !important;
-	}
+  li[aria-live='polite'] {
+    cursor: default;
+    padding-bottom: 0 !important;
+    padding-top: 0 !important;
+    border-bottom: none !important;
+    margin: 0 var(--epods--space-inset-xs) var(--epods--space-inset-s) var(--epods--space-inset-xs) !important;
+  }
 }

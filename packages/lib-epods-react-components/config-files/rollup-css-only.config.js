@@ -47,6 +47,7 @@ export default [
   { ...createCSS('grid/index.js', 'grid') },
   { ...createCSS('iconography/index.js', 'iconography') },
   { ...createCSS('fontface-neutral/index.js', 'fontface-neutral') },
+  { ...createCSS('fontface-neutral/index_b64.js', 'fontface-neutral-b64') },
   { ...createCSS('fontface-corporate/index.js', 'fontface-corporate') },
   { ...createCSS('fontface-epoicons/index.js', 'fontface-epoicons') },
   { ...createCSS('fontface-epoicons/sass/mainfull.scss', 'fontface-epoicons-full') },
