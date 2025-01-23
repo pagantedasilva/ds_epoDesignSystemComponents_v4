@@ -1,0 +1,76 @@
+import { cleanup, render, screen, fireEvent } from '@testing-library/react';
+import React from 'react';
+import { axe, toHaveNoViolations } from 'jest-axe';
+import { Splitter } from '../index';
+import { wrappedWithTheme } from '../../../Utilities/test/test-utils';
+
+describe('Splitter component', () => {
+  afterEach(cleanup);
+  expect.extend(toHaveNoViolations);
+
+  const testCases = [
+    { layout: 'horizontal', className: 'p-splitter-horizontal', style: { width: '500px' }, layoutName: 'horizontal' },
+    { layout: 'vertical', className: 'p-splitter-vertical', style: { height: '500px' }, layoutName: 'vertical' },
+  ];
+
+  testCases.forEach(({ layout, className, style, layoutName }) => {
+    const SplitterWithTheme = wrappedWithTheme(
+      <Splitter data-testid="epo-splitter" layout={layout as any} style={style}>
+        <div>Panel 1</div>
+        <div>Panel 2</div>
+      </Splitter>
+    );
+
+    it(`renders two panels in a ${layoutName} layout and applies the ${className} class`, () => {
+      render(<SplitterWithTheme />);
+      const splitter = screen.getByTestId('epo-splitter');
+
+      expect(splitter).toBeInTheDocument();
+      expect(splitter.querySelectorAll('.p-splitter-panel')).toHaveLength(2);
+      expect(screen.getAllByText(/Panel \d/)).toHaveLength(2);
+      expect(splitter).toHaveClass(className);
+    });
+
+    it(`has no accessibility violations - ${layoutName}`, async () => {
+      const { container } = render(<SplitterWithTheme />);
+      const results = await axe(container);
+      expect(results).toHaveNoViolations();
+    });
+  });
+
+  it('toggles the resizing class on resize event', () => {
+    const HorizontalSplitterWithTheme = wrappedWithTheme(
+      <Splitter data-testid="epo-splitter" style={{ width: '500px' }}>
+        <div>Panel 1</div>
+        <div>Panel 2</div>
+      </Splitter>
+    );
+    render(<HorizontalSplitterWithTheme />);
+    const splitter = screen.getByTestId('epo-splitter');
+    const gutter = splitter.querySelector('.p-splitter-gutter')!;
+
+    fireEvent.mouseDown(gutter);
+    expect(splitter).toHaveClass('p-splitter-resizing');
+
+    fireEvent.mouseUp(gutter);
+    expect(splitter).not.toHaveClass('p-splitter-resizing');
+  });
+
+  it('listens for gutter double click events', () => {
+    const doubleClickHandlerMock = jest.fn();
+    const SplitterDoubleClick = wrappedWithTheme(
+      <Splitter onGutterDoubleClick={doubleClickHandlerMock} data-testid="epo-splitter">
+        <div>Panel 1</div>
+        <div>Panel 2</div>
+      </Splitter>
+    );
+    render(<SplitterDoubleClick />);
+
+    const splitter = screen.getByTestId('epo-splitter');
+    const gutter = splitter.querySelector('.p-splitter-gutter')!;
+
+    fireEvent.doubleClick(gutter);
+
+    expect(doubleClickHandlerMock).toHaveBeenCalled();
+  });
+});
