@@ -72,49 +72,49 @@ jobs:
           ref: v1.6.8
           path: ./.github/epo
 
-      - name: Bump up DS version
-        uses: ./.github/epo/composite/build
-        if: ${{ inputs.publish_components }}
-        with:
-          build-config: |
-            dir: "."
-            buildCmds: "cd packages/lib-epods-react-components && npm version patch && git add . && git commit -m 'Bump react components version'"
-          build-tool: ${{env.buildTool}}
+      # - name: Bump up DS version
+      #   uses: ./.github/epo/composite/build
+      #   if: ${{ inputs.publish_components }}
+      #   with:
+      #     build-config: |
+      #       dir: "."
+      #       buildCmds: "cd packages/lib-epods-react-components && npm version patch && git add . && git commit -m 'Bump react components version'"
+      #     build-tool: ${{env.buildTool}}
 
-      - name: Bump up Editor version
-        uses: ./.github/epo/composite/build
-        if: ${{ inputs.publish_editor }}
-        with:
-          build-config: |
-            dir: "."
-            buildCmds: "cd packages/lib-epods-ckeditor-component && npm version patch && cd ../lib-epods-ckeditor-component && npm version patch && git add . && git commit -m 'Bump editor version'"
-          build-tool: ${{env.buildTool}}
+      # - name: Bump up Editor version
+      #   uses: ./.github/epo/composite/build
+      #   if: ${{ inputs.publish_editor }}
+      #   with:
+      #     build-config: |
+      #       dir: "."
+      #       buildCmds: "cd packages/lib-epods-ckeditor-component && npm version patch && cd ../lib-epods-ckeditor-component && npm version patch && git add . && git commit -m 'Bump editor version'"
+      #     build-tool: ${{env.buildTool}}
 
-      - name: Bump up iconography version
-        uses: ./.github/epo/composite/build
-        if: ${{ inputs.publish_icons }}
-        with:
-          build-config: |
-            dir: "."
-            buildCmds: "cd packages/lib-epods-svg-icons && npm version patch && git add . && git commit -m 'Bump react components version'"
-          build-tool: ${{env.buildTool}}
+      # - name: Bump up iconography version
+      #   uses: ./.github/epo/composite/build
+      #   if: ${{ inputs.publish_icons }}
+      #   with:
+      #     build-config: |
+      #       dir: "."
+      #       buildCmds: "cd packages/lib-epods-svg-icons && npm version patch && git add . && git commit -m 'Bump react components version'"
+      #     build-tool: ${{env.buildTool}}
 
-      - name: Bump up product patterns version
-        uses: ./.github/epo/composite/build
-        if: ${{ inputs.publish_patterns }}
-        with:
-          build-config: |
-            dir: "."
-            buildCmds: "cd packages/lib-epods-product-patterns && npm version patch && git add . && git commit -m 'Bump react components version'"
-          build-tool: ${{env.buildTool}}
+      # - name: Bump up product patterns version
+      #   uses: ./.github/epo/composite/build
+      #   if: ${{ inputs.publish_patterns }}
+      #   with:
+      #     build-config: |
+      #       dir: "."
+      #       buildCmds: "cd packages/lib-epods-product-patterns && npm version patch && git add . && git commit -m 'Bump react components version'"
+      #     build-tool: ${{env.buildTool}}
 
-      - name: Push version change
-        uses: ./.github/epo/composite/build
-        with:
-          build-config: |
-            dir: "."
-            buildCmds: "git push origin ${{ github.ref_name }}"
-          build-tool: ${{env.buildTool}}
+      # - name: Push version change
+      #   uses: ./.github/epo/composite/build
+      #   with:
+      #     build-config: |
+      #       dir: "."
+      #       buildCmds: "git push origin ${{ github.ref_name }}"
+      #     build-tool: ${{env.buildTool}}
 
       - name: Build, Test and Publish Components
         uses: ./.github/epo/composite/build
