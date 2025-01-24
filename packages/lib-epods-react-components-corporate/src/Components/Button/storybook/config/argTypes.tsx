@@ -94,7 +94,7 @@ export const argTypes = {
     defaultValue: undefined,
     name: (
       <>
-        <h5 className="m-0 mb-xs">isSelected</h5>
+        <h5 className="m-0 mb-xs">hideLabel</h5>
         {/* <div>
                 <span className="table-tag">v2.0</span>
                 <span className="table-tag">v3.0</span>

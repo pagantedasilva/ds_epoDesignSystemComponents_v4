@@ -5,15 +5,17 @@ import React, { useState } from 'react';
 import { TabsAdvanced } from '../';
 import { wrappedWithTheme } from '../../../Utilities/test/test-utils';
 import { TAB_ITEM_TEST_ID } from '../constants';
-import { debug } from 'console';
-import { ITabItem, ITabPopoverOption } from '../types';
+import { ITabItem, TTabPopoverOption } from '../types';
 import { findIndexes, getProcessedOptions } from '../utils';
 
 describe('TabsAdvanced component', () => {
-  const defaultTabOptions = [
+  /* const activateTab = jest.fn();
+  const swapSession = jest.fn();
+  const onDropdownAction = jest.fn(); */
+
+  const defaultTabOptions: TTabPopoverOption[] = [
     {
       label: 'Session history',
-      icon: false,
     },
     { label: 'Clone', icon: 'content_copy', actionId: 'clone' },
     { label: 'Rename', icon: 'mode_edit', actionId: 'rename' },
@@ -37,6 +39,7 @@ describe('TabsAdvanced component', () => {
     const [selectedTab, setSelectedTab] = useState(args.activeItemId);
     const dropdownOptions = defaultTabOptions;
     const contextMenuOptions = defaultTabOptions;
+    const showOptions = args.showOptions;
 
     const swapElements = (index1, index2) => {
       let newTabs = Array.from(tabs);
@@ -113,13 +116,14 @@ describe('TabsAdvanced component', () => {
           phantom={true}
           size={args.size ? args.size : 'default'}
           controlsOnDisabledTabs={false}
+          showOptions={showOptions}
         />
         <p data-testid="tab-content">Content for {tabs.find((tab) => tab.id == selectedTab)?.name}</p>
       </div>
     );
   };
 
-  const SessionTabsComponent = wrappedWithTheme(<SessionsTab />);
+  const SessionTabsComponent = wrappedWithTheme(<SessionsTab showOptions />);
 
   window.ResizeObserver = jest.fn().mockImplementation(() => ({
     observe: jest.fn(),
@@ -153,7 +157,7 @@ describe('TabsAdvanced component', () => {
   });
 
   test('should render with mini size', () => {
-    const SessionTabsMini = wrappedWithTheme(<SessionsTab size="mini" />);
+    const SessionTabsMini = wrappedWithTheme(<SessionsTab size="mini" showOptions />);
     const { getByTestId } = render(<SessionTabsMini />);
     const tabs = getByTestId('epo-tabs');
     const removeFloatingUiIds = (element) => {
@@ -170,7 +174,7 @@ describe('TabsAdvanced component', () => {
   });
 
   test('should render with compact size', () => {
-    const SessionTabsCompact = wrappedWithTheme(<SessionsTab size="compact" />);
+    const SessionTabsCompact = wrappedWithTheme(<SessionsTab size="compact" showOptions />);
     const { getByTestId } = render(<SessionTabsCompact />);
     const tabs = getByTestId('epo-tabs');
     const removeFloatingUiIds = (element) => {
@@ -275,7 +279,7 @@ describe('TabsAdvanced component', () => {
 
   test.skip('should clone tab after right click and Clone option', () => {
     const { container } = render(<SessionTabsComponent />);
-    expect(screen.getByTestId('session-tabs-list').textContent).toBe('Tab 1 Tab 2 Tab 3 ');
+    expect(screen.getByTestId('session-tabs-list').textContent).toBe('Tab 1Tab 2Tab 3');
     const tabs = screen.queryAllByTestId(TAB_ITEM_TEST_ID);
     fireEvent.contextMenu(tabs[0]);
     expect(screen.queryByLabelText('Clone')).toBeInTheDocument(); // TODO: Fix test
@@ -318,8 +322,8 @@ describe('TabsAdvanced component', () => {
   //  test delete tab w/ keyboard on contextmenu
   //  test delete tab w/ click on contextmenu
 
-  test('Show input when is clicked an active item', async() => {  
-    const SessionTabsMini = wrappedWithTheme(<SessionsTab numOfItems={1} />);
+  test('Show input when is clicked an active item when showOptions is true', async () => {
+    const SessionTabsMini = wrappedWithTheme(<SessionsTab numOfItems={1} showOptions />);
     const { container, getByLabelText, getByTestId, queryByRole } = render(<SessionTabsMini />);
     const buttonTabOptions = getByLabelText('Tab options');
     const sessionTabsTab = getByTestId('session-tabs-tab');
@@ -348,8 +352,8 @@ describe('TabsAdvanced component', () => {
     });
   });
 
-  test('Show name when is blur the input', async() => {  
-    const SessionTabsMini = wrappedWithTheme(<SessionsTab numOfItems={1} />);
+  test('Show name when is blur the input when showOptions is true', async() => {  
+    const SessionTabsMini = wrappedWithTheme(<SessionsTab numOfItems={1} showOptions />);
     const { container, getByLabelText, getByTestId } = render(<SessionTabsMini />);
     const buttonTabOptions = getByLabelText('Tab options');
     const sessionTabsTab = getByTestId('session-tabs-tab');
@@ -436,11 +440,9 @@ describe('SessionTabs component with tab overflow', () => {
   const defaultTabOptions = [
     {
       label: 'Session history',
-      icon: false,
     },
     {
       label: 'Session history',
-      icon: false,
     },
     { label: 'Clone', icon: 'content_copy', actionId: 'clone' },
     { label: 'Rename', icon: 'mode_edit', actionId: 'rename' },
@@ -597,8 +599,9 @@ describe('SessionTabs component with false props', () => {
     const [tabs, setTabs] = useState(proceduralTabs);
 
     const [selectedTab, setSelectedTab] = useState(args.activeItemId);
-    const dropdownOptions = args.dropdownOptions;
+    const dropdownOptions = args.dropdownOptions ?? [];
     const contextMenuOptions = args.contextMenuOptions;
+    const showOptions = args.showOptions ?? true;
 
     const swapElements = (index1, index2) => {
       let newTabs = Array.from(tabs);
@@ -672,6 +675,7 @@ describe('SessionTabs component with false props', () => {
           dropdownOptions={dropdownOptions}
           contextMenuOptions={contextMenuOptions}
           onDropdownAction={handleAction}
+          showOptions={showOptions}
         />
         <p>Content for {tabs.find((tab) => tab.id == selectedTab)?.name}</p>
       </div>
@@ -765,12 +769,6 @@ describe('findIndexes', () => {
 });
 
 describe('getProcessedOptions', () => {
-  test('should return undefined when showOptions is false', () => {
-    const item: ITabItem = { id: '1', name: 'Tab 1', editName: jest.fn() };
-    const result = getProcessedOptions(item, false, []);
-    expect(result).toBeUndefined();
-  });
-
   test('should return combined options when showOptions is true', () => {
     const item: ITabItem = {
       id: '1',
@@ -779,8 +777,8 @@ describe('getProcessedOptions', () => {
       prependPopoverOptions: [{ label: 'Prepend 1', disabled: false }],
       appendPopoverOptions: [{ label: 'Append 1', disabled: false }],
     };
-    const options: ITabPopoverOption[] = [{ label: 'Default 1', disabled: false }];
-    const result = getProcessedOptions(item, true, options);
+    const options: TTabPopoverOption[] = [{ label: 'Default 1', disabled: false }];
+    const result = getProcessedOptions(item, options);
 
     expect(result).toEqual([
       { label: 'Prepend 1', disabled: false },
@@ -793,15 +791,15 @@ describe('getProcessedOptions', () => {
 
   test('should handle missing prependPopoverOptions and appendPopoverOptions gracefully', () => {
     const item: ITabItem = { id: '1', name: 'Tab 1', editName: jest.fn() };
-    const options: ITabPopoverOption[] = [{ label: 'Default 1', disabled: false }];
-    const result = getProcessedOptions(item, true, options);
+    const options: TTabPopoverOption[] = [{ label: 'Default 1', disabled: false }];
+    const result = getProcessedOptions(item, options);
 
     expect(result).toEqual([{ label: 'Default 1', disabled: false }]);
   });
 
   test('should return empty array when options and item options are undefined', () => {
     const item: ITabItem = { id: '1', name: 'Tab 1', editName: jest.fn() };
-    const result = getProcessedOptions(item, true, undefined);
+    const result = getProcessedOptions(item, undefined);
 
     expect(result).toEqual([]);
   });

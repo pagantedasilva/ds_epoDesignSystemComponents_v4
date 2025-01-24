@@ -184,12 +184,11 @@ export const popOverBodyStyle = () => {
 
 export const optionContentStyle = ($selected: boolean, $isHighlighted: boolean, props: any) => {
   return {
-    ...marginSize('0', '0', 'var(--epods--dropdown-popover-option-separation)', '0'),
-    ...paddingSize(
-      'var(--epods--dropdown-popover-option-padding-top)',
-      'var(--epods--dropdown-popover-option-padding-right)',
-      'var(--epods--dropdown-popover-option-padding-bottom)',
-      'var(--epods--dropdown-popover-option-padding-left)'
+    ...marginSize(
+      '0',
+      'var(--epods--dropdown-popover-padding-h)',
+      'var(--epods--dropdown-popover-option-separation)',
+      'var(--epods--dropdown-popover-padding-h)'
     ),
     display: 'flex',
     alignItems: 'center',

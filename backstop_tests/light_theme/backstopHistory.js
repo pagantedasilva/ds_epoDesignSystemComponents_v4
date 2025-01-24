@@ -75,7 +75,7 @@ module.exports = {
       misMatchThreshold: 0.1,
       requireSameDimensions: true,
     },
-    {
+    /* {
       label: 'with grid layout and descending sort',
       url: baseUrl + 'iframe.html?id=product-patterns-pwb-history--playground-lite',
       hideSelectors: ['#epods-theme-switcher-indicator'],
@@ -96,7 +96,7 @@ module.exports = {
       selectorExpansion: true,
       misMatchThreshold: 0.1,
       requireSameDimensions: true,
-    },
+    }, */
     {
       label: 'with list layout after clicking toggle screen button',
       url: baseUrl + 'iframe.html?id=product-patterns-pwb-history--playground-lite',

@@ -8,7 +8,14 @@ import { ExtendedPaginatorTemplate } from '../Paginator/types';
 import { MIcon } from '../Icon';
 
 export const View = React.forwardRef((props: IDummyProps, ref: any) => {
-  const { size = 'default', className = '', emptyMessage, ...rest } = props;
+  const {
+    size = 'default',
+    className = '',
+    sortingIconHide = false,
+    testId = 'epo-data-table',
+    emptyMessage,
+    ...rest
+  } = props;
 
   const ICON_SIZE = 'small';
   const SORT_ICON_CLASS_NAME = 'p-sortable-column-icon ml-s';
@@ -19,6 +26,7 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
     large: 'p-datatable-lg',
   };
   const _size = _sizesMap[size];
+  const _sortingIconHide = sortingIconHide ? 'p-datatable-sorting-icon-hide ' : '';
 
   const feedbackEmptyMessage = (
     <div style={{ display: 'inline-flex' }}>
@@ -50,6 +58,7 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 
   return (
     <div
+      data-testid={testId}
       data-epo={`epo-data-table-${meta.version}`}
       {...{ part: `epo-data-table-${meta.version}` }}
       className={`epo-data-table-${meta.version}`}
@@ -63,7 +72,7 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
         paginatorTemplate={paginatorTemplate}
         collapsedRowIcon={<MIcon icon="navigate_next" size={ICON_SIZE} />}
         expandedRowIcon={<MIcon icon="keyboard_arrow_down" size={ICON_SIZE} />}
-        className={`${_size} ${className}`}
+        className={`${_size} ${_sortingIconHide}${className}`}
         emptyMessage={typeof emptyMessage === 'string' ? feedbackEmptyMessage : emptyMessage}
       ></DataTable>
     </div>

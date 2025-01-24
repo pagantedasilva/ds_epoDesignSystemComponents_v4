@@ -8,7 +8,6 @@ import { examplesJson, infoDescription } from './config/DocsConfig';
 import { MIcon } from '../../Icon';
 import { FileNumberInput } from '../../File-number-input';
 import { Button } from '../../Button';
-import { EqualizeViewers } from '@epo/epods-svg-icons/lib/Icons/EqualizeViewers';
 import { ApplicationNumber } from '../../Application-number';
 import { DropdownButton } from '../../Dropdown-button';
 import { Badge } from '../../Badge';
@@ -36,7 +35,6 @@ export default {
 export const DFRUseCase = ({ ...args }: HeaderNeutralProps) => {
   const [isFamilyCCDOpen, setIsFamilyCCDOpen] = React.useState(false);
   const [isOCROpen, setIsOCROpen] = React.useState(false);
-  const [isTOCOpen, setIsTOCOpen] = React.useState(false);
   const [isRightLayoutDisplayed, setIsRightLayoutDisplayed] = React.useState(true);
   const [isLeftLayoutDisplayed, setIsLeftLayoutDisplayed] = React.useState(true);
 
@@ -49,7 +47,7 @@ export const DFRUseCase = ({ ...args }: HeaderNeutralProps) => {
       <ApplicationNumber
         number="EP20177698"
         procedureType="EP"
-        contextMenu={<ApplicationNumberSampleContextMenu applicationNumber='EP20177698' dossierNumber="EP20177698" />}
+        contextMenu={<ApplicationNumberSampleContextMenu applicationNumber='EP20177698' dossierNumber="EP20177698" aria-label="More actions" />}
       />
       <HeaderDivider />
     </div>
@@ -110,6 +108,7 @@ export const DFRUseCase = ({ ...args }: HeaderNeutralProps) => {
             textWrap: 'nowrap',
           }}
           size={args.size}
+          aria-label="OCR"
         >
           OCR
         </Button>
@@ -124,6 +123,7 @@ export const DFRUseCase = ({ ...args }: HeaderNeutralProps) => {
             setIsFamilyCCDOpen(!isFamilyCCDOpen);
           }}
           size={args.size}
+          aria-label="Family CCD"
         >
           Family CCD
         </Button>

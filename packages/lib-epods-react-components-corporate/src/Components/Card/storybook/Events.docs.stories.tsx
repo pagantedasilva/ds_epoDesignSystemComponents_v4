@@ -65,16 +65,16 @@ export const _Events = () => {
           </Implode>
         </div>
         <div className="d-flex gap-xs my-xs">
-          <Tag className="m-0" closeable={false}>
+          <Tag className="m-0" closeable={false} size="compact">
             2023
           </Tag>
-          <Tag className="m-0" closeable={false}>
+          <Tag className="m-0" closeable={false} size="compact">
             EPO Tech Day 2023
           </Tag>
-          <Tag className="m-0" closeable={false}>
+          <Tag className="m-0" closeable={false} size="compact">
             Tag 3
           </Tag>
-          <Tag className="m-0" closeable={false}>
+          <Tag className="m-0" closeable={false} size="compact">
             Tag 4
           </Tag>
         </div>

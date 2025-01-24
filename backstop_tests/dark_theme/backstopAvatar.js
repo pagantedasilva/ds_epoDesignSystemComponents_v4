@@ -45,7 +45,8 @@ module.exports = {
   scenarios: [
     {
       label: 'with default mode',
-      url: baseUrl + 'iframe.html?id=information-avatar-status-focusable--focusable&args=&viewMode=story',
+      url: baseUrl + 'iframe.html?id=information-avatar--playground-lite&args=&viewMode=story',
+      selectors: ['#root'],
       postInteractionWait: 1000,
       selectorExpansion: true,
       misMatchThreshold: 0.1,

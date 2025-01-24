@@ -45,7 +45,7 @@ module.exports = {
   scenarios: [
     {
       label: 'with default mode',
-      url: baseUrl + 'iframe.html?id=forms-dropdown--playground-lite&args=&viewMode=story',
+      url: baseUrl + 'iframe.html?id=forms-select--playground-lite&args=&viewMode=story',
       clickSelectors: ['.icon-keyboard_arrow_down'],
       postInteractionWait: 1000,
       selectorExpansion: true,
@@ -54,7 +54,7 @@ module.exports = {
     },
     {
       label: 'with preset combo mode',
-      url: baseUrl + 'iframe.html?id=forms-dropdown--playground-lite&args=preset:combo&viewMode=story',
+      url: baseUrl + 'iframe.html?id=forms-select--playground-lite&args=preset:combo&viewMode=story',
       clickSelectors: ['.icon-keyboard_arrow_down'],
       postInteractionWait: 1000,
       selectorExpansion: true,
@@ -65,7 +65,7 @@ module.exports = {
     //QA review if clearable prop works
     {
       label: 'with error theme',
-      url: baseUrl + 'iframe.html?id=forms-dropdown--playground-lite&args=error:true;clearable:false;&viewMode=story',
+      url: baseUrl + 'iframe.html?id=forms-select--playground-lite&args=error:true;clearable:false;&viewMode=story',
       selectors: ['#root'],
       postInteractionWait: 1000,
       selectorExpansion: true,
@@ -75,7 +75,7 @@ module.exports = {
     {
       label: 'with positive theme',
       url:
-        baseUrl + 'iframe.html?id=forms-dropdown--playground-lite&args=positive:true;clearable:false;&viewMode=story',
+        baseUrl + 'iframe.html?id=forms-select--playground-lite&args=positive:true;clearable:false;&viewMode=story',
       selectors: ['#root'],
       postInteractionWait: 1000,
       selectorExpansion: true,
@@ -85,7 +85,7 @@ module.exports = {
     //Sizes
     {
       label: 'with mini size',
-      url: baseUrl + 'iframe.html?id=forms-dropdown--playground-lite&args=size:mini&viewMode=story',
+      url: baseUrl + 'iframe.html?id=forms-select--playground-lite&args=size:mini&viewMode=story',
       clickSelectors: ['.icon-keyboard_arrow_down'],
       postInteractionWait: 1000,
       selectorExpansion: true,
@@ -94,7 +94,7 @@ module.exports = {
     },
     {
       label: 'with compact size',
-      url: baseUrl + 'iframe.html?id=forms-dropdown--playground-lite&args=size:compact&viewMode=story',
+      url: baseUrl + 'iframe.html?id=forms-select--playground-lite&args=size:compact&viewMode=story',
       clickSelectors: ['.icon-keyboard_arrow_down'],
       postInteractionWait: 1000,
       selectorExpansion: true,
@@ -104,7 +104,7 @@ module.exports = {
     //Variant(s)
     {
       label: 'with filter variant',
-      url: baseUrl + 'iframe.html?id=forms-dropdown-variants--filter&args=&viewMode=story',
+      url: baseUrl + 'iframe.html?id=forms-select-variants--filter&args=&viewMode=story',
       selectors: ['#root'],
       clickSelector: '#root input',
       postInteractionWait: 1000,
@@ -114,7 +114,7 @@ module.exports = {
     },
     {
       label: 'with multi-select mode after adding option',
-      url: baseUrl + 'iframe.html?id=forms-dropdown--playground-lite&args=preset:multi&viewMode=story',
+      url: baseUrl + 'iframe.html?id=forms-select--playground-lite&args=preset:multi&viewMode=story',
       clickSelectors: ['.icon-keyboard_arrow_down', 'li:nth-child(3) span:nth-child(3)'],
       postInteractionWait: 1000,
       selectorExpansion: true,
@@ -123,7 +123,7 @@ module.exports = {
     },
     {
       label: 'with multi-select-search mode after applying tags',
-      url: baseUrl + 'iframe.html?id=forms-dropdown-variants--multi-search&args=&viewMode=story',
+      url: baseUrl + 'iframe.html?id=forms-select-variants--multi-search&args=&viewMode=story',
       onReadyScript: 'puppet/custom/dark_theme/dropdownMultiselectCustomTag.js',
       readySelector: 'ul',
       postInteractionWait: 2000,
@@ -133,7 +133,7 @@ module.exports = {
     },
     {
       label: 'with custom width item list',
-      url: baseUrl + 'iframe.html?id=forms-dropdown-variants--custom-width-item-list&args=&viewMode=story',
+      url: baseUrl + 'iframe.html?id=forms-select-variants--custom-width-item-list&args=&viewMode=story',
       keyPressSelectors: [{ selector: '#root input', keyPress: 'e' }],
       postInteractionWait: 1000,
       selectorExpansion: true,
@@ -145,7 +145,7 @@ module.exports = {
       label: 'with custom selected item list',
       url:
         baseUrl +
-        'iframe.html?id=forms-dropdown-patterns-custom-selected-item-list--custom-selected-item-list&args=&viewMode=story',
+        'iframe.html?id=forms-select-patterns-custom-selected-item-list--custom-selected-item-list&args=&viewMode=story',
       clickSelectors: ['.icon-keyboard_arrow_down'],
       postInteractionWait: 1000,
       selectorExpansion: true,
@@ -156,7 +156,7 @@ module.exports = {
       label: 'with custom selected label',
       url:
         baseUrl +
-        'iframe.html?id=forms-dropdown-patterns-custom-selected-label--custom-selected-label&args=&viewMode=story',
+        'iframe.html?id=forms-select-patterns-custom-selected-label--custom-selected-label&args=&viewMode=story',
       clickSelectors: ['.icon-keyboard_arrow_down'],
       postInteractionWait: 1000,
       selectorExpansion: true,
@@ -167,7 +167,7 @@ module.exports = {
       label: 'with start enhancer label info',
       url:
         baseUrl +
-        'iframe.html?id=forms-dropdown-patterns-start-enhancer-label-info--start-enhancer-label-info&args=&viewMode=story',
+        'iframe.html?id=forms-select-patterns-start-enhancer-label-info--start-enhancer-label-info&args=&viewMode=story',
       clickSelectors: ['.icon-keyboard_arrow_down'],
       postInteractionWait: 1000,
       selectorExpansion: true,
@@ -178,7 +178,7 @@ module.exports = {
       label: 'with start enhancer status',
       url:
         baseUrl +
-        'iframe.html?id=forms-dropdown-patterns-start-enhancer-status--start-enhancer-status&args=&viewMode=story',
+        'iframe.html?id=forms-select-patterns-start-enhancer-status--start-enhancer-status&args=&viewMode=story',
       clickSelectors: ['.icon-keyboard_arrow_down'],
       postInteractionWait: 1000,
       selectorExpansion: true,
@@ -189,7 +189,7 @@ module.exports = {
       label: 'with items after depending on label',
       url:
         baseUrl +
-        'iframe.html?id=forms-dropdown-patterns-end-enhancer-label-info--end-enhancer-label-info&args=&viewMode=story',
+        'iframe.html?id=forms-select-patterns-end-enhancer-label-info--end-enhancer-label-info&args=&viewMode=story',
       clickSelectors: ['.icon-keyboard_arrow_down'],
       postInteractionWait: 1000,
       selectorExpansion: true,
