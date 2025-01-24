@@ -1,7 +1,7 @@
 /* Tag */
 [epo-theme='corporate'] [data-epo='epo-tag-#{$version}'],
 [epo-theme='corporate'] ::part(epo-tag-#{$version}) {
-	--epods--tag-default-height: 24px;
+	--epods--tag-default-height: 20px;
 
 	--epods--tag-default-line-height: var(--epods--line-height-base-p);
 
