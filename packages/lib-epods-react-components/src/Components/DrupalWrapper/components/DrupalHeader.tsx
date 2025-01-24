@@ -2,6 +2,7 @@ import React from 'react';
 import { useStyletron } from '../../../Themes';
 import { ButtonGroup } from '../../Button-group';
 import { Button } from '../../Button';
+import { BASE_URL } from './constants';
 
 export const DrupalHeader = () => {
   const [selected, setSelected] = React.useState<any>([1]);
@@ -9,7 +10,7 @@ export const DrupalHeader = () => {
 
   const onClickHandle = (_event, index) => {
     if (index == 0) {
-      location.href = 'https://designsystem.internal.epo.org/corporate-home';
+      location.href = `${BASE_URL}/corporate-home`;
     }
   };
 
@@ -25,11 +26,7 @@ export const DrupalHeader = () => {
         })
       }
     >
-      <img
-        src="https://designsystem.internal.epo.org/themes/custom/epo_intranet/logo.svg"
-        alt="EPO logo"
-        className={'ml-s2 ' + css({ height: '56px' })}
-      />
+      <img src={`${BASE_URL}/logo.svg`} alt="EPO logo" className={'ml-s2 ' + css({ height: '56px' })} />
       <h1 className="h4 d-inline-block mr-l text-semibold ml-m2 my-0">DESIGN SYSTEM</h1>
       <ButtonGroup className="d-inline-block" theme="toggle" selected={selected} onClick={onClickHandle}>
         <Button className="text-regular">Corporate</Button>

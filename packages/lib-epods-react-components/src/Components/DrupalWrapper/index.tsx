@@ -1,17 +1,14 @@
 import React from 'react';
 import { useStyletron } from '../../Themes';
+import { BASE_URL } from './components/constants';
 import { DrupalAside } from './components/DrupalAside';
 import { DrupalHeader } from './components/DrupalHeader';
 import { DrupalWrapperProps } from './types';
 
 export const DrupalWrapper = React.forwardRef((props: DrupalWrapperProps, ref: any) => {
   const [css] = useStyletron();
-  const {
-    children,
-    active,
-    sideNavigation,
-    analyticsURL = 'https://pages.git.epo.org/design-system/ds_analytics/',
-  } = props;
+  const { children, active, sideNavigation, analyticsURL = `${BASE_URL}/analytics/` } = props;
+
   return (
     <div
       id="drupal-wrapper"
