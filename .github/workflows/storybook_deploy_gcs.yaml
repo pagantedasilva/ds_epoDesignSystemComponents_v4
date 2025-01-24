@@ -125,11 +125,6 @@ jobs:
           workload_identity_provider: ${{ env.GCP_WORKLOAD_PROVIDER }}
           service_account: ${{ env.GCP_SERVICE_ACCOUNT }}
 
-      - uses: actions/download-artifact@v3
-        with:
-          name: rcv3-gcs-build
-          path: ${{ env.GH_PATH }}
-
       - name: Setup gcloud SDK
         uses: google-github-actions/setup-gcloud@v2
         with:
