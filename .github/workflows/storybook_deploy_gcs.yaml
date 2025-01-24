@@ -43,9 +43,6 @@ jobs:
      # can be triggered from the default `develop` branch, to deploy the Storybook of stable package version
     # if: github.ref == 'refs/heads/develop'
     runs-on: [design-system-default]
-    # outputs:
-      # package_version: ${{ steps.package_version.outputs.package_version }}
-      # build_source_folder: ${{ steps.build_source_folder.outputs.build_source_folder }}
 
     steps:
       - name: Checkout
@@ -102,19 +99,6 @@ jobs:
           echo "Check Storybook build for $STORYBOOK_BUILD_SOURCE_FOLDER: "
           ls -la $STORYBOOK_BUILD_SOURCE_FOLDER
 
-
-        # upload artifacts (files or directories) within the workflow on GitHub and make them available for download to gcs after the workflow is completed.
-      # - name: Upload storybook artifact
-      #   uses: actions/upload-artifact@v3
-      #   with:
-      #     name: rcv3-gcs-build
-      #     path: ${{ env.DEPLOYMENT_SOURCE_FOLDER }}/.out
-      
-      # - name: Checkout
-      #   uses: actions/checkout@v4
-      #   with:
-      #     fetch-depth: 0
-
       - name: Get major.minor version
         id: major_minor_version
         run: |
@@ -141,22 +125,22 @@ jobs:
           workload_identity_provider: ${{ env.GCP_WORKLOAD_PROVIDER }}
           service_account: ${{ env.GCP_SERVICE_ACCOUNT }}
 
-      # - uses: actions/download-artifact@v3
-      #   with:
-      #     name: rcv3-gcs-build
-      #     path: ${{ env.GH_PATH }}
+      - uses: actions/download-artifact@v3
+        with:
+          name: rcv3-gcs-build
+          path: ${{ env.GH_PATH }}
 
-      # - name: Setup gcloud SDK
-      #   uses: google-github-actions/setup-gcloud@v2
-      #   with:
-      #     project_id: ${{ env.GCP_PROJECT }}
+      - name: Setup gcloud SDK
+        uses: google-github-actions/setup-gcloud@v2
+        with:
+          project_id: ${{ env.GCP_PROJECT }}
 
-      # - name: Upload files to GCS, invalidate caches
-      #   run: |
-      #     # Upload, update GCS objects and set Cache-Control headers
-      #     # -r recursively copy the contents of any directories that match the source path expression
-      #     # --cache-control determines how caches should handle requests and responses
-      #     gcloud storage rsync --delete-unmatched-destination-objects --checksums-only --recursive --cache-control="public, max-age=3600" $GH_PATH/ $DESTINATION_PATH
+      - name: Upload files to GCS, invalidate caches
+        run: |
+          # Upload, update GCS objects and set Cache-Control headers
+          # -r recursively copy the contents of any directories that match the source path expression
+          # --cache-control determines how caches should handle requests and responses
+          gcloud storage rsync --delete-unmatched-destination-objects --checksums-only --recursive --cache-control="public, max-age=3600" $STORYBOOK_BUILD_SOURCE_FOLDER $DESTINATION_PATH
 
       - name: Log deployment details
         run: |
