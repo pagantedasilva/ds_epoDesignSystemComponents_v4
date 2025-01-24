@@ -54,6 +54,7 @@ jobs:
           path: ./.github/epo
 
       - name: Set deployment source folder
+        id: build_source_folder
         run: |
           DEPLOYMENT_SOURCE_FOLDER=./packages/${{ env.PACKAGE }}
           echo "DEPLOYMENT_SOURCE_FOLDER=$DEPLOYMENT_SOURCE_FOLDER" >> $GITHUB_ENV
@@ -79,7 +80,7 @@ jobs:
 
       - name: Build Storybook for ${{ env.PACKAGE }}
         env:
-          NODE_OPTIONS: "--max-old-space-size=16384"
+          NODE_OPTIONS: "--max-old-space-size=8192"
         uses: ./.github/epo/composite/build
         with:
           build-tool: ${{ env.BUILD_TOOL }}
@@ -89,6 +90,12 @@ jobs:
               npm run install-all-ci &&
               npm run build-prod &&
               npm run $PACKAGE_ALIAS:build-storybook
+      
+      - name: Verify Storybook output
+        run: |
+          echo "Check Storybook build for $STORYBOOK_BUILD_SOURCE_FOLDER: "
+          ls -la $STORYBOOK_BUILD_SOURCE_FOLDER
+
 
         # upload artifacts (files or directories) within the workflow on GitHub and make them available for download to gcs after the workflow is completed.
       # - name: Upload storybook artifact
