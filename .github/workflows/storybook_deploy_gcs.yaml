@@ -102,7 +102,7 @@ jobs:
       - name: Get major.minor version
         id: major_minor_version
         run: |
-          MAJOR_MINOR_VERSION=$(echo ${{ needs.build.outputs.package_version }} | cut -d '.' -f 1,2)
+          MAJOR_MINOR_VERSION=$(echo ${{ env.PACKAGE_VERSION }} | cut -d '.' -f 1,2)
           echo "MAJOR_MINOR_VERSION=$MAJOR_MINOR_VERSION" >> $GITHUB_ENV
 
       - name: Set target package folder
@@ -132,6 +132,7 @@ jobs:
 
       - name: Upload files to GCS, invalidate caches
         run: |
+          gcloud storage rm ${{ $DEPLOYMENT_TARGET_BUCKET }}/storybook/neutral/**
           # Upload, update GCS objects and set Cache-Control headers
           # -r recursively copy the contents of any directories that match the source path expression
           # --cache-control determines how caches should handle requests and responses
