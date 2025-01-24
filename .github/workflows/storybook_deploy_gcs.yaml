@@ -69,19 +69,19 @@ jobs:
         id: build_source_folder
         run: |
           DEPLOYMENT_SOURCE_FOLDER=./packages/${{ env.PACKAGE }}
-          echo "DEPLOYMENT_SOURCE_FOLDER=$DEPLOYMENT_SOURCE_FOLDER" >> $GITHUB_OUTPUT
-          echo "STORYBOOK_BUILD_SOURCE_FOLDER=$DEPLOYMENT_SOURCE_FOLDER/.out" >> $GITHUB_OUTPUT
+          echo "DEPLOYMENT_SOURCE_FOLDER=$DEPLOYMENT_SOURCE_FOLDER" >> $GITHUB_ENV
+          echo "STORYBOOK_BUILD_SOURCE_FOLDER=$DEPLOYMENT_SOURCE_FOLDER/.out" >> $GITHUB_ENV
 
       - name: Get package alias and version
         id: package_version
         run: |
           PACKAGE_VERSION=$(node -p "require('$DEPLOYMENT_SOURCE_FOLDER/package.json').version")
-          echo "PACKAGE_VERSION=$PACKAGE_VERSION" >> $GITHUB_OUTPUT
+          echo "PACKAGE_VERSION=$PACKAGE_VERSION" >> $GITHUB_ENV
 
           if [ '${{ env.PACKAGE }}' == 'lib-epods-react-components' ]; then
-            echo 'PACKAGE_ALIAS=lib-react-ui' >> $GITHUB_OUTPUT
+            echo 'PACKAGE_ALIAS=lib-react-ui' >> $GITHUB_ENV
           else
-            echo 'PACKAGE_ALIAS=lib-react-ui-corporate' >> $GITHUB_OUTPUT
+            echo 'PACKAGE_ALIAS=lib-react-ui-corporate' >> $GITHUB_ENV
           fi
 
       - name: Build Storybook for ${{ env.PACKAGE }}
@@ -119,21 +119,21 @@ jobs:
         id: major_minor_version
         run: |
           MAJOR_MINOR_VERSION=$(echo ${{ needs.build.outputs.package_version }} | cut -d '.' -f 1,2)
-          echo "MAJOR_MINOR_VERSION=$MAJOR_MINOR_VERSION" >> $GITHUB_OUTPUT
+          echo "MAJOR_MINOR_VERSION=$MAJOR_MINOR_VERSION" >> $GITHUB_ENV
 
       - name: Set target package folder
         run: |
           if [ '${{ env.PACKAGE }}' == 'lib-epods-react-components' ]; then
-            echo 'DEPLOYMENT_TARGET_FOLDER=neutral' >> $GITHUB_OUTPUT
+            echo 'DEPLOYMENT_TARGET_FOLDER=neutral' >> $GITHUB_ENV
           else
-            echo 'DEPLOYMENT_TARGET_FOLDER=corporate' >> $GITHUB_OUTPUT
+            echo 'DEPLOYMENT_TARGET_FOLDER=corporate' >> $GITHUB_ENV
           fi
 
       - name: Set dynamic destination path
         id: set_destination_path
         run: |
           DESTINATION_PATH="${{ env.DEPLOYMENT_TARGET_BUCKET }}/storybook/${{ env.DEPLOYMENT_TARGET_FOLDER }}/${{ env.MAJOR_MINOR_VERSION }}"
-          echo "DESTINATION_PATH=$DESTINATION_PATH" >> $GITHUB_OUTPUT
+          echo "DESTINATION_PATH=$DESTINATION_PATH" >> $GITHUB_ENV
 
       - uses: google-github-actions/auth@v2
         id: google-auth
