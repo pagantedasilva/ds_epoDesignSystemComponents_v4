@@ -132,9 +132,9 @@ jobs:
 
       - name: Upload files to GCS, invalidate caches
         run: |
-          gcloud storage rm ${{ $DEPLOYMENT_TARGET_BUCKET }}/storybook/neutral/**
+          gcloud storage rm ${{ env.DEPLOYMENT_TARGET_BUCKET }}/storybook/neutral/**
           # leave empty neutral folder even nothing in it
-          gcloud storage cp .keep ${{ $DEPLOYMENT_TARGET_BUCKET }}/storybook/neutral/
+          gcloud storage cp .keep ${{ env.DEPLOYMENT_TARGET_BUCKET }}/storybook/neutral/
           # Upload, update GCS objects and set Cache-Control headers
           # -r recursively copy the contents of any directories that match the source path expression
           # --cache-control determines how caches should handle requests and responses
