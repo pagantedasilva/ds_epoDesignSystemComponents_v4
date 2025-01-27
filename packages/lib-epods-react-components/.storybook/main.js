@@ -15,7 +15,7 @@ module.exports = {
   },
   // Allows for automatic code splitting of the build (https://storybook.js.org/docs/6/builders/webpack#code-splitting)
   features: {
-    //storyStoreV7: true,
+    storyStoreV7:process.env.NODE_ENV === 'production',
   },
   staticDirs: [{ from: 'public', to: './' }, { from: 'images', to: './images' }],
   stories: [
