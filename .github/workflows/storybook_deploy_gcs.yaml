@@ -29,19 +29,18 @@ permissions:
 jobs:
   build_deploy_gcs:
     env:
-        GH_PATH: 'dist'
-        GCP_PROJECT: 'np-epo-designsystem-prj-7f35'
-        GCP_WORKLOAD_PROVIDER: 'projects/375841398616/locations/global/workloadIdentityPools/epo-systems/providers/github-enterprise'
-        GCP_SERVICE_ACCOUNT: 'np-epo-sac-gcs-uploader@np-epo-designsystem-prj-7f35.iam.gserviceaccount.com'
-        DEPLOYMENT_TARGET_BUCKET: 'gs://np-epo-designsystem-euwe3-gcs-main' #  remove gs:// if no SDK use
-        BASE_URL: design-system.apps-staging.epo.org
+      GCP_PROJECT: 'np-epo-designsystem-prj-7f35'
+      GCP_WORKLOAD_PROVIDER: 'projects/375841398616/locations/global/workloadIdentityPools/epo-systems/providers/github-enterprise'
+      GCP_SERVICE_ACCOUNT: 'np-epo-sac-gcs-uploader@np-epo-designsystem-prj-7f35.iam.gserviceaccount.com'
+      DEPLOYMENT_TARGET_BUCKET: 'gs://np-epo-designsystem-euwe3-gcs-main' #  remove gs:// if no SDK use
+      BASE_URL: design-system.apps-staging.epo.org
 
     permissions:
       contents: read
       id-token: write
   
      # can be triggered from the default `develop` branch, to deploy the Storybook of stable package version
-    # if: github.ref == 'refs/heads/develop'
+    if: github.ref == 'refs/heads/develop'
     runs-on: [design-system-default]
 
     steps:
@@ -59,7 +58,7 @@ jobs:
         uses: actions/checkout@v4
         with:
           repository: platform/gh-actions
-          ref: v2.2.3
+          ref: v2.2
           path: ./.github/epo
 
       - name: Set deployment source folder
