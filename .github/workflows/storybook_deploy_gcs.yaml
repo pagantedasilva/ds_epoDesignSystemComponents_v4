@@ -41,7 +41,7 @@ jobs:
       id-token: write
   
      # can be triggered from the default `develop` branch, to deploy the Storybook of stable package version
-    # if: github.ref == 'refs/heads/develop'
+    if: github.ref == 'refs/heads/develop'
     runs-on: [design-system-default]
 
     steps:
@@ -138,17 +138,17 @@ jobs:
           name: storybook-${{ env.PACKAGE }}-v${{ env.MAJOR_MINOR_VERSION }}
           path: ${{ env.GH_PATH }}
 
-      # - name: Setup gcloud SDK
-      #   uses: google-github-actions/setup-gcloud@v2
-      #   with:
-      #     project_id: ${{ env.GCP_PROJECT }}
+      - name: Setup gcloud SDK
+        uses: google-github-actions/setup-gcloud@v2
+        with:
+          project_id: ${{ env.GCP_PROJECT }}
 
-      # - name: Upload files to GCS, invalidate caches
-      #   run: |
-      #     # Upload, update GCS objects and set Cache-Control headers
-      #     # -r recursively copy the contents of any directories that match the source path expression
-      #     # --cache-control determines how caches should handle requests and responses
-      #     gcloud storage rsync --delete-unmatched-destination-objects --checksums-only --recursive --cache-control="public, max-age=3600" $GH_PATH/ $DESTINATION_PATH
+      - name: Upload files to GCS, invalidate caches
+        run: |
+          # Upload, update GCS objects and set Cache-Control headers
+          # -r recursively copy the contents of any directories that match the source path expression
+          # --cache-control determines how caches should handle requests and responses
+          gcloud storage rsync --delete-unmatched-destination-objects --checksums-only --recursive --cache-control="public, max-age=3600" $GH_PATH/ $DESTINATION_PATH
 
       - name: Log deployment details
         run: |
