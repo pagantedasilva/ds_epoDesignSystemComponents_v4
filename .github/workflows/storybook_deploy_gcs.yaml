@@ -29,6 +29,7 @@ permissions:
 jobs:
   build_deploy_gcs:
     env:
+      GH_PATH: 'dist'
       GCP_PROJECT: 'np-epo-designsystem-prj-7f35'
       GCP_WORKLOAD_PROVIDER: 'projects/375841398616/locations/global/workloadIdentityPools/epo-systems/providers/github-enterprise'
       GCP_SERVICE_ACCOUNT: 'np-epo-sac-gcs-uploader@np-epo-designsystem-prj-7f35.iam.gserviceaccount.com'
@@ -40,7 +41,7 @@ jobs:
       id-token: write
   
      # can be triggered from the default `develop` branch, to deploy the Storybook of stable package version
-    if: github.ref == 'refs/heads/develop'
+    # if: github.ref == 'refs/heads/develop'
     runs-on: [design-system-default]
 
     steps:
@@ -104,6 +105,14 @@ jobs:
           MAJOR_MINOR_VERSION=$(echo ${{ env.PACKAGE_VERSION }} | cut -d '.' -f 1,2)
           echo "MAJOR_MINOR_VERSION=$MAJOR_MINOR_VERSION" >> $GITHUB_ENV
 
+       # upload artifacts (files or directories) within the workflow on GitHub and make them available for download to gcs after the workflow is completed.
+      - name: Upload storybook artifact
+        uses: actions/upload-artifact@v3
+        with:
+          name: storybook-${{ env.PACKAGE }}-v${{ env.MAJOR_MINOR_VERSION }}
+          include-hidden-files: true
+          path: ${{ env.STORYBOOK_BUILD_SOURCE_FOLDER }}
+
       - name: Set target package folder
         run: |
           if [ '${{ env.PACKAGE }}' == 'lib-epods-react-components' ]; then
@@ -124,21 +133,25 @@ jobs:
           workload_identity_provider: ${{ env.GCP_WORKLOAD_PROVIDER }}
           service_account: ${{ env.GCP_SERVICE_ACCOUNT }}
 
-      - name: Setup gcloud SDK
-        uses: google-github-actions/setup-gcloud@v2
+      - uses: actions/download-artifact@v3
         with:
-          project_id: ${{ env.GCP_PROJECT }}
+          name: storybook-${{ env.PACKAGE }}-v${{ env.MAJOR_MINOR_VERSION }}
+          path: ${{ env.GH_PATH }}
 
-      - name: Upload files to GCS, invalidate caches
-        run: |
-          # Upload, update GCS objects and set Cache-Control headers
-          # -r recursively copy the contents of any directories that match the source path expression
-          # --cache-control determines how caches should handle requests and responses
-          gcloud storage rsync --delete-unmatched-destination-objects --checksums-only --recursive --cache-control="public, max-age=3600" $STORYBOOK_BUILD_SOURCE_FOLDER $DESTINATION_PATH
+      # - name: Setup gcloud SDK
+      #   uses: google-github-actions/setup-gcloud@v2
+      #   with:
+      #     project_id: ${{ env.GCP_PROJECT }}
+
+      # - name: Upload files to GCS, invalidate caches
+      #   run: |
+      #     # Upload, update GCS objects and set Cache-Control headers
+      #     # -r recursively copy the contents of any directories that match the source path expression
+      #     # --cache-control determines how caches should handle requests and responses
+      #     gcloud storage rsync --delete-unmatched-destination-objects --checksums-only --recursive --cache-control="public, max-age=3600" $GH_PATH/ $DESTINATION_PATH
 
       - name: Log deployment details
         run: |
           echo "Storybook of ${{ env.PACKAGE }} version ${{ env.PACKAGE_VERSION }} was deployed to: $DESTINATION_PATH"
-          echo "Check Storybook build for ${{ env.STORYBOOK_BUILD_SOURCE_FOLDER }}: "
-          ls -la ${{ env.STORYBOOK_BUILD_SOURCE_FOLDER }}
+          echo "Artifact storybook-${{ env.PACKAGE }}-v${{ env.MAJOR_MINOR_VERSION }}"
 
