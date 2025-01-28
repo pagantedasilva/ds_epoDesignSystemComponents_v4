@@ -8,7 +8,7 @@ export const DrupalNavButton = ({ icon, label, isSelected = false, linkTo }) => 
   const [css] = useStyletron();
 
   const onClickHandler = () => {
-    location.href = linkTo; //https://designsystem.internal.epo.org/about
+    location.href = linkTo;
   };
 
   return (

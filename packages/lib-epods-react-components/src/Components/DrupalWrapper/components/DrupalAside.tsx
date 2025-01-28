@@ -3,6 +3,7 @@ import { useStyletron } from '../../../Themes';
 import { TActiveURL, TSideNavigation } from '../types';
 import { DrupalNavButton } from './DrupalNavButton';
 import { DrupalSideNav } from './DrupalSideNav';
+import { BASE_URL } from './constants';
 
 export const DrupalAside = ({
   active,
@@ -46,37 +47,32 @@ export const DrupalAside = ({
             })
           }
         >
-          <DrupalNavButton icon="home" label="Home" linkTo="https://designsystem.internal.epo.org" />
+          <DrupalNavButton icon="home" label="New home" linkTo={`${BASE_URL}`} />
           <DrupalNavButton
             icon="components_patterns"
             label="Components & patterns"
             isSelected={active == 'components'}
-            linkTo="https://designsystem.internal.epo.org/neutral-components"
+            linkTo={`${BASE_URL}/neutral-components`}
           />
           <DrupalNavButton
             icon="foundations"
             label="Guidelines"
             isSelected={active == 'guidelines'}
-            linkTo="https://designsystem.internal.epo.org/neutral-guidelines"
+            linkTo={`${BASE_URL}/neutral-guidelines`}
           />
           <DrupalNavButton
             icon="accessibility"
             label="Ergonomics"
             isSelected={active == 'accessibility'}
-            linkTo="https://designsystem.internal.epo.org/ergonomics"
+            linkTo={`${BASE_URL}/ergonomics`}
           />
           <DrupalNavButton
             icon="resources_support"
             label="Resources & support"
             isSelected={active == 'resources'}
-            linkTo="https://designsystem.internal.epo.org/resources-and-support"
+            linkTo={`${BASE_URL}/resources-and-support`}
           />
-          <DrupalNavButton
-            icon="info"
-            label="About"
-            isSelected={active == 'about'}
-            linkTo="https://designsystem.internal.epo.org/about"
-          />
+          <DrupalNavButton icon="info" label="About" isSelected={active == 'about'} linkTo={`${BASE_URL}/about`} />
           <DrupalNavButton
             icon="show_chart"
             label="Analytics"

@@ -12,7 +12,7 @@ exports[`DrupalWrapper component is rendered 1`] = `
     <img
       alt="EPO logo"
       class="ml-s2 epo_ak"
-      src="https://designsystem.internal.epo.org/themes/custom/epo_intranet/logo.svg"
+      src="https://designsystem.apps-staging.epo.org/logo.svg"
     />
     <h1
       class="h4 d-inline-block mr-l text-semibold ml-m2 my-0"
@@ -108,7 +108,7 @@ exports[`DrupalWrapper component is rendered 1`] = `
               <div
                 class="epo_d2 epo_d3 epo_d4"
               >
-                Home
+                New home
               </div>
             </div>
              
