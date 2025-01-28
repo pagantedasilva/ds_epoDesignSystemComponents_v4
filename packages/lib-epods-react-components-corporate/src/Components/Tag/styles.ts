@@ -1,4 +1,4 @@
-import { TagProps } from '.';
+import { StyleTagProps } from './types';
 
 export const _theme = {
   light: {
@@ -15,11 +15,11 @@ export const _theme = {
   },
 };
 
-export const getOutline = ({ outline, theme }: TagProps) => {
+export const getOutline = ({ outline, theme }: StyleTagProps) => {
   return outline ? (theme == 'light' ? { boxShadow: '0 0 0px 1px #333' } : { boxShadow: '0 0 0px 1px #FFF' }) : {};
 };
 
-export const getSize = ({ size }: TagProps) => {
+export const getSize = ({ size }: StyleTagProps) => {
   return size == 'compact'
     ? {
         fontSize: 'var(--epods--font-size-c6)',
@@ -32,7 +32,7 @@ export const getSize = ({ size }: TagProps) => {
     : {};
 };
 
-export const getTextSize = ({ size }: TagProps) => {
+export const getTextSize = ({ size }: StyleTagProps) => {
   return size == 'compact'
     ? {
         fontSize: 'inherit',
@@ -42,7 +42,7 @@ export const getTextSize = ({ size }: TagProps) => {
     : {};
 };
 
-export const getIconSize = ({ size }: TagProps) => {
+export const getIconSize = ({ size }: StyleTagProps) => {
   return size == 'compact'
     ? {
         height: 'inherit',

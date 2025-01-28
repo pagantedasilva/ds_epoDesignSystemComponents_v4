@@ -17,8 +17,8 @@ export const Tag = React.forwardRef((props: TagProps, ref) => {
   return (
     <BaseTag
       {...rest}
-      ref={ref}
       {..._theme[theme]}
+      ref={ref}
       overrides={{
         Root: {
           style: {
