@@ -19,6 +19,10 @@ concurrency:
 
 jobs:
   deploy-preview:
+    env:
+      # add .map files (source maps) to the storybook build to help with debugging on GH pages
+      DEBUG_ENABLE: 'cheap-source-map'
+      
     runs-on: design-system-default
     steps:
       - name: Setup Node

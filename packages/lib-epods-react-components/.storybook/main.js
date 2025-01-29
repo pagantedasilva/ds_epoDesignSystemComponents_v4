@@ -9,15 +9,18 @@ module.exports = {
       options: {
         // This feature applies in development mode, and will mean your Storybook will start up faster,
         // at the cost of slightly slower browsing time when you change stories. (https://storybook.js.org/docs/6/builders/webpack#lazy-compilation)
-        lazyCompilation: true,
+        lazyCompilation: process.env.NODE_ENV === 'development',
       },
     },
   },
   // Allows for automatic code splitting of the build (https://storybook.js.org/docs/6/builders/webpack#code-splitting)
-  features: {
-    storyStoreV7:process.env.NODE_ENV === 'production',
-  },
-  staticDirs: [{ from: 'public', to: './' }, { from: 'images', to: './images' }],
+  // features: {
+  //   storyStoreV7: process.env.NODE_ENV === 'production',
+  // },
+  staticDirs: [
+    { from: 'public', to: './' },
+    { from: 'images', to: './images' },
+  ],
   stories: [
     '../../lib-epods-ckeditor-component/src/Components/Editor/storybook/*.@(pg|docs|drupal).stories.@(tsx|mdx)',
     '../src/Components/Accordion/**/*.@(pg|docs|drupal).stories.@(tsx|mdx)',
@@ -144,6 +147,19 @@ module.exports = {
       minimizer: [],
       moduleIds: 'named',
     };
+
+    if (process.env.NODE_ENV === 'production') {
+      // add .map files (source maps) to the build for debugging on GitHub pages and remove from production build for deploy on GCS
+      config.devtool = process.env.DEBUG_ENABLE ?? false;
+      config.optimization = {
+        ...config.optimization,
+        splitChunks: {
+          chunks: 'all',
+          maxSize: 20000000, // chank size limit to 20MB
+        },
+      };
+    }
+
     // Make whatever fine-grained changes you need
     config.module.rules.push({
       test: /\.scss$/,
