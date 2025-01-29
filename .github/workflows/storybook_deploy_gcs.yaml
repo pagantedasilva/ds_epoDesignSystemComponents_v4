@@ -12,6 +12,14 @@ on:
         options:
           - 'lib-epods-react-components'
           - 'lib-epods-react-components-corporate'
+      deployment_target:
+        type: choice
+        required: true
+        default: non-production
+        description: Choose a deployment target
+        options:
+          - non-production
+          - production
       node_version:
         description: 'Node version'
         required: true
@@ -30,18 +38,18 @@ jobs:
   build_deploy_gcs:
     env:
       GH_PATH: 'dist'
-      GCP_PROJECT: 'np-epo-designsystem-prj-7f35'
-      GCP_WORKLOAD_PROVIDER: 'projects/375841398616/locations/global/workloadIdentityPools/epo-systems/providers/github-enterprise'
-      GCP_SERVICE_ACCOUNT: 'np-epo-sac-gcs-uploader@np-epo-designsystem-prj-7f35.iam.gserviceaccount.com'
-      DEPLOYMENT_TARGET_BUCKET: 'gs://np-epo-designsystem-euwe3-gcs-main' #  remove gs:// if no SDK use
-      BASE_URL: design-system.apps-staging.epo.org
+      GCP_PROJECT: ${{ github.event.inputs.deployment_target == "production" && "p-epo-designsystem-prj-cd4a" || "np-epo-designsystem-prj-7f35" }}
+      GCP_WORKLOAD_PROVIDER: ${{ github.event.inputs.deployment_target == "production" && "projects/972490048994/locations/global/workloadIdentityPools/epo-systems/providers/github-enterprise" || "projects/375841398616/locations/global/workloadIdentityPools/epo-systems/providers/github-enterprise" }}
+      GCP_SERVICE_ACCOUNT: ${{ github.event.inputs.deployment_target == "production" && "p-epo-sac-gha@p-epo-designsystem-prj-cd4a.iam.gserviceaccount.com" || "np-epo-sac-gcs-uploader@np-epo-designsystem-prj-7f35.iam.gserviceaccount.com" }}
+      DEPLOYMENT_TARGET_BUCKET: ${{ github.event.inputs.deployment_target == "production" && "gs://p-epo-designsystem-eu-gcs-main" || "gs://np-epo-designsystem-euwe3-gcs-main" }}
+      # BASE_URL: ${{ github.event.inputs.deployment_target == "production" && "designsystem.apps.epo.org" || "design-system.apps-staging.epo.org" }}
 
     permissions:
       contents: read
       id-token: write
   
      # can be triggered from the default `develop` branch, to deploy the Storybook of stable package version
-    if: github.ref == 'refs/heads/develop'
+    # if: github.ref == 'refs/heads/develop'
     runs-on: [design-system-default]
 
     steps:
@@ -143,15 +151,17 @@ jobs:
         with:
           project_id: ${{ env.GCP_PROJECT }}
 
-      - name: Upload files to GCS, invalidate caches
-        run: |
-          # Upload, update GCS objects and set Cache-Control headers
-          # -r recursively copy the contents of any directories that match the source path expression
-          # --cache-control determines how caches should handle requests and responses
-          gcloud storage rsync --delete-unmatched-destination-objects --checksums-only --recursive --cache-control="public, max-age=3600" $GH_PATH/ $DESTINATION_PATH
+      # - name: Upload files to GCS, invalidate caches
+      #   run: |
+      #     # Upload, update GCS objects and set Cache-Control headers
+      #     # -r recursively copy the contents of any directories that match the source path expression
+      #     # --cache-control determines how caches should handle requests and responses
+      #     gcloud storage rsync --delete-unmatched-destination-objects --checksums-only --recursive --cache-control="public, max-age=3600" $GH_PATH/ $DESTINATION_PATH
 
       - name: Log deployment details
         run: |
           echo "Storybook of ${{ env.PACKAGE }} version ${{ env.PACKAGE_VERSION }} was deployed to: $DESTINATION_PATH"
           echo "Artifact storybook-${{ env.PACKAGE }}-v${{ env.MAJOR_MINOR_VERSION }}"
+          echo "GCP_PROJECT: ${{ env.GCP_PROJECT }}"
+          echo "DEPLOYMENT_TARGET_BUCKET: ${{ env.DEPLOYMENT_TARGET_BUCKET }}"
 
