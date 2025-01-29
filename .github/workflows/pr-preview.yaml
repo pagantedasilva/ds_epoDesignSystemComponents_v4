@@ -21,7 +21,7 @@ jobs:
   deploy-preview:
     env:
       # add .map files (source maps) to the storybook build to help with debugging on GH pages
-      DEBUG_ENABLE: true
+      DEBUG_ENABLE: 'source-map'
       
     runs-on: design-system-default
     steps:
