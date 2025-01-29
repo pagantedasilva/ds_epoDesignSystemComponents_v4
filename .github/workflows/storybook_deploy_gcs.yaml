@@ -46,7 +46,7 @@ jobs:
       id-token: write
   
      # can be triggered from the default `develop` branch, to deploy the Storybook of stable package version
-    # if: github.ref == 'refs/heads/develop'
+    if: github.ref == 'refs/heads/develop'
     runs-on: [design-system-default]
 
     steps:
