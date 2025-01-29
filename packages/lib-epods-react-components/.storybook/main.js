@@ -149,7 +149,8 @@ module.exports = {
     };
 
     if (process.env.NODE_ENV === 'production') {
-      // config.devtool = false; // remove source maps
+      // add .map files (source maps) to the build for debugging on GitHub pages and remove from production build for deploy on GCS
+      config.devtool = process.env.DEBUG_ENABLE ?? false;
       config.optimization = {
         ...config.optimization,
         splitChunks: {
