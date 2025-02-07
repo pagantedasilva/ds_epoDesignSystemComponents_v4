@@ -4,13 +4,7 @@ import { FormControl } from '../../Form-control';
 import { Dropdown } from '../../Dropdown';
 import { useState } from 'react';
 import { useStyletron } from '../../../Themes';
-import { TContextMenuItems, TPhaseTypes, TProcedureTypes } from '../types';
-import { PLACEMENT } from 'baseui/popover';
-import { Button } from '../../Button';
-import { MIcon } from '../../Icon';
-import { StatefulPopover } from '../../Popover';
-import { List } from '../../List';
-import { MoreVert } from '@epo/epods-svg-icons/lib/Icons/MoreVert';
+import { TPhaseTypes, TProcedureTypes } from '../types';
 import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
 import { Primary } from '@storybook/addon-docs';
 import { feedbackOverrides, toaster, ToasterContainer } from '../../Feedback';
@@ -101,29 +95,34 @@ export const Callbacks = () => {
   };
 
   return (
-    <div className="d-flex flex-column align-items-center">
-      <ToasterContainer placement={'bottom'} />
-      <div className="d-flex">
-        <FormControl caption="Select the phase" label={<>Phase</>} className="mr-s">
-          <Dropdown
-            className={css({ width: '300px', marginRight: '20px' })}
-            id="epo-dropdown-82728"
-            value={phaseValue}
-            onChange={(params) => setPhaseValue(params.value as any)}
-            options={phaseOptions}
-          />
-        </FormControl>
-        <FormControl caption="Select the application number" label={<>Application number</>}>
-          <Dropdown
-            className={css({ width: '300px' })}
-            id="epo-dropdown-82729"
-            value={appNumberValue}
-            onChange={(params) => setAppNumberValue(params.value as any)}
-            options={getApplicationNumberOptions()}
-          />
-        </FormControl>
+    <div className="d-flex">
+      <div className="d-flex flex-column border rounded p-m">
+        <h2>Select input data</h2>
+        <ToasterContainer placement={'bottom'} />
+        <div className="d-flex">
+          <FormControl caption="Select the phase" label={<>Phase</>} className="mr-s">
+            <Dropdown
+              className={css({ width: '300px', marginRight: '20px' })}
+              id="epo-dropdown-82728"
+              value={phaseValue}
+              onChange={(params) => setPhaseValue(params.value as any)}
+              options={phaseOptions}
+              clearable={false}
+            />
+          </FormControl>
+          <FormControl caption="Select the application number" label={<>Application number</>}>
+            <Dropdown
+              className={css({ width: '300px' })}
+              id="epo-dropdown-82729"
+              value={appNumberValue}
+              onChange={(params) => setAppNumberValue(params.value as any)}
+              options={getApplicationNumberOptions()}
+              clearable={false}
+            />
+          </FormControl>
+        </div>
       </div>
-      <div className="mt-l">
+      <div className="ml-l p-m d-flex justify-content-center align-items-center">
         <ApplicationNumber
           phase={phaseValue[0].id}
           number={appNumberValue[0].number}

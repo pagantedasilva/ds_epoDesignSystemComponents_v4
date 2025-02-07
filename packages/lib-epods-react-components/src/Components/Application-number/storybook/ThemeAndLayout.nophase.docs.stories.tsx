@@ -4,13 +4,7 @@ import { FormControl } from '../../Form-control';
 import { Dropdown } from '../../Dropdown';
 import { useState } from 'react';
 import { useStyletron } from '../../../Themes';
-import { TContextMenuItems, TPhaseTypes, TProcedureTypes } from '../types';
-import { PLACEMENT } from 'baseui/popover';
-import { Button } from '../../Button';
-import { MIcon } from '../../Icon';
-import { StatefulPopover } from '../../Popover';
-import { List } from '../../List';
-import { MoreVert } from '@epo/epods-svg-icons/lib/Icons/MoreVert';
+import { TProcedureTypes } from '../types';
 import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
 import { Primary } from '@storybook/addon-docs';
 
@@ -79,8 +73,9 @@ export const Nophase = () => {
   const [css] = useStyletron();
 
   return (
-    <div className="d-flex flex-column align-items-center">
-      <div className="d-flex">
+    <div className="d-flex">
+      <div className="d-flex flex-column border rounded p-m">
+        <h2>Select input data</h2>
         <FormControl caption="Select the application number" label={<>Application number</>}>
           <Dropdown
             className={css({ width: '300px' })}
@@ -88,10 +83,11 @@ export const Nophase = () => {
             value={appNumberValue}
             onChange={(params) => setAppNumberValue(params.value as any)}
             options={getApplicationNumberOptions()}
+            clearable={false}
           />
         </FormControl>
       </div>
-      <div className="mt-l">
+      <div className="ml-l p-m d-flex justify-content-center align-items-center">
         <ApplicationNumber number={appNumberValue[0].number} procedureType={appNumberValue[0].id} />
       </div>
     </div>

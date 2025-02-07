@@ -93,6 +93,7 @@ export const Basic = () => {
             value={phaseValue}
             onChange={(params) => setPhaseValue(params.value)}
             options={phaseOptions}
+            clearable={false}
           />
         </FormControl>
         <FormControl caption="Select the application number" label={<>Application number</>}>
@@ -102,6 +103,7 @@ export const Basic = () => {
             value={appNumberValue}
             onChange={(params) => setAppNumberValue(params.value)}
             options={getApplicationNumberOptions()}
+            clearable={false}
           />
         </FormControl>
       </div>
@@ -132,6 +134,7 @@ export const ApplicationNumberWithoutPhase = () => {
             value={appNumberValue}
             onChange={(params) => setAppNumberValue(params.value)}
             options={getApplicationNumberOptions()}
+            clearable={false}
           />
         </FormControl>
       </div>
@@ -366,6 +369,7 @@ export const ApplicationNumberWithMenu = () => {
             value={phaseValue}
             onChange={(params) => setPhaseValue(params.value)}
             options={phaseOptions}
+            clearable={false}
           />
         </FormControl>
         <FormControl caption="Select the application number" label={<>Application number</>}>
@@ -375,6 +379,7 @@ export const ApplicationNumberWithMenu = () => {
             value={appNumberValue}
             onChange={(params) => setAppNumberValue(params.value)}
             options={getApplicationNumberOptions()}
+            clearable={false}
           />
         </FormControl>
       </div>
@@ -417,6 +422,7 @@ export const ApplicationNumberCallbacks = () => {
             value={phaseValue}
             onChange={(params) => setPhaseValue(params.value)}
             options={phaseOptions}
+            clearable={false}
           />
         </FormControl>
         <FormControl caption="Select the application number" label={<>Application number</>}>
@@ -426,6 +432,7 @@ export const ApplicationNumberCallbacks = () => {
             value={appNumberValue}
             onChange={(params) => setAppNumberValue(params.value)}
             options={getApplicationNumberOptions()}
+            clearable={false}
           />
         </FormControl>
       </div>
@@ -462,6 +469,7 @@ export const ApplyCustomFormatValueBeforeCopy = () => {
             value={phaseValue}
             onChange={(params) => setPhaseValue(params.value)}
             options={phaseOptions}
+            clearable={false}
           />
         </FormControl>
         <FormControl caption="Select the application number" label={<>Application number</>}>
@@ -471,6 +479,7 @@ export const ApplyCustomFormatValueBeforeCopy = () => {
             value={appNumberValue}
             onChange={(params) => setAppNumberValue(params.value)}
             options={getApplicationNumberOptions()}
+            clearable={false}
           />
         </FormControl>
       </div>
