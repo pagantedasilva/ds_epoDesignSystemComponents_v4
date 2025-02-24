@@ -13,9 +13,10 @@ module.exports = {
     '@storybook/addon-a11y',
     '@storybook/addon-docs',
     '@storybook/addon-essentials',
-    ...(process.env.NODE_ENV === 'development'
-      ? [
-          'storybook-custom-theme-switcher',
+    'storybook-custom-theme-switcher',
+    // ...(process.env.NODE_ENV === 'development'
+      // ? [
+          // 'storybook-custom-theme-switcher',
           // '@storybook/addon-links',
           // '@storybook/addon-viewport',
           // '@whitespace/storybook-addon-html',
@@ -24,8 +25,8 @@ module.exports = {
           // 'storybook-addon-themes',
           // '@storybook/addon-queryparams',
           // 'storybook-addon-designs',
-        ]
-      : []),
+        // ]
+      // : []),
     {
       name: '@storybook/addon-postcss',
       options: {

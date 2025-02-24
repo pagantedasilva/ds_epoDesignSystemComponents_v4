@@ -1,4 +1,4 @@
-[epo-theme='corporate'] :root ::part(epo-paginator-#{$version}),
+[epo-theme='corporate'] ::part(epo-paginator-#{$version}),
 [epo-theme='corporate'] [data-epo='epo-paginator-#{$version}'],
 [epo-theme='corporate'] [data-epo='epo-datatable-#{$version}'] .p-paginator {
   --epods--paginator--rows-dropdown-width: auto;
