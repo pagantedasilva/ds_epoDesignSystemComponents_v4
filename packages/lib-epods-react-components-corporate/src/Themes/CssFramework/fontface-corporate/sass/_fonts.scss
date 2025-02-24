@@ -30,8 +30,8 @@
 
 @include faces($display: fallback, $directory: '~@fontsource/open-sans/files', $weights: 800, $family: 'opensans-bold');
 
-:root,
-:host {
+
+[epo-theme='corporate'] {
   --epods--font-base: var(--epods--font-primary);
   --epods--font-base-semibold: var(--epods--font-primary-semibold);
   --epods--font-base-bold: var(--epods--font-primary-bold);

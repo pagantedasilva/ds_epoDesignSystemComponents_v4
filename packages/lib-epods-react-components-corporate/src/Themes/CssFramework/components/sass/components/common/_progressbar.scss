@@ -1,5 +1,5 @@
 [epo-theme='corporate'] [data-epo='epo-progressbar-#{$version}'],
-[epo-theme='corporate'] :root ::part(epo-progressbar-#{$version}) {
+[epo-theme='corporate'] ::part(epo-progressbar-#{$version}) {
 	--epods--progressbar-size-small-height: 4px;
 	--epods--progressbar-size-large-height: 48px;
 	--epods--progressbar-margin-bottom: var(--epods--space-inset-s);

@@ -1,6 +1,6 @@
 /* Panel */
 [epo-theme='corporate'] [data-epo='epo-panel-#{$version}'],
-[epo-theme='corporate'] :root ::part(epo-panel-#{$version}) {
+[epo-theme='corporate'] ::part(epo-panel-#{$version}) {
 	--epods--panel-padding: var(--epods--space-inset-m);
 	--epods--panel-header-padding-margin-icon: var(--epods--space-inset-s);
 	--epods--panel-header-height: 52px;
