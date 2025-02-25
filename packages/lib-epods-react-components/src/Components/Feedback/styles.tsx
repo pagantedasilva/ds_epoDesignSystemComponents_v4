@@ -134,8 +134,8 @@ export const snackbarBodyStyle: StyleObject = {
 
 export const snackbarLinkStyle: StyleObject = {
   color: 'var(--epods--color-signal-info-icon)',
-  paddingLeft: 'var(--epods--feedback-link-padding)',
-  paddingRight: 'var(--epods--feedback-link-padding)',
+  paddingLeft: 'var(--epods--feedback-link-padding-left)',
+  paddingRight: 'var(--epods--feedback-link-padding-right)',
   fontSize: 'var(--epods--feedback-text-font-size)',
   flexShrink: 0,
 };
