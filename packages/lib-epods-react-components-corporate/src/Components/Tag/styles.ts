@@ -24,7 +24,7 @@ export const getSize = ({ size }: StyleTagProps) => {
     ? {
         fontSize: 'var(--epods--font-size-c6)',
         lineHeight: 'var(--epods--line-height-c6)',
-        height: '20px',
+        height: 'var(--epods--tag-compact-height)',
         paddingRight: 'var(--epods--space-inset-s)',
         paddingLeft: 'var(--epods--space-inset-s)',
         fontFamily: 'var(--epods--font-base-semibold)',
