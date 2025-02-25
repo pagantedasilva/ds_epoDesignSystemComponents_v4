@@ -21,6 +21,18 @@ To see more specifics and the details of the workflow, such as the [workflow ste
 
 This action will create folder inside `pr-preview` on the `gh-pages` branch with the name `pr-<PR_NUMBER>`, this folder will include the files for the static side provided by building storybook. This will publish the storybook with the changes of the specific PR. You will get a comment in the PR once the action finishes successfully and the storybook is deployed to GitHub pages. The comment will contain the link to the deployment that follows the pattern `<BASE_GH_PAGES_URL>/pr-preview/pr-<PR_NUMBER>`.
 
+> [!NOTE]
+> This action builds a storybook for the branch that contains changes in the following files, allocated in the folders:
+```mermaid
+graph LR;
+    packages-->lib-epods-react-components-corporate-->src1["src"]
+    packages-->lib-epods-react-components-->src2["src"]
+    packages-->lib-epods-ckeditor-component-->src3["src"]
+    packages-->lib-epods-ckeditor-build-->src4["src"]
+    packages-->lib-epods-svg-icons-->src5["src"]
+    packages-->lib-epods-product-patterns-->src6["src"] 
+```
+
 | ![pr preview GitHub actions](images/pr-preview.png) |
 | :-------------------------------------------------: |
 |        _Comment from the PR preview action_         |

@@ -81,7 +81,7 @@ interface ISharedOwnProps {
   onClickOutside?: () => void;
 }
 
-type ISharedExternalProps = {}; // External libraries props shared between smart and dummy
+type ISharedExternalProps = {}; // External libraries props shared between smart and dummy 
 
 type ISharedProps = ISharedOwnProps & Omit<React.ComponentProps<'div'>, 'ref'>;
 
