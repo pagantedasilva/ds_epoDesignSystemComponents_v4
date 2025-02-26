@@ -19,14 +19,14 @@ export const Graphical = () => {
           <CardLabel>Photos</CardLabel>
         </div>
         <div className={`position-absolute mr-xs mt-xs d-flex gap-xs ${css({ right: '0', top: '0' })}`}>
-          <Button theme="secondary" iconAfter="zoom_in" aria-label="action_name" onlyIcon shape="pill" size="compact" />
+          <Button theme="secondary" iconAfter="zoom_in" aria-label="action_name" onlyIcon shape="circular" size="small" />
           <Button
             theme="secondary"
             iconAfter="more_horiz"
             aria-label="action_name"
             onlyIcon
-            shape="pill"
-            size="compact"
+            shape="circular"
+            size="small"
           />
         </div>
       </CardImage>

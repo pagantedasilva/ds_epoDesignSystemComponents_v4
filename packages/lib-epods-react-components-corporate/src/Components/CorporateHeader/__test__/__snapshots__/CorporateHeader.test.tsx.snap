@@ -562,6 +562,7 @@ exports[`CorporateHeader component is rendered 1`] = `
               data-theme="minimal"
               overrides="[object Object]"
               part="epo-button-40x"
+              shape="round"
               theme="minimal"
             >
               <div
@@ -702,6 +703,7 @@ exports[`CorporateHeader component is rendered 1`] = `
         data-theme="minimal"
         overrides="[object Object]"
         part="epo-button-40x"
+        shape="round"
         theme="minimal"
       >
         <i
@@ -793,6 +795,7 @@ exports[`CorporateHeader component is rendered 1`] = `
           data-theme="minimal"
           overrides="[object Object]"
           part="epo-button-40x"
+          shape="round"
           theme="minimal"
         >
           <div

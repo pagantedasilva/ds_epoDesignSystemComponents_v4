@@ -21,7 +21,7 @@ export const _EIAFinalists = () => {
             className={`position-absolute mr-m ${css({ right: '0' })}`}
             theme="secondary"
             aria-label="action_name"
-            shape="pill"
+            shape="circular"
             size="compact"
             onlyIcon
             iconBefore={'more_horiz'}

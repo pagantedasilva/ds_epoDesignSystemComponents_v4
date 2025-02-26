@@ -1,4 +1,4 @@
-import { cleanup, render, screen, waitFor } from '@testing-library/react';
+import { cleanup, render, screen, waitFor, waitForElementToBeRemoved } from '@testing-library/react';
 import { axe, toHaveNoViolations } from 'jest-axe';
 import React from 'react';
 
@@ -76,8 +76,9 @@ describe('Feedback component', () => {
     expect(
       screen.getByText('Here is a clear explanation of the message props: autohide duration = 100')
     ).toBeInTheDocument();
-    await waitFor(() => {
-      expect(screen.queryByTestId('epo-feedback')).not.toBeInTheDocument();
-    });
+
+    await waitForElementToBeRemoved(() => screen.queryByTestId('epo-feedback'));
+
+    expect(screen.queryByTestId('epo-feedback')).not.toBeInTheDocument();
   });
 });

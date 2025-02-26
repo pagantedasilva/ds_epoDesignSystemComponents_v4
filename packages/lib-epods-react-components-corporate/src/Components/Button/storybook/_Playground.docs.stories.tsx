@@ -1,5 +1,6 @@
 import React from 'react';
-import { Button, ButtonProps } from '..';
+import { Button } from '..';
+import { ButtonProps } from '../types';
 import { argTypes } from './config/argTypes';
 
 export default {

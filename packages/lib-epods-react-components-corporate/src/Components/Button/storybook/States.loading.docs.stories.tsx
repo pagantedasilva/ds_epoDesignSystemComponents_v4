@@ -22,7 +22,11 @@ export const Loading = () => {
 
   return (
     <>
-      <Button className="mr-m mb-m" startEnhancer={() => <Spinner theme="inherit" />} text="loading..." />
+      <Button
+        className="mr-m mb-m"
+        startEnhancer={() => <Spinner className="mr-xxs" theme="inherit" />}
+        text="Loading..."
+      />
       <Button className="mr-m mb-m" isLoading={started} onClick={() => setStart(true)}>
         Start
       </Button>

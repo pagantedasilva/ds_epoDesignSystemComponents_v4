@@ -27,7 +27,7 @@ export const NavigationUtilitiesListComponent = forwardRef<HTMLDivElement, Utili
                 <Button
                   key={`utilities_list_button_${item.name}`}
                   aria-label={`${item.label} button`}
-                  shape="round"
+                  shape="rounded"
                   theme="minimal-inverted"
                   onClick={() => {
                     if (item.name !== selectedUtility) {
