@@ -83,15 +83,17 @@ export const Basic = () => {
   const [css] = useStyletron();
 
   return (
-    <div className="d-flex flex-column align-items-center">
-      <div className="d-flex">
+    <div className="d-flex">
+      <div className="d-flex flex-column border rounded p-m">
+        <h2>Select input data</h2>
         <FormControl caption="Select the phase" label={<>Phase</>} className="mr-s">
           <Dropdown
-            className={css({ width: '350px', marginRight: '20px' })}
+            className={css({ width: '300px' })}
             id="epo-dropdown-82728"
             value={phaseValue}
             onChange={(params) => setPhaseValue(params.value)}
             options={phaseOptions}
+            clearable={false}
           />
         </FormControl>
         <FormControl caption="Select the application number" label={<>Application number</>}>
@@ -101,10 +103,11 @@ export const Basic = () => {
             value={appNumberValue}
             onChange={(params) => setAppNumberValue(params.value)}
             options={getApplicationNumberOptions()}
+            clearable={false}
           />
         </FormControl>
       </div>
-      <div className="mt-l">
+      <div className="ml-l p-m d-flex justify-content-center align-items-center">
         <ApplicationNumber
           phase={phaseValue[0].id}
           number={appNumberValue[0].number}
@@ -122,8 +125,9 @@ export const ApplicationNumberWithoutPhase = () => {
   const [css] = useStyletron();
 
   return (
-    <div className="d-flex flex-column align-items-center">
-      <div className="d-flex">
+    <div className="d-flex">
+      <div className="d-flex flex-column border rounded p-m">
+        <h2>Select input data</h2>
         <FormControl caption="Select the application number" label={<>Application number</>}>
           <Dropdown
             className={css({ width: '300px' })}
@@ -131,10 +135,11 @@ export const ApplicationNumberWithoutPhase = () => {
             value={appNumberValue}
             onChange={(params) => setAppNumberValue(params.value)}
             options={getApplicationNumberOptions()}
+            clearable={false}
           />
         </FormControl>
       </div>
-      <div className="mt-l">
+      <div className="ml-l p-m d-flex justify-content-center align-items-center">
         <ApplicationNumber number={appNumberValue[0].number} procedureType={appNumberValue[0].id} />
       </div>
     </div>
@@ -151,8 +156,9 @@ export const DisplayDossierNumber = () => {
   const [css] = useStyletron();
 
   return (
-    <div className="d-flex flex-column align-items-center">
-      <div className="d-flex">
+    <div className="d-flex">
+      <div className="d-flex flex-column border rounded p-m">
+        <h2>Select input data</h2>
         <FormControl caption="Select the phase" label={<>Phase</>} className="mr-s">
           <Dropdown
             className={css({ width: '300px', marginRight: '20px' })}
@@ -160,6 +166,7 @@ export const DisplayDossierNumber = () => {
             value={phaseValue}
             onChange={(params) => setPhaseValue(params.value)}
             options={phaseOptions}
+            clearable={false}
           />
         </FormControl>
         <FormControl caption="Select the application number" label={<>Application number</>}>
@@ -169,10 +176,11 @@ export const DisplayDossierNumber = () => {
             value={appNumberValue}
             onChange={(params) => setAppNumberValue(params.value)}
             options={getApplicationNumberOptions()}
+            clearable={false}
           />
         </FormControl>
       </div>
-      <div className="mt-l">
+      <div className="ml-l p-m d-flex justify-content-center align-items-center">
         <ApplicationNumber
           phase={phaseValue[0].id}
           number={appNumberValue[0].number}
@@ -334,8 +342,9 @@ export const Menu = () => {
   const publicationNumber = 'WO 2004/092 418';
 
   return (
-    <div className="d-flex flex-column align-items-center">
-      <div className="d-flex">
+    <div className="d-flex">
+      <div className="d-flex flex-column border rounded p-m">
+        <h2>Select input data</h2>
         <FormControl caption="Select the phase" label={<>Phase</>} className="mr-s">
           <Dropdown
             className={css({ width: '300px', marginRight: '20px' })}
@@ -343,6 +352,7 @@ export const Menu = () => {
             value={phaseValue}
             onChange={(params) => setPhaseValue(params.value as any)}
             options={phaseOptions}
+            clearable={false}
           />
         </FormControl>
         <FormControl caption="Select the application number" label={<>Application number</>}>
@@ -352,10 +362,11 @@ export const Menu = () => {
             value={appNumberValue}
             onChange={(params) => setAppNumberValue(params.value as any)}
             options={getApplicationNumberOptions()}
+            clearable={false}
           />
         </FormControl>
       </div>
-      <div className="mt-l">
+      <div className="ml-l p-m d-flex justify-content-center align-items-center">
         <ApplicationNumber
           phase={phaseValue[0].id}
           number={appNumberValue[0].number}
@@ -388,8 +399,9 @@ export const ApplicationNumberCallbacks = () => {
   const [css] = useStyletron();
 
   return (
-    <div className="d-flex flex-column align-items-center">
-      <div className="d-flex">
+    <div className="d-flex">
+      <div className="d-flex flex-column border rounded p-m">
+        <h2>Select input data</h2>
         <FormControl caption="Select the phase" label={<>Phase</>} className="mr-s">
           <Dropdown
             className={css({ width: '300px', marginRight: '20px' })}
@@ -397,6 +409,7 @@ export const ApplicationNumberCallbacks = () => {
             value={phaseValue}
             onChange={(params) => setPhaseValue(params.value)}
             options={phaseOptions}
+            clearable={false}
           />
         </FormControl>
         <FormControl caption="Select the application number" label={<>Application number</>}>
@@ -406,10 +419,11 @@ export const ApplicationNumberCallbacks = () => {
             value={appNumberValue}
             onChange={(params) => setAppNumberValue(params.value)}
             options={getApplicationNumberOptions()}
+            clearable={false}
           />
         </FormControl>
       </div>
-      <div className="mt-l">
+      <div className="ml-l p-m d-flex justify-content-center align-items-center">
         <ApplicationNumber
           phase={phaseValue[0].id}
           number={appNumberValue[0].number}
@@ -433,8 +447,9 @@ export const ApplyCustomFormatValueBeforeCopy = () => {
   const [css] = useStyletron();
 
   return (
-    <div className="d-flex flex-column align-items-center">
-      <div className="d-flex">
+    <div className="d-flex">
+      <div className="d-flex flex-column border rounded p-m">
+        <h2>Select input data</h2>
         <FormControl caption="Select the phase" label={<>Phase</>} className="mr-s">
           <Dropdown
             className={css({ width: '300px', marginRight: '20px' })}
@@ -442,6 +457,7 @@ export const ApplyCustomFormatValueBeforeCopy = () => {
             value={phaseValue}
             onChange={(params) => setPhaseValue(params.value)}
             options={phaseOptions}
+            clearable={false}
           />
         </FormControl>
         <FormControl caption="Select the application number" label={<>Application number</>}>
@@ -451,10 +467,11 @@ export const ApplyCustomFormatValueBeforeCopy = () => {
             value={appNumberValue}
             onChange={(params) => setAppNumberValue(params.value)}
             options={getApplicationNumberOptions()}
+            clearable={false}
           />
         </FormControl>
       </div>
-      <div className="mt-l">
+      <div className="ml-l p-m d-flex justify-content-center align-items-center">
         <ApplicationNumber
           phase={phaseValue[0].id}
           number={appNumberValue[0].number}
@@ -480,8 +497,9 @@ export const DisplayDossierNumberAndPublicationNumber = () => {
   const [css] = useStyletron();
 
   return (
-    <div className="d-flex flex-column align-items-center">
-      <div className="d-flex">
+    <div className="d-flex">
+      <div className="d-flex flex-column border rounded p-m">
+        <h2>Select input data</h2>
         <FormControl caption="Select the phase" label={<>Phase</>} className="mr-s">
           <Dropdown
             className={css({ width: '300px', marginRight: '20px' })}
@@ -489,6 +507,7 @@ export const DisplayDossierNumberAndPublicationNumber = () => {
             value={phaseValue}
             onChange={(params) => setPhaseValue(params.value)}
             options={phaseOptions}
+            clearable={false}
           />
         </FormControl>
         <FormControl caption="Select the application number" label={<>Application number</>}>
@@ -498,10 +517,11 @@ export const DisplayDossierNumberAndPublicationNumber = () => {
             value={appNumberValue}
             onChange={(params) => setAppNumberValue(params.value)}
             options={getApplicationNumberOptions()}
+            clearable={false}
           />
         </FormControl>
       </div>
-      <div className="mt-l">
+      <div className="ml-l p-m d-flex justify-content-center align-items-center">
         <ApplicationNumber
           phase={phaseValue[0].id}
           number={appNumberValue[0].number}
@@ -526,8 +546,9 @@ export const DisplayOnlyPublicationNumber = () => {
   const [css] = useStyletron();
 
   return (
-    <div className="d-flex flex-column align-items-center">
-      <div className="d-flex">
+    <div className="d-flex">
+      <div className="d-flex flex-column border rounded p-m">
+        <h2>Select input data</h2>
         <FormControl caption="Select the phase" label={<>Phase</>} className="mr-s">
           <Dropdown
             className={css({ width: '300px', marginRight: '20px' })}
@@ -535,6 +556,7 @@ export const DisplayOnlyPublicationNumber = () => {
             value={phaseValue}
             onChange={(params) => setPhaseValue(params.value)}
             options={phaseOptions}
+            clearable={false}
           />
         </FormControl>
         <FormControl caption="Select the application number" label={<>Application number</>}>
@@ -544,10 +566,11 @@ export const DisplayOnlyPublicationNumber = () => {
             value={appNumberValue}
             onChange={(params) => setAppNumberValue(params.value)}
             options={getApplicationNumberOptions()}
+            clearable={false}
           />
         </FormControl>
       </div>
-      <div className="mt-l">
+      <div className="ml-l p-m d-flex justify-content-center align-items-center">
         <ApplicationNumber
           phase={phaseValue[0].id}
           number={appNumberValue[0].number}

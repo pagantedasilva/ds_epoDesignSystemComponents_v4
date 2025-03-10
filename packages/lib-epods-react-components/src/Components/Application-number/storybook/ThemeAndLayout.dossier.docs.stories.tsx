@@ -76,8 +76,9 @@ export const Dossier = () => {
   const [css] = useStyletron();
 
   return (
-    <div className="d-flex flex-column align-items-center">
-      <div className="d-flex">
+    <div className="d-flex">
+      <div className="d-flex flex-column border rounded p-m">
+        <h2>Select input data</h2>
         <FormControl caption="Select the phase" label={<>Phase</>} className="mr-s">
           <Dropdown
             className={css({ width: '300px', marginRight: '20px' })}
@@ -85,6 +86,7 @@ export const Dossier = () => {
             value={phaseValue}
             onChange={(params) => setPhaseValue(params.value as any)}
             options={phaseOptions}
+            clearable={false}
           />
         </FormControl>
         <FormControl caption="Select the application number" label={<>Application number</>}>
@@ -94,10 +96,11 @@ export const Dossier = () => {
             value={appNumberValue}
             onChange={(params) => setAppNumberValue(params.value as any)}
             options={getApplicationNumberOptions()}
+            clearable={false}
           />
         </FormControl>
       </div>
-      <div className="mt-l">
+      <div className="ml-l p-m d-flex justify-content-center align-items-center">
         <ApplicationNumber
           phase={phaseValue[0].id}
           number={appNumberValue[0].number}
