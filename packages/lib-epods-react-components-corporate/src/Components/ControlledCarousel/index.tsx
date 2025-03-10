@@ -73,7 +73,7 @@ export const ControlledCarousel: React.FC<ControlledCarouselProps> = ({
       <div className={`position-relative ${css(primeCarouselStyles)}`}>
         <Button
           theme="inverted"
-          shape="pill"
+          shape="circular"
           onlyIcon
           size="large"
           style={{ position: 'absolute', top: '40%', left: '10px', zIndex: '2' }}
@@ -82,7 +82,7 @@ export const ControlledCarousel: React.FC<ControlledCarouselProps> = ({
         ></Button>
         <Button
           theme="inverted"
-          shape="pill"
+          shape="circular"
           onlyIcon
           size="large"
           style={{ position: 'absolute', top: '40%', right: '10px', zIndex: '2' }}

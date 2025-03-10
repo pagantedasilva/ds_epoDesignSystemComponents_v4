@@ -24,6 +24,14 @@ export const argTypes = {
     type: 'select',
     options: ['horizontal', 'vertical'],
   },
+  allowResize: {
+    description: 'Enable resizing functionality in the Splitter.',
+    table: {
+      category: 'behavior',
+      defaultValue: { summary: 'true' },
+    },
+    type: 'boolean',
+  },
   stateKey: {
     description: 'Storage identifier of a stateful Splitter.',
     table: {

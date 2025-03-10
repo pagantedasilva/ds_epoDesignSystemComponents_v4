@@ -290,7 +290,7 @@ export const ListItem = ({
                 aria-hidden="true"
                 iconBefore={action.icon}
                 className="force-square-height-based"
-                shape="pill"
+                shape="circular"
                 theme="secondary"
               />
             ))}

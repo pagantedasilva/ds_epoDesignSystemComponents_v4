@@ -1,7 +1,7 @@
 import { cleanup, render, screen, fireEvent } from '@testing-library/react';
 import React from 'react';
 import { axe, toHaveNoViolations } from 'jest-axe';
-import { Splitter } from '../index';
+import { Splitter, SplitterPanel } from '../index';
 import { wrappedWithTheme } from '../../../Utilities/test/test-utils';
 
 describe('Splitter component', () => {
@@ -16,8 +16,12 @@ describe('Splitter component', () => {
   testCases.forEach(({ layout, className, style, layoutName }) => {
     const SplitterWithTheme = wrappedWithTheme(
       <Splitter data-testid="epo-splitter" layout={layout as any} style={style}>
-        <div>Panel 1</div>
-        <div>Panel 2</div>
+        <SplitterPanel>
+          <div>Panel 1</div>
+        </SplitterPanel>
+        <SplitterPanel>
+          <div>Panel 2</div>
+        </SplitterPanel>
       </Splitter>
     );
 
@@ -41,8 +45,12 @@ describe('Splitter component', () => {
   it('toggles the resizing class on resize event', () => {
     const HorizontalSplitterWithTheme = wrappedWithTheme(
       <Splitter data-testid="epo-splitter" style={{ width: '500px' }}>
-        <div>Panel 1</div>
-        <div>Panel 2</div>
+        <SplitterPanel>
+          <div>Panel 1</div>
+        </SplitterPanel>
+        <SplitterPanel>
+          <div>Panel 2</div>
+        </SplitterPanel>
       </Splitter>
     );
     render(<HorizontalSplitterWithTheme />);
@@ -60,8 +68,12 @@ describe('Splitter component', () => {
     const doubleClickHandlerMock = jest.fn();
     const SplitterDoubleClick = wrappedWithTheme(
       <Splitter onGutterDoubleClick={doubleClickHandlerMock} data-testid="epo-splitter">
-        <div>Panel 1</div>
-        <div>Panel 2</div>
+        <SplitterPanel>
+          <div>Panel 1</div>
+        </SplitterPanel>
+        <SplitterPanel>
+          <div>Panel 2</div>
+        </SplitterPanel>
       </Splitter>
     );
     render(<SplitterDoubleClick />);
@@ -72,5 +84,22 @@ describe('Splitter component', () => {
     fireEvent.doubleClick(gutter);
 
     expect(doubleClickHandlerMock).toHaveBeenCalled();
+  });
+
+  it('sets the size for the splitter panel', () => {
+    const SplitterWithSizes = wrappedWithTheme(
+      <Splitter>
+        <SplitterPanel size={20}>Panel 1</SplitterPanel>
+        <SplitterPanel size={80}>Panel 2</SplitterPanel>
+      </Splitter>
+    );
+
+    render(<SplitterWithSizes />);
+
+    const firstPanel = screen.getByText('Panel 1');
+    const secondPanel = screen.getByText('Panel 2');
+
+    expect(firstPanel).toHaveStyle({ 'flex-basis': 'calc(20% - 4px)' });
+    expect(secondPanel).toHaveStyle({ 'flex-basis': 'calc(80% - 4px)' });
   });
 });

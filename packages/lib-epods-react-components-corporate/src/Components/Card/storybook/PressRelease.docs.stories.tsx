@@ -21,8 +21,8 @@ export const PressRelease = () => {
             className={`position-absolute mr-m ${css({ right: '0' })}`}
             theme="secondary"
             aria-label="action_name"
-            shape="pill"
-            size="compact"
+            shape="circular"
+            size="small"
             onlyIcon
             iconBefore={'more_horiz'}
           />

@@ -14,10 +14,12 @@ describe('SocialMediaIcons', () => {
 
   it('renders the correct icon based on the variant prop', () => {
     const variants: SoMeIconsVariant[] = ['Facebook', 'Twitter', 'LinkedIn', 'Youtube', 'TikTok', 'Instagram'];
+    const getExpectedViewBox = (variant: SoMeIconsVariant) => (variant === 'Twitter' ? '0 0 34 34' : '0 0 32 32');
+
     variants.forEach((mediaVariant) => {
       const { container } = renderComponent({ variant: mediaVariant });
       expect(container.querySelector('svg')).toBeInTheDocument();
-      expect(container.querySelector('svg')).toHaveAttribute('viewBox', '0 0 32 32');
+      expect(container.querySelector('svg')).toHaveAttribute('viewBox', getExpectedViewBox(mediaVariant));
     });
   });
 

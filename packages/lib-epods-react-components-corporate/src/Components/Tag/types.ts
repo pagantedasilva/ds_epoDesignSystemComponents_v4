@@ -25,3 +25,5 @@ export interface TagPropsBase {
   onKeyDown?: (event: Event) => any;
   startEnhancer?: () => React.ReactNode;
 }
+
+export interface StyleTagProps extends Pick<TagPropsBase, 'size' | 'theme' | 'outline'> {}

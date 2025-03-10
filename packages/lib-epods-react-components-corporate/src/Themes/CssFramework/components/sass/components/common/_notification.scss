@@ -1,6 +1,6 @@
 /* Notification */
 [epo-theme='corporate'] [data-epo='epo-notification-#{$version}'],
-[epo-theme='corporate'] :root ::part(epo-notification-#{$version}) {
+[epo-theme='corporate'] ::part(epo-notification-#{$version}) {
 	--epods--notification-body-padding-top: var(--epods--space-inset-m);
 	--epods--notification-body-padding-bottom: var(--epods--space-inset-m);
 	--epods--notification-body-padding-top-onlyText: 8px;

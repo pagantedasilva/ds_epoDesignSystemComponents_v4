@@ -1,6 +1,6 @@
 /* Link */
 [epo-theme='corporate'] [data-epo='epo-link-#{$version}'],
-[epo-theme='corporate'] :root ::part(epo-link-#{$version}) {
+[epo-theme='corporate'] ::part(epo-link-#{$version}) {
   --epods--link-text: var(--epods--color-text-primary-action);
   --epods--link-visited: var(--epods--color-link-text-visited);
   --epods--link-hover: var(--epods--color-link-text-hover);

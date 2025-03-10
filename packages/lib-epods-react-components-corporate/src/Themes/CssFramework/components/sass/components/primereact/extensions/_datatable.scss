@@ -12,7 +12,7 @@
     }
   }
 }
-[epo-theme='corporate'] :root ::part(epo-datatable-#{$version}),
+[epo-theme='corporate'] ::part(epo-datatable-#{$version}),
 [epo-theme='corporate'] [data-epo='epo-datatable-#{$version}'] {
   --epods--datatable--rows-dropdown-width: auto;
   --epods--color-border: var(--epods--color-corporate-grey-500);

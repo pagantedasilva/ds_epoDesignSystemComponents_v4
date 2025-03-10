@@ -8,6 +8,10 @@ export interface ISharedOwnProps {
    * A callback function triggered on a gutter double-click event.
    */
   onGutterDoubleClick?: React.MouseEventHandler<HTMLElement>;
+  /**
+   * Allow or disallow the SplitterPanels to be resized.
+   */
+  allowResize?: boolean;
 }
 
 export type ISharedExternalProps = SplitterProps;

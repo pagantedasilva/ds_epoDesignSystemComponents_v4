@@ -1,5 +1,5 @@
 // /* Footer */
-[epo-theme='corporate'] :root ::part(epo-footer-#{$version}),
+[epo-theme='corporate'] ::part(epo-footer-#{$version}),
 [epo-theme='corporate'] [data-epo='epo-footer-#{$version}'] {
   --epods--color-text-primary-action: var(--epods--color-corporate-cool-grey-78);
   --epods--link-hover: var(--epods--color-corporate-cool-grey-78);

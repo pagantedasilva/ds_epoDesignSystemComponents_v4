@@ -1,8 +1,7 @@
-import { CustomButtonProps } from '../CustomButton/types';
-import { buttonStyles } from './styles';
+import { buttonKinds, buttonStyles } from './styles';
 import { ButtonProps } from './types';
 
-export const overrides = (props: ButtonProps | CustomButtonProps) => {
+export const overrides = (props: ButtonProps) => {
   const _buttonStyles = buttonStyles(props);
 
   return {
@@ -11,6 +10,7 @@ export const overrides = (props: ButtonProps | CustomButtonProps) => {
         ..._buttonStyles.onlyIconsWidth,
         ..._buttonStyles.roundedIconButton,
         justifyContent: 'center',
+        ...buttonKinds(props),
       },
     },
   };
