@@ -8,13 +8,6 @@ on:
       - reopened
       - synchronize
       - closed
-    paths:
-      - 'packages/lib-epods-react-components-corporate/src/**'
-      - 'packages/lib-epods-react-components/src/**'
-      - 'packages/lib-epods-ckeditor-component/src/**'
-      - 'packages/lib-epods-ckeditor-build/src/**'
-      - 'packages/lib-epods-svg-icons/src/**'
-      - 'packages/lib-epods-product-patterns/src/**'
 
 # Sets permissions of the GITHUB_TOKEN to allow deployment to GitHub Pages
 permissions: write-all
