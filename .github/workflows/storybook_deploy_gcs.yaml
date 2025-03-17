@@ -35,11 +35,11 @@ jobs:
   build_deploy_gcs:
     env:
       GH_PATH: 'dist'
-      GCP_PROJECT: ${{ github.event.inputs.type_of_env == 'true' && 'p-epo-designsystem-prj-cd4a' || 'np-epo-designsystem-prj-7f35' }}
-      GCP_WORKLOAD_PROVIDER: ${{ github.event.inputs.type_of_env == 'true' && 'projects/972490048994/locations/global/workloadIdentityPools/epo-systems/providers/github-enterprise' || 'projects/375841398616/locations/global/workloadIdentityPools/epo-systems/providers/github-enterprise' }}
-      GCP_SERVICE_ACCOUNT: ${{ github.event.inputs.type_of_env == 'true' && 'p-epo-sac-gha@p-epo-designsystem-prj-cd4a.iam.gserviceaccount.com' || 'np-epo-sac-gcs-uploader@np-epo-designsystem-prj-7f35.iam.gserviceaccount.com' }}
-      DEPLOYMENT_TARGET_BUCKET: ${{ github.event.inputs.type_of_env == 'true' && 'gs://p-epo-designsystem-eu-gcs-main' || 'gs://np-epo-designsystem-euwe3-gcs-main' }}
-      # BASE_URL: ${{ github.event.inputs.type_of_env == "true" && "designsystem.apps.epo.org" || "design-system.apps-staging.epo.org" }}
+      GCP_PROJECT: ${{ github.event.inputs.type_of_env == 'true' && 'p-epo-doctools-prj-1a7a' || 'np-epo-doctools-prj-ac80' }}
+      GCP_WORKLOAD_PROVIDER: ${{ github.event.inputs.type_of_env == 'true' && 'projects/953726742877/locations/global/workloadIdentityPools/epo-systems/providers/github-enterprise' || 'projects/184350723091/locations/global/workloadIdentityPools/epo-systems/providers/github-enterprise' }}
+      GCP_SERVICE_ACCOUNT: ${{ github.event.inputs.type_of_env == 'true' && 'p-epo-sac-designsystemgha@p-epo-doctools-prj-1a7a.iam.gserviceaccount.com' || 'np-epo-sac-designsystemgha@np-epo-doctools-prj-ac80.iam.gserviceaccount.com' }}
+      DEPLOYMENT_TARGET_BUCKET: ${{ github.event.inputs.type_of_env == 'true' && 'gs://p-epo-doctools-eu-gcs-designsystem' || 'gs://np-epo-doctools-euwe3-gcs-designsystem' }}
+      # BASE_URL: ${{ github.event.inputs.type_of_env == 'true' && 'designsystem.apps.epo.org' || 'designsystem.apps-staging.epo.org' }}
 
     permissions:
       contents: read
@@ -132,7 +132,8 @@ jobs:
           DESTINATION_PATH="${{ env.DEPLOYMENT_TARGET_BUCKET }}/storybook/${{ env.DEPLOYMENT_TARGET_FOLDER }}/${{ env.MAJOR_MINOR_VERSION }}"
           echo "DESTINATION_PATH=$DESTINATION_PATH" >> $GITHUB_ENV
 
-      - uses: google-github-actions/auth@v2
+      - name: Authenticate to Google Cloud
+        uses: google-github-actions/auth@v2
         id: google-auth
         with:
           workload_identity_provider: ${{ env.GCP_WORKLOAD_PROVIDER }}
