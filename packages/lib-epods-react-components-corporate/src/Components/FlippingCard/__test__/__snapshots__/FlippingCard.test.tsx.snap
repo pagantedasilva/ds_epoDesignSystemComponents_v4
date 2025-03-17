@@ -47,7 +47,7 @@ exports[`FlippigCard component is rendered 1`] = `
       class=" epo_ao epo_aj epo_ak epo_ap epo_db epo_dc epo_al epo_dd epo_de epo_df epo_dg epo_dh"
     >
       <button
-        class="epo_ao epo_di epo_dj epo_b8 epo_b9 epo_au epo_at epo_dk epo_dl epo_dm epo_dn epo_be epo_bf epo_bg epo_bh epo_bi epo_bj epo_bk epo_bl epo_bm epo_bn epo_bo epo_bp epo_bq epo_do epo_dp epo_bt epo_bu epo_bv epo_bw epo_dq epo_by epo_bz epo_c0 epo_c1 epo_c2 epo_c3 epo_c4 epo_c5 epo_c6 epo_c7 epo_c8 epo_c9 epo_ca epo_cb epo_cc epo_cd epo_dr epo_ds epo_dt epo_ch epo_ci epo_du epo_dv epo_cl epo_cm epo_ai epo_cn epo_co epo_cp epo_dw epo_cr epo_cs epo_ct epo_cu epo_cv epo_cw epo_cx epo_cy epo_dx epo_d0"
+        class="epo_ao epo_di epo_dj epo_b8 epo_b9 epo_au epo_at epo_dk epo_dl epo_dm epo_dn epo_be epo_bf epo_bg epo_bh epo_bi epo_bj epo_bk epo_bl epo_bm epo_bn epo_bo epo_bp epo_bq epo_do epo_dp epo_bt epo_bu epo_bv epo_bw epo_dq epo_by epo_bz epo_c0 epo_c1 epo_c2 epo_c3 epo_c4 epo_c5 epo_c6 epo_c7 epo_c8 epo_c9 epo_ca epo_cb epo_cc epo_cd epo_dr epo_ds epo_dt epo_ch epo_du epo_dv epo_dw epo_cl epo_cm epo_ai epo_cn epo_co epo_cp epo_dx epo_cr epo_cs epo_ct epo_cu epo_cv epo_cw epo_cx epo_cy epo_dy epo_d0"
         data-baseweb="button"
         data-epo="epo-button-40x"
         data-size="default"
@@ -75,14 +75,14 @@ exports[`FlippigCard component is rendered 1`] = `
       </p>
       <button
         aria-label="More information"
-        class="mt-m2 epo_b8 epo_b9 epo_au epo_at epo_dy epo_dz epo_e0 epo_e1 epo_be epo_bf epo_bg epo_bh epo_bi epo_bj epo_bk epo_bl epo_bm epo_bn epo_bo epo_bp epo_e2 epo_e3 epo_e4 epo_by epo_bz epo_c0 epo_c1 epo_c2 epo_e5 epo_c4 epo_e6 epo_e7 epo_e8 epo_e9 epo_ea epo_eb epo_ec epo_ed epo_ee epo_ef epo_eg epo_eh epo_ei epo_ej epo_ch epo_ek epo_el epo_em epo_en epo_cm epo_ai epo_eo epo_co epo_ep epo_eq epo_cr epo_cs epo_ct epo_cu epo_er epo_es epo_et epo_eu epo_ev epo_ew epo_cx epo_cy epo_ex"
+        class="mt-m2 epo_b8 epo_b9 epo_au epo_at epo_dz epo_e0 epo_e1 epo_e2 epo_be epo_bf epo_bg epo_bh epo_bi epo_bj epo_bk epo_bl epo_bm epo_bn epo_bo epo_bp epo_e3 epo_e4 epo_e5 epo_by epo_bz epo_c0 epo_c1 epo_c2 epo_e6 epo_c4 epo_e7 epo_e8 epo_e9 epo_ea epo_eb epo_ec epo_ed epo_ee epo_ef epo_eg epo_eh epo_ei epo_ej epo_ek epo_ch epo_el epo_em epo_en epo_eo epo_cm epo_ai epo_ep epo_co epo_eq epo_er epo_cr epo_cs epo_ct epo_cu epo_es epo_et epo_eu epo_ev epo_ew epo_ex epo_cx epo_cy epo_ey"
         data-baseweb="button"
         data-epo="epo-button-40x"
         data-size="compact"
         part="epo-button-40x"
       >
         <div
-          class="epo_ar epo_ey epo_d1"
+          class="epo_ar epo_ez epo_d1"
         >
           <i
             aria-hidden="false"

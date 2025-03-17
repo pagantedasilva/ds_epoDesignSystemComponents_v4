@@ -47,7 +47,6 @@ exports[`Card component is rendered with thumbnail 1`] = `
       data-theme="secondary"
       overrides="[object Object]"
       part="epo-button-40x"
-      shape="round"
       theme="secondary"
     >
       <span

@@ -2,46 +2,51 @@
 [epo-theme='corporate'] .epo-upload-#{$version},
 [epo-theme='corporate'] ::part(epo-button-#{$version}),
 [epo-theme='corporate'] ::part(epo-upload-#{$version}) {
-  --epods--button-font-family-weight: var(--epods--font-base-semibold);
 
-  --epods--button-large-vertical-padding: var(--epods--space-inset-m);
-  --epods--button-default-vertical-padding: var(--epods--space-inset-s);
-  --epods--button-compact-vertical-padding: var(--epods--space-inset-s);
-  --epods--button-mini-vertical-padding: var(--epods--space-inset-s);
+	--epods--button-font-family-weight: var(--epoda--font-base-semibold);
 
-  --epods--button-large-horizontal-padding: 22px;
-  --epods--button-default-horizontal-padding: var(--epods--space-inset-s3);
-  --epods--button-compact-horizontal-padding: var(--epods--space-inset-s3);
-  --epods--button-mini-horizontal-padding: var(--epods--space-inset-xs);
+	--epods--button-large-vertical-padding: var(--epods--space-inset-m);
+	--epods--button-default-vertical-padding: var(--epods--space-inset-s);
+	--epods--button-compact-vertical-padding: var(--epods--space-inset-s);
+	--epods--button-mini-vertical-padding: var(--epods--space-inset-s);
 
-  --epods--button-large-height: 52px;
-  --epods--button-default-height: 36px;
-  --epods--button-compact-height: 32px;
-  --epods--button-mini-height: 20px;
+	--epods--button-large-horizontal-padding: var(--epods--space-inset-m1);
+	--epods--button-default-horizontal-padding: var(--epods--space-inset-s3);
+	--epods--button-compact-horizontal-padding: var(--epods--space-inset-s3);
+	--epods--button-mini-horizontal-padding: var(--epods--space-inset-xs);
 
-  --epods--button-onlyicon-large-width: 52px;
-  --epods--button-onlyicon-default-width: 36px;
-  --epods--button-onlyicon-compact-width: 32px;
-  --epods--button-onlyicon-mini-width: 20px;
+	--epods--button-large-height: 52px;
+	--epods--button-default-height: 36px;
+	--epods--button-compact-height: 32px;
+	--epods--button-mini-height: 20px;
 
-  --epods--button-large-icon-margin: var(--epods--space-inset-xs2);
-  --epods--button-default-icon-margin: var(--epods--space-inset-xs2);
-  --epods--button-compact-icon-margin: var(--epods--space-inset-xxxs);
-  --epods--button-mini-icon-margin: var(--epods--space-inset-xs2);
+	--epods--button-onlyicon-large-width: 52px;
+	--epods--button-onlyicon-default-width: 36px;
+	--epods--button-onlyicon-compact-width: 32px;
+	--epods--button-onlyicon-mini-width: 20px;
 
-  --epods--button-large-font-size: var(--epods--font-size-p);
-  --epods--button-default-font-size: var(--epods--font-size-h6);
-  --epods--button-compact-font-size: var(--epods--font-size-p);
-  --epods--button-mini-font-size: var(--epods--font-size-p);
+	--epods--button-large-icon-margin: var(--epods--space-inset-xs2);
+	--epods--button-default-icon-margin: var(--epods--space-inset-xs2);
+	--epods--button-compact-icon-margin: var(--epods--space-inset-xxxs);
+	--epods--button-mini-icon-margin: var(--epods--space-inset-xs2);
 
-  --epods--button-large-line-height: var(--epods--line-height-p);
-  --epods--button-default-line-height: var(--epods--line-height-p);
-  --epods--button-compact-line-height: var(--epods--line-height-p);
-  --epods--button-mini-line-height: var(--epods--line-height-p);
+	--epods--button-large-font-size: var(--epods--font-size-p);
+	--epods--button-default-font-size: var(--epods--font-size-p);
+	--epods--button-compact-font-size: var(--epods--font-size-p);
+	--epods--button-mini-font-size: var(--epods--font-size-p);
 
-  --epods--button-large-icon-size: var(--epods--icon-medium);
-  --epods--button-default-icon-size: var(--epods--icon-small);
+	--epods--button-large-line-height: var(--epods--line-height-p);
+	--epods--button-default-line-height: var(--epods--line-height-p);
+	--epods--button-compact-line-height: var(--epods--line-height-p);
+	--epods--button-mini-line-height: var(--epods--line-height-p);
+
+	--epods--button-large-icon-size: var(--epods--icon-medium);
+	--epods--button-default-icon-size: var(--epods--icon-small);
 }
+
+
+
+
 /**
 * BUTTONS ---NEW---
 */
@@ -49,49 +54,56 @@
 [epo-theme='corporate'] .epo-upload-#{$version},
 [epo-theme='corporate'] ::part(epo-button-#{$version}),
 [epo-theme='corporate'] ::part(epo-upload-#{$version}) {
-  /* --epods--font-base: var(--epods--font-primary);
+
+
+	/* --epods--font-base: var(--epods--font-primary);
 	--epods--font-base-semibold: var(--epods--font-primary-semibold);
 	--epods--font-base-bold: var(--epods--font-primary-bold); */
 
-  --epods--button-primary-border-width: 0px;
-  --epods--button-secondary-border-width: 0px;
-  --epods--button-tertiary-border-width: 0px;
-  --epods--button-toggle-border-width: 1px;
-  --epods--button-minimal-border-width: 0px;
-  --epods--button-inverted-border-width: 0px;
-  --epods--button-minimal-inverted-border-width: 0px;
 
-  --epods--color-bg-minimal: 'transparent';
-  --epods--color-bg-minimal-hover: var(--epods--color-corporate-cool-grey-94); // NEW
-  --epods--color-bg-minimal-active: var(--epods--color-corporate-cool-grey-78);
-  --epods--color-bg-minimal-disabled: var(--epods--color-corporate-cool-grey-97);
-  --epods--color-text-button-minimal: var(--epods--color-corporate-cool-grey-15);
-  --epods--color-text-button-minimal-hover: var(--epods--color-corporate-cool-grey-15); // NEW
-  --epods--color-text-button-minimal-active: var(--epods--color-corporate-cool-grey-15);
-  --epods--color-text-button-minimal-disabled: var(--epods--color-corporate-cool-grey-15);
+	--epods--button-primary-border-width: 0px;
+	--epods--button-secondary-border-width: 0px;
+	--epods--button-tertiary-border-width: 0px;
+	--epods--button-toggle-border-width: 1px;
+	--epods--button-minimal-border-width: 0px;
+	--epods--button-inverted-border-width: 0px;
+	--epods--button-minimal-inverted-border-width: 0px;
 
-  --epods--color-bg-inverted: var(--epods--color-corporate-cool-grey-97);
-  --epods--color-bg-inverted-hover: var(--epods--color-corporate-neutral-white); // NEW
-  --epods--color-bg-inverted-active: var(--epods--color-corporate-cool-grey-73);
-  --epods--color-bg-inverted-disabled: var(--epods--color-corporate-neutral-white-transparent-50);
-  --epods--color-text-button-inverted: var(--epods--color-corporate-cool-grey-15);
-  --epods--color-text-button-inverted-hover: var(--epods--color-corporate-cool-grey-15); // NEW
-  --epods--color-text-button-inverted-active: var(--epods--color-corporate-cool-grey-15);
-  --epods--color-text-button-inverted-disabled: var(--epods--color-corporate-neutral-black-transparent-50);
+	
+	--epods--color-bg-minimal: 'transparent';
+	--epods--color-bg-minimal-hover: var(--epods--color-corporate-cool-grey-94); // NEW
+	--epods--color-bg-minimal-active: var(--epods--color-corporate-cool-grey-78);
+	--epods--color-bg-minimal-disabled: var(--epods--color-corporate-cool-grey-97);
+	--epods--color-text-button-minimal: var(--epods--color-corporate-cool-grey-15);
+	--epods--color-text-button-minimal-hover: var(--epods--color-corporate-cool-grey-15); // NEW
+	--epods--color-text-button-minimal-active: var(--epods--color-corporate-cool-grey-15);
+	--epods--color-text-button-minimal-disabled: var(--epods--color-corporate-cool-grey-15);
+	
+	--epods--color-bg-inverted: var(--epods--color-corporate-cool-grey-97);
+	--epods--color-bg-inverted-hover: var(--epods--color-corporate-neutral-white); // NEW
+	--epods--color-bg-inverted-active: var(--epods--color-corporate-cool-grey-73);
+	--epods--color-bg-inverted-disabled: var(--epods--color-corporate-cool-grey-15);
+	--epods--color-text-button-inverted: var(--epods--color-corporate-cool-grey-15);
+	--epods--color-text-button-inverted-hover: var(--epods--color-corporate-cool-grey-15); // NEW
+	--epods--color-text-button-inverted-active: var(--epods--color-corporate-cool-grey-15);
+	--epods--color-text-button-inverted-disabled: var(--epods--color-corporate-cool-grey-15);
+	
+	--epods--color-bg-minimal-inverted: 'transparent';
+	--epods--color-bg-minimal-inverted-hover: var(--epods--color-corporate-cool-grey-35); // NEW
+	--epods--color-bg-minimal-inverted-active: var(--epods--color-corporate-cool-grey-47);
+	--epods--color-bg-minimal-inverted-disabled: var(--epods--color-corporate-cool-grey-47);
+	--epods--color-text-button-minimal-inverted: var(--epods--color-corporate-neutral-white);
+	--epods--color-text-button-minimal-inverted-hover: var(--epods--color-corporate-neutral-white); // NEW
+	--epods--color-text-button-minimal-inverted-active: var(--epods--color-corporate-neutral-white);
+	--epods--color-text-button-minimal-inverted-disabled: var(--epods--color-corporate-neutral-white);
 
-  --epods--color-bg-minimal-inverted: 'transparent';
-  --epods--color-bg-minimal-inverted-hover: var(--epods--color-corporate-cool-grey-35); // NEW
-  --epods--color-bg-minimal-inverted-active: var(--epods--color-corporate-cool-grey-47);
-  --epods--color-bg-minimal-inverted-disabled: var(--epods--color-corporate-cool-grey-47);
-  --epods--color-text-button-minimal-inverted: var(--epods--color-corporate-neutral-white);
-  --epods--color-text-button-minimal-inverted-hover: var(--epods--color-corporate-neutral-white); // NEW
-  --epods--color-text-button-minimal-inverted-active: var(--epods--color-corporate-neutral-white);
-  --epods--color-text-button-minimal-inverted-disabled: var(--epods--color-corporate-neutral-white);
+	
+	--epods--button-mini-icon-size: var(--epods--icon-x-small);
 
-  --epods--button-mini-icon-size: var(--epods-icon-size-tiny);
+	
 
-  --epods--button-onlyicon-large-round: 52px;
-  --epods--button-onlyicon-default-round: 36px;
-  --epods--button-onlyicon-compact-round: 32px;
-  --epods--button-onlyicon-mini-round: 20px;
+	--epods--button-onlyicon-large-round: 52px;
+	--epods--button-onlyicon-default-round: 36px;
+	--epods--button-onlyicon-compact-round: 32px;
+	--epods--button-onlyicon-mini-round: 20px;
 }

@@ -61,7 +61,7 @@ export const ExpandableColumn = React.forwardRef<
         <Button
           onlyIcon
           theme="secondary"
-          shape="circular"
+          shape="pill"
           iconBefore={isOpen ? 'keyboard_arrow_up' : 'keyboard_arrow_down'}
           className={css(expandableButtonStyle)}
         />

@@ -31,7 +31,7 @@ export const argTypes = {
     },
   },
   size: {
-    description: 'Defines the component size. The `tiny` size is only available for onlyIcon.',
+    description: 'Defines the size variant of the component',
     defaultValue: undefined,
     name: (
       <>
@@ -48,12 +48,12 @@ export const argTypes = {
         summary: 'String',
       },
       defaultValue: {
-        summary: 'medium',
+        summary: 'default',
       },
     },
     control: {
       type: 'select',
-      options: ['small', 'medium', 'large', 'tiny'],
+      options: ['compact', 'default', 'large'],
     },
   },
   shape: {
@@ -75,35 +75,20 @@ export const argTypes = {
         summary: 'String',
       },
       defaultValue: {
-        summary: 'rounded',
+        summary: 'round',
       },
     },
     control: {
       type: 'select',
-      options: ['circular', 'rounded'],
+      options: ['default', 'pill', 'round', 'square', 'first', 'last'],
     },
   },
-  onlyIcon: {
-    description: 'Determines whether the button should display only an icon without text.',
-    defaultValue: undefined,
-    name: (
-      <>
-        <h5 className="m-0 mb-xs">onlyIcon</h5>
-      </>
-    ),
-    table: {
-      category: 'Layout',
-      type: {
-        summary: 'boolean',
-      },
-      defaultValue: {
-        summary: false,
-      },
-    },
-    control: {
-      type: 'boolean',
-    },
-  },
+  /* buttongroupShape: {
+        description: '',
+        table: {
+            disable: true
+        }
+    }, */
   hideLabel: {
     description: 'Renders component in selected state',
     defaultValue: undefined,

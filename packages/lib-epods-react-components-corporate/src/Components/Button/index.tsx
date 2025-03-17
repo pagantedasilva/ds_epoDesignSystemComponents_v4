@@ -1,27 +1,31 @@
 import React from 'react';
+
 import { Button as BaseButton } from '@epo/epods-react-components/lib/Components/Button';
-import { ButtonProps, SHAPE, BUTTON_SIZE, ICON_BUTTON_SIZE } from './types';
-import { overrides } from './overrides';
-import { MIcon } from '@epo/epods-react-components/lib/Components/Icon';
+import { buttonStyles } from './styles';
+import { ButtonProps } from './types';
 
-export const Button = React.forwardRef((props: ButtonProps, ref) => {
-  const { children, size = 'medium', iconBefore, onlyIcon, iconAfter, shape = 'rounded', ...rest } = props;
+export const Button = React.forwardRef((props: ButtonProps & { onlyIcon?: boolean }, ref) => {
+  const { children, size = 'default', ...rest } = props;
 
-  const renderIcon = (icon: string) => (
-    <MIcon icon={icon} size={`var(--epods--button-${onlyIcon && size === 'tiny' ? 'mini' : 'default'}-icon-size)`} />
-  );
+  const _buttonStyles = buttonStyles(props);
 
   return (
     <BaseButton
-      ref={ref}
-      size={onlyIcon ? ICON_BUTTON_SIZE[size] : BUTTON_SIZE[size]}
-      shape={SHAPE[shape]}
-      {...(iconBefore && { startEnhancer: renderIcon(iconBefore) })}
-      {...(iconAfter && { endEnhancer: renderIcon(iconAfter) })}
-      overrides={{ ...overrides(props) }}
       {...rest}
+      ref={ref}
+      size={size}
+      overrides={{
+        BaseButton: {
+          style: {
+            ..._buttonStyles.onlyIconsWidth,
+            ..._buttonStyles.roundedIconButton,
+            justifyContent: 'center',
+          },
+        },
+        ...props.overrides,
+      }}
     >
-      {!onlyIcon && children}
+      {!props.onlyIcon && children}
     </BaseButton>
   );
 });

@@ -27,7 +27,7 @@ describe('Button component', () => {
 
   test('is rendered with shape', () => {
     const { getByTestId } = render(
-      <Button shape="circular" data-testid="epo-button">
+      <Button shape="pill" data-testid="epo-button">
         click me
       </Button>
     );

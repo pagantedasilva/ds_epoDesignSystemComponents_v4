@@ -28,25 +28,18 @@ export const _SmallAds = () => {
             iconAfter="play_arrow"
             aria-label="action_name"
             onlyIcon
-            shape="circular"
-            size="small"
+            shape="pill"
+            size="compact"
           />
           <Button
             theme="secondary"
             iconAfter="mode_edit"
             aria-label="action_name"
             onlyIcon
-            shape="circular"
-            size="small"
+            shape="pill"
+            size="compact"
           />
-          <Button
-            theme="secondary"
-            iconAfter="delete"
-            aria-label="action_name"
-            onlyIcon
-            shape="circular"
-            size="small"
-          />
+          <Button theme="secondary" iconAfter="delete" aria-label="action_name" onlyIcon shape="pill" size="compact" />
         </div>
       </CardImage>
 
