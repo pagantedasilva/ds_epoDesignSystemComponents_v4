@@ -64,23 +64,35 @@ This action, similar to [Deploy PR preview](#deploy-pr-preview), it will commit 
 
 ### Deploy react-components/react-components-corporate storybook to GCS
 
-This action, similar to [Deploy static content to Pages](#deploy-static-content-to-pages), it commits the static build provided by Storybook to Google Cloud Storage. 
+This action, similar to [Deploy static content to Pages](#deploy-static-content-to-pages), it commits the static build provided by Storybook to Google Cloud Storage.
 
 > [!NOTE]
 > This action can be triggered from the default `develop` branch, to keep the deployed version of the Storybook’s static files up-to-date.
 
-This action allows you to choose the package, which storybook is about to deploy to the GCS: 
+This action allows you to choose the package, which storybook is about to deploy to the GCS:
+
 - lib-epods-react-components
 - lib-epods-react-components-corporate
+- select if the deployment is for production or not
+- node version
 
-The deployed Storybooks are available in the `np-epo-designsystem-euwe3-gcs-main` GCS bucket.
-The public URLs:
+The deployed production Storybooks are available in the `p-epo-doctools-eu-gcs-designsystem` GCS bucket.
 
-|  package                                | version |       URL                                                             |
-|:---------------------------------------:|:--------|:---------------------------------------------------------------------:|
-|  `lib-epods-react-components`           | <x.y.z> | `https://designsystem.apps-staging.epo.org/storybook/neutral/<x.y>/`  |
-|  `lib-epods-react-components-corporate` | <x.y.z> | `https://designsystem.apps-staging.epo.org/storybook/corporate/<x.y>/`|
+The deployed non-production Storybook are available in the `np-epo-doctools-euwe3-gcs-designsystem` GCS bucket.
 
+Stage public URLs:
+
+|                package                 | version |                                  URL                                   |
+| :------------------------------------: | :------ | :--------------------------------------------------------------------: |
+|      `lib-epods-react-components`      | <x.y.z> |  `https://designsystem.apps-staging.epo.org/storybook/neutral/<x.y>/`  |
+| `lib-epods-react-components-corporate` | <x.y.z> | `https://designsystem.apps-staging.epo.org/storybook/corporate/<x.y>/` |
+
+Production public URLs:
+
+|                package                 | version |                            URL                            |
+| :------------------------------------: | :------ | :-------------------------------------------------------: |
+|      `lib-epods-react-components`      | <x.y.z> |  `https://designsystem.epo.org/storybook/neutral/<x.y>/`  |
+| `lib-epods-react-components-corporate` | <x.y.z> | `https://designsystem.epo.org/storybook/corporate/<x.y>/` |
 
 ## Security
 
