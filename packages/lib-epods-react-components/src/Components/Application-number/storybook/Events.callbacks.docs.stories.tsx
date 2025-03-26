@@ -1,8 +1,7 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { ApplicationNumber } from '../index';
 import { FormControl } from '../../Form-control';
 import { Dropdown } from '../../Dropdown';
-import { useState } from 'react';
 import { useStyletron } from '../../../Themes';
 import { TPhaseTypes, TProcedureTypes } from '../types';
 import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';

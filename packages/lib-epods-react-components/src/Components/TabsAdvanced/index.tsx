@@ -25,16 +25,21 @@ const defaultContextValue: ITabsContextTypeExtended = {
   controlsOnDisabledTabs: false,
   currentEditingTab: '',
   setCurrentEditingTab: () => {},
+  isDragging: false,
+  setIsDragging: () => {},
 };
 
 export const TabsContext = createContext<ITabsContextTypeExtended>(defaultContextValue);
 
 export const TabsAdvanced = React.forwardRef((props: TabsAdvancedProps, ref) => {
   const [currentEditingTab, setCurrentEditingTab] = useState<TtabId | undefined>(undefined);
+  const [isDragging, setIsDragging] = useState<boolean>(false);
   const contextValue: ITabsContextTypeExtended = {
     ...props,
     currentEditingTab,
     setCurrentEditingTab,
+    isDragging,
+    setIsDragging,
   };
 
   return (

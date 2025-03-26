@@ -95,6 +95,7 @@ export const SplitOption = ({ widthExpanded = '180px', defaultIsCollapsed, ...ar
           className="  "
           widthExpanded={widthExpanded}
           defaultIsCollapsed={defaultIsCollapsed}
+          autoFocusExpandButton={true}
           middleGroup={
             <SidebarGroup aria-label="Actions" className={`border-top border-light`}>
               <SidebarMenuItem

@@ -1,5 +1,6 @@
 import { ReactNode } from 'react';
 import { SidebarItem } from '.';
+import { StyleObject } from 'styletron-standard';
 
 export type TSize = 'large' | 'default' | 'compact' | 'mini' | undefined;
 
@@ -13,6 +14,13 @@ export type SidebarItemProps = {
   hasSubitems?: boolean;
   className?: string;
 };
+
+export interface SidebarSplitItemProps extends SidebarItemProps {
+  /**
+   * Overrides the styles for the main button in the SplitItem component.
+   */
+  buttonStyles?: StyleObject;
+}
 
 export type SidebarGroupProps = React.ComponentProps<'nav'> & {
   'aria-label': string;

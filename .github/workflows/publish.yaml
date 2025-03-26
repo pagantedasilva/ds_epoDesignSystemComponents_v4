@@ -81,6 +81,15 @@ jobs:
             buildCmds: "cd packages/lib-epods-react-components && npm version patch && git add . && git commit -m 'Bump react components version'"
           build-tool: ${{env.buildTool}}
 
+      - name: Bump up Corporate version
+        uses: ./.github/epo/composite/build
+        if: ${{ inputs.publish_corporate }}
+        with:
+          build-config: |
+            dir: "."
+            buildCmds: "cd packages/lib-epods-react-components-corporate && npm version patch && git add . && git commit -m 'Bump Corporate react components version'"
+          build-tool: ${{env.buildTool}}
+
       - name: Bump up Editor version
         uses: ./.github/epo/composite/build
         if: ${{ inputs.publish_editor }}

@@ -24,11 +24,29 @@ export const MenuItem = (props: any) => {
     menuItemLabelStyles: globalItemLabelStylesOverrides = {},
   } = stylesOverrides ?? {};
 
+  const inputContainerRef = React.useRef<HTMLDivElement | null>(null);
+
+  // Forces to focus in the first input element
+  React.useEffect(() => {
+    const container = inputContainerRef.current;
+    if (container) {
+      setTimeout(() => {
+        const inputElement = container.querySelector('input');
+        if (inputElement) {
+          inputElement.focus();
+        }
+      }, 50);
+    }
+  }, []);
+
   return (
     <div className={css(menuItemRootStylesCss(disabled, globalItemRootStylesOverrides, menuItemRootStyles))}>
       <div className={css(menuItemContentStylesCss(globalItemContentStylesOverrides, menuItemContentStyles))}>
         {icon && <MIcon icon={icon} />}
-        <div className={css(menuItemLabelStylesCss(size, globalItemLabelStylesOverrides, menuItemLabelStyles))}>
+        <div
+          ref={inputContainerRef}
+          className={css(menuItemLabelStylesCss(size, globalItemLabelStylesOverrides, menuItemLabelStyles))}
+        >
           {label}
         </div>
       </div>

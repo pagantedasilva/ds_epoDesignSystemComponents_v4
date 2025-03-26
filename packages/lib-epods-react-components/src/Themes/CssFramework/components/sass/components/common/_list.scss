@@ -26,8 +26,15 @@ ul[data-epo='epo-list-#{$version}'] li[aria-expanded='true']:not([aria-selected=
   border: 1px solid transparent !important;
 }
 
-// TODO: this code is not executed
-ul[data-epo='epo-list'] li:not([role='option']),
+/* Remove margin on submenu popovers 
+  TODO: check for v4 
+*/
+[data-baseweb='popover']:not([data-epo='epo-popover-#{$version}']) {
+  margin: 0 !important;
+}
+
+/* List group labels */
+ul[data-epo='epo-list-#{$version}'] li:not([role='option']),
 ul[data-baseweb='menu'] li:not([role='option']) {
   border-bottom: 1px solid var(--epods--color-bluegrey-100);
   font-family: var(--epods--font-secondary);

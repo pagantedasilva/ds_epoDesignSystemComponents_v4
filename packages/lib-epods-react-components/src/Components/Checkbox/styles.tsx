@@ -185,6 +185,8 @@ export const CheckboxRoot = (props: any, isfocused: boolean) => {
     position: 'relative' as any,
     ...itemList,
     ...itemListHover,
+    maxWidth: '100%',
+    width: 'fit-content',
   };
 };
 

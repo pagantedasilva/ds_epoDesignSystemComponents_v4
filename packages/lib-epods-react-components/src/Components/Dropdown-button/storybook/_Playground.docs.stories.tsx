@@ -42,16 +42,16 @@ export const PlaygroundLite = (props: IDummyProps & { exampleItems: string }) =>
   } = props;
   const basicItems = [{ label: 'Item one' }, { label: 'Item two' }, { label: 'Item three' }, { label: 'Item four' }];
   const iconItems = [
-    { id: 'icons_1', label: 'Item one', icon: 'create' },
-    { id: 'icons_2', label: 'Item two', icon: 'search' },
-    { id: 'icons_3', label: 'Item three', icon: 'home' },
-    { id: 'icons_4', label: 'Item four', icon: 'create' },
+    { id: 1, label: 'Item one', icon: 'create' },
+    { id: 2, label: 'Item two', icon: 'search' },
+    { id: 3, label: 'Item three', icon: 'home' },
+    { id: 4, label: 'Item four', icon: 'create' },
   ];
   const someIconItems = [
-    { id: 'someicons_1', label: 'Item one', icon: 'create' },
-    { id: 'someicons_2', label: 'Item two', icon: 'search' },
-    { id: 'someicons_3', label: 'Item three', icon: false },
-    { id: 'someicons_4', label: 'Item four', icon: false },
+    { id: 1, label: 'Item one', icon: 'create' },
+    { id: 2, label: 'Item two', icon: 'search' },
+    { id: 3, label: 'Item three', icon: false },
+    { id: 4, label: 'Item four', icon: false },
   ];
   const checkboxItems = [
     { id: 'checkbox_1', label: 'Item one', checked: true },
@@ -61,37 +61,37 @@ export const PlaygroundLite = (props: IDummyProps & { exampleItems: string }) =>
   ];
 
   const groupedItems = {
-    __ungrouped: [{ id: 'ungrouped_1', label: 'Un-grouped' }],
+    __ungrouped: [{ id: 1, label: 'Un-grouped' }],
     'Group 001': [
-      { id: 'grouped_1', label: 'Nested item one' },
-      { id: 'grouped_1', label: 'Nested item two' },
+      { id: 2, label: 'Nested item one' },
+      { id: 3, label: 'Nested item two' },
     ],
-    '   ': [{ id: 'ungrouped_2', label: 'Nested item three' }],
+    '   ': [{ id: 4, label: 'Nested item three' }],
   };
 
   const THIRD_CHILD = [
-    { id: '3.1', label: 'You have to update the style' },
-    { id: '3.2', label: '..and then the overrides props' },
-    { id: '3.3', label: 'with a custom component' },
+    { id: 1, label: 'You have to update the style' },
+    { id: 2, label: '..and then the overrides props' },
+    { id: 3, label: 'with a custom component' },
   ];
 
   const SECOND_CHILD = [
-    { id: '2.1', label: 'You have to update the style' },
-    { id: '2.2', label: '..and then the overrides props', subList: THIRD_CHILD },
-    { id: '2.3', label: 'with a custom component' },
+    { id: 1, label: 'You have to update the style' },
+    { id: 2, label: '..and then the overrides props', subList: THIRD_CHILD },
+    { id: 3, label: 'with a custom component' },
   ];
 
   const FIRST_CHILD = [
-    { id: '1.1', label: 'You have to update the style', subList: SECOND_CHILD },
-    { id: '1.2', label: '..and then the overrides props' },
-    { id: '1.3', label: 'with a custom component' },
+    { id: 1, label: 'You have to update the style', subList: SECOND_CHILD },
+    { id: 2, label: '..and then the overrides props' },
+    { id: 3, label: 'with a custom component' },
   ];
 
   const nestedItems = [
-    { id: 'nested_1', label: 'Nested item one', subList: FIRST_CHILD },
-    { id: 'nested_2', label: 'Nested item two', subList: SECOND_CHILD },
-    { id: 'nested_3', label: 'Nested item three', subList: THIRD_CHILD },
-    { id: 'nested_4', label: 'Nested item four' },
+    { id: 1, label: 'Nested item one', subList: FIRST_CHILD },
+    { id: 2, label: 'Nested item two', subList: SECOND_CHILD },
+    { id: 3, label: 'Nested item three', subList: THIRD_CHILD },
+    { id: 4, label: 'Nested item four' },
   ];
 
   const _items = {
@@ -128,43 +128,35 @@ export const PlaygroundLite = (props: IDummyProps & { exampleItems: string }) =>
   const myRef = React.useRef(null);
 
   return (
-    <div style={{ height: '200px' }}>
-      <LayerTooltip
-        triggerType="hover"
-        mouseTooltipLifetime={5000}
-        mouseTooltipDelay={0}
-        placement="right"
-        content={
-          <Paragraph size={size as any} className="m-0 text-inverted">
-            Select an option
-          </Paragraph>
-        }
-      >
-        <span>
-          <DropdownButton
-            /* {...args} */
-            popoverListOverrides={{ List: { props: { 'data-testid': 'test id list' } } }}
-            showArrow={showArrow}
-            icon={icon}
-            size={size}
-            isLoading={isLoading}
-            popoverPlacement={popoverPlacement}
-            ignoreBoundary={ignoreBoundary}
-            disabled={disabled}
-            isPopoverOpen={isPopoverOpen}
-            closeOnScroll={closeOnScroll}
-            theme={theme}
-            multiselect={multiselect}
-            styleListContainer={styleListContainer}
-            onItemSelect={(item: any) => (multiselect ? handleSelect(item) : console.log('selected item', item))}
-            items={items}
-            popoverOverrides={args.popoverOverrides}
-            popoverMountNode={myRef.current || undefined}
-          />
-        </span>
-      </LayerTooltip>
+    <>
+      <DropdownButton
+        /* {...args} */
+        popoverListOverrides={{ List: { props: { 'data-testid': 'test id list' } } }}
+        showArrow={showArrow}
+        icon={icon}
+        size={size}
+        isLoading={isLoading}
+        popoverPlacement={popoverPlacement}
+        ignoreBoundary={ignoreBoundary}
+        disabled={disabled}
+        isPopoverOpen={isPopoverOpen}
+        closeOnScroll={closeOnScroll}
+        theme={theme}
+        multiselect={multiselect}
+        styleListContainer={styleListContainer}
+        onItemSelect={(item: any) => (multiselect ? handleSelect(item) : console.log('selected item', item))}
+        items={items}
+        popoverOverrides={args.popoverOverrides}
+        popoverMountNode={myRef.current}
+        onClose={() => {
+          console.log('onClose');
+        }}
+        onOpenCallback={() => {
+          console.log('onOpenCallback');
+        }}
+      />
       <small ref={myRef}></small>
-    </div>
+    </>
   );
 };
 

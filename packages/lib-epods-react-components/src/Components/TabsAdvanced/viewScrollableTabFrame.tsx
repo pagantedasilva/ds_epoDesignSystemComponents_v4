@@ -21,7 +21,7 @@ import { rootScrollableStyles, scrollableContainerStyles, navButtonContainerStyl
 const ScrollableTabFrame = () => {
   const tabsContext = useContext(TabsContext);
 
-  const { items, activeItemId, size, swapSession } = tabsContext || {};
+  const { items, activeItemId, size, swapSession, isDragging } = tabsContext || {};
 
   const scrollContainerRef = useRef<HTMLDivElement>(null);
   const intervalObj = useRef<number | null>(null);
@@ -167,7 +167,7 @@ const ScrollableTabFrame = () => {
       {/* TODO: check next spam use*/}
       <span id="tabs-next-popover-mount-node" />
       <div
-        className={css(rootScrollableStyles(size || 'default'))}
+        className={css(rootScrollableStyles(size || 'default', isDragging))}
         data-epo={`${DATA_EPO_PREFIX}-root-${meta.version}`}
       >
         <div className={css(navButtonContainerStyles)} data-epo={`${DATA_EPO_PREFIX}-tabs-${meta.version}`}>

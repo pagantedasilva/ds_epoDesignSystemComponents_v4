@@ -1,5 +1,8 @@
 # Pull Request
 
+### References:
+Related issue: <!-- ISSUE_LINK -->
+
 ## Summary
 Brief description of the changes and their purpose.
 

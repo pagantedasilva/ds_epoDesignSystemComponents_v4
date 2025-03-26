@@ -9,6 +9,8 @@ import { argTypes } from './config/argTypes';
 import { examplesJson, infoDescription } from './config/DocsConfig';
 import { ProjectData } from '../types';
 import TestIcon from './test-icon.svg';
+import apps from './pwb-nav-data';
+import { Checkbox } from '../../Checkbox';
 
 export default {
   title: 'EPO/AppSwitcher',
@@ -21,7 +23,7 @@ export default {
     ...Decorator(Primary, ArgsTable, PRIMARY_STORY, examplesJson, infoDescription, argTypes),
     design: {
       type: 'figma',
-      url: 'https://www.figma.com/file/G8ETrMXjwxDN4N7c77myNZ/3.1-App-switcher?type=design&mode=design&t=9d9jElMibGQrkTSl-0',
+      url: 'https://www.figma.com/design/y4uuRPB9gh8v8qxIVKr8Mt/UI-kit-3.1---Current?node-id=7772-3385&p=f&t=s3HJcHaxW90chEnl-0',
     },
   },
 };
@@ -211,3 +213,150 @@ export const CustomApplicationList = (args) => {
     </div>
   );
 };
+
+interface Link {
+  url: string;
+  isExternal: boolean;
+}
+
+interface Links {
+  defaultLink: Link;
+  remoteLink: Link;
+  showOnRemote: boolean;
+}
+
+interface Page {
+  readonly id: string;
+  readonly label: string;
+  readonly links: Links | null;
+  readonly icon: string | null;
+  readonly isExternal: boolean;
+  readonly category: number;
+  readonly order: number;
+  readonly subMenu?: Page[] | null;
+}
+
+
+const PUBLIC_URL = '/';
+
+
+// recursive processing of an array of pages/apps with the ability to apply a callback function to each final page
+const traversePages = ({ pages, pageSet, callback, isIpad, icon }) => {
+  pages.forEach((page: Page) => {
+    const { icon: pageIcon, subMenu, links } = page;
+    const { showOnRemote } = links || {};
+    const hasSubMenu = subMenu && subMenu.length;
+
+    if (isIpad && hasSubMenu) return;
+    if (hasSubMenu) {
+      traversePages({
+        pages: subMenu,
+        pageSet,
+        callback,
+        isIpad,
+        icon: pageIcon,
+      });
+    } else if (!hasSubMenu && (!isIpad || showOnRemote)) {
+      callback(page, pageSet, icon);
+    }
+  });
+};
+
+const ModeSwitcher = ({ setIsIpad, isIpad }) => (
+  <Checkbox className="ml-l mt-m" checked={isIpad} onChange={() => setIsIpad(!isIpad)}>
+    IPAD Mode
+  </Checkbox>
+);
+
+export const PWBAppSwitcherWrapper = ({ pages = apps, ...rest }) => {
+  const [openDrawer, setOpenDrawer] = useState(false);
+  const [isIpad, setIsIpad] = useState(false);
+  const spanRef = React.useRef(null);
+
+  const pageSet = new Set<ProjectData>();
+  const addPageToSet = (page, pageSet, groupIcon) => {
+    const { id, links, label, icon } = page;
+    const { defaultLink, remoteLink } = links || {};
+    const remoteLinkData = remoteLink && remoteLink.url ? remoteLink : defaultLink;
+    const linkData = isIpad ? remoteLinkData : defaultLink;
+    const { url } = linkData || {};
+
+    pageSet.add({
+      id: id,
+      label: label,
+      icon: icon || groupIcon,
+      iconSource: 'ICON',
+      url,
+    });
+  };
+
+  traversePages({ pages, pageSet, callback: addPageToSet, isIpad, icon: null });
+
+  const onUserStateChange = (newUserData) => {
+    console.log(newUserData);
+  };
+
+  // event handlers 
+  const handleOnClick = (event, id: string) => {
+    console.log('handleOnClick: ', { id, event });
+  };
+
+  const handleOnKeyDown = (event, id: string) => {
+      console.log('handleOnKeyDown: ', { id, event });
+  };
+
+  const handleOnTouchStart = (event: any, id: string) => {
+    console.log('handleOnTouchStart: ', { id, event });
+  };
+
+  const eventHandlers = {
+    onClick: handleOnClick,
+    onTouchStart: handleOnTouchStart,
+    onKeyDown: handleOnKeyDown,
+  };
+
+  return (
+    <>
+      <Button className="mr-l ml-l" onClick={() => setOpenDrawer(true)}>
+        Open AppSwitcher popover
+      </Button>
+      <ModeSwitcher setIsIpad={setIsIpad} isIpad={isIpad} />
+      <Drawer
+        noLateralMargins
+        mountNode={spanRef?.current || undefined}
+        maintitle={
+          <>
+            <p className="h3 pl-m mt-xs mb-0 pb-m border-bottom">PWB Apps and services</p>
+          </>
+        }
+        overrides={{
+          DrawerContainer: {
+            style: {
+              maxWidth: '40.5rem',
+            },
+          },
+          DrawerBody: {
+            style: {
+              marginLeft: '14px',
+            },
+          },
+        }}
+        showBackdrop
+        anchor="left"
+        isOpen={openDrawer}
+        onClose={() => {
+          setOpenDrawer(false);
+        }}
+      >
+        <AppSwitcher
+          onStateChange={(newUserData) => onUserStateChange(newUserData)}
+          applications={[...pageSet]}
+          eventHandlers={eventHandlers}
+          {...rest}
+        />
+      </Drawer>
+      <div ref={spanRef}></div>
+    </>
+  );
+};
+

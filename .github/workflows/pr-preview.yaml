@@ -29,30 +29,85 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 20
+
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
+
+      - name: Get all changed files
+        id: changed-files
+        uses: tj-actions/changed-files@v45
+
+      - name: Check if relevant files were changed
+        env:
+          CHANGED_FILES: ${{ steps.changed-files.outputs.all_changed_files }}
+        run: |
+          PACKAGES=(
+          "packages/lib-epods-react-components-corporate/src/"
+          "packages/lib-epods-react-components/src/"
+          "packages/lib-epods-ckeditor-component/src/"
+          "packages/lib-epods-ckeditor-build/src/"
+          "packages/lib-epods-svg-icons/src/"
+          "packages/lib-epods-product-patterns/src/"
+          )
+
+          # Default no relevant files found
+          TO_DEPLOY_CORPORATE=false
+          TO_DEPLOY=false
+
+          # check if any of the changed files belong to relevant packages
+          for file in ${CHANGED_FILES}; do
+            file_matched=false  # Track if a file matches any package
+
+            # Check if the file belongs to any of the packages
+            for package in "${PACKAGES[@]}"; do
+              if [[ "$file" == $package* ]]; then
+                echo "Relevant file changed: $file"
+                file_matched=true
+
+                # Check if file belongs to the corporate package
+                if [[ "$file" == "packages/lib-epods-react-components-corporate/src/"* ]]; then
+                  TO_DEPLOY_CORPORATE=true
+                fi
+              fi
+            done
+
+            # if any file matches, set DEPLOY to true
+            if [[ "$file_matched" == true ]]; then
+              TO_DEPLOY=true
+            fi
+          done
+
+          echo "TO_DEPLOY=$TO_DEPLOY" >> $GITHUB_ENV
+          echo "TO_DEPLOY_CORPORATE=$TO_DEPLOY_CORPORATE" >> $GITHUB_ENV
+
       - name: Private EPO actions checkout
+        if: ${{ env.TO_DEPLOY }}
         uses: actions/checkout@v4
         with:
           repository: platform/gh-actions
           ref: master
           path: ./.github/epo
+
       - name: Setup Pages
         uses: ./.github/epo/composite/build
-        if: github.event.action != 'closed'
+        if: ${{ env.TO_DEPLOY }} && github.event.action != 'closed'
         with:
           build-config: |
             dir: "."
             buildCmds: NODE_OPTIONS="--max-old-space-size=8192" npm run install-all-ci && npm run build-prod && npm run lib-react-ui:build-storybook && npm run lib-react-ui-corporate:build-storybook
           build-tool: npm
+      
       - name: Deploy corporate preview
+        if: ${{ env.TO_DEPLOY_CORPORATE }}
         uses: rossjrw/pr-preview-action@v1
         with:
           umbrella-dir: ./pr-preview/corporate
           source-dir: ./packages/lib-epods-react-components-corporate/.out
           custom-url: pages.git.epo.org/design-system/ds_epoDesignSystemComponents_v4
+      
       - name: Deploy preview
+        if: ${{ env.TO_DEPLOY }}
         uses: rossjrw/pr-preview-action@v1
         with:
           source-dir: ./packages/lib-epods-react-components/.out

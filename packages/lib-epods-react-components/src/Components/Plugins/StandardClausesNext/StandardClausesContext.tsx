@@ -1,21 +1,22 @@
 import DOMPurify from 'dompurify';
-import React, { useMemo, useState } from 'react';
+import React, { useMemo, useState, useEffect } from 'react';
 import meta from '../../../meta-data.json';
 import { useStyletron } from '../../../Themes';
 import { Button } from '../../Button';
 import { Checkbox } from '../../Checkbox';
 import { DialogFooter } from '../../Dialog';
 import { Input } from '../../Input';
-import { StatefulPanel } from '../../Panel';
+import { Panel } from '../../Panel';
 import { mimicTextArea } from '../StandardClauses/styles';
 import { StandardClauseItems } from '../StandardClauses/types';
-import { useClauseSearch } from '../StandardClauses/useClauseSearch';
+import { useClauseSearch, DEFAULT_MIN_SEARCH_LENGTH } from '../StandardClauses/useClauseSearch';
 import { StandardClausesContentPropsNext } from './types';
 
 export const StandardClausesContent = ({
   handleClose,
   handleSave,
   standardCauses,
+  minSearchLength = DEFAULT_MIN_SEARCH_LENGTH,
 }: StandardClausesContentPropsNext) => {
   const CLAUSES_SEPARATOR = '</br></br>'; // Double to add a line between clauses
   const CLAUSE_PLACEHOLDER = 'Select standard clauses from list';
@@ -23,10 +24,24 @@ export const StandardClausesContent = ({
   const [text, setText] = useState<string>('');
   const [selected, setSelected] = useState<StandardClauseItems[]>([]);
   const [checkedClauses, setCheckedClauses] = useState<{ [key: string]: string }>({});
-  const { searchText, filteredClauses, handleSearch } = useClauseSearch(standardCauses);
+  const { searchText, filteredClauses, handleSearch } = useClauseSearch(standardCauses, minSearchLength);
   const [css] = useStyletron();
 
+  const [expandedPanels, setExpandedPanels] = useState<{ [key: string]: boolean }>({});
+  const [isExpanded, setIsExpanded] = useState(false);
+
   const sanitizedText = useMemo(() => DOMPurify.sanitize(text || '', { USE_PROFILES: { html: true } }), [text]);
+
+  useEffect(() => {
+    if (searchText.length >= minSearchLength) {
+      setIsExpanded(true);
+    } else if (searchText.length === 0) {
+      setExpandedPanels({});
+      setIsExpanded(false);
+    } else {
+      setIsExpanded(false);
+    }
+  }, [searchText]);
 
   const handleSaveText = () => {
     handleSave(sanitizedText, selected);
@@ -58,9 +73,15 @@ export const StandardClausesContent = ({
     });
   };
 
+  const handlePanelToggle = (panelName) => {
+    setExpandedPanels((prev) => ({
+      ...prev,
+      [panelName]: !prev[panelName],
+    }));
+  };
+
   return (
     <div data-testid="epods-standard-clauses-context" className="flex-grow-1">
-      {/* Using "h-100" triggers a scrollbar to show on resize */}
       <div className={`d-flex flex-column pb-m2 pr-m2 pl-m2 ${css({ height: '100%' })}`}>
         <div className="pb-m">
           <Input
@@ -86,9 +107,13 @@ export const StandardClausesContent = ({
           data-testid="epods-sc-accordion"
         >
           {filteredClauses.map((item, index) => {
+            const isPanelExpanded = expandedPanels[item.name] ?? isExpanded;
+
             return (
               <div key={item.name}>
-                <StatefulPanel
+                <Panel
+                  expanded={isPanelExpanded}
+                  onClick={() => handlePanelToggle(item.name)}
                   hideSeparator
                   hideBorderRight
                   hideBorderLeft
@@ -114,7 +139,7 @@ export const StandardClausesContent = ({
                       </React.Fragment>
                     );
                   })}
-                </StatefulPanel>
+                </Panel>
               </div>
             );
           })}

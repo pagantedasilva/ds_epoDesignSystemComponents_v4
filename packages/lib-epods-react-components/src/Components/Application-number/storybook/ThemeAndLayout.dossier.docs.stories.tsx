@@ -2,11 +2,11 @@ import { Primary } from '@storybook/addon-docs';
 import React from 'react';
 import { useState } from 'react';
 import { useStyletron } from '../../../Themes';
+import { TPhaseTypes, TProcedureTypes } from '../types';
 import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
 import { Dropdown } from '../../Dropdown';
 import { FormControl } from '../../Form-control';
 import { ApplicationNumber } from '../index';
-import { TPhaseTypes, TProcedureTypes } from '../types';
 
 export default {
   title: 'EPO/ApplicationNumber/ThemeAndLayout/Dossier',
@@ -81,7 +81,7 @@ export const Dossier = () => {
         <h2>Select input data</h2>
         <FormControl caption="Select the phase" label={<>Phase</>} className="mr-s">
           <Dropdown
-            className={css({ width: '300px', marginRight: '20px' })}
+            className={css({ width: '300px' })}
             id="epo-dropdown-82728"
             value={phaseValue}
             onChange={(params) => setPhaseValue(params.value as any)}

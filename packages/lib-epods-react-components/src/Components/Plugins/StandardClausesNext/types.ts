@@ -8,6 +8,7 @@ type StandardClausesDialogPropsNext = {
   handleSave: (text: string, clauses?: StandardClauseItems[]) => void;
   standardCauses: StandardClause[];
   mountNode?: HTMLElement;
+  minSearchLength?: number;
 };
 
 export type { StandardClausesContentPropsNext, StandardClausesDialogPropsNext };

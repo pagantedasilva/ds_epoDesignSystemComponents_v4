@@ -57,6 +57,7 @@ const TabItem = (props: TabItemProps) => {
   const inputRef = useRef<HTMLInputElement>(null);
   const labelRef = useRef<HTMLSpanElement>(null);
   const tabRef = useRef<HTMLDivElement>(null);
+  const buttonRef = useRef<HTMLButtonElement>(null);
 
   const handleClick = (e: React.MouseEvent | React.KeyboardEvent) => {
     if (isActive && e.target && (e.target === labelRef.current || e.target === tabRef.current)) {
@@ -71,8 +72,8 @@ const TabItem = (props: TabItemProps) => {
       setCurrentEditingTab(id);
       makeTabVisible();
     } else if (!disabled && activateTab) {
-      // return activateTab(id, index);
-      return activateTab(id);
+      // Pass index + 1 to work in Ansera
+      return activateTab(id, index + 1);
     }
     return null;
   };
@@ -156,20 +157,33 @@ const TabItem = (props: TabItemProps) => {
               items={getProcessedOptions(item, dropdownOptions) as IMenuItem[]}
               buttonComponent={
                 <Button
+                  ref={buttonRef}
                   iconBefore="more_vert"
                   size="compact"
                   aria-label="Tab options"
                   theme="tertiary-phantom"
                   className={css(dropdownButtonStyles)}
+                  onKeyDown={(e) => {
+                    if (e.key === 'Enter') {
+                      e.stopPropagation();
+                      e.preventDefault();
+                      // Click programatically on the button since something catches the click
+                      buttonRef?.current?.click();
+                    }
+                  }}
                 />
               }
               // @ts-ignore
               onClick={(event, selectedItem) => {
                 if (event.item.actionId === RENAME_ACTION) {
+                  setCurrentEditingTab(id);
+                  /* The setter works the first time, but for some reason, it is needed to trigger the 
+                    setter twice in parallel, otherwise, the setter won't work after selecting varous tabs */
+                  // in viewTabItem.tsx works without the fix
                   setTimeout(() => {
                     setCurrentEditingTab(id);
-                    makeTabVisible();
-                  }, 200);
+                  }, 0);
+                  makeTabVisible();
                 } else if (onDropdownAction) {
                   onDropdownAction(event, id);
                 }

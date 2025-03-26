@@ -1,8 +1,8 @@
-import { ArgsTable, Primary, PRIMARY_STORY } from '@storybook/addon-docs';
 import React, { useMemo, useState } from 'react';
 import { TabsAdvanced } from '..';
 import { Decorator } from '../../../Utilities/Storybook/DocsDecorator';
 import { CLONE_ACTION, DELETE_ACTION, RENAME_ACTION } from '../constants';
+import { ArgsTable, Primary, PRIMARY_STORY } from '@storybook/addon-docs/blocks';
 import { ITabItem, TTabPopoverOption, IDropdownEvent } from '../types';
 
 const defaultTabOptions: TTabPopoverOption[] = [

@@ -38,6 +38,25 @@ interface AppSwitcherProps {
 	 * Updated state of the ProjectData (Order of the applications)
 	 */
 	onStateChange?: (projectData: ProjectData[]) => any;
+	/**
+	 * Event handlers interface for the AppCard component.
+	 *
+	 * Used to pass custom event handlers (for the analytic purpose) with the addition of the `id` of the card as the second argument. 
+	 * @template T - The type of the element for which events are assigned (default is `HTMLAnchorElement`).
+	 * @template Y - A limited list of events allowed for handling (default is `CardEventType`).
+	 *
+	 * Example usage:
+	 * ```ts
+	 * const handlers: IHandlers = {
+	 *   eventHandlers: {
+	 *     onClick: (event, id) => console.log(`Clicked card ${id}`, event),
+	 *     onKeyDown: (event, id) => console.log(`Key pressed on card ${id}`, event),
+	 *     onTouchStart: (event, id) => console.log(`Touched card ${id}`, event),
+	 *   }
+	 * };
+	 * ```
+	 */
+   	eventHandlers?: IEventHandlers<HTMLAnchorElement, CardEventType>;
 }
 ```
 ```ts

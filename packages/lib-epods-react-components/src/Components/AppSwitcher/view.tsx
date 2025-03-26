@@ -3,11 +3,12 @@ import { rectSortingStrategy } from '@dnd-kit/sortable';
 import React, { ReactNode, useEffect, useRef, useState } from 'react';
 import { ArrowDirection, FocusManager } from '../../Lib/FocusManager';
 import meta from '../../meta-data.json';
-import { AppCard } from './AppCard';
+import { AppCard } from './components/AppCard';
 import { MultipleContainers } from './components/MultipleContainers';
 import { EPO_APPS } from './EPOApps';
 import { ISmartProps, ProjectData } from './types';
 import { Icon } from '..';
+import { isDSIcon } from '../Icon';
 
 // Multicolored Icons
 import CKTLogo from './logos/CKT.svg';
@@ -17,6 +18,7 @@ import SuccessFactorsLogo from './logos/SuccessFactors.svg';
 import EPyQUE from './logos/EPyQUE.svg';
 import Temporary from './logos/Temporary.svg';
 import Intranet from './logos/Intranet.svg';
+import { useCardEventHandlerContext } from './hooks/useCardEventHandlerContext';
 
 const SVG_ICONS: Record<string, string> = {
   CKTLogo: CKTLogo,
@@ -43,6 +45,8 @@ export const View = (props: ISmartProps) => {
   const [projects, setProjects] = useState<ProjectData[]>(applications);
   const [items, setItems] = useState<{ projects: Array<string | number> }>({ projects: [] });
   const didMount = useRef(false);
+  const { cardEventHandlerMap, emitEvent } = useCardEventHandlerContext(applications.map((app) => String(app.id)));
+  
   const iconMap: Record<string, string> = { ...SVG_ICONS, ...iconography };
 
   useEffect(() => {
@@ -56,7 +60,13 @@ export const View = (props: ISmartProps) => {
     }
     setProjectCards(
       projects.map((project: ProjectData) => (
-        <AppCard key={project.id} project={project} icon={SetupIcon(project, iconMap)} />
+        <AppCard
+          key={project.id}
+          project={project}
+          icon={SetupIcon(project, iconMap)}
+          cardEventHandlers={cardEventHandlerMap[String(project.id)] ?? {}}
+          emitEvent={emitEvent}
+        />
       ))
     );
     setItems({ projects: transformToSimpleArray(projects) });
@@ -88,7 +98,7 @@ export const View = (props: ISmartProps) => {
         />
       ) : (
         <FocusManager enableLooping whitelistSelector="section" direction={ArrowDirection.LeftRight}>
-          <div className="epods-switcher-no-drag">
+          <div className="epods-switcher-no-drag" data-testid="epo-appSwitcher-non-drag">
             {projectCards.map((project: ReactNode) => {
               return project;
             })}
@@ -116,17 +126,31 @@ const transformToSimpleArray = (projectArray: ProjectData[]): Array<string | num
 };
 
 const SetupIcon = (project: ProjectData, iconMap: Record<string, string>): ReactNode => {
-  const { label, icon, iconSource } = project;
-  if (!icon) {
-    return <Icon icon="mode_edit" size="large" className="epods-switcher-logo-icon" />;
+  const { label, iconSource } = project;
+  
+  const hasIcon = isDSIcon(project.icon);
+  
+  let icon = project.icon ?? '';
+
+  if (!iconMap[icon] && !hasIcon) {
+    icon = 'temporary_icon';
   }
 
   switch (iconSource) {
     case 'ICON':
-      return <Icon icon={icon} size="large" className="epods-switcher-logo-icon" />;
+      return (
+        <Icon icon={icon} size="large" className="epods-switcher-logo-icon" data-testid="epods-switcher-logo-icon" />
+      );
     case 'SVG':
       return <img src={iconMap[icon]} alt={`${label} icon`} className="epods-switcher-logo-image" />;
     default:
-      return <Icon icon="mode_edit" size="large" className="epods-switcher-logo-icon" />;
+      return (
+        <Icon
+          icon="temporary_icon"
+          size="large"
+          className="epods-switcher-logo-icon"
+          data-testid="epods-switcher-logo-icon"
+        />
+      );
   }
 };

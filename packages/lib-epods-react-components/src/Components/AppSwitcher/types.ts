@@ -1,6 +1,7 @@
 import { CancelDrop, KeyboardCoordinateGetter, Modifiers, UniqueIdentifier } from '@dnd-kit/core';
 import { SortingStrategy } from '@dnd-kit/sortable';
-import { ReactNode } from 'react';
+import { DOMAttributes, ReactNode } from 'react';
+import { IEventHandlers } from '../../Lib/EventHandlerManager/types';
 
 export interface ISmartState {}
 
@@ -87,8 +88,30 @@ export type IDummyProps = IDummyOwnProps & ISmartOwnStateToDummyProps & ISharedP
 
 export interface IDummyOwnProps {}
 
-// Types for event handlings
-export interface IHandlers {}
+export type CardEventNameEnum<T = Element> = Pick<DOMAttributes<T>, 'onKeyDown' | 'onTouchStart' | 'onClick'>;
+
+export const CARD_EVENT_NAMES = ['onKeyDown', 'onTouchStart', 'onClick'] as const;
+
+/**
+ * Interface represents event handlers for an anchor (`<a>`) element.
+ * It restricts event handlers to only the ones defined in `CardEventNameEnum`,
+ * which includes `onKeyDown`, `onTouchStart`, and `onClick`.
+ */
+export interface IHandlers {
+  /**
+   * A collection of event handlers specifically for an anchor (`<a>`) element.
+   * The allowed event handlers are restricted to:
+   * - `onKeyDown`: Keyboard event handler
+   * - `onTouchStart`: Touch event handler
+   * - `onClick`: Mouse event handler
+   *
+   * These handlers are provided as functions that receive an event object
+   * and an identifier (`id`), which helps track the target element.
+   *
+   * @type {IEventHandlers<HTMLAnchorElement, keyof CardEventNameEnum>}
+   */
+  eventHandlers?: IEventHandlers<HTMLAnchorElement, keyof CardEventNameEnum>;
+}
 
 export interface MultipleContainerProps {
   adjustScale?: boolean;

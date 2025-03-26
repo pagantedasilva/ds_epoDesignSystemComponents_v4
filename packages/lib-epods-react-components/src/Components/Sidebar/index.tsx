@@ -1,4 +1,9 @@
-import { ISmartProps, SidebarGroupProps as _SidebarGroupProps, SidebarItemProps as _SidebarItemProps } from './types';
+import React from 'react';
+import { ISmartProps } from './types';
+
+import { SidebarItemProps as _SidebarItemProps } from './types';
+import { SidebarSplitItemProps as _SidebarSplitItemProps } from './types';
+import { SidebarGroupProps as _SidebarGroupProps } from './types';
 import { CustomSidebar } from './view';
 
 import { SidebarMultiItem as _SidebarMultiItem } from './viewSidebarConnectedItems';
@@ -9,6 +14,7 @@ import { SidebarMenuItem as _SidebarMenuItem } from './viewSidebarMenuItem';
 import { SidebarSplitItem as _SidebarSplitItem } from './viewSidebarSplitItem';
 
 export type SidebarItemProps = _SidebarItemProps;
+export type SidebarSplitItemProps = _SidebarSplitItemProps;
 export type SidebarGroupProps = _SidebarGroupProps;
 
 export type SideBarProps = Omit<ISmartProps, 'css'>;

@@ -32,7 +32,7 @@ import { Container, ContainerProps } from '../../Drag-and-drop/components';
 import { coordinateGetter as multipleContainersCoordinateGetter } from '../../Drag-and-drop/multipleContainersKeyboardCoordinates';
 import { MIcon } from '../../Icon';
 import { Items, MultipleContainerProps, SortableItemProps } from '../types';
-import { Item } from './components/Item/Item';
+import { Item } from './Item';
 
 const animateLayoutChanges: AnimateLayoutChanges = (args) =>
   defaultAnimateLayoutChanges({ ...args, wasDragging: true });
@@ -355,6 +355,7 @@ export function MultipleContainers({
       modifiers={modifiers}
     >
       <div
+        data-testid="epo-appSwitcher-drag"
         style={{
           display: 'inline-grid',
           gridAutoFlow: vertical ? 'row' : 'column',

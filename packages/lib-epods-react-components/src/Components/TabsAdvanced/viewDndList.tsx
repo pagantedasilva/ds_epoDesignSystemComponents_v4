@@ -1,4 +1,4 @@
-import React, { useContext, useRef, useState } from 'react';
+import React, { useContext, useEffect, useRef, useState } from 'react';
 import { TabsContext } from '.';
 import { createPortal } from 'react-dom';
 import { useStyletron } from 'styletron-react';
@@ -35,7 +35,7 @@ import {
 import { uListStyles, listItemStyles } from './styles';
 import { findIndexes, findItemAndIndexById, getProcessedOptions } from './utils';
 import { FloatingContextMenu } from '../Floating-ui/Components/viewFloatingElements';
-import type { TOnClick, IMenuItem } from '../Floating-ui/types';
+import type { IMenuItem } from '../Floating-ui/types';
 import { useContextMenu } from '../Contextmenu';
 
 export const DndList = (props: DndListProps) => {
@@ -46,7 +46,7 @@ export const DndList = (props: DndListProps) => {
 
   const tabsContext = useContext(TabsContext);
 
-  const { items, swapSession, phantom, currentEditingTab } = tabsContext || {};
+  const { items, swapSession, phantom, currentEditingTab, setIsDragging } = tabsContext || {};
 
   const activationConstraint = {
     distance: DND_ACTIVATION_DISTANCE,
@@ -74,6 +74,7 @@ export const DndList = (props: DndListProps) => {
   const sensors = useSensors(mouseSensor, touchSensor, keyboardSensor);
 
   function handleDragStart(event) {
+    setIsDragging(true);
     const activeElement = document.activeElement as HTMLElement;
     if (activeElement && typeof activeElement.blur === 'function') {
       activeElement.blur();
@@ -94,6 +95,7 @@ export const DndList = (props: DndListProps) => {
   };
 
   const handleDragEnd = () => {
+    setIsDragging(false);
     setActiveDndItem(undefined);
     updateNavState();
   };
@@ -226,8 +228,8 @@ const DndItem = ({ item, index, makeTabVisible, isDragOverlay }: DndItemProps) =
               setCurrentEditingTab(id);
               makeTabVisible();
             } else {
-              // activateTab(id, index);
-              activateTab(id);
+              // Pass index + 1 to work in Ansera
+              activateTab(id, index + 1);
             }
           }
         }}
@@ -249,7 +251,8 @@ const DndItem = ({ item, index, makeTabVisible, isDragOverlay }: DndItemProps) =
           onClick={(event, selectedItem) => {
             if (event.item.actionId === RENAME_ACTION) {
               setTimeout(() => {
-                activateTab(item.id);
+                // Pass index + 1 to work in Ansera
+                activateTab(item.id, index + 1);
                 setCurrentEditingTab(item.id);
               }, 200);
             } else if (onDropdownAction) {

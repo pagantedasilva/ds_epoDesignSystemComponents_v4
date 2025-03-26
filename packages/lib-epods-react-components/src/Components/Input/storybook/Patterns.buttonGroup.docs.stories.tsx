@@ -50,7 +50,7 @@ export const Group = ({ error, positive, disabled, size, warning, ...args }: Inp
           console.log(myRef);
         }}
       />
-      <Button iconBefore="warning" theme="tertiary" shape="last" />
+      <Button iconBefore="warning" theme="tertiary" shape="last" aria-label="warning" />
     </div>
   );
 };

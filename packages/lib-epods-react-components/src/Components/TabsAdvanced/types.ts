@@ -28,7 +28,7 @@ export interface IDropdownEvent {
 export interface TabsAdvancedProps {
   items: ITabItem[];
   activeItemId: TtabId | undefined;
-  activateTab: (id: TtabId) => void; // TODO check in Ansera
+  activateTab: (id: TtabId, index?: number) => void; // index is neccessary for this handler in Ansera, but optional in the rest of cases
   onTabRenamed?: (id: TtabId, newName: string) => void;
   dropdownOptions?: TTabPopoverOption[];
   contextMenuOptions?: TTabPopoverOption[];
@@ -51,6 +51,8 @@ export interface TabsAdvancedProps {
 export interface ITabsContextTypeExtended extends TabsAdvancedProps {
   currentEditingTab: TtabId | undefined;
   setCurrentEditingTab: React.Dispatch<React.SetStateAction<TtabId | undefined>>;
+  isDragging: boolean;
+  setIsDragging: React.Dispatch<React.SetStateAction<boolean>>;
 }
 
 export interface DndListProps {

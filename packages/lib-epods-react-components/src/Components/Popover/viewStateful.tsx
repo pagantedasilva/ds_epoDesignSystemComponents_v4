@@ -5,12 +5,13 @@ import { IDummyProps, State } from './typesStateful';
 import { overrides as customOverrides } from './overrides';
 
 export const StatefulPopover = (props: IDummyProps) => {
-  const { showArrow = true, anchorProps, overrides, triggerType, ...rest } = props;
+  const { showArrow = true, anchorProps, overrides, triggerType, autoFocus = false, ...rest } = props;
 
   return (
     <BWStatefulPopover
       showArrow={showArrow}
       {...rest}
+      autoFocus={autoFocus}
       triggerType={triggerType}
       overrides={overrides ? mergeOverrides(customOverrides(props), overrides) : customOverrides(props)}
     >

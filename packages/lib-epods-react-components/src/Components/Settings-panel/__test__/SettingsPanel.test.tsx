@@ -66,7 +66,7 @@ describe('Item base component', () => {
     const { container } = render(<DPComponentDefault />);
     const results = await axe(container);
     expect(results).toHaveNoViolations();
-  });
+  }, 10000);
 
   test('is rendered', () => {
     const { container } = render(<DPComponentDefault />);

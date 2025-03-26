@@ -52,7 +52,7 @@ export const _neutralDarkVariables = {
     '--epods--color-bg-active': 'var(--epods--color-bluegrey-700)',
     '--epods--color-bg-primary-active': 'var(--epods--color-lightblue-200)',
     '--epods--color-bg-secondary-active': 'var(--epods--color-grey-800)',
-    '--epods--color-bg-tertiary-active': 'var(--epods--color-grey-900)',
+    '--epods--color-bg-tertiary-active': 'var(--epods--color-bluegrey-700)',
     '--epods--color-bg-toggle-active': 'var(--epods--color-bluegrey-600)',
     '--epods--color-bg-highlight-active': 'var(--epods--color-lightblue-100)',
   },
@@ -484,8 +484,8 @@ export const _neutralDarkVariablesDropdown = {
   '--epods--color-bg-tertiary-active': [
     {
       label: 'grey-900',
-      id: 'var(--epods--color-grey-900)',
-      before: <span style={beforeOptions('var(--epods--color-grey-900)')}></span>,
+      id: 'var(--epods--color-bluegrey-700)',
+      before: <span style={beforeOptions('var(--epods--color-bluegrey-700)')}></span>,
     },
   ],
   '--epods--color-bg-toggle-active': [

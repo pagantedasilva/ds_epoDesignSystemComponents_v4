@@ -190,7 +190,7 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
         onClick={() => {
           const _getOpen = !isOpen;
           setOpen(!isOpen);
-          _getOpen && onOpenCallback && onOpenCallback();
+          _getOpen ? onOpenCallback && onOpenCallback() : onClose && onClose();
         }}
         onClickOutside={() => {
           closeDropdownButton();

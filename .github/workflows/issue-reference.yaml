@@ -1,0 +1,90 @@
+name: Create Issue Reference in PR Template
+
+on:
+  pull_request:
+    types: [opened, synchronize]
+
+jobs:
+  update-template:
+    runs-on: [design-system-default]
+    permissions:
+      contents: read
+      pull-requests: write
+
+    steps:
+    - name: Extract issue number from branch name
+      env:
+        GITHUB_HEAD_REF: ${{ github.head_ref }}
+      run: |
+        BRANCH_NAME="${GITHUB_HEAD_REF}"
+        # accept 
+        # `issue-123/*`, 
+        # `issue_123/*`, 
+        # `*/issue-123/*`, 
+        # `*/issue_123/*`
+        if [[ "$BRANCH_NAME" =~ (issue[-_])([0-9]+) ]]; then
+          ISSUE_NUMBER="${BASH_REMATCH[2]}"
+        else
+          ISSUE_NUMBER=""
+        fi
+        echo "ISSUE_NUMBER=$ISSUE_NUMBER" >> $GITHUB_ENV
+        echo "ISSUE_NUMBER: $ISSUE_NUMBER"
+
+    - name: Update pull request template
+      env:
+        GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        PR_NUMBER: ${{ github.event.pull_request.number }}
+        GH_ORG: ${{ github.event.repository.owner.login }}
+        GH_REPO: ${{ github.event.repository.full_name }}
+      run: |
+        ISSUE_NUMBER="${ISSUE_NUMBER}"
+        PR_NUMBER="${PR_NUMBER}"
+        GH_ORG="${GH_ORG}"
+        GH_REPO="${GH_REPO}"
+
+        GITHUB_TOKEN="${GITHUB_TOKEN}"
+
+        # if ISSUE_NUMBER is empty, skip PR update
+        if [ -z "$ISSUE_NUMBER" ]; then
+          echo "No issue number found. Skipping PR update."
+          exit 0
+        fi
+
+        PR_URL="https://git.epo.org/api/v3/repos/${GH_REPO}/pulls/${PR_NUMBER}"
+
+        echo "Fetching PR #${PR_NUMBER} from ${GH_REPO}"
+
+        # Get the current PR body (remove any possible \r in the output)
+        PR_BODY=$(curl -s -H "Authorization: Bearer ${GITHUB_TOKEN}" \
+                        -H "Accept: application/vnd.github.v3+json" \
+                        "${PR_URL}" | jq -r '.body' | sed 's/\r$//')
+
+        if [ -z "$PR_BODY" ] || [ "$PR_BODY" == "null" ]; then
+          echo "Error: Unable to fetch PR body or PR not found."
+          exit 1
+        fi
+
+        # Skip PR body update if <!-- ISSUE_LINK --> not found
+        if ! echo "$PR_BODY" | grep -q "<!-- ISSUE_LINK -->"; then
+          echo "No <!-- ISSUE_LINK --> found in PR body. Skipping update."
+          exit 0
+        fi
+        
+        ISSUE_LINK="https://git.epo.org/${GH_ORG}/DS-management/issues/${ISSUE_NUMBER}"
+
+         # Update PR body, inserting issue number instead of comment <!-- ISSUE_LINK -->
+        UPDATED_BODY=$(echo "$PR_BODY" | sed "s|<!-- ISSUE_LINK -->|[#${ISSUE_NUMBER}](${ISSUE_LINK})|")
+
+        # Update PR body with GH API
+        RESPONSE=$(curl -s -o /dev/null -w "%{http_code}" -X PATCH "${PR_URL}" \
+            -H "Authorization: Bearer ${GITHUB_TOKEN}" \
+            -H "Accept: application/vnd.github.v3+json" \
+            -H "Content-Type: application/json" \
+            --data "$(jq -n --arg body "$UPDATED_BODY" '$body | gsub("\r"; "") | {body: .}')" )
+
+        if [ "$RESPONSE" -ne 200 ]; then
+          echo "Error: Failed to update PR. HTTP Status: $RESPONSE"
+          exit 1
+        fi
+
+        echo "PR #${PR_NUMBER} updated successfully with issue link: ${ISSUE_LINK}"

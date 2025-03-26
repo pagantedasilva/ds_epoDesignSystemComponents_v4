@@ -1,0 +1,13 @@
+# owner of all DS monorepo
+* @ayakymova-external
+
+# owners for the packages
+/packages/lib-epods-react-components-corporate/ @savchenkod-external @yyatskiv-external @ayakymova-external
+
+/packages/lib-epods-ckeditor-build/ @yyatskiv-external @ayakymova-external
+/packages/lib-epods-ckeditor-component/ @yyatskiv-external @ayakymova-external
+
+/packages/lib-epods-react-components/ @fmaierean-external @ipistol-external @ayakymova-external
+
+# for all CI/CD files (GitHub Actions)
+.github/workflows/ @ipistol-external @ayakymova-external

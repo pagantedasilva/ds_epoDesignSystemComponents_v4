@@ -161,7 +161,7 @@ export const DisplayDossierNumber = () => {
         <h2>Select input data</h2>
         <FormControl caption="Select the phase" label={<>Phase</>} className="mr-s">
           <Dropdown
-            className={css({ width: '300px', marginRight: '20px' })}
+            className={css({ width: '300px' })}
             id="epo-dropdown-82728"
             value={phaseValue}
             onChange={(params) => setPhaseValue(params.value)}
@@ -404,7 +404,7 @@ export const ApplicationNumberCallbacks = () => {
         <h2>Select input data</h2>
         <FormControl caption="Select the phase" label={<>Phase</>} className="mr-s">
           <Dropdown
-            className={css({ width: '300px', marginRight: '20px' })}
+            className={css({ width: '300px' })}
             id="epo-dropdown-82728"
             value={phaseValue}
             onChange={(params) => setPhaseValue(params.value)}
@@ -452,7 +452,7 @@ export const ApplyCustomFormatValueBeforeCopy = () => {
         <h2>Select input data</h2>
         <FormControl caption="Select the phase" label={<>Phase</>} className="mr-s">
           <Dropdown
-            className={css({ width: '300px', marginRight: '20px' })}
+            className={css({ width: '300px' })}
             id="epo-dropdown-82728"
             value={phaseValue}
             onChange={(params) => setPhaseValue(params.value)}
@@ -502,7 +502,7 @@ export const DisplayDossierNumberAndPublicationNumber = () => {
         <h2>Select input data</h2>
         <FormControl caption="Select the phase" label={<>Phase</>} className="mr-s">
           <Dropdown
-            className={css({ width: '300px', marginRight: '20px' })}
+            className={css({ width: '300px' })}
             id="epo-dropdown-82728"
             value={phaseValue}
             onChange={(params) => setPhaseValue(params.value)}
@@ -551,7 +551,7 @@ export const DisplayOnlyPublicationNumber = () => {
         <h2>Select input data</h2>
         <FormControl caption="Select the phase" label={<>Phase</>} className="mr-s">
           <Dropdown
-            className={css({ width: '300px', marginRight: '20px' })}
+            className={css({ width: '300px' })}
             id="epo-dropdown-82728"
             value={phaseValue}
             onChange={(params) => setPhaseValue(params.value)}

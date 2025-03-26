@@ -31,6 +31,7 @@ export { FileUpload } from './Upload';
  */
 export { Accordion } from './Accordion';
 export { ApplicationNumber } from './Application-number';
+export { AppSwitcher } from './AppSwitcher';
 export { DossierInput } from './Dossier-input';
 export { Avatar } from './Avatar';
 export { Badge } from './Badge';

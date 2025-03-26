@@ -38,7 +38,9 @@
 				background-color: var(--epods--color-bg);
 				z-index: 1;
 				.epods-switcher-text {
-					display: grid;
+					display: flex;
+					flex-direction: column;
+					// max-width: 100%;
 				}
 			}
 			&:visited {
@@ -52,7 +54,9 @@
 			background-color: var(--epods--color-bg-hover);
 			z-index: 1;
 			.epods-switcher-text {
-				display: grid;
+				display: flex;
+				flex-direction: column;
+        word-break: break-word;
 			}
 			.epods-switcher-indicator {
 				display: none;
@@ -71,7 +75,7 @@
 	&-logo {
 		height: var(--epods--app-switcher-logo-height);
 		width: var(--epods--app-switcher-logo-width);
-		color: var(--epods--color-text-primary);
+		color: var(--epods--color-text-ds-blue);
 		padding: var(--epods--space-inset-m);
 		padding-bottom: var(--epods--app-switcher-p-logo-bottom);
 		&-image {

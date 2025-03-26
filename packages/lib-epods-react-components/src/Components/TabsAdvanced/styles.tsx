@@ -4,7 +4,7 @@ import { focusRingInset } from '../../Themes/base/focusRing';
 import { TSize, TtabId } from './types';
 import { Theme } from 'baseui';
 
-export const rootScrollableStyles = (size: TSize): StyleObject => {
+export const rootScrollableStyles = (size: TSize, isDragging: boolean): StyleObject => {
   const componentHeight: Record<TSize, number> = {
     mini: FRAME_HEIGHT_MINI,
     compact: FRAME_HEIGHT_COMPACT,
@@ -16,6 +16,7 @@ export const rootScrollableStyles = (size: TSize): StyleObject => {
     height: `${componentHeight[size] || FRAME_HEIGHT_DEFAULT}px`,
     pointerEvents: 'none',
     maxWidth: 'max-content',
+    outline: isDragging ? '1px dashed var(--epods--color-blue-a-700)' : 'none',
   };
 };
 export const navButtonContainerStyles: StyleObject = {
@@ -133,8 +134,8 @@ export const TabItemStyles = ({
 }: TabItemStylesParams): StyleObject => {
   const handleCursor = () => {
     if (disabled) return 'not-allowed';
+    if (isDragOverlay) return 'grabbing';
     if (!isTabEditing && !isDragging) return 'grab';
-    if (!isTabEditing && isDragging) return 'grabbing';
     return 'default';
   };
   return {

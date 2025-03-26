@@ -84,11 +84,14 @@ export const Basic = () => {
   const [css] = useStyletron();
 
   return (
-    <div className="d-flex flex-column align-items-center">
-      <div className="d-flex">
+    <div className="d-flex">
+      <div className="d-flex flex-column border rounded p-m">
+        <h2>Select input data</h2>
         <FormControl caption="Select the phase" label={<>Phase</>} className="mr-s">
           <Dropdown
-            className={css({ width: '350px', marginRight: '20px' })}
+            className={css({
+              width: '300px'
+            })}
             id="epo-dropdown-82728"
             value={phaseValue}
             onChange={(params) => setPhaseValue(params.value)}
@@ -125,8 +128,9 @@ export const ApplicationNumberWithoutPhase = () => {
   const [css] = useStyletron();
 
   return (
-    <div className="d-flex flex-column align-items-center">
-      <div className="d-flex">
+    <div className="d-flex">
+      <div className="d-flex flex-column border rounded p-m">
+        <h2>Select input data</h2>
         <FormControl caption="Select the application number" label={<>Application number</>}>
           <Dropdown
             className={css({ width: '300px' })}
@@ -155,8 +159,9 @@ export const DisplayDossierNumber = () => {
   const [css] = useStyletron();
 
   return (
-    <div className="d-flex flex-column align-items-center">
-      <div className="d-flex">
+    <div className="d-flex">
+      <div className="d-flex flex-column border rounded p-m">
+        <h2>Select input data</h2>
         <FormControl caption="Select the phase" label={<>Phase</>} className="mr-s">
           <Dropdown
             className={css({ width: '300px', marginRight: '20px' })}
@@ -360,8 +365,9 @@ export const ApplicationNumberWithMenu = () => {
   const dossierNumber = 'SA 154 38987';
 
   return (
-    <div className="d-flex flex-column align-items-center">
-      <div className="d-flex">
+    <div className="d-flex">
+      <div className="d-flex flex-column border rounded p-m">
+        <h2>Select input data</h2>
         <FormControl caption="Select the phase" label={<>Phase</>} className="mr-s">
           <Dropdown
             className={css({ width: '300px', marginRight: '20px' })}
@@ -383,7 +389,7 @@ export const ApplicationNumberWithMenu = () => {
           />
         </FormControl>
       </div>
-      <div className="mt-l">
+      <div className="mt-l align-self-start">\
         <ApplicationNumber
           phase={phaseValue[0].id}
           number={appNumberValue[0].number}
@@ -413,8 +419,9 @@ export const ApplicationNumberCallbacks = () => {
   const [css] = useStyletron();
 
   return (
-    <div className="d-flex flex-column align-items-center">
-      <div className="d-flex">
+    <div className="d-flex">
+      <div className="d-flex flex-column border rounded p-m">
+        <h2>Select input data</h2>
         <FormControl caption="Select the phase" label={<>Phase</>} className="mr-s">
           <Dropdown
             className={css({ width: '300px', marginRight: '20px' })}
@@ -460,8 +467,9 @@ export const ApplyCustomFormatValueBeforeCopy = () => {
   const [css] = useStyletron();
 
   return (
-    <div className="d-flex flex-column align-items-center">
-      <div className="d-flex">
+    <div className="d-flex">
+      <div className="d-flex flex-column border rounded p-m">
+        <h2>Select input data</h2>
         <FormControl caption="Select the phase" label={<>Phase</>} className="mr-s">
           <Dropdown
             className={css({ width: '300px', marginRight: '20px' })}
@@ -483,7 +491,7 @@ export const ApplyCustomFormatValueBeforeCopy = () => {
           />
         </FormControl>
       </div>
-      <div className="mt-l">
+      <div className="ml-l p-m d-flex justify-content-center align-items-center">
         <ApplicationNumber
           phase={phaseValue[0].id}
           number={appNumberValue[0].number}

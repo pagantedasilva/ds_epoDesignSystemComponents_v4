@@ -27,10 +27,6 @@ env:
   BUILD_TOOL: npm
   PACKAGE: ${{ github.event.inputs.package || 'lib-epods-react-components' }}
 
-permissions:
-  contents: read
-  id-token: write
-
 jobs:
   build_deploy_gcs:
     env:
@@ -64,7 +60,7 @@ jobs:
         uses: actions/checkout@v4
         with:
           repository: platform/gh-actions
-          ref: v2.2
+          ref: master
           path: ./.github/epo
 
       - name: Set deployment source folder

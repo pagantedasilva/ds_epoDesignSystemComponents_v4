@@ -44,7 +44,8 @@ import FileNumberInputContextMenu from './Components/FileNumberInputContextMenu'
  * 	- Disabled (OFF) when any of onListClose, onItemSelect, onInputSelect is called
  * 	- List must be open in case of initial list being empty. The data comes after then list is open automatically if the input has the focus
  * Elements are bold depending on the input match. No bold is applied if the input is empty
- *
+ * Added 09.01.2025
+ *  - Fill the input with previous submitted (click on Open, enter on item) value when types a value that doesn't match and clicks outside
  */
 
 export const View = React.forwardRef((props: IDummyProps, ref: any) => {
@@ -246,6 +247,10 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
       setIsFilteringOn(false);
       setTypedString('');
       setNoOfTyping(0);
+      /**
+       * Keep the previous value for onClickOutside
+       */
+      setPreviousValue(inputValue);
     }
   };
 
@@ -652,6 +657,10 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
                       setIsFilteringOn(false);
                       setTypedString('');
                       setNoOfTyping(0);
+                      /**
+                       * Keep the previous value for onClickOutside
+                       */
+                      setPreviousValue(inputValue);
                     }
                   }}
                   size={size}

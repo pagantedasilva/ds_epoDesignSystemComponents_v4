@@ -35,6 +35,12 @@ export const argTypes = {
       type: 'number',
     },
   },
+  eventHandlers: {
+    description: 'The object with the custom event handlers applied on the app cards (for analytics purposes, shouldn\'t modify the cards behavior)',
+    control: {
+      type: 'object',
+    },
+  },
   onStateChange: {
     table: { disable: true },
     description:

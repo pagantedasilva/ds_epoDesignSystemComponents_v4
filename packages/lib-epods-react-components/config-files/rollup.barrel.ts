@@ -5,6 +5,7 @@ export const barrel = {
     'src/Utilities/hoc/index.tsx',
     'src/Components/Accordion/index.tsx',
     'src/Components/Application-number/index.tsx',
+    'src/Components/AppSwitcher/index.tsx',
     'src/Components/Avatar/index.tsx',
     'src/Components/Badge/index.tsx',
     'src/Components/Breadcrumbs/index.tsx',

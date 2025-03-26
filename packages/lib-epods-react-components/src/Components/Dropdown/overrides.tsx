@@ -192,7 +192,8 @@ export const overrides = (
         return (
           <CloseIconComponent
             style={{
-              display: 'block',
+              display: 'flex',
+              alignItems: 'center',
               height: '18px',
               lineHeight: 'var(--epods--font-size-p)',
               marginLeft: 'var(--epods--dropdown-action-icon-spacing)',

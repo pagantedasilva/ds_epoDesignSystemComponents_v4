@@ -12,6 +12,7 @@ export const StandardClausesDialog: FC<StandardClausesDialogPropsNext> = ({
   handleSave,
   standardCauses,
   mountNode,
+  minSearchLength
 }) => {
   const spanRef = useRef<HTMLSpanElement>(null);
 
@@ -52,7 +53,7 @@ export const StandardClausesDialog: FC<StandardClausesDialogPropsNext> = ({
           },
         }}
       >
-        <StandardClausesContent handleClose={handleClose} handleSave={onHandleSave} standardCauses={standardCauses} />
+        <StandardClausesContent handleClose={handleClose} handleSave={onHandleSave} standardCauses={standardCauses} minSearchLength={minSearchLength} />
       </Dialog>
       <span ref={spanRef}></span>
     </>

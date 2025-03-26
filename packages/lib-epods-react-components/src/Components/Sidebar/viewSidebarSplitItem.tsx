@@ -1,22 +1,23 @@
 import { useStyletron } from 'baseui';
 import { PLACEMENT, TRIGGER_TYPE } from 'baseui/popover';
-import React, { useEffect, useMemo, useState, useContext, useRef } from 'react';
-import { SidebarItemProps } from '.';
+import React, { useMemo, useState } from 'react';
 import { focusRingInset } from '../../Themes/base/focusRing';
 import { ComponentWithAs } from '../../Utilities/types/As';
 import { Button } from '../Button';
 import { MIcon } from '../Icon';
 import { Popover, StatefulPopover } from '../Popover';
 import { Tooltip } from '../Tooltip';
-import { STYLES, SidebarSizes, SplitItemSizes, getSize, ACTIVE_BAR_WIDTH, EXPANDED_RIGHT_WIDTH } from './styles';
+import { STYLES, SidebarSizes, SplitItemSizes, getSize } from './styles';
 import { SidebarContext } from './utils';
+import { SidebarSplitItemProps } from '.';
 
-export const SidebarSplitItem: ComponentWithAs<any, SidebarItemProps> = ({
+export const SidebarSplitItem: ComponentWithAs<any, SidebarSplitItemProps> = ({
   as = 'a',
   hasTooltip = true,
   customTooltip,
   isCollapsible = true,
   icon,
+  buttonStyles,
   isactive,
   children,
   size = 'default',
@@ -36,13 +37,6 @@ export const SidebarSplitItem: ComponentWithAs<any, SidebarItemProps> = ({
 
   const ACTIVE_BAR_WIDTH = 3;
   const EXPANDED_RIGHT_WIDTH = 35;
-
-  useEffect(() => {
-    // @ts-ignore
-    if (isactive == 'true') {
-      itemRef.current?.focus();
-    }
-  }, [isactive]);
 
   const isSplitted = useMemo(() => {
     return subItems !== undefined || hasSubitems;
@@ -188,6 +182,7 @@ export const SidebarSplitItem: ComponentWithAs<any, SidebarItemProps> = ({
                 ':hover': {
                   backgroundColor: 'var(--epods--color-bg-toggle-hover)',
                 },
+                ...buttonStyles,
               },
             },
           }}
