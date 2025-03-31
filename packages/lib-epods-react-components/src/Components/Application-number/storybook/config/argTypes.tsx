@@ -1,6 +1,27 @@
 import React from 'react';
 
 export const argTypes = {
+  size: {
+    description: 'Defines the size variant of the component',
+    defaultValue: 'default',
+    table: {
+      category: 'Layout',
+      disable: false,
+      type: {
+        summary: 'String',
+      },
+      defaultValue: {
+        summary: 'default',
+      },
+    },
+    type: {
+      required: false,
+    },
+    control: {
+      type: 'select',
+      options: ['mini', 'compact', 'default'],
+    },
+  },
   language: {
     description: 'Language of the component',
     table: {

@@ -1,15 +1,73 @@
 [data-epo='epo-application-number-#{$version}'],
 :root ::part(epo-application-number-#{$version}) {
-	--epods--application-number-height: 36px;
-	--epods--application-number-font-size: var(--epods--font-size-h5);
-	--epods--application-number-line-height: var(--epods--line-height-h5);
-	--epods--application-number-padding-vertical: 4px;
+  --epods--application-number-height: 36px;
+  --epods--application-number-padding-vertical: var(--epods--space-inset-xs);
 
-	--epods--application-number-phase-left-padding: 8px;
-	--epods--application-number-phase-right-padding: 8px;
+  --epods--application-number-default-font-size: var(--epods--font-size-c5);
+  --epods--application-number-default-line-height: var(--epods--line-height-c5);
 
-	@media screen and (min-width: $epo-laptop-xl2) {
-		--epods--application-number-phase-left-padding: 9px;
-		--epods--application-number-phase-right-padding: 9px;
-	}
+  --epods--application-number-compact-font-size: var(--epods--font-size-c5);
+  --epods--application-number-compact-line-height: var(--epods--line-height-c5);
+
+  --epods--application-number-mini-font-size: var(--epods--font-size-c6);
+  --epods--application-number-mini-line-height: var(--epods--line-height-c6);
+
+  --epods--application-number-phase-default-top-padding: 4px;
+  --epods--application-number-phase-default-bottom-padding: 4px;
+  --epods--application-number-phase-default-left-padding: 7px;
+  --epods--application-number-phase-default-right-padding: 7px;
+
+  --epods--application-number-phase-compact-top-padding: 2px;
+  --epods--application-number-phase-compact-bottom-padding: 2px;
+  --epods--application-number-phase-compact-left-padding: 7px;
+  --epods--application-number-phase-compact-right-padding: 7px;
+
+  --epods--application-number-phase-mini-top-padding: 2px;
+  --epods--application-number-phase-mini-bottom-padding: 2px;
+  --epods--application-number-phase-mini-left-padding: 7px;
+  --epods--application-number-phase-mini-right-padding: 7px;
+
+  --epods--application-number-procedure-default-top-padding: 4px;
+  --epods--application-number-procedure-default-bottom-padding: 4px;
+  --epods--application-number-procedure-default-left-padding: 7px;
+  --epods--application-number-procedure-default-right-padding: 7px;
+
+  --epods--application-number-procedure-compact-top-padding: 2px;
+  --epods--application-number-procedure-compact-bottom-padding: 2px;
+  --epods--application-number-procedure-compact-left-padding: 7px;
+  --epods--application-number-procedure-compact-right-padding: 7px;
+
+  --epods--application-number-procedure-mini-top-padding: 2px;
+  --epods--application-number-procedure-mini-bottom-padding: 2px;
+  --epods--application-number-procedure-mini-left-padding: 7px;
+  --epods--application-number-procedure-mini-right-padding: 7px;
+
+  --epods--application-number-language-default-top-padding: 4px;
+  --epods--application-number-language-default-bottom-padding: 4px;
+  --epods--application-number-language-default-left-padding: 4px;
+  --epods--application-number-language-default-right-padding: 4px;
+
+  --epods--application-number-language-compact-top-padding: 2px;
+  --epods--application-number-language-compact-bottom-padding: 2px;
+  --epods--application-number-language-compact-left-padding: 4px;
+  --epods--application-number-language-compact-right-padding: 4px;
+
+  --epods--application-number-language-mini-top-padding: 2px;
+  --epods--application-number-language-mini-bottom-padding: 2px;
+  --epods--application-number-language-mini-left-padding: 4px;
+  --epods--application-number-language-mini-right-padding: 4px;
+
+  @media screen and (min-width: $epo-laptop-xl2) {
+    --epods--application-number-phase-left-padding: 9px;
+    --epods--application-number-phase-right-padding: 9px;
+
+    --epods--application-number-procedure-default-left-padding: 8px;
+    --epods--application-number-procedure-default-right-padding: 8px;
+
+    --epods--application-number-procedure-compact-left-padding: 8px;
+    --epods--application-number-procedure-compact-right-padding: 8px;
+
+    --epods--application-number-procedure-mini-left-padding: 8px;
+    --epods--application-number-procedure-mini-right-padding: 8px;
+  }
 }

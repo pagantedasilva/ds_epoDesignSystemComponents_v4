@@ -1,11 +1,14 @@
-import { Theme } from '../../Themes/themeProvider/ThemeProvider';
-import { TPhaseColors, TProcedureLanguageColors } from './types';
+import { TPhaseColors, TProcedureLanguageColors, TSize } from './types';
 import { focusRing } from '../../Themes/base/focusRing';
 import { borderColor, borderStyle, borderWidth } from '../../Utilities/utils/Theming';
 import { ApplicationNumberThemes } from './themes';
 
-export const applicationPhaseStyle = (phase: string) => {
+export const applicationPhaseStyle = (phase: string, size: TSize) => {
   const { label, ...rest } = getPhaseDetails(phase);
+
+  const phasePadding = ApplicationNumberThemes.procedurePadding(size);
+  const fontSize = ApplicationNumberThemes.fontSize(size);
+  const lineHeight = ApplicationNumberThemes.lineHeight(size);
 
   return {
     display: 'flex',
@@ -13,20 +16,21 @@ export const applicationPhaseStyle = (phase: string) => {
     fontWeight: 'normal',
     borderTopLeftRadius: 'var(--epods--border-radius)',
     borderBottomLeftRadius: 'var(--epods--border-radius)',
-    paddingTop: 'var(--epods--application-number-padding-vertical)',
-    paddingBottom: 'var(--epods--application-number-padding-vertical)',
-    paddingLeft: 'var(--epods--application-number-phase-left-padding)',
-    paddingRight: 'var(--epods--application-number-phase-right-padding)',
-    fontSize: 'var(--epods--application-number-font-size)',
-    fontFamily: 'var(--epods--font-secondary)',
-    lineHeight: 'var(--epods--application-number-line-height)',
+    ...phasePadding,
+    ...fontSize,
+    ...lineHeight,
+    fontFamily: 'var(--epods--font-base)',
     ':focus': focusRing,
     ...rest,
   };
 };
 
-export const applicationLanguageStyle = (procedureCode: string) => {
+export const applicationLanguageStyle = (procedureCode: string, size: TSize) => {
   const languageStyle = getApplicationNumbeProcedureAndLanguageColors(procedureCode);
+
+  const languagePadding = ApplicationNumberThemes.languagePadding(size);
+  const fontSize = ApplicationNumberThemes.fontSize(size);
+  const lineHeight = ApplicationNumberThemes.lineHeight(size);
 
   return {
     border: 'none',
@@ -35,20 +39,17 @@ export const applicationLanguageStyle = (procedureCode: string) => {
     fontWeight: 'normal',
     borderTopRightRadius: 'var(--epods--border-radius)',
     borderBottomRightRadius: 'var(--epods--border-radius)',
-    paddingTop: 'var(--epods--application-number-padding-vertical)',
-    paddingBottom: 'var(--epods--application-number-padding-vertical)',
-    paddingLeft: ApplicationNumberThemes.languageLeftPadding,
-    paddingRight: ApplicationNumberThemes.languageRightPadding,
-    fontSize: 'var(--epods--application-number-font-size)',
-    fontFamily: 'var(--epods--font-secondary)',
+    ...languagePadding,
+    ...fontSize,
+    ...lineHeight,
+    fontFamily: 'var(--epods--font-base)',
     color: languageStyle.language.color,
     backgroundColor: languageStyle.language.backgroundColor,
-    lineHeight: 'var(--epods--application-number-line-height)',
     ':focus': focusRing,
   };
 };
 
-export const applicationProcedureStyle = (procedureCode: string, phase?: string) => {
+export const applicationProcedureStyle = (procedureCode: string, size: TSize, phase?: string) => {
   const procedureStyle = getApplicationNumbeProcedureAndLanguageColors(procedureCode);
 
   const borderLeftRadius = {
@@ -56,28 +57,22 @@ export const applicationProcedureStyle = (procedureCode: string, phase?: string)
     borderBottomLeftRadius: !phase ? 'var(--epods--border-radius)' : '0px',
   };
 
+  const procedurePadding = ApplicationNumberThemes.procedurePadding(size);
+  const fontSize = ApplicationNumberThemes.fontSize(size);
+  const lineHeight = ApplicationNumberThemes.lineHeight(size);
+
   return {
     display: 'flex',
     alignItems: 'center',
     fontWeight: 'normal',
-    paddingTop: ApplicationNumberThemes.procedureTopPadding,
-    paddingBottom: ApplicationNumberThemes.procedureBottomPadding,
-    paddingLeft: ApplicationNumberThemes.procedureLeftPadding,
-    paddingRight: ApplicationNumberThemes.procedureRightPadding,
-
-    borderTopColor: procedureStyle.procedure.borderTopColor,
-    borderRightColor: procedureStyle.procedure.borderRightColor,
-    borderBottomColor: procedureStyle.procedure.borderBottomColor,
-    borderLeftColor: procedureStyle.procedure.borderLeftColor,
-    ...borderStyle('solid'),
-    ...borderWidth('1px'),
-
-    fontSize: 'var(--epods--application-number-font-size)',
-    fontFamily: 'var(--epods--font-secondary)',
+    ...procedurePadding,
+    border: 'none',
+    ...fontSize,
+    ...lineHeight,
+    fontFamily: 'var(--epods--font-base)',
 
     color: procedureStyle.procedure.color,
     backgroundColor: procedureStyle.procedure.backgroundColor,
-    lineHeight: 'var(--epods--application-number-line-height)',
     ...borderLeftRadius,
     ':focus': focusRing,
   };
@@ -100,29 +95,41 @@ export const applicationNumberDossierLines = (procedureCode: string) => {
   };
 };
 
-export const applicationNumberDossierNumber = () => ({
-  marginTop: '2px',
-  marginLeft: '2px',
-  paddingLeft: '2px',
-  fontSize: 'var(--epods--application-number-font-size)',
-  fontFamily: 'var(--epods--font-secondary)',
-  lineHeight: 'var(--epods--application-number-line-height)',
-  border: 'none',
-  backgroundColor: 'transparent',
-  color: 'var(--epods--color-text-primary)',
-});
+export const applicationNumberDossierNumber = (size: TSize) => {
+  const fontSize = ApplicationNumberThemes.fontSize(size);
+  const lineHeight = ApplicationNumberThemes.lineHeight(size);
 
-export const applicationNumberPublicationNumber = () => ({
-  marginTop: '2px',
-  marginLeft: '2px',
-  paddingLeft: '2px',
-  fontSize: 'var(--epods--application-number-font-size)',
-  fontFamily: 'var(--epods--font-secondary)',
-  lineHeight: 'var(--epods--application-number-line-height)',
-  border: 'none',
-  backgroundColor: 'transparent',
-  color: 'var(--epods--color-text-primary)',
-});
+  return {
+    marginTop: '2px',
+    marginLeft: '2px',
+    paddingLeft: '2px',
+    ...fontSize,
+    ...lineHeight,
+    fontFamily: 'var(--epods--font-base)',
+
+    border: 'none',
+    backgroundColor: 'transparent',
+    color: 'var(--epods--color-text-primary)',
+  }
+};
+
+export const applicationNumberPublicationNumber = (size: TSize) => {
+  const fontSize = ApplicationNumberThemes.fontSize(size);
+  const lineHeight = ApplicationNumberThemes.lineHeight(size);
+
+  return {
+    marginTop: '2px',
+    marginLeft: '2px',
+    paddingLeft: '2px',
+    ...fontSize,
+    ...lineHeight,
+    fontFamily: 'var(--epods--font-base)',
+
+    border: 'none',
+    backgroundColor: 'transparent',
+    color: 'var(--epods--color-text-primary)',
+  }
+};
 
 const noneBorders = {
   borderTopWidth: '0px',

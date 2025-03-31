@@ -4,7 +4,7 @@ import { FormControl } from '../../Form-control';
 import { Dropdown } from '../../Dropdown';
 import { useState } from 'react';
 import { useStyletron } from '../../../Themes';
-import { TContextMenuItems, TPhaseTypes, TProcedureTypes } from '../types';
+import { TContextMenuItems, TPhaseTypes, TProcedureTypes, TSize } from '../types';
 import { PLACEMENT } from 'baseui/popover';
 import { Button } from '../../Button';
 import { MIcon } from '../../Icon';
@@ -264,6 +264,7 @@ const SamplePopover = (props: {
   appNumber: string;
   dossierNumber: string;
   publicationNumber: string;
+  size?: TSize
 }) => {
   const onItemSelect = (parameter: any) => {
     if (parameter.item.label.toLowerCase().includes('copy')) {
@@ -313,6 +314,7 @@ const SamplePopover = (props: {
         className="ml-s h-auto p-xs"
         theme="tertiary"
         endEnhancer={() => <MoreVert size="small" title="Open menu" />}
+        size={props.size}
       />
       <span ref={ref}></span>
     </StatefulPopover>

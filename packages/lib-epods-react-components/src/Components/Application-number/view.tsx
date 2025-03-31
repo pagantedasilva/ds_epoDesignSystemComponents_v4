@@ -24,6 +24,7 @@ function ViewLocal(props: IDummyProps) {
     dossierNumber,
     publicationNumber,
     procedureType = 'ns_default',
+    size = 'default',
     applicationNumberCopyCallback,
     dossierNumberCopyCallback,
     publicationNumberCopyCallback,
@@ -134,7 +135,7 @@ function ViewLocal(props: IDummyProps) {
   if (isPhaseDisplayed) {
     phaseLabel = validPhases.includes(phase) ? getPhaseDetails(phase.toLowerCase()).label : '';
     const validPhase = validPhases.includes(phase) ? phase : 'default';
-    phaseCssRules = css(applicationPhaseStyle(validPhase));
+    phaseCssRules = css(applicationPhaseStyle(validPhase, size));
   }
 
   const validatedProcedure = validProcedureTypes.includes(procedureType.toUpperCase()) ? procedureType : 'ns_default';
@@ -153,19 +154,19 @@ function ViewLocal(props: IDummyProps) {
           onClick={() => writeToClipboard(labelApplicationNumber, APPLICATION_NUMBER_TAG)}
         >
           {isPhaseDisplayed && (
-            <button
+            <div
               className={phaseCssRules}
               data-testid="epo-phase-application-number"
               data-epo={`epo-phase-application-number-${meta.version}`}
               {...restPhaseProps}
-              tabIndex={-1}
+              aria-label="codePhase"
             >
               {codePhase}
-            </button>
+            </div>
           )}
           <Tooltip content="Click to copy the number" placement="top">
             <button
-              className={css(applicationProcedureStyle(procedureCode, phase))}
+              className={css(applicationProcedureStyle(procedureCode, size, phase))}
               onKeyDown={(event) => handleOnKeyDown(event, labelApplicationNumber, APPLICATION_NUMBER_TAG)}
               data-epo={`epo-code-application-number-${meta.version}`}
               data-testid="epo-code-application-number"
@@ -174,15 +175,15 @@ function ViewLocal(props: IDummyProps) {
             </button>
           </Tooltip>
           {language && (
-            <button
-              className={css(applicationLanguageStyle(procedureCode))}
+            <div
+              className={css(applicationLanguageStyle(procedureCode, size))}
               data-epo={`epo-language-application-number-${meta.version}`}
               data-testid="epo-language-application-number"
               {...restLanguageProps}
-              tabIndex={-1}
+              aria-label="language"
             >
               {language}
-            </button>
+            </div>
           )}
         </div>
         <span ref={ref}></span>
@@ -193,7 +194,7 @@ function ViewLocal(props: IDummyProps) {
           <div className={css({ display: 'flex', position: 'relative' })}>
             <div className={css(applicationNumberDossierLines(procedureCode))}></div>
             <button
-              className={css(applicationNumberDossierNumber())}
+              className={css(applicationNumberDossierNumber(size))}
               onKeyDown={(event) => handleOnKeyDown(event, dossierNumber, DOSSIER_NUMBER_TAG)}
               data-epo={`epo-file-number-input-${meta.version}`}
               data-testid="epo-file-number-input"
@@ -210,7 +211,7 @@ function ViewLocal(props: IDummyProps) {
           <div className={css({ display: 'flex', position: 'relative' })}>
             <div className={css(applicationNumberDossierLines(procedureCode))}></div>
             <button
-              className={css(applicationNumberPublicationNumber())}
+              className={css(applicationNumberPublicationNumber(size))}
               onKeyDown={(event) => handleOnKeyDown(event, publicationNumber, PUBLICATION_NUMBER_TAG)}
               data-epo={`epo-publication-number-${meta.version}`}
               data-testid="epo-publication-number"

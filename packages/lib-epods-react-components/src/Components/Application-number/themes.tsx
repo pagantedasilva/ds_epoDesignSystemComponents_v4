@@ -14,8 +14,20 @@ export const ApplicationNumberThemes = {
   phaseReceivingSectionOfficeColor: 'var(--epods--color-grey-950)',
   phaseReceivingSectionOfficeBackgroundColor: 'var(--epods--color-yellow-800)',
 
-  phaseTopPadding: 'var(--epods--space-inset-xs)',
-  phaseBottomPadding: 'var(--epods--space-inset-xs)',
+  fontSize: (size: string) => ({
+    fontSize: `var(--epods--application-number-${size}-font-size)`,
+  }),
+
+  lineHeight: (size: string) => ({
+    lineHeight: `var(--epods--application-number-${size}-line-height)`,
+  }),
+
+  phasePadding: (size: string) => ({
+    paddingTop: `var(--epods--application-number-phase-${size}-top-padding)`,
+    paddingBottom: `var(--epods--application-number-phase-${size}-bottom-padding)`,
+    paddingLeft: `var(--epods--application-number-phase-${size}-left-padding)`,
+    paddingRight: `var(--epods--application-number-phase-${size}-right-padding)`,
+  }),
 
   languageColor: 'var(--epods--color-grey-0)',
   languageBackgroundColor: 'var(--epods--color-grey-1000)',
@@ -25,10 +37,19 @@ export const ApplicationNumberThemes = {
   languageLeftPadding: 'var(--epods--space-inset-xs2)',
   languageRightPadding: 'var(--epods--space-inset-xs2)',
 
-  procedureTopPadding: 'var(--epods--space-inset-xs)',
-  procedureBottomPadding: 'var(--epods--space-inset-xs)',
-  procedureLeftPadding: 'var(--epods--space-inset-s)',
-  procedureRightPadding: 'var(--epods--space-inset-s)',
+  procedurePadding: (size: string) => ({
+    paddingTop: `var(--epods--application-number-procedure-${size}-top-padding)`,
+    paddingBottom: `var(--epods--application-number-procedure-${size}-bottom-padding)`,
+    paddingLeft: `var(--epods--application-number-procedure-${size}-left-padding)`,
+    paddingRight: `var(--epods--application-number-procedure-${size}-right-padding)`,
+  }),
+
+  languagePadding: (size: string) => ({
+    paddingTop: `var(--epods--application-number-language-${size}-top-padding)`,
+    paddingBottom: `var(--epods--application-number-language-${size}-bottom-padding)`,
+    paddingLeft: `var(--epods--application-number-language-${size}-left-padding)`,
+    paddingRight: `var(--epods--application-number-language-${size}-right-padding)`,
+  }),
 
   procedureDefaultColor: 'var(--epods--color-grey-950)',
   procedureDefaultBackgroundColor: 'var(--epods--color-grey-0)',

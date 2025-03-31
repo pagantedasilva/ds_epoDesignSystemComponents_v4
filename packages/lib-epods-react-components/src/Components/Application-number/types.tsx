@@ -1,6 +1,8 @@
 import React from 'react';
 import { IHandlers } from '../Header/types';
 
+export type TSize = 'default' | 'mini' | 'compact';
+
 type TProcedure = {
   color: string;
   backgroundColor: string;
@@ -85,6 +87,11 @@ export interface ISharedOwnProps {
    */
   language?: string;
   /**
+   * Defines the size of the component
+   * @default `default`
+   */
+  size?: TSize;
+  /**
    * Defines the application phase
    */
   phase?: TPhaseTypes;
@@ -153,6 +160,6 @@ export interface ISharedOwnProps {
 type ISharedExternalProps = {};
 
 // Smart state to be passed to dummy through its props
-interface ISmartOwnStateToDummyProps {}
+interface ISmartOwnStateToDummyProps { }
 
 export type IDummyProps = ISharedOwnProps & ISmartOwnStateToDummyProps & IHandlers & ISharedExternalProps;
