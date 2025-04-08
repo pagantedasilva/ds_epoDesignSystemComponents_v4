@@ -12,7 +12,7 @@ const KeyItem = ({...props}: any) => {
 		borderRadius: '4px',
 		boxShadow: '0px 1px 0 0 var(--epods--color-grey-600)',
 		color: 'var(--epods--color-grey-800)',
-		fontFamily: 'var(--epods--font-secondary-semibold)',
+		fontFamily: 'var(--epods--font-base-semibold)',
 		marginLeft:'var(--epods--space-inset-xs)'
 	})}>{props.children}</span>)
 }

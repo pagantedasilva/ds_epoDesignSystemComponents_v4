@@ -20,7 +20,7 @@ export const ArrowLeftIcon = (props: IIconSVG) => {
 
 const primitives = {
   ...ColorPalette,
-  primaryFontFamily: 'var(--epods--font-secondary-bold)',
+  primaryFontFamily: 'var(--epods--font-base-bold)',
 };
 
 const overrides = {
@@ -129,154 +129,154 @@ const overrides = {
   },
   typography: {
     fontBaseP: {
-      fontFamily: 'var(--epods--font-secondary)',
+      fontFamily: 'var(--epods--font-base)',
       fontSize: 'var(--epods--font-size-p)',
       fontWeight: 'normal',
       lineHeight: 'var(--epods--line-height-p)',
     },
     fontBaseH1: {
-      fontFamily: 'var(--epods--font-secondary)',
+      fontFamily: 'var(--epods--font-base)',
       fontSize: 'var(--epods--font-size-h1)',
       fontWeight: 'normal',
       lineHeight: 'var(--epods--line-height-h1)',
     },
     fontBaseH2: {
-      fontFamily: 'var(--epods--font-secondary)',
+      fontFamily: 'var(--epods--font-base)',
       fontSize: 'var(--epods--font-size-h2)',
       fontWeight: 'normal',
       lineHeight: 'var(--epods--line-height-h2)',
     },
     fontBaseH3: {
-      fontFamily: 'var(--epods--font-secondary)',
+      fontFamily: 'var(--epods--font-base)',
       fontSize: 'var(--epods--font-size-h3)',
       fontWeight: 'normal',
       lineHeight: 'var(--epods--line-height-h3)',
     },
     fontBaseH4: {
-      fontFamily: 'var(--epods--font-secondary)',
+      fontFamily: 'var(--epods--font-base)',
       fontSize: 'var(--epods--font-size-h4)',
       fontWeight: 'normal',
       lineHeight: 'var(--epods--line-height-h4)',
     },
     fontBaseH5: {
-      fontFamily: 'var(--epods--font-secondary)',
+      fontFamily: 'var(--epods--font-base)',
       fontSize: 'var(--epods--font-size-h5)',
       fontWeight: 'normal',
       lineHeight: 'var(--epods--line-height-h5)',
     },
     fontBaseH6: {
-      fontFamily: 'var(--epods--font-secondary)',
+      fontFamily: 'var(--epods--font-base)',
       fontSize: 'var(--epods--font-size-h6)',
       fontWeight: 'normal',
       lineHeight: 'var(--epods--line-height-h6)',
     },
     font100: {
-      fontFamily: 'var(--epods--font-secondary)',
+      fontFamily: 'var(--epods--font-base)',
       fontSize: '12px',
       fontWeight: 'normal',
       lineHeight: '20px',
     },
     font150: {
-      fontFamily: 'var(--epods--font-secondary)',
+      fontFamily: 'var(--epods--font-base)',
       fontSize: '12px',
       fontWeight: '500',
       lineHeight: '20px',
     },
     font200: {
-      fontFamily: 'var(--epods--font-secondary-semibold)', // tabs
+      fontFamily: 'var(--epods--font-base-semibold)', // tabs
       fontSize: 'var(--epods--font-size-p)',
       fontWeight: 'normal',
       lineHeight: '22px',
     },
     font250: {
-      fontFamily: 'var(--epods--font-secondary)',
+      fontFamily: 'var(--epods--font-base)',
       fontSize: '14px',
       fontWeight: 500,
       lineHeight: '20px',
     },
     font300: {
-      fontFamily: 'var(--epods--font-secondary)',
+      fontFamily: 'var(--epods--font-base)',
       fontSize: '16px',
       fontWeight: 'normal',
       lineHeight: '24px',
     },
     font350: {
       // modified from button settings
-      fontFamily: 'var(--epods--font-secondary-semibold)',
+      fontFamily: 'var(--epods--font-base-semibold)',
       fontSize: '14px',
       fontWeight: 'normal',
       lineHeight: '18px',
     },
     font400: {
-      fontFamily: 'var(--epods--font-secondary)',
+      fontFamily: 'var(--epods--font-base)',
       fontSize: '16px',
       fontWeight: 'normal',
       lineHeight: '28px',
     },
     font450: {
       // modified from button settings
-      fontFamily: 'var(--epods--font-secondary-semibold)',
+      fontFamily: 'var(--epods--font-base-semibold)',
       fontSize: '16px',
       fontWeight: 'normal',
       lineHeight: '22px',
     },
     font550: {
       // modified from button settings
-      fontFamily: 'var(--epods--font-secondary-semibold)',
+      fontFamily: 'var(--epods--font-base-semibold)',
       fontSize: '18px',
       fontWeight: 'normal',
       lineHeight: '28px',
     },
     font650: {
-      fontFamily: 'var(--epods--font-secondary)',
+      fontFamily: 'var(--epods--font-base)',
       fontSize: '24px',
       fontWeight: 500,
       lineHeight: '32px',
     },
     font750: {
-      fontFamily: 'var(--epods--font-secondary)',
+      fontFamily: 'var(--epods--font-base)',
       fontSize: '28px',
       fontWeight: 500,
       lineHeight: '36px',
     },
     font850: {
-      fontFamily: 'var(--epods--font-secondary)',
+      fontFamily: 'var(--epods--font-base)',
       fontSize: '32px',
       fontWeight: 500,
       lineHeight: '40px',
     },
     font950: {
-      fontFamily: 'var(--epods--font-secondary)',
+      fontFamily: 'var(--epods--font-base)',
       fontSize: '36px',
       fontWeight: 500,
       lineHeight: '44px',
     },
     font1050: {
-      fontFamily: 'var(--epods--font-secondary)',
+      fontFamily: 'var(--epods--font-base)',
       fontSize: '40px',
       fontWeight: 500,
       lineHeight: '52px',
     },
     font1150: {
-      fontFamily: 'var(--epods--font-secondary-bold)',
+      fontFamily: 'var(--epods--font-base-bold)',
       fontSize: '36px',
       fontWeight: 500,
       lineHeight: '44px',
     },
     font1250: {
-      fontFamily: 'var(--epods--font-secondary-bold)',
+      fontFamily: 'var(--epods--font-base-bold)',
       fontSize: '44px',
       fontWeight: 500,
       lineHeight: '52px',
     },
     font1350: {
-      fontFamily: 'var(--epods--font-secondary-bold)',
+      fontFamily: 'var(--epods--font-base-bold)',
       fontSize: '52px',
       fontWeight: 500,
       lineHeight: '64px',
     },
     font1450: {
-      fontFamily: 'var(--epods--font-secondary-bold)',
+      fontFamily: 'var(--epods--font-base-bold)',
       fontSize: '96px',
       fontWeight: 500,
       lineHeight: '112px',

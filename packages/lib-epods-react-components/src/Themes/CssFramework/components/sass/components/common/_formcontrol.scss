@@ -2,8 +2,8 @@
 [data-epo='epo-form-control'],
 [data-epo='epo-file-number-input-#{$version}'],
 :root ::part(epo-file-number-input-#{$version}) {
-  --epods--fcontrol-label-font-family: var(--epods--font-secondary-semibold);
-  --epods--fcontrol-caption-font-family: var(--epods--font-secondary);
+  --epods--fcontrol-label-font-family: var(--epods--font-base-semibold);
+  --epods--fcontrol-caption-font-family: var(--epods--font-base);
 
   --epods--fcontrol-large-label-font-size: var(--epods--font-size-h4);
   --epods--fcontrol-default-label-font-size: var(--epods--font-size-h5);
@@ -18,13 +18,13 @@
   --epods--fcontrol-overlay-caption-font-size: var(--epods--font-size-h5);
   --epods--fcontrol-mini-caption-font-size: var(--epods--font-size-c6);
 
-	--epods--fcontrol-large-caption-line-height-size: var(--epods--line-height-h5);
-	--epods--fcontrol-default-caption-line-height-size: var(--epods--line-height-p);
-	--epods--fcontrol-compact-caption-line-height-size: var(--epods--line-height-c5);
-	--epods--fcontrol-mini-caption-line-height-size: var(--epods--line-height-c6);
+  --epods--fcontrol-large-caption-line-height-size: var(--epods--line-height-h5);
+  --epods--fcontrol-default-caption-line-height-size: var(--epods--line-height-p);
+  --epods--fcontrol-compact-caption-line-height-size: var(--epods--line-height-c5);
+  --epods--fcontrol-mini-caption-line-height-size: var(--epods--line-height-c6);
 
-	// Overwrites width: 100% on a wrapper <span> for the label when label is modified with overrides
-	> span {
-		width: auto;
-	}
+  // Overwrites width: 100% on a wrapper <span> for the label when label is modified with overrides
+  > span {
+    width: auto;
+  }
 }

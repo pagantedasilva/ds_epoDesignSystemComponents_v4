@@ -82,7 +82,7 @@ export const menuItemContentStyles = (
 });
 
 export const menuItemLabelStyles = (size: string, globalOverrides = {}, itemOverrides = {}): StyleObject => ({
-  fontFamily: 'var(--epods--font-secondary)',
+  fontFamily: 'var(--epods--font-base)',
   fontWeight: '100',
   fontSize:
     size === 'compact'

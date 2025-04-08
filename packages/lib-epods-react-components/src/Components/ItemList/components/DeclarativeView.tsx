@@ -124,7 +124,7 @@ export const mainButtonStyle = (disabled, signal = '', size = 'default') => {
     cursor: disabled ? 'unset' : 'pointer',
     color: getTextColor(disabled, signal),
     overflow: 'hidden',
-    fontFamily: 'var(--epods--font-secondary)',
+    fontFamily: 'var(--epods--font-base)',
     fontWeight: '100',
     fontSize: 'var(--epods--dropdown-default-font-size)',
   } as StyleObject;

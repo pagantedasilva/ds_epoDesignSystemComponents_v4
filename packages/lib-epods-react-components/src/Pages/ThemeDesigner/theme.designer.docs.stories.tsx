@@ -310,9 +310,9 @@ export const Example = () => {
     /* 		_returnString += '--epods--font-primary: ' + fontFamily[0].id + ";";
 		_returnString += '--epods--font-primary-semibold: ' + fontFamily[0].id + ";";
 		_returnString += '--epods--font-primary-bold: ' + fontFamily[0].id + ";";
-		_returnString += '--epods--font-secondary: ' + fontFamily[0].id + ";";
-		_returnString += '--epods--font-secondary-semibold: ' + fontFamily[0].id + ";";
-		_returnString += '--epods--font-secondary-bold: ' + fontFamily[0].id + ";"; */
+		_returnString += '--epods--font-base: ' + fontFamily[0].id + ";";
+		_returnString += '--epods--font-base-semibold: ' + fontFamily[0].id + ";";
+		_returnString += '--epods--font-base-bold: ' + fontFamily[0].id + ";"; */
     return {
       string: _returnString,
       data: {
@@ -322,9 +322,9 @@ export const Example = () => {
         /* 				'--epods--font-primary': fontFamily[0].id,
 				'--epods--font-primary-semibold': fontFamily[0].id,
 				'--epods--font-primary-bold': fontFamily[0].id,
-				'--epods--font-secondary': fontFamily[0].id,
-				'--epods--font-secondary-semibold': fontFamily[0].id,
-				'--epods--font-secondary-bold': fontFamily[0].id, */
+				'--epods--font-base': fontFamily[0].id,
+				'--epods--font-base-semibold': fontFamily[0].id,
+				'--epods--font-base-bold': fontFamily[0].id, */
       },
     };
   };

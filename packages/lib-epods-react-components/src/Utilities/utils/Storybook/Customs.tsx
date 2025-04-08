@@ -30,7 +30,7 @@ export const playgroundStyles = `
     color: var(--epods--color-text-primary);
     text-transform: none;
     font-size: var(--epods--font-size-p);
-    font-family: var(--epods--font-secondary-semibold);
+    font-family: var(--epods--font-base-semibold);
     font-weight: 100;
     letter-spacing: 0;
 }
@@ -110,7 +110,7 @@ select[class*="css-"] option, option {
     box-shadow: 0 0 0 1px var(--epods--color-bluegrey-300) inset !important;
     color: var(--epods--color-text-primary) !important;
     font-size: 15px !important;
-    font-family: var(--epods--font-secondary) !important;
+    font-family: var(--epods--font-base) !important;
     padding-top: 4px;
 padding-bottom: 6px;
   }
@@ -150,7 +150,7 @@ table.docblock-argstable thead *,
 table.docblock-argstable tfooter *  {
     /*color: var(--epods--color-text-primary);*/
     font-size: 15px;
-    font-family: var(--epods--font-secondary);
+    font-family: var(--epods--font-base);
 }
 
 

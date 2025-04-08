@@ -24,7 +24,7 @@
 [epo-theme='corporate'] ul[data-baseweb='menu'] li:not([role='option']) {
   border-top: 1px solid var(--epods--color-bluegrey-100);
   border-bottom: none;
-  font-family: var(--epods--font-secondary);
+  font-family: var(--epods--font-base);
   color: var(--epods--color-text-disabled);
   list-style: none;
   font-size: var(--epods--font-size-c5s);

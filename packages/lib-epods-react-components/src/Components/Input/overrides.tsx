@@ -94,7 +94,7 @@ export const overrides = (props: IDummyProps, dataProps: any, dataAria: any, noD
               marginTop: '0px',
               paddingLeft: '0px',
               color: 'var(--epods--color-text-ds-dark)',
-              fontFamily: 'var(--epods--font-secondary-semibold)',
+              fontFamily: 'var(--epods--font-base-semibold)',
             }
           : {
               ...InputBaseFontStyle(rest),

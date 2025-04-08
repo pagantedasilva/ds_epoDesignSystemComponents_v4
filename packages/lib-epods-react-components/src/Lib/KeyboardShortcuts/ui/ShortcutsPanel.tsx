@@ -111,7 +111,7 @@ export const CustomStatelessAccordion: React.FC<{
 
 						fontSize: 'var(--epods--font-size-p)',
 						lineHeight: 'var(--epods--line-height-p)',
-						fontFamily: 'var(--epods--font-secondary-semibold)',
+						fontFamily: 'var(--epods--font-base-semibold)',
 						':hover': {
 							color: 'var(--epods--color-text-primary)',
 						},

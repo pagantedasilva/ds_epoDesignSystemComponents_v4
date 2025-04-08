@@ -4,7 +4,7 @@ import { styled } from 'baseui';
 const DefaultHighlighted = styled('span', {
 	fontSize: 'var(--epods--font-size-p)',
 	lineHeight: 'var(--epods--line-height-p)',
-	fontFamily: 'var(--epods--font-secondary)',
+	fontFamily: 'var(--epods--font-base)',
 	// Note: this is var(--epods--color-deeppurple-a-100) with 0.2 opacity
 	backgroundColor: 'var(--epods--color-yellow-200)',
 });

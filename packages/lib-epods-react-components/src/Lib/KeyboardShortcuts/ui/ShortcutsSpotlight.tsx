@@ -99,7 +99,7 @@ const CustomSelect: React.FC<SelectProps & {}> = ({ ...rest }: SelectProps) => {
 						return {
 							...marginSize('0', '0', '0', '0'),
 							...paddingSize('0', '0', '0', '0'),
-							fontFamily: 'var(--epods--font-secondary)',
+							fontFamily: 'var(--epods--font-base)',
 							backgroundColor: 'transparent',
 						};
 					},

@@ -36,7 +36,7 @@ export const subtitleContainer = () => {
 export const boldText = () => {
   return {
     color: 'var(--epods--color-text-primary)',
-    fontFamily: 'var(--epods--font-secondary-bold)',
+    fontFamily: 'var(--epods--font-base-bold)',
     marginLeft: 'var(--epods--space-inset-m)',
     overflow: 'hidden',
     textOverflow: 'ellipsis',

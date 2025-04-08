@@ -23,7 +23,7 @@ export const LabelBase = ($disabled: boolean, size: string) => {
   const fontDef = {
     fontSize: `var(--epods--fcontrol-${_size}-label-font-size)`,
     lineHeight: `var(--epods--fcontrol-${_size}-label-line-height-size)`,
-    fontFamily: 'var(--epods--font-secondary-semibold)',
+    fontFamily: 'var(--epods--font-base-semibold)',
   };
   return {
     ...fontDef,
@@ -53,7 +53,7 @@ export const CaptionBase = (
       ? 'var(--epods--fcontrol-overlay-caption-font-size)'
       : 'var(--epods--fcontrol-mini-caption-font-size)',
     lineHeight: 'var(--epods--fcontrol-mini-caption-line-height-size)',
-    fontFamily: 'var(--epods--font-secondary)',
+    fontFamily: 'var(--epods--font-base)',
   };
   const minWidth = overlayCaptionMinWidth ? overlayCaptionMinWidth : '100%';
   const overlayStyling = isOverlay
@@ -87,6 +87,6 @@ export const getCaptionStyleBySize = () => {
   return {
     fontSize: 'var(--epods--fcontrol-mini-caption-font-size)',
     lineHeight: 'var(--epods--fcontrol-mini-caption-line-height-size)',
-    fontFamily: 'var(--epods--font-secondary)',
+    fontFamily: 'var(--epods--font-base)',
   };
 };

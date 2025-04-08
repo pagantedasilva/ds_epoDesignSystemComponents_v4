@@ -6,7 +6,7 @@ export const Link = {
 };
 
 export const CustomLink = {
-  linkTextFamily: 'var(--epods--font-secondary)',
+  linkTextFamily: 'var(--epods--font-base)',
   linkTextSize: 'var(--epods--font-size-p)',
   linkTextHeight: 'var(--epods--line-height-p)',
   linkDisabled: 'var(--epods--link-disabled)',

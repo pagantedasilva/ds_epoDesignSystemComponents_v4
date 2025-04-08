@@ -26,7 +26,7 @@ $shade800: var(--epods--color-text-primary) !default; //header text color (Origi
 $shade900: #1f2937 !default; //unused
 
 //global
-$fontFamily: var(--epods--font-secondary) !default;
+$fontFamily: var(--epods--font-base) !default;
 $fontSize: 16px !default;
 $fontWeight: 100 !default;
 $textColor: $shade700 !default;

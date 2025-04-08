@@ -50,7 +50,7 @@ export const PopoverListItem = (props: any) => {
         {icon && <MIcon icon={icon} />}
         <div
           className={css({
-            fontFamily: 'var(--epods--font-secondary)',
+            fontFamily: 'var(--epods--font-base)',
             fontWeight: '100',
             fontSize:
               size === 'compact'

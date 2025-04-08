@@ -76,9 +76,9 @@
 [epo-theme='corporate'] .epo-upload-#{$version},
 :root ::part(epo-button-#{$version}),
 :root ::part(epo-upload-#{$version}) {
-  /* --epods--font-base: var(--epods--font-secondary);
-	--epods--font-base-semibold: var(--epods--font-secondary-semibold);
-	--epods--font-base-bold: var(--epods--font-secondary-bold); */
+  /* --epods--font-base: var(--epods--font-base);
+	--epods--font-base-semibold: var(--epods--font-base-semibold);
+	--epods--font-base-bold: var(--epods--font-base-bold); */
 
   --epods--button-primary-border-width: 0px;
   --epods--button-secondary-border-width: 1px;
