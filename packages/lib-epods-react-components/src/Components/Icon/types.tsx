@@ -56,10 +56,12 @@ export interface IIcon extends React.ComponentPropsWithRef<'i'> {
   icon?: ReactNode;
   /**
    * Sets the icon type
+   * @default 'small'
    */
   size?: 'x-small' | 'small' | 'medium' | 'large' | 'x-large' | string;
   /**
    * Sets the custom color
+   * @default 'inherit'
    */
   color?: 'validated' | 'error' | 'warning' | 'information' | string;
   /**

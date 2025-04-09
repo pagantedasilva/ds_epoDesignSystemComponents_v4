@@ -57,14 +57,19 @@ export const ExampleItem = ({
               <Button
                 //$as="a"
                 // href={"/?path=/story/" + storyId}
-                data-link={'/?nav=0&path=/story/' + storyId}
+                data-link={`/?path=/story/${storyId}&viewMode=canvas&nav=0&panelRight=0`}
                 //target='_black'
                 theme="toggle-phantom"
                 size="compact"
                 className="force-square-height-based ml-xs"
-                onClick={() =>
-                  onOpenStory && onOpenStory('/sites/storybook-v4/index.html?nav=0&path=/story/' + storyId)
-                }
+                onClick={() => {
+                  const href = location.href;
+                  const hrefSplitter = href.match(/\?|iframe\.html|index\.html/)?.[0] ?? '';
+                  onOpenStory &&
+                    onOpenStory(
+                      `${href.split(hrefSplitter)[0]}?path=/story/${storyId}&viewMode=canvas&nav=0&panelRight=0`
+                    );
+                }}
                 isSelected={showCode}
                 startEnhancer={<MIcon icon="open_in_new" size="small" color="inherit" />}
               />

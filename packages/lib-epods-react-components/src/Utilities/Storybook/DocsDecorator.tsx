@@ -185,7 +185,7 @@ export const Layout = ({ Primary, ArgsTable, PRIMARY_STORY, examplesJson, infoDe
           src={openStory}
           title="story frame"
           className="w-100 border-0"
-          style={{ height: 'calc(100% - 60px' }}
+          style={{ height: 'calc(100vh - 150px)' }}
         ></iframe>
       </Dialog>
     </div>

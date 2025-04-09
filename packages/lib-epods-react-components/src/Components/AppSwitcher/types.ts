@@ -25,6 +25,7 @@ export interface ProjectData {
   icon?: string;
   /**
    * Type of the icon source ('SVG' | 'ICON')
+   * @default 'ICON'
    */
   iconSource: TIconSource;
   /**

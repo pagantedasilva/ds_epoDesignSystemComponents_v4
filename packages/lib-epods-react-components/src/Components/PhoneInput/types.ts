@@ -29,9 +29,10 @@ export interface ISharedOwnProps {
    */
   warning?: boolean;
   /**
-   * Size
+   * Sets input size
+   * @default 'default'
    */
-  size?: 'mini' | 'compact' | 'default' | 'large' | undefined;
+  size?: 'mini' | 'compact' | 'default' | 'large';
   /**
    * Displays the flag of the country
    */
