@@ -336,4 +336,11 @@
 	--epods--list-item-hover-border: 1px solid var(--epods--color-border-active);
 	--epods--list-item-transparent-border: 1px solid transparent;
 	--epods--list-item-border-radius: var(--epods--border-radius);
+
+	/**
+	Splitter
+	*/
+  --epods--splitter-gutter: var(--epods--color-bluegrey-400);
+  --epods--splitter-gutter-hover: var(--epods--color-bluegrey-300);
+  --epods--splitter-gutter-active: var(--epods--color-lightblue-100);
 }

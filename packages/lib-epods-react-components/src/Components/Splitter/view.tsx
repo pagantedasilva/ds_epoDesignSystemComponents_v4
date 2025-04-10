@@ -14,7 +14,9 @@ export const View = React.forwardRef((props: ISmartProps, ref: any) => {
           onDoubleClick: onGutterDoubleClick,
           tabIndex: 0,
           style: {
+            ...(props.layout === 'horizontal' ? { width: '1px' } : { height: '1px' }),
             pointerEvents: !allowResize ? 'none' : 'auto',
+            ...(typeof pt?.gutter === 'object' && pt?.gutter?.style ? pt.gutter.style : {}),
           },
         },
       }}

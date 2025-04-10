@@ -1,7 +1,7 @@
 import { Primary, ArgsTable, PRIMARY_STORY } from '@storybook/addon-docs';
 import React, { useEffect } from 'react';
 import { Decorator } from '../../../Utilities/Storybook/DocsDecorator';
-import { ISmartProps } from '../types';
+import { IDummyProps, ISmartProps } from '../types';
 import { examplesJson } from './config/DocsConfig';
 import { argTypes } from './config/argTypes';
 import { Splitter, SplitterPanel } from '..';
@@ -77,6 +77,37 @@ export const ControlResizing = ({ layout = 'horizontal', ...props }: ISmartProps
             <p>{text}</p>
           </SplitterPanel>
         ))}
+      </Splitter>
+    </div>
+  );
+};
+
+export const WideGutter = ({ layout = 'horizontal' }: IDummyProps) => {
+  return (
+    <div className="p-m" style={{ height: '400px', width: '100%' }}>
+      <Splitter
+        style={{ height: '100%' }}
+        layout={layout}
+        pt={{
+          gutter: {
+            style: {
+              ...(layout === 'horizontal' ? { width: '10px' } : { height: '10px' }),
+            },
+          },
+        }}
+      >
+        <SplitterPanel>
+          <div className="p-m overflow-auto h-100">
+            <h3>Panel 1</h3>
+            <p>This is the content of the first panel. Try resizing the panels by dragging the divider.</p>
+          </div>
+        </SplitterPanel>
+        <SplitterPanel>
+          <div className="p-m overflow-auto h-100">
+            <h3>Panel 2</h3>
+            <p>This is the content of the second panel. Resize the panels to see the effect.</p>
+          </div>
+        </SplitterPanel>
       </Splitter>
     </div>
   );

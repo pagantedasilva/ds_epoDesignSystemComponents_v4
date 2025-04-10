@@ -2,9 +2,10 @@ import { Primary } from '@storybook/addon-docs';
 import React, { SyntheticEvent } from 'react';
 import { Splitter, SplitterPanel } from '..';
 import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
+import { IDummyProps } from '../types';
 
 export default {
-  title: 'Navigation/Splitter/Splitter Gutter/Double Click',
+  title: 'Navigation/Splitter/Splitter Gutter',
   component: Splitter,
   parameters: {
     docs: {

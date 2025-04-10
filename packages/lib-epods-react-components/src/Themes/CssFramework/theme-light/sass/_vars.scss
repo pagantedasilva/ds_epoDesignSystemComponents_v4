@@ -371,4 +371,11 @@
 	Close Button
 	*/
   --epods--closebutton-size: 24px;
+
+  /**
+	Splitter
+	*/
+  --epods--splitter-gutter: var(--epods--color-bluegrey-100);
+  --epods--splitter-gutter-hover: var(--epods--color-bluegrey-200);
+  --epods--splitter-gutter-active: var(--epods--color-blue-700);
 }
