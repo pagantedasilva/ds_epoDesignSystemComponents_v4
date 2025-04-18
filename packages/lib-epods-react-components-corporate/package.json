@@ -11,8 +11,8 @@
   },
   "types": "lib/index.d.ts",
   "dependencies": {
-    "@epo/epods-react-components": "*",
-    "@epo/epods-svg-icons": "*",
+    "@epo/epods-react-components": "^4.0.0",
+    "@epo/epods-svg-icons": "^4.0.0",
     "lightbox.js-react": "*"
   },
   "peerDependencies": {},

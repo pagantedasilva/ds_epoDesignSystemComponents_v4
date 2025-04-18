@@ -5,6 +5,15 @@
   "author": "Manuel Calvo Catalán <manuel.calvo.catalan@emeal.nttdata.com>",
   "main": "index.js",
   "private": true,
+  "workspaces": [
+    ".",
+    "packages/lib-epods-ckeditor-build",
+    "packages/lib-epods-ckeditor-component",
+    "packages/lib-epods-product-patterns",
+    "packages/lib-epods-react-components",
+    "packages/lib-epods-react-components-corporate",
+    "packages/lib-epods-svg-icons"
+  ],
   "scripts": {
     "bootstrap": "lerna bootstrap --hoist",
     "build-prod": "npm run lib-svg-icons:build-prod && npm run lib-react-ui:build-prod && npm run lib-ckeditor-build:build-prod && npm run lib-ckeditor-component:build-prod && npm run lib-patterns-ui:build-prod && npm run lib-react-ui-corporate:build-prod",
@@ -41,7 +50,8 @@
     "test": "lerna run test --stream",
     "test:snapshot": "lerna run test:snapshot --stream",
     "lint": "lerna run lint --stream",
-    "fix": "stylelint ./**/*.scss --fix"
+    "fix": "stylelint ./**/*.scss --fix",
+    "changeset": "npx changeset"
   },
   "repository": {
     "type": "git",
@@ -60,6 +70,9 @@
     "@babel/preset-flow": "^7.23.3",
     "@babel/preset-react": "^7.23.3",
     "@babel/preset-typescript": "^7.23.3",
+    "@changesets/cli": "2.29.0",
+    "@changesets/get-github-info": "0.6.0",
+    "@changesets/types": "6.1.0",
     "@ckeditor/ckeditor5-react": "5.1.0",
     "@datapunt/matomo-tracker-react": "^0.5.1",
     "@rollup/plugin-commonjs": "17.0.0",

@@ -37,6 +37,51 @@ graph LR;
 | :-------------------------------------------------: |
 |        _Comment from the PR preview action_         |
 
+
+
+### Check Changeset for PR
+
+This GitHub Action automates the validation of changeset (file with changes description and suggested semver bump in the specific pull request (PR)) in a monorepository. It ensures that each PR targeting the `develop` or `release/*` branches includes an appropriate Changeset file before merging. The workflow is triggered when a PR is opened, updated, or labeled/unlabeled.
+
+**Workflow Triggers**
+The action runs when a PR undergoes the following changes:
+* Opened: A new PR is created.
+* Synchronized: The PR receives new commits.
+* Labeled or Unlabeled: Changes to labels can affect whether a Changeset is required.
+
+**Concurrency Control**
+The workflow prevents duplicate runs by using a concurrency group (`changeset-${{ github.ref }}`), canceling any in-progress runs for the same PR.
+> [!NOTE] Job skips execution if the PR has the label `ignore-changeset` or has the head branches `release/*` or `changeset*` (service ones).
+
+
+### Create Changeset Release
+
+This GitHub Action workflow is designed to automate the creation of release pull request using the changesets tool in a monorepo environment. It leverages `changesets/action@v1` to detect updated packages and initiate the process of version bumping and changelog generation, ultimately preparing the codebase for publishing.
+
+**Workflow Triggers**
+This workflow is manually triggered manually via the GitHub UI (workflow_dispatch).
+
+Concurrency Control
+Ensures only one instance of this workflow runs per Git ref (`develop` or `release/*`). If a new run starts, any currently running job for the same branch is canceled. This prevents concurrent version bump conflicts.
+
+> [!NOTE] Job skips execution if the PR has the head branch **IS NOT** `release/*` or `changeset*` (service ones).
+
+**Output**
+A new PR titled `Version Packages` (by default) will be created with:
+
+- all affected packages and their new versions
+- updated changelogs
+- any dependency bumping due to internal usage
+
+After merging that PR, the packages are ready to be published (either manually or via `publish.yaml` workflow).
+
+The version bumping follows changesets rules:
+
+- It respects the type of change (patch, minor, major)
+- It respects dependencies between packages (bumped if needed).
+
+
+
 ### Publish package
 
 This action is used to publish the NPM packages to EPO's GAR. This action is triggered manually and it requires to check what packages will be bundled and published, the node version can also be specified and by default it uses `v20.X`.
@@ -91,8 +136,8 @@ Production public URLs:
 
 |                package                 | version |                            URL                            |
 | :------------------------------------: | :------ | :-------------------------------------------------------: |
-|      `lib-epods-react-components`      | <x.y.z> |  `https://designsystem.epo.org/storybook/neutral/<x.y>/`  |
-| `lib-epods-react-components-corporate` | <x.y.z> | `https://designsystem.epo.org/storybook/corporate/<x.y>/` |
+|      `lib-epods-react-components`      | <x.y.z> |  `https://designsystem.internal.epo.org/storybook/neutral/<x.y>/`  |
+| `lib-epods-react-components-corporate` | <x.y.z> | `https://designsystem.internal.epo.org/storybook/corporate/<x.y>/` |
 
 ## Security
 

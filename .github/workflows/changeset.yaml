@@ -1,0 +1,52 @@
+name: Check Changeset for PR
+
+on:
+  pull_request:
+    branches:
+      - develop
+      - release/*
+    types:
+      - opened
+      - synchronize
+      - labeled
+      - unlabeled
+
+concurrency:
+  group: changeset-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  NODE_VERSION: '20'
+
+jobs:
+  check:
+    runs-on: design-system-default
+    # Run this job only if:
+    # - pull request should NOT have the 'ignore-changeset' label
+    # - AND the source branch (head_ref) should NOT start with 'release'
+    # - AND the source branch should NOT start with 'changeset'
+    if: ${{ !contains(github.event.pull_request.labels.*.name, 'ignore-changeset') && !startsWith(github.head_ref, 'release') && !startsWith(github.head_ref, 'changeset') }}
+    
+    steps:
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Install @changesets dependency
+        run: npm ci
+
+      - name: Private EPO actions checkout
+        uses: actions/checkout@v4
+        with:
+          repository: platform/gh-actions
+          ref: master
+          path: ./.github/epo
+      
+      - name: Check changeset
+        # сhecks for changesets added in the current pull request by comparing the current branch to the base branch of the PR (e.g., develop, release/*).
+        run: npx changeset status --since=origin/${{ github.event.pull_request.base.ref }}

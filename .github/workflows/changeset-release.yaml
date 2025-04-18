@@ -1,0 +1,54 @@
+name: Create Changeset Release
+
+on:
+  workflow_dispatch:
+    inputs:
+      node_version:
+        description: 'Node version'
+        required: true
+        default: '20'
+
+concurrency:
+  group: changeset-release-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  NODE_VERSION: '20'
+  GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+  GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+jobs:
+  create-changeset-release:
+    if: github.ref_name == 'develop' || startsWith(github.ref_name, 'release')
+    runs-on: design-system-default
+    permissions:
+      contents: 'write'
+      packages: 'write'
+      actions: 'read'
+      pull-requests: 'write'
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+     - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+
+      - name: Private EPO actions checkout
+        uses: actions/checkout@v4
+        with:
+          repository: platform/gh-actions
+          ref: master
+          path: ./.github/epo
+
+      - name: Install @changesets dependency
+        run: npm ci
+
+      - name: Create Release Pull Request
+        uses: changesets/action@v1
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
