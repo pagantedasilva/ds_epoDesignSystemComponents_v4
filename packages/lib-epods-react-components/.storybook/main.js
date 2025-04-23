@@ -22,6 +22,7 @@ module.exports = {
     { from: 'images', to: './images' },
   ],
   stories: [
+    '../../lib-epods-ckeditor-component/src/Components/Editor/storybook/*.@(pg|docs|drupal).stories.@(tsx|mdx)',
     '../src/Components/Accordion/**/*.@(pg|docs|drupal).stories.@(tsx|mdx)',
     '../src/Components/AppSwitcher/**/*.stories.@(tsx|mdx)',
     '../src/Components/Application-number/**/*.@(pg|docs|drupal).stories.@(tsx|mdx)',
