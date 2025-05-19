@@ -61,7 +61,7 @@ const getItemLabel = (item: TItem) => {
   return (
     <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
       <div style={{ display: 'flex', alignItems: 'center' }}>
-        <MIcon icon={item.icon as string} size="32px" className="mr-s" color="var(--epods--color-text-ds-blue)" />
+        <MIcon icon={item.icon as string} size="32px" className="mr-s" color="var(--epods--color-text-ds-blue)" aria-hidden="true" />
         <div>
           <b>{item.label}</b>
           <br />
@@ -195,7 +195,9 @@ export const CustomListOptions = () => {
           width: '300px',
         }}
         popoverListOverrides={overridesSample}
-      />
+      >
+        <span className="sr-only">Edit</span>
+      </DropdownButton>
     </>
   );
 };

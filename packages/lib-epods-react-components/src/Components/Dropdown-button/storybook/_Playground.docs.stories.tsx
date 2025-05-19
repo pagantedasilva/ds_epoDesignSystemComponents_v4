@@ -154,7 +154,9 @@ export const PlaygroundLite = (props: IDummyProps & { exampleItems: string }) =>
         onOpenCallback={() => {
           console.log('onOpenCallback');
         }}
-      />
+      >
+        <span className="sr-only">Edit</span>
+      </DropdownButton>
       <small ref={myRef}></small>
     </>
   );

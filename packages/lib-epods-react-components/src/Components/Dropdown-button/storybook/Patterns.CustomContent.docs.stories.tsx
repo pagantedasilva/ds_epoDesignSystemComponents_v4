@@ -51,6 +51,8 @@ export const CustomContent = () => {
           <Button onClick={(e) => setEvent(e)}>option 3</Button>
         </div>
       }
-    />
+    >
+      <span className="sr-only">Edit</span>
+    </DropdownButton>
   );
 };

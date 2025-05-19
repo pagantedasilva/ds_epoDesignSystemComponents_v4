@@ -21,6 +21,9 @@ export default {
 
 export const FilterInputLike = () => {
   const [items, setItems] = React.useState(4);
+
+  const selectedText = items === 1 ? 'item' : 'items' +  ' selected';
+  
   const childRef: any = React.useRef<HTMLDivElement>();
   const [css] = useStyletron();
 
@@ -49,11 +52,13 @@ export const FilterInputLike = () => {
       >
         <div className="d-flex align-items-center justify-content-between w-100">
           <div className="d-flex align-items-center">
-            <MIcon icon="filter_funnel" size="small" />
+            <MIcon icon="filter_funnel" size="small" aria-hidden="true" />
+            <span className="sr-only">Filters</span>
             <span className="mx-s">Selected values</span>
           </div>
           <Badge theme="grey" className="ml-xs">
             {items}
+            <span className="sr-only">{selectedText}</span>
           </Badge>
         </div>
       </DropdownButton>

@@ -51,6 +51,7 @@ export const Filter = () => {
         </div>
       }
     >
+      <span className="sr-only">Filters</span>
       {items} of 10
     </DropdownButton>
   );

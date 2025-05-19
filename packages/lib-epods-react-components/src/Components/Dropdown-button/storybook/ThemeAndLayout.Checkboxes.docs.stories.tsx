@@ -39,6 +39,8 @@ export const Checkboxes = () => {
     { id: 4, label: 'Item four', checked: true },
   ];
   const [items, setItems] = React.useState(initialState);
+  const selectedCount = items.filter((item) => item.checked).length;
+  const selectedText = `${selectedCount === 1 ? 'item' : 'items'} selected`;
 
   return (
     <DropdownButton
@@ -50,23 +52,18 @@ export const Checkboxes = () => {
       }}
       onItemSelect={(data: any) => {
         const { item } = data;
-        const newArrayState = items.map((localItem) => {
-          if (localItem.id !== item.id) {
-            return localItem;
-          }
-
-          return {
-            ...localItem,
-            checked: !item.checked,
-          };
-        });
-
-        setItems(newArrayState);
+        setItems((prevItems) =>
+          prevItems.map((localItem) =>
+            localItem.id === item.id ? { ...localItem, checked: !item.checked } : localItem
+          )
+        );
       }}
       items={items}
     >
+      <span className="sr-only">Edit</span>
       <Badge theme="grey" className="ml-xs">
-        {items.reduce((acc: number, item: TItem) => (item.checked ? ++acc : acc), 0)}
+        {selectedCount}
+        <span className="sr-only">{selectedText}</span>
       </Badge>
     </DropdownButton>
   );
