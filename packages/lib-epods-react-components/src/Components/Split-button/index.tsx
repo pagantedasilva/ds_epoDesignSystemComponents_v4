@@ -72,10 +72,20 @@ export const SplitButton = React.forwardRef((props: SplitButtonProps, ref: any) 
         children={_label}
         {..._iconB}
         aria-label={labeledBy == 'icon' ? _label : undefined}
+        overrides={{
+          BaseButton: {
+            props: {
+              role: 'button',
+              'aria-pressed': selected,
+              'aria-checked': undefined
+            }
+          },
+        }}
       />
       <DropdownButton
         {...optionsButtonProps}
         aria-label="Optional actions"
+        aria-haspopup="listbox"
         buttonGroupShape="last"
         styleListContainer={{
           width: 'content-fit',

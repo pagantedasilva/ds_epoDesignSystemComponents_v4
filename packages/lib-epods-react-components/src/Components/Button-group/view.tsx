@@ -8,7 +8,15 @@ import { mergeOverrides } from 'baseui';
 import meta from '../../meta-data.json';
 
 export const ToolbarButton = (props: any) => {
-  const { item, childrenProps, disableKeyboardSupport = false, dataKey, hideLabel, ...rest } = props;
+  const { 
+    item, 
+    childrenProps, 
+    disableKeyboardSupport = false, 
+    dataKey, 
+    hideLabel,
+    overrides: parentChildOverrides = {},
+    ...rest 
+  } = props;
 
   const focusNextElement = (e: any, _dataKey: any) => {
     const findButtonGroup: any = (target: any, loop: number) => {
@@ -47,6 +55,8 @@ export const ToolbarButton = (props: any) => {
     }
   };
 
+  const mergedOverrides = mergeOverrides(parentChildOverrides, item.props.overrides || {});
+
   // TODO: Make sure that "item" has all the props (see Warnings in Storybook Playground)
   // e.g. React does not recognize the `hideLabel` prop on a DOM element.
   const propsElement = disableKeyboardSupport
@@ -57,6 +67,7 @@ export const ToolbarButton = (props: any) => {
         hideLabel: hideLabel,
         ...rest,
         disabled: item?.props?.disabled,
+        overrides: mergedOverrides,
       }
     : {
         ...childrenProps,
@@ -66,6 +77,7 @@ export const ToolbarButton = (props: any) => {
         onKeyDownCapture: (e) => focusNextElement(e, dataKey),
         ...rest,
         disabled: item?.props?.disabled,
+        overrides: mergedOverrides,
       };
 
   return React.cloneElement(item, propsElement);
