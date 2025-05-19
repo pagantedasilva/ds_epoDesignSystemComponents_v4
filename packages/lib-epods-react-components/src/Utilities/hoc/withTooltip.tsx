@@ -73,10 +73,14 @@ export const withTooltip = (WrapperComponent: any) => {
           >
             {Anchor ? (
               <Anchor {...anchorProps}>
-                <WrapperComponent {...rest} ref={rest.RootRef} />
+                <span>
+                  <WrapperComponent {...rest} ref={rest.RootRef} />
+                </span>
               </Anchor>
             ) : (
-              <WrapperComponent {...rest} ref={rest.RootRef} />
+              <span>
+                <WrapperComponent {...rest} ref={rest.RootRef} />
+              </span>
             )}
           </Tooltip>
         );
