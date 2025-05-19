@@ -33,7 +33,7 @@ export const usePrevious = (x: Set<string | undefined>) => {
   return ref.current;
 };
 
-export const isBranchNode = (data: any[], i: string) => data[i].children != null && data[i].children.length > 0;
+export const isBranchNode = (data: any, i: any) => !!data?.[i]?.children?.length;
 
 export const focusRef = (ref: any) => {
   if (ref != null && ref.focus) {

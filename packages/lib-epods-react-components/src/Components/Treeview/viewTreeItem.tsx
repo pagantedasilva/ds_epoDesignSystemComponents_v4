@@ -127,7 +127,7 @@ export const Label = ({ ...args }: any) => {
           textOverflow: 'ellipsis',
           fontFamily: 'var(--epods--font-base-semibold)',
           fontSize: 'var(--epods--font-size-p)',
-          lineHeight: 'var(--epods--line-heiht-p)',
+          lineHeight: 'var(--epods--line-height-p)',
         }) +
         ' ' +
         args.className
@@ -151,7 +151,7 @@ export const LinkLabel = ({ ...args }: any) => {
           textOverflow: 'ellipsis',
           fontFamily: 'var(--epods--font-base-semibold)',
           fontSize: 'var(--epods--font-size-p)',
-          lineHeight: 'var(--epods--line-heiht-p)',
+          lineHeight: 'var(--epods--line-height-p)',
         }) +
         ' ' +
         args.className

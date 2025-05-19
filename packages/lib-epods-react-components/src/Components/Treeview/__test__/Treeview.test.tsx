@@ -278,7 +278,7 @@ describe('Treeview component', () => {
       text-overflow: ellipsis;
       font-family: var(--epods--font-base-semibold);
       font-size: var(--epods--font-size-p);
-      line-height: var(--epods--line-heiht-p);
+      line-height: var(--epods--line-height-p);
     `);
     expect(linkLabel).toHaveClass('nice-className');
   });
