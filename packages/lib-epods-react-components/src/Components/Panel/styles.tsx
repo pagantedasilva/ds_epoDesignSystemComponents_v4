@@ -289,9 +289,6 @@ export const panelHeaderStyles = ({ rounded = 'rounded-0', size = 'default', sec
         ':focus': {
           ...focusRingOutline,
         },
-        ':focus-within': {
-          ...focusRingOutline,
-        },
       };
     },
   };
