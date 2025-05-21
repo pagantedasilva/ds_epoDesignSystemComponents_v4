@@ -51,7 +51,21 @@
     "test:snapshot": "lerna run test:snapshot --stream",
     "lint": "lerna run lint --stream",
     "fix": "stylelint ./**/*.scss --fix",
-    "changeset": "npx changeset"
+    "changeset": "npx changeset",
+    "prepare": "husky"
+  },
+  "lint-staged": {
+    "*.{js,jsx,ts,tsx}": [
+      "eslint --fix"
+    ],
+    "*.{js,ts,tsx,css,scss,md,mdx,json}": [
+      "prettier --write"
+    ]
+  },
+  "husky": {
+    "hooks": {
+      "pre-commit": "lint-staged"
+    }
   },
   "repository": {
     "type": "git",
@@ -136,18 +150,20 @@
     "eslint-plugin-jest-formatting": "3.1.0",
     "eslint-plugin-jsx-a11y": "6.8.0",
     "eslint-plugin-prettier": "5.0.1",
-    "eslint-plugin-react": "7.33.2",
+    "eslint-plugin-react": "^7.33.2",
     "eslint-plugin-react-hooks": "4.6.0",
     "eslint-plugin-storybook": "^0.6.15",
+    "eslint-plugin-unused-imports": "^4.1.4",
     "event-emiter": "1.0.1",
     "http-server": "14.1.1",
-    "husky": "8.0.3",
+    "husky": "9.1.7",
     "identity-obj-proxy": "3.0.0",
     "jest": "29.7.0",
     "jest-axe": "8.0.0",
     "jest-environment-jsdom": "29.7.0",
     "jest-html-reporter": "3.10.2",
     "lerna": "4.0.0",
+    "lint-staged": "15.5.2",
     "lodash": "4.17.21",
     "markdown-to-jsx": "^7.5.0",
     "postcss": "8.4.31",

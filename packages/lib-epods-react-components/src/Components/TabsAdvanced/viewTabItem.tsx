@@ -22,7 +22,7 @@ import {
 } from './constants';
 import { getProcessedOptions } from './utils';
 import { TabItemProps } from './types';
-import type { TOnClick, IMenuItem } from '../Floating-ui/types';
+import type { IMenuItem } from '../Floating-ui/types';
 
 const TabItem = (props: TabItemProps) => {
   const tabsContext = useContext(TabsContext);

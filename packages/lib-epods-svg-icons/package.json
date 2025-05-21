@@ -14,9 +14,6 @@
     "build-prod": "rollup --config config-files/rollup.config.js",
     "prepublishOnly": "npm run build-prod"
   },
-  "eslintConfig": {
-    "extends": "react-app"
-  },
   "browserslist": {
     "production": [
       ">0.2%",

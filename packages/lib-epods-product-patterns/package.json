@@ -19,9 +19,6 @@
     "build-storybook": "build-storybook  -c .storybook -o .out",
     "prepublishOnly": "npm run build-prod"
   },
-  "eslintConfig": {
-    "extends": "react-app"
-  },
   "browserslist": {
     "production": [
       ">0.2%",

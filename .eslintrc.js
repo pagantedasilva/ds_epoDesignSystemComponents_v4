@@ -1,10 +1,11 @@
 module.exports = {
+  parser: '@typescript-eslint/parser',
   parserOptions: {
     ecmaVersion: 2018, // Allows for the parsing of modern ECMAScript features
     sourceType: 'module', // Allows for the use of imports
-    // ecmaFeatures: {
-    // 	jsx: true, // Allows for the parsing of JSX
-    // },
+    ecmaFeatures: {
+      jsx: true,
+    },
   },
   extends: [
     'plugin:jest/recommended',
@@ -47,20 +48,16 @@ module.exports = {
     // '@typescript-eslint/interface-name-prefix': ['error', 'always'],
     // 'react-hooks/rules-of-hooks': 'error',
     // 'react-hooks/exhaustive-deps': 'warn',
+    'unused-imports/no-unused-imports': 'error',
   },
   plugins: [
-    // 'react',
+    'react',
     // 'react-hooks',
-    // '@typescript-eslint',
+    '@typescript-eslint',
     // 'jsx-a11y',
     'jest',
     'jest-formatting',
+    'unused-imports',
     'prettier', // Leave this as the last plugin!
-  ],
-  'prettier/prettier': [
-    'error',
-    {
-      endOfLine: 'auto',
-    },
   ],
 };
