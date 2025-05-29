@@ -46,6 +46,8 @@ export function getUserRole(variable: string) {
       return '1R';
     case 'SECOND_REVIEWER':
       return '2R';
+    case 'SECA_EXPERT':
+      return 'SC';
     default:
       return 'NA';
   }
