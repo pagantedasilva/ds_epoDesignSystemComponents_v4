@@ -22,8 +22,11 @@
   --epods--fcontrol-default-caption-line-height-size: var(--epods--line-height-p);
   --epods--fcontrol-compact-caption-line-height-size: var(--epods--line-height-c5);
   --epods--fcontrol-mini-caption-line-height-size: var(--epods--line-height-c6);
+}
 
-  // Overwrites width: 100% on a wrapper <span> for the label when label is modified with overrides
+// Overwrites width: 100% on a wrapper <span> for the label when label is modified with overrides
+[data-epo='epo-form-control'],
+[data-epo='epo-file-number-input-#{$version}'] {
   > span {
     width: auto;
   }
