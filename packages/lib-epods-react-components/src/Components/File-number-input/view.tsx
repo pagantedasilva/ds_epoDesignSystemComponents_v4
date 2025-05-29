@@ -188,8 +188,8 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 
   const rightCaptionAlignment = isErrorRightAligned
     ? {
-        right: '0px',
-      }
+      right: '0px',
+    }
     : {};
 
   const filterData = (byBalue) => {
@@ -668,7 +668,7 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
                   theme="tertiary"
                   shape="last"
                   {...buttonProps}
-                  startEnhancer={<ArrowForward size={iconSize(size)} />}
+                  iconBefore="arrow_forward"
                 />
               </span>
             </Tooltip>
