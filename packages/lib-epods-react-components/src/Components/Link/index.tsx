@@ -12,7 +12,15 @@ import meta from '../../meta-data.json';
 export type LinkProps = Omit<ISmartProps, 'css'>;
 
 const _Link: ComponentWithAs<any, LinkProps> = (props) => {
-  const { iconAfter, iconBefore, tabIndex = 0, as = 'a', size = 'default', ...rest } = props;
+  const {
+    iconAfter,
+    iconBefore,
+    tabIndex = 0,
+    as = 'a',
+    size = 'default',
+    iconStyles: iconStylesProp,
+    ...rest
+  } = props;
   const [css, theme]: any = useStyletron();
 
   let Component: StyletronComponent<any, any>;
@@ -46,7 +54,7 @@ const _Link: ComponentWithAs<any, LinkProps> = (props) => {
           size={size}
           className={css({
             ...iconBeforeStyles(props),
-            ...iconStyles(props, props.iconStyles),
+            ...iconStyles(props, iconStylesProp),
           })}
           aria-hidden="true"
           focusable={false}
@@ -60,7 +68,7 @@ const _Link: ComponentWithAs<any, LinkProps> = (props) => {
           size={size}
           className={css({
             ...iconAfterStyles(props),
-            ...iconStyles({ ...props, disabled: props.disabled }, props.iconStyles),
+            ...iconStyles({ ...props, disabled: props.disabled }, iconStylesProp),
           })}
           aria-hidden="true"
           focusable={false}
