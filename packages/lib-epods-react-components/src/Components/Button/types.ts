@@ -80,7 +80,7 @@ export interface ISharedOwnProps {
   navigationStyle?: boolean;
 }
 
-type ISharedExternalProps = Omit<ButtonProps, 'shape' | 'kind'>; // External libraries props shared between smart and dummy
+type ISharedExternalProps = Omit<ButtonProps, 'shape' | 'kind'> & Partial<Pick<HTMLAnchorElement, 'href' | 'target'>>; // External libraries props shared between smart and dummy
 
 type ISharedProps = ISharedOwnProps &
   Omit<React.ComponentPropsWithRef<'button'>, 'onFocus' | 'onFocus' | 'onBlur' | 'key' | 'translate'>;
