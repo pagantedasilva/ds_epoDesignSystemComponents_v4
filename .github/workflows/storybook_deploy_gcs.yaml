@@ -12,6 +12,14 @@ on:
         options:
           - 'lib-epods-react-components'
           - 'lib-epods-react-components-corporate'
+      package_version:
+        description: 'Choose the version as a Storybook URL param'
+        type: choice
+        required: true
+        default: 'major'
+        options:
+          - 'major'
+          - 'minor'
       type_of_env:
         type: boolean 
         description: 'Deploy in production'
@@ -26,6 +34,7 @@ env:
   NODE_VERSION: '20'
   BUILD_TOOL: npm
   PACKAGE: ${{ github.event.inputs.package || 'lib-epods-react-components' }}
+  TARGET_VERSION: ${{ github.event.inputs.package_version || 'major' }}
 
 jobs:
   build_deploy_gcs:
@@ -42,7 +51,7 @@ jobs:
       id-token: write
   
      # can be triggered from the default `develop` branch, to deploy the Storybook of stable package version
-    if: github.ref == 'refs/heads/develop'
+    if: github.ref_name == 'develop' || startsWith(github.ref_name, 'release')
     runs-on: [design-system-default]
 
     steps:
@@ -125,8 +134,13 @@ jobs:
       - name: Set dynamic destination path
         id: set_destination_path
         run: |
-          DESTINATION_PATH="${{ env.DEPLOYMENT_TARGET_BUCKET }}/storybook/${{ env.DEPLOYMENT_TARGET_FOLDER }}/${{ env.MAJOR_MINOR_VERSION }}"
-          echo "DESTINATION_PATH=$DESTINATION_PATH" >> $GITHUB_ENV
+          if [ '${{ env.TARGET_VERSION }}' == 'minor' ]; then
+            DESTINATION_PATH="${{ env.DEPLOYMENT_TARGET_BUCKET }}/storybook/${{ env.DEPLOYMENT_TARGET_FOLDER }}/${{ env.MAJOR_MINOR_VERSION }}"
+            echo "DESTINATION_PATH=$DESTINATION_PATH" >> $GITHUB_ENV
+          else
+            DESTINATION_PATH="${{ env.DEPLOYMENT_TARGET_BUCKET }}/storybook/${{ env.DEPLOYMENT_TARGET_FOLDER }}/4"
+            echo "DESTINATION_PATH=$DESTINATION_PATH" >> $GITHUB_ENV
+          fi
 
       - name: Authenticate to Google Cloud
         uses: google-github-actions/auth@v2
