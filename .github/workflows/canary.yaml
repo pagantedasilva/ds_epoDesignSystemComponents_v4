@@ -3,6 +3,7 @@ name: Publish canary
 env:
   GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
   NODE_VERSION: '20'
+  PRE_ID: ${{ inputs.canary_preid || 'canary' }}
 
 on:
   workflow_dispatch:
@@ -11,21 +12,20 @@ on:
         description: 'Node version'
         required: true
         default: '20'
-      publish_components:
+      canary_preid:
+        description: 'Pre-release canary identifier (e.g. <PR number>, pwb, dfr, myepo).'
+        type: string
+        default: ''
+      package:
+        description: 'Choose the package for canary version deployment'
+        type: choice
         required: true
-        default: 'false'
-        type: boolean
-        description: 'Publish components to GAR'
-      publish_corporate:
-        required: true
-        default: 'false'
-        type: boolean
-        description: 'Publish corporate components to GAR'
-      publish_editor:
-        required: true
-        default: 'false'
-        type: boolean
-        description: 'Publish editor to GAR'
+        default: 'lib-epods-react-components'
+        options:
+          - 'lib-epods-react-components'
+          - 'lib-epods-react-components-corporate'
+          - 'lib-epods-ckeditor-component'
+          - 'lib-epods-svg-icons'
 
 jobs:
   build:
@@ -38,7 +38,7 @@ jobs:
     env:
       buildTool: npm
     steps:
-      - uses: actions/create-github-app-token@v1
+      - uses: actions/create-github-app-token@v2
         id: app-token
         with:
           app-id: ${{ vars.RELEASE_APPID }}
@@ -58,49 +58,92 @@ jobs:
         uses: actions/checkout@v4
         with:
           repository: platform/gh-actions
-          ref: v1.6.8
+          ref: v2.3.2
           path: ./.github/epo
+      
+      - name: Install dependencies
+        run: npm run install-all-ci
 
-      - name: Bump up DS version
+      - name: Set timestamp
+        id: timestamp
+        run: |
+          # set YYYYMMDDHHMM timestamp format
+          echo "TS=$(date -u +'%y%m%d%H%M')" >> $GITHUB_OUTPUT
+      
+      - name: Set snapshot preId
+        id: snapshot_id
+        run: |
+          # set unique id as preid to the stable package version
+          # Example: canary-2506180758
+          echo "SNAPSHOT_ID=${{ env.PRE_ID }}-${{ steps.timestamp.outputs.TS }}" >> $GITHUB_OUTPUT
+
+      - name: Set package directory name
+        id: package_dir
+        run: |
+          if [ "${{ inputs.package }}" = "lib-epods-react-components" ]; then
+            echo "PACKAGE=epods-react-components" >> $GITHUB_OUTPUT
+          elif [ "${{ inputs.package }}" = "lib-epods-react-components-corporate" ]; then
+            echo "PACKAGE=epods-react-components-corporate" >> $GITHUB_OUTPUT
+          elif [ "${{ inputs.package }}" = "lib-epods-ckeditor-component" ]; then
+            echo "PACKAGE=epods-ckeditor-component" >> $GITHUB_OUTPUT
+          elif [ "${{ inputs.package }}" = "lib-epods-svg-icons" ]; then
+            echo "PACKAGE=epods-svg-icons" >> $GITHUB_OUTPUT
+          else
+            echo "Unsupported package: ${{ inputs.package }}"
+            exit 1
+          fi
+
+      - name: Update package name and version of @epo/${{ steps.package_dir.outputs.PACKAGE }}
+        id: package_update
+        run: |
+          SNAPSHOT_ID=${{ steps.snapshot_id.outputs.SNAPSHOT_ID }}
+          PACKAGE=${{ steps.package_dir.outputs.PACKAGE }}
+          PACKAGE_JSON="packages/lib-${PACKAGE}/package.json"
+
+          CURRENT_VERSION=$(jq -r '.version' "$PACKAGE_JSON")
+
+          # Append snapshot suffix to version
+          # Example: 
+          # current version: 3.4.0,
+          # snapshot_id: canary.2506180758,
+          # new version: 3.4.0-canary.2506180758
+          NEW_VERSION="${CURRENT_VERSION}-${SNAPSHOT_ID}"
+
+          jq --arg name "@epo/${PACKAGE}-v4-canary" \
+          --arg version "$NEW_VERSION" \
+          '.name = $name | .version = $version' \
+          "$PACKAGE_JSON" > temp.json && mv temp.json "$PACKAGE_JSON"
+
+      # Log package name and version
+      - name: Log @epo/${{ steps.package_dir.outputs.PACKAGE }} updated package details
+        run: |
+          PACKAGE=${{ steps.package_dir.outputs.PACKAGE }}
+          cat "packages/lib-${PACKAGE}/package.json"
+      
+      - name: Build, test and publish @epo/${{ steps.package_dir.outputs.PACKAGE }} canary
+        id: build_publish
         uses: ./.github/epo/composite/build
-        if: ${{ inputs.publish_components }}
         with:
           build-config: |
             dir: "."
-            buildCmds: "cd packages/lib-epods-react-components && npm version prerelease --preid=canary && git add . && git commit -m 'Bump react components canary version'"
-          build-tool: ${{env.buildTool}}
-
-      - name: Bump up Corporate version
-        uses: ./.github/epo/composite/build
-        if: ${{ inputs.publish_corporate }}
-        with:
-          build-config: |
-            dir: "."
-            buildCmds: "cd packages/lib-epods-react-components-corporate && npm version prerelease --preid=canary && git add . && git commit -m 'Bump Corporate react components version'"
-          build-tool: ${{env.buildTool}}
-
-      - name: Bump up Editor version
-        uses: ./.github/epo/composite/build
-        if: ${{ inputs.publish_editor }}
-        with:
-          build-config: |
-            dir: "."
-            buildCmds: "cd packages/lib-epods-ckeditor-component && npm version prerelease --preid=canary && cd ../lib-epods-ckeditor-component && npm version prerelease --preid=canary && git add . && git commit -m 'Bump editor canary version'"
-          build-tool: ${{env.buildTool}}
-
-      - name: Push version change
-        uses: ./.github/epo/composite/build
-        with:
-          build-config: |
-            dir: "."
-            buildCmds: "git push origin ${{ github.ref_name }}"
-          build-tool: ${{env.buildTool}}
-
-      - name: Build, Test and Publish Components
-        uses: ./.github/epo/composite/build
-        with:
-          # NOTE: Remove or add steps depending on the specific needs of the canary
-          build-config: |
-            dir: "."
-            buildCmds: "npm i npx && git stash && npm run install-all && npm run lerna-canary"
-          build-tool: ${{env.buildTool}}
+            buildCmds: |
+              if [ "${{ inputs.package }}" = "lib-epods-react-components" ]; then
+                cd packages/lib-epods-react-components
+                npm publish --tag ${{ steps.snapshot_id.outputs.SNAPSHOT_ID }} --access public --no-git-checks
+              elif [ "${{ inputs.package }}" = "lib-epods-react-components-corporate" ]; then
+                cd packages/lib-epods-react-components && npm run build-prod
+                cd ../lib-epods-react-components-corporate
+                npm publish --tag ${{ steps.snapshot_id.outputs.SNAPSHOT_ID }} --access public --no-git-checks
+              elif [ "${{ inputs.package }}" = "lib-epods-ckeditor-component" ]; then
+                cd packages/lib-epods-react-components && npm run build-prod
+                cd ../lib-epods-ckeditor-build && npm run build-prod
+                cd ../lib-epods-ckeditor-component
+                npm publish --tag canary --access public --no-git-checks
+              elif [ "${{ inputs.package }}" = "lib-epods-svg-icons" ]; then
+                cd packages/lib-epods-svg-icons
+                npm publish --tag canary --access public --no-git-checks
+              else
+                echo "Unknown package: ${{ inputs.package }}"
+                exit 1
+              fi
+          build-tool: ${{ env.buildTool }}

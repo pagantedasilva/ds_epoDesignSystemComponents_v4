@@ -23,6 +23,7 @@ This action will create folder inside `pr-preview` on the `gh-pages` branch with
 
 > [!NOTE]
 > This action builds a storybook for the branch that contains changes in the following files, allocated in the folders:
+
 ```mermaid
 graph LR;
     packages-->lib-epods-react-components-corporate-->src1["src"]
@@ -30,14 +31,12 @@ graph LR;
     packages-->lib-epods-ckeditor-component-->src3["src"]
     packages-->lib-epods-ckeditor-build-->src4["src"]
     packages-->lib-epods-svg-icons-->src5["src"]
-    packages-->lib-epods-product-patterns-->src6["src"] 
+    packages-->lib-epods-product-patterns-->src6["src"]
 ```
 
 | ![pr preview GitHub actions](images/pr-preview.png) |
 | :-------------------------------------------------: |
 |        _Comment from the PR preview action_         |
-
-
 
 ### Check Changeset for PR
 
@@ -45,14 +44,15 @@ This GitHub Action automates the validation of changeset (file with changes desc
 
 **Workflow Triggers**
 The action runs when a PR undergoes the following changes:
-* Opened: A new PR is created.
-* Synchronized: The PR receives new commits.
-* Labeled or Unlabeled: Changes to labels can affect whether a Changeset is required.
+
+- Opened: A new PR is created.
+- Synchronized: The PR receives new commits.
+- Labeled or Unlabeled: Changes to labels can affect whether a Changeset is required.
 
 **Concurrency Control**
 The workflow prevents duplicate runs by using a concurrency group (`changeset-${{ github.ref }}`), canceling any in-progress runs for the same PR.
-> [!NOTE] Job skips execution if the PR has the label `ignore-changeset` or has the head branches `release/*` or `changeset*` (service ones).
 
+> [!NOTE] Job skips execution if the PR has the label `ignore-changeset` or has the head branches `release/*` or `changeset*` (service ones).
 
 ### Create Changeset Release
 
@@ -80,8 +80,6 @@ The version bumping follows changesets rules:
 - It respects the type of change (patch, minor, major)
 - It respects dependencies between packages (bumped if needed).
 
-
-
 ### Publish package
 
 This action is used to publish the NPM packages to EPO's GAR. This action is triggered manually and it requires to check what packages will be bundled and published, the node version can also be specified and by default it uses `v20.X`.
@@ -90,22 +88,46 @@ This action, will bump up the version of any packages checked on the `workflow_d
 > [!NOTE]
 > This action uses a GitHub APP that is allowed to bypass the protection `rulesets` since it needs to modify the `package.json` and push those changes to the production branch.
 
-### Publish canary package [BETA]
+### Publish canary package
 
-> [!CAUTION]
-> This action is still in a beta state and might fail unexpectedly due to unexpected package or repository states.
+This workflow publishes a **canary version** of a Design System package to EPO's **Google Artifact Registry (GAR)**.
+It's intended to test a package version built from a branch that is **not yet merged** into the default (`develop`) branch. It allows validating unstable or experimental changes in isolation.
 
-This action is used to publish a `canary` version of the DS to EPO's GAR. This action is to test a specific state of the DS on a branch that is still not ready to go into the default branch.
+File location: `.github/workflows/publish-canary.yml`
 
 > [!NOTE]
-> This action can be triggered from any branch, except the default branch. The default branch NEVER should be used as canary since the branch should only include stable changes.
+>
+> - Only for non-default branches: this workflow must **NOT** be run from the default branch (`develop`). Canary releases > are intended for feature or test branches only.
+> - Manual execution: this action must be triggered manually > via `workflow_dispatch`.
+> - Supported packages:
+>   - `lib-epods-react-components`
+>   - `lib-epods-react-components-corporate`
+>   - `lib-epods-ckeditor-component`
+>   - `lib-epods-svg-icons`
+> - Pre-release tagging: packages are published with a version > suffix like `X.Y.Z-canary.<preid>-<timestamp>` (e.g. 4.2.> 1-canary-pwb-2506180758) and tagged as `pwb-250618075` or > `canary` on the GAR.
+> - Versioning logic: if current version is `3.4.0` and the `canary_preid` is `pwb`, the new version becomes: `3.4.0-pwb-`
+> - Build safety: packages are only published if all build > steps pass.
+> - Scoped to individual packages: the action only publishes > one package per run, selected via input.
 
-This action is triggered manually and it requires to check what packages will be bundled and published, the node version can also be specified and by default it uses `v20.X`.
-This action, will change the package version to `X.canary-Y` of any packages checked on the `workflow_dispatch` input. Will make sure that everything builds and test are passing. Finally, it will publish any package version that's not already present in GAR `npm run install-all-ci && npm run lerna-canary`. It will also tag the package as `canary` in GAR.
+#### Inputs
 
-### Deploy static content to Pages
+The workflow accepts the following inputs:
 
-This action, similar to [Deploy PR preview](#deploy-pr-preview), it will commit to the `gh-pages` branch the static build provided by storybook. The difference is that these files will go to the root since this is the main build and the one you will be directed if we go to the main GitHub pages URL.
+| Input          | Default                        | Description                                                              |
+| -------------- | ------------------------------ | ------------------------------------------------------------------------ |
+| `node_version` | `'20'`                         | Node.js version to use                                                   |
+| `canary_preid` | `canary`                       | Custom pre-release ID (e.g., `<PR number>`, `pwb`, `dfr`, `myepo`, etc.) |
+| `package`      | `'lib-epods-react-components'` | Package to publish as canary version                                     |
+
+#### Workflow Overview
+
+1. Ensures current branch is not `develop`.
+2. Generates timestamped snapshot ID (format: `canary-YYMMDDHHMM`).
+3. Determines target package directory based on the selected input.
+4. Modifies:
+
+   - the `name` field of the package to append `-v<major>-canary` (for v4 it's `-v4-canary`);
+   - the `version` to include snapshot ID, e.g. `3.4.0-canary-2506180758`.
 
 ### Deploy react-components/react-components-corporate storybook to GCS
 
@@ -134,8 +156,8 @@ Stage public URLs:
 
 Production public URLs:
 
-|                package                 | version |                            URL                            |
-| :------------------------------------: | :------ | :-------------------------------------------------------: |
+|                package                 | version |                                URL                                 |
+| :------------------------------------: | :------ | :----------------------------------------------------------------: |
 |      `lib-epods-react-components`      | <x.y.z> |  `https://designsystem.internal.epo.org/storybook/neutral/<x.y>/`  |
 | `lib-epods-react-components-corporate` | <x.y.z> | `https://designsystem.internal.epo.org/storybook/corporate/<x.y>/` |
 
