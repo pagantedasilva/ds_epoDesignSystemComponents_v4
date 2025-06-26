@@ -1,0 +1,39 @@
+name: Sanitize PR preview (gh-pages branch)
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '0 0 * * *' # Daily at midnight UTC
+
+jobs:
+  sanitize-gh-pages-branch:
+    runs-on: design-system-default
+    permissions:
+      contents: write
+
+    steps:
+      - name: Checkout gh-pages branch
+        uses: actions/checkout@v4
+        with:
+          ref: gh-pages
+          fetch-depth: 0 # pulls all history
+
+      - name: Private EPO actions checkout
+        uses: actions/checkout@v4
+        with:
+          repository: platform/gh-actions
+          ref: master
+          path: ./.github/epo
+
+      - name: Create orphan gh-pages branch
+        run: |
+          # create a new branch with no history
+          git checkout --orphan temp-clean
+          git add -A
+          # create a commit
+          git commit -m "Clean gh-pages commit history - $(date -u +%Y-%m-%d)"
+          £ save branch removal
+          git branch -D gh-pages 2>/dev/null || true
+          git branch -m temp-clean gh-pages
+          # force push to gh-pages
+          git push origin gh-pages --force
