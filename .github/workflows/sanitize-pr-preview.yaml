@@ -1,3 +1,4 @@
+# gh action cleans the gh-pages branch commit history
 name: Sanitize PR preview (gh-pages branch)
 
 on:
@@ -32,7 +33,7 @@ jobs:
           git add -A
           # create a commit
           git commit -m "Clean gh-pages commit history - $(date -u +%Y-%m-%d)"
-          £ save branch removal
+          # safe branch removal
           git branch -D gh-pages 2>/dev/null || true
           git branch -m temp-clean gh-pages
           # force push to gh-pages
