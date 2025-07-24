@@ -9,7 +9,7 @@ The DS uses a variety of actions. Firstly, we have actions that perform various 
 > [!NOTE]
 > All actions files are contained within `.github` folder.
 
-### Deployment Pipeline
+### Deployment pipeline
 
 This action leverages the [reusable workflows](https://git.epo.org/platform/workflow-collection/tree/master) provided by **_platform_** organisation. Using the parameters contained in `project.yaml` we indicate the workflow what is our project's `build` command and what we want to use for `staticAnalysis`.
 
@@ -24,41 +24,38 @@ This action will create folder inside `pr-preview` on the `gh-pages` branch with
 > [!NOTE]
 > This action builds a storybook for the branch that contains changes in the following files, allocated in the folders:
 
-```mermaid
-graph LR;
-    packages-->lib-epods-react-components-corporate-->src1["src"]
-    packages-->lib-epods-react-components-->src2["src"]
-    packages-->lib-epods-ckeditor-component-->src3["src"]
-    packages-->lib-epods-ckeditor-build-->src4["src"]
-    packages-->lib-epods-svg-icons-->src5["src"]
-    packages-->lib-epods-product-patterns-->src6["src"]
-```
+- lib-epods-react-components-corporate
+- lib-epods-react-components
+- lib-epods-ckeditor-component
+- lib-epods-svg-icons
+- lib-epods-product-patterns
+  >
 
 | ![pr preview GitHub actions](images/pr-preview.png) |
 | :-------------------------------------------------: |
 |        _Comment from the PR preview action_         |
 
-### Check Changeset for PR
+### Check changeset for PR
 
 This GitHub Action automates the validation of changeset (file with changes description and suggested semver bump in the specific pull request (PR)) in a monorepository. It ensures that each PR targeting the `develop` or `release/*` branches includes an appropriate Changeset file before merging. The workflow is triggered when a PR is opened, updated, or labeled/unlabeled.
 
-**Workflow Triggers**
+**Workflow triggers**
 The action runs when a PR undergoes the following changes:
 
 - Opened: A new PR is created.
 - Synchronized: The PR receives new commits.
 - Labeled or Unlabeled: Changes to labels can affect whether a Changeset is required.
 
-**Concurrency Control**
+**Concurrency control**
 The workflow prevents duplicate runs by using a concurrency group (`changeset-${{ github.ref }}`), canceling any in-progress runs for the same PR.
 
 > [!NOTE] Job skips execution if the PR has the label `ignore-changeset` or has the head branches `release/*` or `changeset*` (service ones).
 
-### Create Changeset Release
+### Create changeset release
 
 This GitHub Action workflow is designed to automate the creation of release pull request using the changesets tool in a monorepo environment. It leverages `changesets/action@v1` to detect updated packages and initiate the process of version bumping and changelog generation, ultimately preparing the codebase for publishing.
 
-**Workflow Triggers**
+**Workflow triggers**
 This workflow is manually triggered manually via the GitHub UI (workflow_dispatch).
 
 Concurrency Control
@@ -119,7 +116,7 @@ The workflow accepts the following inputs:
 | `canary_preid` | `canary`                       | Custom pre-release ID (e.g., `<PR number>`, `pwb`, `dfr`, `myepo`, etc.) |
 | `package`      | `'lib-epods-react-components'` | Package to publish as canary version                                     |
 
-#### Workflow Overview
+#### Workflow overview
 
 1. Ensures current branch is not `develop`.
 2. Generates timestamped snapshot ID (format: `canary-YYMMDDHHMM`).
@@ -129,37 +126,58 @@ The workflow accepts the following inputs:
    - the `name` field of the package to append `-v<major>-canary` (for v4 it's `-v4-canary`);
    - the `version` to include snapshot ID, e.g. `3.4.0-canary-2506180758`.
 
-### Deploy react-components/react-components-corporate storybook to GCS
+### Deploy react-components/react-components-corporate Storybook to GCS
 
-This action, similar to [Deploy static content to Pages](#deploy-static-content-to-pages), it commits the static build provided by Storybook to Google Cloud Storage.
+This action, similar to [Deploy static content to Pages](#deploy-static-content-to-pages), commits the static build provided by Storybook to Google Cloud Storage.
 
 > [!NOTE]
-> This action can be triggered from the default `develop` branch, to keep the deployed version of the Storybook’s static files up-to-date.
+> This action can be triggered from the default `develop` branch to keep the deployed version of the Storybook’s static files up-to-date.
 
-This action allows you to choose the package, which storybook is about to deploy to the GCS:
+This action enables you to:
+1. Choose the package, which Storybook is about to deploy to the GCS: `lib-epods-react-components` or `lib-epods-react-components-corporate`.
+1. Select if the deployment is for production or not.
+   - The deployed production Storybooks are available in the `p-epo-doctools-eu-gcs-designsystem` GCS bucket.
+   - The deployed non-production Storybook are available in the `np-epo-doctools-euwe3-gcs-designsystem` GCS bucket.
+1. Choose the node version.
 
-- lib-epods-react-components
-- lib-epods-react-components-corporate
-- select if the deployment is for production or not
-- node version
+#### Stage public URLs
 
-The deployed production Storybooks are available in the `p-epo-doctools-eu-gcs-designsystem` GCS bucket.
-
-The deployed non-production Storybook are available in the `np-epo-doctools-euwe3-gcs-designsystem` GCS bucket.
-
-Stage public URLs:
-
-|                package                 | version |                                  URL                                   |
+|                Package                 | Version |                                  URL                                   |
 | :------------------------------------: | :------ | :--------------------------------------------------------------------: |
 |      `lib-epods-react-components`      | <x.y.z> |  `https://designsystem.apps-staging.epo.org/storybook/neutral/<x.y>/`  |
 | `lib-epods-react-components-corporate` | <x.y.z> | `https://designsystem.apps-staging.epo.org/storybook/corporate/<x.y>/` |
 
-Production public URLs:
+#### Production public URLs 
 
-|                package                 | version |                                URL                                 |
-| :------------------------------------: | :------ | :----------------------------------------------------------------: |
-|      `lib-epods-react-components`      | <x.y.z> |  `https://designsystem.internal.epo.org/storybook/neutral/<x.y>/`  |
-| `lib-epods-react-components-corporate` | <x.y.z> | `https://designsystem.internal.epo.org/storybook/corporate/<x.y>/` |
+Available on [https://designsystem.epo.org/](https://designsystem.epo.org/) and [https://designsystem.internal.epo.org/](https://designsystem.internal.epo.org/).
+
+|                Package                 | Version |                                                             URL                                                             |
+| :------------------------------------: | :------ | :-------------------------------------------------------------------------------------------------------------------------: |
+|      `lib-epods-react-components`      | <x.y.z> |                              `https://designsystem.internal.epo.org/storybook/neutral/<x.y>/`                               |
+| `lib-epods-react-components-corporate` | <x.y.z> |                             `https://designsystem.internal.epo.org/storybook/corporate/<x.y>/`                              |
+|                                        |         |                           The latest package version Storybook (only major version is specified)                            |
+|      `lib-epods-react-components`      | <x.y.z> |  `https://designsystem.epo.org/storybook/neutral/<x>/` <br/>`https://designsystem.internal.epo.org/storybook/neutral/<x>/`  |
+| `lib-epods-react-components-corporate` | <x.y.z> | `https://designsystem.epo.org/storybook/corporate/<x>/`<br>`https://designsystem.internal.epo.org/storybook/corporate/<x>/` |
+
+---
+
+### Create issue reference in PR template (issue-reference.yaml)
+
+**Purpose**: automatically link a GitHub issue to a pull request based on the branch name convention. It runs on every `pull_request` event of type `opened` or `synchronize`.
+
+#### How it works
+
+1. **Extract issue number**
+   1. The workflow reads the branch name (e.g. `issue-2499/some-feature`).
+   1. The workflow extracts the `issue-XXX` or `issue_XXX` pattern and saves `XXX` as the issue number.
+
+2. **Update PR body**
+   1. The workflow fetches the current PR description.
+   1. It searches for the placeholder comment `<!-- ISSUE_LINK -->`.
+   1. If the comment was found, the workflow replaces it with a proper clickable link:  
+     `[#2499](https://git.epo.org/ORG/DS-management/issues/2499)`
+
+<img src="images/autolinking_issue.png" alt="Scheme of GitHub issue linking to the PR" width="550">
 
 ## Security
 

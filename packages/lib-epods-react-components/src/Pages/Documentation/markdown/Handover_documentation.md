@@ -18,8 +18,8 @@ Missing corporate
 
 #### v3
 
-- [Repository](https://git.epo.org/web/ds_epoDesignSystemComponents)
-- [GitHub Pages](https://pages.git.epo.org/web/ds_epoDesignSystemComponents/?path=/story/basics-button--playground-lite)
+- [Repository](https://git.epo.org/design-system/ds_epoDesignSystemComponents)
+- [GitHub Pages](https://pages.git.epo.org/design-system/ds_epoDesignSystemComponents/?path=/story/basics-button--playground-lite)
 - [Sonarqube](https://sonarqube.internal.epo.org/dashboard?id=des%3Aepo-design-system-develop)
 
 #### v4

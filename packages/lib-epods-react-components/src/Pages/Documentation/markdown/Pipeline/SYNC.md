@@ -1,5 +1,9 @@
 # Synchronize repositories
 
+> ⚠️ **DEPRECATED**
+>
+> This document is outdated and should not be used for current work. It is kept here for reference only, to provide context on the previous flow. Please refer to [new Synchronizing process between Design System v3 and v4](/index.html?path=/story/documentation-management--sync-management).
+
 At the time of writing this document, the DS has two active versions (v3 & v4). For that reason, we need to periodically move any new features, fixes, etc. that get developed on v3 into v4, we call this process `synchronization` or `sync`.
 
 This process is not direct, since v4 has changes that are not present on v3, thus the resolution of conflicts and review needs to be done by the DS team to ensure a smooth merge. Leveraging Git the steps to do the sync are quite simple to do, on the other had the conflict resolution might be more complex.

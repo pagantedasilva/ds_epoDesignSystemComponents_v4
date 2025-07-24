@@ -14,7 +14,9 @@ EPO Design System projects developers could contribute to the EPO Design System 
 - [Sending a Pull Request](#sending-a-pull-request)
   <!-- - [How to increase the chance of being accepted?](#how-to-increase-the-chance-of-being-accepted-) -->
 - [Changeset creation guidelines](#changeset-creation-guidelines)
-- [Testing the changes on the GitHub Pages](#testing-the-changes-on-the-github-pages)
+- [Testing](#testing)
+  - [Visual testing the changes on the GitHub Pages (Storybook)](#visual-testing-the-changes-on-the-github-pages-storybook)
+  - [Canary version](#canary-version)
 - [Other topics](#other-topics)
   - [Styling with Styletron](#styling-with-styletron)
   - [Tests](#tests)
@@ -45,7 +47,10 @@ Every significant change is documented in the changelog file.
   - branch should contain the part `issue-<GH issue number>` (`issue-123/description`, `fix/issue-123/description`). It's needed for the issue autolink
   - branch can contain `feature` - for new developments, `fix` - for bug fixes or new developments of actual developed components, `hotfix` - for urgent fixes.
 
-- Contributors should submit their changes in a proper branch and with all tests passing (test management need to be defined)
+- Contributors should submit their changes in a proper branch and with all tests passing (test management need to be defined).
+
+> [!NOTE]
+> Why the branch naming convention matters, see the [scheme](https://git.epo.org/design-system/ds_epoDesignSystemComponents_v4/blob/develop/lib-epods-react-components/src/Pages/Documentation/markdown/Pipeline/images/autolinking_issue.png) of the GitHub issue linking to the PR. More details can be found in the [DS CI/CD documentation](https://git.epo.org/design-system/ds_epoDesignSystemComponents_v4/blob/develop/packages/lib-epods-react-components/src/Pages/Documentation/markdown/Pipeline/CI_CD.md#create-issue-reference-in-pr-template-issue-referenceyaml).
 
 ## Branch organization
 
@@ -59,7 +64,7 @@ Every significant change is documented in the changelog file.
 
 ## Sending a Pull Request
 
-When in doubt, keep your Pull Requests small. To give a Pull Request the best chance of getting accepted, don't bundle more than one feature or bug fix per Pull Request. It's often best to create two smaller Pull Requests than one big one, also avoid to have more than 10 commits per Pull Request, you can review the [conventional commits documentation](./CONVENTIONAL_COMMITS.md) for that. The `Squash and merge` approach is used for merging approved Pull Request when 1 commit from the head branch will be added to the base. It makes changes history ordered and clean.
+When in doubt, keep your Pull Requests small. To give a Pull Request the best chance of getting accepted, don't bundle more than one feature or bug fix per Pull Request. It's often best to create two smaller Pull Requests than one big one, also avoid to have more than 10 commits per Pull Request, you can review the [conventional commits documentation](https://git.epo.org/design-system/ds_epoDesignSystemComponents_v4/blob/develop/packages/lib-epods-react-components/src/Pages/Documentation/markdown/Contributing/CONVENTIONAL_COMMITS.md) for that. The `Squash and merge` approach is used for merging approved Pull Request when 1 commit from the head branch will be added to the base. It makes changes history ordered and clean.
 
 > Note. The only release maintainer can merge approved Pull Requests.
 
@@ -358,7 +363,9 @@ For PRs that do **not** affect versioned packages — such as documentation upda
 
 ---
 
-## Testing the changes on the GitHub Pages
+## Testing
+
+### Visual testing the changes on the GitHub Pages (Storybook)
 
 The documentation site (GitHub Pages) is built with [Storybook 6.0], each component have their own stories and contains examples of all the components.
 This is a great place to experiment with your changes.
@@ -390,6 +397,100 @@ Every open Pull Request has a built Storybook on the GitHub pages (the link to i
 
 Where possible, please add tests for any changes you make.
 Tests can be run with `npm run test`.
+
+---
+
+### Canary version
+
+This section describes how to **manually** publish a canary version of the DS package using our GitHub Actions pipeline and how to verify its availability on Google Artifact Registry (GAR).
+
+#### When to use
+
+Use a canary version:
+
+- to test requested or experimental changes that are not yet included to the stable DS package version and merged to `develop`;
+- to validate a DS package snapshot build with the projects;
+- to confirm a bug fix in the project context before final release.
+
+> **IMPORTANT**
+>
+> NEVER run this workflow from `develop`. Canary version must only be published from feature or test branch.
+
+> Canary releases do not affect stable versions.
+
+---
+
+#### Supported DS packages
+
+- `lib-epods-react-components` (`lib-epods-react-components-v4`)
+- `lib-epods-react-components-corporate`
+- `lib-epods-ckeditor-component` (`lib-epods-ckeditor-components-v4`)
+- `lib-epods-svg-icons`
+
+---
+
+#### Where to run
+
+The workflows are located:
+
+- v3 Canary pipeline: [Canary workflow v3](https://git.epo.org/design-system/ds_epoDesignSystemComponents/actions/workflows/canary.yaml)
+- v4 Canary pipeline: [Canary workflow v4](https://git.epo.org/design-system/ds_epoDesignSystemComponents_v4/actions/workflows/canary.yaml)
+
+---
+
+#### Versioning logic
+
+- Canary versions are suffixed: `X.Y.Z-canary.<preid>-<timestamp>`.  
+  Example: `4.2.1-iconfont-2506180758`.
+
+- The `name` field is also modified to include the major version scope, e.g. `-v4-canary` for v4.
+
+---
+
+#### How to publish
+
+1. Open the **GitHub Actions** tab.  
+1. Find the **Publish canary** workflow.  
+1. Click **Run workflow** (`workflow_dispatch`).  
+1. Fill in:
+   1. `branch` — choose your working branch
+   1. `node_version` — default: `20`
+   1. `canary_preid` — e.g. the issue number, PR number, or project
+   1. `package` — select the package you want to publish
+1. Confirm and trigger the workflow.
+
+---
+
+#### How to verify
+
+1. After the pipeline completes successfully, find the published version name at the end of the final step **Build, test and publish <package> canary** in the **GitHub Actions** log. 
+![Canary version in pipeline](images/canary-version.png)
+1. Check Google Artifact Registry for your package (links a relevant for DS v4):
+   - [GAR link for lib-epods-react-components](https://console.cloud.google.com/artifacts/npm/p-epo-gar-prj-9a26/europe/npm-standard/@epo%2Fepods-react-components-v4-canary?inv=1&invt=Ab3gQg&project=p-epo-gar-prj-9a26)
+   - [GAR link for lib-epods-react-components-corporate](https://console.cloud.google.com/artifacts/npm/p-epo-gar-prj-9a26/europe/npm-standard/@epo%2Fepods-react-components-corporate-v4-canary?inv=1&invt=Ab3gQg&project=p-epo-gar-prj-9a26)
+   - [GAR link for lib-epods-ckeditor-component](https://console.cloud.google.com/artifacts/npm/p-epo-gar-prj-9a26/europe/npm-standard/@epo%2Fepods-ckeditor-component-v4-canary?inv=1&invt=Ab3gQg&project=p-epo-gar-prj-9a26)
+   - [GAR link for lib-epods-svg-icons](https://console.cloud.google.com/artifacts/npm/p-epo-gar-prj-9a26/europe/npm-standard/@epo%2Fepods-svg-icons-v4-canary?inv=1&invt=Ab3gQg&project=p-epo-gar-prj-9a26)
+
+1. Confirm the version with the exact suffix `<current_version>-<canary_preid>-` exists in the list.
+
+---
+
+#### Add to the registry table and share with the team
+
+1. After publishing, record your canary version in the [Canary Registry Table](https://loop.cloud.microsoft/p/eyJ3Ijp7InUiOiJodHRwczovL2Vwb2Nsb3VkLnNoYXJlcG9pbnQuY29tLz9uYXY9Y3owbE1rWW1aRDFpSVU1WlVrbFNORVpNV1VVeWJYQlRRMU0zTnpGUE4zQkRiR2hEVVhkVlQwSkxjRGhzWDJsUlkzVlhUVWxGWTJsVU4wVTViSFZVTlRsZlFrdDRUVEJqWkRJbVpqMHdNVWxSU3pOTVQxZzNWVFUyTmtNeVZrbExTa0ZMVlZSRFNsTkxSa1JLVTBwWUptTTlKbVpzZFdsa1BURSUzRCIsInIiOmZhbHNlfSwicCI6eyJ1IjoiaHR0cHM6Ly9lcG9jbG91ZC5zaGFyZXBvaW50LmNvbS86Zmw6L3IvY29udGVudHN0b3JhZ2UvQ1NQXzQ3NDg4NDM1LTRiODEtNGQ2MC1hNmE1LTIwOTJlZmJkNGVlZS9Eb2N1bWVudCUyMExpYnJhcnkvTG9vcEFwcERhdGEvVW50aXRsZWQlMjAxLmxvb3A%2FZD13YTJiODE2NWYwNmQyNDRhOGIwYTBhNzQ3OGMwMDg0YzMmY3NmPTEmd2ViPTEmbmF2PWN6MGxNa1pqYjI1MFpXNTBjM1J2Y21GblpTVXlSa05UVUY4ME56UTRPRFF6TlMwMFlqZ3hMVFJrTmpBdFlUWmhOUzB5TURreVpXWmlaRFJsWldVbVpEMWlJVTVaVWtsU05FWk1XVVV5YlhCVFExTTNOekZQTjNCRGJHaERVWGRWVDBKTGNEaHNYMmxSWTNWWFRVbEZZMmxVTjBVNWJIVlVOVGxmUWt0NFRUQmpaREltWmowd01VbFJTek5NVDFNM1F6STBTMFpWVVVkV1FrTk1Ra2xHU0VrMlIwRkNRa2RFSm1NOUpUSkdKbVpzZFdsa1BURW1ZVDFNYjI5d1FYQndKbkE5SlRRd1pteDFhV1I0SlRKR2JHOXZjQzF3WVdkbExXTnZiblJoYVc1bGNpWjRQU1UzUWlVeU1uY2xNaklsTTBFbE1qSlVNRkpVVlVoNGJHTkhPV3BpUnpreFdrTTFlbUZIUm5sYVdFSjJZVmMxTUV4dFRuWmlXSGhwU1ZVMVdsVnJiRk5PUlZwTlYxVlZlV0pZUWxSUk1VMHpUbnBHVUU0elFrUmlSMmhFVlZoa1ZsUXdTa3hqUkdoeldESnNVbGt6VmxoVVZXeEdXVEpzVlU0d1ZUVmlTRlpWVGxSc1psRnJkRFJVVkVKcVdrUktPRTFFUmtwVlZYTjZWRVU1V1U0eFZURk9hbHBFVFd4YVNsTXdjRUpUTVZaVlVUQndWRk13V2tWVGJFNUxWMEVsTTBRbE0wUWxNaklsTWtNbE1qSnBKVEl5SlROQkpUSXlZVGd4TTJWaFpqY3RNakF6TmkwME5UTTBMV0ZoT1RVdE5qSTVPR00yWmpobE9UUTFKVEl5SlRkRSIsInIiOmZhbHNlfSwiaSI6eyJpIjoiYTgxM2VhZjctMjAzNi00NTM0LWFhOTUtNjI5OGM2ZjhlOTQ1In19).
+
+1. After verifying the version accessibility, share the canary version with the target project team in the relevant GitHub issue.  
+   The team can install the specific version directly in their `package.json`.
+
+*Example for the `lib-epods-react-components` canary version*:
+
+```json
+"dependencies": {
+    "@epo/epods-react-components": "npm:@epo/epods-react-components-v4-canary@4.2.0-icon-v3-2507221735"
+}
+```
+
+---
 
 ## Other topics
 
