@@ -82,6 +82,7 @@ export { Paginator } from './Paginator';
 export { SplitButton } from './Split-button';
 export { FileNumberInput } from './File-number-input';
 export { HeaderNeutral } from './Header-neutral';
+export { Splitter } from './Splitter';
 
 /**
  * CKEDITOR PLUGINS
