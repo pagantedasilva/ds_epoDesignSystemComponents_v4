@@ -10,6 +10,8 @@ export interface ISharedOwnProps {}
 
 export type TIconSource = 'SVG' | 'ICON';
 
+type TLinkTarget = 'self' | 'blank';
+
 export interface ProjectData {
   /**
    * Unique identifier for the project
@@ -32,6 +34,17 @@ export interface ProjectData {
    * URL associated with the project
    */
   url: string;
+  /**
+   * link target on app card click /Enter button keydown events
+   * @default blank
+   */
+  target?: TLinkTarget;
+  /**
+   * Enables custom navigation on app card click /Enter button keydown events
+   * disables default anchor tag behavior, navigation can be customized with hooks for different navigation systems (e.g. React-Router, NextJS App Router) in the eventHandlers (onClick, onKeyDown) for appSwitcher
+   * @default false
+   */
+  useExternalNavigation?: boolean;
 }
 
 export interface ISharedExternalProps {

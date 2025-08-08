@@ -14,7 +14,7 @@ export const HistoryItemWrapper: StyletronComponent<any, any> = styled('div', {
   flexDirection: 'column',
   lineHeight: 'var(--epods--line-height-p) !important',
   fontSize: 'var(--epods--font-size-p) !important',
-  backgroundColor: 'white',
+  backgroundColor: 'var(--epods--history-color-bg)',
   bordercolor: 'var(--epods--color-border-light)',
   overflowX: 'auto',
   ':first-child': {

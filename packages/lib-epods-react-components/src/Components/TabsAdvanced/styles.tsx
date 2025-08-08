@@ -140,7 +140,7 @@ export const TabItemStyles = ({
   };
   return {
     opacity: isDragging && !isDragOverlay ? 0 : undefined,
-    boxShadow: isDragOverlay ? 'inset 0px 0px 0px 2px var(--ck-color-focus-border) !important' : undefined,
+    boxShadow: isDragOverlay ? 'inset 0px 0px 0px 2px var(--epods--color-border-focus) !important' : undefined,
     backgroundColor: isActive && !phantom ? 'var(--epods--color-bg-toggle-active)' : 'var(--epods--color-bg)',
     color: isActive
       ? 'var(--epods--color-text-primary-action)'

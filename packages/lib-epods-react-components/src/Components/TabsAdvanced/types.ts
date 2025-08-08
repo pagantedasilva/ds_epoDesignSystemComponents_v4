@@ -1,4 +1,4 @@
-import type { IMenuItem } from '../Floating-ui/types';
+import type { IMenuItem, IStylesOverrides } from '../Floating-ui/types';
 
 export type TtabId = string | number;
 
@@ -25,6 +25,11 @@ export interface IDropdownEvent {
   item: TTabPopoverOption;
 }
 
+interface IDropdownStyles {
+  contextMenu?: IStylesOverrides;
+  dotMenu?: IStylesOverrides;
+}
+
 export interface TabsAdvancedProps {
   items: ITabItem[];
   activeItemId: TtabId | undefined;
@@ -46,6 +51,14 @@ export interface TabsAdvancedProps {
   swapSession: (index1: number, index2: number) => void;
   className?: React.CSSProperties;
   controlsOnDisabledTabs?: boolean;
+  /**
+   * Overrides the styles for the dropdown menus.
+   *
+   * Provide an object with two keys:
+   * - `contextMenu`: for overriding the context menu styles.
+   * - `dotMenu`: for overriding the dot menu (three dots menu) styles.
+   */
+  dropdownStylesOverrides?: IDropdownStyles;
 }
 
 export interface ITabsContextTypeExtended extends TabsAdvancedProps {

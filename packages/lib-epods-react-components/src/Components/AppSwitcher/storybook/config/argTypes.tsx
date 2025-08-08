@@ -28,7 +28,6 @@ export const argTypes = {
     defaultValue: 'ds-app-switcher',
   },
   dragOverlayZIndex: {
-    table: { disable: true },
     description:
       'Z-index for the overlay while dragging. This Z-index should be higher than the container of the component',
     control: {
@@ -36,7 +35,8 @@ export const argTypes = {
     },
   },
   eventHandlers: {
-    description: 'The object with the custom event handlers applied on the app cards (for analytics purposes, shouldn\'t modify the cards behavior)',
+    description:
+      "The object with the custom event handlers applied on the app cards (for analytics purposes, shouldn't modify the cards behavior)",
     control: {
       type: 'object',
     },

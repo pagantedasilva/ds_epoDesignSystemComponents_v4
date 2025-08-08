@@ -5,9 +5,7 @@ import { DropdownButton } from '../Dropdown-button';
 import { IDummyProps } from './types';
 import { TItem } from '../Dropdown-button/types';
 
-export type SplitButtonProps = IDummyProps & Omit<React.ComponentPropsWithRef<'span'>, 'css'>;
-
-export const SplitButton = React.forwardRef((props: SplitButtonProps, ref: any) => {
+export const SplitButton = React.forwardRef((props: IDummyProps, ref: any) => {
   const {
     labeledBy = 'label',
     label,
@@ -22,6 +20,7 @@ export const SplitButton = React.forwardRef((props: SplitButtonProps, ref: any) 
     items,
     actionButtonProps,
     optionsButtonProps,
+    stopPropagation,
     ...rest
   } = props;
 
@@ -44,6 +43,17 @@ export const SplitButton = React.forwardRef((props: SplitButtonProps, ref: any) 
   const _label =
     labeledBy === 'label' || labeledBy === 'icon-label' ? (!label && buttonLabel?.label) || label : undefined;
 
+  const handleClick = (event, index) => {
+    if (stopPropagation) {
+      event.stopPropagation();
+    }
+
+    if (index === 0 && buttonLabel) {
+      toggleActionButton && setSelected(!selected);
+      onClickActionButton && onClickActionButton(selected, buttonLabel, event);
+    }
+  };
+
   return (
     <ButtonGroup
       {...rest}
@@ -52,12 +62,7 @@ export const SplitButton = React.forwardRef((props: SplitButtonProps, ref: any) 
       theme={theme}
       size={size}
       selected={selected ? [0] : []}
-      onClick={(item, index) => {
-        if (index === 0 && buttonLabel) {
-          toggleActionButton && setSelected(!selected);
-          onClickActionButton && onClickActionButton(selected, buttonLabel);
-        }
-      }}
+      onClick={handleClick}
       data-disabled={props?.disabled?.toString() || 'false'}
       data-labeledby={props.labeledBy}
       data-hideselected={props?.hideSelected?.toString() || 'false'}
@@ -77,8 +82,8 @@ export const SplitButton = React.forwardRef((props: SplitButtonProps, ref: any) 
             props: {
               role: 'button',
               'aria-pressed': selected,
-              'aria-checked': undefined
-            }
+              'aria-checked': undefined,
+            },
           },
         }}
       />
@@ -92,6 +97,7 @@ export const SplitButton = React.forwardRef((props: SplitButtonProps, ref: any) 
         }}
         popoverPlacement={'bottomRight'}
         icon={null as any}
+        stopPropagation={stopPropagation || false}
         onItemSelect={({ item }: any) => {
           labelFromOptions && setButtonLabel(item);
           onItemSelect && onItemSelect(item);

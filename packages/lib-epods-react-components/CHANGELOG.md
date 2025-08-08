@@ -3,10 +3,8 @@
 Enforced usage of version-specific aliases for `@epo/epods-react-components` to comply with EPO Google Artifact Registry (GAR) retention policy.
 All consumers `@epo/epods-react-components` starting from version 4 must install the package using an alias that targets the appropriate major version:
 
-```json
-"dependencies": {
-  "@epo/epods-react-components": "npm:@epo/epods-react-components-v4@^4.2.0"
-}
+```
+  npm install @epo/epods-react-components@npm:@epo/epods-react-components-v4@^4.3.0
 ```
 
 Please update your package.json accordingly.
@@ -15,6 +13,47 @@ Please update your package.json accordingly.
 > Omitting the alias may result in incorrect version resolution or package unavailability due to GAR cleanup routines.
 
 ---
+
+## 4.3.0 (2025-08-05)
+
+### Feat
+
+- **HeaderNeutral**: implemented improvements from DS v3 ([#319](https://git.epo.org/design-system/ds_epoDesignSystemComponents_v4/pull/319), v3 PRs: [#48](https://git.epo.org/design-system/ds_epoDesignSystemComponents/pull/48), [#67](https://git.epo.org/design-system/ds_epoDesignSystemComponents/pull/67)):
+  - added optional elements for title and close button of the side canvas;
+  - added open/close state for sidebar button;
+  - added AppSwitcher component rendered as a prop;
+  - added custom tooltips for utility buttons;
+  - added open/close tooltips and sidebar persistent state when the component is loaded.
+
+- **TabsAdvanced**: implemented improvements from DS v3 ([#352](https://git.epo.org/design-system/ds_epoDesignSystemComponents_v4/pull/352), v3 PR [#66](https://git.epo.org/design-system/ds_epoDesignSystemComponents/pull/66)):
+  - added a new prop, dropdownStylesOverrides for customizing different dropdown menus within the TabsAdvanced component;
+  - the dot menu can now be activated using the `Space` key.
+
+- **EPO-DS-Icon-Font-V3 (Experimental)** ([#375](https://git.epo.org/design-system/ds_epoDesignSystemComponents_v4/pull/375)):
+  - added icon font base64 in formats ttf and woff2 `EPO-DS-Icon-Font-V3` [v0.3.1](https://git.epo.org/design-system/icon-library/releases);
+  - added new icons: `edit_square`, `edit_square_outline`, `ai_stars`.
+
+- **AppSwitcher**: implemented improvements from DS v3 ([#377](https://git.epo.org/design-system/ds_epoDesignSystemComponents_v4/pull/377), v3 PR [#65](https://git.epo.org/design-system/ds_epoDesignSystemComponents/pull/65)):
+  - added `target` and `useExternalNavigation` props to the application entity. The target prop `self` allows opening the application on the same browser tab (not SPA-optimized, the default browser transition). The `useExternalNavigation` prop disables the default anchor tag behavior, and the navigation can be customized with hooks for different navigation systems (e.g. React-Router, NextJS App Router) in the `eventHandlers` (onClick, onKeyDown (Enter key)).
+
+### Bug Fixes
+
+- **SplitButton**: updated `onClickActionButton` prop to pass the event up to the parent component and added an optional prop stopPropagation for event bubbling handling ([#350](https://git.epo.org/design-system/ds_epoDesignSystemComponents_v4/pull/350), v3 PR [#106](https://git.epo.org/design-system/ds_epoDesignSystemComponents/pull/106)).
+
+- **DropdownButton**: added an optional prop `stopPropagation` for event bubbling handling ([#350](https://git.epo.org/design-system/ds_epoDesignSystemComponents_v4/pull/350), v3 PR [#106](https://git.epo.org/design-system/ds_epoDesignSystemComponents/pull/106)).
+
+- **ApplicationNumber** ([#351](https://git.epo.org/design-system/ds_epoDesignSystemComponents_v4/pull/351)):
+  - fixed border radius when no phase, border colors; 
+  - added title attribute on language when fullname is specified in `languageProps`.
+
+- **DrupalWrapper**:
+  - changed `BASE_URL` constant from the hardcoded value to `window.location.origin` for the correct navigation; renamed `New home` tab to `Home` ([#356](https://git.epo.org/design-system/ds_epoDesignSystemComponents_v4/pull/356));
+  - fixed incorrect text color on sidebar items hover ([#365](https://git.epo.org/design-system/ds_epoDesignSystemComponents_v4/pull/365)).
+
+- **FileUpload**: fixed error message and uploaded files list styles ([#381](https://git.epo.org/design-system/ds_epoDesignSystemComponents_v4/pull/381)).
+
+#
+
 
 ## 4.2.0 (2025-05-29)
 

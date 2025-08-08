@@ -132,7 +132,7 @@ export const CheckboxCustomIcon = styled<'i', ICheckboxCustomIcon>(
       alignItems: 'center',
       color: disabled ? 'var(--epods--checkbox-tickFillSelectedDisabled)' : colorStatus,
       fontSize: '22px',
-      fontFamily: 'EPO-DS-Custom-Icon-Font-V2 !important',
+      fontFamily: 'EPO-DS-Custom-Icon-Font-V2, EPO-DS-Icon-Font-V3 !important',
       fontStyle: 'normal',
       lineHeight: 'var(--epods--line-height-h3)',
       verticalAlign: '0',

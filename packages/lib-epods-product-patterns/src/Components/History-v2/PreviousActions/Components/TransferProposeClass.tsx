@@ -38,7 +38,7 @@ const TransferProposeClass = ({
             icon="arrow_forward"
             size="24px"
             className="m-auto"
-            style={{ color: 'var(--epods--color-bluegrey-600)' }}
+            style={{ color: 'var(--epods--history-subheader-color-text)' }}
           />
           <RoleIndicator
             className="w-auto"
@@ -57,11 +57,11 @@ const TransferProposeClass = ({
       )}
 
       <ChangeLeadClass>
-        <Badge className="my-auto mx-xs" backgroundColor="var(--epods--color-white)">
+        <Badge className="my-auto mx-xs" backgroundColor="var(--epods--history-color-bg)">
           {leadClass}
         </Badge>
-        <MIcon icon="arrow_forward" size="24px" style={{ color: 'var(--epods--color-bluegrey-600)' }} />
-        <Badge className="my-auto mx-xs" backgroundColor="var(--epods--color-white)">
+        <MIcon icon="arrow_forward" size="24px" style={{ color: 'var(--epods--history-subheader-color-text)' }} />
+        <Badge className="my-auto mx-xs" backgroundColor="var(--epods--history-color-bg)">
           {newLeadClass}
         </Badge>
       </ChangeLeadClass>

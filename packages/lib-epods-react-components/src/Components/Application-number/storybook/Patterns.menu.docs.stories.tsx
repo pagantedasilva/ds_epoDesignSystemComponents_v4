@@ -33,6 +33,12 @@ export default {
   },
 };
 
+const languageOptions = [
+  { shortname: 'EN', label: 'English', fullname: 'English', id: 'en' },
+  { shortname: 'FR', label: 'French', fullname: 'French', id: 'fr' },
+  { shortname: 'DE', label: 'German', fullname: 'German', id: 'de' },
+];
+
 const phaseOptions = [
   { label: 'Search', id: 'search' },
   { label: 'Examination', id: 'examination' },
@@ -264,7 +270,7 @@ const SamplePopover = (props: {
   appNumber: string;
   dossierNumber: string;
   publicationNumber: string;
-  size?: TSize
+  size?: TSize;
 }) => {
   const onItemSelect = (parameter: any) => {
     if (parameter.item.label.toLowerCase().includes('copy')) {
@@ -300,15 +306,13 @@ const SamplePopover = (props: {
       size="auto"
       content={({ close }) => <SampleMenu items={props.items} onItemSelect={onItemSelect} close={close} />}
       mountNode={ref.current}
-      overrides={
-        {
-          Inner: {
-            style: {
-              padding: '0px'
-            }
-          }
-        }
-      }
+      overrides={{
+        Inner: {
+          style: {
+            padding: '0px',
+          },
+        },
+      }}
     >
       <Button
         className="ml-s h-auto p-xs"
@@ -580,6 +584,66 @@ export const DisplayOnlyPublicationNumber = () => {
           publicationNumber="WO 2004/092 418"
           formatApplicationNumberBeforeCopyCallback={(value) => value.replace(/\s/g, '')}
           formatDossierNumberBeforeCopyCallback={(value) => value.replace(/\s/g, '')}
+        />
+      </div>
+    </div>
+  );
+};
+
+export const LanguagePropsUsage = () => {
+  const [phaseValue, setPhaseValue] = useState<{ label: string; id: TPhaseTypes }[]>([
+    { label: 'Search', id: 'search' },
+  ]);
+  const [appNumberValue, setAppNumberValue] = useState<
+    { label: string; id: TProcedureTypes; number: string; procedureType: string }[]
+  >([{ label: 'PCT 1234 567 89', id: 'PCT', number: '1234 567 89', procedureType: 'PCT' }]);
+  const [languageValue, setLanguageValue] = useState<{ shortname: string; fullname: string; label: string }[]>([
+    { shortname: 'EN', label: 'English', fullname: 'English' },
+  ]);
+  const [css] = useStyletron();
+
+  return (
+    <div className="d-flex">
+      <div className="d-flex flex-column border rounded p-m">
+        <h2>Select input data</h2>
+        <FormControl caption="Select the phase" label={<>Phase</>} className="mr-s">
+          <Dropdown
+            className={css({ width: '300px' })}
+            id="epo-dropdown-82728"
+            value={phaseValue}
+            onChange={(params) => setPhaseValue(params.value)}
+            options={phaseOptions}
+            clearable={false}
+          />
+        </FormControl>
+        <FormControl caption="Select the application number" label={<>Application number</>}>
+          <Dropdown
+            className={css({ width: '300px' })}
+            id="epo-dropdown-82729"
+            value={appNumberValue}
+            onChange={(params) => setAppNumberValue(params.value)}
+            options={getApplicationNumberOptions()}
+            clearable={false}
+          />
+        </FormControl>
+        <FormControl caption="Select the language" label={<>Application number</>}>
+          <Dropdown
+            className={css({ width: '300px' })}
+            id="epo-dropdown-82730"
+            value={languageValue}
+            onChange={(params) => setLanguageValue(params.value)}
+            options={languageOptions}
+            clearable={false}
+          />
+        </FormControl>
+      </div>
+      <div className="ml-l p-m d-flex justify-content-center align-items-center">
+        <ApplicationNumber
+          phase={phaseValue[0].id}
+          number={appNumberValue[0].number}
+          procedureType={appNumberValue[0].id}
+          language={languageValue[0].shortname}
+          languageProps={{ fullname: languageValue[0].fullname }}
         />
       </div>
     </div>

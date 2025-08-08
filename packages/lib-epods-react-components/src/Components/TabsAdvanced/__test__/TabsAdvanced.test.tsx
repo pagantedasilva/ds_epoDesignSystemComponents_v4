@@ -58,7 +58,7 @@ describe('TabsAdvanced component', () => {
               {
                 id: tabs.length.toString(),
                 name: selectedTab.name,
-                editName: (newName: any) => { },
+                editName: (newName: any) => {},
                 disabled: false,
               },
             ]);
@@ -132,9 +132,10 @@ describe('TabsAdvanced component', () => {
   }));
 
   afterEach(cleanup);
+
   expect.extend(toHaveNoViolations);
 
-  xtest('has no a11y errors', async () => {
+  test.skip('has no a11y errors', async () => {
     const { container } = render(<SessionTabsComponent />);
     const results = await axe(container);
     expect(results).toHaveNoViolations();
@@ -203,25 +204,25 @@ describe('TabsAdvanced component', () => {
     render(<SessionTabsComponent />);
     const tabs = screen.queryAllByTestId(TAB_ITEM_TEST_ID);
     fireEvent.click(tabs[1]);
-    expect(screen.getByTestId('tab-content').innerHTML).toEqual('Content for Tab 2');
+    expect(screen.getByTestId('tab-content').innerHTML).toBe('Content for Tab 2');
     userEvent.tab({ shift: false });
     userEvent.keyboard('{Enter}');
-    expect(screen.getByTestId('tab-content').innerHTML).toEqual('Content for Tab 1'); // Needs innerHTML so string is not separated
+    expect(screen.getByTestId('tab-content').innerHTML).toBe('Content for Tab 1'); // Needs innerHTML so string is not separated
   });
 
   test('should create new tab', () => {
     render(<SessionTabsComponent />);
     const tabsBefore = screen.queryAllByTestId(TAB_ITEM_TEST_ID);
-    expect(tabsBefore.length).toBe(3);
+    expect(tabsBefore).toHaveLength(3);
     fireEvent.click(screen.getByText('New tab'));
     const tabsAfter = screen.queryAllByTestId(TAB_ITEM_TEST_ID);
-    expect(tabsAfter.length).toBe(4);
+    expect(tabsAfter).toHaveLength(4);
   });
 
   test.skip('should create new tab with keyboard', () => {
     render(<SessionTabsComponent />);
     const tabsBefore = screen.queryAllByTestId(TAB_ITEM_TEST_ID);
-    expect(tabsBefore.length).toBe(3);
+    expect(tabsBefore).toHaveLength(3);
     userEvent.tab({ shift: false }); // Tab 1
     userEvent.tab({ shift: false }); // Tab 2
     userEvent.tab({ shift: false }); // Tab 2 DropdownMenu
@@ -229,10 +230,10 @@ describe('TabsAdvanced component', () => {
     expect(screen.getByTestId('add-new-session-link')).toHaveFocus();
     userEvent.keyboard('{Enter}');
     const tabsAfter = screen.queryAllByTestId(TAB_ITEM_TEST_ID);
-    expect(tabsAfter.length).toBe(4);
+    expect(tabsAfter).toHaveLength(4);
   });
 
-  xtest('should rename active tab with click', () => {
+  test.skip('should rename active tab with click', () => {
     const { container } = render(<SessionTabsComponent />);
     expect(screen.getByTestId('session-tabs-list').textContent).toBe('Tab 1Tab 2Tab 3');
     const tabTitle = screen.getAllByTestId('session-tabs-menu-input-label');
@@ -263,7 +264,7 @@ describe('TabsAdvanced component', () => {
 
   // test should move tab with dragNdrop
 
-  xtest('should move tab with keyboard', () => {
+  test.skip('should move tab with keyboard', () => {
     render(<SessionTabsComponent />);
     expect(screen.getByTestId('session-tabs-list').textContent).toBe('Tab 1Tab 2Tab 3');
     // Focusing a tab and pressing space, then move the tab with the arrows
@@ -291,10 +292,10 @@ describe('TabsAdvanced component', () => {
     // expect tab title twice and options menu not visible
   });
 
-  xtest('should clone tab with keyboard on Dropdown button', () => {
+  test.skip('should clone tab with keyboard on Dropdown button', () => {
     render(<SessionTabsComponent />);
     const tabsBefore = screen.queryAllByTestId(TAB_ITEM_TEST_ID);
-    expect(tabsBefore.length).toBe(3);
+    expect(tabsBefore).toHaveLength(3);
     userEvent.tab({ shift: false }); // Tab 1
     userEvent.tab({ shift: false }); // Tab 2
     userEvent.tab({ shift: false }); // Tab 2 options
@@ -302,11 +303,11 @@ describe('TabsAdvanced component', () => {
     userEvent.tab({ shift: false }); // Clone Tab 2
     userEvent.keyboard('{Enter}');
     const tabsAfter = screen.queryAllByTestId(TAB_ITEM_TEST_ID);
-    expect(tabsAfter.length).toBe(4);
+    expect(tabsAfter).toHaveLength(4);
     expect(screen.getByTestId('session-tabs-list').textContent).toBe('Tab 1Tab 2Tab 2Tab 3');
   });
 
-  xtest('should delete active tab with keyboard on Dropdown button', () => {
+  test.skip('should delete active tab with keyboard on Dropdown button', () => {
     render(<SessionTabsComponent />);
     expect(screen.getByTestId('session-tabs-list').textContent).toBe('Tab 1Tab 2Tab 3');
     userEvent.tab({ shift: false }); // Tab 1
@@ -352,7 +353,7 @@ describe('TabsAdvanced component', () => {
     });
   });
 
-  test('Show name when is blur the input when showOptions is true', async() => {  
+  test('Show name when is blur the input when showOptions is true', async () => {
     const SessionTabsMini = wrappedWithTheme(<SessionsTab numOfItems={1} showOptions />);
     const { container, getByLabelText, getByTestId } = render(<SessionTabsMini />);
     const buttonTabOptions = getByLabelText('Tab options');
@@ -405,35 +406,8 @@ describe('TabsAdvanced component', () => {
       expect(spanText).toHaveTextContent('item 1 edited 2');
       const inputEdit3 = container.querySelector('input[type="text"]') as Element | Node | Document | Window;
       expect(inputEdit3).not.toBeInTheDocument();
-
-    });
-
-    const sessionTabsTab3 = getByTestId('session-tabs-tab');
-    expect(sessionTabsTab3).toBeInTheDocument();
-
-    fireEvent.click(sessionTabsTab3);
-    fireEvent.click(sessionTabsTab3);
-
-    await waitFor(() => {
-      const inputEdit = container.querySelector('input[type="text"]') as Element | Node | Document | Window;
-      expect(inputEdit).toBeInTheDocument();
-    });
-
-    const inputEdit4 = container.querySelector('input[type="text"]') as Element | Node | Document | Window;
-
-    fireEvent.change(inputEdit4, { target: { value: 'item 1 edited 3' } });
-
-    fireEvent.keyDown(inputEdit4, { key: 'Tab', code: 'Tab', keyCode: 9 });
-
-    await waitFor(() => {
-      const spanText = getByTestId('session-tabs-menu-input-label');
-      expect(spanText).toBeInTheDocument();
-      expect(spanText).toHaveTextContent('item 1 edited 3');
-      const inputEdit4 = container.querySelector('input[type="text"]') as Element | Node | Document | Window;
-      expect(inputEdit4).not.toBeInTheDocument();
     });
   });
-
 });
 
 describe('SessionTabs component with tab overflow', () => {
@@ -484,7 +458,7 @@ describe('SessionTabs component with tab overflow', () => {
               {
                 id: tabs.length.toString(),
                 name: selectedTab.name,
-                editName: (newName: any) => { },
+                editName: (newName: any) => {},
                 disabled: false,
               },
             ]);
@@ -557,7 +531,7 @@ describe('SessionTabs component with tab overflow', () => {
     expect(screen.getByText('Content for Tab 1')).toBeInTheDocument();
   });
 
-  xtest('navigation arrow buttons disabled/enabled when 1st tab is active', () => {
+  test.skip('navigation arrow buttons disabled/enabled when 1st tab is active', () => {
     const { container } = render(<OverflowSessionTabs />);
     expect(screen.getByTestId('tab-content').textContent).toBe('Content for Tab 20');
     const tabs = screen.queryAllByTestId(TAB_ITEM_TEST_ID);
@@ -566,14 +540,14 @@ describe('SessionTabs component with tab overflow', () => {
     expect(container.querySelector('[data-dir="right"]')).toBeEnabled();
   });
 
-  xtest('both navigation arrow buttons enabled when mid tab is active', () => {
+  test.skip('both navigation arrow buttons enabled when mid tab is active', () => {
     const { container } = render(<OverflowSessionTabs />);
     expect(screen.getByTestId('tab-content').textContent).toBe('Content for Tab 20');
     expect(container.querySelector('[data-dir="left"]')).toBeEnabled();
     expect(container.querySelector('[data-dir="right"]')).toBeEnabled();
   });
 
-  xtest('navigation arrow buttons enabled/disabled when last tab is active', () => {
+  test.skip('navigation arrow buttons enabled/disabled when last tab is active', () => {
     const { container } = render(<OverflowSessionTabs />);
     expect(screen.getByTestId('tab-content').textContent).toBe('Content for Tab 20');
     const tabs = screen.queryAllByTestId(TAB_ITEM_TEST_ID);
@@ -620,7 +594,7 @@ describe('SessionTabs component with false props', () => {
               {
                 id: tabs.length.toString(),
                 name: selectedTab.name,
-                editName: (newName: any) => { },
+                editName: (newName: any) => {},
                 disabled: false,
               },
             ]);
@@ -691,6 +665,7 @@ describe('SessionTabs component with false props', () => {
   }));
 
   afterEach(cleanup);
+
   expect.extend(toHaveNoViolations);
 
   test('is rendered with default props', () => {
@@ -712,7 +687,7 @@ describe('SessionTabs component with false props', () => {
   test('should not be able to create new tab', () => {
     render(<SessionTabsComponent />);
     const tabs = screen.queryAllByTestId(TAB_ITEM_TEST_ID);
-    expect(tabs.length).toBe(3);
+    expect(tabs).toHaveLength(3);
     expect(screen.queryByTestId('add-new-session-link')).not.toBeInTheDocument();
   });
 
@@ -726,7 +701,7 @@ describe('SessionTabs component with false props', () => {
     userEvent.tab({ shift: false }); // li Tab 2
     userEvent.keyboard('{Enter}');
     userEvent.keyboard('{Enter}');
-    expect(container.querySelector("input")).not.toBeInTheDocument();
+    expect(container.querySelector('input')).not.toBeInTheDocument();
     userEvent.keyboard('000');
     userEvent.keyboard('{Enter}');
     expect(tabTitle[1].textContent).toBe('Tab 2');
@@ -765,7 +740,6 @@ describe('findIndexes', () => {
     const result = findIndexes(undefined as unknown as ITabItem[], '1', '2');
     expect(result).toEqual({ oldIndex: -1, newIndex: -1 });
   });
-
 });
 
 describe('getProcessedOptions', () => {

@@ -7,11 +7,19 @@ To comply with the EPO Google Artifact Registry (GAR) retention policy, consumer
 - Every major version (except v3) is published with a suffix (`-<major version>`), (e.g., @epo/epods-react-components-v4 for version 4).
 - Consumers must reference the package using the `npm:` alias format in the `package.json`.
 
+### Install with alias
+
+```
+npm install @epo/epods-react-components@npm:@epo/epods-react-components-v4@^4.3.0
+```
+
 ### Required format:
 
 ```json
+// package.json
+
 "dependencies": {
-  "@epo/epods-react-components": "npm:@epo/epods-react-components-v4@^4.2.0"
+  "@epo/epods-react-components": "npm:@epo/epods-react-components-v4@^4.3.0"
 }
 ```
 

@@ -47,7 +47,7 @@ export const DrupalAside = ({
             })
           }
         >
-          <DrupalNavButton icon="home" label="New home" linkTo={`${BASE_URL}`} />
+          <DrupalNavButton icon="home" label="Home" linkTo={`${BASE_URL}`} />
           <DrupalNavButton
             icon="components_patterns"
             label="Components & patterns"

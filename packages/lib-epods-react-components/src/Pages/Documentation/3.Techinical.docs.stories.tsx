@@ -2,6 +2,7 @@ import React from 'react';
 import { MdPreview } from './utils';
 import React_components_guide from './markdown/Technical/REACT_COMPONENTS.md';
 import Iconography_guide from './markdown/Technical/WIP_ICONOGRAPHY.md';
+import Iconography_v3 from './markdown/Technical/ICONOGRAPHY_V3.md';
 import CKEditor_guide from './markdown/Technical/CKEDITOR_BUILD.md';
 import CKEditor_component_guide from './markdown/Technical/CKEDITOR_COMPONENT.md';
 
@@ -16,6 +17,9 @@ export const React_components = () => {
 };
 export const Iconography = () => {
   return <MdPreview page={Iconography_guide} />;
+};
+export const DS_Iconography = () => {
+  return <MdPreview page={Iconography_v3} />;
 };
 export const CKEditor_build = () => {
   return <MdPreview page={CKEditor_guide} />;

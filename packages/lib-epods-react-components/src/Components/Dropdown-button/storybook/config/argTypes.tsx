@@ -1,5 +1,3 @@
-import React from 'react';
-
 export const argTypes = {
   theme: {
     description: 'Defines the variant of the component',
@@ -358,4 +356,13 @@ export const argTypes = {
     },
   },
   story: { table: { disable: true }, hide: true },
+  stopPropagation: {
+    control: 'boolean',
+    description: 'Prevents the click event from bubbling up the component tree when set to true',
+    table: {
+      category: 'Control',
+      type: { summary: 'boolean' },
+      defaultValue: { summary: false },
+    },
+  },
 };

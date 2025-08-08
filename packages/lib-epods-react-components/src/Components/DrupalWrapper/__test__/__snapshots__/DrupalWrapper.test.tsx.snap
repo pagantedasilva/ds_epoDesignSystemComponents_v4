@@ -12,7 +12,7 @@ exports[`DrupalWrapper component is rendered 1`] = `
     <img
       alt="EPO logo"
       class="ml-s2 epo_ak"
-      src="https://designsystem.apps-staging.epo.org/logo.svg"
+      src="http://localhost/logo.svg"
     />
     <h1
       class="h4 d-inline-block mr-l text-semibold ml-m2 my-0"
@@ -108,7 +108,7 @@ exports[`DrupalWrapper component is rendered 1`] = `
               <div
                 class="epo_d2 epo_d3 epo_d4"
               >
-                New home
+                Home
               </div>
             </div>
              
@@ -210,7 +210,7 @@ exports[`DrupalWrapper component is rendered 1`] = `
              
           </button>
           <button
-            class="w-100 d-block force-square-width-based text-center epo_ax epo_av epo_aw epo_ay epo_d5 epo_d6 epo_d7 epo_d8 epo_b3 epo_b4 epo_b5 epo_b6 epo_b7 epo_b8 epo_b9 epo_ba epo_bb epo_bc epo_bd epo_be epo_bf epo_d9 epo_da epo_bi epo_bj epo_bk epo_bl epo_db epo_dc epo_bo epo_dd epo_bq epo_br epo_bs epo_bt epo_bu epo_de epo_df epo_dg epo_dh epo_bz epo_c0 epo_c1 epo_c2 epo_e1 epo_cz epo_ca epo_cb epo_cc epo_dk epo_c6 epo_e2 epo_cd epo_ce epo_cf epo_e3 epo_ch epo_ci epo_cj epo_ck epo_dm epo_dn epo_do epo_cl epo_cm epo_cn epo_co epo_e4"
+            class="w-100 d-block force-square-width-based text-center epo_ax epo_av epo_aw epo_ay epo_d5 epo_d6 epo_d7 epo_d8 epo_b3 epo_b4 epo_b5 epo_b6 epo_b7 epo_b8 epo_b9 epo_ba epo_bb epo_bc epo_bd epo_be epo_bf epo_d9 epo_da epo_bi epo_bj epo_bk epo_bl epo_db epo_dc epo_bo epo_dd epo_bq epo_br epo_bs epo_bt epo_bu epo_de epo_df epo_dg epo_dh epo_bz epo_c0 epo_c1 epo_c2 epo_e1 epo_cz epo_ca epo_cb epo_cc epo_dk epo_c6 epo_dl epo_cd epo_ce epo_cf epo_e2 epo_ch epo_ci epo_cj epo_ck epo_dm epo_dn epo_do epo_cl epo_cm epo_cn epo_co epo_e3"
             data-active="true"
             data-baseweb="button"
             data-epo="epo-button-40x"

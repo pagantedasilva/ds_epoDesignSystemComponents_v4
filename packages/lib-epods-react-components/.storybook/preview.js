@@ -7,15 +7,17 @@ import { Theme } from '../src/Themes/themeProvider/ThemeProvider';
 import addHeadWarning from './head-warning'; // BUILD
 import { ThemeSwitcherPG } from './ThemeSwitcherPG';
 
-
 import '../src/Themes/CssFramework/color-palette/sass/main.scss'; // root
 import '../src/Themes/CssFramework/components/sass/components/common';
 import '../src/Themes/CssFramework/components/sass/components/primereact';
-import '../src/Themes/CssFramework/fontface-epoicons/sass/_epoiconsfull.scss';
+import '../src/Themes/CssFramework/fontface-epoicons/sass/_epoicons.scss';
+import '../src/Themes/CssFramework/iconography/sass/_epoicons.scss';
 import '../src/Themes/CssFramework/fontface-neutral/sass/main.scss';
 import '../src/Themes/CssFramework/grid/sass/main.scss'; //layout
-import '../src/Themes/CssFramework/iconography/sass/_epoicons.scss';
-import '../src/Themes/CssFramework/iconography/sass/_epoiconsfull.scss';
+
+import '../src/Themes/CssFramework/fontface-epoicons/sass/_epoiconsv3_ttf.scss';
+import '../src/Themes/CssFramework/iconography/sass/_epoiconsv3_storybook.scss';
+
 import '../src/Themes/CssFramework/reset/sass/main.scss'; // reset + reboot (new one)
 import '../src/Themes/CssFramework/sizing/sass/main.scss'; // root
 import '../src/Themes/CssFramework/theme-dark/sass/main.scss'; // baseDark
@@ -25,14 +27,12 @@ import '../src/Themes/CssFramework/utilities/sass/container.scss';
 import '../src/Themes/CssFramework/utilities/sass/main.scss';
 
 // Corporate
-import '../../lib-epods-react-components-corporate/src/Themes/CssFramework/color-palette/sass/main.scss';
-import '../../lib-epods-react-components-corporate/src/Themes/CssFramework/components/sass/components/common';
-import '../../lib-epods-react-components-corporate/src/Themes/CssFramework/components/sass/components/primereact';
-import '../../lib-epods-react-components-corporate/src/Themes/CssFramework/sizing/sass/main.scss';
-import '../../lib-epods-react-components-corporate/src/Themes/CssFramework/theme-light/sass/main.scss';
-import '../src/Themes/CssFramework/fontface-corporate/sass/main.scss';
-
-
+// import '../../lib-epods-react-components-corporate/src/Themes/CssFramework/color-palette/sass/main.scss';
+// import '../../lib-epods-react-components-corporate/src/Themes/CssFramework/components/sass/components/common';
+// import '../../lib-epods-react-components-corporate/src/Themes/CssFramework/components/sass/components/primereact';
+// import '../../lib-epods-react-components-corporate/src/Themes/CssFramework/sizing/sass/main.scss';
+// import '../../lib-epods-react-components-corporate/src/Themes/CssFramework/theme-light/sass/main.scss';
+// import '../src/Themes/CssFramework/fontface-corporate/sass/main.scss';
 
 const pjson = require('../package.json');
 
@@ -146,9 +146,23 @@ export const decorators = [
             </div>
           ) : (
             <div className="corporate-theme">
-              {options?.parameters?.experimental && <div className="text-right"><Badge theme="red">Experimental</Badge></div>}
-              {options?.parameters?.poc && <div className="text-right"><Badge theme="red">Proof of concept</Badge></div>}
-              {options?.parameters?.nonstable && <div className="text-right"><Badge theme="red" backgroundColor="var(--epods--color-signal-warning-border)">Non stable</Badge></div>}
+              {options?.parameters?.experimental && (
+                <div className="text-right">
+                  <Badge theme="red">Experimental</Badge>
+                </div>
+              )}
+              {options?.parameters?.poc && (
+                <div className="text-right">
+                  <Badge theme="red">Proof of concept</Badge>
+                </div>
+              )}
+              {options?.parameters?.nonstable && (
+                <div className="text-right">
+                  <Badge theme="red" backgroundColor="var(--epods--color-signal-warning-border)">
+                    Non stable
+                  </Badge>
+                </div>
+              )}
               <Story style={{ height: '100%' }} />
             </div>
           )}

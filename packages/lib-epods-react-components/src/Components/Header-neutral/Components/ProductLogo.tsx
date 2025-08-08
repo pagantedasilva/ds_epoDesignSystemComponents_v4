@@ -10,6 +10,7 @@ const RenderProductLogo = (props) => {
   const [css]: any = useStyletron();
 
   return <div
+    data-testid="header-product-logo-container"
     className={
       css({
         ...iconWrapperStyle(props.size),
@@ -31,26 +32,15 @@ const ProductLogo: React.FunctionComponent<IProductLogo> = ({
   const classname =
     ' d-flex align-items-center justify-content-center' +
     (productLogoClassname.length > 0 ? ' ' + productLogoClassname : '');
-  const [css]: any = useStyletron();
 
-  let tooltipContent = '';
   const viewPortSize = useScreenSize();
+  const shouldDisplayTooltip = viewPortSize.width < showProductLogoTooltipWhenViewportWidthHas;
 
-  if (viewPortSize.width < showProductLogoTooltipWhenViewportWidthHas) {
-    tooltipContent = tooltipProductLogo;
-  }
-
-  if (viewPortSize.width < showProductLogoTooltipWhenViewportWidthHas) {
-    return (
-      <Tooltip content={tooltipContent} placement={tooltipPlacement}>
-        <span>
-          <RenderProductLogo size={size} classname={classname} productLogoContainer={productLogoContainer} />
-        </span>
-      </Tooltip>
-    );
-  }
-
-  return <RenderProductLogo size={size} classname={classname} productLogoContainer={productLogoContainer} />;
+  return shouldDisplayTooltip ? <Tooltip content={tooltipProductLogo} placement={tooltipPlacement}>
+    <span>
+      <RenderProductLogo size={size} classname={classname} productLogoContainer={productLogoContainer} />
+    </span>
+  </Tooltip> : <RenderProductLogo size={size} classname={classname} productLogoContainer={productLogoContainer} />;
 };
 
 export default ProductLogo;

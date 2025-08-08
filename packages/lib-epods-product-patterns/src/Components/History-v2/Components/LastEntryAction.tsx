@@ -30,7 +30,7 @@ const LastEntryAction: React.FC<Props> = ({ entries, actionStatusDetails, custom
         className={`${css({
           margin: 'auto !important',
           fontWeight: '600 !important',
-          color: 'var(--epods--color-bluegrey-500)',
+          color: 'var(--epdos--history-activity-label-color-text)',
         })}`}
       >
         Last activity: &nbsp;

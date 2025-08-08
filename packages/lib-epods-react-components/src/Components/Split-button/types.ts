@@ -49,6 +49,10 @@ export type ISmartState = ISmartOwnState & ISmartOwnStateToDummyProps;
 // Props needed only by the dummy component
 export interface IDummyOwnProps {
   /**
+   * Sets the class property to the root element of the component
+   */
+  className?: string;
+  /**
    * Defines the theme of the component
    */
   theme?: keyof typeof THEME;
@@ -101,6 +105,10 @@ export interface IDummyOwnProps {
    * Props to be passed to the DropdownButton (right)
    */
   optionsButtonProps?: DropdownButtonProps;
+  /**
+   * Prevents the click event from bubbling up the component tree when set to true
+   */
+  stopPropagation?: boolean;
 }
 
 /**
@@ -110,7 +118,11 @@ export interface IDummyOwnProps {
  */
 export interface IHandlers {
   onItemSelect?: (item: any) => void;
-  onClickActionButton?: (selected: boolean, actionButton: TItem) => void;
+  onClickActionButton?: (
+    selected: boolean,
+    actionButton: TItem,
+    event: React.SyntheticEvent<HTMLButtonElement, Event>
+  ) => void;
 }
 
 export type IDummyProps = IDummyOwnProps & ISmartOwnStateToDummyProps & IHandlers;

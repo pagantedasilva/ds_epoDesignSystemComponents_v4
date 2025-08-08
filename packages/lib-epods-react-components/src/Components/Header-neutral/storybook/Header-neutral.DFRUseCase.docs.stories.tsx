@@ -1,7 +1,7 @@
 import React from 'react';
 
 import { HeaderNeutral, HeaderNeutralProps, HeaderDivider } from '..';
-import { Primary, ArgsTable, PRIMARY_STORY } from '@storybook/addon-docs';
+import { Primary, ArgsTable, PRIMARY_STORY } from '@storybook/addon-docs/blocks';
 import { argTypes } from './config/argTypes';
 import { Decorator } from '../../../Utilities/Storybook/DocsDecorator';
 import { examplesJson, infoDescription } from './config/DocsConfig';
@@ -13,8 +13,10 @@ import { DropdownButton } from '../../Dropdown-button';
 import { Badge } from '../../Badge';
 import { useStyletron } from '../../../Themes';
 
-import './DFR.scss';
+import './styles/DFR.scss';
 import { ApplicationNumberSampleContextMenu, ApplicationNumberWithMenu } from '../../Application-number/storybook/ApplicationNumber.drupal.stories';
+import SettingsContainer from './components/SettingsContainer';
+import HelpContainer from './components/HelpContainer';
 
 export default {
   title: 'EPO/HeaderNeutral/Variants',
@@ -39,7 +41,7 @@ export const DFRUseCase = ({ ...args }: HeaderNeutralProps) => {
   const [isLeftLayoutDisplayed, setIsLeftLayoutDisplayed] = React.useState(true);
 
   const [isSettingsEnabled, setIsSettingsEnabled] = React.useState(true);
-  const [isAppSwitcherEnabled, setIsAppSwitcherEnabled] = React.useState(true);
+  const [isHelpButtonEnabled, setIsHelpEnabled] = React.useState(true);
   const [css]: any = useStyletron();
 
   const leftLayout = (
@@ -152,37 +154,31 @@ export const DFRUseCase = ({ ...args }: HeaderNeutralProps) => {
         productLogo
         productLogoContainer={<MIcon icon="toolbar_position_top" size="var(--epods--icon-medium)" />}
         productName="Digital file repository"
-        enableAppSwitcher={isAppSwitcherEnabled}
-        enableSettings={isSettingsEnabled}
-        settingsTitle="Settings"
-        appSwitcherTitle="Apps and services"
-        onClickEnableSettings={(event) => console.log('Settings was clicked')}
-        settingsContainer={({ close }) => {
-          return (
-            <div>
-              <div className="h-100">Content of settings</div>
-              <div>
-                <hr className="p-0 mx-0 my-m bg-transparent border-0 border-top border-light flex-shrink-0" />
-                <div className="px-m d-flex justify-content-end">
-                  <div>
-                    <Button onClick={() => close()}>Apply</Button>
-                  </div>
-                </div>
-              </div>
-            </div>
-          );
-        }}
-        helpContainer={({ close }) => {
-          return (
-            <div>
-              <hr className="p-0 mx-0 my-m bg-transparent border-0 border-top border-light flex-shrink-0" />
-              <div className="px-m d-flex justify-content-end">
-                <div>
-                  <Button onClick={() => close()}>Close</Button>
-                </div>
-              </div>
-            </div>
-          );
+        utilityConfigProps={{
+          settings: {
+            buttonProps: {
+              isEnabled: isSettingsEnabled,
+              tooltip: 'Storybook settings',
+              dataProjectMatomoId: 'click-settings-project',
+              onClick: (event) => { console.log('Settings clicked') }
+            },
+            sideCanvasProps: {
+              title: 'Settings',
+              container: SettingsContainer,
+            }
+          },
+          help: {
+            buttonProps: {
+              isEnabled: isHelpButtonEnabled,
+              tooltip: 'Storybook help',
+              dataProjectMatomoId: 'click-help-project',
+              onClick: (event) => { console.log('Help clicked') }
+            },
+            sideCanvasProps: {
+              title: 'Help',
+              container: HelpContainer,
+            }
+          },
         }}
         leftLayoutClassname={css({ width: '50%', display: 'flex' })}
         leftLayout={isLeftLayoutDisplayed ? leftLayout : null}
@@ -239,16 +235,16 @@ export const DFRUseCase = ({ ...args }: HeaderNeutralProps) => {
           </Button>
           <Button
             theme="toggle"
-            isSelected={isAppSwitcherEnabled}
+            isSelected={isHelpButtonEnabled}
             onClick={() => {
-              setIsAppSwitcherEnabled(!isAppSwitcherEnabled);
+              setIsHelpEnabled(!isHelpButtonEnabled);
             }}
-            iconBefore={isAppSwitcherEnabled ? 'visibility_off' : 'visibility'}
+            iconBefore={isHelpButtonEnabled ? 'visibility_off' : 'visibility'}
             style={{
               marginRight: 'var(--epods--space-inset-m)',
             }}
           >
-            {isAppSwitcherEnabled ? 'Hide App switcher button' : 'Show App switcher button'}
+            {isHelpButtonEnabled ? 'Hide help button' : 'Show help button'}
           </Button>
         </div>
       </div>

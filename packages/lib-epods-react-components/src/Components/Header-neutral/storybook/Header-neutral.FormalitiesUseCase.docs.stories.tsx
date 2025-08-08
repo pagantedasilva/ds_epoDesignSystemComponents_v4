@@ -1,20 +1,20 @@
 import React from 'react';
 
 import { HeaderNeutral, HeaderNeutralProps, HeaderDivider } from '..';
-import { Primary, ArgsTable, PRIMARY_STORY } from '@storybook/addon-docs';
+import { Primary, ArgsTable, PRIMARY_STORY } from '@storybook/addon-docs/blocks';
 import { argTypes } from './config/argTypes';
 import { Decorator } from '../../../Utilities/Storybook/DocsDecorator';
 import { examplesJson, infoDescription } from './config/DocsConfig';
 import { MIcon } from '../../Icon';
-import { FileNumberInput } from '../../File-number-input';
 import { Button } from '../../Button';
-import { EqualizeViewers } from '../../../Icons/EqualizeViewers';
 import { ApplicationNumber } from '../../Application-number';
-import { DropdownButton } from '../../Dropdown-button';
-import { Badge } from '../../Badge';
 import { useStyletron } from '../../../Themes';
 
-import './DFR.scss';
+import SettingsContainer from './components/SettingsContainer';
+import PWBAppSwitcherWrapper from './components/PWBAppSwitcherWrapper';
+import apps from '../../AppSwitcher/storybook/pwb-nav-data';
+
+import './styles/DFR.scss';
 
 export default {
   title: 'EPO/HeaderNeutral/Variants',
@@ -70,7 +70,6 @@ export const FormalitiesUseCase = ({ ...args }: HeaderNeutralProps) => {
   const rightLayout = (
     <>
       <h2>EAPP - Reference to an Earlier Application Information</h2>
-      <HeaderDivider />
     </>
   );
 
@@ -83,37 +82,35 @@ export const FormalitiesUseCase = ({ ...args }: HeaderNeutralProps) => {
         productLogo
         productLogoContainer={<MIcon icon="toolbar_position_top" size="var(--epods--icon-medium)" />}
         productName="Formalities"
-        enableAppSwitcher={isAppSwitcherEnabled}
-        enableSettings={isSettingsEnabled}
-        settingsTitle="Settings"
-        appSwitcherTitle="Apps and services"
-        onClickEnableSettings={(event) => console.log('Settings was clicked')}
-        settingsContainer={({ close }) => {
-          return (
-            <div>
-              <div className="h-100">Content of settings</div>
-              <div>
-                <hr className="p-0 mx-0 my-m bg-transparent border-0 border-top border-light flex-shrink-0" />
-                <div className="px-m d-flex justify-content-end">
-                  <div>
-                    <Button onClick={() => close()}>Apply</Button>
-                  </div>
-                </div>
-              </div>
-            </div>
-          );
-        }}
-        helpContainer={({ close }) => {
-          return (
-            <div>
-              <hr className="p-0 mx-0 my-m bg-transparent border-0 border-top border-light flex-shrink-0" />
-              <div className="px-m d-flex justify-content-end">
-                <div>
-                  <Button onClick={() => close()}>Close</Button>
-                </div>
-              </div>
-            </div>
-          );
+        utilityConfigProps={{
+          settings: {
+            buttonProps: {
+              isEnabled: isSettingsEnabled,
+              tooltip: 'Storybook settings',
+              dataProjectMatomoId: 'click-settings-project',
+              onClick: (event) => { console.log('Settings clicked') }
+            },
+            sideCanvasProps: {
+              title: 'Settings',
+              container: SettingsContainer,
+            }
+          },
+          appSwitcher: {
+            buttonProps: {
+              isEnabled: isAppSwitcherEnabled,
+              tooltip: 'Storybook app switcher',
+              dataProjectMatomoId: 'click-appSwitcher-project'
+            },
+            sideCanvasProps: {
+              container: () => <PWBAppSwitcherWrapper
+                apps={apps}
+                onStateChange={(newUserData) => {
+                  console.log(newUserData);
+                }}
+                dragOverlayZIndex={1142}
+              />,
+            }
+          }
         }}
         leftLayoutClassname={css({ width: '30%', display: 'flex', alignItems: 'center' })}
         leftLayout={isLeftLayoutDisplayed ? leftLayout : null}

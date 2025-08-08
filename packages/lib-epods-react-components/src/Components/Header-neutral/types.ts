@@ -1,12 +1,19 @@
 import React, { ReactNode } from 'react';
 
 import { ButtonProps } from 'baseui/button';
-import { ProjectData } from '../AppSwitcher/types';
 import { TETHER_PLACEMENT } from '../Tooltip/types';
 
-export type TIconSource = 'SVG' | 'ICON' | 'BASE64';
-
 export type TSize = 'default' | 'compact';
+
+export type UtilityButtonsKeys = Extract<
+  ActiveSideCanvas,
+  ActiveSideCanvas.HELP | ActiveSideCanvas.SECOND_WINDOW | ActiveSideCanvas.SETTINGS | ActiveSideCanvas.APP_SWITCHER
+>;
+
+export type UtilitySideCanvasKeys = Extract<
+  ActiveSideCanvas,
+  ActiveSideCanvas.HELP | ActiveSideCanvas.SETTINGS | ActiveSideCanvas.APP_SWITCHER
+>;
 
 export interface ISidebarToggle {
   /**
@@ -20,35 +27,107 @@ export interface ISidebarToggle {
   /**
    * Classname of the sidebar icon
    */
-  sidebarToggleClassName?: string;
+  sidebarIconToggleClassName?: string;
   /**
-   * Event called when user clicks on
+   * Event called when user clicks on sidebar button
    */
   onClickSidebarToggle?: (value) => void;
   /**
-   * Used for accessibility labels
+   * Event called when user touches the screen on sidebar button
    */
-  sidebarState?: boolean;
+  onTouchStartSidebarToggle?: (value) => void;
+  /**
+   * Sidebar default state. May be open by default (e.g. page is loaded)
+   * Default false
+   */
+  sidebarIsOpen?: boolean;
   /**
    * Sidebar tooltip as object. Has open and closed attributes
    */
-  sidebarTooltipButton?: {
-    open: string;
-    closed: string;
+  sidebarButton?: {
+    tooltip?: {
+      open: string;
+      close: string;
+    };
+    icon?: {
+      open: string;
+      close: string;
+    };
   };
 }
 
 export enum ActiveSideCanvas {
   SETTINGS = 'settings',
   HELP = 'help',
-  APP_SWITCHER = 'app switcher',
+  APP_SWITCHER = 'appSwitcher',
   KS = 'keyboard shortcuts',
-  SECOND_WINDOW = '2nd window',
+  SECOND_WINDOW = '2ndWindow',
+  EXTERNAL = 'external',
   NONE = 'none',
 }
 
-export interface IActiveCanvas {
-  activeSideCanvas: ActiveSideCanvas;
+export type TooltipType =
+  | string
+  | {
+      /**
+       * Tooltip displayed when side canvas (Help, Settings, Apps Switcher) is open
+       */
+      open: string;
+      /**
+       * Tooltip displayed when side canvas (Help, Settings, Apps Switcher) is closed
+       */
+      close: string;
+    };
+
+export interface IUtilityButtonProps {
+  /**
+   * Enables any utility accepted buttons.
+   * List of embeded utilities buttons. Only help, 2ndWindow, settings and appSwitchers keys are accepted.
+   */
+  isEnabled?: boolean;
+  /**
+   * Sets tooltip on any utility accepted buttons.
+   * List of embeded utilities buttons. Only help, 2ndWindow, settings and appSwitchers keys are accepted.
+   * It can be used as open and close tooltips
+   * {
+   *  open: 'Settings open'
+   *  close: 'Settings closed'
+   * }
+   */
+  tooltip?: TooltipType;
+  /**
+   * Sets matomo identification on any utility accepted buttons.
+   * List of embeded utilities buttons. Only help, 2ndWindow, settings and appSwitchers keys are accepted.
+   */
+  dataProjectMatomoId?: string;
+  /**
+   * Callback called when click is trigger on any utility accepted buttons.
+   * List of embeded utilities buttons. Only help, 2ndWindow, settings and appSwitchers keys are accepted.
+   */
+  onClick?: (event) => void;
+  /**
+   * Callback called when touch event is triggered on any utility accepted buttons.
+   * List of embeded utilities buttons. Only help, 2ndWindow, settings and appSwitchers keys are accepted.
+   */
+  onTouchStart?: (event) => void;
+}
+
+export interface IUtilitySideCanvasProps {
+  /**
+   * Title of the side canvas of any utility accepted buttons.
+   * List of embeded utilities buttons. Only help, 2ndWindow, settings and appSwitchers keys are accepted.
+   */
+  title?: string;
+  /**
+   * Display close button on the side canvas of any utility accepted buttons.
+   * List of embeded utilities buttons. Only help, 2ndWindow, settings and appSwitchers keys are accepted.
+   */
+  isCloseable?: boolean;
+  /**
+   * Container (ReactNode) of the side canvas of any utility accepted buttons.
+   * List of embeded utilities buttons. Only help, 2ndWindow, settings and appSwitchers keys are accepted.
+   */
+  container?: (args: { close: () => void }) => React.ReactNode | React.ReactNode;
 }
 
 export interface IDividerHeader {
@@ -100,8 +179,11 @@ export interface IUtilityButtonType {
   label: string;
   /**
    * Type of the utility button (values of ActiveSideCanvas enum)
+   * Accepts 'settings' | 'help' | 'appSwitcher' | 'keyboard shortcuts' | '2ndWindow' | 'none' | 'external'
+   *
+   * @default 'none'
    */
-  type?: string;
+  type: ActiveSideCanvas | 'external';
   /**
    * Icon string to be used
    */
@@ -114,17 +196,24 @@ export interface IUtilityButtonType {
    */
   onClickCallback?: (event) => void;
   /**
-   * Button is active when a drawer is clicked or it can be return false
+   * Touch event called when icon is touched
+   *
+   * @param event
+   * @returns
+   */
+  onTouchStartCallback?: (event) => void;
+  /**
+   * Button is active when a drawer is clicked or it can return false
    */
   isActive?: () => boolean;
   /**
-   * Matomo tracking id
-   */
-  matomoId?: string;
-  /**
-   * Data Matomo tracking id
+   * Data DS Matomo tracking id
    */
   dataMatomoId?: string;
+  /**
+   * Data Project Matomo tracking id
+   */
+  dataProjectMatomoId?: string;
 }
 
 export interface IUtilities {
@@ -133,38 +222,6 @@ export interface IUtilities {
    */
   size?: TSize;
   /**
-   * Enable app switcher icon
-   */
-  enableAppSwitcher?: boolean;
-  /**
-   * Callback called when click is trigger on app switcher icon
-   */
-  onClickEnableAppSwitcher?: (event) => void;
-  /**
-   * Enable settigns icon
-   */
-  enableSettings?: boolean;
-  /**
-   * Callback called when click is trigger on settings icon
-   */
-  onClickEnableSettings?: (event) => void;
-  /**
-   * Enable help icon
-   */
-  enableHelp?: boolean;
-  /**
-   * Callback called when click is trigger on help icon
-   */
-  onClickEnableHelp?: (event) => void;
-  /**
-   * Enable 2nd window icon
-   */
-  enable2ndWindow?: boolean;
-  /**
-   * Callback called when click is trigger on 2ndWindow icon
-   */
-  onClickEnable2ndWindow?: (event) => void;
-  /**
    * Classname for utility container of the header
    */
   utilitiesContainerClassName?: string;
@@ -172,14 +229,28 @@ export interface IUtilities {
    * List array of additional icons user might need in header utilities section
    */
   extraUtilityActions?: IUtilityButtonType[];
+  /**
+   * Props of utilities buttons and side canvas.
+   * List of embeded utilities buttons props. Only help, 2ndWindow, settings and appSwitchers keys are accepted.
+   *  @key: 'help' | '2ndWindow' | 'settings' | 'appSwitcher'
+   */
+  utilityConfigProps?: Partial<
+    Record<
+      UtilityButtonsKeys,
+      {
+        buttonProps?: IUtilityButtonProps;
+        sideCanvasProps?: IUtilitySideCanvasProps;
+      }
+    >
+  >;
+  /**
+   * Callback for changing the sidecanvas state
+   */
+  updateCanvasState?: (canvas: ActiveSideCanvas) => void;
 }
 
 // Dummy and Smart shared props
-interface IHeaderNeutralProps {
-  /**
-   * Defines the background color of the header
-   */
-  backgroundColor?: string;
+export interface IHeaderNeutralProps {
   /**
    * Component sizes
    */
@@ -208,51 +279,6 @@ interface IHeaderNeutralProps {
    * Defines the zIndex of the header (e.g. drawer use case)
    */
   zIndex?: number;
-  /**
-   * Enables drag and drop on app switcher / global navigation
-   */
-  isAppSwitcherDraggable?: boolean;
-  /**
-   * Allows custom applications to header's AppSwitcher
-   */
-  appSwitcherApplications?: ProjectData[];
-  /**
-   * Name of the key for LocalStorage
-   */
-  appSwitcherLocalStorageKey?: string;
-  /**
-   * Map of icons to display in applications
-   * Add this map if the icon for your applications is not within the DS
-   */
-  appSwitcherIconography?: Record<string, string>;
-  /**
-   * Enables LocalStorage persistance
-   */
-  appSwitcherHasLocalStoragePersistency?: boolean;
-  /**
-   * Triggers when app switcher / global navigation changes the state
-   */
-  onUserStateChange?: (projectData: ProjectData[]) => any;
-  /**
-   * Title displayed in settings drawer container
-   */
-  settingsTitle?: string;
-  /**
-   * Settings container - ReactNode
-   */
-  settingsContainer?: ReactNode;
-  /**
-   * Title displayed in help drawer container
-   */
-  helpTitle?: string;
-  /**
-   * Help container - ReactNode
-   */
-  helpContainer?: ReactNode;
-  /**
-   * Title displayed in app switcher drawer container
-   */
-  appSwitcherTitle?: string;
 }
 
 export type ISharedOwnProps = IHeaderNeutralProps & IProductLogo & ISidebarToggle & IUtilities;

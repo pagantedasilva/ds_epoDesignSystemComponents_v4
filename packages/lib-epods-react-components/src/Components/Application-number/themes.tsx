@@ -13,6 +13,8 @@ export const ApplicationNumberThemes = {
   phaseIntakeBackgroundColor: 'var(--epods--color-yellow-800)',
   phaseReceivingSectionOfficeColor: 'var(--epods--color-grey-950)',
   phaseReceivingSectionOfficeBackgroundColor: 'var(--epods--color-yellow-800)',
+  phaseBorderTopLeftRadius: 'var(--epods--border-radius)',
+  phaseBorderBottomLeftRadius: 'var(--epods--border-radius)',
 
   fontSize: (size: string) => ({
     fontSize: `var(--epods--application-number-${size}-font-size)`,

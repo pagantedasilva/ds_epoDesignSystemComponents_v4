@@ -7,7 +7,7 @@ const ConfirmClass = ({ leadClass }: { leadClass?: any }) => {
   return (
     <ConfirmClassWrapper>
       <MIcon icon="check" className="icon-medium text-success" size="24px" />
-      <Badge className="my-auto ml-xs" backgroundColor="var(--epods--color-white)">
+      <Badge className="my-auto ml-xs" backgroundColor="var(--epods--history-color-bg)">
         {leadClass}
       </Badge>
     </ConfirmClassWrapper>

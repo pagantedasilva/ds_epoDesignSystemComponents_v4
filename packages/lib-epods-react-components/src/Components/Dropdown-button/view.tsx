@@ -79,6 +79,7 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
     buttonOverrides,
     testId = `epo-dropdownpanel`,
     focusInset,
+    stopPropagation,
     ...rest
   } = props;
 
@@ -123,6 +124,16 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
       }
     }
   }, [closeOnScroll]);
+
+  const handlePopoverClick = (event: React.SyntheticEvent) => {
+    if (stopPropagation) {
+      event.stopPropagation();
+    }
+
+    const _getOpen = !isOpen;
+    setOpen(!isOpen);
+    _getOpen ? onOpenCallback && onOpenCallback() : onClose && onClose();
+  };
 
   const spanRef = React.useRef<HTMLSpanElement>(null);
   const [isOpen, setOpen] = React.useState(false);
@@ -187,11 +198,7 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
         ignoreBoundary={ignoreBoundary}
         showArrow={showArrow}
         isOpen={isOpen}
-        onClick={() => {
-          const _getOpen = !isOpen;
-          setOpen(!isOpen);
-          _getOpen ? onOpenCallback && onOpenCallback() : onClose && onClose();
-        }}
+        onClick={handlePopoverClick}
         onClickOutside={() => {
           closeDropdownButton();
         }}

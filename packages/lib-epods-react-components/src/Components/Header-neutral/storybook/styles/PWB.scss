@@ -1,0 +1,16 @@
+.pwb-sidebar {
+  position: relative;
+
+  &:after {
+    content: '';
+    position: absolute;
+    top: 0;
+    right: 0;
+    border: 1px solid var(--epods--color-bg);
+    border-radius: 50%;
+    background-color: var(--epods--color-bg-badge-blue);
+    display: block;
+    height: 10px;
+    width: 10px;
+  }
+}

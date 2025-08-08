@@ -15,7 +15,7 @@ export const Breadcrumbs = React.forwardRef((props: BreadcrumbsProps, ref: any) 
   const { items: initialJsonItems, children = [], uncollapsedItems = 2, ...rest } = props;
 
   const [displayedItems, updateDisplayedItems] = useState<ItemExtended[]>([]);
-  const [css, theme] = useStyletron();
+  const [css] = useStyletron();
 
   const onClickExpand = () => {
     if (items) {

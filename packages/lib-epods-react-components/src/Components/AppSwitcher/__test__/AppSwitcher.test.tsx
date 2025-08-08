@@ -3,14 +3,13 @@ import { render, screen, fireEvent } from '@testing-library/react';
 import { View as AppSwitcher } from '../view';
 import { ProjectData } from '../types';
 import '@testing-library/jest-dom';
-import { EventHandlerContext  } from '../../../Lib/EventHandlerManager';
+import { EventHandlerContext } from '../../../Lib/EventHandlerManager';
 import { AppCard } from '../components/AppCard';
 import { useCardEventHandlerContext } from '../hooks/useCardEventHandlerContext';
 
 jest.mock('../hooks/useCardEventHandlerContext', () => ({
   useCardEventHandlerContext: jest.fn(),
 }));
-
 
 describe('App Switcher', () => {
   const mockEmitEvent = jest.fn();
@@ -27,13 +26,19 @@ describe('App Switcher', () => {
 
   const testApps: ProjectData[] = [
     { id: 1, label: 'App 1', icon: 'TemporaryLogo', iconSource: 'ICON', url: 'https://app1.com' },
-    { id: 2, label: 'App 2', icon: 'IntranetLogo', iconSource: 'SVG', url: 'https://app2.com' },
+    { id: 2, label: 'App 2', icon: 'IntranetLogo', iconSource: 'SVG', url: 'https://app2.com', target: 'self' },
+    {
+      id: 3,
+      label: 'App 3',
+      icon: 'IntranetLogo',
+      iconSource: 'SVG',
+      url: 'https://app3.com',
+      useExternalNavigation: true,
+    },
   ];
 
   const mockEventMap = new Map();
-  testApps.forEach((app) =>
-    mockEventMap.set(app.id, mockEventHandlers)
-  );
+  testApps.forEach((app) => mockEventMap.set(app.id, mockEventHandlers));
 
   const mockEventHandlerContext = {
     cardEventHandlerMap: mockEventMap,
@@ -46,7 +51,7 @@ describe('App Switcher', () => {
 
     beforeEach(() => {
       (useCardEventHandlerContext as jest.Mock).mockReturnValue(mockEventHandlerContext);
-    })
+    });
 
     const renderWithProvider = (props) => {
       return render(
@@ -70,7 +75,7 @@ describe('App Switcher', () => {
     });
 
     test('should render project cards based on provided applications', () => {
-      renderWithProvider({...mockProps, applications: testApps});
+      renderWithProvider({ ...mockProps, applications: testApps });
       expect(screen.getByText('App 1')).toBeInTheDocument();
       expect(screen.getByText('App 2')).toBeInTheDocument();
     });
@@ -92,13 +97,20 @@ describe('App Switcher', () => {
 
     test('should render SVG icon when iconSource is SVG', () => {
       const mockSrc = 'intranet-logo-src';
-      renderWithProvider({ ...mockProps, isDraggable: false, applications: testApps, iconography: { IntranetLogo: mockSrc } });
+      renderWithProvider({
+        ...mockProps,
+        isDraggable: false,
+        applications: testApps,
+        iconography: { IntranetLogo: mockSrc },
+      });
       const icon = screen.getByRole('img', { name: 'App 2 icon' });
       expect(icon).toHaveAttribute('src', expect.stringContaining(mockSrc));
     });
 
     test('should use temporary_icon when icon is missing', () => {
-      const appsWithoutIcon: ProjectData[] = [{ id: 1, label: 'App', icon: 'non-existing-icon', iconSource: 'ICON', url: '' }];
+      const appsWithoutIcon: ProjectData[] = [
+        { id: 1, label: 'App', icon: 'non-existing-icon', iconSource: 'ICON', url: '' },
+      ];
 
       renderWithProvider({ ...mockProps, applications: appsWithoutIcon });
       const fallbackIcon = screen.getByTestId('epods-switcher-logo-icon');
@@ -113,17 +125,21 @@ describe('App Switcher', () => {
       renderWithProvider({ ...mockProps, hasLocalStoragePersistency: true, localStorageKey: customKey });
       expect(screen.getByText('App 1')).toBeInTheDocument();
     });
-  })
+  });
 
   describe('AppCard Component', () => {
     const testProject = testApps[0];
 
-    const renderWithProvider = (props = {}) => {
+    beforeEach(() => {
+      window.open = jest.fn();
+    });
+
+    const renderWithProvider = (app = testProject, props = {}) => {
       return render(
         <AppCard
-          project={testProject}
+          project={app}
           icon={<span>🔗</span>}
-          cardEventHandlers={mockEventHandlerContext.cardEventHandlerMap.get(testProject.id)}
+          cardEventHandlers={mockEventHandlerContext.cardEventHandlerMap.get(app.id)}
           emitEvent={mockEventHandlerContext.emitEvent}
           {...props}
         />
@@ -143,9 +159,9 @@ describe('App Switcher', () => {
     test('should emit onClick event when clicked', async () => {
       renderWithProvider();
       const link = screen.getByRole('link');
-
+      expect(link.getAttribute('target')).toBe('_blank');
       fireEvent.click(link);
-      expect(mockEventHandlers.onClick).toHaveBeenCalled();
+      expect(mockEmitEvent).toHaveBeenCalledWith('onClick', String(testProject.id), expect.any(Object));
     });
 
     test('should emit onTouchStart event on touch start', () => {
@@ -163,12 +179,39 @@ describe('App Switcher', () => {
     });
 
     test('should open URL in a new tab and emit onKeyDown event when Enter key is pressed', () => {
-      window.open = jest.fn();
       renderWithProvider();
       const link = screen.getByRole('link');
       fireEvent.keyDown(link, { key: 'Enter' });
       expect(window.open).toHaveBeenCalledWith(testProject.url, '_blank');
       expect(mockEmitEvent).toHaveBeenCalledWith('onKeyDown', String(testProject.id), expect.any(Object));
+    });
+
+    test('should open URL in the same tab if target is self', async () => {
+      const app = testApps[1];
+      renderWithProvider(app);
+      const link = screen.getByRole('link');
+      expect(link.getAttribute('target')).toBe('_self');
+
+      fireEvent.keyDown(link, { key: 'Enter' });
+      expect(window.open).toHaveBeenCalledWith(app.url, '_self');
+    });
+
+    test('should not open URL and emit onClick event on link click if project useExternalNavigation is true', async () => {
+      const app = testApps[2];
+      renderWithProvider(app);
+      const link = screen.getByRole('link');
+      fireEvent.click(link);
+      expect(window.open).not.toHaveBeenCalled();
+      expect(mockEmitEvent).toHaveBeenCalledWith('onClick', String(app.id), expect.any(Object));
+    });
+
+    test('should not open URL in a new tab and emit onKeyDown event when Enter key is pressed and project useExternalNavigation is true', () => {
+      const app = testApps[2];
+      renderWithProvider(app);
+      const link = screen.getByRole('link');
+      fireEvent.keyDown(link, { key: 'Enter' });
+      expect(window.open).not.toHaveBeenCalled();
+      expect(mockEmitEvent).toHaveBeenCalledWith('onKeyDown', String(app.id), expect.any(Object));
     });
 
     test('should render with correct data attribute', () => {

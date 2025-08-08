@@ -1,4 +1,4 @@
-export const headerRootStyles = ({ zIndex, size, backgroundColor }) => {
+export const headerRootStyles = ({ zIndex, size }) => {
   return {
     height:
       size == 'compact'
@@ -12,7 +12,7 @@ export const headerRootStyles = ({ zIndex, size, backgroundColor }) => {
     borderBottomColor: 'var(--epods--color-bluegrey-500)',
     alignItems: 'center',
     position: 'relative',
-    backgroundColor,
+    backgroundColor: 'var(--epods--color-bg)',
     color: 'var(--epods--color-text-primary)',
     zIndex: zIndex || 1051, //  it should be more than --epods--zindex-off-canvas: 1050;
     minWidth: '768px',

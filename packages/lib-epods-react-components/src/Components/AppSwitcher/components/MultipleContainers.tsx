@@ -116,7 +116,7 @@ export function MultipleContainers({
   children,
   onStateChange,
   dragOverlayZIndex,
-}: MultipleContainerProps) {
+}: Readonly<MultipleContainerProps>) {
   const [items, setItems] = useState<any>(initialItems);
   const [prevItems, setPrevItems] = useState<any>(initialItems);
   const [containers, setContainers] = useState(Object.keys(items) as UniqueIdentifier[]);
@@ -391,11 +391,9 @@ export function MultipleContainers({
                         renderItem={renderItem}
                         containerId={containerId}
                         getIndex={getIndex}
-                        children={
-                          // '==' instead of '===' since we don't want to check string vs number, only content
-                          children ? children.filter((proj: any) => proj?.key == value) : undefined
-                        }
-                      />
+                      >
+                        {children?.filter((proj: any) => proj?.key == value)}
+                      </SortableItem>
                     );
                   })}
                 </SortableContext>
@@ -427,7 +425,7 @@ export function MultipleContainers({
         value={value}
         handle={handle}
         style={getItemStyles({
-          containerId: findContainer(id) as UniqueIdentifier,
+          containerId: findContainer(id) ?? id,
           overIndex: -1,
           index: getIndex(id),
           value: id,

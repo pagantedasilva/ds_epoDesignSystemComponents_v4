@@ -15,7 +15,7 @@ export type EventType<T = Element, K extends keyof EventNameEnum = keyof EventNa
 export type emitEventType<T, E> = (
     eventType: keyof EventNameEnum<E>,
     id: string | number,
-    event: EventType<T, keyof DOMAttributes<T>>
+    event: Partial<EventType<T, keyof DOMAttributes<T>>>
   ) => void
   
 

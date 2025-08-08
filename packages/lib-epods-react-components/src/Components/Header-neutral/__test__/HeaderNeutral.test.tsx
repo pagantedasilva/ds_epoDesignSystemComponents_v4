@@ -1,318 +1,563 @@
 import React from 'react';
-import { render, cleanup, fireEvent, waitFor } from '@testing-library/react';
+import { render, cleanup, fireEvent, waitFor, screen } from '@testing-library/react';
 import { axe, toHaveNoViolations } from 'jest-axe';
 
 import { HeaderNeutral } from '../';
-import { withStyletronProvider, withThemeProvider, wrappedWithTheme } from '../../../Utilities/test/test-utils';
+import { wrappedWithTheme } from '../../../Utilities/test/test-utils';
+import { ActiveSideCanvas } from '../types';
+import { Button } from '../../Button';
+import { getTooltip } from '../Components/Utilities';
 
 describe('Header component', () => {
-  const DPComponentDefault = wrappedWithTheme(
-    <div style={{ margin: 0 }}>
-      <HeaderNeutral
-      />
+  const MockAppSwitcherContainer = ({ close }: { close: () => void }) => (
+    <div data-testid="mock-app-switcher-container">
+      Mocked App Switcher Container
+      <Button onClick={close}>Close App Switcher</Button>
     </div>
   );
 
-  const mockOnClickSidebarToggle = jest.fn();
-  const mockOnClikEnableAppSwitcher = jest.fn();
-  const mockOnClickEnableSettings = jest.fn();
-  const mockOnClickEnableHelp = jest.fn();
-  const mockOnClickEnable2ndWindow = jest.fn();
-  const mockOnClickExtraUtility = jest.fn();
-
-  const extraButtons = [
-    {
-      label: 'Edit',
-      icon: 'mode_edit',
-      onClickCallback: mockOnClickExtraUtility,
-      type: 'external',
-      dataMatomoId: 'search',
-      matomoId: 'ds-header-extra-utilities-button-1',
-    },
-  ];
-
-  const DPComponentProps = wrappedWithTheme(
-    <div style={{ margin: 0 }}>
-      <HeaderNeutral
-        zIndex={1072}
-        backgroundColor='pink'
-        size='compact'
-        toggleSidebar
-        sidebarToggleClassName='class_custom_sidebar_toggle'
-        productLogo
-        productLogoContainer={<div data-testid='product_logo_container'>P.I</div>}
-        productLogoClassname='class_custom_product_logo'
-        productName='Nice prod. name'
-        enableHelp
-        onClickEnableHelp={mockOnClickEnableHelp}
-        helpTitle='Custom help title'
-        helpContainer={<div>Custom help container</div>}
-        enable2ndWindow
-        onClickEnable2ndWindow={mockOnClickEnable2ndWindow}
-        enableSettings
-        onClickEnableSettings={mockOnClickEnableSettings}
-        settingsTitle='Custom settings title'
-        settingsContainer={<div>Custom settings container</div>}
-        enableAppSwitcher
-        onClickEnableAppSwitcher={mockOnClikEnableAppSwitcher}
-        appSwitcherTitle='Custom appSwitcher title'
-        onClickSidebarToggle={mockOnClickSidebarToggle}
-        extraUtilityActions={extraButtons}
-        leftLayout='Custom left layout'
-        leftLayoutClassname='custom_left_layout_class'
-        rightLayout='Custom right layout'
-        rightLayoutClassname='custom_right_layout_class'
-        showProductLogoTooltipWhenViewportWidthHas={1281}
-        tooltipProductLogo={'tooltip custom product logo'}
-      />
+  const MockSettingsContainer = ({ close }: { close: () => void }) => (
+    <div data-testid="mock-settings-container">
+      Mocked Settings Container
+      <Button onClick={close}>Close Settings</Button>
     </div>
   );
 
-  beforeEach(() => {
-    jest.clearAllMocks();
-  });
+  const MockHelpContainer = ({ close }: { close: () => void }) => (
+    <div data-testid="mock-help-container">
+      Mocked Help Container
+      <Button onClick={close}>Close Help</Button>
+    </div>
+  );
 
-  afterEach(() => {
-    jest.restoreAllMocks();
-    cleanup();
-  });
+  describe('default props', () => {
+    const DPComponentDefault = wrappedWithTheme(
+      <div style={{ margin: 0 }}>
+        <HeaderNeutral
+        />
+      </div>
+    );
 
-  expect.extend(toHaveNoViolations);
+    const mockOnClickSidebarToggle = jest.fn();
+    const mockOnClickExtraUtility = jest.fn();
 
-  test('has no a11y errors', async () => {
-    const { container } = render(<DPComponentDefault />);
-    const results = await axe(container);
-    expect(results).toHaveNoViolations();
-  });
+    const extraButtons = [
+      {
+        label: 'Edit',
+        icon: 'mode_edit',
+        onClickCallback: mockOnClickExtraUtility,
+        type: ActiveSideCanvas.EXTERNAL,
+        dataMatomoId: 'search',
+        matomoId: 'ds-header-extra-utilities-button-1',
+      },
+    ];
 
-  test('Should render correctly with default props', () => {
-    const { container, getByTestId } = render(<DPComponentDefault />);
-    const headerContainer = container.querySelectorAll('header')[0];
-    expect(headerContainer).toHaveStyle(`
-      height: var(--epods--header-container-default-height);    
-      font-size: var(--epods--font-size-base-h4);
-      display: flex;
-      justify-content: space-between;
-      border-bottom-width: 2px;
-      border-bottom-style: solid;
-      border-bottom-color: var(--epods--color-bluegrey-500);
-      align-items: center;
-      position: relative;
-      color: var(--epods--color-text-primary);
-      z-index: 1051;
-      min-width: 768px;  
-    `);
+    const DPComponentProps = wrappedWithTheme(
+      <div style={{ margin: 0 }}>
+        <HeaderNeutral
+          zIndex={1072}
+          size='compact'
+          toggleSidebar
+          sidebarIconToggleClassName='class_custom_sidebar_toggle'
+          productLogo
+          productLogoContainer={<div data-testid='product_logo_container'>P.I</div>}
+          productLogoClassname='class_custom_product_logo'
+          productName='Nice prod. name'
+          onClickSidebarToggle={mockOnClickSidebarToggle}
+          extraUtilityActions={extraButtons}
+          leftLayout='Custom left layout'
+          leftLayoutClassname='custom_left_layout_class'
+          rightLayout='Custom right layout'
+          rightLayoutClassname='custom_right_layout_class'
+          showProductLogoTooltipWhenViewportWidthHas={1281}
+          tooltipProductLogo={'tooltip custom product logo'}
+          utilityConfigProps={{
+            [ActiveSideCanvas.SECOND_WINDOW]: {
+              buttonProps: {
+                isEnabled: true,
+                tooltip: 'Storybook 2ndWindow',
+                dataProjectMatomoId: 'click-2ndWindow-project',
+              },
+            },
+            [ActiveSideCanvas.HELP]: {
+              buttonProps: {
+                isEnabled: true,
+                tooltip: "help",
+                dataProjectMatomoId: 'click-help-project',
+              },
+              sideCanvasProps: {
+                title: 'Help',
+                container: MockHelpContainer,
+              }
+            },
+            [ActiveSideCanvas.SETTINGS]: {
+              buttonProps: {
+                isEnabled: true,
+                tooltip: "settings",
+                dataProjectMatomoId: 'click-settings-project',
+              },
+              sideCanvasProps: {
+                title: 'Settings',
+                container: MockSettingsContainer,
+              }
+            },
+            [ActiveSideCanvas.APP_SWITCHER]: {
+              buttonProps: {
+                isEnabled: true,
+                tooltip: 'app switcher',
+                dataProjectMatomoId: 'click-appSwitcher-project'
+              },
+              sideCanvasProps: {
+                container: MockAppSwitcherContainer,
+              }
+            }
+          }}
+        />
+      </div>
+    );
 
-    const sidebarToggle = container.querySelector('button#ds-header-hamburger-menu-button');
-    expect(sidebarToggle).not.toBeInTheDocument();
-    const secondWindowButton = container.querySelector('#ds-header-second-window-button');
-    expect(secondWindowButton).not.toBeInTheDocument();
-    const helpButton = container.querySelector('#ds-header-help-button');
-    expect(helpButton).not.toBeInTheDocument();
-    const settingsButton = container.querySelector('#ds-header-settings-button');
-    expect(settingsButton).not.toBeInTheDocument();
-    const appSwitcherButton = container.querySelector('#ds-header-app-switcher-button');
-    expect(appSwitcherButton).not.toBeInTheDocument();
-    const headerDivider = getByTestId('header-divider-component');
-    expect(headerDivider).toHaveStyle(`
-      border-left: 1px solid var(--epods--color-bluegrey-100);
-      height: 24px;
-      margin-left: 0px;
-      margin-right: var(--epods--space-inset-s2);
-    `);
-  });
+    beforeEach(() => {
+      jest.clearAllMocks();
+    });
 
-  test('Should render correctly with provided props', () => {
-    const { container, getByTestId, getAllByLabelText, getByText } = render(<DPComponentProps />);
-    const headerContainer = container.querySelectorAll('header')[0];
-    expect(headerContainer).toHaveStyle(`
-      background-color: pink;
-      height: var(--epods--header-container-compact-height);
-      font-size: var(--epods--font-size-base-h5);
+    afterEach(() => {
+      jest.restoreAllMocks();
+      cleanup();
+    });
+
+    expect.extend(toHaveNoViolations);
+
+    test('has no a11y errors', async () => {
+      const { container } = render(<DPComponentDefault />);
+      const results = await axe(container);
+      expect(results).toHaveNoViolations();
+    });
+
+    test('Should render correctly with default props', () => {
+      const { container } = render(<DPComponentDefault />);
+
+      const sidebarToggle = container.querySelector('[data-testid="header-sidebar-button"]');
+      expect(sidebarToggle).not.toBeInTheDocument();
+
+      const secondWindowButton = container.querySelector('[data-testid="Storybook 2ndWindow"]');
+      expect(secondWindowButton).not.toBeInTheDocument();
+
+      const helpButton = container.querySelector('[data-testid="help"]');
+      expect(helpButton).not.toBeInTheDocument();
+
+      const settingsButton = container.querySelector('[data-testid="settings"]');
+      expect(settingsButton).not.toBeInTheDocument();
+
+      const appSwitcherButton = container.querySelector('#ds-header-app-switcher-button');
+      expect(appSwitcherButton).not.toBeInTheDocument();
+    });
+
+    test('Should render correctly with provided props', () => {
+      const { container, getByTestId, getByText } = render(<DPComponentProps />);
+      const headerContainer = container.querySelectorAll('header')[0];
+      expect(headerContainer).toHaveStyle(`
       z-index: 1072;
     `);
-    const sidebarToggle = container.querySelector('button#ds-header-hamburger-menu-button');
-    expect(sidebarToggle).toBeInTheDocument();
-    expect(sidebarToggle).toHaveStyle(`
+      const sidebarToggle = container.querySelector('[data-testid="header-sidebar-button"]');
+      expect(sidebarToggle).toBeInTheDocument();
+      expect(sidebarToggle).toHaveStyle(`
       width: 36px;
       height: 36px;
       display: inline-flex;
       align-items: center;
     `);
-    expect(sidebarToggle).toHaveClass('class_custom_sidebar_toggle');
+      expect(container.querySelector('[data-testid="header-sidebar-button"] > div > i')).toHaveClass('class_custom_sidebar_toggle');
 
-    const iconMenu = getByTestId('menu-icon');
-    expect(iconMenu).toBeInTheDocument();
+      const iconMenu = getByTestId('menu-icon');
+      expect(iconMenu).toBeInTheDocument();
 
-    const containerOfProductLogo = getByTestId('product_logo_container');
-    expect(containerOfProductLogo).toBeInTheDocument();
+      const containerOfProductLogo = getByTestId('product_logo_container');
+      expect(containerOfProductLogo).toBeInTheDocument();
 
-    const parentOfProductLogo = containerOfProductLogo.parentElement;
-    expect(parentOfProductLogo).toBeInTheDocument();
-    expect(parentOfProductLogo).toHaveStyle(`
+      const parentOfProductLogo = containerOfProductLogo.parentElement;
+      expect(parentOfProductLogo).toBeInTheDocument();
+      expect(parentOfProductLogo).toHaveStyle(`
       width: 36px;
       height: 36px;
     `);
-    expect(parentOfProductLogo).toHaveClass('class_custom_product_logo');
+      expect(parentOfProductLogo).toHaveClass('class_custom_product_logo');
 
-    const productName = getByText('Nice prod. name');
-    expect(productName).toBeInTheDocument();
-    expect(productName).toHaveStyle(`
+      const productName = getByText('Nice prod. name');
+      expect(productName).toBeInTheDocument();
+      expect(productName).toHaveStyle(`
       display: var(--epods--header-product-name-display);
       padding-right: var(--epods--space-inset-s2);
       width: max-content;
     `);
 
-    const secondWindowButton = container.querySelector('#ds-header-second-window-button');
-    expect(secondWindowButton).toBeInTheDocument();
-    expect(secondWindowButton).toHaveStyle(`
+      const secondWindowButton = screen.getByTestId('Storybook 2ndWindow');
+      expect(secondWindowButton).toBeInTheDocument();
+      expect(secondWindowButton).toHaveStyle(`
       width: 36px;
       height: 36px;
     `);
 
-    const icon2ndWindow = getByTestId('window_expand-icon');
-    expect(icon2ndWindow).toBeInTheDocument();
+      const icon2ndWindow = getByTestId('window_expand-icon');
+      expect(icon2ndWindow).toBeInTheDocument();
 
-    const helpButton = container.querySelector('#ds-header-help-button');
-    expect(helpButton).toBeInTheDocument();
-    expect(helpButton).toHaveStyle(`
+      const helpButton = getByTestId('help');
+      expect(helpButton).toBeInTheDocument();
+      expect(helpButton).toHaveStyle(`
       width: 36px;
       height: 36px;
     `);
 
-    const iconHelp = getByTestId('help-icon');
-    expect(iconHelp).toBeInTheDocument();
+      const iconHelp = getByTestId('help-icon');
+      expect(iconHelp).toBeInTheDocument();
 
-    const settingsButton = container.querySelector('#ds-header-settings-button');
-    expect(settingsButton).toBeInTheDocument();
-    expect(settingsButton).toHaveStyle(`
+      const settingsButton = getByTestId('settings');
+      expect(settingsButton).toBeInTheDocument();
+      expect(settingsButton).toHaveStyle(`
       width: 36px;
       height: 36px;
     `);
 
-    const iconSettings = getByTestId('settings-icon');
-    expect(iconSettings).toBeInTheDocument();
+      const iconSettings = getByTestId('settings-icon');
+      expect(iconSettings).toBeInTheDocument();
 
-    const appSwitcherButton = container.querySelector('#ds-header-app-switcher-button');
-    expect(appSwitcherButton).toBeInTheDocument();
-    expect(appSwitcherButton).toHaveStyle(`
+      const appSwitcherButton = getByTestId('app switcher');
+      expect(appSwitcherButton).toBeInTheDocument();
+      expect(appSwitcherButton).toHaveStyle(`
       width: 36px;
       height: 36px;
     `);
-    const iconApps = getByTestId('apps-icon');
-    expect(iconApps).toBeInTheDocument();
+      const iconApps = getByTestId('apps-icon');
+      expect(iconApps).toBeInTheDocument();
 
-    const extraUtilityButton = container.querySelector('#ds-header-extra-utilities-button-1');
-    expect(extraUtilityButton).toBeInTheDocument();
-    expect(extraUtilityButton).toHaveStyle(`
-      width: 36px;
-      height: 36px;
-    `);
-
-    const iconExtraUtility = getByTestId('mode_edit-icon');
-    expect(iconExtraUtility).toBeInTheDocument();
-
-    const openUtilityButtons = getAllByLabelText('open utility buttons list')[0];
-    expect(openUtilityButtons).toBeInTheDocument();
-    expect(openUtilityButtons).toHaveStyle(`
+      const extraUtilityButton = getByTestId('Edit');
+      expect(extraUtilityButton).toBeInTheDocument();
+      expect(extraUtilityButton).toHaveStyle(`
       width: 36px;
       height: 36px;
     `);
 
-    const leftLayout = getByText('Custom left layout');
-    expect(leftLayout).toBeInTheDocument();
-    expect(leftLayout).toHaveClass('custom_left_layout_class');
+      const iconExtraUtility = getByTestId('mode_edit-icon');
+      expect(iconExtraUtility).toBeInTheDocument();
 
-    const rightLayout = getByText('Custom right layout');
-    expect(rightLayout).toBeInTheDocument();
-    expect(rightLayout).toHaveClass('custom_right_layout_class')
-  });
+      const leftLayout = getByText('Custom left layout');
+      expect(leftLayout).toBeInTheDocument();
+      expect(leftLayout).toHaveClass('custom_left_layout_class');
 
-  test('Should call function provided for OnClickSidebarToggle event', async () => {
-    const { container } = render(<DPComponentProps />);
-    const sidebarToggle = container.querySelector('button#ds-header-hamburger-menu-button') as Element | Node | Document | Window;
-    expect(sidebarToggle).toBeInTheDocument();
-    fireEvent.click(sidebarToggle);
-    expect(mockOnClickSidebarToggle).toHaveBeenCalled();
-  });
-
-  test('Should open SideCanvas when click appSwitcherButton and close', async () => {
-    const { container, getByText } = render(<DPComponentProps />);
-    const appSwitcherButton = container.querySelector('#ds-header-app-switcher-button') as Element | Node | Document | Window;
-    expect(appSwitcherButton).toBeInTheDocument();
-
-    fireEvent.click(appSwitcherButton);
-    await waitFor(() => {
-      const buttonClose = container.querySelector('#ds-header-app-switcher-button-close') as Element | Node | Document | Window;
-      expect(buttonClose).toBeInTheDocument();
-      expect(buttonClose).toBeVisible();
-      const appSwitcherTitle = getByText('Custom appSwitcher title');
-      expect(appSwitcherTitle).toBeInTheDocument();
+      const rightLayout = getByText('Custom right layout');
+      expect(rightLayout).toBeInTheDocument();
+      expect(rightLayout).toHaveClass('custom_right_layout_class')
     });
 
-    const buttonClose = container.querySelector('#ds-header-app-switcher-button-close') as Element | Node | Document | Window;
-    fireEvent.click(buttonClose);
-    await waitFor(() => {
-      expect(buttonClose).not.toBeInTheDocument();
-      expect(buttonClose).not.toBeVisible();
-    });
-  });
-
-  test('Should open SideCanvas when click settingsButton and close', async () => {
-    const { container, getByText } = render(<DPComponentProps />);
-    const settingsButton = container.querySelector('#ds-header-settings-button') as Element | Node | Document | Window;
-    expect(settingsButton).toBeInTheDocument();
-
-    fireEvent.click(settingsButton);
-    await waitFor(() => {
-      const buttonClose = container.querySelector('#ds-header-settings-button-close') as Element | Node | Document | Window;
-      expect(buttonClose).toBeInTheDocument();
-      expect(buttonClose).toBeVisible();
-      const settingsTitle = getByText('Custom settings title');
-      expect(settingsTitle).toBeInTheDocument();
-      const settingsContainer = getByText('Custom settings container');
-      expect(settingsContainer).toBeInTheDocument();
+    test('Should call function provided for OnClickSidebarToggle event', async () => {
+      render(<DPComponentProps />);
+      const sidebarToggle = screen.getByTestId('header-sidebar-button') as Element | Node | Document | Window;
+      expect(sidebarToggle).toBeInTheDocument();
+      fireEvent.click(sidebarToggle);
+      expect(mockOnClickSidebarToggle).toHaveBeenCalled();
     });
 
-    const buttonClose = container.querySelector('#ds-header-settings-button-close') as Element | Node | Document | Window;
-    fireEvent.click(buttonClose);
-    await waitFor(() => {
-      expect(buttonClose).not.toBeInTheDocument();
-      expect(buttonClose).not.toBeVisible();
+    test('Should open SideCanvas when click appSwitcherButton and close', async () => {
+      const { container, getByText, getByTestId } = render(<DPComponentProps />);
+      const appSwitcherButton = getByTestId('app switcher') as Element | Node | Document | Window;
+      expect(appSwitcherButton).toBeInTheDocument();
+
+      fireEvent.click(appSwitcherButton);
+      await waitFor(() => {
+        const appSwitcherItem = getByTestId('mock-app-switcher-container') as Element | Node | Document | Window;
+        expect(appSwitcherItem).toBeInTheDocument();
+      });
+
+      const buttonClose = getByText('Close App Switcher') as Element | Node | Document | Window;
+      fireEvent.click(buttonClose);
+      await waitFor(() => {
+        expect(buttonClose).not.toBeInTheDocument();
+        expect(buttonClose).not.toBeVisible();
+      });
+    });
+
+    test('Should call function when click an extraUtilityButton', () => {
+      const { getByTestId } = render(<HeaderNeutral extraUtilityActions={extraButtons} />);
+
+      const extraUtilityButton = getByTestId('Edit') as Element | Node | Document | Window;
+      expect(extraUtilityButton).toBeInTheDocument();
+
+      fireEvent.click(extraUtilityButton);
+      expect(mockOnClickExtraUtility).toHaveBeenCalled();
     });
   });
 
-  test('Should call function when click window2ndButton', () => {
-    const { container } = render(<DPComponentProps />);
-    const window2ndButton = container.querySelector('#ds-header-second-window-button') as Element | Node | Document | Window;
-    expect(window2ndButton).toBeInTheDocument();
+  describe('Settings section', () => {
+    test('closes the side canvas when the close button inside the settings container is clicked', () => {
+      const mockOnSettingsMock = jest.fn();
 
-    fireEvent.click(window2ndButton);
-    expect(mockOnClickEnable2ndWindow).toHaveBeenCalled();
-  });
+      render(
+        <HeaderNeutral
+          utilityConfigProps={{
+            [ActiveSideCanvas.SETTINGS]: {
+              buttonProps: {
+                isEnabled: true,
+                tooltip: "settings",
+                dataProjectMatomoId: 'click-settings-project',
+                onClick: mockOnSettingsMock
+              },
+              sideCanvasProps: {
+                title: 'Settings',
+                container: MockSettingsContainer,
+              }
+            },
+          }}
+        />
+      );
 
-  test('Should call function when click helpButton', async () => {
-    const { container, getByText } = render(<DPComponentProps />);
-    const helpButton = container.querySelector('#ds-header-help-button') as Element | Node | Document | Window;
-    expect(helpButton).toBeInTheDocument();
+      const settingsButton = screen.getByTestId('settings');
+      fireEvent.click(settingsButton);
+      expect(mockOnSettingsMock).toHaveBeenCalled();
 
-    fireEvent.click(helpButton);
-    await waitFor(() => {
-      const helptTitle = getByText('Custom help title')
-      expect(helptTitle).toBeInTheDocument();
-      expect(helptTitle).toBeVisible();
-      const helpContainer = getByText('Custom help container');
-      expect(helpContainer).toBeInTheDocument();
+      const container = screen.getByTestId('mock-settings-container');
+      expect(container).toBeInTheDocument();
+
+      const closeBtn = screen.getByText('Close Settings');
+      fireEvent.click(closeBtn);
+      expect(screen.queryByTestId('mock-settings-container')).not.toBeInTheDocument();
+    });
+
+    test('closes the side canvas if user clicks outside (for settings)', () => {
+      render(
+        <HeaderNeutral
+          utilityConfigProps={{
+            [ActiveSideCanvas.SETTINGS]: {
+              buttonProps: {
+                isEnabled: true,
+                tooltip: "settings",
+                dataProjectMatomoId: 'click-settings-project',
+              },
+              sideCanvasProps: {
+                title: 'Settings',
+                container: MockSettingsContainer,
+              }
+            },
+          }}
+        />
+      );
+
+      const settingsButton = screen.getByTestId('settings');
+      fireEvent.click(settingsButton);
+      expect(screen.getByTestId('mock-settings-container')).toBeInTheDocument();
+
+      fireEvent.click(document.body);
+      expect(screen.queryByTestId('mock-settings-container')).not.toBeInTheDocument();
+    });
+
+    test('side canvas updates its state to SETTINGS when the settings button is toggled', () => {
+      render(<HeaderNeutral
+        utilityConfigProps={{
+          [ActiveSideCanvas.SETTINGS]: {
+            buttonProps: {
+              isEnabled: true,
+              tooltip: "settings",
+              dataProjectMatomoId: 'click-settings-project',
+            },
+            sideCanvasProps: {
+              title: 'Settings',
+              container: MockSettingsContainer,
+            }
+          },
+        }}
+      />);
+
+      const settingsButton = screen.getByTestId('settings');
+      fireEvent.click(settingsButton);
+
+      expect(screen.getByText('Settings')).toBeInTheDocument();
     });
   });
 
-  test('Should call function when click an extraUtilityButton', () => {
-    const { container } = render(<DPComponentProps />);
-    const extraUtilityButton = container.querySelector('#ds-header-extra-utilities-button-1') as Element | Node | Document | Window;
-    expect(extraUtilityButton).toBeInTheDocument();
+  describe('Help section', () => {
+    test('closes the side canvas when the close button inside the help container is clicked', () => {
+      const mockOnHelpMock = jest.fn();
 
-    fireEvent.click(extraUtilityButton);
-    expect(mockOnClickExtraUtility).toHaveBeenCalled();
+      render(
+        <HeaderNeutral
+          utilityConfigProps={{
+            [ActiveSideCanvas.HELP]: {
+              buttonProps: {
+                isEnabled: true,
+                tooltip: "help",
+                dataProjectMatomoId: 'click-help-project',
+                onClick: mockOnHelpMock
+              },
+              sideCanvasProps: {
+                title: 'Help',
+                container: MockHelpContainer,
+              }
+            },
+          }}
+        />
+      );
+
+      const helpButton = screen.getByTestId('help');
+      fireEvent.click(helpButton);
+
+      const container = screen.getByTestId('mock-help-container');
+      expect(mockOnHelpMock).toHaveBeenCalled();
+      expect(container).toBeInTheDocument();
+
+      const closeBtn = screen.getByText('Close Help');
+      fireEvent.click(closeBtn);
+      expect(screen.queryByTestId('mock-help-container')).not.toBeInTheDocument();
+    });
+
+    test('closes the side canvas if user clicks outside (for help)', () => {
+      render(
+        <HeaderNeutral
+          utilityConfigProps={{
+            [ActiveSideCanvas.HELP]: {
+              buttonProps: {
+                isEnabled: true,
+                tooltip: "help",
+                dataProjectMatomoId: 'click-help-project',
+              },
+              sideCanvasProps: {
+                title: 'Help',
+                container: MockHelpContainer,
+              }
+            },
+          }} />
+      );
+
+      const helpButton = screen.getByTestId('help');
+      fireEvent.click(helpButton);
+      expect(screen.getByTestId('mock-help-container')).toBeInTheDocument();
+
+      fireEvent.click(document.body);
+      expect(screen.queryByTestId('mock-help-container')).not.toBeInTheDocument();
+    });
+
+    test('side canvas updates its state to HELP when the help button is toggled', () => {
+      render(<HeaderNeutral utilityConfigProps={{
+        [ActiveSideCanvas.HELP]: {
+          buttonProps: {
+            isEnabled: true,
+            tooltip: "help",
+            dataProjectMatomoId: 'click-help-project',
+          },
+          sideCanvasProps: {
+            title: 'Help',
+            container: MockHelpContainer,
+          }
+        },
+      }} />);
+
+      const helpButton = screen.getByTestId('help');
+      fireEvent.click(helpButton);
+
+      expect(screen.getByText("Help")).toBeInTheDocument();
+    });
   });
 
+  describe('getTooltip function', () => {
+    test('returns default tooltip when no tooltip is provided', () => {
+      const result = getTooltip(false, 'default tooltip', undefined);
+      expect(result).toBe('default tooltip');
+    })
+
+    test('returns tooltip when tooltip as a string is provided', () => {
+      const result = getTooltip(true, 'default tooltip', 'tooltip open help');
+      expect(result).toBe('tooltip open help');
+    })
+
+    test('returns open tooltip when open tooltip is provided', () => {
+      const result = getTooltip(false, 'default tooltip', { open: 'close help', close: 'open help' });
+      expect(result).toBe('open help');
+    })
+
+    test('returns close tooltip when close tooltip is provided', () => {
+      const result = getTooltip(true, 'default tooltip', { open: 'close help', close: 'open help' });
+      expect(result).toBe('close help');
+    })
+  });
+
+  describe('Appswitcher section', () => {
+    test('closes the side canvas when the close button inside the app switcher container is clicked', () => {
+      const mockOnClickAppwitcherMock = jest.fn();
+
+      render(
+        <HeaderNeutral
+          utilityConfigProps={{
+            [ActiveSideCanvas.APP_SWITCHER]: {
+              buttonProps: {
+                isEnabled: true,
+                tooltip: "App switcher",
+                dataProjectMatomoId: 'click-app-switcher-project',
+                onClick: mockOnClickAppwitcherMock
+              },
+              sideCanvasProps: {
+                title: 'App switcher',
+                container: MockAppSwitcherContainer,
+              }
+            },
+          }}
+        />
+      );
+
+      const appSwitcherButton = screen.getByTestId('App switcher');
+      fireEvent.click(appSwitcherButton);
+
+      const container = screen.getByTestId('mock-app-switcher-container');
+      expect(mockOnClickAppwitcherMock).toHaveBeenCalled();
+      expect(container).toBeInTheDocument();
+
+      const closeBtn = screen.getByText('Close App Switcher');
+      fireEvent.click(closeBtn);
+      expect(screen.queryByTestId('mock-app-switcher-container')).not.toBeInTheDocument();
+    });
+
+    test('closes the side canvas if user clicks outside (for app switcher)', () => {
+      render(
+        <HeaderNeutral
+          utilityConfigProps={{
+            [ActiveSideCanvas.APP_SWITCHER]: {
+              buttonProps: {
+                isEnabled: true,
+                tooltip: "App switcher",
+                dataProjectMatomoId: 'click-app-switcher-project',
+              },
+              sideCanvasProps: {
+                title: 'App switcher',
+                container: MockAppSwitcherContainer,
+              }
+            },
+          }} />
+      );
+
+      const appSwitcherButton = screen.getByTestId('App switcher');
+      fireEvent.click(appSwitcherButton);
+      expect(screen.getByTestId('mock-app-switcher-container')).toBeInTheDocument();
+
+      fireEvent.click(document.body);
+      expect(screen.queryByTestId('mock-app-switcher-container')).not.toBeInTheDocument();
+    });
+
+    test('side canvas updates its state to App switcher when the help button is toggled', () => {
+      render(<HeaderNeutral utilityConfigProps={{
+        [ActiveSideCanvas.APP_SWITCHER]: {
+          buttonProps: {
+            isEnabled: true,
+            tooltip: "App switcher",
+            dataProjectMatomoId: 'click-app-switcher-project',
+          },
+          sideCanvasProps: {
+            title: 'App switcher',
+            container: MockAppSwitcherContainer,
+          }
+        },
+      }}
+      />);
+
+      const helpButton = screen.getByTestId('App switcher');
+      fireEvent.click(helpButton);
+
+      expect(screen.getByText("App switcher")).toBeInTheDocument();
+    });
+  });
 });

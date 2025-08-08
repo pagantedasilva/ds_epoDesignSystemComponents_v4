@@ -166,7 +166,6 @@ export const WithoutLogoUseCase = ({ ...args }: HeaderNeutralProps) => {
         onButtonClick={(value) => console.log('button clicked', value)}
         size={args.size}
       />
-      <HeaderDivider />
     </>
   );
 
@@ -175,12 +174,6 @@ export const WithoutLogoUseCase = ({ ...args }: HeaderNeutralProps) => {
       <HeaderNeutral
         {...args}
         productName="Digital file repository"
-        enableAppSwitcher={isAppSwitcherEnabled}
-        enableSettings={isSettingsEnabled}
-        appSwitcherTitle="Apps and services"
-        settingsTitle="Settings"
-        onClickEnableSettings={(event) => console.log('Settings was clicked')}
-        settingsContainer={<div className="pl-m">Container of the settings</div>}
         leftLayoutClassname={css({ width: '50%', display: 'flex' })}
         leftLayout={leftLayout}
         rightLayoutClassname={css({

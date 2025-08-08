@@ -17,6 +17,19 @@ export const wrapper = (): StyleObject => {
   };
 };
 
+export const itemWrapperStyles = ({ wrapperStyle, transition, transform, index, color }): React.CSSProperties => ({
+  ...wrapperStyle,
+  transition: [transition, wrapperStyle?.transition].filter(Boolean).join(', '),
+  maxHeight: 'var(--epods--app-switcher-height)',
+  maxWidth: 'var(--epods--app-switcher-width)',
+  '--translate-x': transform ? `${Math.round(transform.x)}px` : undefined,
+  '--translate-y': transform ? `${Math.round(transform.y)}px` : undefined,
+  '--scale-x': transform?.scaleX ? `${transform.scaleX}` : undefined,
+  '--scale-y': transform?.scaleY ? `${transform.scaleY}` : undefined,
+  '--index': index,
+  '--color': color,
+});
+
 export const itemStyle = (dragOverlay: boolean): StyleObject => {
   return {
     '-webkit-tap-highlight-color': 'transparent',

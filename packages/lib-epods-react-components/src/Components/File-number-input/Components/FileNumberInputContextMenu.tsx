@@ -260,7 +260,7 @@ const FileNumberInputContextMenu = forwardRef((props: { items: any; size: string
             aria-expanded={isContextMenuOpen}
             isSelected={isContextMenuOpen}
             aria-label="More actions"
-            aria-disabled={true}
+            aria-disabled={disabled}
             size={buttonSize}
             className={
               `force-square-height-based ml-xs ` +
@@ -271,7 +271,7 @@ const FileNumberInputContextMenu = forwardRef((props: { items: any; size: string
               })
             }
             theme="tertiary-phantom"
-            endEnhancer={() => <MIcon icon="more_vert" size="small" title="Open menu" />}
+            endEnhancer={<MIcon icon="more_vert" size="small" title="Open menu" />}
             onKeyDown={(event) => {
               if (!isContextMenuOpen && ['ArrowDown', 'ArrowUp'].includes(event.code)) {
                 openContextMenu(event);

@@ -12,7 +12,7 @@ import {
 } from './styles';
 import { IDummyProps, TCopiedValueLocation } from './types';
 import { StatefulTooltip as Tooltip } from '../Tooltip';
-import { validPhases, isPhaseValid, phaseChar, procedureTypes, validProcedureTypes } from './utils';
+import { validPhases, isPhaseValid, phaseChar, procedureTypes, validProcedureTypes, shouldDisplayPhase } from './utils';
 import meta from '../../meta-data.json';
 
 function ViewLocal(props: IDummyProps) {
@@ -58,6 +58,7 @@ function ViewLocal(props: IDummyProps) {
     className: languageClassName,
     onClick: onClickLanguage,
     onKeyDown: onKeyDownLanguage,
+    fullname,
     ...restLanguageProps
   } = languageProps;
 
@@ -120,13 +121,13 @@ function ViewLocal(props: IDummyProps) {
    * - we don't display the phase when it is not defined (e.g. phase is empty)
    * - phase !== 'undefined' is for batavia documentation
    */
-  const isPhaseDisplayed = phase.length === 0 ? false : phase.length > 0 && phase !== 'undefined';
+  const isPhaseDisplayed = shouldDisplayPhase(phase);
   let phaseLabel = '';
   let phaseCssRules;
-  const codePhase = phase && phase.length > 0 ? phaseChar(phase) : '';
+  const codePhase = isPhaseDisplayed ? phaseChar(phase) : '';
 
   // Phase might be defined with an unexpected phase
-  if (phase.length > 0 && phase !== 'undefined' && !isPhaseValid(phase)) {
+  if (isPhaseDisplayed && !isPhaseValid(phase)) {
     console.warn(
       "The phase value has an unexpected value. It accepts any value of 'search', 'examination', 'opposition', 'appeal', 'post grant'"
     );
@@ -142,6 +143,7 @@ function ViewLocal(props: IDummyProps) {
   const procedureCode = procedureTypes[validatedProcedure.toUpperCase()].code || '';
   const limitedAppNumber = typeof number === 'string' ? number.substring(0, 24) : '';
   const labelApplicationNumber = `${limitedAppNumber}`;
+  const titleAttributeLanguage = fullname ? { title: fullname } : {};
 
   return (
     <div
@@ -166,7 +168,7 @@ function ViewLocal(props: IDummyProps) {
           )}
           <Tooltip content="Click to copy the number" placement="top">
             <button
-              className={css(applicationProcedureStyle(procedureCode, size, phase))}
+              className={css(applicationProcedureStyle(procedureCode, size, isPhaseDisplayed))}
               onKeyDown={(event) => handleOnKeyDown(event, labelApplicationNumber, APPLICATION_NUMBER_TAG)}
               data-epo={`epo-code-application-number-${meta.version}`}
               data-testid="epo-code-application-number"
@@ -179,6 +181,7 @@ function ViewLocal(props: IDummyProps) {
               className={css(applicationLanguageStyle(procedureCode, size))}
               data-epo={`epo-language-application-number-${meta.version}`}
               data-testid="epo-language-application-number"
+              {...titleAttributeLanguage}
               {...restLanguageProps}
               aria-label="language"
             >

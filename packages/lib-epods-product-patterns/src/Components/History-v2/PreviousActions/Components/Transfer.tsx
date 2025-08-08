@@ -57,7 +57,11 @@ const Transfer = ({
     <TransferWrapper>
       {proposer && renderRoleIndicator(proposer)}
       {teamManager && renderRoleIndicator(teamManager)}
-      <MIcon icon="arrow_forward" size="24px" style={{ color: 'var(--epods--color-bluegrey-600)', margin: 'auto 0' }} />
+      <MIcon
+        icon="arrow_forward"
+        size="medium"
+        style={{ color: 'var(--epods--history-icon-color-bg)', margin: 'auto 0' }}
+      />
       {newProposer && renderRoleIndicator(newProposer, true)}
       {newTeamManager && renderRoleIndicator(newTeamManager, true)}
 
@@ -66,15 +70,15 @@ const Transfer = ({
           <VerticalSeparator />
           <ChangeLeadClass>
             {leadClass && (
-              <Badge style={badgeStyle} backgroundColor="var(--epods--color-white)">
+              <Badge style={badgeStyle} backgroundColor="var(--epods--history-color-bg)">
                 {leadClass}
               </Badge>
             )}
             {newLeadClass && (
-              <MIcon icon="arrow_forward" size="24px" style={{ color: 'var(--epods--color-bluegrey-600)' }} />
+              <MIcon icon="arrow_forward" size="24px" style={{ color: 'var(--epods--history-icon-color-bg)' }} />
             )}
             {newLeadClass && (
-              <Badge style={badgeStyle} backgroundColor="var(--epods--color-white)">
+              <Badge style={badgeStyle} backgroundColor="var(--epods--history-color-bg)">
                 {newLeadClass}
               </Badge>
             )}

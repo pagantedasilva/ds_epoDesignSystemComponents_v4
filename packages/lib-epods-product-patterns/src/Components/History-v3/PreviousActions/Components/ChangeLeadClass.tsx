@@ -7,12 +7,12 @@ import { MIcon } from '@epo/epods-react-components/lib/Components/Icon';
 const ChangeLeadClass = ({ leadClass, newLeadClass }: { leadClass?: any; newLeadClass?: any }) => {
   return (
     <ChangeLeadClassWrapper>
-      <Badge className="my-auto" backgroundColor="var(--epods--color-white)">
+      <Badge className="my-auto" backgroundColor="var(--epods--history-color-bg)">
         {leadClass}
       </Badge>
-      <MIcon icon="arrow_forward" size="24px" style={{ color: 'var(--epods--color-bluegrey-600)' }} />
+      <MIcon icon="arrow_forward" size="medium" style={{ color: 'var(--epods--history-icon-color-bg)' }} />
       <MIcon icon="check" size="24px" className="text-success" />
-      <Badge className="my-auto" backgroundColor="var(--epods--color-white)">
+      <Badge className="my-auto" backgroundColor="var(--epods--history-color-bg)">
         {newLeadClass}
       </Badge>
     </ChangeLeadClassWrapper>

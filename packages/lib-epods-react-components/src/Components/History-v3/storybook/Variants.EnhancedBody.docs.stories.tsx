@@ -18,7 +18,7 @@ import { examplesJson, infoDescription } from './config/DocsConfig';
 import { Button } from '../../Button';
 import { Link } from '../../Link';
 import { useStyletron } from '../../../Themes';
-import { Panel } from 'baseui/accordion';
+import { Panel } from '@epo/epods-react-components/lib/Components/Panel';
 import { PlaceholderComponent } from '../../../Utilities/utils/Storybook/Customs';
 import { PanelFooter } from '../../Panel';
 import { H5, H3 } from '../../Typography';
@@ -35,6 +35,7 @@ export default {
     story: 'prod',
   },
   parameters: {
+    epo: 'drupal-playground',
     ...Decorator(Primary, ArgsTable, PRIMARY_STORY, examplesJson, infoDescription, {}),
     design: {
       type: 'figma',

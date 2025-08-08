@@ -12,6 +12,13 @@ import { EqualizeViewers } from '@epo/epods-svg-icons/lib/Icons/EqualizeViewers'
 import { ApplicationNumber } from '../../Application-number';
 import { useStyletron } from '../../../Themes';
 import { Tooltip } from '../../Tooltip';
+import { ActiveSideCanvas } from '../types';
+import SettingsContainer from './components/SettingsContainer';
+import PWBAppSwitcherWrapper from './components/PWBAppSwitcherWrapper';
+import HelpContainer from './components/HelpContainer';
+
+import apps from '../../AppSwitcher/storybook/pwb-nav-data';
+
 
 export default {
   title: 'EPO/HeaderNeutral',
@@ -46,12 +53,17 @@ export const PlaygroundLite = ({ ...args }: HeaderNeutralProps) => {
   const [is2ndWindowEnabled, setIs2ndWindowEnabled] = React.useState(true);
   const [hasMoreUtilityButtons, setHasMoreUtilityButtons] = React.useState(true);
 
-  const onClickEdit = (event) => {
+  const [isEditActive, setEditActive] = React.useState(false);
+  const [isEditFileActive, setIsEditFileActive] = React.useState(false);
+
+  const onClickEdit = () => {
     console.log('Click on search active');
+    setEditActive(!isEditActive);
   };
 
-  const onClickEditFile = (event) => {
+  const onClickEditFile = () => {
     console.log('Click on file edit');
+    setIsEditFileActive(!isEditFileActive);
   };
 
   const extraButtons = [
@@ -59,17 +71,19 @@ export const PlaygroundLite = ({ ...args }: HeaderNeutralProps) => {
       label: 'Edit',
       icon: 'mode_edit',
       onClickCallback: onClickEdit,
-      type: 'external',
+      type: ActiveSideCanvas.EXTERNAL,
       dataMatomoId: 'search',
       matomoId: 'ds-header-extra-utilities-button-1',
+      isActive: () => isEditActive
     },
     {
       label: 'Edit outline file',
       icon: 'file_document_edit_outline',
       onClickCallback: onClickEditFile,
-      type: 'external',
+      type: ActiveSideCanvas.EXTERNAL,
       dataMatomoId: 'file document edit outline',
       matomoId: 'ds-header-extra-utilities-button-2',
+      isActive: () => isEditFileActive
     },
   ];
 
@@ -161,6 +175,16 @@ export const PlaygroundLite = ({ ...args }: HeaderNeutralProps) => {
     </>
   );
 
+  const AppSwitcherContainer = () => (
+    <PWBAppSwitcherWrapper
+      apps={apps}
+      onStateChange={(newUserData) => {
+        console.log(newUserData);
+      }}
+      dragOverlayZIndex={1142}
+    />
+  );
+
   return (
     <>
       <HeaderNeutral
@@ -174,28 +198,51 @@ export const PlaygroundLite = ({ ...args }: HeaderNeutralProps) => {
         productLogoContainer={<MIcon icon="toolbar_position_top" size="var(--epods--icon-medium)" />}
         showProductLogoTooltipWhenViewportWidthHas={1200}
         productName="Digital file repository"
-        enableAppSwitcher={isAppSwitcherEnabled}
-        enableHelp={isHelpEnabled}
-        settingsTitle="Settings"
-        appSwitcherTitle="Apps and services"
-        enableSettings={isSettingsEnabled}
-        onClickEnableSettings={(event) => console.log('Settings was clicked')}
-        enable2ndWindow={is2ndWindowEnabled}
         extraUtilityActions={hasMoreUtilityButtons ? extraButtons : []}
-        helpTitle="Help"
-        helpContainer={({ close }) => {
-          return (
-            <div>
-              <hr className="p-0 mx-0 my-m bg-transparent border-0 border-top border-light flex-shrink-0" />
-              <div className="px-m d-flex justify-content-end">
-                <div>
-                  <Button onClick={() => close()}>Close</Button>
-                </div>
-              </div>
-            </div>
-          );
+        utilityConfigProps={{
+          [ActiveSideCanvas.SECOND_WINDOW]: {
+            buttonProps: {
+              isEnabled: is2ndWindowEnabled,
+              tooltip: 'Storybook 2ndWindow',
+              dataProjectMatomoId: 'click-2ndWindow-project',
+              onClick: (event) => console.log(event)
+            },
+          },
+          [ActiveSideCanvas.HELP]: {
+            buttonProps: {
+              isEnabled: isHelpEnabled,
+              tooltip: { open: 'close help', close: 'open help' },
+              dataProjectMatomoId: 'click-help-project',
+              onClick: (event) => { console.log('help clicked', event) }
+            },
+            sideCanvasProps: {
+              title: 'Help',
+              container: HelpContainer,
+            }
+          },
+          [ActiveSideCanvas.SETTINGS]: {
+            buttonProps: {
+              isEnabled: isSettingsEnabled,
+              tooltip: { open: 'close settings', close: 'open settings' },
+              dataProjectMatomoId: 'click-settings-project',
+              onClick: (event) => { console.log('settings clicked', event) }
+            },
+            sideCanvasProps: {
+              title: 'Settings',
+              container: SettingsContainer,
+            }
+          },
+          [ActiveSideCanvas.APP_SWITCHER]: {
+            buttonProps: {
+              isEnabled: isAppSwitcherEnabled,
+              tooltip: { open: 'close app switcher', close: 'open app switcher' },
+              dataProjectMatomoId: 'click-appSwitcher-project'
+            },
+            sideCanvasProps: {
+              container: AppSwitcherContainer,
+            }
+          }
         }}
-        settingsContainer={<div className="pl-m">Container of the settings</div>}
         leftLayoutClassname={css({ width: '50%', display: 'flex' })}
         leftLayout={isLeftLayoutDisplayed ? leftLayout : null}
         rightLayoutClassname={css({

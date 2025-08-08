@@ -1,4 +1,4 @@
-import React, { useContext, useEffect, useRef, useState } from 'react';
+import React, { useContext, useState } from 'react';
 import { TabsContext } from '.';
 import { createPortal } from 'react-dom';
 import { useStyletron } from 'styletron-react';
@@ -34,7 +34,7 @@ import {
 } from './constants';
 import { uListStyles, listItemStyles } from './styles';
 import { findIndexes, findItemAndIndexById, getProcessedOptions } from './utils';
-import { FloatingContextMenu } from '../Floating-ui/Components/viewFloatingElements';
+import { FloatingContextMenu } from '../Floating-ui';
 import type { IMenuItem } from '../Floating-ui/types';
 import { useContextMenu } from '../Contextmenu';
 
@@ -84,21 +84,21 @@ export const DndList = (props: DndListProps) => {
     setActiveDndItem(activeItem);
   }
 
-  const handleDragOver = (event) => {
-    const activeId = event.active.id;
-    const overId = event.over.id;
-
-    if (overId && activeId !== overId) {
-      const { oldIndex, newIndex } = findIndexes(items, activeId, overId);
-      swapSession(oldIndex, newIndex);
-    }
-  };
-
-  const handleDragEnd = () => {
+  const handleDragEnd = (event) => {
+    const { active, over } = event;
     setIsDragging(false);
     setActiveDndItem(undefined);
+
+    if (over && active.id !== over.id) {
+      const { oldIndex, newIndex } = findIndexes(items, active.id, over.id);
+      if (oldIndex !== -1 && newIndex !== -1) {
+        swapSession(oldIndex, newIndex);
+      }
+    }
     updateNavState();
   };
+
+  const handleDragCancel = () => setIsDragging(false);
 
   const screenReaderInstructions: ScreenReaderInstructions = {
     draggable: SCREEN_READER_INSTRUCTIONS,
@@ -107,8 +107,8 @@ export const DndList = (props: DndListProps) => {
   return (
     <DndContext
       onDragStart={handleDragStart}
-      onDragOver={handleDragOver}
       onDragEnd={handleDragEnd}
+      onDragCancel={handleDragCancel}
       sensors={sensors}
       modifiers={[restrictToHorizontalAxis]}
       collisionDetection={closestCorners}
@@ -170,6 +170,7 @@ const DndItem = ({ item, index, makeTabVisible, isDragOverlay }: DndItemProps) =
     onDropdownAction,
     contextMenuOptions,
     contextMenuOnlyOnActive,
+    dropdownStylesOverrides,
   } = tabsContext || {};
 
   const { id, disabled: isItemDisabled } = item;
@@ -247,14 +248,11 @@ const DndItem = ({ item, index, makeTabVisible, isDragOverlay }: DndItemProps) =
       {showOptions && contextMenuOptions && (
         <FloatingContextMenu
           items={getProcessedOptions(item, contextMenuOptions) as IMenuItem[]}
+          stylesOverrides={dropdownStylesOverrides?.contextMenu}
           // @ts-ignore
           onClick={(event, selectedItem) => {
             if (event.item.actionId === RENAME_ACTION) {
-              setTimeout(() => {
-                // Pass index + 1 to work in Ansera
-                activateTab(item.id, index + 1);
-                setCurrentEditingTab(item.id);
-              }, 200);
+              setCurrentEditingTab(item.id);
             } else if (onDropdownAction) {
               onDropdownAction(event, item.id);
             }

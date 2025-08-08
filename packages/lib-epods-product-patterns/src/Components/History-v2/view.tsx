@@ -65,7 +65,7 @@ export const View = memo((props: HistoryProps) => {
                 id="history-header"
                 className={`history-header my-auto ${css({
                   fontWeight: '600 !important',
-                  color: 'var(--epods--color-bluegrey-800) !important',
+                  color: 'var(--epods--history-header-color-text) !important',
                 })}`}
               >
                 {historyTitle}
@@ -107,7 +107,7 @@ export const View = memo((props: HistoryProps) => {
                         className={`history-current-action-label my-auto ${css({
                           marginBottom: 'auto !important',
                           fontWeight: '600 !important',
-                          color: 'var(--epods--color-bluegrey-600) !important',
+                          color: 'var(--epods--history-subheader-color-text) !important',
                         })}`}
                       >
                         {`${history.currentAction?.processName} (Selected)`}
@@ -177,7 +177,7 @@ export const View = memo((props: HistoryProps) => {
                           className={`my-auto ${css({
                             marginBottom: 'auto !important',
                             fontWeight: '600 !important',
-                            color: 'var(--epods--color-bluegrey-600) !important',
+                            color: 'var(--epods--history-subheader-color-text) !important',
                           })}`}
                         >
                           {pastAction.processName}
@@ -233,7 +233,7 @@ export const View = memo((props: HistoryProps) => {
             className={`history-header ${css({
               marginBottom: 'auto !important',
               fontWeight: '600 !important',
-              color: 'var(--epods--color-bluegrey-800) !important',
+              color: 'var(--epods--history-header-color-text) !important',
             })}`}
           >
             {historyTitle}

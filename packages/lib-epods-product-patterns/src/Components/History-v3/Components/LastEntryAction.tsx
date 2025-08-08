@@ -34,7 +34,7 @@ const LastEntryAction: React.FC<Props> = ({ entries, actionStatusDetails, custom
             marginBottom: '0 !important',
             marginRight: 'var(--epods--space-inset-s2) !important',
             fontWeight: '600 !important',
-            color: 'var(--epods--color-bluegrey-500)',
+            color: 'var(--epdos--history-activity-label-color-text)',
             whiteSpace: 'nowrap',
           })}`}
         >

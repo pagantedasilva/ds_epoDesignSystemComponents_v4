@@ -1,6 +1,6 @@
 import { TPhaseColors, TProcedureLanguageColors, TSize } from './types';
 import { focusRing } from '../../Themes/base/focusRing';
-import { borderColor, borderStyle, borderWidth } from '../../Utilities/utils/Theming';
+import { borderColor } from '../../Utilities/utils/Theming';
 import { ApplicationNumberThemes } from './themes';
 
 export const applicationPhaseStyle = (phase: string, size: TSize) => {
@@ -49,13 +49,18 @@ export const applicationLanguageStyle = (procedureCode: string, size: TSize) => 
   };
 };
 
-export const applicationProcedureStyle = (procedureCode: string, size: TSize, phase?: string) => {
+export const applicationProcedureStyle = (procedureCode: string, size: TSize, isPhaseDisplayed?: boolean) => {
   const procedureStyle = getApplicationNumbeProcedureAndLanguageColors(procedureCode);
 
-  const borderLeftRadius = {
-    borderTopLeftRadius: !phase ? 'var(--epods--border-radius)' : '0px',
-    borderBottomLeftRadius: !phase ? 'var(--epods--border-radius)' : '0px',
-  };
+  const borderLeftRadius = isPhaseDisplayed
+    ? {
+        borderTopLeftRadius: '0px',
+        borderBottomLeftRadius: '0px',
+      }
+    : {
+        borderTopLeftRadius: ApplicationNumberThemes.phaseBorderTopLeftRadius,
+        borderBottomLeftRadius: ApplicationNumberThemes.phaseBorderBottomLeftRadius,
+      };
 
   const procedurePadding = ApplicationNumberThemes.procedurePadding(size);
   const fontSize = ApplicationNumberThemes.fontSize(size);
@@ -66,13 +71,18 @@ export const applicationProcedureStyle = (procedureCode: string, size: TSize, ph
     alignItems: 'center',
     fontWeight: 'normal',
     ...procedurePadding,
-    border: 'none',
     ...fontSize,
     ...lineHeight,
     fontFamily: 'var(--epods--font-base)',
 
     color: procedureStyle.procedure.color,
     backgroundColor: procedureStyle.procedure.backgroundColor,
+    borderWidth: 'var(--epods--border-width)',
+    borderStyle: 'solid',
+    borderBottomColor: procedureStyle.procedure.borderBottomColor,
+    borderTopColor: procedureStyle.procedure.borderTopColor,
+    borderLeftColor: procedureStyle.procedure.borderLeftColor,
+    borderRightColor: procedureStyle.procedure.borderRightColor,
     ...borderLeftRadius,
     ':focus': focusRing,
   };
@@ -110,7 +120,7 @@ export const applicationNumberDossierNumber = (size: TSize) => {
     border: 'none',
     backgroundColor: 'transparent',
     color: 'var(--epods--color-text-primary)',
-  }
+  };
 };
 
 export const applicationNumberPublicationNumber = (size: TSize) => {
@@ -128,7 +138,7 @@ export const applicationNumberPublicationNumber = (size: TSize) => {
     border: 'none',
     backgroundColor: 'transparent',
     color: 'var(--epods--color-text-primary)',
-  }
+  };
 };
 
 const noneBorders = {

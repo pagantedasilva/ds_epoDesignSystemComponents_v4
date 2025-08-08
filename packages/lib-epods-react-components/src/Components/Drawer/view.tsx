@@ -35,6 +35,7 @@ export const View = React.forwardRef((props: EpoType, ref: React.LegacyRef<Drawe
       </DrawerBW>
     );
   };
+
   return (
     <>
       <DrawerComponent />

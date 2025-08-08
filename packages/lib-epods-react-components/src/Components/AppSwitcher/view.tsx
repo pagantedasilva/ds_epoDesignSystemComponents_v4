@@ -7,8 +7,7 @@ import { AppCard } from './components/AppCard';
 import { MultipleContainers } from './components/MultipleContainers';
 import { EPO_APPS } from './EPOApps';
 import { ISmartProps, ProjectData } from './types';
-import { Icon } from '..';
-import { isDSIcon } from '../Icon';
+import { MIcon as Icon, isDSIcon } from '../Icon';
 
 // Multicolored Icons
 import CKTLogo from './logos/CKT.svg';
@@ -46,7 +45,7 @@ export const View = (props: ISmartProps) => {
   const [items, setItems] = useState<{ projects: Array<string | number> }>({ projects: [] });
   const didMount = useRef(false);
   const { cardEventHandlerMap, emitEvent } = useCardEventHandlerContext(applications.map((app) => String(app.id)));
-  
+
   const iconMap: Record<string, string> = { ...SVG_ICONS, ...iconography };
 
   useEffect(() => {
@@ -79,7 +78,6 @@ export const View = (props: ISmartProps) => {
           dragOverlayZIndex={dragOverlayZIndex}
           columns={4}
           strategy={rectSortingStrategy}
-          children={projectCards}
           items={items}
           wrapperStyle={() => ({
             width: 92,
@@ -90,12 +88,16 @@ export const View = (props: ISmartProps) => {
           vertical
           onStateChange={(newState) => {
             const newProjects = updateUserData(newState.projects, projects);
-            onStateChange && onStateChange(newProjects?.length > 0 ? newProjects : projects);
+
+            onStateChange?.(newProjects?.length > 0 ? newProjects : projects);
+
             if (newProjects?.length > 0 && hasLocalStoragePersistency) {
               localStorage.setItem(SWITCHER_STORAGE_KEY, JSON.stringify(newProjects));
             }
           }}
-        />
+        >
+          {projectCards}
+        </MultipleContainers>
       ) : (
         <FocusManager enableLooping whitelistSelector="section" direction={ArrowDirection.LeftRight}>
           <div className="epods-switcher-no-drag" data-testid="epo-appSwitcher-non-drag">
@@ -127,9 +129,9 @@ const transformToSimpleArray = (projectArray: ProjectData[]): Array<string | num
 
 const SetupIcon = (project: ProjectData, iconMap: Record<string, string>): ReactNode => {
   const { label, iconSource } = project;
-  
+
   const hasIcon = isDSIcon(project.icon);
-  
+
   let icon = project.icon ?? '';
 
   if (!iconMap[icon] && !hasIcon) {

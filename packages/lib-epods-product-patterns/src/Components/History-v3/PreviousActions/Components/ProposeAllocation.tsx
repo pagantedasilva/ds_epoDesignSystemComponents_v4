@@ -20,7 +20,7 @@ const ProposeAllocation = ({
     <ProposeAllocationWrapper>
       <span
         className={css({
-          color: 'var(--epods--color-bluegrey-600)',
+          color: 'var(--epods--history-icon-color-bg)',
           fontSize: 'var(--epods--font-size-h2)',
           paddingRight: 'var(--epods--space-inset-xs2)',
         })}

@@ -27,6 +27,7 @@ export default {
     story: 'prod',
   },
   parameters: {
+    epo: 'drupal-playground',
     ...Decorator(Primary, ArgsTable, PRIMARY_STORY, [], {}, {}),
   },
 };

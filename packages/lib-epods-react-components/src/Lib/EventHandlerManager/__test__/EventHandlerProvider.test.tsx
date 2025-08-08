@@ -3,7 +3,6 @@ import { render, screen } from '@testing-library/react';
 import EventHandlerProvider, { useEventHandlerContext } from '../index';
 import { IEventHandlers } from '../types';
 import { act } from 'react-dom/test-utils';
-import sanitizeEvent from '../utils/sanitizeEvent';
 
 const mockEvent = {
   target: document.createElement('div'),

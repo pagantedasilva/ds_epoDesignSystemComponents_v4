@@ -81,6 +81,13 @@ export type TProcedureTypes =
 
 export type TCopiedValueLocation = 'applicationNumber' | 'dossierNumber' | 'publicationNumber';
 
+export type LanguageProps = {
+  className?: string;
+  onClick?: React.MouseEventHandler<HTMLElement>;
+  onKeyDown?: React.KeyboardEventHandler<HTMLElement>;
+  fullname?: string;
+} & Record<`data-${string}`, string | undefined>;
+
 export interface ISharedOwnProps {
   /**
    * Defines the language
@@ -140,9 +147,9 @@ export interface ISharedOwnProps {
    */
   publicationNumberProps?: any;
   /**
-   * Used for language data-attributes
+   * Used for additional language information. Fullname, onClick and data-attributes
    */
-  languageProps?: any;
+  languageProps?: LanguageProps;
   /**
    * Format the application number before copy the value
    */
@@ -160,6 +167,6 @@ export interface ISharedOwnProps {
 type ISharedExternalProps = {};
 
 // Smart state to be passed to dummy through its props
-interface ISmartOwnStateToDummyProps { }
+interface ISmartOwnStateToDummyProps {}
 
 export type IDummyProps = ISharedOwnProps & ISmartOwnStateToDummyProps & IHandlers & ISharedExternalProps;

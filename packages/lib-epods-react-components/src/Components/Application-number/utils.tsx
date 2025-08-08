@@ -45,3 +45,6 @@ export const procedureTypes: { [key: string]: { label: string; code: string } } 
 
 export const isPhaseValid = (phase: string) => validPhases.includes(phase);
 export const phaseChar = (phase: string) => (isPhaseValid(phase) ? phase[0].toUpperCase() : 'D');
+export const shouldDisplayPhase = (phase: string) => {
+  return !!phase && phase !== 'undefined' && phase !== 'default';
+};

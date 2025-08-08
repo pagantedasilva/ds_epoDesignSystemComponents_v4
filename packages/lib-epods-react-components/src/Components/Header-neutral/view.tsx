@@ -1,61 +1,42 @@
-import React, { useState } from 'react';
+import React, { useState, forwardRef, useEffect, ReactNode } from 'react';
 
 import { useStyletron } from '../../Themes';
-import { ActiveSideCanvas, IDummyProps } from './types';
+import { ActiveSideCanvas, IDummyProps, IUtilityButtonType, IUtilitySideCanvasProps, UtilityButtonsKeys, UtilitySideCanvasKeys } from './types';
 
-import useOnClickOutside from '../../Utilities/hooks/useOnClickOutside';
-import { CloseButtonComponent } from '../../Utilities/utils/CloseButtonComponent';
-import { AppSwitcher } from '../AppSwitcher';
-import { SideCanvas } from '../SideCanvas';
 import HeaderContainer from './Components/HeaderContainer';
-import HeaderDivider from './Components/HeaderDivider';
+import { headerRootStyles, sideCanvasTitleStyle } from './styles';
 import ProductLogo from './Components/ProductLogo';
 import SidebarToggle from './Components/SidebarToggle';
+import { AppSwitcher } from '../AppSwitcher';
 import Utilities from './Components/Utilities';
+import { SideCanvas } from '../SideCanvas';
+import useOnClickOutside from '../../Utilities/hooks/useOnClickOutside';
+import { CloseButtonComponent } from '../../Utilities/utils/CloseButtonComponent';
+import HeaderDivider from './Components/HeaderDivider';
 
-import { headerRootStyles, sideCanvasTitleStyle } from './styles';
-
-export const View = (props: IDummyProps) => {
+export const View = forwardRef<HTMLElement, IDummyProps>((props, ref) => {
   const {
-    backgroundColor = 'var(--epods--color-bg)',
     size = 'default',
     toggleSidebar,
-    sidebarState,
-    sidebarToggleClassName,
-    sidebarTooltipButton,
+    sidebarIsOpen,
+    sidebarIconToggleClassName,
+    sidebarButton,
     onClickSidebarToggle,
+    onTouchStartSidebarToggle,
     productLogo,
     productLogoClassname,
     productLogoContainer,
+    tooltipProductLogo,
+    showProductLogoTooltipWhenViewportWidthHas,
     productName,
     zIndex,
-    enableAppSwitcher,
-    onClickEnableAppSwitcher,
-    enableSettings,
-    onClickEnableSettings,
-    enableHelp,
-    onClickEnableHelp,
-    enable2ndWindow,
-    onClickEnable2ndWindow,
-    utilitiesContainerClassName,
-    extraUtilityActions,
-    isAppSwitcherDraggable,
-    appSwitcherApplications,
-    appSwitcherHasLocalStoragePersistency,
-    appSwitcherLocalStorageKey,
-    appSwitcherIconography,
-    onUserStateChange,
-    settingsTitle = 'Settings',
-    settingsContainer,
-    helpTitle = 'Help',
-    helpContainer,
-    appSwitcherTitle = 'App switcher',
     leftLayout,
     rightLayout,
     leftLayoutClassname,
     rightLayoutClassname,
-    tooltipProductLogo,
-    showProductLogoTooltipWhenViewportWidthHas,
+    utilityConfigProps,
+    utilitiesContainerClassName,
+    extraUtilityActions,
     ...rest
   } = props;
 
@@ -74,69 +55,77 @@ export const View = (props: IDummyProps) => {
     clearSideCanvas();
   };
 
-  const { ref } = useOnClickOutside(onClickOutsideInternalHandler, {
+  const { ref: refOnClickOutside } = useOnClickOutside(onClickOutsideInternalHandler, {
     epoDataAttribute: 'data-epo',
     epoDataAttributeValue: 'header-right-container',
   });
-  const headerContainerStyle = headerRootStyles({ size, backgroundColor, zIndex });
+  const headerContainerStyle = headerRootStyles({ size, zIndex });
 
-  const handleSettingsClick = () => {
-    setIsHeaderSideCanvasOpen((isOpen) => {
-      return !(isOpen && activeSideCanvas === ActiveSideCanvas.SETTINGS);
-    });
-    setActiveSideCanvas(ActiveSideCanvas.SETTINGS);
-  };
+  const handleUtilityClick = (canvas: ActiveSideCanvas) => {
+    const isValidCanvas = [ActiveSideCanvas.HELP, ActiveSideCanvas.APP_SWITCHER, ActiveSideCanvas.SETTINGS].includes(canvas);
 
-  const handleHelpClick = () => {
-    setIsHeaderSideCanvasOpen((isOpen) => {
-      return !(isOpen && activeSideCanvas === ActiveSideCanvas.HELP);
-    });
-    setActiveSideCanvas(ActiveSideCanvas.HELP);
-  };
-
-  const handleGlobalNavigationClick = () => {
-    setIsHeaderSideCanvasOpen((isOpen) => {
-      return !(isOpen && activeSideCanvas === ActiveSideCanvas.APP_SWITCHER);
-    });
-    setActiveSideCanvas(ActiveSideCanvas.APP_SWITCHER);
-  };
-
-  const renderSettingsContent = () => {
-    const { settingsContainer } = props;
-
-    if (typeof settingsContainer === 'function') {
-      return (settingsContainer as (props: { close: () => void }) => React.ReactNode)({ close: clearSideCanvas });
+    if (isHeaderSideCanvasOpen) {
+      const shouldClose = activeSideCanvas === canvas || canvas === ActiveSideCanvas.SECOND_WINDOW;
+      setIsHeaderSideCanvasOpen(!shouldClose);
+      setActiveSideCanvas(shouldClose ? ActiveSideCanvas.NONE : isValidCanvas ? canvas : ActiveSideCanvas.NONE);
+    } else {
+      setIsHeaderSideCanvasOpen(isValidCanvas);
+      setActiveSideCanvas(isValidCanvas ? canvas : ActiveSideCanvas.NONE);
     }
-    return settingsContainer;
   };
 
-  const renderHelpContent = () => {
-    const { helpContainer } = props;
+  /**
+   * Render the header of the side canvas of the accepted utilities (settings, help, appSwitcher)
+   * @param type 
+   * @returns 
+   */
+  const renderSideCanvasHeader = (type: UtilitySideCanvasKeys) => {
+    const title = utilityConfigProps?.[type]?.sideCanvasProps?.title;
+    const isCloseable = utilityConfigProps?.[type]?.sideCanvasProps?.isCloseable;
 
-    if (typeof helpContainer === 'function') {
-      return (helpContainer as (props: { close: () => void }) => React.ReactNode)({ close: clearSideCanvas });
+    return ((title || isCloseable) && (
+      <div className={`d-flex align-items-center p-m border-bottom w-100 ${title ? 'justify-content-between' : 'justify-content-end'}`}>
+        {title && <h2 className={css({ ...sideCanvasTitleStyle })}>{title}</h2>}
+        {isCloseable && (
+          <CloseButtonComponent
+            onClick={() => clearSideCanvas()}
+            data-matomo-id="ds-header-settings-button-close"
+          />
+        )}
+      </div >
+    ));
+  }
+
+  const renderContainer = (type: UtilitySideCanvasKeys) => {
+    const container = utilityConfigProps?.[type]?.sideCanvasProps?.container;
+
+    if (typeof container === 'function') {
+      return (container as (args: { close: () => void }) => React.ReactNode)({ close: clearSideCanvas });
     }
-    return helpContainer;
-  };
+
+    if (React.isValidElement(container)) {
+      return container;
+    }
+
+    return null;
+  }
 
   return (
     <>
-      {/*  <MatomoProvider value={instance}> */}
       <HeaderContainer
-        backgroundColor={backgroundColor}
-        zIndex={zIndex}
-        size={size}
         className={'pl-s ' + css({ ...headerContainerStyle })}
         {...rest}
+        ref={ref}
       >
         <div data-header="product" className="d-flex align-items-center">
           {toggleSidebar && (
             <SidebarToggle
-              sidebarToggleClassName={sidebarToggleClassName}
+              sidebarIconToggleClassName={sidebarIconToggleClassName}
               size={size}
               onClickSidebarToggle={(state) => onClickSidebarToggle && onClickSidebarToggle(state)}
-              sidebarState={isHeaderSideCanvasOpen}
-              sidebarTooltipButton={sidebarTooltipButton}
+              onTouchStartSidebarToggle={(state) => onTouchStartSidebarToggle && onTouchStartSidebarToggle(state)}
+              sidebarIsOpen={sidebarIsOpen}
+              sidebarButton={sidebarButton}
             />
           )}
           {productLogo && (
@@ -155,8 +144,6 @@ export const View = (props: IDummyProps) => {
                 display: 'var(--epods--header-product-name-display)',
                 paddingRight: 'var(--epods--space-inset-s2)',
                 width: 'max-content',
-                // fontFamily: 'inherit',
-                // fontWeight: 'var(--epods--text-h3-font-weight)'
               })}
             >
               {productName}
@@ -172,29 +159,15 @@ export const View = (props: IDummyProps) => {
           <Utilities
             size={size}
             extraUtilityActions={extraUtilityActions}
-            enableAppSwitcher={enableAppSwitcher}
-            enableSettings={enableSettings}
-            enableHelp={enableHelp}
-            enable2ndWindow={enable2ndWindow}
-            onClickEnableAppSwitcher={() => {
-              handleGlobalNavigationClick();
-              return onClickEnableAppSwitcher;
-            }}
-            onClickEnableSettings={() => {
-              handleSettingsClick();
-              return onClickEnableSettings;
-            }}
-            onClickEnableHelp={() => {
-              handleHelpClick();
-              return onClickEnableHelp;
-            }}
-            onClickEnable2ndWindow={onClickEnable2ndWindow}
             activeSideCanvas={activeSideCanvas}
+            utilityConfigProps={utilityConfigProps}
+            updateCanvasState={handleUtilityClick}
+            isSideCanvasOpen={isHeaderSideCanvasOpen}
           />
         </div>
       </HeaderContainer>
       <SideCanvas
-        ref={ref}
+        ref={refOnClickOutside}
         className={css({ zIndex: '1 !important', padding: '200px' })}
         offset={size === 'compact' ? '42px' : '60px'}
         closeOnClickOutside
@@ -202,50 +175,37 @@ export const View = (props: IDummyProps) => {
         onClose={() => setIsHeaderSideCanvasOpen(false)}
         backdrop={true}
         anchorPosition="right"
+        id="header-side-canvas"
       >
         <div>
           {activeSideCanvas === ActiveSideCanvas.SETTINGS && (
-            <div>
-              <div className="d-flex align-items-center justify-content-between p-m border-bottom">
-                <h2 className={css({ ...sideCanvasTitleStyle })}>{settingsTitle}</h2>
-                <CloseButtonComponent onClick={() => clearSideCanvas()} matomoId="ds-header-settings-button-close" />
-              </div>
-              {renderSettingsContent()}
-            </div>
+            <>
+              {renderSideCanvasHeader(ActiveSideCanvas.SETTINGS)}
+              {renderContainer(ActiveSideCanvas.SETTINGS)}
+            </>
           )}
           {activeSideCanvas === ActiveSideCanvas.HELP && (
-            <div>
-              <div className="d-flex align-items-center justify-content-between p-m border-bottom">
-                <h2 className={css({ ...sideCanvasTitleStyle })}>{helpTitle}</h2>
-                <CloseButtonComponent onClick={() => clearSideCanvas()} matomoId="ds-header-help-button-close" />
-              </div>
-              {renderHelpContent()}
-            </div>
+            <>
+              {renderSideCanvasHeader(ActiveSideCanvas.HELP)}
+              {renderContainer(ActiveSideCanvas.HELP)}
+            </>
           )}
           {activeSideCanvas === ActiveSideCanvas.APP_SWITCHER && (
-            <div>
-              <div className="d-flex align-items-center justify-content-between p-m border-bottom">
-                <h2 className={css({ ...sideCanvasTitleStyle })}>{appSwitcherTitle}</h2>
-                <CloseButtonComponent
-                  onClick={() => clearSideCanvas()}
-                  matomoId="ds-header-app-switcher-button-close"
-                />
-              </div>
+            <>
+              {renderSideCanvasHeader(ActiveSideCanvas.APP_SWITCHER)}
               <div>
-                <AppSwitcher
-                  isDraggable={isAppSwitcherDraggable}
-                  onStateChange={onUserStateChange}
-                  applications={appSwitcherApplications}
-                  localStorageKey={appSwitcherLocalStorageKey}
-                  hasLocalStoragePersistency={appSwitcherHasLocalStoragePersistency}
-                  iconography={appSwitcherIconography}
-                  dragOverlayZIndex={1142}
-                />
+                {utilityConfigProps?.appSwitcher?.buttonProps?.isEnabled ? (
+                  renderContainer(ActiveSideCanvas.APP_SWITCHER)
+                ) : (
+                  <AppSwitcher
+                    dragOverlayZIndex={1142}
+                  />
+                )}
               </div>
-            </div>
+            </>
           )}
         </div>
-      </SideCanvas>
+      </SideCanvas >
     </>
   );
-};
+});

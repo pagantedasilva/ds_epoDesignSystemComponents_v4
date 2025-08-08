@@ -20,7 +20,7 @@ const EventHandlerProvider: React.FC<{
 
   const eventNames = Object.keys(eventHandlers) as (keyof EventNameEnum)[]
 
-  const emitEvent = <T, E extends keyof EventNameEnum = keyof EventNameEnum>(eventType: keyof EventNameEnum<E>, id: string | number, event: EventType<T, E>): void => {
+  const emitEvent = <T, E extends keyof EventNameEnum = keyof EventNameEnum>(eventType: keyof EventNameEnum<E>, id: string | number, event: Partial<EventType<T, E>>): void => {
 
     const handler = eventHandlers[eventType];
     if (handler && typeof handler === 'function') {

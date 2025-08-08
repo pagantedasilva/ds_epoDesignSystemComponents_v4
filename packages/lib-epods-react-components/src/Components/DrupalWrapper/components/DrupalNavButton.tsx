@@ -30,9 +30,7 @@ export const DrupalNavButton = ({ icon, label, isSelected = false, linkTo }) => 
                 : 'var(--epods--color-text-button-secondary-active)',
               ':hover': {
                 backgroundColor: 'var(--epods--color-text-button-secondary-active)',
-                color: isSelected
-                  ? 'var(--epods--color-text-button-secondary-active)'
-                  : 'var(--epods--color-text-inverted)',
+                color: 'var(--epods--color-text-inverted)',
               },
             };
           },

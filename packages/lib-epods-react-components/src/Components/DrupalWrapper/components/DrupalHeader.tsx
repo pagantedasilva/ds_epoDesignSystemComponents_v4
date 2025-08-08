@@ -5,7 +5,7 @@ import { Button } from '../../Button';
 import { BASE_URL } from './constants';
 
 export const DrupalHeader = () => {
-  const [selected, setSelected] = React.useState<any>([1]);
+  const [selected] = React.useState<any>([1]);
   const [css] = useStyletron();
 
   const onClickHandle = (_event, index) => {

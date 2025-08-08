@@ -1,5 +1,4 @@
 import React, { useCallback, useState } from 'react';
-import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
 import { H3 } from '../../Typography';
 import { Primary, ArgsTable, PRIMARY_STORY } from '@storybook/addon-docs';
 import {
@@ -29,6 +28,7 @@ export default {
     story: 'prod',
   },
   parameters: {
+    epo: 'drupal-playground',
     ...Decorator(Primary, ArgsTable, PRIMARY_STORY, [], {}, {}),
   },
 };

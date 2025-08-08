@@ -3,8 +3,8 @@ import { axe, toHaveNoViolations } from 'jest-axe';
 import React from 'react';
 import { ApplicationNumber } from '../';
 import { wrappedWithTheme } from '../../../Utilities/test/test-utils';
-import { TPhaseTypes } from '../types';
-import { isPhaseValid, phaseChar } from '../utils';
+import { LanguageProps, TPhaseTypes } from '../types';
+import { isPhaseValid, phaseChar, shouldDisplayPhase } from '../utils';
 import { View } from '../view';
 
 describe('ApplicationNumber component', () => {
@@ -19,6 +19,7 @@ describe('ApplicationNumber component', () => {
   });
 
   afterEach(cleanup);
+
   expect.extend(toHaveNoViolations);
 
   test('has no a11y errors', async () => {
@@ -71,6 +72,13 @@ describe('ApplicationNumber component', () => {
   test('determines phase char', () => {
     expect(phaseChar('search')).toBe('S');
     expect(phaseChar('something else')).toBe('D');
+  });
+
+  test('determines if phase is displayed', () => {
+    expect(shouldDisplayPhase('default')).toBe(false);
+    expect(shouldDisplayPhase('undefined')).toBe(false);
+    expect(shouldDisplayPhase('search')).toBe(true);
+    expect(shouldDisplayPhase('wrong value')).toBe(true); // keep in mind that it will pass.
   });
 
   test('button language should has correct backgorund-color when procedureType is provided', () => {
@@ -137,14 +145,38 @@ describe('ApplicationNumber component', () => {
   });
 
   test('languageProps are applied to the element', () => {
-    const languageProps = { customizedDate: '31/08/1994' };
+    const languageProps = {
+      'data-testDate': '31/08/1994',
+    } as LanguageProps;
     const ApplicationNumberWithTheme = wrappedWithTheme(
       <ApplicationNumber number="123456" language="EN" languageProps={languageProps} procedureType="PCT" />
     );
 
     const { getByTestId } = render(<ApplicationNumberWithTheme />);
     const languageElement = getByTestId('epo-language-application-number');
-    expect(languageElement).toHaveAttribute('customizedDate', '31/08/1994');
+    expect(languageElement).toHaveAttribute('data-testDate', '31/08/1994');
+  });
+
+  test('sets title attribute when fullname is defined', () => {
+    const languageProps = { fullname: 'German' };
+    const ApplicationNumberWithTheme = wrappedWithTheme(
+      <ApplicationNumber number="123456" language="EN" languageProps={languageProps} procedureType="PCT" />
+    );
+
+    const { getByTestId } = render(<ApplicationNumberWithTheme />);
+    const languageElement = getByTestId('epo-language-application-number');
+    expect(languageElement).toHaveAttribute('title', 'German');
+  });
+
+  test('do not set title attribute when fullname is not defined', () => {
+    const languageProps = {};
+    const ApplicationNumberWithTheme = wrappedWithTheme(
+      <ApplicationNumber number="123456" language="EN" languageProps={languageProps} procedureType="PCT" />
+    );
+
+    const { getByTestId } = render(<ApplicationNumberWithTheme />);
+    const languageElement = getByTestId('epo-language-application-number');
+    expect(languageElement).not.toHaveAttribute('title', 'German');
   });
 
   Object.assign(navigator, {

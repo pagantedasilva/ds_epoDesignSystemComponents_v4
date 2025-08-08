@@ -16,6 +16,7 @@ import { useStyletron } from '../../../Themes';
 
 import './DFR.scss';
 import { Tooltip } from '../../Tooltip';
+import { ActiveSideCanvas } from '../types';
 
 export default {
   title: 'EPO/HeaderNeutral/Variants',
@@ -39,12 +40,17 @@ export const OnlyExtraUtilitiesButtonUseCase = ({ ...args }: HeaderNeutralProps)
   const [isTOCOpen, setIsTOCOpen] = React.useState(false);
   const [css]: any = useStyletron();
 
+  const [isSearchActive, setIsSearchActive] = React.useState(false);
+  const [isEditFileActive, setIsEditFileActive] = React.useState(false);
+
   const onClickSearch = () => {
     console.log('Click on search active');
+    setIsSearchActive(!isSearchActive);
   };
 
   const onClickEditFile = () => {
     console.log('Click on file edit');
+    setIsEditFileActive(!isEditFileActive);
   };
 
   const extraButtons = [
@@ -52,17 +58,19 @@ export const OnlyExtraUtilitiesButtonUseCase = ({ ...args }: HeaderNeutralProps)
       label: 'Edit',
       icon: 'mode_edit',
       onClickCallback: onClickSearch,
-      type: 'external',
+      type: ActiveSideCanvas.EXTERNAL,
       dataMatomoId: 'search',
       matomoId: 'ds-header-extra-utilities-button-1',
+      isActive: () => isSearchActive
     },
     {
       label: 'Edit outline file',
       icon: 'file_document_edit_outline',
       onClickCallback: onClickEditFile,
-      type: 'external',
+      type: ActiveSideCanvas.EXTERNAL,
       dataMatomoId: 'file document edit outline',
       matomoId: 'ds-header-extra-utilities-button-2',
+      isActive: () => isEditFileActive
     },
   ];
 
@@ -199,8 +207,6 @@ export const OnlyExtraUtilitiesButtonUseCase = ({ ...args }: HeaderNeutralProps)
         {...args}
         productLogo
         productLogoContainer={<MIcon icon="toolbar_position_top" size="var(--epods--icon-medium)" />}
-        appSwitcherTitle="Apps and services"
-        settingsTitle="Settings"
         productName="Digital file repository"
         leftLayoutClassname={css({ width: '50%', display: 'flex' })}
         leftLayout={leftLayout}

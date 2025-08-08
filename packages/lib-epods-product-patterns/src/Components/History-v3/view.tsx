@@ -203,7 +203,7 @@ export const View = memo((props: HistoryProps) => {
                 id="history-header"
                 className={`history-header my-auto ${css({
                   fontWeight: '600 !important',
-                  color: 'var(--epods--color-bluegrey-800) !important',
+                  color: 'var(--epods--history-header-color-text) !important',
                   whiteSpace: 'nowrap',
                 })}`}
               >
@@ -227,7 +227,7 @@ export const View = memo((props: HistoryProps) => {
                       id="history-header"
                       className={`history-header my-auto ${css({
                         fontWeight: '600 !important',
-                        color: 'var(--epods--color-bluegrey-800) !important',
+                        color: 'var(--epods--history-header-color-text) !important',
                       })}`}
                     >
                       Last action:
@@ -327,7 +327,7 @@ export const View = memo((props: HistoryProps) => {
                               className={`history-current-action-label my-auto ${css({
                                 marginBottom: 'auto !important',
                                 fontWeight: '600 !important',
-                                color: 'var(--epods--color-bluegrey-600) !important',
+                                color: 'var(--epods--history-subheader-color-text) !important',
                               })}`}
                             >
                               <span className="mr-s">{`${history.currentAction?.processName} (Selected)`}</span>
@@ -413,7 +413,7 @@ export const View = memo((props: HistoryProps) => {
                                 className={`my-auto ${css({
                                   marginBottom: 'auto !important',
                                   fontWeight: '600 !important',
-                                  color: 'var(--epods--color-bluegrey-600) !important',
+                                  color: 'var(--epods--history-subheader-color-text) !important',
                                 })}`}
                               >
                                 <span className="mr-s">{pastAction.processName}</span>
@@ -471,7 +471,7 @@ export const View = memo((props: HistoryProps) => {
                 className={`history-header mr-m ${css({
                   marginBottom: 'auto !important',
                   fontWeight: '600 !important',
-                  color: 'var(--epods--color-bluegrey-800) !important',
+                  color: 'var(--epods--history-header-color-text) !important',
                 })}`}
               >
                 <span className="mr-s">{historyTitle}</span>

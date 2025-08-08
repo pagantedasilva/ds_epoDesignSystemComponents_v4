@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useContext, useRef } from 'react';
+import React, { useState, useEffect, useContext, useRef, SyntheticEvent } from 'react';
 import { TabsContext } from '.';
 import { Input } from '..';
 import { useStyletron } from 'baseui';
@@ -42,6 +42,7 @@ const TabItem = (props: TabItemProps) => {
     activeItemId,
     phantom,
     className,
+    dropdownStylesOverrides,
   } = tabsContext || {};
 
   const { item, index, isDragging, isDragOverlay, makeTabVisible } = props;
@@ -51,6 +52,7 @@ const TabItem = (props: TabItemProps) => {
   const isTabEditing = currentEditingTab === id;
 
   const [inputTabName, setInputTabName] = useState(item.name);
+  const [callToClose, setCallToClose] = useState<SyntheticEvent | null>(null);
 
   const [css, theme] = useStyletron();
 
@@ -78,7 +80,11 @@ const TabItem = (props: TabItemProps) => {
     return null;
   };
 
-  const handleInputBlur = (e: React.FocusEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+  const handleInputBlur = (
+    e:
+      | React.FocusEvent<HTMLInputElement | HTMLTextAreaElement, Element>
+      | React.KeyboardEvent<HTMLInputElement | HTMLTextAreaElement>
+  ) => {
     const element = (e as React.FocusEvent<HTMLInputElement>).relatedTarget;
     if (
       element &&
@@ -101,10 +107,14 @@ const TabItem = (props: TabItemProps) => {
     setInputTabName(e.target.value);
   };
 
-  const handleInput = (e) => {
-    if (e.key === 'Enter' || e.key === 'Tab') {
+  const handleInput = (e: React.KeyboardEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+    if (e.key === 'Enter') {
       handleInputBlur(e);
     }
+  };
+
+  const handleDropdownInteraction = (e: React.MouseEvent | React.TouchEvent) => {
+    e.stopPropagation();
   };
 
   useEffect(() => {
@@ -150,11 +160,15 @@ const TabItem = (props: TabItemProps) => {
           className={css(
             dropdownButtonContainerStyles(isActive, isTabEditing, disabled, controlsOnDisabledTabs, showOptions)
           )}
-          onClick={(e) => e.stopPropagation()}
+          onMouseDown={handleDropdownInteraction}
+          onTouchStart={handleDropdownInteraction}
+          onClick={handleDropdownInteraction}
+          onKeyDown={(e) => e.shiftKey && e.key === 'Tab' && setCallToClose(e)}
         >
           {showOptions && dropdownOptions && (
             <FloatingDropdownMenu
               items={getProcessedOptions(item, dropdownOptions) as IMenuItem[]}
+              stylesOverrides={dropdownStylesOverrides?.dotMenu}
               buttonComponent={
                 <Button
                   ref={buttonRef}
@@ -164,7 +178,7 @@ const TabItem = (props: TabItemProps) => {
                   theme="tertiary-phantom"
                   className={css(dropdownButtonStyles)}
                   onKeyDown={(e) => {
-                    if (e.key === 'Enter') {
+                    if (e.key === 'Enter' || e.code === 'Space') {
                       e.stopPropagation();
                       e.preventDefault();
                       // Click programatically on the button since something catches the click
@@ -187,7 +201,12 @@ const TabItem = (props: TabItemProps) => {
                 } else if (onDropdownAction) {
                   onDropdownAction(event, id);
                 }
+
+                if (!event.item.subItems) {
+                  setCallToClose(event);
+                }
               }}
+              callToClose={callToClose}
             />
           )}
         </div>

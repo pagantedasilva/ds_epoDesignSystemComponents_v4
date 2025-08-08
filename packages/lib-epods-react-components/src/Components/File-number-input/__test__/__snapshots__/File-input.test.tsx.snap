@@ -1211,7 +1211,7 @@ exports[`File Input w/ Context Menu should match snapshot with contextmenu 1`] =
     aria-haspopup="true"
   >
     <button
-      aria-disabled="true"
+      aria-disabled="false"
       aria-expanded="false"
       aria-label="More actions"
       class="force-square-height-based ml-xs epo_hr epo_hs epo_fd epo_cv epo_cw epo_bz epo_cx epo_cy epo_cz epo_d0 epo_d1 epo_b7 epo_b9 epo_b8 epo_ba epo_cm epo_d2 epo_d3 epo_d4 epo_d5 epo_d6 epo_d7 epo_d8 epo_d9 epo_da epo_db epo_ht epo_hu epo_hv epo_hw epo_dg epo_dh epo_di epo_dj epo_dk epo_dl epo_dm epo_bi epo_dn epo_at epo_au epo_as epo_av epo_dq epo_dr epo_ds epo_dt epo_du epo_c8 epo_dw epo_dx epo_dy epo_dz epo_e0 epo_e1 epo_e2 epo_ay epo_e3 epo_br epo_e4 epo_e5 epo_hx epo_hy epo_hz epo_i0 epo_i1 epo_i2 epo_e8 epo_e9 epo_ea"

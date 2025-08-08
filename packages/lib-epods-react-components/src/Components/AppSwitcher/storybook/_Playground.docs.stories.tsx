@@ -10,7 +10,6 @@ import { examplesJson, infoDescription } from './config/DocsConfig';
 import { ProjectData } from '../types';
 import TestIcon from './test-icon.svg';
 import apps from './pwb-nav-data';
-import { Checkbox } from '../../Checkbox';
 
 export default {
   title: 'EPO/AppSwitcher',
@@ -236,73 +235,94 @@ interface Page {
   readonly subMenu?: Page[] | null;
 }
 
-
-const PUBLIC_URL = '/';
-
-
-// recursive processing of an array of pages/apps with the ability to apply a callback function to each final page
-const traversePages = ({ pages, pageSet, callback, isIpad, icon }) => {
-  pages.forEach((page: Page) => {
-    const { icon: pageIcon, subMenu, links } = page;
-    const { showOnRemote } = links || {};
-    const hasSubMenu = subMenu && subMenu.length;
-
-    if (isIpad && hasSubMenu) return;
-    if (hasSubMenu) {
-      traversePages({
-        pages: subMenu,
-        pageSet,
-        callback,
-        isIpad,
-        icon: pageIcon,
-      });
-    } else if (!hasSubMenu && (!isIpad || showOnRemote)) {
-      callback(page, pageSet, icon);
-    }
-  });
+// new icons for applications see https://git.epo.org/design-system/DS-management/issues/2572
+const appIconMap = {
+  task_management: 'list',
+  dossier_portfolio: 'dossier_portfolio_logo',
+  dfr: 'dfr',
+  seql_verification: 'dna',
+  create_form: 'description',
+  form_editor: 'form_drafter_logo', // new
+  opus: 'OPUS_logo', // new
+  // bulk_actions
+  transfer_of_rights: 'BMCD_logo', // new
+  change_of_representation: 'BMCD_logo', // new
+  manage_client_data: 'BMCD_logo', // new
+  // formalities
+  formalities_epup: 'formalities_officer_fill', // new
+  formalities_pctro: 'formalities_officer_fill', // new
+  formalities_pctipea: 'formalities_officer_fill', // new
+  dqa_workload_admin: 'sampling_pool', // new
+  workload_admin: 'group_filled', // new
 };
 
-const ModeSwitcher = ({ setIsIpad, isIpad }) => (
-  <Checkbox className="ml-l mt-m" checked={isIpad} onChange={() => setIsIpad(!isIpad)}>
-    IPAD Mode
-  </Checkbox>
-);
+const mapAppSwitcherData = (data) => {
+  let idCounter = 1; // To ensure unique IDs
+
+  const extractUrl = (links) => {
+    if (!links) return null; // Handle null case
+    if (links.showOnRemote && links.remoteLink?.url)
+      return {
+        url: links.remoteLink.url,
+        useExternalNavigation: !links.remoteLink?.isExternal,
+      };
+    return {
+      url: links.defaultLink?.url,
+      useExternalNavigation: !links.defaultLink?.isExternal,
+    };
+  };
+
+  const mappedProjects = data.flatMap((item) => {
+    if (item.subMenu?.length) {
+      // Only map the submenu items, excluding the parent
+      return item.subMenu.map((sub) => ({
+        key: sub.id,
+        id: idCounter++,
+        label: sub.label,
+        icon: appIconMap[sub.id] || sub.icon || item.icon || '', // Inherit parent icon if missing
+        url: extractUrl(sub.links)?.url ?? '',
+        useExternalNavigation: extractUrl(sub.links)?.useExternalNavigation,
+        iconSource: sub.icon || item.icon ? 'ICON' : 'SVG',
+      }));
+    }
+
+    return [
+      {
+        key: item.id,
+        id: idCounter++,
+        label: item.label,
+        icon: appIconMap[item.id] || item.icon || '',
+        url: extractUrl(item.links)?.url ?? '',
+        useExternalNavigation: extractUrl(item.links)?.useExternalNavigation,
+        iconSource: item.icon ? 'ICON' : 'SVG',
+      },
+    ];
+  });
+
+  return mappedProjects;
+};
 
 export const PWBAppSwitcherWrapper = ({ pages = apps, ...rest }) => {
   const [openDrawer, setOpenDrawer] = useState(false);
-  const [isIpad, setIsIpad] = useState(false);
   const spanRef = React.useRef(null);
 
-  const pageSet = new Set<ProjectData>();
-  const addPageToSet = (page, pageSet, groupIcon) => {
-    const { id, links, label, icon } = page;
-    const { defaultLink, remoteLink } = links || {};
-    const remoteLinkData = remoteLink && remoteLink.url ? remoteLink : defaultLink;
-    const linkData = isIpad ? remoteLinkData : defaultLink;
-    const { url } = linkData || {};
-
-    pageSet.add({
-      id: id,
-      label: label,
-      icon: icon || groupIcon,
-      iconSource: 'ICON',
-      url,
-    });
-  };
-
-  traversePages({ pages, pageSet, callback: addPageToSet, isIpad, icon: null });
+  const projects: ProjectData[] = mapAppSwitcherData(pages);
 
   const onUserStateChange = (newUserData) => {
     console.log(newUserData);
   };
 
-  // event handlers 
+  // event handlers
   const handleOnClick = (event, id: string) => {
     console.log('handleOnClick: ', { id, event });
+    const isInternalApp = projects.filter((app) => String(app.id) === id)?.[0]?.useExternalNavigation;
+    if (isInternalApp) {
+      console.log('The internal link is clicked');
+    }
   };
 
   const handleOnKeyDown = (event, id: string) => {
-      console.log('handleOnKeyDown: ', { id, event });
+    console.log('handleOnKeyDown: ', { id, event });
   };
 
   const handleOnTouchStart = (event: any, id: string) => {
@@ -320,7 +340,6 @@ export const PWBAppSwitcherWrapper = ({ pages = apps, ...rest }) => {
       <Button className="mr-l ml-l" onClick={() => setOpenDrawer(true)}>
         Open AppSwitcher popover
       </Button>
-      <ModeSwitcher setIsIpad={setIsIpad} isIpad={isIpad} />
       <Drawer
         noLateralMargins
         mountNode={spanRef?.current || undefined}
@@ -350,13 +369,13 @@ export const PWBAppSwitcherWrapper = ({ pages = apps, ...rest }) => {
       >
         <AppSwitcher
           onStateChange={(newUserData) => onUserStateChange(newUserData)}
-          applications={[...pageSet]}
+          applications={projects}
           eventHandlers={eventHandlers}
           {...rest}
+          dragOverlayZIndex={1142}
         />
       </Drawer>
       <div ref={spanRef}></div>
     </>
   );
 };
-

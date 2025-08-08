@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { ReactElement, useEffect, useRef, useState } from 'react';
 import { Column } from '../../Column';
 import { DataTable } from '../../Data-table';
 
@@ -6,7 +6,10 @@ import { Verified } from '@epo/epods-svg-icons/lib/Icons/Verified';
 import { Primary } from '@storybook/addon-docs';
 import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
 import { Input } from '../../Input';
-import { data } from './Data';
+import { data as svgData } from './Data';
+import ligature_list from '../utils/ligature_list';
+import { MIcon } from '..';
+
 export default {
   title: 'Basics/Iconography/Icons',
   component: Verified,
@@ -24,13 +27,13 @@ export default {
 
 export const Example = () => {
   const [items, setItems] = useState<any>([]);
-  const [selectedRows, setSelectedRows] = useState(null);
+  const [_, setSelectedRows] = useState(null);
   const [globalFilter, setGlobalFilter] = useState<any>(null);
   const toast = useRef<any>(null);
   const dt = useRef<any>(null);
 
   useEffect(() => {
-    setItems(data);
+    setItems(updateWithBase64Icons(svgData));
   }, []);
 
   const header = (
@@ -73,7 +76,19 @@ export const Example = () => {
     return <code>{value.data.description}</code>;
   };
 
-  const placeholder = 'Placeholder';
+  const iconBodyV2Template = (value) => {
+    const ligature = value.data.ligature.split(',')?.[0];
+    return <MIcon icon={ligature} size="medium" />;
+  };
+
+  const iconBodyV3Template = (value) => {
+    const ligature = value.data.ligature.split(',')?.[0];
+    return (
+      <span className="set-v3">
+        <MIcon icon={ligature} size="medium" />
+      </span>
+    );
+  };
 
   return (
     <DataTable
@@ -82,24 +97,44 @@ export const Example = () => {
       value={items}
       header={header}
       globalFilter={globalFilter}
-      rows={25}
+      rows={50}
       emptyMessage="No records found."
       onSelectionChange={(e: any) => setSelectedRows(e.value)}
       reorderableColumns
       paginator
       onRowReorder={onRowReorder}
       onColReorder={onColReorder}
-      paginatorTemplate="Label"
+      paginatorTemplate="ItemsLabel"
     >
       <Column
         field="tag"
-        header="Icon"
+        header="SVG Icon"
         body={tagBodyTemplate}
         sortable
         filterMatchMode="contains"
         filterField="data.tag"
         sortField="data.tag"
-        style={{ width: '100px' }}
+        style={{ width: '80px' }}
+      />
+      <Column
+        field="v2"
+        header="V2 Icon"
+        body={iconBodyV2Template}
+        sortable
+        filterMatchMode="contains"
+        filterField="data.ligature"
+        sortField="data.ligature"
+        style={{ width: '80px' }}
+      />
+      <Column
+        field="v3"
+        header="V3 Icon"
+        body={iconBodyV3Template}
+        sortable
+        filterMatchMode="contains"
+        filterField="data.ligature"
+        sortField="data.ligature"
+        style={{ width: '80px' }}
       />
       <Column
         field="ligature"
@@ -132,4 +167,28 @@ export const Example = () => {
       />
     </DataTable>
   );
+};
+
+type TIconData = {
+  data: {
+    title: string;
+    text: string;
+    tag: ReactElement | string;
+    ligature: string;
+    description: string;
+  };
+};
+
+const template = (ligature): TIconData => ({
+  data: { title: ligature, text: '-', tag: '-', ligature, description: `<MIcon icon='${ligature}'/>` },
+});
+
+const updateWithBase64Icons = (svgData: TIconData[]) => {
+  const svgDistinctLigatures = svgData.flatMap((icon) => icon.data.ligature.split(', '));
+  return ligature_list.reduce((acc: TIconData[], l: string) => {
+    if (!svgDistinctLigatures.includes(l)) {
+      acc.push(template(l));
+    }
+    return acc;
+  }, svgData);
 };

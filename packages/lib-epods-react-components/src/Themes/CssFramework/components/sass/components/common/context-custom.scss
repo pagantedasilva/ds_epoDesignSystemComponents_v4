@@ -1,3 +1,4 @@
+@import '../../../../abstracts/iconography/variables';
 [data-epo='epo-contextmenu-#{$version}'],
 :root ::part(epo-contextmenu-#{$version}),
 [data-epo='epo-contextmenu-item-#{$version}'],
@@ -127,7 +128,9 @@
   display: inline-block;
   position: absolute;
   right: 0.7rem;
-  font-family: 'EPO-DS-Custom-Icon-Font-V2';
+  font-family:
+    #{$epods-icon-font-family},
+    #{$icomoon-font-family};
   content: 'navigate_next';
 }
 

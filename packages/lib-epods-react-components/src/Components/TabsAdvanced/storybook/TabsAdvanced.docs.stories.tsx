@@ -151,11 +151,15 @@ export const PlaygroundLite = (args: any) => {
   const dropdownOptions = args.dropdownOptions;
   const contextMenuOptions = args.contextMenuOptions;
 
-  const swapElements = (index1: number, index2: number) => {
-    let newTabs = Array.from(tabs);
-    let temp = newTabs[index1];
-    newTabs[index1] = newTabs[index2];
-    newTabs[index2] = temp;
+  const moveElement = (fromIndex: number, toIndex: number) => {
+    const newTabs = Array.from(tabs);
+
+    // Remove from its current position
+    const [movedElement] = newTabs.splice(fromIndex, 1);
+
+    // Place it in a new position
+    newTabs.splice(toIndex, 0, movedElement);
+
     setTabs(newTabs);
   };
 
@@ -233,7 +237,7 @@ export const PlaygroundLite = (args: any) => {
         allowCreate={args.allowCreate}
         allowEdit={args.allowEdit}
         allowDnd={args.allowDnd}
-        swapSession={swapElements}
+        swapSession={moveElement}
         dropdownOptions={dropdownOptions}
         contextMenuOptions={contextMenuOptions}
         onDropdownAction={handleAction}

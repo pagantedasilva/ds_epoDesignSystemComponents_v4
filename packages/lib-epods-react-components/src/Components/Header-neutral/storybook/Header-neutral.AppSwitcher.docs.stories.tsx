@@ -1,15 +1,16 @@
-import { ArgsTable, Primary, PRIMARY_STORY } from '@storybook/addon-docs';
+import { ArgsTable, Primary, PRIMARY_STORY } from '@storybook/addon-docs/blocks';
 import React from 'react';
-import { HeaderNeutral, HeaderNeutralProps } from '..';
+import { HeaderNeutral, ProjectData } from '..';
 import { Decorator } from '../../../Utilities/Storybook/DocsDecorator';
 import { argTypes } from './config/argTypes';
 import { examplesJson, infoDescription } from './config/DocsConfig';
 import TestIcon from '../../AppSwitcher/storybook/test-icon.svg';
+import { AppSwitcher } from '../..';
+import { ActiveSideCanvas } from '../types';
 
 export default {
   title: 'EPO/HeaderNeutral/Variants',
   component: HeaderNeutral,
-  // argTypes: argTypes,
   args: {
     story: 'prod',
   },
@@ -22,8 +23,8 @@ export default {
   },
 };
 
-export const AppSwitcherCustomApps = () => {
-  const projects: ProjectData[] = [
+const AppSwitcherContainer = () => {
+  const applications: ProjectData[] = [
     {
       id: 1,
       label: 'Ansera',
@@ -81,39 +82,11 @@ export const AppSwitcherCustomApps = () => {
       iconSource: 'ICON',
     },
     {
-      id: 9,
-      label: 'CKT',
-      icon: `CKTLogo`,
-      url: 'https://ckt.internal.epo.org/dashboard/index.htm',
-      iconSource: 'SVG',
-    },
-    {
-      id: 10,
-      label: 'Service desk',
-      icon: `EPOServicePortalLogo`,
-      url: 'https://epoprod.service-now.com/sp',
-      iconSource: 'SVG',
-    },
-    {
-      id: 11,
-      label: 'Smart way 2',
-      icon: `Smartway2Logo`,
-      url: 'https://epo.smartway2book.com/scheduler.aspx',
-      iconSource: 'SVG',
-    },
-    {
-      id: 12,
-      label: 'Success Factors',
-      icon: `SuccesFactorsLogo`,
-      url: 'https://performancemanager5.successfactors.eu/saml2/Login?company=EPO&RelayState=/login%3Fcompany%3DEPO',
-      iconSource: 'SVG',
-    },
-    {
       id: 13,
-      label: 'EPyQUE',
-      icon: `EPyQUELogo`,
-      url: 'https://epyque.internal.epo.org/epyque/hub/',
-      iconSource: 'SVG',
+      label: 'App With Unknown Icon Source',
+      icon: `UnknownIcon`,
+      url: '',
+      iconSource: 'ICON',
     },
     {
       id: 14,
@@ -127,13 +100,55 @@ export const AppSwitcherCustomApps = () => {
   const SVG_ICONS: Record<string, string> = {
     TestIcon: TestIcon,
   };
+
+  // event handlers
+  const handleOnClick = (event, id: string) => {
+    console.log('handleOnClick: ', { id, event });
+  };
+
+  const handleOnKeyDown = (event, id: string) => {
+    console.log('handleOnKeyDown: ', { id, event });
+  };
+
+  const handleOnTouchStart = (event: any, id: string) => {
+    console.log('handleOnTouchStart: ', { id, event });
+  };
+
+  const eventHandlers = {
+    onClick: handleOnClick,
+    onTouchStart: handleOnTouchStart,
+    onKeyDown: handleOnKeyDown,
+  };
+
+  return (
+    <AppSwitcher
+      applications={applications}
+      iconography={SVG_ICONS}
+      eventHandlers={eventHandlers}
+      onStateChange={(newUserData) => {
+        console.log(newUserData);
+      }}
+      dragOverlayZIndex={1142}
+    />
+  );
+};
+
+export const AppSwitcherCustomApps = () => {
   return (
     <HeaderNeutral
-      enableAppSwitcher={true}
       productName="Product Name"
-      appSwitcherApplications={projects}
-      appSwitcherIconography={SVG_ICONS}
-      appSwitcherTitle="Apps and services"
+      utilityConfigProps={{
+        [ActiveSideCanvas.APP_SWITCHER]: {
+          buttonProps: {
+            isEnabled: true,
+            tooltip: { open: 'close app switcher', close: 'open app switcher' },
+            dataProjectMatomoId: 'click-appSwitcher-project'
+          },
+          sideCanvasProps: {
+            container: AppSwitcherContainer,
+          }
+        }
+      }}
     />
   );
 };

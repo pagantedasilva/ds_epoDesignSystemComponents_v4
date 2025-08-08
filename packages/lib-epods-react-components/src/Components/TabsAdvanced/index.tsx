@@ -27,6 +27,10 @@ const defaultContextValue: ITabsContextTypeExtended = {
   setCurrentEditingTab: () => {},
   isDragging: false,
   setIsDragging: () => {},
+  dropdownStylesOverrides: {
+    contextMenu: {},
+    dotMenu: {},
+  },
 };
 
 export const TabsContext = createContext<ITabsContextTypeExtended>(defaultContextValue);

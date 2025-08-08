@@ -216,6 +216,10 @@ export interface ISharedOwnProps {
    * can be using use this neutral Dropdown-button component
    */
   testId?: string;
+  /**
+   * Prevents the click event from bubbling up the component tree when set to true
+   */
+  stopPropagation?: boolean;
 }
 
 // External libraries props shared between smart and dummy

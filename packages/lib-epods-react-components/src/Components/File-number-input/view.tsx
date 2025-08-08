@@ -85,7 +85,8 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 
   const initialDossiers = dossiers;
   const [isListOpen, setIsListOpen] = useState(false);
-  const [isInputFocused, setInputFocused] = useState(false);
+  // TODO: Revisit the logic here
+  const [isInputFocused] = useState(false);
   const [inputValue, setInputValue] = useState(defaultValue);
   /**
    * Necessary for bold string

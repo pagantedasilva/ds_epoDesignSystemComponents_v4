@@ -6,20 +6,20 @@ import { useStyletron } from '../../../Themes';
 import { headerRootStyles } from '../styles';
 import { IDummyProps } from '../types';
 
-const HeaderContainer = (props: IDummyProps) => {
-  const { className, children, backgroundColor, zIndex, size = 'default', ...rest } = props;
+const HeaderContainer = React.forwardRef((props: IDummyProps, ref: any) => {
+  const { className, children, zIndex, size = 'default' } = props;
   const [css]: any = useStyletron();
 
-  let cssClass = css(headerRootStyles({ backgroundColor, zIndex, size }));
+  let cssClass = css(headerRootStyles({ zIndex, size }));
   if (className) {
-    cssClass = css(headerRootStyles({ backgroundColor, zIndex, size })) + ' ' + className;
+    cssClass = css(headerRootStyles({ zIndex, size })) + ' ' + className;
   }
 
   return (
-    <header data-epo={`epo-header-neutral-${meta.version}`} className={cssClass} {...rest}>
+    <header data-epo={`epo-header-neutral-${meta.version}`} className={cssClass} data-testid="header-container" ref={ref}>
       {children}
     </header>
   );
-};
+});
 
 export default HeaderContainer;
