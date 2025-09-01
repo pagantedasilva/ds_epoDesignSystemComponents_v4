@@ -4,9 +4,9 @@ For the release of the Design system (DS) v4, we tried to make the transition as
 
 In this document you will find a list of components that have changes within them moving into v4. Note that most of the components do not have visible changes for the DS users so there will not be listed here. Changes in this document will be divided in tree categories **PROPS_CLENUP**, **PROPS_UPDATED**, **BREAKING_CHANGES**.
 
-> * **PROPS_CLEANUP**: Props have been minorly modified, either some unused/legacy props have been remvoed or some typos within the props have been corrected.
-> * **PROPS_ADDED**: Props have been added to include new features of behaviours on the component.
-> * **BREAKING_CHANGES**: There have been major changes within the component that will most likley prevent a transparent migration and some update will be needed. _This case is mainly for PrimeReact components_.
+> - **PROPS_CLEANUP**: Props have been minorly modified, either some unused/legacy props have been remvoed or some typos within the props have been corrected.
+> - **PROPS_ADDED**: Props have been added to include new features of behaviours on the component.
+> - **BREAKING_CHANGES**: There have been major changes within the component that will most likley prevent a transparent migration and some update will be needed. _This case is mainly for PrimeReact components_.
 
 ## Breadcrumbs `PROPS_CLEANUP`
 
@@ -14,25 +14,25 @@ Removal of legacy prop `rootref` that was no longer used. To access the **ref** 
 
 ### Prop updates
 
-|Name|Comment|
-|----|-------|
+| Name    | Comment                  |
+| ------- | ------------------------ |
 | rootref | Property removed, unused |
 
 ## Button `PROPS_CLEANUP`
 
 Removal of legacy props no longer used. Deprecation of props with typos and addition of same props with correct names.
 
->[!NOTE]
+> [!NOTE]
 > Deprecated properties will be removed in the next version of DS, please use their new counterparts
 
 ### Prop updates
 
-|Name|Comment|
-|----|-------|
-| text | Property deprecated, use `children` instead |
-| parentTheme | Property removed, unused |
-| groupPosition | Property removed, unused |
-| key | Property removed, unused |
+| Name             | Comment                                         |
+| ---------------- | ----------------------------------------------- |
+| text             | Property deprecated, use `children` instead     |
+| parentTheme      | Property removed, unused                        |
+| groupPosition    | Property removed, unused                        |
+| key              | Property removed, unused                        |
 | buttongroupShape | Internal property renamed to `buttonGroupShape` |
 
 ## Button-group `PROPS_CLEANUP`
@@ -41,8 +41,8 @@ Removal of legacy prop `viewref` that was no longer used. To access the **ref** 
 
 ### Prop updates
 
-|Name|Comment|
-|----|-------|
+| Name    | Comment                  |
+| ------- | ------------------------ |
 | viewref | Property removed, unused |
 
 ## Checkbox `PROPS_ADDED`
@@ -51,8 +51,8 @@ New prop added `labelClassName` that allows the injection of **className** into 
 
 ### Prop updates
 
-|Name|Comment|
-|----|-------|
+| Name           | Comment                                               |
+| -------------- | ----------------------------------------------------- |
 | labelClassName | [NEW] Injects `className` prop to the label HTML item |
 
 ## Data-table `BREAKING_CHANGES`
@@ -81,23 +81,23 @@ Now the component comes with more filtering options out of the box. Moreover, it
 
 ### Prop updates
 
-|Name|Comment|
-|----|-------|
-| stripped | Property removed, use `stripedRows` instead |
-| bordered | Property removed, use `showGridlines` instead  |
+| Name                    | Comment                                                                                          |
+| ----------------------- | ------------------------------------------------------------------------------------------------ |
+| stripped                | Property removed, use `stripedRows` instead                                                      |
+| bordered                | Property removed, use `showGridlines` instead                                                    |
 | verticalHeaderAlignment | Property removed, use available styling props and options (e.g. `headerStyle`, `bodyStyle`, ...) |
-| verticalCellAligment | Property removed, use available styling props and options (e.g. `headerStyle`, `bodyStyle`, ...) |
-| hideColumns | Property removed |
-| fixedPaginator | Property removed |
+| verticalCellAligment    | Property removed, use available styling props and options (e.g. `headerStyle`, `bodyStyle`, ...) |
+| hideColumns             | Property removed                                                                                 |
+| fixedPaginator          | Property removed                                                                                 |
 
 ## Known issues
 
 Here you will find a list of known issues with the DataTable component. You will find links attached to the official PrimeReact's GitHub board if an issue is already open.
 
-* [DataTable: Layout breaks on column resize when using features ColGroup and FlexScroll and ColResize at once](https://github.com/primefaces/primereact/issues/2723)
-* [DataTable: Local State Storage Overridden](https://github.com/primefaces/primereact/issues/5159): Setting up a DataTable with stateStorage="local" does write the state as the user is interacting with it, but upon reload of the page, the state is reset.
-* [DataTable with VirtualScroller: layout bug](https://github.com/primefaces/primereact/issues/4413): When DataTable with VirtualScroller is used in container that uses calculated height i.e.: calc(100vh-20px), when you decrease viewport size and scroll, then the current height of DataTable persists when the viewport is extended again until page refresh.
-* [DataTable: seems to re-render all the rows on select all, even with the pagination](https://github.com/primefaces/primereact/issues/2979): Performance issues with multiple selection and large amounts of data.
+- [DataTable: Layout breaks on column resize when using features ColGroup and FlexScroll and ColResize at once](https://github.com/primefaces/primereact/issues/2723)
+- [DataTable: Local State Storage Overridden](https://github.com/primefaces/primereact/issues/5159): Setting up a DataTable with stateStorage="local" does write the state as the user is interacting with it, but upon reload of the page, the state is reset.
+- [DataTable with VirtualScroller: layout bug](https://github.com/primefaces/primereact/issues/4413): When DataTable with VirtualScroller is used in container that uses calculated height i.e.: calc(100vh-20px), when you decrease viewport size and scroll, then the current height of DataTable persists when the viewport is extended again until page refresh.
+- [DataTable: seems to re-render all the rows on select all, even with the pagination](https://github.com/primefaces/primereact/issues/2979): Performance issues with multiple selection and large amounts of data.
 
 ## Data-tree `BREAKING_CHANGES`
 
@@ -109,14 +109,14 @@ For latest up to date documentation about the use of the tree please check [Prim
 
 ### Prop updates
 
-|Name|Comment|
-|----|-------|
-| stripped | Property removed, use `stripedRows` instead |
-| bordered | Property removed, use `showGridlines` instead  |
+| Name                    | Comment                                                                                          |
+| ----------------------- | ------------------------------------------------------------------------------------------------ |
+| stripped                | Property removed, use `stripedRows` instead                                                      |
+| bordered                | Property removed, use `showGridlines` instead                                                    |
 | verticalHeaderAlignment | Property removed, use available styling props and options (e.g. `headerStyle`, `bodyStyle`, ...) |
-| verticalCellAligment | Property removed, use available styling props and options (e.g. `headerStyle`, `bodyStyle`, ...) |
-| hideColumns | Property removed |
-| fixedPaginator | Property removed |
+| verticalCellAligment    | Property removed, use available styling props and options (e.g. `headerStyle`, `bodyStyle`, ...) |
+| hideColumns             | Property removed                                                                                 |
+| fixedPaginator          | Property removed                                                                                 |
 
 ## Datepicker `PROPS_ADDED`
 
@@ -124,10 +124,10 @@ Props `warning` and `password` have been added to allow for further customizatio
 
 ### Prop updates
 
-|Name|Comment|
-|----|-------|
-| warning | Added `warning` prop to match other form components within DS |
-| password | Added `password` to allow this type of input setting on the Datepicker  |
+| Name     | Comment                                                                |
+| -------- | ---------------------------------------------------------------------- |
+| warning  | Added `warning` prop to match other form components within DS          |
+| password | Added `password` to allow this type of input setting on the Datepicker |
 
 ## Dossier-input `PROPS_ADDED`
 
@@ -135,10 +135,10 @@ Some props have been added to allow for more control of DossierInput events.
 
 ### Prop updates
 
-|Name|Comment|
-|----|-------|
+| Name                    | Comment                                                                          |
+| ----------------------- | -------------------------------------------------------------------------------- |
 | onChangeDisplayCheckbox | Added `onChangeDisplayCheckbox` prop triggers a callback when firstUsage is true |
-| onInputChange | Added `onInputChange` prop triggers a callback called when input is changed  |
+| onInputChange           | Added `onInputChange` prop triggers a callback called when input is changed      |
 
 ## Drawer `PROPS_ADDED`
 
@@ -146,9 +146,40 @@ As part of our migration to v4, we have added the `focusLock` prop to the Drawer
 
 ### Prop updates
 
-|Name|Comment|
-|----|-------|
+| Name      | Comment                                                         |
+| --------- | --------------------------------------------------------------- |
 | focusLock | Added `focusLock` prop to allow focus to move out of the drawer |
+
+## HeaderNeutral `PROPS_CLEANUP`
+
+Removal of legacy props no longer used. Deprecation of props with typos and addition of same props with correct names.
+
+### Prop updates
+
+| Name                                  | Comment                                                    |
+| ------------------------------------- | ---------------------------------------------------------- |
+| backgroundColor                       | Property removed                                           |
+| sidebarToggleClassName                | Property updated, use `sidebarIconToggleClassName` instead |
+| sidebarState                          | Property updated, use `sidebarIsOpen` instead              |
+| enableAppSwitcher                     | Property removed, use `IUtilityButtonProps ` instead       |
+| onClickEnableAppSwitcher              | Property removed, use `IUtilityButtonProps ` instead       |
+| enableSettings                        | Property removed, use `IUtilityButtonProps ` instead       |
+| onClickEnableSettings                 | Property removed, use `IUtilityButtonProps ` instead       |
+| enableHelp                            | Property removed, use `IUtilityButtonProps ` instead       |
+| onClickEnableHelp                     | Property removed, use `IUtilityButtonProps ` instead       |
+| enable2ndWindow                       | Property removed, use `IUtilityButtonProps ` instead       |
+| onClickEnable2ndWindow                | Property removed, use `IUtilityButtonProps ` instead       |
+| isAppSwitcherDraggable                | Property removed                                           |
+| appSwitcherApplications               | Property removed                                           |
+| appSwitcherLocalStorageKey            | Property removed                                           |
+| appSwitcherIconography                | Property removed                                           |
+| appSwitcherHasLocalStoragePersistency | Property removed                                           |
+| onUserStateChange                     | Property removed                                           |
+| settingsTitle                         | Property removed, use `IUtilityButtonProps ` instead       |
+| settingsContainer                     | Property removed, use `IUtilityButtonProps ` instead       |
+| helpTitle                             | Property removed, use `IUtilityButtonProps ` instead       |
+| helpContainer                         | Property removed, use `IUtilityButtonProps ` instead       |
+| appSwitcherTitle                      | Property removed, use `IUtilityButtonProps ` instead       |
 
 ## Paginator `BREAKING_CHANGES`
 
@@ -159,14 +190,14 @@ One change, is the removal of custom props no longer needed. These props were ad
 For latest up to date documentation about the use of the tree please check [PrimeReact's official documentation](https://primereact.org/paginator/).
 
 ## Steps (Stepper) `BREAKING_CHANGES`
-  
+
 One of the highlights of DSv4 is the update of PrimeReact components from v6 to v10. While this change brings new features and a lot of improvements, it also brings some changes for the Steps component previusly called Stepper.
-  
+
 In this section we will highlight some features that come with this update. It is important to note that we slimmed down our interference with the native component. To know all the things the Steps has to offer, it is highly encouraged to check [PrimeReact's official documentation](https://primereact.org/datatable/).
 
 ### Main highlight
 
-* **Templates:** new feature that allows to add icons in the steps without changing any CSS.
+- **Templates:** new feature that allows to add icons in the steps without changing any CSS.
 
 ### Prop updates
 
@@ -175,17 +206,17 @@ On v3 Stepper component there is a property that manages all the different varia
 
 On the v4 component, we have splited those variants by combining three different properties:
 
-|Name|Comment|Values|
-|----|-------|-------|
-| variant | Shows different layouts for the steps | `'circle', 'square', 'circle-number', 'square-number'` |
-| size | Defines the size of the step  | `'default', 'large` |
-| placement | Justify the Steps component | `'left', 'center'` |
+| Name      | Comment                               | Values                                                 |
+| --------- | ------------------------------------- | ------------------------------------------------------ |
+| variant   | Shows different layouts for the steps | `'circle', 'square', 'circle-number', 'square-number'` |
+| size      | Defines the size of the step          | `'default', 'large`                                    |
+| placement | Justify the Steps component           | `'left', 'center'`                                     |
 
 ### Known issues
 
 Here you will find a list of known issues with the Steps component.
 
-* When using templates, arrow keys are not working for focusing previous/next
+- When using templates, arrow keys are not working for focusing previous/next
 
 ## Treeview `PROPS_CLEANUP`
 
@@ -193,13 +224,13 @@ Fixed casing on `setsize` and `posinset`.
 
 ### Prop updates
 
-|Name|Comment|Values|
-|----|-------|-------|
-| setsize | Property corrected, use `setSize` |
+| Name     | Comment                            | Values |
+| -------- | ---------------------------------- | ------ |
+| setsize  | Property corrected, use `setSize`  |
 | posinset | Property corrected, use `posInSet` |
 
 ## Upload `BREAKING_CHANGES`
 
 One of the highlights of DSv4 is the update of PrimeReact components from v6 to v10. While this change brings new features and a lot of improvements, it also brings some changes for the Upload.
-  
+
 In this section we will highlight some features that come with this update. It is important to note that we slimmed down our interference with the native component. To know all the things the Upload has to offer, it is highly encouraged to check [PrimeReact's official documentation](https://primereact.org/fileupload/).

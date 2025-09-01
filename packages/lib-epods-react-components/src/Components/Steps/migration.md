@@ -25,40 +25,6 @@ On the v4 component, we have splited those variants by combining three different
 | size      | Defines the size of the step          | `'default', 'large`                                    |
 | placement | Justify the Steps component           | `'left', 'center'`                                     |
 
-## Header-neutral `PROPS_CLEANUP`
-
-Removal of legacy props no longer used. Deprecation of props with typos and addition of same props with correct names.
-
-> [!NOTE]
-> Deprecated properties will be removed in the next version of DS, please use their new counterparts
-
-### Prop updates
-
-| Name                                  | Comment                                                    |
-| ------------------------------------- | ---------------------------------------------------------- |
-| backgroundColor                       | Property removed                                           |
-| sidebarToggleClassName                | Property updated, use `sidebarIconToggleClassName` instead |
-| sidebarState                          | Property updated, use `sidebarIsOpen` instead              |
-| enableAppSwitcher                     | Property removed, use `IUtilityButtonProps ` instead       |
-| onClickEnableAppSwitcher              | Property removed, use `IUtilityButtonProps ` instead       |
-| enableSettings                        | Property removed, use `IUtilityButtonProps ` instead       |
-| onClickEnableSettings                 | Property removed, use `IUtilityButtonProps ` instead       |
-| enableHelp                            | Property removed, use `IUtilityButtonProps ` instead       |
-| onClickEnableHelp                     | Property removed, use `IUtilityButtonProps ` instead       |
-| enable2ndWindow                       | Property removed, use `IUtilityButtonProps ` instead       |
-| onClickEnable2ndWindow                | Property removed, use `IUtilityButtonProps ` instead       |
-| isAppSwitcherDraggable                | Property removed                                           |
-| appSwitcherApplications               | Property removed                                           |
-| appSwitcherLocalStorageKey            | Property removed                                           |
-| appSwitcherIconography                | Property removed                                           |
-| appSwitcherHasLocalStoragePersistency | Property removed                                           |
-| onUserStateChange                     | Property removed                                           |
-| settingsTitle                         | Property removed, use `IUtilityButtonProps ` instead       |
-| settingsContainer                     | Property removed, use `IUtilityButtonProps ` instead       |
-| helpTitle                             | Property removed, use `IUtilityButtonProps ` instead       |
-| helpContainer                         | Property removed, use `IUtilityButtonProps ` instead       |
-| appSwitcherTitle                      | Property removed, use `IUtilityButtonProps ` instead       |
-
 ## Known issues
 
 Here you will find a list of known issues with the Steps component.
