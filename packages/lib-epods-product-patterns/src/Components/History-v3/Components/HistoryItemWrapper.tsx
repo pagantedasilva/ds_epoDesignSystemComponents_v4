@@ -88,7 +88,7 @@ export const Name: StyletronComponent<any, any> = styled('span', {
   marginBottom: 'auto',
 });
 
-export const VerticalLineContainer = styled('div', ({ $isBlue }: any) => ({
+export const VerticalLineContainer = styled<'div', { $isBlue?: boolean }>('div', ({ $isBlue }) => ({
   position: 'relative',
   paddingLeft: '14px',
   marginLeft: '8px',

@@ -1,7 +1,6 @@
 import React from 'react';
-import { FloatingDropdownMenu, FloatingContextMenu } from '../index';
+import { FloatingContextMenu } from '../index';
 import { useStyletron } from 'styletron-react';
-import { Button } from '../../Button';
 import { useContextMenu } from '../../Contextmenu';
 import { generateNestedList, exampleContentGenerator, SliderControls, cardClass } from './utils/StorybookUtils';
 
@@ -61,7 +60,6 @@ export const ContextMenu = () => {
         <FloatingContextMenu
           items={items}
           onClick={(selectedItem) => {
-            alert('element Clicked');
             console.log('selectedItem', selectedItem);
           }}
           menuProps={menuProps}

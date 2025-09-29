@@ -1,8 +1,8 @@
 import { borderRadius, borderWidth, paddingSize, marginSize, borderColor } from '../../Utilities/utils/Theming';
 import { IDummyProps, TSize, TTheme } from './types';
-import { Theme } from '../../Themes/themeProvider/ThemeProvider';
 import { focusRing } from '../..//Themes/base/focusRing';
-import { StyleObject } from 'styletron-standard';
+import { StyleObject } from 'styletron-react';
+import { ConfigurationOverride } from 'baseui/helpers/overrides';
 
 const backgroundColors: { [key: string]: string } = {
   indigo: 'var(--epods--color-bg-tag-indigo)',
@@ -109,7 +109,11 @@ export const tagOutlinedStyles = (props: IDummyProps): StyleObject => {
   };
 };
 
-export const tagActionStyles = (props: IDummyProps, $isFocused: boolean, size: keyof typeof TSize): StyleObject => {
+export const tagActionStyles = (
+  props: IDummyProps,
+  $isFocused: boolean,
+  size: keyof typeof TSize
+): ConfigurationOverride => {
   const { theme } = props; // theme variants
 
   const BG = {

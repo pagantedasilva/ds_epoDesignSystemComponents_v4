@@ -1,3 +1,5 @@
+import { OverrideObject } from 'baseui/helpers/overrides';
+import { PhoneInputOverrides } from 'baseui/phone-input/types';
 import React from 'react';
 import meta from '../../meta-data.json';
 import { getBaseCustomProps, getFormCustomProps } from '../../Utilities/types/SharedProps';
@@ -11,6 +13,7 @@ import {
   valueContainerInputBadge,
   valueContainerPaddingStyles,
 } from '../Dropdown/styles';
+
 import { MIcon } from '../Icon';
 import { dropdownStatusStyle, rootStyle, singleValueSizesStyle } from './styles';
 
@@ -22,7 +25,7 @@ export const overrides = (
   css: any,
   ref: any,
   selectRef: any
-) => {
+): PhoneInputOverrides & { [key in string]: OverrideObject } => {
   const HTMLAttrs = getHTMLAttributes(props);
 
   return {

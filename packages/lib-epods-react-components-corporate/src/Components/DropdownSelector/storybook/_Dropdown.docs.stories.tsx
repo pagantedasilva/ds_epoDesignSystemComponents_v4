@@ -3,7 +3,7 @@ import { DropdownSelector, DropdownSelectorOption } from '..';
 import { DropdownSelectorOptionObject, DropdownSelectorProps } from '../types';
 
 export default {
-  // title: 'Forms/Dropdown',
+  title: 'Forms/Dropdown',
   component: DropdownSelector,
   argTypes: {
     onSelect: {
@@ -31,10 +31,20 @@ export default {
         defaultValue: { summary: 'main' },
       },
     },
+    isCommon: {
+      description: 'If true, applies the standard Dropdown component style.',
+      defaultValue: 'false',
+      control: {
+        type: 'boolean',
+      },
+      table: {
+        defaultValue: { summary: 'false' },
+      },
+    },
   },
 };
 
-export const _Dropdown = ({ ...args }: DropdownSelectorProps) => {
+export const _DropdownSelector = ({ ...args }: DropdownSelectorProps) => {
   const [value, setValue] = useState<DropdownSelectorOptionObject[]>([]);
 
   const onSelectHandler = (value) => {
@@ -42,13 +52,19 @@ export const _Dropdown = ({ ...args }: DropdownSelectorProps) => {
   };
 
   return (
-    <div>
-      <DropdownSelector {...args} value={value} onSelect={onSelectHandler}>
-        <DropdownSelectorOption value="1">Option 1</DropdownSelectorOption>
-        <DropdownSelectorOption closedDisplayValue="Opt 2">Option 2</DropdownSelectorOption>
-        <DropdownSelectorOption>Option 3</DropdownSelectorOption>
-        <DropdownSelectorOption selected>Option 4</DropdownSelectorOption>
-      </DropdownSelector>
+    <div
+      style={{
+        height: '400px',
+      }}
+    >
+      <div style={{ width: '200px' }}>
+        <DropdownSelector {...args} value={value} onSelect={onSelectHandler}>
+          <DropdownSelectorOption value="1">Option 1</DropdownSelectorOption>
+          <DropdownSelectorOption closedDisplayValue="Opt 2">Option 2</DropdownSelectorOption>
+          <DropdownSelectorOption>Option 3</DropdownSelectorOption>
+          <DropdownSelectorOption selected>Option 4</DropdownSelectorOption>
+        </DropdownSelector>
+      </div>
     </div>
   );
 };

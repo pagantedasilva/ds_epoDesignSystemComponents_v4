@@ -1,24 +1,13 @@
 export const argTypes = {
-  displayHomeIcon: {
-    control: { type: 'boolean' },
-    table: { category: 'Non-properties' },
-  },
   collapse: {
     table: { category: 'Options' },
-    defaultValue: true,
-  },
-  collapsePopover: {
-    table: { category: 'Options' },
-    control: { type: 'boolean' },
     defaultValue: false,
+    control: { type: 'boolean' },
   },
   uncollapsedItems: {
     table: { category: 'Options' },
     defaultValue: 2,
-  },
-  truncate: {
-    table: { category: 'Options' },
-    defaultValue: true,
+    control: { type: 'number' },
   },
   items: {
     table: {
@@ -38,6 +27,7 @@ export const argTypes = {
       {
         href: 'javascript:void(0)',
         label: 'Home',
+        home: true,
       },
       {
         href: 'javascript:void(0)',
@@ -53,13 +43,17 @@ export const argTypes = {
       },
       {
         href: 'javascript:void(0)',
+        label: 'This is a very long text that should be truncated because it is longer than 150px',
+      },
+      {
+        href: 'javascript:void(0)',
         label: 'Offers',
       },
       {
         label: 'Current',
       },
     ],
-    control: { disable: true },
+    control: { type: 'object' },
   },
   children: {
     table: { category: 'Content', disable: true },

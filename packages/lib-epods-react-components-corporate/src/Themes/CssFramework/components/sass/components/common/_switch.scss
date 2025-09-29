@@ -78,7 +78,7 @@
   --epods--large-toggle-on-label-left-offset: 12px;
   --epods--large-toggle-off-label-right-offset: 11px;
 
-  @media screen and (min-width: $epo-laptop-xl2) {
+  @media screen and (min-width: $epo-laptop-small-xl) {
     // MINI
     --epods--mini-toggle-width: 43px;
     --epods--mini-no-inner-label-toggle-width: 33px;

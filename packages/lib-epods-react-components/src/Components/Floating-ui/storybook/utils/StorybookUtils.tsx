@@ -1,9 +1,11 @@
 // Common utilities, styles and jsx used in Floating UI pattern stories
 
-import React from 'react';
+import React, { ReactNode } from 'react';
 import { useStyletron, StyleObject } from 'styletron-react';
 import { Slider } from '../../../Slider';
 import { Button } from '../../../Button';
+import { IMenuItem } from '../../types';
+import { MIcon } from '../../../Icon';
 
 export const cardClass: StyleObject = {
   display: 'flex',
@@ -68,7 +70,65 @@ export const SliderControls = ({ itemsPerLevel, setItemsPerLevel, numberOfItems,
   );
 };
 
-export const generateNestedList = (depth, numItems, contentGenerator) => {
+export const generateMultiLabelItems = (
+  props: { firstLabel: string | ReactNode; secondLabel: string | ReactNode; icon?: string | ReactNode }[]
+): IMenuItem[] =>
+  props.map(({ firstLabel, secondLabel, icon = 'format_underlined' }) => ({
+    label: {
+      items: [
+        {
+          icon: <MIcon icon={icon} />,
+          label: firstLabel,
+          itemStylesOverrides: {
+            itemWrapperStyles: {
+              display: 'flex',
+              alignItems: 'center',
+              flexGrow: 1,
+            },
+            menuItemRootStyles: {
+              width: '100%',
+            },
+          },
+        },
+        {
+          separator: {
+            enabled: true,
+            orientation: 'vertical',
+          },
+        },
+        {
+          label: secondLabel,
+          displayNestedIcon: false,
+          subList: [
+            {
+              label: 'First item',
+            },
+            {
+              label: 'Second item',
+            },
+          ],
+          itemStylesOverrides: {
+            itemWrapperStyles: {
+              display: 'flex',
+              alignItems: 'center',
+              flexShrink: 0,
+            },
+            menuItemRootStyles: {
+              paddingBottom: 0,
+            },
+          },
+        },
+      ],
+      wrapperStyles: {
+        display: 'flex',
+        alignItems: 'center',
+        width: '100%',
+        gap: 'var(--epods--space-inset-xs2)',
+      },
+    },
+  }));
+
+export const generateNestedList = (depth, numItems, contentGenerator): IMenuItem[] => {
   const generateItem = (level) => {
     if (level > depth) return [];
 
@@ -99,7 +159,7 @@ export const exampleContentGenerator = (level, index) => {
   };
 };
 
-export const generateTagDrawerItems = (inputItem) => [
+export const generateTagDrawerItems = (inputItem): IMenuItem[] => [
   {
     label: `Add document`,
     id: 'AddDocument',
@@ -117,7 +177,8 @@ export const generateTagDrawerItems = (inputItem) => [
     id: 'OpenListOfDocuments',
     icon: 'close_panel',
   },
-  { separator: true },
+  { separator: { enabled: true, orientation: 'horizontal' } },
+
   { label: 'Show as results', id: 'ShowAsResult' },
   { label: 'Open in W view', id: 'OpenInWView' },
   {
@@ -129,10 +190,12 @@ export const generateTagDrawerItems = (inputItem) => [
       { label: 'Combi (Ex.Fam.)', id: 'COMBI_EXTENDED_FAMILY' },
     ],
   },
-  { separator: true },
+  { separator: { enabled: true, orientation: 'horizontal' } },
+
   { label: 'Import X-File', id: 'ImportXFile' },
   { label: 'Export as X-File', id: 'ExportAsXFile' },
-  { separator: true },
+  { separator: { enabled: true, orientation: 'horizontal' } },
+
   {
     label: 'Edit drawer label',
     id: 'EditDrawerLabel',
@@ -141,14 +204,13 @@ export const generateTagDrawerItems = (inputItem) => [
       {
         label: inputItem,
         id: 'EditDrawerLabelSubMenu',
-        noHover: true,
       },
       { label: 'Next item', id: 'COMBI_EXTENDED_FAMILYA' },
     ],
   },
   { label: 'Empty drawer', id: 'EmptyDrawer' },
   { label: 'Remove drawer', id: 'RemoveDrawer' },
-  { separator: true },
+  { separator: { enabled: true, orientation: 'horizontal' } },
   {
     label: 'Edit tag',
     id: 'EditTag',
@@ -156,7 +218,6 @@ export const generateTagDrawerItems = (inputItem) => [
       {
         label: inputItem,
         id: 'EditTagSubMenu',
-        noHover: true,
       },
     ],
   },

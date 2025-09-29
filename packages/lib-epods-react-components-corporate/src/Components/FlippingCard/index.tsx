@@ -74,7 +74,7 @@ export const FlippingCardOverlay = React.forwardRef(
           iconBefore="flip"
           onlyIcon
           theme="inverted"
-          shape="pill"
+          shape="circular"
           onClick={() => setIsFlipped((prevState) => !prevState)}
           focusInset={true}
         />
@@ -110,7 +110,7 @@ export const FlippingCardBack = React.forwardRef((props: FlippingCardStandardPro
         iconBefore="close"
         onlyIcon
         theme="minimal"
-        shape="pill"
+        shape="circular"
         onClick={() => setIsFlipped((prevState) => !prevState)}
         focusInset={true}
       />

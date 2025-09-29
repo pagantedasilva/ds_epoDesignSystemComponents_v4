@@ -154,7 +154,7 @@ export const DialogBody = styled('div', () => {
   return {
     borderTopWidth: 'var(--epods--dialog-header-separator-width)',
     borderTopStyle: 'solid',
-    borderTopColor: 'var(--epods--color-bluegrey-500)',
+    borderTopColor: 'var(--epods--dialog-separator-border-color)',
     paddingTop: 'var(--epods--dialog-top-body-padding)',
     paddingRight: 'var(--epods--dialog-right-body-padding)',
     paddingBottom: 'var(--epods--dialog-bottom-body-padding)',
@@ -166,7 +166,7 @@ export const DialogFooter = styled('div', () => {
   return {
     borderTopWidth: '1px',
     borderTopStyle: 'solid',
-    borderTopColor: 'var(--epods--color-bluegrey-500)',
+    borderTopColor: 'var(--epods--dialog-separator-border-color)',
     display: 'flex',
     justifyContent: 'flex-end',
     alignItems: 'center',

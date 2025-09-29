@@ -23,6 +23,7 @@ describe('Breadcrumbs Component Tests', () => {
   const BreadcrumbsWithTheme = wrappedWithTheme(<BreadcrumbsExample />);
 
   afterEach(cleanup);
+
   expect.extend(toHaveNoViolations);
 
   test('has no a11y errors', async () => {
@@ -40,5 +41,43 @@ describe('Breadcrumbs Component Tests', () => {
     const { getByText } = render(<Breadcrumbs items={[{ href: '#', label: 'Home' }, { label: 'Current' }]} />);
     expect(getByText('Home').textContent).toBe('Home');
     expect(getByText('Current').textContent).toBe('Current');
+  });
+
+  test('it truncates long text', async () => {
+    const { getByText } = render(
+      <Breadcrumbs
+        items={[
+          {
+            href: 'javascript:void(0)',
+            label: 'Home',
+            home: true,
+          },
+          {
+            href: 'javascript:void(0)',
+            label: 'Searching for patents',
+          },
+          {
+            href: 'javascript:void(0)',
+            label: 'This is a very long text that should be truncated because it is longer than 150px',
+          },
+          {
+            href: 'javascript:void(0)',
+            label: 'Bibliographic coverage in Espacer',
+          },
+        ]}
+      />
+    );
+
+    const truncatedElement = getByText(
+      'This is a very long text that should be truncated because it is longer than 150px'
+    );
+
+    expect(truncatedElement).toBeInTheDocument();
+    expect(truncatedElement.textContent).toBe(
+      'This is a very long text that should be truncated because it is longer than 150px'
+    );
+    const { width } = truncatedElement.getBoundingClientRect();
+
+    expect(width).toBeLessThanOrEqual(150);
   });
 });

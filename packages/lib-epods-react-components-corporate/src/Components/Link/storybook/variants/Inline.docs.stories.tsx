@@ -1,5 +1,5 @@
 import React from 'react';
-import { LinkProps } from '../..';
+import { LinkProps } from '../../types';
 import { Link } from '../../index';
 import { argTypes } from '../config/argTypes';
 
@@ -12,13 +12,39 @@ export default {
 export const Inline = ({ ...args }: LinkProps) => {
   return (
     <>
-      <span style={{ lineHeight: '24px', fontSize: '16px' }}>
-        This is an example text to show that the <Link {...args}>link component</Link> inherits the line-height and the
-        font-size of it's parent.
-      </span>
+      <h1>
+        This is a{' '}
+        <Link {...args} title="Open External Resource in a new tab" aria-label="External link open in a new tab">
+          Internal Link
+        </Link>{' '}
+        in a H1 header.
+      </h1>
       <h3>
-        The size is determined by the parent, <Link {...args}>whatever</Link> it is.
+        This is a{' '}
+        <Link
+          {...args}
+          hasIcon="before"
+          title="Open External Resource in a new tab"
+          aria-label="External Resource open in a new tab"
+        >
+          External Resource
+        </Link>{' '}
+        in a H3 header.
       </h3>
+      <p>
+        The size is determined by the parent,{' '}
+        <Link {...args} hasIcon="before">
+          Link with external icon
+        </Link>{' '}
+        it is.
+      </p>
+      <span>
+        This is an example text to show that the{' '}
+        <Link {...args} title="link" aria-label="link in the text">
+          link component
+        </Link>{' '}
+        inherits the line-height and the font-size of it's parent.
+      </span>
     </>
   );
 };

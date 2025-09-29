@@ -20,7 +20,7 @@ export const overrides = (props: any) => {
       style: ({ $disabled }: any) => {
         return {
           ...LabelBase($disabled, props.size),
-          marginBottom: '-3px',
+          marginBottom: 'var(--epods--fcontrol-label-margin)',
         };
       },
       props: {

@@ -3,7 +3,8 @@ import React from 'react';
 import { MIcon } from '../../Components/Icon';
 import { IIconSVG } from '../../Components/Icon/types';
 import { ColorPalette } from '../base/colorPalette';
-import * as components from './components/index';
+import * as components from './components';
+import { IconsOverwrite } from './components/icon';
 import { ThemeColors } from './theme-colors';
 
 export const CloseIcon = (props: IIconSVG) => {
@@ -24,7 +25,7 @@ const primitives = {
 };
 
 const overrides = {
-  ...components.IconsOverwrite,
+  ...(components?.IconsOverwrite || IconsOverwrite || {}),
   breakpoints: {
     small: 1024,
     medium: 1600,
@@ -38,17 +39,17 @@ const overrides = {
   colors: {
     ...ThemeColors,
     // Components
-    ...components.Buttons,
-    ...components.Input,
-    ...components.Calendar,
-    ...components.Datepicker,
-    ...components.Tab,
-    ...components.Link,
-    ...components.Input,
-    ...components.Feedback,
-    ...components.Checkbox,
-    ...components.Toggle,
-    ...components.Breadcrumbs,
+    ...(components?.Buttons || {}),
+    ...(components?.Input || {}),
+    ...(components?.Calendar || {}),
+    ...(components?.Datepicker || {}),
+    ...(components?.Tab || {}),
+    ...(components?.Link || {}),
+    ...(components?.Input || {}),
+    ...(components?.Feedback || {}),
+    ...(components?.Checkbox || {}),
+    ...(components?.Toggle || {}),
+    ...(components?.Breadcrumbs || {}),
 
     background: 'var(--epods--color-bg)',
     backgroundAlt: 'var(--epods--color-bg-canvas)',

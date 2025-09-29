@@ -11,15 +11,17 @@ type OptionLabelProps = {
     $disabled?: boolean;
     $isHighlighted?: boolean;
   };
+  isCommon: boolean;
 };
 
-export const OptionLabel: React.FC<OptionLabelProps> = ({ option, optionState }): ReactElement => {
+export const OptionLabel: React.FC<OptionLabelProps> = ({ option, optionState, isCommon }): ReactElement => {
   const [css] = useStyletron();
+  const iconSize = 'var(--epods--icon-small)';
 
   return (
-    <div className={css(labelWrapperStyles)}>
+    <div className={css(labelWrapperStyles(optionState.$selected || false, isCommon))}>
       <div className={css({ width: '24px', height: '24px' })}>
-        {optionState.$selected && <MIcon icon="check" size="24px" color="var(--epods--color-corporate-red)" />}
+        {optionState.$selected && <MIcon icon="check" size={iconSize} />}
       </div>
       <div className={css(labelStyles(optionState.$selected, option.isHighlighted))}>{option.label}</div>
     </div>

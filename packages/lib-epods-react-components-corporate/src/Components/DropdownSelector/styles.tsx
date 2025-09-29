@@ -1,4 +1,12 @@
+import {
+  borderColor,
+  borderRadius,
+  borderStyle,
+  borderWidth,
+  paddingSize,
+} from '@epo/epods-react-components/lib/Utilities/utils/Theming';
 import { StyleObject } from 'src/Themes';
+import { focusRing } from '../../../src/Themes/base/focusRing';
 
 export const focusElementStyles: StyleObject = {
   ':focus-within': {
@@ -25,7 +33,10 @@ export const containerStyles = (insetFocus: boolean): StyleObject => {
     borderBottomWidth: '0',
     borderLeftWidth: '0',
     height: '100%',
-    ...(insetFocus ? insetFocusElementStyles : focusElementStyles),
+    display: 'flex',
+    alignItems: 'center',
+    gap: 'var(--epods--space-inset-xxs)',
+    ...paddingSize('5px', '6px', '5px', '6px'),
   };
 };
 
@@ -37,62 +48,89 @@ export const selectedContainerStyles: StyleObject = {
   fontFamily: 'var(--epods--font-base-semibold)',
   fontSize: 'var(--epods--font-size-c5s)',
   lineHeight: 'var(--epods--line-height-c5s)',
-  paddingTop: '8px',
-  paddingRight: '0px',
-  paddingBottom: '8px',
-  paddingLeft: '14px',
+  ...paddingSize('0', '0', '0', '0'),
 };
 
-export const popoverBodyStyles: StyleObject = {
+export const popoverBodyStyles = (isCommon: boolean): Omit<StyleObject, 'borderBottom'> => ({
   marginTop: '4px',
-  borderBottomLeftRadius: '6px',
-  borderBottomRightRadius: '6px',
-  borderTopRightRadius: '6px',
-  borderTopLeftRadius: '6px',
+
   minWidth: 'fit-content',
-};
+  ...(isCommon && {
+    backgroundColor: 'var(--epods--color-corporate-neutral-white)',
+    boxShadow: 'var(--epods--dropdown-popover-box-shadow)',
+    ...borderWidth('var(--epods--border-width)'),
+    ...borderStyle('solid'),
+    ...borderColor('var(--epods--color-corporate-cool-grey-73)'),
+    ...borderRadius('var(--epods--border-radius)'),
+  }),
+});
+
 export const popoverInnerStyles: StyleObject = {
-  borderBottomLeftRadius: '6px',
-  borderBottomRightRadius: '6px',
-  borderTopRightRadius: '6px',
-  borderTopLeftRadius: '6px',
+  ...borderRadius('var(--epods--border-radius)'),
 };
 
-export const dropdownContainerStyles: StyleObject = {
-  minWidth: 'fit-content',
-  paddingTop: '5px',
-  paddingBottom: '5px',
-  paddingRight: '5px',
-  paddingLeft: '5px',
+export const dropdownContainerStyles = (isCommon: boolean): StyleObject => ({
+  width: '100%',
   border: '1px var(--epods--color-corporate-cool-grey-87)',
-  borderRadius: '6px',
+  ...borderRadius('var(--epods--border-radius)'),
   gap: '3px',
   display: 'flex',
   flexFlow: 'column',
-};
+  ...(isCommon && {
+    boxShadow: 'none !important',
+    ...paddingSize(
+      'var(--epods--space-inset-xxs)',
+      'var(--epods--space-inset-xxs)',
+      'var(--epods--space-inset-xxs)',
+      'var(--epods--space-inset-xxs)'
+    ),
+    gap: 'var(--epods--space-inset-xxs)',
+  }),
+});
 
-export const dropdownListItemStyles: StyleObject = {
+export const dropdownListItemStyles = (
+  $isHighlighted: boolean,
+  isSelected: boolean,
+  isCommon: boolean
+): StyleObject => ({
   paddingTop: '12px',
   paddingRight: '16px',
   paddingBottom: '13px',
   paddingLeft: '10px',
   color: 'var(--epods--color-corporate-cool-grey-15)',
-};
+  ...(isCommon && {
+    ...borderRadius('var(--epods--border-radius-sm)'),
+    ...paddingSize(
+      'var(--epods--dropdown-popover-option-regular-size-padding-top)',
+      'var(--epods--dropdown-popover-option-regular-size-padding-right)',
+      'var(--epods--dropdown-popover-option-regular-size-padding-bottom)',
+      'var(--epods--dropdown-popover-option-regular-size-padding-left)'
+    ),
+    ...($isHighlighted && {
+      backgroundColor: 'var(--epods--list-item-bg-hover)',
+      ...focusRing,
+    }),
+    ...(isSelected && {
+      backgroundColor: 'var(--epods--list-item-bg-hover)',
+    }),
+  }),
+});
 
-export const labelWrapperStyles: StyleObject = {
+export const labelWrapperStyles = ($selected: boolean, isCommon: boolean) => ({
   width: '100%',
   height: '100%',
   display: 'flex',
   gap: '2px',
   alignItems: 'center',
-};
+  ...($selected && { color: isCommon ? 'var(--epods--color-corporate-blue)' : 'var(--epods--color-corporate-red)' }),
+});
 
 export const labelStyles = (isSelected?: boolean, isHighlighted?: boolean): StyleObject => {
   return {
     fontSize: 'var(--epods--font-size-c5s)',
     lineHeight: 'var(--epods--line-height-c5s)',
     ...(isSelected && {
-      color: 'var(--epods--color-corporate-red)',
+      color: 'inherit',
     }),
   };
 };
@@ -103,7 +141,7 @@ export const optionValueStyles: StyleObject = {
   marginLeft: '2px',
   whiteSpace: 'nowrap',
   textOverflow: 'ellipsis',
-  lineHeight: 'var(--epods--line-height-c5s)',
+  lineHeight: 'var(--epods--line-height-tiny)',
   boxSizing: 'border-box',
   overflow: 'hidden',
   maxWidth: '100%',

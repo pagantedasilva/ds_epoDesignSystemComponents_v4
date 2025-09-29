@@ -60,8 +60,8 @@ $focusOutlineColor: $primaryLightColor !default;
 $focusOutline: 0 none !default;
 $focusOutlineOffset: 0 !default;
 $focusShadow:
-  0 0 0 2.01px var(--epods--color-bg),
-  0 0 0 4.01px var(--epods--color-bg-primary) !default;
+  0 0 0 2px var(--epods--color-border-inverted, var(--epods--color-corporate-neutral-white)),
+  0 0 0 4px var(--epods--color-border-focus) !default;
 
 //action icons
 $actionIconWidth: 2rem !default;
@@ -99,14 +99,15 @@ $inputGroupAddOnMinWidth: 3rem !default;
 $inputListBg: $shade000 !default;
 $inputListTextColor: $shade700 !default;
 $inputListBorder: $inputBorder !default;
-$inputListPadding: 0.75rem 0 !default;
-$inputListItemPadding: 0.75rem 1.25rem !default;
+$inputListPadding: 4px 4px 4px !default;
+$inputListItemPadding: 12px 14px 12px 12px !default;
 $inputListItemBg: transparent !default;
 $inputListItemTextColor: $shade700 !default;
-$inputListItemHoverBg: $shade200 !default;
+$inputListItemHoverBg: #e5effa !default;
 $inputListItemTextFocusColor: $shade700 !default;
 $inputListItemFocusBg: $shade300 !default;
 $inputListItemTextHoverColor: $shade700 !default;
+$inputListItemTextActiveColor: $shade700 !default;
 $inputListItemBorder: 0 none !default;
 $inputListItemBorderRadius: 0 !default;
 $inputListItemMargin: 0 !default;
@@ -705,7 +706,7 @@ $submenuHeaderPadding: 0.75rem 1.25rem !default;
 $submenuHeaderBg: $shade000 !default;
 $submenuHeaderTextColor: $shade800 !default;
 $submenuHeaderBorderRadius: 0 !default;
-$submenuHeaderFontWeight: 700 !default;
+$submenuHeaderFontWeight: 600 !default;
 $overlayMenuBg: $menuBg !default;
 $overlayMenuBorder: 0 none !default;
 $overlayMenuShadow: 0 2px 12px 0 rgba(0, 0, 0, 0.1) !default;

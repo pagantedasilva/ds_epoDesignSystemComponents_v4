@@ -9,17 +9,19 @@ import useScreenSize from '../../../Utilities/hooks/useScreenSize';
 const RenderProductLogo = (props) => {
   const [css]: any = useStyletron();
 
-  return <div
-    data-testid="header-product-logo-container"
-    className={
-      css({
-        ...iconWrapperStyle(props.size),
-      }) + props.classname
-    }
-  >
-    {props.productLogoContainer}
-  </div>
-}
+  return (
+    <div
+      data-testid="header-product-logo-container"
+      className={
+        css({
+          ...iconWrapperStyle(props.size),
+        }) + props.classname
+      }
+    >
+      {props.productLogoContainer}
+    </div>
+  );
+};
 
 const ProductLogo: React.FunctionComponent<IProductLogo> = ({
   size,
@@ -36,11 +38,15 @@ const ProductLogo: React.FunctionComponent<IProductLogo> = ({
   const viewPortSize = useScreenSize();
   const shouldDisplayTooltip = viewPortSize.width < showProductLogoTooltipWhenViewportWidthHas;
 
-  return shouldDisplayTooltip ? <Tooltip content={tooltipProductLogo} placement={tooltipPlacement}>
-    <span>
-      <RenderProductLogo size={size} classname={classname} productLogoContainer={productLogoContainer} />
-    </span>
-  </Tooltip> : <RenderProductLogo size={size} classname={classname} productLogoContainer={productLogoContainer} />;
+  return shouldDisplayTooltip ? (
+    <Tooltip content={tooltipProductLogo} placement={tooltipPlacement}>
+      <span>
+        <RenderProductLogo size={size} classname={classname} productLogoContainer={productLogoContainer} />
+      </span>
+    </Tooltip>
+  ) : (
+    <RenderProductLogo size={size} classname={classname} productLogoContainer={productLogoContainer} />
+  );
 };
 
 export default ProductLogo;

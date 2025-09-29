@@ -42,9 +42,9 @@ const _Link: ComponentWithAs<any, LinkProps> = (props) => {
       data-epo={`epo-link-${meta.version}`}
       part={`epo-link-${meta.version}`}
       tabIndex={tabIndex}
-      {...rest}
       ref={props['root-ref']}
       {...getBaseCustomProps(props)}
+      {...rest}
       size={size}
       className={`${css(wrapperStyle())} ${props.className}`}
     >

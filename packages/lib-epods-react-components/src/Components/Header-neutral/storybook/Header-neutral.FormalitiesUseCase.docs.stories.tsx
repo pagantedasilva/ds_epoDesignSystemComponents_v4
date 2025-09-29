@@ -88,29 +88,33 @@ export const FormalitiesUseCase = ({ ...args }: HeaderNeutralProps) => {
               isEnabled: isSettingsEnabled,
               tooltip: 'Storybook settings',
               dataProjectMatomoId: 'click-settings-project',
-              onClick: (event) => { console.log('Settings clicked') }
+              onClick: (event) => {
+                console.log('Settings clicked');
+              },
             },
             sideCanvasProps: {
               title: 'Settings',
               container: SettingsContainer,
-            }
+            },
           },
           appSwitcher: {
             buttonProps: {
               isEnabled: isAppSwitcherEnabled,
               tooltip: 'Storybook app switcher',
-              dataProjectMatomoId: 'click-appSwitcher-project'
+              dataProjectMatomoId: 'click-appSwitcher-project',
             },
             sideCanvasProps: {
-              container: () => <PWBAppSwitcherWrapper
-                apps={apps}
-                onStateChange={(newUserData) => {
-                  console.log(newUserData);
-                }}
-                dragOverlayZIndex={1142}
-              />,
-            }
-          }
+              container: () => (
+                <PWBAppSwitcherWrapper
+                  apps={apps}
+                  onStateChange={(newUserData) => {
+                    console.log(newUserData);
+                  }}
+                  dragOverlayZIndex={1142}
+                />
+              ),
+            },
+          },
         }}
         leftLayoutClassname={css({ width: '30%', display: 'flex', alignItems: 'center' })}
         leftLayout={isLeftLayoutDisplayed ? leftLayout : null}

@@ -1,6 +1,8 @@
+import { focusRing } from '../../Themes/base/focusRing';
+
 export const rootStyles = ({
-  $isFocused,
   $disabled,
+  $isFocused,
   error,
   positive,
   disableFocusRing,
@@ -11,17 +13,21 @@ export const rootStyles = ({
   positive?: boolean;
   disableFocusRing?: boolean;
 }) => {
+  const borderColor = positive
+    ? 'var(--epods--input-border-positive)'
+    : error
+      ? 'var(--epods--input-border-error)'
+      : $disabled
+        ? 'var(--epods--input-border-disabled)'
+        : 'var(--epods--input-border)';
+
   return {
-    height: 'var(--epods--input-height)',
-    ...($isFocused &&
-      !error &&
-      !positive && {
-        borderBottomColor: 'var(--epods--color-corporate-focus-inverted) !important',
-        borderTopColor: 'var(--epods--color-corporate-focus-inverted) !important',
-        borderLeftColor: 'var(--epods--color-corporate-focus-inverted) !important',
-        borderRightColor: 'var(--epods--color-corporate-focus-inverted) !important',
-        boxShadow:
-          '0 0 0px 1px var(--epods--color-corporate-focus-inverted), 0 0 0px 3px var(--epods--color-corporate-focus) !important',
-      }),
+    ':hover': undefined,
+    borderTopColor: borderColor,
+    borderBottomColor: borderColor,
+    borderLeftColor: borderColor,
+    borderRightColor: borderColor,
+    backgroundColor: $disabled ? 'var(--epods--input-fill-disabled)' : {},
+    ...($isFocused && !disableFocusRing ? focusRing : {}),
   };
 };

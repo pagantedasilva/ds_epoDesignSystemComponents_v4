@@ -14,7 +14,7 @@ import { Badge } from '../../Badge';
 import { useStyletron } from '../../../Themes';
 
 import './styles/DFR.scss';
-import { ApplicationNumberSampleContextMenu, ApplicationNumberWithMenu } from '../../Application-number/storybook/ApplicationNumber.drupal.stories';
+import { ApplicationNumberSampleContextMenu } from '../../Application-number/storybook/ApplicationNumber.drupal.stories';
 import SettingsContainer from './components/SettingsContainer';
 import HelpContainer from './components/HelpContainer';
 
@@ -49,7 +49,13 @@ export const DFRUseCase = ({ ...args }: HeaderNeutralProps) => {
       <ApplicationNumber
         number="EP20177698"
         procedureType="EP"
-        contextMenu={<ApplicationNumberSampleContextMenu applicationNumber='EP20177698' dossierNumber="EP20177698" aria-label="More actions" />}
+        contextMenu={
+          <ApplicationNumberSampleContextMenu
+            applicationNumber="EP20177698"
+            dossierNumber="EP20177698"
+            aria-label="More actions"
+          />
+        }
       />
       <HeaderDivider />
     </div>
@@ -160,24 +166,28 @@ export const DFRUseCase = ({ ...args }: HeaderNeutralProps) => {
               isEnabled: isSettingsEnabled,
               tooltip: 'Storybook settings',
               dataProjectMatomoId: 'click-settings-project',
-              onClick: (event) => { console.log('Settings clicked') }
+              onClick: (event) => {
+                console.log('Settings clicked');
+              },
             },
             sideCanvasProps: {
               title: 'Settings',
               container: SettingsContainer,
-            }
+            },
           },
           help: {
             buttonProps: {
               isEnabled: isHelpButtonEnabled,
               tooltip: 'Storybook help',
               dataProjectMatomoId: 'click-help-project',
-              onClick: (event) => { console.log('Help clicked') }
+              onClick: (event) => {
+                console.log('Help clicked');
+              },
             },
             sideCanvasProps: {
               title: 'Help',
               container: HelpContainer,
-            }
+            },
           },
         }}
         leftLayoutClassname={css({ width: '50%', display: 'flex' })}

@@ -1,23 +1,22 @@
 import { action } from '@storybook/addon-actions';
-import React, { createContext, ReactNode, useContext, useEffect, useMemo, useState } from 'react';
-import { CorporateHeader } from '..';
+import React, { createContext, ReactNode, useContext, useEffect, useMemo, useState, useRef } from 'react';
+import { CorporateHeader, MobileMenuLayout, HideInItems, MobileHeaderSectionItems } from '../index';
 import { useStyletron } from '../../../Themes';
 import { Button } from '../../Button';
 import { Card, CardImage } from '../../Card';
 import { DropdownSelector, DropdownSelectorOption } from '../../DropdownSelector';
 import { DropdownSelectorOptionObject } from '../../DropdownSelector/types';
-import { CorporateHeaderNavigationItemLvl1 } from '../logics/NavigationItemLvl1';
-import { CorporateHeaderNavigationItemLvl2 } from '../logics/NavigationItemLvl2';
-import { CorporateHeaderNavigationItemLvl2Left } from '../logics/NavigationItemLvl2Left';
-import { CorporateHeaderNavigationItemLvl2Right } from '../logics/NavigationItemLvl2Right';
-import { CorporateHeaderNavigationItemLvl3 } from '../logics/NavigationItemLvl3';
-import { CorporateHeaderButtonSection } from '../sections/Button';
-import { CorporateHeaderHideInMenuButtons } from '../sections/Button/HideInMenu';
-import { CorporateHeaderLogoSection } from '../sections/Logo';
-import { CorporateHeaderTabSection } from '../sections/Tabs';
-import { CorporateHeaderSearch } from '../subcomponents/Search';
+import { CorporateHeaderLogoSection, CorporateHeaderSearch, CorporateHeaderHamburgerButton } from '../Subcomponents';
 import { CorporateHeaderStandardProps } from '../types';
-import { XLTabLeftSection, XLTabRightSection } from './parts/XLTabSection';
+import { Link } from '../../Link';
+import useScreenSize from '@epo/epods-react-components/lib/Utilities/hooks/useScreenSize';
+import { DropdownButton } from '../../DropdownButton';
+import { MegaMenuItem, MegaMenuBackButton, MobileMegaMenu } from '../../MegaMenu/Components';
+import { IconButton } from '../../IconButton';
+import { EMobileView } from '../MobileMenuLayout/types';
+import { itemsLevel3 } from '../../MegaMenu/storybook/mockData';
+import { Heading } from '../../MegaMenu/storybook/_Playground.docs.stories';
+import { CorporateHeaderMDBreakpoint } from '../styles';
 
 export default {
   title: 'Navigation/Corporate Header',
@@ -41,38 +40,11 @@ const renderContentCards = () =>
     </Card>
   ));
 
-const tabSection = (
-  <CorporateHeaderTabSection>
-    <CorporateHeaderNavigationItemLvl1 value="Searching for patents">
-      <CorporateHeaderNavigationItemLvl2Left>
-        <XLTabLeftSection />
-      </CorporateHeaderNavigationItemLvl2Left>
-      <CorporateHeaderNavigationItemLvl2Right>
-        <XLTabRightSection />
-      </CorporateHeaderNavigationItemLvl2Right>
-      <CorporateHeaderNavigationItemLvl2 value="1-1 item">
-        <CorporateHeaderNavigationItemLvl3 value="1-1-1 item" />
-        <CorporateHeaderNavigationItemLvl3 value="1-1-2 item" />
-        <CorporateHeaderNavigationItemLvl3 value="1-1-3 item" />
-        <CorporateHeaderNavigationItemLvl3 value="1-1-4 item" />
-      </CorporateHeaderNavigationItemLvl2>
-      <CorporateHeaderNavigationItemLvl2 value="1-2 item">
-        <CorporateHeaderNavigationItemLvl3 value="1-2-1 item" />
-        <CorporateHeaderNavigationItemLvl3 value="1-2-2 item" />
-      </CorporateHeaderNavigationItemLvl2>
-    </CorporateHeaderNavigationItemLvl1>
-    <CorporateHeaderNavigationItemLvl1 value="Applying for a patent">
-      <CorporateHeaderNavigationItemLvl2 value="2-1 item">
-        <CorporateHeaderNavigationItemLvl3 value="2-1-1 item"></CorporateHeaderNavigationItemLvl3>
-        <CorporateHeaderNavigationItemLvl3 value="2-1-2 item" />
-        <CorporateHeaderNavigationItemLvl3 value="2-1-3 item" />
-        <CorporateHeaderNavigationItemLvl3 value="2-1-4 item" />
-      </CorporateHeaderNavigationItemLvl2>
-      <CorporateHeaderNavigationItemLvl2 value="2-2 item"></CorporateHeaderNavigationItemLvl2>
-    </CorporateHeaderNavigationItemLvl1>
-    <CorporateHeaderNavigationItemLvl1 value="Law & practice"></CorporateHeaderNavigationItemLvl1>
-  </CorporateHeaderTabSection>
-);
+const languages = [
+  { shortLabel: 'EN', id: 'en_EN', label: 'English' },
+  { shortLabel: 'DE', id: 'de_DE', label: 'Deutsch' },
+  { shortLabel: 'FR', id: 'fr_FR', label: 'Français' },
+];
 
 const LanguageSelector = () => {
   const [css] = useStyletron();
@@ -100,24 +72,6 @@ const LanguageSelector = () => {
     }
   }, [language]);
 
-  const languages = [
-    {
-      shortLabel: 'EN',
-      id: 'en_EN',
-      label: 'English',
-    },
-    {
-      shortLabel: 'FR',
-      id: 'fr_FR',
-      label: 'French',
-    },
-    {
-      shortLabel: 'DE',
-      id: 'de_DE',
-      label: 'German',
-    },
-  ];
-
   const onSelectHandler = (value) => {
     setSelectedValue(value);
     setLanguage(value?.[0]?.id);
@@ -125,7 +79,7 @@ const LanguageSelector = () => {
 
   return (
     <div className={css({ width: 'fit-content' })}>
-      <DropdownSelector value={selectedValue} onSelect={onSelectHandler}>
+      <DropdownSelector value={selectedValue} onSelect={onSelectHandler} listPlacement="bottomRight">
         {languages.map((language) => (
           <DropdownSelectorOption key={language.id} value={language.id} closedDisplayValue={language.shortLabel}>
             {language.label}
@@ -133,6 +87,50 @@ const LanguageSelector = () => {
         ))}
       </DropdownSelector>
     </div>
+  );
+};
+
+const LanguageSelectorList = () => {
+  const [css] = useStyletron();
+  const languageContext = useContext(LanguageContext);
+
+  if (!languageContext) {
+    throw new Error('LanguageContext is not provided');
+  }
+
+  const { setLanguage } = languageContext;
+
+  return (
+    <ul
+      className={css({
+        display: 'flex',
+        flexDirection: 'column',
+        gap: '8px',
+        listStyle: 'none',
+        margin: 0,
+        marginTop: '8px',
+        padding: 0,
+      })}
+    >
+      {languages.map((lang) => {
+        return <MegaMenuItem key={lang.id} id={lang.id} label={lang.label} onClick={() => setLanguage(lang.id)} />;
+      })}
+    </ul>
+  );
+};
+const LanguageButton = ({ onClick }) => {
+  const languageContext = useContext(LanguageContext);
+  if (!languageContext) {
+    throw new Error('LanguageContext is not provided');
+  }
+
+  const { language } = languageContext;
+
+  const currentLangShort = languages.find((l) => l.id === language)?.shortLabel || 'EN';
+  return (
+    <Button size="medium" theme="minimal" aria-label={'lang'} onClick={onClick}>
+      {currentLangShort}
+    </Button>
   );
 };
 
@@ -149,66 +147,203 @@ const LanguageProvider = ({ children }: { children: ReactNode }) => {
   return <LanguageContext.Provider value={value}>{children}</LanguageContext.Provider>;
 };
 
-export const _CorporateHeader = ({ ...args }: CorporateHeaderStandardProps) => {
+const LinkMenu = ({ link }) => {
   const [css] = useStyletron();
+  const viewPortSize = useScreenSize();
+
+  const wrapperLinkStyle = {
+    marginLeft: 'var(--epods--space-inset-m)',
+    marginRight: 'var(--epods--space-inset-m)',
+    display: 'flex',
+    alignItems: 'center',
+    borderBottom: '2px solid transparent',
+    height: '36px',
+    ':hover': {
+      borderBottom: '2px solid var(--epods--color-corporate-cool-grey-15)',
+    },
+    ':active': {
+      borderBottom: '2px solid var(--epods--color-corporate-red)',
+    },
+  };
+
+  const linkStyle = {
+    color: 'var(--epods--color-corporate-cool-grey-15)',
+    lineHeight: 'var(--epods--line-height-h6)',
+    ':hover': {
+      color: 'var(--epods--color-corporate-cool-grey-15) !important',
+      textDecorationLine: 'none !important',
+    },
+    ':active': {
+      color: 'var(--epods--color-corporate-red) !important',
+      textDecorationLine: 'none',
+    },
+  };
+
+  if (link?.labelDisplayBreakpoint && viewPortSize.width < link.labelDisplayBreakpoint) {
+    return null;
+  }
 
   return (
-    <>
-      <LanguageProvider>
-        <CorporateHeader menuButtonLabel="Open menu" {...args}>
-          <CorporateHeaderLogoSection
-            title="EPO Service Name"
-            logoLabel="Logo icon"
-            onClick={(event) => action('logoClick')(event)}
-          />
-          {tabSection}
-          <CorporateHeaderButtonSection>
-            <CorporateHeaderHideInMenuButtons>
-              <LanguageSelector />
-            </CorporateHeaderHideInMenuButtons>
-            <CorporateHeaderSearch
-              placeholder="Search here"
-              searchButtonLabel="Search button"
-              onSearchEnter={(query) => action('searchInput')(query)}
-            >
-              <DropdownSelectorOption selected>Website</DropdownSelectorOption>
-              <DropdownSelectorOption value="Menu Item 1 value" closedDisplayValue="MI 1">
-                Menu Item 1
-              </DropdownSelectorOption>
-              <DropdownSelectorOption value="Menu Item 2 value">Menu Item 2</DropdownSelectorOption>
-              <DropdownSelectorOption value="Menu Item 3 value">Menu Item 3</DropdownSelectorOption>
-            </CorporateHeaderSearch>
-          </CorporateHeaderButtonSection>
-        </CorporateHeader>
-      </LanguageProvider>
-
-      <div
-        className={`p-l d-flex justify-content-between flex-wrap ${css({
-          gap: 'var(--epods--space-inset-m)',
-        })}`}
-      >
-        {renderContentCards()}
-      </div>
-    </>
+    <span className={css(wrapperLinkStyle)}>
+      <Link href={link.href} className={css(linkStyle)}>
+        {link.label}
+      </Link>
+    </span>
   );
 };
 
-export const _CorporateHeaderSimple = ({ ...args }: CorporateHeaderStandardProps) => {
+const LinksMenuDropdown = ({ links }) => {
+  return (
+    <DropdownButton
+      buttonComponent={<IconButton icon="more_horiz" size="medium" theme="minimal" />}
+      items={links}
+      onClick={({ item }) => {
+        console.log('selected item ', item);
+      }}
+    />
+  );
+};
+
+const links = [
+  { label: 'Home', href: 'javascript:void(0)' },
+  { label: 'Searching for patents', labelDisplayBreakpoint: 660, href: 'javascript:void(0)' },
+  { label: 'Apply for a patent', labelDisplayBreakpoint: 800, href: 'javascript:void(0)' },
+  { label: 'Law & practise', labelDisplayBreakpoint: 960, href: 'javascript:void(0)' },
+  { label: 'News & events', labelDisplayBreakpoint: 1060, href: 'javascript:void(0)' },
+  { label: 'Learning', labelDisplayBreakpoint: 1150, href: 'javascript:void(0)' },
+  { label: 'About us', labelDisplayBreakpoint: 1280, href: 'javascript:void(0)' },
+];
+
+const LinksMenu = () => {
   const [css] = useStyletron();
+  const { width: viewportWidth } = useScreenSize();
+
+  const linksContainerStyle = {
+    fontSize: 'var(--epods--font-size-h6)',
+    lineHeight: 'var(--epods--line-height-h6)',
+    display: 'flex',
+    justifyContent: 'center',
+  };
+
+  const shouldDropdownMenuBeDisplayed = React.useMemo(() => {
+    return links.some((item) => viewportWidth < (item.labelDisplayBreakpoint ?? 0));
+  }, [viewportWidth]);
+
+  const dropdownMenuItemsDisplayed = React.useMemo(() => {
+    return links.filter((item) => item.labelDisplayBreakpoint && viewportWidth < item.labelDisplayBreakpoint);
+  }, [viewportWidth]);
+
+  return (
+    <div className={`flex-grow-1 ${css(linksContainerStyle)}`}>
+      {links.map((link) => (
+        <LinkMenu link={link} />
+      ))}
+      {shouldDropdownMenuBeDisplayed && <LinksMenuDropdown links={dropdownMenuItemsDisplayed} />}
+    </div>
+  );
+};
+interface LinksMenuMobileProps {
+  onClick: (view: EMobileView) => void;
+}
+
+const LinksMenuMobile: React.FC<LinksMenuMobileProps> = ({ onClick }) => {
+  const [css] = useStyletron();
+  const ulStyle = css({ listStyle: 'none', margin: 0, padding: 0 });
+
+  return (
+    <ul className={ulStyle}>
+      {links.map((link, index) => (
+        <MegaMenuItem
+          key={index}
+          id={index}
+          label={link.label}
+          onClick={() => onClick(EMobileView.MegaMenu)}
+          hasSubItems
+        />
+      ))}
+    </ul>
+  );
+};
+export const Example = ({ ...args }: CorporateHeaderStandardProps) => {
+  const [mobileView, setMobileView] = useState<EMobileView>(EMobileView.Root);
+  const [mobileMenuOpen, setMenuOpen] = useState(false);
+  const burgerButtonRef = useRef<HTMLButtonElement>(null);
+
+  const { width: viewportWidth } = useScreenSize();
+  const [css] = useStyletron();
+
+  const handleChangeMobileView = (view: typeof mobileView) => () => setMobileView(view);
+
+  const handleOpenMenu = (val: boolean) => () => {
+    setMenuOpen(val);
+
+    if (!val && burgerButtonRef.current) {
+      burgerButtonRef.current.focus();
+    }
+  };
+
+  const renderSearchInput = (variant: 'overlay' | 'inline') => (
+    <CorporateHeaderSearch
+      placeholder="Search here"
+      searchButtonLabel="Search button"
+      onSearchEnter={(query) => action('searchInput')(query)}
+      variant={variant}
+    >
+      <DropdownSelectorOption selected>Website</DropdownSelectorOption>
+      <DropdownSelectorOption value="Patents">Patents</DropdownSelectorOption>
+    </CorporateHeaderSearch>
+  );
+
+  const content = useMemo<{ [key in EMobileView]: () => React.JSX.Element }>(
+    () => ({
+      root: () => (
+        <>
+          {renderSearchInput('inline')}
+          <LinksMenuMobile onClick={handleChangeMobileView(EMobileView.MegaMenu)} />
+        </>
+      ),
+      megaMenu: () => (
+        <MobileMegaMenu
+          items={itemsLevel3}
+          onRootBackClick={handleChangeMobileView(EMobileView.Root)}
+          heading={<Heading />}
+        />
+      ),
+      language: () => (
+        <>
+          <MegaMenuBackButton onClick={handleChangeMobileView(EMobileView.Root)} label="Back" id="back" />
+          <LanguageSelectorList />
+        </>
+      ),
+    }),
+    [itemsLevel3, handleChangeMobileView, renderSearchInput]
+  );
 
   return (
     <>
       <LanguageProvider>
         <CorporateHeader menuButtonLabel="Open menu" {...args}>
-          <CorporateHeaderLogoSection
-            title="EPO Service Name"
-            logoLabel="Logo icon"
-            onClick={(event) => alert('logoClick')}
-            onTitleClick={(event) => alert('titleClick')}
-          />
-          <CorporateHeaderButtonSection>
-            <Button theme="secondary">Custom</Button>
-          </CorporateHeaderButtonSection>
+          <CorporateHeaderLogoSection logoLabel="Logo icon" onClick={(event) => action('logoClick')(event)} />
+          <HideInItems>
+            <LinksMenu />
+            {renderSearchInput('overlay')}
+            <LanguageSelector />
+          </HideInItems>
+          {viewportWidth < CorporateHeaderMDBreakpoint && (
+            <IconButton icon="search" theme="minimal" onClick={handleOpenMenu(true)} />
+          )}
+          <CorporateHeaderHamburgerButton ariaLabel="menu" onClick={handleOpenMenu(true)} ref={burgerButtonRef} />
+          <MobileMenuLayout
+            isOpen={mobileMenuOpen}
+            view={mobileView}
+            onClose={handleOpenMenu(false)}
+            onHome={handleChangeMobileView(EMobileView.Root)}
+            content={content}
+          >
+            <MobileHeaderSectionItems>
+              <LanguageButton onClick={handleChangeMobileView(EMobileView.Language)} />
+            </MobileHeaderSectionItems>
+          </MobileMenuLayout>
         </CorporateHeader>
       </LanguageProvider>
 

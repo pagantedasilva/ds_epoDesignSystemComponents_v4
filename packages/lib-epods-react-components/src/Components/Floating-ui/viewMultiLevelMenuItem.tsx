@@ -30,9 +30,10 @@ import {
   useTypeahead,
 } from '@floating-ui/react';
 import { RootMenuContext } from '.';
-import type { IMenuContext } from './types';
+import type { IMenuContext, IMenuItemBase } from './types';
 import { useStyletron } from 'styletron-react';
 import { MenuItem } from './Components/viewMenuElements';
+import { getFloatingOverrides, getStylesOverrides } from './utils';
 
 export const MenuContext = React.createContext<IMenuContext>({
   getItemProps: () => ({}),
@@ -40,18 +41,20 @@ export const MenuContext = React.createContext<IMenuContext>({
   setActiveIndex: () => {},
   setHasFocusInside: () => {},
   isOpen: false,
+  setIsOpen: () => {},
+  elements: [],
 });
 
-export const MultiLevelMenuItem = React.forwardRef<
+export const MenuComponent = React.forwardRef<
   HTMLButtonElement,
   MultiLevelMenuItemProps & React.HTMLProps<HTMLButtonElement>
->(({ item: listItem, children, closeContextMenu, ...props }, forwardedRef) => {
+>(({ item: listItem, children, closeContextMenu, renderInPortal, ...props }, forwardedRef) => {
   const [css] = useStyletron();
-  const { label, itemStylesOverrides = {} } = listItem;
+  const { label, itemStylesOverrides = {} } = listItem as IMenuItemBase;
   const { ulStyles, itemWrapperStyles } = itemStylesOverrides;
 
   const rootMenuContext = React.useContext(RootMenuContext);
-  const { floatingOverrides, stylesOverrides, standaloneList, callToClose } = rootMenuContext;
+  const { floatingOverrides, stylesOverrides, standaloneList, callToClose, overrides, setIsMenuOpen } = rootMenuContext;
 
   const {
     useFloatingOverrides = {},
@@ -62,6 +65,7 @@ export const MultiLevelMenuItem = React.forwardRef<
     useListNavigationOverrides = {},
     useTypeaheadOverrides = {},
     safePolygonOverrides = {},
+    floatingPropsOverrides = {},
   } = floatingOverrides ?? {};
 
   const { ulStyles: globalUlStyles = {}, itemWrapperStyles: globalItemWrapperStyles = {} } = stylesOverrides ?? {};
@@ -81,6 +85,10 @@ export const MultiLevelMenuItem = React.forwardRef<
 
   const isNested = parentId !== null;
 
+  const tabIndex = !isNested ? undefined : parent.activeIndex === item.index ? 0 : -1;
+
+  const FloatingParent = renderInPortal ? FloatingPortal : React.Fragment;
+
   const {
     floatingStyles,
     refs,
@@ -89,38 +97,40 @@ export const MultiLevelMenuItem = React.forwardRef<
     nodeId,
     open: isOpen,
     onOpenChange: setIsOpen,
-    // @ts-ignore // TODO: REVIEW TYPING ISSUE
     placement: isNested ? 'right-start' : 'bottom-start',
     middleware: [offset({ mainAxis: isNested ? 0 : 4, alignmentAxis: isNested ? -4 : 0 }), flip(), shift()],
     whileElementsMounted: autoUpdate,
-    ...useFloatingOverrides,
+    ...getFloatingOverrides(listItem, useFloatingOverrides),
   });
 
   const hover = useHover(floatingContext, {
     enabled: isNested,
     handleClose: safePolygon(safePolygonOverrides),
-    ...useHoverOverrides,
+    ...getFloatingOverrides(listItem, useHoverOverrides),
   });
+
   const click = useClick(floatingContext, {
     event: 'mousedown',
     toggle: !isNested,
     ignoreMouse: isNested,
-    ...useClickOverrides,
+    ...getFloatingOverrides(listItem, useClickOverrides),
   });
-  const role = useRole(floatingContext, { role: 'menu', ...useRoleOverrides });
-  const dismiss = useDismiss(floatingContext, { ...useDismissOverrides });
+
+  const role = useRole(floatingContext, { role: 'menu', ...getFloatingOverrides(listItem, useRoleOverrides) });
+  const dismiss = useDismiss(floatingContext, { ...getFloatingOverrides(listItem, useDismissOverrides) });
   const listNavigation = useListNavigation(floatingContext, {
     listRef: elementsRef,
     activeIndex,
     nested: isNested,
     onNavigate: setActiveIndex,
-    ...useListNavigationOverrides,
+    ...getFloatingOverrides(listItem, useListNavigationOverrides),
   });
+
   const typeahead = useTypeahead(floatingContext, {
     listRef: labelsRef,
     onMatch: isOpen ? setActiveIndex : undefined,
     activeIndex,
-    ...useTypeaheadOverrides,
+    ...getFloatingOverrides(listItem, useTypeaheadOverrides),
   });
 
   const { getReferenceProps, getFloatingProps, getItemProps } = useInteractions([
@@ -131,6 +141,21 @@ export const MultiLevelMenuItem = React.forwardRef<
     listNavigation,
     typeahead,
   ]);
+
+  const renderLabel = () => {
+    if (isNested) {
+      return React.cloneElement(<MenuItem />, { item: listItem, isNested: isNested });
+    }
+
+    if (typeof label === 'function') {
+      const LabelComponent = label;
+      return <LabelComponent />;
+    }
+
+    if (!(label && typeof label === 'object' && 'items' in label)) {
+      return label;
+    }
+  };
 
   // Event emitter allows you to communicate across tree components.
   // This effect closes all menus when an item gets clicked anywhere
@@ -168,6 +193,7 @@ export const MultiLevelMenuItem = React.forwardRef<
     if (!isOpen && closeContextMenu) {
       closeContextMenu();
     }
+    setIsMenuOpen && setIsMenuOpen(isOpen);
   }, [isOpen]);
 
   // Close the whole menu given an external event
@@ -177,70 +203,91 @@ export const MultiLevelMenuItem = React.forwardRef<
     }
   }, [callToClose]);
 
-  // Used for standalone list
-  const renderItemWrapper = (
-    <FloatingNode id={nodeId}>
-      <div
-        ref={useMergeRefs<HTMLElement>([refs.setReference, item.ref, forwardedRef])}
-        tabIndex={!isNested ? undefined : parent.activeIndex === item.index ? 0 : -1}
-        role={isNested ? 'menuitem' : undefined}
-        data-open={isOpen ? '' : undefined}
-        data-nested={isNested ? '' : undefined}
-        data-focus-inside={hasFocusInside ? '' : undefined}
-        className={css(menuItemWrapperStyles(isOpen, globalItemWrapperStyles, itemWrapperStyles))}
-        {...getReferenceProps(
-          parent.getItemProps({
-            ...props,
-            onFocus(event: React.FocusEvent<HTMLButtonElement>) {
-              props.onFocus?.(event);
-              setHasFocusInside(false);
-              parent.setHasFocusInside(true);
-            },
-          })
-        )}
-        aria-label={typeof label === 'string' ? label : undefined}
-      >
-        <MenuContext.Provider
-          value={{
-            activeIndex,
-            setActiveIndex,
-            getItemProps,
-            setHasFocusInside,
-            isOpen,
-          }}
+  if (!isNested && standaloneList) {
+    return (
+      <FloatingNode id={nodeId}>
+        <div
+          ref={useMergeRefs<HTMLElement>([refs.setReference, item.ref, forwardedRef])}
+          tabIndex={tabIndex}
+          role={isNested ? 'menuitem' : undefined}
+          data-open={isOpen ? '' : undefined}
+          data-nested={isNested ? '' : undefined}
+          data-focus-inside={hasFocusInside ? '' : undefined}
+          className={css(
+            menuItemWrapperStyles(
+              isOpen,
+              getStylesOverrides(listItem, globalItemWrapperStyles),
+              getStylesOverrides(listItem, itemWrapperStyles),
+              listItem
+            )
+          )}
+          {...getReferenceProps(
+            parent.getItemProps({
+              ...props,
+              onFocus(event: React.FocusEvent<HTMLButtonElement>) {
+                props.onFocus?.(event);
+                setHasFocusInside(false);
+                parent.setHasFocusInside(true);
+              },
+            })
+          )}
+          aria-label={typeof label === 'string' ? label : undefined}
         >
-          <FloatingList elementsRef={elementsRef} labelsRef={labelsRef}>
-            <FloatingFocusManager
-              context={floatingContext}
-              modal={false}
-              initialFocus={isNested ? -1 : 0}
-              returnFocus={true}
-            >
-              <ul
-                ref={refs.setFloating}
-                className={css(ulContainerStyles(globalUlStyles, ulStyles, floatingStyles as StyleObject))}
-                data-testid={`${TEST_ID}-list`}
-                {...getFloatingProps()}
+          <MenuContext.Provider
+            value={{
+              activeIndex,
+              setActiveIndex,
+              getItemProps,
+              setHasFocusInside,
+              isOpen,
+              elements: elementsRef.current,
+              setIsOpen,
+            }}
+          >
+            <FloatingList elementsRef={elementsRef} labelsRef={labelsRef}>
+              <FloatingFocusManager
+                context={floatingContext}
+                modal={true}
+                initialFocus={isNested ? -1 : 0}
+                returnFocus={true}
               >
-                {children}
-              </ul>
-            </FloatingFocusManager>
-          </FloatingList>
-        </MenuContext.Provider>
-      </div>
-    </FloatingNode>
-  );
+                <ul
+                  ref={refs.setFloating}
+                  className={css(
+                    ulContainerStyles(globalUlStyles, ulStyles, floatingStyles as StyleObject, renderInPortal)
+                  )}
+                  data-testid={`${TEST_ID}-list`}
+                  {...getFloatingProps({
+                    ...floatingPropsOverrides,
+                  })}
+                >
+                  {children}
+                </ul>
+              </FloatingFocusManager>
+            </FloatingList>
+          </MenuContext.Provider>
+        </div>
+      </FloatingNode>
+    );
+  }
 
-  const renderItem = (
+  return (
     <FloatingNode id={nodeId}>
       <div
         ref={useMergeRefs<HTMLElement>([refs.setReference, item.ref, forwardedRef])}
-        tabIndex={!isNested ? undefined : parent.activeIndex === item.index ? 0 : -1}
+        tabIndex={tabIndex}
         role={isNested ? 'menuitem' : undefined}
         data-open={isOpen ? '' : undefined}
         data-nested={isNested ? '' : undefined}
         data-focus-inside={hasFocusInside ? '' : undefined}
-        className={css(menuItemWrapperStyles(isOpen, globalItemWrapperStyles, itemWrapperStyles))}
+        className={css(
+          menuItemWrapperStyles(
+            isOpen,
+            getStylesOverrides(listItem, globalItemWrapperStyles),
+            getStylesOverrides(listItem, itemWrapperStyles),
+            listItem
+          )
+        )}
         {...getReferenceProps(
           parent.getItemProps({
             ...props,
@@ -249,11 +296,17 @@ export const MultiLevelMenuItem = React.forwardRef<
               setHasFocusInside(false);
               parent.setHasFocusInside(true);
             },
+            onClick(event: React.MouseEvent<HTMLButtonElement>) {
+              if (listItem.subList) {
+                event.stopPropagation();
+              }
+              props.onClick?.(event);
+            },
           })
         )}
         aria-label={typeof label === 'string' ? label : undefined}
       >
-        {isNested ? React.cloneElement(<MenuItem />, { item: listItem, isNested: isNested }) : label}
+        {renderLabel()}
       </div>
       <MenuContext.Provider
         value={{
@@ -262,11 +315,13 @@ export const MultiLevelMenuItem = React.forwardRef<
           getItemProps,
           setHasFocusInside,
           isOpen,
+          elements: elementsRef.current,
+          setIsOpen,
         }}
       >
         <FloatingList elementsRef={elementsRef} labelsRef={labelsRef}>
           {isOpen && (
-            <FloatingPortal>
+            <FloatingParent>
               <FloatingFocusManager
                 context={floatingContext}
                 modal={false}
@@ -275,28 +330,40 @@ export const MultiLevelMenuItem = React.forwardRef<
               >
                 <ul
                   ref={refs.setFloating}
-                  className={css(ulContainerStyles(globalUlStyles, ulStyles, floatingStyles as StyleObject))}
+                  className={css(
+                    ulContainerStyles(globalUlStyles, ulStyles, floatingStyles as StyleObject, renderInPortal)
+                  )}
                   // style={{ ...floatingStyles}}
                   data-testid={`${TEST_ID}-list`}
-                  {...getFloatingProps()}
+                  {...overrides?.ulProps}
+                  {...getFloatingProps({
+                    ...floatingPropsOverrides,
+                  })}
                 >
                   {children}
                 </ul>
               </FloatingFocusManager>
-            </FloatingPortal>
+            </FloatingParent>
           )}
         </FloatingList>
       </MenuContext.Provider>
     </FloatingNode>
   );
+});
 
-  if (!isNested && standaloneList) {
-    return <FloatingTree>{renderItemWrapper}</FloatingTree>;
+export const MultiLevelMenuItem = React.forwardRef<
+  HTMLButtonElement,
+  MultiLevelMenuItemProps & React.HTMLProps<HTMLButtonElement>
+>((props, forwardedRef) => {
+  const parentId = useFloatingParentNodeId();
+
+  if (parentId === null) {
+    return (
+      <FloatingTree>
+        <MenuComponent {...props} ref={forwardedRef} />
+      </FloatingTree>
+    );
   }
 
-  if (!isNested) {
-    return <FloatingTree>{renderItem}</FloatingTree>;
-  }
-
-  return renderItem;
+  return <MenuComponent {...props} ref={forwardedRef} />;
 });

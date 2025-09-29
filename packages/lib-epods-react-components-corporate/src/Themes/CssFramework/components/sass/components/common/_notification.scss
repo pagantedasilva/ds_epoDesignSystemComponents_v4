@@ -1,70 +1,80 @@
 /* Notification */
 [epo-theme='corporate'] [data-epo='epo-notification-#{$version}'],
 [epo-theme='corporate'] ::part(epo-notification-#{$version}) {
-	--epods--notification-body-padding-top: var(--epods--space-inset-m);
-	--epods--notification-body-padding-bottom: var(--epods--space-inset-m);
-	--epods--notification-body-padding-top-onlyText: 8px;
-	--epods--notification-body-padding-bottom-onlyText: 8px;
-	--epods--notification-body-padding-right: var(--epods--space-inset-m);
-	--epods--notification-body-padding-left: var(--epods--space-inset-m);
-	--epods--notification-body-padding-vertical: var(--epods--space-inset-m);
+  --epods--notification-body-padding-top: var(--epods--space-inset-m);
+  --epods--notification-body-padding-bottom: var(--epods--space-inset-m);
+  --epods--notification-body-padding-top-onlyText: 8px;
+  --epods--notification-body-padding-bottom-onlyText: 8px;
+  --epods--notification-body-padding-right: var(--epods--space-inset-m);
+  --epods--notification-body-padding-left: var(--epods--space-inset-m);
+  --epods--notification-body-padding-vertical: var(--epods--space-inset-m);
 
-	--epods--notification-action-margin-top: var(--epods--space-inset-s2);
-	--epods--notification-action-margin-between: var(--epods--space-inset-s);
+  --epods-notification-title-padding-top: var(--epods--space-inset-s);
 
-	--epods--notification-border-width-top: 1px;
-	--epods--notification-border-width-right: 1px;
-	--epods--notification-border-width-bottom: 1px;
-	--epods--notification-border-width-left: 1px;
+  --epods--notification-action-margin-top: var(--epods--space-inset-m);
+  --epods--notification-action-margin-between: var(--epods--space-inset-s);
 
-	--epods--notification-maxWidth: 100%;
-	--epods--notification-width: 100%;
+  --epods--notification-border-width-top: 1px;
+  --epods--notification-border-width-right: 1px;
+  --epods--notification-border-width-bottom: 1px;
+  --epods--notification-border-width-left: 1px;
 
-	--epods--notification-title-size: 16px;
-	--epods--notification-title-lineHeight: 24px;
-	--epods--notification-title-weight: 600;
+  --epods--notification-maxWidth: 100%;
+  --epods--notification-width: 828px;
 
-	--epods--notification-text-size: 14px;
-	--epods--notification-text-lineHeight: 20px;
-	--epods--notification-text-weight: 400;
+  --epods--notification-title-size: 16px;
+  --epods--notification-title-lineHeight: 24px;
+  --epods--notification-title-weight: 600;
 
-	--epods--notification-border-color-neutral: var(--epods--color-corporate-cool-grey-78);
-	--epods--notification-border-color-info: var(--epods--color-corporate-cool-grey-78);
-	--epods--notification-border-color-warning: var(--epods--color-corporate-cool-grey-78);
-	--epods--notification-border-color-error: var(--epods--color-corporate-cool-grey-78);
+  --epods--notification-text-size: 14px;
+  --epods--notification-text-lineHeight: 20px;
+  --epods--notification-text-weight: 400;
 
-	--epods--notification-background-color-neutral: var(--epods--color-signal-neutral-bg);
-	--epods--notification-background-color-info: var(--epods--color-corporate-info-bg);
-	--epods--notification-background-color-warning: var(--epods--color-corporate-warning-bg);
-	--epods--notification-background-color-error: var(--epods--color-corporate-error-bg);
-	--epods--notification-background-color-positive: var(--epods--color-corporate-success-bg);
+  --epods--notification-border-color-neutral: var(--epods--color-corporate-cool-grey-78);
+  --epods--notification-border-color-info: var(--epods--color-corporate-cool-grey-78);
+  --epods--notification-border-color-warning: var(--epods--color-corporate-cool-grey-78);
+  --epods--notification-border-color-error: var(--epods--color-corporate-cool-grey-78);
 
-	--epods--notification-title-margin: 12px 0px 0px 0px;
-	--epods--notification-text-margin: 0px 0px 0px 0px;
+  --epods--notification-background-color-neutral: var(--epods--color-corporate-cool-grey-94);
+  --epods--notification-background-color-info: var(--epods--color-corporate-info-bg);
+  --epods--notification-background-color-warning: var(--epods--color-corporate-warning-bg);
+  --epods--notification-background-color-error: var(--epods--color-corporate-error-bg);
+  --epods--notification-background-color-positive: var(--epods--color-corporate-success-bg);
 
-	--epods--notification-icon-size: 48px;
-	--epods--notification-icon-size-error: 40px;
+  --epods--notification-border-radius: 0px;
 
-	--epods--notification-closeIcon-size: 36px;
-	--epods--closebutton-size: 24px;
+  --epods--notification-title-margin: 12px 0px 0px 0px;
+  --epods--notification-title-margin-bottom: var(--epods--space-inset-xs2);
+  --epods--notification-text-margin: 0px 0px 0px 0px;
 
-	--epods--notification-link-color: var(--epods--color-corporate-primary-blue-40);
-	--epods--notification-link-weight: 600;
-	--epods--notification-link-size: 14px;
-	--epods--notification-link-lineHeight: 20px;
+  --epods--notification-icon-size: 48px;
+  --epods--notification-icon-size-error: 40px;
 
-	--epods--border-radius: 0px;
+  --epods--notification-info-icon-color: var(--epods--color-corporate-primary-blue-47);
+  --epods--notification-neutral-icon-color: var(--epods--color-corporate-cool-grey-47);
+  --epods--notification-warning-icon-color: var(--epods--color-corporate-yellow-38);
+  --epods--notification-error-icon-color: var(--epods--color-corporate-red-43);
 
-	--epods--notification-link-position: relative;
-	--epods--notification-link-right: calc(0px - var(--epods--notification-closeIcon-size));
-	--epods--notification-action-justifyContent: right;
+  --epods--notification-closeIcon-size: 24px;
+  --epods--closebutton-size: 24px;
 
-	--epods--notification-text-family: var(--epods--font-base);
+  --epods--notification-link-color: var(--epods--color-corporate-primary-blue-40);
+  --epods--notification-link-weight: 600;
+  --epods--notification-link-size: 14px;
+  --epods--notification-link-lineHeight: 20px;
 
-	--epods--notification-icon-display: flex;
-	--epods--notification-icon-alignItems: center;
+  --epods--notification-link-position: relative;
+  --epods--notification-link-right: calc(0px - var(--epods--notification-closeIcon-size));
+  --epods--notification-action-justifyContent: right;
 
-	@media screen and (min-width: $epo-laptop-xl2) {
-		--epods--notification-body-padding-left: 16px;
-	}
+  --epods--notification-text-family: var(--epods--font-base);
+
+  --epods--notification-action-button-position: flex-end;
+
+  --epods--notification-icon-display: flex;
+  --epods--notification-icon-alignItems: center;
+
+  @media screen and (min-width: $epo-laptop-small-xl) {
+    --epods--notification-body-padding-left: 16px;
+  }
 }

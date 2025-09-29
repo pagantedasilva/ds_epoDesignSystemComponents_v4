@@ -10,8 +10,7 @@ export type { ProjectDataAlias as ProjectData };
 export type { IUtilityButtonTypeAlias as IUtilityButtonType };
 
 export const HeaderNeutral = forwardRef<HTMLElement, ISmartProps>((props, ref) => {
-  return <View {...props} ref={ref} />
+  return <View {...props} ref={ref} />;
 });
 
 export const HeaderDivider = HeaderDividerInternal;
-

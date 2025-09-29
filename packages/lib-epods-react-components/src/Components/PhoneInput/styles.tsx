@@ -1,5 +1,6 @@
 import { borderColor } from '../../Utilities/utils/Theming';
 import { focusRingNoGap } from '../../Themes/base/focusRing';
+import { StyleObject } from 'styletron-react';
 
 export const rootStyle = (size = 'default') => {
   return {
@@ -19,7 +20,7 @@ export const dropdownStatusStyle = (
   $isFocused: boolean,
   $disabled: boolean,
   readOnly: any
-) => {
+): StyleObject => {
   const focusCrtl = $isFocused
     ? {
         ...focusRingNoGap,

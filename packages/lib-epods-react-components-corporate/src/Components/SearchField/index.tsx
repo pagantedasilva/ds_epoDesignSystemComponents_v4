@@ -1,11 +1,11 @@
 import React, { useState } from 'react';
 
 import { SearchFieldProps } from './types';
-import { iconVariant, iconColor, rootStyles, inputRootStyles, buttonRootStyles } from './styles';
+import { rootStyles, inputRootStyles } from './styles';
 import { Input } from '../Input';
-import { Button } from '../Button';
+import { IconButton } from '../IconButton';
 import { useStyletron } from '@epo/epods-react-components/lib/Themes';
-import { MIcon } from '@epo/epods-react-components/lib/Components/Icon';
+import meta from '../../meta-data.json';
 
 export const SearchField = React.forwardRef((props: SearchFieldProps & { onlyIcon?: boolean }, ref) => {
   const {
@@ -16,12 +16,15 @@ export const SearchField = React.forwardRef((props: SearchFieldProps & { onlyIco
     disabled = false,
     onSearch,
     onChange,
+    onBlur,
+    onFocus,
     value,
     ...rest
   } = props;
   const [css] = useStyletron();
 
   const [inputValue, setInputValue] = useState(value ? `${value}` : '');
+  const [isInputFocused, setIsInputFocused] = useState(false);
 
   const onSearchTrigger = (e) => {
     if (onSearch && inputValue) {
@@ -39,11 +42,24 @@ export const SearchField = React.forwardRef((props: SearchFieldProps & { onlyIco
     }
   };
 
+  const handleFocus = (e) => {
+    setIsInputFocused(true);
+    onFocus?.(e);
+  };
+
+  const handleBlur = (e) => {
+    setIsInputFocused(false);
+    onBlur?.(e);
+  };
+
   return (
-    <div className={`corporate-searchfield-component ${className} ${css({ ...rootStyles(props) })}`}>
+    <div
+      className={`corporate-searchfield-component ${className} ${css({ ...rootStyles(props, isInputFocused) })}`}
+      data-epo={`epo-searchfield-${meta.version}`}
+      {...{ part: `epo-searchfield-${meta.version}` }}
+    >
       <Input
         ref={ref}
-        clearable
         {...rest}
         type="text"
         disabled={disabled}
@@ -53,32 +69,27 @@ export const SearchField = React.forwardRef((props: SearchFieldProps & { onlyIco
           onChange?.(e);
         }}
         onKeyPress={keyPressHandler}
+        onFocus={handleFocus}
+        onBlur={handleBlur}
         disableFocusRing
-        overrides={{
-          Root: {
-            style: (overrideArgs) => {
-              return { ...inputRootStyles(props, overrideArgs) };
+        __internal={{
+          overrides: {
+            Root: {
+              style: () => {
+                return { ...inputRootStyles() };
+              },
             },
           },
         }}
       />
-      <Button
-        className="corporate-searchfield-button"
-        aria-label={buttonLabel}
-        onlyIcon
-        iconAfter="search"
+      <IconButton
+        icon={buttonIcon}
+        size={size}
+        theme={size === 'medium' ? 'tertiary' : 'primary'}
         disabled={disabled}
         onClick={(e) => onSearchTrigger(e)}
-        overrides={{
-          BaseButton: {
-            style: (overrideArgs) => {
-              return { ...buttonRootStyles(props, overrideArgs) };
-            },
-          },
-          EndEnhancer: {
-            component: () => <MIcon icon={buttonIcon} size={iconVariant(size)} color={iconColor(props)} />,
-          },
-        }}
+        aria-label={buttonLabel}
+        shape="last"
       />
     </div>
   );

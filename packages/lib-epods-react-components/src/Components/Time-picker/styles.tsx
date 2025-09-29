@@ -1,3 +1,4 @@
+import { ConfigurationOverride } from 'baseui/helpers/overrides';
 import React from 'react';
 import { focusRing, focusRingNoGap } from '../../Themes/base/focusRing';
 import {
@@ -8,7 +9,6 @@ import {
   marginSize,
   paddingSize,
 } from '../../Utilities/utils/Theming';
-import { Badge } from '../Badge';
 import { MIcon } from '../Icon';
 import { IDummyProps } from './types';
 
@@ -211,7 +211,7 @@ export const optionContentStyle = ($selected: any, $isHighlighted: any, props: a
  * TAGS OVERRIDES
  */
 
-export const tagOverrideDropdown = (props: any) => {
+export const tagOverrideDropdown = (props: any): ConfigurationOverride => {
   const tagBorderColor = (disabled: boolean) => {
     if (props.readOnly) {
       return borderColor('var(--epods--dropdown-multi-tag-readonly-border-color)');

@@ -1,4 +1,5 @@
 import { PaginatorProps, PaginatorTemplateOptions } from 'primereact/paginator';
+import React from 'react';
 
 export type ExtendedPaginatorTemplate =
   | 'Label'
@@ -46,6 +47,12 @@ export interface IDummyOwnProps {
    * @defaultValue FirstPageLink PrevPageLink PageLinks NextPageLink LastPageLink RowsPerPageDropdown
    */
   template?: ExtendedPaginatorTemplate;
+  /**
+   * Custom rows per page dropdown label. Available when the template equals 'ButtonsItemsGoToCorporate'.
+   * @deprecated temporary property, will be removed after i18n integration.
+   * @default 'items per page'
+   */
+  rowsPerPageDropdownLabel?: React.ReactNode;
 }
 
 // Types for event handlings

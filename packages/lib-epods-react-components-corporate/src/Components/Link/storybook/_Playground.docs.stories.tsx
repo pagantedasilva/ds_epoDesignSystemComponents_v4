@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link } from '../index';
-import { LinkProps } from '..';
+import { LinkProps } from '../types';
 import { argTypes } from './config/argTypes';
 
 export default {

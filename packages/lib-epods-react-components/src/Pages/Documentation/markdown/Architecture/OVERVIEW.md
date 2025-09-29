@@ -4,6 +4,8 @@ This repository contains the v4 of the official EPO Design System (DS), a collec
 
 ## Project structure
 
+<!-- TODO remove lerna from docs -->
+
 This monorepo contains multiple libraries managed using Lerna. Here is a brief overview of the packages:
 
 ```bash
@@ -189,6 +191,8 @@ To catch accessibility (a11y) issues as early in the development process as poss
 
 ### Root
 
+ <!-- TODO clean up -->
+
 - **install-all-ci**: Installs all dependencies and creates all necessary symlinks matching exactly `package-lock` versions. Used for CI/CD.
 
 ```sh
@@ -231,7 +235,7 @@ lerna run test --stream
 prettier --write \"./**/*.{js,jsx,mjs,cjs,ts,tsx,json,html}\"
 ```
 
-- **lerna-publish**: Publishes the packages that its version is not already published.
+-// **lerna-publish**: Publishes the packages that its version is not already published.
 
 ```sh
 lerna publish from-package --no-verify-access --yes
@@ -425,7 +429,7 @@ webpack --mode development
 webpack --mode production && node move-dist-to-component
 ```
 
-- **prepublishOnly**: Lifecycle hook from Lerna, called before the publish step.
+- **prepublishOnly**: Lifecycle hook from Lerna, called before the publish step. //
 
 ```sh
 npm run build-prod

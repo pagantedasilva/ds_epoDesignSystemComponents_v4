@@ -3,12 +3,9 @@
 exports[`Badge Component Tests has snapshot render successfully 1`] = `
 <div>
   <span
-    borderradius="4px"
-    borderstyle="none"
-    class=""
+    class=" border-0 "
     data-epo="epo-badge-40x"
-    font-weight="semibold"
-    textcolor="var(--epods--color-corporate-cool-grey-15)"
+    textcolor="var(--epods--color-corporate-neutral-white)"
   >
     1
   </span>

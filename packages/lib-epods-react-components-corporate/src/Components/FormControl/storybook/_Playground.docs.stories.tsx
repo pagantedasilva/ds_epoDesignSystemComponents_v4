@@ -14,18 +14,19 @@ export default {
   },
 };
 
-export const Playground = ({ label, ...args }: FormControlProps) => {
+export const Playground = ({ label, disabled, ...args }: FormControlProps) => {
   return (
     <div style={{ width: '200px' }}>
-      <FormControl {...args} label={label}>
+      <FormControl {...args} label={label} disabled={disabled}>
         <Input aria-label="Input label" id="hello-input"></Input>
       </FormControl>
       <FormControl
         {...args}
+        disabled={disabled}
         label={
           <>
             <FormControlLabel>Label</FormControlLabel>
-            <FormControlTooltip>with Tooltip</FormControlTooltip>
+            <FormControlTooltip disabled={disabled}>with Tooltip</FormControlTooltip>
           </>
         }
       >

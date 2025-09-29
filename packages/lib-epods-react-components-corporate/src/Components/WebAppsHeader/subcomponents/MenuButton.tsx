@@ -13,8 +13,7 @@ export const MenuButton = (props) => {
         <Button
           aria-label={buttonLabel}
           aria-expanded={isOpen ? true : false}
-          size="default"
-          shape="round"
+          shape="rounded"
           theme="minimal"
           iconBefore={isOpen ? 'close' : 'menu'}
           onClick={onClick}
@@ -24,7 +23,7 @@ export const MenuButton = (props) => {
         <Button
           aria-label={buttonLabel}
           aria-expanded={isOpen ? true : false}
-          shape="round"
+          shape="rounded"
           theme="minimal"
           iconBefore={isOpen ? 'menu_close' : 'menu_open'}
           onClick={onClick}

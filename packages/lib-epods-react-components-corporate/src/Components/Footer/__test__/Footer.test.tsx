@@ -34,7 +34,7 @@ describe('Footer Component', () => {
 
   it('renders ExpandableColumn with heading and children', () => {
     render(
-      <ExpandableColumn heading="Expandable Heading">
+      <ExpandableColumn heading={{ text: 'Expandable Heading', url: 'javascript:void(0)' }}>
         <div>Expandable Content</div>
       </ExpandableColumn>
     );

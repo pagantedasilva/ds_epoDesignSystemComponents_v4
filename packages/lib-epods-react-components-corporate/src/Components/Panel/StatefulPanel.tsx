@@ -5,8 +5,6 @@ import { panelOverrides } from './overrides';
 import { renderTitle } from './styles';
 import { CorporateStatefulPanelProps } from './types';
 
-import { Overrides } from 'baseui/overrides';
-
 export const StatefulPanel = ({
   title,
   expanded,
@@ -14,9 +12,8 @@ export const StatefulPanel = ({
   onKeyDown,
   children,
   rounded = 'rounded',
-  chevronPlacement = 'right',
-  theme = 'default',
   onChange,
+  hideSectionBorder = false,
   headerIcon,
   ...props
 }: CorporateStatefulPanelProps) => {
@@ -30,16 +27,16 @@ export const StatefulPanel = ({
   return (
     <BaseStatefulPanel
       {...props}
-      initialState={{expanded: !!expanded}}
+      initialState={{ expanded: !!expanded }}
       hideShadow
       overrides={
         props.overrides
-          ? mergeOverrides(panelOverrides(isExpanded, theme, props), props.overrides as Overrides<any>)
-          : panelOverrides(isExpanded, theme, props)
+          ? mergeOverrides(panelOverrides(isExpanded, hideSectionBorder), props.overrides)
+          : panelOverrides(isExpanded, hideSectionBorder)
       }
       onChange={handlePanelChange}
       title={renderTitle(headerIcon, title)}
-      chevronPlacement={chevronPlacement}
+      chevronPlacement="right"
       rounded={rounded}
     >
       {children}

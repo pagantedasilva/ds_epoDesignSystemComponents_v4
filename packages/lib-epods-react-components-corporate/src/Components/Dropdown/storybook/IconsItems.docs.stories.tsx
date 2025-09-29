@@ -46,7 +46,7 @@ export const IconsLists = ({ error, disabled, ...args }: DropdownProps) => {
       >
         <Dropdown
           {...args}
-          listType="icons"
+          type="icon"
           error={error}
           className={css({ maxWidth: '324px' })}
           id="epo-dropdown-97586"

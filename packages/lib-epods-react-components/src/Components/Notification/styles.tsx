@@ -1,5 +1,5 @@
 import { borderColor, borderRadius, paddingSize } from '../../Utilities/utils/Theming';
-import { StyleObject } from 'styletron-standard';
+import { StyleObject } from 'styletron-react';
 import { KIND } from './';
 
 export const notificationColor = (kind?: KIND): StyleObject => {
@@ -31,7 +31,11 @@ export const notificationColor = (kind?: KIND): StyleObject => {
   }
 };
 
-export const notificationBaseStyle = (kind: KIND | undefined, shadow: boolean | undefined, onlyText?: boolean) => {
+export const notificationBaseStyle = (
+  kind: KIND | undefined,
+  shadow: boolean | undefined,
+  onlyText?: boolean
+): StyleObject => {
   return {
     width: 'var(--epods--notification-width)',
     maxWidth: 'var(--epods--notification-maxWidth)',
@@ -44,7 +48,7 @@ export const notificationBaseStyle = (kind: KIND | undefined, shadow: boolean | 
     borderLeftWidth: 'var(--epods--notification-border-width-left)',
     borderRightWidth: 'var(--epods--notification-border-width-right)',
     borderStyle: 'solid',
-    ...borderRadius('var(--epods--border-radius)'),
+    ...borderRadius('var(--epods--notification-border-radius)'),
 
     boxShadow: shadow ? 'var(--epods--box-shadow-forth-bottom)' : 'none',
     ...paddingSize(
@@ -67,11 +71,12 @@ export const notificationTextStyle: React.CSSProperties = {
   color: 'var(--epods--color-text-primary)',
 };
 
-export const notificationActionStyle: React.CSSProperties = {
+export const notificationActionStyle = (styleOverrides?: StyleObject): StyleObject => ({
   marginTop: 'var(--epods--notification-action-margin-top)',
   display: 'flex',
   alignItems: 'center',
-};
+  ...(styleOverrides || {}),
+});
 
 export const notificationExternalLinkStyle: StyleObject = {
   marginRight: 'var(--epods--notification-action-margin-between) !important',

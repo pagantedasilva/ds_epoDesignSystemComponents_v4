@@ -1,7 +1,7 @@
 /* eslint-disable @typescript-eslint/no-unused-vars */
 import { mergeOverrides } from 'baseui';
 import { Datepicker as DatePicker } from 'baseui/datepicker';
-import { enGB } from 'date-fns/locale';
+import enGB from 'date-fns/locale/en-GB';
 import React from 'react';
 import { withPermissionsProps } from '../../Utilities/hoc';
 import { getHTMLAttributes } from '../../Utilities/utils/Funtions/data-aria-attrs';
@@ -28,6 +28,8 @@ export const View = React.forwardRef((props: EpoType, ref: any) => {
     range = false,
     ...rest
   } = props;
+
+  console.log({ enGB });
 
   const HTMLAttrs = getHTMLAttributes(props);
   let InputOverrides = { ...overrides?.Input };

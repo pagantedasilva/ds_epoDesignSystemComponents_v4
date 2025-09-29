@@ -1,32 +1,41 @@
 import React from 'react';
-import { LinkProps } from '../..';
 import { Link } from '../../index';
-import { argTypes } from '../config/argTypes';
-import { MIcon } from '@epo/epods-react-components/lib/Components/Icon';
+import { PdfDoc } from '@epo/epods-svg-icons/lib/Icons/PdfDoc';
 
 export default {
   title: 'Navigation/Link/List',
   component: Link,
-  argTypes: argTypes,
 };
 
-export const List = ({ ...args }: LinkProps) => {
+export const List = () => {
   return (
     <div className="d-flex" style={{ gap: '32px' }}>
       <div className="d-flex flex-column justify-content-between" style={{ gap: '16px' }}>
         <div className="h5">Normal</div>
-        <div className="d-flex" style={{ gap: '6px', lineHeight: '24px', fontSize: '16px' }}>
-          <MIcon icon={'open_in_new'} size={'24px'} />
-          <Link {...args} />
-        </div>
+        <Link hasIcon="list" icon="arrow_forward" href="#">
+          List label content
+        </Link>
       </div>
 
       <div className="d-flex flex-column justify-content-between" style={{ gap: '16px' }}>
         <div className="h5">Small</div>
-        <div className="d-flex" style={{ gap: '6px', lineHeight: '20px', fontSize: '14px' }}>
-          <MIcon icon={'open_in_new'} size={'20px'} />
-          <Link {...args} />
-        </div>
+        <Link
+          hasIcon="list"
+          icon="open_in_new"
+          size="small"
+          href="#"
+          title="Open List label content in a new tab"
+          aria-label="List label content open in a new tab"
+        >
+          List label content
+        </Link>
+      </div>
+
+      <div className="d-flex flex-column justify-content-between" style={{ gap: '16px' }}>
+        <div className="h5">DS SVG React component</div>
+        <Link hasIcon="list" href="#" icon={<PdfDoc size="small" />}>
+          Label content
+        </Link>
       </div>
     </div>
   );

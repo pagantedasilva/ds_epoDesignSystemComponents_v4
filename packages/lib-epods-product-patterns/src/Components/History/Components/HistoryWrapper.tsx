@@ -1,8 +1,9 @@
 import { styled } from 'styletron-react';
+import { HistoryMode } from '../types';
 
-export default styled('div', (props: any) => ({
+export default styled<'div', { mode?: HistoryMode }>('div', ({ mode }) => ({
   backgroundColor: 'var(--epods--color-grey-0)',
-  display: props.mode === 'list' ? 'flex' : props.mode,
+  display: mode === 'list' ? 'flex' : mode,
   gridGap: '0px',
   gridTemplateColumns: 'repeat(auto-fill, minmax(384px, 1fr))',
   gridAutoRows: 'minmax(calc(20px * 4),auto)',

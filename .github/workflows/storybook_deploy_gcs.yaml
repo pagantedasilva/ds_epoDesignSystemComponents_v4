@@ -60,10 +60,14 @@ jobs:
         with:
           fetch-depth: 0
 
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
           node-version: ${{ github.event.inputs.node_version || env.NODE_VERSION }}
+          cache: 'pnpm'
 
       - name: Private EPO actions checkout
         uses: actions/checkout@v4
@@ -100,9 +104,9 @@ jobs:
           build-config: |
             dir: "."
             buildCmds: |
-              npm run install-all-ci &&
-              npm run build-prod &&
-              npm run $PACKAGE_ALIAS:build-storybook
+              pnpm install --no-frozen-lockfile &&
+              pnpm run build-prod &&
+              pnpm run $PACKAGE_ALIAS:build-storybook
       
       - name: Verify Storybook output
         run: |

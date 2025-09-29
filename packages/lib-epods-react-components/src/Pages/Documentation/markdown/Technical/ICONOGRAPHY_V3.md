@@ -17,7 +17,7 @@
 
 ## Host-level configuration
 
-### Host with MFEs running on the mixed DS versions 
+### Host with MFEs running on the mixed DS versions
 
 - For v3: older than 3.4.0, as well as 3.4.0 and newer
 - For v4: older than 4.3.0, as well as 4.3.0 and newer

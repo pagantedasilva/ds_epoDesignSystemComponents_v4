@@ -1,5 +1,5 @@
 import React from 'react';
-import { render, screen, fireEvent } from '@testing-library/react';
+import { render, screen } from '@testing-library/react';
 import { Paginator } from '..';
 
 describe('Paginator', () => {
@@ -24,7 +24,7 @@ describe('Paginator', () => {
 
   it('renders the dropdown for items per page', () => {
     render(<Paginator {...defaultProps} />);
-    expect(screen.getByText('10 Items per page')).toBeInTheDocument();
+    expect(screen.getByText('10 items per page')).toBeInTheDocument();
   });
 
   it('highlights the current page button', () => {

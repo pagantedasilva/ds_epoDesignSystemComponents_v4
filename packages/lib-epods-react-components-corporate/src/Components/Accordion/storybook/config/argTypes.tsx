@@ -13,126 +13,19 @@ export const argTypes = {
     defaultValue: 'accordion-id',
     hide: true,
   },
-  hideSeparator: {
-    description: 'Hide the separator between the header and the body',
-    table: {
-      category: 'Appearance',
-      type: {
-        summary: 'Boolean',
-      },
-    },
-    control: {
-      type: 'boolean',
-    },
-    defaultValue: false,
-  },
-  hideVerticalSpacing: {
-    description: 'Hide the vertical spacing between the header and the body',
-    table: {
-      category: 'Appearance',
-      type: {
-        summary: 'Boolean',
-      },
-    },
-    control: {
-      type: 'boolean',
-    },
-    defaultValue: false,
-  },
-  hideHorizontalSpacing: {
-    description: 'Hide the horizontal spacing for the selected container',
-    table: {
-      category: 'Appearance',
-      type: {
-        summary: 'Boolean',
-      },
-    },
-    control: {
-      type: 'boolean',
-    },
-    defaultValue: false,
-  },
-  theme: {
-    description: 'Themes attribute',
-    table: {
-      category: 'Theme',
-      type: {
-        summary: 'String',
-      },
-      defaultValue: {
-        summary: 'default',
-      },
-    },
-    control: {
-      type: 'select',
-      options: ['default', 'light-grey', 'dark-grey'],
-    },
-    defaultValue: 'default',
-  },
   size: {
     description: 'Sets the size density for the panel',
     table: {
       category: 'Appearance',
       type: {
-        summary: 'String',
+        summary: 'default | compact',
       },
     },
     control: {
       type: 'select',
-      options: ['large', 'default', 'compact', 'mini'],
+      options: ['default', 'compact'],
     },
     defaultValue: 'default',
-  },
-  rounded: {
-    description: 'Rounding of the corners',
-    table: {
-      category: 'Appearance',
-      type: {
-        summary: 'String',
-      },
-    },
-    control: {
-      type: 'select',
-      options: ['rounded', 'rounded-sm', 'rounded-lg', 'rounded-0'],
-    },
-    defaultValue: 'rounded',
-  },
-  contentBackground: {
-    description: 'Set the content background color',
-    table: {
-      category: 'Appearance',
-      type: {
-        summary: 'String',
-      },
-    },
-    control: {
-      type: 'color',
-    },
-  },
-  secondLevel: {
-    description: 'Set a panel as the second level panel',
-    table: {
-      category: 'Behavior',
-      type: {
-        summary: 'Boolean',
-      },
-    },
-    control: {
-      type: 'boolean',
-    },
-    defaultValue: false,
-  },
-  transparentContent: {
-    description: 'Set content background to transparent',
-    table: {
-      category: 'Appearance',
-      type: {
-        summary: 'Color',
-      },
-    },
-    control: {
-      type: 'color',
-    },
   },
   wrapperClassName: {
     description: 'Injects a className attribute in the root tag',
@@ -148,7 +41,8 @@ export const argTypes = {
     defaultValue: 'wrapper-class',
   },
   accordion: {
-    description: 'Sets the panel as an accordion',
+    description:
+      'Determines how many panels may be expanded at a time. If set to true it will collapse a current panel when a new panel is expanded. If set to false more than one panel may be expanded at a time.',
     table: {
       category: 'Behavior',
       type: {
@@ -185,45 +79,6 @@ export const argTypes = {
       type: 'object',
     },
     defaultValue: {},
-  },
-  overrides: {
-    description: 'Allows to override the default styles and components',
-    table: {
-      category: 'Style',
-      type: {
-        summary: 'Object',
-      },
-    },
-    control: {
-      type: 'object',
-    },
-    defaultValue: {},
-  },
-  renderPanelContent: {
-    description: 'Determines whether to render the panel content',
-    table: {
-      category: 'Behavior',
-      type: {
-        summary: 'Boolean',
-      },
-    },
-    control: {
-      type: 'boolean',
-    },
-    defaultValue: true,
-  },
-  renderAll: {
-    description: 'Determines whether to render all content at once',
-    table: {
-      category: 'Behavior',
-      type: {
-        summary: 'Boolean',
-      },
-    },
-    control: {
-      type: 'boolean',
-    },
-    defaultValue: false,
   },
   space: { table: { disable: true }, hide: true },
   fit: { table: { disable: true }, hide: true },

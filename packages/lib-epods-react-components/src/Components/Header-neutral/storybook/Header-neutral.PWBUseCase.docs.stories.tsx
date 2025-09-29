@@ -39,7 +39,7 @@ const HeaderNeutralSample = React.forwardRef<HTMLElement, HeaderNeutralProps>(({
   useKeyboardShortcut({
     id: 'HEADER_SIDEBAR',
     handler: () => {
-      if (ref && "current" in ref && ref.current) {
+      if (ref && 'current' in ref && ref.current) {
         const headerElement = ref.current as HTMLElement;
         (headerElement.querySelector('[data-id="header-sidebar-button"]') as HTMLButtonElement).click();
       }
@@ -49,7 +49,7 @@ const HeaderNeutralSample = React.forwardRef<HTMLElement, HeaderNeutralProps>(({
   useKeyboardShortcut({
     id: 'HEADER_HELP',
     handler: () => {
-      if (ref && "current" in ref && ref.current) {
+      if (ref && 'current' in ref && ref.current) {
         const headerElement = ref.current as HTMLElement;
         (headerElement.querySelector('[data-id="Open Help"]') as HTMLButtonElement).click();
       }
@@ -59,7 +59,7 @@ const HeaderNeutralSample = React.forwardRef<HTMLElement, HeaderNeutralProps>(({
   useKeyboardShortcut({
     id: 'HEADER_APP_SWITCHER',
     handler: () => {
-      if (ref && "current" in ref && ref.current) {
+      if (ref && 'current' in ref && ref.current) {
         const headerElement = ref.current as HTMLElement;
         (headerElement.querySelector('[data-id="Apps switcher storybook"]') as HTMLButtonElement).click();
       }
@@ -104,31 +104,33 @@ const HeaderNeutralSample = React.forwardRef<HTMLElement, HeaderNeutralProps>(({
               isEnabled: true,
               tooltip: { open: 'close help', close: 'open help' },
               dataProjectMatomoId: 'click-help-project',
-              onClick: (event) => { console.log('help', event) }
+              onClick: (event) => {
+                console.log('help', event);
+              },
             },
             sideCanvasProps: {
               title: 'Help',
               container: HelpContainer,
-            }
+            },
           },
           '2ndWindow': {
             buttonProps: {
               isEnabled: true,
               tooltip: 'Storybook 2ndWindow',
               dataProjectMatomoId: 'click-2ndWindow-project',
-              onClick: (event) => console.log(event)
+              onClick: (event) => console.log(event),
             },
           },
           appSwitcher: {
             buttonProps: {
               isEnabled: true,
               tooltip: { open: 'close app switcher', close: 'open app switcher' },
-              dataProjectMatomoId: 'click-appSwitcher-project'
+              dataProjectMatomoId: 'click-appSwitcher-project',
             },
             sideCanvasProps: {
               container: AppSwitcherContainer,
-            }
-          }
+            },
+          },
         }}
         productLogo
         productLogoContainer={<MIcon icon="toolbar_position_top" size="var(--epods--icon-medium)" />}
@@ -157,14 +159,8 @@ export const PWBUseCase = () => {
   const ref = React.useRef<HTMLElement>(null);
 
   return (
-    <KeyboardShortcutsProvider
-      allShortcuts={headerShortcuts}
-      workspace="HEADER_NEUTRAL_STORY"
-      disableKSInternalDrawer
-    >
+    <KeyboardShortcutsProvider allShortcuts={headerShortcuts} workspace="HEADER_NEUTRAL_STORY" disableKSInternalDrawer>
       <HeaderNeutralSample ref={ref} />
     </KeyboardShortcutsProvider>
   );
 };
-
-

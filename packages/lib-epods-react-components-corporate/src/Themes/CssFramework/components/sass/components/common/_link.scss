@@ -1,7 +1,7 @@
 /* Link */
 [epo-theme='corporate'] [data-epo='epo-link-#{$version}'],
 [epo-theme='corporate'] ::part(epo-link-#{$version}) {
-  --epods--link-text: var(--epods--color-text-primary-action);
+  --epods--link-text: var(--epods--color-link-text);
   --epods--link-visited: var(--epods--color-link-text-visited);
   --epods--link-hover: var(--epods--color-link-text-hover);
   --epods--link-active: var(--epods--color-link-text-active);
@@ -10,6 +10,8 @@
   --epods--link-border-bottom-width: 0;
   --epods--link-font-family: var(--epods--font-base-semibold);
   --epods--link-after-height: 1px;
+  --epods--link-border-radius: var(--epods--border-radius);
+  --epods--link-text-decoration-line: underline;
 
   /**
 	FONT SIZE
@@ -17,14 +19,14 @@
 
   --epods--link-default-font-size: inherit;
   --epods--link-compact-font-size: inherit;
-  --epods--link-mini-font-size: inherit;
+  --epods--link-mini-font-size: var(--epods--font-size-c5s, inherit);
   --epods--link-large-font-size: inherit;
 
   /**
 	LINE HEIGHT SIZE
 	*/
-  --epods--link-default-line-height: inherit;
+  --epods--link-default-line-height: var(--epods--line-height-link, inherit);
   --epods--link-compact-line-height: inherit;
-  --epods--link-mini-line-height: inherit;
+  --epods--link-mini-line-height: var(--epods--line-height-c5s, inherit);
   --epods--link-large-line-height: inherit;
 }

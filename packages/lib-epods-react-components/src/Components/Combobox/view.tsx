@@ -49,5 +49,3 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
     />
   );
 });
-
-export default View;

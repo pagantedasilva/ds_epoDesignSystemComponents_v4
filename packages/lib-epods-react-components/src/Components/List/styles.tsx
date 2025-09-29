@@ -1,5 +1,4 @@
-import { StyleObject } from 'styletron-standard';
-import { Theme } from '../../Themes/themeProvider/ThemeProvider';
+import { StyleObject } from 'styletron-react';
 import { marginSize } from '../../Utilities/utils/Theming';
 
 export const ListItemStyle = ({
@@ -14,7 +13,7 @@ export const ListItemStyle = ({
   $disabled?: boolean;
   $selected: boolean;
   isCustom?: boolean;
-}) => {
+}): StyleObject => {
   const _hoverDisabled = $disabled ? { borderColor: 'transparent' } : {};
 
   return {

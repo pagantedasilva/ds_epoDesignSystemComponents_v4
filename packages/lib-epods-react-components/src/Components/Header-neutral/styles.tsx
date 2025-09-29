@@ -22,13 +22,13 @@ export const headerRootStyles = ({ zIndex, size }) => {
 export const iconWrapperStyle = (size) => {
   return size === 'compact'
     ? {
-      width: '36px',
-      height: '36px',
-    }
+        width: '36px',
+        height: '36px',
+      }
     : {
-      width: '42px',
-      height: '42px',
-    };
+        width: '42px',
+        height: '42px',
+      };
 };
 
 export const dividerStyle = ({ hasLeftSpacing = true, hasRightSpacing = true }) => ({

@@ -29,7 +29,7 @@ ul[data-epo='epo-list-#{$version}'] li[aria-expanded='true']:not([aria-selected=
 /* Remove margin on submenu popovers 
   TODO: check for v4 
 */
-[data-baseweb='popover']:not([data-epo='epo-popover-#{$version}']) {
+[data-baseweb='popover']:not([data-epo='epo-popover-#{$version}']):not([data-epo='epo-tooltip-#{$version}']) {
   margin: 0 !important;
 }
 

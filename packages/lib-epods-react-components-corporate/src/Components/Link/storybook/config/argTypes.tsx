@@ -11,4 +11,22 @@ export const argTypes = {
     control: { type: 'text' },
     defaultValue: '#',
   },
+  size: {
+    table: { category: 'Theme and layout', type: { summary: 'String' } },
+    description: 'Defines the visual size of the link.',
+    control: { type: 'select', options: ['small', 'default'] },
+    defaultValue: 'default',
+  },
+  hasIcon: {
+    table: { category: 'Theme and layout', type: { summary: 'before | list | undefined' } },
+    control: { type: 'select', options: ['before', 'list', undefined] },
+    description: 'Determines if and where the icon is rendered: before the text or in a list-style layout.',
+    defaultValue: undefined,
+  },
+  icon: {
+    table: { category: 'Theme and layout', type: { summary: 'ReactNode' } },
+    control: { type: 'text' },
+    description: 'The icon to display if `hasIcon` is provided. Can be a ligature, SVG, or React node.',
+    defaultValue: 'open_in_new',
+  },
 };

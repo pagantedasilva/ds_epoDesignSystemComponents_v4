@@ -2,13 +2,50 @@
 
 exports[`Chip Component Tests has snapshot render successfully 1`] = `
 <div>
+  <span>
+    <span
+      class="tag undefined "
+      data-baseweb="tag"
+      data-epo="epo-tag-40x"
+      part="epo-tag-40x"
+    >
+      <span
+        class=""
+        data-epo="epo-tag-text"
+      >
+        <div
+          class="d-flex align-items-center"
+        >
+          <span
+            style="overflow: var(--epods--tag-content-overflow, hidden); text-overflow: var(--epods--tag-content-text-overflow, ellipsis);"
+          >
+            <div>
+              This is a div to test snapshots of the Chip component.
+            </div>
+          </span>
+        </div>
+      </span>
+    </span>
+  </span>
+</div>
+`;
+
+exports[`GhostChip Component Tests renders snapshot successfully 1`] = `
+<div>
   <span
-    class="  "
-    data-epo="epo-badge-40x"
+    class="tag undefined "
+    data-baseweb="tag"
+    data-epo="epo-tag-40x"
+    part="epo-tag-40x"
+    role="button"
+    tabindex="0"
   >
-    <div>
-      This is a div to test snapshots of the Chip component.
-    </div>
+    <span
+      class=""
+      data-epo="epo-tag-text"
+    >
+      Snapshot Ghost Chip
+    </span>
   </span>
 </div>
 `;

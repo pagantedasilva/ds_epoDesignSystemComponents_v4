@@ -13,6 +13,8 @@ The DS uses a variety of actions. Firstly, we have actions that perform various 
 
 This action leverages the [reusable workflows](https://git.epo.org/platform/workflow-collection/tree/master) provided by **_platform_** organisation. Using the parameters contained in `project.yaml` we indicate the workflow what is our project's `build` command and what we want to use for `staticAnalysis`.
 
+<!-- TODO clean up npm run install-all-ci -->
+
 This workflow is executed for every PR and for any push. This action will execute the build and test the whole monorepository `npm run install-all-ci && npm run build-prod && npm run test` on the build step. Also, it will execute the `staticAnalysis` step in `develep` (production branch). The static analysis includes the scan of the DS by Axe linter & sonarqube and post the findings in sonarqube's platform.
 
 To see more specifics and the details of the workflow, such as the [workflow steps](https://git.epo.org/platform/workflow-collection/blob/master/docs/generic-workflow.md#workflow-steps), please refer to the official documentation.
@@ -79,6 +81,8 @@ The version bumping follows changesets rules:
 
 ### Publish package
 
+<!-- TODO remove lerna from docs -->
+
 This action is used to publish the NPM packages to EPO's GAR. This action is triggered manually and it requires to check what packages will be bundled and published, the node version can also be specified and by default it uses `v20.X`.
 This action, will bump up the version of any packages checked on the `workflow_dispatch` input. Will make sure that everything builds and test are passing. Finally, it will publish any package version that's not already present in GAR `npm run install-all-ci && npm run build-prod && npm run test && npm run lerna-publish`.
 
@@ -134,6 +138,7 @@ This action, similar to [Deploy static content to Pages](#deploy-static-content-
 > This action can be triggered from the default `develop` branch to keep the deployed version of the Storybook’s static files up-to-date.
 
 This action enables you to:
+
 1. Choose the package, which Storybook is about to deploy to the GCS: `lib-epods-react-components` or `lib-epods-react-components-corporate`.
 1. Select if the deployment is for production or not.
    - The deployed production Storybooks are available in the `p-epo-doctools-eu-gcs-designsystem` GCS bucket.
@@ -147,7 +152,7 @@ This action enables you to:
 |      `lib-epods-react-components`      | <x.y.z> |  `https://designsystem.apps-staging.epo.org/storybook/neutral/<x.y>/`  |
 | `lib-epods-react-components-corporate` | <x.y.z> | `https://designsystem.apps-staging.epo.org/storybook/corporate/<x.y>/` |
 
-#### Production public URLs 
+#### Production public URLs
 
 Available on [https://designsystem.epo.org/](https://designsystem.epo.org/) and [https://designsystem.internal.epo.org/](https://designsystem.internal.epo.org/).
 
@@ -168,6 +173,7 @@ Available on [https://designsystem.epo.org/](https://designsystem.epo.org/) and 
 #### How it works
 
 1. **Extract issue number**
+
    1. The workflow reads the branch name (e.g. `issue-2499/some-feature`).
    1. The workflow extracts the `issue-XXX` or `issue_XXX` pattern and saves `XXX` as the issue number.
 
@@ -175,7 +181,7 @@ Available on [https://designsystem.epo.org/](https://designsystem.epo.org/) and 
    1. The workflow fetches the current PR description.
    1. It searches for the placeholder comment `<!-- ISSUE_LINK -->`.
    1. If the comment was found, the workflow replaces it with a proper clickable link:  
-     `[#2499](https://git.epo.org/ORG/DS-management/issues/2499)`
+      `[#2499](https://git.epo.org/ORG/DS-management/issues/2499)`
 
 <img src="images/autolinking_issue.png" alt="Scheme of GitHub issue linking to the PR" width="550">
 

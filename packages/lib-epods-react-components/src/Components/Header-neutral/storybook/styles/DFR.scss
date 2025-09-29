@@ -1,9 +1,9 @@
 [data-epo='epo-header-neutral-demo-dfr'] {
-    @media only screen and (max-width: 959px) {
-        --epods--right-layout-dropdown-button-display: inline-flex;
-        --epods--right-layout-container-button-display: none;    
-    }
-    
-    --epods--right-layout-dropdown-button-display: none;    
-    --epods--right-layout-container-button-display: inline-flex;    
+  @media only screen and (max-width: 959px) {
+    --epods--right-layout-dropdown-button-display: inline-flex;
+    --epods--right-layout-container-button-display: none;
+  }
+
+  --epods--right-layout-dropdown-button-display: none;
+  --epods--right-layout-container-button-display: inline-flex;
 }

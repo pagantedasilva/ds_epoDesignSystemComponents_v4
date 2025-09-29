@@ -11,4 +11,11 @@ export type InputProps = Omit<
   | 'clearTooltipPlacement'
   | 'onClearClick'
   | 'onlyIcon'
->;
+  | 'readOnly'
+  | 'clearable'
+> & {
+  __internal?: {
+    overrides?: BaseInputProps['overrides'];
+    clearable?: boolean;
+  };
+};

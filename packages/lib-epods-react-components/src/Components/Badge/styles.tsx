@@ -1,4 +1,4 @@
-import { StyleObject } from 'styletron-standard';
+import { StyleObject } from 'styletron-react';
 import { BadgeProps } from '.';
 import { borderColor as bColor, borderWidth as bWidth } from '../../Utilities/utils/Theming';
 import { TBadgeColors, TSize } from './types';

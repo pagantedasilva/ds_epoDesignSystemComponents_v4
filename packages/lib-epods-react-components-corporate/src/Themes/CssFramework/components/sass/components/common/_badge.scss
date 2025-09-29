@@ -1,7 +1,6 @@
 /* Badge */
 [epo-theme='corporate'] [data-epo='epo-badge-#{$version}'],
 :root [epo-theme='corporate'] ::part(epo-badge-#{$version}) {
-  --epods--badge-compact-min-width: 18px;
-  --epods--badge-compact-height: 18px;
-
+  --epods--badge-compact-min-width: 19px;
+  --epods--badge-compact-height: 20px;
 }

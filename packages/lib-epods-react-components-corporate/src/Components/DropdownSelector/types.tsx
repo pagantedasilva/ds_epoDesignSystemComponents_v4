@@ -1,5 +1,9 @@
 import { ReactElement } from 'react';
 
+import { PLACEMENT } from 'baseui/popover';
+import { SelectProps } from 'baseui/select';
+import { StyleObject } from 'src/Themes';
+
 export type DropdownSelectorProps = {
   children: ReactElement<DropdownSelectorOptionProps> | ReactElement<DropdownSelectorOptionProps>[];
   variant?: 'main' | 'secondary';
@@ -8,7 +12,14 @@ export type DropdownSelectorProps = {
   onSelect?: (value) => void;
   value?: DropdownSelectorOptionObject[];
   placeholder?: string;
-} & React.ComponentProps<'div'>;
+  listPlacement?: (typeof PLACEMENT)[keyof typeof PLACEMENT];
+  customContainerStyles?: StyleObject;
+  /**
+   * If true, applies the standard Dropdown component style.
+   */
+  isCommon?: boolean;
+} & React.ComponentProps<'div'> &
+  Pick<SelectProps, 'overrides' | 'getOptionLabel'>;
 
 export type DropdownSelectorOptionProps = {
   children: React.ReactNode;

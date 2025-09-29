@@ -65,31 +65,45 @@
   --epods--dropdown-background-color: var(--epods--color-bg-input);
   --epods--dropdown-background-color-disabled: var(--epods--color-corporate-cool-grey-97);
 
-  --epods--dropdown-popover-border-radius: 6px;
+  --epods--dropdown-popover-border-radius: var(--epods--border-radius);
   --epods--dropdown-popover-border-color: var(--epods--color-corporate-cool-grey-73);
   --epods--dropdown-popover-box-shadow: 0px 2px 15px 0px rgba(0, 0, 0, 0.1);
-  --epods--dropdown-popover-padding-top: 5px;
-  --epods--dropdown-popover-padding-bottom: 5px;
-  --epods--dropdown-popover-padding-y: 5px;
-  --epods--dropdown-popover-active-list-additional-padding: 30px;
+  --epods--dropdown-popover-padding-top: var(--epods--space-inset-xxs);
+  --epods--dropdown-popover-padding-bottom: var(--epods--space-inset-xxs);
+  --epods--dropdown-popover-padding-y: var(--epods--space-inset-xxs);
+  --epods--dropdown-popover-active-list-additional-padding: 26px;
 
   // 'regular' size
-  --epods--dropdown-popover-option-regular-size-padding-top: 14px;
-  --epods--dropdown-popover-option-regular-size-padding-right: 16px;
-  --epods--dropdown-popover-option-regular-size-padding-left: 15px;
-  --epods--dropdown-popover-option-regular-size-padding-bottom: 10px;
+  --epods--dropdown-popover-option-regular-size-padding-top: var(--epods--space-inset-s);
+  --epods--dropdown-popover-option-regular-size-padding-right: var(--epods--space-inset-s3);
+  --epods--dropdown-popover-option-regular-size-padding-bottom: var(--epods--space-inset-s);
+  --epods--dropdown-popover-option-regular-size-padding-left: var(--epods--space-inset-s);
+  --epods--dropdown-popover-option-regular-height: var(--epods--space-inset-xl);
+
+  --epods--dropdown-popover-header-regular-size-padding-top: var(--epods--space-inset-s);
+  --epods--dropdown-popover-header-regular-size-padding-right: var(--epods--space-inset-m);
+  --epods--dropdown-popover-header-regular-size-padding-left: var(--epods--space-inset-s);
+  --epods--dropdown-popover-header-regular-size-padding-bottom: var(--epods--space-inset-xs2);
+
   // 'dense' size
-  --epods--dropdown-popover-option-dense-size-padding-top: 6px;
-  --epods--dropdown-popover-option-dense-size-padding-right: 16px;
-  --epods--dropdown-popover-option-dense-size-padding-left: 6px;
-  --epods--dropdown-popover-option-dense-size-padding-bottom: 10px;
-  --epods--dropdown-popover-option-separation: 3px;
+  --epods--dropdown-popover-option-dense-size-padding-top: var(--epods--space-inset-xxs);
+  --epods--dropdown-popover-option-dense-size-padding-right: var(--epods--space-inset-s);
+  --epods--dropdown-popover-option-dense-size-padding-left: var(--epods--space-inset-xs2);
+  --epods--dropdown-popover-option-dense-size-padding-bottom: var(--epods--space-inset-xxs);
+  --epods--dropdown-popover-option-dense-height: var(--epods--space-inset-l);
+
+  --epods--dropdown-popover-header-dense-size-padding-top: var(--epods--space-inset-xs2);
+  --epods--dropdown-popover-header-dense-size-padding-right: var(--epods--space-inset-s);
+  --epods--dropdown-popover-header-dense-size-padding-left: var(--epods--space-inset-xs2);
+  --epods--dropdown-popover-header-dense-size-padding-bottom: 0px;
+
+  --epods--dropdown-popover-option-separation: 0px;
   --epods--dropdown-popover-option-color-selected: #0262ca;
   --epods--dropdown-popover-option-tick-display: block;
   --epods--dropdown-popover-option-multi-checkbox-display: none;
   --epods--dropdown-popover-option-active-border-color: transparent;
 
-  @media screen and (min-width: $epo-laptop-xl2) {
+  @media screen and (min-width: $epo-laptop-small-xl) {
     /* Dropdown */
     --epods--dropdown-input-size-default: 24px;
     --epods--dropdown-height-default: 30px;
@@ -99,7 +113,7 @@
 
     /* Popover */
     --epods--dropdown-popover-padding-v: 8px;
-    --epods--dropdown-popover-padding-h: 5px;
+    --epods--dropdown-popover-padding-h: 0px;
     --epods--dropdown-popover-option-padding-v: 4px;
     --epods--dropdown-popover-option-padding-h: 8px;
 

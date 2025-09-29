@@ -16,7 +16,12 @@ const HeaderContainer = React.forwardRef((props: IDummyProps, ref: any) => {
   }
 
   return (
-    <header data-epo={`epo-header-neutral-${meta.version}`} className={cssClass} data-testid="header-container" ref={ref}>
+    <header
+      data-epo={`epo-header-neutral-${meta.version}`}
+      className={cssClass}
+      data-testid="header-container"
+      ref={ref}
+    >
       {children}
     </header>
   );

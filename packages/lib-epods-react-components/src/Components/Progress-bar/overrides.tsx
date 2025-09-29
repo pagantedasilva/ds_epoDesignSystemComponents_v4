@@ -2,8 +2,9 @@ import { getBaseCustomProps } from '../../Utilities/types/SharedProps';
 import meta from '../../meta-data.json';
 import { barContainerStyle, barLabelStyle, barProgressLargeStyle, barStyle } from './styles';
 import { ISmartProps } from './types';
+import { OverrideObject } from 'baseui/helpers/overrides';
 
-export const overrides = (props: ISmartProps, HTMLAttrs: any) => {
+export const overrides = (props: ISmartProps, HTMLAttrs: any): { [key in string]: OverrideObject } => {
   const { showLabel, getProgressLabel, ...rest } = props;
   return {
     Root: {

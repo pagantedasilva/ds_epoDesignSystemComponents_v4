@@ -58,7 +58,6 @@ export const DropdownButton = () => {
             <Button iconBefore="mode_edit" iconAfter="keyboard_arrow_down" size="default" aria-label="Edit" />
           }
           onClick={(selectedItem) => {
-            alert('element Clicked');
             console.log('selectedItem', selectedItem);
           }}
         />

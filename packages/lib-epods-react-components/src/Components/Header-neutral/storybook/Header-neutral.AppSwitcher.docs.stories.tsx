@@ -142,12 +142,12 @@ export const AppSwitcherCustomApps = () => {
           buttonProps: {
             isEnabled: true,
             tooltip: { open: 'close app switcher', close: 'open app switcher' },
-            dataProjectMatomoId: 'click-appSwitcher-project'
+            dataProjectMatomoId: 'click-appSwitcher-project',
           },
           sideCanvasProps: {
             container: AppSwitcherContainer,
-          }
-        }
+          },
+        },
       }}
     />
   );

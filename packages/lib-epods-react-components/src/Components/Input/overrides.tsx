@@ -1,5 +1,4 @@
 import React from 'react';
-import { StyleObject } from '../../Themes';
 import { focusRingInset } from '../../Themes/base/focusRing';
 import { getBaseCustomProps, getFormCustomProps } from '../../Utilities/types/SharedProps';
 import { CloseIconComponent } from '../../Utilities/utils/Theming';
@@ -23,7 +22,7 @@ import { IDummyProps } from './types';
 export const overrides = (props: IDummyProps, dataProps: any, dataAria: any, noDataAriaProps: any) => {
   const {
     clearOnEscape,
-    autoComplete,
+    autoComplete = 'off',
     autoFocus,
     onFocus,
     onBlur,
@@ -110,7 +109,7 @@ export const overrides = (props: IDummyProps, dataProps: any, dataAria: any, noD
         ...getFormCustomProps(props),
         ...dataAria,
         ...rest,
-        autoComplete: 'off',
+        autoComplete: autoComplete,
         tabIndex: props.tabIndex || 0,
         name: props.name,
         readOnly: props.readOnly ? 'readonly' : false,

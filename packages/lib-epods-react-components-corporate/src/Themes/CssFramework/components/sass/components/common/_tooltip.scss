@@ -3,28 +3,30 @@
 [epo-theme='corporate'] [data-epo='epo-popover-#{$version}'],
 [epo-theme='corporate'] :root ::part(epo-tooltip-#{$version}),
 [epo-theme='corporate'] :root ::part(epo-popover-#{$version}) {
-	--epods--tooltip-text: var(--epods--color-text-inverted);
-	--epods--tooltip-background: var(--epods--color-corporate-cool-grey-15);
+  --epods--tooltip-text: var(--epods--color-text-inverted);
+  --epods--tooltip-background: var(--epods--color-corporate-cool-grey-15);
 
-	--epods--tooltip-fontSize: var(--epods--font-size-p);
-	--epods--tooltip-lineHeight: var(--epods--line-height-p);
-	--epods--tooltip-padding-top-bottom: var(--epods--space-inset-xs);
-	--epods--tooltip-padding-left-right: var(--epods--space-inset-s);
+  --epods--tooltip-fontSize: var(--epods--font-size-p);
+  --epods--tooltip-fontWeight: var(--epods--text-semibold-font-weight);
+  --epods--tooltip-lineHeight: var(--epods--line-height-p);
+  --epods--tooltip-padding-top-bottom: var(--epods--space-inset-xs);
+  --epods--tooltip-padding-left-right: var(--epods--space-inset-s);
 
-	--epods--tooltip-radius: 4px;
+  --epods--tooltip-margin-offset: 11px;
+  --epods--tooltip-radius: var(--epods--border-radius);
+  --epods--tooltip-arrow-size: 10px;
 
-	
-	--epods--tooltip-large-font-size: 12px;
-	--epods--tooltip-default-font-size: 12px;
-	--epods--tooltip-compact-font-size: 12px;
-	--epods--tooltip-mini-font-size: 12px;
+  --epods--tooltip-large-font-size: var(--epods--font-size-tiny);
+  --epods--tooltip-default-font-size: var(--epods--font-size-tiny);
+  --epods--tooltip-compact-font-size: var(--epods--font-size-tiny);
+  --epods--tooltip-mini-font-size: var(--epods--font-size-tiny);
 
-	--epods--tooltip-large-line-height: 18px;
-	--epods--tooltip-default-line-height: 18px;
-	--epods--tooltip-compact-line-height: 18px;
-	--epods--tooltip-mini-line-height: 18px;
+  --epods--tooltip-large-line-height: var(--epods--line-height-tiny);
+  --epods--tooltip-default-line-height: var(--epods--line-height-tiny);
+  --epods--tooltip-compact-line-height: var(--epods--line-height-tiny);
+  --epods--tooltip-mini-line-height: var(--epods--line-height-tiny);
 
-	@media screen and (min-width: $epo-laptop-xl2) {
-		// TODO why cannot use css-vars for min-width?
-	}
+  @media screen and (min-width: $epo-laptop-small-xl) {
+    // TODO why cannot use css-vars for min-width?
+  }
 }

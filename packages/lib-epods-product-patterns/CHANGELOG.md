@@ -7,7 +7,8 @@
 - **History-v2, History-v3**: added support for dark theme ([#369](https://git.epo.org/design-system/ds_epoDesignSystemComponents_v4/pull/369), v3 PR [#105](https://git.epo.org/design-system/ds_epoDesignSystemComponents/pull/105)).
 
 ### Dependency Updates
-  - `@epo/epods-react-components@4.2.0 -> @4.3.0`
+
+- `@epo/epods-react-components@4.2.0 -> @4.3.0`
 
 #
 

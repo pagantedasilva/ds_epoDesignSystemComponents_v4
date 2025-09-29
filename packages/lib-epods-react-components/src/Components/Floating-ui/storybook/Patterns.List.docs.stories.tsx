@@ -59,7 +59,6 @@ export const ListMenu = () => {
         <FloatingListMenu
           items={items}
           onClick={(selectedItem) => {
-            alert('element Clicked');
             console.log('selectedItem', selectedItem);
           }}
         />

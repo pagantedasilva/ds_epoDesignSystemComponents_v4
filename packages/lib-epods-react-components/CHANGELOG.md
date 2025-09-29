@@ -14,11 +14,38 @@ Please update your package.json accordingly.
 
 ---
 
+## 4.4.0 (2025-09-22)
+
+### Feat Changes
+- **Floating UI** ([#348](https://git.epo.org/design-system/ds_epoDesignSystemComponents_v4/commit/8f62270ee810bb06e5365849dbfc72d9a74782b8)):
+  - transfered Floating UI improvements from DS v3 (v3 PR [#88](https://git.epo.org/design-system/ds_epoDesignSystemComponents/pull/88));
+  - adjusted closing logic; now the menu closes if we click on item with no sub-items in the `FloatingDropdownMenu` component;
+  - added union type to correctly support `separator` items;
+  - added the option to disable portal rendering.
+
+### Bug Fixes
+
+- **Application number**: fixed invalid semantics for phase and language ([#307](https://git.epo.org/design-system/ds_epoDesignSystemComponents_v4/commit/ef26c855e77c96b385ac4b7d940ab170f1fea95e), similar change in v3 PR: [#77](https://git.epo.org/design-system/ds_epoDesignSystemComponents/pull/77)).
+
+- **FloatingUI**:
+  - added `overrides` prop to the `FloatingDropdownMenu` to be able to override parts of the Floating UI ([#347](https://git.epo.org/design-system/ds_epoDesignSystemComponents_v4/commit/5ffc6474cf4cf299c01610cf0145ec0ecec2fc6d));
+  - modified the styles overrides; now some styles accept object and the callback function with `item` parameter ([#347](https://git.epo.org/design-system/ds_epoDesignSystemComponents_v4/commit/5ffc6474cf4cf299c01610cf0145ec0ecec2fc6d));
+  - updated `buttonComponent` prop to accept a callback function for the `FloatingDropdownMenu` component ([#361](https://git.epo.org/design-system/ds_epoDesignSystemComponents_v4/commit/33d5453c51fc47ea7c5af369d6b7714c68b76232));
+  - updated `RootMenuContext` to store the opened menu state in `FloatingDropdownMenu` component ([#361](https://git.epo.org/design-system/ds_epoDesignSystemComponents_v4/commit/33d5453c51fc47ea7c5af369d6b7714c68b76232)).
+
+- **Paginator**:
+  - removed hardcoded `rowsPerPageOptions` value, make it customizable ([#402](https://git.epo.org/design-system/ds_epoDesignSystemComponents_v4/commit/3e504da2cfe3cdb5e2fb16f2dcc5ce83615773a9));
+  - added `rowsPerPageDropdownLabel` prop to customize dropdown label text for `ButtonsItemsGoToCorporate` template ([#402](https://git.epo.org/design-system/ds_epoDesignSystemComponents_v4/commit/3e504da2cfe3cdb5e2fb16f2dcc5ce83615773a9));
+  - fixed the dropdown a11y issue by adding the `aria-label` to the trigger dropdown HTML element ([#404](https://git.epo.org/design-system/ds_epoDesignSystemComponents_v4/commit/df5f867c7a9e68077718377b7f6593edac894c28)).
+
+#
+
 ## 4.3.0 (2025-08-05)
 
 ### Feat
 
 - **HeaderNeutral**: implemented improvements from DS v3 ([#319](https://git.epo.org/design-system/ds_epoDesignSystemComponents_v4/pull/319), v3 PRs: [#48](https://git.epo.org/design-system/ds_epoDesignSystemComponents/pull/48), [#67](https://git.epo.org/design-system/ds_epoDesignSystemComponents/pull/67)):
+
   - added optional elements for title and close button of the side canvas;
   - added open/close state for sidebar button;
   - added AppSwitcher component rendered as a prop;
@@ -26,10 +53,12 @@ Please update your package.json accordingly.
   - added open/close tooltips and sidebar persistent state when the component is loaded.
 
 - **TabsAdvanced**: implemented improvements from DS v3 ([#352](https://git.epo.org/design-system/ds_epoDesignSystemComponents_v4/pull/352), v3 PR [#66](https://git.epo.org/design-system/ds_epoDesignSystemComponents/pull/66)):
+
   - added a new prop, dropdownStylesOverrides for customizing different dropdown menus within the TabsAdvanced component;
   - the dot menu can now be activated using the `Space` key.
 
 - **EPO-DS-Icon-Font-V3 (Experimental)** ([#375](https://git.epo.org/design-system/ds_epoDesignSystemComponents_v4/pull/375)):
+
   - added icon font base64 in formats ttf and woff2 `EPO-DS-Icon-Font-V3` [v0.3.1](https://git.epo.org/design-system/icon-library/releases);
   - added new icons: `edit_square`, `edit_square_outline`, `ai_stars`.
 
@@ -43,17 +72,18 @@ Please update your package.json accordingly.
 - **DropdownButton**: added an optional prop `stopPropagation` for event bubbling handling ([#350](https://git.epo.org/design-system/ds_epoDesignSystemComponents_v4/pull/350), v3 PR [#106](https://git.epo.org/design-system/ds_epoDesignSystemComponents/pull/106)).
 
 - **ApplicationNumber** ([#351](https://git.epo.org/design-system/ds_epoDesignSystemComponents_v4/pull/351)):
-  - fixed border radius when no phase, border colors; 
+
+  - fixed border radius when no phase, border colors;
   - added title attribute on language when fullname is specified in `languageProps`.
 
 - **DrupalWrapper**:
+
   - changed `BASE_URL` constant from the hardcoded value to `window.location.origin` for the correct navigation; renamed `New home` tab to `Home` ([#356](https://git.epo.org/design-system/ds_epoDesignSystemComponents_v4/pull/356));
   - fixed incorrect text color on sidebar items hover ([#365](https://git.epo.org/design-system/ds_epoDesignSystemComponents_v4/pull/365)).
 
 - **FileUpload**: fixed error message and uploaded files list styles ([#381](https://git.epo.org/design-system/ds_epoDesignSystemComponents_v4/pull/381)).
 
 #
-
 
 ## 4.2.0 (2025-05-29)
 

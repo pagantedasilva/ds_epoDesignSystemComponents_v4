@@ -12,22 +12,11 @@ import {
   CheckboxRoot,
 } from './styles';
 import { useStyletron } from 'styletron-react';
+import { CheckboxOverrides } from 'baseui/checkbox/types';
 
-export const overrides = (props) => {
+export const overrides = (props): CheckboxOverrides => {
   const HTMLAttrs = getHTMLAttributes(props);
-  const {
-    checkmarkIcon,
-    checkmarkIconActive,
-    autoFocus,
-    inputRef,
-    labelPlacement,
-    isFocused,
-    isIndeterminate,
-    children,
-    disabled,
-    error,
-    positive,
-  } = HTMLAttrs.rest;
+  const { disabled, error } = HTMLAttrs.rest;
 
   let icon;
   switch (true) {
@@ -92,7 +81,14 @@ export const overrides = (props) => {
         return CheckboxCheckmark($isFocused, $isHovered, $disabled, $checked, $isIndeterminate, props, checkboxSize);
       },
       props: {
-        children: <MIcon icon={icon} color="var(--epods--color-text-inverted)" size="small" style={CheckboxIcon(disabled, error)} />,
+        children: (
+          <MIcon
+            icon={icon}
+            color="var(--epods--color-text-inverted)"
+            size="small"
+            style={CheckboxIcon(disabled, error)}
+          />
+        ),
       },
     },
     Input: {

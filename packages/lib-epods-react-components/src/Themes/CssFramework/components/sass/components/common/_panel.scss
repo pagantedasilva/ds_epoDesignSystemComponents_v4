@@ -1,38 +1,41 @@
 /* Panel */
 [data-epo='epo-panel-#{$version}'],
 :root ::part(epo-panel-#{$version}) {
-	--epods--panel-padding: var(--epods--space-inset-m);
-	--epods--panel-header-padding-margin-icon: var(--epods--space-inset-s);
-	--epods--panel-header-height: 52px;
-	--epods--panel-content_text-size: var(--epods--font-size-p);
-	--epods--panel-content_text-height: 24px;
-	--epods--panel-header_text-weight: 600;
-	--epods--panel-content_text-weight: 400;
-	--epods--panel-content_boder-color: var(--epods--color-border-light);
+  --epods--panel-padding: var(--epods--space-inset-m);
+  --epods--panel-header-padding-margin-icon: var(--epods--space-inset-s);
+  --epods--panel-header-height: 52px;
+  --epods--panel-content_text-size: var(--epods--font-size-p);
+  --epods--panel-content_text-height: 24px;
+  --epods--panel-header_text-weight: 600;
+  --epods--panel-content_text-weight: 400;
+  --epods--panel-content_boder-color: var(--epods--color-border-light);
 
-	--epods--panel-header-bg: transparent;
+  --epods--panel-header-bg: transparent;
 
-	--epods--panel-header-vpadding-mini: var(--epods--space-inset-s);
-	--epods--panel-header-vpadding-compact: var(--epods--space-inset-s2);
-	--epods--panel-header-vpadding-default: var(--epods--space-inset-m);
-	--epods--panel-header-vpadding-large: var(--epods--space-inset-m2);
+  --epods--panel-header-vpadding-mini: var(--epods--space-inset-s);
+  --epods--panel-header-vpadding-compact: var(--epods--space-inset-s2);
+  --epods--panel-header-vpadding-default: var(--epods--space-inset-m);
+  --epods--panel-header-vpadding-large: var(--epods--space-inset-m2);
 
-	--epods--panel-header-hpadding-mini: var(--epods--space-inset-s);
-	--epods--panel-header-hpadding-compact: var(--epods--space-inset-s2);
-	--epods--panel-header-hpadding-default: var(--epods--space-inset-m);
-	--epods--panel-header-hpadding-large: var(--epods--space-inset-m2);
+  --epods--panel-header-hpadding-mini: var(--epods--space-inset-s);
+  --epods--panel-header-hpadding-compact: var(--epods--space-inset-s2);
+  --epods--panel-header-hpadding-default: var(--epods--space-inset-m);
+  --epods--panel-header-hpadding-large: var(--epods--space-inset-m2);
 
-	--epods--panel-header-focusRing: 2.01px solid var(--epods--color-border-focus) !important;
-	--epods--panel-middleBorderRadius: 0px;
-	--epods--panel-noBorderRadius: 1px;
-	--epods--panel-addedBorderRadius: 1px;
+  --epods--panel-header-focusRing: 2.01px solid var(--epods--color-border-focus) !important;
+  --epods--panel-middleBorderRadius: 0px;
+  --epods--panel-noBorderRadius: 1px;
+  --epods--panel-addedBorderRadius: 1px;
 
-	--epods--panel-header_text-size: 18px;
-	--epods--subpanel-header_text-size: 16px;
-	--epods--panel-header_text-height: 24px;
+  --epods--panel-header_text-size: 18px;
+  --epods--subpanel-header_text-size: 16px;
+  --epods--panel-header_text-height: 24px;
 
-	@media screen and (min-width: $epo-laptop-xl2) {
-		--epods--panel-header-padding-margin-icon: 8px;
-		--epods--panel-header-height: 56px;
-	}
+  --epods--panel-border-radius: var(--epods--border-radius);
+  --epods--panel-header_border-radius: var(--epods--border-radius);
+
+  @media screen and (min-width: $epo-laptop-xl2) {
+    --epods--panel-header-padding-margin-icon: 8px;
+    --epods--panel-header-height: 56px;
+  }
 }

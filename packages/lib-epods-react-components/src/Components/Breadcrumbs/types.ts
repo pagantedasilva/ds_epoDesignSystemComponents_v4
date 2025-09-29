@@ -1,5 +1,6 @@
 import { BreadcrumbsProps } from 'baseui/breadcrumbs';
 import { BaseCustomProps } from '../../Utilities/types/SharedProps';
+import React from 'react';
 
 export interface IItems {
   home?: boolean;
@@ -15,7 +16,13 @@ export interface IItems {
  * Dummy and Smart shared props
  * ----------------------------------
  */
-export interface ISharedOwnProps {}
+export interface ISharedOwnProps {
+  __internal?: {
+    CorporateView?: React.ComponentType<{
+      item: IItems;
+    }>;
+  };
+}
 
 type ISharedExternalProps = BreadcrumbsProps; // External libraries props shared between smart and dummy
 
@@ -44,6 +51,7 @@ export interface ISmartOwnProps {
    */
   collapse?: boolean;
   collapsePopover?: boolean;
+  // @deprecated has no impact on the component and will be removed in the follow-up version.
   truncate?: boolean;
 }
 

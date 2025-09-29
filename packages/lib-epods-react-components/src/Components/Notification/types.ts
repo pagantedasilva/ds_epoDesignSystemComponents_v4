@@ -1,6 +1,9 @@
 import { ToastProps } from 'baseui/toast';
 import { BaseCustomProps } from '../../Utilities/types/SharedProps';
 import React from 'react';
+import { StyleObject } from 'styletron-standard';
+import { IIcon } from '../Icon/types';
+import { LinkProps } from '../Link';
 
 export declare const KIND: {
   readonly info: 'info';
@@ -9,6 +12,32 @@ export declare const KIND: {
   readonly negative: 'negative';
   readonly neutral: 'neutral';
 };
+
+interface StylesOverrides {
+  /**
+   * Style override for the action button in the footer.
+   */
+  notificationActionStyle?: StyleObject;
+  /**
+   * Style override for the title.
+   */
+  titleStyles?: StyleObject;
+}
+
+interface Internal {
+  /**
+   * Style overrides for different parts of the component.
+   */
+  styleOverrides?: StylesOverrides;
+  /**
+   * Props to be applied to the icon next to the header.
+   */
+  iconProps?: Omit<IIcon, 'css'>;
+  /**
+   * Props to be applied to the link in the action button section.
+   */
+  linkProps?: LinkProps;
+}
 
 /**
  * ---------------------------------
@@ -63,6 +92,10 @@ export interface ISharedOwnProps {
    * Overrides notification icon
    */
   overrideIcon?: string;
+  /**
+   * Internal props for adjusting the component's look and behavior.
+   */
+  __internal?: Internal;
 }
 
 // External libraries props shared between smart and dummy

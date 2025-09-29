@@ -2,28 +2,63 @@
 [epo-theme='corporate'] [data-epo='epo-paginator-#{$version}'],
 [epo-theme='corporate'] [data-epo='epo-datatable-#{$version}'] .p-paginator {
   --epods--paginator--rows-dropdown-width: auto;
-  --epods--color-border: var(--epods--color-corporate-grey-500);
+  --epods--color-border: var(--epods--color-corporate-cool-grey-29);
   --epods--color-bg-input: var(--epods--color-bg-tertiary);
-  --epods--color-bg-paginator-toggle: var(--epods--color-corporate-grey-500);
-  --epods--paginator-background-color-hover: var(--epods--color-bluegrey-800);
+  --epods--color-bg-paginator-toggle: var(--epods--color-corporate-cool-grey-29);
+  --epods--color-bg-secondary-hover: var(--epods--color-bg-tertiary-active); // override neutral
+  --epods--paginator--page-link-margin: 0;
 }
 
 [epo-theme='corporate'] [data-epo='epo-paginator-#{$version}'].corporate-paginator,
 [epo-theme='corporate'] [data-epo='epo-datatable-#{$version}'] {
-  .p-paginator {
+  & .p-paginator {
     display: flex;
     flex-wrap: wrap;
-    justify-content: flex-end;
+    justify-content: flex-start;
     > :first-child {
-      margin-right: auto;
+      @media (min-width: 992px) {
+        margin-right: 280px;
+      }
+      @media (min-width: 576px) and (max-width: 991px) {
+        margin-right: 76px;
+      }
+    }
+
+    & .p-paginator-pages {
+      display: inline-flex;
+      justify-content: center;
+      gap: var(--epods--space-inset-xxxs);
+
+      & button {
+        font-size: var(--epods--button-compact-font-size) !important;
+        line-height: 24px;
+      }
+    }
+
+    & button.p-page-btn,
+    & button.nav-button {
+      min-height: var(--epods--button-default-height) !important;
+      min-width: var(--epods--button-onlyicon-default-width) !important;
+    }
+
+    & button.nav-button {
+      margin-right: var(--epods--space-inset-xxs);
+
+      &[disabled] {
+        background-color: transparent;
+
+        .page-link-icon {
+          color: var(--epods--color-text-disabled) !important;
+        }
+      }
     }
   }
 
   .p-dropdown {
     --epods--paginator--rows-dropdown-width: auto;
     border: none !important;
-    padding: 6px 8px 7px 14px;
-    gap: 4px;
+    padding: 6px 6px 6px 12px;
+    gap: var(--epods--space-inset-xs);
     .p-dropdown-label {
       padding: 0 !important;
       font-family: var(--epods--font-primary-semibold) !important;
@@ -33,24 +68,25 @@
       align-items: center;
       justify-items: center;
     }
+    .p-dropdown-trigger {
+      color: var(--epods--color-text-primary);
+    }
     .p-dropdown-trigger-icon {
       align-content: center;
     }
-  }
 
-  .p-dropdown:focus {
-    box-shadow: 0 0 0 2px var(--epods--color-corporate-focus-inverted) !important;
-  }
-
-  .p-dropdown.p-focus {
-    outline-color: var(--epods--color-corporate-focus-inverted) !important;
+    &:not(.p-disabled).p-focus {
+      outline: 0;
+      background-color: var(--epods--color-bg-tertiary-active);
+      @include focused();
+    }
   }
 
   // Adjust styles for smaller screens
   @media (max-width: 768px) {
     .p-paginator {
-      flex-direction: column !important;
-      align-items: center !important;
+      display: block;
+      text-align: center;
     }
 
     > :first-child {
@@ -62,40 +98,19 @@
       display: flex;
       justify-content: center;
       width: 100%;
-      margin-bottom: 10px;
+      margin-bottom: var(--epods--space-inset-m);
     }
 
     // Group the previous button, page numbers, and next button together
     .p-paginator-pages,
     .prev-page-link,
     .next-page-link {
-      display: inline-block !important;
+      display: inline-flex;
       justify-content: center;
       align-items: center;
       width: auto;
+      gap: var(--epods--space-inset-xxxs);
     }
-
-    .p-paginator {
-      display: block;
-      text-align: center;
-    }
-
-    // Centering the buttons together on the second line
-    .p-paginator > .p-paginator-pages {
-      display: flex;
-      white-space: nowrap;
-      justify-content: center;
-      margin: 0 10px;
-    }
-
-    // Add spacing between the buttons for better visual layout
-    .p-paginator button {
-      margin: 0 4px;
-    }
-  }
-
-  .p-paginator-pages button:focus {
-    box-shadow: 0 0 0 2.01px var(--epods--color-corporate-focus-inverted) !important;
   }
 
   .p-paginator-pages button.p-highlight,
@@ -110,8 +125,18 @@
       background-color: transparent !important;
     }
   }
+}
 
-  .p-dropdown:not(.p-disabled).p-focus {
-    box-shadow: none !important;
+// dropdown item styles
+[epo-theme='corporate'] .corporate-pagination-dropdown {
+  .p-dropdown-items-wrapper {
+    max-height: 220px !important;
+  }
+  .p-dropdown-item {
+    &.p-highlight {
+      // css var from paginator template
+      --epods--paginator--dropdown-item-selected: var(--epods--color-text-primary-action);
+      color: var(--epods--paginator--dropdown-item-selected);
+    }
   }
 }

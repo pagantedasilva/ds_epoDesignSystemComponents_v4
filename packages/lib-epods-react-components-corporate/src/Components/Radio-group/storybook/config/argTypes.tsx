@@ -82,40 +82,6 @@ export const argTypes = {
       },
     },
   },
-  size: {
-    description: 'Defines the size of the component based on a list of presets',
-    table: {
-      category: 'Theme and layout',
-      type: {
-        summary: '"mini" | "compact" | "default"',
-      },
-      defaultValue: {
-        summary: 'default',
-      },
-    },
-    control: {
-      type: 'select',
-      options: ['mini', 'compact', 'default'],
-    },
-    defaultValue: 'default',
-  },
-  textDisplayMode: {
-    description: 'Controls how the text is displayed: either truncated or wrapped into multiple lines',
-    table: {
-      category: 'Theme and layout',
-      type: {
-        summary: '"truncated" | "wrapped"',
-      },
-      defaultValue: {
-        summary: 'truncated',
-      },
-    },
-    control: {
-      type: 'select',
-      options: ['truncated', 'wrapped'],
-    },
-    defaultValue: 'truncated',
-  },
   autoFocus: {
     description: 'Sets focus when the component is rendered',
     table: {

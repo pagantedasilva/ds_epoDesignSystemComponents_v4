@@ -4,16 +4,27 @@ import React from 'react';
 
 import { Notification } from '..';
 import { wrappedWithTheme } from '../../../Utilities/test/test-utils';
+import { NotificationType } from '../types';
 
-const text = 'User communication coming from the system or from another user, i.e., inbox message';
+const IconMap: Record<NotificationType, string> = {
+  error: 'error',
+  information: 'info',
+  message: 'chat',
+  warning: 'warning',
+};
+
+const text = 'Communication coming from the system or from another user, i.e., inbox message';
 const link = { text: 'Open page', url: 'http://www.test.com' };
 
 describe('Notification component', () => {
   const NotificationWithThemeDefault = wrappedWithTheme(
-    <Notification text={text} link={link} data-testid="epo-notification" />
+    <Notification link={link} data-testid="epo-notification">
+      {text}
+    </Notification>
   );
 
   afterEach(cleanup);
+
   expect.extend(toHaveNoViolations);
 
   test('has no a11y errors', async () => {
@@ -28,26 +39,11 @@ describe('Notification component', () => {
     expect(screen.getByText(link.text)).toBeInTheDocument();
   });
 
-  test('has text max length of 200 characters', () => {
-    const longText =
-      '01234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012hundredOVERFLOW';
-    const NotificationWithTheme = wrappedWithTheme(
-      <Notification theme="info" text={longText} link={link} data-testid="epo-notification" />
-    );
-
-    render(<NotificationWithTheme />);
-    expect(screen.queryByText(longText)).not.toBeInTheDocument();
-  });
-
   test('has autohide', async () => {
     const NotificationWithTheme = wrappedWithTheme(
-      <Notification
-        text={'Here is a clear explanation of the message props: autohide duration = 100'}
-        theme="info"
-        autoHideDuration={100}
-        link={link}
-        data-testid="epo-notification"
-      />
+      <Notification type="information" autoHideDuration={100} link={link} data-testid="epo-notification">
+        Here is a clear explanation of the message props: autohide duration = 100
+      </Notification>
     );
 
     render(<NotificationWithTheme />);
@@ -58,4 +54,31 @@ describe('Notification component', () => {
       expect(screen.queryByTestId('epo-notification')).not.toBeInTheDocument();
     });
   });
+
+  test('renders custom action button', () => {
+    const customActionText = 'Custom action';
+
+    const NotificationComponent = wrappedWithTheme(
+      <Notification link={{ text: customActionText }}>{text}</Notification>
+    );
+
+    render(<NotificationComponent />);
+
+    expect(screen.getByText(customActionText)).toBeInTheDocument();
+  });
+
+  test.each(['message', 'information', 'warning', 'error'] as NotificationType[])(
+    'renders icons correctly based on the type: %s',
+    (type) => {
+      const NotificationComponent = wrappedWithTheme(
+        <Notification type={type} showIcon>
+          {text}
+        </Notification>
+      );
+
+      render(<NotificationComponent />);
+
+      expect(screen.getByTestId(`${IconMap[type]}-icon`)).toBeInTheDocument();
+    }
+  );
 });

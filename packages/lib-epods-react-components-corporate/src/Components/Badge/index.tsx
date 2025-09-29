@@ -1,98 +1,19 @@
-import { Badge as BaseBadge, BadgeProps as BadgeBaseProps } from '@epo/epods-react-components/lib/Components/Badge';
+import { Badge as BaseBadge } from '@epo/epods-react-components/lib/Components/Badge';
 import React from 'react';
-import { StyleObject, useStyletron } from '../../Themes';
+import { BadgeStyles, notificationStyles } from './styles';
+import { useStyletron } from '../../Themes';
+import { TBadgeColors, CorporateBadgeProps } from './types';
 
-export type BadgeProps = {
-  children?: React.ReactNode;
-  theme?: 'light' | 'dark' | 'info' | 'warning' | 'error' | 'success';
-} & React.ComponentPropsWithRef<'span'>;
-
-const BadgeStyles = (isNotification) => ({
-  light: {
-    borderStyle: 'none',
-    borderRadius: '4px',
-    backgroundColor: 'var(--epods--color-corporate-cool-grey-87)',
-    textColor: 'var(--epods--color-corporate-cool-grey-15)',
-    size: isNotification ? 'compact' : 'mini',
-    fontWeight: 'semibold',
-  } as any,
-  dark: {
-    borderStyle: 'none',
-    borderRadius: '4px',
-    backgroundColor: 'var(--epods--color-corporate-cool-grey-29)',
-    textColor: 'var(--epods--color-corporate-neutral-white)',
-    size: isNotification ? 'compact' : 'mini',
-    fontWeight: 'semibold',
-  } as any,
-  info: {
-    borderStyle: 'none',
-    borderRadius: '4px',
-    backgroundColor: 'var(--epods--color-signal-info-icon)',
-    textColor: 'var(--epods--color-corporate-neutral-white)',
-    size: isNotification ? 'compact' : 'mini',
-    fontWeight: 'semibold',
-  },
-  warning: {
-    borderStyle: 'none',
-    borderRadius: '4px',
-    backgroundColor: 'var(--epods--color-corporate-warning)',
-    textColor: 'var(--epods--color-corporate-neutral-white)',
-    size: isNotification ? 'compact' : 'mini',
-    fontWeight: 'semibold',
-  },
-  error: {
-    borderStyle: 'none',
-    borderRadius: '4px',
-    backgroundColor: 'var(--epods--color-corporate-error)',
-    textColor: 'var(--epods--color-corporate-neutral-white)',
-    size: isNotification ? 'compact' : 'mini',
-    fontWeight: 'semibold',
-  },
-  success: {
-    borderStyle: 'none',
-    borderRadius: '4px',
-    backgroundColor: 'var(--epods--color-corporate-success)',
-    textColor: 'var(--epods--color-corporate-neutral-white)',
-    size: isNotification ? 'compact' : 'mini',
-    fontWeight: 'semibold',
-  },
-});
-
-const notificationStyles = (hideNotification) => {
-  const _notification = hideNotification
-    ? {}
-    : {
-        ':after': {
-          content: '" "',
-          backgroundColor: 'var(--epods--color-corporate-error)',
-          width: '6px',
-          height: '6px',
-          position: 'absolute',
-          top: '-6px',
-          right: '-6px',
-          borderRadius: '3px',
-        },
-      };
-  return {
-    position: 'relative',
-    display: 'inline-flex',
-    alignItems: 'center',
-    ..._notification,
-  } as StyleObject;
-};
-
-export const Badge = React.forwardRef((props: BadgeProps, ref) => {
-  const { children, theme = 'light', className, ...rest } = props;
-
+export const Badge = React.forwardRef((props: CorporateBadgeProps, ref) => {
+  const { children, theme = TBadgeColors.blue, className, ...rest } = props;
   const isNotification = children == '' || children == undefined;
-  const _badgeStyles = BadgeStyles(isNotification);
-
+  const _badgeStyles = BadgeStyles(theme, isNotification);
   return (
     <BaseBadge
       {...rest}
-      {..._badgeStyles[theme]}
+      {..._badgeStyles}
       ref={ref}
-      className={`${className || ''}`}
+      className={`${className || ''} border-0`}
       isNotification={isNotification}
     >
       {children}
@@ -100,9 +21,9 @@ export const Badge = React.forwardRef((props: BadgeProps, ref) => {
   );
 });
 
-export const BadgeNotification = React.forwardRef<HTMLDivElement, BadgeProps & { hideNotification?: boolean }>(
-  (props: BadgeProps & { hideNotification?: boolean }, ref) => {
-    const { children, theme = 'light', className, hideNotification = false, ...rest } = props;
+export const BadgeNotification = React.forwardRef<HTMLDivElement, CorporateBadgeProps & { hideNotification?: boolean }>(
+  (props: CorporateBadgeProps & { hideNotification?: boolean }, ref) => {
+    const { children, theme = TBadgeColors.blue, className, hideNotification = false, ...rest } = props;
 
     const [css] = useStyletron();
 
@@ -110,7 +31,7 @@ export const BadgeNotification = React.forwardRef<HTMLDivElement, BadgeProps & {
       <div
         {...rest}
         ref={ref}
-        className={`${className || ''} position-relative ${css(notificationStyles(hideNotification))}`}
+        className={`position-relative ${css(notificationStyles(hideNotification))} ${className || ''}`}
       >
         {children}
       </div>

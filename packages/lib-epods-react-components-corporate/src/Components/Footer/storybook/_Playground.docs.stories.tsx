@@ -21,43 +21,60 @@ export default {
 
 export const Full = ({ ...args }) => {
   const footerOptions = [
-    { text: 'Sitemap', link: '#' },
-    { text: 'Accesibility', link: '#' },
-    { text: 'Terms of use', link: '#' },
-    { text: 'Legal notice', link: '#' },
-    { text: 'Security', link: '#' },
-    { text: 'Link 6', link: '#' },
-    { text: 'Link 7', link: '#' },
+    { text: 'Sitemap', url: 'javascript:void(0)' },
+    { text: 'Accesibility', url: 'javascript:void(0)' },
+    { text: 'Terms of use', url: 'javascript:void(0)' },
+    { text: 'Legal notice', url: 'javascript:void(0)' },
+    { text: 'Security', url: 'javascript:void(0)' },
   ];
 
-  const expandableHeading = 'Services & support';
+  const expandableHeading = { text: 'Services & support', url: 'javascript:void(0)' };
 
   const expandableHeadingOptions = [
-    { text: 'FAQ', link: '#' },
-    { text: 'Publications', link: '#' },
-    { text: 'Procedural communications', link: '#' },
-    { text: 'Suscription centre', link: '#' },
-    { text: 'Official holidays', link: '#' },
-    { text: 'Forums', link: '#' },
-    { text: 'Glossary', link: '#' },
-    { text: 'Website updates', link: '#' },
-    { text: 'Availability of online services', link: '#' },
+    { text: 'FAQ', url: 'javascript:void(0)' },
+    { text: 'Publications', url: 'javascript:void(0)' },
+    { text: 'Procedural communications', url: 'javascript:void(0)' },
+    { text: 'Suscription centre', url: 'javascript:void(0)' },
+    { text: 'Official holidays', url: 'javascript:void(0)' },
+    { text: 'Forums', url: 'javascript:void(0)' },
+    { text: 'Glossary', url: 'javascript:void(0)' },
+    { text: 'Website updates', url: 'javascript:void(0)' },
+    { text: 'Availability of online services', url: 'javascript:void(0)' },
   ];
 
   const column2Headings = [
-    { text: 'Jobs & careers', link: '#' },
-    { text: 'Press centre', link: '#' },
-    { text: 'Single Access Portal', link: '#' },
-    { text: 'Procurement', link: '#' },
-    { text: 'Boards of appeal', link: '#' },
+    { text: 'Jobs & careers', url: 'javascript:void(0)' },
+    { text: 'Press centre', url: 'javascript:void(0)' },
+    { text: 'Single Access Portal', url: 'javascript:void(0)' },
+    { text: 'Procurement', url: 'javascript:void(0)' },
+    { text: 'Boards of appeal', url: 'javascript:void(0)' },
   ];
 
   const soMeCombos = [
-    { soMeIconsVariant: 'Facebook', text: 'European Patent Office | EPO Jobs', link: '#' },
-    { soMeIconsVariant: 'Instagram', text: 'EuropeanPatentOffice', link: '#' },
-    { soMeIconsVariant: 'LinkedIn', text: 'European Patent Office | EPO Jobs | EPO Procurement', link: '#' },
-    { soMeIconsVariant: 'Twitter', text: 'EPOorg | EPOjobs', link: '#' },
-    { soMeIconsVariant: 'Youtube', text: 'EPO official', link: '#' },
+    {
+      soMeIconsVariant: 'Facebook',
+      profiles: [
+        { name: 'European Patent Office', url: 'javascript:void(0)' },
+        { name: 'EPO Jobs', url: 'javascript:void(0)' },
+      ],
+    },
+    { soMeIconsVariant: 'Instagram', profiles: [{ name: 'EuropeanPatentOffice', url: 'javascript:void(0)' }] },
+    {
+      soMeIconsVariant: 'LinkedIn',
+      profiles: [
+        { name: 'European Patent Office', url: 'javascript:void(0)' },
+        { name: 'EPO Jobs', url: 'javascript:void(0)' },
+        { name: 'EPO Procurement', url: 'javascript:void(0)' },
+      ],
+    },
+    {
+      soMeIconsVariant: 'Twitter',
+      profiles: [
+        { name: 'EPOorg', url: 'javascript:void(0)' },
+        { name: 'EPOjobs', url: 'javascript:void(0)' },
+      ],
+    },
+    { soMeIconsVariant: 'Youtube', profiles: [{ name: 'EPO official', url: 'javascript:void(0)' }] },
   ];
 
   return (
@@ -65,30 +82,32 @@ export const Full = ({ ...args }) => {
       <PreFooterContainer>
         <ExpandableColumn heading={expandableHeading}>
           {expandableHeadingOptions.map((option, index) => (
-            <ExpandableColumnItem key={`${expandableHeading}-${index}-option`} link={option.link}>
+            <ExpandableColumnItem key={`${expandableHeading}-${index}-option`} link={option.url}>
               {option.text}
             </ExpandableColumnItem>
           ))}
         </ExpandableColumn>
         <HeadingsSecondColumn>
           {column2Headings.map((heading, index) => (
-            <HeadingsSecondColumnItem key={`heading-${index}`} link={heading.link}>
+            <HeadingsSecondColumnItem key={`heading-${index}`} link={heading.url}>
               {heading.text}
             </HeadingsSecondColumnItem>
           ))}
         </HeadingsSecondColumn>
         <SoMeCombosColumn>
           {soMeCombos.map((soMeCombo, index) => (
-            <SoMeCombo key={`soMeCombo-${index}`} soMeIconsVariant={soMeCombo.soMeIconsVariant} link={soMeCombo.link}>
-              {soMeCombo.text}
-            </SoMeCombo>
+            <SoMeCombo
+              key={`soMeCombo-${index}`}
+              soMeIconsVariant={soMeCombo.soMeIconsVariant}
+              profiles={soMeCombo.profiles}
+            />
           ))}
         </SoMeCombosColumn>
       </PreFooterContainer>
 
       <FooterContainer>
         {footerOptions.map((footerOption, index) => (
-          <FooterContainerItem key={`footer-container-item-${index}`} link={footerOption.link}>
+          <FooterContainerItem key={`footer-container-item-${index}`} link={footerOption.url}>
             {footerOption.text}
           </FooterContainerItem>
         ))}
@@ -101,17 +120,17 @@ export const Minimal = ({ ...args }) => {
   const { ...rest } = args;
 
   const footerOptions = [
-    { text: 'Legal notice', link: '#' },
-    { text: 'Terms of use', link: '#' },
-    { text: 'Data protection and privacy', link: '#' },
-    { text: 'Accesibility', link: '#' },
+    { text: 'Legal notice', url: 'javascript:void(0)' },
+    { text: 'Terms of use', url: 'javascript:void(0)' },
+    { text: 'Data protection and privacy', url: 'javascript:void(0)' },
+    { text: 'Accesibility', url: 'javascript:void(0)' },
   ];
 
   return (
     <Footer>
       <FooterContainer>
         {footerOptions.map((footerOption, index) => (
-          <FooterContainerItem key={`footer-container-item-${index}`} link={footerOption.link}>
+          <FooterContainerItem key={`footer-container-item-${index}`} link={footerOption.url}>
             {footerOption.text}
           </FooterContainerItem>
         ))}

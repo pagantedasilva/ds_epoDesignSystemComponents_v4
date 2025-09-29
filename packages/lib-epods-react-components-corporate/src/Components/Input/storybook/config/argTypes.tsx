@@ -13,19 +13,6 @@ export const argTypes = {
     defaultValue: false,
     control: { type: 'boolean' },
   },
-  readOnly: {
-    description: 'Renders component in readonly state',
-    table: {
-      category: 'Theme and layout',
-      type: {
-        summary: 'Boolean',
-      },
-      defaultValue: {
-        summary: false,
-      },
-    },
-    defaultValue: false,
-  },
   disableFocusRing: {
     description: 'Disable focusRing - Necessary when input focus is use in complex components',
     table: {
@@ -38,6 +25,7 @@ export const argTypes = {
       },
     },
     defaultValue: false,
+    control: { type: 'boolean' },
   },
   // iconBefore: {
   // 	description: 'An icon rendered at the start of the input',
@@ -254,14 +242,14 @@ export const argTypes = {
     table: {
       category: 'Theme and layout',
       type: {
-        summary: 'Boolean',
+        summary: 'String',
       },
       defaultValue: {
-        summary: false,
+        summary: 'off',
       },
     },
-    defaultValue: false,
-    control: { type: 'boolean' },
+    defaultValue: 'off',
+    control: { type: 'string' },
   },
   autoFocus: {
     description: 'Sets focus when the component is rendered',

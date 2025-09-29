@@ -33,8 +33,7 @@ describe('Header component', () => {
   describe('default props', () => {
     const DPComponentDefault = wrappedWithTheme(
       <div style={{ margin: 0 }}>
-        <HeaderNeutral
-        />
+        <HeaderNeutral />
       </div>
     );
 
@@ -56,19 +55,19 @@ describe('Header component', () => {
       <div style={{ margin: 0 }}>
         <HeaderNeutral
           zIndex={1072}
-          size='compact'
+          size="compact"
           toggleSidebar
-          sidebarIconToggleClassName='class_custom_sidebar_toggle'
+          sidebarIconToggleClassName="class_custom_sidebar_toggle"
           productLogo
-          productLogoContainer={<div data-testid='product_logo_container'>P.I</div>}
-          productLogoClassname='class_custom_product_logo'
-          productName='Nice prod. name'
+          productLogoContainer={<div data-testid="product_logo_container">P.I</div>}
+          productLogoClassname="class_custom_product_logo"
+          productName="Nice prod. name"
           onClickSidebarToggle={mockOnClickSidebarToggle}
           extraUtilityActions={extraButtons}
-          leftLayout='Custom left layout'
-          leftLayoutClassname='custom_left_layout_class'
-          rightLayout='Custom right layout'
-          rightLayoutClassname='custom_right_layout_class'
+          leftLayout="Custom left layout"
+          leftLayoutClassname="custom_left_layout_class"
+          rightLayout="Custom right layout"
+          rightLayoutClassname="custom_right_layout_class"
           showProductLogoTooltipWhenViewportWidthHas={1281}
           tooltipProductLogo={'tooltip custom product logo'}
           utilityConfigProps={{
@@ -82,35 +81,35 @@ describe('Header component', () => {
             [ActiveSideCanvas.HELP]: {
               buttonProps: {
                 isEnabled: true,
-                tooltip: "help",
+                tooltip: 'help',
                 dataProjectMatomoId: 'click-help-project',
               },
               sideCanvasProps: {
                 title: 'Help',
                 container: MockHelpContainer,
-              }
+              },
             },
             [ActiveSideCanvas.SETTINGS]: {
               buttonProps: {
                 isEnabled: true,
-                tooltip: "settings",
+                tooltip: 'settings',
                 dataProjectMatomoId: 'click-settings-project',
               },
               sideCanvasProps: {
                 title: 'Settings',
                 container: MockSettingsContainer,
-              }
+              },
             },
             [ActiveSideCanvas.APP_SWITCHER]: {
               buttonProps: {
                 isEnabled: true,
                 tooltip: 'app switcher',
-                dataProjectMatomoId: 'click-appSwitcher-project'
+                dataProjectMatomoId: 'click-appSwitcher-project',
               },
               sideCanvasProps: {
                 container: MockAppSwitcherContainer,
-              }
-            }
+              },
+            },
           }}
         />
       </div>
@@ -166,7 +165,9 @@ describe('Header component', () => {
       display: inline-flex;
       align-items: center;
     `);
-      expect(container.querySelector('[data-testid="header-sidebar-button"] > div > i')).toHaveClass('class_custom_sidebar_toggle');
+      expect(container.querySelector('[data-testid="header-sidebar-button"] > div > i')).toHaveClass(
+        'class_custom_sidebar_toggle'
+      );
 
       const iconMenu = getByTestId('menu-icon');
       expect(iconMenu).toBeInTheDocument();
@@ -245,7 +246,7 @@ describe('Header component', () => {
 
       const rightLayout = getByText('Custom right layout');
       expect(rightLayout).toBeInTheDocument();
-      expect(rightLayout).toHaveClass('custom_right_layout_class')
+      expect(rightLayout).toHaveClass('custom_right_layout_class');
     });
 
     test('Should call function provided for OnClickSidebarToggle event', async () => {
@@ -296,14 +297,14 @@ describe('Header component', () => {
             [ActiveSideCanvas.SETTINGS]: {
               buttonProps: {
                 isEnabled: true,
-                tooltip: "settings",
+                tooltip: 'settings',
                 dataProjectMatomoId: 'click-settings-project',
-                onClick: mockOnSettingsMock
+                onClick: mockOnSettingsMock,
               },
               sideCanvasProps: {
                 title: 'Settings',
                 container: MockSettingsContainer,
-              }
+              },
             },
           }}
         />
@@ -328,13 +329,13 @@ describe('Header component', () => {
             [ActiveSideCanvas.SETTINGS]: {
               buttonProps: {
                 isEnabled: true,
-                tooltip: "settings",
+                tooltip: 'settings',
                 dataProjectMatomoId: 'click-settings-project',
               },
               sideCanvasProps: {
                 title: 'Settings',
                 container: MockSettingsContainer,
-              }
+              },
             },
           }}
         />
@@ -349,21 +350,23 @@ describe('Header component', () => {
     });
 
     test('side canvas updates its state to SETTINGS when the settings button is toggled', () => {
-      render(<HeaderNeutral
-        utilityConfigProps={{
-          [ActiveSideCanvas.SETTINGS]: {
-            buttonProps: {
-              isEnabled: true,
-              tooltip: "settings",
-              dataProjectMatomoId: 'click-settings-project',
+      render(
+        <HeaderNeutral
+          utilityConfigProps={{
+            [ActiveSideCanvas.SETTINGS]: {
+              buttonProps: {
+                isEnabled: true,
+                tooltip: 'settings',
+                dataProjectMatomoId: 'click-settings-project',
+              },
+              sideCanvasProps: {
+                title: 'Settings',
+                container: MockSettingsContainer,
+              },
             },
-            sideCanvasProps: {
-              title: 'Settings',
-              container: MockSettingsContainer,
-            }
-          },
-        }}
-      />);
+          }}
+        />
+      );
 
       const settingsButton = screen.getByTestId('settings');
       fireEvent.click(settingsButton);
@@ -382,14 +385,14 @@ describe('Header component', () => {
             [ActiveSideCanvas.HELP]: {
               buttonProps: {
                 isEnabled: true,
-                tooltip: "help",
+                tooltip: 'help',
                 dataProjectMatomoId: 'click-help-project',
-                onClick: mockOnHelpMock
+                onClick: mockOnHelpMock,
               },
               sideCanvasProps: {
                 title: 'Help',
                 container: MockHelpContainer,
-              }
+              },
             },
           }}
         />
@@ -414,15 +417,16 @@ describe('Header component', () => {
             [ActiveSideCanvas.HELP]: {
               buttonProps: {
                 isEnabled: true,
-                tooltip: "help",
+                tooltip: 'help',
                 dataProjectMatomoId: 'click-help-project',
               },
               sideCanvasProps: {
                 title: 'Help',
                 container: MockHelpContainer,
-              }
+              },
             },
-          }} />
+          }}
+        />
       );
 
       const helpButton = screen.getByTestId('help');
@@ -434,24 +438,28 @@ describe('Header component', () => {
     });
 
     test('side canvas updates its state to HELP when the help button is toggled', () => {
-      render(<HeaderNeutral utilityConfigProps={{
-        [ActiveSideCanvas.HELP]: {
-          buttonProps: {
-            isEnabled: true,
-            tooltip: "help",
-            dataProjectMatomoId: 'click-help-project',
-          },
-          sideCanvasProps: {
-            title: 'Help',
-            container: MockHelpContainer,
-          }
-        },
-      }} />);
+      render(
+        <HeaderNeutral
+          utilityConfigProps={{
+            [ActiveSideCanvas.HELP]: {
+              buttonProps: {
+                isEnabled: true,
+                tooltip: 'help',
+                dataProjectMatomoId: 'click-help-project',
+              },
+              sideCanvasProps: {
+                title: 'Help',
+                container: MockHelpContainer,
+              },
+            },
+          }}
+        />
+      );
 
       const helpButton = screen.getByTestId('help');
       fireEvent.click(helpButton);
 
-      expect(screen.getByText("Help")).toBeInTheDocument();
+      expect(screen.getByText('Help')).toBeInTheDocument();
     });
   });
 
@@ -459,22 +467,22 @@ describe('Header component', () => {
     test('returns default tooltip when no tooltip is provided', () => {
       const result = getTooltip(false, 'default tooltip', undefined);
       expect(result).toBe('default tooltip');
-    })
+    });
 
     test('returns tooltip when tooltip as a string is provided', () => {
       const result = getTooltip(true, 'default tooltip', 'tooltip open help');
       expect(result).toBe('tooltip open help');
-    })
+    });
 
     test('returns open tooltip when open tooltip is provided', () => {
       const result = getTooltip(false, 'default tooltip', { open: 'close help', close: 'open help' });
       expect(result).toBe('open help');
-    })
+    });
 
     test('returns close tooltip when close tooltip is provided', () => {
       const result = getTooltip(true, 'default tooltip', { open: 'close help', close: 'open help' });
       expect(result).toBe('close help');
-    })
+    });
   });
 
   describe('Appswitcher section', () => {
@@ -487,14 +495,14 @@ describe('Header component', () => {
             [ActiveSideCanvas.APP_SWITCHER]: {
               buttonProps: {
                 isEnabled: true,
-                tooltip: "App switcher",
+                tooltip: 'App switcher',
                 dataProjectMatomoId: 'click-app-switcher-project',
-                onClick: mockOnClickAppwitcherMock
+                onClick: mockOnClickAppwitcherMock,
               },
               sideCanvasProps: {
                 title: 'App switcher',
                 container: MockAppSwitcherContainer,
-              }
+              },
             },
           }}
         />
@@ -519,15 +527,16 @@ describe('Header component', () => {
             [ActiveSideCanvas.APP_SWITCHER]: {
               buttonProps: {
                 isEnabled: true,
-                tooltip: "App switcher",
+                tooltip: 'App switcher',
                 dataProjectMatomoId: 'click-app-switcher-project',
               },
               sideCanvasProps: {
                 title: 'App switcher',
                 container: MockAppSwitcherContainer,
-              }
+              },
             },
-          }} />
+          }}
+        />
       );
 
       const appSwitcherButton = screen.getByTestId('App switcher');
@@ -539,25 +548,28 @@ describe('Header component', () => {
     });
 
     test('side canvas updates its state to App switcher when the help button is toggled', () => {
-      render(<HeaderNeutral utilityConfigProps={{
-        [ActiveSideCanvas.APP_SWITCHER]: {
-          buttonProps: {
-            isEnabled: true,
-            tooltip: "App switcher",
-            dataProjectMatomoId: 'click-app-switcher-project',
-          },
-          sideCanvasProps: {
-            title: 'App switcher',
-            container: MockAppSwitcherContainer,
-          }
-        },
-      }}
-      />);
+      render(
+        <HeaderNeutral
+          utilityConfigProps={{
+            [ActiveSideCanvas.APP_SWITCHER]: {
+              buttonProps: {
+                isEnabled: true,
+                tooltip: 'App switcher',
+                dataProjectMatomoId: 'click-app-switcher-project',
+              },
+              sideCanvasProps: {
+                title: 'App switcher',
+                container: MockAppSwitcherContainer,
+              },
+            },
+          }}
+        />
+      );
 
       const helpButton = screen.getByTestId('App switcher');
       fireEvent.click(helpButton);
 
-      expect(screen.getByText("App switcher")).toBeInTheDocument();
+      expect(screen.getByText('App switcher')).toBeInTheDocument();
     });
   });
 });

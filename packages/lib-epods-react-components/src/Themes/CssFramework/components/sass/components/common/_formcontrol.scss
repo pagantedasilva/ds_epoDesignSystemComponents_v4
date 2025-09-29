@@ -15,6 +15,8 @@
   --epods--fcontrol-compact-label-line-height-size: var(--epods--line-height-h5);
   --epods--fcontrol-mini-label-line-height-size: var(--epods--line-height-c6);
 
+  --epods--fcontrol-label-margin: -3px;
+
   --epods--fcontrol-overlay-caption-font-size: var(--epods--font-size-h5);
   --epods--fcontrol-mini-caption-font-size: var(--epods--font-size-c6);
 
@@ -22,6 +24,16 @@
   --epods--fcontrol-default-caption-line-height-size: var(--epods--line-height-p);
   --epods--fcontrol-compact-caption-line-height-size: var(--epods--line-height-c5);
   --epods--fcontrol-mini-caption-line-height-size: var(--epods--line-height-c6);
+  --epods--fcontrol-text-disabled-color: var(--epods--color-text-disabled);
+
+  --epods--fcontrol-default-label-font-weight-size: var(--epods--text-semibold-font-weight);
+  --epods--fcontrol-default-caption-font-weight-size: var(--epods--text-regular-font-weight);
+
+  --epods--fcontrol-label-required-sign-color: var(--epods--color-signal-error-text);
+
+  --epods--fcontrol-icon-border-radius: 50%;
+  --epods--fcontrol-icon-bg-width: 15px;
+  --epods--fcontrol-icon-bg-height: 15px;
 }
 
 // Overwrites width: 100% on a wrapper <span> for the label when label is modified with overrides

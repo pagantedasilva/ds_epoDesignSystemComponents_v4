@@ -7,9 +7,10 @@ import { wrappedWithTheme } from '../../../Utilities/test/test-utils';
 
 describe('Button component', () => {
   afterEach(cleanup);
+
   expect.extend(toHaveNoViolations);
 
-  xtest('has no a11y errors', async () => {
+  test.skip('has no a11y errors', async () => {
     const ButtonWithTheme = wrappedWithTheme(<Button data-testid="epo-button" />);
     const { container } = render(<ButtonWithTheme />);
     const results = await axe(container);
@@ -27,7 +28,7 @@ describe('Button component', () => {
 
   test('is rendered with shape', () => {
     const { getByTestId } = render(
-      <Button shape="pill" data-testid="epo-button">
+      <Button shape="circular" data-testid="epo-button">
         click me
       </Button>
     );

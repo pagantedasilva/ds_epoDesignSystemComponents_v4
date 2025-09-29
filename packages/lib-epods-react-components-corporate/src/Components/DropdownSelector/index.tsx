@@ -1,9 +1,12 @@
+import { useStyletron } from '@epo/epods-react-components/lib/Themes';
 import { Select } from 'baseui/select';
+import { mergeOverrides } from 'baseui';
 import React, { useEffect } from 'react';
-import { overrides } from './overrides';
+import { overrides as customOverrides } from './overrides';
 import { OptionLabel } from './sub/label';
 import { OptionValue } from './sub/value';
 import { DropdownSelectorOptionProps, DropdownSelectorProps, DropdownSelectorOptionObject } from './types';
+import { PLACEMENT as LIST_PLACEMENT } from 'baseui/popover';
 
 export const DropdownSelectorOption: React.FC<DropdownSelectorOptionProps> = (props) => {
   return <div></div>;
@@ -18,8 +21,13 @@ export const DropdownSelector: React.FC<DropdownSelectorProps> = (props) => {
     testId,
     value = [] as DropdownSelectorOptionObject[],
     placeholder,
+    listPlacement = LIST_PLACEMENT.bottomLeft,
+    customContainerStyles = {},
+    overrides,
+    isCommon = false,
   } = props;
   const [options, setOptions] = React.useState<DropdownSelectorOptionObject[]>([]);
+  const [css] = useStyletron();
 
   useEffect(() => {
     const dropdownOptions = getDropdownOptions();
@@ -62,7 +70,7 @@ export const DropdownSelector: React.FC<DropdownSelectorProps> = (props) => {
 
   const getOptionLabel = (options) => {
     const { option, optionState } = options;
-    return <OptionLabel option={option} optionState={optionState} />;
+    return <OptionLabel option={option} optionState={optionState} isCommon={isCommon} />;
   };
 
   const getValueLabel = (selectedOption) => {
@@ -70,7 +78,7 @@ export const DropdownSelector: React.FC<DropdownSelectorProps> = (props) => {
   };
 
   return (
-    <div data-testid={testId}>
+    <div data-testid={testId} className={css({ height: '100%' })}>
       <Select
         options={options}
         value={value}
@@ -81,9 +89,18 @@ export const DropdownSelector: React.FC<DropdownSelectorProps> = (props) => {
         searchable={false}
         getOptionLabel={getOptionLabel}
         getValueLabel={getValueLabel}
-        overrides={overrides(variant, insetFocus)}
+        overrides={
+          overrides
+            ? mergeOverrides(
+                customOverrides(variant, insetFocus, listPlacement, customContainerStyles, isCommon),
+                overrides
+              )
+            : customOverrides(variant, insetFocus, listPlacement, customContainerStyles, isCommon)
+        }
         placeholder={placeholder}
       />
     </div>
   );
 };
+
+export { LIST_PLACEMENT };

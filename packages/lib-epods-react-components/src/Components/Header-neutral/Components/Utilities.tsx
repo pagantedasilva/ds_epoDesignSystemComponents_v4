@@ -15,40 +15,57 @@ import { borderRadius } from '../../../Utilities/utils/Theming';
 export const getTooltip = (isOpen: boolean, defaultTooltip, tooltip?: TooltipType) => {
   if (!tooltip) return defaultTooltip;
 
-  if (typeof tooltip === "string") {
+  if (typeof tooltip === 'string') {
     return tooltip;
   }
 
   return isOpen ? tooltip.open : tooltip.close;
 };
 
-
-const Utilities: React.FunctionComponent<IUtilities & { activeSideCanvas: ActiveSideCanvas, isSideCanvasOpen: boolean }> = ({
+export const Utilities: React.FunctionComponent<
+  IUtilities & { activeSideCanvas: ActiveSideCanvas; isSideCanvasOpen: boolean }
+> = ({
   size,
   utilitiesContainerClassName = '',
   extraUtilityActions,
   activeSideCanvas,
   utilityConfigProps,
   updateCanvasState,
-  isSideCanvasOpen
+  isSideCanvasOpen,
 }) => {
   /**
    * Default values for tooltip utilities button
    */
   const DEFAULT_TOOLTIPS = {
-    [ActiveSideCanvas.SECOND_WINDOW]: getTooltip(false, '2nd window', utilityConfigProps?.[ActiveSideCanvas.SECOND_WINDOW]?.buttonProps?.tooltip),
-    [ActiveSideCanvas.HELP]: getTooltip(false, 'Help', utilityConfigProps?.[ActiveSideCanvas.HELP]?.buttonProps?.tooltip),
-    [ActiveSideCanvas.SETTINGS]: getTooltip(false, 'Settings', utilityConfigProps?.[ActiveSideCanvas.SETTINGS]?.buttonProps?.tooltip),
-    [ActiveSideCanvas.APP_SWITCHER]: getTooltip(false, 'App switcher', utilityConfigProps?.[ActiveSideCanvas.APP_SWITCHER]?.buttonProps?.tooltip)
-  }
+    [ActiveSideCanvas.SECOND_WINDOW]: getTooltip(
+      false,
+      '2nd window',
+      utilityConfigProps?.[ActiveSideCanvas.SECOND_WINDOW]?.buttonProps?.tooltip
+    ),
+    [ActiveSideCanvas.HELP]: getTooltip(
+      false,
+      'Help',
+      utilityConfigProps?.[ActiveSideCanvas.HELP]?.buttonProps?.tooltip
+    ),
+    [ActiveSideCanvas.SETTINGS]: getTooltip(
+      false,
+      'Settings',
+      utilityConfigProps?.[ActiveSideCanvas.SETTINGS]?.buttonProps?.tooltip
+    ),
+    [ActiveSideCanvas.APP_SWITCHER]: getTooltip(
+      false,
+      'App switcher',
+      utilityConfigProps?.[ActiveSideCanvas.APP_SWITCHER]?.buttonProps?.tooltip
+    ),
+  };
 
   const [css] = useStyletron();
   const viewPortSize = useScreenSize();
   const [isListOpen, setIsListOpen] = React.useState(false);
   const spanRef = React.useRef<HTMLSpanElement | null>(null);
 
-  const classname = 'd-flex align-items-center ' +
-    (utilitiesContainerClassName.length > 0 ? ' ' + utilitiesContainerClassName : '');
+  const classname =
+    'd-flex align-items-center ' + (utilitiesContainerClassName.length > 0 ? ' ' + utilitiesContainerClassName : '');
   const iconContainerClassname =
     ' d-flex align-items-center justify-content-center ' +
     css({
@@ -65,31 +82,31 @@ const Utilities: React.FunctionComponent<IUtilities & { activeSideCanvas: Active
     matomoId: string;
     label: string;
   }[] = [
-      {
-        key: ActiveSideCanvas.SECOND_WINDOW,
-        icon: 'window_expand',
-        matomoId: 'ds-header-second-window-button',
-        label: '2nd window',
-      },
-      {
-        key: ActiveSideCanvas.HELP,
-        icon: 'help',
-        matomoId: 'ds-header-help-button',
-        label: 'Help',
-      },
-      {
-        key: ActiveSideCanvas.SETTINGS,
-        icon: 'settings',
-        matomoId: 'ds-header-settings-button',
-        label: 'Settings',
-      },
-      {
-        key: ActiveSideCanvas.APP_SWITCHER,
-        icon: 'apps',
-        matomoId: 'ds-header-app-switcher-button',
-        label: 'App switcher',
-      },
-    ];
+    {
+      key: ActiveSideCanvas.SECOND_WINDOW,
+      icon: 'window_expand',
+      matomoId: 'ds-header-second-window-button',
+      label: '2nd window',
+    },
+    {
+      key: ActiveSideCanvas.HELP,
+      icon: 'help',
+      matomoId: 'ds-header-help-button',
+      label: 'Help',
+    },
+    {
+      key: ActiveSideCanvas.SETTINGS,
+      icon: 'settings',
+      matomoId: 'ds-header-settings-button',
+      label: 'Settings',
+    },
+    {
+      key: ActiveSideCanvas.APP_SWITCHER,
+      icon: 'apps',
+      matomoId: 'ds-header-app-switcher-button',
+      label: 'App switcher',
+    },
+  ];
 
   const utilitiesButtons = () => {
     let utilities: IUtilityButtonType[] = [];
@@ -106,7 +123,7 @@ const Utilities: React.FunctionComponent<IUtilities & { activeSideCanvas: Active
         isActive: extraIcon.isActive,
         label: extraIcon.label,
         dataMatomoId: extraIcon.label,
-        dataProjectMatomoId: extraIcon.dataProjectMatomoId
+        dataProjectMatomoId: extraIcon.dataProjectMatomoId,
       }));
 
       utilities = [...extraUtilitiesIcons];
@@ -130,11 +147,10 @@ const Utilities: React.FunctionComponent<IUtilities & { activeSideCanvas: Active
     return utilities;
   };
 
-  const utilitiesList = React.useMemo(() => utilitiesButtons(), [
-    extraUtilityActions,
-    utilityConfigProps,
-    activeSideCanvas
-  ]);
+  const utilitiesList = React.useMemo(
+    () => utilitiesButtons(),
+    [extraUtilityActions, utilityConfigProps, activeSideCanvas]
+  );
 
   const isSelectedInternalButton = (type) => {
     if (Object.values(ActiveSideCanvas).includes(activeSideCanvas)) {
@@ -159,7 +175,7 @@ const Utilities: React.FunctionComponent<IUtilities & { activeSideCanvas: Active
     if (onClickCallback) {
       onClickCallback(event);
     }
-  }
+  };
 
   const onCloseList = () => setIsListOpen(false);
 
@@ -175,11 +191,11 @@ const Utilities: React.FunctionComponent<IUtilities & { activeSideCanvas: Active
     }
 
     return getTooltip(canvasState, DEFAULT_TOOLTIPS[type], utilityConfigProps?.[type]?.buttonProps?.tooltip);
-  }
+  };
 
   return (
     <>
-      {viewPortSize.width < 959 && utilitiesList.length > 1 ?
+      {viewPortSize.width < 959 && utilitiesList.length > 1 ? (
         <>
           <Popover
             autoFocus={false}
@@ -203,15 +219,19 @@ const Utilities: React.FunctionComponent<IUtilities & { activeSideCanvas: Active
             onClickOutside={onCloseList}
             onEsc={onCloseList}
             inverted
-            content={() =>
-              <ul className={`d-flex flex-column m-0 p-0 ${css({ listStyleType: 'none' })}`} data-testid="open-utility-buttons-list">
-                {
-                  utilitiesList.map(({ label, icon, onClickCallback, type }) => {
-                    const itemLabel = getTooltipOrDropdownLabel(type);
+            content={() => (
+              <ul
+                className={`d-flex flex-column m-0 p-0 ${css({ listStyleType: 'none' })}`}
+                data-testid="open-utility-buttons-list"
+              >
+                {utilitiesList.map(({ label, icon, onClickCallback, type }) => {
+                  const itemLabel = getTooltipOrDropdownLabel(type);
 
-                    return <li
-                      className={`m-xs py-xs px-s ` + css(
-                        {
+                  return (
+                    <li
+                      className={
+                        `m-xs py-xs px-s ` +
+                        css({
                           border: 'var(--epods--list-item-transparent-border)',
                           ':hover': {
                             border: 'var(--epods--list-item-hover-border)',
@@ -220,24 +240,28 @@ const Utilities: React.FunctionComponent<IUtilities & { activeSideCanvas: Active
                             borderTopRightRadius: 'var(--epods--border-radius)',
                             borderBottomLeftRadius: 'var(--epods--border-radius)',
                             borderBottomRightRadius: 'var(--epods--border-radius)',
-                          }
-                        })}
-                      key={"" + type + label}
+                          },
+                        })
+                      }
+                      key={'' + type + label}
                       onClick={(event) => {
                         /**
                          * Used to close the dropdown list
                          */
                         setIsListOpen(false);
-                        onUtilityAction({ type, event, onClickCallback })
-                      }}>
-                      <div className='d-flex align-items-center'>
+                        onUtilityAction({ type, event, onClickCallback });
+                      }}
+                    >
+                      <div className="d-flex align-items-center">
                         <MIcon icon={icon} size="var(--epods--icon-medium)" title={`menu ${icon} icon`} />
-                        <span className='ml-xs'>{itemLabel}</span>
+                        <span className="ml-xs">{itemLabel}</span>
                       </div>
                     </li>
-                  })
-                }
-              </ul>}>
+                  );
+                })}
+              </ul>
+            )}
+          >
             <Button
               theme="tertiary-phantom"
               size={size}
@@ -248,57 +272,74 @@ const Utilities: React.FunctionComponent<IUtilities & { activeSideCanvas: Active
                     ...iconWrapperStyle(size),
                   }),
                 },
-              }}>
+              }}
+            >
               <MIcon icon="more_horiz" size="var(--epods--icon-medium)" />
             </Button>
           </Popover>
           <span ref={spanRef}></span>
         </>
-        : <div className={classname}>
-          {utilitiesList.map(({ label, type, icon, onClickCallback, onTouchStartCallback, isActive, dataMatomoId = '', dataProjectMatomoId }, index) => {
-            const tooltip = getTooltipOrDropdownLabel(type);
+      ) : (
+        <div className={classname}>
+          {utilitiesList.map(
+            (
+              {
+                label,
+                type,
+                icon,
+                onClickCallback,
+                onTouchStartCallback,
+                isActive,
+                dataMatomoId = '',
+                dataProjectMatomoId,
+              },
+              index
+            ) => {
+              const tooltip = getTooltipOrDropdownLabel(type);
 
-            return (
-              <Tooltip content={tooltip} placement={PLACEMENT.bottomRight} ignoreBoundary key={'' + type + label}>
-                <Button
-                  data-testid={label}
-                  className={iconContainerClassname}
-                  isSelected={isActive ? isActive() : isSelectedInternalButton(type)}
-                  onClick={(event) => {
-                    onUtilityAction({ type, event, onClickCallback });
-                  }}
-                  onTouchStart={onTouchStartCallback}
-                  /**
-                   * Browser throws an warning camel case is used
-                   */
-                  data-matomo-ds-utility-button={dataMatomoId}
-                  /**
-                   * Browser throws an warning camel case is used
-                   */
-                  data-matomo-project-utility-button={dataProjectMatomoId}
-                  data-id={label}
-                  key={'' + type + label}
-                  tabIndex={0}
-                  theme="tertiary-phantom"
-                  aria-label={label}
-                  /**
-                   * Used only for header buttons. All the header buttons different width & height
-                   */
-                  overrides={{
-                    BaseButton: {
-                      style: () => ({
-                        ...iconWrapperStyle(size),
-                      }),
-                    },
-                  }}
-                  endEnhancer={<MIcon icon={icon} size="var(--epods--icon-medium)" />}
-                />
-              </Tooltip>
-            );
-          })}
-        </div>}
+              return (
+                <Tooltip content={tooltip} placement={PLACEMENT.bottomRight} ignoreBoundary key={'' + type + label}>
+                  <Button
+                    data-testid={label}
+                    className={iconContainerClassname}
+                    isSelected={isActive ? isActive() : isSelectedInternalButton(type)}
+                    onClick={(event) => {
+                      onUtilityAction({ type, event, onClickCallback });
+                    }}
+                    onTouchStart={onTouchStartCallback}
+                    /**
+                     * Browser throws an warning camel case is used
+                     */
+                    data-matomo-ds-utility-button={dataMatomoId}
+                    /**
+                     * Browser throws an warning camel case is used
+                     */
+                    data-matomo-project-utility-button={dataProjectMatomoId}
+                    data-id={label}
+                    key={'' + type + label}
+                    tabIndex={0}
+                    theme="tertiary-phantom"
+                    aria-label={label}
+                    /**
+                     * Used only for header buttons. All the header buttons different width & height
+                     */
+                    overrides={{
+                      BaseButton: {
+                        style: () => ({
+                          ...iconWrapperStyle(size),
+                        }),
+                      },
+                    }}
+                    endEnhancer={<MIcon icon={icon} size="var(--epods--icon-medium)" />}
+                  />
+                </Tooltip>
+              );
+            }
+          )}
+        </div>
+      )}
     </>
   );
 };
 
-export default Utilities;
+// export default Utilities;

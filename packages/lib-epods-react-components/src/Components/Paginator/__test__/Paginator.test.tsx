@@ -2,7 +2,6 @@ import React, { useState } from 'react';
 import { wrappedWithTheme } from '../../../Utilities/test/test-utils';
 import { render, cleanup, screen, fireEvent } from '@testing-library/react';
 import { axe, toHaveNoViolations } from 'jest-axe';
-import userEvent from '@testing-library/user-event';
 import { Paginator } from '..';
 
 const firstPage = 0; // page index for Label, LabelBorder
@@ -16,6 +15,7 @@ describe('Paginator with Label template', () => {
     jest.clearAllMocks();
     cleanup();
   });
+
   expect.extend(toHaveNoViolations);
 
   const PaginatorLabel = () => {
@@ -192,6 +192,7 @@ describe('Paginator with Label template', () => {
 describe('Paginator with LabelBorder template', () => {
   //--------------------------------LabelBorder
   afterEach(cleanup);
+
   expect.extend(toHaveNoViolations);
 
   const PaginatorWithLabelBorderTemplate = wrappedWithTheme(
@@ -259,6 +260,7 @@ describe('Paginator with GoTo template', () => {
     jest.clearAllMocks();
     cleanup();
   });
+
   expect.extend(toHaveNoViolations);
 
   const PaginatorWithGoToTemplate = wrappedWithTheme(
@@ -273,7 +275,7 @@ describe('Paginator with GoTo template', () => {
     />
   );
 
-  xtest('has no a11y errors', async () => {
+  test.skip('has no a11y errors', async () => {
     const { container } = render(<PaginatorWithGoToTemplate />);
     const results = await axe(container);
     expect(results).toHaveNoViolations();
@@ -329,7 +331,7 @@ describe('Paginator with GoTo template', () => {
     expect(onCustomPageChange).toHaveBeenCalled();
   });
 
-  xtest('First Page button should not work when we are on page one', () => {
+  test.skip('First Page button should not work when we are on page one', () => {
     const { container } = render(
       <Paginator
         data-testid="paginator-goto"
@@ -352,6 +354,7 @@ describe('Paginator with GoTo template', () => {
 describe('Paginator with GoToBorder template', () => {
   //----------------------------------GoToBorder
   afterEach(cleanup);
+
   expect.extend(toHaveNoViolations);
 
   const PaginatorWithGoToBorderTemplate = wrappedWithTheme(
@@ -364,7 +367,7 @@ describe('Paginator with GoToBorder template', () => {
     />
   );
 
-  xtest('has no a11y errors', async () => {
+  test.skip('has no a11y errors', async () => {
     const { container } = render(<PaginatorWithGoToBorderTemplate />);
     const results = await axe(container);
     expect(results).toHaveNoViolations();
@@ -415,6 +418,7 @@ describe('Paginator with GoToLabel template', () => {
     jest.clearAllMocks();
     cleanup();
   });
+
   expect.extend(toHaveNoViolations);
 
   const PaginatorWithGoToLabelTemplate = wrappedWithTheme(
@@ -429,7 +433,7 @@ describe('Paginator with GoToLabel template', () => {
     />
   );
 
-  xtest('has no a11y errors', async () => {
+  test.skip('has no a11y errors', async () => {
     const { container } = render(<PaginatorWithGoToLabelTemplate />);
     const results = await axe(container);
     expect(results).toHaveNoViolations();
@@ -493,6 +497,7 @@ describe('Paginator with GoToLabel template', () => {
 describe('Paginator with GoToLabelBorder template', () => {
   //------------------------GoToLabelBorder
   afterEach(cleanup);
+
   expect.extend(toHaveNoViolations);
 
   const PaginatorWithGoToLabelBorderTemplate = wrappedWithTheme(
@@ -507,7 +512,7 @@ describe('Paginator with GoToLabelBorder template', () => {
     />
   );
 
-  xtest('has no a11y errors', async () => {
+  test.skip('has no a11y errors', async () => {
     const { container } = render(<PaginatorWithGoToLabelBorderTemplate />);
     const results = await axe(container);
     expect(results).toHaveNoViolations();
@@ -564,6 +569,7 @@ describe('Paginator with ItemsLabel template', () => {
     jest.clearAllMocks();
     cleanup();
   });
+
   expect.extend(toHaveNoViolations);
 
   const PaginatorWithItemsLabelTemplate = wrappedWithTheme(
@@ -577,7 +583,7 @@ describe('Paginator with ItemsLabel template', () => {
     />
   );
 
-  xtest('has no a11y errors', async () => {
+  test.skip('has no a11y errors', async () => {
     const { container } = render(<PaginatorWithItemsLabelTemplate />);
     const results = await axe(container);
     expect(results).toHaveNoViolations();
@@ -610,7 +616,37 @@ describe('Paginator with ItemsLabel template', () => {
     expect(nxtPageLink.getElementsByClassName('page-link-icon')).toBeDefined();
   });
 
-  xtest('should show items per page list when clicked on dropdown', () => {
+  test('should set the rowsPerPageOptions options correctly', () => {
+    const rowsPerPageOptions = [1, 5, 10];
+
+    const { container } = render(<Paginator template="ItemsLabel" rowsPerPageOptions={rowsPerPageOptions} />);
+
+    const dropdown = container.getElementsByClassName('p-dropdown')[0];
+
+    fireEvent.click(dropdown);
+
+    rowsPerPageOptions.forEach((value) => {
+      expect(screen.getByText(value.toString())).toBeInTheDocument();
+    });
+  });
+
+  test('should set the rowsPerPageDropdownLabel prop rectly', () => {
+    const labelText = 'Items per row';
+
+    render(
+      <Paginator
+        template="ButtonsItemsGoToCorporate"
+        first={0}
+        rows={10}
+        totalRecords={120}
+        rowsPerPageDropdownLabel={labelText}
+      />
+    );
+
+    expect(screen.getByText(/\bItems per row\b/)).toBeInTheDocument();
+  });
+
+  test.skip('should show items per page list when clicked on dropdown', () => {
     const { container } = render(<PaginatorWithItemsLabelTemplate />);
     fireEvent.click(container.querySelector('.p-dropdown') as HTMLElement);
     expect(screen.getByText('5', { selector: 'li' })).toBeInTheDocument();
@@ -644,6 +680,7 @@ describe('Paginator with ItemsLabel template', () => {
 describe('Paginator with ItemsLabelBorder template', () => {
   //----------------------ItemsLabelBorder
   afterEach(cleanup);
+
   expect.extend(toHaveNoViolations);
 
   const PaginatorWithItemsLabelBorderTemplate = wrappedWithTheme(
@@ -657,7 +694,7 @@ describe('Paginator with ItemsLabelBorder template', () => {
     />
   );
 
-  xtest('has no a11y errors', async () => {
+  test.skip('has no a11y errors', async () => {
     const { container } = render(<PaginatorWithItemsLabelBorderTemplate />);
     const results = await axe(container);
     expect(results).toHaveNoViolations();
@@ -698,6 +735,7 @@ describe('Paginator with ButtonsItemsGoTo template', () => {
     jest.clearAllMocks();
     cleanup();
   });
+
   expect.extend(toHaveNoViolations);
 
   const PaginatorWithButtonsItemsGoToTemplate = wrappedWithTheme(
@@ -711,7 +749,7 @@ describe('Paginator with ButtonsItemsGoTo template', () => {
     />
   );
 
-  xtest('has no a11y errors', async () => {
+  test.skip('has no a11y errors', async () => {
     const { container } = render(<PaginatorWithButtonsItemsGoToTemplate />);
     const results = await axe(container);
     expect(results).toHaveNoViolations();
@@ -741,7 +779,7 @@ describe('Paginator with ButtonsItemsGoTo template', () => {
     expect(container.querySelector('.p-paginator-current')).not.toBeInTheDocument();
     expect(screen.queryByText(' of ' + totalRecords / rows)).not.toBeInTheDocument();
     const pageButtons = container.querySelector('.p-paginator-pages');
-    if (pageButtons?.hasChildNodes) expect(pageButtons.childNodes.length).toBe(totalRecords / rows);
+    expect(pageButtons?.childNodes.length).toBe(pageButtons?.hasChildNodes ? totalRecords / rows : 0);
 
     // next page button
     const nxtPageLink = screen.getByLabelText('Next');
@@ -770,7 +808,7 @@ describe('Paginator with ButtonsItemsGoTo template', () => {
     expect(onCustomPageChange).toHaveBeenCalled();
   });
 
-  xtest('should show items per page list when clicked on dropdown', () => {
+  test.skip('should show items per page list when clicked on dropdown', () => {
     const { container } = render(<PaginatorWithButtonsItemsGoToTemplate />);
     fireEvent.click(container.querySelector('.p-dropdown') as HTMLElement);
     expect(screen.getByText('5', { selector: 'li' })).toBeInTheDocument();
@@ -783,6 +821,7 @@ describe('Paginator with ButtonsItemsGoTo template', () => {
 describe('Paginator with ButtonsItemsGoToBorder template', () => {
   //----------ButtonsItemsGoToBorder
   afterEach(cleanup);
+
   expect.extend(toHaveNoViolations);
 
   const PaginatorWithButtonsItemsGoToBorderTemplate = wrappedWithTheme(
@@ -801,7 +840,7 @@ describe('Paginator with ButtonsItemsGoToBorder template', () => {
   });
 
   //QA prev & next PageLink does not have class
-  xtest('should render with correct buttons and themes', () => {
+  test.skip('should render with correct buttons and themes', () => {
     const { container } = render(<PaginatorWithButtonsItemsGoToBorderTemplate />);
 
     // first page button
@@ -820,7 +859,7 @@ describe('Paginator with ButtonsItemsGoToBorder template', () => {
     expect(screen.queryByText(' of ' + totalRecords / rows)).not.toBeInTheDocument();
     expect(container.querySelector('div[data-baseweb="base-input"] input')).toBeInTheDocument();
     const pageButtons = container.querySelector('.p-paginator-pages');
-    if (pageButtons?.hasChildNodes) expect(pageButtons.childNodes.length).toBe(totalRecords / rows);
+    expect(pageButtons?.childNodes.length).toBe(pageButtons?.hasChildNodes ? totalRecords / rows : 0);
 
     // next page button
     const nxtPageLink = screen.getByLabelText('Next');
@@ -859,10 +898,11 @@ const PaginatorToolbar = (props: any) => {
 
 describe('Paginator with Toolbar template', () => {
   afterEach(cleanup);
+
   expect.extend(toHaveNoViolations);
   const PaginatorWithToolbarTemplate = wrappedWithTheme(<PaginatorToolbar />);
 
-  xtest('has no a11y errors', async () => {
+  test.skip('has no a11y errors', async () => {
     const { container } = render(<PaginatorWithToolbarTemplate />);
     const results = await axe(container);
     expect(results).toHaveNoViolations();
@@ -940,13 +980,13 @@ describe('Paginator with Toolbar template', () => {
     expect(onCustomPageChange).not.toHaveBeenCalled();
   });
 
-  xtest('should show available pages list when clicked on dropdown', () => {
+  test.skip('should show available pages list when clicked on dropdown', () => {
     const { container } = render(<PaginatorWithToolbarTemplate />);
     expect(container.querySelector('.icon-keyboard_arrow_down')).toBeInTheDocument();
 
     fireEvent.click(screen.getByLabelText('paginator-dropdown'));
 
-    expect(container.querySelectorAll('li').length).toBe(5);
+    expect(container.querySelectorAll('li')).toHaveLength(5);
     expect(screen.getByText('2')).toBeInTheDocument();
     expect(screen.getByText('3')).toBeInTheDocument();
     expect(screen.getByText('4')).toBeInTheDocument();

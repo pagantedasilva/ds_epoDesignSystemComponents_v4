@@ -12,7 +12,8 @@ import {
 import { Badge } from '../Badge';
 import { MIcon } from '../Icon';
 import { IDummyProps } from './types';
-import { StyleObject } from 'styletron-standard';
+import { StyleObject } from 'styletron-react';
+import { ConfigurationOverride } from 'baseui/helpers/overrides';
 
 export const rootStyle = () => {
   return {
@@ -29,7 +30,7 @@ export const dropdownStatusStyle = (
   $isFocused: boolean,
   $disabled: boolean,
   readOnly: boolean
-) => {
+): ConfigurationOverride => {
   const focusCrtl = $isFocused
     ? {
         backgroundColor: 'var(--epods--color-bg-input)',
@@ -218,7 +219,7 @@ export const optionContentStyle = ($selected: boolean, $isHighlighted: boolean, 
  * TAGS OVERRIDES
  */
 
-export const tagOverrideDropdown = (props: IDummyProps) => {
+export const tagOverrideDropdown = (props: IDummyProps): ConfigurationOverride => {
   const tagBorderColor = (disabled: boolean) => {
     if (props.readOnly) {
       return borderColor('var(--epods--dropdown-multi-tag-readonly-border-color)');

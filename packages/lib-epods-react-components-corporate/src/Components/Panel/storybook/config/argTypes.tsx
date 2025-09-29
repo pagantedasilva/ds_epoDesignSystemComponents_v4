@@ -1,80 +1,41 @@
-import React from 'react';
-
 export const argTypes = {
-  headerEllipsis: {
-    description: 'Cuts the header text and adds "..." at the end',
-    table: {
-      category: 'Theme',
-      disable: false,
-    },
-    type: 'boolean',
-    defaultValue: false,
-  },
   headerIcon: {
     description: 'Icon on the header',
     table: {
       category: 'Content',
+      type: {
+        summary: 'string',
+      },
     },
-    defaultValue: undefined,
+    defaultValue: 'devices_other',
+    control: {
+      type: 'text',
+    },
+  },
+  hideSectionBorder: {
+    description: 'Determines to render section border or not',
+    table: {
+      category: 'Content',
+      type: {
+        summary: 'boolean',
+      },
+    },
+    defaultValue: false,
+    control: {
+      type: 'boolean',
+    },
   },
   title: {
     description: 'Title on the header',
     table: {
       category: 'Content',
+      type: {
+        summary: 'ReactNode',
+      },
     },
     defaultValue: 'Panel header ',
-  },
-  rounded: {
-    description: 'Defines the variant of the component',
-    defaultValue: 'rounded',
-    name: 'rounded',
-    table: {
-      category: 'Theme',
-      disable: false,
-      type: {
-        // summary: "String",
-        //detail: 'something really really long',
-      },
-      defaultValue: {
-        summary: 'rounded',
-        //detail: 'Something'
-      },
-    },
     control: {
-      type: 'select',
-      options: [
-        'rounded',
-        'rounded-sm',
-        'rounded-lg',
-        'rounded-0',
-        'rounded-last',
-        'rounded-sm-last',
-        'rounded-lg-last',
-        'rounded-first',
-        'rounded-sm-first',
-        'rounded-lg-first',
-      ],
-    },
-  },
-  theme: {
-    description: 'Defines the variant of the component',
-    defaultValue: 'default',
-    name: 'theme',
-    table: {
-      category: 'Theme',
-      disable: false,
-      type: {
-        //summary: "String",
-        //detail: 'something really really long',
-      },
-      defaultValue: {
-        summary: 'default',
-        //detail: 'Something'
-      },
-    },
-    control: {
-      type: 'select',
-      options: ['default', 'light-grey', 'dark-grey'],
+      type: 'text',
     },
   },
   size: {
@@ -85,8 +46,7 @@ export const argTypes = {
       category: 'Theme',
       disable: false,
       type: {
-        // summary: "String",
-        //detail: 'something really really long',
+        summary: 'default | compact',
       },
       defaultValue: {
         summary: 'default',
@@ -95,28 +55,7 @@ export const argTypes = {
     },
     control: {
       type: 'select',
-      options: ['mini', 'compact', 'default', 'large'],
-    },
-  },
-  chevronPlacement: {
-    description: 'Defines the variant of the component',
-    defaultValue: undefined,
-    name: 'chevronPlacement',
-    table: {
-      category: 'Theme',
-      disable: false,
-      type: {
-        summary: 'String',
-        //detail: 'something really really long',
-      },
-      defaultValue: {
-        summary: 'right',
-        //detail: 'Something'
-      },
-    },
-    control: {
-      type: 'select',
-      options: ['left', 'right'],
+      options: ['compact', 'default'],
     },
   },
   children: {

@@ -5,9 +5,12 @@ import { getPaginatorTemplate } from './templates';
 import { ExtendedPaginatorTemplate, IDummyProps } from './types';
 
 export const View = React.forwardRef((props: IDummyProps, ref: any) => {
-  const { onPageChange, template, ...rest } = props;
+  const { onPageChange, template, rowsPerPageDropdownLabel, ...rest } = props;
 
-  const paginatorStyle: ExtendedPaginatorTemplate | undefined = getPaginatorTemplate(template);
+  const paginatorStyle: ExtendedPaginatorTemplate | undefined = getPaginatorTemplate(
+    template,
+    rowsPerPageDropdownLabel
+  );
 
   return (
     <div

@@ -1,6 +1,6 @@
 {
   "name": "@epo/epods-react-components-corporate",
-  "version": "4.0.0",
+  "version": "4.1.0",
   "private": false,
   "main": "lib/index.js",
   "files": [
@@ -11,14 +11,20 @@
   },
   "types": "lib/index.d.ts",
   "dependencies": {
-    "@epo/epods-react-components": "^4.0.0",
-    "@epo/epods-svg-icons": "^4.0.0",
-    "lightbox.js-react": "*"
+    "@epo/epods-react-components": "workspace:^4.4.0",
+    "@epo/epods-svg-icons": "workspace:^4.0.0",
+    "@fontsource/open-sans": "5.0.17",
+    "baseui": "13.0.0",
+    "primereact": "10.6.5"
   },
-  "peerDependencies": {},
+  "peerDependencies": {
+    "react": ">= 16.8.0 < 19",
+    "react-dom": ">= 16.8.0 < 19"
+  },
   "scripts": {
     "build-css": "rollup --config config-files/rollup-css-only.config.js",
-    "build-prod": "rollup --config config-files/rollup.config.js",
+    "prapare:barrel": "node scripts/populateRollupBarrel.mjs",
+    "build-prod": "npm run prapare:barrel && node scripts/generateTsconfig.mjs && rollup --config config-files/rollup.config.js",
     "test": "jest --coverage --verbose --env=jsdom --passWithNoTests --no-watchman --maxWorkers=5 --coverage",
     "test:single": "npm_config_testname=$npm_config_testname jest \"$npm_config_testname*.test.tsx\" --verbose --env=jsdom --passWithNoTests",
     "test:snapshot": "jest --coverage --env=jsdom --passWithNoTests --no-watchman --updateSnapshot",

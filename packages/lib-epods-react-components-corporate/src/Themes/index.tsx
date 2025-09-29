@@ -11,7 +11,8 @@ import {
   BaseProvider as _BaseProvider,
 } from 'baseui';
 
-import { Theme as _Theme } from './themeProvider/ThemeProvider';
+import { Theme as _Theme } from '@epo/epods-react-components/lib/Themes';
+import { Theme as _CorpTheme } from './themeProvider/ThemeProvider';
 
 //TODO: review // do
 import { Theme as _ITheme } from 'baseui/theme';
@@ -22,6 +23,7 @@ export const useStyletron = _use;
 export const withStyle = _withStyle;
 export type StyleObject = _StyleObject;
 export const Theme = _Theme;
+export const CorpTheme = _CorpTheme;
 export const BaseProvider = _BaseProvider;
 export const styled = _styled;
 export const LocaleProvider = _LocaleProvider;

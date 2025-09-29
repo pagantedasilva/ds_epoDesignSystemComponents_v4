@@ -20,8 +20,16 @@ export const applicationPhaseStyle = (phase: string, size: TSize) => {
     ...fontSize,
     ...lineHeight,
     fontFamily: 'var(--epods--font-base)',
-    ':focus': focusRing,
     ...rest,
+    textDecoration: 'none',
+    borderTopWidth: '0px',
+    borderRightWidth: '0px',
+    borderBottomWidth: '0px',
+    borderLeftWidth: '0px',
+    borderTopStyle: 'none',
+    borderRightStyle: 'none',
+    borderBottomStyle: 'none',
+    borderLeftStyle: 'none',
   };
 };
 
@@ -45,7 +53,7 @@ export const applicationLanguageStyle = (procedureCode: string, size: TSize) => 
     fontFamily: 'var(--epods--font-base)',
     color: languageStyle.language.color,
     backgroundColor: languageStyle.language.backgroundColor,
-    ':focus': focusRing,
+    textDecoration: 'none',
   };
 };
 

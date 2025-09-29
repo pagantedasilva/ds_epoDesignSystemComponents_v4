@@ -212,5 +212,3 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
     </LocaleProvider>
   );
 });
-
-export default View;

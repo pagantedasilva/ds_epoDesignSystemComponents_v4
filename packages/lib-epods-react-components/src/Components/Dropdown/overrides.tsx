@@ -1,6 +1,6 @@
-import { StyledDropdown } from 'baseui/select';
+import { SelectOverrides, StyledDropdown } from 'baseui/select';
 import React from 'react';
-import { StyleObject } from 'styletron-standard';
+import { StyleObject } from 'styletron-react';
 import { getBaseCustomProps, getFormCustomProps } from '../../Utilities/types/SharedProps';
 import { getHTMLAttributes } from '../../Utilities/utils/Funtions/data-aria-attrs';
 import { CloseIconComponent, CloseIconComponentProps, marginSize, paddingSize } from '../../Utilities/utils/Theming';
@@ -41,7 +41,7 @@ export const overrides = (
   css: (a: StyleObject) => string,
   ref: any,
   selectRef: any
-) => {
+): SelectOverrides => {
   const HTMLAttrs = getHTMLAttributes(props);
 
   return {

@@ -3,27 +3,32 @@
 [data-epo='epo-popover-#{$version}'],
 :root ::part(epo-tooltip-#{$version}),
 :root ::part(epo-popover-#{$version}) {
-	--epods--tooltip-text: var(--epods--color-text-inverted);
-	--epods--tooltip-background: var(--epods--color-bg-overlays);
+  --epods--tooltip-text: var(--epods--color-text-inverted);
+  --epods--tooltip-background: var(--epods--color-bg-overlays);
 
-	--epods--tooltip-fontSize: var(--epods--font-size-p);
-	--epods--tooltip-lineHeight: var(--epods--line-height-p);
-	--epods--tooltip-padding-top-bottom: var(--epods--space-inset-s);
-	--epods--tooltip-padding-left-right: var(--epods--space-inset-s);
+  --epods--tooltip-fontSize: var(--epods--font-size-p);
+  --epods--tooltip-lineHeight: var(--epods--line-height-p);
+  --epods--tooltip-padding-top-bottom: var(--epods--space-inset-s);
+  --epods--tooltip-padding-left-right: var(--epods--space-inset-s);
 
-	--epods--tooltip-radius: 0px;
+  --epods--tooltip-radius: 0px;
 
-	--epods--tooltip-large-font-size: var(--epods--font-size-h4);
-	--epods--tooltip-default-font-size: var(--epods--font-size-h5);
-	--epods--tooltip-compact-font-size: var(--epods--font-size-h6);
-	--epods--tooltip-mini-font-size: var(--epods--font-size-h6);
+  --epods--tooltip-large-font-size: var(--epods--font-size-h4);
+  --epods--tooltip-default-font-size: var(--epods--font-size-h5);
+  --epods--tooltip-compact-font-size: var(--epods--font-size-h6);
+  --epods--tooltip-mini-font-size: var(--epods--font-size-h6);
 
-	--epods--tooltip-large-line-height: var(--epods--line-height-h4);
-	--epods--tooltip-default-line-height: var(--epods--line-height-h5);
-	--epods--tooltip-compact-line-height: var(--epods--line-height-h6);
-	--epods--tooltip-mini-line-height: var(--epods--line-height-h6);
+  --epods--tooltip-large-line-height: var(--epods--line-height-h4);
+  --epods--tooltip-default-line-height: var(--epods--line-height-h5);
+  --epods--tooltip-compact-line-height: var(--epods--line-height-h6);
+  --epods--tooltip-mini-line-height: var(--epods--line-height-h6);
 
-	@media screen and (min-width: $epo-laptop-xl2) {
-		// TODO why cannot use css-vars for min-width?
-	}
+  // css vars for corporate components (not applyed for neutral component)
+  --epods--tooltip-fontWeight: var(--epods--text-regular-font-weight);
+  --epods--tooltip-margin-offset: 11px;
+  --epods--tooltip-arrow-size: 10px;
+
+  @media screen and (min-width: $epo-laptop-xl2) {
+    // TODO why cannot use css-vars for min-width?
+  }
 }

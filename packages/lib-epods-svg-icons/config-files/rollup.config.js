@@ -19,9 +19,10 @@ export default [
         format: 'cjs',
         name: 'Example',
         sourcemap: false,
+        preserveModules: true,
       },
     ],
-    preserveModules: true,
+    external: ['baseui'],
     plugins: [
       peerDepsExternal(),
       postcss({

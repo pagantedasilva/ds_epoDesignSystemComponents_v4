@@ -1,7 +1,7 @@
 import React from 'react';
 import { useStyletron } from '../Themes';
 
-const SvgIconRoot = ({ size = 'small', color, className, ...props }: any) => {
+const SvgIconRoot = ({ size = 'small', color, className, ...rest }: any) => {
   const [css]: any = useStyletron();
 
   const SizesMap: { [key: string]: string } = {
@@ -18,7 +18,7 @@ const SvgIconRoot = ({ size = 'small', color, className, ...props }: any) => {
 
   return (
     <svg
-      {...props}
+      {...rest}
       className={`${className} ${css({
         userSelect: 'none',
         width: sizeDefinition,

@@ -1,8 +1,10 @@
-import { borderColor, borderStyle, borderWidth } from '@epo/epods-react-components/lib/Utilities/utils/Theming';
+import { borderStyle, borderWidth } from '@epo/epods-react-components/lib/Utilities/utils/Theming';
 import { StyleObject } from 'src/Themes';
-import { corporateThemes, renderToggleIcon } from './styles';
+import { renderToggleIcon } from './styles';
+import { focusRing } from '../../Themes/base/focusRing';
 
-export const panelOverrides = (isExpanded, theme, props) => {
+export const panelOverrides = (isExpanded?: boolean, hideSectionBorder?: boolean) => {
+  const shouldRenderBorder = isExpanded && !hideSectionBorder;
   return {
     ToggleIcon: { component: () => renderToggleIcon(isExpanded) },
     PanelContainer: {
@@ -12,23 +14,23 @@ export const panelOverrides = (isExpanded, theme, props) => {
     },
     Header: {
       style: {
-        ...borderWidth('1px'),
-        ...borderStyle('solid'),
-        ...borderColor(corporateThemes[theme]['header']['border-color']),
-        ...(isExpanded && props.hideSeparator && { borderBottomWidth: '0' }),
-        color: corporateThemes[theme]['header']['color'],
-        backgroundColor: corporateThemes[theme]['header']['background-color'],
+        borderColor: 'var(--epods--color-border-light)',
+        color: 'inherit',
+        backgroundColor: 'var(--epods--color-border-light)',
         ':hover': {
-          color: corporateThemes[theme]['header']['color'],
+          color: 'inherit',
         },
-      } as StyleObject,
+        ':focus': {
+          ...focusRing,
+        },
+      },
     },
     Content: {
       style: {
-        ...borderWidth(isExpanded ? '1px' : '0'),
+        ...borderWidth(shouldRenderBorder ? '1px' : '0'),
+        borderTopWidth: '0px',
         ...borderStyle('solid'),
-        ...borderColor(corporateThemes[theme]['header']['border-color']),
-        ...(isExpanded && props.hideSeparator && { borderTopWidth: '0' }),
+        borderColor: 'var(--epods--color-border)',
         marginBottom: '0',
         paddingBottom: '16px',
       } as StyleObject,

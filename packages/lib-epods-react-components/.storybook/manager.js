@@ -1,12 +1,24 @@
 import { addons } from '@storybook/addons';
 import EpoTheme from './epoTheme';
-
+const pjson = require('../package.json');
 
 import '../lib/CSS/color-palette.min.css'; // root
 import '../lib/CSS/fontface-neutral.min.css';
 import '../lib/CSS/sizing.min.css'; // root
 import '../lib/CSS/typography.min.css';
 import '../lib/CSS/utilities.min.css';
+
+addons.register('DS/version-badge', () => {
+  const version = pjson.version;
+
+  const style = document.createElement('style');
+  style.textContent = `
+    div#storybook-explorer-menu::before {
+      content: 'Version ${version.substring(0, version.lastIndexOf('.'))}';
+    }
+  `;
+  document.head.appendChild(style);
+});
 
 addons.setConfig({
   isFullscreen: false,

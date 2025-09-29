@@ -11,6 +11,7 @@ import { Tag as BaseTag } from '@epo/ epods-react-components/lib/Components/Tag'
 
 export type TagProps = TagPropsBase & React.ComponentPropsWithRef<'span'>;
 
+//TODO need to be removed due to new Chip componet of UI kit v2
 export const Tag = React.forwardRef((props: TagProps, ref) => {
   const { children, theme = 'light', outline = false, size = 'default', ...rest } = props;
 

@@ -1,35 +1,39 @@
 :root,
 [epo-theme='corporate'] {
-	--epods-corporateheader-breakpoint-xl: 1700px;
-	--epods-corporateheader-transition-time: 0.5s;
+  --epods-corporateheader-breakpoint-xl: 1700px;
+  --epods-corporateheader-transition-time: 0.5s;
 
-	--epods--corporateheader-root-zindex: 1051;
-	--epods--corporateheader-root-maxwidth: 1540px;
-	--epods--corporateheader-root-y-margin: 36px;
-	--epods--corporateheader-root-x-padding: var(--epods--space-inset-m);
-	--epods--corporateheader-root-y-padding: var(--epods--space-inset-xxs);
-	--epods--corporateheader-root-background-color: var(--epods--color-corporate-neutral-white);
-	--epods--corporateheader-root-border-bottom-bar-height: 2px;
+  --epods--corporateheader-root-zindex: 1051;
+  --epods--corporateheader-web-root-zindex: 999;
+  --epods--corporateheader-root-maxwidth: 1576px;
+  --epods--corporateheader-root-y-margin: 36px;
+  --epods--corporateheader-root-x-padding: var(--epods--space-inset-l);
+  --epods--corporateheader-root-y-padding: var(--epods--space-inset-s);
+  --epods--corporateheader-root-background-color: var(--epods--color-corporate-neutral-white);
+  --epods--corporateheader-root-border-bottom-bar-height: 2px;
 
-	--epods--corporateheader-title-font-size: var(--epods--font-size-c5);
-	--epods--corporateheader-title-line-height: var(--epods--line-height-c5);
-	--epods--corporateheader-title-color: var(--epods--color-corporate-cool-grey-15);
+  --epods--corporateheader-title-font-size: var(--epods--font-size-c5);
+  --epods--corporateheader-title-line-height: var(--epods--line-height-c5);
+  --epods--corporateheader-title-color: var(--epods--color-corporate-cool-grey-15);
 
-	--epods--corporateheader-menu-content-maxwidth: 1200px;
-	--epods--corporateheader-menu-background-color: var(--epods--color-corporate-neutral-white);
-	--epods--corporateheader-menu-background-color-xl: var(--epods--color-corporate-cool-grey-94);
-	--epods--corporateheader-navigation-item-selected-chevron-color: var(--epods--color-corporate-error);
+  --epods--corporateheader-menu-content-maxwidth: 1200px;
+  --epods--corporateheader-menu-background-color: var(--epods--color-corporate-neutral-white);
+  --epods--corporateheader-menu-background-color-xl: var(--epods--color-corporate-cool-grey-94);
+  --epods--corporateheader-navigation-item-selected-chevron-color: var(--epods--color-corporate-error);
 
-	@media screen and (min-width: $smartphone-plus-xs) {
-	}
+  --epods--corporateheader-search-border-radius: var(--epods--space-inset-xxs);
 
-	@media screen and (min-width: $tablet-portrait-md) {
-	}
+  @media screen and (min-width: $smartphone-plus-xs) {
+  }
 
-	@media screen and (min-width: $tablet-landscape-lg) {
-	}
+  @media screen and (max-width: $tablet-portrait-md) {
+    --epods--corporateheader-root-y-padding: var(--epods--space-inset-xxs);
+  }
 
-	@media screen and (min-width: 1700px) {
-		--epods--corporateheader-navigation-item-selected-chevron-color: var(--epods--color-corporate-cool-grey-29);
-	}
+  @media screen and (min-width: $tablet-landscape-lg) {
+  }
+
+  @media screen and (min-width: 1700px) {
+    --epods--corporateheader-navigation-item-selected-chevron-color: var(--epods--color-corporate-cool-grey-29);
+  }
 }

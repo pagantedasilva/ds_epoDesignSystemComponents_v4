@@ -1,5 +1,5 @@
 import { marginSize } from '../../Utilities/utils/Theming';
-import type { StyleObject } from 'styletron-standard';
+import type { StyleObject } from 'styletron-react';
 
 const barLargeStyle = (): StyleObject => {
   return {

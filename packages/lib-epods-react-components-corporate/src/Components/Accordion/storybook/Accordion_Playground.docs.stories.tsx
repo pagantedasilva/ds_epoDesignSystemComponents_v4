@@ -5,7 +5,7 @@ import { Panel } from '../../Panel';
 import { argTypes } from './config/argTypes';
 
 export default {
-  title: 'Information/Accordion/Playground',
+  title: 'Information/Accordion',
   component: Accordion,
   argTypes: {
     ...argTypes,
@@ -26,13 +26,13 @@ export const PlaygroundLite = ({ accordion, ...args }: { accordion: boolean; arg
         accordion={accordion}
         chevronPlacement="right"
       >
-        <Panel className="my-s" title="Accordion Title">
+        <Panel className="my-s" title="Accordion Title" headerIcon="devices_other">
           <PlaceholderComponent className="mt-0 mb-0" />
         </Panel>
-        <Panel className="my-s" title="Accordion Title">
+        <Panel className="my-s" title="Accordion Title" headerIcon="devices_other">
           <PlaceholderComponent className="mt-0 mb-0" />
         </Panel>
-        <Panel className="my-s" title="Accordion Title">
+        <Panel className="my-s" title="Accordion Title" headerIcon="devices_other">
           <PlaceholderComponent className="mt-0 mb-0" />
         </Panel>
       </Accordion>

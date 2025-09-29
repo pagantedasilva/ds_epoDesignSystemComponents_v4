@@ -12,7 +12,7 @@ export type BreadcrumbsProps = Omit<ISmartProps, 'css'>;
 type ItemExtended = IItems & { ellipsisPopover?: boolean; iconBefore?: string };
 
 export const Breadcrumbs = React.forwardRef((props: BreadcrumbsProps, ref: any) => {
-  const { items: initialJsonItems, children = [], uncollapsedItems = 2, ...rest } = props;
+  const { items: initialJsonItems, children = [], uncollapsedItems = 2, __internal, ...rest } = props;
 
   const [displayedItems, updateDisplayedItems] = useState<ItemExtended[]>([]);
   const [css] = useStyletron();
@@ -95,7 +95,7 @@ export const Breadcrumbs = React.forwardRef((props: BreadcrumbsProps, ref: any) 
         }
         if (item.home || item.iconBefore === 'home') {
           return (
-            <Tooltip content="Homepage" placement="bottomLeft" key={key}>
+            <Tooltip content={'Homepage'} placement="bottomLeft" key={key}>
               <Link
                 {...itemRest}
                 key={key}
@@ -120,6 +120,10 @@ export const Breadcrumbs = React.forwardRef((props: BreadcrumbsProps, ref: any) 
               {item.label}
             </span>
           );
+        }
+        if (__internal?.CorporateView) {
+          const CorporateView = __internal.CorporateView;
+          return React.createElement(CorporateView, { key, item });
         }
         if (item.href) {
           return (

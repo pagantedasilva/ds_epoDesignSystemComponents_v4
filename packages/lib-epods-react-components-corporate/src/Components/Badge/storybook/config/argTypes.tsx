@@ -4,7 +4,7 @@ export const argTypes = {
     table: { category: 'Theme and layout' },
     control: {
       type: 'select',
-      options: ['light', 'dark', 'info', 'warning', 'error', 'success'],
+      options: ['white', 'grey', 'blue', 'yellow', 'red', 'green'],
     },
   },
   children: {
@@ -13,7 +13,7 @@ export const argTypes = {
       category: 'Content',
     },
     control: { type: 'text' },
-    defaultValue: ''
+    defaultValue: '',
   },
   size: {
     table: { disable: true },

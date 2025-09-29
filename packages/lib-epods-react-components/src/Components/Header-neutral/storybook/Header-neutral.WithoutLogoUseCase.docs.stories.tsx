@@ -5,7 +5,6 @@ import { Primary, ArgsTable, PRIMARY_STORY } from '@storybook/addon-docs';
 import { argTypes } from './config/argTypes';
 import { Decorator } from '../../../Utilities/Storybook/DocsDecorator';
 import { examplesJson, infoDescription } from './config/DocsConfig';
-import { MIcon } from '../../Icon';
 import { FileNumberInput } from '../../File-number-input';
 import { Button } from '../../Button';
 import { EqualizeViewers } from '@epo/epods-svg-icons/lib/Icons/EqualizeViewers';
@@ -50,7 +49,8 @@ export const WithoutLogoUseCase = ({ ...args }: HeaderNeutralProps) => {
         contextMenu={
           <Tooltip content="More actions">
             <Button className="ml-s h-auto p-xs" theme="toggle" iconBefore="more_vert" aria-label="More actions" />
-          </Tooltip>}
+          </Tooltip>
+        }
       />
       <HeaderDivider />
       <Button

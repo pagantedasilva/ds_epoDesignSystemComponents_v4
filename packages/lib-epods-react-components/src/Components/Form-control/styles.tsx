@@ -4,17 +4,14 @@ export const LabelRequiredDotError = styled('span', () => {
   return {
     width: '1em',
     textAlign: 'center',
-    color: 'var(--epods--color-text-primary)',
+    color: 'var(--epods--fcontrol-label-required-sign-color)',
     display: 'inline-block',
   };
 });
 
-export const LabelRequiredDot = styled('span', () => {
+export const LabelWrapper = styled('span', () => {
   return {
-    width: '1em',
-    textAlign: 'center',
-    color: 'var(--epods--color-text-primary-action)',
-    display: 'inline-block',
+    display: 'flex',
   };
 });
 

@@ -222,14 +222,14 @@ export const ListItem = ({
 
               {registration === true && (
                 <p className="d-flex gap-xxs align-items-center mt-m mb-0 c6 text-semibold text-success">
-                  <Badge theme="success" />
+                  <Badge theme="green" />
                   Registration open
                 </p>
               )}
 
               {registration === false && (
                 <p className="d-flex gap-xxs align-items-center mt-m mb-0 c6 text-semibold text-danger">
-                  <Badge theme="error" />
+                  <Badge theme="red" />
                   Registration closed
                 </p>
               )}
@@ -290,7 +290,7 @@ export const ListItem = ({
                 aria-hidden="true"
                 iconBefore={action.icon}
                 className="force-square-height-based"
-                shape="pill"
+                shape="circular"
                 theme="secondary"
               />
             ))}

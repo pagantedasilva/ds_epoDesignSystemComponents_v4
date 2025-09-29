@@ -29,7 +29,12 @@ export const RadioIcon = styled<'i', ICheckboxIcon, any>('i', () => {
 export const RadioRoot = () => {
   return {
     alignItems: 'center',
-    ...marginSize('0', '2px', '0', '2px'),
+    ...marginSize(
+      '0',
+      'var(--epods--radio-root-side-margin)',
+      'var(--epods--radio-root-bottom-margin)',
+      'var(--epods--radio-root-side-margin)'
+    ),
     ...paddingSize('0', '0', '0', '0'),
     position: 'relative' as any,
     display: 'flex',
@@ -41,7 +46,9 @@ export const RadioLabel = ($disabled: boolean, { size = 'default', textDisplayMo
   const isTruncated = textDisplayMode === 'truncated';
 
   return {
-    paddingLeft: 'var(--epods--space-inset-s)',
+    paddingLeft: 'var(--epods--checkbox-label-padding-left)',
+    paddingTop: 'var(--epods--radio-label-top-padding)',
+    paddingBottom: 'var(--epods--radio-label-bottom-padding)',
     alignItems: 'center',
     overflow: isTruncated ? 'hidden' : 'initial',
     whiteSpace: isTruncated ? 'nowrap' : 'normal',
@@ -181,6 +188,9 @@ export const RadioCheckmarkInner = ($isActive: boolean, $disabled: boolean, $che
     return $checked
       ? {
           ...commonStyles,
+          ...borderColor('var(--epods--checkbox-tickMarkFillBorderDisabled)'),
+          ...borderStyle('solid'),
+          ...borderWidth('1px'),
           backgroundColor: 'var(--epods--checkbox-tickMarkFillDisabled)',
         }
       : {

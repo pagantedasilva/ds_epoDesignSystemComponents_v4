@@ -18,8 +18,8 @@
     "prepublishOnly": "npm run build-prod"
   },
   "dependencies": {
-    "@epo/epods-ckeditor-build": "^4.0.0",
-    "@epo/epods-react-components": "^4.0.0"
+    "@epo/epods-ckeditor-build": "workspace:^4.0.0",
+    "@epo/epods-react-components": "workspace:^4.0.0"
   },
   "peerDependencies": {
     "react": ">= 16.8.0 < 19",

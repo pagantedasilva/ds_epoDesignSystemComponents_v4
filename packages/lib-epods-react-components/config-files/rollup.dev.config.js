@@ -27,10 +27,10 @@ export default [
         format: 'es',
         name: 'Example',
         sourcemap: true,
+        preserveModules: true,
       },
     ],
     external: external(),
-    preserveModules: true, // Important if we want to code split
     plugins: [
       peerDepsExternal(),
       postcss({

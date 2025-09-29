@@ -2,7 +2,6 @@ import { Tabs as BaseTabs } from '@epo/epods-react-components/lib/Components/Tab
 import meta from '@epo/epods-react-components/lib/meta-data.json';
 import { getBaseCustomProps } from '@epo/epods-react-components/lib/Utilities/types/SharedProps';
 import { mergeOverrides } from 'baseui';
-import classnames from 'classnames';
 import React, { ForwardedRef } from 'react';
 import { ChipTab, Tab } from '../Tab';
 import { ChipTabProps } from '../Tab/types';
@@ -25,13 +24,12 @@ export const ChipTabs = React.forwardRef<HTMLDivElement, TabsProps>((props, ref:
   const renderedChips = chipsArray.map((child, index) => {
     if (React.isValidElement<ChipTabProps>(child) && child.type === ChipTab) {
       const chipTabProps = child.props;
-
       const customProps = {
         ...getBaseCustomProps(chipTabProps),
         'data-epo': `epo-tag-${meta.version}`,
         part: `epo-tag-${meta.version}`,
         role: 'tab',
-        className: classnames('tag', chipTabProps.className),
+        className: chipTabProps.className ? `tag ${chipTabProps.className}` : 'tag',
       };
 
       return (

@@ -35,7 +35,7 @@ export const NavigationItem = React.forwardRef<HTMLButtonElement, NavigationItem
           <MIcon icon={icon} size="var(--epods--icon-small)" color="var(--epods--color-text-button)" />
         )}
         {icon && badge && (
-          <BadgeNotification theme={'error'} hideNotification={isExpanded}>
+          <BadgeNotification theme={'red'} hideNotification={isExpanded}>
             <MIcon icon={icon} size="var(--epods--icon-small)" color="var(--epods--color-text-button)" />
           </BadgeNotification>
         )}
@@ -45,7 +45,7 @@ export const NavigationItem = React.forwardRef<HTMLButtonElement, NavigationItem
       </div>
       <div className="d-flex align-items-center">
         {isExpanded && badge && (
-          <Badge theme={'error'} className={css(navigationItemBadgeStyles(isExpanded))}>
+          <Badge theme={'red'} className={css(navigationItemBadgeStyles(isExpanded))}>
             {badge}
           </Badge>
         )}

@@ -3,7 +3,6 @@ name: Publish canary
 env:
   GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
   NODE_VERSION: '20'
-  PRE_ID: ${{ inputs.canary_preid || 'canary' }}
 
 on:
   workflow_dispatch:
@@ -17,15 +16,20 @@ on:
         type: string
         default: ''
       package:
-        description: 'Choose the package for canary version deployment'
+        description: 'Choose the package for canary version publishing'
         type: choice
         required: true
-        default: 'lib-epods-react-components'
+        default: 'epods-react-components'
         options:
-          - 'lib-epods-react-components'
-          - 'lib-epods-react-components-corporate'
-          - 'lib-epods-ckeditor-component'
-          - 'lib-epods-svg-icons'
+          - 'epods-react-components'
+          - 'epods-react-components-corporate'
+          - 'epods-ckeditor-build'
+          - 'epods-ckeditor-component'
+          - 'epods-product-patterns'
+          - 'epods-svg-icons'
+      suffix:
+        description: 'Package name suffix (major version)'
+        default: '4'
 
 jobs:
   build:
@@ -37,6 +41,10 @@ jobs:
       actions: 'read'
     env:
       buildTool: npm
+      PRE_ID: ${{ inputs.canary_preid || 'canary' }}
+      PACKAGE: ${{ inputs.package }}
+      VERSION: ${{ inputs.suffix }}
+
     steps:
       - uses: actions/create-github-app-token@v2
         id: app-token
@@ -46,12 +54,16 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
         with:
-          fetch-depth: 0 # pulls all history and tags for Lerna to detect which packages changed
+          fetch-depth: 0
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4 # docs https://pnpm.io/continuous-integration#github-actions
 
       - name: Use Node.js ${{ inputs.node_version || env.NODE_VERSION }}
         uses: actions/setup-node@v4
         with:
           node-version: ${{ inputs.node_version || env.NODE_VERSION }}
+          cache: 'pnpm'
 
       # Checks-out EPO github actions library. PAT secret is a token which provides access to epo-cbdp/gh-actions repo. Contact TDA to add it to your organization
       - name: Private EPO actions checkout
@@ -61,45 +73,61 @@ jobs:
           ref: v2.3.2
           path: ./.github/epo
       
-      - name: Install dependencies
-        run: npm run install-all-ci
-
-      - name: Set timestamp
-        id: timestamp
+      - name: Change workspace:^X.Y.Z to npm:<PACKAGE>-v<MAJOR>@^X.Y.Z
         run: |
-          # set YYYYMMDDHHMM timestamp format
-          echo "TS=$(date -u +'%y%m%d%H%M')" >> $GITHUB_OUTPUT
-      
-      - name: Set snapshot preId
-        id: snapshot_id
+          set -e
+
+          for target_json in packages/*/package.json; do
+            # skip if no file
+            [ -f "$target_json" ] || continue
+
+            TMP_JSON="${target_json}.tmp"
+
+            jq '
+              def rewrite(deps):
+                if deps == null or deps == false then null else
+                  with_entries(
+                    if (.value != null and (.value | type == "string") and (.value | test("^workspace:\\^\\d+\\.\\d+\\.\\d+$"))) then
+                      (.value | capture("^workspace:\\^(?<major>\\d+)\\.(?<minor>\\d+)\\.(?<patch>\\d+)$")) as $v |
+
+                      # VALUE WITH ADDING -v4 SUFFIX
+                      .value = "npm:\(.key)-v\($v.major)@^\($v.major).\($v.minor).\($v.patch)"
+                    else
+                      .
+                    end
+                  )
+                end;
+
+              .dependencies |= (rewrite(.) // empty) 
+              | if (.dependencies == {}) then del(.dependencies) else . end
+              | .devDependencies |= (rewrite(.) // empty)
+              | if (.devDependencies == {}) then del(.devDependencies) else . end
+
+            ' "$target_json" > "$TMP_JSON"
+            
+            cat "$TMP_JSON"
+            mv "$TMP_JSON" "$target_json"
+          done
+
+      - name: Install dependencies
+        run: pnpm install --no-frozen-lockfile
+
+      - name: Set snapshot variables
+        id: vars
         run: |
           # set unique id as preid to the stable package version
           # Example: canary-2506180758
-          echo "SNAPSHOT_ID=${{ env.PRE_ID }}-${{ steps.timestamp.outputs.TS }}" >> $GITHUB_OUTPUT
+          TS=$(date -u +'%y%m%d%H%M')
+          SNAPSHOT_ID="${{ env.PRE_ID }}-${TS}"
+          PUBLISH_NAME="@epo/${{ env.PACKAGE }}-v${{ env.VERSION }}-canary"
 
-      - name: Set package directory name
-        id: package_dir
+          echo "TS=$TS" >> $GITHUB_ENV
+          echo "SNAPSHOT_ID=$SNAPSHOT_ID" >> $GITHUB_ENV
+          echo "PUBLISH_NAME=$PUBLISH_NAME" >> $GITHUB_ENV
+
+      - name: Update package.json
         run: |
-          if [ "${{ inputs.package }}" = "lib-epods-react-components" ]; then
-            echo "PACKAGE=epods-react-components" >> $GITHUB_OUTPUT
-          elif [ "${{ inputs.package }}" = "lib-epods-react-components-corporate" ]; then
-            echo "PACKAGE=epods-react-components-corporate" >> $GITHUB_OUTPUT
-          elif [ "${{ inputs.package }}" = "lib-epods-ckeditor-component" ]; then
-            echo "PACKAGE=epods-ckeditor-component" >> $GITHUB_OUTPUT
-          elif [ "${{ inputs.package }}" = "lib-epods-svg-icons" ]; then
-            echo "PACKAGE=epods-svg-icons" >> $GITHUB_OUTPUT
-          else
-            echo "Unsupported package: ${{ inputs.package }}"
-            exit 1
-          fi
-
-      - name: Update package name and version of @epo/${{ steps.package_dir.outputs.PACKAGE }}
-        id: package_update
-        run: |
-          SNAPSHOT_ID=${{ steps.snapshot_id.outputs.SNAPSHOT_ID }}
-          PACKAGE=${{ steps.package_dir.outputs.PACKAGE }}
-          PACKAGE_JSON="packages/lib-${PACKAGE}/package.json"
-
+          PACKAGE_JSON="packages/lib-${{ env.PACKAGE }}/package.json"
           CURRENT_VERSION=$(jq -r '.version' "$PACKAGE_JSON")
 
           # Append snapshot suffix to version
@@ -109,41 +137,19 @@ jobs:
           # new version: 3.4.0-canary.2506180758
           NEW_VERSION="${CURRENT_VERSION}-${SNAPSHOT_ID}"
 
-          jq --arg name "@epo/${PACKAGE}-v4-canary" \
-          --arg version "$NEW_VERSION" \
-          '.name = $name | .version = $version' \
-          "$PACKAGE_JSON" > temp.json && mv temp.json "$PACKAGE_JSON"
+          jq --arg name "$PUBLISH_NAME" \
+             --arg version "$NEW_VERSION" \
+             '.name = $name | .version = $version' \
+             "$PACKAGE_JSON" > temp.json && mv temp.json "$PACKAGE_JSON"
 
       # Log package name and version
-      - name: Log @epo/${{ steps.package_dir.outputs.PACKAGE }} updated package details
+      - name: Log @epo/${{ inputs.package }} updated package.json
+        run: cat "packages/lib-${{ env.PACKAGE }}/package.json"
+
+      - name: Build and publish @epo/${{ inputs.package }} canary
+        id: publish_canary
         run: |
-          PACKAGE=${{ steps.package_dir.outputs.PACKAGE }}
-          cat "packages/lib-${PACKAGE}/package.json"
-      
-      - name: Build, test and publish @epo/${{ steps.package_dir.outputs.PACKAGE }} canary
-        id: build_publish
-        uses: ./.github/epo/composite/build
-        with:
-          build-config: |
-            dir: "."
-            buildCmds: |
-              if [ "${{ inputs.package }}" = "lib-epods-react-components" ]; then
-                cd packages/lib-epods-react-components
-                npm publish --tag ${{ steps.snapshot_id.outputs.SNAPSHOT_ID }} --access public --no-git-checks
-              elif [ "${{ inputs.package }}" = "lib-epods-react-components-corporate" ]; then
-                cd packages/lib-epods-react-components && npm run build-prod
-                cd ../lib-epods-react-components-corporate
-                npm publish --tag ${{ steps.snapshot_id.outputs.SNAPSHOT_ID }} --access public --no-git-checks
-              elif [ "${{ inputs.package }}" = "lib-epods-ckeditor-component" ]; then
-                cd packages/lib-epods-react-components && npm run build-prod
-                cd ../lib-epods-ckeditor-build && npm run build-prod
-                cd ../lib-epods-ckeditor-component
-                npm publish --tag canary --access public --no-git-checks
-              elif [ "${{ inputs.package }}" = "lib-epods-svg-icons" ]; then
-                cd packages/lib-epods-svg-icons
-                npm publish --tag canary --access public --no-git-checks
-              else
-                echo "Unknown package: ${{ inputs.package }}"
-                exit 1
-              fi
-          build-tool: ${{ env.buildTool }}
+          if [ "${{ env.PACKAGE }}" = "epods-ckeditor-component" ]; then
+            pnpm --filter @epo/epods-ckeditor-build run build-prod
+          fi
+          pnpm publish --filter "$PUBLISH_NAME" --tag "$SNAPSHOT_ID" --no-git-checks

@@ -121,16 +121,16 @@ const FileNumberInputContextMenu = forwardRef((props: { items: any; size: string
       })}
       overrides={{
         Body: {
-          style: ({
+          style: {
             boxShadow: 'var(--epods--box-shadow-third-bottom)',
             ...borderRadius('var(--epods--border-radius)'),
-            ...activeFocus
-          }),
+            ...activeFocus,
+          },
         },
         Inner: {
-          style: ({
+          style: {
             ...borderRadius('var(--epods--border-radius)'),
-          }),
+          },
         },
       }}
       placement={PLACEMENT.bottomLeft}
@@ -252,7 +252,7 @@ const FileNumberInputContextMenu = forwardRef((props: { items: any; size: string
           triggerType="hover"
           mouseTooltipLifetime={4000}
           mouseTooltipDelay={disabled ? 2000 : 500}
-          content={disabled ? "Please enter a valid number to access more actions" : "More actions"}
+          content={disabled ? 'Please enter a valid number to access more actions' : 'More actions'}
         >
           <Button
             tabIndex={0}

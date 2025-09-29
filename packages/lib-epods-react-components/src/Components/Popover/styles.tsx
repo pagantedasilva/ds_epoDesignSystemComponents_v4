@@ -1,4 +1,4 @@
-import { StyleObject } from 'styletron-standard';
+import { StyleObject } from 'styletron-react';
 import { PopoverProps, StatefulPopoverProps } from '.';
 import { borderRadius, marginSize, paddingSize } from '../../Utilities/utils/Theming';
 

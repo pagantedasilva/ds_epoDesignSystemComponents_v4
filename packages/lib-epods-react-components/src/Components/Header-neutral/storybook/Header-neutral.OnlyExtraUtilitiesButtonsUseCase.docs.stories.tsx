@@ -61,7 +61,7 @@ export const OnlyExtraUtilitiesButtonUseCase = ({ ...args }: HeaderNeutralProps)
       type: ActiveSideCanvas.EXTERNAL,
       dataMatomoId: 'search',
       matomoId: 'ds-header-extra-utilities-button-1',
-      isActive: () => isSearchActive
+      isActive: () => isSearchActive,
     },
     {
       label: 'Edit outline file',
@@ -70,7 +70,7 @@ export const OnlyExtraUtilitiesButtonUseCase = ({ ...args }: HeaderNeutralProps)
       type: ActiveSideCanvas.EXTERNAL,
       dataMatomoId: 'file document edit outline',
       matomoId: 'ds-header-extra-utilities-button-2',
-      isActive: () => isEditFileActive
+      isActive: () => isEditFileActive,
     },
   ];
 
@@ -79,9 +79,11 @@ export const OnlyExtraUtilitiesButtonUseCase = ({ ...args }: HeaderNeutralProps)
       <ApplicationNumber
         number="EP20177698"
         procedureType="EP"
-        contextMenu={<Tooltip content="More actions">
-          <Button className="ml-s h-auto p-xs" theme="toggle" iconBefore="more_vert" aria-label="More actions" />
-        </Tooltip>}
+        contextMenu={
+          <Tooltip content="More actions">
+            <Button className="ml-s h-auto p-xs" theme="toggle" iconBefore="more_vert" aria-label="More actions" />
+          </Tooltip>
+        }
       />
       <HeaderDivider />
       <Button

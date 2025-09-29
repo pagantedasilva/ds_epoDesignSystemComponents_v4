@@ -1,18 +1,19 @@
 export const argTypes = {
-  theme: {
-    description: 'Define the colour code for a feedback variant',
+  type: {
+    description: 'Define the notification variant.',
     table: {
       category: 'Theming and layout',
       type: { summary: 'String' },
     },
     control: {
       type: 'select',
-      options: ['message', 'info', 'warning', 'error'],
+      options: ['message', 'information', 'warning', 'error'],
     },
     defaultValue: 'message',
   },
+
   closeable: {
-    description: 'If true, adds a close feedback icon button',
+    description: 'If true, allows the user to dismiss the notification.',
     table: {
       category: 'Theming and layout',
       type: { summary: 'Boolean' },
@@ -22,17 +23,7 @@ export const argTypes = {
     },
     defaultValue: true,
   },
-  disableClearTooltip: {
-    description: 'Clear tooltip is not displayed',
-    table: {
-      category: 'Theming and layout',
-      type: { summary: 'Boolean' },
-    },
-    defaultValue: false,
-    control: {
-      type: 'boolean',
-    },
-  },
+
   autoHideDuration: {
     description:
       'The number of milliseconds to wait before automatically dismissing a feedback message. This behaviour is disabled when the value is set to 0.',
@@ -44,8 +35,31 @@ export const argTypes = {
       type: 'number',
     },
   },
-  shadow: {
-    description: 'Adds a shadow effect to the feedback component',
+
+  title: {
+    description: 'Title text on the header.',
+    table: {
+      category: 'Content',
+      type: { summary: 'String' },
+    },
+    control: {
+      type: 'text',
+    },
+  },
+
+  children: {
+    description: 'Content that is rendered below the notification header.',
+    table: {
+      type: { summary: 'ReactNode' },
+    },
+    control: {
+      disable: true,
+      type: 'object',
+    },
+  },
+
+  showIcon: {
+    description: 'If true, shows the icon next to the message.',
     table: {
       category: 'Theming and layout',
       type: { summary: 'Boolean' },
@@ -53,59 +67,35 @@ export const argTypes = {
     control: {
       type: 'boolean',
     },
-    defaultValue: false,
+    defaultValue: true,
   },
-  title: {
-    description: 'Title text on the header',
-    table: {
-      category: 'Content',
-      type: { summary: 'String' },
-    },
-    control: {
-      type: 'text',
-    },
-    defaultValue: 'Feedback Title',
-  },
-  text: {
-    description: 'Main text that displays the feedback message',
-    table: {
-      category: 'Content',
-      type: { summary: 'String' },
-    },
-    control: {
-      type: 'text',
-    },
-    defaultValue: 'This is an example of a feedback message',
-  },
+
   link: {
-    description: 'Link that displays the feedback message',
+    description: 'Props passed to the optional action link.',
     table: {
       category: 'Content',
       type: {
-        summary: `{
-        text: string;
-        url?: string;
-        action?: (e?: any) => void;
-      }`,
+        summary: '{ text: string; url?: string; action?: (e?: any) => void }',
       },
     },
     control: {
       type: 'object',
     },
-    defaultValue: {
-      text: 'More information',
-    },
   },
-  children: {
-    description: 'Additional uncontrolled elements to render',
+
+  stylesOverrides: {
+    description: 'Overrides for styles applied to the notification structure.',
     table: {
-      disable: true,
-      type: { summary: 'ReactNode' },
+      category: 'Theming and layout',
+      type: {
+        summary: 'StylesOverrides',
+      },
     },
     control: {
       type: 'object',
     },
   },
+
   onClose: {
     description: 'Calls an onClose event',
     table: {
@@ -156,40 +146,17 @@ export const argTypes = {
       disable: true,
     },
   },
-  story: {
-    table: { disable: true },
-  },
-  id: {
-    table: { disable: true },
-  },
-  key: {
-    table: { disable: true },
-  },
-  ref: {
-    table: { disable: true },
-  },
-  className: {
-    table: { disable: true },
-  },
-  'root-ref': {
-    table: { disable: true },
-  },
-  'root-role': {
-    table: { disable: true },
-  },
-  'root-tabindex': {
-    table: { disable: true },
-  },
-  'root-props': {
-    table: { disable: true },
-  },
-  name: {
-    table: { disable: true },
-  },
-  tabIndex: {
-    table: { disable: true },
-  },
-  'input-props': {
-    table: { disable: true },
-  },
+
+  story: { table: { disable: true } },
+  id: { table: { disable: true } },
+  key: { table: { disable: true } },
+  ref: { table: { disable: true } },
+  className: { table: { disable: true } },
+  'root-ref': { table: { disable: true } },
+  'root-role': { table: { disable: true } },
+  'root-tabindex': { table: { disable: true } },
+  'root-props': { table: { disable: true } },
+  name: { table: { disable: true } },
+  tabIndex: { table: { disable: true } },
+  'input-props': { table: { disable: true } },
 };

@@ -7,10 +7,9 @@ import { StyleObject, useStyletron } from '../../../Themes';
 import meta from '../../../meta-data.json';
 import { MIcon, NoIcon } from '../../Icon';
 import { ListItemStyle, basicItemOptionStyle, containerStyle, utilEnhancerStyle } from '../styles';
-import { Button } from '../../Button';
 import { Checkbox } from '../../Checkbox';
 
-export const utilClassName = ({ className, props, disabled, selected, size }: any) => {
+export const utilClassName = ({ props, disabled }: any): StyleObject => {
   const _hoverDisabled = disabled ? { borderColor: 'transparent' } : {};
 
   return {
@@ -46,8 +45,7 @@ export const ItemWrapper = React.forwardRef((props: any, ref: any) => {
   } = props;
 
   const [css] = useStyletron();
-  const [isSubitemsOpen, setSubitemsOpen] = useState<boolean>(false);
-  const { onClick, ...basicProps } = props;
+  const [isSubitemsOpen, _] = useState<boolean>(false);
 
   return (
     <div className={css(containerStyle)} ref={ref}>

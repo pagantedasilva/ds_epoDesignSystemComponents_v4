@@ -1,22 +1,13 @@
 import { paddingSize } from '@epo/epods-react-components/lib/Utilities/utils/Theming';
 import { StyleObject } from 'src/Themes';
 
-export const CorporateHeaderMDBreakpoint = '@media screen and (min-width: 768px)';
+export const CorporateHeaderMDBreakpoint = 768;
 export const CorporateHeaderLGBreakpoint = '@media screen and (min-width: 1024px)';
 export const CorporateHeaderXLBreakpoint = '@media screen and (min-width: 1700px)';
 
-export const focusElementStyles: StyleObject = {
-  ':focus': {
-    outline: 'none',
-    boxShadow: '0 0 0 4px #00D3FF66, #00D3FF66 0 0 0 2px',
-  },
-};
-
-export const insetFocusElementStyles: StyleObject = {
-  ':focus-within': {
-    outline: 'none',
-    boxShadow: 'inset 0 0 0 2px #00D3FF66, inset #00D3FF66 0 0 0 4px',
-  },
+export const CorporateHeaderMDBreakpointMedia = {
+  min: (px: number) => `@media screen and (min-width: ${px}px)`,
+  max: (px: number) => `@media screen and (max-width: ${px - 1}px)`,
 };
 
 export const rootStyles: StyleObject = {
@@ -29,7 +20,7 @@ export const rootStyles: StyleObject = {
   justifyContent: 'center',
   flexDirection: 'column',
   overflowX: 'clip',
-  zIndex: 'var(--epods--corporateheader-root-zindex)',
+  zIndex: 'var(--epods--corporateheader-web-root-zindex)',
 };
 
 export const rootWrapperStyles: StyleObject = {
@@ -42,10 +33,15 @@ export const rootWrapperStyles: StyleObject = {
   zIndex: '-1',
 };
 
-export const rootInnerStyles: StyleObject = {
+export const rootInnerCommonStyles: StyleObject = {
   width: '100%',
   display: 'flex',
   justifyContent: 'space-between',
+  alignItems: 'center',
+};
+
+export const rootInnerStyles: StyleObject = {
+  ...rootInnerCommonStyles,
   ...paddingSize(
     'var(--epods--corporateheader-root-y-padding)',
     'var(--epods--corporateheader-root-x-padding)',

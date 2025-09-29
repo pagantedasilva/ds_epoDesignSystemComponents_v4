@@ -1,20 +1,20 @@
 export const argTypes = {
-  preset: {
-    description: 'Configuration for the dropdown',
+  type: {
+    description: 'Defines the type of the dropdown.',
     table: {
       category: 'Theme and layout',
       type: {
-        summary: '"select" | "multi"',
+        summary: "'simple' | 'selectable' | 'icon'",
       },
       defaultValue: {
-        summary: 'undefined',
+        summary: 'simple',
       },
     },
     control: {
       type: 'select',
-      options: ['select', 'multi'],
+      options: ['simple', 'selectable', 'icon'],
     },
-    defaultValue: undefined,
+    defaultValue: 'simple',
   },
   size: {
     description: 'Defines the size of the list items',
@@ -82,11 +82,6 @@ export const argTypes = {
     defaultValue: 'Please Choose',
     control: { type: 'text' },
   },
-  textMultiSummary: {
-    description: 'Special placeholder for the preset multi when the value is not empty',
-    table: { category: 'Theme and layout' },
-    control: { type: 'text' },
-  },
   isLoading: {
     description: 'Defines if the select is in a loading (async) state',
     table: { category: 'Theme and layout' },
@@ -102,10 +97,6 @@ export const argTypes = {
   itemAfter: {
     description: 'A component rendered at the end of the options',
     table: { disable: true },
-  },
-  type: {
-    description: '',
-    table: { category: 'Theme and layout' },
   },
   icon: {
     description: 'An icon rendered at the start of the select, while in search mode',

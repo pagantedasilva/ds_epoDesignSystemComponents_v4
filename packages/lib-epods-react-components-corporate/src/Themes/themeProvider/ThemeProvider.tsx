@@ -1,7 +1,8 @@
 import { createTheme } from 'baseui';
 import React from 'react';
 import { ColorPalette } from '../base/colorPalette';
-import * as components from './components/index';
+import * as components from './components';
+import { IconsOverwrite } from './components/icon';
 import { ThemeColors } from './theme-colors';
 import { IIconSVG } from '@epo/epods-react-components/lib/Components/Icon/types';
 import { MIcon } from '@epo/epods-react-components/lib/Components/Icon';
@@ -24,7 +25,7 @@ const primitives = {
 };
 
 const overrides = {
-  ...components.IconsOverwrite,
+  ...(components?.IconsOverwrite || IconsOverwrite || {}),
   breakpoints: {
     small: 1024,
     medium: 1600,
@@ -38,19 +39,19 @@ const overrides = {
   colors: {
     ...ThemeColors,
     // Components
-    ...components.Buttons,
-    ...components.Input,
-    ...components.Calendar,
-    ...components.Datepicker,
-    ...components.Tab,
-    ...components.Link,
-    ...components.Input,
-    ...components.Feedback,
-    ...components.Checkbox,
-    ...components.Toggle,
-    ...components.Panel,
-    ...components.Breadcrumbs,
-    ...components.Treeview,
+    ...(components?.Buttons || {}),
+    ...(components?.Input || {}),
+    ...(components?.Calendar || {}),
+    ...(components?.Datepicker || {}),
+    ...(components?.Tab || {}),
+    ...(components?.Link || {}),
+    ...(components?.Input || {}),
+    ...(components?.Feedback || {}),
+    ...(components?.Checkbox || {}),
+    ...(components?.Toggle || {}),
+    ...(components?.Panel || {}),
+    ...(components?.Breadcrumbs || {}),
+    ...(components?.Treeview || {}),
 
     background: 'var(--epods--color-bg)',
     backgroundAlt: 'var(--epods--color-bg-canvas)',

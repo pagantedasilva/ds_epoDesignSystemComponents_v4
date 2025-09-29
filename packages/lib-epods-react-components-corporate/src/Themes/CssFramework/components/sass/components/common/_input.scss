@@ -43,7 +43,7 @@
   --epods--button-large-icon-size: var(--epods--icon-medium);
   --epods--button-default-icon-size: var(--epods--icon-small);
 
-  @media screen and (min-width: $epo-laptop-xl2) {
+  @media screen and (min-width: $epo-laptop-small-xl) {
     /***/
     /* Input */
     /* ------------------------- */
@@ -58,14 +58,15 @@
   --epods--padding-left-input: var(--epods--space-inset-s);
   --epods--input-padding-x: var(--epods--space-inset-s);
   --epods--input-padding-y: calc(var(--epods--space-inset-xxs) + var(--epods--space-inset-xxxs));
-
-  // Theme variables
   --epods--input-border: var(--epods--color-border);
-  --epods--input-border-error: var(--epods--color-signal-error-border);
+  --epods--input-border-error: var(--epods--color-corporate-red);
   --epods--input-border-readonly: var(--epods--color-border-active);
-  --epods--input-border-warning: var(--epods--color-signal-warning-border);
   --epods--input-border-positive: var(--epods--color-signal-success-border);
   --epods--input-border-disabled: var(--epods--color-border-disabled);
+  --epods--input-fill-disabled: var(--epods--color-bg-light);
+  --epods--input-fill-autofilled: var(--epods--color-corporate-warning-bg-darker);
+  --epods--input-icon-fill-success: var(--epods--color-signal-success-border);
+  // Theme variables
   --epods--input-fill: var(--epods--color-bg-input);
   --epods--input-fill-error: var(--epods--color-signal-error-bg);
   --epods--input-fill-readonly: var(--epods--color-bg-input-readonly);

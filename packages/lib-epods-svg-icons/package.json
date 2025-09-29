@@ -12,7 +12,7 @@
   "types": "lib/index.d.ts",
   "scripts": {
     "build-prod": "rollup --config config-files/rollup.config.js",
-    "prepublishOnly": "npm run build-prod"
+    "prepublishOnly": "pnpm run build-prod"
   },
   "browserslist": {
     "production": [

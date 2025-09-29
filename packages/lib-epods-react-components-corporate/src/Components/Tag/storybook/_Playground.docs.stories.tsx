@@ -8,7 +8,7 @@ export default {
   argTypes: argTypes,
 };
 
-export const PlaygroundLite = (args: TagProps) => {
+const PlaygroundLite = (args: TagProps) => {
   const [showTag, setShowTag] = React.useState(true);
   return (
     <div className="p-m b-m">
@@ -28,3 +28,5 @@ export const PlaygroundLite = (args: TagProps) => {
     </div>
   );
 };
+
+export { PlaygroundLite };

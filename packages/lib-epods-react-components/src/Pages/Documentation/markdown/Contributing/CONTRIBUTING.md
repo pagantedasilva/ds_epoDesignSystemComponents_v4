@@ -449,9 +449,9 @@ The workflows are located:
 
 #### How to publish
 
-1. Open the **GitHub Actions** tab.  
-1. Find the **Publish canary** workflow.  
-1. Click **Run workflow** (`workflow_dispatch`).  
+1. Open the **GitHub Actions** tab.
+1. Find the **Publish canary** workflow.
+1. Click **Run workflow** (`workflow_dispatch`).
 1. Fill in:
    1. `branch` — choose your working branch
    1. `node_version` — default: `20`
@@ -463,9 +463,10 @@ The workflows are located:
 
 #### How to verify
 
-1. After the pipeline completes successfully, find the published version name at the end of the final step **Build, test and publish <package> canary** in the **GitHub Actions** log. 
-![Canary version in pipeline](images/canary-version.png)
+1. After the pipeline completes successfully, find the published version name at the end of the final step **Build, test and publish <package> canary** in the **GitHub Actions** log.
+   ![Canary version in pipeline](images/canary-version.png)
 1. Check Google Artifact Registry for your package (links a relevant for DS v4):
+
    - [GAR link for lib-epods-react-components](https://console.cloud.google.com/artifacts/npm/p-epo-gar-prj-9a26/europe/npm-standard/@epo%2Fepods-react-components-v4-canary?inv=1&invt=Ab3gQg&project=p-epo-gar-prj-9a26)
    - [GAR link for lib-epods-react-components-corporate](https://console.cloud.google.com/artifacts/npm/p-epo-gar-prj-9a26/europe/npm-standard/@epo%2Fepods-react-components-corporate-v4-canary?inv=1&invt=Ab3gQg&project=p-epo-gar-prj-9a26)
    - [GAR link for lib-epods-ckeditor-component](https://console.cloud.google.com/artifacts/npm/p-epo-gar-prj-9a26/europe/npm-standard/@epo%2Fepods-ckeditor-component-v4-canary?inv=1&invt=Ab3gQg&project=p-epo-gar-prj-9a26)
@@ -482,7 +483,7 @@ The workflows are located:
 1. After verifying the version accessibility, share the canary version with the target project team in the relevant GitHub issue.  
    The team can install the specific version directly in their `package.json`.
 
-*Example for the `lib-epods-react-components` canary version*:
+_Example for the `lib-epods-react-components` canary version_:
 
 ```json
 "dependencies": {

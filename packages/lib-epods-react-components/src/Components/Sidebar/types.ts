@@ -1,6 +1,6 @@
 import { ReactNode } from 'react';
 import { SidebarItem } from '.';
-import { StyleObject } from 'styletron-standard';
+import { StyleObject } from 'styletron-react';
 
 export type TSize = 'large' | 'default' | 'compact' | 'mini' | undefined;
 

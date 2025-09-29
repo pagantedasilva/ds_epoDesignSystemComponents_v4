@@ -1,9 +1,11 @@
 import type { StyleObject } from 'styletron-react';
+import { IMenuItem, IStylesOverrides, MultiLabel } from './types';
 
 export const ulStyles = (
   globalOverrides: StyleObject = {},
   itemOverrides: StyleObject = {},
-  floatingStyles: StyleObject = {}
+  floatingStyles: StyleObject = {},
+  renderInPortal?: boolean
 ): StyleObject => ({
   padding: 'var(--epods--space-inset-xs)',
   borderRadius: '6px',
@@ -19,6 +21,7 @@ export const ulStyles = (
   background: 'var(--epods--color-bg-third-elevation)',
   border: '1px solid lightgrey',
   zIndex: 'var(--epods--zindex-dropdown)',
+  ...(!renderInPortal && { overflow: 'visible' }),
   ...floatingStyles,
   top: '-15px', // TODO: Fix hardcoded value
   ...globalOverrides,
@@ -27,48 +30,84 @@ export const ulStyles = (
 
 export const menuItemWrapperStyles = (
   isOpen: boolean,
-  globalOverrides: StyleObject = {},
-  itemOverrides: StyleObject = {}
-): StyleObject => ({
-  backgroundColor: 'transparent',
-  outline: 'none',
-  padding: '0',
-  listStyleType: 'none',
-  border: isOpen ? 'var(--epods--list-item-hover-border)' : 'var(--epods--list-item-transparent-border)',
-  borderRadius: isOpen ? 'var(--epods--list-item-border-radius)' : undefined,
-  ':focus': hoverFocusLiCss,
-  ':focus-visible': hoverFocusLiCss,
-  ...globalOverrides,
-  ...itemOverrides,
-});
+  globalOverrides: IStylesOverrides['itemWrapperStyles'],
+  itemOverrides: IStylesOverrides['itemWrapperStyles'],
+  item: IMenuItem
+): StyleObject => {
+  const resolvedGlobalOverrides = typeof globalOverrides === 'function' ? globalOverrides(item) : globalOverrides || {};
+
+  const resolvedItemOverrides = typeof itemOverrides === 'function' ? itemOverrides(item) : itemOverrides || {};
+
+  return {
+    backgroundColor: 'transparent',
+    outline: 'none',
+    padding: '0',
+    listStyleType: 'none',
+    border: isOpen ? 'var(--epods--list-item-hover-border)' : 'var(--epods--list-item-transparent-border)',
+    borderRadius: isOpen ? 'var(--epods--list-item-border-radius)' : undefined,
+    ':focus': hoverFocusLiCss,
+    ':focus-visible': hoverFocusLiCss,
+    ...resolvedGlobalOverrides,
+    ...resolvedItemOverrides,
+  };
+};
+
+export const complexItemWrapperStyles = (
+  globalOverrides: IStylesOverrides['itemWrapperStyles'],
+  itemOverrides: MultiLabel['wrapperStyles'],
+  item: IMenuItem
+): StyleObject => {
+  const resolvedGlobalOverrides = typeof globalOverrides === 'function' ? globalOverrides(item) : globalOverrides || {};
+  const resolveditemOverrides = typeof itemOverrides === 'function' ? itemOverrides(item) : itemOverrides || {};
+
+  return {
+    display: 'flex',
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    ...resolvedGlobalOverrides,
+    ...resolveditemOverrides,
+  };
+};
 
 const hoverFocusLiCss: StyleObject = {
   border: 'var(--epods--list-item-hover-border)',
   borderRadius: 'var(--epods--list-item-border-radius)',
 };
 
-export const menuItemRootStyles = (disabled: boolean, globalOverrides = {}, itemOverrides = {}): StyleObject => ({
-  display: 'flex',
-  alignItems: 'center',
-  borderRadius: 'var(--epods--list-item-border-radius)',
-  paddingTop: 'var(--epods--space-inset-xs)',
-  paddingRight: 'var(--epods--space-inset-s)',
-  paddingBottom: 'var(--epods--space-inset-xs)',
-  paddingLeft: 'var(--epods--space-inset-s)',
-  justifyContent: 'space-between',
-  gap: '7px',
-  border: 'var(--epods--list-item-transparent-border)',
-  cursor: disabled ? 'default' : 'pointer',
-  ':hover': {
-    backgroundColor: disabled ? undefined : 'var(--epods--color-bg-visited)',
-  },
-  ':disabled, [aria-disabled="true"]': {
-    backgroundColor: 'transparent !important',
-    color: 'var(--epods--color-text-disabled)',
-  },
-  ...globalOverrides,
-  ...itemOverrides,
-});
+export const menuItemRootStyles = (
+  disabled: boolean,
+  globalOverrides: IStylesOverrides['menuItemRootStyles'],
+  itemOverrides: IStylesOverrides['menuItemRootStyles'],
+  item: IMenuItem
+): StyleObject => {
+  const resolvedGlobalOverrides = typeof globalOverrides === 'function' ? globalOverrides(item) : globalOverrides || {};
+
+  const resolvedItemOverrides = typeof itemOverrides === 'function' ? itemOverrides(item) : itemOverrides || {};
+
+  return {
+    display: 'flex',
+    alignItems: 'center',
+    borderRadius: 'var(--epods--list-item-border-radius)',
+    paddingTop: 'var(--epods--space-inset-xs)',
+    paddingRight: 'var(--epods--space-inset-s)',
+    paddingBottom: 'var(--epods--space-inset-xs)',
+    paddingLeft: 'var(--epods--space-inset-s)',
+    justifyContent: 'space-between',
+    gap: '7px',
+    border: 'var(--epods--list-item-transparent-border)',
+    cursor: disabled ? 'default' : 'pointer',
+    ':hover': {
+      backgroundColor: disabled ? undefined : 'var(--epods--color-bg-visited)',
+    },
+    ':disabled, [aria-disabled="true"]': {
+      backgroundColor: 'transparent !important',
+      color: 'var(--epods--color-text-disabled) !important',
+    },
+    ...resolvedGlobalOverrides,
+    ...resolvedItemOverrides,
+  };
+};
 
 export const menuItemContentStyles = (
   globalOverrides: StyleObject = {},
@@ -96,12 +135,19 @@ export const menuItemLabelStyles = (size: string, globalOverrides = {}, itemOver
   ...itemOverrides,
 });
 
-export const menuSeparatorStyles = (globalOverrides: StyleObject = {}): StyleObject => ({
-  borderTop: '1px solid var(--epods--color-border-light)',
-  width: '95%',
-  marginTop: 0,
-  marginBottom: 0,
+export const menuSeparatorStyles = (
+  globalOverrides: StyleObject = {},
+  itemOverrides: StyleObject = {},
+  orientation: 'horizontal' | 'vertical' = 'horizontal'
+): StyleObject => ({
+  ...(orientation === 'horizontal'
+    ? { borderTop: '1px solid var(--epods--color-border-light)', width: '95%', marginTop: 0, marginBottom: 0 }
+    : {
+        height: 'var(--epods--space-inset-m)',
+        borderLeft: '2px solid var(--epods--color-border-light)',
+      }),
   ...globalOverrides,
+  ...itemOverrides,
 });
 
 export const contextMenuRootStyle = (menuProps: any): StyleObject => ({

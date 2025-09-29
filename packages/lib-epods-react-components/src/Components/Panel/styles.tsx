@@ -8,10 +8,10 @@ import {
   paddingSize,
 } from '../../Utilities/utils/Theming';
 import { IDummyProps } from './types';
-import { focusRingOutline } from '../../Themes/base/focusRing';
+import { ConfigurationOverride } from 'baseui/helpers/overrides';
 
 const roundersHeader: { [key: string]: string } = {
-  rounded: 'var(--epods--border-radius)',
+  rounded: 'var(--epods--panel-header_border-radius)',
   'rounded-sm': 'var(--epods--border-radius-sm)',
   'rounded-lg': 'var(--epods--border-radius-lg)',
   'rounded-0': '0px',
@@ -21,7 +21,7 @@ const roundersHeader: { [key: string]: string } = {
 };
 
 const roundersContent: { [key: string]: string } = {
-  rounded: 'var(--epods--border-radius)',
+  rounded: 'var(--epods--panel-border-radius)',
   'rounded-sm': 'var(--epods--border-radius-sm)',
   'rounded-lg': 'var(--epods--border-radius-lg)',
   'rounded-0': '0px',
@@ -31,10 +31,10 @@ const roundersContent: { [key: string]: string } = {
 };
 
 const sizes: { [key: string]: string } = {
-  mini: 'var(--epods--space-inset-s)',
-  compact: 'var(--epods--space-inset-s2)',
-  default: 'var(--epods--space-inset-m)',
-  large: 'var(--epods--space-inset-m2)',
+  mini: 'var(--epods--panel-header-hpadding-mini)',
+  compact: 'var(--epods--panel-header-hpadding-compact)',
+  default: 'var(--epods--panel-header-hpadding-default)',
+  large: 'var(--epods--panel-header-hpadding-large)',
 };
 
 const InputContainerError: StyleObject = {
@@ -85,7 +85,7 @@ export const PanelContainerStyles = ({
   theme = 'default',
   secondLevel,
   ...props
-}: IDummyProps) => {
+}: IDummyProps): ConfigurationOverride => {
   const isPresetRounders = ['rounded', 'rounded-0', 'rounded-sm', 'rounded-lg'].includes(rounded);
   const isPresetLastRounders = ['rounded-last', 'rounded-sm-last', 'rounded-lg-last'].includes(rounded);
   const isPresetFirstRounders = ['rounded-first', 'rounded-sm-first', 'rounded-lg-first'].includes(rounded);
@@ -223,7 +223,12 @@ export const contentStyles = ({
   } as StyleObject;
 };
 
-export const panelHeaderStyles = ({ rounded = 'rounded-0', size = 'default', secondLevel, ...props }: IDummyProps) => {
+export const panelHeaderStyles = ({
+  rounded = 'rounded-0',
+  size = 'default',
+  secondLevel,
+  ...props
+}: IDummyProps): any => {
   /* const ellipsis = props.headerEllipsis
 		? {
 				whiteSpace: 'nowrap',
@@ -273,8 +278,6 @@ export const panelHeaderStyles = ({ rounded = 'rounded-0', size = 'default', sec
         ...borderWidth('0'),
         justifyContent: props.chevronPlacement == 'right' ? 'space-between' : 'flex-end',
         flexFlow: props.chevronPlacement == 'right' ? 'row' : 'row-reverse',
-        outline: $isFocused ? '2px solid ' + 'var(--epods--color-border-focus)' : undefined,
-        outlineOffset: '0',
         ...roundedDefinitionsOpen($expanded),
         //...ellipsis, //TODO: to implement like card, need layout
         backgroundColor: secondLevel
@@ -287,7 +290,8 @@ export const panelHeaderStyles = ({ rounded = 'rounded-0', size = 'default', sec
           color: 'var(--epods--color-text-ds-dark)',
         },
         ':focus': {
-          ...focusRingOutline,
+          outline: '2.01px solid var(--epods--color-border-focus) !important',
+          outlineOffset: '0 !important',
         },
       };
     },

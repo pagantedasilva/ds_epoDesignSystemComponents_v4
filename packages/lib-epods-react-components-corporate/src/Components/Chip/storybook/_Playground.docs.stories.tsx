@@ -1,5 +1,6 @@
 import React from 'react';
-import { Chip, ChipProps } from '..';
+import { ChipProps } from '../types';
+import { Chip } from '../index';
 import { argTypes } from './config/argTypes';
 
 export default {
@@ -8,12 +9,8 @@ export default {
   argTypes: argTypes,
 };
 
-export const Playground = ({ children = 'EPC 2023 April', theme, ...args }: ChipProps) => {
-  return (
-    <div className="p-m">
-      <Chip theme={theme} {...args}>
-        {children}
-      </Chip>
-    </div>
-  );
-};
+export const Playground = ({ children, ...args }: ChipProps) => (
+  <div className="p-m">
+    <Chip {...args}>{children}</Chip>
+  </div>
+);

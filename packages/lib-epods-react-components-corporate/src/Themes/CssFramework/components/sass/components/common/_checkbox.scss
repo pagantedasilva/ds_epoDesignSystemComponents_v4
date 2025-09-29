@@ -34,16 +34,18 @@
   --epods--radioGroup-tickFillErrorSelected: var(--epods--color-corporate-error);
   --epods--checkbox-tickFillErrorSelectedHover: var(--epods--color-corporate-error-bg);
   --epods--checkbox-tickFillErrorSelectedHoverActive: var(--epods--color-corporate-error-bg);
-  --epods--checkbox-tickFillDisabled: var(--epods--color-corporate-cool-grey-94);
-  --epods--checkbox-tickBorder: var(--epods--color-bg-inactive-boxes);
-  --epods--checkbox-tickBorderDisabled: var(--epods--color-corporate-cool-grey-94);
+  --epods--checkbox-tickFillDisabled: var(--epods--color-corporate-cool-grey-97);
+  --epods--checkbox-tickBorder: var(--epods--color-border);
+  --epods--checkbox-tickBorderHover: var(--epods--color-corporate-cool-grey-60);
+  --epods--checkbox-tickBorderDisabled: var(--epods--color-border-disabled);
   --epods--checkbox-tickBorderErrorWidth: 1px;
   --epods--checkbox-tickBorderErrorWidthUnchecked: 2px;
-  --epods--checkbox-tickBorderError: var(--epods--color-corporate-error);
+  --epods--checkbox-tickBorderError: var(--epods--color-corporate-red);
   --epods--checkbox-tickBorderErrorHover: var(--epods--color-corporate-error-text);
   --epods--checkbox-tickMarkFill: var(--epods--color-text-inverted);
   --epods--checkbox-tickMarkFillError: var(--epods--color-corporate-error);
   --epods--checkbox-tickMarkFillDisabled: var(--epods--color-corporate-cool-grey-73);
+  --epods--checkbox-tickMarkFillBorderDisabled: var(--epods--color-border-disabled);
   --epods--checkbox-tickShadow: 0 !important;
   --epods--checkbox-tickShadowHover: 0 !important;
   --epods--checkbox-tickShadowFocus: 0 !important;
@@ -56,7 +58,8 @@
 
   /* Shapes */
   --epods--checkbox-label-color: var(--epods--color-text-primary);
-  --epods--checkbox-label-horizontal-padding: 10px;
+  --epods--checkbox-label-horizontal-padding: var(--epods--space-inset-m2);
+  --epods--checkbox-label-margin-right: var(--epods--checkbox-label-horizontal-padding);
   --epods--checkbox-caption-size: var(--epods--font-size-base-c6);
   --epods--checkbox-caption-height: var(--epods--line-height-c6);
   --epods--checkbox-caption-color: var(--epods--color-text-disabled);
@@ -65,6 +68,17 @@
   --epods--checkbox-caption-margin-default: 4px;
   --epods--checkbox-caption-margin-mini: 4px;
   --epods--checkbox-label-top-padding: 2px;
+  --epods--checkbox-root-margin-top: 0px;
+  --epods--checkbox-root-padding-top: var(--epods--space-inset-xs2);
+  --epods--checkbox-root-padding-bottom: var(--epods--space-inset-xs2);
+  --epods--checkbox-input-margin-top: 0px;
+
+  /* Radio */
+  --epods--radio-root-side-margin: 0px;
+  --epods--radio-root-bottom-margin: 0px;
+  --epods--radio-label-top-padding: var(--epods--space-inset-xs2);
+  --epods--radio-label-bottom-padding: var(--epods--space-inset-xs2);
+  /* ---- */
 
   --epods--checkbox-outer-size: 20px;
   --epods--checkbox-outer-size-large: 20px;
@@ -93,7 +107,7 @@
 	LABEL LINE HEIGHT SIZE
 	*/
   --epods--checkbox-label-large-line-height: var(--epods--line-height-p);
-  --epods--checkbox-label-default-line-height: var(--epods--line-height-p);
+  --epods--checkbox-label-default-line-height: var(--epods--line-height-small);
   --epods--checkbox-label-compact-line-height: var(--epods--line-height-c5);
   --epods--checkbox-label-mini-line-height: var(--epods--line-height-c6);
 
@@ -106,8 +120,7 @@
 
   --epods--checkbox-caption-margin: 5px;
 
-  @media screen and (min-width: $epo-laptop-xl2) {
+  @media screen and (min-width: $epo-laptop-small-xl) {
     --epods--checkbox-caption-margin: 0px;
-    --epods--checkbox-label-horizontal-padding: 12px;
   }
 }

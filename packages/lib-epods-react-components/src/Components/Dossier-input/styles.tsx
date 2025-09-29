@@ -1,5 +1,5 @@
 import { borderColor, borderRadius, borderStyle, borderWidth } from '../../Utilities/utils/Theming';
-import { StyleObject } from 'styletron-standard';
+import { StyleObject } from 'styletron-react';
 
 export const modalContainer = () => {
   return {

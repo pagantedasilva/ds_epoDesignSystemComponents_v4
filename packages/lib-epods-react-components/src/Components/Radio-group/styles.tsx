@@ -1,4 +1,4 @@
-import { StyleObject } from 'styletron-standard';
+import { StyleObject } from 'styletron-react';
 
 export const RadioGroupRoot = (props): StyleObject => {
   return {

@@ -153,7 +153,7 @@ The component should (at least initially) be very simple, with an index file, a 
 The **index.tsx** file should import the Neutral component and export the new Corporate component:
 
 ```tsx
-import { Textarea as BaseTextarea } from '@epo/epods-react-components/src/Components/Textarea';
+import { Textarea as BaseTextarea } from '@epo/epods-react-components/lib/Components/Textarea';
 import React from 'react';
 import { TextareaProps } from './types';
 
@@ -169,7 +169,7 @@ export const Textarea = React.forwardRef((props: TextareaProps, ref) => {
 The **types.tsx** file should import the original type for the component and then remove the props that we don't think we need for the corporate adaptation. For example:
 
 ```tsx
-import { ISmartProps as BaseTextareaProps } from '@epo/epods-react-components/src/Components/Textarea/types';
+import { ISmartProps as BaseTextareaProps } from '@epo/epods-react-components/lib/Components/Textarea/types';
 
 export type TextareaProps = Omit<
   BaseTextareaProps,

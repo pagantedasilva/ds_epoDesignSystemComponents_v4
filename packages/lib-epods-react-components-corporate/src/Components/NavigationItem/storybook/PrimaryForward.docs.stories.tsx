@@ -3,7 +3,7 @@ import { NavigationItem } from '../index';
 import { NavigationItemProps } from '../types';
 import { argTypes } from './config/argTypes';
 import { useStyletron } from '../../../Themes';
-import { StyleObject } from 'styletron-standard';
+import { StyleObject } from 'styletron-react';
 
 export default {
   title: 'Navigation/NavigationItem',

@@ -1,7 +1,7 @@
 import { cleanup, getByTestId, render } from '@testing-library/react';
 import React from 'react';
 
-import { Chip } from '../../Chip';
+import { Chip, GhostChip } from '../../Chip';
 
 import { axe, toHaveNoViolations } from 'jest-axe';
 import { withStyletronProvider, withThemeProvider, wrappedWithTheme } from '../../../Utilities/test/test-utils';
@@ -33,6 +33,7 @@ describe('Chip Component Tests', () => {
   const ChipWithTheme = wrappedWithTheme(<Themes data-testid="epo-chip-themes" />);
 
   afterEach(cleanup);
+
   expect.extend(toHaveNoViolations);
 
   test('has no a11y errors', async () => {
@@ -61,7 +62,7 @@ describe('Chip Component Tests', () => {
 
   test('is rendered with themes', () => {
     const chip = render(<ChipWithTheme />);
-    expect(chip.getAllByText('Chip -').length).toBe(3); // One for each theme
+    expect(chip.getAllByText('Chip -')).toHaveLength(3); // One for each theme
   });
 
   test('it has correct color', () => {
@@ -83,5 +84,46 @@ describe('Chip Component Tests', () => {
       </Chip>
     );
     expect(chip.container.querySelector('.foo')).toBeInTheDocument();
+  });
+
+  test('renders close button with correct styles', () => {
+    const { getByTestId } = render(<Chip isDeletable data-testid="chip-with-close" />);
+
+    const closeButton = getByTestId('tag-close-button');
+    expect(closeButton).toBeInTheDocument();
+
+    const closeIcon = getByTestId('close-icon');
+    expect(closeIcon).toBeInTheDocument();
+
+    expect(closeIcon).toHaveStyle('color: var(--epods--color-corporate-neutral-white)');
+  });
+
+  test('renders icon After', () => {
+    const { getByTestId } = render(<Chip isDeletable iconAfter="info" data-testid="chip-with-iconAfter" />);
+
+    const infoIcon = getByTestId('info-icon');
+    expect(infoIcon).toBeInTheDocument();
+  });
+});
+
+describe('GhostChip Component Tests', () => {
+  afterEach(cleanup);
+
+  expect.extend(toHaveNoViolations);
+
+  test('renders GhostChip with correct text', () => {
+    const { getByText } = render(<GhostChip>Ghost Chip Content</GhostChip>);
+    expect(getByText('Ghost Chip Content')).toBeInTheDocument();
+  });
+
+  test('has no a11y violations', async () => {
+    const { container } = render(<GhostChip>Accessible Ghost Chip</GhostChip>);
+    const results = await axe(container);
+    expect(results).toHaveNoViolations();
+  });
+
+  test('renders snapshot successfully', () => {
+    const { container } = render(<GhostChip>Snapshot Ghost Chip</GhostChip>);
+    expect(container).toMatchSnapshot();
   });
 });

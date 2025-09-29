@@ -22,11 +22,9 @@ import {
   cssStyleBySize,
   getBaseButtonStyle,
   getInputStyle,
-  iconSize,
   itemFileNumberInputStyling,
   popoverStylesBySize,
 } from './styles';
-import { ArrowForward } from '@epo/epods-svg-icons/lib/Icons/ArrowForward';
 import FileNumberInputContextMenu from './Components/FileNumberInputContextMenu';
 
 /**
@@ -189,8 +187,8 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 
   const rightCaptionAlignment = isErrorRightAligned
     ? {
-      right: '0px',
-    }
+        right: '0px',
+      }
     : {};
 
   const filterData = (byBalue) => {

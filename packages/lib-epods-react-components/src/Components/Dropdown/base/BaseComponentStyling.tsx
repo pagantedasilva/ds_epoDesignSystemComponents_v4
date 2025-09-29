@@ -14,8 +14,9 @@ import {
 import meta from '../../../meta-data.json';
 import { marginSize, paddingSize } from '../../../Utilities/utils/Theming';
 import { Delete } from 'baseui/icon';
+import { ConfigurationOverride } from 'baseui/helpers/overrides';
 
-export const BaseComponentStyling = (props: any) => ({
+export const BaseComponentStyling = (props: any): ConfigurationOverride => ({
   Root: {
     style: () => {
       return { ...rootStyle() };

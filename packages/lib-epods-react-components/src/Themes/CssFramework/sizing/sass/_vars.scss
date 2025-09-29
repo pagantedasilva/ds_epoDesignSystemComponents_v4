@@ -221,6 +221,10 @@
   /* -------------------------*/
   --epods--card-img-size: 170px;
 
+  /* FocusRing*/
+  /* ------------------------- */
+  --epods--focus-ring-outline: 0 !important;
+
   // XL and up variables
   @media screen and (min-width: $epo-laptop-xl2) {
     /***/

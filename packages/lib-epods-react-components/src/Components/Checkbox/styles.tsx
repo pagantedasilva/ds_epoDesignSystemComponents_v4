@@ -1,5 +1,6 @@
 import { styled } from 'baseui';
 import { LabelPlacement } from 'baseui/checkbox';
+import { ConfigurationOverride } from 'baseui/helpers/overrides';
 import { focusRing, focusRingNoGap } from '../../Themes/base/focusRing';
 import {
   borderColor,
@@ -179,8 +180,8 @@ export const CheckboxRoot = (props: any, isfocused: boolean) => {
     : {};
   return {
     alignItems: 'center',
-    ...marginSize('var(--epods--space-inset-xs)', '0', '0', '0'),
-    ...paddingSize('0', '0', '0', '0'),
+    ...marginSize('var(--epods--checkbox-root-margin-top)', '0', '0', '0'),
+    ...paddingSize('var(--epods--checkbox-root-padding-top)', '0', 'var(--epods--checkbox-root-padding-bottom)', '0'),
     ...alignment,
     position: 'relative' as any,
     ...itemList,
@@ -196,6 +197,7 @@ export const CheckboxLabel = ($disabled: boolean, props: IDummyProps) => {
 
   return {
     paddingLeft: props.children ? 'var(--epods--checkbox-label-padding-left)' : '0',
+    marginRight: 'var(--epods--checkbox-label-margin-right)',
     alignItems: 'center',
     overflow: isTruncated ? 'hidden' : 'visible',
     whiteSpace: isTruncated ? 'nowrap' : 'normal',
@@ -294,11 +296,11 @@ export const ALL_STYLES = {
       },
       [PseudoState.HOVER]: {
         backgroundColor: 'var(--epods--checkbox-tickFillHover)',
-        ...borderColor('var(--epods--checkbox-tickBorder)'),
+        ...borderColor('var(--epods--checkbox-tickBorderHover)'),
         boxShadow: 'var(--epods--checkbox-tickShadow)',
       },
       [PseudoState.DISABLED]: {
-        backgroundColor: 'var(--epods--color-bg-inactive-boxes-disabled)',
+        backgroundColor: 'var(--epods--checkbox-tickFillDisabled)',
         ...borderColor('var(--epods--checkbox-tickBorderDisabled)'),
         boxShadow: 'var(--epods--checkbox-tickShadow)',
       },
@@ -329,7 +331,7 @@ export const CheckboxCheckmark = (
   $isIndeterminate: boolean,
   props,
   checkboxSize: string
-) => {
+): ConfigurationOverride => {
   const state = $checked || $isIndeterminate ? State.CHECKED : State.UNCHECKED;
   const formState = props.error ? FormState.ERROR : FormState.DEFAULT;
   const pseudoState = $disabled ? PseudoState.DISABLED : $isHovered ? PseudoState.HOVER : PseudoState.DEFAULT;
@@ -337,7 +339,12 @@ export const CheckboxCheckmark = (
 
   return {
     // override for base web defaults
-    ...marginSize(props.textDisplayMode == 'truncated' ? '0' : '3px', '0', '0', '0'),
+    ...marginSize(
+      props.textDisplayMode == 'truncated' ? '0' : 'var(--epods--checkbox-input-margin-top)',
+      '0',
+      '0',
+      '0'
+    ),
     ...paddingSize('0', '0', '0', '0'),
     height: CheckBoxSize[checkboxSize],
     width: CheckBoxSize[checkboxSize],

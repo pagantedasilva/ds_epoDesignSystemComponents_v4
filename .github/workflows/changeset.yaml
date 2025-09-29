@@ -37,8 +37,17 @@ jobs:
         with:
           fetch-depth: 0
 
-      - name: Install @changesets dependency
-        run: npm ci
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4 # docs https://pnpm.io/continuous-integration#github-actions
+        
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ github.event.inputs.node_version || env.NODE_VERSION }}
+          cache: 'pnpm'
+
+      - name: Install dependencies
+        run: pnpm add -w @changesets/cli
 
       - name: Private EPO actions checkout
         uses: actions/checkout@v4
@@ -49,4 +58,4 @@ jobs:
       
       - name: Check changeset
         # сhecks for changesets added in the current pull request by comparing the current branch to the base branch of the PR (e.g., develop, release/*).
-        run: npx changeset status --since=origin/${{ github.event.pull_request.base.ref }}
+        run: pnpm changeset status --since=origin/${{ github.event.pull_request.base.ref }}

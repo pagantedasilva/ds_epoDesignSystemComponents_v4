@@ -147,6 +147,8 @@
   --epods--color-text-button-toggle-disabled: var(--epods--color-grey-400);
 
   /* Badge colors */
+  --epods--color-bg-badge-yellow: var(--epods--color-yellow-800);
+  --epods--color-bg-badge-white: var(--epods--color-grey-0);
   --epods--color-bg-badge-red: var(--epods--color-red-200);
   --epods--color-bg-badge-green: var(--epods--color-lightgreen-200);
   --epods--color-bg-badge-blue: var(--epods--color-lightblue-100);
@@ -336,6 +338,7 @@
   --epods--list-item-hover-border: 1px solid var(--epods--color-border-active);
   --epods--list-item-transparent-border: 1px solid transparent;
   --epods--list-item-border-radius: var(--epods--border-radius);
+  --epods--list-item-bg-hover: var(--epods--color-bg-active);
 
   /**
 	Splitter

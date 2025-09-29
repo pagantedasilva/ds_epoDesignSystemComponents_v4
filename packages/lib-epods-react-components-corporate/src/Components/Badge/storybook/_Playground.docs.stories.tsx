@@ -1,6 +1,7 @@
 import React from 'react';
-import { Badge, BadgeProps } from '..';
+import { Badge } from '..';
 import { useStyletron } from '../../../Themes';
+import { CorporateBadgeProps } from '../types';
 import { argTypes } from './config/argTypes';
 
 export default {
@@ -9,35 +10,23 @@ export default {
   argTypes: argTypes,
 };
 
-export const Playground = ({ children, theme }: BadgeProps) => {
-  const isNotification = children == '' || children == undefined;
+export const Playground = ({ children, theme }: CorporateBadgeProps) => {
   const [css] = useStyletron();
 
   return (
-    <div className="d-flex p-m align-items-center">
-      {!isNotification && (
-        <span
-          className={css({
-            fontSize: '14px',
-            paddingRight: '6px',
-          })}
-        >
-          List Item
-        </span>
-      )}
-        <Badge theme={theme} >
-          {children}
-        </Badge>
-      {isNotification && (
-        <span
-          className={css({
-            fontSize: '14px',
-            paddingLeft: '6px',
-          })}
-        >
-          List Item
-        </span>
-      )}
+    <div
+      className={`d-flex p-s align-items-center ${css({
+        backgroundColor: theme === 'white' ? '#3a3e47' : 'transparent',
+      })}`}
+    >
+      <Badge theme={theme}>{children}</Badge>
+      <span
+        className={`pl-xs ${css({
+          color: theme === 'white' ? 'white' : 'black',
+        })}`}
+      >
+        List Item
+      </span>
     </div>
   );
 };

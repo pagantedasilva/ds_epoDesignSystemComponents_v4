@@ -39,7 +39,7 @@ import '@epo/epods-react-components/lib/CSS/utilities.min.css';
 import '../src/Themes/CssFramework/utilities/sass/main.scss';
 import '@epo/epods-react-components/lib/CSS/container.min.css';
 import '@epo/epods-react-components/lib/CSS/utilities-responsive.min.css';
-import '@epo/epods-react-components/lib/CSS/grid.min.css'; //layout
+import '../src/Themes/CssFramework/grid/sass/main.scss'; //layout
 
 /*/ // BUILD
 import './CSS/reset.min.css'; // root
@@ -128,14 +128,13 @@ export const parameters = {
 };
 
 export const decorators = [
-  
   (Story, options) => {
     const theme = parameters?.theme?.defaultTheme || 'corporate';
-  
-  React.useEffect(() => {
-    document.body.setAttribute('epo-theme', theme);
-  }, [theme]);
-  
+
+    React.useEffect(() => {
+      document.body.setAttribute('epo-theme', theme);
+    }, [theme]);
+
     return (
       <StyletronProvider value={engine} style={{ height: '100%' }}>
         <BaseProvider theme={Theme} style={{ height: '100%' }}>

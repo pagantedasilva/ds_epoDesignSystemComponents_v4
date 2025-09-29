@@ -19,7 +19,6 @@ import HelpContainer from './components/HelpContainer';
 
 import apps from '../../AppSwitcher/storybook/pwb-nav-data';
 
-
 export default {
   title: 'EPO/HeaderNeutral',
   component: HeaderNeutral,
@@ -74,7 +73,7 @@ export const PlaygroundLite = ({ ...args }: HeaderNeutralProps) => {
       type: ActiveSideCanvas.EXTERNAL,
       dataMatomoId: 'search',
       matomoId: 'ds-header-extra-utilities-button-1',
-      isActive: () => isEditActive
+      isActive: () => isEditActive,
     },
     {
       label: 'Edit outline file',
@@ -83,7 +82,7 @@ export const PlaygroundLite = ({ ...args }: HeaderNeutralProps) => {
       type: ActiveSideCanvas.EXTERNAL,
       dataMatomoId: 'file document edit outline',
       matomoId: 'ds-header-extra-utilities-button-2',
-      isActive: () => isEditFileActive
+      isActive: () => isEditFileActive,
     },
   ];
 
@@ -92,9 +91,11 @@ export const PlaygroundLite = ({ ...args }: HeaderNeutralProps) => {
       <ApplicationNumber
         number="EP20177698"
         procedureType="EP"
-        contextMenu={<Tooltip content="More actions">
-          <Button className="ml-s h-auto p-xs" theme="toggle" iconBefore="more_vert" aria-label="More actions" />
-        </Tooltip>}
+        contextMenu={
+          <Tooltip content="More actions">
+            <Button className="ml-s h-auto p-xs" theme="toggle" iconBefore="more_vert" aria-label="More actions" />
+          </Tooltip>
+        }
       />
       <HeaderDivider />
       <Button
@@ -189,7 +190,7 @@ export const PlaygroundLite = ({ ...args }: HeaderNeutralProps) => {
     <>
       <HeaderNeutral
         {...args}
-        tooltipProductLogo='Digital File Repository'
+        tooltipProductLogo="Digital File Repository"
         toggleSidebar={isSidebarToggleButton}
         onClickSidebarToggle={() => {
           setIsSidebarOpen(!isSidebarOpen);
@@ -205,7 +206,7 @@ export const PlaygroundLite = ({ ...args }: HeaderNeutralProps) => {
               isEnabled: is2ndWindowEnabled,
               tooltip: 'Storybook 2ndWindow',
               dataProjectMatomoId: 'click-2ndWindow-project',
-              onClick: (event) => console.log(event)
+              onClick: (event) => console.log(event),
             },
           },
           [ActiveSideCanvas.HELP]: {
@@ -213,35 +214,39 @@ export const PlaygroundLite = ({ ...args }: HeaderNeutralProps) => {
               isEnabled: isHelpEnabled,
               tooltip: { open: 'close help', close: 'open help' },
               dataProjectMatomoId: 'click-help-project',
-              onClick: (event) => { console.log('help clicked', event) }
+              onClick: (event) => {
+                console.log('help clicked', event);
+              },
             },
             sideCanvasProps: {
               title: 'Help',
               container: HelpContainer,
-            }
+            },
           },
           [ActiveSideCanvas.SETTINGS]: {
             buttonProps: {
               isEnabled: isSettingsEnabled,
               tooltip: { open: 'close settings', close: 'open settings' },
               dataProjectMatomoId: 'click-settings-project',
-              onClick: (event) => { console.log('settings clicked', event) }
+              onClick: (event) => {
+                console.log('settings clicked', event);
+              },
             },
             sideCanvasProps: {
               title: 'Settings',
               container: SettingsContainer,
-            }
+            },
           },
           [ActiveSideCanvas.APP_SWITCHER]: {
             buttonProps: {
               isEnabled: isAppSwitcherEnabled,
               tooltip: { open: 'close app switcher', close: 'open app switcher' },
-              dataProjectMatomoId: 'click-appSwitcher-project'
+              dataProjectMatomoId: 'click-appSwitcher-project',
             },
             sideCanvasProps: {
               container: AppSwitcherContainer,
-            }
-          }
+            },
+          },
         }}
         leftLayoutClassname={css({ width: '50%', display: 'flex' })}
         leftLayout={isLeftLayoutDisplayed ? leftLayout : null}

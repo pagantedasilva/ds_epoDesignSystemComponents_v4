@@ -2,11 +2,6 @@ name: Create Changeset Release
 
 on:
   workflow_dispatch:
-    inputs:
-      node_version:
-        description: 'Node version'
-        required: true
-        default: '20'
 
 concurrency:
   group: changeset-release-${{ github.ref }}
@@ -33,10 +28,14 @@ jobs:
         with:
           fetch-depth: 0
 
-      - name: Setup Node
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+      
+      - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
           node-version: ${{ env.NODE_VERSION }}
+          cache: 'pnpm'
 
       - name: Private EPO actions checkout
         uses: actions/checkout@v4
@@ -46,7 +45,8 @@ jobs:
           path: ./.github/epo
 
       - name: Install @changesets dependency
-        run: npm ci
+        # install with workspace-root-check ignore
+        run: pnpm add -w @changesets/cli
 
       - name: Create Release Pull Request
         uses: changesets/action@v1

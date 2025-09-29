@@ -1,4 +1,4 @@
-import { StyleObject } from 'styletron-standard';
+import { StyleObject } from 'styletron-react';
 import { TTheme } from './types';
 
 export const activePathThemes: { [key in keyof typeof TTheme]: string } = {

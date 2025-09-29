@@ -7,8 +7,9 @@ import { getHTMLAttributes } from '../../Utilities/utils/Funtions/data-aria-attr
 import { MIcon } from '../Icon';
 import { PanelContainerStyles, panelContentStyles, panelHeaderStyles } from './styles';
 import { IDummyProps } from './types';
+import { PanelOverrides as BasePanelOverrides } from 'baseui/accordion';
 
-export const PanelOverrides = (props: IDummyProps) => {
+export const PanelOverrides = (props: IDummyProps): BasePanelOverrides => {
   const HTMLAttrs = getHTMLAttributes(props);
   const headerId = useId();
   const StyledIconOverrides: StyletronComponent<any, any> = styled('div', () => {

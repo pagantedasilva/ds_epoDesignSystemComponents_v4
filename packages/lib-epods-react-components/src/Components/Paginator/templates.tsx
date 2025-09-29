@@ -1,4 +1,4 @@
-import { Dropdown } from 'primereact/dropdown';
+import { Dropdown, DropdownProps } from 'primereact/dropdown';
 import {
   PaginatorFirstPageLinkOptions,
   PaginatorJumpToPageInputOptions,
@@ -16,7 +16,7 @@ import { Button } from '../Button';
 import { Dropdown as DSDropdown } from '../Dropdown';
 import { Option } from '../Dropdown/types';
 import { Input } from '../Input';
-import { ExtendedPaginatorTemplate } from './types';
+import { ExtendedPaginatorTemplate, IDummyOwnProps } from './types';
 import { MIcon } from '../Icon';
 
 const layoutSimple = 'FirstPageLink PrevPageLink CurrentPageReport NextPageLink LastPageLink';
@@ -27,12 +27,16 @@ const layoutWithPageLinksCorporate = 'RowsPerPageDropdown PrevPageLink PageLinks
 const layout = 'RowsPerPageDropdown CurrentPageReport PrevPageLink NextPageLink';
 const layoutToolbar = 'FirstPageLink PrevPageLink JumpToPageInput NextPageLink LastPageLink';
 
-const dropdownOptions = [
+const DEFAULT_DROPDOWN_OPTIONS = [
   { label: 5, value: 5 },
   { label: 10, value: 10 },
   { label: 20, value: 20 },
   { label: 50, value: 50 },
 ];
+
+const dropdownOptions = (
+  options?: PaginatorRowsPerPageDropdownOptions['options']
+): PaginatorRowsPerPageDropdownOptions['options'] => (options && options.length ? options : DEFAULT_DROPDOWN_OPTIONS);
 
 const FirstPageLink = (options: PaginatorFirstPageLinkOptions) => {
   return (
@@ -167,7 +171,7 @@ const RowsPerPageDropdownDropdownTemplate = (options: PaginatorRowsPerPageDropdo
     <span>
       <Dropdown
         value={options.value}
-        options={dropdownOptions}
+        options={dropdownOptions(options.options)}
         onChange={options.onChange}
         appendTo={document.body}
         style={{ display: 'flex', justifyContent: 'center', alignItems: 'center' }}
@@ -184,7 +188,7 @@ const RowsPerPageDropdownDropdownTemplateWithLabel = (options: PaginatorRowsPerP
       <span>
         <Dropdown
           value={options.value}
-          options={dropdownOptions}
+          options={dropdownOptions(options.options)}
           onChange={options.onChange}
           appendTo={document.body}
           style={{ display: 'flex', justifyContent: 'center', alignItems: 'center' }}
@@ -195,12 +199,38 @@ const RowsPerPageDropdownDropdownTemplateWithLabel = (options: PaginatorRowsPerP
   );
 };
 
-const RowsPerPageDropdownDropdownTemplateWithLabelCorporate = (options: PaginatorRowsPerPageDropdownOptions) => {
-  const pagesTemplate = (option, props) => {
+const ItemWithSelect = (
+  option,
+  rowsPerPageDropdownLabel: IDummyOwnProps['rowsPerPageDropdownLabel'] = 'items per page'
+): React.ReactNode => {
+  return (
+    <span className="d-flex align-items-center">
+      <MIcon
+        icon="check"
+        className="ml-n-xxs mr-xxs"
+        color="var(--epods--paginator--dropdown-item-selected, transparent)"
+      />
+      <span className="display-small my-0">
+        {option.value} {rowsPerPageDropdownLabel}
+      </span>
+    </span>
+  );
+};
+
+const RowsPerPageDropdownDropdownTemplateWithLabelCorporate = (
+  options: PaginatorRowsPerPageDropdownOptions & Pick<IDummyOwnProps, 'rowsPerPageDropdownLabel'>
+) => {
+  const rowsPerPageDropdownDefaultLabel = 'items per page';
+
+  const { rowsPerPageDropdownLabel = rowsPerPageDropdownDefaultLabel, value, onChange, options: _options } = options;
+
+  const pagesTemplate: DropdownProps['valueTemplate'] = (option, props) => {
     if (option) {
       return (
         <div className="flex align-items-center">
-          <div>{option.value} Items per page </div>
+          <div>
+            {option.value} {rowsPerPageDropdownLabel}
+          </div>
         </div>
       );
     }
@@ -211,13 +241,18 @@ const RowsPerPageDropdownDropdownTemplateWithLabelCorporate = (options: Paginato
     <>
       <span>
         <Dropdown
-          value={options.value}
-          options={dropdownOptions}
-          onChange={options.onChange}
+          panelClassName="corporate-pagination-dropdown"
+          value={value}
+          options={dropdownOptions(_options)}
+          onChange={onChange}
           appendTo={document.body}
           valueTemplate={pagesTemplate}
           style={{ display: 'flex', justifyContent: 'center', alignItems: 'center' }}
           dropdownIcon={<MIcon icon="keyboard_arrow_down" />}
+          itemTemplate={(option) => ItemWithSelect(option, rowsPerPageDropdownLabel)}
+          ariaLabel={
+            typeof rowsPerPageDropdownLabel === 'string' ? rowsPerPageDropdownLabel : rowsPerPageDropdownDefaultLabel
+          }
         />
       </span>
     </>
@@ -479,7 +514,9 @@ export const ButtonsItemsGoTo: PaginatorTemplateOptions = {
   JumpToPageInput: CurrentPageReportWithInputAndGoToLabel,
 };
 
-export const ButtonsItemsGoToCorporate: PaginatorTemplateOptions = {
+export const ButtonsItemsGoToCorporate = (
+  rowsPerPageDropdownLabel?: IDummyOwnProps['rowsPerPageDropdownLabel']
+): PaginatorTemplateOptions => ({
   layout: layoutWithPageLinksCorporate,
   PrevPageLink: PrevPageLink,
   PageLinks: (options: PaginatorPageLinksOptions) => {
@@ -498,9 +535,10 @@ export const ButtonsItemsGoToCorporate: PaginatorTemplateOptions = {
     );
   },
   NextPageLink: NextPageLink,
-  RowsPerPageDropdown: RowsPerPageDropdownDropdownTemplateWithLabelCorporate,
+  RowsPerPageDropdown: (props) =>
+    RowsPerPageDropdownDropdownTemplateWithLabelCorporate({ ...props, rowsPerPageDropdownLabel }),
   JumpToPageInput: CurrentPageReportWithInputAndGoToLabel,
-};
+});
 
 export const ButtonsItemsGoToBorder: PaginatorTemplateOptions = {
   layout: layoutWithPageLinks,
@@ -608,7 +646,10 @@ export const Toolbar: PaginatorTemplateOptions = {
   },
 };
 
-export const getPaginatorTemplate = (template?: ExtendedPaginatorTemplate) => {
+export const getPaginatorTemplate = (
+  template?: ExtendedPaginatorTemplate,
+  rowsPerPageDropdownLabel?: IDummyOwnProps['rowsPerPageDropdownLabel']
+) => {
   let paginatorStyle: ExtendedPaginatorTemplate | undefined;
 
   switch (template) {
@@ -637,7 +678,7 @@ export const getPaginatorTemplate = (template?: ExtendedPaginatorTemplate) => {
       break;
 
     case 'ButtonsItemsGoToCorporate':
-      paginatorStyle = ButtonsItemsGoToCorporate;
+      paginatorStyle = ButtonsItemsGoToCorporate(rowsPerPageDropdownLabel);
       break;
 
     case 'ButtonsItemsGoTo':

@@ -40,7 +40,7 @@ export const popOverBodyStyle = () => {
     borderStyle: 'solid',
     ...borderColor('var(--epods--color-border-light)'),
     backgroundColor: 'var(--epods--color-bg-third-elevation)',
-    overflow: 'hidden',
+    // overflow: 'hidden',
     ...paddingSize(
       'var(--epods--dropdown-popover-padding-v)',
       '0',

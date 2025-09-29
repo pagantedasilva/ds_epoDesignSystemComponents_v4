@@ -3,7 +3,11 @@ import {
   StatefulPanelProps as BaseStatefulPanelProps,
 } from '@epo/epods-react-components/lib/Components/Panel';
 
-export type PanelProps = Omit<
+export type PanelProps = {
+  subtitle?: string;
+  children?: React.ReactNode;
+  hideSectionBorder?: boolean;
+} & Omit<
   BasePanelProps,
   | 'hideBorderRight'
   | 'hideBorderLeft'
@@ -12,6 +16,7 @@ export type PanelProps = Omit<
   | 'cardBackground'
   | 'secondLevel'
   | 'transparentContent'
+  | 'hideSeparator'
   | 'hideShadow'
   | 'hideBorder'
   | 'hideBorderTop'
@@ -20,11 +25,12 @@ export type PanelProps = Omit<
   | 'contentBackground'
   | 'theme'
 > & {
-  theme?: 'default' | 'light-grey' | 'dark-grey';
-  headerIcon?: string;
-};
+    headerIcon?: string;
+  };
 
-export type StatefulPanelProps = Omit<
+export type StatefulPanelProps = {
+  hideSectionBorder?: boolean;
+} & Omit<
   BaseStatefulPanelProps,
   | 'hideBorderRight'
   | 'hideBorderLeft'
@@ -42,9 +48,8 @@ export type StatefulPanelProps = Omit<
   | 'contentBackground'
   | 'theme'
 > & {
-  theme?: 'default' | 'light-grey' | 'dark-grey';
-  headerIcon?: string;
-};
+    headerIcon?: string;
+  };
 
 export type CorporateStatefulPanelProps = PanelProps &
   StatefulPanelProps & {

@@ -15,7 +15,7 @@ const SidebarToggle: React.FunctionComponent<ISidebarToggle> = ({
   onTouchStartSidebarToggle,
   sidebarIconToggleClassName = '',
   sidebarButton,
-  sidebarIsOpen = false
+  sidebarIsOpen = false,
 }) => {
   const [css]: any = useStyletron();
   const classname =
@@ -26,13 +26,13 @@ const SidebarToggle: React.FunctionComponent<ISidebarToggle> = ({
   const localSidebarButton = {
     tooltip: {
       open: sidebarButton?.tooltip?.open || 'Collapse sidebar',
-      close: sidebarButton?.tooltip?.close || 'Expand sidebar'
+      close: sidebarButton?.tooltip?.close || 'Expand sidebar',
     },
     icon: {
       open: sidebarButton?.icon?.open || 'menu',
-      close: sidebarButton?.icon?.close || 'menu'
-    }
-  }
+      close: sidebarButton?.icon?.close || 'menu',
+    },
+  };
 
   const contentTooltip = isSidebarOpen ? localSidebarButton.tooltip.open : localSidebarButton.tooltip.close;
   const ariaLabel = isSidebarOpen ? localSidebarButton.tooltip.open : localSidebarButton.tooltip.close;
@@ -41,24 +41,22 @@ const SidebarToggle: React.FunctionComponent<ISidebarToggle> = ({
   return (
     <Tooltip content={contentTooltip} placement={PLACEMENT.bottomLeft}>
       <Button
-        className={
-          css({
-            ...iconWrapperStyle(size),
-          })
-        }
+        className={css({
+          ...iconWrapperStyle(size),
+        })}
         data-testid="header-sidebar-button"
         data-id="header-sidebar-button"
         aria-label={ariaLabel}
         aria-expanded={isSidebarOpen}
         onClick={(event) => {
           if (onClickSidebarToggle) {
-            setIsSidebarOpen(!isSidebarOpen)
+            setIsSidebarOpen(!isSidebarOpen);
             onClickSidebarToggle(event);
           }
         }}
         onTouchStart={(event) => {
           if (onTouchStartSidebarToggle) {
-            setIsSidebarOpen(!isSidebarOpen)
+            setIsSidebarOpen(!isSidebarOpen);
             onTouchStartSidebarToggle(event);
           }
         }}

@@ -5,14 +5,8 @@ export const argTypes = {
     options: ['top', 'bottom', 'left', 'right', 'auto'],
     description: 'Controls how to position the popover relative to the target.',
     control: { type: 'select', options: ['top', 'bottom', 'left', 'right', 'auto'] },
-  },
-  size: {
-    table: { category: 'Theming and layout' },
-    description: 'Size of the popover',
-    control: {
-      type: 'select',
-      options: ['mini', 'compact', 'default', 'large'],
-      defaultValue: 'default',
+    type: {
+      summary: '"top" | "bottom" | "left" | "right" | "auto"',
     },
   },
   triggerType: {
@@ -21,15 +15,29 @@ export const argTypes = {
     options: ['hover', 'click'],
     control: { type: 'select', options: ['hover', 'click'] },
   },
+  content: {
+    table: { category: 'Theming and layout' },
+    defaultValue: 'Download invoice',
+    description: 'The content of the tootip',
+    type: {
+      summary: 'ReactNode',
+    },
+  },
   onMouseEnterDelay: {
     table: { category: 'Control' },
     defaultValue: '500',
     control: { type: 'number' },
+    type: {
+      summary: 'Number',
+    },
   },
   onMouseLeaveDelay: {
     table: { category: 'Control' },
     defaultValue: '0',
     control: { type: 'number' },
+    type: {
+      summary: 'Number',
+    },
   },
   anchorProps: { table: { disable: true } },
   overrides: { table: { disable: true } },
@@ -50,30 +58,7 @@ export const argTypes = {
 
   children: { table: { disable: true } },
   initialState: { table: { disable: true } },
-  content: { table: { disable: true } },
   accessibilityType: { table: { disable: true } },
-  focusLock: {
-    table: { category: 'Theming and layout', disable: false },
-    defaultValue: true,
-    //options: ['top', 'bottom', 'left', 'right', 'auto'],
-    description: 'If true, focus will be locked to the popover contents',
-    control: { type: 'boolean' },
-  },
-  autoFocus: {
-    table: { category: 'Theming and layout', disable: false },
-    defaultValue: false,
-    //options: ['top', 'bottom', 'left', 'right', 'auto'],
-    description: 'If true, focus will shift to the first interactive element within the popover',
-    control: { type: 'boolean' },
-  },
-  returnFocus: {
-    table: { category: 'Theming and layout', disable: false },
-    defaultValue: true,
-    //options: ['top', 'bottom', 'left', 'right', 'auto'],
-    description:
-      'If true, focus will shift back to the original element after popover closes. Set this to false if focusing the original element triggers the popover.',
-    control: { type: 'boolean' },
-  },
   dismissOnClickOutside: { table: { disable: true } },
   dismissOnEsc: { table: { disable: true } },
   ignoreBoundary: { table: { disable: true }, defaultValue: true },
@@ -84,6 +69,9 @@ export const argTypes = {
     //options: ['top', 'bottom', 'left', 'right', 'auto'],
     description: 'Renders all popover content for SEO purposes regardless of popover isOpen state',
     control: { type: 'boolean' },
+    type: {
+      summary: 'Boolean',
+    },
   },
   isOpen: {
     table: { category: 'Theming and layout', disable: true },
@@ -100,6 +88,9 @@ export const argTypes = {
     //options: ['top', 'bottom', 'left', 'right', 'auto'],
     description: 'Calls an onBlur event',
     //control: { type: 'select' }
+    type: {
+      summary: '(() => any)',
+    },
   },
   onFocus: {
     table: { category: 'Events', disable: false },
@@ -107,18 +98,27 @@ export const argTypes = {
     //options: ['top', 'bottom', 'left', 'right', 'auto'],
     description: '	Calls an onFocus event',
     //control: { type: 'select' }
+    type: {
+      summary: '(() => any)',
+    },
   },
   onOpen: {
     table: { category: 'Events', disable: false },
     //defaultValue: 'auto',
     description: 'Calls an onOpen event',
     //control: { type: 'select' }
+    type: {
+      summary: '(() => any)',
+    },
   },
   onClose: {
     table: { category: 'Events', disable: false },
     //defaultValue: 'auto',
     description: 'Calls an onClose event',
     //control: { type: 'select' }
+    type: {
+      summary: '(() => any)',
+    },
   },
   // -----------------------------------
   story: { table: { disable: true } },

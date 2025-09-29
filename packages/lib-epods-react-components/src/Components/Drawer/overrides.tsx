@@ -7,8 +7,9 @@ import meta from '../../meta-data.json';
 import { Button } from '../Button';
 import { drawerBodyStyle, drawerCloseStyles, drawerContainerStyle } from './styles';
 import { ISmartProps } from './types';
+import { DrawerOverrides } from 'baseui/drawer/types';
 
-export const overrides = (props: ISmartProps, onDetach: () => void, detached: boolean) => {
+export const overrides = (props: ISmartProps, onDetach: () => void, detached: boolean): DrawerOverrides => {
   const HTMLAttrs = getHTMLAttributes(props);
   const { focusLock = true, dettachable: detachable } = props;
   const closeOffset = props.offset

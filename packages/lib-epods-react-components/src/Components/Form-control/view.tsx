@@ -5,35 +5,23 @@ import { useStyletron } from '../../Themes';
 import { getBaseCustomProps } from '../../Utilities/types/SharedProps';
 import { getHTMLAttributes } from '../../Utilities/utils/Funtions/data-aria-attrs';
 import { overrides } from './overrides';
-import { LabelRequiredDot, LabelRequiredDotError, getCaptionStyleBySize } from './styles';
+import { LabelRequiredDotError, LabelWrapper, getCaptionStyleBySize } from './styles';
 import { IDummyProps } from './types';
 import { MIcon } from '../Icon';
 
 export const View = React.forwardRef((props: IDummyProps, ref: any) => {
   const { children, label, caption, overrides: passedOverrides, ...rest } = props;
   const HTMLAttrs = getHTMLAttributes(props);
-  let finalLabel = label;
   let finalCaption = caption;
 
   const [css]: any = useStyletron();
 
-  if (props.required) {
-    if (props.error) {
-      finalLabel = (
-        <>
-          {label}
-          <LabelRequiredDotError>•</LabelRequiredDotError>
-        </>
-      );
-    } else {
-      finalLabel = (
-        <>
-          {label}
-          <LabelRequiredDot>•</LabelRequiredDot>
-        </>
-      );
-    }
-  }
+  const renderLabel = () => (
+    <>
+      {label as ReactNode}
+      {props.required && <LabelRequiredDotError>*</LabelRequiredDotError>}
+    </>
+  );
 
   // Add icon to caption if form status is positive, error or warning
   if (caption && (props.positive || props.error || props.warning)) {
@@ -94,7 +82,7 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
       <FormControl
         ref={ref}
         {...rest}
-        label={finalLabel}
+        label={<LabelWrapper>{renderLabel() as ReactNode}</LabelWrapper>}
         caption={finalCaption}
         overrides={mergeOverrides(overrides(props), passedOverrides)}
       >

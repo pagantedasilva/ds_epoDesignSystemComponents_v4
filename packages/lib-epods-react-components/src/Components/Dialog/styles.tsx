@@ -146,12 +146,12 @@ export const dialogHeaderTextStyles = (props: IDummyProps): StyleObject => {
   const lineHeight = setPresetDialogSize(size) ? ModalHeadingLineHeightSizes[size] : ModalHeadingTextSizes['default'];
   const withEllipsis = props.headerEllipsis
     ? {
-      textOverflow: 'ellipsis',
-      width: '100%',
-      overflow: 'hidden',
-      wordBreak: 'break-all',
-      whiteSpace: 'pre',
-    }
+        textOverflow: 'ellipsis',
+        width: '100%',
+        overflow: 'hidden',
+        wordBreak: 'break-all',
+        whiteSpace: 'pre',
+      }
     : {};
   return {
     fontSize,
@@ -181,6 +181,10 @@ export const dialogCloseIconStyle = (size: TSize = 'default'): StyleObject => {
   return {
     cursor: 'pointer',
     position: 'absolute',
+    paddingRight: 'var(--epods--dialog--close-button-padding)',
+    paddingLeft: 'var(--epods--dialog--close-button-padding)',
+    paddingTop: 'var(--epods--dialog--close-button-padding)',
+    paddingBottom: 'var(--epods--dialog--close-button-padding)',
     top: topPadding,
     right: rightPadding,
   };

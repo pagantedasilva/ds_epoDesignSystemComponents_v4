@@ -1,3 +1,4 @@
+import { ModalOverrides } from 'baseui/modal/types';
 import React from 'react';
 import meta from '../../meta-data.json';
 import { StyleObject } from '../../Themes';
@@ -7,7 +8,7 @@ import { CloseIconComponent } from '../../Utilities/utils/Theming';
 import { dialogBackdropStyles, dialogCloseIconStyle, dialogDialogStyles, dialogRootStyles } from './styles';
 import { ISmartProps } from './types';
 
-export const overrides = (props: ISmartProps, setNodeRef, dragStyles = {}) => {
+export const overrides = (props: ISmartProps, setNodeRef, dragStyles = {}): ModalOverrides => {
   const HTMLAttrs = getHTMLAttributes(props);
 
   return {

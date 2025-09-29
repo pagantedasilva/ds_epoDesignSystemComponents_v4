@@ -15,7 +15,6 @@ export const Variants = () => {
       className={css({
         display: 'grid',
         gridTemplateColumns: 'repeat(4, 150px)',
-        gap: '16px',
         alignItems: 'center',
       })}
     >

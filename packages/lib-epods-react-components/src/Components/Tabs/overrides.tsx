@@ -1,3 +1,4 @@
+import { TabsOverrides } from 'baseui/tabs-motion/types';
 import { getBaseCustomProps } from '../../Utilities/types/SharedProps';
 import {
   isPresetTabsSize,
@@ -9,7 +10,11 @@ import {
 } from './styles';
 import { TItem, TSize } from './types';
 
-export const overrides = (props: any, orientation: any, showArrows: { left: boolean; right: boolean }) => {
+export const overrides = (
+  props: any,
+  orientation: any,
+  showArrows: { left: boolean; right: boolean }
+): TabsOverrides => {
   const {
     headerColor,
     initTab,

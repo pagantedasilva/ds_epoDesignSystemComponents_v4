@@ -1,7 +1,8 @@
 import React from 'react';
 import { MIcon } from '../Icon';
 import { Popover, StatefulPopover } from '../Popover';
-import { overrides } from './overrides';
+import { overrides as customOverrides } from './overrides';
+import { mergeOverrides } from 'baseui';
 import { ISmartProps, StatelessTooltipProps } from './types';
 
 export type TooltipProps = Omit<ISmartProps, 'css'>;
@@ -29,6 +30,7 @@ export const Tooltip = React.forwardRef(
       size = 'default',
       anchorProps = {},
       id,
+      overrides,
       ...props
     }: TooltipProps,
     ref: any
@@ -51,7 +53,11 @@ export const Tooltip = React.forwardRef(
             getContent(props, content, anchorProps)
           )
         }
-        overrides={overrides({ ...props, id, size })}
+        overrides={
+          overrides
+            ? mergeOverrides(customOverrides({ ...props, id, size }), overrides)
+            : customOverrides({ ...props, id, size })
+        }
         {...props}
       >
         {props.children}
@@ -97,7 +103,7 @@ export const StatelessTooltip = React.forwardRef(
             getContent(props, content, anchorProps)
           )
         }
-        overrides={overrides({ ...props, id, size })}
+        overrides={customOverrides({ ...props, id, size })}
         {...props}
       >
         {props.children}

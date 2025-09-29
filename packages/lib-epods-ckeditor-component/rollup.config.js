@@ -19,10 +19,10 @@ export default {
       format: 'cjs',
       sourcemap: true,
       name: 'react-lib',
+      preserveModules: true,
     },
   ],
   external: external(),
-  preserveModules: true,
   plugins: [
     peerDepsExternal(),
     postcss({

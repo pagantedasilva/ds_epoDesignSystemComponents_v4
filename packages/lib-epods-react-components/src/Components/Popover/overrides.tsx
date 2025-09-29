@@ -1,9 +1,10 @@
+import { OverrideObject } from 'baseui/helpers/overrides';
 import meta from '../../meta-data.json';
 import { getBaseCustomProps } from '../../Utilities/types/SharedProps';
 import { borderColor, borderRadius, borderWidth } from '../../Utilities/utils/Theming';
 import { popoverArrow, popoverBaseStyle } from './styles';
 
-export const overrides = (props) => {
+export const overrides = (props): { [key in string]: OverrideObject } => {
   const {
     accessibilityType,
     focusLock,

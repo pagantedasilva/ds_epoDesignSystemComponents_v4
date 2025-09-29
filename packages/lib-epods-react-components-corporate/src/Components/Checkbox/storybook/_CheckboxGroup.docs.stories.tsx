@@ -1,7 +1,7 @@
 import React from 'react';
 import { useStyletron } from '../../../Themes';
 import { Checkbox } from '../index';
-import { FormControl, FormControlLabel, FormControlTooltip } from '../../FormControl';
+import { FormControl } from '../../FormControl';
 
 export default {
   title: 'Forms/Checkbox',
@@ -23,13 +23,7 @@ export const CheckboxGroup = () => {
   };
 
   return (
-    <div
-      className={css({
-        display: 'grid',
-        gridTemplateColumns: 'repeat(2, min-content)',
-        gap: '16px',
-      })}
-    >
+    <div>
       <h6 className="display-h6 m-0">Vertical</h6>
       <FormControl label="Label" caption="Helper message">
         <div>
@@ -54,9 +48,7 @@ export const CheckboxGroup = () => {
       <FormControl label="Label" caption="Helper message">
         <div
           className={css({
-            display: 'grid',
-            gridTemplateColumns: 'repeat(4, 1fr)',
-            gap: 'var(--epods--space-inset-m2)',
+            display: 'flex',
           })}
         >
           <Checkbox checked={checkboxes.first} onChange={handleCheckboxChange('first')}>

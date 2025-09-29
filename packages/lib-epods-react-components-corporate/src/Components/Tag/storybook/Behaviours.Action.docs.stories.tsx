@@ -10,7 +10,7 @@ export default {
 
 const label = 'This is a tag';
 
-export const Actions = () => {
+const Actions = () => {
   const [showTag, setShowTag] = React.useState(true);
   return (
     <div>
@@ -26,3 +26,5 @@ export const Actions = () => {
     </div>
   );
 };
+
+export { Actions };

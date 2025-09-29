@@ -11,31 +11,21 @@ on:
         description: 'Node version'
         required: true
         default: '20'
-      publish_components:
+      package:
+        description: 'Choose the package for release publishing'
+        type: choice
         required: true
-        default: false
-        type: boolean
-        description: 'Publish components to GAR'
-      publish_corporate:
-        required: true
-        default: false
-        type: boolean
-        description: 'Publish corporate components to GAR'
-      publish_editor:
-        required: true
-        default: false
-        type: boolean
-        description: 'Publish editor to GAR'
-      publish_icons:
-        required: true
-        default: false
-        type: boolean
-        description: 'Publish iconography to GAR'
-      publish_patterns:
-        required: true
-        default: false
-        type: boolean
-        description: 'Publish product patterns to GAR'
+        default: 'epods-react-components'
+        options:
+          - 'epods-react-components'
+          - 'epods-react-components-corporate'
+          - 'epods-ckeditor-build'
+          - 'epods-ckeditor-component'
+          - 'epods-product-patterns'
+          - 'epods-svg-icons'
+      suffix:
+        description: 'Package name suffix (major version)'
+        default: '4'
 
 jobs:
   build:
@@ -46,8 +36,11 @@ jobs:
       actions: 'read'
     env:
       buildTool: npm
+      PACKAGE: ${{ inputs.package }}
+      VERSION: ${{ inputs.suffix }}
+
     steps:
-      - uses: actions/create-github-app-token@v1
+      - uses: actions/create-github-app-token@v2
         id: app-token
         with:
           app-id: ${{ vars.RELEASE_APPID }}
@@ -56,34 +49,86 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
         with:
-          fetch-depth: 0 # pulls all history and tags for Lerna to detect which packages changed
+          fetch-depth: 0
           token: ${{ steps.app-token.outputs.token }}
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4 # docs https://pnpm.io/continuous-integration#github-actions
 
       - name: Use Node.js ${{ inputs.node_version || env.NODE_VERSION }}
         uses: actions/setup-node@v4
         with:
           node-version: ${{ inputs.node_version || env.NODE_VERSION }}
+          cache: 'pnpm'
 
       # Checks-out EPO github actions library. PAT secret is a token which provides access to epo-cbdp/gh-actions repo. Contact TDA to add it to your organization
       - name: Private EPO actions checkout
         uses: actions/checkout@v4
         with:
           repository: platform/gh-actions
-          ref: v2.2
+          ref: v2.3
           path: ./.github/epo
 
-      - name: Build, Test and Publish Components
-        uses: ./.github/epo/composite/build
-        with:
-          build-config: |
-            dir: "."
-            buildCmds: "npm i npx && git stash && npm run install-all-ci && npm run build-prod && npm run test && npm run lerna-publish"
-          build-tool: ${{env.buildTool}}
+      # change workspace dependencies in all package.json files to install correct versions in built DS npm packages
+      - name: Change workspace:^X.Y.Z to npm:<PACKAGE>-v<MAJOR>@^X.Y.Z
+        run: |
+          set -e
+          for target_json in packages/*/package.json; do
+            # skip if no file
+            [ -f "$target_json" ] || continue
 
-      - name: Build, Test and Publish Corporate Components
-        uses: ./.github/epo/composite/build
-        with:
-          build-config: |
-            dir: "."
-            buildCmds: "npm i npx && git stash && npm run install-all-ci && npm run lib-react-ui-corporate:test && npm run lib-react-ui-corporate:build-prod && npm run lerna-publish"
-          build-tool: ${{env.buildTool}}
+            TMP_JSON="${target_json}.tmp"
+
+            jq '
+              def rewrite(deps):
+                if deps == null or deps == false then null else
+                  with_entries(
+                    if (.value != null and (.value | type == "string") and (.value | test("^workspace:\\^\\d+\\.\\d+\\.\\d+$"))) then
+                      (.value | capture("^workspace:\\^(?<major>\\d+)\\.(?<minor>\\d+)\\.(?<patch>\\d+)$")) as $v |
+
+                      # VALUE WITH ADDING -v4 SUFFIX
+                      .value = "npm:\(.key)-v\($v.major)@^\($v.major).\($v.minor).\($v.patch)"
+                    else
+                      .
+                    end
+                  )
+                end;
+
+              .dependencies |= (rewrite(.) // empty) 
+              | if (.dependencies == {}) then del(.dependencies) else . end
+              | .devDependencies |= (rewrite(.) // empty)
+              | if (.devDependencies == {}) then del(.devDependencies) else . end
+
+            ' "$target_json" > "$TMP_JSON"
+            
+            cat "$TMP_JSON"
+            mv "$TMP_JSON" "$target_json"
+          done
+
+      - name: Install dependencies
+        run: pnpm install --no-frozen-lockfile
+
+      - name: Set env variables
+        id: vars
+        run: |
+          PUBLISH_NAME="@epo/${{ env.PACKAGE }}-v${{ env.VERSION }}"
+          echo "PUBLISH_NAME=$PUBLISH_NAME" >> $GITHUB_ENV
+
+      - name: Update package name of @epo/${{ env.PACKAGE }}
+        id: package_update
+        run: |
+          PACKAGE_JSON="packages/lib-${{ env.PACKAGE }}/package.json"
+          jq --arg name "$PUBLISH_NAME" \
+          '.name = $name' \
+          "$PACKAGE_JSON" > temp.json && mv temp.json "$PACKAGE_JSON"
+      
+      - name: Log @epo/${{ env.PACKAGE }} updated package details
+        run: |
+          cat "packages/lib-${{ env.PACKAGE }}/package.json"
+
+      - name: Build and publish @epo/${{ env.PACKAGE }}
+        run: |
+          if [ "${{ env.PACKAGE }}" = "epods-ckeditor-component" ]; then
+            pnpm --filter @epo/epods-ckeditor-build run build-prod
+          fi
+          pnpm publish --filter "$PUBLISH_NAME" --no-git-checks

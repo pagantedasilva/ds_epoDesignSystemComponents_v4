@@ -36,7 +36,7 @@ exports[`WebAppsNavigation component is rendered 1`] = `
                 class=""
               >
                 <div
-                  class=" position-relative "
+                  class="position-relative  "
                 >
                   <i
                     aria-hidden="false"
@@ -54,11 +54,8 @@ exports[`WebAppsNavigation component is rendered 1`] = `
                 class="d-flex align-items-center"
               >
                 <span
-                  borderradius="4px"
-                  borderstyle="none"
-                  class=""
+                  class=" border-0 "
                   data-epo="epo-badge-40x"
-                  font-weight="semibold"
                   textcolor="var(--epods--color-corporate-neutral-white)"
                 >
                   32
@@ -135,7 +132,7 @@ exports[`WebAppsNavigation component is rendered 1`] = `
                 class=""
               >
                 <div
-                  class=" position-relative "
+                  class="position-relative  "
                 >
                   <i
                     aria-hidden="false"
@@ -153,11 +150,8 @@ exports[`WebAppsNavigation component is rendered 1`] = `
                 class="d-flex align-items-center"
               >
                 <span
-                  borderradius="4px"
-                  borderstyle="none"
-                  class=""
+                  class=" border-0 "
                   data-epo="epo-badge-40x"
-                  font-weight="semibold"
                   textcolor="var(--epods--color-corporate-neutral-white)"
                 >
                   4

@@ -49,7 +49,6 @@ export const CustomContent = () => {
           <div>Changes apply to this drawer</div>
           <FormControl
             caption="Optional help text"
-            error={() => {}}
             positive={true}
             disabled={false}
             warning={false}
@@ -140,7 +139,6 @@ export const CustomContent = () => {
           <div>Changes apply to this drawer</div>
           <FormControl
             caption="Optional help text"
-            error={() => {}}
             positive={true}
             disabled={false}
             warning={false}
@@ -196,7 +194,6 @@ export const CustomContent = () => {
           <div>Changes apply to this drawer</div>
           <FormControl
             caption="Optional help text"
-            error={() => {}}
             positive={true}
             disabled={false}
             warning={false}
@@ -309,7 +306,6 @@ export const CustomContent = () => {
               <Button iconBefore="more_vert" size="default" aria-label="Edit" theme="tertiary-phantom" />
             }
             onClick={(selectedItem) => {
-              alert('element Clicked');
               console.log('selectedItem', selectedItem);
             }}
           />
@@ -324,7 +320,6 @@ export const CustomContent = () => {
               <Button iconBefore="more_vert" size="default" aria-label="Edit" theme="tertiary-phantom" />
             }
             onClick={(selectedItem) => {
-              alert('element Clicked');
               console.log('selectedItem', selectedItem);
             }}
             floatingOverrides={{
@@ -342,7 +337,6 @@ export const CustomContent = () => {
               <Button iconBefore="more_vert" size="default" aria-label="Edit" theme="tertiary-phantom" />
             }
             onClick={(selectedItem) => {
-              alert('element Clicked');
               console.log('selectedItem', selectedItem);
             }}
           />
@@ -357,7 +351,6 @@ export const CustomContent = () => {
               <Button iconBefore="more_vert" size="default" aria-label="Edit" theme="tertiary-phantom" />
             }
             onClick={(selectedItem) => {
-              alert('element Clicked');
               console.log('selectedItem', selectedItem);
             }}
             callToClose={closeEvent}

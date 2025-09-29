@@ -5,7 +5,7 @@ import { rootStyles } from './styles';
 import { InputProps } from './types';
 
 export const overrides = (props: InputProps) => {
-  const { disableFocusRing, error, positive } = props;
+  const { error, positive, disableFocusRing } = props;
 
   const visibilityIcon: (visibility: boolean) => JSX.Element = (visibility) => {
     return (
@@ -19,9 +19,17 @@ export const overrides = (props: InputProps) => {
 
   return {
     Root: {
-      style: ({ $isFocused, $disabled }: any) => {
-        return { ...rootStyles({ $isFocused, $disabled, error, positive, disableFocusRing }) };
+      style: ({ $disabled, $isFocused }) => {
+        return { ...rootStyles({ $disabled, $isFocused, error, positive, disableFocusRing }) };
       },
+    },
+    Input: {
+      style: ({ $disabled }) => ({
+        cursor: $disabled ? 'not-allowed' : undefined,
+        ':-webkit-autofill': {
+          boxShadow: '0 0 0px 1000px var(--epods--input-fill-autofilled) inset !important',
+        },
+      }),
     },
     MaskToggleShowIcon: {
       component: () => visibilityIcon(true),

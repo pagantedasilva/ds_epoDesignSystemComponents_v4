@@ -1,4 +1,5 @@
 import { MIcon } from '@epo/epods-react-components/lib/Components/Icon';
+import { SelectOverrides } from 'baseui/select/types';
 import React from 'react';
 import {
   containerStyles,
@@ -12,8 +13,10 @@ import {
   secondaryStyles,
   mainStyles,
 } from './styles';
+import meta from '../../meta-data.json';
+import { focusRingInset } from '../../../src/Themes/base/focusRing';
 
-export const overrides = (variant, insetFocus) => {
+export const overrides = (variant, insetFocus, placement, customContainerStyles, isCommon): SelectOverrides => {
   const selectedVariantStyles = variant === 'secondary' ? secondaryStyles : mainStyles;
 
   return {
@@ -24,10 +27,12 @@ export const overrides = (variant, insetFocus) => {
       },
     },
     ControlContainer: {
-      style: {
+      style: ({ $isFocused, $isOpen }) => ({
         ...containerStyles(insetFocus),
         ...selectedVariantStyles.container,
-      },
+        ...customContainerStyles,
+        ...($isFocused && !$isOpen && focusRingInset),
+      }),
     },
     SingleValue: {
       style: {
@@ -51,10 +56,15 @@ export const overrides = (variant, insetFocus) => {
     },
     Popover: {
       props: {
+        placement,
+        ignoreBoundary: true,
         overrides: {
           Body: {
+            props: {
+              'data-epo': `epo-dropdown-${meta.version}`,
+            },
             style: {
-              ...popoverBodyStyles,
+              ...popoverBodyStyles(isCommon),
               ...selectedVariantStyles.popoverBody,
             },
           },
@@ -69,14 +79,23 @@ export const overrides = (variant, insetFocus) => {
     },
     Dropdown: {
       style: {
-        ...dropdownContainerStyles,
+        ...dropdownContainerStyles(isCommon),
         ...selectedVariantStyles.dropdownContainer,
       },
     },
-    DropdownListItem: {
+    DropdownContainer: {
       style: {
-        ...dropdownListItemStyles,
-        ...selectedVariantStyles.dropdownListItem,
+        width: 'inherit',
+      },
+    },
+    DropdownListItem: {
+      style: ({ $isHighlighted, children }) => {
+        const { props } = children;
+        const isSelected = props.children.props.$selected;
+        return {
+          ...dropdownListItemStyles($isHighlighted, isSelected, isCommon),
+          ...selectedVariantStyles.dropdownListItem,
+        };
       },
     },
   };

@@ -3,7 +3,7 @@ import { styled } from '../../Themes';
 import { Theme } from '../../Themes/themeProvider/ThemeProvider';
 import { borderRadius } from '../../Utilities/utils/Theming';
 import { IDummyProps, TSize } from './types';
-import { StyleObject } from 'styletron-standard';
+import { StyleObject } from 'styletron-react';
 
 const LinkFontSizes: { [key: string]: string } = {
   default: 'var(--epods--link-default-font-size)',
@@ -113,7 +113,7 @@ export const StyledLink = styled<'a', IDummyProps, typeof Theme>('a', ({ disable
 }));
 
 /** Icons */
-export const iconStyles = ({ disabled, size = 'default' }: IDummyProps, propsStyles?: StyleObject) => ({
+export const iconStyles = ({ disabled, size = 'default' }: IDummyProps, propsStyles?: StyleObject): StyleObject => ({
   fontSize: getFontSize(size),
   fontWeight: 'normal',
   lineHeight: getLineHeight(size),

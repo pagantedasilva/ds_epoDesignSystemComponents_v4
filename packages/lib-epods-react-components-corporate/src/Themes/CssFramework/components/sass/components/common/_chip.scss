@@ -1,9 +1,36 @@
-/* Badge */
-[epo-theme='corporate'] [data-epo='epo-badge-#{$version}'],
-[epo-theme='corporate'] ::part(epo-badge-#{$version}) {
-	--epods--badge-default-min-width: 24px;
-	--epods--badge-default-height: 24px;
-	--epods--badge-default-line-height: var(--epods--line-height-base-p);
-	--epods--badge-default-font-size: var(--epods--font-size-p);
-	--epods--badge-default-paddingX: 10px;
+/* Tag */
+[epo-theme='corporate'] [data-epo='epo-tag-#{$version}'],
+[epo-theme='corporate'] ::part(epo-tag-#{$version}) {
+  //line height
+  --epods--tag-tiny-line-height: 16px;
+  --epods--tag-small-line-height: var(--epods--line-height-small);
+  //tag sizes
+  --epods--tag-size-tiny: var(--epods--icon-x-small);
+  --epods--tag-size-small: var(--epods--icon-small);
+  --epods--tag-size-medium: var(--epods--icon-large-2);
+
+  //tag paddings sizes
+  --epods--tag-padding-tiny: 0px 4px;
+  --epods--tag-padding-small: 0px 2px;
+  --epods--tag-padding-medium: 0px 8px;
+
+  //border border-radius
+  --epods--tag-border-radius: 50px;
+  --epods--tag-action-border-radius: 50%;
+
+  //font size
+  --epods--tag-font-small: var(--epods--font-size-small);
+  --epods--tag-font-tiny: var(--epods--font-size-tiny);
+
+  //text overflow
+  --epods--tag-content-overflow: hidden;
+  --epods--tag-content-text-overflow: ellipsis;
+
+  //other
+  --epods--tag-margin-right: var(--epods--space-inset-xs2);
+  --epods--tag-action-background-color: transparent;
+  --epods--tag-action-padding: 0px;
+  --epods--tag-action-margin: 0px;
+  --epods--tag-action-size: var(--epods--tag-action-size);
+  --epods--tag-content-max-width: 180px;
 }

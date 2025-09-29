@@ -1,4 +1,4 @@
-import { StyleObject } from 'styletron-standard';
+import { StyleObject } from 'styletron-react';
 import { borderColor, borderRadius, marginSize, paddingSize } from '../../Utilities/utils/Theming';
 
 export const snackbarBaseStyles: StyleObject = {

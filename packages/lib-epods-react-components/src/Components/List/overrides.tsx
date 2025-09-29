@@ -2,7 +2,7 @@ import React from 'react';
 import { ListItemStyle } from './styles';
 import { useStyletron } from '../../Themes';
 import { Checkbox } from '../Checkbox';
-import { StatefulMenu } from 'baseui/menu';
+import { MenuOverrides, StatefulMenu } from 'baseui/menu';
 import { IDummyProps, TItem } from './types';
 import { MIcon, NoIcon } from '../Icon';
 import meta from '../../meta-data.json';
@@ -282,7 +282,7 @@ const ListItem = ({ $selected, $isHighlighted, $disabled, size, isCustom, childr
   );
 };
 
-export const overrides = (props: IDummyProps) => {
+export const overrides = (props: IDummyProps): MenuOverrides => {
   const {
     styleListContainer = {
       width: '300px',

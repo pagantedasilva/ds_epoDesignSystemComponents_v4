@@ -14,6 +14,7 @@ import image from '@rollup/plugin-image';
 
 const externalPlugin = require('@yelo/rollup-node-external');
 const clear = require('rollup-plugin-clear');
+
 const distFolder = 'lib';
 
 function createCSS(path, item, cls = false) {
@@ -61,7 +62,6 @@ export default [
       },
     ],
     external: [externalPlugin(), ..._externals], // comented for UMD
-    preserveModules: true, // Important if we want to code split  // comented for UMD
     plugins: [
       peerDepsExternal(),
       postcss({

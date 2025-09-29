@@ -16,13 +16,22 @@ exports[`Breadcrumbs Component Tests has snapshot render successfully 1`] = `
         class=""
       >
         <a
-          class=" undefined "
+          class="  "
           data-epo="epo-link-40x"
           href="#"
           label="Home"
           part="epo-link-40x"
         >
-          Home
+          <span
+            class=""
+          >
+            <span
+              class="undefined "
+              id="1__anchor"
+            >
+              Home
+            </span>
+          </span>
         </a>
         <div
           class=""

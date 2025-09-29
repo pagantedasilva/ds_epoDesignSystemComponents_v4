@@ -1,0 +1,32 @@
+export const barrel = {
+  input: [
+    'src/index.ts',
+    'src/Themes/index.tsx',
+    'src/Components/Accordion/index.tsx',
+    'src/Components/Avatar/index.tsx',
+    'src/Components/Badge/index.tsx',
+    'src/Components/Breadcrumbs/index.tsx',
+    'src/Components/Button/index.tsx',
+    'src/Components/Checkbox/index.tsx',
+    'src/Components/Chip/index.tsx',
+    'src/Components/CorporateHeader/index.tsx',
+    'src/Components/DropdownButton/index.tsx',
+    'src/Components/DropdownSelector/index.tsx',
+    'src/Components/Filter/index.tsx',
+    'src/Components/Footer/index.tsx',
+    'src/Components/FormControl/index.tsx',
+    'src/Components/IconButton/index.tsx',
+    'src/Components/Input/index.tsx',
+    'src/Components/Link/index.tsx',
+    'src/Components/MegaMenu/index.tsx',
+    'src/Components/ModalDialog/index.tsx',
+    'src/Components/Notification/index.tsx',
+    'src/Components/Paginator/index.tsx',
+    'src/Components/Panel/index.tsx',
+    'src/Components/Popover/index.tsx',
+    'src/Components/Radio/index.tsx',
+    'src/Components/Radio-group/index.tsx',
+    'src/Components/SearchField/index.tsx',
+    'src/Components/Tooltip/index.tsx'
+  ]
+};
