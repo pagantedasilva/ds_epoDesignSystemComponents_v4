@@ -1,7 +1,7 @@
 {
   "name": "@epo/epods-ckeditor-build",
   "description": "A custom CKEditor 5 build made by the CKEditor 5 online builder.",
-  "version": "4.0.0",
+  "version": "4.1.0",
   "license": "SEE LICENSE IN LICENSE.md",
   "private": false,
   "main": "dist/index.js",
@@ -48,7 +48,8 @@
     "@ckeditor/ckeditor5-watchdog": "36.0.1",
     "@ckeditor/ckeditor5-word-count": "36.0.1",
     "@ckeditor/ckeditor5-ui": "36.0.1",
-    "@epo/epods-react-components": "workspace:^4.0.0"
+    "@epo/epods-react-components": "workspace:^4.0.0",
+    "@webspellchecker/wproofreader-ckeditor5": "^2.3.1"
   },
   "devDependencies": {
     "css-loader": "6.8.1",

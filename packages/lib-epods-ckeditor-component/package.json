@@ -1,6 +1,6 @@
 {
   "name": "@epo/epods-ckeditor-component",
-  "version": "4.0.2",
+  "version": "4.1.0",
   "description": "",
   "private": false,
   "main": "lib/index.js",
@@ -18,8 +18,8 @@
     "prepublishOnly": "npm run build-prod"
   },
   "dependencies": {
-    "@epo/epods-ckeditor-build": "workspace:^4.0.0",
-    "@epo/epods-react-components": "workspace:^4.0.0"
+    "@epo/epods-ckeditor-build": "workspace:^4.1.0",
+    "@epo/epods-react-components": "workspace:^4.1.0"
   },
   "peerDependencies": {
     "react": ">= 16.8.0 < 19",

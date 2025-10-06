@@ -5,7 +5,18 @@ const cssFolder = path.join(__dirname, '../node_modules/@epo/epods-react-compone
 const outputFolder = path.join(__dirname, '../scripts/lib');
 const outputFile = path.join(outputFolder, 'ds-css.js');
 
-const reactComponentCSS = new Set(['base-host.min', 'components.min', 'utilities.min']);
+const reactComponentCSS = new Set([
+  'color-palette.min',
+  'fontface-epoicons.min',
+  'reset.min',
+  'sizing.min',
+  'theme-light.min',
+  'typography.min',
+  'iconography.min',
+  'utilities.min',
+  'components-baseui.min',
+  'fontface-neutral-b64.min',
+]);
 
 // Function to replace sequences that might be misinterpreted as octal with Unicode escape sequences
 function replacePotentialOctal(str) {

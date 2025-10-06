@@ -17,6 +17,7 @@ Please update your package.json accordingly.
 ## 4.4.0 (2025-09-22)
 
 ### Feat Changes
+
 - **Floating UI** ([#348](https://git.epo.org/design-system/ds_epoDesignSystemComponents_v4/commit/8f62270ee810bb06e5365849dbfc72d9a74782b8)):
   - transfered Floating UI improvements from DS v3 (v3 PR [#88](https://git.epo.org/design-system/ds_epoDesignSystemComponents/pull/88));
   - adjusted closing logic; now the menu closes if we click on item with no sub-items in the `FloatingDropdownMenu` component;
@@ -28,6 +29,7 @@ Please update your package.json accordingly.
 - **Application number**: fixed invalid semantics for phase and language ([#307](https://git.epo.org/design-system/ds_epoDesignSystemComponents_v4/commit/ef26c855e77c96b385ac4b7d940ab170f1fea95e), similar change in v3 PR: [#77](https://git.epo.org/design-system/ds_epoDesignSystemComponents/pull/77)).
 
 - **FloatingUI**:
+
   - added `overrides` prop to the `FloatingDropdownMenu` to be able to override parts of the Floating UI ([#347](https://git.epo.org/design-system/ds_epoDesignSystemComponents_v4/commit/5ffc6474cf4cf299c01610cf0145ec0ecec2fc6d));
   - modified the styles overrides; now some styles accept object and the callback function with `item` parameter ([#347](https://git.epo.org/design-system/ds_epoDesignSystemComponents_v4/commit/5ffc6474cf4cf299c01610cf0145ec0ecec2fc6d));
   - updated `buttonComponent` prop to accept a callback function for the `FloatingDropdownMenu` component ([#361](https://git.epo.org/design-system/ds_epoDesignSystemComponents_v4/commit/33d5453c51fc47ea7c5af369d6b7714c68b76232));

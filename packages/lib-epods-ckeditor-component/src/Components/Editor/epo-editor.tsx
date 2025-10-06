@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
+import { applyStyles } from './utils/helpers';
 
 import doc from './lib/ckeditor';
 
@@ -53,6 +54,37 @@ export const EPOEditor = ({
       contentWindow?.themeChange(isDarkTheme, iframe.current);
     }
   }, [iframe?.current?.contentWindow, isDarkTheme]);
+
+  //this hook is aim to limit height of plugins dropdowns not bigger than height of editor itseft
+  useEffect(() => {
+    const contentWindow: any = iframe?.current?.contentWindow;
+
+    if (!contentWindow?.document.getElementById(EDITOR_ID)) return;
+
+    const document = contentWindow.document;
+
+    const dropdowns = document.querySelectorAll('.ck-dropdown__panel');
+    dropdowns.forEach((el: HTMLElement) => {
+      const htmlEl = el as HTMLElement;
+      htmlEl.style.maxHeight = minHeight;
+      htmlEl.style.overflow = 'auto';
+    });
+
+    const toolbar = document.querySelector('.ck-toolbar');
+
+    if (!toolbar) return;
+
+    const observer = new MutationObserver(() => {
+      applyStyles(document, dropdowns, minHeight);
+    });
+
+    observer.observe(toolbar, {
+      childList: true,
+      subtree: true,
+    });
+
+    return () => observer.disconnect();
+  }, [iframe?.current?.contentWindow, minHeight]);
 
   useEffect(() => {
     const contentWindow: any = iframe?.current?.contentWindow;

@@ -71,9 +71,11 @@ import TodoList from '@ckeditor/ckeditor5-list/src/todolist';
 import Underline from '@ckeditor/ckeditor5-basic-styles/src/underline.js';
 import WordCount from '@ckeditor/ckeditor5-word-count/src/wordcount.js';
 import EditorWatchdog from '@ckeditor/ckeditor5-watchdog/src/editorwatchdog.js';
+import WProofreader from '@webspellchecker/wproofreader-ckeditor5/src/wproofreader';
 
 // CUSTOM PLUGINS
 import StandardClauses from './Plugins/StandardClauses/standardclauses.js';
+import RemoveLangAttributePlugin from './Plugins/RemoveLangAttributePlugin/removeLangAttributePlugin';
 
 class Editor extends ClassicEditor {}
 
@@ -152,6 +154,8 @@ Editor.builtinPlugins = [
   Underline,
   WordCount,
   StandardClauses,
+  WProofreader,
+  RemoveLangAttributePlugin,
 ];
 
 // Editor configuration.
@@ -177,12 +181,37 @@ Editor.defaultConfig = {
     shouldNotGroupWhenFull: false,
   },
   language: 'en-gb',
+  fontFamily: {
+    options: [
+      'default',
+      'Arial, Helvetica, sans-serif',
+      'Courier New, Courier, monospace',
+      'Georgia, serif',
+      'Lucida Sans Unicode, Lucida Grande, sans-serif',
+      'Tahoma, Geneva, sans-serif',
+      'Times New Roman, Times, serif',
+      'Trebuchet MS, Helvetica, sans-serif',
+      'Verdana, Geneva, sans-serif',
+    ],
+    supportAllValues: true,
+  },
+  fontSize: {
+    options: [9, 11, 13, 'default', 17, 19, 21],
+    supportAllValues: true,
+  },
   list: {
     properties: {
       styles: false,
       startIndex: false,
       reversed: false,
     },
+  },
+  wproofreader: {
+    serviceProtocol: 'https',
+    serviceHost: 'localhost',
+    servicePort: '443',
+    servicePath: 'virtual_directory/api/',
+    srcUrl: 'https://host_name/virtual_directory/wscbundle/wscbundle.js',
   },
 };
 

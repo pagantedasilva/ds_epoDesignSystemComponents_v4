@@ -54,7 +54,7 @@ jobs:
         with:
           build-config: |
             dir: "."
-            buildCmds: NODE_OPTIONS="--max-old-space-size=8192" pnpm install && pnpm --filter @epo/* run build-prod && pnpm run lib-react-ui:build-storybook && pnpm run lib-react-ui-corporate:build-storybook 
+            buildCmds: NODE_OPTIONS="--max-old-space-size=8192" pnpm install --no-frozen-lockfile && pnpm --filter @epo/* run build-prod && pnpm run lib-react-ui:build-storybook && pnpm run lib-react-ui-corporate:build-storybook 
           build-tool: npm
       
       - name: Deploy corporate preview
