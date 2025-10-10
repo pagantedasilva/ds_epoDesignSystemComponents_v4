@@ -45,7 +45,7 @@
     "pretty": "prettier --write \"./**/*.{js,jsx,mjs,cjs,ts,tsx,json,html}\"",
     "server": "http-server ./packages/lib-epods-react-components/.out",
     "storybook-new": "storybook dev -p 6006",
-    "test-all": "pnpm --filter @epo/* --aggregate-output run test",
+    "test-all": "pnpm --filter @epo/* --aggregate-output --reporter=default --loglevel=debug --workspace-concurrency=1 run test",
     "test:snapshot": "pnpm --filter @epo/* --aggregate-output run test:snapshot",
     "fix": "stylelint ./**/*.scss --fix",
     "changeset:add": "pnpm changeset",
