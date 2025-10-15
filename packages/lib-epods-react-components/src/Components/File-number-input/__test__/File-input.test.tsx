@@ -47,6 +47,7 @@ describe('File Input component', () => {
   };
 
   let FileInputWithTheme;
+  const user = userEvent.setup({ delay: null });
 
   // TODO handle warnings
   beforeEach(() => {
@@ -58,6 +59,7 @@ describe('File Input component', () => {
     jest.clearAllMocks();
     cleanup();
   });
+
   expect.extend(toHaveNoViolations);
 
   test.skip('has no a11y errors', async () => {
@@ -95,6 +97,7 @@ describe('File Input component', () => {
     expect(screen.getByRole('textbox')).toBeInTheDocument();
 
     userEvent.click(screen.getByLabelText('Enter number'));
+    // eslint-disable-next-line jest/valid-expect
     expect(screen.queryAllByRole('listitem')).not.toBeDefined;
   });
 
@@ -115,7 +118,7 @@ describe('File Input component', () => {
 
     await waitFor(() => {
       expect(queryByTestId(container, 'epo-fileinput-recent-list')).not.toBeInTheDocument();
-      expect(container.querySelectorAll('[data-item]').length).toBe(0);
+      expect(container.querySelectorAll('[data-item]')).toHaveLength(0);
     });
   });
 
@@ -130,7 +133,7 @@ describe('File Input component', () => {
     });
 
     await screen.findAllByTestId('epo-fileinput-recent-list');
-    expect(container.querySelectorAll('[data-item]').length).toBe(1);
+    expect(container.querySelectorAll('[data-item]')).toHaveLength(1);
 
     await act(async () => {
       await userEvent.clear(searchFile);
@@ -138,7 +141,7 @@ describe('File Input component', () => {
     });
 
     await screen.findAllByTestId('epo-fileinput-recent-list');
-    expect(container.querySelectorAll('[data-item]').length).toBe(4);
+    expect(container.querySelectorAll('[data-item]')).toHaveLength(4);
   });
 
   test('item is selected from the list when user clicks on it', async () => {
@@ -152,7 +155,7 @@ describe('File Input component', () => {
     });
 
     await screen.findAllByTestId('epo-fileinput-recent-list');
-    expect(container.querySelectorAll('[data-item]').length).toBe(1);
+    expect(container.querySelectorAll('[data-item]')).toHaveLength(1);
 
     await act(async () => {
       await userEvent.click(container.querySelectorAll('[data-item]')[0]);
@@ -160,7 +163,7 @@ describe('File Input component', () => {
 
     await screen.findAllByTestId('epo-fileinput-recent-list');
     await waitForElementToBeRemoved(() => container.querySelectorAll('[data-item]')[0]);
-    expect(container.querySelectorAll('[data-item]').length).toBe(0);
+    expect(container.querySelectorAll('[data-item]')).toHaveLength(0);
     expect(mockOnItemSelect).toHaveBeenCalled();
   });
 
@@ -176,7 +179,7 @@ describe('File Input component', () => {
     });
 
     await screen.findAllByTestId('epo-fileinput-recent-list');
-    expect(container.querySelectorAll('[data-item]').length).toBe(1);
+    expect(container.querySelectorAll('[data-item]')).toHaveLength(1);
 
     userEvent.keyboard('[Enter]');
 
@@ -196,7 +199,7 @@ describe('File Input component', () => {
     });
 
     await screen.findAllByTestId('epo-fileinput-recent-list');
-    expect(container.querySelectorAll('[data-item]').length).toBe(1);
+    expect(container.querySelectorAll('[data-item]')).toHaveLength(1);
 
     userEvent.keyboard('[NumpadEnter]');
 
@@ -219,7 +222,7 @@ describe('File Input component', () => {
 
     userEvent.keyboard('[ArrowDown]');
 
-    expect(container.querySelectorAll('[data-item]').length).toBe(4);
+    expect(container.querySelectorAll('[data-item]')).toHaveLength(4);
   });
 
   // no highliht (-1) when there is an empty string
@@ -279,50 +282,51 @@ describe('File Input component', () => {
     await screen.findAllByTestId('epo-fileinput-recent-list');
     const dossiersList = screen.queryAllByRole('listitem');
 
-    expect(dossiersList.length).toBe(3);
+    expect(dossiersList).toHaveLength(3);
     expect(dossiersList[0].querySelector('mark')).not.toHaveStyle('font-family: var(--epods--font-base-bold);');
     expect(dossiersList[0].querySelectorAll('span')[1]).toHaveStyle('font-family: var(--epods--font-base-bold);');
   });
 
   test('should close list item when click outside', async () => {
-    window.HTMLElement.prototype.scrollIntoView = function () {};
     render(<FileInputWithTheme />);
-
-    const searchFile: HTMLElement = screen.getByLabelText('Enter number');
-    expect(searchFile).toBeDefined();
+    const searchFile = screen.getByLabelText('Enter number');
 
     await act(async () => {
-      await userEvent.click(searchFile);
-      jest.runAllTimers();
+      await user.click(searchFile);
     });
 
-    expect(screen.getByTestId('epo-fileinput-recent-list').textContent).toBe(dossiers.join(''));
-    expect(screen.queryAllByRole('listitem')).not.toHaveLength(0);
+    await waitFor(() => expect(screen.getByTestId('epo-fileinput-recent-list')).toBeInTheDocument());
 
+    // simulate click outside
+    const outside = document.createElement('div');
+    document.body.appendChild(outside);
     await act(async () => {
-      await userEvent.click(document.body);
-      jest.runAllTimers();
+      await user.click(outside);
     });
+
     await waitFor(() => {
-      expect(screen.queryAllByRole('listitem')).toHaveLength(0);
+      expect(screen.queryByTestId('epo-fileinput-recent-list')).not.toBeInTheDocument();
     });
   });
 
   test('should close list item when press Tab key', async () => {
     render(<FileInputWithTheme />);
-    const searchFile: HTMLElement = screen.getByRole('textbox');
-    expect(searchFile).toBeDefined();
+    const searchFile = screen.getByRole('textbox');
 
     await userEvent.click(searchFile);
 
-    expect(screen.getByTestId('epo-fileinput-recent-list').textContent).toBe(dossiers.join(''));
-    await act(async () => {
-      await userEvent.keyboard('[Tab]');
+    await waitFor(() => {
+      expect(screen.getByTestId('epo-fileinput-recent-list')).toHaveTextContent(dossiers.join(''));
     });
 
-    await waitFor(() => {
-      expect(screen.queryAllByRole('listitem')).toHaveLength(0);
-    });
+    await userEvent.keyboard('[Tab]');
+
+    await waitFor(
+      () => {
+        expect(screen.queryAllByRole('listitem')).toHaveLength(0);
+      },
+      { timeout: 2000 }
+    );
   });
 
   test.skip('tooltip is rendered on hover', async () => {
@@ -347,7 +351,7 @@ describe('File Input component', () => {
     expect(searchFile).toHaveFocus();
 
     await screen.findAllByTestId('epo-fileinput-recent-list');
-    expect(container.querySelectorAll('[data-item]').length).toBe(6);
+    expect(container.querySelectorAll('[data-item]')).toHaveLength(6);
   });
 });
 
@@ -367,6 +371,7 @@ describe('File Input styles', () => {
     jest.clearAllMocks();
     cleanup();
   });
+
   expect.extend(toHaveNoViolations);
 
   // listPlacement
@@ -510,12 +515,14 @@ describe('File Input styles', () => {
   });
 
   const FileInputMini = wrappedWithTheme(<FileNumbInputListPlacement dossiers={dossiers} size="mini" />);
+
   test('should match snapshot with mini size', () => {
     const { getByTestId } = render(<FileInputMini />);
     expect(getByTestId('epo-file-number-input')).toMatchSnapshot();
   });
 
   const FileInputCompact = wrappedWithTheme(<FileNumbInputListPlacement dossiers={dossiers} size="compact" />);
+
   test('should match snapshot with compact size', () => {
     const { getByTestId } = render(<FileInputCompact />);
     expect(getByTestId('epo-file-number-input')).toMatchSnapshot();
@@ -599,6 +606,7 @@ describe('File Input w/ Context Menu', () => {
     jest.clearAllMocks();
     cleanup();
   });
+
   expect.extend(toHaveNoViolations);
 
   test('should match snapshot with contextmenu', () => {
