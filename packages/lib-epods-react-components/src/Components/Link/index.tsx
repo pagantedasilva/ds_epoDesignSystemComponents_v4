@@ -25,25 +25,6 @@ const _Link: ComponentWithAs<any, LinkProps> = (props) => {
 
   let Component: StyletronComponent<any, any>;
 
-  const renderIcon = (icon: string | React.ReactNode, position: 'before' | 'after') => {
-    if (typeof icon === 'string') {
-      return (
-        <MIcon
-          icon={icon}
-          size={size}
-          className={css({
-            ...(position === 'before' ? iconBeforeStyles(rest) : iconAfterStyles(rest)),
-            ...iconStyles({ ...rest, disabled: rest.disabled }, iconStylesProp),
-          })}
-          aria-hidden="true"
-          focusable={false}
-        />
-      );
-    }
-
-    return icon;
-  };
-
   switch (as) {
     case 'a':
       Component = StyledLink;
@@ -67,9 +48,33 @@ const _Link: ComponentWithAs<any, LinkProps> = (props) => {
       size={size}
       className={`${css(wrapperStyle())} ${props.className}`}
     >
-      {iconBefore && renderIcon(iconBefore, 'before')}
+      {props.iconBefore && typeof props.iconBefore == 'string' && (
+        <MIcon
+          icon={props.iconBefore}
+          size={size}
+          className={css({
+            ...iconBeforeStyles(props),
+            ...iconStyles(props, iconStylesProp),
+          })}
+          aria-hidden="true"
+          focusable={false}
+        />
+      )}
+      {props.iconBefore && typeof props.iconBefore !== 'string' && props.iconBefore}
       {props.children}
-      {iconAfter && renderIcon(iconAfter, 'after')}
+      {props.iconAfter && typeof props.iconAfter === 'string' && (
+        <MIcon
+          icon={props.iconAfter}
+          size={size}
+          className={css({
+            ...iconAfterStyles(props),
+            ...iconStyles({ ...props, disabled: props.disabled }, iconStylesProp),
+          })}
+          aria-hidden="true"
+          focusable={false}
+        />
+      )}
+      {props.iconAfter && typeof props.iconAfter !== 'string' && props.iconAfter}
     </Component>
   );
 };
