@@ -20,7 +20,7 @@ export const _EIAFinalists = () => {
           <Button
             className={`position-absolute mr-m ${css({ right: '0' })}`}
             theme="secondary"
-            aria-label="More options"
+            aria-label="action_name"
             shape="circular"
             size="compact"
             onlyIcon

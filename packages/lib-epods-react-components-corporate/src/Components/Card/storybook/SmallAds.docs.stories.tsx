@@ -26,7 +26,7 @@ export const _SmallAds = () => {
           <Button
             theme="secondary"
             iconAfter="play_arrow"
-            aria-label="Play"
+            aria-label="action_name"
             onlyIcon
             shape="circular"
             size="small"
@@ -34,7 +34,7 @@ export const _SmallAds = () => {
           <Button
             theme="secondary"
             iconAfter="mode_edit"
-            aria-label="Edit"
+            aria-label="action_name"
             onlyIcon
             shape="circular"
             size="small"
@@ -42,7 +42,7 @@ export const _SmallAds = () => {
           <Button
             theme="secondary"
             iconAfter="delete"
-            aria-label="Delete"
+            aria-label="action_name"
             onlyIcon
             shape="circular"
             size="small"

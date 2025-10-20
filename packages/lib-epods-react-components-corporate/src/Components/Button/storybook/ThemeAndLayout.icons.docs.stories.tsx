@@ -25,7 +25,7 @@ export const Icons = () => {
           placement: 'bottomLeft',
         }}
       >
-        <Button className="mr-s" iconBefore="close" aria-label="Close" onlyIcon />
+        <Button className="mr-s" iconBefore="close" aria-label="action_name" onlyIcon />
       </Tooltip>
       <Tooltip
         {...{
@@ -33,7 +33,7 @@ export const Icons = () => {
           placement: 'bottomLeft',
         }}
       >
-        <Button iconAfter="send" aria-label="Close" onlyIcon />
+        <Button iconAfter="send" aria-label="action_name" onlyIcon />
       </Tooltip>
     </div>
   );
