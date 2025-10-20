@@ -32,80 +32,80 @@ const getLineHeight = (size: TSize) => {
  */
 export const linkStyles = ({ disabled, size }: { disabled: boolean; size: TSize }): StyleObject => {
   return {
-    textDecoration: 'var(--epods--link-text-decoration-none)',
+    textDecoration: 'none',
     fontFamily: 'var(--epods--link-font-family)',
-    fontWeight: 'var(--epods--link-font-weight-normal)',
+    fontWeight: 'var(--epods--font-weight)',
     fontSize: getFontSize(size),
     lineHeight: getLineHeight(size),
-    cursor: disabled ? 'var(--epods--cursor-not-allowed)' : 'var(--epods--cursor-pointer)',
-    ...borderRadius('var(--epods--border-radius-none)'),
-    borderTopWidth: 'var(--epods--border-width-none)',
-    borderRightWidth: 'var(--epods--border-width-none)',
+    cursor: disabled ? 'not-allowed' : 'pointer',
+    ...borderRadius('0px'),
+    borderTopWidth: '0px',
+    borderRightWidth: '0px',
     borderBottomWidth: 'var(--epods--link-border-bottom-width)',
-    borderLeftWidth: 'var(--epods--border-width-none)',
-    paddingRight: 'var(--epods--spacing-none)',
-    paddingLeft: 'var(--epods--spacing-none)',
+    borderLeftWidth: '0px',
+    paddingRight: '0',
+    paddingLeft: '0',
     borderBottomStyle: 'solid',
-    borderBottomColor: 'var(--epods--color-transparent)',
-    backgroundColor: 'var(--epods--color-transparent)',
+    borderBottomColor: 'transparent',
+    backgroundColor: 'transparent',
     color: disabled ? 'var(--epods--color-link-text-disabled)' : 'var(--epods--color-link-text)',
     display: 'inline-flex',
     alignItems: 'center',
     ':hover': {
-      borderBottomWidth: 'var(--epods--border-width-xs)',
-      marginBottom: 'var(--epods--margin-border-offset)',
+      borderBottomWidth: '1px',
+      marginBottom: '-1px',
       color: disabled ? 'var(--epods--color-link-text-disabled)' : 'var(--epods--color-link-text-hover)',
-      borderBottomColor: 'var(--epods--color-transparent)',
-      textDecoration: 'var(--epods--link-text-decoration-none)',
+      borderBottomColor: 'unset',
+      textDecoration: 'none',
     },
     ':active': {
       color: disabled ? 'var(--epods--color-link-text-disabled)' : 'var(--epods--color-link-text-active)',
-      textDecoration: 'var(--epods--link-text-decoration-none)',
+      textDecoration: 'none',
     },
     ':visited': {
       color: disabled ? 'var(--epods--color-link-text-disabled)' : 'var(--epods--color-link-text-visited)',
-      textDecoration: 'var(--epods--link-text-decoration-none)',
+      textDecoration: 'none',
     },
     ':focus': focusRing,
   };
 };
 
 export const StyledLink = styled<'a', IDummyProps, typeof Theme>('a', ({ disabled, size = 'default' }) => ({
-  textDecoration: 'var(--epods--link-text-decoration-none)',
+  textDecoration: 'none',
   fontFamily: 'var(--epods--link-font-family)',
   fontSize: getFontSize(size),
-  fontWeight: 'var(--epods--link-font-weight-normal)',
+  fontWeight: 'normal',
   lineHeight: getLineHeight(size),
-  cursor: disabled ? 'var(--epods--cursor-not-allowed)' : 'var(--epods--cursor-pointer)',
+  cursor: disabled ? 'not-allowed' : 'pointer',
   borderBottomWidth: 'var(--epods--link-border-bottom-width)',
   borderBottomStyle: 'solid',
-  borderBottomColor: 'var(--epods--color-transparent)',
+  borderBottomColor: 'transparent',
   color: disabled ? 'var(--epods--color-link-text-disabled)' : 'var(--epods--color-link-text)',
   position: 'relative',
   ':hover': {
     borderBottomWidth: 'var(--epods--link-border-bottom-width)',
     color: disabled ? 'var(--epods--color-link-text-disabled)' : 'var(--epods--color-link-text-hover)',
-    borderBottomColor: 'var(--epods--color-transparent)',
-    textDecoration: 'var(--epods--link-text-decoration-none)',
+    borderBottomColor: 'unset',
+    textDecoration: 'none',
   },
   ':active': {
     color: disabled ? 'var(--epods--color-link-text-disabled)' : 'var(--epods--color-link-text-active)',
-    textDecoration: 'var(--epods--link-text-decoration-none)',
+    textDecoration: 'none',
   },
   ':visited': {
     color: disabled ? 'var(--epods--color-link-text-disabled)' : 'var(--epods--color-link-text-visited)',
-    textDecoration: 'var(--epods--link-text-decoration-none)',
+    textDecoration: 'none',
   },
   ':focus': focusRing,
   '::after': {
     content: '""',
-    position: 'relative',
-    left: 'var(--epods--spacing-none)',
-    right: 'var(--epods--spacing-none)',
-    bottom: 'var(--epods--spacing-none)',
-    height: 'var(--epods--spacing-none)',
+    position: 'absolute',
+    left: '0',
+    right: '0',
+    bottom: '0',
+    height: '0',
     backgroundColor: 'var(--epods--color-bg-primary-active)',
-    opacity: 'var(--epods--opacity-full)',
+    opacity: '1',
   },
   ':hover::after': {
     height: 'var(--epods--link-after-height)',
@@ -115,7 +115,7 @@ export const StyledLink = styled<'a', IDummyProps, typeof Theme>('a', ({ disable
 /** Icons */
 export const iconStyles = ({ disabled, size = 'default' }: IDummyProps, propsStyles?: StyleObject): StyleObject => ({
   fontSize: getFontSize(size),
-  fontWeight: 'var(--epods--link-font-weight-normal)',
+  fontWeight: 'normal',
   lineHeight: getLineHeight(size),
   verticalAlign: 'sub',
   color: disabled ? 'var(--epods--color-link-text-disabled)' : 'var(--epods--color-link-text)',
@@ -136,9 +136,9 @@ export const wrapperStyle = (): StyleObject => {
 };
 
 export const iconBeforeStyles = (props: IDummyProps): StyleObject => {
-  return { marginRight: props.children ? 'var(--epods--link-icon-margin)' : 'var(--epods--spacing-none)' };
+  return { marginRight: props.children ? 'var(--epods--link-icon-margin)' : '0' };
 };
 
 export const iconAfterStyles = (props: IDummyProps): StyleObject => {
-  return { marginLeft: props.children ? 'var(--epods--link-icon-margin)' : 'var(--epods--spacing-none)' };
+  return { marginLeft: props.children ? 'var(--epods--link-icon-margin)' : '0' };
 };

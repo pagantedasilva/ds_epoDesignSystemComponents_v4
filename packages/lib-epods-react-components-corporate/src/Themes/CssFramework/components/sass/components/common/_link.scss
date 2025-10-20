@@ -1,49 +1,32 @@
 /* Link */
 [epo-theme='corporate'] [data-epo='epo-link-#{$version}'],
 [epo-theme='corporate'] ::part(epo-link-#{$version}) {
-  /* TEXT COLORS */
   --epods--link-text: var(--epods--color-link-text);
   --epods--link-visited: var(--epods--color-link-text-visited);
   --epods--link-hover: var(--epods--color-link-text-hover);
   --epods--link-active: var(--epods--color-link-text-active);
   --epods--link-disabled: var(--epods--color-link-text-disabled);
-
-  /* SPACING & SIZING */
   --epods--link-icon-margin: var(--epods--space-inset-xxs);
-  --epods--spacing-none: 0;
-  --epods--margin-border-offset: -1px;
-  --epods--border-width-none: 0;
-  --epods--border-width-xs: 1px;
-
-  /* BORDER & DECORATIONS */
   --epods--link-border-bottom-width: 0;
-  --epods--link-text-decoration-none: none;
-  --epods--link-after-height: 1px;
-  --epods--border-radius-none: 0px;
-  --epods--border-radius: var(--epods--border-radius);
-
-  /* TYPOGRAPHY */
   --epods--link-font-family: var(--epods--font-base-semibold);
-  --epods--link-font-weight-normal: var(--epods--text-regular-font-weight);
+  --epods--link-after-height: 1px;
+  --epods--link-border-radius: var(--epods--border-radius);
+  --epods--link-text-decoration-line: underline;
 
-  /* COLORS */
-  --epods--color-transparent: transparent;
-  --epods--color-bg-primary-active: var(--epods--color-bg-primary-active);
+  /**
+	FONT SIZE
+	*/
 
-  /* CURSOR */
-  --epods--cursor-not-allowed: not-allowed;
-  --epods--cursor-pointer: pointer;
-
-  /* OPACITY */
-  --epods--opacity-full: 1;
-
-  /* FONT SIZES */
   --epods--link-default-font-size: inherit;
   --epods--link-compact-font-size: inherit;
   --epods--link-mini-font-size: var(--epods--font-size-c5s, inherit);
+  --epods--link-large-font-size: inherit;
 
-  /* LINE HEIGHT SIZES */
+  /**
+	LINE HEIGHT SIZE
+	*/
   --epods--link-default-line-height: var(--epods--line-height-link, inherit);
   --epods--link-compact-line-height: inherit;
   --epods--link-mini-line-height: var(--epods--line-height-c5s, inherit);
+  --epods--link-large-line-height: inherit;
 }
