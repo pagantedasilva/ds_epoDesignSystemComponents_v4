@@ -20,7 +20,7 @@ export const PressRelease = () => {
           <Button
             className={`position-absolute mr-m ${css({ right: '0' })}`}
             theme="secondary"
-            aria-label="action_name"
+            aria-label="More options"
             shape="circular"
             size="small"
             onlyIcon
