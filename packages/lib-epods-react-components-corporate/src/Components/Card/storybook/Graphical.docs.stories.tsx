@@ -22,7 +22,7 @@ export const Graphical = () => {
           <Button
             theme="secondary"
             iconAfter="zoom_in"
-            aria-label="Zoom in"
+            aria-label="action_name"
             onlyIcon
             shape="circular"
             size="small"
@@ -30,7 +30,7 @@ export const Graphical = () => {
           <Button
             theme="secondary"
             iconAfter="more_horiz"
-            aria-label="More options"
+            aria-label="action_name"
             onlyIcon
             shape="circular"
             size="small"

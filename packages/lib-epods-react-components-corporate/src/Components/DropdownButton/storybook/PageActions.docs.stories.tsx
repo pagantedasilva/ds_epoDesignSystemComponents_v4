@@ -23,9 +23,9 @@ export const PageActions = (props: DropdownButtonProps & { exampleItems: string 
 
   return (
     <div className={`position-absolute mr-xs mt-xs d-flex gap-xs ${css({ right: '0', top: '0' })}`}>
-      <Button theme="minimal" iconAfter="link_variant_plus" aria-label="Add" onlyIcon shape="circular" />
-      <Button theme="minimal" iconAfter="content_copy" aria-label="Copy" onlyIcon shape="circular" />
-      <Button theme="minimal" iconBefore="visibility" aria-label="View" onlyIcon shape="circular" />
+      <Button theme="minimal" iconAfter="link_variant_plus" aria-label="action_name" onlyIcon shape="circular" />
+      <Button theme="minimal" iconAfter="content_copy" aria-label="action_name" onlyIcon shape="circular" />
+      <Button theme="minimal" iconBefore="visibility" aria-label="action_name" onlyIcon shape="circular" />
 
       <span>
         <DropdownButton
