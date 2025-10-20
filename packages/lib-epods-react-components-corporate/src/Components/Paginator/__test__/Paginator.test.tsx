@@ -24,7 +24,7 @@ describe('Paginator', () => {
 
   it('renders the dropdown for items per page', () => {
     render(<Paginator {...defaultProps} />);
-    expect(screen.getByText(/10 items per page/i)).toBeInTheDocument();
+    expect(screen.getByText('10 items per page')).toBeInTheDocument();
   });
 
   it('highlights the current page button', () => {

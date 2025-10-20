@@ -2,7 +2,7 @@ const { defaults } = require('jest-config');
 
 module.exports = {
   preset: 'ts-jest',
-  testEnvironment: 'jsdom',
+  testEnvironment: 'node',
   transform: {
     '^.+\\.(js?)$': 'babel-jest',
   },

@@ -13,7 +13,7 @@ const TEST_COMPONENTS_REVIEW = [
 /** @type {import('jest').Config} */
 const config = {
   preset: 'ts-jest',
-  testEnvironment: 'jsdom',
+  testEnvironment: 'node',
   transform: {
     '^.+\\.(js?)$': 'babel-jest',
   },
@@ -53,7 +53,7 @@ const config = {
     '/src/Components/Plugins/index.tsx',
     '/src/Components/index.tsx',
     // Alias Components
-    '/src/Components/List-nested',
+    '/src/Components/List-nested',    
     '/src/Components/Select',
     // PrimeReact components
     '/src/Components/Column-group',
