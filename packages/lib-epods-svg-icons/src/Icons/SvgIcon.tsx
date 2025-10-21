@@ -1,13 +1,14 @@
 import React from 'react';
 import { useStyletron } from '../Themes';
+import { SvgIconProps, TInternal } from './types';
 
-const SvgIconRoot = ({ size = 'small', color, className, ...rest }: any) => {
-  const [css]: any = useStyletron();
+const SvgIconRoot = ({ size = 'small', color, className, v3, ...rest }: any) => {
+  const [css] = useStyletron();
 
   const SizesMap: { [key: string]: string } = {
     'x-small': 'var(--epods--icon-x-small)',
     small: 'var(--epods--icon-small)',
-    medium: 'var(--epods--icon-medium-2)',
+    medium: v3 ? 'var(--epods--icon-medium)' : 'var(--epods--icon-medium-2)',
     large: 'var(--epods--icon-large)',
     'x-large': 'var(--epods--icon-x-large)',
   };
@@ -36,7 +37,7 @@ const SvgIconRoot = ({ size = 'small', color, className, ...rest }: any) => {
   );
 };
 
-export const SvgIcon = React.forwardRef((props: any, ref) => {
+export const SvgIcon = React.forwardRef((props: SvgIconProps & TInternal, ref) => {
   const {
     children,
     className,
@@ -46,6 +47,7 @@ export const SvgIcon = React.forwardRef((props: any, ref) => {
     htmlColor,
     titleAccess,
     viewBox = '0 -20 1100 1100',
+    v3 = false,
     ...other
   } = props;
 
@@ -60,6 +62,7 @@ export const SvgIcon = React.forwardRef((props: any, ref) => {
       aria-hidden={titleAccess ? undefined : true}
       role={titleAccess ? 'img' : undefined}
       ref={ref}
+      v3={v3}
       {...other}
     >
       {children}
@@ -67,58 +70,3 @@ export const SvgIcon = React.forwardRef((props: any, ref) => {
     </SvgIconRoot>
   );
 });
-
-export type SvgIconProps = {
-  /**
-   * Node passed into the SVG element.
-   */
-  children: React.ReactNode;
-  /**
-   * Override or extend the styles applied to the component.
-   */
-  classes: object;
-  /**
-   * @ignore
-   */
-  className: string;
-  /**
-   * The color of the component. It supports those theme colors that make sense for this component.
-   * You can use the `htmlColor` prop to apply a color attribute to the SVG element.
-   * @default 'inherit'
-   */
-  color: 'inherit' | 'action' | 'disabled' | 'primary' | 'secondary' | 'error' | 'info' | 'success' | 'warning';
-  /**
-   * The component used for the root node.
-   * Either a string to use a HTML element or a component.
-   */
-  component: React.ReactNode;
-  /**
-   * The fontSize applied to the icon. Defaults to 24px, but can be configure to inherit font size.
-   * @default 'medium'
-   */
-  fontSize: 'x-small' | 'small' | 'medium' | 'large' | 'x-large';
-  /**
-   * Applies a color attribute to the SVG element.
-   */
-  htmlColor: string;
-  /**
-   * The shape-rendering attribute. The behavior of the different options is described on the
-   * [MDN Web Docs](https://developer.mozilla.org/en-US/docs/Web/SVG/Attribute/shape-rendering).
-   * If you are having issues with blurry icons you should investigate this prop.
-   */
-  //shapeRendering: string,
-  /**
-   * Provides a human-readable title for the element that contains it.
-   * https://www.w3.org/TR/SVG-access/#Equivalent
-   */
-  titleAccess: string;
-  /**
-   * Allows you to redefine what the coordinates without units mean inside an SVG element.
-   * For example, if the SVG element is 500 (width) by 200 (height),
-   * and you pass viewBox="0 0 50 20",
-   * this means that the coordinates inside the SVG will go from the top left corner (0,0)
-   * to bottom right (50,20) and each unit will be worth 10px.
-   * @default '0 0 24 24'
-   */
-  viewBox: string;
-};

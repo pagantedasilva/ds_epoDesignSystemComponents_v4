@@ -29,5 +29,5 @@
   },
   "include": ["src/**/*"],
   // "include": ["."],
-  "exclude": ["node_modules", "lib"]
+  "exclude": ["node_modules", "src/Icons/__scripts", "lib"]
 }
