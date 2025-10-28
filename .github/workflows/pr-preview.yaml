@@ -25,11 +25,11 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 20
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
         with:
           fetch-depth: 0
       - name: Private EPO actions checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
         with:
           repository: platform/gh-actions
           ref: master
