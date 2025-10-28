@@ -40,7 +40,7 @@ jobs:
           fetch-depth: 0 # pulls all history and tags for Lerna to detect which packages changed
 
       - name: Use Node.js ${{ inputs.node_version || env.NODE_VERSION }}
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v6
         with:
           node-version: ${{ inputs.node_version || env.NODE_VERSION }}
 
