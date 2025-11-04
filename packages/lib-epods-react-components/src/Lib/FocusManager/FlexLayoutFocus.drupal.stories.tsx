@@ -1,10 +1,9 @@
-import React from 'react';
+import React, { useId } from 'react';
 import { useKeyboardShortcut } from '../KeyboardShortcuts/hooks/useKeyboardShortcut';
 import { KeyboardShortcutsProvider } from '../KeyboardShortcuts/KeyboardShortcutsProvider';
 import { SHORTCUT_DRAWER_SHORTCUT, SHORTCUT_SPOTLIGHT_SHORTCUT } from '../KeyboardShortcuts/shortcuts';
 import { Button } from '../../Components/Button';
 import { ButtonGroup, MODE } from 'baseui/button-group';
-import useId from 'react-use-uuid';
 import { styled } from 'baseui';
 import { focusRing, focusRingOutline } from '../../Themes/base/focusRing';
 

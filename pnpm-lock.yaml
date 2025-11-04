@@ -14,9 +14,6 @@ importers:
       react-dom:
         specifier: 18.2.0
         version: 18.2.0(react@18.2.0)
-      react-use-uuid:
-        specifier: 2.0.1
-        version: 2.0.1(react@18.2.0)
     devDependencies:
       '@babel/core':
         specifier: 7.23.3
@@ -8932,11 +8929,6 @@ packages:
     peerDependenciesMeta:
       '@types/react':
         optional: true
-
-  react-use-uuid@2.0.1:
-    resolution: {integrity: sha512-tXMVDPYULiuL4bfCNYIbXpm1Gjt3oav9vPBxlc+J9fNvHjfxQqGqx+1CB63ykimmap4MUbxO7TipWYnhCBrOEg==}
-    peerDependencies:
-      react: '>= 16.8.0'
 
   react-virtualized-auto-sizer@1.0.26:
     resolution: {integrity: sha512-CblNyiNVw2o+hsa5/49NH2ogGxZ+t+3aweRvNSq7TVjDIlwk7ir4lencEg5HxHeSzwNarSkNkiu0qJSOXtxm5A==}
@@ -21692,11 +21684,6 @@ snapshots:
       tslib: 2.8.1
     optionalDependencies:
       '@types/react': 18.2.37
-
-  react-use-uuid@2.0.1(react@18.2.0):
-    dependencies:
-      react: 18.2.0
-      uuid: 3.4.0
 
   react-virtualized-auto-sizer@1.0.26(react-dom@18.2.0(react@18.2.0))(react@18.2.0):
     dependencies:

@@ -1,6 +1,5 @@
 import { useStyletron } from '@epo/epods-react-components/lib/Themes';
-import React, { createContext, useContext, useEffect, useMemo, useState } from 'react';
-import { v4 as uuidv4 } from 'uuid';
+import React, { createContext, useContext, useEffect, useMemo, useState, useId } from 'react';
 import { Checkbox } from '../Checkbox';
 import { StatefulPanel } from '../Panel';
 import {
@@ -76,7 +75,7 @@ export const ExpandingSectionPanel = React.forwardRef((props: ExpandingSectionPa
       if (React.isValidElement(child)) {
         initialPanelsList.push({
           checked: child.props.checked || false,
-          id: child.props.id || uuidv4(), // TODO: Change to useId on v4.
+          id: child.props.id || useId(),
         });
       }
     });

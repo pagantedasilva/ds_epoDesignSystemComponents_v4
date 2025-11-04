@@ -1,6 +1,6 @@
 {
   "name": "epo_ds-ui_libs",
-  "version": "4.0.0",
+  "version": "4.1.0",
   "description": "UI Libs for EPO Design Systems",
   "author": "Manuel Calvo Catalán <manuel.calvo.catalan@emeal.nttdata.com>",
   "main": "index.js",
@@ -71,8 +71,7 @@
   "license": "ISC",
   "dependencies": {
     "react": "18.2.0",
-    "react-dom": "18.2.0",
-    "react-use-uuid": "2.0.1"
+    "react-dom": "18.2.0"
   },
   "devDependencies": {
     "@babel/core": "7.23.3",
