@@ -152,7 +152,7 @@ Make sure the following is true:
   - If this is a common use case, consider adding an example to the documentation.
 - When adding new features or modifying existing, please include tests to confirm the new behavior. (test configuration to be defined)
 - If props were added or prop types were changed, the TypeScript declarations were updated.
-- When submitting a new component, please add it to the Drupal documentation.
+- When submitting a new component, please add it to the documentation on the DS website.
 - The branch is not behind its target.
 
 <!-- TODO: review these checks -->
@@ -440,7 +440,7 @@ The workflows are located:
 
 #### Versioning logic
 
-- Canary versions are suffixed: `X.Y.Z-canary.<preid>-<timestamp>`.  
+- Canary versions are suffixed: `X.Y.Z-<preid>-<timestamp>`.  
   Example: `4.2.1-iconfont-2506180758`.
 
 - The `name` field is also modified to include the major version scope, e.g. `-v4-canary` for v4.
@@ -485,10 +485,8 @@ The workflows are located:
 
 _Example for the `lib-epods-react-components` canary version_:
 
-```json
-"dependencies": {
-    "@epo/epods-react-components": "npm:@epo/epods-react-components-v4-canary@4.2.0-icon-v3-2507221735"
-}
+```shell
+npm install @epo/epods-react-components@npm:@epo/epods-react-components-v4-canary@4.2.0-icon-v3-2507221735
 ```
 
 ---

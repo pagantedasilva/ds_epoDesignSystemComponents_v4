@@ -1,12 +1,10 @@
 # Overview
 
-This repository contains the v4 of the official EPO Design System (DS), a collection of reusable UI components, patterns, and utilities.
+This repository contains the v4 of the official EPO design system (DS), a collection of reusable UI components, patterns and utilities.
 
 ## Project structure
 
-<!-- TODO remove lerna from docs -->
-
-This monorepo contains multiple libraries managed using Lerna. Here is a brief overview of the packages:
+This monorepo contains multiple libraries managed using PNPM workspaces. Here is a brief overview of the packages:
 
 ```bash
 └──packages
@@ -36,13 +34,13 @@ The core React components for the design system. This package contains all the n
 
 ### lib-epods-react-components-corporate
 
-This package is a super-set of the root DS, it re-styles, add features, and specific components for corporate applications. It follows [the theming architecture](./WIP_THEMING.md) to update the styles when necessary.
+This package is a super-set of the root DS, it re-styles, add features and specific components for corporate applications. It follows [the theming architecture](./WIP_THEMING.md) to update the styles when necessary.
 
 ### lib-epods-svg-icons
 
 This package contains the SVG icon library for the design system. The process to generate, modify and add new icons is further described in the [ICONOGRAPHY document](./WIP_ICONOGRAPHY.md)
 
-## Packages & Libraries
+## Packages and libraries
 
 We will divide the packages and libraries used by the DS into categories to make it simpler to track and understand. It is important to note that the DS is a long standing project, and some decisions were taken a couple of years ago.
 
@@ -151,21 +149,21 @@ There are two options. Complete **one** of the following:
 
 ### Documentation
 
-To document and showcase how the components work, we use [Storybook v6](https://storybook.js.org/) and its plugins. As it's common, the configuration is inside the `.storybook` folder. For legacy reasons, at the moment of writing this document, the `.stroybook` is within the `lib-epods-react-components` package. In the config you will find the addons used, highlighting the use of:
+To document and showcase how the components work, we use [Storybook v6](https://storybook.js.org/) and its plugins. As it's common, the configuration is inside the `.storybook` folder. For legacy reasons, at the moment of writing this document, the `.storybook` is within the `lib-epods-react-components` package. In the config, you will find the add-ons used, highlighting the use of:
 
-- `addon-a11y`: That will flag accessibility issues in the components within storybook.
-- `addon-docs`: That will allow for further customization using the _docs_ tab.
-- `addon-controls`: That will allow the users to control and change component props to showcase its usage.
+- `addon-a11y`: flags accessibility issues in the components within Storybook
+- `addon-docs`: allows for further customisation using the _docs_ tab
+- `addon-controls`: allows the users to control and change component props to showcase its usage
 
 ### Other
 
-#### Lerna
+#### PNPM
 
-The mono-repository solution that the DS uses is [`Lerna v4`](https://lerna.js.org/). This library gives the DS the tools and high level features that allows a smooth workflow for our solution. You can see the use of lerna on the [scripts section](#scripts) of this document.
+The mono-repository solution that the DS uses is [`pnpm`](https://pnpm.io/) – an effective package manager with the workspaces support. This library gives the DS the tools and high level features that allows a smooth workflow for our solution. You can see the use of pnpm on the [scripts section](#scripts) of this document.
 
 #### Prettier
 
-As it is common, the DS has formatting rules in place to harmonize the code stile an prevent noise, from different code formatting in the code, while doing PRs or merging code. The DS uses the well known library "prettier". You can find both config files for this `.prettierignore` (with the files to be ignored) and `.prettierrc.js` with the formatting configuration.
+As it is common, the DS has formatting rules in place to harmonise the code stile an prevent noise, from different code formatting in the code, while doing PRs or merging code. The DS uses the well-known library "prettier". You can find both config files for this `.prettierignore` (with the files to be ignored) and `.prettierrc.js` with the formatting configuration.
 
 ```js
 module.exports = {
@@ -185,173 +183,193 @@ module.exports = {
 
 #### Axe linter
 
-To catch accessibility (a11y) issues as early in the development process as possible, we use Axe linter. A linter from `Deque Systems` that will flag accessibility problems as any linter would other issues. For it to be able to understand what our components are "under the hood", we need to add some configuration. We can find the configuration file `axe-linter.yml` in the root file. This will map our components and props to native HTML tags and attributes. For extra information on how this is set up in GitHub Actions check [the specific documentation](../Accessibility/AXE_LINTER.md) for it.
+To catch accessibility (a11y) issues as early in the development process as possible, we use Axe linter. A linter from `Deque Systems` that will flag accessibility problems as any linter would other issues. For it to be able to understand what our components are "under the hood", you need to add some configuration. You can find the configuration file `axe-linter.yml` in the root file. This will map the components and props to native HTML tags and attributes. For extra information on how this is set up in GitHub Actions, check [the specific documentation](../Accessibility/AXE_LINTER.md) for it.
 
-## Scripts
+## Scripts overview
 
 ### Root
 
- <!-- TODO clean up -->
+This document describes all available npm scripts in the root `package.json` of the monorepo.
 
-- **install-all-ci**: Installs all dependencies and creates all necessary symlinks matching exactly `package-lock` versions. Used for CI/CD.
+---
 
-```sh
-npm ci && npm run && lerna bootstrap --hoist
+#### General Build and Install
+
+- **build-prod**: runs production build for all internal packages sequentially (`svg-icons`, `react-ui`, `ckeditor`, `patterns`, `react-ui-corporate`)
+
+```shell
+pnpm run lib-svg-icons:build-prod && pnpm run lib-react-ui:build-prod && pnpm run lib-ckeditor-build:build-prod && pnpm run lib-ckeditor-component:build-prod && pnpm run lib-patterns-ui:build-prod && pnpm run lib-react-ui-corporate:build-prod
 ```
 
-- **install-all**: Installs all dependencies and creates all necessary symlinks, updating minor versions of packaged allowed. Sets up `gcloud token` before running.
+- **gcloud-token**: authenticates with Google Artifact Registry (GAR) using google-artifactregistry-auth
 
-```sh
-npm run gcloud-token && npm install && lerna bootstrap --hoist
+```shell
+  npm_config_registry=https://registry.npmjs.org npx google-artifactregistry-auth
 ```
 
-- **gcloud-token**: Sets up the `gcloud-token` to be able to access the GAR registry.
+- **install-all**: authenticates via GAR token and installs all dependencies for the monorepo
 
-```sh
-npm_config_registry=https://registry.npmjs.org npx google-artifactregistry-auth
+```shell
+ pnpm run gcloud-token && pnpm install
 ```
 
-- **bootstrap**: Installs all the packages (same as npm install), and creates all necessary symlinks.
+#### Package-level scripts
 
-```sh
-lerna bootstrap --hoist
+The following scripts are namespaced per package.
+Replace `<PACKAGE_NAME>` with one of: - `@epo/epods-ckeditor-build` - `@epo/epods-ckeditor-component` - `@epo/epods-product-patterns` - `@epo/epods-react-components` - `@epo/epods-react-components-corporate` - `@epo/epods-svg-icons`
+
+- **<PACKAGE_NAME>:build-prod**: runs the build-prod command of <PACKAGE_NAME>
+
+```shell
+  pnpm --filter <PACKAGE_NAME> run build-prod
 ```
 
-- **build-prod**: Builds the packages in the desired order. This is due that `lerna build` had some issues in CI/CD and other specific environments.
+- **<PACKAGE_NAME>:build-storybook**: builds a static Storybook bundle for <PACKAGE_NAME> (`@epo/epods-react-components` and `@epo/epods-react-components-corporate` only)
 
-```sh
-npm run lib-svg-icons:build-prod && npm run lib-react-ui:build-prod && npm run lib-ckeditor-build:build-prod && npm run lib-ckeditor-component:build-prod && npm run lib-patterns-ui:build-prod && npm run lib-react-ui-corporate:build-prod
+```shell
+  pnpm --filter <PACKAGE_NAME> run build-storybook
 ```
 
-- **test**: Run `test` script for all packages.
+- **<PACKAGE_NAME>:storybook**: launches Storybook in development mode for <PACKAGE_NAME>
 
-```sh
-lerna run test --stream
+```shell
+  pnpm --filter <PACKAGE_NAME> run storybook
 ```
 
-- **pretty**: Enforces prettier configuration on all files.
+- **<PACKAGE_NAME>:test**: runs all unit tests for <PACKAGE_NAME>
 
-```sh
-prettier --write \"./**/*.{js,jsx,mjs,cjs,ts,tsx,json,html}\"
+```shell
+pnpm --filter <PACKAGE_NAME> run test
 ```
 
--// **lerna-publish**: Publishes the packages that its version is not already published.
+- **<PACKAGE_NAME>:test:report**: runs tests and serves coverage report via a local HTTP server
 
-```sh
-lerna publish from-package --no-verify-access --yes
+```shell
+pnpm --filter <PACKAGE_NAME> run test && http-server ./packages/<PACKAGE_DIR>/coverage/lcov-report
 ```
 
-- **server**: Locally runs the static storybook build on `.out`.
+- **<PACKAGE_NAME>:test:single**: runs a single or focused test suite for <PACKAGE_NAME>
 
-```sh
-http-server ./packages/lib-epods-react-components/.out
+```shell
+pnpm --filter <PACKAGE_NAME> run test:single
 ```
 
-- **<PACKAGE_NAME>:build-prod**: Runs the `build-prod` command of <PACKAGE_NAME>.
+- **<PACKAGE_NAME>:test:snapshot**: runs or updates snapshot tests for <PACKAGE_NAME>
 
-```sh
-lerna run build-prod --scope=<PACKAGE_NAME> --stream
+```shell
+pnpm --filter <PACKAGE_NAME> run test:snapshot
+
 ```
 
-- **<PACKAGE_NAME>:test:snapshot**: Runs the `test:snapshot` command of <PACKAGE_NAME>
+- **<PACKAGE_NAME>:test:watch**: runs tests in watch mode for <PACKAGE_NAME>
 
-```sh
-lerna run test:snapshot --scope=<PACKAGE_NAME> --stream
+```shell
+pnpm --filter <PACKAGE_NAME> run test:watch
 ```
 
-- **lib-react-ui:test:report**: Runs the `test` command of `@epo/epods-react-components` and runs the static HTML coverage report.
+#### Global test and lint scripts
 
-```sh
-lerna run test --scope=@epo/epods-react-components --stream && http-server ./packages/lib-epods-react-components/coverage/lcov-report
+- **test-all**: runs all test suites across all @epo/\* packages with debug logs and sequential workspace concurrency
+
+```shell
+pnpm --filter @epo/* --aggregate-output --reporter=default --loglevel=debug --workspace-concurrency=1 run test
 ```
 
-- **<PACKAGE_NAME>:build-css**: Runs the `build-css` command of <PACKAGE_NAME>.
+- **test:snapshot**: runs or updates snapshot tests for all packages
 
-```sh
-lerna run build-css --scope=<PACKAGE_NAME> --stream
+```shell
+pnpm --filter @epo/* --aggregate-output run test:snapshot
 ```
 
-- **<PACKAGE_NAME>:storybook**: Runs the `storybook` command of <PACKAGE_NAME>.
+- **fix**: autofixes SCSS lint issues across the repo using stylelint
 
-```sh
-lerna run storybook --scope=<PACKAGE_NAME> --stream
+```shell
+stylelint ./**/*.scss --fix
 ```
 
-- **<PACKAGE_NAME>:test:single**: Runs the `test:single` command of <PACKAGE_NAME>. Use example: `npm run lib-react-ui:test:single -- file-input`
+- **pretty**: formats codebase using Prettier for supported file types
 
-```sh
-lerna run test:single --scope=<PACKAGE_NAME> --stream -- --testname
+```shell
+prettier --write "./**/*.{js,jsx,mjs,cjs,ts,tsx,json,html}"
 ```
 
-- **lib-react-ui:test:watch**: Runs the `test:watch` command of `@epo/epods-react-components`.
+#### Utilities
 
-```sh
-lerna run test:watch --scope=@epo/epods-react-components --stream
+- **server**: serves the compiled @epo/epods-react-components Storybook via a static http-server (port 8080)
+
+```shell
+http-server ./packages/lib-epods-react-components/.out -p 8080 -c-1
 ```
 
-- **<PACKAGE_NAME>:build-storybook**: Runs the `build-storybook` command of <PACKAGE_NAME>.
+- **corporate-server**: serves the compiled @epo/epods-react-components-coporate Storybook via a static http-server (port 8081)
 
-```sh
-lerna run build-storybook --scope=<PACKAGE_NAME> --stream
+```shell
+http-server ./packages/lib-epods-react-components-corporate/.out -p 8081 -c-1
 ```
 
-- **storybook-new**: Will rum the PoC for the decoupled storybook. This is an initial PoC not to be used outside development purposes.
+- **changeset:add**: creates a new changeset entry for versioning and release notes
 
-```sh
-storybook dev -p 600
+```shell
+pnpm changeset
 ```
 
-### Neutral & Corporate Components
+- **prepare**: initialises Git hooks via husky (executed automatically during install)
 
-- **build-css**: Calls rollup to bundle only the CSS the project.
+```shell
+husky
+```
+
+### Neutral and Corporate components
+
+- **build-css**: calls rollup to bundle only the CSS the project
 
 ```sh
 rollup --config config-files/rollup-css-only.config.js
 ```
 
-- **build-prod**: Calls rollup to bundle the project.
+- **build-prod**: calls rollup to bundle the project
 
 ```sh
  rollup --config config-files/rollup.config.js
 ```
 
-- **test**: Runs all tests of the package, and updates the snapshots.
+- **test**: runs all tests of the package and updates the snapshots
 
 ```sh
 jest --coverage --verbose --env=jsdom --passWithNoTests --no-watchman --maxWorkers=5 --collectCoverage
 ```
 
-- **test:single**: Runs the test that file name matches the pattern `testname.test.tsx`.
+- **test:single**: runs the test that file name matches the pattern `testname.test.tsx`
 
 ```sh
 npm_config_testname=$npm_config_testname jest \"$npm_config_testname*.test.tsx\" --verbose --env=jsdom --passWithNoTests
 ```
 
-- **test**: Runs all tests of the package, and updates the snapshots.
+- **test**: runs all tests of the package and updates the snapshots
 
 ```sh
 jest --coverage --env=jsdom --passWithNoTests --no-watchman --updateSnapshot
 ```
 
-- **test:watch**: Runs all tests of the package, in watch mode.
+- **test:watch**: runs all tests of the package in watch mode
 
 ```sh
 jest --coverage --env=jsdom --passWithNoTests --watch
 ```
 
-- **storybook**: Starts storybook at port 33131
+- **storybook**: starts Storybook at port 33131
 
 ```sh
 start-storybook -p 33131
 ```
 
-- **build-storybook**: Builds the storybook page inside `.out` file.
+- **build-storybook**: builds the Storybook page inside `.out` file
 
 ```sh
 build-storybook -c .storybook -o .out
 ```
 
-- **prepublishOnly**: Lifecycle hook from Lerna, called before the publish step.
+- **prepublishOnly**: lifecycle npm hook, called before the publish step when `pnpm publish` command runs on CI/CD
 
 ```sh
 npm run build-prod
@@ -359,57 +377,57 @@ npm run build-prod
 
 ### Product patterns
 
-- **build-prod**: Calls rollup to bundle the project.
+- **build-prod**: calls rollup to bundle the project
 
 ```sh
 rollup --config config-files/rollup.config.js
 ```
 
-- **test**: Runs all tests of the package, with 5 workers (CI/CD limitations) and collects its coverage.
+- **test**: runs all tests of the package with 5 workers (CI/CD limitations) and collects its coverage
 
 ```sh
 jest --coverage --verbose --env=jsdom --passWithNoTests --no-watchman --maxWorkers=5 --collectCoverage
 ```
 
-- **test:single**: Runs the test that file name matches the pattern `testname.test.tsx`.
+- **test:single**: runs the test that file name matches the pattern `testname.test.tsx`
 
 ```sh
 npm_config_testname=$npm_config_testname jest \"$npm_config_testname*.test.tsx\" --verbose --env=jsdom --passWithNoTests
 ```
 
-- **test**: Runs all tests of the package, and updates the snapshots.
+- **test:snapshot**: runs all tests of the package and updates the snapshots
 
 ```sh
 jest --coverage --env=jsdom --passWithNoTests --no-watchman --maxWorkers=5 --updateSnapshot
 ```
 
-- **test:watch**: Runs all tests of the package, in watch mode.
+- **test:watch**: runs all tests of the package in watch mode
 
 ```sh
 jest --coverage --env=jsdom --passWithNoTests --watch
 ```
 
-- **build-storybook**: Builds the storybook page inside `.out` file.
+- **build-storybook**: builds the Storybook page inside `.out` file
 
 ```sh
 build-storybook  -c .storybook -o .out
 ```
 
-- **prepublishOnly**: Lifecycle hook from Lerna, called before the publish step.
+- **prepublishOnly**: lifecycle npm hook, called before the publish step when `pnpm publish` command runs on CI/CD
 
 ```sh
 npm run build-prod
 ```
 
-### Iconography
+### SVG Iconography
 
-- **build-prod**: Calls rollup to bundle the iconography.
+- **build-prod**: calls rollup to bundle the iconography
 
 ```sh
 rollup --config config-files/rollup.config.js
 ```
 
-- **prepublishOnly**: Lifecycle hook from Lerna, called before the publish step.
+- **prepublishOnly**: lifecycle npm hook, called before the publish step when `pnpm publish` command runs on CI/CD
 
 ```sh
 npm run build-prod
@@ -417,19 +435,19 @@ npm run build-prod
 
 ### CKEditor Build
 
-- **build-dev**: Bundle for development and testing.
+- **build-dev**: bundle for development and testing
 
 ```sh
 webpack --mode development
 ```
 
-- **build-prod**: Bundles the CKEditor build with webpack, and moves the dist to `ckeditor-component`.
+- **build-prod**: bundles the CKEditor build with webpack and moves the dist to `ckeditor-component`
 
 ```sh
 webpack --mode production && node move-dist-to-component
 ```
 
-- **prepublishOnly**: Lifecycle hook from Lerna, called before the publish step. //
+- **prepublishOnly**: lifecycle npm hook, called before the publish step when `pnpm publish` command runs on CI/CD
 
 ```sh
 npm run build-prod
@@ -437,25 +455,25 @@ npm run build-prod
 
 ### CKEditor Component
 
-- **build-prod**: Runs all the necessary actions to get a production ready bundle. Calling any other scripts necessary to import or manage the necessary files. Finally, it calls for rollup to bundle the files.
+- **build-prod**: runs all the necessary actions to get a production ready bundle. Calling any other scripts necessary to import or manage the necessary files. Finally, it calls for rollup to bundle the files.
 
 ```sh
 npm run import-css && npm run export-editor && rollup --config rollup.config.js
 ```
 
-- **import-css**: Since our solution involves an \<iframe>, we need to import the necessary stylesheets for our DS component to work within it.
+- **import-css**: since our solution involves an \<iframe>, you need to import the necessary stylesheets for our DS component to work within it
 
 ```sh
 node scripts/import-css.js
 ```
 
-- **export-editor**: Generates the \<iframe> that will contain the editor. It will get the CKEditor build and the styles, add them to the component and generates a component ready to be bundled.
+- **export-editor**: generates the \<iframe> that will contain the editor. It will get the CKEditor build and the styles, add them to the component and generates a component ready to be bundled.
 
 ```sh
 node scripts/export-editor.js
 ```
 
-- **prepublishOnly**: Lifecycle hook from Lerna, called before the publish step.
+- **prepublishOnly**: lifecycle npm hook, called before the publish step when `pnpm publish` command runs on CI/CD
 
 ```sh
 npm run build-prod
