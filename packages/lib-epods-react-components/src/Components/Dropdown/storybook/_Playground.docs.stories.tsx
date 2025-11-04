@@ -82,7 +82,7 @@ export const PlaygroundLite = ({ positive, error, disabled, size, ...args }: Dro
           backspaceRemoves
           onSelectResetsInput
           maxDropdownHeight="min(50vh, 500px)"
-        ></Select>
+        />
       </FormControl>
     </div>
   );

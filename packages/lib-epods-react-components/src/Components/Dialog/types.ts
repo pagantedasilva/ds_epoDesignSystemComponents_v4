@@ -2,6 +2,7 @@ import { ModalProps } from 'baseui/modal';
 import React from 'react';
 import { ReactNode } from 'react';
 import { BaseCustomProps } from '../../Utilities/types/SharedProps';
+import { StyleObject } from 'styletron-react';
 
 export declare const KIND: {
   info: 'info';
@@ -37,6 +38,10 @@ export declare const SIZE: {
 };
 
 export type TSize = keyof typeof SIZE | string;
+
+type HeaderProps = Omit<React.HTMLAttributes<HTMLDivElement>, 'style'> & {
+  $style?: StyleObject;
+};
 
 /**
  * ---------------------------------
@@ -88,6 +93,11 @@ export interface ISharedOwnProps {
    * If false, removes the backdrop and focus lock. True by default.
    */
   isModal?: boolean;
+  /**
+   * Props overrides for the dialog header.
+   * Applies directly to the DialogHeader component.
+   */
+  headerProps?: HeaderProps;
 }
 
 // External libraries props shared between smart and dummy

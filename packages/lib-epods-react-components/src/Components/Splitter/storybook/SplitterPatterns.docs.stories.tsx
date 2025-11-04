@@ -112,3 +112,54 @@ export const WideGutter = ({ layout = 'horizontal' }: IDummyProps) => {
     </div>
   );
 };
+
+export const CustomKeyboardNavigation = ({ layout = 'horizontal' }: IDummyProps) => {
+  const shiftArrowHandler = (e: React.KeyboardEvent<HTMLDivElement>) => {
+    if (!['ArrowLeft', 'ArrowRight'].includes(e.key)) return;
+
+    e.preventDefault();
+
+    const panels = document.querySelectorAll<HTMLElement>('.p-splitter-panel');
+    if (panels.length < 2) return;
+
+    const [expandIdx, minimizeIdx] = e.key === 'ArrowRight' ? [0, 1] : [1, 0];
+
+    panels[expandIdx].style.flexBasis = '100%';
+    panels[minimizeIdx].style.flexBasis = '0%';
+  };
+
+  return (
+    <div className="p-m" style={{ height: '400px', width: '100%' }}>
+      <Splitter
+        style={{ height: '100%' }}
+        layout={layout}
+        pt={{
+          gutter: {
+            onKeyDown: (e) => {
+              if (e.shiftKey) {
+                shiftArrowHandler(e);
+              }
+            },
+          },
+        }}
+      >
+        <SplitterPanel>
+          <div className="p-m overflow-auto h-100">
+            <h3>Panel 1</h3>
+            <p>
+              This is the content of the first panel. Press <strong>Shift + Right Arrow</strong> to expand this panel.
+            </p>
+          </div>
+        </SplitterPanel>
+        <SplitterPanel>
+          <div className="p-m overflow-auto h-100">
+            <h3>Panel 2</h3>
+            <p>
+              This is the content of the second panel. Press <strong>Shift + Left Arrow</strong> to expand this panel.
+            </p>
+          </div>
+        </SplitterPanel>
+      </Splitter>
+    </div>
+  );
+};

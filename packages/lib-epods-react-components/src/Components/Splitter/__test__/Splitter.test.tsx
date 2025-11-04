@@ -6,6 +6,7 @@ import { wrappedWithTheme } from '../../../Utilities/test/test-utils';
 
 describe('Splitter component', () => {
   afterEach(cleanup);
+
   expect.extend(toHaveNoViolations);
 
   const testCases = [
@@ -84,6 +85,33 @@ describe('Splitter component', () => {
     fireEvent.doubleClick(gutter);
 
     expect(doubleClickHandlerMock).toHaveBeenCalled();
+  });
+
+  it('listens for custom keyboard presses', () => {
+    const onKeyDownHandlerMock = jest.fn();
+    const SplitterOnKeyDown = wrappedWithTheme(
+      <Splitter pt={{ gutter: { onKeyDown: onKeyDownHandlerMock } }} data-testid="epo-splitter">
+        <SplitterPanel>
+          <div>Panel 1</div>
+        </SplitterPanel>
+        <SplitterPanel>
+          <div>Panel 2</div>
+        </SplitterPanel>
+      </Splitter>
+    );
+
+    render(<SplitterOnKeyDown />);
+
+    const splitter = screen.getByTestId('epo-splitter');
+    const gutter = splitter.querySelector('.p-splitter-gutter')!;
+
+    fireEvent.focus(gutter);
+
+    fireEvent.keyDown(gutter, {
+      key: 'Space',
+    });
+
+    expect(onKeyDownHandlerMock).toHaveBeenCalled();
   });
 
   it('sets the size for the splitter panel', () => {

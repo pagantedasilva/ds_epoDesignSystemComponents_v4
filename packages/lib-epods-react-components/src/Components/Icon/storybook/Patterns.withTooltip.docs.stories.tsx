@@ -1,20 +1,12 @@
 import React from 'react';
 import { MIcon } from '..';
 
-import { getStorybookBaseTableConfig, getStorybookFormTableConfig } from '../../../Utilities/types/SharedProps';
 import { Tooltip } from '../../Tooltip';
 import { IIcon } from '../types';
 
 export default {
   title: 'Basics/Iconography/Patterns/With Tooltip',
   component: MIcon,
-  argTypes: {
-    icon: { table: { category: 'Options' } },
-    size: { table: { category: 'Options' } },
-    color: { table: { category: 'Options' } },
-    ...getStorybookBaseTableConfig,
-    ...getStorybookFormTableConfig,
-  },
   parameters: {
     layout: 'centered',
     docs: {

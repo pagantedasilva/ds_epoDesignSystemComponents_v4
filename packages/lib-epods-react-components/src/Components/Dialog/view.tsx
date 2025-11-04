@@ -9,6 +9,7 @@ import { overrides as customOverrides } from './overrides';
 import { dialogHeaderIconStyles, dialogHeaderTextStyles } from './styles';
 import { IDummyProps } from './types';
 import { focusRingInset } from '../../Themes/base/focusRing';
+import { StyleObject } from 'styletron-react';
 
 export const View = React.forwardRef((props: IDummyProps, ref: any) => {
   const myRef = useRef<any>();
@@ -43,6 +44,7 @@ const DialogComponent = React.forwardRef((props: IDummyProps & { top: number; le
     left,
     myRef,
     focusLock,
+    headerProps,
     isModal = true,
     ...rest
   } = props;
@@ -91,7 +93,7 @@ const DialogComponent = React.forwardRef((props: IDummyProps & { top: number; le
   };
 
   const Header = () => (
-    <DialogHeader>
+    <DialogHeader {...headerProps}>
       {displayHeaderIcon && (
         <div className={css(dialogHeaderIconStyles(size))}>
           {icon && typeof icon == 'string' ? (
@@ -138,7 +140,7 @@ const DialogComponent = React.forwardRef((props: IDummyProps & { top: number; le
   );
 });
 
-const DialogHeader = styled('div', () => {
+const DialogHeader = styled<'div', { $style?: StyleObject }>('div', ({ $style }) => {
   return {
     display: 'flex',
     alignItems: 'center',
@@ -147,6 +149,7 @@ const DialogHeader = styled('div', () => {
     paddingBottom: 'var(--epods--dialog-bottom-header-padding)',
     paddingLeft: 'var(--epods--dialog-left-header-padding)',
     marginBottom: 'var(--epods--dialog-bottom-header-margin)',
+    ...$style,
   };
 });
 

@@ -14,6 +14,34 @@ Please update your package.json accordingly.
 
 ---
 
+
+## 4.5.0 (2025-11-03)
+
+### Feat
+
+- **Dialog**: add new prop that applies overrides to the dialog header: `headerProps` ([#436](https://git.epo.org/design-system/ds_epoDesignSystemComponents_v4/pull/436)).
+- **EPO-DS-Icon-Font-V3 (Experimental)** ([#429](https://git.epo.org/design-system/ds_epoDesignSystemComponents_v4/pull/429)): implemented updates from `EPO-DS-Icon-Font-V3` releases [v0.4.0 - v0.5.0](https://git.epo.org/design-system/icon-library/releases):
+  - added new icons: `BoA_logo`, `search_overview_logo`, `eDrex_logo`, `format_list_nested`, `legal_numbering`;
+  - updated icon `ansera_logo`;
+  - added `@epo/epods-react-components/lib/CSS/iconography-full.min.css` - css rules that supports both `EPO-DS-Custom-Icon-Font-V2` and `EPO-DS-Icon-Font-V3` icon fonts (see [docs](https://git.epo.org/design-system/ds_epoDesignSystemComponents_v4/blob/develop/packages/lib-epods-react-components/src/Pages/Documentation/markdown/Technical/ICONOGRAPHY_V3.md#conventions-and-abbreviations)) to the `base-host.min.css` and `base-guest.min.css`.
+
+- **Splitter**: extended overrides for the Splitter `gutter` ([#434](https://git.epo.org/design-system/ds_epoDesignSystemComponents_v4/pull/434)).
+
+### Bug Fixes
+
+- **FormControl**: fixed bug when form control rendered the label wrapper in DOM even when label prop was not passed as argument ([#437](https://git.epo.org/design-system/ds_epoDesignSystemComponents_v4/pull/437)).
+- **Link**: added inheritance for the link icon colour ([#399](https://git.epo.org/design-system/ds_epoDesignSystemComponents_v4/pull/399), v3 PR [#149](https://git.epo.org/design-system/ds_epoDesignSystemComponents/pull/149)).
+- **Paginator**: fix reported Paginator accessibility issues ([#417](https://git.epo.org/design-system/ds_epoDesignSystemComponents_v4/pull/417)).
+- **Select**: fixed component crash when `highlightedSearch` is enabled ([#421](https://git.epo.org/design-system/ds_epoDesignSystemComponents_v4/pull/421)).
+
+### Documentation
+- **Card** (Storybook): added story **Information/Card/Patterns/Insertcard** with custom layout, copy icon and expand button.
+- **Dialog** (Storybook): added story **Overlays/Dialog/Patterns/Custom Header** with a custom header bottom border implementation using a new prop.
+- **Product Patterns** (Storybook): added story **ProductPatterns/Drafter/InsertClausePattern** with a custom pattern of Clause Panel for Drafter, main features: `InsertCards` filtering, navigation, highlighting text, and displaying different types of content, should mainly be used to maintain InsertCard lists.
+- **Splitter** (Storybook): added story **Navigation/Splitter/Patterns/Custom Keyboard Navigation** with custom keyboard navigation.
+
+# 
+
 ## 4.4.0 (2025-09-22)
 
 ### Feat Changes

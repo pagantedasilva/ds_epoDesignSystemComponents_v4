@@ -23,6 +23,12 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
         onPageChange={onPageChange}
         currentPageReportTemplate={'{currentPage} of {totalPages}'}
         ref={ref}
+        pt={{
+          root: {
+            role: 'navigation',
+            'aria-label': 'Pagination',
+          },
+        }}
         {...rest}
       ></Paginator>
     </div>

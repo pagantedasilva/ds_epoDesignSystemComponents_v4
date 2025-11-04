@@ -33,6 +33,7 @@ module.exports = {
     '../src/Components/Button-group/**/*.@(pg|docs|drupal).stories.@(tsx|mdx)',
     '../src/Components/Button/**/*.@(pg|docs|drupal).stories.@(tsx|mdx)',
     '../src/Components/Card/**/*.@(pg|docs|drupal).stories.@(tsx|mdx)',
+    '../src/Components/InsertClausePanel/**/*.@(pg|docs|drupal).stories.@(tsx|mdx)',
     '../src/Components/Checkbox/**/*.@(pg|docs|drupal).stories.@(tsx|mdx)',
     '../src/Components/Contextmenu/**/*.@(pg|docs|drupal).stories.@(tsx|mdx)',
     '../src/Components/Combobox/**/*.@(pg|docs|drupal).stories.@(tsx|mdx)',

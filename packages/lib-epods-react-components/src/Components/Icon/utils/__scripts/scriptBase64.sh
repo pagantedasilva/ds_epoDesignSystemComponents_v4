@@ -1,7 +1,9 @@
 #!/bin/bash
 
 # cd ds_epoDesignSystemComponents_v4/packages/lib-epods-react-components/src/Components/Icon/utils/__scripts
-# chmod +x ./scriptBase64.sh
+# run ./scriptBase64.sh 
+# Troubleshooting if Permission denied
+# run chmod +x ./scriptBase64.sh
 
 # save legature list from base64 styles
 SCSS_FILE="../../../../Themes/CssFramework/iconography/sass/_epoiconsfull.scss"

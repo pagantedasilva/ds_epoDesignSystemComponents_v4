@@ -27,7 +27,7 @@ export const infoDescription = {
 
 export const examplesJson = [
   {
-    group: 'Theme and layout',
+    group: 'Appearance',
     icon: ({ size, color }: any) => <ViewCompact size={size} color={color} />,
     examples: [
       {
@@ -70,22 +70,6 @@ export const examplesJson = [
         title: 'With a Tooltip',
         storyId: 'basics-iconography-patterns-with-tooltip--with-tooltip',
         cols: 'col-12',
-        tags: [
-          { label: 'Pattern', theme: 'info' },
-          { label: 'v2.0', theme: 'positive' },
-          { label: 'v3.0', theme: 'positive' },
-        ],
-      },
-    ],
-  },
-  {
-    group: 'Behaviours',
-    icon: ({ size, color }: any) => <ViewCompact size={size} color={color} />,
-    examples: [
-      {
-        title: 'DynamicIcon (lazy imported)',
-        storyId: 'basics-iconography-behaviour-lazy-import--lazy-import',
-        cols: 'col-md-12 col-lg-6',
         tags: [
           { label: 'Pattern', theme: 'info' },
           { label: 'v2.0', theme: 'positive' },

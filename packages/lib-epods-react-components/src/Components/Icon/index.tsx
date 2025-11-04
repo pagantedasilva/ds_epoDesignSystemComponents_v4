@@ -2,7 +2,7 @@ import React, { ReactNode } from 'react';
 import { useStyletron } from 'baseui'; // Not importing from theme to prevent circular dependency
 import { colors, sizes } from './styles';
 import { IIcon } from './types';
-import ligature_list from './utils/ligature_list';
+import _ligature_list from './utils/ligature_list';
 
 export const _MIcon = React.forwardRef((props: Omit<IIcon, 'css'>, ref: any) => {
   const { size = 'small', color = 'inherit', icon, className, ...rest } = props;
@@ -91,11 +91,10 @@ class ErrorBoundary extends React.Component<{ children: ReactNode }, { hasError:
   }
 }
 
-const _isDSIcon =
-  (ligature_list: string[]) => {
-  const ligatureSet = new Set(ligature_list.map(l => l.toLowerCase()));
+const _isDSIcon = (ligature_list: string[]) => {
+  const ligatureSet = new Set(ligature_list.map((l) => l.toLowerCase()));
   return (icon?: string): boolean => !!icon && ligatureSet.has(icon.toLowerCase());
-  }
+};
 
 /**
  * Predicate checks if the provided `icon` is a valid ligature from the DS ligature list.
@@ -109,9 +108,12 @@ const _isDSIcon =
  * isDSIcon("user"); // false
  * isDSIcon();       // false (if no parameter is passed)
  */
-export const isDSIcon = _isDSIcon(ligature_list);
+export const isDSIcon = _isDSIcon(_ligature_list);
 
-
+/**
+ * the list of all available icon ligatures
+ */
+export const ligatureList = _ligature_list;
 
 /* export const DIcon = ({ icon, size = '18px', path = '@epo/epods-react-components/lib/Icons/', ...rest }: any) => {
 	const isPresetSize = ['x-small', 'small', 'medium', 'large', 'x-large'].includes(size);

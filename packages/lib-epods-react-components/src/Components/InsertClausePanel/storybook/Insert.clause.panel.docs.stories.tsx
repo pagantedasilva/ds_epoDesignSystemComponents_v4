@@ -1,0 +1,241 @@
+import React, { useCallback, useMemo, useState } from 'react';
+import { useStyletron } from 'styletron-react';
+import { ArgsTable, Primary, PRIMARY_STORY } from '@storybook/addon-docs';
+import { Badge, Button, ButtonGroup, Dropdown, Feedback, Input, Tag } from '../../';
+import { InsertClausePanel } from './InsertClausePanel/index';
+import { InsertCard } from './InsertCard';
+import { cardData } from './insertCardMocData';
+
+export default {
+  title: 'Product Patterns/Drafter',
+
+  parameters: {
+    docs: {
+      page: () => (
+        <div className="docstable">
+          <ArgsTable story={PRIMARY_STORY} />
+          <Primary />
+        </div>
+      ),
+    },
+  },
+
+  argTypes: {
+    size: {
+      control: { type: 'radio' },
+      options: ['compact', 'mini'],
+      description: 'Controls the size variant of the panel',
+      defaultValue: 'compact',
+    },
+  },
+};
+
+const badgeStyleProps = {
+  textColor: 'var(--epods--color-text-secondary)',
+  borderColor: 'var(--epods--color-border-light)',
+  backgroundColor: 'var(--epods--color-bg)',
+};
+
+const getButtonOverrides = (size = 'compact') => {
+  return {
+    BaseButton: {
+      style: {
+        minWidth: undefined,
+        width: `var(--epods--button-${size}-height)`,
+      },
+    },
+  };
+};
+
+export const InsertClausePattern = ({ ...args }) => {
+  const [searchValue, setSearchValue] = useState('');
+  const [selectedCategory, setSelectedCategory] = useState([]);
+  const [focusedCardIndex, setFocusedCardIndex] = useState<number | null>(null);
+
+  const [feedBackProps, setFeedBackProps] = useState({ text: 'Content inserted succesfully' });
+  const [showFeedBack, setShowFeedBack] = useState(false);
+  const [css] = useStyletron();
+
+  const handleFeedBack = (type: 'error' | 'info') => {
+    const next = {
+      text: type === 'error' ? 'Error' : 'Success',
+      theme: type === 'error' ? 'negative' : 'info',
+    };
+    setFeedBackProps(next);
+    setShowFeedBack(true);
+  };
+
+  const highlightText = (text: string, search: string) => {
+    if (!search) return text;
+    const regex = new RegExp(`(${search})`, 'gi');
+    const parts = text.split(regex);
+    return parts.map((part, i) =>
+      regex.test(part) ? (
+        <strong key={i} className={css({ fontWeight: 'var(--epods--text-strong-font-weight)' })}>
+          {part}
+        </strong>
+      ) : (
+        part
+      )
+    );
+  };
+
+  // build dropdown options
+  const categoryOptions = useMemo(() => {
+    const categories = Array.from(new Set(cardData.map((card) => card.secondaryContent.text)));
+    return categories.map((text) => ({ label: text, id: text }));
+  }, []);
+
+  // filter cards
+  const filteredCards = useMemo(() => {
+    const search = searchValue.toLowerCase();
+    return cardData.filter((card) => {
+      const matchesSearch = card.title.toLowerCase().includes(search) || card.content.toLowerCase().includes(search);
+
+      const matchesCategory =
+        selectedCategory.length === 0 || selectedCategory.some((sel) => sel.id === card.secondaryContent.text);
+
+      return matchesSearch && matchesCategory;
+    });
+  }, [cardData, searchValue, selectedCategory]);
+
+  const totalCards = filteredCards.length;
+
+  // handle keyboard navigation
+  const handleKeyDown = useCallback(
+    (e: React.KeyboardEvent<HTMLDivElement>, cardIndex: number) => {
+      if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+        e.preventDefault();
+        const direction = e.key === 'ArrowDown' ? 1 : -1;
+
+        let nextIndex = cardIndex + direction;
+        if (nextIndex < 0) {
+          nextIndex = totalCards - 1;
+        } else if (nextIndex >= totalCards) {
+          nextIndex = 0;
+        }
+
+        const nextCard = document.querySelector(`[data-card-index="${nextIndex}"]`) as HTMLElement | null;
+        nextCard?.focus();
+        setFocusedCardIndex(nextIndex);
+      }
+    },
+    [totalCards]
+  );
+
+  return (
+    <div className="d-flex gap-xl">
+      <div id="controll_buttons" className="d-flex flex-column gap-s">
+        <Button onClick={() => handleFeedBack('info')}>Show info FeedBack</Button>
+        <Button onClick={() => handleFeedBack('error')}>Show Error FeedBack</Button>
+      </div>
+      <div>
+        <InsertClausePanel
+          size="mini"
+          title="Content name"
+          filtersContainer={
+            <>
+              <div className={css({ width: '250px' })}>
+                <Input
+                  aria-label="search content"
+                  size={args.size}
+                  iconBefore="search"
+                  placeholder="Search (/) [content]"
+                  value={searchValue}
+                  onChange={(e) => setSearchValue(e.target.value)}
+                />
+              </div>
+              <div className={css({ width: '222px' })}>
+                <Dropdown
+                  aria-label="search category"
+                  size={args.size}
+                  options={categoryOptions}
+                  value={selectedCategory}
+                  placeholder="Select category"
+                  onChange={(params) => setSelectedCategory(params.value)}
+                  clearable
+                />
+              </div>
+            </>
+          }
+          filterResultsContainer={
+            <div className="d-flex align-items-center" aria-live="polite" aria-atomic="true">
+              <div className="pr-s">
+                {`${filteredCards.length} ${filteredCards.length > 1 ? 'Results' : 'Result'}${
+                  selectedCategory.length > 0 ? ' in' : ''
+                }`}
+              </div>
+              <div>
+                {selectedCategory.length > 0 && (
+                  <Tag onActionClick={() => setSelectedCategory([])}>{selectedCategory[0]?.label}</Tag>
+                )}
+              </div>
+            </div>
+          }
+          feedBack={showFeedBack ? <Feedback {...feedBackProps} /> : null}
+          showFeedBack={showFeedBack}
+          actionItemsContainer={
+            <>
+              <div id="left_action_buttons">
+                <ButtonGroup size={args.size} theme="tertiary">
+                  <Button overrides={getButtonOverrides(args.size)} iconAfter="expand" />
+                  <Button overrides={getButtonOverrides(args.size)} iconAfter="collapsed" />
+                </ButtonGroup>
+              </div>
+              <div id="right_action_buttons" className="d-flex gap-s">
+                <Button size={args.size} theme="tertiary">
+                  Button
+                </Button>
+                <Button size={args.size} theme="tertiary">
+                  Select more
+                </Button>
+              </div>
+            </>
+          }
+        >
+          {filteredCards.map((card, index) => (
+            <div key={card.id}>
+              <InsertCard
+                data-card-index={index}
+                size={args.size}
+                onKeyDown={(e) => handleKeyDown(e, index)}
+                footer={
+                  <div>
+                    <Badge {...badgeStyleProps} size={args.size}>
+                      55
+                    </Badge>
+                    <span className="pl-s">
+                      <Badge {...badgeStyleProps} size={args.size}>
+                        22
+                      </Badge>
+                    </span>
+                  </div>
+                }
+                headerTitleContent={card.title}
+                headerActionButtons={
+                  <ButtonGroup size={args.size} theme="secondary">
+                    <Button size={args.size} overrides={getButtonOverrides(args.size)} iconAfter="playlist_add" />
+                    <Button size={args.size} overrides={getButtonOverrides(args.size)} iconAfter="mode_edit" />
+                  </ButtonGroup>
+                }
+                headerSecondaryContent={
+                  <div className="d-flex align-items-center">
+                    {card.secondaryContent.text}
+                    <span className="ml-s">•</span>
+                    <span className="ml-s">
+                      <Badge {...badgeStyleProps} size={args.size}>
+                        {card.secondaryContent.category}
+                      </Badge>
+                    </span>
+                  </div>
+                }
+              >
+                {highlightText(card.content, searchValue)}
+              </InsertCard>
+            </div>
+          ))}
+        </InsertClausePanel>
+      </div>
+    </div>
+  );
+};

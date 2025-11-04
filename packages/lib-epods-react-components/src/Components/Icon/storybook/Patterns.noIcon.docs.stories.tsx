@@ -7,31 +7,6 @@ import { List } from '../../List';
 export default {
   title: 'Basics/Iconography/Patterns/No Icon On Lists',
   component: List,
-  argTypes: {
-    exampleItems: {
-      table: { category: 'Non-properties' },
-      control: {
-        type: 'select',
-      },
-      name: 'Examples',
-      options: [
-        'Basic list',
-        'Disabled items',
-        'Icons',
-        'Some icons',
-        'Checkboxes (works with multiselect property)',
-        'Grouped',
-        'Nested',
-      ],
-    },
-    multiselect: { table: { category: 'Control' }, control: { type: 'boolean' } },
-    disabled: { table: { disable: true }, control: { type: 'boolean' } },
-    theme: { table: { disable: true }, control: { type: 'boolean' } },
-    onItemSelect: { table: { disable: true }, control: { type: 'boolean' } },
-    items: { table: { disable: true }, control: { type: 'boolean' } },
-    renderAll: { table: { disable: true }, control: { type: 'boolean' } },
-    styleListContainer: { table: { disable: true }, control: { type: 'boolean' } },
-  },
   parameters: {
     //epo: 'drupal-playground',
     docs: {

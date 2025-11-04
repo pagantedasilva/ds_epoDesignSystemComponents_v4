@@ -116,6 +116,20 @@ export const argTypes = {
     defaultValue: false,
     control: { type: 'boolean' },
   },
+  highlightedSearch: {
+    description: 'Defines if the searched characters should be highlighted.',
+    table: {
+      category: 'Behaviour',
+      type: {
+        summary: 'Boolean',
+      },
+      defaultValue: {
+        summary: false,
+      },
+    },
+    control: 'boolean',
+    defaultValue: false,
+  },
   isLoading: {
     description: 'Defines if the select is in a loading (async) state',
     table: { category: 'Theme and layout' },

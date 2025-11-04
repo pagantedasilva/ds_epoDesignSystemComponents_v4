@@ -3,7 +3,7 @@
 [class^='icon-'],
 [class*=' icon-'] {
   /* use !important to prevent issues with browser extensions that change fonts */
-  font-family: '#{$icomoon-font-family}', '#{$epods-icon-font-family}' !important;
+  font-family: '#{$epods-icon-font-family}', '#{$icomoon-font-family}' !important;
   speak: never;
   font-style: normal;
   font-weight: normal;
@@ -454,6 +454,9 @@
 }
 .icon-BMCD_logo::before {
   content: '\edf7';
+}
+.icon-BoA_logo::before {
+  content: '\ee15';
 }
 .icon-book_account_outline::before {
   content: '\ed34';
@@ -1217,6 +1220,9 @@
 .icon-editor_library::before {
   content: '\ecc3';
 }
+.icon-eDrex_logo::before {
+  content: '\ee17';
+}
 .icon-eject::before {
   content: '\e9f1';
 }
@@ -1675,6 +1681,12 @@
 }
 .icon-format_list_bulleted::before {
   content: '\ea4d';
+}
+.icon-format_list_nested::before {
+  content: '\ee14';
+}
+.icon-legal_numbering::before {
+  content: '\ee14';
 }
 .icon-format_list_numbered::before {
   content: '\ea4e';
@@ -3109,6 +3121,9 @@
 }
 .icon-search_concept::before {
   content: '\ecb6';
+}
+.icon-search_overview_logo::before {
+  content: '\ee18';
 }
 .icon-search_phase::before {
   content: '\edbf';

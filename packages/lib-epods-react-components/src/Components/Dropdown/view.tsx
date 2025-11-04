@@ -124,6 +124,11 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
     );
   };
 
+  const renderHighlight = (text?: string) => {
+    if (!text) return;
+    return highlightedSearch ? applyHighlight(text) : text;
+  };
+
   const getLabel = React.useCallback(
     ({ option }: Option) => {
       const itemBefore = value?.find((element: Option) => element.id == option.id) ? (
@@ -157,10 +162,10 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
               }}
             >
               {itemBefore}
-              <span>{highlightedSearch ? applyHighlight(option.before) : option.before}</span>
+              <span>{renderHighlight(option.before)}</span>
               {/* Note: we need font-family inherit as the selected one
             is bold and the global styles for the span override this :( */}
-              <OptionLabel>{highlightedSearch ? applyHighlight(option.label) : option.label}</OptionLabel>
+              <OptionLabel>{renderHighlight(option.label)}</OptionLabel>
               <span>{option.after}</span>
             </div>
           )}

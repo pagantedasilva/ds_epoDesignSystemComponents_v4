@@ -82,7 +82,7 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
       <FormControl
         ref={ref}
         {...rest}
-        label={<LabelWrapper>{renderLabel() as ReactNode}</LabelWrapper>}
+        label={label ? <LabelWrapper>{renderLabel() as ReactNode}</LabelWrapper> : undefined}
         caption={finalCaption}
         overrides={mergeOverrides(overrides(props), passedOverrides)}
       >

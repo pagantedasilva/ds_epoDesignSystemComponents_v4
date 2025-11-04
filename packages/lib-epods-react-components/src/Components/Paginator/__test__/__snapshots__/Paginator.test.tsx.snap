@@ -11,9 +11,11 @@ exports[`Paginator with ButtonsItemsGoTo template is rendered 1`] = `
       part="epo-paginator-40x"
     >
       <div
+        aria-label="Pagination"
         class="p-paginator p-component"
         data-pc-name="paginator"
         data-pc-section="root"
+        role="navigation"
       >
         <div
           class="first-page-link"
@@ -64,6 +66,7 @@ exports[`Paginator with ButtonsItemsGoTo template is rendered 1`] = `
           data-pc-section="pages"
         >
           <button
+            aria-current="true"
             class="p-highlight p-page-btn epo_ae epo_af epo_ag epo_ah epo_ai epo_aj epo_ak epo_al epo_am epo_an epo_ao epo_ap epo_aq epo_ar epo_as epo_at epo_au epo_av epo_aw epo_ax epo_ay epo_az epo_b0 epo_b1 epo_b2 epo_b3 epo_b4 epo_b5 epo_b6 epo_b7 epo_b8 epo_b9 epo_ba epo_bb epo_bc epo_bd epo_be epo_bf epo_bg epo_bh epo_bi epo_bj epo_bk epo_bl epo_bm epo_bn epo_bo epo_bp epo_bq epo_br epo_bs epo_bt epo_bu epo_bv epo_bw epo_bx epo_by epo_bz epo_c0 epo_c1 epo_c2 epo_c3 epo_c4 epo_c5 epo_c6 epo_c7 epo_c8"
             data-baseweb="button"
             data-epo="epo-button-40x"
@@ -76,6 +79,7 @@ exports[`Paginator with ButtonsItemsGoTo template is rendered 1`] = `
              
           </button>
           <button
+            aria-current="false"
             class=" p-page-btn epo_ae epo_af epo_ag epo_ah epo_ai epo_aj epo_ak epo_al epo_am epo_an epo_ao epo_ap epo_aq epo_ar epo_as epo_at epo_au epo_av epo_aw epo_ax epo_ay epo_az epo_b0 epo_b1 epo_b2 epo_b3 epo_b4 epo_b5 epo_b6 epo_b7 epo_b8 epo_b9 epo_ba epo_bb epo_bc epo_bd epo_be epo_bf epo_bg epo_bh epo_bi epo_bj epo_bk epo_bl epo_bm epo_bn epo_bo epo_bp epo_bq epo_br epo_bs epo_bt epo_bu epo_bv epo_bw epo_bx epo_by epo_bz epo_c0 epo_c1 epo_c2 epo_c3 epo_c4 epo_c5 epo_c6 epo_c7 epo_c8"
             data-baseweb="button"
             data-epo="epo-button-40x"
@@ -88,6 +92,7 @@ exports[`Paginator with ButtonsItemsGoTo template is rendered 1`] = `
              
           </button>
           <button
+            aria-current="false"
             class=" p-page-btn epo_ae epo_af epo_ag epo_ah epo_ai epo_aj epo_ak epo_al epo_am epo_an epo_ao epo_ap epo_aq epo_ar epo_as epo_at epo_au epo_av epo_aw epo_ax epo_ay epo_az epo_b0 epo_b1 epo_b2 epo_b3 epo_b4 epo_b5 epo_b6 epo_b7 epo_b8 epo_b9 epo_ba epo_bb epo_bc epo_bd epo_be epo_bf epo_bg epo_bh epo_bi epo_bj epo_bk epo_bl epo_bm epo_bn epo_bo epo_bp epo_bq epo_br epo_bs epo_bt epo_bu epo_bv epo_bw epo_bx epo_by epo_bz epo_c0 epo_c1 epo_c2 epo_c3 epo_c4 epo_c5 epo_c6 epo_c7 epo_c8"
             data-baseweb="button"
             data-epo="epo-button-40x"
@@ -100,6 +105,7 @@ exports[`Paginator with ButtonsItemsGoTo template is rendered 1`] = `
              
           </button>
           <button
+            aria-current="false"
             class=" p-page-btn epo_ae epo_af epo_ag epo_ah epo_ai epo_aj epo_ak epo_al epo_am epo_an epo_ao epo_ap epo_aq epo_ar epo_as epo_at epo_au epo_av epo_aw epo_ax epo_ay epo_az epo_b0 epo_b1 epo_b2 epo_b3 epo_b4 epo_b5 epo_b6 epo_b7 epo_b8 epo_b9 epo_ba epo_bb epo_bc epo_bd epo_be epo_bf epo_bg epo_bh epo_bi epo_bj epo_bk epo_bl epo_bm epo_bn epo_bo epo_bp epo_bq epo_br epo_bs epo_bt epo_bu epo_bv epo_bw epo_bx epo_by epo_bz epo_c0 epo_c1 epo_c2 epo_c3 epo_c4 epo_c5 epo_c6 epo_c7 epo_c8"
             data-baseweb="button"
             data-epo="epo-button-40x"
@@ -112,6 +118,7 @@ exports[`Paginator with ButtonsItemsGoTo template is rendered 1`] = `
              
           </button>
           <button
+            aria-current="false"
             class=" p-page-btn epo_ae epo_af epo_ag epo_ah epo_ai epo_aj epo_ak epo_al epo_am epo_an epo_ao epo_ap epo_aq epo_ar epo_as epo_at epo_au epo_av epo_aw epo_ax epo_ay epo_az epo_b0 epo_b1 epo_b2 epo_b3 epo_b4 epo_b5 epo_b6 epo_b7 epo_b8 epo_b9 epo_ba epo_bb epo_bc epo_bd epo_be epo_bf epo_bg epo_bh epo_bi epo_bj epo_bk epo_bl epo_bm epo_bn epo_bo epo_bp epo_bq epo_br epo_bs epo_bt epo_bu epo_bv epo_bw epo_bx epo_by epo_bz epo_c0 epo_c1 epo_c2 epo_c3 epo_c4 epo_c5 epo_c6 epo_c7 epo_c8"
             data-baseweb="button"
             data-epo="epo-button-40x"
@@ -214,6 +221,7 @@ exports[`Paginator with ButtonsItemsGoTo template is rendered 1`] = `
             <div
               aria-expanded="false"
               aria-haspopup="listbox"
+              aria-label="Items per page"
               class="p-dropdown-trigger"
               data-pc-section="trigger"
               role="button"
@@ -246,6 +254,7 @@ exports[`Paginator with ButtonsItemsGoTo template is rendered 1`] = `
             >
               <input
                 aria-invalid="false"
+                aria-label="Page number"
                 aria-required="false"
                 autocomplete="off"
                 class="epo_ct epo_bn epo_dr epo_ds epo_dt epo_du epo_dv epo_dw epo_dx epo_dy epo_aq epo_cw epo_da epo_bx epo_dz epo_e0 epo_e1 epo_e2 epo_e3 epo_e4 epo_d4 epo_d5 epo_bc epo_d6 epo_ch epo_e5 epo_e6 epo_dg"
@@ -279,9 +288,11 @@ exports[`Paginator with ButtonsItemsGoToBorder template is rendered 1`] = `
       part="epo-paginator-40x"
     >
       <div
+        aria-label="Pagination"
         class="p-paginator p-component"
         data-pc-name="paginator"
         data-pc-section="root"
+        role="navigation"
       >
         <div
           class="first-page-link-border"
@@ -333,6 +344,7 @@ exports[`Paginator with ButtonsItemsGoToBorder template is rendered 1`] = `
           data-pc-section="pages"
         >
           <button
+            aria-current="true"
             class="p-highlight p-page-btn epo_ae epo_af epo_ag epo_ah epo_ai epo_aj epo_ak epo_al epo_am epo_an epo_ao epo_ap epo_aq epo_ar epo_as epo_at epo_au epo_av epo_aw epo_ax epo_ay epo_az epo_b0 epo_ck epo_cl epo_cm epo_cn epo_b5 epo_b6 epo_b7 epo_b8 epo_b9 epo_ba epo_bb epo_bc epo_bd epo_be epo_bf epo_bg epo_bh epo_bi epo_bj epo_bk epo_bl epo_bm epo_co epo_bo epo_bp epo_bq epo_br epo_bs epo_bt epo_bu epo_bv epo_bw epo_bx epo_by epo_bz epo_cp epo_cq epo_cr epo_cs epo_c4 epo_c5 epo_c6 epo_c7 epo_c8"
             data-baseweb="button"
             data-epo="epo-button-40x"
@@ -345,6 +357,7 @@ exports[`Paginator with ButtonsItemsGoToBorder template is rendered 1`] = `
              
           </button>
           <button
+            aria-current="false"
             class=" p-page-btn epo_ae epo_af epo_ag epo_ah epo_ai epo_aj epo_ak epo_al epo_am epo_an epo_ao epo_ap epo_aq epo_ar epo_as epo_at epo_au epo_av epo_aw epo_ax epo_ay epo_az epo_b0 epo_ck epo_cl epo_cm epo_cn epo_b5 epo_b6 epo_b7 epo_b8 epo_b9 epo_ba epo_bb epo_bc epo_bd epo_be epo_bf epo_bg epo_bh epo_bi epo_bj epo_bk epo_bl epo_bm epo_co epo_bo epo_bp epo_bq epo_br epo_bs epo_bt epo_bu epo_bv epo_bw epo_bx epo_by epo_bz epo_cp epo_cq epo_cr epo_cs epo_c4 epo_c5 epo_c6 epo_c7 epo_c8"
             data-baseweb="button"
             data-epo="epo-button-40x"
@@ -357,6 +370,7 @@ exports[`Paginator with ButtonsItemsGoToBorder template is rendered 1`] = `
              
           </button>
           <button
+            aria-current="false"
             class=" p-page-btn epo_ae epo_af epo_ag epo_ah epo_ai epo_aj epo_ak epo_al epo_am epo_an epo_ao epo_ap epo_aq epo_ar epo_as epo_at epo_au epo_av epo_aw epo_ax epo_ay epo_az epo_b0 epo_ck epo_cl epo_cm epo_cn epo_b5 epo_b6 epo_b7 epo_b8 epo_b9 epo_ba epo_bb epo_bc epo_bd epo_be epo_bf epo_bg epo_bh epo_bi epo_bj epo_bk epo_bl epo_bm epo_co epo_bo epo_bp epo_bq epo_br epo_bs epo_bt epo_bu epo_bv epo_bw epo_bx epo_by epo_bz epo_cp epo_cq epo_cr epo_cs epo_c4 epo_c5 epo_c6 epo_c7 epo_c8"
             data-baseweb="button"
             data-epo="epo-button-40x"
@@ -369,6 +383,7 @@ exports[`Paginator with ButtonsItemsGoToBorder template is rendered 1`] = `
              
           </button>
           <button
+            aria-current="false"
             class=" p-page-btn epo_ae epo_af epo_ag epo_ah epo_ai epo_aj epo_ak epo_al epo_am epo_an epo_ao epo_ap epo_aq epo_ar epo_as epo_at epo_au epo_av epo_aw epo_ax epo_ay epo_az epo_b0 epo_ck epo_cl epo_cm epo_cn epo_b5 epo_b6 epo_b7 epo_b8 epo_b9 epo_ba epo_bb epo_bc epo_bd epo_be epo_bf epo_bg epo_bh epo_bi epo_bj epo_bk epo_bl epo_bm epo_co epo_bo epo_bp epo_bq epo_br epo_bs epo_bt epo_bu epo_bv epo_bw epo_bx epo_by epo_bz epo_cp epo_cq epo_cr epo_cs epo_c4 epo_c5 epo_c6 epo_c7 epo_c8"
             data-baseweb="button"
             data-epo="epo-button-40x"
@@ -381,6 +396,7 @@ exports[`Paginator with ButtonsItemsGoToBorder template is rendered 1`] = `
              
           </button>
           <button
+            aria-current="false"
             class=" p-page-btn epo_ae epo_af epo_ag epo_ah epo_ai epo_aj epo_ak epo_al epo_am epo_an epo_ao epo_ap epo_aq epo_ar epo_as epo_at epo_au epo_av epo_aw epo_ax epo_ay epo_az epo_b0 epo_ck epo_cl epo_cm epo_cn epo_b5 epo_b6 epo_b7 epo_b8 epo_b9 epo_ba epo_bb epo_bc epo_bd epo_be epo_bf epo_bg epo_bh epo_bi epo_bj epo_bk epo_bl epo_bm epo_co epo_bo epo_bp epo_bq epo_br epo_bs epo_bt epo_bu epo_bv epo_bw epo_bx epo_by epo_bz epo_cp epo_cq epo_cr epo_cs epo_c4 epo_c5 epo_c6 epo_c7 epo_c8"
             data-baseweb="button"
             data-epo="epo-button-40x"
@@ -484,6 +500,7 @@ exports[`Paginator with ButtonsItemsGoToBorder template is rendered 1`] = `
             <div
               aria-expanded="false"
               aria-haspopup="listbox"
+              aria-label="Items per page"
               class="p-dropdown-trigger"
               data-pc-section="trigger"
               role="button"
@@ -516,6 +533,7 @@ exports[`Paginator with ButtonsItemsGoToBorder template is rendered 1`] = `
             >
               <input
                 aria-invalid="false"
+                aria-label="Page number"
                 aria-required="false"
                 autocomplete="off"
                 class="epo_ct epo_bn epo_dr epo_ds epo_dt epo_du epo_dv epo_dw epo_dx epo_dy epo_aq epo_cw epo_da epo_bx epo_dz epo_e0 epo_e1 epo_e2 epo_e3 epo_e4 epo_d4 epo_d5 epo_bc epo_d6 epo_ch epo_e5 epo_e6 epo_dg"
@@ -549,10 +567,12 @@ exports[`Paginator with GoTo template is rendered 1`] = `
       part="epo-paginator-40x"
     >
       <div
+        aria-label="Pagination"
         class="p-paginator p-component"
         data-pc-name="paginator"
         data-pc-section="root"
         data-testid="paginator-goto"
+        role="navigation"
       >
         <div
           class="first-page-link"
@@ -611,6 +631,7 @@ exports[`Paginator with GoTo template is rendered 1`] = `
             >
               <input
                 aria-invalid="false"
+                aria-label="Page number"
                 aria-required="false"
                 autocomplete="off"
                 class="epo_ct epo_bn epo_dr epo_ds epo_dt epo_du epo_dv epo_dw epo_dx epo_dy epo_aq epo_cw epo_da epo_bx epo_dz epo_e0 epo_e1 epo_e2 epo_e3 epo_e4 epo_d4 epo_d5 epo_bc epo_d6 epo_ch epo_e5 epo_e6 epo_dg"
@@ -686,9 +707,11 @@ exports[`Paginator with GoToBorder template is rendered 1`] = `
       part="epo-paginator-40x"
     >
       <div
+        aria-label="Pagination"
         class="p-paginator p-component"
         data-pc-name="paginator"
         data-pc-section="root"
+        role="navigation"
       >
         <div
           class="first-page-link-border"
@@ -747,6 +770,7 @@ exports[`Paginator with GoToBorder template is rendered 1`] = `
             >
               <input
                 aria-invalid="false"
+                aria-label="Page number"
                 aria-required="false"
                 autocomplete="off"
                 class="epo_ct epo_bn epo_dr epo_ds epo_dt epo_du epo_dv epo_dw epo_dx epo_dy epo_aq epo_cw epo_da epo_bx epo_dz epo_e0 epo_e1 epo_e2 epo_e3 epo_e4 epo_d4 epo_d5 epo_bc epo_d6 epo_ch epo_e5 epo_e6 epo_dg"
@@ -822,10 +846,12 @@ exports[`Paginator with GoToLabel template is rendered 1`] = `
       part="epo-paginator-40x"
     >
       <div
+        aria-label="Pagination"
         class="p-paginator p-component"
         data-pc-name="paginator"
         data-pc-section="root"
         data-testid="paginator-goto"
+        role="navigation"
       >
         <div
           class="first-page-link"
@@ -886,6 +912,7 @@ exports[`Paginator with GoToLabel template is rendered 1`] = `
             >
               <input
                 aria-invalid="false"
+                aria-label="Page number"
                 aria-required="false"
                 autocomplete="off"
                 class="epo_ct epo_bn epo_dr epo_ds epo_dt epo_du epo_dv epo_dw epo_dx epo_dy epo_aq epo_cw epo_da epo_bx epo_dz epo_e0 epo_e1 epo_e2 epo_e3 epo_e4 epo_d4 epo_d5 epo_bc epo_d6 epo_ch epo_e5 epo_e6 epo_dg"
@@ -967,10 +994,12 @@ exports[`Paginator with GoToLabelBorder template is rendered 1`] = `
       part="epo-paginator-40x"
     >
       <div
+        aria-label="Pagination"
         class="p-paginator p-component"
         data-pc-name="paginator"
         data-pc-section="root"
         data-testid="paginator-goto"
+        role="navigation"
       >
         <div
           class="first-page-link-border"
@@ -1031,6 +1060,7 @@ exports[`Paginator with GoToLabelBorder template is rendered 1`] = `
             >
               <input
                 aria-invalid="false"
+                aria-label="Page number"
                 aria-required="false"
                 autocomplete="off"
                 class="epo_ct epo_bn epo_dr epo_ds epo_dt epo_du epo_dv epo_dw epo_dx epo_dy epo_aq epo_cw epo_da epo_bx epo_dz epo_e0 epo_e1 epo_e2 epo_e3 epo_e4 epo_d4 epo_d5 epo_bc epo_d6 epo_ch epo_e5 epo_e6 epo_dg"
@@ -1112,10 +1142,12 @@ exports[`Paginator with ItemsLabel template is rendered 1`] = `
       part="epo-paginator-40x"
     >
       <div
+        aria-label="Pagination"
         class="p-paginator p-component"
         data-pc-name="paginator"
         data-pc-section="root"
         data-testid="paginator-label"
+        role="navigation"
       >
         <span
           style="user-select: none; margin-right: 12px;"
@@ -1170,6 +1202,7 @@ exports[`Paginator with ItemsLabel template is rendered 1`] = `
             <div
               aria-expanded="false"
               aria-haspopup="listbox"
+              aria-label="Items per page"
               class="p-dropdown-trigger"
               data-pc-section="trigger"
               role="button"
@@ -1254,10 +1287,12 @@ exports[`Paginator with ItemsLabelBorder template is rendered 1`] = `
       part="epo-paginator-40x"
     >
       <div
+        aria-label="Pagination"
         class="p-paginator p-component"
         data-pc-name="paginator"
         data-pc-section="root"
         data-testid="paginator-label-border"
+        role="navigation"
       >
         <span
           style="user-select: none; margin-right: 12px;"
@@ -1312,6 +1347,7 @@ exports[`Paginator with ItemsLabelBorder template is rendered 1`] = `
             <div
               aria-expanded="false"
               aria-haspopup="listbox"
+              aria-label="Items per page"
               class="p-dropdown-trigger"
               data-pc-section="trigger"
               role="button"
@@ -1396,9 +1432,11 @@ exports[`Paginator with Label template is rendered 1`] = `
       part="epo-paginator-40x"
     >
       <div
+        aria-label="Pagination"
         class="p-paginator p-component"
         data-pc-name="paginator"
         data-pc-section="root"
+        role="navigation"
       >
         <div
           class="first-page-link"
@@ -1511,10 +1549,12 @@ exports[`Paginator with LabelBorder template is rendered 1`] = `
       part="epo-paginator-40x"
     >
       <div
+        aria-label="Pagination"
         class="p-paginator p-component"
         data-pc-name="paginator"
         data-pc-section="root"
         data-testid="paginator-label-border"
+        role="navigation"
       >
         <div
           class="first-page-link-border"
@@ -1629,9 +1669,11 @@ exports[`Paginator with Toolbar template is rendered 1`] = `
       part="epo-paginator-40x"
     >
       <div
+        aria-label="Pagination"
         class="p-paginator p-component"
         data-pc-name="paginator"
         data-pc-section="root"
+        role="navigation"
       >
         <button
           aria-label="First page"
@@ -1705,7 +1747,6 @@ exports[`Paginator with Toolbar template is rendered 1`] = `
                   <div
                     aria-label="Selected 5."
                     class="epo_bv epo_ci epo_bx epo_bn epo_dv epo_dx epo_dw epo_dy epo_ar epo_ct epo_aq epo_b7 epo_b9 epo_fk epo_b8 epo_fd epo_fe epo_fp epo_d9 epo_fl epo_fq"
-                    role="listbox"
                   >
                     <input
                       aria-autocomplete="list"

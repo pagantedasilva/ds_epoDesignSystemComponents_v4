@@ -108,33 +108,33 @@ export const Example = () => {
     >
       <Column
         field="tag"
-        header="SVG Icon"
+        header="SVG Icon component"
         body={tagBodyTemplate}
         sortable
         filterMatchMode="contains"
         filterField="data.tag"
         sortField="data.tag"
-        style={{ width: '80px' }}
+        style={{ width: '100px' }}
       />
       <Column
         field="v2"
-        header="V2 Icon"
+        header="EPO-DS-Custom-Icon-Font-V2"
         body={iconBodyV2Template}
         sortable
         filterMatchMode="contains"
         filterField="data.ligature"
         sortField="data.ligature"
-        style={{ width: '80px' }}
+        style={{ width: '200px' }}
       />
       <Column
         field="v3"
-        header="V3 Icon"
+        header="EPO-DS-Icon-Font-V3"
         body={iconBodyV3Template}
         sortable
         filterMatchMode="contains"
         filterField="data.ligature"
         sortField="data.ligature"
-        style={{ width: '80px' }}
+        style={{ width: '200px' }}
       />
       <Column
         field="ligature"
@@ -144,7 +144,7 @@ export const Example = () => {
         filterMatchMode="contains"
         filterField="data.ligature"
         sortField="data.ligature"
-        style={{ width: '300px' }}
+        style={{ width: '200px' }}
       />
       <Column
         field="text"
@@ -154,7 +154,7 @@ export const Example = () => {
         filterMatchMode="contains"
         filterField="data.text"
         sortField="data.text"
-        style={{ width: '300px' }}
+        style={{ width: '200px' }}
       />
       <Column
         field="description"

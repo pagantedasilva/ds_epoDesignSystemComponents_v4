@@ -62,7 +62,7 @@ export const linkStyles = ({ disabled, size }: { disabled: boolean; size: TSize 
       color: disabled ? 'var(--epods--color-link-text-disabled)' : 'var(--epods--color-link-text-active)',
       textDecoration: 'none',
     },
-    ':visited': {
+    ':visited, :visited:active': {
       color: disabled ? 'var(--epods--color-link-text-disabled)' : 'var(--epods--color-link-text-visited)',
       textDecoration: 'none',
     },
@@ -92,9 +92,8 @@ export const StyledLink = styled<'a', IDummyProps, typeof Theme>('a', ({ disable
     color: disabled ? 'var(--epods--color-link-text-disabled)' : 'var(--epods--color-link-text-active)',
     textDecoration: 'none',
   },
-  ':visited': {
+  ':visited, :visited i, :visited:hover, :visited:active': {
     color: disabled ? 'var(--epods--color-link-text-disabled)' : 'var(--epods--color-link-text-visited)',
-    textDecoration: 'none',
   },
   ':focus': focusRing,
   '::after': {
@@ -113,21 +112,12 @@ export const StyledLink = styled<'a', IDummyProps, typeof Theme>('a', ({ disable
 }));
 
 /** Icons */
-export const iconStyles = ({ disabled, size = 'default' }: IDummyProps, propsStyles?: StyleObject): StyleObject => ({
+export const iconStyles = ({ size = 'default' }: IDummyProps, propsStyles?: StyleObject): StyleObject => ({
   fontSize: getFontSize(size),
   fontWeight: 'normal',
   lineHeight: getLineHeight(size),
   verticalAlign: 'sub',
-  color: disabled ? 'var(--epods--color-link-text-disabled)' : 'var(--epods--color-link-text)',
-  ':hover': {
-    color: disabled ? 'var(--epods--color-link-text-disabled)' : 'var(--epods--color-link-text-hover)',
-  },
-  ':active': {
-    color: disabled ? 'var(--epods--color-link-text-disabled)' : 'var(--epods--color-link-text-active)',
-  },
-  ':visited': {
-    color: disabled ? 'var(--epods--color-link-text-disabled)' : 'var(--epods--color-link-text-visited)',
-  },
+  color: 'inherit',
   ...propsStyles,
 });
 

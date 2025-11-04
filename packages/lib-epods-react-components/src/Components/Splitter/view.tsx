@@ -11,6 +11,7 @@ export const View = React.forwardRef((props: ISmartProps, ref: any) => {
       pt={{
         ...pt,
         gutter: {
+          ...pt?.gutter,
           onDoubleClick: onGutterDoubleClick,
           tabIndex: 0,
           style: {

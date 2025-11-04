@@ -4,6 +4,7 @@ import { axe, toHaveNoViolations } from 'jest-axe';
 
 import { Dialog } from '..';
 import { wrappedWithTheme } from '../../../Utilities/test/test-utils';
+import { HeaderProps } from '../../Header';
 
 describe('Dialog component', () => {
   const DialogWithThemeDefault = wrappedWithTheme(
@@ -13,9 +14,10 @@ describe('Dialog component', () => {
   );
 
   afterEach(cleanup);
+
   expect.extend(toHaveNoViolations);
 
-  xtest('has no a11y errors', async () => {
+  test.skip('has no a11y errors', async () => {
     const { container } = render(<DialogWithThemeDefault />);
     const results = await axe(container);
     expect(results).toHaveNoViolations();
@@ -57,6 +59,36 @@ describe('Dialog component', () => {
     const { container } = render(<DialogWithTheme />);
 
     expect(container.querySelector('.icon-chat_bubble')).not.toBeInTheDocument();
+  });
+
+  test('applies headerProps to the DialogHeader component', () => {
+    const DialogWithTheme = wrappedWithTheme(
+      <Dialog
+        icon="chat"
+        kind="neutral"
+        isOpen
+        data-testid="epo-dialog"
+        header={<div>Test header</div>}
+        headerProps={{
+          $style: {
+            color: 'red',
+          },
+          ...({ 'data-testid': 'dialog-header' } as HeaderProps),
+        }}
+      >
+        <p>Dialog body text</p>
+      </Dialog>
+    );
+
+    render(<DialogWithTheme />);
+
+    const header = screen.getByTestId('dialog-header');
+    const headerStyle = window.getComputedStyle(header);
+    const headerColor = headerStyle.getPropertyValue('color');
+
+    expect(header).toBeInTheDocument();
+
+    expect(headerColor).toBe('red');
   });
 
   test('contains draggable div', () => {

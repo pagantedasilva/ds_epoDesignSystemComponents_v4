@@ -176,6 +176,7 @@ const RowsPerPageDropdownDropdownTemplate = (options: PaginatorRowsPerPageDropdo
         appendTo={document.body}
         style={{ display: 'flex', justifyContent: 'center', alignItems: 'center' }}
         dropdownIcon={<MIcon icon="keyboard_arrow_down" />}
+        ariaLabel="Items per page"
       />
     </span>
   );
@@ -193,6 +194,7 @@ const RowsPerPageDropdownDropdownTemplateWithLabel = (options: PaginatorRowsPerP
           appendTo={document.body}
           style={{ display: 'flex', justifyContent: 'center', alignItems: 'center' }}
           dropdownIcon={<MIcon icon="keyboard_arrow_down" />}
+          ariaLabel="Items per page"
         />
       </span>
     </>
@@ -269,6 +271,7 @@ const CurrentPageReportWithSimpleInput = (options: PaginatorJumpToPageInputOptio
       <Input
         style={{ width: '60px', height: '30px' }}
         value={value}
+        aria-label="Page number"
         onChange={(event) => {
           // @ts-ignore (PrimeReact type seems wrong, onChange expects an 'onChange' event {value: X})
           options.onChange({ value: event.target.value });
@@ -291,6 +294,7 @@ const CurrentPageReportWithInputAndLabel = (options: PaginatorJumpToPageInputOpt
       <Input
         style={{ width: '60px', height: '30px' }}
         value={value}
+        aria-label="Page number"
         onChange={(event) => {
           // @ts-ignore (PrimeReact type seems wrong, onChange expects an 'onChange' event {value: X})
           options.onChange({ value: event.target.value });
@@ -333,6 +337,7 @@ const CurrentPageReportWithInputAndGoToLabel = (options: PaginatorJumpToPageInpu
       <Input
         style={{ width: '60px', height: '30px' }}
         value={value}
+        aria-label="Page number"
         onChange={(event) => {
           // @ts-ignore (PrimeReact type seems wrong, onChange expects an 'onChange' event {value: X})
           options.onChange({ value: event.target.value });
@@ -389,6 +394,11 @@ const CurrentPageReportWithSearch = (options: PaginatorJumpToPageInputOptions, s
                 position: 'relative',
                 borderRadius: '0px !important',
               };
+            },
+          },
+          InputContainer: {
+            props: {
+              role: undefined,
             },
           },
         }}
@@ -502,6 +512,7 @@ export const ButtonsItemsGoTo: PaginatorTemplateOptions = {
         className={`${highlightClass} p-page-btn`}
         theme="tertiary-phantom"
         onClick={options.onClick}
+        aria-current={options.page === options.currentPage}
       >
         {options.page + 1}
         <Ripple />
@@ -528,6 +539,7 @@ export const ButtonsItemsGoToCorporate = (
         className={`${highlightClass} p-page-btn`}
         theme="tertiary-phantom"
         onClick={options.onClick}
+        aria-current={options.page === options.currentPage}
       >
         {options.page + 1}
         <Ripple />
@@ -564,6 +576,7 @@ export const ButtonsItemsGoToBorder: PaginatorTemplateOptions = {
         className={`${highlightClass} p-page-btn`}
         theme="tertiary"
         onClick={options.onClick}
+        aria-current={options.page === options.currentPage}
       >
         {options.page + 1}
         <Ripple />

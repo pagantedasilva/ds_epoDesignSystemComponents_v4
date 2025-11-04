@@ -1431,6 +1431,10 @@ import { CdRotation } from '@epo/epods-svg-icons/lib/Icons/CdRotation';
 import { AiStars } from '@epo/epods-svg-icons/lib/Icons/AiStars';
 import { EditSquare } from '@epo/epods-svg-icons/lib/Icons/EditSquare';
 import { EditSquareOutline } from '@epo/epods-svg-icons/lib/Icons/EditSquareOutline';
+import { BoALogo } from '@epo/epods-svg-icons/lib/Icons/BoALogo';
+import { EDrexLogo } from '@epo/epods-svg-icons/lib/Icons/EDrexLogo';
+import { FormatListNested } from '@epo/epods-svg-icons/lib/Icons/FormatListNested';
+import { SearchOverviewLogo } from '@epo/epods-svg-icons/lib/Icons/SearchOverviewLogo';
 
 export const data = [
   {
@@ -14334,6 +14338,42 @@ export const data = [
       tag: <EditSquareOutline />,
       ligature: 'edit_square_outline',
       description: 'import { EditSquareOutline } from "@epo/epods-svg-icons/lib/Icons/EditSquareOutline"',
+    },
+  },
+  {
+    data: {
+      title: 'BoALogo',
+      text: 'BoALogo',
+      tag: <BoALogo />,
+      ligature: 'BoA_logo',
+      description: 'import { BoALogo } from "@epo/epods-svg-icons/lib/Icons/BoALogo"',
+    },
+  },
+  {
+    data: {
+      title: 'EDrexLogo',
+      text: 'EDrexLogo',
+      tag: <EDrexLogo />,
+      ligature: 'eDrex_logo',
+      description: 'import { EDrexLogo } from "@epo/epods-svg-icons/lib/Icons/EDrexLogo"',
+    },
+  },
+  {
+    data: {
+      title: 'SearchOverviewLogo',
+      text: 'SearchOverviewLogo',
+      tag: <SearchOverviewLogo />,
+      ligature: 'search_overview_logo',
+      description: 'import { SearchOverviewLogo } from "@epo/epods-svg-icons/lib/Icons/SearchOverviewLogo"',
+    },
+  },
+  {
+    data: {
+      title: 'FormatListNested',
+      text: 'FormatListNested',
+      tag: <FormatListNested />,
+      ligature: 'format_list_nested',
+      description: 'import { FormatListNested } from "@epo/epods-svg-icons/lib/Icons/FormatListNested"',
     },
   },
 ];

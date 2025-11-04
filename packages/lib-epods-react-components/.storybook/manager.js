@@ -10,14 +10,24 @@ import '../lib/CSS/utilities.min.css';
 
 addons.register('DS/version-badge', () => {
   const version = pjson.version;
+  const dataAttr = 'data-sb-id';
+  const attrValue = 'neutral';
 
-  const style = document.createElement('style');
-  style.textContent = `
+  let style = document.head.querySelector(`style[${dataAttr}="${attrValue}"]`);
+
+  const content = `
     div#storybook-explorer-menu::before {
       content: 'Version ${version.substring(0, version.lastIndexOf('.'))}';
     }
   `;
-  document.head.appendChild(style);
+  if (style) {
+    style.textContent = content;
+  } else {
+    style = document.createElement('style');
+    style.setAttribute(dataAttr, attrValue);
+    style.textContent = content;
+    document.head.appendChild(style);
+  }
 });
 
 addons.setConfig({
