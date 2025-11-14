@@ -192,12 +192,6 @@ importers:
       axe-core:
         specifier: 4.8.2
         version: 4.8.2
-      axios:
-        specifier: 1.7.4
-        version: 1.7.4
-      axios-mock-adapter:
-        specifier: 1.22.0
-        version: 1.22.0(axios@1.7.4)
       babel-loader:
         specifier: 9.1.3
         version: 9.1.3(@babel/core@7.23.3)(webpack@5.94.0)
@@ -374,7 +368,7 @@ importers:
         version: 5.2.2
       webpack:
         specifier: 5.94.0
-        version: 5.94.0(webpack-cli@5.1.4)
+        version: 5.94.0
       webpack-bundle-analyzer:
         specifier: 4.10.1
         version: 4.10.1
@@ -3900,14 +3894,6 @@ packages:
   axe-core@4.8.2:
     resolution: {integrity: sha512-/dlp0fxyM3R8YW7MFzaHWXrf4zzbr0vaYb23VBFCl83R7nWNPg/yaQw2Dc8jzCMmDVLhSdzH8MjrsuIUuvX+6g==}
     engines: {node: '>=4'}
-
-  axios-mock-adapter@1.22.0:
-    resolution: {integrity: sha512-dmI0KbkyAhntUR05YY96qg2H6gg0XMl2+qTW0xmYg6Up+BFBAJYRLROMXRdDEL06/Wqwa0TJThAYvFtSFdRCZw==}
-    peerDependencies:
-      axios: '>= 0.17.0'
-
-  axios@1.7.4:
-    resolution: {integrity: sha512-DukmaFRnY6AzAALSH4J2M3k6PkaC+MfaAGdEERRWcC9q3/TWQwLpHR8ZRLKTdQ3aBDL64EdluRDjJqKw+BPZEw==}
 
   axobject-query@3.2.4:
     resolution: {integrity: sha512-aPTElBrbifBU1krmZxGZOlBkslORe7Ll7+BDnI50Wy4LgOt69luMgevkDfTq1O/ZgprooPCtWpjCwKSZw/iZ4A==}
@@ -12986,7 +12972,7 @@ snapshots:
       react-refresh: 0.11.0
       schema-utils: 4.3.2
       source-map: 0.7.6
-      webpack: 5.94.0(webpack-cli@5.1.4)
+      webpack: 5.94.0
     optionalDependencies:
       '@types/webpack': 4.41.40
       type-fest: 1.4.0
@@ -13261,7 +13247,7 @@ snapshots:
       '@storybook/builder-webpack5': 6.5.9(eslint@8.53.0)(react-dom@18.2.0(react@18.2.0))(react@18.2.0)(typescript@5.2.2)
       react: 18.2.0
       react-dom: 18.2.0(react@18.2.0)
-      webpack: 5.94.0(webpack-cli@5.1.4)
+      webpack: 5.94.0
     transitivePeerDependencies:
       - '@storybook/mdx2-csf'
       - eslint
@@ -13585,7 +13571,7 @@ snapshots:
       terser-webpack-plugin: 5.3.9(webpack@5.94.0)
       ts-dedent: 2.2.0
       util-deprecate: 1.0.2
-      webpack: 5.94.0(webpack-cli@5.1.4)
+      webpack: 5.94.0
       webpack-dev-middleware: 4.3.0(webpack@5.94.0)
       webpack-hot-middleware: 2.26.1
       webpack-virtual-modules: 0.4.6
@@ -13812,7 +13798,7 @@ snapshots:
       ts-dedent: 2.2.0
       unfetch: 4.2.0
       util-deprecate: 1.0.2
-      webpack: 5.94.0(webpack-cli@5.1.4)
+      webpack: 5.94.0
     optionalDependencies:
       typescript: 5.2.2
 
@@ -13958,7 +13944,7 @@ snapshots:
       '@storybook/core-server': 6.5.9(@storybook/builder-webpack5@6.5.9(eslint@8.53.0)(react-dom@18.2.0(react@18.2.0))(react@18.2.0)(typescript@5.2.2))(@storybook/manager-webpack5@6.5.9(eslint@8.53.0)(react-dom@18.2.0(react@18.2.0))(react@18.2.0)(typescript@5.2.2))(eslint@8.53.0)(react-dom@18.2.0(react@18.2.0))(react@18.2.0)(typescript@5.2.2)
       react: 18.2.0
       react-dom: 18.2.0(react@18.2.0)
-      webpack: 5.94.0(webpack-cli@5.1.4)
+      webpack: 5.94.0
     optionalDependencies:
       '@storybook/builder-webpack5': 6.5.9(eslint@8.53.0)(react-dom@18.2.0(react@18.2.0))(react@18.2.0)(typescript@5.2.2)
       '@storybook/manager-webpack5': 6.5.9(eslint@8.53.0)(react-dom@18.2.0(react@18.2.0))(react@18.2.0)(typescript@5.2.2)
@@ -14099,7 +14085,7 @@ snapshots:
       terser-webpack-plugin: 5.3.9(webpack@5.94.0)
       ts-dedent: 2.2.0
       util-deprecate: 1.0.2
-      webpack: 5.94.0(webpack-cli@5.1.4)
+      webpack: 5.94.0
       webpack-dev-middleware: 4.3.0(webpack@5.94.0)
       webpack-virtual-modules: 0.4.6
     optionalDependencies:
@@ -14184,7 +14170,7 @@ snapshots:
       react-docgen-typescript: 2.4.0(typescript@5.2.2)
       tslib: 2.8.1
       typescript: 5.2.2
-      webpack: 5.94.0(webpack-cli@5.1.4)
+      webpack: 5.94.0
     transitivePeerDependencies:
       - supports-color
 
@@ -14227,7 +14213,7 @@ snapshots:
       require-from-string: 2.0.2
       ts-dedent: 2.2.0
       util-deprecate: 1.0.2
-      webpack: 5.94.0(webpack-cli@5.1.4)
+      webpack: 5.94.0
     optionalDependencies:
       '@babel/core': 7.23.3
       '@storybook/builder-webpack5': 6.5.9(eslint@8.53.0)(react-dom@18.2.0(react@18.2.0))(react@18.2.0)(typescript@5.2.2)
@@ -15422,20 +15408,6 @@ snapshots:
 
   axe-core@4.8.2: {}
 
-  axios-mock-adapter@1.22.0(axios@1.7.4):
-    dependencies:
-      axios: 1.7.4
-      fast-deep-equal: 3.1.3
-      is-buffer: 2.0.5
-
-  axios@1.7.4:
-    dependencies:
-      follow-redirects: 1.15.11
-      form-data: 4.0.4
-      proxy-from-env: 1.1.0
-    transitivePeerDependencies:
-      - debug
-
   axobject-query@3.2.4: {}
 
   babel-core@7.0.0-bridge.0(@babel/core@7.23.3):
@@ -15471,14 +15443,14 @@ snapshots:
       loader-utils: 2.0.4
       make-dir: 3.1.0
       schema-utils: 2.7.1
-      webpack: 5.94.0(webpack-cli@5.1.4)
+      webpack: 5.94.0
 
   babel-loader@9.1.3(@babel/core@7.23.3)(webpack@5.94.0):
     dependencies:
       '@babel/core': 7.23.3
       find-cache-dir: 4.0.0
       schema-utils: 4.3.2
-      webpack: 5.94.0(webpack-cli@5.1.4)
+      webpack: 5.94.0
 
   babel-plugin-add-react-displayname@0.0.5: {}
 
@@ -16505,7 +16477,7 @@ snapshots:
       postcss-value-parser: 4.2.0
       schema-utils: 2.7.1
       semver: 6.3.1
-      webpack: 5.94.0(webpack-cli@5.1.4)
+      webpack: 5.94.0
 
   css-loader@5.2.7(webpack@5.94.0):
     dependencies:
@@ -16519,7 +16491,7 @@ snapshots:
       postcss-value-parser: 4.2.0
       schema-utils: 3.3.0
       semver: 7.7.2
-      webpack: 5.94.0(webpack-cli@5.1.4)
+      webpack: 5.94.0
 
   css-loader@6.8.1(webpack@5.94.0):
     dependencies:
@@ -16531,7 +16503,7 @@ snapshots:
       postcss-modules-values: 4.0.0(postcss@8.4.31)
       postcss-value-parser: 4.2.0
       semver: 7.7.2
-      webpack: 5.94.0(webpack-cli@5.1.4)
+      webpack: 5.94.0
 
   css-prefers-color-scheme@9.0.1(postcss@8.4.31):
     dependencies:
@@ -17753,7 +17725,7 @@ snapshots:
     dependencies:
       loader-utils: 2.0.4
       schema-utils: 3.3.0
-      webpack: 5.94.0(webpack-cli@5.1.4)
+      webpack: 5.94.0
 
   file-selector@0.1.19:
     dependencies:
@@ -17918,7 +17890,7 @@ snapshots:
       semver: 7.7.2
       tapable: 1.1.3
       typescript: 5.2.2
-      webpack: 5.94.0(webpack-cli@5.1.4)
+      webpack: 5.94.0
     optionalDependencies:
       eslint: 8.53.0
 
@@ -18437,7 +18409,7 @@ snapshots:
       pretty-error: 4.0.0
       tapable: 2.2.2
     optionalDependencies:
-      webpack: 5.94.0(webpack-cli@5.1.4)
+      webpack: 5.94.0
 
   htmlparser2@6.1.0:
     dependencies:
@@ -20864,7 +20836,7 @@ snapshots:
       postcss: 7.0.39
       schema-utils: 3.3.0
       semver: 7.7.2
-      webpack: 5.94.0(webpack-cli@5.1.4)
+      webpack: 5.94.0
 
   postcss-loader@4.3.0(postcss@8.4.31)(webpack@5.94.0):
     dependencies:
@@ -22202,7 +22174,7 @@ snapshots:
   sass-loader@13.3.2(sass@1.69.5)(webpack@5.94.0):
     dependencies:
       neo-async: 2.6.2
-      webpack: 5.94.0(webpack-cli@5.1.4)
+      webpack: 5.94.0
     optionalDependencies:
       sass: 1.69.5
 
@@ -22764,17 +22736,17 @@ snapshots:
     dependencies:
       loader-utils: 2.0.4
       schema-utils: 2.7.1
-      webpack: 5.94.0(webpack-cli@5.1.4)
+      webpack: 5.94.0
 
   style-loader@2.0.0(webpack@5.94.0):
     dependencies:
       loader-utils: 2.0.4
       schema-utils: 3.3.0
-      webpack: 5.94.0(webpack-cli@5.1.4)
+      webpack: 5.94.0
 
   style-loader@3.3.3(webpack@5.94.0):
     dependencies:
-      webpack: 5.94.0(webpack-cli@5.1.4)
+      webpack: 5.94.0
 
   style-search@0.1.0: {}
 
@@ -23034,7 +23006,7 @@ snapshots:
       schema-utils: 4.3.2
       serialize-javascript: 6.0.2
       terser: 5.43.1
-      webpack: 5.94.0(webpack-cli@5.1.4)
+      webpack: 5.94.0
 
   terser-webpack-plugin@5.3.9(webpack@5.94.0):
     dependencies:
@@ -23043,7 +23015,7 @@ snapshots:
       schema-utils: 3.3.0
       serialize-javascript: 6.0.2
       terser: 5.43.1
-      webpack: 5.94.0(webpack-cli@5.1.4)
+      webpack: 5.94.0
 
   terser@4.8.1:
     dependencies:
@@ -23628,7 +23600,7 @@ snapshots:
       mime-types: 2.1.35
       range-parser: 1.2.1
       schema-utils: 3.3.0
-      webpack: 5.94.0(webpack-cli@5.1.4)
+      webpack: 5.94.0
 
   webpack-filter-warnings-plugin@1.2.1(webpack@4.47.0):
     dependencies:
@@ -23698,6 +23670,36 @@ snapshots:
       webpack-sources: 1.4.3
     transitivePeerDependencies:
       - supports-color
+
+  webpack@5.94.0:
+    dependencies:
+      '@types/estree': 1.0.8
+      '@webassemblyjs/ast': 1.14.1
+      '@webassemblyjs/wasm-edit': 1.14.1
+      '@webassemblyjs/wasm-parser': 1.14.1
+      acorn: 8.15.0
+      acorn-import-attributes: 1.9.5(acorn@8.15.0)
+      browserslist: 4.25.2
+      chrome-trace-event: 1.0.4
+      enhanced-resolve: 5.18.3
+      es-module-lexer: 1.7.0
+      eslint-scope: 5.1.1
+      events: 3.3.0
+      glob-to-regexp: 0.4.1
+      graceful-fs: 4.2.11
+      json-parse-even-better-errors: 2.3.1
+      loader-runner: 4.3.0
+      mime-types: 2.1.35
+      neo-async: 2.6.2
+      schema-utils: 3.3.0
+      tapable: 2.2.2
+      terser-webpack-plugin: 5.3.14(webpack@5.94.0)
+      watchpack: 2.4.4
+      webpack-sources: 3.3.3
+    transitivePeerDependencies:
+      - '@swc/core'
+      - esbuild
+      - uglify-js
 
   webpack@5.94.0(webpack-cli@5.1.4):
     dependencies:

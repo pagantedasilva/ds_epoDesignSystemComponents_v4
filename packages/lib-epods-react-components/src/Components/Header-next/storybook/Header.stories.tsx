@@ -1,6 +1,4 @@
-import React, { ReactNode } from 'react';
-import axios from 'axios';
-import MockAdapter from 'axios-mock-adapter';
+import React from 'react';
 import { Header } from '..';
 import { Dropdown } from '../../Dropdown';
 import { FormControl } from '../../Form-control';
@@ -15,7 +13,6 @@ import { Decorator } from '../../../Utilities/Storybook/DocsDecorator';
 import { Primary, ArgsTable, PRIMARY_STORY } from '@storybook/addon-docs';
 import { examplesJson, infoDescription } from './config/DocsConfig';
 import { argTypes } from './config/argTypes';
-import { PlaceholderComponent } from '../../../Utilities/utils/Storybook/Customs';
 
 export default {
   title: 'EPO/HeaderNext',
@@ -219,29 +216,21 @@ export const PlaygroundLite = ({ ...args }) => {
   });
   const [dropdownValue, setDropdownValue] = React.useState([options[0]]);
 
-  const mock = new MockAdapter(axios);
-  mock.onGet('/user', { params: { loggedUserId } }).reply(
-    200,
-    userData.find((user) => user.userId.toString() === loggedUserId)
-  );
-
   const setUser = (data) => {
     setDropdownValue(data);
     setLoggedUserId(data[0].id);
   };
 
   React.useEffect(() => {
-    const fetchUsers = async () => {
-      try {
-        const result = await axios.get('/user', { params: { loggedUserId } });
-        setLoggedInUser(result.data);
-      } catch (e) {
-        return [];
+    const fetchUsers = () => {
+      const user = userData.find((user) => user.userId.toString() === loggedUserId);
+      if (user) {
+        setLoggedInUser(user);
       }
     };
-
     fetchUsers();
   }, [loggedUserId]);
+
   return (
     <div style={{ height: '400px' }}>
       <style>
@@ -326,27 +315,18 @@ export const HeaderV2ALL = ({ ...args }) => {
   const [dropdownValue, setDropdownValue] = React.useState([options[0]]);
   const [css] = useStyletron();
 
-  var mock = new MockAdapter(axios);
-  mock.onGet('/user', { params: { loggedUserId } }).reply(
-    200,
-    userData.find((user) => user.userId.toString() === loggedUserId)
-  );
-
   const setUser = (data) => {
     setDropdownValue(data);
     setLoggedUserId(data[0].id);
   };
 
   React.useEffect(() => {
-    const fetchUsers = async () => {
-      try {
-        const result = await axios.get('/user', { params: { loggedUserId } });
-        setLoggedInUser(result.data);
-      } catch (e) {
-        return [];
+    const fetchUsers = () => {
+      const user = userData.find((user) => user.userId.toString() === loggedUserId);
+      if (user) {
+        setLoggedInUser(user);
       }
     };
-
     fetchUsers();
   }, [loggedUserId]);
 
