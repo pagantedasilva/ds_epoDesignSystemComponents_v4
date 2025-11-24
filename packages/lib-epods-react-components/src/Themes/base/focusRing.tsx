@@ -15,6 +15,8 @@ export const focusRing: StyleObject = {
 
 export const focusRingOutline: StyleObject = {
   outlineWidth: '2.01px !important',
+  //TODO: temporary solution will be fixed soon
+  // @ts-ignore
   outlineStyle: 'solid  !important',
   outlineColor: 'var(--epods--color-border-focus)  !important',
   outlineOffset: 0,
