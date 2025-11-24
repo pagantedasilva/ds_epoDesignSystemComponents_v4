@@ -35,7 +35,7 @@ jobs:
       buildTool: npm
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v6
         with:
           fetch-depth: 0 # pulls all history and tags for Lerna to detect which packages changed
 
@@ -46,7 +46,7 @@ jobs:
 
       # Checks-out EPO github actions library. PAT secret is a token which provides access to epo-cbdp/gh-actions repo. Contact TDA to add it to your organization
       - name: Private EPO actions checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v6
         with:
           repository: platform/gh-actions
           ref: v1.6.8
