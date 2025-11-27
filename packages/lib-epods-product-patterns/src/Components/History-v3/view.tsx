@@ -25,6 +25,7 @@ export const View = memo((props: HistoryProps) => {
     onToggle,
     actionStatusDetails,
     customActionComponents,
+    customRoleComponents,
     historyTitle = 'Previous activities',
     enhancedHistoryBody,
     isLoading = false,
@@ -371,6 +372,7 @@ export const View = memo((props: HistoryProps) => {
                           viewed={viewed}
                           actionStatusDetails={actionStatusDetails}
                           customActionComponents={customActionComponents}
+                          customRoleComponents={customRoleComponents}
                           actionData={entry?.actionData}
                           enhancedHistoryBody={enhancedHistoryBody}
                           enhancedHistoryBodyProps={entry?.enhancedHistoryBodyProps}
@@ -454,6 +456,7 @@ export const View = memo((props: HistoryProps) => {
                             viewed={viewed}
                             actionStatusDetails={actionStatusDetails}
                             customActionComponents={customActionComponents}
+                            customRoleComponents={customRoleComponents}
                             actionData={entry?.actionData}
                             enhancedHistoryBody={enhancedHistoryBody}
                             enhancedHistoryBodyProps={entry?.enhancedHistoryBodyProps}

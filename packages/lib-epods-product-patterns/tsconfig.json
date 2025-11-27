@@ -1,12 +1,12 @@
 {
   "extends": "../../tsconfig.json",
   "compilerOptions": {
-    "rootDir": ".",
+    "rootDir": "src",
+    "outDir": "lib",
     "declaration": true,
+    "emitDeclarationOnly": false,
     "declarationDir": "lib",
     "target": "es6",
-    // "target": "es5",
-    // "lib": ["dom", "dom.iterable", "esnext"],
     "lib": ["esnext", "dom"],
     "sourceMap": true,
     "allowJs": true,
@@ -22,12 +22,10 @@
     "isolatedModules": true,
     "noEmit": true,
     "jsx": "react",
-    // "noImplicitAny": false,
     // extra configuration when using TypeScript in the project
     "baseUrl": "./",
     "types": ["node", "jest", "@testing-library/jest-dom", "resize-observer-browser"]
   },
   "include": ["src/**/*", "src/custom.d.ts"],
-  // "include": ["."],
-  "exclude": ["node_modules", "build", "storybook-static", "src/**/*.stories.tsx", "**/*.spec.ts"]
+  "exclude": ["node_modules", "build", "storybook-static", "src/**/*.stories.tsx", "**/*.spec.ts", "src/Utilities/"]
 }

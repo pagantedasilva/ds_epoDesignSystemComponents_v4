@@ -116,6 +116,9 @@ export interface HistoryEvent {
   isCurrentUser?: boolean | null | undefined;
   actionStatusDetails?: any;
   customActionComponents?: CustomActionComponents;
+  customRoleComponents?: CustomRoleComponents;
+  roleAllocationData?: any; //any custom data can be provided by project
+  roleAllocationKey?: string;
   actionData?: any;
   enhancedHistoryBody?: EnhancedHistoryBodyType;
   enhancedHistoryBodyProps?: any;
@@ -129,6 +132,7 @@ export interface HistoryProps extends HistorySort, HistoryExpand {
   historyTitle?: string;
   actionStatusDetails?: any;
   customActionComponents?: CustomActionComponents;
+  customRoleComponents?: CustomRoleComponents;
   enhancedHistoryBody?: EnhancedHistoryBodyType;
   isLoading: boolean;
 }
@@ -173,5 +177,9 @@ export interface HistoryExpand {
 export interface CustomActionComponents {
   [key: string]: ReactNode;
 }
+
+export type CustomRoleComponents = {
+  [key: string]: ReactNode;
+};
 
 export type EnhancedHistoryBodyType = React.ReactNode;

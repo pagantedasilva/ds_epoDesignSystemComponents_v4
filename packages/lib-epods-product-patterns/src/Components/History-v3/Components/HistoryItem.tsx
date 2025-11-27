@@ -29,6 +29,9 @@ export default function HistoryItem({
   actionStatusDetails,
   customActionComponents,
   actionData,
+  customRoleComponents,
+  roleAllocationData,
+  roleAllocationKey,
   enhancedHistoryBody,
   enhancedHistoryBodyProps,
   isGeneratedBySystem,
@@ -38,45 +41,59 @@ export default function HistoryItem({
     ? '[System message: Information]'
     : `${author?.firstName || ''} ${author?.lastName || ''}`;
 
+  const generateCustomRoleComponents = () => {
+    return (
+      customRoleComponents &&
+      roleAllocationKey &&
+      roleAllocationData &&
+      injectData(customRoleComponents[roleAllocationKey], roleAllocationData)
+    );
+  };
+
+  const generateRoleIndicatior = () => {
+    return (
+      <>
+        {!isGeneratedBySystem ? (
+          <RoleIndicator
+            size="mini"
+            className="w-auto mr-s history-action-role-indicator"
+            onlyAvatar
+            name={roleIdentifier}
+            code={author && author.role ? getUserRole(author.role) : 'NA'}
+            outlined={!isCurrentUser}
+            tooltipPlacement="left"
+          />
+        ) : (
+          <MIcon
+            icon="info_outline"
+            size="var(--epods--icon-medium-2)"
+            style={{
+              color: 'var(--epods--color-bg-avatar)',
+              marginRight: 'var(--epods--space-inset-xs2)',
+              marginTop: '1px',
+            }}
+          />
+        )}
+        <H4
+          className="mt-auto mb-auto mr-s text-bold"
+          style={{
+            whiteSpace: 'nowrap',
+            overflow: 'hidden',
+            textOverflow: 'ellipsis',
+            fontWeight: '600',
+          }}
+          data-qa="history-label"
+        >
+          {roleIdentifier}
+        </H4>
+      </>
+    );
+  };
+
   return (
     <HistoryItemWrapper className="eporolename-history-list" data-qa="history-item">
       <TopContainer>
-        <TopLeft>
-          {!isGeneratedBySystem && (
-            <RoleIndicator
-              size="mini"
-              className="w-auto mr-s history-action-role-indicator"
-              onlyAvatar
-              name={roleIdentifier}
-              code={author && author.role ? getUserRole(author.role) : 'NA'}
-              outlined={!isCurrentUser}
-              tooltipPlacement="left"
-            />
-          )}
-          {isGeneratedBySystem && (
-            <MIcon
-              icon="info_outline"
-              size="var(--epods--icon-medium-2)"
-              style={{
-                color: 'var(--epods--color-bg-avatar)',
-                marginRight: 'var(--epods--space-inset-xs2)',
-                marginTop: '1px',
-              }}
-            />
-          )}
-          <H4
-            className="mt-auto mb-auto mr-s text-bold"
-            style={{
-              whiteSpace: 'nowrap',
-              overflow: 'hidden',
-              textOverflow: 'ellipsis',
-              fontWeight: '600',
-            }}
-            data-qa="history-label"
-          >
-            {roleIdentifier}
-          </H4>
-        </TopLeft>
+        <TopLeft>{generateCustomRoleComponents() ?? generateRoleIndicatior()}</TopLeft>
         <TopRight>
           <PreviousAction
             action={action}

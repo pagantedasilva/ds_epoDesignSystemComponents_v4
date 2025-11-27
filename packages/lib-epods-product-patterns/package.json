@@ -1,6 +1,6 @@
 {
   "name": "@epo/epods-product-patterns",
-  "version": "4.1.1",
+  "version": "4.2.0",
   "private": false,
   "main": "lib/index.js",
   "files": [

@@ -20,8 +20,9 @@ export default [
       {
         dir: distFolder,
         format: 'cjs',
-        name: 'Example',
         sourcemap: false,
+        preserveModules: true,
+        preserveModulesRoot: 'src',
       },
     ],
     external: external(),
