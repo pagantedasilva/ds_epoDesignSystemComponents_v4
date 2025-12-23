@@ -1,0 +1,305 @@
+name: Generate SonarQube issues
+
+on:
+  workflow_dispatch:
+    inputs:
+      component_name:
+        required: false
+        type: string
+        description: Component name for creating an issue
+
+jobs:
+  scan:
+    if: github.ref_name == 'develop' && !inputs.component_name
+    runs-on: design-system-default
+    strategy:
+      matrix:
+        node-version: [20.x]
+    outputs:
+      components-matrix: ${{ steps.set-matrix.outputs.components-matrix }}
+      has-changes: ${{ steps.check-sonarqube-issues.outputs.has_changes }}
+    permissions:
+      contents: write
+      id-token: write
+      pull-requests: write
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Use Node.js ${{ matrix.node-version }}
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node-version }}
+
+      - name: Configure git and pull changes
+        run: |
+          git config pull.rebase false
+          git pull origin develop
+
+      # Speeds up the install time
+      - name: Create temp project for dependencies
+        run: |
+          mkdir temp_npm
+          cd temp_npm
+          npm init -y
+          npm install axios tsx
+          cd ..
+
+      - name: Run getSonarQubeIssues.ts
+        run: |
+          export NODE_PATH=$(pwd)/temp_npm/node_modules
+          npx tsx ./.sonarqube/getSonarQubeIssues.ts des:epo-design-system-v4
+
+      - name: Check for SonarQube issues updates
+        id: check-sonarqube-issues
+        run: |
+          git add ./.sonarqube/data/components-issues-summary.json
+
+          if git diff --cached --quiet; then
+            echo "has_changes=false" >> $GITHUB_OUTPUT
+            echo "No changes detected."
+          else
+            echo "has_changes=true" >> $GITHUB_OUTPUT
+            echo "Changes detected."
+          fi
+
+      - name: Update matrix if changed
+        if: steps.check-sonarqube-issues.outputs.has_changes == 'true'
+        id: set-matrix
+        run: |
+          COMPONENTS=$(jq -c '[.components | to_entries[] | {name: .key} + .value]' ./.sonarqube/data/components-issues-summary.json)
+          echo "components-matrix=$COMPONENTS" >> $GITHUB_OUTPUT
+          echo "Found $(echo $COMPONENTS | jq length) components with issues."
+
+      # The data is too big to be stored in the env variable
+      - name: Upload detailed data as artifact
+        if: steps.check-sonarqube-issues.outputs.has_changes == 'true'
+        uses: actions/upload-artifact@v3
+        with:
+          name: sonarqube-detailed-data
+          path: ./.sonarqube/data/detailed-issues-data.json
+          retention-days: 1
+
+      - name: Generate timestamp for unique branch name
+        id: timestamp
+        run: echo "value=$(date +%Y%m%d-%H%M%S)" >> $GITHUB_OUTPUT
+
+      - name: Create PR for new SonarQube scan results
+        if: steps.check-sonarqube-issues.outputs.has_changes == 'true'
+        uses: peter-evans/create-pull-request@v7
+        with:
+          commit-message: 'Automated SonarQube scan results update'
+          author: 'GitHub Actions <actions@github.com>'
+          branch: sonarqube-scan/auto-update-${{ steps.timestamp.outputs.value }}
+          base: ${{ github.ref_name }}
+          title: 'Automated: Update SonarQube scan results'
+          body: |
+            **Automated SonarQube Update**
+            This PR contains the latest code quality analysis results from SonarQube. 
+            This PR was created automatically.
+
+            ### Summary
+            - Updated data in `./.sonarqube/data/` directory with the new scan findings.
+
+            ### Next Steps
+            - [ ] Review the updated analysis data.
+
+          reviewers: 'ayakymova-external,savchenkod-external'
+          add-paths: |
+            .sonarqube/data/components-issues-summary.json
+
+  create-issue:
+    needs: scan
+    if: always() && (needs.scan.outputs.has-changes == 'true' || inputs.component_name)
+    runs-on: design-system-default
+    timeout-minutes: 30
+    strategy:
+      matrix:
+        component: ${{ inputs.component_name && fromJson(format('[{{"name":"{0}"}}]', inputs.component_name)) || fromJson(needs.scan.outputs.components-matrix) }}
+      max-parallel: 5
+
+    name: Create or update issue for ${{ matrix.component.name }}
+
+    permissions:
+      issues: write
+      contents: read
+
+    env:
+      GH_TOKEN: ${{ secrets.SONARQUBE_ISSUE_AUTOMATION }}
+      GH_HOST: git.epo.org
+      GH_REPO: design-system/DS-management
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Github CLI
+        run: |
+          gh auth login --hostname git.epo.org --with-token <<< "${{ env.GH_TOKEN }}"
+          gh auth status --hostname git.epo.org
+
+      - name: Download detailed data artifact
+        if: ${{ !inputs.component_name }}
+        uses: actions/download-artifact@v3
+        with:
+          name: sonarqube-detailed-data
+
+      # When running from input, we need to fetch fresh data from SonarQube
+      - name: Use Node.js (single component)
+        if: inputs.component_name
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20.x
+
+      - name: Create temp project for dependencies (single component)
+        if: inputs.component_name
+        run: |
+          mkdir temp_npm
+          cd temp_npm
+          npm init -y
+          npm install axios tsx
+          cd ..
+
+      - name: Run getSonarQubeIssues.ts (single component)
+        if: inputs.component_name
+        run: |
+          export NODE_PATH=$(pwd)/temp_npm/node_modules
+          npx tsx ./.sonarqube/getSonarQubeIssues.ts des:epo-design-system-v4
+          cp ./.sonarqube/data/detailed-issues-data.json ./detailed-issues-data.json
+
+      - name: Extract component issues
+        run: |
+          COMPONENT="${{ matrix.component.name }}"
+
+          COMPONENT_ISSUES=$(jq -c --arg name "$COMPONENT" '.issues[$name] // []' detailed-issues-data.json)
+
+          # Check if component has issues
+          ISSUE_COUNT=$(echo "$COMPONENT_ISSUES" | jq 'length')
+          echo "Found $ISSUE_COUNT issues for $COMPONENT"
+
+          if [ "$ISSUE_COUNT" -eq 0 ]; then
+            echo "::error::No issues found for '$COMPONENT', skipping..."
+            echo ""
+            echo "Available components with SonarQube issues: "
+            jq -r '.issues | to_entries[] | select(.value | length > 0) | .key' detailed-issues-data.json | sort
+            exit 1
+          fi
+
+          echo "COMPONENT_ISSUES<<EOF" >> $GITHUB_ENV
+          echo "$COMPONENT_ISSUES" >> $GITHUB_ENV
+          echo "EOF" >> $GITHUB_ENV
+
+      - name: Generate issue body
+        run: |
+          COMPONENT="${{ matrix.component.name }}"
+
+          # When running from input, severity counts aren't in the matrix - calculate from issues
+          if [ -n "${{ inputs.component_name }}" ]; then
+            BLOCKER=$(echo "$COMPONENT_ISSUES" | jq '[.[] | select(.severity == "BLOCKER")] | length')
+            CRITICAL=$(echo "$COMPONENT_ISSUES" | jq '[.[] | select(.severity == "CRITICAL")] | length')
+            MAJOR=$(echo "$COMPONENT_ISSUES" | jq '[.[] | select(.severity == "MAJOR")] | length')
+            MINOR=$(echo "$COMPONENT_ISSUES" | jq '[.[] | select(.severity == "MINOR")] | length')
+            INFO=$(echo "$COMPONENT_ISSUES" | jq '[.[] | select(.severity == "INFO")] | length')
+          else
+            BLOCKER="${{ matrix.component.BLOCKER }}"
+            CRITICAL="${{ matrix.component.CRITICAL }}"
+            MAJOR="${{ matrix.component.MAJOR }}"
+            MINOR="${{ matrix.component.MINOR }}"
+            INFO="${{ matrix.component.INFO }}"
+          fi
+
+          # Generate a component folder url 
+          COMPONENT_DIR=$(echo "$COMPONENT_ISSUES" | jq -r '.[0].component | 
+            split(":")[2] | 
+            split("/") | 
+            . as $parts | 
+            (index("Components") + 1) as $idx | 
+            $parts[0:$idx+1] | 
+            join("/")')
+
+          # Get top 5 issues by severity
+          TOP_ISSUES=$(echo "$COMPONENT_ISSUES" | jq -c '
+            map(. + {
+              severity_order: (
+                if .severity == "BLOCKER" then 0
+                elif .severity == "CRITICAL" then 1
+                elif .severity == "MAJOR" then 2
+                elif .severity == "MINOR" then 3
+                else 4 end
+              )
+            }) | sort_by(.severity_order) | .[0:5]
+          ')
+
+          # Create issue body
+          cat > issue_body.md << 'BODY_EOF'
+          # SonarQube Findings for Component
+
+          This issue was automatically generated from the latest SonarQube scan.
+
+          BODY_EOF
+
+          echo "" >> issue_body.md
+          echo "**[View all $COMPONENT issues in SonarQube](https://sonarqube.internal.epo.org/project/issues?id=des:epo-design-system-v4&resolved=false&directories=${COMPONENT_DIR})**" >> issue_body.md
+          echo "" >> issue_body.md
+
+          cat >> issue_body.md << 'BODY_EOF'
+
+          ## Summary of Issues
+
+          | Severity | Count |
+          | -------- | ----- |
+          BODY_EOF
+
+          echo "| Blocker  | $BLOCKER |" >> issue_body.md
+          echo "| Critical | $CRITICAL |" >> issue_body.md
+          echo "| Major    | $MAJOR |" >> issue_body.md
+          echo "| Minor    | $MINOR |" >> issue_body.md
+          echo "| Info     | $INFO |" >> issue_body.md
+
+          cat >> issue_body.md << 'BODY_EOF'
+
+          ---
+
+          ## Top Issues
+
+          BODY_EOF
+
+          # Add top issues using jq
+          echo "$TOP_ISSUES" | jq -r 'to_entries[] | 
+            "\n### \(.key + 1). \(.value.severity) — \(.value.rule)\n\n" +
+            "**File:** `\(.value.component | split(":") | last)`  \n" +
+            "**Line:** \(.value.line // "N/A")  \n" +
+            "**Message:** \(.value.message)\n" +
+            "**Link:** https://sonarqube.internal.epo.org/project/issues?open=\(.value.key)&id=des:epo-design-system-v4\n"
+          ' >> issue_body.md
+
+          # Save to env
+          {
+            echo "ISSUE_BODY<<BODY_EOF"
+            cat issue_body.md
+            echo "BODY_EOF"
+          } >> $GITHUB_ENV
+
+      - name: Create or update Github issue
+        run: |
+          COMPONENT_NAME="${{ matrix.component.name }}"
+
+          # Search for existing issue
+          ISSUE_NUMBER=$(gh issue list \
+            --state=open \
+            --search "SonarQube issue findings for: $COMPONENT_NAME in:title" \
+            --json number \
+            --jq '.[0].number')
+
+          if [ -z "$ISSUE_NUMBER" ] || [ "$ISSUE_NUMBER" == "null" ]; then
+            echo "Creating new issue for $COMPONENT_NAME"
+            gh issue create \
+              --title "SonarQube issue findings for: $COMPONENT_NAME" \
+              --body "$ISSUE_BODY" \
+              --label "EPOSKOPIUM" \
+              --label "sonarqube"  \
+              --label "Tech debt"
+          else
+            echo "Updating existing issue #$ISSUE_NUMBER for $COMPONENT_NAME"
+            gh issue edit "$ISSUE_NUMBER" --body "$ISSUE_BODY"
+          fi
