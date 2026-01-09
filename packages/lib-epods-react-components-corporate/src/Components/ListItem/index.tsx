@@ -15,7 +15,7 @@ import { Button } from '../Button';
 import { useStyletron } from '../../Themes';
 import { useSimpleFocusManager } from '@epo/epods-react-components/lib/Lib/SimpleFocusManager';
 import { CalendarBadge, CalendarBadgeDay, CalendarBadgeMonth } from '../CalendarBadge';
-import { Tag } from '../Tag';
+import { Chip } from '../Chip';
 import ListItemProps from './types';
 
 export const ListItem = ({
@@ -242,9 +242,9 @@ export const ListItem = ({
                   }}
                 >
                   {tags.map((tag, index) => (
-                    <Tag key={index} size="compact" closeable={false} onClick={tag.action}>
+                    <Chip key={index} size="small" isDeletable={false} onClick={tag.action}>
                       {tag.label}
-                    </Tag>
+                    </Chip>
                   ))}
                 </div>
               )}

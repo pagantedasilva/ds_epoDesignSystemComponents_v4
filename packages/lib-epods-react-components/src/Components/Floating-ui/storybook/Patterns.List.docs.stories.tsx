@@ -49,8 +49,6 @@ export const ListMenu = () => {
 
       <div
         className={css({
-          // maxHeight: "500px",
-          // overflowY: "scroll",
           ...cardClass,
         })}
       >

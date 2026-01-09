@@ -30,6 +30,7 @@ export const FloatingDropdownMenu = (props: TDropdownMenuProps) => {
     stylesOverrides,
     overrides,
     wrapperRef,
+    onRefsReady,
     renderInPortal = true,
     buttonComponentStyles,
   } = props;
@@ -60,8 +61,13 @@ export const FloatingDropdownMenu = (props: TDropdownMenuProps) => {
 
   return (
     <RootMenuContext.Provider value={contextValue}>
-      <MultiLevelMenuItem item={rootItem} renderInPortal={renderInPortal} ref={wrapperRef}>
-        <RecursiveSubMenu items={items} onClick={onClick} renderInPortal={renderInPortal} />
+      <MultiLevelMenuItem item={rootItem} renderInPortal={renderInPortal} ref={wrapperRef} onRefsReady={onRefsReady}>
+        <RecursiveSubMenu
+          items={items}
+          onClick={onClick}
+          renderInPortal={renderInPortal}
+          floatingOverrides={floatingOverrides}
+        />
       </MultiLevelMenuItem>
     </RootMenuContext.Provider>
   );
@@ -75,6 +81,7 @@ export const FloatingContextMenu = (props: TContextMenuProps) => {
     closeContextMenu,
     callToClose,
     floatingOverrides,
+    onRefsReady,
     stylesOverrides,
     renderInPortal = true,
   } = props;
@@ -100,8 +107,18 @@ export const FloatingContextMenu = (props: TContextMenuProps) => {
         className={css(contextMenuRootStyle(menuProps))}
         onKeyDown={(e) => e.key === 'Tab' && e.shiftKey && closeContextMenu()}
       >
-        <MultiLevelMenuItem item={rootItem} closeContextMenu={closeContextMenu} renderInPortal={renderInPortal}>
-          <RecursiveSubMenu items={items} onClick={onClick} renderInPortal={renderInPortal} />
+        <MultiLevelMenuItem
+          item={rootItem}
+          closeContextMenu={closeContextMenu}
+          renderInPortal={renderInPortal}
+          onRefsReady={onRefsReady}
+        >
+          <RecursiveSubMenu
+            items={items}
+            onClick={onClick}
+            renderInPortal={renderInPortal}
+            floatingOverrides={floatingOverrides}
+          />
         </MultiLevelMenuItem>
       </div>
     </RootMenuContext.Provider>
@@ -109,7 +126,7 @@ export const FloatingContextMenu = (props: TContextMenuProps) => {
 };
 
 export const FloatingListMenu = (props: TListProps) => {
-  const { items, onClick, callToClose, floatingOverrides, stylesOverrides, buttonComponentStyles } = props;
+  const { items, onClick, callToClose, floatingOverrides, stylesOverrides, buttonComponentStyles, onRefsReady } = props;
 
   const contextValue = React.useMemo(
     () => ({
@@ -130,15 +147,15 @@ export const FloatingListMenu = (props: TListProps) => {
 
   return (
     <RootMenuContext.Provider value={contextValue}>
-      <MultiLevelMenuItem item={rootItem}>
-        <RecursiveSubMenu items={items} onClick={onClick} />
+      <MultiLevelMenuItem item={rootItem} onRefsReady={onRefsReady} renderInPortal>
+        <RecursiveSubMenu items={items} onClick={onClick} floatingOverrides={floatingOverrides} renderInPortal />
       </MultiLevelMenuItem>
     </RootMenuContext.Provider>
   );
 };
 
 export const RecursiveSubMenu = (props: TRecursiveSubMenuProps) => {
-  const { items, onClick, renderInPortal } = props;
+  const { items, onClick, renderInPortal, floatingOverrides } = props;
 
   return (
     <>
@@ -157,7 +174,12 @@ export const RecursiveSubMenu = (props: TRecursiveSubMenuProps) => {
         if (item.subList) {
           return (
             <MultiLevelMenuItem key={`submenu-${key}`} item={item} renderInPortal={renderInPortal}>
-              <RecursiveSubMenu items={item.subList} onClick={onClick} renderInPortal={renderInPortal} />
+              <RecursiveSubMenu
+                items={item.subList}
+                onClick={onClick}
+                renderInPortal={renderInPortal}
+                floatingOverrides={floatingOverrides}
+              />
             </MultiLevelMenuItem>
           );
         } else {
@@ -167,6 +189,7 @@ export const RecursiveSubMenu = (props: TRecursiveSubMenuProps) => {
               item={item}
               onClick={onClick as any}
               renderInPortal={renderInPortal}
+              floatingOverrides={floatingOverrides}
             />
           );
         }

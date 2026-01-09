@@ -29,6 +29,17 @@
   --epods--input-compact-height: 26px;
   --epods--input-mini-height: 22px;
 
+  //success icon (corporate)
+  --epods--input-positive-icon-after-left-padding: var(--epods--space-inset-xs) !important;
+  --epods--input-positive-icon-after-left-margin: 0;
+  --epods--input-success-icon-color: var(--epods--color-signal-success-text);
+  --epods--input-success-icon-display: none;
+  //visibility button
+  --epods--input-visibility-button-horizontal-padding: var(--epods--space-inset-s2);
+  --epods--input-visibility-button-vertical-padding: var(--epods--space-inset-xs2);
+  --epods--input-visibility-button-right-margin: var(--epods--space-inset-xs2);
+  --epods--input-visibility-button-size: var(--epods--icon-small);
+
   /*
 	 It has the same values independent on the viewport
 	*/

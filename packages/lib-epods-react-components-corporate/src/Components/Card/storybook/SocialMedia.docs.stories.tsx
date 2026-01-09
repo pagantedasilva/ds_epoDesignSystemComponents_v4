@@ -1,7 +1,7 @@
 import React from 'react';
 import { useStyletron } from '../../../Themes';
 import { Card, CardImage } from '../../Card';
-import { CardLabel } from '../../CardLabel';
+import { CategoryLabel } from '../../CategoryLabel';
 import { Link } from '../../Link';
 
 export default {
@@ -55,14 +55,11 @@ export const _SocialMedia = () => {
   return (
     <Card shadow={false}>
       <CardImage url="https://picsum.photos/600/300">
-        <CardLabel position="left" className="mt-m position-absolute">
-          Social media
-        </CardLabel>
-        <CardLabel
+        <CategoryLabel className="mt-m position-absolute">Social media</CategoryLabel>
+        <CategoryLabel
           className={'mt-m position-absolute ' + css({ right: 0 })}
-          mediaIcon="Facebook"
-          variant="social-media"
-          position="right"
+          platform="Facebook"
+          type="social-media"
         />
       </CardImage>
       <div className="mt-m d-flex flex-column gap-xs">

@@ -1,3 +1,5 @@
+import { DossierRow } from './Components/types';
+
 export const snippets = [
   {
     id: 'a2f61e16-1683-11ef-b4d8-72a611f0c28e',
@@ -728,5 +730,119 @@ export const snippets = [
     bundleId: 'search',
     bulkUrl: null,
     highlightedFields: {},
+  },
+];
+
+export const dossierData: DossierRow[] = [
+  {
+    date: '2019-03-22',
+    code: '2019',
+    title: 'Voies de recours',
+    pages: 2,
+    publication: null,
+    public: null,
+    comments: null,
+    mimeType: null,
+    handledBy: null,
+    source: 'EP.15168899.A',
+    procedure: 'Search/Exam',
+  },
+  {
+    date: '2019-05-31',
+    code: '2701',
+    title: "Traitement d'un recours",
+    pages: 2,
+    publication: null,
+    public: null,
+    comments:
+      'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vivamus ante eros, ultricies at porttitor in, ullamcorper at erat. Fusce libero lorem, finibus ut arcu non, finibus mollis lacus.',
+    mimeType: null,
+    handledBy: null,
+    source: 'EP.15168899.A',
+    procedure: 'Appeal',
+  },
+  {
+    date: '2016-11-11',
+    code: 'CLMSTRAN-FR',
+    title: 'Traduction des revendications en français',
+    pages: 2,
+    publication: null,
+    public: null,
+    comments:
+      'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vivamus ante eros, ultricies at porttitor in, ullamcorper at erat. Fusce libero lorem, finibus ut arcu non, finibus mollis lacus.',
+    mimeType: null,
+    handledBy: null,
+    source: 'EP.15168899.A',
+    procedure: 'Search/Exam',
+  },
+  {
+    date: '2016-11-11',
+    code: 'CLMSTRAN-DE',
+    title: 'Traduction des revendications en allemand',
+    pages: 1,
+    publication: null,
+    public: null,
+    comments:
+      'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vivamus ante eros, ultricies at porttitor in, ullamcorper at erat. Fusce libero lorem, finibus ut arcu non, finibus mollis lacus.',
+    mimeType: null,
+    handledBy: null,
+    source: 'EP.15168899.A',
+    procedure: 'Search/Exam',
+  },
+  {
+    date: '2016-07-28',
+    code: 'EDREX',
+    title: 'Texte envisagé pour la délivrance (version pour approbation)',
+    pages: 5,
+    publication: null,
+    public: null,
+    comments:
+      'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vivamus ante eros, ultricies at porttitor in, ullamcorper at erat. Fusce libero lorem, finibus ut arcu non, finibus mollis lacus.',
+    mimeType: null,
+    handledBy: null,
+    source: 'EP.15168899.A',
+    procedure: 'Search/Exam',
+  },
+  {
+    date: '2016-07-28',
+    code: 'EDREXSEQL',
+    title: 'Texte envisagé pour la délivrance (listage de séquences)',
+    pages: 2,
+    publication: null,
+    public: null,
+    comments:
+      'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vivamus ante eros, ultricies at porttitor in, ullamcorper at erat. Fusce libero lorem, finibus ut arcu non, finibus mollis lacus.',
+    mimeType: null,
+    handledBy: null,
+    source: 'EP.15168899.A',
+    procedure: 'Search/Exam',
+  },
+  {
+    date: '2016-07-28',
+    code: 'EDREXFINAL',
+    title: 'Texte envisagé pour la délivrance (copie au propre)',
+    pages: 5,
+    publication: null,
+    public: null,
+    comments:
+      'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vivamus ante eros, ultricies at porttitor in, ullamcorper at erat. Fusce libero lorem, finibus ut arcu non, finibus mollis lacus.',
+    mimeType: null,
+    handledBy: null,
+    source: 'EP.15168899.A',
+    procedure: 'Search/Exam',
+  },
+  {
+    date: '2016-11-11',
+    code: 'IGRA7',
+    title: 'Soumission des traductions des revendications',
+    pages: 1,
+    publication: null,
+    public: null,
+    comments:
+      'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vivamus ante eros, ultricies at porttitor in, ullamcorper at erat. Fusce libero lorem, finibus ut arcu non, finibus mollis lacus.',
+    mimeType: null,
+    handledBy: null,
+    source: 'EP.15168899.A',
+    procedure: 'Search/Exam',
   },
 ];

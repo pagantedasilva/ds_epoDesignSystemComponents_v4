@@ -101,6 +101,13 @@ export const overrides = (props): CheckboxOverrides => {
         ['aria-checked']: props.checked,
         tabIndex: props.tabIndex || 0,
         name: props.name,
+        onKeyDown: (e: React.KeyboardEvent<HTMLInputElement>) => {
+          if (e.key === 'Enter') {
+            e.preventDefault();
+            e.currentTarget.click();
+          }
+          props.onKeyDown && props.onKeyDown(e);
+        },
       },
     },
   };

@@ -1,7 +1,7 @@
 import React from 'react';
 import { Card, CardImage } from '../../Card';
-import { CardLabel } from '../../CardLabel';
-import { Tag } from '../../Tag';
+import { CategoryLabel } from '../../CategoryLabel';
+import { Chip } from '../../Chip';
 
 export default {
   title: 'Information/Card/Variants',
@@ -13,7 +13,7 @@ export const _FAQ = () => {
     <Card shadow={false}>
       <CardImage noImage>
         <div className="pt-m">
-          <CardLabel>FAQ</CardLabel>
+          <CategoryLabel>FAQ</CategoryLabel>
         </div>
       </CardImage>
       <div className="mt-m d-flex flex-column gap-xs">
@@ -22,18 +22,18 @@ export const _FAQ = () => {
           The EPO published its Annual Review 2022 today. The publication highlights a year of rapid transformatio...
         </p>
         <div className="d-flex gap-xs mt-s">
-          <Tag closeable={false} size="compact">
+          <Chip isDeletable={false} size="small">
             2023
-          </Tag>
-          <Tag closeable={false} size="compact">
+          </Chip>
+          <Chip isDeletable={false} size="small">
             Statistics
-          </Tag>
-          <Tag closeable={false} size="compact">
-            Tag 3
-          </Tag>
-          <Tag closeable={false} size="compact">
-            Tag 4
-          </Tag>
+          </Chip>
+          <Chip isDeletable={false} size="small">
+            Chip 3
+          </Chip>
+          <Chip isDeletable={false} size="small">
+            Chip 4
+          </Chip>
         </div>
       </div>
     </Card>

@@ -14,6 +14,39 @@ Please update your package.json accordingly.
 > ⚠️ **IMPORTANT!**
 > Omitting the alias may result in incorrect version resolution or package unavailability due to GAR cleanup routines.
 
+#
+
+## 4.2.0-rc.0 (2025-12-22)
+
+### Feat
+
+- **Carousel Simple**: new component ([readme](https://git.epo.org/design-system/ds_epoDesignSystemComponents_v4/tree/develop/packages/lib-epods-react-components-corporate/src/Components/Carousel#carousel)).
+- **CategoryLabel**: new component ([readme](https://git.epo.org/design-system/ds_epoDesignSystemComponents_v4/tree/develop/packages/lib-epods-react-components-corporate/src/Components/CategoryLabel#categoryLabel)).
+- **Corporate Header** ([#464](https://git.epo.org/design-system/ds_epoDesignSystemComponents_v4/pull/464)):
+  - improved component accessibility;
+  - added a scrollbar to the mobile header menu container.
+- **Mega Menu** ([#464](https://git.epo.org/design-system/ds_epoDesignSystemComponents_v4/pull/464)):
+  - added an active state color to menu items to indicate selected items;
+  - added a close button;
+  - refactored and improved the desktop layout: added a root container, centered the entire menu consistently, ensured all columns shrink uniformly with equal width.
+- **Notification** ([#445](https://git.epo.org/design-system/ds_epoDesignSystemComponents_v4/pull/445)):
+  - increased the icon's customizability, `iconProps` and `customIcon` props were added,
+  - added a Storybook story `Overlays\Notification\Custom Content\Custom Icon` - to demonstrate the custom icon functionality.
+- **SnackBar**: new component ([readme](https://git.epo.org/design-system/ds_epoDesignSystemComponents_v4/tree/develop/packages/lib-epods-react-components-corporate/src/Components/Snackbar#snackbar)).
+- **Switch**: new component ([readme](https://git.epo.org/design-system/ds_epoDesignSystemComponents_v4/blob/develop/packages/lib-epods-react-components-corporate/src/Components/Switch/README.md#switch)).
+
+### Bug fixes
+
+- **Button**:
+  - updated usage of incorrect `aria-label` attributes in examples. Updated to real labels like `"Close"`, `"Remove"` instead of `"action_name"` ([#439](https://git.epo.org/design-system/ds_epoDesignSystemComponents_v4/pull/439)).
+  - change minimal button hover state color according to the updated designs ([figma file](https://www.figma.com/design/ATjqNjtm0jGruK4Hshaena/Corporate-UI-Kit-2--beta-?node-id=4726-2279&m=dev), [#487](https://git.epo.org/design-system/ds_epoDesignSystemComponents_v4/pull/487)).
+- **Corporate Header**: fixed alignments and paddings in the mobile header layout ([#464](https://git.epo.org/design-system/ds_epoDesignSystemComponents_v4/pull/464)).
+- **Input**: updated styles for input type `password`, visibility toggle icon styles were changed ([#410](https://git.epo.org/design-system/ds_epoDesignSystemComponents_v4/pull/410)).
+- **Filter**: added i18n support, default `en` locale object, support for the list overrides, and support for the checkbox overrides ([#419](https://git.epo.org/design-system/ds_epoDesignSystemComponents_v4/pull/419)).
+- **Mega Menu** ([#464](https://git.epo.org/design-system/ds_epoDesignSystemComponents_v4/pull/464)):
+  - fixed alignments and paddings,
+  - fixed the visited link color in menu items (removed default anchor blue).
+
 ---
 
 ## 4.1.0 (2025-09-29)
@@ -35,18 +68,15 @@ Please update your package.json accordingly.
 - **Filter**: new component ([readme](https://git.epo.org/design-system/ds_epoDesignSystemComponents_v4/blob/develop/packages/lib-epods-react-components-corporate/src/Components/Filter/README.md)).
 - **Footer**: new component ([readme](https://git.epo.org/design-system/ds_epoDesignSystemComponents_v4/blob/develop/packages/lib-epods-react-components-corporate/src/Components/Footer/README.md)).
 - **FormCorntrol** and **Input**: new components [readme](https://git.epo.org/design-system/ds_epoDesignSystemComponents_v4/blob/develop/packages/lib-epods-react-components-corporate/src/Components/Input/README.md)).
-
 - **IconButton**: a wrapper for `Button` component ([readme](https://git.epo.org/design-system/ds_epoDesignSystemComponents_v4/blob/develop/packages/lib-epods-react-components-corporate/src/Components/IconButton/README.md)).
 - **Link**: new component ([readme](https://git.epo.org/design-system/ds_epoDesignSystemComponents_v4/blob/develop/packages/lib-epods-react-components-corporate/src/Components/Link/README.md)).
 - **MegaMenu**: new component was added for the Header web apps navigation, displaying the navigational menu (max 3 levels), exported as separate components for desktop and mobile layouts.
 - **ModalDialog**: new component ([readme](https://git.epo.org/design-system/ds_epoDesignSystemComponents_v4/blob/develop/packages/lib-epods-react-components-corporate/src/Components/ModalDialog/README.md)).
 - **Notification**: new component ([readme](https://git.epo.org/design-system/ds_epoDesignSystemComponents_v4/blob/develop/packages/lib-epods-react-components-corporate/src/Components/Notification/README.md)).
-
 - **Paginator**: new component ([readme](https://git.epo.org/design-system/ds_epoDesignSystemComponents_v4/blob/develop/packages/lib-epods-react-components-corporate/src/Components/Paginator/README.md)).
 - **Panel** & **Accordion**: new components ([readme](https://git.epo.org/design-system/ds_epoDesignSystemComponents_v4/blob/develop/packages/lib-epods-react-components-corporate/src/Components/Panel/README.md)).
 - **Popover**: new component ([readme](https://git.epo.org/design-system/ds_epoDesignSystemComponents_v4/blob/develop/packages/lib-epods-react-components-corporate/src/Components/Popover/README.md)).
 - **Profile**: a `DropdownButton` pattern.
-
 - **Radio** & **RadioGroup**: new component ([readme](https://git.epo.org/design-system/ds_epoDesignSystemComponents_v4/blob/develop/packages/lib-epods-react-components-corporate/src/Components/Radio/README.md)).
 - **SearchField**: new component ([#308](https://git.epo.org/design-system/ds_epoDesignSystemComponents_v4/pull/303/commits/e6136ded199de2dda1d952a58d848cdd58c2e74e)).
 - **Skeleton**: new component ([readme](https://git.epo.org/design-system/ds_epoDesignSystemComponents_v4/blob/develop/packages/lib-epods-react-components-corporate/src/Components/Skeleton/README.md)).

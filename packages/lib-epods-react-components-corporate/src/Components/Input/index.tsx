@@ -9,7 +9,11 @@ export const Input = React.forwardRef((props: InputProps & { onlyIcon?: boolean 
   const { __internal, children, disableFocusRing, error, positive, ...rest } = props;
 
   const endEnhancer = () => {
-    return <MIcon icon={'check_circle'} color={'var(--epods--input-icon-fill-success)'} focusable={false} />;
+    return (
+      <div className="d-flex align-items-center">
+        <MIcon icon={'check_circle'} color={'var(--epods--input-icon-fill-success)'} focusable={false} />
+      </div>
+    );
   };
 
   return (

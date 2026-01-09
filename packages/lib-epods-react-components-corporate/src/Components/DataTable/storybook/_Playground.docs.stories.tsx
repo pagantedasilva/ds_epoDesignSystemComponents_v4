@@ -1,7 +1,7 @@
 import React, { useRef, useEffect, useState, createRef } from 'react';
 import { Column } from '../../../../../lib-epods-react-components/src/Components/Column';
 import { Button } from '../../Button';
-import { Tag } from '../../Tag';
+import { Chip } from '../../Chip';
 import { data2 as data } from '../../../../../lib-epods-react-components/src/Components/Data-tree/storybook/exampleData';
 import { DataTable } from '..';
 import { DataTableProps } from '../types';
@@ -39,7 +39,7 @@ export const Playground = ({
   selectionMode,
   rowHover,
   resizableColumns,
-  frozen
+  frozen,
 }: DataTableProps) => {
   const [items, setItems] = useState<DataTableProps[]>([]);
 
@@ -72,7 +72,7 @@ export const Playground = ({
   };
 
   const headerBar = () => {
-    const _size = size == 'small' ? 'compact' : 'default';
+    const _size = size == 'small' ? 'small' : 'medium';
 
     return (
       <>
@@ -124,12 +124,12 @@ export const Playground = ({
         return (
           <>
             {data.map((car, _i) => (
-              <Tag closeable={false}>{car?.data?.tag}</Tag>
+              <Chip isDeletable={false}>{car?.data?.tag}</Chip>
             ))}
           </>
         );
       } else {
-        return <Tag closeable={false}>{data?.data?.tag}</Tag>;
+        return <Chip isDeletable={false}>{data?.data?.tag}</Chip>;
       }
     }
   };
@@ -171,7 +171,7 @@ export const Playground = ({
   };
 
   const buttonBodyTemplate = (value) => {
-    const _size = size == 'small' ? 'compact' : 'default';
+    const _size = size == 'small' ? 'small' : 'medium';
     return (
       <>
         <Button onClick={() => console.log(dt)} theme="tertiary" className="my-n-m" size={_size}>
@@ -214,9 +214,15 @@ export const Playground = ({
         scrollHeight={scrollable && scrollHeight}
         selectionMode={selectionMode}
       >
-        {selectable && !_selectable && <Column frozen={frozen} rowReorder style={{ width: '0em', paddingRight: '0' }} />}
+        {selectable && !_selectable && (
+          <Column frozen={frozen} rowReorder style={{ width: '0em', paddingRight: '0' }} />
+        )}
         {selectable && _selectable && (
-          <Column frozen={frozen} selectionMode={selectionMode === 'single' ? 'single' : 'multiple'} headerStyle={{ width: '3em' }} />
+          <Column
+            frozen={frozen}
+            selectionMode={selectionMode === 'single' ? 'single' : 'multiple'}
+            headerStyle={{ width: '3em' }}
+          />
         )}
 
         <Column

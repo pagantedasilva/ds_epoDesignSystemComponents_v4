@@ -14,6 +14,49 @@ Please update your package.json accordingly.
 
 ---
 
+## 4.6.0 (2025-12-22)
+
+### Feat
+
+- **AppSwitcherWrapper**: added smart wrapper component that transforms raw API payloads into the `ProjectData[]` format expected by the underlying `AppSwitcher` component ([#472](https://git.epo.org/design-system/ds_epoDesignSystemComponents_v4/pull/472), [README](https://git.epo.org/design-system/ds_epoDesignSystemComponents_v4/blob/develop/packages/lib-epods-react-components/src/Components/AppSwitcherWrapper/README.md)).
+- **Dropdown** ([#444](https://git.epo.org/design-system/ds_epoDesignSystemComponents_v4/pull/444)):
+  - deprecated `Dropdown` component and its exports in favor of `Select` as its substitute,
+  - updated the migration guide,
+  - fixed component's imports,
+  - utilized `Select` instead of `Dropdown` in the stories,
+  - deprecated component props in favor of more consistent naming:
+    - `dropdownTopElement` → use `selectTopElement` instead,
+    - `dropdownBottomElement` → use `selectBottomElement` instead,
+    - `DropdownContainerStyle` → use `selectStylesOverrides.DropdownContainer` instead,
+    - `DropdownStyle` → use `selectStylesOverrides.Dropdown` instead.
+- **FileNumberInput**:
+  - Added controlled component support:
+    - added props: `value` and `onChange` (for controlled behavior), preserveInputOnBlur (keep input value on popover close);
+    - added `useSetInputValue` custom hook for handling the controlled/uncontrolled component state ([#489](https://git.epo.org/design-system/ds_epoDesignSystemComponents_v4/pull/489)).
+  - Added new prop `ariaLabel` and marked prop `arialLabel` as deprecated ([#412](https://git.epo.org/design-system/ds_epoDesignSystemComponents_v4/pull/412)).
+- **FloatingUI** ([#476](https://git.epo.org/design-system/ds_epoDesignSystemComponents_v4/pull/476)) synchronized changes from Design System v3:
+  - added FloatingFocusManager overrides ([v3 PR](https://git.epo.org/design-system/ds_epoDesignSystemComponents/pull/180)),
+  - improved FloatingListMenu compoment and its responsiveness, add props - `onRefsReady` and `anchorEl` ([v3 PR](https://git.epo.org/design-system/ds_epoDesignSystemComponents/pull/136)).
+
+
+### Bug fixes 
+- **Breadcrumbs**: fixed when prop `collapsePopover` is true to show the correctly collapsed items ([#422](https://git.epo.org/design-system/ds_epoDesignSystemComponents_v4/pull/422)).
+- **Button**: fixed improper buttons color scheme on inverted theme ([#413](https://git.epo.org/design-system/ds_epoDesignSystemComponents_v4/pull/413)).
+- **ButtonGroup**: fixed typo in stories: `beha**r**viours` -> `behaviours` ([#412](https://git.epo.org/design-system/ds_epoDesignSystemComponents_v4/pull/412)).
+- **Checkbox**: fixed keyboard navigation to check value by using `Enter` ([#462](https://git.epo.org/design-system/ds_epoDesignSystemComponents_v4/pull/462/)).
+- **CSS Utilities**: added missing inset preset utility classes to `util-spacing.min.css` ([#492](https://git.epo.org/design-system/ds_epoDesignSystemComponents_v4/pull/492)).
+- **DropdownButton**: fixed typo in stories: `beha**r**viours` -> `behaviours` ([#412](https://git.epo.org/design-system/ds_epoDesignSystemComponents_v4/pull/412)).
+- **MIcon**: fixed small size according to UI-kit from `20px` to `18px` ([#501](https://git.epo.org/design-system/ds_epoDesignSystemComponents_v4/pull/501)).
+
+### Documentation
+
+- **Checkbox** (Storybook): fixed double focus in panel header in the story **Forms/Checkbox/Patterns/Nested Groups With Panels**.
+- **DataTable** (Storybook): added stories **DataTable/Edit** and **Information/DataTable/ThemeAndLayout/Hover** with row cell edit support and double hover on cell.
+- **Feedback** (Storybook): updated story **Overlays/Feedback/Playground Lite** so that the title is moved to the tooltip by default.
+- **RadioGroup** (Storybook): added story **Forms/RadioGroup/Nested Checkboxes Group** for a complex nested combination of radioGroups and checkboxes.
+- **Tanstack table** (Storybook): added story with resizable columns **Experimental/Tanstack/Resizable Sortable Table**.
+
+---
 
 ## 4.5.0 (2025-11-03)
 
@@ -21,6 +64,7 @@ Please update your package.json accordingly.
 
 - **Dialog**: add new prop that applies overrides to the dialog header: `headerProps` ([#436](https://git.epo.org/design-system/ds_epoDesignSystemComponents_v4/pull/436)).
 - **EPO-DS-Icon-Font-V3 (Experimental)** ([#429](https://git.epo.org/design-system/ds_epoDesignSystemComponents_v4/pull/429)): implemented updates from `EPO-DS-Icon-Font-V3` releases [v0.4.0 - v0.5.0](https://git.epo.org/design-system/icon-library/releases):
+
   - added new icons: `BoA_logo`, `search_overview_logo`, `eDrex_logo`, `format_list_nested`, `legal_numbering`;
   - updated icon `ansera_logo`;
   - added `@epo/epods-react-components/lib/CSS/iconography-full.min.css` - css rules that supports both `EPO-DS-Custom-Icon-Font-V2` and `EPO-DS-Icon-Font-V3` icon fonts (see [docs](https://git.epo.org/design-system/ds_epoDesignSystemComponents_v4/blob/develop/packages/lib-epods-react-components/src/Pages/Documentation/markdown/Technical/ICONOGRAPHY_V3.md#conventions-and-abbreviations)) to the `base-host.min.css` and `base-guest.min.css`.
@@ -35,12 +79,13 @@ Please update your package.json accordingly.
 - **Select**: fixed component crash when `highlightedSearch` is enabled ([#421](https://git.epo.org/design-system/ds_epoDesignSystemComponents_v4/pull/421)).
 
 ### Documentation
+
 - **Card** (Storybook): added story **Information/Card/Patterns/Insertcard** with custom layout, copy icon and expand button.
 - **Dialog** (Storybook): added story **Overlays/Dialog/Patterns/Custom Header** with a custom header bottom border implementation using a new prop.
 - **Product Patterns** (Storybook): added story **ProductPatterns/Drafter/InsertClausePattern** with a custom pattern of Clause Panel for Drafter, main features: `InsertCards` filtering, navigation, highlighting text, and displaying different types of content, should mainly be used to maintain InsertCard lists.
 - **Splitter** (Storybook): added story **Navigation/Splitter/Patterns/Custom Keyboard Navigation** with custom keyboard navigation.
 
-# 
+#
 
 ## 4.4.0 (2025-09-22)
 

@@ -166,33 +166,34 @@ The revision points described are a small guide to help you get started in the C
 With the aim of helping to be as rigorous as possible, a series of steps have been defined for reviewing the code.
 
 Step 1: **download the _feature branch_ to check locally**  
-   Compile and run the code to verify that the implemented functionality meets the established requirements and that it does not "break" the existing code or functionalities. Also verify that the code passes the tests and meets the required degree of coverage.
+ Compile and run the code to verify that the implemented functionality meets the established requirements and that it does not "break" the existing code or functionalities. Also verify that the code passes the tests and meets the required degree of coverage.
 
 Step 2: **code review**  
-   At this point, and based on everything described above, the code revision is usually carried out by several people together, for example a developer / engineer together with the code owner and / or the architect using Agile techniques such as _Pair-Programming_. In this way a double purpose will be achieved:
+ At this point, and based on everything described above, the code revision is usually carried out by several people together, for example a developer / engineer together with the code owner and / or the architect using Agile techniques such as _Pair-Programming_. In this way a double purpose will be achieved:
 
-   - Different problems will be detected in the code in relation to both reviewing a broader code base and contemplating the general design of the product.
-   - Learn and teach by tutoring reviews both by who reviews and by who is being reviewed.
+- Different problems will be detected in the code in relation to both reviewing a broader code base and contemplating the general design of the product.
+- Learn and teach by tutoring reviews both by who reviews and by who is being reviewed.
 
-   During the review, keep in mind the following points:
+During the review, keep in mind the following points:
 
-   - alert about bad practices and their solution
-   - mitigate errors in implementation
-   - pursue homogeneity, consistency and semantics in the code
-   - verify that documentation exists and is correctly written
-   - provide possible optimisations
-   - delete the _Dead Code_
-   - avoid technical debt
+- alert about bad practices and their solution
+- mitigate errors in implementation
+- pursue homogeneity, consistency and semantics in the code
+- verify that documentation exists and is correctly written
+- provide possible optimisations
+- delete the _Dead Code_
+- avoid technical debt
 
 Step 3: **give and receive feedback from the review**  
-   Try to be constructive in the comments rather than being critical. This can be done by asking questions rather than making statements. Remember to praise the work alongside constructive comments.
+ Try to be constructive in the comments rather than being critical. This can be done by asking questions rather than making statements. Remember to praise the work alongside constructive comments.
 
-   Giving comments or even doing the review in person will help to communicate in the right tone.
+Giving comments or even doing the review in person will help to communicate in the right tone.
 
-   Both your code and that of your colleagues have to be reviewed, so if code reviews are approached as a learning process, everyone wins.
+Both your code and that of your colleagues have to be reviewed, so if code reviews are approached as a learning process, everyone wins.
 
 Step 4: **other**
-   > This guide is open for improvement or extension by any member of the team. Whoever considers it appropriate may include other aspects to take into account that add value.
+
+> This guide is open for improvement or extension by any member of the team. Whoever considers it appropriate may include other aspects to take into account that add value.
 
 ## How to deal with feedback from the Code Review?
 

@@ -1,4 +1,82 @@
+import React from 'react';
 import { TMegaMenuItem } from '../types';
+import { useStyletron } from 'styletron-react';
+import { ListItem } from '../../ListItem';
+import { Truncated } from '@epo/epods-react-components/lib/Components/Typography';
+
+export const InFocus = () => {
+  const [css] = useStyletron();
+
+  const items = [
+    {
+      title: 'Patent insight report on assistive robotics for people with special need',
+      description: (
+        <Truncated truncate={3} styles="C5s">
+          Inventions for assistive robotics increased more than 20-fold in just two decades
+        </Truncated>
+      ),
+      image: <img src="https://picsum.photos/180/100" />,
+      simpleIcon: 'navigate_next',
+    },
+    {
+      title: 'HTB Conference',
+      description: (
+        <Truncated truncate={3} styles="C5s">
+          High-growth technology business (HTB) conference (15.03.2024)
+        </Truncated>
+      ),
+      image: <img src="https://picsum.photos/180/100" />,
+      simpleIcon: 'navigate_next',
+    },
+    {
+      title: 'Filing options',
+      description: (
+        <Truncated truncate={3} styles="C5s">
+          There are a number of options for filing European patent applications.
+        </Truncated>
+      ),
+      image: <img src="https://picsum.photos/180/100" />,
+      simpleIcon: 'navigate_next',
+    },
+  ];
+
+  const inFocusStyle = css({
+    backgroundColor: 'var(--epods--color-corporate-cool-grey-94)',
+    paddingTop: 'var(--epods--space-inset-xl2)',
+    paddingRight: 'var(--epods--space-inset-l)',
+    paddingBottom: 'var(--epods--space-inset-xl2)',
+  });
+
+  return (
+    <div className={`pl-m2 d-flex flex-column ${inFocusStyle}`}>
+      <h5 className="m-0">In focus:</h5>
+      <div>
+        {items.map((item, index) => {
+          return (
+            <>
+              <ListItem
+                title={item.title}
+                description={item.description}
+                image={item.image}
+                simpleIcon={item.simpleIcon}
+                className={`border-0 m-0 py-m ${css({
+                  cursor: 'pointer',
+                })}`}
+                mainContentClassName="align-self-center"
+                imageClassName={css({
+                  height: '100px !important',
+                })}
+                rootClassName="align-items-center"
+                key={item.title}
+              />
+              {index < items.length - 1 && <hr className="m-0 border-0 border-top" />}
+            </>
+          );
+        })}
+      </div>
+    </div>
+  );
+};
 
 export const itemsLevel3: TMegaMenuItem[] = [
   {

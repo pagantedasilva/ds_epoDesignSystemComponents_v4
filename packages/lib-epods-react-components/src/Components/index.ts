@@ -18,6 +18,7 @@ export { RadioGroup } from './Radio-group';
 export { Textarea } from './Textarea';
 export { Toggle } from './Toggle';
 export { Datepicker } from './Datepicker';
+export { Select } from './Select';
 export { Dropdown } from './Dropdown';
 // export type { DropdownProps } from './Dropdown';
 export { FormControl } from './Form-control';
@@ -32,6 +33,7 @@ export { FileUpload } from './Upload';
 export { Accordion } from './Accordion';
 export { ApplicationNumber } from './Application-number';
 export { AppSwitcher } from './AppSwitcher';
+export * from './AppSwitcherWrapper';
 export { DossierInput } from './Dossier-input';
 export { Avatar } from './Avatar';
 export { Badge } from './Badge';
@@ -63,6 +65,7 @@ export { Dialog } from './Dialog';
 export { Feedback } from './Feedback';
 // export type { FeedbackProps } from './Feedback';
 export { SideCanvas } from './SideCanvas';
+export * from './Floating-ui';
 
 /**
  * NAVIGATION

@@ -35,7 +35,7 @@ export const listItemStyle = ({
   $isHighlighted: boolean;
   hasSubItems: boolean;
   type: FilterProps['type'];
-}) => ({
+}): StyleObject => ({
   color: 'var(--epods--color-text-primary)',
   ...marginSize('0', '0', '0', '0'),
   ...paddingSize('0', '0', '0', '0'),

@@ -9,7 +9,7 @@ import { ThumbUp } from '@epo/epods-svg-icons/lib/Icons/ThumbUp';
 import { DashboardCardCarousel } from '..';
 import { wrappedWithTheme } from '../../../Utilities/test/test-utils';
 import { Card, CardImage } from '../../Card';
-import { CardLabel } from '../../CardLabel';
+import { CategoryLabel } from '../../CategoryLabel';
 
 describe('DashboardCardCarousel component', () => {
   const mockLikes = [3, 5, 9];
@@ -19,7 +19,7 @@ describe('DashboardCardCarousel component', () => {
       <Card key={`storybook-dashboard-card-${likes}`} border="none" shadow={false}>
         <CardImage url="https://picsum.photos/600/300">
           <div className="pt-m">
-            <CardLabel>News</CardLabel>
+            <CategoryLabel>News</CategoryLabel>
           </div>
         </CardImage>
         <div className="mt-m mx-n-m1 d-flex flex-column gap-xs">
@@ -52,9 +52,10 @@ describe('DashboardCardCarousel component', () => {
   );
 
   afterEach(cleanup);
+
   expect.extend(toHaveNoViolations);
 
-  xtest('has no a11y errors', async () => {
+  test.skip('has no a11y errors', async () => {
     const { container } = render(<DashboardCardCarouselWithThemeDefault />);
     const results = await axe(container);
     expect(results).toHaveNoViolations();

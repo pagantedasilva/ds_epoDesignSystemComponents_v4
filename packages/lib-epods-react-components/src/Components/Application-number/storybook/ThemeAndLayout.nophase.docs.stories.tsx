@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { ApplicationNumber } from '../index';
 import { FormControl } from '../../Form-control';
-import { Dropdown } from '../../Dropdown';
+import { Select } from '../../Select';
 import { useStyletron } from '../../../Themes';
 import { TProcedureTypes } from '../types';
 import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
@@ -76,7 +76,7 @@ export const Nophase = () => {
       <div className="d-flex flex-column border rounded p-m">
         <h2>Select input data</h2>
         <FormControl caption="Select the application number" label={<>Application number</>}>
-          <Dropdown
+          <Select
             className={css({ width: '300px' })}
             id="epo-dropdown-82729"
             value={appNumberValue}

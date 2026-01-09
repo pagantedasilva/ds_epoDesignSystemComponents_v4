@@ -18,6 +18,7 @@ export type TMegaMenuItem = {
 export type TMegaMenuItemProps = TMegaMenuItem & {
   onClick?: () => void;
   hasSubItems?: boolean;
+  isActive?: boolean;
 };
 
 export type MegaMenuBackButtonProps = Pick<TMegaMenuItem, 'id' | 'className' | 'label'> & {
@@ -61,4 +62,8 @@ export type TMegaMenuProps = {
    * Array of items (item with id, classname, label, ReactNode, subItems, link)
    */
   items: TMegaMenuItem[];
+  /**
+   * CallBack on close icon button aim to close
+   */
+  onClose?: () => void;
 };

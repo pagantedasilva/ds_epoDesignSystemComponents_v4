@@ -68,6 +68,7 @@ describe('EventHandlerProvider', () => {
     
     // call with sanitized event
     expect(mockHandler).toHaveBeenCalledWith({
+      currentTarget: mockEvent.currentTarget,
       isTrusted: true,
       detail: 0
       }, 'test-id');

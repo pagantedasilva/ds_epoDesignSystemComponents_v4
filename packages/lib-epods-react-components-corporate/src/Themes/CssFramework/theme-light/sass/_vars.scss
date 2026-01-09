@@ -132,7 +132,7 @@
   --epods--color-signal-info-bg-darker: var(--epods--color-corporate-info-bg-darker);
   --epods--color-signal-info-border: var(--epods--color-corporate-info-text);
   --epods--color-signal-info-text: var(--epods--color-corporate-info-text);
-  --epods--color-signal-info-icon: var(--epods--color-corporate-primary-blue-40);
+  --epods--color-signal-info-icon: var(--epods--color-corporate-info-text);
 
   --epods--color-signal-neutral-border: var(
     --epods--color-border
@@ -302,11 +302,11 @@
   /**
 	- TOGGLE
 	*/
-  --epods--color-bg-toggle-off: var(--epods--color-grey-600);
-  --epods--color-bg-toggle-off-hover: var(--epods--color-grey-500);
-  --epods--color-bg-toggle-off-disabled: var(--epods--color-grey-300);
-  --epods--color-bg-toggle-error: var(--epods--color-deeporange-700);
-  --epods--color-bg-toggle-error-hover: var(--epods--color-deeporange-600);
+  --epods--color-bg-toggle-off: var(--epods--color-corporate-cool-grey-47);
+  --epods--color-bg-toggle-off-hover: var(--epods--color-corporate-cool-grey-47);
+  --epods--color-bg-toggle-off-disabled: var(--epods--color-corporate-cool-grey-78);
+  --epods--color-bg-toggle-error: var(--epods--color-corporate-red-58);
+  --epods--color-bg-toggle-error-hover: var(--epods--color-corporate-red-58);
 
   /**
 	- PAGINATOR

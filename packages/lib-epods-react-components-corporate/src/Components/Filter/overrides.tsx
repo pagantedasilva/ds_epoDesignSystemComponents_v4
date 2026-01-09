@@ -45,7 +45,8 @@ export const listOverrides = ({
   parentCheckboxHandler,
   lastKeyPressed,
   setLastKeyPressed,
-}: Pick<FilterProps, 'type'> & {
+  checkboxOverrides,
+}: Pick<FilterProps, 'type' | 'checkboxOverrides'> & {
   onItemSelect: ((item: any) => void) | undefined;
   lastKeyPressed: string | null;
   setLastKeyPressed: React.Dispatch<React.SetStateAction<string | null>>;
@@ -63,6 +64,7 @@ export const listOverrides = ({
               parentCheckboxHandler={parentCheckboxHandler}
               lastKeyPressed={lastKeyPressed}
               setLastKeyPressed={setLastKeyPressed}
+              checkboxOverrides={checkboxOverrides}
             />
           );
         }
@@ -74,6 +76,7 @@ export const listOverrides = ({
             isHighlighted={isHighlighted}
             lastKeyPressed={lastKeyPressed}
             setLastKeyPressed={setLastKeyPressed}
+            checkboxOverrides={checkboxOverrides}
           >
             {label}
           </ItemLabel>

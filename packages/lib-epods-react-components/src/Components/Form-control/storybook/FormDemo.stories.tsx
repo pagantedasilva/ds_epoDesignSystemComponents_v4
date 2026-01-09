@@ -3,7 +3,7 @@ import { Button } from '../../Button';
 import { FormControl, FormControlFieldset } from '..';
 import { Input } from '../../Input';
 import { Tooltip } from '../../Tooltip';
-import { Dropdown } from '../../Dropdown';
+import { Select } from '../../Select';
 import { Datepicker } from '../../Datepicker';
 import { Feedback } from '../../Feedback';
 import { Checkbox } from '../../Checkbox';
@@ -328,7 +328,7 @@ export function FormDemo(props: IDummyProps) {
         label="Country"
         error={(showErrors || touched.country) && errors && errors.country}
       >
-        <Dropdown
+        <Select
           ref={countryRef}
           name="country"
           preset={'select'}

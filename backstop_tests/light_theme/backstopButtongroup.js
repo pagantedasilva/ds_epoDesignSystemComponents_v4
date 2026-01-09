@@ -54,7 +54,7 @@ module.exports = {
     },
     {
       label: 'after clicking checkboxes',
-      url: baseUrl + 'iframe.html?id=basics-buttongroup-beharviours-checkbox--checkbox&args=&viewMode=story',
+      url: baseUrl + 'iframe.html?id=basics-buttongroup-behaviours-checkbox--checkbox&args=&viewMode=story',
       selectors: ['#root'],
       clickSelectors: ['button:nth-child(3)', 'button:nth-child(4)'],
       postInteractionWait: 1000,
@@ -64,7 +64,7 @@ module.exports = {
     },
     {
       label: 'after clicking radio button',
-      url: baseUrl + 'iframe.html?id=basics-buttongroup-beharviours-radio--radio&args=&viewMode=story',
+      url: baseUrl + 'iframe.html?id=basics-buttongroup-behaviours-radio--radio&args=&viewMode=story',
       selectors: ['#root'],
       clickSelector: '#root button:nth-child(3)',
       postInteractionWait: 1000,

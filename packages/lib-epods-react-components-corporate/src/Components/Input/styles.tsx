@@ -31,3 +31,18 @@ export const rootStyles = ({
     ...($isFocused && !disableFocusRing ? focusRing : {}),
   };
 };
+
+export const visibilityButtonStyles = {
+  height: 'var(--epods--input-visibility-button-size)',
+  paddingTop: 'var(--epods--input-visibility-button-vertical-padding)',
+  paddingRight: 'var(--epods--input-visibility-button-horizontal-padding)',
+  paddingBottom: 'var(--epods--input-visibility-button-vertical-padding)',
+  paddingLeft: 'var(--epods--input-visibility-button-horizontal-padding)',
+  width: 'var(--epods--input-visibility-button-size)',
+  ':hover': {
+    backgroundColor: 'transparent',
+  },
+  ':focus': {
+    ...focusRing,
+  },
+};

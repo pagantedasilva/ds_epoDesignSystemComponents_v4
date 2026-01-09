@@ -1,13 +1,8 @@
 import React, { useEffect, useState } from 'react';
-import { Dropdown } from '../../Components/Dropdown';
-import { FormControl } from '../../Components/Form-control';
 import { Label } from '../../Components/Typography';
-import { RadioGroup } from '../../Components/Radio-group';
 import { Input } from '../../Components/Input';
 import { MIcon } from '../../Components/Icon';
 import { Button } from '../../Components/Button';
-import { Tab } from 'baseui/tabs-motion';
-import { useStyletron } from '../../Themes';
 import { Accordion } from '../../Components/Accordion';
 import { Panel } from '../../Components/Panel';
 
@@ -55,7 +50,7 @@ export const sizesNeutralDefaultVariables = {
   },
   icons: {
     '--epods--icon-x-small': { label: '16px', id: '16px' },
-    '--epods--icon-small': { label: '20px', id: '20px' },
+    '--epods--icon-small': { label: '18px', id: '18px' },
     '--epods--icon-size-small': { label: '18px', id: '18px' },
     '--epods--icon-medium': { label: '24px', id: '24px' },
     '--epods--icon-medium-2': { label: '26px', id: '26px' },
@@ -111,7 +106,7 @@ export const _sizeVariablesState = {
   '--epods--space-inset-xxl': '64px',
 
   '--epods--icon-x-small': '16px',
-  '--epods--icon-small': '20px',
+  '--epods--icon-small': '18px',
   '--epods--icon-size-small': '18px',
   '--epods--icon-medium': '24px',
   '--epods--icon-medium-2': '26px',

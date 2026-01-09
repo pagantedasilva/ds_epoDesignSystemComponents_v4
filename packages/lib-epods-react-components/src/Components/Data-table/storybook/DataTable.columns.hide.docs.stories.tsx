@@ -4,7 +4,7 @@ import { DataTable } from '..';
 import { useStyletron } from '../../../Themes';
 import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
 import { Column } from '../../Column';
-import { Dropdown } from '../../Dropdown';
+import { Select } from '../../Select';
 
 export default {
   title: 'Information/DataTable/Behaviors',
@@ -76,7 +76,7 @@ export const ColumnsHide = () => {
     <div className={'p-m'}>
       <div className={'border-bottom border-light'}>
         <div className={'p-s ml-auto ' + css({ width: '320px' })}>
-          <Dropdown
+          <Select
             size="compact"
             icon="search"
             multi

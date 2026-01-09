@@ -5,10 +5,21 @@ import { Radio } from '../../Radio';
 import { Checkbox } from './Checkbox';
 import { checkboxOverrides } from '../overrides';
 
-export const ItemLabel = ({ item, children, type, onItemSelect, isHighlighted, lastKeyPressed, setLastKeyPressed }) => {
+export const ItemLabel = ({
+  item,
+  children,
+  type,
+  onItemSelect,
+  isHighlighted,
+  lastKeyPressed,
+  setLastKeyPressed,
+  checkboxOverrides: customCheckboxOverrides,
+}) => {
   const [css] = useStyletron();
   const { checked, value } = item;
   const itemLabelRef = React.useRef<HTMLDivElement>(null);
+  const _checkboxOverrides =
+    typeof customCheckboxOverrides === 'object' ? customCheckboxOverrides : customCheckboxOverrides?.(item);
 
   const handleChange = (e: React.SyntheticEvent) => {
     e.stopPropagation();
@@ -40,7 +51,12 @@ export const ItemLabel = ({ item, children, type, onItemSelect, isHighlighted, l
           {children}
         </div>
       ) : (
-        <Checkbox checked={checked} onChange={handleChange} overrides={checkboxOverrides(handleChange)}>
+        <Checkbox
+          checked={checked}
+          onChange={handleChange}
+          overrides={checkboxOverrides(handleChange)}
+          customOverrides={_checkboxOverrides}
+        >
           {children}
         </Checkbox>
       )}

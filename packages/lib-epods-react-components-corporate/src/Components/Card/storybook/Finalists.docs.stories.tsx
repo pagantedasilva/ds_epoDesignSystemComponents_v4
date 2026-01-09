@@ -2,7 +2,7 @@ import React from 'react';
 import { Card, CardImage } from '..';
 import { useStyletron } from '../../../Themes';
 import { Button } from '../../Button';
-import { CardLabel } from '../../CardLabel';
+import { CategoryLabel } from '../../CategoryLabel';
 
 export default {
   title: 'Information/Card/Variants',
@@ -16,11 +16,11 @@ export const _EIAFinalists = () => {
     <Card shadow={false}>
       <CardImage url="https://picsum.photos/600/300">
         <div className="pt-m">
-          <CardLabel>Finalist</CardLabel>
+          <CategoryLabel>Finalist</CategoryLabel>
           <Button
             className={`position-absolute mr-m ${css({ right: '0' })}`}
             theme="secondary"
-            aria-label="action_name"
+            aria-label="More options"
             shape="circular"
             size="compact"
             onlyIcon

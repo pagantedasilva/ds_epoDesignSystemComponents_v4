@@ -95,7 +95,7 @@ export const examplesJson = [
       },
       {
         title: 'Like a checkbox group',
-        storyId: 'basics-buttongroup-beharviours-checkbox--checkbox',
+        storyId: 'basics-buttongroup-behaviours-checkbox--checkbox',
         cols: 'col-md-12 col-lg-6',
         tags: [
           { label: 'Full code', theme: 'info' },
@@ -105,7 +105,7 @@ export const examplesJson = [
       },
       {
         title: 'Like a radio group',
-        storyId: 'basics-buttongroup-beharviours-radio--radio',
+        storyId: 'basics-buttongroup-behaviours-radio--radio',
         cols: 'col-md-12 col-lg-6',
         tags: [
           { label: 'Full code', theme: 'info' },

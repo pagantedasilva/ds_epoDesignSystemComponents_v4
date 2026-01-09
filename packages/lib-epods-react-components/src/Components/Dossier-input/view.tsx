@@ -3,7 +3,7 @@ import React, { useState } from 'react';
 import { mergeOverrides } from 'baseui';
 import { useStyletron } from '../../Themes';
 import { overrides as customOverrides } from './overrides';
-import { Dropdown } from '../Dropdown';
+import { Select } from '../Select';
 import { Button } from '../Button';
 import { Tooltip } from '../Tooltip';
 import { MIcon } from '../Icon';
@@ -205,7 +205,7 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 
   return (
     <div className={css(modalContainer())} data-testid="epo-dossier-input" data-epo="epo-dossier-input" ref={ref}>
-      <Dropdown
+      <Select
         clearable
         backspaceRemoves
         aria-label="Search dossier"

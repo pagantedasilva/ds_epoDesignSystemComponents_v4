@@ -54,7 +54,7 @@ module.exports = {
     },
     {
       label: 'with toggle variant',
-      url: baseUrl + 'iframe.html?id=basics-dropdownbutton-beharviours-toggle--toggle&args=&viewMode=story',
+      url: baseUrl + 'iframe.html?id=basics-dropdownbutton-behaviours-toggle--toggle&args=&viewMode=story',
       clickSelector: '.icon-keyboard_arrow_down',
       postInteractionWait: 1000,
       selectorExpansion: true,

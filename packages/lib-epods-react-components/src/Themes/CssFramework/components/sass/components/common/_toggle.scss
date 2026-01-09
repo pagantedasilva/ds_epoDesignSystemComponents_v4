@@ -9,6 +9,11 @@
   --epods--toggle-track-error-outline-width: 0;
   --epods--toggle-track-error-outline-color: var(--epods--color-bg-toggle-error);
 
+  //COLORS
+  --epods--toggle-bg-checked-default: var(--epods--color-bg-primary);
+  --epods--toggle-bg-checked-default-hover: var(--epods--color-bg-primary-hover);
+
+  --epods--toggle-bg-checked-disabled: var(--epods--color-bg-toggle-off-disabled);
   // MINI
   --epods--mini-no-inner-label-toggle-width: 35px;
   --epods--mini-no-inner-toggle-circle-off-offset: translateX(1px);
@@ -58,6 +63,7 @@
   --epods--default-toggle-border-radius: 13px;
   --epods--default-toggle-padding: 4px;
   --epods--default-toggle-font-size: var(--epods--font-size-p);
+  --epods--default-toggle-line-height: var(--epods--line-height-p);
   --epods--default-toggle-on-label-left-offset: 7px;
   --epods--default-toggle-off-label-right-offset: 7px;
 

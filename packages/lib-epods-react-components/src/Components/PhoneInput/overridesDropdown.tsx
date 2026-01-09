@@ -12,7 +12,7 @@ import {
   tagOverrideDropdown,
   valueContainerInputBadge,
   valueContainerPaddingStyles,
-} from '../Dropdown/styles';
+} from '../Select/styles';
 
 import { MIcon } from '../Icon';
 import { dropdownStatusStyle, rootStyle, singleValueSizesStyle } from './styles';

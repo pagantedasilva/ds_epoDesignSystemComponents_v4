@@ -1,0 +1,52 @@
+import { Primary } from '@storybook/addon-docs';
+import React, { useState } from 'react';
+import { Select } from '..';
+import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
+import { FormControl } from '../../Form-control';
+import { ISmartProps, Value } from '../types';
+
+export default {
+  title: 'Forms/Select/Patterns',
+  component: Select,
+  parameters: {
+    docs: {
+      page: () => (
+        <div className="docstable">
+          <style>{playgroundStyles}</style>
+          <Primary />
+        </div>
+      ),
+    },
+  },
+};
+
+export const CustomSelectedItemList = (args: ISmartProps) => {
+  const [value, setValue] = useState<Value>([{ label: 'Azure', id: '#F0FFFF' }]);
+
+  return (
+    <div style={{ width: '400px', height: '260px' }}>
+      <FormControl
+        caption="Optional help text"
+        label={
+          <>
+            Select example <span className="regular">(optional)</span>
+          </>
+        }
+      >
+        <Select
+          ControlContainerStyle={{ width: '200px' }}
+          id="epo-select-97586"
+          value={value}
+          onChange={(params) => setValue(params.value)}
+          options={[
+            { label: 'AntiqueWhite', id: '#FAEBD7' },
+            { label: 'Aqua', id: '#00FFFF' },
+            { label: 'Aquamarine', id: '#7FFFD4' },
+            { label: 'Azure', id: '#F0FFFF' },
+            { label: 'Beige', id: '#F5F5DC' },
+          ]}
+        ></Select>
+      </FormControl>
+    </div>
+  );
+};

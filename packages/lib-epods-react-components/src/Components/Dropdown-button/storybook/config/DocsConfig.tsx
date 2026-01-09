@@ -78,7 +78,7 @@ export const examplesJson = [
     examples: [
       {
         title: 'Toggle',
-        storyId: 'basics-dropdownbutton-beharviours-toggle--toggle',
+        storyId: 'basics-dropdownbutton-behaviours-toggle--toggle',
         cols: 'col-md-12 col-lg-6',
         tags: [
           { label: 'Pattern', theme: 'info' },

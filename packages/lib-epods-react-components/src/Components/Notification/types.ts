@@ -31,12 +31,17 @@ interface Internal {
   styleOverrides?: StylesOverrides;
   /**
    * Props to be applied to the icon next to the header.
+   * @note This prop does not apply if a custom icon is defined.
    */
   iconProps?: Omit<IIcon, 'css'>;
   /**
    * Props to be applied to the link in the action button section.
    */
   linkProps?: LinkProps;
+  /**
+   * Custom icon replacing the default notification icon.
+   */
+  customIcon?: () => React.ReactNode;
 }
 
 /**
@@ -94,6 +99,7 @@ export interface ISharedOwnProps {
   overrideIcon?: string;
   /**
    * Internal props for adjusting the component's look and behavior.
+   * @note For internal use only.
    */
   __internal?: Internal;
 }

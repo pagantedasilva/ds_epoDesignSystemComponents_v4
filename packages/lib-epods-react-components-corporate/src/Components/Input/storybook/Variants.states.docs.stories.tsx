@@ -5,8 +5,8 @@ import { FormControl } from '../../FormControl';
 export default {
   title: 'Forms/Input/States',
   component: Input,
-  args: {
-    story: 'dev',
+  parameters: {
+    controls: { disable: true },
   },
 };
 

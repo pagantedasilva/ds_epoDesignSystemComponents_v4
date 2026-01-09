@@ -15,6 +15,7 @@ describe('Notification component', () => {
   );
 
   afterEach(cleanup);
+
   expect.extend(toHaveNoViolations);
 
   test('has no a11y errors', async () => {
@@ -64,10 +65,32 @@ describe('Notification component', () => {
       screen.getByText('Here is a clear explanation of the message props: autohide duration = 100')
     ).toBeInTheDocument();
 
-    await act(async () => { 
+    await act(async () => {
       waitFor(() => {
         expect(screen.queryByTestId('epo-notification')).not.toBeInTheDocument();
       });
     });
+  });
+
+  test('renders custom icon component', () => {
+    const testId = 'epo-custom-icon';
+    const NotificationWithTheme = wrappedWithTheme(
+      <Notification
+        text="Here is a clear explanation of the message props: autohide duration = 100"
+        theme="positive"
+        autoHideDuration={100}
+        externalLink={externalLink}
+        link={link}
+        showIcon
+        data-testid="epo-notification"
+        __internal={{
+          customIcon: () => <div data-testid={testId}>custom icon</div>,
+        }}
+      />
+    );
+
+    render(<NotificationWithTheme />);
+
+    expect(screen.getByTestId(testId)).toBeInTheDocument();
   });
 });

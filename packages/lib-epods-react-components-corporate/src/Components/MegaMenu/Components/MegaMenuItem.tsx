@@ -6,11 +6,11 @@ import MegaMenuItemLabel from './MegaMenuItemLabel';
 
 const MegaMenuItem = React.forwardRef(
   (
-    { id, className = '', label, reactNode, onClick, hasSubItems = false, link }: TMegaMenuItemProps,
+    { id, className = '', label, reactNode, onClick, hasSubItems = false, link, isActive }: TMegaMenuItemProps,
     ref: ForwardedRef<HTMLLIElement>
   ) => {
     const [css] = useStyletron();
-    const itemStyle = css(listItemStyling);
+    const itemStyle = css(listItemStyling(isActive));
 
     return (
       <li ref={ref} key={id} data-id={id} className={`${itemStyle} rounded ${className}`}>

@@ -1,13 +1,21 @@
 import React from 'react';
-import { ISmartProps } from './types';
-import { View } from './view';
-import { presets } from './presets';
+import { Select } from '../Select';
+import type { SelectProps } from '../Select';
 
-export type DropdownProps = Omit<ISmartProps, 'css'>;
+/**
+ * @deprecated `DropdownProps` are deprecated. Use `SelectProps` instead.
+ */
+export type DropdownProps = SelectProps;
 
-export const Dropdown = React.forwardRef((props: DropdownProps, ref: any) => {
-  const getPresets = presets(null);
-  const setPreset = props.preset ? getPresets[props.preset] : {};
+/**
+ * @deprecated `Dropdown` is deprecated. Use `Select` instead.
+ */
+export const Dropdown = (props: SelectProps) => {
+  React.useEffect(() => {
+    if (process.env.NODE_ENV === 'development') {
+      console.warn('[Deprecated]: `Dropdown` is deprecated. Use `Select` instead.');
+    }
+  }, []);
 
-  return <View {...setPreset} {...props} ref={ref} />;
-});
+  return <Select {...props} />;
+};

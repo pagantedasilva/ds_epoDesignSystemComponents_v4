@@ -1,5 +1,14 @@
 import { marginSize } from '../../Utilities/utils/Theming';
 
+export const BreadcrumbsStylesListItem = {
+  lineHeight: 'var(--epods--breadcrumbs-base-font-link-height)',
+  minHeight: 'var(--epods--breadcrumbs-base-font-link-height)',
+  minWidth: 'var(--epods--breadcrumbs-base-font-link-height)',
+  display: 'flex',
+  alignItems: 'center',
+  justifyContent: 'center',
+};
+
 export const BreadcrumbsStylesListItems = {
   fontSize: 'var(--epods--breadcrumbs-base-font-size)',
   color: 'var(--epods--color-text-primary)',

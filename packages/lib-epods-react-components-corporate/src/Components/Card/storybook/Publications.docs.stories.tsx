@@ -5,7 +5,7 @@ import { ThumbUp } from '@epo/epods-svg-icons/lib/Icons/ThumbUp';
 import React from 'react';
 import { Card, CardImage } from '..';
 import { useStyletron } from '../../../Themes';
-import { CardLabel } from '../../CardLabel';
+import { CategoryLabel } from '../../CategoryLabel';
 
 export default {
   title: 'Information/Card/Variants',
@@ -18,7 +18,7 @@ export const _Publications = () => {
     <Card shadow={false}>
       <CardImage>
         <div className={'pt-m position-relative ' + css({ zIndex: 1 })}>
-          <CardLabel>Publications</CardLabel>
+          <CategoryLabel>Publications</CategoryLabel>
         </div>
         <div
           className={

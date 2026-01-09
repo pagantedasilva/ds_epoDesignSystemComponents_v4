@@ -1,5 +1,5 @@
 import { StyleObject } from 'src/Themes';
-import { CorporateHeaderMDBreakpoint } from '../../styles';
+import { CorporateHeaderMDBreakpoint, CorporateHeaderMDBreakpointMedia } from '../../styles';
 import { focusRingInset } from '../../../../Themes/base/focusRing';
 
 type SearchStyles = {
@@ -62,7 +62,7 @@ const overlay: SearchStyles = {
     maxWidth:
       'calc(100vw - 92px - var(--epods--corporateheader-root-x-padding) - var(--epods--corporateheader-root-x-padding))',
     right: '0',
-    [CorporateHeaderMDBreakpoint]: {
+    [CorporateHeaderMDBreakpointMedia.min(CorporateHeaderMDBreakpoint)]: {
       maxWidth: '454px',
     },
   },

@@ -1,12 +1,32 @@
-export type PrimeCarouselStandardProps = {
-  value: any[];
-  children?: React.ReactNode;
-  overrides?: {
-    style?: object;
-  };
-  circular?: boolean;
-  disablePaddingX?: boolean;
-  itemTemplate: (item: any) => React.ReactNode;
-  showNavigators?: boolean;
-  phantom?: boolean;
-} & React.ComponentPropsWithRef<any>;
+import { CarouselProps as PrimeCarouselProps } from 'primereact/carousel';
+
+type PrimeCarouselCommonProps = Pick<
+  PrimeCarouselProps,
+  | 'value'
+  | 'itemTemplate'
+  | 'responsiveOptions'
+  | 'page'
+  | 'onPageChange'
+  | 'circular'
+  | 'showNavigators'
+  | 'showIndicators'
+  | 'numVisible'
+  | 'numScroll'
+  | 'children'
+>;
+
+export type CarouselStandardProps = PrimeCarouselCommonProps & {
+  type?: CarouselType;
+} & React.HTMLAttributes<HTMLDivElement>;
+
+type CarouselType = (typeof CAROUSEL_TYPE)[keyof typeof CAROUSEL_TYPE];
+
+export const CAROUSEL_TYPE = {
+  DEFAULT: 'default',
+  INVERTED: 'inverted',
+} as const;
+
+export const CLASS_LIST = {
+  BASE: 'epo-carousel',
+  INVERTED: 'inverted-carousel',
+} as const;

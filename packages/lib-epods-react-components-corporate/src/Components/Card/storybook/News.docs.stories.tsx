@@ -3,8 +3,8 @@ import { Implode } from '@epo/epods-react-components/lib/Components/Implode';
 import { ThumbUp } from '@epo/epods-svg-icons/lib/Icons/ThumbUp';
 import React from 'react';
 import { Card, CardImage } from '..';
-import { CardLabel } from '../../CardLabel';
-import { Tag } from '../../Tag';
+import { CategoryLabel } from '../../CategoryLabel';
+import { Chip } from '../../Chip';
 
 export default {
   title: 'Information/Card/Variants',
@@ -16,7 +16,7 @@ export const _News = () => {
     <Card shadow={false}>
       <CardImage url="https://picsum.photos/600/300">
         <div className="pt-m">
-          <CardLabel>News</CardLabel>
+          <CategoryLabel>News</CategoryLabel>
         </div>
       </CardImage>
       <div className="mt-m d-flex flex-column gap-xs">
@@ -38,18 +38,18 @@ export const _News = () => {
           Presentation of the film ”Exploring Art at the European Patent Office” & night tours on art in the ...
         </p>
         <div className="d-flex gap-xs mt-s">
-          <Tag closeable={false} size="compact">
+          <Chip isDeletable={false} size="small">
             2023
-          </Tag>
-          <Tag closeable={false} size="compact">
+          </Chip>
+          <Chip isDeletable={false} size="small">
             Statistics
-          </Tag>
-          <Tag closeable={false} size="compact">
-            Tag 3
-          </Tag>
-          <Tag closeable={false} size="compact">
-            Tag 4
-          </Tag>
+          </Chip>
+          <Chip isDeletable={false} size="small">
+            Chip 3
+          </Chip>
+          <Chip isDeletable={false} size="small">
+            Chip 4
+          </Chip>
         </div>
       </div>
     </Card>

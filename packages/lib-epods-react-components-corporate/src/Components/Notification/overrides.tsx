@@ -33,10 +33,11 @@ export const overrides = (): ToastOverrides => {
   };
 };
 
-export const internalOverrides = ({ stylesOverrides, css, type }) => ({
-  iconProps: { size: 'var(--epods--notification-icon-size)', ...(type === 'error' && { icon: 'error' }) },
+export const internalOverrides = ({ stylesOverrides, css, type, iconProps, customIcon }) => ({
+  iconProps: { size: 'var(--epods--notification-icon-size)', ...(type === 'error' && { icon: 'error' }), ...iconProps },
   styleOverrides: stylesOverrides,
   linkProps: {
     className: css({ ...linkStyle, ...linkContentStyle }),
   },
+  ...(customIcon && { customIcon }),
 });

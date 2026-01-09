@@ -1,20 +1,23 @@
 import React, { useState, useMemo } from 'react';
 
 import { useStyletron } from '@epo/epods-react-components/lib/Themes';
+import { IconButton } from '../IconButton';
 import { MenuColumn, MegaMenuItem, MegaMenuItemLabel, MegaMenuBackButton, MobileMegaMenu } from './Components';
 
 import { type TMegaMenuProps, TMegaMenuItem } from './types';
 
 import { getDeepLevel } from './utils';
 import {
-  childStyle,
   inFocusStyle,
-  level1Style,
-  level2Style,
-  level3SpaceStyle,
+  level3ContainerStyle,
+  rootMenuBackgroundContainer,
+  level1ByColumnTypeContainerStyle,
+  level2ContainerStyle,
   parentStyle,
   headerDesktopStyling,
   DesktopBreakpointWrapper,
+  closeButtonStyles,
+  MENU_COLUMN_MAX_WIDTH,
 } from './styles';
 
 const MegaMenuComponent: React.FC<TMegaMenuProps> = (props) => {
@@ -28,6 +31,7 @@ const MegaMenuComponent: React.FC<TMegaMenuProps> = (props) => {
     level2ContainerClassname = '',
     level3ContainerClassname = '',
     items,
+    onClose,
   } = props;
 
   const [css] = useStyletron();
@@ -35,7 +39,7 @@ const MegaMenuComponent: React.FC<TMegaMenuProps> = (props) => {
   const [level1] = useState(items);
   const [level2, setLevel2] = useState([]);
   const [level3, setLevel3] = useState([]);
-  const [, setSelected] = useState({ level1: null, level2: null });
+  const [selected, setSelected] = useState({ level1: null, level2: null });
 
   const defaultLayoutColumnType = 1;
 
@@ -58,54 +62,52 @@ const MegaMenuComponent: React.FC<TMegaMenuProps> = (props) => {
   const isLevel2Enabled = level2.length > 0;
   const isLevel3Enabled = level3.length > 0;
 
-  const level1ByColumnTypeContainerStyle = css({
-    ...level1Style,
-    flex: layoutColumnsType === 3 ? '0 0 30%' : '0 0 40%',
-  });
-
-  const level2ContainerStyle = css({
-    ...level2Style,
-    ...childStyle,
-    flex: layoutColumnsType === 3 && isLevel3Enabled ? '0 0 25%' : 1,
-  });
-
-  const level3ContainerStyle = css({ ...childStyle, ...level3SpaceStyle });
-
-  const containerStyle = css({ ...parentStyle });
-  const headerDesktopStyles = css({ ...headerDesktopStyling });
-  const inFocusContainerStyle = css({ ...inFocusStyle });
-
   return (
     <>
       <DesktopBreakpointWrapper>
-        <div className={`${containerStyle} ${containerClassname}`}>
-          <div className={`${level1ByColumnTypeContainerStyle}`}>
-            <div className="d-flex flex-column">
-              <div className={`${level1ContainerClassname}`}>
-                {heading && (
-                  <div className={headingContainerClassname}>
-                    <div className={`${headerDesktopStyles}`}>{heading}</div>
-                  </div>
-                )}
-                <MenuColumn items={level1} onItemClick={handleLevel1Click} />
+        <div className={css(rootMenuBackgroundContainer(isLevel3Enabled))}>
+          <div className={`${css(parentStyle)} ${containerClassname}`}>
+            <div className={`${css(level1ByColumnTypeContainerStyle(layoutColumnsType))}`}>
+              <div className="d-flex flex-column">
+                <div className={`${level1ContainerClassname}`}>
+                  {heading && (
+                    <div className={headingContainerClassname}>
+                      <div className={`${css(headerDesktopStyling)}`}>{heading}</div>
+                    </div>
+                  )}
+                  <MenuColumn
+                    items={level1}
+                    onItemClick={handleLevel1Click}
+                    selectedId={selected.level1}
+                    className={css({ maxWidth: '495px' })}
+                  />
+                </div>
               </div>
             </div>
+            {level2.length === 0 && level3.length === 0 && (
+              <div className={`${css(inFocusStyle)}`}>
+                <div className={`${inFocusClassname}`}>{inFocusContainer}</div>
+              </div>
+            )}
+            {isLevel2Enabled && (
+              <div
+                className={`${css(level2ContainerStyle(layoutColumnsType, isLevel3Enabled))} ${level2ContainerClassname}`}
+              >
+                <MenuColumn
+                  items={level2}
+                  onItemClick={handleLevel2Click}
+                  selectedId={selected.level2}
+                  className={css({ maxWidth: MENU_COLUMN_MAX_WIDTH })}
+                />
+              </div>
+            )}
+            {isLevel3Enabled && (
+              <div className={`${css(level3ContainerStyle)} ${level3ContainerClassname}`}>
+                <MenuColumn items={level3} className={css({ maxWidth: MENU_COLUMN_MAX_WIDTH })} />
+              </div>
+            )}
+            <IconButton onClick={onClose} icon="close" theme="minimal" className={css(closeButtonStyles)} />
           </div>
-          {level2.length === 0 && level3.length === 0 && (
-            <div className={`${inFocusContainerStyle}`}>
-              <div className={`${inFocusClassname}`}>{inFocusContainer}</div>
-            </div>
-          )}
-          {isLevel2Enabled && (
-            <div className={`${level2ContainerStyle} ${level2ContainerClassname}`}>
-              <MenuColumn items={level2} onItemClick={handleLevel2Click} />
-            </div>
-          )}
-          {isLevel3Enabled && (
-            <div className={`${level3ContainerStyle} ${level3ContainerClassname}`}>
-              <MenuColumn items={level3} />
-            </div>
-          )}
         </div>
       </DesktopBreakpointWrapper>
     </>

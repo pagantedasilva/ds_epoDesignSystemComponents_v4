@@ -27,6 +27,10 @@ export const barrel = {
     'src/Components/Radio/index.tsx',
     'src/Components/Radio-group/index.tsx',
     'src/Components/SearchField/index.tsx',
-    'src/Components/Tooltip/index.tsx'
+    'src/Components/Tooltip/index.tsx',
+    'src/Components/CategoryLabel/index.tsx',
+    'src/Components/Card/index.tsx',
+    'src/Components/Carousel/index.tsx',
+    'src/Components/Snackbar/index.tsx'
   ]
 };

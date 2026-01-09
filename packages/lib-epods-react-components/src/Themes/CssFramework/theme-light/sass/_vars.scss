@@ -150,6 +150,14 @@
   --epods--color-text-button-toggle-active: var(--epods--color-blue-900);
   --epods--color-text-button-tertiary-disabled: var(--epods--color-bluegrey-200); // also for toggle
   --epods--color-text-button-toggle-disabled: var(--epods--color-bluegrey-200); // also for toggle
+  --epods--color-bg-minimal: 'transparent';
+  --epods--color-bg-minimal-hover: var(--epods--color-corporate-cool-grey-87);
+  --epods--color-bg-minimal-active: var(--epods--color-corporate-cool-grey-78);
+  --epods--color-bg-minimal-disabled: 'transparent';
+  --epods--color-text-button-minimal: var(--epods--color-corporate-cool-grey-15);
+  --epods--color-text-button-minimal-hover: var(--epods--color-corporate-cool-grey-15); // NEW
+  --epods--color-text-button-minimal-active: var(--epods--color-corporate-cool-grey-15);
+  --epods--color-text-button-minimal-disabled: var(--epods--color-corporate-cool-grey-60);
 
   /* Badge colors */
   --epods--color-bg-badge-yellow: var(--epods--color-yellow-800);

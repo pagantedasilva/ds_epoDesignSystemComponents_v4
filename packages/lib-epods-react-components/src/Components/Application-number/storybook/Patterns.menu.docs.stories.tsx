@@ -1,7 +1,7 @@
 import React from 'react';
 import { ApplicationNumber } from '../index';
 import { FormControl } from '../../Form-control';
-import { Dropdown } from '../../Dropdown';
+import { Select } from '../../Select';
 import { useState } from 'react';
 import { useStyletron } from '../../../Themes';
 import { TContextMenuItems, TPhaseTypes, TProcedureTypes, TSize } from '../types';
@@ -93,7 +93,7 @@ export const Basic = () => {
       <div className="d-flex flex-column border rounded p-m">
         <h2>Select input data</h2>
         <FormControl caption="Select the phase" label={<>Phase</>} className="mr-s">
-          <Dropdown
+          <Select
             className={css({ width: '300px' })}
             id="epo-dropdown-82728"
             value={phaseValue}
@@ -103,7 +103,7 @@ export const Basic = () => {
           />
         </FormControl>
         <FormControl caption="Select the application number" label={<>Application number</>}>
-          <Dropdown
+          <Select
             className={css({ width: '300px' })}
             id="epo-dropdown-82729"
             value={appNumberValue}
@@ -135,7 +135,7 @@ export const ApplicationNumberWithoutPhase = () => {
       <div className="d-flex flex-column border rounded p-m">
         <h2>Select input data</h2>
         <FormControl caption="Select the application number" label={<>Application number</>}>
-          <Dropdown
+          <Select
             className={css({ width: '300px' })}
             id="epo-dropdown-82729"
             value={appNumberValue}
@@ -166,7 +166,7 @@ export const DisplayDossierNumber = () => {
       <div className="d-flex flex-column border rounded p-m">
         <h2>Select input data</h2>
         <FormControl caption="Select the phase" label={<>Phase</>} className="mr-s">
-          <Dropdown
+          <Select
             className={css({ width: '300px' })}
             id="epo-dropdown-82728"
             value={phaseValue}
@@ -176,7 +176,7 @@ export const DisplayDossierNumber = () => {
           />
         </FormControl>
         <FormControl caption="Select the application number" label={<>Application number</>}>
-          <Dropdown
+          <Select
             className={css({ width: '300px' })}
             id="epo-dropdown-82729"
             value={appNumberValue}
@@ -352,7 +352,7 @@ export const Menu = () => {
       <div className="d-flex flex-column border rounded p-m">
         <h2>Select input data</h2>
         <FormControl caption="Select the phase" label={<>Phase</>} className="mr-s">
-          <Dropdown
+          <Select
             className={css({ width: '300px', marginRight: '20px' })}
             id="epo-dropdown-82728"
             value={phaseValue}
@@ -362,7 +362,7 @@ export const Menu = () => {
           />
         </FormControl>
         <FormControl caption="Select the application number" label={<>Application number</>}>
-          <Dropdown
+          <Select
             className={css({ width: '300px' })}
             id="epo-dropdown-82729"
             value={appNumberValue}
@@ -409,7 +409,7 @@ export const ApplicationNumberCallbacks = () => {
       <div className="d-flex flex-column border rounded p-m">
         <h2>Select input data</h2>
         <FormControl caption="Select the phase" label={<>Phase</>} className="mr-s">
-          <Dropdown
+          <Select
             className={css({ width: '300px' })}
             id="epo-dropdown-82728"
             value={phaseValue}
@@ -419,7 +419,7 @@ export const ApplicationNumberCallbacks = () => {
           />
         </FormControl>
         <FormControl caption="Select the application number" label={<>Application number</>}>
-          <Dropdown
+          <Select
             className={css({ width: '300px' })}
             id="epo-dropdown-82729"
             value={appNumberValue}
@@ -457,7 +457,7 @@ export const ApplyCustomFormatValueBeforeCopy = () => {
       <div className="d-flex flex-column border rounded p-m">
         <h2>Select input data</h2>
         <FormControl caption="Select the phase" label={<>Phase</>} className="mr-s">
-          <Dropdown
+          <Select
             className={css({ width: '300px' })}
             id="epo-dropdown-82728"
             value={phaseValue}
@@ -467,7 +467,7 @@ export const ApplyCustomFormatValueBeforeCopy = () => {
           />
         </FormControl>
         <FormControl caption="Select the application number" label={<>Application number</>}>
-          <Dropdown
+          <Select
             className={css({ width: '300px' })}
             id="epo-dropdown-82729"
             value={appNumberValue}
@@ -507,7 +507,7 @@ export const DisplayDossierNumberAndPublicationNumber = () => {
       <div className="d-flex flex-column border rounded p-m">
         <h2>Select input data</h2>
         <FormControl caption="Select the phase" label={<>Phase</>} className="mr-s">
-          <Dropdown
+          <Select
             className={css({ width: '300px' })}
             id="epo-dropdown-82728"
             value={phaseValue}
@@ -517,7 +517,7 @@ export const DisplayDossierNumberAndPublicationNumber = () => {
           />
         </FormControl>
         <FormControl caption="Select the application number" label={<>Application number</>}>
-          <Dropdown
+          <Select
             className={css({ width: '300px' })}
             id="epo-dropdown-82729"
             value={appNumberValue}
@@ -556,7 +556,7 @@ export const DisplayOnlyPublicationNumber = () => {
       <div className="d-flex flex-column border rounded p-m">
         <h2>Select input data</h2>
         <FormControl caption="Select the phase" label={<>Phase</>} className="mr-s">
-          <Dropdown
+          <Select
             className={css({ width: '300px' })}
             id="epo-dropdown-82728"
             value={phaseValue}
@@ -566,7 +566,7 @@ export const DisplayOnlyPublicationNumber = () => {
           />
         </FormControl>
         <FormControl caption="Select the application number" label={<>Application number</>}>
-          <Dropdown
+          <Select
             className={css({ width: '300px' })}
             id="epo-dropdown-82729"
             value={appNumberValue}
@@ -607,7 +607,7 @@ export const LanguagePropsUsage = () => {
       <div className="d-flex flex-column border rounded p-m">
         <h2>Select input data</h2>
         <FormControl caption="Select the phase" label={<>Phase</>} className="mr-s">
-          <Dropdown
+          <Select
             className={css({ width: '300px' })}
             id="epo-dropdown-82728"
             value={phaseValue}
@@ -617,7 +617,7 @@ export const LanguagePropsUsage = () => {
           />
         </FormControl>
         <FormControl caption="Select the application number" label={<>Application number</>}>
-          <Dropdown
+          <Select
             className={css({ width: '300px' })}
             id="epo-dropdown-82729"
             value={appNumberValue}
@@ -627,7 +627,7 @@ export const LanguagePropsUsage = () => {
           />
         </FormControl>
         <FormControl caption="Select the language" label={<>Application number</>}>
-          <Dropdown
+          <Select
             className={css({ width: '300px' })}
             id="epo-dropdown-82730"
             value={languageValue}

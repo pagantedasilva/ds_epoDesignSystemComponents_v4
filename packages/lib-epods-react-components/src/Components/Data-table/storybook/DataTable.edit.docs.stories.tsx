@@ -5,8 +5,8 @@ import { FixedSizeList } from 'react-window';
 import { withStyle } from 'styletron-react';
 import { DataTable } from '..';
 import { Column } from '../../Column';
-import { Dropdown } from '../../Dropdown';
-import { optionContentStyle } from '../../Dropdown/styles';
+import { Select } from '../../Select';
+import { optionContentStyle } from '../../Select/styles';
 import { Input } from '../../Input';
 import { editData } from './mockData/exampleData';
 import { documentCodes } from './mockData/DFR_DOC_CODES';
@@ -129,7 +129,7 @@ export const Edit = () => {
 
   const docCodeEditor = (props) => {
     return (
-      <Dropdown
+      <Select
         value={[props.rowData['docCode'] || { id: '', label: undefined }]}
         options={docCodes}
         onChange={(e) => onEditorDropdownValueChange(props, e.value[0])}

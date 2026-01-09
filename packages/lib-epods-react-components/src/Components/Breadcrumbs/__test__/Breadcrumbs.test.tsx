@@ -20,6 +20,7 @@ describe('Breadcrumbs component', () => {
   );
 
   afterEach(cleanup);
+
   expect.extend(toHaveNoViolations);
 
   test('has no a11y errors', async () => {
@@ -58,18 +59,20 @@ describe('Breadcrumbs component', () => {
 
   test('is rendered from children and is collapsed', async () => {
     const BreadcrumbsWithTheme = wrappedWithTheme(
-      <Breadcrumbs data-testid="epo-breadcrumbs" collapse>
+      <Breadcrumbs data-testid="epo-breadcrumbs" collapse collapsePopover={true}>
         <Link href="#parent">Home</Link>
+        <Link href="#parent">About</Link>
         <Link href="#parent">Services</Link>
         <Link href="#parent">Platforms</Link>
         <Link href="#parent">Technologies</Link>
+        <Link href="#parent">Projects</Link>
         <Link href="#parent">Prices</Link>
         <Link href="#parent">Other</Link>
         <span>Current</span>
       </Breadcrumbs>
     );
     render(<BreadcrumbsWithTheme />);
-    await fireEvent.click(screen.getByText('...'));
+    fireEvent.click(screen.getByTestId('epo-breadcrumb-collapsebtn'));
 
     expect(screen.getByText('Platforms')).toBeInTheDocument();
     expect(screen.getByText('Technologies')).toBeInTheDocument();
@@ -103,13 +106,14 @@ describe('Breadcrumbs component', () => {
     { label: 'Link 4', href: '#parent' },
     { label: 'Link 5', href: '#parent' },
     { label: 'Link 6', href: '#parent' },
+    { label: 'Link 7', href: '#parent' },
+    { label: 'Link 7', href: '#parent' },
   ];
 
   test('is collapsed', async () => {
     const BreadcrumbsWithTheme = wrappedWithTheme(<Breadcrumbs items={values} collapse={true} />);
     render(<BreadcrumbsWithTheme />);
     await fireEvent.click(screen.getByText('...'));
-
     expect(screen.getByText('Link 1')).toBeInTheDocument();
     expect(screen.getByText('Link 3')).toBeInTheDocument();
   });
@@ -119,6 +123,7 @@ describe('Breadcrumbs component', () => {
     render(<BreadcrumbsWithTheme />);
     expect(screen.getByLabelText('Homepage')).toBeInTheDocument();
   });
+
   test('should render with collapse popover', async () => {
     const BreadcrumbsWithTheme = wrappedWithTheme(<Breadcrumbs items={values} collapsePopover={true} collapse />);
     render(<BreadcrumbsWithTheme />);

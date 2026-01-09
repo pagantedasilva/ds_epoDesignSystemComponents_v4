@@ -1441,7 +1441,7 @@ export const data = [
     data: {
       title: 'ZoomOutMap',
       text: 'ZoomOutMap',
-      tag: <ZoomOutMap />,
+      tag: (size: string) => <ZoomOutMap fontSize={size} />,
       ligature: 'zoom_out_map',
       description: 'import { ZoomOutMap } from "@epo/epods-svg-icons/lib/Icons/ZoomOutMap"',
     },
@@ -1450,7 +1450,7 @@ export const data = [
     data: {
       title: 'ZoomOut',
       text: 'ZoomOut',
-      tag: <ZoomOut />,
+      tag: (size: string) => <ZoomOut fontSize={size} />,
       ligature: 'zoom_out',
       description: 'import { ZoomOut } from "@epo/epods-svg-icons/lib/Icons/ZoomOut"',
     },
@@ -1459,7 +1459,7 @@ export const data = [
     data: {
       title: 'ZoomIn',
       text: 'ZoomIn',
-      tag: <ZoomIn />,
+      tag: (size: string) => <ZoomIn fontSize={size} />,
       ligature: 'zoom_in',
       description: 'import { ZoomIn } from "@epo/epods-svg-icons/lib/Icons/ZoomIn"',
     },
@@ -1468,7 +1468,7 @@ export const data = [
     data: {
       title: 'ZipOutline',
       text: 'ZipOutline',
-      tag: <ZipOutline />,
+      tag: (size: string) => <ZipOutline fontSize={size} />,
       ligature: 'zip_outline',
       description: 'import { ZipOutline } from "@epo/epods-svg-icons/lib/Icons/ZipOutline"',
     },
@@ -1477,7 +1477,7 @@ export const data = [
     data: {
       title: 'Zip',
       text: 'Zip',
-      tag: <Zip />,
+      tag: (size: string) => <Zip fontSize={size} />,
       ligature: 'zip',
       description: 'import { Zip } from "@epo/epods-svg-icons/lib/Icons/Zip"',
     },
@@ -1486,7 +1486,7 @@ export const data = [
     data: {
       title: 'YoutubeSearchedFor',
       text: 'YoutubeSearchedFor',
-      tag: <YoutubeSearchedFor />,
+      tag: (size: string) => <YoutubeSearchedFor fontSize={size} />,
       ligature: 'youtube_searched_for',
       description: 'import { YoutubeSearchedFor } from "@epo/epods-svg-icons/lib/Icons/YoutubeSearchedFor"',
     },
@@ -1495,7 +1495,7 @@ export const data = [
     data: {
       title: 'Wrench',
       text: 'Wrench',
-      tag: <Wrench />,
+      tag: (size: string) => <Wrench fontSize={size} />,
       ligature: 'wrench',
       description: 'import { Wrench } from "@epo/epods-svg-icons/lib/Icons/Wrench"',
     },
@@ -1504,7 +1504,7 @@ export const data = [
     data: {
       title: 'WrapText',
       text: 'WrapText',
-      tag: <WrapText />,
+      tag: (size: string) => <WrapText fontSize={size} />,
       ligature: 'wrap_text',
       description: 'import { WrapText } from "@epo/epods-svg-icons/lib/Icons/WrapText"',
     },
@@ -1513,7 +1513,7 @@ export const data = [
     data: {
       title: 'WorkGroupOutline',
       text: 'WorkGroupOutline',
-      tag: <WorkGroupOutline />,
+      tag: (size: string) => <WorkGroupOutline fontSize={size} />,
       ligature: 'people_outline',
       description: 'import { WorkGroupOutline } from "@epo/epods-svg-icons/lib/Icons/WorkGroupOutline"',
     },
@@ -1522,7 +1522,7 @@ export const data = [
     data: {
       title: 'WorkGroup',
       text: 'WorkGroup',
-      tag: <WorkGroup />,
+      tag: (size: string) => <WorkGroup fontSize={size} />,
       ligature: 'people',
       description: 'import { WorkGroup } from "@epo/epods-svg-icons/lib/Icons/WorkGroup"',
     },
@@ -1531,7 +1531,7 @@ export const data = [
     data: {
       title: 'Work',
       text: 'Work',
-      tag: <Work />,
+      tag: (size: string) => <Work fontSize={size} />,
       ligature: 'work',
       description: 'import { Work } from "@epo/epods-svg-icons/lib/Icons/Work"',
     },
@@ -1540,7 +1540,7 @@ export const data = [
     data: {
       title: 'WordDoc',
       text: 'WordDoc',
-      tag: <WordDoc />,
+      tag: (size: string) => <WordDoc fontSize={size} />,
       ligature: 'word_doc',
       description: 'import { WordDoc } from "@epo/epods-svg-icons/lib/Icons/WordDoc"',
     },
@@ -1549,7 +1549,7 @@ export const data = [
     data: {
       title: 'WithdrawalOfApplications',
       text: 'WithdrawalOfApplications',
-      tag: <WithdrawalOfApplications />,
+      tag: (size: string) => <WithdrawalOfApplications fontSize={size} />,
       ligature: 'withdrawal_of_applications',
       description: 'import { WithdrawalOfApplications } from "@epo/epods-svg-icons/lib/Icons/WithdrawalOfApplications"',
     },
@@ -1558,7 +1558,7 @@ export const data = [
     data: {
       title: 'WindowExpand',
       text: 'WindowExpand',
-      tag: <WindowExpand />,
+      tag: (size: string) => <WindowExpand fontSize={size} />,
       ligature: 'window_expand',
       description: 'import { WindowExpand } from "@epo/epods-svg-icons/lib/Icons/WindowExpand"',
     },
@@ -1567,7 +1567,7 @@ export const data = [
     data: {
       title: 'WifiTethering',
       text: 'WifiTethering',
-      tag: <WifiTethering />,
+      tag: (size: string) => <WifiTethering fontSize={size} />,
       ligature: 'wifi_tethering',
       description: 'import { WifiTethering } from "@epo/epods-svg-icons/lib/Icons/WifiTethering"',
     },
@@ -1576,7 +1576,7 @@ export const data = [
     data: {
       title: 'WifiLock',
       text: 'WifiLock',
-      tag: <WifiLock />,
+      tag: (size: string) => <WifiLock fontSize={size} />,
       ligature: 'wifi_lock',
       description: 'import { WifiLock } from "@epo/epods-svg-icons/lib/Icons/WifiLock"',
     },
@@ -1585,7 +1585,7 @@ export const data = [
     data: {
       title: 'Wifi',
       text: 'Wifi',
-      tag: <Wifi />,
+      tag: (size: string) => <Wifi fontSize={size} />,
       ligature: 'wifi',
       description: 'import { Wifi } from "@epo/epods-svg-icons/lib/Icons/Wifi"',
     },
@@ -1594,7 +1594,7 @@ export const data = [
     data: {
       title: 'Widgets',
       text: 'Widgets',
-      tag: <Widgets />,
+      tag: (size: string) => <Widgets fontSize={size} />,
       ligature: 'widgets',
       description: 'import { Widgets } from "@epo/epods-svg-icons/lib/Icons/Widgets"',
     },
@@ -1603,7 +1603,7 @@ export const data = [
     data: {
       title: 'WheelchairPickup',
       text: 'WheelchairPickup',
-      tag: <WheelchairPickup />,
+      tag: (size: string) => <WheelchairPickup fontSize={size} />,
       ligature: 'wheelchair_pickup',
       description: 'import { WheelchairPickup } from "@epo/epods-svg-icons/lib/Icons/WheelchairPickup"',
     },
@@ -1612,7 +1612,7 @@ export const data = [
     data: {
       title: 'WheelchairAccessibility',
       text: 'WheelchairAccessibility',
-      tag: <WheelchairAccessibility />,
+      tag: (size: string) => <WheelchairAccessibility fontSize={size} />,
       ligature: 'wheelchair_accessibility',
       description: 'import { WheelchairAccessibility } from "@epo/epods-svg-icons/lib/Icons/WheelchairAccessibility"',
     },
@@ -1621,7 +1621,7 @@ export const data = [
     data: {
       title: 'Whatshot',
       text: 'Whatshot',
-      tag: <Whatshot />,
+      tag: (size: string) => <Whatshot fontSize={size} />,
       ligature: 'whatshot',
       description: 'import { Whatshot } from "@epo/epods-svg-icons/lib/Icons/Whatshot"',
     },
@@ -1630,7 +1630,7 @@ export const data = [
     data: {
       title: 'WeightLifter',
       text: 'WeightLifter',
-      tag: <WeightLifter />,
+      tag: (size: string) => <WeightLifter fontSize={size} />,
       ligature: 'weight_lifter',
       description: 'import { WeightLifter } from "@epo/epods-svg-icons/lib/Icons/WeightLifter"',
     },
@@ -1639,7 +1639,7 @@ export const data = [
     data: {
       title: 'Weekend',
       text: 'Weekend',
-      tag: <Weekend />,
+      tag: (size: string) => <Weekend fontSize={size} />,
       ligature: 'weekend',
       description: 'import { Weekend } from "@epo/epods-svg-icons/lib/Icons/Weekend"',
     },
@@ -1648,7 +1648,7 @@ export const data = [
     data: {
       title: 'WebAsset',
       text: 'WebAsset',
-      tag: <WebAsset />,
+      tag: (size: string) => <WebAsset fontSize={size} />,
       ligature: 'web_asset',
       description: 'import { WebAsset } from "@epo/epods-svg-icons/lib/Icons/WebAsset"',
     },
@@ -1657,7 +1657,7 @@ export const data = [
     data: {
       title: 'Web',
       text: 'Web',
-      tag: <Web />,
+      tag: (size: string) => <Web fontSize={size} />,
       ligature: 'web',
       description: 'import { Web } from "@epo/epods-svg-icons/lib/Icons/Web"',
     },
@@ -1666,7 +1666,7 @@ export const data = [
     data: {
       title: 'Wc',
       text: 'Wc',
-      tag: <Wc />,
+      tag: (size: string) => <Wc fontSize={size} />,
       ligature: 'wc',
       description: 'import { Wc } from "@epo/epods-svg-icons/lib/Icons/Wc"',
     },
@@ -1675,7 +1675,7 @@ export const data = [
     data: {
       title: 'WbSunny',
       text: 'WbSunny',
-      tag: <WbSunny />,
+      tag: (size: string) => <WbSunny fontSize={size} />,
       ligature: 'wb_sunny',
       description: 'import { WbSunny } from "@epo/epods-svg-icons/lib/Icons/WbSunny"',
     },
@@ -1684,7 +1684,7 @@ export const data = [
     data: {
       title: 'WbIridescent',
       text: 'WbIridescent',
-      tag: <WbIridescent />,
+      tag: (size: string) => <WbIridescent fontSize={size} />,
       ligature: 'wb_iridescent',
       description: 'import { WbIridescent } from "@epo/epods-svg-icons/lib/Icons/WbIridescent"',
     },
@@ -1693,7 +1693,7 @@ export const data = [
     data: {
       title: 'WbIncandescent',
       text: 'WbIncandescent',
-      tag: <WbIncandescent />,
+      tag: (size: string) => <WbIncandescent fontSize={size} />,
       ligature: 'wb_incandescent',
       description: 'import { WbIncandescent } from "@epo/epods-svg-icons/lib/Icons/WbIncandescent"',
     },
@@ -1702,7 +1702,7 @@ export const data = [
     data: {
       title: 'WbCloudy',
       text: 'WbCloudy',
-      tag: <WbCloudy />,
+      tag: (size: string) => <WbCloudy fontSize={size} />,
       ligature: 'wb_cloudy',
       description: 'import { WbCloudy } from "@epo/epods-svg-icons/lib/Icons/WbCloudy"',
     },
@@ -1711,7 +1711,7 @@ export const data = [
     data: {
       title: 'WbAuto',
       text: 'WbAuto',
-      tag: <WbAuto />,
+      tag: (size: string) => <WbAuto fontSize={size} />,
       ligature: 'wb_auto',
       description: 'import { WbAuto } from "@epo/epods-svg-icons/lib/Icons/WbAuto"',
     },
@@ -1720,7 +1720,7 @@ export const data = [
     data: {
       title: 'WatchLater',
       text: 'WatchLater',
-      tag: <WatchLater />,
+      tag: (size: string) => <WatchLater fontSize={size} />,
       ligature: 'watch_later',
       description: 'import { WatchLater } from "@epo/epods-svg-icons/lib/Icons/WatchLater"',
     },
@@ -1729,7 +1729,7 @@ export const data = [
     data: {
       title: 'Watch',
       text: 'Watch',
-      tag: <Watch />,
+      tag: (size: string) => <Watch fontSize={size} />,
       ligature: 'watch',
       description: 'import { Watch } from "@epo/epods-svg-icons/lib/Icons/Watch"',
     },
@@ -1738,7 +1738,7 @@ export const data = [
     data: {
       title: 'WarningOutline',
       text: 'WarningOutline',
-      tag: <WarningOutline />,
+      tag: (size: string) => <WarningOutline fontSize={size} />,
       ligature: 'warning_outline, warning_amber',
       description: 'import { WarningOutline } from "@epo/epods-svg-icons/lib/Icons/WarningOutline"',
     },
@@ -1747,7 +1747,7 @@ export const data = [
     data: {
       title: 'WarningApplication',
       text: 'WarningApplication',
-      tag: <WarningApplication />,
+      tag: (size: string) => <WarningApplication fontSize={size} />,
       ligature: 'warning_application',
       description: 'import { WarningApplication } from "@epo/epods-svg-icons/lib/Icons/WarningApplication"',
     },
@@ -1756,7 +1756,7 @@ export const data = [
     data: {
       title: 'WarningAmber',
       text: 'WarningAmber',
-      tag: <WarningAmber />,
+      tag: (size: string) => <WarningAmber fontSize={size} />,
       ligature: 'warning_outline, warning_amber',
       description: 'import { WarningAmber } from "@epo/epods-svg-icons/lib/Icons/WarningAmber"',
     },
@@ -1765,7 +1765,7 @@ export const data = [
     data: {
       title: 'Warning',
       text: 'Warning',
-      tag: <Warning />,
+      tag: (size: string) => <Warning fontSize={size} />,
       ligature: 'warning',
       description: 'import { Warning } from "@epo/epods-svg-icons/lib/Icons/Warning"',
     },
@@ -1774,7 +1774,7 @@ export const data = [
     data: {
       title: 'Wallpaper',
       text: 'Wallpaper',
-      tag: <Wallpaper />,
+      tag: (size: string) => <Wallpaper fontSize={size} />,
       ligature: 'wallpaper',
       description: 'import { Wallpaper } from "@epo/epods-svg-icons/lib/Icons/Wallpaper"',
     },
@@ -1783,7 +1783,7 @@ export const data = [
     data: {
       title: 'Wallet',
       text: 'Wallet',
-      tag: <Wallet />,
+      tag: (size: string) => <Wallet fontSize={size} />,
       ligature: 'account_balance_wallet',
       description: 'import { Wallet } from "@epo/epods-svg-icons/lib/Icons/Wallet"',
     },
@@ -1792,7 +1792,7 @@ export const data = [
     data: {
       title: 'VpnLock',
       text: 'VpnLock',
-      tag: <VpnLock />,
+      tag: (size: string) => <VpnLock fontSize={size} />,
       ligature: 'vpn_lock',
       description: 'import { VpnLock } from "@epo/epods-svg-icons/lib/Icons/VpnLock"',
     },
@@ -1801,7 +1801,7 @@ export const data = [
     data: {
       title: 'VpnKey',
       text: 'VpnKey',
-      tag: <VpnKey />,
+      tag: (size: string) => <VpnKey fontSize={size} />,
       ligature: 'vpn_key',
       description: 'import { VpnKey } from "@epo/epods-svg-icons/lib/Icons/VpnKey"',
     },
@@ -1810,7 +1810,7 @@ export const data = [
     data: {
       title: 'VolunteerActivism',
       text: 'VolunteerActivism',
-      tag: <VolunteerActivism />,
+      tag: (size: string) => <VolunteerActivism fontSize={size} />,
       ligature: 'volunteer_activism',
       description: 'import { VolunteerActivism } from "@epo/epods-svg-icons/lib/Icons/VolunteerActivism"',
     },
@@ -1819,7 +1819,7 @@ export const data = [
     data: {
       title: 'VolumeUp',
       text: 'VolumeUp',
-      tag: <VolumeUp />,
+      tag: (size: string) => <VolumeUp fontSize={size} />,
       ligature: 'volume_up',
       description: 'import { VolumeUp } from "@epo/epods-svg-icons/lib/Icons/VolumeUp"',
     },
@@ -1828,7 +1828,7 @@ export const data = [
     data: {
       title: 'VolumeOff',
       text: 'VolumeOff',
-      tag: <VolumeOff />,
+      tag: (size: string) => <VolumeOff fontSize={size} />,
       ligature: 'volume_off',
       description: 'import { VolumeOff } from "@epo/epods-svg-icons/lib/Icons/VolumeOff"',
     },
@@ -1837,7 +1837,7 @@ export const data = [
     data: {
       title: 'VolumeMute',
       text: 'VolumeMute',
-      tag: <VolumeMute />,
+      tag: (size: string) => <VolumeMute fontSize={size} />,
       ligature: 'volume_mute',
       description: 'import { VolumeMute } from "@epo/epods-svg-icons/lib/Icons/VolumeMute"',
     },
@@ -1846,7 +1846,7 @@ export const data = [
     data: {
       title: 'VolumeDown',
       text: 'VolumeDown',
-      tag: <VolumeDown />,
+      tag: (size: string) => <VolumeDown fontSize={size} />,
       ligature: 'volume_down',
       description: 'import { VolumeDown } from "@epo/epods-svg-icons/lib/Icons/VolumeDown"',
     },
@@ -1855,7 +1855,7 @@ export const data = [
     data: {
       title: 'Voicemail',
       text: 'Voicemail',
-      tag: <Voicemail />,
+      tag: (size: string) => <Voicemail fontSize={size} />,
       ligature: 'voicemail',
       description: 'import { Voicemail } from "@epo/epods-svg-icons/lib/Icons/Voicemail"',
     },
@@ -1864,7 +1864,7 @@ export const data = [
     data: {
       title: 'VoiceChat',
       text: 'VoiceChat',
-      tag: <VoiceChat />,
+      tag: (size: string) => <VoiceChat fontSize={size} />,
       ligature: 'voice_chat',
       description: 'import { VoiceChat } from "@epo/epods-svg-icons/lib/Icons/VoiceChat"',
     },
@@ -1873,7 +1873,7 @@ export const data = [
     data: {
       title: 'VisibilityOff',
       text: 'VisibilityOff',
-      tag: <VisibilityOff />,
+      tag: (size: string) => <VisibilityOff fontSize={size} />,
       ligature: 'visibility_off',
       description: 'import { VisibilityOff } from "@epo/epods-svg-icons/lib/Icons/VisibilityOff"',
     },
@@ -1882,7 +1882,7 @@ export const data = [
     data: {
       title: 'Visibility',
       text: 'Visibility',
-      tag: <Visibility />,
+      tag: (size: string) => <Visibility fontSize={size} />,
       ligature: 'visibility',
       description: 'import { Visibility } from "@epo/epods-svg-icons/lib/Icons/Visibility"',
     },
@@ -1891,7 +1891,7 @@ export const data = [
     data: {
       title: 'Vinbar',
       text: 'Vinbar',
-      tag: <Vinbar />,
+      tag: (size: string) => <Vinbar fontSize={size} />,
       ligature: 'vinbar',
       description: 'import { Vinbar } from "@epo/epods-svg-icons/lib/Icons/Vinbar"',
     },
@@ -1900,7 +1900,7 @@ export const data = [
     data: {
       title: 'Vignette',
       text: 'Vignette',
-      tag: <Vignette />,
+      tag: (size: string) => <Vignette fontSize={size} />,
       ligature: 'vignette',
       description: 'import { Vignette } from "@epo/epods-svg-icons/lib/Icons/Vignette"',
     },
@@ -1909,7 +1909,7 @@ export const data = [
     data: {
       title: 'ViewWeek',
       text: 'ViewWeek',
-      tag: <ViewWeek />,
+      tag: (size: string) => <ViewWeek fontSize={size} />,
       ligature: 'view_week',
       description: 'import { ViewWeek } from "@epo/epods-svg-icons/lib/Icons/ViewWeek"',
     },
@@ -1918,7 +1918,7 @@ export const data = [
     data: {
       title: 'ViewStream',
       text: 'ViewStream',
-      tag: <ViewStream />,
+      tag: (size: string) => <ViewStream fontSize={size} />,
       ligature: 'view_stream',
       description: 'import { ViewStream } from "@epo/epods-svg-icons/lib/Icons/ViewStream"',
     },
@@ -1927,7 +1927,7 @@ export const data = [
     data: {
       title: 'ViewQuilt',
       text: 'ViewQuilt',
-      tag: <ViewQuilt />,
+      tag: (size: string) => <ViewQuilt fontSize={size} />,
       ligature: 'view_quilt',
       description: 'import { ViewQuilt } from "@epo/epods-svg-icons/lib/Icons/ViewQuilt"',
     },
@@ -1936,7 +1936,7 @@ export const data = [
     data: {
       title: 'ViewModule',
       text: 'ViewModule',
-      tag: <ViewModule />,
+      tag: (size: string) => <ViewModule fontSize={size} />,
       ligature: 'view_module',
       description: 'import { ViewModule } from "@epo/epods-svg-icons/lib/Icons/ViewModule"',
     },
@@ -1945,7 +1945,7 @@ export const data = [
     data: {
       title: 'ViewList',
       text: 'ViewList',
-      tag: <ViewList />,
+      tag: (size: string) => <ViewList fontSize={size} />,
       ligature: 'view_list',
       description: 'import { ViewList } from "@epo/epods-svg-icons/lib/Icons/ViewList"',
     },
@@ -1954,7 +1954,7 @@ export const data = [
     data: {
       title: 'ViewHeadline',
       text: 'ViewHeadline',
-      tag: <ViewHeadline />,
+      tag: (size: string) => <ViewHeadline fontSize={size} />,
       ligature: 'view_headline',
       description: 'import { ViewHeadline } from "@epo/epods-svg-icons/lib/Icons/ViewHeadline"',
     },
@@ -1963,7 +1963,7 @@ export const data = [
     data: {
       title: 'ViewDay',
       text: 'ViewDay',
-      tag: <ViewDay />,
+      tag: (size: string) => <ViewDay fontSize={size} />,
       ligature: 'view_day',
       description: 'import { ViewDay } from "@epo/epods-svg-icons/lib/Icons/ViewDay"',
     },
@@ -1972,7 +1972,7 @@ export const data = [
     data: {
       title: 'ViewCompact',
       text: 'ViewCompact',
-      tag: <ViewCompact />,
+      tag: (size: string) => <ViewCompact fontSize={size} />,
       ligature: 'view_compact',
       description: 'import { ViewCompact } from "@epo/epods-svg-icons/lib/Icons/ViewCompact"',
     },
@@ -1981,7 +1981,7 @@ export const data = [
     data: {
       title: 'ViewComfy',
       text: 'ViewComfy',
-      tag: <ViewComfy />,
+      tag: (size: string) => <ViewComfy fontSize={size} />,
       ligature: 'view_comfy',
       description: 'import { ViewComfy } from "@epo/epods-svg-icons/lib/Icons/ViewComfy"',
     },
@@ -1990,7 +1990,7 @@ export const data = [
     data: {
       title: 'ViewColumn',
       text: 'ViewColumn',
-      tag: <ViewColumn />,
+      tag: (size: string) => <ViewColumn fontSize={size} />,
       ligature: 'view_column',
       description: 'import { ViewColumn } from "@epo/epods-svg-icons/lib/Icons/ViewColumn"',
     },
@@ -1999,7 +1999,7 @@ export const data = [
     data: {
       title: 'ViewCarousel',
       text: 'ViewCarousel',
-      tag: <ViewCarousel />,
+      tag: (size: string) => <ViewCarousel fontSize={size} />,
       ligature: 'view_carousel',
       description: 'import { ViewCarousel } from "@epo/epods-svg-icons/lib/Icons/ViewCarousel"',
     },
@@ -2008,7 +2008,7 @@ export const data = [
     data: {
       title: 'ViewArray',
       text: 'ViewArray',
-      tag: <ViewArray />,
+      tag: (size: string) => <ViewArray fontSize={size} />,
       ligature: 'view_array',
       description: 'import { ViewArray } from "@epo/epods-svg-icons/lib/Icons/ViewArray"',
     },
@@ -2017,7 +2017,7 @@ export const data = [
     data: {
       title: 'ViewAgenda',
       text: 'ViewAgenda',
-      tag: <ViewAgenda />,
+      tag: (size: string) => <ViewAgenda fontSize={size} />,
       ligature: 'view_agenda',
       description: 'import { ViewAgenda } from "@epo/epods-svg-icons/lib/Icons/ViewAgenda"',
     },
@@ -2026,7 +2026,7 @@ export const data = [
     data: {
       title: 'VideogameAsset',
       text: 'VideogameAsset',
-      tag: <VideogameAsset />,
+      tag: (size: string) => <VideogameAsset fontSize={size} />,
       ligature: 'videogame_asset',
       description: 'import { VideogameAsset } from "@epo/epods-svg-icons/lib/Icons/VideogameAsset"',
     },
@@ -2035,7 +2035,7 @@ export const data = [
     data: {
       title: 'VideocamOff',
       text: 'VideocamOff',
-      tag: <VideocamOff />,
+      tag: (size: string) => <VideocamOff fontSize={size} />,
       ligature: 'videocam_off',
       description: 'import { VideocamOff } from "@epo/epods-svg-icons/lib/Icons/VideocamOff"',
     },
@@ -2044,7 +2044,7 @@ export const data = [
     data: {
       title: 'Videocam',
       text: 'Videocam',
-      tag: <Videocam />,
+      tag: (size: string) => <Videocam fontSize={size} />,
       ligature: 'videocam',
       description: 'import { Videocam } from "@epo/epods-svg-icons/lib/Icons/Videocam"',
     },
@@ -2053,7 +2053,7 @@ export const data = [
     data: {
       title: 'VideoLibrary',
       text: 'VideoLibrary',
-      tag: <VideoLibrary />,
+      tag: (size: string) => <VideoLibrary fontSize={size} />,
       ligature: 'video_library',
       description: 'import { VideoLibrary } from "@epo/epods-svg-icons/lib/Icons/VideoLibrary"',
     },
@@ -2062,7 +2062,7 @@ export const data = [
     data: {
       title: 'VideoLabel',
       text: 'VideoLabel',
-      tag: <VideoLabel />,
+      tag: (size: string) => <VideoLabel fontSize={size} />,
       ligature: 'video_label',
       description: 'import { VideoLabel } from "@epo/epods-svg-icons/lib/Icons/VideoLabel"',
     },
@@ -2071,7 +2071,7 @@ export const data = [
     data: {
       title: 'VideoCall',
       text: 'VideoCall',
-      tag: <VideoCall />,
+      tag: (size: string) => <VideoCall fontSize={size} />,
       ligature: 'video_call',
       description: 'import { VideoCall } from "@epo/epods-svg-icons/lib/Icons/VideoCall"',
     },
@@ -2080,7 +2080,7 @@ export const data = [
     data: {
       title: 'Vibration',
       text: 'Vibration',
-      tag: <Vibration />,
+      tag: (size: string) => <Vibration fontSize={size} />,
       ligature: 'vibration',
       description: 'import { Vibration } from "@epo/epods-svg-icons/lib/Icons/Vibration"',
     },
@@ -2089,7 +2089,7 @@ export const data = [
     data: {
       title: 'VerticalAlignTop',
       text: 'VerticalAlignTop',
-      tag: <VerticalAlignTop />,
+      tag: (size: string) => <VerticalAlignTop fontSize={size} />,
       ligature: 'vertical_align_top',
       description: 'import { VerticalAlignTop } from "@epo/epods-svg-icons/lib/Icons/VerticalAlignTop"',
     },
@@ -2098,7 +2098,7 @@ export const data = [
     data: {
       title: 'VerticalAlignCenter',
       text: 'VerticalAlignCenter',
-      tag: <VerticalAlignCenter />,
+      tag: (size: string) => <VerticalAlignCenter fontSize={size} />,
       ligature: 'vertical_align_center',
       description: 'import { VerticalAlignCenter } from "@epo/epods-svg-icons/lib/Icons/VerticalAlignCenter"',
     },
@@ -2107,7 +2107,7 @@ export const data = [
     data: {
       title: 'VerticalAlignBottom',
       text: 'VerticalAlignBottom',
-      tag: <VerticalAlignBottom />,
+      tag: (size: string) => <VerticalAlignBottom fontSize={size} />,
       ligature: 'vertical_align_bottom',
       description: 'import { VerticalAlignBottom } from "@epo/epods-svg-icons/lib/Icons/VerticalAlignBottom"',
     },
@@ -2116,7 +2116,7 @@ export const data = [
     data: {
       title: 'VerifiedUser',
       text: 'VerifiedUser',
-      tag: <VerifiedUser />,
+      tag: (size: string) => <VerifiedUser fontSize={size} />,
       ligature: 'verified_user',
       description: 'import { VerifiedUser } from "@epo/epods-svg-icons/lib/Icons/VerifiedUser"',
     },
@@ -2125,7 +2125,7 @@ export const data = [
     data: {
       title: 'VerifiedOutline',
       text: 'VerifiedOutline',
-      tag: <VerifiedOutline />,
+      tag: (size: string) => <VerifiedOutline fontSize={size} />,
       ligature: 'verified_outline',
       description: 'import { VerifiedOutline } from "@epo/epods-svg-icons/lib/Icons/VerifiedOutline"',
     },
@@ -2134,7 +2134,7 @@ export const data = [
     data: {
       title: 'Verified',
       text: 'Verified',
-      tag: <Verified />,
+      tag: (size: string) => <Verified fontSize={size} />,
       ligature: 'verified',
       description: 'import { Verified } from "@epo/epods-svg-icons/lib/Icons/Verified"',
     },
@@ -2143,7 +2143,7 @@ export const data = [
     data: {
       title: 'UserTray',
       text: 'UserTray',
-      tag: <UserTray />,
+      tag: (size: string) => <UserTray fontSize={size} />,
       ligature: 'user_tray',
       description: 'import { UserTray } from "@epo/epods-svg-icons/lib/Icons/UserTray"',
     },
@@ -2152,7 +2152,7 @@ export const data = [
     data: {
       title: 'UserSubscribed',
       text: 'UserSubscribed',
-      tag: <UserSubscribed />,
+      tag: (size: string) => <UserSubscribed fontSize={size} />,
       ligature: 'user_subscribed',
       description: 'import { UserSubscribed } from "@epo/epods-svg-icons/lib/Icons/UserSubscribed"',
     },
@@ -2161,7 +2161,7 @@ export const data = [
     data: {
       title: 'UserHistory',
       text: 'UserHistory',
-      tag: <UserHistory />,
+      tag: (size: string) => <UserHistory fontSize={size} />,
       ligature: 'user_history',
       description: 'import { UserHistory } from "@epo/epods-svg-icons/lib/Icons/UserHistory"',
     },
@@ -2170,7 +2170,7 @@ export const data = [
     data: {
       title: 'Usb',
       text: 'Usb',
-      tag: <Usb />,
+      tag: (size: string) => <Usb fontSize={size} />,
       ligature: 'usb',
       description: 'import { Usb } from "@epo/epods-svg-icons/lib/Icons/Usb"',
     },
@@ -2179,7 +2179,7 @@ export const data = [
     data: {
       title: 'Update',
       text: 'Update',
-      tag: <Update />,
+      tag: (size: string) => <Update fontSize={size} />,
       ligature: 'update',
       description: 'import { Update } from "@epo/epods-svg-icons/lib/Icons/Update"',
     },
@@ -2188,7 +2188,7 @@ export const data = [
     data: {
       title: 'UnitaryPatternRegister',
       text: 'UnitaryPatternRegister',
-      tag: <UnitaryPatternRegister />,
+      tag: (size: string) => <UnitaryPatternRegister fontSize={size} />,
       ligature: 'unitary_pattern_register',
       description: 'import { UnitaryPatternRegister } from "@epo/epods-svg-icons/lib/Icons/UnitaryPatternRegister"',
     },
@@ -2197,7 +2197,7 @@ export const data = [
     data: {
       title: 'UnitaryPatent',
       text: 'UnitaryPatent',
-      tag: <UnitaryPatent />,
+      tag: (size: string) => <UnitaryPatent fontSize={size} />,
       ligature: 'unitary_pattern_register',
       description: 'import { UnitaryPatent } from "@epo/epods-svg-icons/lib/Icons/UnitaryPatent"',
     },
@@ -2206,7 +2206,7 @@ export const data = [
     data: {
       title: 'UnfoldMore',
       text: 'UnfoldMore',
-      tag: <UnfoldMore />,
+      tag: (size: string) => <UnfoldMore fontSize={size} />,
       ligature: 'unfold_more',
       description: 'import { UnfoldMore } from "@epo/epods-svg-icons/lib/Icons/UnfoldMore"',
     },
@@ -2215,7 +2215,7 @@ export const data = [
     data: {
       title: 'UnfoldLess',
       text: 'UnfoldLess',
-      tag: <UnfoldLess />,
+      tag: (size: string) => <UnfoldLess fontSize={size} />,
       ligature: 'unfold_less',
       description: 'import { UnfoldLess } from "@epo/epods-svg-icons/lib/Icons/UnfoldLess"',
     },
@@ -2224,7 +2224,7 @@ export const data = [
     data: {
       title: 'Undo',
       text: 'Undo',
-      tag: <Undo />,
+      tag: (size: string) => <Undo fontSize={size} />,
       ligature: 'undo',
       description: 'import { Undo } from "@epo/epods-svg-icons/lib/Icons/Undo"',
     },
@@ -2233,7 +2233,7 @@ export const data = [
     data: {
       title: 'Unarchive',
       text: 'Unarchive',
-      tag: <Unarchive />,
+      tag: (size: string) => <Unarchive fontSize={size} />,
       ligature: 'unarchive',
       description: 'import { Unarchive } from "@epo/epods-svg-icons/lib/Icons/Unarchive"',
     },
@@ -2242,7 +2242,7 @@ export const data = [
     data: {
       title: 'Tv',
       text: 'Tv',
-      tag: <Tv />,
+      tag: (size: string) => <Tv fontSize={size} />,
       ligature: 'tv',
       description: 'import { Tv } from "@epo/epods-svg-icons/lib/Icons/Tv"',
     },
@@ -2251,7 +2251,7 @@ export const data = [
     data: {
       title: 'TurnedInNot',
       text: 'TurnedInNot',
-      tag: <TurnedInNot />,
+      tag: (size: string) => <TurnedInNot fontSize={size} />,
       ligature: 'turned_in_not',
       description: 'import { TurnedInNot } from "@epo/epods-svg-icons/lib/Icons/TurnedInNot"',
     },
@@ -2260,7 +2260,7 @@ export const data = [
     data: {
       title: 'TurnedIn',
       text: 'TurnedIn',
-      tag: <TurnedIn />,
+      tag: (size: string) => <TurnedIn fontSize={size} />,
       ligature: 'turned_in',
       description: 'import { TurnedIn } from "@epo/epods-svg-icons/lib/Icons/TurnedIn"',
     },
@@ -2269,7 +2269,7 @@ export const data = [
     data: {
       title: 'Tune',
       text: 'Tune',
-      tag: <Tune />,
+      tag: (size: string) => <Tune fontSize={size} />,
       ligature: 'tune',
       description: 'import { Tune } from "@epo/epods-svg-icons/lib/Icons/Tune"',
     },
@@ -2278,7 +2278,7 @@ export const data = [
     data: {
       title: 'TriangleToolbar',
       text: 'TriangleToolbar',
-      tag: <TriangleToolbar />,
+      tag: (size: string) => <TriangleToolbar fontSize={size} />,
       ligature: 'triangle_dropdown',
       description: 'import { TriangleToolbar } from "@epo/epods-svg-icons/lib/Icons/TriangleToolbar"',
     },
@@ -2287,7 +2287,7 @@ export const data = [
     data: {
       title: 'TriangleDropdown',
       text: 'TriangleDropdown',
-      tag: <TriangleDropdown />,
+      tag: (size: string) => <TriangleDropdown fontSize={size} />,
       ligature: 'triangle_dropdown',
       description: 'import { TriangleDropdown } from "@epo/epods-svg-icons/lib/Icons/TriangleDropdown"',
     },
@@ -2296,7 +2296,7 @@ export const data = [
     data: {
       title: 'TrendingUp',
       text: 'TrendingUp',
-      tag: <TrendingUp />,
+      tag: (size: string) => <TrendingUp fontSize={size} />,
       ligature: 'trending_up',
       description: 'import { TrendingUp } from "@epo/epods-svg-icons/lib/Icons/TrendingUp"',
     },
@@ -2305,7 +2305,7 @@ export const data = [
     data: {
       title: 'TrendingFlat',
       text: 'TrendingFlat',
-      tag: <TrendingFlat />,
+      tag: (size: string) => <TrendingFlat fontSize={size} />,
       ligature: 'trending_flat',
       description: 'import { TrendingFlat } from "@epo/epods-svg-icons/lib/Icons/TrendingFlat"',
     },
@@ -2314,7 +2314,7 @@ export const data = [
     data: {
       title: 'TrendingDown',
       text: 'TrendingDown',
-      tag: <TrendingDown />,
+      tag: (size: string) => <TrendingDown fontSize={size} />,
       ligature: 'trending_down',
       description: 'import { TrendingDown } from "@epo/epods-svg-icons/lib/Icons/TrendingDown"',
     },
@@ -2323,7 +2323,7 @@ export const data = [
     data: {
       title: 'Translate',
       text: 'Translate',
-      tag: <Translate />,
+      tag: (size: string) => <Translate fontSize={size} />,
       ligature: 'translate',
       description: 'import { Translate } from "@epo/epods-svg-icons/lib/Icons/Translate"',
     },
@@ -2332,7 +2332,7 @@ export const data = [
     data: {
       title: 'Transform',
       text: 'Transform',
-      tag: <Transform />,
+      tag: (size: string) => <Transform fontSize={size} />,
       ligature: 'transform',
       description: 'import { Transform } from "@epo/epods-svg-icons/lib/Icons/Transform"',
     },
@@ -2341,7 +2341,7 @@ export const data = [
     data: {
       title: 'TransferWithinAStation',
       text: 'TransferWithinAStation',
-      tag: <TransferWithinAStation />,
+      tag: (size: string) => <TransferWithinAStation fontSize={size} />,
       ligature: 'transfer_within_a_station',
       description: 'import { TransferWithinAStation } from "@epo/epods-svg-icons/lib/Icons/TransferWithinAStation"',
     },
@@ -2350,7 +2350,7 @@ export const data = [
     data: {
       title: 'Tram',
       text: 'Tram',
-      tag: <Tram />,
+      tag: (size: string) => <Tram fontSize={size} />,
       ligature: 'tram',
       description: 'import { Tram } from "@epo/epods-svg-icons/lib/Icons/Tram"',
     },
@@ -2359,7 +2359,7 @@ export const data = [
     data: {
       title: 'Train',
       text: 'Train',
-      tag: <Train />,
+      tag: (size: string) => <Train fontSize={size} />,
       ligature: 'train',
       description: 'import { Train } from "@epo/epods-svg-icons/lib/Icons/Train"',
     },
@@ -2368,7 +2368,7 @@ export const data = [
     data: {
       title: 'Traffic',
       text: 'Traffic',
-      tag: <Traffic />,
+      tag: (size: string) => <Traffic fontSize={size} />,
       ligature: 'traffic',
       description: 'import { Traffic } from "@epo/epods-svg-icons/lib/Icons/Traffic"',
     },
@@ -2377,7 +2377,7 @@ export const data = [
     data: {
       title: 'TrackChanges',
       text: 'TrackChanges',
-      tag: <TrackChanges />,
+      tag: (size: string) => <TrackChanges fontSize={size} />,
       ligature: 'track_changes',
       description: 'import { TrackChanges } from "@epo/epods-svg-icons/lib/Icons/TrackChanges"',
     },
@@ -2386,7 +2386,7 @@ export const data = [
     data: {
       title: 'Toys',
       text: 'Toys',
-      tag: <Toys />,
+      tag: (size: string) => <Toys fontSize={size} />,
       ligature: 'toys',
       description: 'import { Toys } from "@epo/epods-svg-icons/lib/Icons/Toys"',
     },
@@ -2395,7 +2395,7 @@ export const data = [
     data: {
       title: 'TouchApp',
       text: 'TouchApp',
-      tag: <TouchApp />,
+      tag: (size: string) => <TouchApp fontSize={size} />,
       ligature: 'touch_app',
       description: 'import { TouchApp } from "@epo/epods-svg-icons/lib/Icons/TouchApp"',
     },
@@ -2404,7 +2404,7 @@ export const data = [
     data: {
       title: 'ToolbarPositionTop',
       text: 'ToolbarPositionTop',
-      tag: <ToolbarPositionTop />,
+      tag: (size: string) => <ToolbarPositionTop fontSize={size} />,
       ligature: 'toolbar_position_top',
       description: 'import { ToolbarPositionTop } from "@epo/epods-svg-icons/lib/Icons/ToolbarPositionTop"',
     },
@@ -2413,7 +2413,7 @@ export const data = [
     data: {
       title: 'ToolbarPositionRight',
       text: 'ToolbarPositionRight',
-      tag: <ToolbarPositionRight />,
+      tag: (size: string) => <ToolbarPositionRight fontSize={size} />,
       ligature: 'toolbar_position_right',
       description: 'import { ToolbarPositionRight } from "@epo/epods-svg-icons/lib/Icons/ToolbarPositionRight"',
     },
@@ -2422,7 +2422,7 @@ export const data = [
     data: {
       title: 'ToolbarPositionLeft',
       text: 'ToolbarPositionLeft',
-      tag: <ToolbarPositionLeft />,
+      tag: (size: string) => <ToolbarPositionLeft fontSize={size} />,
       ligature: 'toolbar_position_left',
       description: 'import { ToolbarPositionLeft } from "@epo/epods-svg-icons/lib/Icons/ToolbarPositionLeft"',
     },
@@ -2431,7 +2431,7 @@ export const data = [
     data: {
       title: 'ToolbarPositionBottom',
       text: 'ToolbarPositionBottom',
-      tag: <ToolbarPositionBottom />,
+      tag: (size: string) => <ToolbarPositionBottom fontSize={size} />,
       ligature: 'toolbar_position_bottom',
       description: 'import { ToolbarPositionBottom } from "@epo/epods-svg-icons/lib/Icons/ToolbarPositionBottom"',
     },
@@ -2440,7 +2440,7 @@ export const data = [
     data: {
       title: 'Tonality',
       text: 'Tonality',
-      tag: <Tonality />,
+      tag: (size: string) => <Tonality fontSize={size} />,
       ligature: 'tonality',
       description: 'import { Tonality } from "@epo/epods-svg-icons/lib/Icons/Tonality"',
     },
@@ -2449,7 +2449,7 @@ export const data = [
     data: {
       title: 'Toll',
       text: 'Toll',
-      tag: <Toll />,
+      tag: (size: string) => <Toll fontSize={size} />,
       ligature: 'toll',
       description: 'import { Toll } from "@epo/epods-svg-icons/lib/Icons/Toll"',
     },
@@ -2458,7 +2458,7 @@ export const data = [
     data: {
       title: 'Today',
       text: 'Today',
-      tag: <Today />,
+      tag: (size: string) => <Today fontSize={size} />,
       ligature: 'today',
       description: 'import { Today } from "@epo/epods-svg-icons/lib/Icons/Today"',
     },
@@ -2467,7 +2467,7 @@ export const data = [
     data: {
       title: 'Toc',
       text: 'Toc',
-      tag: <Toc />,
+      tag: (size: string) => <Toc fontSize={size} />,
       ligature: 'toc',
       description: 'import { Toc } from "@epo/epods-svg-icons/lib/Icons/Toc"',
     },
@@ -2476,7 +2476,7 @@ export const data = [
     data: {
       title: 'Title',
       text: 'Title',
-      tag: <Title />,
+      tag: (size: string) => <Title fontSize={size} />,
       ligature: 'title',
       description: 'import { Title } from "@epo/epods-svg-icons/lib/Icons/Title"',
     },
@@ -2485,7 +2485,7 @@ export const data = [
     data: {
       title: 'TimerOff',
       text: 'TimerOff',
-      tag: <TimerOff />,
+      tag: (size: string) => <TimerOff fontSize={size} />,
       ligature: 'timer_off',
       description: 'import { TimerOff } from "@epo/epods-svg-icons/lib/Icons/TimerOff"',
     },
@@ -2494,7 +2494,7 @@ export const data = [
     data: {
       title: 'TimerC',
       text: 'TimerC',
-      tag: <TimerC />,
+      tag: (size: string) => <TimerC fontSize={size} />,
       ligature: 'timer_3',
       description: 'import { TimerC } from "@epo/epods-svg-icons/lib/Icons/TimerC"',
     },
@@ -2503,7 +2503,7 @@ export const data = [
     data: {
       title: 'TimerAO',
       text: 'TimerAO',
-      tag: <TimerAO />,
+      tag: (size: string) => <TimerAO fontSize={size} />,
       ligature: 'timer_10',
       description: 'import { TimerAO } from "@epo/epods-svg-icons/lib/Icons/TimerAO"',
     },
@@ -2512,7 +2512,7 @@ export const data = [
     data: {
       title: 'Timer',
       text: 'Timer',
-      tag: <Timer />,
+      tag: (size: string) => <Timer fontSize={size} />,
       ligature: 'timer',
       description: 'import { Timer } from "@epo/epods-svg-icons/lib/Icons/Timer"',
     },
@@ -2521,7 +2521,7 @@ export const data = [
     data: {
       title: 'Timeline',
       text: 'Timeline',
-      tag: <Timeline />,
+      tag: (size: string) => <Timeline fontSize={size} />,
       ligature: 'timeline',
       description: 'import { Timeline } from "@epo/epods-svg-icons/lib/Icons/Timeline"',
     },
@@ -2530,7 +2530,7 @@ export const data = [
     data: {
       title: 'Timelapse',
       text: 'Timelapse',
-      tag: <Timelapse />,
+      tag: (size: string) => <Timelapse fontSize={size} />,
       ligature: 'timelapse',
       description: 'import { Timelapse } from "@epo/epods-svg-icons/lib/Icons/Timelapse"',
     },
@@ -2539,7 +2539,7 @@ export const data = [
     data: {
       title: 'TimeToLeave',
       text: 'TimeToLeave',
-      tag: <TimeToLeave />,
+      tag: (size: string) => <TimeToLeave fontSize={size} />,
       ligature: 'time_to_leave',
       description: 'import { TimeToLeave } from "@epo/epods-svg-icons/lib/Icons/TimeToLeave"',
     },
@@ -2548,7 +2548,7 @@ export const data = [
     data: {
       title: 'TimeIndicatorLimit',
       text: 'TimeIndicatorLimit',
-      tag: <TimeIndicatorLimit />,
+      tag: (size: string) => <TimeIndicatorLimit fontSize={size} />,
       ligature: 'time_indicator_limit',
       description: 'import { TimeIndicatorLimit } from "@epo/epods-svg-icons/lib/Icons/TimeIndicatorLimit"',
     },
@@ -2557,7 +2557,7 @@ export const data = [
     data: {
       title: 'Time',
       text: 'Time',
-      tag: <Time />,
+      tag: (size: string) => <Time fontSize={size} />,
       ligature: 'schedule',
       description: 'import { Time } from "@epo/epods-svg-icons/lib/Icons/Time"',
     },
@@ -2566,7 +2566,7 @@ export const data = [
     data: {
       title: 'ThumbsUpDownOutline',
       text: 'ThumbsUpDownOutline',
-      tag: <ThumbsUpDownOutline />,
+      tag: (size: string) => <ThumbsUpDownOutline fontSize={size} />,
       ligature: 'thumbs_up_down_outline',
       description: 'import { ThumbsUpDownOutline } from "@epo/epods-svg-icons/lib/Icons/ThumbsUpDownOutline"',
     },
@@ -2575,7 +2575,7 @@ export const data = [
     data: {
       title: 'ThumbsUpDown',
       text: 'ThumbsUpDown',
-      tag: <ThumbsUpDown />,
+      tag: (size: string) => <ThumbsUpDown fontSize={size} />,
       ligature: 'thumbs_up_down',
       description: 'import { ThumbsUpDown } from "@epo/epods-svg-icons/lib/Icons/ThumbsUpDown"',
     },
@@ -2584,7 +2584,7 @@ export const data = [
     data: {
       title: 'ThumbnailsView',
       text: 'ThumbnailsView',
-      tag: <ThumbnailsView />,
+      tag: (size: string) => <ThumbnailsView fontSize={size} />,
       ligature: 'thumbnails_view',
       description: 'import { ThumbnailsView } from "@epo/epods-svg-icons/lib/Icons/ThumbnailsView"',
     },
@@ -2593,7 +2593,7 @@ export const data = [
     data: {
       title: 'ThumbUpOutline',
       text: 'ThumbUpOutline',
-      tag: <ThumbUpOutline />,
+      tag: (size: string) => <ThumbUpOutline fontSize={size} />,
       ligature: 'thumb_up_outline',
       description: 'import { ThumbUpOutline } from "@epo/epods-svg-icons/lib/Icons/ThumbUpOutline"',
     },
@@ -2602,7 +2602,7 @@ export const data = [
     data: {
       title: 'ThumbUp',
       text: 'ThumbUp',
-      tag: <ThumbUp />,
+      tag: (size: string) => <ThumbUp fontSize={size} />,
       ligature: 'thumb_up',
       description: 'import { ThumbUp } from "@epo/epods-svg-icons/lib/Icons/ThumbUp"',
     },
@@ -2611,7 +2611,7 @@ export const data = [
     data: {
       title: 'ThumbDownOutline',
       text: 'ThumbDownOutline',
-      tag: <ThumbDownOutline />,
+      tag: (size: string) => <ThumbDownOutline fontSize={size} />,
       ligature: 'thumb_down_outline',
       description: 'import { ThumbDownOutline } from "@epo/epods-svg-icons/lib/Icons/ThumbDownOutline"',
     },
@@ -2620,7 +2620,7 @@ export const data = [
     data: {
       title: 'ThumbDown',
       text: 'ThumbDown',
-      tag: <ThumbDown />,
+      tag: (size: string) => <ThumbDown fontSize={size} />,
       ligature: 'thumb_down',
       description: 'import { ThumbDown } from "@epo/epods-svg-icons/lib/Icons/ThumbDown"',
     },
@@ -2629,7 +2629,7 @@ export const data = [
     data: {
       title: 'Theaters',
       text: 'Theaters',
-      tag: <Theaters />,
+      tag: (size: string) => <Theaters fontSize={size} />,
       ligature: 'theaters',
       description: 'import { Theaters } from "@epo/epods-svg-icons/lib/Icons/Theaters"',
     },
@@ -2638,7 +2638,7 @@ export const data = [
     data: {
       title: 'Texture',
       text: 'Texture',
-      tag: <Texture />,
+      tag: (size: string) => <Texture fontSize={size} />,
       ligature: 'texture',
       description: 'import { Texture } from "@epo/epods-svg-icons/lib/Icons/Texture"',
     },
@@ -2647,7 +2647,7 @@ export const data = [
     data: {
       title: 'Textsms',
       text: 'Textsms',
-      tag: <Textsms />,
+      tag: (size: string) => <Textsms fontSize={size} />,
       ligature: 'textsms',
       description: 'import { Textsms } from "@epo/epods-svg-icons/lib/Icons/Textsms"',
     },
@@ -2656,7 +2656,7 @@ export const data = [
     data: {
       title: 'TextTool',
       text: 'TextTool',
-      tag: <TextTool />,
+      tag: (size: string) => <TextTool fontSize={size} />,
       ligature: 'text_tool',
       description: 'import { TextTool } from "@epo/epods-svg-icons/lib/Icons/TextTool"',
     },
@@ -2665,7 +2665,7 @@ export const data = [
     data: {
       title: 'TextSnippet',
       text: 'TextSnippet',
-      tag: <TextSnippet />,
+      tag: (size: string) => <TextSnippet fontSize={size} />,
       ligature: 'text_snippet',
       description: 'import { TextSnippet } from "@epo/epods-svg-icons/lib/Icons/TextSnippet"',
     },
@@ -2674,7 +2674,7 @@ export const data = [
     data: {
       title: 'TextFormat',
       text: 'TextFormat',
-      tag: <TextFormat />,
+      tag: (size: string) => <TextFormat fontSize={size} />,
       ligature: 'text_format',
       description: 'import { TextFormat } from "@epo/epods-svg-icons/lib/Icons/TextFormat"',
     },
@@ -2683,7 +2683,7 @@ export const data = [
     data: {
       title: 'TextFields',
       text: 'TextFields',
-      tag: <TextFields />,
+      tag: (size: string) => <TextFields fontSize={size} />,
       ligature: 'text_fields',
       description: 'import { TextFields } from "@epo/epods-svg-icons/lib/Icons/TextFields"',
     },
@@ -2692,7 +2692,7 @@ export const data = [
     data: {
       title: 'TextCategoriser',
       text: 'TextCategoriser',
-      tag: <TextCategoriser />,
+      tag: (size: string) => <TextCategoriser fontSize={size} />,
       ligature: 'text_categoriser',
       description: 'import { TextCategoriser } from "@epo/epods-svg-icons/lib/Icons/TextCategoriser"',
     },
@@ -2701,7 +2701,7 @@ export const data = [
     data: {
       title: 'TextBoxPlus',
       text: 'TextBoxPlus',
-      tag: <TextBoxPlus />,
+      tag: (size: string) => <TextBoxPlus fontSize={size} />,
       ligature: 'text_box_plus',
       description: 'import { TextBoxPlus } from "@epo/epods-svg-icons/lib/Icons/TextBoxPlus"',
     },
@@ -2710,7 +2710,7 @@ export const data = [
     data: {
       title: 'Text',
       text: 'Text',
-      tag: <Text />,
+      tag: (size: string) => <Text fontSize={size} />,
       ligature: 'text',
       description: 'import { Text } from "@epo/epods-svg-icons/lib/Icons/Text"',
     },
@@ -2719,7 +2719,7 @@ export const data = [
     data: {
       title: 'Terrain',
       text: 'Terrain',
-      tag: <Terrain />,
+      tag: (size: string) => <Terrain fontSize={size} />,
       ligature: 'terrain',
       description: 'import { Terrain } from "@epo/epods-svg-icons/lib/Icons/Terrain"',
     },
@@ -2728,7 +2728,7 @@ export const data = [
     data: {
       title: 'Terminal',
       text: 'Terminal',
-      tag: <Terminal />,
+      tag: (size: string) => <Terminal fontSize={size} />,
       ligature: 'terminal',
       description: 'import { Terminal } from "@epo/epods-svg-icons/lib/Icons/Terminal"',
     },
@@ -2737,7 +2737,7 @@ export const data = [
     data: {
       title: 'TemporaryIcon',
       text: 'TemporaryIcon',
-      tag: <TemporaryIcon />,
+      tag: (size: string) => <TemporaryIcon fontSize={size} />,
       ligature: 'temporary_icon',
       description: 'import { TemporaryIcon } from "@epo/epods-svg-icons/lib/Icons/TemporaryIcon"',
     },
@@ -2746,7 +2746,7 @@ export const data = [
     data: {
       title: 'TeamTasks',
       text: 'TeamTasks',
-      tag: <TeamTasks />,
+      tag: (size: string) => <TeamTasks fontSize={size} />,
       ligature: 'team_tasks',
       description: 'import { TeamTasks } from "@epo/epods-svg-icons/lib/Icons/TeamTasks"',
     },
@@ -2755,7 +2755,7 @@ export const data = [
     data: {
       title: 'TeamManagerFil',
       text: 'TeamManagerFil',
-      tag: <TeamManagerFil />,
+      tag: (size: string) => <TeamManagerFil fontSize={size} />,
       ligature: 'team_manager_fill',
       description: 'import { TeamManagerFil } from "@epo/epods-svg-icons/lib/Icons/TeamManagerFil"',
     },
@@ -2764,7 +2764,7 @@ export const data = [
     data: {
       title: 'TeamManager',
       text: 'TeamManager',
-      tag: <TeamManager />,
+      tag: (size: string) => <TeamManager fontSize={size} />,
       ligature: 'team_manager',
       description: 'import { TeamManager } from "@epo/epods-svg-icons/lib/Icons/TeamManager"',
     },
@@ -2773,7 +2773,7 @@ export const data = [
     data: {
       title: 'TeamGroupFilled',
       text: 'TeamGroupFilled',
-      tag: <TeamGroupFilled />,
+      tag: (size: string) => <TeamGroupFilled fontSize={size} />,
       ligature: 'group_filled',
       description: 'import { TeamGroupFilled } from "@epo/epods-svg-icons/lib/Icons/TeamGroupFilled"',
     },
@@ -2782,7 +2782,7 @@ export const data = [
     data: {
       title: 'TeamGroup',
       text: 'TeamGroup',
-      tag: <TeamGroup />,
+      tag: (size: string) => <TeamGroup fontSize={size} />,
       ligature: 'group_outline',
       description: 'import { TeamGroup } from "@epo/epods-svg-icons/lib/Icons/TeamGroup"',
     },
@@ -2791,7 +2791,7 @@ export const data = [
     data: {
       title: 'TaskUntilDate',
       text: 'TaskUntilDate',
-      tag: <TaskUntilDate />,
+      tag: (size: string) => <TaskUntilDate fontSize={size} />,
       ligature: 'task_until_date',
       description: 'import { TaskUntilDate } from "@epo/epods-svg-icons/lib/Icons/TaskUntilDate"',
     },
@@ -2800,7 +2800,7 @@ export const data = [
     data: {
       title: 'TaskManagementLogo',
       text: 'TaskManagementLogo',
-      tag: <TaskManagementLogo />,
+      tag: (size: string) => <TaskManagementLogo fontSize={size} />,
       ligature: 'task_management_logo',
       description: 'import { TaskManagementLogo } from "@epo/epods-svg-icons/lib/Icons/TaskManagementLogo"',
     },
@@ -2809,7 +2809,7 @@ export const data = [
     data: {
       title: 'TaskManagement',
       text: 'TaskManagement',
-      tag: <TaskManagement />,
+      tag: (size: string) => <TaskManagement fontSize={size} />,
       ligature: 'task_management_logo',
       description: 'import { TaskManagement } from "@epo/epods-svg-icons/lib/Icons/TaskManagement"',
     },
@@ -2818,7 +2818,7 @@ export const data = [
     data: {
       title: 'TapAndPlay',
       text: 'TapAndPlay',
-      tag: <TapAndPlay />,
+      tag: (size: string) => <TapAndPlay fontSize={size} />,
       ligature: 'tap_and_play',
       description: 'import { TapAndPlay } from "@epo/epods-svg-icons/lib/Icons/TapAndPlay"',
     },
@@ -2827,7 +2827,7 @@ export const data = [
     data: {
       title: 'TagOultine',
       text: 'TagOultine',
-      tag: <TagOultine />,
+      tag: (size: string) => <TagOultine fontSize={size} />,
       ligature: 'tag_oultine',
       description: 'import { TagOultine } from "@epo/epods-svg-icons/lib/Icons/TagOultine"',
     },
@@ -2836,7 +2836,7 @@ export const data = [
     data: {
       title: 'TagFaces',
       text: 'TagFaces',
-      tag: <TagFaces />,
+      tag: (size: string) => <TagFaces fontSize={size} />,
       ligature: 'tag_faces',
       description: 'import { TagFaces } from "@epo/epods-svg-icons/lib/Icons/TagFaces"',
     },
@@ -2845,7 +2845,7 @@ export const data = [
     data: {
       title: 'Tag',
       text: 'Tag',
-      tag: <Tag />,
+      tag: (size: string) => <Tag fontSize={size} />,
       ligature: 'tag',
       description: 'import { Tag } from "@epo/epods-svg-icons/lib/Icons/Tag"',
     },
@@ -2854,7 +2854,7 @@ export const data = [
     data: {
       title: 'TabletMac',
       text: 'TabletMac',
-      tag: <TabletMac />,
+      tag: (size: string) => <TabletMac fontSize={size} />,
       ligature: 'tablet_mac',
       description: 'import { TabletMac } from "@epo/epods-svg-icons/lib/Icons/TabletMac"',
     },
@@ -2863,7 +2863,7 @@ export const data = [
     data: {
       title: 'TabletAndroid',
       text: 'TabletAndroid',
-      tag: <TabletAndroid />,
+      tag: (size: string) => <TabletAndroid fontSize={size} />,
       ligature: 'tablet_android',
       description: 'import { TabletAndroid } from "@epo/epods-svg-icons/lib/Icons/TabletAndroid"',
     },
@@ -2872,7 +2872,7 @@ export const data = [
     data: {
       title: 'Tablet',
       text: 'Tablet',
-      tag: <Tablet />,
+      tag: (size: string) => <Tablet fontSize={size} />,
       ligature: 'tablet',
       description: 'import { Tablet } from "@epo/epods-svg-icons/lib/Icons/Tablet"',
     },
@@ -2881,7 +2881,7 @@ export const data = [
     data: {
       title: 'Table',
       text: 'Table',
-      tag: <Table />,
+      tag: (size: string) => <Table fontSize={size} />,
       ligature: 'table',
       description: 'import { Table } from "@epo/epods-svg-icons/lib/Icons/Table"',
     },
@@ -2890,7 +2890,7 @@ export const data = [
     data: {
       title: 'TabUnselected',
       text: 'TabUnselected',
-      tag: <TabUnselected />,
+      tag: (size: string) => <TabUnselected fontSize={size} />,
       ligature: 'tab_unselected',
       description: 'import { TabUnselected } from "@epo/epods-svg-icons/lib/Icons/TabUnselected"',
     },
@@ -2899,7 +2899,7 @@ export const data = [
     data: {
       title: 'Tab',
       text: 'Tab',
-      tag: <Tab />,
+      tag: (size: string) => <Tab fontSize={size} />,
       ligature: 'tab',
       description: 'import { Tab } from "@epo/epods-svg-icons/lib/Icons/Tab"',
     },
@@ -2908,7 +2908,7 @@ export const data = [
     data: {
       title: 'SystemUpdateAlt',
       text: 'SystemUpdateAlt',
-      tag: <SystemUpdateAlt />,
+      tag: (size: string) => <SystemUpdateAlt fontSize={size} />,
       ligature: 'system_update_alt',
       description: 'import { SystemUpdateAlt } from "@epo/epods-svg-icons/lib/Icons/SystemUpdateAlt"',
     },
@@ -2917,7 +2917,7 @@ export const data = [
     data: {
       title: 'SystemUpdate',
       text: 'SystemUpdate',
-      tag: <SystemUpdate />,
+      tag: (size: string) => <SystemUpdate fontSize={size} />,
       ligature: 'system_update',
       description: 'import { SystemUpdate } from "@epo/epods-svg-icons/lib/Icons/SystemUpdate"',
     },
@@ -2926,7 +2926,7 @@ export const data = [
     data: {
       title: 'SyncProblem',
       text: 'SyncProblem',
-      tag: <SyncProblem />,
+      tag: (size: string) => <SyncProblem fontSize={size} />,
       ligature: 'sync_problem',
       description: 'import { SyncProblem } from "@epo/epods-svg-icons/lib/Icons/SyncProblem"',
     },
@@ -2935,7 +2935,7 @@ export const data = [
     data: {
       title: 'SyncDisabled',
       text: 'SyncDisabled',
-      tag: <SyncDisabled />,
+      tag: (size: string) => <SyncDisabled fontSize={size} />,
       ligature: 'sync_disabled',
       description: 'import { SyncDisabled } from "@epo/epods-svg-icons/lib/Icons/SyncDisabled"',
     },
@@ -2944,7 +2944,7 @@ export const data = [
     data: {
       title: 'Sync',
       text: 'Sync',
-      tag: <Sync />,
+      tag: (size: string) => <Sync fontSize={size} />,
       ligature: 'sync',
       description: 'import { Sync } from "@epo/epods-svg-icons/lib/Icons/Sync"',
     },
@@ -2953,7 +2953,7 @@ export const data = [
     data: {
       title: 'SwitchVideo',
       text: 'SwitchVideo',
-      tag: <SwitchVideo />,
+      tag: (size: string) => <SwitchVideo fontSize={size} />,
       ligature: 'switch_video',
       description: 'import { SwitchVideo } from "@epo/epods-svg-icons/lib/Icons/SwitchVideo"',
     },
@@ -2962,7 +2962,7 @@ export const data = [
     data: {
       title: 'SwitchCamera',
       text: 'SwitchCamera',
-      tag: <SwitchCamera />,
+      tag: (size: string) => <SwitchCamera fontSize={size} />,
       ligature: 'switch_camera',
       description: 'import { SwitchCamera } from "@epo/epods-svg-icons/lib/Icons/SwitchCamera"',
     },
@@ -2971,7 +2971,7 @@ export const data = [
     data: {
       title: 'SwitchAccount',
       text: 'SwitchAccount',
-      tag: <SwitchAccount />,
+      tag: (size: string) => <SwitchAccount fontSize={size} />,
       ligature: 'switch_account',
       description: 'import { SwitchAccount } from "@epo/epods-svg-icons/lib/Icons/SwitchAccount"',
     },
@@ -2980,7 +2980,7 @@ export const data = [
     data: {
       title: 'SwitchAccessShortcuts',
       text: 'SwitchAccessShortcuts',
-      tag: <SwitchAccessShortcuts />,
+      tag: (size: string) => <SwitchAccessShortcuts fontSize={size} />,
       ligature: 'switch_access_shortcuts',
       description: 'import { SwitchAccessShortcuts } from "@epo/epods-svg-icons/lib/Icons/SwitchAccessShortcuts"',
     },
@@ -2989,7 +2989,7 @@ export const data = [
     data: {
       title: 'SwapVerticalCircle',
       text: 'SwapVerticalCircle',
-      tag: <SwapVerticalCircle />,
+      tag: (size: string) => <SwapVerticalCircle fontSize={size} />,
       ligature: 'swap_vertical_circle',
       description: 'import { SwapVerticalCircle } from "@epo/epods-svg-icons/lib/Icons/SwapVerticalCircle"',
     },
@@ -2998,7 +2998,7 @@ export const data = [
     data: {
       title: 'SwapVert',
       text: 'SwapVert',
-      tag: <SwapVert />,
+      tag: (size: string) => <SwapVert fontSize={size} />,
       ligature: 'swap_vert',
       description: 'import { SwapVert } from "@epo/epods-svg-icons/lib/Icons/SwapVert"',
     },
@@ -3007,7 +3007,7 @@ export const data = [
     data: {
       title: 'SwapHoriz',
       text: 'SwapHoriz',
-      tag: <SwapHoriz />,
+      tag: (size: string) => <SwapHoriz fontSize={size} />,
       ligature: 'swap_horiz',
       description: 'import { SwapHoriz } from "@epo/epods-svg-icons/lib/Icons/SwapHoriz"',
     },
@@ -3016,7 +3016,7 @@ export const data = [
     data: {
       title: 'SwapCalls',
       text: 'SwapCalls',
-      tag: <SwapCalls />,
+      tag: (size: string) => <SwapCalls fontSize={size} />,
       ligature: 'swap_calls',
       description: 'import { SwapCalls } from "@epo/epods-svg-icons/lib/Icons/SwapCalls"',
     },
@@ -3025,7 +3025,7 @@ export const data = [
     data: {
       title: 'SurroundSound',
       text: 'SurroundSound',
-      tag: <SurroundSound />,
+      tag: (size: string) => <SurroundSound fontSize={size} />,
       ligature: 'surround_sound',
       description: 'import { SurroundSound } from "@epo/epods-svg-icons/lib/Icons/SurroundSound"',
     },
@@ -3034,7 +3034,7 @@ export const data = [
     data: {
       title: 'SupportAgent',
       text: 'SupportAgent',
-      tag: <SupportAgent />,
+      tag: (size: string) => <SupportAgent fontSize={size} />,
       ligature: 'support_agent',
       description: 'import { SupportAgent } from "@epo/epods-svg-icons/lib/Icons/SupportAgent"',
     },
@@ -3043,7 +3043,7 @@ export const data = [
     data: {
       title: 'SupervisorAccount',
       text: 'SupervisorAccount',
-      tag: <SupervisorAccount />,
+      tag: (size: string) => <SupervisorAccount fontSize={size} />,
       ligature: 'supervisor_account',
       description: 'import { SupervisorAccount } from "@epo/epods-svg-icons/lib/Icons/SupervisorAccount"',
     },
@@ -3052,7 +3052,7 @@ export const data = [
     data: {
       title: 'SupervisedUserCircle',
       text: 'SupervisedUserCircle',
-      tag: <SupervisedUserCircle />,
+      tag: (size: string) => <SupervisedUserCircle fontSize={size} />,
       ligature: 'supervised_user_circle',
       description: 'import { SupervisedUserCircle } from "@epo/epods-svg-icons/lib/Icons/SupervisedUserCircle"',
     },
@@ -3061,7 +3061,7 @@ export const data = [
     data: {
       title: 'Superscipt',
       text: 'Superscipt',
-      tag: <Superscipt />,
+      tag: (size: string) => <Superscipt fontSize={size} />,
       ligature: 'superscipt',
       description: 'import { Superscipt } from "@epo/epods-svg-icons/lib/Icons/Superscipt"',
     },
@@ -3070,7 +3070,7 @@ export const data = [
     data: {
       title: 'Subway',
       text: 'Subway',
-      tag: <Subway />,
+      tag: (size: string) => <Subway fontSize={size} />,
       ligature: 'subway',
       description: 'import { Subway } from "@epo/epods-svg-icons/lib/Icons/Subway"',
     },
@@ -3079,7 +3079,7 @@ export const data = [
     data: {
       title: 'Subtitles',
       text: 'Subtitles',
-      tag: <Subtitles />,
+      tag: (size: string) => <Subtitles fontSize={size} />,
       ligature: 'subtitles',
       description: 'import { Subtitles } from "@epo/epods-svg-icons/lib/Icons/Subtitles"',
     },
@@ -3088,7 +3088,7 @@ export const data = [
     data: {
       title: 'Subscriptions',
       text: 'Subscriptions',
-      tag: <Subscriptions />,
+      tag: (size: string) => <Subscriptions fontSize={size} />,
       ligature: 'subscriptions',
       description: 'import { Subscriptions } from "@epo/epods-svg-icons/lib/Icons/Subscriptions"',
     },
@@ -3097,7 +3097,7 @@ export const data = [
     data: {
       title: 'Subscript',
       text: 'Subscript',
-      tag: <Subscript />,
+      tag: (size: string) => <Subscript fontSize={size} />,
       ligature: 'subscript',
       description: 'import { Subscript } from "@epo/epods-svg-icons/lib/Icons/Subscript"',
     },
@@ -3106,7 +3106,7 @@ export const data = [
     data: {
       title: 'SubscribedLibrary',
       text: 'SubscribedLibrary',
-      tag: <SubscribedLibrary />,
+      tag: (size: string) => <SubscribedLibrary fontSize={size} />,
       ligature: 'subscribed_library',
       description: 'import { SubscribedLibrary } from "@epo/epods-svg-icons/lib/Icons/SubscribedLibrary"',
     },
@@ -3115,7 +3115,7 @@ export const data = [
     data: {
       title: 'Subject',
       text: 'Subject',
-      tag: <Subject />,
+      tag: (size: string) => <Subject fontSize={size} />,
       ligature: 'subject',
       description: 'import { Subject } from "@epo/epods-svg-icons/lib/Icons/Subject"',
     },
@@ -3124,7 +3124,7 @@ export const data = [
     data: {
       title: 'SubdirectoryArrowRight',
       text: 'SubdirectoryArrowRight',
-      tag: <SubdirectoryArrowRight />,
+      tag: (size: string) => <SubdirectoryArrowRight fontSize={size} />,
       ligature: 'subdirectory_arrow_right',
       description: 'import { SubdirectoryArrowRight } from "@epo/epods-svg-icons/lib/Icons/SubdirectoryArrowRight"',
     },
@@ -3133,7 +3133,7 @@ export const data = [
     data: {
       title: 'SubdirectoryArrowLeft',
       text: 'SubdirectoryArrowLeft',
-      tag: <SubdirectoryArrowLeft />,
+      tag: (size: string) => <SubdirectoryArrowLeft fontSize={size} />,
       ligature: 'subdirectory_arrow_left',
       description: 'import { SubdirectoryArrowLeft } from "@epo/epods-svg-icons/lib/Icons/SubdirectoryArrowLeft"',
     },
@@ -3142,7 +3142,7 @@ export const data = [
     data: {
       title: 'Style',
       text: 'Style',
-      tag: <Style />,
+      tag: (size: string) => <Style fontSize={size} />,
       ligature: 'style',
       description: 'import { Style } from "@epo/epods-svg-icons/lib/Icons/Style"',
     },
@@ -3151,7 +3151,7 @@ export const data = [
     data: {
       title: 'StrikethroughS',
       text: 'StrikethroughS',
-      tag: <StrikethroughS />,
+      tag: (size: string) => <StrikethroughS fontSize={size} />,
       ligature: 'strikethrough_s',
       description: 'import { StrikethroughS } from "@epo/epods-svg-icons/lib/Icons/StrikethroughS"',
     },
@@ -3160,7 +3160,7 @@ export const data = [
     data: {
       title: 'Streetview',
       text: 'Streetview',
-      tag: <Streetview />,
+      tag: (size: string) => <Streetview fontSize={size} />,
       ligature: 'streetview',
       description: 'import { Streetview } from "@epo/epods-svg-icons/lib/Icons/Streetview"',
     },
@@ -3169,7 +3169,7 @@ export const data = [
     data: {
       title: 'Straighten',
       text: 'Straighten',
-      tag: <Straighten />,
+      tag: (size: string) => <Straighten fontSize={size} />,
       ligature: 'straighten',
       description: 'import { Straighten } from "@epo/epods-svg-icons/lib/Icons/Straighten"',
     },
@@ -3178,7 +3178,7 @@ export const data = [
     data: {
       title: 'StoreMallDirectory',
       text: 'StoreMallDirectory',
-      tag: <StoreMallDirectory />,
+      tag: (size: string) => <StoreMallDirectory fontSize={size} />,
       ligature: 'store_mall_directory',
       description: 'import { StoreMallDirectory } from "@epo/epods-svg-icons/lib/Icons/StoreMallDirectory"',
     },
@@ -3187,7 +3187,7 @@ export const data = [
     data: {
       title: 'Store',
       text: 'Store',
-      tag: <Store />,
+      tag: (size: string) => <Store fontSize={size} />,
       ligature: 'store_mall_directory',
       description: 'import { Store } from "@epo/epods-svg-icons/lib/Icons/Store"',
     },
@@ -3196,7 +3196,7 @@ export const data = [
     data: {
       title: 'Storage',
       text: 'Storage',
-      tag: <Storage />,
+      tag: (size: string) => <Storage fontSize={size} />,
       ligature: 'storage',
       description: 'import { Storage } from "@epo/epods-svg-icons/lib/Icons/Storage"',
     },
@@ -3205,7 +3205,7 @@ export const data = [
     data: {
       title: 'StopScreenShare',
       text: 'StopScreenShare',
-      tag: <StopScreenShare />,
+      tag: (size: string) => <StopScreenShare fontSize={size} />,
       ligature: 'stop_screen_share',
       description: 'import { StopScreenShare } from "@epo/epods-svg-icons/lib/Icons/StopScreenShare"',
     },
@@ -3214,7 +3214,7 @@ export const data = [
     data: {
       title: 'StopCercle',
       text: 'StopCercle',
-      tag: <StopCercle />,
+      tag: (size: string) => <StopCercle fontSize={size} />,
       ligature: 'stop_cercle',
       description: 'import { StopCercle } from "@epo/epods-svg-icons/lib/Icons/StopCercle"',
     },
@@ -3223,7 +3223,7 @@ export const data = [
     data: {
       title: 'Stop',
       text: 'Stop',
-      tag: <Stop />,
+      tag: (size: string) => <Stop fontSize={size} />,
       ligature: 'stop',
       description: 'import { Stop } from "@epo/epods-svg-icons/lib/Icons/Stop"',
     },
@@ -3232,7 +3232,7 @@ export const data = [
     data: {
       title: 'StickyNote',
       text: 'StickyNote',
-      tag: <StickyNote />,
+      tag: (size: string) => <StickyNote fontSize={size} />,
       ligature: 'sticky_note',
       description: 'import { StickyNote } from "@epo/epods-svg-icons/lib/Icons/StickyNote"',
     },
@@ -3241,7 +3241,7 @@ export const data = [
     data: {
       title: 'StayPrimaryPortrait',
       text: 'StayPrimaryPortrait',
-      tag: <StayPrimaryPortrait />,
+      tag: (size: string) => <StayPrimaryPortrait fontSize={size} />,
       ligature: 'stay_primary_portrait',
       description: 'import { StayPrimaryPortrait } from "@epo/epods-svg-icons/lib/Icons/StayPrimaryPortrait"',
     },
@@ -3250,7 +3250,7 @@ export const data = [
     data: {
       title: 'StayPrimaryLandscape',
       text: 'StayPrimaryLandscape',
-      tag: <StayPrimaryLandscape />,
+      tag: (size: string) => <StayPrimaryLandscape fontSize={size} />,
       ligature: 'stay_primary_landscape',
       description: 'import { StayPrimaryLandscape } from "@epo/epods-svg-icons/lib/Icons/StayPrimaryLandscape"',
     },
@@ -3259,7 +3259,7 @@ export const data = [
     data: {
       title: 'StayCurrentPortrait',
       text: 'StayCurrentPortrait',
-      tag: <StayCurrentPortrait />,
+      tag: (size: string) => <StayCurrentPortrait fontSize={size} />,
       ligature: 'stay_primary_portrait',
       description: 'import { StayCurrentPortrait } from "@epo/epods-svg-icons/lib/Icons/StayCurrentPortrait"',
     },
@@ -3268,7 +3268,7 @@ export const data = [
     data: {
       title: 'StayCurrentLandscape',
       text: 'StayCurrentLandscape',
-      tag: <StayCurrentLandscape />,
+      tag: (size: string) => <StayCurrentLandscape fontSize={size} />,
       ligature: 'stay_primary_landscape',
       description: 'import { StayCurrentLandscape } from "@epo/epods-svg-icons/lib/Icons/StayCurrentLandscape"',
     },
@@ -3277,7 +3277,7 @@ export const data = [
     data: {
       title: 'Stars',
       text: 'Stars',
-      tag: <Stars />,
+      tag: (size: string) => <Stars fontSize={size} />,
       ligature: 'stars',
       description: 'import { Stars } from "@epo/epods-svg-icons/lib/Icons/Stars"',
     },
@@ -3286,7 +3286,7 @@ export const data = [
     data: {
       title: 'StarHalf',
       text: 'StarHalf',
-      tag: <StarHalf />,
+      tag: (size: string) => <StarHalf fontSize={size} />,
       ligature: 'star_half',
       description: 'import { StarHalf } from "@epo/epods-svg-icons/lib/Icons/StarHalf"',
     },
@@ -3295,7 +3295,7 @@ export const data = [
     data: {
       title: 'StarBorder',
       text: 'StarBorder',
-      tag: <StarBorder />,
+      tag: (size: string) => <StarBorder fontSize={size} />,
       ligature: 'star_outline',
       description: 'import { StarBorder } from "@epo/epods-svg-icons/lib/Icons/StarBorder"',
     },
@@ -3304,7 +3304,7 @@ export const data = [
     data: {
       title: 'Star',
       text: 'Star',
-      tag: <Star />,
+      tag: (size: string) => <Star fontSize={size} />,
       ligature: 'star',
       description: 'import { Star } from "@epo/epods-svg-icons/lib/Icons/Star"',
     },
@@ -3313,7 +3313,7 @@ export const data = [
     data: {
       title: 'StandardClauses',
       text: 'StandardClauses',
-      tag: <StandardClauses />,
+      tag: (size: string) => <StandardClauses fontSize={size} />,
       ligature: 'standard_clauses1',
       description: 'import { StandardClauses } from "@epo/epods-svg-icons/lib/Icons/StandardClauses"',
     },
@@ -3322,7 +3322,7 @@ export const data = [
     data: {
       title: 'StackedNoti',
       text: 'StackedNoti',
-      tag: <StackedNoti />,
+      tag: (size: string) => <StackedNoti fontSize={size} />,
       ligature: 'stacked_noti',
       description: 'import { StackedNoti } from "@epo/epods-svg-icons/lib/Icons/StackedNoti"',
     },
@@ -3331,7 +3331,7 @@ export const data = [
     data: {
       title: 'StackedBarChartHorizontal',
       text: 'StackedBarChartHorizontal',
-      tag: <StackedBarChartHorizontal />,
+      tag: (size: string) => <StackedBarChartHorizontal fontSize={size} />,
       ligature: 'stacked_bar_chart_horizontal',
       description:
         'import { StackedBarChartHorizontal } from "@epo/epods-svg-icons/lib/Icons/StackedBarChartHorizontal"',
@@ -3341,7 +3341,7 @@ export const data = [
     data: {
       title: 'SportsBasketball',
       text: 'SportsBasketball',
-      tag: <SportsBasketball />,
+      tag: (size: string) => <SportsBasketball fontSize={size} />,
       ligature: 'sports_basketball',
       description: 'import { SportsBasketball } from "@epo/epods-svg-icons/lib/Icons/SportsBasketball"',
     },
@@ -3350,7 +3350,7 @@ export const data = [
     data: {
       title: 'Spellcheck',
       text: 'Spellcheck',
-      tag: <Spellcheck />,
+      tag: (size: string) => <Spellcheck fontSize={size} />,
       ligature: 'spellcheck',
       description: 'import { Spellcheck } from "@epo/epods-svg-icons/lib/Icons/Spellcheck"',
     },
@@ -3359,7 +3359,7 @@ export const data = [
     data: {
       title: 'Speed',
       text: 'Speed',
-      tag: <Speed />,
+      tag: (size: string) => <Speed fontSize={size} />,
       ligature: 'speed',
       description: 'import { Speed } from "@epo/epods-svg-icons/lib/Icons/Speed"',
     },
@@ -3368,7 +3368,7 @@ export const data = [
     data: {
       title: 'SpecialCharacters',
       text: 'SpecialCharacters',
-      tag: <SpecialCharacters />,
+      tag: (size: string) => <SpecialCharacters fontSize={size} />,
       ligature: 'special_characters',
       description: 'import { SpecialCharacters } from "@epo/epods-svg-icons/lib/Icons/SpecialCharacters"',
     },
@@ -3377,7 +3377,7 @@ export const data = [
     data: {
       title: 'SpeakerPhone',
       text: 'SpeakerPhone',
-      tag: <SpeakerPhone />,
+      tag: (size: string) => <SpeakerPhone fontSize={size} />,
       ligature: 'speaker_phone',
       description: 'import { SpeakerPhone } from "@epo/epods-svg-icons/lib/Icons/SpeakerPhone"',
     },
@@ -3386,7 +3386,7 @@ export const data = [
     data: {
       title: 'SpeakerNotesOff',
       text: 'SpeakerNotesOff',
-      tag: <SpeakerNotesOff />,
+      tag: (size: string) => <SpeakerNotesOff fontSize={size} />,
       ligature: 'speaker_notes_off',
       description: 'import { SpeakerNotesOff } from "@epo/epods-svg-icons/lib/Icons/SpeakerNotesOff"',
     },
@@ -3395,7 +3395,7 @@ export const data = [
     data: {
       title: 'SpeakerNotes',
       text: 'SpeakerNotes',
-      tag: <SpeakerNotes />,
+      tag: (size: string) => <SpeakerNotes fontSize={size} />,
       ligature: 'speaker_notes',
       description: 'import { SpeakerNotes } from "@epo/epods-svg-icons/lib/Icons/SpeakerNotes"',
     },
@@ -3404,7 +3404,7 @@ export const data = [
     data: {
       title: 'SpeakerGroup',
       text: 'SpeakerGroup',
-      tag: <SpeakerGroup />,
+      tag: (size: string) => <SpeakerGroup fontSize={size} />,
       ligature: 'speaker_group',
       description: 'import { SpeakerGroup } from "@epo/epods-svg-icons/lib/Icons/SpeakerGroup"',
     },
@@ -3413,7 +3413,7 @@ export const data = [
     data: {
       title: 'Speaker',
       text: 'Speaker',
-      tag: <Speaker />,
+      tag: (size: string) => <Speaker fontSize={size} />,
       ligature: 'speaker',
       description: 'import { Speaker } from "@epo/epods-svg-icons/lib/Icons/Speaker"',
     },
@@ -3422,7 +3422,7 @@ export const data = [
     data: {
       title: 'SpaceBar',
       text: 'SpaceBar',
-      tag: <SpaceBar />,
+      tag: (size: string) => <SpaceBar fontSize={size} />,
       ligature: 'space_bar',
       description: 'import { SpaceBar } from "@epo/epods-svg-icons/lib/Icons/SpaceBar"',
     },
@@ -3431,7 +3431,7 @@ export const data = [
     data: {
       title: 'Spa',
       text: 'Spa',
-      tag: <Spa />,
+      tag: (size: string) => <Spa fontSize={size} />,
       ligature: 'spa',
       description: 'import { Spa } from "@epo/epods-svg-icons/lib/Icons/Spa"',
     },
@@ -3440,7 +3440,7 @@ export const data = [
     data: {
       title: 'Source',
       text: 'Source',
-      tag: <Source />,
+      tag: (size: string) => <Source fontSize={size} />,
       ligature: 'source',
       description: 'import { Source } from "@epo/epods-svg-icons/lib/Icons/Source"',
     },
@@ -3449,7 +3449,7 @@ export const data = [
     data: {
       title: 'SortingNone',
       text: 'SortingNone',
-      tag: <SortingNone />,
+      tag: (size: string) => <SortingNone fontSize={size} />,
       ligature: 'sorting_none',
       description: 'import { SortingNone } from "@epo/epods-svg-icons/lib/Icons/SortingNone"',
     },
@@ -3458,7 +3458,7 @@ export const data = [
     data: {
       title: 'SortDown',
       text: 'SortDown',
-      tag: <SortDown />,
+      tag: (size: string) => <SortDown fontSize={size} />,
       ligature: 'sort_down',
       description: 'import { SortDown } from "@epo/epods-svg-icons/lib/Icons/SortDown"',
     },
@@ -3467,7 +3467,7 @@ export const data = [
     data: {
       title: 'SortByAlpha',
       text: 'SortByAlpha',
-      tag: <SortByAlpha />,
+      tag: (size: string) => <SortByAlpha fontSize={size} />,
       ligature: 'sort_by_alpha',
       description: 'import { SortByAlpha } from "@epo/epods-svg-icons/lib/Icons/SortByAlpha"',
     },
@@ -3476,7 +3476,7 @@ export const data = [
     data: {
       title: 'Sort',
       text: 'Sort',
-      tag: <Sort />,
+      tag: (size: string) => <Sort fontSize={size} />,
       ligature: 'sort, sort_up',
       description: 'import { Sort } from "@epo/epods-svg-icons/lib/Icons/Sort"',
     },
@@ -3485,7 +3485,7 @@ export const data = [
     data: {
       title: 'SofaOutline',
       text: 'SofaOutline',
-      tag: <SofaOutline />,
+      tag: (size: string) => <SofaOutline fontSize={size} />,
       ligature: 'sofa_outline',
       description: 'import { SofaOutline } from "@epo/epods-svg-icons/lib/Icons/SofaOutline"',
     },
@@ -3494,7 +3494,7 @@ export const data = [
     data: {
       title: 'Snooze',
       text: 'Snooze',
-      tag: <Snooze />,
+      tag: (size: string) => <Snooze fontSize={size} />,
       ligature: 'snooze',
       description: 'import { Snooze } from "@epo/epods-svg-icons/lib/Icons/Snooze"',
     },
@@ -3503,7 +3503,7 @@ export const data = [
     data: {
       title: 'SmsOutline',
       text: 'SmsOutline',
-      tag: <SmsOutline />,
+      tag: (size: string) => <SmsOutline fontSize={size} />,
       ligature: 'sms_outline',
       description: 'import { SmsOutline } from "@epo/epods-svg-icons/lib/Icons/SmsOutline"',
     },
@@ -3512,7 +3512,7 @@ export const data = [
     data: {
       title: 'SmsFailed',
       text: 'SmsFailed',
-      tag: <SmsFailed />,
+      tag: (size: string) => <SmsFailed fontSize={size} />,
       ligature: 'sms_failed',
       description: 'import { SmsFailed } from "@epo/epods-svg-icons/lib/Icons/SmsFailed"',
     },
@@ -3521,7 +3521,7 @@ export const data = [
     data: {
       title: 'Sms',
       text: 'Sms',
-      tag: <Sms />,
+      tag: (size: string) => <Sms fontSize={size} />,
       ligature: 'textsms',
       description: 'import { Sms } from "@epo/epods-svg-icons/lib/Icons/Sms"',
     },
@@ -3530,7 +3530,7 @@ export const data = [
     data: {
       title: 'SmokingRooms',
       text: 'SmokingRooms',
-      tag: <SmokingRooms />,
+      tag: (size: string) => <SmokingRooms fontSize={size} />,
       ligature: 'smoking_rooms',
       description: 'import { SmokingRooms } from "@epo/epods-svg-icons/lib/Icons/SmokingRooms"',
     },
@@ -3539,7 +3539,7 @@ export const data = [
     data: {
       title: 'SmokeFree',
       text: 'SmokeFree',
-      tag: <SmokeFree />,
+      tag: (size: string) => <SmokeFree fontSize={size} />,
       ligature: 'smoke_free',
       description: 'import { SmokeFree } from "@epo/epods-svg-icons/lib/Icons/SmokeFree"',
     },
@@ -3548,7 +3548,7 @@ export const data = [
     data: {
       title: 'Smartphone',
       text: 'Smartphone',
-      tag: <Smartphone />,
+      tag: (size: string) => <Smartphone fontSize={size} />,
       ligature: 'stay_primary_portrait',
       description: 'import { Smartphone } from "@epo/epods-svg-icons/lib/Icons/Smartphone"',
     },
@@ -3557,7 +3557,7 @@ export const data = [
     data: {
       title: 'SmartAssistantLogo',
       text: 'SmartAssistantLogo',
-      tag: <SmartAssistantLogo />,
+      tag: (size: string) => <SmartAssistantLogo fontSize={size} />,
       ligature: 'smart_assistant_logo',
       description: 'import { SmartAssistantLogo } from "@epo/epods-svg-icons/lib/Icons/SmartAssistantLogo"',
     },
@@ -3566,7 +3566,7 @@ export const data = [
     data: {
       title: 'SmartAssistant',
       text: 'SmartAssistant',
-      tag: <SmartAssistant />,
+      tag: (size: string) => <SmartAssistant fontSize={size} />,
       ligature: 'smart_assistant_logo',
       description: 'import { SmartAssistant } from "@epo/epods-svg-icons/lib/Icons/SmartAssistant"',
     },
@@ -3575,7 +3575,7 @@ export const data = [
     data: {
       title: 'SlowMotionVideo',
       text: 'SlowMotionVideo',
-      tag: <SlowMotionVideo />,
+      tag: (size: string) => <SlowMotionVideo fontSize={size} />,
       ligature: 'slow_motion_video',
       description: 'import { SlowMotionVideo } from "@epo/epods-svg-icons/lib/Icons/SlowMotionVideo"',
     },
@@ -3584,7 +3584,7 @@ export const data = [
     data: {
       title: 'Slideshow',
       text: 'Slideshow',
-      tag: <Slideshow />,
+      tag: (size: string) => <Slideshow fontSize={size} />,
       ligature: 'slideshow',
       description: 'import { Slideshow } from "@epo/epods-svg-icons/lib/Icons/Slideshow"',
     },
@@ -3593,7 +3593,7 @@ export const data = [
     data: {
       title: 'SkipPrevious',
       text: 'SkipPrevious',
-      tag: <SkipPrevious />,
+      tag: (size: string) => <SkipPrevious fontSize={size} />,
       ligature: 'skip_previous',
       description: 'import { SkipPrevious } from "@epo/epods-svg-icons/lib/Icons/SkipPrevious"',
     },
@@ -3602,7 +3602,7 @@ export const data = [
     data: {
       title: 'SkipNext',
       text: 'SkipNext',
-      tag: <SkipNext />,
+      tag: (size: string) => <SkipNext fontSize={size} />,
       ligature: 'skip_next',
       description: 'import { SkipNext } from "@epo/epods-svg-icons/lib/Icons/SkipNext"',
     },
@@ -3611,7 +3611,7 @@ export const data = [
     data: {
       title: 'Sitemap',
       text: 'Sitemap',
-      tag: <Sitemap />,
+      tag: (size: string) => <Sitemap fontSize={size} />,
       ligature: 'sitemap',
       description: 'import { Sitemap } from "@epo/epods-svg-icons/lib/Icons/Sitemap"',
     },
@@ -3620,7 +3620,7 @@ export const data = [
     data: {
       title: 'SimCardAlert',
       text: 'SimCardAlert',
-      tag: <SimCardAlert />,
+      tag: (size: string) => <SimCardAlert fontSize={size} />,
       ligature: 'sim_card_alert',
       description: 'import { SimCardAlert } from "@epo/epods-svg-icons/lib/Icons/SimCardAlert"',
     },
@@ -3629,7 +3629,7 @@ export const data = [
     data: {
       title: 'SimCard',
       text: 'SimCard',
-      tag: <SimCard />,
+      tag: (size: string) => <SimCard fontSize={size} />,
       ligature: 'sim_card',
       description: 'import { SimCard } from "@epo/epods-svg-icons/lib/Icons/SimCard"',
     },
@@ -3638,7 +3638,7 @@ export const data = [
     data: {
       title: 'Signature',
       text: 'Signature',
-      tag: <Signature />,
+      tag: (size: string) => <Signature fontSize={size} />,
       ligature: 'signature',
       description: 'import { Signature } from "@epo/epods-svg-icons/lib/Icons/Signature"',
     },
@@ -3647,7 +3647,7 @@ export const data = [
     data: {
       title: 'SignalWifiOff',
       text: 'SignalWifiOff',
-      tag: <SignalWifiOff />,
+      tag: (size: string) => <SignalWifiOff fontSize={size} />,
       ligature: 'signal_wifi_off',
       description: 'import { SignalWifiOff } from "@epo/epods-svg-icons/lib/Icons/SignalWifiOff"',
     },
@@ -3656,7 +3656,7 @@ export const data = [
     data: {
       title: 'SignalWifiDBarLock',
       text: 'SignalWifiDBarLock',
-      tag: <SignalWifiDBarLock />,
+      tag: (size: string) => <SignalWifiDBarLock fontSize={size} />,
       ligature: 'signal_wifi_4_bar_lock',
       description: 'import { SignalWifiDBarLock } from "@epo/epods-svg-icons/lib/Icons/SignalWifiDBarLock"',
     },
@@ -3665,7 +3665,7 @@ export const data = [
     data: {
       title: 'SignalWifiDBar',
       text: 'SignalWifiDBar',
-      tag: <SignalWifiDBar />,
+      tag: (size: string) => <SignalWifiDBar fontSize={size} />,
       ligature: 'signal_wifi_4_bar',
       description: 'import { SignalWifiDBar } from "@epo/epods-svg-icons/lib/Icons/SignalWifiDBar"',
     },
@@ -3674,7 +3674,7 @@ export const data = [
     data: {
       title: 'SignalCellularOff',
       text: 'SignalCellularOff',
-      tag: <SignalCellularOff />,
+      tag: (size: string) => <SignalCellularOff fontSize={size} />,
       ligature: 'signal_cellular_off',
       description: 'import { SignalCellularOff } from "@epo/epods-svg-icons/lib/Icons/SignalCellularOff"',
     },
@@ -3683,7 +3683,7 @@ export const data = [
     data: {
       title: 'SignalCellularNull',
       text: 'SignalCellularNull',
-      tag: <SignalCellularNull />,
+      tag: (size: string) => <SignalCellularNull fontSize={size} />,
       ligature: 'signal_cellular_null',
       description: 'import { SignalCellularNull } from "@epo/epods-svg-icons/lib/Icons/SignalCellularNull"',
     },
@@ -3692,7 +3692,7 @@ export const data = [
     data: {
       title: 'SignalCellularNoSim',
       text: 'SignalCellularNoSim',
-      tag: <SignalCellularNoSim />,
+      tag: (size: string) => <SignalCellularNoSim fontSize={size} />,
       ligature: 'signal_cellular_no_sim',
       description: 'import { SignalCellularNoSim } from "@epo/epods-svg-icons/lib/Icons/SignalCellularNoSim"',
     },
@@ -3701,7 +3701,7 @@ export const data = [
     data: {
       title: 'SignalCellularConnectedNoInternetDBar',
       text: 'SignalCellularConnectedNoInternetDBar',
-      tag: <SignalCellularConnectedNoInternetDBar />,
+      tag: (size: string) => <SignalCellularConnectedNoInternetDBar fontSize={size} />,
       ligature: 'signal_cellular_connected_no_internet_4_bar',
       description:
         'import { SignalCellularConnectedNoInternetDBar } from "@epo/epods-svg-icons/lib/Icons/SignalCellularConnectedNoInternetDBar"',
@@ -3711,7 +3711,7 @@ export const data = [
     data: {
       title: 'SignalCellularDBar',
       text: 'SignalCellularDBar',
-      tag: <SignalCellularDBar />,
+      tag: (size: string) => <SignalCellularDBar fontSize={size} />,
       ligature: 'signal_cellular_4_bar',
       description: 'import { SignalCellularDBar } from "@epo/epods-svg-icons/lib/Icons/SignalCellularDBar"',
     },
@@ -3720,7 +3720,7 @@ export const data = [
     data: {
       title: 'SignOut',
       text: 'SignOut',
-      tag: <SignOut />,
+      tag: (size: string) => <SignOut fontSize={size} />,
       ligature: 'sign_out',
       description: 'import { SignOut } from "@epo/epods-svg-icons/lib/Icons/SignOut"',
     },
@@ -3729,7 +3729,7 @@ export const data = [
     data: {
       title: 'SignIn',
       text: 'SignIn',
-      tag: <SignIn />,
+      tag: (size: string) => <SignIn fontSize={size} />,
       ligature: 'sign_in',
       description: 'import { SignIn } from "@epo/epods-svg-icons/lib/Icons/SignIn"',
     },
@@ -3738,7 +3738,7 @@ export const data = [
     data: {
       title: 'SidebarResultsDocuments',
       text: 'SidebarResultsDocuments',
-      tag: <SidebarResultsDocuments />,
+      tag: (size: string) => <SidebarResultsDocuments fontSize={size} />,
       ligature: 'sidebar_results_documents',
       description: 'import { SidebarResultsDocuments } from "@epo/epods-svg-icons/lib/Icons/SidebarResultsDocuments"',
     },
@@ -3747,7 +3747,7 @@ export const data = [
     data: {
       title: 'SidebarResults',
       text: 'SidebarResults',
-      tag: <SidebarResults />,
+      tag: (size: string) => <SidebarResults fontSize={size} />,
       ligature: 'sidebar_results',
       description: 'import { SidebarResults } from "@epo/epods-svg-icons/lib/Icons/SidebarResults"',
     },
@@ -3756,7 +3756,7 @@ export const data = [
     data: {
       title: 'SidebarDrawersDocuments',
       text: 'SidebarDrawersDocuments',
-      tag: <SidebarDrawersDocuments />,
+      tag: (size: string) => <SidebarDrawersDocuments fontSize={size} />,
       ligature: 'sidebar_drawers_documents',
       description: 'import { SidebarDrawersDocuments } from "@epo/epods-svg-icons/lib/Icons/SidebarDrawersDocuments"',
     },
@@ -3765,7 +3765,7 @@ export const data = [
     data: {
       title: 'SidebarDrawers',
       text: 'SidebarDrawers',
-      tag: <SidebarDrawers />,
+      tag: (size: string) => <SidebarDrawers fontSize={size} />,
       ligature: 'sidebar_drawers',
       description: 'import { SidebarDrawers } from "@epo/epods-svg-icons/lib/Icons/SidebarDrawers"',
     },
@@ -3774,7 +3774,7 @@ export const data = [
     data: {
       title: 'SidebarDocuments',
       text: 'SidebarDocuments',
-      tag: <SidebarDocuments />,
+      tag: (size: string) => <SidebarDocuments fontSize={size} />,
       ligature: 'sidebar_documents',
       description: 'import { SidebarDocuments } from "@epo/epods-svg-icons/lib/Icons/SidebarDocuments"',
     },
@@ -3783,7 +3783,7 @@ export const data = [
     data: {
       title: 'SidebarApplicationDrawers',
       text: 'SidebarApplicationDrawers',
-      tag: <SidebarApplicationDrawers />,
+      tag: (size: string) => <SidebarApplicationDrawers fontSize={size} />,
       ligature: 'sidebar_application_drawers',
       description:
         'import { SidebarApplicationDrawers } from "@epo/epods-svg-icons/lib/Icons/SidebarApplicationDrawers"',
@@ -3793,7 +3793,7 @@ export const data = [
     data: {
       title: 'SidebarApplicationDocuments',
       text: 'SidebarApplicationDocuments',
-      tag: <SidebarApplicationDocuments />,
+      tag: (size: string) => <SidebarApplicationDocuments fontSize={size} />,
       ligature: 'sidebar_application_documents',
       description:
         'import { SidebarApplicationDocuments } from "@epo/epods-svg-icons/lib/Icons/SidebarApplicationDocuments"',
@@ -3803,7 +3803,7 @@ export const data = [
     data: {
       title: 'SidebarApplication',
       text: 'SidebarApplication',
-      tag: <SidebarApplication />,
+      tag: (size: string) => <SidebarApplication fontSize={size} />,
       ligature: 'sidebar_application',
       description: 'import { SidebarApplication } from "@epo/epods-svg-icons/lib/Icons/SidebarApplication"',
     },
@@ -3812,7 +3812,7 @@ export const data = [
     data: {
       title: 'Shuffle',
       text: 'Shuffle',
-      tag: <Shuffle />,
+      tag: (size: string) => <Shuffle fontSize={size} />,
       ligature: 'shuffle',
       description: 'import { Shuffle } from "@epo/epods-svg-icons/lib/Icons/Shuffle"',
     },
@@ -3821,7 +3821,7 @@ export const data = [
     data: {
       title: 'ShowChart',
       text: 'ShowChart',
-      tag: <ShowChart />,
+      tag: (size: string) => <ShowChart fontSize={size} />,
       ligature: 'show_chart',
       description: 'import { ShowChart } from "@epo/epods-svg-icons/lib/Icons/ShowChart"',
     },
@@ -3830,7 +3830,7 @@ export const data = [
     data: {
       title: 'ShowAnnotations',
       text: 'ShowAnnotations',
-      tag: <ShowAnnotations />,
+      tag: (size: string) => <ShowAnnotations fontSize={size} />,
       ligature: 'show_annotations',
       description: 'import { ShowAnnotations } from "@epo/epods-svg-icons/lib/Icons/ShowAnnotations"',
     },
@@ -3839,7 +3839,7 @@ export const data = [
     data: {
       title: 'ShortText',
       text: 'ShortText',
-      tag: <ShortText />,
+      tag: (size: string) => <ShortText fontSize={size} />,
       ligature: 'short_text',
       description: 'import { ShortText } from "@epo/epods-svg-icons/lib/Icons/ShortText"',
     },
@@ -3848,7 +3848,7 @@ export const data = [
     data: {
       title: 'ShoppingCart',
       text: 'ShoppingCart',
-      tag: <ShoppingCart />,
+      tag: (size: string) => <ShoppingCart fontSize={size} />,
       ligature: 'shopping_cart',
       description: 'import { ShoppingCart } from "@epo/epods-svg-icons/lib/Icons/ShoppingCart"',
     },
@@ -3857,7 +3857,7 @@ export const data = [
     data: {
       title: 'ShoppingBasket',
       text: 'ShoppingBasket',
-      tag: <ShoppingBasket />,
+      tag: (size: string) => <ShoppingBasket fontSize={size} />,
       ligature: 'shopping_basket',
       description: 'import { ShoppingBasket } from "@epo/epods-svg-icons/lib/Icons/ShoppingBasket"',
     },
@@ -3866,7 +3866,7 @@ export const data = [
     data: {
       title: 'ShopTwo',
       text: 'ShopTwo',
-      tag: <ShopTwo />,
+      tag: (size: string) => <ShopTwo fontSize={size} />,
       ligature: 'shop_two',
       description: 'import { ShopTwo } from "@epo/epods-svg-icons/lib/Icons/ShopTwo"',
     },
@@ -3875,7 +3875,7 @@ export const data = [
     data: {
       title: 'Shop',
       text: 'Shop',
-      tag: <Shop />,
+      tag: (size: string) => <Shop fontSize={size} />,
       ligature: 'shop',
       description: 'import { Shop } from "@epo/epods-svg-icons/lib/Icons/Shop"',
     },
@@ -3884,7 +3884,7 @@ export const data = [
     data: {
       title: 'ShieldLock',
       text: 'ShieldLock',
-      tag: <ShieldLock />,
+      tag: (size: string) => <ShieldLock fontSize={size} />,
       ligature: 'shield_lock',
       description: 'import { ShieldLock } from "@epo/epods-svg-icons/lib/Icons/ShieldLock"',
     },
@@ -3893,7 +3893,7 @@ export const data = [
     data: {
       title: 'SharedLibrary',
       text: 'SharedLibrary',
-      tag: <SharedLibrary />,
+      tag: (size: string) => <SharedLibrary fontSize={size} />,
       ligature: 'shared_library',
       description: 'import { SharedLibrary } from "@epo/epods-svg-icons/lib/Icons/SharedLibrary"',
     },
@@ -3902,7 +3902,7 @@ export const data = [
     data: {
       title: 'SharedDoc',
       text: 'SharedDoc',
-      tag: <SharedDoc />,
+      tag: (size: string) => <SharedDoc fontSize={size} />,
       ligature: 'shared_doc',
       description: 'import { SharedDoc } from "@epo/epods-svg-icons/lib/Icons/SharedDoc"',
     },
@@ -3911,7 +3911,7 @@ export const data = [
     data: {
       title: 'SharedArea',
       text: 'SharedArea',
-      tag: <SharedArea />,
+      tag: (size: string) => <SharedArea fontSize={size} />,
       ligature: 'shared_area',
       description: 'import { SharedArea } from "@epo/epods-svg-icons/lib/Icons/SharedArea"',
     },
@@ -3920,7 +3920,7 @@ export const data = [
     data: {
       title: 'Share',
       text: 'Share',
-      tag: <Share />,
+      tag: (size: string) => <Share fontSize={size} />,
       ligature: 'share',
       description: 'import { Share } from "@epo/epods-svg-icons/lib/Icons/Share"',
     },
@@ -3929,7 +3929,7 @@ export const data = [
     data: {
       title: 'SettingsVoice',
       text: 'SettingsVoice',
-      tag: <SettingsVoice />,
+      tag: (size: string) => <SettingsVoice fontSize={size} />,
       ligature: 'settings_voice',
       description: 'import { SettingsVoice } from "@epo/epods-svg-icons/lib/Icons/SettingsVoice"',
     },
@@ -3938,7 +3938,7 @@ export const data = [
     data: {
       title: 'SettingsSystemDaydream',
       text: 'SettingsSystemDaydream',
-      tag: <SettingsSystemDaydream />,
+      tag: (size: string) => <SettingsSystemDaydream fontSize={size} />,
       ligature: 'settings_system_daydream',
       description: 'import { SettingsSystemDaydream } from "@epo/epods-svg-icons/lib/Icons/SettingsSystemDaydream"',
     },
@@ -3947,7 +3947,7 @@ export const data = [
     data: {
       title: 'SettingsRemote',
       text: 'SettingsRemote',
-      tag: <SettingsRemote />,
+      tag: (size: string) => <SettingsRemote fontSize={size} />,
       ligature: 'settings_remote',
       description: 'import { SettingsRemote } from "@epo/epods-svg-icons/lib/Icons/SettingsRemote"',
     },
@@ -3956,7 +3956,7 @@ export const data = [
     data: {
       title: 'SettingsPower',
       text: 'SettingsPower',
-      tag: <SettingsPower />,
+      tag: (size: string) => <SettingsPower fontSize={size} />,
       ligature: 'settings_power',
       description: 'import { SettingsPower } from "@epo/epods-svg-icons/lib/Icons/SettingsPower"',
     },
@@ -3965,7 +3965,7 @@ export const data = [
     data: {
       title: 'SettingsPhone',
       text: 'SettingsPhone',
-      tag: <SettingsPhone />,
+      tag: (size: string) => <SettingsPhone fontSize={size} />,
       ligature: 'settings_phone',
       description: 'import { SettingsPhone } from "@epo/epods-svg-icons/lib/Icons/SettingsPhone"',
     },
@@ -3974,7 +3974,7 @@ export const data = [
     data: {
       title: 'SettingsOverscan',
       text: 'SettingsOverscan',
-      tag: <SettingsOverscan />,
+      tag: (size: string) => <SettingsOverscan fontSize={size} />,
       ligature: 'settings_overscan',
       description: 'import { SettingsOverscan } from "@epo/epods-svg-icons/lib/Icons/SettingsOverscan"',
     },
@@ -3983,7 +3983,7 @@ export const data = [
     data: {
       title: 'SettingsOutline',
       text: 'SettingsOutline',
-      tag: <SettingsOutline />,
+      tag: (size: string) => <SettingsOutline fontSize={size} />,
       ligature: 'settings_outline',
       description: 'import { SettingsOutline } from "@epo/epods-svg-icons/lib/Icons/SettingsOutline"',
     },
@@ -3992,7 +3992,7 @@ export const data = [
     data: {
       title: 'SettingsInputSvideo',
       text: 'SettingsInputSvideo',
-      tag: <SettingsInputSvideo />,
+      tag: (size: string) => <SettingsInputSvideo fontSize={size} />,
       ligature: 'settings_input_svideo',
       description: 'import { SettingsInputSvideo } from "@epo/epods-svg-icons/lib/Icons/SettingsInputSvideo"',
     },
@@ -4001,7 +4001,7 @@ export const data = [
     data: {
       title: 'SettingsInputHdmi',
       text: 'SettingsInputHdmi',
-      tag: <SettingsInputHdmi />,
+      tag: (size: string) => <SettingsInputHdmi fontSize={size} />,
       ligature: 'settings_input_hdmi',
       description: 'import { SettingsInputHdmi } from "@epo/epods-svg-icons/lib/Icons/SettingsInputHdmi"',
     },
@@ -4010,7 +4010,7 @@ export const data = [
     data: {
       title: 'SettingsInputComposite',
       text: 'SettingsInputComposite',
-      tag: <SettingsInputComposite />,
+      tag: (size: string) => <SettingsInputComposite fontSize={size} />,
       ligature: 'settings_input_composite',
       description: 'import { SettingsInputComposite } from "@epo/epods-svg-icons/lib/Icons/SettingsInputComposite"',
     },
@@ -4019,7 +4019,7 @@ export const data = [
     data: {
       title: 'SettingsInputComponent',
       text: 'SettingsInputComponent',
-      tag: <SettingsInputComponent />,
+      tag: (size: string) => <SettingsInputComponent fontSize={size} />,
       ligature: 'settings_input_composite',
       description: 'import { SettingsInputComponent } from "@epo/epods-svg-icons/lib/Icons/SettingsInputComponent"',
     },
@@ -4028,7 +4028,7 @@ export const data = [
     data: {
       title: 'SettingsInputAntenna',
       text: 'SettingsInputAntenna',
-      tag: <SettingsInputAntenna />,
+      tag: (size: string) => <SettingsInputAntenna fontSize={size} />,
       ligature: 'settings_input_antenna',
       description: 'import { SettingsInputAntenna } from "@epo/epods-svg-icons/lib/Icons/SettingsInputAntenna"',
     },
@@ -4037,7 +4037,7 @@ export const data = [
     data: {
       title: 'SettingsEthernet',
       text: 'SettingsEthernet',
-      tag: <SettingsEthernet />,
+      tag: (size: string) => <SettingsEthernet fontSize={size} />,
       ligature: 'settings_ethernet',
       description: 'import { SettingsEthernet } from "@epo/epods-svg-icons/lib/Icons/SettingsEthernet"',
     },
@@ -4046,7 +4046,7 @@ export const data = [
     data: {
       title: 'SettingsCell',
       text: 'SettingsCell',
-      tag: <SettingsCell />,
+      tag: (size: string) => <SettingsCell fontSize={size} />,
       ligature: 'settings_cell',
       description: 'import { SettingsCell } from "@epo/epods-svg-icons/lib/Icons/SettingsCell"',
     },
@@ -4055,7 +4055,7 @@ export const data = [
     data: {
       title: 'SettingsBrightness',
       text: 'SettingsBrightness',
-      tag: <SettingsBrightness />,
+      tag: (size: string) => <SettingsBrightness fontSize={size} />,
       ligature: 'settings_brightness',
       description: 'import { SettingsBrightness } from "@epo/epods-svg-icons/lib/Icons/SettingsBrightness"',
     },
@@ -4064,7 +4064,7 @@ export const data = [
     data: {
       title: 'SettingsBluetooth',
       text: 'SettingsBluetooth',
-      tag: <SettingsBluetooth />,
+      tag: (size: string) => <SettingsBluetooth fontSize={size} />,
       ligature: 'settings_bluetooth',
       description: 'import { SettingsBluetooth } from "@epo/epods-svg-icons/lib/Icons/SettingsBluetooth"',
     },
@@ -4073,7 +4073,7 @@ export const data = [
     data: {
       title: 'SettingsBackupRestore',
       text: 'SettingsBackupRestore',
-      tag: <SettingsBackupRestore />,
+      tag: (size: string) => <SettingsBackupRestore fontSize={size} />,
       ligature: 'settings_backup_restore',
       description: 'import { SettingsBackupRestore } from "@epo/epods-svg-icons/lib/Icons/SettingsBackupRestore"',
     },
@@ -4082,7 +4082,7 @@ export const data = [
     data: {
       title: 'SettingsApplications',
       text: 'SettingsApplications',
-      tag: <SettingsApplications />,
+      tag: (size: string) => <SettingsApplications fontSize={size} />,
       ligature: 'settings_applications',
       description: 'import { SettingsApplications } from "@epo/epods-svg-icons/lib/Icons/SettingsApplications"',
     },
@@ -4091,7 +4091,7 @@ export const data = [
     data: {
       title: 'Settings',
       text: 'Settings',
-      tag: <Settings />,
+      tag: (size: string) => <Settings fontSize={size} />,
       ligature: 'settings',
       description: 'import { Settings } from "@epo/epods-svg-icons/lib/Icons/Settings"',
     },
@@ -4100,7 +4100,7 @@ export const data = [
     data: {
       title: 'SentimentVerySatisfied',
       text: 'SentimentVerySatisfied',
-      tag: <SentimentVerySatisfied />,
+      tag: (size: string) => <SentimentVerySatisfied fontSize={size} />,
       ligature: 'sentiment_very_satisfied',
       description: 'import { SentimentVerySatisfied } from "@epo/epods-svg-icons/lib/Icons/SentimentVerySatisfied"',
     },
@@ -4109,7 +4109,7 @@ export const data = [
     data: {
       title: 'SentimentVeryDissatisfied',
       text: 'SentimentVeryDissatisfied',
-      tag: <SentimentVeryDissatisfied />,
+      tag: (size: string) => <SentimentVeryDissatisfied fontSize={size} />,
       ligature: 'sentiment_very_dissatisfied',
       description:
         'import { SentimentVeryDissatisfied } from "@epo/epods-svg-icons/lib/Icons/SentimentVeryDissatisfied"',
@@ -4119,7 +4119,7 @@ export const data = [
     data: {
       title: 'SentimentSatisfied',
       text: 'SentimentSatisfied',
-      tag: <SentimentSatisfied />,
+      tag: (size: string) => <SentimentSatisfied fontSize={size} />,
       ligature: 'sentiment_satisfied',
       description: 'import { SentimentSatisfied } from "@epo/epods-svg-icons/lib/Icons/SentimentSatisfied"',
     },
@@ -4128,7 +4128,7 @@ export const data = [
     data: {
       title: 'SentimentNeutral',
       text: 'SentimentNeutral',
-      tag: <SentimentNeutral />,
+      tag: (size: string) => <SentimentNeutral fontSize={size} />,
       ligature: 'sentiment_neutral',
       description: 'import { SentimentNeutral } from "@epo/epods-svg-icons/lib/Icons/SentimentNeutral"',
     },
@@ -4137,7 +4137,7 @@ export const data = [
     data: {
       title: 'SentimentDissatisfied',
       text: 'SentimentDissatisfied',
-      tag: <SentimentDissatisfied />,
+      tag: (size: string) => <SentimentDissatisfied fontSize={size} />,
       ligature: 'sentiment_dissatisfied',
       description: 'import { SentimentDissatisfied } from "@epo/epods-svg-icons/lib/Icons/SentimentDissatisfied"',
     },
@@ -4146,7 +4146,7 @@ export const data = [
     data: {
       title: 'SensitiveCases',
       text: 'SensitiveCases',
-      tag: <SensitiveCases />,
+      tag: (size: string) => <SensitiveCases fontSize={size} />,
       ligature: 'SeCa',
       description: 'import { SensitiveCases } from "@epo/epods-svg-icons/lib/Icons/SensitiveCases"',
     },
@@ -4155,7 +4155,7 @@ export const data = [
     data: {
       title: 'Send',
       text: 'Send',
-      tag: <Send />,
+      tag: (size: string) => <Send fontSize={size} />,
       ligature: 'send',
       description: 'import { Send } from "@epo/epods-svg-icons/lib/Icons/Send"',
     },
@@ -4164,7 +4164,7 @@ export const data = [
     data: {
       title: 'SelectAll',
       text: 'SelectAll',
-      tag: <SelectAll />,
+      tag: (size: string) => <SelectAll fontSize={size} />,
       ligature: 'select_all',
       description: 'import { SelectAll } from "@epo/epods-svg-icons/lib/Icons/SelectAll"',
     },
@@ -4173,7 +4173,7 @@ export const data = [
     data: {
       title: 'Security',
       text: 'Security',
-      tag: <Security />,
+      tag: (size: string) => <Security fontSize={size} />,
       ligature: 'security',
       description: 'import { Security } from "@epo/epods-svg-icons/lib/Icons/Security"',
     },
@@ -4182,7 +4182,7 @@ export const data = [
     data: {
       title: 'SearchPhase',
       text: 'SearchPhase',
-      tag: <SearchPhase />,
+      tag: (size: string) => <SearchPhase fontSize={size} />,
       ligature: 'search_phase',
       description: 'import { SearchPhase } from "@epo/epods-svg-icons/lib/Icons/SearchPhase"',
     },
@@ -4191,7 +4191,7 @@ export const data = [
     data: {
       title: 'SearchConcept',
       text: 'SearchConcept',
-      tag: <SearchConcept />,
+      tag: (size: string) => <SearchConcept fontSize={size} />,
       ligature: 'search_concept',
       description: 'import { SearchConcept } from "@epo/epods-svg-icons/lib/Icons/SearchConcept"',
     },
@@ -4200,7 +4200,7 @@ export const data = [
     data: {
       title: 'Search',
       text: 'Search',
-      tag: <Search />,
+      tag: (size: string) => <Search fontSize={size} />,
       ligature: 'search',
       description: 'import { Search } from "@epo/epods-svg-icons/lib/Icons/Search"',
     },
@@ -4209,7 +4209,7 @@ export const data = [
     data: {
       title: 'SdStorage',
       text: 'SdStorage',
-      tag: <SdStorage />,
+      tag: (size: string) => <SdStorage fontSize={size} />,
       ligature: 'sd_storage',
       description: 'import { SdStorage } from "@epo/epods-svg-icons/lib/Icons/SdStorage"',
     },
@@ -4218,7 +4218,7 @@ export const data = [
     data: {
       title: 'SdCard',
       text: 'SdCard',
-      tag: <SdCard />,
+      tag: (size: string) => <SdCard fontSize={size} />,
       ligature: 'sd_storage',
       description: 'import { SdCard } from "@epo/epods-svg-icons/lib/Icons/SdCard"',
     },
@@ -4227,7 +4227,7 @@ export const data = [
     data: {
       title: 'ScreenShare',
       text: 'ScreenShare',
-      tag: <ScreenShare />,
+      tag: (size: string) => <ScreenShare fontSize={size} />,
       ligature: 'screen_share',
       description: 'import { ScreenShare } from "@epo/epods-svg-icons/lib/Icons/ScreenShare"',
     },
@@ -4236,7 +4236,7 @@ export const data = [
     data: {
       title: 'ScreenRotation',
       text: 'ScreenRotation',
-      tag: <ScreenRotation />,
+      tag: (size: string) => <ScreenRotation fontSize={size} />,
       ligature: 'screen_rotation',
       description: 'import { ScreenRotation } from "@epo/epods-svg-icons/lib/Icons/ScreenRotation"',
     },
@@ -4245,7 +4245,7 @@ export const data = [
     data: {
       title: 'ScreenLockRotation',
       text: 'ScreenLockRotation',
-      tag: <ScreenLockRotation />,
+      tag: (size: string) => <ScreenLockRotation fontSize={size} />,
       ligature: 'screen_lock_rotation',
       description: 'import { ScreenLockRotation } from "@epo/epods-svg-icons/lib/Icons/ScreenLockRotation"',
     },
@@ -4254,7 +4254,7 @@ export const data = [
     data: {
       title: 'ScreenLockPortrait',
       text: 'ScreenLockPortrait',
-      tag: <ScreenLockPortrait />,
+      tag: (size: string) => <ScreenLockPortrait fontSize={size} />,
       ligature: 'screen_lock_portrait',
       description: 'import { ScreenLockPortrait } from "@epo/epods-svg-icons/lib/Icons/ScreenLockPortrait"',
     },
@@ -4263,7 +4263,7 @@ export const data = [
     data: {
       title: 'ScreenLockLandscape',
       text: 'ScreenLockLandscape',
-      tag: <ScreenLockLandscape />,
+      tag: (size: string) => <ScreenLockLandscape fontSize={size} />,
       ligature: 'screen_lock_landscape',
       description: 'import { ScreenLockLandscape } from "@epo/epods-svg-icons/lib/Icons/ScreenLockLandscape"',
     },
@@ -4272,7 +4272,7 @@ export const data = [
     data: {
       title: 'Science',
       text: 'Science',
-      tag: <Science />,
+      tag: (size: string) => <Science fontSize={size} />,
       ligature: 'science',
       description: 'import { Science } from "@epo/epods-svg-icons/lib/Icons/Science"',
     },
@@ -4281,7 +4281,7 @@ export const data = [
     data: {
       title: 'School',
       text: 'School',
-      tag: <School />,
+      tag: (size: string) => <School fontSize={size} />,
       ligature: 'school',
       description: 'import { School } from "@epo/epods-svg-icons/lib/Icons/School"',
     },
@@ -4290,7 +4290,7 @@ export const data = [
     data: {
       title: 'Scheme',
       text: 'Scheme',
-      tag: <Scheme />,
+      tag: (size: string) => <Scheme fontSize={size} />,
       ligature: 'scheme',
       description: 'import { Scheme } from "@epo/epods-svg-icons/lib/Icons/Scheme"',
     },
@@ -4299,7 +4299,7 @@ export const data = [
     data: {
       title: 'Schedule',
       text: 'Schedule',
-      tag: <Schedule />,
+      tag: (size: string) => <Schedule fontSize={size} />,
       ligature: 'schedule',
       description: 'import { Schedule } from "@epo/epods-svg-icons/lib/Icons/Schedule"',
     },
@@ -4308,7 +4308,7 @@ export const data = [
     data: {
       title: 'Scanner',
       text: 'Scanner',
-      tag: <Scanner />,
+      tag: (size: string) => <Scanner fontSize={size} />,
       ligature: 'scanner',
       description: 'import { Scanner } from "@epo/epods-svg-icons/lib/Icons/Scanner"',
     },
@@ -4317,7 +4317,7 @@ export const data = [
     data: {
       title: 'SaveZoom',
       text: 'SaveZoom',
-      tag: <SaveZoom />,
+      tag: (size: string) => <SaveZoom fontSize={size} />,
       ligature: 'save_zoom',
       description: 'import { SaveZoom } from "@epo/epods-svg-icons/lib/Icons/SaveZoom"',
     },
@@ -4326,7 +4326,7 @@ export const data = [
     data: {
       title: 'Save',
       text: 'Save',
-      tag: <Save />,
+      tag: (size: string) => <Save fontSize={size} />,
       ligature: 'save',
       description: 'import { Save } from "@epo/epods-svg-icons/lib/Icons/Save"',
     },
@@ -4335,7 +4335,7 @@ export const data = [
     data: {
       title: 'Satellite',
       text: 'Satellite',
-      tag: <Satellite />,
+      tag: (size: string) => <Satellite fontSize={size} />,
       ligature: 'satellite',
       description: 'import { Satellite } from "@epo/epods-svg-icons/lib/Icons/Satellite"',
     },
@@ -4344,7 +4344,7 @@ export const data = [
     data: {
       title: 'SamplingPool',
       text: 'SamplingPool',
-      tag: <SamplingPool />,
+      tag: (size: string) => <SamplingPool fontSize={size} />,
       ligature: 'sampling_pool',
       description: 'import { SamplingPool } from "@epo/epods-svg-icons/lib/Icons/SamplingPool"',
     },
@@ -4353,7 +4353,7 @@ export const data = [
     data: {
       title: 'RvHookup',
       text: 'RvHookup',
-      tag: <RvHookup />,
+      tag: (size: string) => <RvHookup fontSize={size} />,
       ligature: 'rv_hookup',
       description: 'import { RvHookup } from "@epo/epods-svg-icons/lib/Icons/RvHookup"',
     },
@@ -4362,7 +4362,7 @@ export const data = [
     data: {
       title: 'RssFeed',
       text: 'RssFeed',
-      tag: <RssFeed />,
+      tag: (size: string) => <RssFeed fontSize={size} />,
       ligature: 'rss_feed',
       description: 'import { RssFeed } from "@epo/epods-svg-icons/lib/Icons/RssFeed"',
     },
@@ -4371,7 +4371,7 @@ export const data = [
     data: {
       title: 'Rowing',
       text: 'Rowing',
-      tag: <Rowing />,
+      tag: (size: string) => <Rowing fontSize={size} />,
       ligature: 'rowing',
       description: 'import { Rowing } from "@epo/epods-svg-icons/lib/Icons/Rowing"',
     },
@@ -4380,7 +4380,7 @@ export const data = [
     data: {
       title: 'Router',
       text: 'Router',
-      tag: <Router />,
+      tag: (size: string) => <Router fontSize={size} />,
       ligature: 'router',
       description: 'import { Router } from "@epo/epods-svg-icons/lib/Icons/Router"',
     },
@@ -4389,7 +4389,7 @@ export const data = [
     data: {
       title: 'RoundedCorner',
       text: 'RoundedCorner',
-      tag: <RoundedCorner />,
+      tag: (size: string) => <RoundedCorner fontSize={size} />,
       ligature: 'rounded_corner',
       description: 'import { RoundedCorner } from "@epo/epods-svg-icons/lib/Icons/RoundedCorner"',
     },
@@ -4398,7 +4398,7 @@ export const data = [
     data: {
       title: 'RotateRight',
       text: 'RotateRight',
-      tag: <RotateRight />,
+      tag: (size: string) => <RotateRight fontSize={size} />,
       ligature: 'rotate_right',
       description: 'import { RotateRight } from "@epo/epods-svg-icons/lib/Icons/RotateRight"',
     },
@@ -4407,7 +4407,7 @@ export const data = [
     data: {
       title: 'RotateLeft',
       text: 'RotateLeft',
-      tag: <RotateLeft />,
+      tag: (size: string) => <RotateLeft fontSize={size} />,
       ligature: 'rotate_left',
       description: 'import { RotateLeft } from "@epo/epods-svg-icons/lib/Icons/RotateLeft"',
     },
@@ -4416,7 +4416,7 @@ export const data = [
     data: {
       title: 'RotateIODegreesCcw',
       text: 'RotateIODegreesCcw',
-      tag: <RotateIODegreesCcw />,
+      tag: (size: string) => <RotateIODegreesCcw fontSize={size} />,
       ligature: 'rotate_90_degrees_ccw',
       description: 'import { RotateIODegreesCcw } from "@epo/epods-svg-icons/lib/Icons/RotateIODegreesCcw"',
     },
@@ -4425,7 +4425,7 @@ export const data = [
     data: {
       title: 'RoomService',
       text: 'RoomService',
-      tag: <RoomService />,
+      tag: (size: string) => <RoomService fontSize={size} />,
       ligature: 'room_service',
       description: 'import { RoomService } from "@epo/epods-svg-icons/lib/Icons/RoomService"',
     },
@@ -4434,7 +4434,7 @@ export const data = [
     data: {
       title: 'RoomAvailability',
       text: 'RoomAvailability',
-      tag: <RoomAvailability />,
+      tag: (size: string) => <RoomAvailability fontSize={size} />,
       ligature: 'room_availability',
       description: 'import { RoomAvailability } from "@epo/epods-svg-icons/lib/Icons/RoomAvailability"',
     },
@@ -4443,7 +4443,7 @@ export const data = [
     data: {
       title: 'Room',
       text: 'Room',
-      tag: <Room />,
+      tag: (size: string) => <Room fontSize={size} />,
       ligature: 'room',
       description: 'import { Room } from "@epo/epods-svg-icons/lib/Icons/Room"',
     },
@@ -4452,7 +4452,7 @@ export const data = [
     data: {
       title: 'RingVolume',
       text: 'RingVolume',
-      tag: <RingVolume />,
+      tag: (size: string) => <RingVolume fontSize={size} />,
       ligature: 'ring_volume',
       description: 'import { RingVolume } from "@epo/epods-svg-icons/lib/Icons/RingVolume"',
     },
@@ -4461,7 +4461,7 @@ export const data = [
     data: {
       title: 'RightPanelOpen',
       text: 'RightPanelOpen',
-      tag: <RightPanelOpen />,
+      tag: (size: string) => <RightPanelOpen fontSize={size} />,
       ligature: 'right_panel_open',
       description: 'import { RightPanelOpen } from "@epo/epods-svg-icons/lib/Icons/RightPanelOpen"',
     },
@@ -4470,7 +4470,7 @@ export const data = [
     data: {
       title: 'RightPanelClose',
       text: 'RightPanelClose',
-      tag: <RightPanelClose />,
+      tag: (size: string) => <RightPanelClose fontSize={size} />,
       ligature: 'right_panel_close',
       description: 'import { RightPanelClose } from "@epo/epods-svg-icons/lib/Icons/RightPanelClose"',
     },
@@ -4479,7 +4479,7 @@ export const data = [
     data: {
       title: 'RestorePage',
       text: 'RestorePage',
-      tag: <RestorePage />,
+      tag: (size: string) => <RestorePage fontSize={size} />,
       ligature: 'restore_page',
       description: 'import { RestorePage } from "@epo/epods-svg-icons/lib/Icons/RestorePage"',
     },
@@ -4488,7 +4488,7 @@ export const data = [
     data: {
       title: 'Restore',
       text: 'Restore',
-      tag: <Restore />,
+      tag: (size: string) => <Restore fontSize={size} />,
       ligature: 'restore',
       description: 'import { Restore } from "@epo/epods-svg-icons/lib/Icons/Restore"',
     },
@@ -4497,7 +4497,7 @@ export const data = [
     data: {
       title: 'RestaurantMenu',
       text: 'RestaurantMenu',
-      tag: <RestaurantMenu />,
+      tag: (size: string) => <RestaurantMenu fontSize={size} />,
       ligature: 'restaurant_menu',
       description: 'import { RestaurantMenu } from "@epo/epods-svg-icons/lib/Icons/RestaurantMenu"',
     },
@@ -4506,7 +4506,7 @@ export const data = [
     data: {
       title: 'Restaurant',
       text: 'Restaurant',
-      tag: <Restaurant />,
+      tag: (size: string) => <Restaurant fontSize={size} />,
       ligature: 'restaurant',
       description: 'import { Restaurant } from "@epo/epods-svg-icons/lib/Icons/Restaurant"',
     },
@@ -4515,7 +4515,7 @@ export const data = [
     data: {
       title: 'RestartAlt',
       text: 'RestartAlt',
-      tag: <RestartAlt />,
+      tag: (size: string) => <RestartAlt fontSize={size} />,
       ligature: 'restart_alt',
       description: 'import { RestartAlt } from "@epo/epods-svg-icons/lib/Icons/RestartAlt"',
     },
@@ -4524,7 +4524,7 @@ export const data = [
     data: {
       title: 'ResourcesSupport',
       text: 'ResourcesSupport',
-      tag: <ResourcesSupport />,
+      tag: (size: string) => <ResourcesSupport fontSize={size} />,
       ligature: 'resources_support',
       description: 'import { ResourcesSupport } from "@epo/epods-svg-icons/lib/Icons/ResourcesSupport"',
     },
@@ -4533,7 +4533,7 @@ export const data = [
     data: {
       title: 'ResizeBottomRight',
       text: 'ResizeBottomRight',
-      tag: <ResizeBottomRight />,
+      tag: (size: string) => <ResizeBottomRight fontSize={size} />,
       ligature: 'resize_bottom_right',
       description: 'import { ResizeBottomRight } from "@epo/epods-svg-icons/lib/Icons/ResizeBottomRight"',
     },
@@ -4542,7 +4542,7 @@ export const data = [
     data: {
       title: 'Reset',
       text: 'Reset',
-      tag: <Reset />,
+      tag: (size: string) => <Reset fontSize={size} />,
       ligature: 'reset',
       description: 'import { Reset } from "@epo/epods-svg-icons/lib/Icons/Reset"',
     },
@@ -4551,7 +4551,7 @@ export const data = [
     data: {
       title: 'ResearchA',
       text: 'ResearchA',
-      tag: <ResearchA />,
+      tag: (size: string) => <ResearchA fontSize={size} />,
       ligature: 'science',
       description: 'import { ResearchA } from "@epo/epods-svg-icons/lib/Icons/ResearchA"',
     },
@@ -4560,7 +4560,7 @@ export const data = [
     data: {
       title: 'Research',
       text: 'Research',
-      tag: <Research />,
+      tag: (size: string) => <Research fontSize={size} />,
       ligature: 'biotech',
       description: 'import { Research } from "@epo/epods-svg-icons/lib/Icons/Research"',
     },
@@ -4569,7 +4569,7 @@ export const data = [
     data: {
       title: 'ReportsStatistics',
       text: 'ReportsStatistics',
-      tag: <ReportsStatistics />,
+      tag: (size: string) => <ReportsStatistics fontSize={size} />,
       ligature: 'reports_statistics',
       description: 'import { ReportsStatistics } from "@epo/epods-svg-icons/lib/Icons/ReportsStatistics"',
     },
@@ -4578,7 +4578,7 @@ export const data = [
     data: {
       title: 'ReportProblem',
       text: 'ReportProblem',
-      tag: <ReportProblem />,
+      tag: (size: string) => <ReportProblem fontSize={size} />,
       ligature: 'warning',
       description: 'import { ReportProblem } from "@epo/epods-svg-icons/lib/Icons/ReportProblem"',
     },
@@ -4587,7 +4587,7 @@ export const data = [
     data: {
       title: 'Report',
       text: 'Report',
-      tag: <Report />,
+      tag: (size: string) => <Report fontSize={size} />,
       ligature: 'report',
       description: 'import { Report } from "@epo/epods-svg-icons/lib/Icons/Report"',
     },
@@ -4596,7 +4596,7 @@ export const data = [
     data: {
       title: 'ReplyAll',
       text: 'ReplyAll',
-      tag: <ReplyAll />,
+      tag: (size: string) => <ReplyAll fontSize={size} />,
       ligature: 'reply_all',
       description: 'import { ReplyAll } from "@epo/epods-svg-icons/lib/Icons/ReplyAll"',
     },
@@ -4605,7 +4605,7 @@ export const data = [
     data: {
       title: 'Reply',
       text: 'Reply',
-      tag: <Reply />,
+      tag: (size: string) => <Reply fontSize={size} />,
       ligature: 'reply',
       description: 'import { Reply } from "@epo/epods-svg-icons/lib/Icons/Reply"',
     },
@@ -4614,7 +4614,7 @@ export const data = [
     data: {
       title: 'ReplayE',
       text: 'ReplayE',
-      tag: <ReplayE />,
+      tag: (size: string) => <ReplayE fontSize={size} />,
       ligature: 'replay_5',
       description: 'import { ReplayE } from "@epo/epods-svg-icons/lib/Icons/ReplayE"',
     },
@@ -4623,7 +4623,7 @@ export const data = [
     data: {
       title: 'ReplayCO',
       text: 'ReplayCO',
-      tag: <ReplayCO />,
+      tag: (size: string) => <ReplayCO fontSize={size} />,
       ligature: 'replay_30',
       description: 'import { ReplayCO } from "@epo/epods-svg-icons/lib/Icons/ReplayCO"',
     },
@@ -4632,7 +4632,7 @@ export const data = [
     data: {
       title: 'ReplayAO',
       text: 'ReplayAO',
-      tag: <ReplayAO />,
+      tag: (size: string) => <ReplayAO fontSize={size} />,
       ligature: 'replay_10',
       description: 'import { ReplayAO } from "@epo/epods-svg-icons/lib/Icons/ReplayAO"',
     },
@@ -4641,7 +4641,7 @@ export const data = [
     data: {
       title: 'Replay',
       text: 'Replay',
-      tag: <Replay />,
+      tag: (size: string) => <Replay fontSize={size} />,
       ligature: 'replay',
       description: 'import { Replay } from "@epo/epods-svg-icons/lib/Icons/Replay"',
     },
@@ -4650,7 +4650,7 @@ export const data = [
     data: {
       title: 'RepeatOne',
       text: 'RepeatOne',
-      tag: <RepeatOne />,
+      tag: (size: string) => <RepeatOne fontSize={size} />,
       ligature: 'repeat_one',
       description: 'import { RepeatOne } from "@epo/epods-svg-icons/lib/Icons/RepeatOne"',
     },
@@ -4659,7 +4659,7 @@ export const data = [
     data: {
       title: 'Repeat',
       text: 'Repeat',
-      tag: <Repeat />,
+      tag: (size: string) => <Repeat fontSize={size} />,
       ligature: 'repeat',
       description: 'import { Repeat } from "@epo/epods-svg-icons/lib/Icons/Repeat"',
     },
@@ -4668,7 +4668,7 @@ export const data = [
     data: {
       title: 'Reorder',
       text: 'Reorder',
-      tag: <Reorder />,
+      tag: (size: string) => <Reorder fontSize={size} />,
       ligature: 'reorder',
       description: 'import { Reorder } from "@epo/epods-svg-icons/lib/Icons/Reorder"',
     },
@@ -4677,7 +4677,7 @@ export const data = [
     data: {
       title: 'RemoveShoppingCart',
       text: 'RemoveShoppingCart',
-      tag: <RemoveShoppingCart />,
+      tag: (size: string) => <RemoveShoppingCart fontSize={size} />,
       ligature: 'remove_shopping_cart',
       description: 'import { RemoveShoppingCart } from "@epo/epods-svg-icons/lib/Icons/RemoveShoppingCart"',
     },
@@ -4686,7 +4686,7 @@ export const data = [
     data: {
       title: 'RemoveRedEye',
       text: 'RemoveRedEye',
-      tag: <RemoveRedEye />,
+      tag: (size: string) => <RemoveRedEye fontSize={size} />,
       ligature: 'visibility',
       description: 'import { RemoveRedEye } from "@epo/epods-svg-icons/lib/Icons/RemoveRedEye"',
     },
@@ -4695,7 +4695,7 @@ export const data = [
     data: {
       title: 'RemoveFromQueue',
       text: 'RemoveFromQueue',
-      tag: <RemoveFromQueue />,
+      tag: (size: string) => <RemoveFromQueue fontSize={size} />,
       ligature: 'remove_from_queue',
       description: 'import { RemoveFromQueue } from "@epo/epods-svg-icons/lib/Icons/RemoveFromQueue"',
     },
@@ -4704,7 +4704,7 @@ export const data = [
     data: {
       title: 'RemoveCircleOutline',
       text: 'RemoveCircleOutline',
-      tag: <RemoveCircleOutline />,
+      tag: (size: string) => <RemoveCircleOutline fontSize={size} />,
       ligature: 'remove_circle_outline',
       description: 'import { RemoveCircleOutline } from "@epo/epods-svg-icons/lib/Icons/RemoveCircleOutline"',
     },
@@ -4713,7 +4713,7 @@ export const data = [
     data: {
       title: 'RemoveCircle',
       text: 'RemoveCircle',
-      tag: <RemoveCircle />,
+      tag: (size: string) => <RemoveCircle fontSize={size} />,
       ligature: 'remove_circle',
       description: 'import { RemoveCircle } from "@epo/epods-svg-icons/lib/Icons/RemoveCircle"',
     },
@@ -4722,7 +4722,7 @@ export const data = [
     data: {
       title: 'Remove',
       text: 'Remove',
-      tag: <Remove />,
+      tag: (size: string) => <Remove fontSize={size} />,
       ligature: 'remove',
       description: 'import { Remove } from "@epo/epods-svg-icons/lib/Icons/Remove"',
     },
@@ -4731,7 +4731,7 @@ export const data = [
     data: {
       title: 'Refund',
       text: 'Refund',
-      tag: <Refund />,
+      tag: (size: string) => <Refund fontSize={size} />,
       ligature: 'refund',
       description: 'import { Refund } from "@epo/epods-svg-icons/lib/Icons/Refund"',
     },
@@ -4740,7 +4740,7 @@ export const data = [
     data: {
       title: 'Refresh',
       text: 'Refresh',
-      tag: <Refresh />,
+      tag: (size: string) => <Refresh fontSize={size} />,
       ligature: 'refresh',
       description: 'import { Refresh } from "@epo/epods-svg-icons/lib/Icons/Refresh"',
     },
@@ -4749,7 +4749,7 @@ export const data = [
     data: {
       title: 'Redo',
       text: 'Redo',
-      tag: <Redo />,
+      tag: (size: string) => <Redo fontSize={size} />,
       ligature: 'redo',
       description: 'import { Redo } from "@epo/epods-svg-icons/lib/Icons/Redo"',
     },
@@ -4758,7 +4758,7 @@ export const data = [
     data: {
       title: 'Redeem',
       text: 'Redeem',
-      tag: <Redeem />,
+      tag: (size: string) => <Redeem fontSize={size} />,
       ligature: 'redeem',
       description: 'import { Redeem } from "@epo/epods-svg-icons/lib/Icons/Redeem"',
     },
@@ -4767,7 +4767,7 @@ export const data = [
     data: {
       title: 'RecordVoiceOver',
       text: 'RecordVoiceOver',
-      tag: <RecordVoiceOver />,
+      tag: (size: string) => <RecordVoiceOver fontSize={size} />,
       ligature: 'record_voice_over',
       description: 'import { RecordVoiceOver } from "@epo/epods-svg-icons/lib/Icons/RecordVoiceOver"',
     },
@@ -4776,7 +4776,7 @@ export const data = [
     data: {
       title: 'Record',
       text: 'Record',
-      tag: <Record />,
+      tag: (size: string) => <Record fontSize={size} />,
       ligature: 'record',
       description: 'import { Record } from "@epo/epods-svg-icons/lib/Icons/Record"',
     },
@@ -4785,7 +4785,7 @@ export const data = [
     data: {
       title: 'ReclatoolLogo',
       text: 'ReclatoolLogo',
-      tag: <ReclatoolLogo />,
+      tag: (size: string) => <ReclatoolLogo fontSize={size} />,
       ligature: 'reclatool_logo',
       description: 'import { ReclatoolLogo } from "@epo/epods-svg-icons/lib/Icons/ReclatoolLogo"',
     },
@@ -4794,7 +4794,7 @@ export const data = [
     data: {
       title: 'Reclatool',
       text: 'Reclatool',
-      tag: <Reclatool />,
+      tag: (size: string) => <Reclatool fontSize={size} />,
       ligature: 'reclatool_logo',
       description: 'import { Reclatool } from "@epo/epods-svg-icons/lib/Icons/Reclatool"',
     },
@@ -4803,7 +4803,7 @@ export const data = [
     data: {
       title: 'Recla',
       text: 'Recla',
-      tag: <Recla />,
+      tag: (size: string) => <Recla fontSize={size} />,
       ligature: 'reclatool_logo',
       description: 'import { Recla } from "@epo/epods-svg-icons/lib/Icons/Recla"',
     },
@@ -4812,7 +4812,7 @@ export const data = [
     data: {
       title: 'RecentActors',
       text: 'RecentActors',
-      tag: <RecentActors />,
+      tag: (size: string) => <RecentActors fontSize={size} />,
       ligature: 'recent_actors',
       description: 'import { RecentActors } from "@epo/epods-svg-icons/lib/Icons/RecentActors"',
     },
@@ -4821,7 +4821,7 @@ export const data = [
     data: {
       title: 'Receipt',
       text: 'Receipt',
-      tag: <Receipt />,
+      tag: (size: string) => <Receipt fontSize={size} />,
       ligature: 'receipt',
       description: 'import { Receipt } from "@epo/epods-svg-icons/lib/Icons/Receipt"',
     },
@@ -4830,7 +4830,7 @@ export const data = [
     data: {
       title: 'RateReview',
       text: 'RateReview',
-      tag: <RateReview />,
+      tag: (size: string) => <RateReview fontSize={size} />,
       ligature: 'rate_review',
       description: 'import { RateReview } from "@epo/epods-svg-icons/lib/Icons/RateReview"',
     },
@@ -4839,7 +4839,7 @@ export const data = [
     data: {
       title: 'RadioButtonUnchecked',
       text: 'RadioButtonUnchecked',
-      tag: <RadioButtonUnchecked />,
+      tag: (size: string) => <RadioButtonUnchecked fontSize={size} />,
       ligature: 'radio_button_unchecked',
       description: 'import { RadioButtonUnchecked } from "@epo/epods-svg-icons/lib/Icons/RadioButtonUnchecked"',
     },
@@ -4848,7 +4848,7 @@ export const data = [
     data: {
       title: 'RadioButtonChecked',
       text: 'RadioButtonChecked',
-      tag: <RadioButtonChecked />,
+      tag: (size: string) => <RadioButtonChecked fontSize={size} />,
       ligature: 'radio_button_checked',
       description: 'import { RadioButtonChecked } from "@epo/epods-svg-icons/lib/Icons/RadioButtonChecked"',
     },
@@ -4857,7 +4857,7 @@ export const data = [
     data: {
       title: 'Radio',
       text: 'Radio',
-      tag: <Radio />,
+      tag: (size: string) => <Radio fontSize={size} />,
       ligature: 'radio',
       description: 'import { Radio } from "@epo/epods-svg-icons/lib/Icons/Radio"',
     },
@@ -4866,7 +4866,7 @@ export const data = [
     data: {
       title: 'QueuePlayNext',
       text: 'QueuePlayNext',
-      tag: <QueuePlayNext />,
+      tag: (size: string) => <QueuePlayNext fontSize={size} />,
       ligature: 'queue_play_next',
       description: 'import { QueuePlayNext } from "@epo/epods-svg-icons/lib/Icons/QueuePlayNext"',
     },
@@ -4875,7 +4875,7 @@ export const data = [
     data: {
       title: 'QueueMusic',
       text: 'QueueMusic',
-      tag: <QueueMusic />,
+      tag: (size: string) => <QueueMusic fontSize={size} />,
       ligature: 'queue_music',
       description: 'import { QueueMusic } from "@epo/epods-svg-icons/lib/Icons/QueueMusic"',
     },
@@ -4884,7 +4884,7 @@ export const data = [
     data: {
       title: 'Queue',
       text: 'Queue',
-      tag: <Queue />,
+      tag: (size: string) => <Queue fontSize={size} />,
       ligature: 'queue',
       description: 'import { Queue } from "@epo/epods-svg-icons/lib/Icons/Queue"',
     },
@@ -4893,7 +4893,7 @@ export const data = [
     data: {
       title: 'QuestionAnswer',
       text: 'QuestionAnswer',
-      tag: <QuestionAnswer />,
+      tag: (size: string) => <QuestionAnswer fontSize={size} />,
       ligature: 'question_answer',
       description: 'import { QuestionAnswer } from "@epo/epods-svg-icons/lib/Icons/QuestionAnswer"',
     },
@@ -4902,7 +4902,7 @@ export const data = [
     data: {
       title: 'Publish',
       text: 'Publish',
-      tag: <Publish />,
+      tag: (size: string) => <Publish fontSize={size} />,
       ligature: 'publish',
       description: 'import { Publish } from "@epo/epods-svg-icons/lib/Icons/Publish"',
     },
@@ -4911,7 +4911,7 @@ export const data = [
     data: {
       title: 'Public',
       text: 'Public',
-      tag: <Public />,
+      tag: (size: string) => <Public fontSize={size} />,
       ligature: 'public',
       description: 'import { Public } from "@epo/epods-svg-icons/lib/Icons/Public"',
     },
@@ -4920,7 +4920,7 @@ export const data = [
     data: {
       title: 'Psychology',
       text: 'Psychology',
-      tag: <Psychology />,
+      tag: (size: string) => <Psychology fontSize={size} />,
       ligature: 'psychology',
       description: 'import { Psychology } from "@epo/epods-svg-icons/lib/Icons/Psychology"',
     },
@@ -4929,7 +4929,7 @@ export const data = [
     data: {
       title: 'ProcedureHelp',
       text: 'ProcedureHelp',
-      tag: <ProcedureHelp />,
+      tag: (size: string) => <ProcedureHelp fontSize={size} />,
       ligature: 'procedure_help',
       description: 'import { ProcedureHelp } from "@epo/epods-svg-icons/lib/Icons/ProcedureHelp"',
     },
@@ -4938,7 +4938,7 @@ export const data = [
     data: {
       title: 'PrivateDoc',
       text: 'PrivateDoc',
-      tag: <PrivateDoc />,
+      tag: (size: string) => <PrivateDoc fontSize={size} />,
       ligature: 'private_doc',
       description: 'import { PrivateDoc } from "@epo/epods-svg-icons/lib/Icons/PrivateDoc"',
     },
@@ -4947,7 +4947,7 @@ export const data = [
     data: {
       title: 'PriorityHigh',
       text: 'PriorityHigh',
-      tag: <PriorityHigh />,
+      tag: (size: string) => <PriorityHigh fontSize={size} />,
       ligature: 'priority_high',
       description: 'import { PriorityHigh } from "@epo/epods-svg-icons/lib/Icons/PriorityHigh"',
     },
@@ -4956,7 +4956,7 @@ export const data = [
     data: {
       title: 'PriorArt',
       text: 'PriorArt',
-      tag: <PriorArt />,
+      tag: (size: string) => <PriorArt fontSize={size} />,
       ligature: 'prior_art',
       description: 'import { PriorArt } from "@epo/epods-svg-icons/lib/Icons/PriorArt"',
     },
@@ -4965,7 +4965,7 @@ export const data = [
     data: {
       title: 'Print',
       text: 'Print',
-      tag: <Print />,
+      tag: (size: string) => <Print fontSize={size} />,
       ligature: 'print',
       description: 'import { Print } from "@epo/epods-svg-icons/lib/Icons/Print"',
     },
@@ -4974,7 +4974,7 @@ export const data = [
     data: {
       title: 'PresentToAll',
       text: 'PresentToAll',
-      tag: <PresentToAll />,
+      tag: (size: string) => <PresentToAll fontSize={size} />,
       ligature: 'present_to_all',
       description: 'import { PresentToAll } from "@epo/epods-svg-icons/lib/Icons/PresentToAll"',
     },
@@ -4983,7 +4983,7 @@ export const data = [
     data: {
       title: 'PregnantWoman',
       text: 'PregnantWoman',
-      tag: <PregnantWoman />,
+      tag: (size: string) => <PregnantWoman fontSize={size} />,
       ligature: 'pregnant_woman',
       description: 'import { PregnantWoman } from "@epo/epods-svg-icons/lib/Icons/PregnantWoman"',
     },
@@ -4992,7 +4992,7 @@ export const data = [
     data: {
       title: 'PreclatoolLogo',
       text: 'PreclatoolLogo',
-      tag: <PreclatoolLogo />,
+      tag: (size: string) => <PreclatoolLogo fontSize={size} />,
       ligature: 'preclatool_logo',
       description: 'import { PreclatoolLogo } from "@epo/epods-svg-icons/lib/Icons/PreclatoolLogo"',
     },
@@ -5001,7 +5001,7 @@ export const data = [
     data: {
       title: 'Preclatool',
       text: 'Preclatool',
-      tag: <Preclatool />,
+      tag: (size: string) => <Preclatool fontSize={size} />,
       ligature: 'preclatool_logo',
       description: 'import { Preclatool } from "@epo/epods-svg-icons/lib/Icons/Preclatool"',
     },
@@ -5010,7 +5010,7 @@ export const data = [
     data: {
       title: 'Precla',
       text: 'Precla',
-      tag: <Precla />,
+      tag: (size: string) => <Precla fontSize={size} />,
       ligature: 'preclatool_logo',
       description: 'import { Precla } from "@epo/epods-svg-icons/lib/Icons/Precla"',
     },
@@ -5019,7 +5019,7 @@ export const data = [
     data: {
       title: 'PreSearch',
       text: 'PreSearch',
-      tag: <PreSearch />,
+      tag: (size: string) => <PreSearch fontSize={size} />,
       ligature: 'pre-search',
       description: 'import { PreSearch } from "@epo/epods-svg-icons/lib/Icons/PreSearch"',
     },
@@ -5028,7 +5028,7 @@ export const data = [
     data: {
       title: 'PowerpointDoc',
       text: 'PowerpointDoc',
-      tag: <PowerpointDoc />,
+      tag: (size: string) => <PowerpointDoc fontSize={size} />,
       ligature: 'powerpoint_doc',
       description: 'import { PowerpointDoc } from "@epo/epods-svg-icons/lib/Icons/PowerpointDoc"',
     },
@@ -5037,7 +5037,7 @@ export const data = [
     data: {
       title: 'PowerSettingsNew',
       text: 'PowerSettingsNew',
-      tag: <PowerSettingsNew />,
+      tag: (size: string) => <PowerSettingsNew fontSize={size} />,
       ligature: 'power_settings_new',
       description: 'import { PowerSettingsNew } from "@epo/epods-svg-icons/lib/Icons/PowerSettingsNew"',
     },
@@ -5046,7 +5046,7 @@ export const data = [
     data: {
       title: 'PowerInput',
       text: 'PowerInput',
-      tag: <PowerInput />,
+      tag: (size: string) => <PowerInput fontSize={size} />,
       ligature: 'power_input',
       description: 'import { PowerInput } from "@epo/epods-svg-icons/lib/Icons/PowerInput"',
     },
@@ -5055,7 +5055,7 @@ export const data = [
     data: {
       title: 'Power',
       text: 'Power',
-      tag: <Power />,
+      tag: (size: string) => <Power fontSize={size} />,
       ligature: 'power',
       description: 'import { Power } from "@epo/epods-svg-icons/lib/Icons/Power"',
     },
@@ -5064,7 +5064,7 @@ export const data = [
     data: {
       title: 'PostAddOutline',
       text: 'PostAddOutline',
-      tag: <PostAddOutline />,
+      tag: (size: string) => <PostAddOutline fontSize={size} />,
       ligature: 'post_add_outline',
       description: 'import { PostAddOutline } from "@epo/epods-svg-icons/lib/Icons/PostAddOutline"',
     },
@@ -5073,7 +5073,7 @@ export const data = [
     data: {
       title: 'Portrait',
       text: 'Portrait',
-      tag: <Portrait />,
+      tag: (size: string) => <Portrait fontSize={size} />,
       ligature: 'portrait',
       description: 'import { Portrait } from "@epo/epods-svg-icons/lib/Icons/Portrait"',
     },
@@ -5082,7 +5082,7 @@ export const data = [
     data: {
       title: 'PortableWifiOff',
       text: 'PortableWifiOff',
-      tag: <PortableWifiOff />,
+      tag: (size: string) => <PortableWifiOff fontSize={size} />,
       ligature: 'portable_wifi_off',
       description: 'import { PortableWifiOff } from "@epo/epods-svg-icons/lib/Icons/PortableWifiOff"',
     },
@@ -5091,7 +5091,7 @@ export const data = [
     data: {
       title: 'Pool',
       text: 'Pool',
-      tag: <Pool />,
+      tag: (size: string) => <Pool fontSize={size} />,
       ligature: 'pool',
       description: 'import { Pool } from "@epo/epods-svg-icons/lib/Icons/Pool"',
     },
@@ -5100,7 +5100,7 @@ export const data = [
     data: {
       title: 'Polymer',
       text: 'Polymer',
-      tag: <Polymer />,
+      tag: (size: string) => <Polymer fontSize={size} />,
       ligature: 'polymer',
       description: 'import { Polymer } from "@epo/epods-svg-icons/lib/Icons/Polymer"',
     },
@@ -5109,7 +5109,7 @@ export const data = [
     data: {
       title: 'PollOutline',
       text: 'PollOutline',
-      tag: <PollOutline />,
+      tag: (size: string) => <PollOutline fontSize={size} />,
       ligature: 'poll_outline, assessment_outline, insert_chart_outline',
       description: 'import { PollOutline } from "@epo/epods-svg-icons/lib/Icons/PollOutline"',
     },
@@ -5118,7 +5118,7 @@ export const data = [
     data: {
       title: 'Poll',
       text: 'Poll',
-      tag: <Poll />,
+      tag: (size: string) => <Poll fontSize={size} />,
       ligature: 'poll',
       description: 'import { Poll } from "@epo/epods-svg-icons/lib/Icons/Poll"',
     },
@@ -5127,7 +5127,7 @@ export const data = [
     data: {
       title: 'Pointer',
       text: 'Pointer',
-      tag: <Pointer />,
+      tag: (size: string) => <Pointer fontSize={size} />,
       ligature: 'pointer',
       description: 'import { Pointer } from "@epo/epods-svg-icons/lib/Icons/Pointer"',
     },
@@ -5136,7 +5136,7 @@ export const data = [
     data: {
       title: 'PlusOne',
       text: 'PlusOne',
-      tag: <PlusOne />,
+      tag: (size: string) => <PlusOne fontSize={size} />,
       ligature: 'plus_one',
       description: 'import { PlusOne } from "@epo/epods-svg-icons/lib/Icons/PlusOne"',
     },
@@ -5145,7 +5145,7 @@ export const data = [
     data: {
       title: 'PlaylistPlay',
       text: 'PlaylistPlay',
-      tag: <PlaylistPlay />,
+      tag: (size: string) => <PlaylistPlay fontSize={size} />,
       ligature: 'playlist_play',
       description: 'import { PlaylistPlay } from "@epo/epods-svg-icons/lib/Icons/PlaylistPlay"',
     },
@@ -5154,7 +5154,7 @@ export const data = [
     data: {
       title: 'PlaylistAddCheck',
       text: 'PlaylistAddCheck',
-      tag: <PlaylistAddCheck />,
+      tag: (size: string) => <PlaylistAddCheck fontSize={size} />,
       ligature: 'playlist_add_check',
       description: 'import { PlaylistAddCheck } from "@epo/epods-svg-icons/lib/Icons/PlaylistAddCheck"',
     },
@@ -5163,7 +5163,7 @@ export const data = [
     data: {
       title: 'PlaylistAdd',
       text: 'PlaylistAdd',
-      tag: <PlaylistAdd />,
+      tag: (size: string) => <PlaylistAdd fontSize={size} />,
       ligature: 'playlist_add',
       description: 'import { PlaylistAdd } from "@epo/epods-svg-icons/lib/Icons/PlaylistAdd"',
     },
@@ -5172,7 +5172,7 @@ export const data = [
     data: {
       title: 'PlayForWork',
       text: 'PlayForWork',
-      tag: <PlayForWork />,
+      tag: (size: string) => <PlayForWork fontSize={size} />,
       ligature: 'play_for_work',
       description: 'import { PlayForWork } from "@epo/epods-svg-icons/lib/Icons/PlayForWork"',
     },
@@ -5181,7 +5181,7 @@ export const data = [
     data: {
       title: 'PlayCircleOutline',
       text: 'PlayCircleOutline',
-      tag: <PlayCircleOutline />,
+      tag: (size: string) => <PlayCircleOutline fontSize={size} />,
       ligature: 'play_circle_outline',
       description: 'import { PlayCircleOutline } from "@epo/epods-svg-icons/lib/Icons/PlayCircleOutline"',
     },
@@ -5190,7 +5190,7 @@ export const data = [
     data: {
       title: 'PlayCircleFilled',
       text: 'PlayCircleFilled',
-      tag: <PlayCircleFilled />,
+      tag: (size: string) => <PlayCircleFilled fontSize={size} />,
       ligature: 'play_circle_filled',
       description: 'import { PlayCircleFilled } from "@epo/epods-svg-icons/lib/Icons/PlayCircleFilled"',
     },
@@ -5199,7 +5199,7 @@ export const data = [
     data: {
       title: 'PlayArrow',
       text: 'PlayArrow',
-      tag: <PlayArrow />,
+      tag: (size: string) => <PlayArrow fontSize={size} />,
       ligature: 'play_arrow',
       description: 'import { PlayArrow } from "@epo/epods-svg-icons/lib/Icons/PlayArrow"',
     },
@@ -5208,7 +5208,7 @@ export const data = [
     data: {
       title: 'PlanningToolLogo',
       text: 'PlanningToolLogo',
-      tag: <PlanningToolLogo />,
+      tag: (size: string) => <PlanningToolLogo fontSize={size} />,
       ligature: 'planning_tool_logo',
       description: 'import { PlanningToolLogo } from "@epo/epods-svg-icons/lib/Icons/PlanningToolLogo"',
     },
@@ -5217,7 +5217,7 @@ export const data = [
     data: {
       title: 'PlanningTool',
       text: 'PlanningTool',
-      tag: <PlanningTool />,
+      tag: (size: string) => <PlanningTool fontSize={size} />,
       ligature: 'planning_tool_logo',
       description: 'import { PlanningTool } from "@epo/epods-svg-icons/lib/Icons/PlanningTool"',
     },
@@ -5226,7 +5226,7 @@ export const data = [
     data: {
       title: 'Place',
       text: 'Place',
-      tag: <Place />,
+      tag: (size: string) => <Place fontSize={size} />,
       ligature: 'room',
       description: 'import { Place } from "@epo/epods-svg-icons/lib/Icons/Place"',
     },
@@ -5235,7 +5235,7 @@ export const data = [
     data: {
       title: 'PinOutline',
       text: 'PinOutline',
-      tag: <PinOutline />,
+      tag: (size: string) => <PinOutline fontSize={size} />,
       ligature: 'pin_outline',
       description: 'import { PinOutline } from "@epo/epods-svg-icons/lib/Icons/PinOutline"',
     },
@@ -5244,7 +5244,7 @@ export const data = [
     data: {
       title: 'PinOffOutline',
       text: 'PinOffOutline',
-      tag: <PinOffOutline />,
+      tag: (size: string) => <PinOffOutline fontSize={size} />,
       ligature: 'pin_off_outline',
       description: 'import { PinOffOutline } from "@epo/epods-svg-icons/lib/Icons/PinOffOutline"',
     },
@@ -5253,7 +5253,7 @@ export const data = [
     data: {
       title: 'PinOff',
       text: 'PinOff',
-      tag: <PinOff />,
+      tag: (size: string) => <PinOff fontSize={size} />,
       ligature: 'pin_off',
       description: 'import { PinOff } from "@epo/epods-svg-icons/lib/Icons/PinOff"',
     },
@@ -5262,7 +5262,7 @@ export const data = [
     data: {
       title: 'PinDrop',
       text: 'PinDrop',
-      tag: <PinDrop />,
+      tag: (size: string) => <PinDrop fontSize={size} />,
       ligature: 'pin_drop',
       description: 'import { PinDrop } from "@epo/epods-svg-icons/lib/Icons/PinDrop"',
     },
@@ -5271,7 +5271,7 @@ export const data = [
     data: {
       title: 'Pin',
       text: 'Pin',
-      tag: <Pin />,
+      tag: (size: string) => <Pin fontSize={size} />,
       ligature: 'pin',
       description: 'import { Pin } from "@epo/epods-svg-icons/lib/Icons/Pin"',
     },
@@ -5280,7 +5280,7 @@ export const data = [
     data: {
       title: 'PieChartOutlined',
       text: 'PieChartOutlined',
-      tag: <PieChartOutlined />,
+      tag: (size: string) => <PieChartOutlined fontSize={size} />,
       ligature: 'pie_chart_outlined',
       description: 'import { PieChartOutlined } from "@epo/epods-svg-icons/lib/Icons/PieChartOutlined"',
     },
@@ -5289,7 +5289,7 @@ export const data = [
     data: {
       title: 'PieChart',
       text: 'PieChart',
-      tag: <PieChart />,
+      tag: (size: string) => <PieChart fontSize={size} />,
       ligature: 'pie_chart',
       description: 'import { PieChart } from "@epo/epods-svg-icons/lib/Icons/PieChart"',
     },
@@ -5298,7 +5298,7 @@ export const data = [
     data: {
       title: 'PictureInPictureAlt',
       text: 'PictureInPictureAlt',
-      tag: <PictureInPictureAlt />,
+      tag: (size: string) => <PictureInPictureAlt fontSize={size} />,
       ligature: 'picture_in_picture_alt',
       description: 'import { PictureInPictureAlt } from "@epo/epods-svg-icons/lib/Icons/PictureInPictureAlt"',
     },
@@ -5307,7 +5307,7 @@ export const data = [
     data: {
       title: 'PictureInPicture',
       text: 'PictureInPicture',
-      tag: <PictureInPicture />,
+      tag: (size: string) => <PictureInPicture fontSize={size} />,
       ligature: 'picture_in_picture',
       description: 'import { PictureInPicture } from "@epo/epods-svg-icons/lib/Icons/PictureInPicture"',
     },
@@ -5316,7 +5316,7 @@ export const data = [
     data: {
       title: 'PictureAsPdf',
       text: 'PictureAsPdf',
-      tag: <PictureAsPdf />,
+      tag: (size: string) => <PictureAsPdf fontSize={size} />,
       ligature: 'picture_as_pdf',
       description: 'import { PictureAsPdf } from "@epo/epods-svg-icons/lib/Icons/PictureAsPdf"',
     },
@@ -5325,7 +5325,7 @@ export const data = [
     data: {
       title: 'PhotoSizeSelectSmall',
       text: 'PhotoSizeSelectSmall',
-      tag: <PhotoSizeSelectSmall />,
+      tag: (size: string) => <PhotoSizeSelectSmall fontSize={size} />,
       ligature: 'photo_size_select_small',
       description: 'import { PhotoSizeSelectSmall } from "@epo/epods-svg-icons/lib/Icons/PhotoSizeSelectSmall"',
     },
@@ -5334,7 +5334,7 @@ export const data = [
     data: {
       title: 'PhotoSizeSelectLarge',
       text: 'PhotoSizeSelectLarge',
-      tag: <PhotoSizeSelectLarge />,
+      tag: (size: string) => <PhotoSizeSelectLarge fontSize={size} />,
       ligature: 'photo_size_select_large',
       description: 'import { PhotoSizeSelectLarge } from "@epo/epods-svg-icons/lib/Icons/PhotoSizeSelectLarge"',
     },
@@ -5343,7 +5343,7 @@ export const data = [
     data: {
       title: 'PhotoSizeSelectActual',
       text: 'PhotoSizeSelectActual',
-      tag: <PhotoSizeSelectActual />,
+      tag: (size: string) => <PhotoSizeSelectActual fontSize={size} />,
       ligature: 'photo_size_select_actual',
       description: 'import { PhotoSizeSelectActual } from "@epo/epods-svg-icons/lib/Icons/PhotoSizeSelectActual"',
     },
@@ -5352,7 +5352,7 @@ export const data = [
     data: {
       title: 'PhotoOutline',
       text: 'PhotoOutline',
-      tag: <PhotoOutline />,
+      tag: (size: string) => <PhotoOutline fontSize={size} />,
       ligature: 'image_outline, photo_outline',
       description: 'import { PhotoOutline } from "@epo/epods-svg-icons/lib/Icons/PhotoOutline"',
     },
@@ -5361,7 +5361,7 @@ export const data = [
     data: {
       title: 'PhotoLibrary',
       text: 'PhotoLibrary',
-      tag: <PhotoLibrary />,
+      tag: (size: string) => <PhotoLibrary fontSize={size} />,
       ligature: 'photo_library',
       description: 'import { PhotoLibrary } from "@epo/epods-svg-icons/lib/Icons/PhotoLibrary"',
     },
@@ -5370,7 +5370,7 @@ export const data = [
     data: {
       title: 'PhotoFilter',
       text: 'PhotoFilter',
-      tag: <PhotoFilter />,
+      tag: (size: string) => <PhotoFilter fontSize={size} />,
       ligature: 'photo_filter',
       description: 'import { PhotoFilter } from "@epo/epods-svg-icons/lib/Icons/PhotoFilter"',
     },
@@ -5379,7 +5379,7 @@ export const data = [
     data: {
       title: 'PhotoCamera',
       text: 'PhotoCamera',
-      tag: <PhotoCamera />,
+      tag: (size: string) => <PhotoCamera fontSize={size} />,
       ligature: 'photo_camera',
       description: 'import { PhotoCamera } from "@epo/epods-svg-icons/lib/Icons/PhotoCamera"',
     },
@@ -5388,7 +5388,7 @@ export const data = [
     data: {
       title: 'PhotoAlbum',
       text: 'PhotoAlbum',
-      tag: <PhotoAlbum />,
+      tag: (size: string) => <PhotoAlbum fontSize={size} />,
       ligature: 'photo_album',
       description: 'import { PhotoAlbum } from "@epo/epods-svg-icons/lib/Icons/PhotoAlbum"',
     },
@@ -5397,7 +5397,7 @@ export const data = [
     data: {
       title: 'Photo',
       text: 'Photo',
-      tag: <Photo />,
+      tag: (size: string) => <Photo fontSize={size} />,
       ligature: 'photo, image1, figures',
       description: 'import { Photo } from "@epo/epods-svg-icons/lib/Icons/Photo"',
     },
@@ -5406,7 +5406,7 @@ export const data = [
     data: {
       title: 'PhonelinkSetup',
       text: 'PhonelinkSetup',
-      tag: <PhonelinkSetup />,
+      tag: (size: string) => <PhonelinkSetup fontSize={size} />,
       ligature: 'phonelink_setup',
       description: 'import { PhonelinkSetup } from "@epo/epods-svg-icons/lib/Icons/PhonelinkSetup"',
     },
@@ -5415,7 +5415,7 @@ export const data = [
     data: {
       title: 'PhonelinkRing',
       text: 'PhonelinkRing',
-      tag: <PhonelinkRing />,
+      tag: (size: string) => <PhonelinkRing fontSize={size} />,
       ligature: 'phonelink_ring',
       description: 'import { PhonelinkRing } from "@epo/epods-svg-icons/lib/Icons/PhonelinkRing"',
     },
@@ -5424,7 +5424,7 @@ export const data = [
     data: {
       title: 'PhonelinkOff',
       text: 'PhonelinkOff',
-      tag: <PhonelinkOff />,
+      tag: (size: string) => <PhonelinkOff fontSize={size} />,
       ligature: 'phonelink_off',
       description: 'import { PhonelinkOff } from "@epo/epods-svg-icons/lib/Icons/PhonelinkOff"',
     },
@@ -5433,7 +5433,7 @@ export const data = [
     data: {
       title: 'PhonelinkLock',
       text: 'PhonelinkLock',
-      tag: <PhonelinkLock />,
+      tag: (size: string) => <PhonelinkLock fontSize={size} />,
       ligature: 'phonelink_lock',
       description: 'import { PhonelinkLock } from "@epo/epods-svg-icons/lib/Icons/PhonelinkLock"',
     },
@@ -5442,7 +5442,7 @@ export const data = [
     data: {
       title: 'PhonelinkErase',
       text: 'PhonelinkErase',
-      tag: <PhonelinkErase />,
+      tag: (size: string) => <PhonelinkErase fontSize={size} />,
       ligature: 'phonelink_erase',
       description: 'import { PhonelinkErase } from "@epo/epods-svg-icons/lib/Icons/PhonelinkErase"',
     },
@@ -5451,7 +5451,7 @@ export const data = [
     data: {
       title: 'Phonelink',
       text: 'Phonelink',
-      tag: <Phonelink />,
+      tag: (size: string) => <Phonelink fontSize={size} />,
       ligature: 'phonelink',
       description: 'import { Phonelink } from "@epo/epods-svg-icons/lib/Icons/Phonelink"',
     },
@@ -5460,7 +5460,7 @@ export const data = [
     data: {
       title: 'PhonePaused',
       text: 'PhonePaused',
-      tag: <PhonePaused />,
+      tag: (size: string) => <PhonePaused fontSize={size} />,
       ligature: 'phone_paused',
       description: 'import { PhonePaused } from "@epo/epods-svg-icons/lib/Icons/PhonePaused"',
     },
@@ -5469,7 +5469,7 @@ export const data = [
     data: {
       title: 'PhoneMissed',
       text: 'PhoneMissed',
-      tag: <PhoneMissed />,
+      tag: (size: string) => <PhoneMissed fontSize={size} />,
       ligature: 'phone_missed',
       description: 'import { PhoneMissed } from "@epo/epods-svg-icons/lib/Icons/PhoneMissed"',
     },
@@ -5478,7 +5478,7 @@ export const data = [
     data: {
       title: 'PhoneLog',
       text: 'PhoneLog',
-      tag: <PhoneLog />,
+      tag: (size: string) => <PhoneLog fontSize={size} />,
       ligature: 'phone_log',
       description: 'import { PhoneLog } from "@epo/epods-svg-icons/lib/Icons/PhoneLog"',
     },
@@ -5487,7 +5487,7 @@ export const data = [
     data: {
       title: 'PhoneLocked',
       text: 'PhoneLocked',
-      tag: <PhoneLocked />,
+      tag: (size: string) => <PhoneLocked fontSize={size} />,
       ligature: 'phone_locked',
       description: 'import { PhoneLocked } from "@epo/epods-svg-icons/lib/Icons/PhoneLocked"',
     },
@@ -5496,7 +5496,7 @@ export const data = [
     data: {
       title: 'PhoneIphone',
       text: 'PhoneIphone',
-      tag: <PhoneIphone />,
+      tag: (size: string) => <PhoneIphone fontSize={size} />,
       ligature: 'phone_iphone',
       description: 'import { PhoneIphone } from "@epo/epods-svg-icons/lib/Icons/PhoneIphone"',
     },
@@ -5505,7 +5505,7 @@ export const data = [
     data: {
       title: 'PhoneInTalk',
       text: 'PhoneInTalk',
-      tag: <PhoneInTalk />,
+      tag: (size: string) => <PhoneInTalk fontSize={size} />,
       ligature: 'phone_in_talk',
       description: 'import { PhoneInTalk } from "@epo/epods-svg-icons/lib/Icons/PhoneInTalk"',
     },
@@ -5514,7 +5514,7 @@ export const data = [
     data: {
       title: 'PhoneForwarded',
       text: 'PhoneForwarded',
-      tag: <PhoneForwarded />,
+      tag: (size: string) => <PhoneForwarded fontSize={size} />,
       ligature: 'phone_forwarded',
       description: 'import { PhoneForwarded } from "@epo/epods-svg-icons/lib/Icons/PhoneForwarded"',
     },
@@ -5523,7 +5523,7 @@ export const data = [
     data: {
       title: 'PhoneDial',
       text: 'PhoneDial',
-      tag: <PhoneDial />,
+      tag: (size: string) => <PhoneDial fontSize={size} />,
       ligature: 'phone_dial',
       description: 'import { PhoneDial } from "@epo/epods-svg-icons/lib/Icons/PhoneDial"',
     },
@@ -5532,7 +5532,7 @@ export const data = [
     data: {
       title: 'PhoneBluetoothSpeaker',
       text: 'PhoneBluetoothSpeaker',
-      tag: <PhoneBluetoothSpeaker />,
+      tag: (size: string) => <PhoneBluetoothSpeaker fontSize={size} />,
       ligature: 'phone_bluetooth_speaker',
       description: 'import { PhoneBluetoothSpeaker } from "@epo/epods-svg-icons/lib/Icons/PhoneBluetoothSpeaker"',
     },
@@ -5541,7 +5541,7 @@ export const data = [
     data: {
       title: 'PhoneAndroid',
       text: 'PhoneAndroid',
-      tag: <PhoneAndroid />,
+      tag: (size: string) => <PhoneAndroid fontSize={size} />,
       ligature: 'phone_android',
       description: 'import { PhoneAndroid } from "@epo/epods-svg-icons/lib/Icons/PhoneAndroid"',
     },
@@ -5550,7 +5550,7 @@ export const data = [
     data: {
       title: 'Phone',
       text: 'Phone',
-      tag: <Phone />,
+      tag: (size: string) => <Phone fontSize={size} />,
       ligature: 'phone',
       description: 'import { Phone } from "@epo/epods-svg-icons/lib/Icons/Phone"',
     },
@@ -5559,7 +5559,7 @@ export const data = [
     data: {
       title: 'Pets',
       text: 'Pets',
-      tag: <Pets />,
+      tag: (size: string) => <Pets fontSize={size} />,
       ligature: 'pets',
       description: 'import { Pets } from "@epo/epods-svg-icons/lib/Icons/Pets"',
     },
@@ -5568,7 +5568,7 @@ export const data = [
     data: {
       title: 'PersonalVideo',
       text: 'PersonalVideo',
-      tag: <PersonalVideo />,
+      tag: (size: string) => <PersonalVideo fontSize={size} />,
       ligature: 'personal_video',
       description: 'import { PersonalVideo } from "@epo/epods-svg-icons/lib/Icons/PersonalVideo"',
     },
@@ -5577,7 +5577,7 @@ export const data = [
     data: {
       title: 'PersonSearchOutline',
       text: 'PersonSearchOutline',
-      tag: <PersonSearchOutline />,
+      tag: (size: string) => <PersonSearchOutline fontSize={size} />,
       ligature: 'person_search_outline',
       description: 'import { PersonSearchOutline } from "@epo/epods-svg-icons/lib/Icons/PersonSearchOutline"',
     },
@@ -5586,7 +5586,7 @@ export const data = [
     data: {
       title: 'PersonSearch',
       text: 'PersonSearch',
-      tag: <PersonSearch />,
+      tag: (size: string) => <PersonSearch fontSize={size} />,
       ligature: 'person_search',
       description: 'import { PersonSearch } from "@epo/epods-svg-icons/lib/Icons/PersonSearch"',
     },
@@ -5595,7 +5595,7 @@ export const data = [
     data: {
       title: 'PersonPinCircle',
       text: 'PersonPinCircle',
-      tag: <PersonPinCircle />,
+      tag: (size: string) => <PersonPinCircle fontSize={size} />,
       ligature: 'person_pin_circle',
       description: 'import { PersonPinCircle } from "@epo/epods-svg-icons/lib/Icons/PersonPinCircle"',
     },
@@ -5604,7 +5604,7 @@ export const data = [
     data: {
       title: 'PersonPin',
       text: 'PersonPin',
-      tag: <PersonPin />,
+      tag: (size: string) => <PersonPin fontSize={size} />,
       ligature: 'person_pin',
       description: 'import { PersonPin } from "@epo/epods-svg-icons/lib/Icons/PersonPin"',
     },
@@ -5613,7 +5613,7 @@ export const data = [
     data: {
       title: 'PersonOutline',
       text: 'PersonOutline',
-      tag: <PersonOutline />,
+      tag: (size: string) => <PersonOutline fontSize={size} />,
       ligature: 'person_outline',
       description: 'import { PersonOutline } from "@epo/epods-svg-icons/lib/Icons/PersonOutline"',
     },
@@ -5622,7 +5622,7 @@ export const data = [
     data: {
       title: 'PersonAdd',
       text: 'PersonAdd',
-      tag: <PersonAdd />,
+      tag: (size: string) => <PersonAdd fontSize={size} />,
       ligature: 'person_add',
       description: 'import { PersonAdd } from "@epo/epods-svg-icons/lib/Icons/PersonAdd"',
     },
@@ -5631,7 +5631,7 @@ export const data = [
     data: {
       title: 'Person',
       text: 'Person',
-      tag: <Person />,
+      tag: (size: string) => <Person fontSize={size} />,
       ligature: 'person',
       description: 'import { Person } from "@epo/epods-svg-icons/lib/Icons/Person"',
     },
@@ -5640,7 +5640,7 @@ export const data = [
     data: {
       title: 'PermScanWifi',
       text: 'PermScanWifi',
-      tag: <PermScanWifi />,
+      tag: (size: string) => <PermScanWifi fontSize={size} />,
       ligature: 'perm_scan_wifi',
       description: 'import { PermScanWifi } from "@epo/epods-svg-icons/lib/Icons/PermScanWifi"',
     },
@@ -5649,7 +5649,7 @@ export const data = [
     data: {
       title: 'PermPhoneMsg',
       text: 'PermPhoneMsg',
-      tag: <PermPhoneMsg />,
+      tag: (size: string) => <PermPhoneMsg fontSize={size} />,
       ligature: 'perm_phone_msg',
       description: 'import { PermPhoneMsg } from "@epo/epods-svg-icons/lib/Icons/PermPhoneMsg"',
     },
@@ -5658,7 +5658,7 @@ export const data = [
     data: {
       title: 'PermMedia',
       text: 'PermMedia',
-      tag: <PermMedia />,
+      tag: (size: string) => <PermMedia fontSize={size} />,
       ligature: 'perm_media',
       description: 'import { PermMedia } from "@epo/epods-svg-icons/lib/Icons/PermMedia"',
     },
@@ -5667,7 +5667,7 @@ export const data = [
     data: {
       title: 'PermIdentity',
       text: 'PermIdentity',
-      tag: <PermIdentity />,
+      tag: (size: string) => <PermIdentity fontSize={size} />,
       ligature: 'person_outline',
       description: 'import { PermIdentity } from "@epo/epods-svg-icons/lib/Icons/PermIdentity"',
     },
@@ -5676,7 +5676,7 @@ export const data = [
     data: {
       title: 'PermDeviceInformation',
       text: 'PermDeviceInformation',
-      tag: <PermDeviceInformation />,
+      tag: (size: string) => <PermDeviceInformation fontSize={size} />,
       ligature: 'perm_device_information',
       description: 'import { PermDeviceInformation } from "@epo/epods-svg-icons/lib/Icons/PermDeviceInformation"',
     },
@@ -5685,7 +5685,7 @@ export const data = [
     data: {
       title: 'PermDataSetting',
       text: 'PermDataSetting',
-      tag: <PermDataSetting />,
+      tag: (size: string) => <PermDataSetting fontSize={size} />,
       ligature: 'perm_data_setting',
       description: 'import { PermDataSetting } from "@epo/epods-svg-icons/lib/Icons/PermDataSetting"',
     },
@@ -5694,7 +5694,7 @@ export const data = [
     data: {
       title: 'PermContactCalendar',
       text: 'PermContactCalendar',
-      tag: <PermContactCalendar />,
+      tag: (size: string) => <PermContactCalendar fontSize={size} />,
       ligature: 'perm_contact_calendar',
       description: 'import { PermContactCalendar } from "@epo/epods-svg-icons/lib/Icons/PermContactCalendar"',
     },
@@ -5703,7 +5703,7 @@ export const data = [
     data: {
       title: 'PermCameraMic',
       text: 'PermCameraMic',
-      tag: <PermCameraMic />,
+      tag: (size: string) => <PermCameraMic fontSize={size} />,
       ligature: 'perm_camera_mic',
       description: 'import { PermCameraMic } from "@epo/epods-svg-icons/lib/Icons/PermCameraMic"',
     },
@@ -5712,7 +5712,7 @@ export const data = [
     data: {
       title: 'PerformedActions',
       text: 'PerformedActions',
-      tag: <PerformedActions />,
+      tag: (size: string) => <PerformedActions fontSize={size} />,
       ligature: 'performed_actions',
       description: 'import { PerformedActions } from "@epo/epods-svg-icons/lib/Icons/PerformedActions"',
     },
@@ -5721,7 +5721,7 @@ export const data = [
     data: {
       title: 'PeopleOutline',
       text: 'PeopleOutline',
-      tag: <PeopleOutline />,
+      tag: (size: string) => <PeopleOutline fontSize={size} />,
       ligature: 'people_outline',
       description: 'import { PeopleOutline } from "@epo/epods-svg-icons/lib/Icons/PeopleOutline"',
     },
@@ -5730,7 +5730,7 @@ export const data = [
     data: {
       title: 'People',
       text: 'People',
-      tag: <People />,
+      tag: (size: string) => <People fontSize={size} />,
       ligature: 'people',
       description: 'import { People } from "@epo/epods-svg-icons/lib/Icons/People"',
     },
@@ -5739,7 +5739,7 @@ export const data = [
     data: {
       title: 'PendingActions',
       text: 'PendingActions',
-      tag: <PendingActions />,
+      tag: (size: string) => <PendingActions fontSize={size} />,
       ligature: 'pending_actions',
       description: 'import { PendingActions } from "@epo/epods-svg-icons/lib/Icons/PendingActions"',
     },
@@ -5748,7 +5748,7 @@ export const data = [
     data: {
       title: 'Pending',
       text: 'Pending',
-      tag: <Pending />,
+      tag: (size: string) => <Pending fontSize={size} />,
       ligature: 'pending',
       description: 'import { Pending } from "@epo/epods-svg-icons/lib/Icons/Pending"',
     },
@@ -5757,7 +5757,7 @@ export const data = [
     data: {
       title: 'PencilBoxMultiple',
       text: 'PencilBoxMultiple',
-      tag: <PencilBoxMultiple />,
+      tag: (size: string) => <PencilBoxMultiple fontSize={size} />,
       ligature: 'pencil_box_multiple',
       description: 'import { PencilBoxMultiple } from "@epo/epods-svg-icons/lib/Icons/PencilBoxMultiple"',
     },
@@ -5766,7 +5766,7 @@ export const data = [
     data: {
       title: 'Pen',
       text: 'Pen',
-      tag: <Pen />,
+      tag: (size: string) => <Pen fontSize={size} />,
       ligature: 'pen',
       description: 'import { Pen } from "@epo/epods-svg-icons/lib/Icons/Pen"',
     },
@@ -5775,7 +5775,7 @@ export const data = [
     data: {
       title: 'PdfDoc',
       text: 'PdfDoc',
-      tag: <PdfDoc />,
+      tag: (size: string) => <PdfDoc fontSize={size} />,
       ligature: 'pdf_doc',
       description: 'import { PdfDoc } from "@epo/epods-svg-icons/lib/Icons/PdfDoc"',
     },
@@ -5784,7 +5784,7 @@ export const data = [
     data: {
       title: 'Payment',
       text: 'Payment',
-      tag: <Payment />,
+      tag: (size: string) => <Payment fontSize={size} />,
       ligature: 'payment',
       description: 'import { Payment } from "@epo/epods-svg-icons/lib/Icons/Payment"',
     },
@@ -5793,7 +5793,7 @@ export const data = [
     data: {
       title: 'PauseCircleOutline',
       text: 'PauseCircleOutline',
-      tag: <PauseCircleOutline />,
+      tag: (size: string) => <PauseCircleOutline fontSize={size} />,
       ligature: 'pause_circle_outline',
       description: 'import { PauseCircleOutline } from "@epo/epods-svg-icons/lib/Icons/PauseCircleOutline"',
     },
@@ -5802,7 +5802,7 @@ export const data = [
     data: {
       title: 'PauseCircleFilled',
       text: 'PauseCircleFilled',
-      tag: <PauseCircleFilled />,
+      tag: (size: string) => <PauseCircleFilled fontSize={size} />,
       ligature: 'pause_circle_filled',
       description: 'import { PauseCircleFilled } from "@epo/epods-svg-icons/lib/Icons/PauseCircleFilled"',
     },
@@ -5811,7 +5811,7 @@ export const data = [
     data: {
       title: 'Pause',
       text: 'Pause',
-      tag: <Pause />,
+      tag: (size: string) => <Pause fontSize={size} />,
       ligature: 'pause',
       description: 'import { Pause } from "@epo/epods-svg-icons/lib/Icons/Pause"',
     },
@@ -5820,7 +5820,7 @@ export const data = [
     data: {
       title: 'Patlib',
       text: 'Patlib',
-      tag: <Patlib />,
+      tag: (size: string) => <Patlib fontSize={size} />,
       ligature: 'connect_without_contact, patlib',
       description: 'import { Patlib } from "@epo/epods-svg-icons/lib/Icons/Patlib"',
     },
@@ -5829,7 +5829,7 @@ export const data = [
     data: {
       title: 'Passport',
       text: 'Passport',
-      tag: <Passport />,
+      tag: (size: string) => <Passport fontSize={size} />,
       ligature: 'passport',
       description: 'import { Passport } from "@epo/epods-svg-icons/lib/Icons/Passport"',
     },
@@ -5838,7 +5838,7 @@ export const data = [
     data: {
       title: 'PartyMode',
       text: 'PartyMode',
-      tag: <PartyMode />,
+      tag: (size: string) => <PartyMode fontSize={size} />,
       ligature: 'party_mode',
       description: 'import { PartyMode } from "@epo/epods-svg-icons/lib/Icons/PartyMode"',
     },
@@ -5847,7 +5847,7 @@ export const data = [
     data: {
       title: 'PartialRefund',
       text: 'PartialRefund',
-      tag: <PartialRefund />,
+      tag: (size: string) => <PartialRefund fontSize={size} />,
       ligature: 'partial_refund',
       description: 'import { PartialRefund } from "@epo/epods-svg-icons/lib/Icons/PartialRefund"',
     },
@@ -5856,7 +5856,7 @@ export const data = [
     data: {
       title: 'PanoramaWideAngle',
       text: 'PanoramaWideAngle',
-      tag: <PanoramaWideAngle />,
+      tag: (size: string) => <PanoramaWideAngle fontSize={size} />,
       ligature: 'panorama_wide_angle',
       description: 'import { PanoramaWideAngle } from "@epo/epods-svg-icons/lib/Icons/PanoramaWideAngle"',
     },
@@ -5865,7 +5865,7 @@ export const data = [
     data: {
       title: 'PanoramaVertical',
       text: 'PanoramaVertical',
-      tag: <PanoramaVertical />,
+      tag: (size: string) => <PanoramaVertical fontSize={size} />,
       ligature: 'panorama_vertical',
       description: 'import { PanoramaVertical } from "@epo/epods-svg-icons/lib/Icons/PanoramaVertical"',
     },
@@ -5874,7 +5874,7 @@ export const data = [
     data: {
       title: 'PanoramaHorizontal',
       text: 'PanoramaHorizontal',
-      tag: <PanoramaHorizontal />,
+      tag: (size: string) => <PanoramaHorizontal fontSize={size} />,
       ligature: 'panorama_horizontal',
       description: 'import { PanoramaHorizontal } from "@epo/epods-svg-icons/lib/Icons/PanoramaHorizontal"',
     },
@@ -5883,7 +5883,7 @@ export const data = [
     data: {
       title: 'PanoramaFishEye',
       text: 'PanoramaFishEye',
-      tag: <PanoramaFishEye />,
+      tag: (size: string) => <PanoramaFishEye fontSize={size} />,
       ligature: 'radio_button_unchecked',
       description: 'import { PanoramaFishEye } from "@epo/epods-svg-icons/lib/Icons/PanoramaFishEye"',
     },
@@ -5892,7 +5892,7 @@ export const data = [
     data: {
       title: 'Panorama',
       text: 'Panorama',
-      tag: <Panorama />,
+      tag: (size: string) => <Panorama fontSize={size} />,
       ligature: 'panorama',
       description: 'import { Panorama } from "@epo/epods-svg-icons/lib/Icons/Panorama"',
     },
@@ -5901,7 +5901,7 @@ export const data = [
     data: {
       title: 'PanelView',
       text: 'PanelView',
-      tag: <PanelView />,
+      tag: (size: string) => <PanelView fontSize={size} />,
       ligature: 'flip',
       description: 'import { PanelView } from "@epo/epods-svg-icons/lib/Icons/PanelView"',
     },
@@ -5910,7 +5910,7 @@ export const data = [
     data: {
       title: 'PanelB',
       text: 'PanelB',
-      tag: <PanelB />,
+      tag: (size: string) => <PanelB fontSize={size} />,
       ligature: 'panel_2',
       description: 'import { PanelB } from "@epo/epods-svg-icons/lib/Icons/PanelB"',
     },
@@ -5919,7 +5919,7 @@ export const data = [
     data: {
       title: 'PanelA',
       text: 'PanelA',
-      tag: <PanelA />,
+      tag: (size: string) => <PanelA fontSize={size} />,
       ligature: 'panel_1',
       description: 'import { PanelA } from "@epo/epods-svg-icons/lib/Icons/PanelA"',
     },
@@ -5928,7 +5928,7 @@ export const data = [
     data: {
       title: 'PanTool',
       text: 'PanTool',
-      tag: <PanTool />,
+      tag: (size: string) => <PanTool fontSize={size} />,
       ligature: 'pan_tool',
       description: 'import { PanTool } from "@epo/epods-svg-icons/lib/Icons/PanTool"',
     },
@@ -5937,7 +5937,7 @@ export const data = [
     data: {
       title: 'Palette',
       text: 'Palette',
-      tag: <Palette />,
+      tag: (size: string) => <Palette fontSize={size} />,
       ligature: 'palette',
       description: 'import { Palette } from "@epo/epods-svg-icons/lib/Icons/Palette"',
     },
@@ -5946,7 +5946,7 @@ export const data = [
     data: {
       title: 'Pageview',
       text: 'Pageview',
-      tag: <Pageview />,
+      tag: (size: string) => <Pageview fontSize={size} />,
       ligature: 'pageview',
       description: 'import { Pageview } from "@epo/epods-svg-icons/lib/Icons/Pageview"',
     },
@@ -5955,7 +5955,7 @@ export const data = [
     data: {
       title: 'Pages',
       text: 'Pages',
-      tag: <Pages />,
+      tag: (size: string) => <Pages fontSize={size} />,
       ligature: 'pages',
       description: 'import { Pages } from "@epo/epods-svg-icons/lib/Icons/Pages"',
     },
@@ -5964,7 +5964,7 @@ export const data = [
     data: {
       title: 'PageBreak',
       text: 'PageBreak',
-      tag: <PageBreak />,
+      tag: (size: string) => <PageBreak fontSize={size} />,
       ligature: 'page_break',
       description: 'import { PageBreak } from "@epo/epods-svg-icons/lib/Icons/PageBreak"',
     },
@@ -5973,7 +5973,7 @@ export const data = [
     data: {
       title: 'OwnerLibrary',
       text: 'OwnerLibrary',
-      tag: <OwnerLibrary />,
+      tag: (size: string) => <OwnerLibrary fontSize={size} />,
       ligature: 'owner_library',
       description: 'import { OwnerLibrary } from "@epo/epods-svg-icons/lib/Icons/OwnerLibrary"',
     },
@@ -5982,7 +5982,7 @@ export const data = [
     data: {
       title: 'OutgoingArrow',
       text: 'OutgoingArrow',
-      tag: <OutgoingArrow />,
+      tag: (size: string) => <OutgoingArrow fontSize={size} />,
       ligature: 'outgoing_arrow',
       description: 'import { OutgoingArrow } from "@epo/epods-svg-icons/lib/Icons/OutgoingArrow"',
     },
@@ -5991,7 +5991,7 @@ export const data = [
     data: {
       title: 'OutTray',
       text: 'OutTray',
-      tag: <OutTray />,
+      tag: (size: string) => <OutTray fontSize={size} />,
       ligature: 'out_tray',
       description: 'import { OutTray } from "@epo/epods-svg-icons/lib/Icons/OutTray"',
     },
@@ -6000,7 +6000,7 @@ export const data = [
     data: {
       title: 'OriginalDoc',
       text: 'OriginalDoc',
-      tag: <OriginalDoc />,
+      tag: (size: string) => <OriginalDoc fontSize={size} />,
       ligature: 'original_doc',
       description: 'import { OriginalDoc } from "@epo/epods-svg-icons/lib/Icons/OriginalDoc"',
     },
@@ -6009,7 +6009,7 @@ export const data = [
     data: {
       title: 'OpusLogo',
       text: 'OpusLogo',
-      tag: <OpusLogo />,
+      tag: (size: string) => <OpusLogo fontSize={size} />,
       ligature: 'OPUS_logo',
       description: 'import { OpusLogo } from "@epo/epods-svg-icons/lib/Icons/OpusLogo"',
     },
@@ -6018,7 +6018,7 @@ export const data = [
     data: {
       title: 'Opus',
       text: 'Opus',
-      tag: <Opus />,
+      tag: (size: string) => <Opus fontSize={size} />,
       ligature: 'OPUS_logo',
       description: 'import { Opus } from "@epo/epods-svg-icons/lib/Icons/Opus"',
     },
@@ -6027,7 +6027,7 @@ export const data = [
     data: {
       title: 'OpstLogo',
       text: 'OpstLogo',
-      tag: <OpstLogo />,
+      tag: (size: string) => <OpstLogo fontSize={size} />,
       ligature: 'OPST_logo',
       description: 'import { OpstLogo } from "@epo/epods-svg-icons/lib/Icons/OpstLogo"',
     },
@@ -6036,7 +6036,7 @@ export const data = [
     data: {
       title: 'Opst',
       text: 'Opst',
-      tag: <Opst />,
+      tag: (size: string) => <Opst fontSize={size} />,
       ligature: 'OPST_logo',
       description: 'import { Opst } from "@epo/epods-svg-icons/lib/Icons/Opst"',
     },
@@ -6045,7 +6045,7 @@ export const data = [
     data: {
       title: 'Opposition',
       text: 'Opposition',
-      tag: <Opposition />,
+      tag: (size: string) => <Opposition fontSize={size} />,
       ligature: 'opposition',
       description: 'import { Opposition } from "@epo/epods-svg-icons/lib/Icons/Opposition"',
     },
@@ -6054,7 +6054,7 @@ export const data = [
     data: {
       title: 'OpenWith',
       text: 'OpenWith',
-      tag: <OpenWith />,
+      tag: (size: string) => <OpenWith fontSize={size} />,
       ligature: 'open_with',
       description: 'import { OpenWith } from "@epo/epods-svg-icons/lib/Icons/OpenWith"',
     },
@@ -6063,7 +6063,7 @@ export const data = [
     data: {
       title: 'OpenPanel',
       text: 'OpenPanel',
-      tag: <OpenPanel />,
+      tag: (size: string) => <OpenPanel fontSize={size} />,
       ligature: 'open_panel',
       description: 'import { OpenPanel } from "@epo/epods-svg-icons/lib/Icons/OpenPanel"',
     },
@@ -6072,7 +6072,7 @@ export const data = [
     data: {
       title: 'OpenInNew',
       text: 'OpenInNew',
-      tag: <OpenInNew />,
+      tag: (size: string) => <OpenInNew fontSize={size} />,
       ligature: 'open_in_new',
       description: 'import { OpenInNew } from "@epo/epods-svg-icons/lib/Icons/OpenInNew"',
     },
@@ -6081,7 +6081,7 @@ export const data = [
     data: {
       title: 'OpenInBrowser',
       text: 'OpenInBrowser',
-      tag: <OpenInBrowser />,
+      tag: (size: string) => <OpenInBrowser fontSize={size} />,
       ligature: 'open_in_browser',
       description: 'import { OpenInBrowser } from "@epo/epods-svg-icons/lib/Icons/OpenInBrowser"',
     },
@@ -6090,7 +6090,7 @@ export const data = [
     data: {
       title: 'OpenDossierOultine',
       text: 'OpenDossierOultine',
-      tag: <OpenDossierOultine />,
+      tag: (size: string) => <OpenDossierOultine fontSize={size} />,
       ligature: 'epo_dossier_outline',
       description: 'import { OpenDossierOultine } from "@epo/epods-svg-icons/lib/Icons/OpenDossierOultine"',
     },
@@ -6099,7 +6099,7 @@ export const data = [
     data: {
       title: 'OpenDossier',
       text: 'OpenDossier',
-      tag: <OpenDossier />,
+      tag: (size: string) => <OpenDossier fontSize={size} />,
       ligature: 'epo_dossier',
       description: 'import { OpenDossier } from "@epo/epods-svg-icons/lib/Icons/OpenDossier"',
     },
@@ -6108,7 +6108,7 @@ export const data = [
     data: {
       title: 'Opacity',
       text: 'Opacity',
-      tag: <Opacity />,
+      tag: (size: string) => <Opacity fontSize={size} />,
       ligature: 'opacity',
       description: 'import { Opacity } from "@epo/epods-svg-icons/lib/Icons/Opacity"',
     },
@@ -6117,7 +6117,7 @@ export const data = [
     data: {
       title: 'OndemandVideo',
       text: 'OndemandVideo',
-      tag: <OndemandVideo />,
+      tag: (size: string) => <OndemandVideo fontSize={size} />,
       ligature: 'ondemand_video',
       description: 'import { OndemandVideo } from "@epo/epods-svg-icons/lib/Icons/OndemandVideo"',
     },
@@ -6126,7 +6126,7 @@ export const data = [
     data: {
       title: 'OfflinePin',
       text: 'OfflinePin',
-      tag: <OfflinePin />,
+      tag: (size: string) => <OfflinePin fontSize={size} />,
       ligature: 'offline_pin',
       description: 'import { OfflinePin } from "@epo/epods-svg-icons/lib/Icons/OfflinePin"',
     },
@@ -6135,7 +6135,7 @@ export const data = [
     data: {
       title: 'OfficeBuildingOutline',
       text: 'OfficeBuildingOutline',
-      tag: <OfficeBuildingOutline />,
+      tag: (size: string) => <OfficeBuildingOutline fontSize={size} />,
       ligature: 'office_building_outline',
       description: 'import { OfficeBuildingOutline } from "@epo/epods-svg-icons/lib/Icons/OfficeBuildingOutline"',
     },
@@ -6144,7 +6144,7 @@ export const data = [
     data: {
       title: 'OfficeBuilding',
       text: 'OfficeBuilding',
-      tag: <OfficeBuilding />,
+      tag: (size: string) => <OfficeBuilding fontSize={size} />,
       ligature: 'office_building',
       description: 'import { OfficeBuilding } from "@epo/epods-svg-icons/lib/Icons/OfficeBuilding"',
     },
@@ -6153,7 +6153,7 @@ export const data = [
     data: {
       title: 'OcrOutline',
       text: 'OcrOutline',
-      tag: <OcrOutline />,
+      tag: (size: string) => <OcrOutline fontSize={size} />,
       ligature: 'document_scann_outline, ocr_outline',
       description: 'import { OcrOutline } from "@epo/epods-svg-icons/lib/Icons/OcrOutline"',
     },
@@ -6162,7 +6162,7 @@ export const data = [
     data: {
       title: 'Ocr',
       text: 'Ocr',
-      tag: <Ocr />,
+      tag: (size: string) => <Ocr fontSize={size} />,
       ligature: 'document_scann, ocr',
       description: 'import { Ocr } from "@epo/epods-svg-icons/lib/Icons/Ocr"',
     },
@@ -6171,7 +6171,7 @@ export const data = [
     data: {
       title: 'NotificationsPaused',
       text: 'NotificationsPaused',
-      tag: <NotificationsPaused />,
+      tag: (size: string) => <NotificationsPaused fontSize={size} />,
       ligature: 'notifications_paused',
       description: 'import { NotificationsPaused } from "@epo/epods-svg-icons/lib/Icons/NotificationsPaused"',
     },
@@ -6180,7 +6180,7 @@ export const data = [
     data: {
       title: 'NotificationsOff',
       text: 'NotificationsOff',
-      tag: <NotificationsOff />,
+      tag: (size: string) => <NotificationsOff fontSize={size} />,
       ligature: 'notifications_off',
       description: 'import { NotificationsOff } from "@epo/epods-svg-icons/lib/Icons/NotificationsOff"',
     },
@@ -6189,7 +6189,7 @@ export const data = [
     data: {
       title: 'NotificationsNone',
       text: 'NotificationsNone',
-      tag: <NotificationsNone />,
+      tag: (size: string) => <NotificationsNone fontSize={size} />,
       ligature: 'notifications_none',
       description: 'import { NotificationsNone } from "@epo/epods-svg-icons/lib/Icons/NotificationsNone"',
     },
@@ -6198,7 +6198,7 @@ export const data = [
     data: {
       title: 'NotificationsActive',
       text: 'NotificationsActive',
-      tag: <NotificationsActive />,
+      tag: (size: string) => <NotificationsActive fontSize={size} />,
       ligature: 'notifications_active',
       description: 'import { NotificationsActive } from "@epo/epods-svg-icons/lib/Icons/NotificationsActive"',
     },
@@ -6207,7 +6207,7 @@ export const data = [
     data: {
       title: 'Notifications',
       text: 'Notifications',
-      tag: <Notifications />,
+      tag: (size: string) => <Notifications fontSize={size} />,
       ligature: 'notifications',
       description: 'import { Notifications } from "@epo/epods-svg-icons/lib/Icons/Notifications"',
     },
@@ -6216,7 +6216,7 @@ export const data = [
     data: {
       title: 'NotesOutline',
       text: 'NotesOutline',
-      tag: <NotesOutline />,
+      tag: (size: string) => <NotesOutline fontSize={size} />,
       ligature: 'notes_outline',
       description: 'import { NotesOutline } from "@epo/epods-svg-icons/lib/Icons/NotesOutline"',
     },
@@ -6225,7 +6225,7 @@ export const data = [
     data: {
       title: 'NotesEditOutline',
       text: 'NotesEditOutline',
-      tag: <NotesEditOutline />,
+      tag: (size: string) => <NotesEditOutline fontSize={size} />,
       ligature: 'notes_edit_outline',
       description: 'import { NotesEditOutline } from "@epo/epods-svg-icons/lib/Icons/NotesEditOutline"',
     },
@@ -6234,7 +6234,7 @@ export const data = [
     data: {
       title: 'NotesEdit',
       text: 'NotesEdit',
-      tag: <NotesEdit />,
+      tag: (size: string) => <NotesEdit fontSize={size} />,
       ligature: 'notes_edit',
       description: 'import { NotesEdit } from "@epo/epods-svg-icons/lib/Icons/NotesEdit"',
     },
@@ -6243,7 +6243,7 @@ export const data = [
     data: {
       title: 'Notes',
       text: 'Notes',
-      tag: <Notes />,
+      tag: (size: string) => <Notes fontSize={size} />,
       ligature: 'notes',
       description: 'import { Notes } from "@epo/epods-svg-icons/lib/Icons/Notes"',
     },
@@ -6252,7 +6252,7 @@ export const data = [
     data: {
       title: 'NotebookMultiple',
       text: 'NotebookMultiple',
-      tag: <NotebookMultiple />,
+      tag: (size: string) => <NotebookMultiple fontSize={size} />,
       ligature: 'notebook_multiple',
       description: 'import { NotebookMultiple } from "@epo/epods-svg-icons/lib/Icons/NotebookMultiple"',
     },
@@ -6261,7 +6261,7 @@ export const data = [
     data: {
       title: 'NotebookEdit',
       text: 'NotebookEdit',
-      tag: <NotebookEdit />,
+      tag: (size: string) => <NotebookEdit fontSize={size} />,
       ligature: 'notebook_edit',
       description: 'import { NotebookEdit } from "@epo/epods-svg-icons/lib/Icons/NotebookEdit"',
     },
@@ -6270,7 +6270,7 @@ export const data = [
     data: {
       title: 'NoteAdd',
       text: 'NoteAdd',
-      tag: <NoteAdd />,
+      tag: (size: string) => <NoteAdd fontSize={size} />,
       ligature: 'note_add',
       description: 'import { NoteAdd } from "@epo/epods-svg-icons/lib/Icons/NoteAdd"',
     },
@@ -6279,7 +6279,7 @@ export const data = [
     data: {
       title: 'Note',
       text: 'Note',
-      tag: <Note />,
+      tag: (size: string) => <Note fontSize={size} />,
       ligature: 'note',
       description: 'import { Note } from "@epo/epods-svg-icons/lib/Icons/Note"',
     },
@@ -6288,7 +6288,7 @@ export const data = [
     data: {
       title: 'NotInterested',
       text: 'NotInterested',
-      tag: <NotInterested />,
+      tag: (size: string) => <NotInterested fontSize={size} />,
       ligature: 'not_interested',
       description: 'import { NotInterested } from "@epo/epods-svg-icons/lib/Icons/NotInterested"',
     },
@@ -6297,7 +6297,7 @@ export const data = [
     data: {
       title: 'NoSim',
       text: 'NoSim',
-      tag: <NoSim />,
+      tag: (size: string) => <NoSim fontSize={size} />,
       ligature: 'signal_cellular_no_sim',
       description: 'import { NoSim } from "@epo/epods-svg-icons/lib/Icons/NoSim"',
     },
@@ -6306,7 +6306,7 @@ export const data = [
     data: {
       title: 'NoRefund',
       text: 'NoRefund',
-      tag: <NoRefund />,
+      tag: (size: string) => <NoRefund fontSize={size} />,
       ligature: 'no_refund',
       description: 'import { NoRefund } from "@epo/epods-svg-icons/lib/Icons/NoRefund"',
     },
@@ -6315,7 +6315,7 @@ export const data = [
     data: {
       title: 'NoEncryption',
       text: 'NoEncryption',
-      tag: <NoEncryption />,
+      tag: (size: string) => <NoEncryption fontSize={size} />,
       ligature: 'no_encryption',
       description: 'import { NoEncryption } from "@epo/epods-svg-icons/lib/Icons/NoEncryption"',
     },
@@ -6324,7 +6324,7 @@ export const data = [
     data: {
       title: 'Nfc',
       text: 'Nfc',
-      tag: <Nfc />,
+      tag: (size: string) => <Nfc fontSize={size} />,
       ligature: 'nfc',
       description: 'import { Nfc } from "@epo/epods-svg-icons/lib/Icons/Nfc"',
     },
@@ -6333,7 +6333,7 @@ export const data = [
     data: {
       title: 'NextWeek',
       text: 'NextWeek',
-      tag: <NextWeek />,
+      tag: (size: string) => <NextWeek fontSize={size} />,
       ligature: 'next_week',
       description: 'import { NextWeek } from "@epo/epods-svg-icons/lib/Icons/NextWeek"',
     },
@@ -6342,7 +6342,7 @@ export const data = [
     data: {
       title: 'NewspaperVariantOutline',
       text: 'NewspaperVariantOutline',
-      tag: <NewspaperVariantOutline />,
+      tag: (size: string) => <NewspaperVariantOutline fontSize={size} />,
       ligature: 'newspaper_variant_outline',
       description: 'import { NewspaperVariantOutline } from "@epo/epods-svg-icons/lib/Icons/NewspaperVariantOutline"',
     },
@@ -6351,7 +6351,7 @@ export const data = [
     data: {
       title: 'NewspaperVariant',
       text: 'NewspaperVariant',
-      tag: <NewspaperVariant />,
+      tag: (size: string) => <NewspaperVariant fontSize={size} />,
       ligature: 'newspaper_variant',
       description: 'import { NewspaperVariant } from "@epo/epods-svg-icons/lib/Icons/NewspaperVariant"',
     },
@@ -6360,7 +6360,7 @@ export const data = [
     data: {
       title: 'NewReleases',
       text: 'NewReleases',
-      tag: <NewReleases />,
+      tag: (size: string) => <NewReleases fontSize={size} />,
       ligature: 'new_releases',
       description: 'import { NewReleases } from "@epo/epods-svg-icons/lib/Icons/NewReleases"',
     },
@@ -6369,7 +6369,7 @@ export const data = [
     data: {
       title: 'NewCommentOutline',
       text: 'NewCommentOutline',
-      tag: <NewCommentOutline />,
+      tag: (size: string) => <NewCommentOutline fontSize={size} />,
       ligature: 'new_comment_outline',
       description: 'import { NewCommentOutline } from "@epo/epods-svg-icons/lib/Icons/NewCommentOutline"',
     },
@@ -6378,7 +6378,7 @@ export const data = [
     data: {
       title: 'NewComment',
       text: 'NewComment',
-      tag: <NewComment />,
+      tag: (size: string) => <NewComment fontSize={size} />,
       ligature: 'new_comment',
       description: 'import { NewComment } from "@epo/epods-svg-icons/lib/Icons/NewComment"',
     },
@@ -6387,7 +6387,7 @@ export const data = [
     data: {
       title: 'NetworkWifi',
       text: 'NetworkWifi',
-      tag: <NetworkWifi />,
+      tag: (size: string) => <NetworkWifi fontSize={size} />,
       ligature: 'network_wifi',
       description: 'import { NetworkWifi } from "@epo/epods-svg-icons/lib/Icons/NetworkWifi"',
     },
@@ -6396,7 +6396,7 @@ export const data = [
     data: {
       title: 'NetworkLocked',
       text: 'NetworkLocked',
-      tag: <NetworkLocked />,
+      tag: (size: string) => <NetworkLocked fontSize={size} />,
       ligature: 'network_locked',
       description: 'import { NetworkLocked } from "@epo/epods-svg-icons/lib/Icons/NetworkLocked"',
     },
@@ -6405,7 +6405,7 @@ export const data = [
     data: {
       title: 'NetworkCheck',
       text: 'NetworkCheck',
-      tag: <NetworkCheck />,
+      tag: (size: string) => <NetworkCheck fontSize={size} />,
       ligature: 'network_check',
       description: 'import { NetworkCheck } from "@epo/epods-svg-icons/lib/Icons/NetworkCheck"',
     },
@@ -6414,7 +6414,7 @@ export const data = [
     data: {
       title: 'NetworkCell',
       text: 'NetworkCell',
-      tag: <NetworkCell />,
+      tag: (size: string) => <NetworkCell fontSize={size} />,
       ligature: 'network_cell',
       description: 'import { NetworkCell } from "@epo/epods-svg-icons/lib/Icons/NetworkCell"',
     },
@@ -6423,7 +6423,7 @@ export const data = [
     data: {
       title: 'Needle',
       text: 'Needle',
-      tag: <Needle />,
+      tag: (size: string) => <Needle fontSize={size} />,
       ligature: 'needle',
       description: 'import { Needle } from "@epo/epods-svg-icons/lib/Icons/Needle"',
     },
@@ -6432,7 +6432,7 @@ export const data = [
     data: {
       title: 'NearMe',
       text: 'NearMe',
-      tag: <NearMe />,
+      tag: (size: string) => <NearMe fontSize={size} />,
       ligature: 'near_me',
       description: 'import { NearMe } from "@epo/epods-svg-icons/lib/Icons/NearMe"',
     },
@@ -6441,7 +6441,7 @@ export const data = [
     data: {
       title: 'Navigation',
       text: 'Navigation',
-      tag: <Navigation />,
+      tag: (size: string) => <Navigation fontSize={size} />,
       ligature: 'navigation',
       description: 'import { Navigation } from "@epo/epods-svg-icons/lib/Icons/Navigation"',
     },
@@ -6450,7 +6450,7 @@ export const data = [
     data: {
       title: 'NavigateNext',
       text: 'NavigateNext',
-      tag: <NavigateNext />,
+      tag: (size: string) => <NavigateNext fontSize={size} />,
       ligature: 'navigate_next',
       description: 'import { NavigateNext } from "@epo/epods-svg-icons/lib/Icons/NavigateNext"',
     },
@@ -6459,7 +6459,7 @@ export const data = [
     data: {
       title: 'NavigateBefore',
       text: 'NavigateBefore',
-      tag: <NavigateBefore />,
+      tag: (size: string) => <NavigateBefore fontSize={size} />,
       ligature: 'navigate_before',
       description: 'import { NavigateBefore } from "@epo/epods-svg-icons/lib/Icons/NavigateBefore"',
     },
@@ -6468,7 +6468,7 @@ export const data = [
     data: {
       title: 'NaturePeople',
       text: 'NaturePeople',
-      tag: <NaturePeople />,
+      tag: (size: string) => <NaturePeople fontSize={size} />,
       ligature: 'nature_people',
       description: 'import { NaturePeople } from "@epo/epods-svg-icons/lib/Icons/NaturePeople"',
     },
@@ -6477,7 +6477,7 @@ export const data = [
     data: {
       title: 'Nature',
       text: 'Nature',
-      tag: <Nature />,
+      tag: (size: string) => <Nature fontSize={size} />,
       ligature: 'nature',
       description: 'import { Nature } from "@epo/epods-svg-icons/lib/Icons/Nature"',
     },
@@ -6486,7 +6486,7 @@ export const data = [
     data: {
       title: 'MyLocation',
       text: 'MyLocation',
-      tag: <MyLocation />,
+      tag: (size: string) => <MyLocation fontSize={size} />,
       ligature: 'my_location',
       description: 'import { MyLocation } from "@epo/epods-svg-icons/lib/Icons/MyLocation"',
     },
@@ -6495,7 +6495,7 @@ export const data = [
     data: {
       title: 'MyLibrary',
       text: 'MyLibrary',
-      tag: <MyLibrary />,
+      tag: (size: string) => <MyLibrary fontSize={size} />,
       ligature: 'my_library',
       description: 'import { MyLibrary } from "@epo/epods-svg-icons/lib/Icons/MyLibrary"',
     },
@@ -6504,7 +6504,7 @@ export const data = [
     data: {
       title: 'MyCalendar',
       text: 'MyCalendar',
-      tag: <MyCalendar />,
+      tag: (size: string) => <MyCalendar fontSize={size} />,
       ligature: 'my_calendar',
       description: 'import { MyCalendar } from "@epo/epods-svg-icons/lib/Icons/MyCalendar"',
     },
@@ -6513,7 +6513,7 @@ export const data = [
     data: {
       title: 'MusicVideo',
       text: 'MusicVideo',
-      tag: <MusicVideo />,
+      tag: (size: string) => <MusicVideo fontSize={size} />,
       ligature: 'music_video',
       description: 'import { MusicVideo } from "@epo/epods-svg-icons/lib/Icons/MusicVideo"',
     },
@@ -6522,7 +6522,7 @@ export const data = [
     data: {
       title: 'MusicNote',
       text: 'MusicNote',
-      tag: <MusicNote />,
+      tag: (size: string) => <MusicNote fontSize={size} />,
       ligature: 'music_note',
       description: 'import { MusicNote } from "@epo/epods-svg-icons/lib/Icons/MusicNote"',
     },
@@ -6531,7 +6531,7 @@ export const data = [
     data: {
       title: 'MultilineChart',
       text: 'MultilineChart',
-      tag: <MultilineChart />,
+      tag: (size: string) => <MultilineChart fontSize={size} />,
       ligature: 'multiline_chart',
       description: 'import { MultilineChart } from "@epo/epods-svg-icons/lib/Icons/MultilineChart"',
     },
@@ -6540,7 +6540,7 @@ export const data = [
     data: {
       title: 'MovieFilter',
       text: 'MovieFilter',
-      tag: <MovieFilter />,
+      tag: (size: string) => <MovieFilter fontSize={size} />,
       ligature: 'movie_filter',
       description: 'import { MovieFilter } from "@epo/epods-svg-icons/lib/Icons/MovieFilter"',
     },
@@ -6549,7 +6549,7 @@ export const data = [
     data: {
       title: 'MovieCreation',
       text: 'MovieCreation',
-      tag: <MovieCreation />,
+      tag: (size: string) => <MovieCreation fontSize={size} />,
       ligature: 'movie_creation',
       description: 'import { MovieCreation } from "@epo/epods-svg-icons/lib/Icons/MovieCreation"',
     },
@@ -6558,7 +6558,7 @@ export const data = [
     data: {
       title: 'Movie',
       text: 'Movie',
-      tag: <Movie />,
+      tag: (size: string) => <Movie fontSize={size} />,
       ligature: 'movie_creation',
       description: 'import { Movie } from "@epo/epods-svg-icons/lib/Icons/Movie"',
     },
@@ -6567,7 +6567,7 @@ export const data = [
     data: {
       title: 'MoveToInbox',
       text: 'MoveToInbox',
-      tag: <MoveToInbox />,
+      tag: (size: string) => <MoveToInbox fontSize={size} />,
       ligature: 'move_to_inbox',
       description: 'import { MoveToInbox } from "@epo/epods-svg-icons/lib/Icons/MoveToInbox"',
     },
@@ -6576,7 +6576,7 @@ export const data = [
     data: {
       title: 'Mouse',
       text: 'Mouse',
-      tag: <Mouse />,
+      tag: (size: string) => <Mouse fontSize={size} />,
       ligature: 'mouse',
       description: 'import { Mouse } from "@epo/epods-svg-icons/lib/Icons/Mouse"',
     },
@@ -6585,7 +6585,7 @@ export const data = [
     data: {
       title: 'Motorcycle',
       text: 'Motorcycle',
-      tag: <Motorcycle />,
+      tag: (size: string) => <Motorcycle fontSize={size} />,
       ligature: 'motorcycle',
       description: 'import { Motorcycle } from "@epo/epods-svg-icons/lib/Icons/Motorcycle"',
     },
@@ -6594,7 +6594,7 @@ export const data = [
     data: {
       title: 'MotherNurse',
       text: 'MotherNurse',
-      tag: <MotherNurse />,
+      tag: (size: string) => <MotherNurse fontSize={size} />,
       ligature: 'mother_nurse',
       description: 'import { MotherNurse } from "@epo/epods-svg-icons/lib/Icons/MotherNurse"',
     },
@@ -6603,7 +6603,7 @@ export const data = [
     data: {
       title: 'MosaicB',
       text: 'MosaicB',
-      tag: <MosaicB />,
+      tag: (size: string) => <MosaicB fontSize={size} />,
       ligature: 'mosaic_2',
       description: 'import { MosaicB } from "@epo/epods-svg-icons/lib/Icons/MosaicB"',
     },
@@ -6612,7 +6612,7 @@ export const data = [
     data: {
       title: 'MosaicA',
       text: 'MosaicA',
-      tag: <MosaicA />,
+      tag: (size: string) => <MosaicA fontSize={size} />,
       ligature: 'mosaic_1',
       description: 'import { MosaicA } from "@epo/epods-svg-icons/lib/Icons/MosaicA"',
     },
@@ -6621,7 +6621,7 @@ export const data = [
     data: {
       title: 'MoreVert',
       text: 'MoreVert',
-      tag: <MoreVert />,
+      tag: (size: string) => <MoreVert fontSize={size} />,
       ligature: 'more_vert',
       description: 'import { MoreVert } from "@epo/epods-svg-icons/lib/Icons/MoreVert"',
     },
@@ -6630,7 +6630,7 @@ export const data = [
     data: {
       title: 'MoreHoriz',
       text: 'MoreHoriz',
-      tag: <MoreHoriz />,
+      tag: (size: string) => <MoreHoriz fontSize={size} />,
       ligature: 'more_horiz',
       description: 'import { MoreHoriz } from "@epo/epods-svg-icons/lib/Icons/MoreHoriz"',
     },
@@ -6639,7 +6639,7 @@ export const data = [
     data: {
       title: 'More',
       text: 'More',
-      tag: <More />,
+      tag: (size: string) => <More fontSize={size} />,
       ligature: 'more',
       description: 'import { More } from "@epo/epods-svg-icons/lib/Icons/More"',
     },
@@ -6648,7 +6648,7 @@ export const data = [
     data: {
       title: 'MoodBad',
       text: 'MoodBad',
-      tag: <MoodBad />,
+      tag: (size: string) => <MoodBad fontSize={size} />,
       ligature: 'mood_bad',
       description: 'import { MoodBad } from "@epo/epods-svg-icons/lib/Icons/MoodBad"',
     },
@@ -6657,7 +6657,7 @@ export const data = [
     data: {
       title: 'Mood',
       text: 'Mood',
-      tag: <Mood />,
+      tag: (size: string) => <Mood fontSize={size} />,
       ligature: 'tag_faces',
       description: 'import { Mood } from "@epo/epods-svg-icons/lib/Icons/Mood"',
     },
@@ -6666,7 +6666,7 @@ export const data = [
     data: {
       title: 'MonochromePhotos',
       text: 'MonochromePhotos',
-      tag: <MonochromePhotos />,
+      tag: (size: string) => <MonochromePhotos fontSize={size} />,
       ligature: 'monochrome_photos',
       description: 'import { MonochromePhotos } from "@epo/epods-svg-icons/lib/Icons/MonochromePhotos"',
     },
@@ -6675,7 +6675,7 @@ export const data = [
     data: {
       title: 'MonitorShimmer',
       text: 'MonitorShimmer',
-      tag: <MonitorShimmer />,
+      tag: (size: string) => <MonitorShimmer fontSize={size} />,
       ligature: 'monitor_shimmer',
       description: 'import { MonitorShimmer } from "@epo/epods-svg-icons/lib/Icons/MonitorShimmer"',
     },
@@ -6684,7 +6684,7 @@ export const data = [
     data: {
       title: 'MonitorDashboard',
       text: 'MonitorDashboard',
-      tag: <MonitorDashboard />,
+      tag: (size: string) => <MonitorDashboard fontSize={size} />,
       ligature: 'monitor_dashboard',
       description: 'import { MonitorDashboard } from "@epo/epods-svg-icons/lib/Icons/MonitorDashboard"',
     },
@@ -6693,7 +6693,7 @@ export const data = [
     data: {
       title: 'MoneyOff',
       text: 'MoneyOff',
-      tag: <MoneyOff />,
+      tag: (size: string) => <MoneyOff fontSize={size} />,
       ligature: 'money_off',
       description: 'import { MoneyOff } from "@epo/epods-svg-icons/lib/Icons/MoneyOff"',
     },
@@ -6702,7 +6702,7 @@ export const data = [
     data: {
       title: 'MoneyHand',
       text: 'MoneyHand',
-      tag: <MoneyHand />,
+      tag: (size: string) => <MoneyHand fontSize={size} />,
       ligature: 'money_hand',
       description: 'import { MoneyHand } from "@epo/epods-svg-icons/lib/Icons/MoneyHand"',
     },
@@ -6711,7 +6711,7 @@ export const data = [
     data: {
       title: 'MonetizationOn',
       text: 'MonetizationOn',
-      tag: <MonetizationOn />,
+      tag: (size: string) => <MonetizationOn fontSize={size} />,
       ligature: 'monetization_on',
       description: 'import { MonetizationOn } from "@epo/epods-svg-icons/lib/Icons/MonetizationOn"',
     },
@@ -6720,7 +6720,7 @@ export const data = [
     data: {
       title: 'ModeEdit',
       text: 'ModeEdit',
-      tag: <ModeEdit />,
+      tag: (size: string) => <ModeEdit fontSize={size} />,
       ligature: 'mode_edit',
       description: 'import { ModeEdit } from "@epo/epods-svg-icons/lib/Icons/ModeEdit"',
     },
@@ -6729,7 +6729,7 @@ export const data = [
     data: {
       title: 'ModeCommentOutline',
       text: 'ModeCommentOutline',
-      tag: <ModeCommentOutline />,
+      tag: (size: string) => <ModeCommentOutline fontSize={size} />,
       ligature: 'mode_comment_outline',
       description: 'import { ModeCommentOutline } from "@epo/epods-svg-icons/lib/Icons/ModeCommentOutline"',
     },
@@ -6738,7 +6738,7 @@ export const data = [
     data: {
       title: 'ModeComment',
       text: 'ModeComment',
-      tag: <ModeComment />,
+      tag: (size: string) => <ModeComment fontSize={size} />,
       ligature: 'mode_comment',
       description: 'import { ModeComment } from "@epo/epods-svg-icons/lib/Icons/ModeComment"',
     },
@@ -6747,7 +6747,7 @@ export const data = [
     data: {
       title: 'Mms',
       text: 'Mms',
-      tag: <Mms />,
+      tag: (size: string) => <Mms fontSize={size} />,
       ligature: 'mms',
       description: 'import { Mms } from "@epo/epods-svg-icons/lib/Icons/Mms"',
     },
@@ -6756,7 +6756,7 @@ export const data = [
     data: {
       title: 'MicOff',
       text: 'MicOff',
-      tag: <MicOff />,
+      tag: (size: string) => <MicOff fontSize={size} />,
       ligature: 'mic_off',
       description: 'import { MicOff } from "@epo/epods-svg-icons/lib/Icons/MicOff"',
     },
@@ -6765,7 +6765,7 @@ export const data = [
     data: {
       title: 'MicNone',
       text: 'MicNone',
-      tag: <MicNone />,
+      tag: (size: string) => <MicNone fontSize={size} />,
       ligature: 'mic_none',
       description: 'import { MicNone } from "@epo/epods-svg-icons/lib/Icons/MicNone"',
     },
@@ -6774,7 +6774,7 @@ export const data = [
     data: {
       title: 'Mic',
       text: 'Mic',
-      tag: <Mic />,
+      tag: (size: string) => <Mic fontSize={size} />,
       ligature: 'mic',
       description: 'import { Mic } from "@epo/epods-svg-icons/lib/Icons/Mic"',
     },
@@ -6783,7 +6783,7 @@ export const data = [
     data: {
       title: 'MessageTextLock',
       text: 'MessageTextLock',
-      tag: <MessageTextLock />,
+      tag: (size: string) => <MessageTextLock fontSize={size} />,
       ligature: 'message_text_lock',
       description: 'import { MessageTextLock } from "@epo/epods-svg-icons/lib/Icons/MessageTextLock"',
     },
@@ -6792,7 +6792,7 @@ export const data = [
     data: {
       title: 'Message',
       text: 'Message',
-      tag: <Message />,
+      tag: (size: string) => <Message fontSize={size} />,
       ligature: 'message',
       description: 'import { Message } from "@epo/epods-svg-icons/lib/Icons/Message"',
     },
@@ -6801,7 +6801,7 @@ export const data = [
     data: {
       title: 'MergeType',
       text: 'MergeType',
-      tag: <MergeType />,
+      tag: (size: string) => <MergeType fontSize={size} />,
       ligature: 'merge_type',
       description: 'import { MergeType } from "@epo/epods-svg-icons/lib/Icons/MergeType"',
     },
@@ -6810,7 +6810,7 @@ export const data = [
     data: {
       title: 'MenuPinnedOutline',
       text: 'MenuPinnedOutline',
-      tag: <MenuPinnedOutline />,
+      tag: (size: string) => <MenuPinnedOutline fontSize={size} />,
       ligature: 'menu_pinned_outline',
       description: 'import { MenuPinnedOutline } from "@epo/epods-svg-icons/lib/Icons/MenuPinnedOutline"',
     },
@@ -6819,7 +6819,7 @@ export const data = [
     data: {
       title: 'MenuPinned',
       text: 'MenuPinned',
-      tag: <MenuPinned />,
+      tag: (size: string) => <MenuPinned fontSize={size} />,
       ligature: 'menu_pinned',
       description: 'import { MenuPinned } from "@epo/epods-svg-icons/lib/Icons/MenuPinned"',
     },
@@ -6828,7 +6828,7 @@ export const data = [
     data: {
       title: 'MenuOpen',
       text: 'MenuOpen',
-      tag: <MenuOpen />,
+      tag: (size: string) => <MenuOpen fontSize={size} />,
       ligature: 'menu_open',
       description: 'import { MenuOpen } from "@epo/epods-svg-icons/lib/Icons/MenuOpen"',
     },
@@ -6837,7 +6837,7 @@ export const data = [
     data: {
       title: 'MenuClose',
       text: 'MenuClose',
-      tag: <MenuClose />,
+      tag: (size: string) => <MenuClose fontSize={size} />,
       ligature: 'menu_close',
       description: 'import { MenuClose } from "@epo/epods-svg-icons/lib/Icons/MenuClose"',
     },
@@ -6846,7 +6846,7 @@ export const data = [
     data: {
       title: 'Menu',
       text: 'Menu',
-      tag: <Menu />,
+      tag: (size: string) => <Menu fontSize={size} />,
       ligature: 'menu',
       description: 'import { Menu } from "@epo/epods-svg-icons/lib/Icons/Menu"',
     },
@@ -6855,7 +6855,7 @@ export const data = [
     data: {
       title: 'Memory',
       text: 'Memory',
-      tag: <Memory />,
+      tag: (size: string) => <Memory fontSize={size} />,
       ligature: 'memory',
       description: 'import { Memory } from "@epo/epods-svg-icons/lib/Icons/Memory"',
     },
@@ -6864,7 +6864,7 @@ export const data = [
     data: {
       title: 'MedicalBag',
       text: 'MedicalBag',
-      tag: <MedicalBag />,
+      tag: (size: string) => <MedicalBag fontSize={size} />,
       ligature: 'medical_bag',
       description: 'import { MedicalBag } from "@epo/epods-svg-icons/lib/Icons/MedicalBag"',
     },
@@ -6873,7 +6873,7 @@ export const data = [
     data: {
       title: 'MedalOutline',
       text: 'MedalOutline',
-      tag: <MedalOutline />,
+      tag: (size: string) => <MedalOutline fontSize={size} />,
       ligature: 'medal_outline',
       description: 'import { MedalOutline } from "@epo/epods-svg-icons/lib/Icons/MedalOutline"',
     },
@@ -6882,7 +6882,7 @@ export const data = [
     data: {
       title: 'MarkunreadMailbox',
       text: 'MarkunreadMailbox',
-      tag: <MarkunreadMailbox />,
+      tag: (size: string) => <MarkunreadMailbox fontSize={size} />,
       ligature: 'markunread_mailbox',
       description: 'import { MarkunreadMailbox } from "@epo/epods-svg-icons/lib/Icons/MarkunreadMailbox"',
     },
@@ -6891,7 +6891,7 @@ export const data = [
     data: {
       title: 'Markunread',
       text: 'Markunread',
-      tag: <Markunread />,
+      tag: (size: string) => <Markunread fontSize={size} />,
       ligature: 'markunread',
       description: 'import { Markunread } from "@epo/epods-svg-icons/lib/Icons/Markunread"',
     },
@@ -6900,7 +6900,7 @@ export const data = [
     data: {
       title: 'MarkersOff',
       text: 'MarkersOff',
-      tag: <MarkersOff />,
+      tag: (size: string) => <MarkersOff fontSize={size} />,
       ligature: 'markers_off',
       description: 'import { MarkersOff } from "@epo/epods-svg-icons/lib/Icons/MarkersOff"',
     },
@@ -6909,7 +6909,7 @@ export const data = [
     data: {
       title: 'Map',
       text: 'Map',
-      tag: <Map />,
+      tag: (size: string) => <Map fontSize={size} />,
       ligature: 'map',
       description: 'import { Map } from "@epo/epods-svg-icons/lib/Icons/Map"',
     },
@@ -6918,7 +6918,7 @@ export const data = [
     data: {
       title: 'ManageAccounts',
       text: 'ManageAccounts',
-      tag: <ManageAccounts />,
+      tag: (size: string) => <ManageAccounts fontSize={size} />,
       ligature: 'manage_accounts',
       description: 'import { ManageAccounts } from "@epo/epods-svg-icons/lib/Icons/ManageAccounts"',
     },
@@ -6927,7 +6927,7 @@ export const data = [
     data: {
       title: 'MailboxOpenOutline',
       text: 'MailboxOpenOutline',
-      tag: <MailboxOpenOutline />,
+      tag: (size: string) => <MailboxOpenOutline fontSize={size} />,
       ligature: 'mailbox_open_outline',
       description: 'import { MailboxOpenOutline } from "@epo/epods-svg-icons/lib/Icons/MailboxOpenOutline"',
     },
@@ -6936,7 +6936,7 @@ export const data = [
     data: {
       title: 'MailOutline',
       text: 'MailOutline',
-      tag: <MailOutline />,
+      tag: (size: string) => <MailOutline fontSize={size} />,
       ligature: 'mail_outline',
       description: 'import { MailOutline } from "@epo/epods-svg-icons/lib/Icons/MailOutline"',
     },
@@ -6945,7 +6945,7 @@ export const data = [
     data: {
       title: 'Mail',
       text: 'Mail',
-      tag: <Mail />,
+      tag: (size: string) => <Mail fontSize={size} />,
       ligature: 'markunread',
       description: 'import { Mail } from "@epo/epods-svg-icons/lib/Icons/Mail"',
     },
@@ -6954,7 +6954,7 @@ export const data = [
     data: {
       title: 'Luggage',
       text: 'Luggage',
-      tag: <Luggage />,
+      tag: (size: string) => <Luggage fontSize={size} />,
       ligature: 'luggage',
       description: 'import { Luggage } from "@epo/epods-svg-icons/lib/Icons/Luggage"',
     },
@@ -6963,7 +6963,7 @@ export const data = [
     data: {
       title: 'Loyalty',
       text: 'Loyalty',
-      tag: <Loyalty />,
+      tag: (size: string) => <Loyalty fontSize={size} />,
       ligature: 'loyalty',
       description: 'import { Loyalty } from "@epo/epods-svg-icons/lib/Icons/Loyalty"',
     },
@@ -6972,7 +6972,7 @@ export const data = [
     data: {
       title: 'LowPriority',
       text: 'LowPriority',
-      tag: <LowPriority />,
+      tag: (size: string) => <LowPriority fontSize={size} />,
       ligature: 'low_priority',
       description: 'import { LowPriority } from "@epo/epods-svg-icons/lib/Icons/LowPriority"',
     },
@@ -6981,7 +6981,7 @@ export const data = [
     data: {
       title: 'Loupe',
       text: 'Loupe',
-      tag: <Loupe />,
+      tag: (size: string) => <Loupe fontSize={size} />,
       ligature: 'loupe',
       description: 'import { Loupe } from "@epo/epods-svg-icons/lib/Icons/Loupe"',
     },
@@ -6990,7 +6990,7 @@ export const data = [
     data: {
       title: 'Loop',
       text: 'Loop',
-      tag: <Loop />,
+      tag: (size: string) => <Loop fontSize={size} />,
       ligature: 'sync',
       description: 'import { Loop } from "@epo/epods-svg-icons/lib/Icons/Loop"',
     },
@@ -6999,7 +6999,7 @@ export const data = [
     data: {
       title: 'LooksTwo',
       text: 'LooksTwo',
-      tag: <LooksTwo />,
+      tag: (size: string) => <LooksTwo fontSize={size} />,
       ligature: 'looks_two',
       description: 'import { LooksTwo } from "@epo/epods-svg-icons/lib/Icons/LooksTwo"',
     },
@@ -7008,7 +7008,7 @@ export const data = [
     data: {
       title: 'LooksOne',
       text: 'LooksOne',
-      tag: <LooksOne />,
+      tag: (size: string) => <LooksOne fontSize={size} />,
       ligature: 'looks_one',
       description: 'import { LooksOne } from "@epo/epods-svg-icons/lib/Icons/LooksOne"',
     },
@@ -7017,7 +7017,7 @@ export const data = [
     data: {
       title: 'LooksF',
       text: 'LooksF',
-      tag: <LooksF />,
+      tag: (size: string) => <LooksF fontSize={size} />,
       ligature: 'looks_6',
       description: 'import { LooksF } from "@epo/epods-svg-icons/lib/Icons/LooksF"',
     },
@@ -7026,7 +7026,7 @@ export const data = [
     data: {
       title: 'LooksE',
       text: 'LooksE',
-      tag: <LooksE />,
+      tag: (size: string) => <LooksE fontSize={size} />,
       ligature: 'looks_5',
       description: 'import { LooksE } from "@epo/epods-svg-icons/lib/Icons/LooksE"',
     },
@@ -7035,7 +7035,7 @@ export const data = [
     data: {
       title: 'LooksD',
       text: 'LooksD',
-      tag: <LooksD />,
+      tag: (size: string) => <LooksD fontSize={size} />,
       ligature: 'looks_4',
       description: 'import { LooksD } from "@epo/epods-svg-icons/lib/Icons/LooksD"',
     },
@@ -7044,7 +7044,7 @@ export const data = [
     data: {
       title: 'LooksC',
       text: 'LooksC',
-      tag: <LooksC />,
+      tag: (size: string) => <LooksC fontSize={size} />,
       ligature: 'looks_3',
       description: 'import { LooksC } from "@epo/epods-svg-icons/lib/Icons/LooksC"',
     },
@@ -7053,7 +7053,7 @@ export const data = [
     data: {
       title: 'Looks',
       text: 'Looks',
-      tag: <Looks />,
+      tag: (size: string) => <Looks fontSize={size} />,
       ligature: 'looks',
       description: 'import { Looks } from "@epo/epods-svg-icons/lib/Icons/Looks"',
     },
@@ -7062,7 +7062,7 @@ export const data = [
     data: {
       title: 'LockReset',
       text: 'LockReset',
-      tag: <LockReset />,
+      tag: (size: string) => <LockReset fontSize={size} />,
       ligature: 'lock_reset',
       description: 'import { LockReset } from "@epo/epods-svg-icons/lib/Icons/LockReset"',
     },
@@ -7071,7 +7071,7 @@ export const data = [
     data: {
       title: 'LockOutline',
       text: 'LockOutline',
-      tag: <LockOutline />,
+      tag: (size: string) => <LockOutline fontSize={size} />,
       ligature: 'lock_outline',
       description: 'import { LockOutline } from "@epo/epods-svg-icons/lib/Icons/LockOutline"',
     },
@@ -7080,7 +7080,7 @@ export const data = [
     data: {
       title: 'LockOpen',
       text: 'LockOpen',
-      tag: <LockOpen />,
+      tag: (size: string) => <LockOpen fontSize={size} />,
       ligature: 'lock_open',
       description: 'import { LockOpen } from "@epo/epods-svg-icons/lib/Icons/LockOpen"',
     },
@@ -7089,7 +7089,7 @@ export const data = [
     data: {
       title: 'Lock',
       text: 'Lock',
-      tag: <Lock />,
+      tag: (size: string) => <Lock fontSize={size} />,
       ligature: 'lock',
       description: 'import { Lock } from "@epo/epods-svg-icons/lib/Icons/Lock"',
     },
@@ -7098,7 +7098,7 @@ export const data = [
     data: {
       title: 'LocationSearching',
       text: 'LocationSearching',
-      tag: <LocationSearching />,
+      tag: (size: string) => <LocationSearching fontSize={size} />,
       ligature: 'location_searching',
       description: 'import { LocationSearching } from "@epo/epods-svg-icons/lib/Icons/LocationSearching"',
     },
@@ -7107,7 +7107,7 @@ export const data = [
     data: {
       title: 'LocationOnOutline',
       text: 'LocationOnOutline',
-      tag: <LocationOnOutline />,
+      tag: (size: string) => <LocationOnOutline fontSize={size} />,
       ligature: 'location_on_outline',
       description: 'import { LocationOnOutline } from "@epo/epods-svg-icons/lib/Icons/LocationOnOutline"',
     },
@@ -7116,7 +7116,7 @@ export const data = [
     data: {
       title: 'LocationOn',
       text: 'LocationOn',
-      tag: <LocationOn />,
+      tag: (size: string) => <LocationOn fontSize={size} />,
       ligature: 'room',
       description: 'import { LocationOn } from "@epo/epods-svg-icons/lib/Icons/LocationOn"',
     },
@@ -7125,7 +7125,7 @@ export const data = [
     data: {
       title: 'LocationOff',
       text: 'LocationOff',
-      tag: <LocationOff />,
+      tag: (size: string) => <LocationOff fontSize={size} />,
       ligature: 'location_off',
       description: 'import { LocationOff } from "@epo/epods-svg-icons/lib/Icons/LocationOff"',
     },
@@ -7134,7 +7134,7 @@ export const data = [
     data: {
       title: 'LocationDisabled',
       text: 'LocationDisabled',
-      tag: <LocationDisabled />,
+      tag: (size: string) => <LocationDisabled fontSize={size} />,
       ligature: 'location_disabled',
       description: 'import { LocationDisabled } from "@epo/epods-svg-icons/lib/Icons/LocationDisabled"',
     },
@@ -7143,7 +7143,7 @@ export const data = [
     data: {
       title: 'LocationCity',
       text: 'LocationCity',
-      tag: <LocationCity />,
+      tag: (size: string) => <LocationCity fontSize={size} />,
       ligature: 'location_city',
       description: 'import { LocationCity } from "@epo/epods-svg-icons/lib/Icons/LocationCity"',
     },
@@ -7152,7 +7152,7 @@ export const data = [
     data: {
       title: 'Location',
       text: 'Location',
-      tag: <Location />,
+      tag: (size: string) => <Location fontSize={size} />,
       ligature: 'location_on',
       description: 'import { Location } from "@epo/epods-svg-icons/lib/Icons/Location"',
     },
@@ -7161,7 +7161,7 @@ export const data = [
     data: {
       title: 'LocalTaxi',
       text: 'LocalTaxi',
-      tag: <LocalTaxi />,
+      tag: (size: string) => <LocalTaxi fontSize={size} />,
       ligature: 'local_taxi',
       description: 'import { LocalTaxi } from "@epo/epods-svg-icons/lib/Icons/LocalTaxi"',
     },
@@ -7170,7 +7170,7 @@ export const data = [
     data: {
       title: 'LocalShipping',
       text: 'LocalShipping',
-      tag: <LocalShipping />,
+      tag: (size: string) => <LocalShipping fontSize={size} />,
       ligature: 'local_shipping',
       description: 'import { LocalShipping } from "@epo/epods-svg-icons/lib/Icons/LocalShipping"',
     },
@@ -7179,7 +7179,7 @@ export const data = [
     data: {
       title: 'LocalSee',
       text: 'LocalSee',
-      tag: <LocalSee />,
+      tag: (size: string) => <LocalSee fontSize={size} />,
       ligature: 'photo_camera',
       description: 'import { LocalSee } from "@epo/epods-svg-icons/lib/Icons/LocalSee"',
     },
@@ -7188,7 +7188,7 @@ export const data = [
     data: {
       title: 'LocalPrintshop',
       text: 'LocalPrintshop',
-      tag: <LocalPrintshop />,
+      tag: (size: string) => <LocalPrintshop fontSize={size} />,
       ligature: 'print',
       description: 'import { LocalPrintshop } from "@epo/epods-svg-icons/lib/Icons/LocalPrintshop"',
     },
@@ -7197,7 +7197,7 @@ export const data = [
     data: {
       title: 'LocalPostOffice',
       text: 'LocalPostOffice',
-      tag: <LocalPostOffice />,
+      tag: (size: string) => <LocalPostOffice fontSize={size} />,
       ligature: 'markunread',
       description: 'import { LocalPostOffice } from "@epo/epods-svg-icons/lib/Icons/LocalPostOffice"',
     },
@@ -7206,7 +7206,7 @@ export const data = [
     data: {
       title: 'LocalPolice',
       text: 'LocalPolice',
-      tag: <LocalPolice />,
+      tag: (size: string) => <LocalPolice fontSize={size} />,
       ligature: 'local_police',
       description: 'import { LocalPolice } from "@epo/epods-svg-icons/lib/Icons/LocalPolice"',
     },
@@ -7215,7 +7215,7 @@ export const data = [
     data: {
       title: 'LocalPlay',
       text: 'LocalPlay',
-      tag: <LocalPlay />,
+      tag: (size: string) => <LocalPlay fontSize={size} />,
       ligature: 'local_play',
       description: 'import { LocalPlay } from "@epo/epods-svg-icons/lib/Icons/LocalPlay"',
     },
@@ -7224,7 +7224,7 @@ export const data = [
     data: {
       title: 'LocalPizza',
       text: 'LocalPizza',
-      tag: <LocalPizza />,
+      tag: (size: string) => <LocalPizza fontSize={size} />,
       ligature: 'local_pizza',
       description: 'import { LocalPizza } from "@epo/epods-svg-icons/lib/Icons/LocalPizza"',
     },
@@ -7233,7 +7233,7 @@ export const data = [
     data: {
       title: 'LocalPhone',
       text: 'LocalPhone',
-      tag: <LocalPhone />,
+      tag: (size: string) => <LocalPhone fontSize={size} />,
       ligature: 'phone',
       description: 'import { LocalPhone } from "@epo/epods-svg-icons/lib/Icons/LocalPhone"',
     },
@@ -7242,7 +7242,7 @@ export const data = [
     data: {
       title: 'LocalPharmacy',
       text: 'LocalPharmacy',
-      tag: <LocalPharmacy />,
+      tag: (size: string) => <LocalPharmacy fontSize={size} />,
       ligature: 'local_pharmacy',
       description: 'import { LocalPharmacy } from "@epo/epods-svg-icons/lib/Icons/LocalPharmacy"',
     },
@@ -7251,7 +7251,7 @@ export const data = [
     data: {
       title: 'LocalParking',
       text: 'LocalParking',
-      tag: <LocalParking />,
+      tag: (size: string) => <LocalParking fontSize={size} />,
       ligature: 'local_parking',
       description: 'import { LocalParking } from "@epo/epods-svg-icons/lib/Icons/LocalParking"',
     },
@@ -7260,7 +7260,7 @@ export const data = [
     data: {
       title: 'LocalOffer',
       text: 'LocalOffer',
-      tag: <LocalOffer />,
+      tag: (size: string) => <LocalOffer fontSize={size} />,
       ligature: 'local_offer',
       description: 'import { LocalOffer } from "@epo/epods-svg-icons/lib/Icons/LocalOffer"',
     },
@@ -7269,7 +7269,7 @@ export const data = [
     data: {
       title: 'LocalMovies',
       text: 'LocalMovies',
-      tag: <LocalMovies />,
+      tag: (size: string) => <LocalMovies fontSize={size} />,
       ligature: 'theaters',
       description: 'import { LocalMovies } from "@epo/epods-svg-icons/lib/Icons/LocalMovies"',
     },
@@ -7278,7 +7278,7 @@ export const data = [
     data: {
       title: 'LocalMall',
       text: 'LocalMall',
-      tag: <LocalMall />,
+      tag: (size: string) => <LocalMall fontSize={size} />,
       ligature: 'local_mall',
       description: 'import { LocalMall } from "@epo/epods-svg-icons/lib/Icons/LocalMall"',
     },
@@ -7287,7 +7287,7 @@ export const data = [
     data: {
       title: 'LocalLibrary',
       text: 'LocalLibrary',
-      tag: <LocalLibrary />,
+      tag: (size: string) => <LocalLibrary fontSize={size} />,
       ligature: 'local_library',
       description: 'import { LocalLibrary } from "@epo/epods-svg-icons/lib/Icons/LocalLibrary"',
     },
@@ -7296,7 +7296,7 @@ export const data = [
     data: {
       title: 'LocalLaundryService',
       text: 'LocalLaundryService',
-      tag: <LocalLaundryService />,
+      tag: (size: string) => <LocalLaundryService fontSize={size} />,
       ligature: 'local_laundry_service',
       description: 'import { LocalLaundryService } from "@epo/epods-svg-icons/lib/Icons/LocalLaundryService"',
     },
@@ -7305,7 +7305,7 @@ export const data = [
     data: {
       title: 'LocalHotel',
       text: 'LocalHotel',
-      tag: <LocalHotel />,
+      tag: (size: string) => <LocalHotel fontSize={size} />,
       ligature: 'local_hotel',
       description: 'import { LocalHotel } from "@epo/epods-svg-icons/lib/Icons/LocalHotel"',
     },
@@ -7314,7 +7314,7 @@ export const data = [
     data: {
       title: 'LocalHospital',
       text: 'LocalHospital',
-      tag: <LocalHospital />,
+      tag: (size: string) => <LocalHospital fontSize={size} />,
       ligature: 'local_hospital',
       description: 'import { LocalHospital } from "@epo/epods-svg-icons/lib/Icons/LocalHospital"',
     },
@@ -7323,7 +7323,7 @@ export const data = [
     data: {
       title: 'LocalGroceryStore',
       text: 'LocalGroceryStore',
-      tag: <LocalGroceryStore />,
+      tag: (size: string) => <LocalGroceryStore fontSize={size} />,
       ligature: 'shopping_cart',
       description: 'import { LocalGroceryStore } from "@epo/epods-svg-icons/lib/Icons/LocalGroceryStore"',
     },
@@ -7332,7 +7332,7 @@ export const data = [
     data: {
       title: 'LocalGasStation',
       text: 'LocalGasStation',
-      tag: <LocalGasStation />,
+      tag: (size: string) => <LocalGasStation fontSize={size} />,
       ligature: 'local_gas_station',
       description: 'import { LocalGasStation } from "@epo/epods-svg-icons/lib/Icons/LocalGasStation"',
     },
@@ -7341,7 +7341,7 @@ export const data = [
     data: {
       title: 'LocalFlorist',
       text: 'LocalFlorist',
-      tag: <LocalFlorist />,
+      tag: (size: string) => <LocalFlorist fontSize={size} />,
       ligature: 'local_florist',
       description: 'import { LocalFlorist } from "@epo/epods-svg-icons/lib/Icons/LocalFlorist"',
     },
@@ -7350,7 +7350,7 @@ export const data = [
     data: {
       title: 'LocalDrink',
       text: 'LocalDrink',
-      tag: <LocalDrink />,
+      tag: (size: string) => <LocalDrink fontSize={size} />,
       ligature: 'local_drink',
       description: 'import { LocalDrink } from "@epo/epods-svg-icons/lib/Icons/LocalDrink"',
     },
@@ -7359,7 +7359,7 @@ export const data = [
     data: {
       title: 'LocalDining',
       text: 'LocalDining',
-      tag: <LocalDining />,
+      tag: (size: string) => <LocalDining fontSize={size} />,
       ligature: 'restaurant_menu',
       description: 'import { LocalDining } from "@epo/epods-svg-icons/lib/Icons/LocalDining"',
     },
@@ -7368,7 +7368,7 @@ export const data = [
     data: {
       title: 'LocalConvenienceStore',
       text: 'LocalConvenienceStore',
-      tag: <LocalConvenienceStore />,
+      tag: (size: string) => <LocalConvenienceStore fontSize={size} />,
       ligature: 'local_convenience_store',
       description: 'import { LocalConvenienceStore } from "@epo/epods-svg-icons/lib/Icons/LocalConvenienceStore"',
     },
@@ -7377,7 +7377,7 @@ export const data = [
     data: {
       title: 'LocalCarWash',
       text: 'LocalCarWash',
-      tag: <LocalCarWash />,
+      tag: (size: string) => <LocalCarWash fontSize={size} />,
       ligature: 'local_car_wash',
       description: 'import { LocalCarWash } from "@epo/epods-svg-icons/lib/Icons/LocalCarWash"',
     },
@@ -7386,7 +7386,7 @@ export const data = [
     data: {
       title: 'LocalCafe',
       text: 'LocalCafe',
-      tag: <LocalCafe />,
+      tag: (size: string) => <LocalCafe fontSize={size} />,
       ligature: 'local_cafe',
       description: 'import { LocalCafe } from "@epo/epods-svg-icons/lib/Icons/LocalCafe"',
     },
@@ -7395,7 +7395,7 @@ export const data = [
     data: {
       title: 'LocalBar',
       text: 'LocalBar',
-      tag: <LocalBar />,
+      tag: (size: string) => <LocalBar fontSize={size} />,
       ligature: 'local_bar',
       description: 'import { LocalBar } from "@epo/epods-svg-icons/lib/Icons/LocalBar"',
     },
@@ -7404,7 +7404,7 @@ export const data = [
     data: {
       title: 'LocalAtm',
       text: 'LocalAtm',
-      tag: <LocalAtm />,
+      tag: (size: string) => <LocalAtm fontSize={size} />,
       ligature: 'local_atm',
       description: 'import { LocalAtm } from "@epo/epods-svg-icons/lib/Icons/LocalAtm"',
     },
@@ -7413,7 +7413,7 @@ export const data = [
     data: {
       title: 'LocalAirport',
       text: 'LocalAirport',
-      tag: <LocalAirport />,
+      tag: (size: string) => <LocalAirport fontSize={size} />,
       ligature: 'local_airport',
       description: 'import { LocalAirport } from "@epo/epods-svg-icons/lib/Icons/LocalAirport"',
     },
@@ -7422,7 +7422,7 @@ export const data = [
     data: {
       title: 'LocalActivity',
       text: 'LocalActivity',
-      tag: <LocalActivity />,
+      tag: (size: string) => <LocalActivity fontSize={size} />,
       ligature: 'local_play',
       description: 'import { LocalActivity } from "@epo/epods-svg-icons/lib/Icons/LocalActivity"',
     },
@@ -7431,7 +7431,7 @@ export const data = [
     data: {
       title: 'LiveTv',
       text: 'LiveTv',
-      tag: <LiveTv />,
+      tag: (size: string) => <LiveTv fontSize={size} />,
       ligature: 'live_tv',
       description: 'import { LiveTv } from "@epo/epods-svg-icons/lib/Icons/LiveTv"',
     },
@@ -7440,7 +7440,7 @@ export const data = [
     data: {
       title: 'LiveHelp',
       text: 'LiveHelp',
-      tag: <LiveHelp />,
+      tag: (size: string) => <LiveHelp fontSize={size} />,
       ligature: 'live_help',
       description: 'import { LiveHelp } from "@epo/epods-svg-icons/lib/Icons/LiveHelp"',
     },
@@ -7449,7 +7449,7 @@ export const data = [
     data: {
       title: 'List',
       text: 'List',
-      tag: <List />,
+      tag: (size: string) => <List fontSize={size} />,
       ligature: 'list',
       description: 'import { List } from "@epo/epods-svg-icons/lib/Icons/List"',
     },
@@ -7458,7 +7458,7 @@ export const data = [
     data: {
       title: 'LinkedCamera',
       text: 'LinkedCamera',
-      tag: <LinkedCamera />,
+      tag: (size: string) => <LinkedCamera fontSize={size} />,
       ligature: 'linked_camera',
       description: 'import { LinkedCamera } from "@epo/epods-svg-icons/lib/Icons/LinkedCamera"',
     },
@@ -7467,7 +7467,7 @@ export const data = [
     data: {
       title: 'LinkVariantPlus',
       text: 'LinkVariantPlus',
-      tag: <LinkVariantPlus />,
+      tag: (size: string) => <LinkVariantPlus fontSize={size} />,
       ligature: 'link_variant_plus',
       description: 'import { LinkVariantPlus } from "@epo/epods-svg-icons/lib/Icons/LinkVariantPlus"',
     },
@@ -7476,7 +7476,7 @@ export const data = [
     data: {
       title: 'LinkVariant',
       text: 'LinkVariant',
-      tag: <LinkVariant />,
+      tag: (size: string) => <LinkVariant fontSize={size} />,
       ligature: 'link_variant',
       description: 'import { LinkVariant } from "@epo/epods-svg-icons/lib/Icons/LinkVariant"',
     },
@@ -7485,7 +7485,7 @@ export const data = [
     data: {
       title: 'Link',
       text: 'Link',
-      tag: <Link />,
+      tag: (size: string) => <Link fontSize={size} />,
       ligature: 'link',
       description: 'import { Link } from "@epo/epods-svg-icons/lib/Icons/Link"',
     },
@@ -7494,7 +7494,7 @@ export const data = [
     data: {
       title: 'LinearScale',
       text: 'LinearScale',
-      tag: <LinearScale />,
+      tag: (size: string) => <LinearScale fontSize={size} />,
       ligature: 'linear_scale',
       description: 'import { LinearScale } from "@epo/epods-svg-icons/lib/Icons/LinearScale"',
     },
@@ -7503,7 +7503,7 @@ export const data = [
     data: {
       title: 'LineWeight',
       text: 'LineWeight',
-      tag: <LineWeight />,
+      tag: (size: string) => <LineWeight fontSize={size} />,
       ligature: 'line_weight',
       description: 'import { LineWeight } from "@epo/epods-svg-icons/lib/Icons/LineWeight"',
     },
@@ -7512,7 +7512,7 @@ export const data = [
     data: {
       title: 'LineTool',
       text: 'LineTool',
-      tag: <LineTool />,
+      tag: (size: string) => <LineTool fontSize={size} />,
       ligature: 'line_tool',
       description: 'import { LineTool } from "@epo/epods-svg-icons/lib/Icons/LineTool"',
     },
@@ -7521,7 +7521,7 @@ export const data = [
     data: {
       title: 'LineStyle',
       text: 'LineStyle',
-      tag: <LineStyle />,
+      tag: (size: string) => <LineStyle fontSize={size} />,
       ligature: 'line_style',
       description: 'import { LineStyle } from "@epo/epods-svg-icons/lib/Icons/LineStyle"',
     },
@@ -7530,7 +7530,7 @@ export const data = [
     data: {
       title: 'Limitation',
       text: 'Limitation',
-      tag: <Limitation />,
+      tag: (size: string) => <Limitation fontSize={size} />,
       ligature: 'limitation',
       description: 'import { Limitation } from "@epo/epods-svg-icons/lib/Icons/Limitation"',
     },
@@ -7539,7 +7539,7 @@ export const data = [
     data: {
       title: 'LightbulbOutline',
       text: 'LightbulbOutline',
-      tag: <LightbulbOutline />,
+      tag: (size: string) => <LightbulbOutline fontSize={size} />,
       ligature: 'lightbulb_outline',
       description: 'import { LightbulbOutline } from "@epo/epods-svg-icons/lib/Icons/LightbulbOutline"',
     },
@@ -7548,7 +7548,7 @@ export const data = [
     data: {
       title: 'LightbulbOn',
       text: 'LightbulbOn',
-      tag: <LightbulbOn />,
+      tag: (size: string) => <LightbulbOn fontSize={size} />,
       ligature: 'lightbulb_on',
       description: 'import { LightbulbOn } from "@epo/epods-svg-icons/lib/Icons/LightbulbOn"',
     },
@@ -7557,7 +7557,7 @@ export const data = [
     data: {
       title: 'LightModeOutline',
       text: 'LightModeOutline',
-      tag: <LightModeOutline />,
+      tag: (size: string) => <LightModeOutline fontSize={size} />,
       ligature: 'light_mode_outline',
       description: 'import { LightModeOutline } from "@epo/epods-svg-icons/lib/Icons/LightModeOutline"',
     },
@@ -7566,7 +7566,7 @@ export const data = [
     data: {
       title: 'LightModeFilled',
       text: 'LightModeFilled',
-      tag: <LightModeFilled />,
+      tag: (size: string) => <LightModeFilled fontSize={size} />,
       ligature: 'light_mode_filled',
       description: 'import { LightModeFilled } from "@epo/epods-svg-icons/lib/Icons/LightModeFilled"',
     },
@@ -7575,7 +7575,7 @@ export const data = [
     data: {
       title: 'LightMode',
       text: 'LightMode',
-      tag: <LightMode />,
+      tag: (size: string) => <LightMode fontSize={size} />,
       ligature: 'wb_sunny',
       description: 'import { LightMode } from "@epo/epods-svg-icons/lib/Icons/LightMode"',
     },
@@ -7584,7 +7584,7 @@ export const data = [
     data: {
       title: 'License',
       text: 'License',
-      tag: <License />,
+      tag: (size: string) => <License fontSize={size} />,
       ligature: 'license',
       description: 'import { License } from "@epo/epods-svg-icons/lib/Icons/License"',
     },
@@ -7593,7 +7593,7 @@ export const data = [
     data: {
       title: 'LicenceManagement',
       text: 'LicenceManagement',
-      tag: <LicenceManagement />,
+      tag: (size: string) => <LicenceManagement fontSize={size} />,
       ligature: 'licence_management',
       description: 'import { LicenceManagement } from "@epo/epods-svg-icons/lib/Icons/LicenceManagement"',
     },
@@ -7602,7 +7602,7 @@ export const data = [
     data: {
       title: 'LibraryMusic',
       text: 'LibraryMusic',
-      tag: <LibraryMusic />,
+      tag: (size: string) => <LibraryMusic fontSize={size} />,
       ligature: 'library_music',
       description: 'import { LibraryMusic } from "@epo/epods-svg-icons/lib/Icons/LibraryMusic"',
     },
@@ -7611,7 +7611,7 @@ export const data = [
     data: {
       title: 'LibraryBooks',
       text: 'LibraryBooks',
-      tag: <LibraryBooks />,
+      tag: (size: string) => <LibraryBooks fontSize={size} />,
       ligature: 'library_books',
       description: 'import { LibraryBooks } from "@epo/epods-svg-icons/lib/Icons/LibraryBooks"',
     },
@@ -7620,7 +7620,7 @@ export const data = [
     data: {
       title: 'LibraryAdd',
       text: 'LibraryAdd',
-      tag: <LibraryAdd />,
+      tag: (size: string) => <LibraryAdd fontSize={size} />,
       ligature: 'queue',
       description: 'import { LibraryAdd } from "@epo/epods-svg-icons/lib/Icons/LibraryAdd"',
     },
@@ -7629,7 +7629,7 @@ export const data = [
     data: {
       title: 'Libraries',
       text: 'Libraries',
-      tag: <Libraries />,
+      tag: (size: string) => <Libraries fontSize={size} />,
       ligature: 'libraries',
       description: 'import { Libraries } from "@epo/epods-svg-icons/lib/Icons/Libraries"',
     },
@@ -7638,7 +7638,7 @@ export const data = [
     data: {
       title: 'Lens',
       text: 'Lens',
-      tag: <Lens />,
+      tag: (size: string) => <Lens fontSize={size} />,
       ligature: 'lens',
       description: 'import { Lens } from "@epo/epods-svg-icons/lib/Icons/Lens"',
     },
@@ -7647,7 +7647,7 @@ export const data = [
     data: {
       title: 'LegalTexts',
       text: 'LegalTexts',
-      tag: <LegalTexts />,
+      tag: (size: string) => <LegalTexts fontSize={size} />,
       ligature: 'legal_texts',
       description: 'import { LegalTexts } from "@epo/epods-svg-icons/lib/Icons/LegalTexts"',
     },
@@ -7656,7 +7656,7 @@ export const data = [
     data: {
       title: 'LegalReferences',
       text: 'LegalReferences',
-      tag: <LegalReferences />,
+      tag: (size: string) => <LegalReferences fontSize={size} />,
       ligature: 'legal_texts',
       description: 'import { LegalReferences } from "@epo/epods-svg-icons/lib/Icons/LegalReferences"',
     },
@@ -7665,7 +7665,7 @@ export const data = [
     data: {
       title: 'LegalFil',
       text: 'LegalFil',
-      tag: <LegalFil />,
+      tag: (size: string) => <LegalFil fontSize={size} />,
       ligature: 'legal_fill',
       description: 'import { LegalFil } from "@epo/epods-svg-icons/lib/Icons/LegalFil"',
     },
@@ -7674,7 +7674,7 @@ export const data = [
     data: {
       title: 'Legal',
       text: 'Legal',
-      tag: <Legal />,
+      tag: (size: string) => <Legal fontSize={size} />,
       ligature: 'legal',
       description: 'import { Legal } from "@epo/epods-svg-icons/lib/Icons/Legal"',
     },
@@ -7683,7 +7683,7 @@ export const data = [
     data: {
       title: 'LeakRemove',
       text: 'LeakRemove',
-      tag: <LeakRemove />,
+      tag: (size: string) => <LeakRemove fontSize={size} />,
       ligature: 'leak_remove',
       description: 'import { LeakRemove } from "@epo/epods-svg-icons/lib/Icons/LeakRemove"',
     },
@@ -7692,7 +7692,7 @@ export const data = [
     data: {
       title: 'LeakAdd',
       text: 'LeakAdd',
-      tag: <LeakAdd />,
+      tag: (size: string) => <LeakAdd fontSize={size} />,
       ligature: 'leak_add',
       description: 'import { LeakAdd } from "@epo/epods-svg-icons/lib/Icons/LeakAdd"',
     },
@@ -7701,7 +7701,7 @@ export const data = [
     data: {
       title: 'LayersClear',
       text: 'LayersClear',
-      tag: <LayersClear />,
+      tag: (size: string) => <LayersClear fontSize={size} />,
       ligature: 'layers_clear',
       description: 'import { LayersClear } from "@epo/epods-svg-icons/lib/Icons/LayersClear"',
     },
@@ -7710,7 +7710,7 @@ export const data = [
     data: {
       title: 'Layers',
       text: 'Layers',
-      tag: <Layers />,
+      tag: (size: string) => <Layers fontSize={size} />,
       ligature: 'layers',
       description: 'import { Layers } from "@epo/epods-svg-icons/lib/Icons/Layers"',
     },
@@ -7719,7 +7719,7 @@ export const data = [
     data: {
       title: 'Launch',
       text: 'Launch',
-      tag: <Launch />,
+      tag: (size: string) => <Launch fontSize={size} />,
       ligature: 'open_in_new',
       description: 'import { Launch } from "@epo/epods-svg-icons/lib/Icons/Launch"',
     },
@@ -7728,7 +7728,7 @@ export const data = [
     data: {
       title: 'LastPage',
       text: 'LastPage',
-      tag: <LastPage />,
+      tag: (size: string) => <LastPage fontSize={size} />,
       ligature: 'last_page',
       description: 'import { LastPage } from "@epo/epods-svg-icons/lib/Icons/LastPage"',
     },
@@ -7737,7 +7737,7 @@ export const data = [
     data: {
       title: 'LaptopWindows',
       text: 'LaptopWindows',
-      tag: <LaptopWindows />,
+      tag: (size: string) => <LaptopWindows fontSize={size} />,
       ligature: 'laptop_windows',
       description: 'import { LaptopWindows } from "@epo/epods-svg-icons/lib/Icons/LaptopWindows"',
     },
@@ -7746,7 +7746,7 @@ export const data = [
     data: {
       title: 'LaptopMac',
       text: 'LaptopMac',
-      tag: <LaptopMac />,
+      tag: (size: string) => <LaptopMac fontSize={size} />,
       ligature: 'laptop_mac',
       description: 'import { LaptopMac } from "@epo/epods-svg-icons/lib/Icons/LaptopMac"',
     },
@@ -7755,7 +7755,7 @@ export const data = [
     data: {
       title: 'LaptopChromebook',
       text: 'LaptopChromebook',
-      tag: <LaptopChromebook />,
+      tag: (size: string) => <LaptopChromebook fontSize={size} />,
       ligature: 'laptop_chromebook',
       description: 'import { LaptopChromebook } from "@epo/epods-svg-icons/lib/Icons/LaptopChromebook"',
     },
@@ -7764,7 +7764,7 @@ export const data = [
     data: {
       title: 'Laptop',
       text: 'Laptop',
-      tag: <Laptop />,
+      tag: (size: string) => <Laptop fontSize={size} />,
       ligature: 'laptop',
       description: 'import { Laptop } from "@epo/epods-svg-icons/lib/Icons/Laptop"',
     },
@@ -7773,7 +7773,7 @@ export const data = [
     data: {
       title: 'Language',
       text: 'Language',
-      tag: <Language />,
+      tag: (size: string) => <Language fontSize={size} />,
       ligature: 'language',
       description: 'import { Language } from "@epo/epods-svg-icons/lib/Icons/Language"',
     },
@@ -7782,7 +7782,7 @@ export const data = [
     data: {
       title: 'Landscape',
       text: 'Landscape',
-      tag: <Landscape />,
+      tag: (size: string) => <Landscape fontSize={size} />,
       ligature: 'terrain',
       description: 'import { Landscape } from "@epo/epods-svg-icons/lib/Icons/Landscape"',
     },
@@ -7791,7 +7791,7 @@ export const data = [
     data: {
       title: 'LabelOutline',
       text: 'LabelOutline',
-      tag: <LabelOutline />,
+      tag: (size: string) => <LabelOutline fontSize={size} />,
       ligature: 'label_outline',
       description: 'import { LabelOutline } from "@epo/epods-svg-icons/lib/Icons/LabelOutline"',
     },
@@ -7800,7 +7800,7 @@ export const data = [
     data: {
       title: 'Label',
       text: 'Label',
-      tag: <Label />,
+      tag: (size: string) => <Label fontSize={size} />,
       ligature: 'label',
       description: 'import { Label } from "@epo/epods-svg-icons/lib/Icons/Label"',
     },
@@ -7809,7 +7809,7 @@ export const data = [
     data: {
       title: 'Kitchen',
       text: 'Kitchen',
-      tag: <Kitchen />,
+      tag: (size: string) => <Kitchen fontSize={size} />,
       ligature: 'kitchen',
       description: 'import { Kitchen } from "@epo/epods-svg-icons/lib/Icons/Kitchen"',
     },
@@ -7818,7 +7818,7 @@ export const data = [
     data: {
       title: 'KeyboardVoice',
       text: 'KeyboardVoice',
-      tag: <KeyboardVoice />,
+      tag: (size: string) => <KeyboardVoice fontSize={size} />,
       ligature: 'keyboard_voice',
       description: 'import { KeyboardVoice } from "@epo/epods-svg-icons/lib/Icons/KeyboardVoice"',
     },
@@ -7827,7 +7827,7 @@ export const data = [
     data: {
       title: 'KeyboardTab',
       text: 'KeyboardTab',
-      tag: <KeyboardTab />,
+      tag: (size: string) => <KeyboardTab fontSize={size} />,
       ligature: 'keyboard_tab',
       description: 'import { KeyboardTab } from "@epo/epods-svg-icons/lib/Icons/KeyboardTab"',
     },
@@ -7836,7 +7836,7 @@ export const data = [
     data: {
       title: 'KeyboardReturn',
       text: 'KeyboardReturn',
-      tag: <KeyboardReturn />,
+      tag: (size: string) => <KeyboardReturn fontSize={size} />,
       ligature: 'keyboard_return',
       description: 'import { KeyboardReturn } from "@epo/epods-svg-icons/lib/Icons/KeyboardReturn"',
     },
@@ -7845,7 +7845,7 @@ export const data = [
     data: {
       title: 'KeyboardHide',
       text: 'KeyboardHide',
-      tag: <KeyboardHide />,
+      tag: (size: string) => <KeyboardHide fontSize={size} />,
       ligature: 'keyboard_hide',
       description: 'import { KeyboardHide } from "@epo/epods-svg-icons/lib/Icons/KeyboardHide"',
     },
@@ -7854,7 +7854,7 @@ export const data = [
     data: {
       title: 'KeyboardCapslock',
       text: 'KeyboardCapslock',
-      tag: <KeyboardCapslock />,
+      tag: (size: string) => <KeyboardCapslock fontSize={size} />,
       ligature: 'keyboard_capslock',
       description: 'import { KeyboardCapslock } from "@epo/epods-svg-icons/lib/Icons/KeyboardCapslock"',
     },
@@ -7863,7 +7863,7 @@ export const data = [
     data: {
       title: 'KeyboardBackspace',
       text: 'KeyboardBackspace',
-      tag: <KeyboardBackspace />,
+      tag: (size: string) => <KeyboardBackspace fontSize={size} />,
       ligature: 'keyboard_backspace',
       description: 'import { KeyboardBackspace } from "@epo/epods-svg-icons/lib/Icons/KeyboardBackspace"',
     },
@@ -7872,7 +7872,7 @@ export const data = [
     data: {
       title: 'KeyboardArrowUp',
       text: 'KeyboardArrowUp',
-      tag: <KeyboardArrowUp />,
+      tag: (size: string) => <KeyboardArrowUp fontSize={size} />,
       ligature: 'keyboard_arrow_up',
       description: 'import { KeyboardArrowUp } from "@epo/epods-svg-icons/lib/Icons/KeyboardArrowUp"',
     },
@@ -7881,7 +7881,7 @@ export const data = [
     data: {
       title: 'KeyboardArrowRight',
       text: 'KeyboardArrowRight',
-      tag: <KeyboardArrowRight />,
+      tag: (size: string) => <KeyboardArrowRight fontSize={size} />,
       ligature: 'keyboard_arrow_right',
       description: 'import { KeyboardArrowRight } from "@epo/epods-svg-icons/lib/Icons/KeyboardArrowRight"',
     },
@@ -7890,7 +7890,7 @@ export const data = [
     data: {
       title: 'KeyboardArrowLeft',
       text: 'KeyboardArrowLeft',
-      tag: <KeyboardArrowLeft />,
+      tag: (size: string) => <KeyboardArrowLeft fontSize={size} />,
       ligature: 'keyboard_arrow_left',
       description: 'import { KeyboardArrowLeft } from "@epo/epods-svg-icons/lib/Icons/KeyboardArrowLeft"',
     },
@@ -7899,7 +7899,7 @@ export const data = [
     data: {
       title: 'KeyboardArrowDown',
       text: 'KeyboardArrowDown',
-      tag: <KeyboardArrowDown />,
+      tag: (size: string) => <KeyboardArrowDown fontSize={size} />,
       ligature: 'keyboard_arrow_down',
       description: 'import { KeyboardArrowDown } from "@epo/epods-svg-icons/lib/Icons/KeyboardArrowDown"',
     },
@@ -7908,7 +7908,7 @@ export const data = [
     data: {
       title: 'Keyboard',
       text: 'Keyboard',
-      tag: <Keyboard />,
+      tag: (size: string) => <Keyboard fontSize={size} />,
       ligature: 'keyboard',
       description: 'import { Keyboard } from "@epo/epods-svg-icons/lib/Icons/Keyboard"',
     },
@@ -7917,7 +7917,7 @@ export const data = [
     data: {
       title: 'KeyPlus',
       text: 'KeyPlus',
-      tag: <KeyPlus />,
+      tag: (size: string) => <KeyPlus fontSize={size} />,
       ligature: 'key_plus',
       description: 'import { KeyPlus } from "@epo/epods-svg-icons/lib/Icons/KeyPlus"',
     },
@@ -7926,7 +7926,7 @@ export const data = [
     data: {
       title: 'KeyChainVariant',
       text: 'KeyChainVariant',
-      tag: <KeyChainVariant />,
+      tag: (size: string) => <KeyChainVariant fontSize={size} />,
       ligature: 'key_chain_variant',
       description: 'import { KeyChainVariant } from "@epo/epods-svg-icons/lib/Icons/KeyChainVariant"',
     },
@@ -7935,7 +7935,7 @@ export const data = [
     data: {
       title: 'Iso',
       text: 'Iso',
-      tag: <Iso />,
+      tag: (size: string) => <Iso fontSize={size} />,
       ligature: 'iso',
       description: 'import { Iso } from "@epo/epods-svg-icons/lib/Icons/Iso"',
     },
@@ -7944,7 +7944,7 @@ export const data = [
     data: {
       title: 'IpcRecla',
       text: 'IpcRecla',
-      tag: <IpcRecla />,
+      tag: (size: string) => <IpcRecla fontSize={size} />,
       ligature: 'ipc_recla',
       description: 'import { IpcRecla } from "@epo/epods-svg-icons/lib/Icons/IpcRecla"',
     },
@@ -7953,7 +7953,7 @@ export const data = [
     data: {
       title: 'InvertColorsOff',
       text: 'InvertColorsOff',
-      tag: <InvertColorsOff />,
+      tag: (size: string) => <InvertColorsOff fontSize={size} />,
       ligature: 'invert_colors_off',
       description: 'import { InvertColorsOff } from "@epo/epods-svg-icons/lib/Icons/InvertColorsOff"',
     },
@@ -7962,7 +7962,7 @@ export const data = [
     data: {
       title: 'InvertColors',
       text: 'InvertColors',
-      tag: <InvertColors />,
+      tag: (size: string) => <InvertColors fontSize={size} />,
       ligature: 'invert_colors',
       description: 'import { InvertColors } from "@epo/epods-svg-icons/lib/Icons/InvertColors"',
     },
@@ -7971,7 +7971,7 @@ export const data = [
     data: {
       title: 'Inventory',
       text: 'Inventory',
-      tag: <Inventory />,
+      tag: (size: string) => <Inventory fontSize={size} />,
       ligature: 'inventory, delivery',
       description: 'import { Inventory } from "@epo/epods-svg-icons/lib/Icons/Inventory"',
     },
@@ -7980,7 +7980,7 @@ export const data = [
     data: {
       title: 'InternalBullet',
       text: 'InternalBullet',
-      tag: <InternalBullet />,
+      tag: (size: string) => <InternalBullet fontSize={size} />,
       ligature: 'internal_bullet',
       description: 'import { InternalBullet } from "@epo/epods-svg-icons/lib/Icons/InternalBullet"',
     },
@@ -7989,7 +7989,7 @@ export const data = [
     data: {
       title: 'InsertPhotoOutline',
       text: 'InsertPhotoOutline',
-      tag: <InsertPhotoOutline />,
+      tag: (size: string) => <InsertPhotoOutline fontSize={size} />,
       ligature: 'image_outline, photo_outline',
       description: 'import { InsertPhotoOutline } from "@epo/epods-svg-icons/lib/Icons/InsertPhotoOutline"',
     },
@@ -7998,7 +7998,7 @@ export const data = [
     data: {
       title: 'InsertPhoto',
       text: 'InsertPhoto',
-      tag: <InsertPhoto />,
+      tag: (size: string) => <InsertPhoto fontSize={size} />,
       ligature: 'photo, image1, figures',
       description: 'import { InsertPhoto } from "@epo/epods-svg-icons/lib/Icons/InsertPhoto"',
     },
@@ -8007,7 +8007,7 @@ export const data = [
     data: {
       title: 'InsertMedia',
       text: 'InsertMedia',
-      tag: <InsertMedia />,
+      tag: (size: string) => <InsertMedia fontSize={size} />,
       ligature: 'insert_media',
       description: 'import { InsertMedia } from "@epo/epods-svg-icons/lib/Icons/InsertMedia"',
     },
@@ -8016,7 +8016,7 @@ export const data = [
     data: {
       title: 'InsertLink',
       text: 'InsertLink',
-      tag: <InsertLink />,
+      tag: (size: string) => <InsertLink fontSize={size} />,
       ligature: 'link',
       description: 'import { InsertLink } from "@epo/epods-svg-icons/lib/Icons/InsertLink"',
     },
@@ -8025,7 +8025,7 @@ export const data = [
     data: {
       title: 'InsertInvitation',
       text: 'InsertInvitation',
-      tag: <InsertInvitation />,
+      tag: (size: string) => <InsertInvitation fontSize={size} />,
       ligature: 'insert_invitation1',
       description: 'import { InsertInvitation } from "@epo/epods-svg-icons/lib/Icons/InsertInvitation"',
     },
@@ -8034,7 +8034,7 @@ export const data = [
     data: {
       title: 'InsertEmoticon',
       text: 'InsertEmoticon',
-      tag: <InsertEmoticon />,
+      tag: (size: string) => <InsertEmoticon fontSize={size} />,
       ligature: 'tag_faces',
       description: 'import { InsertEmoticon } from "@epo/epods-svg-icons/lib/Icons/InsertEmoticon"',
     },
@@ -8043,7 +8043,7 @@ export const data = [
     data: {
       title: 'InsertDriveFileOutline',
       text: 'InsertDriveFileOutline',
-      tag: <InsertDriveFileOutline />,
+      tag: (size: string) => <InsertDriveFileOutline fontSize={size} />,
       ligature: 'insert_drive_file_outline',
       description: 'import { InsertDriveFileOutline } from "@epo/epods-svg-icons/lib/Icons/InsertDriveFileOutline"',
     },
@@ -8052,7 +8052,7 @@ export const data = [
     data: {
       title: 'InsertDriveFile',
       text: 'InsertDriveFile',
-      tag: <InsertDriveFile />,
+      tag: (size: string) => <InsertDriveFile fontSize={size} />,
       ligature: 'insert_drive_file',
       description: 'import { InsertDriveFile } from "@epo/epods-svg-icons/lib/Icons/InsertDriveFile"',
     },
@@ -8061,7 +8061,7 @@ export const data = [
     data: {
       title: 'InsertComment',
       text: 'InsertComment',
-      tag: <InsertComment />,
+      tag: (size: string) => <InsertComment fontSize={size} />,
       ligature: 'insert_comment',
       description: 'import { InsertComment } from "@epo/epods-svg-icons/lib/Icons/InsertComment"',
     },
@@ -8070,7 +8070,7 @@ export const data = [
     data: {
       title: 'InsertChart',
       text: 'InsertChart',
-      tag: <InsertChart />,
+      tag: (size: string) => <InsertChart fontSize={size} />,
       ligature: 'poll',
       description: 'import { InsertChart } from "@epo/epods-svg-icons/lib/Icons/InsertChart"',
     },
@@ -8079,7 +8079,7 @@ export const data = [
     data: {
       title: 'Input',
       text: 'Input',
-      tag: <Input />,
+      tag: (size: string) => <Input fontSize={size} />,
       ligature: 'input',
       description: 'import { Input } from "@epo/epods-svg-icons/lib/Icons/Input"',
     },
@@ -8088,7 +8088,7 @@ export const data = [
     data: {
       title: 'InfoOutline',
       text: 'InfoOutline',
-      tag: <InfoOutline />,
+      tag: (size: string) => <InfoOutline fontSize={size} />,
       ligature: 'info_outline',
       description: 'import { InfoOutline } from "@epo/epods-svg-icons/lib/Icons/InfoOutline"',
     },
@@ -8097,7 +8097,7 @@ export const data = [
     data: {
       title: 'Info',
       text: 'Info',
-      tag: <Info />,
+      tag: (size: string) => <Info fontSize={size} />,
       ligature: 'info',
       description: 'import { Info } from "@epo/epods-svg-icons/lib/Icons/Info"',
     },
@@ -8106,7 +8106,7 @@ export const data = [
     data: {
       title: 'IndeterminateCheckBox',
       text: 'IndeterminateCheckBox',
-      tag: <IndeterminateCheckBox />,
+      tag: (size: string) => <IndeterminateCheckBox fontSize={size} />,
       ligature: 'indeterminate_check_box',
       description: 'import { IndeterminateCheckBox } from "@epo/epods-svg-icons/lib/Icons/IndeterminateCheckBox"',
     },
@@ -8115,7 +8115,7 @@ export const data = [
     data: {
       title: 'IncomingArrow',
       text: 'IncomingArrow',
-      tag: <IncomingArrow />,
+      tag: (size: string) => <IncomingArrow fontSize={size} />,
       ligature: 'incoming_arrow',
       description: 'import { IncomingArrow } from "@epo/epods-svg-icons/lib/Icons/IncomingArrow"',
     },
@@ -8124,7 +8124,7 @@ export const data = [
     data: {
       title: 'Inbox',
       text: 'Inbox',
-      tag: <Inbox />,
+      tag: (size: string) => <Inbox fontSize={size} />,
       ligature: 'inbox',
       description: 'import { Inbox } from "@epo/epods-svg-icons/lib/Icons/Inbox"',
     },
@@ -8133,7 +8133,7 @@ export const data = [
     data: {
       title: 'ImportantDevices',
       text: 'ImportantDevices',
-      tag: <ImportantDevices />,
+      tag: (size: string) => <ImportantDevices fontSize={size} />,
       ligature: 'important_devices',
       description: 'import { ImportantDevices } from "@epo/epods-svg-icons/lib/Icons/ImportantDevices"',
     },
@@ -8142,7 +8142,7 @@ export const data = [
     data: {
       title: 'ImportExport',
       text: 'ImportExport',
-      tag: <ImportExport />,
+      tag: (size: string) => <ImportExport fontSize={size} />,
       ligature: 'import_export',
       description: 'import { ImportExport } from "@epo/epods-svg-icons/lib/Icons/ImportExport"',
     },
@@ -8151,7 +8151,7 @@ export const data = [
     data: {
       title: 'ImportContacts',
       text: 'ImportContacts',
-      tag: <ImportContacts />,
+      tag: (size: string) => <ImportContacts fontSize={size} />,
       ligature: 'import_contacts',
       description: 'import { ImportContacts } from "@epo/epods-svg-icons/lib/Icons/ImportContacts"',
     },
@@ -8160,7 +8160,7 @@ export const data = [
     data: {
       title: 'Import',
       text: 'Import',
-      tag: <Import />,
+      tag: (size: string) => <Import fontSize={size} />,
       ligature: 'import',
       description: 'import { Import } from "@epo/epods-svg-icons/lib/Icons/Import"',
     },
@@ -8169,7 +8169,7 @@ export const data = [
     data: {
       title: 'ImageSearch',
       text: 'ImageSearch',
-      tag: <ImageSearch />,
+      tag: (size: string) => <ImageSearch fontSize={size} />,
       ligature: 'figures_search',
       description: 'import { ImageSearch } from "@epo/epods-svg-icons/lib/Icons/ImageSearch"',
     },
@@ -8178,7 +8178,7 @@ export const data = [
     data: {
       title: 'ImageOutline',
       text: 'ImageOutline',
-      tag: <ImageOutline />,
+      tag: (size: string) => <ImageOutline fontSize={size} />,
       ligature: 'image_outline, photo_outline',
       description: 'import { ImageOutline } from "@epo/epods-svg-icons/lib/Icons/ImageOutline"',
     },
@@ -8187,7 +8187,7 @@ export const data = [
     data: {
       title: 'ImageAspectRatio',
       text: 'ImageAspectRatio',
-      tag: <ImageAspectRatio />,
+      tag: (size: string) => <ImageAspectRatio fontSize={size} />,
       ligature: 'image_aspect_ratio',
       description: 'import { ImageAspectRatio } from "@epo/epods-svg-icons/lib/Icons/ImageAspectRatio"',
     },
@@ -8196,7 +8196,7 @@ export const data = [
     data: {
       title: 'Image',
       text: 'Image',
-      tag: <Image />,
+      tag: (size: string) => <Image fontSize={size} />,
       ligature: 'photo, image1, figures',
       description: 'import { Image } from "@epo/epods-svg-icons/lib/Icons/Image"',
     },
@@ -8205,7 +8205,7 @@ export const data = [
     data: {
       title: 'HumanMaleBoard',
       text: 'HumanMaleBoard',
-      tag: <HumanMaleBoard />,
+      tag: (size: string) => <HumanMaleBoard fontSize={size} />,
       ligature: 'human_male_board',
       description: 'import { HumanMaleBoard } from "@epo/epods-svg-icons/lib/Icons/HumanMaleBoard"',
     },
@@ -8214,7 +8214,7 @@ export const data = [
     data: {
       title: 'HumanHandsup',
       text: 'HumanHandsup',
-      tag: <HumanHandsup />,
+      tag: (size: string) => <HumanHandsup fontSize={size} />,
       ligature: 'human_handsup',
       description: 'import { HumanHandsup } from "@epo/epods-svg-icons/lib/Icons/HumanHandsup"',
     },
@@ -8223,7 +8223,7 @@ export const data = [
     data: {
       title: 'Https',
       text: 'Https',
-      tag: <Https />,
+      tag: (size: string) => <Https fontSize={size} />,
       ligature: 'lock',
       description: 'import { Https } from "@epo/epods-svg-icons/lib/Icons/Https"',
     },
@@ -8232,7 +8232,7 @@ export const data = [
     data: {
       title: 'Http',
       text: 'Http',
-      tag: <Http />,
+      tag: (size: string) => <Http fontSize={size} />,
       ligature: 'http',
       description: 'import { Http } from "@epo/epods-svg-icons/lib/Icons/Http"',
     },
@@ -8241,7 +8241,7 @@ export const data = [
     data: {
       title: 'HouseCircleOutline',
       text: 'HouseCircleOutline',
-      tag: <HouseCircleOutline />,
+      tag: (size: string) => <HouseCircleOutline fontSize={size} />,
       ligature: 'house_circle_outline',
       description: 'import { HouseCircleOutline } from "@epo/epods-svg-icons/lib/Icons/HouseCircleOutline"',
     },
@@ -8250,7 +8250,7 @@ export const data = [
     data: {
       title: 'HourglassFull',
       text: 'HourglassFull',
-      tag: <HourglassFull />,
+      tag: (size: string) => <HourglassFull fontSize={size} />,
       ligature: 'hourglass_full',
       description: 'import { HourglassFull } from "@epo/epods-svg-icons/lib/Icons/HourglassFull"',
     },
@@ -8259,7 +8259,7 @@ export const data = [
     data: {
       title: 'HourglassEmpty',
       text: 'HourglassEmpty',
-      tag: <HourglassEmpty />,
+      tag: (size: string) => <HourglassEmpty fontSize={size} />,
       ligature: 'hourglass_empty',
       description: 'import { HourglassEmpty } from "@epo/epods-svg-icons/lib/Icons/HourglassEmpty"',
     },
@@ -8268,7 +8268,7 @@ export const data = [
     data: {
       title: 'Hotel',
       text: 'Hotel',
-      tag: <Hotel />,
+      tag: (size: string) => <Hotel fontSize={size} />,
       ligature: 'local_hotel',
       description: 'import { Hotel } from "@epo/epods-svg-icons/lib/Icons/Hotel"',
     },
@@ -8277,7 +8277,7 @@ export const data = [
     data: {
       title: 'HotTub',
       text: 'HotTub',
-      tag: <HotTub />,
+      tag: (size: string) => <HotTub fontSize={size} />,
       ligature: 'hot_tub',
       description: 'import { HotTub } from "@epo/epods-svg-icons/lib/Icons/HotTub"',
     },
@@ -8286,7 +8286,7 @@ export const data = [
     data: {
       title: 'HomeHeart',
       text: 'HomeHeart',
-      tag: <HomeHeart />,
+      tag: (size: string) => <HomeHeart fontSize={size} />,
       ligature: 'home_heart',
       description: 'import { HomeHeart } from "@epo/epods-svg-icons/lib/Icons/HomeHeart"',
     },
@@ -8295,7 +8295,7 @@ export const data = [
     data: {
       title: 'Home',
       text: 'Home',
-      tag: <Home />,
+      tag: (size: string) => <Home fontSize={size} />,
       ligature: 'home',
       description: 'import { Home } from "@epo/epods-svg-icons/lib/Icons/Home"',
     },
@@ -8304,7 +8304,7 @@ export const data = [
     data: {
       title: 'HistoryToggleOff',
       text: 'HistoryToggleOff',
-      tag: <HistoryToggleOff />,
+      tag: (size: string) => <HistoryToggleOff fontSize={size} />,
       ligature: 'history_toggle_off',
       description: 'import { HistoryToggleOff } from "@epo/epods-svg-icons/lib/Icons/HistoryToggleOff"',
     },
@@ -8313,7 +8313,7 @@ export const data = [
     data: {
       title: 'History',
       text: 'History',
-      tag: <History />,
+      tag: (size: string) => <History fontSize={size} />,
       ligature: 'restore',
       description: 'import { History } from "@epo/epods-svg-icons/lib/Icons/History"',
     },
@@ -8322,7 +8322,7 @@ export const data = [
     data: {
       title: 'HighlightOff',
       text: 'HighlightOff',
-      tag: <HighlightOff />,
+      tag: (size: string) => <HighlightOff fontSize={size} />,
       ligature: 'highlight_off',
       description: 'import { HighlightOff } from "@epo/epods-svg-icons/lib/Icons/HighlightOff"',
     },
@@ -8331,7 +8331,7 @@ export const data = [
     data: {
       title: 'Highlight',
       text: 'Highlight',
-      tag: <Highlight />,
+      tag: (size: string) => <Highlight fontSize={size} />,
       ligature: 'highlight',
       description: 'import { Highlight } from "@epo/epods-svg-icons/lib/Icons/Highlight"',
     },
@@ -8340,7 +8340,7 @@ export const data = [
     data: {
       title: 'HighQualityOutline',
       text: 'HighQualityOutline',
-      tag: <HighQualityOutline />,
+      tag: (size: string) => <HighQualityOutline fontSize={size} />,
       ligature: 'high_quality_outline',
       description: 'import { HighQualityOutline } from "@epo/epods-svg-icons/lib/Icons/HighQualityOutline"',
     },
@@ -8349,7 +8349,7 @@ export const data = [
     data: {
       title: 'HighQuality',
       text: 'HighQuality',
-      tag: <HighQuality />,
+      tag: (size: string) => <HighQuality fontSize={size} />,
       ligature: 'high_quality',
       description: 'import { HighQuality } from "@epo/epods-svg-icons/lib/Icons/HighQuality"',
     },
@@ -8358,7 +8358,7 @@ export const data = [
     data: {
       title: 'HideTimeline',
       text: 'HideTimeline',
-      tag: <HideTimeline />,
+      tag: (size: string) => <HideTimeline fontSize={size} />,
       ligature: 'hide_timeline',
       description: 'import { HideTimeline } from "@epo/epods-svg-icons/lib/Icons/HideTimeline"',
     },
@@ -8367,7 +8367,7 @@ export const data = [
     data: {
       title: 'HideContent',
       text: 'HideContent',
-      tag: <HideContent />,
+      tag: (size: string) => <HideContent fontSize={size} />,
       ligature: 'hide_content',
       description: 'import { HideContent } from "@epo/epods-svg-icons/lib/Icons/HideContent"',
     },
@@ -8376,7 +8376,7 @@ export const data = [
     data: {
       title: 'HideAnnotations',
       text: 'HideAnnotations',
-      tag: <HideAnnotations />,
+      tag: (size: string) => <HideAnnotations fontSize={size} />,
       ligature: 'hide_annotations',
       description: 'import { HideAnnotations } from "@epo/epods-svg-icons/lib/Icons/HideAnnotations"',
     },
@@ -8385,7 +8385,7 @@ export const data = [
     data: {
       title: 'HelpOutline',
       text: 'HelpOutline',
-      tag: <HelpOutline />,
+      tag: (size: string) => <HelpOutline fontSize={size} />,
       ligature: 'help_outline',
       description: 'import { HelpOutline } from "@epo/epods-svg-icons/lib/Icons/HelpOutline"',
     },
@@ -8394,7 +8394,7 @@ export const data = [
     data: {
       title: 'Help',
       text: 'Help',
-      tag: <Help />,
+      tag: (size: string) => <Help fontSize={size} />,
       ligature: 'help',
       description: 'import { Help } from "@epo/epods-svg-icons/lib/Icons/Help"',
     },
@@ -8403,7 +8403,7 @@ export const data = [
     data: {
       title: 'Hearing',
       text: 'Hearing',
-      tag: <Hearing />,
+      tag: (size: string) => <Hearing fontSize={size} />,
       ligature: 'hearing',
       description: 'import { Hearing } from "@epo/epods-svg-icons/lib/Icons/Hearing"',
     },
@@ -8412,7 +8412,7 @@ export const data = [
     data: {
       title: 'HealingA',
       text: 'HealingA',
-      tag: <HealingA />,
+      tag: (size: string) => <HealingA fontSize={size} />,
       ligature: 'healing1',
       description: 'import { HealingA } from "@epo/epods-svg-icons/lib/Icons/HealingA"',
     },
@@ -8421,7 +8421,7 @@ export const data = [
     data: {
       title: 'Healing',
       text: 'Healing',
-      tag: <Healing />,
+      tag: (size: string) => <Healing fontSize={size} />,
       ligature: 'healing',
       description: 'import { Healing } from "@epo/epods-svg-icons/lib/Icons/Healing"',
     },
@@ -8430,7 +8430,7 @@ export const data = [
     data: {
       title: 'HeadsetMic',
       text: 'HeadsetMic',
-      tag: <HeadsetMic />,
+      tag: (size: string) => <HeadsetMic fontSize={size} />,
       ligature: 'headset_mic',
       description: 'import { HeadsetMic } from "@epo/epods-svg-icons/lib/Icons/HeadsetMic"',
     },
@@ -8439,7 +8439,7 @@ export const data = [
     data: {
       title: 'Headset',
       text: 'Headset',
-      tag: <Headset />,
+      tag: (size: string) => <Headset fontSize={size} />,
       ligature: 'headset',
       description: 'import { Headset } from "@epo/epods-svg-icons/lib/Icons/Headset"',
     },
@@ -8448,7 +8448,7 @@ export const data = [
     data: {
       title: 'HeadSnowflake',
       text: 'HeadSnowflake',
-      tag: <HeadSnowflake />,
+      tag: (size: string) => <HeadSnowflake fontSize={size} />,
       ligature: 'head_snowflake',
       description: 'import { HeadSnowflake } from "@epo/epods-svg-icons/lib/Icons/HeadSnowflake"',
     },
@@ -8457,7 +8457,7 @@ export const data = [
     data: {
       title: 'Head',
       text: 'Head',
-      tag: <Head />,
+      tag: (size: string) => <Head fontSize={size} />,
       ligature: 'head',
       description: 'import { Head } from "@epo/epods-svg-icons/lib/Icons/Head"',
     },
@@ -8466,7 +8466,7 @@ export const data = [
     data: {
       title: 'HdrWeak',
       text: 'HdrWeak',
-      tag: <HdrWeak />,
+      tag: (size: string) => <HdrWeak fontSize={size} />,
       ligature: 'hdr_weak',
       description: 'import { HdrWeak } from "@epo/epods-svg-icons/lib/Icons/HdrWeak"',
     },
@@ -8475,7 +8475,7 @@ export const data = [
     data: {
       title: 'HdrStrong',
       text: 'HdrStrong',
-      tag: <HdrStrong />,
+      tag: (size: string) => <HdrStrong fontSize={size} />,
       ligature: 'hdr_strong',
       description: 'import { HdrStrong } from "@epo/epods-svg-icons/lib/Icons/HdrStrong"',
     },
@@ -8484,7 +8484,7 @@ export const data = [
     data: {
       title: 'HdrOn',
       text: 'HdrOn',
-      tag: <HdrOn />,
+      tag: (size: string) => <HdrOn fontSize={size} />,
       ligature: 'hdr_on',
       description: 'import { HdrOn } from "@epo/epods-svg-icons/lib/Icons/HdrOn"',
     },
@@ -8493,7 +8493,7 @@ export const data = [
     data: {
       title: 'HdrOff',
       text: 'HdrOff',
-      tag: <HdrOff />,
+      tag: (size: string) => <HdrOff fontSize={size} />,
       ligature: 'hdr_off',
       description: 'import { HdrOff } from "@epo/epods-svg-icons/lib/Icons/HdrOff"',
     },
@@ -8502,7 +8502,7 @@ export const data = [
     data: {
       title: 'Hd',
       text: 'Hd',
-      tag: <Hd />,
+      tag: (size: string) => <Hd fontSize={size} />,
       ligature: 'hd',
       description: 'import { Hd } from "@epo/epods-svg-icons/lib/Icons/Hd"',
     },
@@ -8511,7 +8511,7 @@ export const data = [
     data: {
       title: 'HandshakeOutline',
       text: 'HandshakeOutline',
-      tag: <HandshakeOutline />,
+      tag: (size: string) => <HandshakeOutline fontSize={size} />,
       ligature: 'handshake_outline',
       description: 'import { HandshakeOutline } from "@epo/epods-svg-icons/lib/Icons/HandshakeOutline"',
     },
@@ -8520,7 +8520,7 @@ export const data = [
     data: {
       title: 'Handshake',
       text: 'Handshake',
-      tag: <Handshake />,
+      tag: (size: string) => <Handshake fontSize={size} />,
       ligature: 'handshake',
       description: 'import { Handshake } from "@epo/epods-svg-icons/lib/Icons/Handshake"',
     },
@@ -8529,7 +8529,7 @@ export const data = [
     data: {
       title: 'GroupWorkOutline',
       text: 'GroupWorkOutline',
-      tag: <GroupWorkOutline />,
+      tag: (size: string) => <GroupWorkOutline fontSize={size} />,
       ligature: 'group_work_outline',
       description: 'import { GroupWorkOutline } from "@epo/epods-svg-icons/lib/Icons/GroupWorkOutline"',
     },
@@ -8538,7 +8538,7 @@ export const data = [
     data: {
       title: 'GroupWork',
       text: 'GroupWork',
-      tag: <GroupWork />,
+      tag: (size: string) => <GroupWork fontSize={size} />,
       ligature: 'group_work',
       description: 'import { GroupWork } from "@epo/epods-svg-icons/lib/Icons/GroupWork"',
     },
@@ -8547,7 +8547,7 @@ export const data = [
     data: {
       title: 'GroupOutline',
       text: 'GroupOutline',
-      tag: <GroupOutline />,
+      tag: (size: string) => <GroupOutline fontSize={size} />,
       ligature: 'group_outline',
       description: 'import { GroupOutline } from "@epo/epods-svg-icons/lib/Icons/GroupOutline"',
     },
@@ -8556,7 +8556,7 @@ export const data = [
     data: {
       title: 'GroupFilled',
       text: 'GroupFilled',
-      tag: <GroupFilled />,
+      tag: (size: string) => <GroupFilled fontSize={size} />,
       ligature: 'group_filled',
       description: 'import { GroupFilled } from "@epo/epods-svg-icons/lib/Icons/GroupFilled"',
     },
@@ -8565,7 +8565,7 @@ export const data = [
     data: {
       title: 'GroupAdd',
       text: 'GroupAdd',
-      tag: <GroupAdd />,
+      tag: (size: string) => <GroupAdd fontSize={size} />,
       ligature: 'group_add',
       description: 'import { GroupAdd } from "@epo/epods-svg-icons/lib/Icons/GroupAdd"',
     },
@@ -8574,7 +8574,7 @@ export const data = [
     data: {
       title: 'Group',
       text: 'Group',
-      tag: <Group />,
+      tag: (size: string) => <Group fontSize={size} />,
       ligature: 'people',
       description: 'import { Group } from "@epo/epods-svg-icons/lib/Icons/Group"',
     },
@@ -8583,7 +8583,7 @@ export const data = [
     data: {
       title: 'Gripper',
       text: 'Gripper',
-      tag: <Gripper />,
+      tag: (size: string) => <Gripper fontSize={size} />,
       ligature: 'gripper',
       description: 'import { Gripper } from "@epo/epods-svg-icons/lib/Icons/Gripper"',
     },
@@ -8592,7 +8592,7 @@ export const data = [
     data: {
       title: 'GridOn',
       text: 'GridOn',
-      tag: <GridOn />,
+      tag: (size: string) => <GridOn fontSize={size} />,
       ligature: 'grid_on',
       description: 'import { GridOn } from "@epo/epods-svg-icons/lib/Icons/GridOn"',
     },
@@ -8601,7 +8601,7 @@ export const data = [
     data: {
       title: 'GridOff',
       text: 'GridOff',
-      tag: <GridOff />,
+      tag: (size: string) => <GridOff fontSize={size} />,
       ligature: 'grid_off',
       description: 'import { GridOff } from "@epo/epods-svg-icons/lib/Icons/GridOff"',
     },
@@ -8610,7 +8610,7 @@ export const data = [
     data: {
       title: 'GraphicEq',
       text: 'GraphicEq',
-      tag: <GraphicEq />,
+      tag: (size: string) => <GraphicEq fontSize={size} />,
       ligature: 'graphic_eq',
       description: 'import { GraphicEq } from "@epo/epods-svg-icons/lib/Icons/GraphicEq"',
     },
@@ -8619,7 +8619,7 @@ export const data = [
     data: {
       title: 'Grain',
       text: 'Grain',
-      tag: <Grain />,
+      tag: (size: string) => <Grain fontSize={size} />,
       ligature: 'grain',
       description: 'import { Grain } from "@epo/epods-svg-icons/lib/Icons/Grain"',
     },
@@ -8628,7 +8628,7 @@ export const data = [
     data: {
       title: 'Gradient',
       text: 'Gradient',
-      tag: <Gradient />,
+      tag: (size: string) => <Gradient fontSize={size} />,
       ligature: 'gradient',
       description: 'import { Gradient } from "@epo/epods-svg-icons/lib/Icons/Gradient"',
     },
@@ -8637,7 +8637,7 @@ export const data = [
     data: {
       title: 'Grade',
       text: 'Grade',
-      tag: <Grade />,
+      tag: (size: string) => <Grade fontSize={size} />,
       ligature: 'star',
       description: 'import { Grade } from "@epo/epods-svg-icons/lib/Icons/Grade"',
     },
@@ -8646,7 +8646,7 @@ export const data = [
     data: {
       title: 'GpsOff',
       text: 'GpsOff',
-      tag: <GpsOff />,
+      tag: (size: string) => <GpsOff fontSize={size} />,
       ligature: 'location_disabled',
       description: 'import { GpsOff } from "@epo/epods-svg-icons/lib/Icons/GpsOff"',
     },
@@ -8655,7 +8655,7 @@ export const data = [
     data: {
       title: 'GpsNotFixed',
       text: 'GpsNotFixed',
-      tag: <GpsNotFixed />,
+      tag: (size: string) => <GpsNotFixed fontSize={size} />,
       ligature: 'location_searching',
       description: 'import { GpsNotFixed } from "@epo/epods-svg-icons/lib/Icons/GpsNotFixed"',
     },
@@ -8664,7 +8664,7 @@ export const data = [
     data: {
       title: 'GpsFixed',
       text: 'GpsFixed',
-      tag: <GpsFixed />,
+      tag: (size: string) => <GpsFixed fontSize={size} />,
       ligature: 'my_location',
       description: 'import { GpsFixed } from "@epo/epods-svg-icons/lib/Icons/GpsFixed"',
     },
@@ -8673,7 +8673,7 @@ export const data = [
     data: {
       title: 'GoogleClassroom',
       text: 'GoogleClassroom',
-      tag: <GoogleClassroom />,
+      tag: (size: string) => <GoogleClassroom fontSize={size} />,
       ligature: 'google_classroom',
       description: 'import { GoogleClassroom } from "@epo/epods-svg-icons/lib/Icons/GoogleClassroom"',
     },
@@ -8682,7 +8682,7 @@ export const data = [
     data: {
       title: 'GolfCourse',
       text: 'GolfCourse',
-      tag: <GolfCourse />,
+      tag: (size: string) => <GolfCourse fontSize={size} />,
       ligature: 'golf_course',
       description: 'import { GolfCourse } from "@epo/epods-svg-icons/lib/Icons/GolfCourse"',
     },
@@ -8691,7 +8691,7 @@ export const data = [
     data: {
       title: 'Goat',
       text: 'Goat',
-      tag: <Goat />,
+      tag: (size: string) => <Goat fontSize={size} />,
       ligature: 'goat',
       description: 'import { Goat } from "@epo/epods-svg-icons/lib/Icons/Goat"',
     },
@@ -8700,7 +8700,7 @@ export const data = [
     data: {
       title: 'GlobalTime',
       text: 'GlobalTime',
-      tag: <GlobalTime />,
+      tag: (size: string) => <GlobalTime fontSize={size} />,
       ligature: 'global_time',
       description: 'import { GlobalTime } from "@epo/epods-svg-icons/lib/Icons/GlobalTime"',
     },
@@ -8709,7 +8709,7 @@ export const data = [
     data: {
       title: 'Gif',
       text: 'Gif',
-      tag: <Gif />,
+      tag: (size: string) => <Gif fontSize={size} />,
       ligature: 'gif',
       description: 'import { Gif } from "@epo/epods-svg-icons/lib/Icons/Gif"',
     },
@@ -8718,7 +8718,7 @@ export const data = [
     data: {
       title: 'GetApp',
       text: 'GetApp',
-      tag: <GetApp />,
+      tag: (size: string) => <GetApp fontSize={size} />,
       ligature: 'file_download, get_app',
       description: 'import { GetApp } from "@epo/epods-svg-icons/lib/Icons/GetApp"',
     },
@@ -8727,7 +8727,7 @@ export const data = [
     data: {
       title: 'Gesture',
       text: 'Gesture',
-      tag: <Gesture />,
+      tag: (size: string) => <Gesture fontSize={size} />,
       ligature: 'gesture',
       description: 'import { Gesture } from "@epo/epods-svg-icons/lib/Icons/Gesture"',
     },
@@ -8736,7 +8736,7 @@ export const data = [
     data: {
       title: 'Gavel',
       text: 'Gavel',
-      tag: <Gavel />,
+      tag: (size: string) => <Gavel fontSize={size} />,
       ligature: 'gavel',
       description: 'import { Gavel } from "@epo/epods-svg-icons/lib/Icons/Gavel"',
     },
@@ -8745,7 +8745,7 @@ export const data = [
     data: {
       title: 'Games',
       text: 'Games',
-      tag: <Games />,
+      tag: (size: string) => <Games fontSize={size} />,
       ligature: 'games',
       description: 'import { Games } from "@epo/epods-svg-icons/lib/Icons/Games"',
     },
@@ -8754,7 +8754,7 @@ export const data = [
     data: {
       title: 'Gamepad',
       text: 'Gamepad',
-      tag: <Gamepad />,
+      tag: (size: string) => <Gamepad fontSize={size} />,
       ligature: 'games',
       description: 'import { Gamepad } from "@epo/epods-svg-icons/lib/Icons/Gamepad"',
     },
@@ -8763,7 +8763,7 @@ export const data = [
     data: {
       title: 'GTranslate',
       text: 'GTranslate',
-      tag: <GTranslate />,
+      tag: (size: string) => <GTranslate fontSize={size} />,
       ligature: 'g_translate',
       description: 'import { GTranslate } from "@epo/epods-svg-icons/lib/Icons/GTranslate"',
     },
@@ -8772,7 +8772,7 @@ export const data = [
     data: {
       title: 'FunnelOutlineOff',
       text: 'FunnelOutlineOff',
-      tag: <FunnelOutlineOff />,
+      tag: (size: string) => <FunnelOutlineOff fontSize={size} />,
       ligature: 'filter_funnel_outline_off',
       description: 'import { FunnelOutlineOff } from "@epo/epods-svg-icons/lib/Icons/FunnelOutlineOff"',
     },
@@ -8781,7 +8781,7 @@ export const data = [
     data: {
       title: 'FunnelOff',
       text: 'FunnelOff',
-      tag: <FunnelOff />,
+      tag: (size: string) => <FunnelOff fontSize={size} />,
       ligature: 'filter_funnel_off',
       description: 'import { FunnelOff } from "@epo/epods-svg-icons/lib/Icons/FunnelOff"',
     },
@@ -8790,7 +8790,7 @@ export const data = [
     data: {
       title: 'Functions',
       text: 'Functions',
-      tag: <Functions />,
+      tag: (size: string) => <Functions fontSize={size} />,
       ligature: 'functions',
       description: 'import { Functions } from "@epo/epods-svg-icons/lib/Icons/Functions"',
     },
@@ -8799,7 +8799,7 @@ export const data = [
     data: {
       title: 'FullscreenExit',
       text: 'FullscreenExit',
-      tag: <FullscreenExit />,
+      tag: (size: string) => <FullscreenExit fontSize={size} />,
       ligature: 'fullscreen_exit',
       description: 'import { FullscreenExit } from "@epo/epods-svg-icons/lib/Icons/FullscreenExit"',
     },
@@ -8808,7 +8808,7 @@ export const data = [
     data: {
       title: 'Fullscreen',
       text: 'Fullscreen',
-      tag: <Fullscreen />,
+      tag: (size: string) => <Fullscreen fontSize={size} />,
       ligature: 'fullscreen',
       description: 'import { Fullscreen } from "@epo/epods-svg-icons/lib/Icons/Fullscreen"',
     },
@@ -8817,7 +8817,7 @@ export const data = [
     data: {
       title: 'FrenchLanguage',
       text: 'FrenchLanguage',
-      tag: <FrenchLanguage />,
+      tag: (size: string) => <FrenchLanguage fontSize={size} />,
       ligature: 'french_language',
       description: 'import { FrenchLanguage } from "@epo/epods-svg-icons/lib/Icons/FrenchLanguage"',
     },
@@ -8826,7 +8826,7 @@ export const data = [
     data: {
       title: 'FreeDrawing',
       text: 'FreeDrawing',
-      tag: <FreeDrawing />,
+      tag: (size: string) => <FreeDrawing fontSize={size} />,
       ligature: 'free_drawing',
       description: 'import { FreeDrawing } from "@epo/epods-svg-icons/lib/Icons/FreeDrawing"',
     },
@@ -8835,7 +8835,7 @@ export const data = [
     data: {
       title: 'FreeBreakfast',
       text: 'FreeBreakfast',
-      tag: <FreeBreakfast />,
+      tag: (size: string) => <FreeBreakfast fontSize={size} />,
       ligature: 'free_breakfast',
       description: 'import { FreeBreakfast } from "@epo/epods-svg-icons/lib/Icons/FreeBreakfast"',
     },
@@ -8844,7 +8844,7 @@ export const data = [
     data: {
       title: 'Foundations',
       text: 'Foundations',
-      tag: <Foundations />,
+      tag: (size: string) => <Foundations fontSize={size} />,
       ligature: 'foundations',
       description: 'import { Foundations } from "@epo/epods-svg-icons/lib/Icons/Foundations"',
     },
@@ -8853,7 +8853,7 @@ export const data = [
     data: {
       title: 'ForwardE',
       text: 'ForwardE',
-      tag: <ForwardE />,
+      tag: (size: string) => <ForwardE fontSize={size} />,
       ligature: 'forward_5',
       description: 'import { ForwardE } from "@epo/epods-svg-icons/lib/Icons/ForwardE"',
     },
@@ -8862,7 +8862,7 @@ export const data = [
     data: {
       title: 'ForwardCO',
       text: 'ForwardCO',
-      tag: <ForwardCO />,
+      tag: (size: string) => <ForwardCO fontSize={size} />,
       ligature: 'forward_30',
       description: 'import { ForwardCO } from "@epo/epods-svg-icons/lib/Icons/ForwardCO"',
     },
@@ -8871,7 +8871,7 @@ export const data = [
     data: {
       title: 'ForwardAO',
       text: 'ForwardAO',
-      tag: <ForwardAO />,
+      tag: (size: string) => <ForwardAO fontSize={size} />,
       ligature: 'forward_10',
       description: 'import { ForwardAO } from "@epo/epods-svg-icons/lib/Icons/ForwardAO"',
     },
@@ -8880,7 +8880,7 @@ export const data = [
     data: {
       title: 'Forward',
       text: 'Forward',
-      tag: <Forward />,
+      tag: (size: string) => <Forward fontSize={size} />,
       ligature: 'forward',
       description: 'import { Forward } from "@epo/epods-svg-icons/lib/Icons/Forward"',
     },
@@ -8889,7 +8889,7 @@ export const data = [
     data: {
       title: 'ForumOutline',
       text: 'ForumOutline',
-      tag: <ForumOutline />,
+      tag: (size: string) => <ForumOutline fontSize={size} />,
       ligature: 'forum_outline',
       description: 'import { ForumOutline } from "@epo/epods-svg-icons/lib/Icons/ForumOutline"',
     },
@@ -8898,7 +8898,7 @@ export const data = [
     data: {
       title: 'Forum',
       text: 'Forum',
-      tag: <Forum />,
+      tag: (size: string) => <Forum fontSize={size} />,
       ligature: 'question_answer',
       description: 'import { Forum } from "@epo/epods-svg-icons/lib/Icons/Forum"',
     },
@@ -8907,7 +8907,7 @@ export const data = [
     data: {
       title: 'FormatUnderlined',
       text: 'FormatUnderlined',
-      tag: <FormatUnderlined />,
+      tag: (size: string) => <FormatUnderlined fontSize={size} />,
       ligature: 'format_underlined',
       description: 'import { FormatUnderlined } from "@epo/epods-svg-icons/lib/Icons/FormatUnderlined"',
     },
@@ -8916,7 +8916,7 @@ export const data = [
     data: {
       title: 'FormatTextdirectionRToL',
       text: 'FormatTextdirectionRToL',
-      tag: <FormatTextdirectionRToL />,
+      tag: (size: string) => <FormatTextdirectionRToL fontSize={size} />,
       ligature: 'format_textdirection_r_to_l',
       description: 'import { FormatTextdirectionRToL } from "@epo/epods-svg-icons/lib/Icons/FormatTextdirectionRToL"',
     },
@@ -8925,7 +8925,7 @@ export const data = [
     data: {
       title: 'FormatTextdirectionLToR',
       text: 'FormatTextdirectionLToR',
-      tag: <FormatTextdirectionLToR />,
+      tag: (size: string) => <FormatTextdirectionLToR fontSize={size} />,
       ligature: 'format_textdirection_l_to_r',
       description: 'import { FormatTextdirectionLToR } from "@epo/epods-svg-icons/lib/Icons/FormatTextdirectionLToR"',
     },
@@ -8934,7 +8934,7 @@ export const data = [
     data: {
       title: 'FormatStrikethrough',
       text: 'FormatStrikethrough',
-      tag: <FormatStrikethrough />,
+      tag: (size: string) => <FormatStrikethrough fontSize={size} />,
       ligature: 'format_strikethrough',
       description: 'import { FormatStrikethrough } from "@epo/epods-svg-icons/lib/Icons/FormatStrikethrough"',
     },
@@ -8943,7 +8943,7 @@ export const data = [
     data: {
       title: 'FormatSize',
       text: 'FormatSize',
-      tag: <FormatSize />,
+      tag: (size: string) => <FormatSize fontSize={size} />,
       ligature: 'format_size',
       description: 'import { FormatSize } from "@epo/epods-svg-icons/lib/Icons/FormatSize"',
     },
@@ -8952,7 +8952,7 @@ export const data = [
     data: {
       title: 'FormatShapes',
       text: 'FormatShapes',
-      tag: <FormatShapes />,
+      tag: (size: string) => <FormatShapes fontSize={size} />,
       ligature: 'format_shapes',
       description: 'import { FormatShapes } from "@epo/epods-svg-icons/lib/Icons/FormatShapes"',
     },
@@ -8961,7 +8961,7 @@ export const data = [
     data: {
       title: 'FormatQuote',
       text: 'FormatQuote',
-      tag: <FormatQuote />,
+      tag: (size: string) => <FormatQuote fontSize={size} />,
       ligature: 'format_quote',
       description: 'import { FormatQuote } from "@epo/epods-svg-icons/lib/Icons/FormatQuote"',
     },
@@ -8970,7 +8970,7 @@ export const data = [
     data: {
       title: 'FormatPaint',
       text: 'FormatPaint',
-      tag: <FormatPaint />,
+      tag: (size: string) => <FormatPaint fontSize={size} />,
       ligature: 'format_paint',
       description: 'import { FormatPaint } from "@epo/epods-svg-icons/lib/Icons/FormatPaint"',
     },
@@ -8979,7 +8979,7 @@ export const data = [
     data: {
       title: 'FormatListNumbered',
       text: 'FormatListNumbered',
-      tag: <FormatListNumbered />,
+      tag: (size: string) => <FormatListNumbered fontSize={size} />,
       ligature: 'format_list_numbered',
       description: 'import { FormatListNumbered } from "@epo/epods-svg-icons/lib/Icons/FormatListNumbered"',
     },
@@ -8988,7 +8988,7 @@ export const data = [
     data: {
       title: 'FormatListBulleted',
       text: 'FormatListBulleted',
-      tag: <FormatListBulleted />,
+      tag: (size: string) => <FormatListBulleted fontSize={size} />,
       ligature: 'format_list_bulleted',
       description: 'import { FormatListBulleted } from "@epo/epods-svg-icons/lib/Icons/FormatListBulleted"',
     },
@@ -8997,7 +8997,7 @@ export const data = [
     data: {
       title: 'FormatLineSpacing',
       text: 'FormatLineSpacing',
-      tag: <FormatLineSpacing />,
+      tag: (size: string) => <FormatLineSpacing fontSize={size} />,
       ligature: 'format_line_spacing',
       description: 'import { FormatLineSpacing } from "@epo/epods-svg-icons/lib/Icons/FormatLineSpacing"',
     },
@@ -9006,7 +9006,7 @@ export const data = [
     data: {
       title: 'FormatItalic',
       text: 'FormatItalic',
-      tag: <FormatItalic />,
+      tag: (size: string) => <FormatItalic fontSize={size} />,
       ligature: 'format_italic',
       description: 'import { FormatItalic } from "@epo/epods-svg-icons/lib/Icons/FormatItalic"',
     },
@@ -9015,7 +9015,7 @@ export const data = [
     data: {
       title: 'FormatIndentIncrease',
       text: 'FormatIndentIncrease',
-      tag: <FormatIndentIncrease />,
+      tag: (size: string) => <FormatIndentIncrease fontSize={size} />,
       ligature: 'format_indent_increase',
       description: 'import { FormatIndentIncrease } from "@epo/epods-svg-icons/lib/Icons/FormatIndentIncrease"',
     },
@@ -9024,7 +9024,7 @@ export const data = [
     data: {
       title: 'FormatIndentDecrease',
       text: 'FormatIndentDecrease',
-      tag: <FormatIndentDecrease />,
+      tag: (size: string) => <FormatIndentDecrease fontSize={size} />,
       ligature: 'format_indent_decrease',
       description: 'import { FormatIndentDecrease } from "@epo/epods-svg-icons/lib/Icons/FormatIndentDecrease"',
     },
@@ -9033,7 +9033,7 @@ export const data = [
     data: {
       title: 'FormatColorText',
       text: 'FormatColorText',
-      tag: <FormatColorText />,
+      tag: (size: string) => <FormatColorText fontSize={size} />,
       ligature: 'format_color_text',
       description: 'import { FormatColorText } from "@epo/epods-svg-icons/lib/Icons/FormatColorText"',
     },
@@ -9042,7 +9042,7 @@ export const data = [
     data: {
       title: 'FormatColorReset',
       text: 'FormatColorReset',
-      tag: <FormatColorReset />,
+      tag: (size: string) => <FormatColorReset fontSize={size} />,
       ligature: 'format_color_reset',
       description: 'import { FormatColorReset } from "@epo/epods-svg-icons/lib/Icons/FormatColorReset"',
     },
@@ -9051,7 +9051,7 @@ export const data = [
     data: {
       title: 'FormatColorFill',
       text: 'FormatColorFill',
-      tag: <FormatColorFill />,
+      tag: (size: string) => <FormatColorFill fontSize={size} />,
       ligature: 'format_color_fill',
       description: 'import { FormatColorFill } from "@epo/epods-svg-icons/lib/Icons/FormatColorFill"',
     },
@@ -9060,7 +9060,7 @@ export const data = [
     data: {
       title: 'FormatClear',
       text: 'FormatClear',
-      tag: <FormatClear />,
+      tag: (size: string) => <FormatClear fontSize={size} />,
       ligature: 'format_clear',
       description: 'import { FormatClear } from "@epo/epods-svg-icons/lib/Icons/FormatClear"',
     },
@@ -9069,7 +9069,7 @@ export const data = [
     data: {
       title: 'FormatBold',
       text: 'FormatBold',
-      tag: <FormatBold />,
+      tag: (size: string) => <FormatBold fontSize={size} />,
       ligature: 'format_bold',
       description: 'import { FormatBold } from "@epo/epods-svg-icons/lib/Icons/FormatBold"',
     },
@@ -9078,7 +9078,7 @@ export const data = [
     data: {
       title: 'FormatAlignRight',
       text: 'FormatAlignRight',
-      tag: <FormatAlignRight />,
+      tag: (size: string) => <FormatAlignRight fontSize={size} />,
       ligature: 'format_align_right',
       description: 'import { FormatAlignRight } from "@epo/epods-svg-icons/lib/Icons/FormatAlignRight"',
     },
@@ -9087,7 +9087,7 @@ export const data = [
     data: {
       title: 'FormatAlignLeft',
       text: 'FormatAlignLeft',
-      tag: <FormatAlignLeft />,
+      tag: (size: string) => <FormatAlignLeft fontSize={size} />,
       ligature: 'format_align_left',
       description: 'import { FormatAlignLeft } from "@epo/epods-svg-icons/lib/Icons/FormatAlignLeft"',
     },
@@ -9096,7 +9096,7 @@ export const data = [
     data: {
       title: 'FormatAlignJustify',
       text: 'FormatAlignJustify',
-      tag: <FormatAlignJustify />,
+      tag: (size: string) => <FormatAlignJustify fontSize={size} />,
       ligature: 'format_align_justify',
       description: 'import { FormatAlignJustify } from "@epo/epods-svg-icons/lib/Icons/FormatAlignJustify"',
     },
@@ -9105,7 +9105,7 @@ export const data = [
     data: {
       title: 'FormatAlignCenter',
       text: 'FormatAlignCenter',
-      tag: <FormatAlignCenter />,
+      tag: (size: string) => <FormatAlignCenter fontSize={size} />,
       ligature: 'format_align_center',
       description: 'import { FormatAlignCenter } from "@epo/epods-svg-icons/lib/Icons/FormatAlignCenter"',
     },
@@ -9114,7 +9114,7 @@ export const data = [
     data: {
       title: 'FormalitiesOfficerFill',
       text: 'FormalitiesOfficerFill',
-      tag: <FormalitiesOfficerFill />,
+      tag: (size: string) => <FormalitiesOfficerFill fontSize={size} />,
       ligature: 'formalities_officer_fill',
       description: 'import { FormalitiesOfficerFill } from "@epo/epods-svg-icons/lib/Icons/FormalitiesOfficerFill"',
     },
@@ -9123,7 +9123,7 @@ export const data = [
     data: {
       title: 'FormalitiesOfficer',
       text: 'FormalitiesOfficer',
-      tag: <FormalitiesOfficer />,
+      tag: (size: string) => <FormalitiesOfficer fontSize={size} />,
       ligature: 'formalities_officer',
       description: 'import { FormalitiesOfficer } from "@epo/epods-svg-icons/lib/Icons/FormalitiesOfficer"',
     },
@@ -9132,7 +9132,7 @@ export const data = [
     data: {
       title: 'FormDrafterLogo',
       text: 'FormDrafterLogo',
-      tag: <FormDrafterLogo />,
+      tag: (size: string) => <FormDrafterLogo fontSize={size} />,
       ligature: 'form_drafter_logo',
       description: 'import { FormDrafterLogo } from "@epo/epods-svg-icons/lib/Icons/FormDrafterLogo"',
     },
@@ -9141,7 +9141,7 @@ export const data = [
     data: {
       title: 'FormDrafter',
       text: 'FormDrafter',
-      tag: <FormDrafter />,
+      tag: (size: string) => <FormDrafter fontSize={size} />,
       ligature: 'form_drafter_logo',
       description: 'import { FormDrafter } from "@epo/epods-svg-icons/lib/Icons/FormDrafter"',
     },
@@ -9150,7 +9150,7 @@ export const data = [
     data: {
       title: 'FoodForkDrink',
       text: 'FoodForkDrink',
-      tag: <FoodForkDrink />,
+      tag: (size: string) => <FoodForkDrink fontSize={size} />,
       ligature: 'food_fork_drink',
       description: 'import { FoodForkDrink } from "@epo/epods-svg-icons/lib/Icons/FoodForkDrink"',
     },
@@ -9159,7 +9159,7 @@ export const data = [
     data: {
       title: 'FontSize',
       text: 'FontSize',
-      tag: <FontSize />,
+      tag: (size: string) => <FontSize fontSize={size} />,
       ligature: 'font_size',
       description: 'import { FontSize } from "@epo/epods-svg-icons/lib/Icons/FontSize"',
     },
@@ -9168,7 +9168,7 @@ export const data = [
     data: {
       title: 'FontFamily',
       text: 'FontFamily',
-      tag: <FontFamily />,
+      tag: (size: string) => <FontFamily fontSize={size} />,
       ligature: 'font_family',
       description: 'import { FontFamily } from "@epo/epods-svg-icons/lib/Icons/FontFamily"',
     },
@@ -9177,7 +9177,7 @@ export const data = [
     data: {
       title: 'FontDownload',
       text: 'FontDownload',
-      tag: <FontDownload />,
+      tag: (size: string) => <FontDownload fontSize={size} />,
       ligature: 'font_download',
       description: 'import { FontDownload } from "@epo/epods-svg-icons/lib/Icons/FontDownload"',
     },
@@ -9186,7 +9186,7 @@ export const data = [
     data: {
       title: 'FolderSpecial',
       text: 'FolderSpecial',
-      tag: <FolderSpecial />,
+      tag: (size: string) => <FolderSpecial fontSize={size} />,
       ligature: 'folder_special',
       description: 'import { FolderSpecial } from "@epo/epods-svg-icons/lib/Icons/FolderSpecial"',
     },
@@ -9195,7 +9195,7 @@ export const data = [
     data: {
       title: 'FolderShared',
       text: 'FolderShared',
-      tag: <FolderShared />,
+      tag: (size: string) => <FolderShared fontSize={size} />,
       ligature: 'folder_shared',
       description: 'import { FolderShared } from "@epo/epods-svg-icons/lib/Icons/FolderShared"',
     },
@@ -9204,7 +9204,7 @@ export const data = [
     data: {
       title: 'FolderSearch',
       text: 'FolderSearch',
-      tag: <FolderSearch />,
+      tag: (size: string) => <FolderSearch fontSize={size} />,
       ligature: 'folder_search',
       description: 'import { FolderSearch } from "@epo/epods-svg-icons/lib/Icons/FolderSearch"',
     },
@@ -9213,7 +9213,7 @@ export const data = [
     data: {
       title: 'FolderOpen',
       text: 'FolderOpen',
-      tag: <FolderOpen />,
+      tag: (size: string) => <FolderOpen fontSize={size} />,
       ligature: 'folder_open',
       description: 'import { FolderOpen } from "@epo/epods-svg-icons/lib/Icons/FolderOpen"',
     },
@@ -9222,7 +9222,7 @@ export const data = [
     data: {
       title: 'FolderInformation',
       text: 'FolderInformation',
-      tag: <FolderInformation />,
+      tag: (size: string) => <FolderInformation fontSize={size} />,
       ligature: 'folder_information',
       description: 'import { FolderInformation } from "@epo/epods-svg-icons/lib/Icons/FolderInformation"',
     },
@@ -9231,7 +9231,7 @@ export const data = [
     data: {
       title: 'FolderCogOutline',
       text: 'FolderCogOutline',
-      tag: <FolderCogOutline />,
+      tag: (size: string) => <FolderCogOutline fontSize={size} />,
       ligature: 'folder_cog_outline',
       description: 'import { FolderCogOutline } from "@epo/epods-svg-icons/lib/Icons/FolderCogOutline"',
     },
@@ -9240,7 +9240,7 @@ export const data = [
     data: {
       title: 'FolderAlert',
       text: 'FolderAlert',
-      tag: <FolderAlert />,
+      tag: (size: string) => <FolderAlert fontSize={size} />,
       ligature: 'folder_alert',
       description: 'import { FolderAlert } from "@epo/epods-svg-icons/lib/Icons/FolderAlert"',
     },
@@ -9249,7 +9249,7 @@ export const data = [
     data: {
       title: 'Folder',
       text: 'Folder',
-      tag: <Folder />,
+      tag: (size: string) => <Folder fontSize={size} />,
       ligature: 'folder',
       description: 'import { Folder } from "@epo/epods-svg-icons/lib/Icons/Folder"',
     },
@@ -9258,7 +9258,7 @@ export const data = [
     data: {
       title: 'FloorPlan',
       text: 'FloorPlan',
-      tag: <FloorPlan />,
+      tag: (size: string) => <FloorPlan fontSize={size} />,
       ligature: 'floor_plan',
       description: 'import { FloorPlan } from "@epo/epods-svg-icons/lib/Icons/FloorPlan"',
     },
@@ -9267,7 +9267,7 @@ export const data = [
     data: {
       title: 'FlipToFront',
       text: 'FlipToFront',
-      tag: <FlipToFront />,
+      tag: (size: string) => <FlipToFront fontSize={size} />,
       ligature: 'flip_to_front',
       description: 'import { FlipToFront } from "@epo/epods-svg-icons/lib/Icons/FlipToFront"',
     },
@@ -9276,7 +9276,7 @@ export const data = [
     data: {
       title: 'FlipToBack',
       text: 'FlipToBack',
-      tag: <FlipToBack />,
+      tag: (size: string) => <FlipToBack fontSize={size} />,
       ligature: 'flip_to_back',
       description: 'import { FlipToBack } from "@epo/epods-svg-icons/lib/Icons/FlipToBack"',
     },
@@ -9285,7 +9285,7 @@ export const data = [
     data: {
       title: 'Flip',
       text: 'Flip',
-      tag: <Flip />,
+      tag: (size: string) => <Flip fontSize={size} />,
       ligature: 'flip',
       description: 'import { Flip } from "@epo/epods-svg-icons/lib/Icons/Flip"',
     },
@@ -9294,7 +9294,7 @@ export const data = [
     data: {
       title: 'FlightTakeoff',
       text: 'FlightTakeoff',
-      tag: <FlightTakeoff />,
+      tag: (size: string) => <FlightTakeoff fontSize={size} />,
       ligature: 'flight_takeoff',
       description: 'import { FlightTakeoff } from "@epo/epods-svg-icons/lib/Icons/FlightTakeoff"',
     },
@@ -9303,7 +9303,7 @@ export const data = [
     data: {
       title: 'FlightLand',
       text: 'FlightLand',
-      tag: <FlightLand />,
+      tag: (size: string) => <FlightLand fontSize={size} />,
       ligature: 'flight_land',
       description: 'import { FlightLand } from "@epo/epods-svg-icons/lib/Icons/FlightLand"',
     },
@@ -9312,7 +9312,7 @@ export const data = [
     data: {
       title: 'Flight',
       text: 'Flight',
-      tag: <Flight />,
+      tag: (size: string) => <Flight fontSize={size} />,
       ligature: 'flight',
       description: 'import { Flight } from "@epo/epods-svg-icons/lib/Icons/Flight"',
     },
@@ -9321,7 +9321,7 @@ export const data = [
     data: {
       title: 'FlashOn',
       text: 'FlashOn',
-      tag: <FlashOn />,
+      tag: (size: string) => <FlashOn fontSize={size} />,
       ligature: 'flash_on',
       description: 'import { FlashOn } from "@epo/epods-svg-icons/lib/Icons/FlashOn"',
     },
@@ -9330,7 +9330,7 @@ export const data = [
     data: {
       title: 'FlashOff',
       text: 'FlashOff',
-      tag: <FlashOff />,
+      tag: (size: string) => <FlashOff fontSize={size} />,
       ligature: 'flash_off',
       description: 'import { FlashOff } from "@epo/epods-svg-icons/lib/Icons/FlashOff"',
     },
@@ -9339,7 +9339,7 @@ export const data = [
     data: {
       title: 'FlashAuto',
       text: 'FlashAuto',
-      tag: <FlashAuto />,
+      tag: (size: string) => <FlashAuto fontSize={size} />,
       ligature: 'flash_auto',
       description: 'import { FlashAuto } from "@epo/epods-svg-icons/lib/Icons/FlashAuto"',
     },
@@ -9348,7 +9348,7 @@ export const data = [
     data: {
       title: 'Flare',
       text: 'Flare',
-      tag: <Flare />,
+      tag: (size: string) => <Flare fontSize={size} />,
       ligature: 'flare',
       description: 'import { Flare } from "@epo/epods-svg-icons/lib/Icons/Flare"',
     },
@@ -9357,7 +9357,7 @@ export const data = [
     data: {
       title: 'Flag',
       text: 'Flag',
-      tag: <Flag />,
+      tag: (size: string) => <Flag fontSize={size} />,
       ligature: 'flag',
       description: 'import { Flag } from "@epo/epods-svg-icons/lib/Icons/Flag"',
     },
@@ -9366,7 +9366,7 @@ export const data = [
     data: {
       title: 'FitnessCenter',
       text: 'FitnessCenter',
-      tag: <FitnessCenter />,
+      tag: (size: string) => <FitnessCenter fontSize={size} />,
       ligature: 'fitness_center',
       description: 'import { FitnessCenter } from "@epo/epods-svg-icons/lib/Icons/FitnessCenter"',
     },
@@ -9375,7 +9375,7 @@ export const data = [
     data: {
       title: 'FitPage',
       text: 'FitPage',
-      tag: <FitPage />,
+      tag: (size: string) => <FitPage fontSize={size} />,
       ligature: 'fit_page',
       description: 'import { FitPage } from "@epo/epods-svg-icons/lib/Icons/FitPage"',
     },
@@ -9384,7 +9384,7 @@ export const data = [
     data: {
       title: 'FirstPage',
       text: 'FirstPage',
-      tag: <FirstPage />,
+      tag: (size: string) => <FirstPage fontSize={size} />,
       ligature: 'first_page',
       description: 'import { FirstPage } from "@epo/epods-svg-icons/lib/Icons/FirstPage"',
     },
@@ -9393,7 +9393,7 @@ export const data = [
     data: {
       title: 'FireAlert',
       text: 'FireAlert',
-      tag: <FireAlert />,
+      tag: (size: string) => <FireAlert fontSize={size} />,
       ligature: 'fire_alert',
       description: 'import { FireAlert } from "@epo/epods-svg-icons/lib/Icons/FireAlert"',
     },
@@ -9402,7 +9402,7 @@ export const data = [
     data: {
       title: 'Fingerprint',
       text: 'Fingerprint',
-      tag: <Fingerprint />,
+      tag: (size: string) => <Fingerprint fontSize={size} />,
       ligature: 'fingerprint',
       description: 'import { Fingerprint } from "@epo/epods-svg-icons/lib/Icons/Fingerprint"',
     },
@@ -9411,7 +9411,7 @@ export const data = [
     data: {
       title: 'FindSimilar',
       text: 'FindSimilar',
-      tag: <FindSimilar />,
+      tag: (size: string) => <FindSimilar fontSize={size} />,
       ligature: 'find_similar',
       description: 'import { FindSimilar } from "@epo/epods-svg-icons/lib/Icons/FindSimilar"',
     },
@@ -9420,7 +9420,7 @@ export const data = [
     data: {
       title: 'FindReplace',
       text: 'FindReplace',
-      tag: <FindReplace />,
+      tag: (size: string) => <FindReplace fontSize={size} />,
       ligature: 'find_replace',
       description: 'import { FindReplace } from "@epo/epods-svg-icons/lib/Icons/FindReplace"',
     },
@@ -9429,7 +9429,7 @@ export const data = [
     data: {
       title: 'FindInPage',
       text: 'FindInPage',
-      tag: <FindInPage />,
+      tag: (size: string) => <FindInPage fontSize={size} />,
       ligature: 'find_in_page',
       description: 'import { FindInPage } from "@epo/epods-svg-icons/lib/Icons/FindInPage"',
     },
@@ -9438,7 +9438,7 @@ export const data = [
     data: {
       title: 'FinanceGraph',
       text: 'FinanceGraph',
-      tag: <FinanceGraph />,
+      tag: (size: string) => <FinanceGraph fontSize={size} />,
       ligature: 'finance_graph',
       description: 'import { FinanceGraph } from "@epo/epods-svg-icons/lib/Icons/FinanceGraph"',
     },
@@ -9447,7 +9447,7 @@ export const data = [
     data: {
       title: 'FinanceFill',
       text: 'FinanceFill',
-      tag: <FinanceFill />,
+      tag: (size: string) => <FinanceFill fontSize={size} />,
       ligature: 'finance_fill',
       description: 'import { FinanceFill } from "@epo/epods-svg-icons/lib/Icons/FinanceFill"',
     },
@@ -9456,7 +9456,7 @@ export const data = [
     data: {
       title: 'Finance',
       text: 'Finance',
-      tag: <Finance />,
+      tag: (size: string) => <Finance fontSize={size} />,
       ligature: 'finance',
       description: 'import { Finance } from "@epo/epods-svg-icons/lib/Icons/Finance"',
     },
@@ -9465,7 +9465,7 @@ export const data = [
     data: {
       title: 'FilterVintage',
       text: 'FilterVintage',
-      tag: <FilterVintage />,
+      tag: (size: string) => <FilterVintage fontSize={size} />,
       ligature: 'filter_vintage',
       description: 'import { FilterVintage } from "@epo/epods-svg-icons/lib/Icons/FilterVintage"',
     },
@@ -9474,7 +9474,7 @@ export const data = [
     data: {
       title: 'FilterTiltShift',
       text: 'FilterTiltShift',
-      tag: <FilterTiltShift />,
+      tag: (size: string) => <FilterTiltShift fontSize={size} />,
       ligature: 'filter_tilt_shift',
       description: 'import { FilterTiltShift } from "@epo/epods-svg-icons/lib/Icons/FilterTiltShift"',
     },
@@ -9483,7 +9483,7 @@ export const data = [
     data: {
       title: 'FilterNone',
       text: 'FilterNone',
-      tag: <FilterNone />,
+      tag: (size: string) => <FilterNone fontSize={size} />,
       ligature: 'filter_none',
       description: 'import { FilterNone } from "@epo/epods-svg-icons/lib/Icons/FilterNone"',
     },
@@ -9492,7 +9492,7 @@ export const data = [
     data: {
       title: 'FilterList',
       text: 'FilterList',
-      tag: <FilterList />,
+      tag: (size: string) => <FilterList fontSize={size} />,
       ligature: 'filter_list',
       description: 'import { FilterList } from "@epo/epods-svg-icons/lib/Icons/FilterList"',
     },
@@ -9501,7 +9501,7 @@ export const data = [
     data: {
       title: 'FilterHdr',
       text: 'FilterHdr',
-      tag: <FilterHdr />,
+      tag: (size: string) => <FilterHdr fontSize={size} />,
       ligature: 'terrain',
       description: 'import { FilterHdr } from "@epo/epods-svg-icons/lib/Icons/FilterHdr"',
     },
@@ -9510,7 +9510,7 @@ export const data = [
     data: {
       title: 'FilterFunnelOutlineOff',
       text: 'FilterFunnelOutlineOff',
-      tag: <FilterFunnelOutlineOff />,
+      tag: (size: string) => <FilterFunnelOutlineOff fontSize={size} />,
       ligature: 'filter_funnel_outline_off',
       description: 'import { FilterFunnelOutlineOff } from "@epo/epods-svg-icons/lib/Icons/FilterFunnelOutlineOff"',
     },
@@ -9519,7 +9519,7 @@ export const data = [
     data: {
       title: 'FilterFunnelOutline',
       text: 'FilterFunnelOutline',
-      tag: <FilterFunnelOutline />,
+      tag: (size: string) => <FilterFunnelOutline fontSize={size} />,
       ligature: 'filter_funnel_outline',
       description: 'import { FilterFunnelOutline } from "@epo/epods-svg-icons/lib/Icons/FilterFunnelOutline"',
     },
@@ -9528,7 +9528,7 @@ export const data = [
     data: {
       title: 'FilterFunnelOff',
       text: 'FilterFunnelOff',
-      tag: <FilterFunnelOff />,
+      tag: (size: string) => <FilterFunnelOff fontSize={size} />,
       ligature: 'filter_funnel_off',
       description: 'import { FilterFunnelOff } from "@epo/epods-svg-icons/lib/Icons/FilterFunnelOff"',
     },
@@ -9537,7 +9537,7 @@ export const data = [
     data: {
       title: 'FilterFunnel',
       text: 'FilterFunnel',
-      tag: <FilterFunnel />,
+      tag: (size: string) => <FilterFunnel fontSize={size} />,
       ligature: 'filter_funnel',
       description: 'import { FilterFunnel } from "@epo/epods-svg-icons/lib/Icons/FilterFunnel"',
     },
@@ -9546,7 +9546,7 @@ export const data = [
     data: {
       title: 'FilterFrames',
       text: 'FilterFrames',
-      tag: <FilterFrames />,
+      tag: (size: string) => <FilterFrames fontSize={size} />,
       ligature: 'filter_frames',
       description: 'import { FilterFrames } from "@epo/epods-svg-icons/lib/Icons/FilterFrames"',
     },
@@ -9555,7 +9555,7 @@ export const data = [
     data: {
       title: 'FilterDrama',
       text: 'FilterDrama',
-      tag: <FilterDrama />,
+      tag: (size: string) => <FilterDrama fontSize={size} />,
       ligature: 'filter_drama',
       description: 'import { FilterDrama } from "@epo/epods-svg-icons/lib/Icons/FilterDrama"',
     },
@@ -9564,7 +9564,7 @@ export const data = [
     data: {
       title: 'FilterCenterFocus',
       text: 'FilterCenterFocus',
-      tag: <FilterCenterFocus />,
+      tag: (size: string) => <FilterCenterFocus fontSize={size} />,
       ligature: 'filter_center_focus',
       description: 'import { FilterCenterFocus } from "@epo/epods-svg-icons/lib/Icons/FilterCenterFocus"',
     },
@@ -9573,7 +9573,7 @@ export const data = [
     data: {
       title: 'FilterBAndW',
       text: 'FilterBAndW',
-      tag: <FilterBAndW />,
+      tag: (size: string) => <FilterBAndW fontSize={size} />,
       ligature: 'filter_b_and_w',
       description: 'import { FilterBAndW } from "@epo/epods-svg-icons/lib/Icons/FilterBAndW"',
     },
@@ -9582,7 +9582,7 @@ export const data = [
     data: {
       title: 'FilterIPlus',
       text: 'FilterIPlus',
-      tag: <FilterIPlus />,
+      tag: (size: string) => <FilterIPlus fontSize={size} />,
       ligature: 'filter_9_plus',
       description: 'import { FilterIPlus } from "@epo/epods-svg-icons/lib/Icons/FilterIPlus"',
     },
@@ -9591,7 +9591,7 @@ export const data = [
     data: {
       title: 'FilterI',
       text: 'FilterI',
-      tag: <FilterI />,
+      tag: (size: string) => <FilterI fontSize={size} />,
       ligature: 'filter_9',
       description: 'import { FilterI } from "@epo/epods-svg-icons/lib/Icons/FilterI"',
     },
@@ -9600,7 +9600,7 @@ export const data = [
     data: {
       title: 'FilterH',
       text: 'FilterH',
-      tag: <FilterH />,
+      tag: (size: string) => <FilterH fontSize={size} />,
       ligature: 'filter_8',
       description: 'import { FilterH } from "@epo/epods-svg-icons/lib/Icons/FilterH"',
     },
@@ -9609,7 +9609,7 @@ export const data = [
     data: {
       title: 'FilterG',
       text: 'FilterG',
-      tag: <FilterG />,
+      tag: (size: string) => <FilterG fontSize={size} />,
       ligature: 'filter_7',
       description: 'import { FilterG } from "@epo/epods-svg-icons/lib/Icons/FilterG"',
     },
@@ -9618,7 +9618,7 @@ export const data = [
     data: {
       title: 'FilterF',
       text: 'FilterF',
-      tag: <FilterF />,
+      tag: (size: string) => <FilterF fontSize={size} />,
       ligature: 'filter_6',
       description: 'import { FilterF } from "@epo/epods-svg-icons/lib/Icons/FilterF"',
     },
@@ -9627,7 +9627,7 @@ export const data = [
     data: {
       title: 'FilterE',
       text: 'FilterE',
-      tag: <FilterE />,
+      tag: (size: string) => <FilterE fontSize={size} />,
       ligature: 'filter_5',
       description: 'import { FilterE } from "@epo/epods-svg-icons/lib/Icons/FilterE"',
     },
@@ -9636,7 +9636,7 @@ export const data = [
     data: {
       title: 'FilterD',
       text: 'FilterD',
-      tag: <FilterD />,
+      tag: (size: string) => <FilterD fontSize={size} />,
       ligature: 'filter_4',
       description: 'import { FilterD } from "@epo/epods-svg-icons/lib/Icons/FilterD"',
     },
@@ -9645,7 +9645,7 @@ export const data = [
     data: {
       title: 'FilterC',
       text: 'FilterC',
-      tag: <FilterC />,
+      tag: (size: string) => <FilterC fontSize={size} />,
       ligature: 'filter_3',
       description: 'import { FilterC } from "@epo/epods-svg-icons/lib/Icons/FilterC"',
     },
@@ -9654,7 +9654,7 @@ export const data = [
     data: {
       title: 'FilterB',
       text: 'FilterB',
-      tag: <FilterB />,
+      tag: (size: string) => <FilterB fontSize={size} />,
       ligature: 'filter_2',
       description: 'import { FilterB } from "@epo/epods-svg-icons/lib/Icons/FilterB"',
     },
@@ -9663,7 +9663,7 @@ export const data = [
     data: {
       title: 'FilterA',
       text: 'FilterA',
-      tag: <FilterA />,
+      tag: (size: string) => <FilterA fontSize={size} />,
       ligature: 'filter_1',
       description: 'import { FilterA } from "@epo/epods-svg-icons/lib/Icons/FilterA"',
     },
@@ -9672,7 +9672,7 @@ export const data = [
     data: {
       title: 'Filter',
       text: 'Filter',
-      tag: <Filter />,
+      tag: (size: string) => <Filter fontSize={size} />,
       ligature: 'filter',
       description: 'import { Filter } from "@epo/epods-svg-icons/lib/Icons/Filter"',
     },
@@ -9681,7 +9681,7 @@ export const data = [
     data: {
       title: 'FileUpload',
       text: 'FileUpload',
-      tag: <FileUpload />,
+      tag: (size: string) => <FileUpload fontSize={size} />,
       ligature: 'file_upload',
       description: 'import { FileUpload } from "@epo/epods-svg-icons/lib/Icons/FileUpload"',
     },
@@ -9690,7 +9690,7 @@ export const data = [
     data: {
       title: 'FileQuestionOutline',
       text: 'FileQuestionOutline',
-      tag: <FileQuestionOutline />,
+      tag: (size: string) => <FileQuestionOutline fontSize={size} />,
       ligature: 'file_question_outline',
       description: 'import { FileQuestionOutline } from "@epo/epods-svg-icons/lib/Icons/FileQuestionOutline"',
     },
@@ -9699,7 +9699,7 @@ export const data = [
     data: {
       title: 'FileDownload',
       text: 'FileDownload',
-      tag: <FileDownload />,
+      tag: (size: string) => <FileDownload fontSize={size} />,
       ligature: 'file_download, get_app',
       description: 'import { FileDownload } from "@epo/epods-svg-icons/lib/Icons/FileDownload"',
     },
@@ -9708,7 +9708,7 @@ export const data = [
     data: {
       title: 'FileDocumentEditOutline',
       text: 'FileDocumentEditOutline',
-      tag: <FileDocumentEditOutline />,
+      tag: (size: string) => <FileDocumentEditOutline fontSize={size} />,
       ligature: 'file_document_edit_outline',
       description: 'import { FileDocumentEditOutline } from "@epo/epods-svg-icons/lib/Icons/FileDocumentEditOutline"',
     },
@@ -9717,7 +9717,7 @@ export const data = [
     data: {
       title: 'FileCogOutline',
       text: 'FileCogOutline',
-      tag: <FileCogOutline />,
+      tag: (size: string) => <FileCogOutline fontSize={size} />,
       ligature: 'file_cog_outline',
       description: 'import { FileCogOutline } from "@epo/epods-svg-icons/lib/Icons/FileCogOutline"',
     },
@@ -9726,7 +9726,7 @@ export const data = [
     data: {
       title: 'FileClockOutline',
       text: 'FileClockOutline',
-      tag: <FileClockOutline />,
+      tag: (size: string) => <FileClockOutline fontSize={size} />,
       ligature: 'file_clock_outline',
       description: 'import { FileClockOutline } from "@epo/epods-svg-icons/lib/Icons/FileClockOutline"',
     },
@@ -9735,7 +9735,7 @@ export const data = [
     data: {
       title: 'FileChart',
       text: 'FileChart',
-      tag: <FileChart />,
+      tag: (size: string) => <FileChart fontSize={size} />,
       ligature: 'file_chart',
       description: 'import { FileChart } from "@epo/epods-svg-icons/lib/Icons/FileChart"',
     },
@@ -9744,7 +9744,7 @@ export const data = [
     data: {
       title: 'FiguresSearch',
       text: 'FiguresSearch',
-      tag: <FiguresSearch />,
+      tag: (size: string) => <FiguresSearch fontSize={size} />,
       ligature: 'figures_search',
       description: 'import { FiguresSearch } from "@epo/epods-svg-icons/lib/Icons/FiguresSearch"',
     },
@@ -9753,7 +9753,7 @@ export const data = [
     data: {
       title: 'FiberSmartRecord',
       text: 'FiberSmartRecord',
-      tag: <FiberSmartRecord />,
+      tag: (size: string) => <FiberSmartRecord fontSize={size} />,
       ligature: 'fiber_smart_record',
       description: 'import { FiberSmartRecord } from "@epo/epods-svg-icons/lib/Icons/FiberSmartRecord"',
     },
@@ -9762,7 +9762,7 @@ export const data = [
     data: {
       title: 'FiberPin',
       text: 'FiberPin',
-      tag: <FiberPin />,
+      tag: (size: string) => <FiberPin fontSize={size} />,
       ligature: 'fiber_pin',
       description: 'import { FiberPin } from "@epo/epods-svg-icons/lib/Icons/FiberPin"',
     },
@@ -9771,7 +9771,7 @@ export const data = [
     data: {
       title: 'FiberNew',
       text: 'FiberNew',
-      tag: <FiberNew />,
+      tag: (size: string) => <FiberNew fontSize={size} />,
       ligature: 'fiber_new',
       description: 'import { FiberNew } from "@epo/epods-svg-icons/lib/Icons/FiberNew"',
     },
@@ -9780,7 +9780,7 @@ export const data = [
     data: {
       title: 'FiberManualRecord',
       text: 'FiberManualRecord',
-      tag: <FiberManualRecord />,
+      tag: (size: string) => <FiberManualRecord fontSize={size} />,
       ligature: 'fiber_manual_record',
       description: 'import { FiberManualRecord } from "@epo/epods-svg-icons/lib/Icons/FiberManualRecord"',
     },
@@ -9789,7 +9789,7 @@ export const data = [
     data: {
       title: 'FiberDvr',
       text: 'FiberDvr',
-      tag: <FiberDvr />,
+      tag: (size: string) => <FiberDvr fontSize={size} />,
       ligature: 'fiber_dvr',
       description: 'import { FiberDvr } from "@epo/epods-svg-icons/lib/Icons/FiberDvr"',
     },
@@ -9798,7 +9798,7 @@ export const data = [
     data: {
       title: 'FeedbackErrorOutline',
       text: 'FeedbackErrorOutline',
-      tag: <FeedbackErrorOutline />,
+      tag: (size: string) => <FeedbackErrorOutline fontSize={size} />,
       ligature: 'dangerous_outline, feedback_error_outline',
       description: 'import { FeedbackErrorOutline } from "@epo/epods-svg-icons/lib/Icons/FeedbackErrorOutline"',
     },
@@ -9807,7 +9807,7 @@ export const data = [
     data: {
       title: 'FeedbackError',
       text: 'FeedbackError',
-      tag: <FeedbackError />,
+      tag: (size: string) => <FeedbackError fontSize={size} />,
       ligature: 'dangerous, feedback_error',
       description: 'import { FeedbackError } from "@epo/epods-svg-icons/lib/Icons/FeedbackError"',
     },
@@ -9816,7 +9816,7 @@ export const data = [
     data: {
       title: 'Feedback',
       text: 'Feedback',
-      tag: <Feedback />,
+      tag: (size: string) => <Feedback fontSize={size} />,
       ligature: 'sms_failed',
       description: 'import { Feedback } from "@epo/epods-svg-icons/lib/Icons/Feedback"',
     },
@@ -9825,7 +9825,7 @@ export const data = [
     data: {
       title: 'FeaturedVideo',
       text: 'FeaturedVideo',
-      tag: <FeaturedVideo />,
+      tag: (size: string) => <FeaturedVideo fontSize={size} />,
       ligature: 'featured_video',
       description: 'import { FeaturedVideo } from "@epo/epods-svg-icons/lib/Icons/FeaturedVideo"',
     },
@@ -9834,7 +9834,7 @@ export const data = [
     data: {
       title: 'FeaturedPlayList',
       text: 'FeaturedPlayList',
-      tag: <FeaturedPlayList />,
+      tag: (size: string) => <FeaturedPlayList fontSize={size} />,
       ligature: 'featured_play_list',
       description: 'import { FeaturedPlayList } from "@epo/epods-svg-icons/lib/Icons/FeaturedPlayList"',
     },
@@ -9843,7 +9843,7 @@ export const data = [
     data: {
       title: 'FeatureTable',
       text: 'FeatureTable',
-      tag: <FeatureTable />,
+      tag: (size: string) => <FeatureTable fontSize={size} />,
       ligature: 'feature_table',
       description: 'import { FeatureTable } from "@epo/epods-svg-icons/lib/Icons/FeatureTable"',
     },
@@ -9852,7 +9852,7 @@ export const data = [
     data: {
       title: 'FeatureSearch',
       text: 'FeatureSearch',
-      tag: <FeatureSearch />,
+      tag: (size: string) => <FeatureSearch fontSize={size} />,
       ligature: 'feature_search',
       description: 'import { FeatureSearch } from "@epo/epods-svg-icons/lib/Icons/FeatureSearch"',
     },
@@ -9861,7 +9861,7 @@ export const data = [
     data: {
       title: 'FavoriteOutline',
       text: 'FavoriteOutline',
-      tag: <FavoriteOutline />,
+      tag: (size: string) => <FavoriteOutline fontSize={size} />,
       ligature: 'favorite_outline',
       description: 'import { FavoriteOutline } from "@epo/epods-svg-icons/lib/Icons/FavoriteOutline"',
     },
@@ -9870,7 +9870,7 @@ export const data = [
     data: {
       title: 'Favorite',
       text: 'Favorite',
-      tag: <Favorite />,
+      tag: (size: string) => <Favorite fontSize={size} />,
       ligature: 'favorite',
       description: 'import { Favorite } from "@epo/epods-svg-icons/lib/Icons/Favorite"',
     },
@@ -9879,7 +9879,7 @@ export const data = [
     data: {
       title: 'FaultMode',
       text: 'FaultMode',
-      tag: <FaultMode />,
+      tag: (size: string) => <FaultMode fontSize={size} />,
       ligature: 'fault_mode',
       description: 'import { FaultMode } from "@epo/epods-svg-icons/lib/Icons/FaultMode"',
     },
@@ -9888,7 +9888,7 @@ export const data = [
     data: {
       title: 'FastRewind',
       text: 'FastRewind',
-      tag: <FastRewind />,
+      tag: (size: string) => <FastRewind fontSize={size} />,
       ligature: 'fast_rewind',
       description: 'import { FastRewind } from "@epo/epods-svg-icons/lib/Icons/FastRewind"',
     },
@@ -9897,7 +9897,7 @@ export const data = [
     data: {
       title: 'FastForward',
       text: 'FastForward',
-      tag: <FastForward />,
+      tag: (size: string) => <FastForward fontSize={size} />,
       ligature: 'fast_forward',
       description: 'import { FastForward } from "@epo/epods-svg-icons/lib/Icons/FastForward"',
     },
@@ -9906,7 +9906,7 @@ export const data = [
     data: {
       title: 'FaceAgent',
       text: 'FaceAgent',
-      tag: <FaceAgent />,
+      tag: (size: string) => <FaceAgent fontSize={size} />,
       ligature: 'face_agent',
       description: 'import { FaceAgent } from "@epo/epods-svg-icons/lib/Icons/FaceAgent"',
     },
@@ -9915,7 +9915,7 @@ export const data = [
     data: {
       title: 'Face',
       text: 'Face',
-      tag: <Face />,
+      tag: (size: string) => <Face fontSize={size} />,
       ligature: 'face',
       description: 'import { Face } from "@epo/epods-svg-icons/lib/Icons/Face"',
     },
@@ -9924,7 +9924,7 @@ export const data = [
     data: {
       title: 'Extension',
       text: 'Extension',
-      tag: <Extension />,
+      tag: (size: string) => <Extension fontSize={size} />,
       ligature: 'extension',
       description: 'import { Extension } from "@epo/epods-svg-icons/lib/Icons/Extension"',
     },
@@ -9933,7 +9933,7 @@ export const data = [
     data: {
       title: 'ExposureZero',
       text: 'ExposureZero',
-      tag: <ExposureZero />,
+      tag: (size: string) => <ExposureZero fontSize={size} />,
       ligature: 'exposure_zero',
       description: 'import { ExposureZero } from "@epo/epods-svg-icons/lib/Icons/ExposureZero"',
     },
@@ -9942,7 +9942,7 @@ export const data = [
     data: {
       title: 'ExposurePlusB',
       text: 'ExposurePlusB',
-      tag: <ExposurePlusB />,
+      tag: (size: string) => <ExposurePlusB fontSize={size} />,
       ligature: 'exposure_plus_2',
       description: 'import { ExposurePlusB } from "@epo/epods-svg-icons/lib/Icons/ExposurePlusB"',
     },
@@ -9951,7 +9951,7 @@ export const data = [
     data: {
       title: 'ExposurePlusA',
       text: 'ExposurePlusA',
-      tag: <ExposurePlusA />,
+      tag: (size: string) => <ExposurePlusA fontSize={size} />,
       ligature: 'exposure_plus_1',
       description: 'import { ExposurePlusA } from "@epo/epods-svg-icons/lib/Icons/ExposurePlusA"',
     },
@@ -9960,7 +9960,7 @@ export const data = [
     data: {
       title: 'ExposureNegB',
       text: 'ExposureNegB',
-      tag: <ExposureNegB />,
+      tag: (size: string) => <ExposureNegB fontSize={size} />,
       ligature: 'exposure_neg_2',
       description: 'import { ExposureNegB } from "@epo/epods-svg-icons/lib/Icons/ExposureNegB"',
     },
@@ -9969,7 +9969,7 @@ export const data = [
     data: {
       title: 'ExposureNegA',
       text: 'ExposureNegA',
-      tag: <ExposureNegA />,
+      tag: (size: string) => <ExposureNegA fontSize={size} />,
       ligature: 'exposure_neg_1',
       description: 'import { ExposureNegA } from "@epo/epods-svg-icons/lib/Icons/ExposureNegA"',
     },
@@ -9978,7 +9978,7 @@ export const data = [
     data: {
       title: 'Exposure',
       text: 'Exposure',
-      tag: <Exposure />,
+      tag: (size: string) => <Exposure fontSize={size} />,
       ligature: 'exposure',
       description: 'import { Exposure } from "@epo/epods-svg-icons/lib/Icons/Exposure"',
     },
@@ -9987,7 +9987,7 @@ export const data = [
     data: {
       title: 'Export',
       text: 'Export',
-      tag: <Export />,
+      tag: (size: string) => <Export fontSize={size} />,
       ligature: 'export',
       description: 'import { Export } from "@epo/epods-svg-icons/lib/Icons/Export"',
     },
@@ -9996,7 +9996,7 @@ export const data = [
     data: {
       title: 'Explore',
       text: 'Explore',
-      tag: <Explore />,
+      tag: (size: string) => <Explore fontSize={size} />,
       ligature: 'explore',
       description: 'import { Explore } from "@epo/epods-svg-icons/lib/Icons/Explore"',
     },
@@ -10005,7 +10005,7 @@ export const data = [
     data: {
       title: 'Explicit',
       text: 'Explicit',
-      tag: <Explicit />,
+      tag: (size: string) => <Explicit fontSize={size} />,
       ligature: 'explicit',
       description: 'import { Explicit } from "@epo/epods-svg-icons/lib/Icons/Explicit"',
     },
@@ -10014,7 +10014,7 @@ export const data = [
     data: {
       title: 'ExpandView',
       text: 'ExpandView',
-      tag: <ExpandView />,
+      tag: (size: string) => <ExpandView fontSize={size} />,
       ligature: 'expand_view',
       description: 'import { ExpandView } from "@epo/epods-svg-icons/lib/Icons/ExpandView"',
     },
@@ -10023,7 +10023,7 @@ export const data = [
     data: {
       title: 'ExpandMore',
       text: 'ExpandMore',
-      tag: <ExpandMore />,
+      tag: (size: string) => <ExpandMore fontSize={size} />,
       ligature: 'expand_more',
       description: 'import { ExpandMore } from "@epo/epods-svg-icons/lib/Icons/ExpandMore"',
     },
@@ -10032,7 +10032,7 @@ export const data = [
     data: {
       title: 'ExpandLess',
       text: 'ExpandLess',
-      tag: <ExpandLess />,
+      tag: (size: string) => <ExpandLess fontSize={size} />,
       ligature: 'expand_less',
       description: 'import { ExpandLess } from "@epo/epods-svg-icons/lib/Icons/ExpandLess"',
     },
@@ -10041,7 +10041,7 @@ export const data = [
     data: {
       title: 'ExpandArea',
       text: 'ExpandArea',
-      tag: <ExpandArea />,
+      tag: (size: string) => <ExpandArea fontSize={size} />,
       ligature: 'expand_area',
       description: 'import { ExpandArea } from "@epo/epods-svg-icons/lib/Icons/ExpandArea"',
     },
@@ -10050,7 +10050,7 @@ export const data = [
     data: {
       title: 'Expand',
       text: 'Expand',
-      tag: <Expand />,
+      tag: (size: string) => <Expand fontSize={size} />,
       ligature: 'expand',
       description: 'import { Expand } from "@epo/epods-svg-icons/lib/Icons/Expand"',
     },
@@ -10059,7 +10059,7 @@ export const data = [
     data: {
       title: 'ExitToApp',
       text: 'ExitToApp',
-      tag: <ExitToApp />,
+      tag: (size: string) => <ExitToApp fontSize={size} />,
       ligature: 'exit_to_app',
       description: 'import { ExitToApp } from "@epo/epods-svg-icons/lib/Icons/ExitToApp"',
     },
@@ -10068,7 +10068,7 @@ export const data = [
     data: {
       title: 'ExitRun',
       text: 'ExitRun',
-      tag: <ExitRun />,
+      tag: (size: string) => <ExitRun fontSize={size} />,
       ligature: 'exit_run',
       description: 'import { ExitRun } from "@epo/epods-svg-icons/lib/Icons/ExitRun"',
     },
@@ -10077,7 +10077,7 @@ export const data = [
     data: {
       title: 'ExcelDoc',
       text: 'ExcelDoc',
-      tag: <ExcelDoc />,
+      tag: (size: string) => <ExcelDoc fontSize={size} />,
       ligature: 'excel_doc',
       description: 'import { ExcelDoc } from "@epo/epods-svg-icons/lib/Icons/ExcelDoc"',
     },
@@ -10086,7 +10086,7 @@ export const data = [
     data: {
       title: 'ExaminerBFill',
       text: 'ExaminerBFill',
-      tag: <ExaminerBFill />,
+      tag: (size: string) => <ExaminerBFill fontSize={size} />,
       ligature: 'examiner_2_fill',
       description: 'import { ExaminerBFill } from "@epo/epods-svg-icons/lib/Icons/ExaminerBFill"',
     },
@@ -10095,7 +10095,7 @@ export const data = [
     data: {
       title: 'ExaminerB',
       text: 'ExaminerB',
-      tag: <ExaminerB />,
+      tag: (size: string) => <ExaminerB fontSize={size} />,
       ligature: 'examiner_2',
       description: 'import { ExaminerB } from "@epo/epods-svg-icons/lib/Icons/ExaminerB"',
     },
@@ -10104,7 +10104,7 @@ export const data = [
     data: {
       title: 'ExaminerAFill',
       text: 'ExaminerAFill',
-      tag: <ExaminerAFill />,
+      tag: (size: string) => <ExaminerAFill fontSize={size} />,
       ligature: 'examiner_1_fill',
       description: 'import { ExaminerAFill } from "@epo/epods-svg-icons/lib/Icons/ExaminerAFill"',
     },
@@ -10113,7 +10113,7 @@ export const data = [
     data: {
       title: 'ExaminerA',
       text: 'ExaminerA',
-      tag: <ExaminerA />,
+      tag: (size: string) => <ExaminerA fontSize={size} />,
       ligature: 'examiner_1',
       description: 'import { ExaminerA } from "@epo/epods-svg-icons/lib/Icons/ExaminerA"',
     },
@@ -10122,7 +10122,7 @@ export const data = [
     data: {
       title: 'Examination',
       text: 'Examination',
-      tag: <Examination />,
+      tag: (size: string) => <Examination fontSize={size} />,
       ligature: 'examination',
       description: 'import { Examination } from "@epo/epods-svg-icons/lib/Icons/Examination"',
     },
@@ -10131,7 +10131,7 @@ export const data = [
     data: {
       title: 'EventSeat',
       text: 'EventSeat',
-      tag: <EventSeat />,
+      tag: (size: string) => <EventSeat fontSize={size} />,
       ligature: 'event_seat',
       description: 'import { EventSeat } from "@epo/epods-svg-icons/lib/Icons/EventSeat"',
     },
@@ -10140,7 +10140,7 @@ export const data = [
     data: {
       title: 'EventNote',
       text: 'EventNote',
-      tag: <EventNote />,
+      tag: (size: string) => <EventNote fontSize={size} />,
       ligature: 'event_note',
       description: 'import { EventNote } from "@epo/epods-svg-icons/lib/Icons/EventNote"',
     },
@@ -10149,7 +10149,7 @@ export const data = [
     data: {
       title: 'EventDate',
       text: 'EventDate',
-      tag: <EventDate />,
+      tag: (size: string) => <EventDate fontSize={size} />,
       ligature: 'event_date',
       description: 'import { EventDate } from "@epo/epods-svg-icons/lib/Icons/EventDate"',
     },
@@ -10158,7 +10158,7 @@ export const data = [
     data: {
       title: 'EventBusy',
       text: 'EventBusy',
-      tag: <EventBusy />,
+      tag: (size: string) => <EventBusy fontSize={size} />,
       ligature: 'event_busy',
       description: 'import { EventBusy } from "@epo/epods-svg-icons/lib/Icons/EventBusy"',
     },
@@ -10167,7 +10167,7 @@ export const data = [
     data: {
       title: 'EventAvailable',
       text: 'EventAvailable',
-      tag: <EventAvailable />,
+      tag: (size: string) => <EventAvailable fontSize={size} />,
       ligature: 'event_available',
       description: 'import { EventAvailable } from "@epo/epods-svg-icons/lib/Icons/EventAvailable"',
     },
@@ -10176,7 +10176,7 @@ export const data = [
     data: {
       title: 'Event',
       text: 'Event',
-      tag: <Event />,
+      tag: (size: string) => <Event fontSize={size} />,
       ligature: 'insert_invitation1',
       description: 'import { Event } from "@epo/epods-svg-icons/lib/Icons/Event"',
     },
@@ -10185,7 +10185,7 @@ export const data = [
     data: {
       title: 'EvStation',
       text: 'EvStation',
-      tag: <EvStation />,
+      tag: (size: string) => <EvStation fontSize={size} />,
       ligature: 'ev_station',
       description: 'import { EvStation } from "@epo/epods-svg-icons/lib/Icons/EvStation"',
     },
@@ -10194,7 +10194,7 @@ export const data = [
     data: {
       title: 'EuroSymbol',
       text: 'EuroSymbol',
-      tag: <EuroSymbol />,
+      tag: (size: string) => <EuroSymbol fontSize={size} />,
       ligature: 'euro_symbol',
       description: 'import { EuroSymbol } from "@epo/epods-svg-icons/lib/Icons/EuroSymbol"',
     },
@@ -10203,7 +10203,7 @@ export const data = [
     data: {
       title: 'ErrorOutline',
       text: 'ErrorOutline',
-      tag: <ErrorOutline />,
+      tag: (size: string) => <ErrorOutline fontSize={size} />,
       ligature: 'error_outline',
       description: 'import { ErrorOutline } from "@epo/epods-svg-icons/lib/Icons/ErrorOutline"',
     },
@@ -10212,7 +10212,7 @@ export const data = [
     data: {
       title: 'Error',
       text: 'Error',
-      tag: <Error />,
+      tag: (size: string) => <Error fontSize={size} />,
       ligature: 'error',
       description: 'import { Error } from "@epo/epods-svg-icons/lib/Icons/Error"',
     },
@@ -10221,7 +10221,7 @@ export const data = [
     data: {
       title: 'Equalizer',
       text: 'Equalizer',
-      tag: <Equalizer />,
+      tag: (size: string) => <Equalizer fontSize={size} />,
       ligature: 'equalizer',
       description: 'import { Equalizer } from "@epo/epods-svg-icons/lib/Icons/Equalizer"',
     },
@@ -10230,7 +10230,7 @@ export const data = [
     data: {
       title: 'EqualizeViewers',
       text: 'EqualizeViewers',
-      tag: <EqualizeViewers />,
+      tag: (size: string) => <EqualizeViewers fontSize={size} />,
       ligature: 'equalize_viewers',
       description: 'import { EqualizeViewers } from "@epo/epods-svg-icons/lib/Icons/EqualizeViewers"',
     },
@@ -10239,7 +10239,7 @@ export const data = [
     data: {
       title: 'EpyqueLogo',
       text: 'EpyqueLogo',
-      tag: <EpyqueLogo />,
+      tag: (size: string) => <EpyqueLogo fontSize={size} />,
       ligature: 'EPyQUE_logo',
       description: 'import { EpyqueLogo } from "@epo/epods-svg-icons/lib/Icons/EpyqueLogo"',
     },
@@ -10248,7 +10248,7 @@ export const data = [
     data: {
       title: 'Epyque',
       text: 'Epyque',
-      tag: <Epyque />,
+      tag: (size: string) => <Epyque fontSize={size} />,
       ligature: 'EPyQUE_logo',
       description: 'import { Epyque } from "@epo/epods-svg-icons/lib/Icons/Epyque"',
     },
@@ -10257,7 +10257,7 @@ export const data = [
     data: {
       title: 'EpoDossierOutline',
       text: 'EpoDossierOutline',
-      tag: <EpoDossierOutline />,
+      tag: (size: string) => <EpoDossierOutline fontSize={size} />,
       ligature: 'epo_dossier_outline',
       description: 'import { EpoDossierOutline } from "@epo/epods-svg-icons/lib/Icons/EpoDossierOutline"',
     },
@@ -10266,7 +10266,7 @@ export const data = [
     data: {
       title: 'EpoDossier',
       text: 'EpoDossier',
-      tag: <EpoDossier />,
+      tag: (size: string) => <EpoDossier fontSize={size} />,
       ligature: 'epo_dossier',
       description: 'import { EpoDossier } from "@epo/epods-svg-icons/lib/Icons/EpoDossier"',
     },
@@ -10275,7 +10275,7 @@ export const data = [
     data: {
       title: 'EnhancedEncryption',
       text: 'EnhancedEncryption',
-      tag: <EnhancedEncryption />,
+      tag: (size: string) => <EnhancedEncryption fontSize={size} />,
       ligature: 'enhanced_encryption',
       description: 'import { EnhancedEncryption } from "@epo/epods-svg-icons/lib/Icons/EnhancedEncryption"',
     },
@@ -10284,7 +10284,7 @@ export const data = [
     data: {
       title: 'EnglishLanguage',
       text: 'EnglishLanguage',
-      tag: <EnglishLanguage />,
+      tag: (size: string) => <EnglishLanguage fontSize={size} />,
       ligature: 'english_language',
       description: 'import { EnglishLanguage } from "@epo/epods-svg-icons/lib/Icons/EnglishLanguage"',
     },
@@ -10293,7 +10293,7 @@ export const data = [
     data: {
       title: 'EmoticonSickOutline',
       text: 'EmoticonSickOutline',
-      tag: <EmoticonSickOutline />,
+      tag: (size: string) => <EmoticonSickOutline fontSize={size} />,
       ligature: 'emoticon_sick_outline',
       description: 'import { EmoticonSickOutline } from "@epo/epods-svg-icons/lib/Icons/EmoticonSickOutline"',
     },
@@ -10302,7 +10302,7 @@ export const data = [
     data: {
       title: 'EmoticonSick',
       text: 'EmoticonSick',
-      tag: <EmoticonSick />,
+      tag: (size: string) => <EmoticonSick fontSize={size} />,
       ligature: 'emoticon_sick',
       description: 'import { EmoticonSick } from "@epo/epods-svg-icons/lib/Icons/EmoticonSick"',
     },
@@ -10311,7 +10311,7 @@ export const data = [
     data: {
       title: 'EmailUnsuccessfulSubmission',
       text: 'EmailUnsuccessfulSubmission',
-      tag: <EmailUnsuccessfulSubmission />,
+      tag: (size: string) => <EmailUnsuccessfulSubmission fontSize={size} />,
       ligature: 'email_unsuccessful_submission',
       description:
         'import { EmailUnsuccessfulSubmission } from "@epo/epods-svg-icons/lib/Icons/EmailUnsuccessfulSubmission"',
@@ -10321,7 +10321,7 @@ export const data = [
     data: {
       title: 'EmailSystemUnavailable',
       text: 'EmailSystemUnavailable',
-      tag: <EmailSystemUnavailable />,
+      tag: (size: string) => <EmailSystemUnavailable fontSize={size} />,
       ligature: 'email_system_unavailable',
       description: 'import { EmailSystemUnavailable } from "@epo/epods-svg-icons/lib/Icons/EmailSystemUnavailable"',
     },
@@ -10330,7 +10330,7 @@ export const data = [
     data: {
       title: 'EmailSuccessfulSubmission',
       text: 'EmailSuccessfulSubmission',
-      tag: <EmailSuccessfulSubmission />,
+      tag: (size: string) => <EmailSuccessfulSubmission fontSize={size} />,
       ligature: 'email_successful_submission',
       description:
         'import { EmailSuccessfulSubmission } from "@epo/epods-svg-icons/lib/Icons/EmailSuccessfulSubmission"',
@@ -10340,7 +10340,7 @@ export const data = [
     data: {
       title: 'EmailNewsletterA',
       text: 'EmailNewsletterA',
-      tag: <EmailNewsletterA />,
+      tag: (size: string) => <EmailNewsletterA fontSize={size} />,
       ligature: 'email_newsletter1',
       description: 'import { EmailNewsletterA } from "@epo/epods-svg-icons/lib/Icons/EmailNewsletterA"',
     },
@@ -10349,7 +10349,7 @@ export const data = [
     data: {
       title: 'EmailNewsletter',
       text: 'EmailNewsletter',
-      tag: <EmailNewsletter />,
+      tag: (size: string) => <EmailNewsletter fontSize={size} />,
       ligature: 'email_newsletter',
       description: 'import { EmailNewsletter } from "@epo/epods-svg-icons/lib/Icons/EmailNewsletter"',
     },
@@ -10358,7 +10358,7 @@ export const data = [
     data: {
       title: 'EmailNewUpdateAvailable',
       text: 'EmailNewUpdateAvailable',
-      tag: <EmailNewUpdateAvailable />,
+      tag: (size: string) => <EmailNewUpdateAvailable fontSize={size} />,
       ligature: 'email_new_update_available',
       description: 'import { EmailNewUpdateAvailable } from "@epo/epods-svg-icons/lib/Icons/EmailNewUpdateAvailable"',
     },
@@ -10367,7 +10367,7 @@ export const data = [
     data: {
       title: 'EmailInfoFill',
       text: 'EmailInfoFill',
-      tag: <EmailInfoFill />,
+      tag: (size: string) => <EmailInfoFill fontSize={size} />,
       ligature: 'email_info_fill',
       description: 'import { EmailInfoFill } from "@epo/epods-svg-icons/lib/Icons/EmailInfoFill"',
     },
@@ -10376,7 +10376,7 @@ export const data = [
     data: {
       title: 'EmailInfo',
       text: 'EmailInfo',
-      tag: <EmailInfo />,
+      tag: (size: string) => <EmailInfo fontSize={size} />,
       ligature: 'email_info',
       description: 'import { EmailInfo } from "@epo/epods-svg-icons/lib/Icons/EmailInfo"',
     },
@@ -10385,7 +10385,7 @@ export const data = [
     data: {
       title: 'EmailConfigurationOutline',
       text: 'EmailConfigurationOutline',
-      tag: <EmailConfigurationOutline />,
+      tag: (size: string) => <EmailConfigurationOutline fontSize={size} />,
       ligature: 'email_configuration_outline',
       description:
         'import { EmailConfigurationOutline } from "@epo/epods-svg-icons/lib/Icons/EmailConfigurationOutline"',
@@ -10395,7 +10395,7 @@ export const data = [
     data: {
       title: 'EmailConfiguration',
       text: 'EmailConfiguration',
-      tag: <EmailConfiguration />,
+      tag: (size: string) => <EmailConfiguration fontSize={size} />,
       ligature: 'email_configuration',
       description: 'import { EmailConfiguration } from "@epo/epods-svg-icons/lib/Icons/EmailConfiguration"',
     },
@@ -10404,7 +10404,7 @@ export const data = [
     data: {
       title: 'Email',
       text: 'Email',
-      tag: <Email />,
+      tag: (size: string) => <Email fontSize={size} />,
       ligature: 'markunread',
       description: 'import { Email } from "@epo/epods-svg-icons/lib/Icons/Email"',
     },
@@ -10413,7 +10413,7 @@ export const data = [
     data: {
       title: 'Elderly',
       text: 'Elderly',
-      tag: <Elderly />,
+      tag: (size: string) => <Elderly fontSize={size} />,
       ligature: 'elderly',
       description: 'import { Elderly } from "@epo/epods-svg-icons/lib/Icons/Elderly"',
     },
@@ -10422,7 +10422,7 @@ export const data = [
     data: {
       title: 'Eject',
       text: 'Eject',
-      tag: <Eject />,
+      tag: (size: string) => <Eject fontSize={size} />,
       ligature: 'eject',
       description: 'import { Eject } from "@epo/epods-svg-icons/lib/Icons/Eject"',
     },
@@ -10431,7 +10431,7 @@ export const data = [
     data: {
       title: 'EditorLibrary',
       text: 'EditorLibrary',
-      tag: <EditorLibrary />,
+      tag: (size: string) => <EditorLibrary fontSize={size} />,
       ligature: 'editor_library',
       description: 'import { EditorLibrary } from "@epo/epods-svg-icons/lib/Icons/EditorLibrary"',
     },
@@ -10440,7 +10440,7 @@ export const data = [
     data: {
       title: 'EditLocation',
       text: 'EditLocation',
-      tag: <EditLocation />,
+      tag: (size: string) => <EditLocation fontSize={size} />,
       ligature: 'edit_location',
       description: 'import { EditLocation } from "@epo/epods-svg-icons/lib/Icons/EditLocation"',
     },
@@ -10449,7 +10449,7 @@ export const data = [
     data: {
       title: 'Edit',
       text: 'Edit',
-      tag: <Edit />,
+      tag: (size: string) => <Edit fontSize={size} />,
       ligature: 'mode_edit',
       description: 'import { Edit } from "@epo/epods-svg-icons/lib/Icons/Edit"',
     },
@@ -10458,7 +10458,7 @@ export const data = [
     data: {
       title: 'Ecp',
       text: 'Ecp',
-      tag: <Ecp />,
+      tag: (size: string) => <Ecp fontSize={size} />,
       ligature: 'ecp',
       description: 'import { Ecp } from "@epo/epods-svg-icons/lib/Icons/Ecp"',
     },
@@ -10467,7 +10467,7 @@ export const data = [
     data: {
       title: 'Dvr',
       text: 'Dvr',
-      tag: <Dvr />,
+      tag: (size: string) => <Dvr fontSize={size} />,
       ligature: 'dvr',
       description: 'import { Dvr } from "@epo/epods-svg-icons/lib/Icons/Dvr"',
     },
@@ -10476,7 +10476,7 @@ export const data = [
     data: {
       title: 'DriveEta',
       text: 'DriveEta',
-      tag: <DriveEta />,
+      tag: (size: string) => <DriveEta fontSize={size} />,
       ligature: 'time_to_leave',
       description: 'import { DriveEta } from "@epo/epods-svg-icons/lib/Icons/DriveEta"',
     },
@@ -10485,7 +10485,7 @@ export const data = [
     data: {
       title: 'DrawersOutline',
       text: 'DrawersOutline',
-      tag: <DrawersOutline />,
+      tag: (size: string) => <DrawersOutline fontSize={size} />,
       ligature: 'drawers_outline',
       description: 'import { DrawersOutline } from "@epo/epods-svg-icons/lib/Icons/DrawersOutline"',
     },
@@ -10494,7 +10494,7 @@ export const data = [
     data: {
       title: 'DragIndicator',
       text: 'DragIndicator',
-      tag: <DragIndicator />,
+      tag: (size: string) => <DragIndicator fontSize={size} />,
       ligature: 'drag_indicator',
       description: 'import { DragIndicator } from "@epo/epods-svg-icons/lib/Icons/DragIndicator"',
     },
@@ -10503,7 +10503,7 @@ export const data = [
     data: {
       title: 'DragHandle',
       text: 'DragHandle',
-      tag: <DragHandle />,
+      tag: (size: string) => <DragHandle fontSize={size} />,
       ligature: 'drag_handle',
       description: 'import { DragHandle } from "@epo/epods-svg-icons/lib/Icons/DragHandle"',
     },
@@ -10512,7 +10512,7 @@ export const data = [
     data: {
       title: 'Drafts',
       text: 'Drafts',
-      tag: <Drafts />,
+      tag: (size: string) => <Drafts fontSize={size} />,
       ligature: 'drafts',
       description: 'import { Drafts } from "@epo/epods-svg-icons/lib/Icons/Drafts"',
     },
@@ -10521,7 +10521,7 @@ export const data = [
     data: {
       title: 'DrafterToolLogo',
       text: 'DrafterToolLogo',
-      tag: <DrafterToolLogo />,
+      tag: (size: string) => <DrafterToolLogo fontSize={size} />,
       ligature: 'drafter_tool_logo',
       description: 'import { DrafterToolLogo } from "@epo/epods-svg-icons/lib/Icons/DrafterToolLogo"',
     },
@@ -10530,7 +10530,7 @@ export const data = [
     data: {
       title: 'DrafterTool',
       text: 'DrafterTool',
-      tag: <DrafterTool />,
+      tag: (size: string) => <DrafterTool fontSize={size} />,
       ligature: 'drafter_tool_logo',
       description: 'import { DrafterTool } from "@epo/epods-svg-icons/lib/Icons/DrafterTool"',
     },
@@ -10539,7 +10539,7 @@ export const data = [
     data: {
       title: 'DotView',
       text: 'DotView',
-      tag: <DotView />,
+      tag: (size: string) => <DotView fontSize={size} />,
       ligature: 'dot_view',
       description: 'import { DotView } from "@epo/epods-svg-icons/lib/Icons/DotView"',
     },
@@ -10548,7 +10548,7 @@ export const data = [
     data: {
       title: 'DossierPortfolioLogo',
       text: 'DossierPortfolioLogo',
-      tag: <DossierPortfolioLogo />,
+      tag: (size: string) => <DossierPortfolioLogo fontSize={size} />,
       ligature: 'dossier_portfolio_logo',
       description: 'import { DossierPortfolioLogo } from "@epo/epods-svg-icons/lib/Icons/DossierPortfolioLogo"',
     },
@@ -10557,7 +10557,7 @@ export const data = [
     data: {
       title: 'DossierPortfolio',
       text: 'DossierPortfolio',
-      tag: <DossierPortfolio />,
+      tag: (size: string) => <DossierPortfolio fontSize={size} />,
       ligature: 'dossier_portfolio_logo',
       description: 'import { DossierPortfolio } from "@epo/epods-svg-icons/lib/Icons/DossierPortfolio"',
     },
@@ -10566,7 +10566,7 @@ export const data = [
     data: {
       title: 'DossierPhaseChange',
       text: 'DossierPhaseChange',
-      tag: <DossierPhaseChange />,
+      tag: (size: string) => <DossierPhaseChange fontSize={size} />,
       ligature: 'dossier_phase_change',
       description: 'import { DossierPhaseChange } from "@epo/epods-svg-icons/lib/Icons/DossierPhaseChange"',
     },
@@ -10575,7 +10575,7 @@ export const data = [
     data: {
       title: 'DossierHistory',
       text: 'DossierHistory',
-      tag: <DossierHistory />,
+      tag: (size: string) => <DossierHistory fontSize={size} />,
       ligature: 'dossier_history',
       description: 'import { DossierHistory } from "@epo/epods-svg-icons/lib/Icons/DossierHistory"',
     },
@@ -10584,7 +10584,7 @@ export const data = [
     data: {
       title: 'DonutSmallOutline',
       text: 'DonutSmallOutline',
-      tag: <DonutSmallOutline />,
+      tag: (size: string) => <DonutSmallOutline fontSize={size} />,
       ligature: 'donut_small_outline',
       description: 'import { DonutSmallOutline } from "@epo/epods-svg-icons/lib/Icons/DonutSmallOutline"',
     },
@@ -10593,7 +10593,7 @@ export const data = [
     data: {
       title: 'DonutSmall',
       text: 'DonutSmall',
-      tag: <DonutSmall />,
+      tag: (size: string) => <DonutSmall fontSize={size} />,
       ligature: 'donut_small',
       description: 'import { DonutSmall } from "@epo/epods-svg-icons/lib/Icons/DonutSmall"',
     },
@@ -10602,7 +10602,7 @@ export const data = [
     data: {
       title: 'DonutLarge',
       text: 'DonutLarge',
-      tag: <DonutLarge />,
+      tag: (size: string) => <DonutLarge fontSize={size} />,
       ligature: 'donut_large',
       description: 'import { DonutLarge } from "@epo/epods-svg-icons/lib/Icons/DonutLarge"',
     },
@@ -10611,7 +10611,7 @@ export const data = [
     data: {
       title: 'DoneAll',
       text: 'DoneAll',
-      tag: <DoneAll />,
+      tag: (size: string) => <DoneAll fontSize={size} />,
       ligature: 'done_all',
       description: 'import { DoneAll } from "@epo/epods-svg-icons/lib/Icons/DoneAll"',
     },
@@ -10620,7 +10620,7 @@ export const data = [
     data: {
       title: 'Done',
       text: 'Done',
-      tag: <Done />,
+      tag: (size: string) => <Done fontSize={size} />,
       ligature: 'done',
       description: 'import { Done } from "@epo/epods-svg-icons/lib/Icons/Done"',
     },
@@ -10629,7 +10629,7 @@ export const data = [
     data: {
       title: 'Domain',
       text: 'Domain',
-      tag: <Domain />,
+      tag: (size: string) => <Domain fontSize={size} />,
       ligature: 'domain',
       description: 'import { Domain } from "@epo/epods-svg-icons/lib/Icons/Domain"',
     },
@@ -10638,7 +10638,7 @@ export const data = [
     data: {
       title: 'DocxDoc',
       text: 'DocxDoc',
-      tag: <DocxDoc />,
+      tag: (size: string) => <DocxDoc fontSize={size} />,
       ligature: 'docx_doc',
       description: 'import { DocxDoc } from "@epo/epods-svg-icons/lib/Icons/DocxDoc"',
     },
@@ -10647,7 +10647,7 @@ export const data = [
     data: {
       title: 'DocumentScannOutline',
       text: 'DocumentScannOutline',
-      tag: <DocumentScannOutline />,
+      tag: (size: string) => <DocumentScannOutline fontSize={size} />,
       ligature: 'document_scann_outline, ocr_outline',
       description: 'import { DocumentScannOutline } from "@epo/epods-svg-icons/lib/Icons/DocumentScannOutline"',
     },
@@ -10656,7 +10656,7 @@ export const data = [
     data: {
       title: 'DocumentScann',
       text: 'DocumentScann',
-      tag: <DocumentScann />,
+      tag: (size: string) => <DocumentScann fontSize={size} />,
       ligature: 'document_scann, ocr',
       description: 'import { DocumentScann } from "@epo/epods-svg-icons/lib/Icons/DocumentScann"',
     },
@@ -10665,7 +10665,7 @@ export const data = [
     data: {
       title: 'DockRight',
       text: 'DockRight',
-      tag: <DockRight />,
+      tag: (size: string) => <DockRight fontSize={size} />,
       ligature: 'dock_right',
       description: 'import { DockRight } from "@epo/epods-svg-icons/lib/Icons/DockRight"',
     },
@@ -10674,7 +10674,7 @@ export const data = [
     data: {
       title: 'Dock',
       text: 'Dock',
-      tag: <Dock />,
+      tag: (size: string) => <Dock fontSize={size} />,
       ligature: 'dock',
       description: 'import { Dock } from "@epo/epods-svg-icons/lib/Icons/Dock"',
     },
@@ -10683,7 +10683,7 @@ export const data = [
     data: {
       title: 'DocSettings',
       text: 'DocSettings',
-      tag: <DocSettings />,
+      tag: (size: string) => <DocSettings fontSize={size} />,
       ligature: 'doc_settings',
       description: 'import { DocSettings } from "@epo/epods-svg-icons/lib/Icons/DocSettings"',
     },
@@ -10692,7 +10692,7 @@ export const data = [
     data: {
       title: 'DocGroup',
       text: 'DocGroup',
-      tag: <DocGroup />,
+      tag: (size: string) => <DocGroup fontSize={size} />,
       ligature: 'doc_group',
       description: 'import { DocGroup } from "@epo/epods-svg-icons/lib/Icons/DocGroup"',
     },
@@ -10701,7 +10701,7 @@ export const data = [
     data: {
       title: 'DoNotDisturbOn',
       text: 'DoNotDisturbOn',
-      tag: <DoNotDisturbOn />,
+      tag: (size: string) => <DoNotDisturbOn fontSize={size} />,
       ligature: 'remove_circle',
       description: 'import { DoNotDisturbOn } from "@epo/epods-svg-icons/lib/Icons/DoNotDisturbOn"',
     },
@@ -10710,7 +10710,7 @@ export const data = [
     data: {
       title: 'DoNotDisturbOff',
       text: 'DoNotDisturbOff',
-      tag: <DoNotDisturbOff />,
+      tag: (size: string) => <DoNotDisturbOff fontSize={size} />,
       ligature: 'do_not_disturb_off',
       description: 'import { DoNotDisturbOff } from "@epo/epods-svg-icons/lib/Icons/DoNotDisturbOff"',
     },
@@ -10719,7 +10719,7 @@ export const data = [
     data: {
       title: 'DoNotDisturbAlt',
       text: 'DoNotDisturbAlt',
-      tag: <DoNotDisturbAlt />,
+      tag: (size: string) => <DoNotDisturbAlt fontSize={size} />,
       ligature: 'do_not_disturb_alt',
       description: 'import { DoNotDisturbAlt } from "@epo/epods-svg-icons/lib/Icons/DoNotDisturbAlt"',
     },
@@ -10728,7 +10728,7 @@ export const data = [
     data: {
       title: 'DoNotDisturb',
       text: 'DoNotDisturb',
-      tag: <DoNotDisturb />,
+      tag: (size: string) => <DoNotDisturb fontSize={size} />,
       ligature: 'not_interested',
       description: 'import { DoNotDisturb } from "@epo/epods-svg-icons/lib/Icons/DoNotDisturb"',
     },
@@ -10737,7 +10737,7 @@ export const data = [
     data: {
       title: 'Dns',
       text: 'Dns',
-      tag: <Dns />,
+      tag: (size: string) => <Dns fontSize={size} />,
       ligature: 'dns',
       description: 'import { Dns } from "@epo/epods-svg-icons/lib/Icons/Dns"',
     },
@@ -10746,7 +10746,7 @@ export const data = [
     data: {
       title: 'Dna',
       text: 'Dna',
-      tag: <Dna />,
+      tag: (size: string) => <Dna fontSize={size} />,
       ligature: 'dna',
       description: 'import { Dna } from "@epo/epods-svg-icons/lib/Icons/Dna"',
     },
@@ -10755,7 +10755,7 @@ export const data = [
     data: {
       title: 'DivisionTeamUser',
       text: 'DivisionTeamUser',
-      tag: <DivisionTeamUser />,
+      tag: (size: string) => <DivisionTeamUser fontSize={size} />,
       ligature: 'division_team_user',
       description: 'import { DivisionTeamUser } from "@epo/epods-svg-icons/lib/Icons/DivisionTeamUser"',
     },
@@ -10764,7 +10764,7 @@ export const data = [
     data: {
       title: 'DivisionTeamNotUser',
       text: 'DivisionTeamNotUser',
-      tag: <DivisionTeamNotUser />,
+      tag: (size: string) => <DivisionTeamNotUser fontSize={size} />,
       ligature: 'division_team_not_user',
       description: 'import { DivisionTeamNotUser } from "@epo/epods-svg-icons/lib/Icons/DivisionTeamNotUser"',
     },
@@ -10773,7 +10773,7 @@ export const data = [
     data: {
       title: 'DiscFull',
       text: 'DiscFull',
-      tag: <DiscFull />,
+      tag: (size: string) => <DiscFull fontSize={size} />,
       ligature: 'disc_full',
       description: 'import { DiscFull } from "@epo/epods-svg-icons/lib/Icons/DiscFull"',
     },
@@ -10782,7 +10782,7 @@ export const data = [
     data: {
       title: 'DirectorFill',
       text: 'DirectorFill',
-      tag: <DirectorFill />,
+      tag: (size: string) => <DirectorFill fontSize={size} />,
       ligature: 'director_fill',
       description: 'import { DirectorFill } from "@epo/epods-svg-icons/lib/Icons/DirectorFill"',
     },
@@ -10791,7 +10791,7 @@ export const data = [
     data: {
       title: 'Director',
       text: 'Director',
-      tag: <Director />,
+      tag: (size: string) => <Director fontSize={size} />,
       ligature: 'director',
       description: 'import { Director } from "@epo/epods-svg-icons/lib/Icons/Director"',
     },
@@ -10800,7 +10800,7 @@ export const data = [
     data: {
       title: 'DirectionsWalk',
       text: 'DirectionsWalk',
-      tag: <DirectionsWalk />,
+      tag: (size: string) => <DirectionsWalk fontSize={size} />,
       ligature: 'directions_walk',
       description: 'import { DirectionsWalk } from "@epo/epods-svg-icons/lib/Icons/DirectionsWalk"',
     },
@@ -10809,7 +10809,7 @@ export const data = [
     data: {
       title: 'DirectionsTransit',
       text: 'DirectionsTransit',
-      tag: <DirectionsTransit />,
+      tag: (size: string) => <DirectionsTransit fontSize={size} />,
       ligature: 'directions_transit',
       description: 'import { DirectionsTransit } from "@epo/epods-svg-icons/lib/Icons/DirectionsTransit"',
     },
@@ -10818,7 +10818,7 @@ export const data = [
     data: {
       title: 'DirectionsSubway',
       text: 'DirectionsSubway',
-      tag: <DirectionsSubway />,
+      tag: (size: string) => <DirectionsSubway fontSize={size} />,
       ligature: 'directions_transit',
       description: 'import { DirectionsSubway } from "@epo/epods-svg-icons/lib/Icons/DirectionsSubway"',
     },
@@ -10827,7 +10827,7 @@ export const data = [
     data: {
       title: 'DirectionsRun',
       text: 'DirectionsRun',
-      tag: <DirectionsRun />,
+      tag: (size: string) => <DirectionsRun fontSize={size} />,
       ligature: 'directions_run',
       description: 'import { DirectionsRun } from "@epo/epods-svg-icons/lib/Icons/DirectionsRun"',
     },
@@ -10836,7 +10836,7 @@ export const data = [
     data: {
       title: 'DirectionsRailway',
       text: 'DirectionsRailway',
-      tag: <DirectionsRailway />,
+      tag: (size: string) => <DirectionsRailway fontSize={size} />,
       ligature: 'directions_railway',
       description: 'import { DirectionsRailway } from "@epo/epods-svg-icons/lib/Icons/DirectionsRailway"',
     },
@@ -10845,7 +10845,7 @@ export const data = [
     data: {
       title: 'DirectionsCar',
       text: 'DirectionsCar',
-      tag: <DirectionsCar />,
+      tag: (size: string) => <DirectionsCar fontSize={size} />,
       ligature: 'directions_car',
       description: 'import { DirectionsCar } from "@epo/epods-svg-icons/lib/Icons/DirectionsCar"',
     },
@@ -10854,7 +10854,7 @@ export const data = [
     data: {
       title: 'DirectionsBus',
       text: 'DirectionsBus',
-      tag: <DirectionsBus />,
+      tag: (size: string) => <DirectionsBus fontSize={size} />,
       ligature: 'directions_bus',
       description: 'import { DirectionsBus } from "@epo/epods-svg-icons/lib/Icons/DirectionsBus"',
     },
@@ -10863,7 +10863,7 @@ export const data = [
     data: {
       title: 'DirectionsBoat',
       text: 'DirectionsBoat',
-      tag: <DirectionsBoat />,
+      tag: (size: string) => <DirectionsBoat fontSize={size} />,
       ligature: 'directions_boat',
       description: 'import { DirectionsBoat } from "@epo/epods-svg-icons/lib/Icons/DirectionsBoat"',
     },
@@ -10872,7 +10872,7 @@ export const data = [
     data: {
       title: 'DirectionsBike',
       text: 'DirectionsBike',
-      tag: <DirectionsBike />,
+      tag: (size: string) => <DirectionsBike fontSize={size} />,
       ligature: 'directions_bike',
       description: 'import { DirectionsBike } from "@epo/epods-svg-icons/lib/Icons/DirectionsBike"',
     },
@@ -10881,7 +10881,7 @@ export const data = [
     data: {
       title: 'Directions',
       text: 'Directions',
-      tag: <Directions />,
+      tag: (size: string) => <Directions fontSize={size} />,
       ligature: 'directions',
       description: 'import { Directions } from "@epo/epods-svg-icons/lib/Icons/Directions"',
     },
@@ -10890,7 +10890,7 @@ export const data = [
     data: {
       title: 'Dialpad',
       text: 'Dialpad',
-      tag: <Dialpad />,
+      tag: (size: string) => <Dialpad fontSize={size} />,
       ligature: 'dialpad',
       description: 'import { Dialpad } from "@epo/epods-svg-icons/lib/Icons/Dialpad"',
     },
@@ -10899,7 +10899,7 @@ export const data = [
     data: {
       title: 'DialerSip',
       text: 'DialerSip',
-      tag: <DialerSip />,
+      tag: (size: string) => <DialerSip fontSize={size} />,
       ligature: 'dialer_sip',
       description: 'import { DialerSip } from "@epo/epods-svg-icons/lib/Icons/DialerSip"',
     },
@@ -10908,7 +10908,7 @@ export const data = [
     data: {
       title: 'DfrLogo',
       text: 'DfrLogo',
-      tag: <DfrLogo />,
+      tag: (size: string) => <DfrLogo fontSize={size} />,
       ligature: 'dfr',
       description: 'import { DfrLogo } from "@epo/epods-svg-icons/lib/Icons/DfrLogo"',
     },
@@ -10917,7 +10917,7 @@ export const data = [
     data: {
       title: 'Dfr',
       text: 'Dfr',
-      tag: <Dfr />,
+      tag: (size: string) => <Dfr fontSize={size} />,
       ligature: 'dfr',
       description: 'import { Dfr } from "@epo/epods-svg-icons/lib/Icons/Dfr"',
     },
@@ -10926,7 +10926,7 @@ export const data = [
     data: {
       title: 'DevicesOther',
       text: 'DevicesOther',
-      tag: <DevicesOther />,
+      tag: (size: string) => <DevicesOther fontSize={size} />,
       ligature: 'devices_other',
       description: 'import { DevicesOther } from "@epo/epods-svg-icons/lib/Icons/DevicesOther"',
     },
@@ -10935,7 +10935,7 @@ export const data = [
     data: {
       title: 'Devices',
       text: 'Devices',
-      tag: <Devices />,
+      tag: (size: string) => <Devices fontSize={size} />,
       ligature: 'phonelink',
       description: 'import { Devices } from "@epo/epods-svg-icons/lib/Icons/Devices"',
     },
@@ -10944,7 +10944,7 @@ export const data = [
     data: {
       title: 'DeviceHub',
       text: 'DeviceHub',
-      tag: <DeviceHub />,
+      tag: (size: string) => <DeviceHub fontSize={size} />,
       ligature: 'device_hub',
       description: 'import { DeviceHub } from "@epo/epods-svg-icons/lib/Icons/DeviceHub"',
     },
@@ -10953,7 +10953,7 @@ export const data = [
     data: {
       title: 'DeveloperMode',
       text: 'DeveloperMode',
-      tag: <DeveloperMode />,
+      tag: (size: string) => <DeveloperMode fontSize={size} />,
       ligature: 'developer_mode',
       description: 'import { DeveloperMode } from "@epo/epods-svg-icons/lib/Icons/DeveloperMode"',
     },
@@ -10962,7 +10962,7 @@ export const data = [
     data: {
       title: 'DeveloperBoard',
       text: 'DeveloperBoard',
-      tag: <DeveloperBoard />,
+      tag: (size: string) => <DeveloperBoard fontSize={size} />,
       ligature: 'developer_board',
       description: 'import { DeveloperBoard } from "@epo/epods-svg-icons/lib/Icons/DeveloperBoard"',
     },
@@ -10971,7 +10971,7 @@ export const data = [
     data: {
       title: 'DeutschLanguage',
       text: 'DeutschLanguage',
-      tag: <DeutschLanguage />,
+      tag: (size: string) => <DeutschLanguage fontSize={size} />,
       ligature: 'deutsch_language',
       description: 'import { DeutschLanguage } from "@epo/epods-svg-icons/lib/Icons/DeutschLanguage"',
     },
@@ -10980,7 +10980,7 @@ export const data = [
     data: {
       title: 'Details',
       text: 'Details',
-      tag: <Details />,
+      tag: (size: string) => <Details fontSize={size} />,
       ligature: 'details',
       description: 'import { Details } from "@epo/epods-svg-icons/lib/Icons/Details"',
     },
@@ -10989,7 +10989,7 @@ export const data = [
     data: {
       title: 'DesktopWindows',
       text: 'DesktopWindows',
-      tag: <DesktopWindows />,
+      tag: (size: string) => <DesktopWindows fontSize={size} />,
       ligature: 'desktop_windows',
       description: 'import { DesktopWindows } from "@epo/epods-svg-icons/lib/Icons/DesktopWindows"',
     },
@@ -10998,7 +10998,7 @@ export const data = [
     data: {
       title: 'DesktopMac',
       text: 'DesktopMac',
-      tag: <DesktopMac />,
+      tag: (size: string) => <DesktopMac fontSize={size} />,
       ligature: 'desktop_mac',
       description: 'import { DesktopMac } from "@epo/epods-svg-icons/lib/Icons/DesktopMac"',
     },
@@ -11007,7 +11007,7 @@ export const data = [
     data: {
       title: 'Desk',
       text: 'Desk',
-      tag: <Desk />,
+      tag: (size: string) => <Desk fontSize={size} />,
       ligature: 'desk',
       description: 'import { Desk } from "@epo/epods-svg-icons/lib/Icons/Desk"',
     },
@@ -11016,7 +11016,7 @@ export const data = [
     data: {
       title: 'DesignServices',
       text: 'DesignServices',
-      tag: <DesignServices />,
+      tag: (size: string) => <DesignServices fontSize={size} />,
       ligature: 'design_services, design',
       description: 'import { DesignServices } from "@epo/epods-svg-icons/lib/Icons/DesignServices"',
     },
@@ -11025,7 +11025,7 @@ export const data = [
     data: {
       title: 'Design',
       text: 'Design',
-      tag: <Design />,
+      tag: (size: string) => <Design fontSize={size} />,
       ligature: 'design_services, design',
       description: 'import { Design } from "@epo/epods-svg-icons/lib/Icons/Design"',
     },
@@ -11034,7 +11034,7 @@ export const data = [
     data: {
       title: 'DescriptionOutline',
       text: 'DescriptionOutline',
-      tag: <DescriptionOutline />,
+      tag: (size: string) => <DescriptionOutline fontSize={size} />,
       ligature: 'description_outline',
       description: 'import { DescriptionOutline } from "@epo/epods-svg-icons/lib/Icons/DescriptionOutline"',
     },
@@ -11043,7 +11043,7 @@ export const data = [
     data: {
       title: 'Description',
       text: 'Description',
-      tag: <Description />,
+      tag: (size: string) => <Description fontSize={size} />,
       ligature: 'description',
       description: 'import { Description } from "@epo/epods-svg-icons/lib/Icons/Description"',
     },
@@ -11052,7 +11052,7 @@ export const data = [
     data: {
       title: 'Delivery',
       text: 'Delivery',
-      tag: <Delivery />,
+      tag: (size: string) => <Delivery fontSize={size} />,
       ligature: 'inventory, delivery',
       description: 'import { Delivery } from "@epo/epods-svg-icons/lib/Icons/Delivery"',
     },
@@ -11061,7 +11061,7 @@ export const data = [
     data: {
       title: 'DeleteSweep',
       text: 'DeleteSweep',
-      tag: <DeleteSweep />,
+      tag: (size: string) => <DeleteSweep fontSize={size} />,
       ligature: 'delete_sweep',
       description: 'import { DeleteSweep } from "@epo/epods-svg-icons/lib/Icons/DeleteSweep"',
     },
@@ -11070,7 +11070,7 @@ export const data = [
     data: {
       title: 'DeleteOutline',
       text: 'DeleteOutline',
-      tag: <DeleteOutline />,
+      tag: (size: string) => <DeleteOutline fontSize={size} />,
       ligature: 'delete_outline',
       description: 'import { DeleteOutline } from "@epo/epods-svg-icons/lib/Icons/DeleteOutline"',
     },
@@ -11079,7 +11079,7 @@ export const data = [
     data: {
       title: 'DeleteForever',
       text: 'DeleteForever',
-      tag: <DeleteForever />,
+      tag: (size: string) => <DeleteForever fontSize={size} />,
       ligature: 'delete_forever',
       description: 'import { DeleteForever } from "@epo/epods-svg-icons/lib/Icons/DeleteForever"',
     },
@@ -11088,7 +11088,7 @@ export const data = [
     data: {
       title: 'Delete',
       text: 'Delete',
-      tag: <Delete />,
+      tag: (size: string) => <Delete fontSize={size} />,
       ligature: 'delete',
       description: 'import { Delete } from "@epo/epods-svg-icons/lib/Icons/Delete"',
     },
@@ -11097,7 +11097,7 @@ export const data = [
     data: {
       title: 'Dehaze',
       text: 'Dehaze',
-      tag: <Dehaze />,
+      tag: (size: string) => <Dehaze fontSize={size} />,
       ligature: 'dehaze',
       description: 'import { Dehaze } from "@epo/epods-svg-icons/lib/Icons/Dehaze"',
     },
@@ -11106,7 +11106,7 @@ export const data = [
     data: {
       title: 'Definition',
       text: 'Definition',
-      tag: <Definition />,
+      tag: (size: string) => <Definition fontSize={size} />,
       ligature: 'definition',
       description: 'import { Definition } from "@epo/epods-svg-icons/lib/Icons/Definition"',
     },
@@ -11115,7 +11115,7 @@ export const data = [
     data: {
       title: 'DeficiencyOutline',
       text: 'DeficiencyOutline',
-      tag: <DeficiencyOutline />,
+      tag: (size: string) => <DeficiencyOutline fontSize={size} />,
       ligature: 'deficiency_outline',
       description: 'import { DeficiencyOutline } from "@epo/epods-svg-icons/lib/Icons/DeficiencyOutline"',
     },
@@ -11124,7 +11124,7 @@ export const data = [
     data: {
       title: 'Deficiency',
       text: 'Deficiency',
-      tag: <Deficiency />,
+      tag: (size: string) => <Deficiency fontSize={size} />,
       ligature: 'deficiency',
       description: 'import { Deficiency } from "@epo/epods-svg-icons/lib/Icons/Deficiency"',
     },
@@ -11133,7 +11133,7 @@ export const data = [
     data: {
       title: 'DateRange',
       text: 'DateRange',
-      tag: <DateRange />,
+      tag: (size: string) => <DateRange fontSize={size} />,
       ligature: 'date_range',
       description: 'import { DateRange } from "@epo/epods-svg-icons/lib/Icons/DateRange"',
     },
@@ -11142,7 +11142,7 @@ export const data = [
     data: {
       title: 'DateLegal',
       text: 'DateLegal',
-      tag: <DateLegal />,
+      tag: (size: string) => <DateLegal fontSize={size} />,
       ligature: 'date_legal',
       description: 'import { DateLegal } from "@epo/epods-svg-icons/lib/Icons/DateLegal"',
     },
@@ -11151,7 +11151,7 @@ export const data = [
     data: {
       title: 'DateInternal',
       text: 'DateInternal',
-      tag: <DateInternal />,
+      tag: (size: string) => <DateInternal fontSize={size} />,
       ligature: 'date_internal',
       description: 'import { DateInternal } from "@epo/epods-svg-icons/lib/Icons/DateInternal"',
     },
@@ -11160,7 +11160,7 @@ export const data = [
     data: {
       title: 'DateCommitted',
       text: 'DateCommitted',
-      tag: <DateCommitted />,
+      tag: (size: string) => <DateCommitted fontSize={size} />,
       ligature: 'date_committed',
       description: 'import { DateCommitted } from "@epo/epods-svg-icons/lib/Icons/DateCommitted"',
     },
@@ -11169,7 +11169,7 @@ export const data = [
     data: {
       title: 'DatabaseLockOutline',
       text: 'DatabaseLockOutline',
-      tag: <DatabaseLockOutline />,
+      tag: (size: string) => <DatabaseLockOutline fontSize={size} />,
       ligature: 'database_lock_outline',
       description: 'import { DatabaseLockOutline } from "@epo/epods-svg-icons/lib/Icons/DatabaseLockOutline"',
     },
@@ -11178,7 +11178,7 @@ export const data = [
     data: {
       title: 'DataUsage',
       text: 'DataUsage',
-      tag: <DataUsage />,
+      tag: (size: string) => <DataUsage fontSize={size} />,
       ligature: 'data_usage',
       description: 'import { DataUsage } from "@epo/epods-svg-icons/lib/Icons/DataUsage"',
     },
@@ -11187,7 +11187,7 @@ export const data = [
     data: {
       title: 'Dashboard',
       text: 'Dashboard',
-      tag: <Dashboard />,
+      tag: (size: string) => <Dashboard fontSize={size} />,
       ligature: 'dashboard',
       description: 'import { Dashboard } from "@epo/epods-svg-icons/lib/Icons/Dashboard"',
     },
@@ -11196,7 +11196,7 @@ export const data = [
     data: {
       title: 'DarkModeOutline',
       text: 'DarkModeOutline',
-      tag: <DarkModeOutline />,
+      tag: (size: string) => <DarkModeOutline fontSize={size} />,
       ligature: 'dark_mode_outline',
       description: 'import { DarkModeOutline } from "@epo/epods-svg-icons/lib/Icons/DarkModeOutline"',
     },
@@ -11205,7 +11205,7 @@ export const data = [
     data: {
       title: 'DarkMode',
       text: 'DarkMode',
-      tag: <DarkMode />,
+      tag: (size: string) => <DarkMode fontSize={size} />,
       ligature: 'dark_mode',
       description: 'import { DarkMode } from "@epo/epods-svg-icons/lib/Icons/DarkMode"',
     },
@@ -11214,7 +11214,7 @@ export const data = [
     data: {
       title: 'DangerousOutline',
       text: 'DangerousOutline',
-      tag: <DangerousOutline />,
+      tag: (size: string) => <DangerousOutline fontSize={size} />,
       ligature: 'dangerous_outline, feedback_error_outline',
       description: 'import { DangerousOutline } from "@epo/epods-svg-icons/lib/Icons/DangerousOutline"',
     },
@@ -11223,7 +11223,7 @@ export const data = [
     data: {
       title: 'Dangerous',
       text: 'Dangerous',
-      tag: <Dangerous />,
+      tag: (size: string) => <Dangerous fontSize={size} />,
       ligature: 'dangerous, feedback_error',
       description: 'import { Dangerous } from "@epo/epods-svg-icons/lib/Icons/Dangerous"',
     },
@@ -11232,7 +11232,7 @@ export const data = [
     data: {
       title: 'CubeConcept',
       text: 'CubeConcept',
-      tag: <CubeConcept />,
+      tag: (size: string) => <CubeConcept fontSize={size} />,
       ligature: 'cube_concept',
       description: 'import { CubeConcept } from "@epo/epods-svg-icons/lib/Icons/CubeConcept"',
     },
@@ -11241,7 +11241,7 @@ export const data = [
     data: {
       title: 'CsvDoc',
       text: 'CsvDoc',
-      tag: <CsvDoc />,
+      tag: (size: string) => <CsvDoc fontSize={size} />,
       ligature: 'csv_doc',
       description: 'import { CsvDoc } from "@epo/epods-svg-icons/lib/Icons/CsvDoc"',
     },
@@ -11250,7 +11250,7 @@ export const data = [
     data: {
       title: 'Cross',
       text: 'Cross',
-      tag: <Cross />,
+      tag: (size: string) => <Cross fontSize={size} />,
       ligature: 'cross',
       description: 'import { Cross } from "@epo/epods-svg-icons/lib/Icons/Cross"',
     },
@@ -11259,7 +11259,7 @@ export const data = [
     data: {
       title: 'CropSquare',
       text: 'CropSquare',
-      tag: <CropSquare />,
+      tag: (size: string) => <CropSquare fontSize={size} />,
       ligature: 'crop_square',
       description: 'import { CropSquare } from "@epo/epods-svg-icons/lib/Icons/CropSquare"',
     },
@@ -11268,7 +11268,7 @@ export const data = [
     data: {
       title: 'CropRotate',
       text: 'CropRotate',
-      tag: <CropRotate />,
+      tag: (size: string) => <CropRotate fontSize={size} />,
       ligature: 'crop_rotate',
       description: 'import { CropRotate } from "@epo/epods-svg-icons/lib/Icons/CropRotate"',
     },
@@ -11277,7 +11277,7 @@ export const data = [
     data: {
       title: 'CropPortrait',
       text: 'CropPortrait',
-      tag: <CropPortrait />,
+      tag: (size: string) => <CropPortrait fontSize={size} />,
       ligature: 'crop_portrait',
       description: 'import { CropPortrait } from "@epo/epods-svg-icons/lib/Icons/CropPortrait"',
     },
@@ -11286,7 +11286,7 @@ export const data = [
     data: {
       title: 'CropOriginal',
       text: 'CropOriginal',
-      tag: <CropOriginal />,
+      tag: (size: string) => <CropOriginal fontSize={size} />,
       ligature: 'crop_original',
       description: 'import { CropOriginal } from "@epo/epods-svg-icons/lib/Icons/CropOriginal"',
     },
@@ -11295,7 +11295,7 @@ export const data = [
     data: {
       title: 'CropLandscape',
       text: 'CropLandscape',
-      tag: <CropLandscape />,
+      tag: (size: string) => <CropLandscape fontSize={size} />,
       ligature: 'crop_landscape',
       description: 'import { CropLandscape } from "@epo/epods-svg-icons/lib/Icons/CropLandscape"',
     },
@@ -11304,7 +11304,7 @@ export const data = [
     data: {
       title: 'CropFree',
       text: 'CropFree',
-      tag: <CropFree />,
+      tag: (size: string) => <CropFree fontSize={size} />,
       ligature: 'crop_free',
       description: 'import { CropFree } from "@epo/epods-svg-icons/lib/Icons/CropFree"',
     },
@@ -11313,7 +11313,7 @@ export const data = [
     data: {
       title: 'CropDin',
       text: 'CropDin',
-      tag: <CropDin />,
+      tag: (size: string) => <CropDin fontSize={size} />,
       ligature: 'crop_din',
       description: 'import { CropDin } from "@epo/epods-svg-icons/lib/Icons/CropDin"',
     },
@@ -11322,7 +11322,7 @@ export const data = [
     data: {
       title: 'CropGE',
       text: 'CropGE',
-      tag: <CropGE />,
+      tag: (size: string) => <CropGE fontSize={size} />,
       ligature: 'crop_7_5',
       description: 'import { CropGE } from "@epo/epods-svg-icons/lib/Icons/CropGE"',
     },
@@ -11331,7 +11331,7 @@ export const data = [
     data: {
       title: 'CropED',
       text: 'CropED',
-      tag: <CropED />,
+      tag: (size: string) => <CropED fontSize={size} />,
       ligature: 'crop_landscape',
       description: 'import { CropED } from "@epo/epods-svg-icons/lib/Icons/CropED"',
     },
@@ -11340,7 +11340,7 @@ export const data = [
     data: {
       title: 'CropCB',
       text: 'CropCB',
-      tag: <CropCB />,
+      tag: (size: string) => <CropCB fontSize={size} />,
       ligature: 'crop_3_2',
       description: 'import { CropCB } from "@epo/epods-svg-icons/lib/Icons/CropCB"',
     },
@@ -11349,7 +11349,7 @@ export const data = [
     data: {
       title: 'CropAFI',
       text: 'CropAFI',
-      tag: <CropAFI />,
+      tag: (size: string) => <CropAFI fontSize={size} />,
       ligature: 'crop_16_9',
       description: 'import { CropAFI } from "@epo/epods-svg-icons/lib/Icons/CropAFI"',
     },
@@ -11358,7 +11358,7 @@ export const data = [
     data: {
       title: 'Crop',
       text: 'Crop',
-      tag: <Crop />,
+      tag: (size: string) => <Crop fontSize={size} />,
       ligature: 'crop',
       description: 'import { Crop } from "@epo/epods-svg-icons/lib/Icons/Crop"',
     },
@@ -11367,7 +11367,7 @@ export const data = [
     data: {
       title: 'CreditCard',
       text: 'CreditCard',
-      tag: <CreditCard />,
+      tag: (size: string) => <CreditCard fontSize={size} />,
       ligature: 'payment',
       description: 'import { CreditCard } from "@epo/epods-svg-icons/lib/Icons/CreditCard"',
     },
@@ -11376,7 +11376,7 @@ export const data = [
     data: {
       title: 'CreateNewFolder',
       text: 'CreateNewFolder',
-      tag: <CreateNewFolder />,
+      tag: (size: string) => <CreateNewFolder fontSize={size} />,
       ligature: 'create_new_folder',
       description: 'import { CreateNewFolder } from "@epo/epods-svg-icons/lib/Icons/CreateNewFolder"',
     },
@@ -11385,7 +11385,7 @@ export const data = [
     data: {
       title: 'Create',
       text: 'Create',
-      tag: <Create />,
+      tag: (size: string) => <Create fontSize={size} />,
       ligature: 'mode_edit',
       description: 'import { Create } from "@epo/epods-svg-icons/lib/Icons/Create"',
     },
@@ -11394,7 +11394,7 @@ export const data = [
     data: {
       title: 'CpcRecla',
       text: 'CpcRecla',
-      tag: <CpcRecla />,
+      tag: (size: string) => <CpcRecla fontSize={size} />,
       ligature: 'cpc_recla',
       description: 'import { CpcRecla } from "@epo/epods-svg-icons/lib/Icons/CpcRecla"',
     },
@@ -11403,7 +11403,7 @@ export const data = [
     data: {
       title: 'CpcBrowser',
       text: 'CpcBrowser',
-      tag: <CpcBrowser />,
+      tag: (size: string) => <CpcBrowser fontSize={size} />,
       ligature: 'cpc_browser',
       description: 'import { CpcBrowser } from "@epo/epods-svg-icons/lib/Icons/CpcBrowser"',
     },
@@ -11412,7 +11412,7 @@ export const data = [
     data: {
       title: 'Cpc',
       text: 'Cpc',
-      tag: <Cpc />,
+      tag: (size: string) => <Cpc fontSize={size} />,
       ligature: 'cpc',
       description: 'import { Cpc } from "@epo/epods-svg-icons/lib/Icons/Cpc"',
     },
@@ -11421,7 +11421,7 @@ export const data = [
     data: {
       title: 'CorrespondingClaims',
       text: 'CorrespondingClaims',
-      tag: <CorrespondingClaims />,
+      tag: (size: string) => <CorrespondingClaims fontSize={size} />,
       ligature: 'corresponding_claims',
       description: 'import { CorrespondingClaims } from "@epo/epods-svg-icons/lib/Icons/CorrespondingClaims"',
     },
@@ -11430,7 +11430,7 @@ export const data = [
     data: {
       title: 'Copyright',
       text: 'Copyright',
-      tag: <Copyright />,
+      tag: (size: string) => <Copyright fontSize={size} />,
       ligature: 'copyright',
       description: 'import { Copyright } from "@epo/epods-svg-icons/lib/Icons/Copyright"',
     },
@@ -11439,7 +11439,7 @@ export const data = [
     data: {
       title: 'ControlPointDuplicate',
       text: 'ControlPointDuplicate',
-      tag: <ControlPointDuplicate />,
+      tag: (size: string) => <ControlPointDuplicate fontSize={size} />,
       ligature: 'control_point_duplicate',
       description: 'import { ControlPointDuplicate } from "@epo/epods-svg-icons/lib/Icons/ControlPointDuplicate"',
     },
@@ -11448,7 +11448,7 @@ export const data = [
     data: {
       title: 'Contributions',
       text: 'Contributions',
-      tag: <Contributions />,
+      tag: (size: string) => <Contributions fontSize={size} />,
       ligature: 'contributions',
       description: 'import { Contributions } from "@epo/epods-svg-icons/lib/Icons/Contributions"',
     },
@@ -11457,7 +11457,7 @@ export const data = [
     data: {
       title: 'ContentPaste',
       text: 'ContentPaste',
-      tag: <ContentPaste />,
+      tag: (size: string) => <ContentPaste fontSize={size} />,
       ligature: 'content_paste',
       description: 'import { ContentPaste } from "@epo/epods-svg-icons/lib/Icons/ContentPaste"',
     },
@@ -11466,7 +11466,7 @@ export const data = [
     data: {
       title: 'ContentCut',
       text: 'ContentCut',
-      tag: <ContentCut />,
+      tag: (size: string) => <ContentCut fontSize={size} />,
       ligature: 'content_cut',
       description: 'import { ContentCut } from "@epo/epods-svg-icons/lib/Icons/ContentCut"',
     },
@@ -11475,7 +11475,7 @@ export const data = [
     data: {
       title: 'ContentCopy',
       text: 'ContentCopy',
-      tag: <ContentCopy />,
+      tag: (size: string) => <ContentCopy fontSize={size} />,
       ligature: 'content_copy',
       description: 'import { ContentCopy } from "@epo/epods-svg-icons/lib/Icons/ContentCopy"',
     },
@@ -11484,7 +11484,7 @@ export const data = [
     data: {
       title: 'Contacts',
       text: 'Contacts',
-      tag: <Contacts />,
+      tag: (size: string) => <Contacts fontSize={size} />,
       ligature: 'contacts',
       description: 'import { Contacts } from "@epo/epods-svg-icons/lib/Icons/Contacts"',
     },
@@ -11493,7 +11493,7 @@ export const data = [
     data: {
       title: 'ContactPhone',
       text: 'ContactPhone',
-      tag: <ContactPhone />,
+      tag: (size: string) => <ContactPhone fontSize={size} />,
       ligature: 'contact_phone',
       description: 'import { ContactPhone } from "@epo/epods-svg-icons/lib/Icons/ContactPhone"',
     },
@@ -11502,7 +11502,7 @@ export const data = [
     data: {
       title: 'ContactMail',
       text: 'ContactMail',
-      tag: <ContactMail />,
+      tag: (size: string) => <ContactMail fontSize={size} />,
       ligature: 'contact_mail',
       description: 'import { ContactMail } from "@epo/epods-svg-icons/lib/Icons/ContactMail"',
     },
@@ -11511,7 +11511,7 @@ export const data = [
     data: {
       title: 'ConnectWithoutContact',
       text: 'ConnectWithoutContact',
-      tag: <ConnectWithoutContact />,
+      tag: (size: string) => <ConnectWithoutContact fontSize={size} />,
       ligature: 'connect_without_contact, patlib',
       description: 'import { ConnectWithoutContact } from "@epo/epods-svg-icons/lib/Icons/ConnectWithoutContact"',
     },
@@ -11520,7 +11520,7 @@ export const data = [
     data: {
       title: 'ConfirmationNumber',
       text: 'ConfirmationNumber',
-      tag: <ConfirmationNumber />,
+      tag: (size: string) => <ConfirmationNumber fontSize={size} />,
       ligature: 'confirmation_number',
       description: 'import { ConfirmationNumber } from "@epo/epods-svg-icons/lib/Icons/ConfirmationNumber"',
     },
@@ -11529,7 +11529,7 @@ export const data = [
     data: {
       title: 'Computer',
       text: 'Computer',
-      tag: <Computer />,
+      tag: (size: string) => <Computer fontSize={size} />,
       ligature: 'laptop',
       description: 'import { Computer } from "@epo/epods-svg-icons/lib/Icons/Computer"',
     },
@@ -11538,7 +11538,7 @@ export const data = [
     data: {
       title: 'ComponentsPatterns',
       text: 'ComponentsPatterns',
-      tag: <ComponentsPatterns />,
+      tag: (size: string) => <ComponentsPatterns fontSize={size} />,
       ligature: 'components_patterns',
       description: 'import { ComponentsPatterns } from "@epo/epods-svg-icons/lib/Icons/ComponentsPatterns"',
     },
@@ -11547,7 +11547,7 @@ export const data = [
     data: {
       title: 'CompareArrows',
       text: 'CompareArrows',
-      tag: <CompareArrows />,
+      tag: (size: string) => <CompareArrows fontSize={size} />,
       ligature: 'compare_arrows',
       description: 'import { CompareArrows } from "@epo/epods-svg-icons/lib/Icons/CompareArrows"',
     },
@@ -11556,7 +11556,7 @@ export const data = [
     data: {
       title: 'Compare',
       text: 'Compare',
-      tag: <Compare />,
+      tag: (size: string) => <Compare fontSize={size} />,
       ligature: 'compare',
       description: 'import { Compare } from "@epo/epods-svg-icons/lib/Icons/Compare"',
     },
@@ -11565,7 +11565,7 @@ export const data = [
     data: {
       title: 'Commute',
       text: 'Commute',
-      tag: <Commute />,
+      tag: (size: string) => <Commute fontSize={size} />,
       ligature: 'commute',
       description: 'import { Commute } from "@epo/epods-svg-icons/lib/Icons/Commute"',
     },
@@ -11574,7 +11574,7 @@ export const data = [
     data: {
       title: 'CommunityPractice',
       text: 'CommunityPractice',
-      tag: <CommunityPractice />,
+      tag: (size: string) => <CommunityPractice fontSize={size} />,
       ligature: 'community_practice',
       description: 'import { CommunityPractice } from "@epo/epods-svg-icons/lib/Icons/CommunityPractice"',
     },
@@ -11583,7 +11583,7 @@ export const data = [
     data: {
       title: 'CommnetsDotsFill',
       text: 'CommnetsDotsFill',
-      tag: <CommnetsDotsFill />,
+      tag: (size: string) => <CommnetsDotsFill fontSize={size} />,
       ligature: 'commnets_dots_fill',
       description: 'import { CommnetsDotsFill } from "@epo/epods-svg-icons/lib/Icons/CommnetsDotsFill"',
     },
@@ -11592,7 +11592,7 @@ export const data = [
     data: {
       title: 'CommentTextOutline',
       text: 'CommentTextOutline',
-      tag: <CommentTextOutline />,
+      tag: (size: string) => <CommentTextOutline fontSize={size} />,
       ligature: 'comment_text_outline',
       description: 'import { CommentTextOutline } from "@epo/epods-svg-icons/lib/Icons/CommentTextOutline"',
     },
@@ -11601,7 +11601,7 @@ export const data = [
     data: {
       title: 'CommentDots',
       text: 'CommentDots',
-      tag: <CommentDots />,
+      tag: (size: string) => <CommentDots fontSize={size} />,
       ligature: 'comment_dots',
       description: 'import { CommentDots } from "@epo/epods-svg-icons/lib/Icons/CommentDots"',
     },
@@ -11610,7 +11610,7 @@ export const data = [
     data: {
       title: 'CommentAccount',
       text: 'CommentAccount',
-      tag: <CommentAccount />,
+      tag: (size: string) => <CommentAccount fontSize={size} />,
       ligature: 'comment_account',
       description: 'import { CommentAccount } from "@epo/epods-svg-icons/lib/Icons/CommentAccount"',
     },
@@ -11619,7 +11619,7 @@ export const data = [
     data: {
       title: 'Comment',
       text: 'Comment',
-      tag: <Comment />,
+      tag: (size: string) => <Comment fontSize={size} />,
       ligature: 'comment',
       description: 'import { Comment } from "@epo/epods-svg-icons/lib/Icons/Comment"',
     },
@@ -11628,7 +11628,7 @@ export const data = [
     data: {
       title: 'CombiEnhanced',
       text: 'CombiEnhanced',
-      tag: <CombiEnhanced />,
+      tag: (size: string) => <CombiEnhanced fontSize={size} />,
       ligature: 'combi_enhanced',
       description: 'import { CombiEnhanced } from "@epo/epods-svg-icons/lib/Icons/CombiEnhanced"',
     },
@@ -11637,7 +11637,7 @@ export const data = [
     data: {
       title: 'Combi',
       text: 'Combi',
-      tag: <Combi />,
+      tag: (size: string) => <Combi fontSize={size} />,
       ligature: 'combi',
       description: 'import { Combi } from "@epo/epods-svg-icons/lib/Icons/Combi"',
     },
@@ -11646,7 +11646,7 @@ export const data = [
     data: {
       title: 'Colorize',
       text: 'Colorize',
-      tag: <Colorize />,
+      tag: (size: string) => <Colorize fontSize={size} />,
       ligature: 'colorize',
       description: 'import { Colorize } from "@epo/epods-svg-icons/lib/Icons/Colorize"',
     },
@@ -11655,7 +11655,7 @@ export const data = [
     data: {
       title: 'ColorLens',
       text: 'ColorLens',
-      tag: <ColorLens />,
+      tag: (size: string) => <ColorLens fontSize={size} />,
       ligature: 'palette',
       description: 'import { ColorLens } from "@epo/epods-svg-icons/lib/Icons/ColorLens"',
     },
@@ -11664,7 +11664,7 @@ export const data = [
     data: {
       title: 'CollectionsBookmarkOutline',
       text: 'CollectionsBookmarkOutline',
-      tag: <CollectionsBookmarkOutline />,
+      tag: (size: string) => <CollectionsBookmarkOutline fontSize={size} />,
       ligature: 'bookmark_outline, collections_bookmark_outline',
       description:
         'import { CollectionsBookmarkOutline } from "@epo/epods-svg-icons/lib/Icons/CollectionsBookmarkOutline"',
@@ -11674,7 +11674,7 @@ export const data = [
     data: {
       title: 'CollectionsBookmark',
       text: 'CollectionsBookmark',
-      tag: <CollectionsBookmark />,
+      tag: (size: string) => <CollectionsBookmark fontSize={size} />,
       ligature: 'collections_bookmark',
       description: 'import { CollectionsBookmark } from "@epo/epods-svg-icons/lib/Icons/CollectionsBookmark"',
     },
@@ -11683,7 +11683,7 @@ export const data = [
     data: {
       title: 'Collections',
       text: 'Collections',
-      tag: <Collections />,
+      tag: (size: string) => <Collections fontSize={size} />,
       ligature: 'photo_library',
       description: 'import { Collections } from "@epo/epods-svg-icons/lib/Icons/Collections"',
     },
@@ -11692,7 +11692,7 @@ export const data = [
     data: {
       title: 'CollapsedArea',
       text: 'CollapsedArea',
-      tag: <CollapsedArea />,
+      tag: (size: string) => <CollapsedArea fontSize={size} />,
       ligature: 'collapsed_area',
       description: 'import { CollapsedArea } from "@epo/epods-svg-icons/lib/Icons/CollapsedArea"',
     },
@@ -11701,7 +11701,7 @@ export const data = [
     data: {
       title: 'Collapsed',
       text: 'Collapsed',
-      tag: <Collapsed />,
+      tag: (size: string) => <Collapsed fontSize={size} />,
       ligature: 'collapsed',
       description: 'import { Collapsed } from "@epo/epods-svg-icons/lib/Icons/Collapsed"',
     },
@@ -11710,7 +11710,7 @@ export const data = [
     data: {
       title: 'CodeBlock',
       text: 'CodeBlock',
-      tag: <CodeBlock />,
+      tag: (size: string) => <CodeBlock fontSize={size} />,
       ligature: 'code_block',
       description: 'import { CodeBlock } from "@epo/epods-svg-icons/lib/Icons/CodeBlock"',
     },
@@ -11719,7 +11719,7 @@ export const data = [
     data: {
       title: 'Code',
       text: 'Code',
-      tag: <Code />,
+      tag: (size: string) => <Code fontSize={size} />,
       ligature: 'code',
       description: 'import { Code } from "@epo/epods-svg-icons/lib/Icons/Code"',
     },
@@ -11728,7 +11728,7 @@ export const data = [
     data: {
       title: 'CloudUpload',
       text: 'CloudUpload',
-      tag: <CloudUpload />,
+      tag: (size: string) => <CloudUpload fontSize={size} />,
       ligature: 'cloud_upload',
       description: 'import { CloudUpload } from "@epo/epods-svg-icons/lib/Icons/CloudUpload"',
     },
@@ -11737,7 +11737,7 @@ export const data = [
     data: {
       title: 'CloudSearch',
       text: 'CloudSearch',
-      tag: <CloudSearch />,
+      tag: (size: string) => <CloudSearch fontSize={size} />,
       ligature: 'cloud_search',
       description: 'import { CloudSearch } from "@epo/epods-svg-icons/lib/Icons/CloudSearch"',
     },
@@ -11746,7 +11746,7 @@ export const data = [
     data: {
       title: 'CloudQueue',
       text: 'CloudQueue',
-      tag: <CloudQueue />,
+      tag: (size: string) => <CloudQueue fontSize={size} />,
       ligature: 'cloud_queue',
       description: 'import { CloudQueue } from "@epo/epods-svg-icons/lib/Icons/CloudQueue"',
     },
@@ -11755,7 +11755,7 @@ export const data = [
     data: {
       title: 'CloudOffFill',
       text: 'CloudOffFill',
-      tag: <CloudOffFill />,
+      tag: (size: string) => <CloudOffFill fontSize={size} />,
       ligature: 'cloud_off_fill',
       description: 'import { CloudOffFill } from "@epo/epods-svg-icons/lib/Icons/CloudOffFill"',
     },
@@ -11764,7 +11764,7 @@ export const data = [
     data: {
       title: 'CloudOff',
       text: 'CloudOff',
-      tag: <CloudOff />,
+      tag: (size: string) => <CloudOff fontSize={size} />,
       ligature: 'cloud_off',
       description: 'import { CloudOff } from "@epo/epods-svg-icons/lib/Icons/CloudOff"',
     },
@@ -11773,7 +11773,7 @@ export const data = [
     data: {
       title: 'CloudDownload',
       text: 'CloudDownload',
-      tag: <CloudDownload />,
+      tag: (size: string) => <CloudDownload fontSize={size} />,
       ligature: 'cloud_download',
       description: 'import { CloudDownload } from "@epo/epods-svg-icons/lib/Icons/CloudDownload"',
     },
@@ -11782,7 +11782,7 @@ export const data = [
     data: {
       title: 'CloudDone',
       text: 'CloudDone',
-      tag: <CloudDone />,
+      tag: (size: string) => <CloudDone fontSize={size} />,
       ligature: 'cloud_done',
       description: 'import { CloudDone } from "@epo/epods-svg-icons/lib/Icons/CloudDone"',
     },
@@ -11791,7 +11791,7 @@ export const data = [
     data: {
       title: 'CloudCircle',
       text: 'CloudCircle',
-      tag: <CloudCircle />,
+      tag: (size: string) => <CloudCircle fontSize={size} />,
       ligature: 'cloud_circle',
       description: 'import { CloudCircle } from "@epo/epods-svg-icons/lib/Icons/CloudCircle"',
     },
@@ -11800,7 +11800,7 @@ export const data = [
     data: {
       title: 'Cloud',
       text: 'Cloud',
-      tag: <Cloud />,
+      tag: (size: string) => <Cloud fontSize={size} />,
       ligature: 'wb_cloudy',
       description: 'import { Cloud } from "@epo/epods-svg-icons/lib/Icons/Cloud"',
     },
@@ -11809,7 +11809,7 @@ export const data = [
     data: {
       title: 'ClosedCaption',
       text: 'ClosedCaption',
-      tag: <ClosedCaption />,
+      tag: (size: string) => <ClosedCaption fontSize={size} />,
       ligature: 'closed_caption',
       description: 'import { ClosedCaption } from "@epo/epods-svg-icons/lib/Icons/ClosedCaption"',
     },
@@ -11818,7 +11818,7 @@ export const data = [
     data: {
       title: 'ClosePanel',
       text: 'ClosePanel',
-      tag: <ClosePanel />,
+      tag: (size: string) => <ClosePanel fontSize={size} />,
       ligature: 'close_panel',
       description: 'import { ClosePanel } from "@epo/epods-svg-icons/lib/Icons/ClosePanel"',
     },
@@ -11827,7 +11827,7 @@ export const data = [
     data: {
       title: 'Close',
       text: 'Close',
-      tag: <Close />,
+      tag: (size: string) => <Close fontSize={size} />,
       ligature: 'close',
       description: 'import { Close } from "@epo/epods-svg-icons/lib/Icons/Close"',
     },
@@ -11836,7 +11836,7 @@ export const data = [
     data: {
       title: 'ClearAll',
       text: 'ClearAll',
-      tag: <ClearAll />,
+      tag: (size: string) => <ClearAll fontSize={size} />,
       ligature: 'clear_all',
       description: 'import { ClearAll } from "@epo/epods-svg-icons/lib/Icons/ClearAll"',
     },
@@ -11845,7 +11845,7 @@ export const data = [
     data: {
       title: 'Clear',
       text: 'Clear',
-      tag: <Clear />,
+      tag: (size: string) => <Clear fontSize={size} />,
       ligature: 'close',
       description: 'import { Clear } from "@epo/epods-svg-icons/lib/Icons/Clear"',
     },
@@ -11854,7 +11854,7 @@ export const data = [
     data: {
       title: 'Classify',
       text: 'Classify',
-      tag: <Classify />,
+      tag: (size: string) => <Classify fontSize={size} />,
       ligature: 'classify',
       description: 'import { Classify } from "@epo/epods-svg-icons/lib/Icons/Classify"',
     },
@@ -11863,7 +11863,7 @@ export const data = [
     data: {
       title: 'ClasseraLogo',
       text: 'ClasseraLogo',
-      tag: <ClasseraLogo />,
+      tag: (size: string) => <ClasseraLogo fontSize={size} />,
       ligature: 'classera_logo',
       description: 'import { ClasseraLogo } from "@epo/epods-svg-icons/lib/Icons/ClasseraLogo"',
     },
@@ -11872,7 +11872,7 @@ export const data = [
     data: {
       title: 'Classera',
       text: 'Classera',
-      tag: <Classera />,
+      tag: (size: string) => <Classera fontSize={size} />,
       ligature: 'classera_logo',
       description: 'import { Classera } from "@epo/epods-svg-icons/lib/Icons/Classera"',
     },
@@ -11881,7 +11881,7 @@ export const data = [
     data: {
       title: 'Class',
       text: 'Class',
-      tag: <Class />,
+      tag: (size: string) => <Class fontSize={size} />,
       ligature: 'class',
       description: 'import { Class } from "@epo/epods-svg-icons/lib/Icons/Class"',
     },
@@ -11890,7 +11890,7 @@ export const data = [
     data: {
       title: 'ClasmaLogo',
       text: 'ClasmaLogo',
-      tag: <ClasmaLogo />,
+      tag: (size: string) => <ClasmaLogo fontSize={size} />,
       ligature: 'CLASMA_logo',
       description: 'import { ClasmaLogo } from "@epo/epods-svg-icons/lib/Icons/ClasmaLogo"',
     },
@@ -11899,7 +11899,7 @@ export const data = [
     data: {
       title: 'Clasma',
       text: 'Clasma',
-      tag: <Clasma />,
+      tag: (size: string) => <Clasma fontSize={size} />,
       ligature: 'CLASMA_logo',
       description: 'import { Clasma } from "@epo/epods-svg-icons/lib/Icons/Clasma"',
     },
@@ -11908,7 +11908,7 @@ export const data = [
     data: {
       title: 'Claims',
       text: 'Claims',
-      tag: <Claims />,
+      tag: (size: string) => <Claims fontSize={size} />,
       ligature: 'claims',
       description: 'import { Claims } from "@epo/epods-svg-icons/lib/Icons/Claims"',
     },
@@ -11917,7 +11917,7 @@ export const data = [
     data: {
       title: 'ClaimTree',
       text: 'ClaimTree',
-      tag: <ClaimTree />,
+      tag: (size: string) => <ClaimTree fontSize={size} />,
       ligature: 'claim_tree',
       description: 'import { ClaimTree } from "@epo/epods-svg-icons/lib/Icons/ClaimTree"',
     },
@@ -11926,7 +11926,7 @@ export const data = [
     data: {
       title: 'CityVariant',
       text: 'CityVariant',
-      tag: <CityVariant />,
+      tag: (size: string) => <CityVariant fontSize={size} />,
       ligature: 'city_variant',
       description: 'import { CityVariant } from "@epo/epods-svg-icons/lib/Icons/CityVariant"',
     },
@@ -11935,7 +11935,7 @@ export const data = [
     data: {
       title: 'CitedDocuments',
       text: 'CitedDocuments',
-      tag: <CitedDocuments />,
+      tag: (size: string) => <CitedDocuments fontSize={size} />,
       ligature: 'cited_documents',
       description: 'import { CitedDocuments } from "@epo/epods-svg-icons/lib/Icons/CitedDocuments"',
     },
@@ -11944,7 +11944,7 @@ export const data = [
     data: {
       title: 'Circle',
       text: 'Circle',
-      tag: <Circle />,
+      tag: (size: string) => <Circle fontSize={size} />,
       ligature: 'circle',
       description: 'import { Circle } from "@epo/epods-svg-icons/lib/Icons/Circle"',
     },
@@ -11953,7 +11953,7 @@ export const data = [
     data: {
       title: 'ChromeReaderMode',
       text: 'ChromeReaderMode',
-      tag: <ChromeReaderMode />,
+      tag: (size: string) => <ChromeReaderMode fontSize={size} />,
       ligature: 'chrome_reader_mode',
       description: 'import { ChromeReaderMode } from "@epo/epods-svg-icons/lib/Icons/ChromeReaderMode"',
     },
@@ -11962,7 +11962,7 @@ export const data = [
     data: {
       title: 'ChildFriendly',
       text: 'ChildFriendly',
-      tag: <ChildFriendly />,
+      tag: (size: string) => <ChildFriendly fontSize={size} />,
       ligature: 'child_friendly',
       description: 'import { ChildFriendly } from "@epo/epods-svg-icons/lib/Icons/ChildFriendly"',
     },
@@ -11971,7 +11971,7 @@ export const data = [
     data: {
       title: 'ChildCare',
       text: 'ChildCare',
-      tag: <ChildCare />,
+      tag: (size: string) => <ChildCare fontSize={size} />,
       ligature: 'child_care',
       description: 'import { ChildCare } from "@epo/epods-svg-icons/lib/Icons/ChildCare"',
     },
@@ -11980,7 +11980,7 @@ export const data = [
     data: {
       title: 'ChevronRight',
       text: 'ChevronRight',
-      tag: <ChevronRight />,
+      tag: (size: string) => <ChevronRight fontSize={size} />,
       ligature: 'navigate_next',
       description: 'import { ChevronRight } from "@epo/epods-svg-icons/lib/Icons/ChevronRight"',
     },
@@ -11989,7 +11989,7 @@ export const data = [
     data: {
       title: 'ChevronLeft',
       text: 'ChevronLeft',
-      tag: <ChevronLeft />,
+      tag: (size: string) => <ChevronLeft fontSize={size} />,
       ligature: 'navigate_before',
       description: 'import { ChevronLeft } from "@epo/epods-svg-icons/lib/Icons/ChevronLeft"',
     },
@@ -11998,7 +11998,7 @@ export const data = [
     data: {
       title: 'CheckboxMultipleMarkedOutline',
       text: 'CheckboxMultipleMarkedOutline',
-      tag: <CheckboxMultipleMarkedOutline />,
+      tag: (size: string) => <CheckboxMultipleMarkedOutline fontSize={size} />,
       ligature: 'checkbox_multiple-marked-outline',
       description:
         'import { CheckboxMultipleMarkedOutline } from "@epo/epods-svg-icons/lib/Icons/CheckboxMultipleMarkedOutline"',
@@ -12008,7 +12008,7 @@ export const data = [
     data: {
       title: 'CheckList',
       text: 'CheckList',
-      tag: <CheckList />,
+      tag: (size: string) => <CheckList fontSize={size} />,
       ligature: 'check_list',
       description: 'import { CheckList } from "@epo/epods-svg-icons/lib/Icons/CheckList"',
     },
@@ -12017,7 +12017,7 @@ export const data = [
     data: {
       title: 'CheckCircle',
       text: 'CheckCircle',
-      tag: <CheckCircle />,
+      tag: (size: string) => <CheckCircle fontSize={size} />,
       ligature: 'check_circle',
       description: 'import { CheckCircle } from "@epo/epods-svg-icons/lib/Icons/CheckCircle"',
     },
@@ -12026,7 +12026,7 @@ export const data = [
     data: {
       title: 'CheckBoxOutlineBlank',
       text: 'CheckBoxOutlineBlank',
-      tag: <CheckBoxOutlineBlank />,
+      tag: (size: string) => <CheckBoxOutlineBlank fontSize={size} />,
       ligature: 'check_box_outline_blank',
       description: 'import { CheckBoxOutlineBlank } from "@epo/epods-svg-icons/lib/Icons/CheckBoxOutlineBlank"',
     },
@@ -12035,7 +12035,7 @@ export const data = [
     data: {
       title: 'CheckBox',
       text: 'CheckBox',
-      tag: <CheckBox />,
+      tag: (size: string) => <CheckBox fontSize={size} />,
       ligature: 'check_box',
       description: 'import { CheckBox } from "@epo/epods-svg-icons/lib/Icons/CheckBox"',
     },
@@ -12044,7 +12044,7 @@ export const data = [
     data: {
       title: 'Check',
       text: 'Check',
-      tag: <Check />,
+      tag: (size: string) => <Check fontSize={size} />,
       ligature: 'check',
       description: 'import { Check } from "@epo/epods-svg-icons/lib/Icons/Check"',
     },
@@ -12053,7 +12053,7 @@ export const data = [
     data: {
       title: 'ChatDots',
       text: 'ChatDots',
-      tag: <ChatDots />,
+      tag: (size: string) => <ChatDots fontSize={size} />,
       ligature: 'comment_dots',
       description: 'import { ChatDots } from "@epo/epods-svg-icons/lib/Icons/ChatDots"',
     },
@@ -12062,7 +12062,7 @@ export const data = [
     data: {
       title: 'ChatBubbleOutline',
       text: 'ChatBubbleOutline',
-      tag: <ChatBubbleOutline />,
+      tag: (size: string) => <ChatBubbleOutline fontSize={size} />,
       ligature: 'chat_bubble_outline',
       description: 'import { ChatBubbleOutline } from "@epo/epods-svg-icons/lib/Icons/ChatBubbleOutline"',
     },
@@ -12071,7 +12071,7 @@ export const data = [
     data: {
       title: 'ChatBubble',
       text: 'ChatBubble',
-      tag: <ChatBubble />,
+      tag: (size: string) => <ChatBubble fontSize={size} />,
       ligature: 'chat_bubble',
       description: 'import { ChatBubble } from "@epo/epods-svg-icons/lib/Icons/ChatBubble"',
     },
@@ -12080,7 +12080,7 @@ export const data = [
     data: {
       title: 'Chat',
       text: 'Chat',
-      tag: <Chat />,
+      tag: (size: string) => <Chat fontSize={size} />,
       ligature: 'chat',
       description: 'import { Chat } from "@epo/epods-svg-icons/lib/Icons/Chat"',
     },
@@ -12089,7 +12089,7 @@ export const data = [
     data: {
       title: 'ChartMultiple',
       text: 'ChartMultiple',
-      tag: <ChartMultiple />,
+      tag: (size: string) => <ChartMultiple fontSize={size} />,
       ligature: 'chart_multiple',
       description: 'import { ChartMultiple } from "@epo/epods-svg-icons/lib/Icons/ChartMultiple"',
     },
@@ -12098,7 +12098,7 @@ export const data = [
     data: {
       title: 'ChartBar',
       text: 'ChartBar',
-      tag: <ChartBar />,
+      tag: (size: string) => <ChartBar fontSize={size} />,
       ligature: 'chart_bar',
       description: 'import { ChartBar } from "@epo/epods-svg-icons/lib/Icons/ChartBar"',
     },
@@ -12107,7 +12107,7 @@ export const data = [
     data: {
       title: 'ChangeHistory',
       text: 'ChangeHistory',
-      tag: <ChangeHistory />,
+      tag: (size: string) => <ChangeHistory fontSize={size} />,
       ligature: 'change_history',
       description: 'import { ChangeHistory } from "@epo/epods-svg-icons/lib/Icons/ChangeHistory"',
     },
@@ -12116,7 +12116,7 @@ export const data = [
     data: {
       title: 'ChairmanFill',
       text: 'ChairmanFill',
-      tag: <ChairmanFill />,
+      tag: (size: string) => <ChairmanFill fontSize={size} />,
       ligature: 'chairman_fill',
       description: 'import { ChairmanFill } from "@epo/epods-svg-icons/lib/Icons/ChairmanFill"',
     },
@@ -12125,7 +12125,7 @@ export const data = [
     data: {
       title: 'Chairman',
       text: 'Chairman',
-      tag: <Chairman />,
+      tag: (size: string) => <Chairman fontSize={size} />,
       ligature: 'chairman',
       description: 'import { Chairman } from "@epo/epods-svg-icons/lib/Icons/Chairman"',
     },
@@ -12134,7 +12134,7 @@ export const data = [
     data: {
       title: 'ChairSchool',
       text: 'ChairSchool',
-      tag: <ChairSchool />,
+      tag: (size: string) => <ChairSchool fontSize={size} />,
       ligature: 'chair_school',
       description: 'import { ChairSchool } from "@epo/epods-svg-icons/lib/Icons/ChairSchool"',
     },
@@ -12143,7 +12143,7 @@ export const data = [
     data: {
       title: 'Chair',
       text: 'Chair',
-      tag: <Chair />,
+      tag: (size: string) => <Chair fontSize={size} />,
       ligature: 'chair',
       description: 'import { Chair } from "@epo/epods-svg-icons/lib/Icons/Chair"',
     },
@@ -12152,7 +12152,7 @@ export const data = [
     data: {
       title: 'CertificateOutline',
       text: 'CertificateOutline',
-      tag: <CertificateOutline />,
+      tag: (size: string) => <CertificateOutline fontSize={size} />,
       ligature: 'certificate_outline',
       description: 'import { CertificateOutline } from "@epo/epods-svg-icons/lib/Icons/CertificateOutline"',
     },
@@ -12161,7 +12161,7 @@ export const data = [
     data: {
       title: 'CenterFocusWeak',
       text: 'CenterFocusWeak',
-      tag: <CenterFocusWeak />,
+      tag: (size: string) => <CenterFocusWeak fontSize={size} />,
       ligature: 'center_focus_weak',
       description: 'import { CenterFocusWeak } from "@epo/epods-svg-icons/lib/Icons/CenterFocusWeak"',
     },
@@ -12170,7 +12170,7 @@ export const data = [
     data: {
       title: 'CenterFocusStrong',
       text: 'CenterFocusStrong',
-      tag: <CenterFocusStrong />,
+      tag: (size: string) => <CenterFocusStrong fontSize={size} />,
       ligature: 'center_focus_strong',
       description: 'import { CenterFocusStrong } from "@epo/epods-svg-icons/lib/Icons/CenterFocusStrong"',
     },
@@ -12179,7 +12179,7 @@ export const data = [
     data: {
       title: 'CastForEducation',
       text: 'CastForEducation',
-      tag: <CastForEducation />,
+      tag: (size: string) => <CastForEducation fontSize={size} />,
       ligature: 'cast_for_education',
       description: 'import { CastForEducation } from "@epo/epods-svg-icons/lib/Icons/CastForEducation"',
     },
@@ -12188,7 +12188,7 @@ export const data = [
     data: {
       title: 'CastConnected',
       text: 'CastConnected',
-      tag: <CastConnected />,
+      tag: (size: string) => <CastConnected fontSize={size} />,
       ligature: 'cast_connected',
       description: 'import { CastConnected } from "@epo/epods-svg-icons/lib/Icons/CastConnected"',
     },
@@ -12197,7 +12197,7 @@ export const data = [
     data: {
       title: 'Cast',
       text: 'Cast',
-      tag: <Cast />,
+      tag: (size: string) => <Cast fontSize={size} />,
       ligature: 'cast',
       description: 'import { Cast } from "@epo/epods-svg-icons/lib/Icons/Cast"',
     },
@@ -12206,7 +12206,7 @@ export const data = [
     data: {
       title: 'Casino',
       text: 'Casino',
-      tag: <Casino />,
+      tag: (size: string) => <Casino fontSize={size} />,
       ligature: 'casino',
       description: 'import { Casino } from "@epo/epods-svg-icons/lib/Icons/Casino"',
     },
@@ -12215,7 +12215,7 @@ export const data = [
     data: {
       title: 'CashMultiple',
       text: 'CashMultiple',
-      tag: <CashMultiple />,
+      tag: (size: string) => <CashMultiple fontSize={size} />,
       ligature: 'cash_multiple',
       description: 'import { CashMultiple } from "@epo/epods-svg-icons/lib/Icons/CashMultiple"',
     },
@@ -12224,7 +12224,7 @@ export const data = [
     data: {
       title: 'CashCheck',
       text: 'CashCheck',
-      tag: <CashCheck />,
+      tag: (size: string) => <CashCheck fontSize={size} />,
       ligature: 'cash_check',
       description: 'import { CashCheck } from "@epo/epods-svg-icons/lib/Icons/CashCheck"',
     },
@@ -12233,7 +12233,7 @@ export const data = [
     data: {
       title: 'Cash',
       text: 'Cash',
-      tag: <Cash />,
+      tag: (size: string) => <Cash fontSize={size} />,
       ligature: 'cash',
       description: 'import { Cash } from "@epo/epods-svg-icons/lib/Icons/Cash"',
     },
@@ -12242,7 +12242,7 @@ export const data = [
     data: {
       title: 'CardTravel',
       text: 'CardTravel',
-      tag: <CardTravel />,
+      tag: (size: string) => <CardTravel fontSize={size} />,
       ligature: 'card_travel',
       description: 'import { CardTravel } from "@epo/epods-svg-icons/lib/Icons/CardTravel"',
     },
@@ -12251,7 +12251,7 @@ export const data = [
     data: {
       title: 'CardMembership',
       text: 'CardMembership',
-      tag: <CardMembership />,
+      tag: (size: string) => <CardMembership fontSize={size} />,
       ligature: 'card_membership',
       description: 'import { CardMembership } from "@epo/epods-svg-icons/lib/Icons/CardMembership"',
     },
@@ -12260,7 +12260,7 @@ export const data = [
     data: {
       title: 'CardGiftcard',
       text: 'CardGiftcard',
-      tag: <CardGiftcard />,
+      tag: (size: string) => <CardGiftcard fontSize={size} />,
       ligature: 'redeem',
       description: 'import { CardGiftcard } from "@epo/epods-svg-icons/lib/Icons/CardGiftcard"',
     },
@@ -12269,7 +12269,7 @@ export const data = [
     data: {
       title: 'CardAccountDetailsOutline',
       text: 'CardAccountDetailsOutline',
-      tag: <CardAccountDetailsOutline />,
+      tag: (size: string) => <CardAccountDetailsOutline fontSize={size} />,
       ligature: 'card_account_details_outline',
       description:
         'import { CardAccountDetailsOutline } from "@epo/epods-svg-icons/lib/Icons/CardAccountDetailsOutline"',
@@ -12279,7 +12279,7 @@ export const data = [
     data: {
       title: 'CarEmergency',
       text: 'CarEmergency',
-      tag: <CarEmergency />,
+      tag: (size: string) => <CarEmergency fontSize={size} />,
       ligature: 'car_emergency',
       description: 'import { CarEmergency } from "@epo/epods-svg-icons/lib/Icons/CarEmergency"',
     },
@@ -12288,7 +12288,7 @@ export const data = [
     data: {
       title: 'CarBrakeParking',
       text: 'CarBrakeParking',
-      tag: <CarBrakeParking />,
+      tag: (size: string) => <CarBrakeParking fontSize={size} />,
       ligature: 'car_brake_parking',
       description: 'import { CarBrakeParking } from "@epo/epods-svg-icons/lib/Icons/CarBrakeParking"',
     },
@@ -12297,7 +12297,7 @@ export const data = [
     data: {
       title: 'CanopeeOutline',
       text: 'CanopeeOutline',
-      tag: <CanopeeOutline />,
+      tag: (size: string) => <CanopeeOutline fontSize={size} />,
       ligature: 'donut_small_outline',
       description: 'import { CanopeeOutline } from "@epo/epods-svg-icons/lib/Icons/CanopeeOutline"',
     },
@@ -12306,7 +12306,7 @@ export const data = [
     data: {
       title: 'Canopee',
       text: 'Canopee',
-      tag: <Canopee />,
+      tag: (size: string) => <Canopee fontSize={size} />,
       ligature: 'donut_small',
       description: 'import { Canopee } from "@epo/epods-svg-icons/lib/Icons/Canopee"',
     },
@@ -12315,7 +12315,7 @@ export const data = [
     data: {
       title: 'Cancel',
       text: 'Cancel',
-      tag: <Cancel />,
+      tag: (size: string) => <Cancel fontSize={size} />,
       ligature: 'cancel',
       description: 'import { Cancel } from "@epo/epods-svg-icons/lib/Icons/Cancel"',
     },
@@ -12324,7 +12324,7 @@ export const data = [
     data: {
       title: 'CameraRoll',
       text: 'CameraRoll',
-      tag: <CameraRoll />,
+      tag: (size: string) => <CameraRoll fontSize={size} />,
       ligature: 'camera_roll',
       description: 'import { CameraRoll } from "@epo/epods-svg-icons/lib/Icons/CameraRoll"',
     },
@@ -12333,7 +12333,7 @@ export const data = [
     data: {
       title: 'CameraRear',
       text: 'CameraRear',
-      tag: <CameraRear />,
+      tag: (size: string) => <CameraRear fontSize={size} />,
       ligature: 'camera_rear',
       description: 'import { CameraRear } from "@epo/epods-svg-icons/lib/Icons/CameraRear"',
     },
@@ -12342,7 +12342,7 @@ export const data = [
     data: {
       title: 'CameraFront',
       text: 'CameraFront',
-      tag: <CameraFront />,
+      tag: (size: string) => <CameraFront fontSize={size} />,
       ligature: 'camera_front',
       description: 'import { CameraFront } from "@epo/epods-svg-icons/lib/Icons/CameraFront"',
     },
@@ -12351,7 +12351,7 @@ export const data = [
     data: {
       title: 'CameraEnhance',
       text: 'CameraEnhance',
-      tag: <CameraEnhance />,
+      tag: (size: string) => <CameraEnhance fontSize={size} />,
       ligature: 'camera_enhance',
       description: 'import { CameraEnhance } from "@epo/epods-svg-icons/lib/Icons/CameraEnhance"',
     },
@@ -12360,7 +12360,7 @@ export const data = [
     data: {
       title: 'CameraAlt',
       text: 'CameraAlt',
-      tag: <CameraAlt />,
+      tag: (size: string) => <CameraAlt fontSize={size} />,
       ligature: 'photo_camera',
       description: 'import { CameraAlt } from "@epo/epods-svg-icons/lib/Icons/CameraAlt"',
     },
@@ -12369,7 +12369,7 @@ export const data = [
     data: {
       title: 'Camera',
       text: 'Camera',
-      tag: <Camera />,
+      tag: (size: string) => <Camera fontSize={size} />,
       ligature: 'camera',
       description: 'import { Camera } from "@epo/epods-svg-icons/lib/Icons/Camera"',
     },
@@ -12378,7 +12378,7 @@ export const data = [
     data: {
       title: 'CallToAction',
       text: 'CallToAction',
-      tag: <CallToAction />,
+      tag: (size: string) => <CallToAction fontSize={size} />,
       ligature: 'call_to_action',
       description: 'import { CallToAction } from "@epo/epods-svg-icons/lib/Icons/CallToAction"',
     },
@@ -12387,7 +12387,7 @@ export const data = [
     data: {
       title: 'CallSplit',
       text: 'CallSplit',
-      tag: <CallSplit />,
+      tag: (size: string) => <CallSplit fontSize={size} />,
       ligature: 'call_split',
       description: 'import { CallSplit } from "@epo/epods-svg-icons/lib/Icons/CallSplit"',
     },
@@ -12396,7 +12396,7 @@ export const data = [
     data: {
       title: 'CallReceived',
       text: 'CallReceived',
-      tag: <CallReceived />,
+      tag: (size: string) => <CallReceived fontSize={size} />,
       ligature: 'call_received',
       description: 'import { CallReceived } from "@epo/epods-svg-icons/lib/Icons/CallReceived"',
     },
@@ -12405,7 +12405,7 @@ export const data = [
     data: {
       title: 'CallMissedOutgoing',
       text: 'CallMissedOutgoing',
-      tag: <CallMissedOutgoing />,
+      tag: (size: string) => <CallMissedOutgoing fontSize={size} />,
       ligature: 'call_missed_outgoing',
       description: 'import { CallMissedOutgoing } from "@epo/epods-svg-icons/lib/Icons/CallMissedOutgoing"',
     },
@@ -12414,7 +12414,7 @@ export const data = [
     data: {
       title: 'CallMissed',
       text: 'CallMissed',
-      tag: <CallMissed />,
+      tag: (size: string) => <CallMissed fontSize={size} />,
       ligature: 'call_missed',
       description: 'import { CallMissed } from "@epo/epods-svg-icons/lib/Icons/CallMissed"',
     },
@@ -12423,7 +12423,7 @@ export const data = [
     data: {
       title: 'CallMerge',
       text: 'CallMerge',
-      tag: <CallMerge />,
+      tag: (size: string) => <CallMerge fontSize={size} />,
       ligature: 'merge_type',
       description: 'import { CallMerge } from "@epo/epods-svg-icons/lib/Icons/CallMerge"',
     },
@@ -12432,7 +12432,7 @@ export const data = [
     data: {
       title: 'CallMade',
       text: 'CallMade',
-      tag: <CallMade />,
+      tag: (size: string) => <CallMade fontSize={size} />,
       ligature: 'call_made',
       description: 'import { CallMade } from "@epo/epods-svg-icons/lib/Icons/CallMade"',
     },
@@ -12441,7 +12441,7 @@ export const data = [
     data: {
       title: 'CallEnd',
       text: 'CallEnd',
-      tag: <CallEnd />,
+      tag: (size: string) => <CallEnd fontSize={size} />,
       ligature: 'call_end',
       description: 'import { CallEnd } from "@epo/epods-svg-icons/lib/Icons/CallEnd"',
     },
@@ -12450,7 +12450,7 @@ export const data = [
     data: {
       title: 'Call',
       text: 'Call',
-      tag: <Call />,
+      tag: (size: string) => <Call fontSize={size} />,
       ligature: 'phone',
       description: 'import { Call } from "@epo/epods-svg-icons/lib/Icons/Call"',
     },
@@ -12459,7 +12459,7 @@ export const data = [
     data: {
       title: 'CalendarToday',
       text: 'CalendarToday',
-      tag: <CalendarToday />,
+      tag: (size: string) => <CalendarToday fontSize={size} />,
       ligature: 'calendar_today',
       description: 'import { CalendarToday } from "@epo/epods-svg-icons/lib/Icons/CalendarToday"',
     },
@@ -12468,7 +12468,7 @@ export const data = [
     data: {
       title: 'CalendarStar',
       text: 'CalendarStar',
-      tag: <CalendarStar />,
+      tag: (size: string) => <CalendarStar fontSize={size} />,
       ligature: 'calendar_star',
       description: 'import { CalendarStar } from "@epo/epods-svg-icons/lib/Icons/CalendarStar"',
     },
@@ -12477,7 +12477,7 @@ export const data = [
     data: {
       title: 'CalendarMonth',
       text: 'CalendarMonth',
-      tag: <CalendarMonth />,
+      tag: (size: string) => <CalendarMonth fontSize={size} />,
       ligature: 'calendar_month',
       description: 'import { CalendarMonth } from "@epo/epods-svg-icons/lib/Icons/CalendarMonth"',
     },
@@ -12486,7 +12486,7 @@ export const data = [
     data: {
       title: 'CalendarCursor',
       text: 'CalendarCursor',
-      tag: <CalendarCursor />,
+      tag: (size: string) => <CalendarCursor fontSize={size} />,
       ligature: 'calendar_cursor',
       description: 'import { CalendarCursor } from "@epo/epods-svg-icons/lib/Icons/CalendarCursor"',
     },
@@ -12495,7 +12495,7 @@ export const data = [
     data: {
       title: 'CalendarClock',
       text: 'CalendarClock',
-      tag: <CalendarClock />,
+      tag: (size: string) => <CalendarClock fontSize={size} />,
       ligature: 'calendar_clock',
       description: 'import { CalendarClock } from "@epo/epods-svg-icons/lib/Icons/CalendarClock"',
     },
@@ -12504,7 +12504,7 @@ export const data = [
     data: {
       title: 'CaledarRoom',
       text: 'CaledarRoom',
-      tag: <CaledarRoom />,
+      tag: (size: string) => <CaledarRoom fontSize={size} />,
       ligature: 'room_availability',
       description: 'import { CaledarRoom } from "@epo/epods-svg-icons/lib/Icons/CaledarRoom"',
     },
@@ -12513,7 +12513,7 @@ export const data = [
     data: {
       title: 'Cake',
       text: 'Cake',
-      tag: <Cake />,
+      tag: (size: string) => <Cake fontSize={size} />,
       ligature: 'cake',
       description: 'import { Cake } from "@epo/epods-svg-icons/lib/Icons/Cake"',
     },
@@ -12522,7 +12522,7 @@ export const data = [
     data: {
       title: 'Cached',
       text: 'Cached',
-      tag: <Cached />,
+      tag: (size: string) => <Cached fontSize={size} />,
       ligature: 'cached',
       description: 'import { Cached } from "@epo/epods-svg-icons/lib/Icons/Cached"',
     },
@@ -12531,7 +12531,7 @@ export const data = [
     data: {
       title: 'BusinessCenter',
       text: 'BusinessCenter',
-      tag: <BusinessCenter />,
+      tag: (size: string) => <BusinessCenter fontSize={size} />,
       ligature: 'business_center',
       description: 'import { BusinessCenter } from "@epo/epods-svg-icons/lib/Icons/BusinessCenter"',
     },
@@ -12540,7 +12540,7 @@ export const data = [
     data: {
       title: 'Business',
       text: 'Business',
-      tag: <Business />,
+      tag: (size: string) => <Business fontSize={size} />,
       ligature: 'domain',
       description: 'import { Business } from "@epo/epods-svg-icons/lib/Icons/Business"',
     },
@@ -12549,7 +12549,7 @@ export const data = [
     data: {
       title: 'BurstMode',
       text: 'BurstMode',
-      tag: <BurstMode />,
+      tag: (size: string) => <BurstMode fontSize={size} />,
       ligature: 'burst_mode',
       description: 'import { BurstMode } from "@epo/epods-svg-icons/lib/Icons/BurstMode"',
     },
@@ -12558,7 +12558,7 @@ export const data = [
     data: {
       title: 'BullhornOutline',
       text: 'BullhornOutline',
-      tag: <BullhornOutline />,
+      tag: (size: string) => <BullhornOutline fontSize={size} />,
       ligature: 'bullhorn_outline',
       description: 'import { BullhornOutline } from "@epo/epods-svg-icons/lib/Icons/BullhornOutline"',
     },
@@ -12567,7 +12567,7 @@ export const data = [
     data: {
       title: 'Bullhorn',
       text: 'Bullhorn',
-      tag: <Bullhorn />,
+      tag: (size: string) => <Bullhorn fontSize={size} />,
       ligature: 'bullhorn',
       description: 'import { Bullhorn } from "@epo/epods-svg-icons/lib/Icons/Bullhorn"',
     },
@@ -12576,7 +12576,7 @@ export const data = [
     data: {
       title: 'BulkEdit',
       text: 'BulkEdit',
-      tag: <BulkEdit />,
+      tag: (size: string) => <BulkEdit fontSize={size} />,
       ligature: 'bulk_edit',
       description: 'import { BulkEdit } from "@epo/epods-svg-icons/lib/Icons/BulkEdit"',
     },
@@ -12585,7 +12585,7 @@ export const data = [
     data: {
       title: 'BugReport',
       text: 'BugReport',
-      tag: <BugReport />,
+      tag: (size: string) => <BugReport fontSize={size} />,
       ligature: 'bug_report',
       description: 'import { BugReport } from "@epo/epods-svg-icons/lib/Icons/BugReport"',
     },
@@ -12594,7 +12594,7 @@ export const data = [
     data: {
       title: 'BubbleChart',
       text: 'BubbleChart',
-      tag: <BubbleChart />,
+      tag: (size: string) => <BubbleChart fontSize={size} />,
       ligature: 'bubble_chart',
       description: 'import { BubbleChart } from "@epo/epods-svg-icons/lib/Icons/BubbleChart"',
     },
@@ -12603,7 +12603,7 @@ export const data = [
     data: {
       title: 'Brush',
       text: 'Brush',
-      tag: <Brush />,
+      tag: (size: string) => <Brush fontSize={size} />,
       ligature: 'brush',
       description: 'import { Brush } from "@epo/epods-svg-icons/lib/Icons/Brush"',
     },
@@ -12612,7 +12612,7 @@ export const data = [
     data: {
       title: 'BrokenImage',
       text: 'BrokenImage',
-      tag: <BrokenImage />,
+      tag: (size: string) => <BrokenImage fontSize={size} />,
       ligature: 'broken_image',
       description: 'import { BrokenImage } from "@epo/epods-svg-icons/lib/Icons/BrokenImage"',
     },
@@ -12621,7 +12621,7 @@ export const data = [
     data: {
       title: 'BrightnessMedium',
       text: 'BrightnessMedium',
-      tag: <BrightnessMedium />,
+      tag: (size: string) => <BrightnessMedium fontSize={size} />,
       ligature: 'brightness_medium',
       description: 'import { BrightnessMedium } from "@epo/epods-svg-icons/lib/Icons/BrightnessMedium"',
     },
@@ -12630,7 +12630,7 @@ export const data = [
     data: {
       title: 'BrightnessLow',
       text: 'BrightnessLow',
-      tag: <BrightnessLow />,
+      tag: (size: string) => <BrightnessLow fontSize={size} />,
       ligature: 'brightness_low',
       description: 'import { BrightnessLow } from "@epo/epods-svg-icons/lib/Icons/BrightnessLow"',
     },
@@ -12639,7 +12639,7 @@ export const data = [
     data: {
       title: 'BrightnessHigh',
       text: 'BrightnessHigh',
-      tag: <BrightnessHigh />,
+      tag: (size: string) => <BrightnessHigh fontSize={size} />,
       ligature: 'brightness_high',
       description: 'import { BrightnessHigh } from "@epo/epods-svg-icons/lib/Icons/BrightnessHigh"',
     },
@@ -12648,7 +12648,7 @@ export const data = [
     data: {
       title: 'BrightnessAuto',
       text: 'BrightnessAuto',
-      tag: <BrightnessAuto />,
+      tag: (size: string) => <BrightnessAuto fontSize={size} />,
       ligature: 'brightness_auto',
       description: 'import { BrightnessAuto } from "@epo/epods-svg-icons/lib/Icons/BrightnessAuto"',
     },
@@ -12657,7 +12657,7 @@ export const data = [
     data: {
       title: 'BrightnessG',
       text: 'BrightnessG',
-      tag: <BrightnessG />,
+      tag: (size: string) => <BrightnessG fontSize={size} />,
       ligature: 'brightness_high',
       description: 'import { BrightnessG } from "@epo/epods-svg-icons/lib/Icons/BrightnessG"',
     },
@@ -12666,7 +12666,7 @@ export const data = [
     data: {
       title: 'BrightnessF',
       text: 'BrightnessF',
-      tag: <BrightnessF />,
+      tag: (size: string) => <BrightnessF fontSize={size} />,
       ligature: 'brightness_medium',
       description: 'import { BrightnessF } from "@epo/epods-svg-icons/lib/Icons/BrightnessF"',
     },
@@ -12675,7 +12675,7 @@ export const data = [
     data: {
       title: 'BrightnessE',
       text: 'BrightnessE',
-      tag: <BrightnessE />,
+      tag: (size: string) => <BrightnessE fontSize={size} />,
       ligature: 'brightness_low',
       description: 'import { BrightnessE } from "@epo/epods-svg-icons/lib/Icons/BrightnessE"',
     },
@@ -12684,7 +12684,7 @@ export const data = [
     data: {
       title: 'BrightnessD',
       text: 'BrightnessD',
-      tag: <BrightnessD />,
+      tag: (size: string) => <BrightnessD fontSize={size} />,
       ligature: 'brightness_4',
       description: 'import { BrightnessD } from "@epo/epods-svg-icons/lib/Icons/BrightnessD"',
     },
@@ -12693,7 +12693,7 @@ export const data = [
     data: {
       title: 'BrightnessC',
       text: 'BrightnessC',
-      tag: <BrightnessC />,
+      tag: (size: string) => <BrightnessC fontSize={size} />,
       ligature: 'brightness_3',
       description: 'import { BrightnessC } from "@epo/epods-svg-icons/lib/Icons/BrightnessC"',
     },
@@ -12702,7 +12702,7 @@ export const data = [
     data: {
       title: 'BrightnessB',
       text: 'BrightnessB',
-      tag: <BrightnessB />,
+      tag: (size: string) => <BrightnessB fontSize={size} />,
       ligature: 'brightness_2',
       description: 'import { BrightnessB } from "@epo/epods-svg-icons/lib/Icons/BrightnessB"',
     },
@@ -12711,7 +12711,7 @@ export const data = [
     data: {
       title: 'BrightnessA',
       text: 'BrightnessA',
-      tag: <BrightnessA />,
+      tag: (size: string) => <BrightnessA fontSize={size} />,
       ligature: 'brightness_1',
       description: 'import { BrightnessA } from "@epo/epods-svg-icons/lib/Icons/BrightnessA"',
     },
@@ -12720,7 +12720,7 @@ export const data = [
     data: {
       title: 'BriefcaseCheckOutline',
       text: 'BriefcaseCheckOutline',
-      tag: <BriefcaseCheckOutline />,
+      tag: (size: string) => <BriefcaseCheckOutline fontSize={size} />,
       ligature: 'briefcase_check_outline',
       description: 'import { BriefcaseCheckOutline } from "@epo/epods-svg-icons/lib/Icons/BriefcaseCheckOutline"',
     },
@@ -12729,7 +12729,7 @@ export const data = [
     data: {
       title: 'BriefcaseAccountOutline',
       text: 'BriefcaseAccountOutline',
-      tag: <BriefcaseAccountOutline />,
+      tag: (size: string) => <BriefcaseAccountOutline fontSize={size} />,
       ligature: 'briefcase_account_outline',
       description: 'import { BriefcaseAccountOutline } from "@epo/epods-svg-icons/lib/Icons/BriefcaseAccountOutline"',
     },
@@ -12738,7 +12738,7 @@ export const data = [
     data: {
       title: 'BriefcaseAccount',
       text: 'BriefcaseAccount',
-      tag: <BriefcaseAccount />,
+      tag: (size: string) => <BriefcaseAccount fontSize={size} />,
       ligature: 'briefcase_account',
       description: 'import { BriefcaseAccount } from "@epo/epods-svg-icons/lib/Icons/BriefcaseAccount"',
     },
@@ -12747,7 +12747,7 @@ export const data = [
     data: {
       title: 'BrandingWatermark',
       text: 'BrandingWatermark',
-      tag: <BrandingWatermark />,
+      tag: (size: string) => <BrandingWatermark fontSize={size} />,
       ligature: 'branding_watermark',
       description: 'import { BrandingWatermark } from "@epo/epods-svg-icons/lib/Icons/BrandingWatermark"',
     },
@@ -12756,7 +12756,7 @@ export const data = [
     data: {
       title: 'Braille',
       text: 'Braille',
-      tag: <Braille />,
+      tag: (size: string) => <Braille fontSize={size} />,
       ligature: 'braille',
       description: 'import { Braille } from "@epo/epods-svg-icons/lib/Icons/Braille"',
     },
@@ -12765,7 +12765,7 @@ export const data = [
     data: {
       title: 'BorderVertical',
       text: 'BorderVertical',
-      tag: <BorderVertical />,
+      tag: (size: string) => <BorderVertical fontSize={size} />,
       ligature: 'border_vertical',
       description: 'import { BorderVertical } from "@epo/epods-svg-icons/lib/Icons/BorderVertical"',
     },
@@ -12774,7 +12774,7 @@ export const data = [
     data: {
       title: 'BorderTop',
       text: 'BorderTop',
-      tag: <BorderTop />,
+      tag: (size: string) => <BorderTop fontSize={size} />,
       ligature: 'border_top',
       description: 'import { BorderTop } from "@epo/epods-svg-icons/lib/Icons/BorderTop"',
     },
@@ -12783,7 +12783,7 @@ export const data = [
     data: {
       title: 'BorderStyle',
       text: 'BorderStyle',
-      tag: <BorderStyle />,
+      tag: (size: string) => <BorderStyle fontSize={size} />,
       ligature: 'border_style',
       description: 'import { BorderStyle } from "@epo/epods-svg-icons/lib/Icons/BorderStyle"',
     },
@@ -12792,7 +12792,7 @@ export const data = [
     data: {
       title: 'BorderRight',
       text: 'BorderRight',
-      tag: <BorderRight />,
+      tag: (size: string) => <BorderRight fontSize={size} />,
       ligature: 'border_right',
       description: 'import { BorderRight } from "@epo/epods-svg-icons/lib/Icons/BorderRight"',
     },
@@ -12801,7 +12801,7 @@ export const data = [
     data: {
       title: 'BorderOuter',
       text: 'BorderOuter',
-      tag: <BorderOuter />,
+      tag: (size: string) => <BorderOuter fontSize={size} />,
       ligature: 'border_outer',
       description: 'import { BorderOuter } from "@epo/epods-svg-icons/lib/Icons/BorderOuter"',
     },
@@ -12810,7 +12810,7 @@ export const data = [
     data: {
       title: 'BorderLeft',
       text: 'BorderLeft',
-      tag: <BorderLeft />,
+      tag: (size: string) => <BorderLeft fontSize={size} />,
       ligature: 'border_left',
       description: 'import { BorderLeft } from "@epo/epods-svg-icons/lib/Icons/BorderLeft"',
     },
@@ -12819,7 +12819,7 @@ export const data = [
     data: {
       title: 'BorderInner',
       text: 'BorderInner',
-      tag: <BorderInner />,
+      tag: (size: string) => <BorderInner fontSize={size} />,
       ligature: 'border_inner',
       description: 'import { BorderInner } from "@epo/epods-svg-icons/lib/Icons/BorderInner"',
     },
@@ -12828,7 +12828,7 @@ export const data = [
     data: {
       title: 'BorderHorizontal',
       text: 'BorderHorizontal',
-      tag: <BorderHorizontal />,
+      tag: (size: string) => <BorderHorizontal fontSize={size} />,
       ligature: 'border_horizontal',
       description: 'import { BorderHorizontal } from "@epo/epods-svg-icons/lib/Icons/BorderHorizontal"',
     },
@@ -12837,7 +12837,7 @@ export const data = [
     data: {
       title: 'BorderColor',
       text: 'BorderColor',
-      tag: <BorderColor />,
+      tag: (size: string) => <BorderColor fontSize={size} />,
       ligature: 'border_color',
       description: 'import { BorderColor } from "@epo/epods-svg-icons/lib/Icons/BorderColor"',
     },
@@ -12846,7 +12846,7 @@ export const data = [
     data: {
       title: 'BorderClear',
       text: 'BorderClear',
-      tag: <BorderClear />,
+      tag: (size: string) => <BorderClear fontSize={size} />,
       ligature: 'border_clear',
       description: 'import { BorderClear } from "@epo/epods-svg-icons/lib/Icons/BorderClear"',
     },
@@ -12855,7 +12855,7 @@ export const data = [
     data: {
       title: 'BorderBottom',
       text: 'BorderBottom',
-      tag: <BorderBottom />,
+      tag: (size: string) => <BorderBottom fontSize={size} />,
       ligature: 'border_bottom',
       description: 'import { BorderBottom } from "@epo/epods-svg-icons/lib/Icons/BorderBottom"',
     },
@@ -12864,7 +12864,7 @@ export const data = [
     data: {
       title: 'BorderAll',
       text: 'BorderAll',
-      tag: <BorderAll />,
+      tag: (size: string) => <BorderAll fontSize={size} />,
       ligature: 'border_all',
       description: 'import { BorderAll } from "@epo/epods-svg-icons/lib/Icons/BorderAll"',
     },
@@ -12873,7 +12873,7 @@ export const data = [
     data: {
       title: 'Bookshelf',
       text: 'Bookshelf',
-      tag: <Bookshelf />,
+      tag: (size: string) => <Bookshelf fontSize={size} />,
       ligature: 'bookshelf',
       description: 'import { Bookshelf } from "@epo/epods-svg-icons/lib/Icons/Bookshelf"',
     },
@@ -12882,7 +12882,7 @@ export const data = [
     data: {
       title: 'BookmarkOutline',
       text: 'BookmarkOutline',
-      tag: <BookmarkOutline />,
+      tag: (size: string) => <BookmarkOutline fontSize={size} />,
       ligature: 'bookmark_outline, collections_bookmark_outline',
       description: 'import { BookmarkOutline } from "@epo/epods-svg-icons/lib/Icons/BookmarkOutline"',
     },
@@ -12891,7 +12891,7 @@ export const data = [
     data: {
       title: 'BookmarkBorder',
       text: 'BookmarkBorder',
-      tag: <BookmarkBorder />,
+      tag: (size: string) => <BookmarkBorder fontSize={size} />,
       ligature: 'turned_in_not',
       description: 'import { BookmarkBorder } from "@epo/epods-svg-icons/lib/Icons/BookmarkBorder"',
     },
@@ -12900,7 +12900,7 @@ export const data = [
     data: {
       title: 'Bookmark',
       text: 'Bookmark',
-      tag: <Bookmark />,
+      tag: (size: string) => <Bookmark fontSize={size} />,
       ligature: 'turned_in',
       description: 'import { Bookmark } from "@epo/epods-svg-icons/lib/Icons/Bookmark"',
     },
@@ -12909,7 +12909,7 @@ export const data = [
     data: {
       title: 'BookOpenVariant',
       text: 'BookOpenVariant',
-      tag: <BookOpenVariant />,
+      tag: (size: string) => <BookOpenVariant fontSize={size} />,
       ligature: 'book_open_variant, ddoc',
       description: 'import { BookOpenVariant } from "@epo/epods-svg-icons/lib/Icons/BookOpenVariant"',
     },
@@ -12918,7 +12918,7 @@ export const data = [
     data: {
       title: 'BookEdit',
       text: 'BookEdit',
-      tag: <BookEdit />,
+      tag: (size: string) => <BookEdit fontSize={size} />,
       ligature: 'book_edit',
       description: 'import { BookEdit } from "@epo/epods-svg-icons/lib/Icons/BookEdit"',
     },
@@ -12927,7 +12927,7 @@ export const data = [
     data: {
       title: 'BookAccountOutline',
       text: 'BookAccountOutline',
-      tag: <BookAccountOutline />,
+      tag: (size: string) => <BookAccountOutline fontSize={size} />,
       ligature: 'book_account_outline',
       description: 'import { BookAccountOutline } from "@epo/epods-svg-icons/lib/Icons/BookAccountOutline"',
     },
@@ -12936,7 +12936,7 @@ export const data = [
     data: {
       title: 'Book',
       text: 'Book',
-      tag: <Book />,
+      tag: (size: string) => <Book fontSize={size} />,
       ligature: 'class',
       description: 'import { Book } from "@epo/epods-svg-icons/lib/Icons/Book"',
     },
@@ -12945,7 +12945,7 @@ export const data = [
     data: {
       title: 'BmcdLogo',
       text: 'BmcdLogo',
-      tag: <BmcdLogo />,
+      tag: (size: string) => <BmcdLogo fontSize={size} />,
       ligature: 'BMCD_logo',
       description: 'import { BmcdLogo } from "@epo/epods-svg-icons/lib/Icons/BmcdLogo"',
     },
@@ -12954,7 +12954,7 @@ export const data = [
     data: {
       title: 'Bmcd',
       text: 'Bmcd',
-      tag: <Bmcd />,
+      tag: (size: string) => <Bmcd fontSize={size} />,
       ligature: 'BMCD_logo',
       description: 'import { Bmcd } from "@epo/epods-svg-icons/lib/Icons/Bmcd"',
     },
@@ -12963,7 +12963,7 @@ export const data = [
     data: {
       title: 'BlurOn',
       text: 'BlurOn',
-      tag: <BlurOn />,
+      tag: (size: string) => <BlurOn fontSize={size} />,
       ligature: 'blur_on',
       description: 'import { BlurOn } from "@epo/epods-svg-icons/lib/Icons/BlurOn"',
     },
@@ -12972,7 +12972,7 @@ export const data = [
     data: {
       title: 'BlurOff',
       text: 'BlurOff',
-      tag: <BlurOff />,
+      tag: (size: string) => <BlurOff fontSize={size} />,
       ligature: 'blur_off',
       description: 'import { BlurOff } from "@epo/epods-svg-icons/lib/Icons/BlurOff"',
     },
@@ -12981,7 +12981,7 @@ export const data = [
     data: {
       title: 'BlurLinear',
       text: 'BlurLinear',
-      tag: <BlurLinear />,
+      tag: (size: string) => <BlurLinear fontSize={size} />,
       ligature: 'blur_linear',
       description: 'import { BlurLinear } from "@epo/epods-svg-icons/lib/Icons/BlurLinear"',
     },
@@ -12990,7 +12990,7 @@ export const data = [
     data: {
       title: 'BlurCircular',
       text: 'BlurCircular',
-      tag: <BlurCircular />,
+      tag: (size: string) => <BlurCircular fontSize={size} />,
       ligature: 'blur_circular',
       description: 'import { BlurCircular } from "@epo/epods-svg-icons/lib/Icons/BlurCircular"',
     },
@@ -12999,7 +12999,7 @@ export const data = [
     data: {
       title: 'BluetoothSearching',
       text: 'BluetoothSearching',
-      tag: <BluetoothSearching />,
+      tag: (size: string) => <BluetoothSearching fontSize={size} />,
       ligature: 'bluetooth_searching',
       description: 'import { BluetoothSearching } from "@epo/epods-svg-icons/lib/Icons/BluetoothSearching"',
     },
@@ -13008,7 +13008,7 @@ export const data = [
     data: {
       title: 'BluetoothDisabled',
       text: 'BluetoothDisabled',
-      tag: <BluetoothDisabled />,
+      tag: (size: string) => <BluetoothDisabled fontSize={size} />,
       ligature: 'bluetooth_disabled',
       description: 'import { BluetoothDisabled } from "@epo/epods-svg-icons/lib/Icons/BluetoothDisabled"',
     },
@@ -13017,7 +13017,7 @@ export const data = [
     data: {
       title: 'BluetoothConnected',
       text: 'BluetoothConnected',
-      tag: <BluetoothConnected />,
+      tag: (size: string) => <BluetoothConnected fontSize={size} />,
       ligature: 'bluetooth_connected',
       description: 'import { BluetoothConnected } from "@epo/epods-svg-icons/lib/Icons/BluetoothConnected"',
     },
@@ -13026,7 +13026,7 @@ export const data = [
     data: {
       title: 'BluetoothAudio',
       text: 'BluetoothAudio',
-      tag: <BluetoothAudio />,
+      tag: (size: string) => <BluetoothAudio fontSize={size} />,
       ligature: 'bluetooth_searching',
       description: 'import { BluetoothAudio } from "@epo/epods-svg-icons/lib/Icons/BluetoothAudio"',
     },
@@ -13035,7 +13035,7 @@ export const data = [
     data: {
       title: 'Bluetooth',
       text: 'Bluetooth',
-      tag: <Bluetooth />,
+      tag: (size: string) => <Bluetooth fontSize={size} />,
       ligature: 'bluetooth',
       description: 'import { Bluetooth } from "@epo/epods-svg-icons/lib/Icons/Bluetooth"',
     },
@@ -13044,7 +13044,7 @@ export const data = [
     data: {
       title: 'Block',
       text: 'Block',
-      tag: <Block />,
+      tag: (size: string) => <Block fontSize={size} />,
       ligature: 'block',
       description: 'import { Block } from "@epo/epods-svg-icons/lib/Icons/Block"',
     },
@@ -13053,7 +13053,7 @@ export const data = [
     data: {
       title: 'Biotech',
       text: 'Biotech',
-      tag: <Biotech />,
+      tag: (size: string) => <Biotech fontSize={size} />,
       ligature: 'biotech',
       description: 'import { Biotech } from "@epo/epods-svg-icons/lib/Icons/Biotech"',
     },
@@ -13062,7 +13062,7 @@ export const data = [
     data: {
       title: 'Biblio',
       text: 'Biblio',
-      tag: <Biblio />,
+      tag: (size: string) => <Biblio fontSize={size} />,
       ligature: 'biblio',
       description: 'import { Biblio } from "@epo/epods-svg-icons/lib/Icons/Biblio"',
     },
@@ -13071,7 +13071,7 @@ export const data = [
     data: {
       title: 'Beenhere',
       text: 'Beenhere',
-      tag: <Beenhere />,
+      tag: (size: string) => <Beenhere fontSize={size} />,
       ligature: 'beenhere',
       description: 'import { Beenhere } from "@epo/epods-svg-icons/lib/Icons/Beenhere"',
     },
@@ -13080,7 +13080,7 @@ export const data = [
     data: {
       title: 'BeachAccess',
       text: 'BeachAccess',
-      tag: <BeachAccess />,
+      tag: (size: string) => <BeachAccess fontSize={size} />,
       ligature: 'beach_access',
       description: 'import { BeachAccess } from "@epo/epods-svg-icons/lib/Icons/BeachAccess"',
     },
@@ -13089,7 +13089,7 @@ export const data = [
     data: {
       title: 'BatteryUnknown',
       text: 'BatteryUnknown',
-      tag: <BatteryUnknown />,
+      tag: (size: string) => <BatteryUnknown fontSize={size} />,
       ligature: 'battery_unknown',
       description: 'import { BatteryUnknown } from "@epo/epods-svg-icons/lib/Icons/BatteryUnknown"',
     },
@@ -13098,7 +13098,7 @@ export const data = [
     data: {
       title: 'BatteryStd',
       text: 'BatteryStd',
-      tag: <BatteryStd />,
+      tag: (size: string) => <BatteryStd fontSize={size} />,
       ligature: 'battery_std',
       description: 'import { BatteryStd } from "@epo/epods-svg-icons/lib/Icons/BatteryStd"',
     },
@@ -13107,7 +13107,7 @@ export const data = [
     data: {
       title: 'BatteryFull',
       text: 'BatteryFull',
-      tag: <BatteryFull />,
+      tag: (size: string) => <BatteryFull fontSize={size} />,
       ligature: 'battery_std',
       description: 'import { BatteryFull } from "@epo/epods-svg-icons/lib/Icons/BatteryFull"',
     },
@@ -13116,7 +13116,7 @@ export const data = [
     data: {
       title: 'BatteryChargingFull',
       text: 'BatteryChargingFull',
-      tag: <BatteryChargingFull />,
+      tag: (size: string) => <BatteryChargingFull fontSize={size} />,
       ligature: 'battery_charging_full',
       description: 'import { BatteryChargingFull } from "@epo/epods-svg-icons/lib/Icons/BatteryChargingFull"',
     },
@@ -13125,7 +13125,7 @@ export const data = [
     data: {
       title: 'BatteryAlert',
       text: 'BatteryAlert',
-      tag: <BatteryAlert />,
+      tag: (size: string) => <BatteryAlert fontSize={size} />,
       ligature: 'battery_alert',
       description: 'import { BatteryAlert } from "@epo/epods-svg-icons/lib/Icons/BatteryAlert"',
     },
@@ -13134,7 +13134,7 @@ export const data = [
     data: {
       title: 'Backup',
       text: 'Backup',
-      tag: <Backup />,
+      tag: (size: string) => <Backup fontSize={size} />,
       ligature: 'cloud_upload',
       description: 'import { Backup } from "@epo/epods-svg-icons/lib/Icons/Backup"',
     },
@@ -13143,7 +13143,7 @@ export const data = [
     data: {
       title: 'Backspace',
       text: 'Backspace',
-      tag: <Backspace />,
+      tag: (size: string) => <Backspace fontSize={size} />,
       ligature: 'backspace',
       description: 'import { Backspace } from "@epo/epods-svg-icons/lib/Icons/Backspace"',
     },
@@ -13152,7 +13152,7 @@ export const data = [
     data: {
       title: 'AvTimer',
       text: 'AvTimer',
-      tag: <AvTimer />,
+      tag: (size: string) => <AvTimer fontSize={size} />,
       ligature: 'av_timer',
       description: 'import { AvTimer } from "@epo/epods-svg-icons/lib/Icons/AvTimer"',
     },
@@ -13161,7 +13161,7 @@ export const data = [
     data: {
       title: 'Autorenew',
       text: 'Autorenew',
-      tag: <Autorenew />,
+      tag: (size: string) => <Autorenew fontSize={size} />,
       ligature: 'autorenew',
       description: 'import { Autorenew } from "@epo/epods-svg-icons/lib/Icons/Autorenew"',
     },
@@ -13170,7 +13170,7 @@ export const data = [
     data: {
       title: 'AutoStoriesBlack',
       text: 'AutoStoriesBlack',
-      tag: <AutoStoriesBlack />,
+      tag: (size: string) => <AutoStoriesBlack fontSize={size} />,
       ligature: 'auto_stories_black',
       description: 'import { AutoStoriesBlack } from "@epo/epods-svg-icons/lib/Icons/AutoStoriesBlack"',
     },
@@ -13179,7 +13179,7 @@ export const data = [
     data: {
       title: 'AutoStories',
       text: 'AutoStories',
-      tag: <AutoStories />,
+      tag: (size: string) => <AutoStories fontSize={size} />,
       ligature: 'auto_stories',
       description: 'import { AutoStories } from "@epo/epods-svg-icons/lib/Icons/AutoStories"',
     },
@@ -13188,7 +13188,7 @@ export const data = [
     data: {
       title: 'Audiotrack',
       text: 'Audiotrack',
-      tag: <Audiotrack />,
+      tag: (size: string) => <Audiotrack fontSize={size} />,
       ligature: 'audiotrack',
       description: 'import { Audiotrack } from "@epo/epods-svg-icons/lib/Icons/Audiotrack"',
     },
@@ -13197,7 +13197,7 @@ export const data = [
     data: {
       title: 'Attachment',
       text: 'Attachment',
-      tag: <Attachment />,
+      tag: (size: string) => <Attachment fontSize={size} />,
       ligature: 'attachment',
       description: 'import { Attachment } from "@epo/epods-svg-icons/lib/Icons/Attachment"',
     },
@@ -13206,7 +13206,7 @@ export const data = [
     data: {
       title: 'AttachMoney',
       text: 'AttachMoney',
-      tag: <AttachMoney />,
+      tag: (size: string) => <AttachMoney fontSize={size} />,
       ligature: 'attach_money',
       description: 'import { AttachMoney } from "@epo/epods-svg-icons/lib/Icons/AttachMoney"',
     },
@@ -13215,7 +13215,7 @@ export const data = [
     data: {
       title: 'AttachFile',
       text: 'AttachFile',
-      tag: <AttachFile />,
+      tag: (size: string) => <AttachFile fontSize={size} />,
       ligature: 'attach_file',
       description: 'import { AttachFile } from "@epo/epods-svg-icons/lib/Icons/AttachFile"',
     },
@@ -13224,7 +13224,7 @@ export const data = [
     data: {
       title: 'Asterisk',
       text: 'Asterisk',
-      tag: <Asterisk />,
+      tag: (size: string) => <Asterisk fontSize={size} />,
       ligature: 'asterisk',
       description: 'import { Asterisk } from "@epo/epods-svg-icons/lib/Icons/Asterisk"',
     },
@@ -13233,7 +13233,7 @@ export const data = [
     data: {
       title: 'AssistantPhoto',
       text: 'AssistantPhoto',
-      tag: <AssistantPhoto />,
+      tag: (size: string) => <AssistantPhoto fontSize={size} />,
       ligature: 'flag',
       description: 'import { AssistantPhoto } from "@epo/epods-svg-icons/lib/Icons/AssistantPhoto"',
     },
@@ -13242,7 +13242,7 @@ export const data = [
     data: {
       title: 'Assistant',
       text: 'Assistant',
-      tag: <Assistant />,
+      tag: (size: string) => <Assistant fontSize={size} />,
       ligature: 'assistant',
       description: 'import { Assistant } from "@epo/epods-svg-icons/lib/Icons/Assistant"',
     },
@@ -13251,7 +13251,7 @@ export const data = [
     data: {
       title: 'AssignmentTurnedIn',
       text: 'AssignmentTurnedIn',
-      tag: <AssignmentTurnedIn />,
+      tag: (size: string) => <AssignmentTurnedIn fontSize={size} />,
       ligature: 'assignment_turned_in',
       description: 'import { AssignmentTurnedIn } from "@epo/epods-svg-icons/lib/Icons/AssignmentTurnedIn"',
     },
@@ -13260,7 +13260,7 @@ export const data = [
     data: {
       title: 'AssignmentReturned',
       text: 'AssignmentReturned',
-      tag: <AssignmentReturned />,
+      tag: (size: string) => <AssignmentReturned fontSize={size} />,
       ligature: 'assignment_returned',
       description: 'import { AssignmentReturned } from "@epo/epods-svg-icons/lib/Icons/AssignmentReturned"',
     },
@@ -13269,7 +13269,7 @@ export const data = [
     data: {
       title: 'AssignmentReturn',
       text: 'AssignmentReturn',
-      tag: <AssignmentReturn />,
+      tag: (size: string) => <AssignmentReturn fontSize={size} />,
       ligature: 'assignment_return',
       description: 'import { AssignmentReturn } from "@epo/epods-svg-icons/lib/Icons/AssignmentReturn"',
     },
@@ -13278,7 +13278,7 @@ export const data = [
     data: {
       title: 'AssignmentLate',
       text: 'AssignmentLate',
-      tag: <AssignmentLate />,
+      tag: (size: string) => <AssignmentLate fontSize={size} />,
       ligature: 'assignment_late',
       description: 'import { AssignmentLate } from "@epo/epods-svg-icons/lib/Icons/AssignmentLate"',
     },
@@ -13287,7 +13287,7 @@ export const data = [
     data: {
       title: 'AssignmentInd',
       text: 'AssignmentInd',
-      tag: <AssignmentInd />,
+      tag: (size: string) => <AssignmentInd fontSize={size} />,
       ligature: 'assignment_ind',
       description: 'import { AssignmentInd } from "@epo/epods-svg-icons/lib/Icons/AssignmentInd"',
     },
@@ -13296,7 +13296,7 @@ export const data = [
     data: {
       title: 'Assignment',
       text: 'Assignment',
-      tag: <Assignment />,
+      tag: (size: string) => <Assignment fontSize={size} />,
       ligature: 'assignment',
       description: 'import { Assignment } from "@epo/epods-svg-icons/lib/Icons/Assignment"',
     },
@@ -13305,7 +13305,7 @@ export const data = [
     data: {
       title: 'Assessment',
       text: 'Assessment',
-      tag: <Assessment />,
+      tag: (size: string) => <Assessment fontSize={size} />,
       ligature: 'poll',
       description: 'import { Assessment } from "@epo/epods-svg-icons/lib/Icons/Assessment"',
     },
@@ -13314,7 +13314,7 @@ export const data = [
     data: {
       title: 'AspectRatio',
       text: 'AspectRatio',
-      tag: <AspectRatio />,
+      tag: (size: string) => <AspectRatio fontSize={size} />,
       ligature: 'aspect_ratio',
       description: 'import { AspectRatio } from "@epo/epods-svg-icons/lib/Icons/AspectRatio"',
     },
@@ -13323,7 +13323,7 @@ export const data = [
     data: {
       title: 'ArtTrack',
       text: 'ArtTrack',
-      tag: <ArtTrack />,
+      tag: (size: string) => <ArtTrack fontSize={size} />,
       ligature: 'art_track',
       description: 'import { ArtTrack } from "@epo/epods-svg-icons/lib/Icons/ArtTrack"',
     },
@@ -13332,7 +13332,7 @@ export const data = [
     data: {
       title: 'ArrowUpward',
       text: 'ArrowUpward',
-      tag: <ArrowUpward />,
+      tag: (size: string) => <ArrowUpward fontSize={size} />,
       ligature: 'arrow_upward',
       description: 'import { ArrowUpward } from "@epo/epods-svg-icons/lib/Icons/ArrowUpward"',
     },
@@ -13341,7 +13341,7 @@ export const data = [
     data: {
       title: 'ArrowSplitVertical',
       text: 'ArrowSplitVertical',
-      tag: <ArrowSplitVertical />,
+      tag: (size: string) => <ArrowSplitVertical fontSize={size} />,
       ligature: 'arrow_split_vertical',
       description: 'import { ArrowSplitVertical } from "@epo/epods-svg-icons/lib/Icons/ArrowSplitVertical"',
     },
@@ -13350,7 +13350,7 @@ export const data = [
     data: {
       title: 'ArrowSplitHorizontal',
       text: 'ArrowSplitHorizontal',
-      tag: <ArrowSplitHorizontal />,
+      tag: (size: string) => <ArrowSplitHorizontal fontSize={size} />,
       ligature: 'arrow_split_horizontal',
       description: 'import { ArrowSplitHorizontal } from "@epo/epods-svg-icons/lib/Icons/ArrowSplitHorizontal"',
     },
@@ -13359,7 +13359,7 @@ export const data = [
     data: {
       title: 'ArrowSplit',
       text: 'ArrowSplit',
-      tag: <ArrowSplit />,
+      tag: (size: string) => <ArrowSplit fontSize={size} />,
       ligature: 'arrow_split',
       description: 'import { ArrowSplit } from "@epo/epods-svg-icons/lib/Icons/ArrowSplit"',
     },
@@ -13368,7 +13368,7 @@ export const data = [
     data: {
       title: 'ArrowSelect',
       text: 'ArrowSelect',
-      tag: <ArrowSelect />,
+      tag: (size: string) => <ArrowSelect fontSize={size} />,
       ligature: 'arrow_select',
       description: 'import { ArrowSelect } from "@epo/epods-svg-icons/lib/Icons/ArrowSelect"',
     },
@@ -13377,7 +13377,7 @@ export const data = [
     data: {
       title: 'ArrowJoin',
       text: 'ArrowJoin',
-      tag: <ArrowJoin />,
+      tag: (size: string) => <ArrowJoin fontSize={size} />,
       ligature: 'arrow_join',
       description: 'import { ArrowJoin } from "@epo/epods-svg-icons/lib/Icons/ArrowJoin"',
     },
@@ -13386,7 +13386,7 @@ export const data = [
     data: {
       title: 'ArrowForward',
       text: 'ArrowForward',
-      tag: <ArrowForward />,
+      tag: (size: string) => <ArrowForward fontSize={size} />,
       ligature: 'arrow_forward',
       description: 'import { ArrowForward } from "@epo/epods-svg-icons/lib/Icons/ArrowForward"',
     },
@@ -13395,7 +13395,7 @@ export const data = [
     data: {
       title: 'ArrowExpandRight',
       text: 'ArrowExpandRight',
-      tag: <ArrowExpandRight />,
+      tag: (size: string) => <ArrowExpandRight fontSize={size} />,
       ligature: 'arrow_expand_right',
       description: 'import { ArrowExpandRight } from "@epo/epods-svg-icons/lib/Icons/ArrowExpandRight"',
     },
@@ -13404,7 +13404,7 @@ export const data = [
     data: {
       title: 'ArrowDropUp',
       text: 'ArrowDropUp',
-      tag: <ArrowDropUp />,
+      tag: (size: string) => <ArrowDropUp fontSize={size} />,
       ligature: 'arrow_drop_up',
       description: 'import { ArrowDropUp } from "@epo/epods-svg-icons/lib/Icons/ArrowDropUp"',
     },
@@ -13413,7 +13413,7 @@ export const data = [
     data: {
       title: 'ArrowDropDownCircle',
       text: 'ArrowDropDownCircle',
-      tag: <ArrowDropDownCircle />,
+      tag: (size: string) => <ArrowDropDownCircle fontSize={size} />,
       ligature: 'arrow_drop_down_circle',
       description: 'import { ArrowDropDownCircle } from "@epo/epods-svg-icons/lib/Icons/ArrowDropDownCircle"',
     },
@@ -13422,7 +13422,7 @@ export const data = [
     data: {
       title: 'ArrowDropDown',
       text: 'ArrowDropDown',
-      tag: <ArrowDropDown />,
+      tag: (size: string) => <ArrowDropDown fontSize={size} />,
       ligature: 'arrow_drop_down',
       description: 'import { ArrowDropDown } from "@epo/epods-svg-icons/lib/Icons/ArrowDropDown"',
     },
@@ -13431,7 +13431,7 @@ export const data = [
     data: {
       title: 'ArrowDraw',
       text: 'ArrowDraw',
-      tag: <ArrowDraw />,
+      tag: (size: string) => <ArrowDraw fontSize={size} />,
       ligature: 'arrow_draw',
       description: 'import { ArrowDraw } from "@epo/epods-svg-icons/lib/Icons/ArrowDraw"',
     },
@@ -13440,7 +13440,7 @@ export const data = [
     data: {
       title: 'ArrowDownward',
       text: 'ArrowDownward',
-      tag: <ArrowDownward />,
+      tag: (size: string) => <ArrowDownward fontSize={size} />,
       ligature: 'arrow_downward',
       description: 'import { ArrowDownward } from "@epo/epods-svg-icons/lib/Icons/ArrowDownward"',
     },
@@ -13449,7 +13449,7 @@ export const data = [
     data: {
       title: 'ArrowBack',
       text: 'ArrowBack',
-      tag: <ArrowBack />,
+      tag: (size: string) => <ArrowBack fontSize={size} />,
       ligature: 'arrow_back',
       description: 'import { ArrowBack } from "@epo/epods-svg-icons/lib/Icons/ArrowBack"',
     },
@@ -13458,7 +13458,7 @@ export const data = [
     data: {
       title: 'ArchiveVariant',
       text: 'ArchiveVariant',
-      tag: <ArchiveVariant />,
+      tag: (size: string) => <ArchiveVariant fontSize={size} />,
       ligature: 'archive_variant',
       description: 'import { ArchiveVariant } from "@epo/epods-svg-icons/lib/Icons/ArchiveVariant"',
     },
@@ -13467,7 +13467,7 @@ export const data = [
     data: {
       title: 'ArchiveOutline',
       text: 'ArchiveOutline',
-      tag: <ArchiveOutline />,
+      tag: (size: string) => <ArchiveOutline fontSize={size} />,
       ligature: 'archive_outline',
       description: 'import { ArchiveOutline } from "@epo/epods-svg-icons/lib/Icons/ArchiveOutline"',
     },
@@ -13476,7 +13476,7 @@ export const data = [
     data: {
       title: 'ArchiveLock',
       text: 'ArchiveLock',
-      tag: <ArchiveLock />,
+      tag: (size: string) => <ArchiveLock fontSize={size} />,
       ligature: 'archive_lock',
       description: 'import { ArchiveLock } from "@epo/epods-svg-icons/lib/Icons/ArchiveLock"',
     },
@@ -13485,7 +13485,7 @@ export const data = [
     data: {
       title: 'Archive',
       text: 'Archive',
-      tag: <Archive />,
+      tag: (size: string) => <Archive fontSize={size} />,
       ligature: 'archive',
       description: 'import { Archive } from "@epo/epods-svg-icons/lib/Icons/Archive"',
     },
@@ -13494,7 +13494,7 @@ export const data = [
     data: {
       title: 'Apps',
       text: 'Apps',
-      tag: <Apps />,
+      tag: (size: string) => <Apps fontSize={size} />,
       ligature: 'apps',
       description: 'import { Apps } from "@epo/epods-svg-icons/lib/Icons/Apps"',
     },
@@ -13503,7 +13503,7 @@ export const data = [
     data: {
       title: 'ApplicationCog',
       text: 'ApplicationCog',
-      tag: <ApplicationCog />,
+      tag: (size: string) => <ApplicationCog fontSize={size} />,
       ligature: 'application_cog',
       description: 'import { ApplicationCog } from "@epo/epods-svg-icons/lib/Icons/ApplicationCog"',
     },
@@ -13512,7 +13512,7 @@ export const data = [
     data: {
       title: 'Application',
       text: 'Application',
-      tag: <Application />,
+      tag: (size: string) => <Application fontSize={size} />,
       ligature: 'application',
       description: 'import { Application } from "@epo/epods-svg-icons/lib/Icons/Application"',
     },
@@ -13521,7 +13521,7 @@ export const data = [
     data: {
       title: 'AnseraLogo',
       text: 'AnseraLogo',
-      tag: <AnseraLogo />,
+      tag: (size: string) => <AnseraLogo fontSize={size} />,
       ligature: 'ansera_logo',
       description: 'import { AnseraLogo } from "@epo/epods-svg-icons/lib/Icons/AnseraLogo"',
     },
@@ -13530,7 +13530,7 @@ export const data = [
     data: {
       title: 'Ansera',
       text: 'Ansera',
-      tag: <Ansera />,
+      tag: (size: string) => <Ansera fontSize={size} />,
       ligature: 'ansera_logo',
       description: 'import { Ansera } from "@epo/epods-svg-icons/lib/Icons/Ansera"',
     },
@@ -13539,7 +13539,7 @@ export const data = [
     data: {
       title: 'Announcement',
       text: 'Announcement',
-      tag: <Announcement />,
+      tag: (size: string) => <Announcement fontSize={size} />,
       ligature: 'announcement',
       description: 'import { Announcement } from "@epo/epods-svg-icons/lib/Icons/Announcement"',
     },
@@ -13548,7 +13548,7 @@ export const data = [
     data: {
       title: 'AnnotationsOff',
       text: 'AnnotationsOff',
-      tag: <AnnotationsOff />,
+      tag: (size: string) => <AnnotationsOff fontSize={size} />,
       ligature: 'annotations_off',
       description: 'import { AnnotationsOff } from "@epo/epods-svg-icons/lib/Icons/AnnotationsOff"',
     },
@@ -13557,7 +13557,7 @@ export const data = [
     data: {
       title: 'Annotations',
       text: 'Annotations',
-      tag: <Annotations />,
+      tag: (size: string) => <Annotations fontSize={size} />,
       ligature: 'annotations',
       description: 'import { Annotations } from "@epo/epods-svg-icons/lib/Icons/Annotations"',
     },
@@ -13566,7 +13566,7 @@ export const data = [
     data: {
       title: 'Android',
       text: 'Android',
-      tag: <Android />,
+      tag: (size: string) => <Android fontSize={size} />,
       ligature: 'android',
       description: 'import { Android } from "@epo/epods-svg-icons/lib/Icons/Android"',
     },
@@ -13575,7 +13575,7 @@ export const data = [
     data: {
       title: 'Analyse',
       text: 'Analyse',
-      tag: <Analyse />,
+      tag: (size: string) => <Analyse fontSize={size} />,
       ligature: 'analyse',
       description: 'import { Analyse } from "@epo/epods-svg-icons/lib/Icons/Analyse"',
     },
@@ -13584,7 +13584,7 @@ export const data = [
     data: {
       title: 'Alphabetical',
       text: 'Alphabetical',
-      tag: <Alphabetical />,
+      tag: (size: string) => <Alphabetical fontSize={size} />,
       ligature: 'alphabetical',
       description: 'import { Alphabetical } from "@epo/epods-svg-icons/lib/Icons/Alphabetical"',
     },
@@ -13593,7 +13593,7 @@ export const data = [
     data: {
       title: 'AllOut',
       text: 'AllOut',
-      tag: <AllOut />,
+      tag: (size: string) => <AllOut fontSize={size} />,
       ligature: 'all_out',
       description: 'import { AllOut } from "@epo/epods-svg-icons/lib/Icons/AllOut"',
     },
@@ -13602,7 +13602,7 @@ export const data = [
     data: {
       title: 'AllInclusiveBox',
       text: 'AllInclusiveBox',
-      tag: <AllInclusiveBox />,
+      tag: (size: string) => <AllInclusiveBox fontSize={size} />,
       ligature: 'all_inclusive_box',
       description: 'import { AllInclusiveBox } from "@epo/epods-svg-icons/lib/Icons/AllInclusiveBox"',
     },
@@ -13611,7 +13611,7 @@ export const data = [
     data: {
       title: 'AllInclusive',
       text: 'AllInclusive',
-      tag: <AllInclusive />,
+      tag: (size: string) => <AllInclusive fontSize={size} />,
       ligature: 'all_inclusive',
       description: 'import { AllInclusive } from "@epo/epods-svg-icons/lib/Icons/AllInclusive"',
     },
@@ -13620,7 +13620,7 @@ export const data = [
     data: {
       title: 'AlertRhombus',
       text: 'AlertRhombus',
-      tag: <AlertRhombus />,
+      tag: (size: string) => <AlertRhombus fontSize={size} />,
       ligature: 'alert_rhombus',
       description: 'import { AlertRhombus } from "@epo/epods-svg-icons/lib/Icons/AlertRhombus"',
     },
@@ -13629,7 +13629,7 @@ export const data = [
     data: {
       title: 'Album',
       text: 'Album',
-      tag: <Album />,
+      tag: (size: string) => <Album fontSize={size} />,
       ligature: 'album',
       description: 'import { Album } from "@epo/epods-svg-icons/lib/Icons/Album"',
     },
@@ -13638,7 +13638,7 @@ export const data = [
     data: {
       title: 'AlarmOn',
       text: 'AlarmOn',
-      tag: <AlarmOn />,
+      tag: (size: string) => <AlarmOn fontSize={size} />,
       ligature: 'alarm_on',
       description: 'import { AlarmOn } from "@epo/epods-svg-icons/lib/Icons/AlarmOn"',
     },
@@ -13647,7 +13647,7 @@ export const data = [
     data: {
       title: 'AlarmOff',
       text: 'AlarmOff',
-      tag: <AlarmOff />,
+      tag: (size: string) => <AlarmOff fontSize={size} />,
       ligature: 'alarm_off',
       description: 'import { AlarmOff } from "@epo/epods-svg-icons/lib/Icons/AlarmOff"',
     },
@@ -13656,7 +13656,7 @@ export const data = [
     data: {
       title: 'AlarmAdd',
       text: 'AlarmAdd',
-      tag: <AlarmAdd />,
+      tag: (size: string) => <AlarmAdd fontSize={size} />,
       ligature: 'alarm_add',
       description: 'import { AlarmAdd } from "@epo/epods-svg-icons/lib/Icons/AlarmAdd"',
     },
@@ -13665,7 +13665,7 @@ export const data = [
     data: {
       title: 'Alarm',
       text: 'Alarm',
-      tag: <Alarm />,
+      tag: (size: string) => <Alarm fontSize={size} />,
       ligature: 'alarm, access_alarms',
       description: 'import { Alarm } from "@epo/epods-svg-icons/lib/Icons/Alarm"',
     },
@@ -13674,7 +13674,7 @@ export const data = [
     data: {
       title: 'AirportShuttle',
       text: 'AirportShuttle',
-      tag: <AirportShuttle />,
+      tag: (size: string) => <AirportShuttle fontSize={size} />,
       ligature: 'airport_shuttle',
       description: 'import { AirportShuttle } from "@epo/epods-svg-icons/lib/Icons/AirportShuttle"',
     },
@@ -13683,7 +13683,7 @@ export const data = [
     data: {
       title: 'Airport',
       text: 'Airport',
-      tag: <Airport />,
+      tag: (size: string) => <Airport fontSize={size} />,
       ligature: 'airport',
       description: 'import { Airport } from "@epo/epods-svg-icons/lib/Icons/Airport"',
     },
@@ -13692,7 +13692,7 @@ export const data = [
     data: {
       title: 'Airplay',
       text: 'Airplay',
-      tag: <Airplay />,
+      tag: (size: string) => <Airplay fontSize={size} />,
       ligature: 'airplay',
       description: 'import { Airplay } from "@epo/epods-svg-icons/lib/Icons/Airplay"',
     },
@@ -13701,7 +13701,7 @@ export const data = [
     data: {
       title: 'AirplanemodeInactive',
       text: 'AirplanemodeInactive',
-      tag: <AirplanemodeInactive />,
+      tag: (size: string) => <AirplanemodeInactive fontSize={size} />,
       ligature: 'airplanemode_inactive',
       description: 'import { AirplanemodeInactive } from "@epo/epods-svg-icons/lib/Icons/AirplanemodeInactive"',
     },
@@ -13710,7 +13710,7 @@ export const data = [
     data: {
       title: 'AirplanemodeActive',
       text: 'AirplanemodeActive',
-      tag: <AirplanemodeActive />,
+      tag: (size: string) => <AirplanemodeActive fontSize={size} />,
       ligature: 'flight',
       description: 'import { AirplanemodeActive } from "@epo/epods-svg-icons/lib/Icons/AirplanemodeActive"',
     },
@@ -13719,7 +13719,7 @@ export const data = [
     data: {
       title: 'AirlineSeatReclineNormal',
       text: 'AirlineSeatReclineNormal',
-      tag: <AirlineSeatReclineNormal />,
+      tag: (size: string) => <AirlineSeatReclineNormal fontSize={size} />,
       ligature: 'airline_seat_recline_normal',
       description: 'import { AirlineSeatReclineNormal } from "@epo/epods-svg-icons/lib/Icons/AirlineSeatReclineNormal"',
     },
@@ -13728,7 +13728,7 @@ export const data = [
     data: {
       title: 'AirlineSeatReclineExtra',
       text: 'AirlineSeatReclineExtra',
-      tag: <AirlineSeatReclineExtra />,
+      tag: (size: string) => <AirlineSeatReclineExtra fontSize={size} />,
       ligature: 'airline_seat_recline_extra',
       description: 'import { AirlineSeatReclineExtra } from "@epo/epods-svg-icons/lib/Icons/AirlineSeatReclineExtra"',
     },
@@ -13737,7 +13737,7 @@ export const data = [
     data: {
       title: 'AirlineSeatLegroomReduced',
       text: 'AirlineSeatLegroomReduced',
-      tag: <AirlineSeatLegroomReduced />,
+      tag: (size: string) => <AirlineSeatLegroomReduced fontSize={size} />,
       ligature: 'airline_seat_legroom_reduced',
       description:
         'import { AirlineSeatLegroomReduced } from "@epo/epods-svg-icons/lib/Icons/AirlineSeatLegroomReduced"',
@@ -13747,7 +13747,7 @@ export const data = [
     data: {
       title: 'AirlineSeatLegroomNormal',
       text: 'AirlineSeatLegroomNormal',
-      tag: <AirlineSeatLegroomNormal />,
+      tag: (size: string) => <AirlineSeatLegroomNormal fontSize={size} />,
       ligature: 'airline_seat_legroom_normal',
       description: 'import { AirlineSeatLegroomNormal } from "@epo/epods-svg-icons/lib/Icons/AirlineSeatLegroomNormal"',
     },
@@ -13756,7 +13756,7 @@ export const data = [
     data: {
       title: 'AirlineSeatLegroomExtra',
       text: 'AirlineSeatLegroomExtra',
-      tag: <AirlineSeatLegroomExtra />,
+      tag: (size: string) => <AirlineSeatLegroomExtra fontSize={size} />,
       ligature: 'airline_seat_legroom_extra',
       description: 'import { AirlineSeatLegroomExtra } from "@epo/epods-svg-icons/lib/Icons/AirlineSeatLegroomExtra"',
     },
@@ -13765,7 +13765,7 @@ export const data = [
     data: {
       title: 'AirlineSeatIndividualSuite',
       text: 'AirlineSeatIndividualSuite',
-      tag: <AirlineSeatIndividualSuite />,
+      tag: (size: string) => <AirlineSeatIndividualSuite fontSize={size} />,
       ligature: 'airline_seat_individual_suite',
       description:
         'import { AirlineSeatIndividualSuite } from "@epo/epods-svg-icons/lib/Icons/AirlineSeatIndividualSuite"',
@@ -13775,7 +13775,7 @@ export const data = [
     data: {
       title: 'AirlineSeatFlatAngled',
       text: 'AirlineSeatFlatAngled',
-      tag: <AirlineSeatFlatAngled />,
+      tag: (size: string) => <AirlineSeatFlatAngled fontSize={size} />,
       ligature: 'airline_seat_flat_angled',
       description: 'import { AirlineSeatFlatAngled } from "@epo/epods-svg-icons/lib/Icons/AirlineSeatFlatAngled"',
     },
@@ -13784,7 +13784,7 @@ export const data = [
     data: {
       title: 'AirlineSeatFlat',
       text: 'AirlineSeatFlat',
-      tag: <AirlineSeatFlat />,
+      tag: (size: string) => <AirlineSeatFlat fontSize={size} />,
       ligature: 'airline_seat_flat',
       description: 'import { AirlineSeatFlat } from "@epo/epods-svg-icons/lib/Icons/AirlineSeatFlat"',
     },
@@ -13793,7 +13793,7 @@ export const data = [
     data: {
       title: 'Adjust',
       text: 'Adjust',
-      tag: <Adjust />,
+      tag: (size: string) => <Adjust fontSize={size} />,
       ligature: 'adjust',
       description: 'import { Adjust } from "@epo/epods-svg-icons/lib/Icons/Adjust"',
     },
@@ -13802,7 +13802,7 @@ export const data = [
     data: {
       title: 'AddedMatterCheck',
       text: 'AddedMatterCheck',
-      tag: <AddedMatterCheck />,
+      tag: (size: string) => <AddedMatterCheck fontSize={size} />,
       ligature: 'added_matter_check',
       description: 'import { AddedMatterCheck } from "@epo/epods-svg-icons/lib/Icons/AddedMatterCheck"',
     },
@@ -13811,7 +13811,7 @@ export const data = [
     data: {
       title: 'AddTray',
       text: 'AddTray',
-      tag: <AddTray />,
+      tag: (size: string) => <AddTray fontSize={size} />,
       ligature: 'add_tray',
       description: 'import { AddTray } from "@epo/epods-svg-icons/lib/Icons/AddTray"',
     },
@@ -13820,7 +13820,7 @@ export const data = [
     data: {
       title: 'AddToQueue',
       text: 'AddToQueue',
-      tag: <AddToQueue />,
+      tag: (size: string) => <AddToQueue fontSize={size} />,
       ligature: 'add_to_queue',
       description: 'import { AddToQueue } from "@epo/epods-svg-icons/lib/Icons/AddToQueue"',
     },
@@ -13829,7 +13829,7 @@ export const data = [
     data: {
       title: 'AddToPhotos',
       text: 'AddToPhotos',
-      tag: <AddToPhotos />,
+      tag: (size: string) => <AddToPhotos fontSize={size} />,
       ligature: 'queue',
       description: 'import { AddToPhotos } from "@epo/epods-svg-icons/lib/Icons/AddToPhotos"',
     },
@@ -13838,7 +13838,7 @@ export const data = [
     data: {
       title: 'AddToDrawer',
       text: 'AddToDrawer',
-      tag: <AddToDrawer />,
+      tag: (size: string) => <AddToDrawer fontSize={size} />,
       ligature: 'add_to_drawer',
       description: 'import { AddToDrawer } from "@epo/epods-svg-icons/lib/Icons/AddToDrawer"',
     },
@@ -13847,7 +13847,7 @@ export const data = [
     data: {
       title: 'AddStickyNote',
       text: 'AddStickyNote',
-      tag: <AddStickyNote />,
+      tag: (size: string) => <AddStickyNote fontSize={size} />,
       ligature: 'add_sticky_note',
       description: 'import { AddStickyNote } from "@epo/epods-svg-icons/lib/Icons/AddStickyNote"',
     },
@@ -13856,7 +13856,7 @@ export const data = [
     data: {
       title: 'AddShoppingCart',
       text: 'AddShoppingCart',
-      tag: <AddShoppingCart />,
+      tag: (size: string) => <AddShoppingCart fontSize={size} />,
       ligature: 'add_shopping_cart',
       description: 'import { AddShoppingCart } from "@epo/epods-svg-icons/lib/Icons/AddShoppingCart"',
     },
@@ -13865,7 +13865,7 @@ export const data = [
     data: {
       title: 'AddMarker',
       text: 'AddMarker',
-      tag: <AddMarker />,
+      tag: (size: string) => <AddMarker fontSize={size} />,
       ligature: 'add_marker',
       description: 'import { AddMarker } from "@epo/epods-svg-icons/lib/Icons/AddMarker"',
     },
@@ -13874,7 +13874,7 @@ export const data = [
     data: {
       title: 'AddLocation',
       text: 'AddLocation',
-      tag: <AddLocation />,
+      tag: (size: string) => <AddLocation fontSize={size} />,
       ligature: 'add_location',
       description: 'import { AddLocation } from "@epo/epods-svg-icons/lib/Icons/AddLocation"',
     },
@@ -13883,7 +13883,7 @@ export const data = [
     data: {
       title: 'AddHighlights',
       text: 'AddHighlights',
-      tag: <AddHighlights />,
+      tag: (size: string) => <AddHighlights fontSize={size} />,
       ligature: 'add_highlights',
       description: 'import { AddHighlights } from "@epo/epods-svg-icons/lib/Icons/AddHighlights"',
     },
@@ -13892,7 +13892,7 @@ export const data = [
     data: {
       title: 'AddHighlighter',
       text: 'AddHighlighter',
-      tag: <AddHighlighter />,
+      tag: (size: string) => <AddHighlighter fontSize={size} />,
       ligature: 'add_highlighter',
       description: 'import { AddHighlighter } from "@epo/epods-svg-icons/lib/Icons/AddHighlighter"',
     },
@@ -13901,7 +13901,7 @@ export const data = [
     data: {
       title: 'AddCircleOutline',
       text: 'AddCircleOutline',
-      tag: <AddCircleOutline />,
+      tag: (size: string) => <AddCircleOutline fontSize={size} />,
       ligature: 'add_circle_outline',
       description: 'import { AddCircleOutline } from "@epo/epods-svg-icons/lib/Icons/AddCircleOutline"',
     },
@@ -13910,7 +13910,7 @@ export const data = [
     data: {
       title: 'AddCircle',
       text: 'AddCircle',
-      tag: <AddCircle />,
+      tag: (size: string) => <AddCircle fontSize={size} />,
       ligature: 'add_circle',
       description: 'import { AddCircle } from "@epo/epods-svg-icons/lib/Icons/AddCircle"',
     },
@@ -13919,7 +13919,7 @@ export const data = [
     data: {
       title: 'AddBox',
       text: 'AddBox',
-      tag: <AddBox />,
+      tag: (size: string) => <AddBox fontSize={size} />,
       ligature: 'add_box',
       description: 'import { AddBox } from "@epo/epods-svg-icons/lib/Icons/AddBox"',
     },
@@ -13928,7 +13928,7 @@ export const data = [
     data: {
       title: 'AddBasketOutline',
       text: 'AddBasketOutline',
-      tag: <AddBasketOutline />,
+      tag: (size: string) => <AddBasketOutline fontSize={size} />,
       ligature: 'add_basket_outline',
       description: 'import { AddBasketOutline } from "@epo/epods-svg-icons/lib/Icons/AddBasketOutline"',
     },
@@ -13937,7 +13937,7 @@ export const data = [
     data: {
       title: 'AddBasket',
       text: 'AddBasket',
-      tag: <AddBasket />,
+      tag: (size: string) => <AddBasket fontSize={size} />,
       ligature: 'add_basket',
       description: 'import { AddBasket } from "@epo/epods-svg-icons/lib/Icons/AddBasket"',
     },
@@ -13946,7 +13946,7 @@ export const data = [
     data: {
       title: 'AddAlert',
       text: 'AddAlert',
-      tag: <AddAlert />,
+      tag: (size: string) => <AddAlert fontSize={size} />,
       ligature: 'add_alert',
       description: 'import { AddAlert } from "@epo/epods-svg-icons/lib/Icons/AddAlert"',
     },
@@ -13955,7 +13955,7 @@ export const data = [
     data: {
       title: 'AddAlarm',
       text: 'AddAlarm',
-      tag: <AddAlarm />,
+      tag: (size: string) => <AddAlarm fontSize={size} />,
       ligature: 'alarm_add',
       description: 'import { AddAlarm } from "@epo/epods-svg-icons/lib/Icons/AddAlarm"',
     },
@@ -13964,7 +13964,7 @@ export const data = [
     data: {
       title: 'AddAPhoto',
       text: 'AddAPhoto',
-      tag: <AddAPhoto />,
+      tag: (size: string) => <AddAPhoto fontSize={size} />,
       ligature: 'add_a_photo',
       description: 'import { AddAPhoto } from "@epo/epods-svg-icons/lib/Icons/AddAPhoto"',
     },
@@ -13973,7 +13973,7 @@ export const data = [
     data: {
       title: 'Add',
       text: 'Add',
-      tag: <Add />,
+      tag: (size: string) => <Add fontSize={size} />,
       ligature: 'add',
       description: 'import { Add } from "@epo/epods-svg-icons/lib/Icons/Add"',
     },
@@ -13982,7 +13982,7 @@ export const data = [
     data: {
       title: 'Adb',
       text: 'Adb',
-      tag: <Adb />,
+      tag: (size: string) => <Adb fontSize={size} />,
       ligature: 'adb',
       description: 'import { Adb } from "@epo/epods-svg-icons/lib/Icons/Adb"',
     },
@@ -13991,7 +13991,7 @@ export const data = [
     data: {
       title: 'Actions',
       text: 'Actions',
-      tag: <Actions />,
+      tag: (size: string) => <Actions fontSize={size} />,
       ligature: 'actions',
       description: 'import { Actions } from "@epo/epods-svg-icons/lib/Icons/Actions"',
     },
@@ -14000,7 +14000,7 @@ export const data = [
     data: {
       title: 'AccountTieOutline',
       text: 'AccountTieOutline',
-      tag: <AccountTieOutline />,
+      tag: (size: string) => <AccountTieOutline fontSize={size} />,
       ligature: 'account_tie_outline',
       description: 'import { AccountTieOutline } from "@epo/epods-svg-icons/lib/Icons/AccountTieOutline"',
     },
@@ -14009,7 +14009,7 @@ export const data = [
     data: {
       title: 'AccountTie',
       text: 'AccountTie',
-      tag: <AccountTie />,
+      tag: (size: string) => <AccountTie fontSize={size} />,
       ligature: 'account_tie',
       description: 'import { AccountTie } from "@epo/epods-svg-icons/lib/Icons/AccountTie"',
     },
@@ -14018,7 +14018,7 @@ export const data = [
     data: {
       title: 'AccountSupervisorOutline',
       text: 'AccountSupervisorOutline',
-      tag: <AccountSupervisorOutline />,
+      tag: (size: string) => <AccountSupervisorOutline fontSize={size} />,
       ligature: 'account_supervisor_outline',
       description: 'import { AccountSupervisorOutline } from "@epo/epods-svg-icons/lib/Icons/AccountSupervisorOutline"',
     },
@@ -14027,7 +14027,7 @@ export const data = [
     data: {
       title: 'AccountSupervisorCircleOutline',
       text: 'AccountSupervisorCircleOutline',
-      tag: <AccountSupervisorCircleOutline />,
+      tag: (size: string) => <AccountSupervisorCircleOutline fontSize={size} />,
       ligature: 'account_supervisor_circle_outline',
       description:
         'import { AccountSupervisorCircleOutline } from "@epo/epods-svg-icons/lib/Icons/AccountSupervisorCircleOutline"',
@@ -14037,7 +14037,7 @@ export const data = [
     data: {
       title: 'AccountStarOutline',
       text: 'AccountStarOutline',
-      tag: <AccountStarOutline />,
+      tag: (size: string) => <AccountStarOutline fontSize={size} />,
       ligature: 'account_star_outline',
       description: 'import { AccountStarOutline } from "@epo/epods-svg-icons/lib/Icons/AccountStarOutline"',
     },
@@ -14046,7 +14046,7 @@ export const data = [
     data: {
       title: 'AccountStar',
       text: 'AccountStar',
-      tag: <AccountStar />,
+      tag: (size: string) => <AccountStar fontSize={size} />,
       ligature: 'account_star',
       description: 'import { AccountStar } from "@epo/epods-svg-icons/lib/Icons/AccountStar"',
     },
@@ -14055,7 +14055,7 @@ export const data = [
     data: {
       title: 'AccountReactivate',
       text: 'AccountReactivate',
-      tag: <AccountReactivate />,
+      tag: (size: string) => <AccountReactivate fontSize={size} />,
       ligature: 'account_reactivate',
       description: 'import { AccountReactivate } from "@epo/epods-svg-icons/lib/Icons/AccountReactivate"',
     },
@@ -14064,7 +14064,7 @@ export const data = [
     data: {
       title: 'AccountQuestion',
       text: 'AccountQuestion',
-      tag: <AccountQuestion />,
+      tag: (size: string) => <AccountQuestion fontSize={size} />,
       ligature: 'account_question',
       description: 'import { AccountQuestion } from "@epo/epods-svg-icons/lib/Icons/AccountQuestion"',
     },
@@ -14073,7 +14073,7 @@ export const data = [
     data: {
       title: 'AccountOutline',
       text: 'AccountOutline',
-      tag: <AccountOutline />,
+      tag: (size: string) => <AccountOutline fontSize={size} />,
       ligature: 'account_outline',
       description: 'import { AccountOutline } from "@epo/epods-svg-icons/lib/Icons/AccountOutline"',
     },
@@ -14082,7 +14082,7 @@ export const data = [
     data: {
       title: 'AccountMultiplePlusOutline',
       text: 'AccountMultiplePlusOutline',
-      tag: <AccountMultiplePlusOutline />,
+      tag: (size: string) => <AccountMultiplePlusOutline fontSize={size} />,
       ligature: 'account_multiple_plus_outline',
       description:
         'import { AccountMultiplePlusOutline } from "@epo/epods-svg-icons/lib/Icons/AccountMultiplePlusOutline"',
@@ -14092,7 +14092,7 @@ export const data = [
     data: {
       title: 'AccountLockOutline',
       text: 'AccountLockOutline',
-      tag: <AccountLockOutline />,
+      tag: (size: string) => <AccountLockOutline fontSize={size} />,
       ligature: 'account_lock_outline',
       description: 'import { AccountLockOutline } from "@epo/epods-svg-icons/lib/Icons/AccountLockOutline"',
     },
@@ -14101,7 +14101,7 @@ export const data = [
     data: {
       title: 'AccountLock',
       text: 'AccountLock',
-      tag: <AccountLock />,
+      tag: (size: string) => <AccountLock fontSize={size} />,
       ligature: 'account_lock',
       description: 'import { AccountLock } from "@epo/epods-svg-icons/lib/Icons/AccountLock"',
     },
@@ -14110,7 +14110,7 @@ export const data = [
     data: {
       title: 'AccountEditOutline',
       text: 'AccountEditOutline',
-      tag: <AccountEditOutline />,
+      tag: (size: string) => <AccountEditOutline fontSize={size} />,
       ligature: 'account_edit_outline',
       description: 'import { AccountEditOutline } from "@epo/epods-svg-icons/lib/Icons/AccountEditOutline"',
     },
@@ -14119,7 +14119,7 @@ export const data = [
     data: {
       title: 'AccountEdit',
       text: 'AccountEdit',
-      tag: <AccountEdit />,
+      tag: (size: string) => <AccountEdit fontSize={size} />,
       ligature: 'account_edit',
       description: 'import { AccountEdit } from "@epo/epods-svg-icons/lib/Icons/AccountEdit"',
     },
@@ -14128,7 +14128,7 @@ export const data = [
     data: {
       title: 'AccountDetails',
       text: 'AccountDetails',
-      tag: <AccountDetails />,
+      tag: (size: string) => <AccountDetails fontSize={size} />,
       ligature: 'account_details',
       description: 'import { AccountDetails } from "@epo/epods-svg-icons/lib/Icons/AccountDetails"',
     },
@@ -14137,7 +14137,7 @@ export const data = [
     data: {
       title: 'AccountConvertOutline',
       text: 'AccountConvertOutline',
-      tag: <AccountConvertOutline />,
+      tag: (size: string) => <AccountConvertOutline fontSize={size} />,
       ligature: 'account_convert_outline',
       description: 'import { AccountConvertOutline } from "@epo/epods-svg-icons/lib/Icons/AccountConvertOutline"',
     },
@@ -14146,7 +14146,7 @@ export const data = [
     data: {
       title: 'AccountConvert',
       text: 'AccountConvert',
-      tag: <AccountConvert />,
+      tag: (size: string) => <AccountConvert fontSize={size} />,
       ligature: 'account_convert',
       description: 'import { AccountConvert } from "@epo/epods-svg-icons/lib/Icons/AccountConvert"',
     },
@@ -14155,7 +14155,7 @@ export const data = [
     data: {
       title: 'AccountCircleOutline',
       text: 'AccountCircleOutline',
-      tag: <AccountCircleOutline />,
+      tag: (size: string) => <AccountCircleOutline fontSize={size} />,
       ligature: 'account_circle_outline',
       description: 'import { AccountCircleOutline } from "@epo/epods-svg-icons/lib/Icons/AccountCircleOutline"',
     },
@@ -14164,7 +14164,7 @@ export const data = [
     data: {
       title: 'AccountCircle',
       text: 'AccountCircle',
-      tag: <AccountCircle />,
+      tag: (size: string) => <AccountCircle fontSize={size} />,
       ligature: 'account_circle',
       description: 'import { AccountCircle } from "@epo/epods-svg-icons/lib/Icons/AccountCircle"',
     },
@@ -14173,7 +14173,7 @@ export const data = [
     data: {
       title: 'AccountChild',
       text: 'AccountChild',
-      tag: <AccountChild />,
+      tag: (size: string) => <AccountChild fontSize={size} />,
       ligature: 'account_child',
       description: 'import { AccountChild } from "@epo/epods-svg-icons/lib/Icons/AccountChild"',
     },
@@ -14182,7 +14182,7 @@ export const data = [
     data: {
       title: 'AccountCheck',
       text: 'AccountCheck',
-      tag: <AccountCheck />,
+      tag: (size: string) => <AccountCheck fontSize={size} />,
       ligature: 'account_check',
       description: 'import { AccountCheck } from "@epo/epods-svg-icons/lib/Icons/AccountCheck"',
     },
@@ -14191,7 +14191,7 @@ export const data = [
     data: {
       title: 'AccountCashOutline',
       text: 'AccountCashOutline',
-      tag: <AccountCashOutline />,
+      tag: (size: string) => <AccountCashOutline fontSize={size} />,
       ligature: 'account_cash_outline',
       description: 'import { AccountCashOutline } from "@epo/epods-svg-icons/lib/Icons/AccountCashOutline"',
     },
@@ -14200,7 +14200,7 @@ export const data = [
     data: {
       title: 'AccountCash',
       text: 'AccountCash',
-      tag: <AccountCash />,
+      tag: (size: string) => <AccountCash fontSize={size} />,
       ligature: 'account_cash',
       description: 'import { AccountCash } from "@epo/epods-svg-icons/lib/Icons/AccountCash"',
     },
@@ -14209,7 +14209,7 @@ export const data = [
     data: {
       title: 'AccountBox',
       text: 'AccountBox',
-      tag: <AccountBox />,
+      tag: (size: string) => <AccountBox fontSize={size} />,
       ligature: 'account_box',
       description: 'import { AccountBox } from "@epo/epods-svg-icons/lib/Icons/AccountBox"',
     },
@@ -14218,7 +14218,7 @@ export const data = [
     data: {
       title: 'AccountBalance',
       text: 'AccountBalance',
-      tag: <AccountBalance />,
+      tag: (size: string) => <AccountBalance fontSize={size} />,
       ligature: 'account_balance',
       description: 'import { AccountBalance } from "@epo/epods-svg-icons/lib/Icons/AccountBalance"',
     },
@@ -14227,7 +14227,7 @@ export const data = [
     data: {
       title: 'AccountArrowRight',
       text: 'AccountArrowRight',
-      tag: <AccountArrowRight />,
+      tag: (size: string) => <AccountArrowRight fontSize={size} />,
       ligature: 'account_arrow_right',
       description: 'import { AccountArrowRight } from "@epo/epods-svg-icons/lib/Icons/AccountArrowRight"',
     },
@@ -14236,7 +14236,7 @@ export const data = [
     data: {
       title: 'Account',
       text: 'Account',
-      tag: <Account />,
+      tag: (size: string) => <Account fontSize={size} />,
       ligature: 'account',
       description: 'import { Account } from "@epo/epods-svg-icons/lib/Icons/Account"',
     },
@@ -14245,7 +14245,7 @@ export const data = [
     data: {
       title: 'Accessible',
       text: 'Accessible',
-      tag: <Accessible />,
+      tag: (size: string) => <Accessible fontSize={size} />,
       ligature: 'accessible',
       description: 'import { Accessible } from "@epo/epods-svg-icons/lib/Icons/Accessible"',
     },
@@ -14254,7 +14254,7 @@ export const data = [
     data: {
       title: 'Accessibility',
       text: 'Accessibility',
-      tag: <Accessibility />,
+      tag: (size: string) => <Accessibility fontSize={size} />,
       ligature: 'accessibility',
       description: 'import { Accessibility } from "@epo/epods-svg-icons/lib/Icons/Accessibility"',
     },
@@ -14263,7 +14263,7 @@ export const data = [
     data: {
       title: 'AcUnit',
       text: 'AcUnit',
-      tag: <AcUnit />,
+      tag: (size: string) => <AcUnit fontSize={size} />,
       ligature: 'ac_unit',
       description: 'import { AcUnit } from "@epo/epods-svg-icons/lib/Icons/AcUnit"',
     },
@@ -14272,7 +14272,7 @@ export const data = [
     data: {
       title: 'Abstract',
       text: 'Abstract',
-      tag: <Abstract />,
+      tag: (size: string) => <Abstract fontSize={size} />,
       ligature: 'abstract',
       description: 'import { Abstract } from "@epo/epods-svg-icons/lib/Icons/Abstract"',
     },
@@ -14281,7 +14281,7 @@ export const data = [
     data: {
       title: 'SeCa',
       text: 'SeCa',
-      tag: <SeCa />,
+      tag: (size: string) => <SeCa fontSize={size} />,
       ligature: 'SeCa',
       description: 'import { SeCa } from "@epo/epods-svg-icons/lib/Icons/SeCa"',
     },
@@ -14290,7 +14290,7 @@ export const data = [
     data: {
       title: 'FO',
       text: 'FO',
-      tag: <FO />,
+      tag: (size: string) => <FO fontSize={size} />,
       ligature: 'form_drafter_logo',
       description: 'import { FO } from "@epo/epods-svg-icons/lib/Icons/FO"',
     },
@@ -14299,7 +14299,7 @@ export const data = [
     data: {
       title: 'CMLogo',
       text: 'CMLogo',
-      tag: <CMLogo />,
+      tag: (size: string) => <CMLogo fontSize={size} />,
       ligature: 'CM_logo',
       description: 'import { CMLogo } from "@epo/epods-svg-icons/lib/Icons/CMLogo"',
     },
@@ -14308,7 +14308,7 @@ export const data = [
     data: {
       title: 'CdRotation',
       text: 'CdRotation',
-      tag: <CdRotation />,
+      tag: (size: string) => <CdRotation fontSize={size} />,
       ligature: 'd_rotation',
       description: 'import { CdRotation } from "@epo/epods-svg-icons/lib/Icons/CdRotation"',
     },
@@ -14317,7 +14317,7 @@ export const data = [
     data: {
       title: 'AiStars',
       text: 'AiStars',
-      tag: <AiStars />,
+      tag: (size: string) => <AiStars fontSize={size} />,
       ligature: 'ai_stars',
       description: 'import { AiStars } from "@epo/epods-svg-icons/lib/Icons/AiStars"',
     },
@@ -14326,7 +14326,7 @@ export const data = [
     data: {
       title: 'EditSquare',
       text: 'EditSquare',
-      tag: <EditSquare />,
+      tag: (size: string) => <EditSquare fontSize={size} />,
       ligature: 'edit_square',
       description: 'import { EditSquare } from "@epo/epods-svg-icons/lib/Icons/EditSquare"',
     },
@@ -14335,7 +14335,7 @@ export const data = [
     data: {
       title: 'EditSquareOutline',
       text: 'EditSquareOutline',
-      tag: <EditSquareOutline />,
+      tag: (size: string) => <EditSquareOutline fontSize={size} />,
       ligature: 'edit_square_outline',
       description: 'import { EditSquareOutline } from "@epo/epods-svg-icons/lib/Icons/EditSquareOutline"',
     },
@@ -14344,7 +14344,7 @@ export const data = [
     data: {
       title: 'BoALogo',
       text: 'BoALogo',
-      tag: <BoALogo />,
+      tag: (size: string) => <BoALogo fontSize={size} />,
       ligature: 'BoA_logo',
       description: 'import { BoALogo } from "@epo/epods-svg-icons/lib/Icons/BoALogo"',
     },
@@ -14353,7 +14353,7 @@ export const data = [
     data: {
       title: 'EDrexLogo',
       text: 'EDrexLogo',
-      tag: <EDrexLogo />,
+      tag: (size: string) => <EDrexLogo fontSize={size} />,
       ligature: 'eDrex_logo',
       description: 'import { EDrexLogo } from "@epo/epods-svg-icons/lib/Icons/EDrexLogo"',
     },
@@ -14362,7 +14362,7 @@ export const data = [
     data: {
       title: 'SearchOverviewLogo',
       text: 'SearchOverviewLogo',
-      tag: <SearchOverviewLogo />,
+      tag: (size: string) => <SearchOverviewLogo fontSize={size} />,
       ligature: 'search_overview_logo',
       description: 'import { SearchOverviewLogo } from "@epo/epods-svg-icons/lib/Icons/SearchOverviewLogo"',
     },
@@ -14371,7 +14371,7 @@ export const data = [
     data: {
       title: 'FormatListNested',
       text: 'FormatListNested',
-      tag: <FormatListNested />,
+      tag: (size: string) => <FormatListNested fontSize={size} />,
       ligature: 'format_list_nested',
       description: 'import { FormatListNested } from "@epo/epods-svg-icons/lib/Icons/FormatListNested"',
     },

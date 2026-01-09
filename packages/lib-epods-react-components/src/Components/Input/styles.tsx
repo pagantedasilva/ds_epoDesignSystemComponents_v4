@@ -153,11 +153,20 @@ export const IconBeforeInputStyles = () => {
   };
 };
 
-export const IconAfterInputStyles = () => {
-  return {
+export const IconAfterInputStyles = (positive?: boolean) => {
+  const basicStyle = {
     paddingLeft: 'var(--epods--space-inset-xs) !important',
     paddingRight: 'var(--epods--space-inset-s)',
     alignItems: 'center',
     display: 'flex',
   };
+  if (positive) {
+    return {
+      ...basicStyle,
+      paddingLeft: 'var(--epods--input-positive-icon-after-left-padding)',
+      marginLeft: 'var(--epods--input-positive-icon-after-left-margin)',
+    };
+  }
+
+  return basicStyle;
 };

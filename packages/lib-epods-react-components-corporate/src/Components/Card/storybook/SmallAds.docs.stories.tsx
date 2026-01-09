@@ -7,7 +7,7 @@ import React from 'react';
 import { useStyletron } from '../../../Themes';
 import { Button } from '../../Button';
 import { Card, CardImage } from '../../Card';
-import { CardLabel } from '../../CardLabel';
+import { CategoryLabel } from '../../CategoryLabel';
 
 export default {
   title: 'Information/Card/Variants',
@@ -20,13 +20,13 @@ export const _SmallAds = () => {
     <Card shadow={false}>
       <CardImage url="https://picsum.photos/600/300">
         <div className="pt-m">
-          <CardLabel>Small Ads</CardLabel>
+          <CategoryLabel>Small Ads</CategoryLabel>
         </div>
         <div className={`position-absolute mr-xs mt-xs d-flex gap-xs ${css({ right: '0', top: '0' })}`}>
           <Button
             theme="secondary"
             iconAfter="play_arrow"
-            aria-label="action_name"
+            aria-label="Play"
             onlyIcon
             shape="circular"
             size="small"
@@ -34,7 +34,7 @@ export const _SmallAds = () => {
           <Button
             theme="secondary"
             iconAfter="mode_edit"
-            aria-label="action_name"
+            aria-label="Edit"
             onlyIcon
             shape="circular"
             size="small"
@@ -42,7 +42,7 @@ export const _SmallAds = () => {
           <Button
             theme="secondary"
             iconAfter="delete"
-            aria-label="action_name"
+            aria-label="Delete"
             onlyIcon
             shape="circular"
             size="small"

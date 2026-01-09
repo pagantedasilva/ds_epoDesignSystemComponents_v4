@@ -1,5 +1,5 @@
 import { StyleObject } from 'src/Themes';
-import { CorporateHeaderMDBreakpoint } from '../../styles';
+import { CorporateHeaderMDBreakpoint, CorporateHeaderMDBreakpointMedia } from '../../styles';
 
 export const rootStyles: StyleObject = {
   flexGrow: '1',
@@ -11,7 +11,7 @@ export const rootStyles: StyleObject = {
 
 export const titleStyles: StyleObject = {
   display: 'none',
-  [CorporateHeaderMDBreakpoint]: {
+  [CorporateHeaderMDBreakpointMedia.min(CorporateHeaderMDBreakpoint)]: {
     display: 'block',
     fontSize: 'var(--epods--corporateheader-title-font-size)',
     lineHeight: 'var(--epods--corporateheader-title-line-height)',

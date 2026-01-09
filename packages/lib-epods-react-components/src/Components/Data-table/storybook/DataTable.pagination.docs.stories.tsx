@@ -4,8 +4,8 @@ import { DataTable } from '..';
 import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
 import { Column } from '../../Column';
 import { CarsData, bigCarDataSet } from './mockData/exampleData';
-import { Dropdown } from '../../Dropdown';
-import { Value } from '../../Dropdown/types';
+import { Select } from '../../Select';
+import { Value } from '../../Select/types';
 
 export default {
   title: 'Information/DataTable/Pagination',
@@ -56,7 +56,7 @@ export const Templates = () => {
   return (
     <>
       <div style={{ width: '300px' }}>
-        <Dropdown
+        <Select
           className="mb-s"
           value={paginatorTemplate}
           options={options}

@@ -1,6 +1,6 @@
 {
   "name": "epo_ds-ui_libs",
-  "version": "4.1.0",
+  "version": "4.1.1",
   "description": "UI Libs for EPO Design Systems",
   "author": "Manuel Calvo Catalán <manuel.calvo.catalan@emeal.nttdata.com>",
   "main": "index.js",

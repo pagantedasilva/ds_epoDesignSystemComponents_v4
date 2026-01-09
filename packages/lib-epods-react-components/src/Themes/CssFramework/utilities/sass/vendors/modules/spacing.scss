@@ -5,25 +5,31 @@
 $sizes: xs, s, m, l, xl;
 
 @each $size in $sizes {
-	.space-stack-#{$size} {
-		margin: var(--epods--space-stack-#{$size});
-	}
+  .space-stack-#{$size} {
+    margin: var(--epods--space-stack-#{$size});
+  }
 }
 
 @each $size in $sizes {
-	.space-inline-#{$size} {
-		margin: var(--epods--space-inline-#{$size});
-	}
+  .space-inline-#{$size} {
+    margin: var(--epods--space-inline-#{$size});
+  }
 }
 
 @each $size in $sizes {
-	.space-inset-squish-#{$size} {
-		padding: var(--epods--space-inset-squish-#{$size});
-	}
+  .space-inset-squish-#{$size} {
+    padding: var(--epods--space-inset-squish-#{$size});
+  }
 }
 
 @each $size in $sizes {
-	.space-inset-strech-#{$size} {
-		padding: var(--epods--space-inset-strech-#{$size});
-	}
+  .space-inset-strech-#{$size} {
+    padding: var(--epods--space-inset-strech-#{$size});
+  }
+}
+
+@each $size in $sizes {
+  .space-inset-#{$size} {
+    padding: var(--epods--space-inset-#{$size});
+  }
 }

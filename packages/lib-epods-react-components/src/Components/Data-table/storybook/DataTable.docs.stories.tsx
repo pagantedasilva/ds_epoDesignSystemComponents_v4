@@ -3,8 +3,8 @@ import { DataTable } from '..';
 import { Button } from '../../Button';
 import { Column } from '../../Column';
 import { Datepicker } from '../../Datepicker';
-import { Dropdown } from '../../Dropdown';
-import { Value } from '../../Dropdown/types';
+import { Select } from '../../Select';
+import { Value } from '../../Select/types';
 import { Input } from '../../Input';
 import { Tag } from '../../Tag';
 import { CarsData, dataCars, leads, statuses } from './mockData/exampleData';
@@ -71,7 +71,7 @@ export const Default = () => {
     const [value, setValue] = useState<Value>([{ label: 'Azure', id: '#F0FFFF' }]);
     return (
       <div style={{ width: '120px' }}>
-        <Dropdown
+        <Select
           key={props.id}
           value={value}
           onChange={(params) => setValue(params.value)}
@@ -83,7 +83,7 @@ export const Default = () => {
               }),
             },
           }}
-        ></Dropdown>
+        ></Select>
       </div>
     );
   };
@@ -179,7 +179,7 @@ export const Filter = () => {
   };
   const brandFilter = (options) => {
     return (
-      <Dropdown
+      <Select
         placeholder="Select a Brand"
         value={selectedBrand}
         options={carBrands}
@@ -310,7 +310,7 @@ export const MultipleFilters = () => {
     }
   };
   const statusFilter = (
-    <Dropdown
+    <Select
       placeholder="Select a Status"
       value={selectedStatus}
       options={statuses}

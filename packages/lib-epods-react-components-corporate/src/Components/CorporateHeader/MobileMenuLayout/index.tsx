@@ -15,7 +15,7 @@ export function MobileMenuLayout({ isOpen, view, onClose, onHome, content, child
   const menuRef = useRef<HTMLDivElement>(null);
 
   const childArray = React.Children.toArray(children) as (ReactElement & { name: string })[];
-  const headerSectionItems = childArray.find((child) => (child.type as any).name === 'MobileHeaderSectionItems');
+  const headerSectionItems = childArray.find((child) => (child.type as any).displayName === 'MobileHeaderSectionItems');
 
   const activeContainer = content?.[view]?.();
 

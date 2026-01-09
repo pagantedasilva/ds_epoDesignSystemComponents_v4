@@ -1,4 +1,4 @@
-import { ChangeEvent, ReactNode, FocusEvent } from 'react';
+import { ReactNode, FocusEvent } from 'react';
 
 import { ButtonProps } from 'baseui/button';
 import { ButtonOverrides } from 'baseui/button';
@@ -78,9 +78,14 @@ export interface ISharedOwnProps {
    */
   ignoreBoundary?: boolean;
   /**
-   * Arial label for file number input
+   * @deprecated (Will be removed in upcoming versions, use ariaLabel prop instead)
+   * Aria label for file number input
    */
   arialLabel?: string;
+  /**
+   * Aria label for file number input
+   */
+  ariaLabel?: string;
   /**
    * Tooltip for action button
    */
@@ -131,6 +136,21 @@ export interface ISharedOwnProps {
    *
    */
   isErrorDisplayedAsOverlay?: boolean;
+  /**
+   * Defines the controlled Input value.
+   * Used only when `preserveInputOnBlur` prop is true.
+   */
+  value?: string;
+  /**
+   * Defines the controlled Input onChange handler.
+   * Used only when `preserveInputOnBlur` prop is true.
+   */
+  onChange?: (value: string) => void;
+  /**
+   * Wether the input is preserved on blur
+   * @default false
+   */
+  preserveInputOnBlur?: boolean;
 }
 
 export type TContextMenuItems = {
@@ -144,7 +164,7 @@ export type TContextMenuItems = {
 type ISharedExternalProps = Omit<ButtonProps, 'shape'>; // External libraries props shared between smart and dummy
 
 type ISharedProps = ISharedOwnProps &
-  Omit<Omit<Omit<Omit<React.ComponentPropsWithRef<'button'>, 'onFocus'>, 'onBlur'>, 'key'>, 'translate'>;
+  Omit<React.ComponentPropsWithRef<'button'>, 'onFocus' | 'onBlur' | 'key' | 'translate' | 'onChange'>;
 
 /**
  * ---------------------------------

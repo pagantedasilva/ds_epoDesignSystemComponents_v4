@@ -1,5 +1,5 @@
 import React, { SyntheticEvent } from 'react';
-import { CheckboxItem, FilterProps, MultiLevelFilterProps } from './types';
+import { CheckboxItem, FilterProps, MultiLevelFilterProps, RadioItem, TranslationKeys } from './types';
 import { Popover } from '@epo/epods-react-components/lib/Components/Popover';
 import { Button } from '../Button';
 import { List } from '@epo/epods-react-components/lib/Components/List';
@@ -8,6 +8,8 @@ import { useStyletron } from 'styletron-react';
 import { listOverrides, popoverOverrides } from './overrides';
 import { popoverContentActionButtonStyles, popoverContentWrapperStyles } from './styles';
 import { Badge } from '../Badge';
+import { defaultTranslations } from './i18n';
+import { mergeOverrides } from 'baseui';
 
 const PopoverContent = ({
   items,
@@ -21,7 +23,11 @@ const PopoverContent = ({
   listRef,
   actionButtonsOverrides,
   children,
-}: FilterProps & Pick<MultiLevelFilterProps, 'parentCheckboxHandler'>) => {
+  t,
+  overrides,
+  checkboxOverrides,
+}: Omit<FilterProps, 'customTranslations' | 'locale'> &
+  Pick<MultiLevelFilterProps, 'parentCheckboxHandler'> & { t: TranslationKeys }) => {
   const [css] = useStyletron();
   const [lastKeyPressed, setLastKeyPressed] = React.useState<string | null>(null);
 
@@ -39,14 +45,14 @@ const PopoverContent = ({
           onClick={(e: SyntheticEvent) => onResetFilter?.(e)}
           disabled={disableActionButtons?.resetButton}
         >
-          Reset Filter
+          {t.resetFilter}
         </Button>
         <Button
           size="small"
           onClick={(e: SyntheticEvent) => onSaveFilter?.(e)}
           disabled={disableActionButtons?.saveButton}
         >
-          Save
+          {t.save}
         </Button>
       </div>
     );
@@ -63,7 +69,7 @@ const PopoverContent = ({
           })}
           href="javascript:void(0)"
         >
-          Select all
+          {t.selectAll}
         </Link>
       )}
       <div>
@@ -72,7 +78,17 @@ const PopoverContent = ({
           items={items}
           hideFocusRing
           multiselect={type === 'multi-level'}
-          overrides={listOverrides({ onItemSelect, type, parentCheckboxHandler, lastKeyPressed, setLastKeyPressed })}
+          overrides={mergeOverrides(
+            listOverrides({
+              onItemSelect,
+              type,
+              parentCheckboxHandler,
+              lastKeyPressed,
+              setLastKeyPressed,
+              checkboxOverrides,
+            }),
+            overrides
+          )}
           onItemSelect={(item) => {
             item.event.stopPropagation();
 
@@ -89,9 +105,14 @@ const PopoverContent = ({
 };
 
 export const View = React.forwardRef((props: FilterProps, ref) => {
-  const { items, type, children, popoverProps, ...rest } = props;
+  const { items, type, children, popoverProps, locale = 'en', customTranslations, ...rest } = props;
 
   const [isOpen, setIsOpen] = React.useState(false);
+
+  const t: TranslationKeys = {
+    ...defaultTranslations,
+    ...customTranslations,
+  }[locale];
 
   const selectedItems =
     type === 'multi-level'
@@ -106,7 +127,7 @@ export const View = React.forwardRef((props: FilterProps, ref) => {
 
           return acc;
         }, 0)
-      : 0;
+      : (items as RadioItem[]).some((item) => item.checked) && 1;
 
   return (
     <Popover
@@ -121,17 +142,21 @@ export const View = React.forwardRef((props: FilterProps, ref) => {
       showArrow={false}
       overrides={popoverOverrides}
       content={
-        <PopoverContent items={items} type={type} {...rest}>
+        <PopoverContent items={items} type={type} t={t} {...rest}>
           {children}
         </PopoverContent>
       }
       {...popoverProps}
     >
-      <Button theme="tertiary" iconAfter={`keyboard_arrow_${isOpen ? 'up' : 'down'}`}>
+      <Button
+        theme="tertiary"
+        iconAfter={`keyboard_arrow_${isOpen ? 'up' : 'down'}`}
+        overrides={{ EndEnhancer: { style: { marginLeft: 'var(--epods--space-inset-xxs)' } } }}
+      >
         <div className="d-flex align-items-center">
-          Filter
-          {!!selectedItems && type === 'multi-level' && (
-            <Badge theme="blue" className="ml-s ">
+          {t.filter}
+          {!!selectedItems && (
+            <Badge theme="blue" className="ml-xs2">
               {selectedItems}
             </Badge>
           )}

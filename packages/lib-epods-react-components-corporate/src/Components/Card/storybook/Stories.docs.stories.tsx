@@ -1,7 +1,7 @@
 import React from 'react';
 import { Card } from '..';
 import { useStyletron } from '../../../Themes';
-import { CardLabel } from '../../CardLabel';
+import { CategoryLabel } from '../../CategoryLabel';
 
 export default {
   title: 'Information/Card/Variants',
@@ -39,9 +39,7 @@ export const _Stories = () => {
         height: 'var(--epods-contentcard-overlay-height)',
       })}
     >
-      <CardLabel position="left" className="mt-m position-absolute">
-        Stories
-      </CardLabel>
+      <CategoryLabel className="mt-m position-absolute">Stories</CategoryLabel>
       <div
         className={
           'text-inverted px-m2 py-xl w-100 h-100 d-flex flex-column align-items-center justify-content-center text-center ' +

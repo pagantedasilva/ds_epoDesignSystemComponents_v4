@@ -1,0 +1,81 @@
+import { Primary } from '@storybook/addon-docs';
+import React, { useState } from 'react';
+import { Select } from '..';
+import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
+import { FormControl } from '../../Form-control';
+import { ISmartProps, Value } from '../types';
+
+export default {
+  title: 'Forms/Select/Patterns/End Enhancer Label Info',
+  component: Select,
+  parameters: {
+    docs: {
+      page: () => (
+        <div className="docstable">
+          <style>{playgroundStyles}</style>
+          <Primary />
+        </div>
+      ),
+    },
+  },
+};
+
+export const EndEnhancerLabelInfo = (args: ISmartProps) => {
+  const [value, setValue] = useState<Value>([{ label: 'Azure', id: '#F0FFFF' }]);
+
+  return (
+    <div style={{ width: '350px', height: '260px' }}>
+      <FormControl
+        caption="Optional help text"
+        label={
+          <>
+            Select example <span className="regular">(optional)</span>
+          </>
+        }
+      >
+        <Select
+          options={[
+            {
+              label: 'Aqua',
+              id: '#00FFFF',
+              after: (
+                <span
+                  className="text-muted d-inline-block text-right text-regular"
+                  style={{ width: 'fit-content', whiteSpace: 'nowrap' }}
+                >
+                  Ctrl + h
+                </span>
+              ),
+            },
+            {
+              label: 'Aquamarine Aquamarine Aquamarine Aquamarine',
+              id: '#7FFFD4',
+              after: (
+                <span
+                  className="text-muted d-inline-block text-right text-regular"
+                  style={{ width: 'fit-content', whiteSpace: 'nowrap' }}
+                >
+                  Ctrl + a
+                </span>
+              ),
+            },
+            {
+              label: 'Azure',
+              id: '#F0FFFF',
+            },
+            {
+              label: 'Beige',
+              id: '#F5F5DC',
+            },
+          ]}
+          labelKey="label"
+          valueKey="id"
+          searchable={false}
+          clearable={false}
+          value={value}
+          onChange={(params) => setValue(params.value)}
+        />
+      </FormControl>
+    </div>
+  );
+};

@@ -1,27 +1,24 @@
 import React from 'react';
-
-import { MIcon } from '@epo/epods-react-components/lib/Components/Icon';
-import { rootStyles } from './styles';
+import { Button } from '../Button';
+import { rootStyles, visibilityButtonStyles } from './styles';
 import { InputProps } from './types';
+import { InputOverrides } from './types';
+import { VisibilityIcon } from './VisibilityIcon';
+import { ButtonProps } from '../Button/types';
 
-export const overrides = (props: InputProps) => {
-  const { error, positive, disableFocusRing } = props;
-
-  const visibilityIcon: (visibility: boolean) => JSX.Element = (visibility) => {
-    return (
-      <MIcon
-        icon={`visibility${visibility ? '' : '_off'}`}
-        size="var(--epods--icon-small)"
-        color="var(--epods--color-text-button-tertiary-disabled)"
-      ></MIcon>
-    );
-  };
+export const overrides = (props: InputProps): InputOverrides => {
+  const { error, positive, disableFocusRing, disabled } = props;
 
   return {
     Root: {
-      style: ({ $disabled, $isFocused }) => {
-        return { ...rootStyles({ $disabled, $isFocused, error, positive, disableFocusRing }) };
-      },
+      style: ({ $disabled, $isFocused }) =>
+        rootStyles({
+          $disabled,
+          $isFocused,
+          error,
+          positive,
+          disableFocusRing,
+        }),
     },
     Input: {
       style: ({ $disabled }) => ({
@@ -31,11 +28,42 @@ export const overrides = (props: InputProps) => {
         },
       }),
     },
+    MaskToggleButton: {
+      component: (args: ButtonProps) => {
+        return (
+          <div
+            className="d-flex align-items-center"
+            style={{ marginRight: 'var(--epods--input-visibility-button-right-margin)' }}
+          >
+            <Button
+              {...args}
+              theme="minimal"
+              disabled={disabled}
+              aria-label="Show password"
+              title={undefined}
+              focusInset
+              overrides={{
+                BaseButton: {
+                  style: visibilityButtonStyles,
+                },
+              }}
+            />
+          </div>
+        );
+      },
+    },
     MaskToggleShowIcon: {
-      component: () => visibilityIcon(true),
+      component: () => <VisibilityIcon visible={true} disabled={disabled} />,
     },
     MaskToggleHideIcon: {
-      component: () => visibilityIcon(false),
+      component: () => <VisibilityIcon visible={false} disabled={disabled} />,
+    },
+    EndEnhancer: {
+      style: () => {
+        if (props.positive) {
+          return { display: 'var(--epods--input-success-icon-display)' };
+        }
+      },
     },
   };
 };

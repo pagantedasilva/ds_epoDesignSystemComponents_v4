@@ -14,13 +14,14 @@ export const SubItemLabel = ({
   parentCheckboxHandler,
   lastKeyPressed,
   setLastKeyPressed,
+  checkboxOverrides: customCheckboxOverrides,
 }: {
   item: CheckboxItem;
   onItemSelect: ((item: any) => void) | undefined;
   isHighlighted: boolean;
   lastKeyPressed: string | null;
   setLastKeyPressed: React.Dispatch<React.SetStateAction<string | null>>;
-} & Pick<MultiLevelFilterProps, 'parentCheckboxHandler'>) => {
+} & Pick<MultiLevelFilterProps, 'parentCheckboxHandler' | 'checkboxOverrides'>) => {
   const [subItemsOpen, setSubItemsOpen] = React.useState<boolean>(false);
   const [currentTarget, setCurrentTarget] = React.useState<'subItem' | 'label' | null>();
   const [css] = useStyletron();
@@ -28,9 +29,13 @@ export const SubItemLabel = ({
 
   const selectedSubItems = subItems.filter((item) => item.checked).length;
   const isIndeterminate = selectedSubItems !== subItems.length && selectedSubItems > 0;
-  const isChecked = !isIndeterminate && checked && selectedSubItems > 0;
+  const isChecked = !isIndeterminate && selectedSubItems === subItems.length;
+
   const subItemsRef = React.useRef<HTMLDivElement | null>(null);
   const wrapperRef = React.useRef<HTMLDivElement | null>(null);
+
+  const _checkboxOverrides =
+    typeof customCheckboxOverrides === 'object' ? customCheckboxOverrides : customCheckboxOverrides?.(item);
 
   const focusMainParent = (key?: string) => {
     const listElement = wrapperRef.current?.parentNode;
@@ -160,6 +165,7 @@ export const SubItemLabel = ({
               },
             },
           }}
+          customOverrides={_checkboxOverrides}
         >
           {label}
         </Checkbox>
@@ -203,7 +209,12 @@ export const SubItemLabel = ({
                 className={css(checkboxItemStyles(true))}
                 onFocus={(e) => (e.target.querySelector("[tabindex='0']") as HTMLInputElement)?.focus()}
               >
-                <Checkbox checked={checked} onChange={handleCheckbox} overrides={checkboxOverrides(handleCheckbox)}>
+                <Checkbox
+                  checked={checked}
+                  onChange={handleCheckbox}
+                  overrides={checkboxOverrides(handleCheckbox)}
+                  customOverrides={_checkboxOverrides}
+                >
                   {label}
                 </Checkbox>
               </div>

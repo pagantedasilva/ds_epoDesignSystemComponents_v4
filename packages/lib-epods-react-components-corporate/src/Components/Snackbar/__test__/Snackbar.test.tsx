@@ -5,13 +5,13 @@ import React from 'react';
 import { Snackbar } from '..';
 import { wrappedWithTheme } from '../../../Utilities/test/test-utils';
 
-const text = 'Feedback component body text prop text';
-const title = 'Feedback component body title prop text';
+const text = 'Snackbar component body text prop text';
+const title = 'Snackbar component body title prop text';
 const link = { text: 'Open page', url: 'http://www.test.com' };
 
-describe('Feedback component', () => {
-  const FeedbackWithThemeDefault = wrappedWithTheme(
-    <Snackbar text={text} title={title} link={link} kind="info" data-testid="epo-feedback" />
+describe('Snackbar component', () => {
+  const SnackbarWithThemeDefault = wrappedWithTheme(
+    <Snackbar text={text} title={title} displayTitleOnTooltip={false} link={link} data-testid="epo-feedback" />
   );
 
   afterEach(cleanup);
@@ -19,60 +19,39 @@ describe('Feedback component', () => {
   expect.extend(toHaveNoViolations);
 
   test('has no a11y errors', async () => {
-    const { container } = render(<FeedbackWithThemeDefault />);
+    const { container } = render(<SnackbarWithThemeDefault />);
     const results = await axe(container);
     expect(results).toHaveNoViolations();
   });
 
   test('is rendered', () => {
-    render(<FeedbackWithThemeDefault />);
+    render(<SnackbarWithThemeDefault />);
     expect(screen.getByText(text)).toBeInTheDocument();
     expect(screen.getByText(title)).toBeInTheDocument();
     expect(screen.getByText(link.text)).toBeInTheDocument();
   });
 
-  test('is kind of info', () => {
-    const FeedbackWithTheme = wrappedWithTheme(
-      <Snackbar text="Feedback message" kind="info" data-testid="epo-feedback" />
+  test('does not render title in DOM when displayTitleOnTooltip is true', () => {
+    const SnackbarWithTooltipTitle = wrappedWithTheme(
+      <Snackbar text={text} title={title} displayTitleOnTooltip={true} link={link} data-testid="epo-feedback" />
     );
-    render(<FeedbackWithTheme />);
-    expect(screen.getByText('Information:')).toBeInTheDocument();
-  });
 
-  test('is kind of positive', () => {
-    const FeedbackWithTheme = wrappedWithTheme(
-      <Snackbar text="Feedback message" kind="positive" data-testid="epo-feedback" />
-    );
-    render(<FeedbackWithTheme />);
-    expect(screen.getByText('Success:')).toBeInTheDocument();
-  });
+    render(<SnackbarWithTooltipTitle />);
 
-  test('is kind of warning', () => {
-    const FeedbackWithTheme = wrappedWithTheme(
-      <Snackbar text="Feedback message" kind="warning" data-testid="epo-feedback" />
-    );
-    render(<FeedbackWithTheme />);
-    expect(screen.getByText('Warning:')).toBeInTheDocument();
-  });
+    expect(screen.getByText(text)).toBeInTheDocument();
 
-  test('is kind of negative', () => {
-    const FeedbackWithTheme = wrappedWithTheme(
-      <Snackbar text="Feedback message" kind="negative" data-testid="epo-feedback" />
-    );
-    render(<FeedbackWithTheme />);
-    expect(screen.getByText('Error:')).toBeInTheDocument();
+    expect(screen.queryByText(title)).not.toBeInTheDocument();
   });
 
   test('is autohide', async () => {
-    const FeedbackWithTheme = wrappedWithTheme(
+    const SnackbarWithTheme = wrappedWithTheme(
       <Snackbar
         text="Here is a clear explanation of the message props: autohide duration = 100"
         autoHideDuration={100}
-        kind="info"
         data-testid="epo-feedback"
       />
     );
-    render(<FeedbackWithTheme />);
+    render(<SnackbarWithTheme />);
 
     expect(
       screen.getByText('Here is a clear explanation of the message props: autohide duration = 100')

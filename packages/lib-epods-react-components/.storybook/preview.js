@@ -17,6 +17,7 @@ import '../src/Themes/CssFramework/grid/sass/main.scss'; //layout
 
 import '../src/Themes/CssFramework/fontface-epoicons/sass/_epoiconsv3_ttf.scss';
 import '../src/Themes/CssFramework/iconography/sass/_epoiconsv3_storybook.scss';
+import '../src/Themes/CssFramework/iconography/sass/_epoiconsv3.scss';
 
 import '../src/Themes/CssFramework/reset/sass/main.scss'; // reset + reboot (new one)
 import '../src/Themes/CssFramework/sizing/sass/main.scss'; // root

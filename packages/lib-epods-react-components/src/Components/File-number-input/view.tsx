@@ -1,5 +1,5 @@
 import React, { FocusEvent, useEffect, useImperativeHandle, useRef, useState } from 'react';
-
+import { useSetInputValue } from '../../Utilities/hooks/useSetInputValue';
 import { PLACEMENT } from 'baseui/popover';
 const Highlighter = require('react-highlight-words');
 
@@ -44,6 +44,8 @@ import FileNumberInputContextMenu from './Components/FileNumberInputContextMenu'
  * Elements are bold depending on the input match. No bold is applied if the input is empty
  * Added 09.01.2025
  *  - Fill the input with previous submitted (click on Open, enter on item) value when types a value that doesn't match and clicks outside
+ * Added 17.09.25
+ *  - Add value property within onChange and preserveInputOnBlur support to FileNumberInput
  */
 
 export const View = React.forwardRef((props: IDummyProps, ref: any) => {
@@ -66,6 +68,7 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
     buttonProps,
     type = 'button',
     arialLabel = 'Enter number',
+    ariaLabel = 'Enter number',
     actionButtonTooltip = 'Open',
     headerList,
     enableContextMenu = false,
@@ -77,6 +80,9 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
     defaultValue,
     isErrorRightAligned = false,
     isErrorDisplayedAsOverlay = true,
+    value,
+    onChange,
+    preserveInputOnBlur = false,
     ...rest
   } = props;
   const [css]: any = useStyletron();
@@ -85,7 +91,6 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
   const [isListOpen, setIsListOpen] = useState(false);
   // TODO: Revisit the logic here
   const [isInputFocused] = useState(false);
-  const [inputValue, setInputValue] = useState(defaultValue);
   /**
    * Necessary for bold string
    * Request: Don't bold while arrow down/up is pressed
@@ -105,7 +110,6 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
    * 	- on click outisde is clicked
    * 	- Esc key is done
    */
-  const [previousValue, setPreviousValue] = useState('');
   const [isContextMenuButtonDisabled, setIsContextMenuButtonDisabled] = useState(!!errorMessage);
   /**
    * Used to avoid useEffect and to restore the list once the dossier is loaded
@@ -118,13 +122,24 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 
   const [isError, setIsError] = useState(!!errorMessage);
   const [previousErrorMessage, setPreviousErrorMessage] = useState(errorMessage || '');
-  const [previousDefaultValue, setPreviousDefaultValue] = useState(defaultValue);
 
   const [isFilteringOn, setIsFilteringOn] = useState(false);
   /**
    * Used to enable the border of the input or button. Button hover must enable input hover and vice-versa
    */
   const [isHoverActive, setIsHoverActive] = useState(false);
+
+  const {
+    displayValue: inputValue = '',
+    updateInputValue,
+    commitPreviousValue,
+    previousValue,
+  } = useSetInputValue({
+    value,
+    defaultValue,
+    onChange,
+    preserveInputOnBlur,
+  });
 
   const spanRef = useRef<any>(null);
   const inputRef = useRef<HTMLInputElement>(null);
@@ -156,16 +171,6 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
     setFilteredDossiers(initialDossiers);
     setPreviousDossiers(initialDossiers);
   }
-
-  if (defaultValue !== previousDefaultValue) {
-    setPreviousDefaultValue(defaultValue);
-    setInputValue(defaultValue);
-  }
-
-  const updateInputValue = (value) => {
-    setInputValue(value);
-  };
-
   /**
    * Used for updating the value from parent component
    * (e.g. loading backend call is done and input has to be reset)
@@ -249,13 +254,13 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
       /**
        * Keep the previous value for onClickOutside
        */
-      setPreviousValue(inputValue);
+      commitPreviousValue(inputValue);
     }
   };
 
   const onClosePopoverList = () => {
     setIsListOpen(false);
-    setInputValue(previousValue);
+    updateInputValue(previousValue);
     setFilteredDossiers(initialDossiers);
     setTypedString('');
     if (onListClose) {
@@ -366,8 +371,8 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
                  */
                 if (target) {
                   if (target.matches('li')) {
-                    setInputValue(target.innerText);
-                    setPreviousValue(target.innerText);
+                    updateInputValue(target.innerText);
+                    commitPreviousValue(target.innerText);
                     setIsListOpen(false);
                     setIsContextMenuButtonDisabled(false);
                     if (onItemSelect) {
@@ -395,8 +400,8 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
                     if (parentLI) {
                       const selectedItem = parentLI?.getAttribute('data-item') as string;
 
-                      setInputValue(selectedItem);
-                      setPreviousValue(selectedItem);
+                      updateInputValue(selectedItem);
+                      commitPreviousValue(selectedItem);
                       setIsListOpen(false);
                       setIsContextMenuButtonDisabled(false);
                       if (onItemSelect) {
@@ -481,8 +486,8 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
             onKeyDown={(event: React.KeyboardEvent<HTMLDivElement>) => {
               if (isEnterPressed(event)) {
                 if (isListOpen) {
-                  setInputValue(filteredDossiers[highlightedIndex]);
-                  setPreviousValue(filteredDossiers[highlightedIndex]);
+                  updateInputValue(filteredDossiers[highlightedIndex]);
+                  commitPreviousValue(filteredDossiers[highlightedIndex]);
                   setFilteredDossiers(initialDossiers);
                   setIsContextMenuButtonDisabled(false);
                   setIsListOpen(false);
@@ -492,7 +497,7 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
                    * There is no match in the list
                    */
                   if (inputValue) {
-                    setPreviousValue(inputValue);
+                    commitPreviousValue(inputValue);
                     onInputEnterKeyDownEvent();
                   }
                 }
@@ -522,7 +527,7 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 
                 if (newIndex >= 0 && newIndex < filteredDossiers.length) {
                   setHighlightedIndex(newIndex);
-                  setInputValue(filteredDossiers[newIndex]);
+                  updateInputValue(filteredDossiers[newIndex]);
 
                   /**
                    * Scroll when the list is long
@@ -553,7 +558,7 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
               error={isError}
               style={{ pointerEvents: 'all' }}
               placeholder={inputPlaceholder}
-              aria-label={arialLabel}
+              aria-label={ariaLabel || arialLabel}
               disableFocusRing
               onMouseEnter={() => {
                 setIsHoverActive(true);
@@ -618,7 +623,7 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
                 openListAndHighlightTheItem();
                 filterData(value);
                 setNoOfTyping(noOfTyping + 1);
-                setInputValue(value.toUpperCase());
+                updateInputValue(value.toUpperCase());
                 setTypedString(value.toUpperCase());
               }}
             />
@@ -659,7 +664,7 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
                       /**
                        * Keep the previous value for onClickOutside
                        */
-                      setPreviousValue(inputValue);
+                      commitPreviousValue(inputValue);
                     }
                   }}
                   size={size}

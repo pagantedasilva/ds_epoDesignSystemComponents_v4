@@ -4,7 +4,7 @@ import { useStyletron } from '../../../Themes';
 import { DataTable } from '..';
 import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
 import { Primary } from '@storybook/addon-docs';
-import { Dropdown } from '../../Dropdown';
+import { Select } from '../../Select';
 import { Container } from '../../../Lib/Container';
 
 export default {
@@ -74,7 +74,7 @@ export const ResizeDetector = () => {
     <div className={'p-m'}>
       <div className={'border-bottom border-light'}>
         <div className={'p-s ml-auto ' + css({ width: '42px' })}>
-          <Dropdown
+          <Select
             size="compact"
             icon="search"
             preset="multi"

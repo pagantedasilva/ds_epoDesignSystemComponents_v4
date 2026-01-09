@@ -47,7 +47,7 @@ export const ELIS = () => {
                     marginRight: '10px',
                     fontWeight: '400',
                     fontSize: '20px',
-                    color: '#cccccc',
+                    color: 'var(--epods--breadcrumbs-separator-color)',
                   }}
                 ></MIcon>
               );

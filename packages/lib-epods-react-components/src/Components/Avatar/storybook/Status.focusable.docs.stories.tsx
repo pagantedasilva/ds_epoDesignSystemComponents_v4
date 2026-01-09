@@ -25,7 +25,7 @@ export const Focusable = () => {
       theme="minimal"
       onClick={() => console.log('Avatar - click event triggered')}
       ellipsis
-      className={`d-inline-flex align-items-center p-0 m-s`}
+      className={`d-inline-flex align-items-center p-0 m-s bg-transparent text-primary`}
     >
       <Avatar name={'Florinel Maierean'}></Avatar>
       <span className="ml-s">{'Florinel Maierean'}</span>

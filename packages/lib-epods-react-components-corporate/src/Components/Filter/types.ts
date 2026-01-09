@@ -3,6 +3,7 @@ import { ListProps } from '@epo/epods-react-components/lib/Components/List';
 import { PopoverProps } from '@epo/epods-react-components/lib/Components/Popover';
 import React, { SyntheticEvent } from 'react';
 import { StyleObject } from 'styletron-react';
+import { CheckboxOverrides } from 'baseui/checkbox';
 
 interface ActionButtonsOverrides {
   /**
@@ -33,6 +34,33 @@ interface DisabledActionButtons {
    */
   resetButton?: boolean;
 }
+
+export interface TranslationKeys {
+  /**
+   * Translation for the `Reset Filter` button.
+   */
+  resetFilter: string;
+  /**
+   * Translation for the `Save` button.
+   */
+  save: string;
+  /**
+   * Translation for the `Select all` button.
+   */
+  selectAll: string;
+  /**
+   * Translation for the `Filter` count text.
+   */
+  filter: string;
+}
+
+export interface Translations {
+  /**
+   * Locale key that contains the translations.
+   */
+  [key: string]: TranslationKeys;
+}
+
 export interface CheckboxItem extends GenericItem {
   /**
    * Optional array of nested selectable items
@@ -88,6 +116,21 @@ export interface FilterBaseProps extends Omit<ListProps, 'items'> {
    * Custom content to be rendered just below the selection group.
    */
   children?: React.ReactNode;
+  /**
+   * The locale code used to determine which language translations to display.
+   *
+   * @default 'en'
+   */
+  locale?: string;
+  /**
+   * An object containing custom translation strings.
+   * These will override or extend the default translation set for the selected locale.
+   */
+  customTranslations?: Translations;
+  /**
+   * Custom overrides for the checkbox item.
+   */
+  checkboxOverrides?: ((item: CheckboxItem) => CheckboxOverrides) | CheckboxOverrides;
 }
 
 export interface RadioFilterProps extends FilterBaseProps {

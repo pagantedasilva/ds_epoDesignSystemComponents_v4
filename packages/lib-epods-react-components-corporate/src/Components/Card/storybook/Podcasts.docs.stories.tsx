@@ -3,7 +3,7 @@ import { Implode } from '@epo/epods-react-components/lib/Components/Implode';
 import { ThumbUp } from '@epo/epods-svg-icons/lib/Icons/ThumbUp';
 import React from 'react';
 import { Card, CardImage } from '..';
-import { CardLabel } from '../../CardLabel';
+import { CategoryLabel } from '../../CategoryLabel';
 
 export default {
   title: 'Information/Card/Variants',
@@ -15,7 +15,7 @@ export const _Podcasts = () => {
     <Card shadow={false}>
       <CardImage url="https://picsum.photos/600/300">
         <div className="pt-m">
-          <CardLabel>Podcasts</CardLabel>
+          <CategoryLabel>Podcasts</CategoryLabel>
         </div>
       </CardImage>
       <div className="mt-m d-flex flex-column gap-xs">

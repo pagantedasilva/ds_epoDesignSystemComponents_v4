@@ -3,7 +3,7 @@ import { Implode } from '@epo/epods-react-components/lib/Components/Implode';
 import { LocationOn } from '@epo/epods-svg-icons/lib/Icons/LocationOn';
 import React from 'react';
 import { Card, CardImage } from '..';
-import { CardLabel } from '../../CardLabel';
+import { CategoryLabel } from '../../CategoryLabel';
 
 export default {
   title: 'Information/Card/Variants',
@@ -15,7 +15,7 @@ export const JobVacancies = () => {
     <Card shadow={false}>
       <CardImage noImage>
         <div className="pt-m">
-          <CardLabel>Job vacancies</CardLabel>
+          <CategoryLabel>Job vacancies</CategoryLabel>
         </div>
       </CardImage>
       <div className="mt-s d-flex flex-column gap-s">

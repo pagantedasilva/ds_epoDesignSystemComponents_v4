@@ -10,7 +10,7 @@ export interface ISharedOwnProps {}
 
 export type TIconSource = 'SVG' | 'ICON';
 
-type TLinkTarget = 'self' | 'blank';
+export type TLinkTarget = 'self' | 'blank';
 
 export interface ProjectData {
   /**

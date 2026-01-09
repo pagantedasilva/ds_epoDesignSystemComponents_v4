@@ -4,7 +4,7 @@ import { ThumbUp } from '@epo/epods-svg-icons/lib/Icons/ThumbUp';
 import React from 'react';
 import { DashboardCardCarousel } from '..';
 import { Card, CardImage } from '../../Card';
-import { CardLabel } from '../../CardLabel';
+import { CategoryLabel } from '../../CategoryLabel';
 import { DashboardCardStandardProps } from '../types';
 
 export default {
@@ -33,7 +33,7 @@ const storyCard = (likes: number) => {
     <Card key={`storybook-dashboard-card-${likes}`} border="none" shadow={false}>
       <CardImage url="https://picsum.photos/600/300">
         <div className="pt-m">
-          <CardLabel>News</CardLabel>
+          <CategoryLabel>News</CategoryLabel>
         </div>
       </CardImage>
       <div className="mt-m mx-n-m1 d-flex flex-column gap-xs">

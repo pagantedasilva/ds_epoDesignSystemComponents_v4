@@ -13,6 +13,27 @@ import { MIcon } from '..';
 export default {
   title: 'Basics/Iconography/Icons',
   component: Verified,
+  argTypes: {
+    size: {
+      description: 'Defines the size of the icon',
+      control: {
+        type: 'select',
+        options: ['x-small', 'small', 'medium', 'large', 'x-large'],
+      },
+      type: {
+        required: false,
+      },
+      table: {
+        category: 'Appearance',
+        type: {
+          summary: "'x-small' | 'small' | 'medium' | 'large' | 'x-large' | String",
+        },
+        defaultValue: {
+          summary: 'medium',
+        },
+      },
+    },
+  },
   parameters: {
     docs: {
       page: () => (
@@ -25,7 +46,7 @@ export default {
   },
 };
 
-export const Example = () => {
+export const Example = ({ size = 'medium' }) => {
   const [items, setItems] = useState<any>([]);
   const [_, setSelectedRows] = useState(null);
   const [globalFilter, setGlobalFilter] = useState<any>(null);
@@ -65,7 +86,7 @@ export const Example = () => {
   };
 
   const tagBodyTemplate = (value) => {
-    return value.data.tag;
+    return value.data.tag(size);
   };
 
   const ligatureBodyTemplate = (value) => {
@@ -78,14 +99,14 @@ export const Example = () => {
 
   const iconBodyV2Template = (value) => {
     const ligature = value.data.ligature.split(',')?.[0];
-    return <MIcon icon={ligature} size="medium" />;
+    return <MIcon icon={ligature} size={size} />;
   };
 
   const iconBodyV3Template = (value) => {
     const ligature = value.data.ligature.split(',')?.[0];
     return (
       <span className="set-v3">
-        <MIcon icon={ligature} size="medium" />
+        <MIcon icon={ligature} size={size} />
       </span>
     );
   };

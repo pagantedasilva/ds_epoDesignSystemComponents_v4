@@ -37,20 +37,23 @@ describe('Filter component', () => {
     expect(screen.getByText('Filter')).toBeInTheDocument();
   });
 
-  test('shows selected items badge for multi-level type', () => {
-    const FilterWithBadge = wrappedWithTheme(
-      <Filter
-        items={[
-          { id: '1', label: 'Item 1', checked: true },
-          { id: '2', label: 'Item 2', checked: false },
-        ]}
-        type="multi-level"
-      />
-    );
+  (['multi-level', 'radio'] as const).forEach((type) => {
+    test(`shows selected items badge for ${type} type`, () => {
+      const FilterWithBadge = wrappedWithTheme(
+        <Filter
+          items={[
+            { id: '1', label: 'Item 1', checked: true },
+            { id: '2', label: 'Item 2', checked: type === 'multi-level' ? true : false },
+            { id: '3', label: 'Item 3', checked: false },
+          ]}
+          type={type}
+        />
+      );
 
-    const { container } = render(<FilterWithBadge />);
-    expect(container.querySelector(`[data-epo="epo-badge-${version}"]`)).toBeInTheDocument();
-    expect(screen.getByText('1')).toBeInTheDocument();
+      const { container } = render(<FilterWithBadge />);
+      expect(container.querySelector(`[data-epo="epo-badge-${version}"]`)).toBeInTheDocument();
+      expect(screen.getByText(type === 'multi-level' ? '2' : '1')).toBeInTheDocument();
+    });
   });
 
   test('renders date picker items when provided', () => {

@@ -48,7 +48,7 @@ const CorporateHeaderWithProvider = React.forwardRef(
         ref={internalRef}
       >
         <div className={css(rootWrapperStyles)}></div>
-        <div className={css({ display: 'flex', width: '100%', justifyContent: 'center' })}>
+        <div className="d-flex w-100 justify-content-center">
           <div
             className={css({
               ...rootInnerStyles,

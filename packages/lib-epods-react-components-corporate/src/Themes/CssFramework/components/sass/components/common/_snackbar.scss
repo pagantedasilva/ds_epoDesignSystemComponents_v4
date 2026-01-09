@@ -4,9 +4,15 @@
   --epods--feedback-height: 38px;
   --epods--feedback-body-padding-topBottom: var(--epods--space-inset-s);
   --epods--feedback-body-padding-rightLeft: var(--epods--space-inset-s2);
-  --epods--feedback-title-margin: var(--epods--space-inset-xs2);
-  --epods--feedback-link-padding-left: var(--epods--space-inset-l);
-  --epods--feedback-link-padding-right: var(--epods--space-inset-s2);
+  --epods--feedback-body-max-width: 792px;
+  --epods--feedback-body-align-items: end;
+  --epods--feedback-body-gap: var(--epods--space-inset-s);
+  --epods--feedback-inner-container-gap: var(--epods--space-inset-xs2);
+  --epods--feedback-icon-margin-right: var(--epods--space-inset-xxs);
+  --epods--feedback-title-margin: var(--epods--space-inset-xxs);
+  --epods--feedback-title-margin-bottom: undefined;
+  --epods--feedback-link-padding-left: var(--epods--space-inset-xs2);
+  --epods--feedback-link-padding-right: undefined;
   --epods--feedback-text-line-height: var(--epods--line-height-p);
   --epods--feedback-text-font-size: var(--epods--font-size-c5s);
   --epods--feedback-static-text-line-height: 24px;
@@ -30,7 +36,14 @@
 
   --epods--feedback-icon-size: 24px;
 
-  --epods--feedback-title-diaplay-mode: block;
+  --epods--feedback-title-diaplay-mode: undefined;
+
+  @media screen and (max-width: $tablet-portrait-md) {
+    --epods--feedback-title-diaplay-mode: block;
+    --epods--feedback-title-margin: undefined;
+    --epods--feedback-title-margin-bottom: var(--epods--space-inset-xxs);
+  }
+
   --epods--feedback-align-items: start;
 
   --epods--feddback-border-radius: 4px;

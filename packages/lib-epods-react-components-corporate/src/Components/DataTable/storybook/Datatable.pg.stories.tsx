@@ -3,11 +3,11 @@ import React, { createRef, useEffect, useRef, useState } from 'react';
 import { DataTable } from '..';
 import { playgroundStyles } from '../../../../../lib-epods-react-components/src/Utilities/utils/Storybook/Customs';
 import { Badge } from '../../Badge';
-import { Column } from '../../../../../lib-epods-react-components/src/Components/Column'
+import { Column } from '../../../../../lib-epods-react-components/src/Components/Column';
 import { Button } from '../../Button';
 import { data2 as data } from '../../../../../lib-epods-react-components/src/Components/Data-tree/storybook/exampleData';
 import { Input } from '../../Input';
-import { Tag } from '../../Tag';
+import { Chip } from '../../Chip';
 
 export default {
   title: 'Drupal/Information/Datatable',
@@ -84,7 +84,7 @@ export const PlaygroundLite = ({
           <Button
             size={size}
             className="ml-m"
-           // theme="toggle"
+            // theme="toggle"
             isSelected={!_selectable}
             onClick={() => {
               _setSelectable(!_selectable);
@@ -105,12 +105,12 @@ export const PlaygroundLite = ({
       return (
         <>
           {data.map((car, _i) => (
-            <Tag closeable={false}>{car?.data?.tag}</Tag>
+            <Chip isDeletable={false}>{car?.data?.tag}</Chip>
           ))}
         </>
       );
     } else {
-      return <Tag closeable={false}>{data?.data?.tag}</Tag>;
+      return <Chip isDeletable={false}>{data?.data?.tag}</Chip>;
     }
   };
 

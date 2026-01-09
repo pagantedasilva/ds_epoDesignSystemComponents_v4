@@ -90,7 +90,7 @@ export const argTypes = {
   link: {
     description: 'Link configuration object',
     table: { category: 'Content' },
-    defaultValue: { text: `Undo`, url: 'javascript:void(0)' },
+    defaultValue: { text: `Undo`, url: '#' },
   },
   children: {
     description: 'Additional uncontrolled elements to render',

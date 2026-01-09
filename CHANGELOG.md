@@ -1,6 +1,12 @@
 # epo_ds-ui_libs
 
-## 4.1.0 (2925-11-04)
+## 4.1.1 (2025-12-22)
+
+### Fixes
+
+- **Backstop Tests**: updated urls in scenarios for `DropdownButton` and `ButtonGroup` components ([#412](https://git.epo.org/design-system/ds_epoDesignSystemComponents_v4/pull/412)).
+
+## 4.1.0 (2025-11-04)
 
 ### Feat
 
@@ -10,4 +16,5 @@
   - updated CI/CD workflows.
 
 ### Dependency
-  - removed `react-use-uuid` package, replaced `uuidv4` with `useId` from React18 ([#415](https://git.epo.org/design-system/ds_epoDesignSystemComponents_v4/pull/415)).
+
+- removed `react-use-uuid` package, replaced `uuidv4` with `useId` from React18 ([#415](https://git.epo.org/design-system/ds_epoDesignSystemComponents_v4/pull/415)).

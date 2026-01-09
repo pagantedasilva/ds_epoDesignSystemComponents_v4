@@ -9,7 +9,7 @@ import { Button } from '../../Button';
 import { Column } from '@epo/epods-react-components/lib/Components/Column';
 import { Input } from '../../Input';
 import { Link } from '../../Link';
-import { Tag } from '../../Tag';
+import { Chip } from '../../Chip';
 import { data } from '../storybook/mockData/exampleData';
 
 const DataTableComponent = () => {
@@ -23,7 +23,7 @@ const DataTableComponent = () => {
     return <p>{value.data.description}</p>;
   };
   const tagBodyTemplate = (value: { data: { tag: string } }) => {
-    return <Tag closeable={false}>{value.data.tag}</Tag>;
+    return <Chip isDeletable={false}>{value.data.tag}</Chip>;
   };
   const linkBodyTemplate = (value: { data: { link: string } }) => {
     return <Link>{value.data.link}</Link>;
@@ -144,12 +144,14 @@ describe('Datatable component', () => {
   beforeEach(() => {
     jest.spyOn(console, 'error').mockImplementation(() => {});
   });
+
   const DatatableWithThemeDefault = wrappedWithTheme(<DataTableComponent data-testid="epo-datatable" />);
 
   afterEach(cleanup);
+
   expect.extend(toHaveNoViolations);
 
-  xtest('has no a11y errors', async () => {
+  test.skip('has no a11y errors', async () => {
     const { container } = render(<DatatableWithThemeDefault />);
     const results = await axe(container);
     expect(results).toHaveNoViolations();

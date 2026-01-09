@@ -141,7 +141,7 @@ export const DFRUseCase = ({ ...args }: HeaderNeutralProps) => {
         dossiers={dossiers}
         inputPlaceholder="Enter file number"
         actionButtonTooltip="Open"
-        arialLabel="Enter file number"
+        ariaLabel="Enter file number"
         onItemSelect={(item) => console.log('item selected', item)}
         onInputSelect={(value) => console.log('input selected', value)}
         onButtonClick={(value) => console.log('button clicked', value)}

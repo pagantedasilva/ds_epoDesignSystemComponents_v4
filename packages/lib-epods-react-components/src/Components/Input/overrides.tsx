@@ -177,7 +177,7 @@ export const overrides = (props: IDummyProps, dataProps: any, dataAria: any, noD
     EndEnhancer: {
       style: () => {
         return {
-          ...IconAfterInputStyles(),
+          ...IconAfterInputStyles(props.positive),
           backgroundColor: 'transparent',
         };
       },

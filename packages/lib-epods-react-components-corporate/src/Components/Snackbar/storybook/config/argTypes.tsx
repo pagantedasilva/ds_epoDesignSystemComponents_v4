@@ -27,13 +27,74 @@ export const argTypes = {
   },
   title: {
     description: 'Title text that appears in bold',
-    table: { category: 'Content' },
-    defaultValue: ' ',
+    table: {
+      category: 'Content',
+      type: {
+        summary: 'React.Node',
+      },
+      defaultValue: {
+        summary: 'undefined',
+      },
+    },
+    control: { type: 'text' },
+    defaultValue: undefined,
   },
   text: {
     description: 'Main text that displays the feedback message',
-    table: { category: 'Content' },
+    table: {
+      category: 'Content',
+      type: {
+        summary: 'String',
+      },
+      defaultValue: {
+        summary: 'undefined',
+      },
+    },
     defaultValue: 'This is an example of a feedback message',
+    control: { type: 'text' },
+  },
+  multiline: {
+    description: 'Render text in multiline or not (render as truncated)',
+    table: {
+      category: 'Content',
+      type: {
+        summary: 'Boolean',
+      },
+      defaultValue: {
+        summary: 'false',
+      },
+    },
+    defaultValue: false,
+    control: { type: 'boolean' },
+  },
+  // linkOnFooter: {
+  //   description:
+  //     'Render link on footer below the main content (By default is false, But with undefined SnackBar component will render link at footer for small screen)',
+  //   table: {
+  //     category: 'Content',
+  //     type: {
+  //       summary: 'Boolean',
+  //     },
+  //     defaultValue: {
+  //       summary: 'undefined',
+  //     },
+  //   },
+  //   defaultValue: undefined,
+  //   control: { type: 'boolean' },
+  // },
+  displayTitleOnTooltip: {
+    description: 'Hide title in tooltip',
+    table: {
+      category: 'Content',
+      type: {
+        summary: 'Boolean',
+      },
+      defaultValue: {
+        summary: 'true',
+      },
+    },
+    defaultValue: true,
+    control: { type: 'boolean' },
   },
   externalLink: {
     description: 'Link configuration object',
@@ -41,8 +102,17 @@ export const argTypes = {
   },
   link: {
     description: 'Link configuration object',
-    table: { category: 'Content' },
+    table: {
+      category: 'Content',
+      type: {
+        summary: 'Object | Undefined',
+      },
+      defaultValue: {
+        summary: 'undefined',
+      },
+    },
     defaultValue: { text: `Undo`, url: 'javascript:void(0)' },
+    control: { type: 'object' },
   },
   children: {
     description: 'Additional uncontrolled elements to render',
@@ -163,10 +233,7 @@ export const argTypes = {
   displayBlock: { table: { disable: true } },
   onlyIcon: { table: { disable: true } },
   phantom: { table: { disable: true } },
-  linkOnFooter: { table: { disable: true } },
-  displayTitleOnTooltip: { table: { disable: true } },
   noEllipsis: { table: { disable: true } },
-  multiline: { table: { disable: true } },
   hideIcon: { table: { disable: true } },
 
   story: { table: { disable: true } },

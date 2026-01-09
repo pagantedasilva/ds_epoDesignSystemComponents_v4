@@ -1,0 +1,70 @@
+export enum ColumnSizes {
+  DATE_COL_SIZE = 112,
+
+  CODE_COL_MIN_SIZE = 120,
+  CODE_COL_SIZE = 140,
+  CODE_COL_MAX_SIZE = 180,
+
+  TITLE_COL_MIN_SIZE = 220,
+  TITLE_COL_SIZE = 420,
+  TITLE_COL_MAX_SIZE = 640,
+
+  PAGES_COL_MIN_SIZE = 50,
+  PAGES_COL_SIZE = 88,
+  PAGES_COL_MAX_SIZE = 96,
+
+  PUBLICATION_COL_SIZE = 100,
+  PUBLIC_COL_SIZE = 84,
+
+  COMMENTS_COL_MIN_SIZE = 140,
+  COMMENTS_COL_SIZE = 260,
+  COMMENTS_COL_MAX_SIZE = 420,
+
+  MIMETYPE_COL_MIN_SIZE = 110,
+  MIMETYPE_COL_SIZE = 168,
+  MIMETYPE_COL_MAX_SIZE = 200,
+
+  HANDLED_BY_COL_SIZE = 96,
+
+  SOURCE_COL_MIN_SIZE = 140,
+  SOURCE_COL_SIZE = 180,
+  SOURCE_COL_MAX_SIZE = 260,
+
+  PROCEDURE_COL_MIN_SIZE = 120,
+  PROCEDURE_COL_SIZE = 160,
+  PROCEDURE_COL_MAX_SIZE = 220,
+
+  IO_INTERNAL_COL_SIZE = 40,
+
+  A_PUB_COL_SIZE = 41,
+  B_PUB_COL_SIZE = 41,
+  SCANNED_COL_SIZE = 44,
+  XML_COL_SIZE = 44,
+
+  A_PUB_DATE_COL_SIZE = 92,
+  WIPO_COL_SIZE = 41,
+  WIPO_DATE_COL_SIZE = 92,
+  LOGPKG_COL_SIZE = 50,
+
+  PKG_SEQ_NR_COL_MIN_SIZE = 89,
+  PKG_SEQ_NR_COL_SIZE = 106,
+  PKG_SEQ_NR_COL_MAX_SIZE = 123,
+
+  PACKAGE_ID_COL_MIN_SIZE = 118,
+  PACKAGE_ID_COL_SIZE = 169,
+  PACKAGE_ID_COL_MAX_SIZE = 253,
+}
+
+export type DossierRow = {
+  date: string;
+  code: string;
+  title: string;
+  pages: number;
+  publication?: string | null;
+  public?: string | null;
+  comments?: string | null;
+  mimeType?: string | null;
+  handledBy?: string | null;
+  source: string;
+  procedure: string;
+};

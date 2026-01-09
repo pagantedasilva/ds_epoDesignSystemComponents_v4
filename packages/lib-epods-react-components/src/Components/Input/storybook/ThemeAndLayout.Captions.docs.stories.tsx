@@ -29,7 +29,19 @@ export const Captions = (args: InputProps) => {
         <FormControl
           label={'Disabled'}
           caption="Caption Caption Caption Caption Caption"
-          caption-props={{ className: 'd-inline m-0 align-text-top' }}
+          caption-props={{
+            className: 'm-0 align-top',
+            style: { width: '50px' },
+          }}
+          overrides={{
+            ControlContainer: {
+              style: {
+                display: 'inline-flex',
+                alignItems: 'center',
+                marginBottom: 0,
+              },
+            },
+          }}
         >
           <Input
             size={args.size}

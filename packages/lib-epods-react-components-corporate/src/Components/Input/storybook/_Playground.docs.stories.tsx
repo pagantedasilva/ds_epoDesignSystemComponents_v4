@@ -14,7 +14,7 @@ export const Playground = (props: InputProps) => {
   const { positive, error, disabled, ...inputProps } = props;
 
   return (
-    <div style={{ width: '200px' }}>
+    <div style={{ width: '300px' }}>
       <FormControl
         label={
           <>

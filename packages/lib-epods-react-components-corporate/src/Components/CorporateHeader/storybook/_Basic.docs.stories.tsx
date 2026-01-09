@@ -3,21 +3,20 @@ import React, { createContext, ReactNode, useContext, useEffect, useMemo, useSta
 import { CorporateHeader, MobileMenuLayout, HideInItems, MobileHeaderSectionItems } from '../index';
 import { useStyletron } from '../../../Themes';
 import { Button } from '../../Button';
-import { Card, CardImage } from '../../Card';
 import { DropdownSelector, DropdownSelectorOption } from '../../DropdownSelector';
 import { DropdownSelectorOptionObject } from '../../DropdownSelector/types';
 import { CorporateHeaderLogoSection, CorporateHeaderSearch, CorporateHeaderHamburgerButton } from '../Subcomponents';
 import { CorporateHeaderStandardProps } from '../types';
-import { Link } from '../../Link';
+import { focusRing } from '../../../Themes/base/focusRing';
 import useScreenSize from '@epo/epods-react-components/lib/Utilities/hooks/useScreenSize';
 import { DropdownButton } from '../../DropdownButton';
 import { MegaMenuItem, MegaMenuBackButton, MobileMegaMenu } from '../../MegaMenu/Components';
 import { IconButton } from '../../IconButton';
 import { EMobileView } from '../MobileMenuLayout/types';
-import { itemsLevel3 } from '../../MegaMenu/storybook/mockData';
+import { itemsLevel3, InFocus } from '../../MegaMenu/storybook/mockData';
 import { Heading } from '../../MegaMenu/storybook/_Playground.docs.stories';
 import { CorporateHeaderMDBreakpoint } from '../styles';
-
+import { MegaMenu } from '../../MegaMenu';
 export default {
   title: 'Navigation/Corporate Header',
   component: CorporateHeader,
@@ -25,20 +24,6 @@ export default {
     overrides: { table: { disable: false } },
   },
 };
-
-const cardData = Array(21).fill({
-  title: 'Report on e-GCC meeting',
-});
-
-const renderContentCards = () =>
-  cardData.map((data, index) => (
-    <Card shadow={false} key={index}>
-      <CardImage url="https://picsum.photos/600/300"></CardImage>
-      <div className="mt-m d-flex flex-column gap-xs">
-        <h5 className="my-0">{data.title}</h5>
-      </div>
-    </Card>
-  ));
 
 const languages = [
   { shortLabel: 'EN', id: 'en_EN', label: 'English' },
@@ -78,7 +63,7 @@ const LanguageSelector = () => {
   };
 
   return (
-    <div className={css({ width: 'fit-content' })}>
+    <div className="w-fitcontent">
       <DropdownSelector value={selectedValue} onSelect={onSelectHandler} listPlacement="bottomRight">
         {languages.map((language) => (
           <DropdownSelectorOption key={language.id} value={language.id} closedDisplayValue={language.shortLabel}>
@@ -102,15 +87,10 @@ const LanguageSelectorList = () => {
 
   return (
     <ul
-      className={css({
-        display: 'flex',
-        flexDirection: 'column',
+      className={`d-flex flex-column p-0 mt-s mb-0 mx-0 ${css({
         gap: '8px',
         listStyle: 'none',
-        margin: 0,
-        marginTop: '8px',
-        padding: 0,
-      })}
+      })}`}
     >
       {languages.map((lang) => {
         return <MegaMenuItem key={lang.id} id={lang.id} label={lang.label} onClick={() => setLanguage(lang.id)} />;
@@ -152,10 +132,6 @@ const LinkMenu = ({ link }) => {
   const viewPortSize = useScreenSize();
 
   const wrapperLinkStyle = {
-    marginLeft: 'var(--epods--space-inset-m)',
-    marginRight: 'var(--epods--space-inset-m)',
-    display: 'flex',
-    alignItems: 'center',
     borderBottom: '2px solid transparent',
     height: '36px',
     ':hover': {
@@ -165,13 +141,13 @@ const LinkMenu = ({ link }) => {
       borderBottom: '2px solid var(--epods--color-corporate-red)',
     },
   };
-
   const linkStyle = {
     color: 'var(--epods--color-corporate-cool-grey-15)',
-    lineHeight: 'var(--epods--line-height-h6)',
     ':hover': {
-      color: 'var(--epods--color-corporate-cool-grey-15) !important',
       textDecorationLine: 'none !important',
+    },
+    ':focus-visible': {
+      ...focusRing,
     },
     ':active': {
       color: 'var(--epods--color-corporate-red) !important',
@@ -184,10 +160,10 @@ const LinkMenu = ({ link }) => {
   }
 
   return (
-    <span className={css(wrapperLinkStyle)}>
-      <Link href={link.href} className={css(linkStyle)}>
+    <span className={`d-flex align-items-center mx-m ${css(wrapperLinkStyle)}`}>
+      <a href={link.href} className={`rounded h6 ${css(linkStyle)}`}>
         {link.label}
-      </Link>
+      </a>
     </span>
   );
 };
@@ -215,15 +191,7 @@ const links = [
 ];
 
 const LinksMenu = () => {
-  const [css] = useStyletron();
   const { width: viewportWidth } = useScreenSize();
-
-  const linksContainerStyle = {
-    fontSize: 'var(--epods--font-size-h6)',
-    lineHeight: 'var(--epods--line-height-h6)',
-    display: 'flex',
-    justifyContent: 'center',
-  };
 
   const shouldDropdownMenuBeDisplayed = React.useMemo(() => {
     return links.some((item) => viewportWidth < (item.labelDisplayBreakpoint ?? 0));
@@ -234,7 +202,7 @@ const LinksMenu = () => {
   }, [viewportWidth]);
 
   return (
-    <div className={`flex-grow-1 ${css(linksContainerStyle)}`}>
+    <div className="d-flex justify-content-center flex-grow-1">
       {links.map((link) => (
         <LinkMenu link={link} />
       ))}
@@ -248,10 +216,9 @@ interface LinksMenuMobileProps {
 
 const LinksMenuMobile: React.FC<LinksMenuMobileProps> = ({ onClick }) => {
   const [css] = useStyletron();
-  const ulStyle = css({ listStyle: 'none', margin: 0, padding: 0 });
 
   return (
-    <ul className={ulStyle}>
+    <ul className={`p-0 m-0 ${css({ listStyle: 'none' })}`}>
       {links.map((link, index) => (
         <MegaMenuItem
           key={index}
@@ -267,7 +234,21 @@ const LinksMenuMobile: React.FC<LinksMenuMobileProps> = ({ onClick }) => {
 export const Example = ({ ...args }: CorporateHeaderStandardProps) => {
   const [mobileView, setMobileView] = useState<EMobileView>(EMobileView.Root);
   const [mobileMenuOpen, setMenuOpen] = useState(false);
+  const [megaMenuOpen, setMegaMenuOpen] = useState(true);
   const burgerButtonRef = useRef<HTMLButtonElement>(null);
+
+  const [isActive, setIsActive] = useState(false);
+  const overlaySearchRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const handleClickOutside = (event: MouseEvent) => {
+      if (overlaySearchRef.current && !overlaySearchRef.current.contains(event.target as Node)) {
+        setIsActive(false);
+      }
+    };
+    document.addEventListener('mousedown', handleClickOutside);
+    return () => document.removeEventListener('mousedown', handleClickOutside);
+  }, []);
 
   const { width: viewportWidth } = useScreenSize();
   const [css] = useStyletron();
@@ -284,10 +265,13 @@ export const Example = ({ ...args }: CorporateHeaderStandardProps) => {
 
   const renderSearchInput = (variant: 'overlay' | 'inline') => (
     <CorporateHeaderSearch
+      ref={variant === 'overlay' ? overlaySearchRef : undefined}
       placeholder="Search here"
       searchButtonLabel="Search button"
       onSearchEnter={(query) => action('searchInput')(query)}
       variant={variant}
+      isActive={variant === 'overlay' ? isActive : undefined}
+      onActiveChange={variant === 'overlay' ? setIsActive : undefined}
     >
       <DropdownSelectorOption selected>Website</DropdownSelectorOption>
       <DropdownSelectorOption value="Patents">Patents</DropdownSelectorOption>
@@ -306,7 +290,7 @@ export const Example = ({ ...args }: CorporateHeaderStandardProps) => {
         <MobileMegaMenu
           items={itemsLevel3}
           onRootBackClick={handleChangeMobileView(EMobileView.Root)}
-          heading={<Heading />}
+          heading={<Heading mobileView />}
         />
       ),
       language: () => (
@@ -347,13 +331,20 @@ export const Example = ({ ...args }: CorporateHeaderStandardProps) => {
         </CorporateHeader>
       </LanguageProvider>
 
-      <div
-        className={`p-l d-flex justify-content-between flex-wrap ${css({
-          gap: 'var(--epods--space-inset-m)',
-        })}`}
-      >
-        {renderContentCards()}
-      </div>
+      {megaMenuOpen ? (
+        <MegaMenu
+          heading={<Heading />}
+          onClose={() => setMegaMenuOpen(false)}
+          containerClassname="w-auto h-auto"
+          inFocusClassname={css({ maxWidth: `${CorporateHeaderMDBreakpoint}px` })}
+          inFocusContainer={<InFocus />}
+          items={itemsLevel3}
+        />
+      ) : (
+        <Button className="m-l" onClick={() => setMegaMenuOpen(true)}>
+          Open Menu
+        </Button>
+      )}
     </>
   );
 };

@@ -1,7 +1,7 @@
 import { useStyletron } from '@epo/epods-react-components/lib/Themes';
 import React, { ForwardedRef, useContext, MouseEventHandler, ReactNode } from 'react';
 import { CorporateHeaderFunctionalContext } from '../../Contexts/Functional';
-import { CorporateHeaderMDBreakpoint } from '../../styles';
+import { CorporateHeaderMDBreakpoint, CorporateHeaderMDBreakpointMedia } from '../../styles';
 import { CorporateHeaderLogoProps } from '../../types';
 import { EpoLogo } from './assets/EpoLogo';
 import { EpoLogoText } from './assets/EpoLogoText';
@@ -47,7 +47,7 @@ const CorporateHeaderLogoSection = React.forwardRef(
           transition: 'var(--epods-corporateheader-transition-time)',
           width: '52px',
           height: '52px',
-          [CorporateHeaderMDBreakpoint]: {
+          [CorporateHeaderMDBreakpointMedia.min(CorporateHeaderMDBreakpoint)]: {
             width: '74px',
             height: '74px',
           },
@@ -67,7 +67,7 @@ const CorporateHeaderLogoSection = React.forwardRef(
           width: '0',
           height: '0',
           transition: 'var(--epods-corporateheader-transition-time)',
-          [CorporateHeaderMDBreakpoint]: {
+          [CorporateHeaderMDBreakpointMedia.min(CorporateHeaderMDBreakpoint)]: {
             display: 'block',
             width: '74px',
             height: '74px',

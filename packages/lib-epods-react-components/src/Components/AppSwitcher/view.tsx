@@ -11,22 +11,32 @@ import { MIcon as Icon, isDSIcon } from '../Icon';
 
 // Multicolored Icons
 import CKTLogo from './logos/CKT.svg';
+import ConceptManagerLogo from './logos/ConceptManager.svg';
 import EPOServicePortalLogo from './logos/EPOServicePortal.svg';
+import EPyQUE from './logos/EPyQUE.svg';
+import EspaceNetLogo from './logos/EspaceNet.svg';
+import Intranet from './logos/Intranet.svg';
+import LandingPageLogo from './logos/LandingPage.svg';
+import SLSLogo from './logos/SLS.svg';
 import Smartway2Logo from './logos/Smartway2.svg';
 import SuccessFactorsLogo from './logos/SuccessFactors.svg';
-import EPyQUE from './logos/EPyQUE.svg';
 import Temporary from './logos/Temporary.svg';
-import Intranet from './logos/Intranet.svg';
+import WSALogo from './logos/WSA.svg';
 import { useCardEventHandlerContext } from './hooks/useCardEventHandlerContext';
 
 const SVG_ICONS: Record<string, string> = {
   CKTLogo: CKTLogo,
+  ConceptManagerLogo: ConceptManagerLogo,
   EPOServicePortalLogo: EPOServicePortalLogo,
+  EPyQUELogo: EPyQUE,
+  EspaceNetLogo: EspaceNetLogo,
+  IntranetLogo: Intranet,
+  LandingPageLogo: LandingPageLogo,
+  SLSLogo: SLSLogo,
   Smartway2Logo: Smartway2Logo,
   SuccesFactorsLogo: SuccessFactorsLogo,
-  EPyQUELogo: EPyQUE,
   TemporaryLogo: Temporary,
-  IntranetLogo: Intranet,
+  WSALogo: WSALogo,
 };
 
 export const View = (props: ISmartProps) => {

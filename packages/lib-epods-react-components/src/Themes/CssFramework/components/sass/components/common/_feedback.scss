@@ -4,6 +4,10 @@
   --epods--feedback-height: 38px;
   --epods--feedback-body-padding-topBottom: var(--epods--space-inset-s);
   --epods--feedback-body-padding-rightLeft: var(--epods--space-inset-s2);
+  --epods--feedback-body-align-items: center;
+  --epods--feedback-body-gap: undefined;
+  --epods--feedback-inner-container-gap: undefined;
+  --epods--feedback-icon-margin-right: 10px;
   --epods--feedback-title-margin: var(--epods--space-inset-xs2);
   --epods--feedback-link-padding-left: var(--epods--space-inset-s2);
   --epods--feedback-link-padding-right: var(--epods--space-inset-s2);
@@ -19,8 +23,11 @@
   --epods--feedback-border-color-warning: var(--epods--color-signal-warning-text);
   --epods--feedback-border-color-error: var(--epods--color-signal-error-text);
   --epods--feedback-border-color-success: var(--epods--color-signal-success-text);
-
   --epods--feedback-shadow: var(--epods--box-shadow-forth-bottom);
+
+  //corporate
+  --epods--feedback-title-margin-bottom: undefined;
+  --epods--feedback-body-max-width: 100%;
 
   @media screen and (min-width: $epo-laptop-xl2) {
     --epods--feedback-height: 40px;

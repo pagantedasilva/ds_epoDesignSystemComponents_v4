@@ -4,6 +4,7 @@ import { axe, toHaveNoViolations } from 'jest-axe';
 
 import { Feedback } from '..';
 import { wrappedWithTheme } from '../../../Utilities/test/test-utils';
+import { KindType } from 'baseui/toast';
 
 const text = 'Feedback component body text prop text';
 const title = 'Feedback component body title prop text';
@@ -15,6 +16,7 @@ describe('Feedback component', () => {
   );
 
   afterEach(cleanup);
+
   expect.extend(toHaveNoViolations);
 
   test('has no a11y errors', async () => {
@@ -30,36 +32,19 @@ describe('Feedback component', () => {
     expect(screen.getByText(link.text)).toBeInTheDocument();
   });
 
-  test('is kind of info', () => {
-    const FeedbackWithTheme = wrappedWithTheme(
-      <Feedback text="Feedback message" kind="info" data-testid="epo-feedback" />
-    );
-    render(<FeedbackWithTheme />);
-    expect(screen.getByText('Information:')).toBeInTheDocument();
-  });
-
-  test('is kind of positive', () => {
-    const FeedbackWithTheme = wrappedWithTheme(
-      <Feedback text="Feedback message" kind="positive" data-testid="epo-feedback" />
-    );
-    render(<FeedbackWithTheme />);
-    expect(screen.getByText('Success:')).toBeInTheDocument();
-  });
-
-  test('is kind of warning', () => {
-    const FeedbackWithTheme = wrappedWithTheme(
-      <Feedback text="Feedback message" kind="warning" data-testid="epo-feedback" />
-    );
-    render(<FeedbackWithTheme />);
-    expect(screen.getByText('Warning:')).toBeInTheDocument();
-  });
-
-  test('is kind of negative', () => {
-    const FeedbackWithTheme = wrappedWithTheme(
-      <Feedback text="Feedback message" kind="negative" data-testid="epo-feedback" />
-    );
-    render(<FeedbackWithTheme />);
-    expect(screen.getByText('Error:')).toBeInTheDocument();
+  [
+    { _icon: 'info-icon', text: 'Information:', kind: 'info' },
+    { _icon: 'check_circle-icon', text: 'Success:', kind: 'positive' },
+    { _icon: 'warning-icon', text: 'Warning:', kind: 'warning' },
+    { _icon: 'feedback_error-icon', text: 'Error:', kind: 'negative' },
+  ].forEach(({ _icon, text, kind }) => {
+    test(`is kind of ${kind}`, async () => {
+      const FeedbackWithTheme = wrappedWithTheme(
+        <Feedback text="Feedback message" kind={kind as KindType} data-testid="epo-feedback" />
+      );
+      render(<FeedbackWithTheme />);
+      expect(screen.getByText(text)).toBeInTheDocument();
+    });
   });
 
   test('is autohide', async () => {

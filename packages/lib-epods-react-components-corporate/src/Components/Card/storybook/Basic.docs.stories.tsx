@@ -1,8 +1,8 @@
 import React from 'react';
 import { useStyletron } from '../../../Themes';
 import { Card, CardImage } from '../../Card';
-import { CardLabel } from '../../CardLabel';
-import { Tag } from '../../Tag';
+import { CategoryLabel } from '../../CategoryLabel';
+import { Chip } from '../../Chip';
 
 export default {
   title: 'Information/Card/Variants',
@@ -15,7 +15,7 @@ export const Basic = () => {
     <Card shadow={false}>
       <CardImage url="https://picsum.photos/600/300">
         <div className="pt-m">
-          <CardLabel>Page</CardLabel>
+          <CategoryLabel>Page</CategoryLabel>
         </div>
       </CardImage>
       <div className="mt-m d-flex flex-column gap-xs">
@@ -24,18 +24,18 @@ export const Basic = () => {
           Presentation of the film ”Exploring Art at the European Patent Office” & night tours on art in the ...
         </p>
         <div className="d-flex gap-s mt-s">
-          <Tag closeable={false} size="compact">
+          <Chip isDeletable={false} size="small">
             2023
-          </Tag>
-          <Tag closeable={false} size="compact">
+          </Chip>
+          <Chip isDeletable={false} size="small">
             Statistics
-          </Tag>
-          <Tag closeable={false} size="compact">
+          </Chip>
+          <Chip isDeletable={false} size="small">
             Tag 3
-          </Tag>
-          <Tag closeable={false} size="compact">
+          </Chip>
+          <Chip isDeletable={false} size="small">
             Tag 4
-          </Tag>
+          </Chip>
         </div>
       </div>
     </Card>

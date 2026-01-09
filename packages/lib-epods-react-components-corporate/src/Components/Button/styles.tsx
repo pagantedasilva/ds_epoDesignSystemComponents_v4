@@ -36,7 +36,7 @@ const buttonThemes = {
   },
   minimal: {
     ':active': {
-      backgroundColor: 'var(--epods--color-corporate-cool-grey-78)',
+      backgroundColor: 'var(--epods--color-bg-minimal-active)',
     },
   },
   inverted: {
@@ -46,7 +46,7 @@ const buttonThemes = {
   },
   'minimal-inverted': {
     ':active': {
-      backgroundColor: 'var(--epods--color-corporate-neutral-white-transparent-15)',
+      backgroundColor: 'var(--epods--color-bg-minimal-inverted-active)',
     },
     ':disabled': {
       backgroundColor: 'transparent',

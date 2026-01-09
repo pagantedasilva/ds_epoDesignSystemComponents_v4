@@ -90,7 +90,7 @@ Now the component comes with more filtering options out of the box. Moreover, it
 | hideColumns             | Property removed                                                                                 |
 | fixedPaginator          | Property removed                                                                                 |
 
-## Known issues
+### Known issues
 
 Here you will find a list of known issues with the DataTable component. You will find links attached to the official PrimeReact's GitHub board if an issue is already open.
 
@@ -150,6 +150,25 @@ As part of our migration to v4, we have added the `focusLock` prop to the Drawer
 | --------- | --------------------------------------------------------------- |
 | focusLock | Added `focusLock` prop to allow focus to move out of the drawer |
 
+## Dropdown (Select in DS v4) `BREAKING_CHANGES`
+
+We renamed the dropdown component to select to improve clarity and consistency across the library. All existing functionality remains the same, only the naming has changed.
+
+The previous exports from the dropdown component folder, such as `Dropdown` and `DropdownProps`, were deprecated. Also, we removed the legacy props. 
+
+Please update your imports to use the select component moving forward.
+
+### Prop updates
+
+| Name                   | Comment                                                  |
+| ---------------------- | -------------------------------------------------------- |
+| Dropdown               | Name removed, use `Select` instead                       |
+| DropdownProps          | Name removed, use `SelectProps` instead                  |
+| dropdownTopElement     | Property deprecated, use `selectTopElement` instead      |
+| dropdownBottomElement  | Property deprecated, use `selectBottomElement` instead   |
+| DropdownContainerStyle | Property deprecated, use `selectStylesOverrides` instead |
+| DropdownStyle          | Property deprecated, use `selectStylesOverrides` instead |
+
 ## HeaderNeutral `PROPS_CLEANUP`
 
 Removal of legacy props no longer used. Deprecation of props with typos and addition of same props with correct names.
@@ -180,6 +199,17 @@ Removal of legacy props no longer used. Deprecation of props with typos and addi
 | helpTitle                             | Property removed, use `IUtilityButtonProps ` instead       |
 | helpContainer                         | Property removed, use `IUtilityButtonProps ` instead       |
 | appSwitcherTitle                      | Property removed, use `IUtilityButtonProps ` instead       |
+
+## MIcon
+
+The `MIcon` small size has been aligned with Figma and is now 18 px instead of 20 px.
+The corresponding CSS variable – `--epods--icon-small` – is also 18 px now.
+
+> [!WARNING]
+> Since we changed the icon size, the components that contain small `MIcon` changed accordingly. The impacted components include:
+> - `FileNumberInput`, `FileUpload`, `Tab/Tabs` and closable `Tag`
+> - components with `IconBefore` and `IconAfter`: `Button`, `DropdownButton`, `SplitButton` and `Input`
+> - components with nested lists/sections that contain `keyboard_arrow_down` and `keyboard_arrow_up` icons: `Accordion`, `Panel`, `ShortcutPanel` and `TreeView`
 
 ## Paginator `BREAKING_CHANGES`
 

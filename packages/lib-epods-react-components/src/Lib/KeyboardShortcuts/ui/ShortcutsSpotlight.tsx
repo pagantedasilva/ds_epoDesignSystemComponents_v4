@@ -4,7 +4,7 @@ import Fuse from 'fuse.js';
 import React from 'react';
 import { StyleObject } from 'styletron-standard';
 import { dialogBackdropStyles } from '../../../Components/Dialog/styles';
-import { optionContentStyle, popOverBodyStyle } from '../../../Components/Dropdown/styles';
+import { optionContentStyle, popOverBodyStyle } from '../../../Components/Select/styles';
 import { MIcon } from '../../../Components/Icon';
 import { borderStyle, marginSize, paddingSize } from '../../../Utilities/utils/Theming';
 import { useKeyboardManagerState } from '../hooks/useKeyboardManagerState';

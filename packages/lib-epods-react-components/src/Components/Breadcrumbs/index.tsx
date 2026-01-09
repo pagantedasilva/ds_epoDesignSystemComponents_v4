@@ -1,90 +1,157 @@
-import React, { useEffect, useState } from 'react';
+import React, { Ref, useEffect, useRef, useState } from 'react';
 import { useStyletron } from '../../Themes';
 import { Button } from '../Button';
 import { Link } from '../Link';
 import { StatefulPopover } from '../Popover';
 import { Tooltip } from '../Tooltip';
-import { breadcrumbsHomeIconStyle, breadcrumbsLastItemStyle } from './styles';
+import { breadcrumbsHomeIconStyle, breadcrumbsLastItemStyle, BreadcrumbsStylesListItem } from './styles';
 import { ISmartProps, IItems } from './types';
 import { View } from './view';
+import { List } from '../List';
+import { paddingSize } from '../../Utilities/utils/Theming';
+import { collapsedBreadcrumbsItems, handleListItemKeyDown, handleMenuKeyDown, onClickExpand } from './utils';
 
 export type BreadcrumbsProps = Omit<ISmartProps, 'css'>;
 type ItemExtended = IItems & { ellipsisPopover?: boolean; iconBefore?: string };
+type BreadcrumbChildProps = IItems & { children?: React.ReactNode };
 
 export const Breadcrumbs = React.forwardRef((props: BreadcrumbsProps, ref: any) => {
-  const { items: initialJsonItems, children = [], uncollapsedItems = 2, __internal, ...rest } = props;
+  const { items: initialJsonItems, children = [], uncollapsedItems = 2, __internal, collapsePopover, ...rest } = props;
+
+  const firstCollapsedBreadcrumbRef = useRef<HTMLElement | null>(null); // used to move focus when collapsible breadcrumbs are expanded
+  const shouldFocusRef = useRef(false);
 
   const [displayedItems, updateDisplayedItems] = useState<ItemExtended[]>([]);
   const [css] = useStyletron();
 
-  const onClickExpand = () => {
-    if (items) {
-      updateDisplayedItems(items);
+  const items: ItemExtended[] = React.useMemo(() => {
+    return (
+      initialJsonItems ||
+      React.Children.toArray(children)
+        .filter((node): node is React.ReactElement<BreadcrumbChildProps> =>
+          React.isValidElement<BreadcrumbChildProps>(node)
+        )
+        .map((el: React.ReactElement<BreadcrumbChildProps>) => {
+          const { children: label, ...rest } = el.props;
+          return { ...rest, label };
+        })
+    );
+  }, [children, initialJsonItems]);
+
+  const total = items?.length ?? 0;
+  const uncollapsedCount = Math.max(0, uncollapsedItems + 1);
+  const shouldCollapse = !!props.collapse && total > 2 * uncollapsedCount;
+
+  const bcItems = React.useMemo(
+    () => collapsedBreadcrumbsItems(items, shouldCollapse, total, uncollapsedCount),
+    [items, shouldCollapse, total, uncollapsedCount]
+  );
+  const { beforeEllipsis, afterEllipsis, collapsedItems } = bcItems;
+
+  const generateItemsToDisplay = (): ItemExtended[] => {
+    if (!shouldCollapse) {
+      return items;
     }
-    return false; // prevent href
+
+    return collapsePopover
+      ? [...beforeEllipsis, { ellipsisPopover: true }, ...afterEllipsis]
+      : [...beforeEllipsis, { ellipsis: true }, ...afterEllipsis];
   };
-
-  const items: IItems[] = React.useMemo(() => {
-    if (initialJsonItems) {
-      return initialJsonItems;
-    }
-    return React.Children.map(children, ({ props = {} }: any) => {
-      return {
-        ...props,
-        label: props.children,
-      };
-    });
-  }, [children]);
-
-  const getItemsSlice = (startIndex: number, endIndex: number, items: IItems[]): IItems[] => {
-    return items?.slice(startIndex, endIndex) || [];
-  };
-
-  const itemsBeforeEllipsis: IItems[] = React.useMemo(() => {
-    const endIndex = uncollapsedItems > (items?.length || 0) / 2 ? (items?.length - 1) / 2 : uncollapsedItems;
-    return getItemsSlice(0, endIndex, items);
-  }, [items, uncollapsedItems]);
-
-  const itemsAfterEllipsis: IItems[] = React.useMemo(() => {
-    const startIndex =
-      uncollapsedItems > (items?.length || 0) / 2 ? (items?.length - 1) / 2 : items.length - uncollapsedItems;
-    return getItemsSlice(startIndex, items.length, items);
-  }, [items, uncollapsedItems]);
 
   useEffect(() => {
-    let newItems: any = [];
-    if (props.collapsePopover) {
-      newItems = props.collapse ? [...itemsBeforeEllipsis, { ellipsisPopover: true }, ...itemsAfterEllipsis] : items;
-    } else {
-      newItems = props.collapse ? [...itemsBeforeEllipsis, { ellipsis: true }, ...itemsAfterEllipsis] : items;
-    }
-
+    const newItems: ItemExtended[] = generateItemsToDisplay();
     updateDisplayedItems(newItems);
-  }, [props.collapse, items, itemsBeforeEllipsis, itemsAfterEllipsis, props.collapsePopover]);
+  }, [shouldCollapse, items, beforeEllipsis, afterEllipsis, collapsePopover]);
+
+  useEffect(() => {
+    if (shouldFocusRef.current && firstCollapsedBreadcrumbRef.current) {
+      firstCollapsedBreadcrumbRef.current?.focus();
+    }
+  }, [displayedItems]);
 
   return (
     <View {...rest} ref={ref}>
-      {displayedItems?.map((item: ItemExtended, index: number) => {
-        const { home, ...itemRest } = item;
-        const key = `${item.label}_${index}`;
+      {displayedItems?.map((item: ItemExtended & { ref?: Ref<HTMLElement | undefined> }, index: number) => {
+        const { home, ref, ...itemRest } = item;
+        const key = `${item.label ?? 'sep'}_${index}`;
 
         if (item.ellipsis) {
           return (
-            <Link key={key} role="button" onClick={onClickExpand}>
+            <Link
+              key={key}
+              role="button"
+              root-tabindex={0}
+              onClick={() =>
+                onClickExpand(
+                  shouldFocusRef,
+                  items,
+                  uncollapsedItems,
+                  firstCollapsedBreadcrumbRef,
+                  updateDisplayedItems
+                )
+              }
+              onKeyDown={(e) => {
+                if (e.code === 'Enter' || e.code === 'Space') {
+                  onClickExpand(
+                    shouldFocusRef,
+                    items,
+                    uncollapsedItems,
+                    firstCollapsedBreadcrumbRef,
+                    updateDisplayedItems
+                  );
+                }
+              }}
+              aria-label="Show hidden breadcrumb items"
+              style={BreadcrumbsStylesListItem}
+            >
               ...
             </Link>
           );
         }
+
         if (item.ellipsisPopover) {
           return (
             <StatefulPopover
               key={key}
-              content={<Breadcrumbs items={initialJsonItems}></Breadcrumbs>}
+              accessibilityType="menu"
+              autoFocus
+              focusLock
+              returnFocus
+              content={({ close }) => {
+                return (
+                  <div role="menu" onKeyDown={(e) => handleMenuKeyDown(e, close)}>
+                    <List
+                      items={collapsedItems.map((item, i) => {
+                        return { id: `${item.label ?? 'sep'}_${i}`, ...item };
+                      })}
+                      onItemSelect={handleListItemKeyDown}
+                      overrides={{
+                        List: {
+                          props: {
+                            onKeyDownCapture: (e: React.KeyboardEvent) => {
+                              if (e.code === 'Space' || e.key === ' ') {
+                                e.stopPropagation();
+                              }
+                            },
+                          },
+                        },
+                      }}
+                    />
+                  </div>
+                );
+              }}
               placement="bottomLeft"
               inverted
+              overrides={{
+                Inner: {
+                  style: () => {
+                    paddingSize('0', '0', '0', '0');
+                  },
+                },
+              }}
             >
               <Button
-                aria-label="Expand breadcrumb"
+                aria-label="Show hidden breadcrumb items"
                 theme="tertiary-phantom"
                 iconBefore="more_horiz"
                 size="compact"
@@ -93,12 +160,12 @@ export const Breadcrumbs = React.forwardRef((props: BreadcrumbsProps, ref: any) 
             </StatefulPopover>
           );
         }
+
         if (item.home || item.iconBefore === 'home') {
           return (
             <Tooltip content={'Homepage'} placement="bottomLeft" key={key}>
               <Link
                 {...itemRest}
-                key={key}
                 iconBefore={'home'}
                 className={css(breadcrumbsHomeIconStyle)}
                 size="16px"
@@ -110,10 +177,12 @@ export const Breadcrumbs = React.forwardRef((props: BreadcrumbsProps, ref: any) 
                 }}
                 aria-label="Homepage"
                 data-testid="epo-breadcrumbs-home"
+                style={BreadcrumbsStylesListItem}
               />
             </Tooltip>
           );
         }
+
         if (displayedItems && index === displayedItems.length - 1) {
           return (
             <span key={key} className={css(breadcrumbsLastItemStyle)}>
@@ -121,17 +190,20 @@ export const Breadcrumbs = React.forwardRef((props: BreadcrumbsProps, ref: any) 
             </span>
           );
         }
+
         if (__internal?.CorporateView) {
           const CorporateView = __internal.CorporateView;
           return React.createElement(CorporateView, { key, item });
         }
+
         if (item.href) {
           return (
-            <Link key={key} iconBefore={item.icon} {...item}>
+            <Link key={key} iconBefore={item.icon} root-ref={ref} {...itemRest}>
               {item.label}
             </Link>
           );
         }
+
         return (
           <Link key={key} href="#">
             {item.label}

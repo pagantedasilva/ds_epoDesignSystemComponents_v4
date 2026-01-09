@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { Button } from '../../Components/Button';
-import { Dropdown } from '../../Components/Dropdown';
+import { Select } from '../../Components/Select';
 import { MIcon } from '../../Components/Icon';
 import { Input } from '../../Components/Input';
 import { RadioGroup } from '../../Components/Radio-group';
@@ -2782,7 +2782,7 @@ export const ColorSelector = ({ label, defaultValue, selectCallback, theme, cust
         {radioValue == '0' && (
           <>
             <div style={{ width: '140px' }}>
-              <Dropdown
+              <Select
                 value={colorSchema}
                 onChange={(params) => {
                   handleColorSchema(params.value);
@@ -2796,12 +2796,12 @@ export const ColorSelector = ({ label, defaultValue, selectCallback, theme, cust
                 creatable
                 searchable
                 clearable={false}
-              ></Dropdown>
+              ></Select>
             </div>
 
             <div className="flex-grow-1">
               {colorOptions ? (
-                <Dropdown
+                <Select
                   //options={_colorOptions}
                   options={[colorOptions, ..._colorOptionsBySchema[colorSchema[0].id]]}
                   searchable
@@ -2825,7 +2825,7 @@ export const ColorSelector = ({ label, defaultValue, selectCallback, theme, cust
         {radioValue == '1' && (
           <>
             <div style={{ width: '140px' }}>
-              <Dropdown
+              <Select
                 value={colorSchemaCorporate}
                 onChange={(params) => {
                   handleColorSchemaCorporate(params.value);
@@ -2839,12 +2839,12 @@ export const ColorSelector = ({ label, defaultValue, selectCallback, theme, cust
                 creatable
                 searchable
                 clearable={false}
-              ></Dropdown>
+              ></Select>
             </div>
 
             <div className="flex-grow-1">
               {colorOptions ? (
-                <Dropdown
+                <Select
                   //options={_colorOptions}
                   options={[colorOptions, ..._colorOptionsByCorporateSchema[colorSchemaCorporate[0].id]]}
                   searchable
@@ -2867,7 +2867,7 @@ export const ColorSelector = ({ label, defaultValue, selectCallback, theme, cust
         )}
         {radioValue == '3' && (
           <div className="flex-grow-1">
-            <Dropdown
+            <Select
               //options={_colorOptions}
               options={[
                 colorOptions,

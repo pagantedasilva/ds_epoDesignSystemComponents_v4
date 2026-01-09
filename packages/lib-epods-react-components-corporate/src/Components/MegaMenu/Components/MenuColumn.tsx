@@ -7,16 +7,19 @@ import { menuContainerStyle } from '../styles';
 export function MenuColumn({
   items,
   onItemClick,
+  selectedId,
+  className,
 }: {
   items: TMegaMenuItem[];
   onItemClick?: (item: TMegaMenuItem) => void;
   className?: string;
+  selectedId?: string | number | null;
 }) {
   const [css] = useStyletron();
   const defaultMenuStyling = css(menuContainerStyle);
 
   return (
-    <div style={{ maxWidth: '478px' }}>
+    <div className={className}>
       <ul className={`${defaultMenuStyling}`}>
         {items.map((item) => (
           <MegaMenuItem
@@ -27,6 +30,7 @@ export function MenuColumn({
             className={item?.className}
             onClick={() => onItemClick && onItemClick(item)}
             hasSubItems={!!item?.subItems?.length}
+            isActive={selectedId === item.id}
           />
         ))}
       </ul>

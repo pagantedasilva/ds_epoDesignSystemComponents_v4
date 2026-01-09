@@ -62,9 +62,9 @@ export const ToggleTrack = (
 
   // Checked
   if ($checked) {
-    result = { ...result, backgroundColor: 'var(--epods--color-bg-primary)' };
+    result = { ...result, backgroundColor: 'var(--epods--toggle-bg-checked-default)' };
     if ($isHovered) {
-      result = { ...result, backgroundColor: 'var(--epods--color-bg-primary-hover)' };
+      result = { ...result, backgroundColor: 'var(--epods--toggle-bg-checked-default-hover)' };
     }
   }
 
@@ -115,7 +115,7 @@ export const ToggleTrack = (
     if ($checked) {
       result = {
         ...result,
-        backgroundColor: 'var(--epods--color-bg-primary-disabled)',
+        backgroundColor: 'var(--epods--toggle-bg-checked-disabled)',
       };
     }
   }
@@ -173,7 +173,7 @@ export const ToggleInnerLabelStyles = ({ $checked }, props: ISmartCustomProps): 
 export const ToggleLabelStyles = ($disabled): StyleObject => ({
   ...marginSize('0', '0', '0', '0'),
   ...paddingSize('0', '0', '0', '0'),
-  lineHeight: 'var(--epods--line-height-p)',
+  lineHeight: 'var(--epods--default-toggle-line-height)',
   fontFamily: 'var(--epods--font-base)',
   fontSize: 'var(--epods--default-toggle-font-size)',
   color: $disabled ? 'var(--epods--toggle-label-color-disabled)' : 'var(--epods--toggle-label-color)',

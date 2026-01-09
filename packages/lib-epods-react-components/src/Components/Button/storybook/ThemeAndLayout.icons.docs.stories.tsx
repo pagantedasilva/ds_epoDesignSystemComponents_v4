@@ -41,7 +41,7 @@ export const Icons = () => {
         }}
         className="mr-s"
         iconBefore="close"
-        aria-label="action_name"
+        aria-label="Close"
         theme="secondary"
       />
       <TButton
@@ -51,7 +51,7 @@ export const Icons = () => {
         }}
         className="mr-s"
         endEnhancer={<Send size="medium" />}
-        aria-label="action_name"
+        aria-label="Send"
       />
     </div>
   );

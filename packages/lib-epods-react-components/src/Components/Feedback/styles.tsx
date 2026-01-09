@@ -51,8 +51,9 @@ export const snackbarBaseStyle = (
   displayBlock: boolean
 ) => {
   return {
-    maxWidth: '100%',
+    maxWidth: 'var(--epods--feedback-body-max-width)',
     height: 'auto',
+    gap: 'var(--epods--feedback-body-gap)',
     flex: '1',
     ...borderRadius('var(--epods--feddback-border-radius)'),
     borderTopWidth: 'var(--epods--feedback-border-width-top)',
@@ -84,13 +85,14 @@ export const snackbarTitleStyle = {
   fontSize: 'var(--epods--feedback-text-font-size)',
   color: 'var(--epods--color-text-primary)',
   marginRight: 'var(--epods--feedback-title-margin)',
+  marginBottom: 'var(--epods--feedback-title-margin-bottom)',
   lineHeight: 'var(--epods--feedback-static-text-line-height)',
   display: 'var(--epods--feedback-title-diaplay-mode)',
 };
 
 export const snackbarIconStyle: StyleObject = {
   flexShrink: 0,
-  marginRight: '10px',
+  marginRight: 'var(--epods--feedback-icon-margin-right)',
   color: 'var(--epods--color-text-primary)',
   display: 'flex',
   alighItems: 'center',
@@ -127,8 +129,9 @@ export const fluidBodyStyle: StyleObject = {
 
 export const snackbarBodyStyle: StyleObject = {
   display: 'flex',
-  alignItems: 'center',
+  alignItems: 'var(--epods--feedback-body-align-items)',
   color: 'var(--epods--color-text-primary)',
+  gap: 'var(--epods--feedback-inner-container-gap)',
   flexWrap: 'wrap',
 } as any;
 

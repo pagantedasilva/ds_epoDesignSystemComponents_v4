@@ -248,12 +248,12 @@ export const argTypes = {
       type: 'boolean',
     },
   },
-  arialLabel: {
+  ariaLabel: {
     description: 'Aria label for input',
     defaultValue: 'Enter number',
     name: (
       <>
-        <h5 className="m-0 mb-xs">arialLabel</h5>
+        <h5 className="m-0 mb-xs">ariaLabel</h5>
       </>
     ),
     table: {
@@ -562,6 +562,58 @@ export const argTypes = {
       type: {
         summary: '(item) => any) | undefined',
       },
+    },
+  },
+};
+
+export const valueControlArgTypes = {
+  value: {
+    description: 'Controlled value of the input (takes precedence over defaultValue)',
+    defaultValue: '',
+    table: {
+      category: 'Value control',
+      disable: false,
+      type: {
+        summary: 'string',
+      },
+      defaultValue: {
+        summary: '',
+      },
+    },
+    type: {
+      required: false,
+    },
+    control: {
+      type: 'text',
+    },
+  },
+  onChange: {
+    description: 'Event called when user changes input value',
+    table: {
+      category: 'Value control',
+      type: {
+        summary: '(value: string) => void | undefined',
+      },
+    },
+  },
+  preserveInputOnBlur: {
+    description: 'When true, preserves current input value on blur instead of restoring previous committed value',
+    defaultValue: false,
+    table: {
+      category: 'Value control',
+      disable: false,
+      type: {
+        summary: 'boolean',
+      },
+      defaultValue: {
+        summary: 'false',
+      },
+    },
+    type: {
+      required: false,
+    },
+    control: {
+      type: 'boolean',
     },
   },
 };

@@ -3,8 +3,8 @@ import { Dialog } from '..';
 import { Button } from '../../Button';
 import { Primary } from '@storybook/addon-docs';
 import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
-import { Dropdown } from '../../Dropdown';
-import { Value } from '../../Dropdown/types';
+import { Select } from '../../Select';
+import { Value } from '../../Select/types';
 
 export default {
   title: 'Overlays/Dialog/AvoidRerenderingModal',
@@ -33,7 +33,7 @@ const AvoidRerenderingModalBody = ({ onSave }) => {
   const [value, setValue] = React.useState<Value>([{ label: 'Azure', id: '#F0FFFF' }]);
 
   return (
-    <Dropdown
+    <Select
       id="epo-dropdown-97586"
       value={value}
       onChange={(params) => {

@@ -5,7 +5,7 @@ import React from 'react';
 export interface IItems {
   home?: boolean;
   icon?: string;
-  label?: string;
+  label?: string | React.ReactNode;
   ellipsis?: boolean;
   href?: string;
   navLink?: any;
@@ -50,6 +50,9 @@ export interface ISmartOwnProps {
    * The breadcrumbs are collapsed on render
    */
   collapse?: boolean;
+  /**
+   * Enables collapsed items to be shown on hover
+   */
   collapsePopover?: boolean;
   // @deprecated has no impact on the component and will be removed in the follow-up version.
   truncate?: boolean;

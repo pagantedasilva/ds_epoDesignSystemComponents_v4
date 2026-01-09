@@ -1,4 +1,4 @@
-import React, { useRef, useState } from 'react';
+import React, { useState } from 'react';
 import { Column } from '../../Column';
 import { Button } from '../../Button';
 import { Tag } from '../../Tag';
@@ -6,7 +6,7 @@ import { Input } from '../../Input';
 import { leads } from './mockData/exampleData';
 import { DataTable } from '..';
 
-import { Dropdown } from '../../Dropdown';
+import { Select } from '../../Select';
 import { Textarea } from '../../Textarea';
 
 export default {
@@ -170,27 +170,31 @@ export const DataTableAndDropdownCell = (props: any) => {
   };
 
   const dropdownTemplate = () => {
-    const [value, setValue] = React.useState<any>([{ label: 'Azure', id: '#F0FFFF' }])
+    const [value, setValue] = React.useState<any>([{ label: 'Azure', id: '#F0FFFF' }]);
 
-    return <Dropdown
-      value={value}
-      onChange={(params) => {
-        setValue(params.value)
-      }}
-      options={options}
-    ></Dropdown>
+    return (
+      <Select
+        value={value}
+        onChange={(params) => {
+          setValue(params.value);
+        }}
+        options={options}
+      ></Select>
+    );
   };
 
   const textareaTemplate = () => {
-    const [value, setValue] = React.useState<any>('')
+    const [value, setValue] = React.useState<any>('');
 
-    return <Textarea
-      placeholder="'Fill your comments'"
-      id="textarea"
-      value={value}
-      onChange={(e: any) => setValue(e.target.value)}
-    ></Textarea>
-  }
+    return (
+      <Textarea
+        placeholder="'Fill your comments'"
+        id="textarea"
+        value={value}
+        onChange={(e: any) => setValue(e.target.value)}
+      ></Textarea>
+    );
+  };
 
   return (
     <div className="datatable-responsive-demo">
@@ -218,13 +222,7 @@ export const DataTableAndDropdownCell = (props: any) => {
             filter
             filterPlaceholder="Dropdown selection"
           />
-          <Column
-            field="comments"
-            header="Comments"
-            body={textareaTemplate}
-            sortable={true}
-            filter
-          />
+          <Column field="comments" header="Comments" body={textareaTemplate} sortable={true} filter />
           <Column
             field="name"
             header="Name"

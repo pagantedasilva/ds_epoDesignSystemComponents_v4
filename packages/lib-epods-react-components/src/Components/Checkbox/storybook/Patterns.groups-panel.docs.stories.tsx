@@ -1,5 +1,4 @@
 import React, { useState } from 'react';
-import { useStyletron } from '../../../Themes';
 import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
 import { Primary } from '@storybook/addon-docs';
 import { Checkbox } from '..';
@@ -28,14 +27,14 @@ export const NestedGroupsWithPanels = () => {
     checkB2: true,
   });
 
-  const handleCheckboxChange = (name) => (e) => {
+  const handleCheckboxChange = (name: keyof typeof checkboxes) => (e: React.ChangeEvent<HTMLInputElement>) => {
     setCheckboxes((prev) => ({
       ...prev,
       [name]: e.target.checked,
     }));
   };
 
-  const handleParentCheckboxChange = (e) => {
+  const handleParentCheckboxChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const checked = e.target.checked;
     setCheckboxes({
       checkA1: checked,
@@ -45,7 +44,7 @@ export const NestedGroupsWithPanels = () => {
     });
   };
 
-  const handleSubParentCheckboxChange = (e) => {
+  const handleSubParentCheckboxChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const checked = e.target.checked;
     setCheckboxes({
       ...checkboxes,
@@ -68,6 +67,7 @@ export const NestedGroupsWithPanels = () => {
         title={
           <div className="w-100" onClick={(e) => e.stopPropagation()} onKeyDown={(e) => e.stopPropagation()}>
             <Checkbox
+              onFocus={(e) => e.stopPropagation()}
               className="w-100"
               aria-label="Checkbox label"
               onChange={handleParentCheckboxChange}
@@ -102,6 +102,7 @@ export const NestedGroupsWithPanels = () => {
             title={
               <div className="w-100" onClick={(e) => e.stopPropagation()} onKeyDown={(e) => e.stopPropagation()}>
                 <Checkbox
+                  onFocus={(e) => e.stopPropagation()}
                   className="w-100"
                   aria-label="Checkbox label"
                   onChange={handleSubParentCheckboxChange}

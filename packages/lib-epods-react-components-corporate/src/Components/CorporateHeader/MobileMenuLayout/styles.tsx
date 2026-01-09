@@ -5,7 +5,7 @@ export const rootMenuStyles = (isOpen: boolean): StyleObject => ({
   position: 'fixed',
   top: 0,
   right: 0,
-  height: '100%',
+  height: '100vh',
   width: '100%',
   backgroundColor: '#fff',
   boxShadow: '-2px 0 8px rgba(0,0,0,0.1)',
@@ -14,6 +14,7 @@ export const rootMenuStyles = (isOpen: boolean): StyleObject => ({
   zIndex: 10,
   display: 'flex',
   flexDirection: 'column',
+  overflow: 'hidden',
 });
 
 export const headerSectionStyles: StyleObject = {
@@ -40,6 +41,14 @@ export const RightHeaderContainerStyles: StyleObject = {
 };
 
 export const MainContentContainerStyles: StyleObject = {
-  ...RightHeaderContainerStyles,
+  ...paddingSize(
+    'var(--epods--space-inset-m)',
+    'var(--epods--space-inset-m)',
+    'var(--epods--space-inset-m)',
+    'var(--epods--space-inset-m)'
+  ),
   height: '100%',
+  flexGrow: 1,
+  overflowY: 'auto',
+  backgroundColor: 'var(--epods--color-corporate-cool-grey-97)',
 };

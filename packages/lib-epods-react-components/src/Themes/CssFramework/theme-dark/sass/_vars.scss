@@ -145,6 +145,13 @@
   --epods--color-text-button-toggle-hover: var(--epods--color-grey-0);
   --epods--color-text-button-toggle-active: var(--epods--color-grey-0);
   --epods--color-text-button-toggle-disabled: var(--epods--color-grey-400);
+  --epods--color-bg-minimal: 'transparent';
+  --epods--color-bg-minimal-hover: var(--epods--color-corporate-neutral-white-transparent-5);
+  --epods--color-bg-minimal-active: var(--epods--color-corporate-neutral-white-transparent-15);
+  --epods--color-text-button-minimal: var(--epods--color-corporate-neutral-white, var(--epods--color-grey-0));
+  --epods--color-text-button-minimal-hover: var(--epods--color-corporate-neutral-white, var(--epods--color-grey-0));
+  --epods--color-text-button-minimal-active: var(--epods--color-corporate-neutral-white, var(--epods--color-grey-0));
+  --epods--color-text-button-minimal-disabled: var(--epods--color-white-corporate-neutral-white-transparent-45);
 
   /* Badge colors */
   --epods--color-bg-badge-yellow: var(--epods--color-yellow-800);
@@ -267,7 +274,6 @@
   --epods--color-border-tag-outline: var(--epods--color-grey-0);
   --epods--color-border-tag-disabled: var(--epods--color-bluegrey-900);
   --epods--color-border-tag-outline-disabled: var(--epods--color-grey-400);
-
   /**
 	- TOGGLE
 	- MISSING TO BE ADDED

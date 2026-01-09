@@ -10,10 +10,12 @@ The `Notification` component is a wrapper around the base `@epo/epods-react-comp
 
 ## Props
 
-| Property | Type                                                 | Default     | Description                                                       |
-| -------- | ---------------------------------------------------- | ----------- | ----------------------------------------------------------------- |
-| `type`   | `'message' \| 'information' \| 'warning' \| 'error'` | `'message'` | Notification type that applies appropriate theme and icon styling |
-| ...      | All props from base `NotificationProps`              | -           | Inherits all properties from the base notification component      |
+| Property     | Type                                                 | Default     | Description                                                                                 |
+| ------------ | ---------------------------------------------------- | ----------- | ------------------------------------------------------------------------------------------- |
+| `type`       | `'message' \| 'information' \| 'warning' \| 'error'` | `'message'` | Notification type that applies appropriate theme and icon styling                           |
+| `iconProps`  | `Omit<IIcon, 'css'>`                                 | `undefined` | Props to be applied to the icon next to the header. **Note**: available from version 4.2.0  |
+| `customIcon` | `() => React.ReactNode`                              | `undefined` | Custom icon replacing the default notification icon. **Note**: available from version 4.2.0 |
+| ...          | All props from base `NotificationProps`              | -           | Inherits all properties from the base notification component                                |
 
 For complete prop types and additional configuration options, please refer to the [base component types](https://git.epo.org/design-system/ds_epoDesignSystemComponents_v4/blob/develop/packages/lib-epods-react-components/src/Components/Notification/types.ts).
 
@@ -83,4 +85,24 @@ The component inherits accessibility features from the base notification compone
     <a href="#">Switch to two-factor authentication</a> today.
   </div>
 </Notification>
+```
+
+### Custom icon
+
+```tsx
+<div className="d-flex w-100 justify-content-center">
+  <Notification
+    title="Information"
+    showIcon
+    customIcon={() => (
+      <div className="mt-s">
+        <AiStars color="var(--epods--notification-info-icon-color)" fontSize="var(--epods--icon-large)" />
+      </div>
+    )}
+  >
+    The list does not include search results from the <a href="#">EPO's legal texts</a>,
+    <a href="#"> Official journal</a> or <a href="#">Board of appeal decisions</a>. To see further results, select the
+    appropriate tab.
+  </Notification>
+</div>
 ```

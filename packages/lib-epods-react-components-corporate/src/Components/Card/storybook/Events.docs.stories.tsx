@@ -7,8 +7,8 @@ import React from 'react';
 import { useStyletron } from '../../../Themes';
 import { CalendarBadge, CalendarBadgeDay, CalendarBadgeMonth } from '../../CalendarBadge';
 import { Card, CardImage } from '../../Card';
-import { CardLabel } from '../../CardLabel';
-import { Tag } from '../../Tag';
+import { CategoryLabel } from '../../CategoryLabel';
+import { Chip } from '../../Chip';
 
 export default {
   title: 'Information/Card/Variants',
@@ -20,9 +20,7 @@ export const _Events = () => {
   return (
     <Card shadow={false}>
       <CardImage url="https://picsum.photos/600/300">
-        <CardLabel position="left" className="mt-m position-absolute">
-          Event
-        </CardLabel>
+        <CategoryLabel className="mt-m position-absolute">Event</CategoryLabel>
         <CalendarBadge
           className={css({
             position: 'absolute',
@@ -65,18 +63,18 @@ export const _Events = () => {
           </Implode>
         </div>
         <div className="d-flex gap-xs my-xs">
-          <Tag className="m-0" closeable={false} size="compact">
+          <Chip className="m-0" isDeletable={false} size="small">
             2023
-          </Tag>
-          <Tag className="m-0" closeable={false} size="compact">
+          </Chip>
+          <Chip className="m-0" isDeletable={false} size="small">
             EPO Tech Day 2023
-          </Tag>
-          <Tag className="m-0" closeable={false} size="compact">
+          </Chip>
+          <Chip className="m-0" isDeletable={false} size="small">
             Tag 3
-          </Tag>
-          <Tag className="m-0" closeable={false} size="compact">
+          </Chip>
+          <Chip className="m-0" isDeletable={false} size="small">
             Tag 4
-          </Tag>
+          </Chip>
         </div>
       </div>
       <div className="d-flex align-items-center text-success mt-xs pt-m border-top">

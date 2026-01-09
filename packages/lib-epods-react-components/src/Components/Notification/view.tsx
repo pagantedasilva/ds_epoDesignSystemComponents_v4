@@ -23,6 +23,7 @@ export const View = React.forwardRef((props: EpoType, ref: any) => {
   const [css] = useStyletron();
   const { overrides, showIcon, __internal, ...rest } = props;
   const textToShow = props.text ? limitText(props.text) : undefined;
+  const customIcon = __internal?.customIcon?.();
 
   let kindIcon = 'chat';
   let colorIcon = 'var(--epods--notification-neutral-icon-color)';
@@ -53,11 +54,18 @@ export const View = React.forwardRef((props: EpoType, ref: any) => {
       kind={undefined}
       overrides={overrides ? mergeOverrides(customOverrides(rest), overrides) : customOverrides(rest)}
     >
-      {showIcon && (
-        <div>
-          <MIcon icon={kindIcon} color={colorIcon} size={'24px'} aria-hidden="true" {...__internal?.iconProps}></MIcon>
-        </div>
-      )}
+      {showIcon &&
+        (customIcon ?? (
+          <div>
+            <MIcon
+              icon={kindIcon}
+              color={colorIcon}
+              size="medium"
+              aria-hidden="true"
+              {...__internal?.iconProps}
+            ></MIcon>
+          </div>
+        ))}
       <div style={{ flexGrow: '1' }}>
         {props.title && (
           <div>

@@ -31,6 +31,16 @@
   --epods--padding-left-input: var(--epods--space-inset-s);
   --epods--padding-color-height-input: 14px;
 
+  //success icon
+  --epods--input-positive-icon-after-left-padding: 0 !important;
+  --epods--input-positive-icon-after-left-margin: 0px;
+  --epods--input-success-icon-color: var(--epods--input-icon-fill-success);
+  --epods--input-success-icon-display: visible;
+  //visibility button
+  --epods--input-visibility-button-horizontal-padding: 0px;
+  --epods--input-visibility-button-vertical-padding: 0px;
+  --epods--input-visibility-button-right-margin: var(--epods--space-inset-s);
+  --epods--input-visibility-button-size: var(--epods--space-inset-m2);
   /*
 	 It has the same values independent on the viewport
 	*/

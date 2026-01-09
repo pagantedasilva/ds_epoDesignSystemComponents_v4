@@ -1,7 +1,7 @@
 import React from 'react';
 import { ApplicationNumber } from '../index';
 import { FormControl } from '../../Form-control';
-import { Dropdown } from '../../Dropdown';
+import { Select } from '../../Select';
 import { useState } from 'react';
 import { useStyletron } from '../../../Themes';
 import { TPhaseTypes, TProcedureTypes } from '../types';
@@ -80,7 +80,7 @@ export const Basic = () => {
       <div className="d-flex flex-column border rounded p-m">
         <h2>Select input data</h2>
         <FormControl caption="Select the phase" label={<>Phase</>} className="mr-s">
-          <Dropdown
+          <Select
             className={css({ width: '300px' })}
             id="epo-dropdown-82728"
             value={phaseValue}
@@ -90,7 +90,7 @@ export const Basic = () => {
           />
         </FormControl>
         <FormControl caption="Select the application number" label={<>Application number</>}>
-          <Dropdown
+          <Select
             className={css({ width: '300px' })}
             id="epo-dropdown-82729"
             value={appNumberValue}

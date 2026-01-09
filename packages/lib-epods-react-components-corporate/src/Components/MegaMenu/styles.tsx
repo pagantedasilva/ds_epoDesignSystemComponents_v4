@@ -2,6 +2,12 @@ import { styled } from 'styletron-react';
 import type { StyleObject } from 'styletron-react';
 import { focusRingInset } from '../../Themes/base/focusRing';
 
+const LIST_MIN_WIDTH = '256px';
+const LIST_MAX_WIDTH = '520px';
+const MENU_XL_BREAKPOINT = '1576px';
+const MENU_SM_BREAKPOINT = '768px';
+export const MENU_COLUMN_MAX_WIDTH = '472px';
+
 const commonFocusVisibleValue = {
   ':focus-visible': {
     outline: '0 !important',
@@ -32,12 +38,19 @@ export const commonButtonUnsetStyles: StyleObject = {
   color: 'inherit',
 };
 
-export const listItemStyling = {
+export const closeButtonStyles = {
+  position: 'absolute !important' as any, // was TS error in styletron when set important
+  top: 'var(--epods--space-inset-m)',
+  right: 'var(--epods--space-inset-l)',
+};
+
+export const listItemStyling = (isActive?: boolean): StyleObject => ({
   ...commonStyles,
+  backgroundColor: isActive ? 'var(--epods--color-corporate-cool-grey-87)' : undefined,
   ':focus-within': {
     ...focusRingInset,
   },
-};
+});
 
 export const backButtonStyling: StyleObject = {
   ...commonButtonUnsetStyles,
@@ -57,7 +70,7 @@ export const backButtonStyling: StyleObject = {
 export const ahrefStyling: StyleObject = {
   display: 'block',
   width: '100%',
-  color: 'var(--epods--color-corporate-cool-grey-15)',
+  color: 'var(--epods--color-corporate-cool-grey-15) !important' as any,
   ':hover, :active': {
     textDecoration: 'none',
     cursor: 'pointer',
@@ -74,12 +87,24 @@ export const typeButtonStyling: StyleObject = {
   fontSize: 'inherit',
   lineHeight: 'inherit',
   fontWeight: 'inherit',
+  paddingLeft: '0px',
+  paddingRight: '0px',
   ...commonFocusVisibleValue,
 };
 
-export const parentStyle = {
+export const rootMenuBackgroundContainer = (isLevel3Enabled: boolean): StyleObject => {
+  return {
+    background: `linear-gradient(to right, var(--epods--color-corporate-cool-grey-97) 0 50%, ${isLevel3Enabled ? 'var(--epods--color-corporate-cool-grey-92)' : 'var(--epods--color-corporate-cool-grey-94)'} 50% 100%)`,
+    width: '100%',
+  };
+};
+
+export const parentStyle: StyleObject = {
   display: 'flex',
   height: '100%',
+  position: 'relative',
+  maxWidth: MENU_XL_BREAKPOINT,
+  margin: '0 auto',
 };
 
 export const inFocusStyle = {
@@ -89,25 +114,25 @@ export const inFocusStyle = {
 };
 
 export const level1Style = {
-  display: 'flex',
   width: '100%',
-  minWidth: '495px',
-  justifyContent: 'flex-end',
+  minWidth: LIST_MIN_WIDTH,
   paddingTop: 'var(--epods--space-inset-xl2)',
   paddingRight: 'var(--epods--space-inset-m2)',
   paddingBottom: 'var(--epods--space-inset-xl2)',
   paddingLeft: 'var(--epods--space-inset-l)',
   backgroundColor: 'var(--epods--color-corporate-cool-grey-97)',
+  display: 'block',
 };
 
 export const level2Style = {
-  width: '100%',
+  MaxWidth: LIST_MAX_WIDTH,
+  minWidth: LIST_MIN_WIDTH,
   backgroundColor: 'var(--epods--color-corporate-cool-grey-94)',
-  minWidth: '520px',
 };
 
 export const level3SpaceStyle = {
   width: '100%',
+  minWidth: LIST_MIN_WIDTH,
   flex: 1,
   backgroundColor: 'var(--epods--color-corporate-cool-grey-92)',
 };
@@ -116,7 +141,28 @@ export const childStyle = {
   paddingTop: 'var(--epods--space-inset-xl2)',
   paddingRight: 'var(--epods--space-inset-m2)',
   paddingBottom: 'var(--epods--space-inset-xl2)',
-  paddingLeft: 'var(--epods--space-inset-l)',
+  paddingLeft: 'var(--epods--space-inset-m2)',
+};
+
+export const level1ByColumnTypeContainerStyle = (layoutColumnsType: number): StyleObject => {
+  return {
+    ...level1Style,
+    flex: layoutColumnsType === 3 ? '0 0 35%' : '0 0 40%',
+  };
+};
+
+export const level2ContainerStyle = (layoutColumnsType: number, isLevel3Enabled: boolean): StyleObject => {
+  return {
+    ...level2Style,
+    ...childStyle,
+    flex: layoutColumnsType === 3 && isLevel3Enabled ? '0 0 33%' : 1,
+  };
+};
+
+export const level3ContainerStyle = {
+  ...childStyle,
+  paddingRight: 'var(--epods--space-inset-l)',
+  ...level3SpaceStyle,
 };
 
 export const menuContainerStyle: StyleObject = {
@@ -131,15 +177,21 @@ export const menuContainerStyle: StyleObject = {
 export const headerDesktopStyling: StyleObject = {
   paddingBottom: 'var(--epods--space-inset-xl2)',
   paddingLeft: 'var(--epods--space-inset-m)',
+
+  [`@media screen and (min-width: ${MENU_XL_BREAKPOINT})`]: {
+    width: '468px',
+  },
 };
 
 export const headerMobileStyling: StyleObject = {
+  paddingTop: 'var(--epods--space-inset-m)',
   paddingBottom: 'var(--epods--space-inset-m2)',
   paddingLeft: 'var(--epods--space-inset-m)',
+  paddingRight: 'var(--epods--space-inset-m)',
 };
 
 export const DesktopBreakpointWrapper = styled('div', () => ({
-  '@media screen and (max-width: 768px)': {
+  [`@media screen and (max-width: ${MENU_SM_BREAKPOINT})`]: {
     display: 'none',
   },
 }));

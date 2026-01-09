@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { Accordion } from '../../Components/Accordion';
 import { Button } from '../../Components/Button';
-import { Dropdown } from '../../Components/Dropdown';
+import { Select } from '../../Components/Select';
 import { MIcon } from '../../Components/Icon';
 import { Input } from '../../Components/Input';
 import { Panel } from '../../Components/Panel';
@@ -111,7 +111,7 @@ const AssetOption = ({ assetGroupVars, assetVar, selectCallback, buttonOptions, 
       <div className="d-flex gap-s w-100">
         <div className="flex-grow-1">
           {radioValue == '0' && (
-            <Dropdown
+            <Select
               value={valueOption}
               onChange={(params) => {
                 handleSelectValue(params);
@@ -124,7 +124,7 @@ const AssetOption = ({ assetGroupVars, assetVar, selectCallback, buttonOptions, 
               creatable
               searchable
               clearable={false}
-            ></Dropdown>
+            ></Select>
           )}
           {radioValue == '1' && <Input value={inputValue} onChange={handleInputValue} />}
         </div>
@@ -141,33 +141,39 @@ const AssetOption = ({ assetGroupVars, assetVar, selectCallback, buttonOptions, 
 };
 
 export const NotificationSelectors = ({ selectCallback, buttonOptions, sizeOptions }) => {
-    return (<>
-        <Accordion
-            size="mini"
-            rounded="rounded-lg"
-            accordion
-            chevronPlacement="right"
-        >
-            {Object.keys(notificationDefaultVariables).map((_val, _key) => {
-
-                return (<Panel title={capitalizeFirstLetter(_val)} key={_key}>
-                    {Object.keys(notificationDefaultVariables[_val]).map((_val2, _key2) => {
-                        return (<AssetOption assetGroupVars={_val} assetVar={_val2} selectCallback={selectCallback} buttonOptions={buttonOptions} sizeOptions={sizeOptions} />)
-                    })}
-                </Panel>)
-            })}
-        </Accordion>
-    </>)
-}
+  return (
+    <>
+      <Accordion size="mini" rounded="rounded-lg" accordion chevronPlacement="right">
+        {Object.keys(notificationDefaultVariables).map((_val, _key) => {
+          return (
+            <Panel title={capitalizeFirstLetter(_val)} key={_key}>
+              {Object.keys(notificationDefaultVariables[_val]).map((_val2, _key2) => {
+                return (
+                  <AssetOption
+                    assetGroupVars={_val}
+                    assetVar={_val2}
+                    selectCallback={selectCallback}
+                    buttonOptions={buttonOptions}
+                    sizeOptions={sizeOptions}
+                  />
+                );
+              })}
+            </Panel>
+          );
+        })}
+      </Accordion>
+    </>
+  );
+};
 
 export const buildNotificationStyles = (notificationOptions) => {
-    let _returnString = '';
-    Object.keys(notificationOptions).forEach((_val) => {
-        _returnString += `
+  let _returnString = '';
+  Object.keys(notificationOptions).forEach((_val) => {
+    _returnString += `
 ${_val}: ${notificationOptions[_val]};`;
-    });
-    _returnString;
-    return `
+  });
+  _returnString;
+  return `
 .custom-theme [data-epo='epo-notification-30x'],
 .custom-theme ::part(epo-notification-30x) { ${_returnString}
 }
@@ -175,5 +181,5 @@ ${_val}: ${notificationOptions[_val]};`;
 .custom-theme [data-epo='epo-notification-30x'],
 .custom-theme ::part(epo-notification-30x) { ${_returnString}
 }
-}`
-}
+}`;
+};

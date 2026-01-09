@@ -9,7 +9,7 @@ import { stylesOverrides } from './styles';
 import { useStyletron } from 'styletron-react';
 
 export const Notification = React.forwardRef((props: NotificationProps, ref) => {
-  const { type = 'message', overrides } = props;
+  const { type = 'message', overrides, iconProps, customIcon } = props;
   const [css] = useStyletron();
 
   return (
@@ -18,7 +18,7 @@ export const Notification = React.forwardRef((props: NotificationProps, ref) => 
       overrides={overrides ? mergeOverrides(customOverrides(), overrides) : customOverrides()}
       ref={ref}
       theme={themeMap[type]}
-      __internal={internalOverrides({ stylesOverrides, css, type })}
+      __internal={internalOverrides({ stylesOverrides, css, type, iconProps, customIcon })}
     />
   );
 });

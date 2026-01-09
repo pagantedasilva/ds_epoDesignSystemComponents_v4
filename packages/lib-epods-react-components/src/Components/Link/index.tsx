@@ -82,10 +82,15 @@ const _Link: ComponentWithAs<any, LinkProps> = (props) => {
 export const FunctionalRenderedLink: ForwardRefRenderFunction<typeof _Link, LinkProps & { as?: any }> = (
   props: LinkProps & { as?: any },
   ref
-) => (
-  <_Link {...props} root-ref={ref}>
-    {props.children}
-  </_Link>
-);
+) => {
+  const rootRef = ref || props['root-ref'];
+  const { 'root-ref': _, ...rest } = props;
+
+  return (
+    <_Link {...rest} root-ref={rootRef}>
+      {props.children}
+    </_Link>
+  );
+};
 
 export const Link = React.forwardRef(FunctionalRenderedLink);

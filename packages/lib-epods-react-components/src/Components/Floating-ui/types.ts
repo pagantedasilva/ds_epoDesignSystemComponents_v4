@@ -7,6 +7,10 @@ import {
   UseFloatingOptions,
   UseHoverProps,
   safePolygon,
+  FloatingFocusManagerProps,
+  VirtualElement,
+  FloatingTreeType,
+  ReferenceType,
 } from '@floating-ui/react';
 import type { StyleObject } from 'styletron-react';
 import { HTMLAttributes, ReactNode } from 'react';
@@ -88,7 +92,7 @@ export type IMenuItem =
     } & Omit<IMenuItemBase, 'label'>)
   | IMenuItemBase;
 
-export interface MultiLevelMenuItemProps extends Pick<IFloatingCommonProps, 'renderInPortal'> {
+export interface MultiLevelMenuItemProps extends Pick<IFloatingCommonProps, 'onRefsReady' | 'renderInPortal'> {
   /** The menu item data to render. */
   item: IMenuItem;
   children?: React.ReactNode;
@@ -96,7 +100,7 @@ export interface MultiLevelMenuItemProps extends Pick<IFloatingCommonProps, 'ren
   closeContextMenu?: () => void;
 }
 
-export interface SingleLevelMenuItemProps extends Pick<IFloatingCommonProps, 'renderInPortal'> {
+export interface SingleLevelMenuItemProps extends Pick<IFloatingCommonProps, 'renderInPortal' | 'floatingOverrides'> {
   /** The menu item data to render. */
   item: IMenuItem;
   /** Callback function invoked when the menu item is clicked. */
@@ -121,6 +125,8 @@ export interface IRootMenuContext extends Pick<IDropdownMenuProps, 'overrides'> 
   isMenuOpen?: boolean;
   /** Setter for the menu's opened / closed state. */
   setIsMenuOpen?: React.Dispatch<React.SetStateAction<boolean>>;
+  /** A React ref to the element the list should be anchored to. */
+  anchorEl?: React.RefObject<HTMLElement | null>;
 }
 
 export interface IMenuContext {
@@ -140,6 +146,22 @@ export interface IMenuContext {
   elements: any[];
 }
 
+interface OverrideArgs {
+  /**
+   * Returns the nearest floating tree context, if available.
+   */
+  tree?: FloatingTreeType<ReferenceType> | null;
+  /** The menu item data to render. */
+  item?: IMenuItemBase;
+  /** Props from the single menu item.
+   * @see SingleLevelMenuItemProps
+   */
+  props?: Omit<
+    SingleLevelMenuItemProps & React.ButtonHTMLAttributes<HTMLDivElement>,
+    'item' | 'renderInPortal' | 'floatingOverrides'
+  >;
+}
+
 export interface IFloatingOverrides {
   /** Overrides for the main `useFloating` hook options. */
   useFloatingOverrides?: Partial<UseFloatingOptions> | ((item?: IMenuItem) => Partial<UseFloatingOptions>);
@@ -157,6 +179,15 @@ export interface IFloatingOverrides {
     | ((item?: IMenuItem) => Partial<UseListNavigationProps>);
   /** Overrides for the `useTypeahead` hook. */
   useTypeaheadOverrides?: Partial<UseTypeaheadProps> | ((item?: IMenuItem) => Partial<UseTypeaheadProps>);
+  /**
+   * Overrides for the `FloatingFocusManager` wrapper component around the `<ul>` element.
+   *
+   * This component is used to manage focus states in the FloatingUI components.
+   * @example focusManagerOverrides: { returnFocus: false }
+   */
+  focusManagerOverrides?:
+    | Partial<FloatingFocusManagerProps>
+    | ((item?: IMenuItem) => Partial<FloatingFocusManagerProps>);
   /** Overrides for the `safePolygon` utility, used with `useHover`.
    * @example handleClose: safePolygon(safePolygonOverrides),
    */
@@ -166,6 +197,21 @@ export interface IFloatingOverrides {
    * The props are applied directly to the `<ul>` element.
    */
   floatingPropsOverrides?: React.HTMLProps<HTMLElement> | { [key: string]: string };
+  /**
+   * Overrides for the single list item.
+   * The props are applied to the `getItemProps` function of the useInteractions hook.
+   */
+  itemProps?: {
+    /**
+     * Whether the overrides should be merged with the existing itemProps.
+     * If true, the overrides apply after the existing prop or event listener.
+     */
+    mergeOverrides?: boolean;
+    /**
+     * Overrides for the single list item.
+     */
+    overrides: (args: OverrideArgs) => React.HTMLProps<HTMLElement>;
+  };
 }
 
 export interface IStylesOverrides {
@@ -184,7 +230,7 @@ export interface IStylesOverrides {
   // TODO: contextMenuRootStyles?: StyleObject;
 }
 
-interface IFloatingCommonProps {
+export interface IFloatingCommonProps {
   /** The array of menu items to be rendered in the floating element. */
   items: IMenuItem[];
   /** Callback function invoked when any menu item is clicked. */
@@ -195,6 +241,20 @@ interface IFloatingCommonProps {
   stylesOverrides?: IStylesOverrides;
   /** An external trigger to close the floating element. */
   callToClose?: any;
+  /**
+   * Called when menu DOM refs are ready for access.
+   *
+   * @param refs.reference - Menu trigger element ref
+   * @param refs.floating - Menu container element ref
+   * @param refs.elementsRef - Array of menu item refs
+   * @param refs.item - Associated menu item data
+   */
+  onRefsReady?: (refs: {
+    reference: React.MutableRefObject<Element | VirtualElement | null>;
+    floating: React.MutableRefObject<HTMLElement | null>;
+    elementsRef: React.MutableRefObject<(HTMLButtonElement | null)[]>;
+    item: IMenuItem;
+  }) => void;
   /** If true, portals the floating element into a given container element — by default, outside of the app root and into the body.
    * @default true
    */
@@ -223,7 +283,9 @@ interface IContextMenuProps {
 
 export type TDropdownMenuProps = IFloatingCommonProps & IDropdownMenuProps;
 
-export type TListProps = IFloatingCommonProps & Pick<IDropdownMenuProps, 'buttonComponentStyles'>;
+export type TListProps = Omit<IFloatingCommonProps, 'renderInPortal'> &
+  Pick<IRootMenuContext, 'anchorEl'> &
+  Pick<IDropdownMenuProps, 'buttonComponentStyles'>;
 
 export type TContextMenuProps = IFloatingCommonProps & IContextMenuProps;
 

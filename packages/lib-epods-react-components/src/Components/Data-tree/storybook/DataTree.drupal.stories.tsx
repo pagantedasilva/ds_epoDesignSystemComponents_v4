@@ -8,7 +8,7 @@ import { Dropdown } from '../..';
 import { Badge } from '../../Badge';
 import { Button } from '../../Button';
 import { Column } from '../../Column';
-import { OnChangeParams, Option } from '../../Dropdown/types';
+import { OnChangeParams, Option } from '../../Select/types';
 import { Input } from '../../Input';
 import { Link } from '../../Link';
 import { Tag } from '../../Tag';

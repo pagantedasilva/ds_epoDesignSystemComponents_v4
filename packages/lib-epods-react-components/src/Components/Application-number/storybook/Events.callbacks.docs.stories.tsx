@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { ApplicationNumber } from '../index';
 import { FormControl } from '../../Form-control';
-import { Dropdown } from '../../Dropdown';
+import { Select } from '../../Select';
 import { useStyletron } from '../../../Themes';
 import { TPhaseTypes, TProcedureTypes } from '../types';
 import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
@@ -100,7 +100,7 @@ export const Callbacks = () => {
         <ToasterContainer placement={'bottom'} />
         <div className="d-flex">
           <FormControl caption="Select the phase" label={<>Phase</>} className="mr-s">
-            <Dropdown
+            <Select
               className={css({ width: '300px', marginRight: '20px' })}
               id="epo-dropdown-82728"
               value={phaseValue}
@@ -110,7 +110,7 @@ export const Callbacks = () => {
             />
           </FormControl>
           <FormControl caption="Select the application number" label={<>Application number</>}>
-            <Dropdown
+            <Select
               className={css({ width: '300px' })}
               id="epo-dropdown-82729"
               value={appNumberValue}

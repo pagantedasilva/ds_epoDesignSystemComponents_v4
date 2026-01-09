@@ -2,8 +2,8 @@ import React from 'react';
 import { Card, CardImage } from '..';
 import { useStyletron } from '../../../Themes';
 import { Button } from '../../Button';
-import { CardLabel } from '../../CardLabel';
-import { Tag } from '../../Tag';
+import { CategoryLabel } from '../../CategoryLabel';
+import { Chip } from '../../Chip';
 
 export default {
   title: 'Information/Card/Variants',
@@ -16,11 +16,11 @@ export const PressRelease = () => {
     <Card shadow={false}>
       <CardImage noImage>
         <div className="pt-m">
-          <CardLabel>Press Release</CardLabel>
+          <CategoryLabel>Press Release</CategoryLabel>
           <Button
             className={`position-absolute mr-m ${css({ right: '0' })}`}
             theme="secondary"
-            aria-label="action_name"
+            aria-label="More options"
             shape="circular"
             size="small"
             onlyIcon
@@ -35,18 +35,18 @@ export const PressRelease = () => {
           The EPO published its Annual Review 2022 today. The publication highlights a year of rapid transformatio...
         </p>
         <div className="d-flex gap-xs mt-s">
-          <Tag closeable={false} size="compact">
+          <Chip isDeletable={false} size="small">
             2023
-          </Tag>
-          <Tag closeable={false} size="compact">
+          </Chip>
+          <Chip isDeletable={false} size="small">
             Statistics
-          </Tag>
-          <Tag closeable={false} size="compact">
-            Tag 3
-          </Tag>
-          <Tag closeable={false} size="compact">
-            Tag 4
-          </Tag>
+          </Chip>
+          <Chip isDeletable={false} size="small">
+            Chip 3
+          </Chip>
+          <Chip isDeletable={false} size="small">
+            Chip 4
+          </Chip>
         </div>
       </div>
     </Card>

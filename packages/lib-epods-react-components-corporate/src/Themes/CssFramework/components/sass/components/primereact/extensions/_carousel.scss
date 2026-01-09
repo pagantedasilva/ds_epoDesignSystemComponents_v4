@@ -1,21 +1,22 @@
+@import '../../../../../abstracts/iconography/variables';
+@import '../../../../../abstracts/breakpoints';
+
 :root [data-epo='epo-carousel-#{$version}'] {
-  --epods--primecarousel-root-padding-top: var(--epods--space-inset-m1);
-  --epods--primecarousel-root-padding-right: var(--epods--space-inset-m1);
-  --epods--primecarousel-root-padding-bottom: 0;
-  --epods--primecarousel-root-padding-left: var(--epods--space-inset-m1);
-  --epods--primecarousel-root-width: 1792px;
+  --epods--carousel-dot-color-bg: var(--epods--color-corporate-cool-grey-15);
+  --epods--carousel-dot-color-bg-inverted: var(--epods--color-corporate-cool-grey-87);
+  --epods--carousel-dot-color-bg-inverted-active: var(--epods--color-corporate-cool-grey-97);
+  --epods--color-bg-inverted: var(--epods--color-corporate-cool-grey-97);
+  --epods--color-bg-inverted-hover: var(--epods--color-corporate-neutral-white);
 
-  --epods--primecarousel-carouselindicators-margin-top: var(--epods--space-inset-m2);
-
-  --epods--primecarousel-carouselbuttons-size: var(--epods--space-inset-l);
-  --epods--primecarousel-carouselbuttons-display: flex;
+  --epods--carousel-indicators-height: 8px;
+  --epods--carousel-indicators-size: 16px;
+  --epods--carousel-space-inset-xxs-custom: 6px;
 }
 
 :root [data-epo='epo-carousel-#{$version}'],
 [epo-theme='corporate'] [data-epo='epo-carousel-#{$version}'] {
-  .prime-carousel {
-    padding: var(--epods--primecarousel-root-padding-top) var(--epods--primecarousel-root-padding-right)
-      var(--epods--primecarousel-root-padding-bottom) var(--epods--primecarousel-root-padding-left);
+  .carousel {
+    padding: var(--epods--space-inset-m1) var(--epods--space-inset-m1) 0 var(--epods--space-inset-m1);
 
     .p-carousel {
       position: relative;
@@ -28,38 +29,47 @@
       .p-carousel-indicators {
         bottom: 0;
         width: 100%;
-        margin-top: var(--epods--primecarousel-carouselindicators-margin-top);
+        margin-top: var(--epods--space-inset-m2);
         align-items: center;
         gap: var(--epods--space-inset-m);
+        @media (max-width: $smartphone-plus-xs) {
+          gap: var(--epods--space-inset-xxs);
+        }
 
         .p-carousel-indicator {
           & > * {
             width: var(--epods--space-inset-s2);
             height: var(--epods--space-inset-s2);
             border-radius: 50%;
-            background-color: var(--epods--color-bg-secondary-active);
+            background-color: var(--epods--carousel-dot-color-bg);
             border: none;
+            @media (max-width: $smartphone-plus-xs) {
+              width: var(--epods--carousel-space-inset-xxs-custom);
+              height: var(--epods--carousel-space-inset-xxs-custom);
+            }
           }
 
           &.p-highlight > * {
+            background-color: var(--epods--carousel-dot-color-bg);
             width: var(--epods--space-inset-m);
             height: var(--epods--space-inset-m);
+            @media (max-width: $smartphone-plus-xs) {
+              width: var(--epods--space-inset-xs2);
+              height: var(--epods--space-inset-xs2);
+            }
           }
         }
       }
 
       .p-carousel-next,
       .p-carousel-prev {
-        display: var(--epods--primecarousel-carouselbuttons-display);
         position: absolute;
         z-index: 1;
         bottom: 50%;
-        width: var(--epods--primecarousel-carouselbuttons-size);
-        height: var(--epods--primecarousel-carouselbuttons-size);
-        padding: 8px;
+        width: var(--epods--space-inset-l);
+        height: var(--epods--space-inset-l);
+        padding: var(--epods--space-inset-xs2);
         border: none;
-        background-color: var(--epods--color-bg-primary-active);
-        background-color: black;
         border-radius: 50%;
 
         &.p-carousel-prev {
@@ -74,27 +84,46 @@
 
         & .p-carousel-prev-icon,
         & .p-carousel-next-icon {
-          display: flex;
           color: var(--epods--color-text-inverted);
 
           &:before {
-            font-family: 'EPO-DS-Custom-Icon-Font-V2';
+            font-family: '#{$icomoon-font-family}';
             align-content: center;
           }
         }
+      }
 
-        & .p-carousel-prev-icon {
-          &:before {
-            content: 'arrow_back';
-            font-size: var(--epods--icon-small);
+      /* INVERTED CAROUSEL */
+
+      &.inverted-carousel {
+        .p-carousel-indicators {
+          .p-carousel-indicator > * {
+            background-color: var(--epods--carousel-dot-color-bg-inverted);
+            &:hover {
+              background-color: var(--epods--color-corporate-cool-grey-94);
+              border-radius: 50%;
+            }
+          }
+
+          .p-carousel-indicator.p-highlight > * {
+            background-color: var(--epods--carousel-dot-color-bg-inverted-active);
           }
         }
 
-        & .p-carousel-next-icon {
-          &:before {
-            content: 'arrow_forward';
-            font-size: var(--epods--icon-small);
-          }
+        .p-carousel-prev,
+        .p-carousel-next {
+          background: var(--epods--color-bg-inverted);
+        }
+
+        .p-carousel-prev-icon,
+        .p-carousel-next-icon {
+          color: var(--epods--carousel-dot-color-bg);
+        }
+
+        .p-carousel-content .p-carousel-prev:enabled:hover,
+        .p-carousel-content .p-carousel-next:enabled:hover {
+          border-color: transparent;
+          background: var(--epods--color-bg-inverted-hover);
         }
       }
     }
@@ -144,14 +173,18 @@
     flex-direction: row;
     justify-content: center;
     flex-wrap: wrap;
+    padding: var(--epods--space-inset-xs2);
   }
 
   .p-carousel-indicator > button {
     display: flex;
     align-items: center;
     justify-content: center;
+    &:focus-visible {
+      outline: 0 none;
+      outline-offset: 0;
+    }
   }
-
   /* Vertical */
   .p-carousel-vertical .p-carousel-container {
     flex-direction: column;
@@ -170,15 +203,13 @@
   .p-items-hidden .p-carousel-item.p-carousel-item-active {
     visibility: visible;
   }
-
   /* END CSS FROM PRIMEREACT */
 
   /* BEGIN CSS FROM THEME */
-
   .p-carousel .p-carousel-content .p-carousel-prev,
   .p-carousel .p-carousel-content .p-carousel-next {
-    width: var(--epods--icon-x-large);
-    height: var(--epods--icon-x-large);
+    width: var(--epods--icon-medium-2);
+    height: var(--epods--icon-medium-2);
     border: 0 none;
     background: var(--epods--color-bg-primary);
     border-radius: 50%;
@@ -186,12 +217,19 @@
       background-color 0.2s,
       color 0.2s,
       box-shadow 0.2s;
-    margin: 0.5rem;
+    @media (max-width: $smartphone-plus-xs) {
+      width: var(--epods--icon-large-2);
+      height: var(--epods--icon-large-2);
+    }
   }
-
+  .p-carousel .p-carousel-content .p-carousel-prev {
+    margin-right: var(--epods--space-inset-m);
+  }
+  .p-carousel .p-carousel-content .p-carousel-next {
+    margin-left: var(--epods--space-inset-m);
+  }
   .p-carousel .p-carousel-content .p-carousel-prev:enabled:hover,
   .p-carousel .p-carousel-content .p-carousel-next:enabled:hover {
-    color: #dedede;
     border-color: transparent;
     background: var(--epods--color-bg-primary-hover);
   }
@@ -205,18 +243,14 @@
       0 0 0 4.01px var(--epods--color-border-focus) !important;
   }
 
-  .p-carousel .p-carousel-indicators {
-    padding: 1rem;
-  }
-
   .p-carousel .p-carousel-indicators .p-carousel-indicator {
-    margin-right: 0.5rem;
-    margin-bottom: 0.5rem;
+    margin-right: 0;
+    margin-bottom: 0;
   }
 
   .p-carousel .p-carousel-indicators .p-carousel-indicator button {
-    width: 2rem;
-    height: 0.5rem;
+    width: var(--epods--carousel-indicators-size);
+    height: var(--epods--carousel-indicators-height);
     transition:
       background-color 0.2s,
       color 0.2s,
@@ -225,42 +259,7 @@
   }
 
   .p-carousel .p-carousel-indicators .p-carousel-indicator.p-highlight button {
-    background: var(--epods--color-bg-secondary-active);
+    background: var(--epods--carousel-dot-color-bg);
   }
-
   /* END CSS FROM THEME */
-}
-
-:root [data-epo='epo-controlled-carousel-#{$version}'],
-[epo-theme='corporate'] [data-epo='epo-controlled-carousel-#{$version}'] {
-  .prime-carousel {
-    .p-carousel {
-      &.hide-indicators .p-carousel-content .p-carousel-indicators {
-        display: none;
-      }
-
-      &.phantom-carousel .p-carousel-content .p-carousel-container .p-carousel-prev,
-      &.phantom-carousel .p-carousel-content .p-carousel-container .p-carousel-next {
-        display: none;
-      }
-
-      .p-carousel-prev {
-        & .p-carousel-prev-icon {
-          & .phantom-carousel {
-            color: none !important;
-          }
-        }
-      }
-    }
-
-    &.phantom-carousel .p-carousel .p-carousel-content .p-carousel-prev,
-    &.phantom-carousel .p-carousel .p-carousel-content .p-carousel-next {
-      background: none !important;
-    }
-  }
-
-  &.phantom-carousel .p-carousel .p-carousel-content .p-carousel-prev,
-  &.phantom-carousel .p-carousel .p-carousel-content .p-carousel-next {
-    background: none !important;
-  }
 }

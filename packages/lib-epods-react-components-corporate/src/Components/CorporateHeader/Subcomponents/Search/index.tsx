@@ -6,6 +6,7 @@ import { paddingSize } from '@epo/epods-react-components/lib/Utilities/utils/The
 import { DropdownSelector, DropdownSelectorOption } from '../../../DropdownSelector';
 import { Button } from '../../../Button';
 import { IconButton } from '../../../IconButton';
+import { SelectOverrides } from 'baseui/select';
 
 type DropdownSelectorOptionObject = { label: string; id: string };
 type Variant = 'overlay' | 'inline';
@@ -15,6 +16,15 @@ interface Props extends CorporateHeaderSearchProps {
    *  'inline'  - for mobile
    */
   variant?: Variant;
+
+  /** Controlled active state (for overlay mode) */
+  isActive?: boolean;
+
+  /** Called when active state changes */
+  onActiveChange?: (active: boolean) => void;
+
+  /** Overrides for the DropdownSelector component */
+  dropdownSelectorOverrides?: SelectOverrides;
 }
 
 const CorporateHeaderSearch = React.forwardRef((props: Props, ref: ForwardedRef<HTMLElement>) => {
@@ -26,6 +36,9 @@ const CorporateHeaderSearch = React.forwardRef((props: Props, ref: ForwardedRef<
     className = '',
     searchButtonLabel = 'Search',
     variant = 'inline',
+    isActive: controlledIsActive,
+    dropdownSelectorOverrides,
+    onActiveChange,
     ...rest
   } = props;
 
@@ -33,7 +46,16 @@ const CorporateHeaderSearch = React.forwardRef((props: Props, ref: ForwardedRef<
   const containerRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
 
-  const [isActive, setIsActive] = useState(false);
+  // === Controlled / uncontrolled logic ===
+  const [uncontrolledIsActive, setUncontrolledIsActive] = useState(false);
+  const isActive = controlledIsActive ?? uncontrolledIsActive;
+
+  const setIsActive = (value: boolean) => {
+    if (controlledIsActive === undefined) setUncontrolledIsActive(value);
+    onActiveChange?.(value);
+  };
+
+  // === State ===
   const [inputValue, setInputValue] = useState('');
   const [selectorValue, setSelectorValue] = useState<DropdownSelectorOptionObject[]>([]);
 
@@ -55,18 +77,9 @@ const CorporateHeaderSearch = React.forwardRef((props: Props, ref: ForwardedRef<
 
   // ==== Overlay logic ====
   useEffect(() => {
-    if (variant !== 'overlay') return;
-    const handleClickOutside = (event: MouseEvent) => {
-      if (containerRef.current && !containerRef.current.contains(event.target as Node)) {
-        setIsActive(false);
-      }
-    };
-    document.addEventListener('mousedown', handleClickOutside);
-    return () => document.removeEventListener('mousedown', handleClickOutside);
-  }, [variant]);
-
-  useEffect(() => {
-    if (variant === 'overlay' && isActive) inputRef.current?.focus();
+    if (variant === 'overlay' && isActive) {
+      inputRef.current?.focus();
+    }
   }, [isActive, variant]);
 
   useImperativeHandle(ref, () => containerRef.current as HTMLElement);
@@ -84,10 +97,11 @@ const CorporateHeaderSearch = React.forwardRef((props: Props, ref: ForwardedRef<
 
   const renderSelector = () =>
     DropdownSelectorOptions.length > 0 && (
-      <div className={css({ width: variant === 'overlay' ? '50%' : '20%' })}>
+      <div className={css({ width: variant === 'overlay' ? '50%' : '160px' })}>
         <DropdownSelector
           isCommon
           variant="secondary"
+          overrides={dropdownSelectorOverrides}
           insetFocus
           value={selectorValue}
           onSelect={(value) => handleSelectorChange(value)}

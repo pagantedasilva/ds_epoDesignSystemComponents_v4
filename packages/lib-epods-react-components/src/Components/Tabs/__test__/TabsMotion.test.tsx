@@ -9,7 +9,7 @@ import { Tab } from '../../Tab';
 
 import { customTabOverrides } from '../overrides';
 import { View } from '../view';
-import { SIZE, TYPE } from '../../Dropdown/types';
+import { SIZE, TYPE } from '../../Select/types';
 
 describe('Tabs-motion component', () => {
   const TabsWithThemeDefault = wrappedWithTheme(

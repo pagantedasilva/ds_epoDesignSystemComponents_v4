@@ -1,6 +1,6 @@
 import React from 'react';
 import { Header } from '..';
-import { Dropdown } from '../../Dropdown';
+import { Select } from '../../Select';
 import { FormControl } from '../../Form-control';
 import { useStyletron } from '../../../Themes';
 import { KeyboardShortcutsProvider } from '../../../Lib/KeyboardShortcuts';
@@ -266,13 +266,13 @@ export const PlaygroundLite = ({ ...args }) => {
               </>
             }
           >
-            <Dropdown
+            <Select
               id="epo-dropdown-appSwitcher"
               value={dropdownValue}
               onChange={(params) => setUser(params.value)}
               options={options}
               clearable={false}
-            ></Dropdown>
+            ></Select>
           </FormControl>
         </div>{' '}
       </KeyboardShortcutsProvider>
@@ -389,7 +389,7 @@ export const HeaderV2ALL = ({ ...args }) => {
             </>
           }
         >
-          <Dropdown
+          <Select
             ControlContainerStyle={{ width: '300px' }}
             DropdownContainerStyle={{ width: '300px' }}
             className={css({ width: '300px' })}
@@ -398,7 +398,7 @@ export const HeaderV2ALL = ({ ...args }) => {
             onChange={(params) => setUser(params.value)}
             options={options}
             clearable={false}
-          ></Dropdown>
+          ></Select>
         </FormControl>
       </div>
     </KeyboardShortcutsProvider>

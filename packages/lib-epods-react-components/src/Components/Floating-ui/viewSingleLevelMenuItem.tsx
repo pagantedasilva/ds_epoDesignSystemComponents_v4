@@ -1,5 +1,5 @@
 import * as React from 'react';
-import { SingleLevelMenuItemProps, TOnClick, IMenuItem, IMenuItemBase } from './types';
+import { SingleLevelMenuItemProps, TOnClick, IMenuItemBase, IFloatingCommonProps } from './types';
 import { menuItemWrapperStyles, complexItemWrapperStyles } from './styles';
 import { useFloatingTree, useListItem, useMergeRefs } from '@floating-ui/react';
 import { MenuContext } from './viewMultiLevelMenuItem';
@@ -7,15 +7,21 @@ import { RootMenuContext, RecursiveSubMenu } from '.';
 import { useStyletron, StyleObject } from 'styletron-react';
 import { MenuItem } from './Components/viewMenuElements';
 
-interface MenuItemWrapperProps {
-  item: IMenuItem;
+interface MenuItemWrapperProps extends Pick<IFloatingCommonProps, 'floatingOverrides'> {
+  item: IMenuItemBase;
   forwardedRef: React.ForwardedRef<HTMLDivElement>;
   originalProps: Omit<SingleLevelMenuItemProps, 'item'> & React.ButtonHTMLAttributes<HTMLDivElement>;
   css: (style: StyleObject) => string;
 }
 
-const MenuItemWrapper = ({ item, forwardedRef, originalProps: props, css }: MenuItemWrapperProps) => {
-  const { label, disabled, itemStylesOverrides, closeOnClick = true } = item as IMenuItemBase;
+const MenuItemWrapper = ({
+  item,
+  forwardedRef,
+  originalProps: props,
+  css,
+  floatingOverrides,
+}: MenuItemWrapperProps) => {
+  const { label, disabled, itemStylesOverrides, closeOnClick = true } = item;
   const rootMenuContext = React.useContext(RootMenuContext);
   const { stylesOverrides } = rootMenuContext;
   const { itemWrapperStyles: globalItemWrapperStyles } = stylesOverrides ?? {};
@@ -24,6 +30,10 @@ const MenuItemWrapper = ({ item, forwardedRef, originalProps: props, css }: Menu
   const listItem = useListItem({ label: disabled ? null : label?.toString() });
   const tree = useFloatingTree();
   const isActive = listItem.index === menu.activeIndex;
+
+  const { itemProps: { mergeOverrides = true, overrides = undefined } = {} } = floatingOverrides ?? {};
+
+  const { onKeyDown, onClick, onFocus, ...restOverrides } = overrides?.({ tree, item, props }) ?? {};
 
   return (
     <div
@@ -38,6 +48,10 @@ const MenuItemWrapper = ({ item, forwardedRef, originalProps: props, css }: Menu
             if (closeOnClick) {
               tree?.events.emit('click');
             }
+          }
+
+          if (mergeOverrides && onClick) {
+            onClick(event);
           }
         },
         onKeyDown(event: React.KeyboardEvent<HTMLDivElement>) {
@@ -62,17 +76,29 @@ const MenuItemWrapper = ({ item, forwardedRef, originalProps: props, css }: Menu
 
           // Default Enter behavior for other elements
           if (event.key === 'Enter' && !disabled) {
+            event.preventDefault();
+
             props.onClick?.({ event, item } as TOnClick);
 
             if (closeOnClick) {
               tree?.events.emit('click');
             }
           }
+
+          if (mergeOverrides && onKeyDown) {
+            onKeyDown(event);
+          }
         },
         onFocus(event: React.FocusEvent<HTMLDivElement>) {
           props.onFocus?.(event);
           menu.setHasFocusInside(true);
+
+          if (mergeOverrides && onFocus) {
+            onFocus(event);
+          }
         },
+
+        ...(mergeOverrides ? restOverrides : overrides?.({ tree, item, props })),
       })}
       className={css(
         menuItemWrapperStyles(false, globalItemWrapperStyles, itemStylesOverrides?.itemWrapperStyles, item)
@@ -86,7 +112,7 @@ const MenuItemWrapper = ({ item, forwardedRef, originalProps: props, css }: Menu
 export const SingleLevelMenuItem = React.forwardRef<
   HTMLDivElement,
   SingleLevelMenuItemProps & React.ButtonHTMLAttributes<HTMLDivElement>
->(({ item, renderInPortal, ...props }, forwardedRef) => {
+>(({ item, renderInPortal, floatingOverrides, ...props }, forwardedRef) => {
   const [css] = useStyletron();
   const { label } = item as IMenuItemBase;
   const { stylesOverrides } = React.useContext(RootMenuContext);
@@ -164,10 +190,23 @@ export const SingleLevelMenuItem = React.forwardRef<
           }
         }}
       >
-        <RecursiveSubMenu items={label.items || []} onClick={props.onClick} renderInPortal={renderInPortal} />
+        <RecursiveSubMenu
+          items={label.items || []}
+          onClick={props.onClick}
+          renderInPortal={renderInPortal}
+          floatingOverrides={floatingOverrides}
+        />
       </div>
     );
   }
 
-  return <MenuItemWrapper css={css} forwardedRef={forwardedRef} item={item} originalProps={props} />;
+  return (
+    <MenuItemWrapper
+      css={css}
+      forwardedRef={forwardedRef}
+      item={item as IMenuItemBase}
+      originalProps={props}
+      floatingOverrides={floatingOverrides}
+    />
+  );
 });
