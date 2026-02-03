@@ -50,3 +50,10 @@ node_modules/
 .github/epo/
 
 .vscode
+
+# Ignore GCP credential files
+.github/gha-creds*.json
+gha-creds*.json
+*.service-account.json
+*.key.json
+*.gcloud.json

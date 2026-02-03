@@ -1,0 +1,99 @@
+name: Generate Version Feed
+description: 'Authenticate to GCP, run version feed script for selected package'
+
+on:
+  workflow_dispatch:
+    inputs:
+      node_version:
+        description: 'Node version'
+        required: true
+        default: '20'
+      package:
+        description: 'Choose the package for version-feed update'
+        type: choice
+        required: true
+        default: 'epods-react-components'
+        options:
+          - 'epods-react-components'
+          - 'epods-react-components-corporate'
+          - 'epods-ckeditor-component'
+          - 'epods-ckeditor-build'
+          - 'epods-product-patterns'
+
+env:
+  PACKAGE_NAME: ${{ github.event.inputs.package }}
+
+jobs:
+  generate-feed:
+    if: github.ref_name == 'develop' || startsWith(github.ref_name, 'release')
+    runs-on: design-system-default
+
+    permissions:
+      id-token: write
+      contents: write
+      pull-requests: write
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # fetch full history to avoid push conflicts
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ github.event.inputs.node_version }}
+
+      - name: Setup gcloud SDK
+        uses: google-github-actions/setup-gcloud@v2
+
+      - name: Authenticate to Google Cloud
+        uses: google-github-actions/auth@v2
+        with:
+          credentials_json: ${{ secrets.GAR_NPM_R }}
+
+      - name: Run version feed generation script
+        run: node generate-version-feed.js --packageName ${{ env.PACKAGE_NAME }}
+        working-directory: gar
+
+      - name: Check for version-feed updates
+        id: check-updates
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+
+          # Stage changes
+          git add gar/${{ env.PACKAGE_NAME }}/version-feed.json
+
+          # Check if there is anything to commit
+          if git diff --cached --quiet; then
+            echo "has_changes=false" >> $GITHUB_OUTPUT
+            echo "No changes detected. Skipping PR creation."
+          else
+            echo "has_changes=true" >> $GITHUB_OUTPUT
+            echo "Changes detected. Will create a PR."
+          fi
+
+      - name: Generate timestamp for unique branch name
+        id: timestamp
+        run: echo "value=$(date +%Y%m%d-%H%M%S)" >> $GITHUB_OUTPUT
+
+      - name: Create Pull Request
+        if: steps.check-updates.outputs.has_changes == 'true'
+        uses: peter-evans/create-pull-request@v7
+        with:
+          commit-message: 'Automated Version Feed update'
+          author: 'GitHub Actions <actions@github.com>'
+          branch: version-feed/auto-update-${{ steps.timestamp.outputs.value }}
+          base: ${{ github.ref_name }}
+          title: 'Automated: Update version-feed.json for ${{ env.PACKAGE_NAME }}'
+          body: |
+            This PR was created automatically via a manual workflow trigger from release branch.
+
+            ### What changed?
+            - Version-feed.json file was updated with supported list of versions
+
+            ### Review checklist
+            - [ ] Verify if updated list of packages is correct
+
+          reviewers: 'ayakymova-external, mjoka-external'
