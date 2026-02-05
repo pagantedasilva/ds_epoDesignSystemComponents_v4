@@ -1,4 +1,3 @@
-# .github/workflows/preview.yml
 name: Deploy PR preview
 
 on:
@@ -21,13 +20,52 @@ env:
   NODE_VERSION: '20'
 
 jobs:
+  check-labels:
+    if: github.event.action != 'closed'
+    runs-on: design-system-default
+    outputs:
+      ignore_preview: ${{ steps.check.outputs.ignore_preview }}
+      corporate: ${{ steps.check.outputs.corporate }}
+    steps:
+      - id: check
+        name: Check for PR labels
+        run: |
+          LABELS='${{ toJson(github.event.pull_request.labels.*.name) }}'
+
+          # Check for ignore-preview label
+          if echo "$LABELS" | grep -q "ignore-preview"; then
+            echo "'ignore-preview' label found - skipping preview deployment"
+            echo "ignore_preview=true" >> $GITHUB_OUTPUT
+          else
+            echo "No 'ignore-preview' label - will proceed with preview"
+            echo "ignore_preview=false" >> $GITHUB_OUTPUT
+          fi
+          
+          # Check for corporate label
+          if echo "$LABELS" | grep -q "corporate"; then
+            echo "'corporate' label found - will deploy epods-react-components-corporate"
+            echo "corporate=true" >> $GITHUB_OUTPUT
+          else
+            echo "No 'corporate' label - skipping epods-react-components-corporate"
+            echo "corporate=false" >> $GITHUB_OUTPUT
+          fi
+
   deploy-preview:
+    needs: check-labels
+    if: github.event.action != 'closed' && needs.check-labels.outputs.ignore_preview != 'true'
     env:
       # add .map files (source maps) to the storybook build to help with debugging on GH pages
       DEBUG_ENABLE: 'cheap-source-map'
       
     runs-on: design-system-default
     steps:
+      - name: Log - show received outputs
+        run: |
+          echo "Received from check-labels job:"
+          echo "ignore_preview: '${{ needs.check-labels.outputs.ignore_preview }}'"
+          echo "corporate: '${{ needs.check-labels.outputs.corporate }}'"
+          echo "Event action: '${{ github.event.action }}'"
+
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
@@ -48,24 +86,49 @@ jobs:
           ref: master
           path: ./.github/epo
 
-      - name: Setup Pages
+      - name: Setup Pages & Build
         uses: ./.github/epo/composite/build
-        if: github.event.action != 'closed'
         with:
           build-config: |
             dir: "."
-            buildCmds: NODE_OPTIONS="--max-old-space-size=8192" pnpm install --no-frozen-lockfile && pnpm --filter @epo/* run build-prod && pnpm run lib-react-ui:build-storybook && pnpm run lib-react-ui-corporate:build-storybook 
+            buildCmds: NODE_OPTIONS="--max-old-space-size=8192" pnpm install --no-frozen-lockfile && pnpm --filter @epo/* run build-prod && pnpm run lib-react-ui:build-storybook
           build-tool: npm
       
-      - name: Deploy corporate preview
+      - name: Build Corporate Storybook
+        if: needs.check-labels.outputs.corporate == 'true'
+        run: pnpm run lib-react-ui-corporate:build-storybook
+
+      - name: Deploy Corporate PR Preview
+        if: needs.check-labels.outputs.corporate == 'true'
         uses: rossjrw/pr-preview-action@v1
         with:
           umbrella-dir: ./pr-preview/corporate
           source-dir: ./packages/lib-epods-react-components-corporate/.out
-          custom-url: pages.git.epo.org/design-system/ds_epoDesignSystemComponents_v4
+          pages-base-url: pages.git.epo.org/design-system/ds_epoDesignSystemComponents_v4
+          action: deploy
       
-      - name: Deploy preview
+      - name: Deploy PR Preview
         uses: rossjrw/pr-preview-action@v1
         with:
           source-dir: ./packages/lib-epods-react-components/.out
-          custom-url: pages.git.epo.org/design-system/ds_epoDesignSystemComponents_v4
+          pages-base-url: pages.git.epo.org/design-system/ds_epoDesignSystemComponents_v4
+          action: deploy
+  
+  cleanup:
+    if: github.event.action == 'closed'
+    runs-on: design-system-default
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Remove PR Preview
+        uses: rossjrw/pr-preview-action@v1
+        with:
+          action: remove
+
+      - name: Remove Corporate PR Preview
+        uses: rossjrw/pr-preview-action@v1
+        with:
+          umbrella-dir: /pr-preview/corporate
+          action: remove

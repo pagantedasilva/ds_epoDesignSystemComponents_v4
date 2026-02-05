@@ -387,6 +387,10 @@ npm run lib-react-ui-corporate:storybook
 You can now access the documentation site [locally](http://localhost:3000).
 Changes to the docs will hot reload the site.
 
+---
+
+#### PR Previews
+
 Every open Pull Request has a built Storybook on the GitHub pages (the link to it is available once the `Deploy PR preview` GitHub action succeeds).
 
 - the Neutral storybook is available via URL:
@@ -394,6 +398,111 @@ Every open Pull Request has a built Storybook on the GitHub pages (the link to i
 
 - the Corporate storybook is available via URL:
   `https://pages.git.epo.org/design-system/ds_epoDesignSystemComponents/pr-preview/corporate/pr-<PR number>/`
+
+#### Deploy Corporate Storybook
+
+By default, only the Neutral Storybook is deployed. Add the `corporate` label to also deploy the Corporate Storybook.
+
+1. Open your PR on GitHub.
+2. Select **Labels**.
+3. Apply the `corporate` label.
+
+| Label       | What gets deployed  |
+| ----------- | ------------------- |
+| None        | Neutral only        |
+| `corporate` | Neutral + Corporate |
+
+> **💡 Tip**: labels take effect on the next push. Add your label first, then push – or push after adding the label.
+
+---
+
+#### 🚫 Skipping the PR Preview Deployment (if applicable)
+
+For PRs that do **not** require PR preview deployment – such as documentation updates, internal tooling or CI/CD workflows – you may skip the preview deployment.
+
+The deployment can be skipped by adding `ignore-preview` label to PR:
+
+1. Open your PR on GitHub.
+2. Select **Labels**.
+3. Apply the `ignore-preview` label.
+
+| When added             | Effect                                       |
+| ---------------------- | -------------------------------------------- |
+| **Before PR creation** | No preview is created                        |
+| **During development** | Existing preview stays, but won't be updated |
+
+> **💡 Tip**: useful for draft PRs or work-in-progress changes that don't need previews yet.
+
+---
+
+##### Workflow overview
+
+```mermaid
+flowchart LR
+    PR((PR Event)) --> CLOSED{closed?}
+
+    CLOSED -->|Yes| CLEANUP{{Cleanup}}
+    CLOSED -->|No| CHECK{{Check-labels}}
+
+    CHECK --> IGNORE{ignore-preview}
+
+    IGNORE -->|Yes| SKIP((skipped))
+    IGNORE -->|No| DEPLOY{{deploy-preview}}
+
+    DEPLOY --> LIB[Build and deploy neutral]
+    LIB --> CORP{corporate}
+    CORP -->|Yes| LIB_CORP[Build and deploy corporate]
+    CORP -->|No| DONE((done))
+    LIB_CORP --> DONE
+    CLEANUP --> REMOVED((removed))
+
+    style CHECK fill:#5C6BC0,color:#fff
+    style DEPLOY fill:#5C6BC0,color:#fff
+    style CLEANUP fill:#5C6BC0,color:#fff
+    style CLOSED fill:#26A69A,color:#fff
+    style IGNORE fill:#FF8A65,color:#fff
+    style CORP fill:#FF8A65,color:#fff
+```
+
+| Scenario                                  | Result                                                                                  |
+| ----------------------------------------- | --------------------------------------------------------------------------------------- |
+| PR opened/synced                          | ✅ Build & Deploy preview: `epods-react-components`                                     |
+| PR opened/synced + `corporate` label      | ✅ Build & Deploy preview:`epods-react-components` + `epods-react-components-corporate` |
+| PR opened/synced + `ignore-preview` label | ⏭️ Skip preview deployment                                                              |
+| PR closed                                 | 🧹 Remove all previews                                                                  |
+
+##### Scenario 1: Normal PR (no labels)
+
+```
+PR Opened → check-labels → deploy (neutral only) → Preview Live
+PR Sync   → check-labels → deploy (neutral only) → Preview Updated
+PR Closed → check-labels → cleanup → Previews Removed
+```
+
+##### Scenario 2: PR with `corporate` label
+
+```
+PR Opened → check-labels → deploy (neautral + corporate) → Both Previews Live
+PR Sync   → check-labels → deploy (neautral + corporate) → Both Previews Updated
+PR Closed → check-labels → cleanup → Both Previews Removed
+```
+
+##### Scenario 3: PR with `ignore-preview` label
+
+```
+PR Opened → check-labels → (deploy skipped) → No Preview
+PR Sync   → check-labels → (deploy skipped) → No Preview
+PR Closed → cleanup → Cleanup runs (removes any existing previews)
+```
+
+##### Scenario 4: PR with both `ignore-preview` and `corporate` labels
+
+```
+PR Opened → check-labels → (deploy skipped) → No Preview
+PR Closed → cleanup → Both Previews Removed (if they existed)
+```
+
+---
 
 Where possible, please add tests for any changes you make.
 Tests can be run with `npm run test`.

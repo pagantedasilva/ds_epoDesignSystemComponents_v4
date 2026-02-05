@@ -20,6 +20,7 @@ To see more specifics and the details of the workflow, such as the [workflow ste
 ### Deploy PR preview
 
 This workflow will create a folder inside `pr-preview` on the `gh-pages` branch with the name `pr-<PR_NUMBER>`. This folder will include the files for the static side provided by building Storybook. This will publish Storybook with the changes of the specific PR. You will get a comment in the PR once the action finishes successfully and Storybook is deployed to GitHub pages. The comment will contain the link to the deployment that follows the pattern `<BASE_GH_PAGES_URL>/pr-preview/pr-<PR_NUMBER>`.
+The deployment is skipped when the `ignore-preview` label is present on the PR.
 
 The file is located in `.github/workflows/pr-preview.yml`.
 
@@ -35,6 +36,20 @@ The file is located in `.github/workflows/pr-preview.yml`.
 | ![pr preview GitHub actions](images/pr-preview.png) |
 | :-------------------------------------------------: |
 |        _Comment from the PR preview action_         |
+
+#### Workflow triggers
+
+**PR Actions**: `opened`, `reopened`, `synchronize`, `closed`
+
+> **Note**: the workflow does **not** trigger on the `labeled` event. Labels are evaluated when any of the above actions occur.
+
+#### Job conditions
+
+| Job              | Condition                                           | Description                                            |
+| ---------------- | --------------------------------------------------- | ------------------------------------------------------ |
+| `check-labels`   | `action != 'closed'`                                | Checks for `ignore-preview` and `corporate` labels     |
+| `deploy-preview` | `action != 'closed'` AND `ignore_preview != 'true'` | Builds and deploys Storybook previews                  |
+| `cleanup`        | `action == 'closed'`                                | Remove all existing previews for neutral and corporate |
 
 ### Check changeset for PR
 
