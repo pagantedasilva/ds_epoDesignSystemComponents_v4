@@ -4,7 +4,6 @@ import { Breadcrumbs, BreadcrumbsProps } from '..';
 import { Decorator } from '../../../Utilities/Storybook/DocsDecorator';
 import { examplesJson, infoDescription } from './config/DocsConfig';
 import { argTypes } from './config/argTypes';
-import { IItems } from '../types';
 
 export default {
   title: 'Navigation/Breadcrumbs',

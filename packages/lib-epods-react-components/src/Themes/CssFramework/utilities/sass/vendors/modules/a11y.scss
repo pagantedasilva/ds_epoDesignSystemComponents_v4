@@ -1,0 +1,122 @@
+@charset 'UTF-8';
+
+@import '../../../../abstracts/breakpoints', '../../../../abstracts/mixins';
+
+// Global CSS for Screen Reader Support
+// hides the element visually, but leaves it accessible to screen readers.
+.sr-only,
+.visually-hidden {
+  position: absolute !important;
+  left: -10000px;
+  width: 1px !important;
+  height: 1px !important;
+  padding: 0 !important;
+  margin: -1px !important;
+  overflow: hidden !important;
+  clip: rect(0, 0, 0, 0) !important;
+  white-space: nowrap !important;
+  border-width: 0 !important;
+}
+
+// show unstyled element on focus (for skip links)
+.sr-only-focusable:focus {
+  position: static !important;
+  width: auto !important;
+  height: auto !important;
+  padding: inherit !important;
+  margin: inherit !important;
+  overflow: visible !important;
+  clip: auto !important;
+  white-space: normal !important;
+}
+
+// Focus ring utilities
+.focus-ring:focus {
+  // using boxShadow instead of outline makes "focus-ring" follow
+  // the button's border radius.
+  // 2.01px is used for consistent rendering of the focus ring across different browsers, zoom levels, and screens with different pixel densities
+  box-shadow:
+    0 0 0 2.01px var(--epods--color-bg),
+    0 0 0 4.01px var(--epods--color-border-focus) !important;
+  // keep transparent outline so it is visible on Windows High-Contrast Mode.
+  // https://sarahmhigley.com/writing/whcm-quick-tips/
+  outline: 2.01px solid transparent !important;
+  outline-offset: 0;
+  z-index: 1;
+}
+
+.focus-ring-outline:focus {
+  outline: 2.01px solid var(--epods--color-border-focus) !important;
+  outline-offset: 0;
+}
+
+.focus-ring-inset:focus {
+  box-shadow: 0 0 0px 2.01px var(--epods--color-border-focus) inset !important;
+  outline: 2.01px solid transparent !important;
+  outline-offset: 0;
+  z-index: 1;
+}
+
+.focus-ring-no-gap:focus {
+  box-shadow: 0 0 0px 2.01px var(--epods--color-border-focus) !important;
+  outline: 2.01px solid transparent !important;
+  outline-offset: 0;
+  z-index: 1;
+}
+
+// TODO add focus ring for inverted case
+// TODO update focus utilities
+// keyboard focus only (not to show outline on mouse click)
+// .focus-keyboard:focus:not(:focus-visible) {
+//   outline: none !important;
+// }
+
+// .focus-keyboard:focus-visible {
+//   outline: 2px solid var(--epods--color-bg-primary) !important;
+//   outline-offset: 2px !important;
+// }
+
+// Reduced motion support
+@media (prefers-reduced-motion: reduce) {
+  .motion-reduce {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  // global reduction with opt-out via .motion-safe class
+  // Elements with .motion-safe will retain their animations
+  *:not(.motion-safe):not(.motion-safe *),
+  *:not(.motion-safe):not(.motion-safe *)::before,
+  *:not(.motion-safe):not(.motion-safe *)::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+// Skip Link - for keyboard navigation (with legacy skiplinks id support)
+.skip-link,
+.skip-links a,
+#skiplinks a {
+  position: absolute;
+  top: -40px;
+  left: 0px;
+  color: black;
+  background: white;
+  -webkit-transition: top 0.5s ease-out;
+  transition: top 0.5s ease-out;
+  z-index: 100;
+}
+
+.skip-link:focus,
+.skip-links a:focus,
+#skiplinks a:focus {
+  top: 0 !important;
+}
+
+// PrimeReact legacy support
+.p-hidden-accessible {
+  opacity: 0;
+}

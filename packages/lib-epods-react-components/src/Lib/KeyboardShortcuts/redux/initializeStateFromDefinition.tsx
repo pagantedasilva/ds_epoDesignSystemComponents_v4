@@ -73,7 +73,11 @@ export function initializeStateFromDefinition(
 		.concat(options.includeSpotlight ? [SHORTCUT_SPOTLIGHT_SHORTCUT, SHORTCUT_VOICE_SHORTCUT] : [])
 		.concat(allShortcuts)
 		.reduce((acc, item) => {
-			const keys = (previousState as State)?.shortcuts[item.id]?.keys ?? item.initialKeys;
+			const previousShortcuts = (previousState as State)?.shortcuts[item.id]
+			const keys = previousShortcuts && previousShortcuts?.keys === previousShortcuts?.initialKeys ?
+			 	previousShortcuts?.keys :
+				item.initialKeys;
+
 			const hasConflict =
 				(previousState as State)?.shortcuts[item.id]?.hasConflict ||
 				newShortcutConflictingIds.includes(item.id);

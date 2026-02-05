@@ -33,7 +33,7 @@ export const CustomItemsHorizontal = () => {
 		{
 			id: '0.1',
 			label: (
-				<div className="d-flex align-items-strech">
+				<div className="d-flex align-items-stretch">
 					<div className="p-m bg-canvas mr-m">
 						IMG
 					</div>
@@ -48,7 +48,7 @@ export const CustomItemsHorizontal = () => {
 		{
 			id: '0.2',
 			label: (
-				<div className="d-flex align-items-strech">
+				<div className="d-flex align-items-stretch">
 					<div className="p-m bg-canvas mr-m">
 						IMG
 					</div>
@@ -79,7 +79,7 @@ export const CustomItemsHorizontal = () => {
 		{
 			id: '0.4',
 			label: (
-				<div className="d-flex align-items-strech">
+				<div className="d-flex align-items-stretch">
 					<div className="p-m bg-canvas mr-m">
 						IMG
 					</div>
@@ -94,7 +94,7 @@ export const CustomItemsHorizontal = () => {
 		{
 			id: '0.3',
 			label: (
-				<div className="d-flex align-items-strech">
+				<div className="d-flex align-items-stretch">
 					<div className="p-m bg-canvas mr-m">
 						IMG
 					</div>

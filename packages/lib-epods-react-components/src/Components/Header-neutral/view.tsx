@@ -118,14 +118,17 @@ export const View = forwardRef<HTMLElement, IDummyProps>((props, ref) => {
       <HeaderContainer className={'pl-s ' + css({ ...headerContainerStyle })} {...rest} ref={ref}>
         <div data-header="product" className="d-flex align-items-center">
           {toggleSidebar && (
-            <SidebarToggle
-              sidebarIconToggleClassName={sidebarIconToggleClassName}
-              size={size}
-              onClickSidebarToggle={(state) => onClickSidebarToggle && onClickSidebarToggle(state)}
-              onTouchStartSidebarToggle={(state) => onTouchStartSidebarToggle && onTouchStartSidebarToggle(state)}
-              sidebarIsOpen={sidebarIsOpen}
-              sidebarButton={sidebarButton}
-            />
+            <>
+              <SidebarToggle
+                sidebarIconToggleClassName={sidebarIconToggleClassName}
+                size={size}
+                onClickSidebarToggle={(state) => onClickSidebarToggle && onClickSidebarToggle(state)}
+                onTouchStartSidebarToggle={(state) => onTouchStartSidebarToggle && onTouchStartSidebarToggle(state)}
+                sidebarIsOpen={sidebarIsOpen}
+                sidebarButton={sidebarButton}
+              />
+              <HeaderDivider />
+            </>
           )}
           {productLogo && (
             <ProductLogo

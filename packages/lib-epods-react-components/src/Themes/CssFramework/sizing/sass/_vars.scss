@@ -192,6 +192,9 @@
   /***/
   /* Spacing - Inset Strech */
   /* ------------------------- */
+  --epods--space-inset-stretch-s: var(--epods--space-inset-s2) var(--epods--space-inset-s);
+  --epods--space-inset-stretch-m: var(--epods--space-inset-m2) var(--epods--space-inset-m2);
+  // deprecated TODO remove in v5
   --epods--space-inset-strech-s: var(--epods--space-inset-s2) var(--epods--space-inset-s);
   --epods--space-inset-strech-m: var(--epods--space-inset-m2) var(--epods--space-inset-m2);
 
@@ -262,21 +265,41 @@
     --epods--space-inset-negative-xxl: -64px;
   }
 
-  /* z-Index */
+  /***/
+  /* z-Index layering system */
+  /* ------------------------- */
+  // Layer 0 (2-3)      → Local stacking contexts (cards, internal elements)
+  // Layer 1 (1000-1010) → Temporary overlays (dropdown, context-menu)
+  // Layer 2 (1020-1030) → Sticky/Fixed positioning (headers, navbars)
+  // Layer 3 (1040-1060) → Modal layer (backdrop → off-canvas/drawer → dialog)
+  // Layer 4 (1070-1080) → Floating elements (popover → tooltip)
+  // Layer 5 (1090-1100) → Notifications (always on top)
+
+  // Layer 0: Local stacking contexts (within components)
   --epods--zindex-switcher-card-expanded: 2;
   --epods--zindex-switcher-card-dragging: 3;
+
+  // Layer 1: Temporary overlays (dropdowns, menus)
   --epods--zindex-dropdown: 1000;
+  --epods--zindex-context-menu: 1010;
+
+  // Layer 2: Sticky and fixed positioning
   --epods--zindex-sticky: 1020;
   --epods--zindex-fixed: 1030;
+
+  // Layer 3: Modal layer (backdrop → panels → dialog)
   --epods--zindex-modal-backdrop: 1040;
   --epods--zindex-off-canvas: 1050;
-  --epods--zindex-drawer: 1060;
-  --epods--zindex-dialog: 1070;
-  --epods--zindex-notification: 1080;
-  --epods--zindex-feedback: 1090;
-  --epods--zindex-context-menu: 1100;
-  --epods--zindex-popover: 1110;
-  --epods--zindex-tooltip: 1120;
+  --epods--zindex-drawer: 1050;
+  --epods--zindex-dialog: 1060;
+
+  // Layer 4: Floating elements (interactive content)
+  --epods--zindex-popover: 1070;
+  --epods--zindex-tooltip: 1080;
+
+  // Layer 5: Notifications (always visible on top)
+  --epods--zindex-notification: 1090;
+  --epods--zindex-feedback: 1100;
 
   --epods--toolbar-button-height: 36px;
   --epods--toolbar-button-width: 40px;

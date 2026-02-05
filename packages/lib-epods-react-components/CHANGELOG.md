@@ -4,13 +4,60 @@ Enforced usage of version-specific aliases for `@epo/epods-react-components` to 
 All consumers `@epo/epods-react-components` starting from version 4 must install the package using an alias that targets the appropriate major version:
 
 ```
-  npm install @epo/epods-react-components@npm:@epo/epods-react-components-v4@^4.3.0
+  npm install @epo/epods-react-components@npm:@epo/epods-react-components-v4@^4.7.0
 ```
 
 Please update your package.json accordingly.
 
 > ⚠️ **IMPORTANT!**
 > Omitting the alias may result in incorrect version resolution or package unavailability due to GAR cleanup routines.
+
+---
+
+## 4.7.0 (2026-02-04)
+
+### Feat
+
+- **CSS utilities** ([#526](https://git.epo.org/design-system/ds_epoDesignSystemComponents_v4/pull/526)):
+  - added new utility stylesheets (available also from main utility stylesheet): a11y, z-index, interactions (cursor, zoom and user-selecting)
+  - updated shadow utility with DS elevations
+- **HeaderNeutral** ([#483](https://git.epo.org/design-system/ds_epoDesignSystemComponents_v4/pull/483)):
+   - added divider between sidebar button and app logo
+   - changed icon wrapper size of app logo
+- **FileUpload** ([#540](https://git.epo.org/design-system/ds_epoDesignSystemComponents_v4/pull/540)):
+   - removed icon
+   - updated variants
+   - added corporate template
+- **Header**: deprecated the legacy component ([#534](https://git.epo.org/design-system/ds_epoDesignSystemComponents_v4/pull/534))
+
+### Bug fixes
+
+- **Keyboard shortcut manager** ([#503](https://git.epo.org/design-system/ds_epoDesignSystemComponents_v4/pull/503)):
+  - updated default shortcut to **Shift+F9** to open/close keyboard shortcut drawer
+  - fixed issue with updating state for keys saved in `localStorage`
+- **Grid** ([#478](https://git.epo.org/design-system/ds_epoDesignSystemComponents_v4/pull/478)):
+   - updated `.container` margin for the corresponding responsive breakpoints
+   - adjusted column gutter for different types of columns and set it to 24 px for all
+   - cleaned up unused CSS variables 
+- **Breadcrumbs**: added custom navigation handler to support navigation links and perform smooth router navigation ([#520](https://git.epo.org/design-system/ds_epoDesignSystemComponents_v4/pull/520))
+- **Slider** ([#518](https://git.epo.org/design-system/ds_epoDesignSystemComponents_v4/pull/518)):
+  - added support for **Home** and **End** keys
+  - addressed accessibility issues:
+     - updated styles and behaviour in disabled mode
+     - removed default `aria-label` values
+     - updated interactive area size
+- **SplitButton**: fixed the overrides in `actionButtonProps` affecting text alignment, long-text behaviour and icon spacing ([#485](https://git.epo.org/design-system/ds_epoDesignSystemComponents_v4/pull/485), v3 PR [#150](https://git.epo.org/design-system/ds_epoDesignSystemComponents/pull/150))
+- **ApplicationNumber** ([#500](https://git.epo.org/design-system/ds_epoDesignSystemComponents_v4/pull/500)):
+   - added border radius when no language is selected
+   - fixed z-index on tooltip
+- **TreeView** ([#506](https://git.epo.org/design-system/ds_epoDesignSystemComponents_v4/pull/506)):
+   - removed different colour for selected parent node
+   - standardised the colour for parent and child node
+
+### Documentation
+
+- **Grid** (Storybook): updated the **Layout/Grid** story with a link to the Flex grid page of our website
+- **Breadcrumbs** (Storybook): added the **Breadcrumbs/Variants/EventHandler** story with the custom navigation handler
 
 ---
 
@@ -38,8 +85,8 @@ Please update your package.json accordingly.
   - added FloatingFocusManager overrides ([v3 PR](https://git.epo.org/design-system/ds_epoDesignSystemComponents/pull/180)),
   - improved FloatingListMenu compoment and its responsiveness, add props - `onRefsReady` and `anchorEl` ([v3 PR](https://git.epo.org/design-system/ds_epoDesignSystemComponents/pull/136)).
 
+### Bug fixes
 
-### Bug fixes 
 - **Breadcrumbs**: fixed when prop `collapsePopover` is true to show the correctly collapsed items ([#422](https://git.epo.org/design-system/ds_epoDesignSystemComponents_v4/pull/422)).
 - **Button**: fixed improper buttons color scheme on inverted theme ([#413](https://git.epo.org/design-system/ds_epoDesignSystemComponents_v4/pull/413)).
 - **ButtonGroup**: fixed typo in stories: `beha**r**viours` -> `behaviours` ([#412](https://git.epo.org/design-system/ds_epoDesignSystemComponents_v4/pull/412)).

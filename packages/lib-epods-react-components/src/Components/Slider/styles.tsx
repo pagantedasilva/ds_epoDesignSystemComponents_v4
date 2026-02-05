@@ -72,7 +72,7 @@ export const sliderThumbStyles = (props: IDummyProps) => {
           color: props.disabled ? 'var(--epods--color-text-disabled)' : 'var(--epods--color-text-primary)',
           fontSize: 'var(--epods--font-size-p)',
           boxShadow: 'var(--epods--slider--thumbShadow)',
-          ':focus': props.disabled ? null : focusRing,
+          ':focus': focusRing,
         };
       }
       return {
@@ -98,11 +98,20 @@ export const sliderThumbStyles = (props: IDummyProps) => {
             ? 'var(--epods--slider--splittingThumbBorderRadius)'
             : 'var(--epods--slider--thumbBorderRadius)',
         ...borderWidth('1px'),
-        borderColor: 'var(--epods--color-border)',
+        borderColor: props.disabled ? 'var(--epods--color-border-light)' : 'var(--epods--color-border)',
         borderStyle: 'solid',
         backgroundColor: 'var(--epods--color-grey-0)',
         boxShadow: 'var(--epods--slider--thumbShadow)',
-        ':focus': props.disabled ? null : focusRing,
+        ':focus': focusRing,
+        ':after': {
+          width: 'var(--epods--slider--thumb-height)',
+          content: '""',
+          position: 'absolute',
+          top: 0,
+          left: '50%',
+          transform: 'translate(-50%, 0)',
+          bottom: 0,
+        },
       };
     },
   };

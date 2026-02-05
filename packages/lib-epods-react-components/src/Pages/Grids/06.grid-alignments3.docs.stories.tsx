@@ -1,4 +1,3 @@
-import { spawn } from 'child_process';
 import React from 'react';
 import { Badge } from '../../Components/Badge';
 import { Toggle } from '../../Components/Toggle';
@@ -18,14 +17,14 @@ export default {
 						#docs-root .sbdocs.sbdocs-content {
 							max-width: none !important;
 						}
-                        .bd-example-border-utils [class^="border"] {
-                            display: inline-block;
-                            width: 50px;
-                            height: 50px;
-                            margin: 2px;
-                            background-color: #f5f5f5;
-                        }
-                        `}
+            .bd-example-border-utils [class^="border"] {
+              display: inline-block;
+              width: 50px;
+              height: 50px;
+              margin: 2px;
+              background-color: #f5f5f5;
+            }
+            `}
           </style>
           <GridAlignments3 />
         </div>

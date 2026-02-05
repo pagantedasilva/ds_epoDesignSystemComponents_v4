@@ -2,7 +2,6 @@
   .p-fileupload-buttonbar {
     background: $panelHeaderBg;
     padding: $panelHeaderPadding;
-    border: $panelHeaderBorder;
     color: $panelHeaderTextColor;
     border-bottom: 0 none;
     border-top-right-radius: $borderRadius;
@@ -16,8 +15,6 @@
 
   .p-fileupload-content {
     background: $panelContentBg;
-    padding: $fileUploadContentPadding;
-    border: $panelContentBorder;
     color: $panelContentTextColor;
     border-bottom-right-radius: $borderRadius;
     border-bottom-left-radius: $borderRadius;
@@ -48,10 +45,10 @@
       margin-bottom: var(--epods--space-inset-m);
 
       .p-message-wrapper {
-        padding: 11px 10px;
+        padding: $fileUploadMessageWrapperPaddings;
         display: flex;
         align-items: center;
-        border: 2px solid var(--epods--color-signal-error-border);
+        border: 1px solid var(--epods--color-signal-error-border);
         border-radius: var(--epods--border-radius);
         background: var(--epods--color-signal-error-bg);
 
@@ -111,6 +108,7 @@
         line-height: var(--epods--line-height-p);
         padding: 0;
       }
+
       .p-message-close.p-link {
         margin-left: auto;
         overflow: hidden;

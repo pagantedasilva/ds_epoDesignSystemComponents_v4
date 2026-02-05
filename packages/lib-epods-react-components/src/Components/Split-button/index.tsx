@@ -4,6 +4,7 @@ import { ButtonGroup } from '../Button-group';
 import { DropdownButton } from '../Dropdown-button';
 import { IDummyProps } from './types';
 import { TItem } from '../Dropdown-button/types';
+import { mergeOverrides } from 'baseui';
 
 export const SplitButton = React.forwardRef((props: IDummyProps, ref: any) => {
   const {
@@ -77,15 +78,18 @@ export const SplitButton = React.forwardRef((props: IDummyProps, ref: any) => {
         children={_label}
         {..._iconB}
         aria-label={labeledBy == 'icon' ? _label : undefined}
-        overrides={{
-          BaseButton: {
-            props: {
-              role: 'button',
-              'aria-pressed': selected,
-              'aria-checked': undefined,
+        overrides={mergeOverrides(
+          {
+            BaseButton: {
+              props: {
+                role: 'button',
+                'aria-pressed': selected,
+                'aria-checked': undefined,
+              },
             },
           },
-        }}
+          actionButtonProps?.overrides
+        )}
       />
       <DropdownButton
         {...optionsButtonProps}

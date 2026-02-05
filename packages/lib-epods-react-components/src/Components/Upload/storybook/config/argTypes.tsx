@@ -1,30 +1,105 @@
 export const argTypes = {
   mode: {
-    table: { category: 'Control' },
+    description:
+      'Defines the mode of operation. Advanced mode provides full upload functionality, basic mode is simplified',
+    table: {
+      category: 'Control',
+      type: { summary: "'advanced' | 'basic'" },
+      defaultValue: { summary: 'advanced' },
+    },
     control: { type: 'select', options: ['advanced', 'basic'] },
     options: ['advanced', 'basic'],
     defaultValue: 'advanced',
   },
-  disabled: { table: { category: 'Control' }, control: { type: 'boolean' }, defaultValue: false },
-  auto: { table: { category: 'Control' }, control: { type: 'boolean' }, defaultValue: false },
-  chooseLabel: { table: { category: 'Layout' }, control: { type: 'text' }, defaultValue: 'Select file' },
-  uploadLabel: { table: { category: 'Layout' }, control: { type: 'text' }, defaultValue: 'Upload' },
-  cancelLabel: { table: { category: 'Layout' }, control: { type: 'text' }, defaultValue: 'Delete all' },
+  disabled: {
+    description: 'Renders the component in a disabled state',
+    table: {
+      category: 'Control',
+      type: { summary: 'boolean' },
+      defaultValue: { summary: false },
+    },
+    control: { type: 'boolean' },
+    defaultValue: false,
+  },
+  auto: {
+    description: 'When enabled, files are automatically uploaded after selection',
+    table: {
+      category: 'Control',
+      type: { summary: 'boolean' },
+      defaultValue: { summary: false },
+    },
+    control: { type: 'boolean' },
+    defaultValue: false,
+  },
+  chooseLabel: {
+    description: 'Label text for the choose/select file button',
+    table: {
+      category: 'Layout',
+      type: { summary: 'string' },
+      defaultValue: { summary: 'Select file' },
+    },
+    control: { type: 'text' },
+    defaultValue: 'Select file',
+  },
+  uploadLabel: {
+    description: 'Label text for the upload button',
+    table: {
+      category: 'Layout',
+      type: { summary: 'string' },
+      defaultValue: { summary: 'Upload' },
+    },
+    control: { type: 'text' },
+    defaultValue: 'Upload',
+  },
+  cancelLabel: {
+    description: 'Label text for the cancel/delete all button',
+    table: {
+      category: 'Layout',
+      type: { summary: 'string' },
+      defaultValue: { summary: 'Delete all' },
+    },
+    control: { type: 'text' },
+    defaultValue: 'Delete all',
+  },
   dragDropLabel: {
-    table: { category: 'Layout' },
+    description: 'Label text displayed in the drag and drop area',
+    table: {
+      category: 'Layout',
+      type: { summary: 'string' },
+      defaultValue: { summary: '' },
+    },
     control: { type: 'text' },
-    defaultValue: 'Drag and drop files and upload',
+    defaultValue: '',
   },
-  maxFileSize: { table: { category: 'Control' }, control: { type: 'number' }, defaultValue: null },
+  maxFileSize: {
+    description: 'Maximum file size allowed in bytes. Files exceeding this size will be rejected',
+    table: {
+      category: 'Control',
+      type: { summary: 'number' },
+      defaultValue: { summary: null },
+    },
+    control: { type: 'number' },
+    defaultValue: null,
+  },
   invalidFileSizeMessageSummary: {
-    table: { category: 'Layout' },
+    description: 'Summary message shown when file size validation fails. Use {0} as placeholder for filename',
+    table: {
+      category: 'Layout',
+      type: { summary: 'string' },
+      defaultValue: { summary: '{0}: File size too large. ' },
+    },
     control: { type: 'text' },
-    defaultValue: '{0}: Invalid file size, ',
+    defaultValue: '{0}: File size too large. ',
   },
-  invalidFileSizeMessageDe: {
-    table: { category: 'Layout' },
+  invalidFileSizeMessageDetail: {
+    description: 'Detail message shown when file size validation fails. Use {0} as placeholder for max file size',
+    table: {
+      category: 'Layout',
+      type: { summary: 'string' },
+      defaultValue: { summary: 'The selected file must be smaller than {0}.' },
+    },
     control: { type: 'text' },
-    defaultValue: 'maximum upload size is {0}.',
+    defaultValue: 'The selected file must be smaller than {0}.',
   },
 
   onSelect: { table: { disable: true } },
@@ -47,7 +122,6 @@ export const argTypes = {
   onRemove: { table: { disable: true } },
   upload: { table: { disable: true } },
   clear: { table: { disable: true } },
-  invalidFileSizeMessageDetail: { table: { disable: true } },
   chooseOptions: { table: { disable: true } },
   uploadOptions: { table: { disable: true } },
   cancelOptions: { table: { disable: true } },

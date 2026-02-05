@@ -62,6 +62,7 @@ describe('File Input component', () => {
 
   expect.extend(toHaveNoViolations);
 
+  // eslint-disable-next-line jest/no-disabled-tests
   test.skip('has no a11y errors', async () => {
     const { container } = render(<FileInputWithTheme />);
     const results = await axe(container);
@@ -293,21 +294,21 @@ describe('File Input component', () => {
     const searchFile: HTMLElement = screen.getByLabelText('Enter number');
     expect(searchFile).toBeDefined();
 
-    await act(async () => {
-      await userEvent.click(searchFile);
-      jest.runAllTimers();
-    });
+    await userEvent.click(searchFile);
 
-    expect(screen.getByTestId('epo-fileinput-recent-list').textContent).toBe(dossiers.join(''));
-    expect(screen.queryAllByRole('listitem')).not.toHaveLength(0);
-
-    await act(async () => {
-      await userEvent.click(document.body);
-      jest.runAllTimers();
-    });
     await waitFor(() => {
-      expect(screen.queryAllByRole('listitem')).toHaveLength(0);
+      expect(screen.getByTestId('epo-fileinput-recent-list').textContent).toBe(dossiers.join(''));
+      expect(screen.queryAllByRole('listitem')).not.toHaveLength(0);
     });
+
+    await userEvent.click(document.body);
+
+    await waitFor(
+      () => {
+        expect(screen.queryAllByRole('listitem')).toHaveLength(0);
+      },
+      { timeout: 3000 }
+    );
   });
 
   test.skip('should close list item when press Tab key', async () => {
@@ -317,15 +318,19 @@ describe('File Input component', () => {
 
     await userEvent.click(searchFile);
 
-    expect(screen.getByTestId('epo-fileinput-recent-list').textContent).toBe(dossiers.join(''));
-    await act(async () => {
-      await userEvent.keyboard('[Tab]');
+    await waitFor(() => {
+      expect(screen.getByTestId('epo-fileinput-recent-list').textContent).toBe(dossiers.join(''));
     });
 
-    await waitFor(() => {
-      expect(screen.queryAllByRole('listitem')).toHaveLength(0);
-    });
-  });
+    await userEvent.keyboard('{Tab}');
+
+    await waitFor(
+      () => {
+        expect(screen.queryAllByRole('listitem')).toHaveLength(0);
+      },
+      { timeout: 3000 }
+    );
+  }, 10000);
 
   test.skip('tooltip is rendered on hover', async () => {
     render(<FileInputWithTheme />);

@@ -1,6 +1,5 @@
 import { MutableRefObject, RefObject } from 'react';
-import { IItems } from './types';
-import { OnItemSelectFn } from 'baseui/menu';
+import { IItems, ISmartOwnProps } from './types';
 
 export const onClickExpand = (
   shouldFocusRef: MutableRefObject<boolean>,
@@ -29,10 +28,28 @@ export const handleMenuKeyDown = (e: React.KeyboardEvent<HTMLDivElement>, closeM
   }
 };
 
-export const handleListItemKeyDown: OnItemSelectFn = (e) => {
-  const { item } = e;
+export const handleListItemKeyDown = (
+  e: {
+    item: IItems;
+    event?: React.SyntheticEvent<HTMLElement>;
+  },
+  onNavigate?: ISmartOwnProps['onNavigate']
+) => {
+  const { item, event } = e;
+
+  if (!item.href && !onNavigate) {
+    return;
+  }
+
+  if (onNavigate) {
+    event?.preventDefault();
+    onNavigate(item);
+    return;
+  }
+
   if (item.href) {
-    window.location = item.href;
+    event?.preventDefault();
+    window.location.href = item.href;
   }
 };
 

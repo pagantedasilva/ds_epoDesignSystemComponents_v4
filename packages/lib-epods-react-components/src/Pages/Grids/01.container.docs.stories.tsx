@@ -1,6 +1,9 @@
 import { Primary } from '@storybook/addon-docs';
 import React from 'react';
 import { CardExample, Grid } from './utils';
+import { Header } from '../../Components/Header';
+import { Label } from '../../Components/Typography';
+import { Button, ButtonGroup } from '../../Components';
 
 export default {
   title: 'CssFramework/Layout/Examples/Container',
@@ -16,17 +19,17 @@ export default {
 						#docs-root .sbdocs.sbdocs-content {
 							max-width: none !important;
 						}
-                        .bd-example-border-utils [class^="border"] {
-                            display: inline-block;
-                            width: 50px;
-                            height: 50px;
-                            margin: 2px;
-                            background-color: #f5f5f5;
-                        }
+            .bd-example-border-utils [class^="border"] {
+              display: inline-block;
+              width: 50px;
+              height: 50px;
+              margin: 2px;
+              background-color: #f5f5f5;
+            }
 						.p-steps-title {
 							display: none !important;
 						}
-                        `}
+          `}
           </style>
           <Primary />
         </div>
@@ -86,10 +89,10 @@ export const Container = () => {
       <Header
         backgroundColor="var(--epods--color-bg)"
         zIndex={101}
-        productName="CSS Grids"
-        globalNavigation={true}
+        appName="CSS Grids"
+        globalMenu={true}
         className="mb-s"
-        leftLayout={
+        leftSide={
           <>
             <Label className="ml-m mr-s">Container: </Label>
             <ButtonGroup theme="toggle" onClick={onClickHandle} mode="radio" selected={selected}>

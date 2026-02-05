@@ -15,248 +15,216 @@
 .container-xxxl,
 .container-xxxl2,
 .container-fixed {
-	@include container-base($grid-fluid-margin);
+  @include container-base($grid-fluid-margin);
 }
 
 .container-fixed {
-	max-width: 1200px;
-	margin: 0 auto;
-    width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  width: 100%;
 }
 
 @media screen and (min-width: $grid-smartphone-sm-breakpoint) {
-	.container,
-	.container-xs,
-	.container-sm {
-		@include container-base($grid-smartphone-margin);
-	}
-	.container-sm-fluid {
-		@include container-base-important($grid-fluid-margin);
-	}
-	.container-sm-fixed {
-		@include container-base-important($grid-fluid-margin);
-		max-width: 1200px;
-	}
+  .container,
+  .container-xs,
+  .container-sm {
+    @include container-base($grid-smartphone-margin);
+  }
+  .container-sm-fluid {
+    @include container-base-important($grid-fluid-margin);
+  }
+  .container-sm-fixed {
+    @include container-base-important($grid-fluid-margin);
+    max-width: 1200px;
+  }
 }
 
 @media screen and (min-width: $grid-tablet-md-breakpoint) {
-	.container,
-	.container-xs,
-	.container-sm,
-	.container-md {
-		@include container-base($grid-portable-margin);
-	}
-	.container-md-fluid {
-		@include container-base-important($grid-fluid-margin);
-	}
-	.container-md-fixed {
-		@include container-base-important($grid-fluid-margin);
-		max-width: 1200px;
-	}
+  .container,
+  .container-xs,
+  .container-sm,
+  .container-md {
+    @include container-base($grid-portable-margin);
+  }
+  .container-md-fluid {
+    @include container-base-important($grid-fluid-margin);
+  }
+  .container-md-fixed {
+    @include container-base-important($grid-fluid-margin);
+    max-width: 1200px;
+  }
 }
 
 @media screen and (min-width: $grid-tablet-lg-breakpoint) and (orientation: landscape) {
-	.container,
-	.container-xs,
-	.container-sm,
-	.container-md,
-	.container-lg {
-		@include container-base($grid-portable-margin);
-	}
-	.container-lg-fluid {
-		@include container-base-important($grid-fluid-margin);
-	}
-	.container-lg-fixed {
-		@include container-base-important($grid-fluid-margin);
-		max-width: 1200px;
-	}
+  .container,
+  .container-xs,
+  .container-sm,
+  .container-md,
+  .container-lg {
+    @include container-base($grid-portable-margin);
+  }
+  .container-lg-fluid {
+    @include container-base-important($grid-fluid-margin);
+  }
+  .container-lg-fixed {
+    @include container-base-important($grid-fluid-margin);
+    max-width: 1200px;
+  }
 }
 
 @media screen and (min-width: $grid-laptop-breakpoint) {
-	.container,
-	.container-xs,
-	.container-sm,
-	.container-md,
-	.container-lg,
-	.container-xl {
-		@include container-base($grid-portable-margin);
-	}
-	.container-xl-fluid {
-		@include container-base-important($grid-fluid-margin);
-	}
-	.container-xl-fixed {
-		@include container-base-important($grid-fluid-margin);
-		max-width: 1200px;
-	}
+  .container,
+  .container-xs,
+  .container-sm,
+  .container-md,
+  .container-lg,
+  .container-xl {
+    @include container-base($grid-portable-margin);
+  }
+  .container-xl-fluid {
+    @include container-base-important($grid-fluid-margin);
+  }
+  .container-xl-fixed {
+    @include container-base-important($grid-fluid-margin);
+    max-width: 1200px;
+  }
 }
 
 @media screen and (min-width: $grid-laptop-xl2-breakpoint) {
-	.container,
-	.container-xs,
-	.container-sm,
-	.container-md,
-	.container-lg,
-	.container-xl,
-	.container-xl2 {
-		@include container-base($grid-portable-margin);
-	}
-	.container-xl2-fluid {
-		@include container-base-important($grid-fluid-margin);
-	}
-	.container-xl2-fixed {
-		@include container-base-important($grid-fluid-margin);
-		max-width: 1200px;
-	}
+  .container,
+  .container-xs,
+  .container-sm,
+  .container-md,
+  .container-lg,
+  .container-xl,
+  .container-xl2 {
+    @include container-base($grid-desktop-margin);
+  }
+  .container-xl2-fluid {
+    @include container-base-important($grid-fluid-margin);
+  }
+  .container-xl2-fixed {
+    @include container-base-important($grid-fluid-margin);
+    max-width: 1200px;
+  }
 }
 
 @media screen and (min-width: $grid-desktop-breakpoint) {
-	.container,
-	.container-xs,
-	.container-sm,
-	.container-md,
-	.container-lg,
-	.container-xl,
-	.container-xl2,
-	.container-xxl {
-		@include container-base($grid-desktop-margin);
-	}
-	.container-xxl-fluid {
-		@include container-base-important($grid-fluid-margin);
-	}
-	.container-xxl-fixed {
-		@include container-base-important($grid-fluid-margin);
-		max-width: 1200px;
-	}
+  .container,
+  .container-xs,
+  .container-sm,
+  .container-md,
+  .container-lg,
+  .container-xl,
+  .container-xl2,
+  .container-xxl {
+    @include container-base($grid-desktop-margin);
+  }
+  .container-xxl-fluid {
+    @include container-base-important($grid-fluid-margin);
+  }
+  .container-xxl-fixed {
+    @include container-base-important($grid-fluid-margin);
+    max-width: 1200px;
+  }
 }
 
 @media screen and (min-width: $grid-ultrawide-breakpoint) {
-	.container,
-	.container-xs,
-	.container-sm,
-	.container-md,
-	.container-lg,
-	.container-xl,
-	.container-xl2,
-	.container-xxl,
-	.container-xxxl {
-		@include container-base($grid-desktop-margin);
-	}
-	.container-xxxl-fluid {
-		@include container-base-important($grid-fluid-margin);
-	}
-	.container-xxxl-fixed {
-		@include container-base-important($grid-fluid-margin);
-		max-width: 1200px;
-	}
+  .container,
+  .container-xs,
+  .container-sm,
+  .container-md,
+  .container-lg,
+  .container-xl,
+  .container-xl2,
+  .container-xxl,
+  .container-xxxl {
+    @include container-base($grid-desktop-margin);
+  }
+  .container-xxxl-fluid {
+    @include container-base-important($grid-fluid-margin);
+  }
+  .container-xxxl-fixed {
+    @include container-base-important($grid-fluid-margin);
+    max-width: 1200px;
+  }
 }
 
 @media screen and (min-width: $grid-superultrawide-breakpoint) {
-	.container,
-	.container-xs,
-	.container-sm,
-	.container-md,
-	.container-lg,
-	.container-xl,
-	.container-xl2,
-	.container-xxl,
-	.container-xxxl,
-	.container-xxxl2 {
-		@include container-base($grid-desktop-margin);
-	}
-	.container-xxxl2-fluid {
-		@include container-base-important($grid-fluid-margin);
-	}
-	.container-xxxl2-fixed {
-		@include container-base-important($grid-fluid-margin);
-		max-width: 1200px;
-	}
+  .container,
+  .container-xs,
+  .container-sm,
+  .container-md,
+  .container-lg,
+  .container-xl,
+  .container-xl2,
+  .container-xxl,
+  .container-xxxl,
+  .container-xxxl2 {
+    @include container-base($grid-desktop-margin);
+  }
+  .container-xxxl2-fluid {
+    @include container-base-important($grid-fluid-margin);
+  }
+  .container-xxxl2-fixed {
+    @include container-base-important($grid-fluid-margin);
+    max-width: 1200px;
+  }
 }
 
 // Grid Row
 .row {
-	@include make-row($grid-gutter);
-
-	@media screen and (min-width: $grid-smartphone-sm-breakpoint) {
-		@include make-row($grid-gutter);
-	}
-
-	@media screen and (min-width: $grid-tablet-md-breakpoint) {
-		@include make-row($grid-gutter);
-	}
-
-	@media screen and (min-width: $grid-tablet-lg-breakpoint) and (orientation: landscape) {
-		@include make-row($grid-gutter);
-	}
-
-	@media screen and (min-width: $grid-laptop-breakpoint) {
-		@include make-row($grid-gutter);
-	}
-
-	@media screen and (min-width: $grid-laptop-xl2-breakpoint) {
-		@include make-row($grid-gutter);
-	}
-
-	@media screen and (min-width: $grid-desktop-breakpoint) {
-		@include make-row($grid-gutter);
-	}
-
-	@media screen and (min-width: $grid-ultrawide-breakpoint) {
-		@include make-row($grid-gutter);
-	}
-
-	@media screen and (min-width: $grid-superultrawide-breakpoint) {
-		@include make-row($grid-gutter);
-	}
+  @include make-row($grid-gutter);
 }
 
 // Columns definition
 
 // Auto columns
 .col {
-	@include flex-basis(0);
-	@include flex-grow(1);
-	@include gutter($grid-gutter);
-	max-width: 100%;
+  @include flex-basis(0);
+  @include flex-grow(1);
+  @include gutter($grid-gutter);
+  max-width: 100%;
 }
 .col-auto {
-	@include gutter($grid-gutter);
+  @include gutter($grid-gutter);
 }
 
 .col {
-	@include columns-loop-default($grid-smartphone-xs-columns, $grid-smartphone-xs-gutter);
-	@include columns-loop(xs, $grid-smartphone-xs-columns, $grid-smartphone-xs-gutter);
+  @include columns-loop-default($grid-smartphone-xs-columns);
+  @include columns-loop(xs, $grid-smartphone-xs-columns);
 
-	@media screen and (min-width: $grid-smartphone-sm-breakpoint) {
-		@include columns-loop(sm, $grid-smartphone-sm-columns, $grid-smartphone-sm-gutter);
-	}
+  @media screen and (min-width: $grid-smartphone-sm-breakpoint) {
+    @include columns-loop(sm, $grid-smartphone-sm-columns);
+  }
 
-	@media screen and (min-width: $grid-tablet-md-breakpoint) {
-		@include columns-loop(md, $grid-tablet-md-columns, $grid-tablet-md-gutter);
-	}
+  @media screen and (min-width: $grid-tablet-md-breakpoint) {
+    @include columns-loop(md, $grid-tablet-md-columns);
+  }
 
-	@media screen and (min-width: $grid-tablet-lg-breakpoint) and (orientation: landscape) {
-		@include columns-loop(lg, $grid-tablet-lg-columns, $grid-tablet-lg-gutter);
-	}
+  @media screen and (min-width: $grid-tablet-lg-breakpoint) and (orientation: landscape) {
+    @include columns-loop(lg, $grid-tablet-lg-columns);
+  }
 
-	@media screen and (min-width: $grid-laptop-breakpoint) {
-		@include columns-loop(xl, $grid-laptop-columns, $grid-laptop-gutter);
-	}
+  @media screen and (min-width: $grid-laptop-breakpoint) {
+    @include columns-loop(xl, $grid-laptop-columns);
+  }
 
-	@media screen and (min-width: $grid-laptop-xl2-breakpoint) {
-		@include columns-loop(xl2, $grid-laptop-xl2-columns, $grid-laptop-xl2-gutter);
-	}
+  @media screen and (min-width: $grid-laptop-xl2-breakpoint) {
+    @include columns-loop(xl2, $grid-laptop-xl2-columns);
+  }
 
-	@media screen and (min-width: $grid-desktop-breakpoint) {
-		@include columns-loop(xxl, $grid-desktop-columns, $grid-desktop-gutter);
-	}
+  @media screen and (min-width: $grid-desktop-breakpoint) {
+    @include columns-loop(xxl, $grid-desktop-columns);
+  }
 
-	@media screen and (min-width: $grid-ultrawide-breakpoint) {
-		@include columns-loop(xxxl, $grid-ultrawide-columns, $grid-ultrawide-gutter);
-	}
+  @media screen and (min-width: $grid-ultrawide-breakpoint) {
+    @include columns-loop(xxxl, $grid-ultrawide-columns);
+  }
 
-	@media screen and (min-width: $grid-superultrawide-breakpoint) {
-		@include columns-loop(xxxl2, $grid-superultrawide-columns, $grid-superultrawide-gutter);
-	}
+  @media screen and (min-width: $grid-superultrawide-breakpoint) {
+    @include columns-loop(xxxl2, $grid-superultrawide-columns);
+  }
 }
 @include no-gutter();
 

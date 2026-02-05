@@ -1,0 +1,88 @@
+@charset 'UTF-8';
+
+$cursor-map: (
+  'auto': auto,
+  'default': default,
+  'pointer': pointer,
+  'wait': wait,
+  'text': text,
+  'move': move,
+  'help': help,
+  'not-allowed': not-allowed,
+  'none': none,
+  'context-menu': context-menu,
+  'progress': progress,
+  'cell': cell,
+  'crosshair': crosshair,
+  'vertical-text': vertical-text,
+  'alias': alias,
+  'copy': copy,
+  'no-drop': no-drop,
+  'grab': grab,
+  'grabbing': grabbing,
+  'col-resize': col-resize,
+  'row-resize': row-resize,
+  'n-resize': n-resize,
+  'e-resize': e-resize,
+  's-resize': s-resize,
+  'w-resize': w-resize,
+  'ne-resize': ne-resize,
+  'nw-resize': nw-resize,
+  'se-resize': se-resize,
+  'sw-resize': sw-resize,
+  'ew-resize': ew-resize,
+  'ns-resize': ns-resize,
+  'nesw-resize': nesw-resize,
+  'nwse-resize': nwse-resize,
+  'zoom-in': zoom-in,
+  'zoom-out': zoom-out,
+  'all-scroll': all-scroll,
+);
+
+@each $name, $value in $cursor-map {
+  .cursor-#{$name} {
+    cursor: $value !important;
+  }
+}
+
+// Pointer events
+.pointer-events-none {
+  pointer-events: none !important;
+}
+
+.pointer-events-auto {
+  pointer-events: auto !important;
+}
+
+.pointer-events-all {
+  pointer-events: all !important;
+}
+
+// User select
+.select-none {
+  user-select: none !important;
+  -webkit-user-select: none !important;
+  -moz-user-select: none !important;
+  -ms-user-select: none !important;
+}
+
+.select-text {
+  user-select: text !important;
+  -webkit-user-select: text !important;
+  -moz-user-select: text !important;
+  -ms-user-select: text !important;
+}
+
+.select-all {
+  user-select: all !important;
+  -webkit-user-select: all !important;
+  -moz-user-select: all !important;
+  -ms-user-select: all !important;
+}
+
+.select-auto {
+  user-select: auto !important;
+  -webkit-user-select: auto !important;
+  -moz-user-select: auto !important;
+  -ms-user-select: auto !important;
+}

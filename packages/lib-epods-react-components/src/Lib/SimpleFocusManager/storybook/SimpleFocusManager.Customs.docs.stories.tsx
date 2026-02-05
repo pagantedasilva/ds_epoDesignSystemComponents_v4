@@ -32,7 +32,7 @@ export const CustomItems = () => {
 		{
 			id: '0.1',
 			label: (
-				<div className="d-flex align-items-strech">
+				<div className="d-flex align-items-stretch">
 					<div className="p-m bg-canvas mr-m">
 						IMG
 					</div>
@@ -47,7 +47,7 @@ export const CustomItems = () => {
 		{
 			id: '0.2',
 			label: (
-				<div className="d-flex align-items-strech">
+				<div className="d-flex align-items-stretch">
 					<div className="p-m bg-canvas mr-m">
 						IMG
 					</div>
@@ -81,7 +81,7 @@ export const CustomItems = () => {
 		{
 			id: '0.4',
 			label: (
-				<div className="d-flex align-items-strech">
+				<div className="d-flex align-items-stretch">
 					<div className="p-m bg-canvas mr-m">
 						IMG
 					</div>
@@ -100,7 +100,7 @@ export const CustomItems = () => {
 		{
 			id: '0.3',
 			label: (
-				<div className="d-flex align-items-strech">
+				<div className="d-flex align-items-stretch">
 					<div className="p-m bg-canvas mr-m">
 						IMG
 					</div>
@@ -112,7 +112,7 @@ export const CustomItems = () => {
 				</div>
 			),
 			customActions: (
-				<div className="d-flex align-items-strech">
+				<div className="d-flex align-items-stretch">
 				<div className="p-s d-flex flex-column gap-s">
 					<Button aria-hidden="true" iconBefore="pin" className="force-square-width-based" shape='pill' theme="secondary"></Button>
 					<Button aria-hidden="true" iconBefore="mode_edit" className="force-square-width-based" shape='pill' theme="secondary"></Button>

@@ -1,92 +1,61 @@
 @charset 'UTF-8';
 
 @import '../../../../abstracts/breakpoints', '../../../../abstracts/mixins';
+// TODO for v5 Logical spacing (strategically important): .ms-, mbs- .me-, mbe- .ps-, .pe- ...(replacing physical indents).
 
-$sizes: xxxs, xxs, xs, s, s1, s2, s3, m, m1, m2, m3, l, xl;
+$sizes: xxxs, xxs, xs, xs2, s, s2, s3, m, m1, m2, m3, l, xl;
 
+// Padding directions map
+$padding-directions: (
+  '': padding,
+  'x': (
+    padding-right,
+    padding-left,
+  ),
+  'y': (
+    padding-top,
+    padding-bottom,
+  ),
+  't': padding-top,
+  'r': padding-right,
+  'b': padding-bottom,
+  'l': padding-left,
+);
+
+// Gutter utilities
 .p-gutter {
-	padding-left: 12px;
-	padding-right: 12px;
+  padding-left: #{$grid-gutter-side};
+  padding-right: #{$grid-gutter-side};
 }
-
 .p-gutter-left {
-	padding-left: 12px;
+  padding-left: #{$grid-gutter-side};
 }
-
 .p-gutter-right {
-	padding-right: 12px;
+  padding-right: #{$grid-gutter-side};
 }
 
-.p-0 {
-	padding: 0 !important;
-}
-
-@each $size in $sizes {
-	.p-#{$size} {
-		padding: var(--epods--space-inset-#{$size}) !important;
-	}
-}
-
-.px-0 {
-	padding-right: 0 !important;
-	padding-left: 0 !important;
-}
-
-@each $size in $sizes {
-	.px-#{$size} {
-		padding-right: var(--epods--space-inset-#{$size}) !important;
-		padding-left: var(--epods--space-inset-#{$size}) !important;
-	}
-}
-
-.py-0 {
-	padding-top: 0 !important;
-	padding-bottom: 0 !important;
-}
-
-@each $size in $sizes {
-	.py-#{$size} {
-		padding-top: var(--epods--space-inset-#{$size}) !important;
-		padding-bottom: var(--epods--space-inset-#{$size}) !important;
-	}
-}
-
-.pt-0 {
-	padding-top: 0 !important;
-}
-
-@each $size in $sizes {
-	.pt-#{$size} {
-		padding-top: var(--epods--space-inset-#{$size}) !important;
-	}
-}
-
-.pr-0 {
-	padding-right: 0 !important;
-}
-
-@each $size in $sizes {
-	.pr-#{$size} {
-		padding-right: var(--epods--space-inset-#{$size}) !important;
-	}
-}
-
-.pb-0 {
-	padding-bottom: 0 !important;
-}
-
-@each $size in $sizes {
-	.pb-#{$size} {
-		padding-bottom: var(--epods--space-inset-#{$size}) !important;
-	}
-}
-
-.pl-0 {
-	padding-left: 0 !important;
-}
-
-@each $size in $sizes {
-	.pl-#{$size} {
-		padding-left: var(--epods--space-inset-#{$size}) !important;
-	}
+// Generate padding utilities for all directions
+@each $dir, $props in $padding-directions {
+  // 0 value
+  .p#{$dir}-0 {
+    @if type-of($props) == list {
+      @each $prop in $props {
+        #{$prop}: 0 !important;
+      }
+    } @else {
+      #{$props}: 0 !important;
+    }
+  }
+  // size values
+  @each $size in $sizes {
+    .p#{$dir}-#{$size} {
+      @if type-of($props) == list {
+        @each $prop in $props {
+          #{$prop}: var(--epods--space-inset-#{$size}) !important;
+        }
+      } @else {
+        #{$props}: var(--epods--space-inset-#{$size}) !important;
+      }
+    }
+  }
 }

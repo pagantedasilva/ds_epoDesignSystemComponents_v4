@@ -554,17 +554,20 @@
       .p-steps-number {
         color: var(--epods--color-text-primary);
         border: 1px solid var(--epods--color-border);
+
         i.epo-icons {
           color: var(--epods--color-text-ds-blue);
         }
       }
     }
   }
+
   .p-steps-item.p-highlight {
     .p-menuitem-link {
       .p-steps-number {
         color: var(--epods--color-text-inverted);
         border: 1px solid var(--epods--color-bg-primary);
+
         i.epo-icons {
           color: var(--epods--color-text-inverted);
         }
@@ -621,6 +624,7 @@
       .p-steps-number {
         color: transparent !important;
         font-size: 0;
+
         i.epo-icons {
           color: transparent !important;
         }
@@ -654,6 +658,7 @@
       background: var(--epods--color-bg-primary);
       border-color: var(--epods--color-bg-primary);
       color: var(--epods--color-text-inverted);
+
       i.epo-icons {
         color: var(--epods--color-text-inverted);
       }
@@ -663,6 +668,7 @@
       color: var(--epods--color-text-ds-dark);
       background: var(--epods--color-bg-inactive);
       border-color: var(--epods--color-border-light);
+
       i.epo-icons {
         color: var(--epods--color-text-ds-dark);
       }

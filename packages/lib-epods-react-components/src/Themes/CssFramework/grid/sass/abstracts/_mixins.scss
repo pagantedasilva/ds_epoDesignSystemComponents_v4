@@ -579,7 +579,7 @@
 }
 
 // Columns Loop
-@mixin columns-loop($name, $columns, $gutter) {
+@mixin columns-loop($name, $columns, $gutter: $grid-gutter) {
   @for $i from 0 through $columns {
     /* &-#{$i} {
 			@include col-props($i, $columns, $gutter);
@@ -627,7 +627,7 @@
   }
 }
 // Columns Loop
-@mixin columns-loop-default($columns, $gutter) {
+@mixin columns-loop-default($columns, $gutter: $grid-gutter) {
   @for $i from 0 through $columns {
     /* &-#{$i} {
 			@include col-props($i, $columns, $gutter);
@@ -662,16 +662,6 @@
   &-#{'no-gutter-right'} {
     padding-right: 0 !important;
   }
-}
-
-// Grid base
-@mixin grid-base($width, $side-margin) {
-  margin-right: auto;
-  margin-left: auto;
-  max-width: $width;
-  padding-right: $side-margin;
-  padding-left: $side-margin;
-  @include no-gutter();
 }
 
 // Useful when need columns without gutter

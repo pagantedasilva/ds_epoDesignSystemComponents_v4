@@ -1,6 +1,5 @@
 import React from 'react';
-import { Card, CardFooter } from '../../Components/Card';
-import { Button } from '../../Components/Button';
+import { Card } from '../../Components/Card';
 import { PlaceholderComponent } from '../../Utilities/utils/Storybook/Customs';
 import { Container } from '../../Lib/Container';
 import { Feedback } from '../../Components/Feedback';

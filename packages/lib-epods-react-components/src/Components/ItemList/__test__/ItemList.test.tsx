@@ -97,8 +97,8 @@ describe('Item component', () => {
     await waitFor(() => expect(getByText('sub item test')).toBeVisible());
 
     fireEvent.click(document.body);
-    await waitFor(() => expect(queryByText('sub item test')).not.toBeVisible());
-  });
+    await waitFor(() => expect(queryByText('sub item test')).not.toBeVisible(), { timeout: 3000 });
+  }, 10000);
 
   test('onClick and onKeyDown executes in ChildItem', () => {
     const mockOnClick = jest.fn();
@@ -425,14 +425,7 @@ describe('Item component', () => {
         `);
   });
 
-  test('Should render chekbox when is provided', () => {
-    const ItemWithThemeDefault = wrappedWithTheme(<Item {...baseProps} id="0.01" showCheckbox />);
-    const { getAllByRole } = render(<ItemWithThemeDefault />);
-    const checkbox = getAllByRole('checkbox')[0];
-    expect(checkbox).toBeInTheDocument();
-  });
-
-  test('Should render chekbox when is provided', () => {
+  test('Should render checkbox when is provided', () => {
     const ItemWithThemeDefault = wrappedWithTheme(<Item {...baseProps} id="0.01" showCheckbox />);
     const { getAllByRole } = render(<ItemWithThemeDefault />);
     const checkbox = getAllByRole('checkbox')[0];

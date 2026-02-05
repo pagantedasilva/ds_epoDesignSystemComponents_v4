@@ -11,7 +11,13 @@ export default {
   component: FileUpload,
   argTypes: argTypes,
   args: {
-    story: 'prod',
+    mode: 'advanced',
+    disabled: false,
+    auto: false,
+    multiple: true,
+    chooseLabel: 'Select file',
+    uploadLabel: 'Upload',
+    cancelLabel: 'Delete all',
   },
   parameters: {
     ...Decorator(Primary, ArgsTable, PRIMARY_STORY, examplesJson, infoDescription, argTypes),
@@ -19,7 +25,7 @@ export default {
 };
 
 export const PlaygroundLite = (args: FileUploadProps) => {
-  const [isUploadSuccessFull, setIsUploadSuccessFull] = React.useState<any>(false);
+  const [isUploadSuccessFull, setIsUploadSuccessFull] = React.useState(false);
 
   const onUpload = () => {
     setIsUploadSuccessFull(true);

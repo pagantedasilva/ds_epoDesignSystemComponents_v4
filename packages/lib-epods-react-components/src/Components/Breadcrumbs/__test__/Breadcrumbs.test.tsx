@@ -1,4 +1,4 @@
-import { cleanup, fireEvent, render, screen } from '@testing-library/react';
+import { cleanup, fireEvent, render, screen, act } from '@testing-library/react';
 import { axe, toHaveNoViolations } from 'jest-axe';
 import React from 'react';
 
@@ -72,7 +72,9 @@ describe('Breadcrumbs component', () => {
       </Breadcrumbs>
     );
     render(<BreadcrumbsWithTheme />);
-    fireEvent.click(screen.getByTestId('epo-breadcrumb-collapsebtn'));
+    await act(async () => {
+      fireEvent.click(screen.getByTestId('epo-breadcrumb-collapsebtn'));
+    });
 
     expect(screen.getByText('Platforms')).toBeInTheDocument();
     expect(screen.getByText('Technologies')).toBeInTheDocument();
@@ -139,8 +141,20 @@ describe('Breadcrumbs component', () => {
     expect(screen.getByTestId('epo-breadcrumb-collapsebtn')).toHaveAttribute('aria-expanded', 'false');
     expect(screen.queryByText('Link 3')).not.toBeInTheDocument();
 
-    await fireEvent.click(screen.getByTestId('epo-breadcrumb-collapsebtn'));
+    await act(async () => {
+      fireEvent.click(screen.getByTestId('epo-breadcrumb-collapsebtn'));
+    });
     expect(screen.getByTestId('epo-breadcrumb-collapsebtn')).toHaveAttribute('aria-expanded', 'true');
     expect(screen.getByText('Link 3')).toBeInTheDocument();
+  });
+
+  test('should call custom navigation handler on click when present', () => {
+    const mockNavigate = jest.fn();
+    const BreadcrumbsWithTheme = wrappedWithTheme(
+      <Breadcrumbs items={values} collapsePopover={true} collapse onNavigate={mockNavigate} />
+    );
+    render(<BreadcrumbsWithTheme />);
+    fireEvent.click(screen.getByText('Link 1'));
+    expect(mockNavigate).toHaveBeenCalled();
   });
 });

@@ -1,9 +1,7 @@
-import { spawn } from 'child_process';
 import React from 'react';
-import { Badge } from '../../Components/Badge';
 import { Toggle } from '../../Components/Toggle';
 import { Grid, CardBasicExample, DisplayIndicator } from './utils';
-import { Sidebar, SidebarItem, SidebarGroup, SidebarGroupProps, SideBarProps } from '../../Components/Sidebar';
+import { Sidebar, SidebarItem, SidebarGroup } from '../../Components/Sidebar';
 
 export default {
   title: 'CssFramework/Layout/Examples/Grid Alignments 2',
@@ -19,14 +17,14 @@ export default {
 						#docs-root .sbdocs.sbdocs-content {
 							max-width: none !important;
 						}
-                        .bd-example-border-utils [class^="border"] {
-                            display: inline-block;
-                            width: 50px;
-                            height: 50px;
-                            margin: 2px;
-                            background-color: #f5f5f5;
-                        }
-                        `}
+            .bd-example-border-utils [class^="border"] {
+              display: inline-block;
+              width: 50px;
+              height: 50px;
+              margin: 2px;
+              background-color: #f5f5f5;
+            }            
+            `}
           </style>
           <GridAlignments2 />
         </div>
@@ -106,7 +104,7 @@ export const GridAlignments2 = () => {
               </div>
             </div>
           </div>
-          <div className={'row position-relative align-items-strech mb-l '}>
+          <div className={'row position-relative align-items-stretch mb-l '}>
             {selected && (
               <div className={'col-xs-6  mb-m col-md-3 order-1'}>
                 <CardBasicExample className="w-100 h-100" title="01: col-xs-3" />

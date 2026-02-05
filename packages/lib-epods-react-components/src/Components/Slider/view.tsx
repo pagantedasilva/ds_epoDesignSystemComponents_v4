@@ -6,6 +6,7 @@ import { mergeOverrides } from 'baseui';
 
 export const View = React.forwardRef((props: IDummyProps, ref: any) => {
   const { overrides, ...rest } = props;
+
   return (
     <Slider
       {...rest}

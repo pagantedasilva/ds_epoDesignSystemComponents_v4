@@ -152,6 +152,12 @@ const withProvider = Story => (
 				name: 'Shortcut title 10',
 				initialKeys: 'meta+c',
 			},
+			{
+				id: 'START_VOICE_SHORTCUT',
+				name: 'Start voice shortcut',
+				initialKeys: 'ctrl+shift+v+a',
+				triggersInInputs: true,
+			}
 		]}
 	>
 		<Story />
@@ -203,7 +209,7 @@ export const Base = () => {
     } as StyleObject;
 
 	return (
-		<div style={{ width: '90vw', height: '90vh' }}>
+		<div style={{ width: '90vw', height: '90vh', paddingLeft: '50px' }}>
 			<h1 style={{ color: '' }}>Shortcut Manager Prototype</h1>
 			<p className="text-warning"><strong>Status: work in progress for v3.x</strong></p>
 			<p>To use the available shortcuts, this area must have focus.<br />
@@ -212,7 +218,7 @@ export const Base = () => {
 			<div className="p-m">
 				<TButton autoFocus
 					tooltip={{
-						content: 'Open/Close Shortcut Manager (Ctrl + h)', // TODO: make it work
+						content: 'Open/Close Shortcut Manager', // TODO: make it work
 						placement: 'bottomLeft',
 					}}
 					onClick={() => { alert('Button not functional - used for autofocus only') }}

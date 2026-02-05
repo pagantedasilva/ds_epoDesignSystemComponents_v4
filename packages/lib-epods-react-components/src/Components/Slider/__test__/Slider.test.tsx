@@ -1,5 +1,5 @@
 import React from 'react';
-import { render, fireEvent, screen, cleanup } from '@testing-library/react';
+import { render, fireEvent, screen, cleanup, getByRole, act, waitFor } from '@testing-library/react';
 import { axe, toHaveNoViolations } from 'jest-axe';
 import { wrappedWithTheme } from '../../../Utilities/test/test-utils';
 import { Slider } from '..';
@@ -21,7 +21,22 @@ const DefaultSliderChange: React.FC<{ 'data-testid'?: string }> = (props) => {
 describe('Slider component', () => {
   const SliderWithThemeDefault = wrappedWithTheme(<Slider data-testid="epo-slider" value={[15]} />);
 
+  beforeEach(() => {
+    Element.prototype.getBoundingClientRect = jest.fn(() => ({
+      width: 200,
+      height: 40,
+      top: 0,
+      left: 0,
+      bottom: 20,
+      right: 200,
+      x: 0,
+      y: 0,
+      toJSON: jest.fn(),
+    }));
+  });
+
   afterEach(cleanup);
+
   expect.extend(toHaveNoViolations);
 
   test('has no a11y errors', async () => {
@@ -47,7 +62,7 @@ describe('Slider component', () => {
       <Slider data-testid="epo-slider-disabled" disabled value={[15]} />
     );
     render(<SliderDisabledWithTheme />);
-    const slider = screen.getByLabelText('slider-thumb');
+    const slider = screen.getByRole('slider');
 
     expect(slider).toHaveAttribute('disabled');
   });
@@ -98,8 +113,16 @@ describe('Slider component', () => {
     expect(sliderId.querySelector('[role="slider"]')).toHaveAttribute('value', '15');
     expect(screen.getByText('15')).toBeInTheDocument();
 
-    await drag(sliderId, {
-      delta: { x: 50, y: 0 },
+    const thumb = getByRole(sliderId, 'slider');
+
+    await act(async () => {
+      await drag(thumb, {
+        delta: { x: 10, y: 0 },
+      });
+    });
+
+    await waitFor(() => {
+      expect(getByRole(sliderId, 'slider')).toHaveAttribute('value', '55');
     });
   });
 });

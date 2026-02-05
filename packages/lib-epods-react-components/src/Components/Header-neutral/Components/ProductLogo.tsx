@@ -1,6 +1,6 @@
 import React from 'react';
 import { IProductLogo } from '../types';
-import { iconWrapperStyle } from '../styles';
+import { productLogoIconWrapperStyles } from '../styles';
 import { Tooltip } from '../../Tooltip';
 
 import { useStyletron } from '../../../Themes';
@@ -8,16 +8,8 @@ import useScreenSize from '../../../Utilities/hooks/useScreenSize';
 
 const RenderProductLogo = (props) => {
   const [css]: any = useStyletron();
-
   return (
-    <div
-      data-testid="header-product-logo-container"
-      className={
-        css({
-          ...iconWrapperStyle(props.size),
-        }) + props.classname
-      }
-    >
+    <div data-testid="header-product-logo-container" className={css(productLogoIconWrapperStyles) + props.classname}>
       {props.productLogoContainer}
     </div>
   );

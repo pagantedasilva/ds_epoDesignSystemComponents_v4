@@ -21,6 +21,16 @@ export const argTypes = {
     control: { type: 'number' },
     description: 'Count of items shown at the start/end when breadcrumbs are collapsed',
   },
+  onNavigate: {
+    table: {
+      category: 'Control',
+      type: {
+        summary: '(item: IItems) => void',
+      },
+    },
+    description:
+      'Custom navigation handler. <br /> When provided, this function is called instead of the default browser navigation when a breadcrumb is clicked. Receives the item object. Use it to handle custom navigation (e.g., React Router, Next.js router).',
+  },
   truncate: {
     table: { category: 'Options', disable: true },
     defaultValue: false,

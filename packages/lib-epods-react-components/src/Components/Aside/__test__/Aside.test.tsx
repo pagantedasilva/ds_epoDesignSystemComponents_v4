@@ -12,6 +12,7 @@ describe('Aside component with no children', () => {
   });
 
   afterEach(cleanup);
+
   expect.extend(toHaveNoViolations);
 
   const AsideWithNoItems = wrappedWithTheme(
@@ -19,6 +20,7 @@ describe('Aside component with no children', () => {
       <Aside data-testid="aside-test" defaultIsExpanded={false}></Aside>
     </>
   );
+
   test('should throw an error when no children are passed', () => {
     expect(function () {
       render(<AsideWithNoItems />);
@@ -32,6 +34,7 @@ describe('Aside component with prop variations', () => {
   });
 
   afterEach(cleanup);
+
   expect.extend(toHaveNoViolations);
 
   const setIsOpen = jest.fn();
@@ -72,7 +75,7 @@ describe('Aside component with prop variations', () => {
     expect(screen.getByText('S', { selector: 'button' })).toBeInTheDocument();
     expect(screen.getByText('M', { selector: 'button' })).toBeInTheDocument();
     expect(screen.getByText('L', { selector: 'button' })).toBeInTheDocument();
-    expect(screen.getByTestId('aside-test').getElementsByClassName('icon-close').length).toEqual(0);
+    expect(screen.getByTestId('aside-test').getElementsByClassName('icon-close')).toHaveLength(0);
   });
 
   const AsideWithNoSMLButtons = wrappedWithTheme(
@@ -164,6 +167,7 @@ describe('Aside component functionality with default settings', () => {
   );
 
   afterEach(cleanup);
+
   expect.extend(toHaveNoViolations);
 
   test('should render with default settings', () => {
@@ -232,7 +236,7 @@ describe('Aside component functionality with default settings', () => {
     const closeButton = await waitFor(() => screen.getByTestId('aside-test').getElementsByClassName('icon-close')[0]);
     expect(closeButton).toBeInTheDocument();
 
-    userEvent.click(closeButton);
+    await userEvent.click(closeButton);
 
     await waitFor(() => {
       expect(closeAside).toHaveBeenCalled();
@@ -240,7 +244,7 @@ describe('Aside component functionality with default settings', () => {
       expect(asideComponent.querySelector('[data-epo="overlay"]')).toHaveStyle('width: 500px;');
     });
 
-    userEvent.click(screen.getByText('Show TOC', { selector: 'button' }));
+    await userEvent.click(screen.getByText('Show TOC', { selector: 'button' }));
 
     await waitFor(() => {
       expect(setIsOpen).toHaveBeenCalled();
@@ -307,6 +311,7 @@ describe('Aside component with size variations', () => {
   );
 
   afterEach(cleanup);
+
   expect.extend(toHaveNoViolations);
 
   test('should change to medium size when M button is clicked', async () => {

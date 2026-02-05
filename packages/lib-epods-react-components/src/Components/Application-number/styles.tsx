@@ -2,6 +2,7 @@ import { TPhaseColors, TProcedureLanguageColors, TSize } from './types';
 import { focusRing } from '../../Themes/base/focusRing';
 import { borderColor } from '../../Utilities/utils/Theming';
 import { ApplicationNumberThemes } from './themes';
+import { StyleObject } from 'styletron-react';
 
 export const applicationPhaseStyle = (phase: string, size: TSize) => {
   const { label, ...rest } = getPhaseDetails(phase);
@@ -57,19 +58,20 @@ export const applicationLanguageStyle = (procedureCode: string, size: TSize) => 
   };
 };
 
-export const applicationProcedureStyle = (procedureCode: string, size: TSize, isPhaseDisplayed?: boolean) => {
+export const applicationProcedureStyle = (
+  procedureCode: string,
+  size: TSize,
+  isPhaseDisplayed?: boolean,
+  language?: string
+): StyleObject => {
   const procedureStyle = getApplicationNumbeProcedureAndLanguageColors(procedureCode);
 
-  const borderLeftRadius = isPhaseDisplayed
-    ? {
-        borderTopLeftRadius: '0px',
-        borderBottomLeftRadius: '0px',
-      }
-    : {
-        borderTopLeftRadius: ApplicationNumberThemes.phaseBorderTopLeftRadius,
-        borderBottomLeftRadius: ApplicationNumberThemes.phaseBorderBottomLeftRadius,
-      };
-
+  const borderRadius: StyleObject = {
+    borderTopLeftRadius: isPhaseDisplayed ? 0 : ApplicationNumberThemes.phaseBorderTopLeftRadius,
+    borderBottomLeftRadius: isPhaseDisplayed ? 0 : ApplicationNumberThemes.phaseBorderBottomLeftRadius,
+    borderTopRightRadius: language ? 0 : ApplicationNumberThemes.languageBorderTopRightRadius,
+    borderBottomRightRadius: language ? 0 : ApplicationNumberThemes.languageBorderBottomRightRadius,
+  };
   const procedurePadding = ApplicationNumberThemes.procedurePadding(size);
   const fontSize = ApplicationNumberThemes.fontSize(size);
   const lineHeight = ApplicationNumberThemes.lineHeight(size);
@@ -91,7 +93,7 @@ export const applicationProcedureStyle = (procedureCode: string, size: TSize, is
     borderTopColor: procedureStyle.procedure.borderTopColor,
     borderLeftColor: procedureStyle.procedure.borderLeftColor,
     borderRightColor: procedureStyle.procedure.borderRightColor,
-    ...borderLeftRadius,
+    ...borderRadius,
     ':focus': focusRing,
   };
 };

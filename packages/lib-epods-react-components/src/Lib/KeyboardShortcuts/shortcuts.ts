@@ -3,7 +3,7 @@ import { KeyboardShortcutDefinition } from './redux/types';
 export const SHORTCUT_DRAWER_SHORTCUT: KeyboardShortcutDefinition = {
 	id: 'TOGGLE_SHORTCUTS_DRAWER',
 	name: 'Open keyboard shortcuts drawer',
-	initialKeys: 'ctrl+h',
+	initialKeys: 'shift+f9',
 	triggersInInputs: true,
 	triggersInTextareas: true,
 	isDesactivatable: false,

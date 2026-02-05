@@ -8,6 +8,11 @@ import { ActiveSideCanvas } from '../types';
 import { Button } from '../../Button';
 import { getTooltip } from '../Components/Utilities';
 
+const mockIconStyles = `
+      width: var(--epods--icon-large);
+      height: var(--epods--icon-large);
+    `;
+
 describe('Header component', () => {
   const MockAppSwitcherContainer = ({ close }: { close: () => void }) => (
     <div data-testid="mock-app-switcher-container">
@@ -160,8 +165,7 @@ describe('Header component', () => {
       const sidebarToggle = container.querySelector('[data-testid="header-sidebar-button"]');
       expect(sidebarToggle).toBeInTheDocument();
       expect(sidebarToggle).toHaveStyle(`
-      width: 36px;
-      height: 36px;
+      ${mockIconStyles}
       display: inline-flex;
       align-items: center;
     `);
@@ -177,10 +181,7 @@ describe('Header component', () => {
 
       const parentOfProductLogo = containerOfProductLogo.parentElement;
       expect(parentOfProductLogo).toBeInTheDocument();
-      expect(parentOfProductLogo).toHaveStyle(`
-      width: 36px;
-      height: 36px;
-    `);
+      expect(parentOfProductLogo).toHaveStyle(mockIconStyles);
       expect(parentOfProductLogo).toHaveClass('class_custom_product_logo');
 
       const productName = getByText('Nice prod. name');
@@ -193,49 +194,34 @@ describe('Header component', () => {
 
       const secondWindowButton = screen.getByTestId('Storybook 2ndWindow');
       expect(secondWindowButton).toBeInTheDocument();
-      expect(secondWindowButton).toHaveStyle(`
-      width: 36px;
-      height: 36px;
-    `);
+      expect(secondWindowButton).toHaveStyle(mockIconStyles);
 
       const icon2ndWindow = getByTestId('window_expand-icon');
       expect(icon2ndWindow).toBeInTheDocument();
 
       const helpButton = getByTestId('help');
       expect(helpButton).toBeInTheDocument();
-      expect(helpButton).toHaveStyle(`
-      width: 36px;
-      height: 36px;
-    `);
+      expect(helpButton).toHaveStyle(mockIconStyles);
 
       const iconHelp = getByTestId('help-icon');
       expect(iconHelp).toBeInTheDocument();
 
       const settingsButton = getByTestId('settings');
       expect(settingsButton).toBeInTheDocument();
-      expect(settingsButton).toHaveStyle(`
-      width: 36px;
-      height: 36px;
-    `);
+      expect(settingsButton).toHaveStyle(mockIconStyles);
 
       const iconSettings = getByTestId('settings-icon');
       expect(iconSettings).toBeInTheDocument();
 
       const appSwitcherButton = getByTestId('app switcher');
       expect(appSwitcherButton).toBeInTheDocument();
-      expect(appSwitcherButton).toHaveStyle(`
-      width: 36px;
-      height: 36px;
-    `);
+      expect(appSwitcherButton).toHaveStyle(mockIconStyles);
       const iconApps = getByTestId('apps-icon');
       expect(iconApps).toBeInTheDocument();
 
       const extraUtilityButton = getByTestId('Edit');
       expect(extraUtilityButton).toBeInTheDocument();
-      expect(extraUtilityButton).toHaveStyle(`
-      width: 36px;
-      height: 36px;
-    `);
+      expect(extraUtilityButton).toHaveStyle(mockIconStyles);
 
       const iconExtraUtility = getByTestId('mode_edit-icon');
       expect(iconExtraUtility).toBeInTheDocument();
@@ -255,6 +241,26 @@ describe('Header component', () => {
       expect(sidebarToggle).toBeInTheDocument();
       fireEvent.click(sidebarToggle);
       expect(mockOnClickSidebarToggle).toHaveBeenCalled();
+    });
+
+    test('sidebar button is hidden and only one header divider exists by default', () => {
+      render(<DPComponentDefault />);
+
+      const sidebarButton = screen.queryByTestId('header-sidebar-button');
+      expect(sidebarButton).not.toBeInTheDocument();
+
+      const headerDividers = screen.getAllByTestId('header-neutral-header-divider');
+      expect(headerDividers).toHaveLength(1);
+    });
+
+    test('sidebar button is displayed and two header dividers exist when configured', () => {
+      render(<DPComponentProps />);
+
+      const sidebarButton = screen.queryByTestId('header-sidebar-button');
+      expect(sidebarButton).toBeInTheDocument();
+
+      const headerDividers = screen.getAllByTestId('header-neutral-header-divider');
+      expect(headerDividers).toHaveLength(2);
     });
 
     test('Should open SideCanvas when click appSwitcherButton and close', async () => {

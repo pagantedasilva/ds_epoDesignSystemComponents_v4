@@ -36,7 +36,7 @@ const getChooseLabel = (mode?: string, auto?: boolean, chooseLabel?: string) => 
 export const chooseOptions = (mode?: string, auto?: boolean, chooseLabel?: string, additional?: FileUploadOptions) =>
   createButtonOptions(
     getChooseLabel(mode, auto, chooseLabel),
-    <MIcon icon="add" size="small" className="p-fileupload-button-icon" />,
+    <MIcon icon={auto ? 'file_upload' : 'add'} size="small" className="p-fileupload-button-icon" />,
     'p-fileupload-choose-button',
     additional
   );
@@ -52,7 +52,7 @@ export const uploadOptions = (additional?: FileUploadOptions) =>
 export const cancelOptions = (additional?: FileUploadOptions) =>
   createButtonOptions(
     'cancel',
-    <MIcon icon="delete_sweep" color="inherit" size="small" className="p-fileupload-button-icon" />,
+    <MIcon icon="delete" color="inherit" size="small" className="p-fileupload-button-icon" />,
     'p-fileupload-cancel-button',
     additional
   );

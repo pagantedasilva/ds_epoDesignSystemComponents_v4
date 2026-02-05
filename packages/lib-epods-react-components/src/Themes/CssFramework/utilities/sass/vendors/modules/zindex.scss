@@ -1,0 +1,144 @@
+@charset 'UTF-8';
+
+@import '../../../../abstracts/breakpoints', '../../../../abstracts/mixins';
+
+// Base Z-index scale (0-50)
+.z-0 {
+  z-index: 0 !important;
+}
+
+.z-10 {
+  z-index: 10 !important;
+}
+
+.z-20 {
+  z-index: 20 !important;
+}
+
+.z-30 {
+  z-index: 30 !important;
+}
+
+.z-40 {
+  z-index: 40 !important;
+}
+
+.z-50 {
+  z-index: 50 !important;
+}
+
+.z-auto {
+  z-index: auto !important;
+}
+
+// Negative Z-index
+.z-n-1 {
+  z-index: -1 !important;
+}
+
+.z-n-10 {
+  z-index: -10 !important;
+}
+
+// Z-indexes based on semantic layers
+// =============================================
+// Layer 1: Temporary overlays (dropdowns, menus)
+// =============================================
+.z-dropdown {
+  z-index: var(--epods--zindex-dropdown) !important; // 1000
+}
+
+.z-context-menu {
+  z-index: var(--epods--zindex-context-menu) !important; // 1010
+}
+
+// =============================================
+// Layer 2: Sticky and fixed positioning
+// =============================================
+.z-sticky {
+  z-index: var(--epods--zindex-sticky) !important; // 1020
+}
+
+.z-fixed {
+  z-index: var(--epods--zindex-fixed) !important; // 1030
+}
+
+// =============================================
+// Layer 3: Modal layer (backdrop → panels → dialog)
+// =============================================
+.z-modal-backdrop {
+  z-index: var(--epods--zindex-modal-backdrop) !important; // 1040
+}
+
+.z-off-canvas {
+  z-index: var(--epods--zindex-off-canvas) !important; // 1050
+}
+
+.z-drawer {
+  z-index: var(--epods--zindex-drawer) !important; // 1050
+}
+
+.z-modal {
+  z-index: var(--epods--zindex-off-canvas) !important; // 1050 (alias for off-canvas)
+}
+
+.z-dialog {
+  z-index: var(--epods--zindex-dialog) !important; // 1060
+}
+
+// =============================================
+// Layer 4: Floating elements (interactive content)
+// =============================================
+.z-popover {
+  z-index: var(--epods--zindex-popover) !important; // 1070
+}
+
+.z-tooltip {
+  z-index: var(--epods--zindex-tooltip) !important; // 1080
+}
+
+// =============================================
+// Layer 5: Notifications (always visible on top)
+// =============================================
+.z-notification {
+  z-index: var(--epods--zindex-notification) !important; // 1090
+}
+
+.z-feedback {
+  z-index: var(--epods--zindex-feedback) !important; // 1100
+}
+
+// =============================================
+// Extended Sscale (for custom use cases)
+// =============================================
+.z-100 {
+  z-index: 100 !important;
+}
+
+.z-200 {
+  z-index: 200 !important;
+}
+
+.z-300 {
+  z-index: 300 !important;
+}
+
+.z-400 {
+  z-index: 400 !important;
+}
+
+.z-500 {
+  z-index: 500 !important;
+}
+
+.z-999 {
+  z-index: 999 !important;
+}
+
+.z-9999 {
+  z-index: 9999 !important;
+}
+
+.z-max {
+  z-index: 2147483647 !important; // Maximum safe integer for z-index
+}

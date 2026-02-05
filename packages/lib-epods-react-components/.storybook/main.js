@@ -60,7 +60,6 @@ module.exports = {
     '../src/Components/Filter/**/*.@(pg|docs|drupal).stories.@(tsx|mdx)',
     '../src/Components/Form-control/**/*.@(pg|docs|drupal).stories.@(tsx|mdx)',
     '../src/Components/Header-neutral/**/*.stories.@(tsx|mdx)',
-    '../src/Components/Header/**/*.@(pg|docs|drupal).stories.@(tsx|mdx)',
     '../src/Components/History/**/*.stories.@(tsx|mdx)',
     '../src/Components/History-v2/**/*.stories.@(tsx|mdx)',
     '../src/Components/History-v3/**/*.stories.@(tsx|mdx)',

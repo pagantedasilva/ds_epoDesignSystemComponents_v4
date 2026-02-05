@@ -57,8 +57,8 @@ exports[`Upload component upload list Delete All button is pressed 1`] = `
         >
           <i
             aria-hidden="false"
-            class="p-fileupload-button-icon epo_ae epo_af epo_ag epo_ah epo_ai epo_aj epo_ak epo_al epo_am epo_an epo-icons icon-delete_sweep"
-            data-testid="delete_sweep-icon"
+            class="p-fileupload-button-icon epo_ae epo_af epo_ag epo_ah epo_ai epo_aj epo_ak epo_al epo_am epo_an epo-icons icon-delete"
+            data-testid="delete-icon"
           />
           <span
             class="p-button-label p-c"
@@ -105,15 +105,10 @@ exports[`Upload component upload list Delete All button is pressed 1`] = `
       <div
         class="p-m-0 p-fileupload-containerTemplate"
       >
-        <i
-          aria-hidden="false"
-          class="p-fileupload-icon epo_ae epo_af epo_ag epo_ah epo_ai epo_aj epo_ak epo_al epo_ao epo_an epo-icons icon-file_upload"
-          data-testid="file_upload-icon"
-        />
         <span
           class="p-fileupload-dragDropLabel"
         >
-          Drag and drop files
+          Drag and drop files here
         </span>
       </div>
     </div>

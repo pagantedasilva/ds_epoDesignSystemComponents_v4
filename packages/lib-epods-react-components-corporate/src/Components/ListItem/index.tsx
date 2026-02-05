@@ -86,7 +86,7 @@ export const ListItem = ({
           borderTop: '1px solid var(--epods--color-border)',
           borderBottom: '1px solid var(--epods--color-border)',
           margin: 'var(--epods--space-inset-xxs)',
-        })} rounded py-m d-flex align-items-strech justify-content-between position-relative`}
+        })} rounded py-m d-flex align-items-stretch justify-content-between position-relative`}
       >
         <div
           className={`d-flex align-items-stretch justify-content-start mb-xxs ${css(itemListFlexStyles(disableResponsiveness))}`}

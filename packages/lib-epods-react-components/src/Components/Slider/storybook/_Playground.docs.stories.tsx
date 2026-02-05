@@ -27,6 +27,7 @@ export const PlaygroundLite = ({ range, ...args }: SliderProps & { range: boolea
         value={value}
         onChange={({ value }) => value && setValue(value)}
         onFinalChange={({ value }) => setValue(value)}
+        aria-label="Volume level"
       />
     </div>
   );

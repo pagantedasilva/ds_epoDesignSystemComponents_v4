@@ -1,28 +1,6 @@
 import React from 'react';
 
 export const argTypes = {
-  backgroundColor: {
-    description: 'Background of the header',
-    defaultValue: 'var(--epods--color-bg)',
-    name: (
-      <>
-        <h5 className="m-0 mb-xs">backgroundColor</h5>
-      </>
-    ),
-    table: {
-      category: 'Layout',
-      disable: false,
-      type: {
-        summary: 'string',
-      },
-      defaultValue: {
-        summary: '',
-      },
-    },
-    control: {
-      type: 'string',
-    },
-  },
   size: {
     description: 'Defines the size of the component',
     defaultValue: 'default',
@@ -35,7 +13,7 @@ export const argTypes = {
       category: 'Layout',
       disable: false,
       type: {
-        summary: 'String',
+        summary: 'string',
       },
       defaultValue: {
         summary: 'default',
@@ -65,7 +43,7 @@ export const argTypes = {
       },
     },
     control: {
-      type: 'string',
+      type: 'text',
     },
   },
   leftLayout: {
@@ -83,11 +61,8 @@ export const argTypes = {
         summary: 'ReactNode',
       },
       defaultValue: {
-        summary: '<div></div>',
+        summary: '',
       },
-    },
-    control: {
-      type: 'ReactNode',
     },
   },
   rightLayout: {
@@ -105,11 +80,52 @@ export const argTypes = {
         summary: 'ReactNode',
       },
       defaultValue: {
-        summary: '<div></div>',
+        summary: '',
+      },
+    },
+  },
+  leftLayoutClassname: {
+    description: 'Classname of the left layout',
+    defaultValue: '',
+    name: (
+      <>
+        <h5 className="m-0 mb-xs">leftLayoutClassname</h5>
+      </>
+    ),
+    table: {
+      category: 'Layout',
+      disable: false,
+      type: {
+        summary: 'string',
+      },
+      defaultValue: {
+        summary: '',
       },
     },
     control: {
-      type: 'ReactNode',
+      type: 'text',
+    },
+  },
+  rightLayoutClassname: {
+    description: 'Classname of the right layout',
+    defaultValue: '',
+    name: (
+      <>
+        <h5 className="m-0 mb-xs">rightLayoutClassname</h5>
+      </>
+    ),
+    table: {
+      category: 'Layout',
+      disable: false,
+      type: {
+        summary: 'string',
+      },
+      defaultValue: {
+        summary: '',
+      },
+    },
+    control: {
+      type: 'text',
     },
   },
   zIndex: {
@@ -134,47 +150,38 @@ export const argTypes = {
       type: 'number',
     },
   },
-  isAppSwitcherDraggable: {
-    description: 'Enables the dragable AppSwitcher',
-    defaultValue: '',
+  productLogo: {
+    description: 'Displays the logo',
+    defaultValue: false,
     name: (
       <>
-        <h5 className="m-0 mb-xs">isAppSwitcherDraggable</h5>
+        <h5 className="m-0 mb-xs">productLogo</h5>
       </>
     ),
     table: {
-      category: 'Layout',
+      category: 'Product Logo',
       disable: false,
       type: {
         summary: 'boolean',
       },
       defaultValue: {
-        summary: '',
+        summary: 'false',
       },
     },
     control: {
       type: 'boolean',
     },
   },
-  onUserStateChange: {
-    description: 'Event called when app switcher changes the state',
-    table: {
-      category: 'Events',
-      type: {
-        summary: 'projectData: ProjectData[]',
-      },
-    },
-  },
-  settingsTitle: {
-    description: 'Title of th settings drawwer',
+  tooltipProductLogo: {
+    description: 'Product logo tooltip',
     defaultValue: '',
     name: (
       <>
-        <h5 className="m-0 mb-xs">settingsTitle</h5>
+        <h5 className="m-0 mb-xs">tooltipProductLogo</h5>
       </>
     ),
     table: {
-      category: 'Layout',
+      category: 'Product Logo',
       disable: false,
       type: {
         summary: 'string',
@@ -184,19 +191,41 @@ export const argTypes = {
       },
     },
     control: {
-      type: 'string',
+      type: 'text',
     },
   },
-  settingsContainer: {
-    description: 'ReactNode container of the settings drawer',
+  productLogoClassname: {
+    description: 'Classname of the product logo',
     defaultValue: '',
     name: (
       <>
-        <h5 className="m-0 mb-xs">settingsContainer</h5>
+        <h5 className="m-0 mb-xs">productLogoClassname</h5>
       </>
     ),
     table: {
-      category: 'Layout',
+      category: 'Product Logo',
+      disable: false,
+      type: {
+        summary: 'string',
+      },
+      defaultValue: {
+        summary: '',
+      },
+    },
+    control: {
+      type: 'text',
+    },
+  },
+  productLogoContainer: {
+    description: 'Render what icon is required (svg recommended)',
+    defaultValue: '',
+    name: (
+      <>
+        <h5 className="m-0 mb-xs">productLogoContainer</h5>
+      </>
+    ),
+    table: {
+      category: 'Product Logo',
       disable: false,
       type: {
         summary: 'ReactNode',
@@ -205,20 +234,62 @@ export const argTypes = {
         summary: '',
       },
     },
-    control: {
-      type: 'ReactNode',
-    },
   },
-  helpTitle: {
-    description: 'Title of the help drawwer',
-    defaultValue: '',
+  showProductLogoTooltipWhenViewportWidthHas: {
+    description:
+      'Shows product name as a tooltip when the viewport is less than value. The prop is correlated with the product name. See DFR usecase storybook.',
+    defaultValue: 1280,
     name: (
       <>
-        <h5 className="m-0 mb-xs">helpTitle</h5>
+        <h5 className="m-0 mb-xs">showProductLogoTooltipWhenViewportWidthHas</h5>
       </>
     ),
     table: {
-      category: 'Layout',
+      category: 'Product Logo',
+      disable: false,
+      type: {
+        summary: 'number',
+      },
+      defaultValue: {
+        summary: '1280',
+      },
+    },
+    control: {
+      type: 'number',
+    },
+  },
+  toggleSidebar: {
+    description: 'Enables the sidebar button icon',
+    defaultValue: false,
+    name: (
+      <>
+        <h5 className="m-0 mb-xs">toggleSidebar</h5>
+      </>
+    ),
+    table: {
+      category: 'Sidebar',
+      disable: false,
+      type: {
+        summary: 'boolean',
+      },
+      defaultValue: {
+        summary: 'false',
+      },
+    },
+    control: {
+      type: 'boolean',
+    },
+  },
+  sidebarIconToggleClassName: {
+    description: 'Classname of the sidebar toggle icon',
+    defaultValue: '',
+    name: (
+      <>
+        <h5 className="m-0 mb-xs">sidebarIconToggleClassName</h5>
+      </>
+    ),
+    table: {
+      category: 'Sidebar',
       disable: false,
       type: {
         summary: 'string',
@@ -228,174 +299,68 @@ export const argTypes = {
       },
     },
     control: {
-      type: 'string',
+      type: 'text',
     },
   },
-  helpContainer: {
-    description: 'ReactNode container of the help drawer',
-    defaultValue: '',
+  sidebarIsOpen: {
+    description: 'Sidebar default state. May be open by default (e.g. page is loaded)',
+    defaultValue: false,
     name: (
       <>
-        <h5 className="m-0 mb-xs">helpContainer</h5>
+        <h5 className="m-0 mb-xs">sidebarIsOpen</h5>
       </>
     ),
     table: {
-      category: 'Layout',
-      disable: false,
-      type: {
-        summary: 'ReactNode',
-      },
-      defaultValue: {
-        summary: '',
-      },
-    },
-    control: {
-      type: 'ReactNode',
-    },
-  },
-  appSwitcherTitle: {
-    description: 'Title of the AppSwitcher drawwer',
-    defaultValue: '',
-    name: (
-      <>
-        <h5 className="m-0 mb-xs">helpTitle</h5>
-      </>
-    ),
-    table: {
-      category: 'Layout',
-      disable: false,
-      type: {
-        summary: 'string',
-      },
-      defaultValue: {
-        summary: '',
-      },
-    },
-    control: {
-      type: 'string',
-    },
-  },
-  enableAppSwitcher: {
-    description: 'Enables AppSwitcher icon',
-    defaultValue: '',
-    name: (
-      <>
-        <h5 className="m-0 mb-xs">enableAppSwitcher</h5>
-      </>
-    ),
-    table: {
-      category: 'Layout',
+      category: 'Sidebar',
       disable: false,
       type: {
         summary: 'boolean',
       },
       defaultValue: {
-        summary: '',
+        summary: 'false',
       },
     },
     control: {
       type: 'boolean',
     },
   },
-  onClickEnableAppSwitcher: {
-    description: 'Event called when user clicks on AppSwitcher icon',
-    table: {
-      category: 'Events',
-      type: {
-        summary: '(event) => void',
-      },
-    },
-  },
-  enableSettings: {
-    description: 'Enables Settings icon',
-    defaultValue: '',
+  sidebarButton: {
+    description: 'Sidebar button config with tooltip and icon for open/close states',
+    defaultValue: undefined,
     name: (
       <>
-        <h5 className="m-0 mb-xs">enableSettings</h5>
+        <h5 className="m-0 mb-xs">sidebarButton</h5>
       </>
     ),
     table: {
-      category: 'Layout',
+      category: 'Sidebar',
       disable: false,
       type: {
-        summary: 'boolean',
+        summary: '{ tooltip?: { open: string, close: string }, icon?: { open: string, close: string } }',
       },
       defaultValue: {
-        summary: '',
+        summary: 'undefined',
       },
     },
     control: {
-      type: 'boolean',
+      type: 'object',
     },
   },
-  onClickEnableSettings: {
-    description: 'Event called when user clicks on Settings icon',
+  onClickSidebarToggle: {
+    description: 'Event called when user clicks on sidebar icon',
     table: {
       category: 'Events',
       type: {
-        summary: '(event) => void',
+        summary: '(value) => void',
       },
     },
   },
-  enableHelp: {
-    description: 'Enable Help icon',
-    defaultValue: '',
-    name: (
-      <>
-        <h5 className="m-0 mb-xs">enableHelp</h5>
-      </>
-    ),
-    table: {
-      category: 'Layout',
-      disable: false,
-      type: {
-        summary: 'boolean',
-      },
-      defaultValue: {
-        summary: '',
-      },
-    },
-    control: {
-      type: 'boolean',
-    },
-  },
-  onClickEnableHelp: {
-    description: 'Event called when user clicks on Help icon',
+  onTouchStartSidebarToggle: {
+    description: 'Event called when user touches the screen on sidebar button',
     table: {
       category: 'Events',
       type: {
-        summary: '(event) => void',
-      },
-    },
-  },
-  enable2ndWindow: {
-    description: 'Enable Second window icon',
-    defaultValue: '',
-    name: (
-      <>
-        <h5 className="m-0 mb-xs">enable2ndWindow</h5>
-      </>
-    ),
-    table: {
-      category: 'Layout',
-      disable: false,
-      type: {
-        summary: 'boolean',
-      },
-      defaultValue: {
-        summary: '',
-      },
-    },
-    control: {
-      type: 'boolean',
-    },
-  },
-  onClickEnable2ndWindow: {
-    description: 'Event called when user clicks on settings icon',
-    table: {
-      category: 'Events',
-      type: {
-        summary: '(event) => void',
+        summary: '(value) => void',
       },
     },
   },
@@ -408,7 +373,7 @@ export const argTypes = {
       </>
     ),
     table: {
-      category: 'Layout',
+      category: 'Utilities',
       disable: false,
       type: {
         summary: 'string',
@@ -418,192 +383,61 @@ export const argTypes = {
       },
     },
     control: {
-      type: 'string',
+      type: 'text',
     },
   },
   extraUtilityActions: {
-    description: 'Extra utilities buttons (add on the left of default buttons)',
-    defaultValue: '',
+    description: 'Extra utilities buttons (added on the left of default buttons)',
+    defaultValue: [],
     name: (
       <>
         <h5 className="m-0 mb-xs">extraUtilityActions</h5>
       </>
     ),
     table: {
-      category: 'Layout',
+      category: 'Utilities',
       disable: false,
       type: {
-        summary: 'An array of IUtilityButtonType',
+        summary: 'IUtilityButtonType[]',
       },
       defaultValue: {
-        summary: '',
+        summary: '[]',
       },
     },
     control: {
-      type: 'IUtilityButtonType',
+      type: 'object',
     },
   },
-  productLogo: {
-    description: 'Displays the logo',
-    defaultValue: '',
-    name: (
-      <>
-        <h5 className="m-0 mb-xs">productLogo</h5>
-      </>
-    ),
-    table: {
-      category: 'Layout',
-      disable: false,
-      type: {
-        summary: 'boolean',
-      },
-      defaultValue: {
-        summary: '',
-      },
-    },
-    control: {
-      type: 'boolean',
-    },
-  },
-  tooltipProductLogo: {
-    description: 'product logo tooltip',
-    defaultValue: '',
-    name: (
-      <>
-        <h5 className="m-0 mb-xs">tooltipProductLogo</h5>
-      </>
-    ),
-    table: {
-      category: 'Layout',
-      disable: false,
-      type: {
-        summary: 'string',
-      },
-      defaultValue: {
-        summary: '',
-      },
-    },
-    control: {
-      type: 'string',
-    },
-  },
-  productLogoClassname: {
-    description: 'Classname of the product logo',
-    defaultValue: '',
-    name: (
-      <>
-        <h5 className="m-0 mb-xs">productLogoClassname</h5>
-      </>
-    ),
-    table: {
-      category: 'Layout',
-      disable: false,
-      type: {
-        summary: 'string',
-      },
-      defaultValue: {
-        summary: '',
-      },
-    },
-    control: {
-      type: 'string',
-    },
-  },
-  productLogoContainer: {
-    description: 'Render what icon is required (svg recommended)',
-    defaultValue: '',
-    name: (
-      <>
-        <h5 className="m-0 mb-xs">productLogoContainer</h5>
-      </>
-    ),
-    table: {
-      category: 'Layout',
-      disable: false,
-      type: {
-        summary: 'ReactNode',
-      },
-      defaultValue: {
-        summary: '',
-      },
-    },
-    control: {
-      type: 'ReactNode',
-    },
-  },
-  showProductLogoTooltipWhenViewportWidthHas: {
+  utilityConfigProps: {
     description:
-      'Shows product name as a tooltip when the viewport is less then value. The prop is corelated with the product name. See DFR usecase storybook.',
-    defaultValue: '',
+      'Props of utilities buttons and side canvas. Keys: help, 2ndWindow, settings, appSwitcher. Each key has buttonProps and sideCanvasProps.',
+    defaultValue: undefined,
     name: (
       <>
-        <h5 className="m-0 mb-xs">showProductLogoTooltipWhenViewportWidthHas</h5>
+        <h5 className="m-0 mb-xs">utilityConfigProps</h5>
       </>
     ),
     table: {
-      category: 'Layout',
+      category: 'Utilities',
       disable: false,
       type: {
-        summary: 'number',
+        summary:
+          'Record<UtilityButtonsKeys, { buttonProps?: IUtilityButtonProps, sideCanvasProps?: IUtilitySideCanvasProps }>',
       },
       defaultValue: {
-        summary: 1280,
+        summary: 'undefined',
       },
     },
     control: {
-      type: 'number',
+      type: 'object',
     },
   },
-  toggleSidebar: {
-    description: 'Enables the sidebar button icon',
-    defaultValue: '',
-    name: (
-      <>
-        <h5 className="m-0 mb-xs">toggleSidebar</h5>
-      </>
-    ),
-    table: {
-      category: 'Layout',
-      disable: false,
-      type: {
-        summary: 'boolean',
-      },
-      defaultValue: {
-        summary: '',
-      },
-    },
-    control: {
-      type: 'boolean',
-    },
-  },
-  sidebarToggleClassName: {
-    description: 'Classname of the sidebar logo',
-    defaultValue: '',
-    name: (
-      <>
-        <h5 className="m-0 mb-xs">sidebarToggleClassName</h5>
-      </>
-    ),
-    table: {
-      category: 'Layout',
-      disable: false,
-      type: {
-        summary: 'string',
-      },
-      defaultValue: {
-        summary: '',
-      },
-    },
-    control: {
-      type: 'string',
-    },
-  },
-  onClickSidebarToggle: {
-    description: 'Event called when user clicks on sidebar icon',
+  updateCanvasState: {
+    description: 'Callback for changing the sidecanvas state',
     table: {
       category: 'Events',
       type: {
-        summary: '(event) => void',
+        summary: '(canvas: ActiveSideCanvas) => void',
       },
     },
   },
@@ -618,5 +452,3 @@ export const argTypes = {
     },
   },
 };
-
-// summary: "'bottomLeft' | 'auto' | 'topLeft' | 'top' | 'topRight' | 'rightTop' | 'right' | 'rightBottom' | 'bottomRight' | 'bottom' | 'leftBottom' | 'left' | 'leftTop'",

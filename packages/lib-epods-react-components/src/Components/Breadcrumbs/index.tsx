@@ -16,7 +16,15 @@ type ItemExtended = IItems & { ellipsisPopover?: boolean; iconBefore?: string };
 type BreadcrumbChildProps = IItems & { children?: React.ReactNode };
 
 export const Breadcrumbs = React.forwardRef((props: BreadcrumbsProps, ref: any) => {
-  const { items: initialJsonItems, children = [], uncollapsedItems = 2, __internal, collapsePopover, ...rest } = props;
+  const {
+    items: initialJsonItems,
+    children = [],
+    uncollapsedItems = 2,
+    __internal,
+    collapsePopover,
+    onNavigate,
+    ...rest
+  } = props;
 
   const firstCollapsedBreadcrumbRef = useRef<HTMLElement | null>(null); // used to move focus when collapsible breadcrumbs are expanded
   const shouldFocusRef = useRef(false);
@@ -68,6 +76,13 @@ export const Breadcrumbs = React.forwardRef((props: BreadcrumbsProps, ref: any) 
       firstCollapsedBreadcrumbRef.current?.focus();
     }
   }, [displayedItems]);
+
+  const customNavigationHandler = (e: React.SyntheticEvent, item: IItems) => {
+    if (onNavigate) {
+      e.preventDefault();
+      onNavigate(item);
+    }
+  };
 
   return (
     <View {...rest} ref={ref}>
@@ -124,7 +139,7 @@ export const Breadcrumbs = React.forwardRef((props: BreadcrumbsProps, ref: any) 
                       items={collapsedItems.map((item, i) => {
                         return { id: `${item.label ?? 'sep'}_${i}`, ...item };
                       })}
-                      onItemSelect={handleListItemKeyDown}
+                      onItemSelect={(e) => handleListItemKeyDown(e, onNavigate)}
                       overrides={{
                         List: {
                           props: {
@@ -198,14 +213,38 @@ export const Breadcrumbs = React.forwardRef((props: BreadcrumbsProps, ref: any) 
 
         if (item.href) {
           return (
-            <Link key={key} iconBefore={item.icon} root-ref={ref} {...itemRest}>
+            <Link
+              key={key}
+              iconBefore={item.icon}
+              root-ref={ref}
+              {...itemRest}
+              onClick={(e) => {
+                customNavigationHandler(e, item);
+              }}
+              onKeyDown={(e) => {
+                if (e.key === 'Enter') {
+                  customNavigationHandler(e, item);
+                }
+              }}
+            >
               {item.label}
             </Link>
           );
         }
 
         return (
-          <Link key={key} href="#">
+          <Link
+            key={key}
+            href="#"
+            onClick={(e) => {
+              customNavigationHandler(e, item);
+            }}
+            onKeyDown={(e) => {
+              if (e.key === 'Enter') {
+                customNavigationHandler(e, item);
+              }
+            }}
+          >
             {item.label}
           </Link>
         );

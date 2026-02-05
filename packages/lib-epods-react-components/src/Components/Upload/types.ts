@@ -12,6 +12,11 @@ export interface ISharedOwnProps {
    * Unique identifier for test purposes.
    */
   testId?: string;
+  /**
+   * determines template of component, renders item template for corporate
+   * @default 'neutral'
+   */
+  template?: 'corporate' | 'neutral';
 }
 
 // We want our own size definition

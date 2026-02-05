@@ -19,12 +19,14 @@ export const headerRootStyles = ({ zIndex, size }) => {
   };
 };
 
+export const productLogoIconWrapperStyles = {
+  width: 'var(--epods--icon-large)',
+  height: 'var(--epods--icon-large)',
+};
+
 export const iconWrapperStyle = (size) => {
   return size === 'compact'
-    ? {
-        width: '36px',
-        height: '36px',
-      }
+    ? productLogoIconWrapperStyles
     : {
         width: '42px',
         height: '42px',

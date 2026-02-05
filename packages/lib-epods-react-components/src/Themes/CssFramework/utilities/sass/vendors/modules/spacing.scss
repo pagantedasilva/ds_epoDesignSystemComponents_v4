@@ -4,32 +4,22 @@
 
 $sizes: xs, s, m, l, xl;
 
-@each $size in $sizes {
-  .space-stack-#{$size} {
-    margin: var(--epods--space-stack-#{$size});
-  }
-}
+// Spacing types map (class-prefix: CSS prop)
+$spacing-types: (
+  'space-stack': margin,
+  'space-inline': margin,
+  'space-inset-squish': padding,
+  'space-inset-stretch': padding,
+  // deprecated TODO remove in v5
+  'space-inset-strech': padding,
+  'space-inset': padding,
+);
 
-@each $size in $sizes {
-  .space-inline-#{$size} {
-    margin: var(--epods--space-inline-#{$size});
-  }
-}
-
-@each $size in $sizes {
-  .space-inset-squish-#{$size} {
-    padding: var(--epods--space-inset-squish-#{$size});
-  }
-}
-
-@each $size in $sizes {
-  .space-inset-strech-#{$size} {
-    padding: var(--epods--space-inset-strech-#{$size});
-  }
-}
-
-@each $size in $sizes {
-  .space-inset-#{$size} {
-    padding: var(--epods--space-inset-#{$size});
+// Generate spacing utilities
+@each $type, $prop in $spacing-types {
+  @each $size in $sizes {
+    .#{$type}-#{$size} {
+      #{$prop}: var(--epods--#{$type}-#{$size});
+    }
   }
 }

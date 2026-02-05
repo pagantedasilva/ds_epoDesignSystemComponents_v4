@@ -54,6 +54,11 @@ export interface ISmartOwnProps {
    * Enables collapsed items to be shown on hover
    */
   collapsePopover?: boolean;
+  /**
+   * Custom handler for programmatic navigation on breadcrumb item click or
+   * Enter button keydown events
+   */
+  onNavigate?: (item: IItems) => void;
   // @deprecated has no impact on the component and will be removed in the follow-up version.
   truncate?: boolean;
 }

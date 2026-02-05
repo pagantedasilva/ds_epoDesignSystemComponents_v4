@@ -2,18 +2,11 @@ import { FileUploadHeaderTemplateOptions, ItemTemplateOptions } from 'primereact
 import React from 'react';
 import { FileUploadProps } from '.';
 import { Button } from '../Button';
-import { MIcon } from '../Icon';
 import { languageProvider } from './i18n';
 
 const EmptyTemplate = ({ dragDropLabel }: any) => {
   return (
     <div className="p-m-0 p-fileupload-containerTemplate">
-      <MIcon
-        className="p-fileupload-icon"
-        icon="file_upload"
-        color="var(--epods--color-text-secondary)"
-        size="var(--epods--icon-small)"
-      />
       <span className="p-fileupload-dragDropLabel">{dragDropLabel}</span>
     </div>
   );
@@ -21,15 +14,12 @@ const EmptyTemplate = ({ dragDropLabel }: any) => {
 
 export const emptyTemplate = (props: FileUploadProps) => {
   const defaultDragDropLabel = props.auto ? languageProvider.en.dragDropAreaAuto : languageProvider.en.dragDropArea;
-
   const dragDropLabel = props.dragDropLabel ? props.dragDropLabel : defaultDragDropLabel;
-
   return <EmptyTemplate dragDropLabel={dragDropLabel} auto={props.auto} />;
 };
 
 export const getHeaderTemplate = (options: FileUploadHeaderTemplateOptions) => {
   const { className, chooseButton, uploadButton, cancelButton } = options;
-
   return (
     <div
       className={`${className} p-fileupload-headerTemplate`}

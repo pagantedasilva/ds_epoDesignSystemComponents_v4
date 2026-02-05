@@ -2,26 +2,131 @@
 
 @import '../../../../abstracts/breakpoints', '../../../../abstracts/mixins';
 
+// =============================================
+// BASIC LEGACY SHADOW UTILITIES
+// =============================================
+
 .shadow-sm {
-	box-shadow: 0 1px 2px rgba(0, 0, 0, 0.075) !important;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.075) !important;
 }
 
 .shadow-sm1 {
-	box-shadow: 0 1px 5px 0px rgba(0, 0, 0, 0.20) !important;
+  box-shadow: 0 1px 5px 0px rgba(0, 0, 0, 0.2) !important;
 }
 
 .shadow {
-	box-shadow: 0 var(--epods--space-inset-s) var(--epods--space-inset-m) rgba(0, 0, 0, 0.15) !important;
+  box-shadow: 0 var(--epods--space-inset-s) var(--epods--space-inset-m) rgba(0, 0, 0, 0.15) !important;
 }
 
 .shadow-lg {
-	box-shadow: 0 var(--epods--space-inset-m) var(--epods--space-inset-xl) rgba(0, 0, 0, 0.175) !important;
+  box-shadow: 0 var(--epods--space-inset-m) var(--epods--space-inset-xl) rgba(0, 0, 0, 0.175) !important;
 }
 
 .shadow-border {
-	box-shadow: 0 0 0px 1px lightgrey inset !important;
+  box-shadow: 0 0 0px 1px lightgrey inset !important;
 }
 
 .shadow-none {
-	box-shadow: none !important;
+  box-shadow: none !important;
+}
+
+// =============================================
+// ELEVATION UTILITIES
+// Uses CSS custom properties for consistent elevation across themes
+// Levels 1-5 with directional variants (bottom, top, right, left)
+// =============================================
+
+// Elevation Level 1 (subtle)
+.elevation-1,
+.elevation-1-bottom {
+  box-shadow: var(--epods--box-shadow-first-bottom) !important;
+}
+
+.elevation-1-top {
+  box-shadow: var(--epods--box-shadow-first-top) !important;
+}
+
+.elevation-1-right {
+  box-shadow: var(--epods--box-shadow-first-right) !important;
+}
+
+.elevation-1-left {
+  box-shadow: var(--epods--box-shadow-first-left) !important;
+}
+
+// Elevation Level 2 (low)
+.elevation-2,
+.elevation-2-bottom {
+  box-shadow: var(--epods--box-shadow-second-bottom) !important;
+}
+
+.elevation-2-top {
+  box-shadow: var(--epods--box-shadow-second-top) !important;
+}
+
+.elevation-2-right {
+  box-shadow: var(--epods--box-shadow-second-right) !important;
+}
+
+.elevation-2-left {
+  box-shadow: var(--epods--box-shadow-second-left) !important;
+}
+
+// Elevation Level 3 (medium)
+.elevation-3,
+.elevation-3-bottom {
+  box-shadow: var(--epods--box-shadow-third-bottom) !important;
+}
+
+.elevation-3-top {
+  box-shadow: var(--epods--box-shadow-third-top) !important;
+}
+
+.elevation-3-right {
+  box-shadow: var(--epods--box-shadow-third-right) !important;
+}
+
+.elevation-3-left {
+  box-shadow: var(--epods--box-shadow-third-left) !important;
+}
+
+// Elevation Level 4 (high)
+.elevation-4,
+.elevation-4-bottom {
+  box-shadow: var(--epods--box-shadow-forth-bottom) !important;
+}
+
+.elevation-4-top {
+  box-shadow: var(--epods--box-shadow-forth-top) !important;
+}
+
+.elevation-4-right {
+  box-shadow: var(--epods--box-shadow-forth-right) !important;
+}
+
+.elevation-4-left {
+  box-shadow: var(--epods--box-shadow-forth-left) !important;
+}
+
+// Elevation Level 5 (highest)
+.elevation-5,
+.elevation-5-bottom {
+  box-shadow: var(--epods--box-shadow-fifth-bottom) !important;
+}
+
+.elevation-5-top {
+  box-shadow: var(--epods--box-shadow-fifth-top) !important;
+}
+
+.elevation-5-right {
+  box-shadow: var(--epods--box-shadow-fifth-right) !important;
+}
+
+.elevation-5-left {
+  box-shadow: var(--epods--box-shadow-fifth-left) !important;
+}
+
+// Elevation none (reset)
+.elevation-none {
+  box-shadow: none !important;
 }

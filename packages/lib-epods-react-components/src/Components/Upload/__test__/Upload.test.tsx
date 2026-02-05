@@ -45,21 +45,22 @@ describe('Upload component', () => {
   const UploadWithThemeDefault = wrappedWithTheme(<UploadComponent testId={testId} />);
 
   afterEach(cleanup);
+
   expect.extend(toHaveNoViolations);
 
-  xtest('has no a11y errors', async () => {
+  test.skip('has no a11y errors', async () => {
     const { container } = render(<UploadWithThemeDefault />);
     const results = await axe(container);
     expect(results).toHaveNoViolations();
   });
 
-  xtest('is rendered', () => {
+  test.skip('is rendered', () => {
     render(<UploadWithThemeDefault />);
     expect(screen.getByTestId('epo-upload')).toMatchSnapshot();
     expect(screen.getByText('Drag and drop files here to upload')).toBeInTheDocument();
   });
 
-  test('test chooselabel', () => {
+  test('chooselabel', () => {
     render(<FileUpload chooseLabel="custom-label" name="defaultUpload" accept="image/*" url="./upload.php" />);
     expect(screen.getByText('custom-label')).toBeInTheDocument();
   });
@@ -86,7 +87,7 @@ describe('Upload component', () => {
     render(<UploadWithTheme />);
 
     expect(screen.getByTestId('epo-upload-clear')).toMatchSnapshot();
-    expect(screen.getByText('Drag and drop files')).toBeInTheDocument();
+    expect(screen.getByText('Drag and drop files here')).toBeInTheDocument();
     const btn = screen.getByTestId('delete-all');
     fireEvent.click(btn);
   });
@@ -94,6 +95,7 @@ describe('Upload component', () => {
 
 describe('View (Upload) component', () => {
   afterEach(cleanup);
+
   expect.extend(toHaveNoViolations);
 
   test('with properties defined', () => {

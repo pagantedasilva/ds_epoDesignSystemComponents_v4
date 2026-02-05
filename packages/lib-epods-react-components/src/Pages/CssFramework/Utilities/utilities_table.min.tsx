@@ -2655,16 +2655,16 @@ font-family: var(--epods--font-base-semibold)
   },
 
   {
-    label: 'space-inset-strech-s',
-    definition: `.space-inset-strech-s {
-    padding: var(--epods--space-inset-strech-s)
+    label: 'space-inset-stretch-s',
+    definition: `.space-inset-stretch-s {
+    padding: var(--epods--space-inset-stretch-s)
 }`,
   },
 
   {
-    label: 'space-inset-strech-m',
-    definition: `.space-inset-strech-m {
-    padding: var(--epods--space-inset-strech-m)
+    label: 'space-inset-stretch-m',
+    definition: `.space-inset-stretch-m {
+    padding: var(--epods--space-inset-stretch-m)
 }`,
   },
 

@@ -15,6 +15,8 @@ export const ApplicationNumberThemes = {
   phaseReceivingSectionOfficeBackgroundColor: 'var(--epods--color-yellow-800)',
   phaseBorderTopLeftRadius: 'var(--epods--border-radius)',
   phaseBorderBottomLeftRadius: 'var(--epods--border-radius)',
+  languageBorderTopRightRadius: 'var(--epods--border-radius)',
+  languageBorderBottomRightRadius: 'var(--epods--border-radius)',
 
   fontSize: (size: string) => ({
     fontSize: `var(--epods--application-number-${size}-font-size)`,

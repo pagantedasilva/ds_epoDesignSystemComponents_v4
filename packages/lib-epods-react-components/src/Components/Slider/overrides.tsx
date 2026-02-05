@@ -10,10 +10,11 @@ import {
   sliderTrackStyles,
 } from './styles';
 import { ISmartProps } from './types';
+import { ThumbWithKey } from './SliderThumb';
 
 export const overrides = (props: ISmartProps, ref: any) => {
   const HTMLAttrs = getHTMLAttributes(props);
-  const { className, children, onFinalChange, ...rest } = HTMLAttrs.rest;
+  const { className, children, onFinalChange, onChange, ...rest } = HTMLAttrs.rest;
 
   return {
     Root: {
@@ -44,14 +45,16 @@ export const overrides = (props: ISmartProps, ref: any) => {
       ...sliderInnerTrackStyles(props),
     },
     Thumb: {
+      component: ThumbWithKey,
       ...sliderThumbStyles(props),
       props: {
         ...getFormCustomProps(props),
         ...HTMLAttrs.ariaProps,
         ...rest,
-        tabIndex: props.tabIndex || 0,
+        onChange,
         name: props.name,
-        'aria-label': 'slider-thumb',
+        tabIndex: props.disabled ? 0 : props.tabIndex || 0,
+        'aria-disabled': props.disabled,
       },
     },
     InnerThumb: {

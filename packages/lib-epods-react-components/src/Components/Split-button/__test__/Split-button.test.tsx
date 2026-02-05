@@ -15,6 +15,7 @@ describe('Basic component', () => {
   const DPComponentDefault = wrappedWithTheme(<SplitButton className="split-base" items={items} />);
 
   afterEach(cleanup);
+
   expect.extend(toHaveNoViolations);
 
   test('has no a11y errors', async () => {
@@ -130,12 +131,41 @@ describe('Basic component', () => {
     expect(container.querySelector('button[aria-label="Optional actions"]')).toBeInTheDocument();
     screen.getByText('Send', { selector: 'button' });
   });
+
+  test('should properly merge with the custom overrides', () => {
+    const testText = 'props overrides';
+
+    const ComponentWithOverrides = wrappedWithTheme(
+      <SplitButton
+        className="split-base"
+        items={items}
+        actionButtonProps={{
+          overrides: {
+            BaseButton: {
+              props: {
+                'data-testid': testText,
+              },
+            },
+          },
+        }}
+      />
+    );
+
+    render(<ComponentWithOverrides />);
+
+    const element = screen.getByTestId(testText);
+
+    expect(element).toBeInTheDocument();
+
+    expect(element).toHaveAttribute('role', 'button');
+  });
 });
 
 describe('Basic component with no Items', () => {
   const DPComponentDefault = wrappedWithTheme(<SplitButton className="split-labeled" items={[]} />);
 
   afterEach(cleanup);
+
   expect.extend(toHaveNoViolations);
 
   test('is rendered', () => {
@@ -172,6 +202,7 @@ describe('Themed component - Undefined', () => {
   const DPComponentDefault = wrappedWithTheme(<SplitButton className="split-base" items={items} />);
 
   afterEach(cleanup);
+
   expect.extend(toHaveNoViolations);
 
   test('has no a11y errors', async () => {
@@ -192,6 +223,7 @@ describe('Themed component - Primary', () => {
   const DPComponentDefault = wrappedWithTheme(<SplitButton theme="primary" className="split-base" items={items} />);
 
   afterEach(cleanup);
+
   expect.extend(toHaveNoViolations);
 
   test('has no a11y errors', async () => {
@@ -212,6 +244,7 @@ describe('Themed component - Secondary', () => {
   const DPComponentDefault = wrappedWithTheme(<SplitButton theme="secondary" className="split-base" items={items} />);
 
   afterEach(cleanup);
+
   expect.extend(toHaveNoViolations);
 
   test('has no a11y errors', async () => {
@@ -232,6 +265,7 @@ describe('Themed component - Tertiary', () => {
   const DPComponentDefault = wrappedWithTheme(<SplitButton theme="tertiary" className="split-base" items={items} />);
 
   afterEach(cleanup);
+
   expect.extend(toHaveNoViolations);
 
   test('has no a11y errors', async () => {
@@ -252,6 +286,7 @@ describe('Themed component - Toggle', () => {
   const DPComponentDefault = wrappedWithTheme(<SplitButton theme="toggle" className="split-base" items={items} />);
 
   afterEach(cleanup);
+
   expect.extend(toHaveNoViolations);
 
   test('has no a11y errors', async () => {
@@ -274,6 +309,7 @@ describe('Themed component - Tertiary Phantom', () => {
   );
 
   afterEach(cleanup);
+
   expect.extend(toHaveNoViolations);
 
   test('has no a11y errors', async () => {
@@ -296,6 +332,7 @@ describe('Themed component - Toggle phantom', () => {
   );
 
   afterEach(cleanup);
+
   expect.extend(toHaveNoViolations);
 
   test('has no a11y errors', async () => {
@@ -316,6 +353,7 @@ describe('Sized component - Undefined', () => {
   const DPComponentDefault = wrappedWithTheme(<SplitButton className="split-base" items={items} />);
 
   afterEach(cleanup);
+
   expect.extend(toHaveNoViolations);
 
   test('has no a11y errors', async () => {
@@ -336,6 +374,7 @@ describe('Sized component - Default', () => {
   const DPComponentDefault = wrappedWithTheme(<SplitButton size="default" className="split-base" items={items} />);
 
   afterEach(cleanup);
+
   expect.extend(toHaveNoViolations);
 
   test('has no a11y errors', async () => {
@@ -356,6 +395,7 @@ describe('Sized component - Large', () => {
   const DPComponentDefault = wrappedWithTheme(<SplitButton size="large" className="split-base" items={items} />);
 
   afterEach(cleanup);
+
   expect.extend(toHaveNoViolations);
 
   test('has no a11y errors', async () => {
@@ -376,6 +416,7 @@ describe('Sized component - Compact', () => {
   const DPComponentDefault = wrappedWithTheme(<SplitButton size="compact" className="split-base" items={items} />);
 
   afterEach(cleanup);
+
   expect.extend(toHaveNoViolations);
 
   test('has no a11y errors', async () => {
@@ -396,6 +437,7 @@ describe('Sized component - Mini', () => {
   const DPComponentDefault = wrappedWithTheme(<SplitButton size="mini" className="split-base" items={items} />);
 
   afterEach(cleanup);
+
   expect.extend(toHaveNoViolations);
 
   test('has no a11y errors', async () => {
@@ -418,6 +460,7 @@ describe('HideSelected component - Undefined', () => {
   );
 
   afterEach(cleanup);
+
   expect.extend(toHaveNoViolations);
 
   test('is rendered and selected option is not hidden', () => {
@@ -471,6 +514,7 @@ describe('HideSelected component - True', () => {
   const DPComponentDefault = wrappedWithTheme(<SplitButton hideSelected={true} className="split-base" items={items} />);
 
   afterEach(cleanup);
+
   expect.extend(toHaveNoViolations);
 
   test('is rendered and selected option is hidden', () => {
@@ -525,6 +569,7 @@ describe('HideSelected component - False', () => {
   );
 
   afterEach(cleanup);
+
   expect.extend(toHaveNoViolations);
 
   test('is rendered and selected option is not hidden', () => {
@@ -580,6 +625,7 @@ describe('HideSelected and labelfromoptions as true component', () => {
   );
 
   afterEach(cleanup);
+
   expect.extend(toHaveNoViolations);
 
   test('is rendered and selected option is hidden', () => {
@@ -635,6 +681,7 @@ describe('HideSelected but no labelfromoptions component', () => {
   );
 
   afterEach(cleanup);
+
   expect.extend(toHaveNoViolations);
 
   test('is rendered and selected option is hidden', () => {
@@ -688,6 +735,7 @@ describe('ToggleActionButton component - Undefined', () => {
   const DPComponentDefault = wrappedWithTheme(<SplitButton items={items} toggleActionButton={undefined} />);
 
   afterEach(cleanup);
+
   expect.extend(toHaveNoViolations);
 
   test('has no a11y errors', async () => {
@@ -719,9 +767,10 @@ describe('ToogleActionButton component - True', () => {
   const DPComponentDefault = wrappedWithTheme(<SplitButton toggleActionButton={true} items={items} />);
 
   afterEach(cleanup);
+
   expect.extend(toHaveNoViolations);
 
-  xtest('has no a11y errors', async () => {
+  test.skip('has no a11y errors', async () => {
     const { container } = render(<DPComponentDefault />);
     const results = await axe(container);
     expect(results).toHaveNoViolations();
@@ -750,9 +799,10 @@ describe('ToogleActionButton component - False', () => {
   const DPComponentDefault = wrappedWithTheme(<SplitButton toggleActionButton={false} items={items} />);
 
   afterEach(cleanup);
+
   expect.extend(toHaveNoViolations);
 
-  xtest('has no a11y errors', async () => {
+  test.skip('has no a11y errors', async () => {
     const { container } = render(<DPComponentDefault />);
     const results = await axe(container);
     expect(results).toHaveNoViolations();
@@ -783,9 +833,10 @@ describe('LabelFromOptions component - Undefined', () => {
   );
 
   afterEach(cleanup);
+
   expect.extend(toHaveNoViolations);
 
-  xtest('has no a11y errors', async () => {
+  test.skip('has no a11y errors', async () => {
     const { container } = render(<DPComponentDefault />);
     const results = await axe(container);
     expect(results).toHaveNoViolations();
@@ -819,9 +870,10 @@ describe('LabelFromOptions component - False', () => {
   );
 
   afterEach(cleanup);
+
   expect.extend(toHaveNoViolations);
 
-  xtest('has no a11y errors', async () => {
+  test.skip('has no a11y errors', async () => {
     const { container } = render(<DPComponentDefault />);
     const results = await axe(container);
     expect(results).toHaveNoViolations();
@@ -855,9 +907,10 @@ describe('LabelFromOptions component - True', () => {
   );
 
   afterEach(cleanup);
+
   expect.extend(toHaveNoViolations);
 
-  xtest('has no a11y errors', async () => {
+  test.skip('has no a11y errors', async () => {
     const { container } = render(<DPComponentDefault />);
     const results = await axe(container);
     expect(results).toHaveNoViolations();
@@ -891,9 +944,10 @@ describe('disabled component - Undefined', () => {
   );
 
   afterEach(cleanup);
+
   expect.extend(toHaveNoViolations);
 
-  xtest('has no a11y errors', async () => {
+  test.skip('has no a11y errors', async () => {
     const { container } = render(<DPComponentDefault />);
     const results = await axe(container);
     expect(results).toHaveNoViolations();
@@ -912,9 +966,10 @@ describe('disabled component - False', () => {
   );
 
   afterEach(cleanup);
+
   expect.extend(toHaveNoViolations);
 
-  xtest('has no a11y errors', async () => {
+  test.skip('has no a11y errors', async () => {
     const { container } = render(<DPComponentDefault />);
     const results = await axe(container);
     expect(results).toHaveNoViolations();
@@ -931,9 +986,10 @@ describe('disabled component - True', () => {
   const DPComponentDefault = wrappedWithTheme(<SplitButton className="split-disabled" disabled={true} items={items} />);
 
   afterEach(cleanup);
+
   expect.extend(toHaveNoViolations);
 
-  xtest('has no a11y errors', async () => {
+  test.skip('has no a11y errors', async () => {
     const { container } = render(<DPComponentDefault />);
     const results = await axe(container);
     expect(results).toHaveNoViolations();
@@ -945,7 +1001,7 @@ describe('disabled component - True', () => {
     expect(container.querySelector('div[aria-label="button-group"][data-disabled="true"]')).toBeInTheDocument();
   });
 
-  xtest('click in optional actions button but dropdown list is not rendered', () => {
+  test.skip('click in optional actions button but dropdown list is not rendered', () => {
     const { container } = render(<DPComponentDefault />);
     const button = container.querySelector('button[aria-label="Optional actions"]');
     if (button) {
@@ -961,6 +1017,7 @@ describe('labeledby component - undefined with items', () => {
   );
 
   afterEach(cleanup);
+
   expect.extend(toHaveNoViolations);
 
   test('is rendered', () => {
@@ -976,6 +1033,7 @@ describe('labeledby component - icon with items', () => {
   );
 
   afterEach(cleanup);
+
   expect.extend(toHaveNoViolations);
 
   test('is rendered', () => {
@@ -992,6 +1050,7 @@ describe('labeledby component - label with items', () => {
   );
 
   afterEach(cleanup);
+
   expect.extend(toHaveNoViolations);
 
   test('is rendered', () => {
@@ -1008,6 +1067,7 @@ describe('labeledby component - icon-label with items', () => {
   );
 
   afterEach(cleanup);
+
   expect.extend(toHaveNoViolations);
 
   test('is rendered', () => {

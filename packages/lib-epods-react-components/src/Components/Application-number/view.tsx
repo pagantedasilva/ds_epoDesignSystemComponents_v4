@@ -166,9 +166,19 @@ function ViewLocal(props: IDummyProps) {
               {codePhase}
             </abbr>
           )}
-          <Tooltip content="Click to copy the number" placement="top">
+          <Tooltip
+            content="Click to copy the number"
+            placement="top"
+            overrides={{
+              Body: {
+                style: {
+                  zIndex: 'var(--epods--zindex-tooltip) !important',
+                },
+              },
+            }}
+          >
             <button
-              className={css(applicationProcedureStyle(procedureCode, size, isPhaseDisplayed))}
+              className={css(applicationProcedureStyle(procedureCode, size, isPhaseDisplayed, language))}
               onKeyDown={(event) => handleOnKeyDown(event, labelApplicationNumber, APPLICATION_NUMBER_TAG)}
               data-epo={`epo-code-application-number-${meta.version}`}
               data-testid="epo-code-application-number"
@@ -193,7 +203,17 @@ function ViewLocal(props: IDummyProps) {
         {contextMenu}
       </div>
       {dossierNumber && (
-        <Tooltip content="Click to copy the dossier number" placement="bottom">
+        <Tooltip
+          content="Click to copy the dossier number"
+          placement="bottom"
+          overrides={{
+            Body: {
+              style: {
+                zIndex: 'var(--epods--zindex-tooltip) !important',
+              },
+            },
+          }}
+        >
           <div className={css({ display: 'flex', position: 'relative' })}>
             <div className={css(applicationNumberDossierLines(procedureCode))}></div>
             <button
@@ -210,7 +230,17 @@ function ViewLocal(props: IDummyProps) {
         </Tooltip>
       )}
       {publicationNumber && (
-        <Tooltip content="Click to copy the publication number" placement="bottom">
+        <Tooltip
+          content="Click to copy the publication number"
+          placement="bottom"
+          overrides={{
+            Body: {
+              style: {
+                zIndex: 'var(--epods--zindex-tooltip) !important',
+              },
+            },
+          }}
+        >
           <div className={css({ display: 'flex', position: 'relative' })}>
             <div className={css(applicationNumberDossierLines(procedureCode))}></div>
             <button

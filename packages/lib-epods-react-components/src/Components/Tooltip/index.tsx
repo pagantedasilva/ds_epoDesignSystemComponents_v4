@@ -81,6 +81,7 @@ export const StatelessTooltip = React.forwardRef(
       content = '',
       size = 'default',
       id,
+      overrides,
       ...props
     }: StatelessTooltipProps & TooltipProps,
     ref: any
@@ -103,7 +104,11 @@ export const StatelessTooltip = React.forwardRef(
             getContent(props, content, anchorProps)
           )
         }
-        overrides={customOverrides({ ...props, id, size })}
+        overrides={
+          overrides
+            ? mergeOverrides(customOverrides({ ...props, id, size }), overrides)
+            : customOverrides({ ...props, id, size })
+        }
         {...props}
       >
         {props.children}

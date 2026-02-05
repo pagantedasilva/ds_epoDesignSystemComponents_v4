@@ -95,3 +95,32 @@ export const DisableOptions = ({ label, items = _items }) => {
     </div>
   );
 };
+
+export const CustomBaseButton = ({ label }) => {
+  const items = [
+    { id: '001-id', label: 'Send', icon: 'send' },
+    { id: '002-id', label: 'Preview', icon: false },
+    { id: '003-id', label: 'Save', icon: false },
+  ];
+
+  return (
+    <div className="p-m" style={{ height: '200px' }}>
+      <SplitButton
+        label={label}
+        items={items}
+        actionButtonProps={{
+          overrides: {
+            BaseButton: {
+              style: {
+                borderTopLeftRadius: '12px',
+                borderBottomLeftRadius: '12px',
+                borderTopRightRadius: '0px',
+                borderBottomRightRadius: '0px',
+              },
+            },
+          },
+        }}
+      />
+    </div>
+  );
+};
