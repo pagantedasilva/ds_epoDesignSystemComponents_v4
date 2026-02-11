@@ -1,3 +1,5 @@
+const delay = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+
 module.exports = async (page, scenario) => {
   const hoverSelector = scenario.hoverSelectors || scenario.hoverSelector;
   const clickSelector = scenario.clickSelectors || scenario.clickSelector;
@@ -6,34 +8,34 @@ module.exports = async (page, scenario) => {
   const postInteractionWait = scenario.postInteractionWait; // selector [str] | ms [int]
 
   if (keyPressSelector) {
-    for (const keyPressSelectorItem of [].concat(keyPressSelector)) {
-      await page.waitForSelector(keyPressSelectorItem.selector);
-      await page.type(keyPressSelectorItem.selector, keyPressSelectorItem.keyPress);
+    for (const item of [keyPressSelector].flat()) {
+      await page.waitForSelector(item.selector);
+      await page.type(item.selector, item.keyPress);
     }
   }
 
   if (hoverSelector) {
-    for (const hoverSelectorIndex of [].concat(hoverSelector)) {
-      await page.waitForSelector(hoverSelectorIndex);
-      await page.hover(hoverSelectorIndex);
+    for (const selector of [hoverSelector].flat()) {
+      await page.waitForSelector(selector);
+      await page.hover(selector);
     }
   }
 
   if (clickSelector) {
-    for (const clickSelectorIndex of [].concat(clickSelector)) {
-      await page.waitForSelector(clickSelectorIndex);
-      await page.click(clickSelectorIndex);
+    for (const selector of [clickSelector].flat()) {
+      await page.waitForSelector(selector);
+      await page.click(selector);
     }
   }
 
-  if (postInteractionWait) {
-    await page.waitForTimeout(postInteractionWait);
+  if (typeof postInteractionWait === 'number') {
+    await delay(postInteractionWait);
   }
 
   if (scrollToSelector) {
     await page.waitForSelector(scrollToSelector);
-    await page.evaluate((scrollToSelector) => {
-      document.querySelector(scrollToSelector).scrollIntoView();
+    await page.evaluate((selector) => {
+      document.querySelector(selector)?.scrollIntoView();
     }, scrollToSelector);
   }
 };

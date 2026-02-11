@@ -1,5 +1,5 @@
 // get Base URL from allTestsFilename.js
-const baseUrl = require('../allTestsFilename.js').baseUrl;
+const baseUrl = require('../constants.js').BASE_URL;
 
 module.exports = {
   id: 'TabsAdvanced light visual tests_',
@@ -65,7 +65,7 @@ module.exports = {
     {
       label: 'after clicking Tab 2 context menu',
       url: baseUrl + 'iframe.html?id=navigation-tabsadvanced--playground-lite&args=&viewMode=story',
-      selectors: ['viewport'],      
+      selectors: ['viewport'],
       clickSelectors: ['li[data-key="1"] div div div button[aria-label="Tab options"]'],
       postInteractionWait: 1000,
       selectorExpansion: true,
@@ -144,7 +144,9 @@ module.exports = {
     },
     {
       label: 'with no controls on disabled Tab 3',
-      url: baseUrl + 'iframe.html?id=navigation-tabsadvanced--playground-lite&args=controlsOnDisabledTabs:false&viewMode=story',
+      url:
+        baseUrl +
+        'iframe.html?id=navigation-tabsadvanced--playground-lite&args=controlsOnDisabledTabs:false&viewMode=story',
       selectors: ['viewport'],
       postInteractionWait: 1000,
       selectorExpansion: true,
@@ -159,11 +161,11 @@ module.exports = {
       clickSelectors: ['li[data-key="1"] div div[data-testid="session-tabs-menu-input-container"]'],
       keyPressSelectors: [
         {
-          selector: "input",
+          selector: 'input',
           keyPress: 'super long tab title that should truncate',
         },
         {
-          selector: "input",
+          selector: 'input',
           keyPress: '{Enter}',
         },
       ],
@@ -180,7 +182,8 @@ module.exports = {
       selectorExpansion: true,
       misMatchThreshold: 0.1,
       requireSameDimensions: true,
-    },{
+    },
+    {
       label: '',
       url: baseUrl + 'iframe.html?id=navigation-tabsadvanced--playground-lite&args=&viewMode=story',
       selectors: ['viewport'],

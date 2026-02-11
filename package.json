@@ -49,7 +49,9 @@
     "test:snapshot": "pnpm --filter @epo/* --aggregate-output run test:snapshot",
     "fix": "stylelint ./**/*.scss --fix",
     "changeset:add": "pnpm changeset",
-    "prepare": "husky"
+    "prepare": "husky",
+    "backstop:test": "node backstop_tests/backstop_runner",
+    "backstop:test-runner": "jest backstop_tests/backstop_runner/"
   },
   "lint-staged": {
     "*.{js,jsx,ts,tsx}": [

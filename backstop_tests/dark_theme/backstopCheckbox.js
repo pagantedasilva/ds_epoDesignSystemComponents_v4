@@ -1,5 +1,5 @@
 // get Base URL from allTestsFilename.js
-const baseUrl = require('../allTestsFilename.js').baseUrl;
+const baseUrl = require('../constants.js').BASE_URL;
 
 module.exports = {
   id: 'Checkbox dark visual tests_',
@@ -82,7 +82,9 @@ module.exports = {
     },
     {
       label: 'nested group with panels',
-      url: baseUrl + 'iframe.html?id=forms-checkbox-patterns-nested-groups-with-panels--nested-groups-with-panels&args=&viewMode=story',
+      url:
+        baseUrl +
+        'iframe.html?id=forms-checkbox-patterns-nested-groups-with-panels--nested-groups-with-panels&args=&viewMode=story',
       selectors: ['#root'],
       postInteractionWait: 1000,
       selectorExpansion: true,
@@ -91,7 +93,9 @@ module.exports = {
     },
     {
       label: 'nested group with panels after clicking 2nd checkbox',
-      url: baseUrl + 'iframe.html?id=forms-checkbox-patterns-nested-groups-with-panels--nested-groups-with-panels&args=&viewMode=story',
+      url:
+        baseUrl +
+        'iframe.html?id=forms-checkbox-patterns-nested-groups-with-panels--nested-groups-with-panels&args=&viewMode=story',
       selectors: ['#root'],
       clickSelectors: ['section div div div label input'],
       postInteractionWait: 1000,
@@ -101,7 +105,9 @@ module.exports = {
     },
     {
       label: 'nested group with panels after clicking subpanel checkbox',
-      url: baseUrl + 'iframe.html?id=forms-checkbox-patterns-nested-groups-with-panels--nested-groups-with-panels&args=&viewMode=story',
+      url:
+        baseUrl +
+        'iframe.html?id=forms-checkbox-patterns-nested-groups-with-panels--nested-groups-with-panels&args=&viewMode=story',
       selectors: ['#root'],
       clickSelectors: ['section div div:nth-child(2) div div div div label input'],
       postInteractionWait: 1000,

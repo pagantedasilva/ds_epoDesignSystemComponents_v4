@@ -1,5 +1,5 @@
 // get Base URL from allTestsFilename.js
-const baseUrl = require('../allTestsFilename.js').baseUrl;
+const baseUrl = require('../constants.js').BASE_URL;
 
 module.exports = {
   id: 'Dropdown light visual tests_',
@@ -74,8 +74,7 @@ module.exports = {
     },
     {
       label: 'with positive theme',
-      url:
-        baseUrl + 'iframe.html?id=forms-select--playground-lite&args=positive:true;clearable:false;&viewMode=story',
+      url: baseUrl + 'iframe.html?id=forms-select--playground-lite&args=positive:true;clearable:false;&viewMode=story',
       selectors: ['#root'],
       postInteractionWait: 1000,
       selectorExpansion: true,

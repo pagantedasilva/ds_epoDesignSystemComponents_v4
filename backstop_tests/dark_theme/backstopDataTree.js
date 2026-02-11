@@ -1,5 +1,5 @@
 // get Base URL from allTestsFilename.js
-const baseUrl = require('../allTestsFilename.js').baseUrl;
+const baseUrl = require('../constants.js').BASE_URL;
 
 module.exports = {
   id: 'Datatree dark visual tests_',
@@ -46,7 +46,10 @@ module.exports = {
     {
       label: 'with reorderable columns',
       url: baseUrl + 'iframe.html?id=information-datatree--reorderable-columns&args=&viewMode=story',
-      clickSelectors: ['.icon-keyboard_arrow_right', '#root tr:nth-child(2) > td:nth-child(1) > button[type="button"] > i'],
+      clickSelectors: [
+        '.icon-keyboard_arrow_right',
+        '#root tr:nth-child(2) > td:nth-child(1) > button[type="button"] > i',
+      ],
       postInteractionWait: 1000,
       selectorExpansion: true,
       misMatchThreshold: 0.1,
@@ -55,7 +58,10 @@ module.exports = {
     {
       label: 'with responsive templating',
       url: baseUrl + 'iframe.html?id=information-datatree--template&args=&viewMode=story',
-      clickSelectors: ['.icon-keyboard_arrow_right', '#root tr:nth-child(2) > td:nth-child(1) > button[type="button"] > i'],
+      clickSelectors: [
+        '.icon-keyboard_arrow_right',
+        '#root tr:nth-child(2) > td:nth-child(1) > button[type="button"] > i',
+      ],
       postInteractionWait: 1000,
       selectorExpansion: true,
       misMatchThreshold: 0.1,

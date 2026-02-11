@@ -1,5 +1,5 @@
 // get Base URL from allTestsFilename.js
-const baseUrl = require('../allTestsFilename.js').baseUrl;
+const baseUrl = require('../constants.js').BASE_URL;
 
 module.exports = {
   id: 'Sidebarlegacy dark visual tests_',

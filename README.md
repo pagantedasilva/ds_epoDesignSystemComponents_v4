@@ -249,6 +249,33 @@ It´s highly recommended to also install the following plugins in your VS Code:
 
 ## Known issues
 
+<!-- TODO revise section -->
+
+**Error:** _During BackstopJS or puppeteer test execution, you may encounter the following error:_
+
+```bash
+Error: Could not find expected browser (chrome) locally. Run npm install to download the correct Chromium revision (1022525).
+```
+
+**Cause:**  
+This is usually caused by the way **pnpm** manages node_modules and caching. puppeteer's `chromium` binary is stored inside `.pnpm` virtual directories, which can prevent automatic downloading or correct path resolution. Simply running `pnpm install` may not always fetch the Chromium binary due to lifecycle script limitations (`ignore-scripts = true`) or pnpm's symlinked folder structure.
+
+**Solution:**  
+Manually run `puppeteer`'s install script to ensure `chromium` is downloaded correctly:
+
+```bash
+# this no longer relevant for puppeteer@22.15.0 (after backstopjs update from 6.1.1 (with puppeteer@15.5.0) to 6.3.25)
+# node node_modules/.pnpm/puppeteer@15.5.0/node_modules/puppeteer/install.js
+
+# for puppeteer@22.15.0 + update engineOptions: { executablePath: '/usr/bin/chromium-browser' }
+# OR to follow guide https://learn.microsoft.com/en-us/windows/wsl/tutorials/gui-apps#install-google-chrome-for-linux and set { executablePath: '/usr/bin/google-chrome' }
+sudo apt install chromium-browser
+```
+
+After this, the .local-chromium folder should appear in `puppeteer`'s package directory, and BackstopJS should be able to launch Chrome without errors.
+
+_Additional resources_: for more details on troubleshooting `puppeteer` browser issues, refer to the official guide: [Puppeteer rroubleshooting](https://github.com/puppeteer/puppeteer/blob/main/docs/troubleshooting.md).
+
 **Error:** _Cannot find module '../lib/CSS/sizing.min.css'_
 
 **Solution:**
