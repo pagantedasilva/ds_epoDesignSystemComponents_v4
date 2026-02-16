@@ -4,6 +4,7 @@ import React from 'react';
 import { DropdownButton } from '../';
 import { wrappedWithTheme } from '../../../Utilities/test/test-utils';
 import { Button } from '../../Button';
+import { userEvent } from '@testing-library/user-event';
 
 describe('DropdownButton component', () => {
   const onClickMock = jest.fn();
@@ -84,7 +85,7 @@ describe('DropdownButton component', () => {
 
       renderDropdownButton({ stylesOverrides: customStyles });
 
-      fireEvent.click(screen.getByRole('button'));
+      userEvent.click(screen.getByRole('button'));
 
       const listElement = await screen.findByRole('menu', {}, { timeout: 1000 });
       expect(listElement).toHaveStyle('background-color: rgb(255, 0, 0)');
