@@ -15,6 +15,9 @@ concurrency:
   group: changeset-${{ github.ref }}
   cancel-in-progress: true
 
+permissions:
+  contents: read
+
 env:
   NODE_VERSION: '20'
 

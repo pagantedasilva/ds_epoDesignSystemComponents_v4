@@ -17,3 +17,5 @@ jobs:
       node-version: 20
       axe-linter-config-file: axe-linter.yml
       log-level: INFO
+    secrets:
+      actionsAppKey: ${{ secrets.ACTIONS_APP_KEY }}
