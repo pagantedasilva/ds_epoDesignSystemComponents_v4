@@ -55,6 +55,7 @@ export function MobileMenuLayout({ isOpen, view, onClose, onHome, content, child
         if (activeEl === lastEl) {
           e.preventDefault();
           firstEl.focus();
+        } else {
         }
       }
     };
