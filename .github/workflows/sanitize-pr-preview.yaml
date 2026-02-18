@@ -6,6 +6,10 @@ on:
   schedule:
     - cron: '0 0 * * *' # Daily at midnight UTC
 
+concurrency:
+  group: gh-pages-maintenance #share concurrency group with cleanup pr preview
+  cancel-in-progress: false
+
 jobs:
   sanitize-gh-pages-branch:
     runs-on: design-system-default

@@ -1,0 +1,112 @@
+# Scheduled cleanup of stale PR preview deployments from gh-pages.
+# Scans preview directories, checks each PR's state via the GitHub API,
+# and removes directories belonging to closed/merged/deleted PRs.
+
+name: "PR Preview Cleanup"
+
+on:
+  schedule:
+    - cron: "0 1 * * 0" # 1:00 AM UTC every Sunday (after sanitize at midnight)
+  workflow_dispatch:
+
+concurrency:
+  group: gh-pages-maintenance
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+  pull-requests: read
+
+jobs:
+  cleanup:
+    runs-on: design-system-default
+    steps:
+      - name: Checkout gh-pages
+        uses: actions/checkout@v4
+        with:
+          ref: gh-pages
+          fetch-depth: 1
+          clean: false
+
+      - name: Remove previews for closed PRs
+        id: cleanup
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          shopt -s nullglob
+
+          preview_dirs=(pr-preview/pr-* pr-preview/corporate/pr-*)
+
+          if [ ${#preview_dirs[@]} -eq 0 ]; then
+            echo "No preview directories found."
+            echo "errors=0" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+
+          removed=0
+          errors=0
+
+          for dir in "${preview_dirs[@]}"; do
+            [ -d "$dir" ] || continue
+            pr_number="$(basename "$dir" | sed 's/^pr-//')"
+            [[ "$pr_number" =~ ^[0-9]+$ ]] || continue
+
+            http_code="$(
+              curl -sS -o /tmp/pr.json -w "%{http_code}" \
+                -H "Authorization: Bearer $GITHUB_TOKEN" \
+                -H "Accept: application/vnd.github+json" \
+                "$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/pulls/$pr_number" || true
+            )"
+
+            if [ "$http_code" = "404" ]; then
+              echo "REMOVE  $dir  (PR #$pr_number — not found)"
+              rm -rf "$dir" && removed=$((removed + 1))
+            elif [ "$http_code" != "200" ]; then
+              echo "ERROR   $dir  (PR #$pr_number — HTTP $http_code)"
+              errors=$((errors + 1))
+            elif [ "$(jq -r '.state' /tmp/pr.json)" != "open" ]; then
+              echo "REMOVE  $dir  (PR #$pr_number — closed)"
+              rm -rf "$dir" && removed=$((removed + 1))
+            else
+              echo "KEEP    $dir  (PR #$pr_number — open)"
+            fi
+          done
+
+          rm -f /tmp/pr.json
+
+          echo "--- Summary: removed=$removed errors=$errors ---"
+          echo "errors=$errors" >> "$GITHUB_OUTPUT"
+
+          {
+            echo "## PR Preview Cleanup"
+            echo "| Metric | Count |"
+            echo "|--------|-------|"
+            echo "| Removed | $removed |"
+            echo "| Errors | $errors |"
+          } >> "$GITHUB_STEP_SUMMARY"
+
+          if [ "$errors" -gt 0 ]; then
+            echo "::warning::$errors preview(s) failed API check."
+          fi
+
+          if [ "$removed" -eq 0 ] || [ -z "$(git status --porcelain)" ]; then
+            echo "Nothing to commit."
+            exit 0
+          fi
+
+          git config user.name  "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -q -m "chore: remove $removed stale PR preview(s)"
+
+          git push origin gh-pages 
+
+      - name: Fail on API errors
+        if: ${{ always() && steps.cleanup.outputs.errors != '0' }}
+        shell: bash
+        run: |
+          echo "::error::Some PR previews could not be checked due to API errors."
+          echo "Review the 'Remove previews for closed PRs' step output for details."
+          exit 1
