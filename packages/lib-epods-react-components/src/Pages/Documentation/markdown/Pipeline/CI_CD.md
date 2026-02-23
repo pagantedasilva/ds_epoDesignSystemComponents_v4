@@ -39,17 +39,30 @@ The file is located in `.github/workflows/pr-preview.yml`.
 
 #### Workflow triggers
 
-**PR Actions**: `opened`, `reopened`, `synchronize`, `closed`
+**PR Actions**: `opened`, `reopened`, `synchronize`
 
 > **Note**: the workflow does **not** trigger on the `labeled` event. Labels are evaluated when any of the above actions occur.
 
+> **Note** Can be triggered manually from Actions > Deploy Preview > Run workflow.
+
 #### Job conditions
 
-| Job              | Condition                                           | Description                                            |
-| ---------------- | --------------------------------------------------- | ------------------------------------------------------ |
-| `check-labels`   | `action != 'closed'`                                | Checks for `ignore-preview` and `corporate` labels     |
-| `deploy-preview` | `action != 'closed'` AND `ignore_preview != 'true'` | Builds and deploys Storybook previews                  |
-| `cleanup`        | `action == 'closed'`                                | Remove all existing previews for neutral and corporate |
+| Job              | Condition                  | Description                                        |
+| ---------------- | -------------------------- | -------------------------------------------------- |
+| `check-labels`   | -                          | Checks for `ignore-preview` and `corporate` labels |
+| `deploy-preview` | `ignore_preview != 'true'` | Builds and deploys Storybook previews              |
+
+#### PR Preview Cleanup
+
+Stale PR previews on `gh-pages` are cleaned up weekly by the
+**PR Preview Cleanup** workflow (`.github/workflows/preview-cleanup.yaml`).
+
+Runs every Sunday at 1:00 AM UTC. Checks out `gh-pages`, scans `pr-preview/` and
+`pr-preview/corporate/` for preview directories, verifies each PR's state via the
+GitHub API, and removes directories for closed/merged PRs in a single commit.
+
+Shares the `gh-pages-maintenance` concurrency group with the sanitize workflow.
+Can also be triggered manually from Actions > PR Preview Cleanup > Run workflow.
 
 ### Check changeset for PR
 
