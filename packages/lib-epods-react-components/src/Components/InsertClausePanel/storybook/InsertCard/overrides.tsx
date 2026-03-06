@@ -10,13 +10,17 @@ export const overrides = (
   contentForCopy: string, //might be changed on project needs.
   headerSecondaryContent: ReactNode,
   headerTitleContent: ReactNode,
-  headerActionButtons: ReactNode
+  headerActionButtons: ReactNode,
+  focusable?: boolean,
+  tabIndex?: number,
+  copyButtonAriaLabel?: string
 ): CardOverrides => {
   return {
     Root: {
       style: () => rootStyles,
       props: {
-        tabIndex: 0,
+        tabIndex: tabIndex,
+        inert: focusable ? undefined : '',
       },
     },
     Body: {
@@ -30,6 +34,7 @@ export const overrides = (
           headerSecondaryContent={headerSecondaryContent}
           headerTitleContent={headerTitleContent}
           headerActionButtons={headerActionButtons}
+          copyButtonAriaLabel={copyButtonAriaLabel}
         />
       ),
     },

@@ -59,7 +59,7 @@ export const parameters = {
         'Basics',
         ['Button', 'ButtonGroup', 'DropdownButton', 'SplitButton', 'Iconography'],
         'EPO',
-        ['Header', 'ApplicationNumber', 'DossierInput', 'Examiner'],
+        ['Header', 'ApplicationNumber', 'Examiner'],
         'Forms',
         [
           'Input',

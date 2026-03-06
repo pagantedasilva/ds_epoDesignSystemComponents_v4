@@ -8,8 +8,8 @@ export const floatingStylesOverrides = (
   size: DropdownProps['size'] = 'regular',
   stylesOverrides?: DropdownButtonProps['stylesOverrides']
 ): IStylesOverrides => ({
-  itemWrapperStyles: itemWrapperStyles,
-  menuItemRootStyles: (item) => menuItemRootStyles(item, size),
+  itemWrapperStyles: ({ item }) => itemWrapperStyles(item),
+  menuItemRootStyles: ({ item }) => menuItemRootStyles(size, item),
   ulStyles,
   ...stylesOverrides,
 });

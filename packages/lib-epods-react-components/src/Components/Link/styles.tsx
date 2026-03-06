@@ -5,6 +5,8 @@ import { borderRadius } from '../../Utilities/utils/Theming';
 import { IDummyProps, TSize } from './types';
 import { StyleObject } from 'styletron-react';
 
+const visitedSelectorsArray = [':visited', ':visited i', ':visited:hover', ':visited:active'];
+
 const LinkFontSizes: { [key: string]: string } = {
   default: 'var(--epods--link-default-font-size)',
   compact: 'var(--epods--link-compact-font-size)',
@@ -62,7 +64,11 @@ export const linkStyles = ({ disabled, size }: { disabled: boolean; size: TSize 
       color: disabled ? 'var(--epods--color-link-text-disabled)' : 'var(--epods--color-link-text-active)',
       textDecoration: 'none',
     },
-    ':visited, :visited:active': {
+    ':visited': {
+      color: disabled ? 'var(--epods--color-link-text-disabled)' : 'var(--epods--color-link-text-visited)',
+      textDecoration: 'none',
+    },
+    ':visited:active': {
       color: disabled ? 'var(--epods--color-link-text-disabled)' : 'var(--epods--color-link-text-visited)',
       textDecoration: 'none',
     },
@@ -92,9 +98,9 @@ export const StyledLink = styled<'a', IDummyProps, typeof Theme>('a', ({ disable
     color: disabled ? 'var(--epods--color-link-text-disabled)' : 'var(--epods--color-link-text-active)',
     textDecoration: 'none',
   },
-  ':visited, :visited i, :visited:hover, :visited:active': {
-    color: disabled ? 'var(--epods--color-link-text-disabled)' : 'var(--epods--color-link-text-visited)',
-  },
+  ...Object.fromEntries(
+    visitedSelectorsArray.map((selector) => [selector, { color: 'var(--epods--color-link-text-visited)' }])
+  ),
   ':focus': focusRing,
   '::after': {
     content: '""',

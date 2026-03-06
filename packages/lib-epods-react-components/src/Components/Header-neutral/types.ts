@@ -1,6 +1,7 @@
 import React, { ReactNode } from 'react';
 
 import { ButtonProps } from 'baseui/button';
+import { ISharedOwnProps as ISideCanvasProps } from '../SideCanvas/types';
 import { TETHER_PLACEMENT } from '../Tooltip/types';
 
 export type TSize = 'default' | 'compact';
@@ -110,6 +111,12 @@ export interface IUtilityButtonProps {
    * List of embeded utilities buttons. Only help, 2ndWindow, settings and appSwitchers keys are accepted.
    */
   onTouchStart?: (event) => void;
+
+  /**
+   * Mapping of ActiveSideCanvas types to their corresponding button refs.
+   * Used to include utility button refs in focus lock for proper focus management.
+   */
+  buttonRefMap?: Record<ActiveSideCanvas, React.RefObject<HTMLElement> | undefined>;
 }
 
 export interface IUtilitySideCanvasProps {
@@ -183,7 +190,7 @@ export interface IUtilityButtonType {
    *
    * @default 'none'
    */
-  type: ActiveSideCanvas | 'external';
+  type: ActiveSideCanvas;
   /**
    * Icon string to be used
    */
@@ -279,6 +286,10 @@ export interface IHeaderNeutralProps {
    * Defines the zIndex of the header (e.g. drawer use case)
    */
   zIndex?: number;
+  /**
+   * Props forwarded to the internal SideCanvas instance.
+   */
+  sideCanvasProps?: Partial<ISideCanvasProps>;
 }
 
 export type ISharedOwnProps = IHeaderNeutralProps & IProductLogo & ISidebarToggle & IUtilities;

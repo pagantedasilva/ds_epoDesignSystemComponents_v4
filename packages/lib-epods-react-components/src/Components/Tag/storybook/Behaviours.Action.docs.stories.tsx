@@ -1,6 +1,5 @@
 import React from 'react';
 import { Tag } from './TagDoc';
-import { Tag as _Tag } from '..';
 
 export default {
   title: 'Information/Tag/Behaviours/Actions',

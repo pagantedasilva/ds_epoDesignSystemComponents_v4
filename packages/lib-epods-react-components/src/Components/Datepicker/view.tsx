@@ -2,7 +2,7 @@
 import { mergeOverrides } from 'baseui';
 import { Datepicker as DatePicker } from 'baseui/datepicker';
 import enGB from 'date-fns/locale/en-GB';
-import React from 'react';
+import React, { useRef } from 'react';
 import { withPermissionsProps } from '../../Utilities/hoc';
 import { getHTMLAttributes } from '../../Utilities/utils/Funtions/data-aria-attrs';
 import { overrides as customOverrides } from './overrides';
@@ -26,11 +26,11 @@ export const View = React.forwardRef((props: EpoType, ref: any) => {
     icon = 'calendar_today',
     iconPosition = 'before',
     range = false,
+    clickableIcon = false,
     ...rest
   } = props;
 
-  console.log({ enGB });
-
+  const inputRef = useRef<HTMLInputElement | null>(null);
   const HTMLAttrs = getHTMLAttributes(props);
   let InputOverrides = { ...overrides?.Input };
   let localOverrides = overrides;
@@ -41,7 +41,12 @@ export const View = React.forwardRef((props: EpoType, ref: any) => {
     localOverrides = restOverrides;
   }
 
-  const customOverridesResults = customOverrides(props, HTMLAttrs.dataProps, HTMLAttrs.ariaProps, InputOverrides);
+  const customOverridesResults = customOverrides(
+    { ...props, inputRef },
+    HTMLAttrs.dataProps,
+    HTMLAttrs.ariaProps,
+    InputOverrides
+  );
 
   const getFormatString = (format?: string, timestamp?: boolean): string => {
     if (format) return format;

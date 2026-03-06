@@ -29,32 +29,30 @@ const InputIcon = ({ size = 'small', icon }: { size?: string; icon?: string }) =
 };
 
 export const overrides = (props, dataProps, dataAria, IOverrides): DatepickerOverrides => {
+  const { id, className, placeholder, range, timeSelectStart, inputRef, iconPosition, size, icon, disable, password } =
+    props;
+
   const InputOver = IOverrides
     ? mergeOverrides(overridesInput(props, dataProps), IOverrides?.props?.overrides)
     : overridesInput(props, dataProps);
-
-  const getPlaceholder = (placeholder) => {
-    if (placeholder === '') {
-      if (props.range) {
-        return props.timeSelectStart ? 'dd.mm.yyyy hh:mm - dd.mm.yyyy hh:mm' : 'dd.mm.yyyy - dd.mm.yyyy';
-      } else {
-        return props.timeSelectStart ? 'dd.mm.yyyy hh:mm' : 'dd.mm.yyyy';
-      }
-    } else {
-      return placeholder;
-    }
-  };
 
   const formatDateAsPassword = (date) => {
     if (!date) return '';
     return '\u2022'.repeat(date.length);
   };
 
+  const getDefaultPlaceholder = () => {
+    if (range) {
+      return timeSelectStart ? 'dd.mm.yyyy hh:mm - dd.mm.yyyy hh:mm' : 'dd.mm.yyyy - dd.mm.yyyy';
+    }
+    return timeSelectStart ? 'dd.mm.yyyy hh:mm' : 'dd.mm.yyyy';
+  };
+
   return {
     Root: {
       props: {
         ...{
-          className: props.className,
+          className,
           'data-epo': `epo-datepicker-${meta.version}`,
           part: `epo-datepicker-${meta.version}`,
           ...getBaseCustomProps(props),
@@ -79,25 +77,18 @@ export const overrides = (props, dataProps, dataAria, IOverrides): DatepickerOve
     },
     Input: {
       props: {
-        id: props.id,
+        id,
+        inputRef,
         ...dataAria,
         ...getFormCustomProps(props),
-        placeholder: props.placeholder
-          ? props.placeholder
-          : props.range
-            ? props.timeSelectStart
-              ? 'dd.mm.yyyy hh:mm - dd.mm.yyyy hh:mm'
-              : 'dd.mm.yyyy - dd.mm.yyyy'
-            : props.timeSelectStart
-              ? 'dd.mm.yyyy hh:mm'
-              : 'dd.mm.yyyy',
-        startEnhancer: props.iconPosition !== 'after' && <InputIcon size={props.size} icon="calendar_today" />,
-        endEnhancer: props.iconPosition === 'after' && <InputIcon size={props.size} icon={props.icon} />,
+        placeholder: placeholder ?? getDefaultPlaceholder(),
+        startEnhancer: iconPosition !== 'after' && <InputIcon size={size} icon="calendar_today" />,
+        endEnhancer: iconPosition === 'after' && <InputIcon size={size} icon={icon} />,
         clearOnEscape: true,
         overrides: { ...InputOver },
         ...IOverrides?.props,
-        disable: !!props.disable,
-        password: !!props.password,
+        disable: !!disable,
+        password: !!password,
       },
       // @ts-ignore
       component: ({ value, ...props }) => {

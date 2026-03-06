@@ -69,11 +69,20 @@ interface MenuProps {
 
 const testId = 'floating-popover';
 
+const getMenuTabIndex = (
+  isNested: boolean,
+  parentActiveIndex: number | null,
+  itemIndex: number
+): number | undefined => {
+  if (!isNested) return undefined;
+  return parentActiveIndex === itemIndex ? 0 : -1;
+};
+
 export const MenuComponent = React.forwardRef<HTMLButtonElement, MenuProps & React.HTMLProps<HTMLButtonElement>>(
   ({ children, label, icon, closeContextMenu, ...props }, forwardedRef) => {
     const [css] = useStyletron();
 
-    const [isOpen, setIsOpen] = React.useState(closeContextMenu ? true : false);
+    const [isOpen, setIsOpen] = React.useState(!!closeContextMenu);
     const [hasFocusInside, setHasFocusInside] = React.useState(false);
     const [activeIndex, setActiveIndex] = React.useState<number | null>(null);
 
@@ -91,7 +100,7 @@ export const MenuComponent = React.forwardRef<HTMLButtonElement, MenuProps & Rea
       nodeId,
       open: isOpen,
       onOpenChange: setIsOpen,
-      // @ts-ignore // TODO: REVIEW TYPING ISSUE
+      // @ts-ignore
       placement: isNested ? 'right-start' : 'bottom-start',
       middleware: [offset({ mainAxis: isNested ? 0 : 4, alignmentAxis: isNested ? -4 : 0 }), flip(), shift()],
       whileElementsMounted: autoUpdate,
@@ -128,6 +137,8 @@ export const MenuComponent = React.forwardRef<HTMLButtonElement, MenuProps & Rea
       listNavigation,
       typeahead,
     ]);
+
+    const tabIndex = getMenuTabIndex(isNested, parent.activeIndex, item.index);
 
     // Event emitter allows you to communicate across tree components.
     // This effect closes all menus when an item gets clicked anywhere
@@ -167,11 +178,22 @@ export const MenuComponent = React.forwardRef<HTMLButtonElement, MenuProps & Rea
       }
     }, [isOpen]);
 
+    const menuContextValue = React.useMemo(
+      () => ({
+        activeIndex,
+        setActiveIndex,
+        getItemProps,
+        setHasFocusInside,
+        isOpen,
+      }),
+      [activeIndex, getItemProps, isOpen]
+    );
+
     return (
       <FloatingNode id={nodeId}>
         <div
           ref={useMergeRefs<HTMLElement>([refs.setReference, item.ref, forwardedRef])}
-          tabIndex={!isNested ? undefined : parent.activeIndex === item.index ? 0 : -1}
+          tabIndex={tabIndex}
           role={isNested ? 'menuitem' : undefined}
           data-open={isOpen ? '' : undefined}
           data-nested={isNested ? '' : undefined}
@@ -191,15 +213,7 @@ export const MenuComponent = React.forwardRef<HTMLButtonElement, MenuProps & Rea
         >
           {isNested ? React.cloneElement(<PopoverListItem />, { label, icon, isNested }) : label}
         </div>
-        <MenuContext.Provider
-          value={{
-            activeIndex,
-            setActiveIndex,
-            getItemProps,
-            setHasFocusInside,
-            isOpen,
-          }}
-        >
+        <MenuContext.Provider value={menuContextValue}>
           <FloatingList elementsRef={elementsRef} labelsRef={labelsRef}>
             {isOpen && (
               <FloatingPortal>
@@ -243,8 +257,6 @@ export const MenuComponent = React.forwardRef<HTMLButtonElement, MenuProps & Rea
   }
 );
 
-
-
 export const MenuItem = React.forwardRef<
   HTMLButtonElement,
   MenuItemProps & React.ButtonHTMLAttributes<HTMLButtonElement>
@@ -267,7 +279,7 @@ export const MenuItem = React.forwardRef<
           tree?.events.emit('click');
         },
         onKeyDown(event: React.KeyboardEvent<HTMLDivElement>) {
-          if (event.key === "Enter") {
+          if (event.key === 'Enter') {
             event.preventDefault();
             props.onClick?.({ event, item } as any);
             tree?.events.emit('click');

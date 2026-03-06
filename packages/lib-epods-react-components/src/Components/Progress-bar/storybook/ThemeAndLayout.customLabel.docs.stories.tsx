@@ -25,22 +25,27 @@ export default {
   },
 };
 
-export const CustomLabel = ({ ...args }: IPropTypes) => (
-  <ProgressBar
-    {...args}
-    value={20}
-    size="small"
-    showLabel
-    getProgressLabel={(currentValue: number, successValue: number) => {
-      return (
-        <div style={{ display: 'flex', justifyContent: 'space-between' }}>
-          <div>
-            {' '}
-            {currentValue} Mb out of {successValue} Mb downloaded{' '}
-          </div>
-          <div> {(currentValue * 100) / successValue}% </div>
+export const CustomLabel = ({ ...args }: IPropTypes) => {
+  const getProgressLabel = (currentValue: number, successValue: number) => {
+    return (
+      <div className="d-flex justify-content-between">
+        <div>
+          {' '}
+          {currentValue} Mb out of {successValue} Mb downloaded{' '}
         </div>
-      );
-    }}
-  />
-);
+        <div> {(currentValue * 100) / successValue}% </div>
+      </div>
+    );
+  };
+  return (
+    <ProgressBar
+      {...args}
+      value={20}
+      aria-label="Download status"
+      size="small"
+      showLabel
+      getProgressLabel={getProgressLabel}
+      aria-valuetext="20%, 20MB of 100MB downloaded, 2 minutes remaining"
+    />
+  );
+};

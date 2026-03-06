@@ -37,6 +37,7 @@ export const View = forwardRef<HTMLElement, IDummyProps>((props, ref) => {
     utilityConfigProps,
     utilitiesContainerClassName,
     extraUtilityActions,
+    sideCanvasProps,
     ...rest
   } = props;
 
@@ -46,6 +47,22 @@ export const View = forwardRef<HTMLElement, IDummyProps>((props, ref) => {
   });
   const [isHeaderSideCanvasOpen, setIsHeaderSideCanvasOpen] = useState<boolean>(false);
 
+  // Refs for utility buttons to include in focus lock
+  const settingsButtonRef = React.useRef<HTMLSpanElement>(null);
+  const helpButtonRef = React.useRef<HTMLSpanElement>(null);
+  const appSwitcherButtonRef = React.useRef<HTMLSpanElement>(null);
+
+  // Mapping of ActiveSideCanvas to their corresponding button refs
+  const buttonRefMap: Record<ActiveSideCanvas, React.RefObject<HTMLSpanElement> | undefined> = {
+    [ActiveSideCanvas.SETTINGS]: settingsButtonRef,
+    [ActiveSideCanvas.HELP]: helpButtonRef,
+    [ActiveSideCanvas.APP_SWITCHER]: appSwitcherButtonRef,
+    [ActiveSideCanvas.KS]: undefined,
+    [ActiveSideCanvas.NONE]: undefined,
+    [ActiveSideCanvas.SECOND_WINDOW]: undefined,
+    [ActiveSideCanvas.EXTERNAL]: undefined,
+  };
+
   const clearSideCanvas = () => {
     setIsHeaderSideCanvasOpen(false);
     setActiveSideCanvas(ActiveSideCanvas.NONE);
@@ -53,6 +70,17 @@ export const View = forwardRef<HTMLElement, IDummyProps>((props, ref) => {
 
   const onClickOutsideInternalHandler = () => {
     clearSideCanvas();
+  };
+
+  const handleUtilitiesKeyDown = (event: React.KeyboardEvent) => {
+    if (event.key === 'Escape' && isHeaderSideCanvasOpen) {
+      clearSideCanvas();
+    }
+  };
+
+  const getFocusShards = () => {
+    const buttonRef = buttonRefMap[activeSideCanvas];
+    return buttonRef ? [buttonRef] : [];
   };
 
   const { ref: refOnClickOutside } = useOnClickOutside(onClickOutsideInternalHandler, {
@@ -160,7 +188,7 @@ export const View = forwardRef<HTMLElement, IDummyProps>((props, ref) => {
           <div className={leftLayoutClassname}>{leftLayout}</div>
           <div className={rightLayoutClassname}>{rightLayout}</div>
         </div>
-        <div className="d-flex" data-epo="header-right-container">
+        <div className="d-flex" data-epo="header-right-container" onKeyDown={handleUtilitiesKeyDown}>
           <Utilities
             size={size}
             extraUtilityActions={extraUtilityActions}
@@ -168,6 +196,7 @@ export const View = forwardRef<HTMLElement, IDummyProps>((props, ref) => {
             utilityConfigProps={utilityConfigProps}
             updateCanvasState={handleUtilityClick}
             isSideCanvasOpen={isHeaderSideCanvasOpen}
+            buttonRefMap={buttonRefMap}
           />
         </div>
       </HeaderContainer>
@@ -181,6 +210,8 @@ export const View = forwardRef<HTMLElement, IDummyProps>((props, ref) => {
         backdrop={true}
         anchorPosition="right"
         id="header-side-canvas"
+        shards={getFocusShards()}
+        {...sideCanvasProps}
       >
         <div>
           {activeSideCanvas === ActiveSideCanvas.SETTINGS && (

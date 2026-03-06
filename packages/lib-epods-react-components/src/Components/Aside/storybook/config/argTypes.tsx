@@ -1,14 +1,7 @@
-import React from 'react';
-
 export const argTypes = {
   defaultIsExpanded: {
     description: 'Component is open by default',
-    defaultValue: false,
-    name: (
-      <>
-        <h5 className="m-0 mb-xs">defaultIsExpanded</h5>
-      </>
-    ),
+    defaultValue: true,
     table: {
       category: 'Layout',
       disable: false,
@@ -16,7 +9,7 @@ export const argTypes = {
         summary: 'boolean',
       },
       defaultValue: {
-        summary: 'false',
+        summary: 'true',
       },
     },
     control: {
@@ -25,12 +18,7 @@ export const argTypes = {
   },
   defaultSizeIndex: {
     description: 'Sets the index of the default size from containerSizes array',
-    defaultValue: false,
-    name: (
-      <>
-        <h5 className="m-0 mb-xs">defaultSizeIndex</h5>
-      </>
-    ),
+    defaultValue: 0,
     table: {
       category: 'Layout',
       disable: false,
@@ -45,44 +33,17 @@ export const argTypes = {
       type: 'number',
     },
   },
-  containerSizes: {
-    description: 'Sets the sizes of S, M, L (number represents pixels)',
-    defaultValue: [],
-    name: (
-      <>
-        <h5 className="m-0 mb-xs">containerSizes</h5>
-      </>
-    ),
-    table: {
-      category: 'Layout',
-      disable: false,
-      type: {
-        summary: 'number[]',
-      },
-      defaultValue: {
-        summary: '[]',
-      },
-    },
-    control: {
-      type: 'number[]',
-    },
-  },
   pinable: {
     description: 'Displays Pin button or not',
-    defaultValue: false,
-    name: (
-      <>
-        <h5 className="m-0 mb-xs">pinable</h5>
-      </>
-    ),
+    defaultValue: true,
     table: {
-      category: 'Layout',
+      category: 'Theme and layout',
       disable: false,
       type: {
         summary: 'boolean',
       },
       defaultValue: {
-        summary: 'false',
+        summary: 'true',
       },
     },
     control: {
@@ -91,20 +52,15 @@ export const argTypes = {
   },
   pinMode: {
     description: 'Defines the size of the component',
-    defaultValue: undefined,
-    name: (
-      <>
-        <h5 className="m-0 mb-xs">pinMode</h5>
-      </>
-    ),
+    defaultValue: false,
     table: {
-      category: 'Layout',
+      category: 'Theme and layout',
       disable: false,
       type: {
         summary: '{ default: boolean } | false | undefined',
       },
       defaultValue: {
-        summary: 'undefined',
+        summary: 'false',
       },
     },
     control: {
@@ -114,13 +70,8 @@ export const argTypes = {
   closeable: {
     description: 'Displays Close button or not',
     defaultValue: false,
-    name: (
-      <>
-        <h5 className="m-0 mb-xs">closeable</h5>
-      </>
-    ),
     table: {
-      category: 'Layout',
+      category: 'Theme and layout',
       disable: false,
       type: {
         summary: 'boolean',
@@ -135,59 +86,78 @@ export const argTypes = {
   },
   minimumOverlayWidth: {
     description: 'Minimum width value of the overlay',
-    defaultValue: '200',
-    name: (
-      <>
-        <h5 className="m-0 mb-xs">minimumOverlayWidth</h5>
-      </>
-    ),
+    defaultValue: 200,
     table: {
-      category: 'Layout',
+      category: 'Dimensions',
       disable: false,
       type: {
-        summary: 'String',
+        summary: 'number',
       },
       defaultValue: {
         summary: '200',
       },
     },
     control: {
-      type: 'String',
+      type: 'number',
+    },
+  },
+  maximumOverlayWidth: {
+    description: 'Maximum width value of the overlay. Limits all resize operations (drag, keyboard, size buttons).',
+    defaultValue: undefined,
+    table: {
+      category: 'Dimensions',
+      disable: false,
+      type: {
+        summary: 'number',
+      },
+      defaultValue: {
+        summary: 'undefined',
+      },
+    },
+    control: {
+      type: 'number',
     },
   },
   initialOverlayWidth: {
-    description: 'Minimum default width value of the overlay',
-    defaultValue: '200',
-    name: (
-      <>
-        <h5 className="m-0 mb-xs">initialOverlayWidth</h5>
-      </>
-    ),
+    description: 'Initial width value of the overlay on mount',
+    defaultValue: undefined,
     table: {
-      category: 'Layout',
+      category: 'Dimensions',
       disable: false,
       type: {
-        summary: 'String',
+        summary: 'number',
       },
       defaultValue: {
-        summary: '200',
+        summary: 'undefined',
       },
     },
     control: {
-      type: 'String',
+      type: 'number',
+    },
+  },
+  containerSizes: {
+    description: 'Sets the sizes of S, M, L (number represents pixels)',
+    defaultValue: [],
+    table: {
+      category: 'Dimensions',
+      disable: false,
+      type: {
+        summary: 'number[]',
+      },
+      defaultValue: {
+        summary: '[]',
+      },
+    },
+    control: {
+      type: 'object',
     },
   },
   headerStyle: {
     description: 'Style of the header',
     defaultValue: '{}',
-    name: (
-      <>
-        <h5 className="m-0 mb-xs">headerStyle</h5>
-      </>
-    ),
     table: {
-      category: 'Layout',
       disable: false,
+      category: 'Layout',
       type: {
         summary: 'object',
       },
@@ -202,14 +172,9 @@ export const argTypes = {
   bodyStyle: {
     description: 'Style of the body',
     defaultValue: '{}',
-    name: (
-      <>
-        <h5 className="m-0 mb-xs">bodyStyle</h5>
-      </>
-    ),
     table: {
-      category: 'Layout',
       disable: false,
+      category: 'Layout',
       type: {
         summary: 'object',
       },
@@ -224,11 +189,6 @@ export const argTypes = {
   overlayContainerStyle: {
     description: 'Style of the container',
     defaultValue: '{}',
-    name: (
-      <>
-        <h5 className="m-0 mb-xs">overlayContainerStyle</h5>
-      </>
-    ),
     table: {
       category: 'Layout',
       disable: false,
@@ -248,8 +208,7 @@ export const argTypes = {
     table: {
       category: 'Events',
       type: {
-        summary:
-          'event:  ({isOpen: boolean & (React.MouseEvent<HTMLButtonElement, MouseEvent> | React.MouseEvent<HTMLButtonElement, MouseEvent>)}) => void',
+        summary: '(params: { event: React.MouseEvent<HTMLButtonElement, MouseEvent>, isOpen: boolean }) => void',
       },
     },
   },
@@ -258,8 +217,7 @@ export const argTypes = {
     table: {
       category: 'Events',
       type: {
-        summary:
-          '(event:  React.MouseEvent<HTMLButtonElement, MouseEvent> | React.MouseEvent<HTMLButtonElement, MouseEvent>, isPinned: boolean) => void',
+        summary: '(params: { event: React.MouseEvent<HTMLButtonElement, MouseEvent>, isPinned: boolean }) => void',
       },
     },
   },
@@ -268,8 +226,26 @@ export const argTypes = {
     table: {
       category: 'Events',
       type: {
+        summary: '(params: { event: React.MouseEvent<HTMLButtonElement, MouseEvent>, selectedIndex: number }) => void',
+      },
+    },
+  },
+  onDragging: {
+    description: 'Event callback fired continuously during resize drag operation',
+    table: {
+      category: 'Events',
+      type: {
+        summary: '(width: number) => void',
+      },
+    },
+  },
+  onKeyDownResize: {
+    description: 'Custom keyboard handler for resize functionality',
+    table: {
+      category: 'Events',
+      type: {
         summary:
-          '(event: React.MouseEvent<HTMLButtonElement, MouseEvent> | React.MouseEvent<HTMLButtonElement, MouseEvent>, selectedIndex: Number) => void',
+          '(e: React.KeyboardEvent<HTMLDivElement>, resizeContext: { asideRef, pinnedSpaceRef, orientation }) => void',
       },
     },
   },

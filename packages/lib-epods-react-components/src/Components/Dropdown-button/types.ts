@@ -11,6 +11,10 @@ export type TItem = {
   icon?: React.ReactNode | boolean;
   colorIcon?: string;
   checked?: boolean;
+  /**
+   * Render a separator between the items.
+   */
+  separator?: boolean;
   divider?: boolean;
   [key: string]: any; // forced to any
 };

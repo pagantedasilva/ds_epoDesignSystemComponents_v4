@@ -1,5 +1,5 @@
 import { StyleObject } from 'styletron-react';
-import { IMenuItem } from './types';
+import { IMenuItem, StyleParams } from './types';
 
 /**
  * Utility to handle circular focus within a container.
@@ -38,5 +38,7 @@ export const handleCircularFocus = (event: React.KeyboardEvent, containerRef: Re
 export const getFloatingOverrides = (listItem: IMenuItem, override: object | ((item?: IMenuItem) => object)) =>
   typeof override === 'function' ? override(listItem) : override;
 
-export const getStylesOverrides = (item: IMenuItem, override?: StyleObject | ((item: IMenuItem) => StyleObject)) =>
-  typeof override === 'function' ? override(item) : override;
+export const getStylesOverrides = (
+  params: StyleParams,
+  override: StyleObject | ((params: StyleParams) => StyleObject)
+) => (typeof override === 'function' ? override(params) : override);

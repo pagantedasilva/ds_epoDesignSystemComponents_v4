@@ -18,36 +18,28 @@ import { Label } from '../../Components/Typography';
 import { useSimpleFocusManager } from '../../Lib/SimpleFocusManager';
 import { Showcase } from './theme.designer.showcase';
 import {
-  _variables,
-  _variablesDropdown,
-  _variablesState,
-  beforeOptions,
+  variablesDropdown,
+  neutralDarkVariablesDropdown,
+  corporateVariablesDropdown,
   ColorSelector,
   ControlsIteration,
 } from './theme.designer.utils';
-import {
-  _buttonCorporateVariablesState,
-  _buttonVariablesState,
-  buildButtonStyles,
-  ButtonSelectors,
-} from './theme.designer.utils.button';
-import { _corporateVariablesDropdown } from './theme.designer.utils.corporate';
-import { _neutralDarkVariablesDropdown } from './theme.designer.utils.neutral-dark';
-import {
-  _notificationVariablesState,
-  buildNotificationStyles,
-  NotificationSelectors,
-} from './theme.designer.utils.notification';
-import { _sizeVariablesState, SizesSelectors } from './theme.designer.utils.sizing';
-//import { CSVLink } from "react-csv";
+import { addBeforeOptions, buildVariablesState } from './utils';
+import { buildButtonStyles, ButtonSelectors } from './theme.designer.utils.button';
+import { buildNotificationStyles, NotificationSelectors } from './theme.designer.utils.notification';
+import { SizesSelectors } from './theme.designer.utils.sizing';
 import { Textarea } from '../../Components/Textarea';
-import {
-  _boxesCorporateVariablesState,
-  _boxesVariablesState,
-  BoxesSelectors,
-  buildBoxesStyles,
-} from './theme.designer.utils.boxes';
-import { _feedbackVariablesState, buildFeedbackStyles, FeedbackSelectors } from './theme.designer.utils.feedback';
+import { BoxesSelectors, buildBoxesStyles } from './theme.designer.utils.boxes';
+import { buildFeedbackStyles, FeedbackSelectors } from './theme.designer.utils.feedback';
+import { sizeVariables } from './css-variables/primitives';
+import { neutralVariables } from './css-variables/neutral-theme';
+import { feedbackVariables } from './css-variables/components/feedback';
+import { notificationVariables } from './css-variables/components/notification';
+import { buttonVariables } from './css-variables/components/button';
+import { buttonCorporateVariables } from './css-variables/corporate/button';
+import { boxesCorporateVariables } from './css-variables/corporate/boxes';
+import { boxesVariables } from './css-variables/components/boxes';
+import { fontFamilies } from './css-variables/fonts';
 
 export default {
   title: 'ThemeDesigner',
@@ -74,7 +66,7 @@ export const Example = () => {
   const [customTheme, setCustomTheme] = useState<any>(null);
   const [customThemeTextarea, setCustomThemeTextarea] = useState<string>('');
 
-  const [fontFamily, setFontFamily] = useState<any>([{ label: 'Default', id: 'default' }]);
+  const [fontFamily, setFontFamily] = useState<any>([fontFamilies[0]]);
   const [variables, setVariables] = useState<any>({});
   const [variablesText, setVariablesText] = useState<any>({});
   const [variablesBorder, setVariablesBorder] = useState<any>({});
@@ -111,50 +103,50 @@ export const Example = () => {
   useEffect(() => {
     onClickHandlerB('00');
     setVariables({
-      ..._variables.text,
-      ..._variables.border,
-      ..._variables.background,
-      ..._variables.backgroundhover,
-      ..._variables.backgroundactive,
-      ..._variables.backgrounddisabled,
-      ..._variables.elevation,
-      ..._variables.signal,
-      ..._variables.button,
-      ..._variables.badge,
-      ..._variables.skeleton,
-      ..._variables.link,
-      ..._variables.tab,
-      ..._variables.tag,
-      ..._variables.spinner,
-      ..._variables.toggle,
-      ..._variables.other,
+      ...neutralVariables.text,
+      ...neutralVariables.border,
+      ...neutralVariables.background,
+      ...neutralVariables.backgroundhover,
+      ...neutralVariables.backgroundactive,
+      ...neutralVariables.backgrounddisabled,
+      ...neutralVariables.elevation,
+      ...neutralVariables.signal,
+      ...neutralVariables.button,
+      ...neutralVariables.badge,
+      ...neutralVariables.skeleton,
+      ...neutralVariables.link,
+      ...neutralVariables.tab,
+      ...neutralVariables.tag,
+      ...neutralVariables.spinner,
+      ...neutralVariables.toggle,
+      ...neutralVariables.other,
     });
     // THEME
-    setVariablesText(_variables.text);
-    setVariablesBorder(_variables.border);
-    setVariablesBackground(_variables.background);
-    setVariablesBackgroundHover(_variables.backgroundhover);
-    setVariablesBackgroundActive(_variables.backgroundactive);
-    setVariablesBackgroundDisabled(_variables.backgrounddisabled);
-    setVariablesElevation(_variables.elevation);
-    setVariablesSignal(_variables.signal);
-    setVariablesButton(_variables.button);
-    setVariablesBadge(_variables.badge);
-    setVariablesSkeleton(_variables.skeleton);
-    setVariablesLink(_variables.link);
-    setVariablesTab(_variables.tab);
-    setVariablesTag(_variables.tag);
-    setVariablesSpinner(_variables.spinner);
-    setVariablesToggle(_variables.toggle);
-    setVariablesOther(_variables.other);
-    setColorOptions(_variablesDropdown);
+    setVariablesText(neutralVariables.text);
+    setVariablesBorder(neutralVariables.border);
+    setVariablesBackground(neutralVariables.background);
+    setVariablesBackgroundHover(neutralVariables.backgroundhover);
+    setVariablesBackgroundActive(neutralVariables.backgroundactive);
+    setVariablesBackgroundDisabled(neutralVariables.backgrounddisabled);
+    setVariablesElevation(neutralVariables.elevation);
+    setVariablesSignal(neutralVariables.signal);
+    setVariablesButton(neutralVariables.button);
+    setVariablesBadge(neutralVariables.badge);
+    setVariablesSkeleton(neutralVariables.skeleton);
+    setVariablesLink(neutralVariables.link);
+    setVariablesTab(neutralVariables.tab);
+    setVariablesTag(neutralVariables.tag);
+    setVariablesSpinner(neutralVariables.spinner);
+    setVariablesToggle(neutralVariables.toggle);
+    setVariablesOther(neutralVariables.other);
+    setColorOptions(variablesDropdown);
     // FOUNDATIONS
-    setSizeOptions(_sizeVariablesState);
+    setSizeOptions(sizeVariables);
     // ASSETS
-    setButtonOptions(_buttonVariablesState);
-    setNotificationOptions(_notificationVariablesState);
-    setFeedbackOptions(_feedbackVariablesState);
-    setBoxesOptions(_boxesVariablesState);
+    setButtonOptions(buttonVariables);
+    setNotificationOptions(notificationVariables);
+    setFeedbackOptions(feedbackVariables);
+    setBoxesOptions(boxesVariables);
   }, []);
 
   const handleVariables = (newValue, key) => {
@@ -396,16 +388,17 @@ export const Example = () => {
 
   const generateAllStyles = () => {
     return `
-${generateBaseStyles({
-  ..._variablesState(colorOptions),
-  ...buildFontFamilyStyles().data,
-  ...sizeOptions,
-})}
-${addCustomPalette()}
-${buildButtonStyles(buttonOptions)}
-${buildNotificationStyles(notificationOptions)}
-${buildFeedbackStyles(feedbackOptions)}
-${buildBoxesStyles(boxesOptions)}`;
+      ${generateBaseStyles({
+        ...buildVariablesState(colorOptions),
+        ...buildFontFamilyStyles().data,
+        ...sizeOptions,
+      })}
+      ${addCustomPalette()}
+      ${buildButtonStyles(buttonOptions)}
+      ${buildNotificationStyles(notificationOptions)}
+      ${buildFeedbackStyles(feedbackOptions)}
+      ${buildBoxesStyles(boxesOptions)}
+    `;
   };
 
   return (
@@ -475,7 +468,7 @@ ${buildBoxesStyles(boxesOptions)}`;
 											onClick={() => {
 												const newVariables = JSON.parse(customThemeTextarea)
 
-												let newTheme = { ..._variablesDropdown }
+												let newTheme = { ...variablesDropdown }
 												console.log("newTheme", newTheme)
 												Object.keys(newTheme).forEach(key => {
 													console.log(key)
@@ -510,9 +503,9 @@ ${buildBoxesStyles(boxesOptions)}`;
                       mainButtonProps={{
                         onClick: () => {
                           onClickHandlerB('00');
-                          setColorOptions(_variablesDropdown);
-                          setButtonOptions(_buttonVariablesState);
-                          setBoxesOptions(_boxesVariablesState);
+                          setColorOptions(variablesDropdown);
+                          setButtonOptions(buttonVariables);
+                          setBoxesOptions(boxesVariables);
                         },
                         onKeyDown: (e) => {
                           handleKeyDown(e, 0, ITEMS_LENGTH);
@@ -529,9 +522,9 @@ ${buildBoxesStyles(boxesOptions)}`;
                       mainButtonProps={{
                         onClick: () => {
                           onClickHandlerB('01');
-                          setColorOptions(_neutralDarkVariablesDropdown);
-                          setButtonOptions(_buttonVariablesState);
-                          setBoxesOptions(_boxesVariablesState);
+                          setColorOptions(neutralDarkVariablesDropdown);
+                          setButtonOptions(buttonVariables);
+                          setBoxesOptions(boxesVariables);
                         },
                         onKeyDown: (e) => {
                           handleKeyDown(e, 1, ITEMS_LENGTH);
@@ -548,9 +541,9 @@ ${buildBoxesStyles(boxesOptions)}`;
                       mainButtonProps={{
                         onClick: () => {
                           onClickHandlerB('02');
-                          setColorOptions(_corporateVariablesDropdown);
-                          setButtonOptions(_buttonCorporateVariablesState);
-                          setBoxesOptions(_boxesCorporateVariablesState);
+                          setColorOptions(corporateVariablesDropdown);
+                          setButtonOptions(buttonCorporateVariables);
+                          setBoxesOptions(boxesCorporateVariables);
                         },
                         onKeyDown: (e) => {
                           handleKeyDown(e, 2, ITEMS_LENGTH);
@@ -577,13 +570,7 @@ ${buildBoxesStyles(boxesOptions)}`;
           }
         ></Header>
         <div className="flex-grow-1 d-flex h-100 overflow-hidden position-relative">
-          <div
-            className="custom-theme  h-100 flex-grow-1 overflow-hidden" /* style={{
-						..._variablesState(colorOptions),
-						...buildFontFamilyStyles().data,
-						...sizeOptions
-					}} */
-          >
+          <div className="custom-theme  h-100 flex-grow-1 overflow-hidden">
             <Showcase
               colorOptions={colorOptions}
               sizeOptions={sizeOptions}
@@ -656,14 +643,14 @@ ${buildBoxesStyles(boxesOptions)}`;
           onClick={() => {
             const newVariables = JSON.parse(customThemeTextarea);
 
-            let newTheme = { ..._variablesDropdown };
+            let newTheme = { ...variablesDropdown };
             console.log('newTheme', newTheme);
             Object.keys(newTheme).forEach((key) => {
               console.log(key);
               if (newVariables[key]) {
                 let newValue = newVariables[key];
                 newTheme[key] = [
-                  { id: newValue, label: newValue, before: <span style={beforeOptions(newValue)}></span> },
+                  { id: newValue, label: newValue, before: <span style={addBeforeOptions(newValue)}></span> },
                 ];
               }
             });
@@ -704,16 +691,7 @@ const Controls = ({
             onChange={(params) => {
               handleSelectFontFamily(params);
             }}
-            options={[
-              { label: 'Default', id: 'default' },
-              { label: 'sourcesanspro-regular', id: 'sourcesanspro-regular' },
-              { label: 'opensans-regular', id: 'opensans-regular' },
-              { label: 'system-ui', id: 'system-ui' },
-              { label: 'Lato', id: 'Lato' },
-              { label: 'Lucida Grande', id: 'Lucida Grande' },
-              { label: 'Tahoma', id: 'Tahoma' },
-              { label: 'sans-serif', id: 'sans-serif' },
-            ]}
+            options={fontFamilies}
             escapeClearsValue
             onBlurResetsInput
             backspaceRemoves
@@ -757,7 +735,7 @@ const Controls = ({
                         customPalette={customPalette}
                       />
                     ) : (
-                      <p className="m-0 text-danger">Missing configuration for: {_val} in "_variablesDropdown"</p>
+                      <p className="m-0 text-danger">Missing configuration for: {_val} in "variablesDropdown"</p>
                     )}
                   </div>
                 );

@@ -15,6 +15,8 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
     actionIconColor,
     overrides,
     tagSize = 'default',
+    //extracting this prop to not pass it into Base Tag with rest props and use it in our custom overrides.
+    onActionKeyDown,
     ...rest
   } = props;
 
@@ -44,6 +46,7 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
                   ...defaultColors,
                 },
                 tagSize,
+                onActionKeyDown,
                 HTMLAttrs.dataProps,
                 HTMLAttrs.ariaProps
               ),
@@ -55,6 +58,7 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
                 ...defaultColors,
               },
               tagSize,
+              onActionKeyDown,
               HTMLAttrs.dataProps,
               HTMLAttrs.ariaProps
             )

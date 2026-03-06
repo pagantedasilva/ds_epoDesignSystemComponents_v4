@@ -77,12 +77,12 @@ export const DisplayIndicator = ({ onChange, children, ...props }: any) => {
     <Container
       onChange={(_vars: any, width: any) => {
         setW(getVP(width));
-        onChange && onChange(width);
+        onChange?.(width);
       }}
       {...props}
     >
       <div
-        className="position-absolute"
+        className="position-fixed"
         style={{ bottom: '24px', left: '50%', transform: 'translate(-50%, 0%)', zIndex: 9 }}
       >
         <Feedback text={w} displayTitleOnTooltip />

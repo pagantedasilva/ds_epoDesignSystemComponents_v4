@@ -1,6 +1,7 @@
 import React from 'react';
 import { StatelessTooltip, TooltipProps } from '..';
 import { StatefulTooltip } from './TooltipDoc';
+import { Button, Checkbox } from '../../';
 
 export default {
   title: 'Overlays/Tooltip/Variants/Stateless',
@@ -19,18 +20,18 @@ export const Stateless = (args: TooltipProps) => {
   const [isOpen, setOpen] = React.useState(false);
 
   return (
-    <p className="pl-xl">
-      <StatelessTooltip
-        content="Tooltips display short messages"
-        isOpen={isOpen}
-        placement="right"
-        onMouseEnter={() => setOpen(true)}
-        onMouseLeave={() => setOpen(false)}
+    <div className="d-flex pl-s gap-l">
+      <Checkbox
+        checked={isOpen}
+        onChange={() => {
+          setOpen(!isOpen);
+        }}
       >
-        <span role="button" tabIndex={0}>
-          Click here
-        </span>
+        Show Tooltip programatically
+      </Checkbox>
+      <StatelessTooltip content="Tooltips display short messages" isOpen={isOpen} placement="right">
+        <Button theme="primary">Tooltip anchor</Button>
       </StatelessTooltip>
-    </p>
+    </div>
   );
 };

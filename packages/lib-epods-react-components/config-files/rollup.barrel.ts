@@ -23,7 +23,6 @@ export const barrel = {
     'src/Components/Data-tree/index.tsx',
     'src/Components/Datepicker/index.tsx',
     'src/Components/Dialog/index.tsx',
-    'src/Components/Dossier-input/index.tsx',
     'src/Components/Drawer/index.tsx',
     'src/Components/Dropdown/index.tsx',
     'src/Components/Dropdown-button/index.tsx',

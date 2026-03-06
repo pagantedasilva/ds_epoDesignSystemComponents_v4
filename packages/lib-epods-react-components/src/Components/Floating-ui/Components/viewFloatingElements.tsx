@@ -1,7 +1,7 @@
 import React, { MouseEventHandler } from 'react';
 import { Menu, MenuItem } from './FloatingPopovers';
 import { PopoverSeparator } from './PopoverListItem';
-import { TRecursiveSubMenuProps } from '../types';
+import { IMenuItemBase, TRecursiveSubMenuProps } from '../types';
 
 export const FloatingDropdownMenu = (props: any) => {
   const { items, buttonComponent, onClick } = props;
@@ -24,7 +24,7 @@ export const FloatingContextMenu = (props: any) => {
       style={{
         position: 'absolute',
         top: menuProps.anchorPoint.y,
-        left: menuProps.anchorPoint.x - 60, // TODO: Fix hardcoded coordinates
+        left: menuProps.anchorPoint.x - 60,
         height: '0px',
         width: '0px',
       }}
@@ -42,13 +42,15 @@ const RecursiveSubMenu = (props: TRecursiveSubMenuProps) => {
   return (
     <>
       {items?.map((item, index) => {
+        const key = `${String((item as IMenuItemBase).label as string)}-${index}`;
+
         if ('separator' in item) {
-          return <PopoverSeparator key={`separator-${index}`} />;
+          return <PopoverSeparator key={`separator-${key}`} />;
         }
 
         if (item.subList) {
           return (
-            <Menu key={`submenu-${index}`} label={item.label as string} icon={item.icon}>
+            <Menu key={`submenu-${key}`} label={item.label as string} icon={item.icon}>
               <RecursiveSubMenu items={item.subList} onClick={onClick} />
             </Menu>
           );
@@ -56,7 +58,7 @@ const RecursiveSubMenu = (props: TRecursiveSubMenuProps) => {
 
         return (
           <MenuItem
-            key={`item-${index}`}
+            key={`item-${key}`}
             label={item.label as string}
             icon={typeof item.icon === 'string' ? item.icon : undefined}
             onClick={onClick as (() => void) & MouseEventHandler<HTMLButtonElement>}

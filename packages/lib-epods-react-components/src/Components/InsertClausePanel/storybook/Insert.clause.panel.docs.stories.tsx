@@ -1,7 +1,8 @@
-import React, { useCallback, useMemo, useState } from 'react';
+import React, { useCallback, useMemo, useState, useRef, useEffect } from 'react';
 import { useStyletron } from 'styletron-react';
 import { ArgsTable, Primary, PRIMARY_STORY } from '@storybook/addon-docs';
 import { Badge, Button, ButtonGroup, Dropdown, Feedback, Input, Tag } from '../../';
+import { TButton } from '../../Button';
 import { InsertClausePanel } from './InsertClausePanel/index';
 import { InsertCard } from './InsertCard';
 import { cardData } from './insertCardMocData';
@@ -51,9 +52,11 @@ export const InsertClausePattern = ({ ...args }) => {
   const [searchValue, setSearchValue] = useState('');
   const [selectedCategory, setSelectedCategory] = useState([]);
   const [focusedCardIndex, setFocusedCardIndex] = useState<number | null>(null);
+  const [activeIndex, setActiveIndex] = useState(0);
 
   const [feedBackProps, setFeedBackProps] = useState({ text: 'Content inserted succesfully' });
   const [showFeedBack, setShowFeedBack] = useState(false);
+  const searchInput = useRef<HTMLInputElement | null>(null);
   const [css] = useStyletron();
 
   const handleFeedBack = (type: 'error' | 'info') => {
@@ -101,24 +104,47 @@ export const InsertClausePattern = ({ ...args }) => {
 
   const totalCards = filteredCards.length;
 
+  useEffect(() => {
+    setActiveIndex(0);
+  }, [filteredCards.length]);
+
   // handle keyboard navigation
   const handleKeyDown = useCallback(
     (e: React.KeyboardEvent<HTMLDivElement>, cardIndex: number) => {
-      if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
-        e.preventDefault();
-        const direction = e.key === 'ArrowDown' ? 1 : -1;
+      let nextIndex: number | null = null;
 
-        let nextIndex = cardIndex + direction;
-        if (nextIndex < 0) {
-          nextIndex = totalCards - 1;
-        } else if (nextIndex >= totalCards) {
+      switch (e.key) {
+        case 'ArrowDown':
+          if (cardIndex < totalCards - 1) nextIndex = cardIndex + 1;
+          break;
+
+        case 'ArrowUp':
+          if (cardIndex > 0) nextIndex = cardIndex - 1;
+          break;
+
+        case 'Home':
           nextIndex = 0;
-        }
+          break;
 
-        const nextCard = document.querySelector(`[data-card-index="${nextIndex}"]`) as HTMLElement | null;
-        nextCard?.focus();
-        setFocusedCardIndex(nextIndex);
+        case 'End':
+          nextIndex = totalCards - 1;
+          break;
+
+        default:
+          return;
       }
+
+      if (nextIndex === null) return;
+
+      e.preventDefault();
+
+      setActiveIndex(nextIndex);
+
+      requestAnimationFrame(() => {
+        const nextCard = document.querySelector(`[data-card-index="${nextIndex}"]`) as HTMLElement | null;
+
+        nextCard?.focus();
+      });
     },
     [totalCards]
   );
@@ -137,6 +163,7 @@ export const InsertClausePattern = ({ ...args }) => {
             <>
               <div className={css({ width: '250px' })}>
                 <Input
+                  ref={searchInput}
                   aria-label="search content"
                   size={args.size}
                   iconBefore="search"
@@ -167,7 +194,18 @@ export const InsertClausePattern = ({ ...args }) => {
               </div>
               <div>
                 {selectedCategory.length > 0 && (
-                  <Tag onActionClick={() => setSelectedCategory([])}>{selectedCategory[0]?.label}</Tag>
+                  <Tag
+                    onActionKeyDown={(e) => {
+                      if (e.key === 'Enter' || e.key === ' ') {
+                        setSelectedCategory([]);
+                        e.preventDefault();
+                        searchInput.current?.focus();
+                      }
+                    }}
+                    onActionClick={() => setSelectedCategory([])}
+                  >
+                    {selectedCategory[0]?.label}
+                  </Tag>
                 )}
               </div>
             </div>
@@ -178,8 +216,18 @@ export const InsertClausePattern = ({ ...args }) => {
             <>
               <div id="left_action_buttons">
                 <ButtonGroup size={args.size} theme="tertiary">
-                  <Button overrides={getButtonOverrides(args.size)} iconAfter="expand" />
-                  <Button overrides={getButtonOverrides(args.size)} iconAfter="collapsed" />
+                  <TButton
+                    overrides={getButtonOverrides(args.size)}
+                    iconAfter="expand"
+                    aria-label="expand panel"
+                    tooltip={{ content: 'Expand panel' }}
+                  />
+                  <TButton
+                    overrides={getButtonOverrides(args.size)}
+                    iconAfter="collapsed"
+                    aria-label="collapse panel"
+                    tooltip={{ content: 'Collapse panel' }}
+                  />
                 </ButtonGroup>
               </div>
               <div id="right_action_buttons" className="d-flex gap-s">
@@ -197,6 +245,7 @@ export const InsertClausePattern = ({ ...args }) => {
             <div key={card.id}>
               <InsertCard
                 data-card-index={index}
+                focusable={index === activeIndex}
                 size={args.size}
                 onKeyDown={(e) => handleKeyDown(e, index)}
                 footer={
@@ -214,8 +263,20 @@ export const InsertClausePattern = ({ ...args }) => {
                 headerTitleContent={card.title}
                 headerActionButtons={
                   <ButtonGroup size={args.size} theme="secondary">
-                    <Button size={args.size} overrides={getButtonOverrides(args.size)} iconAfter="playlist_add" />
-                    <Button size={args.size} overrides={getButtonOverrides(args.size)} iconAfter="mode_edit" />
+                    <TButton
+                      size={args.size}
+                      overrides={getButtonOverrides(args.size)}
+                      iconAfter="playlist_add"
+                      aria-label="insert card"
+                      tooltip={{ content: 'Insert card' }}
+                    />
+                    <TButton
+                      size={args.size}
+                      overrides={getButtonOverrides(args.size)}
+                      iconAfter="mode_edit"
+                      aria-label="edit card"
+                      tooltip={{ content: 'Edit card' }}
+                    />
                   </ButtonGroup>
                 }
                 headerSecondaryContent={

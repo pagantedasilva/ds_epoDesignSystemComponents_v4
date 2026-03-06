@@ -3,11 +3,11 @@
 @import '../../../../abstracts/breakpoints', '../../../../abstracts/mixins';
 
 .overflow-auto {
-    overflow: auto !important;
+  overflow: auto !important;
 }
 
 .overflow-hidden {
-    overflow: hidden !important;
+  overflow: hidden !important;
 }
 
 /* USAGE
@@ -22,33 +22,33 @@
 */
 
 .relative-wrap {
-    /*relative on second parent*/
-    position: relative;
+  /*relative on second parent*/
+  position: relative;
 }
 
 .overflow-wrap {
-    height: 100%;
-    width: 100%;
-    overflow: hidden;
-    background: lightblue;
+  height: 100%;
+  width: 100%;
+  overflow: hidden;
+  background: lightblue;
 
-    /*no relative on immediate parent*/
+  /*no relative on immediate parent*/
 }
 
 .respect-overflow {
-    position: relative;
-    top: 75px;
-    left: 225px;
-    height: 50px;
-    width: 50px;
-    background: green;
+  position: relative;
+  top: 75px;
+  left: 225px;
+  height: 50px;
+  width: 50px;
+  background: green;
 }
 
-.ignore-overflow, .fuck-overflow {
-    position: absolute;
-    top: 150px;
-    left: 225px;
-    height: 50px;
-    width: 50px;
-    background: red;
+.ignore-overflow {
+  position: absolute;
+  top: 150px;
+  left: 225px;
+  height: 50px;
+  width: 50px;
+  background: red;
 }

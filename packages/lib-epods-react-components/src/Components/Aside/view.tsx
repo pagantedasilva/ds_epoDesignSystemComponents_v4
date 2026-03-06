@@ -1,28 +1,24 @@
-import React, { useEffect } from 'react';
+import React, { useCallback, useEffect, useMemo } from 'react';
 import { useStyletron } from 'baseui';
 import { Button } from '../Button';
-import { STYLES } from './styles';
-import { IDummyProps, TPinMode } from './types';
+import { getStyles, getDragCapturePosition } from './styles';
+import { IDummyProps } from './types';
 import useOnClickOutside from '../../Utilities/hooks/useOnClickOutside';
-
-const hasContainerSizes = (sizes: number[] | undefined) => Array.isArray(sizes) && sizes.length === 3;
-
-const initialPinState = (pinMode: TPinMode) => {
-  return pinMode ? pinMode.default : false;
-};
-
-const cloneWithProp = (child: React.ReactElement<any, string | React.JSXElementConstructor<any>>, prop: any) =>
-  React.cloneElement(child, { ...prop });
+import { hasContainerSizes, initialPinState, getPageXFromEvent } from './utils';
 
 export const Aside: React.FC<IDummyProps> = ({
   defaultIsExpanded = true,
+  expanded,
   onClose,
   containerSizes = [],
   pinMode,
+  pinned,
   closeable = false,
   defaultSizeIndex = 0,
+  sizeIndex,
   pinable = true,
   minimumOverlayWidth = 200,
+  maximumOverlayWidth,
   initialOverlayWidth,
   headerStyle,
   bodyStyle,
@@ -30,14 +26,21 @@ export const Aside: React.FC<IDummyProps> = ({
   onPinModeChanged,
   onSizeChanged,
   onWidthChanged,
+  onDragging,
   onClickOutside,
+  onKeyDownResize,
+  orientation: orientationProp,
   children,
   ...rest
 }) => {
   const [css] = useStyletron();
   const cssVersion = 'epo-aside';
 
+  const orientation = orientationProp ?? 'left';
+
   const { className, ...restWithoutClassName } = rest;
+
+  // Internal state (uncontrolled mode)
   const [isExpanded, setIsExpanded] = React.useState(defaultIsExpanded);
   const [isPinned, setIsPinned] = React.useState(!pinable || initialPinState(pinMode));
   const [isSlidingInProgress, setIsSlidingInProgress] = React.useState(false);
@@ -48,13 +51,63 @@ export const Aside: React.FC<IDummyProps> = ({
       : -1
     : 0;
   const [widthIndex, setWidthIndex] = React.useState(defaultWidthSize);
+
+  // Determine actual values (controlled overrides internal state)
+  const isExpandedValue = expanded ?? isExpanded;
+  const isPinnedValue = pinned ?? isPinned;
+  const widthIndexValue = sizeIndex ?? widthIndex;
+
+  const isRightOriented = orientation === 'right';
+
+  const STYLES = useMemo(
+    () =>
+      getStyles({
+        isRightOriented,
+        isExpanded: isExpandedValue,
+        isPinned: isPinnedValue,
+        isSlidingInProgress,
+      }),
+    [isRightOriented, isExpandedValue, isPinnedValue, isSlidingInProgress]
+  );
+
+  // Default preset widths [S, M, L]
   const defaultWidths = [400, 800, 1200];
 
-  const initialWidth =
-    initialOverlayWidth || (containerSizes && Array.isArray(containerSizes))
-      ? containerSizes[widthIndex]
-      : defaultWidths[widthIndex];
+  /**
+   * Apply maximumOverlayWidth constraint during resize (drag/keyboard).
+   * Does not apply to S/M/L preset size buttons.
+   */
+  const applyMaxWidthConstraint = (width: number): number => {
+    if (maximumOverlayWidth !== undefined) {
+      return Math.min(width, maximumOverlayWidth);
+    }
+    return width;
+  };
 
+  /**
+   * Helper to get width for a given size index
+   * Priority: containerSizes prop > defaultWidths fallback
+   */
+  const getWidthForIndex = (index: number): number =>
+    Array.isArray(containerSizes) && index >= 0 && index < containerSizes.length
+      ? containerSizes[index]
+      : (defaultWidths[index] ?? defaultWidths[0]);
+
+  const calculateInitialWidth = (): number => {
+    if (initialOverlayWidth !== undefined) {
+      return initialOverlayWidth;
+    }
+
+    // Use the current width index (from defaultSizeIndex or controlled sizeIndex)
+    if (widthIndexValue >= 0) {
+      return getWidthForIndex(widthIndexValue);
+    }
+
+    // Fallback to first size if no index selected
+    return getWidthForIndex(0);
+  };
+
+  const initialWidth = calculateInitialWidth();
   const widthRef = React.useRef(initialWidth);
 
   const isContainerSizeMode = hasContainerSizes(containerSizes);
@@ -65,158 +118,215 @@ export const Aside: React.FC<IDummyProps> = ({
     throw new Error('Aside component needs to have either one of `children` or `bottomGroup` passed as prop.');
   }
 
-  const setStandardWidthForOverlay = (index: number) => {
-    if (overlayRef && overlayRef.current) {
-      const element = overlayRef.current as HTMLDivElement;
-      if (containerSizes && index < containerSizes?.length) {
-        element.style.width = containerSizes[index] + 'px';
+  /**
+   * Apply a preset size (S|M|L) to both overlay and placeholder elements
+   * Called when user clicks a size button
+   */
+  const setStandardWidthForOverlay = useCallback(
+    (index: number) => {
+      const width = getWidthForIndex(index);
+
+      if (overlayRef?.current) {
+        overlayRef.current.style.width = `${width}px`;
       }
-    }
-    if (placeholderOverlayRef && placeholderOverlayRef.current) {
-      const element = placeholderOverlayRef.current as HTMLDivElement;
-      if (containerSizes && index < containerSizes?.length) {
-        element.style.width = (isPinned ? containerSizes[index] : 0) + 'px';
+
+      if (placeholderOverlayRef?.current) {
+        // Placeholder only takes space when pinned
+        placeholderOverlayRef.current.style.width = isPinnedValue ? `${width}px` : '0px';
       }
+    },
+    [containerSizes, maximumOverlayWidth, isPinnedValue]
+  );
+
+  /**
+   * Sync internal state when controlled props change
+   */
+  useEffect(() => {
+    if (!placeholderOverlayRef?.current) return;
+
+    const isActiveAndPinned = isExpandedValue && isPinnedValue && overlayRef?.current;
+    placeholderOverlayRef.current.style.width = isActiveAndPinned ? overlayRef.current.style.width : '0px';
+  }, [isExpandedValue, isPinnedValue]);
+
+  useEffect(() => {
+    if (sizeIndex !== undefined && overlayRef.current) {
+      setStandardWidthForOverlay(sizeIndex);
     }
+  }, [sizeIndex, setStandardWidthForOverlay]);
+
+  const calculateWidthByOrientation = (pageX: number): number => {
+    if (!overlayRef.current) return 0;
+
+    const overlayRect = overlayRef.current.getBoundingClientRect();
+    return isRightOriented ? overlayRect.right - pageX : pageX - overlayRect.left;
   };
 
   /**
-   * Closing the overlay and it is pinned
+   * Apply width to overlay and placeholder elements
+   * Shared logic between onDrag and onDragEnd
    */
-  useEffect(() => {
-    defaultIsExpanded !== isExpanded && setIsExpanded(defaultIsExpanded);
+  const applyWidthToElements = (width: number): void => {
+    const getConstrainedWidth = (): number => {
+      if (width > minimumOverlayWidth) return width;
+      return isPinnedValue ? minimumOverlayWidth : 0;
+    };
+    const constrainedWidth = getConstrainedWidth();
 
-    if (placeholderOverlayRef && placeholderOverlayRef.current) {
-      const element = placeholderOverlayRef.current as HTMLDivElement;
-
-      if (!defaultIsExpanded) {
-        element.style.width = 0 + 'px';
-      } else {
-        if (overlayRef && overlayRef.current) {
-          const overlayElement = overlayRef.current as HTMLDivElement;
-          element.style.width = isPinned ? overlayElement.style.width : 0 + 'px';
-        }
-      }
+    if (overlayRef.current) {
+      overlayRef.current.style.width = `${constrainedWidth}px`;
     }
-  }, [defaultIsExpanded]);
+
+    if (placeholderOverlayRef.current) {
+      const placeholderWidth = Math.max(width, minimumOverlayWidth);
+      placeholderOverlayRef.current.style.width = isPinnedValue ? `${placeholderWidth}px` : '0px';
+    }
+  };
+
+  // Deselect size button (S/M/L) when user manually resizes
+  const deselectSizeButton = (event: React.SyntheticEvent | React.KeyboardEvent) => {
+    if (widthIndexValue !== -1) {
+      if (sizeIndex === undefined) {
+        setWidthIndex(-1);
+      }
+      onSizeChanged?.({ event: event as React.SyntheticEvent<HTMLButtonElement>, selectedIndex: -1 });
+    }
+  };
 
   const onDragStart = () => {
-    setWidthIndex(-1);
     setIsSlidingInProgress(true);
   };
 
+  const onDrag = (event: React.DragEvent<HTMLDivElement> & React.TouchEvent<HTMLDivElement>) => {
+    const pageX = getPageXFromEvent(event);
+    if (pageX === 0 || !overlayRef.current) return;
+
+    const width = applyMaxWidthConstraint(calculateWidthByOrientation(pageX));
+
+    deselectSizeButton(event);
+
+    applyWidthToElements(width);
+    onDragging?.(width);
+  };
+
   const onDragEnd = (event: React.DragEvent<HTMLDivElement> & React.TouchEvent<HTMLDivElement>) => {
-    if (overlayRef && overlayRef.current) {
-      const overlayElement = overlayRef.current as HTMLDivElement;
-      const width = event.changedTouches && event.changedTouches.length ? event.changedTouches[0].pageX : event.pageX;
-      const intermediateWidthDependingOnLimit =
-        width > minimumOverlayWidth ? width : isPinned ? minimumOverlayWidth : 0;
+    setIsSlidingInProgress(false);
 
-      overlayElement.style.width = intermediateWidthDependingOnLimit + 'px';
-      if (placeholderOverlayRef && placeholderOverlayRef.current) {
-        const placeholderElement = placeholderOverlayRef.current as HTMLDivElement;
-        const width = event.changedTouches && event.changedTouches.length ? event.changedTouches[0].pageX : event.pageX;
-        const intermediatePlaceholderWidthDependingOnLimit = width > minimumOverlayWidth ? width : minimumOverlayWidth;
+    if (!overlayRef.current) return;
 
-        placeholderElement.style.width = (isPinned ? intermediatePlaceholderWidthDependingOnLimit : 0) + 'px';
-      }
+    const pageX = getPageXFromEvent(event);
 
-      setIsSlidingInProgress(false);
-      if (widthRef) {
-        widthRef.current = width;
-        onWidthChanged && onWidthChanged(width);
-      }
-      if (overlayRef && overlayRef.current) {
-        (overlayRef.current as HTMLDivElement).style.cursor = 'default';
-      }
+    // If pageX is 0, keep the current width
+    if (pageX === 0) {
+      overlayRef.current.style.cursor = 'default';
+      return;
+    }
+
+    const width = applyMaxWidthConstraint(calculateWidthByOrientation(pageX));
+    applyWidthToElements(width);
+
+    widthRef.current = width;
+    onWidthChanged?.(width);
+
+    overlayRef.current.style.cursor = 'default';
+  };
+
+  const onClickOutsideInternalHandler = () => {
+    if (!isPinnedValue && onClickOutside && isExpandedValue) {
+      onClickOutside();
     }
   };
 
-  const renderChildrenWithProps = (children: any, props: any) =>
-    React.Children.map(children, (child) => {
-      if (React.isValidElement(child)) {
-        return cloneWithProp(child, { ...props });
+  const onKeyDown = (e: React.KeyboardEvent<HTMLDivElement>) => {
+    if (typeof onKeyDownResize === 'function') {
+      if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+        deselectSizeButton(e);
       }
-      return child;
-    });
 
-  const onClickOutsideInternalHandler = () => {
-    if (!isPinned && onClickOutside && isExpanded) {
-      onClickOutside();
+      onKeyDownResize(e, {
+        asideRef: overlayRef,
+        pinnedSpaceRef: placeholderOverlayRef,
+        orientation,
+        minimumOverlayWidth,
+        maximumOverlayWidth: maximumOverlayWidth ?? Infinity,
+      });
     }
   };
 
   const { ref: refOnClickOutside } = useOnClickOutside(onClickOutsideInternalHandler);
 
-  const getWidth = (index: number) =>
-    containerSizes && Array.isArray(containerSizes) ? containerSizes[index] : defaultWidths[index];
-
-  const getInitialWidth = () => {
-    /**
-     * User opens the overlay with no size selected (previously changed the width by sliding) and clicks pin button
-     */
-    const index = isPinned && widthIndex < 0 ? 0 : widthIndex;
-
-    if (isPinned && widthIndex < 0) {
-      return (initialOverlayWidth || getWidth(index)) + 'px';
+  const getPlaceholderWidth = (): string => {
+    // Not expanded or not pinned = no placeholder space needed
+    if (!isExpandedValue || !isPinnedValue) {
+      return '0px';
     }
 
-    return (!isExpanded || !isPinned ? 0 : initialOverlayWidth || getWidth(index)) + 'px';
+    // Pinned and expanded - determine which width to use
+    const effectiveIndex = Math.max(widthIndexValue, 0);
+    const width = initialOverlayWidth ?? getWidthForIndex(effectiveIndex);
+
+    return `${width}px`;
+  };
+
+  const handleSizeClick = (index: number) => (event: React.SyntheticEvent<HTMLButtonElement>) => {
+    // Only update internal state if uncontrolled
+    if (sizeIndex === undefined) {
+      setWidthIndex(index);
+    }
+    setStandardWidthForOverlay(index);
+    onSizeChanged?.({ event, selectedIndex: index });
   };
 
   return (
     <div
       ref={refOnClickOutside}
       data-epo={cssVersion}
-      className={css({ ...STYLES.CONTAINER })}
+      className={`${css(STYLES.CONTAINER)}${className ? ` ${className}` : ''}`}
       {...restWithoutClassName}
     >
+      {/* Placeholder - reserves space when pinned */}
       <div
-        className={
-          css({
-            ...STYLES.PLACEHOLDER,
-            width: getInitialWidth(),
-          }) + ` ${className || ''}	`
-        }
+        className={css({
+          ...STYLES.PLACEHOLDER,
+          width: getPlaceholderWidth(),
+        })}
         ref={placeholderOverlayRef}
         data-epo="placeholder"
-      ></div>
+      />
+
+      {/* Overlay - absolutely positioned */}
       <div
         className={css({
           ...STYLES.OVERLAY,
-          width: (isExpanded ? initialOverlayWidth || containerSizes[0] || defaultWidths[0] : 0) + 'px',
-          minWidth: (isExpanded ? minimumOverlayWidth : 0) + 'px',
-          boxShadow: isExpanded && !isPinned ? 'var(--epods--box-shadow-forth-right)' : 'none',
-          visibility: isExpanded ? 'visible' : 'hidden',
+          width: `${isExpandedValue ? initialWidth : 0}px`,
+          minWidth: `${isExpandedValue ? minimumOverlayWidth : 0}px`,
+          visibility: isExpandedValue ? 'visible' : 'hidden',
         })}
         ref={overlayRef}
         data-epo="overlay"
         data-testid="overlay"
       >
-        {/* Check the width of the resizer in style.tsx */}
-        <div className={css({ width: 'calc(100% - 7px)', ...overlayContainerStyle })}>
+        {/* Content wrapper */}
+        <div
+          className={css({
+            ...STYLES.CONTENT_WRAPPER,
+            ...overlayContainerStyle,
+          })}
+        >
           <div
             className={css({
-              display: 'flex',
-              padding: 'var(--epods--space-inset-s)',
-              justifyContent: 'space-between',
-              alignItems: 'center',
+              ...STYLES.HEADER,
               ...headerStyle,
             })}
           >
-            <div>
+            <div className="d-flex">
               {isContainerSizeMode && (
                 <>
                   <Button
-                    className={css({ ...STYLES.SIZES_ACTION })}
+                    className={css({ ...STYLES.SIZES_ACTION, display: 'flex' })}
                     theme="toggle"
                     shape="first"
-                    isSelected={widthIndex == 0}
-                    onClick={(event) => {
-                      setWidthIndex(0);
-                      setStandardWidthForOverlay(0);
-                      onSizeChanged && onSizeChanged(event, 0);
-                    }}
+                    isSelected={widthIndexValue === 0}
+                    onClick={handleSizeClick(0)}
                   >
                     S
                   </Button>
@@ -224,12 +334,8 @@ export const Aside: React.FC<IDummyProps> = ({
                     theme="toggle"
                     className={css({ ...STYLES.SIZES_ACTION })}
                     shape="square"
-                    isSelected={widthIndex == 1}
-                    onClick={(event) => {
-                      setWidthIndex(1);
-                      setStandardWidthForOverlay(1);
-                      onSizeChanged && onSizeChanged(event, 1);
-                    }}
+                    isSelected={widthIndexValue === 1}
+                    onClick={handleSizeClick(1)}
                   >
                     M
                   </Button>
@@ -237,36 +343,36 @@ export const Aside: React.FC<IDummyProps> = ({
                     theme="toggle"
                     className={css({ ...STYLES.SIZES_ACTION })}
                     shape="last"
-                    isSelected={widthIndex == 2}
-                    onClick={(event) => {
-                      setWidthIndex(2);
-                      setStandardWidthForOverlay(2);
-                      onSizeChanged && onSizeChanged(event, 2);
-                    }}
+                    isSelected={widthIndexValue === 2}
+                    onClick={handleSizeClick(2)}
                   >
                     L
                   </Button>
                 </>
               )}
             </div>
-            <div className={css({ ...STYLES.RIGHT_ACTION_CONTAINER })}>
+            <div className={css(STYLES.RIGHT_ACTION_CONTAINER)}>
               {pinable && (
                 <Button
                   theme="toggle-phantom"
-                  isSelected={isPinned}
+                  isSelected={isPinnedValue}
                   onClick={(event) => {
-                    setIsPinned(() => {
-                      const newPinState = !isPinned;
-                      const element1 = placeholderOverlayRef.current as HTMLDivElement;
-                      if (newPinState) {
-                        const element2 = overlayRef.current as HTMLDivElement;
-                        element1.style.width = element2.style.width;
+                    const newPinState = !isPinnedValue;
+
+                    // Only update internal state if uncontrolled
+                    if (pinned === undefined) {
+                      setIsPinned(newPinState);
+                    }
+
+                    if (placeholderOverlayRef.current) {
+                      if (newPinState && overlayRef.current) {
+                        placeholderOverlayRef.current.style.width = overlayRef.current.style.width;
                       } else {
-                        element1.style.width = 0 + 'px';
+                        placeholderOverlayRef.current.style.width = '0px';
                       }
-                      return newPinState;
-                    });
-                    onPinModeChanged && onPinModeChanged(event, !isPinned);
+                    }
+
+                    onPinModeChanged?.({ event, isPinned: newPinState });
                   }}
                   iconBefore="pin"
                   aria-label="Pin Button"
@@ -275,9 +381,12 @@ export const Aside: React.FC<IDummyProps> = ({
               {closeable && (
                 <Button
                   className={css({ ...STYLES.CLOSE })}
-                  onClick={(event: any) => {
-                    setIsExpanded(true);
-                    onClose && onClose({ isExpanded: true, ...event });
+                  onClick={(event) => {
+                    // Only update internal state if uncontrolled
+                    if (expanded === undefined) {
+                      setIsExpanded(false);
+                    }
+                    onClose?.({ event, isOpen: false });
                   }}
                   theme="toggle-phantom"
                   iconBefore="close"
@@ -286,29 +395,36 @@ export const Aside: React.FC<IDummyProps> = ({
               )}
             </div>
           </div>
-          <div className={css({ height: '100%', ...bodyStyle })}>{renderChildrenWithProps(children, {})}</div>
+          <div className={css({ height: 'inherit', ...bodyStyle })}>{children}</div>
         </div>
+
+        {/* Resizer - with order control for positioning */}
         <div
-          className={css({ ...STYLES.SLIDER, cursor: isSlidingInProgress ? 'context-menu' : 'default' })}
+          role="separator"
+          aria-orientation="vertical"
+          aria-label="Resize panel"
+          className={css(STYLES.SLIDER)}
           draggable
           onDragStart={onDragStart}
           onTouchStart={onDragStart}
+          onDrag={onDrag}
+          onTouchMove={onDrag}
+          onKeyDown={onKeyDown}
           onDragEnd={onDragEnd}
           onTouchEnd={onDragEnd}
-        ></div>
+          tabIndex={isExpandedValue ? 0 : -1}
+        />
       </div>
+
+      {/* Drag capture overlay */}
       {isSlidingInProgress && (
         <div
           data-epo="capture-event"
           className={css({
-            position: 'absolute',
-            top: 0,
-            left: widthRef.current + 7 + 'px',
-            width: '100vw',
-            height: '100%',
-            backgroundColor: 'transparent',
+            ...STYLES.DRAG_CAPTURE,
+            ...getDragCapturePosition(isRightOriented, widthRef.current),
           })}
-        ></div>
+        />
       )}
     </div>
   );

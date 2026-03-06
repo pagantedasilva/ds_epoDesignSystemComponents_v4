@@ -1,6 +1,12 @@
 import type { StyleObject } from 'styletron-react';
 import { IMenuItem, IStylesOverrides, MultiLabel } from './types';
 
+export const ulListWrapperStyles = (overrides?: StyleObject, renderInPortal?: boolean) =>
+  ({
+    ...(!renderInPortal && { overflowY: 'scroll' }),
+    ...overrides,
+  }) as StyleObject;
+
 export const ulStyles = (
   globalOverrides: StyleObject = {},
   itemOverrides: StyleObject = {},
@@ -34,9 +40,11 @@ export const menuItemWrapperStyles = (
   itemOverrides: IStylesOverrides['itemWrapperStyles'],
   item: IMenuItem
 ): StyleObject => {
-  const resolvedGlobalOverrides = typeof globalOverrides === 'function' ? globalOverrides(item) : globalOverrides || {};
+  const resolvedGlobalOverrides =
+    typeof globalOverrides === 'function' ? globalOverrides({ isOpen, item }) : globalOverrides || {};
 
-  const resolvedItemOverrides = typeof itemOverrides === 'function' ? itemOverrides(item) : itemOverrides || {};
+  const resolvedItemOverrides =
+    typeof itemOverrides === 'function' ? itemOverrides({ isOpen, item }) : itemOverrides || {};
 
   return {
     backgroundColor: 'transparent',
@@ -55,10 +63,13 @@ export const menuItemWrapperStyles = (
 export const complexItemWrapperStyles = (
   globalOverrides: IStylesOverrides['itemWrapperStyles'],
   itemOverrides: MultiLabel['wrapperStyles'],
-  item: IMenuItem
+  item: IMenuItem,
+  isOpen: boolean = false
 ): StyleObject => {
-  const resolvedGlobalOverrides = typeof globalOverrides === 'function' ? globalOverrides(item) : globalOverrides || {};
-  const resolveditemOverrides = typeof itemOverrides === 'function' ? itemOverrides(item) : itemOverrides || {};
+  const resolvedGlobalOverrides =
+    typeof globalOverrides === 'function' ? globalOverrides({ isOpen, item }) : globalOverrides || {};
+  const resolveditemOverrides =
+    typeof itemOverrides === 'function' ? itemOverrides({ isOpen, item }) : itemOverrides || {};
 
   return {
     display: 'flex',
@@ -79,11 +90,14 @@ export const menuItemRootStyles = (
   disabled: boolean,
   globalOverrides: IStylesOverrides['menuItemRootStyles'],
   itemOverrides: IStylesOverrides['menuItemRootStyles'],
-  item: IMenuItem
+  item: IMenuItem,
+  isOpen: boolean = false
 ): StyleObject => {
-  const resolvedGlobalOverrides = typeof globalOverrides === 'function' ? globalOverrides(item) : globalOverrides || {};
+  const resolvedGlobalOverrides =
+    typeof globalOverrides === 'function' ? globalOverrides({ isOpen, item }) : globalOverrides || {};
 
-  const resolvedItemOverrides = typeof itemOverrides === 'function' ? itemOverrides(item) : itemOverrides || {};
+  const resolvedItemOverrides =
+    typeof itemOverrides === 'function' ? itemOverrides({ isOpen, item }) : itemOverrides || {};
 
   return {
     display: 'flex',

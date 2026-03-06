@@ -1,14 +1,7 @@
-import React from 'react';
-
 export const argTypes = {
   size: {
     description: 'Defines the size of the component',
     defaultValue: 'default',
-    name: (
-      <>
-        <h5 className="m-0 mb-xs">size</h5>
-      </>
-    ),
     table: {
       category: 'Layout',
       disable: false,
@@ -27,11 +20,6 @@ export const argTypes = {
   productName: {
     description: 'Project name (DFR, Ansera, MyEPO)',
     defaultValue: '',
-    name: (
-      <>
-        <h5 className="m-0 mb-xs">productName</h5>
-      </>
-    ),
     table: {
       category: 'Layout',
       disable: false,
@@ -49,11 +37,6 @@ export const argTypes = {
   leftLayout: {
     description: 'Left layout of the header',
     defaultValue: '',
-    name: (
-      <>
-        <h5 className="m-0 mb-xs">leftLayout</h5>
-      </>
-    ),
     table: {
       category: 'Layout',
       disable: false,
@@ -68,11 +51,6 @@ export const argTypes = {
   rightLayout: {
     description: 'Right layout of the header',
     defaultValue: '',
-    name: (
-      <>
-        <h5 className="m-0 mb-xs">rightLayout</h5>
-      </>
-    ),
     table: {
       category: 'Layout',
       disable: false,
@@ -87,11 +65,6 @@ export const argTypes = {
   leftLayoutClassname: {
     description: 'Classname of the left layout',
     defaultValue: '',
-    name: (
-      <>
-        <h5 className="m-0 mb-xs">leftLayoutClassname</h5>
-      </>
-    ),
     table: {
       category: 'Layout',
       disable: false,
@@ -109,11 +82,6 @@ export const argTypes = {
   rightLayoutClassname: {
     description: 'Classname of the right layout',
     defaultValue: '',
-    name: (
-      <>
-        <h5 className="m-0 mb-xs">rightLayoutClassname</h5>
-      </>
-    ),
     table: {
       category: 'Layout',
       disable: false,
@@ -131,11 +99,6 @@ export const argTypes = {
   zIndex: {
     description: 'zIndex of the header component',
     defaultValue: '',
-    name: (
-      <>
-        <h5 className="m-0 mb-xs">zIndex</h5>
-      </>
-    ),
     table: {
       category: 'Layout',
       disable: false,
@@ -153,11 +116,6 @@ export const argTypes = {
   productLogo: {
     description: 'Displays the logo',
     defaultValue: false,
-    name: (
-      <>
-        <h5 className="m-0 mb-xs">productLogo</h5>
-      </>
-    ),
     table: {
       category: 'Product Logo',
       disable: false,
@@ -175,11 +133,6 @@ export const argTypes = {
   tooltipProductLogo: {
     description: 'Product logo tooltip',
     defaultValue: '',
-    name: (
-      <>
-        <h5 className="m-0 mb-xs">tooltipProductLogo</h5>
-      </>
-    ),
     table: {
       category: 'Product Logo',
       disable: false,
@@ -197,11 +150,6 @@ export const argTypes = {
   productLogoClassname: {
     description: 'Classname of the product logo',
     defaultValue: '',
-    name: (
-      <>
-        <h5 className="m-0 mb-xs">productLogoClassname</h5>
-      </>
-    ),
     table: {
       category: 'Product Logo',
       disable: false,
@@ -219,11 +167,6 @@ export const argTypes = {
   productLogoContainer: {
     description: 'Render what icon is required (svg recommended)',
     defaultValue: '',
-    name: (
-      <>
-        <h5 className="m-0 mb-xs">productLogoContainer</h5>
-      </>
-    ),
     table: {
       category: 'Product Logo',
       disable: false,
@@ -239,11 +182,6 @@ export const argTypes = {
     description:
       'Shows product name as a tooltip when the viewport is less than value. The prop is correlated with the product name. See DFR usecase storybook.',
     defaultValue: 1280,
-    name: (
-      <>
-        <h5 className="m-0 mb-xs">showProductLogoTooltipWhenViewportWidthHas</h5>
-      </>
-    ),
     table: {
       category: 'Product Logo',
       disable: false,
@@ -261,11 +199,6 @@ export const argTypes = {
   toggleSidebar: {
     description: 'Enables the sidebar button icon',
     defaultValue: false,
-    name: (
-      <>
-        <h5 className="m-0 mb-xs">toggleSidebar</h5>
-      </>
-    ),
     table: {
       category: 'Sidebar',
       disable: false,
@@ -283,11 +216,6 @@ export const argTypes = {
   sidebarIconToggleClassName: {
     description: 'Classname of the sidebar toggle icon',
     defaultValue: '',
-    name: (
-      <>
-        <h5 className="m-0 mb-xs">sidebarIconToggleClassName</h5>
-      </>
-    ),
     table: {
       category: 'Sidebar',
       disable: false,
@@ -305,11 +233,6 @@ export const argTypes = {
   sidebarIsOpen: {
     description: 'Sidebar default state. May be open by default (e.g. page is loaded)',
     defaultValue: false,
-    name: (
-      <>
-        <h5 className="m-0 mb-xs">sidebarIsOpen</h5>
-      </>
-    ),
     table: {
       category: 'Sidebar',
       disable: false,
@@ -327,11 +250,6 @@ export const argTypes = {
   sidebarButton: {
     description: 'Sidebar button config with tooltip and icon for open/close states',
     defaultValue: undefined,
-    name: (
-      <>
-        <h5 className="m-0 mb-xs">sidebarButton</h5>
-      </>
-    ),
     table: {
       category: 'Sidebar',
       disable: false,
@@ -367,11 +285,6 @@ export const argTypes = {
   utilitiesContainerClassName: {
     description: 'Classname of the utility buttons container',
     defaultValue: '',
-    name: (
-      <>
-        <h5 className="m-0 mb-xs">utilitiesContainerClassName</h5>
-      </>
-    ),
     table: {
       category: 'Utilities',
       disable: false,
@@ -389,11 +302,6 @@ export const argTypes = {
   extraUtilityActions: {
     description: 'Extra utilities buttons (added on the left of default buttons)',
     defaultValue: [],
-    name: (
-      <>
-        <h5 className="m-0 mb-xs">extraUtilityActions</h5>
-      </>
-    ),
     table: {
       category: 'Utilities',
       disable: false,
@@ -412,11 +320,6 @@ export const argTypes = {
     description:
       'Props of utilities buttons and side canvas. Keys: help, 2ndWindow, settings, appSwitcher. Each key has buttonProps and sideCanvasProps.',
     defaultValue: undefined,
-    name: (
-      <>
-        <h5 className="m-0 mb-xs">utilityConfigProps</h5>
-      </>
-    ),
     table: {
       category: 'Utilities',
       disable: false,
@@ -439,6 +342,44 @@ export const argTypes = {
       type: {
         summary: '(canvas: ActiveSideCanvas) => void',
       },
+    },
+  },
+  buttonRefMap: {
+    description:
+      'Mapping of ActiveSideCanvas types to their corresponding button refs. Used to include utility button refs in focus lock for proper focus management.',
+    defaultValue: undefined,
+    table: {
+      category: 'Layout',
+      disable: false,
+      type: {
+        summary: 'Record<ActiveSideCanvas, React.RefObject<HTMLElement> | undefined>',
+      },
+      defaultValue: {
+        summary: 'undefined',
+      },
+    },
+    type: {
+      required: false,
+    },
+    control: {
+      type: 'object',
+    },
+  },
+  sideCanvasProps: {
+    description: 'Props forwarded to the internal SideCanvas instance.',
+    defaultValue: undefined,
+    table: {
+      category: 'SideCanvas',
+      disable: false,
+      type: {
+        summary: 'Partial<ISideCanvasProps>',
+      },
+      defaultValue: {
+        summary: 'undefined',
+      },
+    },
+    control: {
+      type: 'object',
     },
   },
   story: {

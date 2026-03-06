@@ -22,6 +22,7 @@ export const AssetOption = ({
 
   const optionInfo = assetDefaultVariables[assetGroupVars][assetVar];
   const dropdownControl = assetsNeutralVariablesTypes[assetGroupVars].vars.length;
+  const isCustom = !assetsNeutralVariablesTypes[assetGroupVars].vars.some((asset) => asset.id === optionInfo.id);
 
   const getValueOptionFromState = () => {
     const _baseValue = assetOptions[assetVar];
@@ -38,14 +39,11 @@ export const AssetOption = ({
 
   useEffect(() => {
     console.log(assetVar);
-    if (optionInfo.id == optionInfo.label) {
-      //assetOptions[assetVar]) { //optionInfo.label) {
+    if (optionInfo.id == optionInfo.label && isCustom) {
       setRadioValue('1');
-      //setInputValue(assetDefaultVariables[assetGroupVars][assetVar].id)
       setInputValue(assetOptions[assetVar]);
       console.log('Input Value :: 1 :: ', assetOptions[assetVar]);
     } else {
-      //setValueOptions([assetDefaultVariables[assetGroupVars][assetVar]])
       setValueOptions(getValueOptionFromState());
       console.log('DD Value :: 0 :: ', getValueOptionFromState());
     }
@@ -65,7 +63,6 @@ export const AssetOption = ({
   };
   const handleReset = (e) => {
     if (optionInfo.id == optionInfo.label) {
-      //assetOptions[assetVar]) { //optionInfo.label) {
       setRadioValue('1');
       setInputValue(assetDefaultVariables[assetGroupVars][assetVar].id);
       selectCallback && selectCallback(assetDefaultVariables[assetGroupVars][assetVar], assetVar);
@@ -120,6 +117,7 @@ export const AssetOption = ({
           className=""
           startEnhancer={<MIcon icon="undo" size="small" />}
           onClick={handleReset}
+          title="reset"
         />
       </div>
       {}

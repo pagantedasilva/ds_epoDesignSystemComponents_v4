@@ -1,6 +1,6 @@
 import React, { ReactNode } from 'react';
 import { useStyletron } from 'styletron-react';
-import { MIcon } from '../../Icon';
+import { MIcon, isDSIcon } from '../../Icon';
 import {
   menuItemRootStyles as menuItemRootStylesCss,
   menuItemContentStyles as menuItemContentStylesCss,
@@ -9,7 +9,6 @@ import {
 } from '../styles';
 import { RootMenuContext } from '../';
 import { IStylesOverrides, SeparatorOptions } from '../types';
-import { isDSIcon } from '../../Icon';
 
 export const MenuItem = (props: any) => {
   const [css] = useStyletron();
@@ -19,7 +18,7 @@ export const MenuItem = (props: any) => {
   const { menuItemRootStyles, menuItemContentStyles, menuItemLabelStyles } = itemStylesOverrides;
 
   const rootMenuContext = React.useContext(RootMenuContext);
-  const { stylesOverrides } = rootMenuContext;
+  const { stylesOverrides, isMenuOpen } = rootMenuContext;
   const {
     menuItemRootStyles: globalItemRootStylesOverrides = {},
     menuItemContentStyles: globalItemContentStylesOverrides = {},
@@ -54,10 +53,15 @@ export const MenuItem = (props: any) => {
   };
 
   return (
-    <div className={css(menuItemRootStylesCss(disabled, globalItemRootStylesOverrides, menuItemRootStyles, item))}>
+    <div
+      className={css(
+        menuItemRootStylesCss(disabled, globalItemRootStylesOverrides, menuItemRootStyles, item, isMenuOpen)
+      )}
+    >
       <div className={css(menuItemContentStylesCss(globalItemContentStylesOverrides, menuItemContentStyles))}>
         {renderIcon(icon)}
         <div
+          role="toolbar"
           ref={inputContainerRef}
           className={css(menuItemLabelStylesCss(size, globalItemLabelStylesOverrides, menuItemLabelStyles))}
           onFocus={(e) => {

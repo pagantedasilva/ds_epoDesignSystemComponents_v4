@@ -1,7 +1,6 @@
 import React, { useEffect, useRef } from 'react';
 import { getStorybookBaseTableConfig } from '../../../Utilities/types/SharedProps';
 import { ProgressBar, IPropTypes } from './ProgressBarDoc';
-import { relative } from 'path';
 
 export default {
   title: 'Information/ProgressBar/Theme and layout/Custom Label',

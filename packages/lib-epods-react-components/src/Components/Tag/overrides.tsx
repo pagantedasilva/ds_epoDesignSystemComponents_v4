@@ -16,7 +16,13 @@ import meta from '../../meta-data.json';
 import { MIcon } from '../Icon';
 import { TagOverrides } from 'baseui/tag';
 
-export const overrides = (props: IDummyProps, size: keyof typeof TSize, dataProps, dataAria): TagOverrides => {
+export const overrides = (
+  props: IDummyProps,
+  size: keyof typeof TSize,
+  onActionKeyDown,
+  dataProps,
+  dataAria
+): TagOverrides => {
   const tagSize = ['mini', 'compact'].includes(size) ? 'compact' : 'default';
 
   const isOverline = props.theme.includes('outline');
@@ -62,6 +68,9 @@ export const overrides = (props: IDummyProps, size: keyof typeof TSize, dataProp
             aria-label="Remove"
             disabled={props.disabled}
             tabIndex={0}
+            onKeyDown={(e) => {
+              onActionKeyDown && onActionKeyDown(e);
+            }}
             onClick={(e) => {
               e.stopPropagation();
               props.onActionClick && props.onActionClick(e);

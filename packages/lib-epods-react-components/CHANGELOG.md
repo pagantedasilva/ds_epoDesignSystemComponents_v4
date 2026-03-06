@@ -4,7 +4,7 @@ Enforced usage of version-specific aliases for `@epo/epods-react-components` to 
 All consumers `@epo/epods-react-components` starting from version 4 must install the package using an alias that targets the appropriate major version:
 
 ```
-  npm install @epo/epods-react-components@npm:@epo/epods-react-components-v4@^4.7.0
+  npm install @epo/epods-react-components@npm:@epo/epods-react-components-v4@^4.8.0
 ```
 
 Please update your package.json accordingly.
@@ -12,6 +12,56 @@ Please update your package.json accordingly.
 > ⚠️ **IMPORTANT!**
 > Omitting the alias may result in incorrect version resolution or package unavailability due to GAR cleanup routines.
 
+## 4.8.0 (2026-03-05)
+
+### Feat
+
+- **Aside** ([#496](https://git.epo.org/design-system/ds_epoDesignSystemComponents_v4/pull/496)):
+  - improved orientation support. By using `orientation : "left" | "right"`, now you can:
+    - place the component to the right
+    - use both left and right sidebar layouts on the same page
+  - enhanced controlled mode support:
+    - added `expanded` prop to control open/closed state for the existing uncontrolled `defaultIsExpanded`
+    - added `pinned` prop to control the pinned state for the existing uncontrolled `pinMode`
+    - added `sizeIndex` prop to control the active size index for the existing uncontrolled `defaultSizeIndex`
+  - added `maximumOverlayWidth` prop that defines the overlay's maximum resizable width
+  - added resize callbacks `onDragging` and `onKeyDownResize`
+  - **breaking changes**: updated signatures to improve maintainability:
+    - updated to `onClose({ event, isOpen })` instead of `onClose({ isOpen: boolean & event })`
+    - updated to `onPinModeChanged({ event, isPinned })` instead of `onPinModeChanged(event, isPinned)`
+    - updated to `onSizeChanged({ event, selectedIndex })` instead of `onSizeChanged(event, selectedIndex)`
+
+- **FloatingUI** ([#536](https://git.epo.org/design-system/ds_epoDesignSystemComponents_v4/pull/536), [original DS v3 PR](https://git.epo.org/design-system/ds_epoDesignSystemComponents/pull/196)):
+  - enhanced the control over the component to prevent the styles from breaking in the MFE applications:
+    - added a possibility to override `root` for `FloatingPortal` component via `portalRoot` prop
+    - added a container wrapper `ulListWrapperStyles` to the list items and style overrides for it
+  - updated overrides syntax for style overrides
+  - re-exported popular types from the `index.ts`
+
+- **HeaderNeutral**: added `sideCanvasProps` to enable managing drawer focus lock ([#588](https://git.epo.org/design-system/ds_epoDesignSystemComponents_v4/pull/588))
+- **Tag**: added `onActionKeyDown` prop to handle keydown event on the action button tag ([#528](https://git.epo.org/design-system/ds_epoDesignSystemComponents_v4/pull/528))
+
+### Bug fixes
+
+- **DossierInput**: deprecated `DossierInput` component in favour of `FileNumberInput` as its substitute ([#584](https://git.epo.org/design-system/ds_epoDesignSystemComponents_v4/pull/584))
+- **SideCanvas**: added ability to lock focus ([#498](https://git.epo.org/design-system/ds_epoDesignSystemComponents_v4/pull/498))
+- **Datepicker**: fixed an issue when date picker didn't open after selecting an icon by extending `onClick` focus and adding `clickableIcon` prop whole input ([#561)](https://git.epo.org/design-system/ds_epoDesignSystemComponents_v4/pull/561))
+- **DropdownButton**: added optional `separator` prop to the `item` type to prevent errors when rendering a separator between the items ([#573](https://git.epo.org/design-system/ds_epoDesignSystemComponents_v4/pull/573), [original DS v3 PR](https://git.epo.org/design-system/ds_epoDesignSystemComponents/pull/203/files))
+- **Link**: fixed global styles issue for the link icon ([#585](https://git.epo.org/design-system/ds_epoDesignSystemComponents_v4/pull/585))
+- **Checkbox**: fixed the padding of the label when it's placed to the left of the checkbox ([#569](https://git.epo.org/design-system/ds_epoDesignSystemComponents_v4/pull/569))
+
+### Documentation
+
+- **Drafter product patterns** (Storybook): updated the **Insert Clause Pattern** story:
+  - added labels and attributes to buttons and icons to ensure compliance with accessibility guidelines and proper announcements for screen reader users
+  - disabled keyboard navigation using `Tab` key in card list focus group. Navigation is now restricted to the arrow keys only, consistent with the list behaviour
+- **Card** (Storybook): updated the **Patterns/Insert Card** story:
+  - added labels and attributes to buttons and icons
+  - changed card header to h3
+  - added tooltips to buttons
+- **Utilities** (Storybook): updated the **Example** story with additional columns type, group and status
+- **Layout** (Storybook): cleaned up the **Examples** sub-stories and added **Columns** stories with different use cases
+  
 ---
 
 ## 4.7.0 (2026-02-04)
@@ -22,12 +72,12 @@ Please update your package.json accordingly.
   - added new utility stylesheets (available also from main utility stylesheet): a11y, z-index, interactions (cursor, zoom and user-selecting)
   - updated shadow utility with DS elevations
 - **HeaderNeutral** ([#483](https://git.epo.org/design-system/ds_epoDesignSystemComponents_v4/pull/483)):
-   - added divider between sidebar button and app logo
-   - changed icon wrapper size of app logo
+  - added divider between sidebar button and app logo
+  - changed icon wrapper size of app logo
 - **FileUpload** ([#540](https://git.epo.org/design-system/ds_epoDesignSystemComponents_v4/pull/540)):
-   - removed icon
-   - updated variants
-   - added corporate template
+  - removed icon
+  - updated variants
+  - added corporate template
 - **Header**: deprecated the legacy component ([#534](https://git.epo.org/design-system/ds_epoDesignSystemComponents_v4/pull/534))
 
 ### Bug fixes
@@ -36,23 +86,23 @@ Please update your package.json accordingly.
   - updated default shortcut to **Shift+F9** to open/close keyboard shortcut drawer
   - fixed issue with updating state for keys saved in `localStorage`
 - **Grid** ([#478](https://git.epo.org/design-system/ds_epoDesignSystemComponents_v4/pull/478)):
-   - updated `.container` margin for the corresponding responsive breakpoints
-   - adjusted column gutter for different types of columns and set it to 24 px for all
-   - cleaned up unused CSS variables 
+  - updated `.container` margin for the corresponding responsive breakpoints
+  - adjusted column gutter for different types of columns and set it to 24 px for all
+  - cleaned up unused CSS variables
 - **Breadcrumbs**: added custom navigation handler to support navigation links and perform smooth router navigation ([#520](https://git.epo.org/design-system/ds_epoDesignSystemComponents_v4/pull/520))
 - **Slider** ([#518](https://git.epo.org/design-system/ds_epoDesignSystemComponents_v4/pull/518)):
   - added support for **Home** and **End** keys
   - addressed accessibility issues:
-     - updated styles and behaviour in disabled mode
-     - removed default `aria-label` values
-     - updated interactive area size
+    - updated styles and behaviour in disabled mode
+    - removed default `aria-label` values
+    - updated interactive area size
 - **SplitButton**: fixed the overrides in `actionButtonProps` affecting text alignment, long-text behaviour and icon spacing ([#485](https://git.epo.org/design-system/ds_epoDesignSystemComponents_v4/pull/485), v3 PR [#150](https://git.epo.org/design-system/ds_epoDesignSystemComponents/pull/150))
 - **ApplicationNumber** ([#500](https://git.epo.org/design-system/ds_epoDesignSystemComponents_v4/pull/500)):
-   - added border radius when no language is selected
-   - fixed z-index on tooltip
+  - added border radius when no language is selected
+  - fixed z-index on tooltip
 - **TreeView** ([#506](https://git.epo.org/design-system/ds_epoDesignSystemComponents_v4/pull/506)):
-   - removed different colour for selected parent node
-   - standardised the colour for parent and child node
+  - removed different colour for selected parent node
+  - standardised the colour for parent and child node
 
 ### Documentation
 

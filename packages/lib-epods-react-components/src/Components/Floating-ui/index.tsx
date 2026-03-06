@@ -4,6 +4,7 @@ import { SingleLevelMenuItem } from './viewSingleLevelMenuItem';
 import { MenuSeparator } from './Components/viewMenuElements';
 import { contextMenuRootStyle } from './styles';
 import { useStyletron } from 'styletron-react';
+
 import {
   IMenuItem,
   IRootMenuContext,
@@ -12,6 +13,15 @@ import {
   TContextMenuProps,
   TRecursiveSubMenuProps,
   IMenuItemBase,
+} from './types';
+
+export type {
+  MultiLabel,
+  IMenuItem,
+  IMenuItemBase,
+  TItemLabel,
+  MultiLevelMenuItemProps,
+  SeparatorOptions,
 } from './types';
 
 export const RootMenuContext = React.createContext<IRootMenuContext>({
@@ -33,6 +43,7 @@ export const FloatingDropdownMenu = (props: TDropdownMenuProps) => {
     onRefsReady,
     renderInPortal = true,
     buttonComponentStyles,
+    portalRoot,
   } = props;
 
   const [isMenuOpen, setIsMenuOpen] = React.useState(false);
@@ -61,12 +72,19 @@ export const FloatingDropdownMenu = (props: TDropdownMenuProps) => {
 
   return (
     <RootMenuContext.Provider value={contextValue}>
-      <MultiLevelMenuItem item={rootItem} renderInPortal={renderInPortal} ref={wrapperRef} onRefsReady={onRefsReady}>
+      <MultiLevelMenuItem
+        item={rootItem}
+        renderInPortal={renderInPortal}
+        ref={wrapperRef}
+        onRefsReady={onRefsReady}
+        portalRoot={portalRoot}
+      >
         <RecursiveSubMenu
           items={items}
           onClick={onClick}
           renderInPortal={renderInPortal}
           floatingOverrides={floatingOverrides}
+          portalRoot={portalRoot}
         />
       </MultiLevelMenuItem>
     </RootMenuContext.Provider>
@@ -84,6 +102,7 @@ export const FloatingContextMenu = (props: TContextMenuProps) => {
     onRefsReady,
     stylesOverrides,
     renderInPortal = true,
+    portalRoot,
   } = props;
   const [css] = useStyletron();
 
@@ -103,6 +122,7 @@ export const FloatingContextMenu = (props: TContextMenuProps) => {
   return (
     <RootMenuContext.Provider value={contextValue}>
       <div
+        role="toolbar"
         ref={menuProps.ref}
         className={css(contextMenuRootStyle(menuProps))}
         onKeyDown={(e) => e.key === 'Tab' && e.shiftKey && closeContextMenu()}
@@ -112,12 +132,14 @@ export const FloatingContextMenu = (props: TContextMenuProps) => {
           closeContextMenu={closeContextMenu}
           renderInPortal={renderInPortal}
           onRefsReady={onRefsReady}
+          portalRoot={portalRoot}
         >
           <RecursiveSubMenu
             items={items}
             onClick={onClick}
             renderInPortal={renderInPortal}
             floatingOverrides={floatingOverrides}
+            portalRoot={portalRoot}
           />
         </MultiLevelMenuItem>
       </div>
@@ -126,7 +148,16 @@ export const FloatingContextMenu = (props: TContextMenuProps) => {
 };
 
 export const FloatingListMenu = (props: TListProps) => {
-  const { items, onClick, callToClose, floatingOverrides, stylesOverrides, buttonComponentStyles, onRefsReady } = props;
+  const {
+    items,
+    onClick,
+    callToClose,
+    floatingOverrides,
+    stylesOverrides,
+    buttonComponentStyles,
+    onRefsReady,
+    portalRoot,
+  } = props;
 
   const contextValue = React.useMemo(
     () => ({
@@ -147,25 +178,31 @@ export const FloatingListMenu = (props: TListProps) => {
 
   return (
     <RootMenuContext.Provider value={contextValue}>
-      <MultiLevelMenuItem item={rootItem} onRefsReady={onRefsReady} renderInPortal>
-        <RecursiveSubMenu items={items} onClick={onClick} floatingOverrides={floatingOverrides} renderInPortal />
+      <MultiLevelMenuItem item={rootItem} onRefsReady={onRefsReady} renderInPortal portalRoot={portalRoot}>
+        <RecursiveSubMenu
+          items={items}
+          onClick={onClick}
+          floatingOverrides={floatingOverrides}
+          renderInPortal
+          portalRoot={portalRoot}
+        />
       </MultiLevelMenuItem>
     </RootMenuContext.Provider>
   );
 };
 
 export const RecursiveSubMenu = (props: TRecursiveSubMenuProps) => {
-  const { items, onClick, renderInPortal, floatingOverrides } = props;
+  const { items, onClick, renderInPortal, floatingOverrides, portalRoot } = props;
 
   return (
     <>
       {items.map((item, index) => {
-        const key = `${String((item as IMenuItemBase).label)}-${index}`;
+        const key = `${String((item as IMenuItemBase).label as string)}-${index}`;
 
         if ('separator' in item) {
           return (
             <MenuSeparator
-              key={`separator-${index}`}
+              key={`separator-${key}`}
               itemStylesOverrides={item.itemStylesOverrides}
               separator={item.separator}
             />
@@ -173,19 +210,25 @@ export const RecursiveSubMenu = (props: TRecursiveSubMenuProps) => {
         }
         if (item.subList) {
           return (
-            <MultiLevelMenuItem key={`submenu-${key}`} item={item} renderInPortal={renderInPortal}>
+            <MultiLevelMenuItem
+              key={`submenu-${key}`}
+              item={item}
+              renderInPortal={renderInPortal}
+              portalRoot={portalRoot}
+            >
               <RecursiveSubMenu
                 items={item.subList}
                 onClick={onClick}
                 renderInPortal={renderInPortal}
                 floatingOverrides={floatingOverrides}
+                portalRoot={portalRoot}
               />
             </MultiLevelMenuItem>
           );
         } else {
           return (
             <SingleLevelMenuItem
-              key={`item-${index}`}
+              key={`item-${key}`}
               item={item}
               onClick={onClick as any}
               renderInPortal={renderInPortal}

@@ -5,14 +5,20 @@ import { MIcon } from '../../Icon';
 export const PopoverListItem = (props: any) => {
   const [css] = useStyletron();
 
-  const {
-    label,
-    icon,
-    disabled,
-    isNested,
-    size = 'default',
-    // ...rest
-  } = props;
+  const { label, icon, disabled, isNested, size = 'default' } = props;
+
+  const getFontSize = (size: string) => {
+    switch (size) {
+      case 'compact':
+        return 'var(--epods--dropdown-compact-font-size)';
+      case 'large':
+        return 'var(--epods--dropdown-large-font-size)';
+      case 'mini':
+        return 'var(--epods--dropdown-mini-font-size)';
+      default:
+        return 'var(--epods--dropdown-default-font-size)';
+    }
+  };
 
   return (
     <div
@@ -32,7 +38,6 @@ export const PopoverListItem = (props: any) => {
         cursor: disabled ? 'default' : 'pointer',
         ':hover': {
           backgroundColor: disabled ? undefined : 'var(--epods--color-bg-visited)',
-          // border: disabled ? undefined : 'var(--epods--list-item-hover-border)',
         },
         ':disabled, [aria-disabled="true"]': {
           backgroundColor: 'transparent !important',
@@ -52,14 +57,7 @@ export const PopoverListItem = (props: any) => {
           className={css({
             fontFamily: 'var(--epods--font-base)',
             fontWeight: '100',
-            fontSize:
-              size === 'compact'
-                ? 'var(--epods--dropdown-compact-font-size)'
-                : size === 'large'
-                  ? 'var(--epods--dropdown-large-font-size)'
-                  : size === 'mini'
-                    ? 'var(--epods--dropdown-mini-font-size)'
-                    : 'var(--epods--dropdown-default-font-size)',
+            fontSize: getFontSize(size),
           })}
         >
           {label}

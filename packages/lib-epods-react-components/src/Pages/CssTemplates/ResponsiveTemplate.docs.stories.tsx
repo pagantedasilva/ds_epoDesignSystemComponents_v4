@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { ResponsiveLayout, ResponsiveLayoutProps } from './ResponsiveLayout/index';
+import { ResponsiveLayout } from './ResponsiveLayout/index';
 import { Button } from '../../Components/Button';
 import { Link } from '../../Components/Link';
 

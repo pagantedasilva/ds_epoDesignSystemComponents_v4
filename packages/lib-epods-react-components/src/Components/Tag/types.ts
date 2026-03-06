@@ -33,8 +33,9 @@ export interface ISharedOwnProps {
   actionActiveColor?: string;
   className?: string;
 }
-
-type ISharedExternalProps = Omit<TagProps, 'color' | 'size'>; // External libraries props shared between smart and dummy
+// Omiting "onActionKeyDown" from baseUI types as we are using custom AcrionButton with "component" overrides and it has another type.
+// We want to use "onKeydown" type from button also here which is "React.KeyboardEventHandler<HTMLButtonElement>".
+type ISharedExternalProps = Omit<TagProps, 'color' | 'size' | 'onActionKeyDown'>; // External libraries props shared between smart and dummy
 
 type ISharedProps = ISharedOwnProps &
   BaseCustomProps &
@@ -49,7 +50,7 @@ export type ISmartProps = ISharedExternalProps & ISmartCustomProps;
 export type ISmartCustomProps = ISmartOwnProps & ISharedProps;
 
 // Props to pass and be only used by smart component
-export interface ISmartOwnProps {
+export type ISmartOwnProps = {
   /**
    * Defines the variant of the component
    */
@@ -58,7 +59,8 @@ export interface ISmartOwnProps {
    * Sizes of the tag - exposed to the client
    */
   size?: keyof typeof TSize;
-}
+  //Including our custom "onActionKeyDown" type  also from ISmartOwnProps
+} & IHandlers;
 
 export type ISmartState = ISmartOwnState & ISmartOwnStateToDummyProps;
 
@@ -92,4 +94,7 @@ export interface IDummyOwnProps {
  * Types for event handlings
  * ---------------------------------
  */
-export interface IHandlers {}
+export interface IHandlers {
+  //to support keyboard event on Tag  Action Button.
+  onActionKeyDown?: React.KeyboardEventHandler<HTMLButtonElement>;
+}

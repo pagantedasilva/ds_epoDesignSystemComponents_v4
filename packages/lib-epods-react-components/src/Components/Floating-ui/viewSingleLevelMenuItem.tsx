@@ -26,8 +26,22 @@ const MenuItemWrapper = ({
   const { stylesOverrides } = rootMenuContext;
   const { itemWrapperStyles: globalItemWrapperStyles } = stylesOverrides ?? {};
 
+  const getListItemLabel = () => {
+    let newLabel: string | null;
+
+    if (disabled) {
+      newLabel = null;
+    } else if (typeof label === 'string') {
+      newLabel = label;
+    } else {
+      newLabel = null;
+    }
+
+    return newLabel;
+  };
+
   const menu = React.useContext(MenuContext);
-  const listItem = useListItem({ label: disabled ? null : label?.toString() });
+  const listItem = useListItem({ label: getListItemLabel() });
   const tree = useFloatingTree();
   const isActive = listItem.index === menu.activeIndex;
 
@@ -115,7 +129,7 @@ export const SingleLevelMenuItem = React.forwardRef<
 >(({ item, renderInPortal, floatingOverrides, ...props }, forwardedRef) => {
   const [css] = useStyletron();
   const { label } = item as IMenuItemBase;
-  const { stylesOverrides } = React.useContext(RootMenuContext);
+  const { stylesOverrides, isMenuOpen } = React.useContext(RootMenuContext);
   const multiLabelRef = React.useRef<HTMLDivElement | null>(null);
   const { setActiveIndex, activeIndex, elements } = React.useContext(MenuContext);
 
@@ -147,8 +161,10 @@ export const SingleLevelMenuItem = React.forwardRef<
   };
 
   const handleKeyboardFocus = (e: React.KeyboardEvent<HTMLDivElement>) => {
+    const currentIndex = activeIndex ?? 0;
+
     if (e.key === 'ArrowDown') {
-      const nextIndex = findNextValidIndex(activeIndex! + 1, elements, 'down', multiLabelRef);
+      const nextIndex = findNextValidIndex(currentIndex + 1, elements, 'down', multiLabelRef);
       if (nextIndex !== null) {
         e.stopPropagation();
         setActiveIndex(nextIndex);
@@ -156,7 +172,7 @@ export const SingleLevelMenuItem = React.forwardRef<
     }
 
     if (e.key === 'ArrowUp') {
-      const startIndex = activeIndex! - 1 < 0 ? elements.length - 1 : activeIndex! - 1;
+      const startIndex = currentIndex - 1 < 0 ? elements.length - 1 : currentIndex - 1;
       const nextIndex = findNextValidIndex(startIndex, elements, 'up', multiLabelRef);
       if (nextIndex !== null) {
         e.stopPropagation();
@@ -165,22 +181,25 @@ export const SingleLevelMenuItem = React.forwardRef<
     }
 
     if (e.key === 'ArrowRight') {
-      if (!multiLabelRef.current?.contains(elements[activeIndex! + 1])) return;
+      if (!multiLabelRef.current?.contains(elements[currentIndex + 1])) return;
       e.stopPropagation();
-      setActiveIndex((prev) => prev! + 1);
+      setActiveIndex((prev) => (prev ?? 0) + 1);
     }
 
     if (e.key === 'ArrowLeft') {
-      if (!multiLabelRef.current?.contains(elements[activeIndex! - 1])) return;
+      if (!multiLabelRef.current?.contains(elements[currentIndex - 1])) return;
       e.stopPropagation();
-      setActiveIndex((prev) => (prev !== 0 ? prev! - 1 : 0));
+      setActiveIndex((prev) => (prev !== 0 ? (prev ?? 0) - 1 : 0));
     }
   };
 
   if (label && typeof label === 'object' && 'items' in label) {
     return (
       <div
-        className={css(complexItemWrapperStyles(stylesOverrides?.itemWrapperStyles, label?.wrapperStyles, item))}
+        role="toolbar"
+        className={css(
+          complexItemWrapperStyles(stylesOverrides?.itemWrapperStyles, label?.wrapperStyles, item, isMenuOpen)
+        )}
         ref={multiLabelRef}
         onKeyDown={(e) => {
           if (label?.onKeyDown) {

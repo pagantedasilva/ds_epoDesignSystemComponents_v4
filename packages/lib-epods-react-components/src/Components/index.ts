@@ -34,7 +34,6 @@ export { Accordion } from './Accordion';
 export { ApplicationNumber } from './Application-number';
 export { AppSwitcher } from './AppSwitcher';
 export * from './AppSwitcherWrapper';
-export { DossierInput } from './Dossier-input';
 export { Avatar } from './Avatar';
 export { Badge } from './Badge';
 export { Card } from './Card';

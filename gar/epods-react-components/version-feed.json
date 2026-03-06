@@ -4,16 +4,7 @@
   "lastUpdated": "2026-02-10T09:25:22.657Z",
   "zones": {
     "green": {
-      "versions": [
-        "4.7.0",
-        "4.6.0",
-        "4.5.0",
-        "4.4.0",
-        "4.3.0",
-        "4.2.0",
-        "4.1.0",
-        "4.0.0"
-      ],
+      "versions": ["4.7.0", "4.6.0", "4.5.0", "4.4.0", "4.3.0", "4.2.0", "4.1.0", "4.0.0"],
       "support": "full",
       "deprecationWarning": false
     },
@@ -35,9 +26,7 @@
       "zone": "green",
       "publishedAt": "2026-02-04",
       "slaEnd": "2027-05-31",
-      "tags": [
-        "latest"
-      ],
+      "tags": ["latest"],
       "deprecated": false
     },
     {

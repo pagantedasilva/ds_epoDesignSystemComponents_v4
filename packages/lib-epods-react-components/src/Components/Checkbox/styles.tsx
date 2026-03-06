@@ -192,11 +192,12 @@ export const CheckboxRoot = (props: any, isfocused: boolean) => {
 };
 
 export const CheckboxLabel = ($disabled: boolean, props: IDummyProps) => {
-  const { size = 'default', textDisplayMode = 'truncated' } = props;
+  const { size = 'default', textDisplayMode = 'truncated', labelPlacement = 'right' } = props;
   const isTruncated = textDisplayMode === 'truncated';
 
   return {
-    paddingLeft: props.children ? 'var(--epods--checkbox-label-padding-left)' : '0',
+    paddingLeft: props.children && labelPlacement === 'right' ? 'var(--epods--checkbox-label-padding-left)' : '0',
+    paddingRight: props.children && labelPlacement === 'left' ? 'var(--epods--checkbox-label-padding-right)' : '0',
     marginRight: 'var(--epods--checkbox-label-margin-right)',
     alignItems: 'center',
     overflow: isTruncated ? 'hidden' : 'visible',

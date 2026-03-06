@@ -8,34 +8,27 @@ import { Panel } from '../../Components/Panel';
 import { RadioGroup } from '../../Components/Radio-group';
 import { Label } from '../../Components/Typography';
 import { assetsNeutralVariablesTypes, capitalizeFirstLetter } from './theme.designer.utils';
+import { notificationVariables } from './css-variables/components/notification';
+import { buildVariableDropdownOptions } from './utils';
+import { type CategoryMap } from './types';
 
-export const notificationDefaultVariables = {
-  spacing: {
-    '--epods--notification-body-padding-topBottom': { label: 'space-inset-s2', id: 'var(--epods--space-inset-s2)' },
-    '--epods--notification-body-padding-right': { label: 'space-inset-s2', id: 'var(--epods--space-inset-s2)' },
-    '--epods--notification-body-padding-left': { label: '16px', id: '16px' },
-    '--epods--notification-action-margin-top': { label: 'space-inset-s2', id: 'var(--epods--space-inset-s2)' },
-    '--epods--notification-action-margin-between': { label: 'space-inset-s', id: 'var(--epods--space-inset-s)' },
-  },
-  borders: {
-    '--epods--notification-border-width-top': { label: '1px', id: '1px' },
-    '--epods--notification-border-width-right': { label: '1px', id: '1px' },
-    '--epods--notification-border-width-bottom': { label: '1px', id: '1px' },
-    '--epods--notification-border-width-left': { label: '1px', id: '1px' },
-  },
+const CATEGORY_MAP: CategoryMap = {
+  // Single string → partial match (key includes this word)
+  borders: 'border',
+
+  // Array: exact prefix match (key starts with one of these)
+  spacing: [
+    '--epods--notification-body-padding-topBottom',
+    '--epods--notification-body-padding-right',
+    '--epods--notification-body-padding-left',
+    '--epods--notification-action-margin-top',
+    '--epods--notification-action-margin-between',
+  ],
+  sizing: ['--epods--feedback-height'],
+  others: ['--epods--feedback-align-items', '--epods--feedback-title-diaplay-mode'],
 };
 
-export const _notificationVariablesState = {
-  '--epods--notification-body-padding-topBottom': 'var(--epods--space-inset-s2)',
-  '--epods--notification-body-padding-right': 'var(--epods--space-inset-s2)',
-  '--epods--notification-body-padding-left': '16px',
-  '--epods--notification-action-margin-top': 'var(--epods--space-inset-s2)',
-  '--epods--notification-action-margin-between': 'var(--epods--space-inset-s)',
-  '--epods--notification-border-width-top': '1px',
-  '--epods--notification-border-width-right': '1px',
-  '--epods--notification-border-width-bottom': '1px',
-  '--epods--notification-border-width-left': '1px',
-};
+export const notificationDefaultVariables = buildVariableDropdownOptions(notificationVariables, CATEGORY_MAP);
 
 const AssetOption = ({ assetGroupVars, assetVar, selectCallback, buttonOptions, sizeOptions }) => {
   const [radioValue, setRadioValue] = useState('0');
@@ -133,6 +126,7 @@ const AssetOption = ({ assetGroupVars, assetVar, selectCallback, buttonOptions, 
           className=""
           startEnhancer={<MIcon icon="undo" size="small" />}
           onClick={handleReset}
+          title="Reset"
         />
       </div>
       {}
@@ -174,12 +168,12 @@ ${_val}: ${notificationOptions[_val]};`;
   });
   _returnString;
   return `
-.custom-theme [data-epo='epo-notification-30x'],
-.custom-theme ::part(epo-notification-30x) { ${_returnString}
+.custom-theme [data-epo='epo-notification-40x'],
+.custom-theme ::part(epo-notification-40x) { ${_returnString}
 }
 @media screen and (min-width: 1600px) {
-.custom-theme [data-epo='epo-notification-30x'],
-.custom-theme ::part(epo-notification-30x) { ${_returnString}
+.custom-theme [data-epo='epo-notification-40x'],
+.custom-theme ::part(epo-notification-40x) { ${_returnString}
 }
 }`;
 };

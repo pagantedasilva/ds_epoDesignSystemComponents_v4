@@ -40,6 +40,7 @@ export const argTypes = {
         summary: false,
       },
     },
+    defaultValue: false,
     type: 'boolean',
   },
   error: {
@@ -56,6 +57,7 @@ export const argTypes = {
         type: 'boolean',
       },
     },
+    defaultValue: false,
     type: 'boolean',
   },
   disabled: {
@@ -72,6 +74,7 @@ export const argTypes = {
         type: 'boolean',
       },
     },
+    defaultValue: false,
     type: 'boolean',
   },
   readOnly: {
@@ -88,6 +91,7 @@ export const argTypes = {
         type: 'boolean',
       },
     },
+    defaultValue: false,
     type: 'boolean',
   },
   positive: {
@@ -104,6 +108,7 @@ export const argTypes = {
         type: 'boolean',
       },
     },
+    defaultValue: false,
     type: 'boolean',
   },
   password: {
@@ -117,6 +122,7 @@ export const argTypes = {
         summary: false,
       },
     },
+    defaultValue: false,
     type: 'boolean',
   },
   size: {
@@ -131,6 +137,7 @@ export const argTypes = {
       },
     },
     options: ['mini', 'compact', 'default', 'large'],
+    defaultValue: 'default',
     type: 'select',
   },
   range: {
@@ -158,6 +165,7 @@ export const argTypes = {
         summary: false,
       },
     },
+    defaultValue: false,
     type: 'boolean',
   },
   disableClearTooltip: {
@@ -171,6 +179,7 @@ export const argTypes = {
         summary: false,
       },
     },
+    defaultValue: false,
     type: 'boolean',
   },
   excludeDates: {
@@ -196,6 +205,12 @@ export const argTypes = {
     description: 'String format passed to date-fns',
     table: {
       category: 'Theme and layout',
+      type: {
+        summary: 'String',
+      },
+      defaultValue: {
+        summary: 'dd.MM.yyyy',
+      },
     },
     type: 'string',
   },
@@ -269,7 +284,14 @@ export const argTypes = {
     description: 'Number of months rendered in the calendar',
     table: {
       category: 'Theme and layout',
+      type: {
+        summary: 'Number',
+      },
+      defaultValue: {
+        summary: 1,
+      },
     },
+    defaultValue: 1,
     type: 'number',
   },
   orientation: {
@@ -433,7 +455,7 @@ export const argTypes = {
       },
     },
     control: { type: 'text' },
-    defaultValue: false,
+    defaultValue: 'dd.mm.yyyy',
   },
   required: {
     description: 'Renders component in a required state',
@@ -474,11 +496,26 @@ export const argTypes = {
         summary: '"before" | "after"',
       },
       defaultValue: {
-        summary: 'calendar_today',
+        summary: 'before',
       },
     },
+    options: ['before', 'after'],
     control: { type: 'select' },
     defaultValue: 'before',
+  },
+  clickableIcon: {
+    description: 'if true, shows up calendar while clicking icon area',
+    table: {
+      category: 'Theme and layout',
+      type: {
+        summary: 'Boolean',
+      },
+      defaultValue: {
+        summary: false,
+      },
+    },
+    defaultValue: false,
+    control: { type: 'boolean' },
   },
   //*/
   // -----------------------------------

@@ -1,7 +1,7 @@
 import React, { ReactNode, useState } from 'react';
 import { Card } from '../../Card';
 import { Badge } from '../../Badge';
-import { Button } from '../../Button';
+import { TButton, Button } from '../../Button';
 import { ButtonGroup } from '../../Button-group';
 import { Tag } from '../../Tag';
 import { InsertCardProps } from './InsertCard/types';
@@ -26,22 +26,28 @@ const longTitle = 'Very long card title '.repeat(4);
 const cardContent =
   '1. Cook the spaghetti in a large pot of salted boiling water until al dente. Reserve 1 cup of pasta water, then drain the rest. Cook the pancetta over medium heat until crispy. Add the minced garlic and sauté for a minute. 3. In a bowl, whisk together the eggs and Parmesan cheese. Add a pinch of salt and pepper. 4. Combine the hot spaghetti with the pancetta and garlic, then quickly mix in the egg mixture, adding reserved pasta water as needed to create a creamy sauce. 5. Serve immediately, garnished with fresh parsley and extra Parmesan.';
 
+const getBtnOverrides = (size) => ({
+  BaseButton: {
+    style: {
+      minWidth: undefined,
+      width: `var(--epods--button-${size}-height)`,
+    },
+  },
+});
 const customHeaderActionButtons = (size) => (
   <ButtonGroup size={size} theme="secondary">
-    {['playlist_add', 'mode_edit'].map((icon) => (
-      <Button
-        key={icon}
-        iconAfter={icon}
-        overrides={{
-          BaseButton: {
-            style: {
-              minWidth: undefined,
-              width: `var(--epods--button-${size}-height)`,
-            },
-          },
-        }}
-      />
-    ))}
+    <TButton
+      iconAfter={'playlist_add'}
+      overrides={getBtnOverrides(size)}
+      aria-label="insert card"
+      tooltip={{ content: 'Insert card' }}
+    />
+    <TButton
+      iconAfter={'mode_edit'}
+      overrides={getBtnOverrides(size)}
+      aria-label="edit card"
+      tooltip={{ content: 'Edit card' }}
+    />
   </ButtonGroup>
 );
 

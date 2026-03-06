@@ -1,8 +1,10 @@
 import React, { useRef, forwardRef } from 'react';
+import { Backdrop } from './components/Backdrop';
+import { SideCanvasContent } from './components/SideCanvasContent';
 import { useSideCanvasStyles } from './styles';
 import { IDummyProps } from './types';
 import useOnClickOutside from '../../Utilities/hooks/useOnClickOutside';
-import meta from '../../meta-data.json';
+import ReactFocusLock from 'react-focus-lock';
 
 export const View = forwardRef<HTMLDivElement, IDummyProps>(
   (
@@ -19,6 +21,10 @@ export const View = forwardRef<HTMLDivElement, IDummyProps>(
       height,
       fullHeight = false,
       offset,
+      autoFocus = false,
+      returnFocus = false,
+      shards = [],
+      focusLockOverrides = {},
     },
     ref
   ) => {
@@ -29,6 +35,12 @@ export const View = forwardRef<HTMLDivElement, IDummyProps>(
     });
     const internalRef = useRef<HTMLDivElement>(null);
     const effectiveRef = ref || internalRef || clickOutsideRef;
+
+    const handleKeyDown = (event: React.KeyboardEvent<HTMLDivElement>) => {
+      if (event.key === 'Escape') {
+        onClose();
+      }
+    };
 
     const { sideCanvasStyle, backdropStyle } = useSideCanvasStyles({
       isOpen,
@@ -44,12 +56,26 @@ export const View = forwardRef<HTMLDivElement, IDummyProps>(
 
     return (
       <>
-        {backdrop && (
-          <div data-epo={`side-canvas-backdrop-${meta.version}`} className={backdropStyle} onClick={onClose} />
+        <Backdrop backdrop={backdrop} backdropStyle={backdropStyle} onClose={onClose} />
+        {isOpen ? (
+          <ReactFocusLock autoFocus={autoFocus} returnFocus={returnFocus} shards={shards} {...focusLockOverrides}>
+            <SideCanvasContent
+              sideCanvasStyle={sideCanvasStyle}
+              effectiveRef={effectiveRef}
+              handleKeyDown={handleKeyDown}
+            >
+              {children}
+            </SideCanvasContent>
+          </ReactFocusLock>
+        ) : (
+          <SideCanvasContent
+            sideCanvasStyle={sideCanvasStyle}
+            effectiveRef={effectiveRef}
+            handleKeyDown={handleKeyDown}
+          >
+            {children}
+          </SideCanvasContent>
         )}
-        <div data-epo={`side-canvas-${meta.version}`} className={sideCanvasStyle} ref={effectiveRef}>
-          {children}
-        </div>
       </>
     );
   }

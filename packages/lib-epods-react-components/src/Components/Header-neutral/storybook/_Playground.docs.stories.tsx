@@ -52,6 +52,8 @@ export const PlaygroundLite = ({ ...args }: HeaderNeutralProps) => {
   const [is2ndWindowEnabled, setIs2ndWindowEnabled] = React.useState(true);
   const [hasMoreUtilityButtons, setHasMoreUtilityButtons] = React.useState(true);
 
+  const [isFocusLockDisabled, setIsFocusLockDisabled] = React.useState(true);
+
   const [isEditActive, setEditActive] = React.useState(false);
   const [isEditFileActive, setIsEditFileActive] = React.useState(false);
 
@@ -257,6 +259,9 @@ export const PlaygroundLite = ({ ...args }: HeaderNeutralProps) => {
           alignItems: 'center',
         })}
         rightLayout={isRightLayoutDisplayed ? rightLayout : null}
+        sideCanvasProps={{
+          focusLockOverrides: { disabled: isFocusLockDisabled },
+        }}
       />
       <div>
         <p className="text-bold">Status</p>
@@ -372,6 +377,17 @@ export const PlaygroundLite = ({ ...args }: HeaderNeutralProps) => {
             }}
           >
             {hasMoreUtilityButtons ? 'Remove extra utilities button' : 'Add extra utilities button'}
+          </Button>
+          <Button
+            theme="toggle"
+            isSelected={isFocusLockDisabled}
+            onClick={() => setIsFocusLockDisabled(!isFocusLockDisabled)}
+            iconBefore={isFocusLockDisabled ? 'lock_open' : 'lock'}
+            style={{
+              marginRight: 'var(--epods--space-inset-m)',
+            }}
+          >
+            {isFocusLockDisabled ? 'Enable focus lock' : 'Disable focus lock'}
           </Button>
         </div>
       </div>

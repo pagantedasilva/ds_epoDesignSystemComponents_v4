@@ -15,12 +15,13 @@ import {
   InputSpacing,
 } from '../Input/styles';
 import { IDummyProps } from '../Input/types';
+import { ISharedOwnProps } from './types';
 
-export const overridesInput = (props: IDummyProps, noDataAriaProps): InputOverrides => {
-  const { clearOnEscape, autoComplete, autoFocus, inputRef, className, ...rest } = noDataAriaProps;
+export const overridesInput = (props: IDummyProps & ISharedOwnProps, noDataAriaProps): InputOverrides => {
+  const { clearOnEscape, autoComplete, autoFocus, className, ...rest } = noDataAriaProps;
+  const { inputRef, clickableIcon: isClickableIcon } = props;
   delete rest['root-props'];
   delete rest['input-props'];
-
   return {
     Root: {
       style: ({ $isFocused, $error, $positive }) => {
@@ -29,11 +30,17 @@ export const overridesInput = (props: IDummyProps, noDataAriaProps): InputOverri
           ...InputBaseStyle(props, $isFocused),
           ...InputEpoCustoms($isFocused, $error, $positive, !!props.warning, props),
           backgroundColor: props.readOnly ? 'var(--epods--color-bg-input-readonly)' : 'transparent',
+          cursor: isClickableIcon ? 'pointer' : 'default',
         };
       },
       props: {
         'data-epo': `epo-input-${meta.version}`,
         part: `epo-input-${meta.version}`,
+        ...(isClickableIcon && {
+          onClick: () => {
+            inputRef?.current?.focus();
+          },
+        }),
       },
     },
     InputContainer: {

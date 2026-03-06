@@ -6,7 +6,33 @@ In this document you will find a list of components that have changes within the
 
 > - **PROPS_CLEANUP**: Props have been minorly modified, either some unused/legacy props have been remvoed or some typos within the props have been corrected.
 > - **PROPS_ADDED**: Props have been added to include new features of behaviours on the component.
-> - **BREAKING_CHANGES**: There have been major changes within the component that will most likley prevent a transparent migration and some update will be needed. _This case is mainly for PrimeReact components_.
+> - **BREAKING_CHANGES**: There have been major changes within the component that will most likely prevent a transparent migration and some update will be needed. _This case is mainly for PrimeReact components_.
+
+## Aside `PROPS_ADDED` `BREAKING_CHANGES`
+
+### Props added
+
+We enhanced the aside component with additional features, including orientation support, controlled mode support, a maximum overlay width and resize callbacks.
+
+| Name                | Comment                                                                                                                                                 |
+| ------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| orientation         | Added a prop that allows placing the aside on the right side and supports both left and right sidebar layouts on the same page. Accepts `left \| right` |
+| expanded            | Added a controlled prop for open/closed state, used alongside existing uncontrolled `defaultIsExpanded`                                                 |
+| pinned              | Added a controlled prop for pinned state, used alongside existing uncontrolled `pinMode`                                                                |
+| sizeIndex           | Added a controlled prop for active size index, used alongside existing uncontrolled `defaultSizeIndex`                                                  |
+| maximumOverlayWidth | Added a prop that defines the maximum width the overlay can be resized to                                                                               |
+| onDragging          | Added a prop that fires continuously during drag resize operations, allowing containers to react in real time to width changes                          |
+| onKeyDownResize     | Added a custom keyboard handler that provides refs and orientation context to implement accessibility-friendly resize logic                             |
+
+### Breaking changes
+
+We updated callback signatures, so now they use a consistent object parameter pattern for better maintainability.
+
+| Name             | Comment                                                                                               |
+| ---------------- | ----------------------------------------------------------------------------------------------------- |
+| onClose          | Updated to `onClose({ event, isOpen })` instead of `onClose({ isOpen: boolean & event })`             |
+| onPinModeChanged | Updated to `onPinModeChanged({ event, isPinned })` instead of `onPinModeChanged(event, isPinned)`     |
+| onSizeChanged    | Updated to `onSizeChanged({ event, selectedIndex })` instead of `onSizeChanged(event, selectedIndex)` |
 
 ## Breadcrumbs `PROPS_CLEANUP`
 
@@ -129,16 +155,18 @@ Props `warning` and `password` have been added to allow for further customizatio
 | warning  | Added `warning` prop to match other form components within DS          |
 | password | Added `password` to allow this type of input setting on the Datepicker |
 
-## Dossier-input `PROPS_ADDED`
+## DossierInput (FileNumberInput in DS v4) `BREAKING_CHANGES`
 
-Some props have been added to allow for more control of DossierInput events.
+We renamed the dossier input component to file number input to improve clarity and consistency across the library.
 
-### Prop updates
+Please update your imports to use the file number input component moving forward.
 
-| Name                    | Comment                                                                          |
-| ----------------------- | -------------------------------------------------------------------------------- |
-| onChangeDisplayCheckbox | Added `onChangeDisplayCheckbox` prop triggers a callback when firstUsage is true |
-| onInputChange           | Added `onInputChange` prop triggers a callback called when input is changed      |
+Previously added props are available for file number input:
+
+| Name                    | Comment                                          |
+| ----------------------- | ------------------------------------------------ |
+| onChangeDisplayCheckbox | Triggers a callback when `firstUsage` is `true`  |
+| onInputChange           | Triggers a callback called when input is changed |
 
 ## Drawer `PROPS_ADDED`
 
@@ -154,7 +182,7 @@ As part of our migration to v4, we have added the `focusLock` prop to the Drawer
 
 We renamed the dropdown component to select to improve clarity and consistency across the library. All existing functionality remains the same, only the naming has changed.
 
-The previous exports from the dropdown component folder, such as `Dropdown` and `DropdownProps`, were deprecated. Also, we removed the legacy props. 
+The previous exports from the dropdown component folder, such as `Dropdown` and `DropdownProps`, were deprecated. Also, we removed the legacy props.
 
 Please update your imports to use the select component moving forward.
 
@@ -168,6 +196,51 @@ Please update your imports to use the select component moving forward.
 | dropdownBottomElement  | Property deprecated, use `selectBottomElement` instead   |
 | DropdownContainerStyle | Property deprecated, use `selectStylesOverrides` instead |
 | DropdownStyle          | Property deprecated, use `selectStylesOverrides` instead |
+
+
+## FloatingUI `BREAKING_CHANGES`
+
+Updated `stylesOverrides` params to support both static style objects and dynamic style functions.
+
+### Param updates
+
+| Name                                | Comment                                                              |
+| ----------------------------------- | -------------------------------------------------------------------- |
+| stylesOverrides.ulStyles            | New interface: `StyleObject  ((params: StyleParams) => StyleObject)` |
+| stylesOverrides.itemWrapperStyles   | New interface: `StyleObject  ((params: StyleParams) => StyleObject)` |
+| stylesOverrides.menuItemRootStyles  | New interface: `StyleObject  ((params: StyleParams) => StyleObject)` |
+| stylesOverrides.ulListWrapperStyles | New interface: `StyleObject  ((params: StyleParams) => StyleObject)` |
+
+
+## Header `BREAKING_CHANGES`
+
+The header component was deprecated and removed from the DS v4 in favour of the more flexible `HeaderNeutral` component.
+
+Please update your imports to use the `HeaderNeutral` component moving forward.
+
+### Migration
+
+| Previous (v3) | Replacement (v4)                 |
+| ------------- | -------------------------------- |
+| Header        | Use `HeaderNeutral` instead      |
+| HeaderProps   | Use `HeaderNeutralProps` instead |
+
+### Prop mapping
+
+| Header v3         | HeaderNeutral v4                                       |
+| ----------------- | ------------------------------------------------------ |
+| logo              | Use `productLogoContainer` with `productLogo: true`    |
+| appName           | Use `productName`                                      |
+| globalMenu        | Use `toggleSidebar` with `sidebarButton` configuration |
+| hamburgerMenu     | Use `toggleSidebar` with `sidebarButton` configuration |
+| onClickGlobalMenu | Use `onClickSidebarToggle`                             |
+| leftSide          | Use `leftLayout`                                       |
+| rightSide         | Use `rightLayout`                                      |
+| zIndex            | Same prop name                                         |
+| backgroundColor   | Property removed                                       |
+| size              | Same prop name                                         |
+=======
+
 
 ## HeaderNeutral `PROPS_CLEANUP`
 
@@ -207,6 +280,7 @@ The corresponding CSS variable – `--epods--icon-small` – is also 18 px now.
 
 > [!WARNING]
 > Since we changed the icon size, the components that contain small `MIcon` changed accordingly. The impacted components include:
+>
 > - `FileNumberInput`, `FileUpload`, `Tab/Tabs` and closable `Tag`
 > - components with `IconBefore` and `IconAfter`: `Button`, `DropdownButton`, `SplitButton` and `Input`
 > - components with nested lists/sections that contain `keyboard_arrow_down` and `keyboard_arrow_up` icons: `Accordion`, `Panel`, `ShortcutPanel` and `TreeView`

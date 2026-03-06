@@ -28,6 +28,11 @@ export interface ISharedOwnProps {
    * Sets the orientation of the calendar when multiple months are displayed
    */
   orientation?: (typeof ORIENTATION)[keyof typeof ORIENTATION];
+  /**
+   * Makes the icon clickable to trigger date picker opening
+   * @default false
+   */
+  clickableIcon?: boolean;
 
   icon?: string; // TO BE CHANGED BY CORPORATE DATEPICKER
   iconPosition?: string; // TO BE CHANGED BY CORPORATE DATEPICKER

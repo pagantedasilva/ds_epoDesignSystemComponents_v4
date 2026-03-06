@@ -1,6 +1,6 @@
 {
   "name": "@epo/epods-react-components",
-  "version": "4.7.0",
+  "version": "4.8.0",
   "private": false,
   "main": "lib/index.js",
   "files": [
@@ -20,7 +20,8 @@
     "test:watch": "jest --coverage --env=jsdom --passWithNoTests --watch",
     "storybook": "start-storybook -p 33131",
     "build-storybook": "build-storybook  -c .storybook -o .out",
-    "prepublishOnly": "npm run build-prod"
+    "prepublishOnly": "npm run build-prod",
+    "build-utility-db": "node --no-warnings --experimental-strip-types src/Pages/CssFramework/Utilities/__scripts/parse_css_utilities.ts"
   },
   "browserslist": {
     "production": [

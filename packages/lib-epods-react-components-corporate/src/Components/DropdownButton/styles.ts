@@ -11,31 +11,32 @@ import {
 import { StyleObject } from 'styletron-react';
 import { getOptionContentStyling } from '../Dropdown/styles';
 import { DropdownProps } from '../Dropdown/types';
-// TODO add types
-export const itemWrapperStyles = (item: IMenuItem): any => ({
+
+export const itemWrapperStyles = (item?: IMenuItem): StyleObject => ({
   border: 'none',
   ...borderRadius('var(--epods--border-radius-sm)'),
 
   ':focus': {
     border: 'none',
-    ...(!item.disabled && focusRing),
+    ...(!item?.disabled && focusRing),
   },
   ':focus-visible': {
     border: 'none',
-    ...(!item.disabled && focusRing),
+    ...(!item?.disabled && focusRing),
   },
 });
 
-export const menuItemRootStyles = (item: IMenuItem, size: DropdownProps['size']) => ({
-  ...(getOptionContentStyling({
-    $disabled: !!item.disabled,
-    $isHighlighted: false,
-    $selected: false,
-    size,
-    type: 'simple',
-  }) as StyleObject),
-  ...marginSize('0', '0', '0', '0'),
-});
+export const menuItemRootStyles = (size: DropdownProps['size'], item?: IMenuItem) =>
+  ({
+    ...(getOptionContentStyling({
+      $disabled: !!item?.disabled,
+      $isHighlighted: false,
+      $selected: false,
+      size,
+      type: 'simple',
+    }) as StyleObject),
+    ...marginSize('0', '0', '0', '0'),
+  }) as StyleObject;
 
 export const ulStyles = {
   ...paddingSize(
@@ -50,4 +51,4 @@ export const ulStyles = {
   ...borderRadius('var(--epods--border-radius) !important'),
   gap: 'var(--epods--space-inset-xxs)',
   boxShadow: 'var(--epods--dropdown-popover-box-shadow)',
-};
+} as StyleObject;

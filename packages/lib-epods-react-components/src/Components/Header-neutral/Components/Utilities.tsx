@@ -22,8 +22,16 @@ export const getTooltip = (isOpen: boolean, defaultTooltip, tooltip?: TooltipTyp
   return isOpen ? tooltip.open : tooltip.close;
 };
 
+export const getButtonKey = (type: ActiveSideCanvas, label: string, index: number) => {
+  return type !== ActiveSideCanvas.NONE ? type : `${label}-${index}`;
+};
+
 export const Utilities: React.FunctionComponent<
-  IUtilities & { activeSideCanvas: ActiveSideCanvas; isSideCanvasOpen: boolean }
+  IUtilities & {
+    activeSideCanvas: ActiveSideCanvas;
+    isSideCanvasOpen: boolean;
+    buttonRefMap: Record<ActiveSideCanvas, React.RefObject<HTMLSpanElement> | undefined>;
+  }
 > = ({
   size,
   utilitiesContainerClassName = '',
@@ -32,6 +40,7 @@ export const Utilities: React.FunctionComponent<
   utilityConfigProps,
   updateCanvasState,
   isSideCanvasOpen,
+  buttonRefMap,
 }) => {
   /**
    * Default values for tooltip utilities button
@@ -296,43 +305,46 @@ export const Utilities: React.FunctionComponent<
               index
             ) => {
               const tooltip = getTooltipOrDropdownLabel(type);
+              const buttonRef = buttonRefMap[type];
 
               return (
-                <Tooltip content={tooltip} placement={PLACEMENT.bottomRight} ignoreBoundary key={'' + type + label}>
-                  <Button
-                    data-testid={label}
-                    className={iconContainerClassname}
-                    isSelected={isActive ? isActive() : isSelectedInternalButton(type)}
-                    onClick={(event) => {
-                      onUtilityAction({ type, event, onClickCallback });
-                    }}
-                    onTouchStart={onTouchStartCallback}
-                    /**
-                     * Browser throws an warning camel case is used
-                     */
-                    data-matomo-ds-utility-button={dataMatomoId}
-                    /**
-                     * Browser throws an warning camel case is used
-                     */
-                    data-matomo-project-utility-button={dataProjectMatomoId}
-                    data-id={label}
-                    key={'' + type + label}
-                    tabIndex={0}
-                    theme="tertiary-phantom"
-                    aria-label={label}
-                    /**
-                     * Used only for header buttons. All the header buttons different width & height
-                     */
-                    overrides={{
-                      BaseButton: {
-                        style: () => ({
-                          ...iconWrapperStyle(size),
-                        }),
-                      },
-                    }}
-                    endEnhancer={<MIcon icon={icon} size="var(--epods--icon-medium)" />}
-                  />
-                </Tooltip>
+                <span ref={buttonRef} key={getButtonKey(type, label, index)}>
+                  <Tooltip content={tooltip} placement={PLACEMENT.bottomRight} ignoreBoundary key={'' + type + label}>
+                    <Button
+                      data-testid={label}
+                      className={iconContainerClassname}
+                      isSelected={isActive ? isActive() : isSelectedInternalButton(type)}
+                      onClick={(event) => {
+                        onUtilityAction({ type, event, onClickCallback });
+                      }}
+                      onTouchStart={onTouchStartCallback}
+                      /**
+                       * Browser throws an warning camel case is used
+                       */
+                      data-matomo-ds-utility-button={dataMatomoId}
+                      /**
+                       * Browser throws an warning camel case is used
+                       */
+                      data-matomo-project-utility-button={dataProjectMatomoId}
+                      data-id={label}
+                      key={'' + type + label}
+                      tabIndex={0}
+                      theme="tertiary-phantom"
+                      aria-label={label}
+                      /**
+                       * Used only for header buttons. All the header buttons different width & height
+                       */
+                      overrides={{
+                        BaseButton: {
+                          style: () => ({
+                            ...iconWrapperStyle(size),
+                          }),
+                        },
+                      }}
+                      endEnhancer={<MIcon icon={icon} size="var(--epods--icon-medium)" />}
+                    />
+                  </Tooltip>
+                </span>
               );
             }
           )}

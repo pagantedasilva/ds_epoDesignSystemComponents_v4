@@ -1,9 +1,9 @@
 import React from 'react';
 
 import { useStyletron } from 'styletron-react';
-import { Button } from '../../../..';
+import { TButton } from '../../../Button';
 import { MIcon } from '../../../Icon';
-import { filtersWrapperStyles, innerContentStyles, feedBackBgWrapper } from './styles';
+import { filtersWrapperStyles, innerContentStyles, feedBackBgWrapper, panelHeaderH2Styles } from './styles';
 
 import { Truncated } from '../../../Typography';
 
@@ -59,10 +59,17 @@ export const InsertClausePanel = (props: InsertClauseProps) => {
   return (
     <div id="panel_body" className="mh-100" style={{ width: '506px' }}>
       <div id="panel_header" className="d-flex justify-content-between gap-s py-s px-m1 border-bottom border-light">
-        <Truncated styles="H4" id="panel_title" className="my-0">
-          {title}
+        <Truncated id="panel_title" className="my-0">
+          <h2 className={`my-0 ${css(panelHeaderH2Styles)}`}>{title}</h2>
         </Truncated>
-        <Button iconAfter="close" theme="tertiary-phantom" onClick={onClose} />
+        <TButton
+          tooltip={{ content: 'Close panel' }}
+          iconAfter="close"
+          theme="tertiary-phantom"
+          onClick={onClose}
+          hideLabel
+          aria-label="close panel"
+        />
       </div>
       <div
         id="panel_filters"

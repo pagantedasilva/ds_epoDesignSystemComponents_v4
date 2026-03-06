@@ -69,3 +69,15 @@ export const copyButtonStyles: StyleObject = {
   alignItems: 'center',
   transition: 'opacity 0.2s ease',
 };
+
+export const cardHeaderH5Styles: StyleObject = {
+  fontSize: 'var(--epods--font-size-h5)',
+  fontWeight: 'var(--epods--text-semibold-font-weight)',
+  lineHeight: 'var(--epods--line-height-h5)',
+};
+
+export const cardHeaderH6Styles: StyleObject = {
+  fontSize: 'var(--epods--font-size-h6)',
+  fontWeight: 'var(--epods--text-semibold-font-weight)',
+  lineHeight: 'var(--epods--line-height-h6)',
+};

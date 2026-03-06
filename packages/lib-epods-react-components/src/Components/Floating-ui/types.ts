@@ -92,7 +92,8 @@ export type IMenuItem =
     } & Omit<IMenuItemBase, 'label'>)
   | IMenuItemBase;
 
-export interface MultiLevelMenuItemProps extends Pick<IFloatingCommonProps, 'onRefsReady' | 'renderInPortal'> {
+export interface MultiLevelMenuItemProps
+  extends Pick<IFloatingCommonProps, 'onRefsReady' | 'renderInPortal' | 'portalRoot'> {
   /** The menu item data to render. */
   item: IMenuItem;
   children?: React.ReactNode;
@@ -214,20 +215,32 @@ export interface IFloatingOverrides {
   };
 }
 
+export interface StyleParams {
+  /**
+   *  Indicates whether the menu (or sub-menu) is currently open.
+   */
+  isOpen?: boolean;
+  /**
+   * The menu item for which the styles are being overridden (if applicable).
+   */
+  item?: IMenuItem;
+}
+
 export interface IStylesOverrides {
   /** Style overrides for the `<ul>` element of the menu list. */
-  ulStyles?: StyleObject;
+  ulStyles?: StyleObject | ((params: StyleParams) => StyleObject);
   /** Style overrides for the wrapper around each menu item. */
-  itemWrapperStyles?: StyleObject | ((item: IMenuItem) => StyleObject);
+  itemWrapperStyles?: StyleObject | ((params: StyleParams) => StyleObject);
   /** Style overrides for the root element of a menu item (direct parent of item content). */
-  menuItemRootStyles?: StyleObject | ((item: IMenuItem) => StyleObject);
+  menuItemRootStyles?: StyleObject | ((params: StyleParams) => StyleObject);
   /** Style overrides for the content area within a menu item (label, icon). */
   menuItemContentStyles?: StyleObject;
   /** Style overrides specifically for the label of a menu item. */
   menuItemLabelStyles?: StyleObject;
   /** Style overrides for menu separator elements. */
   menuSeparatorStyles?: StyleObject;
-  // TODO: contextMenuRootStyles?: StyleObject;
+  /** Style overrides for the wrapper around the list items inside of the `ul` element. */
+  ulListWrapperStyles?: StyleObject | ((params: StyleParams) => StyleObject);
 }
 
 export interface IFloatingCommonProps {
@@ -259,6 +272,10 @@ export interface IFloatingCommonProps {
    * @default true
    */
   renderInPortal?: boolean;
+  /**
+   * Specifies the root node the portal container will be appended to.
+   */
+  portalRoot?: HTMLElement | null | React.MutableRefObject<HTMLElement | null>;
 }
 
 interface IDropdownMenuProps {

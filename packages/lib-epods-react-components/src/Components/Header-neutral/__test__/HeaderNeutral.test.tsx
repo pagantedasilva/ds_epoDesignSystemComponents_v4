@@ -575,7 +575,7 @@ describe('Header component', () => {
       const helpButton = screen.getByTestId('App switcher');
       fireEvent.click(helpButton);
 
-      expect(screen.getByText('App switcher')).toBeInTheDocument();
+      expect(screen.getByRole('heading', { name: 'App switcher' })).toBeInTheDocument();
     });
   });
 });

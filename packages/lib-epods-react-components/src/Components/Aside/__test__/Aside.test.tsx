@@ -15,11 +15,7 @@ describe('Aside component with no children', () => {
 
   expect.extend(toHaveNoViolations);
 
-  const AsideWithNoItems = wrappedWithTheme(
-    <>
-      <Aside data-testid="aside-test" defaultIsExpanded={false}></Aside>
-    </>
-  );
+  const AsideWithNoItems = wrappedWithTheme(<Aside data-testid="aside-test" defaultIsExpanded={false}></Aside>);
 
   test('should throw an error when no children are passed', () => {
     expect(function () {
@@ -75,6 +71,7 @@ describe('Aside component with prop variations', () => {
     expect(screen.getByText('S', { selector: 'button' })).toBeInTheDocument();
     expect(screen.getByText('M', { selector: 'button' })).toBeInTheDocument();
     expect(screen.getByText('L', { selector: 'button' })).toBeInTheDocument();
+    expect(screen.getByTestId('aside-test').getElementsByClassName('icon-close')).toHaveLength(0);
     expect(screen.getByTestId('aside-test').getElementsByClassName('icon-close')).toHaveLength(0);
   });
 
@@ -183,7 +180,8 @@ describe('Aside component functionality with default settings', () => {
     expect(screen.getByTestId('aside-test').getElementsByClassName('icon-pin')[0]).toBeInTheDocument();
     expect(screen.getByTestId('aside-test').getElementsByClassName('icon-close')[0]).toBeInTheDocument();
     expect(screen.getByTestId('aside-test').querySelector('[data-epo="overlay"]')).toHaveStyle('width: 500px');
-    expect(screen.getByTestId('aside-test').querySelector('[data-epo="overlay"]')).toHaveStyle(
+    // Box-shadow is on the slider (drag handle), not the overlay
+    expect(screen.getByTestId('aside-test').querySelector('[role="separator"]')).toHaveStyle(
       'box-shadow: var(--epods--box-shadow-forth-right);'
     );
   });
@@ -200,7 +198,6 @@ describe('Aside component functionality with default settings', () => {
     userEvent.click(pinButton);
 
     await waitFor(() => {
-      //expect(pinMode).toHaveBeenCalled();
       expect(screen.getByTestId('aside-test')).not.toHaveStyle('width: 0px');
       expect(screen.getByTestId('aside-test')).not.toHaveStyle('box-shadow: var(--epods--box-shadow-forth-right);');
     });
@@ -221,33 +218,62 @@ describe('Aside component functionality with default settings', () => {
     await waitFor(() => {
       expect(closeAside).toHaveBeenCalled();
       const asideComponent = screen.getByTestId('aside-test');
-      expect(asideComponent.querySelector('[data-epo="overlay"]')).toHaveStyle('visibility: visible;');
+      expect(asideComponent.querySelector('[data-epo="overlay"]')).toHaveStyle('visibility: hidden;');
     });
   });
 
   test('should open aside when the Show button is clicked and after it was closed', async () => {
-    render(<AsideWithThemeDefault />);
+    // Create a controlled component with proper state management
+    const ControlledAside = () => {
+      const [isOpen, setIsOpen] = React.useState(true);
 
-    expect(screen.getByText('Show TOC', { selector: 'button' })).toBeInTheDocument();
-    expect(screen.getByText('S', { selector: 'button' })).toBeInTheDocument();
-    expect(screen.getByText('M', { selector: 'button' })).toBeInTheDocument();
-    expect(screen.getByText('L', { selector: 'button' })).toBeInTheDocument();
+      return (
+        <>
+          <Button theme={'toggle'} onClick={() => setIsOpen(true)} data-testid="showTOC">
+            Show TOC
+          </Button>
+          <div className={'d-flex bg-canvas overflow-hidden'} style={{ height: '600px' }}>
+            <div>
+              <Aside
+                data-testid="aside-test"
+                expanded={isOpen}
+                onClose={() => setIsOpen(false)}
+                pinMode={{ default: false }}
+                containerSizes={[500, 800, 1200]}
+                closeable
+                defaultSizeIndex={0}
+              >
+                <p>Test content</p>
+              </Aside>
+            </div>
+          </div>
+        </>
+      );
+    };
 
+    const ControlledAsideWithTheme = wrappedWithTheme(<ControlledAside />);
+    render(<ControlledAsideWithTheme />);
+
+    // Initially the aside should be visible
+    expect(screen.getByTestId('aside-test').querySelector('[data-epo="overlay"]')).toHaveStyle('visibility: visible;');
+
+    // Close the aside
     const closeButton = await waitFor(() => screen.getByTestId('aside-test').getElementsByClassName('icon-close')[0]);
-    expect(closeButton).toBeInTheDocument();
+    userEvent.click(closeButton);
 
-    await userEvent.click(closeButton);
-
+    // After closing, the aside should be hidden
     await waitFor(() => {
-      expect(closeAside).toHaveBeenCalled();
-      const asideComponent = screen.getByTestId('aside-test');
-      expect(asideComponent.querySelector('[data-epo="overlay"]')).toHaveStyle('width: 500px;');
+      expect(screen.getByTestId('aside-test').querySelector('[data-epo="overlay"]')).toHaveStyle('visibility: hidden;');
     });
 
-    await userEvent.click(screen.getByText('Show TOC', { selector: 'button' }));
+    // Click the Show TOC button to reopen
+    userEvent.click(screen.getByText('Show TOC', { selector: 'button' }));
 
+    // After reopening, the aside should be visible again
     await waitFor(() => {
-      expect(setIsOpen).toHaveBeenCalled();
+      expect(screen.getByTestId('aside-test').querySelector('[data-epo="overlay"]')).toHaveStyle(
+        'visibility: visible;'
+      );
     });
   });
 });
@@ -359,23 +385,21 @@ describe('Aside component with size variations', () => {
 
   test('Should have correct standard width for overlay which different sizes', async () => {
     const AsideWithThemeDefault = wrappedWithTheme(
-      <>
-        <div
-          className={'d-flex bg-canvas overflow-hidden'}
-          style={{ height: '600px', minHeight: '600px', minWidth: '1200px' }}
-        >
-          <div>
-            <Aside {...baseProps}>
-              <p>content aside.</p>
-            </Aside>
-          </div>
-          <div>
-            <div className={`p-m m-m bg border border-light rounded`}>
-              <p>Some content more.</p>
-            </div>
+      <div
+        className={'d-flex bg-canvas overflow-hidden'}
+        style={{ height: '600px', minHeight: '600px', minWidth: '1200px' }}
+      >
+        <div>
+          <Aside {...baseProps}>
+            <p>content aside.</p>
+          </Aside>
+        </div>
+        <div>
+          <div className={`p-m m-m bg border border-light rounded`}>
+            <p>Some content more.</p>
           </div>
         </div>
-      </>
+      </div>
     );
 
     const { container, getByTestId, getByRole, getByLabelText } = render(<AsideWithThemeDefault />);
@@ -452,26 +476,24 @@ describe('Aside component with size variations', () => {
 
   test('Should have correct initial width for placeholder overlay', async () => {
     const AsideWithThemeDefault = wrappedWithTheme(
-      <>
-        <div
-          className={'d-flex bg-canvas overflow-hidden'}
-          style={{ height: '600px', minHeight: '600px', minWidth: '1200px' }}
-        >
-          <div>
-            <Aside {...baseProps} initialOverlayWidth={550}>
-              <p>content aside.</p>
-            </Aside>
-          </div>
-          <div>
-            <div className={`p-m m-m bg border border-light rounded`}>
-              <p>Some content more.</p>
-            </div>
+      <div
+        className={'d-flex bg-canvas overflow-hidden'}
+        style={{ height: '600px', minHeight: '600px', minWidth: '1200px' }}
+      >
+        <div>
+          <Aside {...baseProps} initialOverlayWidth={550}>
+            <p>content aside.</p>
+          </Aside>
+        </div>
+        <div>
+          <div className={`p-m m-m bg border border-light rounded`}>
+            <p>Some content more.</p>
           </div>
         </div>
-      </>
+      </div>
     );
 
-    const { container, getByTestId, getByRole, getByLabelText } = render(<AsideWithThemeDefault />);
+    const { container, getByTestId, getByLabelText } = render(<AsideWithThemeDefault />);
     const placeholder = container.querySelector('[data-epo="placeholder"]');
     const draggable = container.querySelector('[draggable="true"]') as Element | Node | Document | Window;
     const pinButton = getByLabelText('Pin Button');

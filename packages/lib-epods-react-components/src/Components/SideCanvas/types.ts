@@ -1,5 +1,6 @@
 import { ReactNode } from 'react';
 import { BaseCustomProps } from '../../Utilities/types/SharedProps';
+import { ReactFocusLockProps } from 'react-focus-lock';
 
 /**
  * ---------------------------------
@@ -73,6 +74,29 @@ export interface ISharedOwnProps {
    * This allows for content flexibility within the component.
    */
   children: ReactNode;
+
+  /**
+   * If true, automatically focuses the first interactive element when opened.
+   * @default false
+   */
+  autoFocus?: boolean;
+
+  /**
+   * If true, returns focus to the trigger element when the SideCanvas closes.
+   * @default false
+   */
+  returnFocus?: boolean;
+
+  /**
+   * Array of refs to elements that should be included in the focus lock scope.
+   */
+  shards?: React.RefObject<HTMLElement>[];
+
+  /**
+   * Override default ReactFocusLock props or provide additional configuration
+   * and allow setting any other ReactFocusLock props not explicitly exposed by SideCanvas.
+   */
+  focusLockOverrides?: Partial<ReactFocusLockProps>;
 }
 
 type ISharedExternalProps = {}; // External libraries props shared between smart and dummy
@@ -113,3 +137,21 @@ export interface IDummyOwnProps {}
  * ---------------------------------
  */
 export interface IHandlers {}
+
+/**
+ * ---------------------------------
+ * Internal component props
+ * ---------------------------------
+ */
+export interface BackdropProps {
+  backdrop: boolean;
+  backdropStyle: string;
+  onClose: () => void;
+}
+
+export interface SideCanvasContentProps {
+  sideCanvasStyle: string;
+  effectiveRef: React.Ref<HTMLDivElement> | React.RefObject<HTMLDivElement>;
+  handleKeyDown: (event: React.KeyboardEvent<HTMLDivElement>) => void;
+  children: React.ReactNode;
+}

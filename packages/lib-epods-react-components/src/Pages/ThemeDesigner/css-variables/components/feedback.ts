@@ -1,0 +1,18 @@
+export const feedbackVariables = {
+  '--epods--feedback-height': '40px',
+  '--epods--feedback-body-padding-topBottom': 'var(--epods--space-inset-s)',
+  '--epods--feedback-body-padding-rightLeft': 'var(--epods--space-inset-s2)',
+  '--epods--feedback-title-margin': 'var(--epods--space-inset-xs2)',
+  '--epods--feedback-link-padding': 'var(--epods--space-inset-s2)',
+  '--epods--feedback-text-line-height': 'var(--epods--line-height-p)',
+  '--epods--feedback-text-font-size': 'var(--epods--font-size-p)',
+  '--epods--feedback-static-text-line-height': '24px',
+  '--epods--feedback-border-width-top': '1px',
+  '--epods--feedback-border-width-right': '1px',
+  '--epods--feedback-border-width-bottom': '1px',
+  '--epods--feedback-border-width-left': '1px',
+  '--epods--feddback-icon-size': '24px',
+  '--epods--feedback-title-diaplay-mode': 'inline',
+  '--epods--feedback-align-items': 'center',
+  '--epods--feddback-border-radius': 'var(--epods--border-radius)',
+};

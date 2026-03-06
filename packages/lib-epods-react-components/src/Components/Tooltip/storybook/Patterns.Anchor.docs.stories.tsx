@@ -23,7 +23,9 @@ export const DefineAnchor = (args: TooltipProps) => {
       anchor={{ Anchor: 'h4', anchorProps: { className: 'd-inline-block m-0' } }}
       iconBefore="warning"
     >
-      <div style={{ display: 'inline-block' }}>Some text in DIV</div>
+      <div role="button" tabIndex={0} className="d-inline-block p-xs">
+        Tooltip trigger
+      </div>
     </StatefulTooltip>
   );
 };

@@ -15,6 +15,9 @@ export const InsertCard = React.forwardRef((props: InsertCardProps, ref) => {
     children,
     footer,
     onKeyDown,
+    //determines if card and it's children can be focusable
+    focusable = true,
+    tabIndex = 0,
     ...rest
   } = props;
 
@@ -79,12 +82,22 @@ export const InsertCard = React.forwardRef((props: InsertCardProps, ref) => {
       ref={ref}
       {...rest}
       hideSeparator
+      aria-labelledby="card-title header-secondary-content"
+      role="group"
       onKeyDown={handleKeyDown}
-      overrides={customOverrides(size, contentForCopy, headerSecondaryContent, headerTitleContent, headerActionButtons)}
+      overrides={customOverrides(
+        size,
+        contentForCopy,
+        headerSecondaryContent,
+        headerTitleContent,
+        headerActionButtons,
+        focusable,
+        tabIndex
+      )}
     >
       <div className={css({ position: 'relative' })}>
         <div className={css(outContentWrapper(expanded, size))}>
-          <div ref={contentRef} className={css(innerContentWrapper(size))}>
+          <div id="card-main-content" ref={contentRef} className={css(innerContentWrapper(size))}>
             {children}
           </div>
         </div>
@@ -98,6 +111,8 @@ export const InsertCard = React.forwardRef((props: InsertCardProps, ref) => {
             theme="tertiary-phantom"
             iconBefore={expanded ? 'arrow_drop_up' : 'arrow_drop_down'}
             onClick={() => setExpanded(!expanded)}
+            aria-expanded={expanded}
+            aria-controls="card-main-content"
           >
             {expanded ? 'Show less' : 'Show more'}
           </Button>

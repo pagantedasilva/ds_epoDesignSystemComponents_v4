@@ -26,7 +26,7 @@ export const PlaygroundLite = ({ ...args }: TooltipProps) => {
     >
       <Tooltip {...args} content={'Download invoice'}>
         <span>
-          <Button theme="primary">Hover here</Button>
+          <Button theme="primary">Tooltip trigger</Button>
         </span>
       </Tooltip>
     </div>
