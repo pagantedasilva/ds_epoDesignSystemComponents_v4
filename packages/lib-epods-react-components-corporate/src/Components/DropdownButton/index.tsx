@@ -4,6 +4,8 @@ import { overrides as baseOverrides, floatingStylesOverrides } from './overrides
 import { TOnClick } from '@epo/epods-react-components/lib/Components/Floating-ui/types';
 import { DropdownButtonProps } from './types';
 
+export type { IMenuItem, IMenuItemBase } from '@epo/epods-react-components/lib/Components/Floating-ui/types';
+
 export const DropdownButton = React.forwardRef((props: DropdownButtonProps, ref: React.Ref<HTMLButtonElement>) => {
   const { overrides, size, stylesOverrides, onClick, buttonComponent, ...rest } = props;
 

@@ -1,0 +1,47 @@
+[epo-theme='corporate'] [data-epo='epo-eventdate-#{$version}'] {
+  /* root container */
+  --epods--eventdate-root-simple-shadow: 0 var(--epods--space-inset-xxs) var(--epods--space-inset-xl) 0
+    var(--epods--color-corporate-neutral-grey-transparent-40);
+  --epods--eventdate-root-simple-background-color: var(--epods--color-corporate-neutral-white);
+  --epods--eventdate-root-simple-border-radius: var(--epods--border-radius);
+  --epods--eventdate-root-simple-padding: var(--epods--border-width);
+  --epods--eventdate-root-simple-padding-top: 0;
+  --epods--eventdate-root-simple-padding-right: var(--epods--eventdate-root-simple-padding);
+  --epods--eventdate-root-simple-padding-bottom: var(--epods--eventdate-root-simple-padding);
+  --epods--eventdate-root-simple-padding-left: var(--epods--eventdate-root-simple-padding);
+
+  /* month label */
+  --epods--eventdate-month-padding-top: var(--epods--space-inset-xxs);
+  --epods--eventdate-month-padding-right: var(--epods--space-inset-xs2);
+  --epods--eventdate-month-padding-bottom: var(--epods--space-inset-xxs);
+  --epods--eventdate-month-padding-left: var(--epods--space-inset-xs2);
+  --epods--eventdate-month-font-size: var(--epods--font-size-tiny);
+  --epods--eventdate-month-line-height: var(--epods--line-height-tiny);
+  --epods--eventdate-month-font-weight: var(--epods--text-regular-font-weight);
+
+  /* widths */
+  --epods--eventdate-root-color-min-width: 72px;
+  --epods--eventdate-root-simple-min-width: 72px;
+  --epods--eventdate-root-range-min-width: 72px;
+
+  /* colors and borders */
+  --epods--eventdate-color-month-border-colour-gradient-first: var(--epods--color-corporate-red-43);
+  --epods--eventdate-color-month-border-colour-gradient-second: var(--epods--color-corporate-red);
+  --epods--eventdate-color-day-border-colour: var(--epods--color-corporate-cool-grey-73);
+  --epods--eventdate-color-day-border-radius: var(--epods--border-radius);
+  --epods--eventdate-color-day-color: var(--epods--color-corporate-cool-grey-47);
+  --epods--eventdate-color-day-border-top: 0;
+
+  /* day cell */
+  --epods--eventdate-day-border-radius: calc(
+    var(--epods--eventdate-root-simple-border-radius) - var(--epods--eventdate-root-simple-padding)
+  );
+  --epods--eventdate-day-padding-top: var(--epods--space-inset-xs2);
+  --epods--eventdate-day-padding-right: var(--epods--space-inset-xs2);
+  --epods--eventdate-day-padding-bottom: var(--epods--space-inset-xs2);
+  --epods--eventdate-day-padding-left: var(--epods--space-inset-xs2);
+  --epods--eventdate-day-background-color: var(--epods--color-corporate-neutral-black-transparent-40);
+  --epods--eventdate-day-color: var(--epods--color-corporate-neutral-white);
+  --epods--eventdate-day-font-size: var(--epods--font-size-p);
+  --epods--eventdate-day-line-height: var(--epods--line-height-p);
+}

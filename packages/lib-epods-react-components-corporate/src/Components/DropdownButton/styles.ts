@@ -38,7 +38,7 @@ export const menuItemRootStyles = (size: DropdownProps['size'], item?: IMenuItem
     ...marginSize('0', '0', '0', '0'),
   }) as StyleObject;
 
-export const ulStyles = {
+export const ulStyles: StyleObject = {
   ...paddingSize(
     'var(--epods--space-inset-xxs)',
     'var(--epods--space-inset-xxs)',

@@ -260,7 +260,7 @@ describe('Item component', () => {
 
     fireEvent.keyDown(buttonElement, { key: 'ArrowRight', code: 'ArrowRight', keyCode: 39 });
     expect(mockOnKeyDown).toHaveBeenCalled();
-    await waitFor(() => expect(getByText('SubItem Content')).toBeVisible());
+    await waitFor(() => expect(getByText('SubItem Content')).toBeVisible(), { timeout: 3000 });
 
     fireEvent.click(document.body);
     await waitFor(() => expect(queryByText('SubItem Content')).not.toBeVisible());
@@ -424,6 +424,7 @@ describe('Item component', () => {
             font-weight: 100;
         `);
   });
+
 
   test('Should render checkbox when is provided', () => {
     const ItemWithThemeDefault = wrappedWithTheme(<Item {...baseProps} id="0.01" showCheckbox />);

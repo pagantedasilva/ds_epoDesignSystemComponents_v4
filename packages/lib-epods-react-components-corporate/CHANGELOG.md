@@ -14,7 +14,33 @@ Please update your package.json accordingly.
 > ⚠️ **IMPORTANT!**
 > Omitting the alias may result in incorrect version resolution or package unavailability due to GAR cleanup routines.
 
-#
+## 4.2.0-rc.1 (2026-03-11)
+
+### Feat
+
+- **FileUpload**: introduced a new component ([readme](https://git.epo.org/design-system/ds_epoDesignSystemComponents_v4/tree/develop/packages/lib-epods-react-components-corporate/src/Components/FileUpload#fileupload))
+- **Select**: introduced a new component ([readme](https://git.epo.org/design-system/ds_epoDesignSystemComponents_v4/blob/develop/packages/lib-epods-react-components-corporate/src/Components/Select/README.md#select))
+- **EventDate**: introduced a new component ([readme](https://git.epo.org/design-system/ds_epoDesignSystemComponents_v4/tree/develop/packages/lib-epods-react-components-corporate/src/Components/EventDate#eventdate))
+- **TableOfContents**: introduced a new component that displays hierarchical navigation structures ([readme](https://git.epo.org/design-system/ds_epoDesignSystemComponents_v4/tree/develop/packages/lib-epods-react-components-corporate/src/Components/TableOfContents/README.md))
+
+- **SearchField**: added a clear function and icon so the users can remove entered input with a single click ([#532](https://git.epo.org/design-system/ds_epoDesignSystemComponents_v4/pull/532))
+
+### Bug fixes
+
+- **Grid** ([#572](https://git.epo.org/design-system/ds_epoDesignSystemComponents_v4/pull/572)):
+  - updated grid gutter and `.container` margin for the corresponding breakpoints
+  - fixed the columns' responsive behaviour
+
+- **Button**: updated paddings ([#486](https://git.epo.org/design-system/ds_epoDesignSystemComponents_v4/pull/486)):
+  - for large buttons, horizontal paddings are now 16 px (instead of 18 px), vertical - 12 px (instead of 14 px)
+  - for medium and small buttons, horizontal paddings are now 8 px (instead of 12 px)
+
+### Documentation
+
+- **DropdownButton** (Storybook): added **Sorting** pattern story that shows how to implement a sorting functionality by utilising a `DropdownButton` component
+- **Filter** (Storybook): fixed incorrect parent checkbox behaviour for multi-level filter in **Playground Lite** story
+
+---
 
 ## 4.2.0-rc.0 (2025-12-22)
 

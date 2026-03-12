@@ -42,15 +42,15 @@ export const argTypes = {
       category: 'Theme',
       disable: false,
       type: {
-        summary: 'small | normal | large',
+        summary: 'small | medium | large',
       },
 
       defaultValue: {
-        summary: 'normal',
+        summary: 'medium',
       },
     },
-    control: { type: 'select', options: ['small', 'normal', 'large'] },
-    defaultValue: 'normal',
+    control: { type: 'select', options: ['small', 'medium', 'large'] },
+    defaultValue: 'medium',
   },
   icon: {
     description: 'Defines if is shown as an icon',

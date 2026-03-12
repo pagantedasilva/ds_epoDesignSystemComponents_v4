@@ -29,7 +29,10 @@
     }
 
     /** FILE UPLOAD **/
+
     .p-fileupload {
+      font-size: var(--epods--font-size-small);
+
       .p-fileupload-container {
         border: dashed 1px;
         border-radius: 5px;
@@ -44,6 +47,7 @@
           background-color: var(--epods--color-bg-primary);
           color: var(--epods--color-text-button);
           fill: var(--epods--color-text-button);
+          border: none !important;
 
           &:hover {
             color: var(--epods--color-text-button);
@@ -74,6 +78,7 @@
           background-color: var(--epods--color-bg-tertiary);
           color: var(--epods--color-text-button-tertiary);
           fill: var(--epods--color-text-button-tertiary);
+          border: none !important;
 
           &:hover {
             color: var(--epods--color-text-button-tertiary);
@@ -100,10 +105,11 @@
         }
 
         &.p-fileupload-cancel-button {
-          background-color: var(--epods--color-bg-secondary);
-          color: var(--epods--color-text-button-secondary);
-          fill: var(--epods--color-text-button-secondary);
+          background-color: var(--epods--color-corporate-cool-grey-87);
+          color: var(--epods--color-corporate-cool-grey-15);
+          fill: var(--epods--color-corporate-cool-grey-15);
           margin-right: var(--epods--space-inset-s);
+          border: none !important;
 
           &:hover {
             color: var(--epods--color-text-button-secondary);
@@ -146,6 +152,13 @@
         text-decoration: none !important;
       }
 
+      .p-fileupload-buttonbar .p-button {
+        &:focus,
+        &:focus-visible {
+          outline: none !important;
+        }
+      }
+
       .p-fileupload-containerTemplate {
         display: flex;
         align-items: center;
@@ -163,15 +176,18 @@
 
       .p-fileupload-headerTemplate {
         border: none;
-        padding-left: 0px;
-        padding-right: 0px;
+        padding-left: 0;
+        padding-right: 0;
+      }
+
+      .p-fileupload-fileDetails {
+        display: flex;
+        flex-direction: column;
       }
 
       .p-fileupload-nameStyle {
-        flex: 1 1 auto;
-        flex-grow: 1;
         text-align: left;
-        width: 64%;
+        width: 100%;
       }
 
       .p-fileupload-sizeStyle {
@@ -189,8 +205,47 @@
       }
 
       .p-fileupload-highlight {
-        background-color: var(--epods--color-bg-active);
+        background-color: var(--epods--color-signal-info-bg);
         border: var(--epods--border-width) dashed var(--epods--color-text-primary-action);
+      }
+
+      .p-button.p-component.p-button-icon-only.p-button-text.p-button-rounded.p-button-danger {
+        color: var(--epods--color-text-primary);
+        width: 16px;
+        height: 16px;
+
+        &:hover {
+          background: unset;
+        }
+      }
+
+      .p-fileupload-file-thumbnail {
+        display: none;
+      }
+
+      span[data-pc-section='filesize'] {
+        color: var(--epods--color-text-secondary);
+        font-family: var(--epods--font-base);
+        font-size: var(--epods--font-size-small);
+        font-style: normal;
+        font-weight: var(--epods--text-regular-font-weight);
+        line-height: var(--epods--line-height-c5s);
+      }
+
+      span.p-fileupload-file-badge.p-badge.p-component.p-badge-warning {
+        font-family: var(--epods--font-base-semibold);
+        font-style: normal;
+        font-weight: var(--epods--text-semibold-font-weight);
+        line-height: var(--epods--line-height-small);
+        background: unset;
+        color: var(--epods--color-corporate-warning-text);
+        font-size: var(--epods--font-size-small);
+      }
+
+      span.p-fileupload-file-badge.p-badge.p-component.p-badge-success {
+        background: unset;
+        color: var(--epods--color-corporate-success);
+        font-size: var(--epods--font-size-small);
       }
 
       // Each fileupload row of item has bottom padding of 14px.
@@ -211,6 +266,7 @@
     }
   }
 }
+
 [epo-theme='corporate'] {
   /** STEPS */
   .p-steps[data-placement='left'] {

@@ -29,7 +29,7 @@ export const argTypes = {
     description: 'Container class name',
     control: {
       type: 'select',
-      options: ['container', 'container-fluid', 'container-xl'],
+      options: ['container', 'container-fluid', 'container-xl', 'container-fixed'],
     },
     defaultValue: 'container',
     table: {

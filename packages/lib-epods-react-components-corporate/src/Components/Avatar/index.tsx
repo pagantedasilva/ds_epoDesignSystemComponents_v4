@@ -5,14 +5,14 @@ import { AvatarProps } from './types';
 import { MIcon } from '@epo/epods-react-components/lib/Components/Icon';
 
 export const Avatar = React.forwardRef((props: AvatarProps, ref) => {
-  const { children, shape = 'circle', name, size = 'normal', icon = false, ...rest } = props;
+  const { children, shape = 'circle', name, size = 'medium', icon = false, ...rest } = props;
 
   const sizeMapping = {
     small: {
       baseSize: 'mini',
       iconSize: 'var(--epods--avatar-min-icon-size)',
     },
-    normal: {
+    medium: {
       baseSize: 'default',
       iconSize: 'var(--epods--avatar-default-icon-size)',
     },

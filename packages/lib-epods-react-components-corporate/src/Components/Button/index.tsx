@@ -4,9 +4,19 @@ import { ButtonProps, SHAPE, BUTTON_SIZE, ICON_BUTTON_SIZE } from './types';
 import { overrides } from './overrides';
 import { MIcon } from '@epo/epods-react-components/lib/Components/Icon';
 import { getIconSize } from './styles';
+import { mergeOverrides } from 'baseui';
 
 export const Button = React.forwardRef((props: ButtonProps, ref) => {
-  const { children, size = 'medium', iconBefore, onlyIcon, iconAfter, shape = 'rounded', ...rest } = props;
+  const {
+    children,
+    size = 'medium',
+    iconBefore,
+    onlyIcon,
+    iconAfter,
+    shape = 'rounded',
+    overrides: customOverrides,
+    ...rest
+  } = props;
 
   const renderIcon = (icon: ReactNode | string) =>
     typeof icon === 'string' ? (
@@ -22,10 +32,10 @@ export const Button = React.forwardRef((props: ButtonProps, ref) => {
       shape={SHAPE[shape]}
       {...(iconBefore && { startEnhancer: renderIcon(iconBefore) })}
       {...(iconAfter && { endEnhancer: renderIcon(iconAfter) })}
-      overrides={{ ...overrides(props) }}
+      overrides={mergeOverrides(overrides(props), customOverrides)}
       {...rest}
     >
-      {!onlyIcon && children}
+      {!onlyIcon && <span className="pl-xxs pr-xxs">{children}</span>}
     </BaseButton>
   );
 });

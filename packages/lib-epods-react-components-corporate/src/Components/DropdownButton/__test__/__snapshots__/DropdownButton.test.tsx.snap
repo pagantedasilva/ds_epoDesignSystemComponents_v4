@@ -20,7 +20,11 @@ exports[`DropdownButton component Core Functionality should match the snapshot 1
         part="epo-button-40x"
         shape="round"
       >
-        Click Me
+        <span
+          class="pl-xxs pr-xxs"
+        >
+          Click Me
+        </span>
          
       </button>
     </div>

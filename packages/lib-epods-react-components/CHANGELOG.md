@@ -17,6 +17,7 @@ Please update your package.json accordingly.
 ### Feat
 
 - **Aside** ([#496](https://git.epo.org/design-system/ds_epoDesignSystemComponents_v4/pull/496)):
+
   - improved orientation support. By using `orientation : "left" | "right"`, now you can:
     - place the component to the right
     - use both left and right sidebar layouts on the same page
@@ -32,6 +33,7 @@ Please update your package.json accordingly.
     - updated to `onSizeChanged({ event, selectedIndex })` instead of `onSizeChanged(event, selectedIndex)`
 
 - **FloatingUI** ([#536](https://git.epo.org/design-system/ds_epoDesignSystemComponents_v4/pull/536), [original DS v3 PR](https://git.epo.org/design-system/ds_epoDesignSystemComponents/pull/196)):
+
   - enhanced the control over the component to prevent the styles from breaking in the MFE applications:
     - added a possibility to override `root` for `FloatingPortal` component via `portalRoot` prop
     - added a container wrapper `ulListWrapperStyles` to the list items and style overrides for it
@@ -61,7 +63,7 @@ Please update your package.json accordingly.
   - added tooltips to buttons
 - **Utilities** (Storybook): updated the **Example** story with additional columns type, group and status
 - **Layout** (Storybook): cleaned up the **Examples** sub-stories and added **Columns** stories with different use cases
-  
+
 ---
 
 ## 4.7.0 (2026-02-04)

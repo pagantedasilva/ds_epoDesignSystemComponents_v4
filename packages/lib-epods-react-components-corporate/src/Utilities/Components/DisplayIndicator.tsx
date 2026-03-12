@@ -12,18 +12,18 @@ export const DisplayIndicator = ({ onChange, children, ...props }: any) => {
   const [w, setW] = React.useState<any>(0);
 
   const getVP = (clientWidth: any) => {
-    let _CVP = 'Smartphone XS';
+    let _CVP = 'Smartphone XS < 576px';
     if (clientWidth >= smartphoneplusSM) {
-      _CVP = 'Smartphone plus SM < 576px';
+      _CVP = 'Smartphone plus SM \u2265 576px';
     }
     if (clientWidth >= tabletportraitMD) {
-      _CVP = 'Tablet portrait MD < 768px';
+      _CVP = 'Tablet portrait MD \u2265 768px';
     }
     if (clientWidth >= tabletlandscapeLG) {
-      _CVP = 'Tablet landscape LG < 992px';
+      _CVP = 'Tablet landscape LG \u2265 992px';
     }
     if (clientWidth >= epolaptopsmallXL) {
-      _CVP = 'Laptop small XL > 1200px';
+      _CVP = 'Laptop small XL \u2265 1200px';
     }
 
     return _CVP;
@@ -33,7 +33,7 @@ export const DisplayIndicator = ({ onChange, children, ...props }: any) => {
     <Container
       onChange={(_vars: any, width: any) => {
         setW(getVP(width));
-        onChange && onChange(width);
+        onChange?.(width);
       }}
       {...props}
     >

@@ -5,10 +5,10 @@ import { LocationOn } from '@epo/epods-svg-icons/lib/Icons/LocationOn';
 import { ThumbUp } from '@epo/epods-svg-icons/lib/Icons/ThumbUp';
 import React from 'react';
 import { useStyletron } from '../../../Themes';
-import { CalendarBadge, CalendarBadgeDay, CalendarBadgeMonth } from '../../CalendarBadge';
+import { EventDate } from '../../EventDate';
+import { Chip } from '../../Chip';
 import { Card, CardImage } from '../../Card';
 import { CategoryLabel } from '../../CategoryLabel';
-import { Chip } from '../../Chip';
 
 export default {
   title: 'Information/Card/Variants',
@@ -21,16 +21,17 @@ export const _Events = () => {
     <Card shadow={false}>
       <CardImage url="https://picsum.photos/600/300">
         <CategoryLabel className="mt-m position-absolute">Event</CategoryLabel>
-        <CalendarBadge
+        <EventDate
           className={css({
             position: 'absolute',
             right: 'var(--epods--space-inset-xs)',
             bottom: 'var(--epods--space-inset-xs)',
           })}
-        >
-          <CalendarBadgeMonth>Jan</CalendarBadgeMonth>
-          <CalendarBadgeDay>30</CalendarBadgeDay>
-        </CalendarBadge>
+          type="date"
+          variant="simple"
+          month="Jan"
+          date="22"
+        />
       </CardImage>
       <div className="mt-m d-flex flex-column gap-xs">
         <div>

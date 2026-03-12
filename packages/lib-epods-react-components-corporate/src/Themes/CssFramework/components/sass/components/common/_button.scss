@@ -4,14 +4,14 @@
 [epo-theme='corporate'] ::part(epo-upload-#{$version}) {
   --epods--button-font-family-weight: var(--epods--font-base-semibold);
 
-  --epods--button-large-vertical-padding: var(--epods--space-inset-m);
+  --epods--button-large-vertical-padding: var(--epods--space-inset-s);
   --epods--button-default-vertical-padding: var(--epods--space-inset-s);
   --epods--button-compact-vertical-padding: var(--epods--space-inset-s);
   --epods--button-mini-vertical-padding: var(--epods--space-inset-s);
 
-  --epods--button-large-horizontal-padding: 22px;
-  --epods--button-default-horizontal-padding: var(--epods--space-inset-s3);
-  --epods--button-compact-horizontal-padding: var(--epods--space-inset-s3);
+  --epods--button-large-horizontal-padding: var(--epods--space-inset-m);
+  --epods--button-default-horizontal-padding: var(--epods--space-inset-xs2);
+  --epods--button-compact-horizontal-padding: var(--epods--space-inset-xs2);
   --epods--button-mini-horizontal-padding: var(--epods--space-inset-xs);
 
   --epods--button-large-height: 52px;
@@ -24,10 +24,10 @@
   --epods--button-onlyicon-compact-width: 32px;
   --epods--button-onlyicon-mini-width: 20px;
 
-  --epods--button-large-icon-margin: var(--epods--space-inset-xs2);
-  --epods--button-default-icon-margin: var(--epods--space-inset-xs2);
-  --epods--button-compact-icon-margin: var(--epods--space-inset-xxxs);
-  --epods--button-mini-icon-margin: var(--epods--space-inset-xs2);
+  --epods--button-large-icon-margin: 0px;
+  --epods--button-default-icon-margin: 0px;
+  --epods--button-compact-icon-margin: 0px;
+  --epods--button-mini-icon-margin: 0px;
 
   --epods--button-large-font-size: var(--epods--font-size-h6);
   --epods--button-default-font-size: var(--epods--font-size-h6);

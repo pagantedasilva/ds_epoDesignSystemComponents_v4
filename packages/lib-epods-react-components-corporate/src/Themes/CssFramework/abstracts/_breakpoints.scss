@@ -6,11 +6,14 @@ $tablet-portrait-md: 768px;
 $tablet-landscape-lg: 992px;
 $epo-laptop-small-xl: 1200px;
 
-$grid-gutter-side: 12px;
-$grid-gutter: 24px;
+$grid-portable-gutter-side: 8px;
+$grid-portable-gutter: 16px;
+$grid-desktop-gutter-side: 12px;
+$grid-desktop-gutter: 24px;
 $grid-fluid-margin: auto;
 $grid-smartphone-margin: auto;
-$grid-portable-margin: 12px;
+$grid-portable-margin: 16px;
+$grid-desktop-margin: 32px;
 
 // FLEXBOX CSS GRID
 // -------------------------
@@ -18,32 +21,32 @@ $grid-portable-margin: 12px;
 
 // smartphone-xs grid ::XS
 $grid-smartphone-xs-columns: 4;
-$grid-smartphone-xs-sideMargin: 16px;
-$grid-smartphone-xs-gutter: 16px;
+$grid-smartphone-xs-sideMargin: $grid-portable-margin - $grid-portable-gutter-side;
+$grid-smartphone-xs-gutter: $grid-portable-gutter;
 $grid-smartphone-xs-breakpoint: $smartphone-xs;
 
 // smartphone-sm grid ::SM
 $grid-smartphone-sm-columns: 4;
-$grid-smartphone-sm-sideMargin: 16px;
-$grid-smartphone-sm-gutter: 16px;
+$grid-smartphone-sm-sideMargin: $grid-portable-margin - $grid-portable-gutter-side;
+$grid-smartphone-sm-gutter: $grid-portable-gutter;
 $grid-smartphone-sm-breakpoint: $smartphone-plus-xs;
 
 // tablet-md grid ::MD
 $grid-tablet-md-columns: 12;
-$grid-tablet-md-sideMargin: 32px;
-$grid-tablet-md-gutter: 16px;
+$grid-tablet-md-sideMargin: $grid-desktop-margin - $grid-portable-gutter-side;
+$grid-tablet-md-gutter: $grid-portable-gutter;
 $grid-tablet-md-breakpoint: $tablet-portrait-md;
 
 // tablet-lg grid ::LG
 $grid-tablet-lg-columns: 12;
-$grid-tablet-lg-sideMargin: 48px;
-$grid-tablet-lg-gutter: 24px;
+$grid-tablet-lg-sideMargin: $grid-desktop-margin - $grid-desktop-gutter-side;
+$grid-tablet-lg-gutter: $grid-desktop-gutter;
 $grid-tablet-lg-breakpoint: $tablet-landscape-lg;
 
 // laptop grid ::XL2
 $grid-laptop-columns: 12;
-$grid-laptop-sideMargin: 32px;
-$grid-laptop-gutter: 24px;
+$grid-laptop-sideMargin: $grid-desktop-margin - $grid-desktop-gutter-side;
+$grid-laptop-gutter: $grid-desktop-gutter;
 $grid-laptop-breakpoint: $epo-laptop-small-xl;
 
 ///Z-index

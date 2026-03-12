@@ -1,7 +1,6 @@
 import React from 'react';
 import { Aside, AsideProps } from '..';
 import { Button } from '../../Button';
-import { useStyletron } from '../../../Themes';
 import { Primary, ArgsTable, PRIMARY_STORY } from '@storybook/addon-docs';
 import { Decorator } from '../../../Utilities/Storybook/DocsDecorator';
 import { examplesJson, infoDescription } from './config/DocsConfig';
@@ -75,8 +74,7 @@ export const PlaygroundLite = ({ ...args }: AsideProps) => {
         </Button>
       </div>
       <div className="bg-canvas d-flex overflow-hidden" style={{ height: '600px' }}>
-        <div
-          className='bg h-100' >
+        <div className="bg h-100">
           <Aside
             {...args}
             orientation="left"
@@ -99,7 +97,7 @@ export const PlaygroundLite = ({ ...args }: AsideProps) => {
             minimumOverlayWidth={args.minimumOverlayWidth}
             maximumOverlayWidth={args.maximumOverlayWidth}
           >
-            <div className='p-m1'>
+            <div className="p-m1">
               <h3>Playground Lite</h3>
               <p>
                 This story demonstrates all Aside features: drag resize, keyboard resize (arrow keys), size buttons
@@ -198,7 +196,6 @@ export const AsideVersion = ({ defaultIsExpanded = true, ...args }: AsideProps) 
 };
 
 export const BothSides = (args: AsideProps) => {
-
   const [leftOpen, setLeftOpen] = React.useState(true);
   const [leftPinned, setLeftPinned] = React.useState(false);
 
@@ -271,7 +268,7 @@ export const BothSides = (args: AsideProps) => {
           </Button>
         </div>
       </div>
-      <div className='bg-canvas d-flex overflow-hidden position-relative' style={{ height: '600px' }} >
+      <div className="bg-canvas d-flex overflow-hidden position-relative" style={{ height: '600px' }}>
         {/* Left Aside */}
         <Aside
           orientation="left"
@@ -287,7 +284,7 @@ export const BothSides = (args: AsideProps) => {
           defaultSizeIndex={args.defaultSizeIndex}
           onKeyDownResize={(e, refs) => handleKeyDownResize(e, refs, leftPinned)}
         >
-          <div className='p-m1'>
+          <div className="p-m1">
             <h3>Left Sidebar</h3>
             <p>
               This is the left aside panel. It can be independently controlled with its own open/close and pin states.
@@ -301,8 +298,7 @@ export const BothSides = (args: AsideProps) => {
         </Aside>
 
         {/* Main Content Area */}
-        <div
-          className='p-m1 overflow-auto' style={{ flex: '1' }} >
+        <div className="p-m1 overflow-auto" style={{ flex: '1' }}>
           <div className={`p-m m-m bg border border-light rounded`}>
             <h2>Main Content</h2>
             <p>
@@ -337,7 +333,7 @@ export const BothSides = (args: AsideProps) => {
           defaultSizeIndex={args.defaultSizeIndex}
           onKeyDownResize={(e, refs) => handleKeyDownResize(e, refs, rightPinned)}
         >
-          <div className='p-m1' >
+          <div className="p-m1">
             <h3>Right Sidebar</h3>
             <p>This is the right aside panel. It operates independently from the left aside with its own state.</p>
             <ul>

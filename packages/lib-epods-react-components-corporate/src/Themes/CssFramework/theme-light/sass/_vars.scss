@@ -52,7 +52,7 @@
 
   /* Backgrounds */
   --epods--color-bg-canvas: var(--epods--color-grey-100);
-  --epods--color-bg: var(--epods--color-grey-0);
+  --epods--color-bg: var(--epods--color-corporate-neutral-white);
   --epods--color-bg-light: var(--epods--color-corporate-cool-grey-97);
 
   //NEW TABLE STRIPPED
@@ -391,4 +391,9 @@
 	Close Button
 	*/
   --epods--closebutton-size: 24px;
+
+  /**
+	TableOfContents
+	*/
+  --epods--color-bg-toc-active: var(--epods--color-corporate-cool-grey-92);
 }

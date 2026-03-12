@@ -498,6 +498,13 @@
       text-decoration: none !important;
     }
 
+    .p-fileupload-buttonbar .p-button {
+      &:focus,
+      &:focus-visible {
+        outline: none !important;
+      }
+    }
+
     .p-fileupload-containerTemplate {
       display: flex;
       align-items: center;

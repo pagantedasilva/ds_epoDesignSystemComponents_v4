@@ -12,7 +12,7 @@ export default {
 
 export const PlaygroundLite = (props: FilterProps) => {
   const initialItems = getMockItems(props.type);
-  const { items, toggleItem, selectAll, resetFilter, hasSelections } = useFilter(initialItems);
+  const { items, toggleItem, selectAll, resetFilter, hasSelections, toggleSubItems } = useFilter(initialItems);
   const [isOpen, setIsOpen] = React.useState(false);
 
   return (
@@ -36,6 +36,9 @@ export const PlaygroundLite = (props: FilterProps) => {
           isOpen,
           onClickOutside: () => setIsOpen(false),
         }}
+        {...(props.type === 'multi-level' && {
+          parentCheckboxHandler: (_, receivedItem) => toggleSubItems(receivedItem.id),
+        })}
       />
     </div>
   );

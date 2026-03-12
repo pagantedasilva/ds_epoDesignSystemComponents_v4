@@ -197,7 +197,6 @@ Please update your imports to use the select component moving forward.
 | DropdownContainerStyle | Property deprecated, use `selectStylesOverrides` instead |
 | DropdownStyle          | Property deprecated, use `selectStylesOverrides` instead |
 
-
 ## FloatingUI `BREAKING_CHANGES`
 
 Updated `stylesOverrides` params to support both static style objects and dynamic style functions.
@@ -210,7 +209,6 @@ Updated `stylesOverrides` params to support both static style objects and dynami
 | stylesOverrides.itemWrapperStyles   | New interface: `StyleObject  ((params: StyleParams) => StyleObject)` |
 | stylesOverrides.menuItemRootStyles  | New interface: `StyleObject  ((params: StyleParams) => StyleObject)` |
 | stylesOverrides.ulListWrapperStyles | New interface: `StyleObject  ((params: StyleParams) => StyleObject)` |
-
 
 ## Header `BREAKING_CHANGES`
 
@@ -239,8 +237,8 @@ Please update your imports to use the `HeaderNeutral` component moving forward.
 | zIndex            | Same prop name                                         |
 | backgroundColor   | Property removed                                       |
 | size              | Same prop name                                         |
-=======
 
+=======
 
 ## HeaderNeutral `PROPS_CLEANUP`
 

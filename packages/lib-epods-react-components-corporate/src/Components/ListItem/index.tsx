@@ -14,7 +14,7 @@ import {
 import { Button } from '../Button';
 import { useStyletron } from '../../Themes';
 import { useSimpleFocusManager } from '@epo/epods-react-components/lib/Lib/SimpleFocusManager';
-import { CalendarBadge, CalendarBadgeDay, CalendarBadgeMonth } from '../CalendarBadge';
+import { EventDate } from '../EventDate';
 import { Chip } from '../Chip';
 import ListItemProps from './types';
 
@@ -95,16 +95,17 @@ export const ListItem = ({
             <div className={`${imageClassName ?? ''} ${css(itemListImageStyles(disableResponsiveness))}`}>
               {image}
               {calendar && (
-                <CalendarBadge
-                  className={`${css({
+                <EventDate
+                  type="date"
+                  variant="simple"
+                  month={calendar.toLocaleString('en-GB', { month: 'short' })}
+                  date={String(calendar.getDate())}
+                  className={css({
                     position: image ? 'absolute' : 'relative',
                     bottom: 'var(--epods--space-inset-xs)',
                     right: 'var(--epods--space-inset-xs)',
-                  })}`}
-                >
-                  <CalendarBadgeMonth>{calendar.toLocaleString('en-GB', { month: 'short' })}</CalendarBadgeMonth>
-                  <CalendarBadgeDay>{calendar.getDate()}</CalendarBadgeDay>
-                </CalendarBadge>
+                  })}
+                />
               )}
             </div>
           )}

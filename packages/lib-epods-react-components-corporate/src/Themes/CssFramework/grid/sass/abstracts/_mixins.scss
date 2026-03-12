@@ -552,7 +552,6 @@
 // --------------------------------------------------
 // Create row for grid system
 @mixin make-row($gutter) {
-  // width: 100%;
   display: flex;
   flex-wrap: wrap;
   margin-right: math.div($gutter, -2);
@@ -569,13 +568,35 @@
   display: block;
   max-width: col-width($i, $columns);
   flex: 0 0 col-width($i, $columns);
-  @include gutter($gutter);
 }
 
 // Gutter
 @mixin gutter($gutter) {
   padding-left: $gutter * 0.5;
   padding-right: $gutter * 0.5;
+}
+
+//Columns Gutter
+@mixin columns-gutter($gutter, $max-columns) {
+  @include gutter($gutter);
+
+  &-auto {
+    @include gutter($gutter);
+  }
+
+  $variants: xs, sm, md, lg, xl;
+
+  @each $variant in $variants {
+    &-#{$variant} {
+      @include gutter($gutter);
+    }
+
+    @for $i from 1 through $max-columns {
+      &-#{$variant}-#{$i} {
+        @include gutter($gutter);
+      }
+    }
+  }
 }
 
 // Columns Loop
@@ -597,7 +618,6 @@
   &-#{$name} {
     @include flex-basis(0);
     @include flex-grow(1);
-    @include gutter($grid-gutter);
     max-width: 100%;
   }
 
@@ -623,7 +643,7 @@
   }
 
   &-#{$name}-#{'gutter'} {
-    @include gutter($grid-gutter);
+    @include gutter($gutter);
   }
 }
 // Columns Loop
@@ -683,20 +703,20 @@
   }
 }
 
-@mixin container-base($margin) {
+@mixin container-base($margin, $padding: $grid-portable-gutter-side) {
   margin-right: $margin;
   margin-left: $margin;
   width: auto;
-  padding-right: $grid-gutter-side;
-  padding-left: $grid-gutter-side;
+  padding-right: $padding;
+  padding-left: $padding;
   @include no-gutter();
 }
 
-@mixin container-base-important($margin) {
+@mixin container-base-important($margin, $padding: $grid-portable-gutter-side) {
   margin-right: $margin !important;
   margin-left: $margin !important;
   width: auto;
-  padding-right: $grid-gutter-side;
-  padding-left: $grid-gutter-side;
+  padding-right: $padding;
+  padding-left: $padding;
   @include no-gutter();
 }

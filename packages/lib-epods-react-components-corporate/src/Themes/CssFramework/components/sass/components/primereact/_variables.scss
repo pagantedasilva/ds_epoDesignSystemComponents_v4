@@ -444,8 +444,8 @@ $tabviewContentTextColor: $panelContentTextColor !default;
 $tabviewContentPadding: $panelContentPadding !default;
 
 //upload
-$fileUploadProgressBarHeight: 0.25rem !default;
-$fileUploadContentPadding: 2rem 1rem !default;
+$fileUploadProgressBarHeight: 4px !default;
+$fileUploadButtonPanelSpacing: 8px 0 16px;
 
 //scrollpanel
 $scrollPanelTrackBorder: 0 none !default;

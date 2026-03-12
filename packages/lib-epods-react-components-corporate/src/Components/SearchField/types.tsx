@@ -17,6 +17,6 @@ export type SearchFieldProps = Omit<
 > & {
   buttonIcon?: string;
   buttonLabel?: string;
-  onSearch?: (value: string, event?: Event) => void;
+  onSearch?: (value: string, event?: React.SyntheticEvent<HTMLButtonElement, Event>) => void;
   size?: 'medium' | 'large';
 };
