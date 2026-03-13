@@ -56,6 +56,9 @@ jobs:
         run: node generate-version-feed.js --packageName ${{ env.PACKAGE_NAME }}
         working-directory: gar
 
+      - name: Format file
+        run: npx prettier --write gar/${{ env.PACKAGE_NAME }}/version-feed.json
+
       - name: Check for version-feed updates
         id: check-updates
         run: |
