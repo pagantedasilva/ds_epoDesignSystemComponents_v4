@@ -13,19 +13,16 @@ const TEST_COMPONENTS_REVIEW = [
 /** @type {import('jest').Config} */
 const config = {
   preset: 'ts-jest',
-  testEnvironment: 'node',
+  testEnvironment: 'jsdom',
   transform: {
     '^.+\\.(js?)$': 'babel-jest',
   },
   testPathIgnorePatterns: ['/node_modules/', '/lib/', 'test-utils.tsx', ...TEST_COMPONENTS_REVIEW],
-  testRegex: '(/test/.*|\\.(test|spec))\\.(ts|tsx|js)$',
+  testRegex: String.raw`(/test/.*|\.(test|spec))\.(ts|tsx|js)$`,
   moduleFileExtensions: [...defaults.moduleFileExtensions, 'ts', 'tsx'],
   moduleNameMapper: {
-    '^.+\\.(css|less|scss)$': 'ts-jest',
-    '\\.(jpg|jpeg|png|gif|eot|otf|webp|ttf|woff|woff2|mp4|webm|wav|mp3|m4a|aac|oga)$':
-      '<rootDir>/__mocks__/fileMock.ts',
     '^.+\\.svg$': '<rootDir>/svgTransform.js',
-    '^.+\\.(css|less|scss)$': 'identity-obj-proxy',
+    '^.+\\.(css|less|scss)$': 'identity-obj-proxy', // styles.container -> 'container'
   },
   setupFilesAfterEnv: ['./setup-jest.js'],
   coveragePathIgnorePatterns: [
@@ -35,7 +32,6 @@ const config = {
     '/*.stories.{js,jsx,ts,tsx}',
     '/MockData',
     '/Utilities',
-    '/Icons',
     '/Lib',
     '/Themes',
     '/__test__',
@@ -53,14 +49,13 @@ const config = {
     '/src/Components/Plugins/index.tsx',
     '/src/Components/index.tsx',
     // Alias Components
-    '/src/Components/List-nested',    
-    '/src/Components/Select',
+    '/src/Components/List-nested',
+    '/src/Components/Dropdown',
     // PrimeReact components
     '/src/Components/Column-group',
     '/src/Components/Column',
     '/src/Components/Row',
     // Experimental components
-    '/src/Components/AppSwitcher',
     '/src/Components/Drag-and-drop',
     '/src/Components/Drag-and-drop-v2',
     '/src/Components/Drag-and-drop-v3',
