@@ -2,7 +2,7 @@ import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { axe, toHaveNoViolations } from 'jest-axe';
 import React from 'react';
 
-import { Select } from '../';
+import { Select } from '..';
 import { Dropdown as DropdownBase } from '../base';
 
 import { wrappedWithTheme } from '../../../Utilities/test/test-utils';
