@@ -37,7 +37,7 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
         with:
-          fetch-depth: 0 # fetch full history to avoid push conflicts
+          fetch-depth: 1
 
       - name: Set up Node.js
         uses: actions/setup-node@v4
@@ -98,5 +98,8 @@ jobs:
 
             ### Review checklist
             - [ ] Verify if updated list of packages is correct
+          labels: |
+            ignore-preview
+            ignore-changeset
 
           reviewers: 'ayakymova-external, mjoka-external'

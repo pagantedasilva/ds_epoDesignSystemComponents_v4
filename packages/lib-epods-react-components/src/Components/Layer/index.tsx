@@ -15,9 +15,9 @@ const tooltipBaseStyle = (props: any) => {
     fontFamily: 'var(--epods--font-base)',
     ...paddingSize(
       'var(--epods--space-inset-xs)',
-      'var(--epods--space-inset-s)', 
+      'var(--epods--space-inset-s)',
       'var(--epods--space-inset-xs)',
-      'var(--epods--space-inset-s)' 
+      'var(--epods--space-inset-s)'
     ),
     fontSize: 'var(--epods--tooltip-' + size + '-font-size)',
     lineHeight: 'var(--epods--tooltip-' + size + '-line-height)',
@@ -41,8 +41,8 @@ function Wrapper(props: any) {
         borderBottomRightRadius: 'var(--epods--tooltip-radius)',
         borderBottomLeftRadius: 'var(--epods--tooltip-radius)',
         position: 'absolute',
-        top: `${offset.top}px` || 0,
-        left: `${offset.left}px` || 0,
+        top: offset.top ? `${offset.top}px` : 0,
+        left: offset.left ? `${offset.left}px` : 0,
         boxShadow: '0 1px 2px rgba(94, 124, 143, 0.4)',
         '@media print': {
           visibility: 'hidden',
