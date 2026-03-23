@@ -97,7 +97,6 @@
     "@storybook/addon-essentials": "6.5.9",
     "@storybook/addon-links": "6.5.9",
     "@storybook/addon-postcss": "2.0.0",
-    "@storybook/addon-storyshots": "6.5.9",
     "@storybook/addon-storysource": "6.5.9",
     "@storybook/addon-viewport": "6.5.9",
     "@storybook/addons": "6.5.9",
@@ -196,7 +195,16 @@
     "webpack": "5.94.0",
     "webpack-bundle-analyzer": "4.10.1"
   },
-  "overrides": {
-    "webpack": "5.94.0"
+  "pnpm": {
+    "overrides": {
+      "webpack": ">=5.94.0",
+      "trim": ">=0.0.3",
+      "trim-newlines": ">=3.0.1",
+      "webpack-dev-middleware": ">=5.3.4",
+      "braces": ">=3.0.3",
+      "ip": "2.0.1",
+      "qs": ">=6.15.0",
+      "terser-webpack-plugin": ">=5.4.0"
+    }
   }
 }
