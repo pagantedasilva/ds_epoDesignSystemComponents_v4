@@ -2,6 +2,25 @@ import React from 'react';
 import { StyleObject } from 'styletron-react';
 import { BaseCustomProps } from '../../Utilities/types/SharedProps';
 
+export const LINK_SIZE = {
+  DEFAULT: 'default',
+  COMPACT: 'compact',
+  MINI: 'mini',
+} as const;
+
+export const LINK_AS = {
+  ANCHOR: 'a',
+  BUTTON: 'button',
+} as const;
+
+export const ICON_POSITION = {
+  BEFORE: 'before',
+  AFTER: 'after',
+} as const;
+
+export type LinkAs = (typeof LINK_AS)[keyof typeof LINK_AS];
+export type TIconPosition = (typeof ICON_POSITION)[keyof typeof ICON_POSITION];
+
 export declare const Size: {
   readonly default: 'default';
   readonly compact: 'compact';
@@ -16,6 +35,7 @@ export type TSize = keyof typeof Size | string;
 export interface ISharedOwnProps {
   /**
    * Renders component in disabled state
+   * Applies ONLY for component as button
    */
   disabled?: boolean;
   /**
@@ -42,7 +62,24 @@ export interface ISharedOwnProps {
    * Add custom styles to the icon if it is defined with iconBefore or iconAfter
    */
   iconStyles?: StyleObject;
+  /** Control underline behavior */
+  isUnderlined?: boolean;
+  /** The element type to render as */
+  as?: LinkAs | string;
 }
+
+// Props for renderIcon helper function
+export type RenderIconParams = {
+  icon: React.ReactNode | undefined;
+  position: TIconPosition;
+  size: TSize;
+  props: IDummyProps;
+  iconStylesProp: StyleObject | undefined;
+  css: (style: StyleObject) => string;
+  iconBeforeStyles: (props: IDummyProps) => StyleObject;
+  iconAfterStyles: (props: IDummyProps) => StyleObject;
+  iconStyles: (props: IDummyProps, customStyles?: StyleObject) => StyleObject;
+};
 
 type ISharedExternalProps = {}; // External libraries props shared between smart and dummy
 type ISharedProps = ISharedOwnProps & BaseCustomProps & Omit<React.ComponentProps<'a'>, 'ref'>; //ISharedExternalProps

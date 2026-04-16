@@ -81,7 +81,7 @@ export const PlaygroundLite = ({
             <SidebarItem icon="mode_edit" href="javascript:void(0)">
               Menu item
             </SidebarItem>
-            <SidebarItem icon="mode_edit" href="javascript:void(0)" isactive="true">
+            <SidebarItem icon="mode_edit" href="javascript:void(0)" isActive>
               Medium menu item
             </SidebarItem>
             <SidebarItem icon="mode_edit" href="javascript:void(0)">

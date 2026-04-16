@@ -52,7 +52,6 @@ export const PlaygroundLite = (args: any) => {
           {isUploadSuccessFull && (
             <Snackbar
               text="Files uploaded"
-   
               theme="positive"
               displayTitleOnTooltip={false}
               displayBlock

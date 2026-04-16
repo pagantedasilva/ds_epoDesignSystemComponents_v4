@@ -1,7 +1,6 @@
 import { StyleObject } from 'styletron-react';
 import { SidebarItemProps } from '.';
-import { focusRingOutline } from '../../Themes/base/focusRing';
-import { Theme } from '../../Themes/themeProvider/ThemeProvider';
+import { focusRingInset, focusRingOutline } from '../../Themes/base/focusRing';
 import { TSize } from './types';
 
 const isPresetSidebarSize = (size: TSize) => (size ? ['large', 'default', 'compact', 'mini'].includes(size) : false);
@@ -77,7 +76,7 @@ const defaultValues = {
 
 export const getSize = (size: TSize) => (size && isPresetSidebarSize(size) ? SidebarSizes[size] : defaultValues);
 
-export function itemStyles({ isactive, size }: SidebarItemProps): StyleObject {
+export function itemStyles({ isActive, isactive, size }: SidebarItemProps): StyleObject {
   return {
     position: 'relative',
     // Override button default styles
@@ -91,10 +90,10 @@ export function itemStyles({ isactive, size }: SidebarItemProps): StyleObject {
     cursor: 'pointer',
     display: 'flex',
     alignItems: 'center',
-    backgroundColor: isactive === 'true' ? 'var(--epods--color-bg-toggle-active)' : 'var(--epods--color-bg-tertiary)',
-    boxShadow: isactive === 'true' ? '-5px 0px 0px 0px var(--epods--color-bg-primary) inset' : 'none',
-    color:
-      isactive === 'true' ? 'var(--epods--color-text-button-tertiary)' : 'var(--epods--color-text-button-tertiary)',
+    backgroundColor:
+      isActive || isactive === 'true' ? 'var(--epods--color-bg-toggle-active)' : 'var(--epods--color-bg-tertiary)',
+    boxShadow: isActive || isactive === 'true' ? '-5px 0px 0px 0px var(--epods--color-bg-primary) inset' : 'none',
+    color: 'var(--epods--color-text-button-tertiary)',
     fontFamily: 'var(--epods--font-base-semibold)',
     fontWeight: 'normal',
     textDecoration: 'none',
@@ -103,10 +102,10 @@ export function itemStyles({ isactive, size }: SidebarItemProps): StyleObject {
     ':hover': {
       textDecoration: 'none',
       color:
-        isactive === 'true'
+        isActive || isactive === 'true'
           ? 'var(--epods--color-text-button-tertiary)'
           : 'var(--epods--color-text-button-tertiary-hover)',
-      boxShadow: isactive === 'true' ? '-5px 0px 0px 0px var(--epods--color-bg-primary) inset' : 'none',
+      boxShadow: isActive || isactive === 'true' ? '-5px 0px 0px 0px var(--epods--color-bg-primary) inset' : 'none',
       backgroundColor: 'var(--epods--color-bg-toggle-hover)',
     },
     ':focus': {
@@ -172,3 +171,20 @@ export const STYLES: Record<string, StyleObject> = {
     //outline: `1px solid var(--epods--color-border-light)`,
   },
 };
+
+export const getSidebarSplitItemStyles = (size: TSize) => ({
+  BaseButton: {
+    style: {
+      ...getSize(size),
+      paddingLeft: '0',
+      paddingRight: '0',
+      width: '100%',
+      minWidth: 'unset',
+      height: '100%',
+      ':focus': focusRingInset,
+      ':hover': {
+        backgroundColor: 'var(--epods--color-bg-toggle-hover)',
+      },
+    },
+  },
+});

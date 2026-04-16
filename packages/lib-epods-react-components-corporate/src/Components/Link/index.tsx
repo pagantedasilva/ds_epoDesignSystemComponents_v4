@@ -14,7 +14,7 @@ const BaseLink = React.forwardRef<ComponentWithAs<any, BaseLinkProps>, LinkProps
 
     return (
       <NeutralLink
-        ref={ref}
+        root-ref={ref}
         {...rest}
         iconBefore={hasIcon === linkIcon.BEFORE ? icon : undefined}
         size={sizeMap[size] ?? size}

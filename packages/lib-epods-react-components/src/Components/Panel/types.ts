@@ -3,37 +3,60 @@ import { ReactNode } from 'react';
 import { BaseCustomProps } from '../../Utilities/types/SharedProps';
 
 declare const TRounded: {
+  /** Default corner radius */
   rounded: 'rounded';
+  /** @deprecated Redundant size variant. Use 'rounded' instead. */
   'rounded-sm': 'rounded-sm';
+  /** @deprecated Redundant size variant. Use 'rounded' instead. */
   'rounded-lg': 'rounded-lg';
+  /** No corner radius */
   'rounded-0': 'rounded-0';
+  /** Rounds only the first (top) corners */
   'rounded-first': 'rounded-first';
+  /** @deprecated Redundant size variant. Use 'rounded-first' instead. */
   'rounded-sm-first': 'rounded-sm-first';
+  /** @deprecated Redundant size variant. Use 'rounded-first' instead. */
   'rounded-lg-first': 'rounded-lg-first';
+  /** Rounds only the last (bottom) corners */
   'rounded-last': 'rounded-last';
+  /** @deprecated Redundant size variant. Use 'rounded-last' instead. */
   'rounded-sm-last': 'rounded-sm-last';
+  /** @deprecated Redundant size variant. Use 'rounded-last' instead. */
   'rounded-lg-last': 'rounded-lg-last';
 };
 
 declare const TTheme: {
+  /** Standard panel appearance */
   default: 'default';
+  /** @deprecated Use 'default' or 'phantom' instead. */
   neutral: 'neutral';
+  /** @deprecated Use 'default' or 'phantom' instead. */
   positive: 'positive';
+  /** @deprecated Use 'default' or 'phantom' instead. */
   negative: 'negative';
+  /** @deprecated Use 'default' or 'phantom' instead. */
   info: 'info';
+  /** @deprecated Use 'default' or 'phantom' instead. */
   warning: 'warning';
+  /** Borderless transparent panel, similar to isPhantom in UI Kit */
   phantom: 'phantom';
 };
 
 declare const TChevronPlacement: {
+  /** Chevron on the left side of the header */
   left: 'left';
+  /** Chevron on the right side of the header */
   right: 'right';
 };
 
 declare const Size: {
+  /** @deprecated Use 'default', 'compact' or 'mini' instead. */
   large: 'large';
+  /** Standard panel density */
   default: 'default';
+  /** Reduced padding and font size */
   compact: 'compact';
+  /** Minimal padding and font size */
   mini: 'mini';
 };
 
@@ -66,27 +89,30 @@ export interface ISharedOwnProps {
    */
   accordionList?: boolean;
   /**
-   * Truncates the header text with ellipsis
+   * Cuts the header text and adds "..." at the end
    */
   headerEllipsis?: boolean;
   /**
-   * Hide the separator between the header and the body
+   * Hides the horizontal separator of the header
    */
   hideSeparator?: boolean;
   /**
-   * Hide the shadow between the header and the body
+   * Hides the shadow of the panel
    */
   hideShadow?: boolean;
   /**
-   * Hide the all the borders
+   * Hides the border of the panel.
+   * @deprecated Use CSS overrides or the 'phantom' theme instead.
    */
   hideBorder?: boolean;
   /**
-   * Hide the top border
+   * Hides the top border of the panel.
+   * @deprecated Use CSS overrides or the 'phantom' theme instead.
    */
   hideBorderTop?: boolean;
   /**
-   * Hide the bottom border
+   * Hides the bottom border of the panel.
+   * @deprecated Use CSS overrides or the 'phantom' theme instead.
    */
   hideBorderBottom?: boolean;
   /**
@@ -106,11 +132,13 @@ export interface ISharedOwnProps {
    */
   hideHorizontalSpacing?: boolean;
   /**
-   * Rounding of the corners
+   * Defines the corner radius of the component.
+   * Recommended: 'rounded', 'rounded-0', 'rounded-first', 'rounded-last'.
    */
   rounded?: keyof typeof TRounded;
   /**
-   * Themes attribute
+   * Defines the theme variant of the component.
+   * Recommended: 'default', 'phantom'.
    */
   theme?: keyof typeof TTheme;
   /**
@@ -118,7 +146,8 @@ export interface ISharedOwnProps {
    */
   chevronPlacement?: keyof typeof TChevronPlacement;
   /**
-   * Sets the size density for the panel
+   * Defines the size density of the component.
+   * Recommended: 'mini', 'compact', 'default'.
    */
   size?: TSize;
   /**
@@ -126,11 +155,11 @@ export interface ISharedOwnProps {
    */
   headerBackground?: string;
   /**
-   * Set the header background color
+   * Set the content background color
    */
   contentBackground?: string;
   /**
-   * Set the header background color
+   * Set the card background color
    */
   cardBackground?: string;
   /**
@@ -141,6 +170,11 @@ export interface ISharedOwnProps {
    * Set a content background to transparent
    */
   transparentContent?: boolean;
+  /**
+   * Show vertical divider line before Panel content.
+   * Supports TreeView layout inside panels.
+   */
+  hasTreeViewLine?: boolean;
 }
 
 type ISharedExternalProps = StatefulPanelProps; //AccordionProps & StatefulPanelProps; // External libraries props shared between smart and dummy

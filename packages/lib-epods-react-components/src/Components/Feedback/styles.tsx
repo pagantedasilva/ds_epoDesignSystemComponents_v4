@@ -95,8 +95,6 @@ export const snackbarIconStyle: StyleObject = {
   marginRight: 'var(--epods--feedback-icon-margin-right)',
   color: 'var(--epods--color-text-primary)',
   display: 'flex',
-  alighItems: 'center',
-  alignSelf: 'var(--epods--feedback-align-items)',
 };
 
 export const staticBodyContentStyle: StyleObject = {

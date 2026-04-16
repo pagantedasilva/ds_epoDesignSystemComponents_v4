@@ -291,6 +291,24 @@ One change, is the removal of custom props no longer needed. These props were ad
 
 For latest up to date documentation about the use of the tree please check [PrimeReact's official documentation](https://primereact.org/paginator/).
 
+## Sidebar `PROPS_CLEANUP` `BREAKING_CHANGES`
+
+We corrected the naming and updated the types of the `isActive` and `iconOnly` props to improve the component maintenance.
+
+### Prop updates
+
+| Name       | Comment                                     |
+| ---------- | ------------------------------------------- |
+| `isactive` | Deprecated property, use `isActive` instead |
+| `icononly` | Deprecated property, use `iconOnly` instead |
+
+### Types updates
+
+| Old value          | New value           | Comment                                      |
+| ------------------ | ------------------- | -------------------------------------------- |
+| `isactive: string` | `isActive: boolean` | Corrected property name and updated its type |
+| `icononly: string` | `iconOnly: boolean` | Corrected property name and updated its type |
+
 ## Steps (Stepper) `BREAKING_CHANGES`
 
 One of the highlights of DSv4 is the update of PrimeReact components from v6 to v10. While this change brings new features and a lot of improvements, it also brings some changes for the Steps component previusly called Stepper.

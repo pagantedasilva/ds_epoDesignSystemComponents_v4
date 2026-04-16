@@ -53,6 +53,7 @@ export const PlaygroundLite = ({ ...args }: HeaderNeutralProps) => {
   const [hasMoreUtilityButtons, setHasMoreUtilityButtons] = React.useState(true);
 
   const [isFocusLockDisabled, setIsFocusLockDisabled] = React.useState(true);
+  const [isHelpDefaultBehaviorDisabled, setIsHelpDefaultBehaviorDisabled] = React.useState(false);
 
   const [isEditActive, setEditActive] = React.useState(false);
   const [isEditFileActive, setIsEditFileActive] = React.useState(false);
@@ -214,10 +215,14 @@ export const PlaygroundLite = ({ ...args }: HeaderNeutralProps) => {
           [ActiveSideCanvas.HELP]: {
             buttonProps: {
               isEnabled: isHelpEnabled,
+              disableDefaultBehavior: isHelpDefaultBehaviorDisabled,
               tooltip: { open: 'close help', close: 'open help' },
               dataProjectMatomoId: 'click-help-project',
               onClick: (event) => {
-                console.log('help clicked', event);
+                console.log(event);
+                if (isHelpDefaultBehaviorDisabled) {
+                  window.open('https://epo.org', '_blank');
+                }
               },
             },
             sideCanvasProps: {
@@ -277,9 +282,7 @@ export const PlaygroundLite = ({ ...args }: HeaderNeutralProps) => {
               setIsSidebarToggleButton(!isSidebarToggleButton);
             }}
             iconBefore={isSidebarToggleButton ? 'visibility_off' : 'visibility'}
-            style={{
-              marginRight: 'var(--epods--space-inset-m)',
-            }}
+            className="mr-m"
           >
             {isSidebarToggleButton ? 'Hide Sidebar button' : 'Show Sidebar button'}
           </Button>
@@ -290,9 +293,7 @@ export const PlaygroundLite = ({ ...args }: HeaderNeutralProps) => {
               setIsLeftLayoutDisplayed(!isLeftLayoutDisplayed);
             }}
             iconBefore={isLeftLayoutDisplayed ? 'visibility_off' : 'visibility'}
-            style={{
-              marginRight: 'var(--epods--space-inset-m)',
-            }}
+            className="mr-m"
           >
             {isLeftLayoutDisplayed ? 'Hide Left Layout' : 'Show Left Layout'}
           </Button>
@@ -303,9 +304,7 @@ export const PlaygroundLite = ({ ...args }: HeaderNeutralProps) => {
               setIsRightLayoutDisplayed(!isRightLayoutDisplayed);
             }}
             iconBefore={isSettingsEnabled ? 'visibility_off' : 'visibility'}
-            style={{
-              marginRight: 'var(--epods--space-inset-m)',
-            }}
+            className="mr-m"
           >
             {isRightLayoutDisplayed ? 'Hide Right Layout' : 'Show Right Layout'}
           </Button>
@@ -319,9 +318,7 @@ export const PlaygroundLite = ({ ...args }: HeaderNeutralProps) => {
               setIsSettingsEnabled(!isSettingsEnabled);
             }}
             iconBefore={isSettingsEnabled ? 'visibility_off' : 'visibility'}
-            style={{
-              marginRight: 'var(--epods--space-inset-m)',
-            }}
+            className="mr-m"
           >
             {isSettingsEnabled ? 'Hide Settings button' : 'Show Settings button'}
           </Button>
@@ -332,9 +329,7 @@ export const PlaygroundLite = ({ ...args }: HeaderNeutralProps) => {
               setIsHelpEnabled(!isHelpEnabled);
             }}
             iconBefore={isHelpEnabled ? 'visibility_off' : 'visibility'}
-            style={{
-              marginRight: 'var(--epods--space-inset-m)',
-            }}
+            className="mr-m"
           >
             {isHelpEnabled ? 'Hide Help button' : 'Show Help button'}
           </Button>
@@ -345,9 +340,7 @@ export const PlaygroundLite = ({ ...args }: HeaderNeutralProps) => {
               setIs2ndWindowEnabled(!is2ndWindowEnabled);
             }}
             iconBefore={is2ndWindowEnabled ? 'visibility_off' : 'visibility'}
-            style={{
-              marginRight: 'var(--epods--space-inset-m)',
-            }}
+            className="mr-m"
           >
             {is2ndWindowEnabled ? 'Hide 2nd window button' : 'Show 2nd window button'}
           </Button>
@@ -358,9 +351,7 @@ export const PlaygroundLite = ({ ...args }: HeaderNeutralProps) => {
               setIsAppSwitcherEnabled(!isAppSwitcherEnabled);
             }}
             iconBefore={isAppSwitcherEnabled ? 'visibility_off' : 'visibility'}
-            style={{
-              marginRight: 'var(--epods--space-inset-m)',
-            }}
+            className="mr-m"
           >
             {isAppSwitcherEnabled ? 'Hide App switcher button' : 'Show App switcher button'}
           </Button>
@@ -372,9 +363,7 @@ export const PlaygroundLite = ({ ...args }: HeaderNeutralProps) => {
               setHasMoreUtilityButtons(!hasMoreUtilityButtons);
             }}
             iconBefore={hasMoreUtilityButtons ? 'visibility_off' : 'visibility'}
-            style={{
-              marginRight: 'var(--epods--space-inset-m)',
-            }}
+            className="mr-m"
           >
             {hasMoreUtilityButtons ? 'Remove extra utilities button' : 'Add extra utilities button'}
           </Button>
@@ -383,11 +372,18 @@ export const PlaygroundLite = ({ ...args }: HeaderNeutralProps) => {
             isSelected={isFocusLockDisabled}
             onClick={() => setIsFocusLockDisabled(!isFocusLockDisabled)}
             iconBefore={isFocusLockDisabled ? 'lock_open' : 'lock'}
-            style={{
-              marginRight: 'var(--epods--space-inset-m)',
-            }}
+            className="mr-m"
           >
             {isFocusLockDisabled ? 'Enable focus lock' : 'Disable focus lock'}
+          </Button>
+          <Button
+            theme="toggle"
+            isSelected={isHelpDefaultBehaviorDisabled}
+            onClick={() => setIsHelpDefaultBehaviorDisabled(!isHelpDefaultBehaviorDisabled)}
+            iconBefore="link"
+            className="mr-m"
+          >
+            {isHelpDefaultBehaviorDisabled ? 'Disable Help custom behavior' : 'Enable Help custom behavior'}
           </Button>
         </div>
       </div>

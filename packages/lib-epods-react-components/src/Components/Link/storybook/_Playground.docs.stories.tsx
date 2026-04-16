@@ -11,9 +11,6 @@ export default {
   title: 'Navigation/Link',
   component: Link,
   argTypes: argTypes,
-  args: {
-    story: 'prod',
-  },
   parameters: {
     ...Decorator(Primary, ArgsTable, PRIMARY_STORY, examplesJson, infoDescription, argTypes),
   },
@@ -21,11 +18,11 @@ export default {
 
 export const PlaygroundLite = ({ ...args }: LinkProps) => {
   return (
-    <p className="p-m my-0 ">
+    <>
       Go to{' '}
       <Link href={''} {...args}>
         Patent Workbench (PWB)
       </Link>
-    </p>
+    </>
   );
 };

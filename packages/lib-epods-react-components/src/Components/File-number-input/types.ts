@@ -159,6 +159,64 @@ export type TContextMenuItems = {
   iconAfter?: string;
   disabled?: boolean;
   href?: string;
+  onItemSelect?: () => void;
+  closeOnSelect?: () => void;
+};
+
+export type ContextMenuListProps = {
+  isOpen: boolean;
+  items: TContextMenuItems[];
+
+  highlightedIndex: number;
+  enabledHighlightedIndex: number;
+  internalHighlightedIndexArray: number[];
+
+  setHighlightedIndex: (index: number) => void;
+  setEnabledHighlightedIndex: (index: number) => void;
+
+  closeContextMenuAndResetIndex: () => void;
+  onSelect: (event: React.MouseEvent<HTMLUListElement>) => void;
+
+  className?: string;
+  children: React.ReactNode;
+};
+
+export interface KeyboardActionContext {
+  state: {
+    isListOpen: boolean;
+    inputValue: string;
+    filteredDossiers: string[];
+    highlightedIndex: number;
+    initialDossiers: string[];
+    isError: boolean;
+  };
+  refs: {
+    listRef: React.RefObject<HTMLUListElement>;
+  };
+  actions: {
+    updateInputValue: (val: string) => void;
+    commitPreviousValue: (val: string) => void;
+    setFilteredDossiers: (dossiers: string[]) => void;
+    setIsContextMenuButtonDisabled: (disabled: boolean) => void;
+    setIsListOpen: (open: boolean | ((prev: boolean) => boolean)) => void;
+    onInputEnterKeyDownEvent: () => void;
+    setIsError: (error: boolean) => void;
+    openListAndHighlightTheItem: () => void;
+    setHighlightedIndex: (index: number) => void;
+    isKeyPressed: (event: React.KeyboardEvent<HTMLDivElement>, lookFor: string) => boolean | undefined;
+  };
+}
+
+export type DropdownMenuListProps = {
+  children: React.ReactNode;
+  className?: string;
+  onItemClick: (value: string) => void;
+};
+
+export type DropdownTriggerProps = React.HTMLAttributes<HTMLDivElement> & {
+  containerRef?: React.Ref<HTMLDivElement>;
+  handleBlur?: (event: React.FocusEvent<HTMLDivElement>) => void;
+  handleKeyDown?: (event: React.KeyboardEvent<HTMLDivElement>) => void;
 };
 
 type ISharedExternalProps = Omit<ButtonProps, 'shape'>; // External libraries props shared between smart and dummy

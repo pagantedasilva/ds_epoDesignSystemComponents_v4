@@ -1,8 +1,8 @@
-import React, { ReactNode } from 'react';
+import React from 'react';
 import { useStyletron } from 'baseui'; // Not importing from theme to prevent circular dependency
 import { colors, sizes } from './styles';
 import { IIcon } from './types';
-import _ligature_list from './utils/ligature_list';
+import { ligatureList } from './utils/ligature_list';
 
 export const _MIcon = React.forwardRef((props: Omit<IIcon, 'css'>, ref: any) => {
   const { size = 'small', color = 'inherit', icon, className, ...rest } = props;
@@ -11,14 +11,14 @@ export const _MIcon = React.forwardRef((props: Omit<IIcon, 'css'>, ref: any) => 
   const isPresetSize = ['x-small', 'small', 'medium', 'large', 'x-large'].includes(size);
   const sizeDefinition = isPresetSize ? sizes[size] : size;
 
-  const isPresetColor = ['validated', 'error', 'warning', 'information'].includes(color);
+  const isPresetColor = ['success', 'error', 'warning', 'info', 'validated', 'information'].includes(color);
   const colorDefinition = isPresetColor ? colors[color] : color;
 
   return (
     <i
       ref={ref}
       aria-hidden="false"
-      data-testid={`${icon}-icon`}
+      data-testid={`${icon as string}-icon`}
       className={`${className} ${css({
         fontSize: sizeDefinition,
         width: sizeDefinition,
@@ -30,7 +30,7 @@ export const _MIcon = React.forwardRef((props: Omit<IIcon, 'css'>, ref: any) => 
         boxSizing: 'content-box',
         color: colorDefinition,
         display: 'inline-block',
-      })} epo-icons icon-${icon}`}
+      })} epo-icons icon-${icon as string}`}
       {...rest}
     />
   );
@@ -51,45 +51,20 @@ export const NoIcon = React.forwardRef((props: any, ref: any) => {
       ref={ref}
       aria-hidden="true"
       className={`${className} ${css({
-        ...{
-          width: sizeDefinition,
-          height: sizeDefinition,
-          MinWidth: sizeDefinition,
-          MinHeight: sizeDefinition,
-          MaxWidth: sizeDefinition,
-          MaxHeight: sizeDefinition,
-          boxSizing: 'content-box',
-          display: 'block',
-        },
+        width: sizeDefinition,
+        height: sizeDefinition,
+        MinWidth: sizeDefinition,
+        MinHeight: sizeDefinition,
+        MaxWidth: sizeDefinition,
+        MaxHeight: sizeDefinition,
+        boxSizing: 'content-box',
+        display: 'block',
         ...style,
       })}`}
       {...rest}
     ></span>
   );
 });
-
-class ErrorBoundary extends React.Component<{ children: ReactNode }, { hasError: boolean }> {
-  constructor(props) {
-    super(props);
-    this.state = { hasError: false };
-  }
-
-  static getDerivedStateFromError(error) {
-    return { hasError: true };
-  }
-
-  componentDidCatch(error, errorInfo) {
-    console.log(error, errorInfo);
-  }
-
-  render() {
-    if (this.state.hasError) {
-      return <MIcon icon="warning" />;
-    }
-
-    return this.props.children;
-  }
-}
 
 const _isDSIcon = (ligature_list: string[]) => {
   const ligatureSet = new Set(ligature_list.map((l) => l.toLowerCase()));
@@ -108,12 +83,12 @@ const _isDSIcon = (ligature_list: string[]) => {
  * isDSIcon("user"); // false
  * isDSIcon();       // false (if no parameter is passed)
  */
-export const isDSIcon = _isDSIcon(_ligature_list);
+export const isDSIcon = _isDSIcon(ligatureList);
 
 /**
  * the list of all available icon ligatures
  */
-export const ligatureList = _ligature_list;
+export { ligatureList } from './utils/ligature_list';
 
 /* export const DIcon = ({ icon, size = '18px', path = '@epo/epods-react-components/lib/Icons/', ...rest }: any) => {
 	const isPresetSize = ['x-small', 'small', 'medium', 'large', 'x-large'].includes(size);

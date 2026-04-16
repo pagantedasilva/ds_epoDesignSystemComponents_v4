@@ -149,6 +149,7 @@ export const Utilities: React.FunctionComponent<
           onTouchStartCallback: buttonProps.onTouchStart,
           dataMatomoId: matomoId,
           dataProjectMatomoId: buttonProps.dataProjectMatomoId,
+          disableDefaultBehavior: buttonProps.disableDefaultBehavior,
         });
       }
     }
@@ -167,8 +168,8 @@ export const Utilities: React.FunctionComponent<
     }
   };
 
-  const onUtilityAction = ({ event, type, onClickCallback }) => {
-    if (updateCanvasState) {
+  const onUtilityAction = ({ event, type, onClickCallback, disableDefaultBehavior }) => {
+    if (!disableDefaultBehavior && updateCanvasState) {
       if (
         type === ActiveSideCanvas.APP_SWITCHER ||
         type === ActiveSideCanvas.HELP ||
@@ -233,7 +234,7 @@ export const Utilities: React.FunctionComponent<
                 className={`d-flex flex-column m-0 p-0 ${css({ listStyleType: 'none' })}`}
                 data-testid="open-utility-buttons-list"
               >
-                {utilitiesList.map(({ label, icon, onClickCallback, type }) => {
+                {utilitiesList.map(({ label, icon, onClickCallback, type, disableDefaultBehavior }) => {
                   const itemLabel = getTooltipOrDropdownLabel(type);
 
                   return (
@@ -258,11 +259,11 @@ export const Utilities: React.FunctionComponent<
                          * Used to close the dropdown list
                          */
                         setIsListOpen(false);
-                        onUtilityAction({ type, event, onClickCallback });
+                        onUtilityAction({ type, event, onClickCallback, disableDefaultBehavior });
                       }}
                     >
                       <div className="d-flex align-items-center">
-                        <MIcon icon={icon} size="var(--epods--icon-medium)" title={`menu ${icon} icon`} />
+                        <MIcon icon={icon} size="medium" title={`menu ${icon} icon`} />
                         <span className="ml-xs">{itemLabel}</span>
                       </div>
                     </li>
@@ -297,6 +298,7 @@ export const Utilities: React.FunctionComponent<
                 type,
                 icon,
                 onClickCallback,
+                disableDefaultBehavior,
                 onTouchStartCallback,
                 isActive,
                 dataMatomoId = '',
@@ -315,7 +317,7 @@ export const Utilities: React.FunctionComponent<
                       className={iconContainerClassname}
                       isSelected={isActive ? isActive() : isSelectedInternalButton(type)}
                       onClick={(event) => {
-                        onUtilityAction({ type, event, onClickCallback });
+                        onUtilityAction({ type, event, onClickCallback, disableDefaultBehavior });
                       }}
                       onTouchStart={onTouchStartCallback}
                       /**

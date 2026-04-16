@@ -10,7 +10,6 @@ export const NodeGroup = (props: NodeGroupProps) => {
   const { data, element, expandedIds, getClasses, baseClassNames, level, ...rest } = props;
   return (
     <ul
-      role="group"
       className={getClasses(baseClassNames.nodeGroup)}
       style={{
         borderLeft: '1px solid var(--epods--color-border-light)',

@@ -106,13 +106,42 @@ export const argTypes = {
     },
     defaultValue: false,
   },
+  onCopyCallback: {
+    description:
+      'Unified callback fired when any number (application/dossier/publication) is copied. Receives an object with `value` (the copied value or error) and `location` (which number was copied: "applicationNumber", "dossierNumber", or "publicationNumber").',
+    table: {
+      category: 'Events',
+      type: {
+        summary: '(event: { value: string | unknown; location: TCopiedValueLocation }) => void',
+      },
+    },
+  },
   applicationNumberCopyCallback: {
-    description: 'TBD',
-    table: { category: 'Control' },
+    description: 'Callback fired when application number is copied. Receives the copied value or error.',
+    table: {
+      category: 'Events',
+      type: {
+        summary: '(data: string | unknown) => void',
+      },
+    },
   },
   dossierNumberCopyCallback: {
-    description: 'TBD',
-    table: { category: 'Control' },
+    description: 'Callback fired when dossier number is copied. Receives the copied value or error.',
+    table: {
+      category: 'Events',
+      type: {
+        summary: '(data: string | unknown) => void',
+      },
+    },
+  },
+  publicationNumberCopyCallback: {
+    description: 'Callback fired when publication number is copied. Receives the copied value or error.',
+    table: {
+      category: 'Events',
+      type: {
+        summary: '(data: string | unknown) => void',
+      },
+    },
   },
   phaseProps: {
     description: 'TBD',

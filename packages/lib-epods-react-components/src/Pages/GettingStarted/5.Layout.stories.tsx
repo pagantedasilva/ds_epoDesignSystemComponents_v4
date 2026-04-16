@@ -328,7 +328,7 @@ export const SidebarComponent = (props: any) => {
         <SidebarItem
           icon="account_balance"
           href="javascript:void(0)"
-          isactive="true"
+          isActive
         >
           Medium menu item
         </SidebarItem>

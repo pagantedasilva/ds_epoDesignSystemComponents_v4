@@ -2,8 +2,17 @@
 import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { axe, toHaveNoViolations } from 'jest-axe';
 import React from 'react';
-import { Sidebar, SidebarGroup, SidebarItem, SidebarMenuItem, SidebarMultiItem, SidebarSplitItem } from '../';
+import {
+  Sidebar,
+  SidebarGroup,
+  SidebarItem,
+  SidebarMenuItem,
+  SidebarMultiItem,
+  SidebarSplitItem,
+  SidebarSplitItemProps,
+} from '../';
 import { wrappedWithTheme } from '../../../Utilities/test/test-utils';
+import meta from '../../../meta-data.json';
 
 describe('Sidebar with no children', () => {
   beforeEach(() => {
@@ -11,15 +20,123 @@ describe('Sidebar with no children', () => {
   });
 
   afterEach(cleanup);
+
   expect.extend(toHaveNoViolations);
 
   //when there are no items, there should be an error
   const SidebarNoItems = wrappedWithTheme(<Sidebar data-testid="epo-sidebar" data-testId="sidebarNoItems"></Sidebar>);
+
   test('should throw an error when no children or bottomGroup are passed', () => {
     expect(function () {
       render(<SidebarNoItems />);
     }).toThrow(Error);
     // OR expect().toThrow('Sidebar needs to have either one of `children` or `bottomGroup` passed as prop.');
+  });
+});
+
+describe('SplitOption Sidebar component', () => {
+  const SidebarComponent = ({ splitItemOverrrides }: { splitItemOverrrides?: SidebarSplitItemProps }) => {
+    const Wrapped = wrappedWithTheme(
+      <Sidebar
+        middleGroup={
+          <SidebarGroup aria-label="Actions">
+            <SidebarSplitItem
+              icon="account_balance"
+              subItems={
+                <SidebarGroup aria-label="middle group">
+                  <SidebarItem hasTooltip={false} isCollapsible={false} href="javascript:void(0)">
+                    Non active sub item 1
+                  </SidebarItem>
+                  <SidebarItem hasTooltip={false} isCollapsible={false} href="javascript:void(0)">
+                    Non active sub item 2
+                  </SidebarItem>
+                  <SidebarItem hasTooltip={false} isCollapsible={false} href="javascript:void(0)">
+                    Non active sub item 3
+                  </SidebarItem>
+                </SidebarGroup>
+              }
+              {...splitItemOverrrides}
+            />
+          </SidebarGroup>
+        }
+        bottomGroup={
+          <SidebarGroup aria-label="bottom group">
+            <SidebarItem hasTooltip={false} isCollapsible={false} href="javascript:void(0)">
+              Bottom item
+            </SidebarItem>
+          </SidebarGroup>
+        }
+      />
+    );
+
+    return <Wrapped />;
+  };
+
+  afterEach(cleanup);
+
+  it('should render', () => {
+    render(<SidebarComponent />);
+
+    const sidebar = document.querySelector(`[data-epo='epo-sidebar-${meta.version}']`);
+    expect(sidebar).toBeInTheDocument();
+  });
+
+  it('should properly override button sizes', () => {
+    const leftButtonWidth = '10px';
+    const rightButtonWidth = '12px';
+
+    render(
+      <SidebarComponent
+        splitItemOverrrides={{
+          subComponentsOverrides: {
+            buttonWidthOverrides: {
+              leftButtonWidth,
+              rightButtonWidth,
+            },
+          },
+        }}
+      />
+    );
+
+    const splitItemGroup = document.querySelector('[data-epo="split-item-group"');
+
+    const sidebarButtons: { [key: string]: any } = {
+      sidebarLeftButton: splitItemGroup?.childNodes[0] as HTMLElement,
+      sidebarRightButton: splitItemGroup?.childNodes[1] as HTMLElement,
+    };
+
+    for (const button of Object.keys(sidebarButtons)) {
+      expect(sidebarButtons[button]).toHaveStyle(
+        `width: ${Object.keys(sidebarButtons).indexOf(button) === 0 ? leftButtonWidth : rightButtonWidth}`
+      );
+    }
+  });
+
+  it('should properly override right split button', () => {
+    const testId = 'split-button-test';
+    render(
+      <SidebarComponent
+        splitItemOverrrides={{
+          subComponentsOverrides: {
+            splitButtonOverrides: {
+              BaseButton: {
+                style: {
+                  color: 'red',
+                },
+                props: {
+                  'data-testid': 'split-button-test',
+                },
+              },
+            },
+          },
+        }}
+      />
+    );
+
+    const rightSplitButton = screen.getByTestId(testId);
+
+    expect(rightSplitButton).toBeInTheDocument();
+    expect(rightSplitButton).toHaveStyle('color: red');
   });
 });
 
@@ -36,7 +153,7 @@ describe('Sidebar component with default settings', () => {
             <SidebarItem icon="account_balance" as="button" data-testid="button-item">
               Menu item
             </SidebarItem>
-            <SidebarItem icon="account_balance" isactive="true" color='error'>
+            <SidebarItem icon="account_balance" isActive color="error">
               Medium menu item
             </SidebarItem>
             <SidebarItem icon="account_balance" data-testid="alink-item">
@@ -61,6 +178,7 @@ describe('Sidebar component with default settings', () => {
   );
 
   afterEach(cleanup);
+
   expect.extend(toHaveNoViolations);
 
   test('has no a11y errors', async () => {
@@ -70,14 +188,16 @@ describe('Sidebar component with default settings', () => {
   });
 
   test('Should render SidebarGroup with its correct length', () => {
-    const { container, getByRole, getAllByRole } = render(<SidebarGroup aria-label='Actions2'>
-      <SidebarItem icon="account_balance" as="button" data-testid="button-item">
-        Button item 1
-      </SidebarItem>
-      <SidebarItem icon="account_balance" data-testid="alink-item">
-        Button item 2
-      </SidebarItem>
-    </SidebarGroup>);
+    const { container, getByRole, getAllByRole } = render(
+      <SidebarGroup aria-label="Actions2">
+        <SidebarItem icon="account_balance" as="button" data-testid="button-item">
+          Button item 1
+        </SidebarItem>
+        <SidebarItem icon="account_balance" data-testid="alink-item">
+          Button item 2
+        </SidebarItem>
+      </SidebarGroup>
+    );
     const nav = getByRole('navigation');
     expect(nav).toBeInTheDocument();
 
@@ -132,12 +252,11 @@ describe('Sidebar component with default settings', () => {
     expect(screen.getByText('This is a long menu item')).toBeInTheDocument();
     expect(container.querySelector('button[data-testid="button-item"]')).toBeInTheDocument();
     //expect(container.querySelector('a[data-testid="alink-item"]')).toBeInTheDocument();
-    expect(container.querySelectorAll('a').length).toEqual(3); // count a links
+    expect(container.querySelectorAll('a')).toHaveLength(3); // count a links
   });
 });
 
 describe('Sidebar with Overlay style', () => {
-
   beforeEach(() => {
     jest.clearAllMocks();
   });
@@ -191,8 +310,7 @@ describe('Sidebar with Overlay style', () => {
               Nice Menu
             </SidebarMenuItem>
           </SidebarGroup>
-          <SidebarMultiItem
-          >
+          <SidebarMultiItem>
             <SidebarItem hasTooltip={false} isCollapsible={false} href="javascript:void(0)" color="error">
               Sub multi 1
             </SidebarItem>
@@ -221,7 +339,7 @@ describe('Sidebar with Overlay style', () => {
     expect(screen.getByLabelText('Actions').parentElement?.parentElement).toHaveStyle('width:auto');
   });
 
-  xtest('should expand when hover menu items', () => {
+  test.skip('should expand when hover menu items', () => {
     const { container } = render(<SidebarOverlay />);
 
     expect(screen.getByText('Button item')).toBeInTheDocument();
@@ -259,7 +377,11 @@ describe('Sidebar with Overlay style', () => {
     const wrapper = container.querySelector('#wrapper_sidebar_menu_item');
     expect(wrapper).toBeInTheDocument();
 
-    const buttonElement = container.querySelector('button#wrapper_sidebar_menu_item') as Element | Node | Document | Window;
+    const buttonElement = container.querySelector('button#wrapper_sidebar_menu_item') as
+      | Element
+      | Node
+      | Document
+      | Window;
     expect(buttonElement).toBeInTheDocument();
     fireEvent.click(buttonElement);
 
@@ -280,7 +402,11 @@ describe('Sidebar with Overlay style', () => {
     const popUp = container.querySelector("div[data-baseweb='popover']");
     expect(popUp).not.toBeInTheDocument();
 
-    const buttonElement = container.querySelector('button#wrapper_sidebar_menu_item') as Element | Node | Document | Window;
+    const buttonElement = container.querySelector('button#wrapper_sidebar_menu_item') as
+      | Element
+      | Node
+      | Document
+      | Window;
     expect(buttonElement).toBeInTheDocument();
     fireEvent.click(buttonElement);
     await waitFor(() => {
@@ -303,7 +429,11 @@ describe('Sidebar with Overlay style', () => {
     const popUp = container.querySelector("div[data-baseweb='popover']");
     expect(popUp).not.toBeInTheDocument();
 
-    const buttonElement = container.querySelector('button#wrapper_sidebar_menu_item') as Element | Node | Document | Window;
+    const buttonElement = container.querySelector('button#wrapper_sidebar_menu_item') as
+      | Element
+      | Node
+      | Document
+      | Window;
     expect(buttonElement).toBeInTheDocument();
 
     fireEvent.click(buttonElement);
@@ -333,7 +463,6 @@ describe('Sidebar with Overlay style', () => {
 });
 
 describe('Sidebar with layout, prop & style variations', () => {
-
   beforeEach(() => {
     jest.clearAllMocks();
   });
@@ -365,9 +494,7 @@ describe('Sidebar with layout, prop & style variations', () => {
             </SidebarGroup>
           }
         >
-          <SidebarMultiItem
-            active
-          >
+          <SidebarMultiItem active>
             <SidebarItem hasTooltip={false} isCollapsible={false} href="javascript:void(0)" color="error">
               Sub multi2 1
             </SidebarItem>
@@ -397,7 +524,7 @@ describe('Sidebar with layout, prop & style variations', () => {
     expect(screen.getByLabelText('Actions').parentElement).toHaveStyle('margin-top: auto'); //to verify that it is actually at the bottom
   });
 
-  test('with sidebar items on bottomGroup', () => {
+  test('sidebar items on bottomGroup', () => {
     const { getByTestId } = render(<SidebarBottomGroup />);
     const multiItem = getByTestId('sidebar-multi-item');
     expect(multiItem).toBeInTheDocument();
@@ -411,21 +538,27 @@ describe('Sidebar with layout, prop & style variations', () => {
   const SidebarDefaultIsCollapsed = wrappedWithTheme(
     <div>
       <div>
-        <Sidebar data-testid="epo-sidebar" defaultIsCollapsed onChange={mockOnChange} onIsCollapsedChange={mockOnIsCollapsedChange}
-          middleGroup={<SidebarGroup aria-label="Actions2" className={`border-top border-bottom border-light`}>
-            <SidebarItem icon="mode_edit" href="javascript:void(0)" hasTooltip hasSubitems>
-              Middle menu item 1
-            </SidebarItem>
-            <SidebarItem icon="mode_edit" href="javascript:void(0)" isCollapsible={false} size='large' color='error'>
-              Middle menu item 2
-            </SidebarItem>
-          </SidebarGroup>}
+        <Sidebar
+          data-testid="epo-sidebar"
+          defaultIsCollapsed
+          onChange={mockOnChange}
+          onIsCollapsedChange={mockOnIsCollapsedChange}
+          middleGroup={
+            <SidebarGroup aria-label="Actions2" className={`border-top border-bottom border-light`}>
+              <SidebarItem icon="mode_edit" href="javascript:void(0)" hasTooltip hasSubitems>
+                Middle menu item 1
+              </SidebarItem>
+              <SidebarItem icon="mode_edit" href="javascript:void(0)" isCollapsible={false} size="large" color="error">
+                Middle menu item 2
+              </SidebarItem>
+            </SidebarGroup>
+          }
         >
           <SidebarGroup aria-label="Actions">
-            <SidebarItem icon="account_balance" as="button" data-testid="button-item" size='mini'>
+            <SidebarItem icon="account_balance" as="button" data-testid="button-item" size="mini">
               Menu item
             </SidebarItem>
-            <SidebarItem icon="account_balance" isactive="true" size='compact'>
+            <SidebarItem icon="account_balance" isActive size="compact">
               Medium menu item
             </SidebarItem>
             <SidebarItem icon="account_balance" data-testid="alink-item">
@@ -519,16 +652,25 @@ describe('Sidebar with layout, prop & style variations', () => {
               <SidebarItem icon="account_balance" size="default" data-testid="alink-item">
                 Link item
               </SidebarItem>
-              <SidebarItem icon={<div data-testid='icon-default-size'>D.I</div>} data-testid="alink-item">
+              <SidebarItem icon={<div data-testid="icon-default-size">D.I</div>} data-testid="alink-item">
                 Default item
               </SidebarItem>
-              <SidebarItem color='error' icon={<div data-testid='icon-large-size'>L.I</div>} size="large" data-testid="alink-item">
+              <SidebarItem
+                color="error"
+                icon={<div data-testid="icon-large-size">L.I</div>}
+                size="large"
+                data-testid="alink-item"
+              >
                 Large item
               </SidebarItem>
-              <SidebarItem icon={<div data-testid='icon-mini-size'>M.I</div>} size="mini" data-testid="alink-item">
+              <SidebarItem icon={<div data-testid="icon-mini-size">M.I</div>} size="mini" data-testid="alink-item">
                 Mini item
               </SidebarItem>
-              <SidebarItem icon={<div data-testid='icon-compact-size'>C.I</div>} size="compact" data-testid="alink-item">
+              <SidebarItem
+                icon={<div data-testid="icon-compact-size">C.I</div>}
+                size="compact"
+                data-testid="alink-item"
+              >
                 Compact item
               </SidebarItem>
             </SidebarGroup>
@@ -540,6 +682,7 @@ describe('Sidebar with layout, prop & style variations', () => {
       </div>
     </div>
   );
+
   test('with size Default', () => {
     const { container } = render(<SidebarSizeDefault />);
     const buttonItem = container.querySelector('button[data-testid="button-item"]');
@@ -614,6 +757,7 @@ describe('Sidebar with layout, prop & style variations', () => {
       </div>
     </div>
   );
+
   test('with size Large', () => {
     const { container } = render(<SidebarSizeLarge />);
     const buttonItem = container.querySelector('button[data-testid="button-item"]');
@@ -658,6 +802,7 @@ describe('Sidebar with layout, prop & style variations', () => {
       </div>
     </div>
   );
+
   test('with size Mini', () => {
     const { container, queryByTestId } = render(<SidebarSizeMini />);
     const buttonItem = container.querySelector('button[data-testid="button-item"]');
@@ -704,6 +849,7 @@ describe('Sidebar with layout, prop & style variations', () => {
       </div>
     </div>
   );
+
   test('with size Compact', () => {
     const { container } = render(<SidebarSizeCompact />);
     const buttonItem = container.querySelector('button[data-testid="button-item"]');
@@ -742,10 +888,12 @@ describe('Sidebar with layout, prop & style variations', () => {
     fireEvent.click(toggleCollapsed);
     await waitFor(() => {
       expect(mockOnChange).toHaveBeenCalledTimes(1);
-      expect(mockOnChange).toHaveBeenCalledWith(expect.objectContaining({
-        isCollapsed: false,
-        type: 'click',
-      }));
+      expect(mockOnChange).toHaveBeenCalledWith(
+        expect.objectContaining({
+          isCollapsed: false,
+          type: 'click',
+        })
+      );
       expect(mockOnIsCollapsedChange).toHaveBeenCalledTimes(1);
       expect(mockOnIsCollapsedChange).toHaveBeenCalledWith(true);
     });
@@ -755,10 +903,12 @@ describe('Sidebar with layout, prop & style variations', () => {
     fireEvent.click(toggleExpanded);
     await waitFor(() => {
       expect(mockOnChange).toHaveBeenCalledTimes(2);
-      expect(mockOnChange).toHaveBeenCalledWith(expect.objectContaining({
-        isCollapsed: true,
-        type: 'click',
-      }));
+      expect(mockOnChange).toHaveBeenCalledWith(
+        expect.objectContaining({
+          isCollapsed: true,
+          type: 'click',
+        })
+      );
       expect(mockOnIsCollapsedChange).toHaveBeenCalledTimes(2);
       expect(mockOnIsCollapsedChange).toHaveBeenCalledWith(false);
     });
@@ -772,7 +922,7 @@ describe('Sidebar with layout, prop & style variations', () => {
     expect(itemMiddle2).toBeInTheDocument();
   });
 
-  test('SidebarItem Should render tooltip when hastooltip is true and get hovered ', async () => {
+  test('SidebarItem Should render tooltip when hastooltip is true and get hovered', async () => {
     const { getAllByTestId, getByLabelText } = render(<SidebarDefaultIsCollapsed />);
     const tooltips = getAllByTestId('tooltip-sidebar-item');
     expect(tooltips[0]).toBeInTheDocument();
@@ -827,7 +977,6 @@ describe('Sidebar with layout, prop & style variations', () => {
     height: var(--epods--sidebar-default-line-height-size);
     color: var(--epods--color-red-400);
   `);
-
   });
 });
 
@@ -838,16 +987,14 @@ describe('SidebarSplitItem with layout, props', () => {
 
   const mockOnclick = jest.fn();
 
-  const baseProps = {
+  const baseProps: SidebarSplitItemProps & { customTooltip?: string } = {
     hasTooltip: true,
     isCollapsible: true,
-    hasSubItems: false,
-    disabled: false,
+    hasSubitems: false,
     className: 'nice-className',
     customTooltip: 'Custom tooltip for item',
-    isactive: 'true',
-    icon: "account_balance",
-    id: "sidebar-item-1-item-trigger",
+    isActive: true,
+    icon: 'account_balance',
     triggerType: 'click',
     onClick: mockOnclick,
     subItems: () => (
@@ -864,7 +1011,16 @@ describe('SidebarSplitItem with layout, props', () => {
           </SidebarItem>
         </SidebarGroup>
       </div>
-    )
+    ),
+    subComponentsOverrides: {
+      splitButtonOverrides: {
+        BaseButton: {
+          props: {
+            'aria-label': 'navigate next',
+          },
+        },
+      },
+    },
   };
 
   afterEach(() => {
@@ -877,9 +1033,7 @@ describe('SidebarSplitItem with layout, props', () => {
   test('has no a11y errors', async () => {
     const SidebarSplitItemDefault = wrappedWithTheme(
       <Sidebar>
-        <SidebarSplitItem>
-          Nice split item
-        </SidebarSplitItem>
+        <SidebarSplitItem>Nice split item</SidebarSplitItem>
       </Sidebar>
     );
     const { container } = render(<SidebarSplitItemDefault />);
@@ -890,7 +1044,7 @@ describe('SidebarSplitItem with layout, props', () => {
   test('SidebarSplitItem renders by default props', async () => {
     const SidebarSplitItemDefault = wrappedWithTheme(
       <Sidebar>
-        <SidebarSplitItem {...baseProps} size='default'>
+        <SidebarSplitItem {...baseProps} size="default">
           Nice split item
         </SidebarSplitItem>
       </Sidebar>
@@ -944,7 +1098,7 @@ describe('SidebarSplitItem with layout, props', () => {
     await waitFor(() => {
       expect(getByTestId('collapsed_area-icon')).toBeInTheDocument();
       expect(wrapButtonNext).toHaveStyle(`
-        width: 16px;
+        width: 32px;
         display: flex;
         align-items: stretch;
         justify-content: center;
@@ -964,15 +1118,19 @@ describe('SidebarSplitItem with layout, props', () => {
       `);
     });
 
-    fireEvent.mouseEnter(buttonIcon);
+    const expandedButtons = container.querySelectorAll('button[theme="toggle-phantom"]');
+    const expandedButtonIcon = expandedButtons[0];
+    const expandedButtonNext = getByLabelText('navigate next');
+
+    fireEvent.mouseEnter(expandedButtonIcon);
     await waitFor(() => {
       expect(queryByText('Custom tooltip for item')).not.toBeInTheDocument();
     });
 
-    const wrapperItem = buttonIcon.querySelector('div');
-    expect(wrapperItem).toHaveClass('sr-only');
+    const wrapperItem = expandedButtonIcon.querySelector('div');
+    expect(wrapperItem).not.toHaveClass('sr-only');
 
-    const iconSizeDefault = buttonIcon.querySelector('i') as HTMLElement;
+    const iconSizeDefault = expandedButtonIcon.querySelector('i') as HTMLElement;
     expect(iconSizeDefault.tagName).toBe('I');
     expect(iconSizeDefault).toHaveStyle(`
       line-height: var(--epods--sidebar-default-line-height-size);
@@ -981,7 +1139,7 @@ describe('SidebarSplitItem with layout, props', () => {
       margin-right: var(--epods--space-inset-s);
     `);
 
-    const wrapButtonIcon = buttonIcon.parentElement;
+    const wrapButtonIcon = expandedButtonIcon.parentElement;
     expect(wrapButtonIcon).toHaveStyle(`
       display: flex;
       align-items: stretch;
@@ -993,22 +1151,19 @@ describe('SidebarSplitItem with layout, props', () => {
       border-right-color: var(--epods--color-bg-primary);
       border-right-style: solid;
     `);
-    expect(buttonIcon).toHaveAttribute('data-disabled', 'false');
-
-    fireEvent.mouseEnter(buttonNext);
+    fireEvent.mouseEnter(expandedButtonNext);
     await waitFor(() => {
       expect(queryByText('Non active sub item 1')).not.toBeInTheDocument();
     });
 
-    expect(buttonIcon).not.toBeDisabled();
-    expect(buttonNext).not.toBeDisabled();
-
+    expect(expandedButtonIcon).not.toBeDisabled();
+    expect(expandedButtonNext).not.toBeDisabled();
   });
 
   test('Should be disabled and not render the tooltip when it is disabled', async () => {
     const SidebarSplitItemProps = wrappedWithTheme(
       <Sidebar>
-        <SidebarSplitItem {...baseProps} disabled={true} hasTooltip={false} isCollapsible={false} isactive='false'>
+        <SidebarSplitItem {...baseProps} disabled={true} hasTooltip={false} isCollapsible={false} isActive={false}>
           Nice split item
         </SidebarSplitItem>
       </Sidebar>
@@ -1039,7 +1194,7 @@ describe('SidebarSplitItem with layout, props', () => {
   test('Should render custom icon when is not a string', async () => {
     const SidebarSplitItemProps = wrappedWithTheme(
       <Sidebar>
-        <SidebarSplitItem {...baseProps} icon={<div data-testid='icon-custom-split'>I.S</div>}>
+        <SidebarSplitItem {...baseProps} icon={<div data-testid="icon-custom-split">I.S</div>}>
           Nice split item
         </SidebarSplitItem>
       </Sidebar>
@@ -1067,7 +1222,7 @@ describe('SidebarSplitItem with layout, props', () => {
   test('Should render correctly with size mini', async () => {
     const SidebarSplitItemProps = wrappedWithTheme(
       <Sidebar>
-        <SidebarSplitItem {...baseProps} size='mini'>
+        <SidebarSplitItem {...baseProps} size="mini">
           Nice split item
         </SidebarSplitItem>
       </Sidebar>
@@ -1091,7 +1246,7 @@ describe('SidebarSplitItem with layout, props', () => {
   test('Should render correctly with size compact', async () => {
     const SidebarSplitItemProps = wrappedWithTheme(
       <Sidebar>
-        <SidebarSplitItem {...baseProps} size='compact'>
+        <SidebarSplitItem {...baseProps} size="compact">
           Nice split item
         </SidebarSplitItem>
       </Sidebar>
@@ -1115,7 +1270,7 @@ describe('SidebarSplitItem with layout, props', () => {
   test('Should open popover subitems when click button next', async () => {
     const SidebarSplitItemProps = wrappedWithTheme(
       <Sidebar>
-        <SidebarSplitItem {...baseProps} hasSubitems triggertype='click'>
+        <SidebarSplitItem {...baseProps} hasSubitems triggertype="click">
           Nice split item
         </SidebarSplitItem>
       </Sidebar>
@@ -1126,7 +1281,6 @@ describe('SidebarSplitItem with layout, props', () => {
     fireEvent.click(buttonNext);
     await waitFor(() => {
       expect(getByText('Non active sub item 1')).toBeInTheDocument();
-    })
+    });
   });
 });
-

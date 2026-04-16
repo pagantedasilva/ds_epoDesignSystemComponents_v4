@@ -63,7 +63,14 @@ export interface IIcon extends React.ComponentPropsWithRef<'i'> {
    * Sets the custom color
    * @default 'inherit'
    */
-  color?: 'validated' | 'error' | 'warning' | 'information' | string;
+  color?:
+    | 'success'
+    | 'error'
+    | 'warning'
+    | 'info'
+    | /** @deprecated use 'success' */ 'validated'
+    | /** @deprecated use 'info' */ 'information'
+    | string;
   /**
    * Sets the style
    */

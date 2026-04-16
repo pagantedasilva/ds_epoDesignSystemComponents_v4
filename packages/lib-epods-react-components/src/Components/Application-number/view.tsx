@@ -10,9 +10,9 @@ import {
   cssApplicationNumberContainer,
   applicationNumberPublicationNumber,
 } from './styles';
-import { IDummyProps, TCopiedValueLocation } from './types';
-import { StatefulTooltip as Tooltip } from '../Tooltip';
+import { CopyButtonProps, IDummyProps, TCopiedValueLocation } from './types';
 import { validPhases, isPhaseValid, phaseChar, procedureTypes, validProcedureTypes, shouldDisplayPhase } from './utils';
+import { CopyButton } from './components/CopyButton';
 import meta from '../../meta-data.json';
 
 function ViewLocal(props: IDummyProps) {
@@ -28,6 +28,7 @@ function ViewLocal(props: IDummyProps) {
     applicationNumberCopyCallback,
     dossierNumberCopyCallback,
     publicationNumberCopyCallback,
+    onCopyCallback,
     formatApplicationNumberBeforeCopyCallback,
     formatDossierNumberBeforeCopyCallback,
     formatPublicationNumberBeforeCopyCallback,
@@ -69,51 +70,55 @@ function ViewLocal(props: IDummyProps) {
   const DOSSIER_NUMBER_TAG = 'dossierNumber';
   const PUBLICATION_NUMBER_TAG = 'publicationNumber';
 
-  const callCallbacksProp = (value: string | unknown, copiedValueLocation: TCopiedValueLocation) => {
-    if (applicationNumberCopyCallback && copiedValueLocation === APPLICATION_NUMBER_TAG) {
-      applicationNumberCopyCallback(value);
+  const callCallbacksProp = (value: unknown, copiedValueLocation: TCopiedValueLocation, repeat: boolean = false) => {
+    if (typeof onCopyCallback === 'function') {
+      onCopyCallback({ value, location: copiedValueLocation });
     }
 
-    if (dossierNumberCopyCallback && copiedValueLocation === DOSSIER_NUMBER_TAG) {
-      dossierNumberCopyCallback(value);
-    }
+    const specificCallbacks = {
+      applicationNumber: applicationNumberCopyCallback,
+      dossierNumber: dossierNumberCopyCallback,
+      publicationNumber: publicationNumberCopyCallback,
+    };
 
-    if (publicationNumberCopyCallback && copiedValueLocation === PUBLICATION_NUMBER_TAG) {
-      publicationNumberCopyCallback(value);
-    }
-  };
-
-  const writeToClipboard = async (value: string, copiedValueLocation: TCopiedValueLocation) => {
-    if (value) {
-      try {
-        let appNumberBeforeCoping = value;
-        if (formatApplicationNumberBeforeCopyCallback && copiedValueLocation === APPLICATION_NUMBER_TAG) {
-          appNumberBeforeCoping = formatApplicationNumberBeforeCopyCallback(value);
-        }
-
-        if (formatDossierNumberBeforeCopyCallback && copiedValueLocation === DOSSIER_NUMBER_TAG) {
-          appNumberBeforeCoping = formatDossierNumberBeforeCopyCallback(value);
-        }
-
-        if (formatPublicationNumberBeforeCopyCallback && copiedValueLocation === PUBLICATION_NUMBER_TAG) {
-          appNumberBeforeCoping = formatPublicationNumberBeforeCopyCallback(value);
-        }
-
-        await navigator.clipboard.writeText(appNumberBeforeCoping);
-        callCallbacksProp(value, copiedValueLocation);
-      } catch (error) {
-        callCallbacksProp(error, copiedValueLocation);
-      }
+    const specificCallback = specificCallbacks[copiedValueLocation];
+    if (typeof specificCallback === 'function') {
+      specificCallback(value);
     }
   };
 
-  const handleOnKeyDown = (
+  const writeToClipboard = async (
+    value: string,
+    copiedValueLocation: TCopiedValueLocation,
+    repeat: boolean = false
+  ) => {
+    if (!value) return;
+
+    try {
+      const formatCallbacks = {
+        applicationNumber: formatApplicationNumberBeforeCopyCallback,
+        dossierNumber: formatDossierNumberBeforeCopyCallback,
+        publicationNumber: formatPublicationNumberBeforeCopyCallback,
+      };
+
+      const formatCallback = formatCallbacks[copiedValueLocation];
+      const formattedValue = typeof formatCallback === 'function' ? formatCallback(value) : value;
+
+      await navigator.clipboard.writeText(formattedValue);
+      callCallbacksProp(value, copiedValueLocation, repeat);
+    } catch (error) {
+      callCallbacksProp(error, copiedValueLocation, repeat);
+    }
+  };
+
+  const handleOnKeyUp = (
     event: React.KeyboardEvent<HTMLButtonElement>,
     value: string,
     copiedValueLocation: TCopiedValueLocation
   ) => {
     if ([' ', 'Enter'].includes(event.key)) {
-      writeToClipboard(value, copiedValueLocation);
+      event.preventDefault();
+      writeToClipboard(value, copiedValueLocation, event.repeat);
     }
   };
 
@@ -145,6 +150,38 @@ function ViewLocal(props: IDummyProps) {
   const labelApplicationNumber = `${limitedAppNumber}`;
   const titleAttributeLanguage = fullname ? { title: fullname } : {};
 
+  const linesClassName = css(applicationNumberDossierLines(procedureCode));
+
+  const copyButtonConfigs: Record<TCopiedValueLocation, Omit<CopyButtonProps, 'value' | 'onCopy' | 'onKeyUp'>> = {
+    applicationNumber: {
+      tooltipText: 'Click to copy the number',
+      tooltipPlacement: 'top',
+      buttonClassName: css(applicationProcedureStyle(procedureCode, size, isPhaseDisplayed, language)),
+      testId: 'epo-code-application-number',
+      dataEpo: `epo-code-application-number-${meta.version}`,
+    },
+    dossierNumber: {
+      tooltipText: 'Click to copy the dossier number',
+      tooltipPlacement: 'bottom',
+      buttonClassName: css(applicationNumberDossierNumber(size)),
+      testId: 'epo-file-number-input',
+      dataEpo: `epo-file-number-input-${meta.version}`,
+      withLines: true,
+      linesClassName,
+      extraProps: restDossierNumberProps,
+    },
+    publicationNumber: {
+      tooltipText: 'Click to copy the publication number',
+      tooltipPlacement: 'bottom',
+      buttonClassName: css(applicationNumberPublicationNumber(size)),
+      testId: 'epo-publication-number',
+      dataEpo: `epo-publication-number-${meta.version}`,
+      withLines: true,
+      linesClassName,
+      extraProps: restPublicationNumberProps,
+    },
+  };
+
   return (
     <div
       data-epo={`epo-application-number-${meta.version}`}
@@ -166,26 +203,11 @@ function ViewLocal(props: IDummyProps) {
               {codePhase}
             </abbr>
           )}
-          <Tooltip
-            content="Click to copy the number"
-            placement="top"
-            overrides={{
-              Body: {
-                style: {
-                  zIndex: 'var(--epods--zindex-tooltip) !important',
-                },
-              },
-            }}
-          >
-            <button
-              className={css(applicationProcedureStyle(procedureCode, size, isPhaseDisplayed, language))}
-              onKeyDown={(event) => handleOnKeyDown(event, labelApplicationNumber, APPLICATION_NUMBER_TAG)}
-              data-epo={`epo-code-application-number-${meta.version}`}
-              data-testid="epo-code-application-number"
-            >
-              {labelApplicationNumber}
-            </button>
-          </Tooltip>
+          <CopyButton
+            value={labelApplicationNumber}
+            onKeyUp={(e) => handleOnKeyUp(e, labelApplicationNumber, APPLICATION_NUMBER_TAG)}
+            {...copyButtonConfigs.applicationNumber}
+          />
           {language && (
             <abbr
               className={css(applicationLanguageStyle(procedureCode, size))}
@@ -203,58 +225,20 @@ function ViewLocal(props: IDummyProps) {
         {contextMenu}
       </div>
       {dossierNumber && (
-        <Tooltip
-          content="Click to copy the dossier number"
-          placement="bottom"
-          overrides={{
-            Body: {
-              style: {
-                zIndex: 'var(--epods--zindex-tooltip) !important',
-              },
-            },
-          }}
-        >
-          <div className={css({ display: 'flex', position: 'relative' })}>
-            <div className={css(applicationNumberDossierLines(procedureCode))}></div>
-            <button
-              className={css(applicationNumberDossierNumber(size))}
-              onKeyDown={(event) => handleOnKeyDown(event, dossierNumber, DOSSIER_NUMBER_TAG)}
-              data-epo={`epo-file-number-input-${meta.version}`}
-              data-testid="epo-file-number-input"
-              onClick={() => writeToClipboard(dossierNumber, DOSSIER_NUMBER_TAG)}
-              {...restDossierNumberProps}
-            >
-              {dossierNumber}
-            </button>
-          </div>
-        </Tooltip>
+        <CopyButton
+          value={dossierNumber}
+          onCopy={() => writeToClipboard(dossierNumber, DOSSIER_NUMBER_TAG)}
+          onKeyUp={(e) => handleOnKeyUp(e, dossierNumber, DOSSIER_NUMBER_TAG)}
+          {...copyButtonConfigs.dossierNumber}
+        />
       )}
       {publicationNumber && (
-        <Tooltip
-          content="Click to copy the publication number"
-          placement="bottom"
-          overrides={{
-            Body: {
-              style: {
-                zIndex: 'var(--epods--zindex-tooltip) !important',
-              },
-            },
-          }}
-        >
-          <div className={css({ display: 'flex', position: 'relative' })}>
-            <div className={css(applicationNumberDossierLines(procedureCode))}></div>
-            <button
-              className={css(applicationNumberPublicationNumber(size))}
-              onKeyDown={(event) => handleOnKeyDown(event, publicationNumber, PUBLICATION_NUMBER_TAG)}
-              data-epo={`epo-publication-number-${meta.version}`}
-              data-testid="epo-publication-number"
-              onClick={() => writeToClipboard(publicationNumber, PUBLICATION_NUMBER_TAG)}
-              {...restPublicationNumberProps}
-            >
-              {publicationNumber}
-            </button>
-          </div>
-        </Tooltip>
+        <CopyButton
+          value={publicationNumber}
+          onCopy={() => writeToClipboard(publicationNumber, PUBLICATION_NUMBER_TAG)}
+          onKeyUp={(e) => handleOnKeyUp(e, publicationNumber, PUBLICATION_NUMBER_TAG)}
+          {...copyButtonConfigs.publicationNumber}
+        />
       )}
     </div>
   );

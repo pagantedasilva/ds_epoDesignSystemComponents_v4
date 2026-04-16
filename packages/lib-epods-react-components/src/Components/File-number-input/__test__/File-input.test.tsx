@@ -13,7 +13,7 @@ import { axe, toHaveNoViolations } from 'jest-axe';
 import React from 'react';
 import { FileNumberInput, FileNumberInputProps } from '..';
 import { wrappedWithTheme } from '../../../Utilities/test/test-utils';
-import FileNumberInputContextMenu from '../Components/FileNumberInputContextMenu';
+import FileNumberInputContextMenu from '../components/FileNumberInputContextMenu';
 
 describe('File Input component', () => {
   const dossiers = ['EP15168899', 'EP06804383', 'EP20177698', '133166451', 'EP16188638', '15168899'];
@@ -296,22 +296,22 @@ describe('File Input component', () => {
 
     await userEvent.click(searchFile);
 
-    await waitFor(() => {
-      expect(screen.getByTestId('epo-fileinput-recent-list').textContent).toBe(dossiers.join(''));
-      expect(screen.queryAllByRole('listitem')).not.toHaveLength(0);
+    await act(async () => {
+      await userEvent.click(document.body);
+      jest.runAllTimers();
     });
-
-    await userEvent.click(document.body);
 
     await waitFor(
       () => {
-        expect(screen.queryAllByRole('listitem')).toHaveLength(0);
+        expect(screen.queryByTestId('epo-fileinput-recent-list')).not.toBeInTheDocument();
       },
       { timeout: 3000 }
     );
+
+    expect(screen.queryAllByRole('listitem')).toHaveLength(0);
   });
 
-  test.skip('should close list item when press Tab key', async () => {
+  test('should close list item when press Tab key', async () => {
     render(<FileInputWithTheme />);
     const searchFile: HTMLElement = screen.getByRole('textbox');
     expect(searchFile).toBeDefined();
@@ -628,21 +628,17 @@ describe('File Input w/ Context Menu', () => {
     expect(screen.getByRole('list')).toBeInTheDocument();
   });
 
-  test.skip('should close the context menu on button click', async () => {
+  test('should close the context menu on button click', async () => {
     render(<FileNumberInputContextMenu items={items} size="small" disabled={false} />);
-    await act(async () => {
-      await userEvent.click(screen.getByTestId('epo-file-input-context-menu'));
-    });
 
+    await userEvent.click(screen.getByTestId('epo-file-input-context-menu'));
     expect(screen.getByRole('list')).toBeInTheDocument();
 
-    await act(async () => {
-      await userEvent.click(screen.getByTestId('epo-file-input-context-menu'));
+    await userEvent.click(screen.getByTestId('epo-file-input-context-menu'));
+
+    await waitFor(() => {
+      expect(screen.queryByRole('list')).not.toBeInTheDocument();
     });
-
-    await waitForElementToBeRemoved(() => screen.queryByRole('list'));
-
-    expect(screen.queryByRole('list')).not.toBeInTheDocument();
   });
 
   test('should call onItemSelect when an enabled item is clicked', async () => {

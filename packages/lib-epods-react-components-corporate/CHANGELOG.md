@@ -28,6 +28,7 @@ Please update your package.json accordingly.
 ### Bug fixes
 
 - **Grid** ([#572](https://git.epo.org/design-system/ds_epoDesignSystemComponents_v4/pull/572)):
+
   - updated grid gutter and `.container` margin for the corresponding breakpoints
   - fixed the columns' responsive behaviour
 

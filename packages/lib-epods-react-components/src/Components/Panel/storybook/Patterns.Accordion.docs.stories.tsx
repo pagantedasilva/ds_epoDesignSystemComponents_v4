@@ -25,7 +25,7 @@ export const Accordion = () => {
 
   return (
     <div className="p-m my-0" style={{ width: '500px', height: '250px' }}>
-      <StatefulPanel size="compact" rounded="rounded-lg-first" hideBorderBottom title={title}>
+      <StatefulPanel size="compact" rounded="rounded-first" hideBorderBottom title={title}>
         <PlaceholderComponent className="mt-0 mb-0" />
       </StatefulPanel>
 
@@ -37,7 +37,7 @@ export const Accordion = () => {
         <PlaceholderComponent className="mt-0 mb-0" />
       </StatefulPanel>
 
-      <StatefulPanel size="compact" rounded="rounded-lg-last" title={title}>
+      <StatefulPanel size="compact" rounded="rounded-last" title={title}>
         <PlaceholderComponent className="mt-0 mb-0" />
       </StatefulPanel>
     </div>

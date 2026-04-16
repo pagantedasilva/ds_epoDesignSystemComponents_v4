@@ -10,7 +10,7 @@ import { FormControl } from '../../Form-control';
 import { toaster, ToasterContainer, feedbackOverrides } from '..';
 
 export default {
-  title: 'Overlays/Feedback',
+  title: 'Overlays/Feedback/Behaviours',
   component: Feedback,
   argTypes: {
     kind: { table: { category: 'Theming and layout' } },
@@ -45,10 +45,6 @@ export default {
 
 const feedbackSimpleText = 'Feedback message';
 
-export const Info = ({ ...args }: IPropTypes) => (
-  <Feedback {...args} text={feedbackSimpleText} kind="info" className="w-100" />
-);
-
 export const Container = ({ ...args }: IPropTypes) => {
   type INullableReactKey = React.Key | null | undefined;
   const [toastKey, setToastKey] = React.useState<INullableReactKey>(null);
@@ -80,18 +76,6 @@ export const Container = ({ ...args }: IPropTypes) => {
   );
 };
 
-export const Success = ({ ...args }: IPropTypes) => (
-  <Feedback {...args} text={feedbackSimpleText} kind="positive" className="w-100" />
-);
-
-export const Warning = ({ ...args }: IPropTypes) => (
-  <Feedback {...args} text={feedbackSimpleText} kind="warning" className="w-100" />
-);
-
-export const Error = ({ ...args }: IPropTypes) => (
-  <Feedback {...args} text={feedbackSimpleText} kind="negative" className="w-100" />
-);
-
 export const Link = ({ ...args }: IPropTypes) => (
   <Feedback
     {...args}
@@ -104,21 +88,6 @@ export const Link = ({ ...args }: IPropTypes) => (
 
 export const Phantom = ({ ...args }: IPropTypes) => (
   <Feedback {...args} text={feedbackSimpleText} kind="warning" phantom className="w-100" />
-);
-
-const feedbackLongText = 'Here is a clear explanation of the message props: autohide duration= 10000';
-export const Autohide = ({ ...args }: IPropTypes) => (
-  <>
-    <Feedback text={feedbackLongText} autoHideDuration={10000} kind="info" className="w-100" />
-    <br />
-    <Feedback text={feedbackLongText} autoHideDuration={10000} kind="negative" className="w-100" />
-    <br />
-    <Feedback text={feedbackLongText} kind="warning" autoHideDuration={10000} className="w-100" />
-    <br />
-    <Feedback text={feedbackLongText} kind="positive" autoHideDuration={20000} className="w-100" />
-    <br />
-    <Feedback text={feedbackLongText} kind="info" phantom autoHideDuration={20000} className="w-100" />
-  </>
 );
 
 export const LongText = ({ text, ...args }: IPropTypes) => (

@@ -34,7 +34,7 @@ export const argTypes = {
     },
   },
   color: {
-    description: 'Defines the size of the icon',
+    description: 'Defines the color of the icon',
     control: {
       type: 'text',
     },
@@ -44,7 +44,7 @@ export const argTypes = {
     table: {
       category: 'Appearance',
       type: {
-        summary: 'String',
+        summary: "'success' | 'error' | 'warning' | 'info' | String",
       },
       defaultValue: {
         summary: 'inherit',

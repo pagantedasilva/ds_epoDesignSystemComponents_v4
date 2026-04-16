@@ -141,20 +141,8 @@ export const AsideVersion = ({ defaultIsExpanded = true, ...args }: AsideProps) 
       >
         Show TOC
       </Button>
-      <div
-        className={css({
-          backgroundColor: 'var(--epods--color-bg-canvas)',
-          height: '600px',
-          display: 'flex',
-          overflow: 'hidden',
-        })}
-      >
-        <div
-          className={css({
-            backgroundColor: 'var(--epods--color-bg)',
-            height: '100%',
-          })}
-        >
+      <div className="d-flex overflow-hidden bg-canvas" style={{ height: '600px' }}>
+        <div className="h-100 bg-canvas">
           <Aside
             expanded={isOpen}
             onClose={() => setIsOpen(false)}
@@ -179,7 +167,7 @@ export const AsideVersion = ({ defaultIsExpanded = true, ...args }: AsideProps) 
             </p>
           </Aside>
         </div>
-        <div className={css({ display: 'flex', flex: '1' }) + ' border border-light border-left-0 '}>
+        <div className="d-flex flex-fill border border-light border-left-0">
           <div className={`p-m m-m bg border border-light rounded`}>
             <p>
               Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et

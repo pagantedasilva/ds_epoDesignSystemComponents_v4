@@ -182,6 +182,9 @@
 .icon-add::before {
   content: '\e90c';
 }
+.icon-plus::before {
+  content: '\e90c';
+}
 .icon-added_matter_check::before {
   content: '\edb0';
 }
@@ -286,6 +289,15 @@
 }
 .icon-application::before {
   content: '\ed53';
+}
+.icon-approval_delegation::before {
+  content: '\ee19';
+}
+.icon-general_authorisation::before {
+  content: '\ee19';
+}
+.icon-GENA::before {
+  content: '\ee19';
 }
 .icon-apps::before {
   content: '\e92b';
@@ -1955,6 +1967,15 @@
 .icon-insert_comment::before {
   content: '\ea93';
 }
+.icon-insert_content::before {
+  content: '\ee1a';
+}
+.icon-insert_document_number::before {
+  content: '\ee1b';
+}
+.icon-insert_document_reference::before {
+  content: '\ee1c';
+}
 .icon-insert_drive_file_outline::before {
   content: '\ecd0';
 }
@@ -1966,6 +1987,15 @@
 }
 .icon-insert_media::before {
   content: '\eded';
+}
+.icon-insert_reference::before {
+  content: '\ee1f';
+}
+.icon-insert_to_cursor::before {
+  content: '\ee1d';
+}
+.icon-insert_to_section::before {
+  content: '\ee1e';
 }
 .icon-internal_bullet::before {
   content: '\ec8c';
@@ -2975,6 +3005,9 @@
 .icon-remove::before {
   content: '\eb69';
 }
+.icon-minus::before {
+  content: '\eb69';
+}
 .icon-reorder::before {
   content: '\eb6e';
 }
@@ -3079,6 +3112,9 @@
 }
 .icon-satellite::before {
   content: '\eb85';
+}
+.icon-save_zoom_alt::before {
+  content: '\ee21';
 }
 .icon-save_zoom::before {
   content: '\edd0';
@@ -3409,6 +3445,9 @@
 }
 .icon-stacked_noti::before {
   content: '\ecdb';
+}
+.icon-stamp::before {
+  content: '\ee20';
 }
 .icon-standard_clauses::before {
   content: '\edf0';
@@ -3995,8 +4034,14 @@
 .icon-zip::before {
   content: '\ecc8';
 }
+.icon-zoom_in_alt::before {
+  content: '\ee22';
+}
 .icon-zoom_in::before {
   content: '\ec4a';
+}
+.icon-zoom_out_alt::before {
+  content: '\ee23';
 }
 .icon-zoom_out_map::before {
   content: '\ec4c';

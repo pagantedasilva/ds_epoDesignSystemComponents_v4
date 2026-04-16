@@ -15,8 +15,6 @@
   --epods--fcontrol-compact-label-line-height-size: var(--epods--line-height-h5);
   --epods--fcontrol-mini-label-line-height-size: var(--epods--line-height-c6);
 
-  --epods--fcontrol-label-margin: -3px;
-
   --epods--fcontrol-overlay-caption-font-size: var(--epods--font-size-h5);
   --epods--fcontrol-mini-caption-font-size: var(--epods--font-size-c6);
 
@@ -30,6 +28,14 @@
   --epods--fcontrol-default-caption-font-weight-size: var(--epods--text-regular-font-weight);
 
   --epods--fcontrol-label-required-sign-color: var(--epods--color-signal-error-text);
+
+  --epods--fcontrol-caption-margin-top: var(--epods--space-inset-xs2);
+  --epods--fcontrol-caption-margin-bottom: var(--epods--space-inset-s);
+  --epods--fcontrol-control-container-margin-bottom: var(--epods--space-inset-m);
+  --epods--fcontrol-label-margin-top: 0;
+  --epods--fcontrol-label-margin-bottom: 0;
+  --epods--fcontrol-label-container-margin-top: var(--epods--space-inset-s);
+  --epods--fcontrol-label-container-margin-bottom: var(--epods--space-inset-xs2);
 
   --epods--fcontrol-icon-border-radius: 50%;
   --epods--fcontrol-icon-bg-width: 15px;

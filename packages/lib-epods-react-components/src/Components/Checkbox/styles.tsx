@@ -44,12 +44,11 @@ interface ICheckboxDescription {
   'data-epo': string;
   part: string;
   disabled?: string;
-  labelPlacement?: LabelPlacement | undefined;
-  checkboxSize?: TSize;
-  size?: TSize;
-  textDisplayMode?: 'truncated' | 'wrapped' | undefined;
+  $labelPlacement?: LabelPlacement | undefined;
+  $checkboxSize?: TSize;
+  $size?: TSize;
+  $textDisplayMode?: 'truncated' | 'wrapped' | undefined;
 }
-
 export const CheckBoxSize: any = {
   mini: 'var(--epods--checkbox-size-mini)',
   compact: 'var(--epods--checkbox-size-default)',
@@ -66,20 +65,20 @@ export const CheckboxCaptionLeftMargin: any = {
 
 export const CheckboxDescription = styled<'div', ICheckboxDescription>(
   'div',
-  ({ disabled, labelPlacement, size = 'default', checkboxSize = 'default', textDisplayMode = 'truncated' }) => {
-    const isTruncated = textDisplayMode === 'truncated';
-    const isLabelOnLeft = labelPlacement === 'left';
+  ({ disabled, $labelPlacement, $size = 'default', $checkboxSize = 'default', $textDisplayMode = 'truncated' }) => {
+    const isTruncated = $textDisplayMode === 'truncated';
+    const isLabelOnLeft = $labelPlacement === 'left';
 
     return {
       marginLeft: isLabelOnLeft
         ? 'var(--epods--checkbox-label-horizontal-padding)'
-        : CheckboxCaptionLeftMargin[checkboxSize],
+        : CheckboxCaptionLeftMargin[$checkboxSize],
       marginBottom: 'var(--epods--space-inset-s)',
       marginRight: isLabelOnLeft ? '42px' : 'var(--epods--checkbox-label-horizontal-padding)',
       textAlign: isLabelOnLeft ? 'right' : 'left',
-      lineHeight: CaptionLineHeight[size],
+      lineHeight: CaptionLineHeight[$size],
       fontFamily: 'var(--epods--font-base)',
-      fontSize: CaptionFontSize[size],
+      fontSize: CaptionFontSize[$size],
       color: disabled ? 'var(--epods--color-text-disabled)' : 'var(--epods--checkbox-caption-color)',
       overflow: isTruncated ? 'hidden' : 'visible',
       whiteSpace: isTruncated ? 'nowrap' : 'normal',

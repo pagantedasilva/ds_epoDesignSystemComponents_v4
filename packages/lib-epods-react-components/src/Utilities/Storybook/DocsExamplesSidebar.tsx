@@ -27,10 +27,7 @@ export const SidebarMenu = ({ examplesJson, infoDescription, size, ...args }: an
           <SidebarItem icon={<DrupalImg style={{ height: '24px' }} />} href={infoDescription.drupal}>
             EPO Design system
           </SidebarItem>
-          <SidebarItem
-            icon={<FigmaImg style={{ height: '22px' }} />}
-            href={infoDescription.figma} /*  isactive="true" */
-          >
+          <SidebarItem icon={<FigmaImg style={{ height: '22px' }} />} href={infoDescription.figma}>
             Figma definition
           </SidebarItem>
           <SidebarItem icon={<StorybookImg style={{ height: '24px' }} />} href={infoDescription.storybook}>
@@ -52,7 +49,7 @@ export const SidebarMenu = ({ examplesJson, infoDescription, size, ...args }: an
           icon={<MIcon icon="select_all" />}
           as="button"
           onClick={() => dispatch({ type: 'all' })}
-          isactive={state.section == 'all' ? 'true' : 'false'}
+          isActive={state.section == 'all'}
         >
           All examples
         </SidebarItem>
@@ -63,7 +60,7 @@ export const SidebarMenu = ({ examplesJson, infoDescription, size, ...args }: an
                 key={i}
                 icon={<examplesProps.icon size="medium" color="var(--epods--color-text-primary)" />}
                 as="button"
-                isactive={state.section == examplesProps.group ? 'true' : 'false'}
+                isActive={state.section == examplesProps.group}
                 onClick={() => dispatch({ type: examplesProps.group })}
               >
                 {examplesProps.group}

@@ -1,14 +1,14 @@
 import { useStyletron } from 'baseui';
 import React, { useEffect, useMemo } from 'react';
+import { StyletronComponent } from 'styletron-react';
 import { ArrowDirection, FocusManager } from '../../Lib/FocusManager';
 import { borderColor, borderWidth } from '../../Utilities/utils/Theming';
 import meta from '../../meta-data.json';
 import { MIcon } from '../Icon';
 import { STYLES } from './styles';
 import { IDummyProps } from './types';
-import { SidebarContext, cloneWithProp, useDidUpdateEffect } from './utils';
+import { SidebarContext, cloneWithProp } from './utils';
 import { SidebarItem, StyledSidebarItemAsButton } from './viewSidebarItem';
-import { StyletronComponent } from 'styletron-react';
 
 export const CustomSidebar: React.FC<IDummyProps> = ({
   defaultIsCollapsed = true,
@@ -46,7 +46,7 @@ export const CustomSidebar: React.FC<IDummyProps> = ({
     const collapseState = isHoverActive ? false : !isCollapsed;
     setIsCollapsed(collapseState);
     setIsHoverActive(false);
-    onChange && onChange({ isCollapsed: collapseState, ...event });
+    onChange?.({ isCollapsed: collapseState, ...event });
     /**
      * Needed only when content is pushed. e.g. You don't need to push if you don't
      * have overlay active. Content is pushed by default
@@ -59,13 +59,13 @@ export const CustomSidebar: React.FC<IDummyProps> = ({
         setIsHoverActive(true);
         setIsContentPushedAsOverlay(!isContentPushedAsOverlay);
       }
-      onChange && onChange({ isCollapsed: isContentPushed, ...event });
+      onChange?.({ isCollapsed: isContentPushed, ...event });
     }
 
     /**
      * Triggers the onIsCollapsedChange to listen the state externally
      */
-    onIsCollapsedChange && onIsCollapsedChange(isCollapsed);
+    onIsCollapsedChange?.(isCollapsed);
     setFocusOnPinButton();
   };
 
@@ -73,7 +73,7 @@ export const CustomSidebar: React.FC<IDummyProps> = ({
     if (!isContentPushed && !onlyExpandOnClick) {
       setIsCollapsed(false);
       setIsHoverActive(true);
-      onChange && onChange({ isCollapsed: false, ...event });
+      onChange?.({ isCollapsed: false, ...event });
     }
   };
 
@@ -81,25 +81,21 @@ export const CustomSidebar: React.FC<IDummyProps> = ({
     if (!isContentPushed && !isContentPushedAsOverlay) {
       setIsCollapsed(true);
       setIsHoverActive(false);
-      onChange && onChange({ isCollapsed: true, ...event });
+      onChange?.({ isCollapsed: true, ...event });
     }
   };
 
-  const setFocusOnPinButton = () => {
-    const expandButtonElement = collapseButton.current?.childNodes[0] as HTMLElement | null;
-
-    if (!autoFocusExpandButton) return;
-
-    if (asOverlay) {
-      if (expandButtonElement) {
-        expandButtonElement.focus();
-      }
-    } else {
-      if (expandButtonElement?.childNodes[0]) {
-        (expandButtonElement.childNodes[0] as HTMLElement).focus();
-      }
+  const setFocusOnPinButton = React.useCallback(() => {
+    if (!autoFocusExpandButton || !collapseButton.current) {
+      return;
     }
-  };
+
+    const buttonElement = collapseButton.current.querySelector('button');
+
+    if (buttonElement) {
+      buttonElement.focus();
+    }
+  }, [autoFocusExpandButton]);
 
   const isInitialRender = React.useRef(true);
 
@@ -154,16 +150,23 @@ export const CustomSidebar: React.FC<IDummyProps> = ({
   const navigationLabel = isCollapsed ? 'Expand' : 'Collapse';
   const iconType = isContentPushed || isContentPushedAsOverlay ? 'collapsed_area' : 'expand_area';
 
+  const whitelistSelector = [
+    '[data-epo="split-item-group"]:not([tabindex="-1"])',
+    '[data-epo="epo-sidebar-item"]',
+    '[data-epo="epo-sidebar-collapse"]',
+    `[data-epo="epo-button-${meta.version}"]:not([data-epo="split-item-group"]:not([tabindex="-1"]) [data-epo="epo-button-${meta.version}"])`,
+  ].join(', ');
+
+  const sidebarContextValue = useMemo(
+    () => ({
+      isCollapsed,
+    }),
+    [isCollapsed]
+  );
+
   return (
-    <SidebarContext.Provider
-      value={{
-        isCollapsed,
-      }}
-    >
-      <FocusManager
-        direction={ArrowDirection.UpDown}
-        whitelistSelector={"[data-epo='epo-sidebar-item'], [data-epo='epo-button-" + meta.version + "']"}
-      >
+    <SidebarContext.Provider value={sidebarContextValue}>
+      <FocusManager direction={ArrowDirection.UpDown} whitelistSelector={whitelistSelector}>
         <div data-epo={cssVersion} className={parentClassName}>
           <div
             className={
@@ -251,4 +254,4 @@ export const CustomSidebar: React.FC<IDummyProps> = ({
     </SidebarContext.Provider>
   );
 };
-export { SidebarContext };
+export { SidebarContext } from './utils';

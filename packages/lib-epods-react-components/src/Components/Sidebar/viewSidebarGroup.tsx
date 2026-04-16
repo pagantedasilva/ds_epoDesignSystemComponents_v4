@@ -15,10 +15,16 @@ export const SidebarGroup: React.FC<SidebarGroupProps> = ({ children, size, ...r
     <nav className={css(STYLES.GROUP)} {...rest}>
       <ul className={css(STYLES.GROUP_LIST)}>
         {React.Children.map(children, (child, i) => {
+          const {
+            props: { id, icon, children },
+          } = child;
+
+          const key = `${id}-${i}-${typeof icon === 'string' && icon}-${typeof children === 'string' && children}`;
+
           if (!child) {
             return null;
           }
-          return <li key={i}>{cloneWithProp(child, { size })}</li>;
+          return <li key={key}>{cloneWithProp(child, { size })}</li>;
         })}
       </ul>
     </nav>

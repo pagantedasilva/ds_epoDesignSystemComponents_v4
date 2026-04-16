@@ -1,96 +1,76 @@
-import React, { ForwardRefRenderFunction } from 'react';
-import { ISmartProps } from './types';
-import { iconStyles, iconBeforeStyles, iconAfterStyles, StyledLink, wrapperStyle } from './styles';
-import { MIcon } from '../Icon';
+import React, { forwardRef, ForwardRefRenderFunction } from 'react';
+import { LINK_AS, LINK_SIZE, ICON_POSITION, ISmartProps } from './types';
+import { iconStyles, iconBeforeStyles, iconAfterStyles, wrapperStyle } from './styles';
 import { useStyletron } from '../../Themes';
-import { ComponentWithAs } from '../../Utilities/types/As';
-import { StyletronComponent } from 'styletron-react';
 import { getBaseCustomProps } from '../../Utilities/types/SharedProps';
-import { StyledLinkAsButton, StyledElementWithCustomStyle } from './view';
+import { StyledLinkAsButton, StyledLinkAsAnchor, StyledElementWithCustomStyle } from './view';
+import { renderIcon } from './helpers/renderIcon';
 import meta from '../../meta-data.json';
 
+export type LinkRef = HTMLAnchorElement | HTMLButtonElement | Element;
 export type LinkProps = Omit<ISmartProps, 'css'>;
 
-const _Link: ComponentWithAs<any, LinkProps> = (props) => {
+const LinkComponent: ForwardRefRenderFunction<LinkRef, LinkProps> = (props, ref) => {
   const {
     iconAfter,
     iconBefore,
     tabIndex = 0,
-    as = 'a',
-    size = 'default',
+    as = LINK_AS.ANCHOR,
+    size = LINK_SIZE.DEFAULT,
+    isUnderlined = false,
     iconStyles: iconStylesProp,
+    className,
     ...rest
   } = props;
-  const [css, theme]: any = useStyletron();
 
-  let Component: StyletronComponent<any, any>;
+  const [css] = useStyletron();
+
+  const iconRenderProps = {
+    size,
+    props,
+    iconStylesProp,
+    iconBeforeStyles,
+    iconAfterStyles,
+    iconStyles,
+    css,
+  };
+
+  const commonProps = {
+    'data-epo': `epo-link-${meta.version}`,
+    part: `epo-link-${meta.version}`,
+    tabIndex,
+    ...getBaseCustomProps(props),
+    ...rest,
+    size,
+    className: `${css(wrapperStyle())} ${className}`,
+    $isUnderlined: isUnderlined,
+    children: (
+      <>
+        {renderIcon({ ...iconRenderProps, icon: iconBefore, position: ICON_POSITION.BEFORE })}
+        {props.children}
+        {renderIcon({ ...iconRenderProps, icon: iconAfter, position: ICON_POSITION.AFTER })}
+      </>
+    ),
+  };
 
   switch (as) {
-    case 'a':
-      Component = StyledLink;
-      break;
-    case 'button':
-      Component = StyledLinkAsButton;
-      break;
+    case LINK_AS.BUTTON:
+      return <StyledLinkAsButton ref={ref as React.Ref<HTMLButtonElement>} {...commonProps} />;
+    case LINK_AS.ANCHOR:
+      return <StyledLinkAsAnchor ref={ref as React.Ref<HTMLAnchorElement>} {...commonProps} />;
     default:
-      Component = StyledElementWithCustomStyle({ size, theme });
-      break;
+      return <StyledElementWithCustomStyle ref={ref as React.Ref<HTMLAnchorElement>} {...commonProps} />;
   }
-
-  return (
-    <Component
-      data-epo={`epo-link-${meta.version}`}
-      part={`epo-link-${meta.version}`}
-      tabIndex={tabIndex}
-      ref={props['root-ref']}
-      {...getBaseCustomProps(props)}
-      {...rest}
-      size={size}
-      className={`${css(wrapperStyle())} ${props.className}`}
-    >
-      {props.iconBefore && typeof props.iconBefore == 'string' && (
-        <MIcon
-          icon={props.iconBefore}
-          size={size}
-          className={css({
-            ...iconBeforeStyles(props),
-            ...iconStyles(props, iconStylesProp),
-          })}
-          aria-hidden="true"
-          focusable={false}
-        />
-      )}
-      {props.iconBefore && typeof props.iconBefore !== 'string' && props.iconBefore}
-      {props.children}
-      {props.iconAfter && typeof props.iconAfter === 'string' && (
-        <MIcon
-          icon={props.iconAfter}
-          size={size}
-          className={css({
-            ...iconAfterStyles(props),
-            ...iconStyles({ ...props }, iconStylesProp),
-          })}
-          aria-hidden="true"
-          focusable={false}
-        />
-      )}
-      {props.iconAfter && typeof props.iconAfter !== 'string' && props.iconAfter}
-    </Component>
-  );
 };
 
-export const FunctionalRenderedLink: ForwardRefRenderFunction<typeof _Link, LinkProps & { as?: any }> = (
-  props: LinkProps & { as?: any },
-  ref
-) => {
-  const rootRef = ref || props['root-ref'];
+export const FunctionalRenderedLink: ForwardRefRenderFunction<LinkRef, LinkProps> = (props, ref) => {
+  const rootRef = (ref || props['root-ref']) as React.ForwardedRef<LinkRef>;
+
   const { 'root-ref': _, ...rest } = props;
 
-  return (
-    <_Link {...rest} root-ref={rootRef}>
-      {props.children}
-    </_Link>
-  );
+  return LinkComponent(rest, rootRef);
 };
 
-export const Link = React.forwardRef(FunctionalRenderedLink);
+export const Link = forwardRef<LinkRef, LinkProps>(FunctionalRenderedLink);
+
+Link.displayName = 'Link';

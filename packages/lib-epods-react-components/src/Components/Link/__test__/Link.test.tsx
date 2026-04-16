@@ -1,5 +1,6 @@
 import React from 'react';
-import { render, cleanup, screen } from '@testing-library/react';
+import { render, cleanup } from '@testing-library/react';
+import { LINK_AS } from '../types';
 import { axe, toHaveNoViolations } from 'jest-axe';
 
 import { wrappedWithTheme } from '../../../Utilities/test/test-utils';
@@ -9,6 +10,7 @@ describe('Link component', () => {
   const LinkWithThemeDefault = wrappedWithTheme(<Link data-testid="epo-link" />);
 
   afterEach(cleanup);
+
   expect.extend(toHaveNoViolations);
 
   test('has no a11y errors', async () => {
@@ -20,14 +22,6 @@ describe('Link component', () => {
   test('is rendered without icon', () => {
     const { getByTestId } = render(<LinkWithThemeDefault />);
     expect(getByTestId('epo-link')).toMatchSnapshot();
-  });
-
-  test('is rendered with icon', () => {
-    const LinkWithTheme = wrappedWithTheme(<Link data-testid="epo-link-icon" iconBefore="open_in_new" />);
-    const { container } = render(<LinkWithTheme />);
-
-    expect(container.querySelector('.icon-open_in_new')).toBeInTheDocument();
-    expect(container.querySelector('.icon-open_in_old')).not.toBeInTheDocument();
   });
 
   test('is rendered with icon before', () => {
@@ -54,12 +48,35 @@ describe('Link component', () => {
 
   test('is rendered as a button', () => {
     const LinkAsButton = wrappedWithTheme(
-      <Link data-testid="epo-link" as="button">
+      <Link data-testid="epo-link" as={LINK_AS.BUTTON}>
         Link as Button
       </Link>
     );
 
     const { getByTestId } = render(<LinkAsButton />);
+    expect(getByTestId('epo-link')).toMatchSnapshot();
+  });
+
+  test('is rendered as an anchor', () => {
+    const LinkAsAnchor = wrappedWithTheme(
+      <Link data-testid="epo-link" as={LINK_AS.ANCHOR}>
+        Link as Anchor
+      </Link>
+    );
+
+    const { getByTestId } = render(<LinkAsAnchor />);
+    expect(getByTestId('epo-link')).toMatchSnapshot();
+  });
+
+  test('is rendered underlined', () => {
+    const LinkUnderlined = wrappedWithTheme(
+      <Link data-testid="epo-link" isUnderlined>
+        Link
+      </Link>
+    );
+
+    const { getByTestId } = render(<LinkUnderlined />);
+
     expect(getByTestId('epo-link')).toMatchSnapshot();
   });
 });

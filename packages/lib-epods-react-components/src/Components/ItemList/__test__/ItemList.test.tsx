@@ -425,7 +425,6 @@ describe('Item component', () => {
         `);
   });
 
-
   test('Should render checkbox when is provided', () => {
     const ItemWithThemeDefault = wrappedWithTheme(<Item {...baseProps} id="0.01" showCheckbox />);
     const { getAllByRole } = render(<ItemWithThemeDefault />);

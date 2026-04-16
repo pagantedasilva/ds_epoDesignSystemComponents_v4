@@ -318,14 +318,16 @@ export const argTypes = {
   },
   utilityConfigProps: {
     description:
-      'Props of utilities buttons and side canvas. Keys: help, 2ndWindow, settings, appSwitcher. Each key has buttonProps and sideCanvasProps.',
+      'Props of utilities buttons and side canvas. Keys: help, 2ndWindow, settings, appSwitcher. Each key accepts buttonProps and sideCanvasProps. ' +
+      'Use buttonProps.disableDefaultBehavior to suppress the default side canvas behaviour, ' +
+      'so custom behaviour can be handled entirely via the onClick / onTouchStart callbacks.',
     defaultValue: undefined,
     table: {
       category: 'Utilities',
       disable: false,
       type: {
         summary:
-          'Record<UtilityButtonsKeys, { buttonProps?: IUtilityButtonProps, sideCanvasProps?: IUtilitySideCanvasProps }>',
+          'Record<UtilityButtonsKeys, { buttonProps?: IUtilityButtonProps, sideCanvasProps?: IUtilitySideCanvasProps }>\n\n',
       },
       defaultValue: {
         summary: 'undefined',

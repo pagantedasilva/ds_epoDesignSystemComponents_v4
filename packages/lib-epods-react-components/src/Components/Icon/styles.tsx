@@ -7,9 +7,13 @@ export const sizes: { [key: string]: string } = {
 };
 
 export const colors: { [key: string]: string } = {
-  validated: 'var(--epods--color-signal-success-icon)',
+  success: 'var(--epods--color-signal-success-icon)',
   error: 'var(--epods--color-signal-error-icon)',
   warning: 'var(--epods--color-signal-warning-icon)',
+  info: 'var(--epods--color-signal-info-icon)',
+  /** @deprecated use 'success' */
+  validated: 'var(--epods--color-signal-success-icon)',
+  /** @deprecated use 'info' */
   information: 'var(--epods--color-signal-info-icon)',
 };
 

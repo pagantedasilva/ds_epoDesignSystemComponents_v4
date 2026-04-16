@@ -6,7 +6,7 @@ import { useStyletron } from '../../../Themes';
 import { TPhaseTypes, TProcedureTypes } from '../types';
 import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
 import { Primary } from '@storybook/addon-docs';
-import { feedbackOverrides, toaster, ToasterContainer } from '../../Feedback';
+import { ToasterContainer } from '../../Feedback';
 
 export default {
   title: 'EPO/ApplicationNumber/Events/Callbacks',
@@ -78,21 +78,6 @@ export const Callbacks = () => {
   >([{ label: 'PCT 1234 567 89', id: 'pct' as any, number: '1234 567 89', procedureType: 'PCT' }]);
   const [css] = useStyletron();
 
-  const showToast = (value: string) => {
-    setToastKey(
-      toaster.show(value, {
-        onClose: () => {
-          toaster.clear(toastKey);
-          setToastKey(null);
-        },
-        overrides: feedbackOverrides({}, 'info', {
-          Body: { style: { marginBottom: '16px', zIndex: 9999, width: '40%' } },
-        }),
-        autoHideDuration: 10000,
-      })
-    );
-  };
-
   return (
     <div className="d-flex">
       <div className="d-flex flex-column border rounded p-m">
@@ -127,8 +112,10 @@ export const Callbacks = () => {
           number={appNumberValue[0].number}
           procedureType={appNumberValue[0].id}
           dossierNumber="SA 154 38987"
-          applicationNumberCopyCallback={(value: any) => showToast(value)}
-          dossierNumberCopyCallback={(value: any) => showToast(value)}
+          publicationNumber="EP 1234567 A1"
+          onCopyCallback={({ value, location }) => {
+            console.log(`onCopyCallback - Location: ${location}, Value: ${value}`);
+          }}
         />
       </div>
     </div>

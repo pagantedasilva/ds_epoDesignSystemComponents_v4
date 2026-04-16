@@ -11,8 +11,16 @@ import { FormControl } from '../Form-control';
 import { Input } from '../Input';
 import { Popover } from '../Popover';
 import { Tooltip } from '../Tooltip';
-
-import { IDummyProps, PopoverMenuRef } from './types';
+import { DropdownTrigger } from './components/DropdownTrigger';
+import { DropdownMenuList } from './components/DropdownMenuList';
+import {
+  processEnterSelection,
+  processArrowNavigation,
+  isKeyPressed,
+  isEnterPressed,
+  isArrowUpDownPressed,
+} from './helpers/helpers';
+import { IDummyProps, PopoverMenuRef, KeyboardActionContext } from './types';
 
 import { focusRingOutline } from '../../Themes/base/focusRing';
 import { borderRadius } from '../../Utilities/utils/Theming';
@@ -25,7 +33,7 @@ import {
   itemFileNumberInputStyling,
   popoverStylesBySize,
 } from './styles';
-import FileNumberInputContextMenu from './Components/FileNumberInputContextMenu';
+import FileNumberInputContextMenu from './components/FileNumberInputContextMenu';
 
 /**
  * Behaviour:
@@ -158,7 +166,6 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
     /**
      * Use case: the list must be open if new data comes and initially there was no data in list
      * 	- If new data has no list then we don't display it. Otherwise, we display it.
-     *
      */
     if (isInputFocused && previousDossiers.length === 0 && !isListOpen) {
       if (initialDossiers.length > 0) {
@@ -196,14 +203,14 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
       }
     : {};
 
-  const filterData = (byBalue) => {
+  const filterData = (byValue) => {
     /**
      * The filtering is applied when:
      * - more than one characters is typed
      * - copy/paste action is done - filtering is off when you paste smth in the input
      */
     if (isFilteringOn || noOfTyping === 0) {
-      const newfilteredDossiers = dossiers.filter((dossier) => dossier.toUpperCase().includes(byBalue.toUpperCase()));
+      const newfilteredDossiers = dossiers.filter((dossier) => dossier.toUpperCase().includes(byValue.toUpperCase()));
       setFilteredDossiers(newfilteredDossiers);
       if (newfilteredDossiers.length <= 0) {
         setIsListOpen(false);
@@ -223,6 +230,9 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
         if (moreActionsPopoverRef.current !== null) {
           moreActionsPopoverRef.current.closeMoreActionsPopover();
         }
+
+        setHighlightedIndex(-1);
+        setNoOfTyping(0);
 
         if (!inputValue) {
           if (dossiers.length <= 0) {
@@ -268,26 +278,59 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
     }
   };
 
-  /**
-   * This method must be moved in utils later
-   */
-  const isKeyPressed = React.useCallback((event: React.KeyboardEvent<HTMLDivElement>, lookFor: string) => {
-    if (event.code) {
-      return event.code.toLowerCase() === lookFor.toLowerCase();
+  const handleSelectListItem = (value: string) => {
+    updateInputValue(value);
+    commitPreviousValue(value);
+    setIsListOpen(false);
+    setIsContextMenuButtonDisabled(false);
+
+    if (onItemSelect) {
+      onItemSelect(value);
+      inputRef.current?.blur();
+      setIsFilteringOn(false);
+      setTypedString('');
+      setNoOfTyping(0);
+    }
+  };
+
+  const handleKeyDown = (event: React.KeyboardEvent<HTMLDivElement>) => {
+    // Bundle the current state and actions into the context object pattern
+    const keyboardContext: KeyboardActionContext = {
+      state: {
+        isListOpen,
+        inputValue,
+        filteredDossiers,
+        highlightedIndex,
+        initialDossiers,
+        isError,
+      },
+      refs: {
+        listRef,
+      },
+      actions: {
+        updateInputValue,
+        commitPreviousValue,
+        setFilteredDossiers,
+        setIsContextMenuButtonDisabled,
+        setIsListOpen,
+        onInputEnterKeyDownEvent,
+        setIsError,
+        openListAndHighlightTheItem,
+        setHighlightedIndex,
+        isKeyPressed,
+      },
+    };
+
+    if (isEnterPressed(event)) {
+      processEnterSelection(keyboardContext);
+      return;
     }
 
-    if (event.key) {
-      return event.key.toLowerCase() === lookFor.toLowerCase();
+    if (isArrowUpDownPressed(event)) {
+      processArrowNavigation(event, keyboardContext);
+      return;
     }
-  }, []);
-
-  const isEnterPressed = React.useCallback((event: React.KeyboardEvent<HTMLDivElement>) => {
-    return isKeyPressed(event, 'Enter') || isKeyPressed(event, 'NumpadEnter');
-  }, []);
-
-  const isArrowUpDownPressed = React.useCallback((event: React.KeyboardEvent<HTMLDivElement>) => {
-    return isKeyPressed(event, 'ArrowUp') || isKeyPressed(event, 'ArrowDown');
-  }, []);
+  };
 
   return (
     <FormControl
@@ -354,67 +397,10 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
           onEsc={onClosePopoverList}
           inverted
           content={() => (
-            <ul
+            <DropdownMenuList
               ref={listRef}
-              data-testid="epo-fileinput-recent-list"
+              onItemClick={handleSelectListItem}
               className={'m-0 p-0 ' + css({ listStyleType: 'none' })}
-              onClick={(event) => {
-                const target = event.target as HTMLLIElement;
-
-                if (target.getAttribute('data-header')) {
-                  event.preventDefault();
-                  return;
-                }
-
-                /**
-                 * Hightlight library uses a span inside a li element
-                 */
-                if (target) {
-                  if (target.matches('li')) {
-                    updateInputValue(target.innerText);
-                    commitPreviousValue(target.innerText);
-                    setIsListOpen(false);
-                    setIsContextMenuButtonDisabled(false);
-                    if (onItemSelect) {
-                      onItemSelect(target.innerText);
-                      inputRef.current?.blur();
-                      setIsFilteringOn(false);
-                      setTypedString('');
-                      setNoOfTyping(0);
-                    }
-                  }
-
-                  if (target.matches('span')) {
-                    /**
-                     * We have to get the value because of highlight library
-                     *
-                     * e.g.
-                     * <span>
-                     * 		<mark class="epo-gsb-gk epo-gsb-gy">EP</mark>
-                     * 		<span class="epo-gsb-gz">20177698</span>
-                     * </span>
-                     *
-                     */
-                    const parentLI = target.closest('li[data-index]');
-
-                    if (parentLI) {
-                      const selectedItem = parentLI?.getAttribute('data-item') as string;
-
-                      updateInputValue(selectedItem);
-                      commitPreviousValue(selectedItem);
-                      setIsListOpen(false);
-                      setIsContextMenuButtonDisabled(false);
-                      if (onItemSelect) {
-                        onItemSelect(selectedItem);
-                        inputRef.current?.blur();
-                        setIsFilteringOn(false);
-                        setTypedString('');
-                        setNoOfTyping(0);
-                      }
-                    }
-                  }
-                }
-              }}
             >
               {headerList && (
                 <li
@@ -472,77 +458,18 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
                   </li>
                 );
               })}
-            </ul>
+            </DropdownMenuList>
           )}
           {...popoverProps}
         >
-          <div
+          <DropdownTrigger
             ref={ref}
-            onBlur={(event: FocusEvent<HTMLDivElement>) => {
+            handleBlur={(event: FocusEvent<HTMLDivElement>) => {
               if (onBlur) {
                 onBlur(event, inputValue);
               }
             }}
-            onKeyDown={(event: React.KeyboardEvent<HTMLDivElement>) => {
-              if (isEnterPressed(event)) {
-                if (isListOpen) {
-                  updateInputValue(filteredDossiers[highlightedIndex]);
-                  commitPreviousValue(filteredDossiers[highlightedIndex]);
-                  setFilteredDossiers(initialDossiers);
-                  setIsContextMenuButtonDisabled(false);
-                  setIsListOpen(false);
-                  onInputEnterKeyDownEvent();
-                } else {
-                  /**
-                   * There is no match in the list
-                   */
-                  if (inputValue) {
-                    commitPreviousValue(inputValue);
-                    onInputEnterKeyDownEvent();
-                  }
-                }
-                return;
-              }
-
-              if (isError && !isListOpen && isArrowUpDownPressed(event)) {
-                setIsError(false);
-                openListAndHighlightTheItem();
-              }
-
-              if (isListOpen && isArrowUpDownPressed(event)) {
-                if (isKeyPressed(event, 'ArrowUp')) {
-                  event.preventDefault();
-                }
-
-                setIsError(false);
-                setHighlightedIndex(0);
-
-                let newIndex = highlightedIndex + (isKeyPressed(event, 'ArrowDown') ? 1 : -1);
-                if (newIndex < 0) {
-                  newIndex = filteredDossiers.length - 1;
-                }
-                if (newIndex >= filteredDossiers.length) {
-                  newIndex = 0;
-                }
-
-                if (newIndex >= 0 && newIndex < filteredDossiers.length) {
-                  setHighlightedIndex(newIndex);
-                  updateInputValue(filteredDossiers[newIndex]);
-
-                  /**
-                   * Scroll when the list is long
-                   */
-                  const selected = listRef.current?.querySelectorAll('li[data-index]')[newIndex];
-                  if (selected) {
-                    selected?.scrollIntoView({
-                      behavior: 'smooth',
-                      block: 'start',
-                    });
-                  }
-                }
-              }
-            }}
-            tabIndex={-1}
+            handleKeyDown={handleKeyDown}
             className={
               'd-inline-flex w-100 ' +
               css({
@@ -661,10 +588,10 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
                       setIsFilteringOn(false);
                       setTypedString('');
                       setNoOfTyping(0);
-                      /**
-                       * Keep the previous value for onClickOutside
-                       */
                       commitPreviousValue(inputValue);
+                    } else {
+                      inputRef.current?.focus();
+                      openListAndHighlightTheItem();
                     }
                   }}
                   size={size}
@@ -676,7 +603,7 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
                 />
               </span>
             </Tooltip>
-          </div>
+          </DropdownTrigger>
         </Popover>
         <span ref={spanRef}></span>
         {enableContextMenu && (

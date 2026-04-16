@@ -1,14 +1,25 @@
-import { linkStyles } from './styles';
-import { IDummyProps } from './types';
 import { styled } from '../../Themes';
 import { StyleObject } from 'styletron-react';
-import { TSize } from '../Link/types';
+import { anchorStyles, buttonStyles, customLinkStyles } from './styles';
+import { LINK_AS, LINK_SIZE, IDummyProps } from './types';
 
-export const StyledElementWithCustomStyle = ({ size }: { theme: IDummyProps; size: TSize }) =>
-  styled<'a', IDummyProps>('a', ({ size = 'default' }) => {
-    return linkStyles({ disabled: false, size });
-  });
+export const StyledLinkAsButton = styled<'button', IDummyProps & { $isUnderlined?: boolean }>(
+  LINK_AS.BUTTON,
+  ({ size = LINK_SIZE.DEFAULT, $isUnderlined, disabled }): StyleObject => {
+    return buttonStyles({ disabled, size, $isUnderlined });
+  }
+);
 
-export const StyledLinkAsButton = styled<'button', IDummyProps>('button', ({ size = 'default' }): StyleObject => {
-  return linkStyles({ disabled: false, size });
-});
+export const StyledLinkAsAnchor = styled<'a', IDummyProps & { $isUnderlined?: boolean }>(
+  LINK_AS.ANCHOR,
+  ({ size = LINK_SIZE.DEFAULT, $isUnderlined }): StyleObject => {
+    return anchorStyles({ size, $isUnderlined });
+  }
+);
+
+export const StyledElementWithCustomStyle = styled<'a', IDummyProps>(
+  'a',
+  ({ size = LINK_SIZE.DEFAULT }): StyleObject => {
+    return customLinkStyles({ size, disabled: false });
+  }
+);

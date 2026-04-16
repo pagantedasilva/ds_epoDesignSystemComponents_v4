@@ -10,6 +10,7 @@ import { MIcon } from '../../Icon';
 
 import { borderRadius } from '../../../Utilities/utils/Theming';
 
+import { ContextMenuList } from '../components/ContextMenuList';
 import { cssStyleBySize, itemFileNumberInputStyling } from '../styles';
 import { LayerTooltip } from '../../Layer';
 import { focusRingNoGap } from '../../../Themes/base/focusRing';
@@ -72,7 +73,7 @@ const FileNumberInputContextMenu = forwardRef((props: { items: any; size: string
 
     setTimeout(() => {
       const popoverElement = popoverRef.current as HTMLSpanElement;
-      const listElement = popoverElement?.querySelector('ul') as HTMLUListElement;
+      const listElement = popoverElement?.querySelector('ul');
 
       if (listElement) {
         listElement.focus();
@@ -82,7 +83,7 @@ const FileNumberInputContextMenu = forwardRef((props: { items: any; size: string
 
   const onSelect = (event) => {
     const target = event.target as HTMLLIElement;
-    const dataIdAttribute = target.getAttribute('data-id');
+    const dataIdAttribute = target.dataset.id;
 
     if (!dataIdAttribute) return;
     const selectedItem = items.find((item) => item.id === dataIdAttribute);
@@ -146,46 +147,16 @@ const FileNumberInputContextMenu = forwardRef((props: { items: any; size: string
       onEsc={closeContextMenuAndResetIndex}
       content={() => {
         return (
-          <ul
-            tabIndex={0}
-            style={{ outline: 'none' }}
-            onKeyDown={(event: React.KeyboardEvent<HTMLUListElement>) => {
-              if (isContextMenuOpen && ['Enter', 'NumpadEnter', 'Space'].includes(event.code)) {
-                const selectedItem = items[highlightedIndex];
-
-                if (selectedItem.onItemSelect) {
-                  items[highlightedIndex].onItemSelect();
-                }
-
-                if (selectedItem.closeOnSelect) {
-                  closeContextMenuAndResetIndex();
-                }
-
-                if (selectedItem.href) {
-                  window.open(selectedItem.href);
-                }
-
-                return;
-              }
-
-              if (isContextMenuOpen && ['ArrowDown', 'ArrowUp'].includes(event.code)) {
-                let newIndex = enabledHighlightedIndex + (event.code === 'ArrowDown' ? 1 : -1);
-
-                if (newIndex < 0) {
-                  newIndex = internalHighlightedIndexArray.length - 1;
-                }
-                if (newIndex >= internalHighlightedIndexArray.length) {
-                  newIndex = 0;
-                }
-
-                if (newIndex >= 0 && newIndex < internalHighlightedIndexArray.length) {
-                  setEnabledHighlightedIndex(newIndex);
-                  setHighlightedIndex(internalHighlightedIndexArray[newIndex]);
-                }
-              }
-            }}
-            className={'m-0 p-0 ' + css({ listStyleType: 'none' })}
-            onClick={(event) => onSelect(event)}
+          <ContextMenuList
+            isOpen={isContextMenuOpen}
+            items={items}
+            highlightedIndex={highlightedIndex}
+            enabledHighlightedIndex={enabledHighlightedIndex}
+            internalHighlightedIndexArray={internalHighlightedIndexArray}
+            setHighlightedIndex={setHighlightedIndex}
+            setEnabledHighlightedIndex={setEnabledHighlightedIndex}
+            closeContextMenuAndResetIndex={closeContextMenuAndResetIndex}
+            onSelect={onSelect}
           >
             {items.map((item, index) => {
               const flexJustifyItems = item.iconAfter ? ' justify-content-between' : '';
@@ -240,7 +211,7 @@ const FileNumberInputContextMenu = forwardRef((props: { items: any; size: string
                 </li>
               );
             })}
-          </ul>
+          </ContextMenuList>
         );
       }}
       mountNode={popoverRef.current}

@@ -20,13 +20,22 @@ export const InputBaseStyle = (props: IDummyProps, _isFocused: boolean) => {
 };
 
 export const InputBaseFontStyle = (props: IDummyProps) => {
+  const lineHeightBySize: Record<string, string> = {
+    mini: 'var(--epods--line-height-c6)',
+    compact: 'var(--epods--line-height-c5)',
+  };
+
+  const getLineHeight = (size?: string) => (size && lineHeightBySize[size]) || 'var(--epods--line-height-p)';
+
   return {
     maxWidth: '100%',
     minWidth: '0',
-    lineHeight: 'var(--epods--line-height-p)',
+    lineHeight: getLineHeight(props.size),
     fontFamily: 'var(--epods--font-base)',
     fontWeight: '100',
-    fontSize: props.size ? `var(--epods--input-${props.size}-font-size)` : 'var(--epods--input-default-font-size)',
+    fontSize: props.size
+      ? `var(--epods--input-${props.size}-font-size) !important`
+      : 'var(--epods--input-default-font-size) !important',
     color: 'var(--epods--color-input-text)',
   };
 };
@@ -35,6 +44,7 @@ export const InputSpacing = (props: IDummyProps) => {
   return {
     paddingTop: 'var(--epods--padding-topBottom-input)',
     paddingBottom: 'var(--epods--padding-topBottom-input)',
+    paddingRight: 'var(--epods--space-inset-s)',
     paddingLeft: props.iconBefore ? '0' : 'var(--epods--padding-left-input)',
   };
 };

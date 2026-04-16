@@ -13,6 +13,7 @@ export const overrides = (props: any) => {
       style: () => {
         return {
           position: props.isCaptionOverlay ? 'relative' : '',
+          marginBottom: 'var(--epods--fcontrol-control-container-margin-bottom, 16px)',
         };
       },
     },
@@ -20,11 +21,18 @@ export const overrides = (props: any) => {
       style: ({ $disabled }: any) => {
         return {
           ...LabelBase($disabled, props.size),
-          marginBottom: 'var(--epods--fcontrol-label-margin)',
+          marginTop: 'var(--epods--fcontrol-label-margin-top, 8px)',
+          marginBottom: 'var(--epods--fcontrol-label-margin-bottom)',
         };
       },
       props: {
         ...props['label-props'],
+      },
+    },
+    LabelContainer: {
+      style: {
+        marginTop: 'var(--epods--fcontrol-label-container-margin-top)',
+        marginBottom: 'var(--epods--fcontrol-label-container-margin-bottom)',
       },
     },
     Caption: {
@@ -40,7 +48,8 @@ export const overrides = (props: any) => {
             props.overlayCaptionMinWidth,
             props.overlayCaptionMaxWidth
           ),
-          marginTop: '5px',
+          marginTop: 'var(--epods--fcontrol-caption-margin-top)',
+          marginBottom: 'var(--epods--fcontrol-caption-margin-bottom)',
         };
       },
       props: {

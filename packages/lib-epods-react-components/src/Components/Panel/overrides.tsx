@@ -14,6 +14,7 @@ export const PanelOverrides = (props: IDummyProps): BasePanelOverrides => {
   const headerId = useId();
   const StyledIconOverrides: StyletronComponent<any, any> = styled('div', () => {
     return {
+      display: 'flex',
       marginRight: 'var(--epods--panel-header-padding-margin-icon)',
     };
   });
@@ -59,7 +60,11 @@ export const PanelOverrides = (props: IDummyProps): BasePanelOverrides => {
       component: ({ $expanded }) => {
         return (
           <StyledIconOverrides>
-            <StyledMIcon icon={$expanded ? 'keyboard_arrow_down' : 'keyboard_arrow_right'} aria-hidden="true" />
+            <StyledMIcon
+              color="var(--epods--panel-header-icon-color)"
+              icon={$expanded ? 'keyboard_arrow_down' : 'keyboard_arrow_right'}
+              aria-hidden="true"
+            />
           </StyledIconOverrides>
         );
       },

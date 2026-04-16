@@ -1,5 +1,4 @@
-import { flattenTree, onComponentBlur, propagateSelectChange } from './utils';
-
+import { onComponentBlur } from './utils';
 import React, { useRef } from 'react';
 import meta from '../../meta-data.json';
 import { handleKeyDown } from './keyEvents';
@@ -60,11 +59,10 @@ export const TreeView = React.forwardRef(function TreeView(
       ref={innerRef}
       onBlur={(event) => {
         onComponentBlur(event, innerRef.current, () => {
-          onBlur &&
-            onBlur({
-              treeState: state,
-              dispatch,
-            });
+          onBlur?.({
+            treeState: state,
+            dispatch,
+          });
           dispatch({ type: treeTypes.blur });
         });
       }}
@@ -122,4 +120,5 @@ export {
   TreeItemPhantom,
   TreeItemElement,
 } from './viewTreeItem';
-export { flattenTree, propagateSelectChange };
+
+export { flattenTree, propagateSelectChange } from './utils';

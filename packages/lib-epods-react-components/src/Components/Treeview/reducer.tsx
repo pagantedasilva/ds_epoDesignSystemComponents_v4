@@ -181,7 +181,7 @@ const toggleSelectReduce = (state: stateType, action: actionType): stateType & a
 
 const changeSelectManyReduce = (state: stateType, action: actionType): stateType & actionType => {
   let selectedIds;
-  const ids = action.ids && action.ids.filter((id: any) => !state.disabledIds.has(id));
+  const ids = action.ids?.filter((id: any) => !state.disabledIds.has(id));
   if (action.multiSelect) {
     if (action.select) {
       const setIds = new Set(ids);
@@ -203,7 +203,7 @@ const changeSelectManyReduce = (state: stateType, action: actionType): stateType
 
 const exclusiveChangeSelectManyReduce = (state: stateType, action: actionType): stateType & actionType => {
   let selectedIds;
-  const ids = action.ids && action.ids.filter((id: any) => !state.disabledIds.has(id));
+  const ids = action.ids?.filter((id: any) => !state.disabledIds.has(id));
   if (action.multiSelect) {
     if (action.select) {
       selectedIds = new Set(ids);
@@ -364,46 +364,46 @@ export const useTree = ({
 
   //Update parent if a child changes
   useEffect(() => {
-    if (propagateSelectUpwards && multiSelect) {
-      const idsToUpdate: Set<string> = new Set(toggledIds);
-      if (lastInteractedWith) {
-        idsToUpdate.add(lastInteractedWith);
+    if (!propagateSelectUpwards || !multiSelect) return;
+
+    const idsToUpdate: Set<string> = new Set(toggledIds);
+    if (lastInteractedWith) {
+      idsToUpdate.add(lastInteractedWith);
+    }
+    const { every, some, none } = propagateSelectChange(data, idsToUpdate, selectedIds, disabledIds);
+    for (const id of every) {
+      if (!selectedIds.has(id)) {
+        dispatch({
+          type: treeTypes.select,
+          id,
+          multiSelect,
+          keepFocus: true,
+          NotUserAction: true,
+          lastInteractedWith,
+        });
       }
-      const { every, some, none }: any = propagateSelectChange(data, idsToUpdate, selectedIds, disabledIds);
-      for (const id of every) {
-        if (!selectedIds.has(id)) {
-          dispatch({
-            type: treeTypes.select,
-            id,
-            multiSelect,
-            keepFocus: true,
-            NotUserAction: true,
-            lastInteractedWith,
-          });
-        }
-      }
-      for (const id of some) {
-        if (!halfSelectedIds.has(id))
-          dispatch({
-            type: treeTypes.halfSelect,
-            id,
-            multiSelect,
-            keepFocus: true,
-            NotUserAction: true,
-            lastInteractedWith,
-          });
-      }
-      for (const id of none) {
-        if (selectedIds.has(id) || halfSelectedIds.has(id))
-          dispatch({
-            type: treeTypes.deselect,
-            id,
-            multiSelect,
-            keepFocus: true,
-            NotUserAction: true,
-            lastInteractedWith,
-          });
-      }
+    }
+    for (const id of some) {
+      if (!halfSelectedIds.has(id))
+        dispatch({
+          type: treeTypes.halfSelect,
+          id,
+          multiSelect,
+          keepFocus: true,
+          NotUserAction: true,
+          lastInteractedWith,
+        });
+    }
+    for (const id of none) {
+      if (selectedIds.has(id) || halfSelectedIds.has(id))
+        dispatch({
+          type: treeTypes.deselect,
+          id,
+          multiSelect,
+          keepFocus: true,
+          NotUserAction: true,
+          lastInteractedWith,
+        });
     }
   }, [
     data,

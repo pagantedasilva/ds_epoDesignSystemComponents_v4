@@ -1,8 +1,13 @@
 export const argTypes = {
   disabled: {
-    table: { category: 'Theme and layout', type: { summary: 'boolean' } },
-    description: 'Renders component in disabled state',
-
+    table: { category: 'Theme and layout', type: { summary: 'boolean' }, defaultValue: { summary: false } },
+    description: 'Renders component as button in the disabled state style',
+    control: { type: 'boolean' },
+    if: { arg: 'as', eq: 'button' },
+  },
+  isUnderlined: {
+    table: { category: 'Theme and layout', type: { summary: 'boolean' }, defaultValue: { summary: false } },
+    description: 'Renders component with an underline',
     control: { type: 'boolean' },
   },
   iconBefore: {
@@ -26,13 +31,12 @@ export const argTypes = {
   as: {
     table: {
       category: 'Theme and layout',
-      type: {
-        summary: `e.g. 'button'`,
-      },
+      type: { summary: 'string' },
+      defaultValue: { summary: 'a' },
     },
-    control: { type: 'text' },
-  },
-  // -----------------------------------
+    description: 'The HTML element used for the root node',
+    control: { type: 'select', options: ['a', 'button'] },
+  }, // -----------------------------------
   to: { table: { disable: true } },
   story: { table: { disable: true } },
   id: { table: { disable: true } },

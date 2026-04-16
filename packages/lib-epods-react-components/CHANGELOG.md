@@ -4,13 +4,97 @@ Enforced usage of version-specific aliases for `@epo/epods-react-components` to 
 All consumers `@epo/epods-react-components` starting from version 4 must install the package using an alias that targets the appropriate major version:
 
 ```
-  npm install @epo/epods-react-components@npm:@epo/epods-react-components-v4@^4.8.0
+  npm install @epo/epods-react-components@npm:@epo/epods-react-components-v4@^4.9.0
 ```
 
 Please update your package.json accordingly.
 
 > ⚠️ **IMPORTANT!**
 > Omitting the alias may result in incorrect version resolution or package unavailability due to GAR cleanup routines.
+
+## 4.9.0 (2026-04-16)
+
+### Feat
+
+- **ApplicationNumber**: added `onCopyCallback` prop, switched from keydown to keyup for copying number ([#553](https://git.epo.org/design-system/ds_epoDesignSystemComponents_v4/pull/553))
+
+- **EPO-DS-Icon-Font-V3 (Experimental)** ([#597](https://git.epo.org/design-system/ds_epoDesignSystemComponents_v4/pull/597)): implemented updates from `EPO-DS-Icon-Font-V3` releases [v0.6.0 - v0.8.0](https://git.epo.org/design-system/icon-library/releases):
+
+  - added new icons: `approval_delegation` (with additional ligatures `general_authorisation`, `GENA`), `insert_content`, `insert_document_number`, `insert_document_reference`, `insert_reference`, `insert_to_cursor`, `insert_to_section`, `stamp`, `zoom_in_alt`, `zoom_out_alt`, `save_zoom_alt`, `plus` (analog `add`), `minus` (analog `remove`)
+
+- **HeaderNeutral**: extended utility buttons functionality by adding `disableDefaultBehavior` property ([#622](https://git.epo.org/design-system/ds_epoDesignSystemComponents_v4/pull/622))
+  
+- **Link**: added configurable link `isUnderlined` prop and new CSS utility classes ([#519](https://git.epo.org/design-system/ds_epoDesignSystemComponents_v4/pull/519))
+
+- **Panel** ([#555](https://git.epo.org/design-system/ds_epoDesignSystemComponents_v4/pull/555)):
+
+  - fixed header title truncation — `headerEllipsis` property now works correctly
+  - slightly changed Panel header height for both sizes due to padding and line-height adjustments (matches [Figma specs](https://www.figma.com/design/KRK4WtwAS1NDOnHg1E3wU4/UI-kit-v4?node-id=1167-1422&p=f&m=dev))
+  - refactored `phantom` theme: removed separator between header and content for expanded panel (separator moved to bottom, next to the content); removed panel content `top`, `left`, `right` padding
+  - added new property `hasTreeViewLine` to support TreeView inside panels (works only with `phantom` theme)
+
+- **Sidebar** ([#578](https://git.epo.org/design-system/ds_epoDesignSystemComponents_v4/pull/578)):
+
+  - added a `subComponentsOverrides` prop to override the sidebar's split item sub-components (v3 PR [#206](https://git.epo.org/design-system/ds_epoDesignSystemComponents/pull/206)):
+    - added `splitButtonOverrides` prop to override the chevron trigger that opens a sub-menu
+    - added `buttonWidthOverrides` prop to override the width of the split buttons
+  - updated keyboard navigation and styles of the sidebar's split items (v3 PR [#107](https://git.epo.org/design-system/ds_epoDesignSystemComponents/pull/107)):
+    - implemented new sidebar keyboard navigation options: when an entire item is focused, press `Right arrow` to open sub-items and `Space` to trigger main action
+
+
+### Bug fixes
+
+- **Checkbox**: fixed internal props leaking to the DOM when `children` (label) is provided, causing React console warnings ([#627](https://git.epo.org/design-system/ds_epoDesignSystemComponents_v4/pull/627))
+
+- **Feedback** ([#575](https://git.epo.org/design-system/ds_epoDesignSystemComponents_v4/pull/575)):
+
+  - replaced hardcoded spacing values with the DS variables:
+
+    - for the icon, updated right margin to `s` (instead of 10 px)
+    - for the icon, updated size to `small` (24px)
+    - for the link, updated horizontal margin to `s` (instead of `s2`)
+
+  - aligment: "Container" layer aligned to top instead of center
+
+- **FileNumberInput**: addressed sonarqube issues and improved code quality ([#623](https://git.epo.org/design-system/ds_epoDesignSystemComponents_v4/pull/623))
+
+- **Input**: fixed font size of input type "mini" from 12 px to 14 px ([#619](https://git.epo.org/design-system/ds_epoDesignSystemComponents_v4/pull/619))
+
+- **Sidebar** ([#578](https://git.epo.org/design-system/ds_epoDesignSystemComponents_v4/pull/578)):
+
+  - updated keyboard navigation and styles of the sidebar's split items (v3 PR [#107](https://git.epo.org/design-system/ds_epoDesignSystemComponents/pull/107)):
+    - added missing keyboard navigation in sub-items of sidebar split navigation items
+    - fixed a lost focus once the sidebar **Expand** button was selected
+    - fixed a bug that prevented a tooltip from hiding automatically
+      
+  - deprecated properties:
+    - `icononly: string` in favor of `iconOnly: boolean`
+    - `isactive: string` in favor of `isActive: boolean`
+
+- **Spacings** ([#571](https://git.epo.org/design-system/ds_epoDesignSystemComponents_v4/pull/571)): replaced hardcoded values with the DS variables:
+
+  - **FormControl**:
+    - updated bottom margin to `m` (instead of 16 px) - for the whole component
+    - updated top margin to `s` (instead of 8 px) and bottom margin to `xs2` (instead of 5 px) - for the label
+    - updated top margin to `xs2` (instead of 5 px) and bottom margin to `s` (instead of 8 px) - for the caption
+  - **Input**: set input right padding to `s`
+  - _variables legend_:
+    - the `xs2` spacing equals 4 px for all the viewports
+    - the `s` spacing equals 7 px for <1600 px and 8 px for >1600 px viewports
+    - the `m` spacing equals 14 px for <1600 px and 16 px for >1600 px viewports
+
+- **TreeView**: address SonarQube issues and improve code quality ([#599](https://git.epo.org/design-system/ds_epoDesignSystemComponents_v4/pull/599))
+
+
+### Documentation
+
+- **Panel** (Storybook):
+
+  - added stories: **Panel/Patterns/Tree View Panels**; **Panel/Patterns/Nested Panels** (replaces **Panel/Patterns/Accordion/Ansera Accordion**).
+
+  - removed stories: **Panel/Patterns/Accordion/Ansera Accordion**; **Panel/Variants/Editable Header**; **Panel/Variants/Overlay**; **Panel/Theme And Layout/Animation**.
+
+---
 
 ## 4.8.0 (2026-03-05)
 

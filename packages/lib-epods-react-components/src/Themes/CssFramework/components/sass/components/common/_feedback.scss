@@ -3,14 +3,14 @@
 :root ::part(epo-feedback-#{$version}) {
   --epods--feedback-height: 38px;
   --epods--feedback-body-padding-topBottom: var(--epods--space-inset-s);
-  --epods--feedback-body-padding-rightLeft: var(--epods--space-inset-s2);
-  --epods--feedback-body-align-items: center;
+  --epods--feedback-body-padding-rightLeft: var(--epods--space-inset-m);
+  --epods--feedback-body-align-items: start;
   --epods--feedback-body-gap: undefined;
   --epods--feedback-inner-container-gap: undefined;
-  --epods--feedback-icon-margin-right: 10px;
+  --epods--feedback-icon-margin-right: var(--epods--space-inset-s);
   --epods--feedback-title-margin: var(--epods--space-inset-xs2);
-  --epods--feedback-link-padding-left: var(--epods--space-inset-s2);
-  --epods--feedback-link-padding-right: var(--epods--space-inset-s2);
+  --epods--feedback-link-padding-left: var(--epods--space-inset-s);
+  --epods--feedback-link-padding-right: var(--epods--space-inset-s);
   --epods--feedback-text-line-height: var(--epods--line-height-p);
   --epods--feedback-text-font-size: var(--epods--font-size-p);
   --epods--feedback-static-text-line-height: 24px;
@@ -19,11 +19,12 @@
   --epods--feedback-border-width-bottom: 1px;
   --epods--feedback-border-width-left: 1px;
   --epods--feedback-border-color-neutral: var(--epods--color-border);
-  --epods--feedback-border-color-info: var(--epods--color-signal-info-text);
-  --epods--feedback-border-color-warning: var(--epods--color-signal-warning-text);
-  --epods--feedback-border-color-error: var(--epods--color-signal-error-text);
-  --epods--feedback-border-color-success: var(--epods--color-signal-success-text);
+  --epods--feedback-border-color-info: var(--epods--color-signal-info-border);
+  --epods--feedback-border-color-warning: var(--epods--color-signal-warning-border);
+  --epods--feedback-border-color-error: var(--epods--color-signal-error-border);
+  --epods--feedback-border-color-success: var(--epods--color-signal-success-border);
   --epods--feedback-shadow: var(--epods--box-shadow-forth-bottom);
+  --epods--feedback-icon-size: var(--epods--icon-medium);
 
   //corporate
   --epods--feedback-title-margin-bottom: undefined;
@@ -32,8 +33,6 @@
   @media screen and (min-width: $epo-laptop-xl2) {
     --epods--feedback-height: 40px;
   }
-
-  --epods--feddback-icon-size: 24px;
 
   --epods--feedback-title-diaplay-mode: inline;
   --epods--feedback-align-items: center;

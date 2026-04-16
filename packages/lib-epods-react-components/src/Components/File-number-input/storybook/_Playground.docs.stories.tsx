@@ -5,8 +5,6 @@ import { Primary, ArgsTable, PRIMARY_STORY } from '@storybook/addon-docs';
 import { argTypes } from './config/argTypes';
 import { Decorator } from '../../../Utilities/Storybook/DocsDecorator';
 import { examplesJson, infoDescription } from './config/DocsConfig';
-import { Button } from '../../Button';
-import { Input } from '../../Input';
 
 export default {
   title: 'EPO/FileNumberInput',

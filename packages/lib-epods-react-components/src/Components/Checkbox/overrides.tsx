@@ -52,11 +52,24 @@ export const overrides = (props): CheckboxOverrides => {
       // style: ({ $disabled }) => {
       //   return CheckboxLabel($disabled, props);
       // },
-      component: ({ ...labelProps }) => {
+      component: ({
+        $isFocused,
+        $isFocusVisible,
+        $isActive,
+        $disabled,
+        $checked,
+        $isHovered,
+        $isIndeterminate,
+        $checkmarkType,
+        $labelPlacement,
+        $required,
+        $error,
+        ...restLabelProps
+      }) => {
         const [css] = useStyletron();
         return (
           <div className={css({ width: '100%' })}>
-            <div {...labelProps} className={css(CheckboxLabel(labelProps['$disabled'], props) as any)} />
+            <div {...restLabelProps} className={css(CheckboxLabel($disabled, props) as any)} />
           </div>
         );
       },

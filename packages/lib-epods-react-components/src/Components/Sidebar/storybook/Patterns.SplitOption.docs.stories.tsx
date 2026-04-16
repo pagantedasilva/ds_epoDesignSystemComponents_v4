@@ -1,13 +1,12 @@
 //import { DocAvatar as Avatar } from './AvatarDoc';
 import { Primary } from '@storybook/addon-docs';
 import React, { useId } from 'react';
-import { Sidebar, SidebarGroup, SidebarGroupProps, SidebarItem, SideBarProps, SidebarSplitItem } from '..';
+import { Sidebar, SidebarGroup, SidebarItem, SidebarItemProps, SideBarProps, SidebarSplitItem } from '..';
 import { useStyletron } from '../../../Themes';
 import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
-import { argTypes } from './config/argTypes';
 
 export default {
-  title: 'Navigation/Sidebar/Patterns/Split Option',
+  title: 'Navigation/Sidebar/Patterns/SplitOption/Example',
   component: Sidebar,
   argTypes: {
     size: {
@@ -46,7 +45,7 @@ export default {
 
 type SidebarMenuItemProps = {
   id: string;
-  subItems?(props: { groupProps: React.ComponentProps<'nav'> }): React.ReactElement<SidebarGroupProps>;
+  subItems?: SidebarItemProps['subItems'];
 } & React.ComponentProps<typeof SidebarItem>;
 
 function SidebarMenuItem(props: SidebarMenuItemProps) {
@@ -65,14 +64,14 @@ function SidebarMenuItem(props: SidebarMenuItemProps) {
       customTooltip={props.customTooltip}
       onClick={props.onClick}
       className="test-classname"
-      triggerType={'hover'}
+      triggerType={'click'}
     >
       {props.children}
     </SidebarSplitItem>
   );
 }
 
-export const SplitOption = ({ widthExpanded = '180px', defaultIsCollapsed, ...args }: SideBarProps) => {
+export const Example = ({ widthExpanded = '180px', defaultIsCollapsed, ...args }: SideBarProps) => {
   const [css] = useStyletron();
   const boxShadow = '3px 0px 3px -3px gray';
   const sideBarContainerStyle = {
@@ -99,7 +98,7 @@ export const SplitOption = ({ widthExpanded = '180px', defaultIsCollapsed, ...ar
           middleGroup={
             <SidebarGroup aria-label="Actions" className={`border-top border-light`}>
               <SidebarMenuItem
-                isactive={'true'}
+                isActive
                 icon="account_balance"
                 hasTooltip={true}
                 id="sidebar-item-1-item-trigger"
@@ -169,12 +168,7 @@ export const SplitOption = ({ widthExpanded = '180px', defaultIsCollapsed, ...ar
               >
                 SubItems managed externally
               </SidebarMenuItem>
-              <SidebarMenuItem
-                isactive={'true'}
-                icon="account_balance"
-                id="sidebar-item-1-item-trigger"
-                hasSubitems={false}
-              >
+              <SidebarMenuItem isActive icon="account_balance" id="sidebar-item-1-item-trigger" hasSubitems={false}>
                 No subitems active
               </SidebarMenuItem>
               <SidebarMenuItem icon="account_balance" id="sidebar-item-1-item-trigger" hasSubitems={false}>
@@ -205,7 +199,7 @@ export const SplitOption = ({ widthExpanded = '180px', defaultIsCollapsed, ...ar
             <SidebarItem icon="mode_edit" href="javascript:void(0)">
               Menu item
             </SidebarItem>
-            <SidebarItem icon="mode_edit" href="javascript:void(0)" isactive="true">
+            <SidebarItem icon="mode_edit" href="javascript:void(0)" isActive>
               Medium menu item
             </SidebarItem>
           </SidebarGroup>

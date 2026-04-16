@@ -1,12 +1,10 @@
 //import { DocAvatar as Avatar } from './AvatarDoc';
 import React from 'react';
-import { getStorybookBaseTableConfig } from '../../../Utilities/types/SharedProps';
-import { Sidebar, SidebarGroup, SidebarItem, SideBarProps } from '..';
+import { Sidebar, SidebarGroup, SidebarItem } from '..';
 import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
-import { Title, Subtitle, Description, Primary, ArgsTable, Stories, PRIMARY_STORY } from '@storybook/addon-docs';
-import { focusRing } from '../../../Themes/base/focusRing';
+import { Primary } from '@storybook/addon-docs';
 import { useStyletron } from '../../../Themes';
-import { Button } from '../../Button';
+
 export default {
   title: 'Navigation/Sidebar/Theme and layout/Overlay Mode',
   component: Sidebar,
@@ -46,7 +44,7 @@ export const OverlayMode = () => {
             <SidebarItem icon="account_balance" href="javascript:void(0)">
               Menu item
             </SidebarItem>
-            <SidebarItem icon="account_balance" href="javascript:void(0)" isactive="true">
+            <SidebarItem icon="account_balance" href="javascript:void(0)" isActive>
               Medium menu item
             </SidebarItem>
             <SidebarItem icon="account_balance" href="javascript:void(0)">

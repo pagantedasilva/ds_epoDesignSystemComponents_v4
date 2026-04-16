@@ -1,4 +1,4 @@
-import { FunctionalRenderedLink } from '../Link';
+import { Link } from '../Link';
 import { tabBaseStyles } from './styles';
 
 export const overrides = () => {
@@ -11,7 +11,7 @@ export const overrides = () => {
       },
       // TODO: not working in the current BaseWeb version
       // once it is done remove styles.scss
-      component: FunctionalRenderedLink,
+      component: Link,
     },
   };
 };

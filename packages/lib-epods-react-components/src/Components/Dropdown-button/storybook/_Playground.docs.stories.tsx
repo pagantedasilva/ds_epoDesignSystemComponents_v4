@@ -1,9 +1,7 @@
 import React from 'react';
 
 import { DropdownButton } from '..';
-import { LayerTooltip } from '../../Layer';
 import { StatefulPanel } from '../../Panel';
-import { Paragraph } from '../../Typography';
 import { IDummyProps } from '../types';
 
 import { ArgsTable, Primary, PRIMARY_STORY } from '@storybook/addon-docs';

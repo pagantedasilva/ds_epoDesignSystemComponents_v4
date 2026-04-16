@@ -19,10 +19,10 @@ export default {
 export const Colours = ({ ...args }: IIcon) => {
   return (
     <>
-      <MIcon {...args} icon="search" color="validated" size="large" />
+      <MIcon {...args} icon="search" color="success" size="large" />
       <MIcon {...args} icon="search" color="error" size="large" />
       <MIcon {...args} icon="search" color="warning" size="large" />
-      <MIcon {...args} icon="search" color="information" size="large" />
+      <MIcon {...args} icon="search" color="info" size="large" />
       <MIcon {...args} icon="search" color="magenta" size="large" />
     </>
   );

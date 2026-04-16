@@ -253,6 +253,98 @@ describe('ApplicationNumber component', () => {
     expect(navigator.clipboard.writeText).toHaveBeenCalledWith('P789012');
   });
 
+  test('calls onCopyCallback with correct value and location for application number', async () => {
+    const onCopyCallback = jest.fn();
+
+    const ApplicationNumberWithTheme = wrappedWithTheme(
+      <ApplicationNumber number="123456" procedureType="PCT" onCopyCallback={onCopyCallback} />
+    );
+
+    const { getByTestId } = render(<ApplicationNumberWithTheme />);
+    const applicationNumberElement = getByTestId('epo-code-application-number');
+
+    await act(async () => {
+      fireEvent.click(applicationNumberElement);
+    });
+
+    expect(onCopyCallback).toHaveBeenCalledWith({
+      value: '123456',
+      location: 'applicationNumber',
+    });
+  });
+
+  test('calls onCopyCallback with correct value and location for dossier number', async () => {
+    const onCopyCallback = jest.fn();
+
+    const ApplicationNumberWithTheme = wrappedWithTheme(
+      <ApplicationNumber number="123456" procedureType="PCT" dossierNumber="D123456" onCopyCallback={onCopyCallback} />
+    );
+
+    const { getByTestId } = render(<ApplicationNumberWithTheme />);
+    const dossierNumberElement = getByTestId('epo-file-number-input');
+
+    await act(async () => {
+      fireEvent.click(dossierNumberElement);
+    });
+
+    expect(onCopyCallback).toHaveBeenCalledWith({
+      value: 'D123456',
+      location: 'dossierNumber',
+    });
+  });
+
+  test('calls onCopyCallback with correct value and location for publication number', async () => {
+    const onCopyCallback = jest.fn();
+
+    const ApplicationNumberWithTheme = wrappedWithTheme(
+      <ApplicationNumber
+        number="123456"
+        procedureType="PCT"
+        publicationNumber="P789012"
+        onCopyCallback={onCopyCallback}
+      />
+    );
+
+    const { getByTestId } = render(<ApplicationNumberWithTheme />);
+    const publicationNumberElement = getByTestId('epo-publication-number');
+
+    await act(async () => {
+      fireEvent.click(publicationNumberElement);
+    });
+
+    expect(onCopyCallback).toHaveBeenCalledWith({
+      value: 'P789012',
+      location: 'publicationNumber',
+    });
+  });
+
+  test('calls both onCopyCallback and legacy callback for backward compatibility', async () => {
+    const onCopyCallback = jest.fn();
+    const applicationNumberCopyCallback = jest.fn();
+
+    const ApplicationNumberWithTheme = wrappedWithTheme(
+      <ApplicationNumber
+        number="123456"
+        procedureType="PCT"
+        onCopyCallback={onCopyCallback}
+        applicationNumberCopyCallback={applicationNumberCopyCallback}
+      />
+    );
+
+    const { getByTestId } = render(<ApplicationNumberWithTheme />);
+    const applicationNumberElement = getByTestId('epo-code-application-number');
+
+    await act(async () => {
+      fireEvent.click(applicationNumberElement);
+    });
+
+    expect(onCopyCallback).toHaveBeenCalledWith({
+      value: '123456',
+      location: 'applicationNumber',
+    });
+    expect(applicationNumberCopyCallback).toHaveBeenCalledWith('123456');
+  });
+
   test('does not render publication number element if publicationNumber is empty', () => {
     const publicationNumberCopyCallback = jest.fn();
 
@@ -326,7 +418,7 @@ describe('ApplicationNumber component', () => {
     const { getByTestId } = render(<ApplicationNumberWithTheme />);
     const button = getByTestId('epo-code-application-number');
 
-    fireEvent.keyDown(button, { key: ' ' });
+    fireEvent.keyUp(button, { key: ' ' });
     expect(navigator.clipboard.writeText).toHaveBeenCalledWith(value);
   });
 
@@ -336,7 +428,7 @@ describe('ApplicationNumber component', () => {
 
     const { getByTestId } = render(<ApplicationNumberWithTheme />);
     const button = getByTestId('epo-code-application-number');
-    fireEvent.keyDown(button, { key: 'Enter' });
+    fireEvent.keyUp(button, { key: 'Enter' });
     expect(navigator.clipboard.writeText).toHaveBeenCalledWith(value);
   });
 
@@ -346,7 +438,7 @@ describe('ApplicationNumber component', () => {
 
     const { getByTestId } = render(<ApplicationNumberWithTheme />);
     const button = getByTestId('epo-code-application-number');
-    fireEvent.keyDown(button, { key: 'a' });
+    fireEvent.keyUp(button, { key: 'a' });
     expect(navigator.clipboard.writeText).not.toHaveBeenCalledWith(value);
   });
 

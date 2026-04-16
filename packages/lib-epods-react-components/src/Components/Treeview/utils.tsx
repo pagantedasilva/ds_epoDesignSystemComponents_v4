@@ -115,34 +115,40 @@ export const getNextAccessible = (data: any[], id: string, expandedIds: Set<stri
   }
 };
 
+const classifyParent = (enabledChildren: any[], selectedIds: Set<string | undefined>): 'every' | 'some' | 'none' => {
+  if (enabledChildren.every((x: any) => selectedIds.has(x))) return 'every';
+  if (enabledChildren.some((x: any) => selectedIds.has(x))) return 'some';
+  return 'none';
+};
+
 export const propagateSelectChange = (
   data: any[],
   ids: Set<string | undefined>,
   selectedIds: Set<string | undefined>,
   disabledIds: Set<string | undefined>
 ) => {
-  const changes = { every: new Set(), some: new Set(), none: new Set() };
+  const changes: Record<string, Set<string>> = {
+    every: new Set<string>(),
+    some: new Set<string>(),
+    none: new Set<string>(),
+  };
   for (const id of ids) {
     let currentId = id;
-    const keepLooping = true;
-    while (true === keepLooping) {
+
+    while (true) {
       const parent = getParent(data, currentId || '');
       if (!parent || parent === 0 || disabledIds.has(parent)) break;
+
       const enabledChildren = data[parent].children.filter((x: any) => !disabledIds.has(x));
       if (enabledChildren.length === 0) break;
-      const some = enabledChildren.some((x: any) => selectedIds.has(x));
-      if (!some) {
-        changes.none.add(parent);
-      } else {
-        if (enabledChildren.every((x: any) => selectedIds.has(x))) {
-          changes.every.add(parent);
-        } else {
-          changes.some.add(parent);
-        }
-      }
+
+      const category = classifyParent(enabledChildren, selectedIds);
+      changes[category].add(parent);
+
       currentId = parent;
     }
   }
+
   return changes;
 };
 
@@ -214,7 +220,7 @@ export const getAriaSelected = ({
   return isSelected ? true : undefined;
 };
 
-export const propagatedIds = (data: any[], ids: string[], disabledIds: Set<string | undefined>) =>
+export const propagatedIds = (data: any[], ids: Array<string | undefined>, disabledIds: Set<string | undefined>) =>
   ids.concat(
     ...ids.filter((id: any) => isBranchNode(data, id)).map((id: any) => getDescendants(data, id, disabledIds))
   );

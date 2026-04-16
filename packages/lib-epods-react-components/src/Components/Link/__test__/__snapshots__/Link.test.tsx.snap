@@ -2,7 +2,7 @@
 
 exports[`Link component is rendered as a button 1`] = `
 <button
-  class="epo_ae undefined epo_af epo_ag epo_br epo_ah epo_aj epo_ak epo_bs epo_bt epo_bu epo_bv epo_bw epo_bx epo_al epo_by epo_bz epo_c0 epo_am epo_an epo_c1 epo_ao epo_ae epo_c2 epo_c3 epo_c4 epo_ar epo_as epo_at epo_au epo_av epo_aw epo_c5 epo_az epo_c6 epo_b0 epo_b1 epo_b2 epo_b3"
+  class="epo_ae undefined epo_af epo_ag epo_bp epo_ah epo_aj epo_bq epo_br epo_bs epo_bt epo_bu epo_bv epo_bw epo_bx epo_ak epo_by epo_bz epo_c0 epo_c1 epo_al epo_am epo_ao epo_ae epo_an epo_aq epo_as epo_at epo_au epo_av epo_ay epo_az epo_b0 epo_b1"
   data-epo="epo-link-40x"
   data-testid="epo-link"
   part="epo-link-40x"
@@ -11,9 +11,31 @@ exports[`Link component is rendered as a button 1`] = `
 </button>
 `;
 
+exports[`Link component is rendered as an anchor 1`] = `
+<a
+  class="epo_ae undefined epo_af epo_ag epo_ah epo_ai epo_aj epo_ak epo_al epo_am epo_an epo_ao epo_ap epo_aq epo_ar epo_as epo_at epo_au epo_av epo_aw epo_ax epo_ay epo_az epo_b0 epo_b1 epo_b2 epo_b3 epo_b4 epo_b5 epo_b6 epo_b7 epo_b8 epo_b9 epo_ba epo_bb"
+  data-epo="epo-link-40x"
+  data-testid="epo-link"
+  part="epo-link-40x"
+>
+  Link as Anchor
+</a>
+`;
+
+exports[`Link component is rendered underlined 1`] = `
+<a
+  class="epo_ae undefined epo_af epo_ag epo_ah epo_ai epo_aj epo_ak epo_al epo_c2 epo_an epo_ao epo_ap epo_aq epo_ar epo_c3 epo_at epo_au epo_av epo_aw epo_ax epo_ay epo_az epo_b0 epo_b1 epo_b2 epo_b3 epo_b4 epo_b5 epo_b6 epo_b7 epo_b8 epo_b9 epo_ba epo_bb"
+  data-epo="epo-link-40x"
+  data-testid="epo-link"
+  part="epo-link-40x"
+>
+  Link
+</a>
+`;
+
 exports[`Link component is rendered with icon after 1`] = `
 <a
-  class="epo_ae undefined epo_af epo_ag epo_ah epo_ai epo_aj epo_ak epo_al epo_am epo_an epo_ao epo_ap epo_aq epo_ar epo_as epo_at epo_au epo_av epo_aw epo_ax epo_ay epo_az epo_b0 epo_b1 epo_b2 epo_b3 epo_b4 epo_b5 epo_b6 epo_b7 epo_b8 epo_b9 epo_ba epo_bb epo_bc"
+  class="epo_ae undefined epo_af epo_ag epo_ah epo_ai epo_aj epo_ak epo_al epo_am epo_an epo_ao epo_ap epo_aq epo_ar epo_as epo_at epo_au epo_av epo_aw epo_ax epo_ay epo_az epo_b0 epo_b1 epo_b2 epo_b3 epo_b4 epo_b5 epo_b6 epo_b7 epo_b8 epo_b9 epo_ba epo_bb"
   data-epo="epo-link-40x"
   data-testid="epo-link"
   part="epo-link-40x"
@@ -21,7 +43,7 @@ exports[`Link component is rendered with icon after 1`] = `
   Icon After link
   <i
     aria-hidden="true"
-    class="epo_bq epo_ah epo_ai epo_aj epo_be epo_bf epo_bg epo_bh epo_bi epo_bj epo_bk epo_bl epo_bm epo_bn epo_bf epo_bo epo-icons icon-edit"
+    class="epo_bo epo_ah epo_ai epo_aj epo_bd epo_be epo_bf epo_bg epo_bh epo_bi epo_bj epo_bk epo_bl epo_bm epo_be epo_bn epo-icons icon-edit"
     data-testid="edit-icon"
     focusable="false"
   />
@@ -30,14 +52,14 @@ exports[`Link component is rendered with icon after 1`] = `
 
 exports[`Link component is rendered with icon before 1`] = `
 <a
-  class="epo_ae undefined epo_af epo_ag epo_ah epo_ai epo_aj epo_ak epo_al epo_am epo_an epo_ao epo_ap epo_aq epo_ar epo_as epo_at epo_au epo_av epo_aw epo_ax epo_ay epo_az epo_b0 epo_b1 epo_b2 epo_b3 epo_b4 epo_b5 epo_b6 epo_b7 epo_b8 epo_b9 epo_ba epo_bb epo_bc"
+  class="epo_ae undefined epo_af epo_ag epo_ah epo_ai epo_aj epo_ak epo_al epo_am epo_an epo_ao epo_ap epo_aq epo_ar epo_as epo_at epo_au epo_av epo_aw epo_ax epo_ay epo_az epo_b0 epo_b1 epo_b2 epo_b3 epo_b4 epo_b5 epo_b6 epo_b7 epo_b8 epo_b9 epo_ba epo_bb"
   data-epo="epo-link-40x"
   data-testid="epo-link"
   part="epo-link-40x"
 >
   <i
     aria-hidden="true"
-    class="epo_bp epo_ah epo_ai epo_aj epo_be epo_bf epo_bg epo_bh epo_bi epo_bj epo_bk epo_bl epo_bm epo_bn epo_bf epo_bo epo-icons icon-edit"
+    class="epo_bc epo_ah epo_ai epo_aj epo_bd epo_be epo_bf epo_bg epo_bh epo_bi epo_bj epo_bk epo_bl epo_bm epo_be epo_bn epo-icons icon-edit"
     data-testid="edit-icon"
     focusable="false"
   />
@@ -47,7 +69,7 @@ exports[`Link component is rendered with icon before 1`] = `
 
 exports[`Link component is rendered without icon 1`] = `
 <a
-  class="epo_ae undefined epo_af epo_ag epo_ah epo_ai epo_aj epo_ak epo_al epo_am epo_an epo_ao epo_ap epo_aq epo_ar epo_as epo_at epo_au epo_av epo_aw epo_ax epo_ay epo_az epo_b0 epo_b1 epo_b2 epo_b3 epo_b4 epo_b5 epo_b6 epo_b7 epo_b8 epo_b9 epo_ba epo_bb epo_bc"
+  class="epo_ae undefined epo_af epo_ag epo_ah epo_ai epo_aj epo_ak epo_al epo_am epo_an epo_ao epo_ap epo_aq epo_ar epo_as epo_at epo_au epo_av epo_aw epo_ax epo_ay epo_az epo_b0 epo_b1 epo_b2 epo_b3 epo_b4 epo_b5 epo_b6 epo_b7 epo_b8 epo_b9 epo_ba epo_bb"
   data-epo="epo-link-40x"
   data-testid="epo-link"
   part="epo-link-40x"

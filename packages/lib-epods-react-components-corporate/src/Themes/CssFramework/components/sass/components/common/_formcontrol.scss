@@ -34,6 +34,12 @@
 
   --epods--fcontrol-label-required-sign-color: var(--epods--color-signal-error-text);
 
+  --epods--fcontrol-caption-margin-top: var(--epods--space-inset-xxs);
+  --epods--fcontrol-caption-margin-bottom: 0;
+  --epods--fcontrol-label-margin-bottom: 0;
+  --epods--fcontrol-label-container-margin-top: 0;
+  --epods--fcontrol-label-container-margin-bottom: var(--epods--space-inset-xxs);
+
   --epods--fcontrol-icon-background-color: var(--epods--color-corporate-cool-grey-15);
   --epods--fcontrol-icon-background-color-disabled: var(--epods--color-corporate-cool-grey-73);
   --epods--fcontrol-icon-border-radius: 50%;

@@ -28,7 +28,13 @@ export const overrides = (props): ToastOverrides => {
       },
     },
     CloseIcon: {
-      component: (restProps) => <CloseButtonComponent disableClearTooltip={props.disableClearTooltip} {...restProps} />,
+      component: (restProps) => (
+        <CloseButtonComponent
+          style={{ alignSelf: 'start' }}
+          disableClearTooltip={props.disableClearTooltip}
+          {...restProps}
+        />
+      ),
     },
     InnerContainer: {
       style: () => {

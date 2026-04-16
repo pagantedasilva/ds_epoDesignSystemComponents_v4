@@ -6,6 +6,16 @@ import { Popover } from '../Popover';
 import { SidebarMenuItemProps } from './types';
 import { SidebarItem } from './viewSidebarItem';
 
+const SidebarMenuItemWrapper = React.forwardRef<HTMLDivElement, React.HTMLAttributes<HTMLDivElement>>((props, ref) => {
+  const { children, ...rest } = props;
+
+  return (
+    <div ref={ref} {...rest}>
+      {children}
+    </div>
+  );
+});
+
 export const SidebarMenuItem = (props: SidebarMenuItemProps) => {
   const { id, isCollapsible = true, subItems, callToClose, popoverPlacement = PLACEMENT.rightTop, className } = props;
   const menuId = useId();
@@ -31,11 +41,13 @@ export const SidebarMenuItem = (props: SidebarMenuItemProps) => {
         focusLock={true}
         returnFocus
         content={() =>
-          subItems({
-            groupProps: {
-              id: menuId,
-            },
-          })
+          typeof subItems === 'function'
+            ? subItems?.({
+                groupProps: {
+                  id: menuId,
+                },
+              })
+            : subItems
         }
         placement={popoverPlacement}
         accessibilityType={'none'}
@@ -44,10 +56,10 @@ export const SidebarMenuItem = (props: SidebarMenuItemProps) => {
         mountNode={mountRef.current}
         onEsc={() => {
           setIsOpened(false);
-          setIsFocused(Date.now()); // TODO: experimental
+          setIsFocused(Date.now());
         }}
       >
-        <div
+        <SidebarMenuItemWrapper
           onKeyDown={(e: React.KeyboardEvent) => {
             if (e.key === 'ArrowRight') {
               setIsOpened(true);
@@ -55,7 +67,7 @@ export const SidebarMenuItem = (props: SidebarMenuItemProps) => {
           }}
         >
           <SidebarItem
-            isFocused={isFocused} // TODO: experimental
+            isFocused={isFocused}
             as="button"
             {...props}
             hasSubitems
@@ -69,7 +81,7 @@ export const SidebarMenuItem = (props: SidebarMenuItemProps) => {
           >
             {props.children}
           </SidebarItem>
-        </div>
+        </SidebarMenuItemWrapper>
       </Popover>
       <span ref={mountRef}></span>
     </div>

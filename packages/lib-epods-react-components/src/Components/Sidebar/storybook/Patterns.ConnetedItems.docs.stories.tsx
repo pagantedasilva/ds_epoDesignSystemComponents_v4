@@ -1,10 +1,11 @@
 import { Primary } from '@storybook/addon-docs';
 import React from 'react';
-import { SideBarProps, Sidebar, SidebarGroup, SidebarGroupProps, SidebarItem, SidebarMultiItem } from '../';
+import { SideBarProps, Sidebar, SidebarGroup, SidebarItem, SidebarMultiItem } from '../';
 import { useStyletron } from '../../../Themes';
 import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
 import { Button } from '../../Button';
 import { StatefulPopover } from '../../Popover';
+import { SidebarMenuItemProps } from '../types';
 
 export default {
   title: 'Navigation/Sidebar/Patterns/Connected Items',
@@ -62,11 +63,6 @@ export const ConnectedItems = ({ widthExpanded = '300px', defaultIsCollapsed = t
   const [selected, setSelected] = React.useState(3);
   const [css] = useStyletron();
 
-  type SidebarMenuItemProps = {
-    id: string;
-    subItems(props: { groupProps: React.ComponentProps<'nav'> }): React.ReactElement<SidebarGroupProps>;
-  } & React.ComponentProps<typeof SidebarItem>;
-
   // TODO: replace with common SidebarMenuItem component
   function SidebarMenuItem(props: SidebarMenuItemProps) {
     const menuId = React.useId();
@@ -79,11 +75,13 @@ export const ConnectedItems = ({ widthExpanded = '300px', defaultIsCollapsed = t
         focusLock
         renderAll
         content={() =>
-          props.subItems({
-            groupProps: {
-              id: menuId,
-            },
-          })
+          typeof props.subItems === 'function'
+            ? props.subItems({
+                groupProps: {
+                  id: menuId,
+                },
+              })
+            : props.subItems
         }
         placement="rightTop"
         accessibilityType={'none'}
@@ -134,46 +132,26 @@ export const ConnectedItems = ({ widthExpanded = '300px', defaultIsCollapsed = t
           defaultIsCollapsed={true}
         >
           <SidebarGroup aria-label="Primary" className={`border-top border-light`}>
-            <SidebarItem
-              icon="mode_edit"
-              as="button"
-              onClick={() => setSelected(1)}
-              isactive={(selected == 1).toString()}
-            >
+            <SidebarItem icon="mode_edit" as="button" onClick={() => setSelected(1)} isActive={selected == 1}>
               Item 1
             </SidebarItem>
-            <SidebarItem
-              icon="mode_edit"
-              as="button"
-              onClick={() => setSelected(2)}
-              isactive={(selected == 2).toString()}
-            >
+            <SidebarItem icon="mode_edit" as="button" onClick={() => setSelected(2)} isActive={selected == 2}>
               Item 2
             </SidebarItem>
             <SidebarMultiItem
               active={selected == 4 || selected == 3 || selected == 51 || selected == 52 || selected == 53}
             >
-              <SidebarItem
-                icon="mode_edit"
-                as="button"
-                onClick={() => setSelected(3)}
-                isactive={(selected == 3).toString()}
-              >
+              <SidebarItem icon="mode_edit" as="button" onClick={() => setSelected(3)} isActive={selected == 3}>
                 Item 3
               </SidebarItem>
-              <SidebarItem
-                icon="mode_edit"
-                as="button"
-                onClick={() => setSelected(4)}
-                isactive={(selected == 4).toString()}
-              >
+              <SidebarItem icon="mode_edit" as="button" onClick={() => setSelected(4)} isActive={selected == 4}>
                 Item 4
               </SidebarItem>
               <SidebarMenuItem
                 icon="list"
                 hasTooltip={true}
                 id="sidebar-item-1-item-trigger"
-                isactive={(selected == 5 || selected == 51 || selected == 52 || selected == 53).toString()}
+                isActive={selected == 5 || selected == 51 || selected == 52 || selected == 53}
                 onClick={() => setSelected(5)}
                 subItems={({ groupProps }) => (
                   <div className={css({ width: '250px' })}>
@@ -183,7 +161,7 @@ export const ConnectedItems = ({ widthExpanded = '300px', defaultIsCollapsed = t
                         isCollapsible={false}
                         as="button"
                         onClick={() => setSelected(51)}
-                        isactive={(selected == 51).toString()}
+                        isActive={selected == 51}
                       >
                         Item 5.1
                       </SidebarItem>
@@ -192,7 +170,7 @@ export const ConnectedItems = ({ widthExpanded = '300px', defaultIsCollapsed = t
                         isCollapsible={false}
                         as="button"
                         onClick={() => setSelected(52)}
-                        isactive={(selected == 52).toString()}
+                        isActive={selected == 52}
                       >
                         Item 5.2
                       </SidebarItem>
@@ -201,25 +179,21 @@ export const ConnectedItems = ({ widthExpanded = '300px', defaultIsCollapsed = t
                         isCollapsible={false}
                         as="button"
                         onClick={() => setSelected(53)}
-                        isactive={(selected == 53).toString()}
+                        isActive={selected == 53}
                       >
                         Item 5.3
                       </SidebarItem>
                     </SidebarGroup>
                   </div>
                 )}
+                isCollapsible={false}
               >
                 <div className="d-flex justify-content-between">
                   <div>Item 5</div>
                 </div>
               </SidebarMenuItem>
             </SidebarMultiItem>
-            <SidebarItem
-              icon="mode_edit"
-              as="button"
-              onClick={() => setSelected(6)}
-              isactive={(selected == 6).toString()}
-            >
+            <SidebarItem icon="mode_edit" as="button" onClick={() => setSelected(6)} isActive={selected == 6}>
               Item 6
             </SidebarItem>
           </SidebarGroup>

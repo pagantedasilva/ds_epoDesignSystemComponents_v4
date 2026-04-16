@@ -86,6 +86,13 @@ export interface IUtilityButtonProps {
    * List of embeded utilities buttons. Only help, 2ndWindow, settings and appSwitchers keys are accepted.
    */
   isEnabled?: boolean;
+
+  /**
+   * When true, suppresses the default side canvas behaviour so custom behaviour
+   * can be handled entirely via the onClick / onTouchStart callbacks.
+   */
+  disableDefaultBehavior?: boolean;
+
   /**
    * Sets tooltip on any utility accepted buttons.
    * List of embeded utilities buttons. Only help, 2ndWindow, settings and appSwitchers keys are accepted.
@@ -221,6 +228,8 @@ export interface IUtilityButtonType {
    * Data Project Matomo tracking id
    */
   dataProjectMatomoId?: string;
+
+  disableDefaultBehavior?: boolean;
 }
 
 export interface IUtilities {

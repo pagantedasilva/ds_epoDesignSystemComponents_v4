@@ -1,5 +1,5 @@
 import { styled, useStyletron } from 'baseui';
-import React, { useEffect } from 'react';
+import React from 'react';
 import { StyletronComponent } from 'styletron-react';
 import { SidebarItemProps } from '.';
 import { Theme } from '../../Themes/themeProvider/ThemeProvider';
@@ -15,73 +15,95 @@ export const StyledSidebarItemAsButton = styled<'button', SidebarItemProps, type
 export const renderAsButtonOrNot = (as: string | React.ComponentClass<any, any> | React.FunctionComponent<any>) =>
   as === 'button' ? StyledSidebarItemAsButton : styled<any, SidebarItemProps, typeof Theme>(as, itemStyles);
 
-export const SidebarItem: ComponentWithAs<any, SidebarItemProps> = ({
-  as = 'a',
-  hasTooltip = true,
-  isCollapsible = true,
-  icon,
-  isactive,
+type ItemProps = SidebarItemProps & {
+  isCollapsed: boolean;
+  css: ReturnType<typeof useStyletron>[0];
+  children: React.ReactNode;
+  autoFocusOnActive: boolean;
+  isFocused?: boolean;
+  as: any;
+  color?: string;
+};
+
+const Item: React.FC<ItemProps> = ({
+  autoFocusOnActive,
   isFocused,
-  autoFocusOnActive = false,
-  children,
-  size = 'default',
-  isContentPushed,
-  asOverlay,
-  hasSubitems,
-  className,
+  as = 'a',
   color,
+  icon,
+  isActive,
+  isactive,
+  icononly,
+  size = 'default',
+  isCollapsible,
+  className,
+  hasSubitems,
+  isCollapsed,
+  children,
+  css,
   ...rest
 }) => {
-  const [css] = useStyletron();
-  const { isCollapsed } = React.useContext(SidebarContext);
-  const Component: StyletronComponent<any, any> = as === 'a' ? StyledSidebarItem : renderAsButtonOrNot(as);
-
   const itemRef = React.useRef<any>();
 
+  const Component: StyletronComponent<any, any> = as === 'a' ? StyledSidebarItem : renderAsButtonOrNot(as);
+
   const colorScheme = () => {
-    switch (color) {
-      case 'error':
-        return 'var(--epods--color-red-400)';
-      default:
-        return 'inherit';
+    if (color === 'error') {
+      return 'var(--epods--color-red-400)';
     }
+    return 'inherit';
   };
 
-  useEffect(() => {
+  React.useEffect(() => {
     if (!autoFocusOnActive) {
       return;
     }
-    if (isactive === 'true') {
+    if (isActive || isactive === 'true') {
       itemRef.current?.focus();
     }
-  }, [isactive, autoFocusOnActive]);
+  }, [isActive, isactive, autoFocusOnActive]);
 
-  useEffect(() => {
+  React.useEffect(() => {
     isFocused && itemRef.current?.focus();
   }, [isFocused]);
 
-  const Item: React.FC = (props) => (
+  React.useEffect(() => {
+    const deprecatedProps: { [key: string]: { present: boolean; replacement: string } } = {
+      icononly: { present: !!icononly, replacement: 'iconOnly' },
+      isactive: { present: !!isactive, replacement: 'isActive' },
+    };
+
+    for (const key in deprecatedProps) {
+      const { present, replacement } = deprecatedProps[key];
+
+      if (present) {
+        console.warn(`[Deprecated]: '${key}' property is deprecated. Use ${replacement} instead.`);
+      }
+    }
+  }, []);
+
+  return (
     <Component
       ref={itemRef}
       icon={icon}
+      isActive={isActive}
       isactive={isactive}
       size={size}
-      icononly={isCollapsible ? isCollapsible?.toString() : 'false'}
-      {...(isactive === 'true' ? { 'aria-current': 'location' } : {})}
+      iconOnly={isCollapsible && isCollapsible.toString()}
+      icononly={isCollapsible ? isCollapsible.toString() : 'false'}
+      {...(isActive || isactive === 'true' ? { 'aria-current': 'location' } : {})}
       data-epo="epo-sidebar-item"
-      // TODO: we should be using a tooltip, but meanwhile, this
-      // provides some help for mouse users.
-      {...props} // {...(isCollapsed ? { title: children } : {})}
-      {...rest}
       className={className}
+      {...rest}
     >
-      {icon && typeof icon == 'string' ? (
+      {/* icon rendering */}
+      {icon && typeof icon === 'string' ? (
         <MIcon
           icon={icon}
-          size={'x-small'}
+          size="x-small"
           className={css({
             ...STYLES.ICON,
-            height: `${SidebarSizes[size || 'default'].lineHeight} !important` || 'var(--epods--line-height-h5)',
+            height: `${SidebarSizes[size || 'default'].lineHeight || 'var(--epods--line-height-h5)'} !important`,
             lineHeight: SidebarSizes[size || 'default'].lineHeight || 'var(--epods--line-height-h5)',
             ...(isCollapsed ? {} : STYLES.ICON_WITH_TEXT),
             color: colorScheme(),
@@ -93,7 +115,7 @@ export const SidebarItem: ComponentWithAs<any, SidebarItemProps> = ({
         <div
           className={css({
             ...STYLES.ICON,
-            height: `${SidebarSizes[size || 'default'].lineHeight} !important` || 'var(--epods--line-height-h5)',
+            height: `${SidebarSizes[size || 'default'].lineHeight || 'var(--epods--line-height-h5)'} !important`,
             lineHeight: SidebarSizes[size || 'default'].lineHeight || 'var(--epods--line-height-h5)',
             ...(isCollapsed ? {} : STYLES.ICON_WITH_TEXT),
             color: colorScheme(),
@@ -103,8 +125,8 @@ export const SidebarItem: ComponentWithAs<any, SidebarItemProps> = ({
         </div>
       ) : null}
 
+      {/* label */}
       <div
-        // a11y-todo: ...if isCollapsed then add class "sr-only")
         className={`${isCollapsed && isCollapsible && 'sr-only'} ${css({
           ...STYLES.LABEL,
           flexGrow: '1',
@@ -115,30 +137,43 @@ export const SidebarItem: ComponentWithAs<any, SidebarItemProps> = ({
       </div>
 
       {hasSubitems && (
-        <MIcon
-          icon="navigate_next"
-          className={css(
-            isCollapsed
-              ? {
-                  position: 'absolute',
-                  right: '2px',
-                }
-              : {}
-          )}
-        />
+        <MIcon icon="navigate_next" className={css(isCollapsed ? { position: 'absolute', right: '2px' } : {})} />
       )}
     </Component>
+  );
+};
+
+export const SidebarItem: ComponentWithAs<any, SidebarItemProps> = ({
+  hasTooltip = true,
+  isCollapsible = true,
+  autoFocusOnActive = false,
+  as = 'a',
+  children,
+  ...rest
+}) => {
+  const { isCollapsed } = React.useContext(SidebarContext);
+  const [css] = useStyletron();
+
+  const item = (
+    <Item
+      isCollapsed={isCollapsed}
+      isCollapsible={isCollapsible}
+      autoFocusOnActive={autoFocusOnActive}
+      as={as}
+      css={css}
+      {...rest}
+    >
+      {children}
+    </Item>
   );
 
   if (hasTooltip && isCollapsed && isCollapsible) {
     return (
       <Tooltip content={children} placement="right">
-        <div data-testid='tooltip-sidebar-item'>
-          <Item />
-        </div>
+        <div data-testid="tooltip-sidebar-item">{item}</div>
       </Tooltip>
     );
   }
 
-  return <Item />;
+  return item;
 };

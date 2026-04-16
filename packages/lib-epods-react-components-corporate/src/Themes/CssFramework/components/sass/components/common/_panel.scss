@@ -33,6 +33,8 @@
 
   --epods--panel-border-radius: 3px;
   --epods--panel-header_border-radius: 3px;
+  //neutral
+  --epods--panel-header_text-height-mini: var(--epods--line-height-h5);
 
   @media screen and (min-width: $epo-laptop-small-xl) {
     --epods--panel-header-padding-margin-icon: 8px;

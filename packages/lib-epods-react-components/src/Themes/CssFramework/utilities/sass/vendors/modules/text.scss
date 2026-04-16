@@ -257,3 +257,17 @@
 .text-x-large {
   font-size: var(--epods--font-size-h3) !important;
 }
+
+.text-underline {
+  border-bottom-width: var(--epods--border-width);
+  border-bottom-style: solid;
+  text-decoration: none;
+}
+
+.text-underline:hover {
+  text-decoration: none;
+}
+
+p [data-epo^='epo-link'] {
+  border-bottom-color: currentColor;
+}

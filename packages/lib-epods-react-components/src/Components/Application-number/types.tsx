@@ -3,6 +3,20 @@ import { IHandlers } from '../Header/types';
 
 export type TSize = 'default' | 'mini' | 'compact';
 
+export type CopyButtonProps = {
+  value: string;
+  tooltipText: string;
+  tooltipPlacement: 'top' | 'bottom';
+  buttonClassName: string;
+  testId: string;
+  dataEpo: string;
+  withLines?: boolean;
+  linesClassName?: string;
+  onCopy?: () => void;
+  onKeyUp: (event: React.KeyboardEvent<HTMLButtonElement>) => void;
+  extraProps?: Record<string, unknown>;
+};
+
 type TProcedure = {
   color: string;
   backgroundColor: string;
@@ -124,16 +138,23 @@ export interface ISharedOwnProps {
   procedureType: TProcedureTypes;
   /**
    * Callback called when application number copy is called
+   * @deprecated Use `onCopyCallback` instead, which provides a unified callback for all copy actions including the copied value and location.
    */
   applicationNumberCopyCallback?: (data: string | unknown) => void;
   /**
    * Callback called when dossier number copy is called
+   * @deprecated Use `onCopyCallback` instead, which provides a unified callback for all copy actions including the copied value and location.
    */
   dossierNumberCopyCallback?: (data: string | unknown) => void;
   /**
    * Callback called when publication number copy is called
+   * @deprecated Use `onCopyCallback` instead, which provides a unified callback for all copy actions including the copied value and location.
    */
   publicationNumberCopyCallback?: (data: string | unknown) => void;
+  /**
+   * Unified callback called when any number is copied
+   */
+  onCopyCallback?: (args: { value: string | unknown; location: TCopiedValueLocation }) => void;
   /**
    * Used for phase data-attributes
    */
