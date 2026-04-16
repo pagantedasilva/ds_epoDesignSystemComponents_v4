@@ -1,5 +1,4 @@
-import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
-import userEvent from '@testing-library/user-event';
+import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { BaseProvider } from 'baseui';
 import React, { useState } from 'react';
 import { Client as Styletron } from 'styletron-engine-atomic';
@@ -53,25 +52,6 @@ describe('Standard clauses plugin', () => {
     expect(screen.getByTestId('epods-standard-clauses-context')).toBeInTheDocument();
   });
 
-  test.skip('search filters elements', async () => {
-    render(<StandardClauses handleClose={mockHandleClose} handleSave={mockHandleSave} />);
-    fireEvent.click(screen.getByTestId('open-sc-dialog'));
-    const accordionComponent = screen.getByTestId('epods-sc-accordion');
-    const searchComponent = screen.getByPlaceholderText('Search standard clauses') as HTMLInputElement;
-    expect(accordionComponent.childElementCount).toEqual(dataSC.length);
-    // Only 'Summary of consultation' should be displayed
-    act(() => {
-      userEvent.type(searchComponent, 'summ');
-    });
-    await waitFor(() => expect(accordionComponent.childElementCount).toEqual(1));
-    expect(screen.getByText('Summary of consultation')).toBeInTheDocument();
-    searchComponent.setSelectionRange(0, 4);
-    act(() => {
-      userEvent.clear(searchComponent);
-    });
-    await waitFor(() => expect(accordionComponent.childElementCount).toEqual(dataSC.length));
-  }, 6000);
-
   test('is correctly closed', () => {
     render(<StandardClauses handleClose={() => {}} handleSave={(e) => {}} />);
     fireEvent.click(screen.getByTestId('open-sc-dialog'));
@@ -95,7 +75,7 @@ describe('Standard clauses plugin', () => {
     const insertButton: HTMLButtonElement = screen.getByText('Insert');
     expect(insertButton).toBeDisabled();
     fireEvent.click(insertButton);
-    expect(mockHandleSave).not.toBeCalled();
+    expect(mockHandleSave).not.toHaveBeenCalled();
   });
 
   test('save event is triggered', () => {

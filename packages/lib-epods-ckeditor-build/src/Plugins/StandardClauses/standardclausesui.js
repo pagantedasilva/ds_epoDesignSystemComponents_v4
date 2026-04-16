@@ -32,6 +32,17 @@ export default class StandardClausesUI extends Plugin {
       document.body.appendChild(dialogWrapper);
     }
 
+    const handleSave = (text) => {
+      model.change(function insertText() {
+        const viewFragment = editor.data.processor.toView(text);
+        const modelFragment = editor.data.toModel(viewFragment);
+        model.insertContent(modelFragment);
+      });
+    };
+    const handleClose = () => {
+      renderComponent(SCInput(false));
+    };
+
     const engine = new Styletron({
       prefix: prefix,
       container: dialogWrapper.getRootNode().head || dialogWrapper.getRootNode(), // If head element does not exist we deduce we are inside shadowDoM
@@ -50,29 +61,19 @@ export default class StandardClausesUI extends Plugin {
       const SCInput = (isOpen) => {
         return {
           openModal: isOpen,
-          handleClose: () => {
-            renderComponent(SCInput(false));
-          },
-          handleSave: (text) => {
-            model.change(() => {
-              const viewFragment = editor.data.processor.toView(text);
-              const modelFragment = editor.data.toModel(viewFragment);
-              model.insertContent(modelFragment);
-            });
-          },
+          handleClose,
+          handleSave,
           standardCauses: standardClausesData,
           mountNode: dialogWrapper,
         };
       };
 
       const renderComponent = (props) => {
-        const el = React.createElement(StyletronProvider, {
-          value: engine,
-          children: React.createElement(BaseProvider, {
-            theme: Theme,
-            children: React.createElement(StandardClausesComponent, props),
-          }),
-        });
+        const el = React.createElement(
+          StyletronProvider,
+          { value: engine },
+          React.createElement(BaseProvider, { theme: Theme }, React.createElement(StandardClausesComponent, props))
+        );
         ReactDOM.render(el, dialogWrapper);
       };
 
