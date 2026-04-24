@@ -1,0 +1,25 @@
+export const iconsBarrelV3 = {
+  input: [
+    'src/Icons-v3/generated/index.ts',
+    'src/Icons-v3/generated/types.ts',
+    'src/Icons-v3/generated/AiStars/index.tsx',
+    'src/Icons-v3/generated/AnseraLogo/index.tsx',
+    'src/Icons-v3/generated/ApprovalDelegation/index.tsx',
+    'src/Icons-v3/generated/BoALogo/index.tsx',
+    'src/Icons-v3/generated/EditSquareOutline/index.tsx',
+    'src/Icons-v3/generated/EditSquare/index.tsx',
+    'src/Icons-v3/generated/EDrexLogo/index.tsx',
+    'src/Icons-v3/generated/FormatListNested/index.tsx',
+    'src/Icons-v3/generated/InsertContent/index.tsx',
+    'src/Icons-v3/generated/InsertDocumentNumber/index.tsx',
+    'src/Icons-v3/generated/InsertDocumentReference/index.tsx',
+    'src/Icons-v3/generated/InsertReference/index.tsx',
+    'src/Icons-v3/generated/InsertToCursor/index.tsx',
+    'src/Icons-v3/generated/InsertToSection/index.tsx',
+    'src/Icons-v3/generated/SaveZoomAlt/index.tsx',
+    'src/Icons-v3/generated/SearchOverviewLogo/index.tsx',
+    'src/Icons-v3/generated/Stamp/index.tsx',
+    'src/Icons-v3/generated/ZoomInAlt/index.tsx',
+    'src/Icons-v3/generated/ZoomOutAlt/index.tsx',
+    ]
+  };

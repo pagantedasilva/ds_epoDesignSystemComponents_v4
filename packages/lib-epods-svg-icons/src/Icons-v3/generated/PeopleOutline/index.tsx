@@ -1,0 +1,24 @@
+/**
+ * Do not edit the file directly, it was auto-generated
+ */
+
+import React from 'react';
+import { SvgIcon } from '../SvgIcon';
+import type { IconComponentProps } from '../types';
+
+const VIEW_BOX = '0 0 512 512';
+
+const PeopleOutline = React.memo(
+  React.forwardRef<SVGSVGElement, IconComponentProps>((props, ref) => {
+    return (
+      <SvgIcon viewBox={VIEW_BOX} data-testid="PeopleOutlineIcon" ref={ref} {...props}>
+        <path d="M352 372.90C328.96 372.90 308.90 353.91 308.90 331.09C308.90 308.05 328.96 287.99 352 287.99S395.09 308.05 395.09 331.09C395.09 353.91 375.04 372.90 352 372.90M352 255.99A75.52 75.52 0 0 0 276.90 331.09A74.66 74.66 0 0 0 352 404.90A74.66 74.66 0 0 0 427.09 331.09C427.09 289.91 392.95 255.99 352 255.99M160 372.90C136.96 372.90 116.90 353.91 116.90 331.09C116.90 308.05 136.96 287.99 160 287.99S203.09 308.05 203.09 331.09C203.09 353.91 183.04 372.90 160 372.90M160 255.99A75.52 75.52 0 0 0 84.90 331.09A74.66 74.66 0 0 0 160 404.90A74.66 74.66 0 0 0 235.09 331.09C235.09 289.91 200.96 255.99 160 255.99M459.09 139.09V164.90C459.09 177.06 404.05 203.09 352 203.09C328.96 203.09 307.20 196.90 288 190.93Q298.66 179.41 299.09 164.90V139.09zM267.09 139.09V164.90C267.09 177.06 212.05 203.09 160 203.09S52.90 177.06 52.90 164.90V139.09zM352 235.09C398.08 235.09 491.09 210.98 491.09 164.90V107.09H20.90V164.90C20.90 210.98 113.92 235.09 160 235.09C186.02 235.09 225.06 226.98 256 212.90A256 256 0 0 0 352 235.09M352 235.09" />
+      </SvgIcon>
+    );
+  })
+);
+
+PeopleOutline.displayName = 'PeopleOutline';
+
+export { PeopleOutline };
+export type { IconComponentProps } from '../types';

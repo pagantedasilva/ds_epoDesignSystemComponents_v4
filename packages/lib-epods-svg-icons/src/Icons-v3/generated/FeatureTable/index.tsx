@@ -1,0 +1,24 @@
+/**
+ * Do not edit the file directly, it was auto-generated
+ */
+
+import React from 'react';
+import { SvgIcon } from '../SvgIcon';
+import type { IconComponentProps } from '../types';
+
+const VIEW_BOX = '0 0 512 512';
+
+const FeatureTable = React.memo(
+  React.forwardRef<SVGSVGElement, IconComponentProps>((props, ref) => {
+    return (
+      <SvgIcon viewBox={VIEW_BOX} data-testid="FeatureTableIcon" ref={ref} {...props}>
+        <path d="M32.42 388.69C32.42 412.16 51.62 430.93 74.88 430.93H414.50C437.97 430.93 456.96 411.94 456.96 388.69V319.36H334.50V265.38L302.93 235.30V319.57H190.50V145.06H238.50Q241.28 139.94 245.76 135.68L269.22 113.49H74.88C51.41 113.49 32.42 132.26 32.42 155.73zM158.72 145.49V319.36H64V155.73C64 149.76 68.69 145.06 74.66 145.06zM430.08 245.76A14.93 14.93 0 0 1 430.08 234.66A14.93 14.93 0 0 1 438.40 226.77A14.93 14.93 0 0 1 449.92 226.77L454.82 229.97L457.81 234.66L459.09 240.21L457.81 245.76L454.82 250.45A14.93 14.93 0 0 1 444.16 254.72A14.93 14.93 0 0 1 433.49 250.45zM473.6 173.65L382.72 86.82Q379.94 84.48 376.10 82.56A21.33 21.33 0 0 0 368.42 81.06A21.33 21.33 0 0 0 360.53 82.56Q357.12 84.26 354.13 86.82L283.73 154.24A21.33 21.33 0 0 0 279.25 160.64A17.06 17.06 0 0 0 279.25 175.57Q280.95 178.98 283.51 181.54L374.4 268.16A21.33 21.33 0 0 0 380.58 272.42Q384.42 273.92 388.69 273.92H459.09Q467.62 273.92 473.59 268.37Q479.35 262.61 479.57 254.50V187.30A21.33 21.33 0 0 0 473.59 173.86M473.59 173.86" />
+      </SvgIcon>
+    );
+  })
+);
+
+FeatureTable.displayName = 'FeatureTable';
+
+export { FeatureTable };
+export type { IconComponentProps } from '../types';

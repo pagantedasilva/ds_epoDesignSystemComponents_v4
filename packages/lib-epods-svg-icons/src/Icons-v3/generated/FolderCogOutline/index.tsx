@@ -1,0 +1,24 @@
+/**
+ * Do not edit the file directly, it was auto-generated
+ */
+
+import React from 'react';
+import { SvgIcon } from '../SvgIcon';
+import type { IconComponentProps } from '../types';
+
+const VIEW_BOX = '0 0 512 512';
+
+const FolderCogOutline = React.memo(
+  React.forwardRef<SVGSVGElement, IconComponentProps>((props, ref) => {
+    return (
+      <SvgIcon viewBox={VIEW_BOX} data-testid="FolderCogOutlineIcon" ref={ref} {...props}>
+        <path d="M65.57 469.33A42.66 42.66 0 0 1 22.90 426.66V170.66C22.90 147.2 42.10 128 65.57 128H236.24V170.66H65.57V384H406.90V298.66H449.57V384A42.66 42.66 0 0 1 406.90 426.66H236.24L193.57 469.33zM364.24 256A6.4 6.4 0 0 1 358.69 251.52L354.64 223.36Q345.04 219.09 336.50 213.33L310.05 224C307.92 224 304.93 224 303.44 221.22L282.10 184.32C280.82 182.18 281.25 179.20 283.38 177.49L306.00 160A85.33 85.33 0 0 1 306.00 138.66L283.38 121.17A6.4 6.4 0 0 1 282.10 114.34L303.44 77.44C304.72 74.66 307.49 74.66 310.05 74.66L336.50 85.33Q344.82 79.36 354.64 75.30L358.69 47.14Q359.54 42.88 364.24 42.66H406.90C409.04 42.66 411.60 44.58 412.02 47.14L416.08 75.30Q425.46 79.57 434.00 85.33L460.24 74.66C463.01 74.66 465.78 74.66 467.28 77.44L488.61 114.34A6.4 6.4 0 0 1 487.33 121.17L464.50 138.66Q465.36 144 465.36 149.33T464.50 160L487.12 177.49A6.4 6.4 0 0 1 488.40 184.32L467.06 221.22C465.78 224 462.80 224 460.24 224L434.00 213.33A85.33 85.33 0 0 1 415.86 223.36L411.81 251.52A5.12 5.12 0 0 1 406.90 256zM385.57 181.33A32 32 0 1 0 385.57 117.33A32 32 0 0 0 385.57 181.33M385.57 181.33" />
+      </SvgIcon>
+    );
+  })
+);
+
+FolderCogOutline.displayName = 'FolderCogOutline';
+
+export { FolderCogOutline };
+export type { IconComponentProps } from '../types';

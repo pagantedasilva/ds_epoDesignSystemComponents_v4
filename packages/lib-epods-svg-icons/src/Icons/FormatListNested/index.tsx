@@ -1,8 +1,18 @@
 import React from 'react';
 import { SvgIcon } from '../SvgIcon';
 
+/**
+ * @deprecated `FormatListNested` v2 is deprecated. Use `FormatListNested` v3: `import { FormatListNested } from "@epo/epods-svg-icons";`.
+ */
 export const FormatListNested = React.memo(
   React.forwardRef((props: any, ref: any) => {
+    React.useEffect(() => {
+      if (process.env.NODE_ENV === 'development') {
+        console.warn(
+          '[Deprecated]: `FormatListNested` v2 is deprecated. Use `FormatListNested` v3: `import { FormatListNested } from "@epo/epods-svg-icons";`.'
+        );
+      }
+    }, []);
     return (
       <SvgIcon data-testid={`${'FormatListNested'}Icon`} viewBox="0 0 512 512" ref={ref} v3 {...props}>
         <path

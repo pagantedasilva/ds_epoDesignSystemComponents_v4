@@ -1,0 +1,24 @@
+/**
+ * Do not edit the file directly, it was auto-generated
+ */
+
+import React from 'react';
+import { SvgIcon } from '../SvgIcon';
+import type { IconComponentProps } from '../types';
+
+const VIEW_BOX = '0 0 512 512';
+
+const Redeem = React.memo(
+  React.forwardRef<SVGSVGElement, IconComponentProps>((props, ref) => {
+    return (
+      <SvgIcon viewBox={VIEW_BOX} data-testid="RedeemIcon" ref={ref} {...props}>
+        <path d="M427.09 202.45V330.45H317.86L362.66 270.71L328.10 245.54Q291.84 294.18 256 343.67C232.53 310.61 208 278.18 184.10 245.54L148.90 270.50L194.13 330.45H85.33V202.45zM427.09 96.63V138.45H84.90V96.63zM192 416.63A21.33 21.33 0 0 1 171.09 394.45C171.09 382.50 180.05 373.54 192 373.54S212.90 382.50 212.90 394.45A21.33 21.33 0 0 1 192 416.63M320 416.63A21.33 21.33 0 0 1 299.09 394.45C299.09 382.50 308.05 373.54 320 373.54S340.90 382.50 340.90 394.45A21.33 21.33 0 0 1 320 416.63M427.09 373.54C450.98 373.54 468.90 354.34 468.90 330.45V96.63C468.90 72.53 450.98 53.54 427.09 53.54H84.90C61.01 53.54 43.09 72.74 43.09 96.63V330.45C43.09 354.55 61.01 373.54 84.90 373.54H131.84C130.13 380.58 128 387.62 128 394.45C128 429.43 157.01 458.45 192 458.45C213.97 458.45 232.96 447.57 244.90 430.71L256 415.57L267.09 430.50A64 64 0 0 0 320 458.45C354.98 458.45 384 429.43 384 394.45C384 387.62 381.86 380.58 379.94 373.54zM427.09 373.54" />
+      </SvgIcon>
+    );
+  })
+);
+
+Redeem.displayName = 'Redeem';
+
+export { Redeem };
+export type { IconComponentProps } from '../types';

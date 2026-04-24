@@ -4,13 +4,15 @@ import { VERSION_MAPPING } from './constants';
 export type IconType = keyof typeof VERSION_MAPPING;
 
 export enum EIconSourceMap {
-  SVG = 'SVG-based component',
+  SVGV2 = 'SVG-based component v2',
+  SVGV3 = 'SVG-based component v3',
   V2 = 'EPO-DS-Custom-Icon-Font-V2',
   V3 = 'EPO-DS-Icon-Font-V3',
 }
 
 export const SOURCE_PACKAGE_MAP: Record<string, string> = {
-  [EIconSourceMap.SVG]: '@epo/epods-svg-icons',
+  [EIconSourceMap.SVGV2]: '@epo/epods-svg-icons',
+  [EIconSourceMap.SVGV3]: '@epo/epods-svg-icons',
   [EIconSourceMap.V2]: '@epo/epods-react-components',
   [EIconSourceMap.V3]: '@epo/epods-react-components',
 };

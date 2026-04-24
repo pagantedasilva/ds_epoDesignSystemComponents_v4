@@ -1,8 +1,18 @@
 import React from 'react';
 import { SvgIcon } from '../SvgIcon';
 
+/**
+ * @deprecated `BoALogo` v2 is deprecated. Use `BoALogo` v3: `import { BoALogo } from "@epo/epods-svg-icons";`.
+ */
 export const BoALogo = React.memo(
   React.forwardRef((props: any, ref: any) => {
+    React.useEffect(() => {
+      if (process.env.NODE_ENV === 'development') {
+        console.warn(
+          '[Deprecated]: `BoALogo` v2 is deprecated. Use `BoALogo` v3: `import { BoALogo } from "@epo/epods-svg-icons";`.'
+        );
+      }
+    }, []);
     return (
       <SvgIcon data-testid={`${'BoALogo'}Icon`} viewBox="0 0 512 512" ref={ref} v3 {...props}>
         <path

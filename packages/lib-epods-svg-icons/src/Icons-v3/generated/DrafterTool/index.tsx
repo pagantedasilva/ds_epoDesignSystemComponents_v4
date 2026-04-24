@@ -1,0 +1,24 @@
+/**
+ * Do not edit the file directly, it was auto-generated
+ */
+
+import React from 'react';
+import { SvgIcon } from '../SvgIcon';
+import type { IconComponentProps } from '../types';
+
+const VIEW_BOX = '0 0 512 512';
+
+const DrafterTool = React.memo(
+  React.forwardRef<SVGSVGElement, IconComponentProps>((props, ref) => {
+    return (
+      <SvgIcon viewBox={VIEW_BOX} data-testid="DrafterToolIcon" ref={ref} {...props}>
+        <path d="M353.90 63.78Q370.54 63.78 384.40 66.77Q398.48 69.97 410.00 76.79H410.43Q421.95 83.19 430.91 92.15Q439.87 101.75 445.84 113.70Q452.24 125.65 455.44 139.73A149.33 149.33 0 0 1 455.44 201.59A96 96 0 0 1 430.91 249.17Q421.95 258.13 409.79 264.74A117.33 117.33 0 0 1 354.75 277.54H278.38V63.78zM323.39 102.61V238.71H352.40Q362.43 238.71 370.32 236.58Q378.86 235.30 385.90 231.67H386.32Q392.72 228.26 397.84 222.29Q403.18 216.74 406.38 209.70Q410.00 202.45 411.50 192.21A106.66 106.66 0 0 0 411.50 149.11Q410.00 139.51 406.38 131.62A46.93 46.93 0 0 0 385.90 109.65A70.4 70.4 0 0 0 352.40 102.61zM95.98 448.21H330.43Q348.35 448.21 360.94 435.62Q373.31 423.03 373.31 405.75V315.30L363.92 315.73L354.96 316.15H330.43V405.75H95.76V106.66H239.34V64.21H95.98Q78.27 64.21 65.90 76.79Q53.10 89.38 53.31 106.66V405.75Q53.31 423.03 65.90 435.62Q78.48 448.42 95.76 448.21M239.12 277.54V234.87H138.64V277.54zM239.12 192.21V149.54H138.64V192.21zM138.64 320.21V362.87H287.98V320.21z" />
+      </SvgIcon>
+    );
+  })
+);
+
+DrafterTool.displayName = 'DrafterTool';
+
+export { DrafterTool };
+export type { IconComponentProps } from '../types';

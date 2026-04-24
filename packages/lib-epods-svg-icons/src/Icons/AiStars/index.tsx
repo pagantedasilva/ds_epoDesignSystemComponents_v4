@@ -1,8 +1,18 @@
 import React from 'react';
 import { SvgIcon } from '../SvgIcon';
 
+/**
+ * @deprecated `AiStars` v2 is deprecated. Use `AiStars` v3: `import { AiStars } from "@epo/epods-svg-icons";`.
+ */
 export const AiStars = React.memo(
   React.forwardRef((props: any, ref: any) => {
+    React.useEffect(() => {
+      if (process.env.NODE_ENV === 'development') {
+        console.warn(
+          '[Deprecated]: `AiStars` v2 is deprecated. Use `AiStars` v3: `import { AiStars } from "@epo/epods-svg-icons";`.'
+        );
+      }
+    }, []);
     return (
       <SvgIcon data-testid={'AiStarsIcon'} viewBox="-10 -10 512 512" ref={ref} v3 {...props}>
         <path

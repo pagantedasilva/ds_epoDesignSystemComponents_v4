@@ -1,8 +1,18 @@
 import React from 'react';
 import { SvgIcon } from '../SvgIcon';
 
+/**
+ * @deprecated `SearchOverviewLogo` v2 is deprecated. Use `SearchOverviewLogo` v3: `import { SearchOverviewLogo } from "@epo/epods-svg-icons";`.
+ */
 export const SearchOverviewLogo = React.memo(
   React.forwardRef((props: any, ref: any) => {
+    React.useEffect(() => {
+      if (process.env.NODE_ENV === 'development') {
+        console.warn(
+          '[Deprecated]: `SearchOverviewLogo` v2 is deprecated. Use `SearchOverviewLogo` v3: `import { SearchOverviewLogo } from "@epo/epods-svg-icons";`.'
+        );
+      }
+    }, []);
     return (
       <SvgIcon data-testid={`${'SearchOverviewLogo'}Icon`} viewBox="0 0 512 512" ref={ref} v3 {...props}>
         <path

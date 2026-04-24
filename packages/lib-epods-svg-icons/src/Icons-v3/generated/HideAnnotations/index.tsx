@@ -1,0 +1,24 @@
+/**
+ * Do not edit the file directly, it was auto-generated
+ */
+
+import React from 'react';
+import { SvgIcon } from '../SvgIcon';
+import type { IconComponentProps } from '../types';
+
+const VIEW_BOX = '0 0 512 512';
+
+const HideAnnotations = React.memo(
+  React.forwardRef<SVGSVGElement, IconComponentProps>((props, ref) => {
+    return (
+      <SvgIcon viewBox={VIEW_BOX} data-testid="HideAnnotationsIcon" ref={ref} {...props}>
+        <path d="M59.73 482.24L369.06 172.90C426.24 164.80 466.98 146.24 466.98 119.57Q466.77 104 451.2 90.77L482.13 59.84L452.26 29.76L412.58 69.22C373.12 54.08 316.58 44.90 253.65 44.90C157.65 44.90 40.32 69.01 40.32 126.4C40.32 172.05 104.32 183.57 178.98 183.57C104.32 172.90 85.12 161.17 72.32 140.90S81.28 83.09 253.65 83.09C316.58 83.09 359.25 87.36 387.83 93.76L308.90 172.69L296.32 172.90H281.6C277.12 172.90 278.18 178.02 281.6 178.02H304L263.46 218.56Q257.06 215.14 246.4 222.61L243.41 224.74Q182.61 190.61 178.13 195.52Q173.44 200.64 205.44 260.8Q197.12 269.33 196.05 278.50A21.33 21.33 0 0 0 196.26 285.76L29.86 452.16zM377.81 164.37L431.78 110.4C443.09 117.86 445.65 125.33 445.65 130.24C445.65 143.68 424.32 151.57 402.98 157.97Q392.96 161.17 377.81 164.37M382.72 480.10Q371.83 479.89 364.16 471.57L340.69 445.97L417.06 374.08L440.74 399.68C450.55 410.34 449.91 426.98 439.46 437.01L401.06 473.06A25.6 25.6 0 0 1 382.71 480.10M328.32 432.96L244.26 342.93L319.14 268.90L404.69 361.06zM328.32 432.96" />
+      </SvgIcon>
+    );
+  })
+);
+
+HideAnnotations.displayName = 'HideAnnotations';
+
+export { HideAnnotations };
+export type { IconComponentProps } from '../types';

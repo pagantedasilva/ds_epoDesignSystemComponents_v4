@@ -1,0 +1,24 @@
+/**
+ * Do not edit the file directly, it was auto-generated
+ */
+
+import React from 'react';
+import { SvgIcon } from '../SvgIcon';
+import type { IconComponentProps } from '../types';
+
+const VIEW_BOX = '0 0 512 512';
+
+const WheelchairAccessibility = React.memo(
+  React.forwardRef<SVGSVGElement, IconComponentProps>((props, ref) => {
+    return (
+      <SvgIcon viewBox={VIEW_BOX} data-testid="WheelchairAccessibilityIcon" ref={ref} {...props}>
+        <path d="M392.53 273.06L305.06 268.80L354.13 324.26C358.39 330.66 360.53 341.33 358.39 352C356.26 358.4 354.13 364.8 347.73 369.06L232.53 437.33C223.99 443.73 211.19 441.6 202.66 435.20L145.06 381.86C134.39 371.20 132.26 356.26 142.93 345.6C151.46 334.93 168.53 334.93 179.19 343.46L221.86 381.86L262.39 358.4L172.79 266.66C170.66 264.53 170.66 262.4 168.53 262.4C157.86 258.13 147.19 253.86 138.66 247.46L170.66 215.46C181.33 219.73 191.99 224 202.66 224C243.19 224 277.33 189.86 277.33 149.33C277.33 136.53 275.19 125.86 268.79 117.33L300.79 85.33Q319.99 114.13 319.99 149.33C319.99 174.93 311.46 200.53 296.53 219.73L366.93 226.13L362.66 123.73C360.53 108.8 371.19 98.13 386.13 96H388.26C401.06 96 411.73 106.66 413.86 119.46L418.13 245.33C418.13 251.73 415.99 260.26 411.73 264.53C405.33 270.93 398.93 273.06 392.53 273.06M383.99 394.66A42.66 42.66 0 1 1 383.99 480A42.66 42.66 0 0 1 383.99 394.66M266.66 51.2Q237.86 32 202.66 32C138.66 32 85.33 85.33 85.33 149.33Q85.33 184.53 104.53 213.33L136.53 181.33C132.26 170.66 127.99 160 127.99 149.33C127.99 108.8 162.13 74.66 202.66 74.66C215.46 74.66 226.13 76.8 234.66 83.2zM266.66 51.2" />
+      </SvgIcon>
+    );
+  })
+);
+
+WheelchairAccessibility.displayName = 'WheelchairAccessibility';
+
+export { WheelchairAccessibility };
+export type { IconComponentProps } from '../types';

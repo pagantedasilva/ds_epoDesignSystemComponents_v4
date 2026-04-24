@@ -40,11 +40,26 @@ const svg_420 = [
   `legal_numbering`,
   `ansera_logo`,
 ];
+const svg_430 = [
+  `approval_delegation`,
+  `general_authorisation`,
+  `GENA`,
+  `insert_content`,
+  `insert_document_number`,
+  `insert_document_reference`,
+  `insert_reference`,
+  `insert_to_cursor`,
+  `insert_to_section`,
+  `stamp`,
+  `zoom_in_alt`,
+  `zoom_out_alt`,
+  `save_zoom_alt`,
+];
 
 export const VERSION_MAPPING = {
-  SVG: {
-    'v4.1': svg_410,
-    'v4.2': svg_420,
+  SVGV2: {},
+  SVGV3: {
+    'v4.3': [...svg_410, ...svg_420, ...svg_430],
   },
   BASE64: {
     'v4.3': base64_430,

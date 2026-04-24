@@ -100,17 +100,22 @@ const base64Template = (ligature: string, version: string, source: EIconSourceMa
     text: '-',
     tag: undefined,
     ligature,
-    import: 'import { MIcon } from "@epo/epods-react-components/lib/Components/Icon";',
-    usage: `<MIcon icon='${ligature}'/>`,
+    import: "import { MIcon } from '@epo/epods-react-components/lib/Components/Icon';",
+    usage: `<MIcon icon="${ligature}"/>`,
     groupKey,
   },
 });
 
 const defineIconVersion = (ligature: string, type: IconType) => {
-  const version = Object.entries(VERSION_MAPPING[type]).find((list: [string, string[]]) =>
-    list[1].find((l) => l.includes(ligature))
-  )?.[0];
-  const defaultVersion = type === 'SVG' ? 'v4.0' : V3;
+  const version = Object.entries(VERSION_MAPPING[type]).find((list: [string, string[]]) => {
+    for (const item of list[1]) {
+      if (ligature.includes(item)) {
+        return true;
+      }
+    }
+    return false;
+  })?.[0];
+  const defaultVersion = type === 'SVGV2' ? 'v4.0' : V3;
   return version ?? defaultVersion;
 };
 
@@ -132,14 +137,14 @@ export const buildBase64IconData = (entries: ManifestEntry[]): TIconData[] => {
   return [...data];
 };
 
-export const updateSVGIconData = (svgData: { data: SVGIconData }[]): TIconData[] => {
+export const updateSVGIconData = (svgData: { data: SVGIconData }[], type: IconType): TIconData[] => {
   return svgData.map((svg) => ({
     data: {
       ...svg.data,
-      type: 'SVG' as IconType,
-      version: defineIconVersion(svg.data.ligature, 'SVG'),
+      type: type,
+      version: defineIconVersion(svg.data.ligature, type),
       title: svg.data.ligature,
-      source: EIconSourceMap.SVG,
+      source: type === 'SVGV2' ? EIconSourceMap.SVGV2 : EIconSourceMap.SVGV3,
       import: svg.data.description,
       usage: `<${svg.data.text} />`,
       groupKey: svg.data.ligature,

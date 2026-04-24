@@ -6,6 +6,7 @@ import { Primary } from '@storybook/addon-docs';
 import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
 import { Input } from '../../Input';
 import { data as svgData } from './Data';
+import { dataV3 as svgDataV3 } from './DataV3';
 import manifest from './config/manifest';
 import {
   buildBase64IconData,
@@ -24,7 +25,10 @@ import { Value } from '../../Select/types';
 export default {
   title: 'Basics/Iconography/Icons',
   component: Verified,
-  argTypes,
+  argTypes: {
+    size: argTypes.size,
+    color: argTypes.color,
+  },
   parameters: {
     docs: {
       page: () => (
@@ -47,7 +51,11 @@ export const Example = ({ size = 'medium', color }) => {
   const dt = useRef(null);
 
   useEffect(() => {
-    const allData = [...buildBase64IconData(manifest as ManifestEntry[]), ...updateSVGIconData(svgData)];
+    const allData = [
+      ...buildBase64IconData(manifest as ManifestEntry[]),
+      ...updateSVGIconData(svgDataV3, 'SVGV3'),
+      ...updateSVGIconData(svgData, 'SVGV2'),
+    ];
     allData.sort((a, b) => a.data.groupKey.localeCompare(b.data.groupKey));
     setItems(allData);
   }, []);

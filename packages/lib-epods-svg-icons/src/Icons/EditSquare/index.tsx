@@ -1,8 +1,18 @@
 import React from 'react';
 import { SvgIcon } from '../SvgIcon';
 
+/**
+ * @deprecated `EditSquare` v2 is deprecated. Use `EditSquare` v3: `import { EditSquare } from "@epo/epods-svg-icons";`.
+ */
 export const EditSquare = React.memo(
   React.forwardRef((props: any, ref: any) => {
+    React.useEffect(() => {
+      if (process.env.NODE_ENV === 'development') {
+        console.warn(
+          '[Deprecated]: `EditSquare` v2 is deprecated. Use `EditSquare` v3: `import { EditSquare } from "@epo/epods-svg-icons";`.'
+        );
+      }
+    }, []);
     return (
       <SvgIcon data-testid={'EditSquareIcon'} viewBox="-10 -10 512 512" ref={ref} v3 {...props}>
         <path

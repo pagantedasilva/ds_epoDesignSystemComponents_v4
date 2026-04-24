@@ -1,0 +1,24 @@
+/**
+ * Do not edit the file directly, it was auto-generated
+ */
+
+import React from 'react';
+import { SvgIcon } from '../SvgIcon';
+import type { IconComponentProps } from '../types';
+
+const VIEW_BOX = '0 0 512 512';
+
+const SettingsInputSvideo = React.memo(
+  React.forwardRef<SVGSVGElement, IconComponentProps>((props, ref) => {
+    return (
+      <SvgIcon viewBox={VIEW_BOX} data-testid="SettingsInputSvideoIcon" ref={ref} {...props}>
+        <path d="M331.09 192C349.01 192 363.09 177.92 363.09 160S349.01 128 331.09 128C312.96 128 299.09 142.08 299.09 160S312.96 192 331.09 192M372.90 299.09C391.04 299.09 404.90 285.01 404.90 267.09C404.90 248.96 391.04 235.09 372.90 235.09C354.98 235.09 340.90 248.96 340.90 267.09C340.90 285.01 354.98 299.09 372.90 299.09M256 64A192 192 0 1 1 256 448A192 192 0 0 1 256 64M256 491.09C385.06 491.09 491.09 385.06 491.09 256S385.06 20.90 256 20.90A235.94 235.94 0 0 0 20.90 256C20.90 385.06 126.93 491.09 256 491.09M180.90 192C199.04 192 212.90 177.92 212.90 160S199.04 128 180.90 128C162.98 128 148.90 142.08 148.90 160S162.98 192 180.90 192M320 372.90C320 354.98 305.92 340.90 288 340.90H224C206.08 340.90 192 354.98 192 372.90C192 391.04 206.08 404.90 224 404.90H288C305.92 404.90 320 391.04 320 372.90M171.09 267.09C171.09 248.96 157.01 235.09 139.09 235.09C120.96 235.09 107.09 248.96 107.09 267.09C107.09 285.01 120.96 299.09 139.09 299.09C157.01 299.09 171.09 285.01 171.09 267.09M171.09 267.09" />
+      </SvgIcon>
+    );
+  })
+);
+
+SettingsInputSvideo.displayName = 'SettingsInputSvideo';
+
+export { SettingsInputSvideo };
+export type { IconComponentProps } from '../types';

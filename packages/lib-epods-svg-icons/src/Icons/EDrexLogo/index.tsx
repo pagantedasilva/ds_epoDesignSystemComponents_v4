@@ -1,8 +1,18 @@
 import React from 'react';
 import { SvgIcon } from '../SvgIcon';
 
+/**
+ * @deprecated `EDrexLogo` v2 is deprecated. Use `EDrexLogo` v3: `import { EDrexLogo } from "@epo/epods-svg-icons";`.
+ */
 export const EDrexLogo = React.memo(
   React.forwardRef((props: any, ref: any) => {
+    React.useEffect(() => {
+      if (process.env.NODE_ENV === 'development') {
+        console.warn(
+          '[Deprecated]: `EDrexLogo` v2 is deprecated. Use `EDrexLogo` v3: `import { EDrexLogo } from "@epo/epods-svg-icons";`.'
+        );
+      }
+    }, []);
     return (
       <SvgIcon data-testid={`${'EDrexLogo'}Icon`} viewBox="0 0 512 512" ref={ref} v3 {...props}>
         <path

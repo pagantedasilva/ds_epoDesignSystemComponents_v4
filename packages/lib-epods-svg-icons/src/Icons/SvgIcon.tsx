@@ -5,7 +5,18 @@ import { SvgIconProps, TInternal } from './types';
 const SvgIconRoot = ({ size = 'small', color, className, v3, ...rest }: any) => {
   const [css] = useStyletron();
 
-  const SizesMap: { [key: string]: string } = {
+  const colors: Record<string, string> = {
+    success: 'var(--epods--color-signal-success-icon)',
+    error: 'var(--epods--color-signal-error-icon)',
+    warning: 'var(--epods--color-signal-warning-icon)',
+    info: 'var(--epods--color-signal-info-icon)',
+    /** @deprecated use 'success' */
+    validated: 'var(--epods--color-signal-success-icon)',
+    /** @deprecated use 'info' */
+    information: 'var(--epods--color-signal-info-icon)',
+  };
+
+  const SizesMap: Record<string, string> = {
     'x-small': 'var(--epods--icon-x-small)',
     small: 'var(--epods--icon-small)',
     medium: v3 ? 'var(--epods--icon-medium)' : 'var(--epods--icon-medium-2)',
@@ -17,6 +28,9 @@ const SvgIconRoot = ({ size = 'small', color, className, v3, ...rest }: any) => 
     sizeDefinition = SizesMap[size];
   }
 
+  const isPresetColor = ['success', 'error', 'warning', 'info', 'validated', 'information'].includes(color);
+  const colorDefinition = isPresetColor ? colors[color] : color;
+
   return (
     <svg
       {...rest}
@@ -26,7 +40,7 @@ const SvgIconRoot = ({ size = 'small', color, className, v3, ...rest }: any) => 
         height: sizeDefinition,
         display: 'inline-block',
         fill: 'currentColor',
-        color: color,
+        color: colorDefinition,
         padding: '0px 0 0 0px',
         flexShrink: 0,
         fontSize: sizeDefinition,

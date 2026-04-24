@@ -1,8 +1,18 @@
 import React from 'react';
 import { SvgIcon } from '../SvgIcon';
 
+/**
+ * @deprecated `AnseraLogo` v2 is deprecated. Use `AnseraLogo` v3: `import { AnseraLogo } from "@epo/epods-svg-icons";`.
+ */
 export const AnseraLogo = React.memo(
   React.forwardRef((props: any, ref: any) => {
+    React.useEffect(() => {
+      if (process.env.NODE_ENV === 'development') {
+        console.warn(
+          '[Deprecated]: `AnseraLogo` v2 is deprecated. Use `AnseraLogo` v3: `import { AnseraLogo } from "@epo/epods-svg-icons";`.'
+        );
+      }
+    }, []);
     return (
       <SvgIcon data-testid={`${'AnseraLogo'}Icon`} viewBox="0 0 512 512" ref={ref} {...props}>
         <path

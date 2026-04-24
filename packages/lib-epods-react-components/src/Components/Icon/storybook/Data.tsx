@@ -1340,7 +1340,6 @@ import { Archive } from '@epo/epods-svg-icons/lib/Icons/Archive';
 import { Apps } from '@epo/epods-svg-icons/lib/Icons/Apps';
 import { ApplicationCog } from '@epo/epods-svg-icons/lib/Icons/ApplicationCog';
 import { Application } from '@epo/epods-svg-icons/lib/Icons/Application';
-import { AnseraLogo } from '@epo/epods-svg-icons/lib/Icons/AnseraLogo';
 import { Ansera } from '@epo/epods-svg-icons/lib/Icons/Ansera';
 import { Announcement } from '@epo/epods-svg-icons/lib/Icons/Announcement';
 import { AnnotationsOff } from '@epo/epods-svg-icons/lib/Icons/AnnotationsOff';
@@ -1428,13 +1427,6 @@ import { SeCa } from '@epo/epods-svg-icons/lib/Icons/SeCa';
 import { FO } from '@epo/epods-svg-icons/lib/Icons/FO';
 import { CMLogo } from '@epo/epods-svg-icons/lib/Icons/CMLogo';
 import { CdRotation } from '@epo/epods-svg-icons/lib/Icons/CdRotation';
-import { AiStars } from '@epo/epods-svg-icons/lib/Icons/AiStars';
-import { EditSquare } from '@epo/epods-svg-icons/lib/Icons/EditSquare';
-import { EditSquareOutline } from '@epo/epods-svg-icons/lib/Icons/EditSquareOutline';
-import { BoALogo } from '@epo/epods-svg-icons/lib/Icons/BoALogo';
-import { EDrexLogo } from '@epo/epods-svg-icons/lib/Icons/EDrexLogo';
-import { FormatListNested } from '@epo/epods-svg-icons/lib/Icons/FormatListNested';
-import { SearchOverviewLogo } from '@epo/epods-svg-icons/lib/Icons/SearchOverviewLogo';
 
 export const data = [
   {
@@ -1443,7 +1435,7 @@ export const data = [
       text: 'ZoomOutMap',
       tag: (size: string, color?: string) => <ZoomOutMap color={color} fontSize={size} />,
       ligature: 'zoom_out_map',
-      description: 'import { ZoomOutMap } from "@epo/epods-svg-icons/lib/Icons/ZoomOutMap"',
+      description: "import { ZoomOutMap } from '@epo/epods-svg-icons/lib/Icons/ZoomOutMap';",
     },
   },
   {
@@ -1452,7 +1444,7 @@ export const data = [
       text: 'ZoomOut',
       tag: (size: string, color?: string) => <ZoomOut color={color} fontSize={size} />,
       ligature: 'zoom_out',
-      description: 'import { ZoomOut } from "@epo/epods-svg-icons/lib/Icons/ZoomOut"',
+      description: "import { ZoomOut } from '@epo/epods-svg-icons/lib/Icons/ZoomOut';",
     },
   },
   {
@@ -1461,7 +1453,7 @@ export const data = [
       text: 'ZoomIn',
       tag: (size: string, color?: string) => <ZoomIn color={color} fontSize={size} />,
       ligature: 'zoom_in',
-      description: 'import { ZoomIn } from "@epo/epods-svg-icons/lib/Icons/ZoomIn"',
+      description: "import { ZoomIn } from '@epo/epods-svg-icons/lib/Icons/ZoomIn';",
     },
   },
   {
@@ -1470,7 +1462,7 @@ export const data = [
       text: 'ZipOutline',
       tag: (size: string, color?: string) => <ZipOutline color={color} fontSize={size} />,
       ligature: 'zip_outline',
-      description: 'import { ZipOutline } from "@epo/epods-svg-icons/lib/Icons/ZipOutline"',
+      description: "import { ZipOutline } from '@epo/epods-svg-icons/lib/Icons/ZipOutline';",
     },
   },
   {
@@ -1479,7 +1471,7 @@ export const data = [
       text: 'Zip',
       tag: (size: string, color?: string) => <Zip color={color} fontSize={size} />,
       ligature: 'zip',
-      description: 'import { Zip } from "@epo/epods-svg-icons/lib/Icons/Zip"',
+      description: "import { Zip } from '@epo/epods-svg-icons/lib/Icons/Zip';",
     },
   },
   {
@@ -1488,7 +1480,7 @@ export const data = [
       text: 'YoutubeSearchedFor',
       tag: (size: string, color?: string) => <YoutubeSearchedFor color={color} fontSize={size} />,
       ligature: 'youtube_searched_for',
-      description: 'import { YoutubeSearchedFor } from "@epo/epods-svg-icons/lib/Icons/YoutubeSearchedFor"',
+      description: "import { YoutubeSearchedFor } from '@epo/epods-svg-icons/lib/Icons/YoutubeSearchedFor';",
     },
   },
   {
@@ -1497,7 +1489,7 @@ export const data = [
       text: 'Wrench',
       tag: (size: string, color?: string) => <Wrench color={color} fontSize={size} />,
       ligature: 'wrench',
-      description: 'import { Wrench } from "@epo/epods-svg-icons/lib/Icons/Wrench"',
+      description: "import { Wrench } from '@epo/epods-svg-icons/lib/Icons/Wrench';",
     },
   },
   {
@@ -1506,7 +1498,7 @@ export const data = [
       text: 'WrapText',
       tag: (size: string, color?: string) => <WrapText color={color} fontSize={size} />,
       ligature: 'wrap_text',
-      description: 'import { WrapText } from "@epo/epods-svg-icons/lib/Icons/WrapText"',
+      description: "import { WrapText } from '@epo/epods-svg-icons/lib/Icons/WrapText';",
     },
   },
   {
@@ -1515,7 +1507,7 @@ export const data = [
       text: 'WorkGroupOutline',
       tag: (size: string, color?: string) => <WorkGroupOutline color={color} fontSize={size} />,
       ligature: 'people_outline',
-      description: 'import { WorkGroupOutline } from "@epo/epods-svg-icons/lib/Icons/WorkGroupOutline"',
+      description: "import { WorkGroupOutline } from '@epo/epods-svg-icons/lib/Icons/WorkGroupOutline';",
     },
   },
   {
@@ -1524,7 +1516,7 @@ export const data = [
       text: 'WorkGroup',
       tag: (size: string, color?: string) => <WorkGroup color={color} fontSize={size} />,
       ligature: 'people',
-      description: 'import { WorkGroup } from "@epo/epods-svg-icons/lib/Icons/WorkGroup"',
+      description: "import { WorkGroup } from '@epo/epods-svg-icons/lib/Icons/WorkGroup';",
     },
   },
   {
@@ -1533,7 +1525,7 @@ export const data = [
       text: 'Work',
       tag: (size: string, color?: string) => <Work color={color} fontSize={size} />,
       ligature: 'work',
-      description: 'import { Work } from "@epo/epods-svg-icons/lib/Icons/Work"',
+      description: "import { Work } from '@epo/epods-svg-icons/lib/Icons/Work';",
     },
   },
   {
@@ -1542,7 +1534,7 @@ export const data = [
       text: 'WordDoc',
       tag: (size: string, color?: string) => <WordDoc color={color} fontSize={size} />,
       ligature: 'word_doc',
-      description: 'import { WordDoc } from "@epo/epods-svg-icons/lib/Icons/WordDoc"',
+      description: "import { WordDoc } from '@epo/epods-svg-icons/lib/Icons/WordDoc';",
     },
   },
   {
@@ -1551,7 +1543,8 @@ export const data = [
       text: 'WithdrawalOfApplications',
       tag: (size: string, color?: string) => <WithdrawalOfApplications color={color} fontSize={size} />,
       ligature: 'withdrawal_of_applications',
-      description: 'import { WithdrawalOfApplications } from "@epo/epods-svg-icons/lib/Icons/WithdrawalOfApplications"',
+      description:
+        "import { WithdrawalOfApplications } from '@epo/epods-svg-icons/lib/Icons/WithdrawalOfApplications';",
     },
   },
   {
@@ -1560,7 +1553,7 @@ export const data = [
       text: 'WindowExpand',
       tag: (size: string, color?: string) => <WindowExpand color={color} fontSize={size} />,
       ligature: 'window_expand',
-      description: 'import { WindowExpand } from "@epo/epods-svg-icons/lib/Icons/WindowExpand"',
+      description: "import { WindowExpand } from '@epo/epods-svg-icons/lib/Icons/WindowExpand';",
     },
   },
   {
@@ -1569,7 +1562,7 @@ export const data = [
       text: 'WifiTethering',
       tag: (size: string, color?: string) => <WifiTethering color={color} fontSize={size} />,
       ligature: 'wifi_tethering',
-      description: 'import { WifiTethering } from "@epo/epods-svg-icons/lib/Icons/WifiTethering"',
+      description: "import { WifiTethering } from '@epo/epods-svg-icons/lib/Icons/WifiTethering';",
     },
   },
   {
@@ -1578,7 +1571,7 @@ export const data = [
       text: 'WifiLock',
       tag: (size: string, color?: string) => <WifiLock color={color} fontSize={size} />,
       ligature: 'wifi_lock',
-      description: 'import { WifiLock } from "@epo/epods-svg-icons/lib/Icons/WifiLock"',
+      description: "import { WifiLock } from '@epo/epods-svg-icons/lib/Icons/WifiLock';",
     },
   },
   {
@@ -1587,7 +1580,7 @@ export const data = [
       text: 'Wifi',
       tag: (size: string, color?: string) => <Wifi color={color} fontSize={size} />,
       ligature: 'wifi',
-      description: 'import { Wifi } from "@epo/epods-svg-icons/lib/Icons/Wifi"',
+      description: "import { Wifi } from '@epo/epods-svg-icons/lib/Icons/Wifi';",
     },
   },
   {
@@ -1596,7 +1589,7 @@ export const data = [
       text: 'Widgets',
       tag: (size: string, color?: string) => <Widgets color={color} fontSize={size} />,
       ligature: 'widgets',
-      description: 'import { Widgets } from "@epo/epods-svg-icons/lib/Icons/Widgets"',
+      description: "import { Widgets } from '@epo/epods-svg-icons/lib/Icons/Widgets';",
     },
   },
   {
@@ -1605,7 +1598,7 @@ export const data = [
       text: 'WheelchairPickup',
       tag: (size: string, color?: string) => <WheelchairPickup color={color} fontSize={size} />,
       ligature: 'wheelchair_pickup',
-      description: 'import { WheelchairPickup } from "@epo/epods-svg-icons/lib/Icons/WheelchairPickup"',
+      description: "import { WheelchairPickup } from '@epo/epods-svg-icons/lib/Icons/WheelchairPickup';",
     },
   },
   {
@@ -1614,7 +1607,7 @@ export const data = [
       text: 'WheelchairAccessibility',
       tag: (size: string, color?: string) => <WheelchairAccessibility color={color} fontSize={size} />,
       ligature: 'wheelchair_accessibility',
-      description: 'import { WheelchairAccessibility } from "@epo/epods-svg-icons/lib/Icons/WheelchairAccessibility"',
+      description: "import { WheelchairAccessibility } from '@epo/epods-svg-icons/lib/Icons/WheelchairAccessibility';",
     },
   },
   {
@@ -1623,7 +1616,7 @@ export const data = [
       text: 'Whatshot',
       tag: (size: string, color?: string) => <Whatshot color={color} fontSize={size} />,
       ligature: 'whatshot',
-      description: 'import { Whatshot } from "@epo/epods-svg-icons/lib/Icons/Whatshot"',
+      description: "import { Whatshot } from '@epo/epods-svg-icons/lib/Icons/Whatshot';",
     },
   },
   {
@@ -1632,7 +1625,7 @@ export const data = [
       text: 'WeightLifter',
       tag: (size: string, color?: string) => <WeightLifter color={color} fontSize={size} />,
       ligature: 'weight_lifter',
-      description: 'import { WeightLifter } from "@epo/epods-svg-icons/lib/Icons/WeightLifter"',
+      description: "import { WeightLifter } from '@epo/epods-svg-icons/lib/Icons/WeightLifter';",
     },
   },
   {
@@ -1641,7 +1634,7 @@ export const data = [
       text: 'Weekend',
       tag: (size: string, color?: string) => <Weekend color={color} fontSize={size} />,
       ligature: 'weekend',
-      description: 'import { Weekend } from "@epo/epods-svg-icons/lib/Icons/Weekend"',
+      description: "import { Weekend } from '@epo/epods-svg-icons/lib/Icons/Weekend';",
     },
   },
   {
@@ -1650,7 +1643,7 @@ export const data = [
       text: 'WebAsset',
       tag: (size: string, color?: string) => <WebAsset color={color} fontSize={size} />,
       ligature: 'web_asset',
-      description: 'import { WebAsset } from "@epo/epods-svg-icons/lib/Icons/WebAsset"',
+      description: "import { WebAsset } from '@epo/epods-svg-icons/lib/Icons/WebAsset';",
     },
   },
   {
@@ -1659,7 +1652,7 @@ export const data = [
       text: 'Web',
       tag: (size: string, color?: string) => <Web color={color} fontSize={size} />,
       ligature: 'web',
-      description: 'import { Web } from "@epo/epods-svg-icons/lib/Icons/Web"',
+      description: "import { Web } from '@epo/epods-svg-icons/lib/Icons/Web';",
     },
   },
   {
@@ -1668,7 +1661,7 @@ export const data = [
       text: 'Wc',
       tag: (size: string, color?: string) => <Wc color={color} fontSize={size} />,
       ligature: 'wc',
-      description: 'import { Wc } from "@epo/epods-svg-icons/lib/Icons/Wc"',
+      description: "import { Wc } from '@epo/epods-svg-icons/lib/Icons/Wc';",
     },
   },
   {
@@ -1677,7 +1670,7 @@ export const data = [
       text: 'WbSunny',
       tag: (size: string, color?: string) => <WbSunny color={color} fontSize={size} />,
       ligature: 'wb_sunny',
-      description: 'import { WbSunny } from "@epo/epods-svg-icons/lib/Icons/WbSunny"',
+      description: "import { WbSunny } from '@epo/epods-svg-icons/lib/Icons/WbSunny';",
     },
   },
   {
@@ -1686,7 +1679,7 @@ export const data = [
       text: 'WbIridescent',
       tag: (size: string, color?: string) => <WbIridescent color={color} fontSize={size} />,
       ligature: 'wb_iridescent',
-      description: 'import { WbIridescent } from "@epo/epods-svg-icons/lib/Icons/WbIridescent"',
+      description: "import { WbIridescent } from '@epo/epods-svg-icons/lib/Icons/WbIridescent';",
     },
   },
   {
@@ -1695,7 +1688,7 @@ export const data = [
       text: 'WbIncandescent',
       tag: (size: string, color?: string) => <WbIncandescent color={color} fontSize={size} />,
       ligature: 'wb_incandescent',
-      description: 'import { WbIncandescent } from "@epo/epods-svg-icons/lib/Icons/WbIncandescent"',
+      description: "import { WbIncandescent } from '@epo/epods-svg-icons/lib/Icons/WbIncandescent';",
     },
   },
   {
@@ -1704,7 +1697,7 @@ export const data = [
       text: 'WbCloudy',
       tag: (size: string, color?: string) => <WbCloudy color={color} fontSize={size} />,
       ligature: 'wb_cloudy',
-      description: 'import { WbCloudy } from "@epo/epods-svg-icons/lib/Icons/WbCloudy"',
+      description: "import { WbCloudy } from '@epo/epods-svg-icons/lib/Icons/WbCloudy';",
     },
   },
   {
@@ -1713,7 +1706,7 @@ export const data = [
       text: 'WbAuto',
       tag: (size: string, color?: string) => <WbAuto color={color} fontSize={size} />,
       ligature: 'wb_auto',
-      description: 'import { WbAuto } from "@epo/epods-svg-icons/lib/Icons/WbAuto"',
+      description: "import { WbAuto } from '@epo/epods-svg-icons/lib/Icons/WbAuto';",
     },
   },
   {
@@ -1722,7 +1715,7 @@ export const data = [
       text: 'WatchLater',
       tag: (size: string, color?: string) => <WatchLater color={color} fontSize={size} />,
       ligature: 'watch_later',
-      description: 'import { WatchLater } from "@epo/epods-svg-icons/lib/Icons/WatchLater"',
+      description: "import { WatchLater } from '@epo/epods-svg-icons/lib/Icons/WatchLater';",
     },
   },
   {
@@ -1731,7 +1724,7 @@ export const data = [
       text: 'Watch',
       tag: (size: string, color?: string) => <Watch color={color} fontSize={size} />,
       ligature: 'watch',
-      description: 'import { Watch } from "@epo/epods-svg-icons/lib/Icons/Watch"',
+      description: "import { Watch } from '@epo/epods-svg-icons/lib/Icons/Watch';",
     },
   },
   {
@@ -1740,7 +1733,7 @@ export const data = [
       text: 'WarningOutline',
       tag: (size: string, color?: string) => <WarningOutline color={color} fontSize={size} />,
       ligature: 'warning_outline, warning_amber',
-      description: 'import { WarningOutline } from "@epo/epods-svg-icons/lib/Icons/WarningOutline"',
+      description: "import { WarningOutline } from '@epo/epods-svg-icons/lib/Icons/WarningOutline';",
     },
   },
   {
@@ -1749,7 +1742,7 @@ export const data = [
       text: 'WarningApplication',
       tag: (size: string, color?: string) => <WarningApplication color={color} fontSize={size} />,
       ligature: 'warning_application',
-      description: 'import { WarningApplication } from "@epo/epods-svg-icons/lib/Icons/WarningApplication"',
+      description: "import { WarningApplication } from '@epo/epods-svg-icons/lib/Icons/WarningApplication';",
     },
   },
   {
@@ -1758,7 +1751,7 @@ export const data = [
       text: 'WarningAmber',
       tag: (size: string, color?: string) => <WarningAmber color={color} fontSize={size} />,
       ligature: 'warning_outline, warning_amber',
-      description: 'import { WarningAmber } from "@epo/epods-svg-icons/lib/Icons/WarningAmber"',
+      description: "import { WarningAmber } from '@epo/epods-svg-icons/lib/Icons/WarningAmber';",
     },
   },
   {
@@ -1767,7 +1760,7 @@ export const data = [
       text: 'Warning',
       tag: (size: string, color?: string) => <Warning color={color} fontSize={size} />,
       ligature: 'warning',
-      description: 'import { Warning } from "@epo/epods-svg-icons/lib/Icons/Warning"',
+      description: "import { Warning } from '@epo/epods-svg-icons/lib/Icons/Warning';",
     },
   },
   {
@@ -1776,7 +1769,7 @@ export const data = [
       text: 'Wallpaper',
       tag: (size: string, color?: string) => <Wallpaper color={color} fontSize={size} />,
       ligature: 'wallpaper',
-      description: 'import { Wallpaper } from "@epo/epods-svg-icons/lib/Icons/Wallpaper"',
+      description: "import { Wallpaper } from '@epo/epods-svg-icons/lib/Icons/Wallpaper';",
     },
   },
   {
@@ -1785,7 +1778,7 @@ export const data = [
       text: 'Wallet',
       tag: (size: string, color?: string) => <Wallet color={color} fontSize={size} />,
       ligature: 'account_balance_wallet',
-      description: 'import { Wallet } from "@epo/epods-svg-icons/lib/Icons/Wallet"',
+      description: "import { Wallet } from '@epo/epods-svg-icons/lib/Icons/Wallet';",
     },
   },
   {
@@ -1794,7 +1787,7 @@ export const data = [
       text: 'VpnLock',
       tag: (size: string, color?: string) => <VpnLock color={color} fontSize={size} />,
       ligature: 'vpn_lock',
-      description: 'import { VpnLock } from "@epo/epods-svg-icons/lib/Icons/VpnLock"',
+      description: "import { VpnLock } from '@epo/epods-svg-icons/lib/Icons/VpnLock';",
     },
   },
   {
@@ -1803,7 +1796,7 @@ export const data = [
       text: 'VpnKey',
       tag: (size: string, color?: string) => <VpnKey color={color} fontSize={size} />,
       ligature: 'vpn_key',
-      description: 'import { VpnKey } from "@epo/epods-svg-icons/lib/Icons/VpnKey"',
+      description: "import { VpnKey } from '@epo/epods-svg-icons/lib/Icons/VpnKey';",
     },
   },
   {
@@ -1812,7 +1805,7 @@ export const data = [
       text: 'VolunteerActivism',
       tag: (size: string, color?: string) => <VolunteerActivism color={color} fontSize={size} />,
       ligature: 'volunteer_activism',
-      description: 'import { VolunteerActivism } from "@epo/epods-svg-icons/lib/Icons/VolunteerActivism"',
+      description: "import { VolunteerActivism } from '@epo/epods-svg-icons/lib/Icons/VolunteerActivism';",
     },
   },
   {
@@ -1821,7 +1814,7 @@ export const data = [
       text: 'VolumeUp',
       tag: (size: string, color?: string) => <VolumeUp color={color} fontSize={size} />,
       ligature: 'volume_up',
-      description: 'import { VolumeUp } from "@epo/epods-svg-icons/lib/Icons/VolumeUp"',
+      description: "import { VolumeUp } from '@epo/epods-svg-icons/lib/Icons/VolumeUp';",
     },
   },
   {
@@ -1830,7 +1823,7 @@ export const data = [
       text: 'VolumeOff',
       tag: (size: string, color?: string) => <VolumeOff color={color} fontSize={size} />,
       ligature: 'volume_off',
-      description: 'import { VolumeOff } from "@epo/epods-svg-icons/lib/Icons/VolumeOff"',
+      description: "import { VolumeOff } from '@epo/epods-svg-icons/lib/Icons/VolumeOff';",
     },
   },
   {
@@ -1839,7 +1832,7 @@ export const data = [
       text: 'VolumeMute',
       tag: (size: string, color?: string) => <VolumeMute color={color} fontSize={size} />,
       ligature: 'volume_mute',
-      description: 'import { VolumeMute } from "@epo/epods-svg-icons/lib/Icons/VolumeMute"',
+      description: "import { VolumeMute } from '@epo/epods-svg-icons/lib/Icons/VolumeMute';",
     },
   },
   {
@@ -1848,7 +1841,7 @@ export const data = [
       text: 'VolumeDown',
       tag: (size: string, color?: string) => <VolumeDown color={color} fontSize={size} />,
       ligature: 'volume_down',
-      description: 'import { VolumeDown } from "@epo/epods-svg-icons/lib/Icons/VolumeDown"',
+      description: "import { VolumeDown } from '@epo/epods-svg-icons/lib/Icons/VolumeDown';",
     },
   },
   {
@@ -1857,7 +1850,7 @@ export const data = [
       text: 'Voicemail',
       tag: (size: string, color?: string) => <Voicemail color={color} fontSize={size} />,
       ligature: 'voicemail',
-      description: 'import { Voicemail } from "@epo/epods-svg-icons/lib/Icons/Voicemail"',
+      description: "import { Voicemail } from '@epo/epods-svg-icons/lib/Icons/Voicemail';",
     },
   },
   {
@@ -1866,7 +1859,7 @@ export const data = [
       text: 'VoiceChat',
       tag: (size: string, color?: string) => <VoiceChat color={color} fontSize={size} />,
       ligature: 'voice_chat',
-      description: 'import { VoiceChat } from "@epo/epods-svg-icons/lib/Icons/VoiceChat"',
+      description: "import { VoiceChat } from '@epo/epods-svg-icons/lib/Icons/VoiceChat';",
     },
   },
   {
@@ -1875,7 +1868,7 @@ export const data = [
       text: 'VisibilityOff',
       tag: (size: string, color?: string) => <VisibilityOff color={color} fontSize={size} />,
       ligature: 'visibility_off',
-      description: 'import { VisibilityOff } from "@epo/epods-svg-icons/lib/Icons/VisibilityOff"',
+      description: "import { VisibilityOff } from '@epo/epods-svg-icons/lib/Icons/VisibilityOff';",
     },
   },
   {
@@ -1884,7 +1877,7 @@ export const data = [
       text: 'Visibility',
       tag: (size: string, color?: string) => <Visibility color={color} fontSize={size} />,
       ligature: 'visibility',
-      description: 'import { Visibility } from "@epo/epods-svg-icons/lib/Icons/Visibility"',
+      description: "import { Visibility } from '@epo/epods-svg-icons/lib/Icons/Visibility';",
     },
   },
   {
@@ -1893,7 +1886,7 @@ export const data = [
       text: 'Vinbar',
       tag: (size: string, color?: string) => <Vinbar color={color} fontSize={size} />,
       ligature: 'vinbar',
-      description: 'import { Vinbar } from "@epo/epods-svg-icons/lib/Icons/Vinbar"',
+      description: "import { Vinbar } from '@epo/epods-svg-icons/lib/Icons/Vinbar';",
     },
   },
   {
@@ -1902,7 +1895,7 @@ export const data = [
       text: 'Vignette',
       tag: (size: string, color?: string) => <Vignette color={color} fontSize={size} />,
       ligature: 'vignette',
-      description: 'import { Vignette } from "@epo/epods-svg-icons/lib/Icons/Vignette"',
+      description: "import { Vignette } from '@epo/epods-svg-icons/lib/Icons/Vignette';",
     },
   },
   {
@@ -1911,7 +1904,7 @@ export const data = [
       text: 'ViewWeek',
       tag: (size: string, color?: string) => <ViewWeek color={color} fontSize={size} />,
       ligature: 'view_week',
-      description: 'import { ViewWeek } from "@epo/epods-svg-icons/lib/Icons/ViewWeek"',
+      description: "import { ViewWeek } from '@epo/epods-svg-icons/lib/Icons/ViewWeek';",
     },
   },
   {
@@ -1920,7 +1913,7 @@ export const data = [
       text: 'ViewStream',
       tag: (size: string, color?: string) => <ViewStream color={color} fontSize={size} />,
       ligature: 'view_stream',
-      description: 'import { ViewStream } from "@epo/epods-svg-icons/lib/Icons/ViewStream"',
+      description: "import { ViewStream } from '@epo/epods-svg-icons/lib/Icons/ViewStream';",
     },
   },
   {
@@ -1929,7 +1922,7 @@ export const data = [
       text: 'ViewQuilt',
       tag: (size: string, color?: string) => <ViewQuilt color={color} fontSize={size} />,
       ligature: 'view_quilt',
-      description: 'import { ViewQuilt } from "@epo/epods-svg-icons/lib/Icons/ViewQuilt"',
+      description: "import { ViewQuilt } from '@epo/epods-svg-icons/lib/Icons/ViewQuilt';",
     },
   },
   {
@@ -1938,7 +1931,7 @@ export const data = [
       text: 'ViewModule',
       tag: (size: string, color?: string) => <ViewModule color={color} fontSize={size} />,
       ligature: 'view_module',
-      description: 'import { ViewModule } from "@epo/epods-svg-icons/lib/Icons/ViewModule"',
+      description: "import { ViewModule } from '@epo/epods-svg-icons/lib/Icons/ViewModule';",
     },
   },
   {
@@ -1947,7 +1940,7 @@ export const data = [
       text: 'ViewList',
       tag: (size: string, color?: string) => <ViewList color={color} fontSize={size} />,
       ligature: 'view_list',
-      description: 'import { ViewList } from "@epo/epods-svg-icons/lib/Icons/ViewList"',
+      description: "import { ViewList } from '@epo/epods-svg-icons/lib/Icons/ViewList';",
     },
   },
   {
@@ -1956,7 +1949,7 @@ export const data = [
       text: 'ViewHeadline',
       tag: (size: string, color?: string) => <ViewHeadline color={color} fontSize={size} />,
       ligature: 'view_headline',
-      description: 'import { ViewHeadline } from "@epo/epods-svg-icons/lib/Icons/ViewHeadline"',
+      description: "import { ViewHeadline } from '@epo/epods-svg-icons/lib/Icons/ViewHeadline';",
     },
   },
   {
@@ -1965,7 +1958,7 @@ export const data = [
       text: 'ViewDay',
       tag: (size: string, color?: string) => <ViewDay color={color} fontSize={size} />,
       ligature: 'view_day',
-      description: 'import { ViewDay } from "@epo/epods-svg-icons/lib/Icons/ViewDay"',
+      description: "import { ViewDay } from '@epo/epods-svg-icons/lib/Icons/ViewDay';",
     },
   },
   {
@@ -1974,7 +1967,7 @@ export const data = [
       text: 'ViewCompact',
       tag: (size: string, color?: string) => <ViewCompact color={color} fontSize={size} />,
       ligature: 'view_compact',
-      description: 'import { ViewCompact } from "@epo/epods-svg-icons/lib/Icons/ViewCompact"',
+      description: "import { ViewCompact } from '@epo/epods-svg-icons/lib/Icons/ViewCompact';",
     },
   },
   {
@@ -1983,7 +1976,7 @@ export const data = [
       text: 'ViewComfy',
       tag: (size: string, color?: string) => <ViewComfy color={color} fontSize={size} />,
       ligature: 'view_comfy',
-      description: 'import { ViewComfy } from "@epo/epods-svg-icons/lib/Icons/ViewComfy"',
+      description: "import { ViewComfy } from '@epo/epods-svg-icons/lib/Icons/ViewComfy';",
     },
   },
   {
@@ -1992,7 +1985,7 @@ export const data = [
       text: 'ViewColumn',
       tag: (size: string, color?: string) => <ViewColumn color={color} fontSize={size} />,
       ligature: 'view_column',
-      description: 'import { ViewColumn } from "@epo/epods-svg-icons/lib/Icons/ViewColumn"',
+      description: "import { ViewColumn } from '@epo/epods-svg-icons/lib/Icons/ViewColumn';",
     },
   },
   {
@@ -2001,7 +1994,7 @@ export const data = [
       text: 'ViewCarousel',
       tag: (size: string, color?: string) => <ViewCarousel color={color} fontSize={size} />,
       ligature: 'view_carousel',
-      description: 'import { ViewCarousel } from "@epo/epods-svg-icons/lib/Icons/ViewCarousel"',
+      description: "import { ViewCarousel } from '@epo/epods-svg-icons/lib/Icons/ViewCarousel';",
     },
   },
   {
@@ -2010,7 +2003,7 @@ export const data = [
       text: 'ViewArray',
       tag: (size: string, color?: string) => <ViewArray color={color} fontSize={size} />,
       ligature: 'view_array',
-      description: 'import { ViewArray } from "@epo/epods-svg-icons/lib/Icons/ViewArray"',
+      description: "import { ViewArray } from '@epo/epods-svg-icons/lib/Icons/ViewArray';",
     },
   },
   {
@@ -2019,7 +2012,7 @@ export const data = [
       text: 'ViewAgenda',
       tag: (size: string, color?: string) => <ViewAgenda color={color} fontSize={size} />,
       ligature: 'view_agenda',
-      description: 'import { ViewAgenda } from "@epo/epods-svg-icons/lib/Icons/ViewAgenda"',
+      description: "import { ViewAgenda } from '@epo/epods-svg-icons/lib/Icons/ViewAgenda';",
     },
   },
   {
@@ -2028,7 +2021,7 @@ export const data = [
       text: 'VideogameAsset',
       tag: (size: string, color?: string) => <VideogameAsset color={color} fontSize={size} />,
       ligature: 'videogame_asset',
-      description: 'import { VideogameAsset } from "@epo/epods-svg-icons/lib/Icons/VideogameAsset"',
+      description: "import { VideogameAsset } from '@epo/epods-svg-icons/lib/Icons/VideogameAsset';",
     },
   },
   {
@@ -2037,7 +2030,7 @@ export const data = [
       text: 'VideocamOff',
       tag: (size: string, color?: string) => <VideocamOff color={color} fontSize={size} />,
       ligature: 'videocam_off',
-      description: 'import { VideocamOff } from "@epo/epods-svg-icons/lib/Icons/VideocamOff"',
+      description: "import { VideocamOff } from '@epo/epods-svg-icons/lib/Icons/VideocamOff';",
     },
   },
   {
@@ -2046,7 +2039,7 @@ export const data = [
       text: 'Videocam',
       tag: (size: string, color?: string) => <Videocam color={color} fontSize={size} />,
       ligature: 'videocam',
-      description: 'import { Videocam } from "@epo/epods-svg-icons/lib/Icons/Videocam"',
+      description: "import { Videocam } from '@epo/epods-svg-icons/lib/Icons/Videocam';",
     },
   },
   {
@@ -2055,7 +2048,7 @@ export const data = [
       text: 'VideoLibrary',
       tag: (size: string, color?: string) => <VideoLibrary color={color} fontSize={size} />,
       ligature: 'video_library',
-      description: 'import { VideoLibrary } from "@epo/epods-svg-icons/lib/Icons/VideoLibrary"',
+      description: "import { VideoLibrary } from '@epo/epods-svg-icons/lib/Icons/VideoLibrary';",
     },
   },
   {
@@ -2064,7 +2057,7 @@ export const data = [
       text: 'VideoLabel',
       tag: (size: string, color?: string) => <VideoLabel color={color} fontSize={size} />,
       ligature: 'video_label',
-      description: 'import { VideoLabel } from "@epo/epods-svg-icons/lib/Icons/VideoLabel"',
+      description: "import { VideoLabel } from '@epo/epods-svg-icons/lib/Icons/VideoLabel';",
     },
   },
   {
@@ -2073,7 +2066,7 @@ export const data = [
       text: 'VideoCall',
       tag: (size: string, color?: string) => <VideoCall color={color} fontSize={size} />,
       ligature: 'video_call',
-      description: 'import { VideoCall } from "@epo/epods-svg-icons/lib/Icons/VideoCall"',
+      description: "import { VideoCall } from '@epo/epods-svg-icons/lib/Icons/VideoCall';",
     },
   },
   {
@@ -2082,7 +2075,7 @@ export const data = [
       text: 'Vibration',
       tag: (size: string, color?: string) => <Vibration color={color} fontSize={size} />,
       ligature: 'vibration',
-      description: 'import { Vibration } from "@epo/epods-svg-icons/lib/Icons/Vibration"',
+      description: "import { Vibration } from '@epo/epods-svg-icons/lib/Icons/Vibration';",
     },
   },
   {
@@ -2091,7 +2084,7 @@ export const data = [
       text: 'VerticalAlignTop',
       tag: (size: string, color?: string) => <VerticalAlignTop color={color} fontSize={size} />,
       ligature: 'vertical_align_top',
-      description: 'import { VerticalAlignTop } from "@epo/epods-svg-icons/lib/Icons/VerticalAlignTop"',
+      description: "import { VerticalAlignTop } from '@epo/epods-svg-icons/lib/Icons/VerticalAlignTop';",
     },
   },
   {
@@ -2100,7 +2093,7 @@ export const data = [
       text: 'VerticalAlignCenter',
       tag: (size: string, color?: string) => <VerticalAlignCenter color={color} fontSize={size} />,
       ligature: 'vertical_align_center',
-      description: 'import { VerticalAlignCenter } from "@epo/epods-svg-icons/lib/Icons/VerticalAlignCenter"',
+      description: "import { VerticalAlignCenter } from '@epo/epods-svg-icons/lib/Icons/VerticalAlignCenter';",
     },
   },
   {
@@ -2109,7 +2102,7 @@ export const data = [
       text: 'VerticalAlignBottom',
       tag: (size: string, color?: string) => <VerticalAlignBottom color={color} fontSize={size} />,
       ligature: 'vertical_align_bottom',
-      description: 'import { VerticalAlignBottom } from "@epo/epods-svg-icons/lib/Icons/VerticalAlignBottom"',
+      description: "import { VerticalAlignBottom } from '@epo/epods-svg-icons/lib/Icons/VerticalAlignBottom';",
     },
   },
   {
@@ -2118,7 +2111,7 @@ export const data = [
       text: 'VerifiedUser',
       tag: (size: string, color?: string) => <VerifiedUser color={color} fontSize={size} />,
       ligature: 'verified_user',
-      description: 'import { VerifiedUser } from "@epo/epods-svg-icons/lib/Icons/VerifiedUser"',
+      description: "import { VerifiedUser } from '@epo/epods-svg-icons/lib/Icons/VerifiedUser';",
     },
   },
   {
@@ -2127,7 +2120,7 @@ export const data = [
       text: 'VerifiedOutline',
       tag: (size: string, color?: string) => <VerifiedOutline color={color} fontSize={size} />,
       ligature: 'verified_outline',
-      description: 'import { VerifiedOutline } from "@epo/epods-svg-icons/lib/Icons/VerifiedOutline"',
+      description: "import { VerifiedOutline } from '@epo/epods-svg-icons/lib/Icons/VerifiedOutline';",
     },
   },
   {
@@ -2136,7 +2129,7 @@ export const data = [
       text: 'Verified',
       tag: (size: string, color?: string) => <Verified color={color} fontSize={size} />,
       ligature: 'verified',
-      description: 'import { Verified } from "@epo/epods-svg-icons/lib/Icons/Verified"',
+      description: "import { Verified } from '@epo/epods-svg-icons/lib/Icons/Verified';",
     },
   },
   {
@@ -2145,7 +2138,7 @@ export const data = [
       text: 'UserTray',
       tag: (size: string, color?: string) => <UserTray color={color} fontSize={size} />,
       ligature: 'user_tray',
-      description: 'import { UserTray } from "@epo/epods-svg-icons/lib/Icons/UserTray"',
+      description: "import { UserTray } from '@epo/epods-svg-icons/lib/Icons/UserTray';",
     },
   },
   {
@@ -2154,7 +2147,7 @@ export const data = [
       text: 'UserSubscribed',
       tag: (size: string, color?: string) => <UserSubscribed color={color} fontSize={size} />,
       ligature: 'user_subscribed',
-      description: 'import { UserSubscribed } from "@epo/epods-svg-icons/lib/Icons/UserSubscribed"',
+      description: "import { UserSubscribed } from '@epo/epods-svg-icons/lib/Icons/UserSubscribed';",
     },
   },
   {
@@ -2163,7 +2156,7 @@ export const data = [
       text: 'UserHistory',
       tag: (size: string, color?: string) => <UserHistory color={color} fontSize={size} />,
       ligature: 'user_history',
-      description: 'import { UserHistory } from "@epo/epods-svg-icons/lib/Icons/UserHistory"',
+      description: "import { UserHistory } from '@epo/epods-svg-icons/lib/Icons/UserHistory';",
     },
   },
   {
@@ -2172,7 +2165,7 @@ export const data = [
       text: 'Usb',
       tag: (size: string, color?: string) => <Usb color={color} fontSize={size} />,
       ligature: 'usb',
-      description: 'import { Usb } from "@epo/epods-svg-icons/lib/Icons/Usb"',
+      description: "import { Usb } from '@epo/epods-svg-icons/lib/Icons/Usb';",
     },
   },
   {
@@ -2181,7 +2174,7 @@ export const data = [
       text: 'Update',
       tag: (size: string, color?: string) => <Update color={color} fontSize={size} />,
       ligature: 'update',
-      description: 'import { Update } from "@epo/epods-svg-icons/lib/Icons/Update"',
+      description: "import { Update } from '@epo/epods-svg-icons/lib/Icons/Update';",
     },
   },
   {
@@ -2190,7 +2183,7 @@ export const data = [
       text: 'UnitaryPatternRegister',
       tag: (size: string, color?: string) => <UnitaryPatternRegister color={color} fontSize={size} />,
       ligature: 'unitary_pattern_register',
-      description: 'import { UnitaryPatternRegister } from "@epo/epods-svg-icons/lib/Icons/UnitaryPatternRegister"',
+      description: "import { UnitaryPatternRegister } from '@epo/epods-svg-icons/lib/Icons/UnitaryPatternRegister';",
     },
   },
   {
@@ -2199,7 +2192,7 @@ export const data = [
       text: 'UnitaryPatent',
       tag: (size: string, color?: string) => <UnitaryPatent color={color} fontSize={size} />,
       ligature: 'unitary_pattern_register',
-      description: 'import { UnitaryPatent } from "@epo/epods-svg-icons/lib/Icons/UnitaryPatent"',
+      description: "import { UnitaryPatent } from '@epo/epods-svg-icons/lib/Icons/UnitaryPatent';",
     },
   },
   {
@@ -2208,7 +2201,7 @@ export const data = [
       text: 'UnfoldMore',
       tag: (size: string, color?: string) => <UnfoldMore color={color} fontSize={size} />,
       ligature: 'unfold_more',
-      description: 'import { UnfoldMore } from "@epo/epods-svg-icons/lib/Icons/UnfoldMore"',
+      description: "import { UnfoldMore } from '@epo/epods-svg-icons/lib/Icons/UnfoldMore';",
     },
   },
   {
@@ -2217,7 +2210,7 @@ export const data = [
       text: 'UnfoldLess',
       tag: (size: string, color?: string) => <UnfoldLess color={color} fontSize={size} />,
       ligature: 'unfold_less',
-      description: 'import { UnfoldLess } from "@epo/epods-svg-icons/lib/Icons/UnfoldLess"',
+      description: "import { UnfoldLess } from '@epo/epods-svg-icons/lib/Icons/UnfoldLess';",
     },
   },
   {
@@ -2226,7 +2219,7 @@ export const data = [
       text: 'Undo',
       tag: (size: string, color?: string) => <Undo color={color} fontSize={size} />,
       ligature: 'undo',
-      description: 'import { Undo } from "@epo/epods-svg-icons/lib/Icons/Undo"',
+      description: "import { Undo } from '@epo/epods-svg-icons/lib/Icons/Undo';",
     },
   },
   {
@@ -2235,7 +2228,7 @@ export const data = [
       text: 'Unarchive',
       tag: (size: string, color?: string) => <Unarchive color={color} fontSize={size} />,
       ligature: 'unarchive',
-      description: 'import { Unarchive } from "@epo/epods-svg-icons/lib/Icons/Unarchive"',
+      description: "import { Unarchive } from '@epo/epods-svg-icons/lib/Icons/Unarchive';",
     },
   },
   {
@@ -2244,7 +2237,7 @@ export const data = [
       text: 'Tv',
       tag: (size: string, color?: string) => <Tv color={color} fontSize={size} />,
       ligature: 'tv',
-      description: 'import { Tv } from "@epo/epods-svg-icons/lib/Icons/Tv"',
+      description: "import { Tv } from '@epo/epods-svg-icons/lib/Icons/Tv';",
     },
   },
   {
@@ -2253,7 +2246,7 @@ export const data = [
       text: 'TurnedInNot',
       tag: (size: string, color?: string) => <TurnedInNot color={color} fontSize={size} />,
       ligature: 'turned_in_not',
-      description: 'import { TurnedInNot } from "@epo/epods-svg-icons/lib/Icons/TurnedInNot"',
+      description: "import { TurnedInNot } from '@epo/epods-svg-icons/lib/Icons/TurnedInNot';",
     },
   },
   {
@@ -2262,7 +2255,7 @@ export const data = [
       text: 'TurnedIn',
       tag: (size: string, color?: string) => <TurnedIn color={color} fontSize={size} />,
       ligature: 'turned_in',
-      description: 'import { TurnedIn } from "@epo/epods-svg-icons/lib/Icons/TurnedIn"',
+      description: "import { TurnedIn } from '@epo/epods-svg-icons/lib/Icons/TurnedIn';",
     },
   },
   {
@@ -2271,7 +2264,7 @@ export const data = [
       text: 'Tune',
       tag: (size: string, color?: string) => <Tune color={color} fontSize={size} />,
       ligature: 'tune',
-      description: 'import { Tune } from "@epo/epods-svg-icons/lib/Icons/Tune"',
+      description: "import { Tune } from '@epo/epods-svg-icons/lib/Icons/Tune';",
     },
   },
   {
@@ -2280,7 +2273,7 @@ export const data = [
       text: 'TriangleToolbar',
       tag: (size: string, color?: string) => <TriangleToolbar color={color} fontSize={size} />,
       ligature: 'triangle_dropdown',
-      description: 'import { TriangleToolbar } from "@epo/epods-svg-icons/lib/Icons/TriangleToolbar"',
+      description: "import { TriangleToolbar } from '@epo/epods-svg-icons/lib/Icons/TriangleToolbar';",
     },
   },
   {
@@ -2289,7 +2282,7 @@ export const data = [
       text: 'TriangleDropdown',
       tag: (size: string, color?: string) => <TriangleDropdown color={color} fontSize={size} />,
       ligature: 'triangle_dropdown',
-      description: 'import { TriangleDropdown } from "@epo/epods-svg-icons/lib/Icons/TriangleDropdown"',
+      description: "import { TriangleDropdown } from '@epo/epods-svg-icons/lib/Icons/TriangleDropdown';",
     },
   },
   {
@@ -2298,7 +2291,7 @@ export const data = [
       text: 'TrendingUp',
       tag: (size: string, color?: string) => <TrendingUp color={color} fontSize={size} />,
       ligature: 'trending_up',
-      description: 'import { TrendingUp } from "@epo/epods-svg-icons/lib/Icons/TrendingUp"',
+      description: "import { TrendingUp } from '@epo/epods-svg-icons/lib/Icons/TrendingUp';",
     },
   },
   {
@@ -2307,7 +2300,7 @@ export const data = [
       text: 'TrendingFlat',
       tag: (size: string, color?: string) => <TrendingFlat color={color} fontSize={size} />,
       ligature: 'trending_flat',
-      description: 'import { TrendingFlat } from "@epo/epods-svg-icons/lib/Icons/TrendingFlat"',
+      description: "import { TrendingFlat } from '@epo/epods-svg-icons/lib/Icons/TrendingFlat';",
     },
   },
   {
@@ -2316,7 +2309,7 @@ export const data = [
       text: 'TrendingDown',
       tag: (size: string, color?: string) => <TrendingDown color={color} fontSize={size} />,
       ligature: 'trending_down',
-      description: 'import { TrendingDown } from "@epo/epods-svg-icons/lib/Icons/TrendingDown"',
+      description: "import { TrendingDown } from '@epo/epods-svg-icons/lib/Icons/TrendingDown';",
     },
   },
   {
@@ -2325,7 +2318,7 @@ export const data = [
       text: 'Translate',
       tag: (size: string, color?: string) => <Translate color={color} fontSize={size} />,
       ligature: 'translate',
-      description: 'import { Translate } from "@epo/epods-svg-icons/lib/Icons/Translate"',
+      description: "import { Translate } from '@epo/epods-svg-icons/lib/Icons/Translate';",
     },
   },
   {
@@ -2334,7 +2327,7 @@ export const data = [
       text: 'Transform',
       tag: (size: string, color?: string) => <Transform color={color} fontSize={size} />,
       ligature: 'transform',
-      description: 'import { Transform } from "@epo/epods-svg-icons/lib/Icons/Transform"',
+      description: "import { Transform } from '@epo/epods-svg-icons/lib/Icons/Transform';",
     },
   },
   {
@@ -2343,7 +2336,7 @@ export const data = [
       text: 'TransferWithinAStation',
       tag: (size: string, color?: string) => <TransferWithinAStation color={color} fontSize={size} />,
       ligature: 'transfer_within_a_station',
-      description: 'import { TransferWithinAStation } from "@epo/epods-svg-icons/lib/Icons/TransferWithinAStation"',
+      description: "import { TransferWithinAStation } from '@epo/epods-svg-icons/lib/Icons/TransferWithinAStation';",
     },
   },
   {
@@ -2352,7 +2345,7 @@ export const data = [
       text: 'Tram',
       tag: (size: string, color?: string) => <Tram color={color} fontSize={size} />,
       ligature: 'tram',
-      description: 'import { Tram } from "@epo/epods-svg-icons/lib/Icons/Tram"',
+      description: "import { Tram } from '@epo/epods-svg-icons/lib/Icons/Tram';",
     },
   },
   {
@@ -2361,7 +2354,7 @@ export const data = [
       text: 'Train',
       tag: (size: string, color?: string) => <Train color={color} fontSize={size} />,
       ligature: 'train',
-      description: 'import { Train } from "@epo/epods-svg-icons/lib/Icons/Train"',
+      description: "import { Train } from '@epo/epods-svg-icons/lib/Icons/Train';",
     },
   },
   {
@@ -2370,7 +2363,7 @@ export const data = [
       text: 'Traffic',
       tag: (size: string, color?: string) => <Traffic color={color} fontSize={size} />,
       ligature: 'traffic',
-      description: 'import { Traffic } from "@epo/epods-svg-icons/lib/Icons/Traffic"',
+      description: "import { Traffic } from '@epo/epods-svg-icons/lib/Icons/Traffic';",
     },
   },
   {
@@ -2379,7 +2372,7 @@ export const data = [
       text: 'TrackChanges',
       tag: (size: string, color?: string) => <TrackChanges color={color} fontSize={size} />,
       ligature: 'track_changes',
-      description: 'import { TrackChanges } from "@epo/epods-svg-icons/lib/Icons/TrackChanges"',
+      description: "import { TrackChanges } from '@epo/epods-svg-icons/lib/Icons/TrackChanges';",
     },
   },
   {
@@ -2388,7 +2381,7 @@ export const data = [
       text: 'Toys',
       tag: (size: string, color?: string) => <Toys color={color} fontSize={size} />,
       ligature: 'toys',
-      description: 'import { Toys } from "@epo/epods-svg-icons/lib/Icons/Toys"',
+      description: "import { Toys } from '@epo/epods-svg-icons/lib/Icons/Toys';",
     },
   },
   {
@@ -2397,7 +2390,7 @@ export const data = [
       text: 'TouchApp',
       tag: (size: string, color?: string) => <TouchApp color={color} fontSize={size} />,
       ligature: 'touch_app',
-      description: 'import { TouchApp } from "@epo/epods-svg-icons/lib/Icons/TouchApp"',
+      description: "import { TouchApp } from '@epo/epods-svg-icons/lib/Icons/TouchApp';",
     },
   },
   {
@@ -2406,7 +2399,7 @@ export const data = [
       text: 'ToolbarPositionTop',
       tag: (size: string, color?: string) => <ToolbarPositionTop color={color} fontSize={size} />,
       ligature: 'toolbar_position_top',
-      description: 'import { ToolbarPositionTop } from "@epo/epods-svg-icons/lib/Icons/ToolbarPositionTop"',
+      description: "import { ToolbarPositionTop } from '@epo/epods-svg-icons/lib/Icons/ToolbarPositionTop';",
     },
   },
   {
@@ -2415,7 +2408,7 @@ export const data = [
       text: 'ToolbarPositionRight',
       tag: (size: string, color?: string) => <ToolbarPositionRight color={color} fontSize={size} />,
       ligature: 'toolbar_position_right',
-      description: 'import { ToolbarPositionRight } from "@epo/epods-svg-icons/lib/Icons/ToolbarPositionRight"',
+      description: "import { ToolbarPositionRight } from '@epo/epods-svg-icons/lib/Icons/ToolbarPositionRight';",
     },
   },
   {
@@ -2424,7 +2417,7 @@ export const data = [
       text: 'ToolbarPositionLeft',
       tag: (size: string, color?: string) => <ToolbarPositionLeft color={color} fontSize={size} />,
       ligature: 'toolbar_position_left',
-      description: 'import { ToolbarPositionLeft } from "@epo/epods-svg-icons/lib/Icons/ToolbarPositionLeft"',
+      description: "import { ToolbarPositionLeft } from '@epo/epods-svg-icons/lib/Icons/ToolbarPositionLeft';",
     },
   },
   {
@@ -2433,7 +2426,7 @@ export const data = [
       text: 'ToolbarPositionBottom',
       tag: (size: string, color?: string) => <ToolbarPositionBottom color={color} fontSize={size} />,
       ligature: 'toolbar_position_bottom',
-      description: 'import { ToolbarPositionBottom } from "@epo/epods-svg-icons/lib/Icons/ToolbarPositionBottom"',
+      description: "import { ToolbarPositionBottom } from '@epo/epods-svg-icons/lib/Icons/ToolbarPositionBottom';",
     },
   },
   {
@@ -2442,7 +2435,7 @@ export const data = [
       text: 'Tonality',
       tag: (size: string, color?: string) => <Tonality color={color} fontSize={size} />,
       ligature: 'tonality',
-      description: 'import { Tonality } from "@epo/epods-svg-icons/lib/Icons/Tonality"',
+      description: "import { Tonality } from '@epo/epods-svg-icons/lib/Icons/Tonality';",
     },
   },
   {
@@ -2451,7 +2444,7 @@ export const data = [
       text: 'Toll',
       tag: (size: string, color?: string) => <Toll color={color} fontSize={size} />,
       ligature: 'toll',
-      description: 'import { Toll } from "@epo/epods-svg-icons/lib/Icons/Toll"',
+      description: "import { Toll } from '@epo/epods-svg-icons/lib/Icons/Toll';",
     },
   },
   {
@@ -2460,7 +2453,7 @@ export const data = [
       text: 'Today',
       tag: (size: string, color?: string) => <Today color={color} fontSize={size} />,
       ligature: 'today',
-      description: 'import { Today } from "@epo/epods-svg-icons/lib/Icons/Today"',
+      description: "import { Today } from '@epo/epods-svg-icons/lib/Icons/Today';",
     },
   },
   {
@@ -2469,7 +2462,7 @@ export const data = [
       text: 'Toc',
       tag: (size: string, color?: string) => <Toc color={color} fontSize={size} />,
       ligature: 'toc',
-      description: 'import { Toc } from "@epo/epods-svg-icons/lib/Icons/Toc"',
+      description: "import { Toc } from '@epo/epods-svg-icons/lib/Icons/Toc';",
     },
   },
   {
@@ -2478,7 +2471,7 @@ export const data = [
       text: 'Title',
       tag: (size: string, color?: string) => <Title color={color} fontSize={size} />,
       ligature: 'title',
-      description: 'import { Title } from "@epo/epods-svg-icons/lib/Icons/Title"',
+      description: "import { Title } from '@epo/epods-svg-icons/lib/Icons/Title';",
     },
   },
   {
@@ -2487,7 +2480,7 @@ export const data = [
       text: 'TimerOff',
       tag: (size: string, color?: string) => <TimerOff color={color} fontSize={size} />,
       ligature: 'timer_off',
-      description: 'import { TimerOff } from "@epo/epods-svg-icons/lib/Icons/TimerOff"',
+      description: "import { TimerOff } from '@epo/epods-svg-icons/lib/Icons/TimerOff';",
     },
   },
   {
@@ -2496,7 +2489,7 @@ export const data = [
       text: 'TimerC',
       tag: (size: string, color?: string) => <TimerC color={color} fontSize={size} />,
       ligature: 'timer_3',
-      description: 'import { TimerC } from "@epo/epods-svg-icons/lib/Icons/TimerC"',
+      description: "import { TimerC } from '@epo/epods-svg-icons/lib/Icons/TimerC';",
     },
   },
   {
@@ -2505,7 +2498,7 @@ export const data = [
       text: 'TimerAO',
       tag: (size: string, color?: string) => <TimerAO color={color} fontSize={size} />,
       ligature: 'timer_10',
-      description: 'import { TimerAO } from "@epo/epods-svg-icons/lib/Icons/TimerAO"',
+      description: "import { TimerAO } from '@epo/epods-svg-icons/lib/Icons/TimerAO';",
     },
   },
   {
@@ -2514,7 +2507,7 @@ export const data = [
       text: 'Timer',
       tag: (size: string, color?: string) => <Timer color={color} fontSize={size} />,
       ligature: 'timer',
-      description: 'import { Timer } from "@epo/epods-svg-icons/lib/Icons/Timer"',
+      description: "import { Timer } from '@epo/epods-svg-icons/lib/Icons/Timer';",
     },
   },
   {
@@ -2523,7 +2516,7 @@ export const data = [
       text: 'Timeline',
       tag: (size: string, color?: string) => <Timeline color={color} fontSize={size} />,
       ligature: 'timeline',
-      description: 'import { Timeline } from "@epo/epods-svg-icons/lib/Icons/Timeline"',
+      description: "import { Timeline } from '@epo/epods-svg-icons/lib/Icons/Timeline';",
     },
   },
   {
@@ -2532,7 +2525,7 @@ export const data = [
       text: 'Timelapse',
       tag: (size: string, color?: string) => <Timelapse color={color} fontSize={size} />,
       ligature: 'timelapse',
-      description: 'import { Timelapse } from "@epo/epods-svg-icons/lib/Icons/Timelapse"',
+      description: "import { Timelapse } from '@epo/epods-svg-icons/lib/Icons/Timelapse';",
     },
   },
   {
@@ -2541,7 +2534,7 @@ export const data = [
       text: 'TimeToLeave',
       tag: (size: string, color?: string) => <TimeToLeave color={color} fontSize={size} />,
       ligature: 'time_to_leave',
-      description: 'import { TimeToLeave } from "@epo/epods-svg-icons/lib/Icons/TimeToLeave"',
+      description: "import { TimeToLeave } from '@epo/epods-svg-icons/lib/Icons/TimeToLeave';",
     },
   },
   {
@@ -2550,7 +2543,7 @@ export const data = [
       text: 'TimeIndicatorLimit',
       tag: (size: string, color?: string) => <TimeIndicatorLimit color={color} fontSize={size} />,
       ligature: 'time_indicator_limit',
-      description: 'import { TimeIndicatorLimit } from "@epo/epods-svg-icons/lib/Icons/TimeIndicatorLimit"',
+      description: "import { TimeIndicatorLimit } from '@epo/epods-svg-icons/lib/Icons/TimeIndicatorLimit';",
     },
   },
   {
@@ -2559,7 +2552,7 @@ export const data = [
       text: 'Time',
       tag: (size: string, color?: string) => <Time color={color} fontSize={size} />,
       ligature: 'schedule',
-      description: 'import { Time } from "@epo/epods-svg-icons/lib/Icons/Time"',
+      description: "import { Time } from '@epo/epods-svg-icons/lib/Icons/Time';",
     },
   },
   {
@@ -2568,7 +2561,7 @@ export const data = [
       text: 'ThumbsUpDownOutline',
       tag: (size: string, color?: string) => <ThumbsUpDownOutline color={color} fontSize={size} />,
       ligature: 'thumbs_up_down_outline',
-      description: 'import { ThumbsUpDownOutline } from "@epo/epods-svg-icons/lib/Icons/ThumbsUpDownOutline"',
+      description: "import { ThumbsUpDownOutline } from '@epo/epods-svg-icons/lib/Icons/ThumbsUpDownOutline';",
     },
   },
   {
@@ -2577,7 +2570,7 @@ export const data = [
       text: 'ThumbsUpDown',
       tag: (size: string, color?: string) => <ThumbsUpDown color={color} fontSize={size} />,
       ligature: 'thumbs_up_down',
-      description: 'import { ThumbsUpDown } from "@epo/epods-svg-icons/lib/Icons/ThumbsUpDown"',
+      description: "import { ThumbsUpDown } from '@epo/epods-svg-icons/lib/Icons/ThumbsUpDown';",
     },
   },
   {
@@ -2586,7 +2579,7 @@ export const data = [
       text: 'ThumbnailsView',
       tag: (size: string, color?: string) => <ThumbnailsView color={color} fontSize={size} />,
       ligature: 'thumbnails_view',
-      description: 'import { ThumbnailsView } from "@epo/epods-svg-icons/lib/Icons/ThumbnailsView"',
+      description: "import { ThumbnailsView } from '@epo/epods-svg-icons/lib/Icons/ThumbnailsView';",
     },
   },
   {
@@ -2595,7 +2588,7 @@ export const data = [
       text: 'ThumbUpOutline',
       tag: (size: string, color?: string) => <ThumbUpOutline color={color} fontSize={size} />,
       ligature: 'thumb_up_outline',
-      description: 'import { ThumbUpOutline } from "@epo/epods-svg-icons/lib/Icons/ThumbUpOutline"',
+      description: "import { ThumbUpOutline } from '@epo/epods-svg-icons/lib/Icons/ThumbUpOutline';",
     },
   },
   {
@@ -2604,7 +2597,7 @@ export const data = [
       text: 'ThumbUp',
       tag: (size: string, color?: string) => <ThumbUp color={color} fontSize={size} />,
       ligature: 'thumb_up',
-      description: 'import { ThumbUp } from "@epo/epods-svg-icons/lib/Icons/ThumbUp"',
+      description: "import { ThumbUp } from '@epo/epods-svg-icons/lib/Icons/ThumbUp';",
     },
   },
   {
@@ -2613,7 +2606,7 @@ export const data = [
       text: 'ThumbDownOutline',
       tag: (size: string, color?: string) => <ThumbDownOutline color={color} fontSize={size} />,
       ligature: 'thumb_down_outline',
-      description: 'import { ThumbDownOutline } from "@epo/epods-svg-icons/lib/Icons/ThumbDownOutline"',
+      description: "import { ThumbDownOutline } from '@epo/epods-svg-icons/lib/Icons/ThumbDownOutline';",
     },
   },
   {
@@ -2622,7 +2615,7 @@ export const data = [
       text: 'ThumbDown',
       tag: (size: string, color?: string) => <ThumbDown color={color} fontSize={size} />,
       ligature: 'thumb_down',
-      description: 'import { ThumbDown } from "@epo/epods-svg-icons/lib/Icons/ThumbDown"',
+      description: "import { ThumbDown } from '@epo/epods-svg-icons/lib/Icons/ThumbDown';",
     },
   },
   {
@@ -2631,7 +2624,7 @@ export const data = [
       text: 'Theaters',
       tag: (size: string, color?: string) => <Theaters color={color} fontSize={size} />,
       ligature: 'theaters',
-      description: 'import { Theaters } from "@epo/epods-svg-icons/lib/Icons/Theaters"',
+      description: "import { Theaters } from '@epo/epods-svg-icons/lib/Icons/Theaters';",
     },
   },
   {
@@ -2640,7 +2633,7 @@ export const data = [
       text: 'Texture',
       tag: (size: string, color?: string) => <Texture color={color} fontSize={size} />,
       ligature: 'texture',
-      description: 'import { Texture } from "@epo/epods-svg-icons/lib/Icons/Texture"',
+      description: "import { Texture } from '@epo/epods-svg-icons/lib/Icons/Texture';",
     },
   },
   {
@@ -2649,7 +2642,7 @@ export const data = [
       text: 'Textsms',
       tag: (size: string, color?: string) => <Textsms color={color} fontSize={size} />,
       ligature: 'textsms',
-      description: 'import { Textsms } from "@epo/epods-svg-icons/lib/Icons/Textsms"',
+      description: "import { Textsms } from '@epo/epods-svg-icons/lib/Icons/Textsms';",
     },
   },
   {
@@ -2658,7 +2651,7 @@ export const data = [
       text: 'TextTool',
       tag: (size: string, color?: string) => <TextTool color={color} fontSize={size} />,
       ligature: 'text_tool',
-      description: 'import { TextTool } from "@epo/epods-svg-icons/lib/Icons/TextTool"',
+      description: "import { TextTool } from '@epo/epods-svg-icons/lib/Icons/TextTool';",
     },
   },
   {
@@ -2667,7 +2660,7 @@ export const data = [
       text: 'TextSnippet',
       tag: (size: string, color?: string) => <TextSnippet color={color} fontSize={size} />,
       ligature: 'text_snippet',
-      description: 'import { TextSnippet } from "@epo/epods-svg-icons/lib/Icons/TextSnippet"',
+      description: "import { TextSnippet } from '@epo/epods-svg-icons/lib/Icons/TextSnippet';",
     },
   },
   {
@@ -2676,7 +2669,7 @@ export const data = [
       text: 'TextFormat',
       tag: (size: string, color?: string) => <TextFormat color={color} fontSize={size} />,
       ligature: 'text_format',
-      description: 'import { TextFormat } from "@epo/epods-svg-icons/lib/Icons/TextFormat"',
+      description: "import { TextFormat } from '@epo/epods-svg-icons/lib/Icons/TextFormat';",
     },
   },
   {
@@ -2685,7 +2678,7 @@ export const data = [
       text: 'TextFields',
       tag: (size: string, color?: string) => <TextFields color={color} fontSize={size} />,
       ligature: 'text_fields',
-      description: 'import { TextFields } from "@epo/epods-svg-icons/lib/Icons/TextFields"',
+      description: "import { TextFields } from '@epo/epods-svg-icons/lib/Icons/TextFields';",
     },
   },
   {
@@ -2694,7 +2687,7 @@ export const data = [
       text: 'TextCategoriser',
       tag: (size: string, color?: string) => <TextCategoriser color={color} fontSize={size} />,
       ligature: 'text_categoriser',
-      description: 'import { TextCategoriser } from "@epo/epods-svg-icons/lib/Icons/TextCategoriser"',
+      description: "import { TextCategoriser } from '@epo/epods-svg-icons/lib/Icons/TextCategoriser';",
     },
   },
   {
@@ -2703,7 +2696,7 @@ export const data = [
       text: 'TextBoxPlus',
       tag: (size: string, color?: string) => <TextBoxPlus color={color} fontSize={size} />,
       ligature: 'text_box_plus',
-      description: 'import { TextBoxPlus } from "@epo/epods-svg-icons/lib/Icons/TextBoxPlus"',
+      description: "import { TextBoxPlus } from '@epo/epods-svg-icons/lib/Icons/TextBoxPlus';",
     },
   },
   {
@@ -2712,7 +2705,7 @@ export const data = [
       text: 'Text',
       tag: (size: string, color?: string) => <Text color={color} fontSize={size} />,
       ligature: 'text',
-      description: 'import { Text } from "@epo/epods-svg-icons/lib/Icons/Text"',
+      description: "import { Text } from '@epo/epods-svg-icons/lib/Icons/Text';",
     },
   },
   {
@@ -2721,7 +2714,7 @@ export const data = [
       text: 'Terrain',
       tag: (size: string, color?: string) => <Terrain color={color} fontSize={size} />,
       ligature: 'terrain',
-      description: 'import { Terrain } from "@epo/epods-svg-icons/lib/Icons/Terrain"',
+      description: "import { Terrain } from '@epo/epods-svg-icons/lib/Icons/Terrain';",
     },
   },
   {
@@ -2730,7 +2723,7 @@ export const data = [
       text: 'Terminal',
       tag: (size: string, color?: string) => <Terminal color={color} fontSize={size} />,
       ligature: 'terminal',
-      description: 'import { Terminal } from "@epo/epods-svg-icons/lib/Icons/Terminal"',
+      description: "import { Terminal } from '@epo/epods-svg-icons/lib/Icons/Terminal';",
     },
   },
   {
@@ -2739,7 +2732,7 @@ export const data = [
       text: 'TemporaryIcon',
       tag: (size: string, color?: string) => <TemporaryIcon color={color} fontSize={size} />,
       ligature: 'temporary_icon',
-      description: 'import { TemporaryIcon } from "@epo/epods-svg-icons/lib/Icons/TemporaryIcon"',
+      description: "import { TemporaryIcon } from '@epo/epods-svg-icons/lib/Icons/TemporaryIcon';",
     },
   },
   {
@@ -2748,7 +2741,7 @@ export const data = [
       text: 'TeamTasks',
       tag: (size: string, color?: string) => <TeamTasks color={color} fontSize={size} />,
       ligature: 'team_tasks',
-      description: 'import { TeamTasks } from "@epo/epods-svg-icons/lib/Icons/TeamTasks"',
+      description: "import { TeamTasks } from '@epo/epods-svg-icons/lib/Icons/TeamTasks';",
     },
   },
   {
@@ -2757,7 +2750,7 @@ export const data = [
       text: 'TeamManagerFil',
       tag: (size: string, color?: string) => <TeamManagerFil color={color} fontSize={size} />,
       ligature: 'team_manager_fill',
-      description: 'import { TeamManagerFil } from "@epo/epods-svg-icons/lib/Icons/TeamManagerFil"',
+      description: "import { TeamManagerFil } from '@epo/epods-svg-icons/lib/Icons/TeamManagerFil';",
     },
   },
   {
@@ -2766,7 +2759,7 @@ export const data = [
       text: 'TeamManager',
       tag: (size: string, color?: string) => <TeamManager color={color} fontSize={size} />,
       ligature: 'team_manager',
-      description: 'import { TeamManager } from "@epo/epods-svg-icons/lib/Icons/TeamManager"',
+      description: "import { TeamManager } from '@epo/epods-svg-icons/lib/Icons/TeamManager';",
     },
   },
   {
@@ -2775,7 +2768,7 @@ export const data = [
       text: 'TeamGroupFilled',
       tag: (size: string, color?: string) => <TeamGroupFilled color={color} fontSize={size} />,
       ligature: 'group_filled',
-      description: 'import { TeamGroupFilled } from "@epo/epods-svg-icons/lib/Icons/TeamGroupFilled"',
+      description: "import { TeamGroupFilled } from '@epo/epods-svg-icons/lib/Icons/TeamGroupFilled';",
     },
   },
   {
@@ -2784,7 +2777,7 @@ export const data = [
       text: 'TeamGroup',
       tag: (size: string, color?: string) => <TeamGroup color={color} fontSize={size} />,
       ligature: 'group_outline',
-      description: 'import { TeamGroup } from "@epo/epods-svg-icons/lib/Icons/TeamGroup"',
+      description: "import { TeamGroup } from '@epo/epods-svg-icons/lib/Icons/TeamGroup';",
     },
   },
   {
@@ -2793,7 +2786,7 @@ export const data = [
       text: 'TaskUntilDate',
       tag: (size: string, color?: string) => <TaskUntilDate color={color} fontSize={size} />,
       ligature: 'task_until_date',
-      description: 'import { TaskUntilDate } from "@epo/epods-svg-icons/lib/Icons/TaskUntilDate"',
+      description: "import { TaskUntilDate } from '@epo/epods-svg-icons/lib/Icons/TaskUntilDate';",
     },
   },
   {
@@ -2802,7 +2795,7 @@ export const data = [
       text: 'TaskManagementLogo',
       tag: (size: string, color?: string) => <TaskManagementLogo color={color} fontSize={size} />,
       ligature: 'task_management_logo',
-      description: 'import { TaskManagementLogo } from "@epo/epods-svg-icons/lib/Icons/TaskManagementLogo"',
+      description: "import { TaskManagementLogo } from '@epo/epods-svg-icons/lib/Icons/TaskManagementLogo';",
     },
   },
   {
@@ -2811,7 +2804,7 @@ export const data = [
       text: 'TaskManagement',
       tag: (size: string, color?: string) => <TaskManagement color={color} fontSize={size} />,
       ligature: 'task_management_logo',
-      description: 'import { TaskManagement } from "@epo/epods-svg-icons/lib/Icons/TaskManagement"',
+      description: "import { TaskManagement } from '@epo/epods-svg-icons/lib/Icons/TaskManagement';",
     },
   },
   {
@@ -2820,7 +2813,7 @@ export const data = [
       text: 'TapAndPlay',
       tag: (size: string, color?: string) => <TapAndPlay color={color} fontSize={size} />,
       ligature: 'tap_and_play',
-      description: 'import { TapAndPlay } from "@epo/epods-svg-icons/lib/Icons/TapAndPlay"',
+      description: "import { TapAndPlay } from '@epo/epods-svg-icons/lib/Icons/TapAndPlay';",
     },
   },
   {
@@ -2829,7 +2822,7 @@ export const data = [
       text: 'TagOultine',
       tag: (size: string, color?: string) => <TagOultine color={color} fontSize={size} />,
       ligature: 'tag_oultine',
-      description: 'import { TagOultine } from "@epo/epods-svg-icons/lib/Icons/TagOultine"',
+      description: "import { TagOultine } from '@epo/epods-svg-icons/lib/Icons/TagOultine';",
     },
   },
   {
@@ -2838,7 +2831,7 @@ export const data = [
       text: 'TagFaces',
       tag: (size: string, color?: string) => <TagFaces color={color} fontSize={size} />,
       ligature: 'tag_faces',
-      description: 'import { TagFaces } from "@epo/epods-svg-icons/lib/Icons/TagFaces"',
+      description: "import { TagFaces } from '@epo/epods-svg-icons/lib/Icons/TagFaces';",
     },
   },
   {
@@ -2847,7 +2840,7 @@ export const data = [
       text: 'Tag',
       tag: (size: string, color?: string) => <Tag color={color} fontSize={size} />,
       ligature: 'tag',
-      description: 'import { Tag } from "@epo/epods-svg-icons/lib/Icons/Tag"',
+      description: "import { Tag } from '@epo/epods-svg-icons/lib/Icons/Tag';",
     },
   },
   {
@@ -2856,7 +2849,7 @@ export const data = [
       text: 'TabletMac',
       tag: (size: string, color?: string) => <TabletMac color={color} fontSize={size} />,
       ligature: 'tablet_mac',
-      description: 'import { TabletMac } from "@epo/epods-svg-icons/lib/Icons/TabletMac"',
+      description: "import { TabletMac } from '@epo/epods-svg-icons/lib/Icons/TabletMac';",
     },
   },
   {
@@ -2865,7 +2858,7 @@ export const data = [
       text: 'TabletAndroid',
       tag: (size: string, color?: string) => <TabletAndroid color={color} fontSize={size} />,
       ligature: 'tablet_android',
-      description: 'import { TabletAndroid } from "@epo/epods-svg-icons/lib/Icons/TabletAndroid"',
+      description: "import { TabletAndroid } from '@epo/epods-svg-icons/lib/Icons/TabletAndroid';",
     },
   },
   {
@@ -2874,7 +2867,7 @@ export const data = [
       text: 'Tablet',
       tag: (size: string, color?: string) => <Tablet color={color} fontSize={size} />,
       ligature: 'tablet',
-      description: 'import { Tablet } from "@epo/epods-svg-icons/lib/Icons/Tablet"',
+      description: "import { Tablet } from '@epo/epods-svg-icons/lib/Icons/Tablet';",
     },
   },
   {
@@ -2883,7 +2876,7 @@ export const data = [
       text: 'Table',
       tag: (size: string, color?: string) => <Table color={color} fontSize={size} />,
       ligature: 'table',
-      description: 'import { Table } from "@epo/epods-svg-icons/lib/Icons/Table"',
+      description: "import { Table } from '@epo/epods-svg-icons/lib/Icons/Table';",
     },
   },
   {
@@ -2892,7 +2885,7 @@ export const data = [
       text: 'TabUnselected',
       tag: (size: string, color?: string) => <TabUnselected color={color} fontSize={size} />,
       ligature: 'tab_unselected',
-      description: 'import { TabUnselected } from "@epo/epods-svg-icons/lib/Icons/TabUnselected"',
+      description: "import { TabUnselected } from '@epo/epods-svg-icons/lib/Icons/TabUnselected';",
     },
   },
   {
@@ -2901,7 +2894,7 @@ export const data = [
       text: 'Tab',
       tag: (size: string, color?: string) => <Tab color={color} fontSize={size} />,
       ligature: 'tab',
-      description: 'import { Tab } from "@epo/epods-svg-icons/lib/Icons/Tab"',
+      description: "import { Tab } from '@epo/epods-svg-icons/lib/Icons/Tab';",
     },
   },
   {
@@ -2910,7 +2903,7 @@ export const data = [
       text: 'SystemUpdateAlt',
       tag: (size: string, color?: string) => <SystemUpdateAlt color={color} fontSize={size} />,
       ligature: 'system_update_alt',
-      description: 'import { SystemUpdateAlt } from "@epo/epods-svg-icons/lib/Icons/SystemUpdateAlt"',
+      description: "import { SystemUpdateAlt } from '@epo/epods-svg-icons/lib/Icons/SystemUpdateAlt';",
     },
   },
   {
@@ -2919,7 +2912,7 @@ export const data = [
       text: 'SystemUpdate',
       tag: (size: string, color?: string) => <SystemUpdate color={color} fontSize={size} />,
       ligature: 'system_update',
-      description: 'import { SystemUpdate } from "@epo/epods-svg-icons/lib/Icons/SystemUpdate"',
+      description: "import { SystemUpdate } from '@epo/epods-svg-icons/lib/Icons/SystemUpdate';",
     },
   },
   {
@@ -2928,7 +2921,7 @@ export const data = [
       text: 'SyncProblem',
       tag: (size: string, color?: string) => <SyncProblem color={color} fontSize={size} />,
       ligature: 'sync_problem',
-      description: 'import { SyncProblem } from "@epo/epods-svg-icons/lib/Icons/SyncProblem"',
+      description: "import { SyncProblem } from '@epo/epods-svg-icons/lib/Icons/SyncProblem';",
     },
   },
   {
@@ -2937,7 +2930,7 @@ export const data = [
       text: 'SyncDisabled',
       tag: (size: string, color?: string) => <SyncDisabled color={color} fontSize={size} />,
       ligature: 'sync_disabled',
-      description: 'import { SyncDisabled } from "@epo/epods-svg-icons/lib/Icons/SyncDisabled"',
+      description: "import { SyncDisabled } from '@epo/epods-svg-icons/lib/Icons/SyncDisabled';",
     },
   },
   {
@@ -2946,7 +2939,7 @@ export const data = [
       text: 'Sync',
       tag: (size: string, color?: string) => <Sync color={color} fontSize={size} />,
       ligature: 'sync',
-      description: 'import { Sync } from "@epo/epods-svg-icons/lib/Icons/Sync"',
+      description: "import { Sync } from '@epo/epods-svg-icons/lib/Icons/Sync';",
     },
   },
   {
@@ -2955,7 +2948,7 @@ export const data = [
       text: 'SwitchVideo',
       tag: (size: string, color?: string) => <SwitchVideo color={color} fontSize={size} />,
       ligature: 'switch_video',
-      description: 'import { SwitchVideo } from "@epo/epods-svg-icons/lib/Icons/SwitchVideo"',
+      description: "import { SwitchVideo } from '@epo/epods-svg-icons/lib/Icons/SwitchVideo';",
     },
   },
   {
@@ -2964,7 +2957,7 @@ export const data = [
       text: 'SwitchCamera',
       tag: (size: string, color?: string) => <SwitchCamera color={color} fontSize={size} />,
       ligature: 'switch_camera',
-      description: 'import { SwitchCamera } from "@epo/epods-svg-icons/lib/Icons/SwitchCamera"',
+      description: "import { SwitchCamera } from '@epo/epods-svg-icons/lib/Icons/SwitchCamera';",
     },
   },
   {
@@ -2973,7 +2966,7 @@ export const data = [
       text: 'SwitchAccount',
       tag: (size: string, color?: string) => <SwitchAccount color={color} fontSize={size} />,
       ligature: 'switch_account',
-      description: 'import { SwitchAccount } from "@epo/epods-svg-icons/lib/Icons/SwitchAccount"',
+      description: "import { SwitchAccount } from '@epo/epods-svg-icons/lib/Icons/SwitchAccount';",
     },
   },
   {
@@ -2982,7 +2975,7 @@ export const data = [
       text: 'SwitchAccessShortcuts',
       tag: (size: string, color?: string) => <SwitchAccessShortcuts color={color} fontSize={size} />,
       ligature: 'switch_access_shortcuts',
-      description: 'import { SwitchAccessShortcuts } from "@epo/epods-svg-icons/lib/Icons/SwitchAccessShortcuts"',
+      description: "import { SwitchAccessShortcuts } from '@epo/epods-svg-icons/lib/Icons/SwitchAccessShortcuts';",
     },
   },
   {
@@ -2991,7 +2984,7 @@ export const data = [
       text: 'SwapVerticalCircle',
       tag: (size: string, color?: string) => <SwapVerticalCircle color={color} fontSize={size} />,
       ligature: 'swap_vertical_circle',
-      description: 'import { SwapVerticalCircle } from "@epo/epods-svg-icons/lib/Icons/SwapVerticalCircle"',
+      description: "import { SwapVerticalCircle } from '@epo/epods-svg-icons/lib/Icons/SwapVerticalCircle';",
     },
   },
   {
@@ -3000,7 +2993,7 @@ export const data = [
       text: 'SwapVert',
       tag: (size: string, color?: string) => <SwapVert color={color} fontSize={size} />,
       ligature: 'swap_vert',
-      description: 'import { SwapVert } from "@epo/epods-svg-icons/lib/Icons/SwapVert"',
+      description: "import { SwapVert } from '@epo/epods-svg-icons/lib/Icons/SwapVert';",
     },
   },
   {
@@ -3009,7 +3002,7 @@ export const data = [
       text: 'SwapHoriz',
       tag: (size: string, color?: string) => <SwapHoriz color={color} fontSize={size} />,
       ligature: 'swap_horiz',
-      description: 'import { SwapHoriz } from "@epo/epods-svg-icons/lib/Icons/SwapHoriz"',
+      description: "import { SwapHoriz } from '@epo/epods-svg-icons/lib/Icons/SwapHoriz';",
     },
   },
   {
@@ -3018,7 +3011,7 @@ export const data = [
       text: 'SwapCalls',
       tag: (size: string, color?: string) => <SwapCalls color={color} fontSize={size} />,
       ligature: 'swap_calls',
-      description: 'import { SwapCalls } from "@epo/epods-svg-icons/lib/Icons/SwapCalls"',
+      description: "import { SwapCalls } from '@epo/epods-svg-icons/lib/Icons/SwapCalls';",
     },
   },
   {
@@ -3027,7 +3020,7 @@ export const data = [
       text: 'SurroundSound',
       tag: (size: string, color?: string) => <SurroundSound color={color} fontSize={size} />,
       ligature: 'surround_sound',
-      description: 'import { SurroundSound } from "@epo/epods-svg-icons/lib/Icons/SurroundSound"',
+      description: "import { SurroundSound } from '@epo/epods-svg-icons/lib/Icons/SurroundSound';",
     },
   },
   {
@@ -3036,7 +3029,7 @@ export const data = [
       text: 'SupportAgent',
       tag: (size: string, color?: string) => <SupportAgent color={color} fontSize={size} />,
       ligature: 'support_agent',
-      description: 'import { SupportAgent } from "@epo/epods-svg-icons/lib/Icons/SupportAgent"',
+      description: "import { SupportAgent } from '@epo/epods-svg-icons/lib/Icons/SupportAgent';",
     },
   },
   {
@@ -3045,7 +3038,7 @@ export const data = [
       text: 'SupervisorAccount',
       tag: (size: string, color?: string) => <SupervisorAccount color={color} fontSize={size} />,
       ligature: 'supervisor_account',
-      description: 'import { SupervisorAccount } from "@epo/epods-svg-icons/lib/Icons/SupervisorAccount"',
+      description: "import { SupervisorAccount } from '@epo/epods-svg-icons/lib/Icons/SupervisorAccount';",
     },
   },
   {
@@ -3054,7 +3047,7 @@ export const data = [
       text: 'SupervisedUserCircle',
       tag: (size: string, color?: string) => <SupervisedUserCircle color={color} fontSize={size} />,
       ligature: 'supervised_user_circle',
-      description: 'import { SupervisedUserCircle } from "@epo/epods-svg-icons/lib/Icons/SupervisedUserCircle"',
+      description: "import { SupervisedUserCircle } from '@epo/epods-svg-icons/lib/Icons/SupervisedUserCircle';",
     },
   },
   {
@@ -3063,7 +3056,7 @@ export const data = [
       text: 'Superscipt',
       tag: (size: string, color?: string) => <Superscipt color={color} fontSize={size} />,
       ligature: 'superscipt',
-      description: 'import { Superscipt } from "@epo/epods-svg-icons/lib/Icons/Superscipt"',
+      description: "import { Superscipt } from '@epo/epods-svg-icons/lib/Icons/Superscipt';",
     },
   },
   {
@@ -3072,7 +3065,7 @@ export const data = [
       text: 'Subway',
       tag: (size: string, color?: string) => <Subway color={color} fontSize={size} />,
       ligature: 'subway',
-      description: 'import { Subway } from "@epo/epods-svg-icons/lib/Icons/Subway"',
+      description: "import { Subway } from '@epo/epods-svg-icons/lib/Icons/Subway';",
     },
   },
   {
@@ -3081,7 +3074,7 @@ export const data = [
       text: 'Subtitles',
       tag: (size: string, color?: string) => <Subtitles color={color} fontSize={size} />,
       ligature: 'subtitles',
-      description: 'import { Subtitles } from "@epo/epods-svg-icons/lib/Icons/Subtitles"',
+      description: "import { Subtitles } from '@epo/epods-svg-icons/lib/Icons/Subtitles';",
     },
   },
   {
@@ -3090,7 +3083,7 @@ export const data = [
       text: 'Subscriptions',
       tag: (size: string, color?: string) => <Subscriptions color={color} fontSize={size} />,
       ligature: 'subscriptions',
-      description: 'import { Subscriptions } from "@epo/epods-svg-icons/lib/Icons/Subscriptions"',
+      description: "import { Subscriptions } from '@epo/epods-svg-icons/lib/Icons/Subscriptions';",
     },
   },
   {
@@ -3099,7 +3092,7 @@ export const data = [
       text: 'Subscript',
       tag: (size: string, color?: string) => <Subscript color={color} fontSize={size} />,
       ligature: 'subscript',
-      description: 'import { Subscript } from "@epo/epods-svg-icons/lib/Icons/Subscript"',
+      description: "import { Subscript } from '@epo/epods-svg-icons/lib/Icons/Subscript';",
     },
   },
   {
@@ -3108,7 +3101,7 @@ export const data = [
       text: 'SubscribedLibrary',
       tag: (size: string, color?: string) => <SubscribedLibrary color={color} fontSize={size} />,
       ligature: 'subscribed_library',
-      description: 'import { SubscribedLibrary } from "@epo/epods-svg-icons/lib/Icons/SubscribedLibrary"',
+      description: "import { SubscribedLibrary } from '@epo/epods-svg-icons/lib/Icons/SubscribedLibrary';",
     },
   },
   {
@@ -3117,7 +3110,7 @@ export const data = [
       text: 'Subject',
       tag: (size: string, color?: string) => <Subject color={color} fontSize={size} />,
       ligature: 'subject',
-      description: 'import { Subject } from "@epo/epods-svg-icons/lib/Icons/Subject"',
+      description: "import { Subject } from '@epo/epods-svg-icons/lib/Icons/Subject';",
     },
   },
   {
@@ -3126,7 +3119,7 @@ export const data = [
       text: 'SubdirectoryArrowRight',
       tag: (size: string, color?: string) => <SubdirectoryArrowRight color={color} fontSize={size} />,
       ligature: 'subdirectory_arrow_right',
-      description: 'import { SubdirectoryArrowRight } from "@epo/epods-svg-icons/lib/Icons/SubdirectoryArrowRight"',
+      description: "import { SubdirectoryArrowRight } from '@epo/epods-svg-icons/lib/Icons/SubdirectoryArrowRight';",
     },
   },
   {
@@ -3135,7 +3128,7 @@ export const data = [
       text: 'SubdirectoryArrowLeft',
       tag: (size: string, color?: string) => <SubdirectoryArrowLeft color={color} fontSize={size} />,
       ligature: 'subdirectory_arrow_left',
-      description: 'import { SubdirectoryArrowLeft } from "@epo/epods-svg-icons/lib/Icons/SubdirectoryArrowLeft"',
+      description: "import { SubdirectoryArrowLeft } from '@epo/epods-svg-icons/lib/Icons/SubdirectoryArrowLeft';",
     },
   },
   {
@@ -3144,7 +3137,7 @@ export const data = [
       text: 'Style',
       tag: (size: string, color?: string) => <Style color={color} fontSize={size} />,
       ligature: 'style',
-      description: 'import { Style } from "@epo/epods-svg-icons/lib/Icons/Style"',
+      description: "import { Style } from '@epo/epods-svg-icons/lib/Icons/Style';",
     },
   },
   {
@@ -3153,7 +3146,7 @@ export const data = [
       text: 'StrikethroughS',
       tag: (size: string, color?: string) => <StrikethroughS color={color} fontSize={size} />,
       ligature: 'strikethrough_s',
-      description: 'import { StrikethroughS } from "@epo/epods-svg-icons/lib/Icons/StrikethroughS"',
+      description: "import { StrikethroughS } from '@epo/epods-svg-icons/lib/Icons/StrikethroughS';",
     },
   },
   {
@@ -3162,7 +3155,7 @@ export const data = [
       text: 'Streetview',
       tag: (size: string, color?: string) => <Streetview color={color} fontSize={size} />,
       ligature: 'streetview',
-      description: 'import { Streetview } from "@epo/epods-svg-icons/lib/Icons/Streetview"',
+      description: "import { Streetview } from '@epo/epods-svg-icons/lib/Icons/Streetview';",
     },
   },
   {
@@ -3171,7 +3164,7 @@ export const data = [
       text: 'Straighten',
       tag: (size: string, color?: string) => <Straighten color={color} fontSize={size} />,
       ligature: 'straighten',
-      description: 'import { Straighten } from "@epo/epods-svg-icons/lib/Icons/Straighten"',
+      description: "import { Straighten } from '@epo/epods-svg-icons/lib/Icons/Straighten';",
     },
   },
   {
@@ -3180,7 +3173,7 @@ export const data = [
       text: 'StoreMallDirectory',
       tag: (size: string, color?: string) => <StoreMallDirectory color={color} fontSize={size} />,
       ligature: 'store_mall_directory',
-      description: 'import { StoreMallDirectory } from "@epo/epods-svg-icons/lib/Icons/StoreMallDirectory"',
+      description: "import { StoreMallDirectory } from '@epo/epods-svg-icons/lib/Icons/StoreMallDirectory';",
     },
   },
   {
@@ -3189,7 +3182,7 @@ export const data = [
       text: 'Store',
       tag: (size: string, color?: string) => <Store color={color} fontSize={size} />,
       ligature: 'store_mall_directory',
-      description: 'import { Store } from "@epo/epods-svg-icons/lib/Icons/Store"',
+      description: "import { Store } from '@epo/epods-svg-icons/lib/Icons/Store';",
     },
   },
   {
@@ -3198,7 +3191,7 @@ export const data = [
       text: 'Storage',
       tag: (size: string, color?: string) => <Storage color={color} fontSize={size} />,
       ligature: 'storage',
-      description: 'import { Storage } from "@epo/epods-svg-icons/lib/Icons/Storage"',
+      description: "import { Storage } from '@epo/epods-svg-icons/lib/Icons/Storage';",
     },
   },
   {
@@ -3207,7 +3200,7 @@ export const data = [
       text: 'StopScreenShare',
       tag: (size: string, color?: string) => <StopScreenShare color={color} fontSize={size} />,
       ligature: 'stop_screen_share',
-      description: 'import { StopScreenShare } from "@epo/epods-svg-icons/lib/Icons/StopScreenShare"',
+      description: "import { StopScreenShare } from '@epo/epods-svg-icons/lib/Icons/StopScreenShare';",
     },
   },
   {
@@ -3216,7 +3209,7 @@ export const data = [
       text: 'StopCercle',
       tag: (size: string, color?: string) => <StopCercle color={color} fontSize={size} />,
       ligature: 'stop_cercle',
-      description: 'import { StopCercle } from "@epo/epods-svg-icons/lib/Icons/StopCercle"',
+      description: "import { StopCercle } from '@epo/epods-svg-icons/lib/Icons/StopCercle';",
     },
   },
   {
@@ -3225,7 +3218,7 @@ export const data = [
       text: 'Stop',
       tag: (size: string, color?: string) => <Stop color={color} fontSize={size} />,
       ligature: 'stop',
-      description: 'import { Stop } from "@epo/epods-svg-icons/lib/Icons/Stop"',
+      description: "import { Stop } from '@epo/epods-svg-icons/lib/Icons/Stop';",
     },
   },
   {
@@ -3234,7 +3227,7 @@ export const data = [
       text: 'StickyNote',
       tag: (size: string, color?: string) => <StickyNote color={color} fontSize={size} />,
       ligature: 'sticky_note',
-      description: 'import { StickyNote } from "@epo/epods-svg-icons/lib/Icons/StickyNote"',
+      description: "import { StickyNote } from '@epo/epods-svg-icons/lib/Icons/StickyNote';",
     },
   },
   {
@@ -3243,7 +3236,7 @@ export const data = [
       text: 'StayPrimaryPortrait',
       tag: (size: string, color?: string) => <StayPrimaryPortrait color={color} fontSize={size} />,
       ligature: 'stay_primary_portrait',
-      description: 'import { StayPrimaryPortrait } from "@epo/epods-svg-icons/lib/Icons/StayPrimaryPortrait"',
+      description: "import { StayPrimaryPortrait } from '@epo/epods-svg-icons/lib/Icons/StayPrimaryPortrait';",
     },
   },
   {
@@ -3252,7 +3245,7 @@ export const data = [
       text: 'StayPrimaryLandscape',
       tag: (size: string, color?: string) => <StayPrimaryLandscape color={color} fontSize={size} />,
       ligature: 'stay_primary_landscape',
-      description: 'import { StayPrimaryLandscape } from "@epo/epods-svg-icons/lib/Icons/StayPrimaryLandscape"',
+      description: "import { StayPrimaryLandscape } from '@epo/epods-svg-icons/lib/Icons/StayPrimaryLandscape';",
     },
   },
   {
@@ -3261,7 +3254,7 @@ export const data = [
       text: 'StayCurrentPortrait',
       tag: (size: string, color?: string) => <StayCurrentPortrait color={color} fontSize={size} />,
       ligature: 'stay_primary_portrait',
-      description: 'import { StayCurrentPortrait } from "@epo/epods-svg-icons/lib/Icons/StayCurrentPortrait"',
+      description: "import { StayCurrentPortrait } from '@epo/epods-svg-icons/lib/Icons/StayCurrentPortrait';",
     },
   },
   {
@@ -3270,7 +3263,7 @@ export const data = [
       text: 'StayCurrentLandscape',
       tag: (size: string, color?: string) => <StayCurrentLandscape color={color} fontSize={size} />,
       ligature: 'stay_primary_landscape',
-      description: 'import { StayCurrentLandscape } from "@epo/epods-svg-icons/lib/Icons/StayCurrentLandscape"',
+      description: "import { StayCurrentLandscape } from '@epo/epods-svg-icons/lib/Icons/StayCurrentLandscape';",
     },
   },
   {
@@ -3279,7 +3272,7 @@ export const data = [
       text: 'Stars',
       tag: (size: string, color?: string) => <Stars color={color} fontSize={size} />,
       ligature: 'stars',
-      description: 'import { Stars } from "@epo/epods-svg-icons/lib/Icons/Stars"',
+      description: "import { Stars } from '@epo/epods-svg-icons/lib/Icons/Stars';",
     },
   },
   {
@@ -3288,7 +3281,7 @@ export const data = [
       text: 'StarHalf',
       tag: (size: string, color?: string) => <StarHalf color={color} fontSize={size} />,
       ligature: 'star_half',
-      description: 'import { StarHalf } from "@epo/epods-svg-icons/lib/Icons/StarHalf"',
+      description: "import { StarHalf } from '@epo/epods-svg-icons/lib/Icons/StarHalf';",
     },
   },
   {
@@ -3297,7 +3290,7 @@ export const data = [
       text: 'StarBorder',
       tag: (size: string, color?: string) => <StarBorder color={color} fontSize={size} />,
       ligature: 'star_outline',
-      description: 'import { StarBorder } from "@epo/epods-svg-icons/lib/Icons/StarBorder"',
+      description: "import { StarBorder } from '@epo/epods-svg-icons/lib/Icons/StarBorder';",
     },
   },
   {
@@ -3306,7 +3299,7 @@ export const data = [
       text: 'Star',
       tag: (size: string, color?: string) => <Star color={color} fontSize={size} />,
       ligature: 'star',
-      description: 'import { Star } from "@epo/epods-svg-icons/lib/Icons/Star"',
+      description: "import { Star } from '@epo/epods-svg-icons/lib/Icons/Star';",
     },
   },
   {
@@ -3315,7 +3308,7 @@ export const data = [
       text: 'StandardClauses',
       tag: (size: string, color?: string) => <StandardClauses color={color} fontSize={size} />,
       ligature: 'standard_clauses1',
-      description: 'import { StandardClauses } from "@epo/epods-svg-icons/lib/Icons/StandardClauses"',
+      description: "import { StandardClauses } from '@epo/epods-svg-icons/lib/Icons/StandardClauses';",
     },
   },
   {
@@ -3324,7 +3317,7 @@ export const data = [
       text: 'StackedNoti',
       tag: (size: string, color?: string) => <StackedNoti color={color} fontSize={size} />,
       ligature: 'stacked_noti',
-      description: 'import { StackedNoti } from "@epo/epods-svg-icons/lib/Icons/StackedNoti"',
+      description: "import { StackedNoti } from '@epo/epods-svg-icons/lib/Icons/StackedNoti';",
     },
   },
   {
@@ -3334,7 +3327,7 @@ export const data = [
       tag: (size: string, color?: string) => <StackedBarChartHorizontal color={color} fontSize={size} />,
       ligature: 'stacked_bar_chart_horizontal',
       description:
-        'import { StackedBarChartHorizontal } from "@epo/epods-svg-icons/lib/Icons/StackedBarChartHorizontal"',
+        "import { StackedBarChartHorizontal } from '@epo/epods-svg-icons/lib/Icons/StackedBarChartHorizontal';",
     },
   },
   {
@@ -3343,7 +3336,7 @@ export const data = [
       text: 'SportsBasketball',
       tag: (size: string, color?: string) => <SportsBasketball color={color} fontSize={size} />,
       ligature: 'sports_basketball',
-      description: 'import { SportsBasketball } from "@epo/epods-svg-icons/lib/Icons/SportsBasketball"',
+      description: "import { SportsBasketball } from '@epo/epods-svg-icons/lib/Icons/SportsBasketball';",
     },
   },
   {
@@ -3352,7 +3345,7 @@ export const data = [
       text: 'Spellcheck',
       tag: (size: string, color?: string) => <Spellcheck color={color} fontSize={size} />,
       ligature: 'spellcheck',
-      description: 'import { Spellcheck } from "@epo/epods-svg-icons/lib/Icons/Spellcheck"',
+      description: "import { Spellcheck } from '@epo/epods-svg-icons/lib/Icons/Spellcheck';",
     },
   },
   {
@@ -3361,7 +3354,7 @@ export const data = [
       text: 'Speed',
       tag: (size: string, color?: string) => <Speed color={color} fontSize={size} />,
       ligature: 'speed',
-      description: 'import { Speed } from "@epo/epods-svg-icons/lib/Icons/Speed"',
+      description: "import { Speed } from '@epo/epods-svg-icons/lib/Icons/Speed';",
     },
   },
   {
@@ -3370,7 +3363,7 @@ export const data = [
       text: 'SpecialCharacters',
       tag: (size: string, color?: string) => <SpecialCharacters color={color} fontSize={size} />,
       ligature: 'special_characters',
-      description: 'import { SpecialCharacters } from "@epo/epods-svg-icons/lib/Icons/SpecialCharacters"',
+      description: "import { SpecialCharacters } from '@epo/epods-svg-icons/lib/Icons/SpecialCharacters';",
     },
   },
   {
@@ -3379,7 +3372,7 @@ export const data = [
       text: 'SpeakerPhone',
       tag: (size: string, color?: string) => <SpeakerPhone color={color} fontSize={size} />,
       ligature: 'speaker_phone',
-      description: 'import { SpeakerPhone } from "@epo/epods-svg-icons/lib/Icons/SpeakerPhone"',
+      description: "import { SpeakerPhone } from '@epo/epods-svg-icons/lib/Icons/SpeakerPhone';",
     },
   },
   {
@@ -3388,7 +3381,7 @@ export const data = [
       text: 'SpeakerNotesOff',
       tag: (size: string, color?: string) => <SpeakerNotesOff color={color} fontSize={size} />,
       ligature: 'speaker_notes_off',
-      description: 'import { SpeakerNotesOff } from "@epo/epods-svg-icons/lib/Icons/SpeakerNotesOff"',
+      description: "import { SpeakerNotesOff } from '@epo/epods-svg-icons/lib/Icons/SpeakerNotesOff';",
     },
   },
   {
@@ -3397,7 +3390,7 @@ export const data = [
       text: 'SpeakerNotes',
       tag: (size: string, color?: string) => <SpeakerNotes color={color} fontSize={size} />,
       ligature: 'speaker_notes',
-      description: 'import { SpeakerNotes } from "@epo/epods-svg-icons/lib/Icons/SpeakerNotes"',
+      description: "import { SpeakerNotes } from '@epo/epods-svg-icons/lib/Icons/SpeakerNotes';",
     },
   },
   {
@@ -3406,7 +3399,7 @@ export const data = [
       text: 'SpeakerGroup',
       tag: (size: string, color?: string) => <SpeakerGroup color={color} fontSize={size} />,
       ligature: 'speaker_group',
-      description: 'import { SpeakerGroup } from "@epo/epods-svg-icons/lib/Icons/SpeakerGroup"',
+      description: "import { SpeakerGroup } from '@epo/epods-svg-icons/lib/Icons/SpeakerGroup';",
     },
   },
   {
@@ -3415,7 +3408,7 @@ export const data = [
       text: 'Speaker',
       tag: (size: string, color?: string) => <Speaker color={color} fontSize={size} />,
       ligature: 'speaker',
-      description: 'import { Speaker } from "@epo/epods-svg-icons/lib/Icons/Speaker"',
+      description: "import { Speaker } from '@epo/epods-svg-icons/lib/Icons/Speaker';",
     },
   },
   {
@@ -3424,7 +3417,7 @@ export const data = [
       text: 'SpaceBar',
       tag: (size: string, color?: string) => <SpaceBar color={color} fontSize={size} />,
       ligature: 'space_bar',
-      description: 'import { SpaceBar } from "@epo/epods-svg-icons/lib/Icons/SpaceBar"',
+      description: "import { SpaceBar } from '@epo/epods-svg-icons/lib/Icons/SpaceBar';",
     },
   },
   {
@@ -3433,7 +3426,7 @@ export const data = [
       text: 'Spa',
       tag: (size: string, color?: string) => <Spa color={color} fontSize={size} />,
       ligature: 'spa',
-      description: 'import { Spa } from "@epo/epods-svg-icons/lib/Icons/Spa"',
+      description: "import { Spa } from '@epo/epods-svg-icons/lib/Icons/Spa';",
     },
   },
   {
@@ -3442,7 +3435,7 @@ export const data = [
       text: 'Source',
       tag: (size: string, color?: string) => <Source color={color} fontSize={size} />,
       ligature: 'source',
-      description: 'import { Source } from "@epo/epods-svg-icons/lib/Icons/Source"',
+      description: "import { Source } from '@epo/epods-svg-icons/lib/Icons/Source';",
     },
   },
   {
@@ -3451,7 +3444,7 @@ export const data = [
       text: 'SortingNone',
       tag: (size: string, color?: string) => <SortingNone color={color} fontSize={size} />,
       ligature: 'sorting_none',
-      description: 'import { SortingNone } from "@epo/epods-svg-icons/lib/Icons/SortingNone"',
+      description: "import { SortingNone } from '@epo/epods-svg-icons/lib/Icons/SortingNone';",
     },
   },
   {
@@ -3460,7 +3453,7 @@ export const data = [
       text: 'SortDown',
       tag: (size: string, color?: string) => <SortDown color={color} fontSize={size} />,
       ligature: 'sort_down',
-      description: 'import { SortDown } from "@epo/epods-svg-icons/lib/Icons/SortDown"',
+      description: "import { SortDown } from '@epo/epods-svg-icons/lib/Icons/SortDown';",
     },
   },
   {
@@ -3469,7 +3462,7 @@ export const data = [
       text: 'SortByAlpha',
       tag: (size: string, color?: string) => <SortByAlpha color={color} fontSize={size} />,
       ligature: 'sort_by_alpha',
-      description: 'import { SortByAlpha } from "@epo/epods-svg-icons/lib/Icons/SortByAlpha"',
+      description: "import { SortByAlpha } from '@epo/epods-svg-icons/lib/Icons/SortByAlpha';",
     },
   },
   {
@@ -3478,7 +3471,7 @@ export const data = [
       text: 'Sort',
       tag: (size: string, color?: string) => <Sort color={color} fontSize={size} />,
       ligature: 'sort, sort_up',
-      description: 'import { Sort } from "@epo/epods-svg-icons/lib/Icons/Sort"',
+      description: "import { Sort } from '@epo/epods-svg-icons/lib/Icons/Sort';",
     },
   },
   {
@@ -3487,7 +3480,7 @@ export const data = [
       text: 'SofaOutline',
       tag: (size: string, color?: string) => <SofaOutline color={color} fontSize={size} />,
       ligature: 'sofa_outline',
-      description: 'import { SofaOutline } from "@epo/epods-svg-icons/lib/Icons/SofaOutline"',
+      description: "import { SofaOutline } from '@epo/epods-svg-icons/lib/Icons/SofaOutline';",
     },
   },
   {
@@ -3496,7 +3489,7 @@ export const data = [
       text: 'Snooze',
       tag: (size: string, color?: string) => <Snooze color={color} fontSize={size} />,
       ligature: 'snooze',
-      description: 'import { Snooze } from "@epo/epods-svg-icons/lib/Icons/Snooze"',
+      description: "import { Snooze } from '@epo/epods-svg-icons/lib/Icons/Snooze';",
     },
   },
   {
@@ -3505,7 +3498,7 @@ export const data = [
       text: 'SmsOutline',
       tag: (size: string, color?: string) => <SmsOutline color={color} fontSize={size} />,
       ligature: 'sms_outline',
-      description: 'import { SmsOutline } from "@epo/epods-svg-icons/lib/Icons/SmsOutline"',
+      description: "import { SmsOutline } from '@epo/epods-svg-icons/lib/Icons/SmsOutline';",
     },
   },
   {
@@ -3514,7 +3507,7 @@ export const data = [
       text: 'SmsFailed',
       tag: (size: string, color?: string) => <SmsFailed color={color} fontSize={size} />,
       ligature: 'sms_failed',
-      description: 'import { SmsFailed } from "@epo/epods-svg-icons/lib/Icons/SmsFailed"',
+      description: "import { SmsFailed } from '@epo/epods-svg-icons/lib/Icons/SmsFailed';",
     },
   },
   {
@@ -3523,7 +3516,7 @@ export const data = [
       text: 'Sms',
       tag: (size: string, color?: string) => <Sms color={color} fontSize={size} />,
       ligature: 'textsms',
-      description: 'import { Sms } from "@epo/epods-svg-icons/lib/Icons/Sms"',
+      description: "import { Sms } from '@epo/epods-svg-icons/lib/Icons/Sms';",
     },
   },
   {
@@ -3532,7 +3525,7 @@ export const data = [
       text: 'SmokingRooms',
       tag: (size: string, color?: string) => <SmokingRooms color={color} fontSize={size} />,
       ligature: 'smoking_rooms',
-      description: 'import { SmokingRooms } from "@epo/epods-svg-icons/lib/Icons/SmokingRooms"',
+      description: "import { SmokingRooms } from '@epo/epods-svg-icons/lib/Icons/SmokingRooms';",
     },
   },
   {
@@ -3541,7 +3534,7 @@ export const data = [
       text: 'SmokeFree',
       tag: (size: string, color?: string) => <SmokeFree color={color} fontSize={size} />,
       ligature: 'smoke_free',
-      description: 'import { SmokeFree } from "@epo/epods-svg-icons/lib/Icons/SmokeFree"',
+      description: "import { SmokeFree } from '@epo/epods-svg-icons/lib/Icons/SmokeFree';",
     },
   },
   {
@@ -3550,7 +3543,7 @@ export const data = [
       text: 'Smartphone',
       tag: (size: string, color?: string) => <Smartphone color={color} fontSize={size} />,
       ligature: 'stay_primary_portrait',
-      description: 'import { Smartphone } from "@epo/epods-svg-icons/lib/Icons/Smartphone"',
+      description: "import { Smartphone } from '@epo/epods-svg-icons/lib/Icons/Smartphone';",
     },
   },
   {
@@ -3559,7 +3552,7 @@ export const data = [
       text: 'SmartAssistantLogo',
       tag: (size: string, color?: string) => <SmartAssistantLogo color={color} fontSize={size} />,
       ligature: 'smart_assistant_logo',
-      description: 'import { SmartAssistantLogo } from "@epo/epods-svg-icons/lib/Icons/SmartAssistantLogo"',
+      description: "import { SmartAssistantLogo } from '@epo/epods-svg-icons/lib/Icons/SmartAssistantLogo';",
     },
   },
   {
@@ -3568,7 +3561,7 @@ export const data = [
       text: 'SmartAssistant',
       tag: (size: string, color?: string) => <SmartAssistant color={color} fontSize={size} />,
       ligature: 'smart_assistant_logo',
-      description: 'import { SmartAssistant } from "@epo/epods-svg-icons/lib/Icons/SmartAssistant"',
+      description: "import { SmartAssistant } from '@epo/epods-svg-icons/lib/Icons/SmartAssistant';",
     },
   },
   {
@@ -3577,7 +3570,7 @@ export const data = [
       text: 'SlowMotionVideo',
       tag: (size: string, color?: string) => <SlowMotionVideo color={color} fontSize={size} />,
       ligature: 'slow_motion_video',
-      description: 'import { SlowMotionVideo } from "@epo/epods-svg-icons/lib/Icons/SlowMotionVideo"',
+      description: "import { SlowMotionVideo } from '@epo/epods-svg-icons/lib/Icons/SlowMotionVideo';",
     },
   },
   {
@@ -3586,7 +3579,7 @@ export const data = [
       text: 'Slideshow',
       tag: (size: string, color?: string) => <Slideshow color={color} fontSize={size} />,
       ligature: 'slideshow',
-      description: 'import { Slideshow } from "@epo/epods-svg-icons/lib/Icons/Slideshow"',
+      description: "import { Slideshow } from '@epo/epods-svg-icons/lib/Icons/Slideshow';",
     },
   },
   {
@@ -3595,7 +3588,7 @@ export const data = [
       text: 'SkipPrevious',
       tag: (size: string, color?: string) => <SkipPrevious color={color} fontSize={size} />,
       ligature: 'skip_previous',
-      description: 'import { SkipPrevious } from "@epo/epods-svg-icons/lib/Icons/SkipPrevious"',
+      description: "import { SkipPrevious } from '@epo/epods-svg-icons/lib/Icons/SkipPrevious';",
     },
   },
   {
@@ -3604,7 +3597,7 @@ export const data = [
       text: 'SkipNext',
       tag: (size: string, color?: string) => <SkipNext color={color} fontSize={size} />,
       ligature: 'skip_next',
-      description: 'import { SkipNext } from "@epo/epods-svg-icons/lib/Icons/SkipNext"',
+      description: "import { SkipNext } from '@epo/epods-svg-icons/lib/Icons/SkipNext';",
     },
   },
   {
@@ -3613,7 +3606,7 @@ export const data = [
       text: 'Sitemap',
       tag: (size: string, color?: string) => <Sitemap color={color} fontSize={size} />,
       ligature: 'sitemap',
-      description: 'import { Sitemap } from "@epo/epods-svg-icons/lib/Icons/Sitemap"',
+      description: "import { Sitemap } from '@epo/epods-svg-icons/lib/Icons/Sitemap';",
     },
   },
   {
@@ -3622,7 +3615,7 @@ export const data = [
       text: 'SimCardAlert',
       tag: (size: string, color?: string) => <SimCardAlert color={color} fontSize={size} />,
       ligature: 'sim_card_alert',
-      description: 'import { SimCardAlert } from "@epo/epods-svg-icons/lib/Icons/SimCardAlert"',
+      description: "import { SimCardAlert } from '@epo/epods-svg-icons/lib/Icons/SimCardAlert';",
     },
   },
   {
@@ -3631,7 +3624,7 @@ export const data = [
       text: 'SimCard',
       tag: (size: string, color?: string) => <SimCard color={color} fontSize={size} />,
       ligature: 'sim_card',
-      description: 'import { SimCard } from "@epo/epods-svg-icons/lib/Icons/SimCard"',
+      description: "import { SimCard } from '@epo/epods-svg-icons/lib/Icons/SimCard';",
     },
   },
   {
@@ -3640,7 +3633,7 @@ export const data = [
       text: 'Signature',
       tag: (size: string, color?: string) => <Signature color={color} fontSize={size} />,
       ligature: 'signature',
-      description: 'import { Signature } from "@epo/epods-svg-icons/lib/Icons/Signature"',
+      description: "import { Signature } from '@epo/epods-svg-icons/lib/Icons/Signature';",
     },
   },
   {
@@ -3649,7 +3642,7 @@ export const data = [
       text: 'SignalWifiOff',
       tag: (size: string, color?: string) => <SignalWifiOff color={color} fontSize={size} />,
       ligature: 'signal_wifi_off',
-      description: 'import { SignalWifiOff } from "@epo/epods-svg-icons/lib/Icons/SignalWifiOff"',
+      description: "import { SignalWifiOff } from '@epo/epods-svg-icons/lib/Icons/SignalWifiOff';",
     },
   },
   {
@@ -3658,7 +3651,7 @@ export const data = [
       text: 'SignalWifiDBarLock',
       tag: (size: string, color?: string) => <SignalWifiDBarLock color={color} fontSize={size} />,
       ligature: 'signal_wifi_4_bar_lock',
-      description: 'import { SignalWifiDBarLock } from "@epo/epods-svg-icons/lib/Icons/SignalWifiDBarLock"',
+      description: "import { SignalWifiDBarLock } from '@epo/epods-svg-icons/lib/Icons/SignalWifiDBarLock';",
     },
   },
   {
@@ -3667,7 +3660,7 @@ export const data = [
       text: 'SignalWifiDBar',
       tag: (size: string, color?: string) => <SignalWifiDBar color={color} fontSize={size} />,
       ligature: 'signal_wifi_4_bar',
-      description: 'import { SignalWifiDBar } from "@epo/epods-svg-icons/lib/Icons/SignalWifiDBar"',
+      description: "import { SignalWifiDBar } from '@epo/epods-svg-icons/lib/Icons/SignalWifiDBar';",
     },
   },
   {
@@ -3676,7 +3669,7 @@ export const data = [
       text: 'SignalCellularOff',
       tag: (size: string, color?: string) => <SignalCellularOff color={color} fontSize={size} />,
       ligature: 'signal_cellular_off',
-      description: 'import { SignalCellularOff } from "@epo/epods-svg-icons/lib/Icons/SignalCellularOff"',
+      description: "import { SignalCellularOff } from '@epo/epods-svg-icons/lib/Icons/SignalCellularOff';",
     },
   },
   {
@@ -3685,7 +3678,7 @@ export const data = [
       text: 'SignalCellularNull',
       tag: (size: string, color?: string) => <SignalCellularNull color={color} fontSize={size} />,
       ligature: 'signal_cellular_null',
-      description: 'import { SignalCellularNull } from "@epo/epods-svg-icons/lib/Icons/SignalCellularNull"',
+      description: "import { SignalCellularNull } from '@epo/epods-svg-icons/lib/Icons/SignalCellularNull';",
     },
   },
   {
@@ -3694,7 +3687,7 @@ export const data = [
       text: 'SignalCellularNoSim',
       tag: (size: string, color?: string) => <SignalCellularNoSim color={color} fontSize={size} />,
       ligature: 'signal_cellular_no_sim',
-      description: 'import { SignalCellularNoSim } from "@epo/epods-svg-icons/lib/Icons/SignalCellularNoSim"',
+      description: "import { SignalCellularNoSim } from '@epo/epods-svg-icons/lib/Icons/SignalCellularNoSim';",
     },
   },
   {
@@ -3704,7 +3697,7 @@ export const data = [
       tag: (size: string, color?: string) => <SignalCellularConnectedNoInternetDBar color={color} fontSize={size} />,
       ligature: 'signal_cellular_connected_no_internet_4_bar',
       description:
-        'import { SignalCellularConnectedNoInternetDBar } from "@epo/epods-svg-icons/lib/Icons/SignalCellularConnectedNoInternetDBar"',
+        "import { SignalCellularConnectedNoInternetDBar } from '@epo/epods-svg-icons/lib/Icons/SignalCellularConnectedNoInternetDBar';",
     },
   },
   {
@@ -3713,7 +3706,7 @@ export const data = [
       text: 'SignalCellularDBar',
       tag: (size: string, color?: string) => <SignalCellularDBar color={color} fontSize={size} />,
       ligature: 'signal_cellular_4_bar',
-      description: 'import { SignalCellularDBar } from "@epo/epods-svg-icons/lib/Icons/SignalCellularDBar"',
+      description: "import { SignalCellularDBar } from '@epo/epods-svg-icons/lib/Icons/SignalCellularDBar';",
     },
   },
   {
@@ -3722,7 +3715,7 @@ export const data = [
       text: 'SignOut',
       tag: (size: string, color?: string) => <SignOut color={color} fontSize={size} />,
       ligature: 'sign_out',
-      description: 'import { SignOut } from "@epo/epods-svg-icons/lib/Icons/SignOut"',
+      description: "import { SignOut } from '@epo/epods-svg-icons/lib/Icons/SignOut';",
     },
   },
   {
@@ -3731,7 +3724,7 @@ export const data = [
       text: 'SignIn',
       tag: (size: string, color?: string) => <SignIn color={color} fontSize={size} />,
       ligature: 'sign_in',
-      description: 'import { SignIn } from "@epo/epods-svg-icons/lib/Icons/SignIn"',
+      description: "import { SignIn } from '@epo/epods-svg-icons/lib/Icons/SignIn';",
     },
   },
   {
@@ -3740,7 +3733,7 @@ export const data = [
       text: 'SidebarResultsDocuments',
       tag: (size: string, color?: string) => <SidebarResultsDocuments color={color} fontSize={size} />,
       ligature: 'sidebar_results_documents',
-      description: 'import { SidebarResultsDocuments } from "@epo/epods-svg-icons/lib/Icons/SidebarResultsDocuments"',
+      description: "import { SidebarResultsDocuments } from '@epo/epods-svg-icons/lib/Icons/SidebarResultsDocuments';",
     },
   },
   {
@@ -3749,7 +3742,7 @@ export const data = [
       text: 'SidebarResults',
       tag: (size: string, color?: string) => <SidebarResults color={color} fontSize={size} />,
       ligature: 'sidebar_results',
-      description: 'import { SidebarResults } from "@epo/epods-svg-icons/lib/Icons/SidebarResults"',
+      description: "import { SidebarResults } from '@epo/epods-svg-icons/lib/Icons/SidebarResults';",
     },
   },
   {
@@ -3758,7 +3751,7 @@ export const data = [
       text: 'SidebarDrawersDocuments',
       tag: (size: string, color?: string) => <SidebarDrawersDocuments color={color} fontSize={size} />,
       ligature: 'sidebar_drawers_documents',
-      description: 'import { SidebarDrawersDocuments } from "@epo/epods-svg-icons/lib/Icons/SidebarDrawersDocuments"',
+      description: "import { SidebarDrawersDocuments } from '@epo/epods-svg-icons/lib/Icons/SidebarDrawersDocuments';",
     },
   },
   {
@@ -3767,7 +3760,7 @@ export const data = [
       text: 'SidebarDrawers',
       tag: (size: string, color?: string) => <SidebarDrawers color={color} fontSize={size} />,
       ligature: 'sidebar_drawers',
-      description: 'import { SidebarDrawers } from "@epo/epods-svg-icons/lib/Icons/SidebarDrawers"',
+      description: "import { SidebarDrawers } from '@epo/epods-svg-icons/lib/Icons/SidebarDrawers';",
     },
   },
   {
@@ -3776,7 +3769,7 @@ export const data = [
       text: 'SidebarDocuments',
       tag: (size: string, color?: string) => <SidebarDocuments color={color} fontSize={size} />,
       ligature: 'sidebar_documents',
-      description: 'import { SidebarDocuments } from "@epo/epods-svg-icons/lib/Icons/SidebarDocuments"',
+      description: "import { SidebarDocuments } from '@epo/epods-svg-icons/lib/Icons/SidebarDocuments';",
     },
   },
   {
@@ -3786,7 +3779,7 @@ export const data = [
       tag: (size: string, color?: string) => <SidebarApplicationDrawers color={color} fontSize={size} />,
       ligature: 'sidebar_application_drawers',
       description:
-        'import { SidebarApplicationDrawers } from "@epo/epods-svg-icons/lib/Icons/SidebarApplicationDrawers"',
+        "import { SidebarApplicationDrawers } from '@epo/epods-svg-icons/lib/Icons/SidebarApplicationDrawers';",
     },
   },
   {
@@ -3796,7 +3789,7 @@ export const data = [
       tag: (size: string, color?: string) => <SidebarApplicationDocuments color={color} fontSize={size} />,
       ligature: 'sidebar_application_documents',
       description:
-        'import { SidebarApplicationDocuments } from "@epo/epods-svg-icons/lib/Icons/SidebarApplicationDocuments"',
+        "import { SidebarApplicationDocuments } from '@epo/epods-svg-icons/lib/Icons/SidebarApplicationDocuments';",
     },
   },
   {
@@ -3805,7 +3798,7 @@ export const data = [
       text: 'SidebarApplication',
       tag: (size: string, color?: string) => <SidebarApplication color={color} fontSize={size} />,
       ligature: 'sidebar_application',
-      description: 'import { SidebarApplication } from "@epo/epods-svg-icons/lib/Icons/SidebarApplication"',
+      description: "import { SidebarApplication } from '@epo/epods-svg-icons/lib/Icons/SidebarApplication';",
     },
   },
   {
@@ -3814,7 +3807,7 @@ export const data = [
       text: 'Shuffle',
       tag: (size: string, color?: string) => <Shuffle color={color} fontSize={size} />,
       ligature: 'shuffle',
-      description: 'import { Shuffle } from "@epo/epods-svg-icons/lib/Icons/Shuffle"',
+      description: "import { Shuffle } from '@epo/epods-svg-icons/lib/Icons/Shuffle';",
     },
   },
   {
@@ -3823,7 +3816,7 @@ export const data = [
       text: 'ShowChart',
       tag: (size: string, color?: string) => <ShowChart color={color} fontSize={size} />,
       ligature: 'show_chart',
-      description: 'import { ShowChart } from "@epo/epods-svg-icons/lib/Icons/ShowChart"',
+      description: "import { ShowChart } from '@epo/epods-svg-icons/lib/Icons/ShowChart';",
     },
   },
   {
@@ -3832,7 +3825,7 @@ export const data = [
       text: 'ShowAnnotations',
       tag: (size: string, color?: string) => <ShowAnnotations color={color} fontSize={size} />,
       ligature: 'show_annotations',
-      description: 'import { ShowAnnotations } from "@epo/epods-svg-icons/lib/Icons/ShowAnnotations"',
+      description: "import { ShowAnnotations } from '@epo/epods-svg-icons/lib/Icons/ShowAnnotations';",
     },
   },
   {
@@ -3841,7 +3834,7 @@ export const data = [
       text: 'ShortText',
       tag: (size: string, color?: string) => <ShortText color={color} fontSize={size} />,
       ligature: 'short_text',
-      description: 'import { ShortText } from "@epo/epods-svg-icons/lib/Icons/ShortText"',
+      description: "import { ShortText } from '@epo/epods-svg-icons/lib/Icons/ShortText';",
     },
   },
   {
@@ -3850,7 +3843,7 @@ export const data = [
       text: 'ShoppingCart',
       tag: (size: string, color?: string) => <ShoppingCart color={color} fontSize={size} />,
       ligature: 'shopping_cart',
-      description: 'import { ShoppingCart } from "@epo/epods-svg-icons/lib/Icons/ShoppingCart"',
+      description: "import { ShoppingCart } from '@epo/epods-svg-icons/lib/Icons/ShoppingCart';",
     },
   },
   {
@@ -3859,7 +3852,7 @@ export const data = [
       text: 'ShoppingBasket',
       tag: (size: string, color?: string) => <ShoppingBasket color={color} fontSize={size} />,
       ligature: 'shopping_basket',
-      description: 'import { ShoppingBasket } from "@epo/epods-svg-icons/lib/Icons/ShoppingBasket"',
+      description: "import { ShoppingBasket } from '@epo/epods-svg-icons/lib/Icons/ShoppingBasket';",
     },
   },
   {
@@ -3868,7 +3861,7 @@ export const data = [
       text: 'ShopTwo',
       tag: (size: string, color?: string) => <ShopTwo color={color} fontSize={size} />,
       ligature: 'shop_two',
-      description: 'import { ShopTwo } from "@epo/epods-svg-icons/lib/Icons/ShopTwo"',
+      description: "import { ShopTwo } from '@epo/epods-svg-icons/lib/Icons/ShopTwo';",
     },
   },
   {
@@ -3877,7 +3870,7 @@ export const data = [
       text: 'Shop',
       tag: (size: string, color?: string) => <Shop color={color} fontSize={size} />,
       ligature: 'shop',
-      description: 'import { Shop } from "@epo/epods-svg-icons/lib/Icons/Shop"',
+      description: "import { Shop } from '@epo/epods-svg-icons/lib/Icons/Shop';",
     },
   },
   {
@@ -3886,7 +3879,7 @@ export const data = [
       text: 'ShieldLock',
       tag: (size: string, color?: string) => <ShieldLock color={color} fontSize={size} />,
       ligature: 'shield_lock',
-      description: 'import { ShieldLock } from "@epo/epods-svg-icons/lib/Icons/ShieldLock"',
+      description: "import { ShieldLock } from '@epo/epods-svg-icons/lib/Icons/ShieldLock';",
     },
   },
   {
@@ -3895,7 +3888,7 @@ export const data = [
       text: 'SharedLibrary',
       tag: (size: string, color?: string) => <SharedLibrary color={color} fontSize={size} />,
       ligature: 'shared_library',
-      description: 'import { SharedLibrary } from "@epo/epods-svg-icons/lib/Icons/SharedLibrary"',
+      description: "import { SharedLibrary } from '@epo/epods-svg-icons/lib/Icons/SharedLibrary';",
     },
   },
   {
@@ -3904,7 +3897,7 @@ export const data = [
       text: 'SharedDoc',
       tag: (size: string, color?: string) => <SharedDoc color={color} fontSize={size} />,
       ligature: 'shared_doc',
-      description: 'import { SharedDoc } from "@epo/epods-svg-icons/lib/Icons/SharedDoc"',
+      description: "import { SharedDoc } from '@epo/epods-svg-icons/lib/Icons/SharedDoc';",
     },
   },
   {
@@ -3913,7 +3906,7 @@ export const data = [
       text: 'SharedArea',
       tag: (size: string, color?: string) => <SharedArea color={color} fontSize={size} />,
       ligature: 'shared_area',
-      description: 'import { SharedArea } from "@epo/epods-svg-icons/lib/Icons/SharedArea"',
+      description: "import { SharedArea } from '@epo/epods-svg-icons/lib/Icons/SharedArea';",
     },
   },
   {
@@ -3922,7 +3915,7 @@ export const data = [
       text: 'Share',
       tag: (size: string, color?: string) => <Share color={color} fontSize={size} />,
       ligature: 'share',
-      description: 'import { Share } from "@epo/epods-svg-icons/lib/Icons/Share"',
+      description: "import { Share } from '@epo/epods-svg-icons/lib/Icons/Share';",
     },
   },
   {
@@ -3931,7 +3924,7 @@ export const data = [
       text: 'SettingsVoice',
       tag: (size: string, color?: string) => <SettingsVoice color={color} fontSize={size} />,
       ligature: 'settings_voice',
-      description: 'import { SettingsVoice } from "@epo/epods-svg-icons/lib/Icons/SettingsVoice"',
+      description: "import { SettingsVoice } from '@epo/epods-svg-icons/lib/Icons/SettingsVoice';",
     },
   },
   {
@@ -3940,7 +3933,7 @@ export const data = [
       text: 'SettingsSystemDaydream',
       tag: (size: string, color?: string) => <SettingsSystemDaydream color={color} fontSize={size} />,
       ligature: 'settings_system_daydream',
-      description: 'import { SettingsSystemDaydream } from "@epo/epods-svg-icons/lib/Icons/SettingsSystemDaydream"',
+      description: "import { SettingsSystemDaydream } from '@epo/epods-svg-icons/lib/Icons/SettingsSystemDaydream';",
     },
   },
   {
@@ -3949,7 +3942,7 @@ export const data = [
       text: 'SettingsRemote',
       tag: (size: string, color?: string) => <SettingsRemote color={color} fontSize={size} />,
       ligature: 'settings_remote',
-      description: 'import { SettingsRemote } from "@epo/epods-svg-icons/lib/Icons/SettingsRemote"',
+      description: "import { SettingsRemote } from '@epo/epods-svg-icons/lib/Icons/SettingsRemote';",
     },
   },
   {
@@ -3958,7 +3951,7 @@ export const data = [
       text: 'SettingsPower',
       tag: (size: string, color?: string) => <SettingsPower color={color} fontSize={size} />,
       ligature: 'settings_power',
-      description: 'import { SettingsPower } from "@epo/epods-svg-icons/lib/Icons/SettingsPower"',
+      description: "import { SettingsPower } from '@epo/epods-svg-icons/lib/Icons/SettingsPower';",
     },
   },
   {
@@ -3967,7 +3960,7 @@ export const data = [
       text: 'SettingsPhone',
       tag: (size: string, color?: string) => <SettingsPhone color={color} fontSize={size} />,
       ligature: 'settings_phone',
-      description: 'import { SettingsPhone } from "@epo/epods-svg-icons/lib/Icons/SettingsPhone"',
+      description: "import { SettingsPhone } from '@epo/epods-svg-icons/lib/Icons/SettingsPhone';",
     },
   },
   {
@@ -3976,7 +3969,7 @@ export const data = [
       text: 'SettingsOverscan',
       tag: (size: string, color?: string) => <SettingsOverscan color={color} fontSize={size} />,
       ligature: 'settings_overscan',
-      description: 'import { SettingsOverscan } from "@epo/epods-svg-icons/lib/Icons/SettingsOverscan"',
+      description: "import { SettingsOverscan } from '@epo/epods-svg-icons/lib/Icons/SettingsOverscan';",
     },
   },
   {
@@ -3985,7 +3978,7 @@ export const data = [
       text: 'SettingsOutline',
       tag: (size: string, color?: string) => <SettingsOutline color={color} fontSize={size} />,
       ligature: 'settings_outline',
-      description: 'import { SettingsOutline } from "@epo/epods-svg-icons/lib/Icons/SettingsOutline"',
+      description: "import { SettingsOutline } from '@epo/epods-svg-icons/lib/Icons/SettingsOutline';",
     },
   },
   {
@@ -3994,7 +3987,7 @@ export const data = [
       text: 'SettingsInputSvideo',
       tag: (size: string, color?: string) => <SettingsInputSvideo color={color} fontSize={size} />,
       ligature: 'settings_input_svideo',
-      description: 'import { SettingsInputSvideo } from "@epo/epods-svg-icons/lib/Icons/SettingsInputSvideo"',
+      description: "import { SettingsInputSvideo } from '@epo/epods-svg-icons/lib/Icons/SettingsInputSvideo';",
     },
   },
   {
@@ -4003,7 +3996,7 @@ export const data = [
       text: 'SettingsInputHdmi',
       tag: (size: string, color?: string) => <SettingsInputHdmi color={color} fontSize={size} />,
       ligature: 'settings_input_hdmi',
-      description: 'import { SettingsInputHdmi } from "@epo/epods-svg-icons/lib/Icons/SettingsInputHdmi"',
+      description: "import { SettingsInputHdmi } from '@epo/epods-svg-icons/lib/Icons/SettingsInputHdmi';",
     },
   },
   {
@@ -4012,7 +4005,7 @@ export const data = [
       text: 'SettingsInputComposite',
       tag: (size: string, color?: string) => <SettingsInputComposite color={color} fontSize={size} />,
       ligature: 'settings_input_composite',
-      description: 'import { SettingsInputComposite } from "@epo/epods-svg-icons/lib/Icons/SettingsInputComposite"',
+      description: "import { SettingsInputComposite } from '@epo/epods-svg-icons/lib/Icons/SettingsInputComposite';",
     },
   },
   {
@@ -4021,7 +4014,7 @@ export const data = [
       text: 'SettingsInputComponent',
       tag: (size: string, color?: string) => <SettingsInputComponent color={color} fontSize={size} />,
       ligature: 'settings_input_composite',
-      description: 'import { SettingsInputComponent } from "@epo/epods-svg-icons/lib/Icons/SettingsInputComponent"',
+      description: "import { SettingsInputComponent } from '@epo/epods-svg-icons/lib/Icons/SettingsInputComponent';",
     },
   },
   {
@@ -4030,7 +4023,7 @@ export const data = [
       text: 'SettingsInputAntenna',
       tag: (size: string, color?: string) => <SettingsInputAntenna color={color} fontSize={size} />,
       ligature: 'settings_input_antenna',
-      description: 'import { SettingsInputAntenna } from "@epo/epods-svg-icons/lib/Icons/SettingsInputAntenna"',
+      description: "import { SettingsInputAntenna } from '@epo/epods-svg-icons/lib/Icons/SettingsInputAntenna';",
     },
   },
   {
@@ -4039,7 +4032,7 @@ export const data = [
       text: 'SettingsEthernet',
       tag: (size: string, color?: string) => <SettingsEthernet color={color} fontSize={size} />,
       ligature: 'settings_ethernet',
-      description: 'import { SettingsEthernet } from "@epo/epods-svg-icons/lib/Icons/SettingsEthernet"',
+      description: "import { SettingsEthernet } from '@epo/epods-svg-icons/lib/Icons/SettingsEthernet';",
     },
   },
   {
@@ -4048,7 +4041,7 @@ export const data = [
       text: 'SettingsCell',
       tag: (size: string, color?: string) => <SettingsCell color={color} fontSize={size} />,
       ligature: 'settings_cell',
-      description: 'import { SettingsCell } from "@epo/epods-svg-icons/lib/Icons/SettingsCell"',
+      description: "import { SettingsCell } from '@epo/epods-svg-icons/lib/Icons/SettingsCell';",
     },
   },
   {
@@ -4057,7 +4050,7 @@ export const data = [
       text: 'SettingsBrightness',
       tag: (size: string, color?: string) => <SettingsBrightness color={color} fontSize={size} />,
       ligature: 'settings_brightness',
-      description: 'import { SettingsBrightness } from "@epo/epods-svg-icons/lib/Icons/SettingsBrightness"',
+      description: "import { SettingsBrightness } from '@epo/epods-svg-icons/lib/Icons/SettingsBrightness';",
     },
   },
   {
@@ -4066,7 +4059,7 @@ export const data = [
       text: 'SettingsBluetooth',
       tag: (size: string, color?: string) => <SettingsBluetooth color={color} fontSize={size} />,
       ligature: 'settings_bluetooth',
-      description: 'import { SettingsBluetooth } from "@epo/epods-svg-icons/lib/Icons/SettingsBluetooth"',
+      description: "import { SettingsBluetooth } from '@epo/epods-svg-icons/lib/Icons/SettingsBluetooth';",
     },
   },
   {
@@ -4075,7 +4068,7 @@ export const data = [
       text: 'SettingsBackupRestore',
       tag: (size: string, color?: string) => <SettingsBackupRestore color={color} fontSize={size} />,
       ligature: 'settings_backup_restore',
-      description: 'import { SettingsBackupRestore } from "@epo/epods-svg-icons/lib/Icons/SettingsBackupRestore"',
+      description: "import { SettingsBackupRestore } from '@epo/epods-svg-icons/lib/Icons/SettingsBackupRestore';",
     },
   },
   {
@@ -4084,7 +4077,7 @@ export const data = [
       text: 'SettingsApplications',
       tag: (size: string, color?: string) => <SettingsApplications color={color} fontSize={size} />,
       ligature: 'settings_applications',
-      description: 'import { SettingsApplications } from "@epo/epods-svg-icons/lib/Icons/SettingsApplications"',
+      description: "import { SettingsApplications } from '@epo/epods-svg-icons/lib/Icons/SettingsApplications';",
     },
   },
   {
@@ -4093,7 +4086,7 @@ export const data = [
       text: 'Settings',
       tag: (size: string, color?: string) => <Settings color={color} fontSize={size} />,
       ligature: 'settings',
-      description: 'import { Settings } from "@epo/epods-svg-icons/lib/Icons/Settings"',
+      description: "import { Settings } from '@epo/epods-svg-icons/lib/Icons/Settings';",
     },
   },
   {
@@ -4102,7 +4095,7 @@ export const data = [
       text: 'SentimentVerySatisfied',
       tag: (size: string, color?: string) => <SentimentVerySatisfied color={color} fontSize={size} />,
       ligature: 'sentiment_very_satisfied',
-      description: 'import { SentimentVerySatisfied } from "@epo/epods-svg-icons/lib/Icons/SentimentVerySatisfied"',
+      description: "import { SentimentVerySatisfied } from '@epo/epods-svg-icons/lib/Icons/SentimentVerySatisfied';",
     },
   },
   {
@@ -4112,7 +4105,7 @@ export const data = [
       tag: (size: string, color?: string) => <SentimentVeryDissatisfied color={color} fontSize={size} />,
       ligature: 'sentiment_very_dissatisfied',
       description:
-        'import { SentimentVeryDissatisfied } from "@epo/epods-svg-icons/lib/Icons/SentimentVeryDissatisfied"',
+        "import { SentimentVeryDissatisfied } from '@epo/epods-svg-icons/lib/Icons/SentimentVeryDissatisfied';",
     },
   },
   {
@@ -4121,7 +4114,7 @@ export const data = [
       text: 'SentimentSatisfied',
       tag: (size: string, color?: string) => <SentimentSatisfied color={color} fontSize={size} />,
       ligature: 'sentiment_satisfied',
-      description: 'import { SentimentSatisfied } from "@epo/epods-svg-icons/lib/Icons/SentimentSatisfied"',
+      description: "import { SentimentSatisfied } from '@epo/epods-svg-icons/lib/Icons/SentimentSatisfied';",
     },
   },
   {
@@ -4130,7 +4123,7 @@ export const data = [
       text: 'SentimentNeutral',
       tag: (size: string, color?: string) => <SentimentNeutral color={color} fontSize={size} />,
       ligature: 'sentiment_neutral',
-      description: 'import { SentimentNeutral } from "@epo/epods-svg-icons/lib/Icons/SentimentNeutral"',
+      description: "import { SentimentNeutral } from '@epo/epods-svg-icons/lib/Icons/SentimentNeutral';",
     },
   },
   {
@@ -4139,7 +4132,7 @@ export const data = [
       text: 'SentimentDissatisfied',
       tag: (size: string, color?: string) => <SentimentDissatisfied color={color} fontSize={size} />,
       ligature: 'sentiment_dissatisfied',
-      description: 'import { SentimentDissatisfied } from "@epo/epods-svg-icons/lib/Icons/SentimentDissatisfied"',
+      description: "import { SentimentDissatisfied } from '@epo/epods-svg-icons/lib/Icons/SentimentDissatisfied';",
     },
   },
   {
@@ -4148,7 +4141,7 @@ export const data = [
       text: 'SensitiveCases',
       tag: (size: string, color?: string) => <SensitiveCases color={color} fontSize={size} />,
       ligature: 'SeCa',
-      description: 'import { SensitiveCases } from "@epo/epods-svg-icons/lib/Icons/SensitiveCases"',
+      description: "import { SensitiveCases } from '@epo/epods-svg-icons/lib/Icons/SensitiveCases';",
     },
   },
   {
@@ -4157,7 +4150,7 @@ export const data = [
       text: 'Send',
       tag: (size: string, color?: string) => <Send color={color} fontSize={size} />,
       ligature: 'send',
-      description: 'import { Send } from "@epo/epods-svg-icons/lib/Icons/Send"',
+      description: "import { Send } from '@epo/epods-svg-icons/lib/Icons/Send';",
     },
   },
   {
@@ -4166,7 +4159,7 @@ export const data = [
       text: 'SelectAll',
       tag: (size: string, color?: string) => <SelectAll color={color} fontSize={size} />,
       ligature: 'select_all',
-      description: 'import { SelectAll } from "@epo/epods-svg-icons/lib/Icons/SelectAll"',
+      description: "import { SelectAll } from '@epo/epods-svg-icons/lib/Icons/SelectAll';",
     },
   },
   {
@@ -4175,7 +4168,7 @@ export const data = [
       text: 'Security',
       tag: (size: string, color?: string) => <Security color={color} fontSize={size} />,
       ligature: 'security',
-      description: 'import { Security } from "@epo/epods-svg-icons/lib/Icons/Security"',
+      description: "import { Security } from '@epo/epods-svg-icons/lib/Icons/Security';",
     },
   },
   {
@@ -4184,7 +4177,7 @@ export const data = [
       text: 'SearchPhase',
       tag: (size: string, color?: string) => <SearchPhase color={color} fontSize={size} />,
       ligature: 'search_phase',
-      description: 'import { SearchPhase } from "@epo/epods-svg-icons/lib/Icons/SearchPhase"',
+      description: "import { SearchPhase } from '@epo/epods-svg-icons/lib/Icons/SearchPhase';",
     },
   },
   {
@@ -4193,7 +4186,7 @@ export const data = [
       text: 'SearchConcept',
       tag: (size: string, color?: string) => <SearchConcept color={color} fontSize={size} />,
       ligature: 'search_concept',
-      description: 'import { SearchConcept } from "@epo/epods-svg-icons/lib/Icons/SearchConcept"',
+      description: "import { SearchConcept } from '@epo/epods-svg-icons/lib/Icons/SearchConcept';",
     },
   },
   {
@@ -4202,7 +4195,7 @@ export const data = [
       text: 'Search',
       tag: (size: string, color?: string) => <Search color={color} fontSize={size} />,
       ligature: 'search',
-      description: 'import { Search } from "@epo/epods-svg-icons/lib/Icons/Search"',
+      description: "import { Search } from '@epo/epods-svg-icons/lib/Icons/Search';",
     },
   },
   {
@@ -4211,7 +4204,7 @@ export const data = [
       text: 'SdStorage',
       tag: (size: string, color?: string) => <SdStorage color={color} fontSize={size} />,
       ligature: 'sd_storage',
-      description: 'import { SdStorage } from "@epo/epods-svg-icons/lib/Icons/SdStorage"',
+      description: "import { SdStorage } from '@epo/epods-svg-icons/lib/Icons/SdStorage';",
     },
   },
   {
@@ -4220,7 +4213,7 @@ export const data = [
       text: 'SdCard',
       tag: (size: string, color?: string) => <SdCard color={color} fontSize={size} />,
       ligature: 'sd_storage',
-      description: 'import { SdCard } from "@epo/epods-svg-icons/lib/Icons/SdCard"',
+      description: "import { SdCard } from '@epo/epods-svg-icons/lib/Icons/SdCard';",
     },
   },
   {
@@ -4229,7 +4222,7 @@ export const data = [
       text: 'ScreenShare',
       tag: (size: string, color?: string) => <ScreenShare color={color} fontSize={size} />,
       ligature: 'screen_share',
-      description: 'import { ScreenShare } from "@epo/epods-svg-icons/lib/Icons/ScreenShare"',
+      description: "import { ScreenShare } from '@epo/epods-svg-icons/lib/Icons/ScreenShare';",
     },
   },
   {
@@ -4238,7 +4231,7 @@ export const data = [
       text: 'ScreenRotation',
       tag: (size: string, color?: string) => <ScreenRotation color={color} fontSize={size} />,
       ligature: 'screen_rotation',
-      description: 'import { ScreenRotation } from "@epo/epods-svg-icons/lib/Icons/ScreenRotation"',
+      description: "import { ScreenRotation } from '@epo/epods-svg-icons/lib/Icons/ScreenRotation';",
     },
   },
   {
@@ -4247,7 +4240,7 @@ export const data = [
       text: 'ScreenLockRotation',
       tag: (size: string, color?: string) => <ScreenLockRotation color={color} fontSize={size} />,
       ligature: 'screen_lock_rotation',
-      description: 'import { ScreenLockRotation } from "@epo/epods-svg-icons/lib/Icons/ScreenLockRotation"',
+      description: "import { ScreenLockRotation } from '@epo/epods-svg-icons/lib/Icons/ScreenLockRotation';",
     },
   },
   {
@@ -4256,7 +4249,7 @@ export const data = [
       text: 'ScreenLockPortrait',
       tag: (size: string, color?: string) => <ScreenLockPortrait color={color} fontSize={size} />,
       ligature: 'screen_lock_portrait',
-      description: 'import { ScreenLockPortrait } from "@epo/epods-svg-icons/lib/Icons/ScreenLockPortrait"',
+      description: "import { ScreenLockPortrait } from '@epo/epods-svg-icons/lib/Icons/ScreenLockPortrait';",
     },
   },
   {
@@ -4265,7 +4258,7 @@ export const data = [
       text: 'ScreenLockLandscape',
       tag: (size: string, color?: string) => <ScreenLockLandscape color={color} fontSize={size} />,
       ligature: 'screen_lock_landscape',
-      description: 'import { ScreenLockLandscape } from "@epo/epods-svg-icons/lib/Icons/ScreenLockLandscape"',
+      description: "import { ScreenLockLandscape } from '@epo/epods-svg-icons/lib/Icons/ScreenLockLandscape';",
     },
   },
   {
@@ -4274,7 +4267,7 @@ export const data = [
       text: 'Science',
       tag: (size: string, color?: string) => <Science color={color} fontSize={size} />,
       ligature: 'science',
-      description: 'import { Science } from "@epo/epods-svg-icons/lib/Icons/Science"',
+      description: "import { Science } from '@epo/epods-svg-icons/lib/Icons/Science';",
     },
   },
   {
@@ -4283,7 +4276,7 @@ export const data = [
       text: 'School',
       tag: (size: string, color?: string) => <School color={color} fontSize={size} />,
       ligature: 'school',
-      description: 'import { School } from "@epo/epods-svg-icons/lib/Icons/School"',
+      description: "import { School } from '@epo/epods-svg-icons/lib/Icons/School';",
     },
   },
   {
@@ -4292,7 +4285,7 @@ export const data = [
       text: 'Scheme',
       tag: (size: string, color?: string) => <Scheme color={color} fontSize={size} />,
       ligature: 'scheme',
-      description: 'import { Scheme } from "@epo/epods-svg-icons/lib/Icons/Scheme"',
+      description: "import { Scheme } from '@epo/epods-svg-icons/lib/Icons/Scheme';",
     },
   },
   {
@@ -4301,7 +4294,7 @@ export const data = [
       text: 'Schedule',
       tag: (size: string, color?: string) => <Schedule color={color} fontSize={size} />,
       ligature: 'schedule',
-      description: 'import { Schedule } from "@epo/epods-svg-icons/lib/Icons/Schedule"',
+      description: "import { Schedule } from '@epo/epods-svg-icons/lib/Icons/Schedule';",
     },
   },
   {
@@ -4310,7 +4303,7 @@ export const data = [
       text: 'Scanner',
       tag: (size: string, color?: string) => <Scanner color={color} fontSize={size} />,
       ligature: 'scanner',
-      description: 'import { Scanner } from "@epo/epods-svg-icons/lib/Icons/Scanner"',
+      description: "import { Scanner } from '@epo/epods-svg-icons/lib/Icons/Scanner';",
     },
   },
   {
@@ -4319,7 +4312,7 @@ export const data = [
       text: 'SaveZoom',
       tag: (size: string, color?: string) => <SaveZoom color={color} fontSize={size} />,
       ligature: 'save_zoom',
-      description: 'import { SaveZoom } from "@epo/epods-svg-icons/lib/Icons/SaveZoom"',
+      description: "import { SaveZoom } from '@epo/epods-svg-icons/lib/Icons/SaveZoom';",
     },
   },
   {
@@ -4328,7 +4321,7 @@ export const data = [
       text: 'Save',
       tag: (size: string, color?: string) => <Save color={color} fontSize={size} />,
       ligature: 'save',
-      description: 'import { Save } from "@epo/epods-svg-icons/lib/Icons/Save"',
+      description: "import { Save } from '@epo/epods-svg-icons/lib/Icons/Save';",
     },
   },
   {
@@ -4337,7 +4330,7 @@ export const data = [
       text: 'Satellite',
       tag: (size: string, color?: string) => <Satellite color={color} fontSize={size} />,
       ligature: 'satellite',
-      description: 'import { Satellite } from "@epo/epods-svg-icons/lib/Icons/Satellite"',
+      description: "import { Satellite } from '@epo/epods-svg-icons/lib/Icons/Satellite';",
     },
   },
   {
@@ -4346,7 +4339,7 @@ export const data = [
       text: 'SamplingPool',
       tag: (size: string, color?: string) => <SamplingPool color={color} fontSize={size} />,
       ligature: 'sampling_pool',
-      description: 'import { SamplingPool } from "@epo/epods-svg-icons/lib/Icons/SamplingPool"',
+      description: "import { SamplingPool } from '@epo/epods-svg-icons/lib/Icons/SamplingPool';",
     },
   },
   {
@@ -4355,7 +4348,7 @@ export const data = [
       text: 'RvHookup',
       tag: (size: string, color?: string) => <RvHookup color={color} fontSize={size} />,
       ligature: 'rv_hookup',
-      description: 'import { RvHookup } from "@epo/epods-svg-icons/lib/Icons/RvHookup"',
+      description: "import { RvHookup } from '@epo/epods-svg-icons/lib/Icons/RvHookup';",
     },
   },
   {
@@ -4364,7 +4357,7 @@ export const data = [
       text: 'RssFeed',
       tag: (size: string, color?: string) => <RssFeed color={color} fontSize={size} />,
       ligature: 'rss_feed',
-      description: 'import { RssFeed } from "@epo/epods-svg-icons/lib/Icons/RssFeed"',
+      description: "import { RssFeed } from '@epo/epods-svg-icons/lib/Icons/RssFeed';",
     },
   },
   {
@@ -4373,7 +4366,7 @@ export const data = [
       text: 'Rowing',
       tag: (size: string, color?: string) => <Rowing color={color} fontSize={size} />,
       ligature: 'rowing',
-      description: 'import { Rowing } from "@epo/epods-svg-icons/lib/Icons/Rowing"',
+      description: "import { Rowing } from '@epo/epods-svg-icons/lib/Icons/Rowing';",
     },
   },
   {
@@ -4382,7 +4375,7 @@ export const data = [
       text: 'Router',
       tag: (size: string, color?: string) => <Router color={color} fontSize={size} />,
       ligature: 'router',
-      description: 'import { Router } from "@epo/epods-svg-icons/lib/Icons/Router"',
+      description: "import { Router } from '@epo/epods-svg-icons/lib/Icons/Router';",
     },
   },
   {
@@ -4391,7 +4384,7 @@ export const data = [
       text: 'RoundedCorner',
       tag: (size: string, color?: string) => <RoundedCorner color={color} fontSize={size} />,
       ligature: 'rounded_corner',
-      description: 'import { RoundedCorner } from "@epo/epods-svg-icons/lib/Icons/RoundedCorner"',
+      description: "import { RoundedCorner } from '@epo/epods-svg-icons/lib/Icons/RoundedCorner';",
     },
   },
   {
@@ -4400,7 +4393,7 @@ export const data = [
       text: 'RotateRight',
       tag: (size: string, color?: string) => <RotateRight color={color} fontSize={size} />,
       ligature: 'rotate_right',
-      description: 'import { RotateRight } from "@epo/epods-svg-icons/lib/Icons/RotateRight"',
+      description: "import { RotateRight } from '@epo/epods-svg-icons/lib/Icons/RotateRight';",
     },
   },
   {
@@ -4409,7 +4402,7 @@ export const data = [
       text: 'RotateLeft',
       tag: (size: string, color?: string) => <RotateLeft color={color} fontSize={size} />,
       ligature: 'rotate_left',
-      description: 'import { RotateLeft } from "@epo/epods-svg-icons/lib/Icons/RotateLeft"',
+      description: "import { RotateLeft } from '@epo/epods-svg-icons/lib/Icons/RotateLeft';",
     },
   },
   {
@@ -4418,7 +4411,7 @@ export const data = [
       text: 'RotateIODegreesCcw',
       tag: (size: string, color?: string) => <RotateIODegreesCcw color={color} fontSize={size} />,
       ligature: 'rotate_90_degrees_ccw',
-      description: 'import { RotateIODegreesCcw } from "@epo/epods-svg-icons/lib/Icons/RotateIODegreesCcw"',
+      description: "import { RotateIODegreesCcw } from '@epo/epods-svg-icons/lib/Icons/RotateIODegreesCcw';",
     },
   },
   {
@@ -4427,7 +4420,7 @@ export const data = [
       text: 'RoomService',
       tag: (size: string, color?: string) => <RoomService color={color} fontSize={size} />,
       ligature: 'room_service',
-      description: 'import { RoomService } from "@epo/epods-svg-icons/lib/Icons/RoomService"',
+      description: "import { RoomService } from '@epo/epods-svg-icons/lib/Icons/RoomService';",
     },
   },
   {
@@ -4436,7 +4429,7 @@ export const data = [
       text: 'RoomAvailability',
       tag: (size: string, color?: string) => <RoomAvailability color={color} fontSize={size} />,
       ligature: 'room_availability',
-      description: 'import { RoomAvailability } from "@epo/epods-svg-icons/lib/Icons/RoomAvailability"',
+      description: "import { RoomAvailability } from '@epo/epods-svg-icons/lib/Icons/RoomAvailability';",
     },
   },
   {
@@ -4445,7 +4438,7 @@ export const data = [
       text: 'Room',
       tag: (size: string, color?: string) => <Room color={color} fontSize={size} />,
       ligature: 'room',
-      description: 'import { Room } from "@epo/epods-svg-icons/lib/Icons/Room"',
+      description: "import { Room } from '@epo/epods-svg-icons/lib/Icons/Room';",
     },
   },
   {
@@ -4454,7 +4447,7 @@ export const data = [
       text: 'RingVolume',
       tag: (size: string, color?: string) => <RingVolume color={color} fontSize={size} />,
       ligature: 'ring_volume',
-      description: 'import { RingVolume } from "@epo/epods-svg-icons/lib/Icons/RingVolume"',
+      description: "import { RingVolume } from '@epo/epods-svg-icons/lib/Icons/RingVolume';",
     },
   },
   {
@@ -4463,7 +4456,7 @@ export const data = [
       text: 'RightPanelOpen',
       tag: (size: string, color?: string) => <RightPanelOpen color={color} fontSize={size} />,
       ligature: 'right_panel_open',
-      description: 'import { RightPanelOpen } from "@epo/epods-svg-icons/lib/Icons/RightPanelOpen"',
+      description: "import { RightPanelOpen } from '@epo/epods-svg-icons/lib/Icons/RightPanelOpen';",
     },
   },
   {
@@ -4472,7 +4465,7 @@ export const data = [
       text: 'RightPanelClose',
       tag: (size: string, color?: string) => <RightPanelClose color={color} fontSize={size} />,
       ligature: 'right_panel_close',
-      description: 'import { RightPanelClose } from "@epo/epods-svg-icons/lib/Icons/RightPanelClose"',
+      description: "import { RightPanelClose } from '@epo/epods-svg-icons/lib/Icons/RightPanelClose';",
     },
   },
   {
@@ -4481,7 +4474,7 @@ export const data = [
       text: 'RestorePage',
       tag: (size: string, color?: string) => <RestorePage color={color} fontSize={size} />,
       ligature: 'restore_page',
-      description: 'import { RestorePage } from "@epo/epods-svg-icons/lib/Icons/RestorePage"',
+      description: "import { RestorePage } from '@epo/epods-svg-icons/lib/Icons/RestorePage';",
     },
   },
   {
@@ -4490,7 +4483,7 @@ export const data = [
       text: 'Restore',
       tag: (size: string, color?: string) => <Restore color={color} fontSize={size} />,
       ligature: 'restore',
-      description: 'import { Restore } from "@epo/epods-svg-icons/lib/Icons/Restore"',
+      description: "import { Restore } from '@epo/epods-svg-icons/lib/Icons/Restore';",
     },
   },
   {
@@ -4499,7 +4492,7 @@ export const data = [
       text: 'RestaurantMenu',
       tag: (size: string, color?: string) => <RestaurantMenu color={color} fontSize={size} />,
       ligature: 'restaurant_menu',
-      description: 'import { RestaurantMenu } from "@epo/epods-svg-icons/lib/Icons/RestaurantMenu"',
+      description: "import { RestaurantMenu } from '@epo/epods-svg-icons/lib/Icons/RestaurantMenu';",
     },
   },
   {
@@ -4508,7 +4501,7 @@ export const data = [
       text: 'Restaurant',
       tag: (size: string, color?: string) => <Restaurant color={color} fontSize={size} />,
       ligature: 'restaurant',
-      description: 'import { Restaurant } from "@epo/epods-svg-icons/lib/Icons/Restaurant"',
+      description: "import { Restaurant } from '@epo/epods-svg-icons/lib/Icons/Restaurant';",
     },
   },
   {
@@ -4517,7 +4510,7 @@ export const data = [
       text: 'RestartAlt',
       tag: (size: string, color?: string) => <RestartAlt color={color} fontSize={size} />,
       ligature: 'restart_alt',
-      description: 'import { RestartAlt } from "@epo/epods-svg-icons/lib/Icons/RestartAlt"',
+      description: "import { RestartAlt } from '@epo/epods-svg-icons/lib/Icons/RestartAlt';",
     },
   },
   {
@@ -4526,7 +4519,7 @@ export const data = [
       text: 'ResourcesSupport',
       tag: (size: string, color?: string) => <ResourcesSupport color={color} fontSize={size} />,
       ligature: 'resources_support',
-      description: 'import { ResourcesSupport } from "@epo/epods-svg-icons/lib/Icons/ResourcesSupport"',
+      description: "import { ResourcesSupport } from '@epo/epods-svg-icons/lib/Icons/ResourcesSupport';",
     },
   },
   {
@@ -4535,7 +4528,7 @@ export const data = [
       text: 'ResizeBottomRight',
       tag: (size: string, color?: string) => <ResizeBottomRight color={color} fontSize={size} />,
       ligature: 'resize_bottom_right',
-      description: 'import { ResizeBottomRight } from "@epo/epods-svg-icons/lib/Icons/ResizeBottomRight"',
+      description: "import { ResizeBottomRight } from '@epo/epods-svg-icons/lib/Icons/ResizeBottomRight';",
     },
   },
   {
@@ -4544,7 +4537,7 @@ export const data = [
       text: 'Reset',
       tag: (size: string, color?: string) => <Reset color={color} fontSize={size} />,
       ligature: 'reset',
-      description: 'import { Reset } from "@epo/epods-svg-icons/lib/Icons/Reset"',
+      description: "import { Reset } from '@epo/epods-svg-icons/lib/Icons/Reset';",
     },
   },
   {
@@ -4553,7 +4546,7 @@ export const data = [
       text: 'ResearchA',
       tag: (size: string, color?: string) => <ResearchA color={color} fontSize={size} />,
       ligature: 'science',
-      description: 'import { ResearchA } from "@epo/epods-svg-icons/lib/Icons/ResearchA"',
+      description: "import { ResearchA } from '@epo/epods-svg-icons/lib/Icons/ResearchA';",
     },
   },
   {
@@ -4562,7 +4555,7 @@ export const data = [
       text: 'Research',
       tag: (size: string, color?: string) => <Research color={color} fontSize={size} />,
       ligature: 'biotech',
-      description: 'import { Research } from "@epo/epods-svg-icons/lib/Icons/Research"',
+      description: "import { Research } from '@epo/epods-svg-icons/lib/Icons/Research';",
     },
   },
   {
@@ -4571,7 +4564,7 @@ export const data = [
       text: 'ReportsStatistics',
       tag: (size: string, color?: string) => <ReportsStatistics color={color} fontSize={size} />,
       ligature: 'reports_statistics',
-      description: 'import { ReportsStatistics } from "@epo/epods-svg-icons/lib/Icons/ReportsStatistics"',
+      description: "import { ReportsStatistics } from '@epo/epods-svg-icons/lib/Icons/ReportsStatistics';",
     },
   },
   {
@@ -4580,7 +4573,7 @@ export const data = [
       text: 'ReportProblem',
       tag: (size: string, color?: string) => <ReportProblem color={color} fontSize={size} />,
       ligature: 'warning',
-      description: 'import { ReportProblem } from "@epo/epods-svg-icons/lib/Icons/ReportProblem"',
+      description: "import { ReportProblem } from '@epo/epods-svg-icons/lib/Icons/ReportProblem';",
     },
   },
   {
@@ -4589,7 +4582,7 @@ export const data = [
       text: 'Report',
       tag: (size: string, color?: string) => <Report color={color} fontSize={size} />,
       ligature: 'report',
-      description: 'import { Report } from "@epo/epods-svg-icons/lib/Icons/Report"',
+      description: "import { Report } from '@epo/epods-svg-icons/lib/Icons/Report';",
     },
   },
   {
@@ -4598,7 +4591,7 @@ export const data = [
       text: 'ReplyAll',
       tag: (size: string, color?: string) => <ReplyAll color={color} fontSize={size} />,
       ligature: 'reply_all',
-      description: 'import { ReplyAll } from "@epo/epods-svg-icons/lib/Icons/ReplyAll"',
+      description: "import { ReplyAll } from '@epo/epods-svg-icons/lib/Icons/ReplyAll';",
     },
   },
   {
@@ -4607,7 +4600,7 @@ export const data = [
       text: 'Reply',
       tag: (size: string, color?: string) => <Reply color={color} fontSize={size} />,
       ligature: 'reply',
-      description: 'import { Reply } from "@epo/epods-svg-icons/lib/Icons/Reply"',
+      description: "import { Reply } from '@epo/epods-svg-icons/lib/Icons/Reply';",
     },
   },
   {
@@ -4616,7 +4609,7 @@ export const data = [
       text: 'ReplayE',
       tag: (size: string, color?: string) => <ReplayE color={color} fontSize={size} />,
       ligature: 'replay_5',
-      description: 'import { ReplayE } from "@epo/epods-svg-icons/lib/Icons/ReplayE"',
+      description: "import { ReplayE } from '@epo/epods-svg-icons/lib/Icons/ReplayE';",
     },
   },
   {
@@ -4625,7 +4618,7 @@ export const data = [
       text: 'ReplayCO',
       tag: (size: string, color?: string) => <ReplayCO color={color} fontSize={size} />,
       ligature: 'replay_30',
-      description: 'import { ReplayCO } from "@epo/epods-svg-icons/lib/Icons/ReplayCO"',
+      description: "import { ReplayCO } from '@epo/epods-svg-icons/lib/Icons/ReplayCO';",
     },
   },
   {
@@ -4634,7 +4627,7 @@ export const data = [
       text: 'ReplayAO',
       tag: (size: string, color?: string) => <ReplayAO color={color} fontSize={size} />,
       ligature: 'replay_10',
-      description: 'import { ReplayAO } from "@epo/epods-svg-icons/lib/Icons/ReplayAO"',
+      description: "import { ReplayAO } from '@epo/epods-svg-icons/lib/Icons/ReplayAO';",
     },
   },
   {
@@ -4643,7 +4636,7 @@ export const data = [
       text: 'Replay',
       tag: (size: string, color?: string) => <Replay color={color} fontSize={size} />,
       ligature: 'replay',
-      description: 'import { Replay } from "@epo/epods-svg-icons/lib/Icons/Replay"',
+      description: "import { Replay } from '@epo/epods-svg-icons/lib/Icons/Replay';",
     },
   },
   {
@@ -4652,7 +4645,7 @@ export const data = [
       text: 'RepeatOne',
       tag: (size: string, color?: string) => <RepeatOne color={color} fontSize={size} />,
       ligature: 'repeat_one',
-      description: 'import { RepeatOne } from "@epo/epods-svg-icons/lib/Icons/RepeatOne"',
+      description: "import { RepeatOne } from '@epo/epods-svg-icons/lib/Icons/RepeatOne';",
     },
   },
   {
@@ -4661,7 +4654,7 @@ export const data = [
       text: 'Repeat',
       tag: (size: string, color?: string) => <Repeat color={color} fontSize={size} />,
       ligature: 'repeat',
-      description: 'import { Repeat } from "@epo/epods-svg-icons/lib/Icons/Repeat"',
+      description: "import { Repeat } from '@epo/epods-svg-icons/lib/Icons/Repeat';",
     },
   },
   {
@@ -4670,7 +4663,7 @@ export const data = [
       text: 'Reorder',
       tag: (size: string, color?: string) => <Reorder color={color} fontSize={size} />,
       ligature: 'reorder',
-      description: 'import { Reorder } from "@epo/epods-svg-icons/lib/Icons/Reorder"',
+      description: "import { Reorder } from '@epo/epods-svg-icons/lib/Icons/Reorder';",
     },
   },
   {
@@ -4679,7 +4672,7 @@ export const data = [
       text: 'RemoveShoppingCart',
       tag: (size: string, color?: string) => <RemoveShoppingCart color={color} fontSize={size} />,
       ligature: 'remove_shopping_cart',
-      description: 'import { RemoveShoppingCart } from "@epo/epods-svg-icons/lib/Icons/RemoveShoppingCart"',
+      description: "import { RemoveShoppingCart } from '@epo/epods-svg-icons/lib/Icons/RemoveShoppingCart';",
     },
   },
   {
@@ -4688,7 +4681,7 @@ export const data = [
       text: 'RemoveRedEye',
       tag: (size: string, color?: string) => <RemoveRedEye color={color} fontSize={size} />,
       ligature: 'visibility',
-      description: 'import { RemoveRedEye } from "@epo/epods-svg-icons/lib/Icons/RemoveRedEye"',
+      description: "import { RemoveRedEye } from '@epo/epods-svg-icons/lib/Icons/RemoveRedEye';",
     },
   },
   {
@@ -4697,7 +4690,7 @@ export const data = [
       text: 'RemoveFromQueue',
       tag: (size: string, color?: string) => <RemoveFromQueue color={color} fontSize={size} />,
       ligature: 'remove_from_queue',
-      description: 'import { RemoveFromQueue } from "@epo/epods-svg-icons/lib/Icons/RemoveFromQueue"',
+      description: "import { RemoveFromQueue } from '@epo/epods-svg-icons/lib/Icons/RemoveFromQueue';",
     },
   },
   {
@@ -4706,7 +4699,7 @@ export const data = [
       text: 'RemoveCircleOutline',
       tag: (size: string, color?: string) => <RemoveCircleOutline color={color} fontSize={size} />,
       ligature: 'remove_circle_outline',
-      description: 'import { RemoveCircleOutline } from "@epo/epods-svg-icons/lib/Icons/RemoveCircleOutline"',
+      description: "import { RemoveCircleOutline } from '@epo/epods-svg-icons/lib/Icons/RemoveCircleOutline';",
     },
   },
   {
@@ -4715,7 +4708,7 @@ export const data = [
       text: 'RemoveCircle',
       tag: (size: string, color?: string) => <RemoveCircle color={color} fontSize={size} />,
       ligature: 'remove_circle',
-      description: 'import { RemoveCircle } from "@epo/epods-svg-icons/lib/Icons/RemoveCircle"',
+      description: "import { RemoveCircle } from '@epo/epods-svg-icons/lib/Icons/RemoveCircle';",
     },
   },
   {
@@ -4724,7 +4717,7 @@ export const data = [
       text: 'Remove',
       tag: (size: string, color?: string) => <Remove color={color} fontSize={size} />,
       ligature: 'remove',
-      description: 'import { Remove } from "@epo/epods-svg-icons/lib/Icons/Remove"',
+      description: "import { Remove } from '@epo/epods-svg-icons/lib/Icons/Remove';",
     },
   },
   {
@@ -4733,7 +4726,7 @@ export const data = [
       text: 'Refund',
       tag: (size: string, color?: string) => <Refund color={color} fontSize={size} />,
       ligature: 'refund',
-      description: 'import { Refund } from "@epo/epods-svg-icons/lib/Icons/Refund"',
+      description: "import { Refund } from '@epo/epods-svg-icons/lib/Icons/Refund';",
     },
   },
   {
@@ -4742,7 +4735,7 @@ export const data = [
       text: 'Refresh',
       tag: (size: string, color?: string) => <Refresh color={color} fontSize={size} />,
       ligature: 'refresh',
-      description: 'import { Refresh } from "@epo/epods-svg-icons/lib/Icons/Refresh"',
+      description: "import { Refresh } from '@epo/epods-svg-icons/lib/Icons/Refresh';",
     },
   },
   {
@@ -4751,7 +4744,7 @@ export const data = [
       text: 'Redo',
       tag: (size: string, color?: string) => <Redo color={color} fontSize={size} />,
       ligature: 'redo',
-      description: 'import { Redo } from "@epo/epods-svg-icons/lib/Icons/Redo"',
+      description: "import { Redo } from '@epo/epods-svg-icons/lib/Icons/Redo';",
     },
   },
   {
@@ -4760,7 +4753,7 @@ export const data = [
       text: 'Redeem',
       tag: (size: string, color?: string) => <Redeem color={color} fontSize={size} />,
       ligature: 'redeem',
-      description: 'import { Redeem } from "@epo/epods-svg-icons/lib/Icons/Redeem"',
+      description: "import { Redeem } from '@epo/epods-svg-icons/lib/Icons/Redeem';",
     },
   },
   {
@@ -4769,7 +4762,7 @@ export const data = [
       text: 'RecordVoiceOver',
       tag: (size: string, color?: string) => <RecordVoiceOver color={color} fontSize={size} />,
       ligature: 'record_voice_over',
-      description: 'import { RecordVoiceOver } from "@epo/epods-svg-icons/lib/Icons/RecordVoiceOver"',
+      description: "import { RecordVoiceOver } from '@epo/epods-svg-icons/lib/Icons/RecordVoiceOver';",
     },
   },
   {
@@ -4778,7 +4771,7 @@ export const data = [
       text: 'Record',
       tag: (size: string, color?: string) => <Record color={color} fontSize={size} />,
       ligature: 'record',
-      description: 'import { Record } from "@epo/epods-svg-icons/lib/Icons/Record"',
+      description: "import { Record } from '@epo/epods-svg-icons/lib/Icons/Record';",
     },
   },
   {
@@ -4787,7 +4780,7 @@ export const data = [
       text: 'ReclatoolLogo',
       tag: (size: string, color?: string) => <ReclatoolLogo color={color} fontSize={size} />,
       ligature: 'reclatool_logo',
-      description: 'import { ReclatoolLogo } from "@epo/epods-svg-icons/lib/Icons/ReclatoolLogo"',
+      description: "import { ReclatoolLogo } from '@epo/epods-svg-icons/lib/Icons/ReclatoolLogo';",
     },
   },
   {
@@ -4796,7 +4789,7 @@ export const data = [
       text: 'Reclatool',
       tag: (size: string, color?: string) => <Reclatool color={color} fontSize={size} />,
       ligature: 'reclatool_logo',
-      description: 'import { Reclatool } from "@epo/epods-svg-icons/lib/Icons/Reclatool"',
+      description: "import { Reclatool } from '@epo/epods-svg-icons/lib/Icons/Reclatool';",
     },
   },
   {
@@ -4805,7 +4798,7 @@ export const data = [
       text: 'Recla',
       tag: (size: string, color?: string) => <Recla color={color} fontSize={size} />,
       ligature: 'reclatool_logo',
-      description: 'import { Recla } from "@epo/epods-svg-icons/lib/Icons/Recla"',
+      description: "import { Recla } from '@epo/epods-svg-icons/lib/Icons/Recla';",
     },
   },
   {
@@ -4814,7 +4807,7 @@ export const data = [
       text: 'RecentActors',
       tag: (size: string, color?: string) => <RecentActors color={color} fontSize={size} />,
       ligature: 'recent_actors',
-      description: 'import { RecentActors } from "@epo/epods-svg-icons/lib/Icons/RecentActors"',
+      description: "import { RecentActors } from '@epo/epods-svg-icons/lib/Icons/RecentActors';",
     },
   },
   {
@@ -4823,7 +4816,7 @@ export const data = [
       text: 'Receipt',
       tag: (size: string, color?: string) => <Receipt color={color} fontSize={size} />,
       ligature: 'receipt',
-      description: 'import { Receipt } from "@epo/epods-svg-icons/lib/Icons/Receipt"',
+      description: "import { Receipt } from '@epo/epods-svg-icons/lib/Icons/Receipt';",
     },
   },
   {
@@ -4832,7 +4825,7 @@ export const data = [
       text: 'RateReview',
       tag: (size: string, color?: string) => <RateReview color={color} fontSize={size} />,
       ligature: 'rate_review',
-      description: 'import { RateReview } from "@epo/epods-svg-icons/lib/Icons/RateReview"',
+      description: "import { RateReview } from '@epo/epods-svg-icons/lib/Icons/RateReview';",
     },
   },
   {
@@ -4841,7 +4834,7 @@ export const data = [
       text: 'RadioButtonUnchecked',
       tag: (size: string, color?: string) => <RadioButtonUnchecked color={color} fontSize={size} />,
       ligature: 'radio_button_unchecked',
-      description: 'import { RadioButtonUnchecked } from "@epo/epods-svg-icons/lib/Icons/RadioButtonUnchecked"',
+      description: "import { RadioButtonUnchecked } from '@epo/epods-svg-icons/lib/Icons/RadioButtonUnchecked';",
     },
   },
   {
@@ -4850,7 +4843,7 @@ export const data = [
       text: 'RadioButtonChecked',
       tag: (size: string, color?: string) => <RadioButtonChecked color={color} fontSize={size} />,
       ligature: 'radio_button_checked',
-      description: 'import { RadioButtonChecked } from "@epo/epods-svg-icons/lib/Icons/RadioButtonChecked"',
+      description: "import { RadioButtonChecked } from '@epo/epods-svg-icons/lib/Icons/RadioButtonChecked';",
     },
   },
   {
@@ -4859,7 +4852,7 @@ export const data = [
       text: 'Radio',
       tag: (size: string, color?: string) => <Radio color={color} fontSize={size} />,
       ligature: 'radio',
-      description: 'import { Radio } from "@epo/epods-svg-icons/lib/Icons/Radio"',
+      description: "import { Radio } from '@epo/epods-svg-icons/lib/Icons/Radio';",
     },
   },
   {
@@ -4868,7 +4861,7 @@ export const data = [
       text: 'QueuePlayNext',
       tag: (size: string, color?: string) => <QueuePlayNext color={color} fontSize={size} />,
       ligature: 'queue_play_next',
-      description: 'import { QueuePlayNext } from "@epo/epods-svg-icons/lib/Icons/QueuePlayNext"',
+      description: "import { QueuePlayNext } from '@epo/epods-svg-icons/lib/Icons/QueuePlayNext';",
     },
   },
   {
@@ -4877,7 +4870,7 @@ export const data = [
       text: 'QueueMusic',
       tag: (size: string, color?: string) => <QueueMusic color={color} fontSize={size} />,
       ligature: 'queue_music',
-      description: 'import { QueueMusic } from "@epo/epods-svg-icons/lib/Icons/QueueMusic"',
+      description: "import { QueueMusic } from '@epo/epods-svg-icons/lib/Icons/QueueMusic';",
     },
   },
   {
@@ -4886,7 +4879,7 @@ export const data = [
       text: 'Queue',
       tag: (size: string, color?: string) => <Queue color={color} fontSize={size} />,
       ligature: 'queue',
-      description: 'import { Queue } from "@epo/epods-svg-icons/lib/Icons/Queue"',
+      description: "import { Queue } from '@epo/epods-svg-icons/lib/Icons/Queue';",
     },
   },
   {
@@ -4895,7 +4888,7 @@ export const data = [
       text: 'QuestionAnswer',
       tag: (size: string, color?: string) => <QuestionAnswer color={color} fontSize={size} />,
       ligature: 'question_answer',
-      description: 'import { QuestionAnswer } from "@epo/epods-svg-icons/lib/Icons/QuestionAnswer"',
+      description: "import { QuestionAnswer } from '@epo/epods-svg-icons/lib/Icons/QuestionAnswer';",
     },
   },
   {
@@ -4904,7 +4897,7 @@ export const data = [
       text: 'Publish',
       tag: (size: string, color?: string) => <Publish color={color} fontSize={size} />,
       ligature: 'publish',
-      description: 'import { Publish } from "@epo/epods-svg-icons/lib/Icons/Publish"',
+      description: "import { Publish } from '@epo/epods-svg-icons/lib/Icons/Publish';",
     },
   },
   {
@@ -4913,7 +4906,7 @@ export const data = [
       text: 'Public',
       tag: (size: string, color?: string) => <Public color={color} fontSize={size} />,
       ligature: 'public',
-      description: 'import { Public } from "@epo/epods-svg-icons/lib/Icons/Public"',
+      description: "import { Public } from '@epo/epods-svg-icons/lib/Icons/Public';",
     },
   },
   {
@@ -4922,7 +4915,7 @@ export const data = [
       text: 'Psychology',
       tag: (size: string, color?: string) => <Psychology color={color} fontSize={size} />,
       ligature: 'psychology',
-      description: 'import { Psychology } from "@epo/epods-svg-icons/lib/Icons/Psychology"',
+      description: "import { Psychology } from '@epo/epods-svg-icons/lib/Icons/Psychology';",
     },
   },
   {
@@ -4931,7 +4924,7 @@ export const data = [
       text: 'ProcedureHelp',
       tag: (size: string, color?: string) => <ProcedureHelp color={color} fontSize={size} />,
       ligature: 'procedure_help',
-      description: 'import { ProcedureHelp } from "@epo/epods-svg-icons/lib/Icons/ProcedureHelp"',
+      description: "import { ProcedureHelp } from '@epo/epods-svg-icons/lib/Icons/ProcedureHelp';",
     },
   },
   {
@@ -4940,7 +4933,7 @@ export const data = [
       text: 'PrivateDoc',
       tag: (size: string, color?: string) => <PrivateDoc color={color} fontSize={size} />,
       ligature: 'private_doc',
-      description: 'import { PrivateDoc } from "@epo/epods-svg-icons/lib/Icons/PrivateDoc"',
+      description: "import { PrivateDoc } from '@epo/epods-svg-icons/lib/Icons/PrivateDoc';",
     },
   },
   {
@@ -4949,7 +4942,7 @@ export const data = [
       text: 'PriorityHigh',
       tag: (size: string, color?: string) => <PriorityHigh color={color} fontSize={size} />,
       ligature: 'priority_high',
-      description: 'import { PriorityHigh } from "@epo/epods-svg-icons/lib/Icons/PriorityHigh"',
+      description: "import { PriorityHigh } from '@epo/epods-svg-icons/lib/Icons/PriorityHigh';",
     },
   },
   {
@@ -4958,7 +4951,7 @@ export const data = [
       text: 'PriorArt',
       tag: (size: string, color?: string) => <PriorArt color={color} fontSize={size} />,
       ligature: 'prior_art',
-      description: 'import { PriorArt } from "@epo/epods-svg-icons/lib/Icons/PriorArt"',
+      description: "import { PriorArt } from '@epo/epods-svg-icons/lib/Icons/PriorArt';",
     },
   },
   {
@@ -4967,7 +4960,7 @@ export const data = [
       text: 'Print',
       tag: (size: string, color?: string) => <Print color={color} fontSize={size} />,
       ligature: 'print',
-      description: 'import { Print } from "@epo/epods-svg-icons/lib/Icons/Print"',
+      description: "import { Print } from '@epo/epods-svg-icons/lib/Icons/Print';",
     },
   },
   {
@@ -4976,7 +4969,7 @@ export const data = [
       text: 'PresentToAll',
       tag: (size: string, color?: string) => <PresentToAll color={color} fontSize={size} />,
       ligature: 'present_to_all',
-      description: 'import { PresentToAll } from "@epo/epods-svg-icons/lib/Icons/PresentToAll"',
+      description: "import { PresentToAll } from '@epo/epods-svg-icons/lib/Icons/PresentToAll';",
     },
   },
   {
@@ -4985,7 +4978,7 @@ export const data = [
       text: 'PregnantWoman',
       tag: (size: string, color?: string) => <PregnantWoman color={color} fontSize={size} />,
       ligature: 'pregnant_woman',
-      description: 'import { PregnantWoman } from "@epo/epods-svg-icons/lib/Icons/PregnantWoman"',
+      description: "import { PregnantWoman } from '@epo/epods-svg-icons/lib/Icons/PregnantWoman';",
     },
   },
   {
@@ -4994,7 +4987,7 @@ export const data = [
       text: 'PreclatoolLogo',
       tag: (size: string, color?: string) => <PreclatoolLogo color={color} fontSize={size} />,
       ligature: 'preclatool_logo',
-      description: 'import { PreclatoolLogo } from "@epo/epods-svg-icons/lib/Icons/PreclatoolLogo"',
+      description: "import { PreclatoolLogo } from '@epo/epods-svg-icons/lib/Icons/PreclatoolLogo';",
     },
   },
   {
@@ -5003,7 +4996,7 @@ export const data = [
       text: 'Preclatool',
       tag: (size: string, color?: string) => <Preclatool color={color} fontSize={size} />,
       ligature: 'preclatool_logo',
-      description: 'import { Preclatool } from "@epo/epods-svg-icons/lib/Icons/Preclatool"',
+      description: "import { Preclatool } from '@epo/epods-svg-icons/lib/Icons/Preclatool';",
     },
   },
   {
@@ -5012,7 +5005,7 @@ export const data = [
       text: 'Precla',
       tag: (size: string, color?: string) => <Precla color={color} fontSize={size} />,
       ligature: 'preclatool_logo',
-      description: 'import { Precla } from "@epo/epods-svg-icons/lib/Icons/Precla"',
+      description: "import { Precla } from '@epo/epods-svg-icons/lib/Icons/Precla';",
     },
   },
   {
@@ -5021,7 +5014,7 @@ export const data = [
       text: 'PreSearch',
       tag: (size: string, color?: string) => <PreSearch color={color} fontSize={size} />,
       ligature: 'pre-search',
-      description: 'import { PreSearch } from "@epo/epods-svg-icons/lib/Icons/PreSearch"',
+      description: "import { PreSearch } from '@epo/epods-svg-icons/lib/Icons/PreSearch';",
     },
   },
   {
@@ -5030,7 +5023,7 @@ export const data = [
       text: 'PowerpointDoc',
       tag: (size: string, color?: string) => <PowerpointDoc color={color} fontSize={size} />,
       ligature: 'powerpoint_doc',
-      description: 'import { PowerpointDoc } from "@epo/epods-svg-icons/lib/Icons/PowerpointDoc"',
+      description: "import { PowerpointDoc } from '@epo/epods-svg-icons/lib/Icons/PowerpointDoc';",
     },
   },
   {
@@ -5039,7 +5032,7 @@ export const data = [
       text: 'PowerSettingsNew',
       tag: (size: string, color?: string) => <PowerSettingsNew color={color} fontSize={size} />,
       ligature: 'power_settings_new',
-      description: 'import { PowerSettingsNew } from "@epo/epods-svg-icons/lib/Icons/PowerSettingsNew"',
+      description: "import { PowerSettingsNew } from '@epo/epods-svg-icons/lib/Icons/PowerSettingsNew';",
     },
   },
   {
@@ -5048,7 +5041,7 @@ export const data = [
       text: 'PowerInput',
       tag: (size: string, color?: string) => <PowerInput color={color} fontSize={size} />,
       ligature: 'power_input',
-      description: 'import { PowerInput } from "@epo/epods-svg-icons/lib/Icons/PowerInput"',
+      description: "import { PowerInput } from '@epo/epods-svg-icons/lib/Icons/PowerInput';",
     },
   },
   {
@@ -5057,7 +5050,7 @@ export const data = [
       text: 'Power',
       tag: (size: string, color?: string) => <Power color={color} fontSize={size} />,
       ligature: 'power',
-      description: 'import { Power } from "@epo/epods-svg-icons/lib/Icons/Power"',
+      description: "import { Power } from '@epo/epods-svg-icons/lib/Icons/Power';",
     },
   },
   {
@@ -5066,7 +5059,7 @@ export const data = [
       text: 'PostAddOutline',
       tag: (size: string, color?: string) => <PostAddOutline color={color} fontSize={size} />,
       ligature: 'post_add_outline',
-      description: 'import { PostAddOutline } from "@epo/epods-svg-icons/lib/Icons/PostAddOutline"',
+      description: "import { PostAddOutline } from '@epo/epods-svg-icons/lib/Icons/PostAddOutline';",
     },
   },
   {
@@ -5075,7 +5068,7 @@ export const data = [
       text: 'Portrait',
       tag: (size: string, color?: string) => <Portrait color={color} fontSize={size} />,
       ligature: 'portrait',
-      description: 'import { Portrait } from "@epo/epods-svg-icons/lib/Icons/Portrait"',
+      description: "import { Portrait } from '@epo/epods-svg-icons/lib/Icons/Portrait';",
     },
   },
   {
@@ -5084,7 +5077,7 @@ export const data = [
       text: 'PortableWifiOff',
       tag: (size: string, color?: string) => <PortableWifiOff color={color} fontSize={size} />,
       ligature: 'portable_wifi_off',
-      description: 'import { PortableWifiOff } from "@epo/epods-svg-icons/lib/Icons/PortableWifiOff"',
+      description: "import { PortableWifiOff } from '@epo/epods-svg-icons/lib/Icons/PortableWifiOff';",
     },
   },
   {
@@ -5093,7 +5086,7 @@ export const data = [
       text: 'Pool',
       tag: (size: string, color?: string) => <Pool color={color} fontSize={size} />,
       ligature: 'pool',
-      description: 'import { Pool } from "@epo/epods-svg-icons/lib/Icons/Pool"',
+      description: "import { Pool } from '@epo/epods-svg-icons/lib/Icons/Pool';",
     },
   },
   {
@@ -5102,7 +5095,7 @@ export const data = [
       text: 'Polymer',
       tag: (size: string, color?: string) => <Polymer color={color} fontSize={size} />,
       ligature: 'polymer',
-      description: 'import { Polymer } from "@epo/epods-svg-icons/lib/Icons/Polymer"',
+      description: "import { Polymer } from '@epo/epods-svg-icons/lib/Icons/Polymer';",
     },
   },
   {
@@ -5111,7 +5104,7 @@ export const data = [
       text: 'PollOutline',
       tag: (size: string, color?: string) => <PollOutline color={color} fontSize={size} />,
       ligature: 'poll_outline, assessment_outline, insert_chart_outline',
-      description: 'import { PollOutline } from "@epo/epods-svg-icons/lib/Icons/PollOutline"',
+      description: "import { PollOutline } from '@epo/epods-svg-icons/lib/Icons/PollOutline';",
     },
   },
   {
@@ -5120,7 +5113,7 @@ export const data = [
       text: 'Poll',
       tag: (size: string, color?: string) => <Poll color={color} fontSize={size} />,
       ligature: 'poll',
-      description: 'import { Poll } from "@epo/epods-svg-icons/lib/Icons/Poll"',
+      description: "import { Poll } from '@epo/epods-svg-icons/lib/Icons/Poll';",
     },
   },
   {
@@ -5129,7 +5122,7 @@ export const data = [
       text: 'Pointer',
       tag: (size: string, color?: string) => <Pointer color={color} fontSize={size} />,
       ligature: 'pointer',
-      description: 'import { Pointer } from "@epo/epods-svg-icons/lib/Icons/Pointer"',
+      description: "import { Pointer } from '@epo/epods-svg-icons/lib/Icons/Pointer';",
     },
   },
   {
@@ -5138,7 +5131,7 @@ export const data = [
       text: 'PlusOne',
       tag: (size: string, color?: string) => <PlusOne color={color} fontSize={size} />,
       ligature: 'plus_one',
-      description: 'import { PlusOne } from "@epo/epods-svg-icons/lib/Icons/PlusOne"',
+      description: "import { PlusOne } from '@epo/epods-svg-icons/lib/Icons/PlusOne';",
     },
   },
   {
@@ -5147,7 +5140,7 @@ export const data = [
       text: 'PlaylistPlay',
       tag: (size: string, color?: string) => <PlaylistPlay color={color} fontSize={size} />,
       ligature: 'playlist_play',
-      description: 'import { PlaylistPlay } from "@epo/epods-svg-icons/lib/Icons/PlaylistPlay"',
+      description: "import { PlaylistPlay } from '@epo/epods-svg-icons/lib/Icons/PlaylistPlay';",
     },
   },
   {
@@ -5156,7 +5149,7 @@ export const data = [
       text: 'PlaylistAddCheck',
       tag: (size: string, color?: string) => <PlaylistAddCheck color={color} fontSize={size} />,
       ligature: 'playlist_add_check',
-      description: 'import { PlaylistAddCheck } from "@epo/epods-svg-icons/lib/Icons/PlaylistAddCheck"',
+      description: "import { PlaylistAddCheck } from '@epo/epods-svg-icons/lib/Icons/PlaylistAddCheck';",
     },
   },
   {
@@ -5165,7 +5158,7 @@ export const data = [
       text: 'PlaylistAdd',
       tag: (size: string, color?: string) => <PlaylistAdd color={color} fontSize={size} />,
       ligature: 'playlist_add',
-      description: 'import { PlaylistAdd } from "@epo/epods-svg-icons/lib/Icons/PlaylistAdd"',
+      description: "import { PlaylistAdd } from '@epo/epods-svg-icons/lib/Icons/PlaylistAdd';",
     },
   },
   {
@@ -5174,7 +5167,7 @@ export const data = [
       text: 'PlayForWork',
       tag: (size: string, color?: string) => <PlayForWork color={color} fontSize={size} />,
       ligature: 'play_for_work',
-      description: 'import { PlayForWork } from "@epo/epods-svg-icons/lib/Icons/PlayForWork"',
+      description: "import { PlayForWork } from '@epo/epods-svg-icons/lib/Icons/PlayForWork';",
     },
   },
   {
@@ -5183,7 +5176,7 @@ export const data = [
       text: 'PlayCircleOutline',
       tag: (size: string, color?: string) => <PlayCircleOutline color={color} fontSize={size} />,
       ligature: 'play_circle_outline',
-      description: 'import { PlayCircleOutline } from "@epo/epods-svg-icons/lib/Icons/PlayCircleOutline"',
+      description: "import { PlayCircleOutline } from '@epo/epods-svg-icons/lib/Icons/PlayCircleOutline';",
     },
   },
   {
@@ -5192,7 +5185,7 @@ export const data = [
       text: 'PlayCircleFilled',
       tag: (size: string, color?: string) => <PlayCircleFilled color={color} fontSize={size} />,
       ligature: 'play_circle_filled',
-      description: 'import { PlayCircleFilled } from "@epo/epods-svg-icons/lib/Icons/PlayCircleFilled"',
+      description: "import { PlayCircleFilled } from '@epo/epods-svg-icons/lib/Icons/PlayCircleFilled';",
     },
   },
   {
@@ -5201,7 +5194,7 @@ export const data = [
       text: 'PlayArrow',
       tag: (size: string, color?: string) => <PlayArrow color={color} fontSize={size} />,
       ligature: 'play_arrow',
-      description: 'import { PlayArrow } from "@epo/epods-svg-icons/lib/Icons/PlayArrow"',
+      description: "import { PlayArrow } from '@epo/epods-svg-icons/lib/Icons/PlayArrow';",
     },
   },
   {
@@ -5210,7 +5203,7 @@ export const data = [
       text: 'PlanningToolLogo',
       tag: (size: string, color?: string) => <PlanningToolLogo color={color} fontSize={size} />,
       ligature: 'planning_tool_logo',
-      description: 'import { PlanningToolLogo } from "@epo/epods-svg-icons/lib/Icons/PlanningToolLogo"',
+      description: "import { PlanningToolLogo } from '@epo/epods-svg-icons/lib/Icons/PlanningToolLogo';",
     },
   },
   {
@@ -5219,7 +5212,7 @@ export const data = [
       text: 'PlanningTool',
       tag: (size: string, color?: string) => <PlanningTool color={color} fontSize={size} />,
       ligature: 'planning_tool_logo',
-      description: 'import { PlanningTool } from "@epo/epods-svg-icons/lib/Icons/PlanningTool"',
+      description: "import { PlanningTool } from '@epo/epods-svg-icons/lib/Icons/PlanningTool';",
     },
   },
   {
@@ -5228,7 +5221,7 @@ export const data = [
       text: 'Place',
       tag: (size: string, color?: string) => <Place color={color} fontSize={size} />,
       ligature: 'room',
-      description: 'import { Place } from "@epo/epods-svg-icons/lib/Icons/Place"',
+      description: "import { Place } from '@epo/epods-svg-icons/lib/Icons/Place';",
     },
   },
   {
@@ -5237,7 +5230,7 @@ export const data = [
       text: 'PinOutline',
       tag: (size: string, color?: string) => <PinOutline color={color} fontSize={size} />,
       ligature: 'pin_outline',
-      description: 'import { PinOutline } from "@epo/epods-svg-icons/lib/Icons/PinOutline"',
+      description: "import { PinOutline } from '@epo/epods-svg-icons/lib/Icons/PinOutline';",
     },
   },
   {
@@ -5246,7 +5239,7 @@ export const data = [
       text: 'PinOffOutline',
       tag: (size: string, color?: string) => <PinOffOutline color={color} fontSize={size} />,
       ligature: 'pin_off_outline',
-      description: 'import { PinOffOutline } from "@epo/epods-svg-icons/lib/Icons/PinOffOutline"',
+      description: "import { PinOffOutline } from '@epo/epods-svg-icons/lib/Icons/PinOffOutline';",
     },
   },
   {
@@ -5255,7 +5248,7 @@ export const data = [
       text: 'PinOff',
       tag: (size: string, color?: string) => <PinOff color={color} fontSize={size} />,
       ligature: 'pin_off',
-      description: 'import { PinOff } from "@epo/epods-svg-icons/lib/Icons/PinOff"',
+      description: "import { PinOff } from '@epo/epods-svg-icons/lib/Icons/PinOff';",
     },
   },
   {
@@ -5264,7 +5257,7 @@ export const data = [
       text: 'PinDrop',
       tag: (size: string, color?: string) => <PinDrop color={color} fontSize={size} />,
       ligature: 'pin_drop',
-      description: 'import { PinDrop } from "@epo/epods-svg-icons/lib/Icons/PinDrop"',
+      description: "import { PinDrop } from '@epo/epods-svg-icons/lib/Icons/PinDrop';",
     },
   },
   {
@@ -5273,7 +5266,7 @@ export const data = [
       text: 'Pin',
       tag: (size: string, color?: string) => <Pin color={color} fontSize={size} />,
       ligature: 'pin',
-      description: 'import { Pin } from "@epo/epods-svg-icons/lib/Icons/Pin"',
+      description: "import { Pin } from '@epo/epods-svg-icons/lib/Icons/Pin';",
     },
   },
   {
@@ -5282,7 +5275,7 @@ export const data = [
       text: 'PieChartOutlined',
       tag: (size: string, color?: string) => <PieChartOutlined color={color} fontSize={size} />,
       ligature: 'pie_chart_outlined',
-      description: 'import { PieChartOutlined } from "@epo/epods-svg-icons/lib/Icons/PieChartOutlined"',
+      description: "import { PieChartOutlined } from '@epo/epods-svg-icons/lib/Icons/PieChartOutlined';",
     },
   },
   {
@@ -5291,7 +5284,7 @@ export const data = [
       text: 'PieChart',
       tag: (size: string, color?: string) => <PieChart color={color} fontSize={size} />,
       ligature: 'pie_chart',
-      description: 'import { PieChart } from "@epo/epods-svg-icons/lib/Icons/PieChart"',
+      description: "import { PieChart } from '@epo/epods-svg-icons/lib/Icons/PieChart';",
     },
   },
   {
@@ -5300,7 +5293,7 @@ export const data = [
       text: 'PictureInPictureAlt',
       tag: (size: string, color?: string) => <PictureInPictureAlt color={color} fontSize={size} />,
       ligature: 'picture_in_picture_alt',
-      description: 'import { PictureInPictureAlt } from "@epo/epods-svg-icons/lib/Icons/PictureInPictureAlt"',
+      description: "import { PictureInPictureAlt } from '@epo/epods-svg-icons/lib/Icons/PictureInPictureAlt';",
     },
   },
   {
@@ -5309,7 +5302,7 @@ export const data = [
       text: 'PictureInPicture',
       tag: (size: string, color?: string) => <PictureInPicture color={color} fontSize={size} />,
       ligature: 'picture_in_picture',
-      description: 'import { PictureInPicture } from "@epo/epods-svg-icons/lib/Icons/PictureInPicture"',
+      description: "import { PictureInPicture } from '@epo/epods-svg-icons/lib/Icons/PictureInPicture';",
     },
   },
   {
@@ -5318,7 +5311,7 @@ export const data = [
       text: 'PictureAsPdf',
       tag: (size: string, color?: string) => <PictureAsPdf color={color} fontSize={size} />,
       ligature: 'picture_as_pdf',
-      description: 'import { PictureAsPdf } from "@epo/epods-svg-icons/lib/Icons/PictureAsPdf"',
+      description: "import { PictureAsPdf } from '@epo/epods-svg-icons/lib/Icons/PictureAsPdf';",
     },
   },
   {
@@ -5327,7 +5320,7 @@ export const data = [
       text: 'PhotoSizeSelectSmall',
       tag: (size: string, color?: string) => <PhotoSizeSelectSmall color={color} fontSize={size} />,
       ligature: 'photo_size_select_small',
-      description: 'import { PhotoSizeSelectSmall } from "@epo/epods-svg-icons/lib/Icons/PhotoSizeSelectSmall"',
+      description: "import { PhotoSizeSelectSmall } from '@epo/epods-svg-icons/lib/Icons/PhotoSizeSelectSmall';",
     },
   },
   {
@@ -5336,7 +5329,7 @@ export const data = [
       text: 'PhotoSizeSelectLarge',
       tag: (size: string, color?: string) => <PhotoSizeSelectLarge color={color} fontSize={size} />,
       ligature: 'photo_size_select_large',
-      description: 'import { PhotoSizeSelectLarge } from "@epo/epods-svg-icons/lib/Icons/PhotoSizeSelectLarge"',
+      description: "import { PhotoSizeSelectLarge } from '@epo/epods-svg-icons/lib/Icons/PhotoSizeSelectLarge';",
     },
   },
   {
@@ -5345,7 +5338,7 @@ export const data = [
       text: 'PhotoSizeSelectActual',
       tag: (size: string, color?: string) => <PhotoSizeSelectActual color={color} fontSize={size} />,
       ligature: 'photo_size_select_actual',
-      description: 'import { PhotoSizeSelectActual } from "@epo/epods-svg-icons/lib/Icons/PhotoSizeSelectActual"',
+      description: "import { PhotoSizeSelectActual } from '@epo/epods-svg-icons/lib/Icons/PhotoSizeSelectActual';",
     },
   },
   {
@@ -5354,7 +5347,7 @@ export const data = [
       text: 'PhotoOutline',
       tag: (size: string, color?: string) => <PhotoOutline color={color} fontSize={size} />,
       ligature: 'image_outline, photo_outline',
-      description: 'import { PhotoOutline } from "@epo/epods-svg-icons/lib/Icons/PhotoOutline"',
+      description: "import { PhotoOutline } from '@epo/epods-svg-icons/lib/Icons/PhotoOutline';",
     },
   },
   {
@@ -5363,7 +5356,7 @@ export const data = [
       text: 'PhotoLibrary',
       tag: (size: string, color?: string) => <PhotoLibrary color={color} fontSize={size} />,
       ligature: 'photo_library',
-      description: 'import { PhotoLibrary } from "@epo/epods-svg-icons/lib/Icons/PhotoLibrary"',
+      description: "import { PhotoLibrary } from '@epo/epods-svg-icons/lib/Icons/PhotoLibrary';",
     },
   },
   {
@@ -5372,7 +5365,7 @@ export const data = [
       text: 'PhotoFilter',
       tag: (size: string, color?: string) => <PhotoFilter color={color} fontSize={size} />,
       ligature: 'photo_filter',
-      description: 'import { PhotoFilter } from "@epo/epods-svg-icons/lib/Icons/PhotoFilter"',
+      description: "import { PhotoFilter } from '@epo/epods-svg-icons/lib/Icons/PhotoFilter';",
     },
   },
   {
@@ -5381,7 +5374,7 @@ export const data = [
       text: 'PhotoCamera',
       tag: (size: string, color?: string) => <PhotoCamera color={color} fontSize={size} />,
       ligature: 'photo_camera',
-      description: 'import { PhotoCamera } from "@epo/epods-svg-icons/lib/Icons/PhotoCamera"',
+      description: "import { PhotoCamera } from '@epo/epods-svg-icons/lib/Icons/PhotoCamera';",
     },
   },
   {
@@ -5390,7 +5383,7 @@ export const data = [
       text: 'PhotoAlbum',
       tag: (size: string, color?: string) => <PhotoAlbum color={color} fontSize={size} />,
       ligature: 'photo_album',
-      description: 'import { PhotoAlbum } from "@epo/epods-svg-icons/lib/Icons/PhotoAlbum"',
+      description: "import { PhotoAlbum } from '@epo/epods-svg-icons/lib/Icons/PhotoAlbum';",
     },
   },
   {
@@ -5399,7 +5392,7 @@ export const data = [
       text: 'Photo',
       tag: (size: string, color?: string) => <Photo color={color} fontSize={size} />,
       ligature: 'photo, image1, figures',
-      description: 'import { Photo } from "@epo/epods-svg-icons/lib/Icons/Photo"',
+      description: "import { Photo } from '@epo/epods-svg-icons/lib/Icons/Photo';",
     },
   },
   {
@@ -5408,7 +5401,7 @@ export const data = [
       text: 'PhonelinkSetup',
       tag: (size: string, color?: string) => <PhonelinkSetup color={color} fontSize={size} />,
       ligature: 'phonelink_setup',
-      description: 'import { PhonelinkSetup } from "@epo/epods-svg-icons/lib/Icons/PhonelinkSetup"',
+      description: "import { PhonelinkSetup } from '@epo/epods-svg-icons/lib/Icons/PhonelinkSetup';",
     },
   },
   {
@@ -5417,7 +5410,7 @@ export const data = [
       text: 'PhonelinkRing',
       tag: (size: string, color?: string) => <PhonelinkRing color={color} fontSize={size} />,
       ligature: 'phonelink_ring',
-      description: 'import { PhonelinkRing } from "@epo/epods-svg-icons/lib/Icons/PhonelinkRing"',
+      description: "import { PhonelinkRing } from '@epo/epods-svg-icons/lib/Icons/PhonelinkRing';",
     },
   },
   {
@@ -5426,7 +5419,7 @@ export const data = [
       text: 'PhonelinkOff',
       tag: (size: string, color?: string) => <PhonelinkOff color={color} fontSize={size} />,
       ligature: 'phonelink_off',
-      description: 'import { PhonelinkOff } from "@epo/epods-svg-icons/lib/Icons/PhonelinkOff"',
+      description: "import { PhonelinkOff } from '@epo/epods-svg-icons/lib/Icons/PhonelinkOff';",
     },
   },
   {
@@ -5435,7 +5428,7 @@ export const data = [
       text: 'PhonelinkLock',
       tag: (size: string, color?: string) => <PhonelinkLock color={color} fontSize={size} />,
       ligature: 'phonelink_lock',
-      description: 'import { PhonelinkLock } from "@epo/epods-svg-icons/lib/Icons/PhonelinkLock"',
+      description: "import { PhonelinkLock } from '@epo/epods-svg-icons/lib/Icons/PhonelinkLock';",
     },
   },
   {
@@ -5444,7 +5437,7 @@ export const data = [
       text: 'PhonelinkErase',
       tag: (size: string, color?: string) => <PhonelinkErase color={color} fontSize={size} />,
       ligature: 'phonelink_erase',
-      description: 'import { PhonelinkErase } from "@epo/epods-svg-icons/lib/Icons/PhonelinkErase"',
+      description: "import { PhonelinkErase } from '@epo/epods-svg-icons/lib/Icons/PhonelinkErase';",
     },
   },
   {
@@ -5453,7 +5446,7 @@ export const data = [
       text: 'Phonelink',
       tag: (size: string, color?: string) => <Phonelink color={color} fontSize={size} />,
       ligature: 'phonelink',
-      description: 'import { Phonelink } from "@epo/epods-svg-icons/lib/Icons/Phonelink"',
+      description: "import { Phonelink } from '@epo/epods-svg-icons/lib/Icons/Phonelink';",
     },
   },
   {
@@ -5462,7 +5455,7 @@ export const data = [
       text: 'PhonePaused',
       tag: (size: string, color?: string) => <PhonePaused color={color} fontSize={size} />,
       ligature: 'phone_paused',
-      description: 'import { PhonePaused } from "@epo/epods-svg-icons/lib/Icons/PhonePaused"',
+      description: "import { PhonePaused } from '@epo/epods-svg-icons/lib/Icons/PhonePaused';",
     },
   },
   {
@@ -5471,7 +5464,7 @@ export const data = [
       text: 'PhoneMissed',
       tag: (size: string, color?: string) => <PhoneMissed color={color} fontSize={size} />,
       ligature: 'phone_missed',
-      description: 'import { PhoneMissed } from "@epo/epods-svg-icons/lib/Icons/PhoneMissed"',
+      description: "import { PhoneMissed } from '@epo/epods-svg-icons/lib/Icons/PhoneMissed';",
     },
   },
   {
@@ -5480,7 +5473,7 @@ export const data = [
       text: 'PhoneLog',
       tag: (size: string, color?: string) => <PhoneLog color={color} fontSize={size} />,
       ligature: 'phone_log',
-      description: 'import { PhoneLog } from "@epo/epods-svg-icons/lib/Icons/PhoneLog"',
+      description: "import { PhoneLog } from '@epo/epods-svg-icons/lib/Icons/PhoneLog';",
     },
   },
   {
@@ -5489,7 +5482,7 @@ export const data = [
       text: 'PhoneLocked',
       tag: (size: string, color?: string) => <PhoneLocked color={color} fontSize={size} />,
       ligature: 'phone_locked',
-      description: 'import { PhoneLocked } from "@epo/epods-svg-icons/lib/Icons/PhoneLocked"',
+      description: "import { PhoneLocked } from '@epo/epods-svg-icons/lib/Icons/PhoneLocked';",
     },
   },
   {
@@ -5498,7 +5491,7 @@ export const data = [
       text: 'PhoneIphone',
       tag: (size: string, color?: string) => <PhoneIphone color={color} fontSize={size} />,
       ligature: 'phone_iphone',
-      description: 'import { PhoneIphone } from "@epo/epods-svg-icons/lib/Icons/PhoneIphone"',
+      description: "import { PhoneIphone } from '@epo/epods-svg-icons/lib/Icons/PhoneIphone';",
     },
   },
   {
@@ -5507,7 +5500,7 @@ export const data = [
       text: 'PhoneInTalk',
       tag: (size: string, color?: string) => <PhoneInTalk color={color} fontSize={size} />,
       ligature: 'phone_in_talk',
-      description: 'import { PhoneInTalk } from "@epo/epods-svg-icons/lib/Icons/PhoneInTalk"',
+      description: "import { PhoneInTalk } from '@epo/epods-svg-icons/lib/Icons/PhoneInTalk';",
     },
   },
   {
@@ -5516,7 +5509,7 @@ export const data = [
       text: 'PhoneForwarded',
       tag: (size: string, color?: string) => <PhoneForwarded color={color} fontSize={size} />,
       ligature: 'phone_forwarded',
-      description: 'import { PhoneForwarded } from "@epo/epods-svg-icons/lib/Icons/PhoneForwarded"',
+      description: "import { PhoneForwarded } from '@epo/epods-svg-icons/lib/Icons/PhoneForwarded';",
     },
   },
   {
@@ -5525,7 +5518,7 @@ export const data = [
       text: 'PhoneDial',
       tag: (size: string, color?: string) => <PhoneDial color={color} fontSize={size} />,
       ligature: 'phone_dial',
-      description: 'import { PhoneDial } from "@epo/epods-svg-icons/lib/Icons/PhoneDial"',
+      description: "import { PhoneDial } from '@epo/epods-svg-icons/lib/Icons/PhoneDial';",
     },
   },
   {
@@ -5534,7 +5527,7 @@ export const data = [
       text: 'PhoneBluetoothSpeaker',
       tag: (size: string, color?: string) => <PhoneBluetoothSpeaker color={color} fontSize={size} />,
       ligature: 'phone_bluetooth_speaker',
-      description: 'import { PhoneBluetoothSpeaker } from "@epo/epods-svg-icons/lib/Icons/PhoneBluetoothSpeaker"',
+      description: "import { PhoneBluetoothSpeaker } from '@epo/epods-svg-icons/lib/Icons/PhoneBluetoothSpeaker';",
     },
   },
   {
@@ -5543,7 +5536,7 @@ export const data = [
       text: 'PhoneAndroid',
       tag: (size: string, color?: string) => <PhoneAndroid color={color} fontSize={size} />,
       ligature: 'phone_android',
-      description: 'import { PhoneAndroid } from "@epo/epods-svg-icons/lib/Icons/PhoneAndroid"',
+      description: "import { PhoneAndroid } from '@epo/epods-svg-icons/lib/Icons/PhoneAndroid';",
     },
   },
   {
@@ -5552,7 +5545,7 @@ export const data = [
       text: 'Phone',
       tag: (size: string, color?: string) => <Phone color={color} fontSize={size} />,
       ligature: 'phone',
-      description: 'import { Phone } from "@epo/epods-svg-icons/lib/Icons/Phone"',
+      description: "import { Phone } from '@epo/epods-svg-icons/lib/Icons/Phone';",
     },
   },
   {
@@ -5561,7 +5554,7 @@ export const data = [
       text: 'Pets',
       tag: (size: string, color?: string) => <Pets color={color} fontSize={size} />,
       ligature: 'pets',
-      description: 'import { Pets } from "@epo/epods-svg-icons/lib/Icons/Pets"',
+      description: "import { Pets } from '@epo/epods-svg-icons/lib/Icons/Pets';",
     },
   },
   {
@@ -5570,7 +5563,7 @@ export const data = [
       text: 'PersonalVideo',
       tag: (size: string, color?: string) => <PersonalVideo color={color} fontSize={size} />,
       ligature: 'personal_video',
-      description: 'import { PersonalVideo } from "@epo/epods-svg-icons/lib/Icons/PersonalVideo"',
+      description: "import { PersonalVideo } from '@epo/epods-svg-icons/lib/Icons/PersonalVideo';",
     },
   },
   {
@@ -5579,7 +5572,7 @@ export const data = [
       text: 'PersonSearchOutline',
       tag: (size: string, color?: string) => <PersonSearchOutline color={color} fontSize={size} />,
       ligature: 'person_search_outline',
-      description: 'import { PersonSearchOutline } from "@epo/epods-svg-icons/lib/Icons/PersonSearchOutline"',
+      description: "import { PersonSearchOutline } from '@epo/epods-svg-icons/lib/Icons/PersonSearchOutline';",
     },
   },
   {
@@ -5588,7 +5581,7 @@ export const data = [
       text: 'PersonSearch',
       tag: (size: string, color?: string) => <PersonSearch color={color} fontSize={size} />,
       ligature: 'person_search',
-      description: 'import { PersonSearch } from "@epo/epods-svg-icons/lib/Icons/PersonSearch"',
+      description: "import { PersonSearch } from '@epo/epods-svg-icons/lib/Icons/PersonSearch';",
     },
   },
   {
@@ -5597,7 +5590,7 @@ export const data = [
       text: 'PersonPinCircle',
       tag: (size: string, color?: string) => <PersonPinCircle color={color} fontSize={size} />,
       ligature: 'person_pin_circle',
-      description: 'import { PersonPinCircle } from "@epo/epods-svg-icons/lib/Icons/PersonPinCircle"',
+      description: "import { PersonPinCircle } from '@epo/epods-svg-icons/lib/Icons/PersonPinCircle';",
     },
   },
   {
@@ -5606,7 +5599,7 @@ export const data = [
       text: 'PersonPin',
       tag: (size: string, color?: string) => <PersonPin color={color} fontSize={size} />,
       ligature: 'person_pin',
-      description: 'import { PersonPin } from "@epo/epods-svg-icons/lib/Icons/PersonPin"',
+      description: "import { PersonPin } from '@epo/epods-svg-icons/lib/Icons/PersonPin';",
     },
   },
   {
@@ -5615,7 +5608,7 @@ export const data = [
       text: 'PersonOutline',
       tag: (size: string, color?: string) => <PersonOutline color={color} fontSize={size} />,
       ligature: 'person_outline',
-      description: 'import { PersonOutline } from "@epo/epods-svg-icons/lib/Icons/PersonOutline"',
+      description: "import { PersonOutline } from '@epo/epods-svg-icons/lib/Icons/PersonOutline';",
     },
   },
   {
@@ -5624,7 +5617,7 @@ export const data = [
       text: 'PersonAdd',
       tag: (size: string, color?: string) => <PersonAdd color={color} fontSize={size} />,
       ligature: 'person_add',
-      description: 'import { PersonAdd } from "@epo/epods-svg-icons/lib/Icons/PersonAdd"',
+      description: "import { PersonAdd } from '@epo/epods-svg-icons/lib/Icons/PersonAdd';",
     },
   },
   {
@@ -5633,7 +5626,7 @@ export const data = [
       text: 'Person',
       tag: (size: string, color?: string) => <Person color={color} fontSize={size} />,
       ligature: 'person',
-      description: 'import { Person } from "@epo/epods-svg-icons/lib/Icons/Person"',
+      description: "import { Person } from '@epo/epods-svg-icons/lib/Icons/Person';",
     },
   },
   {
@@ -5642,7 +5635,7 @@ export const data = [
       text: 'PermScanWifi',
       tag: (size: string, color?: string) => <PermScanWifi color={color} fontSize={size} />,
       ligature: 'perm_scan_wifi',
-      description: 'import { PermScanWifi } from "@epo/epods-svg-icons/lib/Icons/PermScanWifi"',
+      description: "import { PermScanWifi } from '@epo/epods-svg-icons/lib/Icons/PermScanWifi';",
     },
   },
   {
@@ -5651,7 +5644,7 @@ export const data = [
       text: 'PermPhoneMsg',
       tag: (size: string, color?: string) => <PermPhoneMsg color={color} fontSize={size} />,
       ligature: 'perm_phone_msg',
-      description: 'import { PermPhoneMsg } from "@epo/epods-svg-icons/lib/Icons/PermPhoneMsg"',
+      description: "import { PermPhoneMsg } from '@epo/epods-svg-icons/lib/Icons/PermPhoneMsg';",
     },
   },
   {
@@ -5660,7 +5653,7 @@ export const data = [
       text: 'PermMedia',
       tag: (size: string, color?: string) => <PermMedia color={color} fontSize={size} />,
       ligature: 'perm_media',
-      description: 'import { PermMedia } from "@epo/epods-svg-icons/lib/Icons/PermMedia"',
+      description: "import { PermMedia } from '@epo/epods-svg-icons/lib/Icons/PermMedia';",
     },
   },
   {
@@ -5669,7 +5662,7 @@ export const data = [
       text: 'PermIdentity',
       tag: (size: string, color?: string) => <PermIdentity color={color} fontSize={size} />,
       ligature: 'person_outline',
-      description: 'import { PermIdentity } from "@epo/epods-svg-icons/lib/Icons/PermIdentity"',
+      description: "import { PermIdentity } from '@epo/epods-svg-icons/lib/Icons/PermIdentity';",
     },
   },
   {
@@ -5678,7 +5671,7 @@ export const data = [
       text: 'PermDeviceInformation',
       tag: (size: string, color?: string) => <PermDeviceInformation color={color} fontSize={size} />,
       ligature: 'perm_device_information',
-      description: 'import { PermDeviceInformation } from "@epo/epods-svg-icons/lib/Icons/PermDeviceInformation"',
+      description: "import { PermDeviceInformation } from '@epo/epods-svg-icons/lib/Icons/PermDeviceInformation';",
     },
   },
   {
@@ -5687,7 +5680,7 @@ export const data = [
       text: 'PermDataSetting',
       tag: (size: string, color?: string) => <PermDataSetting color={color} fontSize={size} />,
       ligature: 'perm_data_setting',
-      description: 'import { PermDataSetting } from "@epo/epods-svg-icons/lib/Icons/PermDataSetting"',
+      description: "import { PermDataSetting } from '@epo/epods-svg-icons/lib/Icons/PermDataSetting';",
     },
   },
   {
@@ -5696,7 +5689,7 @@ export const data = [
       text: 'PermContactCalendar',
       tag: (size: string, color?: string) => <PermContactCalendar color={color} fontSize={size} />,
       ligature: 'perm_contact_calendar',
-      description: 'import { PermContactCalendar } from "@epo/epods-svg-icons/lib/Icons/PermContactCalendar"',
+      description: "import { PermContactCalendar } from '@epo/epods-svg-icons/lib/Icons/PermContactCalendar';",
     },
   },
   {
@@ -5705,7 +5698,7 @@ export const data = [
       text: 'PermCameraMic',
       tag: (size: string, color?: string) => <PermCameraMic color={color} fontSize={size} />,
       ligature: 'perm_camera_mic',
-      description: 'import { PermCameraMic } from "@epo/epods-svg-icons/lib/Icons/PermCameraMic"',
+      description: "import { PermCameraMic } from '@epo/epods-svg-icons/lib/Icons/PermCameraMic';",
     },
   },
   {
@@ -5714,7 +5707,7 @@ export const data = [
       text: 'PerformedActions',
       tag: (size: string, color?: string) => <PerformedActions color={color} fontSize={size} />,
       ligature: 'performed_actions',
-      description: 'import { PerformedActions } from "@epo/epods-svg-icons/lib/Icons/PerformedActions"',
+      description: "import { PerformedActions } from '@epo/epods-svg-icons/lib/Icons/PerformedActions';",
     },
   },
   {
@@ -5723,7 +5716,7 @@ export const data = [
       text: 'PeopleOutline',
       tag: (size: string, color?: string) => <PeopleOutline color={color} fontSize={size} />,
       ligature: 'people_outline',
-      description: 'import { PeopleOutline } from "@epo/epods-svg-icons/lib/Icons/PeopleOutline"',
+      description: "import { PeopleOutline } from '@epo/epods-svg-icons/lib/Icons/PeopleOutline';",
     },
   },
   {
@@ -5732,7 +5725,7 @@ export const data = [
       text: 'People',
       tag: (size: string, color?: string) => <People color={color} fontSize={size} />,
       ligature: 'people',
-      description: 'import { People } from "@epo/epods-svg-icons/lib/Icons/People"',
+      description: "import { People } from '@epo/epods-svg-icons/lib/Icons/People';",
     },
   },
   {
@@ -5741,7 +5734,7 @@ export const data = [
       text: 'PendingActions',
       tag: (size: string, color?: string) => <PendingActions color={color} fontSize={size} />,
       ligature: 'pending_actions',
-      description: 'import { PendingActions } from "@epo/epods-svg-icons/lib/Icons/PendingActions"',
+      description: "import { PendingActions } from '@epo/epods-svg-icons/lib/Icons/PendingActions';",
     },
   },
   {
@@ -5750,7 +5743,7 @@ export const data = [
       text: 'Pending',
       tag: (size: string, color?: string) => <Pending color={color} fontSize={size} />,
       ligature: 'pending',
-      description: 'import { Pending } from "@epo/epods-svg-icons/lib/Icons/Pending"',
+      description: "import { Pending } from '@epo/epods-svg-icons/lib/Icons/Pending';",
     },
   },
   {
@@ -5759,7 +5752,7 @@ export const data = [
       text: 'PencilBoxMultiple',
       tag: (size: string, color?: string) => <PencilBoxMultiple color={color} fontSize={size} />,
       ligature: 'pencil_box_multiple',
-      description: 'import { PencilBoxMultiple } from "@epo/epods-svg-icons/lib/Icons/PencilBoxMultiple"',
+      description: "import { PencilBoxMultiple } from '@epo/epods-svg-icons/lib/Icons/PencilBoxMultiple';",
     },
   },
   {
@@ -5768,7 +5761,7 @@ export const data = [
       text: 'Pen',
       tag: (size: string, color?: string) => <Pen color={color} fontSize={size} />,
       ligature: 'pen',
-      description: 'import { Pen } from "@epo/epods-svg-icons/lib/Icons/Pen"',
+      description: "import { Pen } from '@epo/epods-svg-icons/lib/Icons/Pen';",
     },
   },
   {
@@ -5777,7 +5770,7 @@ export const data = [
       text: 'PdfDoc',
       tag: (size: string, color?: string) => <PdfDoc color={color} fontSize={size} />,
       ligature: 'pdf_doc',
-      description: 'import { PdfDoc } from "@epo/epods-svg-icons/lib/Icons/PdfDoc"',
+      description: "import { PdfDoc } from '@epo/epods-svg-icons/lib/Icons/PdfDoc';",
     },
   },
   {
@@ -5786,7 +5779,7 @@ export const data = [
       text: 'Payment',
       tag: (size: string, color?: string) => <Payment color={color} fontSize={size} />,
       ligature: 'payment',
-      description: 'import { Payment } from "@epo/epods-svg-icons/lib/Icons/Payment"',
+      description: "import { Payment } from '@epo/epods-svg-icons/lib/Icons/Payment';",
     },
   },
   {
@@ -5795,7 +5788,7 @@ export const data = [
       text: 'PauseCircleOutline',
       tag: (size: string, color?: string) => <PauseCircleOutline color={color} fontSize={size} />,
       ligature: 'pause_circle_outline',
-      description: 'import { PauseCircleOutline } from "@epo/epods-svg-icons/lib/Icons/PauseCircleOutline"',
+      description: "import { PauseCircleOutline } from '@epo/epods-svg-icons/lib/Icons/PauseCircleOutline';",
     },
   },
   {
@@ -5804,7 +5797,7 @@ export const data = [
       text: 'PauseCircleFilled',
       tag: (size: string, color?: string) => <PauseCircleFilled color={color} fontSize={size} />,
       ligature: 'pause_circle_filled',
-      description: 'import { PauseCircleFilled } from "@epo/epods-svg-icons/lib/Icons/PauseCircleFilled"',
+      description: "import { PauseCircleFilled } from '@epo/epods-svg-icons/lib/Icons/PauseCircleFilled';",
     },
   },
   {
@@ -5813,7 +5806,7 @@ export const data = [
       text: 'Pause',
       tag: (size: string, color?: string) => <Pause color={color} fontSize={size} />,
       ligature: 'pause',
-      description: 'import { Pause } from "@epo/epods-svg-icons/lib/Icons/Pause"',
+      description: "import { Pause } from '@epo/epods-svg-icons/lib/Icons/Pause';",
     },
   },
   {
@@ -5822,7 +5815,7 @@ export const data = [
       text: 'Patlib',
       tag: (size: string, color?: string) => <Patlib color={color} fontSize={size} />,
       ligature: 'connect_without_contact, patlib',
-      description: 'import { Patlib } from "@epo/epods-svg-icons/lib/Icons/Patlib"',
+      description: "import { Patlib } from '@epo/epods-svg-icons/lib/Icons/Patlib';",
     },
   },
   {
@@ -5831,7 +5824,7 @@ export const data = [
       text: 'Passport',
       tag: (size: string, color?: string) => <Passport color={color} fontSize={size} />,
       ligature: 'passport',
-      description: 'import { Passport } from "@epo/epods-svg-icons/lib/Icons/Passport"',
+      description: "import { Passport } from '@epo/epods-svg-icons/lib/Icons/Passport';",
     },
   },
   {
@@ -5840,7 +5833,7 @@ export const data = [
       text: 'PartyMode',
       tag: (size: string, color?: string) => <PartyMode color={color} fontSize={size} />,
       ligature: 'party_mode',
-      description: 'import { PartyMode } from "@epo/epods-svg-icons/lib/Icons/PartyMode"',
+      description: "import { PartyMode } from '@epo/epods-svg-icons/lib/Icons/PartyMode';",
     },
   },
   {
@@ -5849,7 +5842,7 @@ export const data = [
       text: 'PartialRefund',
       tag: (size: string, color?: string) => <PartialRefund color={color} fontSize={size} />,
       ligature: 'partial_refund',
-      description: 'import { PartialRefund } from "@epo/epods-svg-icons/lib/Icons/PartialRefund"',
+      description: "import { PartialRefund } from '@epo/epods-svg-icons/lib/Icons/PartialRefund';",
     },
   },
   {
@@ -5858,7 +5851,7 @@ export const data = [
       text: 'PanoramaWideAngle',
       tag: (size: string, color?: string) => <PanoramaWideAngle color={color} fontSize={size} />,
       ligature: 'panorama_wide_angle',
-      description: 'import { PanoramaWideAngle } from "@epo/epods-svg-icons/lib/Icons/PanoramaWideAngle"',
+      description: "import { PanoramaWideAngle } from '@epo/epods-svg-icons/lib/Icons/PanoramaWideAngle';",
     },
   },
   {
@@ -5867,7 +5860,7 @@ export const data = [
       text: 'PanoramaVertical',
       tag: (size: string, color?: string) => <PanoramaVertical color={color} fontSize={size} />,
       ligature: 'panorama_vertical',
-      description: 'import { PanoramaVertical } from "@epo/epods-svg-icons/lib/Icons/PanoramaVertical"',
+      description: "import { PanoramaVertical } from '@epo/epods-svg-icons/lib/Icons/PanoramaVertical';",
     },
   },
   {
@@ -5876,7 +5869,7 @@ export const data = [
       text: 'PanoramaHorizontal',
       tag: (size: string, color?: string) => <PanoramaHorizontal color={color} fontSize={size} />,
       ligature: 'panorama_horizontal',
-      description: 'import { PanoramaHorizontal } from "@epo/epods-svg-icons/lib/Icons/PanoramaHorizontal"',
+      description: "import { PanoramaHorizontal } from '@epo/epods-svg-icons/lib/Icons/PanoramaHorizontal';",
     },
   },
   {
@@ -5885,7 +5878,7 @@ export const data = [
       text: 'PanoramaFishEye',
       tag: (size: string, color?: string) => <PanoramaFishEye color={color} fontSize={size} />,
       ligature: 'radio_button_unchecked',
-      description: 'import { PanoramaFishEye } from "@epo/epods-svg-icons/lib/Icons/PanoramaFishEye"',
+      description: "import { PanoramaFishEye } from '@epo/epods-svg-icons/lib/Icons/PanoramaFishEye';",
     },
   },
   {
@@ -5894,7 +5887,7 @@ export const data = [
       text: 'Panorama',
       tag: (size: string, color?: string) => <Panorama color={color} fontSize={size} />,
       ligature: 'panorama',
-      description: 'import { Panorama } from "@epo/epods-svg-icons/lib/Icons/Panorama"',
+      description: "import { Panorama } from '@epo/epods-svg-icons/lib/Icons/Panorama';",
     },
   },
   {
@@ -5903,7 +5896,7 @@ export const data = [
       text: 'PanelView',
       tag: (size: string, color?: string) => <PanelView color={color} fontSize={size} />,
       ligature: 'flip',
-      description: 'import { PanelView } from "@epo/epods-svg-icons/lib/Icons/PanelView"',
+      description: "import { PanelView } from '@epo/epods-svg-icons/lib/Icons/PanelView';",
     },
   },
   {
@@ -5912,7 +5905,7 @@ export const data = [
       text: 'PanelB',
       tag: (size: string, color?: string) => <PanelB color={color} fontSize={size} />,
       ligature: 'panel_2',
-      description: 'import { PanelB } from "@epo/epods-svg-icons/lib/Icons/PanelB"',
+      description: "import { PanelB } from '@epo/epods-svg-icons/lib/Icons/PanelB';",
     },
   },
   {
@@ -5921,7 +5914,7 @@ export const data = [
       text: 'PanelA',
       tag: (size: string, color?: string) => <PanelA color={color} fontSize={size} />,
       ligature: 'panel_1',
-      description: 'import { PanelA } from "@epo/epods-svg-icons/lib/Icons/PanelA"',
+      description: "import { PanelA } from '@epo/epods-svg-icons/lib/Icons/PanelA';",
     },
   },
   {
@@ -5930,7 +5923,7 @@ export const data = [
       text: 'PanTool',
       tag: (size: string, color?: string) => <PanTool color={color} fontSize={size} />,
       ligature: 'pan_tool',
-      description: 'import { PanTool } from "@epo/epods-svg-icons/lib/Icons/PanTool"',
+      description: "import { PanTool } from '@epo/epods-svg-icons/lib/Icons/PanTool';",
     },
   },
   {
@@ -5939,7 +5932,7 @@ export const data = [
       text: 'Palette',
       tag: (size: string, color?: string) => <Palette color={color} fontSize={size} />,
       ligature: 'palette',
-      description: 'import { Palette } from "@epo/epods-svg-icons/lib/Icons/Palette"',
+      description: "import { Palette } from '@epo/epods-svg-icons/lib/Icons/Palette';",
     },
   },
   {
@@ -5948,7 +5941,7 @@ export const data = [
       text: 'Pageview',
       tag: (size: string, color?: string) => <Pageview color={color} fontSize={size} />,
       ligature: 'pageview',
-      description: 'import { Pageview } from "@epo/epods-svg-icons/lib/Icons/Pageview"',
+      description: "import { Pageview } from '@epo/epods-svg-icons/lib/Icons/Pageview';",
     },
   },
   {
@@ -5957,7 +5950,7 @@ export const data = [
       text: 'Pages',
       tag: (size: string, color?: string) => <Pages color={color} fontSize={size} />,
       ligature: 'pages',
-      description: 'import { Pages } from "@epo/epods-svg-icons/lib/Icons/Pages"',
+      description: "import { Pages } from '@epo/epods-svg-icons/lib/Icons/Pages';",
     },
   },
   {
@@ -5966,7 +5959,7 @@ export const data = [
       text: 'PageBreak',
       tag: (size: string, color?: string) => <PageBreak color={color} fontSize={size} />,
       ligature: 'page_break',
-      description: 'import { PageBreak } from "@epo/epods-svg-icons/lib/Icons/PageBreak"',
+      description: "import { PageBreak } from '@epo/epods-svg-icons/lib/Icons/PageBreak';",
     },
   },
   {
@@ -5975,7 +5968,7 @@ export const data = [
       text: 'OwnerLibrary',
       tag: (size: string, color?: string) => <OwnerLibrary color={color} fontSize={size} />,
       ligature: 'owner_library',
-      description: 'import { OwnerLibrary } from "@epo/epods-svg-icons/lib/Icons/OwnerLibrary"',
+      description: "import { OwnerLibrary } from '@epo/epods-svg-icons/lib/Icons/OwnerLibrary';",
     },
   },
   {
@@ -5984,7 +5977,7 @@ export const data = [
       text: 'OutgoingArrow',
       tag: (size: string, color?: string) => <OutgoingArrow color={color} fontSize={size} />,
       ligature: 'outgoing_arrow',
-      description: 'import { OutgoingArrow } from "@epo/epods-svg-icons/lib/Icons/OutgoingArrow"',
+      description: "import { OutgoingArrow } from '@epo/epods-svg-icons/lib/Icons/OutgoingArrow';",
     },
   },
   {
@@ -5993,7 +5986,7 @@ export const data = [
       text: 'OutTray',
       tag: (size: string, color?: string) => <OutTray color={color} fontSize={size} />,
       ligature: 'out_tray',
-      description: 'import { OutTray } from "@epo/epods-svg-icons/lib/Icons/OutTray"',
+      description: "import { OutTray } from '@epo/epods-svg-icons/lib/Icons/OutTray';",
     },
   },
   {
@@ -6002,7 +5995,7 @@ export const data = [
       text: 'OriginalDoc',
       tag: (size: string, color?: string) => <OriginalDoc color={color} fontSize={size} />,
       ligature: 'original_doc',
-      description: 'import { OriginalDoc } from "@epo/epods-svg-icons/lib/Icons/OriginalDoc"',
+      description: "import { OriginalDoc } from '@epo/epods-svg-icons/lib/Icons/OriginalDoc';",
     },
   },
   {
@@ -6011,7 +6004,7 @@ export const data = [
       text: 'OpusLogo',
       tag: (size: string, color?: string) => <OpusLogo color={color} fontSize={size} />,
       ligature: 'OPUS_logo',
-      description: 'import { OpusLogo } from "@epo/epods-svg-icons/lib/Icons/OpusLogo"',
+      description: "import { OpusLogo } from '@epo/epods-svg-icons/lib/Icons/OpusLogo';",
     },
   },
   {
@@ -6020,7 +6013,7 @@ export const data = [
       text: 'Opus',
       tag: (size: string, color?: string) => <Opus color={color} fontSize={size} />,
       ligature: 'OPUS_logo',
-      description: 'import { Opus } from "@epo/epods-svg-icons/lib/Icons/Opus"',
+      description: "import { Opus } from '@epo/epods-svg-icons/lib/Icons/Opus';",
     },
   },
   {
@@ -6029,7 +6022,7 @@ export const data = [
       text: 'OpstLogo',
       tag: (size: string, color?: string) => <OpstLogo color={color} fontSize={size} />,
       ligature: 'OPST_logo',
-      description: 'import { OpstLogo } from "@epo/epods-svg-icons/lib/Icons/OpstLogo"',
+      description: "import { OpstLogo } from '@epo/epods-svg-icons/lib/Icons/OpstLogo';",
     },
   },
   {
@@ -6038,7 +6031,7 @@ export const data = [
       text: 'Opst',
       tag: (size: string, color?: string) => <Opst color={color} fontSize={size} />,
       ligature: 'OPST_logo',
-      description: 'import { Opst } from "@epo/epods-svg-icons/lib/Icons/Opst"',
+      description: "import { Opst } from '@epo/epods-svg-icons/lib/Icons/Opst';",
     },
   },
   {
@@ -6047,7 +6040,7 @@ export const data = [
       text: 'Opposition',
       tag: (size: string, color?: string) => <Opposition color={color} fontSize={size} />,
       ligature: 'opposition',
-      description: 'import { Opposition } from "@epo/epods-svg-icons/lib/Icons/Opposition"',
+      description: "import { Opposition } from '@epo/epods-svg-icons/lib/Icons/Opposition';",
     },
   },
   {
@@ -6056,7 +6049,7 @@ export const data = [
       text: 'OpenWith',
       tag: (size: string, color?: string) => <OpenWith color={color} fontSize={size} />,
       ligature: 'open_with',
-      description: 'import { OpenWith } from "@epo/epods-svg-icons/lib/Icons/OpenWith"',
+      description: "import { OpenWith } from '@epo/epods-svg-icons/lib/Icons/OpenWith';",
     },
   },
   {
@@ -6065,7 +6058,7 @@ export const data = [
       text: 'OpenPanel',
       tag: (size: string, color?: string) => <OpenPanel color={color} fontSize={size} />,
       ligature: 'open_panel',
-      description: 'import { OpenPanel } from "@epo/epods-svg-icons/lib/Icons/OpenPanel"',
+      description: "import { OpenPanel } from '@epo/epods-svg-icons/lib/Icons/OpenPanel';",
     },
   },
   {
@@ -6074,7 +6067,7 @@ export const data = [
       text: 'OpenInNew',
       tag: (size: string, color?: string) => <OpenInNew color={color} fontSize={size} />,
       ligature: 'open_in_new',
-      description: 'import { OpenInNew } from "@epo/epods-svg-icons/lib/Icons/OpenInNew"',
+      description: "import { OpenInNew } from '@epo/epods-svg-icons/lib/Icons/OpenInNew';",
     },
   },
   {
@@ -6083,7 +6076,7 @@ export const data = [
       text: 'OpenInBrowser',
       tag: (size: string, color?: string) => <OpenInBrowser color={color} fontSize={size} />,
       ligature: 'open_in_browser',
-      description: 'import { OpenInBrowser } from "@epo/epods-svg-icons/lib/Icons/OpenInBrowser"',
+      description: "import { OpenInBrowser } from '@epo/epods-svg-icons/lib/Icons/OpenInBrowser';",
     },
   },
   {
@@ -6092,7 +6085,7 @@ export const data = [
       text: 'OpenDossierOultine',
       tag: (size: string, color?: string) => <OpenDossierOultine color={color} fontSize={size} />,
       ligature: 'epo_dossier_outline',
-      description: 'import { OpenDossierOultine } from "@epo/epods-svg-icons/lib/Icons/OpenDossierOultine"',
+      description: "import { OpenDossierOultine } from '@epo/epods-svg-icons/lib/Icons/OpenDossierOultine';",
     },
   },
   {
@@ -6101,7 +6094,7 @@ export const data = [
       text: 'OpenDossier',
       tag: (size: string, color?: string) => <OpenDossier color={color} fontSize={size} />,
       ligature: 'epo_dossier',
-      description: 'import { OpenDossier } from "@epo/epods-svg-icons/lib/Icons/OpenDossier"',
+      description: "import { OpenDossier } from '@epo/epods-svg-icons/lib/Icons/OpenDossier';",
     },
   },
   {
@@ -6110,7 +6103,7 @@ export const data = [
       text: 'Opacity',
       tag: (size: string, color?: string) => <Opacity color={color} fontSize={size} />,
       ligature: 'opacity',
-      description: 'import { Opacity } from "@epo/epods-svg-icons/lib/Icons/Opacity"',
+      description: "import { Opacity } from '@epo/epods-svg-icons/lib/Icons/Opacity';",
     },
   },
   {
@@ -6119,7 +6112,7 @@ export const data = [
       text: 'OndemandVideo',
       tag: (size: string, color?: string) => <OndemandVideo color={color} fontSize={size} />,
       ligature: 'ondemand_video',
-      description: 'import { OndemandVideo } from "@epo/epods-svg-icons/lib/Icons/OndemandVideo"',
+      description: "import { OndemandVideo } from '@epo/epods-svg-icons/lib/Icons/OndemandVideo';",
     },
   },
   {
@@ -6128,7 +6121,7 @@ export const data = [
       text: 'OfflinePin',
       tag: (size: string, color?: string) => <OfflinePin color={color} fontSize={size} />,
       ligature: 'offline_pin',
-      description: 'import { OfflinePin } from "@epo/epods-svg-icons/lib/Icons/OfflinePin"',
+      description: "import { OfflinePin } from '@epo/epods-svg-icons/lib/Icons/OfflinePin';",
     },
   },
   {
@@ -6137,7 +6130,7 @@ export const data = [
       text: 'OfficeBuildingOutline',
       tag: (size: string, color?: string) => <OfficeBuildingOutline color={color} fontSize={size} />,
       ligature: 'office_building_outline',
-      description: 'import { OfficeBuildingOutline } from "@epo/epods-svg-icons/lib/Icons/OfficeBuildingOutline"',
+      description: "import { OfficeBuildingOutline } from '@epo/epods-svg-icons/lib/Icons/OfficeBuildingOutline';",
     },
   },
   {
@@ -6146,7 +6139,7 @@ export const data = [
       text: 'OfficeBuilding',
       tag: (size: string, color?: string) => <OfficeBuilding color={color} fontSize={size} />,
       ligature: 'office_building',
-      description: 'import { OfficeBuilding } from "@epo/epods-svg-icons/lib/Icons/OfficeBuilding"',
+      description: "import { OfficeBuilding } from '@epo/epods-svg-icons/lib/Icons/OfficeBuilding';",
     },
   },
   {
@@ -6155,7 +6148,7 @@ export const data = [
       text: 'OcrOutline',
       tag: (size: string, color?: string) => <OcrOutline color={color} fontSize={size} />,
       ligature: 'document_scann_outline, ocr_outline',
-      description: 'import { OcrOutline } from "@epo/epods-svg-icons/lib/Icons/OcrOutline"',
+      description: "import { OcrOutline } from '@epo/epods-svg-icons/lib/Icons/OcrOutline';",
     },
   },
   {
@@ -6164,7 +6157,7 @@ export const data = [
       text: 'Ocr',
       tag: (size: string, color?: string) => <Ocr color={color} fontSize={size} />,
       ligature: 'document_scann, ocr',
-      description: 'import { Ocr } from "@epo/epods-svg-icons/lib/Icons/Ocr"',
+      description: "import { Ocr } from '@epo/epods-svg-icons/lib/Icons/Ocr';",
     },
   },
   {
@@ -6173,7 +6166,7 @@ export const data = [
       text: 'NotificationsPaused',
       tag: (size: string, color?: string) => <NotificationsPaused color={color} fontSize={size} />,
       ligature: 'notifications_paused',
-      description: 'import { NotificationsPaused } from "@epo/epods-svg-icons/lib/Icons/NotificationsPaused"',
+      description: "import { NotificationsPaused } from '@epo/epods-svg-icons/lib/Icons/NotificationsPaused';",
     },
   },
   {
@@ -6182,7 +6175,7 @@ export const data = [
       text: 'NotificationsOff',
       tag: (size: string, color?: string) => <NotificationsOff color={color} fontSize={size} />,
       ligature: 'notifications_off',
-      description: 'import { NotificationsOff } from "@epo/epods-svg-icons/lib/Icons/NotificationsOff"',
+      description: "import { NotificationsOff } from '@epo/epods-svg-icons/lib/Icons/NotificationsOff';",
     },
   },
   {
@@ -6191,7 +6184,7 @@ export const data = [
       text: 'NotificationsNone',
       tag: (size: string, color?: string) => <NotificationsNone color={color} fontSize={size} />,
       ligature: 'notifications_none',
-      description: 'import { NotificationsNone } from "@epo/epods-svg-icons/lib/Icons/NotificationsNone"',
+      description: "import { NotificationsNone } from '@epo/epods-svg-icons/lib/Icons/NotificationsNone';",
     },
   },
   {
@@ -6200,7 +6193,7 @@ export const data = [
       text: 'NotificationsActive',
       tag: (size: string, color?: string) => <NotificationsActive color={color} fontSize={size} />,
       ligature: 'notifications_active',
-      description: 'import { NotificationsActive } from "@epo/epods-svg-icons/lib/Icons/NotificationsActive"',
+      description: "import { NotificationsActive } from '@epo/epods-svg-icons/lib/Icons/NotificationsActive';",
     },
   },
   {
@@ -6209,7 +6202,7 @@ export const data = [
       text: 'Notifications',
       tag: (size: string, color?: string) => <Notifications color={color} fontSize={size} />,
       ligature: 'notifications',
-      description: 'import { Notifications } from "@epo/epods-svg-icons/lib/Icons/Notifications"',
+      description: "import { Notifications } from '@epo/epods-svg-icons/lib/Icons/Notifications';",
     },
   },
   {
@@ -6218,7 +6211,7 @@ export const data = [
       text: 'NotesOutline',
       tag: (size: string, color?: string) => <NotesOutline color={color} fontSize={size} />,
       ligature: 'notes_outline',
-      description: 'import { NotesOutline } from "@epo/epods-svg-icons/lib/Icons/NotesOutline"',
+      description: "import { NotesOutline } from '@epo/epods-svg-icons/lib/Icons/NotesOutline';",
     },
   },
   {
@@ -6227,7 +6220,7 @@ export const data = [
       text: 'NotesEditOutline',
       tag: (size: string, color?: string) => <NotesEditOutline color={color} fontSize={size} />,
       ligature: 'notes_edit_outline',
-      description: 'import { NotesEditOutline } from "@epo/epods-svg-icons/lib/Icons/NotesEditOutline"',
+      description: "import { NotesEditOutline } from '@epo/epods-svg-icons/lib/Icons/NotesEditOutline';",
     },
   },
   {
@@ -6236,7 +6229,7 @@ export const data = [
       text: 'NotesEdit',
       tag: (size: string, color?: string) => <NotesEdit color={color} fontSize={size} />,
       ligature: 'notes_edit',
-      description: 'import { NotesEdit } from "@epo/epods-svg-icons/lib/Icons/NotesEdit"',
+      description: "import { NotesEdit } from '@epo/epods-svg-icons/lib/Icons/NotesEdit';",
     },
   },
   {
@@ -6245,7 +6238,7 @@ export const data = [
       text: 'Notes',
       tag: (size: string, color?: string) => <Notes color={color} fontSize={size} />,
       ligature: 'notes',
-      description: 'import { Notes } from "@epo/epods-svg-icons/lib/Icons/Notes"',
+      description: "import { Notes } from '@epo/epods-svg-icons/lib/Icons/Notes';",
     },
   },
   {
@@ -6254,7 +6247,7 @@ export const data = [
       text: 'NotebookMultiple',
       tag: (size: string, color?: string) => <NotebookMultiple color={color} fontSize={size} />,
       ligature: 'notebook_multiple',
-      description: 'import { NotebookMultiple } from "@epo/epods-svg-icons/lib/Icons/NotebookMultiple"',
+      description: "import { NotebookMultiple } from '@epo/epods-svg-icons/lib/Icons/NotebookMultiple';",
     },
   },
   {
@@ -6263,7 +6256,7 @@ export const data = [
       text: 'NotebookEdit',
       tag: (size: string, color?: string) => <NotebookEdit color={color} fontSize={size} />,
       ligature: 'notebook_edit',
-      description: 'import { NotebookEdit } from "@epo/epods-svg-icons/lib/Icons/NotebookEdit"',
+      description: "import { NotebookEdit } from '@epo/epods-svg-icons/lib/Icons/NotebookEdit';",
     },
   },
   {
@@ -6272,7 +6265,7 @@ export const data = [
       text: 'NoteAdd',
       tag: (size: string, color?: string) => <NoteAdd color={color} fontSize={size} />,
       ligature: 'note_add',
-      description: 'import { NoteAdd } from "@epo/epods-svg-icons/lib/Icons/NoteAdd"',
+      description: "import { NoteAdd } from '@epo/epods-svg-icons/lib/Icons/NoteAdd';",
     },
   },
   {
@@ -6281,7 +6274,7 @@ export const data = [
       text: 'Note',
       tag: (size: string, color?: string) => <Note color={color} fontSize={size} />,
       ligature: 'note',
-      description: 'import { Note } from "@epo/epods-svg-icons/lib/Icons/Note"',
+      description: "import { Note } from '@epo/epods-svg-icons/lib/Icons/Note';",
     },
   },
   {
@@ -6290,7 +6283,7 @@ export const data = [
       text: 'NotInterested',
       tag: (size: string, color?: string) => <NotInterested color={color} fontSize={size} />,
       ligature: 'not_interested',
-      description: 'import { NotInterested } from "@epo/epods-svg-icons/lib/Icons/NotInterested"',
+      description: "import { NotInterested } from '@epo/epods-svg-icons/lib/Icons/NotInterested';",
     },
   },
   {
@@ -6299,7 +6292,7 @@ export const data = [
       text: 'NoSim',
       tag: (size: string, color?: string) => <NoSim color={color} fontSize={size} />,
       ligature: 'signal_cellular_no_sim',
-      description: 'import { NoSim } from "@epo/epods-svg-icons/lib/Icons/NoSim"',
+      description: "import { NoSim } from '@epo/epods-svg-icons/lib/Icons/NoSim';",
     },
   },
   {
@@ -6308,7 +6301,7 @@ export const data = [
       text: 'NoRefund',
       tag: (size: string, color?: string) => <NoRefund color={color} fontSize={size} />,
       ligature: 'no_refund',
-      description: 'import { NoRefund } from "@epo/epods-svg-icons/lib/Icons/NoRefund"',
+      description: "import { NoRefund } from '@epo/epods-svg-icons/lib/Icons/NoRefund';",
     },
   },
   {
@@ -6317,7 +6310,7 @@ export const data = [
       text: 'NoEncryption',
       tag: (size: string, color?: string) => <NoEncryption color={color} fontSize={size} />,
       ligature: 'no_encryption',
-      description: 'import { NoEncryption } from "@epo/epods-svg-icons/lib/Icons/NoEncryption"',
+      description: "import { NoEncryption } from '@epo/epods-svg-icons/lib/Icons/NoEncryption';",
     },
   },
   {
@@ -6326,7 +6319,7 @@ export const data = [
       text: 'Nfc',
       tag: (size: string, color?: string) => <Nfc color={color} fontSize={size} />,
       ligature: 'nfc',
-      description: 'import { Nfc } from "@epo/epods-svg-icons/lib/Icons/Nfc"',
+      description: "import { Nfc } from '@epo/epods-svg-icons/lib/Icons/Nfc';",
     },
   },
   {
@@ -6335,7 +6328,7 @@ export const data = [
       text: 'NextWeek',
       tag: (size: string, color?: string) => <NextWeek color={color} fontSize={size} />,
       ligature: 'next_week',
-      description: 'import { NextWeek } from "@epo/epods-svg-icons/lib/Icons/NextWeek"',
+      description: "import { NextWeek } from '@epo/epods-svg-icons/lib/Icons/NextWeek';",
     },
   },
   {
@@ -6344,7 +6337,7 @@ export const data = [
       text: 'NewspaperVariantOutline',
       tag: (size: string, color?: string) => <NewspaperVariantOutline color={color} fontSize={size} />,
       ligature: 'newspaper_variant_outline',
-      description: 'import { NewspaperVariantOutline } from "@epo/epods-svg-icons/lib/Icons/NewspaperVariantOutline"',
+      description: "import { NewspaperVariantOutline } from '@epo/epods-svg-icons/lib/Icons/NewspaperVariantOutline';",
     },
   },
   {
@@ -6353,7 +6346,7 @@ export const data = [
       text: 'NewspaperVariant',
       tag: (size: string, color?: string) => <NewspaperVariant color={color} fontSize={size} />,
       ligature: 'newspaper_variant',
-      description: 'import { NewspaperVariant } from "@epo/epods-svg-icons/lib/Icons/NewspaperVariant"',
+      description: "import { NewspaperVariant } from '@epo/epods-svg-icons/lib/Icons/NewspaperVariant';",
     },
   },
   {
@@ -6362,7 +6355,7 @@ export const data = [
       text: 'NewReleases',
       tag: (size: string, color?: string) => <NewReleases color={color} fontSize={size} />,
       ligature: 'new_releases',
-      description: 'import { NewReleases } from "@epo/epods-svg-icons/lib/Icons/NewReleases"',
+      description: "import { NewReleases } from '@epo/epods-svg-icons/lib/Icons/NewReleases';",
     },
   },
   {
@@ -6371,7 +6364,7 @@ export const data = [
       text: 'NewCommentOutline',
       tag: (size: string, color?: string) => <NewCommentOutline color={color} fontSize={size} />,
       ligature: 'new_comment_outline',
-      description: 'import { NewCommentOutline } from "@epo/epods-svg-icons/lib/Icons/NewCommentOutline"',
+      description: "import { NewCommentOutline } from '@epo/epods-svg-icons/lib/Icons/NewCommentOutline';",
     },
   },
   {
@@ -6380,7 +6373,7 @@ export const data = [
       text: 'NewComment',
       tag: (size: string, color?: string) => <NewComment color={color} fontSize={size} />,
       ligature: 'new_comment',
-      description: 'import { NewComment } from "@epo/epods-svg-icons/lib/Icons/NewComment"',
+      description: "import { NewComment } from '@epo/epods-svg-icons/lib/Icons/NewComment';",
     },
   },
   {
@@ -6389,7 +6382,7 @@ export const data = [
       text: 'NetworkWifi',
       tag: (size: string, color?: string) => <NetworkWifi color={color} fontSize={size} />,
       ligature: 'network_wifi',
-      description: 'import { NetworkWifi } from "@epo/epods-svg-icons/lib/Icons/NetworkWifi"',
+      description: "import { NetworkWifi } from '@epo/epods-svg-icons/lib/Icons/NetworkWifi';",
     },
   },
   {
@@ -6398,7 +6391,7 @@ export const data = [
       text: 'NetworkLocked',
       tag: (size: string, color?: string) => <NetworkLocked color={color} fontSize={size} />,
       ligature: 'network_locked',
-      description: 'import { NetworkLocked } from "@epo/epods-svg-icons/lib/Icons/NetworkLocked"',
+      description: "import { NetworkLocked } from '@epo/epods-svg-icons/lib/Icons/NetworkLocked';",
     },
   },
   {
@@ -6407,7 +6400,7 @@ export const data = [
       text: 'NetworkCheck',
       tag: (size: string, color?: string) => <NetworkCheck color={color} fontSize={size} />,
       ligature: 'network_check',
-      description: 'import { NetworkCheck } from "@epo/epods-svg-icons/lib/Icons/NetworkCheck"',
+      description: "import { NetworkCheck } from '@epo/epods-svg-icons/lib/Icons/NetworkCheck';",
     },
   },
   {
@@ -6416,7 +6409,7 @@ export const data = [
       text: 'NetworkCell',
       tag: (size: string, color?: string) => <NetworkCell color={color} fontSize={size} />,
       ligature: 'network_cell',
-      description: 'import { NetworkCell } from "@epo/epods-svg-icons/lib/Icons/NetworkCell"',
+      description: "import { NetworkCell } from '@epo/epods-svg-icons/lib/Icons/NetworkCell';",
     },
   },
   {
@@ -6425,7 +6418,7 @@ export const data = [
       text: 'Needle',
       tag: (size: string, color?: string) => <Needle color={color} fontSize={size} />,
       ligature: 'needle',
-      description: 'import { Needle } from "@epo/epods-svg-icons/lib/Icons/Needle"',
+      description: "import { Needle } from '@epo/epods-svg-icons/lib/Icons/Needle';",
     },
   },
   {
@@ -6434,7 +6427,7 @@ export const data = [
       text: 'NearMe',
       tag: (size: string, color?: string) => <NearMe color={color} fontSize={size} />,
       ligature: 'near_me',
-      description: 'import { NearMe } from "@epo/epods-svg-icons/lib/Icons/NearMe"',
+      description: "import { NearMe } from '@epo/epods-svg-icons/lib/Icons/NearMe';",
     },
   },
   {
@@ -6443,7 +6436,7 @@ export const data = [
       text: 'Navigation',
       tag: (size: string, color?: string) => <Navigation color={color} fontSize={size} />,
       ligature: 'navigation',
-      description: 'import { Navigation } from "@epo/epods-svg-icons/lib/Icons/Navigation"',
+      description: "import { Navigation } from '@epo/epods-svg-icons/lib/Icons/Navigation';",
     },
   },
   {
@@ -6452,7 +6445,7 @@ export const data = [
       text: 'NavigateNext',
       tag: (size: string, color?: string) => <NavigateNext color={color} fontSize={size} />,
       ligature: 'navigate_next',
-      description: 'import { NavigateNext } from "@epo/epods-svg-icons/lib/Icons/NavigateNext"',
+      description: "import { NavigateNext } from '@epo/epods-svg-icons/lib/Icons/NavigateNext';",
     },
   },
   {
@@ -6461,7 +6454,7 @@ export const data = [
       text: 'NavigateBefore',
       tag: (size: string, color?: string) => <NavigateBefore color={color} fontSize={size} />,
       ligature: 'navigate_before',
-      description: 'import { NavigateBefore } from "@epo/epods-svg-icons/lib/Icons/NavigateBefore"',
+      description: "import { NavigateBefore } from '@epo/epods-svg-icons/lib/Icons/NavigateBefore';",
     },
   },
   {
@@ -6470,7 +6463,7 @@ export const data = [
       text: 'NaturePeople',
       tag: (size: string, color?: string) => <NaturePeople color={color} fontSize={size} />,
       ligature: 'nature_people',
-      description: 'import { NaturePeople } from "@epo/epods-svg-icons/lib/Icons/NaturePeople"',
+      description: "import { NaturePeople } from '@epo/epods-svg-icons/lib/Icons/NaturePeople';",
     },
   },
   {
@@ -6479,7 +6472,7 @@ export const data = [
       text: 'Nature',
       tag: (size: string, color?: string) => <Nature color={color} fontSize={size} />,
       ligature: 'nature',
-      description: 'import { Nature } from "@epo/epods-svg-icons/lib/Icons/Nature"',
+      description: "import { Nature } from '@epo/epods-svg-icons/lib/Icons/Nature';",
     },
   },
   {
@@ -6488,7 +6481,7 @@ export const data = [
       text: 'MyLocation',
       tag: (size: string, color?: string) => <MyLocation color={color} fontSize={size} />,
       ligature: 'my_location',
-      description: 'import { MyLocation } from "@epo/epods-svg-icons/lib/Icons/MyLocation"',
+      description: "import { MyLocation } from '@epo/epods-svg-icons/lib/Icons/MyLocation';",
     },
   },
   {
@@ -6497,7 +6490,7 @@ export const data = [
       text: 'MyLibrary',
       tag: (size: string, color?: string) => <MyLibrary color={color} fontSize={size} />,
       ligature: 'my_library',
-      description: 'import { MyLibrary } from "@epo/epods-svg-icons/lib/Icons/MyLibrary"',
+      description: "import { MyLibrary } from '@epo/epods-svg-icons/lib/Icons/MyLibrary';",
     },
   },
   {
@@ -6506,7 +6499,7 @@ export const data = [
       text: 'MyCalendar',
       tag: (size: string, color?: string) => <MyCalendar color={color} fontSize={size} />,
       ligature: 'my_calendar',
-      description: 'import { MyCalendar } from "@epo/epods-svg-icons/lib/Icons/MyCalendar"',
+      description: "import { MyCalendar } from '@epo/epods-svg-icons/lib/Icons/MyCalendar';",
     },
   },
   {
@@ -6515,7 +6508,7 @@ export const data = [
       text: 'MusicVideo',
       tag: (size: string, color?: string) => <MusicVideo color={color} fontSize={size} />,
       ligature: 'music_video',
-      description: 'import { MusicVideo } from "@epo/epods-svg-icons/lib/Icons/MusicVideo"',
+      description: "import { MusicVideo } from '@epo/epods-svg-icons/lib/Icons/MusicVideo';",
     },
   },
   {
@@ -6524,7 +6517,7 @@ export const data = [
       text: 'MusicNote',
       tag: (size: string, color?: string) => <MusicNote color={color} fontSize={size} />,
       ligature: 'music_note',
-      description: 'import { MusicNote } from "@epo/epods-svg-icons/lib/Icons/MusicNote"',
+      description: "import { MusicNote } from '@epo/epods-svg-icons/lib/Icons/MusicNote';",
     },
   },
   {
@@ -6533,7 +6526,7 @@ export const data = [
       text: 'MultilineChart',
       tag: (size: string, color?: string) => <MultilineChart color={color} fontSize={size} />,
       ligature: 'multiline_chart',
-      description: 'import { MultilineChart } from "@epo/epods-svg-icons/lib/Icons/MultilineChart"',
+      description: "import { MultilineChart } from '@epo/epods-svg-icons/lib/Icons/MultilineChart';",
     },
   },
   {
@@ -6542,7 +6535,7 @@ export const data = [
       text: 'MovieFilter',
       tag: (size: string, color?: string) => <MovieFilter color={color} fontSize={size} />,
       ligature: 'movie_filter',
-      description: 'import { MovieFilter } from "@epo/epods-svg-icons/lib/Icons/MovieFilter"',
+      description: "import { MovieFilter } from '@epo/epods-svg-icons/lib/Icons/MovieFilter';",
     },
   },
   {
@@ -6551,7 +6544,7 @@ export const data = [
       text: 'MovieCreation',
       tag: (size: string, color?: string) => <MovieCreation color={color} fontSize={size} />,
       ligature: 'movie_creation',
-      description: 'import { MovieCreation } from "@epo/epods-svg-icons/lib/Icons/MovieCreation"',
+      description: "import { MovieCreation } from '@epo/epods-svg-icons/lib/Icons/MovieCreation';",
     },
   },
   {
@@ -6560,7 +6553,7 @@ export const data = [
       text: 'Movie',
       tag: (size: string, color?: string) => <Movie color={color} fontSize={size} />,
       ligature: 'movie_creation',
-      description: 'import { Movie } from "@epo/epods-svg-icons/lib/Icons/Movie"',
+      description: "import { Movie } from '@epo/epods-svg-icons/lib/Icons/Movie';",
     },
   },
   {
@@ -6569,7 +6562,7 @@ export const data = [
       text: 'MoveToInbox',
       tag: (size: string, color?: string) => <MoveToInbox color={color} fontSize={size} />,
       ligature: 'move_to_inbox',
-      description: 'import { MoveToInbox } from "@epo/epods-svg-icons/lib/Icons/MoveToInbox"',
+      description: "import { MoveToInbox } from '@epo/epods-svg-icons/lib/Icons/MoveToInbox';",
     },
   },
   {
@@ -6578,7 +6571,7 @@ export const data = [
       text: 'Mouse',
       tag: (size: string, color?: string) => <Mouse color={color} fontSize={size} />,
       ligature: 'mouse',
-      description: 'import { Mouse } from "@epo/epods-svg-icons/lib/Icons/Mouse"',
+      description: "import { Mouse } from '@epo/epods-svg-icons/lib/Icons/Mouse';",
     },
   },
   {
@@ -6587,7 +6580,7 @@ export const data = [
       text: 'Motorcycle',
       tag: (size: string, color?: string) => <Motorcycle color={color} fontSize={size} />,
       ligature: 'motorcycle',
-      description: 'import { Motorcycle } from "@epo/epods-svg-icons/lib/Icons/Motorcycle"',
+      description: "import { Motorcycle } from '@epo/epods-svg-icons/lib/Icons/Motorcycle';",
     },
   },
   {
@@ -6596,7 +6589,7 @@ export const data = [
       text: 'MotherNurse',
       tag: (size: string, color?: string) => <MotherNurse color={color} fontSize={size} />,
       ligature: 'mother_nurse',
-      description: 'import { MotherNurse } from "@epo/epods-svg-icons/lib/Icons/MotherNurse"',
+      description: "import { MotherNurse } from '@epo/epods-svg-icons/lib/Icons/MotherNurse';",
     },
   },
   {
@@ -6605,7 +6598,7 @@ export const data = [
       text: 'MosaicB',
       tag: (size: string, color?: string) => <MosaicB color={color} fontSize={size} />,
       ligature: 'mosaic_2',
-      description: 'import { MosaicB } from "@epo/epods-svg-icons/lib/Icons/MosaicB"',
+      description: "import { MosaicB } from '@epo/epods-svg-icons/lib/Icons/MosaicB';",
     },
   },
   {
@@ -6614,7 +6607,7 @@ export const data = [
       text: 'MosaicA',
       tag: (size: string, color?: string) => <MosaicA color={color} fontSize={size} />,
       ligature: 'mosaic_1',
-      description: 'import { MosaicA } from "@epo/epods-svg-icons/lib/Icons/MosaicA"',
+      description: "import { MosaicA } from '@epo/epods-svg-icons/lib/Icons/MosaicA';",
     },
   },
   {
@@ -6623,7 +6616,7 @@ export const data = [
       text: 'MoreVert',
       tag: (size: string, color?: string) => <MoreVert color={color} fontSize={size} />,
       ligature: 'more_vert',
-      description: 'import { MoreVert } from "@epo/epods-svg-icons/lib/Icons/MoreVert"',
+      description: "import { MoreVert } from '@epo/epods-svg-icons/lib/Icons/MoreVert';",
     },
   },
   {
@@ -6632,7 +6625,7 @@ export const data = [
       text: 'MoreHoriz',
       tag: (size: string, color?: string) => <MoreHoriz color={color} fontSize={size} />,
       ligature: 'more_horiz',
-      description: 'import { MoreHoriz } from "@epo/epods-svg-icons/lib/Icons/MoreHoriz"',
+      description: "import { MoreHoriz } from '@epo/epods-svg-icons/lib/Icons/MoreHoriz';",
     },
   },
   {
@@ -6641,7 +6634,7 @@ export const data = [
       text: 'More',
       tag: (size: string, color?: string) => <More color={color} fontSize={size} />,
       ligature: 'more',
-      description: 'import { More } from "@epo/epods-svg-icons/lib/Icons/More"',
+      description: "import { More } from '@epo/epods-svg-icons/lib/Icons/More';",
     },
   },
   {
@@ -6650,7 +6643,7 @@ export const data = [
       text: 'MoodBad',
       tag: (size: string, color?: string) => <MoodBad color={color} fontSize={size} />,
       ligature: 'mood_bad',
-      description: 'import { MoodBad } from "@epo/epods-svg-icons/lib/Icons/MoodBad"',
+      description: "import { MoodBad } from '@epo/epods-svg-icons/lib/Icons/MoodBad';",
     },
   },
   {
@@ -6659,7 +6652,7 @@ export const data = [
       text: 'Mood',
       tag: (size: string, color?: string) => <Mood color={color} fontSize={size} />,
       ligature: 'tag_faces',
-      description: 'import { Mood } from "@epo/epods-svg-icons/lib/Icons/Mood"',
+      description: "import { Mood } from '@epo/epods-svg-icons/lib/Icons/Mood';",
     },
   },
   {
@@ -6668,7 +6661,7 @@ export const data = [
       text: 'MonochromePhotos',
       tag: (size: string, color?: string) => <MonochromePhotos color={color} fontSize={size} />,
       ligature: 'monochrome_photos',
-      description: 'import { MonochromePhotos } from "@epo/epods-svg-icons/lib/Icons/MonochromePhotos"',
+      description: "import { MonochromePhotos } from '@epo/epods-svg-icons/lib/Icons/MonochromePhotos';",
     },
   },
   {
@@ -6677,7 +6670,7 @@ export const data = [
       text: 'MonitorShimmer',
       tag: (size: string, color?: string) => <MonitorShimmer color={color} fontSize={size} />,
       ligature: 'monitor_shimmer',
-      description: 'import { MonitorShimmer } from "@epo/epods-svg-icons/lib/Icons/MonitorShimmer"',
+      description: "import { MonitorShimmer } from '@epo/epods-svg-icons/lib/Icons/MonitorShimmer';",
     },
   },
   {
@@ -6686,7 +6679,7 @@ export const data = [
       text: 'MonitorDashboard',
       tag: (size: string, color?: string) => <MonitorDashboard color={color} fontSize={size} />,
       ligature: 'monitor_dashboard',
-      description: 'import { MonitorDashboard } from "@epo/epods-svg-icons/lib/Icons/MonitorDashboard"',
+      description: "import { MonitorDashboard } from '@epo/epods-svg-icons/lib/Icons/MonitorDashboard';",
     },
   },
   {
@@ -6695,7 +6688,7 @@ export const data = [
       text: 'MoneyOff',
       tag: (size: string, color?: string) => <MoneyOff color={color} fontSize={size} />,
       ligature: 'money_off',
-      description: 'import { MoneyOff } from "@epo/epods-svg-icons/lib/Icons/MoneyOff"',
+      description: "import { MoneyOff } from '@epo/epods-svg-icons/lib/Icons/MoneyOff';",
     },
   },
   {
@@ -6704,7 +6697,7 @@ export const data = [
       text: 'MoneyHand',
       tag: (size: string, color?: string) => <MoneyHand color={color} fontSize={size} />,
       ligature: 'money_hand',
-      description: 'import { MoneyHand } from "@epo/epods-svg-icons/lib/Icons/MoneyHand"',
+      description: "import { MoneyHand } from '@epo/epods-svg-icons/lib/Icons/MoneyHand';",
     },
   },
   {
@@ -6713,7 +6706,7 @@ export const data = [
       text: 'MonetizationOn',
       tag: (size: string, color?: string) => <MonetizationOn color={color} fontSize={size} />,
       ligature: 'monetization_on',
-      description: 'import { MonetizationOn } from "@epo/epods-svg-icons/lib/Icons/MonetizationOn"',
+      description: "import { MonetizationOn } from '@epo/epods-svg-icons/lib/Icons/MonetizationOn';",
     },
   },
   {
@@ -6722,7 +6715,7 @@ export const data = [
       text: 'ModeEdit',
       tag: (size: string, color?: string) => <ModeEdit color={color} fontSize={size} />,
       ligature: 'mode_edit',
-      description: 'import { ModeEdit } from "@epo/epods-svg-icons/lib/Icons/ModeEdit"',
+      description: "import { ModeEdit } from '@epo/epods-svg-icons/lib/Icons/ModeEdit';",
     },
   },
   {
@@ -6731,7 +6724,7 @@ export const data = [
       text: 'ModeCommentOutline',
       tag: (size: string, color?: string) => <ModeCommentOutline color={color} fontSize={size} />,
       ligature: 'mode_comment_outline',
-      description: 'import { ModeCommentOutline } from "@epo/epods-svg-icons/lib/Icons/ModeCommentOutline"',
+      description: "import { ModeCommentOutline } from '@epo/epods-svg-icons/lib/Icons/ModeCommentOutline';",
     },
   },
   {
@@ -6740,7 +6733,7 @@ export const data = [
       text: 'ModeComment',
       tag: (size: string, color?: string) => <ModeComment color={color} fontSize={size} />,
       ligature: 'mode_comment',
-      description: 'import { ModeComment } from "@epo/epods-svg-icons/lib/Icons/ModeComment"',
+      description: "import { ModeComment } from '@epo/epods-svg-icons/lib/Icons/ModeComment';",
     },
   },
   {
@@ -6749,7 +6742,7 @@ export const data = [
       text: 'Mms',
       tag: (size: string, color?: string) => <Mms color={color} fontSize={size} />,
       ligature: 'mms',
-      description: 'import { Mms } from "@epo/epods-svg-icons/lib/Icons/Mms"',
+      description: "import { Mms } from '@epo/epods-svg-icons/lib/Icons/Mms';",
     },
   },
   {
@@ -6758,7 +6751,7 @@ export const data = [
       text: 'MicOff',
       tag: (size: string, color?: string) => <MicOff color={color} fontSize={size} />,
       ligature: 'mic_off',
-      description: 'import { MicOff } from "@epo/epods-svg-icons/lib/Icons/MicOff"',
+      description: "import { MicOff } from '@epo/epods-svg-icons/lib/Icons/MicOff';",
     },
   },
   {
@@ -6767,7 +6760,7 @@ export const data = [
       text: 'MicNone',
       tag: (size: string, color?: string) => <MicNone color={color} fontSize={size} />,
       ligature: 'mic_none',
-      description: 'import { MicNone } from "@epo/epods-svg-icons/lib/Icons/MicNone"',
+      description: "import { MicNone } from '@epo/epods-svg-icons/lib/Icons/MicNone';",
     },
   },
   {
@@ -6776,7 +6769,7 @@ export const data = [
       text: 'Mic',
       tag: (size: string, color?: string) => <Mic color={color} fontSize={size} />,
       ligature: 'mic',
-      description: 'import { Mic } from "@epo/epods-svg-icons/lib/Icons/Mic"',
+      description: "import { Mic } from '@epo/epods-svg-icons/lib/Icons/Mic';",
     },
   },
   {
@@ -6785,7 +6778,7 @@ export const data = [
       text: 'MessageTextLock',
       tag: (size: string, color?: string) => <MessageTextLock color={color} fontSize={size} />,
       ligature: 'message_text_lock',
-      description: 'import { MessageTextLock } from "@epo/epods-svg-icons/lib/Icons/MessageTextLock"',
+      description: "import { MessageTextLock } from '@epo/epods-svg-icons/lib/Icons/MessageTextLock';",
     },
   },
   {
@@ -6794,7 +6787,7 @@ export const data = [
       text: 'Message',
       tag: (size: string, color?: string) => <Message color={color} fontSize={size} />,
       ligature: 'message',
-      description: 'import { Message } from "@epo/epods-svg-icons/lib/Icons/Message"',
+      description: "import { Message } from '@epo/epods-svg-icons/lib/Icons/Message';",
     },
   },
   {
@@ -6803,7 +6796,7 @@ export const data = [
       text: 'MergeType',
       tag: (size: string, color?: string) => <MergeType color={color} fontSize={size} />,
       ligature: 'merge_type',
-      description: 'import { MergeType } from "@epo/epods-svg-icons/lib/Icons/MergeType"',
+      description: "import { MergeType } from '@epo/epods-svg-icons/lib/Icons/MergeType';",
     },
   },
   {
@@ -6812,7 +6805,7 @@ export const data = [
       text: 'MenuPinnedOutline',
       tag: (size: string, color?: string) => <MenuPinnedOutline color={color} fontSize={size} />,
       ligature: 'menu_pinned_outline',
-      description: 'import { MenuPinnedOutline } from "@epo/epods-svg-icons/lib/Icons/MenuPinnedOutline"',
+      description: "import { MenuPinnedOutline } from '@epo/epods-svg-icons/lib/Icons/MenuPinnedOutline';",
     },
   },
   {
@@ -6821,7 +6814,7 @@ export const data = [
       text: 'MenuPinned',
       tag: (size: string, color?: string) => <MenuPinned color={color} fontSize={size} />,
       ligature: 'menu_pinned',
-      description: 'import { MenuPinned } from "@epo/epods-svg-icons/lib/Icons/MenuPinned"',
+      description: "import { MenuPinned } from '@epo/epods-svg-icons/lib/Icons/MenuPinned';",
     },
   },
   {
@@ -6830,7 +6823,7 @@ export const data = [
       text: 'MenuOpen',
       tag: (size: string, color?: string) => <MenuOpen color={color} fontSize={size} />,
       ligature: 'menu_open',
-      description: 'import { MenuOpen } from "@epo/epods-svg-icons/lib/Icons/MenuOpen"',
+      description: "import { MenuOpen } from '@epo/epods-svg-icons/lib/Icons/MenuOpen';",
     },
   },
   {
@@ -6839,7 +6832,7 @@ export const data = [
       text: 'MenuClose',
       tag: (size: string, color?: string) => <MenuClose color={color} fontSize={size} />,
       ligature: 'menu_close',
-      description: 'import { MenuClose } from "@epo/epods-svg-icons/lib/Icons/MenuClose"',
+      description: "import { MenuClose } from '@epo/epods-svg-icons/lib/Icons/MenuClose';",
     },
   },
   {
@@ -6848,7 +6841,7 @@ export const data = [
       text: 'Menu',
       tag: (size: string, color?: string) => <Menu color={color} fontSize={size} />,
       ligature: 'menu',
-      description: 'import { Menu } from "@epo/epods-svg-icons/lib/Icons/Menu"',
+      description: "import { Menu } from '@epo/epods-svg-icons/lib/Icons/Menu';",
     },
   },
   {
@@ -6857,7 +6850,7 @@ export const data = [
       text: 'Memory',
       tag: (size: string, color?: string) => <Memory color={color} fontSize={size} />,
       ligature: 'memory',
-      description: 'import { Memory } from "@epo/epods-svg-icons/lib/Icons/Memory"',
+      description: "import { Memory } from '@epo/epods-svg-icons/lib/Icons/Memory';",
     },
   },
   {
@@ -6866,7 +6859,7 @@ export const data = [
       text: 'MedicalBag',
       tag: (size: string, color?: string) => <MedicalBag color={color} fontSize={size} />,
       ligature: 'medical_bag',
-      description: 'import { MedicalBag } from "@epo/epods-svg-icons/lib/Icons/MedicalBag"',
+      description: "import { MedicalBag } from '@epo/epods-svg-icons/lib/Icons/MedicalBag';",
     },
   },
   {
@@ -6875,7 +6868,7 @@ export const data = [
       text: 'MedalOutline',
       tag: (size: string, color?: string) => <MedalOutline color={color} fontSize={size} />,
       ligature: 'medal_outline',
-      description: 'import { MedalOutline } from "@epo/epods-svg-icons/lib/Icons/MedalOutline"',
+      description: "import { MedalOutline } from '@epo/epods-svg-icons/lib/Icons/MedalOutline';",
     },
   },
   {
@@ -6884,7 +6877,7 @@ export const data = [
       text: 'MarkunreadMailbox',
       tag: (size: string, color?: string) => <MarkunreadMailbox color={color} fontSize={size} />,
       ligature: 'markunread_mailbox',
-      description: 'import { MarkunreadMailbox } from "@epo/epods-svg-icons/lib/Icons/MarkunreadMailbox"',
+      description: "import { MarkunreadMailbox } from '@epo/epods-svg-icons/lib/Icons/MarkunreadMailbox';",
     },
   },
   {
@@ -6893,7 +6886,7 @@ export const data = [
       text: 'Markunread',
       tag: (size: string, color?: string) => <Markunread color={color} fontSize={size} />,
       ligature: 'markunread',
-      description: 'import { Markunread } from "@epo/epods-svg-icons/lib/Icons/Markunread"',
+      description: "import { Markunread } from '@epo/epods-svg-icons/lib/Icons/Markunread';",
     },
   },
   {
@@ -6902,7 +6895,7 @@ export const data = [
       text: 'MarkersOff',
       tag: (size: string, color?: string) => <MarkersOff color={color} fontSize={size} />,
       ligature: 'markers_off',
-      description: 'import { MarkersOff } from "@epo/epods-svg-icons/lib/Icons/MarkersOff"',
+      description: "import { MarkersOff } from '@epo/epods-svg-icons/lib/Icons/MarkersOff';",
     },
   },
   {
@@ -6911,7 +6904,7 @@ export const data = [
       text: 'Map',
       tag: (size: string, color?: string) => <Map color={color} fontSize={size} />,
       ligature: 'map',
-      description: 'import { Map } from "@epo/epods-svg-icons/lib/Icons/Map"',
+      description: "import { Map } from '@epo/epods-svg-icons/lib/Icons/Map';",
     },
   },
   {
@@ -6920,7 +6913,7 @@ export const data = [
       text: 'ManageAccounts',
       tag: (size: string, color?: string) => <ManageAccounts color={color} fontSize={size} />,
       ligature: 'manage_accounts',
-      description: 'import { ManageAccounts } from "@epo/epods-svg-icons/lib/Icons/ManageAccounts"',
+      description: "import { ManageAccounts } from '@epo/epods-svg-icons/lib/Icons/ManageAccounts';",
     },
   },
   {
@@ -6929,7 +6922,7 @@ export const data = [
       text: 'MailboxOpenOutline',
       tag: (size: string, color?: string) => <MailboxOpenOutline color={color} fontSize={size} />,
       ligature: 'mailbox_open_outline',
-      description: 'import { MailboxOpenOutline } from "@epo/epods-svg-icons/lib/Icons/MailboxOpenOutline"',
+      description: "import { MailboxOpenOutline } from '@epo/epods-svg-icons/lib/Icons/MailboxOpenOutline';",
     },
   },
   {
@@ -6938,7 +6931,7 @@ export const data = [
       text: 'MailOutline',
       tag: (size: string, color?: string) => <MailOutline color={color} fontSize={size} />,
       ligature: 'mail_outline',
-      description: 'import { MailOutline } from "@epo/epods-svg-icons/lib/Icons/MailOutline"',
+      description: "import { MailOutline } from '@epo/epods-svg-icons/lib/Icons/MailOutline';",
     },
   },
   {
@@ -6947,7 +6940,7 @@ export const data = [
       text: 'Mail',
       tag: (size: string, color?: string) => <Mail color={color} fontSize={size} />,
       ligature: 'markunread',
-      description: 'import { Mail } from "@epo/epods-svg-icons/lib/Icons/Mail"',
+      description: "import { Mail } from '@epo/epods-svg-icons/lib/Icons/Mail';",
     },
   },
   {
@@ -6956,7 +6949,7 @@ export const data = [
       text: 'Luggage',
       tag: (size: string, color?: string) => <Luggage color={color} fontSize={size} />,
       ligature: 'luggage',
-      description: 'import { Luggage } from "@epo/epods-svg-icons/lib/Icons/Luggage"',
+      description: "import { Luggage } from '@epo/epods-svg-icons/lib/Icons/Luggage';",
     },
   },
   {
@@ -6965,7 +6958,7 @@ export const data = [
       text: 'Loyalty',
       tag: (size: string, color?: string) => <Loyalty color={color} fontSize={size} />,
       ligature: 'loyalty',
-      description: 'import { Loyalty } from "@epo/epods-svg-icons/lib/Icons/Loyalty"',
+      description: "import { Loyalty } from '@epo/epods-svg-icons/lib/Icons/Loyalty';",
     },
   },
   {
@@ -6974,7 +6967,7 @@ export const data = [
       text: 'LowPriority',
       tag: (size: string, color?: string) => <LowPriority color={color} fontSize={size} />,
       ligature: 'low_priority',
-      description: 'import { LowPriority } from "@epo/epods-svg-icons/lib/Icons/LowPriority"',
+      description: "import { LowPriority } from '@epo/epods-svg-icons/lib/Icons/LowPriority';",
     },
   },
   {
@@ -6983,7 +6976,7 @@ export const data = [
       text: 'Loupe',
       tag: (size: string, color?: string) => <Loupe color={color} fontSize={size} />,
       ligature: 'loupe',
-      description: 'import { Loupe } from "@epo/epods-svg-icons/lib/Icons/Loupe"',
+      description: "import { Loupe } from '@epo/epods-svg-icons/lib/Icons/Loupe';",
     },
   },
   {
@@ -6992,7 +6985,7 @@ export const data = [
       text: 'Loop',
       tag: (size: string, color?: string) => <Loop color={color} fontSize={size} />,
       ligature: 'sync',
-      description: 'import { Loop } from "@epo/epods-svg-icons/lib/Icons/Loop"',
+      description: "import { Loop } from '@epo/epods-svg-icons/lib/Icons/Loop';",
     },
   },
   {
@@ -7001,7 +6994,7 @@ export const data = [
       text: 'LooksTwo',
       tag: (size: string, color?: string) => <LooksTwo color={color} fontSize={size} />,
       ligature: 'looks_two',
-      description: 'import { LooksTwo } from "@epo/epods-svg-icons/lib/Icons/LooksTwo"',
+      description: "import { LooksTwo } from '@epo/epods-svg-icons/lib/Icons/LooksTwo';",
     },
   },
   {
@@ -7010,7 +7003,7 @@ export const data = [
       text: 'LooksOne',
       tag: (size: string, color?: string) => <LooksOne color={color} fontSize={size} />,
       ligature: 'looks_one',
-      description: 'import { LooksOne } from "@epo/epods-svg-icons/lib/Icons/LooksOne"',
+      description: "import { LooksOne } from '@epo/epods-svg-icons/lib/Icons/LooksOne';",
     },
   },
   {
@@ -7019,7 +7012,7 @@ export const data = [
       text: 'LooksF',
       tag: (size: string, color?: string) => <LooksF color={color} fontSize={size} />,
       ligature: 'looks_6',
-      description: 'import { LooksF } from "@epo/epods-svg-icons/lib/Icons/LooksF"',
+      description: "import { LooksF } from '@epo/epods-svg-icons/lib/Icons/LooksF';",
     },
   },
   {
@@ -7028,7 +7021,7 @@ export const data = [
       text: 'LooksE',
       tag: (size: string, color?: string) => <LooksE color={color} fontSize={size} />,
       ligature: 'looks_5',
-      description: 'import { LooksE } from "@epo/epods-svg-icons/lib/Icons/LooksE"',
+      description: "import { LooksE } from '@epo/epods-svg-icons/lib/Icons/LooksE';",
     },
   },
   {
@@ -7037,7 +7030,7 @@ export const data = [
       text: 'LooksD',
       tag: (size: string, color?: string) => <LooksD color={color} fontSize={size} />,
       ligature: 'looks_4',
-      description: 'import { LooksD } from "@epo/epods-svg-icons/lib/Icons/LooksD"',
+      description: "import { LooksD } from '@epo/epods-svg-icons/lib/Icons/LooksD';",
     },
   },
   {
@@ -7046,7 +7039,7 @@ export const data = [
       text: 'LooksC',
       tag: (size: string, color?: string) => <LooksC color={color} fontSize={size} />,
       ligature: 'looks_3',
-      description: 'import { LooksC } from "@epo/epods-svg-icons/lib/Icons/LooksC"',
+      description: "import { LooksC } from '@epo/epods-svg-icons/lib/Icons/LooksC';",
     },
   },
   {
@@ -7055,7 +7048,7 @@ export const data = [
       text: 'Looks',
       tag: (size: string, color?: string) => <Looks color={color} fontSize={size} />,
       ligature: 'looks',
-      description: 'import { Looks } from "@epo/epods-svg-icons/lib/Icons/Looks"',
+      description: "import { Looks } from '@epo/epods-svg-icons/lib/Icons/Looks';",
     },
   },
   {
@@ -7064,7 +7057,7 @@ export const data = [
       text: 'LockReset',
       tag: (size: string, color?: string) => <LockReset color={color} fontSize={size} />,
       ligature: 'lock_reset',
-      description: 'import { LockReset } from "@epo/epods-svg-icons/lib/Icons/LockReset"',
+      description: "import { LockReset } from '@epo/epods-svg-icons/lib/Icons/LockReset';",
     },
   },
   {
@@ -7073,7 +7066,7 @@ export const data = [
       text: 'LockOutline',
       tag: (size: string, color?: string) => <LockOutline color={color} fontSize={size} />,
       ligature: 'lock_outline',
-      description: 'import { LockOutline } from "@epo/epods-svg-icons/lib/Icons/LockOutline"',
+      description: "import { LockOutline } from '@epo/epods-svg-icons/lib/Icons/LockOutline';",
     },
   },
   {
@@ -7082,7 +7075,7 @@ export const data = [
       text: 'LockOpen',
       tag: (size: string, color?: string) => <LockOpen color={color} fontSize={size} />,
       ligature: 'lock_open',
-      description: 'import { LockOpen } from "@epo/epods-svg-icons/lib/Icons/LockOpen"',
+      description: "import { LockOpen } from '@epo/epods-svg-icons/lib/Icons/LockOpen';",
     },
   },
   {
@@ -7091,7 +7084,7 @@ export const data = [
       text: 'Lock',
       tag: (size: string, color?: string) => <Lock color={color} fontSize={size} />,
       ligature: 'lock',
-      description: 'import { Lock } from "@epo/epods-svg-icons/lib/Icons/Lock"',
+      description: "import { Lock } from '@epo/epods-svg-icons/lib/Icons/Lock';",
     },
   },
   {
@@ -7100,7 +7093,7 @@ export const data = [
       text: 'LocationSearching',
       tag: (size: string, color?: string) => <LocationSearching color={color} fontSize={size} />,
       ligature: 'location_searching',
-      description: 'import { LocationSearching } from "@epo/epods-svg-icons/lib/Icons/LocationSearching"',
+      description: "import { LocationSearching } from '@epo/epods-svg-icons/lib/Icons/LocationSearching';",
     },
   },
   {
@@ -7109,7 +7102,7 @@ export const data = [
       text: 'LocationOnOutline',
       tag: (size: string, color?: string) => <LocationOnOutline color={color} fontSize={size} />,
       ligature: 'location_on_outline',
-      description: 'import { LocationOnOutline } from "@epo/epods-svg-icons/lib/Icons/LocationOnOutline"',
+      description: "import { LocationOnOutline } from '@epo/epods-svg-icons/lib/Icons/LocationOnOutline';",
     },
   },
   {
@@ -7118,7 +7111,7 @@ export const data = [
       text: 'LocationOn',
       tag: (size: string, color?: string) => <LocationOn color={color} fontSize={size} />,
       ligature: 'room',
-      description: 'import { LocationOn } from "@epo/epods-svg-icons/lib/Icons/LocationOn"',
+      description: "import { LocationOn } from '@epo/epods-svg-icons/lib/Icons/LocationOn';",
     },
   },
   {
@@ -7127,7 +7120,7 @@ export const data = [
       text: 'LocationOff',
       tag: (size: string, color?: string) => <LocationOff color={color} fontSize={size} />,
       ligature: 'location_off',
-      description: 'import { LocationOff } from "@epo/epods-svg-icons/lib/Icons/LocationOff"',
+      description: "import { LocationOff } from '@epo/epods-svg-icons/lib/Icons/LocationOff';",
     },
   },
   {
@@ -7136,7 +7129,7 @@ export const data = [
       text: 'LocationDisabled',
       tag: (size: string, color?: string) => <LocationDisabled color={color} fontSize={size} />,
       ligature: 'location_disabled',
-      description: 'import { LocationDisabled } from "@epo/epods-svg-icons/lib/Icons/LocationDisabled"',
+      description: "import { LocationDisabled } from '@epo/epods-svg-icons/lib/Icons/LocationDisabled';",
     },
   },
   {
@@ -7145,7 +7138,7 @@ export const data = [
       text: 'LocationCity',
       tag: (size: string, color?: string) => <LocationCity color={color} fontSize={size} />,
       ligature: 'location_city',
-      description: 'import { LocationCity } from "@epo/epods-svg-icons/lib/Icons/LocationCity"',
+      description: "import { LocationCity } from '@epo/epods-svg-icons/lib/Icons/LocationCity';",
     },
   },
   {
@@ -7154,7 +7147,7 @@ export const data = [
       text: 'Location',
       tag: (size: string, color?: string) => <Location color={color} fontSize={size} />,
       ligature: 'location_on',
-      description: 'import { Location } from "@epo/epods-svg-icons/lib/Icons/Location"',
+      description: "import { Location } from '@epo/epods-svg-icons/lib/Icons/Location';",
     },
   },
   {
@@ -7163,7 +7156,7 @@ export const data = [
       text: 'LocalTaxi',
       tag: (size: string, color?: string) => <LocalTaxi color={color} fontSize={size} />,
       ligature: 'local_taxi',
-      description: 'import { LocalTaxi } from "@epo/epods-svg-icons/lib/Icons/LocalTaxi"',
+      description: "import { LocalTaxi } from '@epo/epods-svg-icons/lib/Icons/LocalTaxi';",
     },
   },
   {
@@ -7172,7 +7165,7 @@ export const data = [
       text: 'LocalShipping',
       tag: (size: string, color?: string) => <LocalShipping color={color} fontSize={size} />,
       ligature: 'local_shipping',
-      description: 'import { LocalShipping } from "@epo/epods-svg-icons/lib/Icons/LocalShipping"',
+      description: "import { LocalShipping } from '@epo/epods-svg-icons/lib/Icons/LocalShipping';",
     },
   },
   {
@@ -7181,7 +7174,7 @@ export const data = [
       text: 'LocalSee',
       tag: (size: string, color?: string) => <LocalSee color={color} fontSize={size} />,
       ligature: 'photo_camera',
-      description: 'import { LocalSee } from "@epo/epods-svg-icons/lib/Icons/LocalSee"',
+      description: "import { LocalSee } from '@epo/epods-svg-icons/lib/Icons/LocalSee';",
     },
   },
   {
@@ -7190,7 +7183,7 @@ export const data = [
       text: 'LocalPrintshop',
       tag: (size: string, color?: string) => <LocalPrintshop color={color} fontSize={size} />,
       ligature: 'print',
-      description: 'import { LocalPrintshop } from "@epo/epods-svg-icons/lib/Icons/LocalPrintshop"',
+      description: "import { LocalPrintshop } from '@epo/epods-svg-icons/lib/Icons/LocalPrintshop';",
     },
   },
   {
@@ -7199,7 +7192,7 @@ export const data = [
       text: 'LocalPostOffice',
       tag: (size: string, color?: string) => <LocalPostOffice color={color} fontSize={size} />,
       ligature: 'markunread',
-      description: 'import { LocalPostOffice } from "@epo/epods-svg-icons/lib/Icons/LocalPostOffice"',
+      description: "import { LocalPostOffice } from '@epo/epods-svg-icons/lib/Icons/LocalPostOffice';",
     },
   },
   {
@@ -7208,7 +7201,7 @@ export const data = [
       text: 'LocalPolice',
       tag: (size: string, color?: string) => <LocalPolice color={color} fontSize={size} />,
       ligature: 'local_police',
-      description: 'import { LocalPolice } from "@epo/epods-svg-icons/lib/Icons/LocalPolice"',
+      description: "import { LocalPolice } from '@epo/epods-svg-icons/lib/Icons/LocalPolice';",
     },
   },
   {
@@ -7217,7 +7210,7 @@ export const data = [
       text: 'LocalPlay',
       tag: (size: string, color?: string) => <LocalPlay color={color} fontSize={size} />,
       ligature: 'local_play',
-      description: 'import { LocalPlay } from "@epo/epods-svg-icons/lib/Icons/LocalPlay"',
+      description: "import { LocalPlay } from '@epo/epods-svg-icons/lib/Icons/LocalPlay';",
     },
   },
   {
@@ -7226,7 +7219,7 @@ export const data = [
       text: 'LocalPizza',
       tag: (size: string, color?: string) => <LocalPizza color={color} fontSize={size} />,
       ligature: 'local_pizza',
-      description: 'import { LocalPizza } from "@epo/epods-svg-icons/lib/Icons/LocalPizza"',
+      description: "import { LocalPizza } from '@epo/epods-svg-icons/lib/Icons/LocalPizza';",
     },
   },
   {
@@ -7235,7 +7228,7 @@ export const data = [
       text: 'LocalPhone',
       tag: (size: string, color?: string) => <LocalPhone color={color} fontSize={size} />,
       ligature: 'phone',
-      description: 'import { LocalPhone } from "@epo/epods-svg-icons/lib/Icons/LocalPhone"',
+      description: "import { LocalPhone } from '@epo/epods-svg-icons/lib/Icons/LocalPhone';",
     },
   },
   {
@@ -7244,7 +7237,7 @@ export const data = [
       text: 'LocalPharmacy',
       tag: (size: string, color?: string) => <LocalPharmacy color={color} fontSize={size} />,
       ligature: 'local_pharmacy',
-      description: 'import { LocalPharmacy } from "@epo/epods-svg-icons/lib/Icons/LocalPharmacy"',
+      description: "import { LocalPharmacy } from '@epo/epods-svg-icons/lib/Icons/LocalPharmacy';",
     },
   },
   {
@@ -7253,7 +7246,7 @@ export const data = [
       text: 'LocalParking',
       tag: (size: string, color?: string) => <LocalParking color={color} fontSize={size} />,
       ligature: 'local_parking',
-      description: 'import { LocalParking } from "@epo/epods-svg-icons/lib/Icons/LocalParking"',
+      description: "import { LocalParking } from '@epo/epods-svg-icons/lib/Icons/LocalParking';",
     },
   },
   {
@@ -7262,7 +7255,7 @@ export const data = [
       text: 'LocalOffer',
       tag: (size: string, color?: string) => <LocalOffer color={color} fontSize={size} />,
       ligature: 'local_offer',
-      description: 'import { LocalOffer } from "@epo/epods-svg-icons/lib/Icons/LocalOffer"',
+      description: "import { LocalOffer } from '@epo/epods-svg-icons/lib/Icons/LocalOffer';",
     },
   },
   {
@@ -7271,7 +7264,7 @@ export const data = [
       text: 'LocalMovies',
       tag: (size: string, color?: string) => <LocalMovies color={color} fontSize={size} />,
       ligature: 'theaters',
-      description: 'import { LocalMovies } from "@epo/epods-svg-icons/lib/Icons/LocalMovies"',
+      description: "import { LocalMovies } from '@epo/epods-svg-icons/lib/Icons/LocalMovies';",
     },
   },
   {
@@ -7280,7 +7273,7 @@ export const data = [
       text: 'LocalMall',
       tag: (size: string, color?: string) => <LocalMall color={color} fontSize={size} />,
       ligature: 'local_mall',
-      description: 'import { LocalMall } from "@epo/epods-svg-icons/lib/Icons/LocalMall"',
+      description: "import { LocalMall } from '@epo/epods-svg-icons/lib/Icons/LocalMall';",
     },
   },
   {
@@ -7289,7 +7282,7 @@ export const data = [
       text: 'LocalLibrary',
       tag: (size: string, color?: string) => <LocalLibrary color={color} fontSize={size} />,
       ligature: 'local_library',
-      description: 'import { LocalLibrary } from "@epo/epods-svg-icons/lib/Icons/LocalLibrary"',
+      description: "import { LocalLibrary } from '@epo/epods-svg-icons/lib/Icons/LocalLibrary';",
     },
   },
   {
@@ -7298,7 +7291,7 @@ export const data = [
       text: 'LocalLaundryService',
       tag: (size: string, color?: string) => <LocalLaundryService color={color} fontSize={size} />,
       ligature: 'local_laundry_service',
-      description: 'import { LocalLaundryService } from "@epo/epods-svg-icons/lib/Icons/LocalLaundryService"',
+      description: "import { LocalLaundryService } from '@epo/epods-svg-icons/lib/Icons/LocalLaundryService';",
     },
   },
   {
@@ -7307,7 +7300,7 @@ export const data = [
       text: 'LocalHotel',
       tag: (size: string, color?: string) => <LocalHotel color={color} fontSize={size} />,
       ligature: 'local_hotel',
-      description: 'import { LocalHotel } from "@epo/epods-svg-icons/lib/Icons/LocalHotel"',
+      description: "import { LocalHotel } from '@epo/epods-svg-icons/lib/Icons/LocalHotel';",
     },
   },
   {
@@ -7316,7 +7309,7 @@ export const data = [
       text: 'LocalHospital',
       tag: (size: string, color?: string) => <LocalHospital color={color} fontSize={size} />,
       ligature: 'local_hospital',
-      description: 'import { LocalHospital } from "@epo/epods-svg-icons/lib/Icons/LocalHospital"',
+      description: "import { LocalHospital } from '@epo/epods-svg-icons/lib/Icons/LocalHospital';",
     },
   },
   {
@@ -7325,7 +7318,7 @@ export const data = [
       text: 'LocalGroceryStore',
       tag: (size: string, color?: string) => <LocalGroceryStore color={color} fontSize={size} />,
       ligature: 'shopping_cart',
-      description: 'import { LocalGroceryStore } from "@epo/epods-svg-icons/lib/Icons/LocalGroceryStore"',
+      description: "import { LocalGroceryStore } from '@epo/epods-svg-icons/lib/Icons/LocalGroceryStore';",
     },
   },
   {
@@ -7334,7 +7327,7 @@ export const data = [
       text: 'LocalGasStation',
       tag: (size: string, color?: string) => <LocalGasStation color={color} fontSize={size} />,
       ligature: 'local_gas_station',
-      description: 'import { LocalGasStation } from "@epo/epods-svg-icons/lib/Icons/LocalGasStation"',
+      description: "import { LocalGasStation } from '@epo/epods-svg-icons/lib/Icons/LocalGasStation';",
     },
   },
   {
@@ -7343,7 +7336,7 @@ export const data = [
       text: 'LocalFlorist',
       tag: (size: string, color?: string) => <LocalFlorist color={color} fontSize={size} />,
       ligature: 'local_florist',
-      description: 'import { LocalFlorist } from "@epo/epods-svg-icons/lib/Icons/LocalFlorist"',
+      description: "import { LocalFlorist } from '@epo/epods-svg-icons/lib/Icons/LocalFlorist';",
     },
   },
   {
@@ -7352,7 +7345,7 @@ export const data = [
       text: 'LocalDrink',
       tag: (size: string, color?: string) => <LocalDrink color={color} fontSize={size} />,
       ligature: 'local_drink',
-      description: 'import { LocalDrink } from "@epo/epods-svg-icons/lib/Icons/LocalDrink"',
+      description: "import { LocalDrink } from '@epo/epods-svg-icons/lib/Icons/LocalDrink';",
     },
   },
   {
@@ -7361,7 +7354,7 @@ export const data = [
       text: 'LocalDining',
       tag: (size: string, color?: string) => <LocalDining color={color} fontSize={size} />,
       ligature: 'restaurant_menu',
-      description: 'import { LocalDining } from "@epo/epods-svg-icons/lib/Icons/LocalDining"',
+      description: "import { LocalDining } from '@epo/epods-svg-icons/lib/Icons/LocalDining';",
     },
   },
   {
@@ -7370,7 +7363,7 @@ export const data = [
       text: 'LocalConvenienceStore',
       tag: (size: string, color?: string) => <LocalConvenienceStore color={color} fontSize={size} />,
       ligature: 'local_convenience_store',
-      description: 'import { LocalConvenienceStore } from "@epo/epods-svg-icons/lib/Icons/LocalConvenienceStore"',
+      description: "import { LocalConvenienceStore } from '@epo/epods-svg-icons/lib/Icons/LocalConvenienceStore';",
     },
   },
   {
@@ -7379,7 +7372,7 @@ export const data = [
       text: 'LocalCarWash',
       tag: (size: string, color?: string) => <LocalCarWash color={color} fontSize={size} />,
       ligature: 'local_car_wash',
-      description: 'import { LocalCarWash } from "@epo/epods-svg-icons/lib/Icons/LocalCarWash"',
+      description: "import { LocalCarWash } from '@epo/epods-svg-icons/lib/Icons/LocalCarWash';",
     },
   },
   {
@@ -7388,7 +7381,7 @@ export const data = [
       text: 'LocalCafe',
       tag: (size: string, color?: string) => <LocalCafe color={color} fontSize={size} />,
       ligature: 'local_cafe',
-      description: 'import { LocalCafe } from "@epo/epods-svg-icons/lib/Icons/LocalCafe"',
+      description: "import { LocalCafe } from '@epo/epods-svg-icons/lib/Icons/LocalCafe';",
     },
   },
   {
@@ -7397,7 +7390,7 @@ export const data = [
       text: 'LocalBar',
       tag: (size: string, color?: string) => <LocalBar color={color} fontSize={size} />,
       ligature: 'local_bar',
-      description: 'import { LocalBar } from "@epo/epods-svg-icons/lib/Icons/LocalBar"',
+      description: "import { LocalBar } from '@epo/epods-svg-icons/lib/Icons/LocalBar';",
     },
   },
   {
@@ -7406,7 +7399,7 @@ export const data = [
       text: 'LocalAtm',
       tag: (size: string, color?: string) => <LocalAtm color={color} fontSize={size} />,
       ligature: 'local_atm',
-      description: 'import { LocalAtm } from "@epo/epods-svg-icons/lib/Icons/LocalAtm"',
+      description: "import { LocalAtm } from '@epo/epods-svg-icons/lib/Icons/LocalAtm';",
     },
   },
   {
@@ -7415,7 +7408,7 @@ export const data = [
       text: 'LocalAirport',
       tag: (size: string, color?: string) => <LocalAirport color={color} fontSize={size} />,
       ligature: 'local_airport',
-      description: 'import { LocalAirport } from "@epo/epods-svg-icons/lib/Icons/LocalAirport"',
+      description: "import { LocalAirport } from '@epo/epods-svg-icons/lib/Icons/LocalAirport';",
     },
   },
   {
@@ -7424,7 +7417,7 @@ export const data = [
       text: 'LocalActivity',
       tag: (size: string, color?: string) => <LocalActivity color={color} fontSize={size} />,
       ligature: 'local_play',
-      description: 'import { LocalActivity } from "@epo/epods-svg-icons/lib/Icons/LocalActivity"',
+      description: "import { LocalActivity } from '@epo/epods-svg-icons/lib/Icons/LocalActivity';",
     },
   },
   {
@@ -7433,7 +7426,7 @@ export const data = [
       text: 'LiveTv',
       tag: (size: string, color?: string) => <LiveTv color={color} fontSize={size} />,
       ligature: 'live_tv',
-      description: 'import { LiveTv } from "@epo/epods-svg-icons/lib/Icons/LiveTv"',
+      description: "import { LiveTv } from '@epo/epods-svg-icons/lib/Icons/LiveTv';",
     },
   },
   {
@@ -7442,7 +7435,7 @@ export const data = [
       text: 'LiveHelp',
       tag: (size: string, color?: string) => <LiveHelp color={color} fontSize={size} />,
       ligature: 'live_help',
-      description: 'import { LiveHelp } from "@epo/epods-svg-icons/lib/Icons/LiveHelp"',
+      description: "import { LiveHelp } from '@epo/epods-svg-icons/lib/Icons/LiveHelp';",
     },
   },
   {
@@ -7451,7 +7444,7 @@ export const data = [
       text: 'List',
       tag: (size: string, color?: string) => <List color={color} fontSize={size} />,
       ligature: 'list',
-      description: 'import { List } from "@epo/epods-svg-icons/lib/Icons/List"',
+      description: "import { List } from '@epo/epods-svg-icons/lib/Icons/List';",
     },
   },
   {
@@ -7460,7 +7453,7 @@ export const data = [
       text: 'LinkedCamera',
       tag: (size: string, color?: string) => <LinkedCamera color={color} fontSize={size} />,
       ligature: 'linked_camera',
-      description: 'import { LinkedCamera } from "@epo/epods-svg-icons/lib/Icons/LinkedCamera"',
+      description: "import { LinkedCamera } from '@epo/epods-svg-icons/lib/Icons/LinkedCamera';",
     },
   },
   {
@@ -7469,7 +7462,7 @@ export const data = [
       text: 'LinkVariantPlus',
       tag: (size: string, color?: string) => <LinkVariantPlus color={color} fontSize={size} />,
       ligature: 'link_variant_plus',
-      description: 'import { LinkVariantPlus } from "@epo/epods-svg-icons/lib/Icons/LinkVariantPlus"',
+      description: "import { LinkVariantPlus } from '@epo/epods-svg-icons/lib/Icons/LinkVariantPlus';",
     },
   },
   {
@@ -7478,7 +7471,7 @@ export const data = [
       text: 'LinkVariant',
       tag: (size: string, color?: string) => <LinkVariant color={color} fontSize={size} />,
       ligature: 'link_variant',
-      description: 'import { LinkVariant } from "@epo/epods-svg-icons/lib/Icons/LinkVariant"',
+      description: "import { LinkVariant } from '@epo/epods-svg-icons/lib/Icons/LinkVariant';",
     },
   },
   {
@@ -7487,7 +7480,7 @@ export const data = [
       text: 'Link',
       tag: (size: string, color?: string) => <Link color={color} fontSize={size} />,
       ligature: 'link',
-      description: 'import { Link } from "@epo/epods-svg-icons/lib/Icons/Link"',
+      description: "import { Link } from '@epo/epods-svg-icons/lib/Icons/Link';",
     },
   },
   {
@@ -7496,7 +7489,7 @@ export const data = [
       text: 'LinearScale',
       tag: (size: string, color?: string) => <LinearScale color={color} fontSize={size} />,
       ligature: 'linear_scale',
-      description: 'import { LinearScale } from "@epo/epods-svg-icons/lib/Icons/LinearScale"',
+      description: "import { LinearScale } from '@epo/epods-svg-icons/lib/Icons/LinearScale';",
     },
   },
   {
@@ -7505,7 +7498,7 @@ export const data = [
       text: 'LineWeight',
       tag: (size: string, color?: string) => <LineWeight color={color} fontSize={size} />,
       ligature: 'line_weight',
-      description: 'import { LineWeight } from "@epo/epods-svg-icons/lib/Icons/LineWeight"',
+      description: "import { LineWeight } from '@epo/epods-svg-icons/lib/Icons/LineWeight';",
     },
   },
   {
@@ -7514,7 +7507,7 @@ export const data = [
       text: 'LineTool',
       tag: (size: string, color?: string) => <LineTool color={color} fontSize={size} />,
       ligature: 'line_tool',
-      description: 'import { LineTool } from "@epo/epods-svg-icons/lib/Icons/LineTool"',
+      description: "import { LineTool } from '@epo/epods-svg-icons/lib/Icons/LineTool';",
     },
   },
   {
@@ -7523,7 +7516,7 @@ export const data = [
       text: 'LineStyle',
       tag: (size: string, color?: string) => <LineStyle color={color} fontSize={size} />,
       ligature: 'line_style',
-      description: 'import { LineStyle } from "@epo/epods-svg-icons/lib/Icons/LineStyle"',
+      description: "import { LineStyle } from '@epo/epods-svg-icons/lib/Icons/LineStyle';",
     },
   },
   {
@@ -7532,7 +7525,7 @@ export const data = [
       text: 'Limitation',
       tag: (size: string, color?: string) => <Limitation color={color} fontSize={size} />,
       ligature: 'limitation',
-      description: 'import { Limitation } from "@epo/epods-svg-icons/lib/Icons/Limitation"',
+      description: "import { Limitation } from '@epo/epods-svg-icons/lib/Icons/Limitation';",
     },
   },
   {
@@ -7541,7 +7534,7 @@ export const data = [
       text: 'LightbulbOutline',
       tag: (size: string, color?: string) => <LightbulbOutline color={color} fontSize={size} />,
       ligature: 'lightbulb_outline',
-      description: 'import { LightbulbOutline } from "@epo/epods-svg-icons/lib/Icons/LightbulbOutline"',
+      description: "import { LightbulbOutline } from '@epo/epods-svg-icons/lib/Icons/LightbulbOutline';",
     },
   },
   {
@@ -7550,7 +7543,7 @@ export const data = [
       text: 'LightbulbOn',
       tag: (size: string, color?: string) => <LightbulbOn color={color} fontSize={size} />,
       ligature: 'lightbulb_on',
-      description: 'import { LightbulbOn } from "@epo/epods-svg-icons/lib/Icons/LightbulbOn"',
+      description: "import { LightbulbOn } from '@epo/epods-svg-icons/lib/Icons/LightbulbOn';",
     },
   },
   {
@@ -7559,7 +7552,7 @@ export const data = [
       text: 'LightModeOutline',
       tag: (size: string, color?: string) => <LightModeOutline color={color} fontSize={size} />,
       ligature: 'light_mode_outline',
-      description: 'import { LightModeOutline } from "@epo/epods-svg-icons/lib/Icons/LightModeOutline"',
+      description: "import { LightModeOutline } from '@epo/epods-svg-icons/lib/Icons/LightModeOutline';",
     },
   },
   {
@@ -7568,7 +7561,7 @@ export const data = [
       text: 'LightModeFilled',
       tag: (size: string, color?: string) => <LightModeFilled color={color} fontSize={size} />,
       ligature: 'light_mode_filled',
-      description: 'import { LightModeFilled } from "@epo/epods-svg-icons/lib/Icons/LightModeFilled"',
+      description: "import { LightModeFilled } from '@epo/epods-svg-icons/lib/Icons/LightModeFilled';",
     },
   },
   {
@@ -7577,7 +7570,7 @@ export const data = [
       text: 'LightMode',
       tag: (size: string, color?: string) => <LightMode color={color} fontSize={size} />,
       ligature: 'wb_sunny',
-      description: 'import { LightMode } from "@epo/epods-svg-icons/lib/Icons/LightMode"',
+      description: "import { LightMode } from '@epo/epods-svg-icons/lib/Icons/LightMode';",
     },
   },
   {
@@ -7586,7 +7579,7 @@ export const data = [
       text: 'License',
       tag: (size: string, color?: string) => <License color={color} fontSize={size} />,
       ligature: 'license',
-      description: 'import { License } from "@epo/epods-svg-icons/lib/Icons/License"',
+      description: "import { License } from '@epo/epods-svg-icons/lib/Icons/License';",
     },
   },
   {
@@ -7595,7 +7588,7 @@ export const data = [
       text: 'LicenceManagement',
       tag: (size: string, color?: string) => <LicenceManagement color={color} fontSize={size} />,
       ligature: 'licence_management',
-      description: 'import { LicenceManagement } from "@epo/epods-svg-icons/lib/Icons/LicenceManagement"',
+      description: "import { LicenceManagement } from '@epo/epods-svg-icons/lib/Icons/LicenceManagement';",
     },
   },
   {
@@ -7604,7 +7597,7 @@ export const data = [
       text: 'LibraryMusic',
       tag: (size: string, color?: string) => <LibraryMusic color={color} fontSize={size} />,
       ligature: 'library_music',
-      description: 'import { LibraryMusic } from "@epo/epods-svg-icons/lib/Icons/LibraryMusic"',
+      description: "import { LibraryMusic } from '@epo/epods-svg-icons/lib/Icons/LibraryMusic';",
     },
   },
   {
@@ -7613,7 +7606,7 @@ export const data = [
       text: 'LibraryBooks',
       tag: (size: string, color?: string) => <LibraryBooks color={color} fontSize={size} />,
       ligature: 'library_books',
-      description: 'import { LibraryBooks } from "@epo/epods-svg-icons/lib/Icons/LibraryBooks"',
+      description: "import { LibraryBooks } from '@epo/epods-svg-icons/lib/Icons/LibraryBooks';",
     },
   },
   {
@@ -7622,7 +7615,7 @@ export const data = [
       text: 'LibraryAdd',
       tag: (size: string, color?: string) => <LibraryAdd color={color} fontSize={size} />,
       ligature: 'queue',
-      description: 'import { LibraryAdd } from "@epo/epods-svg-icons/lib/Icons/LibraryAdd"',
+      description: "import { LibraryAdd } from '@epo/epods-svg-icons/lib/Icons/LibraryAdd';",
     },
   },
   {
@@ -7631,7 +7624,7 @@ export const data = [
       text: 'Libraries',
       tag: (size: string, color?: string) => <Libraries color={color} fontSize={size} />,
       ligature: 'libraries',
-      description: 'import { Libraries } from "@epo/epods-svg-icons/lib/Icons/Libraries"',
+      description: "import { Libraries } from '@epo/epods-svg-icons/lib/Icons/Libraries';",
     },
   },
   {
@@ -7640,7 +7633,7 @@ export const data = [
       text: 'Lens',
       tag: (size: string, color?: string) => <Lens color={color} fontSize={size} />,
       ligature: 'lens',
-      description: 'import { Lens } from "@epo/epods-svg-icons/lib/Icons/Lens"',
+      description: "import { Lens } from '@epo/epods-svg-icons/lib/Icons/Lens';",
     },
   },
   {
@@ -7649,7 +7642,7 @@ export const data = [
       text: 'LegalTexts',
       tag: (size: string, color?: string) => <LegalTexts color={color} fontSize={size} />,
       ligature: 'legal_texts',
-      description: 'import { LegalTexts } from "@epo/epods-svg-icons/lib/Icons/LegalTexts"',
+      description: "import { LegalTexts } from '@epo/epods-svg-icons/lib/Icons/LegalTexts';",
     },
   },
   {
@@ -7658,7 +7651,7 @@ export const data = [
       text: 'LegalReferences',
       tag: (size: string, color?: string) => <LegalReferences color={color} fontSize={size} />,
       ligature: 'legal_texts',
-      description: 'import { LegalReferences } from "@epo/epods-svg-icons/lib/Icons/LegalReferences"',
+      description: "import { LegalReferences } from '@epo/epods-svg-icons/lib/Icons/LegalReferences';",
     },
   },
   {
@@ -7667,7 +7660,7 @@ export const data = [
       text: 'LegalFil',
       tag: (size: string, color?: string) => <LegalFil color={color} fontSize={size} />,
       ligature: 'legal_fill',
-      description: 'import { LegalFil } from "@epo/epods-svg-icons/lib/Icons/LegalFil"',
+      description: "import { LegalFil } from '@epo/epods-svg-icons/lib/Icons/LegalFil';",
     },
   },
   {
@@ -7676,7 +7669,7 @@ export const data = [
       text: 'Legal',
       tag: (size: string, color?: string) => <Legal color={color} fontSize={size} />,
       ligature: 'legal',
-      description: 'import { Legal } from "@epo/epods-svg-icons/lib/Icons/Legal"',
+      description: "import { Legal } from '@epo/epods-svg-icons/lib/Icons/Legal';",
     },
   },
   {
@@ -7685,7 +7678,7 @@ export const data = [
       text: 'LeakRemove',
       tag: (size: string, color?: string) => <LeakRemove color={color} fontSize={size} />,
       ligature: 'leak_remove',
-      description: 'import { LeakRemove } from "@epo/epods-svg-icons/lib/Icons/LeakRemove"',
+      description: "import { LeakRemove } from '@epo/epods-svg-icons/lib/Icons/LeakRemove';",
     },
   },
   {
@@ -7694,7 +7687,7 @@ export const data = [
       text: 'LeakAdd',
       tag: (size: string, color?: string) => <LeakAdd color={color} fontSize={size} />,
       ligature: 'leak_add',
-      description: 'import { LeakAdd } from "@epo/epods-svg-icons/lib/Icons/LeakAdd"',
+      description: "import { LeakAdd } from '@epo/epods-svg-icons/lib/Icons/LeakAdd';",
     },
   },
   {
@@ -7703,7 +7696,7 @@ export const data = [
       text: 'LayersClear',
       tag: (size: string, color?: string) => <LayersClear color={color} fontSize={size} />,
       ligature: 'layers_clear',
-      description: 'import { LayersClear } from "@epo/epods-svg-icons/lib/Icons/LayersClear"',
+      description: "import { LayersClear } from '@epo/epods-svg-icons/lib/Icons/LayersClear';",
     },
   },
   {
@@ -7712,7 +7705,7 @@ export const data = [
       text: 'Layers',
       tag: (size: string, color?: string) => <Layers color={color} fontSize={size} />,
       ligature: 'layers',
-      description: 'import { Layers } from "@epo/epods-svg-icons/lib/Icons/Layers"',
+      description: "import { Layers } from '@epo/epods-svg-icons/lib/Icons/Layers';",
     },
   },
   {
@@ -7721,7 +7714,7 @@ export const data = [
       text: 'Launch',
       tag: (size: string, color?: string) => <Launch color={color} fontSize={size} />,
       ligature: 'open_in_new',
-      description: 'import { Launch } from "@epo/epods-svg-icons/lib/Icons/Launch"',
+      description: "import { Launch } from '@epo/epods-svg-icons/lib/Icons/Launch';",
     },
   },
   {
@@ -7730,7 +7723,7 @@ export const data = [
       text: 'LastPage',
       tag: (size: string, color?: string) => <LastPage color={color} fontSize={size} />,
       ligature: 'last_page',
-      description: 'import { LastPage } from "@epo/epods-svg-icons/lib/Icons/LastPage"',
+      description: "import { LastPage } from '@epo/epods-svg-icons/lib/Icons/LastPage';",
     },
   },
   {
@@ -7739,7 +7732,7 @@ export const data = [
       text: 'LaptopWindows',
       tag: (size: string, color?: string) => <LaptopWindows color={color} fontSize={size} />,
       ligature: 'laptop_windows',
-      description: 'import { LaptopWindows } from "@epo/epods-svg-icons/lib/Icons/LaptopWindows"',
+      description: "import { LaptopWindows } from '@epo/epods-svg-icons/lib/Icons/LaptopWindows';",
     },
   },
   {
@@ -7748,7 +7741,7 @@ export const data = [
       text: 'LaptopMac',
       tag: (size: string, color?: string) => <LaptopMac color={color} fontSize={size} />,
       ligature: 'laptop_mac',
-      description: 'import { LaptopMac } from "@epo/epods-svg-icons/lib/Icons/LaptopMac"',
+      description: "import { LaptopMac } from '@epo/epods-svg-icons/lib/Icons/LaptopMac';",
     },
   },
   {
@@ -7757,7 +7750,7 @@ export const data = [
       text: 'LaptopChromebook',
       tag: (size: string, color?: string) => <LaptopChromebook color={color} fontSize={size} />,
       ligature: 'laptop_chromebook',
-      description: 'import { LaptopChromebook } from "@epo/epods-svg-icons/lib/Icons/LaptopChromebook"',
+      description: "import { LaptopChromebook } from '@epo/epods-svg-icons/lib/Icons/LaptopChromebook';",
     },
   },
   {
@@ -7766,7 +7759,7 @@ export const data = [
       text: 'Laptop',
       tag: (size: string, color?: string) => <Laptop color={color} fontSize={size} />,
       ligature: 'laptop',
-      description: 'import { Laptop } from "@epo/epods-svg-icons/lib/Icons/Laptop"',
+      description: "import { Laptop } from '@epo/epods-svg-icons/lib/Icons/Laptop';",
     },
   },
   {
@@ -7775,7 +7768,7 @@ export const data = [
       text: 'Language',
       tag: (size: string, color?: string) => <Language color={color} fontSize={size} />,
       ligature: 'language',
-      description: 'import { Language } from "@epo/epods-svg-icons/lib/Icons/Language"',
+      description: "import { Language } from '@epo/epods-svg-icons/lib/Icons/Language';",
     },
   },
   {
@@ -7784,7 +7777,7 @@ export const data = [
       text: 'Landscape',
       tag: (size: string, color?: string) => <Landscape color={color} fontSize={size} />,
       ligature: 'terrain',
-      description: 'import { Landscape } from "@epo/epods-svg-icons/lib/Icons/Landscape"',
+      description: "import { Landscape } from '@epo/epods-svg-icons/lib/Icons/Landscape';",
     },
   },
   {
@@ -7793,7 +7786,7 @@ export const data = [
       text: 'LabelOutline',
       tag: (size: string, color?: string) => <LabelOutline color={color} fontSize={size} />,
       ligature: 'label_outline',
-      description: 'import { LabelOutline } from "@epo/epods-svg-icons/lib/Icons/LabelOutline"',
+      description: "import { LabelOutline } from '@epo/epods-svg-icons/lib/Icons/LabelOutline';",
     },
   },
   {
@@ -7802,7 +7795,7 @@ export const data = [
       text: 'Label',
       tag: (size: string, color?: string) => <Label color={color} fontSize={size} />,
       ligature: 'label',
-      description: 'import { Label } from "@epo/epods-svg-icons/lib/Icons/Label"',
+      description: "import { Label } from '@epo/epods-svg-icons/lib/Icons/Label';",
     },
   },
   {
@@ -7811,7 +7804,7 @@ export const data = [
       text: 'Kitchen',
       tag: (size: string, color?: string) => <Kitchen color={color} fontSize={size} />,
       ligature: 'kitchen',
-      description: 'import { Kitchen } from "@epo/epods-svg-icons/lib/Icons/Kitchen"',
+      description: "import { Kitchen } from '@epo/epods-svg-icons/lib/Icons/Kitchen';",
     },
   },
   {
@@ -7820,7 +7813,7 @@ export const data = [
       text: 'KeyboardVoice',
       tag: (size: string, color?: string) => <KeyboardVoice color={color} fontSize={size} />,
       ligature: 'keyboard_voice',
-      description: 'import { KeyboardVoice } from "@epo/epods-svg-icons/lib/Icons/KeyboardVoice"',
+      description: "import { KeyboardVoice } from '@epo/epods-svg-icons/lib/Icons/KeyboardVoice';",
     },
   },
   {
@@ -7829,7 +7822,7 @@ export const data = [
       text: 'KeyboardTab',
       tag: (size: string, color?: string) => <KeyboardTab color={color} fontSize={size} />,
       ligature: 'keyboard_tab',
-      description: 'import { KeyboardTab } from "@epo/epods-svg-icons/lib/Icons/KeyboardTab"',
+      description: "import { KeyboardTab } from '@epo/epods-svg-icons/lib/Icons/KeyboardTab';",
     },
   },
   {
@@ -7838,7 +7831,7 @@ export const data = [
       text: 'KeyboardReturn',
       tag: (size: string, color?: string) => <KeyboardReturn color={color} fontSize={size} />,
       ligature: 'keyboard_return',
-      description: 'import { KeyboardReturn } from "@epo/epods-svg-icons/lib/Icons/KeyboardReturn"',
+      description: "import { KeyboardReturn } from '@epo/epods-svg-icons/lib/Icons/KeyboardReturn';",
     },
   },
   {
@@ -7847,7 +7840,7 @@ export const data = [
       text: 'KeyboardHide',
       tag: (size: string, color?: string) => <KeyboardHide color={color} fontSize={size} />,
       ligature: 'keyboard_hide',
-      description: 'import { KeyboardHide } from "@epo/epods-svg-icons/lib/Icons/KeyboardHide"',
+      description: "import { KeyboardHide } from '@epo/epods-svg-icons/lib/Icons/KeyboardHide';",
     },
   },
   {
@@ -7856,7 +7849,7 @@ export const data = [
       text: 'KeyboardCapslock',
       tag: (size: string, color?: string) => <KeyboardCapslock color={color} fontSize={size} />,
       ligature: 'keyboard_capslock',
-      description: 'import { KeyboardCapslock } from "@epo/epods-svg-icons/lib/Icons/KeyboardCapslock"',
+      description: "import { KeyboardCapslock } from '@epo/epods-svg-icons/lib/Icons/KeyboardCapslock';",
     },
   },
   {
@@ -7865,7 +7858,7 @@ export const data = [
       text: 'KeyboardBackspace',
       tag: (size: string, color?: string) => <KeyboardBackspace color={color} fontSize={size} />,
       ligature: 'keyboard_backspace',
-      description: 'import { KeyboardBackspace } from "@epo/epods-svg-icons/lib/Icons/KeyboardBackspace"',
+      description: "import { KeyboardBackspace } from '@epo/epods-svg-icons/lib/Icons/KeyboardBackspace';",
     },
   },
   {
@@ -7874,7 +7867,7 @@ export const data = [
       text: 'KeyboardArrowUp',
       tag: (size: string, color?: string) => <KeyboardArrowUp color={color} fontSize={size} />,
       ligature: 'keyboard_arrow_up',
-      description: 'import { KeyboardArrowUp } from "@epo/epods-svg-icons/lib/Icons/KeyboardArrowUp"',
+      description: "import { KeyboardArrowUp } from '@epo/epods-svg-icons/lib/Icons/KeyboardArrowUp';",
     },
   },
   {
@@ -7883,7 +7876,7 @@ export const data = [
       text: 'KeyboardArrowRight',
       tag: (size: string, color?: string) => <KeyboardArrowRight color={color} fontSize={size} />,
       ligature: 'keyboard_arrow_right',
-      description: 'import { KeyboardArrowRight } from "@epo/epods-svg-icons/lib/Icons/KeyboardArrowRight"',
+      description: "import { KeyboardArrowRight } from '@epo/epods-svg-icons/lib/Icons/KeyboardArrowRight';",
     },
   },
   {
@@ -7892,7 +7885,7 @@ export const data = [
       text: 'KeyboardArrowLeft',
       tag: (size: string, color?: string) => <KeyboardArrowLeft color={color} fontSize={size} />,
       ligature: 'keyboard_arrow_left',
-      description: 'import { KeyboardArrowLeft } from "@epo/epods-svg-icons/lib/Icons/KeyboardArrowLeft"',
+      description: "import { KeyboardArrowLeft } from '@epo/epods-svg-icons/lib/Icons/KeyboardArrowLeft';",
     },
   },
   {
@@ -7901,7 +7894,7 @@ export const data = [
       text: 'KeyboardArrowDown',
       tag: (size: string, color?: string) => <KeyboardArrowDown color={color} fontSize={size} />,
       ligature: 'keyboard_arrow_down',
-      description: 'import { KeyboardArrowDown } from "@epo/epods-svg-icons/lib/Icons/KeyboardArrowDown"',
+      description: "import { KeyboardArrowDown } from '@epo/epods-svg-icons/lib/Icons/KeyboardArrowDown';",
     },
   },
   {
@@ -7910,7 +7903,7 @@ export const data = [
       text: 'Keyboard',
       tag: (size: string, color?: string) => <Keyboard color={color} fontSize={size} />,
       ligature: 'keyboard',
-      description: 'import { Keyboard } from "@epo/epods-svg-icons/lib/Icons/Keyboard"',
+      description: "import { Keyboard } from '@epo/epods-svg-icons/lib/Icons/Keyboard';",
     },
   },
   {
@@ -7919,7 +7912,7 @@ export const data = [
       text: 'KeyPlus',
       tag: (size: string, color?: string) => <KeyPlus color={color} fontSize={size} />,
       ligature: 'key_plus',
-      description: 'import { KeyPlus } from "@epo/epods-svg-icons/lib/Icons/KeyPlus"',
+      description: "import { KeyPlus } from '@epo/epods-svg-icons/lib/Icons/KeyPlus';",
     },
   },
   {
@@ -7928,7 +7921,7 @@ export const data = [
       text: 'KeyChainVariant',
       tag: (size: string, color?: string) => <KeyChainVariant color={color} fontSize={size} />,
       ligature: 'key_chain_variant',
-      description: 'import { KeyChainVariant } from "@epo/epods-svg-icons/lib/Icons/KeyChainVariant"',
+      description: "import { KeyChainVariant } from '@epo/epods-svg-icons/lib/Icons/KeyChainVariant';",
     },
   },
   {
@@ -7937,7 +7930,7 @@ export const data = [
       text: 'Iso',
       tag: (size: string, color?: string) => <Iso color={color} fontSize={size} />,
       ligature: 'iso',
-      description: 'import { Iso } from "@epo/epods-svg-icons/lib/Icons/Iso"',
+      description: "import { Iso } from '@epo/epods-svg-icons/lib/Icons/Iso';",
     },
   },
   {
@@ -7946,7 +7939,7 @@ export const data = [
       text: 'IpcRecla',
       tag: (size: string, color?: string) => <IpcRecla color={color} fontSize={size} />,
       ligature: 'ipc_recla',
-      description: 'import { IpcRecla } from "@epo/epods-svg-icons/lib/Icons/IpcRecla"',
+      description: "import { IpcRecla } from '@epo/epods-svg-icons/lib/Icons/IpcRecla';",
     },
   },
   {
@@ -7955,7 +7948,7 @@ export const data = [
       text: 'InvertColorsOff',
       tag: (size: string, color?: string) => <InvertColorsOff color={color} fontSize={size} />,
       ligature: 'invert_colors_off',
-      description: 'import { InvertColorsOff } from "@epo/epods-svg-icons/lib/Icons/InvertColorsOff"',
+      description: "import { InvertColorsOff } from '@epo/epods-svg-icons/lib/Icons/InvertColorsOff';",
     },
   },
   {
@@ -7964,7 +7957,7 @@ export const data = [
       text: 'InvertColors',
       tag: (size: string, color?: string) => <InvertColors color={color} fontSize={size} />,
       ligature: 'invert_colors',
-      description: 'import { InvertColors } from "@epo/epods-svg-icons/lib/Icons/InvertColors"',
+      description: "import { InvertColors } from '@epo/epods-svg-icons/lib/Icons/InvertColors';",
     },
   },
   {
@@ -7973,7 +7966,7 @@ export const data = [
       text: 'Inventory',
       tag: (size: string, color?: string) => <Inventory color={color} fontSize={size} />,
       ligature: 'inventory, delivery',
-      description: 'import { Inventory } from "@epo/epods-svg-icons/lib/Icons/Inventory"',
+      description: "import { Inventory } from '@epo/epods-svg-icons/lib/Icons/Inventory';",
     },
   },
   {
@@ -7982,7 +7975,7 @@ export const data = [
       text: 'InternalBullet',
       tag: (size: string, color?: string) => <InternalBullet color={color} fontSize={size} />,
       ligature: 'internal_bullet',
-      description: 'import { InternalBullet } from "@epo/epods-svg-icons/lib/Icons/InternalBullet"',
+      description: "import { InternalBullet } from '@epo/epods-svg-icons/lib/Icons/InternalBullet';",
     },
   },
   {
@@ -7991,7 +7984,7 @@ export const data = [
       text: 'InsertPhotoOutline',
       tag: (size: string, color?: string) => <InsertPhotoOutline color={color} fontSize={size} />,
       ligature: 'image_outline, photo_outline',
-      description: 'import { InsertPhotoOutline } from "@epo/epods-svg-icons/lib/Icons/InsertPhotoOutline"',
+      description: "import { InsertPhotoOutline } from '@epo/epods-svg-icons/lib/Icons/InsertPhotoOutline';",
     },
   },
   {
@@ -8000,7 +7993,7 @@ export const data = [
       text: 'InsertPhoto',
       tag: (size: string, color?: string) => <InsertPhoto color={color} fontSize={size} />,
       ligature: 'photo, image1, figures',
-      description: 'import { InsertPhoto } from "@epo/epods-svg-icons/lib/Icons/InsertPhoto"',
+      description: "import { InsertPhoto } from '@epo/epods-svg-icons/lib/Icons/InsertPhoto';",
     },
   },
   {
@@ -8009,7 +8002,7 @@ export const data = [
       text: 'InsertMedia',
       tag: (size: string, color?: string) => <InsertMedia color={color} fontSize={size} />,
       ligature: 'insert_media',
-      description: 'import { InsertMedia } from "@epo/epods-svg-icons/lib/Icons/InsertMedia"',
+      description: "import { InsertMedia } from '@epo/epods-svg-icons/lib/Icons/InsertMedia';",
     },
   },
   {
@@ -8018,7 +8011,7 @@ export const data = [
       text: 'InsertLink',
       tag: (size: string, color?: string) => <InsertLink color={color} fontSize={size} />,
       ligature: 'link',
-      description: 'import { InsertLink } from "@epo/epods-svg-icons/lib/Icons/InsertLink"',
+      description: "import { InsertLink } from '@epo/epods-svg-icons/lib/Icons/InsertLink';",
     },
   },
   {
@@ -8027,7 +8020,7 @@ export const data = [
       text: 'InsertInvitation',
       tag: (size: string, color?: string) => <InsertInvitation color={color} fontSize={size} />,
       ligature: 'insert_invitation1',
-      description: 'import { InsertInvitation } from "@epo/epods-svg-icons/lib/Icons/InsertInvitation"',
+      description: "import { InsertInvitation } from '@epo/epods-svg-icons/lib/Icons/InsertInvitation';",
     },
   },
   {
@@ -8036,7 +8029,7 @@ export const data = [
       text: 'InsertEmoticon',
       tag: (size: string, color?: string) => <InsertEmoticon color={color} fontSize={size} />,
       ligature: 'tag_faces',
-      description: 'import { InsertEmoticon } from "@epo/epods-svg-icons/lib/Icons/InsertEmoticon"',
+      description: "import { InsertEmoticon } from '@epo/epods-svg-icons/lib/Icons/InsertEmoticon';",
     },
   },
   {
@@ -8045,7 +8038,7 @@ export const data = [
       text: 'InsertDriveFileOutline',
       tag: (size: string, color?: string) => <InsertDriveFileOutline color={color} fontSize={size} />,
       ligature: 'insert_drive_file_outline',
-      description: 'import { InsertDriveFileOutline } from "@epo/epods-svg-icons/lib/Icons/InsertDriveFileOutline"',
+      description: "import { InsertDriveFileOutline } from '@epo/epods-svg-icons/lib/Icons/InsertDriveFileOutline';",
     },
   },
   {
@@ -8054,7 +8047,7 @@ export const data = [
       text: 'InsertDriveFile',
       tag: (size: string, color?: string) => <InsertDriveFile color={color} fontSize={size} />,
       ligature: 'insert_drive_file',
-      description: 'import { InsertDriveFile } from "@epo/epods-svg-icons/lib/Icons/InsertDriveFile"',
+      description: "import { InsertDriveFile } from '@epo/epods-svg-icons/lib/Icons/InsertDriveFile';",
     },
   },
   {
@@ -8063,7 +8056,7 @@ export const data = [
       text: 'InsertComment',
       tag: (size: string, color?: string) => <InsertComment color={color} fontSize={size} />,
       ligature: 'insert_comment',
-      description: 'import { InsertComment } from "@epo/epods-svg-icons/lib/Icons/InsertComment"',
+      description: "import { InsertComment } from '@epo/epods-svg-icons/lib/Icons/InsertComment';",
     },
   },
   {
@@ -8072,7 +8065,7 @@ export const data = [
       text: 'InsertChart',
       tag: (size: string, color?: string) => <InsertChart color={color} fontSize={size} />,
       ligature: 'poll',
-      description: 'import { InsertChart } from "@epo/epods-svg-icons/lib/Icons/InsertChart"',
+      description: "import { InsertChart } from '@epo/epods-svg-icons/lib/Icons/InsertChart';",
     },
   },
   {
@@ -8081,7 +8074,7 @@ export const data = [
       text: 'Input',
       tag: (size: string, color?: string) => <Input color={color} fontSize={size} />,
       ligature: 'input',
-      description: 'import { Input } from "@epo/epods-svg-icons/lib/Icons/Input"',
+      description: "import { Input } from '@epo/epods-svg-icons/lib/Icons/Input';",
     },
   },
   {
@@ -8090,7 +8083,7 @@ export const data = [
       text: 'InfoOutline',
       tag: (size: string, color?: string) => <InfoOutline color={color} fontSize={size} />,
       ligature: 'info_outline',
-      description: 'import { InfoOutline } from "@epo/epods-svg-icons/lib/Icons/InfoOutline"',
+      description: "import { InfoOutline } from '@epo/epods-svg-icons/lib/Icons/InfoOutline';",
     },
   },
   {
@@ -8099,7 +8092,7 @@ export const data = [
       text: 'Info',
       tag: (size: string, color?: string) => <Info color={color} fontSize={size} />,
       ligature: 'info',
-      description: 'import { Info } from "@epo/epods-svg-icons/lib/Icons/Info"',
+      description: "import { Info } from '@epo/epods-svg-icons/lib/Icons/Info';",
     },
   },
   {
@@ -8108,7 +8101,7 @@ export const data = [
       text: 'IndeterminateCheckBox',
       tag: (size: string, color?: string) => <IndeterminateCheckBox color={color} fontSize={size} />,
       ligature: 'indeterminate_check_box',
-      description: 'import { IndeterminateCheckBox } from "@epo/epods-svg-icons/lib/Icons/IndeterminateCheckBox"',
+      description: "import { IndeterminateCheckBox } from '@epo/epods-svg-icons/lib/Icons/IndeterminateCheckBox';",
     },
   },
   {
@@ -8117,7 +8110,7 @@ export const data = [
       text: 'IncomingArrow',
       tag: (size: string, color?: string) => <IncomingArrow color={color} fontSize={size} />,
       ligature: 'incoming_arrow',
-      description: 'import { IncomingArrow } from "@epo/epods-svg-icons/lib/Icons/IncomingArrow"',
+      description: "import { IncomingArrow } from '@epo/epods-svg-icons/lib/Icons/IncomingArrow';",
     },
   },
   {
@@ -8126,7 +8119,7 @@ export const data = [
       text: 'Inbox',
       tag: (size: string, color?: string) => <Inbox color={color} fontSize={size} />,
       ligature: 'inbox',
-      description: 'import { Inbox } from "@epo/epods-svg-icons/lib/Icons/Inbox"',
+      description: "import { Inbox } from '@epo/epods-svg-icons/lib/Icons/Inbox';",
     },
   },
   {
@@ -8135,7 +8128,7 @@ export const data = [
       text: 'ImportantDevices',
       tag: (size: string, color?: string) => <ImportantDevices color={color} fontSize={size} />,
       ligature: 'important_devices',
-      description: 'import { ImportantDevices } from "@epo/epods-svg-icons/lib/Icons/ImportantDevices"',
+      description: "import { ImportantDevices } from '@epo/epods-svg-icons/lib/Icons/ImportantDevices';",
     },
   },
   {
@@ -8144,7 +8137,7 @@ export const data = [
       text: 'ImportExport',
       tag: (size: string, color?: string) => <ImportExport color={color} fontSize={size} />,
       ligature: 'import_export',
-      description: 'import { ImportExport } from "@epo/epods-svg-icons/lib/Icons/ImportExport"',
+      description: "import { ImportExport } from '@epo/epods-svg-icons/lib/Icons/ImportExport';",
     },
   },
   {
@@ -8153,7 +8146,7 @@ export const data = [
       text: 'ImportContacts',
       tag: (size: string, color?: string) => <ImportContacts color={color} fontSize={size} />,
       ligature: 'import_contacts',
-      description: 'import { ImportContacts } from "@epo/epods-svg-icons/lib/Icons/ImportContacts"',
+      description: "import { ImportContacts } from '@epo/epods-svg-icons/lib/Icons/ImportContacts';",
     },
   },
   {
@@ -8162,7 +8155,7 @@ export const data = [
       text: 'Import',
       tag: (size: string, color?: string) => <Import color={color} fontSize={size} />,
       ligature: 'import',
-      description: 'import { Import } from "@epo/epods-svg-icons/lib/Icons/Import"',
+      description: "import { Import } from '@epo/epods-svg-icons/lib/Icons/Import';",
     },
   },
   {
@@ -8171,7 +8164,7 @@ export const data = [
       text: 'ImageSearch',
       tag: (size: string, color?: string) => <ImageSearch color={color} fontSize={size} />,
       ligature: 'figures_search',
-      description: 'import { ImageSearch } from "@epo/epods-svg-icons/lib/Icons/ImageSearch"',
+      description: "import { ImageSearch } from '@epo/epods-svg-icons/lib/Icons/ImageSearch';",
     },
   },
   {
@@ -8180,7 +8173,7 @@ export const data = [
       text: 'ImageOutline',
       tag: (size: string, color?: string) => <ImageOutline color={color} fontSize={size} />,
       ligature: 'image_outline, photo_outline',
-      description: 'import { ImageOutline } from "@epo/epods-svg-icons/lib/Icons/ImageOutline"',
+      description: "import { ImageOutline } from '@epo/epods-svg-icons/lib/Icons/ImageOutline';",
     },
   },
   {
@@ -8189,7 +8182,7 @@ export const data = [
       text: 'ImageAspectRatio',
       tag: (size: string, color?: string) => <ImageAspectRatio color={color} fontSize={size} />,
       ligature: 'image_aspect_ratio',
-      description: 'import { ImageAspectRatio } from "@epo/epods-svg-icons/lib/Icons/ImageAspectRatio"',
+      description: "import { ImageAspectRatio } from '@epo/epods-svg-icons/lib/Icons/ImageAspectRatio';",
     },
   },
   {
@@ -8198,7 +8191,7 @@ export const data = [
       text: 'Image',
       tag: (size: string, color?: string) => <Image color={color} fontSize={size} />,
       ligature: 'photo, image1, figures',
-      description: 'import { Image } from "@epo/epods-svg-icons/lib/Icons/Image"',
+      description: "import { Image } from '@epo/epods-svg-icons/lib/Icons/Image';",
     },
   },
   {
@@ -8207,7 +8200,7 @@ export const data = [
       text: 'HumanMaleBoard',
       tag: (size: string, color?: string) => <HumanMaleBoard color={color} fontSize={size} />,
       ligature: 'human_male_board',
-      description: 'import { HumanMaleBoard } from "@epo/epods-svg-icons/lib/Icons/HumanMaleBoard"',
+      description: "import { HumanMaleBoard } from '@epo/epods-svg-icons/lib/Icons/HumanMaleBoard';",
     },
   },
   {
@@ -8216,7 +8209,7 @@ export const data = [
       text: 'HumanHandsup',
       tag: (size: string, color?: string) => <HumanHandsup color={color} fontSize={size} />,
       ligature: 'human_handsup',
-      description: 'import { HumanHandsup } from "@epo/epods-svg-icons/lib/Icons/HumanHandsup"',
+      description: "import { HumanHandsup } from '@epo/epods-svg-icons/lib/Icons/HumanHandsup';",
     },
   },
   {
@@ -8225,7 +8218,7 @@ export const data = [
       text: 'Https',
       tag: (size: string, color?: string) => <Https color={color} fontSize={size} />,
       ligature: 'lock',
-      description: 'import { Https } from "@epo/epods-svg-icons/lib/Icons/Https"',
+      description: "import { Https } from '@epo/epods-svg-icons/lib/Icons/Https';",
     },
   },
   {
@@ -8234,7 +8227,7 @@ export const data = [
       text: 'Http',
       tag: (size: string, color?: string) => <Http color={color} fontSize={size} />,
       ligature: 'http',
-      description: 'import { Http } from "@epo/epods-svg-icons/lib/Icons/Http"',
+      description: "import { Http } from '@epo/epods-svg-icons/lib/Icons/Http';",
     },
   },
   {
@@ -8243,7 +8236,7 @@ export const data = [
       text: 'HouseCircleOutline',
       tag: (size: string, color?: string) => <HouseCircleOutline color={color} fontSize={size} />,
       ligature: 'house_circle_outline',
-      description: 'import { HouseCircleOutline } from "@epo/epods-svg-icons/lib/Icons/HouseCircleOutline"',
+      description: "import { HouseCircleOutline } from '@epo/epods-svg-icons/lib/Icons/HouseCircleOutline';",
     },
   },
   {
@@ -8252,7 +8245,7 @@ export const data = [
       text: 'HourglassFull',
       tag: (size: string, color?: string) => <HourglassFull color={color} fontSize={size} />,
       ligature: 'hourglass_full',
-      description: 'import { HourglassFull } from "@epo/epods-svg-icons/lib/Icons/HourglassFull"',
+      description: "import { HourglassFull } from '@epo/epods-svg-icons/lib/Icons/HourglassFull';",
     },
   },
   {
@@ -8261,7 +8254,7 @@ export const data = [
       text: 'HourglassEmpty',
       tag: (size: string, color?: string) => <HourglassEmpty color={color} fontSize={size} />,
       ligature: 'hourglass_empty',
-      description: 'import { HourglassEmpty } from "@epo/epods-svg-icons/lib/Icons/HourglassEmpty"',
+      description: "import { HourglassEmpty } from '@epo/epods-svg-icons/lib/Icons/HourglassEmpty';",
     },
   },
   {
@@ -8270,7 +8263,7 @@ export const data = [
       text: 'Hotel',
       tag: (size: string, color?: string) => <Hotel color={color} fontSize={size} />,
       ligature: 'local_hotel',
-      description: 'import { Hotel } from "@epo/epods-svg-icons/lib/Icons/Hotel"',
+      description: "import { Hotel } from '@epo/epods-svg-icons/lib/Icons/Hotel';",
     },
   },
   {
@@ -8279,7 +8272,7 @@ export const data = [
       text: 'HotTub',
       tag: (size: string, color?: string) => <HotTub color={color} fontSize={size} />,
       ligature: 'hot_tub',
-      description: 'import { HotTub } from "@epo/epods-svg-icons/lib/Icons/HotTub"',
+      description: "import { HotTub } from '@epo/epods-svg-icons/lib/Icons/HotTub';",
     },
   },
   {
@@ -8288,7 +8281,7 @@ export const data = [
       text: 'HomeHeart',
       tag: (size: string, color?: string) => <HomeHeart color={color} fontSize={size} />,
       ligature: 'home_heart',
-      description: 'import { HomeHeart } from "@epo/epods-svg-icons/lib/Icons/HomeHeart"',
+      description: "import { HomeHeart } from '@epo/epods-svg-icons/lib/Icons/HomeHeart';",
     },
   },
   {
@@ -8297,7 +8290,7 @@ export const data = [
       text: 'Home',
       tag: (size: string, color?: string) => <Home color={color} fontSize={size} />,
       ligature: 'home',
-      description: 'import { Home } from "@epo/epods-svg-icons/lib/Icons/Home"',
+      description: "import { Home } from '@epo/epods-svg-icons/lib/Icons/Home';",
     },
   },
   {
@@ -8306,7 +8299,7 @@ export const data = [
       text: 'HistoryToggleOff',
       tag: (size: string, color?: string) => <HistoryToggleOff color={color} fontSize={size} />,
       ligature: 'history_toggle_off',
-      description: 'import { HistoryToggleOff } from "@epo/epods-svg-icons/lib/Icons/HistoryToggleOff"',
+      description: "import { HistoryToggleOff } from '@epo/epods-svg-icons/lib/Icons/HistoryToggleOff';",
     },
   },
   {
@@ -8315,7 +8308,7 @@ export const data = [
       text: 'History',
       tag: (size: string, color?: string) => <History color={color} fontSize={size} />,
       ligature: 'restore',
-      description: 'import { History } from "@epo/epods-svg-icons/lib/Icons/History"',
+      description: "import { History } from '@epo/epods-svg-icons/lib/Icons/History';",
     },
   },
   {
@@ -8324,7 +8317,7 @@ export const data = [
       text: 'HighlightOff',
       tag: (size: string, color?: string) => <HighlightOff color={color} fontSize={size} />,
       ligature: 'highlight_off',
-      description: 'import { HighlightOff } from "@epo/epods-svg-icons/lib/Icons/HighlightOff"',
+      description: "import { HighlightOff } from '@epo/epods-svg-icons/lib/Icons/HighlightOff';",
     },
   },
   {
@@ -8333,7 +8326,7 @@ export const data = [
       text: 'Highlight',
       tag: (size: string, color?: string) => <Highlight color={color} fontSize={size} />,
       ligature: 'highlight',
-      description: 'import { Highlight } from "@epo/epods-svg-icons/lib/Icons/Highlight"',
+      description: "import { Highlight } from '@epo/epods-svg-icons/lib/Icons/Highlight';",
     },
   },
   {
@@ -8342,7 +8335,7 @@ export const data = [
       text: 'HighQualityOutline',
       tag: (size: string, color?: string) => <HighQualityOutline color={color} fontSize={size} />,
       ligature: 'high_quality_outline',
-      description: 'import { HighQualityOutline } from "@epo/epods-svg-icons/lib/Icons/HighQualityOutline"',
+      description: "import { HighQualityOutline } from '@epo/epods-svg-icons/lib/Icons/HighQualityOutline';",
     },
   },
   {
@@ -8351,7 +8344,7 @@ export const data = [
       text: 'HighQuality',
       tag: (size: string, color?: string) => <HighQuality color={color} fontSize={size} />,
       ligature: 'high_quality',
-      description: 'import { HighQuality } from "@epo/epods-svg-icons/lib/Icons/HighQuality"',
+      description: "import { HighQuality } from '@epo/epods-svg-icons/lib/Icons/HighQuality';",
     },
   },
   {
@@ -8360,7 +8353,7 @@ export const data = [
       text: 'HideTimeline',
       tag: (size: string, color?: string) => <HideTimeline color={color} fontSize={size} />,
       ligature: 'hide_timeline',
-      description: 'import { HideTimeline } from "@epo/epods-svg-icons/lib/Icons/HideTimeline"',
+      description: "import { HideTimeline } from '@epo/epods-svg-icons/lib/Icons/HideTimeline';",
     },
   },
   {
@@ -8369,7 +8362,7 @@ export const data = [
       text: 'HideContent',
       tag: (size: string, color?: string) => <HideContent color={color} fontSize={size} />,
       ligature: 'hide_content',
-      description: 'import { HideContent } from "@epo/epods-svg-icons/lib/Icons/HideContent"',
+      description: "import { HideContent } from '@epo/epods-svg-icons/lib/Icons/HideContent';",
     },
   },
   {
@@ -8378,7 +8371,7 @@ export const data = [
       text: 'HideAnnotations',
       tag: (size: string, color?: string) => <HideAnnotations color={color} fontSize={size} />,
       ligature: 'hide_annotations',
-      description: 'import { HideAnnotations } from "@epo/epods-svg-icons/lib/Icons/HideAnnotations"',
+      description: "import { HideAnnotations } from '@epo/epods-svg-icons/lib/Icons/HideAnnotations';",
     },
   },
   {
@@ -8387,7 +8380,7 @@ export const data = [
       text: 'HelpOutline',
       tag: (size: string, color?: string) => <HelpOutline color={color} fontSize={size} />,
       ligature: 'help_outline',
-      description: 'import { HelpOutline } from "@epo/epods-svg-icons/lib/Icons/HelpOutline"',
+      description: "import { HelpOutline } from '@epo/epods-svg-icons/lib/Icons/HelpOutline';",
     },
   },
   {
@@ -8396,7 +8389,7 @@ export const data = [
       text: 'Help',
       tag: (size: string, color?: string) => <Help color={color} fontSize={size} />,
       ligature: 'help',
-      description: 'import { Help } from "@epo/epods-svg-icons/lib/Icons/Help"',
+      description: "import { Help } from '@epo/epods-svg-icons/lib/Icons/Help';",
     },
   },
   {
@@ -8405,7 +8398,7 @@ export const data = [
       text: 'Hearing',
       tag: (size: string, color?: string) => <Hearing color={color} fontSize={size} />,
       ligature: 'hearing',
-      description: 'import { Hearing } from "@epo/epods-svg-icons/lib/Icons/Hearing"',
+      description: "import { Hearing } from '@epo/epods-svg-icons/lib/Icons/Hearing';",
     },
   },
   {
@@ -8414,7 +8407,7 @@ export const data = [
       text: 'HealingA',
       tag: (size: string, color?: string) => <HealingA color={color} fontSize={size} />,
       ligature: 'healing1',
-      description: 'import { HealingA } from "@epo/epods-svg-icons/lib/Icons/HealingA"',
+      description: "import { HealingA } from '@epo/epods-svg-icons/lib/Icons/HealingA';",
     },
   },
   {
@@ -8423,7 +8416,7 @@ export const data = [
       text: 'Healing',
       tag: (size: string, color?: string) => <Healing color={color} fontSize={size} />,
       ligature: 'healing',
-      description: 'import { Healing } from "@epo/epods-svg-icons/lib/Icons/Healing"',
+      description: "import { Healing } from '@epo/epods-svg-icons/lib/Icons/Healing';",
     },
   },
   {
@@ -8432,7 +8425,7 @@ export const data = [
       text: 'HeadsetMic',
       tag: (size: string, color?: string) => <HeadsetMic color={color} fontSize={size} />,
       ligature: 'headset_mic',
-      description: 'import { HeadsetMic } from "@epo/epods-svg-icons/lib/Icons/HeadsetMic"',
+      description: "import { HeadsetMic } from '@epo/epods-svg-icons/lib/Icons/HeadsetMic';",
     },
   },
   {
@@ -8441,7 +8434,7 @@ export const data = [
       text: 'Headset',
       tag: (size: string, color?: string) => <Headset color={color} fontSize={size} />,
       ligature: 'headset',
-      description: 'import { Headset } from "@epo/epods-svg-icons/lib/Icons/Headset"',
+      description: "import { Headset } from '@epo/epods-svg-icons/lib/Icons/Headset';",
     },
   },
   {
@@ -8450,7 +8443,7 @@ export const data = [
       text: 'HeadSnowflake',
       tag: (size: string, color?: string) => <HeadSnowflake color={color} fontSize={size} />,
       ligature: 'head_snowflake',
-      description: 'import { HeadSnowflake } from "@epo/epods-svg-icons/lib/Icons/HeadSnowflake"',
+      description: "import { HeadSnowflake } from '@epo/epods-svg-icons/lib/Icons/HeadSnowflake';",
     },
   },
   {
@@ -8459,7 +8452,7 @@ export const data = [
       text: 'Head',
       tag: (size: string, color?: string) => <Head color={color} fontSize={size} />,
       ligature: 'head',
-      description: 'import { Head } from "@epo/epods-svg-icons/lib/Icons/Head"',
+      description: "import { Head } from '@epo/epods-svg-icons/lib/Icons/Head';",
     },
   },
   {
@@ -8468,7 +8461,7 @@ export const data = [
       text: 'HdrWeak',
       tag: (size: string, color?: string) => <HdrWeak color={color} fontSize={size} />,
       ligature: 'hdr_weak',
-      description: 'import { HdrWeak } from "@epo/epods-svg-icons/lib/Icons/HdrWeak"',
+      description: "import { HdrWeak } from '@epo/epods-svg-icons/lib/Icons/HdrWeak';",
     },
   },
   {
@@ -8477,7 +8470,7 @@ export const data = [
       text: 'HdrStrong',
       tag: (size: string, color?: string) => <HdrStrong color={color} fontSize={size} />,
       ligature: 'hdr_strong',
-      description: 'import { HdrStrong } from "@epo/epods-svg-icons/lib/Icons/HdrStrong"',
+      description: "import { HdrStrong } from '@epo/epods-svg-icons/lib/Icons/HdrStrong';",
     },
   },
   {
@@ -8486,7 +8479,7 @@ export const data = [
       text: 'HdrOn',
       tag: (size: string, color?: string) => <HdrOn color={color} fontSize={size} />,
       ligature: 'hdr_on',
-      description: 'import { HdrOn } from "@epo/epods-svg-icons/lib/Icons/HdrOn"',
+      description: "import { HdrOn } from '@epo/epods-svg-icons/lib/Icons/HdrOn';",
     },
   },
   {
@@ -8495,7 +8488,7 @@ export const data = [
       text: 'HdrOff',
       tag: (size: string, color?: string) => <HdrOff color={color} fontSize={size} />,
       ligature: 'hdr_off',
-      description: 'import { HdrOff } from "@epo/epods-svg-icons/lib/Icons/HdrOff"',
+      description: "import { HdrOff } from '@epo/epods-svg-icons/lib/Icons/HdrOff';",
     },
   },
   {
@@ -8504,7 +8497,7 @@ export const data = [
       text: 'Hd',
       tag: (size: string, color?: string) => <Hd color={color} fontSize={size} />,
       ligature: 'hd',
-      description: 'import { Hd } from "@epo/epods-svg-icons/lib/Icons/Hd"',
+      description: "import { Hd } from '@epo/epods-svg-icons/lib/Icons/Hd';",
     },
   },
   {
@@ -8513,7 +8506,7 @@ export const data = [
       text: 'HandshakeOutline',
       tag: (size: string, color?: string) => <HandshakeOutline color={color} fontSize={size} />,
       ligature: 'handshake_outline',
-      description: 'import { HandshakeOutline } from "@epo/epods-svg-icons/lib/Icons/HandshakeOutline"',
+      description: "import { HandshakeOutline } from '@epo/epods-svg-icons/lib/Icons/HandshakeOutline';",
     },
   },
   {
@@ -8522,7 +8515,7 @@ export const data = [
       text: 'Handshake',
       tag: (size: string, color?: string) => <Handshake color={color} fontSize={size} />,
       ligature: 'handshake',
-      description: 'import { Handshake } from "@epo/epods-svg-icons/lib/Icons/Handshake"',
+      description: "import { Handshake } from '@epo/epods-svg-icons/lib/Icons/Handshake';",
     },
   },
   {
@@ -8531,7 +8524,7 @@ export const data = [
       text: 'GroupWorkOutline',
       tag: (size: string, color?: string) => <GroupWorkOutline color={color} fontSize={size} />,
       ligature: 'group_work_outline',
-      description: 'import { GroupWorkOutline } from "@epo/epods-svg-icons/lib/Icons/GroupWorkOutline"',
+      description: "import { GroupWorkOutline } from '@epo/epods-svg-icons/lib/Icons/GroupWorkOutline';",
     },
   },
   {
@@ -8540,7 +8533,7 @@ export const data = [
       text: 'GroupWork',
       tag: (size: string, color?: string) => <GroupWork color={color} fontSize={size} />,
       ligature: 'group_work',
-      description: 'import { GroupWork } from "@epo/epods-svg-icons/lib/Icons/GroupWork"',
+      description: "import { GroupWork } from '@epo/epods-svg-icons/lib/Icons/GroupWork';",
     },
   },
   {
@@ -8549,7 +8542,7 @@ export const data = [
       text: 'GroupOutline',
       tag: (size: string, color?: string) => <GroupOutline color={color} fontSize={size} />,
       ligature: 'group_outline',
-      description: 'import { GroupOutline } from "@epo/epods-svg-icons/lib/Icons/GroupOutline"',
+      description: "import { GroupOutline } from '@epo/epods-svg-icons/lib/Icons/GroupOutline';",
     },
   },
   {
@@ -8558,7 +8551,7 @@ export const data = [
       text: 'GroupFilled',
       tag: (size: string, color?: string) => <GroupFilled color={color} fontSize={size} />,
       ligature: 'group_filled',
-      description: 'import { GroupFilled } from "@epo/epods-svg-icons/lib/Icons/GroupFilled"',
+      description: "import { GroupFilled } from '@epo/epods-svg-icons/lib/Icons/GroupFilled';",
     },
   },
   {
@@ -8567,7 +8560,7 @@ export const data = [
       text: 'GroupAdd',
       tag: (size: string, color?: string) => <GroupAdd color={color} fontSize={size} />,
       ligature: 'group_add',
-      description: 'import { GroupAdd } from "@epo/epods-svg-icons/lib/Icons/GroupAdd"',
+      description: "import { GroupAdd } from '@epo/epods-svg-icons/lib/Icons/GroupAdd';",
     },
   },
   {
@@ -8576,7 +8569,7 @@ export const data = [
       text: 'Group',
       tag: (size: string, color?: string) => <Group color={color} fontSize={size} />,
       ligature: 'people',
-      description: 'import { Group } from "@epo/epods-svg-icons/lib/Icons/Group"',
+      description: "import { Group } from '@epo/epods-svg-icons/lib/Icons/Group';",
     },
   },
   {
@@ -8585,7 +8578,7 @@ export const data = [
       text: 'Gripper',
       tag: (size: string, color?: string) => <Gripper color={color} fontSize={size} />,
       ligature: 'gripper',
-      description: 'import { Gripper } from "@epo/epods-svg-icons/lib/Icons/Gripper"',
+      description: "import { Gripper } from '@epo/epods-svg-icons/lib/Icons/Gripper';",
     },
   },
   {
@@ -8594,7 +8587,7 @@ export const data = [
       text: 'GridOn',
       tag: (size: string, color?: string) => <GridOn color={color} fontSize={size} />,
       ligature: 'grid_on',
-      description: 'import { GridOn } from "@epo/epods-svg-icons/lib/Icons/GridOn"',
+      description: "import { GridOn } from '@epo/epods-svg-icons/lib/Icons/GridOn';",
     },
   },
   {
@@ -8603,7 +8596,7 @@ export const data = [
       text: 'GridOff',
       tag: (size: string, color?: string) => <GridOff color={color} fontSize={size} />,
       ligature: 'grid_off',
-      description: 'import { GridOff } from "@epo/epods-svg-icons/lib/Icons/GridOff"',
+      description: "import { GridOff } from '@epo/epods-svg-icons/lib/Icons/GridOff';",
     },
   },
   {
@@ -8612,7 +8605,7 @@ export const data = [
       text: 'GraphicEq',
       tag: (size: string, color?: string) => <GraphicEq color={color} fontSize={size} />,
       ligature: 'graphic_eq',
-      description: 'import { GraphicEq } from "@epo/epods-svg-icons/lib/Icons/GraphicEq"',
+      description: "import { GraphicEq } from '@epo/epods-svg-icons/lib/Icons/GraphicEq';",
     },
   },
   {
@@ -8621,7 +8614,7 @@ export const data = [
       text: 'Grain',
       tag: (size: string, color?: string) => <Grain color={color} fontSize={size} />,
       ligature: 'grain',
-      description: 'import { Grain } from "@epo/epods-svg-icons/lib/Icons/Grain"',
+      description: "import { Grain } from '@epo/epods-svg-icons/lib/Icons/Grain';",
     },
   },
   {
@@ -8630,7 +8623,7 @@ export const data = [
       text: 'Gradient',
       tag: (size: string, color?: string) => <Gradient color={color} fontSize={size} />,
       ligature: 'gradient',
-      description: 'import { Gradient } from "@epo/epods-svg-icons/lib/Icons/Gradient"',
+      description: "import { Gradient } from '@epo/epods-svg-icons/lib/Icons/Gradient';",
     },
   },
   {
@@ -8639,7 +8632,7 @@ export const data = [
       text: 'Grade',
       tag: (size: string, color?: string) => <Grade color={color} fontSize={size} />,
       ligature: 'star',
-      description: 'import { Grade } from "@epo/epods-svg-icons/lib/Icons/Grade"',
+      description: "import { Grade } from '@epo/epods-svg-icons/lib/Icons/Grade';",
     },
   },
   {
@@ -8648,7 +8641,7 @@ export const data = [
       text: 'GpsOff',
       tag: (size: string, color?: string) => <GpsOff color={color} fontSize={size} />,
       ligature: 'location_disabled',
-      description: 'import { GpsOff } from "@epo/epods-svg-icons/lib/Icons/GpsOff"',
+      description: "import { GpsOff } from '@epo/epods-svg-icons/lib/Icons/GpsOff';",
     },
   },
   {
@@ -8657,7 +8650,7 @@ export const data = [
       text: 'GpsNotFixed',
       tag: (size: string, color?: string) => <GpsNotFixed color={color} fontSize={size} />,
       ligature: 'location_searching',
-      description: 'import { GpsNotFixed } from "@epo/epods-svg-icons/lib/Icons/GpsNotFixed"',
+      description: "import { GpsNotFixed } from '@epo/epods-svg-icons/lib/Icons/GpsNotFixed';",
     },
   },
   {
@@ -8666,7 +8659,7 @@ export const data = [
       text: 'GpsFixed',
       tag: (size: string, color?: string) => <GpsFixed color={color} fontSize={size} />,
       ligature: 'my_location',
-      description: 'import { GpsFixed } from "@epo/epods-svg-icons/lib/Icons/GpsFixed"',
+      description: "import { GpsFixed } from '@epo/epods-svg-icons/lib/Icons/GpsFixed';",
     },
   },
   {
@@ -8675,7 +8668,7 @@ export const data = [
       text: 'GoogleClassroom',
       tag: (size: string, color?: string) => <GoogleClassroom color={color} fontSize={size} />,
       ligature: 'google_classroom',
-      description: 'import { GoogleClassroom } from "@epo/epods-svg-icons/lib/Icons/GoogleClassroom"',
+      description: "import { GoogleClassroom } from '@epo/epods-svg-icons/lib/Icons/GoogleClassroom';",
     },
   },
   {
@@ -8684,7 +8677,7 @@ export const data = [
       text: 'GolfCourse',
       tag: (size: string, color?: string) => <GolfCourse color={color} fontSize={size} />,
       ligature: 'golf_course',
-      description: 'import { GolfCourse } from "@epo/epods-svg-icons/lib/Icons/GolfCourse"',
+      description: "import { GolfCourse } from '@epo/epods-svg-icons/lib/Icons/GolfCourse';",
     },
   },
   {
@@ -8693,7 +8686,7 @@ export const data = [
       text: 'Goat',
       tag: (size: string, color?: string) => <Goat color={color} fontSize={size} />,
       ligature: 'goat',
-      description: 'import { Goat } from "@epo/epods-svg-icons/lib/Icons/Goat"',
+      description: "import { Goat } from '@epo/epods-svg-icons/lib/Icons/Goat';",
     },
   },
   {
@@ -8702,7 +8695,7 @@ export const data = [
       text: 'GlobalTime',
       tag: (size: string, color?: string) => <GlobalTime color={color} fontSize={size} />,
       ligature: 'global_time',
-      description: 'import { GlobalTime } from "@epo/epods-svg-icons/lib/Icons/GlobalTime"',
+      description: "import { GlobalTime } from '@epo/epods-svg-icons/lib/Icons/GlobalTime';",
     },
   },
   {
@@ -8711,7 +8704,7 @@ export const data = [
       text: 'Gif',
       tag: (size: string, color?: string) => <Gif color={color} fontSize={size} />,
       ligature: 'gif',
-      description: 'import { Gif } from "@epo/epods-svg-icons/lib/Icons/Gif"',
+      description: "import { Gif } from '@epo/epods-svg-icons/lib/Icons/Gif';",
     },
   },
   {
@@ -8720,7 +8713,7 @@ export const data = [
       text: 'GetApp',
       tag: (size: string, color?: string) => <GetApp color={color} fontSize={size} />,
       ligature: 'file_download, get_app',
-      description: 'import { GetApp } from "@epo/epods-svg-icons/lib/Icons/GetApp"',
+      description: "import { GetApp } from '@epo/epods-svg-icons/lib/Icons/GetApp';",
     },
   },
   {
@@ -8729,7 +8722,7 @@ export const data = [
       text: 'Gesture',
       tag: (size: string, color?: string) => <Gesture color={color} fontSize={size} />,
       ligature: 'gesture',
-      description: 'import { Gesture } from "@epo/epods-svg-icons/lib/Icons/Gesture"',
+      description: "import { Gesture } from '@epo/epods-svg-icons/lib/Icons/Gesture';",
     },
   },
   {
@@ -8738,7 +8731,7 @@ export const data = [
       text: 'Gavel',
       tag: (size: string, color?: string) => <Gavel color={color} fontSize={size} />,
       ligature: 'gavel',
-      description: 'import { Gavel } from "@epo/epods-svg-icons/lib/Icons/Gavel"',
+      description: "import { Gavel } from '@epo/epods-svg-icons/lib/Icons/Gavel';",
     },
   },
   {
@@ -8747,7 +8740,7 @@ export const data = [
       text: 'Games',
       tag: (size: string, color?: string) => <Games color={color} fontSize={size} />,
       ligature: 'games',
-      description: 'import { Games } from "@epo/epods-svg-icons/lib/Icons/Games"',
+      description: "import { Games } from '@epo/epods-svg-icons/lib/Icons/Games';",
     },
   },
   {
@@ -8756,7 +8749,7 @@ export const data = [
       text: 'Gamepad',
       tag: (size: string, color?: string) => <Gamepad color={color} fontSize={size} />,
       ligature: 'games',
-      description: 'import { Gamepad } from "@epo/epods-svg-icons/lib/Icons/Gamepad"',
+      description: "import { Gamepad } from '@epo/epods-svg-icons/lib/Icons/Gamepad';",
     },
   },
   {
@@ -8765,7 +8758,7 @@ export const data = [
       text: 'GTranslate',
       tag: (size: string, color?: string) => <GTranslate color={color} fontSize={size} />,
       ligature: 'g_translate',
-      description: 'import { GTranslate } from "@epo/epods-svg-icons/lib/Icons/GTranslate"',
+      description: "import { GTranslate } from '@epo/epods-svg-icons/lib/Icons/GTranslate';",
     },
   },
   {
@@ -8774,7 +8767,7 @@ export const data = [
       text: 'FunnelOutlineOff',
       tag: (size: string, color?: string) => <FunnelOutlineOff color={color} fontSize={size} />,
       ligature: 'filter_funnel_outline_off',
-      description: 'import { FunnelOutlineOff } from "@epo/epods-svg-icons/lib/Icons/FunnelOutlineOff"',
+      description: "import { FunnelOutlineOff } from '@epo/epods-svg-icons/lib/Icons/FunnelOutlineOff';",
     },
   },
   {
@@ -8783,7 +8776,7 @@ export const data = [
       text: 'FunnelOff',
       tag: (size: string, color?: string) => <FunnelOff color={color} fontSize={size} />,
       ligature: 'filter_funnel_off',
-      description: 'import { FunnelOff } from "@epo/epods-svg-icons/lib/Icons/FunnelOff"',
+      description: "import { FunnelOff } from '@epo/epods-svg-icons/lib/Icons/FunnelOff';",
     },
   },
   {
@@ -8792,7 +8785,7 @@ export const data = [
       text: 'Functions',
       tag: (size: string, color?: string) => <Functions color={color} fontSize={size} />,
       ligature: 'functions',
-      description: 'import { Functions } from "@epo/epods-svg-icons/lib/Icons/Functions"',
+      description: "import { Functions } from '@epo/epods-svg-icons/lib/Icons/Functions';",
     },
   },
   {
@@ -8801,7 +8794,7 @@ export const data = [
       text: 'FullscreenExit',
       tag: (size: string, color?: string) => <FullscreenExit color={color} fontSize={size} />,
       ligature: 'fullscreen_exit',
-      description: 'import { FullscreenExit } from "@epo/epods-svg-icons/lib/Icons/FullscreenExit"',
+      description: "import { FullscreenExit } from '@epo/epods-svg-icons/lib/Icons/FullscreenExit';",
     },
   },
   {
@@ -8810,7 +8803,7 @@ export const data = [
       text: 'Fullscreen',
       tag: (size: string, color?: string) => <Fullscreen color={color} fontSize={size} />,
       ligature: 'fullscreen',
-      description: 'import { Fullscreen } from "@epo/epods-svg-icons/lib/Icons/Fullscreen"',
+      description: "import { Fullscreen } from '@epo/epods-svg-icons/lib/Icons/Fullscreen';",
     },
   },
   {
@@ -8819,7 +8812,7 @@ export const data = [
       text: 'FrenchLanguage',
       tag: (size: string, color?: string) => <FrenchLanguage color={color} fontSize={size} />,
       ligature: 'french_language',
-      description: 'import { FrenchLanguage } from "@epo/epods-svg-icons/lib/Icons/FrenchLanguage"',
+      description: "import { FrenchLanguage } from '@epo/epods-svg-icons/lib/Icons/FrenchLanguage';",
     },
   },
   {
@@ -8828,7 +8821,7 @@ export const data = [
       text: 'FreeDrawing',
       tag: (size: string, color?: string) => <FreeDrawing color={color} fontSize={size} />,
       ligature: 'free_drawing',
-      description: 'import { FreeDrawing } from "@epo/epods-svg-icons/lib/Icons/FreeDrawing"',
+      description: "import { FreeDrawing } from '@epo/epods-svg-icons/lib/Icons/FreeDrawing';",
     },
   },
   {
@@ -8837,7 +8830,7 @@ export const data = [
       text: 'FreeBreakfast',
       tag: (size: string, color?: string) => <FreeBreakfast color={color} fontSize={size} />,
       ligature: 'free_breakfast',
-      description: 'import { FreeBreakfast } from "@epo/epods-svg-icons/lib/Icons/FreeBreakfast"',
+      description: "import { FreeBreakfast } from '@epo/epods-svg-icons/lib/Icons/FreeBreakfast';",
     },
   },
   {
@@ -8846,7 +8839,7 @@ export const data = [
       text: 'Foundations',
       tag: (size: string, color?: string) => <Foundations color={color} fontSize={size} />,
       ligature: 'foundations',
-      description: 'import { Foundations } from "@epo/epods-svg-icons/lib/Icons/Foundations"',
+      description: "import { Foundations } from '@epo/epods-svg-icons/lib/Icons/Foundations';",
     },
   },
   {
@@ -8855,7 +8848,7 @@ export const data = [
       text: 'ForwardE',
       tag: (size: string, color?: string) => <ForwardE color={color} fontSize={size} />,
       ligature: 'forward_5',
-      description: 'import { ForwardE } from "@epo/epods-svg-icons/lib/Icons/ForwardE"',
+      description: "import { ForwardE } from '@epo/epods-svg-icons/lib/Icons/ForwardE';",
     },
   },
   {
@@ -8864,7 +8857,7 @@ export const data = [
       text: 'ForwardCO',
       tag: (size: string, color?: string) => <ForwardCO color={color} fontSize={size} />,
       ligature: 'forward_30',
-      description: 'import { ForwardCO } from "@epo/epods-svg-icons/lib/Icons/ForwardCO"',
+      description: "import { ForwardCO } from '@epo/epods-svg-icons/lib/Icons/ForwardCO';",
     },
   },
   {
@@ -8873,7 +8866,7 @@ export const data = [
       text: 'ForwardAO',
       tag: (size: string, color?: string) => <ForwardAO color={color} fontSize={size} />,
       ligature: 'forward_10',
-      description: 'import { ForwardAO } from "@epo/epods-svg-icons/lib/Icons/ForwardAO"',
+      description: "import { ForwardAO } from '@epo/epods-svg-icons/lib/Icons/ForwardAO';",
     },
   },
   {
@@ -8882,7 +8875,7 @@ export const data = [
       text: 'Forward',
       tag: (size: string, color?: string) => <Forward color={color} fontSize={size} />,
       ligature: 'forward',
-      description: 'import { Forward } from "@epo/epods-svg-icons/lib/Icons/Forward"',
+      description: "import { Forward } from '@epo/epods-svg-icons/lib/Icons/Forward';",
     },
   },
   {
@@ -8891,7 +8884,7 @@ export const data = [
       text: 'ForumOutline',
       tag: (size: string, color?: string) => <ForumOutline color={color} fontSize={size} />,
       ligature: 'forum_outline',
-      description: 'import { ForumOutline } from "@epo/epods-svg-icons/lib/Icons/ForumOutline"',
+      description: "import { ForumOutline } from '@epo/epods-svg-icons/lib/Icons/ForumOutline';",
     },
   },
   {
@@ -8900,7 +8893,7 @@ export const data = [
       text: 'Forum',
       tag: (size: string, color?: string) => <Forum color={color} fontSize={size} />,
       ligature: 'question_answer',
-      description: 'import { Forum } from "@epo/epods-svg-icons/lib/Icons/Forum"',
+      description: "import { Forum } from '@epo/epods-svg-icons/lib/Icons/Forum';",
     },
   },
   {
@@ -8909,7 +8902,7 @@ export const data = [
       text: 'FormatUnderlined',
       tag: (size: string, color?: string) => <FormatUnderlined color={color} fontSize={size} />,
       ligature: 'format_underlined',
-      description: 'import { FormatUnderlined } from "@epo/epods-svg-icons/lib/Icons/FormatUnderlined"',
+      description: "import { FormatUnderlined } from '@epo/epods-svg-icons/lib/Icons/FormatUnderlined';",
     },
   },
   {
@@ -8918,7 +8911,7 @@ export const data = [
       text: 'FormatTextdirectionRToL',
       tag: (size: string, color?: string) => <FormatTextdirectionRToL color={color} fontSize={size} />,
       ligature: 'format_textdirection_r_to_l',
-      description: 'import { FormatTextdirectionRToL } from "@epo/epods-svg-icons/lib/Icons/FormatTextdirectionRToL"',
+      description: "import { FormatTextdirectionRToL } from '@epo/epods-svg-icons/lib/Icons/FormatTextdirectionRToL';",
     },
   },
   {
@@ -8927,7 +8920,7 @@ export const data = [
       text: 'FormatTextdirectionLToR',
       tag: (size: string, color?: string) => <FormatTextdirectionLToR color={color} fontSize={size} />,
       ligature: 'format_textdirection_l_to_r',
-      description: 'import { FormatTextdirectionLToR } from "@epo/epods-svg-icons/lib/Icons/FormatTextdirectionLToR"',
+      description: "import { FormatTextdirectionLToR } from '@epo/epods-svg-icons/lib/Icons/FormatTextdirectionLToR';",
     },
   },
   {
@@ -8936,7 +8929,7 @@ export const data = [
       text: 'FormatStrikethrough',
       tag: (size: string, color?: string) => <FormatStrikethrough color={color} fontSize={size} />,
       ligature: 'format_strikethrough',
-      description: 'import { FormatStrikethrough } from "@epo/epods-svg-icons/lib/Icons/FormatStrikethrough"',
+      description: "import { FormatStrikethrough } from '@epo/epods-svg-icons/lib/Icons/FormatStrikethrough';",
     },
   },
   {
@@ -8945,7 +8938,7 @@ export const data = [
       text: 'FormatSize',
       tag: (size: string, color?: string) => <FormatSize color={color} fontSize={size} />,
       ligature: 'format_size',
-      description: 'import { FormatSize } from "@epo/epods-svg-icons/lib/Icons/FormatSize"',
+      description: "import { FormatSize } from '@epo/epods-svg-icons/lib/Icons/FormatSize';",
     },
   },
   {
@@ -8954,7 +8947,7 @@ export const data = [
       text: 'FormatShapes',
       tag: (size: string, color?: string) => <FormatShapes color={color} fontSize={size} />,
       ligature: 'format_shapes',
-      description: 'import { FormatShapes } from "@epo/epods-svg-icons/lib/Icons/FormatShapes"',
+      description: "import { FormatShapes } from '@epo/epods-svg-icons/lib/Icons/FormatShapes';",
     },
   },
   {
@@ -8963,7 +8956,7 @@ export const data = [
       text: 'FormatQuote',
       tag: (size: string, color?: string) => <FormatQuote color={color} fontSize={size} />,
       ligature: 'format_quote',
-      description: 'import { FormatQuote } from "@epo/epods-svg-icons/lib/Icons/FormatQuote"',
+      description: "import { FormatQuote } from '@epo/epods-svg-icons/lib/Icons/FormatQuote';",
     },
   },
   {
@@ -8972,7 +8965,7 @@ export const data = [
       text: 'FormatPaint',
       tag: (size: string, color?: string) => <FormatPaint color={color} fontSize={size} />,
       ligature: 'format_paint',
-      description: 'import { FormatPaint } from "@epo/epods-svg-icons/lib/Icons/FormatPaint"',
+      description: "import { FormatPaint } from '@epo/epods-svg-icons/lib/Icons/FormatPaint';",
     },
   },
   {
@@ -8981,7 +8974,7 @@ export const data = [
       text: 'FormatListNumbered',
       tag: (size: string, color?: string) => <FormatListNumbered color={color} fontSize={size} />,
       ligature: 'format_list_numbered',
-      description: 'import { FormatListNumbered } from "@epo/epods-svg-icons/lib/Icons/FormatListNumbered"',
+      description: "import { FormatListNumbered } from '@epo/epods-svg-icons/lib/Icons/FormatListNumbered';",
     },
   },
   {
@@ -8990,7 +8983,7 @@ export const data = [
       text: 'FormatListBulleted',
       tag: (size: string, color?: string) => <FormatListBulleted color={color} fontSize={size} />,
       ligature: 'format_list_bulleted',
-      description: 'import { FormatListBulleted } from "@epo/epods-svg-icons/lib/Icons/FormatListBulleted"',
+      description: "import { FormatListBulleted } from '@epo/epods-svg-icons/lib/Icons/FormatListBulleted';",
     },
   },
   {
@@ -8999,7 +8992,7 @@ export const data = [
       text: 'FormatLineSpacing',
       tag: (size: string, color?: string) => <FormatLineSpacing color={color} fontSize={size} />,
       ligature: 'format_line_spacing',
-      description: 'import { FormatLineSpacing } from "@epo/epods-svg-icons/lib/Icons/FormatLineSpacing"',
+      description: "import { FormatLineSpacing } from '@epo/epods-svg-icons/lib/Icons/FormatLineSpacing';",
     },
   },
   {
@@ -9008,7 +9001,7 @@ export const data = [
       text: 'FormatItalic',
       tag: (size: string, color?: string) => <FormatItalic color={color} fontSize={size} />,
       ligature: 'format_italic',
-      description: 'import { FormatItalic } from "@epo/epods-svg-icons/lib/Icons/FormatItalic"',
+      description: "import { FormatItalic } from '@epo/epods-svg-icons/lib/Icons/FormatItalic';",
     },
   },
   {
@@ -9017,7 +9010,7 @@ export const data = [
       text: 'FormatIndentIncrease',
       tag: (size: string, color?: string) => <FormatIndentIncrease color={color} fontSize={size} />,
       ligature: 'format_indent_increase',
-      description: 'import { FormatIndentIncrease } from "@epo/epods-svg-icons/lib/Icons/FormatIndentIncrease"',
+      description: "import { FormatIndentIncrease } from '@epo/epods-svg-icons/lib/Icons/FormatIndentIncrease';",
     },
   },
   {
@@ -9026,7 +9019,7 @@ export const data = [
       text: 'FormatIndentDecrease',
       tag: (size: string, color?: string) => <FormatIndentDecrease color={color} fontSize={size} />,
       ligature: 'format_indent_decrease',
-      description: 'import { FormatIndentDecrease } from "@epo/epods-svg-icons/lib/Icons/FormatIndentDecrease"',
+      description: "import { FormatIndentDecrease } from '@epo/epods-svg-icons/lib/Icons/FormatIndentDecrease';",
     },
   },
   {
@@ -9035,7 +9028,7 @@ export const data = [
       text: 'FormatColorText',
       tag: (size: string, color?: string) => <FormatColorText color={color} fontSize={size} />,
       ligature: 'format_color_text',
-      description: 'import { FormatColorText } from "@epo/epods-svg-icons/lib/Icons/FormatColorText"',
+      description: "import { FormatColorText } from '@epo/epods-svg-icons/lib/Icons/FormatColorText';",
     },
   },
   {
@@ -9044,7 +9037,7 @@ export const data = [
       text: 'FormatColorReset',
       tag: (size: string, color?: string) => <FormatColorReset color={color} fontSize={size} />,
       ligature: 'format_color_reset',
-      description: 'import { FormatColorReset } from "@epo/epods-svg-icons/lib/Icons/FormatColorReset"',
+      description: "import { FormatColorReset } from '@epo/epods-svg-icons/lib/Icons/FormatColorReset';",
     },
   },
   {
@@ -9053,7 +9046,7 @@ export const data = [
       text: 'FormatColorFill',
       tag: (size: string, color?: string) => <FormatColorFill color={color} fontSize={size} />,
       ligature: 'format_color_fill',
-      description: 'import { FormatColorFill } from "@epo/epods-svg-icons/lib/Icons/FormatColorFill"',
+      description: "import { FormatColorFill } from '@epo/epods-svg-icons/lib/Icons/FormatColorFill';",
     },
   },
   {
@@ -9062,7 +9055,7 @@ export const data = [
       text: 'FormatClear',
       tag: (size: string, color?: string) => <FormatClear color={color} fontSize={size} />,
       ligature: 'format_clear',
-      description: 'import { FormatClear } from "@epo/epods-svg-icons/lib/Icons/FormatClear"',
+      description: "import { FormatClear } from '@epo/epods-svg-icons/lib/Icons/FormatClear';",
     },
   },
   {
@@ -9071,7 +9064,7 @@ export const data = [
       text: 'FormatBold',
       tag: (size: string, color?: string) => <FormatBold color={color} fontSize={size} />,
       ligature: 'format_bold',
-      description: 'import { FormatBold } from "@epo/epods-svg-icons/lib/Icons/FormatBold"',
+      description: "import { FormatBold } from '@epo/epods-svg-icons/lib/Icons/FormatBold';",
     },
   },
   {
@@ -9080,7 +9073,7 @@ export const data = [
       text: 'FormatAlignRight',
       tag: (size: string, color?: string) => <FormatAlignRight color={color} fontSize={size} />,
       ligature: 'format_align_right',
-      description: 'import { FormatAlignRight } from "@epo/epods-svg-icons/lib/Icons/FormatAlignRight"',
+      description: "import { FormatAlignRight } from '@epo/epods-svg-icons/lib/Icons/FormatAlignRight';",
     },
   },
   {
@@ -9089,7 +9082,7 @@ export const data = [
       text: 'FormatAlignLeft',
       tag: (size: string, color?: string) => <FormatAlignLeft color={color} fontSize={size} />,
       ligature: 'format_align_left',
-      description: 'import { FormatAlignLeft } from "@epo/epods-svg-icons/lib/Icons/FormatAlignLeft"',
+      description: "import { FormatAlignLeft } from '@epo/epods-svg-icons/lib/Icons/FormatAlignLeft';",
     },
   },
   {
@@ -9098,7 +9091,7 @@ export const data = [
       text: 'FormatAlignJustify',
       tag: (size: string, color?: string) => <FormatAlignJustify color={color} fontSize={size} />,
       ligature: 'format_align_justify',
-      description: 'import { FormatAlignJustify } from "@epo/epods-svg-icons/lib/Icons/FormatAlignJustify"',
+      description: "import { FormatAlignJustify } from '@epo/epods-svg-icons/lib/Icons/FormatAlignJustify';",
     },
   },
   {
@@ -9107,7 +9100,7 @@ export const data = [
       text: 'FormatAlignCenter',
       tag: (size: string, color?: string) => <FormatAlignCenter color={color} fontSize={size} />,
       ligature: 'format_align_center',
-      description: 'import { FormatAlignCenter } from "@epo/epods-svg-icons/lib/Icons/FormatAlignCenter"',
+      description: "import { FormatAlignCenter } from '@epo/epods-svg-icons/lib/Icons/FormatAlignCenter';",
     },
   },
   {
@@ -9116,7 +9109,7 @@ export const data = [
       text: 'FormalitiesOfficerFill',
       tag: (size: string, color?: string) => <FormalitiesOfficerFill color={color} fontSize={size} />,
       ligature: 'formalities_officer_fill',
-      description: 'import { FormalitiesOfficerFill } from "@epo/epods-svg-icons/lib/Icons/FormalitiesOfficerFill"',
+      description: "import { FormalitiesOfficerFill } from '@epo/epods-svg-icons/lib/Icons/FormalitiesOfficerFill';",
     },
   },
   {
@@ -9125,7 +9118,7 @@ export const data = [
       text: 'FormalitiesOfficer',
       tag: (size: string, color?: string) => <FormalitiesOfficer color={color} fontSize={size} />,
       ligature: 'formalities_officer',
-      description: 'import { FormalitiesOfficer } from "@epo/epods-svg-icons/lib/Icons/FormalitiesOfficer"',
+      description: "import { FormalitiesOfficer } from '@epo/epods-svg-icons/lib/Icons/FormalitiesOfficer';",
     },
   },
   {
@@ -9134,7 +9127,7 @@ export const data = [
       text: 'FormDrafterLogo',
       tag: (size: string, color?: string) => <FormDrafterLogo color={color} fontSize={size} />,
       ligature: 'form_drafter_logo',
-      description: 'import { FormDrafterLogo } from "@epo/epods-svg-icons/lib/Icons/FormDrafterLogo"',
+      description: "import { FormDrafterLogo } from '@epo/epods-svg-icons/lib/Icons/FormDrafterLogo';",
     },
   },
   {
@@ -9143,7 +9136,7 @@ export const data = [
       text: 'FormDrafter',
       tag: (size: string, color?: string) => <FormDrafter color={color} fontSize={size} />,
       ligature: 'form_drafter_logo',
-      description: 'import { FormDrafter } from "@epo/epods-svg-icons/lib/Icons/FormDrafter"',
+      description: "import { FormDrafter } from '@epo/epods-svg-icons/lib/Icons/FormDrafter';",
     },
   },
   {
@@ -9152,7 +9145,7 @@ export const data = [
       text: 'FoodForkDrink',
       tag: (size: string, color?: string) => <FoodForkDrink color={color} fontSize={size} />,
       ligature: 'food_fork_drink',
-      description: 'import { FoodForkDrink } from "@epo/epods-svg-icons/lib/Icons/FoodForkDrink"',
+      description: "import { FoodForkDrink } from '@epo/epods-svg-icons/lib/Icons/FoodForkDrink';",
     },
   },
   {
@@ -9161,7 +9154,7 @@ export const data = [
       text: 'FontSize',
       tag: (size: string, color?: string) => <FontSize color={color} fontSize={size} />,
       ligature: 'font_size',
-      description: 'import { FontSize } from "@epo/epods-svg-icons/lib/Icons/FontSize"',
+      description: "import { FontSize } from '@epo/epods-svg-icons/lib/Icons/FontSize';",
     },
   },
   {
@@ -9170,7 +9163,7 @@ export const data = [
       text: 'FontFamily',
       tag: (size: string, color?: string) => <FontFamily color={color} fontSize={size} />,
       ligature: 'font_family',
-      description: 'import { FontFamily } from "@epo/epods-svg-icons/lib/Icons/FontFamily"',
+      description: "import { FontFamily } from '@epo/epods-svg-icons/lib/Icons/FontFamily';",
     },
   },
   {
@@ -9179,7 +9172,7 @@ export const data = [
       text: 'FontDownload',
       tag: (size: string, color?: string) => <FontDownload color={color} fontSize={size} />,
       ligature: 'font_download',
-      description: 'import { FontDownload } from "@epo/epods-svg-icons/lib/Icons/FontDownload"',
+      description: "import { FontDownload } from '@epo/epods-svg-icons/lib/Icons/FontDownload';",
     },
   },
   {
@@ -9188,7 +9181,7 @@ export const data = [
       text: 'FolderSpecial',
       tag: (size: string, color?: string) => <FolderSpecial color={color} fontSize={size} />,
       ligature: 'folder_special',
-      description: 'import { FolderSpecial } from "@epo/epods-svg-icons/lib/Icons/FolderSpecial"',
+      description: "import { FolderSpecial } from '@epo/epods-svg-icons/lib/Icons/FolderSpecial';",
     },
   },
   {
@@ -9197,7 +9190,7 @@ export const data = [
       text: 'FolderShared',
       tag: (size: string, color?: string) => <FolderShared color={color} fontSize={size} />,
       ligature: 'folder_shared',
-      description: 'import { FolderShared } from "@epo/epods-svg-icons/lib/Icons/FolderShared"',
+      description: "import { FolderShared } from '@epo/epods-svg-icons/lib/Icons/FolderShared';",
     },
   },
   {
@@ -9206,7 +9199,7 @@ export const data = [
       text: 'FolderSearch',
       tag: (size: string, color?: string) => <FolderSearch color={color} fontSize={size} />,
       ligature: 'folder_search',
-      description: 'import { FolderSearch } from "@epo/epods-svg-icons/lib/Icons/FolderSearch"',
+      description: "import { FolderSearch } from '@epo/epods-svg-icons/lib/Icons/FolderSearch';",
     },
   },
   {
@@ -9215,7 +9208,7 @@ export const data = [
       text: 'FolderOpen',
       tag: (size: string, color?: string) => <FolderOpen color={color} fontSize={size} />,
       ligature: 'folder_open',
-      description: 'import { FolderOpen } from "@epo/epods-svg-icons/lib/Icons/FolderOpen"',
+      description: "import { FolderOpen } from '@epo/epods-svg-icons/lib/Icons/FolderOpen';",
     },
   },
   {
@@ -9224,7 +9217,7 @@ export const data = [
       text: 'FolderInformation',
       tag: (size: string, color?: string) => <FolderInformation color={color} fontSize={size} />,
       ligature: 'folder_information',
-      description: 'import { FolderInformation } from "@epo/epods-svg-icons/lib/Icons/FolderInformation"',
+      description: "import { FolderInformation } from '@epo/epods-svg-icons/lib/Icons/FolderInformation';",
     },
   },
   {
@@ -9233,7 +9226,7 @@ export const data = [
       text: 'FolderCogOutline',
       tag: (size: string, color?: string) => <FolderCogOutline color={color} fontSize={size} />,
       ligature: 'folder_cog_outline',
-      description: 'import { FolderCogOutline } from "@epo/epods-svg-icons/lib/Icons/FolderCogOutline"',
+      description: "import { FolderCogOutline } from '@epo/epods-svg-icons/lib/Icons/FolderCogOutline';",
     },
   },
   {
@@ -9242,7 +9235,7 @@ export const data = [
       text: 'FolderAlert',
       tag: (size: string, color?: string) => <FolderAlert color={color} fontSize={size} />,
       ligature: 'folder_alert',
-      description: 'import { FolderAlert } from "@epo/epods-svg-icons/lib/Icons/FolderAlert"',
+      description: "import { FolderAlert } from '@epo/epods-svg-icons/lib/Icons/FolderAlert';",
     },
   },
   {
@@ -9251,7 +9244,7 @@ export const data = [
       text: 'Folder',
       tag: (size: string, color?: string) => <Folder color={color} fontSize={size} />,
       ligature: 'folder',
-      description: 'import { Folder } from "@epo/epods-svg-icons/lib/Icons/Folder"',
+      description: "import { Folder } from '@epo/epods-svg-icons/lib/Icons/Folder';",
     },
   },
   {
@@ -9260,7 +9253,7 @@ export const data = [
       text: 'FloorPlan',
       tag: (size: string, color?: string) => <FloorPlan color={color} fontSize={size} />,
       ligature: 'floor_plan',
-      description: 'import { FloorPlan } from "@epo/epods-svg-icons/lib/Icons/FloorPlan"',
+      description: "import { FloorPlan } from '@epo/epods-svg-icons/lib/Icons/FloorPlan';",
     },
   },
   {
@@ -9269,7 +9262,7 @@ export const data = [
       text: 'FlipToFront',
       tag: (size: string, color?: string) => <FlipToFront color={color} fontSize={size} />,
       ligature: 'flip_to_front',
-      description: 'import { FlipToFront } from "@epo/epods-svg-icons/lib/Icons/FlipToFront"',
+      description: "import { FlipToFront } from '@epo/epods-svg-icons/lib/Icons/FlipToFront';",
     },
   },
   {
@@ -9278,7 +9271,7 @@ export const data = [
       text: 'FlipToBack',
       tag: (size: string, color?: string) => <FlipToBack color={color} fontSize={size} />,
       ligature: 'flip_to_back',
-      description: 'import { FlipToBack } from "@epo/epods-svg-icons/lib/Icons/FlipToBack"',
+      description: "import { FlipToBack } from '@epo/epods-svg-icons/lib/Icons/FlipToBack';",
     },
   },
   {
@@ -9287,7 +9280,7 @@ export const data = [
       text: 'Flip',
       tag: (size: string, color?: string) => <Flip color={color} fontSize={size} />,
       ligature: 'flip',
-      description: 'import { Flip } from "@epo/epods-svg-icons/lib/Icons/Flip"',
+      description: "import { Flip } from '@epo/epods-svg-icons/lib/Icons/Flip';",
     },
   },
   {
@@ -9296,7 +9289,7 @@ export const data = [
       text: 'FlightTakeoff',
       tag: (size: string, color?: string) => <FlightTakeoff color={color} fontSize={size} />,
       ligature: 'flight_takeoff',
-      description: 'import { FlightTakeoff } from "@epo/epods-svg-icons/lib/Icons/FlightTakeoff"',
+      description: "import { FlightTakeoff } from '@epo/epods-svg-icons/lib/Icons/FlightTakeoff';",
     },
   },
   {
@@ -9305,7 +9298,7 @@ export const data = [
       text: 'FlightLand',
       tag: (size: string, color?: string) => <FlightLand color={color} fontSize={size} />,
       ligature: 'flight_land',
-      description: 'import { FlightLand } from "@epo/epods-svg-icons/lib/Icons/FlightLand"',
+      description: "import { FlightLand } from '@epo/epods-svg-icons/lib/Icons/FlightLand';",
     },
   },
   {
@@ -9314,7 +9307,7 @@ export const data = [
       text: 'Flight',
       tag: (size: string, color?: string) => <Flight color={color} fontSize={size} />,
       ligature: 'flight',
-      description: 'import { Flight } from "@epo/epods-svg-icons/lib/Icons/Flight"',
+      description: "import { Flight } from '@epo/epods-svg-icons/lib/Icons/Flight';",
     },
   },
   {
@@ -9323,7 +9316,7 @@ export const data = [
       text: 'FlashOn',
       tag: (size: string, color?: string) => <FlashOn color={color} fontSize={size} />,
       ligature: 'flash_on',
-      description: 'import { FlashOn } from "@epo/epods-svg-icons/lib/Icons/FlashOn"',
+      description: "import { FlashOn } from '@epo/epods-svg-icons/lib/Icons/FlashOn';",
     },
   },
   {
@@ -9332,7 +9325,7 @@ export const data = [
       text: 'FlashOff',
       tag: (size: string, color?: string) => <FlashOff color={color} fontSize={size} />,
       ligature: 'flash_off',
-      description: 'import { FlashOff } from "@epo/epods-svg-icons/lib/Icons/FlashOff"',
+      description: "import { FlashOff } from '@epo/epods-svg-icons/lib/Icons/FlashOff';",
     },
   },
   {
@@ -9341,7 +9334,7 @@ export const data = [
       text: 'FlashAuto',
       tag: (size: string, color?: string) => <FlashAuto color={color} fontSize={size} />,
       ligature: 'flash_auto',
-      description: 'import { FlashAuto } from "@epo/epods-svg-icons/lib/Icons/FlashAuto"',
+      description: "import { FlashAuto } from '@epo/epods-svg-icons/lib/Icons/FlashAuto';",
     },
   },
   {
@@ -9350,7 +9343,7 @@ export const data = [
       text: 'Flare',
       tag: (size: string, color?: string) => <Flare color={color} fontSize={size} />,
       ligature: 'flare',
-      description: 'import { Flare } from "@epo/epods-svg-icons/lib/Icons/Flare"',
+      description: "import { Flare } from '@epo/epods-svg-icons/lib/Icons/Flare';",
     },
   },
   {
@@ -9359,7 +9352,7 @@ export const data = [
       text: 'Flag',
       tag: (size: string, color?: string) => <Flag color={color} fontSize={size} />,
       ligature: 'flag',
-      description: 'import { Flag } from "@epo/epods-svg-icons/lib/Icons/Flag"',
+      description: "import { Flag } from '@epo/epods-svg-icons/lib/Icons/Flag';",
     },
   },
   {
@@ -9368,7 +9361,7 @@ export const data = [
       text: 'FitnessCenter',
       tag: (size: string, color?: string) => <FitnessCenter color={color} fontSize={size} />,
       ligature: 'fitness_center',
-      description: 'import { FitnessCenter } from "@epo/epods-svg-icons/lib/Icons/FitnessCenter"',
+      description: "import { FitnessCenter } from '@epo/epods-svg-icons/lib/Icons/FitnessCenter';",
     },
   },
   {
@@ -9377,7 +9370,7 @@ export const data = [
       text: 'FitPage',
       tag: (size: string, color?: string) => <FitPage color={color} fontSize={size} />,
       ligature: 'fit_page',
-      description: 'import { FitPage } from "@epo/epods-svg-icons/lib/Icons/FitPage"',
+      description: "import { FitPage } from '@epo/epods-svg-icons/lib/Icons/FitPage';",
     },
   },
   {
@@ -9386,7 +9379,7 @@ export const data = [
       text: 'FirstPage',
       tag: (size: string, color?: string) => <FirstPage color={color} fontSize={size} />,
       ligature: 'first_page',
-      description: 'import { FirstPage } from "@epo/epods-svg-icons/lib/Icons/FirstPage"',
+      description: "import { FirstPage } from '@epo/epods-svg-icons/lib/Icons/FirstPage';",
     },
   },
   {
@@ -9395,7 +9388,7 @@ export const data = [
       text: 'FireAlert',
       tag: (size: string, color?: string) => <FireAlert color={color} fontSize={size} />,
       ligature: 'fire_alert',
-      description: 'import { FireAlert } from "@epo/epods-svg-icons/lib/Icons/FireAlert"',
+      description: "import { FireAlert } from '@epo/epods-svg-icons/lib/Icons/FireAlert';",
     },
   },
   {
@@ -9404,7 +9397,7 @@ export const data = [
       text: 'Fingerprint',
       tag: (size: string, color?: string) => <Fingerprint color={color} fontSize={size} />,
       ligature: 'fingerprint',
-      description: 'import { Fingerprint } from "@epo/epods-svg-icons/lib/Icons/Fingerprint"',
+      description: "import { Fingerprint } from '@epo/epods-svg-icons/lib/Icons/Fingerprint';",
     },
   },
   {
@@ -9413,7 +9406,7 @@ export const data = [
       text: 'FindSimilar',
       tag: (size: string, color?: string) => <FindSimilar color={color} fontSize={size} />,
       ligature: 'find_similar',
-      description: 'import { FindSimilar } from "@epo/epods-svg-icons/lib/Icons/FindSimilar"',
+      description: "import { FindSimilar } from '@epo/epods-svg-icons/lib/Icons/FindSimilar';",
     },
   },
   {
@@ -9422,7 +9415,7 @@ export const data = [
       text: 'FindReplace',
       tag: (size: string, color?: string) => <FindReplace color={color} fontSize={size} />,
       ligature: 'find_replace',
-      description: 'import { FindReplace } from "@epo/epods-svg-icons/lib/Icons/FindReplace"',
+      description: "import { FindReplace } from '@epo/epods-svg-icons/lib/Icons/FindReplace';",
     },
   },
   {
@@ -9431,7 +9424,7 @@ export const data = [
       text: 'FindInPage',
       tag: (size: string, color?: string) => <FindInPage color={color} fontSize={size} />,
       ligature: 'find_in_page',
-      description: 'import { FindInPage } from "@epo/epods-svg-icons/lib/Icons/FindInPage"',
+      description: "import { FindInPage } from '@epo/epods-svg-icons/lib/Icons/FindInPage';",
     },
   },
   {
@@ -9440,7 +9433,7 @@ export const data = [
       text: 'FinanceGraph',
       tag: (size: string, color?: string) => <FinanceGraph color={color} fontSize={size} />,
       ligature: 'finance_graph',
-      description: 'import { FinanceGraph } from "@epo/epods-svg-icons/lib/Icons/FinanceGraph"',
+      description: "import { FinanceGraph } from '@epo/epods-svg-icons/lib/Icons/FinanceGraph';",
     },
   },
   {
@@ -9449,7 +9442,7 @@ export const data = [
       text: 'FinanceFill',
       tag: (size: string, color?: string) => <FinanceFill color={color} fontSize={size} />,
       ligature: 'finance_fill',
-      description: 'import { FinanceFill } from "@epo/epods-svg-icons/lib/Icons/FinanceFill"',
+      description: "import { FinanceFill } from '@epo/epods-svg-icons/lib/Icons/FinanceFill';",
     },
   },
   {
@@ -9458,7 +9451,7 @@ export const data = [
       text: 'Finance',
       tag: (size: string, color?: string) => <Finance color={color} fontSize={size} />,
       ligature: 'finance',
-      description: 'import { Finance } from "@epo/epods-svg-icons/lib/Icons/Finance"',
+      description: "import { Finance } from '@epo/epods-svg-icons/lib/Icons/Finance';",
     },
   },
   {
@@ -9467,7 +9460,7 @@ export const data = [
       text: 'FilterVintage',
       tag: (size: string, color?: string) => <FilterVintage color={color} fontSize={size} />,
       ligature: 'filter_vintage',
-      description: 'import { FilterVintage } from "@epo/epods-svg-icons/lib/Icons/FilterVintage"',
+      description: "import { FilterVintage } from '@epo/epods-svg-icons/lib/Icons/FilterVintage';",
     },
   },
   {
@@ -9476,7 +9469,7 @@ export const data = [
       text: 'FilterTiltShift',
       tag: (size: string, color?: string) => <FilterTiltShift color={color} fontSize={size} />,
       ligature: 'filter_tilt_shift',
-      description: 'import { FilterTiltShift } from "@epo/epods-svg-icons/lib/Icons/FilterTiltShift"',
+      description: "import { FilterTiltShift } from '@epo/epods-svg-icons/lib/Icons/FilterTiltShift';",
     },
   },
   {
@@ -9485,7 +9478,7 @@ export const data = [
       text: 'FilterNone',
       tag: (size: string, color?: string) => <FilterNone color={color} fontSize={size} />,
       ligature: 'filter_none',
-      description: 'import { FilterNone } from "@epo/epods-svg-icons/lib/Icons/FilterNone"',
+      description: "import { FilterNone } from '@epo/epods-svg-icons/lib/Icons/FilterNone';",
     },
   },
   {
@@ -9494,7 +9487,7 @@ export const data = [
       text: 'FilterList',
       tag: (size: string, color?: string) => <FilterList color={color} fontSize={size} />,
       ligature: 'filter_list',
-      description: 'import { FilterList } from "@epo/epods-svg-icons/lib/Icons/FilterList"',
+      description: "import { FilterList } from '@epo/epods-svg-icons/lib/Icons/FilterList';",
     },
   },
   {
@@ -9503,7 +9496,7 @@ export const data = [
       text: 'FilterHdr',
       tag: (size: string, color?: string) => <FilterHdr color={color} fontSize={size} />,
       ligature: 'terrain',
-      description: 'import { FilterHdr } from "@epo/epods-svg-icons/lib/Icons/FilterHdr"',
+      description: "import { FilterHdr } from '@epo/epods-svg-icons/lib/Icons/FilterHdr';",
     },
   },
   {
@@ -9512,7 +9505,7 @@ export const data = [
       text: 'FilterFunnelOutlineOff',
       tag: (size: string, color?: string) => <FilterFunnelOutlineOff color={color} fontSize={size} />,
       ligature: 'filter_funnel_outline_off',
-      description: 'import { FilterFunnelOutlineOff } from "@epo/epods-svg-icons/lib/Icons/FilterFunnelOutlineOff"',
+      description: "import { FilterFunnelOutlineOff } from '@epo/epods-svg-icons/lib/Icons/FilterFunnelOutlineOff';",
     },
   },
   {
@@ -9521,7 +9514,7 @@ export const data = [
       text: 'FilterFunnelOutline',
       tag: (size: string, color?: string) => <FilterFunnelOutline color={color} fontSize={size} />,
       ligature: 'filter_funnel_outline',
-      description: 'import { FilterFunnelOutline } from "@epo/epods-svg-icons/lib/Icons/FilterFunnelOutline"',
+      description: "import { FilterFunnelOutline } from '@epo/epods-svg-icons/lib/Icons/FilterFunnelOutline';",
     },
   },
   {
@@ -9530,7 +9523,7 @@ export const data = [
       text: 'FilterFunnelOff',
       tag: (size: string, color?: string) => <FilterFunnelOff color={color} fontSize={size} />,
       ligature: 'filter_funnel_off',
-      description: 'import { FilterFunnelOff } from "@epo/epods-svg-icons/lib/Icons/FilterFunnelOff"',
+      description: "import { FilterFunnelOff } from '@epo/epods-svg-icons/lib/Icons/FilterFunnelOff';",
     },
   },
   {
@@ -9539,7 +9532,7 @@ export const data = [
       text: 'FilterFunnel',
       tag: (size: string, color?: string) => <FilterFunnel color={color} fontSize={size} />,
       ligature: 'filter_funnel',
-      description: 'import { FilterFunnel } from "@epo/epods-svg-icons/lib/Icons/FilterFunnel"',
+      description: "import { FilterFunnel } from '@epo/epods-svg-icons/lib/Icons/FilterFunnel';",
     },
   },
   {
@@ -9548,7 +9541,7 @@ export const data = [
       text: 'FilterFrames',
       tag: (size: string, color?: string) => <FilterFrames color={color} fontSize={size} />,
       ligature: 'filter_frames',
-      description: 'import { FilterFrames } from "@epo/epods-svg-icons/lib/Icons/FilterFrames"',
+      description: "import { FilterFrames } from '@epo/epods-svg-icons/lib/Icons/FilterFrames';",
     },
   },
   {
@@ -9557,7 +9550,7 @@ export const data = [
       text: 'FilterDrama',
       tag: (size: string, color?: string) => <FilterDrama color={color} fontSize={size} />,
       ligature: 'filter_drama',
-      description: 'import { FilterDrama } from "@epo/epods-svg-icons/lib/Icons/FilterDrama"',
+      description: "import { FilterDrama } from '@epo/epods-svg-icons/lib/Icons/FilterDrama';",
     },
   },
   {
@@ -9566,7 +9559,7 @@ export const data = [
       text: 'FilterCenterFocus',
       tag: (size: string, color?: string) => <FilterCenterFocus color={color} fontSize={size} />,
       ligature: 'filter_center_focus',
-      description: 'import { FilterCenterFocus } from "@epo/epods-svg-icons/lib/Icons/FilterCenterFocus"',
+      description: "import { FilterCenterFocus } from '@epo/epods-svg-icons/lib/Icons/FilterCenterFocus';",
     },
   },
   {
@@ -9575,7 +9568,7 @@ export const data = [
       text: 'FilterBAndW',
       tag: (size: string, color?: string) => <FilterBAndW color={color} fontSize={size} />,
       ligature: 'filter_b_and_w',
-      description: 'import { FilterBAndW } from "@epo/epods-svg-icons/lib/Icons/FilterBAndW"',
+      description: "import { FilterBAndW } from '@epo/epods-svg-icons/lib/Icons/FilterBAndW';",
     },
   },
   {
@@ -9584,7 +9577,7 @@ export const data = [
       text: 'FilterIPlus',
       tag: (size: string, color?: string) => <FilterIPlus color={color} fontSize={size} />,
       ligature: 'filter_9_plus',
-      description: 'import { FilterIPlus } from "@epo/epods-svg-icons/lib/Icons/FilterIPlus"',
+      description: "import { FilterIPlus } from '@epo/epods-svg-icons/lib/Icons/FilterIPlus';",
     },
   },
   {
@@ -9593,7 +9586,7 @@ export const data = [
       text: 'FilterI',
       tag: (size: string, color?: string) => <FilterI color={color} fontSize={size} />,
       ligature: 'filter_9',
-      description: 'import { FilterI } from "@epo/epods-svg-icons/lib/Icons/FilterI"',
+      description: "import { FilterI } from '@epo/epods-svg-icons/lib/Icons/FilterI';",
     },
   },
   {
@@ -9602,7 +9595,7 @@ export const data = [
       text: 'FilterH',
       tag: (size: string, color?: string) => <FilterH color={color} fontSize={size} />,
       ligature: 'filter_8',
-      description: 'import { FilterH } from "@epo/epods-svg-icons/lib/Icons/FilterH"',
+      description: "import { FilterH } from '@epo/epods-svg-icons/lib/Icons/FilterH';",
     },
   },
   {
@@ -9611,7 +9604,7 @@ export const data = [
       text: 'FilterG',
       tag: (size: string, color?: string) => <FilterG color={color} fontSize={size} />,
       ligature: 'filter_7',
-      description: 'import { FilterG } from "@epo/epods-svg-icons/lib/Icons/FilterG"',
+      description: "import { FilterG } from '@epo/epods-svg-icons/lib/Icons/FilterG';",
     },
   },
   {
@@ -9620,7 +9613,7 @@ export const data = [
       text: 'FilterF',
       tag: (size: string, color?: string) => <FilterF color={color} fontSize={size} />,
       ligature: 'filter_6',
-      description: 'import { FilterF } from "@epo/epods-svg-icons/lib/Icons/FilterF"',
+      description: "import { FilterF } from '@epo/epods-svg-icons/lib/Icons/FilterF';",
     },
   },
   {
@@ -9629,7 +9622,7 @@ export const data = [
       text: 'FilterE',
       tag: (size: string, color?: string) => <FilterE color={color} fontSize={size} />,
       ligature: 'filter_5',
-      description: 'import { FilterE } from "@epo/epods-svg-icons/lib/Icons/FilterE"',
+      description: "import { FilterE } from '@epo/epods-svg-icons/lib/Icons/FilterE';",
     },
   },
   {
@@ -9638,7 +9631,7 @@ export const data = [
       text: 'FilterD',
       tag: (size: string, color?: string) => <FilterD color={color} fontSize={size} />,
       ligature: 'filter_4',
-      description: 'import { FilterD } from "@epo/epods-svg-icons/lib/Icons/FilterD"',
+      description: "import { FilterD } from '@epo/epods-svg-icons/lib/Icons/FilterD';",
     },
   },
   {
@@ -9647,7 +9640,7 @@ export const data = [
       text: 'FilterC',
       tag: (size: string, color?: string) => <FilterC color={color} fontSize={size} />,
       ligature: 'filter_3',
-      description: 'import { FilterC } from "@epo/epods-svg-icons/lib/Icons/FilterC"',
+      description: "import { FilterC } from '@epo/epods-svg-icons/lib/Icons/FilterC';",
     },
   },
   {
@@ -9656,7 +9649,7 @@ export const data = [
       text: 'FilterB',
       tag: (size: string, color?: string) => <FilterB color={color} fontSize={size} />,
       ligature: 'filter_2',
-      description: 'import { FilterB } from "@epo/epods-svg-icons/lib/Icons/FilterB"',
+      description: "import { FilterB } from '@epo/epods-svg-icons/lib/Icons/FilterB';",
     },
   },
   {
@@ -9665,7 +9658,7 @@ export const data = [
       text: 'FilterA',
       tag: (size: string, color?: string) => <FilterA color={color} fontSize={size} />,
       ligature: 'filter_1',
-      description: 'import { FilterA } from "@epo/epods-svg-icons/lib/Icons/FilterA"',
+      description: "import { FilterA } from '@epo/epods-svg-icons/lib/Icons/FilterA';",
     },
   },
   {
@@ -9674,7 +9667,7 @@ export const data = [
       text: 'Filter',
       tag: (size: string, color?: string) => <Filter color={color} fontSize={size} />,
       ligature: 'filter',
-      description: 'import { Filter } from "@epo/epods-svg-icons/lib/Icons/Filter"',
+      description: "import { Filter } from '@epo/epods-svg-icons/lib/Icons/Filter';",
     },
   },
   {
@@ -9683,7 +9676,7 @@ export const data = [
       text: 'FileUpload',
       tag: (size: string, color?: string) => <FileUpload color={color} fontSize={size} />,
       ligature: 'file_upload',
-      description: 'import { FileUpload } from "@epo/epods-svg-icons/lib/Icons/FileUpload"',
+      description: "import { FileUpload } from '@epo/epods-svg-icons/lib/Icons/FileUpload';",
     },
   },
   {
@@ -9692,7 +9685,7 @@ export const data = [
       text: 'FileQuestionOutline',
       tag: (size: string, color?: string) => <FileQuestionOutline color={color} fontSize={size} />,
       ligature: 'file_question_outline',
-      description: 'import { FileQuestionOutline } from "@epo/epods-svg-icons/lib/Icons/FileQuestionOutline"',
+      description: "import { FileQuestionOutline } from '@epo/epods-svg-icons/lib/Icons/FileQuestionOutline';",
     },
   },
   {
@@ -9701,7 +9694,7 @@ export const data = [
       text: 'FileDownload',
       tag: (size: string, color?: string) => <FileDownload color={color} fontSize={size} />,
       ligature: 'file_download, get_app',
-      description: 'import { FileDownload } from "@epo/epods-svg-icons/lib/Icons/FileDownload"',
+      description: "import { FileDownload } from '@epo/epods-svg-icons/lib/Icons/FileDownload';",
     },
   },
   {
@@ -9710,7 +9703,7 @@ export const data = [
       text: 'FileDocumentEditOutline',
       tag: (size: string, color?: string) => <FileDocumentEditOutline color={color} fontSize={size} />,
       ligature: 'file_document_edit_outline',
-      description: 'import { FileDocumentEditOutline } from "@epo/epods-svg-icons/lib/Icons/FileDocumentEditOutline"',
+      description: "import { FileDocumentEditOutline } from '@epo/epods-svg-icons/lib/Icons/FileDocumentEditOutline';",
     },
   },
   {
@@ -9719,7 +9712,7 @@ export const data = [
       text: 'FileCogOutline',
       tag: (size: string, color?: string) => <FileCogOutline color={color} fontSize={size} />,
       ligature: 'file_cog_outline',
-      description: 'import { FileCogOutline } from "@epo/epods-svg-icons/lib/Icons/FileCogOutline"',
+      description: "import { FileCogOutline } from '@epo/epods-svg-icons/lib/Icons/FileCogOutline';",
     },
   },
   {
@@ -9728,7 +9721,7 @@ export const data = [
       text: 'FileClockOutline',
       tag: (size: string, color?: string) => <FileClockOutline color={color} fontSize={size} />,
       ligature: 'file_clock_outline',
-      description: 'import { FileClockOutline } from "@epo/epods-svg-icons/lib/Icons/FileClockOutline"',
+      description: "import { FileClockOutline } from '@epo/epods-svg-icons/lib/Icons/FileClockOutline';",
     },
   },
   {
@@ -9737,7 +9730,7 @@ export const data = [
       text: 'FileChart',
       tag: (size: string, color?: string) => <FileChart color={color} fontSize={size} />,
       ligature: 'file_chart',
-      description: 'import { FileChart } from "@epo/epods-svg-icons/lib/Icons/FileChart"',
+      description: "import { FileChart } from '@epo/epods-svg-icons/lib/Icons/FileChart';",
     },
   },
   {
@@ -9746,7 +9739,7 @@ export const data = [
       text: 'FiguresSearch',
       tag: (size: string, color?: string) => <FiguresSearch color={color} fontSize={size} />,
       ligature: 'figures_search',
-      description: 'import { FiguresSearch } from "@epo/epods-svg-icons/lib/Icons/FiguresSearch"',
+      description: "import { FiguresSearch } from '@epo/epods-svg-icons/lib/Icons/FiguresSearch';",
     },
   },
   {
@@ -9755,7 +9748,7 @@ export const data = [
       text: 'FiberSmartRecord',
       tag: (size: string, color?: string) => <FiberSmartRecord color={color} fontSize={size} />,
       ligature: 'fiber_smart_record',
-      description: 'import { FiberSmartRecord } from "@epo/epods-svg-icons/lib/Icons/FiberSmartRecord"',
+      description: "import { FiberSmartRecord } from '@epo/epods-svg-icons/lib/Icons/FiberSmartRecord';",
     },
   },
   {
@@ -9764,7 +9757,7 @@ export const data = [
       text: 'FiberPin',
       tag: (size: string, color?: string) => <FiberPin color={color} fontSize={size} />,
       ligature: 'fiber_pin',
-      description: 'import { FiberPin } from "@epo/epods-svg-icons/lib/Icons/FiberPin"',
+      description: "import { FiberPin } from '@epo/epods-svg-icons/lib/Icons/FiberPin';",
     },
   },
   {
@@ -9773,7 +9766,7 @@ export const data = [
       text: 'FiberNew',
       tag: (size: string, color?: string) => <FiberNew color={color} fontSize={size} />,
       ligature: 'fiber_new',
-      description: 'import { FiberNew } from "@epo/epods-svg-icons/lib/Icons/FiberNew"',
+      description: "import { FiberNew } from '@epo/epods-svg-icons/lib/Icons/FiberNew';",
     },
   },
   {
@@ -9782,7 +9775,7 @@ export const data = [
       text: 'FiberManualRecord',
       tag: (size: string, color?: string) => <FiberManualRecord color={color} fontSize={size} />,
       ligature: 'fiber_manual_record',
-      description: 'import { FiberManualRecord } from "@epo/epods-svg-icons/lib/Icons/FiberManualRecord"',
+      description: "import { FiberManualRecord } from '@epo/epods-svg-icons/lib/Icons/FiberManualRecord';",
     },
   },
   {
@@ -9791,7 +9784,7 @@ export const data = [
       text: 'FiberDvr',
       tag: (size: string, color?: string) => <FiberDvr color={color} fontSize={size} />,
       ligature: 'fiber_dvr',
-      description: 'import { FiberDvr } from "@epo/epods-svg-icons/lib/Icons/FiberDvr"',
+      description: "import { FiberDvr } from '@epo/epods-svg-icons/lib/Icons/FiberDvr';",
     },
   },
   {
@@ -9800,7 +9793,7 @@ export const data = [
       text: 'FeedbackErrorOutline',
       tag: (size: string, color?: string) => <FeedbackErrorOutline color={color} fontSize={size} />,
       ligature: 'dangerous_outline, feedback_error_outline',
-      description: 'import { FeedbackErrorOutline } from "@epo/epods-svg-icons/lib/Icons/FeedbackErrorOutline"',
+      description: "import { FeedbackErrorOutline } from '@epo/epods-svg-icons/lib/Icons/FeedbackErrorOutline';",
     },
   },
   {
@@ -9809,7 +9802,7 @@ export const data = [
       text: 'FeedbackError',
       tag: (size: string, color?: string) => <FeedbackError color={color} fontSize={size} />,
       ligature: 'dangerous, feedback_error',
-      description: 'import { FeedbackError } from "@epo/epods-svg-icons/lib/Icons/FeedbackError"',
+      description: "import { FeedbackError } from '@epo/epods-svg-icons/lib/Icons/FeedbackError';",
     },
   },
   {
@@ -9818,7 +9811,7 @@ export const data = [
       text: 'Feedback',
       tag: (size: string, color?: string) => <Feedback color={color} fontSize={size} />,
       ligature: 'sms_failed',
-      description: 'import { Feedback } from "@epo/epods-svg-icons/lib/Icons/Feedback"',
+      description: "import { Feedback } from '@epo/epods-svg-icons/lib/Icons/Feedback';",
     },
   },
   {
@@ -9827,7 +9820,7 @@ export const data = [
       text: 'FeaturedVideo',
       tag: (size: string, color?: string) => <FeaturedVideo color={color} fontSize={size} />,
       ligature: 'featured_video',
-      description: 'import { FeaturedVideo } from "@epo/epods-svg-icons/lib/Icons/FeaturedVideo"',
+      description: "import { FeaturedVideo } from '@epo/epods-svg-icons/lib/Icons/FeaturedVideo';",
     },
   },
   {
@@ -9836,7 +9829,7 @@ export const data = [
       text: 'FeaturedPlayList',
       tag: (size: string, color?: string) => <FeaturedPlayList color={color} fontSize={size} />,
       ligature: 'featured_play_list',
-      description: 'import { FeaturedPlayList } from "@epo/epods-svg-icons/lib/Icons/FeaturedPlayList"',
+      description: "import { FeaturedPlayList } from '@epo/epods-svg-icons/lib/Icons/FeaturedPlayList';",
     },
   },
   {
@@ -9845,7 +9838,7 @@ export const data = [
       text: 'FeatureTable',
       tag: (size: string, color?: string) => <FeatureTable color={color} fontSize={size} />,
       ligature: 'feature_table',
-      description: 'import { FeatureTable } from "@epo/epods-svg-icons/lib/Icons/FeatureTable"',
+      description: "import { FeatureTable } from '@epo/epods-svg-icons/lib/Icons/FeatureTable';",
     },
   },
   {
@@ -9854,7 +9847,7 @@ export const data = [
       text: 'FeatureSearch',
       tag: (size: string, color?: string) => <FeatureSearch color={color} fontSize={size} />,
       ligature: 'feature_search',
-      description: 'import { FeatureSearch } from "@epo/epods-svg-icons/lib/Icons/FeatureSearch"',
+      description: "import { FeatureSearch } from '@epo/epods-svg-icons/lib/Icons/FeatureSearch';",
     },
   },
   {
@@ -9863,7 +9856,7 @@ export const data = [
       text: 'FavoriteOutline',
       tag: (size: string, color?: string) => <FavoriteOutline color={color} fontSize={size} />,
       ligature: 'favorite_outline',
-      description: 'import { FavoriteOutline } from "@epo/epods-svg-icons/lib/Icons/FavoriteOutline"',
+      description: "import { FavoriteOutline } from '@epo/epods-svg-icons/lib/Icons/FavoriteOutline';",
     },
   },
   {
@@ -9872,7 +9865,7 @@ export const data = [
       text: 'Favorite',
       tag: (size: string, color?: string) => <Favorite color={color} fontSize={size} />,
       ligature: 'favorite',
-      description: 'import { Favorite } from "@epo/epods-svg-icons/lib/Icons/Favorite"',
+      description: "import { Favorite } from '@epo/epods-svg-icons/lib/Icons/Favorite';",
     },
   },
   {
@@ -9881,7 +9874,7 @@ export const data = [
       text: 'FaultMode',
       tag: (size: string, color?: string) => <FaultMode color={color} fontSize={size} />,
       ligature: 'fault_mode',
-      description: 'import { FaultMode } from "@epo/epods-svg-icons/lib/Icons/FaultMode"',
+      description: "import { FaultMode } from '@epo/epods-svg-icons/lib/Icons/FaultMode';",
     },
   },
   {
@@ -9890,7 +9883,7 @@ export const data = [
       text: 'FastRewind',
       tag: (size: string, color?: string) => <FastRewind color={color} fontSize={size} />,
       ligature: 'fast_rewind',
-      description: 'import { FastRewind } from "@epo/epods-svg-icons/lib/Icons/FastRewind"',
+      description: "import { FastRewind } from '@epo/epods-svg-icons/lib/Icons/FastRewind';",
     },
   },
   {
@@ -9899,7 +9892,7 @@ export const data = [
       text: 'FastForward',
       tag: (size: string, color?: string) => <FastForward color={color} fontSize={size} />,
       ligature: 'fast_forward',
-      description: 'import { FastForward } from "@epo/epods-svg-icons/lib/Icons/FastForward"',
+      description: "import { FastForward } from '@epo/epods-svg-icons/lib/Icons/FastForward';",
     },
   },
   {
@@ -9908,7 +9901,7 @@ export const data = [
       text: 'FaceAgent',
       tag: (size: string, color?: string) => <FaceAgent color={color} fontSize={size} />,
       ligature: 'face_agent',
-      description: 'import { FaceAgent } from "@epo/epods-svg-icons/lib/Icons/FaceAgent"',
+      description: "import { FaceAgent } from '@epo/epods-svg-icons/lib/Icons/FaceAgent';",
     },
   },
   {
@@ -9917,7 +9910,7 @@ export const data = [
       text: 'Face',
       tag: (size: string, color?: string) => <Face color={color} fontSize={size} />,
       ligature: 'face',
-      description: 'import { Face } from "@epo/epods-svg-icons/lib/Icons/Face"',
+      description: "import { Face } from '@epo/epods-svg-icons/lib/Icons/Face';",
     },
   },
   {
@@ -9926,7 +9919,7 @@ export const data = [
       text: 'Extension',
       tag: (size: string, color?: string) => <Extension color={color} fontSize={size} />,
       ligature: 'extension',
-      description: 'import { Extension } from "@epo/epods-svg-icons/lib/Icons/Extension"',
+      description: "import { Extension } from '@epo/epods-svg-icons/lib/Icons/Extension';",
     },
   },
   {
@@ -9935,7 +9928,7 @@ export const data = [
       text: 'ExposureZero',
       tag: (size: string, color?: string) => <ExposureZero color={color} fontSize={size} />,
       ligature: 'exposure_zero',
-      description: 'import { ExposureZero } from "@epo/epods-svg-icons/lib/Icons/ExposureZero"',
+      description: "import { ExposureZero } from '@epo/epods-svg-icons/lib/Icons/ExposureZero';",
     },
   },
   {
@@ -9944,7 +9937,7 @@ export const data = [
       text: 'ExposurePlusB',
       tag: (size: string, color?: string) => <ExposurePlusB color={color} fontSize={size} />,
       ligature: 'exposure_plus_2',
-      description: 'import { ExposurePlusB } from "@epo/epods-svg-icons/lib/Icons/ExposurePlusB"',
+      description: "import { ExposurePlusB } from '@epo/epods-svg-icons/lib/Icons/ExposurePlusB';",
     },
   },
   {
@@ -9953,7 +9946,7 @@ export const data = [
       text: 'ExposurePlusA',
       tag: (size: string, color?: string) => <ExposurePlusA color={color} fontSize={size} />,
       ligature: 'exposure_plus_1',
-      description: 'import { ExposurePlusA } from "@epo/epods-svg-icons/lib/Icons/ExposurePlusA"',
+      description: "import { ExposurePlusA } from '@epo/epods-svg-icons/lib/Icons/ExposurePlusA';",
     },
   },
   {
@@ -9962,7 +9955,7 @@ export const data = [
       text: 'ExposureNegB',
       tag: (size: string, color?: string) => <ExposureNegB color={color} fontSize={size} />,
       ligature: 'exposure_neg_2',
-      description: 'import { ExposureNegB } from "@epo/epods-svg-icons/lib/Icons/ExposureNegB"',
+      description: "import { ExposureNegB } from '@epo/epods-svg-icons/lib/Icons/ExposureNegB';",
     },
   },
   {
@@ -9971,7 +9964,7 @@ export const data = [
       text: 'ExposureNegA',
       tag: (size: string, color?: string) => <ExposureNegA color={color} fontSize={size} />,
       ligature: 'exposure_neg_1',
-      description: 'import { ExposureNegA } from "@epo/epods-svg-icons/lib/Icons/ExposureNegA"',
+      description: "import { ExposureNegA } from '@epo/epods-svg-icons/lib/Icons/ExposureNegA';",
     },
   },
   {
@@ -9980,7 +9973,7 @@ export const data = [
       text: 'Exposure',
       tag: (size: string, color?: string) => <Exposure color={color} fontSize={size} />,
       ligature: 'exposure',
-      description: 'import { Exposure } from "@epo/epods-svg-icons/lib/Icons/Exposure"',
+      description: "import { Exposure } from '@epo/epods-svg-icons/lib/Icons/Exposure';",
     },
   },
   {
@@ -9989,7 +9982,7 @@ export const data = [
       text: 'Export',
       tag: (size: string, color?: string) => <Export color={color} fontSize={size} />,
       ligature: 'export',
-      description: 'import { Export } from "@epo/epods-svg-icons/lib/Icons/Export"',
+      description: "import { Export } from '@epo/epods-svg-icons/lib/Icons/Export';",
     },
   },
   {
@@ -9998,7 +9991,7 @@ export const data = [
       text: 'Explore',
       tag: (size: string, color?: string) => <Explore color={color} fontSize={size} />,
       ligature: 'explore',
-      description: 'import { Explore } from "@epo/epods-svg-icons/lib/Icons/Explore"',
+      description: "import { Explore } from '@epo/epods-svg-icons/lib/Icons/Explore';",
     },
   },
   {
@@ -10007,7 +10000,7 @@ export const data = [
       text: 'Explicit',
       tag: (size: string, color?: string) => <Explicit color={color} fontSize={size} />,
       ligature: 'explicit',
-      description: 'import { Explicit } from "@epo/epods-svg-icons/lib/Icons/Explicit"',
+      description: "import { Explicit } from '@epo/epods-svg-icons/lib/Icons/Explicit';",
     },
   },
   {
@@ -10016,7 +10009,7 @@ export const data = [
       text: 'ExpandView',
       tag: (size: string, color?: string) => <ExpandView color={color} fontSize={size} />,
       ligature: 'expand_view',
-      description: 'import { ExpandView } from "@epo/epods-svg-icons/lib/Icons/ExpandView"',
+      description: "import { ExpandView } from '@epo/epods-svg-icons/lib/Icons/ExpandView';",
     },
   },
   {
@@ -10025,7 +10018,7 @@ export const data = [
       text: 'ExpandMore',
       tag: (size: string, color?: string) => <ExpandMore color={color} fontSize={size} />,
       ligature: 'expand_more',
-      description: 'import { ExpandMore } from "@epo/epods-svg-icons/lib/Icons/ExpandMore"',
+      description: "import { ExpandMore } from '@epo/epods-svg-icons/lib/Icons/ExpandMore';",
     },
   },
   {
@@ -10034,7 +10027,7 @@ export const data = [
       text: 'ExpandLess',
       tag: (size: string, color?: string) => <ExpandLess color={color} fontSize={size} />,
       ligature: 'expand_less',
-      description: 'import { ExpandLess } from "@epo/epods-svg-icons/lib/Icons/ExpandLess"',
+      description: "import { ExpandLess } from '@epo/epods-svg-icons/lib/Icons/ExpandLess';",
     },
   },
   {
@@ -10043,7 +10036,7 @@ export const data = [
       text: 'ExpandArea',
       tag: (size: string, color?: string) => <ExpandArea color={color} fontSize={size} />,
       ligature: 'expand_area',
-      description: 'import { ExpandArea } from "@epo/epods-svg-icons/lib/Icons/ExpandArea"',
+      description: "import { ExpandArea } from '@epo/epods-svg-icons/lib/Icons/ExpandArea';",
     },
   },
   {
@@ -10052,7 +10045,7 @@ export const data = [
       text: 'Expand',
       tag: (size: string, color?: string) => <Expand color={color} fontSize={size} />,
       ligature: 'expand',
-      description: 'import { Expand } from "@epo/epods-svg-icons/lib/Icons/Expand"',
+      description: "import { Expand } from '@epo/epods-svg-icons/lib/Icons/Expand';",
     },
   },
   {
@@ -10061,7 +10054,7 @@ export const data = [
       text: 'ExitToApp',
       tag: (size: string, color?: string) => <ExitToApp color={color} fontSize={size} />,
       ligature: 'exit_to_app',
-      description: 'import { ExitToApp } from "@epo/epods-svg-icons/lib/Icons/ExitToApp"',
+      description: "import { ExitToApp } from '@epo/epods-svg-icons/lib/Icons/ExitToApp';",
     },
   },
   {
@@ -10070,7 +10063,7 @@ export const data = [
       text: 'ExitRun',
       tag: (size: string, color?: string) => <ExitRun color={color} fontSize={size} />,
       ligature: 'exit_run',
-      description: 'import { ExitRun } from "@epo/epods-svg-icons/lib/Icons/ExitRun"',
+      description: "import { ExitRun } from '@epo/epods-svg-icons/lib/Icons/ExitRun';",
     },
   },
   {
@@ -10079,7 +10072,7 @@ export const data = [
       text: 'ExcelDoc',
       tag: (size: string, color?: string) => <ExcelDoc color={color} fontSize={size} />,
       ligature: 'excel_doc',
-      description: 'import { ExcelDoc } from "@epo/epods-svg-icons/lib/Icons/ExcelDoc"',
+      description: "import { ExcelDoc } from '@epo/epods-svg-icons/lib/Icons/ExcelDoc';",
     },
   },
   {
@@ -10088,7 +10081,7 @@ export const data = [
       text: 'ExaminerBFill',
       tag: (size: string, color?: string) => <ExaminerBFill color={color} fontSize={size} />,
       ligature: 'examiner_2_fill',
-      description: 'import { ExaminerBFill } from "@epo/epods-svg-icons/lib/Icons/ExaminerBFill"',
+      description: "import { ExaminerBFill } from '@epo/epods-svg-icons/lib/Icons/ExaminerBFill';",
     },
   },
   {
@@ -10097,7 +10090,7 @@ export const data = [
       text: 'ExaminerB',
       tag: (size: string, color?: string) => <ExaminerB color={color} fontSize={size} />,
       ligature: 'examiner_2',
-      description: 'import { ExaminerB } from "@epo/epods-svg-icons/lib/Icons/ExaminerB"',
+      description: "import { ExaminerB } from '@epo/epods-svg-icons/lib/Icons/ExaminerB';",
     },
   },
   {
@@ -10106,7 +10099,7 @@ export const data = [
       text: 'ExaminerAFill',
       tag: (size: string, color?: string) => <ExaminerAFill color={color} fontSize={size} />,
       ligature: 'examiner_1_fill',
-      description: 'import { ExaminerAFill } from "@epo/epods-svg-icons/lib/Icons/ExaminerAFill"',
+      description: "import { ExaminerAFill } from '@epo/epods-svg-icons/lib/Icons/ExaminerAFill';",
     },
   },
   {
@@ -10115,7 +10108,7 @@ export const data = [
       text: 'ExaminerA',
       tag: (size: string, color?: string) => <ExaminerA color={color} fontSize={size} />,
       ligature: 'examiner_1',
-      description: 'import { ExaminerA } from "@epo/epods-svg-icons/lib/Icons/ExaminerA"',
+      description: "import { ExaminerA } from '@epo/epods-svg-icons/lib/Icons/ExaminerA';",
     },
   },
   {
@@ -10124,7 +10117,7 @@ export const data = [
       text: 'Examination',
       tag: (size: string, color?: string) => <Examination color={color} fontSize={size} />,
       ligature: 'examination',
-      description: 'import { Examination } from "@epo/epods-svg-icons/lib/Icons/Examination"',
+      description: "import { Examination } from '@epo/epods-svg-icons/lib/Icons/Examination';",
     },
   },
   {
@@ -10133,7 +10126,7 @@ export const data = [
       text: 'EventSeat',
       tag: (size: string, color?: string) => <EventSeat color={color} fontSize={size} />,
       ligature: 'event_seat',
-      description: 'import { EventSeat } from "@epo/epods-svg-icons/lib/Icons/EventSeat"',
+      description: "import { EventSeat } from '@epo/epods-svg-icons/lib/Icons/EventSeat';",
     },
   },
   {
@@ -10142,7 +10135,7 @@ export const data = [
       text: 'EventNote',
       tag: (size: string, color?: string) => <EventNote color={color} fontSize={size} />,
       ligature: 'event_note',
-      description: 'import { EventNote } from "@epo/epods-svg-icons/lib/Icons/EventNote"',
+      description: "import { EventNote } from '@epo/epods-svg-icons/lib/Icons/EventNote';",
     },
   },
   {
@@ -10151,7 +10144,7 @@ export const data = [
       text: 'EventDate',
       tag: (size: string, color?: string) => <EventDate color={color} fontSize={size} />,
       ligature: 'event_date',
-      description: 'import { EventDate } from "@epo/epods-svg-icons/lib/Icons/EventDate"',
+      description: "import { EventDate } from '@epo/epods-svg-icons/lib/Icons/EventDate';",
     },
   },
   {
@@ -10160,7 +10153,7 @@ export const data = [
       text: 'EventBusy',
       tag: (size: string, color?: string) => <EventBusy color={color} fontSize={size} />,
       ligature: 'event_busy',
-      description: 'import { EventBusy } from "@epo/epods-svg-icons/lib/Icons/EventBusy"',
+      description: "import { EventBusy } from '@epo/epods-svg-icons/lib/Icons/EventBusy';",
     },
   },
   {
@@ -10169,7 +10162,7 @@ export const data = [
       text: 'EventAvailable',
       tag: (size: string, color?: string) => <EventAvailable color={color} fontSize={size} />,
       ligature: 'event_available',
-      description: 'import { EventAvailable } from "@epo/epods-svg-icons/lib/Icons/EventAvailable"',
+      description: "import { EventAvailable } from '@epo/epods-svg-icons/lib/Icons/EventAvailable';",
     },
   },
   {
@@ -10178,7 +10171,7 @@ export const data = [
       text: 'Event',
       tag: (size: string, color?: string) => <Event color={color} fontSize={size} />,
       ligature: 'insert_invitation1',
-      description: 'import { Event } from "@epo/epods-svg-icons/lib/Icons/Event"',
+      description: "import { Event } from '@epo/epods-svg-icons/lib/Icons/Event';",
     },
   },
   {
@@ -10187,7 +10180,7 @@ export const data = [
       text: 'EvStation',
       tag: (size: string, color?: string) => <EvStation color={color} fontSize={size} />,
       ligature: 'ev_station',
-      description: 'import { EvStation } from "@epo/epods-svg-icons/lib/Icons/EvStation"',
+      description: "import { EvStation } from '@epo/epods-svg-icons/lib/Icons/EvStation';",
     },
   },
   {
@@ -10196,7 +10189,7 @@ export const data = [
       text: 'EuroSymbol',
       tag: (size: string, color?: string) => <EuroSymbol color={color} fontSize={size} />,
       ligature: 'euro_symbol',
-      description: 'import { EuroSymbol } from "@epo/epods-svg-icons/lib/Icons/EuroSymbol"',
+      description: "import { EuroSymbol } from '@epo/epods-svg-icons/lib/Icons/EuroSymbol';",
     },
   },
   {
@@ -10205,7 +10198,7 @@ export const data = [
       text: 'ErrorOutline',
       tag: (size: string, color?: string) => <ErrorOutline color={color} fontSize={size} />,
       ligature: 'error_outline',
-      description: 'import { ErrorOutline } from "@epo/epods-svg-icons/lib/Icons/ErrorOutline"',
+      description: "import { ErrorOutline } from '@epo/epods-svg-icons/lib/Icons/ErrorOutline';",
     },
   },
   {
@@ -10214,7 +10207,7 @@ export const data = [
       text: 'Error',
       tag: (size: string, color?: string) => <Error color={color} fontSize={size} />,
       ligature: 'error',
-      description: 'import { Error } from "@epo/epods-svg-icons/lib/Icons/Error"',
+      description: "import { Error } from '@epo/epods-svg-icons/lib/Icons/Error';",
     },
   },
   {
@@ -10223,7 +10216,7 @@ export const data = [
       text: 'Equalizer',
       tag: (size: string, color?: string) => <Equalizer color={color} fontSize={size} />,
       ligature: 'equalizer',
-      description: 'import { Equalizer } from "@epo/epods-svg-icons/lib/Icons/Equalizer"',
+      description: "import { Equalizer } from '@epo/epods-svg-icons/lib/Icons/Equalizer';",
     },
   },
   {
@@ -10232,7 +10225,7 @@ export const data = [
       text: 'EqualizeViewers',
       tag: (size: string, color?: string) => <EqualizeViewers color={color} fontSize={size} />,
       ligature: 'equalize_viewers',
-      description: 'import { EqualizeViewers } from "@epo/epods-svg-icons/lib/Icons/EqualizeViewers"',
+      description: "import { EqualizeViewers } from '@epo/epods-svg-icons/lib/Icons/EqualizeViewers';",
     },
   },
   {
@@ -10241,7 +10234,7 @@ export const data = [
       text: 'EpyqueLogo',
       tag: (size: string, color?: string) => <EpyqueLogo color={color} fontSize={size} />,
       ligature: 'EPyQUE_logo',
-      description: 'import { EpyqueLogo } from "@epo/epods-svg-icons/lib/Icons/EpyqueLogo"',
+      description: "import { EpyqueLogo } from '@epo/epods-svg-icons/lib/Icons/EpyqueLogo';",
     },
   },
   {
@@ -10250,7 +10243,7 @@ export const data = [
       text: 'Epyque',
       tag: (size: string, color?: string) => <Epyque color={color} fontSize={size} />,
       ligature: 'EPyQUE_logo',
-      description: 'import { Epyque } from "@epo/epods-svg-icons/lib/Icons/Epyque"',
+      description: "import { Epyque } from '@epo/epods-svg-icons/lib/Icons/Epyque';",
     },
   },
   {
@@ -10259,7 +10252,7 @@ export const data = [
       text: 'EpoDossierOutline',
       tag: (size: string, color?: string) => <EpoDossierOutline color={color} fontSize={size} />,
       ligature: 'epo_dossier_outline',
-      description: 'import { EpoDossierOutline } from "@epo/epods-svg-icons/lib/Icons/EpoDossierOutline"',
+      description: "import { EpoDossierOutline } from '@epo/epods-svg-icons/lib/Icons/EpoDossierOutline';",
     },
   },
   {
@@ -10268,7 +10261,7 @@ export const data = [
       text: 'EpoDossier',
       tag: (size: string, color?: string) => <EpoDossier color={color} fontSize={size} />,
       ligature: 'epo_dossier',
-      description: 'import { EpoDossier } from "@epo/epods-svg-icons/lib/Icons/EpoDossier"',
+      description: "import { EpoDossier } from '@epo/epods-svg-icons/lib/Icons/EpoDossier';",
     },
   },
   {
@@ -10277,7 +10270,7 @@ export const data = [
       text: 'EnhancedEncryption',
       tag: (size: string, color?: string) => <EnhancedEncryption color={color} fontSize={size} />,
       ligature: 'enhanced_encryption',
-      description: 'import { EnhancedEncryption } from "@epo/epods-svg-icons/lib/Icons/EnhancedEncryption"',
+      description: "import { EnhancedEncryption } from '@epo/epods-svg-icons/lib/Icons/EnhancedEncryption';",
     },
   },
   {
@@ -10286,7 +10279,7 @@ export const data = [
       text: 'EnglishLanguage',
       tag: (size: string, color?: string) => <EnglishLanguage color={color} fontSize={size} />,
       ligature: 'english_language',
-      description: 'import { EnglishLanguage } from "@epo/epods-svg-icons/lib/Icons/EnglishLanguage"',
+      description: "import { EnglishLanguage } from '@epo/epods-svg-icons/lib/Icons/EnglishLanguage';",
     },
   },
   {
@@ -10295,7 +10288,7 @@ export const data = [
       text: 'EmoticonSickOutline',
       tag: (size: string, color?: string) => <EmoticonSickOutline color={color} fontSize={size} />,
       ligature: 'emoticon_sick_outline',
-      description: 'import { EmoticonSickOutline } from "@epo/epods-svg-icons/lib/Icons/EmoticonSickOutline"',
+      description: "import { EmoticonSickOutline } from '@epo/epods-svg-icons/lib/Icons/EmoticonSickOutline';",
     },
   },
   {
@@ -10304,7 +10297,7 @@ export const data = [
       text: 'EmoticonSick',
       tag: (size: string, color?: string) => <EmoticonSick color={color} fontSize={size} />,
       ligature: 'emoticon_sick',
-      description: 'import { EmoticonSick } from "@epo/epods-svg-icons/lib/Icons/EmoticonSick"',
+      description: "import { EmoticonSick } from '@epo/epods-svg-icons/lib/Icons/EmoticonSick';",
     },
   },
   {
@@ -10314,7 +10307,7 @@ export const data = [
       tag: (size: string, color?: string) => <EmailUnsuccessfulSubmission color={color} fontSize={size} />,
       ligature: 'email_unsuccessful_submission',
       description:
-        'import { EmailUnsuccessfulSubmission } from "@epo/epods-svg-icons/lib/Icons/EmailUnsuccessfulSubmission"',
+        "import { EmailUnsuccessfulSubmission } from '@epo/epods-svg-icons/lib/Icons/EmailUnsuccessfulSubmission';",
     },
   },
   {
@@ -10323,7 +10316,7 @@ export const data = [
       text: 'EmailSystemUnavailable',
       tag: (size: string, color?: string) => <EmailSystemUnavailable color={color} fontSize={size} />,
       ligature: 'email_system_unavailable',
-      description: 'import { EmailSystemUnavailable } from "@epo/epods-svg-icons/lib/Icons/EmailSystemUnavailable"',
+      description: "import { EmailSystemUnavailable } from '@epo/epods-svg-icons/lib/Icons/EmailSystemUnavailable';",
     },
   },
   {
@@ -10333,7 +10326,7 @@ export const data = [
       tag: (size: string, color?: string) => <EmailSuccessfulSubmission color={color} fontSize={size} />,
       ligature: 'email_successful_submission',
       description:
-        'import { EmailSuccessfulSubmission } from "@epo/epods-svg-icons/lib/Icons/EmailSuccessfulSubmission"',
+        "import { EmailSuccessfulSubmission } from '@epo/epods-svg-icons/lib/Icons/EmailSuccessfulSubmission';",
     },
   },
   {
@@ -10342,7 +10335,7 @@ export const data = [
       text: 'EmailNewsletterA',
       tag: (size: string, color?: string) => <EmailNewsletterA color={color} fontSize={size} />,
       ligature: 'email_newsletter1',
-      description: 'import { EmailNewsletterA } from "@epo/epods-svg-icons/lib/Icons/EmailNewsletterA"',
+      description: "import { EmailNewsletterA } from '@epo/epods-svg-icons/lib/Icons/EmailNewsletterA';",
     },
   },
   {
@@ -10351,7 +10344,7 @@ export const data = [
       text: 'EmailNewsletter',
       tag: (size: string, color?: string) => <EmailNewsletter color={color} fontSize={size} />,
       ligature: 'email_newsletter',
-      description: 'import { EmailNewsletter } from "@epo/epods-svg-icons/lib/Icons/EmailNewsletter"',
+      description: "import { EmailNewsletter } from '@epo/epods-svg-icons/lib/Icons/EmailNewsletter';",
     },
   },
   {
@@ -10360,7 +10353,7 @@ export const data = [
       text: 'EmailNewUpdateAvailable',
       tag: (size: string, color?: string) => <EmailNewUpdateAvailable color={color} fontSize={size} />,
       ligature: 'email_new_update_available',
-      description: 'import { EmailNewUpdateAvailable } from "@epo/epods-svg-icons/lib/Icons/EmailNewUpdateAvailable"',
+      description: "import { EmailNewUpdateAvailable } from '@epo/epods-svg-icons/lib/Icons/EmailNewUpdateAvailable';",
     },
   },
   {
@@ -10369,7 +10362,7 @@ export const data = [
       text: 'EmailInfoFill',
       tag: (size: string, color?: string) => <EmailInfoFill color={color} fontSize={size} />,
       ligature: 'email_info_fill',
-      description: 'import { EmailInfoFill } from "@epo/epods-svg-icons/lib/Icons/EmailInfoFill"',
+      description: "import { EmailInfoFill } from '@epo/epods-svg-icons/lib/Icons/EmailInfoFill';",
     },
   },
   {
@@ -10378,7 +10371,7 @@ export const data = [
       text: 'EmailInfo',
       tag: (size: string, color?: string) => <EmailInfo color={color} fontSize={size} />,
       ligature: 'email_info',
-      description: 'import { EmailInfo } from "@epo/epods-svg-icons/lib/Icons/EmailInfo"',
+      description: "import { EmailInfo } from '@epo/epods-svg-icons/lib/Icons/EmailInfo';",
     },
   },
   {
@@ -10388,7 +10381,7 @@ export const data = [
       tag: (size: string, color?: string) => <EmailConfigurationOutline color={color} fontSize={size} />,
       ligature: 'email_configuration_outline',
       description:
-        'import { EmailConfigurationOutline } from "@epo/epods-svg-icons/lib/Icons/EmailConfigurationOutline"',
+        "import { EmailConfigurationOutline } from '@epo/epods-svg-icons/lib/Icons/EmailConfigurationOutline';",
     },
   },
   {
@@ -10397,7 +10390,7 @@ export const data = [
       text: 'EmailConfiguration',
       tag: (size: string, color?: string) => <EmailConfiguration color={color} fontSize={size} />,
       ligature: 'email_configuration',
-      description: 'import { EmailConfiguration } from "@epo/epods-svg-icons/lib/Icons/EmailConfiguration"',
+      description: "import { EmailConfiguration } from '@epo/epods-svg-icons/lib/Icons/EmailConfiguration';",
     },
   },
   {
@@ -10406,7 +10399,7 @@ export const data = [
       text: 'Email',
       tag: (size: string, color?: string) => <Email color={color} fontSize={size} />,
       ligature: 'markunread',
-      description: 'import { Email } from "@epo/epods-svg-icons/lib/Icons/Email"',
+      description: "import { Email } from '@epo/epods-svg-icons/lib/Icons/Email';",
     },
   },
   {
@@ -10415,7 +10408,7 @@ export const data = [
       text: 'Elderly',
       tag: (size: string, color?: string) => <Elderly color={color} fontSize={size} />,
       ligature: 'elderly',
-      description: 'import { Elderly } from "@epo/epods-svg-icons/lib/Icons/Elderly"',
+      description: "import { Elderly } from '@epo/epods-svg-icons/lib/Icons/Elderly';",
     },
   },
   {
@@ -10424,7 +10417,7 @@ export const data = [
       text: 'Eject',
       tag: (size: string, color?: string) => <Eject color={color} fontSize={size} />,
       ligature: 'eject',
-      description: 'import { Eject } from "@epo/epods-svg-icons/lib/Icons/Eject"',
+      description: "import { Eject } from '@epo/epods-svg-icons/lib/Icons/Eject';",
     },
   },
   {
@@ -10433,7 +10426,7 @@ export const data = [
       text: 'EditorLibrary',
       tag: (size: string, color?: string) => <EditorLibrary color={color} fontSize={size} />,
       ligature: 'editor_library',
-      description: 'import { EditorLibrary } from "@epo/epods-svg-icons/lib/Icons/EditorLibrary"',
+      description: "import { EditorLibrary } from '@epo/epods-svg-icons/lib/Icons/EditorLibrary';",
     },
   },
   {
@@ -10442,7 +10435,7 @@ export const data = [
       text: 'EditLocation',
       tag: (size: string, color?: string) => <EditLocation color={color} fontSize={size} />,
       ligature: 'edit_location',
-      description: 'import { EditLocation } from "@epo/epods-svg-icons/lib/Icons/EditLocation"',
+      description: "import { EditLocation } from '@epo/epods-svg-icons/lib/Icons/EditLocation';",
     },
   },
   {
@@ -10451,7 +10444,7 @@ export const data = [
       text: 'Edit',
       tag: (size: string, color?: string) => <Edit color={color} fontSize={size} />,
       ligature: 'mode_edit',
-      description: 'import { Edit } from "@epo/epods-svg-icons/lib/Icons/Edit"',
+      description: "import { Edit } from '@epo/epods-svg-icons/lib/Icons/Edit';",
     },
   },
   {
@@ -10460,7 +10453,7 @@ export const data = [
       text: 'Ecp',
       tag: (size: string, color?: string) => <Ecp color={color} fontSize={size} />,
       ligature: 'ecp',
-      description: 'import { Ecp } from "@epo/epods-svg-icons/lib/Icons/Ecp"',
+      description: "import { Ecp } from '@epo/epods-svg-icons/lib/Icons/Ecp';",
     },
   },
   {
@@ -10469,7 +10462,7 @@ export const data = [
       text: 'Dvr',
       tag: (size: string, color?: string) => <Dvr color={color} fontSize={size} />,
       ligature: 'dvr',
-      description: 'import { Dvr } from "@epo/epods-svg-icons/lib/Icons/Dvr"',
+      description: "import { Dvr } from '@epo/epods-svg-icons/lib/Icons/Dvr';",
     },
   },
   {
@@ -10478,7 +10471,7 @@ export const data = [
       text: 'DriveEta',
       tag: (size: string, color?: string) => <DriveEta color={color} fontSize={size} />,
       ligature: 'time_to_leave',
-      description: 'import { DriveEta } from "@epo/epods-svg-icons/lib/Icons/DriveEta"',
+      description: "import { DriveEta } from '@epo/epods-svg-icons/lib/Icons/DriveEta';",
     },
   },
   {
@@ -10487,7 +10480,7 @@ export const data = [
       text: 'DrawersOutline',
       tag: (size: string, color?: string) => <DrawersOutline color={color} fontSize={size} />,
       ligature: 'drawers_outline',
-      description: 'import { DrawersOutline } from "@epo/epods-svg-icons/lib/Icons/DrawersOutline"',
+      description: "import { DrawersOutline } from '@epo/epods-svg-icons/lib/Icons/DrawersOutline';",
     },
   },
   {
@@ -10496,7 +10489,7 @@ export const data = [
       text: 'DragIndicator',
       tag: (size: string, color?: string) => <DragIndicator color={color} fontSize={size} />,
       ligature: 'drag_indicator',
-      description: 'import { DragIndicator } from "@epo/epods-svg-icons/lib/Icons/DragIndicator"',
+      description: "import { DragIndicator } from '@epo/epods-svg-icons/lib/Icons/DragIndicator';",
     },
   },
   {
@@ -10505,7 +10498,7 @@ export const data = [
       text: 'DragHandle',
       tag: (size: string, color?: string) => <DragHandle color={color} fontSize={size} />,
       ligature: 'drag_handle',
-      description: 'import { DragHandle } from "@epo/epods-svg-icons/lib/Icons/DragHandle"',
+      description: "import { DragHandle } from '@epo/epods-svg-icons/lib/Icons/DragHandle';",
     },
   },
   {
@@ -10514,7 +10507,7 @@ export const data = [
       text: 'Drafts',
       tag: (size: string, color?: string) => <Drafts color={color} fontSize={size} />,
       ligature: 'drafts',
-      description: 'import { Drafts } from "@epo/epods-svg-icons/lib/Icons/Drafts"',
+      description: "import { Drafts } from '@epo/epods-svg-icons/lib/Icons/Drafts';",
     },
   },
   {
@@ -10523,7 +10516,7 @@ export const data = [
       text: 'DrafterToolLogo',
       tag: (size: string, color?: string) => <DrafterToolLogo color={color} fontSize={size} />,
       ligature: 'drafter_tool_logo',
-      description: 'import { DrafterToolLogo } from "@epo/epods-svg-icons/lib/Icons/DrafterToolLogo"',
+      description: "import { DrafterToolLogo } from '@epo/epods-svg-icons/lib/Icons/DrafterToolLogo';",
     },
   },
   {
@@ -10532,7 +10525,7 @@ export const data = [
       text: 'DrafterTool',
       tag: (size: string, color?: string) => <DrafterTool color={color} fontSize={size} />,
       ligature: 'drafter_tool_logo',
-      description: 'import { DrafterTool } from "@epo/epods-svg-icons/lib/Icons/DrafterTool"',
+      description: "import { DrafterTool } from '@epo/epods-svg-icons/lib/Icons/DrafterTool';",
     },
   },
   {
@@ -10541,7 +10534,7 @@ export const data = [
       text: 'DotView',
       tag: (size: string, color?: string) => <DotView color={color} fontSize={size} />,
       ligature: 'dot_view',
-      description: 'import { DotView } from "@epo/epods-svg-icons/lib/Icons/DotView"',
+      description: "import { DotView } from '@epo/epods-svg-icons/lib/Icons/DotView';",
     },
   },
   {
@@ -10550,7 +10543,7 @@ export const data = [
       text: 'DossierPortfolioLogo',
       tag: (size: string, color?: string) => <DossierPortfolioLogo color={color} fontSize={size} />,
       ligature: 'dossier_portfolio_logo',
-      description: 'import { DossierPortfolioLogo } from "@epo/epods-svg-icons/lib/Icons/DossierPortfolioLogo"',
+      description: "import { DossierPortfolioLogo } from '@epo/epods-svg-icons/lib/Icons/DossierPortfolioLogo';",
     },
   },
   {
@@ -10559,7 +10552,7 @@ export const data = [
       text: 'DossierPortfolio',
       tag: (size: string, color?: string) => <DossierPortfolio color={color} fontSize={size} />,
       ligature: 'dossier_portfolio_logo',
-      description: 'import { DossierPortfolio } from "@epo/epods-svg-icons/lib/Icons/DossierPortfolio"',
+      description: "import { DossierPortfolio } from '@epo/epods-svg-icons/lib/Icons/DossierPortfolio';",
     },
   },
   {
@@ -10568,7 +10561,7 @@ export const data = [
       text: 'DossierPhaseChange',
       tag: (size: string, color?: string) => <DossierPhaseChange color={color} fontSize={size} />,
       ligature: 'dossier_phase_change',
-      description: 'import { DossierPhaseChange } from "@epo/epods-svg-icons/lib/Icons/DossierPhaseChange"',
+      description: "import { DossierPhaseChange } from '@epo/epods-svg-icons/lib/Icons/DossierPhaseChange';",
     },
   },
   {
@@ -10577,7 +10570,7 @@ export const data = [
       text: 'DossierHistory',
       tag: (size: string, color?: string) => <DossierHistory color={color} fontSize={size} />,
       ligature: 'dossier_history',
-      description: 'import { DossierHistory } from "@epo/epods-svg-icons/lib/Icons/DossierHistory"',
+      description: "import { DossierHistory } from '@epo/epods-svg-icons/lib/Icons/DossierHistory';",
     },
   },
   {
@@ -10586,7 +10579,7 @@ export const data = [
       text: 'DonutSmallOutline',
       tag: (size: string, color?: string) => <DonutSmallOutline color={color} fontSize={size} />,
       ligature: 'donut_small_outline',
-      description: 'import { DonutSmallOutline } from "@epo/epods-svg-icons/lib/Icons/DonutSmallOutline"',
+      description: "import { DonutSmallOutline } from '@epo/epods-svg-icons/lib/Icons/DonutSmallOutline';",
     },
   },
   {
@@ -10595,7 +10588,7 @@ export const data = [
       text: 'DonutSmall',
       tag: (size: string, color?: string) => <DonutSmall color={color} fontSize={size} />,
       ligature: 'donut_small',
-      description: 'import { DonutSmall } from "@epo/epods-svg-icons/lib/Icons/DonutSmall"',
+      description: "import { DonutSmall } from '@epo/epods-svg-icons/lib/Icons/DonutSmall';",
     },
   },
   {
@@ -10604,7 +10597,7 @@ export const data = [
       text: 'DonutLarge',
       tag: (size: string, color?: string) => <DonutLarge color={color} fontSize={size} />,
       ligature: 'donut_large',
-      description: 'import { DonutLarge } from "@epo/epods-svg-icons/lib/Icons/DonutLarge"',
+      description: "import { DonutLarge } from '@epo/epods-svg-icons/lib/Icons/DonutLarge';",
     },
   },
   {
@@ -10613,7 +10606,7 @@ export const data = [
       text: 'DoneAll',
       tag: (size: string, color?: string) => <DoneAll color={color} fontSize={size} />,
       ligature: 'done_all',
-      description: 'import { DoneAll } from "@epo/epods-svg-icons/lib/Icons/DoneAll"',
+      description: "import { DoneAll } from '@epo/epods-svg-icons/lib/Icons/DoneAll';",
     },
   },
   {
@@ -10622,7 +10615,7 @@ export const data = [
       text: 'Done',
       tag: (size: string, color?: string) => <Done color={color} fontSize={size} />,
       ligature: 'done',
-      description: 'import { Done } from "@epo/epods-svg-icons/lib/Icons/Done"',
+      description: "import { Done } from '@epo/epods-svg-icons/lib/Icons/Done';",
     },
   },
   {
@@ -10631,7 +10624,7 @@ export const data = [
       text: 'Domain',
       tag: (size: string, color?: string) => <Domain color={color} fontSize={size} />,
       ligature: 'domain',
-      description: 'import { Domain } from "@epo/epods-svg-icons/lib/Icons/Domain"',
+      description: "import { Domain } from '@epo/epods-svg-icons/lib/Icons/Domain';",
     },
   },
   {
@@ -10640,7 +10633,7 @@ export const data = [
       text: 'DocxDoc',
       tag: (size: string, color?: string) => <DocxDoc color={color} fontSize={size} />,
       ligature: 'docx_doc',
-      description: 'import { DocxDoc } from "@epo/epods-svg-icons/lib/Icons/DocxDoc"',
+      description: "import { DocxDoc } from '@epo/epods-svg-icons/lib/Icons/DocxDoc';",
     },
   },
   {
@@ -10649,7 +10642,7 @@ export const data = [
       text: 'DocumentScannOutline',
       tag: (size: string, color?: string) => <DocumentScannOutline color={color} fontSize={size} />,
       ligature: 'document_scann_outline, ocr_outline',
-      description: 'import { DocumentScannOutline } from "@epo/epods-svg-icons/lib/Icons/DocumentScannOutline"',
+      description: "import { DocumentScannOutline } from '@epo/epods-svg-icons/lib/Icons/DocumentScannOutline';",
     },
   },
   {
@@ -10658,7 +10651,7 @@ export const data = [
       text: 'DocumentScann',
       tag: (size: string, color?: string) => <DocumentScann color={color} fontSize={size} />,
       ligature: 'document_scann, ocr',
-      description: 'import { DocumentScann } from "@epo/epods-svg-icons/lib/Icons/DocumentScann"',
+      description: "import { DocumentScann } from '@epo/epods-svg-icons/lib/Icons/DocumentScann';",
     },
   },
   {
@@ -10667,7 +10660,7 @@ export const data = [
       text: 'DockRight',
       tag: (size: string, color?: string) => <DockRight color={color} fontSize={size} />,
       ligature: 'dock_right',
-      description: 'import { DockRight } from "@epo/epods-svg-icons/lib/Icons/DockRight"',
+      description: "import { DockRight } from '@epo/epods-svg-icons/lib/Icons/DockRight';",
     },
   },
   {
@@ -10676,7 +10669,7 @@ export const data = [
       text: 'Dock',
       tag: (size: string, color?: string) => <Dock color={color} fontSize={size} />,
       ligature: 'dock',
-      description: 'import { Dock } from "@epo/epods-svg-icons/lib/Icons/Dock"',
+      description: "import { Dock } from '@epo/epods-svg-icons/lib/Icons/Dock';",
     },
   },
   {
@@ -10685,7 +10678,7 @@ export const data = [
       text: 'DocSettings',
       tag: (size: string, color?: string) => <DocSettings color={color} fontSize={size} />,
       ligature: 'doc_settings',
-      description: 'import { DocSettings } from "@epo/epods-svg-icons/lib/Icons/DocSettings"',
+      description: "import { DocSettings } from '@epo/epods-svg-icons/lib/Icons/DocSettings';",
     },
   },
   {
@@ -10694,7 +10687,7 @@ export const data = [
       text: 'DocGroup',
       tag: (size: string, color?: string) => <DocGroup color={color} fontSize={size} />,
       ligature: 'doc_group',
-      description: 'import { DocGroup } from "@epo/epods-svg-icons/lib/Icons/DocGroup"',
+      description: "import { DocGroup } from '@epo/epods-svg-icons/lib/Icons/DocGroup';",
     },
   },
   {
@@ -10703,7 +10696,7 @@ export const data = [
       text: 'DoNotDisturbOn',
       tag: (size: string, color?: string) => <DoNotDisturbOn color={color} fontSize={size} />,
       ligature: 'remove_circle',
-      description: 'import { DoNotDisturbOn } from "@epo/epods-svg-icons/lib/Icons/DoNotDisturbOn"',
+      description: "import { DoNotDisturbOn } from '@epo/epods-svg-icons/lib/Icons/DoNotDisturbOn';",
     },
   },
   {
@@ -10712,7 +10705,7 @@ export const data = [
       text: 'DoNotDisturbOff',
       tag: (size: string, color?: string) => <DoNotDisturbOff color={color} fontSize={size} />,
       ligature: 'do_not_disturb_off',
-      description: 'import { DoNotDisturbOff } from "@epo/epods-svg-icons/lib/Icons/DoNotDisturbOff"',
+      description: "import { DoNotDisturbOff } from '@epo/epods-svg-icons/lib/Icons/DoNotDisturbOff';",
     },
   },
   {
@@ -10721,7 +10714,7 @@ export const data = [
       text: 'DoNotDisturbAlt',
       tag: (size: string, color?: string) => <DoNotDisturbAlt color={color} fontSize={size} />,
       ligature: 'do_not_disturb_alt',
-      description: 'import { DoNotDisturbAlt } from "@epo/epods-svg-icons/lib/Icons/DoNotDisturbAlt"',
+      description: "import { DoNotDisturbAlt } from '@epo/epods-svg-icons/lib/Icons/DoNotDisturbAlt';",
     },
   },
   {
@@ -10730,7 +10723,7 @@ export const data = [
       text: 'DoNotDisturb',
       tag: (size: string, color?: string) => <DoNotDisturb color={color} fontSize={size} />,
       ligature: 'not_interested',
-      description: 'import { DoNotDisturb } from "@epo/epods-svg-icons/lib/Icons/DoNotDisturb"',
+      description: "import { DoNotDisturb } from '@epo/epods-svg-icons/lib/Icons/DoNotDisturb';",
     },
   },
   {
@@ -10739,7 +10732,7 @@ export const data = [
       text: 'Dns',
       tag: (size: string, color?: string) => <Dns color={color} fontSize={size} />,
       ligature: 'dns',
-      description: 'import { Dns } from "@epo/epods-svg-icons/lib/Icons/Dns"',
+      description: "import { Dns } from '@epo/epods-svg-icons/lib/Icons/Dns';",
     },
   },
   {
@@ -10748,7 +10741,7 @@ export const data = [
       text: 'Dna',
       tag: (size: string, color?: string) => <Dna color={color} fontSize={size} />,
       ligature: 'dna',
-      description: 'import { Dna } from "@epo/epods-svg-icons/lib/Icons/Dna"',
+      description: "import { Dna } from '@epo/epods-svg-icons/lib/Icons/Dna';",
     },
   },
   {
@@ -10757,7 +10750,7 @@ export const data = [
       text: 'DivisionTeamUser',
       tag: (size: string, color?: string) => <DivisionTeamUser color={color} fontSize={size} />,
       ligature: 'division_team_user',
-      description: 'import { DivisionTeamUser } from "@epo/epods-svg-icons/lib/Icons/DivisionTeamUser"',
+      description: "import { DivisionTeamUser } from '@epo/epods-svg-icons/lib/Icons/DivisionTeamUser';",
     },
   },
   {
@@ -10766,7 +10759,7 @@ export const data = [
       text: 'DivisionTeamNotUser',
       tag: (size: string, color?: string) => <DivisionTeamNotUser color={color} fontSize={size} />,
       ligature: 'division_team_not_user',
-      description: 'import { DivisionTeamNotUser } from "@epo/epods-svg-icons/lib/Icons/DivisionTeamNotUser"',
+      description: "import { DivisionTeamNotUser } from '@epo/epods-svg-icons/lib/Icons/DivisionTeamNotUser';",
     },
   },
   {
@@ -10775,7 +10768,7 @@ export const data = [
       text: 'DiscFull',
       tag: (size: string, color?: string) => <DiscFull color={color} fontSize={size} />,
       ligature: 'disc_full',
-      description: 'import { DiscFull } from "@epo/epods-svg-icons/lib/Icons/DiscFull"',
+      description: "import { DiscFull } from '@epo/epods-svg-icons/lib/Icons/DiscFull';",
     },
   },
   {
@@ -10784,7 +10777,7 @@ export const data = [
       text: 'DirectorFill',
       tag: (size: string, color?: string) => <DirectorFill color={color} fontSize={size} />,
       ligature: 'director_fill',
-      description: 'import { DirectorFill } from "@epo/epods-svg-icons/lib/Icons/DirectorFill"',
+      description: "import { DirectorFill } from '@epo/epods-svg-icons/lib/Icons/DirectorFill';",
     },
   },
   {
@@ -10793,7 +10786,7 @@ export const data = [
       text: 'Director',
       tag: (size: string, color?: string) => <Director color={color} fontSize={size} />,
       ligature: 'director',
-      description: 'import { Director } from "@epo/epods-svg-icons/lib/Icons/Director"',
+      description: "import { Director } from '@epo/epods-svg-icons/lib/Icons/Director';",
     },
   },
   {
@@ -10802,7 +10795,7 @@ export const data = [
       text: 'DirectionsWalk',
       tag: (size: string, color?: string) => <DirectionsWalk color={color} fontSize={size} />,
       ligature: 'directions_walk',
-      description: 'import { DirectionsWalk } from "@epo/epods-svg-icons/lib/Icons/DirectionsWalk"',
+      description: "import { DirectionsWalk } from '@epo/epods-svg-icons/lib/Icons/DirectionsWalk';",
     },
   },
   {
@@ -10811,7 +10804,7 @@ export const data = [
       text: 'DirectionsTransit',
       tag: (size: string, color?: string) => <DirectionsTransit color={color} fontSize={size} />,
       ligature: 'directions_transit',
-      description: 'import { DirectionsTransit } from "@epo/epods-svg-icons/lib/Icons/DirectionsTransit"',
+      description: "import { DirectionsTransit } from '@epo/epods-svg-icons/lib/Icons/DirectionsTransit';",
     },
   },
   {
@@ -10820,7 +10813,7 @@ export const data = [
       text: 'DirectionsSubway',
       tag: (size: string, color?: string) => <DirectionsSubway color={color} fontSize={size} />,
       ligature: 'directions_transit',
-      description: 'import { DirectionsSubway } from "@epo/epods-svg-icons/lib/Icons/DirectionsSubway"',
+      description: "import { DirectionsSubway } from '@epo/epods-svg-icons/lib/Icons/DirectionsSubway';",
     },
   },
   {
@@ -10829,7 +10822,7 @@ export const data = [
       text: 'DirectionsRun',
       tag: (size: string, color?: string) => <DirectionsRun color={color} fontSize={size} />,
       ligature: 'directions_run',
-      description: 'import { DirectionsRun } from "@epo/epods-svg-icons/lib/Icons/DirectionsRun"',
+      description: "import { DirectionsRun } from '@epo/epods-svg-icons/lib/Icons/DirectionsRun';",
     },
   },
   {
@@ -10838,7 +10831,7 @@ export const data = [
       text: 'DirectionsRailway',
       tag: (size: string, color?: string) => <DirectionsRailway color={color} fontSize={size} />,
       ligature: 'directions_railway',
-      description: 'import { DirectionsRailway } from "@epo/epods-svg-icons/lib/Icons/DirectionsRailway"',
+      description: "import { DirectionsRailway } from '@epo/epods-svg-icons/lib/Icons/DirectionsRailway';",
     },
   },
   {
@@ -10847,7 +10840,7 @@ export const data = [
       text: 'DirectionsCar',
       tag: (size: string, color?: string) => <DirectionsCar color={color} fontSize={size} />,
       ligature: 'directions_car',
-      description: 'import { DirectionsCar } from "@epo/epods-svg-icons/lib/Icons/DirectionsCar"',
+      description: "import { DirectionsCar } from '@epo/epods-svg-icons/lib/Icons/DirectionsCar';",
     },
   },
   {
@@ -10856,7 +10849,7 @@ export const data = [
       text: 'DirectionsBus',
       tag: (size: string, color?: string) => <DirectionsBus color={color} fontSize={size} />,
       ligature: 'directions_bus',
-      description: 'import { DirectionsBus } from "@epo/epods-svg-icons/lib/Icons/DirectionsBus"',
+      description: "import { DirectionsBus } from '@epo/epods-svg-icons/lib/Icons/DirectionsBus';",
     },
   },
   {
@@ -10865,7 +10858,7 @@ export const data = [
       text: 'DirectionsBoat',
       tag: (size: string, color?: string) => <DirectionsBoat color={color} fontSize={size} />,
       ligature: 'directions_boat',
-      description: 'import { DirectionsBoat } from "@epo/epods-svg-icons/lib/Icons/DirectionsBoat"',
+      description: "import { DirectionsBoat } from '@epo/epods-svg-icons/lib/Icons/DirectionsBoat';",
     },
   },
   {
@@ -10874,7 +10867,7 @@ export const data = [
       text: 'DirectionsBike',
       tag: (size: string, color?: string) => <DirectionsBike color={color} fontSize={size} />,
       ligature: 'directions_bike',
-      description: 'import { DirectionsBike } from "@epo/epods-svg-icons/lib/Icons/DirectionsBike"',
+      description: "import { DirectionsBike } from '@epo/epods-svg-icons/lib/Icons/DirectionsBike';",
     },
   },
   {
@@ -10883,7 +10876,7 @@ export const data = [
       text: 'Directions',
       tag: (size: string, color?: string) => <Directions color={color} fontSize={size} />,
       ligature: 'directions',
-      description: 'import { Directions } from "@epo/epods-svg-icons/lib/Icons/Directions"',
+      description: "import { Directions } from '@epo/epods-svg-icons/lib/Icons/Directions';",
     },
   },
   {
@@ -10892,7 +10885,7 @@ export const data = [
       text: 'Dialpad',
       tag: (size: string, color?: string) => <Dialpad color={color} fontSize={size} />,
       ligature: 'dialpad',
-      description: 'import { Dialpad } from "@epo/epods-svg-icons/lib/Icons/Dialpad"',
+      description: "import { Dialpad } from '@epo/epods-svg-icons/lib/Icons/Dialpad';",
     },
   },
   {
@@ -10901,7 +10894,7 @@ export const data = [
       text: 'DialerSip',
       tag: (size: string, color?: string) => <DialerSip color={color} fontSize={size} />,
       ligature: 'dialer_sip',
-      description: 'import { DialerSip } from "@epo/epods-svg-icons/lib/Icons/DialerSip"',
+      description: "import { DialerSip } from '@epo/epods-svg-icons/lib/Icons/DialerSip';",
     },
   },
   {
@@ -10910,7 +10903,7 @@ export const data = [
       text: 'DfrLogo',
       tag: (size: string, color?: string) => <DfrLogo color={color} fontSize={size} />,
       ligature: 'dfr',
-      description: 'import { DfrLogo } from "@epo/epods-svg-icons/lib/Icons/DfrLogo"',
+      description: "import { DfrLogo } from '@epo/epods-svg-icons/lib/Icons/DfrLogo';",
     },
   },
   {
@@ -10919,7 +10912,7 @@ export const data = [
       text: 'Dfr',
       tag: (size: string, color?: string) => <Dfr color={color} fontSize={size} />,
       ligature: 'dfr',
-      description: 'import { Dfr } from "@epo/epods-svg-icons/lib/Icons/Dfr"',
+      description: "import { Dfr } from '@epo/epods-svg-icons/lib/Icons/Dfr';",
     },
   },
   {
@@ -10928,7 +10921,7 @@ export const data = [
       text: 'DevicesOther',
       tag: (size: string, color?: string) => <DevicesOther color={color} fontSize={size} />,
       ligature: 'devices_other',
-      description: 'import { DevicesOther } from "@epo/epods-svg-icons/lib/Icons/DevicesOther"',
+      description: "import { DevicesOther } from '@epo/epods-svg-icons/lib/Icons/DevicesOther';",
     },
   },
   {
@@ -10937,7 +10930,7 @@ export const data = [
       text: 'Devices',
       tag: (size: string, color?: string) => <Devices color={color} fontSize={size} />,
       ligature: 'phonelink',
-      description: 'import { Devices } from "@epo/epods-svg-icons/lib/Icons/Devices"',
+      description: "import { Devices } from '@epo/epods-svg-icons/lib/Icons/Devices';",
     },
   },
   {
@@ -10946,7 +10939,7 @@ export const data = [
       text: 'DeviceHub',
       tag: (size: string, color?: string) => <DeviceHub color={color} fontSize={size} />,
       ligature: 'device_hub',
-      description: 'import { DeviceHub } from "@epo/epods-svg-icons/lib/Icons/DeviceHub"',
+      description: "import { DeviceHub } from '@epo/epods-svg-icons/lib/Icons/DeviceHub';",
     },
   },
   {
@@ -10955,7 +10948,7 @@ export const data = [
       text: 'DeveloperMode',
       tag: (size: string, color?: string) => <DeveloperMode color={color} fontSize={size} />,
       ligature: 'developer_mode',
-      description: 'import { DeveloperMode } from "@epo/epods-svg-icons/lib/Icons/DeveloperMode"',
+      description: "import { DeveloperMode } from '@epo/epods-svg-icons/lib/Icons/DeveloperMode';",
     },
   },
   {
@@ -10964,7 +10957,7 @@ export const data = [
       text: 'DeveloperBoard',
       tag: (size: string, color?: string) => <DeveloperBoard color={color} fontSize={size} />,
       ligature: 'developer_board',
-      description: 'import { DeveloperBoard } from "@epo/epods-svg-icons/lib/Icons/DeveloperBoard"',
+      description: "import { DeveloperBoard } from '@epo/epods-svg-icons/lib/Icons/DeveloperBoard';",
     },
   },
   {
@@ -10973,7 +10966,7 @@ export const data = [
       text: 'DeutschLanguage',
       tag: (size: string, color?: string) => <DeutschLanguage color={color} fontSize={size} />,
       ligature: 'deutsch_language',
-      description: 'import { DeutschLanguage } from "@epo/epods-svg-icons/lib/Icons/DeutschLanguage"',
+      description: "import { DeutschLanguage } from '@epo/epods-svg-icons/lib/Icons/DeutschLanguage';",
     },
   },
   {
@@ -10982,7 +10975,7 @@ export const data = [
       text: 'Details',
       tag: (size: string, color?: string) => <Details color={color} fontSize={size} />,
       ligature: 'details',
-      description: 'import { Details } from "@epo/epods-svg-icons/lib/Icons/Details"',
+      description: "import { Details } from '@epo/epods-svg-icons/lib/Icons/Details';",
     },
   },
   {
@@ -10991,7 +10984,7 @@ export const data = [
       text: 'DesktopWindows',
       tag: (size: string, color?: string) => <DesktopWindows color={color} fontSize={size} />,
       ligature: 'desktop_windows',
-      description: 'import { DesktopWindows } from "@epo/epods-svg-icons/lib/Icons/DesktopWindows"',
+      description: "import { DesktopWindows } from '@epo/epods-svg-icons/lib/Icons/DesktopWindows';",
     },
   },
   {
@@ -11000,7 +10993,7 @@ export const data = [
       text: 'DesktopMac',
       tag: (size: string, color?: string) => <DesktopMac color={color} fontSize={size} />,
       ligature: 'desktop_mac',
-      description: 'import { DesktopMac } from "@epo/epods-svg-icons/lib/Icons/DesktopMac"',
+      description: "import { DesktopMac } from '@epo/epods-svg-icons/lib/Icons/DesktopMac';",
     },
   },
   {
@@ -11009,7 +11002,7 @@ export const data = [
       text: 'Desk',
       tag: (size: string, color?: string) => <Desk color={color} fontSize={size} />,
       ligature: 'desk',
-      description: 'import { Desk } from "@epo/epods-svg-icons/lib/Icons/Desk"',
+      description: "import { Desk } from '@epo/epods-svg-icons/lib/Icons/Desk';",
     },
   },
   {
@@ -11018,7 +11011,7 @@ export const data = [
       text: 'DesignServices',
       tag: (size: string, color?: string) => <DesignServices color={color} fontSize={size} />,
       ligature: 'design_services, design',
-      description: 'import { DesignServices } from "@epo/epods-svg-icons/lib/Icons/DesignServices"',
+      description: "import { DesignServices } from '@epo/epods-svg-icons/lib/Icons/DesignServices';",
     },
   },
   {
@@ -11027,7 +11020,7 @@ export const data = [
       text: 'Design',
       tag: (size: string, color?: string) => <Design color={color} fontSize={size} />,
       ligature: 'design_services, design',
-      description: 'import { Design } from "@epo/epods-svg-icons/lib/Icons/Design"',
+      description: "import { Design } from '@epo/epods-svg-icons/lib/Icons/Design';",
     },
   },
   {
@@ -11036,7 +11029,7 @@ export const data = [
       text: 'DescriptionOutline',
       tag: (size: string, color?: string) => <DescriptionOutline color={color} fontSize={size} />,
       ligature: 'description_outline',
-      description: 'import { DescriptionOutline } from "@epo/epods-svg-icons/lib/Icons/DescriptionOutline"',
+      description: "import { DescriptionOutline } from '@epo/epods-svg-icons/lib/Icons/DescriptionOutline';",
     },
   },
   {
@@ -11045,7 +11038,7 @@ export const data = [
       text: 'Description',
       tag: (size: string, color?: string) => <Description color={color} fontSize={size} />,
       ligature: 'description',
-      description: 'import { Description } from "@epo/epods-svg-icons/lib/Icons/Description"',
+      description: "import { Description } from '@epo/epods-svg-icons/lib/Icons/Description';",
     },
   },
   {
@@ -11054,7 +11047,7 @@ export const data = [
       text: 'Delivery',
       tag: (size: string, color?: string) => <Delivery color={color} fontSize={size} />,
       ligature: 'inventory, delivery',
-      description: 'import { Delivery } from "@epo/epods-svg-icons/lib/Icons/Delivery"',
+      description: "import { Delivery } from '@epo/epods-svg-icons/lib/Icons/Delivery';",
     },
   },
   {
@@ -11063,7 +11056,7 @@ export const data = [
       text: 'DeleteSweep',
       tag: (size: string, color?: string) => <DeleteSweep color={color} fontSize={size} />,
       ligature: 'delete_sweep',
-      description: 'import { DeleteSweep } from "@epo/epods-svg-icons/lib/Icons/DeleteSweep"',
+      description: "import { DeleteSweep } from '@epo/epods-svg-icons/lib/Icons/DeleteSweep';",
     },
   },
   {
@@ -11072,7 +11065,7 @@ export const data = [
       text: 'DeleteOutline',
       tag: (size: string, color?: string) => <DeleteOutline color={color} fontSize={size} />,
       ligature: 'delete_outline',
-      description: 'import { DeleteOutline } from "@epo/epods-svg-icons/lib/Icons/DeleteOutline"',
+      description: "import { DeleteOutline } from '@epo/epods-svg-icons/lib/Icons/DeleteOutline';",
     },
   },
   {
@@ -11081,7 +11074,7 @@ export const data = [
       text: 'DeleteForever',
       tag: (size: string, color?: string) => <DeleteForever color={color} fontSize={size} />,
       ligature: 'delete_forever',
-      description: 'import { DeleteForever } from "@epo/epods-svg-icons/lib/Icons/DeleteForever"',
+      description: "import { DeleteForever } from '@epo/epods-svg-icons/lib/Icons/DeleteForever';",
     },
   },
   {
@@ -11090,7 +11083,7 @@ export const data = [
       text: 'Delete',
       tag: (size: string, color?: string) => <Delete color={color} fontSize={size} />,
       ligature: 'delete',
-      description: 'import { Delete } from "@epo/epods-svg-icons/lib/Icons/Delete"',
+      description: "import { Delete } from '@epo/epods-svg-icons/lib/Icons/Delete';",
     },
   },
   {
@@ -11099,7 +11092,7 @@ export const data = [
       text: 'Dehaze',
       tag: (size: string, color?: string) => <Dehaze color={color} fontSize={size} />,
       ligature: 'dehaze',
-      description: 'import { Dehaze } from "@epo/epods-svg-icons/lib/Icons/Dehaze"',
+      description: "import { Dehaze } from '@epo/epods-svg-icons/lib/Icons/Dehaze';",
     },
   },
   {
@@ -11108,7 +11101,7 @@ export const data = [
       text: 'Definition',
       tag: (size: string, color?: string) => <Definition color={color} fontSize={size} />,
       ligature: 'definition',
-      description: 'import { Definition } from "@epo/epods-svg-icons/lib/Icons/Definition"',
+      description: "import { Definition } from '@epo/epods-svg-icons/lib/Icons/Definition';",
     },
   },
   {
@@ -11117,7 +11110,7 @@ export const data = [
       text: 'DeficiencyOutline',
       tag: (size: string, color?: string) => <DeficiencyOutline color={color} fontSize={size} />,
       ligature: 'deficiency_outline',
-      description: 'import { DeficiencyOutline } from "@epo/epods-svg-icons/lib/Icons/DeficiencyOutline"',
+      description: "import { DeficiencyOutline } from '@epo/epods-svg-icons/lib/Icons/DeficiencyOutline';",
     },
   },
   {
@@ -11126,7 +11119,7 @@ export const data = [
       text: 'Deficiency',
       tag: (size: string, color?: string) => <Deficiency color={color} fontSize={size} />,
       ligature: 'deficiency',
-      description: 'import { Deficiency } from "@epo/epods-svg-icons/lib/Icons/Deficiency"',
+      description: "import { Deficiency } from '@epo/epods-svg-icons/lib/Icons/Deficiency';",
     },
   },
   {
@@ -11135,7 +11128,7 @@ export const data = [
       text: 'DateRange',
       tag: (size: string, color?: string) => <DateRange color={color} fontSize={size} />,
       ligature: 'date_range',
-      description: 'import { DateRange } from "@epo/epods-svg-icons/lib/Icons/DateRange"',
+      description: "import { DateRange } from '@epo/epods-svg-icons/lib/Icons/DateRange';",
     },
   },
   {
@@ -11144,7 +11137,7 @@ export const data = [
       text: 'DateLegal',
       tag: (size: string, color?: string) => <DateLegal color={color} fontSize={size} />,
       ligature: 'date_legal',
-      description: 'import { DateLegal } from "@epo/epods-svg-icons/lib/Icons/DateLegal"',
+      description: "import { DateLegal } from '@epo/epods-svg-icons/lib/Icons/DateLegal';",
     },
   },
   {
@@ -11153,7 +11146,7 @@ export const data = [
       text: 'DateInternal',
       tag: (size: string, color?: string) => <DateInternal color={color} fontSize={size} />,
       ligature: 'date_internal',
-      description: 'import { DateInternal } from "@epo/epods-svg-icons/lib/Icons/DateInternal"',
+      description: "import { DateInternal } from '@epo/epods-svg-icons/lib/Icons/DateInternal';",
     },
   },
   {
@@ -11162,7 +11155,7 @@ export const data = [
       text: 'DateCommitted',
       tag: (size: string, color?: string) => <DateCommitted color={color} fontSize={size} />,
       ligature: 'date_committed',
-      description: 'import { DateCommitted } from "@epo/epods-svg-icons/lib/Icons/DateCommitted"',
+      description: "import { DateCommitted } from '@epo/epods-svg-icons/lib/Icons/DateCommitted';",
     },
   },
   {
@@ -11171,7 +11164,7 @@ export const data = [
       text: 'DatabaseLockOutline',
       tag: (size: string, color?: string) => <DatabaseLockOutline color={color} fontSize={size} />,
       ligature: 'database_lock_outline',
-      description: 'import { DatabaseLockOutline } from "@epo/epods-svg-icons/lib/Icons/DatabaseLockOutline"',
+      description: "import { DatabaseLockOutline } from '@epo/epods-svg-icons/lib/Icons/DatabaseLockOutline';",
     },
   },
   {
@@ -11180,7 +11173,7 @@ export const data = [
       text: 'DataUsage',
       tag: (size: string, color?: string) => <DataUsage color={color} fontSize={size} />,
       ligature: 'data_usage',
-      description: 'import { DataUsage } from "@epo/epods-svg-icons/lib/Icons/DataUsage"',
+      description: "import { DataUsage } from '@epo/epods-svg-icons/lib/Icons/DataUsage';",
     },
   },
   {
@@ -11189,7 +11182,7 @@ export const data = [
       text: 'Dashboard',
       tag: (size: string, color?: string) => <Dashboard color={color} fontSize={size} />,
       ligature: 'dashboard',
-      description: 'import { Dashboard } from "@epo/epods-svg-icons/lib/Icons/Dashboard"',
+      description: "import { Dashboard } from '@epo/epods-svg-icons/lib/Icons/Dashboard';",
     },
   },
   {
@@ -11198,7 +11191,7 @@ export const data = [
       text: 'DarkModeOutline',
       tag: (size: string, color?: string) => <DarkModeOutline color={color} fontSize={size} />,
       ligature: 'dark_mode_outline',
-      description: 'import { DarkModeOutline } from "@epo/epods-svg-icons/lib/Icons/DarkModeOutline"',
+      description: "import { DarkModeOutline } from '@epo/epods-svg-icons/lib/Icons/DarkModeOutline';",
     },
   },
   {
@@ -11207,7 +11200,7 @@ export const data = [
       text: 'DarkMode',
       tag: (size: string, color?: string) => <DarkMode color={color} fontSize={size} />,
       ligature: 'dark_mode',
-      description: 'import { DarkMode } from "@epo/epods-svg-icons/lib/Icons/DarkMode"',
+      description: "import { DarkMode } from '@epo/epods-svg-icons/lib/Icons/DarkMode';",
     },
   },
   {
@@ -11216,7 +11209,7 @@ export const data = [
       text: 'DangerousOutline',
       tag: (size: string, color?: string) => <DangerousOutline color={color} fontSize={size} />,
       ligature: 'dangerous_outline, feedback_error_outline',
-      description: 'import { DangerousOutline } from "@epo/epods-svg-icons/lib/Icons/DangerousOutline"',
+      description: "import { DangerousOutline } from '@epo/epods-svg-icons/lib/Icons/DangerousOutline';",
     },
   },
   {
@@ -11225,7 +11218,7 @@ export const data = [
       text: 'Dangerous',
       tag: (size: string, color?: string) => <Dangerous color={color} fontSize={size} />,
       ligature: 'dangerous, feedback_error',
-      description: 'import { Dangerous } from "@epo/epods-svg-icons/lib/Icons/Dangerous"',
+      description: "import { Dangerous } from '@epo/epods-svg-icons/lib/Icons/Dangerous';",
     },
   },
   {
@@ -11234,7 +11227,7 @@ export const data = [
       text: 'CubeConcept',
       tag: (size: string, color?: string) => <CubeConcept color={color} fontSize={size} />,
       ligature: 'cube_concept',
-      description: 'import { CubeConcept } from "@epo/epods-svg-icons/lib/Icons/CubeConcept"',
+      description: "import { CubeConcept } from '@epo/epods-svg-icons/lib/Icons/CubeConcept';",
     },
   },
   {
@@ -11243,7 +11236,7 @@ export const data = [
       text: 'CsvDoc',
       tag: (size: string, color?: string) => <CsvDoc color={color} fontSize={size} />,
       ligature: 'csv_doc',
-      description: 'import { CsvDoc } from "@epo/epods-svg-icons/lib/Icons/CsvDoc"',
+      description: "import { CsvDoc } from '@epo/epods-svg-icons/lib/Icons/CsvDoc';",
     },
   },
   {
@@ -11252,7 +11245,7 @@ export const data = [
       text: 'Cross',
       tag: (size: string, color?: string) => <Cross color={color} fontSize={size} />,
       ligature: 'cross',
-      description: 'import { Cross } from "@epo/epods-svg-icons/lib/Icons/Cross"',
+      description: "import { Cross } from '@epo/epods-svg-icons/lib/Icons/Cross';",
     },
   },
   {
@@ -11261,7 +11254,7 @@ export const data = [
       text: 'CropSquare',
       tag: (size: string, color?: string) => <CropSquare color={color} fontSize={size} />,
       ligature: 'crop_square',
-      description: 'import { CropSquare } from "@epo/epods-svg-icons/lib/Icons/CropSquare"',
+      description: "import { CropSquare } from '@epo/epods-svg-icons/lib/Icons/CropSquare';",
     },
   },
   {
@@ -11270,7 +11263,7 @@ export const data = [
       text: 'CropRotate',
       tag: (size: string, color?: string) => <CropRotate color={color} fontSize={size} />,
       ligature: 'crop_rotate',
-      description: 'import { CropRotate } from "@epo/epods-svg-icons/lib/Icons/CropRotate"',
+      description: "import { CropRotate } from '@epo/epods-svg-icons/lib/Icons/CropRotate';",
     },
   },
   {
@@ -11279,7 +11272,7 @@ export const data = [
       text: 'CropPortrait',
       tag: (size: string, color?: string) => <CropPortrait color={color} fontSize={size} />,
       ligature: 'crop_portrait',
-      description: 'import { CropPortrait } from "@epo/epods-svg-icons/lib/Icons/CropPortrait"',
+      description: "import { CropPortrait } from '@epo/epods-svg-icons/lib/Icons/CropPortrait';",
     },
   },
   {
@@ -11288,7 +11281,7 @@ export const data = [
       text: 'CropOriginal',
       tag: (size: string, color?: string) => <CropOriginal color={color} fontSize={size} />,
       ligature: 'crop_original',
-      description: 'import { CropOriginal } from "@epo/epods-svg-icons/lib/Icons/CropOriginal"',
+      description: "import { CropOriginal } from '@epo/epods-svg-icons/lib/Icons/CropOriginal';",
     },
   },
   {
@@ -11297,7 +11290,7 @@ export const data = [
       text: 'CropLandscape',
       tag: (size: string, color?: string) => <CropLandscape color={color} fontSize={size} />,
       ligature: 'crop_landscape',
-      description: 'import { CropLandscape } from "@epo/epods-svg-icons/lib/Icons/CropLandscape"',
+      description: "import { CropLandscape } from '@epo/epods-svg-icons/lib/Icons/CropLandscape';",
     },
   },
   {
@@ -11306,7 +11299,7 @@ export const data = [
       text: 'CropFree',
       tag: (size: string, color?: string) => <CropFree color={color} fontSize={size} />,
       ligature: 'crop_free',
-      description: 'import { CropFree } from "@epo/epods-svg-icons/lib/Icons/CropFree"',
+      description: "import { CropFree } from '@epo/epods-svg-icons/lib/Icons/CropFree';",
     },
   },
   {
@@ -11315,7 +11308,7 @@ export const data = [
       text: 'CropDin',
       tag: (size: string, color?: string) => <CropDin color={color} fontSize={size} />,
       ligature: 'crop_din',
-      description: 'import { CropDin } from "@epo/epods-svg-icons/lib/Icons/CropDin"',
+      description: "import { CropDin } from '@epo/epods-svg-icons/lib/Icons/CropDin';",
     },
   },
   {
@@ -11324,7 +11317,7 @@ export const data = [
       text: 'CropGE',
       tag: (size: string, color?: string) => <CropGE color={color} fontSize={size} />,
       ligature: 'crop_7_5',
-      description: 'import { CropGE } from "@epo/epods-svg-icons/lib/Icons/CropGE"',
+      description: "import { CropGE } from '@epo/epods-svg-icons/lib/Icons/CropGE';",
     },
   },
   {
@@ -11333,7 +11326,7 @@ export const data = [
       text: 'CropED',
       tag: (size: string, color?: string) => <CropED color={color} fontSize={size} />,
       ligature: 'crop_landscape',
-      description: 'import { CropED } from "@epo/epods-svg-icons/lib/Icons/CropED"',
+      description: "import { CropED } from '@epo/epods-svg-icons/lib/Icons/CropED';",
     },
   },
   {
@@ -11342,7 +11335,7 @@ export const data = [
       text: 'CropCB',
       tag: (size: string, color?: string) => <CropCB color={color} fontSize={size} />,
       ligature: 'crop_3_2',
-      description: 'import { CropCB } from "@epo/epods-svg-icons/lib/Icons/CropCB"',
+      description: "import { CropCB } from '@epo/epods-svg-icons/lib/Icons/CropCB';",
     },
   },
   {
@@ -11351,7 +11344,7 @@ export const data = [
       text: 'CropAFI',
       tag: (size: string, color?: string) => <CropAFI color={color} fontSize={size} />,
       ligature: 'crop_16_9',
-      description: 'import { CropAFI } from "@epo/epods-svg-icons/lib/Icons/CropAFI"',
+      description: "import { CropAFI } from '@epo/epods-svg-icons/lib/Icons/CropAFI';",
     },
   },
   {
@@ -11360,7 +11353,7 @@ export const data = [
       text: 'Crop',
       tag: (size: string, color?: string) => <Crop color={color} fontSize={size} />,
       ligature: 'crop',
-      description: 'import { Crop } from "@epo/epods-svg-icons/lib/Icons/Crop"',
+      description: "import { Crop } from '@epo/epods-svg-icons/lib/Icons/Crop';",
     },
   },
   {
@@ -11369,7 +11362,7 @@ export const data = [
       text: 'CreditCard',
       tag: (size: string, color?: string) => <CreditCard color={color} fontSize={size} />,
       ligature: 'payment',
-      description: 'import { CreditCard } from "@epo/epods-svg-icons/lib/Icons/CreditCard"',
+      description: "import { CreditCard } from '@epo/epods-svg-icons/lib/Icons/CreditCard';",
     },
   },
   {
@@ -11378,7 +11371,7 @@ export const data = [
       text: 'CreateNewFolder',
       tag: (size: string, color?: string) => <CreateNewFolder color={color} fontSize={size} />,
       ligature: 'create_new_folder',
-      description: 'import { CreateNewFolder } from "@epo/epods-svg-icons/lib/Icons/CreateNewFolder"',
+      description: "import { CreateNewFolder } from '@epo/epods-svg-icons/lib/Icons/CreateNewFolder';",
     },
   },
   {
@@ -11387,7 +11380,7 @@ export const data = [
       text: 'Create',
       tag: (size: string, color?: string) => <Create color={color} fontSize={size} />,
       ligature: 'mode_edit',
-      description: 'import { Create } from "@epo/epods-svg-icons/lib/Icons/Create"',
+      description: "import { Create } from '@epo/epods-svg-icons/lib/Icons/Create';",
     },
   },
   {
@@ -11396,7 +11389,7 @@ export const data = [
       text: 'CpcRecla',
       tag: (size: string, color?: string) => <CpcRecla color={color} fontSize={size} />,
       ligature: 'cpc_recla',
-      description: 'import { CpcRecla } from "@epo/epods-svg-icons/lib/Icons/CpcRecla"',
+      description: "import { CpcRecla } from '@epo/epods-svg-icons/lib/Icons/CpcRecla';",
     },
   },
   {
@@ -11405,7 +11398,7 @@ export const data = [
       text: 'CpcBrowser',
       tag: (size: string, color?: string) => <CpcBrowser color={color} fontSize={size} />,
       ligature: 'cpc_browser',
-      description: 'import { CpcBrowser } from "@epo/epods-svg-icons/lib/Icons/CpcBrowser"',
+      description: "import { CpcBrowser } from '@epo/epods-svg-icons/lib/Icons/CpcBrowser';",
     },
   },
   {
@@ -11414,7 +11407,7 @@ export const data = [
       text: 'Cpc',
       tag: (size: string, color?: string) => <Cpc color={color} fontSize={size} />,
       ligature: 'cpc',
-      description: 'import { Cpc } from "@epo/epods-svg-icons/lib/Icons/Cpc"',
+      description: "import { Cpc } from '@epo/epods-svg-icons/lib/Icons/Cpc';",
     },
   },
   {
@@ -11423,7 +11416,7 @@ export const data = [
       text: 'CorrespondingClaims',
       tag: (size: string, color?: string) => <CorrespondingClaims color={color} fontSize={size} />,
       ligature: 'corresponding_claims',
-      description: 'import { CorrespondingClaims } from "@epo/epods-svg-icons/lib/Icons/CorrespondingClaims"',
+      description: "import { CorrespondingClaims } from '@epo/epods-svg-icons/lib/Icons/CorrespondingClaims';",
     },
   },
   {
@@ -11432,7 +11425,7 @@ export const data = [
       text: 'Copyright',
       tag: (size: string, color?: string) => <Copyright color={color} fontSize={size} />,
       ligature: 'copyright',
-      description: 'import { Copyright } from "@epo/epods-svg-icons/lib/Icons/Copyright"',
+      description: "import { Copyright } from '@epo/epods-svg-icons/lib/Icons/Copyright';",
     },
   },
   {
@@ -11441,7 +11434,7 @@ export const data = [
       text: 'ControlPointDuplicate',
       tag: (size: string, color?: string) => <ControlPointDuplicate color={color} fontSize={size} />,
       ligature: 'control_point_duplicate',
-      description: 'import { ControlPointDuplicate } from "@epo/epods-svg-icons/lib/Icons/ControlPointDuplicate"',
+      description: "import { ControlPointDuplicate } from '@epo/epods-svg-icons/lib/Icons/ControlPointDuplicate';",
     },
   },
   {
@@ -11450,7 +11443,7 @@ export const data = [
       text: 'Contributions',
       tag: (size: string, color?: string) => <Contributions color={color} fontSize={size} />,
       ligature: 'contributions',
-      description: 'import { Contributions } from "@epo/epods-svg-icons/lib/Icons/Contributions"',
+      description: "import { Contributions } from '@epo/epods-svg-icons/lib/Icons/Contributions';",
     },
   },
   {
@@ -11459,7 +11452,7 @@ export const data = [
       text: 'ContentPaste',
       tag: (size: string, color?: string) => <ContentPaste color={color} fontSize={size} />,
       ligature: 'content_paste',
-      description: 'import { ContentPaste } from "@epo/epods-svg-icons/lib/Icons/ContentPaste"',
+      description: "import { ContentPaste } from '@epo/epods-svg-icons/lib/Icons/ContentPaste';",
     },
   },
   {
@@ -11468,7 +11461,7 @@ export const data = [
       text: 'ContentCut',
       tag: (size: string, color?: string) => <ContentCut color={color} fontSize={size} />,
       ligature: 'content_cut',
-      description: 'import { ContentCut } from "@epo/epods-svg-icons/lib/Icons/ContentCut"',
+      description: "import { ContentCut } from '@epo/epods-svg-icons/lib/Icons/ContentCut';",
     },
   },
   {
@@ -11477,7 +11470,7 @@ export const data = [
       text: 'ContentCopy',
       tag: (size: string, color?: string) => <ContentCopy color={color} fontSize={size} />,
       ligature: 'content_copy',
-      description: 'import { ContentCopy } from "@epo/epods-svg-icons/lib/Icons/ContentCopy"',
+      description: "import { ContentCopy } from '@epo/epods-svg-icons/lib/Icons/ContentCopy';",
     },
   },
   {
@@ -11486,7 +11479,7 @@ export const data = [
       text: 'Contacts',
       tag: (size: string, color?: string) => <Contacts color={color} fontSize={size} />,
       ligature: 'contacts',
-      description: 'import { Contacts } from "@epo/epods-svg-icons/lib/Icons/Contacts"',
+      description: "import { Contacts } from '@epo/epods-svg-icons/lib/Icons/Contacts';",
     },
   },
   {
@@ -11495,7 +11488,7 @@ export const data = [
       text: 'ContactPhone',
       tag: (size: string, color?: string) => <ContactPhone color={color} fontSize={size} />,
       ligature: 'contact_phone',
-      description: 'import { ContactPhone } from "@epo/epods-svg-icons/lib/Icons/ContactPhone"',
+      description: "import { ContactPhone } from '@epo/epods-svg-icons/lib/Icons/ContactPhone';",
     },
   },
   {
@@ -11504,7 +11497,7 @@ export const data = [
       text: 'ContactMail',
       tag: (size: string, color?: string) => <ContactMail color={color} fontSize={size} />,
       ligature: 'contact_mail',
-      description: 'import { ContactMail } from "@epo/epods-svg-icons/lib/Icons/ContactMail"',
+      description: "import { ContactMail } from '@epo/epods-svg-icons/lib/Icons/ContactMail';",
     },
   },
   {
@@ -11513,7 +11506,7 @@ export const data = [
       text: 'ConnectWithoutContact',
       tag: (size: string, color?: string) => <ConnectWithoutContact color={color} fontSize={size} />,
       ligature: 'connect_without_contact, patlib',
-      description: 'import { ConnectWithoutContact } from "@epo/epods-svg-icons/lib/Icons/ConnectWithoutContact"',
+      description: "import { ConnectWithoutContact } from '@epo/epods-svg-icons/lib/Icons/ConnectWithoutContact';",
     },
   },
   {
@@ -11522,7 +11515,7 @@ export const data = [
       text: 'ConfirmationNumber',
       tag: (size: string, color?: string) => <ConfirmationNumber color={color} fontSize={size} />,
       ligature: 'confirmation_number',
-      description: 'import { ConfirmationNumber } from "@epo/epods-svg-icons/lib/Icons/ConfirmationNumber"',
+      description: "import { ConfirmationNumber } from '@epo/epods-svg-icons/lib/Icons/ConfirmationNumber';",
     },
   },
   {
@@ -11531,7 +11524,7 @@ export const data = [
       text: 'Computer',
       tag: (size: string, color?: string) => <Computer color={color} fontSize={size} />,
       ligature: 'laptop',
-      description: 'import { Computer } from "@epo/epods-svg-icons/lib/Icons/Computer"',
+      description: "import { Computer } from '@epo/epods-svg-icons/lib/Icons/Computer';",
     },
   },
   {
@@ -11540,7 +11533,7 @@ export const data = [
       text: 'ComponentsPatterns',
       tag: (size: string, color?: string) => <ComponentsPatterns color={color} fontSize={size} />,
       ligature: 'components_patterns',
-      description: 'import { ComponentsPatterns } from "@epo/epods-svg-icons/lib/Icons/ComponentsPatterns"',
+      description: "import { ComponentsPatterns } from '@epo/epods-svg-icons/lib/Icons/ComponentsPatterns';",
     },
   },
   {
@@ -11549,7 +11542,7 @@ export const data = [
       text: 'CompareArrows',
       tag: (size: string, color?: string) => <CompareArrows color={color} fontSize={size} />,
       ligature: 'compare_arrows',
-      description: 'import { CompareArrows } from "@epo/epods-svg-icons/lib/Icons/CompareArrows"',
+      description: "import { CompareArrows } from '@epo/epods-svg-icons/lib/Icons/CompareArrows';",
     },
   },
   {
@@ -11558,7 +11551,7 @@ export const data = [
       text: 'Compare',
       tag: (size: string, color?: string) => <Compare color={color} fontSize={size} />,
       ligature: 'compare',
-      description: 'import { Compare } from "@epo/epods-svg-icons/lib/Icons/Compare"',
+      description: "import { Compare } from '@epo/epods-svg-icons/lib/Icons/Compare';",
     },
   },
   {
@@ -11567,7 +11560,7 @@ export const data = [
       text: 'Commute',
       tag: (size: string, color?: string) => <Commute color={color} fontSize={size} />,
       ligature: 'commute',
-      description: 'import { Commute } from "@epo/epods-svg-icons/lib/Icons/Commute"',
+      description: "import { Commute } from '@epo/epods-svg-icons/lib/Icons/Commute';",
     },
   },
   {
@@ -11576,7 +11569,7 @@ export const data = [
       text: 'CommunityPractice',
       tag: (size: string, color?: string) => <CommunityPractice color={color} fontSize={size} />,
       ligature: 'community_practice',
-      description: 'import { CommunityPractice } from "@epo/epods-svg-icons/lib/Icons/CommunityPractice"',
+      description: "import { CommunityPractice } from '@epo/epods-svg-icons/lib/Icons/CommunityPractice';",
     },
   },
   {
@@ -11585,7 +11578,7 @@ export const data = [
       text: 'CommnetsDotsFill',
       tag: (size: string, color?: string) => <CommnetsDotsFill color={color} fontSize={size} />,
       ligature: 'commnets_dots_fill',
-      description: 'import { CommnetsDotsFill } from "@epo/epods-svg-icons/lib/Icons/CommnetsDotsFill"',
+      description: "import { CommnetsDotsFill } from '@epo/epods-svg-icons/lib/Icons/CommnetsDotsFill';",
     },
   },
   {
@@ -11594,7 +11587,7 @@ export const data = [
       text: 'CommentTextOutline',
       tag: (size: string, color?: string) => <CommentTextOutline color={color} fontSize={size} />,
       ligature: 'comment_text_outline',
-      description: 'import { CommentTextOutline } from "@epo/epods-svg-icons/lib/Icons/CommentTextOutline"',
+      description: "import { CommentTextOutline } from '@epo/epods-svg-icons/lib/Icons/CommentTextOutline';",
     },
   },
   {
@@ -11603,7 +11596,7 @@ export const data = [
       text: 'CommentDots',
       tag: (size: string, color?: string) => <CommentDots color={color} fontSize={size} />,
       ligature: 'comment_dots',
-      description: 'import { CommentDots } from "@epo/epods-svg-icons/lib/Icons/CommentDots"',
+      description: "import { CommentDots } from '@epo/epods-svg-icons/lib/Icons/CommentDots';",
     },
   },
   {
@@ -11612,7 +11605,7 @@ export const data = [
       text: 'CommentAccount',
       tag: (size: string, color?: string) => <CommentAccount color={color} fontSize={size} />,
       ligature: 'comment_account',
-      description: 'import { CommentAccount } from "@epo/epods-svg-icons/lib/Icons/CommentAccount"',
+      description: "import { CommentAccount } from '@epo/epods-svg-icons/lib/Icons/CommentAccount';",
     },
   },
   {
@@ -11621,7 +11614,7 @@ export const data = [
       text: 'Comment',
       tag: (size: string, color?: string) => <Comment color={color} fontSize={size} />,
       ligature: 'comment',
-      description: 'import { Comment } from "@epo/epods-svg-icons/lib/Icons/Comment"',
+      description: "import { Comment } from '@epo/epods-svg-icons/lib/Icons/Comment';",
     },
   },
   {
@@ -11630,7 +11623,7 @@ export const data = [
       text: 'CombiEnhanced',
       tag: (size: string, color?: string) => <CombiEnhanced color={color} fontSize={size} />,
       ligature: 'combi_enhanced',
-      description: 'import { CombiEnhanced } from "@epo/epods-svg-icons/lib/Icons/CombiEnhanced"',
+      description: "import { CombiEnhanced } from '@epo/epods-svg-icons/lib/Icons/CombiEnhanced';",
     },
   },
   {
@@ -11639,7 +11632,7 @@ export const data = [
       text: 'Combi',
       tag: (size: string, color?: string) => <Combi color={color} fontSize={size} />,
       ligature: 'combi',
-      description: 'import { Combi } from "@epo/epods-svg-icons/lib/Icons/Combi"',
+      description: "import { Combi } from '@epo/epods-svg-icons/lib/Icons/Combi';",
     },
   },
   {
@@ -11648,7 +11641,7 @@ export const data = [
       text: 'Colorize',
       tag: (size: string, color?: string) => <Colorize color={color} fontSize={size} />,
       ligature: 'colorize',
-      description: 'import { Colorize } from "@epo/epods-svg-icons/lib/Icons/Colorize"',
+      description: "import { Colorize } from '@epo/epods-svg-icons/lib/Icons/Colorize';",
     },
   },
   {
@@ -11657,7 +11650,7 @@ export const data = [
       text: 'ColorLens',
       tag: (size: string, color?: string) => <ColorLens color={color} fontSize={size} />,
       ligature: 'palette',
-      description: 'import { ColorLens } from "@epo/epods-svg-icons/lib/Icons/ColorLens"',
+      description: "import { ColorLens } from '@epo/epods-svg-icons/lib/Icons/ColorLens';",
     },
   },
   {
@@ -11667,7 +11660,7 @@ export const data = [
       tag: (size: string, color?: string) => <CollectionsBookmarkOutline color={color} fontSize={size} />,
       ligature: 'bookmark_outline, collections_bookmark_outline',
       description:
-        'import { CollectionsBookmarkOutline } from "@epo/epods-svg-icons/lib/Icons/CollectionsBookmarkOutline"',
+        "import { CollectionsBookmarkOutline } from '@epo/epods-svg-icons/lib/Icons/CollectionsBookmarkOutline';",
     },
   },
   {
@@ -11676,7 +11669,7 @@ export const data = [
       text: 'CollectionsBookmark',
       tag: (size: string, color?: string) => <CollectionsBookmark color={color} fontSize={size} />,
       ligature: 'collections_bookmark',
-      description: 'import { CollectionsBookmark } from "@epo/epods-svg-icons/lib/Icons/CollectionsBookmark"',
+      description: "import { CollectionsBookmark } from '@epo/epods-svg-icons/lib/Icons/CollectionsBookmark';",
     },
   },
   {
@@ -11685,7 +11678,7 @@ export const data = [
       text: 'Collections',
       tag: (size: string, color?: string) => <Collections color={color} fontSize={size} />,
       ligature: 'photo_library',
-      description: 'import { Collections } from "@epo/epods-svg-icons/lib/Icons/Collections"',
+      description: "import { Collections } from '@epo/epods-svg-icons/lib/Icons/Collections';",
     },
   },
   {
@@ -11694,7 +11687,7 @@ export const data = [
       text: 'CollapsedArea',
       tag: (size: string, color?: string) => <CollapsedArea color={color} fontSize={size} />,
       ligature: 'collapsed_area',
-      description: 'import { CollapsedArea } from "@epo/epods-svg-icons/lib/Icons/CollapsedArea"',
+      description: "import { CollapsedArea } from '@epo/epods-svg-icons/lib/Icons/CollapsedArea';",
     },
   },
   {
@@ -11703,7 +11696,7 @@ export const data = [
       text: 'Collapsed',
       tag: (size: string, color?: string) => <Collapsed color={color} fontSize={size} />,
       ligature: 'collapsed',
-      description: 'import { Collapsed } from "@epo/epods-svg-icons/lib/Icons/Collapsed"',
+      description: "import { Collapsed } from '@epo/epods-svg-icons/lib/Icons/Collapsed';",
     },
   },
   {
@@ -11712,7 +11705,7 @@ export const data = [
       text: 'CodeBlock',
       tag: (size: string, color?: string) => <CodeBlock color={color} fontSize={size} />,
       ligature: 'code_block',
-      description: 'import { CodeBlock } from "@epo/epods-svg-icons/lib/Icons/CodeBlock"',
+      description: "import { CodeBlock } from '@epo/epods-svg-icons/lib/Icons/CodeBlock';",
     },
   },
   {
@@ -11721,7 +11714,7 @@ export const data = [
       text: 'Code',
       tag: (size: string, color?: string) => <Code color={color} fontSize={size} />,
       ligature: 'code',
-      description: 'import { Code } from "@epo/epods-svg-icons/lib/Icons/Code"',
+      description: "import { Code } from '@epo/epods-svg-icons/lib/Icons/Code';",
     },
   },
   {
@@ -11730,7 +11723,7 @@ export const data = [
       text: 'CloudUpload',
       tag: (size: string, color?: string) => <CloudUpload color={color} fontSize={size} />,
       ligature: 'cloud_upload',
-      description: 'import { CloudUpload } from "@epo/epods-svg-icons/lib/Icons/CloudUpload"',
+      description: "import { CloudUpload } from '@epo/epods-svg-icons/lib/Icons/CloudUpload';",
     },
   },
   {
@@ -11739,7 +11732,7 @@ export const data = [
       text: 'CloudSearch',
       tag: (size: string, color?: string) => <CloudSearch color={color} fontSize={size} />,
       ligature: 'cloud_search',
-      description: 'import { CloudSearch } from "@epo/epods-svg-icons/lib/Icons/CloudSearch"',
+      description: "import { CloudSearch } from '@epo/epods-svg-icons/lib/Icons/CloudSearch';",
     },
   },
   {
@@ -11748,7 +11741,7 @@ export const data = [
       text: 'CloudQueue',
       tag: (size: string, color?: string) => <CloudQueue color={color} fontSize={size} />,
       ligature: 'cloud_queue',
-      description: 'import { CloudQueue } from "@epo/epods-svg-icons/lib/Icons/CloudQueue"',
+      description: "import { CloudQueue } from '@epo/epods-svg-icons/lib/Icons/CloudQueue';",
     },
   },
   {
@@ -11757,7 +11750,7 @@ export const data = [
       text: 'CloudOffFill',
       tag: (size: string, color?: string) => <CloudOffFill color={color} fontSize={size} />,
       ligature: 'cloud_off_fill',
-      description: 'import { CloudOffFill } from "@epo/epods-svg-icons/lib/Icons/CloudOffFill"',
+      description: "import { CloudOffFill } from '@epo/epods-svg-icons/lib/Icons/CloudOffFill';",
     },
   },
   {
@@ -11766,7 +11759,7 @@ export const data = [
       text: 'CloudOff',
       tag: (size: string, color?: string) => <CloudOff color={color} fontSize={size} />,
       ligature: 'cloud_off',
-      description: 'import { CloudOff } from "@epo/epods-svg-icons/lib/Icons/CloudOff"',
+      description: "import { CloudOff } from '@epo/epods-svg-icons/lib/Icons/CloudOff';",
     },
   },
   {
@@ -11775,7 +11768,7 @@ export const data = [
       text: 'CloudDownload',
       tag: (size: string, color?: string) => <CloudDownload color={color} fontSize={size} />,
       ligature: 'cloud_download',
-      description: 'import { CloudDownload } from "@epo/epods-svg-icons/lib/Icons/CloudDownload"',
+      description: "import { CloudDownload } from '@epo/epods-svg-icons/lib/Icons/CloudDownload';",
     },
   },
   {
@@ -11784,7 +11777,7 @@ export const data = [
       text: 'CloudDone',
       tag: (size: string, color?: string) => <CloudDone color={color} fontSize={size} />,
       ligature: 'cloud_done',
-      description: 'import { CloudDone } from "@epo/epods-svg-icons/lib/Icons/CloudDone"',
+      description: "import { CloudDone } from '@epo/epods-svg-icons/lib/Icons/CloudDone';",
     },
   },
   {
@@ -11793,7 +11786,7 @@ export const data = [
       text: 'CloudCircle',
       tag: (size: string, color?: string) => <CloudCircle color={color} fontSize={size} />,
       ligature: 'cloud_circle',
-      description: 'import { CloudCircle } from "@epo/epods-svg-icons/lib/Icons/CloudCircle"',
+      description: "import { CloudCircle } from '@epo/epods-svg-icons/lib/Icons/CloudCircle';",
     },
   },
   {
@@ -11802,7 +11795,7 @@ export const data = [
       text: 'Cloud',
       tag: (size: string, color?: string) => <Cloud color={color} fontSize={size} />,
       ligature: 'wb_cloudy',
-      description: 'import { Cloud } from "@epo/epods-svg-icons/lib/Icons/Cloud"',
+      description: "import { Cloud } from '@epo/epods-svg-icons/lib/Icons/Cloud';",
     },
   },
   {
@@ -11811,7 +11804,7 @@ export const data = [
       text: 'ClosedCaption',
       tag: (size: string, color?: string) => <ClosedCaption color={color} fontSize={size} />,
       ligature: 'closed_caption',
-      description: 'import { ClosedCaption } from "@epo/epods-svg-icons/lib/Icons/ClosedCaption"',
+      description: "import { ClosedCaption } from '@epo/epods-svg-icons/lib/Icons/ClosedCaption';",
     },
   },
   {
@@ -11820,7 +11813,7 @@ export const data = [
       text: 'ClosePanel',
       tag: (size: string, color?: string) => <ClosePanel color={color} fontSize={size} />,
       ligature: 'close_panel',
-      description: 'import { ClosePanel } from "@epo/epods-svg-icons/lib/Icons/ClosePanel"',
+      description: "import { ClosePanel } from '@epo/epods-svg-icons/lib/Icons/ClosePanel';",
     },
   },
   {
@@ -11829,7 +11822,7 @@ export const data = [
       text: 'Close',
       tag: (size: string, color?: string) => <Close color={color} fontSize={size} />,
       ligature: 'close',
-      description: 'import { Close } from "@epo/epods-svg-icons/lib/Icons/Close"',
+      description: "import { Close } from '@epo/epods-svg-icons/lib/Icons/Close';",
     },
   },
   {
@@ -11838,7 +11831,7 @@ export const data = [
       text: 'ClearAll',
       tag: (size: string, color?: string) => <ClearAll color={color} fontSize={size} />,
       ligature: 'clear_all',
-      description: 'import { ClearAll } from "@epo/epods-svg-icons/lib/Icons/ClearAll"',
+      description: "import { ClearAll } from '@epo/epods-svg-icons/lib/Icons/ClearAll';",
     },
   },
   {
@@ -11847,7 +11840,7 @@ export const data = [
       text: 'Clear',
       tag: (size: string, color?: string) => <Clear color={color} fontSize={size} />,
       ligature: 'close',
-      description: 'import { Clear } from "@epo/epods-svg-icons/lib/Icons/Clear"',
+      description: "import { Clear } from '@epo/epods-svg-icons/lib/Icons/Clear';",
     },
   },
   {
@@ -11856,7 +11849,7 @@ export const data = [
       text: 'Classify',
       tag: (size: string, color?: string) => <Classify color={color} fontSize={size} />,
       ligature: 'classify',
-      description: 'import { Classify } from "@epo/epods-svg-icons/lib/Icons/Classify"',
+      description: "import { Classify } from '@epo/epods-svg-icons/lib/Icons/Classify';",
     },
   },
   {
@@ -11865,7 +11858,7 @@ export const data = [
       text: 'ClasseraLogo',
       tag: (size: string, color?: string) => <ClasseraLogo color={color} fontSize={size} />,
       ligature: 'classera_logo',
-      description: 'import { ClasseraLogo } from "@epo/epods-svg-icons/lib/Icons/ClasseraLogo"',
+      description: "import { ClasseraLogo } from '@epo/epods-svg-icons/lib/Icons/ClasseraLogo';",
     },
   },
   {
@@ -11874,7 +11867,7 @@ export const data = [
       text: 'Classera',
       tag: (size: string, color?: string) => <Classera color={color} fontSize={size} />,
       ligature: 'classera_logo',
-      description: 'import { Classera } from "@epo/epods-svg-icons/lib/Icons/Classera"',
+      description: "import { Classera } from '@epo/epods-svg-icons/lib/Icons/Classera';",
     },
   },
   {
@@ -11883,7 +11876,7 @@ export const data = [
       text: 'Class',
       tag: (size: string, color?: string) => <Class color={color} fontSize={size} />,
       ligature: 'class',
-      description: 'import { Class } from "@epo/epods-svg-icons/lib/Icons/Class"',
+      description: "import { Class } from '@epo/epods-svg-icons/lib/Icons/Class';",
     },
   },
   {
@@ -11892,7 +11885,7 @@ export const data = [
       text: 'ClasmaLogo',
       tag: (size: string, color?: string) => <ClasmaLogo color={color} fontSize={size} />,
       ligature: 'CLASMA_logo',
-      description: 'import { ClasmaLogo } from "@epo/epods-svg-icons/lib/Icons/ClasmaLogo"',
+      description: "import { ClasmaLogo } from '@epo/epods-svg-icons/lib/Icons/ClasmaLogo';",
     },
   },
   {
@@ -11901,7 +11894,7 @@ export const data = [
       text: 'Clasma',
       tag: (size: string, color?: string) => <Clasma color={color} fontSize={size} />,
       ligature: 'CLASMA_logo',
-      description: 'import { Clasma } from "@epo/epods-svg-icons/lib/Icons/Clasma"',
+      description: "import { Clasma } from '@epo/epods-svg-icons/lib/Icons/Clasma';",
     },
   },
   {
@@ -11910,7 +11903,7 @@ export const data = [
       text: 'Claims',
       tag: (size: string, color?: string) => <Claims color={color} fontSize={size} />,
       ligature: 'claims',
-      description: 'import { Claims } from "@epo/epods-svg-icons/lib/Icons/Claims"',
+      description: "import { Claims } from '@epo/epods-svg-icons/lib/Icons/Claims';",
     },
   },
   {
@@ -11919,7 +11912,7 @@ export const data = [
       text: 'ClaimTree',
       tag: (size: string, color?: string) => <ClaimTree color={color} fontSize={size} />,
       ligature: 'claim_tree',
-      description: 'import { ClaimTree } from "@epo/epods-svg-icons/lib/Icons/ClaimTree"',
+      description: "import { ClaimTree } from '@epo/epods-svg-icons/lib/Icons/ClaimTree';",
     },
   },
   {
@@ -11928,7 +11921,7 @@ export const data = [
       text: 'CityVariant',
       tag: (size: string, color?: string) => <CityVariant color={color} fontSize={size} />,
       ligature: 'city_variant',
-      description: 'import { CityVariant } from "@epo/epods-svg-icons/lib/Icons/CityVariant"',
+      description: "import { CityVariant } from '@epo/epods-svg-icons/lib/Icons/CityVariant';",
     },
   },
   {
@@ -11937,7 +11930,7 @@ export const data = [
       text: 'CitedDocuments',
       tag: (size: string, color?: string) => <CitedDocuments color={color} fontSize={size} />,
       ligature: 'cited_documents',
-      description: 'import { CitedDocuments } from "@epo/epods-svg-icons/lib/Icons/CitedDocuments"',
+      description: "import { CitedDocuments } from '@epo/epods-svg-icons/lib/Icons/CitedDocuments';",
     },
   },
   {
@@ -11946,7 +11939,7 @@ export const data = [
       text: 'Circle',
       tag: (size: string, color?: string) => <Circle color={color} fontSize={size} />,
       ligature: 'circle',
-      description: 'import { Circle } from "@epo/epods-svg-icons/lib/Icons/Circle"',
+      description: "import { Circle } from '@epo/epods-svg-icons/lib/Icons/Circle';",
     },
   },
   {
@@ -11955,7 +11948,7 @@ export const data = [
       text: 'ChromeReaderMode',
       tag: (size: string, color?: string) => <ChromeReaderMode color={color} fontSize={size} />,
       ligature: 'chrome_reader_mode',
-      description: 'import { ChromeReaderMode } from "@epo/epods-svg-icons/lib/Icons/ChromeReaderMode"',
+      description: "import { ChromeReaderMode } from '@epo/epods-svg-icons/lib/Icons/ChromeReaderMode';",
     },
   },
   {
@@ -11964,7 +11957,7 @@ export const data = [
       text: 'ChildFriendly',
       tag: (size: string, color?: string) => <ChildFriendly color={color} fontSize={size} />,
       ligature: 'child_friendly',
-      description: 'import { ChildFriendly } from "@epo/epods-svg-icons/lib/Icons/ChildFriendly"',
+      description: "import { ChildFriendly } from '@epo/epods-svg-icons/lib/Icons/ChildFriendly';",
     },
   },
   {
@@ -11973,7 +11966,7 @@ export const data = [
       text: 'ChildCare',
       tag: (size: string, color?: string) => <ChildCare color={color} fontSize={size} />,
       ligature: 'child_care',
-      description: 'import { ChildCare } from "@epo/epods-svg-icons/lib/Icons/ChildCare"',
+      description: "import { ChildCare } from '@epo/epods-svg-icons/lib/Icons/ChildCare';",
     },
   },
   {
@@ -11982,7 +11975,7 @@ export const data = [
       text: 'ChevronRight',
       tag: (size: string, color?: string) => <ChevronRight color={color} fontSize={size} />,
       ligature: 'navigate_next',
-      description: 'import { ChevronRight } from "@epo/epods-svg-icons/lib/Icons/ChevronRight"',
+      description: "import { ChevronRight } from '@epo/epods-svg-icons/lib/Icons/ChevronRight';",
     },
   },
   {
@@ -11991,7 +11984,7 @@ export const data = [
       text: 'ChevronLeft',
       tag: (size: string, color?: string) => <ChevronLeft color={color} fontSize={size} />,
       ligature: 'navigate_before',
-      description: 'import { ChevronLeft } from "@epo/epods-svg-icons/lib/Icons/ChevronLeft"',
+      description: "import { ChevronLeft } from '@epo/epods-svg-icons/lib/Icons/ChevronLeft';",
     },
   },
   {
@@ -12001,7 +11994,7 @@ export const data = [
       tag: (size: string, color?: string) => <CheckboxMultipleMarkedOutline color={color} fontSize={size} />,
       ligature: 'checkbox_multiple-marked-outline',
       description:
-        'import { CheckboxMultipleMarkedOutline } from "@epo/epods-svg-icons/lib/Icons/CheckboxMultipleMarkedOutline"',
+        "import { CheckboxMultipleMarkedOutline } from '@epo/epods-svg-icons/lib/Icons/CheckboxMultipleMarkedOutline';",
     },
   },
   {
@@ -12010,7 +12003,7 @@ export const data = [
       text: 'CheckList',
       tag: (size: string, color?: string) => <CheckList color={color} fontSize={size} />,
       ligature: 'check_list',
-      description: 'import { CheckList } from "@epo/epods-svg-icons/lib/Icons/CheckList"',
+      description: "import { CheckList } from '@epo/epods-svg-icons/lib/Icons/CheckList';",
     },
   },
   {
@@ -12019,7 +12012,7 @@ export const data = [
       text: 'CheckCircle',
       tag: (size: string, color?: string) => <CheckCircle color={color} fontSize={size} />,
       ligature: 'check_circle',
-      description: 'import { CheckCircle } from "@epo/epods-svg-icons/lib/Icons/CheckCircle"',
+      description: "import { CheckCircle } from '@epo/epods-svg-icons/lib/Icons/CheckCircle';",
     },
   },
   {
@@ -12028,7 +12021,7 @@ export const data = [
       text: 'CheckBoxOutlineBlank',
       tag: (size: string, color?: string) => <CheckBoxOutlineBlank color={color} fontSize={size} />,
       ligature: 'check_box_outline_blank',
-      description: 'import { CheckBoxOutlineBlank } from "@epo/epods-svg-icons/lib/Icons/CheckBoxOutlineBlank"',
+      description: "import { CheckBoxOutlineBlank } from '@epo/epods-svg-icons/lib/Icons/CheckBoxOutlineBlank';",
     },
   },
   {
@@ -12037,7 +12030,7 @@ export const data = [
       text: 'CheckBox',
       tag: (size: string, color?: string) => <CheckBox color={color} fontSize={size} />,
       ligature: 'check_box',
-      description: 'import { CheckBox } from "@epo/epods-svg-icons/lib/Icons/CheckBox"',
+      description: "import { CheckBox } from '@epo/epods-svg-icons/lib/Icons/CheckBox';",
     },
   },
   {
@@ -12046,7 +12039,7 @@ export const data = [
       text: 'Check',
       tag: (size: string, color?: string) => <Check color={color} fontSize={size} />,
       ligature: 'check',
-      description: 'import { Check } from "@epo/epods-svg-icons/lib/Icons/Check"',
+      description: "import { Check } from '@epo/epods-svg-icons/lib/Icons/Check';",
     },
   },
   {
@@ -12055,7 +12048,7 @@ export const data = [
       text: 'ChatDots',
       tag: (size: string, color?: string) => <ChatDots color={color} fontSize={size} />,
       ligature: 'comment_dots',
-      description: 'import { ChatDots } from "@epo/epods-svg-icons/lib/Icons/ChatDots"',
+      description: "import { ChatDots } from '@epo/epods-svg-icons/lib/Icons/ChatDots';",
     },
   },
   {
@@ -12064,7 +12057,7 @@ export const data = [
       text: 'ChatBubbleOutline',
       tag: (size: string, color?: string) => <ChatBubbleOutline color={color} fontSize={size} />,
       ligature: 'chat_bubble_outline',
-      description: 'import { ChatBubbleOutline } from "@epo/epods-svg-icons/lib/Icons/ChatBubbleOutline"',
+      description: "import { ChatBubbleOutline } from '@epo/epods-svg-icons/lib/Icons/ChatBubbleOutline';",
     },
   },
   {
@@ -12073,7 +12066,7 @@ export const data = [
       text: 'ChatBubble',
       tag: (size: string, color?: string) => <ChatBubble color={color} fontSize={size} />,
       ligature: 'chat_bubble',
-      description: 'import { ChatBubble } from "@epo/epods-svg-icons/lib/Icons/ChatBubble"',
+      description: "import { ChatBubble } from '@epo/epods-svg-icons/lib/Icons/ChatBubble';",
     },
   },
   {
@@ -12082,7 +12075,7 @@ export const data = [
       text: 'Chat',
       tag: (size: string, color?: string) => <Chat color={color} fontSize={size} />,
       ligature: 'chat',
-      description: 'import { Chat } from "@epo/epods-svg-icons/lib/Icons/Chat"',
+      description: "import { Chat } from '@epo/epods-svg-icons/lib/Icons/Chat';",
     },
   },
   {
@@ -12091,7 +12084,7 @@ export const data = [
       text: 'ChartMultiple',
       tag: (size: string, color?: string) => <ChartMultiple color={color} fontSize={size} />,
       ligature: 'chart_multiple',
-      description: 'import { ChartMultiple } from "@epo/epods-svg-icons/lib/Icons/ChartMultiple"',
+      description: "import { ChartMultiple } from '@epo/epods-svg-icons/lib/Icons/ChartMultiple';",
     },
   },
   {
@@ -12100,7 +12093,7 @@ export const data = [
       text: 'ChartBar',
       tag: (size: string, color?: string) => <ChartBar color={color} fontSize={size} />,
       ligature: 'chart_bar',
-      description: 'import { ChartBar } from "@epo/epods-svg-icons/lib/Icons/ChartBar"',
+      description: "import { ChartBar } from '@epo/epods-svg-icons/lib/Icons/ChartBar';",
     },
   },
   {
@@ -12109,7 +12102,7 @@ export const data = [
       text: 'ChangeHistory',
       tag: (size: string, color?: string) => <ChangeHistory color={color} fontSize={size} />,
       ligature: 'change_history',
-      description: 'import { ChangeHistory } from "@epo/epods-svg-icons/lib/Icons/ChangeHistory"',
+      description: "import { ChangeHistory } from '@epo/epods-svg-icons/lib/Icons/ChangeHistory';",
     },
   },
   {
@@ -12118,7 +12111,7 @@ export const data = [
       text: 'ChairmanFill',
       tag: (size: string, color?: string) => <ChairmanFill color={color} fontSize={size} />,
       ligature: 'chairman_fill',
-      description: 'import { ChairmanFill } from "@epo/epods-svg-icons/lib/Icons/ChairmanFill"',
+      description: "import { ChairmanFill } from '@epo/epods-svg-icons/lib/Icons/ChairmanFill';",
     },
   },
   {
@@ -12127,7 +12120,7 @@ export const data = [
       text: 'Chairman',
       tag: (size: string, color?: string) => <Chairman color={color} fontSize={size} />,
       ligature: 'chairman',
-      description: 'import { Chairman } from "@epo/epods-svg-icons/lib/Icons/Chairman"',
+      description: "import { Chairman } from '@epo/epods-svg-icons/lib/Icons/Chairman';",
     },
   },
   {
@@ -12136,7 +12129,7 @@ export const data = [
       text: 'ChairSchool',
       tag: (size: string, color?: string) => <ChairSchool color={color} fontSize={size} />,
       ligature: 'chair_school',
-      description: 'import { ChairSchool } from "@epo/epods-svg-icons/lib/Icons/ChairSchool"',
+      description: "import { ChairSchool } from '@epo/epods-svg-icons/lib/Icons/ChairSchool';",
     },
   },
   {
@@ -12145,7 +12138,7 @@ export const data = [
       text: 'Chair',
       tag: (size: string, color?: string) => <Chair color={color} fontSize={size} />,
       ligature: 'chair',
-      description: 'import { Chair } from "@epo/epods-svg-icons/lib/Icons/Chair"',
+      description: "import { Chair } from '@epo/epods-svg-icons/lib/Icons/Chair';",
     },
   },
   {
@@ -12154,7 +12147,7 @@ export const data = [
       text: 'CertificateOutline',
       tag: (size: string, color?: string) => <CertificateOutline color={color} fontSize={size} />,
       ligature: 'certificate_outline',
-      description: 'import { CertificateOutline } from "@epo/epods-svg-icons/lib/Icons/CertificateOutline"',
+      description: "import { CertificateOutline } from '@epo/epods-svg-icons/lib/Icons/CertificateOutline';",
     },
   },
   {
@@ -12163,7 +12156,7 @@ export const data = [
       text: 'CenterFocusWeak',
       tag: (size: string, color?: string) => <CenterFocusWeak color={color} fontSize={size} />,
       ligature: 'center_focus_weak',
-      description: 'import { CenterFocusWeak } from "@epo/epods-svg-icons/lib/Icons/CenterFocusWeak"',
+      description: "import { CenterFocusWeak } from '@epo/epods-svg-icons/lib/Icons/CenterFocusWeak';",
     },
   },
   {
@@ -12172,7 +12165,7 @@ export const data = [
       text: 'CenterFocusStrong',
       tag: (size: string, color?: string) => <CenterFocusStrong color={color} fontSize={size} />,
       ligature: 'center_focus_strong',
-      description: 'import { CenterFocusStrong } from "@epo/epods-svg-icons/lib/Icons/CenterFocusStrong"',
+      description: "import { CenterFocusStrong } from '@epo/epods-svg-icons/lib/Icons/CenterFocusStrong';",
     },
   },
   {
@@ -12181,7 +12174,7 @@ export const data = [
       text: 'CastForEducation',
       tag: (size: string, color?: string) => <CastForEducation color={color} fontSize={size} />,
       ligature: 'cast_for_education',
-      description: 'import { CastForEducation } from "@epo/epods-svg-icons/lib/Icons/CastForEducation"',
+      description: "import { CastForEducation } from '@epo/epods-svg-icons/lib/Icons/CastForEducation';",
     },
   },
   {
@@ -12190,7 +12183,7 @@ export const data = [
       text: 'CastConnected',
       tag: (size: string, color?: string) => <CastConnected color={color} fontSize={size} />,
       ligature: 'cast_connected',
-      description: 'import { CastConnected } from "@epo/epods-svg-icons/lib/Icons/CastConnected"',
+      description: "import { CastConnected } from '@epo/epods-svg-icons/lib/Icons/CastConnected';",
     },
   },
   {
@@ -12199,7 +12192,7 @@ export const data = [
       text: 'Cast',
       tag: (size: string, color?: string) => <Cast color={color} fontSize={size} />,
       ligature: 'cast',
-      description: 'import { Cast } from "@epo/epods-svg-icons/lib/Icons/Cast"',
+      description: "import { Cast } from '@epo/epods-svg-icons/lib/Icons/Cast';",
     },
   },
   {
@@ -12208,7 +12201,7 @@ export const data = [
       text: 'Casino',
       tag: (size: string, color?: string) => <Casino color={color} fontSize={size} />,
       ligature: 'casino',
-      description: 'import { Casino } from "@epo/epods-svg-icons/lib/Icons/Casino"',
+      description: "import { Casino } from '@epo/epods-svg-icons/lib/Icons/Casino';",
     },
   },
   {
@@ -12217,7 +12210,7 @@ export const data = [
       text: 'CashMultiple',
       tag: (size: string, color?: string) => <CashMultiple color={color} fontSize={size} />,
       ligature: 'cash_multiple',
-      description: 'import { CashMultiple } from "@epo/epods-svg-icons/lib/Icons/CashMultiple"',
+      description: "import { CashMultiple } from '@epo/epods-svg-icons/lib/Icons/CashMultiple';",
     },
   },
   {
@@ -12226,7 +12219,7 @@ export const data = [
       text: 'CashCheck',
       tag: (size: string, color?: string) => <CashCheck color={color} fontSize={size} />,
       ligature: 'cash_check',
-      description: 'import { CashCheck } from "@epo/epods-svg-icons/lib/Icons/CashCheck"',
+      description: "import { CashCheck } from '@epo/epods-svg-icons/lib/Icons/CashCheck';",
     },
   },
   {
@@ -12235,7 +12228,7 @@ export const data = [
       text: 'Cash',
       tag: (size: string, color?: string) => <Cash color={color} fontSize={size} />,
       ligature: 'cash',
-      description: 'import { Cash } from "@epo/epods-svg-icons/lib/Icons/Cash"',
+      description: "import { Cash } from '@epo/epods-svg-icons/lib/Icons/Cash';",
     },
   },
   {
@@ -12244,7 +12237,7 @@ export const data = [
       text: 'CardTravel',
       tag: (size: string, color?: string) => <CardTravel color={color} fontSize={size} />,
       ligature: 'card_travel',
-      description: 'import { CardTravel } from "@epo/epods-svg-icons/lib/Icons/CardTravel"',
+      description: "import { CardTravel } from '@epo/epods-svg-icons/lib/Icons/CardTravel';",
     },
   },
   {
@@ -12253,7 +12246,7 @@ export const data = [
       text: 'CardMembership',
       tag: (size: string, color?: string) => <CardMembership color={color} fontSize={size} />,
       ligature: 'card_membership',
-      description: 'import { CardMembership } from "@epo/epods-svg-icons/lib/Icons/CardMembership"',
+      description: "import { CardMembership } from '@epo/epods-svg-icons/lib/Icons/CardMembership';",
     },
   },
   {
@@ -12262,7 +12255,7 @@ export const data = [
       text: 'CardGiftcard',
       tag: (size: string, color?: string) => <CardGiftcard color={color} fontSize={size} />,
       ligature: 'redeem',
-      description: 'import { CardGiftcard } from "@epo/epods-svg-icons/lib/Icons/CardGiftcard"',
+      description: "import { CardGiftcard } from '@epo/epods-svg-icons/lib/Icons/CardGiftcard';",
     },
   },
   {
@@ -12272,7 +12265,7 @@ export const data = [
       tag: (size: string, color?: string) => <CardAccountDetailsOutline color={color} fontSize={size} />,
       ligature: 'card_account_details_outline',
       description:
-        'import { CardAccountDetailsOutline } from "@epo/epods-svg-icons/lib/Icons/CardAccountDetailsOutline"',
+        "import { CardAccountDetailsOutline } from '@epo/epods-svg-icons/lib/Icons/CardAccountDetailsOutline';",
     },
   },
   {
@@ -12281,7 +12274,7 @@ export const data = [
       text: 'CarEmergency',
       tag: (size: string, color?: string) => <CarEmergency color={color} fontSize={size} />,
       ligature: 'car_emergency',
-      description: 'import { CarEmergency } from "@epo/epods-svg-icons/lib/Icons/CarEmergency"',
+      description: "import { CarEmergency } from '@epo/epods-svg-icons/lib/Icons/CarEmergency';",
     },
   },
   {
@@ -12290,7 +12283,7 @@ export const data = [
       text: 'CarBrakeParking',
       tag: (size: string, color?: string) => <CarBrakeParking color={color} fontSize={size} />,
       ligature: 'car_brake_parking',
-      description: 'import { CarBrakeParking } from "@epo/epods-svg-icons/lib/Icons/CarBrakeParking"',
+      description: "import { CarBrakeParking } from '@epo/epods-svg-icons/lib/Icons/CarBrakeParking';",
     },
   },
   {
@@ -12299,7 +12292,7 @@ export const data = [
       text: 'CanopeeOutline',
       tag: (size: string, color?: string) => <CanopeeOutline color={color} fontSize={size} />,
       ligature: 'donut_small_outline',
-      description: 'import { CanopeeOutline } from "@epo/epods-svg-icons/lib/Icons/CanopeeOutline"',
+      description: "import { CanopeeOutline } from '@epo/epods-svg-icons/lib/Icons/CanopeeOutline';",
     },
   },
   {
@@ -12308,7 +12301,7 @@ export const data = [
       text: 'Canopee',
       tag: (size: string, color?: string) => <Canopee color={color} fontSize={size} />,
       ligature: 'donut_small',
-      description: 'import { Canopee } from "@epo/epods-svg-icons/lib/Icons/Canopee"',
+      description: "import { Canopee } from '@epo/epods-svg-icons/lib/Icons/Canopee';",
     },
   },
   {
@@ -12317,7 +12310,7 @@ export const data = [
       text: 'Cancel',
       tag: (size: string, color?: string) => <Cancel color={color} fontSize={size} />,
       ligature: 'cancel',
-      description: 'import { Cancel } from "@epo/epods-svg-icons/lib/Icons/Cancel"',
+      description: "import { Cancel } from '@epo/epods-svg-icons/lib/Icons/Cancel';",
     },
   },
   {
@@ -12326,7 +12319,7 @@ export const data = [
       text: 'CameraRoll',
       tag: (size: string, color?: string) => <CameraRoll color={color} fontSize={size} />,
       ligature: 'camera_roll',
-      description: 'import { CameraRoll } from "@epo/epods-svg-icons/lib/Icons/CameraRoll"',
+      description: "import { CameraRoll } from '@epo/epods-svg-icons/lib/Icons/CameraRoll';",
     },
   },
   {
@@ -12335,7 +12328,7 @@ export const data = [
       text: 'CameraRear',
       tag: (size: string, color?: string) => <CameraRear color={color} fontSize={size} />,
       ligature: 'camera_rear',
-      description: 'import { CameraRear } from "@epo/epods-svg-icons/lib/Icons/CameraRear"',
+      description: "import { CameraRear } from '@epo/epods-svg-icons/lib/Icons/CameraRear';",
     },
   },
   {
@@ -12344,7 +12337,7 @@ export const data = [
       text: 'CameraFront',
       tag: (size: string, color?: string) => <CameraFront color={color} fontSize={size} />,
       ligature: 'camera_front',
-      description: 'import { CameraFront } from "@epo/epods-svg-icons/lib/Icons/CameraFront"',
+      description: "import { CameraFront } from '@epo/epods-svg-icons/lib/Icons/CameraFront';",
     },
   },
   {
@@ -12353,7 +12346,7 @@ export const data = [
       text: 'CameraEnhance',
       tag: (size: string, color?: string) => <CameraEnhance color={color} fontSize={size} />,
       ligature: 'camera_enhance',
-      description: 'import { CameraEnhance } from "@epo/epods-svg-icons/lib/Icons/CameraEnhance"',
+      description: "import { CameraEnhance } from '@epo/epods-svg-icons/lib/Icons/CameraEnhance';",
     },
   },
   {
@@ -12362,7 +12355,7 @@ export const data = [
       text: 'CameraAlt',
       tag: (size: string, color?: string) => <CameraAlt color={color} fontSize={size} />,
       ligature: 'photo_camera',
-      description: 'import { CameraAlt } from "@epo/epods-svg-icons/lib/Icons/CameraAlt"',
+      description: "import { CameraAlt } from '@epo/epods-svg-icons/lib/Icons/CameraAlt';",
     },
   },
   {
@@ -12371,7 +12364,7 @@ export const data = [
       text: 'Camera',
       tag: (size: string, color?: string) => <Camera color={color} fontSize={size} />,
       ligature: 'camera',
-      description: 'import { Camera } from "@epo/epods-svg-icons/lib/Icons/Camera"',
+      description: "import { Camera } from '@epo/epods-svg-icons/lib/Icons/Camera';",
     },
   },
   {
@@ -12380,7 +12373,7 @@ export const data = [
       text: 'CallToAction',
       tag: (size: string, color?: string) => <CallToAction color={color} fontSize={size} />,
       ligature: 'call_to_action',
-      description: 'import { CallToAction } from "@epo/epods-svg-icons/lib/Icons/CallToAction"',
+      description: "import { CallToAction } from '@epo/epods-svg-icons/lib/Icons/CallToAction';",
     },
   },
   {
@@ -12389,7 +12382,7 @@ export const data = [
       text: 'CallSplit',
       tag: (size: string, color?: string) => <CallSplit color={color} fontSize={size} />,
       ligature: 'call_split',
-      description: 'import { CallSplit } from "@epo/epods-svg-icons/lib/Icons/CallSplit"',
+      description: "import { CallSplit } from '@epo/epods-svg-icons/lib/Icons/CallSplit';",
     },
   },
   {
@@ -12398,7 +12391,7 @@ export const data = [
       text: 'CallReceived',
       tag: (size: string, color?: string) => <CallReceived color={color} fontSize={size} />,
       ligature: 'call_received',
-      description: 'import { CallReceived } from "@epo/epods-svg-icons/lib/Icons/CallReceived"',
+      description: "import { CallReceived } from '@epo/epods-svg-icons/lib/Icons/CallReceived';",
     },
   },
   {
@@ -12407,7 +12400,7 @@ export const data = [
       text: 'CallMissedOutgoing',
       tag: (size: string, color?: string) => <CallMissedOutgoing color={color} fontSize={size} />,
       ligature: 'call_missed_outgoing',
-      description: 'import { CallMissedOutgoing } from "@epo/epods-svg-icons/lib/Icons/CallMissedOutgoing"',
+      description: "import { CallMissedOutgoing } from '@epo/epods-svg-icons/lib/Icons/CallMissedOutgoing';",
     },
   },
   {
@@ -12416,7 +12409,7 @@ export const data = [
       text: 'CallMissed',
       tag: (size: string, color?: string) => <CallMissed color={color} fontSize={size} />,
       ligature: 'call_missed',
-      description: 'import { CallMissed } from "@epo/epods-svg-icons/lib/Icons/CallMissed"',
+      description: "import { CallMissed } from '@epo/epods-svg-icons/lib/Icons/CallMissed';",
     },
   },
   {
@@ -12425,7 +12418,7 @@ export const data = [
       text: 'CallMerge',
       tag: (size: string, color?: string) => <CallMerge color={color} fontSize={size} />,
       ligature: 'merge_type',
-      description: 'import { CallMerge } from "@epo/epods-svg-icons/lib/Icons/CallMerge"',
+      description: "import { CallMerge } from '@epo/epods-svg-icons/lib/Icons/CallMerge';",
     },
   },
   {
@@ -12434,7 +12427,7 @@ export const data = [
       text: 'CallMade',
       tag: (size: string, color?: string) => <CallMade color={color} fontSize={size} />,
       ligature: 'call_made',
-      description: 'import { CallMade } from "@epo/epods-svg-icons/lib/Icons/CallMade"',
+      description: "import { CallMade } from '@epo/epods-svg-icons/lib/Icons/CallMade';",
     },
   },
   {
@@ -12443,7 +12436,7 @@ export const data = [
       text: 'CallEnd',
       tag: (size: string, color?: string) => <CallEnd color={color} fontSize={size} />,
       ligature: 'call_end',
-      description: 'import { CallEnd } from "@epo/epods-svg-icons/lib/Icons/CallEnd"',
+      description: "import { CallEnd } from '@epo/epods-svg-icons/lib/Icons/CallEnd';",
     },
   },
   {
@@ -12452,7 +12445,7 @@ export const data = [
       text: 'Call',
       tag: (size: string, color?: string) => <Call color={color} fontSize={size} />,
       ligature: 'phone',
-      description: 'import { Call } from "@epo/epods-svg-icons/lib/Icons/Call"',
+      description: "import { Call } from '@epo/epods-svg-icons/lib/Icons/Call';",
     },
   },
   {
@@ -12461,7 +12454,7 @@ export const data = [
       text: 'CalendarToday',
       tag: (size: string, color?: string) => <CalendarToday color={color} fontSize={size} />,
       ligature: 'calendar_today',
-      description: 'import { CalendarToday } from "@epo/epods-svg-icons/lib/Icons/CalendarToday"',
+      description: "import { CalendarToday } from '@epo/epods-svg-icons/lib/Icons/CalendarToday';",
     },
   },
   {
@@ -12470,7 +12463,7 @@ export const data = [
       text: 'CalendarStar',
       tag: (size: string, color?: string) => <CalendarStar color={color} fontSize={size} />,
       ligature: 'calendar_star',
-      description: 'import { CalendarStar } from "@epo/epods-svg-icons/lib/Icons/CalendarStar"',
+      description: "import { CalendarStar } from '@epo/epods-svg-icons/lib/Icons/CalendarStar';",
     },
   },
   {
@@ -12479,7 +12472,7 @@ export const data = [
       text: 'CalendarMonth',
       tag: (size: string, color?: string) => <CalendarMonth color={color} fontSize={size} />,
       ligature: 'calendar_month',
-      description: 'import { CalendarMonth } from "@epo/epods-svg-icons/lib/Icons/CalendarMonth"',
+      description: "import { CalendarMonth } from '@epo/epods-svg-icons/lib/Icons/CalendarMonth';",
     },
   },
   {
@@ -12488,7 +12481,7 @@ export const data = [
       text: 'CalendarCursor',
       tag: (size: string, color?: string) => <CalendarCursor color={color} fontSize={size} />,
       ligature: 'calendar_cursor',
-      description: 'import { CalendarCursor } from "@epo/epods-svg-icons/lib/Icons/CalendarCursor"',
+      description: "import { CalendarCursor } from '@epo/epods-svg-icons/lib/Icons/CalendarCursor';",
     },
   },
   {
@@ -12497,7 +12490,7 @@ export const data = [
       text: 'CalendarClock',
       tag: (size: string, color?: string) => <CalendarClock color={color} fontSize={size} />,
       ligature: 'calendar_clock',
-      description: 'import { CalendarClock } from "@epo/epods-svg-icons/lib/Icons/CalendarClock"',
+      description: "import { CalendarClock } from '@epo/epods-svg-icons/lib/Icons/CalendarClock';",
     },
   },
   {
@@ -12506,7 +12499,7 @@ export const data = [
       text: 'CaledarRoom',
       tag: (size: string, color?: string) => <CaledarRoom color={color} fontSize={size} />,
       ligature: 'room_availability',
-      description: 'import { CaledarRoom } from "@epo/epods-svg-icons/lib/Icons/CaledarRoom"',
+      description: "import { CaledarRoom } from '@epo/epods-svg-icons/lib/Icons/CaledarRoom';",
     },
   },
   {
@@ -12515,7 +12508,7 @@ export const data = [
       text: 'Cake',
       tag: (size: string, color?: string) => <Cake color={color} fontSize={size} />,
       ligature: 'cake',
-      description: 'import { Cake } from "@epo/epods-svg-icons/lib/Icons/Cake"',
+      description: "import { Cake } from '@epo/epods-svg-icons/lib/Icons/Cake';",
     },
   },
   {
@@ -12524,7 +12517,7 @@ export const data = [
       text: 'Cached',
       tag: (size: string, color?: string) => <Cached color={color} fontSize={size} />,
       ligature: 'cached',
-      description: 'import { Cached } from "@epo/epods-svg-icons/lib/Icons/Cached"',
+      description: "import { Cached } from '@epo/epods-svg-icons/lib/Icons/Cached';",
     },
   },
   {
@@ -12533,7 +12526,7 @@ export const data = [
       text: 'BusinessCenter',
       tag: (size: string, color?: string) => <BusinessCenter color={color} fontSize={size} />,
       ligature: 'business_center',
-      description: 'import { BusinessCenter } from "@epo/epods-svg-icons/lib/Icons/BusinessCenter"',
+      description: "import { BusinessCenter } from '@epo/epods-svg-icons/lib/Icons/BusinessCenter';",
     },
   },
   {
@@ -12542,7 +12535,7 @@ export const data = [
       text: 'Business',
       tag: (size: string, color?: string) => <Business color={color} fontSize={size} />,
       ligature: 'domain',
-      description: 'import { Business } from "@epo/epods-svg-icons/lib/Icons/Business"',
+      description: "import { Business } from '@epo/epods-svg-icons/lib/Icons/Business';",
     },
   },
   {
@@ -12551,7 +12544,7 @@ export const data = [
       text: 'BurstMode',
       tag: (size: string, color?: string) => <BurstMode color={color} fontSize={size} />,
       ligature: 'burst_mode',
-      description: 'import { BurstMode } from "@epo/epods-svg-icons/lib/Icons/BurstMode"',
+      description: "import { BurstMode } from '@epo/epods-svg-icons/lib/Icons/BurstMode';",
     },
   },
   {
@@ -12560,7 +12553,7 @@ export const data = [
       text: 'BullhornOutline',
       tag: (size: string, color?: string) => <BullhornOutline color={color} fontSize={size} />,
       ligature: 'bullhorn_outline',
-      description: 'import { BullhornOutline } from "@epo/epods-svg-icons/lib/Icons/BullhornOutline"',
+      description: "import { BullhornOutline } from '@epo/epods-svg-icons/lib/Icons/BullhornOutline';",
     },
   },
   {
@@ -12569,7 +12562,7 @@ export const data = [
       text: 'Bullhorn',
       tag: (size: string, color?: string) => <Bullhorn color={color} fontSize={size} />,
       ligature: 'bullhorn',
-      description: 'import { Bullhorn } from "@epo/epods-svg-icons/lib/Icons/Bullhorn"',
+      description: "import { Bullhorn } from '@epo/epods-svg-icons/lib/Icons/Bullhorn';",
     },
   },
   {
@@ -12578,7 +12571,7 @@ export const data = [
       text: 'BulkEdit',
       tag: (size: string, color?: string) => <BulkEdit color={color} fontSize={size} />,
       ligature: 'bulk_edit',
-      description: 'import { BulkEdit } from "@epo/epods-svg-icons/lib/Icons/BulkEdit"',
+      description: "import { BulkEdit } from '@epo/epods-svg-icons/lib/Icons/BulkEdit';",
     },
   },
   {
@@ -12587,7 +12580,7 @@ export const data = [
       text: 'BugReport',
       tag: (size: string, color?: string) => <BugReport color={color} fontSize={size} />,
       ligature: 'bug_report',
-      description: 'import { BugReport } from "@epo/epods-svg-icons/lib/Icons/BugReport"',
+      description: "import { BugReport } from '@epo/epods-svg-icons/lib/Icons/BugReport';",
     },
   },
   {
@@ -12596,7 +12589,7 @@ export const data = [
       text: 'BubbleChart',
       tag: (size: string, color?: string) => <BubbleChart color={color} fontSize={size} />,
       ligature: 'bubble_chart',
-      description: 'import { BubbleChart } from "@epo/epods-svg-icons/lib/Icons/BubbleChart"',
+      description: "import { BubbleChart } from '@epo/epods-svg-icons/lib/Icons/BubbleChart';",
     },
   },
   {
@@ -12605,7 +12598,7 @@ export const data = [
       text: 'Brush',
       tag: (size: string, color?: string) => <Brush color={color} fontSize={size} />,
       ligature: 'brush',
-      description: 'import { Brush } from "@epo/epods-svg-icons/lib/Icons/Brush"',
+      description: "import { Brush } from '@epo/epods-svg-icons/lib/Icons/Brush';",
     },
   },
   {
@@ -12614,7 +12607,7 @@ export const data = [
       text: 'BrokenImage',
       tag: (size: string, color?: string) => <BrokenImage color={color} fontSize={size} />,
       ligature: 'broken_image',
-      description: 'import { BrokenImage } from "@epo/epods-svg-icons/lib/Icons/BrokenImage"',
+      description: "import { BrokenImage } from '@epo/epods-svg-icons/lib/Icons/BrokenImage';",
     },
   },
   {
@@ -12623,7 +12616,7 @@ export const data = [
       text: 'BrightnessMedium',
       tag: (size: string, color?: string) => <BrightnessMedium color={color} fontSize={size} />,
       ligature: 'brightness_medium',
-      description: 'import { BrightnessMedium } from "@epo/epods-svg-icons/lib/Icons/BrightnessMedium"',
+      description: "import { BrightnessMedium } from '@epo/epods-svg-icons/lib/Icons/BrightnessMedium';",
     },
   },
   {
@@ -12632,7 +12625,7 @@ export const data = [
       text: 'BrightnessLow',
       tag: (size: string, color?: string) => <BrightnessLow color={color} fontSize={size} />,
       ligature: 'brightness_low',
-      description: 'import { BrightnessLow } from "@epo/epods-svg-icons/lib/Icons/BrightnessLow"',
+      description: "import { BrightnessLow } from '@epo/epods-svg-icons/lib/Icons/BrightnessLow';",
     },
   },
   {
@@ -12641,7 +12634,7 @@ export const data = [
       text: 'BrightnessHigh',
       tag: (size: string, color?: string) => <BrightnessHigh color={color} fontSize={size} />,
       ligature: 'brightness_high',
-      description: 'import { BrightnessHigh } from "@epo/epods-svg-icons/lib/Icons/BrightnessHigh"',
+      description: "import { BrightnessHigh } from '@epo/epods-svg-icons/lib/Icons/BrightnessHigh';",
     },
   },
   {
@@ -12650,7 +12643,7 @@ export const data = [
       text: 'BrightnessAuto',
       tag: (size: string, color?: string) => <BrightnessAuto color={color} fontSize={size} />,
       ligature: 'brightness_auto',
-      description: 'import { BrightnessAuto } from "@epo/epods-svg-icons/lib/Icons/BrightnessAuto"',
+      description: "import { BrightnessAuto } from '@epo/epods-svg-icons/lib/Icons/BrightnessAuto';",
     },
   },
   {
@@ -12659,7 +12652,7 @@ export const data = [
       text: 'BrightnessG',
       tag: (size: string, color?: string) => <BrightnessG color={color} fontSize={size} />,
       ligature: 'brightness_high',
-      description: 'import { BrightnessG } from "@epo/epods-svg-icons/lib/Icons/BrightnessG"',
+      description: "import { BrightnessG } from '@epo/epods-svg-icons/lib/Icons/BrightnessG';",
     },
   },
   {
@@ -12668,7 +12661,7 @@ export const data = [
       text: 'BrightnessF',
       tag: (size: string, color?: string) => <BrightnessF color={color} fontSize={size} />,
       ligature: 'brightness_medium',
-      description: 'import { BrightnessF } from "@epo/epods-svg-icons/lib/Icons/BrightnessF"',
+      description: "import { BrightnessF } from '@epo/epods-svg-icons/lib/Icons/BrightnessF';",
     },
   },
   {
@@ -12677,7 +12670,7 @@ export const data = [
       text: 'BrightnessE',
       tag: (size: string, color?: string) => <BrightnessE color={color} fontSize={size} />,
       ligature: 'brightness_low',
-      description: 'import { BrightnessE } from "@epo/epods-svg-icons/lib/Icons/BrightnessE"',
+      description: "import { BrightnessE } from '@epo/epods-svg-icons/lib/Icons/BrightnessE';",
     },
   },
   {
@@ -12686,7 +12679,7 @@ export const data = [
       text: 'BrightnessD',
       tag: (size: string, color?: string) => <BrightnessD color={color} fontSize={size} />,
       ligature: 'brightness_4',
-      description: 'import { BrightnessD } from "@epo/epods-svg-icons/lib/Icons/BrightnessD"',
+      description: "import { BrightnessD } from '@epo/epods-svg-icons/lib/Icons/BrightnessD';",
     },
   },
   {
@@ -12695,7 +12688,7 @@ export const data = [
       text: 'BrightnessC',
       tag: (size: string, color?: string) => <BrightnessC color={color} fontSize={size} />,
       ligature: 'brightness_3',
-      description: 'import { BrightnessC } from "@epo/epods-svg-icons/lib/Icons/BrightnessC"',
+      description: "import { BrightnessC } from '@epo/epods-svg-icons/lib/Icons/BrightnessC';",
     },
   },
   {
@@ -12704,7 +12697,7 @@ export const data = [
       text: 'BrightnessB',
       tag: (size: string, color?: string) => <BrightnessB color={color} fontSize={size} />,
       ligature: 'brightness_2',
-      description: 'import { BrightnessB } from "@epo/epods-svg-icons/lib/Icons/BrightnessB"',
+      description: "import { BrightnessB } from '@epo/epods-svg-icons/lib/Icons/BrightnessB';",
     },
   },
   {
@@ -12713,7 +12706,7 @@ export const data = [
       text: 'BrightnessA',
       tag: (size: string, color?: string) => <BrightnessA color={color} fontSize={size} />,
       ligature: 'brightness_1',
-      description: 'import { BrightnessA } from "@epo/epods-svg-icons/lib/Icons/BrightnessA"',
+      description: "import { BrightnessA } from '@epo/epods-svg-icons/lib/Icons/BrightnessA';",
     },
   },
   {
@@ -12722,7 +12715,7 @@ export const data = [
       text: 'BriefcaseCheckOutline',
       tag: (size: string, color?: string) => <BriefcaseCheckOutline color={color} fontSize={size} />,
       ligature: 'briefcase_check_outline',
-      description: 'import { BriefcaseCheckOutline } from "@epo/epods-svg-icons/lib/Icons/BriefcaseCheckOutline"',
+      description: "import { BriefcaseCheckOutline } from '@epo/epods-svg-icons/lib/Icons/BriefcaseCheckOutline';",
     },
   },
   {
@@ -12731,7 +12724,7 @@ export const data = [
       text: 'BriefcaseAccountOutline',
       tag: (size: string, color?: string) => <BriefcaseAccountOutline color={color} fontSize={size} />,
       ligature: 'briefcase_account_outline',
-      description: 'import { BriefcaseAccountOutline } from "@epo/epods-svg-icons/lib/Icons/BriefcaseAccountOutline"',
+      description: "import { BriefcaseAccountOutline } from '@epo/epods-svg-icons/lib/Icons/BriefcaseAccountOutline';",
     },
   },
   {
@@ -12740,7 +12733,7 @@ export const data = [
       text: 'BriefcaseAccount',
       tag: (size: string, color?: string) => <BriefcaseAccount color={color} fontSize={size} />,
       ligature: 'briefcase_account',
-      description: 'import { BriefcaseAccount } from "@epo/epods-svg-icons/lib/Icons/BriefcaseAccount"',
+      description: "import { BriefcaseAccount } from '@epo/epods-svg-icons/lib/Icons/BriefcaseAccount';",
     },
   },
   {
@@ -12749,7 +12742,7 @@ export const data = [
       text: 'BrandingWatermark',
       tag: (size: string, color?: string) => <BrandingWatermark color={color} fontSize={size} />,
       ligature: 'branding_watermark',
-      description: 'import { BrandingWatermark } from "@epo/epods-svg-icons/lib/Icons/BrandingWatermark"',
+      description: "import { BrandingWatermark } from '@epo/epods-svg-icons/lib/Icons/BrandingWatermark';",
     },
   },
   {
@@ -12758,7 +12751,7 @@ export const data = [
       text: 'Braille',
       tag: (size: string, color?: string) => <Braille color={color} fontSize={size} />,
       ligature: 'braille',
-      description: 'import { Braille } from "@epo/epods-svg-icons/lib/Icons/Braille"',
+      description: "import { Braille } from '@epo/epods-svg-icons/lib/Icons/Braille';",
     },
   },
   {
@@ -12767,7 +12760,7 @@ export const data = [
       text: 'BorderVertical',
       tag: (size: string, color?: string) => <BorderVertical color={color} fontSize={size} />,
       ligature: 'border_vertical',
-      description: 'import { BorderVertical } from "@epo/epods-svg-icons/lib/Icons/BorderVertical"',
+      description: "import { BorderVertical } from '@epo/epods-svg-icons/lib/Icons/BorderVertical';",
     },
   },
   {
@@ -12776,7 +12769,7 @@ export const data = [
       text: 'BorderTop',
       tag: (size: string, color?: string) => <BorderTop color={color} fontSize={size} />,
       ligature: 'border_top',
-      description: 'import { BorderTop } from "@epo/epods-svg-icons/lib/Icons/BorderTop"',
+      description: "import { BorderTop } from '@epo/epods-svg-icons/lib/Icons/BorderTop';",
     },
   },
   {
@@ -12785,7 +12778,7 @@ export const data = [
       text: 'BorderStyle',
       tag: (size: string, color?: string) => <BorderStyle color={color} fontSize={size} />,
       ligature: 'border_style',
-      description: 'import { BorderStyle } from "@epo/epods-svg-icons/lib/Icons/BorderStyle"',
+      description: "import { BorderStyle } from '@epo/epods-svg-icons/lib/Icons/BorderStyle';",
     },
   },
   {
@@ -12794,7 +12787,7 @@ export const data = [
       text: 'BorderRight',
       tag: (size: string, color?: string) => <BorderRight color={color} fontSize={size} />,
       ligature: 'border_right',
-      description: 'import { BorderRight } from "@epo/epods-svg-icons/lib/Icons/BorderRight"',
+      description: "import { BorderRight } from '@epo/epods-svg-icons/lib/Icons/BorderRight';",
     },
   },
   {
@@ -12803,7 +12796,7 @@ export const data = [
       text: 'BorderOuter',
       tag: (size: string, color?: string) => <BorderOuter color={color} fontSize={size} />,
       ligature: 'border_outer',
-      description: 'import { BorderOuter } from "@epo/epods-svg-icons/lib/Icons/BorderOuter"',
+      description: "import { BorderOuter } from '@epo/epods-svg-icons/lib/Icons/BorderOuter';",
     },
   },
   {
@@ -12812,7 +12805,7 @@ export const data = [
       text: 'BorderLeft',
       tag: (size: string, color?: string) => <BorderLeft color={color} fontSize={size} />,
       ligature: 'border_left',
-      description: 'import { BorderLeft } from "@epo/epods-svg-icons/lib/Icons/BorderLeft"',
+      description: "import { BorderLeft } from '@epo/epods-svg-icons/lib/Icons/BorderLeft';",
     },
   },
   {
@@ -12821,7 +12814,7 @@ export const data = [
       text: 'BorderInner',
       tag: (size: string, color?: string) => <BorderInner color={color} fontSize={size} />,
       ligature: 'border_inner',
-      description: 'import { BorderInner } from "@epo/epods-svg-icons/lib/Icons/BorderInner"',
+      description: "import { BorderInner } from '@epo/epods-svg-icons/lib/Icons/BorderInner';",
     },
   },
   {
@@ -12830,7 +12823,7 @@ export const data = [
       text: 'BorderHorizontal',
       tag: (size: string, color?: string) => <BorderHorizontal color={color} fontSize={size} />,
       ligature: 'border_horizontal',
-      description: 'import { BorderHorizontal } from "@epo/epods-svg-icons/lib/Icons/BorderHorizontal"',
+      description: "import { BorderHorizontal } from '@epo/epods-svg-icons/lib/Icons/BorderHorizontal';",
     },
   },
   {
@@ -12839,7 +12832,7 @@ export const data = [
       text: 'BorderColor',
       tag: (size: string, color?: string) => <BorderColor color={color} fontSize={size} />,
       ligature: 'border_color',
-      description: 'import { BorderColor } from "@epo/epods-svg-icons/lib/Icons/BorderColor"',
+      description: "import { BorderColor } from '@epo/epods-svg-icons/lib/Icons/BorderColor';",
     },
   },
   {
@@ -12848,7 +12841,7 @@ export const data = [
       text: 'BorderClear',
       tag: (size: string, color?: string) => <BorderClear color={color} fontSize={size} />,
       ligature: 'border_clear',
-      description: 'import { BorderClear } from "@epo/epods-svg-icons/lib/Icons/BorderClear"',
+      description: "import { BorderClear } from '@epo/epods-svg-icons/lib/Icons/BorderClear';",
     },
   },
   {
@@ -12857,7 +12850,7 @@ export const data = [
       text: 'BorderBottom',
       tag: (size: string, color?: string) => <BorderBottom color={color} fontSize={size} />,
       ligature: 'border_bottom',
-      description: 'import { BorderBottom } from "@epo/epods-svg-icons/lib/Icons/BorderBottom"',
+      description: "import { BorderBottom } from '@epo/epods-svg-icons/lib/Icons/BorderBottom';",
     },
   },
   {
@@ -12866,7 +12859,7 @@ export const data = [
       text: 'BorderAll',
       tag: (size: string, color?: string) => <BorderAll color={color} fontSize={size} />,
       ligature: 'border_all',
-      description: 'import { BorderAll } from "@epo/epods-svg-icons/lib/Icons/BorderAll"',
+      description: "import { BorderAll } from '@epo/epods-svg-icons/lib/Icons/BorderAll';",
     },
   },
   {
@@ -12875,7 +12868,7 @@ export const data = [
       text: 'Bookshelf',
       tag: (size: string, color?: string) => <Bookshelf color={color} fontSize={size} />,
       ligature: 'bookshelf',
-      description: 'import { Bookshelf } from "@epo/epods-svg-icons/lib/Icons/Bookshelf"',
+      description: "import { Bookshelf } from '@epo/epods-svg-icons/lib/Icons/Bookshelf';",
     },
   },
   {
@@ -12884,7 +12877,7 @@ export const data = [
       text: 'BookmarkOutline',
       tag: (size: string, color?: string) => <BookmarkOutline color={color} fontSize={size} />,
       ligature: 'bookmark_outline, collections_bookmark_outline',
-      description: 'import { BookmarkOutline } from "@epo/epods-svg-icons/lib/Icons/BookmarkOutline"',
+      description: "import { BookmarkOutline } from '@epo/epods-svg-icons/lib/Icons/BookmarkOutline';",
     },
   },
   {
@@ -12893,7 +12886,7 @@ export const data = [
       text: 'BookmarkBorder',
       tag: (size: string, color?: string) => <BookmarkBorder color={color} fontSize={size} />,
       ligature: 'turned_in_not',
-      description: 'import { BookmarkBorder } from "@epo/epods-svg-icons/lib/Icons/BookmarkBorder"',
+      description: "import { BookmarkBorder } from '@epo/epods-svg-icons/lib/Icons/BookmarkBorder';",
     },
   },
   {
@@ -12902,7 +12895,7 @@ export const data = [
       text: 'Bookmark',
       tag: (size: string, color?: string) => <Bookmark color={color} fontSize={size} />,
       ligature: 'turned_in',
-      description: 'import { Bookmark } from "@epo/epods-svg-icons/lib/Icons/Bookmark"',
+      description: "import { Bookmark } from '@epo/epods-svg-icons/lib/Icons/Bookmark';",
     },
   },
   {
@@ -12911,7 +12904,7 @@ export const data = [
       text: 'BookOpenVariant',
       tag: (size: string, color?: string) => <BookOpenVariant color={color} fontSize={size} />,
       ligature: 'book_open_variant, ddoc',
-      description: 'import { BookOpenVariant } from "@epo/epods-svg-icons/lib/Icons/BookOpenVariant"',
+      description: "import { BookOpenVariant } from '@epo/epods-svg-icons/lib/Icons/BookOpenVariant';",
     },
   },
   {
@@ -12920,7 +12913,7 @@ export const data = [
       text: 'BookEdit',
       tag: (size: string, color?: string) => <BookEdit color={color} fontSize={size} />,
       ligature: 'book_edit',
-      description: 'import { BookEdit } from "@epo/epods-svg-icons/lib/Icons/BookEdit"',
+      description: "import { BookEdit } from '@epo/epods-svg-icons/lib/Icons/BookEdit';",
     },
   },
   {
@@ -12929,7 +12922,7 @@ export const data = [
       text: 'BookAccountOutline',
       tag: (size: string, color?: string) => <BookAccountOutline color={color} fontSize={size} />,
       ligature: 'book_account_outline',
-      description: 'import { BookAccountOutline } from "@epo/epods-svg-icons/lib/Icons/BookAccountOutline"',
+      description: "import { BookAccountOutline } from '@epo/epods-svg-icons/lib/Icons/BookAccountOutline';",
     },
   },
   {
@@ -12938,7 +12931,7 @@ export const data = [
       text: 'Book',
       tag: (size: string, color?: string) => <Book color={color} fontSize={size} />,
       ligature: 'class',
-      description: 'import { Book } from "@epo/epods-svg-icons/lib/Icons/Book"',
+      description: "import { Book } from '@epo/epods-svg-icons/lib/Icons/Book';",
     },
   },
   {
@@ -12947,7 +12940,7 @@ export const data = [
       text: 'BmcdLogo',
       tag: (size: string, color?: string) => <BmcdLogo color={color} fontSize={size} />,
       ligature: 'BMCD_logo',
-      description: 'import { BmcdLogo } from "@epo/epods-svg-icons/lib/Icons/BmcdLogo"',
+      description: "import { BmcdLogo } from '@epo/epods-svg-icons/lib/Icons/BmcdLogo';",
     },
   },
   {
@@ -12956,7 +12949,7 @@ export const data = [
       text: 'Bmcd',
       tag: (size: string, color?: string) => <Bmcd color={color} fontSize={size} />,
       ligature: 'BMCD_logo',
-      description: 'import { Bmcd } from "@epo/epods-svg-icons/lib/Icons/Bmcd"',
+      description: "import { Bmcd } from '@epo/epods-svg-icons/lib/Icons/Bmcd';",
     },
   },
   {
@@ -12965,7 +12958,7 @@ export const data = [
       text: 'BlurOn',
       tag: (size: string, color?: string) => <BlurOn color={color} fontSize={size} />,
       ligature: 'blur_on',
-      description: 'import { BlurOn } from "@epo/epods-svg-icons/lib/Icons/BlurOn"',
+      description: "import { BlurOn } from '@epo/epods-svg-icons/lib/Icons/BlurOn';",
     },
   },
   {
@@ -12974,7 +12967,7 @@ export const data = [
       text: 'BlurOff',
       tag: (size: string, color?: string) => <BlurOff color={color} fontSize={size} />,
       ligature: 'blur_off',
-      description: 'import { BlurOff } from "@epo/epods-svg-icons/lib/Icons/BlurOff"',
+      description: "import { BlurOff } from '@epo/epods-svg-icons/lib/Icons/BlurOff';",
     },
   },
   {
@@ -12983,7 +12976,7 @@ export const data = [
       text: 'BlurLinear',
       tag: (size: string, color?: string) => <BlurLinear color={color} fontSize={size} />,
       ligature: 'blur_linear',
-      description: 'import { BlurLinear } from "@epo/epods-svg-icons/lib/Icons/BlurLinear"',
+      description: "import { BlurLinear } from '@epo/epods-svg-icons/lib/Icons/BlurLinear';",
     },
   },
   {
@@ -12992,7 +12985,7 @@ export const data = [
       text: 'BlurCircular',
       tag: (size: string, color?: string) => <BlurCircular color={color} fontSize={size} />,
       ligature: 'blur_circular',
-      description: 'import { BlurCircular } from "@epo/epods-svg-icons/lib/Icons/BlurCircular"',
+      description: "import { BlurCircular } from '@epo/epods-svg-icons/lib/Icons/BlurCircular';",
     },
   },
   {
@@ -13001,7 +12994,7 @@ export const data = [
       text: 'BluetoothSearching',
       tag: (size: string, color?: string) => <BluetoothSearching color={color} fontSize={size} />,
       ligature: 'bluetooth_searching',
-      description: 'import { BluetoothSearching } from "@epo/epods-svg-icons/lib/Icons/BluetoothSearching"',
+      description: "import { BluetoothSearching } from '@epo/epods-svg-icons/lib/Icons/BluetoothSearching';",
     },
   },
   {
@@ -13010,7 +13003,7 @@ export const data = [
       text: 'BluetoothDisabled',
       tag: (size: string, color?: string) => <BluetoothDisabled color={color} fontSize={size} />,
       ligature: 'bluetooth_disabled',
-      description: 'import { BluetoothDisabled } from "@epo/epods-svg-icons/lib/Icons/BluetoothDisabled"',
+      description: "import { BluetoothDisabled } from '@epo/epods-svg-icons/lib/Icons/BluetoothDisabled';",
     },
   },
   {
@@ -13019,7 +13012,7 @@ export const data = [
       text: 'BluetoothConnected',
       tag: (size: string, color?: string) => <BluetoothConnected color={color} fontSize={size} />,
       ligature: 'bluetooth_connected',
-      description: 'import { BluetoothConnected } from "@epo/epods-svg-icons/lib/Icons/BluetoothConnected"',
+      description: "import { BluetoothConnected } from '@epo/epods-svg-icons/lib/Icons/BluetoothConnected';",
     },
   },
   {
@@ -13028,7 +13021,7 @@ export const data = [
       text: 'BluetoothAudio',
       tag: (size: string, color?: string) => <BluetoothAudio color={color} fontSize={size} />,
       ligature: 'bluetooth_searching',
-      description: 'import { BluetoothAudio } from "@epo/epods-svg-icons/lib/Icons/BluetoothAudio"',
+      description: "import { BluetoothAudio } from '@epo/epods-svg-icons/lib/Icons/BluetoothAudio';",
     },
   },
   {
@@ -13037,7 +13030,7 @@ export const data = [
       text: 'Bluetooth',
       tag: (size: string, color?: string) => <Bluetooth color={color} fontSize={size} />,
       ligature: 'bluetooth',
-      description: 'import { Bluetooth } from "@epo/epods-svg-icons/lib/Icons/Bluetooth"',
+      description: "import { Bluetooth } from '@epo/epods-svg-icons/lib/Icons/Bluetooth';",
     },
   },
   {
@@ -13046,7 +13039,7 @@ export const data = [
       text: 'Block',
       tag: (size: string, color?: string) => <Block color={color} fontSize={size} />,
       ligature: 'block',
-      description: 'import { Block } from "@epo/epods-svg-icons/lib/Icons/Block"',
+      description: "import { Block } from '@epo/epods-svg-icons/lib/Icons/Block';",
     },
   },
   {
@@ -13055,7 +13048,7 @@ export const data = [
       text: 'Biotech',
       tag: (size: string, color?: string) => <Biotech color={color} fontSize={size} />,
       ligature: 'biotech',
-      description: 'import { Biotech } from "@epo/epods-svg-icons/lib/Icons/Biotech"',
+      description: "import { Biotech } from '@epo/epods-svg-icons/lib/Icons/Biotech';",
     },
   },
   {
@@ -13064,7 +13057,7 @@ export const data = [
       text: 'Biblio',
       tag: (size: string, color?: string) => <Biblio color={color} fontSize={size} />,
       ligature: 'biblio',
-      description: 'import { Biblio } from "@epo/epods-svg-icons/lib/Icons/Biblio"',
+      description: "import { Biblio } from '@epo/epods-svg-icons/lib/Icons/Biblio';",
     },
   },
   {
@@ -13073,7 +13066,7 @@ export const data = [
       text: 'Beenhere',
       tag: (size: string, color?: string) => <Beenhere color={color} fontSize={size} />,
       ligature: 'beenhere',
-      description: 'import { Beenhere } from "@epo/epods-svg-icons/lib/Icons/Beenhere"',
+      description: "import { Beenhere } from '@epo/epods-svg-icons/lib/Icons/Beenhere';",
     },
   },
   {
@@ -13082,7 +13075,7 @@ export const data = [
       text: 'BeachAccess',
       tag: (size: string, color?: string) => <BeachAccess color={color} fontSize={size} />,
       ligature: 'beach_access',
-      description: 'import { BeachAccess } from "@epo/epods-svg-icons/lib/Icons/BeachAccess"',
+      description: "import { BeachAccess } from '@epo/epods-svg-icons/lib/Icons/BeachAccess';",
     },
   },
   {
@@ -13091,7 +13084,7 @@ export const data = [
       text: 'BatteryUnknown',
       tag: (size: string, color?: string) => <BatteryUnknown color={color} fontSize={size} />,
       ligature: 'battery_unknown',
-      description: 'import { BatteryUnknown } from "@epo/epods-svg-icons/lib/Icons/BatteryUnknown"',
+      description: "import { BatteryUnknown } from '@epo/epods-svg-icons/lib/Icons/BatteryUnknown';",
     },
   },
   {
@@ -13100,7 +13093,7 @@ export const data = [
       text: 'BatteryStd',
       tag: (size: string, color?: string) => <BatteryStd color={color} fontSize={size} />,
       ligature: 'battery_std',
-      description: 'import { BatteryStd } from "@epo/epods-svg-icons/lib/Icons/BatteryStd"',
+      description: "import { BatteryStd } from '@epo/epods-svg-icons/lib/Icons/BatteryStd';",
     },
   },
   {
@@ -13109,7 +13102,7 @@ export const data = [
       text: 'BatteryFull',
       tag: (size: string, color?: string) => <BatteryFull color={color} fontSize={size} />,
       ligature: 'battery_std',
-      description: 'import { BatteryFull } from "@epo/epods-svg-icons/lib/Icons/BatteryFull"',
+      description: "import { BatteryFull } from '@epo/epods-svg-icons/lib/Icons/BatteryFull';",
     },
   },
   {
@@ -13118,7 +13111,7 @@ export const data = [
       text: 'BatteryChargingFull',
       tag: (size: string, color?: string) => <BatteryChargingFull color={color} fontSize={size} />,
       ligature: 'battery_charging_full',
-      description: 'import { BatteryChargingFull } from "@epo/epods-svg-icons/lib/Icons/BatteryChargingFull"',
+      description: "import { BatteryChargingFull } from '@epo/epods-svg-icons/lib/Icons/BatteryChargingFull';",
     },
   },
   {
@@ -13127,7 +13120,7 @@ export const data = [
       text: 'BatteryAlert',
       tag: (size: string, color?: string) => <BatteryAlert color={color} fontSize={size} />,
       ligature: 'battery_alert',
-      description: 'import { BatteryAlert } from "@epo/epods-svg-icons/lib/Icons/BatteryAlert"',
+      description: "import { BatteryAlert } from '@epo/epods-svg-icons/lib/Icons/BatteryAlert';",
     },
   },
   {
@@ -13136,7 +13129,7 @@ export const data = [
       text: 'Backup',
       tag: (size: string, color?: string) => <Backup color={color} fontSize={size} />,
       ligature: 'cloud_upload',
-      description: 'import { Backup } from "@epo/epods-svg-icons/lib/Icons/Backup"',
+      description: "import { Backup } from '@epo/epods-svg-icons/lib/Icons/Backup';",
     },
   },
   {
@@ -13145,7 +13138,7 @@ export const data = [
       text: 'Backspace',
       tag: (size: string, color?: string) => <Backspace color={color} fontSize={size} />,
       ligature: 'backspace',
-      description: 'import { Backspace } from "@epo/epods-svg-icons/lib/Icons/Backspace"',
+      description: "import { Backspace } from '@epo/epods-svg-icons/lib/Icons/Backspace';",
     },
   },
   {
@@ -13154,7 +13147,7 @@ export const data = [
       text: 'AvTimer',
       tag: (size: string, color?: string) => <AvTimer color={color} fontSize={size} />,
       ligature: 'av_timer',
-      description: 'import { AvTimer } from "@epo/epods-svg-icons/lib/Icons/AvTimer"',
+      description: "import { AvTimer } from '@epo/epods-svg-icons/lib/Icons/AvTimer';",
     },
   },
   {
@@ -13163,7 +13156,7 @@ export const data = [
       text: 'Autorenew',
       tag: (size: string, color?: string) => <Autorenew color={color} fontSize={size} />,
       ligature: 'autorenew',
-      description: 'import { Autorenew } from "@epo/epods-svg-icons/lib/Icons/Autorenew"',
+      description: "import { Autorenew } from '@epo/epods-svg-icons/lib/Icons/Autorenew';",
     },
   },
   {
@@ -13172,7 +13165,7 @@ export const data = [
       text: 'AutoStoriesBlack',
       tag: (size: string, color?: string) => <AutoStoriesBlack color={color} fontSize={size} />,
       ligature: 'auto_stories_black',
-      description: 'import { AutoStoriesBlack } from "@epo/epods-svg-icons/lib/Icons/AutoStoriesBlack"',
+      description: "import { AutoStoriesBlack } from '@epo/epods-svg-icons/lib/Icons/AutoStoriesBlack';",
     },
   },
   {
@@ -13181,7 +13174,7 @@ export const data = [
       text: 'AutoStories',
       tag: (size: string, color?: string) => <AutoStories color={color} fontSize={size} />,
       ligature: 'auto_stories',
-      description: 'import { AutoStories } from "@epo/epods-svg-icons/lib/Icons/AutoStories"',
+      description: "import { AutoStories } from '@epo/epods-svg-icons/lib/Icons/AutoStories';",
     },
   },
   {
@@ -13190,7 +13183,7 @@ export const data = [
       text: 'Audiotrack',
       tag: (size: string, color?: string) => <Audiotrack color={color} fontSize={size} />,
       ligature: 'audiotrack',
-      description: 'import { Audiotrack } from "@epo/epods-svg-icons/lib/Icons/Audiotrack"',
+      description: "import { Audiotrack } from '@epo/epods-svg-icons/lib/Icons/Audiotrack';",
     },
   },
   {
@@ -13199,7 +13192,7 @@ export const data = [
       text: 'Attachment',
       tag: (size: string, color?: string) => <Attachment color={color} fontSize={size} />,
       ligature: 'attachment',
-      description: 'import { Attachment } from "@epo/epods-svg-icons/lib/Icons/Attachment"',
+      description: "import { Attachment } from '@epo/epods-svg-icons/lib/Icons/Attachment';",
     },
   },
   {
@@ -13208,7 +13201,7 @@ export const data = [
       text: 'AttachMoney',
       tag: (size: string, color?: string) => <AttachMoney color={color} fontSize={size} />,
       ligature: 'attach_money',
-      description: 'import { AttachMoney } from "@epo/epods-svg-icons/lib/Icons/AttachMoney"',
+      description: "import { AttachMoney } from '@epo/epods-svg-icons/lib/Icons/AttachMoney';",
     },
   },
   {
@@ -13217,7 +13210,7 @@ export const data = [
       text: 'AttachFile',
       tag: (size: string, color?: string) => <AttachFile color={color} fontSize={size} />,
       ligature: 'attach_file',
-      description: 'import { AttachFile } from "@epo/epods-svg-icons/lib/Icons/AttachFile"',
+      description: "import { AttachFile } from '@epo/epods-svg-icons/lib/Icons/AttachFile';",
     },
   },
   {
@@ -13226,7 +13219,7 @@ export const data = [
       text: 'Asterisk',
       tag: (size: string, color?: string) => <Asterisk color={color} fontSize={size} />,
       ligature: 'asterisk',
-      description: 'import { Asterisk } from "@epo/epods-svg-icons/lib/Icons/Asterisk"',
+      description: "import { Asterisk } from '@epo/epods-svg-icons/lib/Icons/Asterisk';",
     },
   },
   {
@@ -13235,7 +13228,7 @@ export const data = [
       text: 'AssistantPhoto',
       tag: (size: string, color?: string) => <AssistantPhoto color={color} fontSize={size} />,
       ligature: 'flag',
-      description: 'import { AssistantPhoto } from "@epo/epods-svg-icons/lib/Icons/AssistantPhoto"',
+      description: "import { AssistantPhoto } from '@epo/epods-svg-icons/lib/Icons/AssistantPhoto';",
     },
   },
   {
@@ -13244,7 +13237,7 @@ export const data = [
       text: 'Assistant',
       tag: (size: string, color?: string) => <Assistant color={color} fontSize={size} />,
       ligature: 'assistant',
-      description: 'import { Assistant } from "@epo/epods-svg-icons/lib/Icons/Assistant"',
+      description: "import { Assistant } from '@epo/epods-svg-icons/lib/Icons/Assistant';",
     },
   },
   {
@@ -13253,7 +13246,7 @@ export const data = [
       text: 'AssignmentTurnedIn',
       tag: (size: string, color?: string) => <AssignmentTurnedIn color={color} fontSize={size} />,
       ligature: 'assignment_turned_in',
-      description: 'import { AssignmentTurnedIn } from "@epo/epods-svg-icons/lib/Icons/AssignmentTurnedIn"',
+      description: "import { AssignmentTurnedIn } from '@epo/epods-svg-icons/lib/Icons/AssignmentTurnedIn';",
     },
   },
   {
@@ -13262,7 +13255,7 @@ export const data = [
       text: 'AssignmentReturned',
       tag: (size: string, color?: string) => <AssignmentReturned color={color} fontSize={size} />,
       ligature: 'assignment_returned',
-      description: 'import { AssignmentReturned } from "@epo/epods-svg-icons/lib/Icons/AssignmentReturned"',
+      description: "import { AssignmentReturned } from '@epo/epods-svg-icons/lib/Icons/AssignmentReturned';",
     },
   },
   {
@@ -13271,7 +13264,7 @@ export const data = [
       text: 'AssignmentReturn',
       tag: (size: string, color?: string) => <AssignmentReturn color={color} fontSize={size} />,
       ligature: 'assignment_return',
-      description: 'import { AssignmentReturn } from "@epo/epods-svg-icons/lib/Icons/AssignmentReturn"',
+      description: "import { AssignmentReturn } from '@epo/epods-svg-icons/lib/Icons/AssignmentReturn';",
     },
   },
   {
@@ -13280,7 +13273,7 @@ export const data = [
       text: 'AssignmentLate',
       tag: (size: string, color?: string) => <AssignmentLate color={color} fontSize={size} />,
       ligature: 'assignment_late',
-      description: 'import { AssignmentLate } from "@epo/epods-svg-icons/lib/Icons/AssignmentLate"',
+      description: "import { AssignmentLate } from '@epo/epods-svg-icons/lib/Icons/AssignmentLate';",
     },
   },
   {
@@ -13289,7 +13282,7 @@ export const data = [
       text: 'AssignmentInd',
       tag: (size: string, color?: string) => <AssignmentInd color={color} fontSize={size} />,
       ligature: 'assignment_ind',
-      description: 'import { AssignmentInd } from "@epo/epods-svg-icons/lib/Icons/AssignmentInd"',
+      description: "import { AssignmentInd } from '@epo/epods-svg-icons/lib/Icons/AssignmentInd';",
     },
   },
   {
@@ -13298,7 +13291,7 @@ export const data = [
       text: 'Assignment',
       tag: (size: string, color?: string) => <Assignment color={color} fontSize={size} />,
       ligature: 'assignment',
-      description: 'import { Assignment } from "@epo/epods-svg-icons/lib/Icons/Assignment"',
+      description: "import { Assignment } from '@epo/epods-svg-icons/lib/Icons/Assignment';",
     },
   },
   {
@@ -13307,7 +13300,7 @@ export const data = [
       text: 'Assessment',
       tag: (size: string, color?: string) => <Assessment color={color} fontSize={size} />,
       ligature: 'poll',
-      description: 'import { Assessment } from "@epo/epods-svg-icons/lib/Icons/Assessment"',
+      description: "import { Assessment } from '@epo/epods-svg-icons/lib/Icons/Assessment';",
     },
   },
   {
@@ -13316,7 +13309,7 @@ export const data = [
       text: 'AspectRatio',
       tag: (size: string, color?: string) => <AspectRatio color={color} fontSize={size} />,
       ligature: 'aspect_ratio',
-      description: 'import { AspectRatio } from "@epo/epods-svg-icons/lib/Icons/AspectRatio"',
+      description: "import { AspectRatio } from '@epo/epods-svg-icons/lib/Icons/AspectRatio';",
     },
   },
   {
@@ -13325,7 +13318,7 @@ export const data = [
       text: 'ArtTrack',
       tag: (size: string, color?: string) => <ArtTrack color={color} fontSize={size} />,
       ligature: 'art_track',
-      description: 'import { ArtTrack } from "@epo/epods-svg-icons/lib/Icons/ArtTrack"',
+      description: "import { ArtTrack } from '@epo/epods-svg-icons/lib/Icons/ArtTrack';",
     },
   },
   {
@@ -13334,7 +13327,7 @@ export const data = [
       text: 'ArrowUpward',
       tag: (size: string, color?: string) => <ArrowUpward color={color} fontSize={size} />,
       ligature: 'arrow_upward',
-      description: 'import { ArrowUpward } from "@epo/epods-svg-icons/lib/Icons/ArrowUpward"',
+      description: "import { ArrowUpward } from '@epo/epods-svg-icons/lib/Icons/ArrowUpward';",
     },
   },
   {
@@ -13343,7 +13336,7 @@ export const data = [
       text: 'ArrowSplitVertical',
       tag: (size: string, color?: string) => <ArrowSplitVertical color={color} fontSize={size} />,
       ligature: 'arrow_split_vertical',
-      description: 'import { ArrowSplitVertical } from "@epo/epods-svg-icons/lib/Icons/ArrowSplitVertical"',
+      description: "import { ArrowSplitVertical } from '@epo/epods-svg-icons/lib/Icons/ArrowSplitVertical';",
     },
   },
   {
@@ -13352,7 +13345,7 @@ export const data = [
       text: 'ArrowSplitHorizontal',
       tag: (size: string, color?: string) => <ArrowSplitHorizontal color={color} fontSize={size} />,
       ligature: 'arrow_split_horizontal',
-      description: 'import { ArrowSplitHorizontal } from "@epo/epods-svg-icons/lib/Icons/ArrowSplitHorizontal"',
+      description: "import { ArrowSplitHorizontal } from '@epo/epods-svg-icons/lib/Icons/ArrowSplitHorizontal';",
     },
   },
   {
@@ -13361,7 +13354,7 @@ export const data = [
       text: 'ArrowSplit',
       tag: (size: string, color?: string) => <ArrowSplit color={color} fontSize={size} />,
       ligature: 'arrow_split',
-      description: 'import { ArrowSplit } from "@epo/epods-svg-icons/lib/Icons/ArrowSplit"',
+      description: "import { ArrowSplit } from '@epo/epods-svg-icons/lib/Icons/ArrowSplit';",
     },
   },
   {
@@ -13370,7 +13363,7 @@ export const data = [
       text: 'ArrowSelect',
       tag: (size: string, color?: string) => <ArrowSelect color={color} fontSize={size} />,
       ligature: 'arrow_select',
-      description: 'import { ArrowSelect } from "@epo/epods-svg-icons/lib/Icons/ArrowSelect"',
+      description: "import { ArrowSelect } from '@epo/epods-svg-icons/lib/Icons/ArrowSelect';",
     },
   },
   {
@@ -13379,7 +13372,7 @@ export const data = [
       text: 'ArrowJoin',
       tag: (size: string, color?: string) => <ArrowJoin color={color} fontSize={size} />,
       ligature: 'arrow_join',
-      description: 'import { ArrowJoin } from "@epo/epods-svg-icons/lib/Icons/ArrowJoin"',
+      description: "import { ArrowJoin } from '@epo/epods-svg-icons/lib/Icons/ArrowJoin';",
     },
   },
   {
@@ -13388,7 +13381,7 @@ export const data = [
       text: 'ArrowForward',
       tag: (size: string, color?: string) => <ArrowForward color={color} fontSize={size} />,
       ligature: 'arrow_forward',
-      description: 'import { ArrowForward } from "@epo/epods-svg-icons/lib/Icons/ArrowForward"',
+      description: "import { ArrowForward } from '@epo/epods-svg-icons/lib/Icons/ArrowForward';",
     },
   },
   {
@@ -13397,7 +13390,7 @@ export const data = [
       text: 'ArrowExpandRight',
       tag: (size: string, color?: string) => <ArrowExpandRight color={color} fontSize={size} />,
       ligature: 'arrow_expand_right',
-      description: 'import { ArrowExpandRight } from "@epo/epods-svg-icons/lib/Icons/ArrowExpandRight"',
+      description: "import { ArrowExpandRight } from '@epo/epods-svg-icons/lib/Icons/ArrowExpandRight';",
     },
   },
   {
@@ -13406,7 +13399,7 @@ export const data = [
       text: 'ArrowDropUp',
       tag: (size: string, color?: string) => <ArrowDropUp color={color} fontSize={size} />,
       ligature: 'arrow_drop_up',
-      description: 'import { ArrowDropUp } from "@epo/epods-svg-icons/lib/Icons/ArrowDropUp"',
+      description: "import { ArrowDropUp } from '@epo/epods-svg-icons/lib/Icons/ArrowDropUp';",
     },
   },
   {
@@ -13415,7 +13408,7 @@ export const data = [
       text: 'ArrowDropDownCircle',
       tag: (size: string, color?: string) => <ArrowDropDownCircle color={color} fontSize={size} />,
       ligature: 'arrow_drop_down_circle',
-      description: 'import { ArrowDropDownCircle } from "@epo/epods-svg-icons/lib/Icons/ArrowDropDownCircle"',
+      description: "import { ArrowDropDownCircle } from '@epo/epods-svg-icons/lib/Icons/ArrowDropDownCircle';",
     },
   },
   {
@@ -13424,7 +13417,7 @@ export const data = [
       text: 'ArrowDropDown',
       tag: (size: string, color?: string) => <ArrowDropDown color={color} fontSize={size} />,
       ligature: 'arrow_drop_down',
-      description: 'import { ArrowDropDown } from "@epo/epods-svg-icons/lib/Icons/ArrowDropDown"',
+      description: "import { ArrowDropDown } from '@epo/epods-svg-icons/lib/Icons/ArrowDropDown';",
     },
   },
   {
@@ -13433,7 +13426,7 @@ export const data = [
       text: 'ArrowDraw',
       tag: (size: string, color?: string) => <ArrowDraw color={color} fontSize={size} />,
       ligature: 'arrow_draw',
-      description: 'import { ArrowDraw } from "@epo/epods-svg-icons/lib/Icons/ArrowDraw"',
+      description: "import { ArrowDraw } from '@epo/epods-svg-icons/lib/Icons/ArrowDraw';",
     },
   },
   {
@@ -13442,7 +13435,7 @@ export const data = [
       text: 'ArrowDownward',
       tag: (size: string, color?: string) => <ArrowDownward color={color} fontSize={size} />,
       ligature: 'arrow_downward',
-      description: 'import { ArrowDownward } from "@epo/epods-svg-icons/lib/Icons/ArrowDownward"',
+      description: "import { ArrowDownward } from '@epo/epods-svg-icons/lib/Icons/ArrowDownward';",
     },
   },
   {
@@ -13451,7 +13444,7 @@ export const data = [
       text: 'ArrowBack',
       tag: (size: string, color?: string) => <ArrowBack color={color} fontSize={size} />,
       ligature: 'arrow_back',
-      description: 'import { ArrowBack } from "@epo/epods-svg-icons/lib/Icons/ArrowBack"',
+      description: "import { ArrowBack } from '@epo/epods-svg-icons/lib/Icons/ArrowBack';",
     },
   },
   {
@@ -13460,7 +13453,7 @@ export const data = [
       text: 'ArchiveVariant',
       tag: (size: string, color?: string) => <ArchiveVariant color={color} fontSize={size} />,
       ligature: 'archive_variant',
-      description: 'import { ArchiveVariant } from "@epo/epods-svg-icons/lib/Icons/ArchiveVariant"',
+      description: "import { ArchiveVariant } from '@epo/epods-svg-icons/lib/Icons/ArchiveVariant';",
     },
   },
   {
@@ -13469,7 +13462,7 @@ export const data = [
       text: 'ArchiveOutline',
       tag: (size: string, color?: string) => <ArchiveOutline color={color} fontSize={size} />,
       ligature: 'archive_outline',
-      description: 'import { ArchiveOutline } from "@epo/epods-svg-icons/lib/Icons/ArchiveOutline"',
+      description: "import { ArchiveOutline } from '@epo/epods-svg-icons/lib/Icons/ArchiveOutline';",
     },
   },
   {
@@ -13478,7 +13471,7 @@ export const data = [
       text: 'ArchiveLock',
       tag: (size: string, color?: string) => <ArchiveLock color={color} fontSize={size} />,
       ligature: 'archive_lock',
-      description: 'import { ArchiveLock } from "@epo/epods-svg-icons/lib/Icons/ArchiveLock"',
+      description: "import { ArchiveLock } from '@epo/epods-svg-icons/lib/Icons/ArchiveLock';",
     },
   },
   {
@@ -13487,7 +13480,7 @@ export const data = [
       text: 'Archive',
       tag: (size: string, color?: string) => <Archive color={color} fontSize={size} />,
       ligature: 'archive',
-      description: 'import { Archive } from "@epo/epods-svg-icons/lib/Icons/Archive"',
+      description: "import { Archive } from '@epo/epods-svg-icons/lib/Icons/Archive';",
     },
   },
   {
@@ -13496,7 +13489,7 @@ export const data = [
       text: 'Apps',
       tag: (size: string, color?: string) => <Apps color={color} fontSize={size} />,
       ligature: 'apps',
-      description: 'import { Apps } from "@epo/epods-svg-icons/lib/Icons/Apps"',
+      description: "import { Apps } from '@epo/epods-svg-icons/lib/Icons/Apps';",
     },
   },
   {
@@ -13505,7 +13498,7 @@ export const data = [
       text: 'ApplicationCog',
       tag: (size: string, color?: string) => <ApplicationCog color={color} fontSize={size} />,
       ligature: 'application_cog',
-      description: 'import { ApplicationCog } from "@epo/epods-svg-icons/lib/Icons/ApplicationCog"',
+      description: "import { ApplicationCog } from '@epo/epods-svg-icons/lib/Icons/ApplicationCog';",
     },
   },
   {
@@ -13514,16 +13507,7 @@ export const data = [
       text: 'Application',
       tag: (size: string, color?: string) => <Application color={color} fontSize={size} />,
       ligature: 'application',
-      description: 'import { Application } from "@epo/epods-svg-icons/lib/Icons/Application"',
-    },
-  },
-  {
-    data: {
-      title: 'AnseraLogo',
-      text: 'AnseraLogo',
-      tag: (size: string, color?: string) => <AnseraLogo color={color} fontSize={size} />,
-      ligature: 'ansera_logo',
-      description: 'import { AnseraLogo } from "@epo/epods-svg-icons/lib/Icons/AnseraLogo"',
+      description: "import { Application } from '@epo/epods-svg-icons/lib/Icons/Application';",
     },
   },
   {
@@ -13532,7 +13516,7 @@ export const data = [
       text: 'Ansera',
       tag: (size: string, color?: string) => <Ansera color={color} fontSize={size} />,
       ligature: 'ansera_logo',
-      description: 'import { Ansera } from "@epo/epods-svg-icons/lib/Icons/Ansera"',
+      description: "import { Ansera } from '@epo/epods-svg-icons/lib/Icons/Ansera';",
     },
   },
   {
@@ -13541,7 +13525,7 @@ export const data = [
       text: 'Announcement',
       tag: (size: string, color?: string) => <Announcement color={color} fontSize={size} />,
       ligature: 'announcement',
-      description: 'import { Announcement } from "@epo/epods-svg-icons/lib/Icons/Announcement"',
+      description: "import { Announcement } from '@epo/epods-svg-icons/lib/Icons/Announcement';",
     },
   },
   {
@@ -13550,7 +13534,7 @@ export const data = [
       text: 'AnnotationsOff',
       tag: (size: string, color?: string) => <AnnotationsOff color={color} fontSize={size} />,
       ligature: 'annotations_off',
-      description: 'import { AnnotationsOff } from "@epo/epods-svg-icons/lib/Icons/AnnotationsOff"',
+      description: "import { AnnotationsOff } from '@epo/epods-svg-icons/lib/Icons/AnnotationsOff';",
     },
   },
   {
@@ -13559,7 +13543,7 @@ export const data = [
       text: 'Annotations',
       tag: (size: string, color?: string) => <Annotations color={color} fontSize={size} />,
       ligature: 'annotations',
-      description: 'import { Annotations } from "@epo/epods-svg-icons/lib/Icons/Annotations"',
+      description: "import { Annotations } from '@epo/epods-svg-icons/lib/Icons/Annotations';",
     },
   },
   {
@@ -13568,7 +13552,7 @@ export const data = [
       text: 'Android',
       tag: (size: string, color?: string) => <Android color={color} fontSize={size} />,
       ligature: 'android',
-      description: 'import { Android } from "@epo/epods-svg-icons/lib/Icons/Android"',
+      description: "import { Android } from '@epo/epods-svg-icons/lib/Icons/Android';",
     },
   },
   {
@@ -13577,7 +13561,7 @@ export const data = [
       text: 'Analyse',
       tag: (size: string, color?: string) => <Analyse color={color} fontSize={size} />,
       ligature: 'analyse',
-      description: 'import { Analyse } from "@epo/epods-svg-icons/lib/Icons/Analyse"',
+      description: "import { Analyse } from '@epo/epods-svg-icons/lib/Icons/Analyse';",
     },
   },
   {
@@ -13586,7 +13570,7 @@ export const data = [
       text: 'Alphabetical',
       tag: (size: string, color?: string) => <Alphabetical color={color} fontSize={size} />,
       ligature: 'alphabetical',
-      description: 'import { Alphabetical } from "@epo/epods-svg-icons/lib/Icons/Alphabetical"',
+      description: "import { Alphabetical } from '@epo/epods-svg-icons/lib/Icons/Alphabetical';",
     },
   },
   {
@@ -13595,7 +13579,7 @@ export const data = [
       text: 'AllOut',
       tag: (size: string, color?: string) => <AllOut color={color} fontSize={size} />,
       ligature: 'all_out',
-      description: 'import { AllOut } from "@epo/epods-svg-icons/lib/Icons/AllOut"',
+      description: "import { AllOut } from '@epo/epods-svg-icons/lib/Icons/AllOut';",
     },
   },
   {
@@ -13604,7 +13588,7 @@ export const data = [
       text: 'AllInclusiveBox',
       tag: (size: string, color?: string) => <AllInclusiveBox color={color} fontSize={size} />,
       ligature: 'all_inclusive_box',
-      description: 'import { AllInclusiveBox } from "@epo/epods-svg-icons/lib/Icons/AllInclusiveBox"',
+      description: "import { AllInclusiveBox } from '@epo/epods-svg-icons/lib/Icons/AllInclusiveBox';",
     },
   },
   {
@@ -13613,7 +13597,7 @@ export const data = [
       text: 'AllInclusive',
       tag: (size: string, color?: string) => <AllInclusive color={color} fontSize={size} />,
       ligature: 'all_inclusive',
-      description: 'import { AllInclusive } from "@epo/epods-svg-icons/lib/Icons/AllInclusive"',
+      description: "import { AllInclusive } from '@epo/epods-svg-icons/lib/Icons/AllInclusive';",
     },
   },
   {
@@ -13622,7 +13606,7 @@ export const data = [
       text: 'AlertRhombus',
       tag: (size: string, color?: string) => <AlertRhombus color={color} fontSize={size} />,
       ligature: 'alert_rhombus',
-      description: 'import { AlertRhombus } from "@epo/epods-svg-icons/lib/Icons/AlertRhombus"',
+      description: "import { AlertRhombus } from '@epo/epods-svg-icons/lib/Icons/AlertRhombus';",
     },
   },
   {
@@ -13631,7 +13615,7 @@ export const data = [
       text: 'Album',
       tag: (size: string, color?: string) => <Album color={color} fontSize={size} />,
       ligature: 'album',
-      description: 'import { Album } from "@epo/epods-svg-icons/lib/Icons/Album"',
+      description: "import { Album } from '@epo/epods-svg-icons/lib/Icons/Album';",
     },
   },
   {
@@ -13640,7 +13624,7 @@ export const data = [
       text: 'AlarmOn',
       tag: (size: string, color?: string) => <AlarmOn color={color} fontSize={size} />,
       ligature: 'alarm_on',
-      description: 'import { AlarmOn } from "@epo/epods-svg-icons/lib/Icons/AlarmOn"',
+      description: "import { AlarmOn } from '@epo/epods-svg-icons/lib/Icons/AlarmOn';",
     },
   },
   {
@@ -13649,7 +13633,7 @@ export const data = [
       text: 'AlarmOff',
       tag: (size: string, color?: string) => <AlarmOff color={color} fontSize={size} />,
       ligature: 'alarm_off',
-      description: 'import { AlarmOff } from "@epo/epods-svg-icons/lib/Icons/AlarmOff"',
+      description: "import { AlarmOff } from '@epo/epods-svg-icons/lib/Icons/AlarmOff';",
     },
   },
   {
@@ -13658,7 +13642,7 @@ export const data = [
       text: 'AlarmAdd',
       tag: (size: string, color?: string) => <AlarmAdd color={color} fontSize={size} />,
       ligature: 'alarm_add',
-      description: 'import { AlarmAdd } from "@epo/epods-svg-icons/lib/Icons/AlarmAdd"',
+      description: "import { AlarmAdd } from '@epo/epods-svg-icons/lib/Icons/AlarmAdd';",
     },
   },
   {
@@ -13667,7 +13651,7 @@ export const data = [
       text: 'Alarm',
       tag: (size: string, color?: string) => <Alarm color={color} fontSize={size} />,
       ligature: 'alarm, access_alarms',
-      description: 'import { Alarm } from "@epo/epods-svg-icons/lib/Icons/Alarm"',
+      description: "import { Alarm } from '@epo/epods-svg-icons/lib/Icons/Alarm';",
     },
   },
   {
@@ -13676,7 +13660,7 @@ export const data = [
       text: 'AirportShuttle',
       tag: (size: string, color?: string) => <AirportShuttle color={color} fontSize={size} />,
       ligature: 'airport_shuttle',
-      description: 'import { AirportShuttle } from "@epo/epods-svg-icons/lib/Icons/AirportShuttle"',
+      description: "import { AirportShuttle } from '@epo/epods-svg-icons/lib/Icons/AirportShuttle';",
     },
   },
   {
@@ -13685,7 +13669,7 @@ export const data = [
       text: 'Airport',
       tag: (size: string, color?: string) => <Airport color={color} fontSize={size} />,
       ligature: 'airport',
-      description: 'import { Airport } from "@epo/epods-svg-icons/lib/Icons/Airport"',
+      description: "import { Airport } from '@epo/epods-svg-icons/lib/Icons/Airport';",
     },
   },
   {
@@ -13694,7 +13678,7 @@ export const data = [
       text: 'Airplay',
       tag: (size: string, color?: string) => <Airplay color={color} fontSize={size} />,
       ligature: 'airplay',
-      description: 'import { Airplay } from "@epo/epods-svg-icons/lib/Icons/Airplay"',
+      description: "import { Airplay } from '@epo/epods-svg-icons/lib/Icons/Airplay';",
     },
   },
   {
@@ -13703,7 +13687,7 @@ export const data = [
       text: 'AirplanemodeInactive',
       tag: (size: string, color?: string) => <AirplanemodeInactive color={color} fontSize={size} />,
       ligature: 'airplanemode_inactive',
-      description: 'import { AirplanemodeInactive } from "@epo/epods-svg-icons/lib/Icons/AirplanemodeInactive"',
+      description: "import { AirplanemodeInactive } from '@epo/epods-svg-icons/lib/Icons/AirplanemodeInactive';",
     },
   },
   {
@@ -13712,7 +13696,7 @@ export const data = [
       text: 'AirplanemodeActive',
       tag: (size: string, color?: string) => <AirplanemodeActive color={color} fontSize={size} />,
       ligature: 'flight',
-      description: 'import { AirplanemodeActive } from "@epo/epods-svg-icons/lib/Icons/AirplanemodeActive"',
+      description: "import { AirplanemodeActive } from '@epo/epods-svg-icons/lib/Icons/AirplanemodeActive';",
     },
   },
   {
@@ -13721,7 +13705,8 @@ export const data = [
       text: 'AirlineSeatReclineNormal',
       tag: (size: string, color?: string) => <AirlineSeatReclineNormal color={color} fontSize={size} />,
       ligature: 'airline_seat_recline_normal',
-      description: 'import { AirlineSeatReclineNormal } from "@epo/epods-svg-icons/lib/Icons/AirlineSeatReclineNormal"',
+      description:
+        "import { AirlineSeatReclineNormal } from '@epo/epods-svg-icons/lib/Icons/AirlineSeatReclineNormal';",
     },
   },
   {
@@ -13730,7 +13715,7 @@ export const data = [
       text: 'AirlineSeatReclineExtra',
       tag: (size: string, color?: string) => <AirlineSeatReclineExtra color={color} fontSize={size} />,
       ligature: 'airline_seat_recline_extra',
-      description: 'import { AirlineSeatReclineExtra } from "@epo/epods-svg-icons/lib/Icons/AirlineSeatReclineExtra"',
+      description: "import { AirlineSeatReclineExtra } from '@epo/epods-svg-icons/lib/Icons/AirlineSeatReclineExtra';",
     },
   },
   {
@@ -13740,7 +13725,7 @@ export const data = [
       tag: (size: string, color?: string) => <AirlineSeatLegroomReduced color={color} fontSize={size} />,
       ligature: 'airline_seat_legroom_reduced',
       description:
-        'import { AirlineSeatLegroomReduced } from "@epo/epods-svg-icons/lib/Icons/AirlineSeatLegroomReduced"',
+        "import { AirlineSeatLegroomReduced } from '@epo/epods-svg-icons/lib/Icons/AirlineSeatLegroomReduced';",
     },
   },
   {
@@ -13749,7 +13734,8 @@ export const data = [
       text: 'AirlineSeatLegroomNormal',
       tag: (size: string, color?: string) => <AirlineSeatLegroomNormal color={color} fontSize={size} />,
       ligature: 'airline_seat_legroom_normal',
-      description: 'import { AirlineSeatLegroomNormal } from "@epo/epods-svg-icons/lib/Icons/AirlineSeatLegroomNormal"',
+      description:
+        "import { AirlineSeatLegroomNormal } from '@epo/epods-svg-icons/lib/Icons/AirlineSeatLegroomNormal';",
     },
   },
   {
@@ -13758,7 +13744,7 @@ export const data = [
       text: 'AirlineSeatLegroomExtra',
       tag: (size: string, color?: string) => <AirlineSeatLegroomExtra color={color} fontSize={size} />,
       ligature: 'airline_seat_legroom_extra',
-      description: 'import { AirlineSeatLegroomExtra } from "@epo/epods-svg-icons/lib/Icons/AirlineSeatLegroomExtra"',
+      description: "import { AirlineSeatLegroomExtra } from '@epo/epods-svg-icons/lib/Icons/AirlineSeatLegroomExtra';",
     },
   },
   {
@@ -13768,7 +13754,7 @@ export const data = [
       tag: (size: string, color?: string) => <AirlineSeatIndividualSuite color={color} fontSize={size} />,
       ligature: 'airline_seat_individual_suite',
       description:
-        'import { AirlineSeatIndividualSuite } from "@epo/epods-svg-icons/lib/Icons/AirlineSeatIndividualSuite"',
+        "import { AirlineSeatIndividualSuite } from '@epo/epods-svg-icons/lib/Icons/AirlineSeatIndividualSuite';",
     },
   },
   {
@@ -13777,7 +13763,7 @@ export const data = [
       text: 'AirlineSeatFlatAngled',
       tag: (size: string, color?: string) => <AirlineSeatFlatAngled color={color} fontSize={size} />,
       ligature: 'airline_seat_flat_angled',
-      description: 'import { AirlineSeatFlatAngled } from "@epo/epods-svg-icons/lib/Icons/AirlineSeatFlatAngled"',
+      description: "import { AirlineSeatFlatAngled } from '@epo/epods-svg-icons/lib/Icons/AirlineSeatFlatAngled';",
     },
   },
   {
@@ -13786,7 +13772,7 @@ export const data = [
       text: 'AirlineSeatFlat',
       tag: (size: string, color?: string) => <AirlineSeatFlat color={color} fontSize={size} />,
       ligature: 'airline_seat_flat',
-      description: 'import { AirlineSeatFlat } from "@epo/epods-svg-icons/lib/Icons/AirlineSeatFlat"',
+      description: "import { AirlineSeatFlat } from '@epo/epods-svg-icons/lib/Icons/AirlineSeatFlat';",
     },
   },
   {
@@ -13795,7 +13781,7 @@ export const data = [
       text: 'Adjust',
       tag: (size: string, color?: string) => <Adjust color={color} fontSize={size} />,
       ligature: 'adjust',
-      description: 'import { Adjust } from "@epo/epods-svg-icons/lib/Icons/Adjust"',
+      description: "import { Adjust } from '@epo/epods-svg-icons/lib/Icons/Adjust';",
     },
   },
   {
@@ -13804,7 +13790,7 @@ export const data = [
       text: 'AddedMatterCheck',
       tag: (size: string, color?: string) => <AddedMatterCheck color={color} fontSize={size} />,
       ligature: 'added_matter_check',
-      description: 'import { AddedMatterCheck } from "@epo/epods-svg-icons/lib/Icons/AddedMatterCheck"',
+      description: "import { AddedMatterCheck } from '@epo/epods-svg-icons/lib/Icons/AddedMatterCheck';",
     },
   },
   {
@@ -13813,7 +13799,7 @@ export const data = [
       text: 'AddTray',
       tag: (size: string, color?: string) => <AddTray color={color} fontSize={size} />,
       ligature: 'add_tray',
-      description: 'import { AddTray } from "@epo/epods-svg-icons/lib/Icons/AddTray"',
+      description: "import { AddTray } from '@epo/epods-svg-icons/lib/Icons/AddTray';",
     },
   },
   {
@@ -13822,7 +13808,7 @@ export const data = [
       text: 'AddToQueue',
       tag: (size: string, color?: string) => <AddToQueue color={color} fontSize={size} />,
       ligature: 'add_to_queue',
-      description: 'import { AddToQueue } from "@epo/epods-svg-icons/lib/Icons/AddToQueue"',
+      description: "import { AddToQueue } from '@epo/epods-svg-icons/lib/Icons/AddToQueue';",
     },
   },
   {
@@ -13831,7 +13817,7 @@ export const data = [
       text: 'AddToPhotos',
       tag: (size: string, color?: string) => <AddToPhotos color={color} fontSize={size} />,
       ligature: 'queue',
-      description: 'import { AddToPhotos } from "@epo/epods-svg-icons/lib/Icons/AddToPhotos"',
+      description: "import { AddToPhotos } from '@epo/epods-svg-icons/lib/Icons/AddToPhotos';",
     },
   },
   {
@@ -13840,7 +13826,7 @@ export const data = [
       text: 'AddToDrawer',
       tag: (size: string, color?: string) => <AddToDrawer color={color} fontSize={size} />,
       ligature: 'add_to_drawer',
-      description: 'import { AddToDrawer } from "@epo/epods-svg-icons/lib/Icons/AddToDrawer"',
+      description: "import { AddToDrawer } from '@epo/epods-svg-icons/lib/Icons/AddToDrawer';",
     },
   },
   {
@@ -13849,7 +13835,7 @@ export const data = [
       text: 'AddStickyNote',
       tag: (size: string, color?: string) => <AddStickyNote color={color} fontSize={size} />,
       ligature: 'add_sticky_note',
-      description: 'import { AddStickyNote } from "@epo/epods-svg-icons/lib/Icons/AddStickyNote"',
+      description: "import { AddStickyNote } from '@epo/epods-svg-icons/lib/Icons/AddStickyNote';",
     },
   },
   {
@@ -13858,7 +13844,7 @@ export const data = [
       text: 'AddShoppingCart',
       tag: (size: string, color?: string) => <AddShoppingCart color={color} fontSize={size} />,
       ligature: 'add_shopping_cart',
-      description: 'import { AddShoppingCart } from "@epo/epods-svg-icons/lib/Icons/AddShoppingCart"',
+      description: "import { AddShoppingCart } from '@epo/epods-svg-icons/lib/Icons/AddShoppingCart';",
     },
   },
   {
@@ -13867,7 +13853,7 @@ export const data = [
       text: 'AddMarker',
       tag: (size: string, color?: string) => <AddMarker color={color} fontSize={size} />,
       ligature: 'add_marker',
-      description: 'import { AddMarker } from "@epo/epods-svg-icons/lib/Icons/AddMarker"',
+      description: "import { AddMarker } from '@epo/epods-svg-icons/lib/Icons/AddMarker';",
     },
   },
   {
@@ -13876,7 +13862,7 @@ export const data = [
       text: 'AddLocation',
       tag: (size: string, color?: string) => <AddLocation color={color} fontSize={size} />,
       ligature: 'add_location',
-      description: 'import { AddLocation } from "@epo/epods-svg-icons/lib/Icons/AddLocation"',
+      description: "import { AddLocation } from '@epo/epods-svg-icons/lib/Icons/AddLocation';",
     },
   },
   {
@@ -13885,7 +13871,7 @@ export const data = [
       text: 'AddHighlights',
       tag: (size: string, color?: string) => <AddHighlights color={color} fontSize={size} />,
       ligature: 'add_highlights',
-      description: 'import { AddHighlights } from "@epo/epods-svg-icons/lib/Icons/AddHighlights"',
+      description: "import { AddHighlights } from '@epo/epods-svg-icons/lib/Icons/AddHighlights';",
     },
   },
   {
@@ -13894,7 +13880,7 @@ export const data = [
       text: 'AddHighlighter',
       tag: (size: string, color?: string) => <AddHighlighter color={color} fontSize={size} />,
       ligature: 'add_highlighter',
-      description: 'import { AddHighlighter } from "@epo/epods-svg-icons/lib/Icons/AddHighlighter"',
+      description: "import { AddHighlighter } from '@epo/epods-svg-icons/lib/Icons/AddHighlighter';",
     },
   },
   {
@@ -13903,7 +13889,7 @@ export const data = [
       text: 'AddCircleOutline',
       tag: (size: string, color?: string) => <AddCircleOutline color={color} fontSize={size} />,
       ligature: 'add_circle_outline',
-      description: 'import { AddCircleOutline } from "@epo/epods-svg-icons/lib/Icons/AddCircleOutline"',
+      description: "import { AddCircleOutline } from '@epo/epods-svg-icons/lib/Icons/AddCircleOutline';",
     },
   },
   {
@@ -13912,7 +13898,7 @@ export const data = [
       text: 'AddCircle',
       tag: (size: string, color?: string) => <AddCircle color={color} fontSize={size} />,
       ligature: 'add_circle',
-      description: 'import { AddCircle } from "@epo/epods-svg-icons/lib/Icons/AddCircle"',
+      description: "import { AddCircle } from '@epo/epods-svg-icons/lib/Icons/AddCircle';",
     },
   },
   {
@@ -13921,7 +13907,7 @@ export const data = [
       text: 'AddBox',
       tag: (size: string, color?: string) => <AddBox color={color} fontSize={size} />,
       ligature: 'add_box',
-      description: 'import { AddBox } from "@epo/epods-svg-icons/lib/Icons/AddBox"',
+      description: "import { AddBox } from '@epo/epods-svg-icons/lib/Icons/AddBox';",
     },
   },
   {
@@ -13930,7 +13916,7 @@ export const data = [
       text: 'AddBasketOutline',
       tag: (size: string, color?: string) => <AddBasketOutline color={color} fontSize={size} />,
       ligature: 'add_basket_outline',
-      description: 'import { AddBasketOutline } from "@epo/epods-svg-icons/lib/Icons/AddBasketOutline"',
+      description: "import { AddBasketOutline } from '@epo/epods-svg-icons/lib/Icons/AddBasketOutline';",
     },
   },
   {
@@ -13939,7 +13925,7 @@ export const data = [
       text: 'AddBasket',
       tag: (size: string, color?: string) => <AddBasket color={color} fontSize={size} />,
       ligature: 'add_basket',
-      description: 'import { AddBasket } from "@epo/epods-svg-icons/lib/Icons/AddBasket"',
+      description: "import { AddBasket } from '@epo/epods-svg-icons/lib/Icons/AddBasket';",
     },
   },
   {
@@ -13948,7 +13934,7 @@ export const data = [
       text: 'AddAlert',
       tag: (size: string, color?: string) => <AddAlert color={color} fontSize={size} />,
       ligature: 'add_alert',
-      description: 'import { AddAlert } from "@epo/epods-svg-icons/lib/Icons/AddAlert"',
+      description: "import { AddAlert } from '@epo/epods-svg-icons/lib/Icons/AddAlert';",
     },
   },
   {
@@ -13957,7 +13943,7 @@ export const data = [
       text: 'AddAlarm',
       tag: (size: string, color?: string) => <AddAlarm color={color} fontSize={size} />,
       ligature: 'alarm_add',
-      description: 'import { AddAlarm } from "@epo/epods-svg-icons/lib/Icons/AddAlarm"',
+      description: "import { AddAlarm } from '@epo/epods-svg-icons/lib/Icons/AddAlarm';",
     },
   },
   {
@@ -13966,7 +13952,7 @@ export const data = [
       text: 'AddAPhoto',
       tag: (size: string, color?: string) => <AddAPhoto color={color} fontSize={size} />,
       ligature: 'add_a_photo',
-      description: 'import { AddAPhoto } from "@epo/epods-svg-icons/lib/Icons/AddAPhoto"',
+      description: "import { AddAPhoto } from '@epo/epods-svg-icons/lib/Icons/AddAPhoto';",
     },
   },
   {
@@ -13975,7 +13961,7 @@ export const data = [
       text: 'Add',
       tag: (size: string, color?: string) => <Add color={color} fontSize={size} />,
       ligature: 'add',
-      description: 'import { Add } from "@epo/epods-svg-icons/lib/Icons/Add"',
+      description: "import { Add } from '@epo/epods-svg-icons/lib/Icons/Add';",
     },
   },
   {
@@ -13984,7 +13970,7 @@ export const data = [
       text: 'Adb',
       tag: (size: string, color?: string) => <Adb color={color} fontSize={size} />,
       ligature: 'adb',
-      description: 'import { Adb } from "@epo/epods-svg-icons/lib/Icons/Adb"',
+      description: "import { Adb } from '@epo/epods-svg-icons/lib/Icons/Adb';",
     },
   },
   {
@@ -13993,7 +13979,7 @@ export const data = [
       text: 'Actions',
       tag: (size: string, color?: string) => <Actions color={color} fontSize={size} />,
       ligature: 'actions',
-      description: 'import { Actions } from "@epo/epods-svg-icons/lib/Icons/Actions"',
+      description: "import { Actions } from '@epo/epods-svg-icons/lib/Icons/Actions';",
     },
   },
   {
@@ -14002,7 +13988,7 @@ export const data = [
       text: 'AccountTieOutline',
       tag: (size: string, color?: string) => <AccountTieOutline color={color} fontSize={size} />,
       ligature: 'account_tie_outline',
-      description: 'import { AccountTieOutline } from "@epo/epods-svg-icons/lib/Icons/AccountTieOutline"',
+      description: "import { AccountTieOutline } from '@epo/epods-svg-icons/lib/Icons/AccountTieOutline';",
     },
   },
   {
@@ -14011,7 +13997,7 @@ export const data = [
       text: 'AccountTie',
       tag: (size: string, color?: string) => <AccountTie color={color} fontSize={size} />,
       ligature: 'account_tie',
-      description: 'import { AccountTie } from "@epo/epods-svg-icons/lib/Icons/AccountTie"',
+      description: "import { AccountTie } from '@epo/epods-svg-icons/lib/Icons/AccountTie';",
     },
   },
   {
@@ -14020,7 +14006,8 @@ export const data = [
       text: 'AccountSupervisorOutline',
       tag: (size: string, color?: string) => <AccountSupervisorOutline color={color} fontSize={size} />,
       ligature: 'account_supervisor_outline',
-      description: 'import { AccountSupervisorOutline } from "@epo/epods-svg-icons/lib/Icons/AccountSupervisorOutline"',
+      description:
+        "import { AccountSupervisorOutline } from '@epo/epods-svg-icons/lib/Icons/AccountSupervisorOutline';",
     },
   },
   {
@@ -14030,7 +14017,7 @@ export const data = [
       tag: (size: string, color?: string) => <AccountSupervisorCircleOutline color={color} fontSize={size} />,
       ligature: 'account_supervisor_circle_outline',
       description:
-        'import { AccountSupervisorCircleOutline } from "@epo/epods-svg-icons/lib/Icons/AccountSupervisorCircleOutline"',
+        "import { AccountSupervisorCircleOutline } from '@epo/epods-svg-icons/lib/Icons/AccountSupervisorCircleOutline';",
     },
   },
   {
@@ -14039,7 +14026,7 @@ export const data = [
       text: 'AccountStarOutline',
       tag: (size: string, color?: string) => <AccountStarOutline color={color} fontSize={size} />,
       ligature: 'account_star_outline',
-      description: 'import { AccountStarOutline } from "@epo/epods-svg-icons/lib/Icons/AccountStarOutline"',
+      description: "import { AccountStarOutline } from '@epo/epods-svg-icons/lib/Icons/AccountStarOutline';",
     },
   },
   {
@@ -14048,7 +14035,7 @@ export const data = [
       text: 'AccountStar',
       tag: (size: string, color?: string) => <AccountStar color={color} fontSize={size} />,
       ligature: 'account_star',
-      description: 'import { AccountStar } from "@epo/epods-svg-icons/lib/Icons/AccountStar"',
+      description: "import { AccountStar } from '@epo/epods-svg-icons/lib/Icons/AccountStar';",
     },
   },
   {
@@ -14057,7 +14044,7 @@ export const data = [
       text: 'AccountReactivate',
       tag: (size: string, color?: string) => <AccountReactivate color={color} fontSize={size} />,
       ligature: 'account_reactivate',
-      description: 'import { AccountReactivate } from "@epo/epods-svg-icons/lib/Icons/AccountReactivate"',
+      description: "import { AccountReactivate } from '@epo/epods-svg-icons/lib/Icons/AccountReactivate';",
     },
   },
   {
@@ -14066,7 +14053,7 @@ export const data = [
       text: 'AccountQuestion',
       tag: (size: string, color?: string) => <AccountQuestion color={color} fontSize={size} />,
       ligature: 'account_question',
-      description: 'import { AccountQuestion } from "@epo/epods-svg-icons/lib/Icons/AccountQuestion"',
+      description: "import { AccountQuestion } from '@epo/epods-svg-icons/lib/Icons/AccountQuestion';",
     },
   },
   {
@@ -14075,7 +14062,7 @@ export const data = [
       text: 'AccountOutline',
       tag: (size: string, color?: string) => <AccountOutline color={color} fontSize={size} />,
       ligature: 'account_outline',
-      description: 'import { AccountOutline } from "@epo/epods-svg-icons/lib/Icons/AccountOutline"',
+      description: "import { AccountOutline } from '@epo/epods-svg-icons/lib/Icons/AccountOutline';",
     },
   },
   {
@@ -14085,7 +14072,7 @@ export const data = [
       tag: (size: string, color?: string) => <AccountMultiplePlusOutline color={color} fontSize={size} />,
       ligature: 'account_multiple_plus_outline',
       description:
-        'import { AccountMultiplePlusOutline } from "@epo/epods-svg-icons/lib/Icons/AccountMultiplePlusOutline"',
+        "import { AccountMultiplePlusOutline } from '@epo/epods-svg-icons/lib/Icons/AccountMultiplePlusOutline';",
     },
   },
   {
@@ -14094,7 +14081,7 @@ export const data = [
       text: 'AccountLockOutline',
       tag: (size: string, color?: string) => <AccountLockOutline color={color} fontSize={size} />,
       ligature: 'account_lock_outline',
-      description: 'import { AccountLockOutline } from "@epo/epods-svg-icons/lib/Icons/AccountLockOutline"',
+      description: "import { AccountLockOutline } from '@epo/epods-svg-icons/lib/Icons/AccountLockOutline';",
     },
   },
   {
@@ -14103,7 +14090,7 @@ export const data = [
       text: 'AccountLock',
       tag: (size: string, color?: string) => <AccountLock color={color} fontSize={size} />,
       ligature: 'account_lock',
-      description: 'import { AccountLock } from "@epo/epods-svg-icons/lib/Icons/AccountLock"',
+      description: "import { AccountLock } from '@epo/epods-svg-icons/lib/Icons/AccountLock';",
     },
   },
   {
@@ -14112,7 +14099,7 @@ export const data = [
       text: 'AccountEditOutline',
       tag: (size: string, color?: string) => <AccountEditOutline color={color} fontSize={size} />,
       ligature: 'account_edit_outline',
-      description: 'import { AccountEditOutline } from "@epo/epods-svg-icons/lib/Icons/AccountEditOutline"',
+      description: "import { AccountEditOutline } from '@epo/epods-svg-icons/lib/Icons/AccountEditOutline';",
     },
   },
   {
@@ -14121,7 +14108,7 @@ export const data = [
       text: 'AccountEdit',
       tag: (size: string, color?: string) => <AccountEdit color={color} fontSize={size} />,
       ligature: 'account_edit',
-      description: 'import { AccountEdit } from "@epo/epods-svg-icons/lib/Icons/AccountEdit"',
+      description: "import { AccountEdit } from '@epo/epods-svg-icons/lib/Icons/AccountEdit';",
     },
   },
   {
@@ -14130,7 +14117,7 @@ export const data = [
       text: 'AccountDetails',
       tag: (size: string, color?: string) => <AccountDetails color={color} fontSize={size} />,
       ligature: 'account_details',
-      description: 'import { AccountDetails } from "@epo/epods-svg-icons/lib/Icons/AccountDetails"',
+      description: "import { AccountDetails } from '@epo/epods-svg-icons/lib/Icons/AccountDetails';",
     },
   },
   {
@@ -14139,7 +14126,7 @@ export const data = [
       text: 'AccountConvertOutline',
       tag: (size: string, color?: string) => <AccountConvertOutline color={color} fontSize={size} />,
       ligature: 'account_convert_outline',
-      description: 'import { AccountConvertOutline } from "@epo/epods-svg-icons/lib/Icons/AccountConvertOutline"',
+      description: "import { AccountConvertOutline } from '@epo/epods-svg-icons/lib/Icons/AccountConvertOutline';",
     },
   },
   {
@@ -14148,7 +14135,7 @@ export const data = [
       text: 'AccountConvert',
       tag: (size: string, color?: string) => <AccountConvert color={color} fontSize={size} />,
       ligature: 'account_convert',
-      description: 'import { AccountConvert } from "@epo/epods-svg-icons/lib/Icons/AccountConvert"',
+      description: "import { AccountConvert } from '@epo/epods-svg-icons/lib/Icons/AccountConvert';",
     },
   },
   {
@@ -14157,7 +14144,7 @@ export const data = [
       text: 'AccountCircleOutline',
       tag: (size: string, color?: string) => <AccountCircleOutline color={color} fontSize={size} />,
       ligature: 'account_circle_outline',
-      description: 'import { AccountCircleOutline } from "@epo/epods-svg-icons/lib/Icons/AccountCircleOutline"',
+      description: "import { AccountCircleOutline } from '@epo/epods-svg-icons/lib/Icons/AccountCircleOutline';",
     },
   },
   {
@@ -14166,7 +14153,7 @@ export const data = [
       text: 'AccountCircle',
       tag: (size: string, color?: string) => <AccountCircle color={color} fontSize={size} />,
       ligature: 'account_circle',
-      description: 'import { AccountCircle } from "@epo/epods-svg-icons/lib/Icons/AccountCircle"',
+      description: "import { AccountCircle } from '@epo/epods-svg-icons/lib/Icons/AccountCircle';",
     },
   },
   {
@@ -14175,7 +14162,7 @@ export const data = [
       text: 'AccountChild',
       tag: (size: string, color?: string) => <AccountChild color={color} fontSize={size} />,
       ligature: 'account_child',
-      description: 'import { AccountChild } from "@epo/epods-svg-icons/lib/Icons/AccountChild"',
+      description: "import { AccountChild } from '@epo/epods-svg-icons/lib/Icons/AccountChild';",
     },
   },
   {
@@ -14184,7 +14171,7 @@ export const data = [
       text: 'AccountCheck',
       tag: (size: string, color?: string) => <AccountCheck color={color} fontSize={size} />,
       ligature: 'account_check',
-      description: 'import { AccountCheck } from "@epo/epods-svg-icons/lib/Icons/AccountCheck"',
+      description: "import { AccountCheck } from '@epo/epods-svg-icons/lib/Icons/AccountCheck';",
     },
   },
   {
@@ -14193,7 +14180,7 @@ export const data = [
       text: 'AccountCashOutline',
       tag: (size: string, color?: string) => <AccountCashOutline color={color} fontSize={size} />,
       ligature: 'account_cash_outline',
-      description: 'import { AccountCashOutline } from "@epo/epods-svg-icons/lib/Icons/AccountCashOutline"',
+      description: "import { AccountCashOutline } from '@epo/epods-svg-icons/lib/Icons/AccountCashOutline';",
     },
   },
   {
@@ -14202,7 +14189,7 @@ export const data = [
       text: 'AccountCash',
       tag: (size: string, color?: string) => <AccountCash color={color} fontSize={size} />,
       ligature: 'account_cash',
-      description: 'import { AccountCash } from "@epo/epods-svg-icons/lib/Icons/AccountCash"',
+      description: "import { AccountCash } from '@epo/epods-svg-icons/lib/Icons/AccountCash';",
     },
   },
   {
@@ -14211,7 +14198,7 @@ export const data = [
       text: 'AccountBox',
       tag: (size: string, color?: string) => <AccountBox color={color} fontSize={size} />,
       ligature: 'account_box',
-      description: 'import { AccountBox } from "@epo/epods-svg-icons/lib/Icons/AccountBox"',
+      description: "import { AccountBox } from '@epo/epods-svg-icons/lib/Icons/AccountBox';",
     },
   },
   {
@@ -14220,7 +14207,7 @@ export const data = [
       text: 'AccountBalance',
       tag: (size: string, color?: string) => <AccountBalance color={color} fontSize={size} />,
       ligature: 'account_balance',
-      description: 'import { AccountBalance } from "@epo/epods-svg-icons/lib/Icons/AccountBalance"',
+      description: "import { AccountBalance } from '@epo/epods-svg-icons/lib/Icons/AccountBalance';",
     },
   },
   {
@@ -14229,7 +14216,7 @@ export const data = [
       text: 'AccountArrowRight',
       tag: (size: string, color?: string) => <AccountArrowRight color={color} fontSize={size} />,
       ligature: 'account_arrow_right',
-      description: 'import { AccountArrowRight } from "@epo/epods-svg-icons/lib/Icons/AccountArrowRight"',
+      description: "import { AccountArrowRight } from '@epo/epods-svg-icons/lib/Icons/AccountArrowRight';",
     },
   },
   {
@@ -14238,7 +14225,7 @@ export const data = [
       text: 'Account',
       tag: (size: string, color?: string) => <Account color={color} fontSize={size} />,
       ligature: 'account',
-      description: 'import { Account } from "@epo/epods-svg-icons/lib/Icons/Account"',
+      description: "import { Account } from '@epo/epods-svg-icons/lib/Icons/Account';",
     },
   },
   {
@@ -14247,7 +14234,7 @@ export const data = [
       text: 'Accessible',
       tag: (size: string, color?: string) => <Accessible color={color} fontSize={size} />,
       ligature: 'accessible',
-      description: 'import { Accessible } from "@epo/epods-svg-icons/lib/Icons/Accessible"',
+      description: "import { Accessible } from '@epo/epods-svg-icons/lib/Icons/Accessible';",
     },
   },
   {
@@ -14256,7 +14243,7 @@ export const data = [
       text: 'Accessibility',
       tag: (size: string, color?: string) => <Accessibility color={color} fontSize={size} />,
       ligature: 'accessibility',
-      description: 'import { Accessibility } from "@epo/epods-svg-icons/lib/Icons/Accessibility"',
+      description: "import { Accessibility } from '@epo/epods-svg-icons/lib/Icons/Accessibility';",
     },
   },
   {
@@ -14265,7 +14252,7 @@ export const data = [
       text: 'AcUnit',
       tag: (size: string, color?: string) => <AcUnit color={color} fontSize={size} />,
       ligature: 'ac_unit',
-      description: 'import { AcUnit } from "@epo/epods-svg-icons/lib/Icons/AcUnit"',
+      description: "import { AcUnit } from '@epo/epods-svg-icons/lib/Icons/AcUnit';",
     },
   },
   {
@@ -14274,7 +14261,7 @@ export const data = [
       text: 'Abstract',
       tag: (size: string, color?: string) => <Abstract color={color} fontSize={size} />,
       ligature: 'abstract',
-      description: 'import { Abstract } from "@epo/epods-svg-icons/lib/Icons/Abstract"',
+      description: "import { Abstract } from '@epo/epods-svg-icons/lib/Icons/Abstract';",
     },
   },
   {
@@ -14283,7 +14270,7 @@ export const data = [
       text: 'SeCa',
       tag: (size: string, color?: string) => <SeCa color={color} fontSize={size} />,
       ligature: 'SeCa',
-      description: 'import { SeCa } from "@epo/epods-svg-icons/lib/Icons/SeCa"',
+      description: "import { SeCa } from '@epo/epods-svg-icons/lib/Icons/SeCa';",
     },
   },
   {
@@ -14292,7 +14279,7 @@ export const data = [
       text: 'FO',
       tag: (size: string, color?: string) => <FO color={color} fontSize={size} />,
       ligature: 'form_drafter_logo',
-      description: 'import { FO } from "@epo/epods-svg-icons/lib/Icons/FO"',
+      description: "import { FO } from '@epo/epods-svg-icons/lib/Icons/FO';",
     },
   },
   {
@@ -14301,7 +14288,7 @@ export const data = [
       text: 'CMLogo',
       tag: (size: string, color?: string) => <CMLogo color={color} fontSize={size} />,
       ligature: 'CM_logo',
-      description: 'import { CMLogo } from "@epo/epods-svg-icons/lib/Icons/CMLogo"',
+      description: "import { CMLogo } from '@epo/epods-svg-icons/lib/Icons/CMLogo';",
     },
   },
   {
@@ -14310,70 +14297,7 @@ export const data = [
       text: 'CdRotation',
       tag: (size: string, color?: string) => <CdRotation color={color} fontSize={size} />,
       ligature: 'd_rotation',
-      description: 'import { CdRotation } from "@epo/epods-svg-icons/lib/Icons/CdRotation"',
-    },
-  },
-  {
-    data: {
-      title: 'AiStars',
-      text: 'AiStars',
-      tag: (size: string, color?: string) => <AiStars color={color} fontSize={size} />,
-      ligature: 'ai_stars',
-      description: 'import { AiStars } from "@epo/epods-svg-icons/lib/Icons/AiStars"',
-    },
-  },
-  {
-    data: {
-      title: 'EditSquare',
-      text: 'EditSquare',
-      tag: (size: string, color?: string) => <EditSquare color={color} fontSize={size} />,
-      ligature: 'edit_square',
-      description: 'import { EditSquare } from "@epo/epods-svg-icons/lib/Icons/EditSquare"',
-    },
-  },
-  {
-    data: {
-      title: 'EditSquareOutline',
-      text: 'EditSquareOutline',
-      tag: (size: string, color?: string) => <EditSquareOutline color={color} fontSize={size} />,
-      ligature: 'edit_square_outline',
-      description: 'import { EditSquareOutline } from "@epo/epods-svg-icons/lib/Icons/EditSquareOutline"',
-    },
-  },
-  {
-    data: {
-      title: 'BoALogo',
-      text: 'BoALogo',
-      tag: (size: string, color?: string) => <BoALogo color={color} fontSize={size} />,
-      ligature: 'BoA_logo',
-      description: 'import { BoALogo } from "@epo/epods-svg-icons/lib/Icons/BoALogo"',
-    },
-  },
-  {
-    data: {
-      title: 'EDrexLogo',
-      text: 'EDrexLogo',
-      tag: (size: string, color?: string) => <EDrexLogo color={color} fontSize={size} />,
-      ligature: 'eDrex_logo',
-      description: 'import { EDrexLogo } from "@epo/epods-svg-icons/lib/Icons/EDrexLogo"',
-    },
-  },
-  {
-    data: {
-      title: 'SearchOverviewLogo',
-      text: 'SearchOverviewLogo',
-      tag: (size: string, color?: string) => <SearchOverviewLogo color={color} fontSize={size} />,
-      ligature: 'search_overview_logo',
-      description: 'import { SearchOverviewLogo } from "@epo/epods-svg-icons/lib/Icons/SearchOverviewLogo"',
-    },
-  },
-  {
-    data: {
-      title: 'FormatListNested',
-      text: 'FormatListNested',
-      tag: (size: string, color?: string) => <FormatListNested color={color} fontSize={size} />,
-      ligature: 'format_list_nested',
-      description: 'import { FormatListNested } from "@epo/epods-svg-icons/lib/Icons/FormatListNested"',
+      description: "import { CdRotation } from '@epo/epods-svg-icons/lib/Icons/CdRotation';",
     },
   },
 ];
