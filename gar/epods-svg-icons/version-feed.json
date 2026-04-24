@@ -1,0 +1,51 @@
+{
+  "package": "epods-svg-icons-v4",
+  "currentPolicy": "sliding-window-v1",
+  "lastUpdated": "2026-04-23T08:46:24.471Z",
+  "zones": {
+    "green": {
+      "versions": ["4.3.0", "4.2.0", "4.1.0"],
+      "support": "full",
+      "deprecationWarning": false
+    },
+    "yellow": {
+      "versions": [],
+      "support": "security-only",
+      "deprecationWarning": true
+    },
+    "red": {
+      "versions": [],
+      "support": "migration-only",
+      "emergencyMigration": true
+    }
+  },
+  "versions": [
+    {
+      "version": "4.3.0",
+      "status": "stable",
+      "zone": "green",
+      "publishedAt": "2026-04-21",
+      "slaEnd": "2027-07-31",
+      "tags": ["latest"],
+      "deprecated": false
+    },
+    {
+      "version": "4.2.0",
+      "status": "stable",
+      "zone": "green",
+      "publishedAt": "2025-10-20",
+      "slaEnd": "2027-06-30",
+      "tags": [],
+      "deprecated": false
+    },
+    {
+      "version": "4.1.0",
+      "status": "stable",
+      "zone": "green",
+      "publishedAt": "2025-07-30",
+      "slaEnd": "2027-05-31",
+      "tags": [],
+      "deprecated": false
+    }
+  ]
+}

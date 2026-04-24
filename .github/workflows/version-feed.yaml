@@ -19,6 +19,7 @@ on:
           - 'epods-ckeditor-component'
           - 'epods-ckeditor-build'
           - 'epods-product-patterns'
+          - 'epods-svg-icons'
 
 env:
   PACKAGE_NAME: ${{ github.event.inputs.package }}
