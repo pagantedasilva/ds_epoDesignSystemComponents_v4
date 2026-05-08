@@ -338,7 +338,7 @@ exports[`Header-next component is rendered 1`] = `
         role="img"
       >
         <img
-          alt="John Doe"
+          alt=""
           class="epo_f5 epo_f6 epo_f7 epo_f8 epo_b0 epo_ff epo_f9 epo_fa epo_fg epo_fb epo_fc epo_fd epo_fe"
         />
         <div

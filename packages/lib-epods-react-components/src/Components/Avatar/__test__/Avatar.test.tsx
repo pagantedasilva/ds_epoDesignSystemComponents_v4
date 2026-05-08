@@ -12,6 +12,7 @@ describe('Avatar name variations - with one name ("Zavatar")', () => {
   const AvatarComponent = wrappedWithTheme(<Avatar name="Zavatar"></Avatar>);
 
   afterEach(cleanup);
+
   expect.extend(toHaveNoViolations);
 
   test('has no a11y errors', async () => {
@@ -31,6 +32,7 @@ describe('Avatar name variations - with two names ("Avatar Component")', () => {
   const AvatarComponent = wrappedWithTheme(<Avatar name="Avatar Component"></Avatar>);
 
   afterEach(cleanup);
+
   expect.extend(toHaveNoViolations);
 
   test('has no a11y errors', async () => {
@@ -50,6 +52,7 @@ describe('Avatar name variations - with three names ("Avatar Middle Component")'
   const AvatarComponent = wrappedWithTheme(<Avatar name="Avatar Middle Component"></Avatar>);
 
   afterEach(cleanup);
+
   expect.extend(toHaveNoViolations);
 
   test('has no a11y errors', async () => {
@@ -71,6 +74,7 @@ describe('Avatar name variations - with double-barrelled name ("Avatar Barrelled
   const AvatarComponent = wrappedWithTheme(<Avatar name="Avatar Barrelled-Component"></Avatar>);
 
   afterEach(cleanup);
+
   expect.extend(toHaveNoViolations);
 
   test('has no a11y errors', async () => {
@@ -92,6 +96,7 @@ describe('Avatar name variations - name with apostrophe ("Avatar O\'Brien")', ()
   const AvatarComponent = wrappedWithTheme(<Avatar name="Avatar O'Brien"></Avatar>);
 
   afterEach(cleanup);
+
   expect.extend(toHaveNoViolations);
 
   test('has no a11y errors', async () => {
@@ -111,6 +116,7 @@ describe('Avatar name variations - with one letter name ("R")', () => {
   const AvatarComponent = wrappedWithTheme(<Avatar name="R"></Avatar>);
 
   afterEach(cleanup);
+
   expect.extend(toHaveNoViolations);
 
   test('has no a11y errors', async () => {
@@ -130,6 +136,7 @@ describe('Avatar name variations - with empty name ("")', () => {
   const AvatarComponent = wrappedWithTheme(<Avatar name=""></Avatar>);
 
   afterEach(cleanup);
+
   expect.extend(toHaveNoViolations);
 
   test('is rendered with no initials', () => {
@@ -159,6 +166,7 @@ describe('Avatar style variations - with name and size', () => {
   const AvatarComponent = wrappedWithTheme(<Avatar name="Florinel Maierean" size="x-large"></Avatar>);
 
   afterEach(cleanup);
+
   expect.extend(toHaveNoViolations);
 
   test('is rendered with defined attributes', () => {
@@ -202,12 +210,13 @@ describe('Avatar style variations - with name, size and src', () => {
   const AvatarComponent = wrappedWithTheme(<Avatar name={'Florinel Maierean'} size={'200px'} src={validSrc}></Avatar>);
 
   afterEach(cleanup);
+
   expect.extend(toHaveNoViolations);
 
   test('is rendered with defined attributes', () => {
     const { container } = render(<AvatarComponent />);
     const baseComponent = container.querySelector("div[name='Florinel Maierean']");
-    const imgComponent = container.querySelector("img[alt='Florinel Maierean']");
+    const imgComponent = container.querySelector('img');
 
     expect(baseComponent).toBeInTheDocument();
     expect(imgComponent).toBeInTheDocument();
@@ -252,6 +261,7 @@ describe('Avatar style variations - overriding Root style', () => {
   );
 
   afterEach(cleanup);
+
   expect.extend(toHaveNoViolations);
 
   test('is rendered with defined attributes', () => {
@@ -309,6 +319,7 @@ describe('Avatar style variations - overriding Root, Avatar and Initials style',
   );
 
   afterEach(cleanup);
+
   expect.extend(toHaveNoViolations);
 
   test('is rendered', () => {
@@ -358,6 +369,7 @@ describe('Avatar style variations - overriding Root, Avatar and Initials style (
   );
 
   afterEach(cleanup);
+
   expect.extend(toHaveNoViolations);
 
   test('is rendered', () => {
@@ -389,6 +401,7 @@ describe('Avatar style variations - Style for Root with theme', () => {
   );
 
   afterEach(cleanup);
+
   expect.extend(toHaveNoViolations);
 
   test('is rendered', () => {
@@ -413,6 +426,7 @@ describe('Avatar style variations - Style for Root without theme or size', () =>
   );
 
   afterEach(cleanup);
+
   expect.extend(toHaveNoViolations);
 
   test('is rendered', () => {
@@ -428,6 +442,7 @@ describe('Avatar style variations - Style for Root without theme or size', () =>
 
 describe('Overrides - Calling Style default functions for Root, Avatar', () => {
   afterEach(cleanup);
+
   expect.extend(toHaveNoViolations);
 
   // xtest('Root Style with size undefined', () => {
@@ -461,7 +476,7 @@ describe('Overrides - Calling Style default functions for Root, Avatar', () => {
   //expect(rootAns).toEqual(rootExpAns);
   // });
 
-  xtest('Avatar Style with size and didImageFailToLoad undefined', () => {
+  test.skip('Avatar Style with size and didImageFailToLoad undefined', () => {
     const avatarExpAns = {
       width: 'var(--epods--avatar-default-size)',
       minWidth: 'var(--epods--avatar-default-size)',

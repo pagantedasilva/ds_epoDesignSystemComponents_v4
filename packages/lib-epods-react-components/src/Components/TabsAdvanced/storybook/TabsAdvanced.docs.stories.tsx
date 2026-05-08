@@ -163,9 +163,9 @@ export const PlaygroundLite = (args: any) => {
     setTabs(newTabs);
   };
 
-  const handleAction = (event: IDropdownEvent, tabId) => {
+  const handleAction = (event: IDropdownEvent, tabId: string) => {
     switch (event.item.actionId) {
-      case CLONE_ACTION:
+      case CLONE_ACTION: {
         const selectedTab = tabs.find((tab) => tab.id === tabId);
         const selectedTabIndex = tabs.findIndex((tab) => tab.id === tabId);
         if (selectedTab) {
@@ -186,14 +186,16 @@ export const PlaygroundLite = (args: any) => {
           setTabs(tabsCopy);
         }
         break;
+      }
       case RENAME_ACTION:
         // Rename case is managed internally
         break;
-      case DELETE_ACTION:
+      case DELETE_ACTION: {
         const newDeleteTabs = tabs.filter((tab) => tab.id !== tabId);
         setTabs(newDeleteTabs);
         setSelectedTab(newDeleteTabs[0].id);
         break;
+      }
       case 'option-1':
         alert('Custom tab options');
         break;
@@ -233,7 +235,7 @@ export const PlaygroundLite = (args: any) => {
         activateTab={setSelectedTab}
         items={tabsWithCustomMenu}
         createTab={handleCreateTab}
-        activeItemId={selectedTab && selectedTab.toString()}
+        activeItemId={selectedTab?.toString()}
         allowCreate={args.allowCreate}
         allowEdit={args.allowEdit}
         allowDnd={args.allowDnd}

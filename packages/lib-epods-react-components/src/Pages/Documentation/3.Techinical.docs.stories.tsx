@@ -6,6 +6,7 @@ import Iconography_v3 from './markdown/Technical/ICONOGRAPHY_V3.md';
 import CKEditor_guide from './markdown/Technical/CKEDITOR_BUILD.md';
 import CKEditor_component_guide from './markdown/Technical/CKEDITOR_COMPONENT.md';
 import KeyboardShortcutManager_guide from './markdown/Technical/KEYBOARD_SHORTCUT_MANAGER.md';
+import Fonts from './markdown/Technical/FONTS.md';
 
 import './style.scss';
 
@@ -30,4 +31,8 @@ export const CKEditor_component = () => {
 };
 export const KeyboardShortcutManager = () => {
   return <MdPreview page={KeyboardShortcutManager_guide} />;
+};
+
+export const FontsDocs = () => {
+  return <MdPreview page={Fonts} />;
 };

@@ -1,0 +1,19 @@
+@layer primereact {
+  .p-galleria {
+    .p-galleria-indicators .p-galleria-indicator.p-highlight button {
+      background-color: $primaryColor;
+    }
+
+    &.p-galleria-indicator-onitem {
+      .p-galleria-indicators {
+        .p-galleria-indicator {
+          &.p-highlight {
+            button {
+              background: $primaryColor;
+            }
+          }
+        }
+      }
+    }
+  }
+}

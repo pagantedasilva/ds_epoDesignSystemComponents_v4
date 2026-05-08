@@ -1,6 +1,6 @@
 import React from 'react';
 
-import { HeaderNeutral, HeaderNeutralProps, HeaderDivider } from '..';
+import { HeaderNeutral, HeaderNeutralProps } from '..';
 import { Primary, ArgsTable, PRIMARY_STORY } from '@storybook/addon-docs/blocks';
 import { argTypes } from './config/argTypes';
 import { Decorator } from '../../../Utilities/Storybook/DocsDecorator';
@@ -46,11 +46,11 @@ export const FormalitiesUseCase = ({ ...args }: HeaderNeutralProps) => {
   const leftLayout = (
     <div className="d-flex align-items-center">
       <ApplicationNumber
+        size={args.size}
         number="EP20177698"
         procedureType="EP"
         contextMenu={<Button className="ml-s h-auto p-xs" theme="toggle" iconBefore="more_vert" />}
       />
-      <HeaderDivider />
     </div>
   );
 
@@ -78,9 +78,8 @@ export const FormalitiesUseCase = ({ ...args }: HeaderNeutralProps) => {
       <HeaderNeutral
         {...args}
         tooltipProductLogo={'Formalities'}
-        showProductLogoTooltipWhenViewportWidthHas={900}
         productLogo
-        productLogoContainer={<MIcon icon="toolbar_position_top" size="var(--epods--icon-medium)" />}
+        productLogoContainer={<MIcon icon="toolbar_position_top" size="medium" />}
         productName="Formalities"
         utilityConfigProps={{
           settings: {

@@ -5,6 +5,7 @@ import { Decorator } from '../../../Utilities/Storybook/DocsDecorator';
 import { argTypes } from './config/argTypes';
 import { examplesJson, infoDescription } from './config/DocsConfig';
 import TestIcon from '../../AppSwitcher/storybook/test-icon.svg';
+import { MIcon } from '../../Icon';
 import { AppSwitcher } from '../..';
 import { ActiveSideCanvas } from '../types';
 
@@ -136,6 +137,9 @@ const AppSwitcherContainer = () => {
 export const AppSwitcherCustomApps = () => {
   return (
     <HeaderNeutral
+      productLogo
+      tooltipProductLogo="Product Name"
+      productLogoContainer={<MIcon icon="toolbar_position_top" size="medium" />}
       productName="Product Name"
       utilityConfigProps={{
         [ActiveSideCanvas.APP_SWITCHER]: {

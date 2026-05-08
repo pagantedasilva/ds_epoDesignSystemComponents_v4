@@ -77,6 +77,7 @@ export const OnlyExtraUtilitiesButtonUseCase = ({ ...args }: HeaderNeutralProps)
   const leftLayout = (
     <div className="d-flex align-items-center">
       <ApplicationNumber
+        size={args.size}
         number="EP20177698"
         procedureType="EP"
         contextMenu={
@@ -207,8 +208,9 @@ export const OnlyExtraUtilitiesButtonUseCase = ({ ...args }: HeaderNeutralProps)
     <>
       <HeaderNeutral
         {...args}
+        tooltipProductLogo="Digital file repository"
         productLogo
-        productLogoContainer={<MIcon icon="toolbar_position_top" size="var(--epods--icon-medium)" />}
+        productLogoContainer={<MIcon icon="toolbar_position_top" size="medium" />}
         productName="Digital file repository"
         leftLayoutClassname={css({ width: '50%', display: 'flex' })}
         leftLayout={leftLayout}

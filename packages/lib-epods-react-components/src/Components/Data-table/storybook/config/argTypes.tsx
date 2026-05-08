@@ -882,7 +882,6 @@ export const argTypes = {
         summary: 'string',
       },
     },
-    defaultValue: '',
     control: {
       type: 'text',
     },

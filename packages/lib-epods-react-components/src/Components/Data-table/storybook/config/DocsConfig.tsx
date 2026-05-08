@@ -64,9 +64,7 @@ export const examplesJson = [
         title: 'Sorting Icon Hide',
         storyId: 'information-datatable-sortingiconhide--example',
         cols: 'col-12',
-        tags: [
-          { label: 'v3.0', theme: 'positive' },
-        ],
+        tags: [{ label: 'v3.0', theme: 'positive' }],
       },
     ],
   },

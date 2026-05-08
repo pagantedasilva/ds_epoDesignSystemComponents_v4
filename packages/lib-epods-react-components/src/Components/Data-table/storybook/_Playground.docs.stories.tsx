@@ -4,16 +4,22 @@ import { Badge } from '../../Badge';
 import { Button } from '../../Button';
 import { Column } from '../../Column';
 import { data2 as data } from '../../Data-tree/storybook/exampleData';
-import { Input } from '../../Input';
 import { Tag } from '../../Tag';
 
 import { ArgsTable, PRIMARY_STORY, Primary } from '@storybook/addon-docs';
 import { Decorator } from '../../../Utilities/Storybook/DocsDecorator';
 import { examplesJson, infoDescription } from './config/DocsConfig';
 import { argTypes } from './config/argTypes';
+import {
+  DataTableRowReorderEvent,
+  DataTableSelectionSingleChangeEvent,
+  DataTableValue,
+  DataTableValueArray,
+} from 'primereact/datatable';
+import { DemoTableTitleWithSearch } from './helpers';
 
 export default {
-  title: 'Information/Datatable',
+  title: 'Information/DataTable',
   component: DataTable,
   argTypes: argTypes,
   parameters: {
@@ -40,87 +46,68 @@ export const PlaygroundLite = ({
 }: any) => {
   const [items, setItems] = useState(data);
 
-  const [globalFilterValue, setGlobalFilter] = useState<any>(null);
-  const toast = useRef<any>(null);
+  const [globalFilterValue, setGlobalFilterValue] = useState<string | null>(null);
+  const toast = useRef<{ show: (msg: unknown) => void } | null>(null);
   const dt = createRef();
 
-  const [selectedCars3, setSelectedCars3] = useState<any>(null);
+  const [selectedCars3, setSelectedCars3] = useState<DataTableValue>({});
   const [_selectable, _setSelectable] = useState(true);
 
-  const globalSearchPlaceholder = 'Search';
-
   const headerBar = (
-    <>
-      <div className="mt-n-s2">
-        <div className="d-flex align-items-center justify-content-between px-l">
-          <h3 className="my-m">Table title</h3>
-          <div className="p-datatable-search">
-            <Input
-              type="search"
-              onChange={(e: any) => {
-                setGlobalFilter((e.target as HTMLInputElement).value);
-              }}
-              placeholder={globalSearchPlaceholder}
-              aria-label="Real label"
-              iconBefore="search"
-            />
-          </div>
-        </div>
-        <span className="hr mx-n-s d-block my-0" />
-        <div className="py-s  px-l">
-          <b>{selectedCars3?.length || 0} Selected </b>
-          <Button size={size} className="ml-m" shape="first" disabled={!_selectable} theme="secondary">
-            Bulk action
-          </Button>
-          <Button size={size} shape="last" disabled={!_selectable} theme="secondary">
-            Bulk action
-          </Button>
-          <Button
-            size={size}
-            className="ml-m"
-            theme="toggle"
-            isSelected={!_selectable}
-            onClick={() => {
-              _setSelectable(!_selectable);
-            }}
-          >
-            Reordenable
-          </Button>
-        </div>
-        <span className="hr mx-n-s d-block my-0" />
+    <div className="mt-n-s2">
+      <DemoTableTitleWithSearch setGlobalFilter={setGlobalFilterValue} />
+      <div className="border-top border-ds-light d-flex pt-m mx-n-l px-l align-items-center">
+        <b>{selectedCars3?.length || 0} Selected </b>
+        <Button size={size} className="ml-m" shape="first" disabled={!_selectable} theme="secondary">
+          Bulk action
+        </Button>
+        <Button size={size} shape="last" disabled={!_selectable} theme="secondary">
+          Bulk action
+        </Button>
+        <Button
+          size={size}
+          className="ml-m"
+          theme="toggle"
+          isSelected={!_selectable}
+          onClick={() => {
+            _setSelectable(!_selectable);
+          }}
+        >
+          Reorderable
+        </Button>
       </div>
-    </>
+    </div>
   );
 
-  const displaySelection = (data: any) => {
+  const displaySelection = (data: typeof items) => {
     if (!data || data.length === 0) {
       return <div style={{ textAlign: 'left' }}>No Selection</div>;
+    } else if (Array.isArray(data)) {
+      return (
+        <>
+          {data.map((car, _i) => (
+            <Tag key={`${_i.toString()}-${car?.data?.tag}`} closeable={false}>
+              {car?.data?.tag}
+            </Tag>
+          ))}
+        </>
+      );
     } else {
-      if (data instanceof Array) {
-        return (
-          <>
-            {data.map((car, _i) => (
-              <Tag closeable={false}>{car?.data?.tag}</Tag>
-            ))}
-          </>
-        );
-      } else {
-        return <Tag closeable={false}>{data?.data?.tag}</Tag>;
-      }
+      return <Tag closeable={false}>{data?.data?.tag}</Tag>;
     }
   };
 
   const footerBar = <h6 className="my-s">{displaySelection(selectedCars3)}</h6>;
 
   const onColReorder = () => {
-    toast.current.show({ severity: 'success', summary: 'Column Reordered', life: 3000 });
+    toast.current?.show({ severity: 'success', summary: 'Column Reordered', life: 3000 });
   };
 
-  const onRowReorder = (e: any) => {
+  const onRowReorder = (e: DataTableRowReorderEvent<DataTableValueArray>) => {
     setItems(e.value);
   };
 
-  const textBodyTemplate = (value) => {
+  const textBodyTemplate = (value: (typeof items)[number]) => {
     return (
       <>
         <span className="p-column-title">Title</span>
@@ -131,7 +118,7 @@ export const PlaygroundLite = ({
     );
   };
 
-  const descriptionBodyTemplate = (value) => {
+  const descriptionBodyTemplate = (value: (typeof items)[number]) => {
     return (
       <>
         <span className="p-column-title">Description</span>
@@ -140,7 +127,7 @@ export const PlaygroundLite = ({
     );
   };
 
-  const badgeBodyTemplate = (value) => {
+  const badgeBodyTemplate = (value: (typeof items)[number]) => {
     return (
       <>
         <span className="p-column-title">Number</span>
@@ -149,7 +136,7 @@ export const PlaygroundLite = ({
     );
   };
 
-  const buttonBodyTemplate = (value) => {
+  const buttonBodyTemplate = (value: (typeof items)[number]) => {
     return (
       <>
         <span className="p-column-title">Action</span>
@@ -182,12 +169,14 @@ export const PlaygroundLite = ({
         onRowReorder={onRowReorder}
         selection={selectedCars3}
         dataKey="key"
-        onSelectionChange={(e: any) => setSelectedCars3(e.value)}
+        onSelectionChange={(e: DataTableSelectionSingleChangeEvent<DataTableValueArray>) => setSelectedCars3(e.value)}
         sortMode={sortMode}
         sortingIconHide={sortingIconHide}
+        reorderableColumns={!_selectable}
+        reorderableRows={!_selectable}
       >
-        {!_selectable && <Column rowReorder style={{ width: '0em', paddingRight: '0' }} />}
-        {_selectable && <Column selectionMode="multiple" headerStyle={{ width: '3em' }} />}
+        {!_selectable && <Column rowReorder className="pr-0 w-0" />}
+        {_selectable && <Column selectionMode="multiple" headerStyle={{ width: '48px' }} />}
 
         <Column
           field="text"
@@ -199,7 +188,6 @@ export const PlaygroundLite = ({
           filter={filter}
           filterMatchMode="contains"
           filterField="data.text"
-          /* className={css({ verticalAlign: 'top' })} */
           style={{ width: '25%' }}
         />
         <Column

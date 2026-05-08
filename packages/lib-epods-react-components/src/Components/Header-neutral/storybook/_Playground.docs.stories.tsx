@@ -90,8 +90,9 @@ export const PlaygroundLite = ({ ...args }: HeaderNeutralProps) => {
   ];
 
   const leftLayout = (
-    <>
+    <div className="d-flex align-items-center">
       <ApplicationNumber
+        size={args.size}
         number="EP20177698"
         procedureType="EP"
         contextMenu={
@@ -128,7 +129,7 @@ export const PlaygroundLite = ({ ...args }: HeaderNeutralProps) => {
         }}
         size={args.size}
       />
-    </>
+    </div>
   );
 
   const dossiers = ['EP15168899', 'EP06804383', 'EP20177698', '133166451', 'EP16188638', '15168899'];
@@ -199,8 +200,7 @@ export const PlaygroundLite = ({ ...args }: HeaderNeutralProps) => {
           setIsSidebarOpen(!isSidebarOpen);
         }}
         productLogo
-        productLogoContainer={<MIcon icon="toolbar_position_top" size="var(--epods--icon-medium)" />}
-        showProductLogoTooltipWhenViewportWidthHas={1200}
+        productLogoContainer={<MIcon icon="toolbar_position_top" size="medium" />}
         productName="Digital file repository"
         extraUtilityActions={hasMoreUtilityButtons ? extraButtons : []}
         utilityConfigProps={{

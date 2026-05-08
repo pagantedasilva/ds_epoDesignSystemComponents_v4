@@ -230,7 +230,7 @@ describe('Avatar style variations - with name, size and src', () => {
   test('is rendered with defined attributes', () => {
     const { container } = render(<AvatarComponent />);
     const baseComponent = container.querySelector("div[name='Florinel Maierean']");
-    const imgComponent = container.querySelector("img[alt='Florinel Maierean']");
+    const imgComponent = container.querySelector('img');
 
     expect(baseComponent).toBeInTheDocument();
     expect(imgComponent).toBeInTheDocument();

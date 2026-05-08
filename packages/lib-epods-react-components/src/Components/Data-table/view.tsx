@@ -30,7 +30,14 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 
   const feedbackEmptyMessage = (
     <div style={{ display: 'inline-flex' }}>
-      <Feedback closeable={false} displayBlock={true} theme="warning" text={emptyMessage} children />
+      <Feedback
+        closeable={false}
+        displayBlock={true}
+        theme="warning"
+        text={emptyMessage}
+        children
+        displayTitleOnTooltip
+      />
     </div>
   );
 

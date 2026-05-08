@@ -6,9 +6,9 @@ export type TSize = 'mini' | 'compact' | 'default';
 
 export interface ITabItem {
   id: TtabId;
-  name: string;
+  name: React.ReactNode;
   disabled?: boolean;
-  editName: (newName: string) => void;
+  editName?: (newName: string) => void;
   prependPopoverOptions?: TTabPopoverOption[];
   appendPopoverOptions?: TTabPopoverOption[];
 }
@@ -48,7 +48,7 @@ export interface TabsAdvancedProps {
   createTab?: (template?: ITabItem) => void;
   allowCreate?: boolean;
   customCreate?: React.ReactNode;
-  swapSession: (index1: number, index2: number) => void;
+  swapSession?: (index1: number, index2: number) => void;
   className?: React.CSSProperties;
   controlsOnDisabledTabs?: boolean;
   /**

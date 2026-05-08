@@ -68,7 +68,7 @@ export const sliderThumbStyles = (props: IDummyProps) => {
           borderColor: props.disabled ? 'var(--epods--color-border-light)' : 'var(--epods--color-border)',
           borderStyle: 'solid',
           textAlign: 'center' as 'center',
-          backgroundColor: 'var(--epods--color-grey-0)',
+          backgroundColor: 'var(--epods--color-grey-0) !important',
           color: props.disabled ? 'var(--epods--color-text-disabled)' : 'var(--epods--color-text-primary)',
           fontSize: 'var(--epods--font-size-p)',
           boxShadow: 'var(--epods--slider--thumbShadow)',
@@ -100,7 +100,7 @@ export const sliderThumbStyles = (props: IDummyProps) => {
         ...borderWidth('1px'),
         borderColor: props.disabled ? 'var(--epods--color-border-light)' : 'var(--epods--color-border)',
         borderStyle: 'solid',
-        backgroundColor: 'var(--epods--color-grey-0)',
+        backgroundColor: 'var(--epods--color-grey-0) !important',
         boxShadow: 'var(--epods--slider--thumbShadow)',
         ':focus': focusRing,
         ':after': {

@@ -1,0 +1,164 @@
+import React, { useEffect, useState } from 'react';
+import { Column } from '../../Column';
+import { DataTable } from '..';
+import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
+import { Primary } from '@storybook/addon-docs';
+import { Select } from '../../Select';
+import { Container } from '../../../Lib/Container';
+import { Columns } from './utils';
+import { DataTableExpandedRows, DataTableValueArray } from 'primereact/datatable';
+import { OnChangeParams } from '../../Select/types';
+
+export default {
+  title: 'Information/DataTable/Responsiveness',
+  component: DataTable,
+  parameters: {
+    docs: {
+      page: () => (
+        <div className="docstable">
+          <style>{playgroundStyles}</style>
+          <Primary />
+        </div>
+      ),
+    },
+  },
+};
+
+export const ResizeDetector = () => {
+  const [products, setProducts] = useState<typeof dataCars>([]);
+  const [selectedColumns, setSelectedColumns] = useState<Columns[]>([]);
+  const [vars, setVars] = useState([]);
+  const [size, setSize] = useState(0);
+  const [expandedRows, setExpandedRows] = useState<DataTableValueArray | DataTableExpandedRows | undefined>();
+
+  const columns = [
+    { field: 'brand', header: 'Brand' },
+    { field: 'year', header: 'Year' },
+    { field: 'color', header: 'Color' },
+    { field: 'extra', header: 'Extra' },
+  ];
+
+  const initialColumns = [
+    { field: 'brand', header: 'Brand' },
+    { field: 'year', header: 'Year' },
+    { field: 'color', header: 'Color' },
+    { field: 'extra', header: 'Extra' },
+  ];
+
+  const dataCars = [
+    { brand: 'VW', year: 2012, color: 'Orange', vin: 'dsad231ff', extra: 'dsad231ff' },
+    { brand: 'Audi', year: 2011, color: 'Black', vin: 'gwregre345', extra: 'gwregre345' },
+    { brand: 'Renault', year: 2005, color: 'Gray', vin: 'h354htr', extra: 'h354htr' },
+    { brand: 'BMW', year: 2003, color: 'Blue', vin: 'j6w54qgh', extra: 'j6w54qgh' },
+    { brand: 'Mercedes', year: 1995, color: 'Orange', vin: 'hrtwy34', extra: 'hrtwy34' },
+    { brand: 'Volvo', year: 2005, color: 'Black', vin: 'jejtyj', extra: 'jejtyj' },
+    { brand: 'Honda', year: 2012, color: 'Yellow', vin: 'g43gr', extra: 'g43gr' },
+    { brand: 'Jaguar', year: 2013, color: 'Orange', vin: 'greg34', extra: 'greg34' },
+    { brand: 'Ford', year: 2000, color: 'Black', vin: 'h54hw5', extra: 'h54hw5' },
+    { brand: 'Fiat', year: 2013, color: 'Red', vin: '245t2s', extra: '245t2s' },
+  ];
+
+  const onColumnToggle = (event: OnChangeParams) => {
+    const selectedColumns = event.value;
+    const orderedSelectedColumns = columns?.filter((col) =>
+      selectedColumns.some((sCol) => {
+        return sCol.id === col.field;
+      })
+    );
+
+    setSelectedColumns(orderedSelectedColumns);
+  };
+
+  const headerContent = (
+    <div className={'p-s ml-auto'} style={{ width: '200px' }}>
+      <Select
+        size="compact"
+        icon="search"
+        preset="multi"
+        onChange={(e: any) => onColumnToggle(e)}
+        value={selectedColumns?.map((value) => {
+          return { id: value.field, label: value.header };
+        })}
+        options={columns?.map((value) => {
+          return { id: value.field, label: value.header };
+        })}
+      />
+    </div>
+  );
+
+  useEffect(() => {
+    setProducts(dataCars);
+    setSelectedColumns(initialColumns);
+  }, []);
+
+  const dynamicColumns = selectedColumns.map((col, i) => {
+    let newIndex: number = size < 600 ? i + 2 : i + 1;
+    let displayClass: string = vars[newIndex] == '0' ? 'd-none' : '';
+    return (
+      <Column
+        key={col.field}
+        field={col.field}
+        header={col.header}
+        headerStyle={vars[newIndex] == '0' ? { display: 'none' } : {}}
+        className={'cnt-' + [newIndex + 1] + ' ' + displayClass}
+      />
+    );
+  });
+
+  const expandHandler = (e: any) => {
+    setExpandedRows(e.data);
+  };
+
+  const rowExpansionTemplate = (data: any) => {
+    return (
+      <div style={{ margin: 'var(--epods--space-inset-xs)' }}>
+        <b>Color:</b> {data.color} <br />
+        <b>Extra:</b> {data.extra}
+      </div>
+    );
+  };
+
+  const definition = [
+    {
+      size: '0',
+      values: ['18px', '32%', '32%', '32%', '0', '0'],
+    },
+    {
+      size: '600',
+      values: ['15%', '25%', '15%', '25%', 'none'],
+    },
+    {
+      size: '900',
+      values: ['15%', '15%', '15%', '15%', 'none'],
+    },
+  ];
+
+  return (
+    <div>
+      <Container
+        definition={definition}
+        className="card resizable border border-light p-m"
+        refreshRate={500}
+        onChange={(_vars: any, _size: any) => {
+          setVars(_vars);
+          setSize(_size);
+          if (size >= 600) {
+            setExpandedRows(undefined);
+          }
+        }}
+      >
+        <DataTable
+          value={products}
+          header={headerContent}
+          expandedRows={expandedRows}
+          onRowToggle={(e: any) => expandHandler(e)}
+          rowExpansionTemplate={rowExpansionTemplate}
+        >
+          {size < 600 && <Column expander={true} className="cnt-1 p-s text-center" />}
+          <Column field="vin" header="Code" className={size < 600 ? 'cnt-2' : 'cnt-1'} />
+          {dynamicColumns}
+        </DataTable>
+      </Container>
+    </div>
+  );
+};

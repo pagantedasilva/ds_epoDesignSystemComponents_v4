@@ -51,7 +51,9 @@ const TabItem = (props: TabItemProps) => {
   const isActive = activeItemId === id;
   const isTabEditing = currentEditingTab === id;
 
-  const [inputTabName, setInputTabName] = useState(item.name);
+  const itemEditName = typeof item.name === 'string' ? item.name : '';
+
+  const [inputTabName, setInputTabName] = useState(itemEditName);
   const [callToClose, setCallToClose] = useState<SyntheticEvent | null>(null);
 
   const [css, theme] = useStyletron();
@@ -95,10 +97,10 @@ const TabItem = (props: TabItemProps) => {
       return;
     }
     if (inputTabName === '') {
-      setInputTabName(item.name);
+      setInputTabName(itemEditName);
     } else {
       setCurrentEditingTab(undefined);
-      item.editName(inputTabName);
+      item.editName?.(inputTabName);
     }
     setCurrentEditingTab(undefined);
   };
@@ -147,7 +149,11 @@ const TabItem = (props: TabItemProps) => {
             className={css(inputFieldStyles(truncateText || false))}
           />
         ) : (
-          <span ref={labelRef} className={css(labelStyles(truncateText))} data-testid={`${testId}-input-label`}>
+          <span
+            ref={labelRef}
+            className={css(labelStyles(truncateText, allowEdit, isActive, isDragOverlay))}
+            data-testid={`${testId}-input-label`}
+          >
             {item.name}
           </span>
         )}

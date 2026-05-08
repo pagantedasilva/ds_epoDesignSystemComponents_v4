@@ -6,7 +6,7 @@ import { Button } from '../../Components/Button';
 import { ButtonGroup } from '../../Components/Button-group';
 import { Footer as CardExample } from '../../Components/Card/storybook/Patterns.cardfooter.docs.stories';
 import { Checkbox } from '../../Components/Checkbox';
-import { PlaygroundLite as TableExample } from '../../Components/Data-table/storybook/Datatable.pg.stories';
+import { PlaygroundLite as TableExample } from '../../Components/Data-table/storybook/_Playground.docs.stories';
 import { Playground as IconExample } from '../../Components/Icon/storybook/_Playground.docs.stories';
 import { PlaygroundLite as InputExample } from '../../Components/Input/storybook/_Playground.docs.stories';
 import { Notification } from '../../Components/Notification';

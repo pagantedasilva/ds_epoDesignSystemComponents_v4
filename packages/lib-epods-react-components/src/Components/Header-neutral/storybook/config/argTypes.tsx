@@ -113,23 +113,6 @@ export const argTypes = {
       type: 'number',
     },
   },
-  productLogo: {
-    description: 'Displays the logo',
-    defaultValue: false,
-    table: {
-      category: 'Product Logo',
-      disable: false,
-      type: {
-        summary: 'boolean',
-      },
-      defaultValue: {
-        summary: 'false',
-      },
-    },
-    control: {
-      type: 'boolean',
-    },
-  },
   tooltipProductLogo: {
     description: 'Product logo tooltip',
     defaultValue: '',

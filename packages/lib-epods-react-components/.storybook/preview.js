@@ -75,6 +75,7 @@ export const parameters = {
         ],
         'Navigation',
         'Information',
+        ['ApplicationNumber', 'Avatar', 'Badge', 'Card', 'Datatable', 'PlaygroundLite', '*'],
         'Overlays',
         'Typography',
         'Filters',

@@ -82,7 +82,6 @@ const HeaderNeutralSample = React.forwardRef<HTMLElement, HeaderNeutralProps>(({
         {...args}
         ref={ref}
         tooltipProductLogo="Task Management"
-        showProductLogoTooltipWhenViewportWidthHas={900}
         toggleSidebar
         onClickSidebarToggle={() => {
           setIsSidebarOpen(!isSidebarOpen);
@@ -133,7 +132,7 @@ const HeaderNeutralSample = React.forwardRef<HTMLElement, HeaderNeutralProps>(({
           },
         }}
         productLogo
-        productLogoContainer={<MIcon icon="toolbar_position_top" size="var(--epods--icon-medium)" />}
+        productLogoContainer={<MIcon icon="toolbar_position_top" size="medium" />}
         productName={'Task Management'}
       />
       <div>

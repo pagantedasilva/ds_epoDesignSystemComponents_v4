@@ -243,14 +243,14 @@ describe('Header component', () => {
       expect(mockOnClickSidebarToggle).toHaveBeenCalled();
     });
 
-    test('sidebar button is hidden and only one header divider exists by default', () => {
+    test('sidebar button is hidden and no header dividers exist by default', () => {
       render(<DPComponentDefault />);
 
       const sidebarButton = screen.queryByTestId('header-sidebar-button');
       expect(sidebarButton).not.toBeInTheDocument();
 
-      const headerDividers = screen.getAllByTestId('header-neutral-header-divider');
-      expect(headerDividers).toHaveLength(1);
+      const headerDividers = screen.queryAllByTestId('header-neutral-header-divider');
+      expect(headerDividers).toHaveLength(0);
     });
 
     test('sidebar button is displayed and two header dividers exist when configured', () => {
@@ -261,6 +261,18 @@ describe('Header component', () => {
 
       const headerDividers = screen.getAllByTestId('header-neutral-header-divider');
       expect(headerDividers).toHaveLength(2);
+    });
+
+    test('renders layout divider only when leftLayout is provided', () => {
+      const WrappedNoLayout = wrappedWithTheme(<HeaderNeutral />);
+      const { rerender } = render(<WrappedNoLayout />);
+
+      expect(screen.queryAllByTestId('header-neutral-header-divider')).toHaveLength(0);
+
+      const WrappedWithLayout = wrappedWithTheme(<HeaderNeutral leftLayout={<span>Left content</span>} />);
+      rerender(<WrappedWithLayout />);
+
+      expect(screen.getAllByTestId('header-neutral-header-divider')).toHaveLength(1);
     });
 
     test('Should open SideCanvas when click appSwitcherButton and close', async () => {

@@ -5,7 +5,7 @@ import { handleKeyDown } from './utils';
 type StyledThumbProps = ComponentProps<typeof StyledThumb>;
 
 export const ThumbWithKey = React.forwardRef((props: StyledThumbProps, ref: React.Ref<HTMLDivElement>) => {
-  const { $style, className, style, $thumbIndex, $min, $max, $value, onChange, onKeyDown, ...rest } = props;
+  const { $style, className, style, $thumbIndex, $min, $max, $value, onChange, onKeyDown, $disabled, ...rest } = props;
 
   return (
     <StyledThumb
@@ -14,8 +14,10 @@ export const ThumbWithKey = React.forwardRef((props: StyledThumbProps, ref: Reac
       $style={$style}
       style={style}
       className={className}
+      $thumbIndex={$thumbIndex}
+      $disabled={$disabled}
       onKeyDown={(e: React.KeyboardEvent) => {
-        handleKeyDown(e, $value, $thumbIndex, onChange, $min, $max, onKeyDown);
+        handleKeyDown(e, $value, $thumbIndex, onChange, $min, $max, onKeyDown, $disabled);
       }}
     />
   );

@@ -177,12 +177,14 @@ export const borderStyle = (value: string) => {
   };
 };
 
-export const borderRadius = (value: string) => {
+export const borderRadius = (...values: string[]) => {
+  if (!values.length || values.length > 4) return;
+  const [topLeft, topRight = topLeft, bottomRight = topLeft, bottomLeft = topRight] = values;
   return {
-    borderTopLeftRadius: value,
-    borderTopRightRadius: value,
-    borderBottomRightRadius: value,
-    borderBottomLeftRadius: value,
+    borderTopLeftRadius: topLeft,
+    borderTopRightRadius: topRight,
+    borderBottomRightRadius: bottomRight,
+    borderBottomLeftRadius: bottomLeft,
   };
 };
 

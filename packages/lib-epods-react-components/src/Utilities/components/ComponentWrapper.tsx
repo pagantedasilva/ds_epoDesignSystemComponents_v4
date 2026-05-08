@@ -1,8 +1,9 @@
-import React, { type ReactHTML } from 'react';
+import React, { ReactHTML } from 'react';
 
 export const HTML_ELEMENTS_MAP = {
   DIV: 'div',
   UL: 'ul',
+  NAV: 'nav',
 } as const;
 
 export const ComponentWrapper = React.forwardRef(

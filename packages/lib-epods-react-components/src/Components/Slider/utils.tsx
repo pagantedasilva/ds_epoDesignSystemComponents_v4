@@ -1,8 +1,8 @@
-export const handleKeyDown = (e, value, thumbIndex, onChange, min, max, defaultKeyDown) => {
-  if (e.code !== 'Home' || e.code !== 'End') {
+export const handleKeyDown = (e, value, thumbIndex, onChange, min, max, defaultKeyDown, disabled) => {
+  if (e.code !== 'Home' && e.code !== 'End') {
     defaultKeyDown(e);
   }
-  if (e.code === 'Home' || e.code === 'End') {
+  if ((e.code === 'Home' || e.code === 'End') && !disabled) {
     e.preventDefault();
     const newValue = [...value];
     let targetValue;

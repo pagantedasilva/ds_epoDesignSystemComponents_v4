@@ -74,14 +74,21 @@ export const listItemStyles = (disabled: boolean | undefined): StyleObject => {
 };
 
 // TabMenuButton styles
-export const labelStyles = (truncateText: boolean | undefined): StyleObject => ({
+export const labelStyles = (
+  truncateText: boolean | undefined,
+  allowEdit?: boolean,
+  isActive?: boolean,
+  isDragOverlay?: boolean
+): StyleObject => ({
   display: 'block',
   userSelect: 'none',
   overflow: 'hidden',
   textOverflow: truncateText ? 'ellipsis' : undefined,
   maxWidth: truncateText ? '150px' : undefined,
   width: 'auto',
+  cursor: allowEdit && isActive && !isDragOverlay ? 'text' : 'inherit',
 });
+
 export const inputContainerStyles = (size: TSize): StyleObject => ({
   fontFamily: 'var(--epods--font-base-semibold)',
   fontSize: size === 'default' ? 'var(--epods--font-size-c5)' : 'var(--epods--font-size-c6)',
@@ -129,13 +136,13 @@ export const TabItemStyles = ({
   isDragging,
   isDragOverlay,
   phantom,
-  theme,
   isTabEditing,
 }: TabItemStylesParams): StyleObject => {
   const handleCursor = () => {
-    if (disabled) return 'not-allowed';
+    if (disabled) return isDragOverlay ? 'grabbing' : 'not-allowed';
     if (isDragOverlay) return 'grabbing';
-    if (!isTabEditing && !isDragging) return 'grab';
+    if (isActive) return 'grab';
+    if (!isTabEditing && !isDragging) return 'pointer';
     return 'default';
   };
   return {

@@ -1,3 +1,4 @@
+import { borderColor } from '../../Utilities/utils/Theming';
 import { getBaseCustomProps } from '../../Utilities/types/SharedProps';
 import meta from '../../meta-data.json';
 import { buttonBaseStyle, buttonKinds, buttonSizes, shapes } from './styles';
@@ -25,7 +26,7 @@ export const overrides = (props: IDummyProps, newProps: any, childrenText: any, 
 
   return {
     BaseButton: {
-      style: ({ $isSelected }: any) => {
+      style: ({ $isSelected }) => {
         const _ellipsis = ellipsis
           ? {
               display: 'inline-flex !important',
@@ -70,14 +71,24 @@ export const overrides = (props: IDummyProps, newProps: any, childrenText: any, 
     },
     LoadingSpinner: {
       style: () => {
+        const borderColorMap = {
+          primary: 'var(--epods--color-text-button)',
+          secondary: 'var(--epods--color-text-button-secondary)',
+          tertiary: 'var(--epods--color-text-button-tertiary)',
+        };
+
         return {
           width: 'var(--epods--font-size-p)',
           height: 'var(--epods--font-size-p)',
-          borderRightColor: 'var(--epods--color-btn-link-disabled)',
-          borderBottomColor: 'var(--epods--color-btn-link-disabled)',
-          borderLeftColor: 'var(--epods--color-btn-link-disabled)',
-          borderTopColor: 'white',
+          backgroundColor: 'transparent',
+          ...borderColor(borderColorMap[props.theme!] ?? 'inherit'),
+          borderTopColor: 'transparent',
         };
+      },
+    },
+    LoadingSpinnerContainer: {
+      style: {
+        backgroundColor: 'transparent',
       },
     },
   };

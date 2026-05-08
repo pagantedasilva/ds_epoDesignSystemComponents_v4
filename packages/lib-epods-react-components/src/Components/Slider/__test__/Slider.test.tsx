@@ -1,8 +1,9 @@
 import React from 'react';
-import { render, fireEvent, screen, cleanup, getByRole, act, waitFor } from '@testing-library/react';
+import { render, fireEvent, screen, cleanup, getByRole, act, waitFor, within } from '@testing-library/react';
 import { axe, toHaveNoViolations } from 'jest-axe';
 import { wrappedWithTheme } from '../../../Utilities/test/test-utils';
 import { Slider } from '..';
+import { handleKeyDown } from '../utils';
 
 const DefaultSliderChange: React.FC<{ 'data-testid'?: string }> = (props) => {
   const [value, setValue] = React.useState([15]);
@@ -65,12 +66,12 @@ describe('Slider component', () => {
     const slider = screen.getByRole('slider');
 
     expect(slider).toHaveAttribute('disabled');
+    expect(slider).toHaveAttribute('aria-disabled', 'true');
   });
 
   test('is rendered with range', () => {
     const SliderRangeWithTheme = wrappedWithTheme(<Slider value={[15, 35]} data-testid="epo-slider-range" />);
     render(<SliderRangeWithTheme />);
-    const sliderRange = screen.getByTestId('epo-slider-range');
 
     expect(screen.getByText('15')).toBeInTheDocument();
     expect(screen.getByText('35')).toBeInTheDocument();
@@ -123,6 +124,103 @@ describe('Slider component', () => {
 
     await waitFor(() => {
       expect(getByRole(sliderId, 'slider')).toHaveAttribute('value', '55');
+    });
+  });
+
+  test('is rendered with custom min/max values', async () => {
+    const SliderWithTheme = wrappedWithTheme(<Slider value={[15]} min={10} max={125} data-testid="epo-slider-range" />);
+    render(<SliderWithTheme />);
+    const sliderId = screen.getByTestId('epo-slider-range');
+    const view = within(sliderId);
+
+    expect(sliderId.querySelector('[role="slider"]')).toHaveAttribute('aria-valuemin', '10');
+    expect(sliderId.querySelector('[role="slider"]')).toHaveAttribute('aria-valuemax', '125');
+    expect(view.getByText('10')).toBeInTheDocument();
+    expect(view.getByText('125')).toBeInTheDocument();
+  });
+});
+
+function keyEvent(code: string): Pick<KeyboardEvent, 'code' | 'preventDefault'> {
+  return {
+    code,
+    preventDefault: jest.fn(),
+  } as Pick<KeyboardEvent, 'code' | 'preventDefault'>;
+}
+
+describe('handleKeyDown', () => {
+  const min = 10;
+  const max = 125;
+
+  test('delegates non-Home/End keys to defaultKeyDown', () => {
+    const defaultKeyDown = jest.fn();
+    const onChange = jest.fn();
+    const e = keyEvent('ArrowRight');
+
+    handleKeyDown(e, [40], 0, onChange, min, max, defaultKeyDown, false);
+
+    expect(defaultKeyDown).toHaveBeenCalledTimes(1);
+    expect(defaultKeyDown).toHaveBeenCalledWith(e);
+  });
+
+  test('does not call defaultKeyDown for Home', () => {
+    const defaultKeyDown = jest.fn();
+    const onChange = jest.fn();
+    const e = keyEvent('Home');
+
+    handleKeyDown(e, [40], 0, onChange, min, max, defaultKeyDown, false);
+
+    expect(defaultKeyDown).not.toHaveBeenCalled();
+    expect(e.preventDefault).toHaveBeenCalled();
+    expect(onChange).toHaveBeenCalledWith({ value: [min] });
+  });
+
+  test('does not call defaultKeyDown for End', () => {
+    const defaultKeyDown = jest.fn();
+    const onChange = jest.fn();
+    const e = keyEvent('End');
+
+    handleKeyDown(e, [40], 0, onChange, min, max, defaultKeyDown, false);
+
+    expect(defaultKeyDown).not.toHaveBeenCalled();
+    expect(e.preventDefault).toHaveBeenCalled();
+    expect(onChange).toHaveBeenCalledWith({ value: [max] });
+  });
+
+  describe('range slider', () => {
+    test('Home on first thumb moves it to min', () => {
+      const onChange = jest.fn();
+      const e = keyEvent('Home');
+
+      handleKeyDown(e, [15, 35], 0, onChange, min, max, jest.fn(), false);
+
+      expect(onChange).toHaveBeenCalledWith({ value: [min, 35] });
+    });
+
+    test('End on first thumb moves it to next thumb value', () => {
+      const onChange = jest.fn();
+      const e = keyEvent('End');
+
+      handleKeyDown(e, [15, 35], 0, onChange, min, max, jest.fn(), false);
+
+      expect(onChange).toHaveBeenCalledWith({ value: [35, 35] });
+    });
+
+    test('Home on second thumb moves it to prev thumb value', () => {
+      const onChange = jest.fn();
+      const e = keyEvent('Home');
+
+      handleKeyDown(e, [15, 35], 1, onChange, min, max, jest.fn(), false);
+
+      expect(onChange).toHaveBeenCalledWith({ value: [15, 15] });
+    });
+
+    test('End on second thumb moves it to max', () => {
+      const onChange = jest.fn();
+      const e = keyEvent('End');
+
+      handleKeyDown(e, [15, 35], 1, onChange, min, max, jest.fn(), false);
+
+      expect(onChange).toHaveBeenCalledWith({ value: [15, max] });
     });
   });
 });

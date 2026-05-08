@@ -169,20 +169,20 @@ export const View = forwardRef<HTMLElement, IDummyProps>((props, ref) => {
             />
           )}
           {productName && (
-            <h1
+            <span
               className={
-                'h3 ' +
+                (size === 'compact' ? 'h5' : 'h4') +
+                ' ' +
                 css({
                   display: 'var(--epods--header-product-name-display)',
-                  paddingRight: 'var(--epods--space-inset-s2)',
                   width: 'max-content',
                 })
               }
             >
               {productName}
-            </h1>
+            </span>
           )}
-          <HeaderDivider hasLeftSpacing={false} />
+          {leftLayout && <HeaderDivider />}
         </div>
         <div className="d-flex w-100">
           <div className={leftLayoutClassname}>{leftLayout}</div>

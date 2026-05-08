@@ -1,2 +1,9 @@
 /* Customizations to the designer theme should be defined here */
-@import '../extensions';
+@import './extensions/carousel';
+@import './extensions/fileupload';
+@import './extensions/galleria';
+@import './extensions/paginator';
+@import './extensions/splitter';
+@import './extensions/steps';
+@import './extensions/table';
+@import './extensions/treetable';

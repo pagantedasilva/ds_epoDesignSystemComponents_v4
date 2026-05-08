@@ -54,6 +54,9 @@ export const overrides = (props: ISmartProps) => {
           maxHeight: _globalSize,
         };
       },
+      props: {
+        alt: '',
+      },
     },
 
     Initials: {

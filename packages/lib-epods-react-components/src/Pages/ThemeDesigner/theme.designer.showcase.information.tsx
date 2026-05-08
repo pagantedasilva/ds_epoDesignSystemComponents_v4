@@ -2,7 +2,7 @@ import React from 'react';
 import { Avatar } from '../../Components/Avatar';
 import { Badge } from '../../Components/Badge';
 import { Footer as CardExample } from '../../Components/Card/storybook/Patterns.cardfooter.docs.stories';
-import { PlaygroundLite as TableExample } from '../../Components/Data-table/storybook/Datatable.pg.stories';
+import { PlaygroundLite as TableExample } from '../../Components/Data-table/storybook/_Playground.docs.stories';
 import { Footer as PanelExample } from '../../Components/Panel/storybook/ThemeAndLayout.panelfooter.docs.stories copy';
 import { PlaygroundLite as ProgressBarExample } from '../../Components/Progress-bar/storybook/_Playground.docs.stories'; /*  */
 import { PlaygroundLite as SkeletonExample } from '../../Components/Skeleton/storybook/_Playground.docs.stories';

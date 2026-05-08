@@ -25,18 +25,19 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
   const ariaCheckedValue = props.isSelected ? 'true' : 'false';
   const ariaChecked = isRadioOrCheckbox ? { 'aria-checked': ariaCheckedValue } : {};
 
-  const _iconSize =
-    props.size == 'large'
-      ? 'var(--epods--button-large-icon-size)'
-      : props.size == 'mini'
-        ? 'var(--epods--button-mini-icon-size)'
-        : 'var(--epods--button-default-icon-size)';
+  const _iconSize = () => {
+    const { size } = props;
+
+    const sizes = new Set(['large', 'mini']);
+
+    return size && sizes.has(size) ? `var(--epods--button-${size}-size)` : 'var(--epods--button-default-icon-size)';
+  };
 
   return (
     <Button
       {...rest}
-      startEnhancer={props.iconBefore ? <MIcon icon={props.iconBefore} size={_iconSize} /> : props.startEnhancer}
-      endEnhancer={props.iconAfter ? <MIcon icon={props.iconAfter} size={_iconSize} /> : props.endEnhancer}
+      startEnhancer={props.iconBefore ? <MIcon icon={props.iconBefore} size={_iconSize()} /> : props.startEnhancer}
+      endEnhancer={props.iconAfter ? <MIcon icon={props.iconAfter} size={_iconSize()} /> : props.endEnhancer}
       overrides={
         overrides
           ? mergeOverrides(customOverrides(props, newProps, !!(props.children || props.text), ariaChecked), overrides)

@@ -92,7 +92,7 @@ export const DndList = (props: DndListProps) => {
     if (over && active.id !== over.id) {
       const { oldIndex, newIndex } = findIndexes(items, active.id, over.id);
       if (oldIndex !== -1 && newIndex !== -1) {
-        swapSession(oldIndex, newIndex);
+        swapSession?.(oldIndex, newIndex);
       }
     }
     updateNavState();

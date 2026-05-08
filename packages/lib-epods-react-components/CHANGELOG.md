@@ -4,13 +4,46 @@ Enforced usage of version-specific aliases for `@epo/epods-react-components` to 
 All consumers `@epo/epods-react-components` starting from version 4 must install the package using an alias that targets the appropriate major version:
 
 ```
-  npm install @epo/epods-react-components@npm:@epo/epods-react-components-v4@^4.9.0
+  npm install @epo/epods-react-components@npm:@epo/epods-react-components-v4@^4.9.1
 ```
 
 Please update your package.json accordingly.
 
 > ⚠️ **IMPORTANT!**
 > Omitting the alias may result in incorrect version resolution or package unavailability due to GAR cleanup routines.
+
+## 4.9.1 (2026-05-07)
+
+### Feat
+
+- **PrimeReact styling**: refactored the styling structure for the `primereact-sass-theme` integration ([#589](https://git.epo.org/design-system/ds_epoDesignSystemComponents_v4/pull/589)):
+  - simplified `extensions.scss` to act only as an import entry point for component-level styles
+  - moved the custom overrides into dedicated partials, e.g. `_carousel.scss`
+  - stopped modifying base theme files directly (treated as read-only)
+  - improved a separation between vendor theme and custom overrides
+ 
+- **Utilities**: extended a `ComponentWrapper` map with a `nav` tag and a theming `borderRadius` utility ([#656](https://git.epo.org/design-system/ds_epoDesignSystemComponents_v4/pull/656))
+
+
+### Bug fixes
+
+- **Avatar**: set the photo image `alt` to an empty string so assistive technologies treat it as a decorative element and ignore it ([#624](https://git.epo.org/design-system/ds_epoDesignSystemComponents_v4/pull/624))
+- **Button**: changed a loading spinner colour according to the design ([#630](https://git.epo.org/design-system/ds_epoDesignSystemComponents_v4/pull/630))
+- **HeaderNeutral**: fixed a divider logic ([#603](https://git.epo.org/design-system/ds_epoDesignSystemComponents_v4/pull/603))
+- **Slider**: passed a thumb index to slider thumb to correctly render thumb style ([#628](https://git.epo.org/design-system/ds_epoDesignSystemComponents_v4/pull/628))
+- **TabsAdvanced** ([#626](https://git.epo.org/design-system/ds_epoDesignSystemComponents_v4/pull/626)):
+  - fixed the incorrect cursor styles for tabs
+  - adjusted a type for `item.name` to accept React.ReactNode
+  - made the types `swapSession` and `editName` optional
+
+
+### Documentation
+
+- **Typography**: added a documentation [section](https://git.epo.org/design-system/ds_epoDesignSystemComponents_v4/blob/develop/packages/lib-epods-react-components/src/Pages/Documentation/markdown/Technical/FONTS.md) that covers font usage and troubleshooting
+- **DataTable** (Storybook): refactored and enhanced the stories to ensure consistency with the UI kit
+- **HeaderNeutral** (Storybook): enhanced the stories to ensure consistency with the UI kit
+ 
+---
 
 ## 4.9.0 (2026-04-16)
 
@@ -23,7 +56,6 @@ Please update your package.json accordingly.
   - added new icons: `approval_delegation` (with additional ligatures `general_authorisation`, `GENA`), `insert_content`, `insert_document_number`, `insert_document_reference`, `insert_reference`, `insert_to_cursor`, `insert_to_section`, `stamp`, `zoom_in_alt`, `zoom_out_alt`, `save_zoom_alt`, `plus` (analog `add`), `minus` (analog `remove`)
 
 - **HeaderNeutral**: extended utility buttons functionality by adding `disableDefaultBehavior` property ([#622](https://git.epo.org/design-system/ds_epoDesignSystemComponents_v4/pull/622))
-  
 - **Link**: added configurable link `isUnderlined` prop and new CSS utility classes ([#519](https://git.epo.org/design-system/ds_epoDesignSystemComponents_v4/pull/519))
 
 - **Panel** ([#555](https://git.epo.org/design-system/ds_epoDesignSystemComponents_v4/pull/555)):
@@ -40,7 +72,6 @@ Please update your package.json accordingly.
     - added `buttonWidthOverrides` prop to override the width of the split buttons
   - updated keyboard navigation and styles of the sidebar's split items (v3 PR [#107](https://git.epo.org/design-system/ds_epoDesignSystemComponents/pull/107)):
     - implemented new sidebar keyboard navigation options: when an entire item is focused, press `Right arrow` to open sub-items and `Space` to trigger main action
-
 
 ### Bug fixes
 
@@ -66,7 +97,6 @@ Please update your package.json accordingly.
     - added missing keyboard navigation in sub-items of sidebar split navigation items
     - fixed a lost focus once the sidebar **Expand** button was selected
     - fixed a bug that prevented a tooltip from hiding automatically
-      
   - deprecated properties:
     - `icononly: string` in favor of `iconOnly: boolean`
     - `isactive: string` in favor of `isActive: boolean`
@@ -84,7 +114,6 @@ Please update your package.json accordingly.
     - the `m` spacing equals 14 px for <1600 px and 16 px for >1600 px viewports
 
 - **TreeView**: address SonarQube issues and improve code quality ([#599](https://git.epo.org/design-system/ds_epoDesignSystemComponents_v4/pull/599))
-
 
 ### Documentation
 

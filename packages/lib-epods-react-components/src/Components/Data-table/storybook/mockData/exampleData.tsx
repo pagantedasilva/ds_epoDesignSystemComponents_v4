@@ -157,7 +157,7 @@ export const leads = [
     name: 'Evan Audi',
     country: 'Germany',
     representative: 'Albert Ása',
-    date: '19.11.2020',
+    date: '16.12.2020',
     status: 'Qualified',
     phone: '+33 93 754 7821',
   },
@@ -166,7 +166,7 @@ export const leads = [
     name: 'Yeter Renault',
     country: 'France',
     representative: 'Albert Ása',
-    date: '19.11.2020',
+    date: '08.10.2020',
     status: 'Unqualified',
     phone: '+33 93 754 7821',
   },
@@ -175,7 +175,7 @@ export const leads = [
     name: 'Alex Carroll',
     country: 'Italy',
     representative: 'Albert Ása',
-    date: '19.11.2020',
+    date: '10.11.2021',
     status: 'Unqualified',
     phone: '+33 93 754 7821',
   },
@@ -184,7 +184,7 @@ export const leads = [
     name: 'José Ramirez',
     country: 'Finland',
     representative: 'Albert Ása',
-    date: '19.11.2020',
+    date: '19.07.2020',
     status: 'Qualified',
     phone: '+33 93 754 7821',
   },
@@ -193,7 +193,7 @@ export const leads = [
     name: 'Avaline Kori',
     country: 'Belgium',
     representative: 'Albert Ása',
-    date: '19.11.2020',
+    date: '04.04.2020',
     status: 'Qualified',
     phone: '+33 93 754 7821',
   },
@@ -202,7 +202,7 @@ export const leads = [
     name: 'Marc Honda',
     country: 'Netherlands',
     representative: 'Albert Ása',
-    date: '19.11.2020',
+    date: '19.09.2020',
     status: 'Unqualified',
     phone: '+33 93 754 7821',
   },
@@ -220,7 +220,7 @@ export const leads = [
     name: 'Zachery Ford',
     country: 'Italy',
     representative: 'Albert Ása',
-    date: '19.11.2020',
+    date: '26.01.2020',
     status: 'Unqualified',
     phone: '+33 93 754 7821',
   },
@@ -229,7 +229,7 @@ export const leads = [
     name: 'Thomas Fiat',
     country: 'Netherlands',
     representative: 'Albert Ása',
-    date: '19.11.2020',
+    date: '18.03.2024',
     status: 'Qualified',
     phone: '+33 93 754 7821',
   },
@@ -296,6 +296,7 @@ export interface CarsData {
   year: number;
   color: string;
   vin: string;
+  manifacturedate?: string;
 }
 
 export const dataCars: CarsData[] = [
@@ -309,6 +310,19 @@ export const dataCars: CarsData[] = [
   { brand: 'Jaguar', year: 2013, color: 'Orange', vin: 'greg34' },
   { brand: 'Ford', year: 2000, color: 'Black', vin: 'h54hw5' },
   { brand: 'Fiat', year: 2013, color: 'Red', vin: '245t2s' },
+];
+
+export const dataCarsExtended: CarsData[] = [
+  { brand: 'VW', year: 2012, color: 'Orange', vin: 'dsad231ff', manifacturedate: '13.11.2024' },
+  { brand: 'Audi', year: 2011, color: 'Black', vin: 'gwregre345', manifacturedate: '06.01.2023' },
+  { brand: 'Renault', year: 2005, color: 'Gray', vin: 'h354htr', manifacturedate: '11.11.2024' },
+  { brand: 'BMW', year: 2003, color: 'Blue', vin: 'j6w54qgh', manifacturedate: '04.07.2022' },
+  { brand: 'Mercedes', year: 1995, color: 'Orange', vin: 'hrtwy34', manifacturedate: '10.12.2020' },
+  { brand: 'Volvo', year: 2005, color: 'Black', vin: 'jejtyj', manifacturedate: '13.12.2024' },
+  { brand: 'Honda', year: 2012, color: 'Yellow', vin: 'g43gr', manifacturedate: '03.10.2024' },
+  { brand: 'Jaguar', year: 2013, color: 'Orange', vin: 'greg34', manifacturedate: '13.04.2021' },
+  { brand: 'Ford', year: 2000, color: 'Black', vin: 'h54hw5', manifacturedate: '28.02.2024' },
+  { brand: 'Fiat', year: 2013, color: 'Red', vin: '245t2s', manifacturedate: '13.01.2024' },
 ];
 
 /**
@@ -388,6 +402,22 @@ export const bigCarDataSet: CarsData[] = generateUniqueCarsData(10000);
 export const midCarDataSet: CarsData[] = generateUniqueCarsData(1000);
 export const smallCarDataSet: CarsData[] = generateUniqueCarsData(100);
 export const miniCarDataSet: CarsData[] = generateUniqueCarsData(10);
+
+export type EditData = {
+  id: string;
+  code: string;
+  name: string;
+  description: string;
+  image: string;
+  price: number;
+  category: string;
+  quantity: number;
+  docCode: {
+    id: number;
+    label: string;
+  };
+  rating: number;
+};
 
 export const editData = [
   {

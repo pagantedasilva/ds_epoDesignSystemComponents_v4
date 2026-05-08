@@ -1,0 +1,47 @@
+@layer primereact {
+  .p-splitter {
+    border: 1px solid var(--epods--splitter-gutter);
+
+    .p-splitter-gutter {
+      background: var(--epods--splitter-gutter);
+      position: relative;
+
+      .p-splitter-gutter-handle {
+        display: none;
+      }
+
+      &:hover:not(.p-splitter-gutter-resizing):not(:focus-visible) {
+        background: var(--epods--splitter-gutter-hover);
+      }
+
+      &:focus-visible {
+        background: var(--epods--splitter-gutter-active);
+        outline: 1px solid var(--epods--splitter-gutter-active);
+      }
+
+      &::after {
+        content: '';
+        position: absolute;
+      }
+    }
+
+    .p-splitter-gutter-resizing {
+      background: var(--epods--splitter-gutter-active);
+      outline: 1px solid var(--epods--splitter-gutter-active);
+    }
+  }
+
+  .p-splitter-horizontal {
+    .p-splitter-gutter::after {
+      height: 100%;
+      width: 10px;
+    }
+  }
+
+  .p-splitter-vertical {
+    .p-splitter-gutter::after {
+      height: 10px;
+      width: 100%;
+    }
+  }
+}
