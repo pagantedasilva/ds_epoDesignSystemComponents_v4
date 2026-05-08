@@ -40,6 +40,7 @@
     "**/__test__/**",
     "**/Drag-and-drop/**",
     "**/Drag-and-drop-*/**",
-    "**/Dossier-number/**"
+    "**/Dossier-number/**",
+    "src/**/*.figma.*"
   ]
 }

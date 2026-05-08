@@ -72,6 +72,7 @@
   },
   "devDependencies": {
     "@epo/epods-svg-icons": "workspace:^4.0.0",
+    "@figma/code-connect": "^1.0.0",
     "react-window": "^2.2.7"
   }
 }
