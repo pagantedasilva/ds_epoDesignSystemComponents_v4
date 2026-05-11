@@ -41,7 +41,7 @@ function generateBackstopConfig(normalizedSelectedComponents, theme = null) {
     onReadyScript: 'puppet/onReady.js',
     scenarios: allScenarios,
     paths: {
-      bitmaps_reference: 'backstop_data/new_bitmaps_reference_all',
+      bitmaps_reference: `backstop_data/new_bitmaps_reference_all`,
       engine_scripts: 'backstop_data/engine_scripts',
       ...getReportPaths(themePath, componentPath),
     },

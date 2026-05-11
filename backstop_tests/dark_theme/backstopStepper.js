@@ -46,7 +46,7 @@ module.exports = {
     {
       label: 'with default mode',
       url: baseUrl + 'iframe.html?id=navigation-steps--playground-lite&args=&viewMode=story',
-      hoverSelector: 'li:nth-chld(4) > a span',
+      hoverSelector: 'span.p-steps-number',
       selectors: ['#root'],
       postInteractionWait: 1000,
       selectorExpansion: true,

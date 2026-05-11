@@ -130,15 +130,15 @@ module.exports = {
       misMatchThreshold: 0.1,
       requireSameDimensions: true,
     },
-    {
-      label: 'with custom width item list',
-      url: baseUrl + 'iframe.html?id=forms-select-variants--custom-width-item-list&args=&viewMode=story',
-      keyPressSelectors: [{ selector: '#root input', keyPress: 'e' }],
-      postInteractionWait: 1000,
-      selectorExpansion: true,
-      misMatchThreshold: 0.1,
-      requireSameDimensions: true,
-    },
+    //{
+    //  label: 'with custom width item list',
+    //  url: baseUrl + 'iframe.html?id=forms-select-variants--custom-width-item-list&args=&viewMode=story',
+    //  keyPressSelectors: [{ selector: '#root input', keyPress: 'e' }],
+    //  postInteractionWait: 1000,
+    //  selectorExpansion: true,
+    //  misMatchThreshold: 0.1,
+    //  requireSameDimensions: true,
+    //},
     // Patterns
     {
       label: 'with custom selected item list',

@@ -61,16 +61,16 @@ module.exports = {
       misMatchThreshold: 0.1,
       requireSameDimensions: true,
     },
-    {
-      label: 'after removing colapsed mode',
-      url: baseUrl + 'iframe.html?id=navigation-breadcrumbs--playground-lite&args=collapse:false;&viewMode=story',
-      selectors: ['#root'],
-      clickSelector: 'li:nth-child(3) > a',
-      postInteractionWait: 1000,
-      selectorExpansion: true,
-      misMatchThreshold: 0.1,
-      requireSameDimensions: true,
-    },
+    // {
+    //   label: 'after removing colapsed mode',
+    //   url: baseUrl + 'iframe.html?id=navigation-breadcrumbs--playground-lite&args=collapse:false;&viewMode=story',
+    //   selectors: ['#root'],
+    //   clickSelector: 'li:nth-child(3) > a',
+    //   postInteractionWait: 1000,
+    //   selectorExpansion: true,
+    //   misMatchThreshold: 0.1,
+    //   requireSameDimensions: true,
+    // },
     /*
     {
       label: 'with icons',

@@ -46,7 +46,7 @@ module.exports = {
     {
       label: 'with disabled variant',
       url: baseUrl + 'iframe.html?id=basics-dropdownbutton--playground-lite&args=disabled:true&viewMode=story',
-      selectors: ['#root'],
+      selectors: '#root',
       postInteractionWait: 1000,
       selectorExpansion: true,
       misMatchThreshold: 0.1,

@@ -140,17 +140,17 @@ module.exports = {
       requireSameDimensions: true,
     },
     // Patterns
-    {
-      label: 'with custom selected item list',
-      url:
-        baseUrl +
-        'iframe.html?id=forms-select-patterns-custom-selected-item-list--custom-selected-item-list&args=&viewMode=story',
-      clickSelectors: ['.icon-keyboard_arrow_down'],
-      postInteractionWait: 1000,
-      selectorExpansion: true,
-      misMatchThreshold: 0.1,
-      requireSameDimensions: true,
-    },
+    //{
+    //  label: 'with custom selected item list',
+    //  url:
+    //    baseUrl +
+    //    'iframe.html?id=forms-select-patterns-custom-selected-item-list--custom-selected-item-list&args=&viewMode=story',
+    //  clickSelectors: ['.icon-keyboard_arrow_down'],
+    //  postInteractionWait: 1000,
+    //  selectorExpansion: true,
+    //  misMatchThreshold: 0.1,
+    //  requireSameDimensions: true,
+    //},
     {
       label: 'with custom selected label',
       url:

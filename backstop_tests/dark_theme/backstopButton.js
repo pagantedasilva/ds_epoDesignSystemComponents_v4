@@ -155,7 +155,7 @@ module.exports = {
       label: 'with tooltip',
       url: baseUrl + 'iframe.html?id=basics-button-variants-tooltip--tooltip&args=&viewMode=story',
       onReadyScript: 'puppet/custom/dark_theme/buttonHoverTooltip.js',
-      //hoverselectors: ['#root div div button#bui1__anchor'],
+      hoverselectors: ['#root div div button#bui1__anchor'],
       postInteractionWait: 2000,
       selectorExpansion: true,
       misMatchThreshold: 0.1,

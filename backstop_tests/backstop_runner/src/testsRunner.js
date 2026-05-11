@@ -67,8 +67,9 @@ const actionsMap = {
     console.log(success.TESTS_COMPLETED);
   },
   reference: async (config, filter, testedComponents, testedTheme) => {
+    const isPartialRun = testedComponents !== 'all' || testedTheme !== 'all themes';
     console.log(logs.GENERATING_REFERENCE(testedComponents, testedTheme));
-    await backstop('reference', { config, filter });
+    await backstop('reference', { config, filter, i: isPartialRun });
     console.log(success.REFERENCE_GENERATED);
   },
   approve: async (config, filter, testedComponents, testedTheme) => {

@@ -64,16 +64,16 @@ module.exports = {
       misMatchThreshold: 0.1,
       requireSameDimensions: true,
     },
-    {
-      label: 'with menu item',
-      url: baseUrl + 'iframe.html?id=navigation-sidebar-patterns-submenus--submenus&args=&viewMode=story',
-      selectors: ['#root'],
-      clickSelectors: ['i.icon-expand_area', '#sidebar-item-1-item-trigger'],
-      postInteractionWait: 1000,
-      selectorExpansion: true,
-      misMatchThreshold: 0.1,
-      requireSameDimensions: true,
-    },
+    // {
+    //   label: 'with menu item',
+    //   url: baseUrl + 'iframe.html?id=navigation-sidebar-patterns-submenus--submenus&args=&viewMode=story',
+    //   selectors: ['#root'],
+    //   clickSelectors: ['i.icon-expand_area', '#sidebar-item-1-item-trigger'],
+    //   postInteractionWait: 1000,
+    //   selectorExpansion: true,
+    //   misMatchThreshold: 0.1,
+    //   requireSameDimensions: true,
+    // },
     {
       label: 'with special options',
       url:

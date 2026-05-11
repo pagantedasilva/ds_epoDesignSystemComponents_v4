@@ -100,7 +100,7 @@ module.exports = {
       url:
         baseUrl + 'iframe.html?id=overlays-feedback-behaviours-autohide--autohide&args=theme:negative&viewMode=story',
       postInteractionWait: 1000,
-      delay: 12000,
+      delay: 1000,
       selectorExpansion: true,
       misMatchThreshold: 0.1,
       requireSameDimensions: true,

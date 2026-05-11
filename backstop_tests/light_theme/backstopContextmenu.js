@@ -1,14 +1,19 @@
 // get Base URL from allTestsFilename.js
 const baseUrl = require('../constants.js').BASE_URL;
 
+const defaultScenario = {
+  readySelector: '#root',
+  delay: 500,
+  selectorExpansion: true,
+  misMatchThreshold: 0.1,
+  requireSameDimensions: true,
+};
+
 module.exports = {
   id: 'Contextmenu light visual tests_',
+
   viewports: [
-    {
-      label: 'XS',
-      width: 320,
-      height: 480,
-    },
+    { label: 'XS', width: 320, height: 480 },
     {
       label: 'SM',
       width: 576,
@@ -19,11 +24,7 @@ module.exports = {
       userAgent:
         'Mozilla/5.0 (iPhone; CPU iPhone OS 11_0 like Mac OS X) AppleWebKit/604.1.38 (KHTML, like Gecko) Version/11.0 Mobile/15A372 Safari/604.1',
     },
-    {
-      label: 'MD',
-      width: 768,
-      height: 1024,
-    },
+    { label: 'MD', width: 768, height: 1024 },
     {
       label: 'LG',
       width: 960,
@@ -34,78 +35,61 @@ module.exports = {
       userAgent:
         'Mozilla/5.0 (iPad; CPU iPad OS 11_0 like Mac OS X) AppleWebKit/604.1.34 (KHTML, like Gecko) Version/11.0 Mobile/15A5341f Safari/604.1',
     },
-    {
-      label: 'XL2',
-      width: 1920,
-      height: 1080,
-    },
+    { label: 'XL2', width: 1920, height: 1080 },
   ],
+
   onBeforeScript: 'puppet/onBefore.js',
   onReadyScript: 'puppet/onReadyWithLightFrameSetup.js',
+
   scenarios: [
     {
+      ...defaultScenario,
       label: 'with base container - default',
       url: baseUrl + 'iframe.html?id=overlays-contextmenu--playground&viewMode=story',
-      postInteractionWait: 1000,
-      selectorExpansion: true,
-      misMatchThreshold: 0.1,
-      requireSameDimensions: true,
     },
     {
+      ...defaultScenario,
       label: 'with base container - right click',
       url: baseUrl + 'iframe.html?id=overlays-contextmenu--playground&viewMode=story',
       onReadyScript: 'puppet/custom/light_theme/contextMenuBaseContainerRightClick.js',
-      postInteractionWait: 1000,
-      selectorExpansion: true,
-      misMatchThreshold: 0.1,
-      requireSameDimensions: true,
+      postInteractionWait: 500,
     },
     {
+      ...defaultScenario,
       label: 'with base container - click to close context menu',
       url: baseUrl + 'iframe.html?id=overlays-contextmenu--playground&viewMode=story',
       onReadyScript: 'puppet/custom/light_theme/contextMenuBaseContainerRightClick.js',
       clickSelectors: ['h4'],
-      postInteractionWait: 1000,
-      selectorExpansion: true,
-      misMatchThreshold: 0.1,
-      requireSameDimensions: true,
+      postInteractionWait: 500,
     },
     {
+      ...defaultScenario,
       label: 'with list component - default',
       url: baseUrl + 'iframe.html?id=overlays-contextmenu-patterns-list-component--list-component&viewMode=story',
-      postInteractionWait: 1000,
-      selectorExpansion: true,
-      misMatchThreshold: 0.1,
-      requireSameDimensions: true,
     },
     {
+      ...defaultScenario,
       label: 'with list component - right click',
       url: baseUrl + 'iframe.html?id=overlays-contextmenu-patterns-list-component--list-component&viewMode=story',
       onReadyScript: 'puppet/custom/light_theme/contextMenuListComponentRightClick.js',
-      postInteractionWait: 1000,
-      selectorExpansion: true,
-      misMatchThreshold: 0.1,
-      requireSameDimensions: true,
+      postInteractionWait: 500,
     },
     {
+      ...defaultScenario,
       label: 'with list component - right click and hover',
       url: baseUrl + 'iframe.html?id=overlays-contextmenu-patterns-list-component--list-component&viewMode=story',
       onReadyScript: 'puppet/custom/light_theme/contextMenuListComponentRightClickAndHover.js',
-      postInteractionWait: 1000,
-      selectorExpansion: true,
-      misMatchThreshold: 0.1,
-      requireSameDimensions: true,
+      postInteractionWait: 500,
     },
     {
+      ...defaultScenario,
       label: 'with list component - selected item',
       url: baseUrl + 'iframe.html?id=overlays-contextmenu-patterns-list-component--list-component&viewMode=story',
       onReadyScript: 'puppet/custom/light_theme/contextMenuListComponentSelectedItem.js',
-      postInteractionWait: 1000,
-      selectorExpansion: true,
-      misMatchThreshold: 0.1,
-      requireSameDimensions: true,
+      postInteractionWait: 500,
     },
   ],
+
   paths: {
     bitmaps_reference: 'backstop_data/light_theme/contextmenu_test/bitmaps_reference',
     bitmaps_test: 'backstop_data/light_theme/contextmenu_test/bitmaps_test',
@@ -113,11 +97,14 @@ module.exports = {
     html_report: 'backstop_data/light_theme/contextmenu_test/html_report',
     ci_report: 'backstop_data/light_theme/contextmenu_test/ci_report',
   },
+
   report: ['browser'],
   engine: 'puppeteer',
+
   engineOptions: {
     args: ['--no-sandbox'],
   },
+
   asyncCaptureLimit: 5,
   asyncCompareLimit: 50,
   debug: false,
