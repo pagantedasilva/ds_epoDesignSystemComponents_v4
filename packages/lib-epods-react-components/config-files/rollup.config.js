@@ -1,27 +1,23 @@
-import peerDepsExternal from 'rollup-plugin-peer-deps-external';
 import commonjs from '@rollup/plugin-commonjs';
 import postcss from 'rollup-plugin-postcss';
-// import typescript from 'rollup-plugin-typescript2';
 import typescript from '@rollup/plugin-typescript';
 import sass from 'rollup-plugin-sass';
 import del from 'rollup-plugin-delete';
-import { barrel } from './rollup.barrel.ts';
-import { _externals } from './rollup.externals.ts';
+import { barrel } from './rollup.barrel.mjs';
+import { isExternal } from '../../../config/rollup.externals.mjs';
 
 import json from '@rollup/plugin-json';
-import pkg from '../package.json';
+import pkg from '../package.json' with { type: 'json' };
 import image from '@rollup/plugin-image';
-
-const externalPlugin = require('@yelo/rollup-node-external');
-const clear = require('rollup-plugin-clear');
 
 const distFolder = 'lib';
 
 function createCSS(path, item, cls = false) {
   const clearPlugin = cls
-    ? clear({
+    ? del({
         targets: [distFolder],
-        watch: true,
+        hook: 'buildStart',
+        runOnce: true,
       })
     : null;
   return {
@@ -52,6 +48,7 @@ export default [
   {
     input: [...barrel.input],
     //input: 'src/index.tsx', // un-comented for UMD
+    treeshake: false, // recommended approach for lib builds with preserveModules: true, since tree-shaking should happen at the consumer's bundler level
     output: [
       {
         dir: distFolder,
@@ -59,11 +56,12 @@ export default [
         sourcemap: true,
         preserveModules: true,
         preserveModulesRoot: 'src',
+        esModule: true, // consumers that use Babel/webpack interop and check module.__esModule to decide whether to use .default may behave differently
+        interop: 'compat',
       },
     ],
-    external: [externalPlugin(), ..._externals], // comented for UMD
+    external: isExternal,
     plugins: [
-      peerDepsExternal(),
       postcss({
         extract: false,
         modules: true,
@@ -82,12 +80,13 @@ export default [
         insert: true,
       }),
       del({
-        targets: '../node_modules',
-        hook: 'buildEnd',
+        targets: [distFolder],
+        hook: 'buildStart',
+        runOnce: true,
       }),
-      clear({
-        targets: [distFolder], // required, point out which directories should be cleared.
-        watch: true, // optional, whether clear the directories when rollup recompile on --watch mode. Default: false
+      del({
+        targets: ['lib/Pages'],
+        hook: 'writeBundle',
       }),
       json(),
     ],

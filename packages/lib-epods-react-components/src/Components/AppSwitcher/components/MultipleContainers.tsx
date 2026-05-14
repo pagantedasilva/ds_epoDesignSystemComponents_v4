@@ -28,7 +28,7 @@ import {
 import { CSS } from '@dnd-kit/utilities';
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
-import { Container, ContainerProps } from '../../Drag-and-drop/components';
+import { Container, ContainerProps } from '../../Drag-and-drop/components/Container';
 import { coordinateGetter as multipleContainersCoordinateGetter } from '../../Drag-and-drop/multipleContainersKeyboardCoordinates';
 import { MIcon } from '../../Icon';
 import { Items, MultipleContainerProps, SortableItemProps } from '../types';

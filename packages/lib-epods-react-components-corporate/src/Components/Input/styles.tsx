@@ -1,3 +1,4 @@
+import { ConfigurationOverride } from 'baseui/helpers/overrides';
 import { focusRing } from '../../Themes/base/focusRing';
 
 export const rootStyles = ({
@@ -12,7 +13,7 @@ export const rootStyles = ({
   error?: boolean;
   positive?: boolean;
   disableFocusRing?: boolean;
-}) => {
+}): ConfigurationOverride => {
   const borderColor = positive
     ? 'var(--epods--input-border-positive)'
     : error
@@ -32,7 +33,7 @@ export const rootStyles = ({
   };
 };
 
-export const visibilityButtonStyles = {
+export const visibilityButtonStyles: ConfigurationOverride = {
   height: 'var(--epods--input-visibility-button-size)',
   paddingTop: 'var(--epods--input-visibility-button-vertical-padding)',
   paddingRight: 'var(--epods--input-visibility-button-horizontal-padding)',

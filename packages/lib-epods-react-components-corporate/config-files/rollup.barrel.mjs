@@ -31,6 +31,10 @@ export const barrel = {
     'src/Components/CategoryLabel/index.tsx',
     'src/Components/Card/index.tsx',
     'src/Components/Carousel/index.tsx',
-    'src/Components/Snackbar/index.tsx'
+    'src/Components/Snackbar/index.tsx',
+    'src/Components/Select/index.tsx',
+    'src/Components/EventDate/index.tsx',
+    'src/Components/FileUpload/index.tsx',
+    'src/Components/TableOfContents/index.tsx'
   ]
 };

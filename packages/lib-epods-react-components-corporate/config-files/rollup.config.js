@@ -3,23 +3,20 @@ import image from '@rollup/plugin-image';
 import json from '@rollup/plugin-json';
 import typescript from '@rollup/plugin-typescript';
 import del from 'rollup-plugin-delete';
-import peerDepsExternal from 'rollup-plugin-peer-deps-external';
 import postcss from 'rollup-plugin-postcss';
 import sass from 'rollup-plugin-sass';
-import pkg from '../package.json';
+import pkg from '../package.json' with { type: 'json' };
 import copy from 'rollup-plugin-copy';
 import { barrel } from './rollup.barrel.mjs';
-
-const external = require('@yelo/rollup-node-external');
-
-const clear = require('rollup-plugin-clear');
+import { isExternal } from '../../../config/rollup.externals.mjs';
 const distFolder = 'lib';
 
 function createCSS(path, item, cls = false) {
   const _clear = cls
-    ? clear({
-        targets: [distFolder], // required, point out which directories should be cleared.
-        watch: true, // optional, whether clear the directores when rollup recompile on --watch mode. Default: false
+    ? del({
+        targets: [distFolder],
+        hook: 'buildStart',
+        runOnce: true,
       })
     : null;
 
@@ -67,14 +64,17 @@ export default () => {
         ...barrel.input,
       ],
       //input: 'src/index.tsx', // un-comented for UMD
+      treeshake: false,
       output: [
         {
           dir: distFolder,
           format: 'cjs',
           name: 'Example',
-          sourcemap: false,
+          sourcemap: true,
           preserveModules: true,
           preserveModulesRoot: 'src',
+          esModule: true,
+          interop: 'compat',
         },
         // {
         // 	dir: distFolder,
@@ -83,9 +83,8 @@ export default () => {
         // 	sourcemap: true,
         // },
       ],
-      external: external(), // comented for UMD
+      external: isExternal,
       plugins: [
-        peerDepsExternal(),
         postcss({
           extract: false,
           modules: true,
@@ -95,17 +94,18 @@ export default () => {
         commonjs(),
         typescript({
           tsconfig: './tsconfig.build.json',
+          outDir: distFolder,
+          declaration: true,
+          declarationDir: distFolder,
+          rootDir: 'src',
         }),
         sass({
           insert: true,
         }),
         del({
-          targets: '../node_modules',
-          hook: 'buildEnd',
-        }),
-        clear({
-          targets: [distFolder], // required, point out which directories should be cleared.
-          watch: true, // optional, whether clear the directories when rollup recompile on --watch mode. Default: false
+          targets: [distFolder],
+          hook: 'buildStart',
+          runOnce: true,
         }),
         json(),
         copy({

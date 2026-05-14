@@ -2,8 +2,9 @@ import { borderStyle, borderWidth } from '@epo/epods-react-components/lib/Utilit
 import { StyleObject } from 'src/Themes';
 import { renderToggleIcon } from './styles';
 import { focusRing } from '../../Themes/base/focusRing';
+import { PanelOverrides } from 'baseui/accordion';
 
-export const panelOverrides = (isExpanded?: boolean, hideSectionBorder?: boolean) => {
+export const panelOverrides = (isExpanded?: boolean, hideSectionBorder?: boolean): PanelOverrides => {
   const shouldRenderBorder = isExpanded && !hideSectionBorder;
   return {
     ToggleIcon: { component: () => renderToggleIcon(isExpanded) },

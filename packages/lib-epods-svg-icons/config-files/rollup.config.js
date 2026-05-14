@@ -1,32 +1,34 @@
 import commonjs from '@rollup/plugin-commonjs';
-import del from 'rollup-plugin-delete';
 import image from '@rollup/plugin-image';
 import json from '@rollup/plugin-json';
-import peerDepsExternal from 'rollup-plugin-peer-deps-external';
+import del from 'rollup-plugin-delete';
 import postcss from 'rollup-plugin-postcss';
 import sass from 'rollup-plugin-sass';
-import typescript from 'rollup-plugin-typescript2';
-import { iconsBarrel } from './rollup.barrel.icons.ts';
+import typescript from '@rollup/plugin-typescript';
+import { iconsBarrel } from './rollup.barrel.icons.mjs';
 import { iconsBarrelV3 } from './rollup.barrel.icons.v3.mjs';
+import { isExternal } from '../../../config/rollup.externals.mjs';
 
-const clear = require('rollup-plugin-clear');
 const distFolder = 'lib';
 
 export default [
   {
-    input: [...iconsBarrel.input],
+    input: ['src/index.ts', ...iconsBarrel.input],
+    treeshake: false,
     output: [
       {
         dir: distFolder,
         format: 'cjs',
         name: 'Example',
-        sourcemap: false,
+        sourcemap: true,
         preserveModules: true,
+        preserveModulesRoot: 'src',
+        esModule: true,
+        interop: 'compat',
       },
     ],
-    external: ['baseui'],
+    external: isExternal,
     plugins: [
-      peerDepsExternal(),
       postcss({
         extract: false,
         modules: true,
@@ -35,15 +37,22 @@ export default [
       image(),
       commonjs(),
       typescript({
-        clean: true,
-        useTsconfigDeclarationDir: true,
+        tsconfig: './tsconfig.json',
+        outDir: distFolder,
+        declaration: true,
+        declarationDir: distFolder,
+        rootDir: 'src',
+        compilerOptions: {
+          sourceMap: true,
+        },
       }),
       sass({
         insert: true,
       }),
-      clear({
+      del({
         targets: [distFolder],
-        watch: true,
+        hook: 'buildStart',
+        runOnce: true,
       }),
       json(),
     ],
@@ -59,16 +68,15 @@ export default [
         preserveModulesRoot: 'src/Icons-v3/generated',
       },
     ],
+    external: isExternal,
     plugins: [
-      peerDepsExternal(),
       image(),
       commonjs(),
       typescript({
-        clean: true,
-        check: false, //  skips getCompilerOptionsDiagnostics() where TS6059 is reported. Declarations (.d.ts) are still emitted normally
-        cacheRoot: '.rpt2_cache_v3', // gives the v3 entry its own rpt2 cache directory, preventing any state contamination from the v2 entry's ts compilation that runs first in the same process
-        useTsconfigDeclarationDir: true,
         tsconfig: 'tsconfig.build.v3.gen.json',
+        compilerOptions: {
+          outDir: `${distFolder}/Icons-v3`,
+        },
       }),
       sass({
         insert: false,

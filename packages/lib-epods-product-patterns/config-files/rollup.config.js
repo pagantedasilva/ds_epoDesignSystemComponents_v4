@@ -5,11 +5,10 @@ import del from 'rollup-plugin-delete';
 import peerDepsExternal from 'rollup-plugin-peer-deps-external';
 import postcss from 'rollup-plugin-postcss';
 import sass from 'rollup-plugin-sass';
-import typescript from 'rollup-plugin-typescript2';
-import { barrel } from './rollup.barrel.ts';
+import typescript from '@rollup/plugin-typescript';
+import { isExternal } from '../../../config/rollup.externals.mjs';
+import { barrel } from './rollup.barrel.mjs';
 
-var external = require('@yelo/rollup-node-external');
-const clear = require('rollup-plugin-clear');
 const distFolder = 'lib';
 
 export default [
@@ -23,10 +22,10 @@ export default [
         sourcemap: false,
         preserveModules: true,
         preserveModulesRoot: 'src',
+        interop: 'compat',
       },
     ],
-    external: external(),
-    preserveModules: true,
+    external: isExternal,
     plugins: [
       peerDepsExternal(),
       postcss({
@@ -35,10 +34,15 @@ export default [
         use: ['sass'],
       }),
       image(),
-      commonjs(),
+      commonjs({
+        requireReturnsDefault: 'auto',
+      }),
       typescript({
-        clean: true,
-        useTsconfigDeclarationDir: true,
+        tsconfig: './tsconfig.json',
+        outDir: 'lib',
+        declaration: true,
+        declarationDir: 'lib',
+        rootDir: 'src',
       }),
       sass({
         insert: true,
@@ -47,9 +51,9 @@ export default [
         targets: '../node_modules',
         hook: 'buildEnd',
       }),
-      clear({
+      del({
         targets: [distFolder],
-        watch: true,
+        hook: 'buildStart',
       }),
       json(),
     ],

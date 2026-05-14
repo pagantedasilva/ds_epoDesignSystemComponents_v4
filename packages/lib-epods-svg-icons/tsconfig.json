@@ -8,7 +8,7 @@
     "target": "es5",
     // "lib": ["dom", "dom.iterable", "esnext"],
     "lib": ["esnext", "dom"],
-    "sourceMap": true,
+    "sourceMap": false,
     "allowJs": true,
     "skipLibCheck": true,
     "esModuleInterop": true,

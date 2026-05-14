@@ -9,6 +9,7 @@ import {
 import { DropdownProps } from './types';
 import { StyleObject } from '@epo/epods-react-components';
 import { focusRing } from '../../../src/Themes/base/focusRing';
+import { ConfigurationOverride } from 'baseui/helpers/overrides';
 
 export const dropdownStyles: StyleObject = {
   display: 'flex',
@@ -75,7 +76,7 @@ export const getOptionContentStyling = ({
   $disabled: boolean;
   isSeparator?: boolean;
   isGroup?: boolean;
-}) => ({
+}): ConfigurationOverride => ({
   fontSize: 'var(--epods--font-size-c5s)',
   fontWeight:
     $selected || isGroup ? 'var(--epods--text-semibold-font-weight)' : 'var(--epods--text-regular-font-weight)',

@@ -61,7 +61,8 @@
     "react-hotkeys-hook": "4.4.1",
     "react-resize-detector": "9.1.0",
     "react-speech-recognition": "3.10.0",
-    "react-to-print": "2.14.15"
+    "react-to-print": "2.14.15",
+    "tslib": "^2.8.1"
   },
   "peerDependencies": {
     "date-fns": "^2.30.0",

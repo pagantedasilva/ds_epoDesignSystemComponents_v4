@@ -4,10 +4,9 @@ import del from 'rollup-plugin-delete';
 import peerDepsExternal from 'rollup-plugin-peer-deps-external';
 import postcss from 'rollup-plugin-postcss';
 import sass from 'rollup-plugin-sass';
-import typescript from 'rollup-plugin-typescript2';
+import typescript from '@rollup/plugin-typescript';
 
-const external = require('@yelo/rollup-node-external');
-const clear = require('rollup-plugin-clear');
+import { isExternal } from '../../config/rollup.externals.mjs';
 
 const distFolder = 'lib';
 
@@ -20,9 +19,10 @@ export default {
       sourcemap: true,
       name: 'react-lib',
       preserveModules: true,
+      preserveModulesRoot: 'src/Components/Editor',
     },
   ],
-  external: external(),
+  external: isExternal,
   plugins: [
     peerDepsExternal(),
     postcss({
@@ -32,19 +32,18 @@ export default {
     }),
     commonjs(),
     typescript({
-      clean: true,
-      useTsconfigDeclarationDir: true,
+      tsconfig: './tsconfig.json',
+      outDir: distFolder,
+      declaration: true,
+      declarationDir: distFolder,
+      rootDir: 'src',
     }),
     sass({
       insert: true,
     }),
     del({
-      targets: '../node_modules',
-      hook: 'buildEnd',
-    }),
-    clear({
-      targets: [distFolder], // required, point out which directories should be cleared.
-      watch: true, // optional, whether clear the directories when rollup recompile on --watch mode. Default: false
+      targets: [distFolder],
+      hook: 'buildStart',
     }),
     json(),
   ],
