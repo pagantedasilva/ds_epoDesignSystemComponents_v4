@@ -202,7 +202,19 @@
       "braces": ">=3.0.3",
       "ip": "2.0.1",
       "qs": ">=6.15.0",
-      "terser-webpack-plugin": ">=5.4.0"
+      "terser-webpack-plugin": ">=5.4.0",
+      "@storybook/core-server>ip": "2.0.1",
+      "@storybook/core-common>handlebars": ">=4.7.9",
+      "@storybook/addon-controls>handlebars": ">=4.7.9",
+      "@storybook/core-server>minimatch": ">=3.1.4 <4.0.0",
+      "@storybook/react>flatted": ">=3.4.2",
+      "@storybook/core-common>path-to-regexp": ">=0.1.12 <1.0.0",
+      "@storybook/cli>got": ">=11.8.5 <12.0.0",
+      "@storybook/addon-docs>micromatch": ">=4.0.8",
+      "@storybook/addon-a11y>prismjs": ">=1.30.0",
+      "@storybook/addon-postcss>postcss": ">=8.4.31",
+      "@storybook/builder-webpack5>ajv": ">=6.14.0",
+      "@storybook/core-common>yaml": ">=2.8.3"
     }
   }
 }
