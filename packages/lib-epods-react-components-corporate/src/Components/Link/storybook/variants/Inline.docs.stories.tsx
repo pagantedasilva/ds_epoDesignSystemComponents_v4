@@ -1,12 +1,12 @@
 import React from 'react';
 import { LinkProps } from '../../types';
 import { Link } from '../../index';
-import { argTypes } from '../config/argTypes';
+import { baseArgTypes } from '../config/argTypes';
 
 export default {
   title: 'Navigation/Link/Inline',
   component: Link,
-  argTypes: argTypes,
+  argTypes: baseArgTypes,
 };
 
 export const Inline = ({ ...args }: LinkProps) => {

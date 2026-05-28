@@ -1,6 +1,10 @@
+/**
+ * @jest-environment jsdom
+ */
 // MegaMenuItem.test.tsx
 import React from 'react';
 import { render, screen, fireEvent } from '@testing-library/react';
+import '@testing-library/jest-dom';
 import MegaMenuItem from '../Components/MegaMenuItem';
 import MegaMenuItemLabel from '../Components/MegaMenuItemLabel';
 import { listItemStyling } from '../styles';
@@ -25,7 +29,7 @@ describe('MegaMenuItem', () => {
 
   test('Call onClick when click on label', () => {
     const onClick = jest.fn();
-    (MegaMenuItemLabel as jest.Mock).mockImplementation(({ onClick }) => (
+    (MegaMenuItemLabel as unknown as jest.Mock).mockImplementation(({ onClick }) => (
       <button data-testid="label-btn" onClick={onClick}>
         L
       </button>
@@ -41,7 +45,7 @@ describe('MegaMenuItem', () => {
 describe('listItemStyling', () => {
   test('returns backgroundColor when isActive = true', () => {
     const style = listItemStyling(true);
-    expect(style.backgroundColor).toBe('var(--epods--color-corporate-cool-grey-87)');
+    expect(style.backgroundColor).toBe('var(--epods--color-bg-megamenu-hover)');
   });
 
   test('returns undefined backgroundColor when isActive = false', () => {

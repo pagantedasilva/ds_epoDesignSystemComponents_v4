@@ -23,7 +23,7 @@ const commonStyles = {
   lineHeight: 'var(--epods--line-height-h3)',
   fontWeight: 'var(--epods--text-bold-font-weight)',
   ':hover': {
-    backgroundColor: 'var(--epods--color-corporate-cool-grey-87)',
+    backgroundColor: 'var(--epods--color-bg-megamenu-hover)',
     cursor: 'pointer',
   },
 };
@@ -46,8 +46,13 @@ export const closeButtonStyles = {
 
 export const listItemStyling = (isActive?: boolean): StyleObject => ({
   ...commonStyles,
-  backgroundColor: isActive ? 'var(--epods--color-corporate-cool-grey-87)' : undefined,
+  paddingTop: '0',
+  paddingRight: '0',
+  paddingBottom: '0',
+  paddingLeft: '0',
+  backgroundColor: isActive ? 'var(--epods--color-bg-megamenu-hover)' : undefined,
   ':focus-within': {
+    backgroundColor: 'var(--epods--color-bg-megamenu-hover)',
     ...focusRingInset,
   },
 });
@@ -62,6 +67,7 @@ export const backButtonStyling: StyleObject = {
   paddingRight: 'var(--epods--space-inset-m)',
   paddingLeft: 'var(--epods--space-inset-xxs)',
   ':focus': {
+    backgroundColor: 'var(--epods--color-bg-megamenu-hover)',
     ...focusRingInset,
   },
   ...commonFocusVisibleValue,
@@ -70,13 +76,17 @@ export const backButtonStyling: StyleObject = {
 export const ahrefStyling: StyleObject = {
   display: 'block',
   width: '100%',
-  color: 'var(--epods--color-corporate-cool-grey-15) !important' as any,
+  paddingTop: 'var(--epods--space-inset-xs2)',
+  paddingRight: 'var(--epods--space-inset-xs2)',
+  paddingBottom: 'var(--epods--space-inset-xs2)',
+  paddingLeft: 'var(--epods--space-inset-m)',
+  color: 'var(--epods--color-text-primary) !important' as any,
   ':hover, :active': {
     textDecoration: 'none',
     cursor: 'pointer',
   },
   ':active': {
-    color: 'var(--epods--color-corporate-cool-grey-15)',
+    color: 'var(--epods--color-text-primary)',
   },
   ...commonFocusVisibleValue,
 };
@@ -87,14 +97,16 @@ export const typeButtonStyling: StyleObject = {
   fontSize: 'inherit',
   lineHeight: 'inherit',
   fontWeight: 'inherit',
-  paddingLeft: '0px',
-  paddingRight: '0px',
+  paddingTop: 'var(--epods--space-inset-xs2)',
+  paddingRight: 'var(--epods--space-inset-xs2)',
+  paddingBottom: 'var(--epods--space-inset-xs2)',
+  paddingLeft: 'var(--epods--space-inset-m)',
   ...commonFocusVisibleValue,
 };
 
 export const rootMenuBackgroundContainer = (isLevel3Enabled: boolean): StyleObject => {
   return {
-    background: `linear-gradient(to right, var(--epods--color-corporate-cool-grey-97) 0 50%, ${isLevel3Enabled ? 'var(--epods--color-corporate-cool-grey-92)' : 'var(--epods--color-corporate-cool-grey-94)'} 50% 100%)`,
+    background: `linear-gradient(to right, var(--epods--color-bg-light) 0 50%, ${isLevel3Enabled ? 'var(--epods--color-bg-megamenu-level3)' : 'var(--epods--color-bg-megamenu-level2)'} 50% 100%)`,
     width: '100%',
   };
 };
@@ -108,7 +120,7 @@ export const parentStyle: StyleObject = {
 };
 
 export const inFocusStyle = {
-  backgroundColor: 'var(--epods--color-corporate-cool-grey-94)',
+  backgroundColor: 'var(--epods--color-bg-megamenu-level2)',
   width: '100%',
   flex: 1,
 };
@@ -120,21 +132,21 @@ export const level1Style = {
   paddingRight: 'var(--epods--space-inset-m2)',
   paddingBottom: 'var(--epods--space-inset-xl2)',
   paddingLeft: 'var(--epods--space-inset-l)',
-  backgroundColor: 'var(--epods--color-corporate-cool-grey-97)',
+  backgroundColor: 'var(--epods--color-bg-light)',
   display: 'block',
 };
 
 export const level2Style = {
   MaxWidth: LIST_MAX_WIDTH,
   minWidth: LIST_MIN_WIDTH,
-  backgroundColor: 'var(--epods--color-corporate-cool-grey-94)',
+  backgroundColor: 'var(--epods--color-bg-megamenu-level2)',
 };
 
 export const level3SpaceStyle = {
   width: '100%',
   minWidth: LIST_MIN_WIDTH,
   flex: 1,
-  backgroundColor: 'var(--epods--color-corporate-cool-grey-92)',
+  backgroundColor: 'var(--epods--color-bg-megamenu-level3)',
 };
 
 export const childStyle = {

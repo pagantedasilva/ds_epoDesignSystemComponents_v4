@@ -1,8 +1,8 @@
 /* Tooltip */
 [epo-theme='corporate'] [data-epo='epo-tooltip-#{$version}'],
 [epo-theme='corporate'] [data-epo='epo-popover-#{$version}'],
-[epo-theme='corporate'] :root ::part(epo-tooltip-#{$version}),
-[epo-theme='corporate'] :root ::part(epo-popover-#{$version}) {
+:root [epo-theme='corporate'] ::part(epo-tooltip-#{$version}),
+:root [epo-theme='corporate'] ::part(epo-popover-#{$version}) {
   --epods--tooltip-text: var(--epods--color-text-inverted);
   --epods--tooltip-background: var(--epods--color-corporate-cool-grey-15);
 

@@ -3,6 +3,7 @@ import { axe, toHaveNoViolations } from 'jest-axe';
 import React from 'react';
 import { CategoryLabel } from '..';
 import { CategoryLabelProps } from '../types';
+import { wrappedWithTheme } from '../../../Utilities/test/test-utils';
 
 expect.extend(toHaveNoViolations);
 
@@ -42,5 +43,24 @@ describe('Label Component', () => {
     const { container } = render(<CategoryLabel {...defaultProps} />);
     const results = await axe(container);
     expect(results).toHaveNoViolations();
+  });
+
+  it('should apply position correctly', () => {
+    const text = 'Position test';
+    const WrappedLabel = wrappedWithTheme(
+      <CategoryLabel {...defaultProps} position="right">
+        {text}
+      </CategoryLabel>
+    );
+
+    const { getByText } = render(<WrappedLabel />);
+    const label = getByText(text);
+
+    expect(label).toHaveStyle({
+      'border-top-left-radius': 'var(--epods--border-radius)',
+      'border-top-right-radius': '0px',
+      'border-bottom-right-radius': '0px',
+      'border-bottom-left-radius': 'var(--epods--border-radius)',
+    });
   });
 });

@@ -1,41 +1,36 @@
 import { focusRing } from '../../Themes/base/focusRing';
-import { StyleObject } from '../../Themes';
-import { sizeMap, iconSizeMap } from './types';
+import { StyleObject } from 'styletron-react';
+import { LINK_SIZE, LINK_COLOR, LINK_ICON_SIZE, TLinkColor } from './types';
 
-export const linkWrapperStyle: StyleObject = {
-  gap: 'var(--epods--space-inset-xs2)',
-};
-
-export const linkStyle: StyleObject = {
+export const linkStyle = (color: TLinkColor = LINK_COLOR.DEFAULT): StyleObject => ({
   textDecoration: 'none',
   verticalAlign: 'top',
   borderRadius: 'var(--epods--link-border-radius, 0)',
   ':focus-visible': {
     ...focusRing,
   },
-  color: 'var(--epods--link-text)',
+  color: color === LINK_COLOR.INVERTED ? 'var(--epods--link-inverted)' : 'var(--epods--link-text)',
   ':hover::after': {
     height: '0px !important',
   },
-};
+});
 
-export const linkContentStyle: StyleObject = {
+export const linkContentStyle = (color: TLinkColor = LINK_COLOR.DEFAULT): StyleObject => ({
   textDecoration: 'none',
   ':hover': {
-    color: 'var(--epods--link-hover)',
+    color: color === LINK_COLOR.INVERTED ? 'var(--epods--link-inverted)' : 'var(--epods--link-hover)',
     textDecorationLine: 'var(--epods--link-text-decoration-line, none)',
     textDecorationThickness: '1px',
   },
-  ':active': {},
-  ':visited': {},
-};
-
-export const iconStyles = ({ size }): StyleObject => ({
-  fontSize: `var(--epods--icon-${iconSizeMap[size]}, inherit)`,
-  lineHeight: listIconStyle[sizeMap[size]] ?? 'inherit',
 });
 
-const listIconStyle = {
-  [sizeMap.small]: 'var(--epods--link-mini-line-height)',
-  [sizeMap.default]: 'var(--epods--link-default-line-height)',
-};
+export const iconStyles = ({ size, color }): StyleObject => ({
+  fontSize: `var(--epods--icon-${LINK_ICON_SIZE[size]}, inherit)`,
+  color: `${color === LINK_COLOR.INVERTED ? 'var(--epods--link-inverted)' : ''} !important`,
+  lineHeight: LIST_ICON_STYLE[size] ?? 'inherit',
+});
+
+const LIST_ICON_STYLE = {
+  [LINK_SIZE.SMALL]: 'var(--epods--link-mini-line-height)',
+  [LINK_SIZE.DEFAULT]: 'var(--epods--link-default-line-height)',
+} as const;

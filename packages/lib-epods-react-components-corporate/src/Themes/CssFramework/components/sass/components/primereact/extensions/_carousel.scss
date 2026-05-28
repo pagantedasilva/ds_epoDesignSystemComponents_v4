@@ -14,7 +14,8 @@
 }
 
 :root [data-epo='epo-carousel-#{$version}'],
-[epo-theme='corporate'] [data-epo='epo-carousel-#{$version}'] {
+[epo-theme='corporate'] [data-epo='epo-carousel-#{$version}'],
+[epo-theme='corporate'] ::part(epo-carousel-#{$version}) {
   .carousel {
     padding: var(--epods--space-inset-m1) var(--epods--space-inset-m1) 0 var(--epods--space-inset-m1);
 
@@ -158,12 +159,12 @@
     flex-direction: row;
   }
 
-  .p-carousel-items-content {
+  .p-carousel-tabs-content {
     overflow: hidden;
     width: 100%;
   }
 
-  .p-carousel-items-container {
+  .p-carousel-tabs-container {
     display: flex;
     flex-direction: row;
   }
@@ -190,17 +191,17 @@
     flex-direction: column;
   }
 
-  .p-carousel-vertical .p-carousel-items-container {
+  .p-carousel-vertical .p-carousel-tabs-container {
     flex-direction: column;
     height: 100%;
   }
 
   /* Keyboard Support */
-  .p-items-hidden .p-carousel-item {
+  .p-items-hidden .p-carousel-tab {
     visibility: hidden;
   }
 
-  .p-items-hidden .p-carousel-item.p-carousel-item-active {
+  .p-items-hidden .p-carousel-tab.p-carousel-tab-active {
     visibility: visible;
   }
   /* END CSS FROM PRIMEREACT */
@@ -262,4 +263,36 @@
     background: var(--epods--carousel-dot-color-bg);
   }
   /* END CSS FROM THEME */
+}
+
+[epo-theme='corporate'] [data-epo='epo-carousel-hero-#{$version}'],
+[epo-theme='corporate'] ::part(epo-carousel-hero-#{$version}) {
+  --epods--carousel-hero-max-width: 1576px;
+  --epods--carousel-hero-highlight-nav-gutter: 28px;
+}
+
+[epo-theme='corporate'] [data-epo='epo-carousel-hero-navigator-#{$version}'],
+[epo-theme='corporate'] ::part(epo-carousel-hero-navigator-#{$version}) {
+  --epods--carousel-autoplay-button-container-width: 36px;
+  --epods--carousel-autoplay-button-container-height-small: 36px;
+  --epods--carousel-autoplay-button-container-height: 44px;
+
+  --epods--carousel-hero-navigator-border-radius: var(--epods--border-radius);
+
+  --epods--carousel-autoplay-circle-width-small: var(--epods--space-inset-m);
+  --epods--carousel-autoplay-circle-width-height: var(--epods--space-inset-m);
+
+  --epods--carousel-autoplay-icon-size: var(--epods--space-inset-m);
+
+  --epods--carousel-circle-width: var(--epods--space-inset-m1);
+  --epods--carousel-circle-height: var(--epods--space-inset-m1);
+
+  --epods--carousel-tab-container-min-width: 130px;
+  --epods--carousel-tab-container-max-width: 160px;
+  --epods--carousel-tab-container-height-small: 36px;
+  --epods--carousel-tab-container-max-width-small: 36px;
+  --epods--carousel-tab-container-height: 44px;
+
+  --epods--carousel-tab-text-font-size: 11px;
+  --epods--carousel-tab-text-font-height: 14px;
 }

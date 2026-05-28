@@ -1,5 +1,5 @@
 import { useStyletron } from '@epo/epods-react-components/lib/Themes';
-import React, { createContext, useContext, useEffect, useMemo, useState, useId } from 'react';
+import React, { createContext, useContext, useEffect, useMemo, useState } from 'react';
 import { Checkbox } from '../Checkbox';
 import { StatefulPanel } from '../Panel';
 import {
@@ -16,6 +16,7 @@ import {
 } from './styles';
 import { ExpandingSectionProps, ExpandingSectionPanelContextType, ExpandingSectionPanelProps, IPanel } from './types';
 import { Truncated } from './utils';
+import { useId } from '@radix-ui/react-id';
 
 const ExpandingSectionPanelContext = createContext<ExpandingSectionPanelContextType | null>(null);
 

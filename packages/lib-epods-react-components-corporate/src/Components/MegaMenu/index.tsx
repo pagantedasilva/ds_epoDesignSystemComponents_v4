@@ -1,4 +1,4 @@
-import React, { useState, useMemo } from 'react';
+import React, { useState, useMemo, useRef } from 'react';
 
 import { useStyletron } from '@epo/epods-react-components/lib/Themes';
 import { IconButton } from '../IconButton';
@@ -40,6 +40,9 @@ const MegaMenuComponent: React.FC<TMegaMenuProps> = (props) => {
   const [level2, setLevel2] = useState([]);
   const [level3, setLevel3] = useState([]);
   const [selected, setSelected] = useState({ level1: null, level2: null });
+  const level1Ref = useRef<{ focusFirst: () => void; focusSelected: () => void }>(null);
+  const level2Ref = useRef<{ focusFirst: () => void; focusSelected: () => void }>(null);
+  const level3Ref = useRef<{ focusFirst: () => void; focusSelected: () => void }>(null);
 
   const defaultLayoutColumnType = 1;
 
@@ -76,10 +79,18 @@ const MegaMenuComponent: React.FC<TMegaMenuProps> = (props) => {
                     </div>
                   )}
                   <MenuColumn
+                    ref={level1Ref}
                     items={level1}
                     onItemClick={handleLevel1Click}
                     selectedId={selected.level1}
                     className={css({ maxWidth: '495px' })}
+                    onEscape={onClose}
+                    onMoveRight={(item) => {
+                      setSelected({ level1: item.id, level2: null });
+                      setLevel2(item.subItems || []);
+                      setLevel3([]);
+                      setTimeout(() => level2Ref.current?.focusFirst(), 0);
+                    }}
                   />
                 </div>
               </div>
@@ -94,16 +105,35 @@ const MegaMenuComponent: React.FC<TMegaMenuProps> = (props) => {
                 className={`${css(level2ContainerStyle(layoutColumnsType, isLevel3Enabled))} ${level2ContainerClassname}`}
               >
                 <MenuColumn
+                  ref={level2Ref}
                   items={level2}
                   onItemClick={handleLevel2Click}
                   selectedId={selected.level2}
                   className={css({ maxWidth: MENU_COLUMN_MAX_WIDTH })}
+                  onMoveLeft={() => {
+                    setLevel2([]);
+                    setLevel3([]);
+                    level1Ref.current?.focusSelected();
+                  }}
+                  onMoveRight={(item) => {
+                    setSelected((prev) => ({ ...prev, level2: item.id }));
+                    setLevel3(item.subItems || []);
+                    setTimeout(() => level3Ref.current?.focusFirst(), 0);
+                  }}
                 />
               </div>
             )}
             {isLevel3Enabled && (
               <div className={`${css(level3ContainerStyle)} ${level3ContainerClassname}`}>
-                <MenuColumn items={level3} className={css({ maxWidth: MENU_COLUMN_MAX_WIDTH })} />
+                <MenuColumn
+                  ref={level3Ref}
+                  items={level3}
+                  className={css({ maxWidth: MENU_COLUMN_MAX_WIDTH })}
+                  onMoveLeft={() => {
+                    setLevel3([]);
+                    level2Ref.current?.focusSelected();
+                  }}
+                />
               </div>
             )}
             <IconButton onClick={onClose} icon="close" theme="minimal" className={css(closeButtonStyles)} />

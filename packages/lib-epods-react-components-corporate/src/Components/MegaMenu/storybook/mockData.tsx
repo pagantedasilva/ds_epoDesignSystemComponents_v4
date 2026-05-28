@@ -53,24 +53,33 @@ export const InFocus = () => {
       <div>
         {items.map((item, index) => {
           return (
-            <>
-              <ListItem
-                title={item.title}
-                description={item.description}
-                image={item.image}
-                simpleIcon={item.simpleIcon}
-                className={`border-0 m-0 py-m ${css({
-                  cursor: 'pointer',
-                })}`}
-                mainContentClassName="align-self-center"
-                imageClassName={css({
-                  height: '100px !important',
+            <React.Fragment key={item.title}>
+              <a
+                href="#"
+                aria-label={item.title}
+                className={css({
+                  display: 'block',
+                  textDecoration: 'none',
+                  color: 'inherit',
                 })}
-                rootClassName="align-items-center"
-                key={item.title}
-              />
+              >
+                <ListItem
+                  title={item.title}
+                  description={item.description}
+                  image={item.image}
+                  simpleIcon={item.simpleIcon}
+                  className={`border-0 m-0 py-m ${css({
+                    cursor: 'pointer',
+                  })}`}
+                  mainContentClassName="align-self-center"
+                  imageClassName={css({
+                    height: '100px !important',
+                  })}
+                  rootClassName="align-items-center"
+                />
+              </a>
               {index < items.length - 1 && <hr className="m-0 border-0 border-top" />}
-            </>
+            </React.Fragment>
           );
         })}
       </div>

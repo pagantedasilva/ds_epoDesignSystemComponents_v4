@@ -75,30 +75,108 @@ const LanguageSelector = () => {
   );
 };
 
-const LanguageSelectorList = () => {
+const LanguageSelectorList = ({ onBack, onSelect }: { onBack?: () => void; onSelect?: () => void }) => {
   const [css] = useStyletron();
   const languageContext = useContext(LanguageContext);
+  const backBtnRef = useRef<HTMLButtonElement>(null);
+  const itemRefs = useRef<(HTMLElement | null)[]>([]);
 
   if (!languageContext) {
     throw new Error('LanguageContext is not provided');
   }
 
-  const { setLanguage } = languageContext;
+  const { language, setLanguage } = languageContext;
+
+  const selectedLangIndex = languages.findIndex((l) => l.id === language);
+  const initialIndex = selectedLangIndex >= 0 ? selectedLangIndex + 1 : 1;
+  const [activeIndex, setActiveIndex] = useState(initialIndex);
+
+  useEffect(() => {
+    if (selectedLangIndex >= 0) {
+      itemRefs.current[selectedLangIndex]?.focus();
+    } else {
+      backBtnRef.current?.focus();
+    }
+  }, []);
+
+  const total = languages.length + 1;
+
+  const handleKeyDown = (e: React.KeyboardEvent) => {
+    let nextIndex = activeIndex;
+
+    switch (e.key) {
+      case 'ArrowDown':
+        e.preventDefault();
+        if (activeIndex < total - 1) nextIndex = activeIndex + 1;
+        break;
+      case 'ArrowUp':
+        e.preventDefault();
+        if (activeIndex > 0) nextIndex = activeIndex - 1;
+        break;
+      case 'Home':
+        e.preventDefault();
+        nextIndex = 0;
+        break;
+      case 'End':
+        e.preventDefault();
+        nextIndex = total - 1;
+        break;
+      default:
+        return;
+    }
+
+    if (nextIndex !== activeIndex) {
+      setActiveIndex(nextIndex);
+      if (nextIndex === 0) {
+        backBtnRef.current?.focus();
+      } else {
+        itemRefs.current[nextIndex - 1]?.focus();
+      }
+    }
+  };
+
+  const onBlur = (e: React.FocusEvent) => {
+    if (!e.currentTarget.contains(e.relatedTarget as Node)) {
+      setActiveIndex(initialIndex);
+    }
+  };
 
   return (
-    <ul
-      className={`d-flex flex-column p-0 mt-s mb-0 mx-0 ${css({
-        gap: '8px',
-        listStyle: 'none',
-      })}`}
-    >
-      {languages.map((lang) => {
-        return <MegaMenuItem key={lang.id} id={lang.id} label={lang.label} onClick={() => setLanguage(lang.id)} />;
-      })}
-    </ul>
+    <div onKeyDown={handleKeyDown} onBlur={onBlur}>
+      <MegaMenuBackButton
+        id="back"
+        label="Back"
+        onClick={onBack}
+        tabIndex={activeIndex === 0 ? 0 : -1}
+        ref={backBtnRef}
+      />
+      <ul
+        className={`d-flex flex-column p-0 mt-s mb-0 mx-0 ${css({
+          gap: '8px',
+          listStyle: 'none',
+        })}`}
+      >
+        {languages.map((lang, index) => {
+          return (
+            <MegaMenuItem
+              key={lang.id}
+              id={lang.id}
+              label={lang.label}
+              tabIndex={activeIndex === index + 1 ? 0 : -1}
+              isActive={lang.id === language}
+              onClick={() => {
+                setLanguage(lang.id);
+                onSelect?.();
+              }}
+              ref={(el) => (itemRefs.current[index] = el)}
+            />
+          );
+        })}
+      </ul>
+    </div>
   );
 };
-const LanguageButton = ({ onClick }) => {
+const LanguageButton = React.forwardRef<HTMLButtonElement, { onClick: () => void }>(({ onClick }, ref) => {
   const languageContext = useContext(LanguageContext);
   if (!languageContext) {
     throw new Error('LanguageContext is not provided');
@@ -108,11 +186,11 @@ const LanguageButton = ({ onClick }) => {
 
   const currentLangShort = languages.find((l) => l.id === language)?.shortLabel || 'EN';
   return (
-    <Button size="medium" theme="minimal" aria-label={'lang'} onClick={onClick}>
+    <Button ref={ref} size="medium" theme="minimal" aria-label={'lang'} onClick={onClick}>
       {currentLangShort}
     </Button>
   );
-};
+});
 
 const LanguageContext = createContext<{
   language: string;
@@ -212,21 +290,68 @@ const LinksMenu = () => {
 };
 interface LinksMenuMobileProps {
   onClick: (view: EMobileView) => void;
+  focusedItem?: number;
+  setLastClickedItem?: any;
 }
 
-const LinksMenuMobile: React.FC<LinksMenuMobileProps> = ({ onClick }) => {
+const LinksMenuMobile: React.FC<LinksMenuMobileProps> = ({ onClick, focusedItem, setLastClickedItem }) => {
   const [css] = useStyletron();
+  const [focusedIndex, setFocusedIndex] = useState(focusedItem ?? 0);
+  const itemRefs = useRef<(HTMLElement | null)[]>([]);
 
+  //Keyboard navigation
+  useEffect(() => {
+    const initialIndex = focusedItem ?? 0;
+    setFocusedIndex(initialIndex);
+    itemRefs.current[initialIndex]?.focus();
+  }, [focusedItem]);
+
+  const handleKeyDown = (e: React.KeyboardEvent<HTMLUListElement>) => {
+    let nextIndex = focusedIndex;
+
+    switch (e.key) {
+      case 'ArrowDown':
+        e.preventDefault();
+        if (focusedIndex < links.length - 1) nextIndex = focusedIndex + 1;
+        break;
+      case 'ArrowUp':
+        e.preventDefault();
+        if (focusedIndex > 0) nextIndex = focusedIndex - 1;
+        break;
+      case 'Home':
+        e.preventDefault();
+        nextIndex = 0;
+        break;
+      case 'End':
+        e.preventDefault();
+        nextIndex = links.length - 1;
+        break;
+      default:
+        return;
+    }
+
+    if (nextIndex !== focusedIndex) {
+      setFocusedIndex(nextIndex);
+      itemRefs.current[nextIndex]?.focus();
+    }
+  };
+  const handleOnClick = (index: number) => {
+    setLastClickedItem(index);
+    onClick(EMobileView.MegaMenu);
+  };
   return (
-    <ul className={`p-0 m-0 ${css({ listStyle: 'none' })}`}>
+    <ul className={`p-0 m-0 ${css({ listStyle: 'none' })}`} onKeyDown={handleKeyDown}>
       {links.map((link, index) => (
-        <MegaMenuItem
-          key={index}
-          id={index}
-          label={link.label}
-          onClick={() => onClick(EMobileView.MegaMenu)}
-          hasSubItems
-        />
+        <li key={index}>
+          <MegaMenuItem
+            id={index}
+            label={link.label}
+            tabIndex={index === focusedIndex ? 0 : -1}
+            onClick={() => handleOnClick(index)}
+            hasSubItems
+            ref={(el) => (itemRefs.current[index] = el)}
+          />
+        </li>
       ))}
     </ul>
   );
@@ -235,7 +360,11 @@ export const Example = ({ ...args }: CorporateHeaderStandardProps) => {
   const [mobileView, setMobileView] = useState<EMobileView>(EMobileView.Root);
   const [mobileMenuOpen, setMenuOpen] = useState(false);
   const [megaMenuOpen, setMegaMenuOpen] = useState(true);
+  const [rootMenuActiveItem, setRootMenuActiveItem] = useState(0);
+  const [languageOpen, setLanguageOpen] = useState(false);
+
   const burgerButtonRef = useRef<HTMLButtonElement>(null);
+  const languageBtnRef = useRef<HTMLButtonElement>(null);
 
   const [isActive, setIsActive] = useState(false);
   const overlaySearchRef = useRef<HTMLDivElement>(null);
@@ -257,9 +386,9 @@ export const Example = ({ ...args }: CorporateHeaderStandardProps) => {
 
   const handleOpenMenu = (val: boolean) => () => {
     setMenuOpen(val);
-
-    if (!val && burgerButtonRef.current) {
-      burgerButtonRef.current.focus();
+    if (!val) {
+      setLanguageOpen(false);
+      burgerButtonRef.current?.focus();
     }
   };
 
@@ -278,29 +407,45 @@ export const Example = ({ ...args }: CorporateHeaderStandardProps) => {
     </CorporateHeaderSearch>
   );
 
+  const closeLanguageOverlay = () => {
+    setLanguageOpen(false);
+    languageBtnRef.current?.focus();
+  };
+
+  const languageOverlay = languageOpen ? (
+    <LanguageSelectorList onBack={closeLanguageOverlay} onSelect={closeLanguageOverlay} />
+  ) : null;
+
   const content = useMemo<{ [key in EMobileView]: () => React.JSX.Element }>(
     () => ({
       root: () => (
         <>
-          {renderSearchInput('inline')}
-          <LinksMenuMobile onClick={handleChangeMobileView(EMobileView.MegaMenu)} />
+          <div style={{ display: languageOpen ? 'none' : undefined }}>
+            {renderSearchInput('inline')}
+            <LinksMenuMobile
+              onClick={handleChangeMobileView(EMobileView.MegaMenu)}
+              focusedItem={rootMenuActiveItem}
+              setLastClickedItem={setRootMenuActiveItem}
+            />
+          </div>
+          {languageOverlay}
         </>
       ),
       megaMenu: () => (
-        <MobileMegaMenu
-          items={itemsLevel3}
-          onRootBackClick={handleChangeMobileView(EMobileView.Root)}
-          heading={<Heading mobileView />}
-        />
-      ),
-      language: () => (
         <>
-          <MegaMenuBackButton onClick={handleChangeMobileView(EMobileView.Root)} label="Back" id="back" />
-          <LanguageSelectorList />
+          <div style={{ display: languageOpen ? 'none' : undefined }}>
+            <MobileMegaMenu
+              items={itemsLevel3}
+              onRootBackClick={handleChangeMobileView(EMobileView.Root)}
+              heading={<Heading mobileView />}
+            />
+          </div>
+          {languageOverlay}
         </>
       ),
+      language: () => <LanguageSelectorList onBack={closeLanguageOverlay} onSelect={closeLanguageOverlay} />,
     }),
-    [itemsLevel3, handleChangeMobileView, renderSearchInput]
+    [itemsLevel3, handleChangeMobileView, renderSearchInput, languageOpen, languageOverlay]
   );
 
   return (
@@ -321,11 +466,14 @@ export const Example = ({ ...args }: CorporateHeaderStandardProps) => {
             isOpen={mobileMenuOpen}
             view={mobileView}
             onClose={handleOpenMenu(false)}
-            onHome={handleChangeMobileView(EMobileView.Root)}
+            onHome={() => {
+              setMobileView(EMobileView.Root);
+              setLanguageOpen(false);
+            }}
             content={content}
           >
             <MobileHeaderSectionItems>
-              <LanguageButton onClick={handleChangeMobileView(EMobileView.Language)} />
+              <LanguageButton ref={languageBtnRef} onClick={() => setLanguageOpen(true)} />
             </MobileHeaderSectionItems>
           </MobileMenuLayout>
         </CorporateHeader>

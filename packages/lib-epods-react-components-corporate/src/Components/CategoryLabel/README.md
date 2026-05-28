@@ -17,6 +17,7 @@ The `CategoryLabel` component extends all standard HTML span element props. Belo
 | `type`     | `regular`, `special-promo`, `social-media`                    | `regular` | Sets the visual style and behavior of the label.                                              |
 | `platform` | `Facebook`, `Instagram`, `LinkedIn`, `TikTok`, `Youtube`, `X` | optional  | Required when `type` is `social-media`. Specifies which social media platform icon to render. |
 | `children` | `React.ReactNode`                                             | optional  | Content to display inside the label. Not used when `type` is `social-media`.                  |
+| `position` | `left`, `right`                                               | `left`    | Specifies the position of the label. This property is ignored for the `social-media` type.    |
 
 ## Usage Examples
 

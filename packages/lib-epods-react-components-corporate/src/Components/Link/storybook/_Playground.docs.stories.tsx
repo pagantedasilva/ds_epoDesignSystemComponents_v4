@@ -1,12 +1,12 @@
 import React from 'react';
 import { Link } from '../index';
 import { LinkProps } from '../types';
-import { argTypes } from './config/argTypes';
+import { baseArgTypes } from './config/argTypes';
 
 export default {
   title: 'Navigation/Link',
   component: Link,
-  argTypes: argTypes,
+  argTypes: baseArgTypes,
 };
 
 export const PlaygroundLite = ({ ...args }: LinkProps) => {

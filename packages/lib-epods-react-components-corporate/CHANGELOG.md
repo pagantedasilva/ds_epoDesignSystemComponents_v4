@@ -6,13 +6,41 @@ Enforced usage of version-specific aliases for `@epo/epods-react-components-corp
 All consumers `@epo/epods-react-components-corporate` starting from version 4 must install the package using an alias that targets the appropriate major version:
 
 ```
-  npm install @epo/epods-react-components-corporate@npm:@epo/epods-react-components-corporate-v4@^4.1.0
+  npm install @epo/epods-react-components-corporate@npm:@epo/epods-react-components-corporate-v4@^4.2.0
 ```
 
 Please update your package.json accordingly.
 
 > ⚠️ **IMPORTANT!**
 > Omitting the alias may result in incorrect version resolution or package unavailability due to GAR cleanup routines.
+
+## 4.3.0-rc.0 (2026-05-28)
+
+### Feat
+
+- **CarouselHero**: introduced a new component ([readme](https://git.epo.org/design-system/ds_epoDesignSystemComponents_v4/blob/5a38c829454363baf73cc3027377a4c79b08cb32/packages/lib-epods-react-components-corporate/src/Components/CarouselHero/README.md))
+- **Cookies**: introduced a new component ([readme](https://git.epo.org/design-system/ds_epoDesignSystemComponents_v4/blob/develop/packages/lib-epods-react-components-corporate/src/Components/Cookies/README.md))
+- **Cover**: introduced a new pattern ([#566](https://git.epo.org/design-system/ds_epoDesignSystemComponents_v4/pull/566))
+- **MegaMenu**: improved a [keyboard navigation](https://www.figma.com/design/SjiKRKRgGWoZQ2soQsbICW/Components-documentation-workspace?node-id=2520-109857&m=dev) ([#605](https://git.epo.org/design-system/ds_epoDesignSystemComponents_v4/pull/605)):
+  - added an arrow key navigation on whole list items for desktop and mobile
+  - made more items focusable
+  - added the focus groups, tab order and `ESC` handlers
+  - fixed the minor accessibility bugs both in package and Storybook
+- **CorporateHeader**: implemented the minor accessibility and keyboard navigation improvements ([#605](https://git.epo.org/design-system/ds_epoDesignSystemComponents_v4/pull/605))
+- **Link** ([#443](https://git.epo.org/design-system/ds_epoDesignSystemComponents_v4/pull/443)):
+  - refactored a component
+  - added a `color` prop for inverted colour support
+- **CategoryLabel**: added a [`position`](../packages/lib-epods-react-components-corporate/src/Components/CategoryLabel/README.md#props) prop to enable quickly aligning a component to the left or right ([#666](https://git.epo.org/design-system/ds_epoDesignSystemComponents_v4/pull/666))
+
+### Bug fixes
+
+- **Breadcrumbs**: truncated a long title of a breadcrumbs' last item ([#583](https://git.epo.org/design-system/ds_epoDesignSystemComponents_v4/pull/583))
+- **FormControl** ([#635](https://git.epo.org/design-system/ds_epoDesignSystemComponents_v4/pull/635)):
+  - changed a label top margin from `4px` to `0px`
+  - changed a container bottom margin from `16px` to `0px`
+- **CSS**: fixed the selectors order to apply correct components styles in the shadow DOM ([#660](https://git.epo.org/design-system/ds_epoDesignSystemComponents_v4/pull/660))
+
+---
 
 ## 4.2.0-rc.1 (2026-03-11)
 

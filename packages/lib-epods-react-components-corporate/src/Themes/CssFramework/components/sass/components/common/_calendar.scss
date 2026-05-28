@@ -1,5 +1,5 @@
 [epo-theme='corporate'] [data-epo='epo-datepicker-#{$version}'],
-[epo-theme='corporate'] :root ::part(epo-datepicker-#{$version}) {
+:root [epo-theme='corporate'] ::part(epo-datepicker-#{$version}) {
   // Global background and text colors
   --epods--calendar-background: var(--epods--color-bg-third-elevation);
   --epods--calendar-foreground: var(--epods--color-text-primary);

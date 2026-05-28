@@ -1,0 +1,218 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`CarouselHeroNavigator component is rendered 1`] = `
+<div
+  class="mx-n-s"
+  data-epo="epo-carousel-hero-navigator-40x"
+  data-testid="epo-carousel-hero-navigator"
+  part="epo-carousel-hero-navigator-40x"
+>
+  <nav
+    class="d-flex align-items-center justify-content-center "
+  >
+    <div
+      class=""
+    >
+      <button
+        aria-current="true"
+        aria-label="Go to card 1, We have only just begun"
+        class=""
+        tabindex="0"
+      >
+        <div
+          class="d-flex align-items-center justify-content-center "
+        >
+          <span
+            class=""
+          >
+            1
+          </span>
+        </div>
+        <div
+          class=""
+        >
+          <span
+            class=""
+          >
+            We have only just begun
+          </span>
+        </div>
+      </button>
+    </div>
+    <div
+      class=""
+    >
+      <button
+        aria-current="false"
+        aria-label="Go to card 2, Commited to excellence"
+        class=""
+        tabindex="-1"
+      >
+        <div
+          class="d-flex align-items-center justify-content-center "
+        >
+          <span
+            class=""
+          >
+            2
+          </span>
+        </div>
+        <div
+          class=""
+        >
+          <span
+            class=""
+          >
+            Commited to excellence
+          </span>
+        </div>
+      </button>
+    </div>
+    <div
+      class=""
+    >
+      <button
+        aria-current="false"
+        aria-label="Go to card 3, Have a novel idea? Check that is not taken"
+        class=""
+        tabindex="-1"
+      >
+        <div
+          class="d-flex align-items-center justify-content-center "
+        >
+          <span
+            class=""
+          >
+            3
+          </span>
+        </div>
+        <div
+          class=""
+        >
+          <span
+            class=""
+          >
+            Have a novel idea? Check that is not taken
+          </span>
+        </div>
+      </button>
+    </div>
+    <div
+      class=""
+    >
+      <button
+        aria-current="false"
+        aria-label="Go to card 4, Strategic Plan 2023"
+        class=""
+        tabindex="-1"
+      >
+        <div
+          class="d-flex align-items-center justify-content-center "
+        >
+          <span
+            class=""
+          >
+            4
+          </span>
+        </div>
+        <div
+          class=""
+        >
+          <span
+            class=""
+          >
+            Strategic Plan 2023
+          </span>
+        </div>
+      </button>
+    </div>
+    <div
+      class=""
+    >
+      <button
+        aria-current="false"
+        aria-label="Go to card 5, Fifth topic name"
+        class=""
+        tabindex="-1"
+      >
+        <div
+          class="d-flex align-items-center justify-content-center "
+        >
+          <span
+            class=""
+          >
+            5
+          </span>
+        </div>
+        <div
+          class=""
+        >
+          <span
+            class=""
+          >
+            Fifth topic name
+          </span>
+        </div>
+      </button>
+    </div>
+    <div
+      class=""
+    >
+      <button
+        aria-current="false"
+        aria-label="Go to card 6, Sixth topic name"
+        class=""
+        tabindex="-1"
+      >
+        <div
+          class="d-flex align-items-center justify-content-center "
+        >
+          <span
+            class=""
+          >
+            6
+          </span>
+        </div>
+        <div
+          class=""
+        >
+          <span
+            class=""
+          >
+            Sixth topic name
+          </span>
+        </div>
+      </button>
+    </div>
+    <div
+      class=""
+    >
+      <button
+        aria-current="false"
+        aria-label="Go to card 7, Seventh topic name"
+        class=""
+        tabindex="-1"
+      >
+        <div
+          class="d-flex align-items-center justify-content-center "
+        >
+          <span
+            class=""
+          >
+            7
+          </span>
+        </div>
+        <div
+          class=""
+        >
+          <span
+            class=""
+          >
+            Seventh topic name
+          </span>
+        </div>
+      </button>
+    </div>
+  </nav>
+</div>
+`;

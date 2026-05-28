@@ -16,7 +16,7 @@ export interface TSIZE {
 }
 
 export interface ISharedOwnProps {
-  size?: TSIZE[keyof TSIZE] | string;
+  size?: TSIZE[keyof TSIZE] | (string & {});
 }
 
 // External libraries props shared between smart and dummy

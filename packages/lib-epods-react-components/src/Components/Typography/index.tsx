@@ -175,6 +175,8 @@ export const Truncated = React.forwardRef((props: TruncatedProps & IParagraph, r
           ...setEllipsis(truncate, letterBreak),
         })}`}
         onMouseOver={handleTitleHasEllipsis}
+        // NOSONAR: S6848 - event delegation for child interactive elements
+        // NOSONAR 1082 - mouseover event is needed to check if the text is truncated and show the tooltip
         {...rest}
       >
         {props.children}
@@ -431,7 +433,7 @@ export const Label = (
             ...setEllipsis(truncate),
             marginBottom: '0px',
           })}`}
-          onMouseOver={handleTitleHasEllipsis}
+          onMouseOver={handleTitleHasEllipsis /* NOSONAR */}
           {...rest}
         >
           {props.children}

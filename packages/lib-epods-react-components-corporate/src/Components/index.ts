@@ -8,11 +8,26 @@ export { Card } from './Card';
 export { CategoryLabel } from './CategoryLabel';
 // export { PrimeCarousel } from './Carousel';
 // export { CarouselNavigator } from './CarouselNavigator';
-// export { CarouselHero } from './CarouselHero';
 export { Carousel } from './Carousel';
+export { CarouselHero } from './CarouselHero';
 export { Checkbox } from './Checkbox';
 export { Chip } from './Chip';
-// export { CookieLayer } from './CookieLayer';
+export {
+  Cookies,
+  CookiesContainer,
+  TextSection,
+  Header,
+  Text,
+  LinkIntroText,
+  CheckboxSection,
+  CookiesCheckbox,
+  ButtonSection,
+  CookiesLink,
+  CookiesLinksSection,
+  AcceptButton,
+  RejectButton,
+} from './Cookies';
+export type { CookiesProps, CookiesLinkProps, CookiesButtonProps, CookiesCheckboxProps } from './Cookies';
 export * from './CorporateHeader';
 // export { CustomButton } from './CustomButton';
 // export { DashboardCardCarousel } from './DashboardCard';

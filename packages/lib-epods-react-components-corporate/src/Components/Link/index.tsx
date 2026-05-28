@@ -1,73 +1,74 @@
 import React, { isValidElement } from 'react';
-import { Link as NeutralLink, LinkProps as BaseLinkProps } from '@epo/epods-react-components/lib/Components/Link';
+import { Link as NeutralLink, LinkRef } from '@epo/epods-react-components/lib/Components/Link';
 import { useStyletron } from '../../Themes';
-import { ComponentWithAs } from '@epo/epods-react-components/lib/Utilities/types/As';
-import { linkContentStyle, linkStyle, linkWrapperStyle, iconStyles } from './styles';
+import { linkContentStyle, linkStyle, iconStyles } from './styles';
 import { MIcon } from '@epo/epods-react-components/lib/Components/Icon';
-import { iconSizeMap, linkIcon, LinkProps, sizeMap } from './types';
+import { LinkProps, LINK_ICON, LINK_SIZE, LINK_COLOR, LINK_ICON_SIZE } from './types';
 import meta from '../../meta-data.json';
 import { StyleObject } from 'styletron-react';
 
-const BaseLink = React.forwardRef<ComponentWithAs<any, BaseLinkProps>, LinkProps & { css: (a: StyleObject) => string }>(
-  (props, ref) => {
-    const { size = 'default', hasIcon, icon, className, css, children, ...rest } = props;
+const cx = (...classes: (string | undefined)[]) => classes.filter(Boolean).join(' ');
 
-    return (
-      <NeutralLink
-        root-ref={ref}
-        {...rest}
-        iconBefore={hasIcon === linkIcon.BEFORE ? icon : undefined}
-        size={sizeMap[size] ?? size}
-        iconStyles={icon ? iconStyles({ size }) : undefined}
-        className={[css(linkStyle), className].filter(Boolean).join(' ')}
-        rel={rest.target === '_blank' ? 'noopener noreferrer' : undefined}
-      >
-        <span className={[css(linkContentStyle), className].filter(Boolean).join(' ')}>{children}</span>
-      </NeutralLink>
-    );
-  }
-);
+const BaseLink = React.forwardRef<LinkRef, LinkProps & { css: (a: StyleObject) => string }>((props, ref) => {
+  const {
+    size = LINK_SIZE.DEFAULT,
+    color = LINK_COLOR.DEFAULT,
+    hasIcon,
+    icon,
+    className,
+    css,
+    children,
+    ...rest
+  } = props;
 
-export const Link = React.forwardRef<ComponentWithAs<any, BaseLinkProps>, LinkProps>((props, ref) => {
-  const { size = 'default', hasIcon, icon } = props;
+  return (
+    <NeutralLink
+      root-ref={ref}
+      {...rest}
+      iconBefore={hasIcon === LINK_ICON.before ? icon : undefined}
+      size={LINK_SIZE[size] ?? size}
+      iconStyles={icon ? iconStyles({ size, color }) : undefined}
+      className={cx(css(linkStyle(color)), className)}
+      rel={rest.target === '_blank' ? 'noopener noreferrer' : undefined}
+    >
+      <span className={cx(css(linkContentStyle(color)), className)}>{children}</span>
+    </NeutralLink>
+  );
+});
+
+export const Link = React.forwardRef<LinkRef, LinkProps>((props, ref) => {
+  const { size = LINK_SIZE.DEFAULT, hasIcon, icon, color = LINK_COLOR.DEFAULT, children } = props;
   const [css] = useStyletron();
 
-  const iconToRender = !!hasIcon ? (icon ?? 'open_in_new') : undefined;
+  const iconToRender = hasIcon ? (icon ?? 'open_in_new') : undefined;
+  const iconClass = css(iconStyles({ size, color }));
 
-  const renderIcon = (icon: React.ReactNode | string | undefined) => {
+  const renderIcon = (icon?: React.ReactNode | string) => {
     if (!icon) return null;
-
     if (typeof icon === 'string') {
       return (
-        <MIcon
-          icon={icon}
-          size={iconSizeMap[size]}
-          className={css(iconStyles({ size }))}
-          aria-hidden="true"
-          focusable={false}
-        />
+        <MIcon icon={icon} size={LINK_ICON_SIZE[size]} className={iconClass} aria-hidden="true" focusable={false} />
       );
     }
-
-    if (isValidElement(icon)) {
-      return icon;
-    }
-
+    if (isValidElement(icon)) return icon;
     return null;
   };
 
-  const baseLinkElement = <BaseLink {...props} css={css} icon={iconToRender} ref={ref} />;
+  const linkClass = cx(css(linkStyle(color)), props.className);
 
-  const ListLinkElement = (
-    <span className={`d-inline-flex ${css(linkWrapperStyle)}`} data-epo={`epo-link-${meta.version}`}>
-      {renderIcon(iconToRender)}
-      {baseLinkElement}
-    </span>
-  );
-
-  if (hasIcon === linkIcon.LIST && iconToRender) {
-    return ListLinkElement;
+  if (hasIcon === LINK_ICON.list && iconToRender) {
+    return (
+      <span className={cx('d-inline-flex gap-xs2')} data-epo={`epo-link-${meta.version}`}>
+        {renderIcon(iconToRender)}
+        <BaseLink {...props} css={css} icon={iconToRender} ref={ref} className={linkClass}>
+          {children}
+        </BaseLink>
+      </span>
+    );
   }
 
-  return baseLinkElement;
+  return <BaseLink {...props} css={css} icon={iconToRender} ref={ref} className={linkClass} />;
 });
+
+
+Link.displayName = 'Link';

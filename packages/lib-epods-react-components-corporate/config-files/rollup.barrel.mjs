@@ -2,6 +2,7 @@ export const barrel = {
   input: [
     'src/index.ts',
     'src/Themes/index.tsx',
+    'src/Utilities/Components/index.ts',
     'src/Components/Accordion/index.tsx',
     'src/Components/Avatar/index.tsx',
     'src/Components/Badge/index.tsx',
@@ -35,6 +36,8 @@ export const barrel = {
     'src/Components/Select/index.tsx',
     'src/Components/EventDate/index.tsx',
     'src/Components/FileUpload/index.tsx',
-    'src/Components/TableOfContents/index.tsx'
+    'src/Components/TableOfContents/index.tsx',
+    'src/Components/Cookies/index.tsx',
+    'src/Components/CarouselHero/index.tsx'
   ]
 };

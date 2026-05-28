@@ -58,7 +58,10 @@
     "src/Components/Select/index.tsx",
     "src/Components/EventDate/index.tsx",
     "src/Components/FileUpload/index.tsx",
-    "src/Components/TableOfContents/index.tsx"
+    "src/Components/TableOfContents/index.tsx",
+    "src/Components/Cookies/index.tsx",
+    "src/Utilities/Components/index.ts"
+    "src/Components/CarouselHero/index.tsx"
   ],
   "exclude": ["src/**/storybook", "src/**/__test__", "src/Pages", "src/**/Storybook", "node_modules"]
 }

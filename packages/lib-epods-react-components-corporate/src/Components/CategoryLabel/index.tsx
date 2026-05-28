@@ -7,7 +7,7 @@ import { labelVariantsStyles } from './styles';
 import { CategoryLabelProps, mediaIconMap } from './types';
 
 export const CategoryLabel = React.forwardRef<HTMLSpanElement, CategoryLabelProps>((props, ref) => {
-  const { type = 'regular', platform, children, className, ...rest } = props;
+  const { type = 'regular', platform, children, className, position = 'left', ...rest } = props;
 
   const [css] = useStyletron();
 
@@ -37,7 +37,7 @@ export const CategoryLabel = React.forwardRef<HTMLSpanElement, CategoryLabelProp
   };
 
   return (
-    <span ref={ref} className={`${className} ${css(labelVariantsStyles[type])}`} {...rest} {...dataProps}>
+    <span ref={ref} className={`${className} ${css(labelVariantsStyles(position)[type])}`} {...rest} {...dataProps}>
       {renderLabel()}
     </span>
   );

@@ -1,6 +1,6 @@
 /* Tabs and Tab */
 [epo-theme='corporate'] [data-epo='epo-tabs-#{$version}'],
-[epo-theme='corporate'] :root ::part(epo-tabs-#{$version}) {
+:root [epo-theme='corporate'] ::part(epo-tabs-#{$version}) {
   /* Colors */
   --epods--tab-color-default: var(--epods--color-text-tab);
   --epods--tab-color-active: var(--epods--color-text-primary-action);

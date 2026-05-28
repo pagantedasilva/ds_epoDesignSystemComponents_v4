@@ -1,2 +1,16 @@
-export { CancelIcon, CancelIconComponent } from './Components/CancelComponent';
-export { DisplayIndicator } from './Components/DisplayIndicator';
+export {
+  ComponentWrapper,
+  HTML_ELEMENTS_MAP,
+  createStyledWrapper,
+  CancelIcon,
+  CancelIconComponent,
+  DisplayIndicator,
+} from './Components';
+export type {
+  ComponentWrapperProps,
+  ComponentWrapperTag,
+  WrapperTag,
+  WrapperRef,
+  StyledWrapperProps,
+  WithStyletronConfig,
+} from './Components';

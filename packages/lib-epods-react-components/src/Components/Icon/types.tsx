@@ -58,7 +58,7 @@ export interface IIcon extends React.ComponentPropsWithRef<'i'> {
    * Sets the icon type
    * @default 'small'
    */
-  size?: 'x-small' | 'small' | 'medium' | 'large' | 'x-large' | string;
+  size?: 'x-small' | 'small' | 'medium' | 'large' | 'x-large' | (string & {});
   /**
    * Sets the custom color
    * @default 'inherit'
@@ -70,7 +70,7 @@ export interface IIcon extends React.ComponentPropsWithRef<'i'> {
     | 'info'
     | /** @deprecated use 'success' */ 'validated'
     | /** @deprecated use 'info' */ 'information'
-    | string;
+    | (string & {});
   /**
    * Sets the style
    */

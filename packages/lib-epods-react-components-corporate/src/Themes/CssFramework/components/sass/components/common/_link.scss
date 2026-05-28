@@ -2,6 +2,7 @@
 [epo-theme='corporate'] [data-epo='epo-link-#{$version}'],
 [epo-theme='corporate'] ::part(epo-link-#{$version}) {
   --epods--link-text: var(--epods--color-link-text);
+  --epods--link-inverted: var(--epods--color-text-inverted);
   --epods--link-visited: var(--epods--color-link-text-visited);
   --epods--link-hover: var(--epods--color-link-text-hover);
   --epods--link-active: var(--epods--color-link-text-active);
@@ -12,7 +13,6 @@
   --epods--link-after-height: 1px;
   --epods--link-border-radius: var(--epods--border-radius);
   --epods--link-text-decoration-line: underline;
-
   /**
 	FONT SIZE
 	*/

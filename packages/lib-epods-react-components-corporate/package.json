@@ -1,6 +1,6 @@
 {
   "name": "@epo/epods-react-components-corporate",
-  "version": "4.2.0-rc.1",
+  "version": "4.3.0-rc.0",
   "private": false,
   "main": "lib/index.js",
   "files": [
@@ -11,6 +11,7 @@
   },
   "types": "lib/index.d.ts",
   "dependencies": {
+    "@chenglou/pretext": "0.0.7",
     "@epo/epods-react-components": "workspace:^4.4.0",
     "@epo/epods-svg-icons": "workspace:^4.0.0",
     "@fontsource/open-sans": "5.0.17",
@@ -20,7 +21,12 @@
   },
   "peerDependencies": {
     "react": ">= 16.8.0 < 19",
-    "react-dom": ">= 16.8.0 < 19"
+    "react-dom": ">= 16.8.0 < 19",
+    "motion": ">=11"
+  },
+  "devDependencies": {
+    "@radix-ui/react-id": "^1.1.1",
+    "motion": "^12.0.0"
   },
   "scripts": {
     "build-css": "rollup --config config-files/rollup-css-only.config.js",

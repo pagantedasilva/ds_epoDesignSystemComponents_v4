@@ -15,7 +15,7 @@ export type ExtendedPaginatorTemplate =
   | 'ItemsLabelBorder'
   | 'Toolbar'
   | PaginatorTemplateOptions
-  | string;
+  | (string & {});
 
 export interface ISmartState {}
 

@@ -71,7 +71,7 @@ exports[`DashboardCardCarousel component is rendered 1`] = `
                     class="pt-m"
                   >
                     <span
-                      class="undefined epo_ar epo_as epo_at epo_au epo_av epo_aw epo_ax epo_ay epo_az"
+                      class="undefined epo_ar epo_as epo_at epo_au epo_av epo_aw epo_ax epo_ay epo_az epo_b0 epo_b1 epo_b2"
                       data-epo="epo-categorylabel-40x"
                       part="epo-categorylabel-40x"
                     >
@@ -84,14 +84,14 @@ exports[`DashboardCardCarousel component is rendered 1`] = `
                 >
                   <div>
                     <div
-                      class="epo_b0 epo_b1 flex-wrap"
+                      class="epo_b3 epo_b4 flex-wrap"
                       data-epo="epo-implode"
                     >
                       <ul
-                        class="epo_b2 epo_b0 epo_b1 epo_b3 epo_b4 epo_b5 epo_b6 epo_b7 epo_b8 epo_b9 epo_ba flex-wrap text-semibold c5s text-ds"
+                        class="epo_b5 epo_b3 epo_b4 epo_b6 epo_b7 epo_b8 epo_b9 epo_ba epo_bb epo_bc epo_bd flex-wrap text-semibold c5s text-ds"
                       >
                         <li
-                          class="epo_b0 epo_b1"
+                          class="epo_b3 epo_b4"
                         >
                           <div>
                             <div>
@@ -99,17 +99,17 @@ exports[`DashboardCardCarousel component is rendered 1`] = `
                             </div>
                           </div>
                           <div
-                            class="epo_bb epo_bc"
+                            class="epo_be epo_bf"
                           >
                             <i
                               aria-hidden="false"
-                              class="undefined epo_bd epo_be epo_bf epo_bg epo_bh epo_bi epo_bj epo_bk epo_bl epo_bm epo-icons icon-dot_view"
+                              class="undefined epo_bg epo_bh epo_bi epo_bj epo_bk epo_bl epo_bm epo_bn epo_bo epo_bp epo-icons icon-dot_view"
                               data-testid="dot_view-icon"
                             />
                           </div>
                         </li>
                         <li
-                          class="epo_b0 epo_b1"
+                          class="epo_b3 epo_b4"
                         >
                           <div>
                             <div
@@ -118,7 +118,7 @@ exports[`DashboardCardCarousel component is rendered 1`] = `
                               <svg
                                 aria-hidden="true"
                                 as="svg"
-                                class="m-xxxs epo_bn epo_bo epo_bp epo_bm epo_bq epo_br epo_bs epo_bt epo_bu epo_bv epo_bw"
+                                class="m-xxxs epo_bq epo_br epo_bs epo_bp epo_bt epo_bu epo_bv epo_bw epo_bx epo_by epo_bz"
                                 data-testid="ThumbUpIcon"
                                 focusable="false"
                                 viewBox="0 -20 1100 1100"
@@ -173,7 +173,7 @@ exports[`DashboardCardCarousel component is rendered 1`] = `
                     class="pt-m"
                   >
                     <span
-                      class="undefined epo_ar epo_as epo_at epo_au epo_av epo_aw epo_ax epo_ay epo_az"
+                      class="undefined epo_ar epo_as epo_at epo_au epo_av epo_aw epo_ax epo_ay epo_az epo_b0 epo_b1 epo_b2"
                       data-epo="epo-categorylabel-40x"
                       part="epo-categorylabel-40x"
                     >
@@ -186,14 +186,14 @@ exports[`DashboardCardCarousel component is rendered 1`] = `
                 >
                   <div>
                     <div
-                      class="epo_b0 epo_b1 flex-wrap"
+                      class="epo_b3 epo_b4 flex-wrap"
                       data-epo="epo-implode"
                     >
                       <ul
-                        class="epo_b2 epo_b0 epo_b1 epo_b3 epo_b4 epo_b5 epo_b6 epo_b7 epo_b8 epo_b9 epo_ba flex-wrap text-semibold c5s text-ds"
+                        class="epo_b5 epo_b3 epo_b4 epo_b6 epo_b7 epo_b8 epo_b9 epo_ba epo_bb epo_bc epo_bd flex-wrap text-semibold c5s text-ds"
                       >
                         <li
-                          class="epo_b0 epo_b1"
+                          class="epo_b3 epo_b4"
                         >
                           <div>
                             <div>
@@ -201,17 +201,17 @@ exports[`DashboardCardCarousel component is rendered 1`] = `
                             </div>
                           </div>
                           <div
-                            class="epo_bb epo_bc"
+                            class="epo_be epo_bf"
                           >
                             <i
                               aria-hidden="false"
-                              class="undefined epo_bd epo_be epo_bf epo_bg epo_bh epo_bi epo_bj epo_bk epo_bl epo_bm epo-icons icon-dot_view"
+                              class="undefined epo_bg epo_bh epo_bi epo_bj epo_bk epo_bl epo_bm epo_bn epo_bo epo_bp epo-icons icon-dot_view"
                               data-testid="dot_view-icon"
                             />
                           </div>
                         </li>
                         <li
-                          class="epo_b0 epo_b1"
+                          class="epo_b3 epo_b4"
                         >
                           <div>
                             <div
@@ -220,7 +220,7 @@ exports[`DashboardCardCarousel component is rendered 1`] = `
                               <svg
                                 aria-hidden="true"
                                 as="svg"
-                                class="m-xxxs epo_bn epo_bo epo_bp epo_bm epo_bq epo_br epo_bs epo_bt epo_bu epo_bv epo_bw"
+                                class="m-xxxs epo_bq epo_br epo_bs epo_bp epo_bt epo_bu epo_bv epo_bw epo_bx epo_by epo_bz"
                                 data-testid="ThumbUpIcon"
                                 focusable="false"
                                 viewBox="0 -20 1100 1100"
@@ -276,7 +276,7 @@ exports[`DashboardCardCarousel component is rendered 1`] = `
                     class="pt-m"
                   >
                     <span
-                      class="undefined epo_ar epo_as epo_at epo_au epo_av epo_aw epo_ax epo_ay epo_az"
+                      class="undefined epo_ar epo_as epo_at epo_au epo_av epo_aw epo_ax epo_ay epo_az epo_b0 epo_b1 epo_b2"
                       data-epo="epo-categorylabel-40x"
                       part="epo-categorylabel-40x"
                     >
@@ -289,14 +289,14 @@ exports[`DashboardCardCarousel component is rendered 1`] = `
                 >
                   <div>
                     <div
-                      class="epo_b0 epo_b1 flex-wrap"
+                      class="epo_b3 epo_b4 flex-wrap"
                       data-epo="epo-implode"
                     >
                       <ul
-                        class="epo_b2 epo_b0 epo_b1 epo_b3 epo_b4 epo_b5 epo_b6 epo_b7 epo_b8 epo_b9 epo_ba flex-wrap text-semibold c5s text-ds"
+                        class="epo_b5 epo_b3 epo_b4 epo_b6 epo_b7 epo_b8 epo_b9 epo_ba epo_bb epo_bc epo_bd flex-wrap text-semibold c5s text-ds"
                       >
                         <li
-                          class="epo_b0 epo_b1"
+                          class="epo_b3 epo_b4"
                         >
                           <div>
                             <div>
@@ -304,17 +304,17 @@ exports[`DashboardCardCarousel component is rendered 1`] = `
                             </div>
                           </div>
                           <div
-                            class="epo_bb epo_bc"
+                            class="epo_be epo_bf"
                           >
                             <i
                               aria-hidden="false"
-                              class="undefined epo_bd epo_be epo_bf epo_bg epo_bh epo_bi epo_bj epo_bk epo_bl epo_bm epo-icons icon-dot_view"
+                              class="undefined epo_bg epo_bh epo_bi epo_bj epo_bk epo_bl epo_bm epo_bn epo_bo epo_bp epo-icons icon-dot_view"
                               data-testid="dot_view-icon"
                             />
                           </div>
                         </li>
                         <li
-                          class="epo_b0 epo_b1"
+                          class="epo_b3 epo_b4"
                         >
                           <div>
                             <div
@@ -323,7 +323,7 @@ exports[`DashboardCardCarousel component is rendered 1`] = `
                               <svg
                                 aria-hidden="true"
                                 as="svg"
-                                class="m-xxxs epo_bn epo_bo epo_bp epo_bm epo_bq epo_br epo_bs epo_bt epo_bu epo_bv epo_bw"
+                                class="m-xxxs epo_bq epo_br epo_bs epo_bp epo_bt epo_bu epo_bv epo_bw epo_bx epo_by epo_bz"
                                 data-testid="ThumbUpIcon"
                                 focusable="false"
                                 viewBox="0 -20 1100 1100"
@@ -379,7 +379,7 @@ exports[`DashboardCardCarousel component is rendered 1`] = `
                     class="pt-m"
                   >
                     <span
-                      class="undefined epo_ar epo_as epo_at epo_au epo_av epo_aw epo_ax epo_ay epo_az"
+                      class="undefined epo_ar epo_as epo_at epo_au epo_av epo_aw epo_ax epo_ay epo_az epo_b0 epo_b1 epo_b2"
                       data-epo="epo-categorylabel-40x"
                       part="epo-categorylabel-40x"
                     >
@@ -392,14 +392,14 @@ exports[`DashboardCardCarousel component is rendered 1`] = `
                 >
                   <div>
                     <div
-                      class="epo_b0 epo_b1 flex-wrap"
+                      class="epo_b3 epo_b4 flex-wrap"
                       data-epo="epo-implode"
                     >
                       <ul
-                        class="epo_b2 epo_b0 epo_b1 epo_b3 epo_b4 epo_b5 epo_b6 epo_b7 epo_b8 epo_b9 epo_ba flex-wrap text-semibold c5s text-ds"
+                        class="epo_b5 epo_b3 epo_b4 epo_b6 epo_b7 epo_b8 epo_b9 epo_ba epo_bb epo_bc epo_bd flex-wrap text-semibold c5s text-ds"
                       >
                         <li
-                          class="epo_b0 epo_b1"
+                          class="epo_b3 epo_b4"
                         >
                           <div>
                             <div>
@@ -407,17 +407,17 @@ exports[`DashboardCardCarousel component is rendered 1`] = `
                             </div>
                           </div>
                           <div
-                            class="epo_bb epo_bc"
+                            class="epo_be epo_bf"
                           >
                             <i
                               aria-hidden="false"
-                              class="undefined epo_bd epo_be epo_bf epo_bg epo_bh epo_bi epo_bj epo_bk epo_bl epo_bm epo-icons icon-dot_view"
+                              class="undefined epo_bg epo_bh epo_bi epo_bj epo_bk epo_bl epo_bm epo_bn epo_bo epo_bp epo-icons icon-dot_view"
                               data-testid="dot_view-icon"
                             />
                           </div>
                         </li>
                         <li
-                          class="epo_b0 epo_b1"
+                          class="epo_b3 epo_b4"
                         >
                           <div>
                             <div
@@ -426,7 +426,7 @@ exports[`DashboardCardCarousel component is rendered 1`] = `
                               <svg
                                 aria-hidden="true"
                                 as="svg"
-                                class="m-xxxs epo_bn epo_bo epo_bp epo_bm epo_bq epo_br epo_bs epo_bt epo_bu epo_bv epo_bw"
+                                class="m-xxxs epo_bq epo_br epo_bs epo_bp epo_bt epo_bu epo_bv epo_bw epo_bx epo_by epo_bz"
                                 data-testid="ThumbUpIcon"
                                 focusable="false"
                                 viewBox="0 -20 1100 1100"
@@ -478,7 +478,7 @@ exports[`DashboardCardCarousel component is rendered 1`] = `
                     class="pt-m"
                   >
                     <span
-                      class="undefined epo_ar epo_as epo_at epo_au epo_av epo_aw epo_ax epo_ay epo_az"
+                      class="undefined epo_ar epo_as epo_at epo_au epo_av epo_aw epo_ax epo_ay epo_az epo_b0 epo_b1 epo_b2"
                       data-epo="epo-categorylabel-40x"
                       part="epo-categorylabel-40x"
                     >
@@ -491,14 +491,14 @@ exports[`DashboardCardCarousel component is rendered 1`] = `
                 >
                   <div>
                     <div
-                      class="epo_b0 epo_b1 flex-wrap"
+                      class="epo_b3 epo_b4 flex-wrap"
                       data-epo="epo-implode"
                     >
                       <ul
-                        class="epo_b2 epo_b0 epo_b1 epo_b3 epo_b4 epo_b5 epo_b6 epo_b7 epo_b8 epo_b9 epo_ba flex-wrap text-semibold c5s text-ds"
+                        class="epo_b5 epo_b3 epo_b4 epo_b6 epo_b7 epo_b8 epo_b9 epo_ba epo_bb epo_bc epo_bd flex-wrap text-semibold c5s text-ds"
                       >
                         <li
-                          class="epo_b0 epo_b1"
+                          class="epo_b3 epo_b4"
                         >
                           <div>
                             <div>
@@ -506,17 +506,17 @@ exports[`DashboardCardCarousel component is rendered 1`] = `
                             </div>
                           </div>
                           <div
-                            class="epo_bb epo_bc"
+                            class="epo_be epo_bf"
                           >
                             <i
                               aria-hidden="false"
-                              class="undefined epo_bd epo_be epo_bf epo_bg epo_bh epo_bi epo_bj epo_bk epo_bl epo_bm epo-icons icon-dot_view"
+                              class="undefined epo_bg epo_bh epo_bi epo_bj epo_bk epo_bl epo_bm epo_bn epo_bo epo_bp epo-icons icon-dot_view"
                               data-testid="dot_view-icon"
                             />
                           </div>
                         </li>
                         <li
-                          class="epo_b0 epo_b1"
+                          class="epo_b3 epo_b4"
                         >
                           <div>
                             <div
@@ -525,7 +525,7 @@ exports[`DashboardCardCarousel component is rendered 1`] = `
                               <svg
                                 aria-hidden="true"
                                 as="svg"
-                                class="m-xxxs epo_bn epo_bo epo_bp epo_bm epo_bq epo_br epo_bs epo_bt epo_bu epo_bv epo_bw"
+                                class="m-xxxs epo_bq epo_br epo_bs epo_bp epo_bt epo_bu epo_bv epo_bw epo_bx epo_by epo_bz"
                                 data-testid="ThumbUpIcon"
                                 focusable="false"
                                 viewBox="0 -20 1100 1100"

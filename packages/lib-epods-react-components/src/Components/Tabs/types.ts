@@ -14,7 +14,7 @@ export declare const Size: {
   mini: 'mini';
 };
 
-export type TSize = keyof typeof Size | string;
+export type TSize = keyof typeof Size | (string & {});
 
 export type TItem = {
   content?: ReactNode;

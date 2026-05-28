@@ -12,7 +12,7 @@
   --epods--color-bg-minimal-active: transparent;
 }
 
-[epo-theme='corporate'] :root ::part(epo-custombutton-#{$version}),
+:root [epo-theme='corporate'] ::part(epo-custombutton-#{$version}),
 [epo-theme='corporate'] [data-epo='epo-custombutton-#{$version}'] {
   --epods--dropdown-button-margin-top: 4px;
   --epods--dropdown-button-box-shadow: 0px 2px 15px 0px #0000001a;

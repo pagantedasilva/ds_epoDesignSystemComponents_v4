@@ -29,7 +29,7 @@
   --epods--font-code: 'droidsansmono', monospace;
 
   /* Text */
-  --epods--color-text-primary: var(--epods--color-grey-0);
+  --epods--color-text-primary: var(--epods--color-corporate-cool-grey-15);
   --epods--color-text-secondary: var(--epods--color-grey-200);
   /* changed to grey-200 from grey-400 */
   --epods--color-text-disabled: var(--epods--color-grey-400);
@@ -50,8 +50,8 @@
   /* Backgrounds */
   --epods--color-bg-canvas: #191f22;
   --epods--color-bg: var(--epods--color-bluegrey-900);
-  --epods--color-bg-light: #21292c; //NEW TABLE STRIPPED
-  --epods--color-bg-transparent: transparent;
+  --epods--color-bg-light: var(--epods--color-corporate-cool-grey-97) //NEW TABLE STRIPPED
+    --epods--color-bg-transparent: transparent;
   --epods--color-bg-first-elevation: #2c363b;
   --epods--color-bg-second-elevation: #2f3a40;
   --epods--color-bg-third-elevation: #333e44;
@@ -130,6 +130,30 @@
   --epods--color-signal-neutral-border: var(--epods--color-bluegrey-200);
 
   --epods--color-signal-phantom-border: transparent;
+
+  /* CarouselHero */
+  --epods--carousel-circle-bg-active: var(--epods--color-corporate-blue);
+  --epods--carousel-circle-bg: var(--epods--color-corporate-neutral-white);
+  --epods--carousel-circle-border-active: var(--epods--color-corporate-blue);
+  --epods--carousel-circle-border: var(--epods--color-corporate-neutral-black);
+  --epods--carousel-circle-color-active: var(--epods--color-corporate-neutral-white);
+  --epods--carousel-circle-color: var(--epods--color-corporate-neutral-black);
+
+  --epods--carousel-tab-bg-active: var(--epods--color-corporate-info-bg);
+  --epods--carousel-tab-bg: var(--epods--color-corporate-neutral-white);
+  --epods--carousel-tab-border-top-active: var(--epods--color-corporate-blue);
+  --epods--carousel-tab-bg-hover: var(--epods--color-corporate-primary-blue-95);
+  --epods--carousel-tab-text-color: var(--epods--color-corporate-neutral-black);
+
+  --epods--carousel-bg: var(--epods--color-corporate-neutral-white);
+  --epods--carousel-tab-divider-color: var(--epods--color-corporate-cool-grey-87);
+
+  --epods--carousel-autoplay-btn-bg: var(--epods--color-corporate-neutral-white);
+  --epods--carousel-autoplay-btn-color: var(--epods--color-corporate-primary-blue-40);
+  --epods--carousel-autoplay-btn-bg-hover: var(--epods--color-corporate-primary-blue-95);
+  --epods--carousel-autoplay-circle-bg: var(--epods--color-corporate-neutral-white);
+  --epods--carousel-autoplay-circle-border: var(--epods--color-corporate-blue);
+  --epods--carousel-autoplay-circle-color: var(--epods--color-corporate-blue);
 
   /* Footer text*/
   --epods--color-text-footer-white: var(--epods--color-corporate-neutral-white);
@@ -359,4 +383,11 @@
 	TableOfContents
 	*/
   --epods--color-bg-toc-active: var(--epods--color-corporate-cool-grey-92);
+
+  /**
+	MegaMenu colors
+	*/
+  --epods--color-bg-megamenu-level2: var(--epods--color-corporate-cool-grey-94);
+  --epods--color-bg-megamenu-level3: var(--epods--color-corporate-cool-grey-92);
+  --epods--color-bg-megamenu-hover: var(--epods--color-corporate-cool-grey-87);
 }

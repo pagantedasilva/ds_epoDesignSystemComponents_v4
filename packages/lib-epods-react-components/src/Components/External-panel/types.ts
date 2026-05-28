@@ -7,7 +7,7 @@ export interface ISharedOwnProps {
   expanded?: boolean;
   children?: any;
   cover?: boolean;
-  layout?: 'relative' | 'fit-content' | 'default' | string;
+  layout?: 'relative' | 'fit-content' | 'default' | (string & {});
 }
 
 type ISharedExternalProps = AccordionProps & StatefulPanelProps; // External libraries props shared between smart and dummy

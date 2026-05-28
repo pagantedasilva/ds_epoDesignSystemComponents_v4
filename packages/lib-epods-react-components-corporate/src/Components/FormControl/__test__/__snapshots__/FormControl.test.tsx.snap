@@ -52,7 +52,7 @@ exports[`FormControl component match snapshot 1`] = `
       </div>
     </div>
     <div
-      class="epo_ae epo_bx epo_cr epo_cs epo_ct epo_cu epo_cv epo_cw epo_cx"
+      class="epo_ae epo_bx epo_cr epo_cs epo_ct epo_cu epo_cv epo_cw epo_cx epo_cy"
     >
       Optional caption
     </div>

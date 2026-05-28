@@ -17,12 +17,15 @@ export type TMegaMenuItem = {
 
 export type TMegaMenuItemProps = TMegaMenuItem & {
   onClick?: () => void;
+  onKeyDown?: (e: any) => void;
+  tabIndex?: number;
   hasSubItems?: boolean;
   isActive?: boolean;
 };
 
 export type MegaMenuBackButtonProps = Pick<TMegaMenuItem, 'id' | 'className' | 'label'> & {
   onClick?: () => void;
+  tabIndex?: number;
 };
 
 export type TMegaMenuProps = {

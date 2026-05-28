@@ -4,8 +4,9 @@ import { CategoryLabel } from '../..';
 import { Chip } from '../../../Chip';
 import { IconButton } from '../../../IconButton';
 import { styles } from './styles';
+import { CategoryLabelProps } from '../../types';
 
-export const RegularLabelExample = () => {
+export const RegularLabelExample = ({ position = 'left' }: { position?: CategoryLabelProps['position'] }) => {
   const [css] = useStyletron();
 
   const chips = ['Chip 1', 'Chip 2', 'Chip 3', 'Chip 4'];
@@ -13,10 +14,23 @@ export const RegularLabelExample = () => {
   return (
     <div className={css(styles.cardSection)}>
       <div className={css(styles.topSection)}>
-        <div className={css(styles.CategoryLabel)}>
-          <CategoryLabel>Press Release</CategoryLabel>
-        </div>
-        <div className={css(styles.cardContextMenu)}>
+        <CategoryLabel
+          position={position}
+          className={`position-absolute ${css(position === 'left' ? { left: 0 } : { right: 0 })}`}
+        >
+          Press Release
+        </CategoryLabel>
+
+        <div
+          className={css({
+            ...styles.cardContextMenu,
+            ...(position === 'left'
+              ? {
+                  right: 'var(--epods--space-inset-s2)',
+                }
+              : { left: 'var(--epods--space-inset-s2)' }),
+          })}
+        >
           <IconButton icon="search" color="#fff" shape="circular" theme="secondary" />
         </div>
       </div>

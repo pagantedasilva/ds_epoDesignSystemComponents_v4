@@ -1,0 +1,245 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`CarouselHero component is rendered 1`] = `
+<div
+  data-epo="epo-carousel-hero-40x"
+  data-testid="epo-carousel-hero"
+  part="epo-carousel-40x"
+>
+  <div
+    class="epo_ae epo_af"
+  >
+    <div>
+      <button
+        aria-label="Previous card"
+        class="epo_aj epo_an epo_ao epo_ap epo_aq epo_ar epo_as epo_at epo_au epo_av epo_aw epo_ax epo_ay epo_az epo_b0 epo_b1 epo_b2 epo_b3 epo_b4 epo_b5 epo_b6 epo_b7 epo_b8 epo_b9 epo_ba epo_bb epo_bc epo_bd epo_be epo_bf epo_bg epo_bh epo_bi epo_bj epo_bk epo_bl epo_bm epo_bn epo_bo epo_bp epo_bq epo_br epo_bs epo_bt epo_bu epo_bv epo_bw epo_bx epo_by epo_bz epo_c0 epo_c1 epo_c2 epo_c3 epo_c4 epo_c5 epo_c6 epo_c7 epo_c8 epo_ae epo_c9 epo_ca epo_cb epo_cc epo_cd epo_ce epo_cf epo_cg epo_ch epo_ci epo_cj epo_ck epo_cl epo_cm epo_cn epo_co epo_cp"
+        data-baseweb="button"
+        data-epo="epo-button-40x"
+        data-size="large"
+        data-theme="inverted"
+        overrides="[object Object]"
+        part="epo-button-40x"
+        shape="pill"
+        theme="inverted"
+      >
+        <div
+          class="epo_cq epo_bm epo_cr"
+        >
+          <i
+            aria-hidden="false"
+            class="undefined epo_cs epo_ct epo_cu epo_cv epo_cw epo_cx epo_cy epo_cz epo_cr epo_d0 epo-icons icon-navigate_before"
+            data-testid="navigate_before-icon"
+          />
+        </div>
+         
+      </button>
+      <button
+        aria-label="Next card"
+        class="epo_aj epo_an epo_d1 epo_ap epo_aq epo_ar epo_as epo_at epo_au epo_av epo_aw epo_ax epo_ay epo_az epo_b0 epo_b1 epo_b2 epo_b3 epo_b4 epo_b5 epo_b6 epo_b7 epo_b8 epo_b9 epo_ba epo_bb epo_bc epo_bd epo_be epo_bf epo_bg epo_bh epo_bi epo_bj epo_bk epo_bl epo_bm epo_bn epo_bo epo_bp epo_bq epo_br epo_bs epo_bt epo_bu epo_bv epo_bw epo_bx epo_by epo_bz epo_c0 epo_c1 epo_c2 epo_c3 epo_c4 epo_c5 epo_c6 epo_c7 epo_c8 epo_ae epo_c9 epo_ca epo_cb epo_cc epo_cd epo_ce epo_cf epo_cg epo_ch epo_ci epo_cj epo_ck epo_cl epo_cm epo_cn epo_co epo_cp"
+        data-baseweb="button"
+        data-epo="epo-button-40x"
+        data-size="large"
+        data-theme="inverted"
+        overrides="[object Object]"
+        part="epo-button-40x"
+        shape="pill"
+        theme="inverted"
+      >
+        <div
+          class="epo_cq epo_bm epo_cr"
+        >
+          <i
+            aria-hidden="false"
+            class="undefined epo_cs epo_ct epo_cu epo_cv epo_cw epo_cx epo_cy epo_cz epo_cr epo_d0 epo-icons icon-navigate_next"
+            data-testid="navigate_next-icon"
+          />
+        </div>
+         
+      </button>
+    </div>
+    <div
+      class="epo_ae epo_ag epo_ah epo_ai"
+    >
+      <div
+        style="display: grid; position: relative;"
+      >
+        <div
+          aria-hidden="true"
+          data-testid="epo-carousel-hero-preload"
+          inert=""
+          style="position: absolute; width: 1px; height: 1px; overflow: hidden; border: 0px; pointer-events: none;"
+        >
+          <div>
+            <div>
+              Card 2
+            </div>
+          </div>
+          <div>
+            <div>
+              Card 3
+            </div>
+          </div>
+          <div>
+            <div>
+              Card 4
+            </div>
+          </div>
+        </div>
+        <div
+          style="grid-area: 1 / 1; position: relative; width: 100%; opacity: 1;"
+        >
+          <div>
+            Card 1
+          </div>
+        </div>
+      </div>
+    </div>
+    <div
+      class="epo_aj epo_ak epo_al epo_am"
+    >
+      <div
+        class="d-flex"
+        data-epo="epo-carousel-hero-navigator-40x"
+        data-testid="epo-carousel-hero-navigator"
+        part="epo-carousel-hero-navigator-40x"
+      >
+        <nav
+          class="d-flex align-items-center justify-content-center epo_d2 epo_d3 epo_d4"
+        >
+          <div
+            class="epo_cq epo_d5 epo_d6 epo_d7 epo_d8 epo_d9 epo_da epo_db epo_dc epo_dd epo_b2 epo_de epo_df epo_dg epo_dh epo_di epo_dj epo_dk epo_dl"
+          >
+            <button
+              aria-current="true"
+              aria-label="Go to card 1, Card with title one"
+              class="epo_dm epo_bb epo_ag epo_cq epo_au epo_dn epo_do epo_dp epo_dq epo_dr epo_ds epo_dt epo_df epo_du epo_dv epo_di epo_dw  epo_dx epo_dy epo_dz epo_e0 epo_e1"
+              tabindex="0"
+            >
+              <div
+                class="d-flex align-items-center justify-content-center epo_e2 epo_e3 epo_e4 epo_e5 epo_e6 epo_e7 epo_e8 epo_e9 epo_ea epo_eb epo_ec epo_ed epo_ee epo_ef epo_eg"
+              >
+                <span
+                  class="epo_eh epo_ed epo_ei"
+                >
+                  1
+                </span>
+              </div>
+              <div
+                class="epo_ej epo_ai epo_ek epo_el epo_em epo_en epo_ar"
+              >
+                <span
+                  class="epo_eo epo_ep epo_eq epo_er"
+                >
+                  Card with title one
+                </span>
+              </div>
+            </button>
+          </div>
+          <div
+            class="epo_cq epo_d5 epo_d6 epo_d7 epo_d8 epo_d9 epo_da epo_db epo_dc epo_dd epo_b2 epo_de epo_df epo_dg epo_dh epo_di epo_dj epo_dk epo_dl"
+          >
+            <button
+              aria-current="false"
+              aria-label="Go to card 2, Card with title two"
+              class="epo_dm epo_bb epo_ag epo_cq epo_au epo_dn epo_es epo_b5 epo_dq epo_dr epo_ds epo_dt epo_dw epo_et epo_dx epo_dy epo_dz epo_e0 epo_e1"
+              tabindex="-1"
+            >
+              <div
+                class="d-flex align-items-center justify-content-center epo_e2 epo_e3 epo_e4 epo_e5 epo_eu epo_e7 epo_e8 epo_e9 epo_ev epo_eb epo_ec epo_ed epo_ee epo_ew epo_eg"
+              >
+                <span
+                  class="epo_eh epo_ed epo_ei"
+                >
+                  2
+                </span>
+              </div>
+              <div
+                class="epo_ej epo_ai epo_ek epo_el epo_em epo_en epo_ar"
+              >
+                <span
+                  class="epo_eo epo_ep epo_eq epo_er"
+                >
+                  Card with title two
+                </span>
+              </div>
+            </button>
+          </div>
+          <div
+            class="epo_cq epo_d5 epo_d6 epo_d7 epo_d8 epo_d9 epo_da epo_db epo_dc epo_dd epo_b2 epo_de epo_df epo_dg epo_dh epo_di epo_dj epo_dk epo_dl"
+          >
+            <button
+              aria-current="false"
+              aria-label="Go to card 3, Card with title three"
+              class="epo_dm epo_bb epo_ag epo_cq epo_au epo_dn epo_es epo_b5 epo_dq epo_dr epo_ds epo_dt epo_dw epo_et epo_dx epo_dy epo_dz epo_e0 epo_e1"
+              tabindex="-1"
+            >
+              <div
+                class="d-flex align-items-center justify-content-center epo_e2 epo_e3 epo_e4 epo_e5 epo_eu epo_e7 epo_e8 epo_e9 epo_ev epo_eb epo_ec epo_ed epo_ee epo_ew epo_eg"
+              >
+                <span
+                  class="epo_eh epo_ed epo_ei"
+                >
+                  3
+                </span>
+              </div>
+              <div
+                class="epo_ej epo_ai epo_ek epo_el epo_em epo_en epo_ar"
+              >
+                <span
+                  class="epo_eo epo_ep epo_eq epo_er"
+                >
+                  Card with title three
+                </span>
+              </div>
+            </button>
+          </div>
+          <div
+            class="epo_cq epo_d5 epo_d6 epo_d7 epo_d8 epo_d9 epo_da epo_db epo_dc epo_dd epo_b2 epo_de epo_df epo_dg epo_dh epo_di epo_dj epo_dk epo_dl"
+          >
+            <button
+              aria-current="false"
+              aria-label="Go to card 4, Card with title four"
+              class="epo_dm epo_bb epo_ag epo_cq epo_au epo_dn epo_es epo_b5 epo_dq epo_dr epo_ds epo_dt epo_dw epo_et epo_dx epo_dy epo_dz epo_e0 epo_e1"
+              tabindex="-1"
+            >
+              <div
+                class="d-flex align-items-center justify-content-center epo_e2 epo_e3 epo_e4 epo_e5 epo_eu epo_e7 epo_e8 epo_e9 epo_ev epo_eb epo_ec epo_ed epo_ee epo_ew epo_eg"
+              >
+                <span
+                  class="epo_eh epo_ed epo_ei"
+                >
+                  4
+                </span>
+              </div>
+              <div
+                class="epo_ej epo_ai epo_ek epo_el epo_em epo_en epo_ar"
+              >
+                <span
+                  class="epo_eo epo_ep epo_eq epo_er"
+                >
+                  Card with title four
+                </span>
+              </div>
+            </button>
+          </div>
+        </nav>
+        <button
+          aria-label="Stop rotation"
+          class="d-flex align-items-center justify-content-center epo_ex epo_ey epo_ez epo_f0 epo_f1 epo_dg epo_dh epo_f2 epo_f3 epo_f4 epo_f5 epo_f6 epo_bb epo_f7 epo_f8 epo_f9 epo_fa epo_fb epo_fc"
+          data-carousel-autoplay="true"
+        >
+          <div
+            class="d-flex align-items-center justify-content-center epo_e2 epo_e3 epo_e4 epo_e5 epo_fd epo_e8 epo_e9 epo_fe epo_eb epo_ec epo_ed epo_ff epo_ae epo_d4 epo_fg epo_fh epo_dj"
+          >
+            <i
+              aria-hidden="true"
+              class="undefined epo_fi epo_fj epo_fk epo_fl epo_fm epo_fn epo_fo epo_cz epo_cr epo_d0 epo-icons icon-pause"
+              data-testid="pause-icon"
+            />
+          </div>
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+`;

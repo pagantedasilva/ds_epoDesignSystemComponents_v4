@@ -44,7 +44,7 @@ export interface TETHER_PLACEMENT {
   leftTop: 'leftTop';
 }
 
-export type TSize = 'large' | 'default' | 'compact' | 'mini' | string;
+export type TSize = 'large' | 'default' | 'compact' | 'mini' | (string & {});
 
 /**
  * ---------------------------------

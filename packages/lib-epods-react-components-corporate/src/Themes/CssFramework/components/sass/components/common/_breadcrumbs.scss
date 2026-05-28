@@ -18,16 +18,7 @@
 
   --epods--breadcrumbs-last-item-font: var(--epods--font-base-bold);
   --epods--breadcrumbs-link-max-with: 150px;
-}
-[epo-theme='corporate'] [data-epo='epo-breadcrumbs-#{$version}'] {
-  ol {
-    li:first-child {
-      a:focus-visible {
-        border-radius: var(--epods--border-radius);
-      }
-      a::after {
-        height: 0px !important;
-      }
-    }
-  }
+
+  --epods--breadcrumbs-first-link-focus-radius: var(--epods--border-radius);
+  --epods--breadcrumbs-first-link-after-height: 0px;
 }

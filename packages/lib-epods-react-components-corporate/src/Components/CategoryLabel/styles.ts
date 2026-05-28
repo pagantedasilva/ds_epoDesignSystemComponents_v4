@@ -1,14 +1,21 @@
-import { paddingSize } from '@epo/epods-react-components/lib/Utilities/utils/Theming';
+import { borderRadius, paddingSize } from '@epo/epods-react-components/lib/Utilities/utils/Theming';
 import { StyleObject } from 'styletron-react';
-import { CategoryLabelProps } from './types';
+import { RequiredProp } from './types';
 
-const commonStyles = {
-  color: 'var(--epods--color-corporate-neutral-white)',
-  fontWeight: 'var(--epods--text-semibold-font-weight)',
-  borderRadius: '0px var(--epods--border-radius) var(--epods--border-radius) 0px',
+const commonStyles = (position: RequiredProp<'position'>): StyleObject => {
+  const borderRadiusMap: Record<RequiredProp<'position'>, StyleObject | undefined> = {
+    left: borderRadius('0px', 'var(--epods--border-radius)', 'var(--epods--border-radius)', '0px'),
+    right: borderRadius('var(--epods--border-radius)', '0px', '0px', 'var(--epods--border-radius)'),
+  };
+
+  return {
+    color: 'var(--epods--color-text-inverted)',
+    fontWeight: 'var(--epods--text-semibold-font-weight)',
+    ...borderRadiusMap[position],
+  };
 };
 
-export const labelVariantsStyles: Record<NonNullable<CategoryLabelProps['type']>, StyleObject> = {
+export const labelVariantsStyles = (position: RequiredProp<'position'>): Record<RequiredProp<'type'>, StyleObject> => ({
   regular: {
     backgroundColor: 'var(--epods--color-bg-secondary-active)',
     fontSize: 'var(--epods--font-size-tiny)',
@@ -18,7 +25,7 @@ export const labelVariantsStyles: Record<NonNullable<CategoryLabelProps['type']>
       'var(--epods--space-inset-xxs)',
       'var(--epods--space-inset-s)'
     ),
-    ...commonStyles,
+    ...commonStyles(position),
   },
   'special-promo': {
     backgroundColor: 'var(--epods--color-bg-active)',
@@ -29,10 +36,10 @@ export const labelVariantsStyles: Record<NonNullable<CategoryLabelProps['type']>
       '5px',
       'var(--epods--space-inset-m)'
     ),
-    ...commonStyles,
+    ...commonStyles(position),
   },
   'social-media': {
     width: 'var(--epods--icon-medium-2)',
     height: 'var(--epods--icon-medium-2)',
   },
-};
+});

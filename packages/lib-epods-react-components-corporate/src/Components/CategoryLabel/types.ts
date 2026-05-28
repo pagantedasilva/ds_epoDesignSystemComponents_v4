@@ -13,6 +13,12 @@ export interface CategoryLabelProps extends React.ComponentPropsWithRef<'span'> 
    * Required when `type` is `social-media`.
    */
   platform?: 'Facebook' | 'Instagram' | 'LinkedIn' | 'TikTok' | 'Youtube' | 'X';
+  /**
+   * Specifies the position of the label.
+   * For 'regular' and 'special-promo' types only.
+   * @default 'left'
+   */
+  position?: 'left' | 'right';
 }
 
 type MediaIcon = NonNullable<CategoryLabelProps['platform']>;
@@ -24,3 +30,5 @@ export const mediaIconMap = Object.fromEntries(
     item === 'X' ? 'Twitter' : item,
   ])
 ) as Record<MediaIcon, MediaValue>;
+
+export type RequiredProp<T extends keyof CategoryLabelProps> = NonNullable<CategoryLabelProps[T]>;

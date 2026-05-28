@@ -62,5 +62,6 @@ export const captionStyles: (props: CaptionProps) => StyleObject = (props) => {
     fontSize: 'var(--epods--fcontrol-default-caption-font-size, var(--epods--fcontrol-mini-caption-font-size))',
     lineHeight: 'var(--epods--fcontrol-default-caption-line-height-size)',
     marginTop: 'var(--epods--fcontrol-caption-margin-top)',
+    marginBottom: 'var(--epods--fcontrol-caption-margin-bottom)',
   };
 };

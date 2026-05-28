@@ -1,5 +1,4 @@
-import React from 'react';
-import { Children, cloneElement } from 'react';
+import React, { Children, cloneElement } from 'react';
 import { useStyletron } from '../../Themes';
 import { marginSize, paddingSize } from '../../Utilities/utils/Theming';
 

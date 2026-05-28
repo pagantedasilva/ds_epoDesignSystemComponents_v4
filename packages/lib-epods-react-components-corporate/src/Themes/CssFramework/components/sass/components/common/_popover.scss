@@ -2,9 +2,9 @@
 [epo-theme='corporate'] [data-epo='epo-popover-#{$version}'],
 [epo-theme='corporate'] [data-epo='epo-tooltip-#{$version}'],
 [epo-theme='corporate'] [data-epo='epo-file-number-input-#{$version}'],
-[epo-theme='corporate'] ::part(epo-popover-#{$version}),
-[epo-theme='corporate'] ::part(epo-tooltip-#{$version}),
-[epo-theme='corporate'] ::part(epo-file-number-input-#{$version}) {
+:root [epo-theme='corporate'] ::part(epo-popover-#{$version}),
+:root [epo-theme='corporate'] ::part(epo-tooltip-#{$version}),
+:root [epo-theme='corporate'] ::part(epo-file-number-input-#{$version}) {
   --epods--popover-text: var(--epods--color-text-primary);
   --epods--popover-background: var(--epods--color-corporate-neutral-white);
 

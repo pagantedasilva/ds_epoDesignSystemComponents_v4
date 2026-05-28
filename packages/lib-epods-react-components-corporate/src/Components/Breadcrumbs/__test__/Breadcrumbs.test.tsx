@@ -6,6 +6,18 @@ import { wrappedWithTheme } from '../../../Utilities/test/test-utils';
 import { Breadcrumbs } from '../index';
 import { BreadcrumbsProps } from '../types';
 
+jest.mock('../utils', () => {
+  return {
+    __esModule: true,
+    truncateLastCrumb: jest.fn((label) => label),
+    calculateExistingLastCrumbMaxWidth: jest.fn(() => 100),
+    createBreadcrumbObserver: jest.fn(() => ({
+      observe: jest.fn(),
+      disconnect: jest.fn(),
+    })),
+  };
+});
+
 describe('Breadcrumbs Component Tests', () => {
   const BreadcrumbsExample = ({ ...args }: BreadcrumbsProps) => {
     const items = [
@@ -27,24 +39,31 @@ describe('Breadcrumbs Component Tests', () => {
   expect.extend(toHaveNoViolations);
 
   test('has no a11y errors', async () => {
-    const { container } = render(<BreadcrumbsWithTheme />);
+    const { container, findByText } = render(<BreadcrumbsWithTheme />);
+    await findByText('Current');
     const results = await axe(container);
     expect(results).toHaveNoViolations();
   });
 
-  test('has snapshot render successfully', () => {
-    const { container } = render(<Breadcrumbs items={[{ href: '#', label: 'Home' }, { label: 'Current' }]} />);
+  test('has snapshot render successfully', async () => {
+    const { container, findByText } = render(
+      <Breadcrumbs items={[{ href: '#', label: 'Home' }, { label: 'Current' }]} />
+    );
+    await findByText('Current');
     expect(container).toMatchSnapshot();
   });
 
-  test('it renders the correct items', () => {
-    const { getByText } = render(<Breadcrumbs items={[{ href: '#', label: 'Home' }, { label: 'Current' }]} />);
+  test('it renders the correct items', async () => {
+    const { getByText, findByText } = render(
+      <Breadcrumbs items={[{ href: '#', label: 'Home' }, { label: 'Current' }]} />
+    );
+    await findByText('Current');
     expect(getByText('Home').textContent).toBe('Home');
     expect(getByText('Current').textContent).toBe('Current');
   });
 
   test('it truncates long text', async () => {
-    const { getByText } = render(
+    const { getByText, findByText } = render(
       <Breadcrumbs
         items={[
           {
@@ -67,6 +86,8 @@ describe('Breadcrumbs Component Tests', () => {
         ]}
       />
     );
+
+    await findByText('Bibliographic coverage in Espacer');
 
     const truncatedElement = getByText(
       'This is a very long text that should be truncated because it is longer than 150px'

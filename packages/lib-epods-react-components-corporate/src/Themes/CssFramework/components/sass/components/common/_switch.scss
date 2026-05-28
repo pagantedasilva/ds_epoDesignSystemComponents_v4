@@ -1,6 +1,6 @@
 /* Switch */
 [epo-theme='corporate'] [data-epo='epo-toggle-#{$version}'],
-[epo-theme='corporate'] :root ::part(epo-toggle-#{$version}) {
+:root [epo-theme='corporate'] ::part(epo-toggle-#{$version}) {
   --epods--toggle-label-color: var(--epods--color-text-button-toggle);
   --epods--toggle-label-color-disabled: var(--epods--color-text-disabled);
 

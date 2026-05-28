@@ -1,4 +1,4 @@
-import { StyleObject } from 'styletron-standard';
+import { StyleObject } from 'styletron-react';
 
 const flexColumn: StyleObject = {
   display: 'flex',
@@ -42,10 +42,11 @@ export const styles = {
     ...flexColumn,
   },
   topSection: {
-    alignSelf: 'stretch',
+    marginTop: 'var(--epods--space-inset-s)',
     borderRadius: 'var(--epods--border-radius) var(--epods--border-radius) 0 0',
     height: 'var(--epods--space-inset-l)',
-    alignItems: 'flex-end',
+    alignItems: 'center',
+    justifyContent: 'center',
     position: 'relative',
     ...flexColumn,
   },
@@ -56,8 +57,6 @@ export const styles = {
     position: 'absolute',
   },
   cardContextMenu: {
-    top: 'var(--epods--space-inset-s2)',
-    right: 'var(--epods--space-inset-s2)',
     justifyContent: 'flex-end',
     position: 'absolute',
     ...flexRow,
