@@ -30,7 +30,7 @@ export declare const Size: {
 /**
  * It can be a generic string, since as a requeriment we must be able to set the font size (e.g. 20px)
  */
-export type TSize = keyof typeof Size | (string & {});
+export type TSize = keyof typeof Size | (string & Record<never, never>);
 
 export interface ISharedOwnProps {
   /**
@@ -65,7 +65,7 @@ export interface ISharedOwnProps {
   /** Control underline behavior */
   isUnderlined?: boolean;
   /** The element type to render as */
-  as?: LinkAs | (string & {});
+  as?: LinkAs | (string & Record<never, never>);
 }
 
 // Props for renderIcon helper function

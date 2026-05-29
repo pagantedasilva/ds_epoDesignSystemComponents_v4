@@ -23,7 +23,7 @@ declare const Size: {
   large: 'large';
 };
 
-export type TSize = keyof typeof Size | (string & {});
+export type TSize = keyof typeof Size | (string & Record<never, never>);
 
 declare const TBoderStyle: {
   solid: 'solid';
@@ -78,14 +78,14 @@ export interface IBadgeProps extends React.ComponentPropsWithRef<'span'> {
    */
   tooltipPlacement?: TETHER_PLACEMENT[keyof TETHER_PLACEMENT];
   borderStyle?: keyof typeof TBoderStyle;
-  borderColor?: colourPalette | (string & {});
+  borderColor?: colourPalette | (string & Record<never, never>);
   borderWidth?: string;
   borderRadius?: keyof typeof TBorderRadius;
-  backgroundColor?: colourPalette | (string & {});
-  textColor?: colourPalette | (string & {});
+  backgroundColor?: colourPalette | (string & Record<never, never>);
+  textColor?: colourPalette | (string & Record<never, never>);
   fontSize?: keyof typeof TFontSize;
   fontWeight?: keyof typeof TFontWeight;
-  disabledBackgroundColor?: colourPalette | (string & {});
-  disabledBorderColor?: colourPalette | (string & {});
-  disabledTextColor?: colourPalette | (string & {});
+  disabledBackgroundColor?: colourPalette | (string & Record<never, never>);
+  disabledBorderColor?: colourPalette | (string & Record<never, never>);
+  disabledTextColor?: colourPalette | (string & Record<never, never>);
 }

@@ -26,7 +26,7 @@ export type SvgIconProps = {
    * The fontSize applied to the icon. Defaults to 24px, but can be configure to inherit font size.
    * @default 'medium'
    */
-  fontSize: 'x-small' | 'small' | 'medium' | 'large' | 'x-large' | (string & {});
+  fontSize: 'x-small' | 'small' | 'medium' | 'large' | 'x-large' | (string & Record<never, never>);
   /**
    * Applies a color attribute to the SVG element.
    */

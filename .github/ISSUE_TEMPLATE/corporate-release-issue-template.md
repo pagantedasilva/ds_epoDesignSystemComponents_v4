@@ -17,28 +17,31 @@ assignees: ayakymova-external, mfedchuck-external, nmirchev-external
 
 ## Checklist
 
-| Phase            | #   | Task                                                                                           | Owner  | Ref                                                                                    | Status |
-| ---------------- | --- | ---------------------------------------------------------------------------------------------- | ------ | -------------------------------------------------------------------------------------- | ------ |
-| **Pre-release**  | 1   | Tested and approved All PRs, changesets include PR link, mentioned correct packages and semver | TL     | [loop][loop]                                                                           | ⬜     |
-|                  | 2   | Created a Release branch from `develop`                                                        | RM     | [branches](https://git.epo.org/design-system/ds_epoDesignSystemComponents_v4/branches) | ⬜     |
-|                  | 3   | Redirected all PRs to use the Release branch as the base and merged them[^1]                   | RM     |                                                                                        | ⬜     |
-|                  | 4   | Passed GH Action build in the Release branch                                                   | QA     | [action][pipeline-action]                                                              | ⬜     |
-|                  | 5   | Created Canary from the Release branch and smoke-tested in the testing app                     | QA     | [action][canary-action], [docs][canary-docs], [testing-app][testing-app]               | ⬜     |
-|                  | 6   | Approved readiness checklist                                                                   | RM, QA |                                                                                        | ⬜     |
-| **Publish**      | 7   | Executed GH Action **Create Changeset Release**                                                | RM     | [action][changeset-action], [docs][changeset-release]                                  | ⬜     |
-|                  | 8   | Updated changelog per standard                                                                 | TW     |                                                                                        | ⬜     |
-|                  | 9   | Approved and merged **Version Packages** PR to the Release branch                              | TL     |                                                                                        | ⬜     |
-|                  | 10  | Executed GH Action **Publish Package**                                                         | RM     | [action][publish-action], [docs][publish-docs]                                         | ⬜     |
-|                  | 11  | Verified artifact in GAR                                                                       | RM     | [GAR][gar-link]                                                                        | ⬜     |
-|                  | 12  | Created Git tag `@epo/epods-react-components-corporate@4.[Y.Z]`                                | RM     | [tag list][tags]                                                                       | ⬜     |
-|                  | 13  | Merged the Release branch to `develop`                                                         | RM     |                                                                                        | ⬜     |
-| **Post-release** | 14  | Deployed corporate Storybook **twice** (major and minor) to staging                            | RM     | [action][sb-action], [docs][sb-docs]                                                   | ⬜     |
-|                  | 15  | Validated visual integrity on staging (corporate Storybook and website[^2])                    | QA     | [website][website-staging], [storybook][sb-staging]                                    | ⬜     |
-|                  | 16  | Deployed Storybook **twice** (major and minor) to production                                   | RM     | [action][sb-action]                                                                    | ⬜     |
-|                  | 17  | Validated visual integrity on production (Storybook and website[^2])                           | QA     | [website][website-prod], [website-internal][website-prod-legacy], [storybook][sb-prod] | ⬜     |
-|                  | 18  | Published release notes, updated related pages                                                 | TW     | [website][website-prod], other channels                                                | ⬜     |
+| Task                                                                                          | Status |  Owner   |                                          Ref                                           |
+| :-------------------------------------------------------------------------------------------- | :----: | :------: | :------------------------------------------------------------------------------------: |
+| 1. Created a Release branch from `develop`                                                    |   ⬜   | TL or RM | [branches](https://git.epo.org/design-system/ds_epoDesignSystemComponents_v4/branches) |
+| 2. Tested and approved PRs, changesets include PR link, mentioned correct packages and semver |   ⬜   |    TL    |                                      [loop][loop]                                      |
+| 3. Redirected PRs to use the Release branch as the base and merged them[^1]                   |   ⬜   | RM or TL |                                                                                        |
+| 4. Passed GH Action build in the Release branch                                               |   ⬜   |    QA    |                               [action][pipeline-action]                                |
+| 5. Created Canary from the Release branch and smoke-tested in the testing app                 |   ⬜   |    QA    |        [action][canary-action], [docs][canary-docs], [testing-app][testing-app]        |
+| 6. Approved readiness checklist                                                               |   ⬜   |  RM, QA  |                                                                                        |
+| 7. Executed GH Action **Create Changeset Release**                                            |   ⬜   |    RM    |                 [action][changeset-action], [docs][changeset-release]                  |
+| 8. Updated changelog per standard                                                             |   ⬜   |    TW    |                                                                                        |
+| 9. Approved and merged **Version Packages** PR to the Release branch                          |   ⬜   |    TL    |                                                                                        |
+| 10. Executed GH Action **Publish Package**                                                    |   ⬜   |    RM    |                     [action][publish-action], [docs][publish-docs]                     |
+| 11. Verified artifact in GAR                                                                  |   ⬜   |    RM    |                                    [GAR][gar-link]                                     |
+| 12. Created Git tag `@epo/epods-react-components-corporate@4.[Y.Z]`                           |   ⬜   |    RM    |                                    [tag list][tags]                                    |
+| 13. Updated feed.json for the package                                                         |   ⬜   |    RM    |                                 [action][feed-action]                                  |
+| 14. Merged the Release branch to `develop`                                                    |   ⬜   |    RM    |                                                                                        |
+| 15. Deployed corporate Storybook **twice** (major and minor) to staging                       |   ⬜   |    RM    |                          [action][sb-action], [docs][sb-docs]                          |
+| 16. Validated visual integrity on staging (corporate Storybook and website[^2])               |   ⬜   |    QA    |                  [website][website-staging], [storybook][sb-staging]                   |
+| 17. Deployed corporate Storybook **twice** (major and minor) to production                    |   ⬜   |    RM    |                                  [action][sb-action]                                   |
+| 18. Validated visual integrity on production (corporate Storybook and website[^2])            |   ⬜   |    QA    | [website][website-prod], [website-internal][website-prod-legacy], [storybook][sb-prod] |
+| 19. Published release notes, updated related pages                                            |   ⬜   |    TW    |                        [website][website-prod], other channels                         |
 
-**Status Legend**: ⬜ Not Started | 🟡 In Progress | ✅ Complete | ❌ Blocked
+**Status legend**: ⬜ Not Started | 🟡 In Progress | ✅ Complete | ❌ Blocked
+
+**Phase legend**: Pre-release (# 1–6) | Publish (# 7–12) | Post-release (# 13–19)
 
 > **RM** = Release Manager | **QA** = QA | **TW** = Technical Writer | **TL** = Tech Lead
 
@@ -50,8 +53,8 @@ assignees: ayakymova-external, mfedchuck-external, nmirchev-external
 
 - Release PR: [link]
 - Version Packages PR: [link]
-- Storybook with minor version (for regression testing) on staging: [link]() <!-- (https://designsystem.apps-staging.epo.org/storybook/corporate/4.<Y>/) -->
-- Storybook with minor version on production: [link]() <!-- https://designsystem.apps.epo.org/storybook/corporate/4.<Y>/ -->
+- Storybook with minor version (for regression testing) on staging: [link] <!-- (https://designsystem.apps-staging.epo.org/storybook/corporate/4.<Y>/) -->
+- Storybook with minor version on production: [link] <!-- https://designsystem.apps.epo.org/storybook/corporate/4.<Y>/ -->
 
 <!-- Reference links (update these once) -->
 
@@ -74,6 +77,7 @@ assignees: ayakymova-external, mfedchuck-external, nmirchev-external
 [website-staging]: https://designsystem.apps-staging.epo.org/corporate-components/
 [website-prod]: https://designsystem.apps.epo.org/corporate-components/
 [website-prod-legacy]: https://designsystem.internal.epo.org/corporate-components/
+[feed-action]: https://git.epo.org/design-system/ds_epoDesignSystemComponents_v4/actions/workflows/version-feed.yaml
 
 ## Additional notes
 

@@ -34,7 +34,7 @@ declare const Size: {
   mini: 'mini';
 };
 
-export type TSize = keyof typeof Size | (string & {});
+export type TSize = keyof typeof Size | (string & Record<never, never>);
 
 export declare const TetherPlacement: {
   auto: 'auto';

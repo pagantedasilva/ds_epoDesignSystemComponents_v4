@@ -19,7 +19,7 @@ export declare const Size: {
 /**
  * It can be a generic string, since as a requirement we must be able to set the font size (e.g. 20px)
  */
-export type TSize = keyof typeof Size | (string & {});
+export type TSize = keyof typeof Size | (string & Record<never, never>);
 
 export declare const TTextDisplayMode: {
   readonly truncated: 'truncated';
@@ -46,7 +46,7 @@ export interface ISharedOwnProps {
   /**
    * Sizes of the checkbox
    */
-  checkboxSize?: 'large' | 'default' | 'compact' | 'mini' | (string & {});
+  checkboxSize?: 'large' | 'default' | 'compact' | 'mini' | (string & Record<never, never>);
   /**
    * Controls how the text is displayed: either truncated or wrapped into multiple lines
    */

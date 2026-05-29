@@ -60,7 +60,7 @@ declare const Size: {
   mini: 'mini';
 };
 
-type TSize = keyof typeof Size | (string & {});
+type TSize = keyof typeof Size | (string & Record<never, never>);
 
 /**
  * ---------------------------------

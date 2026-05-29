@@ -37,7 +37,7 @@ export declare const SIZE: {
   mini: 'mini';
 };
 
-export type TSize = keyof typeof SIZE | (string & {});
+export type TSize = keyof typeof SIZE | (string & Record<never, never>);
 
 type HeaderProps = Omit<React.HTMLAttributes<HTMLDivElement>, 'style'> & {
   $style?: StyleObject;

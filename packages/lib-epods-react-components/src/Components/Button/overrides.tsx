@@ -81,7 +81,7 @@ export const overrides = (props: IDummyProps, newProps: any, childrenText: any, 
           width: 'var(--epods--font-size-p)',
           height: 'var(--epods--font-size-p)',
           backgroundColor: 'transparent',
-          ...borderColor(borderColorMap[props.theme!] ?? 'inherit'),
+          ...borderColor(borderColorMap[props.theme ?? 'inherit'] ?? 'inherit'),
           borderTopColor: 'transparent',
         };
       },
