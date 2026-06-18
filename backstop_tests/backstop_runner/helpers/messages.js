@@ -4,6 +4,8 @@ const errors = {
     `❌ Component "${component}" is not in the COMPONENT_LIST.\nAvailable components: ${available.join(', ')}`,
   THEME_NOT_SUPPORTED: (theme, available) =>
     `❌ Theme "${theme}" is not supported.\nAvailable themes: ${available.join(' OR ')}`,
+  SCOPE_NOT_SUPPORTED: (scope, available) =>
+    `❌ Scope "${scope}" is not supported.\nAvailable scopes: ${available.join(' OR ')}`,
   BACKSTOP_ERROR: (error) => `❌ Error during running backstop tests: ${error}`,
 };
 
@@ -18,11 +20,12 @@ const success = {
 };
 
 const logs = {
-  RUNNING_TESTS: (components, theme) => `Running visual tests for components [${components}], theme: ${theme}`,
-  GENERATING_REFERENCE: (components, theme) =>
-    `Generating reference images for components [${components}], theme: ${theme}`,
-  RUNNING_APPROVE: (components, theme) =>
-    `Running tests before approve for components [${components}], theme: ${theme}`,
+  RUNNING_TESTS: (components, theme, scope) =>
+    `Running visual tests for components [${components}], theme: ${theme}, scope: ${scope}`,
+  GENERATING_REFERENCE: (components, theme, scope) =>
+    `Generating reference images for components [${components}], theme: ${theme}, scope: ${scope}`,
+  RUNNING_APPROVE: (components, theme, scope) =>
+    `Running tests before approve for components [${components}], theme: ${theme}, scope: ${scope}`,
   APPROVING_FAILED_TESTS: 'Approving failed tests...',
 };
 

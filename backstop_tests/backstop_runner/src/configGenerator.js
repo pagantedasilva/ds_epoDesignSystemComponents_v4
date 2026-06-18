@@ -1,4 +1,4 @@
-const { COMPONENT_LIST, VIEW_PORTS, ALL_ID, THEME_LIST } = require('../../constants');
+const { COMPONENT_LIST, VIEW_PORTS, ALL_ID, THEME_LIST, CORPORATE_BITMAP_REFERENCE_PATH } = require('../../constants');
 const generateComponentScenarios = require('./scenariosGenerator');
 
 /**
@@ -23,15 +23,24 @@ function getReportPaths(themePath, componentPath) {
  * @param {string|null} theme
  * @returns {object} Backstop configuration
  */
-function generateBackstopConfig(normalizedSelectedComponents, theme = null) {
+function generateBackstopConfig({ components: normalizedSelectedComponents, theme = null, scope = 'neutral' }) {
   const componentPath =
-    normalizedSelectedComponents.length < COMPONENT_LIST.length
+    normalizedSelectedComponents.length < COMPONENT_LIST[scope]?.length
       ? `${normalizedSelectedComponents.join('_')}/`
       : 'allComponents/';
-  const themePath = theme ? `${theme}_theme/` : 'allThemeTests/';
+  const isCorporateScope = scope === 'corporate';
+  let themePath = 'allThemeTests/';
+  let testedThemes = THEME_LIST;
+  if (isCorporateScope) {
+    themePath = `corporate_theme/`;
+    testedThemes = ['light']; // corporate theme is always light for now
+  } else if (theme) {
+    themePath = `${theme}_theme/`;
+    testedThemes = [theme];
+  }
 
-  const allScenarios = (theme ? [theme] : THEME_LIST).flatMap((currentTheme) => {
-    return generateComponentScenarios(normalizedSelectedComponents, currentTheme);
+  const allScenarios = testedThemes.flatMap((currentTheme) => {
+    return generateComponentScenarios({ components: normalizedSelectedComponents, theme: currentTheme, scope });
   });
 
   return {
@@ -41,13 +50,16 @@ function generateBackstopConfig(normalizedSelectedComponents, theme = null) {
     onReadyScript: 'puppet/onReady.js',
     scenarios: allScenarios,
     paths: {
-      bitmaps_reference: `backstop_data/new_bitmaps_reference_all`,
+      bitmaps_reference: isCorporateScope ? CORPORATE_BITMAP_REFERENCE_PATH : `backstop_data/new_bitmaps_reference_all`,
       engine_scripts: 'backstop_data/engine_scripts',
       ...getReportPaths(themePath, componentPath),
     },
     report: ['browser'],
     engine: 'puppeteer',
-    engineOptions: { executablePath: '/usr/bin/chromium-browser', args: ['--no-sandbox'] }, // '/usr/bin/google-chrome'
+    engineOptions: {
+      executablePath: '/usr/bin/chromium-browser',
+      args: ['--no-sandbox'],
+    }, // '/usr/bin/google-chrome'
     asyncCaptureLimit: 10,
     asyncCompareLimit: 100,
     debug: true,

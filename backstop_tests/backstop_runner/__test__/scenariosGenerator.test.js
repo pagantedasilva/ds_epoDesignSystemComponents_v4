@@ -1,6 +1,7 @@
 jest.mock('../../constants', () => ({
-  COMPONENT_LIST: ['Button', 'Avatar'],
+  COMPONENT_LIST: { neutral: ['Button', 'Avatar'], corporate: ['Button'] },
   THEME_LIST: ['light', 'dark'],
+  CORPORATE_SCENARIOS_DIR: 'corporate_theme',
 }));
 
 jest.mock('../helpers/validators', () => ({
@@ -24,8 +25,19 @@ jest.mock('../../light_theme/backstopAvatar', () => ({
   scenarios: [{ label: 'state-default', url: '/components/avatar/default' }],
 }));
 
+jest.mock(
+  '../../corporate_theme/backstopButton',
+  () => ({
+    id: 'Button_',
+    onReadyScript: 'scripts/corporate-theme-ready.js',
+    scenarios: [{ label: 'state-default', url: '/components/button/corporate' }],
+  }),
+  { virtual: true }
+);
+
 const generateComponentScenarios = require('../src/scenariosGenerator');
-const { COMPONENT_LIST, THEME_LIST } = require('../../constants');
+const { validateTheme } = require('../helpers/validators');
+const { COMPONENT_LIST } = require('../../constants');
 
 const scenarioMap = {
   light_button: {
@@ -37,6 +49,11 @@ const scenarioMap = {
     onReadyScript: 'scripts/dark-theme-ready.js',
     label: 'Button_state-default',
     url: '/components/button/dark',
+  },
+  corporate_button: {
+    onReadyScript: 'scripts/corporate-theme-ready.js',
+    label: 'Button_state-default',
+    url: '/components/button/corporate',
   },
   light_avatar: {
     onReadyScript: undefined,
@@ -51,10 +68,10 @@ describe('scenarioListSetup', () => {
   });
 
   test('should generate scenarios for all components with default (light) theme', () => {
-    const allComponents = COMPONENT_LIST.map((c) => c.toLowerCase());
+    const allComponents = COMPONENT_LIST.neutral.map((c) => c.toLowerCase());
     const expectedScenarios = [scenarioMap.light_button, scenarioMap.light_avatar];
 
-    const scenarios = generateComponentScenarios(allComponents, 'light');
+    const scenarios = generateComponentScenarios({ components: allComponents, theme: 'light' });
 
     expect(scenarios).toHaveLength(2);
     expect(scenarios).toEqual(expectedScenarios);
@@ -67,17 +84,24 @@ describe('scenarioListSetup', () => {
     const theme = 'dark';
     const expectedScenario = scenarioMap.dark_button;
 
-    const scenarios = generateComponentScenarios(componentList, theme);
+    const scenarios = generateComponentScenarios({ components: componentList, theme: theme });
 
     expect(scenarios).toHaveLength(1);
     expect(scenarios).toEqual([expectedScenario]);
+  });
+
+  test('should generate scenarios from corporate directory for corporate scope', () => {
+    const scenarios = generateComponentScenarios({ components: ['button'], scope: 'corporate' });
+
+    expect(scenarios).toEqual([scenarioMap.corporate_button]);
+    expect(validateTheme).not.toHaveBeenCalled();
   });
 
   test('should return an empty array and log an error for a non-existent component', () => {
     const invalidComponentList = ['non-existent-component'];
     const consoleErrorSpy = jest.spyOn(console, 'error').mockImplementation(() => {});
 
-    const scenarios = generateComponentScenarios(invalidComponentList, 'light');
+    const scenarios = generateComponentScenarios({ components: invalidComponentList, theme: 'light' });
 
     expect(scenarios).toEqual([]);
     expect(consoleErrorSpy).toHaveBeenCalledWith("Component 'non-existent-component' not found.");

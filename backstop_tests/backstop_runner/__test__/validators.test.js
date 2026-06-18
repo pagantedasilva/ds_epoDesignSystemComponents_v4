@@ -1,6 +1,7 @@
-const { validateComponents, validateTheme } = require('../helpers/validators');
+const { validateComponents, validateTheme, validateScope } = require('../helpers/validators');
 const themeList = ['light', 'dark'];
 const componentList = ['Avatar', 'Badge', 'Button'];
+const scopeList = ['neutral', 'corporate'];
 
 describe('validators', () => {
   let originalExit;
@@ -45,6 +46,25 @@ describe('validators', () => {
   test('should not call process.exit() for a supported theme', () => {
     const validTheme = 'light';
     validateTheme(validTheme, themeList);
+    expect(process.exit).not.toHaveBeenCalled();
+  });
+
+  test('should skip validation when theme is not provided', () => {
+    validateTheme(undefined, themeList);
+    expect(process.exit).not.toHaveBeenCalled();
+  });
+
+  test('should call process.exit(1) for an unsupported scope', () => {
+    const invalidScope = 'legacy';
+    validateScope(invalidScope, scopeList);
+    expect(process.exit).toHaveBeenCalledWith(1);
+    expect(console.error).toHaveBeenCalledWith(
+      `❌ Scope "${invalidScope}" is not supported.\nAvailable scopes: neutral OR corporate`
+    );
+  });
+
+  test('should not call process.exit() for a supported scope', () => {
+    validateScope('corporate', scopeList);
     expect(process.exit).not.toHaveBeenCalled();
   });
 });

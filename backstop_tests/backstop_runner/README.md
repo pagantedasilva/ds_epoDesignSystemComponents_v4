@@ -14,15 +14,16 @@ It supports:
 
 ### CLI Options
 
-|    Argument    |            Type            | Default value  |                          Description                           |
-| :------------: | :------------------------: | :------------: | :------------------------------------------------------------: |
-| `--components` |          `string`          | all components | Comma-separated list of components to test (case-insensitive). |
-|   `--theme`    |          `string`          |   all themes   |                  to test (light, dark, etc.).                  |
-|   `--filter`   |          `string`          |      none      |              BackstopJS scenario filter (regex).               |
-|     `--t`      |         `boolean`          |     `true`     |               action to perform: test (default),               |
-|     `--r`      |         `boolean`          |    `false`     |                 action to perform: reference.                  |
-|     `--a`      |         `boolean`          |    `false`     |                  action to perform: approve.                   |
-|   `--action`   | `test\|reference\|approve` |     `test`     |          Action to perform: test, reference, approve.          |
+|    Argument    |            Type            | Default value  |                           Description                           |
+| :------------: | :------------------------: | :------------: | :-------------------------------------------------------------: |
+| `--components` |          `string`          | all components | Comma-separated list of components to test (case-insensitive).  |
+|   `--scope`    |    `neutral\|corporate`    |   `neutral`    |  Select component scope: neutral (`light/dark`) or corporate.   |
+|   `--theme`    |          `string`          |   all themes   | to test (light, dark, etc.). For corporate: `light` by default. |
+|   `--filter`   |          `string`          |      none      |               BackstopJS scenario filter (regex).               |
+|     `--t`      |         `boolean`          |     `true`     |               action to perform: test (default),                |
+|     `--r`      |         `boolean`          |    `false`     |                  action to perform: reference.                  |
+|     `--a`      |         `boolean`          |    `false`     |                   action to perform: approve.                   |
+|   `--action`   | `test\|reference\|approve` |     `test`     |          Action to perform: test, reference, approve.           |
 
 Action → Backstop command mapping
 
@@ -38,9 +39,10 @@ CLI Action BackstopJS Command Description
 
 ```
 backstop_data/
-  ├── new_bitmaps_reference_all/ # Reference images
-  ├── results/                   # Test results & reports
-  ├── engine_scripts/            # BackstopJS scripts
+  ├── new_bitmaps_reference_all/    # Reference images
+  ├── corporate_bitmap_references/  # Corporate reference images
+  ├── results/                      # Test results & reports
+  ├── engine_scripts/               # BackstopJS scripts
 
 backstop_tests/
   ├── backstop_runner/
@@ -58,6 +60,7 @@ backstop_tests/
   │
   ├── light_theme/                  # configuration/scenarios for components (light_theme)
   ├── dark_theme/                   # configuration/scenarios for components (dark_theme)
+  ├── corporate_theme/              # configuration/scenarios for corporate components (light_theme)
   └── constants.js                  # Component, viewport, theme lists
 ```
 
@@ -74,9 +77,14 @@ PREQUESITS:
 RUN:
 
 - run
-  - prod built storybook `pnpm run lib-react-ui:build-storybook` and `npm run server`
+  - prod built storybook `pnpm run lib-react-ui:build-storybook` and `npm run server` (for Neutral)
+  - prod built storybook `pnpm run lib-react-ui-corporate:build-storybook` and `npm run corporate-server` (for Corporate)
     OR
-  - dev built `pnpm run lib-react-ui:storybook` (Don't forget to uncomment server in `constants.js`)
+  - dev built `pnpm run lib-react-ui:storybook` (for Neutral)
+  - dev built `pnpm run lib-react-ui-corporate:storybook` (for Corporate)
+
+> [!IMPORTANT]
+> There are two different server URL constants for Neutral and Corporate storybooks in `constants.js`. Choose one from the options for each Storybook (the URLs for locally built Storybook are enabled by default).
 
 ```js
 // run all tests for both themes
@@ -84,6 +92,9 @@ npm run backstop:test
 
 // run all tests for light theme
 npm run backstop:test -- --theme=light
+
+// run all corporate component tests
+npm run backstop:test -- --scope=corporate
 
 // run tests for the Button component for light theme
 npm run backstop:test -- --components=button --theme=light
@@ -94,12 +105,17 @@ npm run backstop:test -- --components=button,Badge --theme=light
 // run test(s) with label includes "clicking on name" for the Button component light theme
 npm run backstop:test -- --components=button --theme=light --filter="clicking on name"
 
+// run tests for corporate Button component
+npm run backstop:test -- --scope=corporate --components=button
+
 // run and approve test(s) with label includes "clicking on name" for the Button component light theme
 npm run backstop:test -- --components=button --theme=light --filter="clicking on name" --a
 
 // run and create reference(s) for scenario(s) with label includes "clicking on name" for the Button component light theme
 npm run backstop:test -- --components=button --theme=light --filter="clicking on name" --r
 
+// generate corporate references for selected component scenario labels
+npm run backstop:test -- --scope=corporate --components=button --filter="clicking on name" --r
 ```
 
 ---

@@ -23,6 +23,9 @@ function validateComponents(selectedComponents, componentList) {
  * @returns {string} normalized theme
  */
 function validateTheme(theme, themeList) {
+  if (!theme) {
+    return;
+  }
   const normalizedTheme = theme.toLowerCase();
   if (!themeList.includes(normalizedTheme)) {
     console.error(errors.THEME_NOT_SUPPORTED(theme, themeList));
@@ -30,7 +33,21 @@ function validateTheme(theme, themeList) {
   }
 }
 
+/**
+ * Scope validation
+ * @param {string} scope - selected scope
+ * @param {string[]} scopeList - available scopes
+ */
+function validateScope(scope, scopeList) {
+  const normalizedScope = scope.toLowerCase();
+  if (!scopeList.includes(normalizedScope)) {
+    console.error(errors.SCOPE_NOT_SUPPORTED(scope, scopeList));
+    process.exit(1);
+  }
+}
+
 module.exports = {
   validateComponents,
   validateTheme,
+  validateScope,
 };

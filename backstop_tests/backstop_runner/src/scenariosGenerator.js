@@ -1,4 +1,4 @@
-const { THEME_LIST, COMPONENT_LIST } = require('../../constants');
+const { THEME_LIST, COMPONENT_LIST, CORPORATE_SCENARIOS_DIR } = require('../../constants');
 const { validateTheme } = require('../helpers/validators');
 
 /**
@@ -23,15 +23,21 @@ function modifyComponentScenarios(componentTestSet) {
  * @param {string} theme
  * @returns {object[]} scenarios array
  */
-function generateComponentScenarios(normalizedSelectedComponents, theme = 'light') {
-  validateTheme(theme, THEME_LIST);
+function generateComponentScenarios({ components: normalizedSelectedComponents, theme = 'light', scope = 'neutral' }) {
+  if (scope !== 'corporate') {
+    validateTheme(theme, THEME_LIST);
+  }
   return normalizedSelectedComponents.flatMap((cmp) => {
-    const component = COMPONENT_LIST.find((c) => c.toLowerCase() === cmp);
+    const component = COMPONENT_LIST[scope]?.find((c) => c.toLowerCase() === cmp);
     if (!component) {
       console.error(`Component '${cmp}' not found.`);
       return [];
     }
-    const componentTestSet = require(`../../${theme}_theme/backstop${component}`);
+    const scenariosPath =
+      scope === 'corporate'
+        ? `../../${CORPORATE_SCENARIOS_DIR}/backstop${component}`
+        : `../../${theme}_theme/backstop${component}`;
+    const componentTestSet = require(scenariosPath);
     return modifyComponentScenarios(componentTestSet);
   });
 }

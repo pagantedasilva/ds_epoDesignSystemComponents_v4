@@ -13,7 +13,22 @@ module.exports = {
     'plugin:jest-formatting/recommended',
     'plugin:prettier/recommended',
     'plugin:storybook/recommended',
+    'plugin:sonarjs/recommended-legacy',
   ],
+  settings: {
+    'import/parsers': {
+      '@typescript-eslint/parser': ['.ts', '.tsx'],
+    },
+    'import/resolver': {
+      typescript: {
+        project: ['tsconfig.json', 'packages/*/tsconfig.json'],
+        noWarnOnMultipleProjects: true,
+      },
+      node: {
+        extensions: ['.ts', '.tsx'],
+      },
+    },
+  },
   ignorePatterns: [
     '**/coverage',
     '**/lib',
@@ -49,6 +64,33 @@ module.exports = {
     // 'react-hooks/rules-of-hooks': 'error',
     // 'react-hooks/exhaustive-deps': 'warn',
     'unused-imports/no-unused-imports': 'error',
+
+    // Likely bugs
+    'sonarjs/no-all-duplicated-branches': 'error',
+    'sonarjs/no-element-overwrite': 'error',
+    'sonarjs/no-empty-collection': 'error',
+    'sonarjs/no-extra-arguments': 'error',
+    'sonarjs/no-identical-conditions': 'error',
+    'sonarjs/no-identical-expressions': 'error',
+    'sonarjs/no-ignored-return': 'error',
+    'sonarjs/no-use-of-empty-return-value': 'error',
+    'sonarjs/non-existent-operator': 'error',
+
+    // High-severity code smells
+    'sonarjs/no-identical-functions': 'error',
+    'sonarjs/no-redundant-boolean': 'error',
+    'sonarjs/no-redundant-jump': 'error',
+    'sonarjs/no-same-line-conditional': 'error',
+    'sonarjs/no-unused-collection': 'error',
+    'sonarjs/no-collapsible-if': 'error',
+    'sonarjs/no-collection-size-mischeck': 'error',
+    'sonarjs/no-gratuitous-expressions': 'error',
+
+    'sonarjs/no-duplicate-string': 'error',
+    'sonarjs/no-nested-switch': 'error',
+    'sonarjs/prefer-immediate-return': 'error',
+    'sonarjs/prefer-object-literal': 'error',
+    'import/no-cycle': ['warn', { ignoreExternal: true }],
   },
   plugins: [
     'react',
@@ -58,6 +100,8 @@ module.exports = {
     'jest',
     'jest-formatting',
     'unused-imports',
+    'sonarjs',
+    'import',
     'prettier', // Leave this as the last plugin!
   ],
 };
