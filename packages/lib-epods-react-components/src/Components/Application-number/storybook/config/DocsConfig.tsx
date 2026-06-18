@@ -51,6 +51,24 @@ export const examplesJson = [
           { label: 'v3.0', theme: 'positive' },
         ],
       },
+      {
+        title: 'Custom phase variants',
+        storyId: 'epo-applicationnumber-themeandlayout-customphase--custom-phase-variants',
+        cols: 'col-md-12 col-lg-12',
+        tags: [
+          { label: 'CustomPhase', theme: 'info' },
+          { label: 'v4.0', theme: 'positive' },
+        ],
+      },
+      {
+        title: 'Custom phase with dossier',
+        storyId: 'epo-applicationnumber-themeandlayout-customphase--custom-phase-with-dossier',
+        cols: 'col-md-12 col-lg-12',
+        tags: [
+          { label: 'CustomPhase', theme: 'info' },
+          { label: 'v4.0', theme: 'positive' },
+        ],
+      },
     ],
   },
   {

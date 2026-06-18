@@ -21,6 +21,7 @@ describe('Tabs-motion component', () => {
   );
 
   afterEach(cleanup);
+
   expect.extend(toHaveNoViolations);
 
   test('has no a11y errors', async () => {
@@ -34,7 +35,8 @@ describe('Tabs-motion component', () => {
     expect(getByTestId('epo-tabs')).toMatchSnapshot();
   });
 
-  xtest('while the user navigates through tabs and checks active tab', () => {
+  // eslint-disable-next-line jest/no-disabled-tests
+  test.skip('while the user navigates through tabs and checks active tab', () => {
     const TabsWithTheme = wrappedWithTheme(
       <Tabs data-testid="epo-tabs-navigate">
         <Tab title="First">Content 1</Tab>
@@ -157,7 +159,7 @@ test('is rendered without last arrow', () => {
   expect(container.querySelector('.icon-navigate_next')).toBeNull();
 });
 
-describe('Tabs-motion component', () => {
+describe('Tabs component', () => {
   const type = TYPE;
   const size = SIZE;
 
@@ -184,7 +186,7 @@ describe('Custom tab overrides', () => {
       'white'
     );
 
-    expect(custTab).not.toEqual(null);
+    expect(custTab).not.toBeNull();
   });
 
   test('item.content defined', () => {
@@ -198,21 +200,7 @@ describe('Custom tab overrides', () => {
       'white'
     );
 
-    expect(custTab).not.toEqual(null);
-  });
-
-  test('item.content defined', () => {
-    const custTab = customTabOverrides(
-      {
-        value: '',
-        title: undefined,
-        content: 'example',
-      },
-      'default',
-      'white'
-    );
-
-    expect(custTab).not.toEqual(null);
+    expect(custTab).not.toBeNull();
   });
 
   test('item.size defined', () => {
@@ -226,7 +214,7 @@ describe('Custom tab overrides', () => {
       'white'
     );
 
-    expect(custTab).not.toEqual(null);
+    expect(custTab).not.toBeNull();
   });
 
   test('call style and component', () => {
@@ -240,7 +228,7 @@ describe('Custom tab overrides', () => {
       'white'
     );
 
-    expect(custTab).not.toEqual(null);
+    expect(custTab).not.toBeNull();
     expect(custTab.TabPanel.component?.()).toBeNull();
   });
 });
@@ -500,7 +488,8 @@ describe('View file - mouse events on arrows', () => {
     </View>
   );
 
-  xtest('mouse enter, mouse out and click on items', () => {
+  // eslint-disable-next-line jest/no-disabled-tests
+  test.skip('mouse enter, mouse out and click on items', () => {
     const { container } = render(<TabsWithTheme />);
 
     const buttonLeft = container.querySelector("button[aria-label='Scroll left']");
@@ -544,25 +533,7 @@ describe('View file - mouse events on arrows', () => {
     screen.getByText('test 2', { selector: "button[data-baseweb='tab']:nth-child(2)" });
   });
 
-  test('mouseEnter on right arrow', () => {
-    const { container } = render(<TabsWithTheme />);
-
-    const buttonLeft = container.querySelector("button[aria-label='Scroll left']");
-    const buttonRight = container.querySelector("button[aria-label='Scroll right']");
-
-    expect(buttonLeft).toBeNull();
-    expect(buttonRight).toBeInTheDocument();
-
-    if (buttonRight) {
-      fireEvent.mouseEnter(buttonRight);
-    }
-
-    expect(container.querySelector("div[data-epo*='tabs']")).toBeInTheDocument();
-    screen.getByText('test 1', { selector: "button[data-baseweb='tab']:nth-child(1)" });
-    screen.getByText('test 2', { selector: "button[data-baseweb='tab']:nth-child(2)" });
-  });
-
-  test('mouseLeave on right arrow', () => {
+  test('click on right arrow: mouseLeave on right arrow', () => {
     const { container } = render(<TabsWithTheme />);
 
     const buttonLeft = container.querySelector("button[aria-label='Scroll left']");
@@ -682,6 +653,7 @@ describe('View file - mouse events on arrows', () => {
 
     if (buttonRight) {
       fireEvent.click(buttonRight);
+      // eslint-disable-next-line jest/no-conditional-expect
       expect(
         container.querySelector('button[data-baseweb="tab"]:nth-child(2)[aria-selected="true"]')
       ).toBeInTheDocument();
@@ -695,6 +667,7 @@ describe('View file - mouse events on arrows', () => {
   });
 });
 
+// eslint-disable-next-line jest/no-identical-title
 describe('View file - mouse events on arrows', () => {
   const TabsWithTheme = wrappedWithTheme(
     <View arrows={true}>
@@ -761,7 +734,7 @@ describe('View file - mouse events on arrows', () => {
   });
 });
 
-describe('View file - mouse events on arrows - 1 item only ', () => {
+describe('View file - mouse events on arrows - 1 item only', () => {
   const items = [
     {
       content: 'test',
@@ -806,7 +779,7 @@ describe('View file - mouse events on arrows - 1 item only ', () => {
   });
 });
 
-describe('View file - with overrides ', () => {
+describe('View file - with overrides', () => {
   const items = [
     {
       content: 'test',
@@ -852,5 +825,244 @@ describe('View file - with overrides ', () => {
 
     expect(container.querySelector("div[data-epo*='tabs']")).toBeInTheDocument();
     screen.getByText('test 1', { selector: "button[data-baseweb='tab']:nth-child(1)" });
+  });
+});
+
+describe('Tabs __internal props', () => {
+  const items = [
+    { value: '1', title: 'test 1', content: 'Content 1', allowed: true, size: 'compact' },
+    { value: '2', title: 'test 2', content: 'Content 2', allowed: true, size: 'compact' },
+    { value: '3', title: 'test 3', content: 'Content 3', allowed: true, size: 'compact' },
+    { value: '4', title: 'test 4', content: 'Content 4', allowed: true, size: 'compact' },
+    { value: '5', title: 'test 5', content: 'Content 5', allowed: true, size: 'compact' },
+    { value: '6', title: 'test 6', content: 'Content 6', allowed: true, size: 'compact' },
+    { value: '7', title: 'test 7', content: 'Content 7', allowed: true, size: 'compact' },
+    { value: '8', title: 'test 8', content: 'Content 8', allowed: true, size: 'compact' },
+    { value: '9', title: 'test 9', content: 'Content 9', allowed: true, size: 'compact' },
+    { value: '10', title: 'test 10', content: 'Content 10', allowed: true, size: 'compact' },
+    { value: '11', title: 'test 11', content: 'Content 11', allowed: true, size: 'compact' },
+    { value: '12', title: 'test 12', content: 'Content 12', allowed: true, size: 'compact' },
+    { value: '13', title: 'test 13', content: 'Content 13', allowed: true, size: 'compact' },
+  ];
+
+  afterEach(cleanup);
+
+  describe('tabsWrapperProps', () => {
+    test('forwards props to the wrapper div', () => {
+      const onClick = jest.fn();
+      const TabsWithTheme = wrappedWithTheme(
+        <Tabs
+          __internal={{
+            tabsWrapperProps: {
+              'data-testid': 'epo-tabs-wrapper',
+              'data-custom': 'wrapper',
+              className: 'my-wrapper',
+              onClick,
+            } as React.HTMLAttributes<HTMLDivElement>,
+          }}
+        >
+          <Tab title="First">Content 1</Tab>
+          <Tab title="Second">Content 2</Tab>
+        </Tabs>
+      );
+
+      const { getByTestId } = render(<TabsWithTheme />);
+      const wrapper = getByTestId('epo-tabs-wrapper');
+
+      // The wrapper div is the one carrying the `data-epo` marker
+      expect(wrapper).toHaveAttribute('data-epo', expect.stringContaining('epo-tabs'));
+      expect(wrapper).toHaveAttribute('data-custom', 'wrapper');
+      expect(wrapper.className).toContain('my-wrapper');
+
+      fireEvent.click(wrapper);
+      expect(onClick).toHaveBeenCalledTimes(1);
+    });
+
+    test('forwards a ref to the wrapper div', () => {
+      const ref = React.createRef<HTMLDivElement>();
+      const TabsWithTheme = wrappedWithTheme(
+        <Tabs __internal={{ tabsWrapperProps: { ref } }}>
+          <Tab title="First">Content 1</Tab>
+          <Tab title="Second">Content 2</Tab>
+        </Tabs>
+      );
+
+      render(<TabsWithTheme />);
+      expect(ref.current).not.toBeNull();
+      expect(ref.current?.getAttribute('data-epo')).toMatch(/epo-tabs/);
+    });
+  });
+
+  describe('arrowsOverrides', () => {
+    test('renders a ReactNode override for the right arrow instead of the default arrow', () => {
+      const TabsWithTheme = wrappedWithTheme(
+        <View
+          arrows
+          items={items}
+          __internal={{
+            arrowsOverrides: {
+              right: <button data-testid="custom-right-arrow">Right</button>,
+            },
+          }}
+        />
+      );
+
+      const { container, getByTestId } = render(<TabsWithTheme />);
+
+      expect(getByTestId('custom-right-arrow')).toBeInTheDocument();
+      // default right arrow icon should not be rendered when overridden
+      expect(container.querySelector('.icon-navigate_next')).toBeNull();
+    });
+
+    test('renders a ReactNode override for the left arrow instead of the default arrow', () => {
+      const TabsWithTheme = wrappedWithTheme(
+        <View
+          arrows
+          initTab={12}
+          items={items}
+          __internal={{
+            arrowsOverrides: {
+              left: <button data-testid="custom-left-arrow">Left</button>,
+            },
+          }}
+        />
+      );
+
+      const { container, getByTestId } = render(<TabsWithTheme />);
+
+      expect(getByTestId('custom-left-arrow')).toBeInTheDocument();
+      expect(container.querySelector('.icon-navigate_before')).toBeNull();
+    });
+
+    test('calls the right arrow override function with arrow props including activeKey', () => {
+      const rightOverride = jest.fn((_props: React.HTMLAttributes<HTMLElement> & { activeKey?: React.Key }) => (
+        <button data-testid="custom-right-arrow">Right</button>
+      ));
+      const TabsWithTheme = wrappedWithTheme(
+        <View arrows items={items} __internal={{ arrowsOverrides: { right: rightOverride } }} />
+      );
+
+      const { getByTestId } = render(<TabsWithTheme />);
+
+      expect(getByTestId('custom-right-arrow')).toBeInTheDocument();
+      expect(rightOverride).toHaveBeenCalled();
+
+      const passedProps = rightOverride.mock.calls[0][0];
+      expect(passedProps).toEqual(
+        expect.objectContaining({
+          'aria-label': 'Scroll right',
+          tabIndex: 0,
+          onClick: expect.any(Function),
+          onMouseEnter: expect.any(Function),
+          onMouseLeave: expect.any(Function),
+          activeKey: expect.anything(),
+        })
+      );
+    });
+
+    test('calls the left arrow override function with arrow props including activeKey', () => {
+      const leftOverride = jest.fn((_props: React.HTMLAttributes<HTMLElement> & { activeKey?: React.Key }) => (
+        <button data-testid="custom-left-arrow">Left</button>
+      ));
+      const TabsWithTheme = wrappedWithTheme(
+        <View arrows initTab={12} items={items} __internal={{ arrowsOverrides: { left: leftOverride } }} />
+      );
+
+      const { getByTestId } = render(<TabsWithTheme />);
+
+      expect(getByTestId('custom-left-arrow')).toBeInTheDocument();
+      expect(leftOverride).toHaveBeenCalled();
+
+      const passedProps = leftOverride.mock.calls[0][0];
+      expect(passedProps).toEqual(
+        expect.objectContaining({
+          'aria-label': 'Scroll left',
+          tabIndex: 0,
+          onClick: expect.any(Function),
+          onMouseEnter: expect.any(Function),
+          onMouseLeave: expect.any(Function),
+          activeKey: expect.anything(),
+        })
+      );
+    });
+
+    test('right arrow override onClick advances the active tab', () => {
+      const TabsWithTheme = wrappedWithTheme(
+        <View
+          arrows
+          initTab={0}
+          items={items}
+          __internal={{
+            arrowsOverrides: {
+              right: (props) => (
+                <button data-testid="custom-right-arrow" onClick={props.onClick as React.MouseEventHandler}>
+                  Right
+                </button>
+              ),
+            },
+          }}
+        />
+      );
+
+      const { getByTestId, container } = render(<TabsWithTheme />);
+
+      const firstTab = container.querySelector("button[data-baseweb='tab']:nth-child(1)");
+      expect(firstTab).toHaveAttribute('aria-selected', 'true');
+
+      fireEvent.click(getByTestId('custom-right-arrow'));
+
+      const secondTab = container.querySelector("button[data-baseweb='tab']:nth-child(2)");
+      expect(secondTab).toHaveAttribute('aria-selected', 'true');
+    });
+
+    test('left arrow override onClick moves the active tab back', () => {
+      const TabsWithTheme = wrappedWithTheme(
+        <View
+          arrows
+          initTab={2}
+          items={items}
+          __internal={{
+            arrowsOverrides: {
+              left: (props) => (
+                <button data-testid="custom-left-arrow" onClick={props.onClick as React.MouseEventHandler}>
+                  Left
+                </button>
+              ),
+            },
+          }}
+        />
+      );
+
+      const { getByTestId, container } = render(<TabsWithTheme />);
+
+      const thirdTab = container.querySelector("button[data-baseweb='tab']:nth-child(3)");
+      expect(thirdTab).toHaveAttribute('aria-selected', 'true');
+
+      fireEvent.click(getByTestId('custom-left-arrow'));
+
+      const secondTab = container.querySelector("button[data-baseweb='tab']:nth-child(2)");
+      expect(secondTab).toHaveAttribute('aria-selected', 'true');
+    });
+
+    test('does not render arrow overrides when orientation is vertical', () => {
+      const TabsWithTheme = wrappedWithTheme(
+        <View
+          arrows
+          orientation="vertical"
+          items={items}
+          __internal={{
+            arrowsOverrides: {
+              right: <button data-testid="custom-right-arrow">Right</button>,
+              left: <button data-testid="custom-left-arrow">Left</button>,
+            },
+          }}
+        />
+      );
+
+      const { queryByTestId } = render(<TabsWithTheme />);
+
+      expect(queryByTestId('custom-right-arrow')).toBeNull();
+      expect(queryByTestId('custom-left-arrow')).toBeNull();
+    });
   });
 });

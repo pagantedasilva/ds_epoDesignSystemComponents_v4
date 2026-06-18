@@ -11,7 +11,7 @@ export const CustomCardHeader: React.FC<CustomCardHeaderProps> = ({
   headerActionButtons = null,
   copyText = '',
   size,
-  copyButtonAriaLabel = 'Copy Card Description',
+  copyButtonAriaLabel = 'Copy card content',
 }) => {
   const [css] = useStyletron();
   const [copied, setCopied] = useState(false);

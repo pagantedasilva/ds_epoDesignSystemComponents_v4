@@ -2,7 +2,7 @@ import React from 'react';
 
 import { Button } from '../../Button';
 import { PanelFooter, Panel } from '..';
-import { PlaceholderComponent, playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
+import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
 import { Primary } from '@storybook/addon-docs';
 import { Link } from '../../Link';
 
@@ -36,8 +36,8 @@ export const Footer = () => {
   };
   return (
     <div className="p-m my-0" style={{ height: '250px', width: '500px' }}>
-      <Panel title="Panel header" expanded={status} onClick={(e) => handleClick(e)} onKeyDown={(e) => handleClick(e)}>
-        <PlaceholderComponent className="mt-0 mb-0" />
+      <Panel title="Panel title" expanded={status} onClick={(e) => handleClick(e)} onKeyDown={(e) => handleClick(e)}>
+        Use this area to add text, images or videos.
         <PanelFooter>
           <Link as="button" onClick={() => null}>
             Link as button
@@ -46,7 +46,7 @@ export const Footer = () => {
             <Button theme="secondary" className="mr-s" disabled>
               Button
             </Button>
-            <Button onClick={(e) => handleClick(e)}>Close</Button>
+            <Button onClick={(e) => handleClick(e)}>Button</Button>
           </div>
         </PanelFooter>
       </Panel>

@@ -85,7 +85,7 @@ export const FormalitiesUseCase = ({ ...args }: HeaderNeutralProps) => {
           settings: {
             buttonProps: {
               isEnabled: isSettingsEnabled,
-              tooltip: 'Storybook settings',
+              tooltip: 'Settings',
               dataProjectMatomoId: 'click-settings-project',
               onClick: (event) => {
                 console.log('Settings clicked');
@@ -99,7 +99,7 @@ export const FormalitiesUseCase = ({ ...args }: HeaderNeutralProps) => {
           appSwitcher: {
             buttonProps: {
               isEnabled: isAppSwitcherEnabled,
-              tooltip: 'Storybook app switcher',
+              tooltip: 'App switcher',
               dataProjectMatomoId: 'click-appSwitcher-project',
             },
             sideCanvasProps: {
@@ -120,12 +120,11 @@ export const FormalitiesUseCase = ({ ...args }: HeaderNeutralProps) => {
         rightLayoutClassname={css({ width: '70%', display: 'flex', alignItems: 'center' })}
         rightLayout={isRightLayoutDisplayed ? rightLayout : null}
       />
-      <div>
-        <p className="text-bold">Status</p>
+      <div className="mt-xl">
+        <p className="text-bold">State of neutral header elements</p>
         <p>Family CCD is {isFamilyCCDOpen ? 'open' : 'closed'}</p>
         <p>OCR panel is {isOCROpen ? 'open' : 'closed'}</p>
-        <p className="text-bold">Change the state show/hide Header elements</p>
-        <div>
+        <div className="mt-m">
           <Button
             theme="toggle"
             isSelected={isLeftLayoutDisplayed}
@@ -133,11 +132,9 @@ export const FormalitiesUseCase = ({ ...args }: HeaderNeutralProps) => {
               setIsLeftLayoutDisplayed(!isLeftLayoutDisplayed);
             }}
             iconBefore={isLeftLayoutDisplayed ? 'visibility_off' : 'visibility'}
-            style={{
-              marginRight: 'var(--epods--space-inset-m)',
-            }}
+            className="mr-m"
           >
-            {isLeftLayoutDisplayed ? 'Hide Left Layout' : 'Show Left Layout'}
+            {isLeftLayoutDisplayed ? 'Hide left layout' : 'Show left layout'}
           </Button>
           <Button
             theme="toggle"
@@ -145,16 +142,13 @@ export const FormalitiesUseCase = ({ ...args }: HeaderNeutralProps) => {
             onClick={() => {
               setIsRightLayoutDisplayed(!isRightLayoutDisplayed);
             }}
-            iconBefore={isSettingsEnabled ? 'visibility_off' : 'visibility'}
-            style={{
-              marginRight: 'var(--epods--space-inset-m)',
-            }}
+            iconBefore={isRightLayoutDisplayed ? 'visibility_off' : 'visibility'}
+            className="mr-m"
           >
-            {isRightLayoutDisplayed ? 'Hide Right Layout' : 'Show Right Layout'}
+            {isRightLayoutDisplayed ? 'Hide right layout' : 'Show right layout'}
           </Button>
         </div>
-        <hr></hr>
-        <div>
+        <div className="mt-m">
           <Button
             theme="toggle"
             isSelected={isSettingsEnabled}
@@ -162,9 +156,7 @@ export const FormalitiesUseCase = ({ ...args }: HeaderNeutralProps) => {
               setIsSettingsEnabled(!isSettingsEnabled);
             }}
             iconBefore={isSettingsEnabled ? 'visibility_off' : 'visibility'}
-            style={{
-              marginRight: 'var(--epods--space-inset-m)',
-            }}
+            className="mr-m"
           >
             {isSettingsEnabled ? 'Hide Settings button' : 'Show Settings button'}
           </Button>
@@ -175,9 +167,7 @@ export const FormalitiesUseCase = ({ ...args }: HeaderNeutralProps) => {
               setIsAppSwitcherEnabled(!isAppSwitcherEnabled);
             }}
             iconBefore={isAppSwitcherEnabled ? 'visibility_off' : 'visibility'}
-            style={{
-              marginRight: 'var(--epods--space-inset-m)',
-            }}
+            className="mr-m"
           >
             {isAppSwitcherEnabled ? 'Hide App switcher button' : 'Show App switcher button'}
           </Button>

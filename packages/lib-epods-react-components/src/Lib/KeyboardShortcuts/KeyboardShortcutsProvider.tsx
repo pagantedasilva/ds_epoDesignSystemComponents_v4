@@ -7,10 +7,10 @@ import ShortcutsListDrawer from './ui/ShortcutsListDrawer';
 import { ShortcutsSpotlight } from './ui/ShortcutsSpotlight';
 
 export const KeyboardShortcutsContext = React.createContext<
-	{ state: State; dispatch: React.Dispatch<Action> } | undefined
+	{ state: State; dispatch: React.Dispatch<Action>; showActiveToggle: boolean } | undefined
 >(undefined);
 
-function KeyboardPanelController(props: {
+function KeyboardPanelController(props: Readonly<{
 	id?: string;
 	disableDefault?: boolean;
 	viewMode?: 'read' | 'update';
@@ -19,7 +19,7 @@ function KeyboardPanelController(props: {
 	enableSearch: boolean;
 	enableShortcutsActions: boolean;
 	disableKSInternalDrawer: boolean;
-}) {
+}>) {
 	const [isOpened, setIsOpened] = React.useState(false);
 
 	useKeyboardShortcut({
@@ -98,6 +98,7 @@ type Props = {
 	enableSearch?: boolean;
 	enableShortcutsActions?: boolean;
 	disableKSInternalDrawer?: boolean;
+	showActiveToggle?: boolean;
 };
 export const KeyboardShortcutsProvider: React.FC<Props> = (props) => {
 	const {
@@ -114,6 +115,7 @@ export const KeyboardShortcutsProvider: React.FC<Props> = (props) => {
 		enableShortcutsActions = false,
 		title,
 		disableKSInternalDrawer = false,
+		showActiveToggle = true,
 	} = props;
 	const [state, dispatch] = React.useReducer(
 		keyboardShortcutReducer,
@@ -221,7 +223,7 @@ export const KeyboardShortcutsProvider: React.FC<Props> = (props) => {
 
 	return (
 		// @ts-ignore
-		<KeyboardShortcutsContext.Provider value={{ state, dispatch }}>
+		<KeyboardShortcutsContext.Provider value={{ state, dispatch, showActiveToggle }}>
 			<KeyboardPanelController
 				id={id}
 				disableDefault={disableDefault}

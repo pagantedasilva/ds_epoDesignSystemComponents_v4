@@ -6,6 +6,8 @@ import { CarsData } from './mockData/exampleData';
 import { DataTableSelectionMultipleChangeEvent } from 'primereact/datatable';
 import { Primary } from '@storybook/addon-docs';
 import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
+import { Button } from '../../Button';
+import { displaySelectionCount } from './helpers';
 
 export default {
   title: 'Information/DataTable/Selection',
@@ -25,6 +27,7 @@ export default {
 export const Multiple = () => {
   const [selectedCars, setSelectedCars] = useState<CarsData[]>([]);
   const [dragSelection, setDragSelection] = useState(false);
+  const selectionEmpty = setSelectedCars.length === 0;
 
   const dataCars: CarsData[] = [
     { brand: 'VW', year: 2012, color: 'Orange', vin: 'dsad231ff' },
@@ -42,17 +45,21 @@ export const Multiple = () => {
   /**
    * When using (selectionMode="multiple") the selection will return an array
    */
-  const displaySelection = (data: CarsData[]) => {
-    return data?.length > 0 ? (
-      <ul style={{ textAlign: 'left', margin: 0 }}>
-        {data.map((car, _i) => (
-          <li key={car.vin}>{`${car.vin} - ${car.year} - ${car.brand} +- ${car.color}`}</li>
-        ))}
-      </ul>
-    ) : (
-      <div style={{ textAlign: 'left' }}>No Selection</div>
-    );
-  };
+
+  const header = (
+    <>
+      <div className="p-datatable-title d-md-flex justify-content-md-between align-items-md-center ">
+        <h2 style={{ fontWeight: 'bold' }}>Simple table</h2>
+      </div>
+      <div className="border-top border-ds-light d-flex pt-m mx-n-l px-l align-items-center">
+        {displaySelectionCount(selectedCars)}
+
+        <Button iconBefore="get_app" theme="tertiary" className="mx-s" disabled={selectionEmpty}>
+          Download
+        </Button>
+      </div>
+    </>
+  );
 
   return (
     <div>
@@ -62,7 +69,7 @@ export const Multiple = () => {
       <DataTable
         value={dataCars}
         selectionMode="multiple"
-        footer={displaySelection(selectedCars)}
+        header={header}
         selection={selectedCars}
         onSelectionChange={(e: DataTableSelectionMultipleChangeEvent<CarsData[]>) => setSelectedCars(e.value)}
         className="mt-l"

@@ -1,17 +1,24 @@
 import React from 'react';
 import { useStyletron } from '../../Themes';
 import {
-  applicationPhaseStyle,
   applicationLanguageStyle,
   applicationProcedureStyle,
   applicationNumberDossierLines,
   applicationNumberDossierNumber,
-  getPhaseDetails,
   cssApplicationNumberContainer,
   applicationNumberPublicationNumber,
+  getPhaseLabel,
+  getPhaseStyle,
 } from './styles';
 import { CopyButtonProps, IDummyProps, TCopiedValueLocation } from './types';
-import { validPhases, isPhaseValid, phaseChar, procedureTypes, validProcedureTypes, shouldDisplayPhase } from './utils';
+import {
+  isCustomPhase,
+  isPhaseValid,
+  phaseChar,
+  procedureTypes,
+  validProcedureTypes,
+  shouldDisplayPhase,
+} from './utils';
 import { CopyButton } from './components/CopyButton';
 import meta from '../../meta-data.json';
 
@@ -37,34 +44,10 @@ function ViewLocal(props: IDummyProps) {
     publicationNumberProps = {},
     languageProps = {},
   } = props;
-  const {
-    className: appNumberClassName,
-    onClick: onClickAppNumber,
-    onKeyDown: onKeyDownAppNumber,
-    ...restPhaseProps
-  } = phaseProps;
-  const {
-    className: dossierClassNames,
-    onClick: onClickDossier,
-    onKeyDown: onKeyDownDossier,
-    ...restDossierNumberProps
-  } = dossierNumberProps;
-  const {
-    className: publicationClassNames,
-    onClick: onClickPublication,
-    onKeyDown: onKeyDownPublication,
-    ...restPublicationNumberProps
-  } = publicationNumberProps;
-  const {
-    className: languageClassName,
-    onClick: onClickLanguage,
-    onKeyDown: onKeyDownLanguage,
-    fullname,
-    ...restLanguageProps
-  } = languageProps;
+  const { fullname, ...restLanguageProps } = languageProps;
 
   const ref = React.useRef<HTMLDivElement | null>(null);
-  const [css]: any = useStyletron();
+  const [css] = useStyletron();
 
   const APPLICATION_NUMBER_TAG = 'applicationNumber';
   const DOSSIER_NUMBER_TAG = 'dossierNumber';
@@ -123,32 +106,28 @@ function ViewLocal(props: IDummyProps) {
   };
 
   /**
-   * - we don't display the phase when it is not defined (e.g. phase is empty)
-   * - phase !== 'undefined' is for batavia documentation
+   *  we dont display the phase when it is not defined (e.g. phase is empty)
+   *  phase !== 'undefined' is for batavia documentation
+   *  CustomPhase objects always render and are never warned against — products
+   *  own the semantic consistency for those (documented at the design-system level).
    */
   const isPhaseDisplayed = shouldDisplayPhase(phase);
-  let phaseLabel = '';
-  let phaseCssRules;
   const codePhase = isPhaseDisplayed ? phaseChar(phase) : '';
+  const phaseLabel = isPhaseDisplayed ? getPhaseLabel(phase) : '';
+  const phaseCssRules = isPhaseDisplayed ? css(getPhaseStyle(phase, size)) : undefined;
 
-  // Phase might be defined with an unexpected phase
-  if (isPhaseDisplayed && !isPhaseValid(phase)) {
+  if (isPhaseDisplayed && !isCustomPhase(phase) && !isPhaseValid(phase)) {
     console.warn(
-      "The phase value has an unexpected value. It accepts any value of 'search', 'examination', 'opposition', 'appeal', 'post grant'"
+      'The phase value has an unexpected value. It accepts any registry key or a CustomPhase object ({ label, code, color, backgroundColor }).'
     );
   }
 
-  if (isPhaseDisplayed) {
-    phaseLabel = validPhases.includes(phase) ? getPhaseDetails(phase.toLowerCase()).label : '';
-    const validPhase = validPhases.includes(phase) ? phase : 'default';
-    phaseCssRules = css(applicationPhaseStyle(validPhase, size));
-  }
-
-  const validatedProcedure = validProcedureTypes.includes(procedureType.toUpperCase()) ? procedureType : 'ns_default';
+  const validatedProcedure = (validProcedureTypes as readonly string[]).includes(procedureType.toUpperCase())
+    ? procedureType
+    : 'ns_default';
   const procedureCode = procedureTypes[validatedProcedure.toUpperCase()].code || '';
   const limitedAppNumber = typeof number === 'string' ? number.substring(0, 24) : '';
   const labelApplicationNumber = `${limitedAppNumber}`;
-  const titleAttributeLanguage = fullname ? { title: fullname } : {};
 
   const linesClassName = css(applicationNumberDossierLines(procedureCode));
 
@@ -168,7 +147,7 @@ function ViewLocal(props: IDummyProps) {
       dataEpo: `epo-file-number-input-${meta.version}`,
       withLines: true,
       linesClassName,
-      extraProps: restDossierNumberProps,
+      extraProps: dossierNumberProps,
     },
     publicationNumber: {
       tooltipText: 'Click to copy the publication number',
@@ -178,7 +157,7 @@ function ViewLocal(props: IDummyProps) {
       dataEpo: `epo-publication-number-${meta.version}`,
       withLines: true,
       linesClassName,
-      extraProps: restPublicationNumberProps,
+      extraProps: publicationNumberProps,
     },
   };
 
@@ -194,10 +173,10 @@ function ViewLocal(props: IDummyProps) {
         >
           {isPhaseDisplayed && (
             <abbr
+              {...phaseProps}
               className={phaseCssRules}
               data-testid="epo-phase-application-number"
               data-epo={`epo-phase-application-number-${meta.version}`}
-              {...restPhaseProps}
               title={phaseLabel}
             >
               {codePhase}
@@ -210,11 +189,10 @@ function ViewLocal(props: IDummyProps) {
           />
           {language && (
             <abbr
+              {...restLanguageProps}
               className={css(applicationLanguageStyle(procedureCode, size))}
               data-epo={`epo-language-application-number-${meta.version}`}
               data-testid="epo-language-application-number"
-              {...titleAttributeLanguage}
-              {...restLanguageProps}
               title={fullname || language}
             >
               {language}

@@ -18,17 +18,17 @@ export const Number = (args: InputProps) => {
   return (
     <div className="d-flex flex-wrap">
       <div className="w-6-24 pr-m">
-        <FormControl label="Default" caption={() => 'Input number'}>
+        <FormControl label="Default" caption={() => 'Enter a number'}>
           <Input size={args.size} placeholder="Placeholder" aria-label="Real label" type="number" inputMode="numeric" />
         </FormControl>
       </div>
       <div className="w-6-24 pr-m">
-        <FormControl label="Disabled" caption={() => 'Input number'} disabled>
+        <FormControl label="Disabled" caption={() => 'Enter a number'} disabled>
           <Input size={args.size} placeholder="Placeholder" aria-label="Real label" type="number" inputMode="numeric" />
         </FormControl>
       </div>
       <div className="w-6-24 pr-m">
-        <FormControl label="ReadOnly" caption={() => 'Input number'}>
+        <FormControl label="Read-only" caption={() => 'Enter a number'}>
           <Input
             size={args.size}
             placeholder="Placeholder"
@@ -40,17 +40,17 @@ export const Number = (args: InputProps) => {
         </FormControl>
       </div>
       <div className="w-6-24 pr-m">
-        <FormControl label="Error" caption={() => 'Input number'} error>
+        <FormControl label="Error" caption={() => 'Enter a number'} error>
           <Input size={args.size} type="number" placeholder="Placeholder" aria-label="Real label" inputMode="numeric" />
         </FormControl>
       </div>
       <div className="w-6-24 pr-m">
-        <FormControl label="Positive" caption={() => 'Input number'} positive>
+        <FormControl label="Positive" caption={() => 'Enter a number'} positive>
           <Input size={args.size} type="number" placeholder="Placeholder" aria-label="Real label" inputMode="numeric" />
         </FormControl>
       </div>
       <div className="w-6-24 pr-m">
-        <FormControl label="Warning" warning caption={() => 'Input number'}>
+        <FormControl label="Warning" warning caption={() => 'Enter a number'}>
           <Input
             size={args.size}
             type="number"

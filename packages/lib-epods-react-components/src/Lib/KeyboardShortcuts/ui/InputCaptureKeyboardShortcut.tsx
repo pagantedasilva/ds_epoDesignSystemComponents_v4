@@ -13,9 +13,7 @@ const Wrapper = styled('div', {
 	alignItems: 'center',
 	gap: '4px',
 });
-const NarrowWrapper = styled('div', {
-	width: '60%',
-});
+
 function removeKeyFromObject(obj: Record<any, any>, val: string) {
 	const { [val]: _, ...rest } = obj;
 	return rest;
@@ -103,21 +101,19 @@ export const InputCaptureKeyboardShortcut: React.FC<
 		<Wrapper className={className}>
 			{state.keys !== state.initialKeys ? (
 				<>
-					<NarrowWrapper>
-						<Input
-							type="text"
-							onFocus={onFocus as any}
-							onBlur={onBlur as any}
-							onKeyDown={onKeyDown as any}
-							onKeyUp={onKeyUp as any}
-							// @ts-ignore
-							value={value}
-							warning={hasConflict}
-							disabled={isOverridable === false}
-							placeholder={'Press key'}
-							{...restWithoutClassName}
-						/>
-					</NarrowWrapper>
+					<Input
+						type="text"
+						onFocus={onFocus as any}
+						onBlur={onBlur as any}
+						onKeyDown={onKeyDown as any}
+						onKeyUp={onKeyUp as any}
+						// @ts-ignore
+						value={value}
+						warning={hasConflict}
+						disabled={isOverridable === false}
+						placeholder='Press key'
+						{...restWithoutClassName}
+					/>
 					<Tooltip content="Reset to default" placement="bottom">
 						<Button aria-label="reset" iconBefore="reset" theme="tertiary" {...resetButtonProps} />
 					</Tooltip>
@@ -133,7 +129,7 @@ export const InputCaptureKeyboardShortcut: React.FC<
 					value={value}
 					warning={hasConflict}
 					disabled={isOverridable === false}
-					placeholder={'Press key'}
+					placeholder='Press key'
 					{...restWithoutClassName}
 				/>
 			)}

@@ -104,9 +104,9 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
     if (e.key === 'ArrowDown') {
       e.preventDefault();
       setOpen(true);
-      onOpenCallback && onOpenCallback();
+      onOpenCallback?.();
     }
-    onKeyDown && onKeyDown(e);
+    onKeyDown?.(e);
   };
 
   const closeDropdownButton = () => {
@@ -132,7 +132,7 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 
     const _getOpen = !isOpen;
     setOpen(!isOpen);
-    _getOpen ? onOpenCallback && onOpenCallback() : onClose && onClose();
+    _getOpen ? onOpenCallback?.() : onClose?.();
   };
 
   const spanRef = React.useRef<HTMLSpanElement>(null);
@@ -271,9 +271,12 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
           showArrow={showArrow}
           isOpen={isOpen}
           onClick={() => {
-            const _getOpen = !isOpen;
-            setOpen(!isOpen);
-            _getOpen && onOpenCallback && onOpenCallback();
+            const isControlled = 'isPopoverOpen' in props;
+            const nextOpen = isControlled ? isPopoverOpen : !isOpen;
+            const didOpen = !isOpen && nextOpen;
+
+            setOpen(nextOpen);
+            if (didOpen) onOpenCallback?.();
           }}
           onClickOutside={() => {
             closeDropdownButton();

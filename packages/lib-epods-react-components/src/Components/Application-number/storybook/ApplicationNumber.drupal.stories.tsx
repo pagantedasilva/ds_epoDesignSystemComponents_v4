@@ -2,6 +2,7 @@ import React from 'react';
 import { ApplicationNumber } from '../index';
 import { FormControl } from '../../Form-control';
 import { Select } from '../../Select';
+import { Value } from '../../Select/types';
 import { useState } from 'react';
 import { useStyletron } from '../../../Themes';
 import { TContextMenuItems, TPhaseTypes, TProcedureTypes } from '../types';
@@ -34,7 +35,19 @@ export default {
   },
 };
 
-const phaseOptions = [
+type PhaseOption = { label: string; id: TPhaseTypes };
+type AppNumberOption = { label: string; id: string; number: string; procedureType: TProcedureTypes };
+
+const handleSelectChange = <T extends { id?: string | number }>(
+  value: Value,
+  options: readonly T[],
+  setValue: (next: T[]) => void
+) => {
+  const selected = options.find((option) => option.id === value[0]?.id);
+  if (selected) setValue([selected]);
+};
+
+const phaseOptions: PhaseOption[] = [
   { label: 'Search', id: 'search' },
   { label: 'Examination', id: 'examination' },
   { label: 'Opposition', id: 'opposition' },
@@ -45,42 +58,30 @@ const phaseOptions = [
   { label: 'Default', id: 'default' },
 ];
 
-const getApplicationNumberOptions = () => {
-  const appNumbers = [
-    { number: '1234 567 89', procedureType: 'PCT', id: 'PCT' },
-    { number: '1234 567 89', procedureType: 'EP', id: 'ep' },
-    { number: '1234 567 89', procedureType: 'BO', id: 'ns_bo' },
-    { number: '1234 567 89', procedureType: 'FA', id: 'ns_fa' },
-    { number: '1234 567 89', procedureType: 'FS', id: 'ns_fs' },
-    { number: '1234 567 89', procedureType: 'GO', id: 'ns_go' },
-    { number: '1234 567 89', procedureType: 'RO', id: 'ns_ro' },
-    { number: '1234 567 89', procedureType: 'CO', id: 'ns_co' },
-    { number: '1234 567 89', procedureType: 'IO', id: 'ns_io' },
-    { number: '1234 567 89', procedureType: 'MO', id: 'ns_mo' },
-    { number: '1234 567 89', procedureType: 'SN', id: 'ns_sn' },
-    { number: '1234 567 89', procedureType: 'LT', id: 'ns_lt' },
-    { number: '1234 567 89', procedureType: 'NO', id: 'ns_no' },
-    { number: '1234 567 89', procedureType: 'TO', id: 'ns_to' },
-    { number: '1234 567 89 - default', procedureType: '', id: 'ns_default' },
-    { number: '1234 567 89 - missing', procedureType: '', id: 'Invalid' },
-  ];
-
-  return appNumbers.map(
-    ({ number, procedureType, ...rest }: { id: string; procedureType: string; number: string }) => ({
-      label: `${procedureType} ${number}`,
-      number: `${procedureType} ${number}`,
-      ...rest,
-    })
-  );
-};
+const applicationNumberOptions: AppNumberOption[] = [
+  { id: 'PCT', procedureType: 'PCT', label: 'PCT 1234 567 89', number: 'PCT 1234 567 89' },
+  { id: 'ep', procedureType: 'EP', label: 'EP 1234 567 89', number: 'EP 1234 567 89' },
+  { id: 'ns_bo', procedureType: 'NS_BO', label: 'BO 1234 567 89', number: 'BO 1234 567 89' },
+  { id: 'ns_fa', procedureType: 'NS_FA', label: 'FA 1234 567 89', number: 'FA 1234 567 89' },
+  { id: 'ns_fs', procedureType: 'NS_FS', label: 'FS 1234 567 89', number: 'FS 1234 567 89' },
+  { id: 'ns_go', procedureType: 'NS_GO', label: 'GO 1234 567 89', number: 'GO 1234 567 89' },
+  { id: 'ns_ro', procedureType: 'NS_RO', label: 'RO 1234 567 89', number: 'RO 1234 567 89' },
+  { id: 'ns_co', procedureType: 'NS_CO', label: 'CO 1234 567 89', number: 'CO 1234 567 89' },
+  { id: 'ns_io', procedureType: 'NS_IO', label: 'IO 1234 567 89', number: 'IO 1234 567 89' },
+  { id: 'ns_mo', procedureType: 'NS_MO', label: 'MO 1234 567 89', number: 'MO 1234 567 89' },
+  { id: 'ns_sn', procedureType: 'NS_SN', label: 'SN 1234 567 89', number: 'SN 1234 567 89' },
+  { id: 'ns_lt', procedureType: 'NS_LT', label: 'LT 1234 567 89', number: 'LT 1234 567 89' },
+  { id: 'ns_no', procedureType: 'NS_NO', label: 'NO 1234 567 89', number: 'NO 1234 567 89' },
+  { id: 'ns_to', procedureType: 'NS_TO', label: 'TO 1234 567 89', number: 'TO 1234 567 89' },
+  { id: 'ns_default', procedureType: 'NS_default', label: ' 1234 567 89 - default', number: ' 1234 567 89 - default' },
+  { id: 'Invalid', procedureType: 'NS_default', label: ' 1234 567 89 - missing', number: ' 1234 567 89 - missing' },
+];
 
 export const Basic = () => {
-  const [phaseValue, setPhaseValue] = useState<{ label: string; id: TPhaseTypes }[]>([
-    { label: 'Search', id: 'search' },
+  const [phaseValue, setPhaseValue] = useState<PhaseOption[]>([{ label: 'Search', id: 'search' }]);
+  const [appNumberValue, setAppNumberValue] = useState<AppNumberOption[]>([
+    { label: 'PCT 1234 567 89', id: 'PCT', number: 'PCT 1234 567 89', procedureType: 'PCT' },
   ]);
-  const [appNumberValue, setAppNumberValue] = useState<
-    { label: string; id: TProcedureTypes; number: string; procedureType: string }[]
-  >([{ label: 'PCT 1234 567 89', id: 'PCT', number: 'PCT 1234 567 89', procedureType: 'PCT' }]);
   const [css] = useStyletron();
 
   return (
@@ -94,7 +95,7 @@ export const Basic = () => {
             })}
             id="epo-dropdown-82728"
             value={phaseValue}
-            onChange={(params) => setPhaseValue(params.value)}
+            onChange={(params) => handleSelectChange(params.value, phaseOptions, setPhaseValue)}
             options={phaseOptions}
             clearable={false}
           />
@@ -104,8 +105,8 @@ export const Basic = () => {
             className={css({ width: '300px' })}
             id="epo-dropdown-82729"
             value={appNumberValue}
-            onChange={(params) => setAppNumberValue(params.value)}
-            options={getApplicationNumberOptions()}
+            onChange={(params) => handleSelectChange(params.value, applicationNumberOptions, setAppNumberValue)}
+            options={applicationNumberOptions}
             clearable={false}
           />
         </FormControl>
@@ -114,7 +115,7 @@ export const Basic = () => {
         <ApplicationNumber
           phase={phaseValue[0].id}
           number={appNumberValue[0].number}
-          procedureType={appNumberValue[0].id}
+          procedureType={appNumberValue[0].procedureType}
         />
       </div>
     </div>
@@ -122,9 +123,9 @@ export const Basic = () => {
 };
 
 export const ApplicationNumberWithoutPhase = () => {
-  const [appNumberValue, setAppNumberValue] = useState<
-    { label: string; id: TProcedureTypes; number: string; procedureType: string }[]
-  >([{ label: 'PCT 1234 567 89', id: 'PCT', number: 'PCT 1234 567 89', procedureType: 'PCT' }]);
+  const [appNumberValue, setAppNumberValue] = useState<AppNumberOption[]>([
+    { label: 'PCT 1234 567 89', id: 'PCT', number: 'PCT 1234 567 89', procedureType: 'PCT' },
+  ]);
   const [css] = useStyletron();
 
   return (
@@ -136,26 +137,24 @@ export const ApplicationNumberWithoutPhase = () => {
             className={css({ width: '300px' })}
             id="epo-dropdown-82729"
             value={appNumberValue}
-            onChange={(params) => setAppNumberValue(params.value)}
-            options={getApplicationNumberOptions()}
+            onChange={(params) => handleSelectChange(params.value, applicationNumberOptions, setAppNumberValue)}
+            options={applicationNumberOptions}
             clearable={false}
           />
         </FormControl>
       </div>
       <div className="mt-l">
-        <ApplicationNumber number={appNumberValue[0].number} procedureType={appNumberValue[0].id} />
+        <ApplicationNumber number={appNumberValue[0].number} procedureType={appNumberValue[0].procedureType} />
       </div>
     </div>
   );
 };
 
 export const DisplayDossierNumber = () => {
-  const [phaseValue, setPhaseValue] = useState<{ label: string; id: TPhaseTypes }[]>([
-    { label: 'Search', id: 'search' },
+  const [phaseValue, setPhaseValue] = useState<PhaseOption[]>([{ label: 'Search', id: 'search' }]);
+  const [appNumberValue, setAppNumberValue] = useState<AppNumberOption[]>([
+    { label: 'PCT 1234 567 89', id: 'PCT', number: '1234 567 89', procedureType: 'PCT' },
   ]);
-  const [appNumberValue, setAppNumberValue] = useState<
-    { label: string; id: TProcedureTypes; number: string; procedureType: string }[]
-  >([{ label: 'PCT 1234 567 89', id: 'PCT', number: '1234 567 89', procedureType: 'PCT' }]);
   const [css] = useStyletron();
 
   return (
@@ -167,7 +166,7 @@ export const DisplayDossierNumber = () => {
             className={css({ width: '300px', marginRight: '20px' })}
             id="epo-dropdown-82728"
             value={phaseValue}
-            onChange={(params) => setPhaseValue(params.value)}
+            onChange={(params) => handleSelectChange(params.value, phaseOptions, setPhaseValue)}
             options={phaseOptions}
           />
         </FormControl>
@@ -176,8 +175,8 @@ export const DisplayDossierNumber = () => {
             className={css({ width: '300px' })}
             id="epo-dropdown-82729"
             value={appNumberValue}
-            onChange={(params) => setAppNumberValue(params.value)}
-            options={getApplicationNumberOptions()}
+            onChange={(params) => handleSelectChange(params.value, applicationNumberOptions, setAppNumberValue)}
+            options={applicationNumberOptions}
           />
         </FormControl>
       </div>
@@ -185,7 +184,7 @@ export const DisplayDossierNumber = () => {
         <ApplicationNumber
           phase={phaseValue[0].id}
           number={appNumberValue[0].number}
-          procedureType={appNumberValue[0].id}
+          procedureType={appNumberValue[0].procedureType}
           dossierNumber="SA 154 38987"
           formatApplicationNumberBeforeCopyCallback={(value) => value.replace(/\s/g, '')}
           formatDossierNumberBeforeCopyCallback={(value) => value.replace(/\s/g, '')}
@@ -294,7 +293,7 @@ const SamplePopover = (props: { items: TContextMenuItems[]; applicationNumber: s
 
       const foundItem = copyValues.find((item) => item.isValid);
 
-      if (foundItem.value) {
+      if (foundItem?.value) {
         navigator.clipboard.writeText(foundItem.value);
       }
     }
@@ -345,12 +344,10 @@ export const ApplicationNumberSampleContextMenu = ({ applicationNumber, dossierN
 };
 
 export const ApplicationNumberWithMenu = () => {
-  const [phaseValue, setPhaseValue] = useState<{ label: string; id: TPhaseTypes }[]>([
-    { label: 'Search', id: 'search' },
+  const [phaseValue, setPhaseValue] = useState<PhaseOption[]>([{ label: 'Search', id: 'search' }]);
+  const [appNumberValue, setAppNumberValue] = useState<AppNumberOption[]>([
+    { label: 'PCT 1234 567 89', id: 'PCT', number: '1234 567 89', procedureType: 'PCT' },
   ]);
-  const [appNumberValue, setAppNumberValue] = useState<
-    { label: string; id: TProcedureTypes; number: string; procedureType: string }[]
-  >([{ label: 'PCT 1234 567 89', id: 'PCT', number: '1234 567 89', procedureType: 'PCT' }]);
   const [css] = useStyletron();
 
   const menuItems = [
@@ -373,7 +370,7 @@ export const ApplicationNumberWithMenu = () => {
             className={css({ width: '300px', marginRight: '20px' })}
             id="epo-dropdown-82728"
             value={phaseValue}
-            onChange={(params) => setPhaseValue(params.value)}
+            onChange={(params) => handleSelectChange(params.value, phaseOptions, setPhaseValue)}
             options={phaseOptions}
             clearable={false}
           />
@@ -383,18 +380,17 @@ export const ApplicationNumberWithMenu = () => {
             className={css({ width: '300px' })}
             id="epo-dropdown-82729"
             value={appNumberValue}
-            onChange={(params) => setAppNumberValue(params.value)}
-            options={getApplicationNumberOptions()}
+            onChange={(params) => handleSelectChange(params.value, applicationNumberOptions, setAppNumberValue)}
+            options={applicationNumberOptions}
             clearable={false}
           />
         </FormControl>
       </div>
       <div className="mt-l align-self-start">
-        \
         <ApplicationNumber
           phase={phaseValue[0].id}
           number={appNumberValue[0].number}
-          procedureType={appNumberValue[0].id}
+          procedureType={appNumberValue[0].procedureType}
           dossierNumber="SA 154 38987"
           formatApplicationNumberBeforeCopyCallback={(value) => value.replace(/\s/g, '')}
           formatDossierNumberBeforeCopyCallback={(value) => value.replace(/\s/g, '')}
@@ -411,12 +407,10 @@ export const ApplicationNumberWithMenu = () => {
 };
 
 export const ApplicationNumberCallbacks = () => {
-  const [phaseValue, setPhaseValue] = useState<{ label: string; id: TPhaseTypes }[]>([
-    { label: 'Search', id: 'search' },
+  const [phaseValue, setPhaseValue] = useState<PhaseOption[]>([{ label: 'Search', id: 'search' }]);
+  const [appNumberValue, setAppNumberValue] = useState<AppNumberOption[]>([
+    { label: 'PCT 1234 567 89', id: 'PCT', number: '1234 567 89', procedureType: 'PCT' },
   ]);
-  const [appNumberValue, setAppNumberValue] = useState<
-    { label: string; id: TProcedureTypes; number: string; procedureType: string }[]
-  >([{ label: 'PCT 1234 567 89', id: 'PCT', number: '1234 567 89', procedureType: 'PCT' }]);
   const [css] = useStyletron();
 
   return (
@@ -428,7 +422,7 @@ export const ApplicationNumberCallbacks = () => {
             className={css({ width: '300px', marginRight: '20px' })}
             id="epo-dropdown-82728"
             value={phaseValue}
-            onChange={(params) => setPhaseValue(params.value)}
+            onChange={(params) => handleSelectChange(params.value, phaseOptions, setPhaseValue)}
             options={phaseOptions}
             clearable={false}
           />
@@ -438,8 +432,8 @@ export const ApplicationNumberCallbacks = () => {
             className={css({ width: '300px' })}
             id="epo-dropdown-82729"
             value={appNumberValue}
-            onChange={(params) => setAppNumberValue(params.value)}
-            options={getApplicationNumberOptions()}
+            onChange={(params) => handleSelectChange(params.value, applicationNumberOptions, setAppNumberValue)}
+            options={applicationNumberOptions}
             clearable={false}
           />
         </FormControl>
@@ -448,7 +442,7 @@ export const ApplicationNumberCallbacks = () => {
         <ApplicationNumber
           phase={phaseValue[0].id}
           number={appNumberValue[0].number}
-          procedureType={appNumberValue[0].id}
+          procedureType={appNumberValue[0].procedureType}
           dossierNumber="SA 154 38987"
           applicationNumberCopyCallback={(value) => console.log('Application number copied value', value)}
           dossierNumberCopyCallback={(value) => console.log('Application number - Dossier number copied value', value)}
@@ -459,12 +453,10 @@ export const ApplicationNumberCallbacks = () => {
 };
 
 export const ApplyCustomFormatValueBeforeCopy = () => {
-  const [phaseValue, setPhaseValue] = useState<{ label: string; id: TPhaseTypes }[]>([
-    { label: 'Search', id: 'search' },
+  const [phaseValue, setPhaseValue] = useState<PhaseOption[]>([{ label: 'Search', id: 'search' }]);
+  const [appNumberValue, setAppNumberValue] = useState<AppNumberOption[]>([
+    { label: 'PCT 1234 567 89', id: 'PCT', number: '1234 567 89', procedureType: 'PCT' },
   ]);
-  const [appNumberValue, setAppNumberValue] = useState<
-    { label: string; id: TProcedureTypes; number: string; procedureType: string }[]
-  >([{ label: 'PCT 1234 567 89', id: 'PCT', number: '1234 567 89', procedureType: 'PCT' }]);
   const [css] = useStyletron();
 
   return (
@@ -476,7 +468,7 @@ export const ApplyCustomFormatValueBeforeCopy = () => {
             className={css({ width: '300px', marginRight: '20px' })}
             id="epo-dropdown-82728"
             value={phaseValue}
-            onChange={(params) => setPhaseValue(params.value)}
+            onChange={(params) => handleSelectChange(params.value, phaseOptions, setPhaseValue)}
             options={phaseOptions}
             clearable={false}
           />
@@ -486,8 +478,8 @@ export const ApplyCustomFormatValueBeforeCopy = () => {
             className={css({ width: '300px' })}
             id="epo-dropdown-82729"
             value={appNumberValue}
-            onChange={(params) => setAppNumberValue(params.value)}
-            options={getApplicationNumberOptions()}
+            onChange={(params) => handleSelectChange(params.value, applicationNumberOptions, setAppNumberValue)}
+            options={applicationNumberOptions}
             clearable={false}
           />
         </FormControl>
@@ -496,7 +488,7 @@ export const ApplyCustomFormatValueBeforeCopy = () => {
         <ApplicationNumber
           phase={phaseValue[0].id}
           number={appNumberValue[0].number}
-          procedureType={appNumberValue[0].id}
+          procedureType={appNumberValue[0].procedureType}
           dossierNumber="SA 154 38987"
           formatApplicationNumberBeforeCopyCallback={(value) => value.replace(/\s/g, '')}
           formatDossierNumberBeforeCopyCallback={(value) => value.replace(/\s/g, '')}

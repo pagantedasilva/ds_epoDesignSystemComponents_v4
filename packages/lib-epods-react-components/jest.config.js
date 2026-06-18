@@ -7,7 +7,6 @@ const TEST_COMPONENTS_REVIEW = [
   '/src/Components/Drag-and-drop-v3',
   '/src/Components/List',
   '/src/Components/SessionTabs',
-  '/src/Components/Time-picker',
 ];
 
 /** @type {import('jest').Config} */

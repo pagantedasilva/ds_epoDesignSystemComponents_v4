@@ -6,6 +6,7 @@ import { TButton } from '../../Button';
 import { InsertClausePanel } from './InsertClausePanel/index';
 import { InsertCard } from './InsertCard';
 import { cardData } from './insertCardMocData';
+import { badgeStyleProps } from './config/badgeStyleProps';
 
 export default {
   title: 'Product Patterns/Drafter',
@@ -29,12 +30,6 @@ export default {
       defaultValue: 'compact',
     },
   },
-};
-
-const badgeStyleProps = {
-  textColor: 'var(--epods--color-text-secondary)',
-  borderColor: 'var(--epods--color-border-light)',
-  backgroundColor: 'var(--epods--color-bg)',
 };
 
 const getButtonOverrides = (size = 'compact') => {
@@ -61,7 +56,12 @@ export const InsertClausePattern = ({ ...args }) => {
 
   const handleFeedBack = (type: 'error' | 'info') => {
     const next = {
-      text: type === 'error' ? 'Error' : 'Success',
+      multiline: true,
+      displayTitleOnTooltip: true,
+      text:
+        type === 'error'
+          ? 'Use error feedback to explain problems and guide users towards a solution.'
+          : 'Use information feedback to indicate action status and results clearly.',
       theme: type === 'error' ? 'negative' : 'info',
     };
     setFeedBackProps(next);
@@ -152,13 +152,13 @@ export const InsertClausePattern = ({ ...args }) => {
   return (
     <div className="d-flex gap-xl">
       <div id="controll_buttons" className="d-flex flex-column gap-s">
-        <Button onClick={() => handleFeedBack('info')}>Show info FeedBack</Button>
-        <Button onClick={() => handleFeedBack('error')}>Show Error FeedBack</Button>
+        <Button onClick={() => handleFeedBack('info')}>Show info feedback</Button>
+        <Button onClick={() => handleFeedBack('error')}>Show error feedback</Button>
       </div>
       <div>
         <InsertClausePanel
           size="mini"
-          title="Content name"
+          title="Panel title"
           filtersContainer={
             <>
               <div className={css({ width: '250px' })}>
@@ -167,7 +167,7 @@ export const InsertClausePattern = ({ ...args }) => {
                   aria-label="search content"
                   size={args.size}
                   iconBefore="search"
-                  placeholder="Search (/) [content]"
+                  placeholder="Search (/)"
                   value={searchValue}
                   onChange={(e) => setSearchValue(e.target.value)}
                 />
@@ -179,7 +179,7 @@ export const InsertClausePattern = ({ ...args }) => {
                   options={categoryOptions}
                   value={selectedCategory}
                   placeholder="Select category"
-                  onChange={(params) => setSelectedCategory(params.value)}
+                  onChange={(params) => setSelectedCategory([...params.value])}
                   clearable
                 />
               </div>
@@ -188,7 +188,7 @@ export const InsertClausePattern = ({ ...args }) => {
           filterResultsContainer={
             <div className="d-flex align-items-center" aria-live="polite" aria-atomic="true">
               <div className="pr-s">
-                {`${filteredCards.length} ${filteredCards.length > 1 ? 'Results' : 'Result'}${
+                {`${filteredCards.length} ${filteredCards.length > 1 ? 'results' : 'result'}${
                   selectedCategory.length > 0 ? ' in' : ''
                 }`}
               </div>
@@ -232,10 +232,10 @@ export const InsertClausePattern = ({ ...args }) => {
               </div>
               <div id="right_action_buttons" className="d-flex gap-s">
                 <Button size={args.size} theme="tertiary">
-                  Button
+                  Button 1
                 </Button>
                 <Button size={args.size} theme="tertiary">
-                  Select more
+                  Button 2
                 </Button>
               </div>
             </>
@@ -251,11 +251,11 @@ export const InsertClausePattern = ({ ...args }) => {
                 footer={
                   <div>
                     <Badge {...badgeStyleProps} size={args.size}>
-                      55
+                      METADATA A
                     </Badge>
                     <span className="pl-s">
                       <Badge {...badgeStyleProps} size={args.size}>
-                        22
+                        METADATA B
                       </Badge>
                     </span>
                   </div>

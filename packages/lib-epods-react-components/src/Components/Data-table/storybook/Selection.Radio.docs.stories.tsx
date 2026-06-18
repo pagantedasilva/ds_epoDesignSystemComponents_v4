@@ -6,6 +6,7 @@ import { DataTableSelectionSingleChangeEvent } from 'primereact/datatable';
 import { Toggle } from '../../Toggle';
 import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
 import { Primary } from '@storybook/addon-docs';
+import { displaySelection } from './helpers';
 
 export default {
   title: 'Information/DataTable/Selection',
@@ -42,29 +43,22 @@ export const Radio = () => {
   /**
    * When using (selectionMode="single | radiobutton") the selection will return a single element
    */
-  const displaySelection = (data?: CarsData) => {
-    return data ? (
-      <div style={{ textAlign: 'left' }}>
-        Selected Car: {`${data.vin} - ${data.year} - ${data.brand} - ${data.color}`}
-      </div>
-    ) : (
-      <div style={{ textAlign: 'left' }}>No Selection</div>
-    );
-  };
 
   return (
     <div>
-      <Toggle
-        checked={rowSelection}
-        labelPlacement="right"
-        onChange={(e) => setRowSelection(e.target.checked)}
-        aria-labelledby="selection-label"
-      >
-        <span id="selection-label">Allow row selection</span>
-      </Toggle>
+      <div className="d-flex align-items-center">
+        <Toggle
+          checked={rowSelection}
+          labelPlacement="right"
+          onChange={(e) => setRowSelection(e.target.checked)}
+          aria-labelledby="selection-label"
+        >
+          <span id="selection-label">Allow row selection</span>
+        </Toggle>
+        <div className="ml-m">{displaySelection(selectedCar)}</div>
+      </div>
       <DataTable
         value={dataCars}
-        footer={displaySelection(selectedCar)}
         selection={selectedCar}
         selectionMode={rowSelection ? 'single' : 'radiobutton'}
         onSelectionChange={(e: DataTableSelectionSingleChangeEvent<CarsData[]>) => setSelectedCar(e.value)}

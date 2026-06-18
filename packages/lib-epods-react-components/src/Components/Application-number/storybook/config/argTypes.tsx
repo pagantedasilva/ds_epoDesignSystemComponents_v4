@@ -37,12 +37,28 @@ export const argTypes = {
     defaultValue: 'EN',
   },
   phase: {
-    description: 'Phase of the component',
+    description:
+      'Phase of the component. Accepts either a built-in registry key (`search`, `examination`, `opposition`, `appeal`, `post grant`, `intake`, `receiving section office`) or a `CustomPhase` object `{ label, code, color, backgroundColor }` for product-specific phases.',
+    options: ['search', 'examination', 'opposition', 'appeal', 'post grant', 'intake', 'receiving section office'],
+    control: {
+      type: 'select',
+      labels: {
+        search: 'Search',
+        examination: 'Examination',
+        opposition: 'Opposition',
+        appeal: 'Appeal',
+        'post grant': 'Post grant',
+        intake: 'Intake',
+        'receiving section office': 'Receiving Section Office',
+      },
+    },
     table: {
       category: 'Layout',
       disable: false,
       type: {
-        summary: 'String',
+        summary: 'TPhaseTypes | CustomPhase',
+        detail:
+          'CustomPhase = { label: string; code: string; color: string; backgroundColor: string }\nUse CSS variables for color / backgroundColor (e.g. var(--epods--color-purple-700)).',
       },
       defaultValue: {
         summary: 'search',

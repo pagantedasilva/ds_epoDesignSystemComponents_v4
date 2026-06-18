@@ -17,8 +17,17 @@ export const argTypes = {
 	},
 	enableShortcutsActions: {
 		table: { category: 'Theme and layout' },
-		control: { type: 'boolean' },},
+		control: { type: 'boolean' },
+	},
 	enableSearch: {
 		table: { category: 'Theme and layout' },
-		control: { type: 'boolean' },}
+		control: { type: 'boolean' },
+	},
+	showActiveToggle: {
+		description: 'Manage the visibility of the toggle to activate/deactivate shortcuts. Available when viewMode is "update".',
+		table: { category: 'Theme and layout' },
+		control: { type: 'boolean' },
+		defaultValue: true,
+	}
 };
+

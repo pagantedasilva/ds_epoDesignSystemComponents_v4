@@ -1,6 +1,5 @@
 import React from 'react';
 import { PanelProps, StatefulPanel } from '..';
-import { PlaceholderComponent } from '../../../Utilities/utils/Storybook/Customs';
 
 import { Decorator } from '../../../Utilities/Storybook/DocsDecorator';
 import { Primary, ArgsTable, PRIMARY_STORY } from '@storybook/addon-docs';
@@ -19,13 +18,7 @@ export default {
   },
 };
 
-export const PlaygroundLite = ({
-  title = 'Panel header',
-  expanded = true,
-  onClick,
-  onKeyDown,
-  ...args
-}: PanelProps) => {
+export const PlaygroundLite = ({ title = 'Panel title', expanded = true, onClick, onKeyDown, ...args }: PanelProps) => {
   return (
     <div
       className="p-m my-0"
@@ -35,7 +28,7 @@ export const PlaygroundLite = ({
       }}
     >
       <StatefulPanel {...args} title={title}>
-        <PlaceholderComponent className="mt-0 mb-0" />
+        Use this area to add text, images or videos.
       </StatefulPanel>
     </div>
   );

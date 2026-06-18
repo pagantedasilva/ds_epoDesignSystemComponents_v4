@@ -1,7 +1,7 @@
 import React from 'react';
 
 import { Panel, StatefulPanel } from '..';
-import { PlaceholderComponent, playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
+import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
 import { Primary } from '@storybook/addon-docs';
 
 export default {
@@ -21,34 +21,38 @@ export default {
 };
 
 export const TreeViewPanels = () => {
-  const title = 'Panel header';
+  const title = 'Panel title';
+  const nestedLevel1Title = 'Nested panel – level 1';
+  const nestedLevel2Title = 'Nested panel – level 2';
+
+  const placeholder = 'Use this area to add text, images or videos.';
 
   return (
     <div className="p-m my-0" style={{ width: '500px', height: '250px' }}>
       <div className="p-m my-0" style={{ width: '500px', height: '250px' }}>
         <StatefulPanel size="compact" rounded="rounded-first" hideBorderBottom title={title}>
-          <PlaceholderComponent className="mt-0 mb-0" />
+          {placeholder}
         </StatefulPanel>
 
         <StatefulPanel size="compact" rounded="rounded-0" hideBorderBottom title={title}>
-          <StatefulPanel size="compact" hideBorderBottom title={'Nested lvl 1'} theme="phantom" hasTreeViewLine>
-            <StatefulPanel size="compact" hideBorderBottom title={'Nested lvl 2'} theme="phantom" hasTreeViewLine>
-              <PlaceholderComponent className="mt-0 mb-0" />
+          <StatefulPanel size="compact" hideBorderBottom title={nestedLevel1Title} theme="phantom" hasTreeViewLine>
+            <StatefulPanel size="compact" hideBorderBottom title={nestedLevel2Title} theme="phantom" hasTreeViewLine>
+              {placeholder}
             </StatefulPanel>
 
             <StatefulPanel
               size="compact"
               rounded="rounded-0"
               hideBorderBottom
-              title={'Nested lvl 2'}
+              title={nestedLevel2Title}
               theme="phantom"
               hasTreeViewLine
             >
-              <PlaceholderComponent className="mt-0 mb-0" />
+              {placeholder}
             </StatefulPanel>
 
-            <StatefulPanel size="compact" title={'Nested lvl 2'} theme="phantom" hasTreeViewLine hideSeparator>
-              <PlaceholderComponent className="mt-0 mb-0" />
+            <StatefulPanel size="compact" title={nestedLevel2Title} theme="phantom" hasTreeViewLine hideSeparator>
+              {placeholder}
             </StatefulPanel>
           </StatefulPanel>
 
@@ -56,20 +60,20 @@ export const TreeViewPanels = () => {
             size="compact"
             rounded="rounded-0"
             hideBorderBottom
-            title={'Nested lvl 1'}
+            title={nestedLevel1Title}
             theme="phantom"
             hasTreeViewLine
           >
-            <PlaceholderComponent className="mt-0 mb-0" />
+            {placeholder}
           </StatefulPanel>
 
-          <StatefulPanel size="compact" title={'Nested lvl 1'} theme="phantom" hasTreeViewLine hideSeparator>
-            <PlaceholderComponent className="mt-0 mb-0" />
+          <StatefulPanel size="compact" title={nestedLevel1Title} theme="phantom" hasTreeViewLine hideSeparator>
+            {placeholder}
           </StatefulPanel>
         </StatefulPanel>
 
         <StatefulPanel size="compact" rounded="rounded-last" title={title}>
-          <PlaceholderComponent className="mt-0 mb-0" />
+          {placeholder}
         </StatefulPanel>
       </div>
     </div>

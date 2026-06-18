@@ -4,7 +4,7 @@ Enforced usage of version-specific aliases for `@epo/epods-react-components` to 
 All consumers `@epo/epods-react-components` starting from version 4 must install the package using an alias that targets the appropriate major version:
 
 ```
-  npm install @epo/epods-react-components@npm:@epo/epods-react-components-v4@^4.9.1
+  npm install @epo/epods-react-components@npm:@epo/epods-react-components-v4@^4.10.0
 ```
 
 Please update your package.json accordingly.
@@ -12,18 +12,51 @@ Please update your package.json accordingly.
 > ⚠️ **IMPORTANT!**
 > Omitting the alias may result in incorrect version resolution or package unavailability due to GAR cleanup routines.
 
+## 4.10.0 (2026-06-17)
+
+### Feat
+
+- **TimePicker**: introduced a new component ([README](../packages/lib-epods-react-components/src/Components/Time-picker/README.md), [#657](https://git.epo.org/design-system/ds_epoDesignSystemComponents_v4/pull/657))
+- **Keyboard Shortcuts**: added a `showActiveToggle` prop to manage the visibility of the toggle to activate/deactivate shortcuts ([#678](https://git.epo.org/design-system/ds_epoDesignSystemComponents_v4/pull/678))
+- **AppSwitcherWrapper**: added the `awb_case_manager`, `awb_task_manager` and `awb_bds` application cards ([#686](https://git.epo.org/design-system/ds_epoDesignSystemComponents_v4/pull/686))
+- **ApplicationNumber**: extended a `phase?: TPhaseTypes | CustomPhase;` prop by accepting custom phase ([#654](https://git.epo.org/design-system/ds_epoDesignSystemComponents_v4/pull/654))
+- **EPO-DS-Icon-Font-V3** (Experimental): implemented updates from `EPO-DS-Icon-Font-V3` releases [v0.9.0 - v0.11.0](https://git.epo.org/design-system/icon-library/releases) ([#713](https://git.epo.org/design-system/ds_epoDesignSystemComponents_v4/pull/713)):
+  - added new icons: `CDM_logo` (`client_data_management`), `image_search`, `xml_doc`, `request_acceleration`, `ampersand` and `standard_deficiency`
+  - updated the `english_language`, `french_language`, `deutsch_language`, `standard_clauses` and `strikethrough_s` icons
+- **Tabs** ([#683](https://git.epo.org/design-system/ds_epoDesignSystemComponents_v4/pull/683)):
+  - added an `arrowsOverrides` prop for overriding the tab overflow arrows
+  - added a `tabsWrapperProps` prop for passing the props to the `div` wrapper around the tabs and arrows
+
+### Bug fixes
+
+- **Dependencies**: added the `@radix-ui/react-id` and replaced React 18 `useId()` implementations across components to maintain support for React 17 ([#649](https://git.epo.org/design-system/ds_epoDesignSystemComponents_v4/pull/649))
+- **Tag**: fixed the border and background colours for all tags with `outline` theme in `disabled` state ([#502](https://git.epo.org/design-system/ds_epoDesignSystemComponents_v4/pull/502))
+- **DropdownButton**: fixed an inconsistent behaviour in the popover controlled mode ([#693](https://git.epo.org/design-system/ds_epoDesignSystemComponents_v4/pull/693))
+
+### Documentation
+
+- **DataTable** (Storybook): refined the stories:
+    - `Information/DataTable/Selection/Checkbox`
+    - `Information/DataTable/Selection/Radio`
+    - `Information/DataTable/Selection/Multiple`
+    - `Information/DataTable/Selection/Single`
+    - `Information/DataTable/Edit/Edit Row`
+- **HeaderNeutral** (Storybook): enhanced the UX copy, i.e. button and tooltip content, across the stories
+
+---
+ 
 ## 4.9.1 (2026-05-07)
 
 ### Feat
 
 - **PrimeReact styling**: refactored the styling structure for the `primereact-sass-theme` integration ([#589](https://git.epo.org/design-system/ds_epoDesignSystemComponents_v4/pull/589)):
+
   - simplified `extensions.scss` to act only as an import entry point for component-level styles
   - moved the custom overrides into dedicated partials, e.g. `_carousel.scss`
   - stopped modifying base theme files directly (treated as read-only)
   - improved a separation between vendor theme and custom overrides
- 
-- **Utilities**: extended a `ComponentWrapper` map with a `nav` tag and a theming `borderRadius` utility ([#656](https://git.epo.org/design-system/ds_epoDesignSystemComponents_v4/pull/656))
 
+- **Utilities**: extended a `ComponentWrapper` map with a `nav` tag and a theming `borderRadius` utility ([#656](https://git.epo.org/design-system/ds_epoDesignSystemComponents_v4/pull/656))
 
 ### Bug fixes
 
@@ -36,13 +69,12 @@ Please update your package.json accordingly.
   - adjusted a type for `item.name` to accept React.ReactNode
   - made the types `swapSession` and `editName` optional
 
-
 ### Documentation
 
 - **Typography**: added a documentation [section](https://git.epo.org/design-system/ds_epoDesignSystemComponents_v4/blob/develop/packages/lib-epods-react-components/src/Pages/Documentation/markdown/Technical/FONTS.md) that covers font usage and troubleshooting
 - **DataTable** (Storybook): refactored and enhanced the stories to ensure consistency with the UI kit
 - **HeaderNeutral** (Storybook): enhanced the stories to ensure consistency with the UI kit
- 
+
 ---
 
 ## 4.9.0 (2026-04-16)

@@ -1,5 +1,5 @@
 import { TabsProps } from 'baseui/tabs-motion';
-import { ReactNode } from 'react';
+import React, { ReactNode } from 'react';
 import { BaseCustomProps } from '../../Utilities/types/SharedProps';
 
 export declare const TType: {
@@ -26,24 +26,87 @@ export type TItem = {
   icon?: ReactNode;
 };
 
+interface ArrowsOverrides {
+  /**
+   * Override for the right arrow that appears if the last tab is out of view.
+   */
+  right?: ReactNode | ((props: React.HTMLAttributes<HTMLElement> & { activeKey?: React.Key }) => ReactNode);
+  /**
+   * Override for the left arrow that appears if the first tab is out of view.
+   */
+  left?: ReactNode | ((props: React.HTMLAttributes<HTMLElement> & { activeKey?: React.Key }) => ReactNode);
+}
+
+interface Internal {
+  /**
+   * Overrides for the tab overflow arrows.
+   */
+  arrowsOverrides?: ArrowsOverrides;
+  /**
+   * Props passed to the `div` wrapper around the tabs and arrows.
+   */
+  tabsWrapperProps?: React.DetailedHTMLProps<React.HTMLAttributes<HTMLDivElement>, HTMLDivElement>;
+}
+
 /**
  * ---------------------------------
  * Dummy and Smart shared props
  * ----------------------------------
  */
 export interface ISharedOwnProps {
+  /**
+   * Tab content rendered as children. Use either `children` or `items`, not both.
+   */
   children?: ReactNode;
+  /**
+   * List of tab items to render. Use either `children` or `items`, not both.
+   */
   items?: TItem[];
+  /**
+   * Controls how tabs are distributed in the tab list (e.g. `"intrinsic"` or `"fixed"`).
+   */
   fill?: string;
+  /**
+   * Shows left/right navigation arrows when tabs overflow the available width.
+   */
   arrows?: boolean;
+  /**
+   * Index of the tab that is active on initial render. Defaults to `0`.
+   */
   initTab?: number;
+  /**
+   * Moves the active tab indicator to the opposite side (top for horizontal, left for vertical).
+   */
   reverse?: boolean;
+  /**
+   * Applies a heading background color to the tab list bar.
+   */
   headerColor?: boolean;
+  /**
+   * Additional CSS class name applied to the component wrapper.
+   */
   className?: string;
+  /**
+   * Shrinks the tab list to fit its content width instead of stretching to full width.
+   */
   fitTabs?: boolean;
+  /**
+   * Hides the active-tab underline indicator when set to `true`.
+   */
   noUnderline?: boolean;
+  /**
+   * Sets the size of the tab labels. Accepts `"default"`, `"compact"`, `"large"` or `"mini"`.
+   */
   size?: TSize;
+  /**
+   * Callback fired when the active tab changes. Receives the new active tab key.
+   */
   onTabChange?: ({ activeKey }: { activeKey: React.Key }) => void;
+  /**
+   * Internal props for adjusting the component's look and behavior.
+   * @note For internal use only.
+   */
+  __internal?: Internal;
 }
 
 export interface ITabsPropsLite extends Omit<TabsProps, 'children' | 'size'> {}

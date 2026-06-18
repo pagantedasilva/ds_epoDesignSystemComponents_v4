@@ -35,11 +35,7 @@ export const PlaygroundLite = ({ error, positive, disabled, size, warning, ...ar
         disabled={disabled}
         warning={warning}
         size={size}
-        label={
-          <>
-            Input example <span className="regular">(optional)</span>
-          </>
-        }
+        label={<>Input field label</>}
       >
         <Input
           {...args}

@@ -1,11 +1,25 @@
-import { TPhaseColors, TProcedureLanguageColors, TSize } from './types';
+import { CustomPhase, TPhaseColors, TProcedureLanguageColors, TSize } from './types';
 import { focusRing } from '../../Themes/base/focusRing';
 import { borderColor } from '../../Utilities/utils/Theming';
 import { ApplicationNumberThemes } from './themes';
 import { StyleObject } from 'styletron-react';
+import { PHASES } from './constants';
+import { isCustomPhase, isPhaseValid } from './utils';
 
-export const applicationPhaseStyle = (phase: string, size: TSize) => {
-  const { label, ...rest } = getPhaseDetails(phase);
+export const getPhaseLabel = (phase: string | CustomPhase): string => {
+  if (isCustomPhase(phase)) return phase.label;
+  if (isPhaseValid(phase)) return getPhaseDetails(phase).label;
+  return '';
+};
+
+export const getPhaseStyle = (phase: string | CustomPhase, size: TSize): StyleObject => {
+  const effective: string | CustomPhase = isCustomPhase(phase) || isPhaseValid(phase) ? phase : 'default';
+  return applicationPhaseStyle(effective, size);
+};
+
+export const applicationPhaseStyle = (phase: string | CustomPhase, size: TSize): StyleObject => {
+  // `label` is metadata, not a CSS rule — strip it before spreading the rest into the style block.
+  const { label: _label, ...rest } = getPhaseDetails(phase);
 
   const phasePadding = ApplicationNumberThemes.procedurePadding(size);
   const fontSize = ApplicationNumberThemes.fontSize(size);
@@ -34,7 +48,7 @@ export const applicationPhaseStyle = (phase: string, size: TSize) => {
   };
 };
 
-export const applicationLanguageStyle = (procedureCode: string, size: TSize) => {
+export const applicationLanguageStyle = (procedureCode: string, size: TSize): StyleObject => {
   const languageStyle = getApplicationNumbeProcedureAndLanguageColors(procedureCode);
 
   const languagePadding = ApplicationNumberThemes.languagePadding(size);
@@ -98,7 +112,7 @@ export const applicationProcedureStyle = (
   };
 };
 
-export const applicationNumberDossierLines = (procedureCode: string) => {
+export const applicationNumberDossierLines = (procedureCode: string): StyleObject => {
   const procedureStyle = getApplicationNumbeProcedureAndLanguageColors(procedureCode);
 
   return {
@@ -115,7 +129,7 @@ export const applicationNumberDossierLines = (procedureCode: string) => {
   };
 };
 
-export const applicationNumberDossierNumber = (size: TSize) => {
+export const applicationNumberDossierNumber = (size: TSize): StyleObject => {
   const fontSize = ApplicationNumberThemes.fontSize(size);
   const lineHeight = ApplicationNumberThemes.lineHeight(size);
 
@@ -133,7 +147,7 @@ export const applicationNumberDossierNumber = (size: TSize) => {
   };
 };
 
-export const applicationNumberPublicationNumber = (size: TSize) => {
+export const applicationNumberPublicationNumber = (size: TSize): StyleObject => {
   const fontSize = ApplicationNumberThemes.fontSize(size);
   const lineHeight = ApplicationNumberThemes.lineHeight(size);
 
@@ -167,7 +181,6 @@ const noneBorders = {
 };
 
 const cssDefaultPhaseStyling = () => ({
-  code: 'D',
   label: '',
   color: 'var(--epods--color-bg)',
   backgroundColor: 'var(--epods--color-bg)',
@@ -185,7 +198,7 @@ const cssDefaultPhaseStyling = () => ({
   borderLeftColor: 'var(--epods--color-text-primary)',
 });
 
-export const cssApplicationNumberContainer = () => ({
+export const cssApplicationNumberContainer = (): StyleObject => ({
   borderTopWidth: '0px',
   borderRightWidth: '0px',
   borderBottomWidth: '0px',
@@ -203,79 +216,88 @@ export const cssApplicationNumberContainer = () => ({
   borderRadius: 'var(--epods--border-radius)',
 });
 
-export const getPhaseDetails = (phaseKey: string = 'default') => {
+/**
+ * Visual style map for built-in phases. Keyed by the same keys as `PHASES` (in `constants.ts`),
+ * which guarantees label / code stay in sync with the visual definition.
+ */
+const PHASE_VISUALS = {
+  search: {
+    color: ApplicationNumberThemes.phaseSearchColor,
+    backgroundColor: ApplicationNumberThemes.phaseSearchBackgroundColor,
+    ...noneBorders,
+  },
+  examination: {
+    color: ApplicationNumberThemes.phaseExaminationColor,
+    backgroundColor: ApplicationNumberThemes.phaseExaminationBackgroundColor,
+    ...noneBorders,
+  },
+  opposition: {
+    color: ApplicationNumberThemes.phaseOppositionColor,
+    backgroundColor: ApplicationNumberThemes.phaseOppositionBackgroundColor,
+    ...noneBorders,
+  },
+  appeal: {
+    color: ApplicationNumberThemes.phaseAppealColor,
+    backgroundColor: ApplicationNumberThemes.phaseAppealBackgroundColor,
+    ...noneBorders,
+  },
+  'post grant': {
+    color: ApplicationNumberThemes.phasePostGrandColor,
+    backgroundColor: ApplicationNumberThemes.phasePostGrandBackgroundColor,
+    ...noneBorders,
+  },
+  intake: {
+    color: ApplicationNumberThemes.phaseIntakeColor,
+    backgroundColor: ApplicationNumberThemes.phaseIntakeBackgroundColor,
+    ...noneBorders,
+  },
+  'receiving section office': {
+    color: ApplicationNumberThemes.phaseReceivingSectionOfficeColor,
+    backgroundColor: ApplicationNumberThemes.phaseReceivingSectionOfficeBackgroundColor,
+    ...noneBorders,
+  },
+} as const;
+
+export const getPhaseDetails = (phaseKey: string | CustomPhase = 'default') => {
+  if (isCustomPhase(phaseKey)) {
+    return {
+      label: phaseKey.label,
+      color: phaseKey.color,
+      backgroundColor: phaseKey.backgroundColor,
+      ...noneBorders,
+    };
+  }
+
+  const key = phaseKey.toLowerCase();
   const phase: TPhaseColors = {
-    search: {
-      code: 'S',
-      label: 'Search',
-      color: ApplicationNumberThemes.phaseSearchColor,
-      backgroundColor: ApplicationNumberThemes.phaseSearchBackgroundColor,
-      ...noneBorders,
-    },
-    examination: {
-      code: 'E',
-      label: 'Examination',
-      color: ApplicationNumberThemes.phaseExaminationColor,
-      backgroundColor: ApplicationNumberThemes.phaseExaminationBackgroundColor,
-      ...noneBorders,
-    },
-    opposition: {
-      code: 'O',
-      label: 'Opposition',
-      color: ApplicationNumberThemes.phaseOppositionColor,
-      backgroundColor: ApplicationNumberThemes.phaseOppositionBackgroundColor,
-      ...noneBorders,
-    },
-    appeal: {
-      code: 'A',
-      label: 'Appeal',
-      color: ApplicationNumberThemes.phaseAppealColor,
-      backgroundColor: ApplicationNumberThemes.phaseAppealBackgroundColor,
-      ...noneBorders,
-    },
-    'post grant': {
-      code: 'P',
-      label: 'Post grant',
-      color: ApplicationNumberThemes.phasePostGrandColor,
-      backgroundColor: ApplicationNumberThemes.phasePostGrandBackgroundColor,
-      ...noneBorders,
-    },
-    intake: {
-      code: 'I',
-      label: 'Intake',
-      color: ApplicationNumberThemes.phaseIntakeColor,
-      backgroundColor: ApplicationNumberThemes.phaseIntakeBackgroundColor,
-      ...noneBorders,
-    },
-    'receiving section office': {
-      code: 'R',
-      label: 'Receiving Section Office',
-      color: ApplicationNumberThemes.phaseReceivingSectionOfficeColor,
-      backgroundColor: ApplicationNumberThemes.phaseReceivingSectionOfficeBackgroundColor,
-      ...noneBorders,
-    },
+    ...Object.fromEntries(
+      Object.entries(PHASES).map(([phaseName, { label }]) => [
+        phaseName,
+        { label, ...PHASE_VISUALS[phaseName as keyof typeof PHASE_VISUALS] },
+      ])
+    ),
     default: cssDefaultPhaseStyling(),
   };
-  const key = phaseKey.toLowerCase();
-  const phaseColors = {
-    label: phase[key].label,
-    color: phase[key].color,
-    backgroundColor: phase[key].backgroundColor,
-    borderTopWidth: phase[key].borderTopWidth,
-    borderRightWidth: phase[key].borderRightWidth,
-    borderBottomWidth: phase[key].borderBottomWidth,
-    borderLeftWidth: phase[key].borderLeftWidth,
-    borderTopStyle: phase[key].borderTopStyle,
-    borderRightStyle: phase[key].borderRightStyle,
-    borderBottomStyle: phase[key].borderBottomStyle,
-    borderLeftStyle: phase[key].borderLeftStyle,
-    borderTopColor: phase[key].borderTopColor,
-    borderRightColor: phase[key].borderRightColor,
-    borderBottomColor: phase[key].borderBottomColor,
-    borderLeftColor: phase[key].borderLeftColor,
-  };
 
-  return phaseColors || cssDefaultPhaseStyling();
+  const entry = phase[key] ?? cssDefaultPhaseStyling();
+
+  return {
+    label: entry.label,
+    color: entry.color,
+    backgroundColor: entry.backgroundColor,
+    borderTopWidth: entry.borderTopWidth,
+    borderRightWidth: entry.borderRightWidth,
+    borderBottomWidth: entry.borderBottomWidth,
+    borderLeftWidth: entry.borderLeftWidth,
+    borderTopStyle: entry.borderTopStyle,
+    borderRightStyle: entry.borderRightStyle,
+    borderBottomStyle: entry.borderBottomStyle,
+    borderLeftStyle: entry.borderLeftStyle,
+    borderTopColor: entry.borderTopColor,
+    borderRightColor: entry.borderRightColor,
+    borderBottomColor: entry.borderBottomColor,
+    borderLeftColor: entry.borderLeftColor,
+  };
 };
 
 const getApplicationNumbeProcedureAndLanguageColors = (procedureCode: string = 'DEFAULT') => {

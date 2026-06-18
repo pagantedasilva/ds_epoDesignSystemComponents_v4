@@ -1,13 +1,12 @@
 //import { DocAvatar as Avatar } from './AvatarDoc';
-import React, { useId } from 'react';
-import { getStorybookBaseTableConfig } from '../../../Utilities/types/SharedProps';
-import { Sidebar, SidebarGroup, SidebarGroupProps, SidebarItem, SideBarProps } from '..';
+import React from 'react';
+import { Sidebar, SidebarGroup, SidebarGroupProps, SidebarItem } from '..';
 import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
-import { Title, Subtitle, Description, Primary, ArgsTable, Stories, PRIMARY_STORY } from '@storybook/addon-docs';
-import { focusRing } from '../../../Themes/base/focusRing';
+import { Primary } from '@storybook/addon-docs';
 import { useStyletron } from '../../../Themes';
-import { Button } from '../../Button';
 import { StatefulPopover } from '../../Popover';
+import { useId } from '@radix-ui/react-id';
+
 export default {
   title: 'Navigation/Sidebar/Theme and layout/Signal Options',
   component: Sidebar,

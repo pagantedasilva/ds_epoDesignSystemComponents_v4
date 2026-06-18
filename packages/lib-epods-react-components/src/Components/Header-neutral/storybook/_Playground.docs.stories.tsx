@@ -207,7 +207,7 @@ export const PlaygroundLite = ({ ...args }: HeaderNeutralProps) => {
           [ActiveSideCanvas.SECOND_WINDOW]: {
             buttonProps: {
               isEnabled: is2ndWindowEnabled,
-              tooltip: 'Storybook 2ndWindow',
+              tooltip: 'Second window',
               dataProjectMatomoId: 'click-2ndWindow-project',
               onClick: (event) => console.log(event),
             },
@@ -216,7 +216,7 @@ export const PlaygroundLite = ({ ...args }: HeaderNeutralProps) => {
             buttonProps: {
               isEnabled: isHelpEnabled,
               disableDefaultBehavior: isHelpDefaultBehaviorDisabled,
-              tooltip: { open: 'close help', close: 'open help' },
+              tooltip: 'Help',
               dataProjectMatomoId: 'click-help-project',
               onClick: (event) => {
                 console.log(event);
@@ -233,7 +233,7 @@ export const PlaygroundLite = ({ ...args }: HeaderNeutralProps) => {
           [ActiveSideCanvas.SETTINGS]: {
             buttonProps: {
               isEnabled: isSettingsEnabled,
-              tooltip: { open: 'close settings', close: 'open settings' },
+              tooltip: 'Settings',
               dataProjectMatomoId: 'click-settings-project',
               onClick: (event) => {
                 console.log('settings clicked', event);
@@ -247,7 +247,7 @@ export const PlaygroundLite = ({ ...args }: HeaderNeutralProps) => {
           [ActiveSideCanvas.APP_SWITCHER]: {
             buttonProps: {
               isEnabled: isAppSwitcherEnabled,
-              tooltip: { open: 'close app switcher', close: 'open app switcher' },
+              tooltip: 'App switcher',
               dataProjectMatomoId: 'click-appSwitcher-project',
             },
             sideCanvasProps: {
@@ -268,13 +268,48 @@ export const PlaygroundLite = ({ ...args }: HeaderNeutralProps) => {
           focusLockOverrides: { disabled: isFocusLockDisabled },
         }}
       />
-      <div>
-        <p className="text-bold">Status</p>
+      <div className="mt-xl">
+        <p className="text-bold">State of neutral header elements</p>
         <p>Sidebar is {isSidebarOpen ? 'open' : 'closed'}</p>
         <p>Family CCD is {isFamilyCCDOpen ? 'open' : 'closed'}</p>
         <p>OCR panel is {isOCROpen ? 'open' : 'closed'}</p>
-        <p className="text-bold">Change the state show/hide Header elements</p>
-        <div>
+        <div className="mt-m">
+          <Button
+            theme="toggle"
+            isSelected={isLeftLayoutDisplayed}
+            onClick={() => {
+              setIsLeftLayoutDisplayed(!isLeftLayoutDisplayed);
+            }}
+            iconBefore={isLeftLayoutDisplayed ? 'visibility_off' : 'visibility'}
+            className="mr-m"
+          >
+            {isLeftLayoutDisplayed ? 'Hide left layout' : 'Show left layout'}
+          </Button>
+          <Button
+            theme="toggle"
+            isSelected={isRightLayoutDisplayed}
+            onClick={() => {
+              setIsRightLayoutDisplayed(!isRightLayoutDisplayed);
+            }}
+            iconBefore={isRightLayoutDisplayed ? 'visibility_off' : 'visibility'}
+            className="mr-m"
+          >
+            {isRightLayoutDisplayed ? 'Hide right layout' : 'Show right layout'}
+          </Button>
+          <Button
+            theme="toggle"
+            isSelected={hasMoreUtilityButtons}
+            onClick={() => {
+              console.log('Change the state');
+              setHasMoreUtilityButtons(!hasMoreUtilityButtons);
+            }}
+            iconBefore={hasMoreUtilityButtons ? 'visibility_off' : 'visibility'}
+            className="mr-m"
+          >
+            {hasMoreUtilityButtons ? 'Hide extra utility buttons' : 'Show extra utility buttons'}
+          </Button>
+        </div>
+        <div className="mt-m">
           <Button
             theme="toggle"
             isSelected={isSidebarToggleButton}
@@ -286,31 +321,6 @@ export const PlaygroundLite = ({ ...args }: HeaderNeutralProps) => {
           >
             {isSidebarToggleButton ? 'Hide Sidebar button' : 'Show Sidebar button'}
           </Button>
-          <Button
-            theme="toggle"
-            isSelected={isLeftLayoutDisplayed}
-            onClick={() => {
-              setIsLeftLayoutDisplayed(!isLeftLayoutDisplayed);
-            }}
-            iconBefore={isLeftLayoutDisplayed ? 'visibility_off' : 'visibility'}
-            className="mr-m"
-          >
-            {isLeftLayoutDisplayed ? 'Hide Left Layout' : 'Show Left Layout'}
-          </Button>
-          <Button
-            theme="toggle"
-            isSelected={isRightLayoutDisplayed}
-            onClick={() => {
-              setIsRightLayoutDisplayed(!isRightLayoutDisplayed);
-            }}
-            iconBefore={isSettingsEnabled ? 'visibility_off' : 'visibility'}
-            className="mr-m"
-          >
-            {isRightLayoutDisplayed ? 'Hide Right Layout' : 'Show Right Layout'}
-          </Button>
-        </div>
-        <hr></hr>
-        <div>
           <Button
             theme="toggle"
             isSelected={isSettingsEnabled}
@@ -342,7 +352,7 @@ export const PlaygroundLite = ({ ...args }: HeaderNeutralProps) => {
             iconBefore={is2ndWindowEnabled ? 'visibility_off' : 'visibility'}
             className="mr-m"
           >
-            {is2ndWindowEnabled ? 'Hide 2nd window button' : 'Show 2nd window button'}
+            {is2ndWindowEnabled ? 'Hide Second window button' : 'Show Second window button'}
           </Button>
           <Button
             theme="toggle"
@@ -355,18 +365,8 @@ export const PlaygroundLite = ({ ...args }: HeaderNeutralProps) => {
           >
             {isAppSwitcherEnabled ? 'Hide App switcher button' : 'Show App switcher button'}
           </Button>
-          <Button
-            theme="toggle"
-            isSelected={hasMoreUtilityButtons}
-            onClick={() => {
-              console.log('Change the state');
-              setHasMoreUtilityButtons(!hasMoreUtilityButtons);
-            }}
-            iconBefore={hasMoreUtilityButtons ? 'visibility_off' : 'visibility'}
-            className="mr-m"
-          >
-            {hasMoreUtilityButtons ? 'Remove extra utilities button' : 'Add extra utilities button'}
-          </Button>
+        </div>
+        <div className="mt-m">
           <Button
             theme="toggle"
             isSelected={isFocusLockDisabled}
@@ -378,12 +378,12 @@ export const PlaygroundLite = ({ ...args }: HeaderNeutralProps) => {
           </Button>
           <Button
             theme="toggle"
-            isSelected={isHelpDefaultBehaviorDisabled}
+            isSelected={!isHelpDefaultBehaviorDisabled}
             onClick={() => setIsHelpDefaultBehaviorDisabled(!isHelpDefaultBehaviorDisabled)}
             iconBefore="link"
             className="mr-m"
           >
-            {isHelpDefaultBehaviorDisabled ? 'Disable Help custom behavior' : 'Enable Help custom behavior'}
+            {isHelpDefaultBehaviorDisabled ? 'Disable Help custom behaviour' : 'Enable Help custom behaviour'}
           </Button>
         </div>
       </div>

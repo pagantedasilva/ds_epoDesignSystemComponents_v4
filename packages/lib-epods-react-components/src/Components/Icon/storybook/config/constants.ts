@@ -28,6 +28,32 @@ const base64_490 = [
   `plus`,
   `minus`,
 ];
+const base64_410 = [
+  `xml_doc`,
+  `wallet`,
+  `standard_deficiency`,
+  `request_acceleration`,
+  `library_add`,
+  `insert_invitation`,
+  `insert_chart`,
+  `image_search`,
+  `history`,
+  `client_data_management`,
+  `brightness_7`,
+  `brightness_6`,
+  `brightness_5`,
+  `battery_full`,
+  `assessment`,
+  `ampersand`,
+  `add_to_photos`,
+  `CDM_logo`,
+  // updated
+  'standard_clauses',
+  'strikethrough_s',
+  'english_language',
+  'french_language',
+  'deutsch_language',
+];
 /*
  * SVG releases
  */
@@ -65,6 +91,7 @@ export const VERSION_MAPPING = {
     'v4.3': base64_430,
     'v4.5': base64_450,
     'v4.9': base64_490,
+    'v4.10': base64_410,
   },
 } as const;
 

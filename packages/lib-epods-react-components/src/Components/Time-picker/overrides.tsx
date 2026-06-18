@@ -1,227 +1,228 @@
+import { mergeOverrides } from 'baseui';
+import { SelectOverrides, SelectProps } from 'baseui/select';
 import React from 'react';
-import { StyledDropdown } from 'baseui/select';
-import {
-  dropdownStatusStyle,
-  valueContainerPaddingStyles,
-  optionContentStyle,
-  inputSizesStyle,
-  rootStyle,
-  popOverBodyStyle,
-} from './styles';
-import { MIcon } from '../Icon';
-import { getHTMLAttributes } from '../../Utilities/utils/Funtions/data-aria-attrs';
-import { marginSize, paddingSize, CloseIconComponent } from '../../Utilities/utils/Theming';
-import { getBaseCustomProps, getFormCustomProps } from '../../Utilities/types/SharedProps';
+import { StyleObject } from 'styletron-react';
 import meta from '../../meta-data.json';
+import { getBaseCustomProps, getFormCustomProps } from '../../Utilities/types/SharedProps';
+import { getHTMLAttributes } from '../../Utilities/utils/Funtions/data-aria-attrs';
+import { popOverBodyStyle } from '../Select/styles';
+import { TimePickerProps } from './types';
+import { ValueContainer } from './components/ValueContainer';
+import { SelectArrow } from './components/SelectArrow';
+import { timePickerStyles } from './styles';
+import { CloseIconComponent, paddingSize } from '../../Utilities/utils/Theming';
+import { InputComponent } from './components/InputComponent';
 
-const getOverrideDropdownElement = (props: any) => {
-  return React.forwardRef<any, any>((p, ref) => {
-    const { dropdownTopElement = null, dropdownBottomElement = null } = props;
-    return (
-      <>
-        {dropdownTopElement}
-        <StyledDropdown {...p} ref={ref} />
-        {dropdownBottomElement}
-      </>
-    );
-  });
-};
+const selectOverrides = ({
+  css,
+  props,
+}: {
+  css: (a: StyleObject) => string;
+  props: TimePickerProps & {
+    ref: React.RefObject<HTMLDivElement>;
+    setValue: React.Dispatch<React.SetStateAction<Date | null>>;
+    controlRef: any;
+    setErrorMessage: (value: string) => void;
+    errorMessage: string;
+  };
+}): SelectOverrides => {
+  const {
+    className,
+    popoverProps,
+    size,
+    tabIndex,
+    id,
+    disabled,
+    maxDropdownHeight,
+    positive,
+    setValue,
+    setErrorMessage,
+    errorMessage,
+    controlRef,
+  } = props;
 
-export const overrides = (props: any, isExpanded: boolean, positive: boolean, icon: string, css: any) => {
   const HTMLAttrs = getHTMLAttributes(props);
+
+  const {
+    dropdownListItemStyles,
+    controlContainerStyles,
+    dropdownContainerStyles,
+    dropdownStyles,
+    inputStyles,
+    optionContentStyles,
+    placeholderStyles,
+    rootStyles,
+    singleValueStyles,
+    valueContainerStyles,
+  } = timePickerStyles({
+    disabled,
+    maxDropdownHeight,
+    positive,
+    size,
+  });
 
   return {
     Root: {
-      style: () => {
-        return { ...rootStyle() };
-      },
+      style: () => rootStyles,
       props: {
-        className: props.className,
+        className,
         ...getBaseCustomProps(props),
         ...HTMLAttrs.dataProps,
+        'data-epo': 'epo-dropdown-root',
       },
     },
-    /* BORDES AND COLORS */
-    ControlContainer: {
-      style: ({ $isFocused, $error, $disabled }) => {
-        return {
-          ...(dropdownStatusStyle($error, positive, $isFocused, $disabled, props.readOnly) as any),
-          ...props.ControlContainerStyle,
-        };
-      },
-      props: { 'data-epo': `epo-dropdown-${meta.version}`, part: `epo-dropdown-${meta.version}` },
-    },
-    /* SPACING */
-    SingleValue: {
-      style: () => {
-        return { ...inputSizesStyle(props) };
-      },
-    },
-    Input: {
-      style: () => {
-        return {
-          ...inputSizesStyle(props),
-        };
-      },
-      props: {
-        ...getFormCustomProps(props),
-        ...props.InputProps,
-        ...HTMLAttrs.ariaProps,
-        autoComplete: 'off',
-        readOnly: props.multi && props.searchable ? true : undefined,
-        tabIndex: props.tabIndex || 0,
-      },
-    },
-    Placeholder: {
-      style: () => {
-        const display = props.preset === 'multi' ? { display: 'none' } : {};
-        return {
-          ...display,
-          ...inputSizesStyle(props),
-          color: 'var(--epods--color-text-secondary)',
-        };
-      },
-    },
-    ValueContainer: {
-      style: () => {
-        return {
-          cursor: props.preset === 'multi' ? 'pointer' : undefined,
-          ...(valueContainerPaddingStyles(props) as any), // left paddings
-          color: 'var(--epods--color-text-primary)',
-        };
-      },
-    },
-    /* CHEVRON */
-    SelectArrow: {
-      component: () => (
-        <span
-          className={css({
-            pointerEvents: 'none',
-            display: 'block',
-            height: '18px',
-            lineHeight: 'var(--epods--font-size-p)',
-          })}
-        >
-          <MIcon
-            icon={isExpanded ? 'keyboard_arrow_up' : 'keyboard_arrow_down'}
-            color={props.disabled ? 'var(--epods--color-text-disabled)' : 'var(--epods--color-text-primary)'}
-            size="small"
-          />{' '}
-          {/* grey 950 */}
-        </span>
-      ),
-    },
-    // Clear icon
     ClearIcon: {
-      component: ({
-        $isFocused,
-        $isFocusVisible,
-        $disabled,
-        $size,
-        $error,
-        $positive,
-        $required,
-        $adjoined,
-        ...args
-      }: any) => {
-        /* const onKeyPress = (e: any) => {
-					e.target?.click();
-				};
- */
+      component: ({ onClick }) => {
+        const handleClick = (e: Event) => {
+          onClick(e);
+          setValue(null);
+        };
+
         return (
           <CloseIconComponent
-            style={{
-              display: 'block',
-              height: '18px',
-              lineHeight: 'var(--epods--font-size-p)',
-            }}
+            size="default"
             placement="left"
-            {...args}
-            aria-label={undefined}
             tooltipContent="Clear"
+            aria-label="Clear"
+            onClick={handleClick}
           />
         );
       },
     },
-    IconsContainer: {
-      style: () => {
-        return {
-          paddingRight: props.iconAfter ? '0' : '12px', // Trick to hide the original icon
-        };
+    ControlContainer: {
+      style: ({ $isFocused, $error, $disabled, ...rest }) =>
+        controlContainerStyles({ $error, $disabled, $isFocused, ...rest }),
+      props: {
+        ref: props.ref,
+        'data-epo': `epo-dropdown-${meta.version}`,
+        part: `epo-dropdown-${meta.version}`,
       },
     },
-    /* ICON AND SEARCH ICON */
-    SearchIcon: {
-      component: () => {
-        const _iconSize =
-          props.size === 'large'
-            ? 'var(--epods--dropdown-large-icon-size)'
-            : 'var(--epods--dropdown-default-icon-size)';
-        return <MIcon icon={icon} size={_iconSize} color={'var(--epods--color-text-primary)'} />;
+    ValueContainer: {
+      style: () => valueContainerStyles,
+      component: ({ $disabled, $size, children, ref }) => (
+        <ValueContainer disabled={$disabled} size={$size} css={css} ref={ref}>
+          {children}
+        </ValueContainer>
+      ),
+    },
+    SingleValue: { style: singleValueStyles },
+    Input: {
+      component: InputComponent,
+      style: () => inputStyles,
+      props: {
+        id: id,
+        ...getFormCustomProps(props),
+        ...HTMLAttrs.ariaProps,
+        autoComplete: 'off',
+        tabIndex: tabIndex || 0,
+        'data-epo': 'epo-dropdown-input',
+        controlRef,
+        errorMessage,
+        setErrorMessage,
       },
     },
-    /* DROPDOWN */
-
+    Placeholder: {
+      style: () => placeholderStyles,
+    },
+    IconsContainer: { style: { paddingRight: 'var(--epods--space-inset-s)' } },
+    SelectArrow: {
+      component: ({ $disabled, $isOpen, ref }) => (
+        <SelectArrow disabled={$disabled} isOpen={$isOpen} css={css} ref={ref} />
+      ),
+    },
     Popover: {
       props: {
-        ...props.PopoverProps,
-        overrides: {
-          Body: {
-            style: () => ({
-              ...popOverBodyStyle(),
-            }),
-            props: {
-              ...props.PopoverBodyProps,
-              'data-epo': `epo-dropdown-${meta.version}`,
-              part: `epo-dropdown-${meta.version}`,
+        ...popoverProps,
+        popperOptions: {
+          modifiers: {
+            offset: {
+              offset: `0,2`,
             },
           },
         },
-      },
-    },
-    OptionContent: {
-      style: ({ $selected, $isHighlighted }) => {
-        return { ...optionContentStyle($selected, $isHighlighted, props) };
-      },
-    },
-    DropdownListItem: {
-      style: () => {
-        return {
-          ...marginSize('0', '0', '0', '0'),
-          ...paddingSize('0', '0', '0', '0'),
-          fontSize: 'var(--epods--font-size-p)',
-          backgroundColor: 'var(--epods--color-bg-third-elevation)',
-        };
+        overrides: mergeOverrides(
+          {
+            Body: {
+              style: () => ({
+                ...popOverBodyStyle(),
+                ...paddingSize(
+                  'var(--epods--space-inset-s)',
+                  'var(--epods--space-inset-xs)',
+                  'var(--epods--space-inset-s)',
+                  'var(--epods--space-inset-xs)'
+                ),
+
+                // Match the Popover width to the input width.
+                ...(props.ref?.current && {
+                  width: `${props.ref.current.offsetWidth}px`,
+                  boxSizing: 'border-box',
+                }),
+              }),
+              props: {
+                'data-epo': `epo-dropdown-${meta.version}`,
+                part: `epo-dropdown-${meta.version}`,
+              },
+            },
+          },
+          popoverProps?.overrides
+        ),
       },
     },
     Dropdown: {
-      style: () => {
-        return {
-          ...paddingSize('0', '0', '0', '0'),
-          boxShadow: 'none',
-          ':focus': { outline: '0' },
-          ...props.DropdownStyle,
-        };
-      },
-      ...((props.dropdownTopElement || props.dropdownBottomElement) && {
-        component: getOverrideDropdownElement(props),
-      }),
+      style: () => dropdownStyles,
     },
     DropdownContainer: {
-      style: () => {
-        return {
-          boxShadow: 'none',
-          backgroundColor: 'var(--epods--color-bg-third-elevation)',
-          ...props.DropdownContainerStyle,
-        };
+      style: () => dropdownContainerStyles,
+      props: {
+        'data-epo': `epo-dropdown-${meta.version}`,
+        part: `epo-dropdown-${meta.version}`,
       },
-      props: { 'data-epo': `epo-dropdown-${meta.version}`, part: `epo-dropdown-${meta.version}` },
     },
-    /* TAGS OVERRIDES */
-    MultiValue: {},
-    /* CONFIGURATION FOR THE MULTI WITH BAGDE: FROM PRESETS */
-    InputContainer: {},
-    /* INPUT AND VALUES */
-    LoadingIndicator: {},
+    DropdownListItem: {
+      style: ({ children, $isHighlighted }) => {
+        const isSelected = children.props.children.props.$selected;
+
+        return dropdownListItemStyles({
+          isHovered: $isHighlighted,
+          isSelected,
+        });
+      },
+    },
+    OptionContent: {
+      style: ({ $selected, $isHighlighted, $disabled }) =>
+        optionContentStyles({ $disabled, $isHighlighted, $selected, props }),
+    },
+    InputContainer: { style: { marginLeft: 'var(--epods--space-inset-xxs)' } },
+  };
+};
+
+export const overrides = ({
+  timeZoneLabel,
+  css,
+  props,
+  setValue,
+  clearable,
+  noResultsMsg,
+  nullable,
+  errorMessage,
+  controlRef,
+  setErrorMessage,
+}) => {
+  return {
+    Select: {
+      props: {
+        noResultsMsg,
+        controlRef,
+        clearable,
+        backspaceRemoves: Boolean(clearable && nullable),
+        backspaceClearsInputValue: false,
+        overrides: selectOverrides({ css, props: { setValue, errorMessage, controlRef, setErrorMessage, ...props } }),
+        ...(timeZoneLabel && {
+          getValueLabel: ({ option }: { option: { label?: React.ReactNode } }) =>
+            option?.label && typeof option.label === 'string' ? `${option.label} (${timeZoneLabel})` : option?.label,
+        }),
+      } as SelectProps,
+    },
   };
 };

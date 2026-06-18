@@ -111,7 +111,7 @@ export const argTypes = {
         summary: 'undefined',
       },
     },
-    defaultValue: 'Optional caption',
+    defaultValue: 'Optional help text',
     control: { type: 'text' },
   },
   overlayCaptionMaxWidth: {

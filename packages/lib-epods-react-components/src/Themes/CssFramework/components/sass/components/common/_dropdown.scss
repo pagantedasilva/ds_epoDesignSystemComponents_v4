@@ -57,6 +57,43 @@
   --epods--phone-dropdown-compact-font-size: 18px;
   --epods--phone-dropdown-mini-font-size: 14px;
 
+  /* Select */
+  --epods--select-popover-background-color: var(--epods--color-bg-third-elevation);
+  --epods--select-base-color: var(--epods--color-text-primary);
+
+  // ValueContainer
+  --epods--select-value-container-padding-top: 0px;
+  --epods--select-value-container-padding-bottom: 0px;
+
+  // ListItem
+  --epods--select-listitem-padding-top: var(--epods--space-inset-xxxs);
+  --epods--select-listitem-padding-right: var(--epods--space-inset-s);
+  --epods--select-listitem-padding-bottom: var(--epods--space-inset-xxxs);
+  --epods--select-listitem-padding-left: var(--epods--space-inset-s);
+
+  --epods--select-listitem-border-radius: var(--epods--border-radius);
+  --epods--select-listitem-font-size: var(--epods--font-size-p);
+
+  --epods--select-listitem-background-color: var(--epods--select-popover-background-color);
+  --epods--select-listitem-background-color-active: var(--epods--color-bg-active);
+
+  --epods--select-listitem-border-active: var(--epods--color-border-active);
+
+  // OptionContent
+  --epods--select-option-content-font-family: var(--epods--font-base);
+
+  --epods--select-option-content-font-weight-selected: var(--epods--text-bold-font-weight);
+  --epods--select-option-content-font-weight-regular: var(--epods--text-regular-font-weight);
+
+  // Chevron
+  --epods--select-chevron-color: var(--epods--color-text-primary);
+  --epods--select-chevron-color-disabled: var(--epods--color-text-disabled);
+  --epods--select-chevron-line-height: var(--epods--line-height-base-c6);
+
+  // Placeholder
+  --epods--select-placeholder-color: var(--epods--color-text-secondary);
+  --epods--select-placeholder-color-disabled: var(--epods--color-text-disabled);
+
   // Corporate
   --epods--dropdown-root-gap: unset;
   --epods--dropdown-action-icon-height: 18px;

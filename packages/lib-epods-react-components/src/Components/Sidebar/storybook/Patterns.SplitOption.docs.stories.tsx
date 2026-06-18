@@ -1,9 +1,10 @@
 //import { DocAvatar as Avatar } from './AvatarDoc';
 import { Primary } from '@storybook/addon-docs';
-import React, { useId } from 'react';
+import React from 'react';
 import { Sidebar, SidebarGroup, SidebarItem, SidebarItemProps, SideBarProps, SidebarSplitItem } from '..';
 import { useStyletron } from '../../../Themes';
 import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
+import { useId } from '@radix-ui/react-id';
 
 export default {
   title: 'Navigation/Sidebar/Patterns/SplitOption/Example',

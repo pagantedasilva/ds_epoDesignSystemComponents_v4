@@ -41,6 +41,9 @@ export const DFR = () => {
       { id: 'file_info' },
       { id: 'added_matter_check' },
       { id: 'opst' },
+      { id: 'awb_case_manager' },
+      { id: 'awb_task_manager' },
+      { id: 'awb_bds' },
     ],
   };
 

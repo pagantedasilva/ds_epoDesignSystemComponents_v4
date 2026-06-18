@@ -85,6 +85,7 @@ export const EditRow = () => {
             onChange={(params) => {
               handleItemChange(rowData.id, field, params.value[0].id === 'yes');
             }}
+            clearable={false}
           />
         );
       }

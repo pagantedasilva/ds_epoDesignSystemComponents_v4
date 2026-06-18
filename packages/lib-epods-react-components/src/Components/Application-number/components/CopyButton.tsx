@@ -17,6 +17,7 @@ export const CopyButton: React.FC<CopyButtonProps> = ({
 }) => {
   const button = (
     <button
+      {...extraProps}
       className={buttonClassName}
       onKeyDown={(e) => {
         // we suppress the browsers built-in click synthesis on Enter/Space keydown, delegating activation entirely to the keyup handler.
@@ -26,7 +27,6 @@ export const CopyButton: React.FC<CopyButtonProps> = ({
       {...(onCopy && { onClick: onCopy })}
       data-epo={dataEpo}
       data-testid={testId}
-      {...extraProps}
     >
       {value}
     </button>

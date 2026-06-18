@@ -145,7 +145,7 @@ export const AppSwitcherCustomApps = () => {
         [ActiveSideCanvas.APP_SWITCHER]: {
           buttonProps: {
             isEnabled: true,
-            tooltip: { open: 'close app switcher', close: 'open app switcher' },
+            tooltip: 'App switcher',
             dataProjectMatomoId: 'click-appSwitcher-project',
           },
           sideCanvasProps: {

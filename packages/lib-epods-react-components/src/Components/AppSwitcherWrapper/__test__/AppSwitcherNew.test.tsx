@@ -1,14 +1,15 @@
 import '@testing-library/jest-dom';
 import { render, screen, waitFor } from '@testing-library/react';
 import React from 'react';
-import { ProjectData } from 'src/Components/AppSwitcher/types';
+import { ProjectData } from '../../AppSwitcher/types';
 import { AppId } from '../app_metadata/EPO_APP_METADATA';
-import { EpoEnv } from '../app_metadata/domains';
+import { EPO_DOMAINS, EPO_DOMAINS_DFR, EpoEnv } from '../app_metadata/domains';
 import {
   createBmcdUrl,
   createDfrUrl,
   createFormalitiesUrl,
   createInboxUrl,
+  createRoutedServiceUrl,
   createServiceUrl,
   createUrl,
   getDomainForEnv,
@@ -382,15 +383,15 @@ describe('urlPatterns', () => {
 
   describe('getDomainForEnv', () => {
     it('should return staging domain for intg environment', () => {
-      expect(getDomainForEnv('intg')).toBe('https://endurance.internal.epo.org');
+      expect(getDomainForEnv('intg')).toBe(EPO_DOMAINS.staging);
     });
 
     it('should return staging domain for osa environment', () => {
-      expect(getDomainForEnv('osa')).toBe('https://endurance.internal.epo.org');
+      expect(getDomainForEnv('osa')).toBe(EPO_DOMAINS.staging);
     });
 
     it('should return production domain for prod environment', () => {
-      expect(getDomainForEnv('prod')).toBe('https://batavia.internal.epo.org');
+      expect(getDomainForEnv('prod')).toBe(EPO_DOMAINS.production);
     });
   });
 
@@ -409,15 +410,15 @@ describe('urlPatterns', () => {
 
     it('should return full URL for prod environment', () => {
       const result = createInboxUrl(inboxPath, 'prod', {});
-      expect(result).toBe('https://batavia.internal.epo.org/inbox-prod/inbox/tasks');
+      expect(result).toBe(`${EPO_DOMAINS.production}/inbox-prod/inbox/tasks`);
     });
 
     it('should return full URL for staging environments', () => {
       const result = createInboxUrl(inboxPath, 'intg', {});
-      expect(result).toBe('https://endurance.internal.epo.org/inbox-intg/inbox/tasks');
+      expect(result).toBe(`${EPO_DOMAINS.staging}/inbox-intg/inbox/tasks`);
 
       const resultOsa = createInboxUrl(inboxPath, 'osa', {});
-      expect(resultOsa).toBe('https://endurance.internal.epo.org/inbox-osa/inbox/tasks');
+      expect(resultOsa).toBe(`${EPO_DOMAINS.staging}/inbox-osa/inbox/tasks`);
     });
   });
 
@@ -437,14 +438,41 @@ describe('urlPatterns', () => {
 
     it('should return full URL for external paths', () => {
       const result = createServiceUrl(basePath, serviceName, 'prod', {});
-      expect(result).toBe('https://batavia.internal.epo.org/drafting-platform/on-demand-form-service-ui-prod/');
+      expect(result).toBe(`${EPO_DOMAINS.production}/drafting-platform/on-demand-form-service-ui-prod/`);
     });
 
     it('should handle additional segments', () => {
       const result = createServiceUrl(basePath, serviceName, 'prod', {}, ['extra', 'path']);
-      expect(result).toBe(
-        'https://batavia.internal.epo.org/drafting-platform/on-demand-form-service-ui-prod/extra/path/'
-      );
+      expect(result).toBe(`${EPO_DOMAINS.production}/drafting-platform/on-demand-form-service-ui-prod/extra/path/`);
+    });
+  });
+
+  describe('createRoutedServiceUrl (AWS boa APPS)', () => {
+    const basePath = 'boa';
+    const serviceName = 'appeal-workbanch-frontend';
+    const route = 'cases';
+
+    it('should return internal path when isInternalPath is true', () => {
+      const result = createRoutedServiceUrl(basePath, serviceName, route, 'prod', { isInternalPath: true });
+      expect(result).toBe('cases');
+    });
+
+    it('should return relative path when isRelativePath is true', () => {
+      const result = createRoutedServiceUrl(basePath, serviceName, route, 'intg', { isRelativePath: true });
+      expect(result).toBe('/boa/appeal-workbanch-frontend-intg/cases');
+    });
+
+    it('should return full URL for prod environment', () => {
+      const result = createRoutedServiceUrl(basePath, serviceName, route, 'prod', {});
+      expect(result).toBe(`${EPO_DOMAINS.production}/boa/appeal-workbanch-frontend-prod/cases`);
+    });
+
+    it('should return full URL for staging environments', () => {
+      const result = createRoutedServiceUrl(basePath, serviceName, route, 'intg', {});
+      expect(result).toBe(`${EPO_DOMAINS.staging}/boa/appeal-workbanch-frontend-intg/cases`);
+
+      const resultOsa = createRoutedServiceUrl(basePath, serviceName, 'tasks', 'osa', {});
+      expect(resultOsa).toBe(`${EPO_DOMAINS.staging}/boa/appeal-workbanch-frontend-osa/tasks`);
     });
   });
 
@@ -461,18 +489,18 @@ describe('urlPatterns', () => {
 
     it('should return full URL with DFR domain for prod', () => {
       const result = createDfrUrl('prod', {});
-      expect(result).toBe('https://dfr.apps.epo.org/digital-file-repository/digital-file-repository-frontend-prod/');
+      expect(result).toBe(
+        `${EPO_DOMAINS_DFR.production}/digital-file-repository/digital-file-repository-frontend-prod/`
+      );
     });
 
     it('should return full URL with staging DFR domain for non-prod', () => {
       const result = createDfrUrl('intg', {});
-      expect(result).toBe(
-        'https://dfr.apps-staging.epo.org/digital-file-repository/digital-file-repository-frontend-intg/'
-      );
+      expect(result).toBe(`${EPO_DOMAINS_DFR.staging}/digital-file-repository/digital-file-repository-frontend-intg/`);
 
       const resultOsa = createDfrUrl('osa', {});
       expect(resultOsa).toBe(
-        'https://dfr.apps-staging.epo.org/digital-file-repository/digital-file-repository-frontend-osa/'
+        `${EPO_DOMAINS_DFR.staging}/digital-file-repository/digital-file-repository-frontend-osa/`
       );
     });
   });
@@ -490,7 +518,7 @@ describe('urlPatterns', () => {
 
     it('should return full URL for external paths', () => {
       const result = createFormalitiesUrl('PCTIPEA', 'prod', {});
-      expect(result).toBe('https://batavia.internal.epo.org/pgp/patent-admin-tool-ui-host-prod/?procedure=PCTIPEA');
+      expect(result).toBe(`${EPO_DOMAINS.production}/pgp/patent-admin-tool-ui-host-prod/?procedure=PCTIPEA`);
     });
 
     it('should work for all procedure types', () => {
@@ -512,7 +540,7 @@ describe('urlPatterns', () => {
 
     it('should return full URL for external paths', () => {
       const result = createBmcdUrl(transactionType, 'prod', {});
-      expect(result).toBe('https://batavia.internal.epo.org/bmcd/ui2/prod/transaction/transfer_of_rights/');
+      expect(result).toBe(`${EPO_DOMAINS.production}/bmcd/ui2/prod/transaction/transfer_of_rights/`);
     });
 
     it('should work for different transaction types', () => {
@@ -525,7 +553,7 @@ describe('urlPatterns', () => {
 
     it('should use staging domain for non-prod environments', () => {
       const result = createBmcdUrl(transactionType, 'osa', {});
-      expect(result).toBe('https://endurance.internal.epo.org/bmcd/ui2/osa/transaction/transfer_of_rights/');
+      expect(result).toBe(`${EPO_DOMAINS.staging}/bmcd/ui2/osa/transaction/transfer_of_rights/`);
     });
   });
 });

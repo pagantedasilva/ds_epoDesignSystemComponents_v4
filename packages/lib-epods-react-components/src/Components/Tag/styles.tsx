@@ -54,20 +54,6 @@ export const getDisabledBackgroundColor = (theme: keyof typeof TTheme) => {
   return 'var(--epods--color-bg-tag-disabled)';
 };
 
-export const getDisabledTextColor = (theme: keyof typeof TTheme) => {
-  if (theme === 'outline' || theme === 'outline-indigo' || theme === 'outline-cyan' || theme === 'outline-blue-grey')
-    return 'var(--epods--color-text-tag-outline-disabled)';
-
-  return 'var(--epods--color-text-tag-disabled)';
-};
-
-export const getDisabledBorderColor = (theme: keyof typeof TTheme) => {
-  if (theme === 'outline' || theme === 'outline-indigo' || theme === 'outline-cyan' || theme === 'outline-blue-grey')
-    return 'var(--epods--color-border-tag-outline-disabled)';
-
-  return 'var(--epods--color-border-tag-disabled)';
-};
-
 export const tagDefaultStyles = (props: IDummyProps, size: keyof typeof TSize): StyleObject => {
   const { theme } = props;
   const _hover = props.hoverColor ? { backgroundColor: props.hoverColor } : {};
@@ -75,7 +61,7 @@ export const tagDefaultStyles = (props: IDummyProps, size: keyof typeof TSize): 
 
   const BG = {
     ...borderWidth('0px'),
-    backgroundColor: props.disabled ? getDisabledBackgroundColor(theme) : props.customColor || backgroundColors[theme],
+    backgroundColor: `${props.customColor || backgroundColors[theme]} !important`,
     ':hover': {
       boxShadow: 'none',
       ..._hover,
@@ -102,10 +88,10 @@ export const tagOutlinedStyles = (props: IDummyProps): StyleObject => {
     ...borderWidth('1px'),
     ...borderColor(
       props.disabled
-        ? 'white' //'var(--epods--color-text-tag-outline-disabled)'
+        ? 'var(--epods--color-text-tag-disabled)'
         : props.customColor || 'var(--epods--color-text-tag-outline)'
     ),
-    backgroundColor: props.disabled ? getDisabledBackgroundColor(theme) : props.customColor || backgroundColors[theme],
+    backgroundColor: `${props.customColor || backgroundColors[theme]} !important`,
   };
 };
 
@@ -117,11 +103,9 @@ export const tagActionStyles = (
   const { theme } = props; // theme variants
 
   const BG = {
-    backgroundColor: props.disabled ? getDisabledBackgroundColor(theme) : props.customColor || backgroundColors[theme],
+    backgroundColor: props.customColor || backgroundColors[theme],
     ':hover': {
-      backgroundColor: props.disabled
-        ? getDisabledBackgroundColor(theme)
-        : props.hoverColor || closableHoverColors[theme],
+      backgroundColor: props.disabled ? backgroundColors[theme] : props.hoverColor || closableHoverColors[theme],
       borderLeftColor: props.disabled ? getDisabledBackgroundColor(theme) : borderColors[theme],
     },
     ':active': {
@@ -145,15 +129,15 @@ export const tagActionStyles = (
       'var(--epods--tag-action-close-padding-left)'
     ),
     ...marginSize('0', '0', '0', 'var(--epods--space-inset-xs2)'),
-    borderLeftWidth: isOutline ? '1px' : '0',
+    borderLeftWidth: props.disabled ? '0' : isOutline ? '1px' : '0',
     borderLeftStyle: isOutline ? 'solid' : 'unset',
-    borderLeftColor: props.disabled ? getDisabledBorderColor(theme) : backgroundColors[theme],
+    borderLeftColor: props.disabled ? 'var(--epods--color-border-tag-disabled)' : backgroundColors[theme],
     borderTopWidth: isOutline ? '1px' : '0',
     borderTopStyle: isOutline ? 'solid' : 'unset',
-    borderTopColor: props.disabled ? getDisabledBorderColor(theme) : borderColors[theme],
+    borderTopColor: props.disabled ? 'var(--epods--color-border-tag-disabled)' : borderColors[theme],
     borderBottomWidth: isOutline ? '1px' : '0',
     borderBottomStyle: isOutline ? 'solid' : 'unset',
-    borderBottomColor: props.disabled ? getDisabledBorderColor(theme) : borderColors[theme],
+    borderBottomColor: props.disabled ? 'var(--epods--color-border-tag-disabled)' : borderColors[theme],
     ...BG,
     ...($isFocused ? focusRing : {}),
   };
@@ -165,7 +149,7 @@ export const tagTextStyles = (props: IDummyProps, size: keyof typeof TSize): Sty
   return {
     lineHeight: size === 'default' ? 'var(--epods--tag-default-line-height)' : 'var(--epods--tag-compact-line-height)',
     fontSize: size === 'default' ? 'var(--epods--tag-default-font-size)' : 'var(--epods--tag-compact-font-size)',
-    color: props.disabled ? getDisabledTextColor(theme) : props.textColor || getTextColor(theme),
+    color: props.disabled ? 'var(--epods--color-text-tag-disabled)' : props.textColor || getTextColor(theme),
     fontFamily: 'var(--epods--font-base)',
     fontWeight: '100',
   };

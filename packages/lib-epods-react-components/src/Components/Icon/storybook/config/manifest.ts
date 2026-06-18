@@ -32,7 +32,7 @@ export default [
   {
     filename: 'account_balance_wallet.svg',
     codepoint: 'e908',
-    ligatures: ['account_balance_wallet'],
+    ligatures: ['account_balance_wallet', 'wallet'],
     hash: '3b3f60708e5d2297940e4d12e8a4a11e1f6390c6134ba197e2e390c5ac0fe89d',
   },
   {
@@ -468,6 +468,12 @@ export default [
     hash: '2524079a4f503595c27ab0cca2fd7030688c6e6a657e93ae711c142325514b2a',
   },
   {
+    filename: 'ampersand.svg',
+    codepoint: 'ee28',
+    ligatures: ['ampersand'],
+    hash: '536d5002382ea257c8f3e9ea439fbaacb107233b4a5f183d0f3ca065c0576a48',
+  },
+  {
     filename: 'analyse.svg',
     codepoint: 'eca3',
     ligatures: ['analyse'],
@@ -764,7 +770,7 @@ export default [
   {
     filename: 'battery_std.svg',
     codepoint: 'e949',
-    ligatures: ['battery_std'],
+    ligatures: ['battery_std', 'battery_full'],
     hash: '758f745b3f8e0524bb4830dbb3259be5db6b10a5afb3678bc623b2fc318e1f69',
   },
   {
@@ -1028,19 +1034,19 @@ export default [
   {
     filename: 'brightness_high.svg',
     codepoint: 'e96c',
-    ligatures: ['brightness_high'],
+    ligatures: ['brightness_high', 'brightness_7'],
     hash: 'dd3bea924ff3ebcb0e4984ab447eb17fc2b2c25e3fccdbd4063295965b7b8663',
   },
   {
     filename: 'brightness_low.svg',
     codepoint: 'e96a',
-    ligatures: ['brightness_low'],
+    ligatures: ['brightness_low', 'brightness_5'],
     hash: '3bfcedc01728f4f1e10d9468847fc11d5756cb3cfd1033f7f7da7b90df407245',
   },
   {
     filename: 'brightness_medium.svg',
     codepoint: 'e96b',
-    ligatures: ['brightness_medium'],
+    ligatures: ['brightness_medium', 'brightness_6'],
     hash: '9e53dd3122e9b09bf8783ca3aef57559efbcc954fd3e8176cb5a38d6727f021c',
   },
   {
@@ -1294,6 +1300,12 @@ export default [
     codepoint: 'e98c',
     ligatures: ['cast'],
     hash: '69b126d223452a8aba77479674c7e6b170b4212ee3b575bed54bc003156a8667',
+  },
+  {
+    filename: 'CDM_logo.svg',
+    codepoint: 'ee24',
+    ligatures: ['CDM_logo', 'client_data_management'],
+    hash: '8ccdd099375b9953209762e768689709ae45a8b6eb0d4e8996ca0675062eca3b',
   },
   {
     filename: 'center_focus_strong.svg',
@@ -2013,7 +2025,7 @@ export default [
     filename: 'deutsch_language.svg',
     codepoint: 'eccb',
     ligatures: ['deutsch_language'],
-    hash: '5292bdaf60d1c8164c879be8393c9cdad76e4b18d3d3349f4631e1d517bfc012',
+    hash: 'f09508df788bdc089474520e522eb26d4b19d46f6c4ed87cf63cda482f91b870',
   },
   {
     filename: 'developer_board.svg',
@@ -2427,7 +2439,7 @@ export default [
     filename: 'english_language.svg',
     codepoint: 'ecca',
     ligatures: ['english_language'],
-    hash: '8d07ee70baf43ccdc1672b532b5c9c44e235e875619d7d5ac619feb1fd2cf30f',
+    hash: '1358d4711cb3207b52e2bd328f03afd77b32becf3ad3e40fef4423580e256de4',
   },
   {
     filename: 'enhanced_encryption.svg',
@@ -3369,7 +3381,7 @@ export default [
     filename: 'french_language.svg',
     codepoint: 'ecc9',
     ligatures: ['french_language'],
-    hash: '4349ff3fdeaea2dc1131217abbdfed777fea5ea7ea3d5881eb80c97aa936fee0',
+    hash: '4764f0e4b9a651a4c70645c94fa687ca244b3a1a5f6c489daac585ad08903f28',
   },
   {
     filename: 'fullscreen_exit.svg',
@@ -3720,6 +3732,12 @@ export default [
     hash: 'f9e920eccf0812a614357d1df3005856b34fdcceb36a780c2a1e9d09f1de6860',
   },
   {
+    filename: 'image_search.svg',
+    codepoint: 'ee25',
+    ligatures: ['image_search'],
+    hash: 'f8b27538ca60e716ddb4bad0180498b5a5e5ead9922dac95ae0d200bdce0db45',
+  },
+  {
     filename: 'import_contacts.svg',
     codepoint: 'ea8b',
     ligatures: ['import_contacts'],
@@ -3818,7 +3836,7 @@ export default [
   {
     filename: 'insert_invitation1.svg',
     codepoint: 'e9f9',
-    ligatures: ['insert_invitation1'],
+    ligatures: ['insert_invitation1', 'insert_invitation'],
     hash: '32f02d8286661d0a89dd13ecbcbd7ee0629689c20cdc8fd7a9e89449632df4e6',
   },
   {
@@ -5570,7 +5588,7 @@ export default [
   {
     filename: 'poll.svg',
     codepoint: 'e936',
-    ligatures: ['poll'],
+    ligatures: ['poll', 'assessment', 'insert_chart'],
     hash: 'a9489be1c68e2eb86f518e9f6dd6f5d2629b085535a4ef5e7f347f4e7036b5ab',
   },
   {
@@ -5720,7 +5738,7 @@ export default [
   {
     filename: 'queue.svg',
     codepoint: 'e915',
-    ligatures: ['queue'],
+    ligatures: ['queue', 'add_to_photos', 'library_add'],
     hash: '94589506dd27fb66dfcd348bcf17ca149ba1b71780d73a235ed4ec4c668599b0',
   },
   {
@@ -5898,6 +5916,12 @@ export default [
     hash: 'b908284562f9c639d1d7c2f0b1c57cd94e4c5bd5c6b5052a1541916b36f47275',
   },
   {
+    filename: 'request_acceleration.svg',
+    codepoint: 'ee27',
+    ligatures: ['request_acceleration'],
+    hash: '71f0def8861d36383e8c699905501d67d2bfdd075317c036625953b2a68138fd',
+  },
+  {
     filename: 'reset.svg',
     codepoint: 'ed90',
     ligatures: ['reset'],
@@ -5942,7 +5966,7 @@ export default [
   {
     filename: 'restore.svg',
     codepoint: 'ea81',
-    ligatures: ['restore'],
+    ligatures: ['restore', 'history'],
     hash: '585b52e603e977b3a11012cb36dfe5391f7da469925c518a929238e4b25ed6fa',
   },
   {
@@ -6705,7 +6729,13 @@ export default [
     filename: 'standard_clauses.svg',
     codepoint: 'edf0',
     ligatures: ['standard_clauses', 'standard_clauses1'],
-    hash: 'a61bc53a4270b4df5b1c8dfb39bc45ecfab9e5b3f78fdb1981033cdd3cfb6982',
+    hash: 'dd73ae4d0c7eb13da003e566b25627d0f1e65472cdc58eb941ef6a0f500a76c7',
+  },
+  {
+    filename: 'standard_deficiency.svg',
+    codepoint: 'ee29',
+    ligatures: ['standard_deficiency'],
+    hash: 'ad11600d8dc6ef6c24f846db08d7c323fb015056fa614c5fd70e1325a6588657',
   },
   {
     filename: 'star_half.svg',
@@ -6795,7 +6825,7 @@ export default [
     filename: 'strikethrough_s.svg',
     codepoint: 'ebd6',
     ligatures: ['strikethrough_s'],
-    hash: 'd82b1c9cabc074a5950c6b519c5b715a05a5907a509bad49b594b791389d9fbc',
+    hash: '007f4728c3b76837d7fa3f4ce8ee914dd361cc569ecc774f03a82493d40b86e6',
   },
   {
     filename: 'style.svg',
@@ -7840,6 +7870,12 @@ export default [
     codepoint: 'e972',
     ligatures: ['wrench'],
     hash: '0c756532db69cd53a52e2ae136bb5d568e619d3ebfab71068c1eaf04ff074a0d',
+  },
+  {
+    filename: 'xml_doc.svg',
+    codepoint: 'ee26',
+    ligatures: ['xml_doc'],
+    hash: 'b8ac3d32ab6ddf8f777c9f496d3f2f8895dc43aab377ffa375cf4d801430a8f8',
   },
   {
     filename: 'youtube_searched_for.svg',

@@ -1,131 +1,39 @@
-import { TimePickerProps } from 'baseui/timepicker';
-import { ReactNode } from 'react';
-import { BaseCustomFormProps } from '../../Utilities/types/SharedProps';
+import { TimePickerProps as BaseTimePickerProps } from 'baseui/timepicker';
+import { PopoverProps } from 'baseui/popover';
+import React from 'react';
+import { SelectProps } from 'baseui/select';
 
-export interface SelectHTMLAttributes {
-  form?: string;
-}
+type ISharedExternalProps = Omit<Partial<BaseTimePickerProps>, 'format'> &
+  Omit<React.HTMLAttributes<HTMLElement>, 'onChange'> &
+  Pick<SelectProps, 'clearable' | 'noResultsMsg'>;
 
-export const TYPE = {
-  select: 'select',
-  search: 'search',
-};
-
-export const SIZE = {
-  default: 'default',
-  compact: 'compact',
-  large: 'large',
-};
-
-export interface Option {
-  readonly id?: string | number;
-  readonly label?: React.ReactNode;
-  readonly disabled?: boolean;
-  readonly clearableValue?: boolean;
-  readonly isCreatable?: boolean;
-  readonly __optgroup?: string;
-  [others: string]: any;
-}
-
-export type Value = ReadonlyArray<Option>;
-export type OptgroupsT = { __ungrouped: Value; [key: string]: Value };
-export type OptionsT = Value | OptgroupsT;
-
-interface STATE_CHANGE_TYPE {
-  select: 'select';
-  remove: 'remove';
-  clear: 'clear';
-}
-
-export interface OnChangeParams {
-  value: Value;
-  option?: Option;
-  type?: STATE_CHANGE_TYPE[keyof STATE_CHANGE_TYPE];
-}
-
-// // Dummy and Smart shared props
+// Dummy and Smart shared props
 export interface ISharedOwnProps {
   /**
-   * An icon rendered at the start of the select in search mode
+   * Appends a timezone label to the selected value.
+   * Example: 16:20 (CET)
    */
-  icon?: string;
+  timeZoneLabel?: string;
   /**
-   * A component rendered at the start of the options
+   * Maximum dropdown height.
    */
-  itemBefore?: any;
+  maxDropdownHeight?: string;
   /**
-   * End enhancer for the option items.
+   * Object for adding popover props.
    */
-  itemAfter?: any;
-  /**
-   * Defines if the control is not editable.
-   */
-  readOnly?: boolean;
-  /**
-   * Object for adding properties to the dropdown
-   */
-  PopoverProps?: object;
-  /**
-   * Object for adding properties to the dropdown
-   */
-  PopoverBodyProps?: object;
-
-  /**
-   * Add or override styles in the dropdown control container
-   */
-  ControlContainerStyle?: object;
-
-  /**
-   * Add or override styles in the dropdown container
-   */
-  DropdownContainerStyle?: object;
-
-  /**
-   * Add or override styles in the dropdown
-   */
-  DropdownStyle?: object;
-
-  /**
-   * Add or override styles in the icon container
-   */
-  IconsContainerStyle?: object;
-
-  /**
-   * A component rendered at the top of the dropdown pop-up
-   */
-  dropdownTopElement?: any;
-
-  /**
-   * A component rendered at the bottom of the dropdown pop-up
-   */
-  dropdownBottomElement?: any;
-
-  /**
-   * A custom method to get a display value for a dropdown option.
-   * Type: ({option}) => option.label
-   */
-  getOptionLabel?: ({ option }: any) => any;
+  popoverProps?: Partial<PopoverProps>;
 }
 
-type ISharedExternalProps = TimePickerProps; // External libraries props shared between smart and dummy
-
-type ISharedProps = ISharedOwnProps & BaseCustomFormProps;
+type ISharedProps = ISharedOwnProps;
 
 /**
  * ---------------------------------
  * Smart Component types
  * ---------------------------------
  */
-export type ISmartProps = ISmartCustomProps & ISharedExternalProps;
-export type ISmartCustomProps = ISmartOwnProps & ISharedProps;
+export type ISmartProps = ISharedProps & ISharedExternalProps;
 
-// Props to pass and be only used by smart component
-export interface ISmartOwnProps {}
-
-export type ISmartState = ISmartOwnState & ISmartOwnStateToDummyProps;
-
-// State to be defined and used only inside smart component (i.e., to calculate other internal states and/or dummy props)
-interface ISmartOwnState {}
+export type ISmartState = ISmartOwnStateToDummyProps;
 
 // Smart state to be passed to dummy through its props
 export interface ISmartOwnStateToDummyProps {}
@@ -135,17 +43,10 @@ export interface ISmartOwnStateToDummyProps {}
  *  Dummy Component types
  * ---------------------------------
  */
-export type IDummyProps = IDummyOwnProps & ISmartOwnStateToDummyProps & ISharedProps & ISharedExternalProps & IHandlers;
+export type IDummyProps = IDummyOwnProps & ISharedProps & ISharedExternalProps;
 
 export interface IDummyOwnProps {
-  badge?: boolean;
+  children?: React.ReactNode;
 }
 
-/**
- * ---------------------------------
- * Types for event handlings
- * ---------------------------------
- */
-export interface IHandlers {
-  // onChangeHandler: SelectProps['onChange'];
-}
+export type TimePickerProps = Omit<ISmartProps, 'css'>;

@@ -57,7 +57,7 @@ export const JustifyLabels = () => {
           Toggle: { props: { id: 'toggle-trigger-2' } },
         }}
       >
-        Toggle other label
+        Other toggle label
       </_Toggle>
     </div>
   );

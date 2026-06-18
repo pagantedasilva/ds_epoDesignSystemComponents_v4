@@ -35,6 +35,9 @@
 .icon-account_balance_wallet::before {
   content: '\e908';
 }
+.icon-wallet::before {
+  content: '\e908';
+}
 .icon-account_balance::before {
   content: '\e907';
 }
@@ -257,6 +260,9 @@
 .icon-alternate_email::before {
   content: '\ee10';
 }
+.icon-ampersand::before {
+  content: '\ee28';
+}
 .icon-analyse::before {
   content: '\eca3';
 }
@@ -413,6 +419,9 @@
 .icon-battery_std::before {
   content: '\e949';
 }
+.icon-battery_full::before {
+  content: '\e949';
+}
 .icon-battery_unknown::before {
   content: '\e94a';
 }
@@ -551,10 +560,19 @@
 .icon-brightness_high::before {
   content: '\e96c';
 }
+.icon-brightness_7::before {
+  content: '\e96c';
+}
 .icon-brightness_low::before {
   content: '\e96a';
 }
+.icon-brightness_5::before {
+  content: '\e96a';
+}
 .icon-brightness_medium::before {
+  content: '\e96b';
+}
+.icon-brightness_6::before {
   content: '\e96b';
 }
 .icon-broken_image::before {
@@ -682,6 +700,12 @@
 }
 .icon-cast::before {
   content: '\e98c';
+}
+.icon-CDM_logo::before {
+  content: '\ee24';
+}
+.icon-client_data_management::before {
+  content: '\ee24';
 }
 .icon-center_focus_strong::before {
   content: '\e98e';
@@ -1925,6 +1949,9 @@
 .icon-photo_outline::before {
   content: '\ec61';
 }
+.icon-image_search::before {
+  content: '\ee25';
+}
 .icon-import_contacts::before {
   content: '\ea8b';
 }
@@ -1974,6 +2001,9 @@
   content: '\ea94';
 }
 .icon-insert_invitation1::before {
+  content: '\e9f9';
+}
+.icon-insert_invitation::before {
   content: '\e9f9';
 }
 .icon-insert_media::before {
@@ -2867,6 +2897,12 @@
 .icon-poll::before {
   content: '\e936';
 }
+.icon-assessment::before {
+  content: '\e936';
+}
+.icon-insert_chart::before {
+  content: '\e936';
+}
 .icon-polymer::before {
   content: '\eb53';
 }
@@ -2940,6 +2976,12 @@
   content: '\eb60';
 }
 .icon-queue::before {
+  content: '\e915';
+}
+.icon-add_to_photos::before {
+  content: '\e915';
+}
+.icon-library_add::before {
   content: '\e915';
 }
 .icon-radio_button_checked::before {
@@ -3032,6 +3074,9 @@
 .icon-reports_statistics::before {
   content: '\edaf';
 }
+.icon-request_acceleration::before {
+  content: '\ee27';
+}
 .icon-reset::before {
   content: '\ed90';
 }
@@ -3054,6 +3099,9 @@
   content: '\eb7a';
 }
 .icon-restore::before {
+  content: '\ea81';
+}
+.icon-history::before {
   content: '\ea81';
 }
 .icon-right_panel_close::before {
@@ -3445,6 +3493,9 @@
 }
 .icon-standard_clauses1::before {
   content: '\edf0';
+}
+.icon-standard_deficiency::before {
+  content: '\ee29';
 }
 .icon-star_half::before {
   content: '\ebcd';
@@ -4015,6 +4066,9 @@
 }
 .icon-wrench::before {
   content: '\e972';
+}
+.icon-xml_doc::before {
+  content: '\ee26';
 }
 .icon-youtube_searched_for::before {
   content: '\ec49';

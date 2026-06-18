@@ -2,6 +2,7 @@ import React from 'react';
 import { Input } from '../../Input';
 import { Button } from '../../Button';
 import { Tag } from '../../Tag';
+import { CarsData } from './mockData/exampleData';
 
 export const DemoTableTitleWithSearch = ({ setGlobalFilter }: { setGlobalFilter: (filter: string) => void }) => {
   return (
@@ -45,5 +46,23 @@ export const tagTemplate = (rowData) => {
     <Tag closeable={false} variant={'solid'} kind="neutral">
       {rowData['status']}
     </Tag>
+  );
+};
+
+export const displaySelection = (data?: CarsData) => {
+  return data ? (
+    <div style={{ textAlign: 'left' }}>
+      Selected Car: <span className="text-bold">{`${data.vin} - ${data.year} - ${data.brand} - ${data.color}`}</span>
+    </div>
+  ) : (
+    <div style={{ textAlign: 'left' }}>No Selection</div>
+  );
+};
+
+export const displaySelectionCount = (data: CarsData[]) => {
+  return data?.length > 0 ? (
+    <div style={{ textAlign: 'left' }}>{data.length + (data.length === 1 ? ' row selected' : ' rows selected')}</div>
+  ) : (
+    <div style={{ textAlign: 'left' }}>No Selection</div>
   );
 };

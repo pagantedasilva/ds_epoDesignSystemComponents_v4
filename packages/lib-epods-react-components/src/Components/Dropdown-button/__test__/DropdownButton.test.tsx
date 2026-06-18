@@ -3,7 +3,8 @@ import { axe, toHaveNoViolations } from 'jest-axe';
 import React from 'react';
 
 import { DropdownButton } from '../';
-import { wrappedWithTheme } from '../../../Utilities/test/test-utils';
+import { withStyletronProvider, withThemeProvider, wrappedWithTheme } from '../../../Utilities/test/test-utils';
+import { IDummyProps } from '../types';
 
 describe('Dropdown button component', () => {
   const onItemSelect = jest.fn();
@@ -20,9 +21,10 @@ describe('Dropdown button component', () => {
   );
 
   afterEach(cleanup);
+
   expect.extend(toHaveNoViolations);
 
-  xtest('has no a11y errors', async () => {
+  test.skip('has no a11y errors', async () => {
     const { container } = render(<DropdownButtonWithThemeDefault />);
     const results = await axe(container);
     expect(results).toHaveNoViolations();
@@ -332,5 +334,42 @@ describe('Dropdown button component', () => {
     const button = getByRole('button'); // Asegúrate de que el selector sea correcto
     fireEvent.click(button);
     expect(container.querySelector('[class*="keyboard_arrow_down"]')).toBeInTheDocument();
+  });
+
+  const ControlledDropdownButton = (props: Partial<IDummyProps>) => (
+    <DropdownButton
+      data-testid="epo-dropdown-button"
+      items={[{ label: 'Item One' }, { label: 'Item Two' }]}
+      {...props}
+    />
+  );
+  const WrappedControlledDropdownButton = withStyletronProvider(
+    withThemeProvider(ControlledDropdownButton)
+  ) as React.ComponentType<Partial<IDummyProps>>;
+
+  (
+    [
+      { state: 'open', isPopoverOpen: true },
+      { state: 'closed', isPopoverOpen: false },
+    ] as const
+  ).forEach(({ state, isPopoverOpen }) => {
+    test(`respects isPopoverOpen=${isPopoverOpen} and keeps the dropdown ${state} when the trigger is clicked`, () => {
+      const onOpenCallbackMock = jest.fn();
+      const { rerender } = render(
+        <WrappedControlledDropdownButton isPopoverOpen={false} onOpenCallback={onOpenCallbackMock} />
+      );
+
+      if (isPopoverOpen) {
+        rerender(<WrappedControlledDropdownButton isPopoverOpen={true} onOpenCallback={onOpenCallbackMock} />);
+      }
+
+      const assertItemVisibility = () => expect(Boolean(screen.queryByText('Item One'))).toBe(isPopoverOpen);
+
+      assertItemVisibility();
+      fireEvent.click(screen.getByRole('button'));
+      assertItemVisibility();
+
+      expect(onOpenCallbackMock).not.toHaveBeenCalled();
+    });
   });
 });

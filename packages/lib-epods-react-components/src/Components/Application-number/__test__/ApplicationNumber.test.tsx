@@ -3,9 +3,11 @@ import { axe, toHaveNoViolations } from 'jest-axe';
 import React from 'react';
 import { ApplicationNumber } from '../';
 import { wrappedWithTheme } from '../../../Utilities/test/test-utils';
-import { LanguageProps, TPhaseTypes } from '../types';
-import { isPhaseValid, phaseChar, shouldDisplayPhase } from '../utils';
+import { CustomPhase, LanguageProps, TPhaseTypes } from '../types';
+import { isCustomPhase, isPhaseValid, phaseChar, shouldDisplayPhase } from '../utils';
+import { PHASES, FALLBACK_PHASE_CODE } from '../constants';
 import { View } from '../view';
+import { getPhaseLabel, getPhaseStyle } from '../styles';
 
 describe('ApplicationNumber component', () => {
   const ApplicationNumberWithThemeDefault = wrappedWithTheme(
@@ -69,16 +71,33 @@ describe('ApplicationNumber component', () => {
     expect(isPhaseValid('something else')).toBe(false);
   });
 
-  test('determines phase char', () => {
-    expect(phaseChar('search')).toBe('S');
-    expect(phaseChar('something else')).toBe('D');
+  describe('phaseChar contract', () => {
+    test('returns PHASES[phase].code for every registered phase', () => {
+      // Pins the invariant that the badge character is registry data, not a heuristic.
+      // The day a phase is added where the intended code differs from the first letter
+      // of the key (e.g. 'foo bar' -> 'X'), this test catches any regression that tries
+      // to derive the code from `phase[0].toUpperCase()` instead of the explicit value.
+      Object.entries(PHASES).forEach(([phase, { code }]) => {
+        expect(phaseChar(phase)).toBe(code);
+      });
+    });
+
+    test('returns the fallback "D" for any string outside the registry', () => {
+      expect(phaseChar('wrong value')).toBe(FALLBACK_PHASE_CODE);
+      expect(phaseChar('Search')).toBe(FALLBACK_PHASE_CODE); // case-sensitive by design
+      expect(phaseChar('s')).toBe(FALLBACK_PHASE_CODE); // partial match rejected
+      expect(phaseChar('')).toBe(FALLBACK_PHASE_CODE);
+    });
   });
 
-  test('determines if phase is displayed', () => {
-    expect(shouldDisplayPhase('default')).toBe(false);
+  test('shouldDisplayPhase only filters the three sentinels (empty, "undefined", "default")', () => {
+    expect(shouldDisplayPhase('')).toBe(false);
     expect(shouldDisplayPhase('undefined')).toBe(false);
+    expect(shouldDisplayPhase('default')).toBe(false);
+    // Everything else — including unknown values — passes through, by design.
+    // The component handles unknown values via console.warn + fallback rendering.
     expect(shouldDisplayPhase('search')).toBe(true);
-    expect(shouldDisplayPhase('wrong value')).toBe(true); // keep in mind that it will pass.
+    expect(shouldDisplayPhase('wrong value')).toBe(true);
   });
 
   test('button language should has correct backgorund-color when procedureType is provided', () => {
@@ -102,18 +121,18 @@ describe('ApplicationNumber component', () => {
   });
 
   test('applies custom phaseProps to the phase button', () => {
-    const phasePropsMock = { dataCustomAttribute: 'test-value' };
+    const phasePropsMock = { 'data-custom-attribute': 'test-value' };
     const ApplicationNumberWithTheme = wrappedWithTheme(
       <ApplicationNumber number="PCT 123 456 78" procedureType="PCT" phaseProps={phasePropsMock} phase="opposition" />
     );
 
     const { getByTestId } = render(<ApplicationNumberWithTheme />);
     const phaseButton = getByTestId('epo-phase-application-number');
-    expect(phaseButton).toHaveAttribute('dataCustomAttribute', 'test-value');
+    expect(phaseButton).toHaveAttribute('data-custom-attribute', 'test-value');
   });
 
   test('dossierNumberProps are applied to the correct button', () => {
-    const dossierProps = { customizedTitle: 'Dossier Number Button test' };
+    const dossierProps = { 'data-customized-title': 'Dossier Number Button test' };
     const ApplicationNumberWithTheme = wrappedWithTheme(
       <ApplicationNumber
         number="123456"
@@ -125,11 +144,11 @@ describe('ApplicationNumber component', () => {
 
     const { getByTestId } = render(<ApplicationNumberWithTheme />);
     const dossierButton = getByTestId('epo-file-number-input');
-    expect(dossierButton).toHaveAttribute('customizedTitle', 'Dossier Number Button test');
+    expect(dossierButton).toHaveAttribute('data-customized-title', 'Dossier Number Button test');
   });
 
   test('publicationNumberProps are applied to the correct button', () => {
-    const publicationProps = { customizedDesc: 'Publication Number Button test' };
+    const publicationProps = { 'data-customized-desc': 'Publication Number Button test' };
     const ApplicationNumberWithTheme = wrappedWithTheme(
       <ApplicationNumber
         number="123456"
@@ -141,7 +160,7 @@ describe('ApplicationNumber component', () => {
 
     const { getByTestId } = render(<ApplicationNumberWithTheme />);
     const publicationButton = getByTestId('epo-publication-number');
-    expect(publicationButton).toHaveAttribute('customizedDesc', 'Publication Number Button test');
+    expect(publicationButton).toHaveAttribute('data-customized-desc', 'Publication Number Button test');
   });
 
   test('languageProps are applied to the element', () => {
@@ -450,7 +469,7 @@ describe('ApplicationNumber component', () => {
 
     render(<ApplicationNumberWithTheme />);
     expect(console.warn).toHaveBeenCalledWith(
-      "The phase value has an unexpected value. It accepts any value of 'search', 'examination', 'opposition', 'appeal', 'post grant'"
+      'The phase value has an unexpected value. It accepts any registry key or a CustomPhase object ({ label, code, color, backgroundColor }).'
     );
   });
 
@@ -494,6 +513,74 @@ describe('ApplicationNumber component', () => {
     const button = getByTestId('epo-phase-application-number');
     expect(button).toBeInTheDocument();
     expect(button).toHaveTextContent('D');
+  });
+
+  describe('CustomPhase support', () => {
+    const customPhase: CustomPhase = {
+      label: 'Reissue Request',
+      code: 'X',
+      color: 'var(--epods--color-grey-0)',
+      backgroundColor: 'var(--epods--color-purple-700)',
+    };
+
+    test('isCustomPhase guard accepts a fully-formed object and rejects partial / non-objects', () => {
+      expect(isCustomPhase(customPhase)).toBe(true);
+      expect(isCustomPhase('search')).toBe(false);
+      expect(isCustomPhase(null)).toBe(false);
+      expect(isCustomPhase(undefined)).toBe(false);
+      // Missing fields treated as a regular string-or-undefined phase.
+      expect(isCustomPhase({ label: 'x', code: 'X' })).toBe(false);
+      expect(isCustomPhase({ label: 'x', code: 'X', color: 'red' })).toBe(false);
+    });
+
+    test('phaseChar returns the custom code (truncated to 2)', () => {
+      expect(phaseChar(customPhase)).toBe('X');
+      expect(phaseChar({ ...customPhase, code: 'AB' })).toBe('AB');
+      // Long codes are truncated to keep the badge layout intact.
+      expect(phaseChar({ ...customPhase, code: 'LONG' })).toBe('LO');
+    });
+
+    test('renders the custom code and label as the badge title', () => {
+      const ApplicationNumberWithTheme = wrappedWithTheme(
+        <ApplicationNumber number="123456" procedureType="PCT" phase={customPhase} />
+      );
+
+      const { getByTestId } = render(<ApplicationNumberWithTheme />);
+      const badge = getByTestId('epo-phase-application-number');
+      expect(badge).toHaveTextContent('X');
+      expect(badge).toHaveAttribute('title', 'Reissue Request');
+    });
+
+    test('does not warn when a valid CustomPhase is supplied', () => {
+      const ApplicationNumberWithTheme = wrappedWithTheme(
+        <ApplicationNumber number="123456" procedureType="PCT" phase={customPhase} />
+      );
+      render(<ApplicationNumberWithTheme />);
+      expect(console.warn).not.toHaveBeenCalled();
+    });
+  });
+
+  describe('view helpers', () => {
+    test('getPhaseLabel returns "" for unknown phases — preserves <abbr title=""> a11y invariant', () => {
+      // The integration suite only checks the badge body; `title` regression would otherwise be silent.
+      expect(getPhaseLabel('unknown-phase')).toBe('');
+      expect(getPhaseLabel('')).toBe('');
+    });
+
+    test('getPhaseStyle flows CustomPhase colours through to the style block', () => {
+      const customPhase: CustomPhase = {
+        label: 'Reissue Request',
+        code: 'X',
+        color: 'var(--epods--color-grey-0)',
+        backgroundColor: 'var(--epods--color-purple-700)',
+      };
+      expect(getPhaseStyle(customPhase, 'default')).toEqual(
+        expect.objectContaining({
+          color: 'var(--epods--color-grey-0)',
+          backgroundColor: 'var(--epods--color-purple-700)',
+        })
+      );
+    });
   });
 
   test('truncates the application number if it exceeds 24 characters', () => {

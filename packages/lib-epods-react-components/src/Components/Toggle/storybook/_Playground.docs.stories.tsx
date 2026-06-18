@@ -22,16 +22,7 @@ export const PlaygroundLite = (args) => {
   const [isChecked, setChecked] = React.useState(false);
 
   return (
-    <div className="p-m" style={{ width: '300px' }}>
-      <Toggle
-        {...args}
-        className={args.justifyContentBetween ? 'justify-content-between w100 d-flex' : 'd-flex'}
-        checked={isCheckedLargeLabel}
-        innerLabels={args.innerLabels && ['On', 'Off']}
-        onChange={(e: React.ChangeEvent<HTMLInputElement>) => setCheckedLargeLabel(e.target.checked)}
-      >
-        Toggle with large label
-      </Toggle>
+    <div className="p-m" style={{ width: '500px' }}>
       <Toggle
         {...args}
         className={args.justifyContentBetween ? 'justify-content-between w100 d-flex' : 'd-flex'}
@@ -40,6 +31,15 @@ export const PlaygroundLite = (args) => {
         onChange={(e: React.ChangeEvent<HTMLInputElement>) => setChecked(!e.target.checked)}
       >
         Toggle label
+      </Toggle>
+      <Toggle
+        {...args}
+        className={args.justifyContentBetween ? 'justify-content-between w100 d-flex' : 'd-flex'}
+        checked={isCheckedLargeLabel}
+        innerLabels={args.innerLabels && ['On', 'Off']}
+        onChange={(e: React.ChangeEvent<HTMLInputElement>) => setCheckedLargeLabel(e.target.checked)}
+      >
+        Long toggle label used as an example
       </Toggle>
     </div>
   );

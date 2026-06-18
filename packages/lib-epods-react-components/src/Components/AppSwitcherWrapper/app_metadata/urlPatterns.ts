@@ -69,8 +69,22 @@ export function createInboxUrl(inboxPath: string, env: EpoEnv, args: UrlArgs): s
 }
 
 // ========================================
-// PATTERN 2: SERVICE APPS
+// PATTERN 2: ROUTED SERVICE & AWS APPS
 // ========================================
+
+function buildServiceRelativePath(
+  basePath: string,
+  serviceName: string,
+  env: EpoEnv,
+  segments: string[] = [],
+  trailingSlash = true
+): { relativePath: string; fullPath: string } {
+  const pathParts = [basePath, `${serviceName}-${env}`, ...segments];
+  const suffix = trailingSlash ? '/' : '';
+  const relativePath = `/${pathParts.join('/')}${suffix}`;
+  const fullPath = `${getDomainForEnv(env)}${relativePath}`;
+  return { relativePath, fullPath };
+}
 
 /**
  * URL generator for Service/Tool apps
@@ -85,15 +99,32 @@ export function createServiceUrl(
   args: UrlArgs,
   additionalSegments: string[] = []
 ): string {
-  const serviceWithEnv = `${serviceName}-${env}`;
-  const pathParts = [basePath, serviceWithEnv, ...additionalSegments];
-  const relativePath = `/${pathParts.join('/')}/`;
-
-  const domain = getDomainForEnv(env);
-  const fullPath = `${domain}${relativePath}`;
+  const { relativePath, fullPath } = buildServiceRelativePath(basePath, serviceName, env, additionalSegments);
 
   return generateUrlBasedOnPath({
     ...args,
+    relativePath,
+    fullPath,
+  });
+}
+
+/**
+ * URL generator for service apps with SPA route segment
+ * awb_case_manager, awb_task_manager (BOA Appeal Workbench)
+ * e.g. /boa/appeal-workbanch-frontend-{env}/{route}
+ */
+export function createRoutedServiceUrl(
+  basePath: string,
+  serviceName: string,
+  route: string,
+  env: EpoEnv,
+  args: UrlArgs
+): string {
+  const { relativePath, fullPath } = buildServiceRelativePath(basePath, serviceName, env, [route], false);
+
+  return generateUrlBasedOnPath({
+    ...args,
+    internalPath: route,
     relativePath,
     fullPath,
   });

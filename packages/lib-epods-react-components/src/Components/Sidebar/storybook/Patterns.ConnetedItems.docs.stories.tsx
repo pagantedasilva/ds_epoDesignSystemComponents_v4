@@ -6,6 +6,7 @@ import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
 import { Button } from '../../Button';
 import { StatefulPopover } from '../../Popover';
 import { SidebarMenuItemProps } from '../types';
+import { useId } from '@radix-ui/react-id';
 
 export default {
   title: 'Navigation/Sidebar/Patterns/Connected Items',
@@ -65,7 +66,7 @@ export const ConnectedItems = ({ widthExpanded = '300px', defaultIsCollapsed = t
 
   // TODO: replace with common SidebarMenuItem component
   function SidebarMenuItem(props: SidebarMenuItemProps) {
-    const menuId = React.useId();
+    const menuId = useId();
 
     return (
       <StatefulPopover

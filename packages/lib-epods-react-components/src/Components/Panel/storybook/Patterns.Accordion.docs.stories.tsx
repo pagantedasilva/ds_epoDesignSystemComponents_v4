@@ -1,7 +1,7 @@
 import React from 'react';
 
 import { Panel, StatefulPanel } from '..';
-import { PlaceholderComponent, playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
+import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
 import { Primary } from '@storybook/addon-docs';
 
 export default {
@@ -21,24 +21,26 @@ export default {
 };
 
 export const Accordion = () => {
-  const title = 'Panel header';
+  const title = 'Panel title';
+
+  const placeholder = 'Use this area to add text, images or videos.';
 
   return (
     <div className="p-m my-0" style={{ width: '500px', height: '250px' }}>
       <StatefulPanel size="compact" rounded="rounded-first" hideBorderBottom title={title}>
-        <PlaceholderComponent className="mt-0 mb-0" />
+        {placeholder}
       </StatefulPanel>
 
       <StatefulPanel size="compact" rounded="rounded-0" hideBorderBottom title={title}>
-        <PlaceholderComponent className="mt-0 mb-0" />
+        {placeholder}
       </StatefulPanel>
 
       <StatefulPanel size="compact" rounded="rounded-0" hideBorderBottom title={title}>
-        <PlaceholderComponent className="mt-0 mb-0" />
+        {placeholder}
       </StatefulPanel>
 
       <StatefulPanel size="compact" rounded="rounded-last" title={title}>
-        <PlaceholderComponent className="mt-0 mb-0" />
+        {placeholder}
       </StatefulPanel>
     </div>
   );

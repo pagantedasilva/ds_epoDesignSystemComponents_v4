@@ -1,83 +1,69 @@
 export const cardData = [
   {
     id: 1,
-    title: 'ClauseTitle',
-    content: `1. Cook the spaghetti in a large pot of salted boiling water until al dente. Reserve 1 cup of pasta water,
-    then drain the rest. Cook the pancetta over medium heat until crispy. Add the minced garlic and sauté for a
-    minute. 3. In a bowl, whisk together the eggs and Parmesan cheese. Add a pinch of salt and pepper. 4.
-    Combine the hot spaghetti with the pancetta and garlic, then quickly mix in the egg mixture, adding reserved
-    pasta water as needed to create a creamy sauce. 5. Serve immediately, garnished with fresh parsley and extra
-    Parmesan.`,
+    title: 'Card 1 title',
+    content: `This is example paragraph 1. This clause outlines the key terms and conditions that apply in this context, defining the responsibilities, rights and expectations of all involved parties. It explains how the provision should be interpreted and followed in practice, helping to ensure consistency in its application. By clarifying the intent and scope, it reduces the risk of misunderstandings and supports more predictable outcomes.`,
     secondaryContent: {
-      text: 'some small text',
-      category: 'BOB80',
+      text: 'Category 1',
+      category: 'METADATA 1',
     },
   },
   {
     id: 2,
-    title: 'Data Processing',
-    content: `1. The Processor shall process data only under the documented instructions of the Controller.
-    2. Both parties agree to maintain strict confidentiality. 3. Upon termination, all data shall be securely
-    deleted unless retention is required by law. 4. Adequate technical and organizational measures must be
-    implemented to ensure data protection.`,
+    title: 'Card 2 title',
+    content: `This is example paragraph 2. This clause describes the applicable requirements and responsibilities, providing detailed guidance on how the agreement should be implemented. It highlights the conditions under which the provision applies and the expected actions from each party. This helps establish a shared understanding and promotes consistency in decision-making across different scenarios.`,
     secondaryContent: {
-      text: 'updated 2 days ago',
-      category: 'DPA42',
+      text: 'Category 2',
+      category: 'METADATA 2',
     },
   },
   {
     id: 3,
-    title: 'Payment Terms',
-    content: `1. All invoices are due within 30 days of issue. 2. Late payments will incur a 5% monthly interest.
-    3. The Client is responsible for all applicable taxes. 4. Refunds are processed within 10 business days upon
-    approval.`,
+    title: 'Card 3 title',
+    content: `This is example paragraph 3. This clause defines the scope and conditions relevant to this section, outlining what is expected and how it should be applied in practice. It offers additional context to support accurate interpretation and ensures that all parties are aligned on the intended outcomes. By setting clear boundaries, it helps prevent ambiguity and supports effective execution.`,
     secondaryContent: {
-      text: 'finance section',
-      category: 'FIN12',
+      text: 'Category 3',
+      category: 'METADATA 3',
     },
   },
   {
     id: 4,
-    title: 'Confidentiality Clause',
-    content: `1. Each party agrees to keep all information received from the other strictly confidential.
-    2. Disclosure is permitted only to employees who require such knowledge for the purpose of contract execution.
-    3. This obligation remains in force for five years after termination.`,
+    title: 'Card 4 title',
+    content: `This is example paragraph 4. This clause sets out the roles, obligations and conditions associated with this provision, offering clear direction on how it should be interpreted and used. It provides a structured overview of responsibilities and explains how they relate to the broader agreement. This contributes to greater transparency and helps ensure that all parties operate under the same assumptions.`,
     secondaryContent: {
-      text: 'finance section',
-      category: 'SEC99',
+      text: 'Category 4',
+      category: 'METADATA 4',
     },
   },
   {
     id: 5,
-    title: 'Intellectual Property',
-    content: `1. All intellectual property developed under this agreement shall remain the property of the originating
-    party. 2. License to use materials is granted only for the purpose defined in this contract. 3. Unauthorized
-    copying, distribution, or modification is strictly prohibited.`,
+    title: 'Card 5 title',
+    content: `This is example paragraph 5. This clause details the terms and expectations that govern this area, describing the responsibilities and intended outcomes in greater depth. It explains how the provision should be applied across different situations and helps ensure that decisions are made consistently. By offering clear and comprehensive guidance, it supports alignment and reduces the likelihood of disputes.`,
     secondaryContent: {
-      text: 'legal ref. A-15',
-      category: 'IPR15',
+      text: 'Category 5',
+      category: 'METADATA 5',
     },
   },
   {
     id: 6,
-    title: 'Termination Clause',
+    title: 'Card 6 title',
     content: `1. Either party may terminate this agreement with a 30-day written notice. 2. Immediate termination is
     possible in case of breach or insolvency. 3. Upon termination, all confidential materials must be returned
     or destroyed. 4. Outstanding payments remain due.`,
     secondaryContent: {
-      text: 'reviewed March 2025',
-      category: 'TERM30',
+      text: 'Category 6',
+      category: 'METADATA 6',
     },
   },
   {
     id: 7,
-    title: 'Liability Limitation',
+    title: 'Card 7 title',
     content: `1. Neither party shall be liable for indirect or consequential damages. 2. The total liability shall not
     exceed the total fees paid under this agreement. 3. This limitation does not apply to cases of willful misconduct
     or gross negligence.`,
     secondaryContent: {
-      text: 'final draft',
-      category: 'LIAB07',
+      text: 'Category 7',
+      category: 'METADATA 7',
     },
   },
 ];

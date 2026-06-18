@@ -7,7 +7,7 @@ import { Toggle } from '../../Toggle';
 import { Primary } from '@storybook/addon-docs';
 import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
 import { Button } from '../../Button';
-import { DemoTableTitleWithSearch } from './helpers';
+import { DemoTableTitleWithSearch, displaySelectionCount } from './helpers';
 
 export default {
   title: 'Information/DataTable/Selection',
@@ -48,19 +48,11 @@ export const Checkbox = () => {
    * When using (selectionMode="multiple | checkbox") the selection will return an array
    */
 
-  const displaySelection = (data: CarsData[]) => {
-    return data?.length > 0 ? (
-      <div style={{ textAlign: 'left' }}>{data.length + (data.length === 1 ? ' row selected' : ' rows selected')}</div>
-    ) : (
-      <div style={{ textAlign: 'left' }}>No Selection</div>
-    );
-  };
-
   const header = (
     <>
       <DemoTableTitleWithSearch setGlobalFilter={setGlobalFilter} />
       <div className="border-top border-ds-light d-flex pt-m mx-n-l px-l align-items-center">
-        {displaySelection(selectedCars)}
+        {displaySelectionCount(selectedCars)}
 
         <Button iconBefore="get_app" theme="tertiary" className="mx-s" disabled={selectionEmpty}>
           Download
@@ -71,7 +63,7 @@ export const Checkbox = () => {
 
   return (
     <div>
-      <div className="mb-s">
+      <div className="mb-s d-block d-md-none">
         <Toggle
           className="mr-s"
           checked={rowSelection}

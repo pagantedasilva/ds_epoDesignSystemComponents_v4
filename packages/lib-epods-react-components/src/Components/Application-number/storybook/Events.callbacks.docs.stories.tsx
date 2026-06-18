@@ -67,9 +67,6 @@ const getApplicationNumberOptions = () => {
 };
 
 export const Callbacks = () => {
-  type INullableReactText = React.ReactText | null;
-  const [toastKey, setToastKey] = React.useState<INullableReactText>(null);
-
   const [phaseValue, setPhaseValue] = useState<{ label: string; id: TPhaseTypes }[]>([
     { label: 'Search', id: 'search' },
   ]);

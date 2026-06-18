@@ -1,10 +1,11 @@
 import { PLACEMENT } from 'baseui/popover';
-import React, { useId } from 'react';
+import React from 'react';
 // import { useUID } from 'react-uid';
 import useOnClickOutside from '../../Utilities/hooks/useOnClickOutside';
 import { Popover } from '../Popover';
 import { SidebarMenuItemProps } from './types';
 import { SidebarItem } from './viewSidebarItem';
+import { useId } from '@radix-ui/react-id';
 
 const SidebarMenuItemWrapper = React.forwardRef<HTMLDivElement, React.HTMLAttributes<HTMLDivElement>>((props, ref) => {
   const { children, ...rest } = props;

@@ -14,7 +14,7 @@ import { Badge } from '../../Badge';
 import { useStyletron } from '../../../Themes';
 
 import './styles/DFR.scss';
-import { ApplicationNumberSampleContextMenu } from '../../Application-number/storybook/ApplicationNumber.drupal.stories';
+import { Tooltip } from '../../Tooltip';
 import SettingsContainer from './components/SettingsContainer';
 import HelpContainer from './components/HelpContainer';
 
@@ -51,11 +51,9 @@ export const DFRUseCase = ({ ...args }: HeaderNeutralProps) => {
         number="EP20177698"
         procedureType="EP"
         contextMenu={
-          <ApplicationNumberSampleContextMenu
-            applicationNumber="EP20177698"
-            dossierNumber="EP20177698"
-            aria-label="More actions"
-          />
+          <Tooltip content="More actions">
+            <Button className="ml-s h-auto p-xs" theme="toggle" iconBefore="more_vert" aria-label="More actions" />
+          </Tooltip>
         }
       />
     </div>
@@ -163,7 +161,7 @@ export const DFRUseCase = ({ ...args }: HeaderNeutralProps) => {
           settings: {
             buttonProps: {
               isEnabled: isSettingsEnabled,
-              tooltip: 'Storybook settings',
+              tooltip: 'Settings',
               dataProjectMatomoId: 'click-settings-project',
               onClick: (event) => {
                 console.log('Settings clicked');
@@ -177,7 +175,7 @@ export const DFRUseCase = ({ ...args }: HeaderNeutralProps) => {
           help: {
             buttonProps: {
               isEnabled: isHelpButtonEnabled,
-              tooltip: 'Storybook help',
+              tooltip: 'Help',
               dataProjectMatomoId: 'click-help-project',
               onClick: (event) => {
                 console.log('Help clicked');
@@ -194,12 +192,11 @@ export const DFRUseCase = ({ ...args }: HeaderNeutralProps) => {
         rightLayoutClassname={css({ width: '50%', display: 'flex', justifyContent: 'flex-end', alignItems: 'center' })}
         rightLayout={isRightLayoutDisplayed ? rightLayout : null}
       />
-      <div>
-        <p className="text-bold">Status</p>
+      <div className="mt-xl">
+        <p className="text-bold">State of neutral header elements</p>
         <p>Family CCD is {isFamilyCCDOpen ? 'open' : 'closed'}</p>
         <p>OCR panel is {isOCROpen ? 'open' : 'closed'}</p>
-        <p className="text-bold">Change the state show/hide Header elements</p>
-        <div>
+        <div className="mt-m">
           <Button
             theme="toggle"
             isSelected={isLeftLayoutDisplayed}
@@ -207,11 +204,9 @@ export const DFRUseCase = ({ ...args }: HeaderNeutralProps) => {
               setIsLeftLayoutDisplayed(!isLeftLayoutDisplayed);
             }}
             iconBefore={isLeftLayoutDisplayed ? 'visibility_off' : 'visibility'}
-            style={{
-              marginRight: 'var(--epods--space-inset-m)',
-            }}
+            className="mr-m"
           >
-            {isLeftLayoutDisplayed ? 'Hide Left Layout' : 'Show Left Layout'}
+            {isLeftLayoutDisplayed ? 'Hide left layout' : 'Show left layout'}
           </Button>
           <Button
             theme="toggle"
@@ -219,16 +214,13 @@ export const DFRUseCase = ({ ...args }: HeaderNeutralProps) => {
             onClick={() => {
               setIsRightLayoutDisplayed(!isRightLayoutDisplayed);
             }}
-            iconBefore={isSettingsEnabled ? 'visibility_off' : 'visibility'}
-            style={{
-              marginRight: 'var(--epods--space-inset-m)',
-            }}
+            iconBefore={isRightLayoutDisplayed ? 'visibility_off' : 'visibility'}
+            className="mr-m"
           >
-            {isRightLayoutDisplayed ? 'Hide Right Layout' : 'Show Right Layout'}
+            {isRightLayoutDisplayed ? 'Hide right layout' : 'Show right layout'}
           </Button>
         </div>
-        <hr></hr>
-        <div>
+        <div className="mt-m">
           <Button
             theme="toggle"
             isSelected={isSettingsEnabled}
@@ -236,9 +228,7 @@ export const DFRUseCase = ({ ...args }: HeaderNeutralProps) => {
               setIsSettingsEnabled(!isSettingsEnabled);
             }}
             iconBefore={isSettingsEnabled ? 'visibility_off' : 'visibility'}
-            style={{
-              marginRight: 'var(--epods--space-inset-m)',
-            }}
+            className="mr-m"
           >
             {isSettingsEnabled ? 'Hide Settings button' : 'Show Settings button'}
           </Button>
@@ -249,11 +239,9 @@ export const DFRUseCase = ({ ...args }: HeaderNeutralProps) => {
               setIsHelpEnabled(!isHelpButtonEnabled);
             }}
             iconBefore={isHelpButtonEnabled ? 'visibility_off' : 'visibility'}
-            style={{
-              marginRight: 'var(--epods--space-inset-m)',
-            }}
+            className="mr-m"
           >
-            {isHelpButtonEnabled ? 'Hide help button' : 'Show help button'}
+            {isHelpButtonEnabled ? 'Hide Help button' : 'Show Help button'}
           </Button>
         </div>
       </div>

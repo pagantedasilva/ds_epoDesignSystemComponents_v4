@@ -20,7 +20,10 @@ export const Captions = (args: InputProps) => {
   return (
     <div>
       <div className="p-m resizable border border-dashed rounded m-m mb-l">
-        <FormControl label={'Default'} caption="Caption Caption Caption Caption Caption">
+        <FormControl
+          label={'Default'}
+          caption="This is a long caption that demonstrates how text looks like when there is enough space for it"
+        >
           <Input size={args.size} placeholder="Placeholder" aria-label="Real label" className="w-auto" />
         </FormControl>
       </div>
@@ -28,7 +31,7 @@ export const Captions = (args: InputProps) => {
       <div className="p-m resizable border border-dashed rounded m-m mb-l">
         <FormControl
           label={'Disabled'}
-          caption="Caption Caption Caption Caption Caption"
+          caption="This is a long caption that demonstrates how text truncates when space is limited"
           caption-props={{
             className: 'm-0 align-top',
             style: { width: '50px' },
@@ -57,7 +60,7 @@ export const Captions = (args: InputProps) => {
         <FormControl
           label="Disabled"
           label-props={{ className: 'd-inline-block m-0 ml-s2 w-auto' }}
-          caption="Caption Caption Caption Caption Caption"
+          caption="This is a long caption used as an example"
           caption-props={{ className: 'd-inline ml-s2 text-ellipsis-2' }}
           className="d-flex align-items-center"
           overrides={{

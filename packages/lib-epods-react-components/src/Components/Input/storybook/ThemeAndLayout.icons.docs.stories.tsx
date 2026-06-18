@@ -28,7 +28,7 @@ export const Icons = (args: InputProps) => {
         </FormControl>
       </div>
       <div className="w-6-24 pr-m">
-        <FormControl label={'ReadOnly'} caption={() => 'With icon'}>
+        <FormControl label={'Read-only'} caption={() => 'With icon'}>
           <Input size={args.size} placeholder="Placeholder" aria-label="Real label" readOnly iconBefore="search" />
         </FormControl>
       </div>

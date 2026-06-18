@@ -101,7 +101,7 @@ const HeaderNeutralSample = React.forwardRef<HTMLElement, HeaderNeutralProps>(({
           help: {
             buttonProps: {
               isEnabled: true,
-              tooltip: { open: 'close help', close: 'open help' },
+              tooltip: 'Help',
               dataProjectMatomoId: 'click-help-project',
               onClick: (event) => {
                 console.log('help', event);
@@ -115,7 +115,7 @@ const HeaderNeutralSample = React.forwardRef<HTMLElement, HeaderNeutralProps>(({
           '2ndWindow': {
             buttonProps: {
               isEnabled: true,
-              tooltip: 'Storybook 2ndWindow',
+              tooltip: 'Second window',
               dataProjectMatomoId: 'click-2ndWindow-project',
               onClick: (event) => console.log(event),
             },
@@ -123,7 +123,7 @@ const HeaderNeutralSample = React.forwardRef<HTMLElement, HeaderNeutralProps>(({
           appSwitcher: {
             buttonProps: {
               isEnabled: true,
-              tooltip: { open: 'close app switcher', close: 'open app switcher' },
+              tooltip: 'App switcher',
               dataProjectMatomoId: 'click-appSwitcher-project',
             },
             sideCanvasProps: {

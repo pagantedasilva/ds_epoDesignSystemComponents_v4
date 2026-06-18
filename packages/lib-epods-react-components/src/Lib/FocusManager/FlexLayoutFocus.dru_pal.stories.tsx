@@ -1,4 +1,4 @@
-import React, { useId } from 'react';
+import React from 'react';
 import { useKeyboardShortcut } from '../KeyboardShortcuts/hooks/useKeyboardShortcut';
 import { KeyboardShortcutsProvider } from '../KeyboardShortcuts/KeyboardShortcutsProvider';
 import { SHORTCUT_PANEL_SHORTCUT, SHORTCUT_SPOTLIGHT_SHORTCUT } from '../KeyboardShortcuts/shortcuts';
@@ -6,6 +6,7 @@ import { Button } from '../../Components/Button';
 import { ButtonGroup, MODE } from 'baseui/button-group';
 import { styled } from 'baseui';
 import { focusRing, focusRingOutline } from '../../Themes/base/focusRing';
+import { useId } from '@radix-ui/react-id';
 
 export default {
 	title: 'Experimental/FlexLayoutFocusManager',

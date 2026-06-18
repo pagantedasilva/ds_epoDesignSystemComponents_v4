@@ -1,12 +1,5 @@
 import React from 'react';
-import {
-  tagDefaultStyles,
-  tagActionStyles,
-  tagOutlinedStyles,
-  tagTextStyles,
-  getDisabledTextColor,
-  getTextColor,
-} from './styles';
+import { tagDefaultStyles, tagActionStyles, tagOutlinedStyles, tagTextStyles, getTextColor } from './styles';
 import { IDummyProps, TSize } from './types';
 import { getBaseCustomProps } from '../../Utilities/types/SharedProps';
 import { Tooltip } from '../Tooltip';
@@ -95,7 +88,7 @@ export const overrides = (
               style={{
                 cursor: props.disabled ? 'not-allowed' : 'pointer',
                 color: props.disabled
-                  ? getDisabledTextColor(props.theme)
+                  ? 'var(--epods--color-text-tag-disabled)'
                   : props.actionIconColor || getTextColor(props.theme),
               }}
               size="var(--epods--tag-close-icon-size)"

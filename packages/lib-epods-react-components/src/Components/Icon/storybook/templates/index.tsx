@@ -109,7 +109,7 @@ const base64Template = (ligature: string, version: string, source: EIconSourceMa
 const defineIconVersion = (ligature: string, type: IconType) => {
   const version = Object.entries(VERSION_MAPPING[type]).find((list: [string, string[]]) => {
     for (const item of list[1]) {
-      if (ligature.includes(item)) {
+      if (ligature === item) {
         return true;
       }
     }

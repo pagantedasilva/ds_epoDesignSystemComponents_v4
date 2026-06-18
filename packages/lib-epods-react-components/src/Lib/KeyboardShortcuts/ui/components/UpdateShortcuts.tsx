@@ -2,22 +2,19 @@ import React from 'react';
 import { InputCaptureKeyboardShortcut } from '../InputCaptureKeyboardShortcut';
 import { Toggle } from '../../../../Components/Toggle';
 import { useKeyboardManagerState } from '../../hooks/useKeyboardManagerState';
-import { TItem, TResetShortcut, TUpdateShortcutView } from '../types';
+import { TUpdateShortcutView } from '../types';
 import { getPotencialConflict } from '../../redux/reducer';
-import { Conflict, KeyboardShortcutState } from '../../redux/types';
-
+import { Conflict } from '../../redux/types';
 const commonEventProperties = {
     bubbles: true, // bubble event to containing elements
     composed: true, // let the event pass through the shadowDOM boundary
 };
 
 function UpdateShortcut({ parentId, item, setSavedNotification, setResetShortcut, setFeedbackType }: TUpdateShortcutView) {
-    const { state, dispatch } = useKeyboardManagerState();
+    const { state, showActiveToggle, dispatch } = useKeyboardManagerState();
     const { id, name, isDesactivatable, isOverridable } = item;
     const itemState = state.shortcuts[item.id];
-
     const [conflict, setConflict] = React.useState<Conflict | null>(null);
-
     function focusOnShortcutResetButton(id: string) {
         setTimeout(() => {
             const resetButton = document.getElementById(`input-capture-reset-${id}`);
@@ -51,7 +48,7 @@ function UpdateShortcut({ parentId, item, setSavedNotification, setResetShortcut
             state={state.shortcuts[item.id]}
             aria-label="Record shortcut now"
             aria-live="assertive"
-            className="mr-m"
+            className={showActiveToggle ? "mr-m" : ''}
             isOverridable={isOverridable}
             hasConflict={
                 conflict?.id === id ||
@@ -126,7 +123,7 @@ function UpdateShortcut({ parentId, item, setSavedNotification, setResetShortcut
                 }
             }}
         />
-        <Toggle
+       { showActiveToggle  && <Toggle
             id={`shortcut-is-in-page-${id}`}
             name={`${id}-isInPage`}
             // @ts-ignore
@@ -168,7 +165,7 @@ function UpdateShortcut({ parentId, item, setSavedNotification, setResetShortcut
             innerLabels={['On', 'Off']}
         >
             <span className="sr-only">Disable shortcut</span>
-        </Toggle>
+        </Toggle> }
     </>
 }
 

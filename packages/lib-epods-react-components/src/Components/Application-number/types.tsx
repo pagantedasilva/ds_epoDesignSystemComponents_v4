@@ -1,7 +1,14 @@
 import React from 'react';
-import { IHandlers } from '../Header/types';
+import type { TPhaseKey, TProcedureKey } from './constants';
 
 export type TSize = 'default' | 'mini' | 'compact';
+
+export type CustomPhase = {
+  label: string;
+  code: string;
+  color: string;
+  backgroundColor: string;
+};
 
 export type CopyButtonProps = {
   value: string;
@@ -17,7 +24,7 @@ export type CopyButtonProps = {
   extraProps?: Record<string, unknown>;
 };
 
-type TProcedure = {
+type ProcedureColors = {
   color: string;
   backgroundColor: string;
   borderTopColor: string;
@@ -26,7 +33,7 @@ type TProcedure = {
   borderLeftColor: string;
 };
 
-type TLanguage = {
+type LanguageColors = {
   color: string;
   backgroundColor: string;
 };
@@ -34,7 +41,6 @@ type TLanguage = {
 export type TPhaseColors = Record<
   string,
   {
-    code: string;
     label: string;
     color: string;
     backgroundColor: string;
@@ -54,19 +60,10 @@ export type TPhaseColors = Record<
 >;
 export type TProcedureLanguageColors = Record<
   string,
-  { id: string; label: string; procedure: TProcedure; language: TLanguage }
+  { id: string; label: string; procedure: ProcedureColors; language: LanguageColors }
 >;
 
-export type TPhaseTypes =
-  | 'search'
-  | 'examination'
-  | 'opposition'
-  | 'appeal'
-  | 'post grant'
-  | 'intake'
-  | 'receiving section office'
-  | 'default'
-  | 'undefined';
+export type TPhaseTypes = TPhaseKey | 'default' | 'undefined';
 
 export type TContextMenuItems = {
   label: string;
@@ -76,31 +73,25 @@ export type TContextMenuItems = {
   href?: string;
 };
 
-export type TProcedureTypes =
-  | 'PCT'
-  | 'EP'
-  | 'NS_BO'
-  | 'NS_FA'
-  | 'NS_FS'
-  | 'NS_GO'
-  | 'NS_RO'
-  | 'NS_CO'
-  | 'NS_IO'
-  | 'NS_MO'
-  | 'NS_SN'
-  | 'NS_LT'
-  | 'NS_NO'
-  | 'NS_TO'
-  | 'NS_default';
+export type TProcedureTypes = TProcedureKey | 'NS_default';
 
 export type TCopiedValueLocation = 'applicationNumber' | 'dossierNumber' | 'publicationNumber';
 
-export type LanguageProps = {
-  className?: string;
-  onClick?: React.MouseEventHandler<HTMLElement>;
-  onKeyDown?: React.KeyboardEventHandler<HTMLElement>;
+type DataAttributes = Record<`data-${string}`, string | undefined>;
+
+export type AbbrPassthroughProps = Omit<React.HTMLAttributes<HTMLElement>, 'className' | 'onClick' | 'onKeyDown'> &
+  DataAttributes;
+
+export type ButtonPassthroughProps = Omit<
+  React.ButtonHTMLAttributes<HTMLButtonElement>,
+  'className' | 'onClick' | 'onKeyDown'
+> &
+  DataAttributes;
+
+export type LanguageProps = Omit<React.HTMLAttributes<HTMLElement>, 'className' | 'onClick' | 'onKeyDown'> & {
+  // Long-form language name (e.g. "German"). When provided, becomes the badge `title`
   fullname?: string;
-} & Record<`data-${string}`, string | undefined>;
+} & DataAttributes;
 
 export interface ISharedOwnProps {
   /**
@@ -113,9 +104,9 @@ export interface ISharedOwnProps {
    */
   size?: TSize;
   /**
-   * Defines the application phase
+   * Defines the application phase. Accepts either a built-in key `TPhaseTypes` or a `CustomPhase` object for product-specific phases.
    */
-  phase?: TPhaseTypes;
+  phase?: TPhaseTypes | CustomPhase;
   /**
    * Defines the application number
    */
@@ -140,33 +131,33 @@ export interface ISharedOwnProps {
    * Callback called when application number copy is called
    * @deprecated Use `onCopyCallback` instead, which provides a unified callback for all copy actions including the copied value and location.
    */
-  applicationNumberCopyCallback?: (data: string | unknown) => void;
+  applicationNumberCopyCallback?: (data: unknown) => void;
   /**
    * Callback called when dossier number copy is called
    * @deprecated Use `onCopyCallback` instead, which provides a unified callback for all copy actions including the copied value and location.
    */
-  dossierNumberCopyCallback?: (data: string | unknown) => void;
+  dossierNumberCopyCallback?: (data: unknown) => void;
   /**
    * Callback called when publication number copy is called
    * @deprecated Use `onCopyCallback` instead, which provides a unified callback for all copy actions including the copied value and location.
    */
-  publicationNumberCopyCallback?: (data: string | unknown) => void;
+  publicationNumberCopyCallback?: (data: unknown) => void;
   /**
    * Unified callback called when any number is copied
    */
-  onCopyCallback?: (args: { value: string | unknown; location: TCopiedValueLocation }) => void;
+  onCopyCallback?: (args: { value: unknown; location: TCopiedValueLocation }) => void;
   /**
-   * Used for phase data-attributes
+   * Extra DOM attributes / handlers forwarded to the phase `<abbr>` element.
    */
-  phaseProps?: any;
+  phaseProps?: AbbrPassthroughProps;
   /**
-   * Used for dossier data-attributes
+   * Extra DOM attributes / handlers forwarded to the dossier number copy button.
    */
-  dossierNumberProps?: any;
+  dossierNumberProps?: ButtonPassthroughProps;
   /**
-   * Used for publication data-attributes
+   * Extra DOM attributes / handlers forwarded to the publication number copy button.
    */
-  publicationNumberProps?: any;
+  publicationNumberProps?: ButtonPassthroughProps;
   /**
    * Used for additional language information. Fullname, onClick and data-attributes
    */
@@ -185,9 +176,4 @@ export interface ISharedOwnProps {
   formatPublicationNumberBeforeCopyCallback?: (data: string) => string;
 }
 
-type ISharedExternalProps = {};
-
-// Smart state to be passed to dummy through its props
-interface ISmartOwnStateToDummyProps {}
-
-export type IDummyProps = ISharedOwnProps & ISmartOwnStateToDummyProps & IHandlers & ISharedExternalProps;
+export type IDummyProps = ISharedOwnProps;

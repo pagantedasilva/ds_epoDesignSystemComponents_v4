@@ -17,7 +17,7 @@ export const argTypes = {
       defaultValue: { summary: null },
     },
     control: { type: 'text' },
-    defaultValue: 'Panel header',
+    defaultValue: 'Panel title',
   },
   hideSeparator: {
     description: 'Hides the horizontal separator of the header',

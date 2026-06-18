@@ -1,7 +1,7 @@
 import React from 'react';
 
 import { Panel } from '..';
-import { PlaceholderComponent, playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
+import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
 import { Primary } from '@storybook/addon-docs';
 import { ContextMenu, ContextMenuItem, useContextMenu } from '../../Contextmenu';
 import { Paragraph } from '../../Typography';
@@ -94,7 +94,7 @@ export const DFRHeader = () => {
           </>
         }
       >
-        <PlaceholderComponent className="mt-0 mb-0" />
+        Use this area to add text, images or videos.
       </Panel>
     </div>
   );

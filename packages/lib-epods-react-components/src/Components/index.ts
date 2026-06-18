@@ -85,6 +85,7 @@ export { SplitButton } from './Split-button';
 export { FileNumberInput } from './File-number-input';
 export { HeaderNeutral } from './Header-neutral';
 export { Splitter } from './Splitter';
+export { TimePicker } from './Time-picker';
 
 /**
  * CKEDITOR PLUGINS

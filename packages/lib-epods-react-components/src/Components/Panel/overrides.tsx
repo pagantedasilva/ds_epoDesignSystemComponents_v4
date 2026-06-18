@@ -1,4 +1,4 @@
-import React, { useId } from 'react';
+import React from 'react';
 import { StyletronComponent } from 'styletron-react';
 import meta from '../../meta-data.json';
 import { styled } from '../../Themes';
@@ -8,6 +8,7 @@ import { MIcon } from '../Icon';
 import { PanelContainerStyles, panelContentStyles, panelHeaderStyles } from './styles';
 import { IDummyProps } from './types';
 import { PanelOverrides as BasePanelOverrides } from 'baseui/accordion';
+import { useId } from '@radix-ui/react-id';
 
 export const PanelOverrides = (props: IDummyProps): BasePanelOverrides => {
   const HTMLAttrs = getHTMLAttributes(props);
