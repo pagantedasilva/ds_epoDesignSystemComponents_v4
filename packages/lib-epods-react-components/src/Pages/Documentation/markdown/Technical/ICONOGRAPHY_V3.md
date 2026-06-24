@@ -44,6 +44,11 @@ import "@epo/epods-react-components/lib/CSS/base-host-no-icon.min.css";
 import "@epo/epods-react-components/lib/CSS/iconography-v3.min.css";
 ```
 
+> [!IMPORTANT]
+> The stylesheets `fontface-epoicons.min.css` and `fontface-epoicons-full.min.css` are **interchangeable**.  
+> The stylesheets `iconography.min.css` and `iconography-full.min.css` are **not interchangeable**. The CSS rules in `iconography.min.css` support only V2 iconography, not V3.
+
+
 ## Microfrontend-level configuration
 
 **MFE import options:**
