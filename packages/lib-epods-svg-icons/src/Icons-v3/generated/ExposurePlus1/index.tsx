@@ -12,7 +12,7 @@ const ExposurePlus1 = React.memo(
   React.forwardRef<SVGSVGElement, IconComponentProps>((props, ref) => {
     return (
       <SvgIcon viewBox={VIEW_BOX} data-testid="ExposurePlus1Icon" ref={ref} {...props}>
-        <path d="M427.09 117.54H384V344.53L320 322.56V358.61L420.05 394.45H427.09zM212.90 352.64V266.45H299.09V224.64H212.90V138.45H171.09V224.64H84.90V266.45H171.09V352.64zM212.90 352.64" />
+        <path d="M427.09 128H384V354.98L320 333.01V369.06L420.05 404.90H427.09zM212.90 363.09V276.90H299.09V235.09H212.90V148.90H171.09V235.09H84.90V276.90H171.09V363.09zM212.90 363.09" />
       </SvgIcon>
     );
   })

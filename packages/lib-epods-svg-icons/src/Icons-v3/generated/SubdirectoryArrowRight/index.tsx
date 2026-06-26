@@ -12,7 +12,7 @@ const SubdirectoryArrowRight = React.memo(
   React.forwardRef<SVGSVGElement, IconComponentProps>((props, ref) => {
     return (
       <SvgIcon viewBox={VIEW_BOX} data-testid="SubdirectoryArrowRightIcon" ref={ref} {...props}>
-        <path d="M415.89 202.45L287.89 74.45L258.02 104.32L334.82 181.54H96.10V437.54H138.98V223.36H335.04L258.02 300.37L287.89 330.45zM415.89 202.45" />
+        <path d="M404.90 192L276.90 64L247.04 93.86L323.84 171.09H85.12V427.09H128V212.90H324.05L247.04 289.92L276.90 320zM404.90 192" />
       </SvgIcon>
     );
   })

@@ -12,7 +12,7 @@ const ArrowDropDown = React.memo(
   React.forwardRef<SVGSVGElement, IconComponentProps>((props, ref) => {
     return (
       <SvgIcon viewBox={VIEW_BOX} data-testid="ArrowDropDownIcon" ref={ref} {...props}>
-        <path d="M148.90 309.54H363.09L256 202.45zM148.90 309.54" />
+        <path d="M148.90 299.09H363.09L256 192zM148.90 299.09" />
       </SvgIcon>
     );
   })

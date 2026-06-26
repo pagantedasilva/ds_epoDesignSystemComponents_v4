@@ -12,7 +12,7 @@ const FastForward = React.memo(
   React.forwardRef<SVGSVGElement, IconComponentProps>((props, ref) => {
     return (
       <SvgIcon viewBox={VIEW_BOX} data-testid="FastForwardIcon" ref={ref} {...props}>
-        <path d="M260.90 384L443.09 256L260.90 128zM68.90 128V384L251.09 256zM68.90 128" />
+        <path d="M276.90 384L459.09 256L276.90 128zM84.90 128V384L267.09 256zM84.90 128" />
       </SvgIcon>
     );
   })

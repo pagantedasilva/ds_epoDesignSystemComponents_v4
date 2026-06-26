@@ -12,7 +12,7 @@ const Nature = React.memo(
   React.forwardRef<SVGSVGElement, IconComponentProps>((props, ref) => {
     return (
       <SvgIcon viewBox={VIEW_BOX} data-testid="NatureIcon" ref={ref} {...props}>
-        <path d="M274.87 169.37V86.38H402.87V44.57H105.06V86.38H233.06V170.44A149.33 149.33 0 0 0 258.02 467.40A149.33 149.33 0 0 0 406.93 317.42A149.33 149.33 0 0 0 274.87 169.37M274.87 169.37" />
+        <path d="M276.90 167.89V84.90H404.90V43.09H107.09V84.90H235.09V168.96A149.33 149.33 0 0 0 260.05 465.92A149.33 149.33 0 0 0 408.96 315.94A149.33 149.33 0 0 0 276.90 167.89M276.90 167.89" />
       </SvgIcon>
     );
   })

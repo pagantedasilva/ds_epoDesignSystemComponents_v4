@@ -82,10 +82,27 @@ const svg_430 = [
   `save_zoom_alt`,
 ];
 
+const svg_440 = [
+  'xml_doc',
+  'standard_deficiency',
+  'request_acceleration',
+  'image_search',
+  'ampersand',
+  'CDM_logo',
+  'standard_clauses',
+  'strikethrough_s',
+  'english_language',
+  'french_language',
+  'deutsch_language',
+  'add',
+  'remove',
+];
+
 export const VERSION_MAPPING = {
   SVGV2: {},
   SVGV3: {
     'v4.3': [...svg_410, ...svg_420, ...svg_430],
+    'v4.4': svg_440,
   },
   BASE64: {
     'v4.3': base64_430,

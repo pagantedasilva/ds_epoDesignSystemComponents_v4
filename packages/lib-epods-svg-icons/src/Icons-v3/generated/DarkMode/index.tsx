@@ -12,7 +12,7 @@ const DarkMode = React.memo(
   React.forwardRef<SVGSVGElement, IconComponentProps>((props, ref) => {
     return (
       <SvgIcon viewBox={VIEW_BOX} data-testid="DarkModeIcon" ref={ref} {...props}>
-        <path d="M255.92 447.99A192 192 0 1 1 445.79 285.01A115.2 115.2 0 1 0 284.94 445.86Q270.64 447.99 255.92 447.99M255.92 447.99" />
+        <path d="M256 448A192 192 0 1 1 445.86 285.01A115.2 115.2 0 1 0 285.01 445.86Q270.72 448 256 448M256 448" />
       </SvgIcon>
     );
   })

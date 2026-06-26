@@ -12,7 +12,7 @@ const FormatTextdirectionLToR = React.memo(
   React.forwardRef<SVGSVGElement, IconComponentProps>((props, ref) => {
     return (
       <SvgIcon viewBox={VIEW_BOX} data-testid="FormatTextdirectionLToRIcon" ref={ref} {...props}>
-        <path d="M426.45 128L341.54 43.09V107.09H85.54V148.90H341.54V212.90zM170.45 299.09A84.90 84.90 0 1 0 170.45 468.90H341.54V427.09H298.45V192H255.36V427.09H213.54V192H170.45zM170.45 299.09" />
+        <path d="M448 128L363.09 43.09V107.09H107.09V148.90H363.09V212.90zM192 299.09A84.90 84.90 0 1 0 192 468.90H363.09V427.09H320V192H276.90V427.09H235.09V192H192zM192 299.09" />
       </SvgIcon>
     );
   })

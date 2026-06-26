@@ -12,7 +12,7 @@ const Dehaze = React.memo(
   React.forwardRef<SVGSVGElement, IconComponentProps>((props, ref) => {
     return (
       <SvgIcon viewBox={VIEW_BOX} data-testid="DehazeIcon" ref={ref} {...props}>
-        <path d="M43.09 384H468.90V340.90H43.09zM43.09 276.90H468.90V233.81H43.09zM43.09 169.81H468.90V128H43.09zM43.09 169.81" />
+        <path d="M43.09 395.09H468.90V352H43.09zM43.09 288H468.90V244.90H43.09zM43.09 180.90H468.90V139.09H43.09zM43.09 180.90" />
       </SvgIcon>
     );
   })

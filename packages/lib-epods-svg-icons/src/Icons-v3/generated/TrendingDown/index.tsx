@@ -12,7 +12,7 @@ const TrendingDown = React.memo(
   React.forwardRef<SVGSVGElement, IconComponentProps>((props, ref) => {
     return (
       <SvgIcon viewBox={VIEW_BOX} data-testid="TrendingDownIcon" ref={ref} {...props}>
-        <path d="M340.8 128L389.86 177.06L285.97 280.96L200.85 196.05L42.98 353.92L72.85 384L200.85 256L285.97 340.90L419.94 206.93L469.01 256V128zM340.8 128" />
+        <path d="M340.90 128L389.97 177.06L286.08 280.96L200.96 196.05L43.09 353.92L72.96 384L200.96 256L286.08 340.90L420.05 206.93L469.12 256V128zM340.90 128" />
       </SvgIcon>
     );
   })

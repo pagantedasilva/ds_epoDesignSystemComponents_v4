@@ -12,7 +12,7 @@ const SortingNone = React.memo(
   React.forwardRef<SVGSVGElement, IconComponentProps>((props, ref) => {
     return (
       <SvgIcon viewBox={VIEW_BOX} data-testid="SortingNoneIcon" ref={ref} {...props}>
-        <path d="M362.98 277.12H149.01L256.10 384.21zM149.01 234.88H362.98L256.10 127.78zM149.01 234.88" />
+        <path d="M363.30 276.90H149.33L256.42 384zM149.33 234.66H363.30L256.42 127.57zM149.33 234.66" />
       </SvgIcon>
     );
   })

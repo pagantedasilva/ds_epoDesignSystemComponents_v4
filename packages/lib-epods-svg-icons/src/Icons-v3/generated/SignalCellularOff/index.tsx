@@ -12,7 +12,7 @@ const SignalCellularOff = React.memo(
   React.forwardRef<SVGSVGElement, IconComponentProps>((props, ref) => {
     return (
       <SvgIcon viewBox={VIEW_BOX} data-testid="SignalCellularOffIcon" ref={ref} {...props}>
-        <path d="M113.06 416L480 48L453.12 20.90L411.09 64H32L221.01 253.01L86.18 388.90zM459.09 491.09V124.16L276.05 306.98zM459.09 491.09" />
+        <path d="M101.97 416L468.90 48L442.02 20.90L400 64H20.90L209.92 253.01L75.09 388.90zM448 491.09V124.16L264.96 306.98zM448 491.09" />
       </SvgIcon>
     );
   })

@@ -12,7 +12,7 @@ const NetworkWifi = React.memo(
   React.forwardRef<SVGSVGElement, IconComponentProps>((props, ref) => {
     return (
       <SvgIcon viewBox={VIEW_BOX} data-testid="NetworkWifiIcon" ref={ref} {...props}>
-        <path d="M436.16 283.62L436.8 282.98L255.89 58.98L74.98 282.98L75.62 283.62L8 368.10C17.81 374.93 112.96 453.01 255.89 453.01S493.97 374.93 504 368.10zM436.16 283.62" />
+        <path d="M436.26 278.61L436.90 277.97L256 53.97L75.09 277.97L75.73 278.61L8.10 363.09C17.92 369.92 113.06 448 256 448S494.08 369.92 504.10 363.09zM436.26 278.61" />
       </SvgIcon>
     );
   })

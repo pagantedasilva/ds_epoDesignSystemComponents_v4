@@ -12,7 +12,7 @@ const WbCloudy = React.memo(
   React.forwardRef<SVGSVGElement, IconComponentProps>((props, ref) => {
     return (
       <SvgIcon viewBox={VIEW_BOX} data-testid="WbCloudyIcon" ref={ref} {...props}>
-        <path d="M415.85 298.32A106.66 106.66 0 0 0 407.75 85.20H130.84A127.57 127.57 0 0 0 116.76 340.35A160 160 0 0 0 415.85 298.32M415.85 298.32" />
+        <path d="M413.01 298.02A106.66 106.66 0 0 0 404.90 84.90H128A127.57 127.57 0 0 0 113.92 340.05A160 160 0 0 0 413.01 298.02M413.01 298.02" />
       </SvgIcon>
     );
   })

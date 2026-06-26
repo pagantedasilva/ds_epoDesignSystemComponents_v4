@@ -12,7 +12,7 @@ const ModeEdit = React.memo(
   React.forwardRef<SVGSVGElement, IconComponentProps>((props, ref) => {
     return (
       <SvgIcon viewBox={VIEW_BOX} data-testid="ModeEditIcon" ref={ref} {...props}>
-        <path d="M442.05 361.96L403.01 322.92L323.01 402.92L362.05 441.96A21.33 21.33 0 0 0 391.92 441.96L442.05 391.83C449.94 383.93 449.94 369.85 442.05 361.96M64.02 143.93L299.97 379.88L379.97 299.88L144.02 63.93H64.02zM64.02 143.93" />
+        <path d="M442.02 362.02L402.98 322.98L322.98 402.98L362.02 442.02A21.33 21.33 0 0 0 391.89 442.02L442.02 391.89C449.92 384 449.92 369.92 442.02 362.02M64 144L299.94 379.94L379.94 299.94L144 64H64zM64 144" />
       </SvgIcon>
     );
   })

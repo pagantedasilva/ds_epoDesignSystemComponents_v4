@@ -12,7 +12,7 @@ const ViewCarousel = React.memo(
   React.forwardRef<SVGSVGElement, IconComponentProps>((props, ref) => {
     return (
       <SvgIcon viewBox={VIEW_BOX} data-testid="ViewCarouselIcon" ref={ref} {...props}>
-        <path d="M384 372.90H468.90V137.81H384zM43.09 137.81V372.90H128V137.81zM148.90 96V416H363.09V96zM148.90 96" />
+        <path d="M384 384H468.90V148.90H384zM43.09 148.90V384H128V148.90zM148.90 107.09V427.09H363.09V107.09zM148.90 107.09" />
       </SvgIcon>
     );
   })

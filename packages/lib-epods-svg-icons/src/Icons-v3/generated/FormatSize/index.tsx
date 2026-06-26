@@ -12,7 +12,7 @@ const FormatSize = React.memo(
   React.forwardRef<SVGSVGElement, IconComponentProps>((props, ref) => {
     return (
       <SvgIcon viewBox={VIEW_BOX} data-testid="FormatSizeIcon" ref={ref} {...props}>
-        <path d="M53.54 244.90V308.90H245.54V244.90H181.54V96H117.54V244.90zM181.54 416H458.45V352H352.64V96H288.64V352H181.54zM181.54 416" />
+        <path d="M64 256V320H256V256H192V107.09H128V256zM192 427.09H468.90V363.09H363.09V107.09H299.09V363.09H192zM192 427.09" />
       </SvgIcon>
     );
   })

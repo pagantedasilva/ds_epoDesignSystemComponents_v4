@@ -12,7 +12,7 @@ const Limitation = React.memo(
   React.forwardRef<SVGSVGElement, IconComponentProps>((props, ref) => {
     return (
       <SvgIcon viewBox={VIEW_BOX} data-testid="LimitationIcon" ref={ref} {...props}>
-        <path d="M181.54 381.54H225.92V168.21H330.45V130.45H181.54zM181.54 381.54" />
+        <path d="M191.57 379.09H235.94V165.76H340.48V128H191.57zM191.57 379.09" />
       </SvgIcon>
     );
   })

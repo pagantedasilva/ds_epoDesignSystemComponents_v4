@@ -10,9 +10,7 @@ import { colors } from '../../styles';
 export const iconBodyTemplate = (size: string, color?: string) => (rowData: TIconData) => {
   const { tag, ligature, version } = rowData.data;
 
-  // TODO remove after color preset added to svg package
-  const isPresetColor = ['success', 'error', 'warning', 'info', 'validated', 'information'].includes(color);
-  const colorDefinition = isPresetColor ? colors[color] : color;
+  const colorDefinition = colors[color ?? 'inherit'] ?? color;
 
   if (tag) {
     return typeof tag === 'function' ? tag(size, colorDefinition) : tag;
@@ -107,9 +105,12 @@ const base64Template = (ligature: string, version: string, source: EIconSourceMa
 });
 
 const defineIconVersion = (ligature: string, type: IconType) => {
+  const regex = /, |,/;
+  const ligatureList = ligature.split(regex).map((item) => item.trim());
+
   const version = Object.entries(VERSION_MAPPING[type]).find((list: [string, string[]]) => {
     for (const item of list[1]) {
-      if (ligature === item) {
+      if (ligatureList.includes(item)) {
         return true;
       }
     }

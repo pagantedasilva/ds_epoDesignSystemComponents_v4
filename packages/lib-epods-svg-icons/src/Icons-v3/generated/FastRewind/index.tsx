@@ -12,7 +12,7 @@ const FastRewind = React.memo(
   React.forwardRef<SVGSVGElement, IconComponentProps>((props, ref) => {
     return (
       <SvgIcon viewBox={VIEW_BOX} data-testid="FastRewindIcon" ref={ref} {...props}>
-        <path d="M260.90 256L443.09 384V128zM251.09 128L68.90 256L251.09 384zM251.09 128" />
+        <path d="M244.90 256L427.09 384V128zM235.09 128L52.90 256L235.09 384zM235.09 128" />
       </SvgIcon>
     );
   })

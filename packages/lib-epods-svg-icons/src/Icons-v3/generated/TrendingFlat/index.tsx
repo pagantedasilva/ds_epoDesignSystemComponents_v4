@@ -12,7 +12,7 @@ const TrendingFlat = React.memo(
   React.forwardRef<SVGSVGElement, IconComponentProps>((props, ref) => {
     return (
       <SvgIcon viewBox={VIEW_BOX} data-testid="TrendingFlatIcon" ref={ref} {...props}>
-        <path d="M458.45 256L373.54 171.09V235.09H53.54V276.90H373.54V340.90zM458.45 256" />
+        <path d="M468.90 256L384 171.09V235.09H64V276.90H384V340.90zM468.90 256" />
       </SvgIcon>
     );
   })

@@ -12,7 +12,7 @@ const ViewCompact = React.memo(
   React.forwardRef<SVGSVGElement, IconComponentProps>((props, ref) => {
     return (
       <SvgIcon viewBox={VIEW_BOX} data-testid="ViewCompactIcon" ref={ref} {...props}>
-        <path d="M53.54 404.90H458.45V276.90H53.54zM202.45 107.09V256H458.45V107.09zM53.54 107.09V256H181.54V107.09zM53.54 107.09" />
+        <path d="M64 404.90H468.90V276.90H64zM212.90 107.09V256H468.90V107.09zM64 107.09V256H192V107.09zM64 107.09" />
       </SvgIcon>
     );
   })

@@ -12,7 +12,7 @@ const CallMade = React.memo(
   React.forwardRef<SVGSVGElement, IconComponentProps>((props, ref) => {
     return (
       <SvgIcon viewBox={VIEW_BOX} data-testid="CallMadeIcon" ref={ref} {...props}>
-        <path d="M202.88 415.89H415.78V202.98H373.97V343.78L125.86 96.10L96.21 126.18L343.68 374.08H202.88zM202.88 415.89" />
+        <path d="M192 404.90H404.90V192H363.09V332.8L114.98 85.12L85.33 115.2L332.8 363.09H192zM192 404.90" />
       </SvgIcon>
     );
   })

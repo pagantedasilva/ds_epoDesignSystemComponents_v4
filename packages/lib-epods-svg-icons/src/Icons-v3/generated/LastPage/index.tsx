@@ -12,7 +12,7 @@ const LastPage = React.memo(
   React.forwardRef<SVGSVGElement, IconComponentProps>((props, ref) => {
     return (
       <SvgIcon viewBox={VIEW_BOX} data-testid="LastPageIcon" ref={ref} {...props}>
-        <path d="M345.38 384H388.48V128H345.38zM123.52 354.13L153.38 384L281.38 256L153.38 128L123.52 157.86L221.65 256zM123.52 354.13" />
+        <path d="M340.90 384H384V128H340.90zM119.04 354.13L148.90 384L276.90 256L148.90 128L119.04 157.86L217.17 256zM119.04 354.13" />
       </SvgIcon>
     );
   })

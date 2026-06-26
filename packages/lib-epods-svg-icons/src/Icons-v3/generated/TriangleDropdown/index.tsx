@@ -12,7 +12,7 @@ const TriangleDropdown = React.memo(
   React.forwardRef<SVGSVGElement, IconComponentProps>((props, ref) => {
     return (
       <SvgIcon viewBox={VIEW_BOX} data-testid="TriangleDropdownIcon" ref={ref} {...props}>
-        <path d="M256 256L309.33 309.33V202.66H202.66zM256 256" />
+        <path d="M394.66 117.33L448 170.66V64H341.33zM394.66 117.33" />
       </SvgIcon>
     );
   })

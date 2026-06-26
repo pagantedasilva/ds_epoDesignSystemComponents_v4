@@ -12,7 +12,7 @@ const TextFields = React.memo(
   React.forwardRef<SVGSVGElement, IconComponentProps>((props, ref) => {
     return (
       <SvgIcon viewBox={VIEW_BOX} data-testid="TextFieldsIcon" ref={ref} {...props}>
-        <path d="M459.09 308.90V244.90H395.09V96H331.09V244.90H267.09V308.90zM52.90 416H331.09V352H224V96H160V352H52.90zM52.90 416" />
+        <path d="M459.09 320V256H395.09V107.09H331.09V256H267.09V320zM52.90 427.09H331.09V363.09H224V107.09H160V363.09H52.90zM52.90 427.09" />
       </SvgIcon>
     );
   })

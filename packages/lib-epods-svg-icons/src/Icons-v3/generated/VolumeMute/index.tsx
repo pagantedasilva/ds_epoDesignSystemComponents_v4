@@ -12,7 +12,7 @@ const VolumeMute = React.memo(
   React.forwardRef<SVGSVGElement, IconComponentProps>((props, ref) => {
     return (
       <SvgIcon viewBox={VIEW_BOX} data-testid="VolumeMuteIcon" ref={ref} {...props}>
-        <path d="M160 320H246.18L352 427.09V84.90L246.18 192H160zM160 320" />
+        <path d="M148.90 320H235.09L340.90 427.09V84.90L235.09 192H148.90zM148.90 320" />
       </SvgIcon>
     );
   })

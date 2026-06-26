@@ -12,7 +12,7 @@ const Send = React.memo(
   React.forwardRef<SVGSVGElement, IconComponentProps>((props, ref) => {
     return (
       <SvgIcon viewBox={VIEW_BOX} data-testid="SendIcon" ref={ref} {...props}>
-        <path d="M32 64V212.90L352 256L32 299.09V448L480 256zM32 64" />
+        <path d="M43.09 64V212.90L363.09 256L43.09 299.09V448L491.09 256zM43.09 64" />
       </SvgIcon>
     );
   })

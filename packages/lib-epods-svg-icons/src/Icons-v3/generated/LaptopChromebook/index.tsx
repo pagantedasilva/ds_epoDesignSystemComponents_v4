@@ -12,7 +12,7 @@ const LaptopChromebook = React.memo(
   React.forwardRef<SVGSVGElement, IconComponentProps>((props, ref) => {
     return (
       <SvgIcon viewBox={VIEW_BOX} data-testid="LaptopChromebookIcon" ref={ref} {...props}>
-        <path d="M427.09 181.54V394.45H84.90V181.54zM299.09 117.54V138.45H212.90V117.54zM468.90 117.54H512V74.45H0V117.54H43.09V437.54H468.90zM468.90 117.54" />
+        <path d="M427.09 192V404.90H84.90V192zM299.09 128V148.90H212.90V128zM468.90 128H512V84.90H0V128H43.09V448H468.90zM468.90 128" />
       </SvgIcon>
     );
   })

@@ -12,7 +12,7 @@ const PlayArrow = React.memo(
   React.forwardRef<SVGSVGElement, IconComponentProps>((props, ref) => {
     return (
       <SvgIcon viewBox={VIEW_BOX} data-testid="PlayArrowIcon" ref={ref} {...props}>
-        <path d="M139.09 404.90L372.90 256L139.09 107.09zM139.09 404.90" />
+        <path d="M171.09 404.90L404.90 256L171.09 107.09zM171.09 404.90" />
       </SvgIcon>
     );
   })

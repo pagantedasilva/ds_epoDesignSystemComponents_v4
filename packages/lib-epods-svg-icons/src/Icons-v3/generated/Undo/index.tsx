@@ -12,7 +12,7 @@ const Undo = React.memo(
   React.forwardRef<SVGSVGElement, IconComponentProps>((props, ref) => {
     return (
       <SvgIcon viewBox={VIEW_BOX} data-testid="UndoIcon" ref={ref} {...props}>
-        <path d="M262.08 329.81A224 224 0 0 0 473.92 176L424 160A170.66 170.66 0 0 1 152 236.8L230.08 160H38.08V352L114.02 274.98A224 224 0 0 0 262.08 329.81M262.08 329.81" />
+        <path d="M267.09 340.90A224 224 0 0 0 478.93 187.09L429.01 171.09A170.66 170.66 0 0 1 157.01 247.89L235.09 171.09H43.09V363.09L119.04 286.08A224 224 0 0 0 267.09 340.90M267.09 340.90" />
       </SvgIcon>
     );
   })

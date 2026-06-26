@@ -12,7 +12,7 @@ const Brightness2 = React.memo(
   React.forwardRef<SVGSVGElement, IconComponentProps>((props, ref) => {
     return (
       <SvgIcon viewBox={VIEW_BOX} data-testid="Brightness2Icon" ref={ref} {...props}>
-        <path d="M201.81 469.22A213.33 213.33 0 0 0 415.99 256.31A213.33 213.33 0 0 0 95.99 71.35A213.33 213.33 0 0 1 201.81 256.31C201.81 335.24 159.99 404.36 95.99 441.27A213.33 213.33 0 0 0 201.81 469.22M201.81 469.22" />
+        <path d="M212.90 468.90A213.33 213.33 0 0 0 427.09 256A213.33 213.33 0 0 0 107.09 71.04A213.33 213.33 0 0 1 212.90 256C212.90 334.93 171.09 404.05 107.09 440.96A213.33 213.33 0 0 0 212.90 468.90M212.90 468.90" />
       </SvgIcon>
     );
   })

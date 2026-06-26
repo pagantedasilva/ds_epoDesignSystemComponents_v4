@@ -12,7 +12,7 @@ const KeyboardArrowLeft = React.memo(
   React.forwardRef<SVGSVGElement, IconComponentProps>((props, ref) => {
     return (
       <SvgIcon viewBox={VIEW_BOX} data-testid="KeyboardArrowLeftIcon" ref={ref} {...props}>
-        <path d="M334.93 157.86L305.06 128L177.06 256L305.06 384L334.93 353.92L236.8 255.78zM334.93 157.86" />
+        <path d="M328.96 168.96L299.09 139.09L171.09 267.09L299.09 395.09L328.96 365.01L230.82 266.88zM328.96 168.96" />
       </SvgIcon>
     );
   })

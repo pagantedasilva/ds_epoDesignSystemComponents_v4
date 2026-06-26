@@ -12,7 +12,7 @@ const PlayForWork = React.memo(
   React.forwardRef<SVGSVGElement, IconComponentProps>((props, ref) => {
     return (
       <SvgIcon viewBox={VIEW_BOX} data-testid="PlayForWorkIcon" ref={ref} {...props}>
-        <path d="M128 224H171.09A84.90 84.90 0 1 1 340.90 224H384C384 153.17 327.04 96 256 96S128 153.17 128 224M235.09 416H276.90V297.17H352L256 200.96L160 296.96H235.09zM235.09 416" />
+        <path d="M128 212.90H171.09A84.90 84.90 0 1 1 340.90 212.90H384C384 142.08 327.04 84.90 256 84.90S128 142.08 128 212.90M235.09 404.90H276.90V286.08H352L256 189.86L160 285.86H235.09zM235.09 404.90" />
       </SvgIcon>
     );
   })

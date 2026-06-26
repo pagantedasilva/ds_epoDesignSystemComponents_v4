@@ -12,7 +12,7 @@ const VolumeDown = React.memo(
   React.forwardRef<SVGSVGElement, IconComponentProps>((props, ref) => {
     return (
       <SvgIcon viewBox={VIEW_BOX} data-testid="VolumeDownIcon" ref={ref} {...props}>
-        <path d="M112 320H196.90L304 427.09V84.90L196.90 192H112zM400 256A96 96 0 0 0 345.81 170.02V341.97A96 96 0 0 0 400 256M400 256" />
+        <path d="M107.09 320H192L299.09 427.09V84.90L192 192H107.09zM395.09 256A96 96 0 0 0 340.90 170.02V341.97A96 96 0 0 0 395.09 256M395.09 256" />
       </SvgIcon>
     );
   })

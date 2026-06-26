@@ -12,7 +12,7 @@ const PlaylistAddCheck = React.memo(
   React.forwardRef<SVGSVGElement, IconComponentProps>((props, ref) => {
     return (
       <SvgIcon viewBox={VIEW_BOX} data-testid="PlaylistAddCheckIcon" ref={ref} {...props}>
-        <path d="M448 288.64L480 256.64L330.88 106.45L233.81 202.45L265.81 234.45L330.88 170.45zM32 192.64V234.45H201.81V192.64zM288 405.54V362.45H32V405.54zM288 320.64V277.54H32V320.64zM288 320.64" />
+        <path d="M459.09 267.09L491.09 235.09L341.97 84.90L244.90 180.90L276.90 212.90L341.97 148.90zM43.09 171.09V212.90H212.90V171.09zM299.09 384V340.90H43.09V384zM299.09 299.09V256H43.09V299.09zM299.09 299.09" />
       </SvgIcon>
     );
   })

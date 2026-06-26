@@ -12,7 +12,7 @@ const KeyboardTab = React.memo(
   React.forwardRef<SVGSVGElement, IconComponentProps>((props, ref) => {
     return (
       <SvgIcon viewBox={VIEW_BOX} data-testid="KeyboardTabIcon" ref={ref} {...props}>
-        <path d="M438.08 384H479.89V128H438.08zM258.02 354.13L287.89 384L415.89 256L287.89 128L258.02 157.86L334.82 235.09H32.10V276.90H335.04zM258.02 354.13" />
+        <path d="M427.09 384H468.90V128H427.09zM247.04 354.13L276.90 384L404.90 256L276.90 128L247.04 157.86L323.84 235.09H21.12V276.90H324.05zM247.04 354.13" />
       </SvgIcon>
     );
   })

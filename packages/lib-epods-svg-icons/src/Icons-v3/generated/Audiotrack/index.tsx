@@ -12,7 +12,7 @@ const Audiotrack = React.memo(
   React.forwardRef<SVGSVGElement, IconComponentProps>((props, ref) => {
     return (
       <SvgIcon viewBox={VIEW_BOX} data-testid="AudiotrackIcon" ref={ref} {...props}>
-        <path d="M245.75 447.99H394.66V383.99H309.75V148.90H308.69A96 96 0 1 0 213.75 255.99Q230.61 255.99 245.75 250.02zM245.75 447.99" />
+        <path d="M256 448H404.90V384H320V148.90H318.93A96 96 0 1 0 224 256Q240.85 256 256 250.02zM256 448" />
       </SvgIcon>
     );
   })

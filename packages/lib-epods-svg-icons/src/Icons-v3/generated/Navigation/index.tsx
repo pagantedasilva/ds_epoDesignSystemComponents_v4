@@ -12,7 +12,7 @@ const Navigation = React.memo(
   React.forwardRef<SVGSVGElement, IconComponentProps>((props, ref) => {
     return (
       <SvgIcon viewBox={VIEW_BOX} data-testid="NavigationIcon" ref={ref} {...props}>
-        <path d="M256 458.45L416 68.48L401.06 53.54L256 117.54L110.93 53.54L96 68.48zM256 458.45" />
+        <path d="M256 468.90L416 78.93L401.06 64L256 128L110.93 64L96 78.93zM256 468.90" />
       </SvgIcon>
     );
   })

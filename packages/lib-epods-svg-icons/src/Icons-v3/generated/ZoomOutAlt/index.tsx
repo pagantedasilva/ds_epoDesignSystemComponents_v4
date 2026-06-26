@@ -12,7 +12,7 @@ const ZoomOutAlt = React.memo(
   React.forwardRef<SVGSVGElement, IconComponentProps>((props, ref) => {
     return (
       <SvgIcon viewBox={VIEW_BOX} data-testid="ZoomOutAltIcon" ref={ref} {...props}>
-        <path d="M323.08 252.90H152.42V295.57H323.08zM237.75 466.23A192 192 0 0 0 387.72 154.34L466.23 76.05L435.94 45.75L357.64 124.26A192 192 0 1 0 237.75 466.23M237.75 423.57A149.33 149.33 0 1 1 237.75 124.90A149.33 149.33 0 0 1 237.75 423.57" />
+        <path d="M320 256H149.33V298.66H320zM234.66 469.33A192 192 0 0 0 384.64 157.44L463.14 79.14L432.85 48.85L354.56 127.36A192 192 0 1 0 234.66 469.33M234.66 426.66A149.33 149.33 0 1 1 234.66 128A149.33 149.33 0 0 1 234.66 426.66" />
       </SvgIcon>
     );
   })

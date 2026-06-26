@@ -12,7 +12,7 @@ const WarningOutline = React.memo(
   React.forwardRef<SVGSVGElement, IconComponentProps>((props, ref) => {
     return (
       <SvgIcon viewBox={VIEW_BOX} data-testid="WarningOutlineIcon" ref={ref} {...props}>
-        <path d="M256 373.54L416.64 96H95.36zM256 458.66L21.33 53.33H490.66zM277.33 160H234.66V117.33H277.33zM277.33 288H234.66V202.66H277.33zM277.33 288" />
+        <path d="M256 384.21L416.64 106.66H95.36zM256 469.33L21.33 64H490.66zM277.33 170.66H234.66V128H277.33zM277.33 298.66H234.66V213.33H277.33zM277.33 298.66" />
       </SvgIcon>
     );
   })

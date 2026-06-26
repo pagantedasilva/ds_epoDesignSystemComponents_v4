@@ -12,7 +12,7 @@ const Widgets = React.memo(
   React.forwardRef<SVGSVGElement, IconComponentProps>((props, ref) => {
     return (
       <SvgIcon viewBox={VIEW_BOX} data-testid="WidgetsIcon" ref={ref} {...props}>
-        <path d="M341.01 461.97L461.97 341.01L341.01 221.12H434.02V50.02H262.93V221.12H341.01L221.12 341.01V262.93H50.02V434.02H221.12V341.01zM50.02 50.02V221.12H221.12V50.02zM50.02 50.02" />
+        <path d="M354.98 475.94L475.94 354.98L354.98 235.09H448V64H276.90V235.09H354.98L235.09 354.98V276.90H64V448H235.09V354.98zM64 64V235.09H235.09V64zM64 64" />
       </SvgIcon>
     );
   })

@@ -12,7 +12,7 @@ const SignalWifi4Bar = React.memo(
   React.forwardRef<SVGSVGElement, IconComponentProps>((props, ref) => {
     return (
       <SvgIcon viewBox={VIEW_BOX} data-testid="SignalWifi4BarIcon" ref={ref} {...props}>
-        <path d="M255.89 58.98L8 368.10C17.81 374.93 112.96 453.01 255.89 453.01S493.97 374.93 504 368.10zM255.89 58.98" />
+        <path d="M256 53.97L8.10 363.09C17.92 369.92 113.06 448 256 448S494.08 369.92 504.10 363.09zM256 53.97" />
       </SvgIcon>
     );
   })

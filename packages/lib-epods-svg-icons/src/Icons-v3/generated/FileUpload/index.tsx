@@ -12,7 +12,7 @@ const FileUpload = React.memo(
   React.forwardRef<SVGSVGElement, IconComponentProps>((props, ref) => {
     return (
       <SvgIcon viewBox={VIEW_BOX} data-testid="FileUploadIcon" ref={ref} {...props}>
-        <path d="M107.09 117.54H404.90V74.45H107.09zM192 160.64V288.64H107.09L256 437.54L404.90 288.64H320V160.64zM192 160.64" />
+        <path d="M107.09 128H404.90V84.90H107.09zM192 171.09V299.09H107.09L256 448L404.90 299.09H320V171.09zM192 171.09" />
       </SvgIcon>
     );
   })

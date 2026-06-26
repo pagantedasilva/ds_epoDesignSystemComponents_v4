@@ -12,7 +12,7 @@ const FlashOff = React.memo(
   React.forwardRef<SVGSVGElement, IconComponentProps>((props, ref) => {
     return (
       <SvgIcon viewBox={VIEW_BOX} data-testid="FlashOffIcon" ref={ref} {...props}>
-        <path d="M395.2 299.09L362.13 241.92L181.01 423.04V468.90H395.2L309.01 299.09zM102.08 448L437.01 112L410.13 84.90L322.02 174.08L245.22 43.09V235.09H181.22V314.02L74.98 420.90zM102.08 448" />
+        <path d="M363.09 299.09L330.02 241.92L148.90 423.04V468.90H363.09L276.90 299.09zM69.97 448L404.90 112L378.02 84.90L289.92 174.08L213.12 43.09V235.09H149.12V314.02L42.88 420.90zM69.97 448" />
       </SvgIcon>
     );
   })

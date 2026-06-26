@@ -12,7 +12,7 @@ const Gavel = React.memo(
   React.forwardRef<SVGSVGElement, IconComponentProps>((props, ref) => {
     return (
       <SvgIcon viewBox={VIEW_BOX} data-testid="GavelIcon" ref={ref} {...props}>
-        <path d="M90.45 309.97L210.56 189.01L150.61 129.06L29.44 248.96zM271.57 491.09L391.46 369.92L331.73 310.18L210.56 430.08zM120.53 340.05L180.48 400L482.56 97.92L422.61 38.18zM29.44 64H285.44V20.90H29.44zM29.44 64" />
+        <path d="M81.92 309.97L202.02 189.01L142.08 129.06L20.90 248.96zM263.04 491.09L382.93 369.92L323.2 310.18L202.02 430.08zM112 340.05L171.94 400L474.02 97.92L414.08 38.18zM20.90 64H276.90V20.90H20.90zM20.90 64" />
       </SvgIcon>
     );
   })

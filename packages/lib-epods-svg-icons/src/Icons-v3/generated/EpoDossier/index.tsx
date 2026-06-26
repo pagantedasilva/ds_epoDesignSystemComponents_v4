@@ -12,7 +12,7 @@ const EpoDossier = React.memo(
   React.forwardRef<SVGSVGElement, IconComponentProps>((props, ref) => {
     return (
       <SvgIcon viewBox={VIEW_BOX} data-testid="EpoDossierIcon" ref={ref} {...props}>
-        <path d="M392.53 85.33H72.53A42.66 42.66 0 0 0 29.86 128V384A42.66 42.66 0 0 0 72.53 426.66H200.53L243.2 384H392.53A42.66 42.66 0 0 0 435.2 341.33H72.53V128L118.18 298.66H482.13L433.28 117.33A42.66 42.66 0 0 0 392.53 85.33M392.53 85.33" />
+        <path d="M403.2 85.33H83.2A42.66 42.66 0 0 0 40.53 128V384A42.66 42.66 0 0 0 83.2 426.66H211.2L253.86 384H403.2A42.66 42.66 0 0 0 445.86 341.33H83.2V128L128.85 298.66H492.8L443.94 117.33A42.66 42.66 0 0 0 403.2 85.33M403.2 85.33" />
       </SvgIcon>
     );
   })

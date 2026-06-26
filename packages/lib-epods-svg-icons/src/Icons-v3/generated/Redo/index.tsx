@@ -12,7 +12,7 @@ const Redo = React.memo(
   React.forwardRef<SVGSVGElement, IconComponentProps>((props, ref) => {
     return (
       <SvgIcon viewBox={VIEW_BOX} data-testid="RedoIcon" ref={ref} {...props}>
-        <path d="M397.97 274.77L473.92 352V160H281.92L360 236.8A170.66 170.66 0 0 1 88 160L38.08 176A223.36 223.36 0 0 0 397.97 274.98M397.97 274.98" />
+        <path d="M392.96 285.86L468.90 363.09V171.09H276.90L354.98 247.89A170.66 170.66 0 0 1 82.98 171.09L33.06 187.09A223.36 223.36 0 0 0 392.96 286.08M392.96 286.08" />
       </SvgIcon>
     );
   })

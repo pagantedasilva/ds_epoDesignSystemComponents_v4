@@ -12,7 +12,7 @@ const Star = React.memo(
   React.forwardRef<SVGSVGElement, IconComponentProps>((props, ref) => {
     return (
       <SvgIcon viewBox={VIEW_BOX} data-testid="StarIcon" ref={ref} {...props}>
-        <path d="M256 133.44L123.94 53.44L158.93 203.41L43.09 304.53L196.05 317.33L256 458.56L315.94 317.76L468.90 304.74L353.06 203.62L388.05 53.44zM256 133.44" />
+        <path d="M256 144L123.94 64L158.93 213.97L43.09 315.09L196.05 327.89L256 469.12L315.94 328.32L468.90 315.30L353.06 214.18L388.05 64zM256 144" />
       </SvgIcon>
     );
   })

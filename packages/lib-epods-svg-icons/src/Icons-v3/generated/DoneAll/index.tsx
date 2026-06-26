@@ -12,7 +12,7 @@ const DoneAll = React.memo(
   React.forwardRef<SVGSVGElement, IconComponentProps>((props, ref) => {
     return (
       <SvgIcon viewBox={VIEW_BOX} data-testid="DoneAllIcon" ref={ref} {...props}>
-        <path d="M8 232.10L37.86 261.97L157.12 142.93L127.04 113.06zM473.06 398.93L504 369.06L248 113.06L128.10 231.89L159.04 261.97L248 173.01zM383.04 369.06L248 232.96L218.13 262.82L352.95 398.93zM383.04 369.06" />
+        <path d="M8.96 226.13L38.82 256L158.08 136.96L128 107.09zM474.02 392.96L504.96 363.09L248.96 107.09L129.06 225.92L160 256L248.96 167.04zM384 363.09L248.96 226.98L219.09 256.85L353.92 392.96zM384 363.09" />
       </SvgIcon>
     );
   })

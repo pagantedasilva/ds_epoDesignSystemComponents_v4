@@ -12,7 +12,7 @@ const FilterFunnelOff = React.memo(
   React.forwardRef<SVGSVGElement, IconComponentProps>((props, ref) => {
     return (
       <SvgIcon viewBox={VIEW_BOX} data-testid="FilterFunnelOffIcon" ref={ref} {...props}>
-        <path d="M437.33 407.57A21.33 21.33 0 0 1 420.48 441.70H160.85L330.88 271.68zM74.88 467.30L44.8 436.8L228.48 249.70V121.70A21.33 21.33 0 0 1 249.81 100.37H292.48A21.33 21.33 0 0 1 313.81 121.70V168L437.12 44.69L467.2 74.77zM74.88 467.30" />
+        <path d="M422.18 392.53A21.33 21.33 0 0 1 405.33 426.66H145.70L315.73 256.64zM59.73 452.26L29.65 421.76L213.33 234.66V106.66A21.33 21.33 0 0 1 234.66 85.33H277.33A21.33 21.33 0 0 1 298.66 106.66V152.96L421.97 29.65L452.05 59.73zM59.73 452.26" />
       </SvgIcon>
     );
   })

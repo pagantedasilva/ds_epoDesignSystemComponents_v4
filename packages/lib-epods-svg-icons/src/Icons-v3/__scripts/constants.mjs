@@ -5,7 +5,7 @@ export const __filename = fileURLToPath(import.meta.url);
 export const __dirname = dirname(__filename);
 
 // Configuration
-export const FONT_FILE = process.argv[2] || resolve(__dirname, 'EPO-DS-Icon-Font-V3(0.8.0).svg');
+export const FONT_FILE = process.argv[2] || resolve(__dirname, 'EPO-DS-Icon-Font-V3.svg');
 export const ICONS_V3_DIR = resolve(__dirname, '..');
 export const GENERATED_DIR = resolve(ICONS_V3_DIR, 'generated');
 

@@ -12,7 +12,7 @@ const MergeType = React.memo(
   React.forwardRef<SVGSVGElement, IconComponentProps>((props, ref) => {
     return (
       <SvgIcon viewBox={VIEW_BOX} data-testid="MergeTypeIcon" ref={ref} {...props}>
-        <path d="M160 339.94L256 435.94L352 339.94H276.90V204.05L148.90 76.05L119.04 105.92L235.09 221.12V339.94zM363.09 76.05L289.92 147.94L320 178.24L392.96 106.34zM363.09 76.05" />
+        <path d="M160 340.90L256 436.90L352 340.90H276.90V205.01L148.90 77.01L119.04 106.88L235.09 222.08V340.90zM363.09 77.01L289.92 148.90L320 179.20L392.96 107.30zM363.09 77.01" />
       </SvgIcon>
     );
   })

@@ -177,7 +177,7 @@ export function createStorybookData(icons, path) {
 
   const storybookContent = `${GEN_COMMENT}
 import React from 'react';
-import {${indexExports}} from '@epo/epods-svg-icons';
+import {${indexExports}} from '@epo/epods-svg-icons';  //  '../../../../../lib-epods-svg-icons/src/Icons-v3/generated'; - for dev test
 
 export const dataV3 = [
 ${dataEntries}

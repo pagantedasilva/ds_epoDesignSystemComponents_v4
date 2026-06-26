@@ -12,7 +12,7 @@ const Collapsed = React.memo(
   React.forwardRef<SVGSVGElement, IconComponentProps>((props, ref) => {
     return (
       <SvgIcon viewBox={VIEW_BOX} data-testid="CollapsedIcon" ref={ref} {...props}>
-        <path d="M341.86 311.89L432.53 402.56L402.24 432.64L311.57 341.97L266.34 387.41L266.56 266.66H387.09zM124.69 245.33H245.22V124.58L200.42 170.02L109.76 79.36L79.46 109.44L170.13 200.10zM124.69 245.33" />
+        <path d="M341.97 322.56L432.64 413.22L402.34 443.30L311.68 352.64L266.45 398.08L266.66 277.33H387.2zM124.8 256H245.33V135.25L200.53 180.69L109.86 90.02L79.57 120.10L170.24 210.77zM124.8 256" />
       </SvgIcon>
     );
   })

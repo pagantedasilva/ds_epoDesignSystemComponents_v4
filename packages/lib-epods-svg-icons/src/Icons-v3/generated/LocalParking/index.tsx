@@ -12,7 +12,7 @@ const LocalParking = React.memo(
   React.forwardRef<SVGSVGElement, IconComponentProps>((props, ref) => {
     return (
       <SvgIcon viewBox={VIEW_BOX} data-testid="LocalParkingIcon" ref={ref} {...props}>
-        <path d="M271.57 276.90A43.09 43.09 0 0 1 271.57 362.88H202.45V276.90zM266.45 448C337.49 448 394.45 391.04 394.45 320S337.49 192 266.45 192H202.45V64H117.54V448zM266.45 448" />
+        <path d="M282.02 276.90A43.09 43.09 0 0 1 282.02 362.88H212.90V276.90zM276.90 448C347.94 448 404.90 391.04 404.90 320S347.94 192 276.90 192H212.90V64H128V448zM276.90 448" />
       </SvgIcon>
     );
   })

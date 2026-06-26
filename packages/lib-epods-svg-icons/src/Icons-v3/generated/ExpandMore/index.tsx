@@ -12,7 +12,7 @@ const ExpandMore = React.memo(
   React.forwardRef<SVGSVGElement, IconComponentProps>((props, ref) => {
     return (
       <SvgIcon viewBox={VIEW_BOX} data-testid="ExpandMoreIcon" ref={ref} {...props}>
-        <path d="M354.13 334.93L384 305.06L256 177.06L128 305.06L157.86 334.93L256 236.8zM354.13 334.93" />
+        <path d="M354.13 328.96L384 299.09L256 171.09L128 299.09L157.86 328.96L256 230.82zM354.13 328.96" />
       </SvgIcon>
     );
   })

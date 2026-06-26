@@ -12,7 +12,7 @@ const Flag = React.memo(
   React.forwardRef<SVGSVGElement, IconComponentProps>((props, ref) => {
     return (
       <SvgIcon viewBox={VIEW_BOX} data-testid="FlagIcon" ref={ref} {...props}>
-        <path d="M296.10 394.45H416V181.54H265.81L257.92 223.36H137.81V74.45H96V437.54H288zM296.10 394.45" />
+        <path d="M307.2 384H427.09V171.09H276.90L269.01 212.90H148.90V64H107.09V427.09H299.09zM307.2 384" />
       </SvgIcon>
     );
   })

@@ -12,7 +12,7 @@ const CallMissedOutgoing = React.memo(
   React.forwardRef<SVGSVGElement, IconComponentProps>((props, ref) => {
     return (
       <SvgIcon viewBox={VIEW_BOX} data-testid="CallMissedOutgoingIcon" ref={ref} {...props}>
-        <path d="M64 336.85L93.86 367.14L256 205.01L375.04 324.05H276.90V367.14H448V196.05H404.90V294.18L256 144.85zM64 336.85" />
+        <path d="M64 332.8L93.86 363.09L256 200.96L375.04 320H276.90V363.09H448V192H404.90V290.13L256 140.80zM64 332.8" />
       </SvgIcon>
     );
   })

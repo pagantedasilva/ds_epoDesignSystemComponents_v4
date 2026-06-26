@@ -12,7 +12,7 @@ const PieChart = React.memo(
   React.forwardRef<SVGSVGElement, IconComponentProps>((props, ref) => {
     return (
       <SvgIcon viewBox={VIEW_BOX} data-testid="PieChartIcon" ref={ref} {...props}>
-        <path d="M279.92 233.92H470.86A213.33 213.33 0 0 0 279.92 42.98zM279.92 468.80A213.33 213.33 0 0 0 470.86 277.86H279.92zM237.04 468.80V42.98A213.76 213.76 0 0 0 237.04 469.01M237.04 469.01" />
+        <path d="M277.97 234.02H468.90A213.33 213.33 0 0 0 277.97 43.09zM277.97 468.90A213.33 213.33 0 0 0 468.90 277.97H277.97zM235.09 468.90V43.09A213.76 213.76 0 0 0 235.09 469.11M235.09 469.11" />
       </SvgIcon>
     );
   })

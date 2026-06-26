@@ -47,7 +47,7 @@ export const SvgIcon = React.forwardRef<SVGSVGElement, SvgIconProps & React.SVGP
   } = props;
 
   const resolvedSize = size ?? fontSize ?? 'small';
-  const sizeValue = SIZE_MAP[resolvedSize] ?? resolvedSize;
+  const sizeValue = SIZE_MAP[resolvedSize as SvgIconSize] ?? resolvedSize;
 
   const style: React.CSSProperties = {
     ...BASE_STYLE,
@@ -64,10 +64,11 @@ export const SvgIcon = React.forwardRef<SVGSVGElement, SvgIconProps & React.SVGP
       viewBox={viewBox}
       color={PRESET_COLORS[color] ?? color}
       aria-hidden={titleAccess ? undefined : true}
-      aria-label={titleAccess}
+      role={titleAccess ? 'img' : undefined} // NOSONAR: typescript:S6819 false-positive for inline SVG
       ref={ref}
       {...rest}
     >
+      {titleAccess ? <title>{titleAccess}</title> : null}
       {children}
     </svg>
   );
