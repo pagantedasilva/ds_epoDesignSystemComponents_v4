@@ -72,7 +72,7 @@ jobs:
           repository: platform/gh-actions
           ref: v2.3.2
           path: ./.github/epo
-      
+
       - name: Change workspace:^X.Y.Z to npm:<PACKAGE>-v<MAJOR>@^X.Y.Z
         run: |
           set -e
@@ -152,4 +152,5 @@ jobs:
           if [ "${{ env.PACKAGE }}" = "epods-ckeditor-component" ]; then
             pnpm --filter @epo/epods-ckeditor-build run build-prod
           fi
+          pnpm --filter "$PUBLISH_NAME" run build-prod
           pnpm publish --filter "$PUBLISH_NAME" --tag "$SNAPSHOT_ID" --no-git-checks

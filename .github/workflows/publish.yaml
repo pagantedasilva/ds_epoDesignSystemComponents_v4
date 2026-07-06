@@ -121,7 +121,7 @@ jobs:
           jq --arg name "$PUBLISH_NAME" \
           '.name = $name' \
           "$PACKAGE_JSON" > temp.json && mv temp.json "$PACKAGE_JSON"
-      
+
       - name: Log @epo/${{ env.PACKAGE }} updated package details
         run: |
           cat "packages/lib-${{ env.PACKAGE }}/package.json"
@@ -131,4 +131,5 @@ jobs:
           if [ "${{ env.PACKAGE }}" = "epods-ckeditor-component" ]; then
             pnpm --filter @epo/epods-ckeditor-build run build-prod
           fi
+          pnpm --filter "$PUBLISH_NAME" run build-prod
           pnpm publish --filter "$PUBLISH_NAME" --no-git-checks
