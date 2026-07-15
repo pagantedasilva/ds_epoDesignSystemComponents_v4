@@ -4,14 +4,34 @@ import { StatelessTooltip } from '../../Components/Tooltip';
 import { StyleObject, useStyletron } from '../../Themes';
 import { focusRing } from '../../Themes/base/focusRing';
 
+const boxShorthand =
+  <Key extends string>([topKey, rightKey, bottomKey, leftKey]: [Key, Key, Key, Key]) =>
+  (...values: string[]): Record<Key, string> | undefined => {
+    if (!values.length || values.length > 4) return;
+
+    const [top, right = top, bottom = top, left = right] = values;
+
+    return {
+      [topKey]: top,
+      [rightKey]: right,
+      [bottomKey]: bottom,
+      [leftKey]: left,
+    } as Record<Key, string>;
+  };
+
 export const CloseIcon = ({ style = {}, role = 'button', tabIndex = 0, size = 'default', ...args }: any) => {
-  const [css]: any = useStyletron();
+  const [css] = useStyletron();
+
+  const iconSize = {
+    large: 'var(--epods--icon-medium)',
+    default: 'var(--epods--icon-small)',
+  };
 
   return (
     <MIcon
       {...args}
       icon="close"
-      size={size === 'large' ? '24px' : size === 'default' ? '18px' : size}
+      size={iconSize[size] || size}
       color="var(--epods--color-text-primary)"
       className={css({ ...style })}
       title={null}
@@ -45,7 +65,7 @@ export interface CloseIconComponentProps {
   isEmpty?: any;
   type?: any;
   size?: string;
-  tooltipContent?: 'Close' | 'Clear' | undefined;
+  tooltipContent?: 'Close' | 'Clear';
   disableClearTooltip?: boolean;
 }
 
@@ -118,7 +138,7 @@ export const CloseIconComponent: React.FC<CloseIconComponentProps> = (props: Clo
     ...args
   } = props;
   const [isTooltipOpen, setTooltipOpen] = React.useState(false);
-  // TODO: move the Hook React.useRef to a real functional component
+
   const mountNode = React.useRef<HTMLDivElement | null>(null);
   const [css] = useStyletron();
 
@@ -150,33 +170,6 @@ export const CloseIconComponent: React.FC<CloseIconComponentProps> = (props: Clo
   );
 };
 
-export const borderWidth = (value: string) => {
-  return {
-    borderTopWidth: value,
-    borderBottomWidth: value,
-    borderRightWidth: value,
-    borderLeftWidth: value,
-  };
-};
-
-export const borderColor = (value: string) => {
-  return {
-    borderTopColor: value,
-    borderBottomColor: value,
-    borderRightColor: value,
-    borderLeftColor: value,
-  };
-};
-
-export const borderStyle = (value: string) => {
-  return {
-    borderTopStyle: value,
-    borderBottomStyle: value,
-    borderRightStyle: value,
-    borderLeftStyle: value,
-  };
-};
-
 export const borderRadius = (...values: string[]) => {
   if (!values.length || values.length > 4) return;
   const [topLeft, topRight = topLeft, bottomRight = topLeft, bottomLeft = topRight] = values;
@@ -188,20 +181,12 @@ export const borderRadius = (...values: string[]) => {
   };
 };
 
-export const marginSize = (top: string, right: string, bottom: string, left: string) => {
-  return {
-    marginTop: top,
-    marginBottom: bottom,
-    marginRight: right,
-    marginLeft: left,
-  };
-};
+export const paddingSize = boxShorthand(['paddingTop', 'paddingRight', 'paddingBottom', 'paddingLeft']);
 
-export const paddingSize = (top: string, right: string, bottom: string, left: string) => {
-  return {
-    paddingTop: top,
-    paddingRight: right,
-    paddingBottom: bottom,
-    paddingLeft: left,
-  };
-};
+export const marginSize = boxShorthand(['marginTop', 'marginRight', 'marginBottom', 'marginLeft']);
+
+export const borderWidth = boxShorthand(['borderTopWidth', 'borderRightWidth', 'borderBottomWidth', 'borderLeftWidth']);
+
+export const borderColor = boxShorthand(['borderTopColor', 'borderRightColor', 'borderBottomColor', 'borderLeftColor']);
+
+export const borderStyle = boxShorthand(['borderTopStyle', 'borderRightStyle', 'borderBottomStyle', 'borderLeftStyle']);

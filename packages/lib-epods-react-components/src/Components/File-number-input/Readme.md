@@ -13,3 +13,4 @@
 - Elements are bold depending on the input match. No bold is applied if the input is empty
 - Has controlled/unctonrolled versions by `useSetInputValue`
 - `preserveInputOnBlur` and `onChange` works together to make component's behaviour controlled within `value`
+- add `iconBefore` prop

@@ -202,8 +202,8 @@ export const View = forwardRef<HTMLElement, IDummyProps>((props, ref) => {
       </HeaderContainer>
       <SideCanvas
         ref={refOnClickOutside}
-        className={css({ zIndex: '1 !important', padding: '200px' })}
         offset={size === 'compact' ? '42px' : '60px'}
+        offsetContainer
         closeOnClickOutside
         isOpen={isHeaderSideCanvasOpen}
         onClose={() => setIsHeaderSideCanvasOpen(false)}

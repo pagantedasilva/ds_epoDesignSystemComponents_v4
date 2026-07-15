@@ -10,7 +10,6 @@
  * |------------------|------------------------------------------------------------------------------------------------------|
  * | dossiers         | Hardcoded as it's a data array not available from Figma.                                             |
  * | contextMenuItems | Required when enableContextMenu is true. Hardcoded as data not available from Figma.                 |
- * | hasIconLeft      | Prop is in Figma but not in code.                                                                    |
  * | errorMessage     | Unable to represent actual error message from Figma since it is not handled via props.               |
  */
 

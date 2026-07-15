@@ -9,7 +9,7 @@ exports[`Toggle component is rendered 1`] = `
   part="epo-toggle-40x"
 >
   <div
-    class="epo_al epo_am epo_an epo_ao epo_ap epo_aq epo_ar epo_as epo_aj epo_at epo_au epo_av epo_aw epo_ax"
+    class="epo_al epo_am epo_an epo_ao epo_ap epo_aq epo_ar epo_as epo_at epo_aj epo_au epo_av epo_aw epo_ax"
   >
     Toggle label
   </div>
@@ -38,7 +38,7 @@ exports[`Toggle component is rendered in disabled mode 1`] = `
   part="epo-toggle-40x"
 >
   <div
-    class="epo_al epo_am epo_cf epo_ao epo_ap epo_aq epo_ar epo_as epo_aj epo_at epo_au epo_av epo_aw epo_ax"
+    class="epo_al epo_am epo_cf epo_ao epo_ap epo_aq epo_ar epo_as epo_at epo_aj epo_au epo_av epo_aw epo_ax"
   >
     Toggle label
   </div>

@@ -230,6 +230,11 @@ export interface IUtilityButtonType {
   dataProjectMatomoId?: string;
 
   disableDefaultBehavior?: boolean;
+  /**
+   * Tooltip content for the button. Supports a plain string or an open/close object.
+   * When omitted the label is used as the tooltip.
+   */
+  tooltip?: TooltipType;
 }
 
 export interface IUtilities {

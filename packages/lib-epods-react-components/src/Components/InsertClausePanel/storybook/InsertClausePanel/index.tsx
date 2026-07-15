@@ -3,7 +3,7 @@ import React from 'react';
 import { useStyletron } from 'styletron-react';
 import { TButton } from '../../../Button';
 import { MIcon } from '../../../Icon';
-import { filtersWrapperStyles, innerContentStyles, feedBackBgWrapper, panelHeaderH2Styles } from './styles';
+import { filtersWrapperStyles, feedBackBgWrapper, panelHeaderH2Styles } from './styles';
 
 import { Truncated } from '../../../Typography';
 
@@ -57,7 +57,7 @@ export const InsertClausePanel = (props: InsertClauseProps) => {
   const hasChildren = Array.isArray(children) ? children.length > 0 : Boolean(children);
 
   return (
-    <div id="panel_body" className="mh-100" style={{ width: '506px' }}>
+    <div id="panel_body" className="h-100 d-flex flex-column" style={{ width: '506px' }}>
       <div id="panel_header" className="d-flex justify-content-between gap-s py-s px-m1 border-bottom border-light">
         <Truncated id="panel_title" className="my-0">
           <h2 className={`my-0 ${css(panelHeaderH2Styles)}`}>{title}</h2>
@@ -80,11 +80,21 @@ export const InsertClausePanel = (props: InsertClauseProps) => {
       <div id="filters_results" className="d-flex justify-content-start align-items-center px-s pb-s">
         {filterResultsContainer}
       </div>
-      <div id="inner_content" className={`${css(innerContentStyles)} py-s3 px-s h-24-24 position-relative`}>
+      <div
+        id="inner_content"
+        className="py-s3 px-s flex-fill d-flex flex-column position-relative bg-canvas"
+        // allow the flex child to shrink below its content height so the cards list can scroll
+        style={{ minHeight: 0 }}
+      >
         <div id="action_items_wrapper" className="d-flex justify-content-between mb-s3">
           {actionItemsContainer}
         </div>
-        <div id="cards" className={'d-flex flex-column gap-s overflow-auto'} style={{ maxHeight: '800px' }}>
+        <div
+          id="cards"
+          className="d-flex flex-column gap-s overflow-auto flex-fill"
+          // allow the scroll container to shrink within the flex column instead of forcing its full content height
+          style={{ minHeight: 0 }}
+        >
           {hasChildren
             ? children
             : noResultsView({

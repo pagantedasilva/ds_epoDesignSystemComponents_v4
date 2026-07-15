@@ -6,13 +6,46 @@ import { BadgeStyles, NotificationBadgeStyles } from './styles';
 import { IBadgeProps } from './types';
 
 export const View = (props: IBadgeProps & { rootRef }) => {
-  const { rootRef, className, disabled = false, theme = 'grey', size = 'default', backgroundColor, ...rest } = props;
+  const {
+    rootRef,
+    className,
+    disabled = false,
+    theme = 'grey',
+    size = 'default',
+    backgroundColor,
+    textColor,
+    borderStyle,
+    borderColor,
+    borderWidth,
+    borderRadius,
+    fontSize,
+    fontWeight,
+    disabledBackgroundColor,
+    disabledBorderColor,
+    disabledTextColor,
+    isNotification,
+    tooltipPlacement,
+    ...rest
+  } = props;
   const determinateSize = ['mini', 'compact'].includes(size) ? 'compact' : 'default';
 
+  const styleProps = {
+    backgroundColor,
+    textColor,
+    borderStyle,
+    borderColor,
+    borderWidth,
+    borderRadius,
+    fontSize,
+    fontWeight,
+    disabledBackgroundColor,
+    disabledBorderColor,
+    disabledTextColor,
+  };
+
   const [css] = useStyletron();
-  const classNames = className
-    ? className + ' ' + css(BadgeStyles(theme, disabled, determinateSize, { ...rest, backgroundColor }))
-    : css(BadgeStyles(theme, disabled, determinateSize, { ...rest, backgroundColor }));
+  const styles = css(BadgeStyles(theme, determinateSize, { ...rest, ...styleProps }, disabled));
+  const classNames = className ? `${className} ${styles}` : styles;
 
   return (
     <span data-epo={`epo-badge-${meta.version}`} ref={rootRef} className={classNames} {...rest}>
@@ -28,16 +61,30 @@ export const NotificationBadge = (props: IBadgeProps & { rootRef }) => {
     size = 'default',
     tooltipPlacement = 'auto',
     backgroundColor = 'var(--epods--color-bg-badge-blue)',
+    theme,
+    disabled,
+    textColor,
+    borderStyle,
+    borderColor,
+    borderWidth,
+    borderRadius,
+    fontSize,
+    fontWeight,
+    disabledBackgroundColor,
+    disabledBorderColor,
+    disabledTextColor,
+    isNotification,
+    children,
+    ...rest
   } = props;
   const [css] = useStyletron();
 
-  const classNames = className
-    ? css(NotificationBadgeStyles(size, backgroundColor)) + ' ' + className
-    : css(NotificationBadgeStyles(size, backgroundColor));
+  const styles = css(NotificationBadgeStyles(size, backgroundColor));
+  const classNames = className ? `${styles} ${className}` : styles;
 
   return (
-    <Tooltip content={props.children} placement={tooltipPlacement}>
-      <span data-epo={`epo-dot-badge-${meta.version}`} ref={rootRef} className={classNames}></span>
+    <Tooltip content={children} placement={tooltipPlacement}>
+      <span data-epo={`epo-dot-badge-${meta.version}`} ref={rootRef} className={classNames} {...rest}></span>
     </Tooltip>
   );
 };

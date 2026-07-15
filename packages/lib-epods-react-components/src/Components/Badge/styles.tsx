@@ -1,7 +1,8 @@
 import { StyleObject } from 'styletron-react';
-import { BadgeProps } from '.';
 import { borderColor as bColor, borderWidth as bWidth } from '../../Utilities/utils/Theming';
-import { TBadgeColors, TSize } from './types';
+import { IBadgeProps, TBadgeColors, TSize } from './types';
+
+type BadgeProps = Omit<IBadgeProps, 'css'>;
 
 const paddingSize = {
   default: 'var(--epods--badge-default-paddingX)',
@@ -9,157 +10,51 @@ const paddingSize = {
   large: 'var(--epods--badge-large-paddingX)',
 };
 
-const themes = {
-  green: {
-    borderStyle: 'solid',
-    borderColor: 'var(--epods--color-border-badge-green)',
-    borderWidth: 'var(--epods--border-width)',
-    borderRadius: 'var(--epods--border-radius)',
-    disabledBorderColor: 'var(--epods--color-border-badge-green-disabled)',
-    backgroundColor: 'var(--epods--color-bg-badge-green)',
-    disabledBackgroundColor: 'var(--epods--color-bg-badge-green-disabled)',
-    textColor: 'var(--epods--color-text-badge-green)',
-    disabledTextColor: 'var(--epods--color-text-badge-green-disabled)',
-  },
+const generateTheme = (colorVariant: string) => ({
+  borderStyle: 'solid',
+  borderColor: `var(--epods--color-border-badge-${colorVariant})`,
+  borderWidth: 'var(--epods--border-width)',
+  borderRadius: 'var(--epods--border-radius)',
+  disabledBorderColor: `var(--epods--color-border-badge-${colorVariant}-disabled)`,
+  backgroundColor: `var(--epods--color-bg-badge-${colorVariant})`,
+  disabledBackgroundColor: `var(--epods--color-bg-badge-${colorVariant}-disabled)`,
+  textColor: `var(--epods--color-text-badge-${colorVariant})`,
+  disabledTextColor: `var(--epods--color-text-badge-${colorVariant}-disabled)`,
+});
 
-  red: {
-    borderStyle: 'solid',
-    borderColor: 'var(--epods--color-border-badge-red)',
-    borderWidth: 'var(--epods--border-width)',
-    borderRadius: 'var(--epods--border-radius)',
-    disabledBorderColor: 'var(--epods--color-border-badge-red-disabled)',
-    backgroundColor: 'var(--epods--color-bg-badge-red)',
-    disabledBackgroundColor: 'var(--epods--color-bg-badge-red-disabled)',
-    textColor: 'var(--epods--color-text-badge-red)',
-    disabledTextColor: 'var(--epods--color-text-badge-red-disabled)',
-  },
+const themeColors = [
+  'green',
+  'red',
+  'blue',
+  'grey',
+  'lightindigo',
+  'lightpurple',
+  'lightblue',
+  'lightneutral',
+  'lightamber',
+  'outline',
+] as const;
 
-  blue: {
-    borderStyle: 'solid',
-    borderColor: 'var(--epods--color-border-badge-blue)',
-    borderWidth: 'var(--epods--border-width)',
-    borderRadius: 'var(--epods--border-radius)',
-    disabledBorderColor: 'var(--epods--color-border-badge-blue-disabled)',
-    backgroundColor: 'var(--epods--color-bg-badge-blue)',
-    disabledBackgroundColor: 'var(--epods--color-bg-badge-blue-disabled)',
-    textColor: 'var(--epods--color-text-badge-blue)',
-    disabledTextColor: 'var(--epods--color-text-badge-blue-disabled)',
-  },
+type ThemeColor = (typeof themeColors)[number];
+type ThemeObject = ReturnType<typeof generateTheme>;
 
-  grey: {
-    borderStyle: 'solid',
-    borderColor: 'var(--epods--color-border-badge-grey)',
-    borderWidth: 'var(--epods--border-width)',
-    borderRadius: 'var(--epods--border-radius)',
-    disabledBorderColor: 'var(--epods--color-border-badge-grey-disabled)',
-    backgroundColor: 'var(--epods--color-bg-badge-grey)',
-    disabledBackgroundColor: 'var(--epods--color-bg-badge-grey-disabled)',
-    textColor: 'var(--epods--color-text-badge-grey)',
-    disabledTextColor: 'var(--epods--color-text-badge-grey-disabled)',
+const generatedThemes = themeColors.reduce(
+  (acc, color) => {
+    acc[color] = generateTheme(color);
+    return acc;
   },
+  {} as Record<ThemeColor, ThemeObject>
+);
 
-  default: {
-    borderStyle: 'solid',
-    borderColor: 'var(--epods--color-border-badge-grey)',
-    borderWidth: 'var(--epods--border-width)',
-    borderRadius: 'var(--epods--border-radius)',
-    disabledBorderColor: 'var(--epods--color-border-badge-grey-disabled)',
-    backgroundColor: 'var(--epods--color-bg-badge-grey)',
-    disabledBackgroundColor: 'var(--epods--color-bg-badge-grey-disabled)',
-    textColor: 'var(--epods--color-text-badge-grey)',
-    disabledTextColor: 'var(--epods--color-text-badge-grey-disabled)',
-  },
-
-  lightindigo: {
-    borderStyle: 'solid',
-    borderColor: 'var(--epods--color-border-badge-lightindigo)',
-    borderWidth: 'var(--epods--border-width)',
-    borderRadius: 'var(--epods--border-radius)',
-    disabledBorderColor: 'var(--epods--color-border-badge-lightindigo-disabled)',
-    backgroundColor: 'var(--epods--color-bg-badge-lightindigo)',
-    disabledBackgroundColor: 'var(--epods--color-bg-badge-lightindigo-disabled)',
-    textColor: 'var(--epods--color-text-badge-lightindigo)',
-    disabledTextColor: 'var(--epods--color-text-badge-lightindigo-disabled)',
-  },
-
-  lightpurple: {
-    borderStyle: 'solid',
-    borderColor: 'var(--epods--color-border-badge-lightpurple)',
-    borderWidth: 'var(--epods--border-width)',
-    borderRadius: 'var(--epods--border-radius)',
-    disabledBorderColor: 'var(--epods--color-border-badge-lightpurple-disabled)',
-    backgroundColor: 'var(--epods--color-bg-badge-lightpurple)',
-    disabledBackgroundColor: 'var(--epods--color-bg-badge-lightpurple-disabled)',
-    textColor: 'var(--epods--color-text-badge-lightpurple)',
-    disabledTextColor: 'var(--epods--color-text-badge-lightpurple-disabled)',
-  },
-
-  lightblue: {
-    borderStyle: 'solid',
-    borderColor: 'var(--epods--color-border-badge-lightblue)',
-    borderWidth: 'var(--epods--border-width)',
-    borderRadius: 'var(--epods--border-radius)',
-    disabledBorderColor: 'var(--epods--color-border-badge-lightblue-disabled)',
-    backgroundColor: 'var(--epods--color-bg-badge-lightblue)',
-    disabledBackgroundColor: 'var(--epods--color-bg-badge-lightblue-disabled)',
-    textColor: 'var(--epods--color-text-badge-lightblue)',
-    disabledTextColor: 'var(--epods--color-text-badge-lightblue-disabled)',
-  },
-
-  lightneutral: {
-    borderStyle: 'solid',
-    borderColor: 'var(--epods--color-border-badge-lightneutral)',
-    borderWidth: 'var(--epods--border-width)',
-    borderRadius: 'var(--epods--border-radius)',
-    disabledBorderColor: 'var(--epods--color-border-badge-lightneutral-disabled)',
-    backgroundColor: 'var(--epods--color-bg-badge-lightneutral)',
-    disabledBackgroundColor: 'var(--epods--color-bg-badge-lightneutral-disabled)',
-    textColor: 'var(--epods--color-text-badge-lightneutral)',
-    disabledTextColor: 'var(--epods--color-text-badge-lightneutral-disabled)',
-  },
-
-  lightamber: {
-    borderStyle: 'solid',
-    borderColor: 'var(--epods--color-border-badge-lightamber)',
-    borderWidth: 'var(--epods--border-width)',
-    borderRadius: 'var(--epods--border-radius)',
-    disabledBorderColor: 'var(--epods--color-border-badge-lightamber-disabled)',
-    backgroundColor: 'var(--epods--color-bg-badge-lightamber)',
-    disabledBackgroundColor: 'var(--epods--color-bg-badge-lightamber-disabled)',
-    textColor: 'var(--epods--color-text-badge-lightamber)',
-    disabledTextColor: 'var(--epods--color-text-badge-lightamber-disabled)',
-  },
-
-  outline: {
-    borderStyle: 'solid',
-    borderColor: 'var(--epods--color-border-badge-outline)',
-    borderWidth: 'var(--epods--border-width)',
-    borderRadius: 'var(--epods--border-radius)',
-    disabledBorderColor: 'var(--epods--color-border-badge-outline-disabled)',
-    backgroundColor: 'var(--epods--color-bg-badge-outline)',
-    disabledBackgroundColor: 'var(--epods--color-bg-badge-outline-disabled)',
-    textColor: 'var(--epods--color-text-badge-outline)',
-    disabledTextColor: 'var(--epods--color-text-badge-outline-disabled)',
-  },
-
-  light: {
-    backgroundColor: 'var(--epods--color-corporate-cool-grey-29)',
-  },
-  dark: {
-    backgroundColor: 'var(--epods--color-corporate-neutral-white)',
-  },
-  info: {
-    backgroundColor: 'var(--epods--color-signal-info-icon)',
-  },
-  warning: {
-    backgroundColor: 'var(--epods--color-corporate-warning)',
-  },
-  error: {
-    backgroundColor: 'var(--epods--color-corporate-error)',
-  },
-  success: {
-    backgroundColor: 'var(--epods--color-corporate-success)',
-  },
+const themes: Record<string, Partial<ThemeObject>> = {
+  ...generatedThemes,
+  default: generatedThemes.grey,
+  light: { backgroundColor: 'var(--epods--color-corporate-cool-grey-29)' },
+  dark: { backgroundColor: 'var(--epods--color-corporate-neutral-white)' },
+  info: { backgroundColor: 'var(--epods--color-signal-info-icon)' },
+  warning: { backgroundColor: 'var(--epods--color-corporate-warning)' },
+  error: { backgroundColor: 'var(--epods--color-corporate-error)' },
+  success: { backgroundColor: 'var(--epods--color-corporate-success)' },
 };
 
 const themeSelector = (
@@ -169,8 +64,8 @@ const themeSelector = (
   rest: BadgeProps
 ): StyleObject => {
   const _borderColor = _disabled
-    ? { ...bColor(rest.disabledBorderColor || themes[theme].disabledBorderColor) }
-    : { ...bColor(rest.borderColor || themes[theme].borderColor) };
+    ? { ...bColor(rest.disabledBorderColor ?? themes[theme].disabledBorderColor ?? 'transparent') }
+    : { ...bColor(rest.borderColor ?? themes[theme].borderColor ?? 'transparent') };
 
   const _color = _disabled
     ? { color: rest.disabledTextColor || themes[theme].disabledTextColor }
@@ -198,14 +93,12 @@ const themeSelector = (
     ? 'var(--epods--font-base-' + rest.fontWeight + ')'
     : 'var(--epods--font-base-semibold)';
 
+  const customRadius = rest.borderRadius ? (_borderRadius[rest.borderRadius] ?? rest.borderRadius) : undefined;
+
   return {
     borderStyle: rest.borderStyle || themes[theme].borderStyle,
-    borderRadius: rest.borderRadius
-      ? _borderRadius[rest.borderRadius]
-        ? _borderRadius[rest.borderRadius]
-        : rest.borderRadius
-      : themes[theme].borderRadius,
-    ...bWidth(rest.borderWidth || themes[theme].borderWidth),
+    borderRadius: rest.borderRadius ? customRadius : themes[theme].borderRadius,
+    ...bWidth(rest.borderWidth || themes[theme].borderWidth || '0'),
     ..._borderColor,
     ..._color,
     ..._background,
@@ -216,9 +109,9 @@ const themeSelector = (
 
 export const BadgeStyles = (
   theme: keyof typeof TBadgeColors | 'default',
-  disabled = false,
   size: TSize,
-  rest: BadgeProps
+  rest: BadgeProps,
+  disabled = false
 ): StyleObject => {
   const _paddingSize = paddingSize[size] ?? paddingSize['default'];
   return {

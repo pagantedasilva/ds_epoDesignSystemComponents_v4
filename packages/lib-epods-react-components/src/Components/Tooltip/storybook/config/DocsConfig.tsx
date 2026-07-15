@@ -39,6 +39,21 @@ export const examplesJson = [
     ],
   },
   {
+    group: 'Patterns',
+    icon: ({ size, color }: any) => <ViewCompact size={size} color={color} />,
+    examples: [
+      {
+        title: 'Accessibility Relation',
+        storyId: 'overlays-tooltip-patterns-accessibility-relation--comparison',
+        cols: 'col-12 col-md-6',
+        tags: [
+          { label: 'A11y', theme: 'info' },
+          { label: 'v4.0', theme: 'positive' },
+        ],
+      },
+    ],
+  },
+  {
     group: 'Variants',
     icon: ({ size, color }: any) => <ViewCompact size={size} color={color} />,
     examples: [

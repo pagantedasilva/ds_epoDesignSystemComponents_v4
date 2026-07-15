@@ -70,5 +70,4 @@ export const Link = React.forwardRef<LinkRef, LinkProps>((props, ref) => {
   return <BaseLink {...props} css={css} icon={iconToRender} ref={ref} className={linkClass} />;
 });
 
-
 Link.displayName = 'Link';

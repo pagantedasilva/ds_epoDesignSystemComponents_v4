@@ -45,7 +45,17 @@ export interface ISharedOwnProps {
    */
   ref?: any;
 
+  /**
+   * Defines the colour code, icon and predefined title for a feedback variant.
+   */
   theme?: keyof typeof KIND;
+
+  /**
+   * @deprecated (Will be removed in upcoming versions, use `theme` prop instead)
+   * Defines the variant of the feedback. Superseded by `theme`, which now also
+   * applies the predefined title previously controlled by `kind`.
+   */
+  kind?: keyof typeof KIND;
 
   phantom?: boolean;
   /**
@@ -56,7 +66,9 @@ export interface ISharedOwnProps {
   children?: React.ReactNode;
 }
 // External libraries props shared between smart and dummy
-type ISharedExternalProps = Omit<ToastProps, 'children'>;
+// `kind` is intentionally omitted here; it is re-declared (as deprecated) on
+// `ISharedOwnProps` so the DS surface controls the JSDoc/typing.
+type ISharedExternalProps = Omit<ToastProps, 'children' | 'kind'>;
 
 type ISharedProps = ISharedOwnProps & BaseCustomProps;
 

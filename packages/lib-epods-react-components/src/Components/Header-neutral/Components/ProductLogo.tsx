@@ -32,7 +32,12 @@ const ProductLogo: React.FunctionComponent<IProductLogo> = ({
 
   return shouldDisplayTooltip ? (
     <Tooltip content={tooltipProductLogo} placement={tooltipPlacement}>
-      <span>
+      <span
+        tabIndex={0} // NOSONAR: S6845 - the product logo must be keyboard-focusable so its tooltip is reachable; role="img" + aria-label expose an accessible name.
+        role="img"
+        aria-label={tooltipProductLogo}
+        className="focus-ring rounded"
+      >
         <RenderProductLogo size={size} classname={classname} productLogoContainer={productLogoContainer} />
       </span>
     </Tooltip>

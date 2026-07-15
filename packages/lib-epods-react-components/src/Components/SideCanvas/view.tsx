@@ -21,6 +21,7 @@ export const View = forwardRef<HTMLDivElement, IDummyProps>(
       height,
       fullHeight = false,
       offset,
+      offsetContainer = false,
       autoFocus = false,
       returnFocus = false,
       shards = [],
@@ -52,6 +53,7 @@ export const View = forwardRef<HTMLDivElement, IDummyProps>(
       height,
       fullHeight,
       offset,
+      offsetContainer,
     });
 
     return (

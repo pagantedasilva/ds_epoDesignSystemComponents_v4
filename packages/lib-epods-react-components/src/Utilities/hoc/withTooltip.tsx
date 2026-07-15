@@ -31,7 +31,7 @@ interface OptionalChildrenTooltipProps extends Omit<TooltipProps, 'children'> {
   children?: React.ReactNode;
 }
 
-export interface withTooltipProps {
+export interface WithTooltipProps {
   tooltip?: OptionalChildrenTooltipProps;
   RootRef?: any;
   anchor?: any;
@@ -39,7 +39,7 @@ export interface withTooltipProps {
 }
 
 export const withTooltip = (WrapperComponent: any) => {
-  return class WithAuth<P> extends React.Component<P & withTooltipProps & withPermissionsProps> {
+  return class WithAuth<P> extends React.Component<P & WithTooltipProps & withPermissionsProps> {
     render() {
       const { tooltip, anchor = {}, ...rest } = this.props;
 

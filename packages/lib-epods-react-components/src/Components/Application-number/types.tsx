@@ -27,10 +27,10 @@ export type CopyButtonProps = {
 type ProcedureColors = {
   color: string;
   backgroundColor: string;
-  borderTopColor: string;
-  borderBottomColor: string;
-  borderRightColor: string;
-  borderLeftColor: string;
+  borderTopColor?: string;
+  borderBottomColor?: string;
+  borderRightColor?: string;
+  borderLeftColor?: string;
 };
 
 type LanguageColors = {

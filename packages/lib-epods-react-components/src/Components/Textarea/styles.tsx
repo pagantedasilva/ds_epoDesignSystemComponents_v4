@@ -151,7 +151,7 @@ const TextareaReadonlyStyles = (phantom: boolean) => {
 
 const TextareaDisabledStyles = () => {
   return {
-    ...borderColor('var(--epods--textarea-border-color)'),
+    ...borderColor('var(--epods--textarea-border-color-disabled)'),
     ...borderWidth('var(--epods--textarea-border-width)'),
     backgroundColor: 'var(--epods--textarea-background-color-disabled)',
     color: 'var(--epods--textarea-text-color-disabled)',

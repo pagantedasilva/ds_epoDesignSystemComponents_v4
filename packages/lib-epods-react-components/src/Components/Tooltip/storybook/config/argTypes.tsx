@@ -74,6 +74,19 @@ export const argTypes = {
   initialState: { table: { disable: true } },
   content: { table: { disable: true } },
   accessibilityType: { table: { disable: true } },
+  accessibilityRelation: {
+    table: {
+      category: 'Control',
+      type: {
+        summary: ['description', 'label'],
+      },
+    },
+    defaultValue: 'description',
+    options: ['description', 'label'],
+    description:
+      'Controls the ARIA relationship between the trigger and the tooltip. Use "description" (default) when the tooltip provides supplementary info (aria-describedby). Use "label" when the tooltip IS the accessible name (aria-labelledby).',
+    control: { type: 'select', options: ['description', 'label'] },
+  },
   focusLock: {
     table: {
       category: 'Theming and layout',

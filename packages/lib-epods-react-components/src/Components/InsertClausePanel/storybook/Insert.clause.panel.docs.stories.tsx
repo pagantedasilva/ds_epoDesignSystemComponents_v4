@@ -1,8 +1,12 @@
 import React, { useCallback, useMemo, useState, useRef, useEffect } from 'react';
-import { useStyletron } from 'styletron-react';
 import { ArgsTable, Primary, PRIMARY_STORY } from '@storybook/addon-docs';
-import { Badge, Button, ButtonGroup, Dropdown, Feedback, Input, Tag } from '../../';
-import { TButton } from '../../Button';
+import { Badge } from '../../Badge';
+import { Button, TButton } from '../../Button';
+import { ButtonGroup } from '../../Button-group';
+import { Feedback } from '../../Feedback';
+import { Input } from '../../Input';
+import { Select } from '../../Select';
+import { Tag } from '../../Tag';
 import { InsertClausePanel } from './InsertClausePanel/index';
 import { InsertCard } from './InsertCard';
 import { cardData } from './insertCardMocData';
@@ -46,13 +50,11 @@ const getButtonOverrides = (size = 'compact') => {
 export const InsertClausePattern = ({ ...args }) => {
   const [searchValue, setSearchValue] = useState('');
   const [selectedCategory, setSelectedCategory] = useState([]);
-  const [focusedCardIndex, setFocusedCardIndex] = useState<number | null>(null);
   const [activeIndex, setActiveIndex] = useState(0);
 
   const [feedBackProps, setFeedBackProps] = useState({ text: 'Content inserted succesfully' });
   const [showFeedBack, setShowFeedBack] = useState(false);
   const searchInput = useRef<HTMLInputElement | null>(null);
-  const [css] = useStyletron();
 
   const handleFeedBack = (type: 'error' | 'info') => {
     const next = {
@@ -74,7 +76,7 @@ export const InsertClausePattern = ({ ...args }) => {
     const parts = text.split(regex);
     return parts.map((part, i) =>
       regex.test(part) ? (
-        <strong key={i} className={css({ fontWeight: 'var(--epods--text-strong-font-weight)' })}>
+        <strong key={i} style={{ fontWeight: 'var(--epods--text-strong-font-weight)' }}>
           {part}
         </strong>
       ) : (
@@ -155,13 +157,13 @@ export const InsertClausePattern = ({ ...args }) => {
         <Button onClick={() => handleFeedBack('info')}>Show info feedback</Button>
         <Button onClick={() => handleFeedBack('error')}>Show error feedback</Button>
       </div>
-      <div>
+      <div style={{ height: '85vh' }}>
         <InsertClausePanel
-          size="mini"
+          size={args.size}
           title="Panel title"
           filtersContainer={
             <>
-              <div className={css({ width: '250px' })}>
+              <div style={{ width: '250px' }}>
                 <Input
                   ref={searchInput}
                   aria-label="search content"
@@ -172,8 +174,8 @@ export const InsertClausePattern = ({ ...args }) => {
                   onChange={(e) => setSearchValue(e.target.value)}
                 />
               </div>
-              <div className={css({ width: '222px' })}>
-                <Dropdown
+              <div style={{ width: '222px' }}>
+                <Select
                   aria-label="search category"
                   size={args.size}
                   options={categoryOptions}
@@ -218,13 +220,13 @@ export const InsertClausePattern = ({ ...args }) => {
                 <ButtonGroup size={args.size} theme="tertiary">
                   <TButton
                     overrides={getButtonOverrides(args.size)}
-                    iconAfter="expand"
+                    iconAfter="arrow_split"
                     aria-label="expand panel"
                     tooltip={{ content: 'Expand panel' }}
                   />
                   <TButton
                     overrides={getButtonOverrides(args.size)}
-                    iconAfter="collapsed"
+                    iconAfter="arrow_join"
                     aria-label="collapse panel"
                     tooltip={{ content: 'Collapse panel' }}
                   />

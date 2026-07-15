@@ -12,6 +12,21 @@ import { SelectArrow } from './components/SelectArrow';
 import { timePickerStyles } from './styles';
 import { CloseIconComponent, paddingSize } from '../../Utilities/utils/Theming';
 import { InputComponent } from './components/InputComponent';
+import SelectComponent from 'baseui/select/select-component';
+import SingleValue from 'baseui/select/value';
+import { usePatchSelectOutsideHandlers } from './hooks/usePatchSelectOutsideHandlers';
+
+/**
+ * This helper components resolves the dropdown
+ * interaction issues in ShadowDOM environments.
+ */
+const PatchedSelect = (props: SelectProps) => {
+  const selectRef = React.useRef<any>(null);
+
+  usePatchSelectOutsideHandlers(selectRef);
+
+  return <SelectComponent {...props} ref={selectRef} valueComponent={SingleValue} />;
+};
 
 const selectOverrides = ({
   css,
@@ -42,6 +57,11 @@ const selectOverrides = ({
   } = props;
 
   const HTMLAttrs = getHTMLAttributes(props);
+
+  const paddings = {
+    small: 'var(--epods--space-inset-s)',
+    extraSmall: 'var(--epods--space-inset-xs)',
+  } as const;
 
   const {
     dropdownListItemStyles,
@@ -125,7 +145,7 @@ const selectOverrides = ({
     Placeholder: {
       style: () => placeholderStyles,
     },
-    IconsContainer: { style: { paddingRight: 'var(--epods--space-inset-s)' } },
+    IconsContainer: { style: { paddingRight: paddings.small } },
     SelectArrow: {
       component: ({ $disabled, $isOpen, ref }) => (
         <SelectArrow disabled={$disabled} isOpen={$isOpen} css={css} ref={ref} />
@@ -146,12 +166,7 @@ const selectOverrides = ({
             Body: {
               style: () => ({
                 ...popOverBodyStyle(),
-                ...paddingSize(
-                  'var(--epods--space-inset-s)',
-                  'var(--epods--space-inset-xs)',
-                  'var(--epods--space-inset-s)',
-                  'var(--epods--space-inset-xs)'
-                ),
+                ...paddingSize(paddings.small, paddings.extraSmall, paddings.small, paddings.extraSmall),
 
                 // Match the Popover width to the input width.
                 ...(props.ref?.current && {
@@ -211,6 +226,7 @@ export const overrides = ({
 }) => {
   return {
     Select: {
+      component: PatchedSelect,
       props: {
         noResultsMsg,
         controlRef,

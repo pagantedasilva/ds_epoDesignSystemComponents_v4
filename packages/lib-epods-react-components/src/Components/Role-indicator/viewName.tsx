@@ -1,5 +1,4 @@
 import React from 'react';
-import { StyleObject } from 'styletron-react';
 import { useStyletron } from '../../Themes';
 import { TETHER_PLACEMENT } from '../Tooltip/types';
 import { Truncated } from '../Typography';

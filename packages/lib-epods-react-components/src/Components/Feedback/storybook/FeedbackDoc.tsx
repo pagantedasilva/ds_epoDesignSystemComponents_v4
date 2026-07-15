@@ -13,9 +13,14 @@ export interface IPropTypes extends ISmartCustomProps {
    */
   closeable?: boolean;
   /**
-   * Different colors for different notifications.
+   * @deprecated (Will be removed in upcoming versions, use `theme` prop instead)
+   * Different colors for different notifications. Superseded by `theme`, which
+   * now also applies the predefined title previously controlled by `kind`.
    */
   kind?: keyof typeof KIND;
+  /**
+   * Defines the colour code, icon and predefined title for a feedback variant.
+   */
   theme?: keyof typeof KIND;
   /**
    * Shows the title in a tooltip

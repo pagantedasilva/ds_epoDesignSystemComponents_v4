@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { SideCanvas, SideCanvasProps } from '..';
+import { SideCanvas } from '..';
 import { Button } from '../../Button';
 
 export default {

@@ -240,12 +240,12 @@ export class LayerTooltip extends React.Component<LayerTooltipProps, typeof init
 interface OptionalChildrenTooltipProps extends Omit<TooltipProps, 'children'> {
   children?: React.ReactNode;
 }
-export interface withTooltipProps {
+export interface WithTooltipProps {
   tooltip?: OptionalChildrenTooltipProps;
 }
 
 export const withLayerTooltip = (WrapperComponent: (props: any) => React.JSX.Element) => {
-  return class WithAuth<P> extends React.Component<P & withTooltipProps> {
+  return class WithAuth<P> extends React.Component<P & WithTooltipProps> {
     render() {
       const { tooltip, ...rest } = this.props;
 

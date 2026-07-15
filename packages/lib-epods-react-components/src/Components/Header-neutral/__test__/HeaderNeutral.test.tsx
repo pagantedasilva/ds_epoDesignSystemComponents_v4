@@ -481,6 +481,96 @@ describe('Header component', () => {
     });
   });
 
+  describe('SidebarToggle tooltip sync with sidebarIsOpen prop', () => {
+    const SidebarTestHarness = ({ open }: { open: boolean }) => (
+      <HeaderNeutral
+        toggleSidebar
+        sidebarIsOpen={open}
+        onClickSidebarToggle={() => undefined}
+        sidebarButton={{ tooltip: { open: 'Collapse sidebar', close: 'Expand sidebar' } }}
+      />
+    );
+
+    test('sidebar aria-expanded is false when sidebarIsOpen is false', () => {
+      const { getByTestId } = render(<SidebarTestHarness open={false} />);
+
+      expect(getByTestId('header-sidebar-button')).toHaveAttribute('aria-expanded', 'false');
+    });
+
+    test('sidebar aria-expanded reflects prop-driven sidebarIsOpen changes', () => {
+      const { rerender, getByTestId } = render(<SidebarTestHarness open={false} />);
+
+      rerender(<SidebarTestHarness open={true} />);
+
+      expect(getByTestId('header-sidebar-button')).toHaveAttribute('aria-expanded', 'true');
+    });
+  });
+
+  describe('ProductLogo keyboard accessibility', () => {
+    test('product logo is focusable when tooltip is configured and viewport is narrow', () => {
+      const { getByRole } = render(
+        <HeaderNeutral
+          productLogo
+          productLogoContainer={<div>Logo</div>}
+          tooltipProductLogo="Digital File Repository"
+          showProductLogoTooltipWhenViewportWidthHas={99999}
+        />
+      );
+
+      const logoImg = getByRole('img', { name: 'Digital File Repository' });
+      expect(logoImg).toBeInTheDocument();
+      expect(logoImg).toHaveAttribute('tabindex', '0');
+    });
+
+    test('product logo is not focusable when viewport is above the threshold', () => {
+      const { queryByRole } = render(
+        <HeaderNeutral
+          productLogo
+          productLogoContainer={<div>Logo</div>}
+          tooltipProductLogo="Digital File Repository"
+          showProductLogoTooltipWhenViewportWidthHas={0}
+        />
+      );
+
+      expect(queryByRole('img', { name: 'Digital File Repository' })).not.toBeInTheDocument();
+    });
+  });
+
+  describe('Extra utility action tooltip', () => {
+    test('uses tooltip prop as the accessible label when provided', () => {
+      const { getByRole } = render(
+        <HeaderNeutral
+          extraUtilityActions={[
+            {
+              label: 'MyAction',
+              icon: 'mode_edit',
+              type: ActiveSideCanvas.NONE,
+              tooltip: 'My custom tooltip',
+            },
+          ]}
+        />
+      );
+
+      expect(getByRole('button', { name: 'MyAction' })).toBeInTheDocument();
+    });
+
+    test('falls back to label as tooltip when no tooltip prop is provided', () => {
+      const { getByRole } = render(
+        <HeaderNeutral
+          extraUtilityActions={[
+            {
+              label: 'FallbackAction',
+              icon: 'mode_edit',
+              type: ActiveSideCanvas.NONE,
+            },
+          ]}
+        />
+      );
+
+      expect(getByRole('button', { name: 'FallbackAction' })).toBeInTheDocument();
+    });
+  });
+
   describe('getTooltip function', () => {
     test('returns default tooltip when no tooltip is provided', () => {
       const result = getTooltip(false, 'default tooltip', undefined);

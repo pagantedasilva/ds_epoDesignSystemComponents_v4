@@ -6,11 +6,10 @@ import { ActiveSideCanvas, IUtilities, IUtilityButtonType, TooltipType } from '.
 import { iconWrapperStyle } from '../styles';
 import { MIcon } from '../../Icon';
 import { Button } from '../../Button';
-import { Popover } from '../../Popover';
 import { PLACEMENT } from 'baseui/popover';
 import { Tooltip } from '../../Tooltip';
 import useScreenSize from '../../../Utilities/hooks/useScreenSize';
-import { borderRadius } from '../../../Utilities/utils/Theming';
+import { FloatingDropdownMenu, IMenuItem } from '../../Floating-ui';
 
 export const getTooltip = (isOpen: boolean, defaultTooltip, tooltip?: TooltipType) => {
   if (!tooltip) return defaultTooltip;
@@ -70,8 +69,6 @@ export const Utilities: React.FunctionComponent<
 
   const [css] = useStyletron();
   const viewPortSize = useScreenSize();
-  const [isListOpen, setIsListOpen] = React.useState(false);
-  const spanRef = React.useRef<HTMLSpanElement | null>(null);
 
   const classname =
     'd-flex align-items-center ' + (utilitiesContainerClassName.length > 0 ? ' ' + utilitiesContainerClassName : '');
@@ -131,6 +128,7 @@ export const Utilities: React.FunctionComponent<
         type: ActiveSideCanvas.NONE,
         isActive: extraIcon.isActive,
         label: extraIcon.label,
+        tooltip: extraIcon.tooltip,
         dataMatomoId: extraIcon.label,
         dataProjectMatomoId: extraIcon.dataProjectMatomoId,
       }));
@@ -187,95 +185,52 @@ export const Utilities: React.FunctionComponent<
     }
   };
 
-  const onCloseList = () => setIsListOpen(false);
-
-  const getTooltipOrDropdownLabel = (type) => {
-    let canvasState = false;
-
-    if (activeSideCanvas === ActiveSideCanvas.NONE) {
-      canvasState = false;
+  const getTooltipOrDropdownLabel = (type: ActiveSideCanvas, itemTooltip?: TooltipType, fallbackLabel?: string) => {
+    if (type === ActiveSideCanvas.NONE) {
+      return getTooltip(false, fallbackLabel ?? '', itemTooltip);
     }
 
-    if (activeSideCanvas === type) {
-      canvasState = isSideCanvasOpen;
-    }
-
+    const canvasState = activeSideCanvas === type && isSideCanvasOpen;
     return getTooltip(canvasState, DEFAULT_TOOLTIPS[type], utilityConfigProps?.[type]?.buttonProps?.tooltip);
   };
+
+  const dropdownItems: IMenuItem[] = utilitiesList.map((utility, index) => ({
+    id: index,
+    label: getTooltipOrDropdownLabel(utility.type, utility.tooltip, utility.label),
+    icon: <MIcon icon={utility.icon} size="medium" />,
+  }));
 
   return (
     <>
       {viewPortSize.width < 959 && utilitiesList.length > 1 ? (
-        <>
-          <Popover
-            autoFocus={false}
-            focusLock={false}
-            overrides={{
-              Body: {
-                style: {
-                  boxShadow: 'var(--epods--box-shadow-third-bottom)',
-                  ...borderRadius('var(--epods--border-radius)'),
-                },
-              },
-            }}
-            showArrow={false}
-            placement={PLACEMENT.bottomRight}
-            mountNode={spanRef.current ?? undefined}
-            ignoreBoundary
-            isOpen={isListOpen}
-            popoverMargin={8}
-            size={size}
-            onClick={() => setIsListOpen(!isListOpen)}
-            onClickOutside={onCloseList}
-            onEsc={onCloseList}
-            inverted
-            content={() => (
-              <ul
-                className={`d-flex flex-column m-0 p-0 ${css({ listStyleType: 'none' })}`}
-                data-testid="open-utility-buttons-list"
-              >
-                {utilitiesList.map(({ label, icon, onClickCallback, type, disableDefaultBehavior }) => {
-                  const itemLabel = getTooltipOrDropdownLabel(type);
+        <FloatingDropdownMenu
+          items={dropdownItems}
+          buttonComponentStyles={{ border: 'var(--epods--list-item-transparent-border)' }}
+          stylesOverrides={{
+            ulStyles: {
+              minWidth: 'auto',
+              padding: 'var(--epods--space-inset-s)',
+            },
+            ulListWrapperStyles: {
+              display: 'flex',
+              flexDirection: 'column',
+              gap: 'var(--epods--space-inset-xs)',
+            },
 
-                  return (
-                    <li
-                      className={
-                        `m-xs py-xs px-s ` +
-                        css({
-                          border: 'var(--epods--list-item-transparent-border)',
-                          ':hover': {
-                            border: 'var(--epods--list-item-hover-border)',
-                            backgroundColor: 'var(--epods--color-bg-visited)',
-                            borderTopLeftRadius: 'var(--epods--border-radius)',
-                            borderTopRightRadius: 'var(--epods--border-radius)',
-                            borderBottomLeftRadius: 'var(--epods--border-radius)',
-                            borderBottomRightRadius: 'var(--epods--border-radius)',
-                          },
-                        })
-                      }
-                      key={'' + type + label}
-                      onClick={(event) => {
-                        /**
-                         * Used to close the dropdown list
-                         */
-                        setIsListOpen(false);
-                        onUtilityAction({ type, event, onClickCallback, disableDefaultBehavior });
-                      }}
-                    >
-                      <div className="d-flex align-items-center">
-                        <MIcon icon={icon} size="medium" title={`menu ${icon} icon`} />
-                        <span className="ml-xs">{itemLabel}</span>
-                      </div>
-                    </li>
-                  );
-                })}
-              </ul>
-            )}
-          >
+            menuItemRootStyles: {
+              paddingTop: 'var(--epods--space-inset-xs)',
+              paddingBottom: 'var(--epods--space-inset-xs)',
+            },
+            menuItemLabelStyles: {
+              fontWeight: 'var(--epods--text-regular-font-weight)',
+            },
+          }}
+          buttonComponent={(isOpen) => (
             <Button
               theme="tertiary-phantom"
               size={size}
-              isSelected={isListOpen}
+              isSelected={isOpen}
+              aria-label="More utilities"
               overrides={{
                 BaseButton: {
                   style: () => ({
@@ -286,9 +241,19 @@ export const Utilities: React.FunctionComponent<
             >
               <MIcon icon="more_horiz" size="var(--epods--icon-medium)" />
             </Button>
-          </Popover>
-          <span ref={spanRef}></span>
-        </>
+          )}
+          onClick={({ event, item }) => {
+            const utility = utilitiesList[Number(item.id)];
+            if (!utility) return;
+            const { type, onClickCallback, disableDefaultBehavior } = utility;
+            onUtilityAction({
+              type,
+              event,
+              onClickCallback,
+              disableDefaultBehavior,
+            });
+          }}
+        />
       ) : (
         <div className={classname}>
           {utilitiesList.map(
@@ -303,10 +268,11 @@ export const Utilities: React.FunctionComponent<
                 isActive,
                 dataMatomoId = '',
                 dataProjectMatomoId,
+                tooltip: itemTooltip,
               },
               index
             ) => {
-              const tooltip = getTooltipOrDropdownLabel(type);
+              const tooltip = getTooltipOrDropdownLabel(type, itemTooltip, label);
               const buttonRef = buttonRefMap[type];
 
               return (
@@ -355,5 +321,3 @@ export const Utilities: React.FunctionComponent<
     </>
   );
 };
-
-// export default Utilities;

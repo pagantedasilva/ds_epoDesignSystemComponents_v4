@@ -28,7 +28,7 @@ export const View = (
   ref: any
 ) => {
   const [css] = useStyletron();
-  const tooltipContent = tooltipText ? tooltipText : `${code}: ${name}`;
+  const tooltipContent = tooltipText || `${code}: ${name}`;
 
   return (
     <div

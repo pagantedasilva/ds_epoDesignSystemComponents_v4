@@ -72,7 +72,7 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
   const displayBlock = phantom ? true : propDisplayBlock;
   const [css] = useStyletron();
   const { icon: kindIcon, color: colorIcon } = getIconProps(_kind);
-  const title = displayTitleOnTooltip ? '' : propTitle || AUTOMATIC_TITLES[kind] + ':';
+  const title = displayTitleOnTooltip ? '' : propTitle || AUTOMATIC_TITLES[_kind] + ':';
   const linkText = link?.text || '';
   const truncatedText = truncateText(text, title, linkText, multiline, noEllipsis);
   const mergedOverrides = overrides
@@ -87,7 +87,7 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
             {!hideIcon && (
               <div className={css(noEllipsis ? { ...snackbarIconStyle, alignSelf: 'baseline' } : snackbarIconStyle)}>
                 {displayTitleOnTooltip || typeof text !== 'string' ? (
-                  <StatefulTooltip placement="bottom" ignoreBoundary content={propTitle || AUTOMATIC_TITLES[kind]}>
+                  <StatefulTooltip placement="bottom" ignoreBoundary content={propTitle || AUTOMATIC_TITLES[_kind]}>
                     <MIcon tabindex="0" icon={kindIcon} color={colorIcon} size={'var(--epods--feedback-icon-size)'} />
                   </StatefulTooltip>
                 ) : (

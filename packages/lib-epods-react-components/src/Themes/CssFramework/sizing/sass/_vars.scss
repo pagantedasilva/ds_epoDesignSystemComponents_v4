@@ -29,6 +29,7 @@
   --epods--font-size-h5: 16px;
   --epods--font-size-h6: 14px;
   --epods--font-size-link: 16px;
+  --epods--font-size-c4: 18px;
   --epods--font-size-c5: 16px;
   --epods--font-size-c5s: 16px;
   --epods--font-size-c6: 14px;
@@ -43,9 +44,20 @@
   --epods--line-height-h5: 22px;
   --epods--line-height-h6: 18px;
   --epods--line-height-link: 22px;
+  --epods--line-height-c4: 24px;
   --epods--line-height-c5: 22px;
   --epods--line-height-c5s: 19.5px;
   --epods--line-height-c6: 18px;
+
+  /***/
+  /* Max width headers and paragraphs */
+  /* ------------------------- */
+  --epods--max-width-1: 840px;
+  --epods--max-width-2: 720px;
+  --epods--max-width-3: 660px;
+  --epods--max-width-4: 540px;
+  --epods--max-width-5: 480px;
+  --epods--max-width-6: 390px;
 
   /*
   /* Old variables that are still used by some projects (this in v4 won't exist anymore */
@@ -83,6 +95,21 @@
   --epods--text-regular-font-weight: 400;
   --epods--text-semibold-font-weight: 600;
   --epods--text-bold-font-weight: 700;
+  --epods--text-h1-font-weight: 700;
+  --epods--text-h2-font-weight: 700;
+  --epods--text-h3-font-weight: 700;
+  --epods--text-h4-font-weight: 600;
+  --epods--text-h5-font-weight: 600;
+  --epods--text-h6-font-weight: 600;
+
+  --epods--text-strong-custom-font-weight: 400;
+
+  --epods--text-h1-custom-font-weight: 400;
+  --epods--text-h2-custom-font-weight: 400;
+  --epods--text-h3-custom-font-weight: 400;
+  --epods--text-h4-custom-font-weight: 400;
+  --epods--text-h5-custom-font-weight: 400;
+  --epods--text-h6-custom-font-weight: 400;
 
   --epods--text-strong-font-weight: var(--epods--text-bold-font-weight);
   --epods--text-pre-font-weight: var(--epods--text-bold-font-weight);
@@ -104,30 +131,7 @@
   --epods--space-inset-negative-l: -28px;
   --epods--space-inset-negative-xl: -56px;
   --epods--space-inset-negative-xxl: -84px;
-  --epods--text-h1-font-weight: 700;
-  --epods--text-h2-font-weight: 600;
-  --epods--text-h3-font-weight: 700;
-  --epods--text-h4-font-weight: 600;
-  --epods--text-h5-font-weight: 600;
-  --epods--text-h6-font-weight: 600;
 
-  --epods--text-strong-custom-font-weight: 400;
-
-  --epods--text-h1-custom-font-weight: 400;
-  --epods--text-h2-custom-font-weight: 400;
-  --epods--text-h3-custom-font-weight: 400;
-  --epods--text-h4-custom-font-weight: 400;
-  --epods--text-h5-custom-font-weight: 400;
-  --epods--text-h6-custom-font-weight: 400;
-
-  /***/
-  /* Max width headers and paragraphs */
-  /* ------------------------- */
-  --epods--max-width-1: 840px;
-  --epods--max-width-2: 720px;
-  --epods--max-width-3: 660px;
-  --epods--max-width-4: 540px;
-  --epods--max-width-5: 480px;
   /***/
   /* Spacing - Inset square */
   /* ------------------------- */

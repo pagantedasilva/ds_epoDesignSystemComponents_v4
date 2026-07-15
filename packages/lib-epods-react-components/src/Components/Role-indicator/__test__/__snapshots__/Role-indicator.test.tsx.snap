@@ -24,11 +24,14 @@ exports[`Role-Indicator component is rendered with outline as default 1`] = `
       data-testid="epo-role-name"
     >
       <span
-        class=" epo_bb epo_bc epo_by epo_bz epo_c0 epo_b8 epo_c1 epo_c2"
-        data-epo="epo-span-40x"
         id="bui2__anchor"
       >
-        Jane Doe
+        <span
+          class=" epo_bb epo_bc epo_by epo_bz epo_c0 epo_b8 epo_c1 epo_c2"
+          data-epo="epo-span-40x"
+        >
+          Jane Doe
+        </span>
       </span>
     </p>
   </div>
@@ -57,11 +60,14 @@ exports[`Role-Indicator component is rendered with outline as false 1`] = `
       data-testid="epo-role-name"
     >
       <span
-        class=" epo_bb epo_bc epo_by epo_bz epo_c0 epo_b8 epo_c1 epo_c2"
-        data-epo="epo-span-40x"
         id="bui2__anchor"
       >
-        Jane Doe
+        <span
+          class=" epo_bb epo_bc epo_by epo_bz epo_c0 epo_b8 epo_c1 epo_c2"
+          data-epo="epo-span-40x"
+        >
+          Jane Doe
+        </span>
       </span>
     </p>
   </div>

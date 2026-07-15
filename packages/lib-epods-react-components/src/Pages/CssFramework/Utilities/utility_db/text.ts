@@ -14,17 +14,14 @@ export default [
   },
   {
     label: 'text-regular',
-    definition: '.text-regular {\n    font-family: var(--epods--font-base) !important;\n}',
-    group: 'text',
-  },
-  {
-    label: 'text-regular',
-    definition: '.text-regular, .text-semibold {\n    font-weight: var(--epods--text-regular-font-weight);\n}',
+    definition:
+      '.text-regular {\n    font-family: var(--epods--font-base) !important;\n    font-weight: var(--epods--text-regular-font-weight);\n}',
     group: 'text',
   },
   {
     label: 'text-semibold',
-    definition: '.text-semibold {\n    font-family: var(--epods--font-base-semibold) !important;\n}',
+    definition:
+      '.text-semibold {\n    font-family: var(--epods--font-base-semibold) !important;\n    font-weight: var(--epods--text-regular-font-weight);\n}',
     group: 'text',
   },
   {

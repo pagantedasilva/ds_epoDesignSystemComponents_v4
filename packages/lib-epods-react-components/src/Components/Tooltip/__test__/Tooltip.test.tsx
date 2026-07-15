@@ -39,6 +39,7 @@ describe('Tooltip component', () => {
     jest.restoreAllMocks();
     cleanup();
   });
+
   expect.extend(toHaveNoViolations);
 
   test('has no a11y errors', async () => {
@@ -76,11 +77,37 @@ describe('Tooltip component', () => {
     </StatelessTooltip>
   );
 
-  xtest('should render stateless tooltip when hover on text', () => {
+  test.skip('should render stateless tooltip when hover on text', () => {
     render(<StatelessTooltipWithThemeDefault />);
     // screen.getByText('Click here').focus();
     fireEvent.focusIn(screen.getByText('Click here'));
     expect(mockSetOpen).toHaveBeenCalledTimes(1);
     // expect(screen.getByText('Tooltips display short messages')).toBeInTheDocument();
+  });
+
+  describe('accessibilityRelation', () => {
+    test('defaults to aria-describedby (description mode)', () => {
+      const DefaultTooltip = wrappedWithTheme(
+        <Tooltip content="Help text" id="test-tooltip-desc">
+          <button>Action</button>
+        </Tooltip>
+      );
+      render(<DefaultTooltip />);
+      const trigger = screen.getByText('Action');
+      expect(trigger).not.toHaveAttribute('aria-labelledby');
+    });
+
+    test('applies aria-labelledby when accessibilityRelation is "label"', () => {
+      const LabelTooltip = wrappedWithTheme(
+        <Tooltip content="Save document" accessibilityRelation="label" id="test-tooltip-label">
+          <button>
+            <span aria-hidden="true">icon</span>
+          </button>
+        </Tooltip>
+      );
+      render(<LabelTooltip />);
+      const trigger = screen.getByRole('button');
+      expect(trigger).toHaveAttribute('aria-labelledby', 'test-tooltip-label');
+    });
   });
 });

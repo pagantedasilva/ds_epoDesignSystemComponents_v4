@@ -1,10 +1,11 @@
 {
   "package": "epods-react-components-v4",
   "currentPolicy": "sliding-window-v1",
-  "lastUpdated": "2026-06-17T13:44:53.780Z",
+  "lastUpdated": "2026-07-14T15:11:50.157Z",
   "zones": {
     "green": {
       "versions": [
+        "4.11.0",
         "4.10.0",
         "4.9.1",
         "4.9.0",
@@ -15,14 +16,13 @@
         "4.4.0",
         "4.3.0",
         "4.2.0",
-        "4.1.0",
-        "4.0.0"
+        "4.1.0"
       ],
       "support": "full",
       "deprecationWarning": false
     },
     "yellow": {
-      "versions": [],
+      "versions": ["4.0.0"],
       "support": "security-only",
       "deprecationWarning": true
     },
@@ -34,12 +34,21 @@
   },
   "versions": [
     {
+      "version": "4.11.0",
+      "status": "stable",
+      "zone": "green",
+      "publishedAt": "2026-07-14",
+      "slaEnd": "2027-10-31",
+      "tags": ["latest"],
+      "deprecated": false
+    },
+    {
       "version": "4.10.0",
       "status": "stable",
       "zone": "green",
       "publishedAt": "2026-06-17",
       "slaEnd": "2027-09-30",
-      "tags": ["latest"],
+      "tags": [],
       "deprecated": false
     },
     {
@@ -134,12 +143,12 @@
     },
     {
       "version": "4.0.0",
-      "status": "stable",
-      "zone": "green",
+      "status": "deprecated",
+      "zone": "yellow",
       "publishedAt": "2025-04-10",
       "slaEnd": "2026-06-30",
       "tags": [],
-      "deprecated": false
+      "deprecated": true
     }
   ]
 }

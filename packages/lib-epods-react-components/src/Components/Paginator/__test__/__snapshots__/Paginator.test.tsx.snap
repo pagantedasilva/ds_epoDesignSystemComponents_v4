@@ -243,7 +243,7 @@ exports[`Paginator with ButtonsItemsGoTo template is rendered 1`] = `
             Go to
           </span>
           <div
-            class="epo_ct epo_cu epo_cv epo_cw epo_cx epo_cy epo_cz epo_d0 epo_am epo_ao epo_an epo_ap epo_d1 epo_d2 epo_d3 epo_bg epo_bh epo_be epo_bf epo_d4 epo_d5 epo_bc epo_d6 epo_cs epo_cr epo_cp epo_cq epo_d7 epo_d8 epo_d9 epo_bx epo_da epo_db epo_dc epo_dd epo_de epo_df epo_dg epo_ag epo_dh"
+            class="epo_ct epo_cu epo_cv epo_cw epo_cx epo_cy epo_cz epo_d0 epo_am epo_ao epo_an epo_ap epo_d1 epo_d2 epo_d3 epo_bg epo_bh epo_be epo_bf epo_d4 epo_d5 epo_bc epo_d6 epo_cs epo_cq epo_cp epo_cr epo_d7 epo_d8 epo_d9 epo_bx epo_da epo_db epo_dc epo_dd epo_de epo_df epo_dg epo_ag epo_dh"
             data-baseweb="input"
             data-epo="epo-input-40x"
             part="epo-input-40x"
@@ -522,7 +522,7 @@ exports[`Paginator with ButtonsItemsGoToBorder template is rendered 1`] = `
             Go to
           </span>
           <div
-            class="epo_ct epo_cu epo_cv epo_cw epo_cx epo_cy epo_cz epo_d0 epo_am epo_ao epo_an epo_ap epo_d1 epo_d2 epo_d3 epo_bg epo_bh epo_be epo_bf epo_d4 epo_d5 epo_bc epo_d6 epo_cs epo_cr epo_cp epo_cq epo_d7 epo_d8 epo_d9 epo_bx epo_da epo_db epo_dc epo_dd epo_de epo_df epo_dg epo_ag epo_dh"
+            class="epo_ct epo_cu epo_cv epo_cw epo_cx epo_cy epo_cz epo_d0 epo_am epo_ao epo_an epo_ap epo_d1 epo_d2 epo_d3 epo_bg epo_bh epo_be epo_bf epo_d4 epo_d5 epo_bc epo_d6 epo_cs epo_cq epo_cp epo_cr epo_d7 epo_d8 epo_d9 epo_bx epo_da epo_db epo_dc epo_dd epo_de epo_df epo_dg epo_ag epo_dh"
             data-baseweb="input"
             data-epo="epo-input-40x"
             part="epo-input-40x"
@@ -620,7 +620,7 @@ exports[`Paginator with GoTo template is rendered 1`] = `
         </div>
         <span>
           <div
-            class="epo_ct epo_cu epo_cv epo_cw epo_cx epo_cy epo_cz epo_d0 epo_am epo_ao epo_an epo_ap epo_d1 epo_d2 epo_d3 epo_bg epo_bh epo_be epo_bf epo_d4 epo_d5 epo_bc epo_d6 epo_cs epo_cr epo_cp epo_cq epo_d7 epo_d8 epo_d9 epo_bx epo_da epo_db epo_dc epo_dd epo_de epo_df epo_dg epo_ag epo_dh"
+            class="epo_ct epo_cu epo_cv epo_cw epo_cx epo_cy epo_cz epo_d0 epo_am epo_ao epo_an epo_ap epo_d1 epo_d2 epo_d3 epo_bg epo_bh epo_be epo_bf epo_d4 epo_d5 epo_bc epo_d6 epo_cs epo_cq epo_cp epo_cr epo_d7 epo_d8 epo_d9 epo_bx epo_da epo_db epo_dc epo_dd epo_de epo_df epo_dg epo_ag epo_dh"
             data-baseweb="input"
             data-epo="epo-input-40x"
             part="epo-input-40x"
@@ -759,7 +759,7 @@ exports[`Paginator with GoToBorder template is rendered 1`] = `
         </div>
         <span>
           <div
-            class="epo_ct epo_cu epo_cv epo_cw epo_cx epo_cy epo_cz epo_d0 epo_am epo_ao epo_an epo_ap epo_d1 epo_d2 epo_d3 epo_bg epo_bh epo_be epo_bf epo_d4 epo_d5 epo_bc epo_d6 epo_cs epo_cr epo_cp epo_cq epo_d7 epo_d8 epo_d9 epo_bx epo_da epo_db epo_dc epo_dd epo_de epo_df epo_dg epo_ag epo_dh"
+            class="epo_ct epo_cu epo_cv epo_cw epo_cx epo_cy epo_cz epo_d0 epo_am epo_ao epo_an epo_ap epo_d1 epo_d2 epo_d3 epo_bg epo_bh epo_be epo_bf epo_d4 epo_d5 epo_bc epo_d6 epo_cs epo_cq epo_cp epo_cr epo_d7 epo_d8 epo_d9 epo_bx epo_da epo_db epo_dc epo_dd epo_de epo_df epo_dg epo_ag epo_dh"
             data-baseweb="input"
             data-epo="epo-input-40x"
             part="epo-input-40x"
@@ -901,7 +901,7 @@ exports[`Paginator with GoToLabel template is rendered 1`] = `
           style="display: flex;"
         >
           <div
-            class="epo_ct epo_cu epo_cv epo_cw epo_cx epo_cy epo_cz epo_d0 epo_am epo_ao epo_an epo_ap epo_d1 epo_d2 epo_d3 epo_bg epo_bh epo_be epo_bf epo_d4 epo_d5 epo_bc epo_d6 epo_cs epo_cr epo_cp epo_cq epo_d7 epo_d8 epo_d9 epo_bx epo_da epo_db epo_dc epo_dd epo_de epo_df epo_dg epo_ag epo_dh"
+            class="epo_ct epo_cu epo_cv epo_cw epo_cx epo_cy epo_cz epo_d0 epo_am epo_ao epo_an epo_ap epo_d1 epo_d2 epo_d3 epo_bg epo_bh epo_be epo_bf epo_d4 epo_d5 epo_bc epo_d6 epo_cs epo_cq epo_cp epo_cr epo_d7 epo_d8 epo_d9 epo_bx epo_da epo_db epo_dc epo_dd epo_de epo_df epo_dg epo_ag epo_dh"
             data-baseweb="input"
             data-epo="epo-input-40x"
             part="epo-input-40x"
@@ -1049,7 +1049,7 @@ exports[`Paginator with GoToLabelBorder template is rendered 1`] = `
           style="display: flex;"
         >
           <div
-            class="epo_ct epo_cu epo_cv epo_cw epo_cx epo_cy epo_cz epo_d0 epo_am epo_ao epo_an epo_ap epo_d1 epo_d2 epo_d3 epo_bg epo_bh epo_be epo_bf epo_d4 epo_d5 epo_bc epo_d6 epo_cs epo_cr epo_cp epo_cq epo_d7 epo_d8 epo_d9 epo_bx epo_da epo_db epo_dc epo_dd epo_de epo_df epo_dg epo_ag epo_dh"
+            class="epo_ct epo_cu epo_cv epo_cw epo_cx epo_cy epo_cz epo_d0 epo_am epo_ao epo_an epo_ap epo_d1 epo_d2 epo_d3 epo_bg epo_bh epo_be epo_bf epo_d4 epo_d5 epo_bc epo_d6 epo_cs epo_cq epo_cp epo_cr epo_d7 epo_d8 epo_d9 epo_bx epo_da epo_db epo_dc epo_dd epo_de epo_df epo_dg epo_ag epo_dh"
             data-baseweb="input"
             data-epo="epo-input-40x"
             part="epo-input-40x"
@@ -1728,7 +1728,7 @@ exports[`Paginator with Toolbar template is rendered 1`] = `
               data-testid="epo-dropdown"
             >
               <div
-                class="epo_bg epo_bh epo_be epo_bf epo_ct epo_cv epo_cw epo_cu epo_ew epo_ax epo_ex epo_ey epo_ez epo_f0 epo_am epo_ao epo_an epo_ap epo_f1 epo_d2 epo_d3 epo_f2 epo_cs epo_cr epo_cp epo_cq epo_f3 epo_f4 epo_f5 epo_f6 epo_f7 epo_f8"
+                class="epo_bg epo_bh epo_be epo_bf epo_ct epo_cv epo_cw epo_cu epo_ew epo_ax epo_ex epo_ey epo_ez epo_f0 epo_am epo_ao epo_an epo_ap epo_f1 epo_d2 epo_d3 epo_f2 epo_cs epo_cq epo_cp epo_cr epo_f3 epo_f4 epo_f5 epo_f6 epo_f7 epo_f8"
                 data-epo="epo-dropdown-40x"
                 part="epo-dropdown-40x"
               >
@@ -1746,7 +1746,7 @@ exports[`Paginator with Toolbar template is rendered 1`] = `
                   </div>
                   <div
                     aria-label="Selected 5."
-                    class="epo_bv epo_ci epo_bx epo_bn epo_dv epo_dx epo_dw epo_dy epo_ar epo_ct epo_aq epo_b7 epo_b9 epo_fk epo_b8 epo_fd epo_fe epo_fp epo_d9 epo_fl epo_fq"
+                    class="epo_bv epo_ci epo_bx epo_bn epo_dv epo_dx epo_dw epo_dy epo_ar epo_ct epo_aq epo_b7 epo_b9 epo_fp epo_b8 epo_fd epo_fe epo_fq epo_d9 epo_fl epo_fr"
                   >
                     <input
                       aria-autocomplete="list"
@@ -1754,24 +1754,24 @@ exports[`Paginator with Toolbar template is rendered 1`] = `
                       aria-haspopup="listbox"
                       aria-label="paginator-dropdown"
                       autocomplete="off"
-                      class="epo_d4 epo_fi epo_dk epo_dl epo_et epo_cg epo_g6 epo_bx epo_fs epo_dv epo_dx epo_dw epo_dy epo_ar epo_ci epo_aq epo_b7 epo_b9 epo_b6 epo_b8 epo_fd epo_fe epo_fp epo_d9 epo_fl"
+                      class="epo_d4 epo_fi epo_dk epo_dl epo_et epo_cg epo_g7 epo_bx epo_ft epo_dv epo_dx epo_dw epo_dy epo_ar epo_ci epo_aq epo_b7 epo_b9 epo_b6 epo_b8 epo_fd epo_fe epo_fq epo_d9 epo_fl"
                       data-epo="epo-dropdown-input"
                       role="combobox"
                       tabindex="0"
                       value=""
                     />
                     <div
-                      class="epo_d4 epo_fi epo_dk epo_dl epo_ft epo_fu epo_fv epo_fw epo_fl epo_fx epo_fy epo_et"
+                      class="epo_d4 epo_fi epo_dk epo_dl epo_fu epo_fv epo_fw epo_fx epo_fl epo_fy epo_fz epo_et"
                     />
                   </div>
                 </div>
                 <div
-                  class="epo_ct epo_bv epo_cu epo_fz epo_ag epo_g0 epo_e4"
+                  class="epo_ct epo_bv epo_cu epo_g0 epo_ag epo_g1 epo_e4"
                   data-epo="epo-dropdown-icons-container"
                   data-testid="epo-dropdown-icons-container"
                 >
                   <span
-                    class="epo_g1 epo_g2 epo_g3 epo_g4 epo_g5"
+                    class="epo_g2 epo_g3 epo_g4 epo_g5 epo_g6"
                     data-epo="epo-dropdown-select-arrow"
                   >
                     <i

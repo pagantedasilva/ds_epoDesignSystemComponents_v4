@@ -6,19 +6,22 @@ import { useStyletron } from '../../Themes';
 import { firstButtonStyles, buttonBaseStyles } from './styles';
 import { mergeOverrides } from 'baseui';
 import meta from '../../meta-data.json';
+import { ButtonProps } from '../Button';
 
 export const ToolbarButton = (props: any) => {
-  const { 
-    item, 
-    childrenProps, 
-    disableKeyboardSupport = false, 
-    dataKey, 
+  const {
+    item,
+    childrenProps,
+    disableKeyboardSupport = false,
+    dataKey,
     hideLabel,
     overrides: parentChildOverrides = {},
-    ...rest 
+    ...rest
   } = props;
 
   const focusNextElement = (e: any, _dataKey: any) => {
+    if (['Space', 'Enter'].includes(e.code)) return;
+
     const findButtonGroup: any = (target: any, loop: number) => {
       const limitParents = 3;
       if (loop <= limitParents) {
@@ -57,6 +60,8 @@ export const ToolbarButton = (props: any) => {
 
   const mergedOverrides = mergeOverrides(parentChildOverrides, item.props.overrides || {});
 
+  const itemOnClick = item?.props?.onClick || rest?.onClick;
+
   // TODO: Make sure that "item" has all the props (see Warnings in Storybook Playground)
   // e.g. React does not recognize the `hideLabel` prop on a DOM element.
   const propsElement = disableKeyboardSupport
@@ -67,6 +72,7 @@ export const ToolbarButton = (props: any) => {
         hideLabel: hideLabel,
         ...rest,
         disabled: item?.props?.disabled,
+        onClick: itemOnClick,
         overrides: mergedOverrides,
       }
     : {
@@ -77,13 +83,19 @@ export const ToolbarButton = (props: any) => {
         onKeyDownCapture: (e) => focusNextElement(e, dataKey),
         ...rest,
         disabled: item?.props?.disabled,
+        onClick: itemOnClick,
         overrides: mergedOverrides,
       };
 
   return React.cloneElement(item, propsElement);
 };
 
-const getButtonShape = (item, index: number, props: IDummyProps, orientation: string) => {
+const getButtonShape = (
+  item,
+  index: number,
+  props: IDummyProps,
+  orientation: string
+): ButtonProps['buttonGroupShape'] => {
   const { shape: itemShape } = item.props;
   const { shape: propsShape, children } = props;
 
@@ -120,13 +132,17 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
     >
       {
         React.Children.map(children, (item, index) => {
-          const shape = getButtonShape(item, index, props, orientation);
+          if (!item) return;
+
+          const buttonCount = React.Children.toArray(children).length;
+
+          const shape = buttonCount < 2 ? 'default' : getButtonShape(item, index, props, orientation);
           const buttonClassName = getButtonClassName(props, index, orientation);
           return (
             <ToolbarButton
               hideLabel={hideLabel}
               item={item}
-              key={index}
+              key={`${shape}-${index}`}
               dataKey={index}
               childrenProps={(children as React.ReactElement)?.props}
               theme={props.theme}

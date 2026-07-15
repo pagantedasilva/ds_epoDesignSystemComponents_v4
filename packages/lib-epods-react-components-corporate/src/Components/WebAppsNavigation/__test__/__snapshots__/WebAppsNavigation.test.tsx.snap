@@ -56,7 +56,6 @@ exports[`WebAppsNavigation component is rendered 1`] = `
                 <span
                   class=" border-0 "
                   data-epo="epo-badge-40x"
-                  textcolor="var(--epods--color-corporate-neutral-white)"
                 >
                   32
                 </span>
@@ -152,7 +151,6 @@ exports[`WebAppsNavigation component is rendered 1`] = `
                 <span
                   class=" border-0 "
                   data-epo="epo-badge-40x"
-                  textcolor="var(--epods--color-corporate-neutral-white)"
                 >
                   4
                 </span>

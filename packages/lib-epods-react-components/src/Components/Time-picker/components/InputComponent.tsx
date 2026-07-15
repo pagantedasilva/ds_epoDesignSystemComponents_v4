@@ -26,7 +26,7 @@ export const InputComponent = forwardRef<HTMLInputElement, { [key: string]: any 
         const getError = () => {
           const isValid = isValidRange(hours, minutes);
 
-          if (hours.toString().length > 2 || minutes.toString().length > 2) {
+          if (hours?.toString().length > 2 || minutes?.toString().length > 2) {
             return ERROR_MESSAGE.INVALID_TIME;
           }
 
@@ -34,7 +34,7 @@ export const InputComponent = forwardRef<HTMLInputElement, { [key: string]: any 
             return ERROR_MESSAGE.INVALID_TIME;
           }
 
-          if (date.toString() === 'Invalid Date') {
+          if (date?.toString() === 'Invalid Date') {
             return ERROR_MESSAGE.INVALID_TIME;
           }
 

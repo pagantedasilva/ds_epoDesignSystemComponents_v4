@@ -337,6 +337,10 @@ export const overrides = (
             }
           : {}),
       },
+      style: {
+        // This fixes slight input movement in editing mode.
+        marginLeft: 'var(--epods--space-inset-xxs)',
+      },
     },
   };
 };

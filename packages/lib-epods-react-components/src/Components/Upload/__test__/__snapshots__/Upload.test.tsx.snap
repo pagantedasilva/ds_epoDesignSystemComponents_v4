@@ -21,7 +21,7 @@ exports[`Upload component upload list Delete All button is pressed 1`] = `
         data-p-disabled="false"
         data-p-focus="false"
         data-pc-section="choosebutton"
-        style="border-top-width: 1px; border-bottom-width: 1px; border-right-width: 1px; border-left-width: 1px; border-top-style: solid; border-bottom-style: solid; border-right-style: solid; border-left-style: solid;"
+        style="border-top-width: 1px; border-right-width: 1px; border-bottom-width: 1px; border-left-width: 1px; border-top-style: solid; border-right-style: solid; border-bottom-style: solid; border-left-style: solid;"
         tabindex="0"
       >
         <input
@@ -52,7 +52,7 @@ exports[`Upload component upload list Delete All button is pressed 1`] = `
           data-pc-name="button"
           data-pc-section="root"
           disabled=""
-          style="border-top-width: 1px; border-bottom-width: 1px; border-right-width: 1px; border-left-width: 1px; border-top-style: solid; border-bottom-style: solid; border-right-style: solid; border-left-style: solid;"
+          style="border-top-width: 1px; border-right-width: 1px; border-bottom-width: 1px; border-left-width: 1px; border-top-style: solid; border-right-style: solid; border-bottom-style: solid; border-left-style: solid;"
           type="button"
         >
           <i
@@ -74,7 +74,7 @@ exports[`Upload component upload list Delete All button is pressed 1`] = `
           data-pc-name="button"
           data-pc-section="root"
           disabled=""
-          style="border-top-width: 1px; border-bottom-width: 1px; border-right-width: 1px; border-left-width: 1px; border-top-style: solid; border-bottom-style: solid; border-right-style: solid; border-left-style: solid;"
+          style="border-top-width: 1px; border-right-width: 1px; border-bottom-width: 1px; border-left-width: 1px; border-top-style: solid; border-right-style: solid; border-bottom-style: solid; border-left-style: solid;"
           type="button"
         >
           <i

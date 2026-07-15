@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Primary, ArgsTable, PRIMARY_STORY } from '@storybook/addon-docs';
 import { Checkbox, CheckboxProps } from '..';
 
@@ -22,9 +22,15 @@ export const Playground = ({
   children = 'Checkbox very long label to test the labelMode',
   description = 'Optional text',
   size,
+  checked,
   ...args
 }: CheckboxProps) => {
-  const [value, setValue] = useState(false);
+  const [value, setValue] = useState(checked ?? false);
+
+  useEffect(() => {
+    setValue(checked ?? false);
+  }, [checked]);
+
   return (
     <div className="p-m my-0 resizable">
       <Checkbox

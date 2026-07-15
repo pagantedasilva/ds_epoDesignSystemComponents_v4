@@ -71,7 +71,7 @@ export const getStyles = (config: StyleConfig): AsideStyles => {
       'var(--epods--space-inset-xs)',
       'var(--epods--space-inset-xs)',
       'auto'
-    ),
+    ) as StyleObject,
     RIGHT_ACTION_CONTAINER: {
       display: 'flex',
       alignItems: 'center',

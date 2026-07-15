@@ -554,6 +554,15 @@ export const argTypes = {
       },
     },
   },
+  iconBefore: {
+    description: 'An icon rendered at the start of the input',
+    table: {
+      category: 'Layout',
+      type: { summary: 'string' },
+      defaultValue: { summary: 'undefined' },
+    },
+    control: { type: 'text' },
+  },
   story: {
     description: 'Storybook description',
     table: {

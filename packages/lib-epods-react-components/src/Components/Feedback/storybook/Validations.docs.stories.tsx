@@ -11,24 +11,24 @@ const feedbackSimpleText = 'Feedback message';
 
 export const Info = () => (
   <div className="p-m">
-    <Feedback text={feedbackSimpleText} kind="info" className="w-100" />
+    <Feedback text={feedbackSimpleText} theme="info" className="w-100" />
   </div>
 );
 
 export const Success = () => (
   <div className="p-m">
-    <Feedback text={feedbackSimpleText} kind="positive" className="w-100" />
+    <Feedback text={feedbackSimpleText} theme="positive" className="w-100" />
   </div>
 );
 
 export const Warning = () => (
   <div className="p-m">
-    <Feedback text={feedbackSimpleText} kind="warning" className="w-100" />
+    <Feedback text={feedbackSimpleText} theme="warning" className="w-100" />
   </div>
 );
 
 export const Error = () => (
   <div className="p-m">
-    <Feedback text={feedbackSimpleText} kind="negative" className="w-100" />
+    <Feedback text={feedbackSimpleText} theme="negative" className="w-100" />
   </div>
 );

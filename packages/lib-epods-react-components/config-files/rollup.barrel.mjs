@@ -64,7 +64,7 @@ export const barrel = {
     'src/Components/TabsAdvanced/index.tsx',
     'src/Components/Tag/index.tsx',
     'src/Components/Textarea/index.tsx',
-    'src/Components/Typography/index.tsx',
+    'src/Components/Typography/index.ts',
     'src/Components/Toggle/index.tsx',
     //'src/Components/Toolbar/index.tsx',
     'src/Components/Tooltip/index.tsx',

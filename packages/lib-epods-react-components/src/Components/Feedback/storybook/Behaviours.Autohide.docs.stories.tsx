@@ -23,6 +23,6 @@ export default {
 const feedbackLongText = 'Here is a clear explanation of the message props: autohide duration= 10000';
 export const Autohide = ({ ...args }: FeedbackProps) => (
   <>
-    <Feedback text={feedbackLongText} autoHideDuration={10000} kind="info" className="w-100" />
+    <Feedback text={feedbackLongText} autoHideDuration={10000} theme="info" className="w-100" />
   </>
 );

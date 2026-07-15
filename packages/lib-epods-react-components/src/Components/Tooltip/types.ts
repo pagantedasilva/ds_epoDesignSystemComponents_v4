@@ -23,6 +23,8 @@ export interface ACCESSIBILITY_TYPE {
   tooltip: 'tooltip';
 }
 
+export type AccessibilityRelation = 'description' | 'label';
+
 export interface TRIGGER_TYPE {
   click: 'click';
   hover: 'hover';
@@ -82,6 +84,14 @@ export interface ISharedOwnProps {
    * which the popover will be positioned).
    */
   children?: React.ReactNode;
+  /**
+   * Controls the ARIA relationship between the trigger element and the tooltip.
+   * - `'description'` (default): uses `aria-describedby` — the tooltip provides
+   *   supplementary information for an element that already has a label.
+   * - `'label'`: uses `aria-labelledby` — the tooltip IS the accessible name
+   *   of the trigger element (e.g. an icon-only button).
+   */
+  accessibilityRelation?: AccessibilityRelation;
 }
 
 // External libraries props shared between smart and dummy

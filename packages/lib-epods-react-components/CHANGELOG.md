@@ -4,13 +4,67 @@ Enforced usage of version-specific aliases for `@epo/epods-react-components` to 
 All consumers `@epo/epods-react-components` starting from version 4 must install the package using an alias that targets the appropriate major version:
 
 ```
-  npm install @epo/epods-react-components@npm:@epo/epods-react-components-v4@^4.10.0
+  npm install @epo/epods-react-components@npm:@epo/epods-react-components-v4@^4.11.0
 ```
 
 Please update your package.json accordingly.
 
 > ⚠️ **IMPORTANT!**
 > Omitting the alias may result in incorrect version resolution or package unavailability due to GAR cleanup routines.
+
+## 4.11.0 (2026-07-14)
+
+### Feat
+
+- **ButtonGroup**: introduced a new **filter button** pattern that enables users to select values from a predefined list of filter options or enter their own value ([README](https://git.epo.org/design-system/ds_epoDesignSystemComponents_v4/blob/develop/packages/lib-epods-react-components/src/Components/FilterButton/README.md), [#728](https://git.epo.org/design-system/ds_epoDesignSystemComponents_v4/pull/728))
+- **Tooltip**: added an `accessibilityRelation` prop to control the ARIA relationship between the trigger and the tooltip. Use `"description"` (default) for `aria-describedby` or `"label"` for `aria-labelledby` when the tooltip serves as the accessible name, e.g. in icon-only buttons ([#673](https://git.epo.org/design-system/ds_epoDesignSystemComponents_v4/pull/673))
+
+- **Typography** ([README](https://git.epo.org/design-system/ds_epoDesignSystemComponents_v4/blob/develop/packages/lib-epods-react-components/src/Components/Typography/README.md), [#661](https://git.epo.org/design-system/ds_epoDesignSystemComponents_v4/pull/661)):
+  - refactored the typography components, added missed `C4` for large label caption
+  - introduced `EllipsisTooltip`, a low-level render-prop wrapper for truncation detection and tooltip orchestration
+  - deprecated `SPAN` and `TParagraph`
+
+- **HeaderNeutral** ([#708](https://git.epo.org/design-system/ds_epoDesignSystemComponents_v4/pull/708)):
+   - made a product logo focusable
+   - enabled tooltips for the extra utility buttons
+   - reworked the collapsed utilities dropdown to use the accessible menu-button pattern (`FloatingDropdownMenu`), providing it with the full keyboard support: arrow keys and `Home`/`End` to move between items, typeahead, `Enter`/`Space` to activate, and `Escape` to close and return focus to the trigger
+
+- **DropdownButton** ([#728](https://git.epo.org/design-system/ds_epoDesignSystemComponents_v4/pull/728)):
+  - added an `onClose()` callback to `onItemSelect` that is invoked after an item is selected
+  - added an `onClose()` callback to the popover `onClick` prop that is invoked after the popover closes
+- **FileNumberInput**: added an `iconBefore` prop support ([#725](https://git.epo.org/design-system/ds_epoDesignSystemComponents_v4/pull/725))
+- **SideCanvas**: added the `offsetContainer` prop that positions the whole panel below the `offset`, e.g. below a fixed header ([#708](https://git.epo.org/design-system/ds_epoDesignSystemComponents_v4/pull/708))
+- **Checkbox**: updated a background colour for disabled checkbox to transparent ([#710](https://git.epo.org/design-system/ds_epoDesignSystemComponents_v4/pull/710))
+- **ApplicationNumber**: made the `ProcedureColors` border colours optional ([#737](https://git.epo.org/design-system/ds_epoDesignSystemComponents_v4/pull/737))
+
+### Bug fixes
+
+- **ButtonGroup** ([#728](https://git.epo.org/design-system/ds_epoDesignSystemComponents_v4/pull/728)):
+  - fixed a crash that occurred when `children` contained fewer than two items
+  - adjusted styling so a single child is rendered correctly
+  - fixed a `ToolbarButton` so the `onClick` prop is applied correctly
+  - fixed keyboard navigation in button group items when pressing the `Space` or `Enter` keys
+ 
+- **Feedback** ([#697](https://git.epo.org/design-system/ds_epoDesignSystemComponents_v4/pull/697)):
+  - deprecated a `kind` prop, use `theme` instead
+  - fixed a **Close** button height to fixed `24px`
+  - fixed a truncated focus ring in link and information icon
+
+- **Select**: fixed a slight input movement when switching between editing and single-value modes ([#707](https://git.epo.org/design-system/ds_epoDesignSystemComponents_v4/pull/707))
+- **Badge**: prevented the custom styling props, such as `backgroundColor`, `textColor` and `theme`, from leaking into DOM elements ([#739](https://git.epo.org/design-system/ds_epoDesignSystemComponents_v4/pull/739))
+- **TimePicker**: fixed an interaction issue in MFE environment ([#743](https://git.epo.org/design-system/ds_epoDesignSystemComponents_v4/pull/743))
+- **EPO-DS-Icon-Font-V3 (Experimental)**: fixed a string format of the font resource ([#756](https://git.epo.org/design-system/ds_epoDesignSystemComponents_v4/pull/756))
+- **Checkbox**, **Radio**: updated a caption colour to `bluegrey-600` ([#661](https://git.epo.org/design-system/ds_epoDesignSystemComponents_v4/pull/661))
+
+### Documentation
+
+-  **ButtonGroup** patterns (Storybook): introduced a new **FilterButton** pattern with the following variants:
+   - `Basics/ButtonGroup/Patterns/FilterButton/Single-Select`
+   - `Basics/ButtonGroup/Patterns/FilterButton/Single-Value Input`
+   - `Basics/ButtonGroup/Patterns/FilterButton/Multi-Select`
+   - `Basics/ButtonGroup/Patterns/FilterButton/Multi-Select with Search`
+
+---
 
 ## 4.10.0 (2026-06-17)
 
@@ -36,15 +90,15 @@ Please update your package.json accordingly.
 ### Documentation
 
 - **DataTable** (Storybook): refined the stories:
-    - `Information/DataTable/Selection/Checkbox`
-    - `Information/DataTable/Selection/Radio`
-    - `Information/DataTable/Selection/Multiple`
-    - `Information/DataTable/Selection/Single`
-    - `Information/DataTable/Edit/Edit Row`
+  - `Information/DataTable/Selection/Checkbox`
+  - `Information/DataTable/Selection/Radio`
+  - `Information/DataTable/Selection/Multiple`
+  - `Information/DataTable/Selection/Single`
+  - `Information/DataTable/Edit/Edit Row`
 - **HeaderNeutral** (Storybook): enhanced the UX copy, i.e. button and tooltip content, across the stories
 
 ---
- 
+
 ## 4.9.1 (2026-05-07)
 
 ### Feat

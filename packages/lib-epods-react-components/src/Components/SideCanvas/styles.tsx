@@ -10,6 +10,7 @@ interface SideCanvasStylesProps {
   height?: string;
   fullHeight: boolean;
   offset?: string;
+  offsetContainer?: boolean;
 }
 
 export const useSideCanvasStyles = ({
@@ -22,17 +23,21 @@ export const useSideCanvasStyles = ({
   height,
   offset,
   fullHeight,
+  offsetContainer,
 }: SideCanvasStylesProps) => {
   const [css] = useStyletron();
 
+  const shouldUseContainerOffset = Boolean(offsetContainer && offset);
+  const fullHeightValue = shouldUseContainerOffset ? `calc(100vh - ${offset})` : '100vh';
+
   const sideCanvasStyle = css({
     position: asOverlay ? 'fixed' : 'absolute',
-    top: 0,
-    paddingTop: offset || 0,
+    top: shouldUseContainerOffset ? offset : 0,
+    paddingTop: shouldUseContainerOffset ? 0 : offset || 0,
     bottom: 0,
     [anchorPosition]: 0,
     width: width || 'var(--epods--side-canvas-width)',
-    height: fullHeight ? '100vh' : height || 'auto',
+    height: fullHeight ? fullHeightValue : height || 'auto',
     background: 'var(--epods--color-grey-0)',
     zIndex: 'var(--epods--zindex-off-canvas)',
     boxShadow: shadow ? 'var(--epods--box-shadow-forth-left)' : 'none',

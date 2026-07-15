@@ -30,7 +30,15 @@ export const overrides = (props): ToastOverrides => {
     CloseIcon: {
       component: (restProps) => (
         <CloseButtonComponent
-          style={{ alignSelf: 'start' }}
+          style={{
+            alignSelf: 'start',
+            display: 'flex',
+            alignItems: 'center',
+            // Collapse the inline line-box strut so the close button matches the icon height (24px) exactly
+            lineHeight: 0,
+            paddingLeft: 'var(--epods--feedback-close-padding-x, 0)',
+            paddingRight: 'var(--epods--feedback-close-padding-x, 0)',
+          }}
           disableClearTooltip={props.disableClearTooltip}
           {...restProps}
         />
@@ -39,7 +47,11 @@ export const overrides = (props): ToastOverrides => {
     InnerContainer: {
       style: () => {
         return {
-          overflow: 'hidden',
+          // `overflow: visible` is required so the focus-ring (a 4px box-shadow
+          // applied by Link/CloseButton via focusRing) is not clipped by the
+          // BaseWeb Toast inner container. Text truncation is still enforced
+          // at the inner content level (`fluidBodyContentStyle`/`fluidBodyStyle`).
+          overflow: 'visible',
           color: 'var(--epods--color-text-primary)',
         };
       },

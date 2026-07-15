@@ -23,6 +23,8 @@ const PopoverContent = (props: IDummyProps, setOpen, closeDropdownButton) => {
 
         if (!props.multiselect) {
           setOpen(false);
+
+          props?.onClose?.();
         }
 
         if (props.onItemSelect) {
@@ -274,9 +276,11 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
             const isControlled = 'isPopoverOpen' in props;
             const nextOpen = isControlled ? isPopoverOpen : !isOpen;
             const didOpen = !isOpen && nextOpen;
+            const didClose = isOpen && !nextOpen;
 
             setOpen(nextOpen);
             if (didOpen) onOpenCallback?.();
+            if (didClose) onClose?.();
           }}
           onClickOutside={() => {
             closeDropdownButton();

@@ -15,7 +15,7 @@ export const carouselHeroNavigatorWrapper: StyleObject = {
   },
 };
 
-export const tabContainerPadding: StyleObject = paddingSize(
+export const tabContainerPadding = paddingSize(
   'var(--epods--space-inset-xs2)',
   'var(--epods--space-inset-xs2)',
   'var(--epods--space-inset-xs2)',

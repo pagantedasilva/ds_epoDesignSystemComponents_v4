@@ -2,11 +2,16 @@ import React from 'react';
 
 export const argTypes = {
   theme: {
-    description: 'Define the colour code for a feedback variant',
+    description: 'Defines the colour code, icon and predefined title for a feedback variant',
     table: { category: 'Theming and layout' },
     options: ['positive', 'info', 'warning', 'negative'],
     type: 'select',
   },
+  // kind: {
+  //   description: 'Deprecated. Use `theme` instead.',
+  //   table: { disable: true },
+  //   control: { disable: true },
+  // },
   closeable: {
     description: 'If true, adds a close feedback icon button',
     table: { category: 'Theming and layout' },

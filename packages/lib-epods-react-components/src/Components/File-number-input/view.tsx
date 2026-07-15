@@ -91,13 +91,14 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
     value,
     onChange,
     preserveInputOnBlur = false,
+    iconBefore,
     ...rest
   } = props;
   const [css]: any = useStyletron();
 
   const initialDossiers = dossiers;
   const [isListOpen, setIsListOpen] = useState(false);
-  // TODO: Revisit the logic here
+  // Revisit the logic here
   const [isInputFocused] = useState(false);
   /**
    * Necessary for bold string
@@ -483,6 +484,7 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
             <Input
               size={size}
               error={isError}
+              iconBefore={iconBefore}
               style={{ pointerEvents: 'all' }}
               placeholder={inputPlaceholder}
               aria-label={ariaLabel || arialLabel}

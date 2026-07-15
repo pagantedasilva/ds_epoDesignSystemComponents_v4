@@ -13,7 +13,8 @@ export default {
   title: 'Overlays/Feedback/Behaviours',
   component: Feedback,
   argTypes: {
-    kind: { table: { category: 'Theming and layout' } },
+    theme: { table: { category: 'Theming and layout' } },
+    kind: { table: { disable: true }, control: { disable: true } },
     phantom: { table: { category: 'Theming and layout' } },
     closeable: { table: { category: 'Theming and layout' } },
     autoHideDuration: { table: { category: 'Theming and layout' } },
@@ -80,14 +81,14 @@ export const Link = ({ ...args }: IPropTypes) => (
   <Feedback
     {...args}
     text={feedbackSimpleText}
-    kind="negative"
+    theme="negative"
     link={{ text: 'Undo', url: 'javascript:void(0)' }}
     className="w-100"
   />
 );
 
 export const Phantom = ({ ...args }: IPropTypes) => (
-  <Feedback {...args} text={feedbackSimpleText} kind="warning" phantom className="w-100" />
+  <Feedback {...args} text={feedbackSimpleText} theme="warning" phantom className="w-100" />
 );
 
 export const LongText = ({ text, ...args }: IPropTypes) => (

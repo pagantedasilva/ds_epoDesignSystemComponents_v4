@@ -356,6 +356,14 @@ describe('File Input component', () => {
     await screen.findAllByTestId('epo-fileinput-recent-list');
     expect(container.querySelectorAll('[data-item]')).toHaveLength(6);
   });
+
+  test('should render iconBefore inside the input', () => {
+    const FileInputWithIconBefore = wrappedWithTheme(<FileNumbInput dossiers={dossiers} iconBefore="folder_open" />);
+    render(<FileInputWithIconBefore />);
+    const icon = screen.getByTestId('folder_open-icon');
+    expect(icon.closest('[data-baseweb="input"]')).toBeInTheDocument();
+    expect(screen.getByTestId('epo-file-number-input')).toMatchSnapshot();
+  });
 });
 
 describe('File Input styles', () => {

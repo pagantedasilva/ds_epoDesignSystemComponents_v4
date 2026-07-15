@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 
 import { useStyletron } from '../../../Themes';
 
@@ -23,6 +23,11 @@ const SidebarToggle: React.FunctionComponent<ISidebarToggle> = ({
     (sidebarIconToggleClassName.length > 0 ? ' ' + sidebarIconToggleClassName : '');
 
   const [isSidebarOpen, setIsSidebarOpen] = useState(sidebarIsOpen);
+
+  useEffect(() => {
+    setIsSidebarOpen(sidebarIsOpen);
+  }, [sidebarIsOpen]);
+
   const localSidebarButton = {
     tooltip: {
       open: sidebarButton?.tooltip?.open || 'Collapse sidebar',

@@ -67,7 +67,7 @@ exports[`SessionTabs component with false props is rendered with default props 1
                       aria-expanded="false"
                       aria-haspopup="menu"
                       class="epo_cg epo_ai epo_ax epo_au epo_ch epo_ci epo_cj epo_ck epo_cl"
-                      id=":r1u:"
+                      id=":r24:"
                     >
                       <button
                         aria-label="Tab options"
@@ -128,7 +128,7 @@ exports[`SessionTabs component with false props is rendered with default props 1
                       aria-expanded="false"
                       aria-haspopup="menu"
                       class="epo_cg epo_ai epo_ax epo_au epo_ch epo_ci epo_cj epo_ck epo_cl"
-                      id=":r21:"
+                      id=":r27:"
                     >
                       <button
                         aria-label="Tab options"
@@ -189,7 +189,7 @@ exports[`SessionTabs component with false props is rendered with default props 1
                       aria-expanded="false"
                       aria-haspopup="menu"
                       class="epo_cg epo_ai epo_ax epo_au epo_ch epo_ci epo_cj epo_ck epo_cl"
-                      id=":r24:"
+                      id=":r2a:"
                     >
                       <button
                         aria-label="Tab options"

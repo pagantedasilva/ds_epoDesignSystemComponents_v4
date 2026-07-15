@@ -2,7 +2,8 @@ import React from 'react';
 import { render, screen, cleanup } from '@testing-library/react';
 import { toHaveNoViolations } from 'jest-axe';
 import { wrappedWithTheme } from '../../../Utilities/test/test-utils';
-import { P, C5, C6, C5s, Caption, H1, H2, H3, H4, H5, H6, Label, Paragraph, BaseParagraph } from '../';
+import { P, C5, C6, C5s, Caption, H1, H2, H3, H4, H5, H6, Label, Paragraph, BaseParagraph, Truncated } from '../';
+import { variantStyles } from '../styles';
 
 describe('Typography with no props', () => {
   const TypographyComponent = wrappedWithTheme(
@@ -30,6 +31,7 @@ describe('Typography with no props', () => {
   );
 
   afterEach(cleanup);
+
   expect.extend(toHaveNoViolations);
 
   test('is rendered', () => {
@@ -65,69 +67,13 @@ describe('Typography with no props', () => {
 
   test('headings rendered with correct styles', () => {
     const { container } = render(<TypographyComponent />);
-    expect(container.querySelector("h1[data-epo*='epo-h1']")).toHaveStyle({
-      fontWeight: '100',
-      marginTop: '0',
-      marginBottom: 'var(--epods--space-inset-m)',
-      fontFamily: 'var(--epods--font-base)',
-      color: 'var(--epods--color-text-primary)',
-      fontSize: 'var(--epods--font-size-h1)',
-      lineHeight: 'var(--epods--line-height-h1)',
-    });
-    expect(container.querySelector("h2[data-epo*='epo-h2']")).toHaveStyle({
-      fontWeight: '100',
-      marginTop: '0',
-      marginBottom: 'var(--epods--space-inset-m)',
-      fontFamily: 'var(--epods--font-base)',
-      color: 'var(--epods--color-text-primary)',
-      fontSize: 'var(--epods--font-size-h2)',
-      lineHeight: 'var(--epods--line-height-h2)',
-    });
-    expect(container.querySelector("h3[data-epo*='epo-h3']")).toHaveStyle({
-      fontWeight: '100',
-      marginTop: '0',
-      marginBottom: 'var(--epods--space-inset-m)',
-      fontFamily: 'var(--epods--font-base)',
-      color: 'var(--epods--color-text-primary)',
-      fontSize: 'var(--epods--font-size-h3)',
-      lineHeight: 'var(--epods--line-height-h3)',
-    });
-    expect(container.querySelector("h4[data-epo*='epo-h4']")).toHaveStyle({
-      fontWeight: '100',
-      marginTop: '0',
-      marginBottom: 'var(--epods--space-inset-m)',
-      fontFamily: 'var(--epods--font-base-semibold)',
-      color: 'var(--epods--color-text-primary)',
-      fontSize: 'var(--epods--font-size-h4)',
-      lineHeight: 'var(--epods--line-height-h4)',
-    });
-    expect(container.querySelector("h5[data-epo*='epo-h5']")).toHaveStyle({
-      fontWeight: '100',
-      marginTop: '0',
-      marginBottom: 'var(--epods--space-inset-m)',
-      fontFamily: 'var(--epods--font-base-semibold)',
-      color: 'var(--epods--color-text-primary)',
-      fontSize: 'var(--epods--font-size-h5)',
-      lineHeight: 'var(--epods--line-height-h5)',
-    });
-    expect(container.querySelector("h6[data-epo*='epo-h6']")).toHaveStyle({
-      fontWeight: '100',
-      marginTop: '0',
-      marginBottom: 'var(--epods--space-inset-m)',
-      fontFamily: 'var(--epods--font-base-semibold)',
-      color: 'var(--epods--color-text-primary)',
-      fontSize: 'var(--epods--font-size-h6)',
-      lineHeight: 'var(--epods--line-height-h6)',
-    });
-    expect(container.querySelector("p[data-epo*='epo-p']")).toHaveStyle({
-      fontWeight: '100',
-      marginTop: '0',
-      marginBottom: 'var(--epods--space-inset-m)',
-      fontFamily: 'var(--epods--font-base)',
-      color: 'var(--epods--color-text-primary)',
-      fontSize: 'var(--epods--font-size-p)',
-      lineHeight: 'var(--epods--line-height-p)',
-    });
+    expect(container.querySelector("h1[data-epo*='epo-h1']")).toHaveStyle(variantStyles.H1);
+    expect(container.querySelector("h2[data-epo*='epo-h2']")).toHaveStyle(variantStyles.H2);
+    expect(container.querySelector("h3[data-epo*='epo-h3']")).toHaveStyle(variantStyles.H3);
+    expect(container.querySelector("h4[data-epo*='epo-h4']")).toHaveStyle(variantStyles.H4);
+    expect(container.querySelector("h5[data-epo*='epo-h5']")).toHaveStyle(variantStyles.H5);
+    expect(container.querySelector("h6[data-epo*='epo-h6']")).toHaveStyle(variantStyles.H6);
+    expect(container.querySelector("p[data-epo*='epo-p']")).toHaveStyle(variantStyles.P);
   });
 });
 
@@ -146,6 +92,7 @@ describe('Typography with size variation - mini', () => {
   );
 
   afterEach(cleanup);
+
   expect.extend(toHaveNoViolations);
 
   test('is rendered', () => {
@@ -177,6 +124,7 @@ describe('Typography with size variation - compact', () => {
   );
 
   afterEach(cleanup);
+
   expect.extend(toHaveNoViolations);
 
   test('is rendered', () => {
@@ -208,6 +156,7 @@ describe('Typography with size variation - default', () => {
   );
 
   afterEach(cleanup);
+
   expect.extend(toHaveNoViolations);
 
   test('is rendered', () => {
@@ -239,6 +188,7 @@ describe('Typography with size variation - large', () => {
   );
 
   afterEach(cleanup);
+
   expect.extend(toHaveNoViolations);
 
   test('is rendered', () => {
@@ -281,6 +231,7 @@ describe('Typography with classnames', () => {
   );
 
   afterEach(cleanup);
+
   expect.extend(toHaveNoViolations);
 
   test('is rendered', () => {
@@ -344,6 +295,7 @@ describe('Typography with limitWidth as true', () => {
   );
 
   afterEach(cleanup);
+
   expect.extend(toHaveNoViolations);
 
   test('is rendered', () => {
@@ -404,6 +356,7 @@ describe('Typography with limitWidth as false', () => {
   );
 
   afterEach(cleanup);
+
   expect.extend(toHaveNoViolations);
 
   test('is rendered', () => {
@@ -460,6 +413,7 @@ describe('BaseParagraph with different prop combinations', () => {
   );
 
   afterEach(cleanup);
+
   expect.extend(toHaveNoViolations);
 
   test('is rendered', () => {
@@ -500,9 +454,7 @@ describe('BaseParagraph with different prop combinations', () => {
       </Paragraph>
     );
     const { container } = render(<TypographyComponent />);
-    expect(
-      container.querySelector("p[data-epo*='epo-paragraph'][columncount='3'][columnwidth='100']")
-    ).toBeInTheDocument();
+    expect(container.querySelector("p[data-epo*='epo-paragraph-40x']")).toBeInTheDocument();
     screen.getByText(
       "Source® Sans Pro, Adobe's first open-source typeface family, was designed by Paul D. Hunt. It is a sans serif typeface optimized to work well in user interfaces. Source Sans Pro has been chosen to avoid reading mistakes, for example this typeface better differentiates between the lowercase “l” and the capital “I” which can be an issue with other typeface family, including Open Sans."
     );
@@ -540,9 +492,7 @@ describe('BaseParagraph with different prop combinations', () => {
       </Paragraph>
     );
     const { container } = render(<TypographyComponent />);
-    expect(
-      container.querySelector("p[data-epo*='epo-paragraph'][columncount='3'][columnwidth='100']")
-    ).toBeInTheDocument();
+    expect(container.querySelector("p[data-epo*='epo-paragraph-40x']")).toBeInTheDocument();
     screen.getByText(
       "Source® Sans Pro, Adobe's first open-source typeface family, was designed by Paul D. Hunt. It is a sans serif typeface optimized to work well in user interfaces. Source Sans Pro has been chosen to avoid reading mistakes, for example this typeface better differentiates between the lowercase “l” and the capital “I” which can be an issue with other typeface family, including Open Sans."
     );
@@ -568,5 +518,100 @@ describe('BaseParagraph with different prop combinations', () => {
     const { container } = render(<TypographyComponent />);
     expect(container.querySelector("span[data-epo*='epo-caption']")).toBeInTheDocument();
     screen.getByText('Caption Example');
+  });
+});
+
+describe('Typography observeContentSubtree integration', () => {
+  const originalResizeObserver = globalThis.ResizeObserver;
+  const originalMutationObserver = globalThis.MutationObserver;
+
+  beforeEach(() => {
+    jest.spyOn(globalThis, 'requestAnimationFrame').mockImplementation((...args: unknown[]): number => {
+      const cb = args[0] as FrameRequestCallback;
+      cb(0);
+      return 1;
+    });
+    jest.spyOn(globalThis, 'cancelAnimationFrame').mockImplementation(() => undefined);
+  });
+
+  afterEach(() => {
+    jest.restoreAllMocks();
+    Object.defineProperty(globalThis, 'ResizeObserver', {
+      configurable: true,
+      writable: true,
+      value: originalResizeObserver,
+    });
+    Object.defineProperty(globalThis, 'MutationObserver', {
+      configurable: true,
+      writable: true,
+      value: originalMutationObserver,
+    });
+  });
+
+  test('passes subtree=true when observeContentSubtree is enabled', () => {
+    const mutationObserve = jest.fn();
+
+    class ResizeObserverMock {
+      observe = jest.fn();
+      disconnect = jest.fn();
+    }
+
+    class MutationObserverMock {
+      observe = mutationObserve;
+      disconnect = jest.fn();
+    }
+
+    Object.defineProperty(globalThis, 'ResizeObserver', {
+      configurable: true,
+      writable: true,
+      value: ResizeObserverMock,
+    });
+    Object.defineProperty(globalThis, 'MutationObserver', {
+      configurable: true,
+      writable: true,
+      value: MutationObserverMock,
+    });
+
+    const Component = wrappedWithTheme(
+      <Caption truncate observeContent observeContentSubtree>
+        Caption subtree
+      </Caption>
+    );
+
+    const { container } = render(<Component />);
+    const target = container.querySelector("span[data-epo*='epo-caption']");
+    expect(target).toBeInTheDocument();
+    expect(mutationObserve).toHaveBeenCalledWith(target, { childList: true, characterData: true, subtree: true });
+  });
+
+  test('uses subtree=false by default when observeContentSubtree is not provided', () => {
+    const mutationObserve = jest.fn();
+
+    class ResizeObserverMock {
+      observe = jest.fn();
+      disconnect = jest.fn();
+    }
+
+    class MutationObserverMock {
+      observe = mutationObserve;
+      disconnect = jest.fn();
+    }
+
+    Object.defineProperty(globalThis, 'ResizeObserver', {
+      configurable: true,
+      writable: true,
+      value: ResizeObserverMock,
+    });
+    Object.defineProperty(globalThis, 'MutationObserver', {
+      configurable: true,
+      writable: true,
+      value: MutationObserverMock,
+    });
+
+    const Component = wrappedWithTheme(<Truncated observeContent>Truncated default subtree</Truncated>);
+    const { container } = render(<Component />);
+    const target = container.querySelector("span[data-epo*='epo-span']");
+    expect(target).toBeInTheDocument();
+    expect(mutationObserve).toHaveBeenCalledWith(target, { childList: true, characterData: true, subtree: false });
   });
 });

@@ -1,4 +1,4 @@
-import { StyleObject } from 'styletron-standard';
+import { StyleObject } from 'styletron-react';
 
 export const filtersWrapperStyles = (size: 'compact' | 'mini'): StyleObject => {
   const verticalPadding = size === 'compact' ? '24px' : '16px'; // theese vars are not presented in neutral theme
@@ -6,10 +6,6 @@ export const filtersWrapperStyles = (size: 'compact' | 'mini'): StyleObject => {
     paddingTop: verticalPadding,
     paddingBottom: verticalPadding,
   };
-};
-
-export const innerContentStyles: StyleObject = {
-  background: 'var(--epods--color-bg-canvas)',
 };
 
 export const feedBackBgWrapper: StyleObject = {

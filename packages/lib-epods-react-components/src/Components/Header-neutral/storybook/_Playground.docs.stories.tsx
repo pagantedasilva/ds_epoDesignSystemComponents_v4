@@ -28,6 +28,7 @@ export default {
   },
   parameters: {
     ...Decorator(Primary, ArgsTable, PRIMARY_STORY, examplesJson, infoDescription, argTypes),
+    layout: 'fullscreen',
     design: {
       type: 'figma',
       url: 'https://www.figma.com/file/y4uuRPB9gh8v8qxIVKr8Mt/branch/GHxUERk9wdzzukVJtyddH4/UI-kit-3.1---Next-(BETA)?type=design&node-id=5668-11578&mode=design&t=6gf4OP4Q5tpEieDX-0', // <-- paste here!
@@ -54,6 +55,7 @@ export const PlaygroundLite = ({ ...args }: HeaderNeutralProps) => {
 
   const [isFocusLockDisabled, setIsFocusLockDisabled] = React.useState(true);
   const [isHelpDefaultBehaviorDisabled, setIsHelpDefaultBehaviorDisabled] = React.useState(false);
+  const [isOffsetContainerEnabled, setIsOffsetContainerEnabled] = React.useState(true);
 
   const [isEditActive, setEditActive] = React.useState(false);
   const [isEditFileActive, setIsEditFileActive] = React.useState(false);
@@ -117,18 +119,18 @@ export const PlaygroundLite = ({ ...args }: HeaderNeutralProps) => {
       >
         TOC / UA /CD
       </Button>
-      <Button
-        theme="toggle"
-        endEnhancer={<EqualizeViewers size="small" />}
-        aria-label="Equalise viewers"
-        style={{
-          marginRight: 'var(--epods--space-inset-s2)',
-        }}
-        onClick={() => {
-          console.log('Equalise viewers');
-        }}
-        size={args.size}
-      />
+      <Tooltip content="Equalise viewers">
+        <Button
+          theme="toggle"
+          endEnhancer={<EqualizeViewers size="small" />}
+          aria-label="Equalise viewers"
+          className='mr-s2'
+          onClick={() => {
+            console.log('Equalise viewers');
+          }}
+          size={args.size}
+        />
+      </Tooltip>
     </div>
   );
 
@@ -266,9 +268,10 @@ export const PlaygroundLite = ({ ...args }: HeaderNeutralProps) => {
         rightLayout={isRightLayoutDisplayed ? rightLayout : null}
         sideCanvasProps={{
           focusLockOverrides: { disabled: isFocusLockDisabled },
+          offsetContainer: isOffsetContainerEnabled,
         }}
       />
-      <div className="mt-xl">
+      <div className="p-m">
         <p className="text-bold">State of neutral header elements</p>
         <p>Sidebar is {isSidebarOpen ? 'open' : 'closed'}</p>
         <p>Family CCD is {isFamilyCCDOpen ? 'open' : 'closed'}</p>
@@ -384,6 +387,15 @@ export const PlaygroundLite = ({ ...args }: HeaderNeutralProps) => {
             className="mr-m"
           >
             {isHelpDefaultBehaviorDisabled ? 'Disable Help custom behaviour' : 'Enable Help custom behaviour'}
+          </Button>
+          <Button
+            theme="toggle"
+            isSelected={isOffsetContainerEnabled}
+            onClick={() => setIsOffsetContainerEnabled(!isOffsetContainerEnabled)}
+            iconBefore="toolbar_position_top"
+            className="mr-m"
+          >
+            {isOffsetContainerEnabled ? 'Disable container offset' : 'Enable container offset'}
           </Button>
         </div>
       </div>

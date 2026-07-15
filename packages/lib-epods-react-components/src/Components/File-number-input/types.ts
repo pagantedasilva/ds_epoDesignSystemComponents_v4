@@ -151,6 +151,11 @@ export interface ISharedOwnProps {
    * @default false
    */
   preserveInputOnBlur?: boolean;
+  /**
+   *  Add iconBefore inside the input
+   *  @default undefined
+   */
+  iconBefore?: string;
 }
 
 export type TContextMenuItems = {

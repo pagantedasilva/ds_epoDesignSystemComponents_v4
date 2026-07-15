@@ -70,6 +70,13 @@ export interface ISharedOwnProps {
   offset?: string;
 
   /**
+   * When true, `offset` positions the whole panel below it (instead of padding the content),
+   * so the panel sits below a fixed header rather than behind it.
+   * @default false
+   */
+  offsetContainer?: boolean;
+
+  /**
    * Children elements to be rendered inside the component.
    * This allows for content flexibility within the component.
    */
