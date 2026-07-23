@@ -1,5 +1,13 @@
 # Changelog @epo/epods-product-patterns
 
+## 4.3.0 (2026-07-22)
+
+### Feat 
+
+- **History-v3**: improved spinner behavior and loading state ([#696](https://git.epo.org/design-system/ds_epoDesignSystemComponents_v4/pull/696))
+
+#
+
 ## 4.2.0 (2025-11-25)
 
 ⚠️ **IMPORTANT!**
@@ -14,7 +22,7 @@ The release changes the folder structure for @epo/epods-product-patterns to foll
 - **Build configuration** ([#459](https://git.epo.org/design-system/ds_epoDesignSystemComponents_v4/pull/459)):
   - made missing types and components available from lib/Components,
   - removed unnecessary folders from the build to optimize its size.
-    
+
 #
 
 ## 4.1.1 (2025-08-05)

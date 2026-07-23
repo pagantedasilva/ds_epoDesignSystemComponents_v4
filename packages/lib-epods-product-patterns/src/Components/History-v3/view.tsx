@@ -14,6 +14,7 @@ import { getPhaseDetails } from './utils';
 import moment from 'moment';
 import { Spinner } from '@epo/epods-react-components/lib/Components/Spinner';
 import { useResizeDetector } from 'react-resize-detector';
+import { MIcon } from '@epo/epods-react-components/lib/Components/Icon';
 
 export const View = memo((props: HistoryProps) => {
   const {
@@ -186,6 +187,27 @@ export const View = memo((props: HistoryProps) => {
 
   const noPreviousActions = historyEvents.length <= 0;
 
+  const disabledOverrides = noPreviousActions
+    ? {
+        ToggleIcon: {
+          // There is a need to override the whole component since there is no option
+          // to override only styles for ToggleIcon and the default ToggleIcon does not fit the design for disabled state
+          component: () => {
+            return (
+              <MIcon
+                icon="keyboard_arrow_right"
+                aria-hidden="true"
+                style={{
+                  color: 'var(--epods--color-text-button-toggle-disabled)',
+                  marginRight: 'var(--epods--panel-header-padding-margin-icon)',
+                }}
+              />
+            );
+          },
+        },
+      }
+    : {};
+
   return (
     <div ref={containerRef} className={hideName}>
       <style>
@@ -196,7 +218,9 @@ export const View = memo((props: HistoryProps) => {
       <HistoryContainer expanded={expanded ? 1 : 0}>
         <Panel
           size="mini"
-          expanded={expandedMainPanel}
+          expanded={noPreviousActions ? false : expandedMainPanel}
+          disabled={isLoading || noPreviousActions}
+          overrides={disabledOverrides}
           onChange={handleMainPanelToggle}
           title={
             <HistoryHeader>
@@ -204,13 +228,17 @@ export const View = memo((props: HistoryProps) => {
                 id="history-header"
                 className={`history-header my-auto ${css({
                   fontWeight: '600 !important',
-                  color: 'var(--epods--history-header-color-text) !important',
+                  color: noPreviousActions
+                    ? 'var(--epods--color-text-disabled) !important'
+                    : 'var(--epods--history-header-color-text) !important',
                   whiteSpace: 'nowrap',
                 })}`}
               >
                 {historyTitle}
               </H4>
-              {isLoading && !expandedMainPanel && <Spinner className="ml-m my-auto total-count-spinner" />}
+              {isLoading && (noPreviousActions || !expandedMainPanel) && (
+                <Spinner className="ml-m my-auto total-count-spinner" />
+              )}
               {!isLoading && (
                 <Badge
                   id="history-header-badge"
@@ -221,38 +249,36 @@ export const View = memo((props: HistoryProps) => {
                   {totalCount}
                 </Badge>
               )}
-              {!isLoading && !expandedMainPanel && (
-                <>
-                  <TopRight className={`${css({ marginLeft: 'auto', minHeight: '30px' })}`}>
-                    <H4
-                      id="history-header"
-                      className={`history-header my-auto ${css({
-                        fontWeight: '600 !important',
-                        color: 'var(--epods--history-header-color-text) !important',
+              {!isLoading && !expandedMainPanel && !noPreviousActions && (
+                <TopRight className={`${css({ marginLeft: 'auto', minHeight: '30px' })}`}>
+                  <H4
+                    id="history-header"
+                    className={`history-header my-auto ${css({
+                      fontWeight: '600 !important',
+                      color: 'var(--epods--history-header-color-text) !important',
+                    })}`}
+                  >
+                    Last action:
+                  </H4>
+                  {lastAction?.phase && (
+                    <Badge
+                      id="last-activity-phase-header-badge"
+                      backgroundColor={getPhaseDetails(lastAction.phase)?.backgroundColor}
+                      className={`last-activity-phase-header-badge mr-m my-auto ${css({
+                        minWidth: 'max-content !important',
+                        color: 'var(--epods--color-text-inverted)',
                       })}`}
                     >
-                      Last action:
-                    </H4>
-                    {lastAction?.phase && (
-                      <Badge
-                        id="last-activity-phase-header-badge"
-                        backgroundColor={getPhaseDetails(lastAction.phase)?.backgroundColor}
-                        className={`last-activity-phase-header-badge mr-m my-auto ${css({
-                          minWidth: 'max-content !important',
-                          color: 'var(--epods--color-text-inverted)',
-                        })}`}
-                      >
-                        {lastAction?.phase}
-                      </Badge>
-                    )}
-                    <div className="m-auto">
-                      <span>{lastAction?.processName}</span>
-                      <span className="ml-s">{lastEventDate}</span>
-                    </div>
-                  </TopRight>
-                </>
+                      {lastAction?.phase}
+                    </Badge>
+                  )}
+                  <div className="m-auto">
+                    <span>{lastAction?.processName}</span>
+                    <span className="ml-s">{lastEventDate}</span>
+                  </div>
+                </TopRight>
               )}
-              {expandedMainPanel && (
+              {expandedMainPanel && !noPreviousActions && (
                 <HistoryHeaderActions
                   onSortOrder={onSortOrder}
                   sortOrderDirection={sortOrderDirection}
@@ -467,21 +493,6 @@ export const View = memo((props: HistoryProps) => {
                   ))}
               </>
             ))}
-          {!isLoading && noPreviousActions && (
-            <div className="d-flex m-m">
-              <H4
-                id="history-header"
-                className={`history-header mr-m ${css({
-                  marginBottom: 'auto !important',
-                  fontWeight: '600 !important',
-                  color: 'var(--epods--history-header-color-text) !important',
-                })}`}
-              >
-                <span className="mr-s">{historyTitle}</span>
-              </H4>
-              <Badge className="history-badge">0</Badge>
-            </div>
-          )}
         </Panel>
       </HistoryContainer>
     </div>
