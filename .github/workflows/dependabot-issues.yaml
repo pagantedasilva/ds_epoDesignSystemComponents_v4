@@ -1,0 +1,126 @@
+name: Dependabot Issues
+
+on:
+  schedule:
+    - cron: '0 2 1 * *' # Every 1 day of the month at 2AM
+  workflow_dispatch:
+
+permissions:
+  issues: write
+
+jobs:
+  get-alerts:
+    runs-on: design-system-default
+    name: Get available alerts
+    outputs:
+      has_alerts: ${{ steps.check_alerts.outputs.has_alerts }}
+    steps:
+      - name: Setup Github CLI
+        run: |
+          gh auth login --hostname git.epo.org --with-token <<< "${{ secrets.DEPENDABOT_ISSUES }}"
+          gh auth status --hostname git.epo.org
+
+      - name: Collect open Dependabot alerts
+        run: |
+          gh api "/repos/design-system/ds_epoDesignSystemComponents_v4/dependabot/alerts?state=open" | jq 'map({security_advisory: {cve_id: .security_advisory.cve_id, summary: .security_advisory.summary}, security_vulnerability,html_url})' > alerts.json
+
+      - name: Check if alerts exist
+        id: check_alerts
+        run: |
+          if [ "$(jq 'length' alerts.json)" -gt 0 ]; then
+            echo "has_alerts=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "has_alerts=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Upload alerts JSON as artifact
+        uses: actions/upload-artifact@v3
+        with:
+          name: dependabot-alerts
+          path: alerts.json
+          retention-days: 1
+
+  create-task:
+    needs: get-alerts
+    if: needs.get-alerts.outputs.has_alerts == 'true'
+    name: Create Github issue with found alerts
+    runs-on: design-system-default
+    env:
+      GH_TOKEN: ${{ secrets.DEPENDABOT_ISSUES }}
+      GH_HOST: git.epo.org
+      GH_REPO: design-system/DS-management
+      ASSIGNEE: savchenkod-external
+    steps:
+      - name: Setup Github CLI
+        run: |
+          gh auth login --hostname git.epo.org --with-token <<< "${{ env.GH_TOKEN }}"
+          gh auth status --hostname git.epo.org
+
+      - name: Download alerts JSON artifact
+        uses: actions/download-artifact@v3
+        with:
+          name: dependabot-alerts
+
+      - name: Generate issue body
+        run: |
+          cat > issue_body.md << 'BODY_EOF'
+          ## Overview
+          This task has been created automatically to capture all of the available Dependabot alerts in the repository.
+
+          ## Found Issues
+          | Severity | Package | CVE ID | Summary | Link |
+          | -------- | ------- | ------ | ------- | ---- |
+          BODY_EOF
+
+          # Table rows sorted from highest to lowest severity
+          jq -r '
+            map(. + {
+              severity_order: (
+                if .security_vulnerability.severity == "critical" then 0
+                elif .security_vulnerability.severity == "high" then 1
+                elif .security_vulnerability.severity == "medium" then 2
+                elif .security_vulnerability.severity == "low" then 3
+                else 4 end
+              )
+            })
+            | sort_by(.severity_order)
+            | .[]
+            | "| \(.security_vulnerability.severity | ascii_upcase) | `\(.security_vulnerability.package.name)` | \(.security_advisory.cve_id // "N/A") | \(.security_advisory.summary // "No summary available") | [View Alert](\(.html_url)) |"
+          ' alerts.json >> issue_body.md
+
+          cat >> issue_body.md << 'BODY_EOF'
+
+          ## Actions
+          - [ ] Review findings and identify patches or updates needed.
+          - [ ] Open PR to resolve vulnerabilities.
+          - [ ] Verify there are no breaking changes associated with upgrading packages.
+          BODY_EOF
+
+          {
+            echo "ISSUE_BODY<<BODY_EOF"
+            cat issue_body.md
+            echo "BODY_EOF"
+          } >> $GITHUB_ENV
+
+      - name: Create or update Github issue
+        run: |
+          # Search for existing issue
+          ISSUE_NUMBER=$(gh issue list \
+            --state=open \
+            --search "Dependabot alert summary in:title" \
+            --json number \
+            --jq '.[0].number')
+
+          if [ -z "$ISSUE_NUMBER" ] || [ "$ISSUE_NUMBER" == "null" ]; then
+            echo "Creating new issue for Dependabot alert summary"
+            gh issue create \
+              --title "Dependabot alert summary" \
+              --body "$ISSUE_BODY" \
+              --assignee "${{ env.ASSIGNEE }}" \
+              --label "EPOSKOPIUM" \
+              --label "security"  \
+              --label "Tech debt"
+          else
+            echo "Updating existing issue #$ISSUE_NUMBER"
+            gh issue edit "$ISSUE_NUMBER" --body "$ISSUE_BODY"
+          fi
