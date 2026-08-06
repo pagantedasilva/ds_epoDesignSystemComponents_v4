@@ -1,5 +1,9 @@
 # CarouselHero
 
+> [!WARNING]
+
+**Peer dependency**: install `motion` (`pnpm add motion@^12`) in your app for this component to work correctly. Supported version range: `^11 || ^12`.
+
 ## Design
 
 For the UX design behind the `CarouselHero` component, please refer to the appropriate Figma file.
@@ -165,11 +169,6 @@ The component is accessible, following the WAI-ARIA design pattern.
 (see [WAI-ARIA Authoring Practices](https://www.w3.org/WAI/ARIA/apg/patterns/carousel/))
 
 Tab focus order: Nav buttons -> CarouselHeroBase card button -> CarouselHeroNavigator active tab -> Autoplay button
-
-## Dependencies
-
-- `@epo/epods-react-components`: Styletron/BaseUI and theming
-- `motion`: Animation library for cards `cross-fade` effect
 
 ## Notes
 

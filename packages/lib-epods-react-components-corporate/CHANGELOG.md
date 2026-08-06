@@ -6,13 +6,31 @@ Enforced usage of version-specific aliases for `@epo/epods-react-components-corp
 All consumers `@epo/epods-react-components-corporate` starting from version 4 must install the package using an alias that targets the appropriate major version:
 
 ```
-  npm install @epo/epods-react-components-corporate@npm:@epo/epods-react-components-corporate-v4@^4.2.0
+  npm install @epo/epods-react-components-corporate@npm:@epo/epods-react-components-corporate-v4@^4.3.0
 ```
 
 Please update your package.json accordingly.
 
 > ⚠️ **IMPORTANT!**
 > Omitting the alias may result in incorrect version resolution or package unavailability due to GAR cleanup routines.
+
+## 4.3.0 (2026-08-04)
+
+### Feat
+
+- **Tabs**: introduced a new component that allows quick navigation between a small number of equally important views ([README](../packages/lib-epods-react-components-corporate/src/Components/Tabs/README.md))
+- **TextArea**: introduced a new component that captures multiline user text input ([README](https://git.epo.org/design-system/ds_epoDesignSystemComponents_v4/blob/develop/packages/lib-epods-react-components-corporate/src/Components/Textarea/README.md))
+- **EventSummary**: introduced a new pattern that shows an overview of the most crucial event information ([#688](https://git.epo.org/design-system/ds_epoDesignSystemComponents_v4/pull/688))
+- **Breadcrumbs**: enabled a custom navigation handler via `onNavigate` prop ([#781](https://git.epo.org/design-system/ds_epoDesignSystemComponents_v4/pull/781))
+
+### Bug fixes
+
+- **Filter**: fixed a circular dependency ([#698](https://git.epo.org/design-system/ds_epoDesignSystemComponents_v4/pull/698))
+- **Carousel**: fixed the styles ([#700](https://git.epo.org/design-system/ds_epoDesignSystemComponents_v4/pull/700))
+- **Checkbox**: fixed an issue where a label positioned to the left of a checkbox had incorrect padding ([#709](https://git.epo.org/design-system/ds_epoDesignSystemComponents_v4/pull/709))
+- **Typography**: updated the viewport breakpoint from L to XL for changing the `font-size` and `line-height` CSS variables of `h1`–`h4` to align with Figma ([#784](https://git.epo.org/design-system/ds_epoDesignSystemComponents_v4/pull/784))
+
+---
 
 ## 4.3.0-rc.0 (2026-05-28)
 

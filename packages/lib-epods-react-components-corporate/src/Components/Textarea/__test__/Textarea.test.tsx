@@ -15,12 +15,31 @@ describe('Textarea component', () => {
   );
 
   afterEach(cleanup);
+
   expect.extend(toHaveNoViolations);
 
   test('has no a11y errors', async () => {
     const { container } = render(<TextareaWithThemeDefault />);
     const results = await axe(container);
     expect(results).toHaveNoViolations();
+  });
+
+  test('renders a textarea with the given placeholder and id', () => {
+    const { container } = render(<TextareaWithThemeDefault />);
+
+    const textarea = container.querySelector('textarea');
+    expect(textarea).toBeInTheDocument();
+    expect(textarea).toHaveAttribute('placeholder', 'Placeholder');
+    expect(textarea).toHaveAttribute('id', 'textarea');
+  });
+
+  test('is rendered in required mode', () => {
+    const TextareaWithTheme = wrappedWithTheme(
+      <Textarea required placeholder="Placeholder" id="textarea-required" data-testid="epo-textarea-required" />
+    );
+    const { container } = render(<TextareaWithTheme />);
+
+    expect(container.querySelector('textarea')).toHaveAttribute('required');
   });
 
   test('is rendered in disabled mode', () => {

@@ -22,9 +22,9 @@ export const Shapes = () => {
       <br />
       <br />
 
-      <Button className="mr-m mb-m" iconBefore="search" />
-      <Button shape="circular" className="mr-m mb-m" iconBefore="search" />
-      <Button shape="rounded" className="mr-m mb-m" iconBefore="search" />
+      <Button className="mr-m mb-m" iconBefore="search" onlyIcon />
+      <Button shape="circular" className="mr-m mb-m" iconBefore="search" onlyIcon />
+      <Button shape="rounded" className="mr-m mb-m" iconBefore="search" onlyIcon />
     </>
   );
 };

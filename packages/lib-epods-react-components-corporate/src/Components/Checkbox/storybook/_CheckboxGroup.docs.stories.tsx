@@ -26,7 +26,7 @@ export const CheckboxGroup = () => {
     <div>
       <h6 className="display-h6 m-0">Vertical</h6>
       <FormControl label="Label" caption="Helper message">
-        <div>
+        <div className="d-flex gap-m2 w-100">
           <Checkbox checked={checkboxes.first} onChange={handleCheckboxChange('first')}>
             Checkbox Item
           </Checkbox>
@@ -46,11 +46,7 @@ export const CheckboxGroup = () => {
       </FormControl>
       <h6 className="display-h6 m-0">Horizontal</h6>
       <FormControl label="Label" caption="Helper message">
-        <div
-          className={css({
-            display: 'flex',
-          })}
-        >
+        <div className="d-flex gap-m2">
           <Checkbox checked={checkboxes.first} onChange={handleCheckboxChange('first')}>
             Checkbox Item
           </Checkbox>

@@ -20,14 +20,16 @@ Please update your package.json accordingly.
 - **Tooltip**: added an `accessibilityRelation` prop to control the ARIA relationship between the trigger and the tooltip. Use `"description"` (default) for `aria-describedby` or `"label"` for `aria-labelledby` when the tooltip serves as the accessible name, e.g. in icon-only buttons ([#673](https://git.epo.org/design-system/ds_epoDesignSystemComponents_v4/pull/673))
 
 - **Typography** ([README](https://git.epo.org/design-system/ds_epoDesignSystemComponents_v4/blob/develop/packages/lib-epods-react-components/src/Components/Typography/README.md), [#661](https://git.epo.org/design-system/ds_epoDesignSystemComponents_v4/pull/661)):
+
   - refactored the typography components, added missed `C4` for large label caption
   - introduced `EllipsisTooltip`, a low-level render-prop wrapper for truncation detection and tooltip orchestration
   - deprecated `SPAN` and `TParagraph`
 
 - **HeaderNeutral** ([#708](https://git.epo.org/design-system/ds_epoDesignSystemComponents_v4/pull/708)):
-   - made a product logo focusable
-   - enabled tooltips for the extra utility buttons
-   - reworked the collapsed utilities dropdown to use the accessible menu-button pattern (`FloatingDropdownMenu`), providing it with the full keyboard support: arrow keys and `Home`/`End` to move between items, typeahead, `Enter`/`Space` to activate, and `Escape` to close and return focus to the trigger
+
+  - made a product logo focusable
+  - enabled tooltips for the extra utility buttons
+  - reworked the collapsed utilities dropdown to use the accessible menu-button pattern (`FloatingDropdownMenu`), providing it with the full keyboard support: arrow keys and `Home`/`End` to move between items, typeahead, `Enter`/`Space` to activate, and `Escape` to close and return focus to the trigger
 
 - **DropdownButton** ([#728](https://git.epo.org/design-system/ds_epoDesignSystemComponents_v4/pull/728)):
   - added an `onClose()` callback to `onItemSelect` that is invoked after an item is selected
@@ -40,12 +42,14 @@ Please update your package.json accordingly.
 ### Bug fixes
 
 - **ButtonGroup** ([#728](https://git.epo.org/design-system/ds_epoDesignSystemComponents_v4/pull/728)):
+
   - fixed a crash that occurred when `children` contained fewer than two items
   - adjusted styling so a single child is rendered correctly
   - fixed a `ToolbarButton` so the `onClick` prop is applied correctly
   - fixed keyboard navigation in button group items when pressing the `Space` or `Enter` keys
- 
+
 - **Feedback** ([#697](https://git.epo.org/design-system/ds_epoDesignSystemComponents_v4/pull/697)):
+
   - deprecated a `kind` prop, use `theme` instead
   - fixed a **Close** button height to fixed `24px`
   - fixed a truncated focus ring in link and information icon
@@ -58,11 +62,11 @@ Please update your package.json accordingly.
 
 ### Documentation
 
--  **ButtonGroup** patterns (Storybook): introduced a new **FilterButton** pattern with the following variants:
-   - `Basics/ButtonGroup/Patterns/FilterButton/Single-Select`
-   - `Basics/ButtonGroup/Patterns/FilterButton/Single-Value Input`
-   - `Basics/ButtonGroup/Patterns/FilterButton/Multi-Select`
-   - `Basics/ButtonGroup/Patterns/FilterButton/Multi-Select with Search`
+- **ButtonGroup** patterns (Storybook): introduced a new **FilterButton** pattern with the following variants:
+  - `Basics/ButtonGroup/Patterns/FilterButton/Single-Select`
+  - `Basics/ButtonGroup/Patterns/FilterButton/Single-Value Input`
+  - `Basics/ButtonGroup/Patterns/FilterButton/Multi-Select`
+  - `Basics/ButtonGroup/Patterns/FilterButton/Multi-Select with Search`
 
 ---
 

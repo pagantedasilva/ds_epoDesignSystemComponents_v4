@@ -2,10 +2,12 @@
 [epo-theme='corporate'] [data-epo='epo-tabs-#{$version}'],
 :root [epo-theme='corporate'] ::part(epo-tabs-#{$version}) {
   /* Colors */
-  --epods--tab-color-default: var(--epods--color-text-tab);
-  --epods--tab-color-active: var(--epods--color-text-primary-action);
-  --epods--tab-color-disabled: var(--epods--color-text-tab-disabled);
-  --epods--tab-color-hover: var(--epods--color-text-tab-hover);
+  --epods--tab-color-default: var(--epods--color-text-secondary);
+  --epods--tab-color-active: var(--epods--color-link-text-active);
+  --epods--tab-color-disabled: var(--epods--color-text-disabled);
+  --epods--tab-color-hover: var(--epods--color-text-primary);
+
+  --epods--tab-font-weight: var(--epods--text-semibold-font-weight);
 
   /* Highlight bar */
   --epods--tab-selected-clue-height: 2px;
@@ -29,7 +31,7 @@
   --epods--tabs-compact-font-size: var(--epods--font-size-c6);
   --epods--tabs-compact-line-height: var(--epods--line-height-c6);
 
-  --epods--tabs-default-font-size: var(--epods--font-size-h5);
+  --epods--tabs-default-font-size: var(--epods--font-size-h6);
   --epods--tabs-default-line-height: var(--epods--line-height-h5);
 
   --epods--tabs-large-font-size: var(--epods--font-size-h4);

@@ -1,7 +1,6 @@
-import React from 'react';
-import { SyntheticEvent } from 'react';
+import React, { SyntheticEvent } from 'react';
 import { Checkbox as BaseCheckbox } from '../../Checkbox';
-import { checkboxOverrides } from '../overrides';
+import { checkboxOverrides } from '../helpers/checkboxOverrides';
 import { mergeOverrides } from 'baseui';
 
 export const Checkbox = ({ children, onChange, customOverrides, overrides: propsOverrides, ...props }) => {

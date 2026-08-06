@@ -1,3 +1,5 @@
+const sampleLink = 'javascript:void(0)';
+
 export const argTypes = {
   collapse: {
     table: { category: 'Options' },
@@ -9,6 +11,18 @@ export const argTypes = {
     defaultValue: 2,
     control: { type: 'number' },
   },
+  onNavigate: {
+    table: {
+      category: 'Control',
+      type: {
+        summary: '(item: IItems) => void',
+      },
+    },
+    description:
+      'Custom navigation handler. <br /> When provided, this function is called instead of the default browser navigation when a breadcrumb is clicked. Receives the item object. Use it to handle custom navigation (e.g., React Router, Next.js router).',
+    defaultValue: undefined,
+    control: { type: 'function' },
+  },
   items: {
     table: {
       category: 'Content',
@@ -17,7 +31,6 @@ export const argTypes = {
                     home?: boolean;
                     icon?: string;
                     label?: string;
-                    ellipsis?: boolean;
                     href?: string;
                     navLink?: any;
                 }[]`,
@@ -25,28 +38,28 @@ export const argTypes = {
     },
     defaultValue: [
       {
-        href: 'javascript:void(0)',
+        href: sampleLink,
         label: 'Home',
         home: true,
       },
       {
-        href: 'javascript:void(0)',
+        href: sampleLink,
         label: 'Services',
       },
       {
-        href: 'javascript:void(0)',
+        href: sampleLink,
         label: 'Technologies',
       },
       {
-        href: 'javascript:void(0)',
+        href: sampleLink,
         label: 'Prices',
       },
       {
-        href: 'javascript:void(0)',
+        href: sampleLink,
         label: 'This is a very long text that should be truncated because it is longer than 150px',
       },
       {
-        href: 'javascript:void(0)',
+        href: sampleLink,
         label: 'Offers',
       },
       {

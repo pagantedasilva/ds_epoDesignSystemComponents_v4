@@ -11,7 +11,7 @@ export const argTypes = {
     defaultValue: false,
   },
   reverse: {
-    description: 'Toggles the position of the tabs and content',
+    description: 'Toggles the position of the tab bar and the tab panel (e.g. panel above bar)',
     table: {
       category: 'Theme and layout',
       type: { summary: 'Boolean' },
@@ -21,21 +21,13 @@ export const argTypes = {
     },
     defaultValue: false,
   },
-  headerColor: {
-    description: 'Sets a background for the tabs',
-    table: {
-      category: 'Theme and layout',
-      type: { summary: 'String' },
-    },
-    control: {
-      type: 'color',
-    },
-  },
   fill: {
-    description: 'If true, the tabs will use the available width',
+    description:
+      "Controls how tabs are sized: 'intrinsic' uses each tab's natural width, 'fixed' distributes available width equally across all tabs",
     table: {
       category: 'Theme and layout',
-      type: { summary: 'String' },
+      type: { summary: "'fixed' | 'intrinsic'" },
+      defaultValue: { summary: 'intrinsic' },
     },
     control: {
       type: 'radio',
@@ -46,8 +38,10 @@ export const argTypes = {
   orientation: {
     description: 'The orientation of the tab component',
     table: {
+      disable: true,
       category: 'Theme and layout',
-      type: { summary: 'String' },
+      type: { summary: "'horizontal' | 'vertical'" },
+      defaultValue: { summary: 'horizontal' },
     },
     control: {
       type: 'radio',
@@ -56,11 +50,12 @@ export const argTypes = {
     defaultValue: 'horizontal',
   },
   arrows: {
-    description: 'Shows arrows to move through the tabs',
+    description: 'Shows left/right scroll arrows when tabs overflow the container. Enabled by default.',
     table: {
       disable: true,
       category: 'Theme and layout',
       type: { summary: 'Boolean' },
+      defaultValue: { summary: true },
     },
     control: {
       type: 'boolean',
@@ -68,7 +63,7 @@ export const argTypes = {
     defaultValue: true,
   },
   fitTabs: {
-    description: 'TBD',
+    description: 'Stretches each tab to fill the available tab-bar width evenly',
     table: {
       category: 'Theme and layout',
       type: { summary: 'Boolean' },
@@ -78,7 +73,7 @@ export const argTypes = {
     },
   },
   noUnderline: {
-    description: 'Hides underline decorator',
+    description: 'Hides the active-tab underline indicator',
     table: {
       category: 'Theme and layout',
       type: { summary: 'Boolean' },
@@ -90,10 +85,9 @@ export const argTypes = {
   size: {
     description: 'Defines the size of the component based on a list of presets',
     table: {
-      category: 'Theme and Layout',
-      type: {
-        summary: "'mini', 'compact', 'large', 'default'",
-      },
+      category: 'Theme and layout',
+      type: { summary: "'mini' | 'compact' | 'default' | 'large'" },
+      defaultValue: { summary: 'default' },
     },
     control: {
       type: 'select',
@@ -102,7 +96,7 @@ export const argTypes = {
     defaultValue: 'default',
   },
   children: {
-    description: 'List of Tab components',
+    description: 'List of `Tab` (or `ChipTab`) components',
     table: {
       disable: true,
       type: { summary: 'ReactNode' },
@@ -112,17 +106,17 @@ export const argTypes = {
     },
   },
   items: {
-    description: 'List of Tab components defined via JSON',
+    description: 'Alternative to `children`, defines tabs via a JSON array of `TItem` objects',
     table: {
       disable: true,
-      type: { summary: 'Array' },
+      type: { summary: 'TItem[]' },
     },
     control: {
       type: 'object',
     },
   },
   activeKey: {
-    description: 'Sets the selected tab',
+    description: 'Controlled: sets the currently selected tab key',
     table: {
       category: 'Control',
       type: { summary: 'String | Number' },
@@ -132,56 +126,52 @@ export const argTypes = {
     },
   },
   initTab: {
-    description: 'Sets the default selected tab',
+    description: 'Uncontrolled: sets the initially selected tab by index (zero-based)',
     table: {
       category: 'Control',
-      type: { summary: 'String | Number' },
+      type: { summary: 'Number' },
+      defaultValue: { summary: 0 },
     },
     control: {
-      type: 'text',
+      type: 'number',
     },
   },
   activateOnFocus: {
-    description: 'Activate tabs when they receive focus',
+    description: 'If true, a tab becomes selected as soon as it receives keyboard focus (automatic activation)',
     table: {
       category: 'Control',
       type: { summary: 'Boolean' },
+      defaultValue: { summary: false },
     },
     control: {
       type: 'boolean',
     },
   },
   onChange: {
-    description: 'Calls an onChange event',
+    description: 'Callback fired when the active tab changes, receives `{ activeKey: React.Key }`',
     table: {
       category: 'Events',
-      type: { summary: 'Function' },
+      type: { summary: '({ activeKey: React.Key }) => void' },
     },
-    control: {
-      type: 'function',
+    action: 'onChange',
+  },
+  onTabChange: {
+    description: 'Callback fired when the active tab changes, receives `{ activeKey: React.Key }`',
+    table: {
+      category: 'Events',
+      type: { summary: '({ activeKey: React.Key }) => void' },
     },
+    action: 'onTabChange',
   },
   renderAll: {
-    description: 'Renders all tab content for SEO purposes regardless of tab active state',
+    description: 'Renders all tab panel contents in the DOM at once, regardless of which tab is active.',
     table: {
       disable: true,
       type: { summary: 'Boolean' },
+      defaultValue: { summary: false },
     },
     control: {
       type: 'boolean',
     },
   },
-  // -----------------------------------
-  id: { table: { disable: true } },
-  story: { table: { disable: true } },
-  key: { table: { disable: true } },
-  ref: { table: { disable: true } },
-  className: { table: { disable: true } },
-  'root-ref': { table: { disable: true } },
-  'root-role': { table: { disable: true } },
-  'root-tabindex': { table: { disable: true } },
-  'root-props': { table: { disable: true } },
-  name: { table: { disable: true } },
-  tabIndex: { table: { disable: true } },
-  'input-props': { table: { disable: true } },
 };

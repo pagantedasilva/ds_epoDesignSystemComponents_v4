@@ -117,7 +117,7 @@
 
   /* Signals error */
   --epods--color-signal-error-bg: #574040;
-  --epods--color-signal-error-border: #c1361a;
+  --epods--color-signal-error-border: var(--epods--color-corporate-red-47);
   --epods--color-signal-error-text: var(--epods--color-red-100);
   --epods--color-signal-error-icon: var(--epods--color-red-300);
 

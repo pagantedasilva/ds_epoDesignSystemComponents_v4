@@ -5,7 +5,7 @@ import { useStyletron } from 'styletron-react';
 import { checkboxItemStyles, subItemLabelWrapperStyles } from '../styles';
 import { CheckboxItem, MultiLevelFilterProps } from '../types';
 import { Checkbox } from './Checkbox';
-import { checkboxOverrides } from '../overrides';
+import { checkboxOverrides } from '../helpers/checkboxOverrides';
 
 export const SubItemLabel = ({
   item,

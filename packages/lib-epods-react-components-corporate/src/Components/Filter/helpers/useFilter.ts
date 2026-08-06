@@ -1,10 +1,10 @@
-import React from 'react';
+import { useState, useCallback, useMemo } from 'react';
 import { CheckboxItem } from '../types';
 
 export const useFilter = (initialItems: CheckboxItem[]) => {
-  const [items, setItems] = React.useState(initialItems);
+  const [items, setItems] = useState(initialItems);
 
-  const toggleItem = React.useCallback((itemId: string | number, type: 'multi-level' | 'radio' = 'multi-level') => {
+  const toggleItem = useCallback((itemId: string | number, type: 'multi-level' | 'radio' = 'multi-level') => {
     setItems((current) =>
       updateItemById(
         current,
@@ -18,23 +18,23 @@ export const useFilter = (initialItems: CheckboxItem[]) => {
     );
   }, []);
 
-  const selectAll = React.useCallback(() => {
+  const selectAll = useCallback(() => {
     setItems((current) => setAllItemsChecked(current, true));
   }, []);
 
-  const toggleSubItems = React.useCallback((id: string | number) => {
+  const toggleSubItems = useCallback((id: string | number) => {
     setItems((current) => toggleAllSubItems(current, id));
   }, []);
 
-  const resetFilter = React.useCallback(() => {
+  const resetFilter = useCallback(() => {
     setItems((current) => setAllItemsChecked(current, false));
   }, []);
 
-  const selectedItems = React.useMemo(() => getSelectedItems(items), [items]);
+  const selectedItems = useMemo(() => getSelectedItems(items), [items]);
 
-  const isAllSelected = React.useMemo(() => areAllItemsSelected(items), [items]);
+  const isAllSelected = useMemo(() => areAllItemsSelected(items), [items]);
 
-  const hasSelections = React.useMemo(() => selectedItems.length > 0, [selectedItems]);
+  const hasSelections = useMemo(() => selectedItems.length > 0, [selectedItems]);
 
   return {
     items,

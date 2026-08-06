@@ -3,7 +3,7 @@ import { useStyletron } from 'styletron-react';
 import { checkboxItemStyles, radioItemStyles } from '../styles';
 import { Radio } from '../../Radio';
 import { Checkbox } from './Checkbox';
-import { checkboxOverrides } from '../overrides';
+import { checkboxOverrides } from '../helpers/checkboxOverrides';
 
 export const ItemLabel = ({
   item,

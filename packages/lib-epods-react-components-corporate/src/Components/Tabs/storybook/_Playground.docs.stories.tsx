@@ -9,27 +9,16 @@ import { argTypes } from './config/argTypes';
 export default {
   title: 'Navigation/Tabs',
   component: Tabs,
-  argTypes: {
-    ...argTypes,
-    numberOfTabs: {
-      control: {
-        type: 'number',
-        min: 1,
-      },
-      defaultValue: 5,
-    },
-  },
-  args: {
-    story: 'prod',
-  },
+  argTypes,
 };
 
 export const PlaygroundLite = (args: TabsProps & { numberOfTabs: number }) => {
   const { numberOfTabs = 5, ...rest } = args;
 
-  const tabItems = Array.from({ length: numberOfTabs }, (_, index) => (
+  const tabItems = Array.from({ length: 10 }, (_, index) => (
     <Tab
       key={index}
+      {...(index === 1 && { disabled: true })}
       title={
         index < 6 ? (
           `Tab Item ${index + 1}`
@@ -41,12 +30,12 @@ export const PlaygroundLite = (args: TabsProps & { numberOfTabs: number }) => {
         )
       }
     >
-      <Paragraph size={args.size}>{`Content ${index + 1}`}</Paragraph>
+      <Paragraph>{`Content ${index + 1}`}</Paragraph>
     </Tab>
   ));
 
   return (
-    <div className="p-m">
+    <div className="p-l">
       <Tabs {...rest}>{tabItems}</Tabs>
     </div>
   );

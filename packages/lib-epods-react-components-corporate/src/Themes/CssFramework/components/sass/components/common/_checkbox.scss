@@ -13,8 +13,8 @@
 [epo-theme='corporate'] ::part(p-datatable-#{$version}),
 [epo-theme='corporate'] ::part(p-treetable-#{$version}) {
   --epods--checkbox-tickIconDisabled: var(--epods--color-corporate-cool-grey-73);
-  --epods--checkbox-tickIconError: var(--epods--color-corporate-red);
-  --epods--checkbox-tickIconErrorDisabled: var(--epods--color-corporate-red);
+  --epods--checkbox-tickIconError: var(--epods--color-signal-error-border);
+  --epods--checkbox-tickIconErrorDisabled: var(--epods--color-signal-error-border);
   --epods--checkbox-tickFill: var(--epods--color-bg-inactive-boxes);
   --epods--toggle-tickFill: var(--epods--color-corporate-cool-grey-47);
   --epods--checkbox-tickFillHover: var(--epods--color-bg-inactive-boxes-hover);
@@ -40,7 +40,7 @@
   --epods--checkbox-tickBorderDisabled: var(--epods--color-border-disabled);
   --epods--checkbox-tickBorderErrorWidth: 1px;
   --epods--checkbox-tickBorderErrorWidthUnchecked: 2px;
-  --epods--checkbox-tickBorderError: var(--epods--color-corporate-red);
+  --epods--checkbox-tickBorderError: var(--epods--color-signal-error-border);
   --epods--checkbox-tickBorderErrorHover: var(--epods--color-corporate-error-text);
   --epods--checkbox-tickMarkFill: var(--epods--color-text-inverted);
   --epods--checkbox-tickMarkFillError: var(--epods--color-corporate-error);
@@ -59,7 +59,6 @@
   /* Shapes */
   --epods--checkbox-label-color: var(--epods--color-text-primary);
   --epods--checkbox-label-horizontal-padding: var(--epods--space-inset-m2);
-  --epods--checkbox-label-margin-right: var(--epods--checkbox-label-horizontal-padding);
   --epods--checkbox-caption-size: var(--epods--font-size-base-c6);
   --epods--checkbox-caption-height: var(--epods--line-height-c6);
   --epods--checkbox-caption-color: var(--epods--color-text-disabled);
@@ -117,6 +116,7 @@
   /** */
   --epods--checkbox-label-color: var(--epods--color-text-primary);
   --epods--checkbox-label-padding-left: var(--epods--space-inset-xs2);
+  --epods--checkbox-label-padding-right: var(--epods--space-inset-xs2);
   --epods--checkbox-caption-margin: 5px;
 
   @media screen and (min-width: $epo-laptop-small-xl) {

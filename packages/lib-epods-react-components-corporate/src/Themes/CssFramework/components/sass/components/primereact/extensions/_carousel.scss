@@ -1,21 +1,20 @@
 @import '../../../../../abstracts/iconography/variables';
 @import '../../../../../abstracts/breakpoints';
 
-:root [data-epo='epo-carousel-#{$version}'] {
+:root [data-epo='epo-carousel-#{$version}'],
+[epo-theme='corporate'] [data-epo='epo-carousel-#{$version}'] {
   --epods--carousel-dot-color-bg: var(--epods--color-corporate-cool-grey-15);
   --epods--carousel-dot-color-bg-inverted: var(--epods--color-corporate-cool-grey-87);
   --epods--carousel-dot-color-bg-inverted-active: var(--epods--color-corporate-cool-grey-97);
   --epods--color-bg-inverted: var(--epods--color-corporate-cool-grey-97);
   --epods--color-bg-inverted-hover: var(--epods--color-corporate-neutral-white);
-
   --epods--carousel-indicators-height: 8px;
   --epods--carousel-indicators-size: 16px;
   --epods--carousel-space-inset-xxs-custom: 6px;
 }
 
 :root [data-epo='epo-carousel-#{$version}'],
-[epo-theme='corporate'] [data-epo='epo-carousel-#{$version}'],
-[epo-theme='corporate'] ::part(epo-carousel-#{$version}) {
+[epo-theme='corporate'] [data-epo='epo-carousel-#{$version}'] {
   .carousel {
     padding: var(--epods--space-inset-m1) var(--epods--space-inset-m1) 0 var(--epods--space-inset-m1);
 
@@ -159,12 +158,12 @@
     flex-direction: row;
   }
 
-  .p-carousel-tabs-content {
+  .p-carousel-items-content {
     overflow: hidden;
     width: 100%;
   }
 
-  .p-carousel-tabs-container {
+  .p-carousel-items-container {
     display: flex;
     flex-direction: row;
   }
@@ -191,17 +190,17 @@
     flex-direction: column;
   }
 
-  .p-carousel-vertical .p-carousel-tabs-container {
+  .p-carousel-vertical .p-carousel-items-container {
     flex-direction: column;
     height: 100%;
   }
 
   /* Keyboard Support */
-  .p-items-hidden .p-carousel-tab {
+  .p-items-hidden .p-carousel-item {
     visibility: hidden;
   }
 
-  .p-items-hidden .p-carousel-tab.p-carousel-tab-active {
+  .p-items-hidden .p-carousel-item.p-carousel-item-active {
     visibility: visible;
   }
   /* END CSS FROM PRIMEREACT */

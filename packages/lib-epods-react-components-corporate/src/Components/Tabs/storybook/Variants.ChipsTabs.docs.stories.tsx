@@ -29,10 +29,10 @@ export const TabsChips = ({ numberOfTabs = 10, ...rest }: TabsProps & { numberOf
     return index < 6 ? (
       `Tab Item ${tabIndex}`
     ) : (
-      <>
+      <div className="d-flex align-items-center">
         <MIcon icon="image_outline" size="x-small" className="mr-xs" />
         {`Tab Item ${tabIndex}`}
-      </>
+      </div>
     );
   };
 

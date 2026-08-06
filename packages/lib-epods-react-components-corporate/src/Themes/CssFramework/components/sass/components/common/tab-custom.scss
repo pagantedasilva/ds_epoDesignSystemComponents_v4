@@ -13,7 +13,7 @@
 
 //TODO: refactor the styles with css-in-jss using ThemeProvider vars
 [data-baseweb='tab-list'] {
-  button[data-baseweb='tab'] {
+  button[data-baseweb='tab']:not([data-epo='epo-corporate-tab']) {
     flex-shrink: 0;
     background-color: var(--epods--color-bg-transparent);
     color: var(--epods--color-text-tab);

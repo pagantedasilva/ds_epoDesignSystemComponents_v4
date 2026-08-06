@@ -38,19 +38,6 @@ export const argTypes = {
     defaultValue: false,
     control: { type: 'boolean' },
   },
-  resizable: {
-    description: 'Allows resize the component',
-    table: {
-      category: 'Theme and layout',
-      type: {
-        summary: 'Boolean',
-      },
-      defaultValue: {
-        summary: true,
-      },
-    },
-    defaultValue: true,
-  },
   autoFocus: {
     description: 'Sets focus when the component is rendered',
     table: {

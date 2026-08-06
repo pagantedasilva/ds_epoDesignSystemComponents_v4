@@ -1,5 +1,5 @@
 import { MenuOverrides } from 'baseui/menu/types';
-import React, { SyntheticEvent } from 'react';
+import React from 'react';
 import { ItemLabel } from './components/ItemLabel';
 import { SubItemLabel } from './components/SubItemLabel';
 import { listItemStyle, listUlStyle, popoverBodyStyle, popoverInnerStyle } from './styles';
@@ -13,31 +13,6 @@ export const popoverOverrides = {
     style: popoverInnerStyle,
   },
 };
-
-export const checkboxOverrides = (handleCheckbox?: (e: React.KeyboardEvent | SyntheticEvent) => void) => ({
-  Root: {
-    style: {
-      paddingBottom: '0 !important',
-      paddingTop: '0 !important',
-    },
-    props: {
-      onKeyDown: (e: React.KeyboardEvent<HTMLInputElement>) => {
-        if (e.key === ' ' || e.key === 'Enter') {
-          e.preventDefault();
-          handleCheckbox?.(e);
-        }
-      },
-    },
-  },
-  Label: {
-    props: {
-      onClick: (e: SyntheticEvent) => {
-        e.preventDefault();
-        handleCheckbox?.(e);
-      },
-    },
-  },
-});
 
 export const listOverrides = ({
   type,

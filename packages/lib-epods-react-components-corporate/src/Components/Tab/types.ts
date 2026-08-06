@@ -1,6 +1,6 @@
 import { EpoType as BaseTabProps } from '@epo/epods-react-components/lib/Components/Tab';
 import { BaseCustomProps } from '@epo/epods-react-components/lib/Utilities/types/SharedProps';
-import { TagProps } from '../Tag';
+import { ChipProps } from '../Chip/types';
 
 export type TabProps = BaseTabProps;
 
@@ -17,7 +17,7 @@ export type TagSizeOptions = 'mini' | 'compact' | 'default' | 'large';
 
 export type ChipTabProps = BaseTabProps &
   BaseCustomProps &
-  Omit<TagProps, 'color' | 'size' | 'theme'> & {
+  Omit<ChipProps, 'color' | 'size' | 'theme'> & {
     /**
      * Reference to the root element.
      */

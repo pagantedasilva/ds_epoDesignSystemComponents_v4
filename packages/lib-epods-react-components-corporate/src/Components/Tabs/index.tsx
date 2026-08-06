@@ -1,61 +1,88 @@
 import { Tabs as BaseTabs } from '@epo/epods-react-components/lib/Components/Tabs';
-import meta from '@epo/epods-react-components/lib/meta-data.json';
-import { getBaseCustomProps } from '@epo/epods-react-components/lib/Utilities/types/SharedProps';
+
 import { mergeOverrides } from 'baseui';
 import React, { ForwardedRef } from 'react';
-import { ChipTab, Tab } from '../Tab';
+import { ChipTab } from '../Tab';
 import { ChipTabProps } from '../Tab/types';
-import { chipsOverrides } from './overrides';
-import { chipsStyles } from './styles';
+import { chipsOverrides, tabsOverrides } from './overrides';
 import { TabsProps } from './types';
+import { useVisibleTabs } from './hooks/useVisibleTab';
+import { Ctab } from './components/Ctab';
+import { withDefaultTabOverrides } from './hooks/helpers/withDefaultTabOverrides';
 
 export const Tabs = React.forwardRef<HTMLDivElement, TabsProps>(
-  ({ children, id, ...rest }, ref: ForwardedRef<HTMLDivElement>) => (
-    <BaseTabs {...rest} id={id} ref={ref}>
-      {children}
-    </BaseTabs>
-  )
+  ({ children, id, overrides: customOverrides, ...rest }, ref: ForwardedRef<HTMLDivElement>) => {
+    const { mergedRef } = useVisibleTabs({ ref });
+
+    const memoizedChildren = React.useMemo(() => withDefaultTabOverrides(children), [children]);
+
+    return (
+      <BaseTabs
+        {...rest}
+        arrows={false}
+        __internal={{ tabsWrapperProps: { ref: mergedRef } }}
+        overrides={mergeOverrides(tabsOverrides(), customOverrides)}
+        id={id}
+      >
+        {memoizedChildren}
+      </BaseTabs>
+    );
+  }
 );
 
-export const ChipTabs = React.forwardRef<HTMLDivElement, TabsProps>((props, ref: ForwardedRef<HTMLDivElement>) => {
-  const { children, id, overrides, ...rest } = props;
-  const chipsArray = React.Children.toArray(children);
+Tabs.displayName = 'Tabs';
 
-  const renderedChips = chipsArray.map((child, index) => {
-    if (React.isValidElement<ChipTabProps>(child) && child.type === ChipTab) {
-      const chipTabProps = child.props;
-      const customProps = {
-        ...getBaseCustomProps(chipTabProps),
-        'data-epo': `epo-tag-${meta.version}`,
-        part: `epo-tag-${meta.version}`,
-        role: 'tab',
-        className: chipTabProps.className ? `tag ${chipTabProps.className}` : 'tag',
-      };
+export const ChipTabs = React.forwardRef<HTMLDivElement, TabsProps>(
+  (
+    { children, id, overrides, activeKey: activeKeyProp, onChange, initTab, ...rest },
+    ref: ForwardedRef<HTMLDivElement>
+  ) => {
+    // Derive a sensible initial key so the first chip is selected on mount.
+    const defaultKey = React.useMemo(() => {
+      if (initTab !== undefined) return initTab;
+      const first = React.Children.toArray(children).find(
+        (c) => React.isValidElement<ChipTabProps>(c) && c.type === ChipTab
+      ) as React.ReactElement | undefined;
+      return first?.key ?? 0;
+    }, [children, initTab]);
 
-      return (
-        <Tab
-          key={index.toString()}
-          title={chipTabProps.title}
-          disabled={rest.disabled}
-          overrides={{
-            Tab: {
-              style: ({ $isActive }) => chipsStyles({ ...chipTabProps, disabled: rest.disabled }, $isActive),
-              props: customProps,
-            },
-          }}
-        >
-          {chipTabProps.children}
-        </Tab>
-      );
-    }
-    return child;
-  });
+    const [internalActiveKey, setInternalActiveKey] = React.useState<React.Key>(defaultKey);
 
-  const finalOverrides = overrides ? mergeOverrides(chipsOverrides(), overrides as any) : chipsOverrides();
+    const isControlled = activeKeyProp !== undefined;
+    const activeKey = isControlled ? activeKeyProp : internalActiveKey;
 
-  return (
-    <BaseTabs {...rest} id={id} ref={ref} overrides={finalOverrides}>
-      {renderedChips}
-    </BaseTabs>
-  );
-});
+    const setActiveKey: React.Dispatch<React.SetStateAction<React.Key>> = React.useCallback(
+      (value) => {
+        const next = typeof value === 'function' ? value(activeKey) : value;
+        if (!isControlled) setInternalActiveKey(next);
+        onChange?.({ activeKey: next });
+      },
+      [activeKey, isControlled, onChange]
+    );
+
+    const baseChipsOverrides = chipsOverrides();
+
+    const finalOverrides = overrides ? mergeOverrides(baseChipsOverrides, overrides) : baseChipsOverrides;
+
+    const renderedChips = React.useMemo(
+      () => React.Children.map(children, (child, index) => Ctab({ child, index, rest, setActiveKey })),
+      [children, rest.disabled, setActiveKey]
+    );
+
+    const { mergedRef } = useVisibleTabs({ ref });
+
+    return (
+      <BaseTabs
+        {...rest}
+        arrows={false}
+        id={id}
+        overrides={finalOverrides}
+        activeKey={activeKey}
+        onTabChange={({ activeKey: next }) => setActiveKey(next)}
+        __internal={{ tabsWrapperProps: { ref: mergedRef } }}
+      >
+        {renderedChips}
+      </BaseTabs>
+    );
+  }
+);

@@ -14,8 +14,9 @@ export const Variants = () => {
     <div
       className={css({
         display: 'grid',
-        gridTemplateColumns: 'repeat(4, 150px)',
+        gridTemplateColumns: 'repeat(4, 126px)',
         alignItems: 'center',
+        columnGap: '24px',
       })}
     >
       {/* first row */}
