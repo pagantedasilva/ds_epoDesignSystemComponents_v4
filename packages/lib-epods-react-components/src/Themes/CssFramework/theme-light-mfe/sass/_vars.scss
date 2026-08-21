@@ -370,4 +370,10 @@
   --epods--history-subheader-color-text: var(--epods--color-text-secondary);
   --epdos--history-activity-label-color-text: var(--epods--color-text-ds-blue);
   --epdos--history-badge-color-text: var(--epods--color-grey-0); // this one needs to keep the same for dark/light theme
+
+  /**
+	AI Icon Gradient
+	*/
+  --epods--color-ai-gradient-start: var(--epods--color-lightblue-a-700);
+  --epods--color-ai-gradient-end: var(--epods--color-purple-700);
 }

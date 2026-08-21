@@ -33,9 +33,8 @@ export default {
 };
 
 export const FormalitiesUseCase = ({ ...args }: HeaderNeutralProps) => {
-  const [isFamilyCCDOpen, setIsFamilyCCDOpen] = React.useState(false);
-  const [isOCROpen, setIsOCROpen] = React.useState(false);
-  const [isTOCOpen, setIsTOCOpen] = React.useState(false);
+  const [isFamilyCCDOpen] = React.useState(false);
+  const [isOCROpen] = React.useState(false);
   const [isRightLayoutDisplayed, setIsRightLayoutDisplayed] = React.useState(true);
   const [isLeftLayoutDisplayed, setIsLeftLayoutDisplayed] = React.useState(true);
 
@@ -49,23 +48,12 @@ export const FormalitiesUseCase = ({ ...args }: HeaderNeutralProps) => {
         size={args.size}
         number="EP20177698"
         procedureType="EP"
-        contextMenu={<Button className="ml-s h-auto p-xs" theme="toggle" iconBefore="more_vert" />}
+        contextMenu={
+          <Button className="ml-s" theme="toggle" iconBefore="more_vert" aria-label="More actions" size={args.size} />
+        }
       />
     </div>
   );
-
-  const dossiers = ['EP15168899', 'EP06804383', 'EP20177698', '133166451', 'EP16188638', '15168899'];
-  const items = [
-    {
-      id: 1,
-      label: 'OCR',
-      callback: () => {
-        setIsOCROpen(!isOCROpen);
-        console.log('OCR dropdown called');
-      },
-    },
-    { id: 2, label: 'Family CCD', callback: () => setIsFamilyCCDOpen(!isFamilyCCDOpen) },
-  ];
 
   const rightLayout = (
     <>

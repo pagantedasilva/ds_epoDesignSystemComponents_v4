@@ -1,6 +1,7 @@
 import React from 'react';
 
-import { Panel, StatefulPanel } from '..';
+import { Panel } from '..';
+import { Accordion } from '../../Accordion';
 import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
 import { Primary } from '@storybook/addon-docs';
 
@@ -27,63 +28,55 @@ export const NestedPanels = () => {
 
   const placeholder = 'Use this area to add text, images or videos.';
 
+  // Each group of sibling panels is wrapped in its own Accordion so the headers
+  // within that level support Arrow Up / Arrow Down navigation.
+  const renderLevel2 = () => (
+    <Accordion size="compact" rounded="rounded" hideShadow>
+      <Panel accordionList title={nestedLevel2Title}>
+        {placeholder}
+      </Panel>
+      <Panel accordionList title={nestedLevel2Title}>
+        {placeholder}
+      </Panel>
+      <Panel accordionList title={nestedLevel2Title}>
+        {placeholder}
+      </Panel>
+    </Accordion>
+  );
+
+  const renderLevel1 = () => (
+    <Accordion size="compact" rounded="rounded" hideShadow>
+      <Panel accordionList title={nestedLevel1Title}>
+        {renderLevel2()}
+      </Panel>
+      <Panel accordionList title={nestedLevel1Title}>
+        {placeholder}
+      </Panel>
+      <Panel accordionList title={nestedLevel1Title}>
+        {placeholder}
+      </Panel>
+    </Accordion>
+  );
+
   return (
-    <div className="p-m my-0" style={{ width: '500px', height: '250px' }}>
-      <StatefulPanel size="compact" rounded="rounded-first" hideBorderBottom title={title}>
-        {placeholder}
-      </StatefulPanel>
-
-      <StatefulPanel size="compact" rounded="rounded-0" hideBorderBottom title={title}>
-        <StatefulPanel size="compact" rounded="rounded-first" hideShadow hideBorderBottom title={nestedLevel1Title}>
-          <StatefulPanel size="compact" rounded="rounded-first" hideShadow hideBorderBottom title={nestedLevel2Title}>
-            {placeholder}
-          </StatefulPanel>
-
-          <StatefulPanel size="compact" rounded="rounded-0" hideShadow hideBorderBottom title={nestedLevel2Title}>
-            {placeholder}
-          </StatefulPanel>
-
-          <StatefulPanel size="compact" rounded="rounded-last" hideShadow title={nestedLevel2Title}>
-            {placeholder}
-          </StatefulPanel>
-        </StatefulPanel>
-
-        <StatefulPanel size="compact" rounded="rounded-0" hideShadow hideBorderBottom title={nestedLevel1Title}>
+    <div className="p-m my-0" style={{ width: '500px' }}>
+      <Accordion size="compact" rounded="rounded">
+        <Panel accordionList title={title}>
           {placeholder}
-        </StatefulPanel>
+        </Panel>
 
-        <StatefulPanel size="compact" rounded="rounded-last" hideShadow title={nestedLevel1Title}>
+        <Panel accordionList title={title}>
+          {renderLevel1()}
+        </Panel>
+
+        <Panel accordionList title={title}>
+          {renderLevel1()}
+        </Panel>
+
+        <Panel accordionList title={title}>
           {placeholder}
-        </StatefulPanel>
-      </StatefulPanel>
-
-      <StatefulPanel size="compact" rounded="rounded-0" hideBorderBottom title={title}>
-        <StatefulPanel size="compact" rounded="rounded-first" hideShadow hideBorderBottom title={nestedLevel1Title}>
-          <StatefulPanel size="compact" rounded="rounded-first" hideShadow hideBorderBottom title={nestedLevel2Title}>
-            {placeholder}
-          </StatefulPanel>
-
-          <StatefulPanel size="compact" rounded="rounded-0" hideShadow hideBorderBottom title={nestedLevel2Title}>
-            {placeholder}
-          </StatefulPanel>
-
-          <StatefulPanel size="compact" rounded="rounded-last" hideShadow title={nestedLevel2Title}>
-            {placeholder}
-          </StatefulPanel>
-        </StatefulPanel>
-
-        <StatefulPanel size="compact" rounded="rounded-0" hideShadow hideBorderBottom title={nestedLevel1Title}>
-          {placeholder}
-        </StatefulPanel>
-
-        <StatefulPanel size="compact" rounded="rounded-last" hideShadow title={nestedLevel1Title}>
-          {placeholder}
-        </StatefulPanel>
-      </StatefulPanel>
-
-      <StatefulPanel size="compact" rounded="rounded-last" title={title}>
-        {placeholder}
-      </StatefulPanel>
+        </Panel>
+      </Accordion>
     </div>
   );
 };

@@ -3,6 +3,7 @@ import { ISmartProps, IUtilityButtonType as IUtilityButtonTypeAlias } from './ty
 import { View } from './view';
 import HeaderDividerInternal from './Components/HeaderDivider';
 import { ProjectData as ProjectDataAlias } from '../AppSwitcher/types';
+export { AiStarsGradient as AiStarsIcon } from './Components/AiStarsGradient';
 
 export type HeaderNeutralProps = Omit<ISmartProps, 'css' | '$style'>;
 

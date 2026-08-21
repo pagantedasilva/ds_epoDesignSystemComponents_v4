@@ -16,6 +16,7 @@ import { ActiveSideCanvas } from '../types';
 import SettingsContainer from './components/SettingsContainer';
 import PWBAppSwitcherWrapper from './components/PWBAppSwitcherWrapper';
 import HelpContainer from './components/HelpContainer';
+import AiContainer from './components/AiContainer';
 
 import apps from '../../AppSwitcher/storybook/pwb-nav-data';
 
@@ -36,8 +37,53 @@ export default {
   },
 };
 
+const lockIcon = (isLocked: boolean) => (isLocked ? 'lock_open' : 'lock');
+
+const ToggleActionButton = ({
+  isSelected,
+  onClick,
+  iconBefore,
+  activeLabel,
+  inactiveLabel,
+}: {
+  isSelected: boolean;
+  onClick: () => void;
+  iconBefore: string;
+  activeLabel: string;
+  inactiveLabel: string;
+}) => (
+  <Button theme="toggle" isSelected={isSelected} onClick={onClick} iconBefore={iconBefore} className="mr-m">
+    {isSelected ? activeLabel : inactiveLabel}
+  </Button>
+);
+
+const VisibilityToggleButton = ({
+  isVisible,
+  onToggle,
+  activeLabel,
+  inactiveLabel,
+  className,
+}: {
+  isVisible: boolean;
+  onToggle: () => void;
+  activeLabel: string;
+  inactiveLabel: string;
+  className?: string;
+}) => (
+  <Button
+    theme="toggle"
+    isSelected={isVisible}
+    onClick={onToggle}
+    iconBefore={isVisible ? 'visibility_off' : 'visibility'}
+    className={className}
+  >
+    {isVisible ? activeLabel : inactiveLabel}
+  </Button>
+);
+
 export const PlaygroundLite = ({ ...args }: HeaderNeutralProps) => {
   const [css] = useStyletron();
+  const MARGIN_RIGHT_S2 = 'var(--epods--space-inset-s2)';
 
   const [isSidebarOpen, setIsSidebarOpen] = React.useState(false);
   const [isFamilyCCDOpen, setIsFamilyCCDOpen] = React.useState(false);
@@ -50,6 +96,7 @@ export const PlaygroundLite = ({ ...args }: HeaderNeutralProps) => {
   const [isHelpEnabled, setIsHelpEnabled] = React.useState(true);
   const [isSettingsEnabled, setIsSettingsEnabled] = React.useState(true);
   const [isAppSwitcherEnabled, setIsAppSwitcherEnabled] = React.useState(true);
+  const [isAiEnabled, setIsAiEnabled] = React.useState(true);
   const [is2ndWindowEnabled, setIs2ndWindowEnabled] = React.useState(true);
   const [hasMoreUtilityButtons, setHasMoreUtilityButtons] = React.useState(true);
 
@@ -99,7 +146,7 @@ export const PlaygroundLite = ({ ...args }: HeaderNeutralProps) => {
         procedureType="EP"
         contextMenu={
           <Tooltip content="More actions">
-            <Button className="ml-s h-auto p-xs" theme="toggle" iconBefore="more_vert" aria-label="More actions" />
+            <Button className="ml-s" theme="toggle" iconBefore="more_vert" aria-label="More actions" size={args.size} />
           </Tooltip>
         }
       />
@@ -112,7 +159,7 @@ export const PlaygroundLite = ({ ...args }: HeaderNeutralProps) => {
           setIsTOCOpen(!isTOCOpen);
         }}
         style={{
-          marginRight: 'var(--epods--space-inset-s2)',
+          marginRight: MARGIN_RIGHT_S2,
           textWrap: 'nowrap',
         }}
         size={args.size}
@@ -124,7 +171,7 @@ export const PlaygroundLite = ({ ...args }: HeaderNeutralProps) => {
           theme="toggle"
           endEnhancer={<EqualizeViewers size="small" />}
           aria-label="Equalise viewers"
-          className='mr-s2'
+          className="mr-s2"
           onClick={() => {
             console.log('Equalise viewers');
           }}
@@ -145,7 +192,7 @@ export const PlaygroundLite = ({ ...args }: HeaderNeutralProps) => {
         }}
         iconBefore="reports_statistics"
         style={{
-          marginRight: 'var(--epods--space-inset-s2)',
+          marginRight: MARGIN_RIGHT_S2,
           textWrap: 'nowrap',
         }}
         size={args.size}
@@ -206,6 +253,18 @@ export const PlaygroundLite = ({ ...args }: HeaderNeutralProps) => {
         productName="Digital file repository"
         extraUtilityActions={hasMoreUtilityButtons ? extraButtons : []}
         utilityConfigProps={{
+          [ActiveSideCanvas.AI]: {
+            buttonProps: {
+              isEnabled: isAiEnabled,
+              tooltip: 'AI',
+              dataProjectMatomoId: 'click-ai-project',
+              onClick: (event) => console.log('AI clicked', event),
+            },
+            sideCanvasProps: {
+              title: 'AI',
+              container: AiContainer,
+            },
+          },
           [ActiveSideCanvas.SECOND_WINDOW]: {
             buttonProps: {
               isEnabled: is2ndWindowEnabled,
@@ -223,7 +282,7 @@ export const PlaygroundLite = ({ ...args }: HeaderNeutralProps) => {
               onClick: (event) => {
                 console.log(event);
                 if (isHelpDefaultBehaviorDisabled) {
-                  window.open('https://epo.org', '_blank');
+                  window.open('https://epo.org', '_blank', 'noopener,noreferrer');
                 }
               },
             },
@@ -277,126 +336,97 @@ export const PlaygroundLite = ({ ...args }: HeaderNeutralProps) => {
         <p>Family CCD is {isFamilyCCDOpen ? 'open' : 'closed'}</p>
         <p>OCR panel is {isOCROpen ? 'open' : 'closed'}</p>
         <div className="mt-m">
-          <Button
-            theme="toggle"
-            isSelected={isLeftLayoutDisplayed}
-            onClick={() => {
-              setIsLeftLayoutDisplayed(!isLeftLayoutDisplayed);
-            }}
-            iconBefore={isLeftLayoutDisplayed ? 'visibility_off' : 'visibility'}
+          <VisibilityToggleButton
+            isVisible={isLeftLayoutDisplayed}
+            onToggle={() => setIsLeftLayoutDisplayed(!isLeftLayoutDisplayed)}
+            activeLabel="Hide left layout"
+            inactiveLabel="Show left layout"
             className="mr-m"
-          >
-            {isLeftLayoutDisplayed ? 'Hide left layout' : 'Show left layout'}
-          </Button>
-          <Button
-            theme="toggle"
-            isSelected={isRightLayoutDisplayed}
-            onClick={() => {
-              setIsRightLayoutDisplayed(!isRightLayoutDisplayed);
-            }}
-            iconBefore={isRightLayoutDisplayed ? 'visibility_off' : 'visibility'}
+          />
+          <VisibilityToggleButton
+            isVisible={isRightLayoutDisplayed}
+            onToggle={() => setIsRightLayoutDisplayed(!isRightLayoutDisplayed)}
+            activeLabel="Hide right layout"
+            inactiveLabel="Show right layout"
             className="mr-m"
-          >
-            {isRightLayoutDisplayed ? 'Hide right layout' : 'Show right layout'}
-          </Button>
-          <Button
-            theme="toggle"
-            isSelected={hasMoreUtilityButtons}
-            onClick={() => {
+          />
+          <VisibilityToggleButton
+            isVisible={hasMoreUtilityButtons}
+            onToggle={() => {
               console.log('Change the state');
               setHasMoreUtilityButtons(!hasMoreUtilityButtons);
             }}
-            iconBefore={hasMoreUtilityButtons ? 'visibility_off' : 'visibility'}
+            activeLabel="Hide extra utility buttons"
+            inactiveLabel="Show extra utility buttons"
             className="mr-m"
-          >
-            {hasMoreUtilityButtons ? 'Hide extra utility buttons' : 'Show extra utility buttons'}
-          </Button>
+          />
         </div>
         <div className="mt-m">
-          <Button
-            theme="toggle"
-            isSelected={isSidebarToggleButton}
-            onClick={() => {
-              setIsSidebarToggleButton(!isSidebarToggleButton);
-            }}
-            iconBefore={isSidebarToggleButton ? 'visibility_off' : 'visibility'}
+          <VisibilityToggleButton
+            isVisible={isSidebarToggleButton}
+            onToggle={() => setIsSidebarToggleButton(!isSidebarToggleButton)}
+            activeLabel="Hide Sidebar button"
+            inactiveLabel="Show Sidebar button"
             className="mr-m"
-          >
-            {isSidebarToggleButton ? 'Hide Sidebar button' : 'Show Sidebar button'}
-          </Button>
-          <Button
-            theme="toggle"
-            isSelected={isSettingsEnabled}
-            onClick={() => {
-              setIsSettingsEnabled(!isSettingsEnabled);
-            }}
-            iconBefore={isSettingsEnabled ? 'visibility_off' : 'visibility'}
+          />
+          <VisibilityToggleButton
+            isVisible={isSettingsEnabled}
+            onToggle={() => setIsSettingsEnabled(!isSettingsEnabled)}
+            activeLabel="Hide Settings button"
+            inactiveLabel="Show Settings button"
             className="mr-m"
-          >
-            {isSettingsEnabled ? 'Hide Settings button' : 'Show Settings button'}
-          </Button>
-          <Button
-            theme="toggle"
-            isSelected={isHelpEnabled}
-            onClick={() => {
-              setIsHelpEnabled(!isHelpEnabled);
-            }}
-            iconBefore={isHelpEnabled ? 'visibility_off' : 'visibility'}
+          />
+          <VisibilityToggleButton
+            isVisible={isHelpEnabled}
+            onToggle={() => setIsHelpEnabled(!isHelpEnabled)}
+            activeLabel="Hide Help button"
+            inactiveLabel="Show Help button"
             className="mr-m"
-          >
-            {isHelpEnabled ? 'Hide Help button' : 'Show Help button'}
-          </Button>
-          <Button
-            theme="toggle"
-            isSelected={is2ndWindowEnabled}
-            onClick={() => {
-              setIs2ndWindowEnabled(!is2ndWindowEnabled);
-            }}
-            iconBefore={is2ndWindowEnabled ? 'visibility_off' : 'visibility'}
+          />
+          <VisibilityToggleButton
+            isVisible={is2ndWindowEnabled}
+            onToggle={() => setIs2ndWindowEnabled(!is2ndWindowEnabled)}
+            activeLabel="Hide Second window button"
+            inactiveLabel="Show Second window button"
             className="mr-m"
-          >
-            {is2ndWindowEnabled ? 'Hide Second window button' : 'Show Second window button'}
-          </Button>
-          <Button
-            theme="toggle"
-            isSelected={isAppSwitcherEnabled}
-            onClick={() => {
-              setIsAppSwitcherEnabled(!isAppSwitcherEnabled);
-            }}
-            iconBefore={isAppSwitcherEnabled ? 'visibility_off' : 'visibility'}
+          />
+          <VisibilityToggleButton
+            isVisible={isAppSwitcherEnabled}
+            onToggle={() => setIsAppSwitcherEnabled(!isAppSwitcherEnabled)}
+            activeLabel="Hide App switcher button"
+            inactiveLabel="Show App switcher button"
             className="mr-m"
-          >
-            {isAppSwitcherEnabled ? 'Hide App switcher button' : 'Show App switcher button'}
-          </Button>
+          />
+          <VisibilityToggleButton
+            isVisible={isAiEnabled}
+            onToggle={() => setIsAiEnabled(!isAiEnabled)}
+            activeLabel="Hide AI button"
+            inactiveLabel="Show AI button"
+            className="mr-m"
+          />
         </div>
         <div className="mt-m">
-          <Button
-            theme="toggle"
+          <ToggleActionButton
             isSelected={isFocusLockDisabled}
             onClick={() => setIsFocusLockDisabled(!isFocusLockDisabled)}
-            iconBefore={isFocusLockDisabled ? 'lock_open' : 'lock'}
-            className="mr-m"
-          >
-            {isFocusLockDisabled ? 'Enable focus lock' : 'Disable focus lock'}
-          </Button>
-          <Button
-            theme="toggle"
+            iconBefore={lockIcon(isFocusLockDisabled)}
+            activeLabel="Enable focus lock"
+            inactiveLabel="Disable focus lock"
+          />
+          <ToggleActionButton
             isSelected={!isHelpDefaultBehaviorDisabled}
             onClick={() => setIsHelpDefaultBehaviorDisabled(!isHelpDefaultBehaviorDisabled)}
             iconBefore="link"
-            className="mr-m"
-          >
-            {isHelpDefaultBehaviorDisabled ? 'Disable Help custom behaviour' : 'Enable Help custom behaviour'}
-          </Button>
-          <Button
-            theme="toggle"
+            activeLabel="Enable Help custom behaviour"
+            inactiveLabel="Disable Help custom behaviour"
+          />
+          <ToggleActionButton
             isSelected={isOffsetContainerEnabled}
             onClick={() => setIsOffsetContainerEnabled(!isOffsetContainerEnabled)}
             iconBefore="toolbar_position_top"
-            className="mr-m"
-          >
-            {isOffsetContainerEnabled ? 'Disable container offset' : 'Enable container offset'}
-          </Button>
+            activeLabel="Disable container offset"
+            inactiveLabel="Enable container offset"
+          />
         </div>
       </div>
     </>

@@ -52,6 +52,10 @@ export interface ISharedOwnProps {
    */
   textDisplayMode?: keyof typeof TTextDisplayMode;
   /**
+   * Renders the checkbox in a warning state
+   */
+  warning?: boolean;
+  /**
    * Display the checkbox as a item list
    */
   isListItem?: boolean;

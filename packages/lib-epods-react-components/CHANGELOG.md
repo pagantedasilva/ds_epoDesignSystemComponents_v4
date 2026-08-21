@@ -4,13 +4,54 @@ Enforced usage of version-specific aliases for `@epo/epods-react-components` to 
 All consumers `@epo/epods-react-components` starting from version 4 must install the package using an alias that targets the appropriate major version:
 
 ```
-  npm install @epo/epods-react-components@npm:@epo/epods-react-components-v4@^4.11.0
+  npm install @epo/epods-react-components@npm:@epo/epods-react-components-v4@^4.12.0
 ```
 
 Please update your package.json accordingly.
 
 > ⚠️ **IMPORTANT!**
 > Omitting the alias may result in incorrect version resolution or package unavailability due to GAR cleanup routines.
+
+## 4.12.0 (2026-08-20)
+
+### Feat
+
+- **Panel** ([#742](https://git.epo.org/design-system/ds_epoDesignSystemComponents_v4/pull/742)):
+  - added a `headerActions` prop to render the header controls next to the toggle, avoiding nested interactive elements
+  - changed a default header content background to `--epods--color-bg`
+  - fixed a clipped focus outline on accordion headers
+ 
+- **HeaderNeutral** ([#764](https://git.epo.org/design-system/ds_epoDesignSystemComponents_v4/pull/764)):
+  - added an utility AI icon
+  - added an `isActive` prop to `IUtilityButtonProps` to indicate externally whether the panel is open or closed
+
+- **EPO-DS-Icon-Font-V3 (Experimental)** ([#792](https://git.epo.org/design-system/ds_epoDesignSystemComponents_v4/pull/792)): implemented updates from `EPO-DS-Icon-Font-V3` releases [v0.12.0 - v0.14.0](https://git.epo.org/design-system/icon-library/releases):
+  - added the `cross_reference`, `info_off_outline` and `pencil_plus` icons
+
+- **Tabs**: added a `tabsAlignment` prop to enable left and centre alignment of tabs ([#769](https://git.epo.org/design-system/ds_epoDesignSystemComponents_v4/pull/769))
+
+- **Checkbox**, **Radio**: added a `warning` prop to render component in warning state with new colour ([#714](https://git.epo.org/design-system/ds_epoDesignSystemComponents_v4/pull/714))
+- **Datepicker**: added an `openOnFocus` prop for controlling whether the calendar opens when the input receives focus ([#745](https://git.epo.org/design-system/ds_epoDesignSystemComponents_v4/pull/745))
+
+### Bug fixes
+
+- **ApplicationNumber**: fixed a height of component ([#746](https://git.epo.org/design-system/ds_epoDesignSystemComponents_v4/pull/746))
+- **List**: fixed the issues reported by SonarQube ([#751](https://git.epo.org/design-system/ds_epoDesignSystemComponents_v4/pull/751))
+- **ItemList**: fixed the issues reported by SonarQube ([#750](https://git.epo.org/design-system/ds_epoDesignSystemComponents_v4/pull/750))
+- **ToggleDropdownButton** (from PriorityContainer): fixed an `ignoreBoundary` prop to be properly forwarded to the underlying dropdown component ([#770](https://git.epo.org/design-system/ds_epoDesignSystemComponents_v4/pull/770/))
+- **FocusManager**: added the unit tests ([#785](https://git.epo.org/design-system/ds_epoDesignSystemComponents_v4/pull/785))
+- **SimpleFocusManager** ([#785](https://git.epo.org/design-system/ds_epoDesignSystemComponents_v4/pull/785)):
+  - added the unit tests
+  - fixed a focusable selector
+ 
+### Documentation
+
+- **ButtonGroup** patterns (Storybook): introduced a `Contextual Help` pattern
+- **Tabs** (Storybook): added the alignment stories:
+    - `Navigation/Tabs/Patterns/Alignment/Tabs Alignment`
+    - `Navigation/Tabs/Patterns/Alignment/Tabs Alignment With Children`
+
+---
 
 ## 4.11.0 (2026-07-14)
 

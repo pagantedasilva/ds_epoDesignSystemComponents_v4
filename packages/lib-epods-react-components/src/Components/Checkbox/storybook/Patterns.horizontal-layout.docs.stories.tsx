@@ -98,6 +98,44 @@ export const HorizontalLayout = () => {
           </div>
         </div>
       </FormControlFieldset>
+      <FormControlFieldset className="mb-m w-fitcontent mw-100" caption="Caption group" label="Warning:" warning>
+        <div className="d-flex flex-wrap w-100">
+          <div className="mr-m">
+            <Checkbox
+              warning
+              aria-label="Checkbox label"
+              description={'Optional text'}
+              checked={valueFirst}
+              onChange={(e: any) => setValueFirst(e.target.checked)}
+            >
+              {'Long checkbox item label'}
+            </Checkbox>
+          </div>
+          <div className="mr-m">
+            <Checkbox
+              aria-label="Checkbox label"
+              description={'Optional text'}
+              checked={valueSecond}
+              onChange={(e: any) => setValueSecond(e.target.checked)}
+              warning
+            >
+              {'Checkbox label'}
+            </Checkbox>
+          </div>
+          <div className="mr-m">
+            <Checkbox
+              aria-label="Checkbox label"
+              description={'Checkbox label'}
+              isIndeterminate
+              warning
+              checked={valueThird}
+              onChange={(e: any) => setValueThird(e.target.checked)}
+            >
+              {'Short label'}
+            </Checkbox>
+          </div>
+        </div>
+      </FormControlFieldset>
       <FormControlFieldset className="mb-m w-fitcontent mw-100" caption="Caption group" label="Disabled:" disabled>
         <div className="d-flex flex-wrap w-100">
           <div className="mr-m">

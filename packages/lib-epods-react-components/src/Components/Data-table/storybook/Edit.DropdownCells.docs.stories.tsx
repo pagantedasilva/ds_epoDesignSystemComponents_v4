@@ -4,7 +4,7 @@ import { leads } from './mockData/exampleData';
 import { DataTable } from '..';
 import { Select } from '../../Select';
 import { Textarea } from '../../Textarea';
-import { DemoTableTitleWithSearch, actionsColumnProps, tagTemplate } from './helpers';
+import { DemoTableTitleWithSearch, actionsColumnProps, checkboxColumnProps, tagTemplate } from './helpers';
 import { Value } from '../../Select/types';
 import { DataTableSelectionMultipleChangeEvent, DataTableValueArray } from 'primereact/datatable';
 
@@ -54,6 +54,9 @@ export const DataTableAndDropdownCell = () => {
     );
   };
 
+  const isAllSelected = selectedRows.length === leads.length && leads.length > 0;
+  const isIndeterminate = selectedRows.length > 0 && selectedRows.length < leads.length;
+
   return (
     <div className="datatable-responsive-demo">
       <div className="card">
@@ -69,8 +72,17 @@ export const DataTableAndDropdownCell = () => {
             setSelectedRows(e.value);
           }}
           onRowClick={() => console.log('onRowClick')}
+          showSelectAll={false}
         >
-          <Column selectionMode="multiple" style={{ width: '48px' }} />
+          <Column
+            {...checkboxColumnProps({
+              isAllSelected: isAllSelected,
+              isIndeterminate: isIndeterminate,
+              selectedRows,
+              setSelectedRows,
+              tableData: leads,
+            })}
+          />
           <Column
             field="status"
             header="Status"

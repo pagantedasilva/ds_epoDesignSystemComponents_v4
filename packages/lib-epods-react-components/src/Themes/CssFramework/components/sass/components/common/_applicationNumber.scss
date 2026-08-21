@@ -27,18 +27,19 @@
   --epods--application-number-phase-mini-left-padding: 7px;
   --epods--application-number-phase-mini-right-padding: 7px;
 
-  --epods--application-number-procedure-default-top-padding: 4px;
-  --epods--application-number-procedure-default-bottom-padding: 4px;
+  // use --epods--space-padding-{size} to exclude border width
+  --epods--application-number-procedure-default-top-padding: var(--epods--space-padding-xs2);
+  --epods--application-number-procedure-default-bottom-padding: var(--epods--space-padding-xs2);
   --epods--application-number-procedure-default-left-padding: 7px;
   --epods--application-number-procedure-default-right-padding: 7px;
 
-  --epods--application-number-procedure-compact-top-padding: 2px;
-  --epods--application-number-procedure-compact-bottom-padding: 2px;
+  --epods--application-number-procedure-compact-top-padding: var(--epods--space-padding-xxs);
+  --epods--application-number-procedure-compact-bottom-padding: var(--epods--space-padding-xxs);
   --epods--application-number-procedure-compact-left-padding: 7px;
   --epods--application-number-procedure-compact-right-padding: 7px;
 
-  --epods--application-number-procedure-mini-top-padding: 2px;
-  --epods--application-number-procedure-mini-bottom-padding: 2px;
+  --epods--application-number-procedure-mini-top-padding: var(--epods--space-padding-xxs);
+  --epods--application-number-procedure-mini-bottom-padding: var(--epods--space-padding-xxs);
   --epods--application-number-procedure-mini-left-padding: 7px;
   --epods--application-number-procedure-mini-right-padding: 7px;
 

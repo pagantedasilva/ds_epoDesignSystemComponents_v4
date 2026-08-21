@@ -10,7 +10,7 @@ import { IDummyProps } from './types';
 
 export const View = React.forwardRef((props: IDummyProps, ref: any) => {
   const HTMLAttrs = getHTMLAttributes(props);
-  const { overrides, ...rest } = props;
+  const { overrides, warning, ...rest } = props;
   const [css] = useStyletron();
 
   return (
@@ -35,6 +35,7 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
           textDisplayMode={props.textDisplayMode}
           size={props.size}
           error={props.error}
+          warning={warning}
           overrides={props.overrides?.Description}
         >
           {props.description}

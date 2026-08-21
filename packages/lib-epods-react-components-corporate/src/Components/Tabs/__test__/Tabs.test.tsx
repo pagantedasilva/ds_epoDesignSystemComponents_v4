@@ -59,17 +59,19 @@ describe('Tabs component', () => {
     const { getByTestId } = render(<TabsWithTheme />);
     const tabsTestId = getByTestId('epo-tabs-navigate');
 
-    expect(getByText(tabsTestId, 'First')).toHaveAttribute('aria-selected', 'true');
-    expect(getByText(tabsTestId, 'Second')).toHaveAttribute('aria-selected', 'false');
-    expect(getByText(tabsTestId, 'Third')).toHaveAttribute('aria-selected', 'false');
+    const ariaSelected = 'aria-selected';
+
+    expect(getByText(tabsTestId, 'First')).toHaveAttribute(ariaSelected, 'true');
+    expect(getByText(tabsTestId, 'Second')).toHaveAttribute(ariaSelected, 'false');
+    expect(getByText(tabsTestId, 'Third')).toHaveAttribute(ariaSelected, 'false');
     fireEvent.click(getByText(tabsTestId, 'Second'));
-    expect(getByText(tabsTestId, 'First')).toHaveAttribute('aria-selected', 'false');
-    expect(getByText(tabsTestId, 'Second')).toHaveAttribute('aria-selected', 'true');
-    expect(getByText(tabsTestId, 'Third')).toHaveAttribute('aria-selected', 'false');
+    expect(getByText(tabsTestId, 'First')).toHaveAttribute(ariaSelected, 'false');
+    expect(getByText(tabsTestId, 'Second')).toHaveAttribute(ariaSelected, 'true');
+    expect(getByText(tabsTestId, 'Third')).toHaveAttribute(ariaSelected, 'false');
     fireEvent.click(getByText(tabsTestId, 'Third'));
-    expect(getByText(tabsTestId, 'First')).toHaveAttribute('aria-selected', 'false');
-    expect(getByText(tabsTestId, 'Second')).toHaveAttribute('aria-selected', 'false');
-    expect(getByText(tabsTestId, 'Third')).toHaveAttribute('aria-selected', 'true');
+    expect(getByText(tabsTestId, 'First')).toHaveAttribute(ariaSelected, 'false');
+    expect(getByText(tabsTestId, 'Second')).toHaveAttribute(ariaSelected, 'false');
+    expect(getByText(tabsTestId, 'Third')).toHaveAttribute(ariaSelected, 'true');
   });
 
   test('is rendered with icons', () => {
@@ -142,8 +144,7 @@ describe('Custom tab overrides', () => {
         value: '',
         title: undefined,
       },
-      'default',
-      'white'
+      'default'
     );
 
     expect(custTab).not.toBeNull();
@@ -156,9 +157,7 @@ describe('Custom tab overrides', () => {
         title: undefined,
         content: 'example',
       },
-      'default',
-
-      'white'
+      'default'
     );
 
     expect(custTab).not.toBeNull();
@@ -171,8 +170,7 @@ describe('Custom tab overrides', () => {
         title: undefined,
         size: 'default',
       },
-      'default',
-      'white'
+      'default'
     );
 
     expect(custTab).not.toBeNull();
@@ -185,8 +183,7 @@ describe('Custom tab overrides', () => {
         title: undefined,
         size: 'default',
       },
-      'default',
-      'white'
+      'default'
     );
 
     expect(custTab).not.toBeNull();

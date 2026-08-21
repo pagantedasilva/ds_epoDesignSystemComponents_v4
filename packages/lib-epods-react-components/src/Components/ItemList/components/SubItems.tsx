@@ -5,14 +5,14 @@ import { Item } from './Item';
 import { useSelectHandler } from './Utils';
 
 export const SubList = ({ onSelect, items, path, selectedPath = [], isMulti, ...rest }: any) => {
-  const { handleKeyDown, setupParent, parentRef } = useSimpleFocusManager({
+  const { handleKeyDown, setupParent } = useSimpleFocusManager({
     xaxisarrows: false,
     itemFlag: 'data-kb-key2',
     listManagement: true,
     quickNextAndPrevious: false,
   });
   const selctHandlerConfig = isMulti ? { isMulti: true } : {};
-  const { selectedOption, setSelectedOption, onClickHandler } = useSelectHandler(selctHandlerConfig);
+  const { selectedOption, setSelectedOption } = useSelectHandler(selctHandlerConfig);
 
   React.useEffect(() => {
     setSelectedOption(selectedPath || []);
@@ -39,7 +39,7 @@ export const SubList = ({ onSelect, items, path, selectedPath = [], isMulti, ...
             selectedPath={item.selectedPath}
             mainButtonProps={{
               onClick: () => {
-                onSelect && onSelect([path, item.id], item.id);
+                onSelect?.([path, item.id], item.id);
               },
               onKeyDown: (e) => {
                 handleKeyDown(e, index, items.length);
@@ -50,7 +50,7 @@ export const SubList = ({ onSelect, items, path, selectedPath = [], isMulti, ...
               item.subitems && (
                 <SubList
                   onSelect={(subitem, clickedItem) => {
-                    onSelect && onSelect([path, ...subitem], clickedItem);
+                    onSelect?.([path, ...subitem], clickedItem);
                   }}
                   parentSelected={selectedOption.find((s) => s == item.id)}
                   items={item.subitems}

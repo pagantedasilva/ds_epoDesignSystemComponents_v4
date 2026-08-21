@@ -1,3 +1,5 @@
+const VARIANT_DESCRIPTION = 'Defines the variant of the component';
+
 export const argTypes = {
   headerEllipsis: {
     description: 'Cuts the header text and adds "..." at the end',
@@ -18,6 +20,15 @@ export const argTypes = {
     },
     control: { type: 'text' },
     defaultValue: 'Panel title',
+  },
+  headerActions: {
+    description: 'Content rendered beside the expand/collapse toggle in the header',
+    table: {
+      category: 'Content',
+      type: { summary: 'ReactNode' },
+      defaultValue: { summary: null },
+    },
+    control: { type: 'text' },
   },
   hideSeparator: {
     description: 'Hides the horizontal separator of the header',
@@ -40,27 +51,27 @@ export const argTypes = {
     control: { type: 'boolean' },
   },
   headerBackground: {
-    description: 'Defines the variant of the component',
-    defaultValue: 'transparent',
+    description: VARIANT_DESCRIPTION,
+    defaultValue: '#ffffff',
     table: {
       category: 'Theme',
       type: { summary: 'string' },
-      defaultValue: { summary: 'transparent' },
+      defaultValue: { summary: '#ffffff' },
     },
     control: { type: 'color' },
   },
   contentBackground: {
-    description: 'Defines the variant of the component',
-    defaultValue: 'transparent',
+    description: VARIANT_DESCRIPTION,
+    defaultValue: '#ffffff',
     table: {
       category: 'Theme',
       type: { summary: 'string' },
-      defaultValue: { summary: 'transparent' },
+      defaultValue: { summary: '#ffffff' },
     },
     control: { type: 'color' },
   },
   chevronPlacement: {
-    description: 'Defines the variant of the component',
+    description: VARIANT_DESCRIPTION,
     defaultValue: 'left',
     table: {
       category: 'Theme',

@@ -45,7 +45,7 @@ export const ItemWrapper = React.forwardRef((props: any, ref: any) => {
   } = props;
 
   const [css] = useStyletron();
-  const [isSubitemsOpen, _] = useState<boolean>(false);
+  const [isSubitemsOpen] = useState<boolean>(false);
 
   return (
     <div className={css(containerStyle)} ref={ref}>
@@ -54,7 +54,7 @@ export const ItemWrapper = React.forwardRef((props: any, ref: any) => {
           ...utilClassName({ className, props, disabled, selected, size }),
           width: '100%',
           overflow: 'hidden',
-          borderRadius: '4px',
+          borderRadius: 'var(--epods--border-radius)',
         })}`}
         aria-disabled={disabled ? 'true' : 'false'}
         data-epo={`epo-item-${meta.version}`}
@@ -70,7 +70,12 @@ export const ItemWrapper = React.forwardRef((props: any, ref: any) => {
   );
 });
 
-const utilEnhancer = (icon: any, css: any, iconSize = 'var(--epods--icon-size-small)', textColor) => {
+const utilEnhancer = (
+  icon: any,
+  css: (style: StyleObject) => string,
+  textColor: string,
+  iconSize = 'var(--epods--icon-size-small)'
+) => {
   if (typeof icon == 'string') {
     return <MIcon icon={icon} size={iconSize} color={textColor} title={icon} className={css(utilEnhancerStyle)} />;
   } else if (typeof icon == 'boolean' && icon === false) {
@@ -106,6 +111,7 @@ const getTextColor = (disabled, signal) => {
 };
 
 export const mainButtonStyle = (disabled, signal = '', size = 'default') => {
+  const paddingExtraSmall = 'var(--epods--space-inset-xs)';
   return {
     display: 'flex',
     flexGrow: 1,
@@ -116,9 +122,9 @@ export const mainButtonStyle = (disabled, signal = '', size = 'default') => {
       outlineWidth: 0,
     },
     width: '100%',
-    paddingTop: size == 'compact' ? '0' : 'var(--epods--space-inset-xs)',
-    paddingBottom: size == 'compact' ? '0' : 'var(--epods--space-inset-xs)',
-    paddingLeft: size == 'compact' ? 'var(--epods--space-inset-xs)' : 'var(--epods--space-inset-s)',
+    paddingTop: size == 'compact' ? '0' : paddingExtraSmall,
+    paddingBottom: size == 'compact' ? '0' : paddingExtraSmall,
+    paddingLeft: size == 'compact' ? paddingExtraSmall : 'var(--epods--space-inset-s)',
     cursor: disabled ? 'unset' : 'pointer',
     color: getTextColor(disabled, signal),
     overflow: 'hidden',
@@ -153,7 +159,7 @@ export const MainButtonOption = React.forwardRef(
     ref: any
   ) => {
     const [css] = useStyletron();
-    const enhancer = utilEnhancer(icon, css, iconSize, getTextColor(disabled, signal));
+    const enhancer = utilEnhancer(icon, css, getTextColor(disabled, signal), iconSize);
 
     const isGroupLabel = rest.isGroupLabel ? { marginLeft: 'var(--epods--space-inset-negative-xs)' } : {};
 
@@ -168,8 +174,7 @@ export const MainButtonOption = React.forwardRef(
         {...ariaSelected}
         {...ariaDisabled}
         onClick={(e) => {
-          //onToggle && onToggle(id)
-          onClick && onClick(e);
+          onClick?.(e);
         }}
         className={className + ' ' + css({ ...mainButtonStyle(disabled, signal, size), ...isGroupLabel })}
         {...rest}
@@ -195,15 +200,17 @@ export const MainButtonOption = React.forwardRef(
   }
 );
 
-export const SecondaryActions = ({ children, ...rest }) => {
+const ActionsWrapper = ({ children, ...rest }) => <div {...rest}>{children}</div>;
+
+export const SecondaryActions = ({ children }) => {
   return (
-    <div
+    <ActionsWrapper
       className="ml-s mr-xs pl-s border-left border-light d-flex"
-      onClick={(e) => {
+      onClick={(e: React.MouseEvent) => {
         e.stopPropagation();
       }}
     >
       {children}
-    </div>
+    </ActionsWrapper>
   );
 };

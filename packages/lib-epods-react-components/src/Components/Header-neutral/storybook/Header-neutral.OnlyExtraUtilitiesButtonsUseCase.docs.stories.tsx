@@ -39,6 +39,7 @@ export const OnlyExtraUtilitiesButtonUseCase = ({ ...args }: HeaderNeutralProps)
   const [isOCROpen, setIsOCROpen] = React.useState(false);
   const [isTOCOpen, setIsTOCOpen] = React.useState(false);
   const [css]: any = useStyletron();
+  const MARGIN_RIGHT_S2 = 'var(--epods--space-inset-s2)';
 
   const [isSearchActive, setIsSearchActive] = React.useState(false);
   const [isEditFileActive, setIsEditFileActive] = React.useState(false);
@@ -82,7 +83,7 @@ export const OnlyExtraUtilitiesButtonUseCase = ({ ...args }: HeaderNeutralProps)
         procedureType="EP"
         contextMenu={
           <Tooltip content="More actions">
-            <Button className="ml-s h-auto p-xs" theme="toggle" iconBefore="more_vert" aria-label="More actions" />
+            <Button className="ml-s" theme="toggle" iconBefore="more_vert" aria-label="More actions" size={args.size} />
           </Tooltip>
         }
       />
@@ -94,7 +95,7 @@ export const OnlyExtraUtilitiesButtonUseCase = ({ ...args }: HeaderNeutralProps)
           setIsTOCOpen(!isTOCOpen);
         }}
         style={{
-          marginRight: 'var(--epods--space-inset-s2)',
+          marginRight: MARGIN_RIGHT_S2,
           textWrap: 'nowrap',
         }}
         size={args.size}
@@ -104,7 +105,7 @@ export const OnlyExtraUtilitiesButtonUseCase = ({ ...args }: HeaderNeutralProps)
       <Button
         theme="toggle"
         style={{
-          marginRight: 'var(--epods--space-inset-s2)',
+          marginRight: MARGIN_RIGHT_S2,
         }}
         endEnhancer={<EqualizeViewers size="small" />}
         aria-label="equalise_viewers"
@@ -167,7 +168,7 @@ export const OnlyExtraUtilitiesButtonUseCase = ({ ...args }: HeaderNeutralProps)
           }}
           iconBefore="reports_statistics"
           style={{
-            marginRight: 'var(--epods--space-inset-s2)',
+            marginRight: MARGIN_RIGHT_S2,
             textWrap: 'nowrap',
           }}
           size={args.size}

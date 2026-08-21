@@ -3,6 +3,8 @@ import { Popover } from '../../Popover/index';
 import { ItemWrapper, MainButtonOption } from './DeclarativeView';
 import useOnClickOutside from '../../../Utilities/hooks/useOnClickOutside';
 
+const ItemControlContainer = ({ children, ...rest }) => <div {...rest}>{children}</div>;
+
 export const ParentItem = ({
   item,
   id,
@@ -30,11 +32,6 @@ export const ParentItem = ({
   });
 
   const { onKeyDown, ...restMainButtonProps } = mainButtonProps;
-  const ARROW_RIGHT = 39;
-  const ARROW_LEFT = 37;
-  /* 
-	const ariaSelected = selected ? {"aria-selected": "true"} : {}
-	const ariaDisabled = disabled ? {"aria-disabled": "true"} : {} */
 
   let timeoutID;
 
@@ -42,15 +39,15 @@ export const ParentItem = ({
 
   return (
     <div ref={ref} className={className} data-testid="item-list-parent-item">
-      <div
-        onMouseEnter={(e) => {
+      <ItemControlContainer
+        onMouseEnter={() => {
           openOnHover &&
-            setIsPopoverOpen((prev) => {
+            setIsPopoverOpen(() => {
               clearTimeout(timeoutID);
               return true;
             });
         }}
-        onMouseLeave={(e) => {
+        onMouseLeave={() => {
           if (openOnHover) {
             timeoutID = setTimeout(() => {
               setIsPopoverOpen(false);
@@ -96,7 +93,6 @@ export const ParentItem = ({
           >
             <MainButtonOption
               disabled={disabled}
-              /* childItems={item.subitems} */
               icon={icon}
               iconSize={iconSize}
               size={size}
@@ -105,26 +101,23 @@ export const ParentItem = ({
               aria-expanded={isPopoverOpen ? 'true' : 'false'}
               aria-haspopup="true"
               anchored={anchored}
-              onKeyDown={(e) => {
+              onKeyDown={(e: React.KeyboardEvent) => {
                 onKeyDown(e);
                 if (anchored == 'right') {
-                  if (e.keyCode == ARROW_LEFT) {
+                  if (e.key == 'ArrowLeft') {
                     setIsPopoverOpen(true);
                   }
-                } else {
-                  if (e.keyCode == ARROW_RIGHT) {
-                    setIsPopoverOpen(true);
-                  }
+                } else if (e.key == 'ArrowRight') {
+                  setIsPopoverOpen(true);
                 }
               }}
-              //iconAfter="navigate_next"
               {..._chevron}
             >
               {label}
             </MainButtonOption>
           </Popover>
         </ItemWrapper>
-      </div>
+      </ItemControlContainer>
       <span ref={splitSubitemsRef}></span>
     </div>
   );

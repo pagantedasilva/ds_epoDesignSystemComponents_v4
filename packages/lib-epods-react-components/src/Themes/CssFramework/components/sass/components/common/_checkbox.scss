@@ -59,6 +59,24 @@
     0 0 0 2.01px var(--epods--color-signal-error-border) !important;
   --epods--color-text-error: var(--epods--color-text-inverted);
 
+  /* Warning state */
+  --epods--checkbox-tickIconWarning: var(--epods--color-text-inverted);
+  --epods--checkbox-tickIconWarningDisabled: var(--epods--color-text-inverted);
+  --epods--checkbox-tickFillWarning: var(--epods--color-bg-inactive-boxes);
+  --epods--checkbox-tickFillWarningHover: var(--epods--color-bg-inactive-boxes-hover);
+  --epods--checkbox-tickFillWarningSelected: var(--epods--color-signal-warning-border);
+  --epods--radioGroup-tickFillWarningSelected: var(--epods--color-signal-warning-border);
+  --epods--checkbox-tickBorderWarning: var(--epods--color-signal-warning-border);
+  --epods--checkbox-tickBorderWarningHover: var(--epods--color-signal-warning-border);
+  --epods--checkbox-tickBorderWarningWidth: 1px;
+  --epods--checkbox-tickBorderWarningWidthUnchecked: 1px;
+  --epods--checkbox-tickShadowFocusWarning: 0 0 0 2.01px var(--epods--color-bg),
+    0 0 0 4.01px var(--epods--color-signal-warning-border) !important;
+  --epods--checkbox-tickShadowFocusWarningNoGap: 0 0 0 2.01px var(--epods--color-signal-warning-border) !important;
+  --epods--checkbox-tickShadowFocusWarningNoGapHover: var(--epods--color-bg) 0px 0px 0px 2.01px inset,
+    0 0 0 2.01px var(--epods--color-signal-warning-border) !important;
+  --epods--checkbox-caption-warning-color: var(--epods--color-text-disabled);
+
   /* Shapes */
   --epods--checkbox-label-color: var(--epods--color-text-primary);
   --epods--checkbox-label-horizontal-padding: 10px;

@@ -4,7 +4,7 @@ import { leads, statuses } from './mockData/exampleData';
 import { Datepicker } from '../../Datepicker';
 import { Column } from '../../Column';
 import { Select } from '../../Select';
-import { DemoTableTitleWithSearch, actionsColumnProps, tagTemplate } from './helpers';
+import { DemoTableTitleWithSearch, actionsColumnProps, checkboxColumnProps, tagTemplate } from './helpers';
 import { Value } from '../../Select/types';
 import { OnChangeParams } from 'baseui/select';
 import { DataTableSelectionMultipleChangeEvent, DataTableValueArray } from 'primereact/datatable';
@@ -17,7 +17,7 @@ export default {
 };
 
 export const MultipleFilters = () => {
-  const [selectedRows, setSelectedRows] = useState<DataTableValueArray | undefined>(undefined);
+  const [selectedRows, setSelectedRows] = useState<DataTableValueArray>([]);
   const [globalFilter, setGlobalFilter] = useState<string | null>(null);
   const [selectedStatus, setSelectedStatus] = useState<Value | undefined>(undefined);
 
@@ -26,6 +26,9 @@ export const MultipleFilters = () => {
     dateStr: rec.date,
     date: parseDate(rec.date || ''),
   }));
+
+  const isAllSelected = selectedRows?.length === leadsFormatted.length && leadsFormatted.length > 0;
+  const isIndeterminate = selectedRows?.length > 0 && selectedRows?.length < leadsFormatted.length;
 
   const header = <DemoTableTitleWithSearch setGlobalFilter={setGlobalFilter} />;
 
@@ -79,7 +82,15 @@ export const MultipleFilters = () => {
             setSelectedRows(e.value)
           }
         >
-          <Column selectionMode="multiple" style={{ width: '3em', borderRight: 'none' }} />
+          <Column
+            {...checkboxColumnProps({
+              isAllSelected,
+              isIndeterminate,
+              selectedRows,
+              setSelectedRows,
+              tableData: leadsFormatted,
+            })}
+          />
           <Column
             field="name"
             header="Name"

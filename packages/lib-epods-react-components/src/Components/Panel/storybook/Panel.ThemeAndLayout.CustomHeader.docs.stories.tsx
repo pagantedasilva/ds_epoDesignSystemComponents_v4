@@ -33,19 +33,14 @@ export const CustomHeader = () => {
         onChange={(e) => setValue(e.expanded)}
         title={
           <div className={'d-flex justify-content-between align-items-center w-100 ' + css({ height: '18px' })}>
-            <div>Panel title</div>
-            <div
-              className="d-flex align-items-center"
-              onClick={(e) => {
-                e.stopPropagation();
-              }}
-            >
-              <p className="mr-s my-0 text-ds-dark">{value ? '' : ' Panel subtitle '}</p>
-              <Button theme="tertiary" size="mini">
-                Button
-              </Button>
-            </div>
+            <span>Panel title</span>
+            {!value && <span className="mr-s my-0 text-ds-dark">Panel subtitle</span>}
           </div>
+        }
+        headerActions={
+          <Button theme="tertiary" size="compact">
+            Button
+          </Button>
         }
       >
         Use this area to add text, images or videos.

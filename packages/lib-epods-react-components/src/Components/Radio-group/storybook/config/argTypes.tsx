@@ -27,6 +27,20 @@ export const argTypes = {
     defaultValue: false,
     control: { type: 'boolean' },
   },
+  warning: {
+    description: 'Renders component in warning state',
+    table: {
+      category: 'Theme and layout',
+      type: {
+        summary: 'Boolean',
+      },
+      defaultValue: {
+        summary: false,
+      },
+    },
+    defaultValue: false,
+    control: { type: 'boolean' },
+  },
   required: {
     description: 'Renders component in required state',
     table: {

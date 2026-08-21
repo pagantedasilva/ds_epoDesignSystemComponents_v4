@@ -1,3 +1,5 @@
+/* eslint-disable sonarjs/no-duplicate-string */
+
 import React from 'react';
 import { render, cleanup, fireEvent, waitFor } from '@testing-library/react';
 import { axe, toHaveNoViolations } from 'jest-axe';
@@ -326,7 +328,7 @@ describe('Item component', () => {
             margin-left: var(--epods--space-inset-xs);
             width: 100%;
             overflow: hidden;
-            border-radius: 4px;
+            border-radius: var(--epods--border-radius);
             flex-grow: 1;
             display: flex;
         `);
@@ -341,7 +343,7 @@ describe('Item component', () => {
             align-items: center;
             overflow: hidden;
             width: 100%;
-            border-radius: 4px;
+            border-radius: var(--epods--border-radius);
             min-height: 26px;
             background-color: transparent;
             font-size: var(--epods--dropdown-default-font-size);

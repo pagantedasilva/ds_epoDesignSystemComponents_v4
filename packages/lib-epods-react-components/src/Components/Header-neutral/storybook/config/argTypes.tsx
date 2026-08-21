@@ -1,3 +1,5 @@
+const CATEGORY_PRODUCT_LOGO = 'Product Logo';
+
 export const argTypes = {
   size: {
     description: 'Defines the size of the component',
@@ -117,7 +119,7 @@ export const argTypes = {
     description: 'Product logo tooltip',
     defaultValue: '',
     table: {
-      category: 'Product Logo',
+      category: CATEGORY_PRODUCT_LOGO,
       disable: false,
       type: {
         summary: 'string',
@@ -134,7 +136,7 @@ export const argTypes = {
     description: 'Classname of the product logo',
     defaultValue: '',
     table: {
-      category: 'Product Logo',
+      category: CATEGORY_PRODUCT_LOGO,
       disable: false,
       type: {
         summary: 'string',
@@ -151,7 +153,7 @@ export const argTypes = {
     description: 'Render what icon is required (svg recommended)',
     defaultValue: '',
     table: {
-      category: 'Product Logo',
+      category: CATEGORY_PRODUCT_LOGO,
       disable: false,
       type: {
         summary: 'ReactNode',
@@ -166,7 +168,7 @@ export const argTypes = {
       'Shows product name as a tooltip when the viewport is less than value. The prop is correlated with the product name. See DFR usecase storybook.',
     defaultValue: 1280,
     table: {
-      category: 'Product Logo',
+      category: CATEGORY_PRODUCT_LOGO,
       disable: false,
       type: {
         summary: 'number',
@@ -301,7 +303,7 @@ export const argTypes = {
   },
   utilityConfigProps: {
     description:
-      'Props of utilities buttons and side canvas. Keys: help, 2ndWindow, settings, appSwitcher. Each key accepts buttonProps and sideCanvasProps. ' +
+      'Props of utilities buttons and side canvas. Keys: ai, help, 2ndWindow, settings, appSwitcher. Each key accepts buttonProps and sideCanvasProps. ' +
       'Use buttonProps.disableDefaultBehavior to suppress the default side canvas behaviour, ' +
       'so custom behaviour can be handled entirely via the onClick / onTouchStart callbacks.',
     defaultValue: undefined,

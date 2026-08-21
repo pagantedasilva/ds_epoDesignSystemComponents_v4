@@ -14,9 +14,33 @@ import useOnClickOutside from '../../Utilities/hooks/useOnClickOutside';
 
 const hasListSubItems = (item: any) => Array.isArray(item.subList) && item.subList.length > 0;
 
+const SEPARATOR_COLOR = 'var(--epods--color-border-light)';
+
+const ITEM_MARGIN = 'var(--epods--space-inset-s)';
+
+const getMinHeight = ({ isCustom, size }) => {
+  if (isCustom) {
+    return 'calc(var(--epods--list-item-custom-height) - 6px)';
+  }
+
+  if (['large', 'compact', 'mini'].includes(size)) {
+    return `calc(var(--epods--list-item-${size}-height) - 6px)`;
+  }
+
+  return 'calc(var(--epods--list-item-default-height) - 6px)';
+};
+
+const SubItemContentWrapper = (props: React.HTMLAttributes<HTMLDivElement>) => {
+  const { children, ...rest } = props;
+
+  return <div {...rest}>{children}</div>;
+};
+
 export const RenderBasicItemsList = (item: TItem & { size: any; isCustom: boolean }) => {
   const [css] = useStyletron();
+
   let enhancer;
+
   if (typeof item.icon == 'string') {
     enhancer = (
       <MIcon
@@ -26,7 +50,7 @@ export const RenderBasicItemsList = (item: TItem & { size: any; isCustom: boolea
         title={item.icon}
         className={css({
           flexShrink: '0',
-          marginRight: 'var(--epods--space-inset-s)',
+          marginRight: ITEM_MARGIN,
         })}
       />
     );
@@ -35,7 +59,7 @@ export const RenderBasicItemsList = (item: TItem & { size: any; isCustom: boolea
       <NoIcon
         className={css({
           flexShrink: '0',
-          marginRight: 'var(--epods--space-inset-s)',
+          marginRight: ITEM_MARGIN,
         })}
       />
     );
@@ -56,7 +80,7 @@ export const RenderBasicItemsList = (item: TItem & { size: any; isCustom: boolea
           data-testid="list-overrides-separator"
           className={css({
             height: '1px',
-            background: 'var(--epods--color-border-light)',
+            background: SEPARATOR_COLOR,
             width: '100%',
           })}
         ></div>
@@ -68,15 +92,7 @@ export const RenderBasicItemsList = (item: TItem & { size: any; isCustom: boolea
               justifyContent: 'space-between',
               alignItems: 'center',
               width: '100%',
-              minHeight: item.isCustom
-                ? 'calc(var(--epods--list-item-custom-height) - 6px)'
-                : item.size === 'large'
-                  ? 'calc(var(--epods--list-item-large-height) - 6px)'
-                  : item.size === 'compact'
-                    ? 'calc(var(--epods--list-item-compact-height) - 6px)'
-                    : item.size === 'mini'
-                      ? 'calc(var(--epods--list-item-mini-height) - 6px)'
-                      : 'calc(var(--epods--list-item-default-height) - 6px)',
+              minHeight: getMinHeight({ isCustom: item.isCustom, size: item.size }),
             })}
             id={itemId}
           >
@@ -113,7 +129,7 @@ export const RenderBasicItemsList = (item: TItem & { size: any; isCustom: boolea
               <MIcon icon="navigate_next" size="var(--epods--icon-small)" title="navigate_next" />
             )}
             {item.subItemContent && (
-              <div
+              <SubItemContentWrapper
                 onClick={(e) => {
                   e.stopPropagation();
                 }}
@@ -121,7 +137,7 @@ export const RenderBasicItemsList = (item: TItem & { size: any; isCustom: boolea
                 <StatefulPopover inverted content={item.subItemContent} placement={item.subItemPosition}>
                   <Button aria-label="Subitem Button" />
                 </StatefulPopover>
-              </div>
+              </SubItemContentWrapper>
             )}
           </div>
         </Popover>
@@ -138,7 +154,7 @@ export const RenderCheckboxItemsList = (item: TItem & { size: any; isCustom: boo
         <div
           className={css({
             height: '1px',
-            background: 'var(--epods--color-border-light)',
+            background: SEPARATOR_COLOR,
             width: '100%',
           })}
         ></div>
@@ -148,15 +164,7 @@ export const RenderCheckboxItemsList = (item: TItem & { size: any; isCustom: boo
             style={{
               display: 'flex',
               alignItems: 'center',
-              minHeight: item.isCustom
-                ? 'calc(var(--epods--list-item-custom-height) - 6px)'
-                : item.size === 'large'
-                  ? 'calc(var(--epods--list-item-large-height) - 6px)'
-                  : item.size === 'compact'
-                    ? 'calc(var(--epods--list-item-compact-height) - 6px)'
-                    : item.size === 'mini'
-                      ? 'calc(var(--epods--list-item-mini-height) - 6px)'
-                      : 'calc(var(--epods--list-item-default-height) - 6px)',
+              minHeight: getMinHeight({ isCustom: item.isCustom, size: item.size }),
             }}
           >
             <Checkbox
@@ -171,7 +179,7 @@ export const RenderCheckboxItemsList = (item: TItem & { size: any; isCustom: boo
                 },
               }}
             />
-            <span className={css({ marginLeft: 'var(--epods--space-inset-s)' })}>{item.label}</span>
+            <span className={css({ marginLeft: ITEM_MARGIN })}>{item.label}</span>
           </div>
         </Popover>
       )}
@@ -211,20 +219,48 @@ export const RenderChildComponents = ({
     epoDataAttributeValue: 'dropdown-button-item-list',
   });
 
+  const getItemLabel = (item: TItem) => {
+    if (customItem) {
+      return customItem(item);
+    }
+    return <RenderBasicItemsList {...item} size={size as TItem['size']} isCustom={!!isCustom} />;
+  };
+
+  const getChildMenu = (item: TItem) => {
+    const { subList } = item ?? {};
+
+    if (subList) {
+      return (
+        <RenderChildComponents
+          styleListContainer={styleListContainer}
+          close={close}
+          size={size}
+          onItemSelect={onItemSelect}
+          items={subList}
+          onCloseList={onCloseList}
+          onClickOutside={onClickOutside}
+          customItem={customItem}
+          isCustom={isCustom}
+        />
+      );
+    }
+    return null;
+  };
+
   return (
     <div ref={ref}>
       <StatefulMenu
         items={itemsParameter}
         onItemSelect={(item: any) => {
-          onCloseList && onCloseList();
-          onItemSelect && onItemSelect(item);
+          onCloseList?.();
+          onItemSelect?.(item);
         }}
         overrides={{
           List: {
             style: {
               boxShadow: '0 0 0 transparent',
               ...borderRadius('var(--epods--border-radius)'),
-              ...borderColor('var(--epods--color-border-light)'),
+              ...borderColor(SEPARATOR_COLOR),
               borderStyle: 'solid',
               ...borderWidth('var(--epods--border-width)'),
               ...styleListContainer,
@@ -237,28 +273,8 @@ export const RenderChildComponents = ({
           Option: {
             props: {
               'data-size': size,
-              getItemLabel: (item: any) => {
-                return customItem ? (
-                  customItem(item)
-                ) : (
-                  <RenderBasicItemsList {...item} size={size} isCustom={isCustom} />
-                );
-              },
-              getChildMenu: (item: any) => {
-                return item && item?.subList ? (
-                  <RenderChildComponents
-                    styleListContainer={styleListContainer}
-                    close={close}
-                    size={size}
-                    onItemSelect={onItemSelect}
-                    items={item.subList}
-                    onCloseList={onCloseList}
-                    onClickOutside={onClickOutside}
-                    customItem={customItem}
-                    isCustom={isCustom}
-                  />
-                ) : null;
-              },
+              getItemLabel,
+              getChildMenu,
               overrides: {
                 ListItem: {
                   style: ({ $selected, $isHighlighted, $disabled }: any) =>
@@ -288,7 +304,7 @@ export const overrides = (props: IDummyProps): MenuOverrides => {
       width: '300px',
     },
     size = 'default',
-    isCustom,
+    isCustom = false,
     hideFocusRing = false,
     onCloseList,
     customItem,
@@ -296,6 +312,18 @@ export const overrides = (props: IDummyProps): MenuOverrides => {
   } = props;
 
   const _focus = hideFocusRing ? { ':focus': { outline: 'none' } } : { ':focus': { ...focusRing } };
+
+  const getItemLabel = (item: TItem) => {
+    if (customItem) {
+      return customItem(item);
+    }
+
+    if (props.multiselect) {
+      return <RenderCheckboxItemsList {...item} size={size} isCustom={isCustom} />;
+    }
+
+    return <RenderBasicItemsList {...item} size={size} isCustom={isCustom} />;
+  };
 
   return {
     List: {
@@ -316,15 +344,7 @@ export const overrides = (props: IDummyProps): MenuOverrides => {
     Option: {
       props: {
         'data-size': size,
-        getItemLabel: (item: any) => {
-          return customItem ? (
-            customItem(item)
-          ) : props.multiselect ? (
-            <RenderCheckboxItemsList {...item} size={size} isCustom={isCustom} />
-          ) : (
-            <RenderBasicItemsList {...item} size={size} isCustom={isCustom} />
-          );
-        },
+        getItemLabel,
         getChildMenu: (item: any) => {
           return item.subList ? (
             <RenderChildComponents
@@ -342,7 +362,7 @@ export const overrides = (props: IDummyProps): MenuOverrides => {
         part: `epo-list-${meta.version}`,
         overrides: {
           ListItem: {
-            style: ({ $selected, $isHighlighted, $disabled, ...args }: any) => {
+            style: ({ $selected, $isHighlighted, $disabled }: any) => {
               return ListItemStyle({ $selected, $isHighlighted, $disabled, size, isCustom });
             },
           },

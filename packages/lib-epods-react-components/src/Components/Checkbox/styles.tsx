@@ -92,17 +92,23 @@ interface ICheckboxIcon {
   className: string;
 }
 
-export const CheckboxIcon = (disabled = false, error = false) => {
+const getCheckboxIconColor = (disabled: boolean, error: boolean, warning: boolean) => {
+  if (error) {
+    return disabled ? 'var(--epods--checkbox-tickIconErrorDisabled)' : 'var(--epods--checkbox-tickIconError)';
+  }
+  if (warning) {
+    return disabled ? 'var(--epods--checkbox-tickIconWarningDisabled)' : 'var(--epods--checkbox-tickIconWarning)';
+  }
+  if (disabled) {
+    return 'var(--epods--checkbox-tickIconDisabled)';
+  }
+  return 'var(--epods--color-text-inverted)';
+};
+
+export const CheckboxIcon = (disabled = false, error = false, warning = false) => {
   return {
     fill: 'var(--epods--color-text-inverted)',
-    color:
-      error && disabled
-        ? 'var(--epods--checkbox-tickIconErrorDisabled)'
-        : error
-          ? 'var(--epods--checkbox-tickIconError)'
-          : disabled
-            ? 'var(--epods--checkbox-tickIconDisabled)'
-            : 'var(--epods--color-text-inverted)',
+    color: getCheckboxIconColor(disabled, error, warning),
     fontSize: '16px',
     width: '16px',
     height: '16px',
@@ -229,6 +235,7 @@ export enum State {
 export enum FormState {
   DEFAULT = 'DEFAULT',
   ERROR = 'ERROR',
+  WARNING = 'WARNING',
 }
 export enum PseudoState {
   DEFAULT = 'DEFAULT',
@@ -286,6 +293,27 @@ export const ALL_STYLES = {
         justifyContent: 'center',
       },
     },
+    [FormState.WARNING]: {
+      [PseudoState.DEFAULT]: {
+        backgroundColor: 'var(--epods--checkbox-tickFillWarningSelected)',
+        ...borderColor('var(--epods--checkbox-tickBorderWarning)'),
+        display: 'flex',
+        alignItems: 'center',
+        justifyContent: 'center',
+      },
+      [PseudoState.HOVER]: {
+        backgroundColor: 'var(--epods--checkbox-tickFillWarning)',
+        ...borderColor('var(--epods--checkbox-tickBorderWarning)'),
+        display: 'flex',
+        alignItems: 'center',
+        justifyContent: 'center',
+      },
+      [PseudoState.DISABLED]: {
+        display: 'flex',
+        alignItems: 'center',
+        justifyContent: 'center',
+      },
+    },
   },
   [State.UNCHECKED]: {
     [FormState.DEFAULT]: {
@@ -320,6 +348,21 @@ export const ALL_STYLES = {
         // Not on DS
       },
     },
+    [FormState.WARNING]: {
+      [PseudoState.DEFAULT]: {
+        backgroundColor: 'var(--epods--checkbox-tickFillWarning)',
+        ...borderColor('var(--epods--checkbox-tickBorderWarning)'),
+        boxShadow: 'var(--epods--checkbox-tickShadow)var(--epods--color-bg) 0px 0px 0px 2.01px inset',
+      },
+      [PseudoState.HOVER]: {
+        backgroundColor: 'var(--epods--checkbox-tickFillWarningHover)',
+        ...borderColor('var(--epods--checkbox-tickBorderWarningHover)'),
+        boxShadow: 'var(--epods--checkbox-tickShadow)',
+      },
+      [PseudoState.DISABLED]: {
+        // Not on DS
+      },
+    },
   },
 };
 
@@ -333,7 +376,7 @@ export const CheckboxCheckmark = (
   checkboxSize: string
 ): ConfigurationOverride => {
   const state = $checked || $isIndeterminate ? State.CHECKED : State.UNCHECKED;
-  const formState = props.error ? FormState.ERROR : FormState.DEFAULT;
+  const formState = props.error ? FormState.ERROR : props.warning ? FormState.WARNING : FormState.DEFAULT;
   const pseudoState = $disabled ? PseudoState.DISABLED : $isHovered ? PseudoState.HOVER : PseudoState.DEFAULT;
   const styles = ALL_STYLES[state][formState][pseudoState];
 
@@ -354,12 +397,16 @@ export const CheckboxCheckmark = (
     ...borderColor('transparent'),
     ...borderRadius('var(--epods--border-radius)'),
     ...styles,
-    // if it has an error, override focus ring color
+    // if it has an error or warning, override focus ring color
     ...(props.error
       ? {
           '--epods--color-bg-primary': 'var(--epods--color-bg-toggle-error)',
         }
-      : {}),
+      : props.warning
+        ? {
+            '--epods--color-bg-primary': 'var(--epods--checkbox-tickFillWarningSelected)',
+          }
+        : {}),
     ...(!$disabled && $isFocused
       ? $checked || $isIndeterminate
         ? // if checked, add the focusring with gap, otherwise, merge inner box

@@ -10,6 +10,9 @@ import { PLACEMENT } from 'baseui/popover';
 import { Tooltip } from '../../Tooltip';
 import useScreenSize from '../../../Utilities/hooks/useScreenSize';
 import { FloatingDropdownMenu, IMenuItem } from '../../Floating-ui';
+import { AiStarsGradient } from './AiStarsGradient';
+
+const SPACE_INSET_XS = 'var(--epods--space-inset-xs)';
 
 export const getTooltip = (isOpen: boolean, defaultTooltip, tooltip?: TooltipType) => {
   if (!tooltip) return defaultTooltip;
@@ -23,6 +26,11 @@ export const getTooltip = (isOpen: boolean, defaultTooltip, tooltip?: TooltipTyp
 
 export const getButtonKey = (type: ActiveSideCanvas, label: string, index: number) => {
   return type !== ActiveSideCanvas.NONE ? type : `${label}-${index}`;
+};
+
+/** The AI utility uses a gradient icon, so it needs its own rendering branch. */
+const renderUtilityIcon = (type: ActiveSideCanvas, icon: string, size = 'medium') => {
+  return type === ActiveSideCanvas.AI ? <AiStarsGradient size={size} /> : <MIcon icon={icon} size={size} />;
 };
 
 export const Utilities: React.FunctionComponent<
@@ -41,32 +49,6 @@ export const Utilities: React.FunctionComponent<
   isSideCanvasOpen,
   buttonRefMap,
 }) => {
-  /**
-   * Default values for tooltip utilities button
-   */
-  const DEFAULT_TOOLTIPS = {
-    [ActiveSideCanvas.SECOND_WINDOW]: getTooltip(
-      false,
-      '2nd window',
-      utilityConfigProps?.[ActiveSideCanvas.SECOND_WINDOW]?.buttonProps?.tooltip
-    ),
-    [ActiveSideCanvas.HELP]: getTooltip(
-      false,
-      'Help',
-      utilityConfigProps?.[ActiveSideCanvas.HELP]?.buttonProps?.tooltip
-    ),
-    [ActiveSideCanvas.SETTINGS]: getTooltip(
-      false,
-      'Settings',
-      utilityConfigProps?.[ActiveSideCanvas.SETTINGS]?.buttonProps?.tooltip
-    ),
-    [ActiveSideCanvas.APP_SWITCHER]: getTooltip(
-      false,
-      'App switcher',
-      utilityConfigProps?.[ActiveSideCanvas.APP_SWITCHER]?.buttonProps?.tooltip
-    ),
-  };
-
   const [css] = useStyletron();
   const viewPortSize = useScreenSize();
 
@@ -88,6 +70,12 @@ export const Utilities: React.FunctionComponent<
     matomoId: string;
     label: string;
   }[] = [
+    {
+      key: ActiveSideCanvas.AI,
+      icon: 'ai_stars',
+      matomoId: 'ds-header-ai-button',
+      label: 'AI',
+    },
     {
       key: ActiveSideCanvas.SECOND_WINDOW,
       icon: 'window_expand',
@@ -114,32 +102,34 @@ export const Utilities: React.FunctionComponent<
     },
   ];
 
-  const utilitiesButtons = () => {
-    let utilities: IUtilityButtonType[] = [];
+  const CANVAS_BACKED_BUTTONS = new Set(canvasButtonConfigs.map(({ key }) => key));
 
-    /**
-     * Due to a11y
-     */
-    if (Array.isArray(extraUtilityActions) && extraUtilityActions.length > 0) {
-      const extraUtilitiesIcons = extraUtilityActions.map((extraIcon) => ({
-        icon: extraIcon.icon,
-        onClickCallback: extraIcon.onClickCallback,
-        onTouchStartCallback: extraIcon.onTouchStartCallback,
-        type: ActiveSideCanvas.NONE,
-        isActive: extraIcon.isActive,
-        label: extraIcon.label,
-        tooltip: extraIcon.tooltip,
-        dataMatomoId: extraIcon.label,
-        dataProjectMatomoId: extraIcon.dataProjectMatomoId,
-      }));
+  const DEFAULT_TOOLTIPS = Object.fromEntries(
+    canvasButtonConfigs.map(({ key, label }) => [
+      key,
+      getTooltip(false, label, utilityConfigProps?.[key]?.buttonProps?.tooltip),
+    ])
+  ) as Record<ActiveSideCanvas, string>;
 
-      utilities = [...extraUtilitiesIcons];
-    }
+  const utilitiesButtons = (): IUtilityButtonType[] => {
+    const extraUtilities: IUtilityButtonType[] = (extraUtilityActions ?? []).map((extraIcon) => ({
+      icon: extraIcon.icon,
+      onClickCallback: extraIcon.onClickCallback,
+      onTouchStartCallback: extraIcon.onTouchStartCallback,
+      type: ActiveSideCanvas.NONE,
+      isActive: extraIcon.isActive,
+      label: extraIcon.label,
+      tooltip: extraIcon.tooltip,
+      dataMatomoId: extraIcon.label,
+      dataProjectMatomoId: extraIcon.dataProjectMatomoId,
+    }));
 
-    for (const { key, icon, matomoId, label } of canvasButtonConfigs) {
+    const canvasUtilities: IUtilityButtonType[] = canvasButtonConfigs.flatMap(({ key, icon, matomoId, label }) => {
       const buttonProps = utilityConfigProps?.[key]?.buttonProps;
-      if (buttonProps?.isEnabled) {
-        utilities.push({
+      if (!buttonProps?.isEnabled) return [];
+
+      return [
+        {
           label: getTooltip(activeSideCanvas === ActiveSideCanvas.NONE, label, buttonProps.tooltip),
           type: key,
           icon,
@@ -148,11 +138,12 @@ export const Utilities: React.FunctionComponent<
           dataMatomoId: matomoId,
           dataProjectMatomoId: buttonProps.dataProjectMatomoId,
           disableDefaultBehavior: buttonProps.disableDefaultBehavior,
-        });
-      }
-    }
+          isActive: buttonProps.isActive,
+        },
+      ];
+    });
 
-    return utilities;
+    return [...extraUtilities, ...canvasUtilities];
   };
 
   const utilitiesList = React.useMemo(
@@ -160,29 +151,13 @@ export const Utilities: React.FunctionComponent<
     [extraUtilityActions, utilityConfigProps, activeSideCanvas]
   );
 
-  const isSelectedInternalButton = (type) => {
-    if (Object.values(ActiveSideCanvas).includes(activeSideCanvas)) {
-      return type === activeSideCanvas;
-    }
-  };
+  const isSelectedInternalButton = (type: ActiveSideCanvas) => type === activeSideCanvas;
 
   const onUtilityAction = ({ event, type, onClickCallback, disableDefaultBehavior }) => {
-    if (!disableDefaultBehavior && updateCanvasState) {
-      if (
-        type === ActiveSideCanvas.APP_SWITCHER ||
-        type === ActiveSideCanvas.HELP ||
-        type === ActiveSideCanvas.SETTINGS ||
-        type === ActiveSideCanvas.SECOND_WINDOW
-      ) {
-        /**
-         * Open or close side canvas depending on the current state
-         */
-        updateCanvasState(type);
-      }
+    if (!disableDefaultBehavior && updateCanvasState && CANVAS_BACKED_BUTTONS.has(type)) {
+      updateCanvasState(type);
     }
-    if (onClickCallback) {
-      onClickCallback(event);
-    }
+    onClickCallback?.(event);
   };
 
   const getTooltipOrDropdownLabel = (type: ActiveSideCanvas, itemTooltip?: TooltipType, fallbackLabel?: string) => {
@@ -190,14 +165,15 @@ export const Utilities: React.FunctionComponent<
       return getTooltip(false, fallbackLabel ?? '', itemTooltip);
     }
 
-    const canvasState = activeSideCanvas === type && isSideCanvasOpen;
-    return getTooltip(canvasState, DEFAULT_TOOLTIPS[type], utilityConfigProps?.[type]?.buttonProps?.tooltip);
+    const buttonProps = utilityConfigProps?.[type]?.buttonProps;
+    const canvasState = buttonProps?.isActive ? buttonProps.isActive() : activeSideCanvas === type && isSideCanvasOpen;
+    return getTooltip(canvasState, DEFAULT_TOOLTIPS[type], buttonProps?.tooltip);
   };
 
   const dropdownItems: IMenuItem[] = utilitiesList.map((utility, index) => ({
     id: index,
     label: getTooltipOrDropdownLabel(utility.type, utility.tooltip, utility.label),
-    icon: <MIcon icon={utility.icon} size="medium" />,
+    icon: renderUtilityIcon(utility.type, utility.icon, 'medium'),
   }));
 
   return (
@@ -214,12 +190,12 @@ export const Utilities: React.FunctionComponent<
             ulListWrapperStyles: {
               display: 'flex',
               flexDirection: 'column',
-              gap: 'var(--epods--space-inset-xs)',
+              gap: SPACE_INSET_XS,
             },
 
             menuItemRootStyles: {
-              paddingTop: 'var(--epods--space-inset-xs)',
-              paddingBottom: 'var(--epods--space-inset-xs)',
+              paddingTop: SPACE_INSET_XS,
+              paddingBottom: SPACE_INSET_XS,
             },
             menuItemLabelStyles: {
               fontWeight: 'var(--epods--text-regular-font-weight)',
@@ -309,7 +285,7 @@ export const Utilities: React.FunctionComponent<
                           }),
                         },
                       }}
-                      endEnhancer={<MIcon icon={icon} size="var(--epods--icon-medium)" />}
+                      endEnhancer={renderUtilityIcon(type, icon)}
                     />
                   </Tooltip>
                 </span>

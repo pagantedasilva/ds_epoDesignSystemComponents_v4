@@ -51,6 +51,7 @@ export const View = forwardRef<HTMLElement, IDummyProps>((props, ref) => {
   const settingsButtonRef = React.useRef<HTMLSpanElement>(null);
   const helpButtonRef = React.useRef<HTMLSpanElement>(null);
   const appSwitcherButtonRef = React.useRef<HTMLSpanElement>(null);
+  const aiButtonRef = React.useRef<HTMLSpanElement>(null);
 
   // Mapping of ActiveSideCanvas to their corresponding button refs
   const buttonRefMap: Record<ActiveSideCanvas, React.RefObject<HTMLSpanElement> | undefined> = {
@@ -59,6 +60,7 @@ export const View = forwardRef<HTMLElement, IDummyProps>((props, ref) => {
     [ActiveSideCanvas.APP_SWITCHER]: appSwitcherButtonRef,
     [ActiveSideCanvas.KS]: undefined,
     [ActiveSideCanvas.NONE]: undefined,
+    [ActiveSideCanvas.AI]: aiButtonRef,
     [ActiveSideCanvas.SECOND_WINDOW]: undefined,
     [ActiveSideCanvas.EXTERNAL]: undefined,
   };
@@ -90,14 +92,18 @@ export const View = forwardRef<HTMLElement, IDummyProps>((props, ref) => {
   const headerContainerStyle = headerRootStyles({ size, zIndex });
 
   const handleUtilityClick = (canvas: ActiveSideCanvas) => {
-    const isValidCanvas = [ActiveSideCanvas.HELP, ActiveSideCanvas.APP_SWITCHER, ActiveSideCanvas.SETTINGS].includes(
-      canvas
-    );
+    const isValidCanvas = [
+      ActiveSideCanvas.HELP,
+      ActiveSideCanvas.APP_SWITCHER,
+      ActiveSideCanvas.SETTINGS,
+      ActiveSideCanvas.AI,
+    ].includes(canvas);
 
     if (isHeaderSideCanvasOpen) {
       const shouldClose = activeSideCanvas === canvas || canvas === ActiveSideCanvas.SECOND_WINDOW;
+      const nextCanvas = shouldClose || !isValidCanvas ? ActiveSideCanvas.NONE : canvas;
       setIsHeaderSideCanvasOpen(!shouldClose);
-      setActiveSideCanvas(shouldClose ? ActiveSideCanvas.NONE : isValidCanvas ? canvas : ActiveSideCanvas.NONE);
+      setActiveSideCanvas(nextCanvas);
     } else {
       setIsHeaderSideCanvasOpen(isValidCanvas);
       setActiveSideCanvas(isValidCanvas ? canvas : ActiveSideCanvas.NONE);
@@ -214,6 +220,12 @@ export const View = forwardRef<HTMLElement, IDummyProps>((props, ref) => {
         {...sideCanvasProps}
       >
         <div>
+          {activeSideCanvas === ActiveSideCanvas.AI && (
+            <>
+              {renderSideCanvasHeader(ActiveSideCanvas.AI)}
+              {renderContainer(ActiveSideCanvas.AI)}
+            </>
+          )}
           {activeSideCanvas === ActiveSideCanvas.SETTINGS && (
             <>
               {renderSideCanvasHeader(ActiveSideCanvas.SETTINGS)}

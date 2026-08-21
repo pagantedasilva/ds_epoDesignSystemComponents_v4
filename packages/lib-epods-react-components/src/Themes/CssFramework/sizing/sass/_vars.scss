@@ -134,6 +134,8 @@
 
   /***/
   /* Spacing - Inset square */
+  /* Figma visual spacing values = padding + border
+  /* use them when no border is present
   /* ------------------------- */
   --epods--space-inset-xxxs: 2px;
   --epods--space-inset-xxs: 2px;
@@ -148,6 +150,24 @@
   --epods--space-inset-l: 28px;
   --epods--space-inset-xl: 56px;
   --epods--space-inset-xxl: 84px;
+
+  /***/
+  /* real css padding values without border
+  /* WORKAROUND: not covered by design tokens
+  /* ------------------------- */
+  --epods--space-padding-xxxs: 1px;
+  --epods--space-padding-xxs: 1px;
+  --epods--space-padding-xs: 2px;
+  --epods--space-padding-xs2: 3px;
+  --epods--space-padding-s: 6px;
+  --epods--space-padding-s2: 10px;
+  --epods--space-padding-s3: 11px;
+  --epods--space-padding-m: 13px;
+  --epods--space-padding-m1: 17px;
+  --epods--space-padding-m2: 20px;
+  --epods--space-padding-l: 27px;
+  --epods--space-padding-xl: 55px;
+  --epods--space-padding-xxl: 83px;
 
   /***/
   /* Spacing - NEGATIVE Inset :: CSS checker have issues with minimized css and calc() operations */

@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { FormControlFieldset } from '../../Form-control';
 import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
 import { Primary } from '@storybook/addon-docs';
-import { Checkbox, CheckboxProps } from '..';
+import { Checkbox } from '..';
 
 export default {
   title: 'Forms/Checkbox/Patterns/Vertical Layout',
@@ -93,6 +93,46 @@ export const VerticalLayout = (args: any) => {
                 description={args.description || 'Checkbox label'}
                 isIndeterminate
                 error
+                checked={valueThird}
+                onChange={(e: any) => setValueThird(e.target.checked)}
+              >
+                {args.children || 'Short label'}
+              </Checkbox>
+            </div>
+          </>
+        </FormControlFieldset>
+      </div>
+      <div style={{ minWidth: '200px', maxWidth: '300px' }} className="pb-m w-8-24">
+        <FormControlFieldset label="Warning:" warning caption="Caption group" className="h-100 ml-xs">
+          <>
+            <div className="w-100">
+              <Checkbox
+                warning
+                aria-label="Checkbox label"
+                checked={valueFirst}
+                onChange={(e: any) => setValueFirst(e.target.checked)}
+                description={args.description || 'Optional text'}
+              >
+                {args.children || 'Long checkbox item label'}
+              </Checkbox>
+            </div>
+            <div className="w-100">
+              <Checkbox
+                aria-label="Checkbox label"
+                description={args.description || 'Optional text'}
+                checked={valueSecond}
+                onChange={(e: any) => setValueSecond(e.target.checked)}
+                warning
+              >
+                {args.children || 'Checkbox label'}
+              </Checkbox>
+            </div>
+            <div className="w-100">
+              <Checkbox
+                aria-label="Checkbox label"
+                description={args.description || 'Checkbox label'}
+                isIndeterminate
+                warning
                 checked={valueThird}
                 onChange={(e: any) => setValueThird(e.target.checked)}
               >

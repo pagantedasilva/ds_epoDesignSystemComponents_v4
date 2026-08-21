@@ -21,6 +21,7 @@ describe('Checkbox component', () => {
   );
 
   afterEach(cleanup);
+
   expect.extend(toHaveNoViolations);
 
   test('has no a11y errors', async () => {
@@ -138,6 +139,28 @@ describe('Checkbox component', () => {
 
     const { container } = render(<CheckboxWithTheme />);
     expect(container.querySelector('.icon-remove')).toBeInTheDocument();
+  });
+
+  test('is rendered in warning state without leaking the prop to the DOM', () => {
+    const CheckboxWithTheme = wrappedWithTheme(
+      <Checkbox
+        data-testid="epo-checkbox"
+        aria-label="Checkbox label"
+        id="test-id"
+        name="test-name"
+        description="Medium description"
+        warning
+        checked
+      >
+        Checkbox label
+      </Checkbox>
+    );
+
+    const { container } = render(<CheckboxWithTheme />);
+    expect(screen.getByTestId('epo-checkbox')).toBeInTheDocument();
+    expect(screen.getByText('Checkbox label', { selector: 'label > div > div' })).toBeInTheDocument();
+    // `warning` is a custom prop and must not be forwarded to the underlying input element
+    expect(container.querySelector('input[warning]')).not.toBeInTheDocument();
   });
 
   test('is rendered with override', async () => {

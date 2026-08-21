@@ -10,24 +10,35 @@ import {
 import { IDummyProps } from './types';
 import { ConfigurationOverride } from 'baseui/helpers/overrides';
 
+const COLOR_BORDER_LIGHT = 'var(--epods--color-border-light)';
+const COLOR_BG = 'var(--epods--color-bg)';
+const COLOR_TEXT_DS_DARK = 'var(--epods--color-text-ds-dark)';
+const BORDER_RADIUS_SM = 'var(--epods--border-radius-sm)';
+const BORDER_RADIUS_LG = 'var(--epods--border-radius-lg)';
+const SPACE_INSET_M = 'var(--epods--space-inset-m)';
+
+const PRESET_ROUNDERS = ['rounded', 'rounded-0', 'rounded-sm', 'rounded-lg'];
+const PRESET_FIRST_ROUNDERS = ['rounded-first', 'rounded-sm-first', 'rounded-lg-first'];
+const PRESET_LAST_ROUNDERS = ['rounded-last', 'rounded-sm-last', 'rounded-lg-last'];
+
 const roundersHeader: { [key: string]: string } = {
   rounded: 'var(--epods--panel-header_border-radius)',
-  'rounded-sm': 'var(--epods--border-radius-sm)',
-  'rounded-lg': 'var(--epods--border-radius-lg)',
+  'rounded-sm': BORDER_RADIUS_SM,
+  'rounded-lg': BORDER_RADIUS_LG,
   'rounded-0': '0px',
   'rounded-first': 'var(--epods--border-radius)',
-  'rounded-sm-first': 'var(--epods--border-radius-sm)',
-  'rounded-lg-first': 'var(--epods--border-radius-lg)',
+  'rounded-sm-first': BORDER_RADIUS_SM,
+  'rounded-lg-first': BORDER_RADIUS_LG,
 };
 
 const roundersContent: { [key: string]: string } = {
   rounded: 'var(--epods--panel-border-radius)',
-  'rounded-sm': 'var(--epods--border-radius-sm)',
-  'rounded-lg': 'var(--epods--border-radius-lg)',
+  'rounded-sm': BORDER_RADIUS_SM,
+  'rounded-lg': BORDER_RADIUS_LG,
   'rounded-0': '0px',
   'rounded-last': 'var(--epods--border-radius)',
-  'rounded-sm-last': 'var(--epods--border-radius-sm)',
-  'rounded-lg-last': 'var(--epods--border-radius-lg)',
+  'rounded-sm-last': BORDER_RADIUS_SM,
+  'rounded-lg-last': BORDER_RADIUS_LG,
 };
 
 const sizes: { [key: string]: string } = {
@@ -58,12 +69,12 @@ const InputContainerInfo: StyleObject = {
 };
 
 const InputContainerNeutral: StyleObject = {
-  backgroundColor: 'var(--epods--color-bg)',
+  backgroundColor: COLOR_BG,
   ...borderColor('var(--epods--color-border)'),
 };
 const InputContainerDefault: StyleObject = {
   backgroundColor: 'var(--epods--color-bg-second-elevation)',
-  ...borderColor('var(--epods--color-border-light)'),
+  ...borderColor(COLOR_BORDER_LIGHT),
 };
 const InputContainerPhantom: StyleObject = {
   backgroundColor: 'transparent',
@@ -105,9 +116,9 @@ export const PanelContainerStyles = ({
   hideBorderLeft,
   hideSeparator,
 }: IDummyProps): ConfigurationOverride => {
-  const isPresetRounders = ['rounded', 'rounded-0', 'rounded-sm', 'rounded-lg'].includes(rounded);
-  const isPresetLastRounders = ['rounded-last', 'rounded-sm-last', 'rounded-lg-last'].includes(rounded);
-  const isPresetFirstRounders = ['rounded-first', 'rounded-sm-first', 'rounded-lg-first'].includes(rounded);
+  const isPresetRounders = PRESET_ROUNDERS.includes(rounded);
+  const isPresetLastRounders = PRESET_LAST_ROUNDERS.includes(rounded);
+  const isPresetFirstRounders = PRESET_FIRST_ROUNDERS.includes(rounded);
 
   const getRoundersDefinition = () => {
     if (theme === 'phantom') return borderRadius('0px');
@@ -142,7 +153,7 @@ export const PanelContainerStyles = ({
 
   const getPhantomBorder = () => ({
     ...borderWidth('0px'),
-    borderColor: 'var(--epods--color-border-light)',
+    borderColor: COLOR_BORDER_LIGHT,
     borderBottomWidth: hideSeparator ? '0' : '1px',
   });
 
@@ -176,15 +187,7 @@ export const PanelContainerStyles = ({
 };
 
 export const panelContentStyles = ({ rounded = 'rounded-0', contentBackground }: IDummyProps) => {
-  const isPresetRounders = [
-    'rounded',
-    'rounded-0',
-    'rounded-sm',
-    'rounded-lg',
-    'rounded-last',
-    'rounded-sm-last',
-    'rounded-lg-last',
-  ].includes(rounded);
+  const isPresetRounders = [...PRESET_ROUNDERS, ...PRESET_LAST_ROUNDERS].includes(rounded);
   const roundersDefinition = isPresetRounders ? roundersContent[rounded] : rounded;
 
   return {
@@ -194,8 +197,8 @@ export const panelContentStyles = ({ rounded = 'rounded-0', contentBackground }:
         borderBottomRightRadius: roundersDefinition,
         borderBottomLeftRadius: roundersDefinition,
         transitionDuration: '0s',
-        backgroundColor: contentBackground || 'var(--epods--color-bg-second-elevation)',
-        color: 'var(--epods--color-text-ds-dark)',
+        backgroundColor: contentBackground || COLOR_BG,
+        color: COLOR_TEXT_DS_DARK,
       };
     },
   };
@@ -203,11 +206,11 @@ export const panelContentStyles = ({ rounded = 'rounded-0', contentBackground }:
 
 export const verticalDividerStyles = {
   width: '1px',
-  backgroundColor: 'var(--epods--color-border-light)',
+  backgroundColor: COLOR_BORDER_LIGHT,
 };
 export const verticalDividerWrapperStyles = {
-  width: 'var(--epods--space-inset-m)',
-  minWidth: 'var(--epods--space-inset-m)',
+  width: SPACE_INSET_M,
+  minWidth: SPACE_INSET_M,
 };
 
 export const contentStyles = ({
@@ -219,15 +222,6 @@ export const contentStyles = ({
   hideHorizontalSpacing,
   hideVerticalSpacing,
 }: IDummyProps): StyleObject => {
-  const isPresetRounders = [
-    'rounded',
-    'rounded-0',
-    'rounded-sm',
-    'rounded-lg',
-    'rounded-last',
-    'rounded-sm-last',
-    'rounded-lg-last',
-  ].includes(rounded);
   const isPhantom = theme === 'phantom';
 
   const _separator =
@@ -236,12 +230,12 @@ export const contentStyles = ({
           borderTopWidth: '0px',
         }
       : {
-          borderTopColor: 'var(--epods--color-border-light)',
+          borderTopColor: COLOR_BORDER_LIGHT,
           borderTopStyle: 'solid',
           borderTopWidth: '1px',
         };
-  const horizontalSpacing = hideHorizontalSpacing ? '0' : 'var(--epods--space-inset-m)';
-  const verticalSpacing = hideVerticalSpacing ? '0' : 'var(--epods--space-inset-m)';
+  const horizontalSpacing = hideHorizontalSpacing ? '0' : SPACE_INSET_M;
+  const verticalSpacing = hideVerticalSpacing ? '0' : SPACE_INSET_M;
 
   return {
     ...marginSize('0', '0', '0', '0'),
@@ -270,9 +264,9 @@ export const panelHeaderStyles = ({
   headerBackground,
   chevronPlacement,
 }: IDummyProps): any => {
-  const isPresetRounders = ['rounded', 'rounded-0', 'rounded-sm', 'rounded-lg'].includes(rounded);
-  const isPresetLastRounders = ['rounded-last', 'rounded-sm-last', 'rounded-lg-last'].includes(rounded);
-  const isPresetFirstRounders = ['rounded-first', 'rounded-sm-first', 'rounded-lg-first'].includes(rounded);
+  const isPresetRounders = PRESET_ROUNDERS.includes(rounded);
+  const isPresetLastRounders = PRESET_LAST_ROUNDERS.includes(rounded);
+  const isPresetFirstRounders = PRESET_FIRST_ROUNDERS.includes(rounded);
 
   const getRoundersDefinition = () => {
     if (isPresetRounders) return borderRadius(roundersContent[rounded]);
@@ -298,13 +292,20 @@ export const panelHeaderStyles = ({
     if (size === 'large') {
       return sizes.default;
     }
-    return 'var(--epods--space-inset-m)';
+    return SPACE_INSET_M;
+  };
+
+  const getHeaderBackground = () => {
+    if (secondLevel) {
+      return 'rgba(255, 255, 255, 0.5)';
+    }
+    return headerBackground || COLOR_BG;
   };
 
   return {
     style: ({ $isFocused, $expanded, ...rest }) => {
       return {
-        color: secondLevel ? 'var(--epods--color-text-button-tertiary)' : 'var(--epods--color-text-ds-dark)',
+        color: secondLevel ? 'var(--epods--color-text-button-tertiary)' : COLOR_TEXT_DS_DARK,
         fontSize:
           secondLevel || size === 'mini'
             ? 'var(--epods--subpanel-header_text-size)'
@@ -312,21 +313,21 @@ export const panelHeaderStyles = ({
         ...borderWidth('0'),
         lineHeight:
           size === 'mini' ? 'var(--epods--panel-header_text-height-mini)' : 'var(--epods--panel-header_text-height)',
-        justifyContent: chevronPlacement == 'right' ? 'space-between' : 'flex-end',
-        flexFlow: chevronPlacement == 'right' ? 'row' : 'row-reverse',
+        justifyContent: chevronPlacement === 'right' ? 'space-between' : 'flex-end',
+        flexFlow: chevronPlacement === 'right' ? 'row' : 'row-reverse',
         ...roundedDefinitionsOpen($expanded),
-        backgroundColor: secondLevel
-          ? 'rgba(255, 255, 255, 0.5)'
-          : headerBackground
-            ? headerBackground
-            : 'var(--epods--color-bg-second-elevation)',
+        backgroundColor: getHeaderBackground(),
         ...paddingSize(sizesDefinition, getHorizontalSpacing(), sizesDefinition, getHorizontalSpacing()),
         ':hover': {
-          color: 'var(--epods--color-text-ds-dark)',
+          color: COLOR_TEXT_DS_DARK,
         },
         ':focus': {
           outline: '2.01px solid var(--epods--color-border-focus) !important',
           outlineOffset: '0 !important',
+          // Raise the focused header so its outline paints above adjacent
+          // (e.g. sticky) headers instead of being covered by their background.
+          // Only takes effect when the header is positioned (sticky/relative).
+          zIndex: 1, // No DS variable available for stacking order
         },
       };
     },

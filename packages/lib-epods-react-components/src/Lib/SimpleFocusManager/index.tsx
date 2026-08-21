@@ -204,7 +204,7 @@ export const useSimpleFocusManager = (customConfig = {}) => {
 	 * Other Utilities
 	 */
 	const getFocusableElements = (referencedItem) => {
-		const FOCUSABLE_SELECTORS = 'button:not([disabled]), [href]:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"]:not([disabled]))';
+		const FOCUSABLE_SELECTORS = 'button:not([disabled]), [href]:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"]):not([disabled])';
 		return referencedItem.current.querySelectorAll(FOCUSABLE_SELECTORS)
 	}
 

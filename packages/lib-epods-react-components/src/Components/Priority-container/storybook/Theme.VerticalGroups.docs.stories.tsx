@@ -2,15 +2,27 @@ import React from 'react';
 
 import { PriorityContainer } from '..';
 
-import { useStyletron } from 'styletron-react';
 import { Button, TButton } from '../../Button';
 import { ButtonGroup } from '../../Button-group';
 import ToggleDropdownButton from '../Components/ToggleDropdownButton';
 
+const INSET_SPACE = 'var(--epods--space-inset-s)';
+
 export default {
   title: 'Navigation/PriorityContainer/Theme/Customise Item Properties When Collapsed',
   component: PriorityContainer,
-  argTypes: {},
+  argTypes: {
+    ignoreBoundary: {
+      control: { type: 'boolean' },
+      description:
+        'When true, the dropdown popover ignores the scroll boundary and remains visible outside its container.',
+      defaultValue: true,
+      table: {
+        category: 'Dropdown',
+        defaultValue: { summary: 'true' },
+      },
+    },
+  },
   parameters: {
     docs: {
       description: {
@@ -20,19 +32,17 @@ export default {
   },
 };
 
-export const CustomiseItemPropertiesWhenCollapsed = () => {
-  const [css]: any = useStyletron();
+export const CustomiseItemPropertiesWhenCollapsed = ({ ignoreBoundary = true }) => {
   return (
-    <div className="resizable border p-l rounded border-dashed"
-    style={{ minHeight: '300px', width: '600px' }}>
+    <div className="resizable border p-l rounded border-dashed" style={{ minHeight: '300px', width: '600px' }}>
       <div
         style={{
           backgroundColor: 'var(--epods--color-bg-heading)',
           borderBottom: '1px solid var(--epods--color-border-light)',
           height: '45px',
           display: 'flex',
-          paddingRight: 'var(--epods--space-inset-s)',
-          paddingLeft: 'var(--epods--space-inset-s)',
+          paddingRight: INSET_SPACE,
+          paddingLeft: INSET_SPACE,
           alignItems: 'center',
         }}
       >
@@ -41,6 +51,7 @@ export const CustomiseItemPropertiesWhenCollapsed = () => {
           containerClassName="flex-grow-1"
           dropdown={({ dropdownItems }) => (
             <ToggleDropdownButton
+              ignoreBoundary={ignoreBoundary}
               children={dropdownItems}
               size="default"
               popoverPlacement="bottomLeft"
@@ -48,22 +59,22 @@ export const CustomiseItemPropertiesWhenCollapsed = () => {
                 {
                   orientation: 'vertical',
                   hideLabel: false,
-                  className: "w-100 mb-s"
+                  className: 'w-100 mb-s',
                 },
                 {
                   orientation: 'vertical',
                   hideLabel: false,
-                  className: "w-100 mb-s"
+                  className: 'w-100 mb-s',
                 },
                 {
                   orientation: 'horizontal',
                   hideLabel: true,
-                  className: "w-100 pt-s2 border-top border-light d-flex justify-content-center"
-                }
+                  className: 'w-100 pt-s2 border-top border-light d-flex justify-content-center',
+                },
               ]}
             />
           )}
-          parentStyle={{ columnGap: 'var(--epods--space-inset-s)' }}
+          parentStyle={{ columnGap: INSET_SPACE }}
         >
           <ButtonGroup mode="checkbox" theme="toggle" hideLabel>
             <Button iconBefore="mode_edit" className="justify-content-start text-regular">

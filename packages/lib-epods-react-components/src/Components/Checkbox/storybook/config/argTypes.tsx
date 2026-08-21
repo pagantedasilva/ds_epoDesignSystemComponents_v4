@@ -67,6 +67,23 @@ export const argTypes = {
     },
     defaultValue: false,
   },
+  warning: {
+    description: 'Renders component in warning state',
+    table: {
+      category: 'Status properties',
+      disable: false,
+      type: {
+        summary: 'boolean',
+      },
+      defaultValue: {
+        summary: false,
+      },
+    },
+    control: {
+      type: 'boolean',
+    },
+    defaultValue: false,
+  },
   isIndeterminate: {
     description: 'Renders component in indeterminate state',
     table: {

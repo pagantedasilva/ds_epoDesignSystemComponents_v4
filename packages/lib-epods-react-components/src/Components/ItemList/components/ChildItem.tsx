@@ -34,7 +34,7 @@ export const ChildItem = ({
   navigationConfig,
   ...rest
 }: any) => {
-  const { handleKeyDown, setupParent, parentRef, focusFirst } = useSimpleFocusManager({
+  const { handleKeyDown, parentRef, focusFirst } = useSimpleFocusManager({
     inputControler: false,
     listManagement: false,
     quickNextAndPrevious: true,
@@ -52,7 +52,7 @@ export const ChildItem = ({
 
   const splitSubitemsRef = React.useRef<any>(null);
   const [isPopoverOpen, setIsPopoverOpen] = useState(false);
-  const [isHighlited, setIsHighlighted] = useState(false);
+  const [isHighlighted, setIsHighlighted] = useState(false);
   const [isHovered, setIsHovered] = useState(false);
 
   const { ref } = useOnClickOutside(() => {
@@ -78,7 +78,7 @@ export const ChildItem = ({
         onMouseEnter: () => {
           setIsHovered(true);
         },
-        onMouseLeave: isHighlited
+        onMouseLeave: isHighlighted
           ? () => {}
           : () => {
               setIsHovered(false);
@@ -86,16 +86,16 @@ export const ChildItem = ({
       }
     : {};
 
-  const showCondition = (haveItems) => {
+  const showCondition = (haveItems: boolean) => {
     if (haveItems) {
       if (showActionsOnSelect) {
         if (rest.selected) {
           return true;
         }
 
-        return showActionsOnFocus || showActionsOnHover ? isHighlited || isHovered : false;
+        return showActionsOnFocus || showActionsOnHover ? isHighlighted || isHovered : false;
       } else {
-        return showActionsOnFocus || showActionsOnHover ? isHighlited || isHovered : true;
+        return showActionsOnFocus || showActionsOnHover ? isHighlighted || isHovered : true;
       }
     }
   };
@@ -104,23 +104,20 @@ export const ChildItem = ({
     <div ref={ref} className={className} data-testid="item-list-child-item">
       <div ref={parentRef} {...manageFocusIn} {...manageHoverIn}>
         <ItemWrapper
-          key={id} /* {...item} */
+          key={id}
           {...rest}
           id={id}
-          onKeyDown={(e) => {
+          onKeyDown={(e: React.KeyboardEvent) => {
             !disableNavigation && handleKeyDown(e);
           }}
           className={`d-flex align-items-center ${wrapperClassName}`}
           size={size}
           selectedPath={selectedPath}
-          data-hightlighted={isHighlited.toString}
+          data-hightlighted={isHighlighted.toString()}
         >
-          {customItem ? (
-            customItem
-          ) : (
+          {customItem || (
             <MainButtonOption
               disabled={disabled}
-              /* childItems={item.subitems} */
               icon={icon}
               signal={signal}
               size={size}
@@ -130,7 +127,7 @@ export const ChildItem = ({
               showCheckbox={showCheckbox}
               isSelected={rest.selected}
               {...restMainButtonProps}
-              onKeyDown={(e) => {
+              onKeyDown={(e: React.KeyboardEvent) => {
                 // Review if needed, incase using mainButtonProps
                 onKeyDown(e);
               }}
@@ -143,9 +140,11 @@ export const ChildItem = ({
             {showCondition(actions) &&
               actions.map((action, index) => {
                 const { className = '', onClick, icon, ...restActions } = action;
+
+                const key = action?.id || action?.key || index;
                 return (
                   <Button
-                    key={index}
+                    key={key}
                     size="mini"
                     theme="tertiary"
                     focusInset

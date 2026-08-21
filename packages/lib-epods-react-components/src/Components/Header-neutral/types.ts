@@ -8,12 +8,16 @@ export type TSize = 'default' | 'compact';
 
 export type UtilityButtonsKeys = Extract<
   ActiveSideCanvas,
-  ActiveSideCanvas.HELP | ActiveSideCanvas.SECOND_WINDOW | ActiveSideCanvas.SETTINGS | ActiveSideCanvas.APP_SWITCHER
+  | ActiveSideCanvas.HELP
+  | ActiveSideCanvas.SECOND_WINDOW
+  | ActiveSideCanvas.SETTINGS
+  | ActiveSideCanvas.APP_SWITCHER
+  | ActiveSideCanvas.AI
 >;
 
 export type UtilitySideCanvasKeys = Extract<
   ActiveSideCanvas,
-  ActiveSideCanvas.HELP | ActiveSideCanvas.SETTINGS | ActiveSideCanvas.APP_SWITCHER
+  ActiveSideCanvas.HELP | ActiveSideCanvas.SETTINGS | ActiveSideCanvas.APP_SWITCHER | ActiveSideCanvas.AI
 >;
 
 export interface ISidebarToggle {
@@ -62,6 +66,7 @@ export enum ActiveSideCanvas {
   HELP = 'help',
   APP_SWITCHER = 'appSwitcher',
   KS = 'keyboard shortcuts',
+  AI = 'ai',
   SECOND_WINDOW = '2ndWindow',
   EXTERNAL = 'external',
   NONE = 'none',
@@ -83,7 +88,7 @@ export type TooltipType =
 export interface IUtilityButtonProps {
   /**
    * Enables any utility accepted buttons.
-   * List of embeded utilities buttons. Only help, 2ndWindow, settings and appSwitchers keys are accepted.
+   * List of embeded utilities buttons. Only help, 2ndWindow, settings, appSwitcher and ai keys are accepted.
    */
   isEnabled?: boolean;
 
@@ -95,7 +100,7 @@ export interface IUtilityButtonProps {
 
   /**
    * Sets tooltip on any utility accepted buttons.
-   * List of embeded utilities buttons. Only help, 2ndWindow, settings and appSwitchers keys are accepted.
+   * List of embeded utilities buttons. Only help, 2ndWindow, settings, appSwitcher and ai keys are accepted.
    * It can be used as open and close tooltips
    * {
    *  open: 'Settings open'
@@ -105,19 +110,24 @@ export interface IUtilityButtonProps {
   tooltip?: TooltipType;
   /**
    * Sets matomo identification on any utility accepted buttons.
-   * List of embeded utilities buttons. Only help, 2ndWindow, settings and appSwitchers keys are accepted.
+   * List of embeded utilities buttons. Only help, 2ndWindow, settings, appSwitcher and ai keys are accepted.
    */
   dataProjectMatomoId?: string;
   /**
    * Callback called when click is trigger on any utility accepted buttons.
-   * List of embeded utilities buttons. Only help, 2ndWindow, settings and appSwitchers keys are accepted.
+   * List of embeded utilities buttons. Only help, 2ndWindow, settings, appSwitcher and ai keys are accepted.
    */
   onClick?: (event) => void;
   /**
    * Callback called when touch event is triggered on any utility accepted buttons.
-   * List of embeded utilities buttons. Only help, 2ndWindow, settings and appSwitchers keys are accepted.
+   * List of embeded utilities buttons. Only help, 2ndWindow, settings, appSwitcher and ai keys are accepted.
    */
   onTouchStart?: (event) => void;
+
+  /**
+   * Reports whether the button's externally controlled panel is open.
+   */
+  isActive?: () => boolean;
 
   /**
    * Mapping of ActiveSideCanvas types to their corresponding button refs.
@@ -129,19 +139,19 @@ export interface IUtilityButtonProps {
 export interface IUtilitySideCanvasProps {
   /**
    * Title of the side canvas of any utility accepted buttons.
-   * List of embeded utilities buttons. Only help, 2ndWindow, settings and appSwitchers keys are accepted.
+   * List of embeded utilities buttons. Only help, 2ndWindow, settings, appSwitcher and ai keys are accepted.
    */
   title?: string;
   /**
    * Display close button on the side canvas of any utility accepted buttons.
-   * List of embeded utilities buttons. Only help, 2ndWindow, settings and appSwitchers keys are accepted.
+   * List of embeded utilities buttons. Only help, 2ndWindow, settings, appSwitcher and ai keys are accepted.
    */
   isCloseable?: boolean;
   /**
    * Container (ReactNode) of the side canvas of any utility accepted buttons.
-   * List of embeded utilities buttons. Only help, 2ndWindow, settings and appSwitchers keys are accepted.
+   * List of embeded utilities buttons. Only help, 2ndWindow, settings, appSwitcher and ai keys are accepted.
    */
-  container?: (args: { close: () => void }) => React.ReactNode | React.ReactNode;
+  container?: ((args: { close: () => void }) => React.ReactNode) | React.ReactNode;
 }
 
 export interface IDividerHeader {
@@ -252,7 +262,7 @@ export interface IUtilities {
   extraUtilityActions?: IUtilityButtonType[];
   /**
    * Props of utilities buttons and side canvas.
-   * List of embeded utilities buttons props. Only help, 2ndWindow, settings and appSwitchers keys are accepted.
+   * List of embeded utilities buttons props. Only help, 2ndWindow, settings, appSwitcher and ai keys are accepted.
    *  @key: 'help' | '2ndWindow' | 'settings' | 'appSwitcher'
    */
   utilityConfigProps?: Partial<

@@ -1,4 +1,4 @@
-/* eslint-disable @typescript-eslint/no-unused-vars */
+/* eslint-disable @typescript-eslint/no-unused-vars, sonarjs/no-unused-vars */
 import { mergeOverrides } from 'baseui';
 import { Datepicker as DatePicker } from 'baseui/datepicker';
 import enGB from 'date-fns/locale/en-GB';
@@ -27,17 +27,18 @@ export const View = React.forwardRef((props: EpoType, ref: any) => {
     iconPosition = 'before',
     range = false,
     clickableIcon = false,
+    openOnFocus = true,
     ...rest
   } = props;
 
   const inputRef = useRef<HTMLInputElement | null>(null);
   const HTMLAttrs = getHTMLAttributes(props);
-  let InputOverrides = { ...overrides?.Input };
+  const InputOverrides = { ...overrides?.Input };
   let localOverrides = overrides;
 
   // We enforce an Input here. why? I suppose it comes from the legacy code
   if (overrides?.Input) {
-    let { Input: any, ...restOverrides } = overrides;
+    const { Input: _input, ...restOverrides } = overrides;
     localOverrides = restOverrides;
   }
 
@@ -54,18 +55,16 @@ export const View = React.forwardRef((props: EpoType, ref: any) => {
   };
 
   return (
-    <>
-      <DatePicker
-        {...rest}
-        ref={ref}
-        formatString={getFormatString(formatString, props.timeSelectStart)}
-        overrides={overrides ? mergeOverrides(customOverridesResults, localOverrides) : customOverridesResults}
-        locale={locale}
-        value={value}
-        clearable={!!(clearable && value)}
-        disabled={readOnly ? true : disabled}
-        range={range}
-      />
-    </>
+    <DatePicker
+      {...rest}
+      ref={ref}
+      formatString={getFormatString(formatString, props.timeSelectStart)}
+      overrides={overrides ? mergeOverrides(customOverridesResults, localOverrides) : customOverridesResults}
+      locale={locale}
+      value={value}
+      clearable={!!(clearable && value)}
+      disabled={readOnly ? true : disabled}
+      range={range}
+    />
   );
 });

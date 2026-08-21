@@ -52,7 +52,7 @@ export const DFRUseCase = ({ ...args }: HeaderNeutralProps) => {
         procedureType="EP"
         contextMenu={
           <Tooltip content="More actions">
-            <Button className="ml-s h-auto p-xs" theme="toggle" iconBefore="more_vert" aria-label="More actions" />
+            <Button className="ml-s" theme="toggle" iconBefore="more_vert" aria-label="More actions" size={args.size} />
           </Tooltip>
         }
       />

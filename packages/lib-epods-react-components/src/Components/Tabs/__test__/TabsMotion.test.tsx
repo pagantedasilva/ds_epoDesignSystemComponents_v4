@@ -1,3 +1,4 @@
+/* eslint-disable sonarjs/no-duplicate-string */
 import { cleanup, fireEvent, getByText, render, screen } from '@testing-library/react';
 import { axe, toHaveNoViolations } from 'jest-axe';
 import React from 'react';
@@ -182,8 +183,7 @@ describe('Custom tab overrides', () => {
         value: '',
         title: undefined,
       },
-      'default',
-      'white'
+      'default'
     );
 
     expect(custTab).not.toBeNull();
@@ -196,8 +196,7 @@ describe('Custom tab overrides', () => {
         title: undefined,
         content: 'example',
       },
-      'default',
-      'white'
+      'default'
     );
 
     expect(custTab).not.toBeNull();
@@ -210,8 +209,7 @@ describe('Custom tab overrides', () => {
         title: undefined,
         size: 'default',
       },
-      'default',
-      'white'
+      'default'
     );
 
     expect(custTab).not.toBeNull();
@@ -224,8 +222,7 @@ describe('Custom tab overrides', () => {
         title: undefined,
         size: 'default',
       },
-      'default',
-      'white'
+      'default'
     );
 
     expect(custTab).not.toBeNull();

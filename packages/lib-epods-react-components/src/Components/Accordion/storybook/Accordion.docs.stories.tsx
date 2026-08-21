@@ -1,7 +1,8 @@
 import React from 'react';
 import { Accordion } from '..';
 import { Panel } from '../../Panel';
-import { argsTypes } from './config/argsTypes';
+
+const STICKY_HEADER_BORDER = '1px solid var(--epods--color-border-light)';
 
 export default {
   title: 'Navigation/Accordion/Demo',
@@ -89,7 +90,7 @@ export const StickyHeaders = ({ accordion, onChange, ...args }) => {
   const onExpand = (expanded) => console.log(`Accordion expanded value=${expanded}`);
 
   return (
-    <div style={{ width: '400px', marginLeft: '40px' }} className="resizable border border-dashed rounded">
+    <div style={{ width: '400px', marginLeft: '40px' }} className="p-s resizable border border-dashed rounded">
       <Accordion
         size="compact"
         rounded="rounded-lg"
@@ -107,9 +108,9 @@ export const StickyHeaders = ({ accordion, onChange, ...args }) => {
                 position: 'sticky',
                 top: '0',
                 background: 'white',
-                borderBottom: '1px solid var(--epods--color-border-light)',
+                borderBottom: STICKY_HEADER_BORDER,
                 marginBottom: '-1px',
-                borderTop: '1px solid var(--epods--color-border-light)',
+                borderTop: STICKY_HEADER_BORDER,
                 marginTop: '-1px',
               },
             },
@@ -126,9 +127,9 @@ export const StickyHeaders = ({ accordion, onChange, ...args }) => {
                 position: 'sticky',
                 top: '0',
                 background: 'white',
-                borderBottom: '1px solid var(--epods--color-border-light)',
+                borderBottom: STICKY_HEADER_BORDER,
                 marginBottom: '-1px',
-                borderTop: '1px solid var(--epods--color-border-light)',
+                borderTop: STICKY_HEADER_BORDER,
                 marginTop: '-1px',
               },
             },
@@ -163,9 +164,9 @@ export const StickyHeaders = ({ accordion, onChange, ...args }) => {
                 position: 'sticky',
                 top: '0',
                 background: 'white',
-                borderBottom: '1px solid var(--epods--color-border-light)',
+                borderBottom: STICKY_HEADER_BORDER,
                 marginBottom: '-1px',
-                borderTop: '1px solid var(--epods--color-border-light)',
+                borderTop: STICKY_HEADER_BORDER,
                 marginTop: '-1px',
               },
             },

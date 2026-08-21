@@ -1,3 +1,4 @@
+// from https://git.epo.org/design-system/icon-library/blob/main/src/manifest.json
 export default [
   {
     filename: 'abstract.svg',
@@ -1840,6 +1841,12 @@ export default [
     codepoint: 'e9bb',
     ligatures: ['crop'],
     hash: 'd4995a8dd7a6d4eda08f18f5a8e837826f3824297f7647a6c4ea127ae8de0a8c',
+  },
+  {
+    filename: 'cross_reference.svg',
+    codepoint: 'ee2a',
+    ligatures: ['cross_reference'],
+    hash: '0c7ce24a5f84642fc8e77e7a0c9ab8869caaf8f3dfc9a777e03b40d9bc55cc1c',
   },
   {
     filename: 'cross.svg',
@@ -3780,6 +3787,12 @@ export default [
     hash: 'f48b7d66c225ba128714a2aba2eae91d5a0669b4dc00a6c34f2a904678bc9d03',
   },
   {
+    filename: 'info_off_outline.svg',
+    codepoint: 'ee2c',
+    ligatures: ['info_off_outline'],
+    hash: '1c0bbbab6afeaabda9d4b6b08696839d23b48ad17fa7a27ede779746cbe595c8',
+  },
+  {
     filename: 'info_outline.svg',
     codepoint: 'ea91',
     ligatures: ['info_outline'],
@@ -5182,6 +5195,12 @@ export default [
     codepoint: 'ed51',
     ligatures: ['pencil_box_multiple'],
     hash: 'e52f2e406e0be448d79684cb3963598a0c16e1e219c5913f1ab7830cf404432a',
+  },
+  {
+    filename: 'pencil_plus.svg',
+    codepoint: 'ee2b',
+    ligatures: ['pencil_plus'],
+    hash: '4eb2c7a9f01fb50baef943de83292b640e1d0a1f78eb7354146e0fc1d91fcef5',
   },
   {
     filename: 'pending_actions.svg',

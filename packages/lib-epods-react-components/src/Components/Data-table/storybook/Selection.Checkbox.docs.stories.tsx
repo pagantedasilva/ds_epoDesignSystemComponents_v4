@@ -2,12 +2,12 @@ import React, { useState } from 'react';
 import { DataTable } from '..';
 import { Column } from '../../Column';
 import { CarsData } from './mockData/exampleData';
-import { DataTableSelectionMultipleChangeEvent } from 'primereact/datatable';
+import { DataTableSelectionMultipleChangeEvent, DataTableValueArray } from 'primereact/datatable';
 import { Toggle } from '../../Toggle';
 import { Primary } from '@storybook/addon-docs';
 import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
 import { Button } from '../../Button';
-import { DemoTableTitleWithSearch, displaySelectionCount } from './helpers';
+import { DemoTableTitleWithSearch, checkboxColumnProps, displaySelectionCount } from './helpers';
 
 export default {
   title: 'Information/DataTable/Selection',
@@ -25,7 +25,7 @@ export default {
 };
 
 export const Checkbox = () => {
-  const [selectedCars, setSelectedCars] = useState<CarsData[]>([]);
+  const [selectedCars, setSelectedCars] = useState<DataTableValueArray>([]);
   const [rowSelection, setRowSelection] = useState(false);
   const [dragSelection, setDragSelection] = useState(false);
   const [globalFilter, setGlobalFilter] = useState<string | null>(null);
@@ -43,6 +43,9 @@ export const Checkbox = () => {
     { brand: 'Ford', year: 2000, color: 'Black', vin: 'h54hw5' },
     { brand: 'Fiat', year: 2013, color: 'Red', vin: '245t2s' },
   ];
+
+  const isAllSelected = selectedCars.length === dataCars.length && dataCars.length > 0;
+  const isIndeterminate = selectedCars.length > 0 && selectedCars.length < dataCars.length;
 
   /**
    * When using (selectionMode="multiple | checkbox") the selection will return an array
@@ -92,7 +95,16 @@ export const Checkbox = () => {
         dragSelection={dragSelection}
         onSelectionChange={(e: DataTableSelectionMultipleChangeEvent<CarsData[]>) => setSelectedCars(e.value)}
       >
-        <Column selectionMode="multiple" style={{ width: '48px' }} />
+        <Column
+          {...checkboxColumnProps({
+            isAllSelected,
+            isIndeterminate,
+            selectedRows: selectedCars,
+            setSelectedRows: setSelectedCars,
+            tableData: dataCars,
+            dataKey: 'vin',
+          })}
+        />
         <Column field="vin" header="Vin" />
         <Column field="year" header="Year" />
         <Column field="brand" header="Brand" />

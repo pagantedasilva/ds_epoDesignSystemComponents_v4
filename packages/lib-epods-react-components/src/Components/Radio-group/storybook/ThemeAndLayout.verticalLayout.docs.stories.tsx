@@ -59,6 +59,21 @@ export const VerticalLayout = () => {
         </FormControlFieldset>
       </div>
       <div style={{ minWidth: '200px', maxWidth: '300px' }} className="pb-m w-8-24">
+        <FormControlFieldset label="Warning:" className="h-100 ml-xs" warning caption="Optional group text">
+          <RadioGroup name="option4" value={value} onChange={radioHandler} warning>
+            <Radio className="w-100" value="1" description="Optional text ">
+              Long radio-group item label
+            </Radio>
+            <Radio className="w-100" description="Optional text" value="2">
+              Radio label
+            </Radio>
+            <Radio className="w-100" value="4">
+              Radio label
+            </Radio>
+          </RadioGroup>
+        </FormControlFieldset>
+      </div>
+      <div style={{ minWidth: '200px', maxWidth: '300px' }} className="pb-m w-8-24">
         <FormControlFieldset label="Disabled:" className="h-100 ml-xs" disabled caption="Optional group text">
           <RadioGroup name="option3" value={value} onChange={radioHandler}>
             <Radio className="w-100" value="1" description="Optional text">

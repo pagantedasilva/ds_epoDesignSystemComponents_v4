@@ -73,6 +73,13 @@ export interface ISharedOwnProps {
    */
   title?: ReactNode;
   /**
+   * Interactive controls (e.g. Button, Link) rendered in the header row as a
+   * sibling of the expand/collapse toggle button — NOT nested inside it.
+   * Use this instead of placing interactive elements inside `title`, which would
+   * create nested interactive elements (invalid markup / accessibility issue).
+   */
+  headerActions?: ReactNode;
+  /**
    * Set the status of the panel.
    */
   expanded?: boolean;

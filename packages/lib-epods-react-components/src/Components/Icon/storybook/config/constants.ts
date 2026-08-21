@@ -54,6 +54,8 @@ const base64_410 = [
   'french_language',
   'deutsch_language',
 ];
+const base64_412 = ['cross_reference', 'info_off_outline', 'pencil_plus'];
+
 /*
  * SVG releases
  */
@@ -109,6 +111,7 @@ export const VERSION_MAPPING = {
     'v4.5': base64_450,
     'v4.9': base64_490,
     'v4.10': base64_410,
+    'v4.12': base64_412,
   },
 } as const;
 

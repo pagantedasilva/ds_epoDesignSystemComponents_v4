@@ -12,11 +12,10 @@ import { examplesJson, infoDescription } from './config/DocsConfig';
 import { argTypes } from './config/argTypes';
 import {
   DataTableRowReorderEvent,
-  DataTableSelectionSingleChangeEvent,
-  DataTableValue,
+  DataTableSelectionMultipleChangeEvent,
   DataTableValueArray,
 } from 'primereact/datatable';
-import { DemoTableTitleWithSearch } from './helpers';
+import { DemoTableTitleWithSearch, checkboxColumnProps } from './helpers';
 
 export default {
   title: 'Information/DataTable',
@@ -50,27 +49,30 @@ export const PlaygroundLite = ({
   const toast = useRef<{ show: (msg: unknown) => void } | null>(null);
   const dt = createRef();
 
-  const [selectedCars3, setSelectedCars3] = useState<DataTableValue>({});
-  const [_selectable, _setSelectable] = useState(true);
+  const [selectedCars3, setSelectedCars3] = useState<DataTableValueArray>([]);
+  const [selectable, setSelectable] = useState(true);
+
+  const isAllSelected = selectedCars3.length === items.length && items.length > 0;
+  const isIndeterminate = selectedCars3.length > 0 && selectedCars3.length < items.length;
 
   const headerBar = (
     <div className="mt-n-s2">
       <DemoTableTitleWithSearch setGlobalFilter={setGlobalFilterValue} />
       <div className="border-top border-ds-light d-flex pt-m mx-n-l px-l align-items-center">
         <b>{selectedCars3?.length || 0} Selected </b>
-        <Button size={size} className="ml-m" shape="first" disabled={!_selectable} theme="secondary">
+        <Button size={size} className="ml-m" shape="first" disabled={!selectable} theme="secondary">
           Bulk action
         </Button>
-        <Button size={size} shape="last" disabled={!_selectable} theme="secondary">
+        <Button size={size} shape="last" disabled={!selectable} theme="secondary">
           Bulk action
         </Button>
         <Button
           size={size}
           className="ml-m"
           theme="toggle"
-          isSelected={!_selectable}
+          isSelected={!selectable}
           onClick={() => {
-            _setSelectable(!_selectable);
+            setSelectable(!selectable);
           }}
         >
           Reorderable
@@ -169,14 +171,26 @@ export const PlaygroundLite = ({
         onRowReorder={onRowReorder}
         selection={selectedCars3}
         dataKey="key"
-        onSelectionChange={(e: DataTableSelectionSingleChangeEvent<DataTableValueArray>) => setSelectedCars3(e.value)}
+        selectionMode="multiple"
+        onSelectionChange={(e: DataTableSelectionMultipleChangeEvent<DataTableValueArray>) => setSelectedCars3(e.value)}
         sortMode={sortMode}
         sortingIconHide={sortingIconHide}
-        reorderableColumns={!_selectable}
-        reorderableRows={!_selectable}
+        reorderableColumns={!selectable}
+        reorderableRows={!selectable}
       >
-        {!_selectable && <Column rowReorder className="pr-0 w-0" />}
-        {_selectable && <Column selectionMode="multiple" headerStyle={{ width: '48px' }} />}
+        {!selectable && <Column rowReorder className="pr-0 w-0" />}
+        {selectable && (
+          <Column
+            {...checkboxColumnProps({
+              isAllSelected,
+              isIndeterminate,
+              selectedRows: selectedCars3,
+              setSelectedRows: setSelectedCars3,
+              tableData: items,
+              dataKey: 'key',
+            })}
+          />
+        )}
 
         <Column
           field="text"

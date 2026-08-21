@@ -35,6 +35,7 @@ export const overrides = (props, dataProps, dataAria, IOverrides): DatepickerOve
   const InputOver = IOverrides
     ? mergeOverrides(overridesInput(props, dataProps), IOverrides?.props?.overrides)
     : overridesInput(props, dataProps);
+  const borderColor = 'var(--epods--color-border)';
 
   const formatDateAsPassword = (date) => {
     if (!date) return '';
@@ -51,13 +52,11 @@ export const overrides = (props, dataProps, dataAria, IOverrides): DatepickerOve
   return {
     Root: {
       props: {
-        ...{
-          className,
-          'data-epo': `epo-datepicker-${meta.version}`,
-          part: `epo-datepicker-${meta.version}`,
-          ...getBaseCustomProps(props),
-          ...dataProps,
-        },
+        className,
+        'data-epo': `epo-datepicker-${meta.version}`,
+        part: `epo-datepicker-${meta.version}`,
+        ...getBaseCustomProps(props),
+        ...dataProps,
         style: {
           borderRadius: '4px',
           borderTopWidth: '1px',
@@ -68,10 +67,10 @@ export const overrides = (props, dataProps, dataAria, IOverrides): DatepickerOve
           borderRightStyle: 'solid',
           borderBottomStyle: 'solid',
           borderLeftStyle: 'solid',
-          borderTopColor: 'var(--epods--color-border)',
-          borderRightColor: 'var(--epods--color-border)',
-          borderBottomColor: 'var(--epods--color-border)',
-          borderLeftColor: 'var(--epods--color-border)',
+          borderTopColor: borderColor,
+          borderRightColor: borderColor,
+          borderBottomColor: borderColor,
+          borderLeftColor: borderColor,
         },
       },
     },
@@ -89,6 +88,11 @@ export const overrides = (props, dataProps, dataAria, IOverrides): DatepickerOve
         ...IOverrides?.props,
         disable: !!disable,
         password: !!password,
+        ...(props.openOnFocus === false
+          ? {
+              onFocus: () => {},
+            }
+          : {}),
       },
       // @ts-ignore
       component: ({ value, ...props }) => {

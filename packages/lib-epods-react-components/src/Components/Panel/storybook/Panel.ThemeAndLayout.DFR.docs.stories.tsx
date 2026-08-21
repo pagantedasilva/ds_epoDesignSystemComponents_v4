@@ -24,19 +24,9 @@ export default {
 
 export const DFRHeader = () => {
   const [status, setStatus] = React.useState(false);
+  const headerRef = React.useRef<HTMLHeadingElement>(null);
 
-  const handleClick = (e: Event & KeyboardEvent) => {
-    var code = e.key !== undefined ? e.key : e.code !== undefined ? e.code : undefined;
-    if (e.type === 'keydown') {
-      if (code === ' ' || code == 'Enter') {
-        setStatus(!status);
-      }
-    } else {
-      setStatus(!status);
-    }
-  };
-
-  const { menuProps, onContextMenu } = useContextMenu({ onShow, onHide });
+  const { menuProps, onContextMenu, visibleOnPosition } = useContextMenu({ onShow, onHide });
 
   function onShow() {
     console.log('Show');
@@ -45,12 +35,43 @@ export const DFRHeader = () => {
     console.log('Hide');
   }
 
+  // Handlers are wired at the panel level because BaseWeb overrides the ones
+  // passed through `header-props`.
+  const openContextMenuAtHeader = () => {
+    const rect = headerRef.current?.getBoundingClientRect();
+    if (!rect) return;
+    visibleOnPosition({ x: rect.left, y: rect.bottom });
+  };
+
+  const handleHeaderKeyDown = (e: Event & KeyboardEvent) => {
+    if ((e.shiftKey && e.key === 'F10') || e.key === 'ContextMenu') {
+      e.preventDefault();
+      e.stopPropagation();
+      openContextMenuAtHeader();
+      return;
+    }
+    if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault();
+      setStatus((prev) => !prev);
+    }
+  };
+
   return (
     <div className="p-m my-0" style={{ height: '300px', width: '500px' }}>
+      <Paragraph size="compact" className="mb-m">
+        The panel header is the interactive control. Open the context menu with a <strong>right-click</strong>, or from
+        the keyboard with <strong>Shift+F10</strong> / the <strong>Menu</strong> key while the header is focused.{' '}
+        <strong>Enter</strong> / <strong>Space</strong> expand and collapse the panel.
+      </Paragraph>
+
       <Panel
         expanded={status}
-        onClick={(e) => setStatus(!status)}
-        onKeyDown={(e) => handleClick(e)}
+        onClick={() => setStatus((prev) => !prev)}
+        onKeyDown={(e) => handleHeaderKeyDown(e)}
+        header-props={{
+          'aria-haspopup': 'menu',
+          onContextMenu,
+        }}
         overrides={{
           Header: {
             style: {
@@ -62,11 +83,7 @@ export const DFRHeader = () => {
         }}
         title={
           <>
-            <h6
-              onContextMenu={onContextMenu}
-              className={'d-flex justify-content-between align-items-center w-100 m-0'}
-              tabIndex={0}
-            >
+            <h6 ref={headerRef} className={'d-flex justify-content-between align-items-center w-100 m-0'}>
               <div className="mr-l">
                 PUBLICATION
                 <br />

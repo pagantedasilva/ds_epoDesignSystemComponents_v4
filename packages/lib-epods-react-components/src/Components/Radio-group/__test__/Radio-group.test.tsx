@@ -25,6 +25,7 @@ describe('Radio-group component', () => {
   );
 
   afterEach(cleanup);
+
   expect.extend(toHaveNoViolations);
 
   test('has no a11y errors', async () => {
@@ -74,6 +75,28 @@ describe('Radio-group component', () => {
     expect(getByText(nodes[0], 'Medium description. Medium description.')).toBeInTheDocument();
     expect(getByText(nodes[1], 'Medium description. Medium description.')).toBeInTheDocument();
     expect(getByText(nodes[2], 'Medium description. Medium description.')).toBeInTheDocument();
+  });
+
+  test('propagates the warning state to radios without leaking the prop to the DOM', () => {
+    const RadioGroupWithTheme = wrappedWithTheme(
+      <RadioGroup
+        data-testid="epo-radio-group-warning"
+        name="option"
+        warning
+        items={[
+          { label: 'label 001', value: '1' },
+          { label: 'label 002', value: '2' },
+        ]}
+      ></RadioGroup>
+    );
+    const { getByTestId } = render(<RadioGroupWithTheme />);
+    const radioGroupTestId = getByTestId('epo-radio-group-warning');
+
+    expect(getByText(radioGroupTestId, 'label 001')).toBeInTheDocument();
+    expect(getByText(radioGroupTestId, 'label 002')).toBeInTheDocument();
+    // `warning` is a custom prop and must not be forwarded to the DOM (group root nor inputs)
+    expect(radioGroupTestId).not.toHaveAttribute('warning');
+    expect(radioGroupTestId.querySelector('input[warning]')).not.toBeInTheDocument();
   });
 
   test('is rendered with horizontal alignment', () => {

@@ -1,4 +1,5 @@
-import React, { useId } from 'react';
+import React from 'react';
+import { useId } from '@radix-ui/react-id';
 import { MIcon } from '../Icon';
 import { Popover, StatefulPopover } from '../Popover';
 import { overrides as customOverrides } from './overrides';

@@ -11,12 +11,13 @@ import {
   CheckboxLabel,
   CheckboxRoot,
 } from './styles';
-import { useStyletron } from 'styletron-react';
+import { StyleObject } from '../../Themes';
 import { CheckboxOverrides } from 'baseui/checkbox/types';
 
-export const overrides = (props): CheckboxOverrides => {
+export const overrides = (props, css: (style: StyleObject) => string): CheckboxOverrides => {
   const HTMLAttrs = getHTMLAttributes(props);
   const { disabled, error } = HTMLAttrs.rest;
+  const { warning } = props;
 
   let icon;
   switch (true) {
@@ -66,7 +67,6 @@ export const overrides = (props): CheckboxOverrides => {
         $error,
         ...restLabelProps
       }) => {
-        const [css] = useStyletron();
         return (
           <div className={css({ width: '100%' })}>
             <div {...restLabelProps} className={css(CheckboxLabel($disabled, props) as any)} />
@@ -99,7 +99,7 @@ export const overrides = (props): CheckboxOverrides => {
             icon={icon}
             color="var(--epods--color-text-inverted)"
             size="small"
-            style={CheckboxIcon(disabled, error)}
+            style={CheckboxIcon(disabled, error, warning)}
           />
         ),
       },
@@ -119,7 +119,7 @@ export const overrides = (props): CheckboxOverrides => {
             e.preventDefault();
             e.currentTarget.click();
           }
-          props.onKeyDown && props.onKeyDown(e);
+          props.onKeyDown?.(e);
         },
       },
     },

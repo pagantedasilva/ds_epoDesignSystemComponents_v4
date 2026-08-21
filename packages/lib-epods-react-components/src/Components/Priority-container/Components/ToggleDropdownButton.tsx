@@ -10,18 +10,18 @@ const ToggleDropdownButton = ({
   className,
   itemProps,
   popoverPlacement = 'auto',
-  ignoreBoundary = false,
+  ignoreBoundary = true,
   mountNode,
   popoverOverrides,
   ...props
 }: any) => {
   const [css] = useStyletron();
 
-  let isObject = function (a) {
+  const isObject = (a) => {
     return !!a && a.constructor === Object;
   };
 
-  let isArray = function (a) {
+  const isArray = (a) => {
     return !!a && a.constructor === Array;
   };
 
@@ -35,7 +35,7 @@ const ToggleDropdownButton = ({
       popoverPlacement={popoverPlacement}
       className={className ? className + ' priority-dropdown' : 'priority-dropdown'}
       styleListContainer={{ width: '300px' }}
-      ignoreBoundary
+      ignoreBoundary={ignoreBoundary}
       popoverMountNode={mountNode}
       popoverOverrides={popoverOverrides}
       nestedComponent={
@@ -58,7 +58,7 @@ const ToggleDropdownButton = ({
             return (
               <li
                 className={`dropdown-item ${css(dropdownItem())}`}
-                key={i}
+                key={item?.key ?? `dropdown-item-${i}`}
                 style={{
                   marginLeft: 'var(--epods--space-inset-s)',
                   marginRight: 'var(--epods--space-inset-s)',

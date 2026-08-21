@@ -54,6 +54,19 @@ export const HorizontalLayout = () => {
           </Radio>
         </RadioGroup>
       </FormControlFieldset>
+      <FormControlFieldset className="mb-m w-fitcontent mw-100" label="Warning:" warning caption="Optional group text">
+        <RadioGroup name="option2" value={value} onChange={radioHandler} align={'horizontal'} warning>
+          <Radio value="1" description="Optional text" className="mr-m">
+            Long radio-group item label
+          </Radio>
+          <Radio value="2" description="Optional text" className="mr-m">
+            Radio label
+          </Radio>
+          <Radio value="4" className="mr-m">
+            Radio label
+          </Radio>
+        </RadioGroup>
+      </FormControlFieldset>
       <FormControlFieldset
         className="mb-m w-fitcontent mw-100"
         disabled

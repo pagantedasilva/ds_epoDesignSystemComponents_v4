@@ -9,10 +9,12 @@ import {
   tabsSizes,
 } from './styles';
 import { TItem, TSize } from './types';
+import { TabsProps } from '.';
+import { paddingSize } from '../../Utilities/utils/Theming';
 
 export const overrides = (
-  props: any,
-  orientation: any,
+  props: TabsProps,
+  orientation: TabsProps['orientation'],
   showArrows: { left: boolean; right: boolean }
 ): TabsOverrides => {
   const {
@@ -22,8 +24,6 @@ export const overrides = (
     renderAll,
     activateOnFocus,
     activeKey,
-    $isFocusVisible,
-    isFocusVisible,
     reverse,
     noUnderline,
     fitTabs,
@@ -33,18 +33,18 @@ export const overrides = (
     ...rest
   } = props;
 
+  const { tabsAlignment, ...rootProps } = rest;
+
   return {
     Root: {
       style: () => {
         return {
-          ...tabRootStyles(!!reverse, orientation, size),
+          ...tabRootStyles(!!reverse, orientation),
         };
       },
       props: {
-        ...rest,
+        ...rootProps,
         ...getBaseCustomProps(props),
-        /* 'data-epo': `epo-tabs-${meta.version}`,
-				part: `epo-tabs-${meta.version}`, */
       },
     },
     TabBorder: {
@@ -70,19 +70,24 @@ export const overrides = (
   };
 };
 
-export const customTabOverrides = (item: TItem, size: TSize, headerColor: any) => {
+export const customTabOverrides = (
+  item: TItem,
+  size: TSize,
+  headerColor?: boolean,
+  tabsAlignment?: TabsProps['tabsAlignment']
+) => {
   const TabPanelComponentOverride = item.content ? {} : { component: () => null };
   const selectedSize = size && isPresetTabsSize(size) ? tabsSizes[size] : {};
 
+  const leftAlignedPaddings = tabsAlignment === 'left' ? '0 !important' : 'var(--epods--tab-padding-x)';
+
   return {
-    TabPanel: {
-      ...TabPanelComponentOverride,
-    },
+    TabPanel: TabPanelComponentOverride,
     ArtworkContainer: {
       style: { marginRight: '2px' },
     },
     Tab: {
-      style: ({ $isActive }: any) => {
+      style: ({ $isActive }) => {
         return {
           ...selectedSize,
           flexShrink: '0',
@@ -90,10 +95,12 @@ export const customTabOverrides = (item: TItem, size: TSize, headerColor: any) =
             $isActive && headerColor ? 'var(--epods--color-bg) !important' : 'var(--epods--color-bg-transparent)',
           color: 'var(--epods--color-text-tab)',
           fontFamily: 'var(--epods--font-base-semibold)',
-          paddingTop: 'var(--epods--tab-padding-y)',
-          paddingBottom: 'var(--epods--tab-padding-y)',
-          paddingLeft: 'var(--epods--tab-padding-x)',
-          paddingRight: 'var(--epods--tab-padding-x)',
+          ...paddingSize(
+            'var(--epods--tab-padding-y)',
+            leftAlignedPaddings,
+            'var(--epods--tab-padding-y)',
+            leftAlignedPaddings
+          ),
           borderRadius: '0',
         };
       },

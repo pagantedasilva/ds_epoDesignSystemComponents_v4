@@ -1,6 +1,7 @@
 import React from 'react';
 
-import { Panel, StatefulPanel } from '..';
+import { Panel } from '..';
+import { Accordion } from '../../Accordion';
 import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
 import { Primary } from '@storybook/addon-docs';
 
@@ -27,55 +28,52 @@ export const TreeViewPanels = () => {
 
   const placeholder = 'Use this area to add text, images or videos.';
 
+  // Each group of sibling panels is wrapped in its own Accordion so the headers
+  // within that level support Arrow Up / Arrow Down navigation. The tree-view
+  // look is kept with the phantom theme + hasTreeViewLine on the nested panels.
+  const renderLevel2 = () => (
+    <Accordion size="compact">
+      <Panel accordionList theme="phantom" hasTreeViewLine title={nestedLevel2Title}>
+        {placeholder}
+      </Panel>
+      <Panel accordionList theme="phantom" hasTreeViewLine title={nestedLevel2Title}>
+        {placeholder}
+      </Panel>
+      <Panel accordionList theme="phantom" hasTreeViewLine hideSeparator title={nestedLevel2Title}>
+        {placeholder}
+      </Panel>
+    </Accordion>
+  );
+
+  const renderLevel1 = () => (
+    <Accordion size="compact">
+      <Panel accordionList theme="phantom" hasTreeViewLine title={nestedLevel1Title}>
+        {renderLevel2()}
+      </Panel>
+      <Panel accordionList theme="phantom" hasTreeViewLine title={nestedLevel1Title}>
+        {placeholder}
+      </Panel>
+      <Panel accordionList theme="phantom" hasTreeViewLine hideSeparator title={nestedLevel1Title}>
+        {placeholder}
+      </Panel>
+    </Accordion>
+  );
+
   return (
-    <div className="p-m my-0" style={{ width: '500px', height: '250px' }}>
-      <div className="p-m my-0" style={{ width: '500px', height: '250px' }}>
-        <StatefulPanel size="compact" rounded="rounded-first" hideBorderBottom title={title}>
+    <div className="p-m my-0" style={{ width: '500px' }}>
+      <Accordion size="compact" rounded="rounded">
+        <Panel accordionList title={title}>
           {placeholder}
-        </StatefulPanel>
+        </Panel>
 
-        <StatefulPanel size="compact" rounded="rounded-0" hideBorderBottom title={title}>
-          <StatefulPanel size="compact" hideBorderBottom title={nestedLevel1Title} theme="phantom" hasTreeViewLine>
-            <StatefulPanel size="compact" hideBorderBottom title={nestedLevel2Title} theme="phantom" hasTreeViewLine>
-              {placeholder}
-            </StatefulPanel>
+        <Panel accordionList title={title}>
+          {renderLevel1()}
+        </Panel>
 
-            <StatefulPanel
-              size="compact"
-              rounded="rounded-0"
-              hideBorderBottom
-              title={nestedLevel2Title}
-              theme="phantom"
-              hasTreeViewLine
-            >
-              {placeholder}
-            </StatefulPanel>
-
-            <StatefulPanel size="compact" title={nestedLevel2Title} theme="phantom" hasTreeViewLine hideSeparator>
-              {placeholder}
-            </StatefulPanel>
-          </StatefulPanel>
-
-          <StatefulPanel
-            size="compact"
-            rounded="rounded-0"
-            hideBorderBottom
-            title={nestedLevel1Title}
-            theme="phantom"
-            hasTreeViewLine
-          >
-            {placeholder}
-          </StatefulPanel>
-
-          <StatefulPanel size="compact" title={nestedLevel1Title} theme="phantom" hasTreeViewLine hideSeparator>
-            {placeholder}
-          </StatefulPanel>
-        </StatefulPanel>
-
-        <StatefulPanel size="compact" rounded="rounded-last" title={title}>
+        <Panel accordionList title={title}>
           {placeholder}
-        </StatefulPanel>
-      </div>
+        </Panel>
+      </Accordion>
     </div>
   );
 };

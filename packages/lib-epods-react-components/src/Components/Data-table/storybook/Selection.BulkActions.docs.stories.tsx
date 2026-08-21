@@ -4,7 +4,7 @@ import { leads } from './mockData/exampleData';
 import { Button } from '../../Button';
 import { Tag } from '../../Tag';
 import { Column } from '../../Column';
-import { DemoTableTitleWithSearch, actionsColumnProps } from './helpers';
+import { DemoTableTitleWithSearch, actionsColumnProps, checkboxColumnProps } from './helpers';
 import { DataTableSelectionMultipleChangeEvent, DataTableValueArray } from 'primereact/datatable';
 
 export default {
@@ -17,6 +17,9 @@ export const BulkActions = () => {
   const [selectedRows, setSelectedRows] = useState<DataTableValueArray>([]);
   const [globalFilter, setGlobalFilter] = useState<string | null>(null);
   const selectionEmpty = selectedRows.length === 0;
+
+  const isAllSelected = selectedRows.length === items.length && items.length > 0;
+  const isIndeterminate = selectedRows.length > 0 && selectedRows.length < items.length;
 
   const displaySelection = (data: DataTableValueArray) => {
     if (!data || data.length === 0) {
@@ -58,12 +61,14 @@ export const BulkActions = () => {
       </Tag>
     );
   };
+
   return (
     <div className="datatable-responsive-demo">
       <div className="card">
         <DataTable
           value={items}
           showGridlines
+          showSelectAll={false}
           header={header}
           globalFilter={globalFilter}
           emptyMessage="No records found"
@@ -74,7 +79,15 @@ export const BulkActions = () => {
             setSelectedRows(e.value)
           }
         >
-          <Column selectionMode="multiple" style={{ width: '48px', borderRight: 'none' }} />
+          <Column
+            {...checkboxColumnProps({
+              isAllSelected,
+              isIndeterminate,
+              selectedRows: selectedRows,
+              setSelectedRows: setSelectedRows,
+              tableData: items,
+            })}
+          />
           <Column field="name" header="Name" sortable={true} style={{ borderLeft: 'none' }} />
           <Column field="country" header="Country" sortable={true} />
           <Column field="representative" header="Representative" sortable={true} />

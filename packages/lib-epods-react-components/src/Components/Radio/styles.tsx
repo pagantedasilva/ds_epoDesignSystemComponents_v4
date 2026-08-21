@@ -63,7 +63,7 @@ export const RadioLabel = ($disabled: boolean, { size = 'default', textDisplayMo
 
 export const RadioDescription = styled<'div', any, any>(
   'div',
-  ({ size, error, overrides, textDisplayMode = 'truncated' }) => {
+  ({ size, error, warning, overrides, textDisplayMode = 'truncated' }) => {
     const isTruncated = textDisplayMode === 'truncated';
 
     return {
@@ -75,7 +75,11 @@ export const RadioDescription = styled<'div', any, any>(
       lineHeight: CaptionLineHeight[size],
       fontFamily: 'var(--epods--font-base)',
       fontSize: CaptionFontSize[size],
-      color: error ? 'var(--epods--checkbox-caption-error-color)' : 'var(--epods--checkbox-caption-color)',
+      color: error
+        ? 'var(--epods--checkbox-caption-error-color)'
+        : warning
+          ? 'var(--epods--checkbox-caption-warning-color)'
+          : 'var(--epods--checkbox-caption-color)',
       overflow: isTruncated ? 'hidden' : 'initial',
       whiteSpace: isTruncated ? 'nowrap' : 'normal',
       textOverflow: isTruncated ? 'ellipsis' : 'clip',
@@ -113,7 +117,7 @@ export const RadioCheckmark = (
   props: ISmartProps
 ) => {
   const state = $checked ? State.CHECKED : State.UNCHECKED;
-  const formState = props.error ? FormState.ERROR : FormState.DEFAULT;
+  const formState = props.error ? FormState.ERROR : props.warning ? FormState.WARNING : FormState.DEFAULT;
   const pseudoState = $disabled ? PseudoState.DISABLED : $isHovered ? PseudoState.HOVER : PseudoState.DEFAULT;
 
   const styles = ALL_STYLES[state][formState][pseudoState];
@@ -133,6 +137,13 @@ export const RadioCheckmark = (
           : $isHovered
             ? 'var(--epods--checkbox-tickShadowFocusErrorNoGapHover)'
             : 'var(--epods--checkbox-tickShadowFocusErrorNoGap)';
+    } else if (props.warning && !props.disabled) {
+      boxShadow =
+        $checked || $isIndeterminate
+          ? 'var(--epods--checkbox-tickShadowFocusWarning)'
+          : $isHovered
+            ? 'var(--epods--checkbox-tickShadowFocusWarningNoGapHover)'
+            : 'var(--epods--checkbox-tickShadowFocusWarningNoGap)';
     } else {
       boxShadow =
         $checked || $isIndeterminate
@@ -154,12 +165,16 @@ export const RadioCheckmark = (
     ...borderColor('transparent'),
     ...styles,
     outline: 'none',
-    // if it has an error, override focus ring color
+    // if it has an error or warning, override focus ring color
     ...(props.error && !props.disabled
       ? {
           '--epods--color-bg-primary': 'var(--epods--color-bg-toggle-error)',
         }
-      : {}),
+      : props.warning && !props.disabled
+        ? {
+            '--epods--color-bg-primary': 'var(--epods--checkbox-tickFillWarningSelected)',
+          }
+        : {}),
     boxShadow: boxShadow,
     ...(props.error &&
       !props.disabled && {
@@ -174,6 +189,20 @@ export const RadioCheckmark = (
             ? 'var(--epods--checkbox-tickBorderErrorWidth)'
             : 'var(--epods--checkbox-tickBorderErrorWidthUnchecked)',
         borderColor: 'var(--epods--checkbox-tickBorderError)',
+      }),
+    ...(props.warning &&
+      !props.disabled && {
+        backgroundColor:
+          $checked || $isIndeterminate
+            ? 'var(--epods--radioGroup-tickFillWarningSelected)'
+            : $isHovered
+              ? 'var(--epods--checkbox-tickFillWarningHover)'
+              : 'var(--epods--checkbox-tickFillWarning)',
+        borderWidth:
+          $checked || $isIndeterminate
+            ? 'var(--epods--checkbox-tickBorderWarningWidth)'
+            : 'var(--epods--checkbox-tickBorderWarningWidthUnchecked)',
+        borderColor: 'var(--epods--checkbox-tickBorderWarning)',
       }),
   };
 };

@@ -29,36 +29,57 @@ export const tabWrapperStyles = ({ arrows }: IDummyProps): StyleObject => ({
 
 export const isPresetTabsSize = (size: TSize) => size && ['large', 'default', 'compact', 'mini'].includes(size);
 
-export const tabRootStyles = (reverse: boolean, orientation: string, size: TSize): StyleObject => ({
-  flexDirection: reverse ? (orientation === 'horizontal' ? 'column-reverse' : 'row-reverse') : 'inherit',
-  display: !reverse && orientation !== 'vertical' ? 'block' : 'flex',
-  fontFamily: 'var(--epods--font-base)',
-});
+export const tabRootStyles = (reverse: boolean, orientation?: string): StyleObject => {
+  const getFlexDirection = () => {
+    if (reverse) {
+      return orientation === 'horizontal' ? 'column-reverse' : 'row-reverse';
+    }
 
-export const tabHighlightStyles = ({ orientation, reverse, noUnderline }: IDummyProps): StyleObject => {
+    return 'inherit';
+  };
+
+  return {
+    flexDirection: getFlexDirection(),
+    display: !reverse && orientation !== 'vertical' ? 'block' : 'flex',
+    fontFamily: 'var(--epods--font-base)',
+  };
+};
+
+export const tabHighlightStyles = ({ orientation, reverse, noUnderline, tabsAlignment }: IDummyProps): StyleObject => {
   const borderRadius = getBorderRadius(orientation?.toString() || '', !!reverse);
+
+  const isVertical = orientation === 'vertical';
+  const isLeftAligned = tabsAlignment === 'left';
+
+  const getLeftAlignment = () => {
+    if (isVertical) {
+      return reverse ? '1px' : 'calc(100% - 1px)';
+    }
+
+    return '50%';
+  };
 
   return {
     backgroundColor: 'transparent',
     transitionDuration: '0 !important',
     position: 'absolute',
-    left: reverse && orientation === 'vertical' ? '0px' : 'inherit',
-    top: reverse && orientation !== 'vertical' ? '-3px' : 'inherit',
+    left: reverse && isVertical ? '0px' : 'inherit',
+    top: reverse && isVertical ? '-3px' : 'inherit',
     ':after': {
       content: '""',
       display: 'block',
       maxHeight: '25px',
-      height: orientation === 'vertical' ? '100%' : '2px',
+      height: isVertical ? '100%' : '2px',
       borderRadius,
-      minWidth: orientation === 'vertical' ? '2px' : '20px',
-      maxWidth: 'var(--epods--tab-under-width)',
-      width: orientation === 'vertical' ? '2px' : '100%',
+      minWidth: isVertical ? '2px' : '20px',
+      maxWidth: isLeftAligned ? '100%' : 'var(--epods--tab-under-width)',
+      width: isVertical ? '2px' : '100%',
       position: 'absolute',
       backgroundColor: noUnderline ? 'transparent' : 'var(--epods--color-bg-primary)',
       ...marginSize('0', 'auto', '0', 'auto'),
-      left: orientation === 'vertical' ? (reverse ? '1px' : 'calc(100% - 1px)') : '50%',
+      left: getLeftAlignment(),
       transform: 'translate(-50%, 50%)',
-      bottom: orientation === 'vertical' ? '50%' : '1px',
+      bottom: isVertical ? '50%' : '1px',
     },
   };
 };
@@ -75,16 +96,35 @@ const getBorderRadius = (orientation: string, reverse: boolean): string => {
   }
 };
 
-export const tabBorderStyles = ({ noUnderline, orientation, fitTabs }: IDummyProps): StyleObject => ({
-  opacity: noUnderline ? 0 : 1,
-  height: orientation === 'vertical' && !fitTabs ? 'inherit' : orientation !== 'vertical' && fitTabs ? '0px' : '1px',
-  width: orientation === 'vertical' ? '1px' : 'inherit',
-});
+export const tabBorderStyles = ({ noUnderline, orientation, fitTabs }: IDummyProps): StyleObject => {
+  const isVertical = orientation === 'vertical';
+
+  const dimensions = {
+    get height() {
+      if (isVertical) {
+        return fitTabs ? '1px' : 'inherit';
+      }
+
+      return fitTabs ? '0px' : '1px';
+    },
+    get width() {
+      return isVertical ? '1px' : 'inherit';
+    },
+  };
+
+  return {
+    opacity: noUnderline ? 0 : 1,
+    height: dimensions.height,
+    width: dimensions.width,
+  };
+};
 
 export const tabListStyles = (
-  { arrows, headerColor, fitTabs }: IDummyProps,
+  { arrows, headerColor, fitTabs, tabsAlignment, size }: IDummyProps,
   showArrows: { left: boolean; right: boolean }
 ): StyleObject => {
+  const isLeftAligned = tabsAlignment === 'left';
+
   const baseStyles = {
     ...marginSize('0', arrows && showArrows.right ? '40px' : '0px', '0', arrows && showArrows.left ? '40px' : '0px'),
     ...paddingSize('0', '0', '0', '0'),
@@ -93,6 +133,7 @@ export const tabListStyles = (
     display: fitTabs ? 'inline-flex' : 'flex',
     borderBottom: fitTabs ? '1px solid rgb(226, 226, 226)' : 'inherit',
     height: 'var(--epods--tabs-list-height)',
+    ...(isLeftAligned && { gap: `var(--epods--tabs-items-gap-${size}, var(--epods--tabs-items-gap-default))` }),
   };
 
   return headerColor ? { ...baseStyles, backgroundColor: 'var(--epods--color-bg-heading)' } : baseStyles;
@@ -115,18 +156,6 @@ export const IconContainerF = (props: any, pos: string) => {
   }));
 };
 
-// TODO: To discuss with UX. Not considering different backgrounds behind the tabs.
-/* const getGradientBackground = (direction: string): string => {
-  switch (direction) {
-    case 'left':
-      return 'linear-gradient(to left, inherit 70%, transparent 100%)';
-    case 'right':
-      return 'linear-gradient(to right, inherit 70%, transparent 100%)';
-    default:
-      return 'inherit';
-  }
-}; */
-
 export const iconContainerButton = (direction: string): StyleObject => ({
   display: 'block',
   cursor: 'pointer',
@@ -135,7 +164,7 @@ export const iconContainerButton = (direction: string): StyleObject => ({
   width: '100%',
   paddingLeft: '4px',
   fontSize: '30px',
-  backgroundColor: 'transparent', // getGradientBackground(direction), // TODO
+  backgroundColor: 'transparent',
   position: 'relative',
   zIndex: '10',
   top: '2px',

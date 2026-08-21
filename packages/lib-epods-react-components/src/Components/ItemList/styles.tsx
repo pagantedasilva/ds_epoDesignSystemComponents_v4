@@ -1,6 +1,6 @@
 import { StyleObject } from '../../Themes';
 import { focusRingInset } from '../../Themes/base/focusRing';
-import { borderRadius, marginSize } from '../../Utilities/utils/Theming';
+import { marginSize } from '../../Utilities/utils/Theming';
 
 export const containerStyle = {
   display: 'flex',
@@ -32,21 +32,23 @@ export const ListItemStyle = ({
   $selected: boolean;
   isCustom?: boolean;
 }) => {
+  const fontSize = {
+    default: 'var(--epods--dropdown-default-font-size)',
+    compact: 'var(--epods--dropdown-compact-font-size)',
+    large: 'var(--epods--dropdown-large-font-size)',
+    mini: 'var(--epods--dropdown-mini-font-size)',
+  };
+
+  const _marginSize = 'var(--epods--space-inset-xs)';
+
   return {
     display: 'flex',
     alignItems: 'center',
     justifyContent: 'space-between',
     fontFamily: 'var(--epods--font-base)',
     fontWeight: '100',
-    fontSize:
-      size === 'compact'
-        ? 'var(--epods--dropdown-compact-font-size)'
-        : size === 'large'
-          ? 'var(--epods--dropdown-large-font-size)'
-          : size === 'mini'
-            ? 'var(--epods--dropdown-mini-font-size)'
-            : 'var(--epods--dropdown-default-font-size)',
-    ...marginSize('0', 'var(--epods--space-inset-xs)', 'var(--epods--space-inset-xs)', 'var(--epods--space-inset-xs)'),
+    fontSize: fontSize[size ?? 'default'],
+    ...marginSize('0', _marginSize, _marginSize, _marginSize),
     borderRadius: 'var(--epods--list-item-border-radius)',
     border: 'var(--epods--list-item-transparent-border)',
     ':disabled, [aria-disabled="true"]': {
@@ -56,21 +58,31 @@ export const ListItemStyle = ({
   } as StyleObject;
 };
 
-export const basicItemOptionStyle = (selected, isSplitOpen, size = 'default') => ({
-  display: 'flex',
-  alignItems: 'center',
-  overflow: 'hidden',
-  width: '100%',
-  minHeight: size == 'compact' ? '20px' : '26px',
-  backgroundColor: selected
-    ? 'var(--epods--color-bg-active)'
-    : isSplitOpen
-      ? 'var(--epods--color-bg-tertiary-active)'
-      : 'transparent',
-  borderRadius: '4px',
-  ':hover': {
-    backgroundColor: isSplitOpen ? 'var(--epods--color-bg-tertiary-active)' : 'var(--epods--color-bg-visited)',
-  },
-});
+export const basicItemOptionStyle = (selected: boolean, isSplitOpen: boolean, size = 'default') => {
+  const getBackgroundColor = () => {
+    if (selected) {
+      return 'var(--epods--color-bg-active)';
+    }
+
+    if (isSplitOpen) {
+      return 'var(--epods--color-bg-tertiary-active)';
+    }
+
+    return 'transparent';
+  };
+
+  return {
+    display: 'flex',
+    alignItems: 'center',
+    overflow: 'hidden',
+    width: '100%',
+    minHeight: size == 'compact' ? '20px' : '26px',
+    backgroundColor: getBackgroundColor(),
+    borderRadius: 'var(--epods--border-radius)',
+    ':hover': {
+      backgroundColor: isSplitOpen ? 'var(--epods--color-bg-tertiary-active)' : 'var(--epods--color-bg-visited)',
+    },
+  };
+};
 
 export const utilEnhancerStyle = { marginRight: 'var(--epods--space-inset-s)' };

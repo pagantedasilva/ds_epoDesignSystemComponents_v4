@@ -1,3 +1,5 @@
+const CATEGORY_THEME_AND_LAYOUT = 'Theme and layout';
+
 export const argTypes = {
   'aria-label': {
     description: '',
@@ -32,7 +34,7 @@ export const argTypes = {
   warning: {
     description: 'Renders component in error state',
     table: {
-      category: 'Theme and layout',
+      category: CATEGORY_THEME_AND_LAYOUT,
       type: {
         summary: 'Boolean',
       },
@@ -46,7 +48,7 @@ export const argTypes = {
   error: {
     description: 'Renders component in error state',
     table: {
-      category: 'Theme and layout',
+      category: CATEGORY_THEME_AND_LAYOUT,
       type: {
         summary: 'Boolean',
       },
@@ -63,7 +65,7 @@ export const argTypes = {
   disabled: {
     description: 'Renders the list in a disabled mode',
     table: {
-      category: 'Theme and layout',
+      category: CATEGORY_THEME_AND_LAYOUT,
       type: {
         summary: 'Boolean',
       },
@@ -80,7 +82,7 @@ export const argTypes = {
   readOnly: {
     description: 'Renders the list in a readonly mode',
     table: {
-      category: 'Theme and layout',
+      category: CATEGORY_THEME_AND_LAYOUT,
       type: {
         summary: 'Boolean',
       },
@@ -97,7 +99,7 @@ export const argTypes = {
   positive: {
     description: 'Renders component in positive state',
     table: {
-      category: 'Theme and layout',
+      category: CATEGORY_THEME_AND_LAYOUT,
       type: {
         summary: 'Boolean',
       },
@@ -114,7 +116,7 @@ export const argTypes = {
   password: {
     description: 'Renders selected dates in hidden password mode',
     table: {
-      category: 'Theme and layout',
+      category: CATEGORY_THEME_AND_LAYOUT,
       type: {
         summary: 'Boolean',
       },
@@ -128,7 +130,7 @@ export const argTypes = {
   size: {
     description: 'Defines the size of the component based on a list of presets',
     table: {
-      category: 'Theme and layout',
+      category: CATEGORY_THEME_AND_LAYOUT,
       type: {
         summary: '"mini" | "compact" | "default" | "large"',
       },
@@ -143,7 +145,7 @@ export const argTypes = {
   range: {
     description: 'Defines if the user can select a range of dates',
     table: {
-      category: 'Theme and layout',
+      category: CATEGORY_THEME_AND_LAYOUT,
       type: {
         summary: 'Boolean',
       },
@@ -157,7 +159,7 @@ export const argTypes = {
   clearable: {
     description: 'If true, a clear input icon button is added',
     table: {
-      category: 'Theme and layout',
+      category: CATEGORY_THEME_AND_LAYOUT,
       type: {
         summary: 'Boolean',
       },
@@ -171,7 +173,7 @@ export const argTypes = {
   disableClearTooltip: {
     description: 'Clear tooltip is not displayed',
     table: {
-      category: 'Theme and layout',
+      category: CATEGORY_THEME_AND_LAYOUT,
       type: {
         summary: 'Boolean',
       },
@@ -204,7 +206,7 @@ export const argTypes = {
   formatString: {
     description: 'String format passed to date-fns',
     table: {
-      category: 'Theme and layout',
+      category: CATEGORY_THEME_AND_LAYOUT,
       type: {
         summary: 'String',
       },
@@ -283,7 +285,7 @@ export const argTypes = {
   monthsShown: {
     description: 'Number of months rendered in the calendar',
     table: {
-      category: 'Theme and layout',
+      category: CATEGORY_THEME_AND_LAYOUT,
       type: {
         summary: 'Number',
       },
@@ -298,7 +300,7 @@ export const argTypes = {
     description: 'Sets the orientation of the calendar when multiple months are displayed',
     defaultValue: 'horizontal',
     table: {
-      category: 'Theme and layout',
+      category: CATEGORY_THEME_AND_LAYOUT,
       disable: false,
       type: {
         summary: 'String',
@@ -446,7 +448,7 @@ export const argTypes = {
   placeholder: {
     description: 'Placeholder for the datepicker',
     table: {
-      category: 'Theme and layout',
+      category: CATEGORY_THEME_AND_LAYOUT,
       type: {
         summary: 'String',
       },
@@ -477,7 +479,7 @@ export const argTypes = {
   icon: {
     description: 'Icon for the Input',
     table: {
-      category: 'Theme and layout',
+      category: CATEGORY_THEME_AND_LAYOUT,
       type: {
         summary: 'String',
       },
@@ -491,7 +493,7 @@ export const argTypes = {
   iconPosition: {
     description: 'Position of the icon',
     table: {
-      category: 'Theme and layout',
+      category: CATEGORY_THEME_AND_LAYOUT,
       type: {
         summary: '"before" | "after"',
       },
@@ -506,7 +508,7 @@ export const argTypes = {
   clickableIcon: {
     description: 'if true, shows up calendar while clicking icon area',
     table: {
-      category: 'Theme and layout',
+      category: CATEGORY_THEME_AND_LAYOUT,
       type: {
         summary: 'Boolean',
       },
@@ -516,6 +518,18 @@ export const argTypes = {
     },
     defaultValue: false,
     control: { type: 'boolean' },
+  },
+  openOnFocus: {
+    control: 'boolean',
+    description: 'When false, focusing the input does not open the calendar.',
+    table: {
+      category: 'Options',
+      type: {
+        summary: 'Boolean',
+      },
+      defaultValue: { summary: 'true' },
+    },
+    defaultValue: true,
   },
   //*/
   // -----------------------------------

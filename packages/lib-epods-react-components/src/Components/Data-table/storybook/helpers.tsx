@@ -1,8 +1,10 @@
-import React from 'react';
+import React, { ReactNode } from 'react';
 import { Input } from '../../Input';
 import { Button } from '../../Button';
 import { Tag } from '../../Tag';
 import { CarsData } from './mockData/exampleData';
+import { Checkbox } from '../../Checkbox';
+import { DataTableValueArray } from 'primereact/datatable';
 
 export const DemoTableTitleWithSearch = ({ setGlobalFilter }: { setGlobalFilter: (filter: string) => void }) => {
   return (
@@ -59,10 +61,58 @@ export const displaySelection = (data?: CarsData) => {
   );
 };
 
-export const displaySelectionCount = (data: CarsData[]) => {
+export const displaySelectionCount = (data: DataTableValueArray) => {
   return data?.length > 0 ? (
     <div style={{ textAlign: 'left' }}>{data.length + (data.length === 1 ? ' row selected' : ' rows selected')}</div>
   ) : (
     <div style={{ textAlign: 'left' }}>No Selection</div>
   );
+};
+
+type CheckboxColumnParams = {
+  isAllSelected: boolean;
+  isIndeterminate: boolean;
+  selectedRows: DataTableValueArray;
+  setSelectedRows: (rows: DataTableValueArray) => void;
+  tableData: DataTableValueArray;
+  dataKey?: string;
+};
+
+export const checkboxColumnProps = ({
+  isAllSelected,
+  isIndeterminate,
+  selectedRows,
+  setSelectedRows,
+  tableData,
+  dataKey = 'id',
+}: CheckboxColumnParams) => {
+  const onHeaderCheckboxChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    if (e.target.checked) {
+      setSelectedRows(tableData);
+    } else {
+      const emptyValue: DataTableValueArray = [];
+      setSelectedRows(emptyValue);
+    }
+  };
+
+  const rowCheckboxTemplate = (rowData): ReactNode => {
+    const isSelected = selectedRows.some((row) => row[dataKey] === rowData[dataKey]);
+    const onChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+      let updatedSelection: DataTableValueArray = [...selectedRows];
+
+      if (e.target.checked) {
+        updatedSelection.push(rowData);
+      } else {
+        updatedSelection = updatedSelection.filter((row) => row[dataKey] !== rowData[dataKey]);
+      }
+      setSelectedRows(updatedSelection);
+    };
+    return <Checkbox checked={isSelected} onChange={onChange} />;
+  };
+
+  return {
+    header: <Checkbox checked={isAllSelected} isIndeterminate={isIndeterminate} onChange={onHeaderCheckboxChange} />,
+    body: rowCheckboxTemplate,
+    style: { width: '48px', borderRight: 'none' },
+  };
 };

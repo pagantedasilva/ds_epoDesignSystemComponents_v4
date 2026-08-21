@@ -42,6 +42,7 @@ export const View = React.forwardRef((props: EpoType, ref: any) => {
     arrows,
     onChange,
     onTabChange,
+    tabsAlignment = 'center',
     ...rest
   } = props;
 
@@ -118,8 +119,8 @@ export const View = React.forwardRef((props: EpoType, ref: any) => {
         disabled={item.disabled}
         overrides={
           item.overrides
-            ? mergeOverrides(customTabOverrides(item, size, props.headerColor), item.overrides)
-            : customTabOverrides(item, size, props.headerColor)
+            ? mergeOverrides(customTabOverrides(item, size, props.headerColor, tabsAlignment), item.overrides)
+            : customTabOverrides(item, size, props.headerColor, tabsAlignment)
         }
         artwork={item.icon ? item.icon : null}
       >
@@ -158,12 +159,9 @@ export const View = React.forwardRef((props: EpoType, ref: any) => {
         }
 
         if (arrowsOverrides?.right) {
-          const override =
-            typeof arrowsOverrides.right === 'function'
-              ? arrowsOverrides.right(rightArrowProps)
-              : arrowsOverrides.right;
-
-          return override;
+          return typeof arrowsOverrides.right === 'function'
+            ? arrowsOverrides.right(rightArrowProps)
+            : arrowsOverrides.right;
         }
 
         if (arrows && showArrows.right) {
@@ -194,10 +192,9 @@ export const View = React.forwardRef((props: EpoType, ref: any) => {
         }
 
         if (arrowsOverrides?.left) {
-          const override =
-            typeof arrowsOverrides.left === 'function' ? arrowsOverrides.left(leftArrowProps) : arrowsOverrides.left;
-
-          return override;
+          return typeof arrowsOverrides.left === 'function'
+            ? arrowsOverrides.left(leftArrowProps)
+            : arrowsOverrides.left;
         }
 
         if (arrows && showArrows.left) {
@@ -242,8 +239,8 @@ export const View = React.forwardRef((props: EpoType, ref: any) => {
           {...rest}
           overrides={
             overrides
-              ? mergeOverrides(customOverrides(props, orientation, showArrows), overrides as any)
-              : customOverrides(props, orientation, showArrows)
+              ? mergeOverrides(customOverrides({ ...props, tabsAlignment }, orientation, showArrows), overrides)
+              : customOverrides({ ...props, tabsAlignment }, orientation, showArrows)
           }
         >
           {props.items ? renderAsItems() : props.children}

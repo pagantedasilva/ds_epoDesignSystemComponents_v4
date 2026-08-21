@@ -1,6 +1,8 @@
 import React from 'react';
 
-import { Panel, StatefulPanel } from '..';
+import { Panel } from '..';
+import { Accordion } from '../../Accordion';
+import { Paragraph } from '../../Typography';
 import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
 import { Primary } from '@storybook/addon-docs';
 
@@ -20,28 +22,37 @@ export default {
   },
 };
 
-export const Accordion = () => {
+export const Accordion_ = () => {
   const title = 'Panel title';
 
   const placeholder = 'Use this area to add text, images or videos.';
 
   return (
-    <div className="p-m my-0" style={{ width: '500px', height: '250px' }}>
-      <StatefulPanel size="compact" rounded="rounded-first" hideBorderBottom title={title}>
-        {placeholder}
-      </StatefulPanel>
+    <div className="p-m my-0" style={{ width: '500px', height: '300px' }}>
+      <Paragraph size="compact" className="mb-m">
+        To navigate between panel headers with the <strong>Arrow Up / Arrow Down</strong> keys, the panels must be
+        wrapped in an <strong>Accordion</strong>. The keyboard navigation between headers is provided by the Accordion
+        wrapper — standalone panels can be expanded/collapsed with Enter/Space, but do not support arrow-key navigation
+        between them.
+      </Paragraph>
 
-      <StatefulPanel size="compact" rounded="rounded-0" hideBorderBottom title={title}>
-        {placeholder}
-      </StatefulPanel>
+      <Accordion size="compact">
+        <Panel accordionList title={title}>
+          {placeholder}
+        </Panel>
 
-      <StatefulPanel size="compact" rounded="rounded-0" hideBorderBottom title={title}>
-        {placeholder}
-      </StatefulPanel>
+        <Panel accordionList title={title}>
+          {placeholder}
+        </Panel>
 
-      <StatefulPanel size="compact" rounded="rounded-last" title={title}>
-        {placeholder}
-      </StatefulPanel>
+        <Panel accordionList title={title}>
+          {placeholder}
+        </Panel>
+
+        <Panel accordionList title={title}>
+          {placeholder}
+        </Panel>
+      </Accordion>
     </div>
   );
 };

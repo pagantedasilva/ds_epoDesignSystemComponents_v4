@@ -5,10 +5,12 @@ import { CheckboxDescription } from './styles';
 import { overrides as customOverrides } from './overrides';
 import { mergeOverrides } from 'baseui';
 import meta from '../../meta-data.json';
+import { useStyletron } from 'styletron-react';
 
 type EpoType = Omit<ISmartProps, 'css'>;
 export const View = React.forwardRef((props: EpoType, ref: any) => {
-  const { overrides, checkmarkType, size = 'default', checkboxSize = 'default', ...rest } = props;
+  const { overrides, checkmarkType, size, checkboxSize, warning, ...rest } = props;
+  const [css] = useStyletron();
 
   return (
     <div
@@ -20,7 +22,7 @@ export const View = React.forwardRef((props: EpoType, ref: any) => {
         {...rest}
         ref={ref}
         checkmarkType="default"
-        overrides={overrides ? mergeOverrides(customOverrides(props), overrides) : customOverrides(props)}
+        overrides={overrides ? mergeOverrides(customOverrides(props, css), overrides) : customOverrides(props, css)}
       />
       {props.description && (
         <CheckboxDescription

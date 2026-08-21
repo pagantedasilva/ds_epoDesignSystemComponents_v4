@@ -1,22 +1,38 @@
-export const argTypes = {
+import { Meta } from '@storybook/react';
+import { TabsProps } from '../..';
+
+const categories = {
+  THEME_AND_LAYOUT: 'Theme and layout',
+  CONTROL: 'Control',
+  EVENTS: 'Events',
+};
+
+export const argTypes: Meta<TabsProps>['argTypes'] = {
   disabled: {
     description: 'Renders component in disabled state',
-    table: { category: 'Theme and layout' },
+    table: { category: categories.THEME_AND_LAYOUT },
     control: { type: 'boolean' },
   },
   reverse: {
     description: 'Toggles the position of the tabs and content',
-    table: { category: 'Theme and layout' },
+    table: { category: categories.THEME_AND_LAYOUT },
     control: { type: 'boolean' },
   },
   headerColor: {
     description: 'Sets a background for the tabs',
-    table: { category: 'Theme and layout' },
+    table: { category: categories.THEME_AND_LAYOUT },
     control: { type: 'boolean' },
+  },
+  tabsAlignment: {
+    description: 'Determines how Tabs should be aligned',
+    table: { category: categories.THEME_AND_LAYOUT },
+    options: ['left', 'center'],
+    defaultValue: 'center',
+    control: { type: 'select' },
   },
   fill: {
     description: 'If true, the tabs will use the available width',
-    table: { category: 'Theme and layout' },
+    table: { category: categories.THEME_AND_LAYOUT },
     options: ['fixed', 'intrinsic'],
     control: {
       type: 'radio',
@@ -25,7 +41,7 @@ export const argTypes = {
   },
   orientation: {
     description: 'The orientation of the tab component',
-    table: { category: 'Theme and layout' },
+    table: { category: categories.THEME_AND_LAYOUT },
     options: ['horizontal', 'vertical'],
     control: {
       type: 'radio',
@@ -34,23 +50,23 @@ export const argTypes = {
   },
   arrows: {
     description: 'Shows arrows to move through the tabs',
-    table: { disable: false, category: 'Theme and layout' },
+    table: { disable: false, category: categories.THEME_AND_LAYOUT },
     control: { type: 'boolean' },
   },
   fitTabs: {
     description: 'TBD',
-    table: { category: 'Theme and layout' },
+    table: { category: categories.THEME_AND_LAYOUT },
     control: { type: 'boolean' },
   },
   noUnderline: {
     description: 'Hides underline decorator',
-    table: { category: 'Theme and layout' },
+    table: { category: categories.THEME_AND_LAYOUT },
     control: { type: 'boolean' },
   },
   size: {
     description: 'Defines the size of the component based on a list of presets',
     table: {
-      category: 'Theme and Layout',
+      category: categories.THEME_AND_LAYOUT,
       type: {
         summary: "'mini', 'compact', 'large', 'default'",
       },
@@ -69,22 +85,22 @@ export const argTypes = {
   },
   activeKey: {
     description: 'Sets the selected tab',
-    table: { category: 'Control' },
+    table: { category: categories.CONTROL },
     control: { type: 'text' },
   },
   initTab: {
     description: 'Sets the default selected tab',
-    table: { category: 'Control' },
+    table: { category: categories.CONTROL },
     control: { type: 'number' },
   },
   activateOnFocus: {
     description: 'Activate tabs when they receive focus',
-    table: { category: 'Control' },
+    table: { category: categories.CONTROL },
     control: { type: 'boolean' },
   },
   onChange: {
     description: 'Calls an onChange event',
-    table: { category: 'Events' },
+    table: { category: categories.EVENTS },
   },
   renderAll: {
     description: 'Renders all tab content for SEO purposes regardless of tab active state',
@@ -92,15 +108,9 @@ export const argTypes = {
   },
   // -----------------------------------
   id: { table: { disable: true } },
-  story: { table: { disable: true } },
-  key: { table: { disable: true } },
-  ref: { table: { disable: true } },
   className: { table: { disable: true } },
   'root-ref': { table: { disable: true } },
   'root-role': { table: { disable: true } },
   'root-tabindex': { table: { disable: true } },
   'root-props': { table: { disable: true } },
-  name: { table: { disable: true } },
-  tabIndex: { table: { disable: true } },
-  'input-props': { table: { disable: true } },
 };

@@ -14,6 +14,8 @@ export declare const Size: {
   mini: 'mini';
 };
 
+export type Alignment = 'left' | 'center';
+
 export type TSize = keyof typeof Size | (string & Record<never, never>);
 
 export type TItem = {
@@ -98,6 +100,11 @@ export interface ISharedOwnProps {
    * Sets the size of the tab labels. Accepts `"default"`, `"compact"`, `"large"` or `"mini"`.
    */
   size?: TSize;
+  /**
+   * Determines how Tabs should be aligned. Works only with `items` prop.
+   * @default 'center'
+   */
+  tabsAlignment?: Alignment;
   /**
    * Callback fired when the active tab changes. Receives the new active tab key.
    */

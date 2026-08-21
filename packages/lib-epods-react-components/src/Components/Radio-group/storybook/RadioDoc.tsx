@@ -1,4 +1,4 @@
-import React, { FC, ReactNode } from 'react';
+import React, { FC } from 'react';
 import { RadioGroup as BaseRadioGroup } from '../index';
 import { ISmartCustomProps } from '../types';
 
@@ -19,6 +19,10 @@ export interface IPropTypes extends ISmartCustomProps {
    * Renders component in error state
    */
   error?: boolean;
+  /**
+   * Renders component in warning state
+   */
+  warning?: boolean;
   /**
    * Sets the name attribute. If missing, the default attribute is a random ID string
    */

@@ -167,10 +167,7 @@ function ViewLocal(props: IDummyProps) {
       className={css({ display: 'inline-flex', flexDirection: 'column' })}
     >
       <div className="d-flex align-items-center">
-        <div
-          className={css(cssApplicationNumberContainer())}
-          onClick={() => writeToClipboard(labelApplicationNumber, APPLICATION_NUMBER_TAG)}
-        >
+        <div className={css(cssApplicationNumberContainer())}>
           {isPhaseDisplayed && (
             <abbr
               {...phaseProps}
@@ -184,6 +181,7 @@ function ViewLocal(props: IDummyProps) {
           )}
           <CopyButton
             value={labelApplicationNumber}
+            onCopy={() => writeToClipboard(labelApplicationNumber, APPLICATION_NUMBER_TAG)}
             onKeyUp={(e) => handleOnKeyUp(e, labelApplicationNumber, APPLICATION_NUMBER_TAG)}
             {...copyButtonConfigs.applicationNumber}
           />

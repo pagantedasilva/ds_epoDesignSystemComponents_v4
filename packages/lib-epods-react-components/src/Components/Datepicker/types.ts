@@ -33,6 +33,11 @@ export interface ISharedOwnProps {
    * @default false
    */
   clickableIcon?: boolean;
+  /**
+   * Controls whether the calendar opens when the input receives focus
+   * @default true
+   */
+  openOnFocus?: boolean;
 
   icon?: string; // TO BE CHANGED BY CORPORATE DATEPICKER
   iconPosition?: string; // TO BE CHANGED BY CORPORATE DATEPICKER
