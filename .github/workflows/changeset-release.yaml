@@ -45,8 +45,9 @@ jobs:
           path: ./.github/epo
 
       - name: Install @changesets dependency
-        # install with workspace-root-check ignore
-        run: pnpm add -w @changesets/cli
+        run: pnpm install --frozen-lockfile
+        env:
+          NODE_OPTIONS: --max-old-space-size=4096
 
       - name: Create Release Pull Request
         uses: changesets/action@v1

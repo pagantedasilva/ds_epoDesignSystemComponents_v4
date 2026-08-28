@@ -50,7 +50,9 @@ jobs:
           cache: 'pnpm'
 
       - name: Install dependencies
-        run: pnpm add -w @changesets/cli
+        run: pnpm install --frozen-lockfile
+        env:
+          NODE_OPTIONS: --max-old-space-size=4096
 
       - name: Private EPO actions checkout
         uses: actions/checkout@v4
