@@ -61,6 +61,6 @@ Important:
 1. update SVG font file `__scripts/EPO-DS-Icon-Font-V3.svg` with the one from the iconography release (https://git.epo.org/design-system/icon-library/releases).
 2. Update `barrel-manifest.json` with new ligatures.
 3. Run:
-   - `pnpm run generate:v3`
+   - `cd packages/lib-epods-svg-icons && npm run generate:v3`
 4. Build:
-   - `pnpm run build-prod`
+   - `npm run build-prod`

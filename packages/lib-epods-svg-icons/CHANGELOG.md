@@ -4,7 +4,7 @@ Enforced usage of version-specific aliases for `@epo/epods-svg-icons` to comply 
 All consumers `@epo/epods-svg-icons` starting from version 4 must install the package using an alias that targets the appropriate major version:
 
 ```
-  npm install @epo/epods-svg-icons@npm:@epo/epods-svg-icons-v4@^4.4.0
+  npm install @epo/epods-svg-icons@npm:@epo/epods-svg-icons-v4@^4.5.0
 ```
 
 Please update your package.json accordingly.
@@ -14,6 +14,15 @@ Please update your package.json accordingly.
 
 ---
 
+## 4.5.0 (2026-08-27)
+
+### Feat
+
+- **EPO-DS-Icon-Font-V3 (Experimental)** ([#807](https://git.epo.org/design-system/ds_epoDesignSystemComponents_v4/pull/807)): implemented updates from `EPO-DS-Icon-Font-V3` releases [v0.12.0 - v0.15.0](https://git.epo.org/design-system/icon-library/releases):
+  - added the `ConvertToText`, `CrossReference`, `InfoOffOutline`, `LIPLogo`, `PencilPlus`, `PIPLogo`, `Polyline` and `VectorSearch` icons
+
+#
+
 ## 4.4.0 (2026-06-25)
 
 ### Feat
@@ -21,7 +30,7 @@ Please update your package.json accordingly.
 - **EPO-DS-Icon-Font-V3 (Experimental)** ([#715](https://git.epo.org/design-system/ds_epoDesignSystemComponents_v4/pull/715)): implemented updates from `EPO-DS-Icon-Font-V3` releases [v0.9.0 - v0.11.0](https://git.epo.org/design-system/icon-library/releases):
   - added the `CDMLogo` (with additional ligature `client_data_management`), `ImageSearch`, `XmlDoc`, `RequestAcceleration`, `Ampersand`, `StandardDeficiency`, `Add` and `Remove` icons
   - updated the `EnglishLanguage`, `FrenchLanguage`, `DeutschLanguage`, `StandardClauses` and `StrikethroughS` icons
- 
+
 #
 
 ## 4.3.0 (2026-04-21)

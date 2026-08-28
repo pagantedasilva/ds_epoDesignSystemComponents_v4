@@ -1,6 +1,6 @@
 {
   "name": "@epo/epods-svg-icons",
-  "version": "4.4.0",
+  "version": "4.5.0",
   "private": false,
   "main": "lib/Icons-v3/index.js",
   "module": "lib/Icons-v3/index.js",

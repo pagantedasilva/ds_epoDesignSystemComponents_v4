@@ -33,5 +33,13 @@
   "strikethrough_s",
   "english_language",
   "french_language",
-  "deutsch_language"
+  "deutsch_language",
+  "LIP_logo",
+  "PIP_logo",
+  "convert_to_text",
+  "polyline",
+  "vector_search",
+  "info_off_outline",
+  "pencil_plus",
+  "cross_reference"
 ]

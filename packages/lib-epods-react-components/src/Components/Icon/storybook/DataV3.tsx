@@ -11,6 +11,8 @@ import {
   ApprovalDelegation,
   BoALogo,
   CDMLogo,
+  ConvertToText,
+  CrossReference,
   DeutschLanguage,
   EditSquareOutline,
   EditSquare,
@@ -19,12 +21,17 @@ import {
   FormatListNested,
   FrenchLanguage,
   ImageSearch,
+  InfoOffOutline,
   InsertContent,
   InsertDocumentNumber,
   InsertDocumentReference,
   InsertReference,
   InsertToCursor,
   InsertToSection,
+  LIPLogo,
+  PencilPlus,
+  PIPLogo,
+  Polyline,
   Remove,
   RequestAcceleration,
   SaveZoomAlt,
@@ -33,10 +40,11 @@ import {
   StandardClauses,
   StandardDeficiency,
   StrikethroughS,
+  VectorSearch,
   XmlDoc,
   ZoomInAlt,
   ZoomOutAlt,
-} from '../../../../../lib-epods-svg-icons/src/Icons-v3/generated'; // '@epo/epods-svg-icons';
+} from '../../../../../lib-epods-svg-icons/src/Icons-v3/generated'; // for dev test '@epo/epods-svg-icons';
 
 export const dataV3 = [
   {
@@ -107,6 +115,26 @@ export const dataV3 = [
       tag: (size: string, color?: string) => <CDMLogo color={color} size={size} />,
       ligature: 'CDM_logo, client_data_management',
       description: "import { CDMLogo } from '@epo/epods-svg-icons';",
+    },
+  },
+  {
+    data: {
+      v: 'v3',
+      title: 'ConvertToText',
+      text: 'ConvertToText',
+      tag: (size: string, color?: string) => <ConvertToText color={color} size={size} />,
+      ligature: 'convert_to_text',
+      description: "import { ConvertToText } from '@epo/epods-svg-icons';",
+    },
+  },
+  {
+    data: {
+      v: 'v3',
+      title: 'CrossReference',
+      text: 'CrossReference',
+      tag: (size: string, color?: string) => <CrossReference color={color} size={size} />,
+      ligature: 'cross_reference',
+      description: "import { CrossReference } from '@epo/epods-svg-icons';",
     },
   },
   {
@@ -192,6 +220,16 @@ export const dataV3 = [
   {
     data: {
       v: 'v3',
+      title: 'InfoOffOutline',
+      text: 'InfoOffOutline',
+      tag: (size: string, color?: string) => <InfoOffOutline color={color} size={size} />,
+      ligature: 'info_off_outline',
+      description: "import { InfoOffOutline } from '@epo/epods-svg-icons';",
+    },
+  },
+  {
+    data: {
+      v: 'v3',
       title: 'InsertContent',
       text: 'InsertContent',
       tag: (size: string, color?: string) => <InsertContent color={color} size={size} />,
@@ -247,6 +285,46 @@ export const dataV3 = [
       tag: (size: string, color?: string) => <InsertToSection color={color} size={size} />,
       ligature: 'insert_to_section',
       description: "import { InsertToSection } from '@epo/epods-svg-icons';",
+    },
+  },
+  {
+    data: {
+      v: 'v3',
+      title: 'LIPLogo',
+      text: 'LIPLogo',
+      tag: (size: string, color?: string) => <LIPLogo color={color} size={size} />,
+      ligature: 'LIP_logo',
+      description: "import { LIPLogo } from '@epo/epods-svg-icons';",
+    },
+  },
+  {
+    data: {
+      v: 'v3',
+      title: 'PencilPlus',
+      text: 'PencilPlus',
+      tag: (size: string, color?: string) => <PencilPlus color={color} size={size} />,
+      ligature: 'pencil_plus',
+      description: "import { PencilPlus } from '@epo/epods-svg-icons';",
+    },
+  },
+  {
+    data: {
+      v: 'v3',
+      title: 'PIPLogo',
+      text: 'PIPLogo',
+      tag: (size: string, color?: string) => <PIPLogo color={color} size={size} />,
+      ligature: 'PIP_logo',
+      description: "import { PIPLogo } from '@epo/epods-svg-icons';",
+    },
+  },
+  {
+    data: {
+      v: 'v3',
+      title: 'Polyline',
+      text: 'Polyline',
+      tag: (size: string, color?: string) => <Polyline color={color} size={size} />,
+      ligature: 'polyline',
+      description: "import { Polyline } from '@epo/epods-svg-icons';",
     },
   },
   {
@@ -327,6 +405,16 @@ export const dataV3 = [
       tag: (size: string, color?: string) => <StrikethroughS color={color} size={size} />,
       ligature: 'strikethrough_s',
       description: "import { StrikethroughS } from '@epo/epods-svg-icons';",
+    },
+  },
+  {
+    data: {
+      v: 'v3',
+      title: 'VectorSearch',
+      text: 'VectorSearch',
+      tag: (size: string, color?: string) => <VectorSearch color={color} size={size} />,
+      ligature: 'vector_search',
+      description: "import { VectorSearch } from '@epo/epods-svg-icons';",
     },
   },
   {

@@ -100,11 +100,23 @@ const svg_440 = [
   'remove',
 ];
 
+const svg_450 = [
+  'LIP_logo',
+  'PIP_logo',
+  'convert_to_text',
+  'polyline',
+  'vector_search',
+  'info_off_outline',
+  'pencil_plus',
+  'cross_reference',
+];
+
 export const VERSION_MAPPING = {
   SVGV2: {},
   SVGV3: {
     'v4.3': [...svg_410, ...svg_420, ...svg_430],
     'v4.4': svg_440,
+    'v4.5': svg_450,
   },
   BASE64: {
     'v4.3': base64_430,
