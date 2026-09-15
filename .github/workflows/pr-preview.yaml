@@ -36,7 +36,7 @@ jobs:
       - name: Verify open PR exists
         id: pr-info
         if: github.event_name == 'workflow_dispatch'
-        uses: actions/github-script@v7
+        uses: actions/github-script@f28e40c7f34bde8b3046d885e986cb6290c5673b # v7
         with:
           script: |
             const branch = context.ref.replace('refs/heads/', '');
@@ -100,21 +100,21 @@ jobs:
           echo "Event action: '${{ github.event.action }}'"
           echo "PR_NUMBER: ${{ env.PR_NUMBER }}"
 
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4
         with:
           fetch-depth: 1
     
       - name: Setup pnpm
-        uses: pnpm/action-setup@v4 # docs https://pnpm.io/continuous-integration#github-actions
+        uses: pnpm/action-setup@b906affcce14559ad1aafd4ab0e942779e9f58b1 # v4
       
       - name: Setup Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
           node-version: ${{ env.NODE_VERSION }}
           cache: 'pnpm'
 
       - name: Private EPO actions checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4
         with:
           repository: platform/gh-actions
           ref: master
@@ -134,7 +134,7 @@ jobs:
 
       - name: Deploy Corporate PR Preview
         if: needs.check-labels.outputs.corporate == 'true' || github.event.inputs.corporate == 'true'
-        uses: rossjrw/pr-preview-action@v1
+        uses: rossjrw/pr-preview-action@ffa7509e91a3ec8dfc2e5536c4d5c1acdf7a6de9 # v1
         with:
           umbrella-dir: ./pr-preview/corporate
           source-dir: ./packages/lib-epods-react-components-corporate/.out
@@ -144,7 +144,7 @@ jobs:
           qr-code: false
       
       - name: Deploy PR Preview
-        uses: rossjrw/pr-preview-action@v1
+        uses: rossjrw/pr-preview-action@ffa7509e91a3ec8dfc2e5536c4d5c1acdf7a6de9 # v1
         with:
           source-dir: ./packages/lib-epods-react-components/.out
           pages-base-url: pages.git.epo.org/design-system/ds_epoDesignSystemComponents_v4

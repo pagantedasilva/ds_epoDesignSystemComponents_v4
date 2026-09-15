@@ -24,10 +24,10 @@ jobs:
       pull-requests: write
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4
 
       - name: Use Node.js ${{ matrix.node-version }}
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
           node-version: ${{ matrix.node-version }}
 
@@ -74,7 +74,7 @@ jobs:
       # The data is too big to be stored in the env variable
       - name: Upload detailed data as artifact
         if: steps.check-sonarqube-issues.outputs.has_changes == 'true'
-        uses: actions/upload-artifact@v3
+        uses: actions/upload-artifact@ff15f0306b3f739f7b6fd43fb5d26cd321bd4de5 # v3
         with:
           name: sonarqube-detailed-data
           path: ./.sonarqube/data/detailed-issues-data.json
@@ -86,7 +86,7 @@ jobs:
 
       - name: Create PR for new SonarQube scan results
         if: steps.check-sonarqube-issues.outputs.has_changes == 'true'
-        uses: peter-evans/create-pull-request@v7
+        uses: peter-evans/create-pull-request@271a8d0340265f705b14b6d32b9829c1cb33d45e # v7
         with:
           commit-message: 'Automated SonarQube scan results update'
           author: 'GitHub Actions <actions@github.com>'
@@ -131,7 +131,7 @@ jobs:
 
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4
 
       - name: Setup Github CLI
         run: |
@@ -140,14 +140,14 @@ jobs:
 
       - name: Download detailed data artifact
         if: ${{ !inputs.component_name }}
-        uses: actions/download-artifact@v3
+        uses: actions/download-artifact@9bc31d5ccc31df68ecc42ccf4149144866c47d8a # v3
         with:
           name: sonarqube-detailed-data
 
       # When running from input, we need to fetch fresh data from SonarQube
       - name: Use Node.js (single component)
         if: inputs.component_name
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
           node-version: 20.x
 

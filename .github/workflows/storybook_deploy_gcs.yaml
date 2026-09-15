@@ -56,21 +56,21 @@ jobs:
 
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4
         with:
           fetch-depth: 0
 
       - name: Setup pnpm
-        uses: pnpm/action-setup@v4
+        uses: pnpm/action-setup@b906affcce14559ad1aafd4ab0e942779e9f58b1 # v4
 
       - name: Setup Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
           node-version: ${{ github.event.inputs.node_version || env.NODE_VERSION }}
           cache: 'pnpm'
 
       - name: Private EPO actions checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4
         with:
           repository: platform/gh-actions
           ref: master
@@ -121,7 +121,7 @@ jobs:
 
        # upload artifacts (files or directories) within the workflow on GitHub and make them available for download to gcs after the workflow is completed.
       - name: Upload storybook artifact
-        uses: actions/upload-artifact@v3
+        uses: actions/upload-artifact@ff15f0306b3f739f7b6fd43fb5d26cd321bd4de5 # v3
         with:
           name: storybook-${{ env.PACKAGE }}-v${{ env.MAJOR_MINOR_VERSION }}
           include-hidden-files: true
@@ -147,19 +147,19 @@ jobs:
           fi
 
       - name: Authenticate to Google Cloud
-        uses: google-github-actions/auth@v2
+        uses: google-github-actions/auth@c200f3691d83b41bf9bbd8638997a462592937ed # v2
         id: google-auth
         with:
           workload_identity_provider: ${{ env.GCP_WORKLOAD_PROVIDER }}
           service_account: ${{ env.GCP_SERVICE_ACCOUNT }}
 
-      - uses: actions/download-artifact@v3
+      - uses: actions/download-artifact@9bc31d5ccc31df68ecc42ccf4149144866c47d8a # v3
         with:
           name: storybook-${{ env.PACKAGE }}-v${{ env.MAJOR_MINOR_VERSION }}
           path: ${{ env.GH_PATH }}
 
       - name: Setup gcloud SDK
-        uses: google-github-actions/setup-gcloud@v2
+        uses: google-github-actions/setup-gcloud@e427ad8a34f8676edf47cf7d7925499adf3eb74f # v2
         with:
           project_id: ${{ env.GCP_PROJECT }}
 
