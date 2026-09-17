@@ -23,12 +23,15 @@ exclude:
     #**/ Review w/sonar-project.properties to prevent polluting reports
     #**/ storybook files should be tracked in the future.
   - '**/storybook/**'
+  - '**/Storybook/**'
+  - '**/src/assets/icons/**'
   - '**/*.stories.tsx'
   - '**/Pages/**'
   - '**/Themes/**'
   - '**/Drag-and-drop*/**'
   - '**/Icons/**'
   - '**/Icons-v3/**'
+  - '**/internal/**'
 global-components:
   # BaseWeb component mapping
   Accordion: div

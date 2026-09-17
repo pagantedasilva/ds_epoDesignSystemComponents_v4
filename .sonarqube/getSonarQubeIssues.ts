@@ -1,14 +1,23 @@
 import { dirname, resolve } from 'node:path';
+import { parseArgs } from 'node:util';
 import { fetchData } from './helpers/fetchData';
 import fs from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { Issue, SEVERITY } from './types';
 
+const { positionals } = parseArgs({
+  args: process.argv.slice(2),
+  options: {},
+  allowPositionals: true,
+  strict: true,
+});
+
 const CONFIG = {
-  PROJECT: process.argv[2] ?? '',
+  PROJECT: positionals[0] ?? '',
   BASE_URL: 'https://sonarqube.internal.epo.org/api/issues/list?',
   ISSUES_SUMMARY_FILENAME: './data/components-issues-summary.json',
   DETAILED_ISSUES_FILENAME: './data/detailed-issues-data.json',
+  CREATED_AFTER: positionals[1] ?? '',
 };
 
 const __filename = fileURLToPath(import.meta.url);
@@ -22,7 +31,7 @@ const __dirname = dirname(__filename);
   if (!DSSonarQubeIssues?.issues) return;
 
   for (const issue of DSSonarQubeIssues.issues) {
-    const match = issue.component.match(/Components\/(.+?)(\/|$)/);
+    const match = /Components\/(.+?)(\/|$)/.exec(issue.component);
     const componentName = match ? match[1] : issue.component;
 
     if (!grouped[componentName]) grouped[componentName] = [];

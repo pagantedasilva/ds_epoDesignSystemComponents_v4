@@ -1,9 +1,9 @@
-import axios from 'axios';
 import { Issue, Response } from '../types';
 
 interface Config {
   PROJECT: string;
   BASE_URL: string;
+  CREATED_AFTER?: string;
 }
 
 export const fetchData = async (CONFIG: Config) => {
@@ -21,11 +21,17 @@ export const fetchData = async (CONFIG: Config) => {
     console.log(`INFO: Fetching SonarQube issues for ${CONFIG.PROJECT}. Page: ${pageNum}`);
 
     try {
-      const { data, status } = await axios<Response>(
-        `${CONFIG.BASE_URL}project=${CONFIG.PROJECT}&ps=${requestedPageSize}&p=${pageNum}`
-      );
+      const { CREATED_AFTER, PROJECT, BASE_URL } = CONFIG;
 
-      if (status === 200) {
+      const listQuery = `project=${PROJECT}&ps=${requestedPageSize}&p=${pageNum}`;
+      const newCodeQuery = `project=${PROJECT}&inNewCodePeriod=true&resolved=false`;
+      const path = CREATED_AFTER ? `${BASE_URL}${newCodeQuery}` : `${BASE_URL}${listQuery}`;
+
+      const response = await fetch(`${path}`);
+
+      if (response.ok) {
+        const data: Response = await response.json();
+
         issues = {
           issues: [...issues.issues, ...data.issues],
         };
@@ -36,7 +42,7 @@ export const fetchData = async (CONFIG: Config) => {
 
         return await fetchIssues(pageNum + 1);
       } else {
-        console.error(`Unexpected status code: ${status}`);
+        console.error(`Unexpected status code: ${response.status}`);
       }
     } catch (error: any) {
       console.error(`ERROR: Error while fetching the axe linter data for ${CONFIG.PROJECT} - `, error.message);

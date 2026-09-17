@@ -19,5 +19,16 @@ jobs:
       log-level: INFO
     secrets:
       actionsAppKey: ${{ secrets.ACTIONS_APP_KEY }}
+
+  tech-debt-report:
+    name: Tech Debt Report
+    needs: pipeline
+    if: success() && github.event_name == 'push' && github.ref == 'refs/heads/develop'
+    permissions:
+      contents: read
+      issues: write
+    uses: ./.github/workflows/generate-sonarqube-bulk-issue.yaml
+    secrets: inherit
+
 permissions:
   contents: read

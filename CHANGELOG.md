@@ -1,5 +1,32 @@
 # epo_ds-ui_libs
 
+## 4.4.0 (2026-09-17)
+
+### Feat
+
+- **SonarQube Automation** ([#797](https://git.epo.org/design-system/ds_epoDesignSystemComponents_v4/pull/797/)):
+  - added a workflow that queries SonarQube for new tech debt issues and creates or updates a consolidated bulk issue in the `DS-management` repository
+  - extended the deployment pipeline to trigger SonarQube bulk issue creation after each static analysis run
+
+- **Dependabot**: enabled a pagination for dependabot workflow and group issues by severity ([#789](https://git.epo.org/design-system/ds_epoDesignSystemComponents_v4/pull/789))
+
+
+### Dependency
+
+- updated `pnpm` version from `10.13.0` to `10.34.5` ([#790](https://git.epo.org/design-system/ds_epoDesignSystemComponents_v4/pull/790))
+- fixed reported dependabot issues, updated monorepo devDependencies `lodash`, `postcss`, `@babel/core`, added pnpm overrides ([#790](https://git.epo.org/design-system/ds_epoDesignSystemComponents_v4/pull/790)):
+    - "@babel/core": ">=7.29.6 < 7.30.0",
+    - "brace-expansion": ">=1.1.12 < 2.0.0",
+    - "d3-color": ">=3.1.0",
+    - "js-yaml": ">=4.3.0 < 4.4.0",
+    - "tmp": ">=0.2.6",
+    - "undici": ">=7.29.0 < 7.30.0",
+    - "postcss": ">=8.5.23",
+    - "@tootallnate/once": ">=2.0.1"
+  - removed unused and redundant packages ('postcss', 'postcss-import') and overrides ([#790](https://git.epo.org/design-system/ds_epoDesignSystemComponents_v4/pull/790))
+ 
+---
+
 ## 4.3.0
 
 ### Feat
@@ -24,7 +51,6 @@
 ### Dependency
 
 - added **`tslib`** as a runtime dependency where needed for emitted helpers (`@epo/epods-react-components`, `@epo/epods-react-components-corporate`, `@epo/epods-svg-icons`) ([#651](https://git.epo.org/design-system/ds_epoDesignSystemComponents_v4/pull/651))
-  
 
 ---
 

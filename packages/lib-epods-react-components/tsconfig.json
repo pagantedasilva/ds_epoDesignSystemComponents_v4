@@ -41,6 +41,7 @@
     "**/Drag-and-drop/**",
     "**/Drag-and-drop-*/**",
     "**/Dossier-number/**",
-    "src/**/*.figma.*"
+    "src/**/*.figma.*",
+    "**/internal/**"
   ]
 }

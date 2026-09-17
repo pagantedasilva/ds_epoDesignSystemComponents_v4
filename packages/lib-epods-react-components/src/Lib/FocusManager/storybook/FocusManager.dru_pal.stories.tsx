@@ -1,11 +1,11 @@
 import React from 'react';
-import { ArrowDirection, FocusManager } from '.';
-import { ButtonGroup } from '../../Components/Button-group';
-import { Button } from '../../Components/Button';
-import { Accordion } from '../../Components/Accordion';
-import { StatefulPanel } from '../../Components/Panel';
-import { FormControlFieldset } from '../../Components/Form-control';
-import { Checkbox } from '../../Components/Checkbox';
+import { ArrowDirection, FocusManager } from '..';
+import { ButtonGroup } from '../../../Components/Button-group';
+import { Button } from '../../../Components/Button';
+import { Accordion } from '../../../Components/Accordion';
+import { StatefulPanel } from '../../../Components/Panel';
+import { FormControlFieldset } from '../../../Components/Form-control';
+import { Checkbox } from '../../../Components/Checkbox';
 
 export default {
 	title: 'Experimental/FocusManager',

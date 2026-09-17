@@ -8,7 +8,7 @@ import { useStyletron } from '../../../../Themes';
 import { Button } from '../../../Button';
 import { FormControl } from '../../../Form-control';
 import { Textarea } from '../../../Textarea';
-import { StatefulTooltip as BaseTooltip } from '../../base';
+import { StatefulTooltip as BaseTooltip } from '../../';
 
 export default {
   title: 'Overlays/Tooltip',
@@ -29,12 +29,6 @@ export const RefOverrides = () => {
   const myRef = React.createRef();
 
   const [css] = useStyletron();
-
-  const f = function (k: any, v: any) {
-    return k && v && typeof v !== 'number' ? '' + v : v;
-  };
-
-  const text = 'User communication coming from the system or from another user, i.e., inbox message';
 
   return (
     <div>

@@ -134,10 +134,20 @@ git clone https://git.epo.org/design-system/ds_epoDesignSystemComponents_v4.git
 
 ### Running DS
 
-#### Set up pnpm (with official script) and activate it
+#### Set up pnpm and activate it
+
+> [!IMPORTANT]
+> To use the `pnpm` version specified in the `packageManager` field, enable Corepack.
+> This ensures that the correct version of `pnpm` is used for the project and automatically downloads it when needed.
 
 ```shell
-curl -fsSL https://get.pnpm.io/install.sh | sh -
+corepack enable
+```
+
+Alternatively, you can install the required `pnpm` version manually:
+
+```shell
+curl -fsSL https://get.pnpm.io/install.sh | env PNPM_VERSION=10.34.5 sh -
 export PATH="$HOME/.local/share/pnpm:$PATH"
 ```
 

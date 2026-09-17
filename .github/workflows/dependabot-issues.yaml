@@ -22,7 +22,7 @@ jobs:
 
       - name: Collect open Dependabot alerts
         run: |
-          gh api "/repos/design-system/ds_epoDesignSystemComponents_v4/dependabot/alerts?state=open" | jq 'map({security_advisory: {cve_id: .security_advisory.cve_id, summary: .security_advisory.summary}, security_vulnerability,html_url})' > alerts.json
+          gh api --paginate --slurp "/repos/design-system/ds_epoDesignSystemComponents_v4/dependabot/alerts?state=open&per_page=100" | jq 'add | map({security_advisory: {cve_id: .security_advisory.cve_id, summary: .security_advisory.summary}, security_vulnerability,html_url})' > alerts.json
 
       - name: Check if alerts exist
         id: check_alerts
@@ -67,29 +67,53 @@ jobs:
           ## Overview
           This task has been created automatically to capture all of the available Dependabot alerts in the repository.
 
-          ## Found Issues
-          | Severity | Package | CVE ID | Summary | Link |
-          | -------- | ------- | ------ | ------- | ---- |
+          ## Summary
           BODY_EOF
 
-          # Table rows sorted from highest to lowest severity
+          # Counts per severity
           jq -r '
-            map(. + {
-              severity_order: (
-                if .security_vulnerability.severity == "critical" then 0
-                elif .security_vulnerability.severity == "high" then 1
-                elif .security_vulnerability.severity == "medium" then 2
-                elif .security_vulnerability.severity == "low" then 3
+            group_by(.security_vulnerability.severity)
+            | map({severity: .[0].security_vulnerability.severity, count: length})
+            | sort_by(
+                if .severity == "critical" then 0
+                elif .severity == "high" then 1
+                elif .severity == "medium" then 2
+                elif .severity == "low" then 3
                 else 4 end
               )
-            })
-            | sort_by(.severity_order)
+            | (["| Severity | Count |", "| -------- | ----- |"] + (map("| \(.severity | ascii_upcase) | \(.count) |")))
             | .[]
-            | "| \(.security_vulnerability.severity | ascii_upcase) | `\(.security_vulnerability.package.name)` | \(.security_advisory.cve_id // "N/A") | \(.security_advisory.summary // "No summary available") | [View Alert](\(.html_url)) |"
           ' alerts.json >> issue_body.md
 
-          cat >> issue_body.md << 'BODY_EOF'
+          echo "" >> issue_body.md
+          echo "## Found Issues" >> issue_body.md
+          echo "" >> issue_body.md
 
+          for severity in critical high medium low; do
+            count=$(jq --arg sev "$severity" '[.[] | select(.security_vulnerability.severity == $sev)] | length' alerts.json)
+            if [ "$count" -gt 0 ]; then
+              {
+                echo "<details>"
+                echo "<summary><strong>$(echo "$severity" | tr '[:lower:]' '[:upper:]') ($count)</strong></summary>"
+                echo ""
+                echo "| Package | CVE ID | Summary | Link |"
+                echo "| ------- | ------ | ------- | ---- |"
+              } >> issue_body.md
+
+              jq -r --arg sev "$severity" '
+                .[] | select(.security_vulnerability.severity == $sev)
+                | "| `\(.security_vulnerability.package.name)` | \(.security_advisory.cve_id // "N/A") | \(.security_advisory.summary // "No summary available") | [View Alert](\(.html_url)) |"
+              ' alerts.json >> issue_body.md
+
+              {
+                echo ""
+                echo "</details>"
+                echo ""
+              } >> issue_body.md
+            fi
+          done
+
+          cat >> issue_body.md << 'BODY_EOF'
           ## Actions
           - [ ] Review findings and identify patches or updates needed.
           - [ ] Open PR to resolve vulnerabilities.

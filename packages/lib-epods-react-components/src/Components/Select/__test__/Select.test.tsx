@@ -1,9 +1,9 @@
 import { cleanup, fireEvent, render, screen } from '@testing-library/react';
-import { axe, toHaveNoViolations } from 'jest-axe';
+import { toHaveNoViolations } from 'jest-axe';
 import React from 'react';
 
 import { Select } from '..';
-import { Dropdown as DropdownBase } from '../base';
+import { Dropdown as DropdownBase } from '../internal';
 
 import { wrappedWithTheme } from '../../../Utilities/test/test-utils';
 import { MIcon } from '../../Icon';
@@ -16,6 +16,9 @@ describe('DropDown component', () => {
     { label: 'Azure', id: '#F0FFFF' },
     { label: 'Beige', id: '#F5F5DC' },
   ];
+
+  const dropdownTestId = 'epo-dropdown';
+  const iconClassName = 'icon-keyboard_arrow_down';
 
   const onChange = jest.fn();
   const DPComponentDefault = wrappedWithTheme(
@@ -31,12 +34,6 @@ describe('DropDown component', () => {
   afterEach(cleanup);
 
   expect.extend(toHaveNoViolations);
-
-  test.skip('has no a11y errors', async () => {
-    const { container } = render(<DPComponentDefault />);
-    const results = await axe(container);
-    expect(results).toHaveNoViolations();
-  });
 
   test('is rendered', () => {
     render(<DPComponentDefault />);
@@ -102,7 +99,7 @@ describe('DropDown component', () => {
     expect(screen.getByText('Azure')).toBeInTheDocument();
     expect(container.querySelector('.icon-close')).toBeInTheDocument();
 
-    await fireEvent.click(screen.getByTestId('epo-dropdown').getElementsByClassName('icon-keyboard_arrow_down')[0]);
+    await fireEvent.click(screen.getByTestId(dropdownTestId).getElementsByClassName(iconClassName)[0]);
     expect(screen.getByText('Aqua')).toBeInTheDocument();
     expect(screen.getAllByRole('option')[2]).toBeInTheDocument();
     await fireEvent.click(screen.getByLabelText('Selected Azure.'));
@@ -139,7 +136,7 @@ describe('DropDown component', () => {
     const { container } = render(<DPComponent />);
 
     expect(screen.getByText('Azure')).toBeInTheDocument();
-    await fireEvent.click(screen.getByTestId('epo-dropdown').getElementsByClassName('icon-keyboard_arrow_down')[0]);
+    await fireEvent.click(screen.getByTestId(dropdownTestId).getElementsByClassName(iconClassName)[0]);
     expect(screen.getByText('AntiqueWhite')).toBeInTheDocument();
     expect(container.querySelector('.icon-check')).toBeInTheDocument();
 
@@ -222,7 +219,7 @@ describe('DropDown component', () => {
     );
     render(<DPComponent />);
 
-    await fireEvent.click(screen.getByTestId('epo-dropdown').getElementsByClassName('icon-keyboard_arrow_down')[0]);
+    await fireEvent.click(screen.getByTestId(dropdownTestId).getElementsByClassName(iconClassName)[0]);
     expect(screen.getByText('Beige')).toBeInTheDocument();
     expect(screen.getByText('#F5F5DC')).toBeInTheDocument();
 
@@ -233,12 +230,12 @@ describe('DropDown component', () => {
   test('is rendered with base icons', async () => {
     render(<DPComponentDefault />);
 
-    const arrowDown = screen.getByTestId('epo-dropdown').getElementsByClassName('icon-keyboard_arrow_down')[0];
+    const arrowDown = screen.getByTestId(dropdownTestId).getElementsByClassName(iconClassName)[0];
     expect(arrowDown).toBeInTheDocument();
     await fireEvent.click(arrowDown);
 
-    expect(screen.getByTestId('epo-dropdown').getElementsByClassName('icon-keyboard_arrow_up')[0]).toBeInTheDocument();
-    expect(screen.getByTestId('epo-dropdown').getElementsByClassName('icon-close')[0]).toBeInTheDocument();
+    expect(screen.getByTestId(dropdownTestId).getElementsByClassName('icon-keyboard_arrow_up')[0]).toBeInTheDocument();
+    expect(screen.getByTestId(dropdownTestId).getElementsByClassName('icon-close')[0]).toBeInTheDocument();
   });
 
   test('is rendered with search base icon', async () => {

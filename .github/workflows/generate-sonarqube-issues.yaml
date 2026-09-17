@@ -8,6 +8,10 @@ on:
         type: string
         description: Component name for creating an issue
 
+concurrency:
+  group: sonarqube-issue-automation
+  cancel-in-progress: false
+
 jobs:
   scan:
     if: github.ref_name == 'develop' && !inputs.component_name
@@ -42,7 +46,7 @@ jobs:
           mkdir temp_npm
           cd temp_npm
           npm init -y
-          npm install axios tsx
+          npm install tsx
           cd ..
 
       - name: Run getSonarQubeIssues.ts
@@ -157,7 +161,7 @@ jobs:
           mkdir temp_npm
           cd temp_npm
           npm init -y
-          npm install axios tsx
+          npm install tsx
           cd ..
 
       - name: Run getSonarQubeIssues.ts (single component)

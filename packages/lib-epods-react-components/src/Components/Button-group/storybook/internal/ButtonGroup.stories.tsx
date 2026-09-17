@@ -1,7 +1,6 @@
 import React from 'react';
 
-import { useFocusManager } from '@react-aria/focus';
-import { ButtonGroup } from '../../';
+import { ButtonGroup } from '../..';
 import { useStyletron } from '../../../../Themes';
 import { getStorybookBaseTableConfig } from '../../../../Utilities/types/SharedProps';
 import { Button } from '../../../Button';
@@ -11,14 +10,16 @@ import { Textarea } from '../../../Textarea';
 import { StatefulTooltip } from '../../../Tooltip';
 import { IDummyProps } from '../../types';
 
+const themeAndLayoutCat = 'Theming and layout';
+
 export default {
   title: 'Basics/ButtonGroup',
   component: ButtonGroup,
   argTypes: {
-    theme: { table: { category: 'Theming and layout' } },
-    disabled: { table: { category: 'Theming and layout' } },
-    shape: { table: { category: 'Theming and layout', disable: true } },
-    size: { table: { category: 'Theming and layout', disable: true } },
+    theme: { table: { category: themeAndLayoutCat } },
+    disabled: { table: { category: themeAndLayoutCat } },
+    shape: { table: { category: themeAndLayoutCat, disable: true } },
+    size: { table: { category: themeAndLayoutCat, disable: true } },
     children: { table: { category: 'Content' } },
     mode: { table: { category: 'Control' } },
     selected: { table: { category: 'Control' } },
@@ -36,7 +37,7 @@ export default {
   },
 };
 
-const clickControl = (args: IDummyProps, selected: number[], index: number, setSelected) => {
+const clickControl = (args: IDummyProps, selected: number[], index: number, setSelected: React.Dispatch<any>) => {
   if (index >= -1) {
     if (args.mode === 'checkbox') {
       if (!selected.includes(index)) {
@@ -57,23 +58,6 @@ export const Info = (args: any) => {
   const onClickHandle = (_event: MouseEvent, index: number) => {
     clickControl(args, selected, index, setSelected);
   };
-
-  //fix any type
-  function ToolbarButton(props: any) {
-    let focusManager = useFocusManager();
-    let onKeyDown = (e: { key: any }) => {
-      switch (e.key) {
-        case 'ArrowRight':
-          focusManager?.focusNext({ wrap: true });
-          break;
-        case 'ArrowLeft':
-          focusManager?.focusPrevious({ wrap: true });
-          break;
-      }
-    };
-
-    return <Button onKeyDown={onKeyDown} {...props} />;
-  }
 
   return (
     <ButtonGroup aria-label="asdf" root-ref={myRef} onClick={onClickHandle} selected={selected} {...args}>
@@ -195,12 +179,6 @@ export const Disabled = (args: any) => {
 };
 
 export const Tooltips = (args: any) => {
-  const [selected, setSelected] = React.useState<any>([4]);
-
-  const onClickHandle = (_event: MouseEvent, index: number) => {
-    clickControl(args, selected, index, setSelected);
-  };
-
   return (
     <ButtonGroup theme="toggle">
       <StatefulTooltip content={'Tooltip for left button'}>
@@ -345,30 +323,28 @@ export const Dropdown = (args: any) => {
   };
   const [css]: any = useStyletron();
   return (
-    <>
-      <ButtonGroup
-        {...args}
-        onClick={(_event: any, index: any) => onClickHandle(_event, index)}
-        selected={selected}
-        theme="primary"
+    <ButtonGroup
+      {...args}
+      onClick={(_event: any, index: any) => onClickHandle(_event, index)}
+      selected={selected}
+      theme="primary"
+    >
+      <Button>Button</Button>
+      <Button>Button</Button>
+      <DropdownButton
+        className={css({ marginLeft: '1px' })}
+        buttonGroupShape="last"
+        onItemSelect={(item: any) => console.log(`${item} is selected in the dropdown`)}
+        items={[
+          { label: 'Item One', icon: 'create' },
+          { label: 'Item Two', icon: 'search' },
+          { label: 'Item Three', icon: 'home' },
+          { label: 'Item Four', icon: 'create' },
+        ]}
       >
-        <Button>Button</Button>
-        <Button>Button</Button>
-        <DropdownButton
-          className={css({ marginLeft: '1px' })}
-          buttonGroupShape="last"
-          onItemSelect={(item: any) => console.log(`${item} is selected in the dropdown`)}
-          items={[
-            { label: 'Item One', icon: 'create' },
-            { label: 'Item Two', icon: 'search' },
-            { label: 'Item Three', icon: 'home' },
-            { label: 'Item Four', icon: 'create' },
-          ]}
-        >
-          Select
-        </DropdownButton>
-      </ButtonGroup>
-    </>
+        Select
+      </DropdownButton>
+    </ButtonGroup>
   );
 };
 
@@ -408,30 +384,24 @@ export const Playground = (args: any) => {
 
 export const RefOverrides = () => {
   const myRef = React.createRef();
-  const [value, setValue] = React.useState('');
-  const [css, theme] = useStyletron();
-
-  const f = function (k: any, v: any) {
-    return k && v && typeof v !== 'number' ? '' + v : v;
-  };
+  const [css] = useStyletron();
 
   return (
     <div>
-      <>
-        <ButtonGroup
-          ref={myRef}
-          overrides={{
-            Root: {
-              style: {
-                columnGap: '10px',
-              },
+      <ButtonGroup
+        ref={myRef}
+        overrides={{
+          Root: {
+            style: {
+              columnGap: '10px',
             },
-          }}
-        >
-          <Button>Option 1</Button>
-          <Button>Option 2</Button>
-        </ButtonGroup>
-      </>
+          },
+        }}
+      >
+        <Button>Option 1</Button>
+        <Button>Option 2</Button>
+      </ButtonGroup>
+
       <div className="m-xl p-l border rounded">
         <Button className="mb-l" disabled>
           Press to get the REF

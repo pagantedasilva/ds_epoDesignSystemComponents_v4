@@ -1,0 +1,179 @@
+name: SonarQube New Period Bulk Issue
+
+on:
+
+  workflow_dispatch:
+    inputs:
+      created_after:
+        description: Filter issues created at or after this date (e.g. 2026-01-01).
+        required: false
+        type: string
+
+  workflow_call:
+    inputs:
+      created_after:
+        description: Filter issues created at or after this date (e.g. 2026-01-01).
+        required: false
+        type: string
+
+concurrency:
+  group: sonarqube-bulk-issue-automation
+  cancel-in-progress: true
+
+jobs:
+  create-bulk-issue:
+    runs-on: design-system-default
+    timeout-minutes: 30
+
+    name: Create or update bulk issue for new tech debt 
+
+    permissions:
+      issues: write
+      contents: read
+
+    env:
+      GH_HOST: git.epo.org
+      GH_REPO: design-system/DS-management
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4
+
+      - name: Use Node.js
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: 20.x
+
+      - name: Create temp project for dependencies
+        run: |
+          mkdir temp_npm
+          cd temp_npm
+          npm init -y
+          npm install tsx
+          cd ..
+
+      - name: Run getSonarQubeIssues.ts
+        run: |
+          CREATED_AFTER="${{ inputs.created_after }}"
+          if [ -z "$CREATED_AFTER" ]; then
+            CREATED_AFTER="$(date -u +"%Y-%m-%d")"
+          fi
+          export NODE_PATH=$(pwd)/temp_npm/node_modules
+          npx tsx ./.sonarqube/getSonarQubeIssues.ts des:epo-design-system-v4 "$CREATED_AFTER"
+
+      - name: Generate bulk issue body
+        id: generate-issue-body
+        run: |
+          DETAILED_DATA="./.sonarqube/data/detailed-issues-data.json"
+
+          TOTAL_ISSUES=$(jq '[.issues | to_entries[].value | map(select(.type == "BUG" or (.type == "CODE_SMELL" and .severity != "MINOR"))) | length] | add // 0' "$DETAILED_DATA")
+          MINOR_CODE_SMELLS=$(jq '[.issues | to_entries[].value | map(select(.type == "CODE_SMELL" and .severity == "MINOR")) | length] | add // 0' "$DETAILED_DATA")
+          COMPONENT_COUNT=$(jq '[.issues | to_entries[] | select((.value | map(select(.type == "BUG" or (.type == "CODE_SMELL" and .severity != "MINOR"))) | length) > 0)] | length' "$DETAILED_DATA")
+
+          if [ "$TOTAL_ISSUES" -eq 0 ]; then
+            echo "::notice::No SonarQube issues found. Skipping issue creation."
+            echo "skip_issue=true" >> $GITHUB_OUTPUT
+          else
+            echo "skip_issue=false" >> $GITHUB_OUTPUT
+
+            cat > issue_body.md << 'BODY_EOF'
+          # SonarQube New Period Tech Debt
+
+          This issue was automatically generated from the latest SonarQube scan.
+          BODY_EOF
+
+            echo "Last updated: $(date -u +"%Y-%m-%dT%H:%M:%SZ")" >> issue_body.md
+            echo "" >> issue_body.md
+
+            echo "**Issues found to report:** $TOTAL_ISSUES across $COMPONENT_COUNT component(s)  " >> issue_body.md
+            echo "**Minor code smells left (excluded from table):** $MINOR_CODE_SMELLS  " >> issue_body.md
+            echo "" >> issue_body.md
+            echo "**[View all issues in SonarQube](https://sonarqube.internal.epo.org/project/issues?id=des:epo-design-system-v4&resolved=false)**" >> issue_body.md
+            echo "" >> issue_body.md
+
+            cat >> issue_body.md << 'BODY_EOF'
+
+          ---
+
+          ## Issues
+
+          | Type | Severity | Component | File | Link |
+          | ---- | -------- | --------- | ---- | ---- |
+          BODY_EOF
+
+            # Emit one table row per issue, sorted: BUGs first, then CODE_SMELLs; within each type by severity (BLOCKER→CRITICAL→MAJOR→MINOR→INFO)
+            jq -r '
+              [
+                .issues | to_entries[] |
+                .key as $comp |
+                .value[] |
+                select(.type == "BUG" or (.type == "CODE_SMELL" and .severity != "MINOR"))
+                | . + {
+                    comp_name: $comp,
+                    file_path: (.component | split("/Components/") | if length > 1 then .[1] else .component end),
+                    type_order: (if .type == "BUG" then 0 else 1 end),
+                    severity_order: (
+                      if .severity == "BLOCKER"  then 0
+                      elif .severity == "CRITICAL" then 1
+                      elif .severity == "MAJOR"    then 2
+                      else 3 end
+                    )
+                  }
+              ] |
+              sort_by([.type_order, .severity_order]) |
+              .[] |
+              "| \(if .type == "CODE_SMELL" then "Code smell" elif .type == "BUG" then "Bug" else .type end) | \(.severity) | \(.comp_name) | \(.file_path) | [View issue](https://sonarqube.internal.epo.org/project/issues?open=\(.key)&id=des:epo-design-system-v4) |"
+            ' "$DETAILED_DATA" >> issue_body.md
+          fi
+
+      - name: Generate GitHub App token
+        id: generate-token
+        if: steps.generate-issue-body.outputs.skip_issue == 'false'
+        uses: actions/create-github-app-token@df432ceedc7162793a195dd1713ff69aefc7379e # v2
+        with:
+          app-id: ${{ vars.ACTIONS_APP_ID }}
+          private-key: ${{ secrets.ACTIONS_APP_KEY }}
+          owner: design-system
+          repositories: DS-management
+
+      - name: Setup GitHub CLI authentication
+        if: steps.generate-issue-body.outputs.skip_issue == 'false'
+        env:
+          GH_TOKEN: ${{ steps.generate-token.outputs.token }}
+        run: |
+          gh auth login --hostname "$GH_HOST" --with-token <<< "$GH_TOKEN"
+          gh auth status --hostname "$GH_HOST"
+
+      - name: Create or update bulk Github issue
+        if: steps.generate-issue-body.outputs.skip_issue == 'false'
+        env:
+          GH_TOKEN: ${{ steps.generate-token.outputs.token }}
+        run: |
+          TITLE="SonarQube Current Tech Debt - bulk issue"
+
+          # The label "sonarqube-bulk-issue" is unique to this one aggregated ticket.
+          # Only create a new issue when the previous one has been closed.
+          ISSUE_NUMBER=$(gh issue list \
+            --repo "$GH_REPO" \
+            --state=open \
+            --label "sonarqube-bulk-issue" \
+            --json number \
+            --jq '.[0].number')
+
+          if [ -z "$ISSUE_NUMBER" ] || [ "$ISSUE_NUMBER" == "null" ]; then
+            echo "No open bulk issue found - creating a new one"
+            gh issue create \
+              --repo "$GH_REPO" \
+              --title "$TITLE" \
+              --body-file issue_body.md \
+              --label "EPOSKOPIUM" \
+              --label "sonarqube" \
+              --label "sonarqube-bulk-issue" \
+              --label "Tech debt"
+          else
+            echo "Open bulk issue #$ISSUE_NUMBER already exists - updating it"
+            gh issue edit "$ISSUE_NUMBER" \
+              --repo "$GH_REPO" \
+              --title "$TITLE" \
+              --body-file issue_body.md
+          fi

@@ -5,7 +5,7 @@ import React from 'react';
 import { ButtonGroup } from '..';
 import { wrappedWithTheme } from '../../../Utilities/test/test-utils';
 import { Button } from '../../Button';
-import { Checkbox, Disabled, Dropdown, Radio, Tooltips } from '../storybook/base/ButtonGroup.test.stories';
+import { Checkbox, Disabled, Dropdown, Radio, Tooltips } from '../storybook/internal/ButtonGroup.stories';
 
 const user = userEvent.setup();
 
@@ -24,7 +24,11 @@ describe('Button-group component', () => {
   );
 
   afterEach(cleanup);
+
   expect.extend(toHaveNoViolations);
+
+  const buttonGroupTestId = 'epo-buttonGroup';
+  const buttonGroupLabelText = 'button group';
 
   test('has no a11y errors', async () => {
     const { container } = render(<ButtonGroupThemeDefault />);
@@ -34,7 +38,7 @@ describe('Button-group component', () => {
 
   test('is rendered with buttons and icons', () => {
     const { getByTestId } = render(<ButtonGroupThemeDefault />);
-    expect(getByTestId('epo-buttonGroup')).toMatchSnapshot();
+    expect(getByTestId(buttonGroupTestId)).toMatchSnapshot();
   });
 
   test('is rendered with disabled state', () => {
@@ -52,17 +56,17 @@ describe('Button-group component', () => {
     expect(container.querySelector('[shape="first"]')).toBeInTheDocument();
     expect(container.querySelector('[shape="last"]')).toBeInTheDocument();
 
-    fireEvent.focus(screen.getByLabelText('button group').getElementsByClassName('icon-library_books')[0]);
+    fireEvent.focus(screen.getByLabelText(buttonGroupLabelText).getElementsByClassName('icon-library_books')[0]);
     expect(container.querySelector('#bui1__anchor')).toBeInTheDocument();
 
-    fireEvent.focus(screen.getByLabelText('button group').getElementsByClassName('icon-collections_bookmark')[0]);
+    fireEvent.focus(screen.getByLabelText(buttonGroupLabelText).getElementsByClassName('icon-collections_bookmark')[0]);
     expect(container.querySelector('#bui2__anchor')).toBeInTheDocument();
     expect(container.querySelector('.icon-library_books')).toBeInTheDocument();
     expect(container.querySelector('.icon-library')).not.toBeInTheDocument();
     expect(container.querySelector('.icon-collections_bookmark')).toBeInTheDocument();
     expect(container.querySelector('.icon-collectible')).not.toBeInTheDocument();
-    expect(screen.getByLabelText('button group')).toBeInTheDocument();
-    expect(screen.getByLabelText('button group')).toHaveAttribute('theme', 'toggle');
+    expect(screen.getByLabelText(buttonGroupLabelText)).toBeInTheDocument();
+    expect(screen.getByLabelText(buttonGroupLabelText)).toHaveAttribute('theme', 'toggle');
   });
 
   test('is rendered with radio buttons', () => {
@@ -76,26 +80,28 @@ describe('Button-group component', () => {
     render(<ButtonGroupWithTheme />);
     const nodes = screen.queryAllByText('Checkbox');
 
-    expect(getByText(nodes[0], 'Checkbox')).toHaveAttribute('aria-checked', 'true');
-    expect(getByText(nodes[1], 'Checkbox')).toHaveAttribute('aria-checked', 'false');
-    expect(getByText(nodes[2], 'Checkbox')).toHaveAttribute('aria-checked', 'false');
-    expect(getByText(nodes[nodes.length - 2], 'Checkbox')).toHaveAttribute('aria-checked', 'false');
-    expect(getByText(nodes[nodes.length - 1], 'Checkbox')).toHaveAttribute('aria-checked', 'false');
+    const ariaChecked = 'aria-checked';
+
+    expect(getByText(nodes[0], 'Checkbox')).toHaveAttribute(ariaChecked, 'true');
+    expect(getByText(nodes[1], 'Checkbox')).toHaveAttribute(ariaChecked, 'false');
+    expect(getByText(nodes[2], 'Checkbox')).toHaveAttribute(ariaChecked, 'false');
+    expect(getByText(nodes[nodes.length - 2], 'Checkbox')).toHaveAttribute(ariaChecked, 'false');
+    expect(getByText(nodes[nodes.length - 1], 'Checkbox')).toHaveAttribute(ariaChecked, 'false');
     fireEvent.click(getByText(nodes[2], 'Checkbox'));
     fireEvent.click(getByText(nodes[nodes.length - 2], 'Checkbox'));
-    expect(getByText(nodes[0], 'Checkbox')).toHaveAttribute('aria-checked', 'true');
-    expect(getByText(nodes[1], 'Checkbox')).toHaveAttribute('aria-checked', 'false');
-    expect(getByText(nodes[2], 'Checkbox')).toHaveAttribute('aria-checked', 'true');
-    expect(getByText(nodes[nodes.length - 2], 'Checkbox')).toHaveAttribute('aria-checked', 'false');
-    expect(getByText(nodes[nodes.length - 1], 'Checkbox')).toHaveAttribute('aria-checked', 'false');
+    expect(getByText(nodes[0], 'Checkbox')).toHaveAttribute(ariaChecked, 'true');
+    expect(getByText(nodes[1], 'Checkbox')).toHaveAttribute(ariaChecked, 'false');
+    expect(getByText(nodes[2], 'Checkbox')).toHaveAttribute(ariaChecked, 'true');
+    expect(getByText(nodes[nodes.length - 2], 'Checkbox')).toHaveAttribute(ariaChecked, 'false');
+    expect(getByText(nodes[nodes.length - 1], 'Checkbox')).toHaveAttribute(ariaChecked, 'false');
     fireEvent.click(getByText(nodes[0], 'Checkbox'));
     fireEvent.click(getByText(nodes[1], 'Checkbox'));
     fireEvent.click(getByText(nodes[nodes.length - 1], 'Checkbox'));
-    expect(getByText(nodes[0], 'Checkbox')).toHaveAttribute('aria-checked', 'false');
-    expect(getByText(nodes[1], 'Checkbox')).toHaveAttribute('aria-checked', 'true');
-    expect(getByText(nodes[2], 'Checkbox')).toHaveAttribute('aria-checked', 'true');
-    expect(getByText(nodes[nodes.length - 2], 'Checkbox')).toHaveAttribute('aria-checked', 'false');
-    expect(getByText(nodes[nodes.length - 1], 'Checkbox')).toHaveAttribute('aria-checked', 'true');
+    expect(getByText(nodes[0], 'Checkbox')).toHaveAttribute(ariaChecked, 'false');
+    expect(getByText(nodes[1], 'Checkbox')).toHaveAttribute(ariaChecked, 'true');
+    expect(getByText(nodes[2], 'Checkbox')).toHaveAttribute(ariaChecked, 'true');
+    expect(getByText(nodes[nodes.length - 2], 'Checkbox')).toHaveAttribute(ariaChecked, 'false');
+    expect(getByText(nodes[nodes.length - 1], 'Checkbox')).toHaveAttribute(ariaChecked, 'true');
   });
 
   test('is rendered with dropdown buttons', () => {
@@ -116,7 +122,7 @@ describe('Button-group component', () => {
 
   test('should change focus to next button when pressed arrow right', async () => {
     const { getByTestId } = render(<ButtonGroupThemeDefault />);
-    const buttons = getByTestId('epo-buttonGroup').querySelectorAll('button');
+    const buttons = getByTestId(buttonGroupTestId).querySelectorAll('button');
     buttons[0].focus();
     expect(buttons[0]).toHaveFocus();
     await user.keyboard('[ArrowRight]');
@@ -125,7 +131,7 @@ describe('Button-group component', () => {
 
   test('should change focus to previous button when have focus on second button and pressed arrow left', async () => {
     const { getByTestId } = render(<ButtonGroupThemeDefault />);
-    const buttons = getByTestId('epo-buttonGroup').querySelectorAll('button');
+    const buttons = getByTestId(buttonGroupTestId).querySelectorAll('button');
     buttons[1].focus();
     expect(buttons[1]).toHaveFocus();
     await user.keyboard('[ArrowLeft]');
@@ -134,7 +140,7 @@ describe('Button-group component', () => {
 
   test('should change focus to last button when have focus on first button and pressed arrow left', async () => {
     const { getByTestId } = render(<ButtonGroupThemeDefault />);
-    const buttons = getByTestId('epo-buttonGroup').querySelectorAll('button');
+    const buttons = getByTestId(buttonGroupTestId).querySelectorAll('button');
     buttons[0].focus();
     expect(buttons[0]).toHaveFocus();
     await user.keyboard('[ArrowLeft]');
@@ -143,7 +149,7 @@ describe('Button-group component', () => {
 
   test('should change focus to previous button when focus is on second button and pressed arrow up', async () => {
     const { getByTestId } = render(<ButtonGroupThemeDefault />);
-    const buttons = getByTestId('epo-buttonGroup').querySelectorAll('button');
+    const buttons = getByTestId(buttonGroupTestId).querySelectorAll('button');
     buttons[1].focus();
     expect(buttons[1]).toHaveFocus();
     await user.keyboard('[ArrowUp]');
@@ -152,7 +158,7 @@ describe('Button-group component', () => {
 
   test('should change focus to last button when focus is on first button and pressed arrow up', async () => {
     const { getByTestId } = render(<ButtonGroupThemeDefault />);
-    const buttons = getByTestId('epo-buttonGroup').querySelectorAll('button');
+    const buttons = getByTestId(buttonGroupTestId).querySelectorAll('button');
     buttons[0].focus();
     expect(buttons[0]).toHaveFocus();
     await user.keyboard('[ArrowUp]');
@@ -161,7 +167,7 @@ describe('Button-group component', () => {
 
   test('should change focus to next button when pressed arrow down', async () => {
     const { getByTestId } = render(<ButtonGroupThemeDefault />);
-    const buttons = getByTestId('epo-buttonGroup').querySelectorAll('button');
+    const buttons = getByTestId(buttonGroupTestId).querySelectorAll('button');
     buttons[0].focus();
     expect(buttons[0]).toHaveFocus();
     await user.keyboard('[ArrowDown]');
@@ -188,7 +194,7 @@ describe('Button-group component', () => {
       </ButtonGroup>
     );
     const { getByTestId } = render(<ButtonGroupThemeDefaultKS />);
-    const buttons = getByTestId('epo-buttonGroup').querySelectorAll('button');
+    const buttons = getByTestId(buttonGroupTestId).querySelectorAll('button');
     const INITIAL_FOCUS = 2;
     buttons[INITIAL_FOCUS].focus();
     expect(buttons[INITIAL_FOCUS]).toHaveFocus();
@@ -217,7 +223,7 @@ describe('Button-group component', () => {
     );
     const { getByTestId } = render(<ButtonGroupThemeDefaultKS />);
     const INITIAL_FOCUS = 2;
-    const buttons = getByTestId('epo-buttonGroup').querySelectorAll('button');
+    const buttons = getByTestId(buttonGroupTestId).querySelectorAll('button');
     buttons[INITIAL_FOCUS].focus();
     expect(buttons[INITIAL_FOCUS]).toHaveFocus();
     await user.keyboard('{Shift>}{Tab}{/Shift}');
@@ -227,7 +233,10 @@ describe('Button-group component', () => {
 
 describe('Button-group styles and layouts', () => {
   afterEach(cleanup);
+
   expect.extend(toHaveNoViolations);
+
+  const buttonGroupTestId = 'buttonGroup-shape';
 
   test('should render with vertical layout', () => {
     const ButtonGroupVertical = wrappedWithTheme(
@@ -278,6 +287,7 @@ describe('Button-group styles and layouts', () => {
       <Button>Primary</Button>
     </ButtonGroup>
   );
+
   test('should render with shape default when no shape is provided', () => {
     const { container } = render(<ButtonGroupThemeDefault />);
     const buttons = container.querySelectorAll('button');
@@ -347,49 +357,21 @@ describe('Button-group styles and layouts', () => {
   });
 
   // ----------- SHAPES
-  test('is rendered with square shape', () => {
-    const ButtonGroupShape = wrappedWithTheme(
-      <ButtonGroup data-testid="buttonGroup-shape" id="id-group" shape="square">
-        <Button>Primary</Button>
-        <Button iconBefore="edit">Primary</Button>
-        <Button iconAfter="edit">Primary</Button>
-        <Button aria-label="edit" iconBefore="edit"></Button>
-        <Button disabled>Primary</Button>
-        <Button>Primary</Button>
-      </ButtonGroup>
-    );
-    const { getByTestId } = render(<ButtonGroupShape />);
-    expect(getByTestId('buttonGroup-shape')).toMatchSnapshot();
-  });
-
-  test('is rendered with round shape', () => {
-    const ButtonGroupShape = wrappedWithTheme(
-      <ButtonGroup data-testid="buttonGroup-shape" id="id-group" shape="round">
-        <Button>Primary</Button>
-        <Button iconBefore="edit">Primary</Button>
-        <Button iconAfter="edit">Primary</Button>
-        <Button aria-label="edit" iconBefore="edit"></Button>
-        <Button disabled>Primary</Button>
-        <Button>Primary</Button>
-      </ButtonGroup>
-    );
-    const { getByTestId } = render(<ButtonGroupShape />);
-    expect(getByTestId('buttonGroup-shape')).toMatchSnapshot();
-  });
-
-  test('is rendered with pill shape', () => {
-    const ButtonGroupShape = wrappedWithTheme(
-      <ButtonGroup data-testid="buttonGroup-shape" id="id-group" shape="pill">
-        <Button>Primary</Button>
-        <Button iconBefore="edit">Primary</Button>
-        <Button iconAfter="edit">Primary</Button>
-        <Button aria-label="edit" iconBefore="edit"></Button>
-        <Button disabled>Primary</Button>
-        <Button>Primary</Button>
-      </ButtonGroup>
-    );
-    const { getByTestId } = render(<ButtonGroupShape />);
-    expect(getByTestId('buttonGroup-shape')).toMatchSnapshot();
+  (['square', 'round', 'pill'] as const).forEach((shape) => {
+    test(`is rendered with ${shape} shape`, () => {
+      const ButtonGroupShape = wrappedWithTheme(
+        <ButtonGroup data-testid="buttonGroup-shape" id="id-group" shape={shape}>
+          <Button>Primary</Button>
+          <Button iconBefore="edit">Primary</Button>
+          <Button iconAfter="edit">Primary</Button>
+          <Button aria-label="edit" iconBefore="edit"></Button>
+          <Button disabled>Primary</Button>
+          <Button>Primary</Button>
+        </ButtonGroup>
+      );
+      const { getByTestId } = render(<ButtonGroupShape />);
+      expect(getByTestId(buttonGroupTestId)).toMatchSnapshot();
+    });
   });
 
   // ----------- BEHAVIOUR
